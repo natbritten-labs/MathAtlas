@@ -1,0 +1,13 @@
+A homomorphism is a function between groups that respects the group operation. If f maps G to H, then f of a times b must equal f of a times f of b. Homomorphisms are the structure-preserving maps of group theory -- they are to groups what continuous functions are to topology and what linear maps are to vector spaces.
+
+The simplest example: the sign homomorphism from S n to Z2, mapping even permutations to 0 and odd permutations to 1. The product of two even permutations is even (0 plus 0 equals 0), the product of two odd permutations is even (1 plus 1 equals 0 mod 2), and the product of an even and an odd permutation is odd. The sign function preserves the operation.
+
+The homomorphism mapper demo shows two groups side by side with the mapping indicated by color. Elements in the source group that map to the same target element share the same color. For the map Z6 to Z3, elements 0 and 3 both map to 0, elements 1 and 4 both map to 1, and elements 2 and 5 both map to 2.
+
+The kernel of a homomorphism f is the set of all elements in G that map to the identity in H. The kernel is always a normal subgroup of G. The kernel visualizer demo highlights kernel elements on the Cayley diagram with glowing circles. For the map Z6 to Z3, the kernel is the set of elements 0 and 3 -- the subgroup Z2 sitting inside Z6.
+
+The First Isomorphism Theorem is one of the most important results in algebra. It states that G modulo the kernel of f is isomorphic to the image of f. In our example, Z6 modulo the kernel Z2 gives Z3, which is exactly the image. The quotient "factors out" the kernel, leaving only the essential information the homomorphism preserves.
+
+An isomorphism is a bijective homomorphism -- a perfect structure-preserving correspondence. Two isomorphic groups are, for all algebraic purposes, the same group wearing different labels. The isomorphism detector demo lets you pick two groups and checks whether their Cayley tables can be matched by relabeling elements.
+
+Z4 and V4 both have order 4 but are NOT isomorphic. Z4 has an element of order 4, while every non-identity element of V4 has order 2. S3 and D3 ARE isomorphic -- they are the same group described differently. These comparisons sharpen your understanding of what truly distinguishes one group from another.

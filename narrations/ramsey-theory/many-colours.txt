@@ -1,0 +1,11 @@
+Write R sub k of three for the smallest number of vertices that forces a monochromatic triangle when the edges are painted in k colours. It is three, then six, then seventeen, and after that nobody knows a single value. The question that matters is not which number comes next. It is the shape of the sequence.
+
+Two answers were on the table for seventy years. The constructions said the growth might be exponential — some fixed number raised to the power k. The only known ceiling said factorial, roughly e times k factorial, which is k to the theta k, a base that keeps climbing. Between those is an enormous amount of room.
+
+Here is the trick behind every classical lower bound. Take a colouring with no monochromatic triangle. Replace each vertex by a block of five, paint the edges inside each block with two brand new colours in the pentagon and pentagram pattern, and leave the edges between blocks alone. The result is five times as large, uses two more colours, and still has no monochromatic triangle. Five vertices on two colours becomes twenty-five on four, then one hundred and twenty-five on six.
+
+Two colours for a factor of five is a rate of the square root of five, about two point two four vertices per colour. The sixteen-vertex three-colouring does slightly better. Every such rate is a constant, and that is what makes the lower bound exponential and nothing more.
+
+The upper bound is embarrassingly simple, which is part of why nobody could improve it. Pick a vertex and sort its edges by colour. With enough edges, pigeonhole hands you a large neighbourhood in one colour, and that neighbourhood either produces an immediate triangle or is a smaller copy of the same problem with one fewer colour. Unrolled, that gives the factorial ceiling. At three colours it lands on seventeen, exactly right. It is the last time it is right about anything.
+
+Erdos asked whether the k-th root of this quantity settles down to a finite limit, and offered a hundred dollars for a proof that it does — which tells you which way he was leaning. That question stayed open until 2026.

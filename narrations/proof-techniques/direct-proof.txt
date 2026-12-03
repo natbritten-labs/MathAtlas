@@ -1,0 +1,11 @@
+Direct proof is the most fundamental technique in mathematics. To prove an implication "if P then Q," you assume P is true and use logical reasoning to show Q must follow. It is the foundation upon which every other proof technique is built.
+
+The standard pattern has four steps. First, assume the hypothesis P. Second, apply definitions to translate P into a useful mathematical form. For example, "n is even" becomes "n equals 2k for some integer k." Third, manipulate algebraically, using known rules and theorems. Fourth, recognize the form of Q in your result and state the conclusion.
+
+The logic chain builder demo illustrates this visually. You build a chain of implications from hypothesis to conclusion, where each link is justified by a definition, theorem, or algebraic rule. The chain is only as strong as its weakest link -- every step must be airtight.
+
+The step-through proof demo walks you through a complete direct proof line by line. Pay attention to the critical move: applying the definition. Translating English into algebra gives you concrete objects to manipulate. Without this step, you have nothing to compute with.
+
+When should you use direct proof? It works best when Q is a "positive" statement -- something exists, is even, divides evenly, and so on. When working forward from P to Q is natural, direct proof is the way to go. The comparison demo shows the same theorem proved by different methods side by side. You will see that for many statements, the direct approach is the cleanest.
+
+When the direct path feels blocked -- when you cannot see how to get from P to Q -- that is your signal to try another technique. Contrapositive lets you work backward from not-Q. Contradiction lets you assume the opposite and find impossibility. But these are really variations on direct proof in disguise. Master the direct approach first, and the others will follow naturally.

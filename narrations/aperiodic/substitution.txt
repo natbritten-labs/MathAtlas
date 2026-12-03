@@ -1,0 +1,9 @@
+A substitution is a recipe saying what each kind of tile turns into: a fixed arrangement of tiles of the same kinds. Apply it to a single tile and you get a patch. Apply it to that patch and you get a bigger one. Keep going and the patch outgrows any bound you name, while every stage still contains every stage before it. That is how a finite table produces an infinite tiling.
+
+Hats do not obey such a rule directly, which is why the proof works with four clusters of hats instead, called H, T, P and F. Each of the four becomes a larger cluster of the same four kinds. H takes thirteen pieces, T takes four, and P and F take ten and eleven.
+
+Some of those pieces are shared. A P or an F is cut corner to corner, with one half going to each of two neighbouring supertiles. Neither owns the whole tile. That is not a modelling convenience, it is the paper's own accounting, and it is one of the places the construction quietly stops working if you get it wrong. Because the cut runs corner to corner, a half is not a new shape — it is a whole tile with a note about which corners are kept, which is what lets two neighbouring supertiles agree they are talking about the same tile.
+
+Now the part that is easy to get wrong. The usual way to describe a substitution is: blow the tile up by a fixed factor, then cut the enlarged copy into tiles of the original size. For the Penrose rhombs that is exactly right. Here it is not right at all.
+
+A supertile is combinatorially equivalent to the tile it stands for. It has the same corners in the same order, with the same sequence of edge labels round the outside. It is not similar to it. Its shape is different, and different again at the next level. The area of an H supertile is not phi to the fourth power times the area of an H. It is five point three six times, climbing towards six point eight five four as the levels go by, and never arriving at any finite stage.

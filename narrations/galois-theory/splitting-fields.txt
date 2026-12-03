@@ -1,0 +1,13 @@
+Welcome to Splitting Fields — the stage where Galois theory comes alive.
+
+The splitting field of a polynomial f of x over a field F is the smallest extension of F containing all the roots of f. It is called a splitting field because f "splits" there — it factors completely into linear factors. For example, the splitting field of x squared minus 2 over Q is Q adjoin square root of 2, where x squared minus 2 factors as x minus square root of 2 times x plus square root of 2.
+
+A crucial property of splitting fields is normality. An extension E over F is normal if every irreducible polynomial over F that has one root in E splits completely in E — meaning all its roots are there, not just some. Splitting fields are always normal, but an arbitrary extension need not be.
+
+The distinction matters enormously. Q adjoin square root of 2 over Q is normal because x squared minus 2 has both roots — positive and negative square root of 2 — present. But Q adjoin the real cube root of 2 over Q is not normal. The polynomial x cubed minus 2 has one root there — the real cube root — but the other two roots, omega times the cube root of 2 and omega squared times the cube root of 2, are complex and missing. To get the splitting field, you must also adjoin a primitive cube root of unity omega, giving a degree 6 extension.
+
+This is why "free roots" are such an important concept. Adjoining one root of a quadratic always gives the other root for free — if alpha is a root of x squared plus b x plus c, the other root is negative b minus alpha, and that is already in Q adjoin alpha. But for cubics and higher, adjoining one root may not bring the others along.
+
+Use the Root Splitting Animator to watch polynomials factor one root at a time, and observe how the field tower grows at each step. Then compare normal and non-normal extensions in the visualizer to see the distinction between filled circles — roots that are present — and hollow circles — conjugates that are missing.
+
+The Splitting Field Computer lets you work through the complete factorization for several polynomials, ending with the splitting field, its degree, a basis, and all roots plotted with symmetry lines connecting conjugates.

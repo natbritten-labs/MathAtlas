@@ -1,0 +1,15 @@
+Welcome to the Second Fundamental Form — where we capture how a surface bends in the surrounding three-dimensional space.
+
+The first fundamental form told us about intrinsic measurements — distances and angles within the surface. But it says nothing about how the surface curves through space. A flat sheet of paper and a cylinder have the same first fundamental form, yet one is flat and the other is clearly curved. The second fundamental form captures this missing information.
+
+The idea is elegant. At each point, we ask: how fast is the normal vector changing? If the surface is flat, the normal stays constant. If the surface curves, the normal tilts as you move across it. The second fundamental form quantifies this tilting.
+
+We define three coefficients. L is the dot product of S sub u u — the second derivative in the u direction — with the unit normal N. Similarly, the coefficient that we also call N (using the traditional notation) is the dot product of S sub v v with the unit normal. And M is the dot product of the mixed derivative S sub u v with the unit normal. These measure the component of the surface's acceleration that points in the normal direction.
+
+The normal curvature kappa sub n in a given tangent direction v is the ratio of the second fundamental form to the first: kappa sub n equals the second form of v, v divided by the first form of v, v. It tells you how much the surface curves in that particular direction. Positive normal curvature means the surface bends toward the normal — like the inside of a bowl. Negative normal curvature means it bends away — like a saddle.
+
+The shape operator, also called the Weingarten map, packages this information into a linear map on the tangent plane. It's defined as negative d N — the negative of the derivative of the normal vector. The shape operator connects the two fundamental forms: the second form of v, w equals the first form applied to the shape operator of v and w.
+
+The eigenvalues of the shape operator are the principal curvatures — the maximum and minimum values of normal curvature over all directions. These will be the subject of the next lesson.
+
+Use the interactive Normal Curvature Explorer to see this in action. Click on a surface to select a point, then rotate the direction slider. Watch how kappa sub n varies — red when positive, blue when negative — revealing the directional bending of the surface at each point.

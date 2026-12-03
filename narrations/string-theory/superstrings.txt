@@ -1,0 +1,11 @@
+Welcome to Superstrings and the Five Theories.
+
+The original bosonic string had three serious problems. It only made sense in twenty six dimensions. Its lowest vibration was a tachyon, a state with negative mass squared, which means the vacuum itself is unstable, like a pencil balanced on its tip. And worst of all, it contained only bosons, the particles of force. There were no fermions at all, so no electrons, no quarks, no matter.
+
+The fix was supersymmetry. Supersymmetry is a symmetry that pairs every boson with a fermion whose spin differs by one half, and every fermion with a boson. The electron gets a partner called the selectron. The photon gets a photino. The graviton gets a gravitino. When you build this pairing into the string, fermionic vibrations join the bosonic ones, and matter appears in the spectrum.
+
+Supersymmetry does even more. The consistent supersymmetric spectrum simply deletes the tachyon. The lowest rung of the mass ladder now sits at exactly zero instead of below it, so the vacuum is stable. And the critical dimension drops from twenty six down to ten.
+
+But when physicists worked out every consistent way to build a superstring, they found not one theory but five. Type one has open and closed unoriented strings, with gauge group S O thirty two. Type two A has closed strings and is non chiral, meaning its physics is mirror symmetric. Type two B is chiral, so left and right are genuinely different, just like in our universe. And there are two heterotic theories, built with a remarkable trick. On a closed string, waves moving clockwise never interact with waves moving counterclockwise. So the heterotic string uses bosonic left movers, which want twenty six dimensions, together with super right movers, which want ten. The sixteen extra dimensions curl up on a special lattice, giving gauge group S O thirty two or E eight times E eight.
+
+Five candidate theories of everything was four too many. Through the early nineteen nineties, this embarrassment of riches was string theory's most awkward problem. The resolution, as you will see in the next lesson, was one of the great surprises in modern physics.

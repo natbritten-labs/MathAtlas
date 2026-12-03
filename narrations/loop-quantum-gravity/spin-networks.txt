@@ -1,0 +1,11 @@
+The original loop quantum gravity, from 1990, used loops as its states. It had a problem. Traces of holonomies around overlapping loops are not independent of each other; there are identities relating them, so the loops were not a basis at all, just an overcomplete pile.
+
+The fix arrived in 1995, and it is the object this whole subject is named for. Take a graph. Put an SU(2) spin on every link, saying which representation the holonomy along it is taken in. Put an intertwiner at every node. That is a spin network, and the collection of them is an orthonormal basis of the state space. The remarkable footnote is that Roger Penrose had written these down in 1971 for completely unrelated reasons, as a toy model in which angles emerge from pure combinatorics.
+
+The labels are not a convention someone picked. A theorem about compact groups guarantees that every function of the holonomies decomposes exactly this way. The spins are forced.
+
+The nodes are where the physics gets interesting. Gauge transformations act at nodes, so whatever sits there must be an invariant tensor in the product of the representations meeting it. That is the intertwiner, and the demand that at least one exists is the Gauss constraint, which is just gauge invariance made discrete. For a three-valent node it comes down to the triangle inequalities, and the invariant is unique. From four links up, the space of intertwiners has more than one dimension, which means the node carries information the spins alone do not fix.
+
+Now the part people misread. A spin network drawn on a page looks like it sits somewhere. It does not. The diffeomorphism constraint quotients out every smooth deformation, so node positions, lengths and angles in the drawing are not observables. Stretch the picture however you like and it is the same state. What survives is the labelled combinatorics, plus knotting and linking, because no smooth deformation can pass one link through another.
+
+One word of caution before the next lesson. All of this is kinematical. Two of the three constraints are solved. The Hamiltonian constraint is not. Everything here is a statement about states, and nothing yet is a statement about dynamics.

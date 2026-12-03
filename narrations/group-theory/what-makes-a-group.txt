@@ -1,0 +1,15 @@
+Now that you have seen symmetries in action, let us formalize what makes a group. A group is a set G together with a binary operation -- let us call it multiplication -- satisfying four axioms.
+
+First, closure. Whenever you multiply two elements of G, the result is also in G. For symmetries, this means composing two symmetries always gives another symmetry. You never "leave" the group. Try the closure visualizer: pick any two symmetries of the triangle, and the result is always one of the six elements.
+
+Second, the identity element. There must be a special element, usually called e, that does nothing when composed with any other element. For symmetries, this is the "do nothing" transformation -- leave the shape exactly where it is. In the identity-inverse puzzle, your first task is to find this element.
+
+Third, inverses. Every element must have an inverse -- another element that undoes its effect. Compose an element with its inverse and you get the identity. For rotations, the inverse of rotating 120 degrees clockwise is rotating 120 degrees counterclockwise, or equivalently 240 degrees clockwise. For reflections, the inverse is the reflection itself -- reflecting twice returns everything to its original position. Reflections are their own inverses.
+
+Fourth, associativity. When composing three elements a, b, and c, the grouping does not matter: a times b times c, computed as a times the quantity b times c, equals the quantity a times b, times c. This is automatic for function composition, which is why symmetry groups are always associative. The associativity checker lets you verify this for any triple of symmetries.
+
+These four axioms are minimal but powerful. Any mathematical system satisfying them is a group, whether it involves symmetries, numbers, matrices, or something entirely abstract. The integers under addition form a group, with 0 as identity and negation as inverse. The nonzero real numbers under multiplication form a group, with 1 as identity and reciprocals as inverses. The set of invertible n by n matrices under matrix multiplication forms a group.
+
+What is NOT a group? The natural numbers under addition fail because they lack inverses -- you cannot subtract. The integers under multiplication fail because most integers lack multiplicative inverses. The set of all n by n matrices under multiplication fails because singular matrices have no inverse.
+
+The beauty of abstraction is that once you prove something about groups in general, it applies to every group simultaneously -- symmetry groups, number groups, matrix groups, and groups you have not even imagined yet.

@@ -1,0 +1,9 @@
+Imagine a used car lot where every car is worth more to a buyer than to the person selling it. Every sale would make both sides better off. And yet this market can disappear completely. The reason is a single piece of hidden information: the seller knows whether her car is a gem or a lemon, and the buyer does not.
+
+The first demo puts you on the lot. Each car's colour shows its true quality, from sour yellow lemons to green cars worth ten thousand dollars, but buyers cannot see the colours. So they offer what an average car is worth to them. Press play. At that price, the owners of the best cars would rather keep them, and they drive home. Now the average car left is worse, so buyers lower their offer, and the next best cars leave. Round after round, the lot empties from the top, until only lemons remain. If even the worst car is worth something, the slide stops partway, but the best cars never come to market.
+
+The second demo draws the same story as a staircase. The gold curve says what buyers will pay next round, given this round's price. The price walks down between the curve and the diagonal until it reaches a point where the price exactly matches the average car offered at that price. When the worst car is worthless, that point is zero.
+
+The economist George Akerlof described this in 1970, in a paper three journals turned down. One referee complained that if it were right, nothing could ever be traded. It won him a share of the Nobel Prize.
+
+The third demo shows a way out. A mechanic can certify a car's quality for a fee. Slide the fee down. The best cars pay for certificates and sell at their true value. And something subtle happens to the rest: buyers understand that an uncertified car is one not worth certifying, and they price it that way. As inspection gets cheaper, more and more cars return, until the market works almost as if everyone could see.

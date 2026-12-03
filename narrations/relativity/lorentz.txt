@@ -1,0 +1,13 @@
+Welcome to Lorentz Transformations — the mathematical bridge between different observers' views of spacetime.
+
+In Newtonian physics, switching between reference frames is simple: you just add or subtract velocities. But relativity demands something more subtle. The Lorentz transformations tell you how to convert the space and time coordinates of one observer into those of another moving at constant velocity.
+
+The best way to visualize this is with a Minkowski diagram. Time runs vertically, space runs horizontally, and light always travels along 45-degree lines. Your worldline — the path you trace through spacetime — is a vertical line if you're stationary. An observer moving relative to you has a tilted worldline, and here's the crucial part: their axes of simultaneity tilt as well.
+
+This tilting is the geometric origin of the relativity of simultaneity. Events that happen at the same time for one observer happen at different times for another. Imagine lightning striking both ends of a moving train. An observer on the platform sees the strikes as simultaneous. But an observer on the train, moving toward one strike and away from the other, sees them at different times. Neither is wrong — simultaneity is relative.
+
+The Lorentz factor gamma governs the magnitude of all these effects. At everyday speeds, gamma is essentially one and everything looks Newtonian. At 87 percent of the speed of light, gamma reaches two — time runs at half speed and lengths contract by half. As velocity approaches c, gamma diverges to infinity, which is why no massive object can ever reach the speed of light.
+
+Length contraction is a direct consequence of the Lorentz transformation. A moving object's length along its direction of motion shrinks by a factor of one over gamma. This isn't an optical illusion — it's a genuine feature of how space and time intermix at high velocities.
+
+Use the interactive Minkowski diagram to boost between frames. Watch how the axes rotate, how simultaneity shifts, and how the light cone remains invariant through every transformation. That invariance of the light cone is the geometric heartbeat of special relativity.

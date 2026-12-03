@@ -1,0 +1,11 @@
+Proof by contrapositive exploits a fundamental fact of logic: the implication "if P then Q" is logically equivalent to "if not-Q then not-P." These two statements have identical truth tables -- they are false in exactly the same situation. So proving one automatically proves the other.
+
+The logical equivalence demo shows this with a truth table. The original implication P implies Q is false only when P is true and Q is false. The contrapositive, not-Q implies not-P, is false in exactly the same row. Do not confuse this with the converse, Q implies P, which is a completely different statement and is NOT equivalent.
+
+To prove P implies Q by contrapositive, you assume not-Q and prove not-P. This is a direct proof of the equivalent statement -- you never need to reach a contradiction. The technique is especially useful when not-Q gives you something concrete to work with, or when the direct path from P to Q feels unnatural.
+
+The classic example is: if n squared is even, then n is even. Try proving this directly -- assume n squared is even, meaning n squared equals 2k. Now what? You need to show n is even, but extracting a square root from 2k is awkward. The contrapositive is much cleaner: if n is odd, then n squared is odd. Assume n equals 2k plus 1. Then n squared equals 4k squared plus 4k plus 1, which equals 2 times the quantity 2k squared plus 2k, plus 1. This is odd. Done. The proof walkthrough demo traces this argument step by step.
+
+The comparison demo shows contrapositive and contradiction side by side for the same theorem. Notice the difference: a contrapositive proof is a straight-line direct proof of an equivalent statement, while contradiction assumes both P and not-Q, then seeks an impossibility. Contrapositive is cleaner when it works, because you never need to hunt for a contradiction -- you just prove not-Q implies not-P directly.
+
+Use contrapositive whenever negating Q gives you a useful algebraic starting point, particularly for statements involving divisibility, parity, and properties of integers.

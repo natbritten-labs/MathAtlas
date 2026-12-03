@@ -1,0 +1,13 @@
+Welcome to Kaleidoscopes and Reflection Groups — where beautiful patterns meet the algebra of symmetry.
+
+A kaleidoscope creates its stunning designs through a simple principle: mirrors. Place two mirrors at an angle, draw something between them, and the reflections multiply your drawing into a symmetric pattern. The mathematics behind this is the dihedral group, denoted D n — the symmetry group of a regular n-gon.
+
+The dihedral group D n contains exactly two n elements: n rotations and n reflections. The rotations are multiples of 360 over n degrees, and the reflections are across axes that pass through the center of the polygon. Two generators are all you need to produce every element: a single rotation r and a single reflection s, subject to three relations — r to the n equals the identity, s squared equals the identity, and s r s equals r inverse.
+
+That last relation is the key. It says that reflecting, then rotating, then reflecting again is the same as rotating in the opposite direction. For n greater than or equal to 3, this makes the dihedral group non-abelian — the order of operations matters. Combining a rotation and a reflection gives a different result than combining them in the reverse order.
+
+The angle between the mirrors determines the symmetry. Two mirrors at an angle of 180 over n degrees produce n-fold rotational symmetry. Each pair of reflections in those mirrors rotates a light ray by 360 over n degrees. This is why real kaleidoscopes use specific mirror angles: 60 degrees for 3-fold symmetry, 45 degrees for 4-fold, 36 degrees for 5-fold.
+
+A fundamental domain is the smallest region that, when reflected and rotated, tiles the entire space. For D n, it is a triangular wedge with angle 180 over n degrees at the center. Every element of the group corresponds to exactly one copy of this domain. Copies produced by an even number of reflections keep the original orientation; copies from an odd number are mirror images.
+
+Try the interactive kaleidoscope — draw freely in one sector and watch your strokes reflected across all mirror lines. Then explore the dihedral group demo to see the Cayley table and understand how rotations and reflections compose.

@@ -1,0 +1,9 @@
+The Fourier transform generalizes Fourier series to non-periodic signals. It converts a signal from the time domain into the frequency domain, revealing which frequencies are present and how strong they are. The fast Fourier transform, or FFT, is an efficient algorithm that computes this in order n log n time, making it practical for real-time audio and signal processing.
+
+The FFT visualizer lets you watch how different waveforms appear in the frequency domain. A pure sine wave has a single frequency spike -- all its energy is concentrated at one frequency. Square waves have odd harmonics at frequencies one, three, five, seven, and so on. Complex waveforms spread energy across many frequencies.
+
+The mathematics involves integrating a signal multiplied by a complex exponential. The continuous Fourier transform integrates over all time; the discrete version sums over N samples. The FFT computes the discrete transform efficiently using the divide-and-conquer strategy of the Cooley-Tukey algorithm.
+
+Several key properties make the Fourier transform so powerful. Linearity means the transform of a sum equals the sum of transforms, so each frequency component can be analyzed independently. Time shifts become phase shifts in the frequency domain -- sliding a signal in time changes its phase but not its magnitude spectrum. The convolution theorem says that convolution in the time domain equals multiplication in the frequency domain, making filtering extremely efficient. And Parseval's theorem guarantees that total energy is preserved: the energy in the time domain equals the energy in the frequency domain.
+
+The Nyquist theorem governs sampling. When digitizing a continuous signal, you must sample at least twice the highest frequency present to avoid aliasing, where high frequencies masquerade as lower ones. This is why CD audio samples at 44,100 hertz -- to capture frequencies up to about 22 kilohertz, covering the full range of human hearing.

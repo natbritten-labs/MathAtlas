@@ -1,0 +1,13 @@
+Welcome to Singularities and Surgery — where geometric flows encounter their greatest challenge, and mathematicians found an extraordinary solution.
+
+When a geometric flow runs, the curvature can blow up to infinity in finite time. This is a singularity — the flow cannot continue past it, and the geometry degenerates. Understanding singularities is not just a technical obstacle; it is the central challenge of geometric analysis.
+
+Singularities come in two types. Type I singularities are self-similar — they look the same at every scale when you zoom in. The curvature blows up at the rate one over T minus t, where T is the singularity time. The classic example is a sphere shrinking to a point under mean curvature flow, or a neckpinch where a thin neck collapses. Type II singularities are more exotic — the curvature blows up faster than one over T minus t. The degenerate neckpinch, where the neck collapses asymmetrically, is a Type II singularity.
+
+To understand singularities, we study ancient solutions — solutions that exist for all past time, stretching back to negative infinity. When you zoom into a singularity and rescale, the limiting shape is always an ancient solution. The shrinking sphere is the simplest — it exists for all t less than T and collapses to a point. The Angenent oval is more subtle — a non-round ancient solution that looks like an elongating oval. These ancient solutions are the building blocks of singularity analysis.
+
+Hamilton's great idea, later perfected by Perelman, was surgery. When the flow develops a singularity — say a neckpinch — you don't give up. Instead, you identify the thin neck, cut the manifold along it, cap each end with a smooth hemisphere, and restart the flow on the resulting pieces. Each piece then continues to evolve independently.
+
+The surgery procedure is precisely controlled. Perelman proved that near any singularity, the geometry looks like one of a short list of standard models — canonical neighborhoods. This classification makes it possible to perform surgery in a controlled way, ensuring the resulting pieces are well-behaved.
+
+Watch the demos to see a neckpinch form and curvature blow up, then step through the surgery procedure as the manifold is cut, capped, and restarted. This is the engine behind the proof of the Poincare conjecture.

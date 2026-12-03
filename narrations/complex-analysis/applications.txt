@@ -1,0 +1,15 @@
+Welcome to Real-World Applications, where complex analysis solves problems that real analysis alone cannot touch.
+
+It all starts with one key fact: the real and imaginary parts of any analytic function automatically satisfy Laplace's equation. This means analytic functions are nature's language for any steady-state phenomenon — heat flow, fluid dynamics, electrostatics — anywhere Laplace's equation appears.
+
+Let's start with fluid flow. For two-dimensional, incompressible, irrotational flow, we define a complex potential: Omega of z equals phi plus i psi. The real part phi is the velocity potential — its gradient gives the fluid velocity at each point. The imaginary part psi is the stream function — its level curves are the streamlines, the paths that fluid particles actually follow. Because Omega is analytic, the equipotential lines and streamlines are always perpendicular to each other.
+
+Electrostatics works the same way. In two dimensions, a charge is really a long straight wire seen end on, and its complex potential is q times the log of z minus the charge's position. The real part, with a minus sign, is the electric potential, and its level curves are the equipotentials. The imaginary part is constant along each electric field line. For several charges, you simply add their complex potentials.
+
+In the electrostatics demo, drag the charges, add new ones, and change their size and sign. The green field lines leave positive charges and end on negative ones, twelve lines for every unit of charge, and the violet equipotentials cross them at right angles everywhere. Small yellow test charges drift along the field. If the total charge isn't zero, the leftover lines escape to infinity, and the readout counts them.
+
+This is why conformal mappings are so useful in practice. Need to solve Laplace's equation on a complicated region? Map it conformally to a simpler region, solve the problem there, and map back. The solution transforms correctly because analytic functions preserve the harmonic structure.
+
+Complex analysis reaches far beyond classical physics. In control theory, pole locations in the complex s-plane decide whether a system is stable, and signal processing leans on the residue theorem through the z-transform.
+
+Choose a flow pattern in the fluid demo, then rearrange the charges in the electrostatics demo, and watch the field lines and equipotentials respond in real time. You're seeing Laplace's equation solved through the machinery of complex analysis.

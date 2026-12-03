@@ -1,0 +1,11 @@
+The three-sphere lives in four dimensions, so we can't see it directly. To visualize the Hopf fibration, we need a way to flatten four-dimensional objects into three-dimensional space. That's where stereographic projection comes in.
+
+Stereographic projection works by picking a single point on the sphere — the projection point — and then mapping every other point to a flat space by drawing a line through it from the projection point. You might have seen this for the ordinary two-sphere, where it maps the globe onto a flat plane. The same idea works one dimension up: it maps the three-sphere into ordinary three-dimensional space.
+
+The key property of stereographic projection is that it's conformal — it preserves angles. Even more importantly for us, it maps circles to circles. Since every Hopf fiber is a great circle on the three-sphere, the projection turns each fiber into a circle in three-space. There's one exception: the fiber that passes through the projection point itself gets mapped to a straight line, because it effectively gets stretched out to infinity.
+
+Toggle the projection checkbox in the demo to see the difference. Without projection, you're seeing three of the four coordinates of points on the three-sphere — a kind of shadow. With projection turned on, you see the true stereographic image, where fibers spread out gracefully from a central region.
+
+The formula is straightforward. Given a point x, y, z, w on the three-sphere, the stereographic projection maps it to x over one minus w, y over one minus w, z over one minus w. When w is close to one — near the projection point — the denominator shrinks and the image flies out toward infinity.
+
+This is why the visualizations have that characteristic shape: compact and detailed near the center, stretching toward the edges. It's not distortion — it's the faithful geometry of the three-sphere, translated into our three-dimensional world.

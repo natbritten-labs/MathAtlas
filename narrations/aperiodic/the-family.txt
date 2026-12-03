@@ -1,0 +1,11 @@
+It is tempting to read the hat as a lucky find — one precise polygon out of uncountably many, sitting alone. It is not. The hat is one point on a continuous path of thirteen-sided polygons that all have the same angles and differ only in the lengths of two classes of edge. The twenty twenty-three paper proves that almost every point on that path is an aperiodic monotile.
+
+Write the two lengths as a and b. The hat is the member with a equal to one and b equal to the square root of three. The turtle is the same two numbers the other way round. The spectre's skeleton sits where the two are equal. Almost everything strictly between the ends works — that equal-length point is the one exception.
+
+There is no reason to expect this. A closed polygon needs its edge vectors to sum to zero. Multiply six of the thirteen edges by some factor and leave the rest alone, and the shape should fly open. It does not, and the reason is worth seeing rather than being told: each class of edge closes on its own. Take the six edges of one class, lay them nose to tail, and they come back to the origin. Take the other class, counting the double-length edge twice, and so do they. Two loops, each shut. Scaling either loop leaves it shut, so the tile stays shut too. The closure gap is around two times ten to the minus sixteen, which is zero as exactly as double precision can say it.
+
+Because every vertex is linear in the two lengths, the area is a quadratic form: two times the square root of three, times a squared, plus three a b, plus the square root of three times b squared. All three coefficients are positive, so the area is positive everywhere and no member ever degenerates.
+
+And the angles never move. Every member has the same thirteen interior angles, each a multiple of thirty degrees, four of them reflex. Only the distances between corners change. Angles determine how tiles can meet, which is why the whole family behaves alike.
+
+The exceptions are the ends, where a length reaches zero, and the point where the two lengths are equal. All three of those admit periodic tilings.

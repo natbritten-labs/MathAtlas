@@ -1,0 +1,17 @@
+Welcome to Building Spaces — where we learn to construct the raw material of algebraic topology.
+
+Algebraic topology begins with a simple but powerful idea: break a complicated space into combinatorial pieces, then use algebra to study those pieces. The building blocks are called simplices — points, edges, triangles, tetrahedra, and their higher-dimensional cousins. Glue them together following certain rules, and you get a simplicial complex — a combinatorial recipe for a topological space.
+
+A zero-simplex is a point. A one-simplex is an edge connecting two points. A two-simplex is a filled triangle — not just its boundary, but the solid interior. A three-simplex is a solid tetrahedron. The key rule: every face of a simplex must also be in the complex. If you include a triangle, you must include its three edges and three vertices.
+
+The first interactive demo lets you build a simplicial complex by hand. Click to place vertices, connect them with edges, and fill in triangles. As you build, watch the f-vector — the count of simplices in each dimension — update in real time. More importantly, watch the Euler characteristic chi, equal to V minus E plus F, where V is the number of vertices, E the number of edges, and F the number of filled triangles.
+
+There's an alternative construction called a CW complex. Instead of gluing triangles, you glue disks along their boundaries using a boundary word. A torus can be built from just one vertex, two edges — loops labeled a and b — and a single two-cell glued along the word a b a-inverse b-inverse. This is far more economical than a triangulation, which might need dozens of triangles.
+
+The second demo walks through CW complex construction step by step. Watch a disk membrane stretch and fold to match its boundary word, then snap into place. The boundary word encodes the topology: a b a-inverse b-inverse gives a torus, a a gives the real projective plane, and a b a b-inverse gives a Klein bottle.
+
+The Euler characteristic chi equals V minus E plus F, and it is a topological invariant — it depends only on the space, not on how you triangulate it. Refine a triangulation by subdividing triangles: V, E, and F all change, but chi stays the same. For a sphere, chi equals two. For a torus, chi equals zero. For a genus-g surface, chi equals two minus two g.
+
+The third demo lets you explore this invariance. Select a surface, drag a slider to refine or coarsen the triangulation, and watch V, E, and F change while chi remains stubbornly constant. You can also try the connect sum — gluing two surfaces together — and verify the formula chi of A connect-sum B equals chi of A plus chi of B minus two.
+
+These combinatorial building blocks — simplicial complexes and CW complexes — are the foundation for everything that follows. In the next lesson, we'll introduce the boundary operator, which turns this combinatorial data into a chain complex — the algebraic engine that powers homology.

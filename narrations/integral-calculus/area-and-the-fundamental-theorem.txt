@@ -1,0 +1,9 @@
+Much of calculus is about slope: how fast something is changing right now. Here the question turns around. If you know how fast something changes at every moment, how much does it change altogether? The answer is an area, and the fundamental theorem of calculus reveals that slope and area undo each other.
+
+In the first demo, the area under a curve is filled with rectangles. Drag the endpoints a and b, choose a function, and slide the number of rectangles. Rectangles above the axis are indigo and count as positive. Those below are rose and count as negative. Switch between the sampling rules, left, right, midpoint, trapezoid, upper and lower, then press refine to keep doubling the count. The small plot on the right shows every rule closing in on the same number. That number is the definite integral.
+
+In the second demo, the left end of the area stays fixed at a, and the right end, x, is free to move. Press sweep. As x moves, the area from a to x is drawn in the lower panel as a new function, A of x. Watch it climb while the curve is above the axis, and fall while it is below. Where the curve crosses zero going down, A reaches a peak. And look at the blue tangent line on A: its slope is always exactly the height of the original curve at x.
+
+The third demo shows why, in two parts. In part one, a thin amber strip of width h is the new area added between x and x plus h. Shrink h, and the strip looks more and more like a plain rectangle whose height is f of x. So the rate at which area grows is the height of the curve. In part two, think of f as a car's velocity and F as its position. Each rectangle is a short distance travelled. Add them up, and the running total climbs from F of a to F of b, landing on exactly the right reading.
+
+Areas from antiderivatives, and antiderivatives from areas. That is the fundamental theorem, and the heart of calculus.

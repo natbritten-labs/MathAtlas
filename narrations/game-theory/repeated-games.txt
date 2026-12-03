@@ -1,0 +1,13 @@
+In a one-shot Prisoner's Dilemma, defection is inevitable. But what happens when the same two players meet again and again? Everything changes.
+
+In a repeated game, today's choices affect tomorrow's outcomes. If I cooperate now, you might reward me with cooperation later. If I defect, you might punish me. The shadow of the future creates incentives that don't exist in a single encounter.
+
+Around 1980, the political scientist Robert Axelrod ran a groundbreaking experiment. He invited game theorists, mathematicians, and computer scientists to submit strategies for an iterated Prisoner's Dilemma tournament. Each strategy would play every other strategy over two hundred rounds. The winner was the one with the highest total score.
+
+The winning strategy was astonishingly simple: Tit-for-Tat. Cooperate on the first move, then do whatever your opponent did last round. That's it.
+
+Axelrod identified four properties that made it successful. First, it's nice — it starts with cooperation and never defects first. Second, it's retaliatory — it punishes defection immediately. Third, it's forgiving — it returns to cooperation as soon as the opponent does. Fourth, it's clear — opponents can easily understand and predict its behavior.
+
+Run the tournament in the simulator and see for yourself. Toggle different strategies in and out and notice how the results change. Tit-for-Tat doesn't win every individual match — it can never score higher than its opponent in any single match. But it accumulates high scores across many matches because it elicits cooperation from cooperative strategies while limiting losses against defectors.
+
+The lesson extends far beyond abstract games. From international diplomacy to biological evolution, the principle holds: when interactions are repeated and the future matters, cooperation can emerge and sustain itself through simple, reciprocal strategies.

@@ -1,0 +1,11 @@
+Welcome to Algorithms — and to a way of looking at data structures that you may not have seen before. The usual story treats arrays, lists, and trees as containers of stuff. The story we are going to tell instead is that data structures have algebraic structure, and that structure is what makes the algorithms on top of them work.
+
+The central character of this opening lesson is the monoid. A monoid is a set together with an associative binary operation and an identity element. The integers under addition with identity zero are a monoid. The integers under maximum with identity negative infinity are a monoid. Strings under concatenation with the empty string are a monoid. Once you start looking, the pattern is everywhere.
+
+The exploring monoids demo lets you pick an operation and watch a fold reduce a list to a single value, one combination at a time. Try sum, then max, then string concatenation, then greatest common divisor. The mechanics never change. Only the operation does. That uniformity is the whole point.
+
+The next demo, on left fold, right fold, and parallel folding, shows why associativity is so much more than a technicality. Associativity says that grouping does not matter — a combined with b, then with c, equals a combined with b combined with c. So instead of folding strictly left to right in n steps, you can split the list in half, fold each half independently, and combine the two answers. The total work stays the same, but the depth drops from n to log n. Parallelism falls out for free.
+
+The segment tree demo shows the payoff at scale. A segment tree answers range queries in big O of log n time per query, and the same tree, with the same code, works for any monoid. Swap the operation from sum to max to greatest common divisor and the algorithm is unchanged. This is what monoid-agnostic means in practice — the structure is doing the work, not the specific operation.
+
+The takeaway is simple: when you choose an operation, you choose an algebra, and the algebra decides what algorithms become available. Next we will count trees with the Catalan numbers and meet generating functions, the great labor-saving device of combinatorics.

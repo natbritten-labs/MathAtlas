@@ -1,0 +1,11 @@
+When we study a sequence of functions rather than a sequence of numbers, the notion of convergence splits into two fundamentally different concepts. Pointwise convergence asks: for each fixed x, does the sequence of numbers f sub n of x converge to f of x? Uniform convergence asks something stronger: does the entire graph of f sub n eventually fit inside an epsilon-tube around the graph of f, with a single N that works for all x simultaneously?
+
+The distinction matters enormously because pointwise convergence can destroy properties that each function in the sequence has. The classic example is f sub n of x equals x to the n on the interval zero to one. Each f sub n is continuous, but the pointwise limit is zero for x in the interval zero to one, and one at x equals one -- a discontinuous step function. The convergence is pointwise but not uniform: near x equals one, convergence is arbitrarily slow.
+
+The uniform limit theorem resolves this. If each f sub n is continuous and f sub n converges to f uniformly, then f is also continuous. Uniform convergence is the right condition to preserve continuity through limits. The proof uses an epsilon-over-three argument: control the distance from f of x to f of x naught by routing through f sub n of x and f sub n of x naught.
+
+For integration, uniform convergence on a bounded interval guarantees that the limit of the integrals equals the integral of the limit. Without uniformity, this interchange can fail: sequences of functions whose integrals are all one can converge pointwise to zero.
+
+The Weierstrass M-test provides a practical tool for establishing uniform convergence of series of functions. If each term a sub n of x is bounded by a constant M sub n independent of x, and the series of M sub n converges, then the series of a sub n of x converges uniformly. This reduces the problem of uniform convergence to convergence of a numerical series.
+
+For differentiation, the story is more delicate. To conclude that the derivative of the limit equals the limit of the derivatives, you need the derivatives f sub n prime to converge uniformly, plus pointwise convergence of f sub n at a single point. This stronger hypothesis reflects the fact that differentiation is a more sensitive operation than integration.

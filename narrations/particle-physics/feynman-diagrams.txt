@@ -1,0 +1,13 @@
+You have met the particles. Now you need a way to talk about what they do to each other. That is what Feynman diagrams are for. Richard Feynman invented them in the late nineteen-forties as quick sketches of particle interactions, and they turned out to be much more than sketches — every line and every vertex in a Feynman diagram corresponds to a precise piece of mathematics in the underlying quantum field theory. The diagrams are the language, and once you can read them you can read modern particle physics.
+
+The convention is simple. Straight lines with arrows are fermions — quarks and leptons. Wavy lines are photons or W and Z bosons. Coiled, spring-like lines are gluons. Dashed lines are the Higgs. Where lines meet, you have a vertex, and a vertex is the place where one interaction happens.
+
+The Feynman Diagram Builder lets you draw your own. Drop vertices onto the canvas, then connect them with propagators of any of those line types. Try drawing two electrons exchanging a photon. Try drawing a quark emitting a gluon and changing color. The builder enforces the syntax — only certain line types can meet at certain vertices — so you are learning the grammar of the Standard Model as you play.
+
+The Famous Processes gallery walks you through the greatest hits. Electron-electron scattering, the simplest process in QED. Electron-positron annihilation into a muon pair. Beta decay at the quark level. The Higgs discovery channel, where a Higgs boson decays into two photons. Each diagram tells a story, and once you have seen the classics you start spotting the same building blocks everywhere.
+
+The Vertex Rule Explorer is your reference card. The Standard Model only allows a finite list of vertex types — a fermion can emit a photon, a quark can emit a gluon, the W can connect a charged lepton to its neutrino, and so on. Click a vertex to see exactly which interaction it represents and which conservation laws it must obey.
+
+Finally, the Diagram Animator brings the static pictures to life. Glowing dots travel along the propagators so you can watch particles enter, interact at a vertex, and emerge as something new. It is a useful reminder that an internal line in a diagram is not a real particle traveling between events — it is a virtual particle, a quantum fluctuation that lives only inside the calculation.
+
+Feynman diagrams are how physicists think. From here on, every interaction in the module gets a diagram.

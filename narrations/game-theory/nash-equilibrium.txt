@@ -1,0 +1,13 @@
+A Nash equilibrium is a strategy profile where no player can improve their payoff by unilaterally changing their choice. It's named after John Nash, who proved in 1950 that every finite game has at least one — a result that earned him the Nobel Prize in Economics.
+
+In pure strategies, a Nash equilibrium is easy to spot: just check each cell of the payoff matrix. Is the row player's payoff the highest in its column? Is the column player's payoff the highest in its row? If both, that cell is a Nash equilibrium.
+
+But many games — like Matching Pennies — have no pure strategy equilibrium. That's where mixed strategies come in. A mixed strategy means randomizing between your options with specific probabilities. At a mixed Nash equilibrium, each player's randomization makes the other player indifferent between their options.
+
+Look at the best response visualization. The green curve shows what the row player should do in response to each possible mix by the column player. The blue curve shows the reverse. Nash equilibria are the yellow dots where these curves intersect — the points where both players are simultaneously best-responding to each other.
+
+The support theorem tells us something deep: in a mixed equilibrium, you only mix over strategies that give you the same expected payoff. If one strategy were strictly better, you'd play it with certainty instead of randomizing.
+
+Try switching between games in the visualizer. Notice how the structure of the best response curves changes dramatically. The Prisoner's Dilemma has a single intersection at the corner. Matching Pennies has one in the interior. Battle of the Sexes has three — two at the corners and one in the middle.
+
+Nash's existence theorem guarantees we can always find at least one equilibrium. Finding it, interpreting it, and deciding whether real people will actually play it — those are the deeper questions that drive modern game theory.

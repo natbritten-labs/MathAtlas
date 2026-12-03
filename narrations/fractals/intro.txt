@@ -1,0 +1,9 @@
+Welcome to Fractals and Chaos Theory — where simple rules create infinite complexity.
+
+Fractals are mathematical objects with a peculiar property: they look similar at every scale. Zoom in on a fractal and you see patterns that resemble the whole — a property called self-similarity. Unlike smooth shapes like circles and squares, fractals have infinitely complex boundaries. The closer you look, the more detail you see, and it never stops.
+
+Nature is full of fractals. A coastline has bays within bays within bays — and its measured length actually depends on the size of your ruler. A branch looks like a small tree. A fern leaflet looks like a tiny fern. Clouds have bumps on bumps on bumps. Fractal geometry captures the rough complexity that classical geometry cannot.
+
+This leads to fractal dimension — a way to measure how a shape fills space that goes beyond whole numbers. The coast of Britain has a fractal dimension of about 1.25 — more than a line but less than a plane. The concept seems strange at first, but it precisely quantifies the complexity of shapes that exist between the classical dimensions.
+
+Fractals and chaos are deeply connected. Chaotic systems produce fractal structures. Strange attractors have fractal dimension. The boundary between different behaviors is often fractal, which is why tiny changes can lead to completely different outcomes. In this module, you will explore the Mandelbrot set, Julia sets, the Lorenz attractor, bifurcation diagrams, cellular automata, and the classic geometric fractals.

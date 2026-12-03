@@ -1,0 +1,11 @@
+A multiplication table, also called a Cayley table, lists every possible product in a group. If the group has n elements, the table is an n by n grid where the cell in row i, column j contains the product of element i times element j.
+
+The table builder demo lets you discover products one at a time. Click a cell to reveal what the product is. Can you predict the answer before clicking? For small groups like Z3, the pattern is straightforward -- it is just addition modulo 3. For S3, the non-commutativity makes prediction harder.
+
+Color-coding reveals hidden structure. When you assign each element its own color and paint each cell with the color of its product, a beautiful pattern emerges. Every row contains each color exactly once, and every column contains each color exactly once. This is the Latin square property, and it follows directly from the group axioms. If some element appeared twice in a row, say a times b equals a times c with b not equal to c, then multiplying both sides on the left by a inverse would give b equals c, a contradiction.
+
+The diagonal mode highlights whether the table is symmetric. If the cell at position i, j always matches the cell at position j, i, then a times b equals b times a for all a and b, and the group is abelian, named after the Norwegian mathematician Niels Henrik Abel. All cyclic groups are abelian. The dihedral groups D n for n at least 3 are not.
+
+The abelian comparison demo places Z6 and S3 side by side. Both have six elements, but their tables look completely different. Z6 is perfectly symmetric -- a rainbow pattern mirrored across the diagonal. S3 has red outlines marking cells where commutativity fails. This is a vivid demonstration that groups of the same order can have fundamentally different structure.
+
+Multiplication tables become impractical for large groups -- S4 has 24 elements, giving a 576-cell table -- but for small groups they provide a complete and unambiguous specification of the group operation. Combined with Cayley diagrams, they give two complementary views: the diagram shows the geometric shape of the group, while the table shows every algebraic detail.

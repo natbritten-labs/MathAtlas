@@ -1,0 +1,11 @@
+The semicircle is what you get when the matrix is symmetric and its entries are independent. Both halves of that sentence are assumptions about the system being modelled, and changing either one changes the answer, into a different curve or off the real line entirely.
+
+Build the matrix out of data instead of positing it directly. Measure some quantities a number of times and compute how each pair covaries. If the quantities are genuinely independent, the truth you are estimating is the identity matrix: every population eigenvalue exactly one, no structure at all. What you actually get is a spread of eigenvalues, and the spread does not shrink to nothing unless observations badly outpace variables.
+
+That spread is the Marchenko-Pastur law, the most practically useful thing in this module. Call the aspect ratio the number of variables divided by the number of observations. The eigenvalues of pure noise fill an interval whose upper edge is one plus the square root of the aspect ratio, all squared. Principal component analysis hands you eigenvalues in decreasing order and invites you to keep the big ones. Anything below that edge is indistinguishable from noise, however suggestive it looks.
+
+The less comfortable half is the converse. A genuine signal does not gradually emerge from the bulk as it grows. It stays invisible until it crosses a threshold, and only then does an eigenvalue detach — and once detached, the sample overstates it. A true spike of two and a half was reported as about three and a third, a third too large, from nothing but the aspect ratio.
+
+Now drop the symmetry instead. Symmetry is what forces eigenvalues to be real. Fill every entry independently, so the influence of one coordinate on another has nothing to do with the reverse, and the eigenvalues become complex numbers filling a disc, uniformly. Of the eigenvalues measured here, 96.9 percent sat inside the unit circle and the median radius was 0.703 against a predicted 0.707.
+
+Notice they reach out to radius about one rather than about two. Nothing was rescaled. Imposing symmetry doubles the reach, because it correlates each entry with its partner across the diagonal, and that correlation is worth a factor of two at the edge.

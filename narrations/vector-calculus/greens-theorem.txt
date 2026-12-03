@@ -1,0 +1,9 @@
+Picture a stream with a tiny paddle wheel floating in it. Sometimes the wheel turns, sometimes it does not. Now drop a blob of dye in the same stream. Sometimes it swells, sometimes it shrinks, sometimes it just gets stretched. Those two responses, the turning and the swelling, are the curl and the divergence of the flow. This lesson shows how they are measured, and how Green's theorem adds them up.
+
+In the first demo, drag the paddle wheel anywhere you like, and let go to release a ring of dye. In the rotation field the wheel turns everywhere, and the dye spins round without changing its area. In the source the wheel stays still, but the dye swells. Then try the two surprises. In shear flow, every streamline is perfectly straight, and yet the wheel turns, because the water above it moves faster than the water below. In the vortex the streamlines are circles, and yet the wheel does not turn at all. Switch the background between curl and divergence to see where each one lives.
+
+The second demo cuts a region into little squares. Each square has its own circulation, shown as arrows round its edges. Wherever two squares meet, their arrows point opposite ways along the shared edge. Press cancel, and those pairs vanish together, until only the boundary is left. That is Green's theorem: the curl added up over the inside equals the circulation round the edge. Watch the three readouts agree, then drag your own shape, or switch to the version with flux and divergence.
+
+The last demo is a machine built on this idea, the polar planimeter, invented by Jakob Amsler in eighteen fifty four. Drag the tracer once round a shape, or press auto trace. The arms swing, and the little green wheel rolls only sideways to its arm. When you get back to the start, the wheel's reading times the arm's length is the area inside. The instrument never looks inside the shape at all.
+
+So what happens inside a region is written on its boundary.

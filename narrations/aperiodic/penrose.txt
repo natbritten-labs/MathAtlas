@@ -1,0 +1,11 @@
+Roger Penrose found his tiles in nineteen seventy-four, a decade after Berger's twenty thousand. He got the count to six, then to two. There it stayed for almost fifty years. Nobody found three, or four, or one, and nobody proved that one was impossible.
+
+The version here is two rhombs with unit sides: a fat one with angles of seventy-two and a hundred and eight degrees, and a thin one with thirty-six and a hundred and forty-four. Both are built by deflation — replacing each tile with smaller ones and rescaling — which is the same machinery the hat proof runs on, in a setting where it is much easier to see.
+
+The rhombs are not the unit of the substitution. Inflate a rhomb by the golden ratio and cut the enlarged copy into rhombs of the original size, and some come out cut in half. So the rule has to be written on the halves, and rhombs recovered afterwards by pairing halves across the diagonals they were cut on.
+
+Half a fat rhomb is a golden gnomon: sides one, one and phi, with an apex of a hundred and eight degrees. Half a thin rhomb is a golden triangle: sides one, one and one over phi, with an apex of thirty-six.
+
+These carry a handedness, and the deflation depends on it. The rule cuts a particular leg, and which leg that is depends on which end of the base you wrote first. Get it backwards and every local check still passes. The children are exact triangles at exactly one over phi the size of their parent, the areas add up, the edge directions are the usual ten. Only the pairing fails, and it fails in a way worth measuring: labelled correctly, fifty triangles out of one thousand four hundred and forty are unpaired, and every one is on the rim. Reversed, a hundred and eighty are unpaired and seventy-five of those sit in the inner half of the patch, the innermost practically at the centre.
+
+Count the tiles and the golden ratio appears. Fat to thin tends to phi, the tile count multiplies by phi squared per step, and an irrational ratio is itself a proof of aperiodicity.

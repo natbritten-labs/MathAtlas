@@ -1,0 +1,11 @@
+Welcome to Holography and the A d S C F T correspondence — perhaps the most surprising idea to come out of string theory.
+
+Start with a question: how much information fits inside a region of space? You might guess the answer grows with the volume. But black holes say otherwise. The entropy of a black hole is its horizon area divided by four, in Planck units. Area, not volume. Pile too much information into any region and it collapses into a black hole, so the true limit on information is set by the surface that surrounds the region. This led 't Hooft and Susskind to the holographic principle: everything happening inside a volume can be described by a theory living on its boundary, like a hologram storing a three dimensional image on a flat film.
+
+In 1997, Juan Maldacena made this exact. He showed that string theory, with gravity, living inside a curved space called anti de Sitter space, is completely equivalent to a gauge theory called N equals four super Yang Mills living on the boundary — a theory with no gravity at all. Nothing is lost in translation. And the dictionary has a wonderful twist: when the gauge theory is strongly coupled and impossibly hard, the gravity side becomes easy. Physicists used this trick to estimate the viscosity of the quark gluon plasma, the hottest fluid ever made on Earth.
+
+The geometry itself carries meaning. The radial direction of anti de Sitter space is the energy scale of the boundary theory. Near the boundary you are probing short distances and high energies. Deep in the interior, long distances and low energies. Falling inward is zooming out.
+
+And in 2006, Ryu and Takayanagi discovered that entanglement in the boundary theory equals geometry in the bulk: the entanglement entropy of a region is the length of the shortest curve hanging into the interior, divided by four times Newton's constant. Spacetime, it seems, is woven out of quantum entanglement.
+
+Play with the demos: fall through the soup can universe, sweep the energy scale across the hyperbolic disk, and drag an entangled interval to bend geometry.

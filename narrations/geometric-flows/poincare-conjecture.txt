@@ -1,0 +1,13 @@
+Welcome to The Poincare Conjecture — one of the greatest stories in the history of mathematics.
+
+In 1904, Henri Poincare asked a deceptively simple question: if a closed three-dimensional manifold has the property that every loop on it can be continuously shrunk to a point, must it be a three-sphere? This property is called simple connectedness. On a sphere, any loop you draw can contract to a point — just slide it along the surface. But on a torus, some loops wrap around the hole and can never be shrunk. Poincare's conjecture says that the three-sphere is the only simply connected closed three-manifold.
+
+The conjecture remained open for a century and became one of the seven Millennium Prize Problems, each carrying a one-million-dollar prize. Progress came in higher dimensions first. Stephen Smale proved it for dimensions five and above in 1961, winning a Fields Medal. Michael Freedman proved it in dimension four in 1982, also winning a Fields Medal. But dimension three — our physical dimension — proved the most difficult.
+
+The breakthrough came from Richard Hamilton's program, launched in 1982. His strategy was geometric: take any Riemannian metric on the manifold and evolve it by Ricci flow. If the flow converges to a round metric, the manifold must be a three-sphere. Hamilton proved this works when the initial curvature is positive, but the general case was blocked by singularities.
+
+Between 2002 and 2003, Grigori Perelman posted three papers that completed Hamilton's program. His key innovations were the W-entropy functional — a quantity that increases monotonically under Ricci flow, ruling out certain degeneracies — and the no local collapsing theorem, which prevents the geometry from pinching in uncontrolled ways. With these tools, Perelman showed that singularities always look like standard models, surgery can be performed a finite number of times, and eventually every piece either goes extinct or converges to constant curvature.
+
+For a simply connected manifold, the only possibility is that every piece becomes a round three-sphere. The conjecture is proved.
+
+Perelman was awarded the Fields Medal in 2006 and the Millennium Prize in 2010. He declined both. The proof stands as one of the great achievements of human thought — topology revealed through the lens of geometric flows.

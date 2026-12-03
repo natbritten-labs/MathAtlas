@@ -1,0 +1,9 @@
+Bezout's theorem is one of the most satisfying results in algebraic geometry. It says: two algebraic curves of degrees m and n, with no common component, meet in exactly m times n points — provided you count correctly.
+
+Counting correctly means three things. First, you must work in projective space, not just the affine plane. A line and a parabola have degree one and degree two, so Bezout predicts two intersection points. In the affine plane, a line parallel to the axis of the parabola meets it in only one visible point. But in projective space, the missing point shows up at infinity. Projective space is where Bezout lives.
+
+Second, you must count multiplicities. When a line is tangent to a circle, it touches at one point — but that point has multiplicity two. The line and circle have degrees one and two, so Bezout predicts two intersections. The tangent point counts twice because the local intersection ring has dimension two. Multiplicity captures the idea that two intersection points have merged.
+
+Third, you must work over an algebraically closed field, like the complex numbers. The line x equals two and the circle x squared plus y squared equals one don't meet in the real plane — the line misses the circle entirely. But over the complex numbers, they meet in two complex conjugate points. Bezout's theorem counts all intersections, real and complex.
+
+The intersection counter demo lets you see this in action. Pick two curves and adjust their degrees. Watch intersection points appear, split, merge, and escape to infinity as parameters change. The counter shows expected versus visible intersections, making the gap between affine and projective, real and complex, tangible.

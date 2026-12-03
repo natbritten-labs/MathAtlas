@@ -1,0 +1,9 @@
+The topology of a minimal surface — its genus, its number of ends, whether it is embedded — profoundly constrains what shapes are possible. For over a century, mathematicians believed they had found all the complete embedded minimal surfaces of finite topology: the plane, the catenoid, and the helicoid. Then in nineteen eighty-four, Celso Costa changed everything.
+
+The stability question came first. A deep theorem proved independently by do Carmo and Peng, and by Fischer-Colbrie and Schoen in nineteen seventy-nine, says that the only complete stable minimal surface in three-dimensional Euclidean space is the plane. Every other complete minimal surface — the catenoid, the helicoid, Enneper's surface — is unstable. Small perturbations can reduce their area. Stability is an incredibly restrictive condition.
+
+The genus of a surface counts its handles. A sphere has genus zero. A torus has genus one. The catenoid, helicoid, and Enneper surface all have genus zero. The question that haunted geometers was whether there existed any complete embedded minimal surface with genus one or higher.
+
+Costa's answer was stunning. His surface has genus one — a single handle — and three ends: two that look like catenoids spreading apart and one planar end sandwiched between them. David Hoffman and William Meeks the Third proved it was embedded, and then showed that Costa-Hoffman-Meeks surfaces exist for every genus. The century-old conjecture was not just wrong — it was spectacularly wrong.
+
+The genus gallery lets you compare these surfaces side by side. The classical genus-zero surfaces — catenoid, helicoid, Enneper, Scherk — are colored in cyan. The Costa surface stands out in violet, its topology fundamentally different from anything that came before. Its discovery opened the floodgates to an infinite family of new minimal surfaces and revitalized the entire field of minimal surface theory.

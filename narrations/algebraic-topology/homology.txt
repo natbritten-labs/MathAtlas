@@ -1,0 +1,17 @@
+Welcome to Homology — the centerpiece of algebraic topology. This is where we learn to detect holes using pure algebra.
+
+The idea is beautifully simple. A cycle is a chain with zero boundary — a closed loop, or a closed surface, with no edges left hanging. A boundary is a cycle that bounds something — a loop that is the edge of a filled disk, or a surface that is the boundary of a solid region. Homology is the quotient: cycles modulo boundaries. Two cycles are homologous if their difference is a boundary. The homology group H-k measures how many k-dimensional cycles are not boundaries — how many k-dimensional holes the space has.
+
+For a circle, H-one equals the integers — there's one independent loop that doesn't bound anything, and you can wrap around any number of times. For a sphere, H-two equals the integers — the sphere itself is a cycle that doesn't bound any solid ball within the space. For a torus, H-one equals the integers squared — there are two independent loops, one going around the hole and one going through the hole, and neither bounds a disk.
+
+The first demo puts this in your hands. You're given a triangulated torus — drawn as a square with opposite edges identified. Click edges to build a one-chain. The system checks in real time: is your chain a cycle? If so, is it a boundary, or is it a nontrivial homology class? Try drawing a horizontal loop across the square — that's the a-cycle, one of the two generators of H-one. Draw a vertical loop — that's the b-cycle, the other generator. Draw the boundary of a single triangle — that's a cycle too, but it bounds the triangle, so it's trivial in homology.
+
+When you complete a nontrivial cycle, it glows. You've found a hole — algebraically.
+
+The second demo is a gallery of classic spaces with their homology groups. For each space, you can see the generators visualized: luminous loops for H-one generators, glowing surfaces for H-two generators. The torus shows its two independent loops as interlinked rose and white rings. The Klein bottle has H-one equal to the integers direct sum the integers mod two — that torsion element reflects the non-orientability. The sphere has H-zero and H-two both equal to the integers, but H-one is zero — there are no one-dimensional holes.
+
+The third demo introduces the Mayer-Vietoris sequence — the workhorse computational tool of homology. To compute the homology of a complicated space, decompose it into two simpler overlapping pieces, compute their homology separately, and then use the Mayer-Vietoris exact sequence to assemble the answer. The sequence is a long chain of groups and maps where, at every position, the image of the incoming map equals the kernel of the outgoing map — that's what "exact" means.
+
+The demo lets you step through the sequence for classic examples. Decompose the circle into two overlapping arcs: each arc is contractible with trivial homology, but their overlap is two disjoint points. The connecting homomorphism in the exact sequence takes the difference of these points and produces the generator of H-one of the circle. It's algebra doing geometry.
+
+Homology is computable, functorial, and powerful. But it doesn't see everything. In the next lesson, we'll meet cohomology — the dual theory that comes equipped with a multiplication, giving it even more power to distinguish spaces.

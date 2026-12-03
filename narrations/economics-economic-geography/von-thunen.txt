@@ -1,0 +1,9 @@
+Picture a single market town in the middle of a perfectly flat plain. The soil is the same everywhere, and the only thing that changes from one field to the next is how far it is from town. In 1826 a German landowner named Johann Heinrich von Thünen asked what a landscape like that would look like. His answer was rings.
+
+In the first demo, every crop makes an offer for each field. The offer is what the crop earns at market, minus the cost of growing it, minus the cost of hauling it to town. The further out the field, the more goes on freight, so every offer falls with distance. These offers are the sloping lines in the cross-section beneath the map. Whichever crop offers most wins the field, and on the map you can watch the result: market gardens and dairies at the gates, then forest, then grain, then cattle ranches, then wilderness. Push up the price of grain and its ring swells into the forest. Make freight dearer and the whole farmed area shrinks toward town.
+
+Why does forest come so close in? In von Thünen's day towns burned wood for heat, and wood is heavy. Crops that are bulky or perishable for each hectare of land pay a lot to haul, so their lines are steep. They win near town and lose quickly further out.
+
+The second demo lifts the map into three dimensions. The height above each field is the rent it earns, and the landscape looks like a circus tent pitched on the town, with creases where one crop takes over from another. Now switch on a navigable river. Shipping by water is cheap, so fields along the bank are effectively close to market, and the tent grows a long ridge running out along the river.
+
+In the third demo you can drag a second, smaller town around the countryside. It grows its own little set of rings, and a pale seam marks the farms that would earn the same selling to either market. Try putting the town on the river, then far away from it, and watch the two hinterlands compete for the land.

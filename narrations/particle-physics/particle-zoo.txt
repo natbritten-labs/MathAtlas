@@ -1,0 +1,13 @@
+Welcome to Particle Physics, the study of the smallest pieces of reality and the rules they obey. The whole module is built around one remarkable fact: every star, every planet, and every living thing is made from just seventeen fundamental particles, interacting through a handful of forces. The catalogue is called the Standard Model, and this first lesson is your tour of the cast.
+
+You can sort the seventeen into four groups. Six quarks, named up, down, charm, strange, top, and bottom. Six leptons, including the electron, the muon, the tau, and their three partner neutrinos. Four gauge bosons, the carriers of the forces — the photon, the gluon, and the W and Z. And one Higgs boson, the particle behind mass itself. Quarks and leptons come in three generations of increasing weight, like three nested copies of the same family, and nobody yet knows why nature chose three.
+
+The Standard Model Gallery puts the whole crew in a 3D scene you can orbit. Quarks glow rose, leptons glow blue, gauge bosons glow amber, and the Higgs glows emerald. Click any particle to pull it into the spotlight. Notice how the layout mirrors the famous Standard Model chart you may have seen in a textbook.
+
+The Particle Properties demo zooms in on one particle at a time. Each particle has a unique ID card listing its mass, electric charge, spin, and a handful of flavor quantum numbers. Those numbers are not decoration — they decide which interactions are allowed and which are forbidden, a theme you will return to later in the module.
+
+The Mass Hierarchy demo lays the masses out on a logarithmic scale, and the spread is staggering. The top quark is roughly three hundred and forty thousand times heavier than the electron, and the neutrinos are lighter still by orders of magnitude. Twelve orders of magnitude separate top from neutrino — and explaining that hierarchy is one of the great open puzzles in physics.
+
+Finally, Decay Chains shows what happens to the heavy, unstable members of the family. Top quarks live for about ten to the minus twenty-five seconds. Protons, if they decay at all, last longer than ten to the thirty-fourth years. Watch the cascade from heavy parents down to the four stable particles: electrons, protons, photons, and neutrinos. Everything else is fleeting.
+
+That is the cast. Next, we learn how to draw their interactions.

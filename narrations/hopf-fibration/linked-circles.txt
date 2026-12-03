@@ -1,0 +1,13 @@
+Here is the most remarkable property of the Hopf fibration, and it's the reason this object changed the course of mathematics.
+
+Pick any two distinct fibers — any two circles corresponding to different points on the two-sphere. They are linked. Always. No matter which two points you choose, the corresponding circles pass through each other exactly once, like two links in a chain that cannot be pulled apart.
+
+Drag the slider to move the second fiber around the equator. Watch how the two circles slide and shift relative to each other, yet they remain stubbornly linked. The linking number, computed in real time using the Gauss linking integral, stays at plus or minus one. You can rotate them, translate them, deform the whole picture continuously — the linking is a topological invariant. It cannot be undone without cutting.
+
+This linking is not just a curiosity. It was the key to one of the most important discoveries in twentieth-century topology.
+
+Before Hopf's 1931 paper, mathematicians assumed that higher homotopy groups of spheres would be trivial. The first homotopy group captures loops. The second captures how two-spheres can wrap around a space. The third homotopy group, pi three, captures how three-spheres can wrap around a space. For the two-sphere, everyone expected pi three of S two to be zero — that there would be no non-trivial way to map the three-sphere onto the two-sphere.
+
+Hopf proved them wrong. His fibration is a map from the three-sphere to the two-sphere that cannot be continuously deformed to a constant map. The linking of the fibers is what proves it — if the map were trivial, the fibers would be unlinkable. Since they're linked, the map is essential.
+
+This single result — that pi three of S two equals the integers — launched the entire field of higher homotopy theory, one of the deepest and most active areas of modern mathematics.

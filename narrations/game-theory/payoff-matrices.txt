@@ -1,0 +1,13 @@
+Welcome to Game Theory — the mathematics of strategic interaction.
+
+We start with the simplest possible model: a two-player game in which each player simultaneously chooses one of two strategies. The outcomes are recorded in a payoff matrix, a little two-by-two table where each cell shows what both players receive for that combination of choices.
+
+The most famous example is the Prisoner's Dilemma. Two suspects are interrogated separately. Each can cooperate by staying silent or defect by betraying the other. If both cooperate, they both get a light sentence. If both defect, they both get a heavy sentence. But if one defects while the other cooperates, the defector goes free while the cooperator gets the worst sentence.
+
+Here's the paradox. No matter what your partner does, you're better off defecting — it's a dominant strategy. But when both players follow this logic, they end up at mutual defection, which is worse for both than mutual cooperation. Individual rationality leads to a collectively irrational outcome.
+
+Try editing the payoffs in the interactive matrix. Watch how the Nash equilibria — the highlighted cells — shift as you change the numbers. Load different classic games and notice how small changes in the payoff structure create fundamentally different strategic situations.
+
+Chicken has two asymmetric equilibria. The Stag Hunt has two symmetric equilibria with different risk profiles. Matching Pennies has no pure equilibrium at all, only a mixed one. Each game tells a different story about conflict, coordination, and compromise.
+
+These simple two-by-two games are the building blocks. Everything else in game theory — repeated games, evolutionary dynamics, mechanism design — rests on understanding what happens in a single strategic encounter.

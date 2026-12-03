@@ -1,0 +1,11 @@
+Welcome to SU(2) and Quaternions — the double cover of rotations and one of the most elegant structures in mathematics.
+
+SU(2), the group of 2-by-2 unitary matrices with determinant 1, is topologically a 3-sphere — the set of all points at unit distance from the origin in four-dimensional space. This group maps onto SO(3) in a 2-to-1 fashion: every rotation in three dimensions corresponds to exactly two unit quaternions, q and negative q. This double cover is not just a mathematical curiosity. It is the reason spin one-half particles in quantum mechanics need a 720 degree rotation to return to their original state.
+
+The famous belt trick demonstrates this physically. Take a plate connected to a frame by ribbons and rotate it 360 degrees. The belts twist and cannot be untwisted without rotating further. But rotate a full 720 degrees and the belts miraculously untwist. This proves that the 360-degree loop in SO(3) is topologically nontrivial — it cannot be continuously shrunk to a point — while the 720-degree loop can be. SU(2), being simply connected, resolves this ambiguity by unrolling the double cover.
+
+A unit quaternion q equals a plus b i plus c j plus d k encodes a rotation where the vector part b, c, d gives the rotation axis scaled by sine of half the angle, and the scalar part a equals cosine of half the angle. The factor of one-half is exactly what creates the double cover — both q and negative q give the same rotation because the half-angle formulas are invariant under sign change.
+
+Quaternion interpolation via SLERP traces a geodesic on the 3-sphere, giving perfectly smooth constant-speed rotation with no gimbal lock artifacts. Compare the quaternion SLERP with Euler angle interpolation side by side — the quaternion path maintains constant angular velocity while the Euler path jerks and wobbles. This is why quaternions are the representation of choice in computer graphics, aerospace, and robotics.
+
+Explore the Belt Trick demo to see the topology of the double cover in action, and use the Quaternion Rotation Visualizer to adjust the four components and verify that q and negative q always give the same rotation.

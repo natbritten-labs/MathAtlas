@@ -1,0 +1,150 @@
+/**
+ * The curves the module uses, with what cannot be computed quickly from the
+ * equation alone: the conductor, generators of the free part, and the order
+ * of Sha in the tables.
+ *
+ * Every curve here is semistable (squarefree conductor), so each bad prime
+ * has multiplicative reduction and its Tamagawa number is computed from the
+ * equation (see period.ts), with no stored local data. All equations are
+ * global minimal models. The tests check, for every entry: the conductor (the
+ * functional equation holds for it and fails for nearby guesses), that the
+ * generators lie on the curve and are independent, that the analytic rank
+ * equals the rank, and that the formula's order of Sha is the stored square.
+ * Where the LMFDB's values were at hand they are kept in `ref` and the tests
+ * compare them with the computed ones.
+ *
+ * Labels are Cremona's (as in the LMFDB's "Cremona label" field); `lmfdb` is the
+ * LMFDB label where known.
+ */
+
+import { curve, invariants, rpoint, type Curve, type RPoint } from './curve';
+
+export interface CatalogueEntry {
+  /** Cremona label, e.g. '37a1'. */
+  label: string;
+  /** LMFDB label, e.g. '37.a1', where known. */
+  lmfdb?: string;
+  /** A short name for choosers. */
+  name: string;
+  curve: Curve;
+  /** The equation as displayed, with real superscripts and minus signs. */
+  equation: string;
+  conductor: number;
+  rank: number;
+  /** Generators of the free part (rank of them). */
+  generators: RPoint[];
+  /** The order of Sha in the tables (the analytic order; proved for these curves of rank 0 and 1). */
+  sha: number;
+  note: string;
+  /** Values copied from the LMFDB, for comparison with the computed ones. */
+  ref?: { realPeriod?: number; regulator?: number; special?: number; torsion?: number };
+}
+
+const SUP: Record<string, string> = { '2': '²', '3': '³' };
+
+/** "y² + xy + y = x³ − x² − 10x − 20" from the coefficients. */
+export function equationString(E: Curve): string {
+  const term = (c: number, mon: string, first: boolean) => {
+    if (c === 0) return '';
+    const sign = c < 0 ? (first ? '−' : ' − ') : first ? '' : ' + ';
+    const m = Math.abs(c);
+    const coeff = mon === '' ? String(m) : m === 1 ? '' : String(m);
+    return sign + coeff + mon;
+  };
+  let left = 'y' + SUP['2'];
+  left += term(E.a1, 'xy', false) + term(E.a3, 'y', false);
+  let right = 'x' + SUP['3'];
+  right += term(E.a2, 'x' + SUP['2'], false) + term(E.a4, 'x', false) + term(E.a6, '', false);
+  return `${left} = ${right}`;
+}
+
+function entry(
+  label: string,
+  name: string,
+  a: [number, number, number, number, number],
+  conductor: number,
+  rank: number,
+  generators: [number | [number, number], number | [number, number]][],
+  sha: number,
+  note: string,
+  extra: Partial<Pick<CatalogueEntry, 'lmfdb' | 'ref'>> = {},
+): CatalogueEntry {
+  const E = curve(...a);
+  return {
+    label,
+    name,
+    curve: E,
+    equation: equationString(E),
+    conductor,
+    rank,
+    generators: generators.map(([x, y]) => rpoint(x, y)),
+    sha,
+    note,
+    ...extra,
+  };
+}
+
+export const CATALOGUE: readonly CatalogueEntry[] = [
+  entry('11a1', '11a1, rank 0', [0, -1, 1, -10, -20], 11, 0, [], 1,
+    'The curve of smallest conductor. Five rational points, all of finite order; Tamagawa number 5 at 11.', {
+      lmfdb: '11.a2',
+      ref: { realPeriod: 1.2692093042795534, special: 0.25384186085591068, torsion: 5 },
+    }),
+  entry('11a2', '11a2, rank 0', [0, -1, 1, -7820, -263580], 11, 0, [], 1,
+    'Same L-function as 11a1 (isogenous to it), but no torsion and a period five times smaller.', {
+      lmfdb: '11.a1',
+      ref: { realPeriod: 0.25384186085591068, special: 0.25384186085591068, torsion: 1 },
+    }),
+  entry('11a3', '11a3, rank 0', [0, -1, 1, 0, 0], 11, 0, [], 1,
+    'Same L-function again: five torsion points, Tamagawa number 1 and a period five times larger than 11a1.', {
+      lmfdb: '11.a3',
+      ref: { realPeriod: 6.3460465213977671, special: 0.25384186085591068, torsion: 5 },
+    }),
+  entry('14a1', '14a1, rank 0', [1, 0, 1, 4, -6], 14, 0, [], 1,
+    'Six torsion points; Tamagawa numbers 2 at 2 and 3 at 7.', {
+      lmfdb: '14.a6',
+      ref: { realPeriod: 1.9813419560668832, special: 0.33022365934448054, torsion: 6 },
+    }),
+  entry('15a1', '15a1, rank 0', [1, 1, 1, -10, -10], 15, 0, [], 1,
+    'Eight torsion points, forming ℤ/2 × ℤ/4.'),
+  entry('37b1', '37b1, rank 0', [0, 1, 1, -23, -50], 37, 0, [], 1,
+    'The other curve of conductor 37: rank 0, three torsion points, Tamagawa number 3.'),
+  entry('37a1', '37a1, rank 1', [0, 0, 1, -1, 0], 37, 1, [[0, 0]], 1,
+    'The curve of smallest conductor with infinitely many rational points; every one is a multiple of (0, 0).', {
+      lmfdb: '37.a1',
+      ref: { realPeriod: 5.9869172924639193, regulator: 0.05111140823996884, special: 0.30599977383405230, torsion: 1 },
+    }),
+  entry('43a1', '43a1, rank 1', [0, 1, 1, 0, 0], 43, 1, [[0, 0]], 1,
+    'Rank 1, generated by (0, 0).'),
+  entry('53a1', '53a1, rank 1', [1, -1, 1, 0, 0], 53, 1, [[0, 0]], 1,
+    'Rank 1, generated by (0, 0).'),
+  entry('65a1', '65a1, rank 1', [1, 0, 0, -1, 0], 65, 1, [[1, 0]], 1,
+    'Rank 1 with a point of order 2 as well.'),
+  entry('389a1', '389a1, rank 2', [0, 1, 1, -2, 0], 389, 2, [[-1, 1], [0, 0]], 1,
+    'The curve of smallest conductor with rank 2.', {
+      ref: { regulator: 0.152460177943144 },
+    }),
+  entry('5077a1', '5077a1, rank 3', [0, 0, 1, -7, 6], 5077, 3, [[-2, 3], [-1, 3], [0, 2]], 1,
+    'The curve of smallest conductor with rank 3.', {
+      ref: { regulator: 0.417143558758384 },
+    }),
+  entry('234446a1', '234446a1, rank 4', [1, -1, 0, -79, 289], 234446, 4, [[4, 3], [5, -2], [6, -1], [8, 7]], 1,
+    'The curve of smallest conductor with rank 4.'),
+  entry('571a1', '571a1, Sha of order 4', [0, -1, 1, -929, -10595], 571, 0, [], 4,
+    'Rank 0, no torsion, and Sha of order 4: a classic first example of a curve whose Sha is not trivial.'),
+  entry('182b3', '182b3, Sha of order 9', [1, 0, 0, -15663, -755809], 182, 0, [], 9,
+    'Rank 0, and the smallest conductor with Sha of order 9.', { lmfdb: '182.d1' }),
+  entry('210e8', '210e8, Sha of order 16', [1, 0, 0, -119300, -16229850], 210, 0, [], 16,
+    'Rank 0, a point of order 2, and Sha of order 16, the smallest conductor where that happens.', { lmfdb: '210.e3' }),
+];
+
+export function getEntry(label: string): CatalogueEntry {
+  const found = CATALOGUE.find((c) => c.label === label);
+  if (!found) throw new Error(`Unknown curve ${label}`);
+  return found;
+}
+
+/** Whether the curve is singular (Δ = 0), for demos that let the reader type coefficients. */
+export function isSingular(E: Curve): boolean {
+  return invariants(E).discriminant === BigInt(0);
+}

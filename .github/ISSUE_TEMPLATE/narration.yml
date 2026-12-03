@@ -1,0 +1,37 @@
+name: Narration suggestion
+description: Suggest a change to the wording or the audio of a lesson's narration
+title: 'Narration: '
+labels: [narration]
+body:
+  - type: input
+    id: lesson
+    attributes:
+      label: Lesson
+      description: Link to the lesson, or its module and slug
+      placeholder: https://mathatlas.app/fractals/lorenz
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of change?
+      options:
+        - The math or a fact is wrong
+        - The wording could be clearer
+        - A word is mispronounced
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: What it says now
+      description: Quote the sentence from the transcript
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: What it should say, and why
+    validations:
+      required: true

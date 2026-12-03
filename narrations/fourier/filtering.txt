@@ -1,0 +1,15 @@
+Bass boost, noise reduction and photo sharpening all work the same way: turn some frequencies up, and turn others down. In this lesson you do that by hand, and hear the result.
+
+The first demo is a spectral mixing desk. The grey hills are the spectrum of a sound. Start with the voice. It's a synthetic "ah", and its spectrum is a comb of evenly spaced harmonics sitting under a few broad humps. Those humps are the formants that make it sound like that particular vowel.
+
+The yellow line is the filter: a gain for every frequency, from zero, meaning silence, to one, meaning untouched. Drag across the spectrum to draw your own curve, or pick a preset. Press play, then flip between hearing the original and the filtered version while the sound loops. With a low-pass filter, the upper formants vanish and the voice turns muffled, like it's coming through a wall. A high-pass makes it thin and hissy. A narrow band-pass between about three hundred and three thousand hertz gives you a telephone.
+
+Then try the noisy sine with the notch preset. Slide the notch onto four hundred and forty hertz, and the tone disappears while the hiss stays. That's how mains hum gets removed from recordings.
+
+Under the spectrum, you can see the waveforms before and after. The whole clip goes through one fast Fourier transform, every frequency is multiplied by your curve, and one inverse transform turns it back into sound. You can also record two seconds from your microphone and filter your own voice.
+
+The second demo explains why this works. On the time-domain side, a small kernel is flipped and slid along a signal. At each position, the overlapping values are multiplied and added up into one output dot. That's convolution, and it's how blurs, echoes and edge detectors work.
+
+On the frequency-domain side, nothing slides at all. The two spectra are simply multiplied, bin by bin. Transform that product back and you get the violet line, which passes through every one of the sliding dots. The difference readout is just rounding error. That's the convolution theorem: sliding in time is multiplying in frequency.
+
+Try the edge detector and the echo too, and notice how each kernel's spectrum predicts what it will do.

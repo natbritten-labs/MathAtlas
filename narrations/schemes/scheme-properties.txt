@@ -1,0 +1,11 @@
+Algebraic geometers describe schemes with adjectives: reduced, irreducible, integral, separated, proper, smooth. This lesson is a gallery, and every exhibit breaks exactly one rule.
+
+The fat point, Spec of k adjoin x modulo x squared, has only one point, but it isn't reduced. The function x is not zero, yet x squared is. That nilpotent is a tangent direction with nowhere to go, which is why the demo draws an arrow on the point.
+
+The crossing lines, x y equals zero, are reduced but not irreducible. They are two closed pieces glued at the origin, and the algebra shows it as zero divisors: x times y is zero though neither factor is. The cusp, y squared equals x cubed, is integral but not smooth. At the origin both partial derivatives vanish, so the Jacobian criterion fails there.
+
+The last three exhibits are about limits, and here the theatre comes alive. Press run, and a punctured disc maps into the scheme. Think of it as a point moving as a parameter t shrinks to zero. The valuative criterion says a scheme is separated when every such point has at most one limit, and proper when it has exactly one.
+
+On the line with a doubled origin, the point slides toward zero and finds two origins waiting. Two limits, so the scheme isn't separated: it's the algebraic version of a space that isn't Hausdorff. On the affine line, the point one over t races off to infinity and never arrives. No limit, so the affine line isn't proper. Now watch the same curve on the projective line. One over t becomes the point with coordinates one and one over t, which is the same as t and one, and when t reaches zero it lands exactly on the point at infinity. One limit, every time. That little rescaling is the whole reason the projective line is proper, the algebraic version of compact.
+
+Click any property in the checklist to see why it holds or fails for the exhibit in front of you.

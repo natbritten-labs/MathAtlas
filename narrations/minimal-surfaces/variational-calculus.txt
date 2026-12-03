@@ -1,0 +1,9 @@
+The calculus of variations is the mathematical framework that makes minimal surfaces precise. Instead of minimizing a function of numbers, we minimize a functional — a function of functions. For minimal surfaces, the functional is the area: A of S equals the double integral of the square root of E G minus F squared, where E, G, and F are the coefficients of the first fundamental form.
+
+A surface is minimal when it is a critical point of this functional. To find critical points, we compute the first variation. Deform the surface by a normal variation S plus t times phi times N, where phi is a smooth bump function and N is the unit normal. The rate of change of area at t equals zero is delta A equals the negative double integral of two H times phi. This vanishes for every choice of phi if and only if H equals zero everywhere — the defining equation of a minimal surface.
+
+The area functional explorer makes this tangible. Start with a catenoid — a genuine minimal surface — and add a bump perturbation. The area graph shows A as a function of bump height h, and it forms a parabola with its minimum at h equals zero. The slope d A d h is zero at the minimum, confirming that the catenoid is a critical point.
+
+But being a critical point is not the same as being a minimum. The second variation tells us about stability. The Jacobi operator L equals the Laplacian plus the squared norm of the second fundamental form governs whether a minimal surface sits in an energy valley or at a saddle point.
+
+The catenoid stability demo is the classic illustration. Two boundary circles connected by a catenoid — stable when the circles are close together. But as you pull the boundaries apart, the smallest eigenvalue of the Jacobi operator decreases. At the critical separation — approximately one point three three times the radius — the eigenvalue crosses zero. The catenoid becomes unstable and catastrophically collapses into two flat disks, which have less total area.

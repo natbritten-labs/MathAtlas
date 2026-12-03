@@ -1,0 +1,13 @@
+This lesson visits ideas usually saved for a graduate course in abstract algebra: normal subgroups, cosets, quotient groups, and Cayley graphs. The cube makes each of them something you can see and touch.
+
+Begin with conjugation once more. Conjugating a move h by another move g means doing g, then h, then undoing g. It is like performing h from a different point of view. In the normal subgroups demo, step through an example and compare the original effect with the conjugated effect. The pieces involved change, but the shape of the change does not.
+
+A subgroup is called normal when this change of viewpoint never takes you outside it. Conjugate any element of the subgroup by any element of the whole group, and you land back inside the subgroup. Normal subgroups matter because they are exactly the subgroups you can divide by.
+
+That brings us to cosets. Pick a subgroup H. Take any position g and apply every element of H to it. The set of positions you get is a coset of H. Do this for every position, and the cosets carve the entire group into equal-sized, non-overlapping blocks. The cosets visualization shows this partition.
+
+When H is normal, the cosets themselves can be multiplied, and they form a brand new group, the quotient group, written G mod H. Every coset collapses into a single element. Here is a concrete example. Every cube position shuffles the eight corners either evenly or oddly. The positions with an even corner shuffle form a normal subgroup, and dividing by it leaves a group with just two elements: even and odd. A whole universe of positions collapses into one simple question.
+
+Finally, open the Cayley graph viewer. Each node is a position, and each edge is a single move. The green node is the solved state. Drag to rotate the graph, scroll to zoom, and click nodes to select them. The distance between two nodes is the fewest moves needed to get from one position to the other, so a shortest path in the graph is an optimal solution.
+
+For the full cube, this graph has forty-three quintillion nodes, and in twenty ten researchers proved that every one of them lies within twenty moves of the solved state.

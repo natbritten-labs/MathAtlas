@@ -1,0 +1,13 @@
+Welcome to Fields and Extensions — where we build new number systems by adjoining roots to the rationals.
+
+A field is a set of numbers where you can add, subtract, multiply, and divide freely — the rationals Q are the most familiar example. A field extension is built by starting with Q and throwing in a new element, like the square root of 2. The resulting field Q adjoin square root of 2 contains every number of the form a plus b times square root of 2, where a and b are rational. This is a two-dimensional vector space over Q, with basis 1 and square root of 2.
+
+Arithmetic in these extensions uses one key relation: the square root of 2 times the square root of 2 equals 2. When you multiply two elements like 1 plus square root of 2 and 3 minus square root of 2, you expand term by term and simplify using that relation. Try this in the Field Arithmetic Playground to build intuition.
+
+The degree of an extension measures how "big" it is — specifically, the dimension as a vector space over the base field. Q adjoin square root of 2 has degree 2 over Q. Q adjoin the cube root of 2 has degree 3.
+
+When you stack extensions into a tower, the degrees multiply. This is the tower law: if K sits between F and E, then the degree of E over F equals the degree of E over K times the degree of K over F. Build towers in the interactive demo and watch the multiplication in action. Notice that adjoining square root of 6 on top of Q adjoin square root of 2, square root of 3 adds nothing — the degree is 1 — because square root of 6 already equals square root of 2 times square root of 3.
+
+Every algebraic number has a minimal polynomial — the lowest-degree monic polynomial with rational coefficients that it satisfies. The degree of this polynomial equals the degree of the corresponding field extension. Its other roots are called conjugates: these are the numbers that any automorphism of the extension could map your element to.
+
+Use the Minimal Polynomial Finder to explore how conjugates arise. For example, the conjugates of square root of 2 plus square root of 3 are all four combinations of plus or minus square root of 2 plus or minus square root of 3, giving a minimal polynomial of degree 4.

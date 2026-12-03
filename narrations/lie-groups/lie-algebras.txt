@@ -1,0 +1,13 @@
+Welcome to Lie Algebras — the infinitesimal heart of every Lie group.
+
+The Lie algebra of a Lie group is its tangent space at the identity element, equipped with an operation called the Lie bracket. For matrix groups, the bracket is simply the matrix commutator: the bracket of X and Y equals X Y minus Y X. The Lie algebra captures the infinitesimal structure of the group — it is a linearization that is vastly easier to work with than the curved group manifold itself.
+
+Here is the profound fact: the Lie algebra determines the local structure of the group completely. Two Lie groups with the same Lie algebra are locally isomorphic, even though they may differ globally. SO(3) and SU(2) share the same Lie algebra, even though SU(2) is a double cover of SO(3).
+
+The Lie bracket measures the failure of two infinitesimal flows to commute. Consider the following sequence: flow a small distance epsilon in direction X, then epsilon in direction Y, then negative epsilon in X, then negative epsilon in Y. If the flows commuted, you would return to your starting point. The gap — proportional to epsilon squared times the bracket of X and Y — reveals the non-commutativity. The interactive demo shows this gap shrinking as epsilon decreases while maintaining a constant direction, confirming that the bracket is a well-defined infinitesimal quantity.
+
+The bracket satisfies two fundamental properties. First, antisymmetry: the bracket of X with Y equals negative the bracket of Y with X. Second, the Jacobi identity: the bracket of X with the bracket of Y and Z, plus the bracket of Y with the bracket of Z and X, plus the bracket of Z with the bracket of X and Y, equals zero. These two axioms define what it means to be a Lie algebra.
+
+In a chosen basis, the bracket is encoded by the structure constants — numbers that specify how each pair of basis elements brackets. Explore the Structure Constants Explorer to see these numbers for the algebras of SO(3), SU(2), and SL(2), and verify that the Jacobi identity is satisfied in each case.
+
+One of the crown jewels of mathematics is the classification of simple Lie algebras: four infinite families — A n, B n, C n, D n — and five exceptional cases. We will see how root systems and Dynkin diagrams achieve this classification in a later lesson.

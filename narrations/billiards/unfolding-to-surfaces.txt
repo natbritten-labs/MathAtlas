@@ -1,0 +1,9 @@
+In the last lesson we unfolded a triangle by reflecting it across its walls. Now let's push that idea as far as it goes, because it leads somewhere beautiful.
+
+Start with a square table. Reflect it left and right, up and down, and a ball bouncing inside becomes a straight line crossing a grid of mirrored squares. Four of those squares, glued edge to opposite edge, make a torus, the surface of a doughnut. In the first demo, pick a slope. A fraction like three fifths closes up after sixteen bounces. An irrational slope, like one over the golden ratio, never closes, and in the long run it covers the square perfectly evenly.
+
+The second demo does the same for an L-shaped room built from three squares. Four copies of the L fit together into a plus sign, and when you glue its opposite edges, you get a surface with two holes. The room's one inward-pointing corner becomes a special point where the angles add up to three full turns instead of one. Because this surface is built from squares, the same rule holds as for the torus: rational slopes close, irrational slopes fill.
+
+That clean split has a name: the Veech dichotomy, after William Veech, who in 1989 found surfaces where every direction is either completely periodic or perfectly spread out. Studying how such surfaces change when you stretch and shear them grew into a whole field, and Maryam Mirzakhani's work with Alex Eskin and Amir Mohammadi in that field is now one of the main tools for proving things about billiards.
+
+The third demo shows why this works for any polygon whose angles are rational fractions of a half turn. The ball can only ever travel in a finite number of directions. Watch the compass light up as it uses them. Glue one copy of the table for each direction, and you get a closed surface, whose number of holes falls out of Euler's formula.

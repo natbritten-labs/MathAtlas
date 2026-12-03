@@ -1,0 +1,13 @@
+Welcome to Penrose Tilings — patterns that tile the plane but never repeat.
+
+In the 1970s, Roger Penrose made a remarkable discovery: sets of tiles that can cover the entire plane without gaps, but only in a non-periodic way. The pattern never exactly repeats, no matter how far you extend it. Even more striking, Penrose tilings exhibit five-fold rotational symmetry — something that is impossible in any periodic tiling.
+
+The Penrose P2 tiling uses two shapes: a kite and a dart, both derived from the golden triangle. The key to forcing aperiodicity is the matching rules — colored arcs on the tile edges that must align when tiles meet. Without these rules, the same shapes can tile the plane periodically. The rules are what prevent periodicity, creating a subtle interplay between local constraints and global structure.
+
+The golden ratio phi, equal to one plus the square root of 5 divided by 2, pervades every aspect of Penrose tilings. The ratio of kites to darts in any sufficiently large patch converges to phi. The inflation factor — the scaling ratio when you subdivide each tile into smaller copies — is also phi. Press the inflate button in the demo to see this substitution in action: each kite and dart breaks into smaller kites and darts, revealing finer structure while preserving the overall five-fold symmetry.
+
+The Penrose P3 tiling uses a different pair of shapes: a thick rhombus with a 72 degree acute angle and a thin rhombus with a 36 degree acute angle. Again, matching rules on the edges force the non-periodic arrangement.
+
+Perhaps the most profound aspect of Penrose tilings is their connection to physics. The Fourier transform of a Penrose tiling's vertex set reveals sharp diffraction peaks with 10-fold rotational symmetry. This is exactly what Dan Shechtman observed in 1982 when he rapidly cooled an aluminum-manganese alloy — the first experimental evidence of quasicrystals. His discovery, initially met with fierce skepticism, earned him the 2011 Nobel Prize in Chemistry.
+
+Explore the diffraction pattern demo to see this forbidden symmetry emerge from the mathematical structure of the tiling itself.

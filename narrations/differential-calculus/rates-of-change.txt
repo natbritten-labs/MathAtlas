@@ -1,0 +1,9 @@
+How fast is something changing right now? Average speed is easy. Divide the distance by the time. But your speedometer claims to know your speed at a single instant, when no time passes at all and no distance is covered. That is zero divided by zero, and making sense of it is where calculus begins.
+
+In the first demo, a point P sits on a curve, and a second point Q sits a little way along. The line through them is called a secant, and its slope is the rise over the run. Now slide Q towards P, or press the animate button, and watch what the slope does. It settles down. The table underneath shows the same thing in numbers. Each time the gap shrinks tenfold, roughly one more digit agrees with the true slope of the tangent line, which is called f prime of a. Try the absolute value of x at zero. From the right the slopes are all one, from the left all minus one. They never agree, so there is no single tangent, and no derivative there.
+
+The second demo puts this on the road. A car drives along, and the graph below plots its position against time. Pick a window of time and the violet secant gives the average velocity over that window. The pink tangent, and the speedometer, give the velocity at one instant. Press squeeze, and watch the window close in until the two numbers agree. On the there and back journey the velocity turns negative on the way home, even though the distance travelled keeps growing.
+
+The third demo is a microscope. Zoom in on a point, up to a million times. A smooth curve straightens out until it looks exactly like its tangent line. That is what being differentiable really means. Then try the presets that refuse. The corner of the absolute value stays a corner at every magnification. And x times the sine of one over x keeps wiggling forever, however close you look.
+
+So a derivative is the slope you see when you zoom in far enough, and it is the limit of slopes you can actually compute.

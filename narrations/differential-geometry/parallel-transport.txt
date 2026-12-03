@@ -1,0 +1,15 @@
+Welcome to Parallel Transport and Holonomy — one of the most surprising phenomena in differential geometry.
+
+Here's the setup. You have a vector sitting at a point on a curved surface, and you want to move it to another point along a curve. On a flat surface, this is trivial — just slide the vector without rotating it. But on a curved surface, the notion of "not rotating" becomes subtle. Parallel transport is the precise mathematical answer: move the vector along the curve so that its covariant derivative vanishes — meaning it doesn't rotate relative to the surface at each infinitesimal step.
+
+The remarkable discovery is this: on a curved surface, a vector that is parallel transported around a closed loop comes back rotated. Even though at every instant you kept it as parallel as possible, the cumulative effect of the curvature produces a net rotation. This rotation is called holonomy.
+
+The classic demonstration uses a sphere. Start at the north pole with a vector pointing south along a meridian. Transport it along the meridian to the equator. Then slide it along the equator for some distance. Then bring it back up along another meridian to the north pole. The vector has been parallel transported at every step — yet it returns pointing in a different direction. The angle of rotation equals the area of the spherical triangle you traversed.
+
+This is no coincidence. The Gauss-Bonnet theorem, in its local form, states that the holonomy angle around any closed loop equals the integral of the Gaussian curvature over the enclosed region. On a unit sphere, where K equals one everywhere, the holonomy angle simply equals the enclosed area. This is a profound connection — the local curvature determines the global behavior of parallel transport.
+
+On a flat surface, K is zero everywhere, so the holonomy is always zero. Vectors transported around any loop return unchanged. This is the familiar Euclidean intuition that parallel lines stay parallel.
+
+The parallel transport equation is elegant: the covariant derivative of V along the curve gamma equals zero. In coordinates, this becomes a system of ordinary differential equations involving the Christoffel symbols. The connection one-form omega captures all of this — and its exterior derivative gives back the curvature, closing the circle between local and global geometry.
+
+Explore the Spherical Triangle Holonomy demo to see this relationship firsthand. Adjust the triangle vertices and watch the holonomy angle match the spherical excess. Then use the Holonomy Calculator to compare loops in regions of positive, negative, and zero curvature.

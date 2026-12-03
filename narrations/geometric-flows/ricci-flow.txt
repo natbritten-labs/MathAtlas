@@ -1,0 +1,13 @@
+Welcome to Ricci Flow — the geometric flow that proved the Poincare conjecture.
+
+While mean curvature flow deforms the shape of a surface sitting in space, Ricci flow is fundamentally different. It deforms the intrinsic geometry — the metric itself — of a Riemannian manifold. The equation is partial g over partial t equals negative two times the Ricci curvature tensor. Where curvature is positive, the metric shrinks. Where curvature is negative, the metric expands. The effect is to smooth out variations in curvature over time.
+
+Richard Hamilton introduced Ricci flow in 1982 and immediately proved a stunning result: any closed three-manifold with positive Ricci curvature is diffeomorphic to the three-sphere. His idea was bold — start with any Riemannian metric on the manifold, run Ricci flow, and hope the geometry converges to something recognizable.
+
+On surfaces — two-dimensional manifolds — Ricci flow simplifies beautifully. The Ricci tensor is proportional to the metric, so the equation becomes partial g over partial t equals negative R times g, where R is the scalar curvature. Under normalized Ricci flow, which preserves the total area, the curvature R evolves toward a constant. This is essentially a proof of the uniformization theorem.
+
+The result depends on the topology. On the sphere, genus zero, Ricci flow drives the curvature to a positive constant — the round sphere. On the torus, genus one, curvature flows to zero — a flat metric. On higher genus surfaces, genus two or more, curvature flows to a negative constant — hyperbolic geometry. In each case, the Gauss-Bonnet theorem constrains the total curvature: the integral of R over the surface equals eight pi times one minus the genus, since the scalar curvature is twice the Gaussian curvature.
+
+Think of Ricci flow as a geometric heat equation. Just as the ordinary heat equation smooths temperature by moving heat from hot to cold, Ricci flow smooths geometry by redistributing curvature. High-curvature bumps shrink, low-curvature valleys expand, and the metric converges toward uniformity.
+
+Watch the conformal factor heatmap smooth out in the demo. What starts as a bumpy, irregular geometry gradually settles into a uniform state — the canonical geometry dictated by the topology.

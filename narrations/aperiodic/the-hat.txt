@@ -1,0 +1,11 @@
+In November twenty twenty-two, David Smith, an amateur working at his kitchen table in Yorkshire, cut out copies of a thirteen-sided shape and found he could not make them repeat. He had no proof, and he was not a mathematician. He emailed Craig Kaplan. By March twenty twenty-three, Smith, Joseph Samuel Myers, Kaplan and Chaim Goodman-Strauss had a proof, and a question open since nineteen sixty-one was closed.
+
+The shape is not exotic. Take a hexagonal tiling and draw, in every hexagon, the three lines through opposite edge midpoints. Each hexagon falls into six kites, with angles of sixty, ninety, a hundred and twenty, and ninety degrees. A shape made of these kites is called a polykite, and the hat is eight of them, spanning three hexagons and centred on none.
+
+Eight quadrilaterals glued edge to edge would normally leave more than thirteen sides on the outside. The hat has thirteen because one pair of kite edges ends up in a straight line and merges into a single side of length two. The other twelve come in two classes: six of length one, and six of length the square root of three. Every interior angle is a multiple of thirty degrees, and four of them exceed a hundred and eighty, so the tile is emphatically not convex. The notches are what let it interlock in so many different ways.
+
+The area is exactly eight kites — eight times the square root of three — checked by a shoelace sum over whole-number coordinates rather than measured.
+
+The hat is also chiral. No rotation carries it onto its mirror image. There are twelve directions a polykite edge can take and thirteen edges to start a comparison from, which is a hundred and fifty-six ways to line the two shapes up, and every one leaves at least one edge disagreeing. So a tiling of hats is forced to use both handednesses.
+
+Finding it was a search. There are eight hundred and seventy-one distinct eight-kite shapes, counted up to rotation, reflection and position. Exactly one of them does what this one does, and a retired print technician found it with scissors.

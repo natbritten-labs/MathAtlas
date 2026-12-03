@@ -1,0 +1,15 @@
+The Sylow theorems are among the most powerful results in finite group theory. Where Lagrange's theorem tells you that subgroup orders must divide the group order, the Sylow theorems go further: they guarantee that subgroups of certain prime-power orders actually exist, constrain how many there can be, and reveal that they are all related by conjugation.
+
+Let us state the three theorems. Fix a prime p and a finite group G of order n. Write n as p to the k times m, where p does not divide m. A Sylow p-subgroup is a subgroup of order p to the k -- the largest power of p that divides the group order.
+
+Sylow's First Theorem says: a Sylow p-subgroup always exists. This is remarkable. Lagrange tells you that if a subgroup exists, its order divides n. But the converse of Lagrange is false -- not every divisor of n corresponds to a subgroup. The Sylow theorems say that for prime-power divisors, existence is guaranteed.
+
+Sylow's Second Theorem says: all Sylow p-subgroups are conjugate to each other. If P and Q are both Sylow p-subgroups, then there exists an element g in G such that g P g inverse equals Q. They are the "same subgroup in different positions." The conjugacy demo animates this: watch one Sylow subgroup transform into another via conjugation.
+
+Sylow's Third Theorem constrains the count. Let n sub p be the number of Sylow p-subgroups. Then n sub p divides m (the non-p part of the group order), and n sub p is congruent to 1 modulo p. These two conditions together often pin down n sub p exactly.
+
+For example, consider S3 with order 6 equals 2 times 3. The Sylow 2-subgroups have order 2, and there must be 1 or 3 of them (divides 3, congruent to 1 mod 2). In fact there are 3, corresponding to the three transpositions. The Sylow 3-subgroup has order 3, and there must be exactly 1 (divides 2, congruent to 1 mod 3). That unique Sylow 3-subgroup is the rotation subgroup, and being unique makes it automatically normal.
+
+This last observation is key: if n sub p equals 1, the unique Sylow p-subgroup is normal. This gives a powerful tool for proving groups are not simple, which is essential in the classification of finite groups. If you can show that some Sylow count must be 1, you have found a normal subgroup.
+
+Try the Sylow subgroup finder to highlight Sylow subgroups on Cayley diagrams, then verify the counting constraints interactively for different groups and primes.

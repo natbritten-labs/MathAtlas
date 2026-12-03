@@ -1,0 +1,15 @@
+Welcome to Inverse Galois and Frontiers — where the classical theory opens into modern research.
+
+The inverse Galois problem asks a natural question: given any finite group G, does there exist a polynomial over Q whose Galois group is exactly G? This is the reverse of the usual problem, where you start with a polynomial and compute its Galois group.
+
+For many groups, the answer is yes and explicit polynomials are known. Every cyclic group Z mod n Z is realized by cyclotomic polynomials. Every symmetric group S n is realized by the generic degree-n polynomial — in fact, a "random" polynomial over Q almost always has Galois group S n. Every dihedral group, every alternating group, and many sporadic simple groups have known realizations. But the problem remains open in full generality. Browse the catalog in the Inverse Galois Explorer.
+
+Moving beyond finite extensions, the p-adic numbers offer a different perspective on algebraic number theory. The p-adic integers Z sub p complete the integers with respect to a metric where "close" means "congruent modulo a high power of p." In the 2-adic metric, the numbers 1 and 1 plus 2 to the 10th are extremely close, while 1 and 2 are far apart, because their difference is 1, which has 2-adic absolute value one.
+
+The p-adic integers have a fractal structure: p residue classes, each subdivided into p sub-classes, recursively to infinite depth. Visualize this in the p-adic Number Visualizer by selecting a prime and zooming into nested discs. The ultrametric property — where every triangle is isosceles — gives this space a totally disconnected topology unlike anything in real analysis.
+
+At the summit of the theory stands the absolute Galois group, Gal of Q-bar over Q — the automorphism group of the algebraic closure of the rationals. This is a profinite group: the projective limit of all finite Galois groups over Q. It has the cardinality of the continuum, yet its structure encodes essentially all arithmetic information about the rational numbers.
+
+The Absolute Galois Preview shows how this limit works. Each level displays a finite Galois extension and its group, connected to the level below by a surjective map. As you zoom in, adding more extensions, the groups grow rapidly in size and complexity — hinting at the vast structure of the full absolute Galois group.
+
+Understanding this group is one of the deepest goals of modern mathematics. The Langlands program, sometimes called a grand unified theory of mathematics, seeks to relate representations of the absolute Galois group to objects in number theory, geometry, and mathematical physics. Galois theory, born from the quest to solve polynomial equations, continues to drive research at the frontier of mathematics.

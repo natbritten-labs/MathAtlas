@@ -1,0 +1,11 @@
+Mathematical induction is the technique for proving statements about all natural numbers. The idea is like a line of dominoes: knock down the first one, and prove that each domino knocks down the next. Then all of them fall.
+
+Formally, to prove that P of n holds for all n greater than or equal to 1, you do two things. First, the base case: prove P of 1 directly. Second, the inductive step: assume P of k is true for some arbitrary k, and prove that P of k plus 1 follows. Once both pieces are in place, P of n holds for every natural number.
+
+The domino demo animates this beautifully. Watch the base case topple domino 1, and the inductive step create the chain reaction. Without the base case, the chain has no starting point. Without the inductive step, the chain breaks. You can actually "prove" false statements if you skip either piece -- the demo shows what goes wrong.
+
+The sum formula demo gives a geometric proof of the classic identity: 1 plus 2 plus dot dot dot plus n equals n times n plus 1 over 2. The visual makes the inductive step intuitive. Adding the next row extends the staircase pattern, and the inductive hypothesis tells you the area of what you already have.
+
+In the proof builder demo, you construct a complete induction proof step by step. The critical move is always the same: find a way to express P of k plus 1 in terms of P of k plus something manageable. If your proof of P of k plus 1 never references the inductive hypothesis P of k, something has gone wrong -- you are not actually using induction.
+
+Induction is the right tool for sum formulas, inequalities, divisibility properties, recursive definitions, and any claim about "all natural numbers greater than or equal to some starting value." It is one of the most frequently used proof techniques in all of mathematics.

@@ -1,0 +1,11 @@
+Sequences are the fundamental building blocks of analysis. A sequence of real numbers is simply a function from the natural numbers to the reals, and the central question is: does the sequence converge?
+
+The epsilon-N definition makes convergence precise. A sequence a sub n converges to a limit L if for every epsilon greater than zero, there exists a natural number N such that for all n greater than or equal to N, the absolute value of a sub n minus L is less than epsilon. In plain language: no matter how tight a band you draw around L, eventually all terms of the sequence land inside it and stay there. The interactive demo lets you drag epsilon and watch how the required N responds.
+
+Different sequences converge at very different rates. The geometric sequence one over two to the n converges to zero exponentially fast. The sequence one over n converges much more slowly. Both satisfy the epsilon-N definition, but the N required for a given epsilon can differ enormously.
+
+Not all sequences converge, of course. Sequences can diverge in three main ways: by growing without bound, like the sequence n; by oscillating without settling, like negative one to the n; or by wandering chaotically within bounds, like the sequence of digits of pi. Each failure mode violates the epsilon-N definition in its own way.
+
+The Monotone Convergence Theorem provides a powerful sufficient condition. It states that every bounded monotone sequence converges. An increasing sequence that is bounded above must have a limit -- namely, the supremum of its range. This theorem relies crucially on the completeness of the reals. In the rationals, a bounded increasing sequence can approach an irrational gap and fail to converge within the rationals.
+
+The Bolzano-Weierstrass theorem goes further. It says that every bounded sequence, monotone or not, has a convergent subsequence. The proof uses the bisection method: repeatedly halve the interval and select terms from the more populated half. The nested interval property guarantees that this process converges. Bolzano-Weierstrass connects boundedness to convergence at a deep level and is equivalent to completeness of the reals.

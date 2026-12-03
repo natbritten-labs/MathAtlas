@@ -1,0 +1,13 @@
+Pick up a scrambled Rubik's Cube and you are holding a piece of abstract algebra. Every twist you make is an element of a mathematical group, and the whole puzzle obeys four simple rules. This lesson lets you test each rule with your own hands.
+
+A group is a collection of things together with a way of combining any two of them. For the cube, the things are move sequences, and combining two sequences just means doing one and then the other. For a collection to count as a group, four properties have to hold: identity, inverses, closure, and associativity.
+
+Start with identity. The identity demo shows the solved cube and a do-nothing move, the empty sequence. Apply a random move, then apply the identity, and nothing changes. Every group has exactly one element like this, and for the cube it is the solved state, the place where every position begins.
+
+Next, inverses. Pick a move in the inverse demo and apply it, then apply its inverse. R turns the right face clockwise, and R prime turns it back counterclockwise. R two, a half turn, is its own inverse: do it twice and you are home. Because every single move can be undone, every scramble can be undone too. Reverse the sequence and invert each move, and you return to where you started.
+
+Closure is the reason you cannot break the cube by twisting it. In the closure demo, pile on as many moves as you like. The result is always another legal cube position. Combining two elements of the group never takes you outside the group.
+
+Finally, associativity. Choose three moves, A, B, and C, and compare doing A and B first, then C, against doing A, then B and C together. The cube ends up in exactly the same state. Order matters a great deal on the cube, but grouping never does, which is why we can write a long algorithm as a plain string of letters without any parentheses.
+
+Those four properties are all it takes. Every surprising thing the cube does, from its staggering number of positions to the algorithms speedcubers memorize, grows out of these rules.

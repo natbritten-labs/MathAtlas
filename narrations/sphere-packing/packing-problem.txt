@@ -1,0 +1,13 @@
+Scatter a handful of identical coins across a table and push them together until nothing more will fit. Part of the table is covered in metal and part of it is bare wood, and the fraction covered is the density of the arrangement. How large can that fraction be made?
+
+It sounds like something you settle in an afternoon with graph paper. It is not. The answer for circles in the plane is pi over the square root of twelve — about ninety point six nine percent — and the first complete proof did not arrive until 1940.
+
+Two things make it hard, and both survive into every higher dimension. The first is that density is not obviously well defined for an infinite arrangement: you have to measure through a finite window, and the answer depends on the window. Centre a tiny one on a single circle and it reports a hundred percent; widen it and the figure lurches between eighty six and ninety one. Only in the limit does a real number emerge.
+
+The second difficulty is deeper. Finding a good packing is a construction. Ruling out every conceivable arrangement is a proof about all constructions at once.
+
+The winning arrangement is easy to describe. Put circles on a square grid and each touches four others, filling pi over four, about seventy eight and a half percent. Shift every second row sideways by one radius so the circles drop into the hollows below, and each one now touches six.
+
+There is a lovely way to see why nothing does better. Give every circle the territory closer to its own centre than to any other. Those cells tile the plane with no gaps, so the density of the packing is an average of circle area over cell area — and no tile that contains a circle can be smaller than the regular hexagon. Axel Thue announced that in 1890 with a gap in his argument; Laszlo Fejes Toth closed it fifty years later.
+
+Fifty years to remove the word lattice from a statement about coins on a table. That is a fair warning about what the same question costs for spheres.

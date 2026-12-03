@@ -1,0 +1,11 @@
+In the 1950s physicists could fire slow neutrons at a heavy nucleus and measure, one by one, the energies at which it absorbed them. Each resonance is an excited state of a nucleus with a couple of hundred nucleons in it, and experiments produced them by the dozen: long, precise lists of numbers theory could not touch.
+
+The reason is worth being blunt about. Predicting a resonance energy means finding an eigenvalue of the nucleus's Hamiltonian, which acts on a space whose dimension counts the ways two hundred fermions can be arranged among their states. That number is astronomical. Worse, even with unlimited computing you would need the matrix entries, and the force between nucleons was not known well enough to write them down.
+
+Wigner's response was to stop. Not to approximate the Hamiltonian better, but to give it up entirely and ask a different question: if I knew nothing about this matrix except its symmetry, what could I still predict?
+
+Replace the nuclear Hamiltonian with a matrix of random numbers. Not as an approximation — nobody claims the nucleus has random matrix elements. The claim is statistical: a nucleus is one draw from an ensemble of complicated systems, and a property shared by almost every member will be shared by the nucleus.
+
+That trade changes what counts as a prediction. You give up on where the levels are; no theory of this kind will tell you the energy of any particular resonance. What you get in exchange is the pattern the levels make. The nuclear force respects time reversal, so the Hamiltonian is real symmetric, which fixes beta equals one and the spacing law with nothing left to tune. Wigner presented it at a conference on neutron physics in Gatlinburg, Tennessee, in 1956. Measured neutron resonance spacings in heavy nuclei, pooled across many isotopes, do follow that curve — an experimental result, cited here rather than reproduced.
+
+Why does throwing away the physics work? Complication is itself a kind of averaging. When eigenstates involve every degree of freedom at once, the matrix elements stop leaving a fingerprint on local statistics, and what survives is only what complication cannot wash out. The symmetries. Nothing in that argument mentions nuclei at all.

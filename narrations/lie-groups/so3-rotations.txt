@@ -1,0 +1,13 @@
+Welcome to SO(3) and 3D Rotations — one of the most important Lie groups in all of mathematics and physics.
+
+Every rotation in three dimensions is determined by an axis — a unit vector through the origin — and an angle of rotation around that axis. This axis-angle representation maps naturally to a solid ball of radius pi, where the direction from the center gives the axis and the distance gives the angle. The interactive Axis-Angle Explorer lets you drag the axis on a unit sphere and adjust the angle to see how rotations work.
+
+Euler angles provide an alternative parametrization, decomposing any rotation into three successive rotations around coordinate axes. But Euler angles suffer from a fundamental flaw: gimbal lock. When the middle angle beta approaches pi over 2, two gimbal rings align, and a degree of freedom is lost. This is not just a mathematical curiosity — it caused real problems for the Apollo spacecraft's navigation system. The gimbal lock demo lets you watch the degrees of freedom drop from three to two as the rings align and flash red.
+
+Gimbal lock is actually a topological obstruction. No three-parameter smooth parametrization of SO(3) can avoid singularities, because SO(3) is not homeomorphic to three-dimensional Euclidean space. This is one reason quaternions, which we will study next, are so valuable — they use four parameters to avoid the singularity entirely.
+
+A crucial property of 3D rotations is non-commutativity. Unlike rotations in 2D, the order matters: rotating first around the x-axis, then the y-axis gives a different result than rotating first around y, then around x. The interactive demo shows this by applying two rotations in both orders side by side, with a glowing error vector showing the angular distance between the two results.
+
+Rodrigues' rotation formula gives a closed-form expression for rotating a vector v by angle theta around axis k: v prime equals v cosine theta plus k cross v times sine theta plus k times k dot v times the quantity one minus cosine theta. The three color-coded vector components animate as theta sweeps, showing how each term contributes.
+
+Finally, SLERP — Spherical Linear Interpolation — traces a geodesic between two rotations, giving perfectly smooth constant-speed interpolation. Compare it with naive linear interpolation to see why SLERP is the standard in computer graphics and robotics.

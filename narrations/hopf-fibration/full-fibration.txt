@@ -1,0 +1,11 @@
+Now we're ready for the main event — seeing the full Hopf fibration with many fibers rendered simultaneously.
+
+Each fiber is colored by the position of its base point on the two-sphere. Longitude determines the hue — red, orange, yellow, green, blue, violet as you sweep around the equator. Latitude determines the brightness — darkest near the north pole, growing steadily lighter toward the south pole. The result is a rainbow of interlocking circles that reveals the deep structure of the three-sphere.
+
+Increase the density slider and watch what happens. At low density, you see individual circles floating in space. At medium density, you start to see how they organize into bands and surfaces. At high density, the torus structure becomes unmistakable — you can see the nested family of donut shapes that together fill the entire three-sphere.
+
+Orbit around the scene slowly. From certain angles, the fibration looks like a swirling vortex. From others, it looks like a stack of nested rings. Every viewpoint reveals something different, and that's part of what makes this object so captivating.
+
+The fibers never intersect — they can't, because each point of the three-sphere belongs to exactly one fiber. Yet they're packed together seamlessly, filling every corner of the space. This is the defining property of a fiber bundle: a space decomposed into a continuous family of identical pieces.
+
+The Clifford torus is especially worth studying. Set the latitude to ninety degrees in the bottom demo to isolate the equatorial fibers. This single torus divides the three-sphere into two perfectly congruent solid tori — mirror images of each other. It's one of the most elegant decompositions in geometry, and you can see it right here.

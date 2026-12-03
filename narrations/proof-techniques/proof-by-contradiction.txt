@@ -1,0 +1,9 @@
+Proof by contradiction, also known as reductio ad absurdum, is one of the most powerful indirect proof techniques. Instead of proving a statement P directly, you assume its negation -- that P is false -- and show this assumption leads to a logical impossibility. Since mathematics cannot tolerate contradictions, the assumption must be wrong, and P must be true.
+
+The logic flow demo visualizes the structure: assume not-P, derive consequences step by step, reach something impossible, and conclude P. The contradiction must be genuine -- something logically impossible like X and not-X being simultaneously true, or 0 equaling 1. Simply getting a surprising or counterintuitive result is not enough.
+
+The most famous example is proving that the square root of 2 is irrational. Assume the opposite: suppose root 2 equals a over b in lowest terms. Squaring both sides gives 2 equals a squared over b squared, so a squared equals 2 b squared. This means a squared is even, which forces a to be even. Write a equals 2c. Substituting gives 4 c squared equals 2 b squared, so b squared equals 2 c squared, meaning b is also even. But if both a and b are even, the fraction a over b was not in lowest terms -- contradicting our assumption. The demo traces each step of this argument interactively.
+
+Euclid's proof that there are infinitely many primes follows the same pattern. Assume there are only finitely many primes: p1, p2, up to pk. Form the number N equals p1 times p2 times dot dot dot times pk, plus 1. No prime on the list divides N, since dividing by any of them leaves remainder 1. But N must have some prime factor -- so there exists a prime not on our list, contradicting the assumption that we listed them all.
+
+Contradiction is the technique of choice for non-existence, irrationality, and infinitude -- statements where a direct proof has no natural starting point, but the negation gives you concrete objects to manipulate until they self-destruct.

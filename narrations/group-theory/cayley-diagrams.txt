@@ -1,0 +1,15 @@
+A Cayley diagram is the most powerful visual tool in group theory. Named after the nineteenth-century mathematician Arthur Cayley, it encodes the entire structure of a group in a single picture.
+
+Here is how it works. Draw one node for each group element. Choose a set of generators -- elements that, through repeated composition, produce every element of the group. For each generator, draw a colored arrow from every node to the node you reach by multiplying on the right by that generator. For example, if r is a generator, draw a teal arrow from element g to the element g times r.
+
+Start from the identity node. Following one teal arrow takes you to r. Following another takes you to r squared. For a cyclic group like Z6, following the single generator's arrows traces out a circle of six nodes -- you return to the identity after six steps.
+
+The diagram builder demo animates this construction using breadth-first search. It starts with just the identity node, then discovers new elements by applying each generator. Watch the diagram grow node by node, edge by edge. The order in which elements are discovered reveals the group's structure.
+
+Different groups produce strikingly different diagrams. Cyclic groups form simple circles. The Klein four-group V4 forms a rectangle with two colors of edges. The dihedral group D3 looks like a triangle with spokes connecting opposite sides. The quaternion group Q8 has a complex three-dimensional feel even drawn in two dimensions.
+
+The Cayley diagram explorer lets you browse a gallery of pre-built diagrams. Click any node to highlight its outgoing edges -- these show what happens when you multiply that element by each generator. The element's label appears in cycle notation, and you can see its order.
+
+The path tracer demo lets you type a word in the generators and watch it trace a path through the diagram. Type "r r r" in S3 and watch the path loop back to the identity -- because r cubed equals e. Type "s s" and it loops back immediately -- because s squared equals e. Type "r s r s" and discover whether it returns to e.
+
+Two different words can lead to the same node. This means those words represent the same group element. The equations these equal paths imply are called relations. A group is completely determined by its generators and relations -- this is called a presentation. For D3, the presentation is: r cubed equals e, s squared equals e, and s r s equals r inverse.

@@ -1,0 +1,15 @@
+Joseph Fourier invented his series to answer a practical question: how does heat spread through a metal bar? This lesson lets you watch his answer play out.
+
+Start with the spike preset. You'll see a narrow white-hot point on a long metal bar, with its ends sitting in ice baths. Press play. The spike sags almost at once, spreading into a broad, dull red hump that slowly fades. Behind the bar, a 3D surface grows back in time, so you can see the whole history at a glance: a tall ridge at the front that collapses fast, then a long, low hill.
+
+Now look at the bars underneath. They're the Fourier modes of the starting temperature, the amounts of each sine wave you'd need to build it. Fourier's discovery was that sine waves are the shapes the heat equation leaves alone. A single sine never changes shape as it cools. It just shrinks, and the rate it shrinks depends on the square of its frequency. Mode ten cools a hundred times faster than mode one. So watch the right-hand end of the spectrum: the high modes melt away first, and only the lowest few survive. That's why sharp detail always dies first, and broad warmth lingers.
+
+Because each mode just shrinks by its own factor, the demo doesn't simulate anything step by step. It evaluates Fourier's exact formula, which is why you can scrub time backwards and forwards freely.
+
+Next, drag across the top panel to paint your own profile. Try two separate hot spots, or a jagged zig-zag, and see how quickly the jaggedness goes.
+
+Then switch the ends from ice baths to insulation. Now no heat can escape, and the allowed waves change from sines to cosines. Cosines include a flat, constant term that never decays. That's the average temperature, and the bar settles to it while the total heat stays at one hundred percent.
+
+The same equation describes dye spreading in water and chemicals moving through cells. Gaussian blur in a photo editor is diffusion too.
+
+When Fourier presented this, Lagrange objected that a sharp step could never be built from smooth sine waves. Load the step preset and look closely at the start: those tiny ripples near the edge are part of the subtle answer, and sorting it out helped create modern analysis.

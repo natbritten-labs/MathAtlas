@@ -1,0 +1,9 @@
+Everything you have learned in this module shows up in the real world. This gallery connects the theory to four applications from completely different fields.
+
+The SIR epidemic model divides a population into susceptible, infected, and recovered groups. Three differential equations describe how people move between these compartments. The key parameter is R zero, the basic reproduction number: the average number of new infections caused by a single infected person. When R zero is greater than one, the epidemic spreads. When it is less than one, it dies out. Adjust the infection rate and recovery rate and watch the epidemic curve flatten or spike. The phase portrait shows the trajectory through S-I space, and you can see how herd immunity emerges as the susceptible population is depleted.
+
+The RLC circuit demo reveals a beautiful mathematical coincidence. The equation for charge in a circuit with an inductor, resistor, and capacitor is L q double prime plus R q prime plus q over C equals V of t. This is exactly the spring-mass equation with different letters. Inductance plays the role of mass, resistance plays the role of damping, and one over capacitance plays the role of the spring constant. The same three damping regimes appear: underdamped, critically damped, and overdamped.
+
+The orbital mechanics simulation shows the two-body problem. A small mass orbits a large one under gravity, and the shape of the orbit depends on the total energy. Negative energy gives a bound elliptical orbit. Zero energy gives a parabolic escape trajectory. Positive energy gives a hyperbolic flyby.
+
+The chaotic double pendulum ties everything together. Two connected pendulums, derived from the Lagrangian, produce beautifully unpredictable motion. Give it a small push and it swings predictably. Give it a large push and it tumbles through chaotic trajectories that never repeat.

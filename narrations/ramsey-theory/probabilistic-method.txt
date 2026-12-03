@@ -1,0 +1,11 @@
+By the 1940s the upper bound on the diagonal Ramsey number was a decade old: Erdos and Szekeres had shown it was less than four to the k. The lower bound was in a different state entirely. To prove it large you must exhibit a colouring of a large complete graph with no monochromatic clique of size k, and building one by hand is hopeless immediately. The best anyone had was quadratic.
+
+In 1947 Paul Erdos published a three-page paper containing an argument that takes about half of one. He did not build a colouring. He flipped a coin for every edge and computed the average number of monochromatic cliques. If that average is below one, some colouring must have zero — you cannot have every outcome above the mean. The bound that fell out was that R of k comma k exceeds two to the k over two, exponentially better than anything constructed before, and never improved in shape since.
+
+The whole argument is three moves. Count the ways the colouring could fail. Work out how likely each failure is. Add them up. If the total is under one, the failures cannot cover every outcome, so something dodges all of them.
+
+The technique mattered more than the theorem. Proving an object exists by showing a random one has a positive chance of being it is now called the probabilistic method, and it runs through combinatorics, computer science, coding theory and discrete geometry. It began here, as a remark about parties.
+
+The experiment Erdos never had to run bears him out. Colour every edge by an independent coin flip and the result is clean nearly every time below the crossing point, and essentially never at twice it. The collapse is sharp, and it lands where the arithmetic says it should. The proof describes the typical colouring, not a lucky one.
+
+And now the embarrassment. Those good colourings are the overwhelming majority. Ask for one explicitly and mathematics has no answer. Eighty years of work on explicit constructions has produced beautiful objects, none of which reaches what a coin flip reaches in a single line — and closing that gap is the most quoted open problem in the subject.

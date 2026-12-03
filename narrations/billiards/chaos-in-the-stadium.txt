@@ -1,0 +1,11 @@
+Take a circular table, cut it in half, and push the halves apart, joining them with two straight sides. You have built a stadium. The rule of the game has not changed at all, and yet everything about the motion has.
+
+In the first demo, two balls start a billionth of the table's width apart, moving in the same direction. In the ellipse they drift apart slowly and steadily. In the stadium the gap multiplies by about the same factor every moment, and within a few dozen bounces the two balls have nothing to do with each other. On the chart below, that shows up as a straight line climbing a logarithmic scale. This is sensitive dependence on initial conditions, the signature of chaos.
+
+Where does it come from? Yakov Sinai showed in 1970 that walls curving inward, like the disc in the middle of his table, scatter nearby paths apart. Everyone expected outward-curving walls to focus paths together instead. Leonid Bunimovich discovered that focusing walls can cause chaos too, as long as the beam has room to pass through its focus and spread out again. The straight sides of the stadium give it exactly that room.
+
+The second demo releases thousands of balls from one tiny spot, all moving almost the same way. In the ellipse they stay in a tidy band. In the stadium they smear out until the whole table is evenly filled. This is mixing, and it is why billiards are a model for a gas in a box. Boltzmann assumed that a gas explores all its states evenly, and proving that for hard balls took most of the twentieth century.
+
+Look at the mushroom too. Balls released in its stem spread chaotically, yet they can never enter the orderly orbits circling in the cap. One table, holding order and chaos side by side.
+
+The last demo returns to Birkhoff's portrait. Where orderly tables drew curves, a single chaotic orbit sprays dots across everything. Click to launch your own, and watch the spray.

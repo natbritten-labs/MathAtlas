@@ -1,0 +1,9 @@
+At the very top of a smooth hill, the ground is level. That simple fact is the key to a huge family of problems. Whenever you want the biggest, the smallest, the cheapest or the fastest, write the quantity as a function, and look for the places where its derivative is zero. In this lesson, that idea folds a box, rescues a swimmer, and catches speeding drivers.
+
+In the first demo, you cut a square from each corner of a sheet of card and fold up the sides to make an open box. Cut too little and you get a shallow tray. Cut too much and you get a narrow chimney. Scrub the cut and watch the volume rise and fall on the graph beside the box. At the peak, the pink tangent line goes flat. Press find the best box, and the cut slides to the exact answer from the quadratic formula. For a square sheet, it is always one sixth of the side.
+
+The second demo is a lifeguard on a beach. Running on sand is fast, swimming is slow, so the straight line to the swimmer is not the quickest route. It pays to run further along the beach and swim less. Drag the entry point and watch the total time on the lower graph. At the minimum, two ratios agree: the sine of each angle divided by the speed in that part of the trip. That is Snell's law, the same law that bends light as it passes into water. Press race the routes to watch all four paths compete.
+
+The third demo is the mean value theorem. Drag the endpoints, and the yellow secant line shows the average rate of change. Somewhere in between, a pink tangent runs exactly parallel to it. Read it as a car trip: if your average speed between two toll booths was over the limit, then at some moment your speedometer said so. Then try the absolute value preset, where a corner breaks the promise.
+
+Level ground at the top, and an average that is always achieved: two small ideas that do a lot of work.

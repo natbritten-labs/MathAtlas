@@ -1,0 +1,11 @@
+Scatter forty points at random along a line and you get knots and bald patches. That is not bad luck, it is what random means. Each point is placed without regard for the others, so nothing stops two landing almost on top of each other. The most likely gap between neighbours is zero.
+
+The eigenvalues of a random matrix are as random as anything in mathematics, and they do not behave like this. They space themselves out. Two of them almost never sit close together, the gaps come in a narrow band around the average, and the arrangement looks combed rather than sprinkled. Level repulsion is the name for it.
+
+Collect every gap, rescale so the mean is one, and pile them into a histogram. For independent points the answer is a decaying exponential, highest at zero, with no structure in it. For a real symmetric matrix the answer is Wigner's surmise, which starts at zero, rises to a hump near eight tenths of the mean spacing, and falls away faster than an exponential.
+
+Why should small gaps be rare? The answer is in the smallest case. For a two-by-two real symmetric matrix the gap between the eigenvalues is a distance — the distance from the origin in a plane whose coordinates are the difference of the diagonal entries and twice the off-diagonal entry. To close the gap you must land on one single point of that plane. Two conditions, not one.
+
+Near collisions therefore occupy a small disc rather than a strip, so the chance of a gap below s falls like s squared and the density rises linearly from zero. That linear rise is the entire content of the exponent beta equals one. Let the off-diagonal entry be complex and three quantities must vanish together instead, the density rises like s squared, and beta equals two.
+
+Repulsion works at the other end too: eigenvalues that cannot huddle also cannot leave a hole. In runs of forty, independent points open a gap wider than three mean spacings over ninety percent of the time; eigenvalues manage it about four percent of the time. That second number has no closed form behind it. It is measured. Everything else in this subject comes out of this one behaviour.

@@ -1,0 +1,13 @@
+Welcome to Parametric Surfaces — where we extend the ideas of curves into two dimensions.
+
+A parametric surface is a two-dimensional sheet living in three-dimensional space, defined by a function S of u and v that gives x, y, and z coordinates. The parameters u and v serve as coordinates on the surface, much like latitude and longitude on the Earth. As u and v vary, they trace out the entire surface.
+
+At each point, the partial derivatives S sub u and S sub v are vectors tangent to the surface. S sub u points in the direction of increasing u, along what we call the u-curves. S sub v points in the direction of increasing v, along the v-curves. Together, these two vectors span the tangent plane — the best flat approximation to the surface at that point.
+
+The surface normal N is perpendicular to both tangent vectors, computed as S sub u cross S sub v, then normalized to unit length. This normal determines the "outward" direction at each point, at least for surfaces that are orientable.
+
+Any tangent vector at a point can be written as a linear combination a times S sub u plus b times S sub v. So S sub u and S sub v form a natural basis for the tangent space — though not necessarily an orthogonal one. How these basis vectors stretch, compress, and angle relative to each other is precisely what the first fundamental form will quantify in the next lesson.
+
+The interactive Surface Parametrization demo shows how the u-v coordinate grid maps onto different surfaces. Cyan lines trace constant v, magenta lines trace constant u. Notice how the grid can stretch and compress — on a sphere near the poles, the grid lines bunch together, reflecting the distortion of the parametrization.
+
+In the Tangent Plane Explorer, click anywhere on a surface to see the tangent plane materialize at that point, with the partial derivative vectors S sub u in cyan, S sub v in pink, and the normal N in green. Move the point around and watch how the tangent plane tilts and adjusts to match the local geometry of the surface.

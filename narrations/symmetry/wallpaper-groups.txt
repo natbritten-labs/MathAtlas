@@ -1,0 +1,13 @@
+Welcome to Wallpaper Groups — the complete classification of how patterns can repeat in two dimensions.
+
+A wallpaper group is the symmetry group of a pattern that repeats in two independent directions, tiling the entire plane. One of the great theorems of crystallography, completed by Fedorov in 1891 and independently by Polya in 1924, states that there are exactly 17 distinct wallpaper groups. Every repeating two-dimensional pattern — from bathroom tiles to medieval mosaics to atomic crystal structures — belongs to one of these 17 categories.
+
+The constraint comes from the crystallographic restriction: only 2-fold, 3-fold, 4-fold, and 6-fold rotational symmetries are compatible with translational periodicity. Five-fold and seven-fold symmetric wallpaper patterns are impossible. This is why you never see repeating patterns with perfect pentagonal symmetry — though as we will see in the Penrose tilings lesson, aperiodic patterns can achieve what periodic ones cannot.
+
+Every wallpaper pattern is built on one of five Bravais lattice types: oblique, rectangular, centered rectangular, square, and hexagonal. The lattice determines which symmetries are possible. The oblique lattice, being the most general, supports only p1 and p2. The rectangular lattice adds mirror lines. The square lattice allows 4-fold rotations. And the hexagonal lattice unlocks 3-fold and 6-fold symmetries, supporting the most symmetric group of all: p6m.
+
+The fundamental domain shrinks as symmetry increases. For p1 — translation only — the fundamental domain is a full parallelogram. For p6m — the most symmetric group — it is a tiny triangle, just one-twelfth of the hexagonal unit cell. More symmetry means a smaller domain and more copies per unit cell.
+
+Remarkably, all 17 wallpaper groups appear in the decorative arts of the Alhambra palace in Granada, Spain, created by Islamic artists centuries before the mathematical classification existed.
+
+Use the Wallpaper Painter to draw inside a fundamental domain and watch your design replicate across the plane. Try different groups to see how the same drawing produces dramatically different overall patterns.

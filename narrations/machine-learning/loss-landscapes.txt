@@ -1,0 +1,13 @@
+Welcome to the Machine Learning module — and the place where every machine learning idea actually lives, which is geometry.
+
+Training a model means finding parameters that make some loss function as small as possible. If your model has just two parameters, the loss is a surface drawn over the plane — a landscape with hills, valleys, ridges, and saddles. Training is the act of rolling a ball down that landscape. The math is the geometry of the surface; the algorithm is the rolling rule.
+
+The Loss Surface Explorer demo gives you four surfaces to play with. The elongated bowl is a stretched quadratic — gradient descent zig-zags noisily down the long axis, because the steepest direction is across the valley, not along it. The Rosenbrock banana is a famously hard test case, a narrow curved valley that a careless step shoots straight out of. The saddle is f of x, y equals x squared minus y squared, where the gradient is zero at the origin even though the origin is not a minimum. And Himmelblau's function has four global minima of equal depth — your starting point picks which basin you fall into.
+
+The Optimizer Race demo runs three rules side by side. Gradient descent uses only the first derivative — the gradient — and steps in the direction of steepest descent. Momentum keeps a moving average of past gradients, like a heavy ball with inertia, which damps oscillation and carries you through narrow valleys. Newton's method uses the full Hessian, the matrix of second derivatives, to take the step that would land exactly at the minimum if the surface were quadratic. More information per step, but a matrix to invert each time.
+
+The Saddle Point Explorer makes that geometric information visible. At any point, the eigenvalues of the Hessian classify the local shape. Both positive and you sit in a local minimum. Both negative and it is a maximum. One positive and one negative and you are at a saddle, where one eigenvector direction attracts you and the other pushes you away. Drop the ball exactly on the saddle and gradient descent freezes — the gradient is zero. Drop it slightly off and watch which way it slides.
+
+Finally, the SGD Noise demo shows why machine learning loves randomness. Stochastic gradient descent uses a noisy estimate of the gradient instead of the exact one. That noise is not a bug — it is the feature that lets the optimizer cross ridges and find basins that batch gradient descent would never reach.
+
+Once you see a loss function as a landscape, every optimizer is just a different way of moving across it.

@@ -1,0 +1,11 @@
+Welcome to the Adjoint Representation — where a Lie group acts on its own algebra.
+
+The adjoint representation is the most natural action a Lie group has: it acts on its own Lie algebra. For a group element g, the adjoint map Ad of g sends an algebra element X to g X g inverse — conjugation. This is a linear transformation on the Lie algebra, so Ad gives a homomorphism from the Lie group into GL of g, the group of invertible linear maps on the algebra.
+
+For SO(3), the adjoint action is beautifully simple. Since the Lie algebra of SO(3) is three-dimensional and can be identified with ordinary three-dimensional space, Ad of g simply rotates the algebra by the rotation g itself. The interactive demo shows this: pick a group element and watch the entire Lie algebra, visualized as a grid of arrows, rotate collectively.
+
+The infinitesimal version of the adjoint is the map little ad. For an algebra element X, ad of X acting on Y equals the Lie bracket of X and Y. This is a linear map on the algebra, and for the algebra of SO(3), it creates circular flow lines — particles orbit around the X axis at speeds proportional to their distance from it.
+
+The Killing form is a bilinear form on the Lie algebra constructed entirely from the bracket: B of X and Y equals the trace of ad of X composed with ad of Y. It serves as a natural inner product, though it may not be positive definite. For the algebra of SO(3), the Killing form is proportional to the standard dot product. The Killing form detects an important structural property: a Lie algebra is semisimple if and only if its Killing form is non-degenerate.
+
+Adjoint orbits — the sets of all algebra elements reachable from a given element by the adjoint action — reveal the geometry of the group. For SO(3), which is compact, adjoint orbits are spheres centered at the origin. For SL(2) of the reals, which is non-compact, the orbits are hyperboloids. Compare the two in the demo to see how the group's topology shapes the geometry of its adjoint action.

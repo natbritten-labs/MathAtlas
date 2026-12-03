@@ -1,0 +1,9 @@
+The Well-Ordering Principle states that every non-empty set of positive integers has a smallest element. This sounds almost obvious, but it is logically equivalent to mathematical induction and gives rise to one of the most elegant proof strategies: proof by minimum counterexample.
+
+The idea is straightforward. Suppose you want to prove that a statement P of n is true for all positive integers n. Assume for contradiction that it fails for some n. Then the set of counterexamples -- the positive integers where P fails -- is non-empty. By the Well-Ordering Principle, this set has a smallest element, call it m. Now you know two things: P of m is false, and P holds for every positive integer less than m. Use this combination to derive a contradiction.
+
+The well-ordering visualizer demo lets you explore different subsets of the positive integers and confirm they all have a minimum. It also shows why well-ordering fails for the rationals and the reals. The set of fractions 1 over n has no smallest element -- for any fraction you pick, a smaller one exists.
+
+The minimum counterexample demo walks through a complete proof using this technique. The key step is exploiting the minimality of m. Because m is the smallest counterexample, everything below m satisfies the statement. This gives you a wealth of known-true facts to work with when you analyze m itself. Usually you can show m minus 1 satisfies the statement, and then P of m minus 1 forces P of m to hold as well -- contradicting the assumption that m was a counterexample.
+
+The comparison demo shows the same theorem proved by both induction and the Well-Ordering Principle side by side. The two approaches are logically equivalent: proving one proves the other. WOP is especially useful when the standard inductive step -- proving P of k implies P of k plus 1 -- feels unnatural, but arguing from a minimal failure is clean.

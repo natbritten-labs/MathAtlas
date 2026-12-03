@@ -1,0 +1,9 @@
+Line every wall of a room with perfect mirrors, and light a single candle. Will the light reach every point in the room? Ernst Straus asked this in the 1950s. Light rays bounce exactly like billiard balls, so this is a billiards question, and the answer turns out to be no.
+
+The first demo is the room published by Lionel and Roger Penrose in 1958. Its top and bottom are halves of ellipses. Remember the special property from the first lesson: a ray passing between the foci of an ellipse always bounces back between them. The central corridor opens into each half exactly between the foci, so its light goes in and comes straight back out. The four pockets beyond the foci stay completely black. Drag the candle into a pocket, and now the corridor goes dark instead.
+
+Can a room with only straight walls do the same? For decades nobody knew. In 1995 George Tokarsky built one. The second demo shows a room made by his recipe, with twenty-four walls. Put the candle at P, and the whole room fills with light, including everything around the point Q, but never Q itself. Turn on the laser and aim it along any lattice direction. Every time, it runs into a corner, where a reflection has nowhere to go.
+
+The third demo shows why. The room is built from right isosceles triangles, whose mirror images tile the whole plane. P and Q sit at the same kind of corner. A straight line from one corner of that kind to another always passes through a different kind of corner first, and the room is designed so that every such corner is a dead end in its wall.
+
+How dark can a polygonal room get? In 2016, Samuel Lelièvre, Thierry Monteil and Barak Weiss proved that in any room whose angles are rational, a candle lights every point except finitely many. They called their paper Everything Is Illuminated.

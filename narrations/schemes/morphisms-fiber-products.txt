@@ -1,0 +1,9 @@
+A morphism of schemes is a map of spaces that also pulls functions back. For affine schemes it is nothing more than a ring map running in the opposite direction. What makes it interesting is the fibres.
+
+The first demo projects the parabola y equals x squared down to the y axis. Above a positive value of y the fibre is two points, plus and minus the square root. At y equals zero those two points collide. A set would just record one point, but the scheme theoretic fibre is Spec of k adjoin x modulo x squared, a fat point that remembers there used to be two. Below zero there are no real points at all, but the fibre still isn't empty: it is a single point whose residue field is the complex numbers. Counted properly, every fibre has degree two.
+
+The second demo does the same thing over the integers. The Gaussian integers, Z adjoin i, give a scheme lying over Spec of Z, and the fibre over a prime p is a fibre product. Algebraically that's a tensor product, which works out to the polynomial ring over the field with p elements, modulo x squared plus one. So everything comes down to factoring x squared plus one mod p.
+
+Click the primes and watch three behaviours. Over five, thirteen and twenty nine, x squared plus one splits into two linear factors, the fibre is two points, and p is a sum of two squares: five is two squared plus one squared. Over three, seven and eleven it stays whole, giving one point with a bigger residue field. And over two it becomes x plus one, squared, a fat point exactly like the parabola's at zero. Two is the one ramified prime.
+
+Switch rings to see other rules, and push the counting bound up. Chebotarev's density theorem predicts how often each pattern occurs, and the tally settles onto those numbers: half and half for the quadratic rings, and one sixth, one half and one third for the cube root of two.

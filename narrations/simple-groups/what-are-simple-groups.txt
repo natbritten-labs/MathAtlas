@@ -1,0 +1,11 @@
+Welcome to the Classification of Finite Simple Groups — one of the greatest achievements in all of mathematics. Let's begin with the most fundamental idea: what is a simple group, and why should you care?
+
+In chemistry, every molecule breaks down into atoms. In number theory, every integer breaks down into primes. Group theory has its own version: every finite group breaks down into simple groups. A simple group is one with no normal subgroups except the trivial one and the whole group. There is nothing inside it you can factor out.
+
+The demo on this page lets you see this. Each glowing ball is one element of a group, and the lines join each element to what you get by multiplying it by a generator. Pick A five, and the picture relaxes into a soccer ball with sixty corners. The colors show conjugacy classes, families of elements that the group's own symmetries swap into one another.
+
+Here is the key fact. A normal subgroup is always a union of whole conjugacy classes, including the identity. So tap the classes to build a candidate. For A five, the class sizes are one, twelve, twelve, fifteen, and twenty. Try any combination: thirteen, sixteen, twenty-one, twenty-five, and so on. None of them divides sixty except the whole group. The strip of numbers under the classes shows every possibility at once, and apart from the identity alone and the whole group, every one is crossed out. That is what simplicity looks like.
+
+Now pick S four, with twenty-four elements. Its three double swaps plus the identity make a normal subgroup of size four. Press collapse, and watch each coset of that subgroup fall together into a single ball. Six balls remain, joined in a hexagon: the Cayley graph of the quotient, which is S three. A group that is not simple can always be collapsed like this into something smaller.
+
+Keep splitting a group this way, into a normal subgroup and its quotient, until every piece is simple. The Jordan-Holder theorem says those simple pieces are always the same, however you split. So simple groups really are the atoms of algebra, and the classification says every one of them is cyclic of prime order, alternating, a group of Lie type, or one of twenty-six sporadic groups.

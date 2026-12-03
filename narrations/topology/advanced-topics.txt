@@ -1,0 +1,13 @@
+The fundamental group gave us a powerful invariant, but group presentations are hard to compare. To go further, we bring in surfaces and geometry. Welcome to the frontiers of knot theory.
+
+The first demo is the Seifert Surface Builder. A Seifert surface is an orientable surface whose edge is exactly the knot. Seifert proved in nineteen thirty-four that every knot has one, and his proof is an algorithm you can run. Pick a knot and press Run the algorithm. Arrows give the knot a direction. Then each crossing is cut and reconnected, one at a time, in the only way that keeps the arrows flowing. What's left is a set of separate colored loops called Seifert circles. Each circle is filled with a disk, and circles inside other circles float higher, so the disks never touch. Finally, every crossing comes back as a band with a half twist. The result is one surface, gold on one side and blue on the other, with the knot as its edge.
+
+The readouts count crossings, n, and circles, s. The genus of the surface is n minus s plus one, all over two. For the trefoil, that's one. Now try five two drawn as a braid: six crossings and three circles give genus two, yet the five two knot only needs genus one. The algorithm doesn't always find the simplest surface. Click a crossing of the trefoil to switch it, and you get the unknot, which bounds a plain disk, but the algorithm still builds genus one. You can even draw your own knot.
+
+The Knot Genus Calculator measures the simplest surface. The genus of a knot is the smallest genus of any surface it bounds. It is zero only for the unknot.
+
+Next, press play to turn the pages of a fibered knot. For the trefoil, a whole circle of Seifert surfaces sweeps through space, every one bounded by the knot. After one full turn, each page lands back on itself, but the pink point has moved. Six turns bring it home.
+
+Finally, by Thurston's classification, every knot is a torus knot, a satellite knot, or a hyperbolic knot. Most are hyperbolic, and the figure-eight has the smallest hyperbolic volume, about two point zero three.
+
+In the next lesson we cross over into the natural world.

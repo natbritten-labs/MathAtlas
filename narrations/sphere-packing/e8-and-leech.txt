@@ -1,0 +1,11 @@
+Above three dimensions, sphere packing is almost entirely unsolved. Nobody knows the densest arrangement in four dimensions, or five, or any of the hundreds that follow — with two spectacular exceptions. In dimension eight the answer is a lattice called E eight. In dimension twenty-four it is the Leech lattice. Both were proven optimal in 2016, within a week of each other.
+
+You can reach E eight by being greedy. Start with points on a line, stack copies as tightly as they go to get the hexagonal packing, then stack copies of that into its hollows to get the grocer's stack, and keep nestling the best arrangement you have into a new direction. These are the laminated lattices, and the recipe is so naive it has no business working — yet it keeps producing the best packing anyone knows all the way up to eight.
+
+E eight's shortest vectors number exactly two hundred and forty. There are one hundred and twelve with plus or minus one in two coordinates and zeros elsewhere, and one hundred and twenty eight with plus or minus one half in every coordinate.
+
+Here is what makes it impossible to beat. Pick any one of those two hundred and forty vectors and measure the distance to all two hundred and forty, itself included, and you do not get a spread of values. You get five, identical whichever vector you start from. A packing that rigid leaves a competitor no slack anywhere.
+
+Sixteen dimensions further up sits the Leech lattice, found by John Leech in 1967 while he was thinking about error-correcting codes rather than geometry. Its minimal vectors number one hundred ninety six thousand five hundred and sixty, and they are built directly out of the Golay code. The packing and the code are not analogous. They are the same object.
+
+In 2003 Henry Cohn and Noam Elkies showed that one well-chosen function could bound every packing in a dimension at once, and computed that in dimensions eight and twenty-four such a function had to exist. Nobody could construct it. Thirteen years later Maryna Viazovska built it out of modular forms, and within a week she and four collaborators had dimension twenty-four as well. She received the Fields Medal in 2022.

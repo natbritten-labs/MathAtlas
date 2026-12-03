@@ -1,0 +1,11 @@
+Real analysis begins where calculus leaves off: with the question of what the real numbers actually are and why they behave the way they do. The key property that distinguishes the reals from the rationals is completeness -- every non-empty set bounded above has a least upper bound. This single axiom is the engine behind virtually every theorem in analysis.
+
+One way to construct the reals rigorously is through Dedekind cuts. The idea is elegant: partition the rationals into two sets, a lower set and an upper set, where every element of the lower set is less than every element of the upper set. Each such partition defines a real number. Rational numbers correspond to cuts where one side has an endpoint; irrational numbers correspond to cuts where neither side has an endpoint -- they live in the "gaps" of the rationals.
+
+The completeness axiom, also called the least upper bound property, says that every non-empty subset of the reals that is bounded above has a supremum in the reals. This fails for the rationals: the set of rationals whose square is less than 2 is bounded above but has no rational least upper bound. Completeness is what makes limits work. Without it, sequences could "converge" to gaps that don't exist.
+
+From completeness we derive several fundamental properties. The Archimedean property states that for every real number x, there exists a natural number greater than x. Equivalently, for any positive epsilon, there exists N with 1 over N less than epsilon -- the starting point of every epsilon-N argument in analysis.
+
+The density of the rationals says that between any two distinct real numbers lies a rational number. Surprisingly, the irrationals are also dense. Both sets are woven together so tightly that neither contains any interval, yet together they fill the entire real line.
+
+Finally, the nested interval property provides an alternative characterization of completeness. If you have a sequence of nested closed intervals whose lengths shrink to zero, their intersection contains exactly one point. This powers the bisection arguments used to prove the Bolzano-Weierstrass theorem and the Intermediate Value Theorem. Explore these foundational properties interactively to build the intuition that will carry you through the rest of real analysis.

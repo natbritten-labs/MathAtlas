@@ -1,0 +1,11 @@
+A surface has constant negative Gaussian curvature K equals negative one if, at every point, the surface curves in opposite directions -- like a saddle or a Pringles chip. The pseudosphere, obtained by revolving a tractrix around its asymptote, is the most famous example: every square centimeter of it carries the same intrinsic curvature as the hyperbolic plane.
+
+These surfaces show that hyperbolic geometry is not merely abstract. You can hold it in your hands, crochet it with yarn, or find it ruffling the edges of lettuce leaves.
+
+The pseudosphere visualizer lets you orbit and examine the surface alongside a sphere for comparison. Both are colored by curvature: the pseudosphere is uniformly blue for negative curvature, while the sphere is uniformly red for positive curvature. Notice how the pseudosphere's trumpet shape widens exponentially -- a hallmark of negative curvature -- while the sphere closes in on itself.
+
+The fundamental polygon gluer shows how closed hyperbolic surfaces are constructed. A surface of genus g -- that is, a surface with g holes -- can be built by taking a regular four-g-gon in the Poincare disk and gluing opposite edges. For genus two, this means a regular octagon. Toggle each edge pair to see how the identification works. The result is a two-holed torus carrying a hyperbolic metric.
+
+The hyperbolic crochet simulator brings a physical dimension to the subject. Mathematician Daina Taimina showed that hyperbolic surfaces can be constructed by crocheting with a constant growth ratio: every row has more stitches than the previous one. When the growth factor equals one, the fabric is flat. Above one, the excess material forces ruffles -- the physical signature of negative curvature. Slide the growth factor above one and watch the rings ruffle. Higher factors produce more dramatic ruffling.
+
+The final demo illustrates the Gauss-Bonnet theorem on hyperbolic polygons. For a polygon with n sides and interior angles alpha one through alpha n, the area equals pi times n minus two, minus the sum of the angles. Click inside the disk to create polygon vertices and watch the angle sum, area, and Gauss-Bonnet verification update in real time. This theorem is the fundamental link between geometry and topology in the hyperbolic plane.

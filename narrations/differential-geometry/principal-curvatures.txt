@@ -1,0 +1,13 @@
+Welcome to Principal Curvatures and Directions — where we find the extremes of how a surface bends.
+
+At every point on a surface, the normal curvature varies as you rotate through different tangent directions. The principal curvatures k one and k two are the maximum and minimum values that the normal curvature achieves. The directions in which these extremes occur are called the principal directions.
+
+Here's the beautiful mathematical structure: the principal curvatures are the eigenvalues of the shape operator, and the principal directions are its eigenvectors. The shape operator maps the direction of maximum curvature e one to k one times e one, and the direction of minimum curvature e two to k two times e two. Since the shape operator is self-adjoint, the principal directions are always perpendicular to each other.
+
+Euler's formula connects everything together. For any tangent direction making an angle theta with the first principal direction, the normal curvature equals k one cosine squared theta plus k two sine squared theta. This elegant formula shows that the normal curvature varies sinusoidally between the two principal values as you rotate through all directions. The interactive Euler's Formula demo lets you see this directly — watch the curvature trace out a smooth curve as the direction angle sweeps from zero to pi.
+
+Points on a surface are classified by their principal curvatures. Elliptic points have k one times k two positive — both curvatures share a sign, giving bowl-like geometry. Hyperbolic points have k one times k two negative — the curvatures have opposite signs, creating saddle geometry. Parabolic points have one curvature equal to zero, like on a cylinder. And at umbilical points, k one equals k two — every direction has the same curvature, like on a sphere.
+
+At umbilical points, the principal directions become undefined because all directions are equally curved. These are special and relatively rare points — on a generic surface, they're isolated.
+
+Curvature lines are curves on the surface that always follow a principal direction. They form an orthogonal network that reveals the surface's bending structure at a glance. Explore the Curvature Lines demo to see these networks on different surfaces, and notice how they swirl around umbilical points in characteristic patterns.

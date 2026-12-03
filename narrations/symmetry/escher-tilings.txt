@@ -1,0 +1,11 @@
+Welcome to Escher Metamorphosis — where mathematics becomes art through the deformation of tiles.
+
+M.C. Escher, the Dutch graphic artist who lived from 1898 to 1972, was a master of tessellation art. He created tiles shaped like birds, fish, lizards, and horsemen that interlock perfectly to fill the plane. His technique was systematic and deeply mathematical: start with a simple tile that tessellates — a square, triangle, or hexagon — then deform its edges in coordinated ways that preserve the tessellation property.
+
+The key principle is edge correspondence. If the top edge of a tile translates to become the bottom edge, then the tile can stack vertically. If the left edge translates to the right, it stacks horizontally. Here is the crucial insight: any smooth deformation of one edge, copied exactly to its corresponding edge, preserves the ability to tessellate. You can turn a straight edge into a bumpy curve, a wavy line, or the profile of a bird's wing — as long as the partner edge matches, the tiles still fit.
+
+Heinrich Heesch formalized this into a classification of what are now called Heesch types. Each type specifies how the edges of a tile relate to each other through three kinds of operations. T means translation — one edge translates to the opposite edge. C means rotation — the edge maps onto itself under a 180 degree rotation about its own midpoint, which is how it joins the two tiles that share it. And G means glide reflection. Type TTTT, where all four edges translate to their opposites, is the simplest. Type CCCC, where all edges rotate, produces the most complex interlocking shapes.
+
+Escher's most famous works feature gradual metamorphoses where one tessellation smoothly transforms into another. This works because the set of all edge deformations that preserve tessellability forms a continuous space. You can smoothly interpolate between any two valid deformations, and every intermediate state is also a valid tessellation.
+
+Try the Tile Deformer to drag control points and watch an entire tessellation update in real time. Then explore the Metamorphosis demo to see smooth transformations between tessellation shapes — a living demonstration that Escher's art and abstract symmetry theory are deeply connected.

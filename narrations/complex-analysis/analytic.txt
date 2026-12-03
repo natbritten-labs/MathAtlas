@@ -1,0 +1,15 @@
+Welcome to Analytic Functions — the heart of complex analysis.
+
+In real calculus, differentiability is fairly easy to achieve. Most functions you encounter are differentiable almost everywhere. But complex differentiability is far more demanding, and far more rewarding.
+
+A function is analytic — also called holomorphic — if it's complex differentiable in a neighborhood of every point. This single requirement has extraordinary consequences. An analytic function is automatically infinitely differentiable, can be represented as a convergent power series, and satisfies a pair of equations that constrain its behavior in beautiful ways.
+
+Those equations are the Cauchy-Riemann equations. If we write our complex function as f equals u plus i v, where u and v are real-valued functions of x and y, then complex differentiability requires that the partial derivative of u with respect to x equals the partial derivative of v with respect to y, and the partial derivative of u with respect to y equals the negative of the partial derivative of v with respect to x.
+
+These two equations link the real and imaginary parts of any analytic function. They're not just a test — they reveal deep geometric structure. The level curves of u and v are always orthogonal, forming a grid pattern wherever the derivative is nonzero.
+
+Here's another consequence: both u and v automatically satisfy Laplace's equation — they're harmonic functions. This means they have no local maxima or minima in the interior of their domain. This is exactly why complex analysis appears in physics — harmonic functions model steady-state heat flow, electrostatic potentials, and more.
+
+What makes analyticity so special is its rarity. Most functions from the plane to the plane are not analytic. For example, f of z equals z-bar — the complex conjugate — is perfectly smooth as a real function, but fails the Cauchy-Riemann equations and is not analytic. Analyticity is a powerful structural property, not just a smoothness condition.
+
+In the first demo, drag a tiny square around the plane and shrink it. Under an analytic function like z squared, the magnified image is a square again, just rotated and scaled. Under z-bar it comes out flipped over, and under the modulus squared it is flattened onto a line, no matter how far you zoom in. That picture is the Cauchy-Riemann equations: near each point, an analytic function acts like multiplying by a single complex number.

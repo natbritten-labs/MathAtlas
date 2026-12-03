@@ -1,0 +1,11 @@
+Quantum gates are the building blocks of quantum computation -- reversible operations on qubits, analogous to classical logic gates like AND, OR, and NOT. Every quantum computation is a sequence of gates applied to qubits. Unlike classical gates, quantum gates are represented by unitary matrices, which guarantee that total probability is preserved. A small set of gates -- Hadamard, T, and CNOT -- is universal, meaning any quantum algorithm can be decomposed into these primitives. This is the quantum analog of how NAND gates can build any classical circuit.
+
+The gate catalog lets you browse the essential quantum gates. Each has a circuit symbol, a unitary matrix, and a description of its effect on qubit states. Single-qubit gates are two-by-two matrices; multi-qubit gates operate on larger state spaces.
+
+The single-qubit gate explorer lets you apply gates one at a time and watch the qubit state evolve. Probability bars show how likely each measurement outcome is, and complex amplitude circles show the full quantum state including phase. Try applying Hadamard to create superposition, then Z to flip the phase, then Hadamard again -- you get X. This identity, H Z H equals X, is one of the fundamental relationships in quantum gate algebra.
+
+The two-qubit gates demo shows how correlations between qubits are created. CNOT flips the target qubit if the control is in the one state -- it is the workhorse of quantum computing. CZ applies a phase flip when both qubits are one. SWAP exchanges two qubits entirely. Select different input states to see how each gate transforms the two-qubit system.
+
+The gate decomposition demo reveals how complex gates break down into simpler primitives. SWAP decomposes into three CNOTs. CNOT can be built from CZ and Hadamards. Even the three-qubit Toffoli gate has a decomposition into single-qubit and two-qubit gates. This is how quantum compilers translate high-level operations into hardware-native gate sets.
+
+The gate algebra demo lets you explore how quantum gates compose. Gate multiplication is non-commutative: X times Z is not equal to Z times X. Build gate sequences and see the resulting matrix. Discover identities like H Z H equals X, S S equals Z, and X X equals the identity. X, Y, Z, and H are all their own inverses -- applying any of them twice returns you to where you started.

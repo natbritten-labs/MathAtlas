@@ -1,0 +1,13 @@
+Welcome to The Heat Equation — the simplest and most fundamental geometric flow.
+
+Imagine placing a hot spot on a cold metal bar. Over time, the heat spreads out, the peak temperature drops, and the temperature profile smooths into a gentle curve. This process is governed by the heat equation: the rate of change of temperature u at each point equals the Laplacian of u — written as partial u over partial t equals delta u.
+
+The Laplacian delta u measures how much the value at a point differs from the average of its neighbors. If a point is hotter than its surroundings, the Laplacian is negative and the temperature decreases. If it's cooler, the Laplacian is positive and the temperature rises. The heat equation simply says: fix this imbalance, and fix it at a rate proportional to how large it is.
+
+The fundamental solution is the heat kernel — a Gaussian bell curve G of x and t equal to one over the square root of four pi t, times e to the negative x squared over four t. At time zero, this is an infinitely sharp spike — a Dirac delta. As time increases, the spike spreads into wider and flatter Gaussians. The area under the curve stays exactly one — heat is neither created nor destroyed, only redistributed.
+
+This leads to the maximum principle: the hottest point can only get cooler, and the coldest point can only get warmer. The temperature is always bounded between its initial extremes. This principle is enormously powerful — it will reappear in every geometric flow we study.
+
+Now here's the key insight that connects the heat equation to geometry. If you apply the heat equation to the coordinates of a curve — letting each point drift toward the average of its neighbors — the curve smooths out. Bumps flatten, sharp corners round off, and noise disappears. This is a preview of curve shortening flow, which we'll explore in the next lesson.
+
+Try the interactive demos to see heat diffuse across a bar, watch the heat kernel spread from a spike into a Gaussian, and observe a noisy closed curve smoothing under heat flow. The heat equation is the engine behind all geometric flows.

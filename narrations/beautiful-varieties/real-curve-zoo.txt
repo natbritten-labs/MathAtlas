@@ -1,0 +1,13 @@
+Set a polynomial in two variables equal to zero, and draw all the real solutions. What you get is a curve. Depending on the polynomial it might be a single sweeping arc, or a figure eight, or a four petalled rose, or a scattering of closed loops. Those closed loops have a name. Geometers call them ovals.
+
+Two questions follow immediately, and they turn out to be wildly different in difficulty.
+
+The first question is how many ovals a curve of a given degree can have. Axel Harnack answered that in eighteen seventy-six, while he was still a student. A smooth curve of degree d has at most d minus one, times d minus two, over two, plus one connected pieces. That expression is not arbitrary. It is the genus of the curve, plus one. And the reason is beautiful: the complex version of the curve is a surface with some number of handles, complex conjugation acts on that surface, and the real curve you are drawing is exactly the set of points left fixed. A theorem about how such a symmetry can act on a surface with g handles caps the number of fixed circles at g plus one.
+
+Harnack also showed his bound is sharp at every degree. Curves that achieve it are called M curves, for maximal. His construction is a lovely trick. Deliberately build a singular curve by multiplying simpler curves together, so they cross each other in many points, and then nudge the whole equation by a tiny constant. Every crossing point bursts open into a small arc, and the single curve you are left with has as many ovals as possible.
+
+Now the second question. Knowing that a degree six curve can have eleven ovals tells you nothing about how they sit relative to one another. Ovals can nest, one enclosing another. Which nesting patterns can actually occur? That question went onto David Hilbert's famous list of problems in nineteen hundred, as the sixteenth. And it is still not answered.
+
+For degree six with eleven ovals there are exactly three possible arrangements. Harnack found one in eighteen seventy-six. Hilbert found a second in eighteen ninety-one and believed those were the only two. He was wrong. Gudkov constructed a third in nineteen sixty-nine and proved the list stops at three. That is seventy-eight years to close a single case.
+
+Degree seven was settled by Viro in nineteen seventy-nine. Degree eight is open. So is everything above it. This is the rarest kind of unsolved problem — one where you can draw the objects by hand, and the frontier of human knowledge sits at degree eight.

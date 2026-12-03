@@ -1,0 +1,13 @@
+Welcome to the Exponential Map — the bridge between a Lie algebra and its Lie group.
+
+The exponential map takes a tangent vector at the identity — an element of the Lie algebra — and produces a group element. It does this by flowing along the group for unit time in the direction specified by the tangent vector. For matrix groups, this is literally the matrix exponential: exp of X equals I plus X plus X squared over 2 factorial plus X cubed over 3 factorial, and so on. This infinite series always converges for any matrix X.
+
+On SO(2), the Lie algebra is just the real line — angular velocities. The exponential map sends an angular velocity omega to a rotation by angle omega. It wraps the real line around the circle like thread on a spool. In this case, the exponential is surjective — every rotation is reachable.
+
+On SO(3), the Lie algebra consists of 3-by-3 skew-symmetric matrices, which can be identified with three-dimensional Euclidean space. Each algebra element omega generates a one-parameter subgroup — a family of rotations around the axis omega over its magnitude, parametrized by time. The exponential map sends omega to this rotation.
+
+The matrix exponential converges beautifully — watch the interactive Taylor series demo as partial sums are added term by term, each colored by its order. The grid transformation approaches the exact exponential as more terms accumulate.
+
+Near the identity, the exponential map is a diffeomorphism — a smooth bijection with smooth inverse. This means the Lie algebra provides a perfect local coordinate system for the group. But globally, the exponential can fail to be surjective. The logarithm — the inverse of the exponential — becomes multi-valued near rotation by pi, where two candidate algebra elements map to the same group element. This fold in the map reveals deep structure in the topology of the group.
+
+Explore the exponential flow on SO(2) and SO(3) to build intuition for how algebra elements generate group elements through continuous flow.

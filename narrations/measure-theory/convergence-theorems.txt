@@ -1,0 +1,13 @@
+Welcome to the Convergence Theorems — the results that tell us exactly when we can swap a limit and an integral.
+
+This is one of the most important questions in analysis. If a sequence of functions f n converges to a limit function f, does the integral of f n converge to the integral of f? In general, the answer is no — there are easy counterexamples. But three great theorems give us precise conditions under which the interchange is valid.
+
+First, the Monotone Convergence Theorem. If f n is a sequence of non-negative measurable functions that increases pointwise to a limit f, then the integral of f equals the limit of the integrals of f n. The key hypotheses are non-negativity and monotonicity. Under these conditions, you can pass the limit inside the integral with no worries at all.
+
+Second, Fatou's Lemma. If f n is a sequence of non-negative measurable functions, then the integral of the limit inferior of f n is less than or equal to the limit inferior of the integrals of f n. Notice the inequality goes only one way — you might lose mass in the limit, but you cannot gain it. Fatou's Lemma is the safety net: it always applies for non-negative functions, with no extra assumptions.
+
+Third, the Dominated Convergence Theorem — often called the DCT. If f n converges pointwise to f, and there exists an integrable function g such that the absolute value of f n is less than or equal to g for all n, then the integral of f equals the limit of the integrals of f n. The dominating function g acts as a ceiling that prevents mass from escaping to infinity.
+
+These three results are the workhorses of modern analysis, probability, and partial differential equations.
+
+Use the interactive demo to experiment with function sequences and watch convergence succeed or fail. Toggle the hypotheses on and off to see exactly when the limit and integral commute.

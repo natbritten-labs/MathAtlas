@@ -1,0 +1,9 @@
+Welcome to Vectors and Space. The big idea of this lesson is that a vector is two things at once: an arrow starting at the origin, and a short list of numbers saying where its tip lands. Everything you do to the arrows, you can do to the lists, and the other way round.
+
+In the first demo, you have two arrows, u in blue and v in amber. Drag their tips around and watch the columns of numbers underneath change as you go. In the adding view, the two arrows walk tip to tail, and their sum is the green arrow across the parallelogram. Notice that going along u then v lands in exactly the same place as going along v then u. In numbers, the first entries simply add, and so do the second entries. Then try subtracting, and try scaling. Slide the number c down through zero: at zero the arrow shrinks to nothing, and below zero it flips round to point the other way.
+
+In the second demo, you mix two vectors. Every point you could reach by taking some amount of u and some amount of v is drawn as a slanted grid. Drag the white target point, and the readout tells you the recipe: how many lots of u, and how many lots of v. Because u and v point in different directions, every point in the plane has exactly one recipe. Now drag v until it lines up with u. The grid collapses onto a single line. That line is now the whole span, and a target off the line simply cannot be reached.
+
+In the third demo, you go up to three dimensions. Choose the preset with three independent vectors, and the span fills all of space. Choose two vectors and their sum, and the third vector adds nothing new: the span flattens to a plane, and the demo writes out the relation, w equals u plus v. Turn the picture with your finger or mouse, and move the target point to see its nearest point in the span, with the gap drawn in red.
+
+The number of vectors you really need, with none wasted, is the dimension. That idea comes back again and again.

@@ -1,0 +1,9 @@
+Welcome to Julia Sets — an infinite family of fractals, one for every point in the complex plane.
+
+While the Mandelbrot set is a single object, Julia sets are parametrized by a complex number c. The formula is the same — z squared plus c — but now c is held constant while we vary the starting point z. Each choice of c produces a different Julia set with its own character and beauty.
+
+Named after French mathematician Gaston Julia, who studied them in 1918 — decades before computers — these sets reveal a deep connection to the Mandelbrot set. The Mandelbrot set is essentially a map of all possible Julia sets. When c is inside the Mandelbrot set, the corresponding Julia set is connected — a single piece. When c is outside, the Julia set shatters into a totally disconnected Cantor dust of infinitely many separate points. Points on the boundary of the Mandelbrot set produce the most intricate Julia sets.
+
+Some Julia sets have earned names. The Douady Rabbit, at c approximately negative 0.123 plus 0.745 i, has three ears meeting at points. The Dendrite, at c equals i, is a tree-like branching structure with no interior. Siegel disks contain smooth regions where iteration acts as pure rotation.
+
+Click on the mini Mandelbrot set in the explorer to choose a parameter c and watch the corresponding Julia set appear. Try the animate button to see Julia sets morph continuously as c traces a path through the complex plane. The visual connection between the Mandelbrot map and its Julia set family is one of the most beautiful relationships in all of mathematics.

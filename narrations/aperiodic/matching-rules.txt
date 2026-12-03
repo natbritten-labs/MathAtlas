@@ -1,0 +1,11 @@
+A shape on its own is a weak instrument. Two squares fit together in more ways than anyone wants to enumerate, and most of those ways lead to a boring repeating pattern. A matching rule narrows the options: mark the edges, and declare that two tiles may meet only along edges bearing the same mark.
+
+The cleanest version is Hao Wang's, from nineteen sixty-one. Unit squares with a colour on each side, placed without rotating or reflecting, meeting only along sides of matching colour. Wang conjectured that any set of these able to tile the plane could also tile it periodically, and observed that if that were true, there would be an algorithm deciding whether a given set tiles at all. His student Robert Berger disproved it in nineteen sixty-four with a set of twenty thousand four hundred and twenty-six tiles, and in doing so proved the tiling problem undecidable.
+
+Small sets already show what colours on the sides can do. One set here has exactly two fillings of any square box: pick the top-left tile and everything else follows, with no backtracking. Another leaves one free choice per row and barely constrains anything. A third fits a two by two box in exactly one way and a three by three box in none at all. That last behaviour, scaled up enormously, is Berger's proof.
+
+The same idea runs underneath the hat. The four clusters carry edges in five classes, drawn in five colours, and the sequence of labels round a cluster is what identifies which corner of a supertile plays the part of which vertex of the cluster it stands in for.
+
+Calling a decoration a matching rule is a claim, and it is checkable. Take a patch, break every tile's boundary into single grid steps, and for every step with a tile on both sides, look at the two labels that meet. Across thousands of shared segments, from every seed, at every size, there are exactly five pairings and every one puts a label against itself. The mismatch count is zero.
+
+There is a catch that shaped the next sixty years. A marking is extra information, and a purist can object that the tiles are not doing the work.

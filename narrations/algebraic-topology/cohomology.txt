@@ -1,0 +1,17 @@
+Welcome to Cohomology and Cup Products — where algebraic topology gains a multiplication.
+
+Cohomology is the dual of homology. Where homology assigns groups by looking at cycles and boundaries, cohomology assigns groups by looking at functions on chains — called cochains. A k-cochain is a function that eats a k-chain and returns an integer. A cocycle is a cochain whose coboundary is zero. A coboundary is a cocycle that comes from a lower-dimensional cochain. The cohomology group H-superscript-k is the quotient: cocycles modulo coboundaries.
+
+For many spaces, cohomology groups are isomorphic to homology groups. A circle has H-superscript-one equal to the integers, just like H-one. A torus has H-superscript-one equal to the integers squared. So why bother with cohomology at all?
+
+Because cohomology has something homology doesn't: a product. The cup product takes a p-cocycle and a q-cocycle and produces a p-plus-q cocycle. This gives the total cohomology H-star of X the structure of a graded ring — not just a collection of groups, but groups with multiplication. And this ring structure can distinguish spaces that homology alone cannot.
+
+The first demo visualizes the duality between homology and cohomology on a torus. In cycle mode, you draw loops — these represent homology classes. In cocycle mode, you mark edges — these represent cohomology classes that "count" how many times a cycle crosses them. The evaluation pairing — angle-bracket cocycle, cycle angle-bracket — counts the algebraic intersection number. Watch sparks fly at each crossing point as the pairing is computed.
+
+The second demo reveals the power of the cup product through a dramatic comparison. The torus T-two and the wedge S-one wedge S-one wedge S-two have exactly the same homology groups: H-zero equals the integers, H-one equals the integers squared, and H-two equals the integers. Homology cannot tell them apart. But cup product can! On the torus, the cup product of the two H-one generators alpha and beta gives the generator of H-two: alpha cup beta is nontrivial. On the wedge, the same cup product is zero — the two loops don't interact at all.
+
+The split-screen demo shows this side by side. On the left, the torus — the two cocycle colors weave and braid together into a nontrivial cup product. On the right, the wedge sum — the same operation gives zero. The ring structure sees more than the group structure.
+
+The third demo displays the complete cohomology ring as a multiplication table. Each row and column is a generator; each cell shows their cup product. Nonzero products glow rose, zero products stay dark. Different spaces have strikingly different patterns. Complex projective space CP-two has a beautiful staircase: a single generator alpha in degree two, with alpha-squared generating degree four. The real projective plane RP-two with Z-mod-two coefficients has a truncated polynomial ring. Each space leaves a unique visual fingerprint in its multiplication table.
+
+Cohomology rings are one of the most refined invariants in algebraic topology. In the next lesson, we'll explore covering spaces — a geometric construction intimately connected to the fundamental group.

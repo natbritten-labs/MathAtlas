@@ -1,0 +1,15 @@
+Welcome to Geodesics — the straightest possible paths on curved surfaces.
+
+Imagine you're walking on a curved surface and you want to go "straight ahead" — no turning left or right. The path you'd trace is a geodesic. More precisely, a geodesic is a curve whose geodesic curvature is zero — all of its curvature comes from the surface itself, not from turning within the surface.
+
+On a plane, geodesics are straight lines. On a sphere, they're great circles — the largest circles you can draw on the surface. On more complex surfaces, geodesics curve in fascinating ways dictated by the local geometry.
+
+The geodesic equation is a system of differential equations involving the Christoffel symbols, which encode how the coordinate system itself curves. The equation says that the acceleration in surface coordinates must exactly cancel the effects of curvature, resulting in a path that feels straight to someone walking along it.
+
+What makes geodesics so compelling is how they respond to curvature. On surfaces with positive Gaussian curvature, like a sphere, geodesics converge — fire two geodesics from a point in slightly different directions, and they'll eventually meet again. On the sphere, all geodesics from a point reunite at the antipodal point. On surfaces with negative curvature, like a saddle, geodesics diverge exponentially — nearby paths separate rapidly. On flat surfaces, geodesics behave like ordinary straight lines, neither converging nor diverging.
+
+The Geodesic Spray demo makes this vivid. Fire geodesics in all directions from a single point and watch them fan out. On a sphere, they focus back together. On a saddle, they spread apart. The pattern directly reveals the curvature of the surface.
+
+Between nearby points, a geodesic gives the shortest path along the surface. But globally, this isn't always true — on a sphere, both the short arc and the long arc of a great circle are geodesics, but only the short arc minimizes distance.
+
+Try the Closed Geodesics Hunter to search for geodesics that return to their starting point. These closed geodesics are special — adjusting the initial direction by even a tiny amount can determine whether the path closes up or misses. It's a beautiful interplay between local geometry and global topology.

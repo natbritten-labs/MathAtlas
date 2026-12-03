@@ -1,0 +1,13 @@
+Welcome to Series and Singularities — where we zoom in on functions and discover their hidden structure.
+
+Every analytic function can be expanded as a Taylor series around any point in its domain. Write f of z as the sum of a-n times z minus z-naught to the n, where the coefficients come from the derivatives of f at z-naught. This series converges inside a disk centered at z-naught, and the radius of that disk extends outward until it hits the nearest singularity. The geometry of the complex plane literally determines how far your series reaches.
+
+But what happens at the singularities themselves? This is where Laurent series come in. A Laurent series is like a Taylor series, but it includes negative powers of z minus z-naught. These negative powers — called the principal part — capture the singular behavior of the function. The positive powers behave normally; the negative powers describe the blow-up.
+
+Among all the Laurent coefficients, one is special: a minus one, the coefficient of one over z minus z-naught. This is called the residue, and it will become the star of the next section. For now, just know that the residue encodes exactly how much a function "circulates" around a singularity.
+
+Singularities come in three types, and classifying them is one of the most satisfying exercises in complex analysis. A removable singularity has no negative powers in its Laurent series — the function can be smoothly extended. A pole has finitely many negative powers — the function blows up in a controlled way, like one over z to the n. An essential singularity has infinitely many negative powers, and the behavior near it is genuinely wild — by Picard's theorem, the function takes on nearly every complex value infinitely often in any neighborhood of an essential singularity.
+
+Finally, there's analytic continuation — the idea that an analytic function defined on a small region can often be extended to a much larger domain. The function "wants" to spread out as far as possible, constrained only by its singularities.
+
+Explore the Taylor series animator to see convergence in action, and use the singularity classifier to build intuition for the three types. Understanding singularities is the key to unlocking the residue theorem.

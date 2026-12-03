@@ -1,0 +1,11 @@
+In 1917 the Japanese mathematician Sōichi Kakeya asked a simple question. You have a needle one unit long lying on a table. What is the smallest region in which you can turn it completely around, so it ends up pointing the other way?
+
+A disc works. An equilateral triangle works better: pivot at one corner, slide, pivot at the next. Among convex shapes that triangle is the best. A curved three-pointed shape called a deltoid does better still, with the needle gliding round inside it. That is the first demo.
+
+Then Abram Besicovitch gave a startling answer: there is no smallest region. You can turn the needle around in an area as small as you like. The region becomes a dense tangle of thin spikes, and the needle has to shuffle a long way, but the area can go as close to zero as you please. The second demo shows a set of this kind, built from a Cantor set. Every stage contains a full segment in every direction of a fan, yet the area keeps shrinking, and in the limit it is zero.
+
+Zero area does not mean small in every sense, though. Measured by dimension, these sets are still full. In the plane that was proved in 1971. The Kakeya conjecture says the same is true in every dimension, and it turns out to sit underneath some of the deepest open problems in harmonic analysis.
+
+For three dimensions, progress was slow for decades. Then, in February 2025, Hong Wang and Joshua Zahl proved it. Any set in space containing a needle in every direction has dimension three. It cannot be thin.
+
+The last demo shows a simpler cousin of the problem, in a finite world where a line is just a row of points. In 2008 Zeev Dvir proved, in a couple of pages with polynomials, that such sets must fill a fixed fraction of the whole space. Step through the directions and you will see a full line for every one of them.

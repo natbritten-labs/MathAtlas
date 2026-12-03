@@ -1,0 +1,121 @@
+import type { Metadata } from 'next';
+import { SchemesPageLayout } from '@/components/Schemes/SchemesPageLayout';
+import { PageHeader, SummaryCard, SectionHeader } from '@/components/Algorithms/ui/Cards';
+import { DeepDive } from '@/components/shared/DeepDive';
+import { P1GluingAnimator } from '@/components/Schemes/GluingSchemes/P1GluingAnimator';
+import { ProjConeExplorer } from '@/components/Schemes/GluingSchemes/ProjConeExplorer';
+
+export const metadata: Metadata = {
+  title: 'Gluing & Projective Schemes | Schemes & Modern Algebraic Geometry | MathAtlas',
+  description:
+    'Learn how schemes are built by gluing affine patches, with the projective line and Proj construction as key examples.',
+};
+
+export default function GluingSchemesPage() {
+  return (
+    <SchemesPageLayout slug="gluing-schemes">
+      <PageHeader title="Gluing &amp; Projective Schemes" theme="rose">
+        <p>
+          Glue two copies of the affine line together and you get the projective line
+          ℙ<sup>1</sup>, a closed-up space that no single ring can describe. Gluing is how schemes
+          grow beyond their affine pieces.
+        </p>
+      </PageHeader>
+
+      <section className="mt-12">
+        <SectionHeader
+          title="Gluing ℙ&sup1;"
+          description={
+            <p>
+              Press &ldquo;Animate gluing&rdquo; or drag the slider to glue U<sub>0</sub> and
+              U<sub>1</sub> along t &harr; 1/s. Watch each chart supply the one point the other is
+              missing.
+            </p>
+          }
+          theme="rose"
+        />
+        <P1GluingAnimator />
+        <DeepDive title="Gluing Affine Patches" accentColor="rose">
+          <p>
+            Just as a smooth manifold is built by gluing together open subsets of
+            ℝ<sup>n</sup>, a <strong>scheme</strong> is built by gluing together affine
+            schemes along common open subsets. The simplest non-affine example is the
+            <strong> projective line</strong> ℙ<sup>1</sup>: take two copies of the affine
+            line 𝔸<sup>1</sup> = Spec(k[t]) and glue them by identifying the open subset
+            where t &ne; 0 in the first copy with the open subset where s &ne; 0 in the second,
+            via the transition function t = 1/s.
+          </p>
+          <p>
+            To glue two affine schemes U<sub>1</sub> = Spec(R<sub>1</sub>) and
+            U<sub>2</sub> = Spec(R<sub>2</sub>), we specify open subsets
+            U<sub>12</sub> &sube; U<sub>1</sub> and U<sub>21</sub> &sube; U<sub>2</sub>{' '}
+            together with an isomorphism &phi;: U<sub>12</sub> &cong; U<sub>21</sub>.
+            The resulting scheme X has both U<sub>1</sub> and U<sub>2</sub> as open
+            subschemes, and the structure sheaf is determined by the sheaves on U<sub>1</sub>{' '}
+            and U<sub>2</sub> plus the gluing isomorphism on the overlap.
+          </p>
+          <p>
+            For ℙ<sup>1</sup>, the two affine patches are Spec(k[t]) and Spec(k[s]),
+            glued along Spec(k[t, t<sup>&minus;1</sup>]) &cong; Spec(k[s, s<sup>&minus;1</sup>])
+            via t &harr; 1/s. A global regular function on ℙ<sup>1</sup> would be a
+            polynomial in both t and s = 1/t — hence constant. This is the algebraic version
+            of the fact that every holomorphic function on the Riemann sphere is constant.
+          </p>
+        </DeepDive>
+      </section>
+
+      <section className="mt-12 space-y-4">
+        <SectionHeader
+          title="Proj: One Cone, Three Charts"
+          theme="rose"
+          description={
+            <p>
+              A projective conic is a cone of lines through the origin. Slice it with the plane z =
+              1, then x = 1, then y = 1, and the same curve appears as an ellipse, a hyperbola or a
+              parabola. Let the yellow point travel and watch it leave one chart for another.
+            </p>
+          }
+        />
+        <ProjConeExplorer />
+        <DeepDive title="The Proj Construction" accentColor="rose">
+          <p>
+            Gluing two lines gives P¹; gluing by hand stops being practical soon after. The{' '}
+            <strong>Proj construction</strong> does the gluing automatically from a graded ring S =
+            S<sub>0</sub> &oplus; S<sub>1</sub> &oplus; S<sub>2</sub> &oplus; &hellip;. Its points
+            are the homogeneous primes not containing the irrelevant ideal S<sub>+</sub>, and for
+            every homogeneous f of positive degree the open set D<sub>+</sub>(f) is the affine scheme
+            Spec S<sub>(f)</sub>, the degree-zero part of S<sub>f</sub>. These affine pieces overlap
+            in D<sub>+</sub>(fg) and glue together on their own.
+          </p>
+          <p>
+            In the demo S = k[x, y, z]/(F) with F a quadratic form, and Proj S is a conic in P².
+            Over ℝ, a point of P² is a line through the origin, so the conic is the cone F = 0.
+            The degree-zero part of S<sub>z</sub> is generated by x/z and y/z, which is the same as
+            setting z = 1: D<sub>+</sub>(z) is the slice of the cone by the plane z = 1. For
+            x&sup2; + y&sup2; &minus; z&sup2; that slice is the circle X&sup2; + Y&sup2; = 1, while the
+            slice x = 1 is the hyperbola 1 + Y&sup2; &minus; Z&sup2; = 0. Ellipse, parabola and
+            hyperbola are one projective curve seen through different charts; they differ only in
+            how many of its points lie at infinity: zero, one or two.
+          </p>
+          <p>
+            The travelling point shows the gluing at work. When its ruling becomes parallel to a
+            chart&rsquo;s plane, it disappears to infinity in that chart, yet it has a perfectly
+            finite position in another. That is the projective conic&rsquo;s compactness:
+            no chart alone contains every point, but together they do, and Proj is proper for the
+            same reason P¹ is. Varying the graded ring gives projective varieties, weighted
+            projective spaces and blowups, all from the same recipe.
+          </p>
+        </DeepDive>
+      </section>
+
+      <SummaryCard title="Key Takeaways" theme="rose">
+        <ul className="space-y-2 text-sm">
+          <li>Schemes are glued from affine pieces, the way manifolds are glued from charts.</li>
+          <li>ℙ<sup>1</sup> is two affine lines glued by t &harr; 1/s.</li>
+          <li>The only global regular functions on ℙ<sup>1</sup> are constants.</li>
+          <li>Proj builds projective schemes from graded rings.</li>
+        </ul>
+      </SummaryCard>
+    </SchemesPageLayout>
+  );
+}

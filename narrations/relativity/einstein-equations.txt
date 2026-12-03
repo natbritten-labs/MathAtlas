@@ -1,0 +1,13 @@
+Welcome to Einstein's Field Equations — the mathematical heart of general relativity, and what many consider the most beautiful equation in all of physics.
+
+G mu nu equals eight pi G over c to the fourth times T mu nu. The left side, the Einstein tensor, encodes the curvature of spacetime. The right side, the stress-energy tensor, encodes the distribution of matter and energy. This single equation — really ten coupled, nonlinear partial differential equations — governs the geometry of the universe.
+
+The stress-energy tensor T mu nu is a four-by-four symmetric matrix that describes everything about the matter at a given point. The time-time component gives the energy density. The time-space components give the momentum density. The space-space components give the pressure and shear stress. All of these contribute to gravity in general relativity — not just mass, but pressure, energy, and momentum all curve spacetime.
+
+Solving Einstein's equations exactly is extraordinarily difficult. The nonlinearity means that gravitational fields interact with themselves — gravity gravitates. Only a handful of exact solutions are known: the Schwarzschild solution for a spherical mass, the Kerr solution for a rotating mass, and the Friedmann solutions for cosmology are the most important.
+
+The real-world consequences are measurable and essential. GPS satellites provide the most familiar example. Special relativity makes their onboard clocks run 7 microseconds per day slower due to orbital speed. General relativity makes them run 45 microseconds per day faster due to weaker gravity at orbital altitude. The net effect is a gain of 38 microseconds per day. Without correcting for this, GPS positions would drift by about ten kilometers per day.
+
+Gravitational time dilation extends this to all clocks at all altitudes. Modern atomic clocks are so precise they can detect the difference in the flow of time across a height difference of just one centimeter. The Shapiro time delay, predicted in 1964 and confirmed by radar ranging of Mercury and Venus, shows that signals passing near a massive object take longer than expected — not because the path is longer, but because time itself runs slower near mass.
+
+These aren't exotic curiosities. They're the everyday physics of our universe, described with perfect precision by the ten equations Einstein wrote down in November 1915. Explore the demos to see GPS corrections, time dilation at different altitudes, and the Shapiro delay in action.

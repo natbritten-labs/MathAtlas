@@ -1,0 +1,9 @@
+Some of the most important schemes aren't affine at all. You build them by gluing affine pieces together, the way a manifold is built from charts.
+
+The first demo glues two copies of the affine line. One has coordinate t, the other coordinate s, and wherever both are non-zero we identify s with one over t. Each copy supplies the single point the other is missing. The first contributes t equals zero, the second contributes s equals zero, which is t equals infinity. The result is the projective line, a closed-up curve with no edges, and its only global functions are constants: a polynomial in t that is also a polynomial in one over t can't involve t at all.
+
+Gluing by hand gets unwieldy fast, so the second demo shows the machine that does it for you: the Proj construction. Start with a graded ring, here the polynomials in x, y and z modulo a quadratic form. Over the real numbers, a point of the projective plane is a line through the origin, so the equation describes a cone made of such lines.
+
+Each chart is a slice of that cone. Setting z equal to one gives the chart where z is non-zero, and for x squared plus y squared minus z squared you see a circle. Switch to the chart x equals one and the same cone gives a hyperbola. Choose xz equals y squared and one of the slices is a parabola. Ellipse, parabola and hyperbola turn out to be one projective curve seen through different windows. The only difference is how many of its points lie at infinity in that window: none, one or two.
+
+Now let the yellow point travel around the cone. In each chart it sits where its line pierces the plane. When the line turns parallel to a plane, the point runs off to infinity in that chart, but another chart still sees it, sitting calmly at a finite place. No single chart holds every point. Together they hold all of them, and that is exactly what gluing gives you.

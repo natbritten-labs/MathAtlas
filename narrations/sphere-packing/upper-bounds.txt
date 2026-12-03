@@ -1,0 +1,11 @@
+How densely can spheres fill space? That question has two halves, and they are not remotely the same difficulty. To show that at least seventy four percent of space can be filled, you build a stack of oranges and point at it. To show that no more than seventy four percent can be filled, you have to rule out every arrangement there is — every lopsided, aperiodic, deliberately perverse configuration of infinitely many spheres.
+
+A lower bound is a construction. An upper bound is an argument about objects you have never seen. Every dimension has a floor, the densest packing anyone has built, and a ceiling, the smallest number anyone has proved impossible to beat, and in all but five dimensions nobody knows where between them the truth sits. Dimension thirteen is typical: the best packing known fills three point two percent of space, and the best proof rules out anything above six point three.
+
+In 2003 Henry Cohn and Noam Elkies proved that a single radial function does the whole job, provided it satisfies two sign conditions: the function must be at most zero beyond the sphere diameter, and its Fourier transform must never be negative. Exhibit one such function and no packing in that dimension beats a number you read straight off it.
+
+The hinge is Poisson summation: summing a function over a lattice gives the same total as summing its transform over the dual lattice. One condition caps that total from above, the other floors it from below, and the volume of the fundamental cell is trapped between them.
+
+What the theorem does not say is how to find the function. For the bound to be exactly right, the function must vanish at every distance occurring in the lattice — and since it is already at most zero out there, vanishing means grazing zero from below, at infinitely many radii at once.
+
+That is not a function you write down by guessing. In March 2016 Maryna Viazovska built one for E eight out of modular forms, and within a week she and four collaborators had dimension twenty-four. Nowhere else has anyone succeeded, and in dimensions twelve, sixteen, twenty, twenty-eight and thirty-two Cohn and Triantafillou proved in 2022 that nobody can.

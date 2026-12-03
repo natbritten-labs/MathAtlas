@@ -1,0 +1,9 @@
+Plateau's problem is one of the oldest and most beautiful questions in mathematics. Given a closed curve in space, does there exist a surface of least area that spans it? The question is named after the Belgian physicist Joseph Plateau, who studied soap films experimentally in the eighteen forties. Dip a wire frame into soapy water, pull it out, and the film that forms is always a minimal surface.
+
+The physical answer is obvious — soap films always find a solution. But proving this mathematically took nearly a century. In nineteen thirty, Jesse Douglas and Tibor Rado independently proved that every rectifiable Jordan curve in three-dimensional space bounds at least one disk-type minimal surface. Douglas received the very first Fields Medal in nineteen thirty-six for this work.
+
+The boundary gallery shows the range of possibilities. A circular boundary produces a flat disk — the trivial solution. A square boundary produces a saddle surface, curving up in one direction and down in the other. Two parallel circles are spanned by a catenoid, the surface of revolution discovered by Euler in seventeen forty-four. And a wavy three-lobed loop produces a rippled disk that bends to meet every ripple of its boundary.
+
+The solver demonstrates the numerical approach: start with a crude triangulation spanning the boundary, then relax interior vertices toward their neighbors' average positions. This Laplacian smoothing approximates mean curvature flow — each step reduces the area until the mesh converges to the minimal surface. Watch the area decrease with each iteration as the initial crude mesh transforms into a smooth, area-minimizing film.
+
+One subtlety: the solution is not always unique. Some boundary curves admit multiple minimal surfaces with different topologies, and finding the global minimum among them remains a deep challenge.

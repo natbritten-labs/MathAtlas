@@ -1,0 +1,11 @@
+The eigenvalues of a large random matrix fill a semicircle from minus two to two, and the largest one sits at the right-hand end. Where exactly? Near two, obviously. The interesting question is how near, and how much it moves from one matrix to the next.
+
+There is an obvious guess. A matrix of size n is built from about half of n squared independent numbers, and quantities built from many independent numbers usually wobble by an amount of order n to the minus one half, with a Gaussian shape. Both halves of that guess are wrong. The fluctuation is of order n to the minus two thirds, which is smaller, and its shape is skewed rather than symmetric.
+
+The exponent can be checked directly, without special functions of any kind. Measure how much the largest eigenvalue varies at several matrix sizes, plot on logarithmic axes, and read off the slope. Over sizes from twenty-five to eight hundred the fitted exponent came out 0.664 at beta equals one and 0.667 at beta equals two, against a predicted two thirds and a central-limit guess of one half. That distinguishes the candidates without ambiguity.
+
+The shape is harder to be honest about. There is no elementary formula for the density; writing it down needs a solution of the Painleve two differential equation. Drawing a smooth skewed hump that merely resembled one would be a picture of the answer masquerading as evidence for it, so three published numbers are compared against three measured ones. At beta equals two the measurement gave mean minus 1.769, variance 0.814 and skewness 0.236, against published values of minus 1.771, 0.813 and 0.224.
+
+The skew has a plain cause. A largest eigenvalue that is unusually large only has to escape upward into empty space. One that is unusually small has to be pushed down into the crowd, and the crowd pushes back. The same crowding is why the fluctuation is smaller than independence would allow: the top eigenvalue cannot move without the whole stack moving with it.
+
+The law was identified by Tracy and Widom in the 1990s. What makes it more than an edge effect is how far it travels beyond matrices.

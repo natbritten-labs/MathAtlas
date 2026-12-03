@@ -1,0 +1,13 @@
+Welcome to the first family of finite simple groups — the cyclic groups of prime order. These are the simplest simple groups, and they connect the classification theorem directly to something you already know from number theory.
+
+Take the integers modulo p, where p is a prime — written Z mod p Z. This is a group under addition with exactly p elements. Why is it simple? Because by Lagrange's theorem, the order of any subgroup must divide p. Since p is prime, the only divisors are one and p itself. So the only subgroups are the trivial group and the whole group. There's nothing in between to be a normal subgroup. That's exactly what simple means.
+
+Now here's the beautiful part. Every cyclic group of prime order is simple, and every abelian simple group is cyclic of prime order. So these groups are the complete list of abelian simple groups. The classification is trivial for the abelian case — it's everything else that took a century to sort out.
+
+But let's appreciate the analogy with prime numbers, because it's deep. The fundamental theorem of arithmetic says every positive integer greater than one factors uniquely into primes. The Jordan-Holder theorem says every finite group has a composition series whose simple factors are unique up to reordering. The cyclic groups of prime order play the role of the primes themselves. If your group is abelian and finite, its composition factors are exactly the prime factors of its order — Z mod p Z appearing with the same multiplicity as p appears in the prime factorization.
+
+So unique prime factorization for integers is literally a special case of the Jordan-Holder theorem, restricted to cyclic groups.
+
+Use the interactive demo on this page to build composition series for small cyclic groups. Pick a group like Z mod twelve Z and watch it decompose into factors of Z mod two Z, Z mod two Z, and Z mod three Z — mirroring the prime factorization twelve equals two times two times three.
+
+This is where the classification begins. The abelian case is clean and complete. The real adventure starts when we leave commutativity behind.

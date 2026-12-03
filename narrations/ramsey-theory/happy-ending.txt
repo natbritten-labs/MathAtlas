@@ -1,0 +1,11 @@
+In Budapest in the early 1930s a group of young mathematicians met in parks and coffee houses to trade problems. Esther Klein noticed something and challenged the others to prove it. Scatter five points on a page so that no three lie on a line, and four of them always form a convex quadrilateral — a four-sided figure with no dent in it. Arrange the points however you like; you cannot prevent it.
+
+George Szekeres solved it. Paul Erdos generalised it on the spot: for every n, is there a number of points forcing a convex n-gon? There is, and the smallest is written E S of n. Erdos named the whole thing the happy ending problem, because Klein and Szekeres married in 1937 and stayed married sixty-eight years.
+
+Klein's proof takes four lines and no machinery. Take the convex hull of the five points — the shape a rubber band snaps into around them. It has five, four or three vertices — the whole case list. The first two hand you the answer at once. The third needs one idea: draw the line through the two interior points. It enters the triangle through one edge and leaves through another, cutting off one vertex and leaving two to pair with the interior points.
+
+Only four values are known. E S of four is five, E S of five is nine, E S of six is seventeen — that last taking until 2006, when Szekeres, by then in his nineties, and Lindsay Peters ran an exhaustive search over seventeen-point configurations. Nobody knows the next, and the pattern five, nine, seventeen is hard to resist: two to the n minus two, plus one.
+
+The 1935 paper does not argue about polygons directly. It sorts the points left to right and hunts for runs whose slopes keep increasing, called cups, or keep decreasing, called caps. Both are automatically convex, and the recursion bounding them produces a binomial coefficient — the same one that bounds the diagonal Ramsey number by four to the k. Geometry and edge-colouring are two readings of one argument.
+
+In 2016 Andrew Suk pinned the exponential rate at exactly two, closing a gap that stood for eighty years. The exact value remains open.

@@ -1,0 +1,13 @@
+Welcome to Black Holes — where spacetime curves so extremely that nothing, not even light, can escape.
+
+A black hole forms when mass is compressed within its Schwarzschild radius: r equals 2 G M over c squared. Cross this boundary — the event horizon — and escape becomes physically impossible. It's not that you lack the thrust. The geometry of spacetime inside the horizon is such that all paths, even those of light, lead inward toward the singularity. The future itself points toward the center.
+
+From the outside, black holes reveal themselves through gravitational lensing. Light passing near a black hole bends around it, distorting and magnifying background stars. At a critical distance — the photon sphere at r equals 3 M — light can actually orbit the black hole. The dark shadow you see in images from the Event Horizon Telescope is the photon capture radius, the boundary inside which no light escapes toward a distant observer.
+
+The Penrose diagram of a Schwarzschild black hole tells the complete causal story. The singularity appears as a horizontal line across the top — it's not a place in space but a moment in time. Once you cross the horizon, reaching the singularity is as inevitable as reaching tomorrow.
+
+Rotating black holes, described by the Kerr solution, are even more remarkable. They drag spacetime itself around with them — an effect called frame dragging. Outside the event horizon, there's a region called the ergosphere where spacetime is dragged so strongly that no object can remain stationary relative to distant observers. You can extract energy from a rotating black hole by exploiting this region — this is the Penrose process.
+
+At the quantum level, Hawking showed in 1974 that black holes aren't perfectly black. Virtual particle pairs created near the horizon can be separated, with one falling in and the other escaping as Hawking radiation. Over immense timescales, a black hole slowly evaporates. This raises the information paradox — one of the deepest unsolved problems in theoretical physics. Does the information about what fell in get destroyed, or is it somehow encoded in the radiation?
+
+Explore the gravitational lensing simulator, examine the Penrose diagram, and experiment with Kerr black holes. These are the most extreme objects in the universe, and general relativity describes them beautifully.

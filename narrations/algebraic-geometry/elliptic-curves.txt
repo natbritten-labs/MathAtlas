@@ -1,0 +1,9 @@
+An elliptic curve is a smooth cubic curve in Weierstrass form: y squared equals x cubed plus a x plus b. What makes it extraordinary is that the set of points on the curve forms an abelian group — you can add points together using a purely geometric construction.
+
+The group law works like this. To add two points P and Q, draw the line through them. By Bezout's theorem, this line meets the cubic in exactly three points: P, Q, and a third point R. Now reflect R across the x-axis to get P plus Q. For doubling — adding P to itself — use the tangent line at P instead of the secant. The identity element is the point at infinity.
+
+The group law animator shows this step by step. Place P and Q on the curve, then watch: the secant line extends, hits the curve at R, and the vertical reflection gives P plus Q. It is one of those rare constructions where the algebra and geometry are perfectly intertwined — the group operation is defined by lines and intersections, but it satisfies all the axioms of an abelian group.
+
+The discriminant delta equals negative sixteen times four a cubed plus twenty-seven b squared controls whether the curve is smooth. When delta is nonzero, the curve is smooth and the group law works. When delta equals zero, the cubic has a node or cusp, the group law breaks down, and we no longer have an elliptic curve.
+
+Over a finite field F p, an elliptic curve has finitely many points. Hasse's theorem bounds the group order: it is approximately p plus one, with an error of at most two root p. These finite groups are the basis of elliptic curve cryptography — the difficulty of the discrete logarithm problem on E of F p provides security for modern encryption.

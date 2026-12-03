@@ -1,0 +1,9 @@
+Not every relationship comes neatly packaged as y equals some function of x. Sometimes two quantities are simply tied together by an equation. A point on a circle. The two ends of a ladder. The depth and the volume of water in a tank. The trick in this lesson is to differentiate the equation itself, and let the chain rule tell you how the rates are tied together.
+
+In the first demo, each curve is the set of points where some expression in x and y equals zero. Most of them fail the vertical line test, so they are not graphs of a function at all. Drag the point around the curve. The pink tangent line follows it, with slope minus F x over F y, the two partial derivatives of the expression. Watch the yellow arrow too. That is the gradient, and it always stands at right angles to the curve. Try the folium of Descartes and drag the point into the loop's crossing at the origin. Both partial derivatives vanish there, and the formula gives zero over zero, because the curve has two tangents at once.
+
+The second demo is a classic. A ladder leans against a wall, and its foot is pulled away at a steady speed. Press pull the foot. At first the top barely moves. But as it nears the floor it falls faster and faster, because its speed is the foot's speed multiplied by x over y, and y is heading to zero. Turn on the envelope, and the family of ladder positions traces out a lovely curve called an astroid. One honest warning: a real ladder would lose contact with the wall long before its top reached those speeds.
+
+In the third demo, water pours into a vessel at a constant rate. The volume grows steadily, but the depth does not. The level rises at the inflow rate divided by the area of the surface, the glowing ellipse at the top of the water. Pour into the vase and watch the level dawdle through the wide bulb, then race up the narrow neck.
+
+Write down what stays true, differentiate it, and the rates take care of themselves.

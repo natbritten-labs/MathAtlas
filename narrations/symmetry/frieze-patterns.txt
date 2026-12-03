@@ -1,0 +1,11 @@
+Welcome to Frieze Patterns — repeating designs that march along a single direction.
+
+Think of decorative borders on buildings, fences, ribbons, or the trim on a Greek vase. These are frieze patterns — designs that repeat in one direction through space. Despite the infinite variety of possible motifs, a remarkable theorem tells us there are exactly seven distinct frieze groups. Every repeating border pattern in the world falls into one of these seven categories.
+
+The simplest frieze group, called p1, has only translation symmetry — the motif just slides along. Add a horizontal reflection line and you get p11m. Add a 180 degree rotation instead and you get p2. A vertical reflection gives p1m1. A glide reflection — a reflection followed by a half-period translation — gives p11g. And the most symmetric groups, p2mm and p2mg, combine several of these operations.
+
+Glide reflections deserve special attention. A glide reflection is a reflection across a horizontal axis combined with a translation along that axis. It has no fixed points — every point moves — and it cannot be decomposed into simpler operations. It is responsible for the footprint pattern: left, right, left, right, alternating along the strip.
+
+The classification works through a simple decision tree. Does the pattern have vertical mirror lines? Horizontal mirror lines? 180 degree rotational symmetry? Glide reflections? At most three yes-or-no questions uniquely determine which of the seven groups the pattern belongs to.
+
+Explore the seven frieze groups displayed with the same asymmetric motif to see how different symmetry combinations produce dramatically different patterns. Then try the Frieze Pattern Builder to draw your own motif and tile it along a strip. The symmetry elements — mirror lines, glide axes, and rotation centers — are overlaid so you can see exactly how each copy relates to the original.

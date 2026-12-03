@@ -1,0 +1,13 @@
+Groups can be combined to build larger groups, and they can be collapsed to make smaller ones. These two constructions -- direct products and quotient groups -- are fundamental tools for understanding group structure.
+
+The direct product of two groups G and H, written G times H, is the set of all ordered pairs (g, h) with g in G and h in H. The operation is componentwise: (g1, h1) times (g2, h2) equals (g1 times g2, h1 times h2). The direct product builder demo shows this for cyclic groups. Z2 times Z3 produces a group of order 6, and when you study its table, you discover it is isomorphic to Z6. This happens because 2 and 3 are coprime. But Z2 times Z2 gives the Klein four-group V4, which is NOT isomorphic to Z4 -- no element has order 4.
+
+Quotient groups go in the opposite direction: they make a group smaller by "gluing together" elements. But you cannot glue arbitrarily -- you need a normal subgroup. A subgroup N of G is normal if its left cosets equal its right cosets: g N equals N g for every g in G. The normal versus non-normal demo compares left and right cosets side by side. When they match, the subgroup is normal and quotient construction is possible.
+
+Every subgroup of an abelian group is normal. Every subgroup of index 2 is normal. The kernel of any homomorphism is normal. These three facts cover most cases you will encounter.
+
+The quotient group G mod N treats each coset as a single element. The operation is well-defined precisely because N is normal: the product of two cosets is the coset containing the product of any representatives. The resulting group has order equal to the index of N in G.
+
+The quotient collapse demo is the visual centerpiece of this lesson. Start with the full Cayley diagram of S3 or D4. Color each coset of a normal subgroup a different color. Then watch as the nodes animate, collapsing toward the centroid of their coset. The edges dissolve, and new, thicker connections appear between the coset centroids. What remains is the quotient group -- a simpler structure that captures the "big picture" while forgetting internal details.
+
+For S3 modulo its rotation subgroup A3, the quotient group is Z2 -- just "even permutation or odd permutation." For D4 modulo its center (which has order 2), the quotient is the Klein four-group V4.

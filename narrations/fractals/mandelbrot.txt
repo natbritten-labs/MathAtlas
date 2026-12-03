@@ -1,0 +1,9 @@
+Welcome to the Mandelbrot Set — perhaps the most famous mathematical object in the world.
+
+The definition is deceptively simple. For each point c in the complex plane, iterate: z sub n plus one equals z sub n squared plus c, starting with z equals zero. The Mandelbrot set is the collection of all points c where this sequence stays bounded — where it never escapes to infinity. Points inside the set are colored black. Points outside are colored by how quickly they escape, creating the stunning gradients you see in the explorer.
+
+Despite this simple formula, the Mandelbrot set contains infinite complexity at every scale. Zoom into the boundary and you discover spirals, seahorse valleys, elephant trunks, and — most remarkably — tiny copies of the entire Mandelbrot set, connected by intricate filaments. No matter how deep you zoom, there is always more structure waiting to be found.
+
+The boundary of the Mandelbrot set has infinite length but encloses finite area. Its fractal dimension is exactly 2, meaning it is as complicated as possible while still being a one-dimensional curve. It lies at the boundary between order and chaos — points just inside behave very differently from points just outside, and this sensitive dependence creates the intricate boundary.
+
+Use the GPU-accelerated explorer to zoom in. Try the famous locations to jump to some of the most beautiful spots. And pay attention to those tiny copies of the whole set — each one is slightly different, decorated by the local geometry of the boundary around it.

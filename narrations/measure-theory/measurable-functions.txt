@@ -1,0 +1,11 @@
+Welcome to Measurable Functions — the class of functions that play nicely with our measure-theoretic framework.
+
+A function f from a measurable space to the real numbers is called measurable if, for every real number a, the set of all x where f of x is greater than a is a measurable set. That's the whole definition. It looks simple, but it guarantees that preimages of "nice" sets — open sets, closed sets, Borel sets — are all measurable. This is exactly what we need in order to integrate f with respect to a measure.
+
+Continuous functions are always measurable, but the class of measurable functions is vastly larger. Pointwise limits of measurable functions are measurable. Sums, products, and compositions behave well. Measurable functions form a robust algebraic and analytic toolkit.
+
+A key technique is simple function approximation. A simple function takes on only finitely many values, each on a measurable set. The fundamental theorem says that any non-negative measurable function can be written as the pointwise limit of an increasing sequence of simple functions. This is how we build the Lebesgue integral — first for simple functions, where the definition is straightforward, then for general measurable functions by taking limits.
+
+Now, Littlewood's three principles give wonderful intuition. First, every measurable set is nearly a finite union of intervals. Second, every measurable function is nearly continuous — this is Lusin's theorem. Third, every pointwise convergent sequence of measurable functions is nearly uniformly convergent — this is Egorov's theorem. The word "nearly" means "except on a set of arbitrarily small measure." These principles tell us that measurable objects are never far from the familiar objects of classical analysis.
+
+Try the interactive demo on this page to build simple function approximations to various target functions. Watch the staircase approximations get finer and converge — it connects the abstract theory to something you can see.

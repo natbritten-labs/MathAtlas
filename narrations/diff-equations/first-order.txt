@@ -1,0 +1,7 @@
+A differential equation is an equation that relates a function to its own derivatives. First-order ODEs are the simplest kind: they tell you the rate of change of some quantity at every point.
+
+The direction field demo is the best place to start. It draws a tiny arrow at each point showing which way the solution wants to go. Click anywhere on the plane to drop an initial condition, and watch the solution curve trace itself forward using Euler's method. Each arrow is just the slope dy/dx evaluated at that point, but together they reveal the global flow of the system.
+
+Separable equations are the first class of ODEs you can solve exactly. The idea is to rearrange the equation so that all the y terms are on one side and all the x terms are on the other, then integrate both sides. The separable equation demo walks you through this step by step, showing how the algebra produces a family of solution curves parameterized by a constant C.
+
+The exponential and logistic growth demo connects these ideas to the real world. Exponential growth, dy/dt equals k times y, models populations with unlimited resources. The solution shoots upward without bound. But in reality, resources are finite. The logistic model adds a correction term: dy/dt equals k times y times one minus y over K. The solution still grows at first, but levels off into the S-shaped sigmoid curve as it approaches the carrying capacity K. Toggle between the two models and notice how a small change in the equation produces dramatically different long-term behavior.

@@ -1,0 +1,13 @@
+Welcome to Regular and Semi-Regular Tessellations — the art and mathematics of tiling the plane.
+
+A tessellation is a covering of the plane by shapes with no gaps and no overlaps. When we restrict ourselves to regular polygons and require the same arrangement at every vertex, the results are remarkably constrained. There are exactly three regular tilings and eight semi-regular tilings — just eleven possibilities in total. This classification has been known since antiquity.
+
+The three regular tilings — also called Platonic tilings — use a single type of regular polygon. Only equilateral triangles, squares, and regular hexagons can do the job. The reason is simple arithmetic: the interior angle must divide 360 degrees evenly. Triangles have 60 degree angles, so six fit around a vertex. Squares have 90 degree angles, so four fit. Hexagons have 120 degree angles, so three fit. No other regular polygon works. The regular pentagon, with its 108 degree angle, fails because 360 divided by 108 is not a whole number.
+
+The eight semi-regular tilings, also called Archimedean tilings, allow different regular polygon types but still require the same arrangement at every vertex. Each is described by its vertex configuration — the sequence of polygon sizes around each vertex. For example, 3-4-6-4 means each vertex is surrounded by a triangle, then a square, then a hexagon, then another square, in that order.
+
+The classification is an exercise in arithmetic: find all sequences of regular polygons whose interior angles sum to exactly 360 degrees. For a regular n-gon, the interior angle is n minus 2 times 180 over n degrees. Solving this constraint yields exactly the 11 vertex-transitive tilings.
+
+But there is a subtlety. Not every arrangement that satisfies the angle constraint at a single vertex can actually extend to tile the full plane. The local angle condition is necessary but not sufficient — the global extension problem is genuinely harder.
+
+Try the Vertex Figure Explorer to build your own vertex configurations and discover which ones tile. Watch the angle budget decrease as you add each polygon, and see whether your creation extends to fill the plane.

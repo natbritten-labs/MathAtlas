@@ -1,0 +1,15 @@
+Welcome to Lie Group Actions — where groups transform spaces, creating orbits, stabilizers, and the beautiful geometry of homogeneous spaces.
+
+A Lie group action on a manifold assigns to each group element a smooth transformation of the manifold, in a way compatible with the group operation. The orbit of a point is the set of all points reachable from it via the group action. The stabilizer — also called the isotropy group — is the subgroup of elements that fix the point.
+
+The orbit-stabilizer theorem provides the fundamental equation: the dimension of the orbit plus the dimension of the stabilizer equals the dimension of the group. This simple identity has profound consequences.
+
+Consider SO(3) acting on the 2-sphere. Pick any point on the sphere. The orbit fills the entire sphere — the action is transitive, meaning any point can be rotated to any other. The stabilizer of a point consists of rotations around the axis through that point, which forms an SO(2) subgroup. The orbit-stabilizer theorem confirms: the 2-sphere has dimension 2, the stabilizer SO(2) has dimension 1, and the group SO(3) has dimension 3. Two plus one equals three.
+
+This gives us a beautiful way to think about the sphere: it is the quotient space SO(3) divided by SO(2). The sphere is a homogeneous space — it looks the same from every point, because the group acts transitively.
+
+Many important spaces in mathematics arise as homogeneous spaces. The n-sphere is SO(n+1) divided by SO(n). Real projective space is O(n+1) divided by O(1) times O(n). Grassmannians — spaces of k-dimensional subspaces — and flag manifolds all arise as quotients of Lie groups by closed subgroups.
+
+When a group acts on a space, different points can have different stabilizers — this is symmetry breaking. For SO(2) acting on the plane, the origin is a fixed point with the full group as its stabilizer, while every other point has trivial stabilizer and traces out a full circle as its orbit. The interactive demo shows orbit dimension across the space as a heatmap, with animated particle flow along the circular orbits.
+
+Explore the homogeneous space gallery to see how diverse geometric spaces arise from the single principle of a group acting on a manifold.

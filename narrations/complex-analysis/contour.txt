@@ -1,0 +1,15 @@
+Welcome to Contour Integration — where we discover that the path you take truly matters, except when it doesn't.
+
+In real calculus, a definite integral goes from a to b along the number line — there's only one path. In the complex plane, there are infinitely many paths between two points, and in general, the integral depends on which path you choose.
+
+A contour integral takes a complex function f of z and integrates it along a curve gamma in the complex plane. We parameterize the curve as gamma of t, and the integral becomes the integral from a to b of f of gamma of t times gamma prime of t, dt. The function values along the path get weighted by the direction you're traveling.
+
+But here's where the magic happens. Cauchy's Integral Theorem says that if f is analytic inside and on a closed contour, the integral around that contour is exactly zero. Every time, without exception. This is one of the most powerful results in all of mathematics.
+
+The reason is path independence. For analytic functions, the integral between two points doesn't depend on which path you take — only on where you start and where you end. It's the complex version of conservative vector fields from multivariable calculus.
+
+Cauchy's Integral Formula takes this even further. It says that if you know the values of an analytic function on a closed curve, you can calculate the function at any point inside. Explicitly, f of a equals one over two pi i times the contour integral of f of z over z minus a. This is astonishing — the boundary completely determines the interior. No analog exists in real analysis.
+
+These theorems are not just theoretical curiosities. They're the foundation for computing residues, evaluating difficult real integrals, and proving deep results about analytic functions. Everything that follows in this course builds on the ideas you'll explore here.
+
+Draw your own contours in the interactive demos. Watch how the integral changes — or doesn't change — as you deform the path. Pay special attention to what happens when your contour encloses a singularity.

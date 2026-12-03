@@ -1,0 +1,11 @@
+Welcome to L p Spaces — where measure theory meets functional analysis to give us powerful tools for studying functions.
+
+Fix a measure space and a number p greater than or equal to one. The space L p consists of all measurable functions f whose absolute value raised to the p-th power has a finite integral. We define the L p norm of f as the integral of the absolute value of f to the p, all raised to the power one over p. Two functions that agree almost everywhere — meaning they differ only on a set of measure zero — are identified as the same element of L p.
+
+The most familiar case is L two, where the norm comes from an inner product: the inner product of f and g is the integral of f times g. This makes L two a Hilbert space — a complete inner product space — and it is the natural home for Fourier analysis, quantum mechanics, and signal processing.
+
+Two fundamental inequalities make L p spaces work. Holder's inequality says that if p and q are conjugate exponents — meaning one over p plus one over q equals one — then the integral of the absolute value of f times g is less than or equal to the L p norm of f times the L q norm of g. Minkowski's inequality says that the L p norm of f plus g is less than or equal to the L p norm of f plus the L p norm of g. Minkowski's inequality is just the triangle inequality for the L p norm, confirming that L p is a genuine normed space.
+
+The crown jewel is completeness: every L p space is a Banach space, meaning every Cauchy sequence converges. This is the Riesz-Fischer theorem, guaranteeing that L p spaces are robust enough for the limiting arguments of analysis.
+
+Explore the interactive demo to visualize functions in different L p spaces and see how changing p reshapes the notion of size — a great way to build intuition for these spaces.

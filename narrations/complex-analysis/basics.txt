@@ -1,0 +1,13 @@
+Welcome to Complex Numbers Basics — the starting point for everything in complex analysis.
+
+Let's begin with the most fundamental idea. A complex number is simply a pair of real numbers, written as a plus b i, where a is the real part, b is the imaginary part, and i is the square root of negative one.
+
+Now, that might sound abstract, but here's the beautiful thing: every complex number corresponds to a point in a two-dimensional plane. The horizontal axis represents the real part, the vertical axis represents the imaginary part. This is called the complex plane, or sometimes the Argand diagram.
+
+When we add two complex numbers, we just add their real parts and imaginary parts separately — exactly like adding two-dimensional vectors. Multiplication is more interesting. When you multiply a plus b i by c plus d i, you distribute just like with polynomials, and use the fact that i squared equals negative one.
+
+But the real magic shows up in polar form. Any complex number can be written as r times e to the i theta, where r is the distance from the origin — called the modulus — and theta is the angle from the positive real axis, called the argument. In this form, multiplication becomes incredibly elegant: you multiply the moduli and add the arguments. Geometrically, multiplying by a complex number simultaneously scales and rotates.
+
+This is Euler's formula at work: e to the i theta equals cosine theta plus i sine theta. It connects exponentials, trigonometry, and complex numbers in one beautiful identity.
+
+Take a moment to explore the interactive demos on this page. Try multiplying complex numbers in the polar form visualizer and watch how the geometric interpretation brings the algebra to life. That's the power of complex analysis — algebra and geometry working together.

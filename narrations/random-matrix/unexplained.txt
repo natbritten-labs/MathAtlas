@@ -1,0 +1,11 @@
+Most of this module has been about things that can be measured. Fill a matrix with noise and its eigenvalues form a semicircle: measurable. They repel with an exponent set by symmetry: measurable. The largest one fluctuates according to a skewed universal law: measurable. The zeros of the zeta function share the spacing statistics of random Hermitian eigenvalues: measurable, and measured to a precision that leaves no doubt about the fact.
+
+None of that amounts to an explanation. No argument anywhere starts from the distribution of the prime numbers and arrives at the spectral statistics of random matrices. Fifty years after Dyson recognised Montgomery's formula, the connection is exactly as well established and exactly as unexplained as it was that afternoon.
+
+There is a shape a solution might take, and it predates anyone noticing the statistics. The Hilbert-Polya idea is less a conjecture than a wish with a precise form. A self-adjoint operator has real eigenvalues, so an operator whose eigenvalues were the zeros would force the Riemann hypothesis. The two theorems in that chain are the easy part. It breaks precisely where an object must be produced, and no such operator is known.
+
+There is a reason the agreement feels like a clue rather than a fluke. Random matrix statistics appear to be the signature of a particular kind of dynamics. Quantum systems whose classical behaviour is chaotic show them; regular ones show Poisson statistics instead. That is strongly supported and still a conjecture. The zeros sit unambiguously on the chaotic side, which is a strange thing to learn about a question in arithmetic.
+
+The through-line of the module is that randomness is not the absence of structure. Fill a matrix with numbers chosen carelessly and you do not get chaos. You get a semicircle, a precise repulsion law, and a skewed distribution at the edge, none of which depend on what you put in — only on the symmetry of how you put it in.
+
+That same indifference to detail is what makes the zeta result so hard to dismiss and so hard to explain. Something about the zeros carries the symmetry of a chaotic quantum system, and the prime numbers, of all things, are what produced it.

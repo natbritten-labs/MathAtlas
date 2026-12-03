@@ -1,0 +1,11 @@
+Take a wooden cube and drill a straight tunnel through it. Can you make the tunnel wide enough for a second cube, exactly the same size, to slide all the way through?
+
+It sounds impossible, and in the seventeenth century Prince Rupert of the Rhine is said to have bet that it could be done. He was right. Look at a cube along its long diagonal and its outline is a hexagon, and a square of the same size fits inside that hexagon with room to spare. In fact, a cube about six percent larger than the original can pass through. Watch the orange twin slide through in the first demo, and push its size until the tunnel breaks the cube apart.
+
+A shape with this property is called Rupert. The trick turns out to be a question about shadows. Looking down the tunnel, the twin gets through exactly when its shadow fits inside the shadow of the first solid. The second demo searches for orientations where that happens. For the cube it succeeds in seconds. The other Platonic solids pass too, more narrowly.
+
+Over the years, solid after solid was shown to be Rupert, and in 2017 mathematicians conjectured that every convex polyhedron is. Then, in August 2025, Jakob Steininger and Sergey Yurkevich built one that is not.
+
+They called it the Noperthedron. It is made from just three points. Spin each one around an axis in fifteen equal steps, reflect them through the centre, and you get ninety vertices. Wrap them in a convex skin and you have a solid that looks almost like a ball. That is the point. A round shape's shadow hardly changes as you turn it, so there is never a gap to slip a copy through.
+
+To prove it, they divided every possible pair of orientations into about eighteen million small cells and ruled out each one with a theorem, in exact arithmetic. Let the search in the second demo run on the Noperthedron. It climbs to one, two identical shadows, and never gets past it.

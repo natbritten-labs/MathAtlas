@@ -1,0 +1,13 @@
+Welcome to The Quest for Formulas — a four-thousand-year journey from ancient Babylon to the impossibility proof that launched modern algebra.
+
+The story begins around 2000 BCE with Babylonian scribes who solved quadratic equations on clay tablets. Their method — completing the square — is essentially the quadratic formula we still teach today. Given a x squared plus b x plus c equals zero, the roots are negative b plus or minus the square root of b squared minus 4 a c, all divided by 2 a. One layer of radicals: a single square root.
+
+For nearly three thousand years, the cubic and quartic resisted solution. Then in Renaissance Italy, the dam broke. Around 1515, Scipione del Ferro found a formula for depressed cubics — those without an x squared term. His student Antonio Fior tried to keep it secret, but Niccolo Tartaglia independently rediscovered the method. Gerolamo Cardano published it in his 1545 masterwork Ars Magna, giving it the name "Cardano's formula."
+
+The cubic formula works by a substitution that removes the x squared term — called "depressing" the cubic — followed by a clever trick: set the unknown as the sum of two cube roots u and v, chosen so that their product equals negative p over 3. This transforms the cubic into a quadratic in u cubed, which you already know how to solve. The result nests a square root inside cube roots — one more layer of radicals than the quadratic.
+
+Cardano's student Lodovico Ferrari went further, reducing the quartic to a "resolvent cubic." Solve the cubic to find a value that factors the quartic into two quadratics, each solvable by the quadratic formula. The quartic formula nests square roots inside cube roots inside more square roots — yet another layer of radicals. It works, but it is the last degree where this strategy succeeds.
+
+For nearly three centuries, mathematicians searched for a quintic formula. In 1824, Niels Henrik Abel proved it could not exist: there is no general formula in radicals for polynomial equations of degree five or higher. Shortly after, Evariste Galois — barely twenty years old — explained exactly why. The symmetric group S 5 contains the alternating group A 5, which is simple and non-abelian. This single group-theoretic fact prevents any decomposition into cyclic radical steps.
+
+Try the interactive timeline to see each era's method in action, then step through Cardano's cubic solver and Ferrari's quartic resolvent to watch the formulas work.

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  // Used via FlatCompat.extends in eslint.config.mjs. Knip disables config
+  // resolution for ESLint 9 with eslint-config-next:
+  // https://knip.dev/reference/plugins/eslint
+  // These reusable design-system APIs intentionally expose components for
+  // future lessons. Keep analyzing their imports without flagging unused exports.
+  "entry": [
+    "components/ui/**/*.{ts,tsx}",
+    "components/shared/DemoControls.tsx",
+    "components/shared/LessonGrid.tsx"
+  ],
+  "ignoreDependencies": ["eslint-config-next"]
+}

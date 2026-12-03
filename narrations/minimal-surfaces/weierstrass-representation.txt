@@ -1,0 +1,9 @@
+The Weierstrass representation is one of the most beautiful connections in mathematics — a bridge between complex analysis and the geometry of minimal surfaces. It shows that every minimal surface can be built from a pair of complex-analytic ingredients: a meromorphic function g, which is the stereographic projection of the Gauss map, and a holomorphic one-form eta.
+
+The formula is striking in its elegance. The three coordinates of the surface are given by real parts of integrals: X one equals the real part of the integral of one minus g squared times eta. X two equals the real part of the integral of i times one plus g squared times eta. And X three equals the real part of the integral of two g times eta. The condition for the surface to be minimal is automatically satisfied — built into the formula itself.
+
+Different choices of g and eta produce different surfaces. For the catenoid, g of z equals e to the z and eta equals e to the minus z dz. For the Enneper surface, the simplest non-trivial example, g of z equals z and eta equals dz. For the helicoid, g is the same as the catenoid but eta picks up a factor of i — making it the associate surface.
+
+The Gauss map visualizer makes this connection tangible. As a point moves across the Enneper surface, its unit normal traces a path on the unit sphere. The function g is exactly the stereographic projection of this normal vector — so the complex analysis literally encodes the geometry of how the surface curves.
+
+The associate family arises by multiplying eta by e to the i theta. As theta varies from zero to pi over two, the catenoid smoothly morphs into the helicoid. Every surface in between is also minimal, and remarkably, they are all isometric — they have the same intrinsic geometry, just bent differently through space. The generalized associate family explorer lets you see this transformation for the Enneper surface too.

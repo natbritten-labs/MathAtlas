@@ -1,0 +1,11 @@
+In 1905 Hermann Minkowski proved that in every dimension there exists a lattice packing of density about two to the minus n. The proof is a counting argument that produces no lattice and names no construction; it merely rules out every lattice being bad.
+
+Forty-two years later Claude Ambrose Rogers found something better. He grew an ellipsoid inside a lattice until lattice points blocked it, and read a packing off the result. The gain was a factor of n. In 1992 Keith Ball sharpened the constant. Then nothing moved for seventy eight years.
+
+Everything rests on one observation. Take a symmetric convex body centred at the origin, with no nonzero lattice point inside it. Then half-scale copies of that body, one at each lattice point, never overlap — because two copies meet exactly when the difference of their centres lies in the body, and that difference is itself a lattice point. An empty interior is a packing certificate, and the only job left is to make the body as large as it will go.
+
+In 2025 Bo'az Klartag, a convex geometer who had never worked on sphere packing, went back to the abandoned ellipsoid method and changed one thing. An ellipsoid does not have one size; it has a semi-axis in every direction. Rogers fixed the growth schedule in advance. Klartag chose directions at random, freezing each one the moment a lattice point landed on the boundary.
+
+One run proves nothing. The argument is about the average: if the expected density of a random run exceeds what the deterministic construction gives, some run must beat it — and every run is a genuine packing. In the plane the worst outcome is exactly the deterministic circle it replaced. Randomising cannot lose. It can only decline to win.
+
+That single edit bought a second factor of n, packing roughly d times more spheres in dimension d. It is the largest improvement to the lower bound since 1947. And it still leaves the exponential part untouched: every lower bound since Minkowski has the shape of a polynomial times two to the minus n, and the whole hundred and twenty year contest has been fought over the polynomial in front.

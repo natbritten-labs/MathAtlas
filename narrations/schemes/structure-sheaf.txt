@@ -1,0 +1,11 @@
+A topological space alone isn't enough for geometry. We also need to know what functions live on it. In scheme theory, this information is organized into a sheaf, and understanding sheaves is the key to everything that follows.
+
+A sheaf assigns data to each open set of a space, subject to two rules. The first is locality: if you have a section over an open set, and it restricts to zero on every piece of an open cover, then it was zero to begin with. A section is completely determined by its local behavior. The second rule is gluing: if you have sections on overlapping open sets that agree on the overlaps, they glue together into a single section on the union. These two axioms say that the data is genuinely local in nature.
+
+Now here's the construction that makes scheme theory work. On Spec of R, we define the structure sheaf, usually written O. On the basic open set D of f, the structure sheaf assigns the localization R sub f. That's the ring you get by formally inverting f, allowing yourself to divide by f. For instance, on Spec of Z, the structure sheaf assigns to D of six the ring Z with six inverted, meaning fractions whose denominators are powers of six.
+
+In the demo, you can select different open sets and see what ring the structure sheaf assigns. Notice how the rings get larger as the open sets get smaller: more localization means more fractions are allowed.
+
+The stalk of the structure sheaf at a prime p is the local ring R localized at p. This is the ring of fractions where the denominator is not in p. It captures the local algebraic behavior at that point, much like germs of functions in differential geometry.
+
+What makes this beautiful is the correspondence: the sheaf is completely determined by the ring R, and conversely, you can recover R as the global sections. The algebra and the geometry are two sides of the same coin.

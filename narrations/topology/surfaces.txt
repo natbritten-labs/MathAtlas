@@ -1,0 +1,13 @@
+In the last lesson, we saw that a coffee cup and a donut are the same thing — and that what matters is a small set of invariants like genus and Euler characteristic. In this lesson we focus on surfaces themselves, and one of the most satisfying results in all of mathematics: the classification of surfaces theorem, which says that every compact surface is determined by just three pieces of information.
+
+A surface is a two-dimensional manifold. Up close, it looks like a flat plane. Globally, it can curve and twist in beautiful ways. We will measure each surface by its genus, by whether it is orientable, and by its Euler characteristic.
+
+The first demo is the 3D Surface Gallery. Spin a sphere, a torus, a double torus, a Mobius strip, and a Klein bottle, and feel for the differences in three dimensions. The sphere, torus, and double torus are orientable surfaces with genus zero, one, and two. The Mobius strip and Klein bottle are non-orientable — an ant walking along the surface comes back to its starting point on the opposite side, with no boundary ever crossed.
+
+The Euler Characteristic Calculator brings the most famous formula in topology to life. The Euler characteristic, written chi, equals V minus E plus F — vertices minus edges plus faces. Pick any of the five Platonic solids and you will get chi equal to two, because they are all just spheres in disguise. Subdivide a face into many smaller pieces and the individual counts change wildly, but V minus E plus F stubbornly stays the same.
+
+The Genus Adjuster lets you build surfaces by adding handles. Start from a sphere with chi equal to two. Attach one handle to get a torus with chi equal to zero. Attach another to get a genus-two surface with chi equal to negative two. The pattern is the formula chi equals two minus two g, and it works for every closed orientable surface.
+
+Finally, the Surface Classification quiz makes the classification theorem concrete. Answer a short series of questions about closure, orientability, and Euler characteristic, and the demo names the surface uniquely. Every closed orientable surface is a sphere with g handles. Every closed non-orientable surface is a sphere with k cross-caps.
+
+With surfaces in hand, we are ready to move from shapes to embeddings. In the next lesson we step into knot theory and start studying not the loop itself, but how it sits inside three-dimensional space.

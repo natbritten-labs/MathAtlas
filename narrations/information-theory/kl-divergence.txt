@@ -1,0 +1,15 @@
+Welcome to KL divergence — the cost in extra bits of believing the wrong distribution.
+
+Imagine you build the perfect compression code for a probability distribution q. The code lengths are minus log base two of q of x, and on average you spend H of q bits per symbol. Then the world hands you data drawn from a different distribution, p. You still have only the q-tuned code. How many extra bits per symbol do you pay?
+
+The answer is the Kullback-Leibler divergence — also called the relative entropy — written D of p relative to q. It equals the sum over x of p of x times the log of p of x over q of x. That single number is the average number of wasted bits when you code p with a code built for q.
+
+A closely related quantity is the cross-entropy, written H of p comma q, equal to minus the sum of p of x times log q of x. The bookkeeping is exact. H of p comma q equals H of p plus D of p relative to q. So minimizing cross-entropy over q — for a fixed source p — is exactly minimizing K-L divergence. That is why every classifier in machine learning is trained with log-loss.
+
+K-L divergence has three properties worth burning into memory. First, it is always nonnegative. Second, it equals zero if and only if p equals q. And third — most surprising — it is asymmetric. In general D of p relative to q is not the same as D of q relative to p. The cost of using q when nature produces p is generally not the cost of using p when nature produces q.
+
+There is one more dramatic case. If q assigns probability zero to a symbol p still produces, the divergence is plus infinity. The model has declared an actual event impossible, and the cost of that mistake is unbounded.
+
+The Asymmetry demo lets you build two distributions side by side and watch both K-L values move in real time. The Cross Entropy as Coding demo shows the actual Huffman code lengths that arise when you compress p with a code built for q, and watches the wasted bits collapse to zero as q morphs toward p. The Gaussian K-L demo gives the famous closed form for two normal distributions — log of sigma q over sigma p, plus the sum of sigma p squared and the squared mean gap, divided by two sigma q squared, minus one half. Slide the parameters and feel exactly where the asymmetry lives.
+
+Once you can read K-L as wasted bits, every loss function in machine learning becomes a sentence in the same language as Shannon's compression theorem.

@@ -1,0 +1,15 @@
+This lesson tells the story of how the four color theorem was finally proved, and why that proof sparked a major debate in the philosophy of mathematics.
+
+In 1976, Kenneth Appel and Wolfgang Haken announced their proof. They built an unavoidable set of 1,936 configurations using discharging rules, then used a computer to verify every one was reducible. The computation took over a thousand hours. No human could check all the cases by hand.
+
+Our first demo puts you in their role. Work with a simplified unavoidable set of about a dozen configurations. For each, initiate a computer check that tests reducibility by examining all possible colorings of the surrounding graph. Watch the case analysis unfold and see why computer assistance was essential for the full proof.
+
+The proof was controversial. Many mathematicians felt uneasy about a result no human could fully comprehend. Traditionally, a proof is an argument one mathematician explains to another, producing understanding. The Appel-Haken proof offered certainty through computation but not insight through understanding. Some questioned whether it counted as proof at all.
+
+Our second demo explores this philosophical dimension. You encounter arguments from both sides. Computers can have bugs and the volume of cases resists verification. But human proofs also contain errors, and the logical structure is rigorous. The demo invites you to weigh these perspectives on what proof means in modern mathematics.
+
+The story continued. In 1997, Robertson, Sanders, Seymour, and Thomas published a simpler proof with only 633 configurations and cleaner code, providing greater confidence. Then in 2005, Gonthier and Werner formalized the entire proof in Coq, a proof assistant that verifies logical correctness at every step. The Coq formalization rests on a small trusted kernel, putting all doubts to rest.
+
+Our third demo walks through these three proof generations. Compare the unavoidable set sizes, the verification methods, and how confidence grew with each iteration. The journey from a controversial computation to formal verification in Coq is one of the great stories of modern mathematics.
+
+Today the four color theorem stands as a landmark in graph theory and in mathematical practice, opening the door to an era where computers are partners in discovering and verifying truth.

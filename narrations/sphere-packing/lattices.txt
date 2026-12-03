@@ -1,0 +1,11 @@
+A general packing is an infinite list of sphere centres with nothing tying them together, and there is no obvious way to say anything about all of them at once. A lattice is the disciplined case. Pick two vectors in the plane, or n vectors in n dimensions, and take every whole-number combination of them. The result looks identical from every one of its points and is described completely by the basis.
+
+That discipline buys a lot. The density of a lattice packing is not a limit you coax out of ever-larger windows; it is a ratio you compute from the basis in a line of arithmetic. The determinant is the volume of one fundamental cell. The minimum distance is the length of the shortest nonzero lattice vector, and half of it is the largest radius the spheres can take without overlapping. Divide the ball by the cell and the density falls out.
+
+One warning about bases. Replace the first vector by the sum of the two and you get a different-looking pair generating exactly the same points, with every readout unchanged — the basis is a name, not the object. Finding the short name gets hard enough above dimension four that modern cryptography rests on the assumption nobody can do it.
+
+Give every lattice point the region closer to it than to any other, and the cells are all congruent, tile space with no gaps, and have volume equal to the determinant. So making a packing dense means making the typical cell small, and no cell can shrink below the smallest tile that still contains the sphere. In the plane that tile is the hexagon, wasting nine percent against the square's twenty one.
+
+Three dimensions has a short list. Spheres on the integer grid give simple cubic, six contacts and about fifty two percent. Put extra spheres on the faces of each cube and you reach face-centred cubic: twelve contacts, seventy four percent, the arrangement Kepler singled out.
+
+And scale changes nothing. Multiply everything by a factor and the ball and the cell grow by the same power. A lattice packing has no size, only a shape — and the search for the densest one is a search over shapes.

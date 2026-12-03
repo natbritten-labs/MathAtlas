@@ -1,0 +1,11 @@
+Fix two targets: a red clique on s vertices and a blue clique on t. Ramsey's theorem says there is a finite number, R of s comma t, such that every red and blue colouring of the complete graph on that many vertices contains one or the other. Not most colourings. Every colouring, including the ones designed by somebody who has read the proof.
+
+Pause on how strange that is. A colouring of the complete graph on eighteen vertices is one of a forty-seven-digit number of objects, and not one of them avoids both a red clique of four and a blue clique of four. You cannot settle that by being clever about the colourings you think of. You have to rule out all of them at once, and the graphs grow without limit, so there are infinitely many such claims.
+
+Frank Ramsey proved it in 1930, in a paper about formal logic, where the statement appears as a lemma on the way to something else. He died later that year, aged twenty-six, never having seen a single value of his function computed.
+
+In 1935 Paul Erdos and George Szekeres found the argument everyone still uses, and it is embarrassingly short. Pick any vertex. Every other vertex is joined to it by exactly one edge, red or blue, so the rest of the graph splits into two piles. Choose the total size so the piles cannot both fall short of their thresholds. One is then large enough to be a smaller Ramsey problem, which hands back a clique that either finishes the job or grows by one when you attach the original vertex. The argument never looks at an edge that does not touch that vertex.
+
+The recursion is Pascal's rule wearing a disguise. Unwind it and you land on a binomial coefficient — on the diagonal, the central one, which sits below four to the k. That base was not improved for eighty-eight years.
+
+And finite is not the same as findable. Ramsey's theorem tells you the search for R of five comma five terminates. It does not say where, and that search runs over more colourings than the universe has atoms.

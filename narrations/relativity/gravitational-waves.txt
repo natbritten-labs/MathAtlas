@@ -1,0 +1,13 @@
+Welcome to Gravitational Waves — ripples in the fabric of spacetime itself.
+
+Einstein predicted gravitational waves in 1916, just one year after completing general relativity. When massive objects accelerate — especially when compact objects like neutron stars or black holes spiral around each other — they create disturbances in the geometry of spacetime that propagate outward at the speed of light. These are gravitational waves.
+
+Unlike electromagnetic waves, which travel through spacetime, gravitational waves are oscillations of spacetime itself. As a gravitational wave passes through you, space is alternately stretched in one direction and compressed in the perpendicular direction. This comes in two polarizations. The plus mode stretches and compresses along the horizontal and vertical axes. The cross mode does the same thing, but rotated 45 degrees.
+
+The most dramatic source of gravitational waves is a binary inspiral — two compact objects spiraling toward each other, losing energy to gravitational radiation. As the orbit tightens, the frequency and amplitude of the waves increase. This produces the characteristic chirp signal: a rising tone that sweeps upward in pitch, culminating in the violent merger event, followed by a brief ringdown as the merged object settles into its final state.
+
+On September 14th, 2015, the LIGO detectors made the first direct detection of gravitational waves, from two black holes merging 1.3 billion light-years away. The technology required is staggering. LIGO uses laser interferometry along four-kilometer arms to detect length changes of ten to the minus eighteen meters — one thousandth the diameter of a proton. It's the most sensitive measurement device ever built.
+
+The detected signal matched general relativity's predictions with extraordinary precision. The chirp mass of the binary determines how the frequency sweeps upward, and the observed waveform confirmed that spacetime ripples exactly as Einstein predicted a century earlier.
+
+Listen to the chirp signal in the audio demo and watch the binary inspiral animation. See how the two polarization modes distort a ring of test particles. Gravitational wave astronomy has opened an entirely new window onto the universe.

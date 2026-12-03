@@ -1,0 +1,11 @@
+Working out every derivative from the limit definition would be exhausting. Luckily, nobody has to. A few rules, for sums, products, quotients, and functions inside functions, together with a short table of basic derivatives, are enough to differentiate any formula you can write down. And each rule has a picture behind it.
+
+In the first demo, a rectangle has width f of x and height g of x, so its area is their product. Nudge x a little, and the rectangle grows. It gains a strip along the right side, a strip along the top, and a tiny corner where they meet. Now press shrink. The strips shrink in proportion to the nudge, but the corner is a small change times another small change, so it shrinks much faster. In the limit only the two strips survive, and that is why the product rule has exactly two terms: f prime times g, plus f times g prime.
+
+The second demo treats a composite function as two machines in a row. Three number lines hold x, then u equals g of x, then y equals f of u. Drag x, and a small interval travels down through both machines. Each one stretches it by its own derivative. Stretches multiply, so the total stretch is the product of the two. That is the chain rule. Press shrink, and watch the measured stretch settle onto that product.
+
+The third demo asks a question that sounds simple. What is so special about the number e? Plot two to the x together with its slope, and the slope curve sits below the function, always by the same factor. For three to the x, it sits above. Somewhere in between, there must be a base where the slope curve lands exactly on top. Press snap, and bisection hunts it down: two point seven one eight two eight, and so on. That is e, the function that is its own derivative.
+
+Finally, the derivative machine. Type any formula and it differentiates it, showing every rule it applies as a branching tree. Try x squared times sine of x, then x to the power x.
+
+A handful of rules, and every formula yields.

@@ -1,0 +1,15 @@
+Welcome to the Gallery of Geometric Flows — a tour of the remarkable variety of evolution equations in geometry.
+
+Throughout this module, we have studied curves and surfaces evolving by their curvature. But the story is far richer than any single flow. Different flows have different properties, preserve different quantities, and serve different purposes.
+
+Curve shortening flow moves each point by kappa N, shrinking curves to round points. But what if you want to reshape a curve without shrinking it? Area-preserving curve shortening flow modifies the velocity to kappa minus kappa-bar times N, where kappa-bar is the average curvature. This preserves the enclosed area while still driving the curve toward a circle. The result: curves become circular without collapsing.
+
+Affine curve shortening flow uses the velocity kappa to the one-third times N. This flow is invariant under affine transformations — shearing, stretching, and rotating all commute with the flow. It drives every convex curve to an ellipse, the affine analogue of the circle. This flow appears naturally in image processing and computer vision.
+
+The Willmore flow is fundamentally different. While curve shortening flow is second-order — involving second derivatives of position — Willmore flow is fourth-order, involving fourth derivatives. It minimizes the Willmore energy, the integral of kappa squared, which measures total bending. Crucially, Willmore flow does not shrink curves. It only removes excess bending, driving curves toward perfectly round circles -- which then slowly expand, since a larger circle has less total bending.
+
+In three dimensions, the Willmore energy of a surface is the integral of H squared, and it plays a central role in the study of biological membranes. Cell membranes minimize bending energy, and their shapes — biconcave disks of red blood cells, for instance — are Willmore surfaces.
+
+Inverse mean curvature flow runs MCF in reverse: instead of shrinking, surfaces expand outward at speed one over H. This flow was used by Huisken and Ilmanen to prove the Riemannian Penrose inequality in general relativity, connecting the area of a black hole's event horizon to its mass.
+
+Try the flow comparison demo to see four different flows act on the same initial curve simultaneously. Then explore the playground to draw your own curves and experiment with different evolution equations. Geometric flows are a living, active area of mathematics, and the best way to understand them is to play.

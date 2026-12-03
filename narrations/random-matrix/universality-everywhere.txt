@@ -1,0 +1,13 @@
+Universality within random matrices is remarkable enough: change the entries and the eigenvalue statistics do not notice. Stranger is that the Tracy-Widom distribution turns up in problems with no matrix in them at all, and no obvious way to put one in.
+
+Shuffle the numbers one to n and pick out the longest run of them that increases, reading left to right, taking terms wherever you like as long as you take them in order. How long can you get? The answer concentrates near twice the square root of n. For a deck of a thousand cards that is about sixty-three, and an increasing run of nearly sixty values hides in every shuffle.
+
+The fluctuations around it are Tracy-Widom. The spread divided by n to the one sixth converged to 0.903 across the sizes tested, against Tracy-Widom's 0.9018, and at a hundred and sixty thousand cards the rescaled mean and variance landed within a few thousandths of the published values.
+
+One caveat. Fitting the fluctuation exponent on logarithmic axes gives 0.183 rather than one sixth, because over a range this short a still-drifting constant contaminates the slope. It is heading to one sixth without getting there, and it would be wrong to say otherwise.
+
+A different problem entirely. Give every site of a grid an independent waiting time. A site is occupied once both its neighbours below and to the left are, and only after its own clock runs out. Start at a corner and let it spread. The front settles onto a smooth deterministic curve, and the roughness around it grows like the cube root of the time, not the square root averaging would give. What is left is Tracy-Widom again.
+
+That this model does it is measured. The larger claim, that a whole family of unrelated growth processes shares the behaviour under the name of the KPZ universality class, is reported rather than shown.
+
+The way to make sense of this is to treat these distributions not as descriptions of problems but as attractors. Add up many independent contributions and you land on the Gaussian. Take the largest of many quantities pushing against each other and you land on Tracy-Widom. It is not on its way anywhere. It is where things arrive.

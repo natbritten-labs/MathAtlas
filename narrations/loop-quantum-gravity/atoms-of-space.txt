@@ -1,0 +1,13 @@
+So far a spin network has been a graph: nodes, links, labels, combinatorics. That reading is complete and correct, and it is also nearly impossible to picture. Here is the other one.
+
+Read the same state from the other side and every node becomes a grain of space, every link becomes a face that two grains share, and the spin on that link is how big the shared face is.
+
+The bridge is a theorem Minkowski proved in 1897, for reasons that had nothing to do with physics. Hand him a set of vectors whose lengths are the areas you want your faces to have, and whose sum is zero, and he hands back exactly one convex polyhedron with those outward face-area vectors. Not one of many. Exactly one.
+
+Now look at the condition he needs. The vectors have to sum to zero. That is the Gauss constraint, the demand that the node be invariant under rotations of the internal frame, which we imposed two lessons ago for reasons of pure representation theory. A gauge-invariant node and a grain of space turn out to satisfy the same equation, and nobody arranged that.
+
+Count the freedom in a tetrahedron with four fixed face areas and you find exactly two numbers left over. Two is an even number, so that is a phase space, so it can be quantised, and Barbieri did it in 1998. The answer was the intertwiner space we already had. And the match is tight: one of the two classical coordinates is the area of an internal face slicing the tetrahedron in half, and that is precisely the recoupling label, with precisely the same allowed range.
+
+Say clearly what the picture is not. These are not little solids sitting in a container, because there is no container. The claim is narrower: node states have the shape space of a polyhedron, and that is how you read a large graph back into geometry.
+
+And there is a catch. Two neighbouring grains agree about the area of the face between them, because that area is the link's spin and there is only one link. They do not in general agree about its shape. Freidel and Speziale named this in 2010: a twisted geometry. It is a real feature of the states, and an open problem for the classical limit.

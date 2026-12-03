@@ -1,0 +1,15 @@
+Welcome to the Information Theory module — and to the single quantity that runs through all of it: Shannon entropy.
+
+In nineteen forty-eight Claude Shannon asked a deceptively simple question. How much information is in a message? He answered by defining one number — the entropy of a probability distribution — that turned out to settle nearly every question about coding, compression, and communication. The same number shows up later as the loss function in machine learning, as the free energy in thermodynamics, and as the limit on how fast you can send data through a noisy phone line.
+
+The formula is short. For a discrete random variable X taking values with probabilities p sub one, p sub two, and so on, Shannon entropy is H of X equals minus the sum of p sub i times log p sub i. The base of the logarithm chooses the unit. Base two gives bits. Base e gives nats. The convention zero log zero equals zero — taken from continuity — keeps the formula well defined when some outcomes are impossible.
+
+The Drag a Distribution demo lets you build that intuition with your hands. Click and drag any bar up or down. The other bars rescale automatically so the total still sums to one. Watch the entropy peak when the distribution is uniform — every outcome equally surprising — and crash to zero as one outcome takes over the whole probability mass. The maximum value is log base two of k, where k is the number of possible outcomes. That ceiling is reached only by the uniform distribution.
+
+The Binary Entropy Curve demo isolates the most famous special case. For a coin with bias p, the entropy is minus p log p minus the quantity one minus p, log of one minus p. The result is the iconic concave bell, peaking at exactly one bit when p equals one half — a fair coin — and falling to zero at the deterministic ends. Drag the marker across the curve and feel how quickly information drains away as the coin becomes predictable.
+
+The Self-Information demo zooms in on a single outcome. Self-information is I of x equals minus log p of x. Rare events carry more bits because observing them reduces your uncertainty more. A fair coin landing heads is one bit. A specific card from a deck is about five point seven bits. Hitting a one in fourteen million lottery jackpot is roughly twenty-three point seven bits — which is why winning makes the news.
+
+Finally, the Entropy of Real Text demo grounds everything in a familiar example. The single-letter entropy of English is around four point one bits per letter. The uniform twenty-six letter alphabet would carry four point seven bits. The gap between them — the redundancy — is exactly what every compression algorithm exploits. Try the all-A sample to see entropy collapse to zero. Try a near-uniform sample to push it back up to the ceiling.
+
+Once you can see entropy as the average amount of surprise in a distribution, every other quantity in this module becomes a sentence built from the same word.

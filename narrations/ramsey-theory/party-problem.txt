@@ -1,0 +1,13 @@
+Invite six people to a party. Any two either already know each other or they do not — there is no third option. The claim is that three of them will be mutual friends, or three will be mutual strangers, and no guest list escapes it.
+
+With five you can escape it. With six you cannot, and that single step is the smallest case of the theorem this whole subject is built on: past a certain size, structure stops being optional.
+
+Draw the six people as dots and every relationship as a line — red for friends, blue for strangers. Fifteen lines in all. Colour them any way you like and a triangle in a single colour always appears.
+
+The reason is short enough to carry around in your head. Pick any person. They have five relationships, and five things sorted into two boxes must put three in the same box — that is the pigeonhole principle, and it does all the work. So three people are joined to your chosen person in the same colour, say red. Now look at the edges among those three. If even one is red, that edge together with the person you started from closes a red triangle. If none is red, all three are blue, and those three people are a blue triangle by themselves. There is no other case, and nothing depended on which person you picked.
+
+Five sometimes succeeds, but barely. Of the 1,024 ways to colour the ten lines among five people, exactly twelve avoid a monochromatic triangle — and all twelve are one picture with the labels shuffled: a red five-cycle with a blue pentagram inside.
+
+For six people there are 32,768 colourings, few enough to examine every one. None survives. That is a real proof rather than a sample — and the last time brute force is of any use in this subject.
+
+The number has a name. It is written R of three comma three, and it equals six. Ask for four mutual friends or four mutual strangers instead and the answer is eighteen. Ask for five and nobody on Earth knows.

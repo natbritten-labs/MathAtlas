@@ -1,0 +1,15 @@
+Welcome to the Theorema Egregium — Gauss's remarkable theorem, and arguably the most important result in all of differential geometry.
+
+The theorem states that Gaussian curvature K is an intrinsic invariant of the surface. It can be computed entirely from the first fundamental form — the metric coefficients E, F, G and their derivatives — with no reference to the second fundamental form, the normal vector, or the surrounding three-dimensional space.
+
+Why is this remarkable? Because K is defined as the product of the principal curvatures k one and k two, which seem to depend completely on how the surface bends in three dimensions. They're extrinsic quantities — you need to know the normal vector and the shape operator to compute them. Yet Gauss proved that when you multiply them together, all the extrinsic information cancels out in exactly the right way, leaving a quantity that depends only on intrinsic measurements.
+
+The practical consequences are immediate and familiar. A sphere has Gaussian curvature K equal to one over R squared everywhere. A plane has K equal to zero everywhere. Since K is intrinsic and preserved by isometries, there is no way to flatten a sphere onto a plane without distortion. This is why every flat map of the Earth must distort something — areas, angles, or distances. The Mercator projection preserves angles but wildly distorts areas near the poles. Equal-area projections preserve areas but distort shapes. No projection can do both.
+
+On the other hand, a flat sheet of paper has K equal to zero, and a cylinder also has K equal to zero. So you can bend paper into a cylinder without any stretching or tearing — it's an isometry. But you can never bend paper into a sphere, because that would require changing K from zero to something positive.
+
+This even explains everyday physics. Why does folding a pizza slice make it rigid? A flat slice has K equal to zero. When you fold it along one direction, you give it curvature in that direction. But the Theorema Egregium demands that K remain zero — so the curvature in the perpendicular direction is forced to zero as well. The slice can't droop.
+
+Gauss published this result in 1827, in his work on the general theory of curved surfaces. He called it egregium — Latin for remarkable — because even he was surprised. The theorem planted the seed for Riemann's intrinsic geometry of higher-dimensional spaces, which half a century later became the mathematical language of Einstein's general relativity.
+
+Explore the Bending vs Stretching demo to see the theorem in action: bend a flat sheet into a cylinder and watch K stay zero. Then try the Map Projection demo with its Tissot indicatrices to see exactly how each projection distorts the sphere. The Isometry Checker lets you test which pairs of surfaces can be smoothly deformed into each other — if their Gaussian curvatures differ, the theorem rules the deformation out immediately.

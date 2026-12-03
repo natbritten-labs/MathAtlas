@@ -1,0 +1,11 @@
+Welcome to Matrix Lie Groups — the concrete, computational face of Lie group theory.
+
+Most Lie groups that arise in practice are groups of invertible matrices whose entries depend smoothly on some parameters. The classical families — GL n, SL n, O n, SO n, U n, and SU n — each arise by imposing algebraic constraints on matrices. These constraints carve out smooth submanifolds from the space of all matrices, and the implicit function theorem guarantees that the resulting level sets are indeed smooth manifolds.
+
+GL n, the general linear group, consists of all invertible n-by-n matrices — those with nonzero determinant. It is the largest of the classical groups. Requiring the determinant to equal exactly 1 gives SL n, the special linear group, which lives on a codimension-one hypersurface inside GL n.
+
+Orthogonality — the condition A transpose times A equals the identity — gives O n, the orthogonal group. These are the matrices that preserve lengths and angles. O n has two connected components: matrices with determinant plus 1, which form SO n, and matrices with determinant minus 1, which include reflections.
+
+Moving to complex matrices, we get the unitary group U n, defined by A dagger times A equals the identity, where dagger denotes conjugate transpose. Adding the determinant-one condition gives SU n, the special unitary group. These groups are compact — bounded and closed — which gives them especially nice properties.
+
+These groups sit inside each other in a rich hierarchy. SO n is a subgroup of O n, which sits inside GL n of the reals. SU n sits inside U n, which sits inside GL n of the complex numbers. Explore the interactive inclusion diagram to see how these relationships change with the dimension n, and use the determinant landscape demo to see how the constraints carve geometric shapes from the space of matrices.

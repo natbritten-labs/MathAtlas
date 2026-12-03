@@ -1,0 +1,15 @@
+This lesson explores why planar graphs are special, beginning with one of the most beautiful equations in mathematics: Euler's formula.
+
+For any connected planar graph, the number of vertices minus edges plus faces always equals two. Written as V minus E plus F equals 2, this holds no matter how complex the graph is. The faces include the outer unbounded region. This formula ties three seemingly independent quantities into a single invariant.
+
+In our first demo, you build planar graphs and watch the formula update live. Add a vertex and V increases. Draw an edge and E goes up, but if that edge splits a face, F increases too. No matter what you do, V minus E plus F remains two. Delete edges and vertices to see the quantities adjust while the invariant holds.
+
+Euler's formula yields a powerful consequence. Since every face borders at least three edges and each edge borders at most two faces, the edge count satisfies E is at most three V minus six. Planar graphs are sparse. They cannot have too many edges relative to vertices. A planar graph on ten vertices can have at most twenty-four edges. This sparsity is why planar graphs can be colored with few colors.
+
+Our second demo illustrates this bound. Add edges to a set of vertices and watch a counter approach three V minus six. Once you reach the limit, no more edges fit while keeping the graph planar. You gain a tangible sense of how planarity constrains density.
+
+The third demo introduces Kuratowski's theorem. A graph is planar if and only if it contains no subdivision of K five or K three three. K five is the complete graph on five vertices. K three three is the complete bipartite graph with three vertices on each side. These two graphs are the fundamental obstructions to planarity.
+
+In the demo, you examine graphs and search for hidden copies of these forbidden subgraphs. Finding a subdivision of K five or K three three reveals the graph is non-planar. When none exists, the graph can always lie flat.
+
+Euler's formula and Kuratowski's theorem together give deep insight into planar structure. The sparsity from Euler's formula makes four-colorability possible, and Kuratowski's theorem tells us exactly which graphs enjoy that sparsity.

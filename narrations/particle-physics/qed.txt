@@ -1,0 +1,13 @@
+Quantum Electrodynamics, or QED, is the quantum field theory of light and charged matter. It is the prototype on which every other Standard Model interaction is modelled, and it holds the record as the most precisely tested theory in all of science. Its prediction for the electron's anomalous magnetic moment agrees with experiment to about twelve decimal places. No other physical theory has ever come close.
+
+The basic ingredient is the vertex you have already met: an electron emits or absorbs a photon. Build any QED process by stitching those vertices together.
+
+The Virtual Photon Exchange demo shows the simplest example. Two electrons fly past each other, swap a virtual photon, and emerge with their momenta changed. That swap is the electromagnetic repulsion. The Feynman diagram and the physical scattering picture sit side by side so you can see them as two views of the same event. The photon is virtual — it lives only inside the diagram and never escapes as a real particle.
+
+Running Coupling: alpha of Q tackles a beautiful subtlety. The fine structure constant, usually quoted as alpha equals one over one hundred and thirty-seven, is not actually constant. It changes with energy. Virtual electron-positron pairs continuously pop out of the vacuum near a real electron and partially screen its charge. Probe at low energy and you see the screened charge — alpha is small. Probe at high energy, closer to the bare charge, and alpha grows. By the mass of the Z boson, alpha has climbed to about one over one hundred and twenty-eight.
+
+Electron Self-Energy and Renormalization addresses the loops in Feynman diagrams. An electron can emit a virtual photon and reabsorb it, dressing itself in a cloud of virtual particles. Computed naively, the integral over all possible loop momenta diverges to infinity. The resolution, called renormalization, is to absorb the infinities into the definitions of the electron's measured mass and charge. What is left over is finite, physical, and shockingly accurate.
+
+The Lamb Shift demo celebrates QED's first triumph. In nineteen forty-seven, Willis Lamb measured a tiny energy splitting between the two-S-one-half and two-P-one-half levels of hydrogen — levels that the older Dirac theory predicted should sit on top of each other. The shift, about a thousand and fifty-eight megahertz, was exactly what radiative corrections in the new QED predicted. That measurement convinced everyone that virtual particles were real and that quantum field theory was the right framework.
+
+QED set the template. Next we apply it to a much wilder force — the strong force.

@@ -1,0 +1,11 @@
+A photo is a signal too, just spread across two directions instead of one. Break it into striped wave patterns, and you get the tool behind JPEG files and MRI scans.
+
+The first demo is the image spectrum lab. On one side is an image; in the middle is its two-dimensional spectrum. Start with the stripes. Their spectrum is almost completely dark, except for two bright dots, ringed in yellow, and a dot at the centre. Now turn the angle slider. As the stripes rotate, the two dots swing round the centre with them. Move the stripes-across slider and the dots slide outward. That's how to read a 2D spectrum: distance from the centre is frequency, and direction is orientation. The centre itself is the average brightness.
+
+Every spectrum is symmetric through the centre, because each frequency in a real image comes paired with its mirror image. That's why your brush always paints two blobs.
+
+Now paint. Choose erase, and brush over one of the stripe dots. The stripes vanish from the rebuilt image, leaving flat grey. Switch to the scene, a little house with a fence and a sun, and press low-pass. Only the centre of the spectrum survives, and the picture blurs, with faint ripples around the sharp edges. Press high-pass instead and the flat areas go grey, while the edges survive. You can also draw your own picture, or upload a photo, and see what its spectrum looks like.
+
+The second demo builds an image from waves. Press build, and the picture is rebuilt from its own spectrum, strongest wave first. The first panel shows each new wave as it arrives: a single tilted stripe pattern. The sum of the first few is a smudge, but within a few dozen waves you can make out the house. The energy readout climbs past ninety-five percent long before you've used even one percent of the waves.
+
+That imbalance is the whole secret of image compression. Most of a natural image lives in a handful of low frequencies. Keep those, round off the rest, and the picture barely changes. Try the checkerboard to see the exception: its hard edges spread energy everywhere, so it takes far more waves to sharpen.

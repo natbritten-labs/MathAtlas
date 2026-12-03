@@ -1,0 +1,11 @@
+Welcome to Dualities and M Theory.
+
+The last lesson ended with five superstring theories, which felt like four too many. The resolution came from dualities, exact equivalences showing that theories which look completely different are secretly the same physics written in different variables.
+
+The first surprise is T duality. Put a closed string on a circle of radius R. It has momentum modes, whose masses go like n over R, and winding modes, where the string wraps around the circle, with masses that grow with R. T duality says that a string on radius R is exactly equivalent to a string on radius alpha prime over R, with momentum and winding swapped. A string simply cannot tell a huge circle from a tiny one. At the special self dual radius, the square root of alpha prime, the two towers of states coincide, and extra massless particles appear, enhancing the gauge symmetry. That is something no point particle theory can ever do.
+
+The second surprise is S duality, which trades strong coupling for weak coupling. Solitons, heavy objects whose mass goes like one over the coupling, are invisible when the coupling is small. But crank the coupling up and they become the lightest objects in the theory, behaving exactly like the fundamental strings of a dual description. Type two B maps to itself, and type one trades places with heterotic S O thirty two.
+
+In nineteen ninety five, Edward Witten put the whole web together. All five string theories, plus eleven dimensional supergravity, are limits of a single underlying theory, which he called M theory. This was the second superstring revolution. The most dramatic clue comes from type two A. Its string is secretly a membrane wrapped around a tiny circle, an eleventh dimension whose radius grows with the coupling. At weak coupling the circle is invisible and the membrane looks like a string. At strong coupling the circle opens up, the string fattens into a tube, and spacetime becomes eleven dimensional.
+
+Explore the T duality machine, tip the S duality seesaw, and orbit the glowing duality web. Five rival theories turned out to be six windows into one eleven dimensional whole.

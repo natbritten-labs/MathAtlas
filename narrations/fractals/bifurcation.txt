@@ -1,0 +1,11 @@
+Welcome to Bifurcation and Chaos — where order gives way to unpredictability through a beautiful cascade.
+
+The logistic map is perhaps the simplest equation that produces chaos: x sub n plus one equals r times x sub n times the quantity one minus x sub n. What happens depends entirely on the parameter r.
+
+For r less than 3, the system settles to a single stable value. Increase r past 3, and something remarkable happens — the system begins oscillating between two values. A bifurcation has occurred. Increase r further, and the period doubles again to 4, then 8, then 16. The gaps between doublings get smaller and smaller, converging at r approximately 3.57, where the system plunges into chaos.
+
+Mitchell Feigenbaum discovered that the ratio of the gaps between successive bifurcation points approaches a universal constant: 4.669 and so on. This Feigenbaum constant appears in a vast class of systems with period-doubling routes to chaos — not just the logistic map. Every map with a quadratic maximum shares the same constant, no matter its other details.
+
+Even in the chaotic regime, order is not entirely gone. Look carefully at the bifurcation diagram near r equals 3.83 — a window of period 3 suddenly appears in the midst of chaos. Tien-Yien Li and James Yorke proved that period 3 implies chaos: if a system has a period-3 orbit, it must also have orbits of every other period.
+
+The Lyapunov exponent quantifies chaos. When it is negative, the system is stable. When positive, nearby trajectories diverge exponentially — the hallmark of chaos. Explore the cobweb plot to see iteration in action: starting at a point on the x-axis, go up to the parabola, across to the diagonal, and repeat.

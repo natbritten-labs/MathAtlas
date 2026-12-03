@@ -1,0 +1,11 @@
+Welcome to Lebesgue Integration — a more powerful way to define the integral that overcomes the limitations of the Riemann approach.
+
+The Riemann integral works by partitioning the domain — the x-axis — into small subintervals and approximating the function on each one. This works beautifully for continuous functions, but it struggles with highly discontinuous ones. The Lebesgue integral takes a completely different approach: instead of partitioning the domain, it partitions the range.
+
+Here is the idea. Given a non-negative measurable function f, slice the y-axis into thin horizontal bands. For each band, look at the set of x values where f lands in that band, and measure that set. Multiply the height of the band by the measure of the corresponding set, then sum everything up. As the bands get thinner, this sum converges to the Lebesgue integral of f.
+
+The payoff is immediate. Consider the Dirichlet function, which equals one on the rationals and zero on the irrationals. The Riemann integral cannot handle this — every subinterval contains both rationals and irrationals, so the upper and lower Riemann sums never agree. But for Lebesgue, the story is simple. The set where f equals one is the rationals, which has measure zero. The set where f equals zero is the irrationals, which has measure one. So the Lebesgue integral equals one times zero plus zero times one, which is zero.
+
+More generally, the Lebesgue integral handles any bounded measurable function on a set of finite measure, and extends naturally to unbounded and non-negative functions. It agrees with the Riemann integral whenever the Riemann integral exists, but it integrates a strictly larger class of functions.
+
+Explore the interactive demo to compare Riemann and Lebesgue integration side by side. Toggle between domain partitions and range partitions to see the conceptual difference in action.

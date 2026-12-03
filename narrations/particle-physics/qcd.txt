@@ -1,0 +1,13 @@
+QED was clean. One charge — electric charge — and one neutral force carrier, the photon. Quantum Chromodynamics, the theory of the strong nuclear force, is QED's wilder cousin. It has three charges, the carriers themselves carry charge, and the coupling is so strong that the theory does things QED never could.
+
+The three charges are called colors: red, green, and blue. They have nothing to do with visual color — it is just convenient labelling. Antiquarks carry anti-red, anti-green, and anti-blue. The Color Charge demo shows the palette and lets you assign colors to quarks. The crucial rule, which falls out of the symmetry of the theory, is that every observable particle must be color neutral, or white. You get white from a color and its anti-color paired together, which gives you a meson, or from one of each of the three colors, which gives you a baryon like the proton or neutron.
+
+Gluon Exchange shows how the strong force works at the vertex level. A gluon carries one color and one anti-color. When a quark emits a gluon, the quark changes color, and the gluon ferries the color difference to whichever quark absorbs it. Counting the independent combinations gives you eight gluons — not nine, because the perfectly symmetric color-singlet combination decouples and is excluded.
+
+Confinement and Flux Tubes is where QCD departs from QED most dramatically. Try to pull two quarks apart. The color field between them does not weaken with distance; it bunches into a flux tube — a string of stored gluon energy with roughly constant tension. The energy grows linearly with distance, until eventually it is cheaper to create a new quark-antiquark pair out of the vacuum than to keep stretching. The string snaps, and you end up with two hadrons instead of one isolated quark. You can never pull a single quark out and put it on a table.
+
+Asymptotic Freedom is the flip side. At very high energies and very short distances, the strong coupling alpha sub s actually decreases. Quarks probed inside a proton at high momentum behave almost like free particles. This was the discovery of Gross, Politzer, and Wilczek, awarded the Nobel Prize in two thousand and four, and it is what makes QCD calculable at high energies even though it is hopelessly nonlinear at low energies.
+
+Finally, Build Color-Neutral Hadrons is your sandbox. Combine quarks from the palette and check whether the result is a legitimate hadron. Three colors give a baryon. A color and its anti-color give a meson. Anything else is forbidden.
+
+QCD explains everything that holds nuclei together. Next, we turn to the force that pulls them apart.

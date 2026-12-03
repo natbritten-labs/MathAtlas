@@ -1,0 +1,13 @@
+In the previous lesson we learned what knots and knot diagrams are, and saw that the Reidemeister moves connect any two diagrams of the same knot. But how do we actually prove two knots are different? That is the job of a knot invariant — a number, polynomial, or any other piece of data that depends only on the knot itself, not on how we happen to draw it. If two knots disagree on an invariant, they cannot be equivalent.
+
+This lesson covers four classical invariants that already do an enormous amount of work.
+
+The Crossing Number Calculator handles the most intuitive one. The crossing number is the minimum number of crossings in any diagram of the knot. The unknot has crossing number zero, the trefoil has three, and the figure-eight knot has four. The number is easy to define but surprisingly hard to compute, since you must argue that no clever redrawing could possibly do better.
+
+The Tricolorability Checker introduces a beautiful trick. Try to color each strand of a diagram with one of three colors so that, at every crossing, either all three colors meet or only one color appears. The unknot can only be colored monochromatically, so it is not tricolorable. The trefoil has a genuine three-color solution. Because tricolorability is preserved by every Reidemeister move, this single coloring proves the trefoil is not the unknot — a clean combinatorial proof of knottedness.
+
+The Unknotting Number Explorer measures how tangled a knot really is. The unknotting number is the minimum number of crossing changes — flipping a single over-crossing to an under-crossing — needed to turn the knot into the unknot. It can be much smaller than the crossing number. The stevedore knot has six crossings but unknotting number one: a single switch undoes everything.
+
+Finally, the Knot Signature Calculator brings in some serious algebra. The signature is an integer-valued invariant computed from the Seifert matrix of the knot. It is always an even number, it is additive under connected sum, and most importantly it can detect chirality — a knot and its mirror image have opposite signatures. So if a knot has nonzero signature, you have proven that it is not the same as its reflection.
+
+These four invariants are powerful, but they cannot distinguish every pair of knots. In the next lesson we meet the polynomial invariants — Alexander, Jones, and HOMFLY — which dramatically expand what we can tell apart.

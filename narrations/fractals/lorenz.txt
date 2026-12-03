@@ -1,0 +1,9 @@
+Welcome to the Lorenz Attractor — the butterfly that started chaos theory.
+
+In 1963, meteorologist Edward Lorenz made a startling discovery. While running a weather simulation, he rounded one number from 0.506127 to 0.506 — a tiny change in the fourth decimal place. The entire simulation diverged completely, producing a totally different weather pattern. This was the first clear demonstration that some systems are inherently unpredictable, not because we lack information, but because tiny errors grow exponentially fast.
+
+This sensitive dependence on initial conditions became known as the butterfly effect: the idea that a butterfly flapping its wings in Brazil could set off a tornado in Texas. The Lorenz attractor is the visual shape this chaotic system traces in three-dimensional space — the iconic butterfly wings.
+
+The system is defined by three coupled differential equations with parameters sigma, rho, and beta. At the classic values sigma equals 10, rho equals 28, and beta equals 8 over 3, the system is chaotic. The trajectory spirals around one wing for a while, then unpredictably switches to the other. When it switches and how long it stays on each side is impossible to predict long-term.
+
+The Lorenz attractor is a strange attractor — a fractal shape with dimension approximately 2.06. It is more than a surface but less than a solid. The trajectory fills space in a peculiar fractal way, never repeating but never escaping. Enable the diverging paths mode in the demo to watch two particles starting just 0.001 apart eventually end up in completely different places — chaos made visible.

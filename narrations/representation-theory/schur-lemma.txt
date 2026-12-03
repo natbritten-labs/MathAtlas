@@ -1,0 +1,11 @@
+We have built character tables, met irreducible representations, and constructed the irreducibles of S sub n from Young diagrams. Behind every one of those results sits a single short statement that does almost all of the work. It is called Schur's Lemma, and it is the cornerstone of representation theory.
+
+Schur's Lemma comes in two parts. Part one says that any G-equivariant linear map between two non-isomorphic irreducible representations must be the zero map. Part two says that any G-equivariant map from an irreducible representation to itself, over an algebraically closed field like the complex numbers, must be a scalar multiple of the identity. Two innocent-looking statements -- and yet they imply the orthogonality of characters, the uniqueness of the decomposition into irreducibles, and the rigidity of the whole subject.
+
+The Three Cases demo lets you explore the lemma in action. Pick two irreducibles. If they are non-isomorphic, the only intertwiner is the zero map. If they are the same irreducible, the space of self-maps is a one-dimensional line: just the scalar multiples of the identity. And if you take two isomorphic copies, the intertwiners form another one-dimensional space, all of them isomorphisms. There is no middle ground. The space of intertwiners between any two irreducibles is either zero-dimensional or one-dimensional.
+
+The Intertwining Condition demo unpacks what equivariant actually means. A linear map phi from V to W is an intertwiner if for every group element g, applying rho prime of g after phi gives the same answer as applying phi after rho of g. In other words, phi commutes with the group action -- it does not matter whether you act first and map second, or map first and act second. The demo walks you through the commutative diagram one arrow at a time so you can see both paths arrive at the same vector.
+
+The Hom Spaces Between Irreducibles demo shows the consequence we use most often. The dimension of the space of intertwiners from V sub i to V sub j is the Kronecker delta -- one if the indices match, zero otherwise. This is exactly what makes the rows of the character table orthonormal under the class function inner product.
+
+Schur's Lemma is the engine. Almost every formula we use in the rest of the module is a corollary.

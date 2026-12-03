@@ -1,0 +1,13 @@
+Welcome to Complex Functions — where we learn to see the invisible.
+
+Here's the challenge: a complex function takes a complex number as input and produces a complex number as output. That's a mapping from a two-dimensional plane to another two-dimensional plane — four dimensions total. So how do we visualize something we can't directly see?
+
+The answer is domain coloring. Instead of plotting a graph, we color each point of the input plane based on what the function does to it. The hue — red, green, blue — represents the phase, or argument, of the output. The brightness represents the magnitude. Zeros of the function appear as black spots where all colors swirl together, and poles — where the function blows up — appear as bright white points.
+
+Let's look at some elementary complex functions. The exponential function, e to the z, is periodic in the imaginary direction — something its real counterpart never does. Trigonometric functions like sine and cosine become unbounded in the complex plane, growing exponentially in the imaginary direction. The complex logarithm introduces something entirely new: it's multi-valued. Going around the origin, the argument increases by two pi, so log z doesn't return to its starting value.
+
+This is where branch cuts come in. A branch cut is a deliberate slit in the plane — usually along the negative real axis — that makes a multi-valued function single-valued. It's a trade-off: we sacrifice continuity along the cut to gain a well-defined function everywhere else.
+
+One of the most satisfying results you'll encounter here is the Fundamental Theorem of Algebra: every polynomial of degree n has exactly n complex roots, counted with multiplicity. The real numbers alone can't make that promise, but the complex numbers can.
+
+Explore the domain coloring demos on this page. Watch how zeros and poles create their distinctive patterns, and see how branch cuts resolve the ambiguity of multi-valued functions. These visualizations will become your primary tool for understanding complex functions throughout the rest of this course.

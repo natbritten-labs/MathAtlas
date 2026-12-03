@@ -1,0 +1,9 @@
+One of the most beautiful applications of Fourier analysis is the ability to recreate any closed curve using nothing but rotating circles. Each circle, or epicycle, rotates at a different frequency, and when you trace the tip of the final circle, the path draws your shape. This works because the complex Fourier series decomposes a closed path into circular motions: each term represents a circle rotating at a specific frequency, with a radius given by the magnitude of the coefficient and an initial angle given by the phase.
+
+The main demo lets you draw any shape on a canvas and watch as rotating circles recreate your drawing. Try different numbers of circles to see how more circles give better approximations. With just a few circles, you get the general outline. With many circles, every fine detail and sharp corner emerges.
+
+The mathematics is elegant. Given a closed path where t goes from zero to one, you compute the complex Fourier coefficients by integrating the path multiplied by a complex exponential. Each coefficient tells you everything about one circle: its magnitude gives the radius, its argument gives the initial angle, and its frequency index tells you how fast it rotates.
+
+The key insight is that circular motion is the most fundamental form of periodic motion. Any periodic function can be built from circular motions at different frequencies. Few circles capture the general shape but miss fine details, like a blurry photograph. Many circles capture sharp corners and fine details -- more circles means higher resolution.
+
+The word epicycle comes from ancient astronomy. Greek astronomers like Ptolemy used circles upon circles to model planetary motion. While their geocentric model was wrong, the mathematics they developed is essentially the same as the complex Fourier series. Any periodic motion can be decomposed into circular components, whether you are modeling planets or drawing pictures.

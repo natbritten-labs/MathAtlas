@@ -1,0 +1,13 @@
+Welcome to Topology — the branch of mathematics that asks what stays the same when shape can change.
+
+Imagine every object you study is made of infinitely stretchy rubber. You can pull, twist, bend, and squash it however you like, but you cannot tear the rubber or glue separate pieces together. Two shapes that can be deformed into each other under those rules are called homeomorphic, and topology only sees properties that survive this kind of deformation. That is why the field is sometimes called rubber sheet geometry, and why a topologist will tell you, with a straight face, that a coffee cup and a donut are the same thing.
+
+The first demo, the Classic Coffee Cup to Donut, is the most famous picture in topology. Watch a ceramic mug slowly morph into a torus. The handle of the cup becomes the hole in the donut, and at no point in the animation is anything torn or glued. Both shapes have exactly one hole — both have genus equal to one — so they really are the same surface, just dressed up differently.
+
+The Homeomorphism Tester puts that idea in your hands. Pick any two shapes from the gallery and check whether they are equivalent. The key is the genus, the number of holes. A sphere and a cube both have genus zero, so they are equivalent. A coffee cup and a donut both have genus one. But a ball and a donut are not, because you cannot poke a hole in a ball without doing something a topologist forbids.
+
+The Topological Invariants Calculator introduces the bookkeeping of the subject. For any surface it reports the genus, the Euler characteristic, the orientability, and the number of boundary components. These numbers do not change when you deform the surface, which makes them invariants. If two surfaces disagree on any one of them, they cannot possibly be the same.
+
+Finally, the Rubber Sheet lets you stretch a flexible grid with your cursor. Drag the surface around and watch a pink circle ride along with it. No matter how violently you deform the sheet, the circle stays a closed loop with no self-crossings. The geometry has changed completely, but the topology has not.
+
+In the next lesson we will move from shapes in general to surfaces in particular and meet the classification theorem that organizes them all.

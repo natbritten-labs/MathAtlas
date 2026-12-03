@@ -1,0 +1,13 @@
+Here is a question you can explain to a child. Scatter some points on a page. How many pairs of them can be exactly one unit apart?
+
+Put them in a row and you get one pair fewer than the number of points. Put them in a square grid and you do about twice as well. Paul Erdős asked, in 1946, how much better than that you can possibly do.
+
+His own answer was clever. Don't use the nearest neighbours in the grid. Use a longer distance, one that can be written as a sum of two squares in many different ways, like five, or twenty-five, or eleven hundred and five. Every one of those ways gives a direction in which grid points line up at that distance. Shrink the grid so that distance becomes one, and the pairs pile up. Try it in the first demo.
+
+The count grows a little faster than the number of points, but only a little. Erdős conjectured that this was essentially the best possible. Nobody could do better, and nobody could prove you couldn't. The best upper bound, the number of points to the four thirds, has stood since 1984.
+
+In May 2026, OpenAI announced that one of its models had found a construction that beats the grid by a fixed power. Mathematicians checked it, and then rewrote it in a few pages. The idea is the second demo, taken to an extreme. Build points out of unit steps in many directions, inside a lattice that lives in a number field of enormous dimension, where there are vast numbers of steps of length exactly one. Then project the whole thing down to the plane.
+
+The improvement in the exponent was tiny at first, about six times ten to the minus thirty-eight. Within days, Will Sawin raised it to one point zero one four. That is small, but it is a fixed number. And as the last demo shows, the grid's advantage keeps shrinking as the number of points grows, so eventually any fixed improvement wins.
+
+The true answer now lies somewhere between one point zero one four and four thirds. Nobody knows where.

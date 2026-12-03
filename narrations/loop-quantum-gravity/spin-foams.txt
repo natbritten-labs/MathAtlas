@@ -1,0 +1,15 @@
+Everything so far has been kinematics. We have a Hilbert space, a basis of labelled graphs, and geometric operators with discrete spectra. What we do not have is any statement about what happens next.
+
+The canonical route is to build the Hamiltonian constraint as an operator. Thiemann managed that in 1996, and the result was finite, which is exactly what the perturbative approach could not deliver. But the construction makes regularisation choices that nothing fixes, so the operator is not unique, and there is no consensus that any candidate has the right classical limit.
+
+So try the other route. Instead of evolving a state, sum over histories. Push a spin network forward and every link drags out a two-dimensional face, every node drags out a one-dimensional edge, and where the graph itself changes there is a vertex. Colour the faces with the spins and the edges with the intertwiners and you have a spin foam: a path integral for geometry with no background metric anywhere in it.
+
+Notice how the boundary works. A face meeting the boundary is a link; an edge meeting the boundary is a node. So the boundary data of a foam is precisely a spin network. The states of the canonical theory are the boundaries of the covariant one, which is the strongest reason to believe the two are the same theory, though nobody has proved it.
+
+The structure is local. Face and edge amplitudes are bookkeeping. Everything interesting is the vertex, the elementary event where geometry rearranges itself. Writing down a theory in this language means writing down one function.
+
+In three dimensions we know that function exactly. Gravity there has no local degrees of freedom, which makes it a bad model of our world and an excellent laboratory. Ponzano and Regge wrote the answer in 1968: triangulate, label every edge with a spin, assign each tetrahedron the Wigner six-j symbol of its six labels, and sum. Triangulation independence is not imposed. It follows from an identity satisfied by those symbols.
+
+And here is the payoff. Turn the spins up and the six-j symbol behaves like the cosine of the Regge action, which is the discrete Einstein-Hilbert action of the tetrahedron whose edges those spins describe. A combinatorial object built from pure representation theory reproduces classical general relativity in its large-scale limit, with no continuum anywhere in the input.
+
+Four dimensions is harder and much less settled. The vertex amplitude found in 2008 gets the boundary states right and gets the Regge action in its large-spin limit. But the sum over two-complexes is not defined, and the flatness problem is unresolved. This is the least finished part of the subject.

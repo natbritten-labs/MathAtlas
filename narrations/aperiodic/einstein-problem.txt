@@ -1,0 +1,13 @@
+The name is a pun, not a tribute. Ein Stein, one stone. The question is whether a single shape can tile the plane while admitting no periodic tiling at all, and it stayed open from nineteen sixty-one to twenty twenty-three — not because nobody cared, but because every route to it kept producing near misses.
+
+The record fell fast and then stopped. Twenty thousand four hundred and twenty-six in nineteen sixty-four, then a hundred and four, then ninety-two, then six by nineteen seventy-one, then two by nineteen seventy-four. And then two, for forty-nine years.
+
+It is worth being precise about which half of the problem is hard, because a single tile that covers the plane is not rare at all. Every triangle tiles the plane. So does every quadrilateral — convex or not, symmetric or not — by a construction that never looks at the shape. Rotate it half a turn about the midpoint of one side, and the pair tiles by translations along the two diagonals. The result is aggressively periodic. Covering the plane was never the difficulty. Covering it in a way that cannot be made to repeat was.
+
+A single aperiodic tile is really four requirements wearing one coat. One tile. Connected and undecorated. Tiles the plane. And never periodically — meaning no tiling it admits has a translation symmetry, not merely that some arrangement fails to repeat. Every near miss failed a different one.
+
+The most instructive is Joshua Socolar and Joan Taylor's tile of twenty ten. A single connected hexagon that genuinely forces aperiodicity, and not an answer, because the forcing lives in decorations printed on it. Turn those decorations into geometry and the shape falls into disconnected pieces. The connected version needs three dimensions. Each version satisfies three conditions and fails a different fourth.
+
+That was the shape of the last thirteen years before the answer arrived. It kept being available if you were willing to relax one thing, and nobody was willing.
+
+Then in November twenty twenty-two, David Smith, working by hand with cut-out cardboard, found a thirteen-sided shape he could not make repeat.

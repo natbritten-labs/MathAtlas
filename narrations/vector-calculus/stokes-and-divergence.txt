@@ -1,0 +1,9 @@
+This lesson brings everything together. Green's theorem said that what happens inside a region of the plane is written on its boundary. In space there are two versions of that idea, one for closed surfaces and one for surfaces with a rim.
+
+The first demo is about flux, how much of a flow passes through a surface. The surface is coloured blue where the flow crosses it along the yellow normal arrows, and red where it crosses against them. Start with the uniform field and the disk, then tilt the disk. The flux shrinks like the cosine of the tilt angle, and at ninety degrees the flow slides past edge on and nothing gets through. Then try the point source, where a hemisphere centred on it catches exactly half of the total, two pi.
+
+In the second demo the surface is closed, like a balloon, and inside there are sources and sinks. Drag the balloon by its white centre handle, and resize it. However you move it, the flux pouring out through its skin equals four pi times the charge inside. Charges outside push flow in on one side and out on the other, and contribute nothing. Slide the balloon across a source and watch the flux jump. That is the divergence theorem, and in electricity it is Gauss's law.
+
+The last demo is a butterfly net on a fixed golden rim. Reshape the net, from a flat disk to a hemisphere to a deep, swinging, rippling sock, or press morph. The colours shift as the curl threads the fabric in different places, but the total flux of the curl never changes. It always equals the circulation of the field round the rim. That is Stokes' theorem.
+
+Finally, open the drawer called one theorem, four faces. The fundamental theorem of calculus, the gradient theorem, Green, Stokes and the divergence theorem are all the same statement. Integrate a derivative over a region, and you get the original quantity on the boundary. The edge always knows what happened inside.

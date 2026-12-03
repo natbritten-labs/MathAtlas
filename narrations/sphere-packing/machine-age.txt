@@ -1,0 +1,11 @@
+Sphere packing keeps two scoreboards: constructions raise the floor, proofs lower the ceiling, and the true answer is trapped between them. Both had been stuck for a long time — the upper bound since 1978, the lower bound's shape since 1947 — and then, within a year of each other, both moved.
+
+In 2025 Klartag's stochastically grown ellipsoid improved the lower bound by a factor proportional to the dimension, the largest gain since 1947. And it did not move the exponent. Both the new record and the old one are two to the minus n multiplied by a polynomial, and a polynomial is nothing against an exponential.
+
+The other is easy to describe wrongly. In 2026 an AI model produced the first improvement to the general upper-bound exponent since 1978, from about zero point five nine nine to zero point six zero four. It did not find a denser packing. What it settled was the exact asymptotic limit of the Cohn and Elkies linear programming method — the technique behind nearly every serious upper bound in the subject. That limit turns out to be e over two pi.
+
+That number does two things. It is an improvement, the first in forty-eight years. It is also a ceiling on a proof technique: because the limit is exact rather than approximate, nothing can ever push past it. Beating it will take an idea that is not linear programming.
+
+The proofs shipped written in Lean, which a machine checks from the axioms. At announcement they had not been through peer review, and a referee is asked for things a proof checker is not — whether the theorem stated is the theorem that matters. Both forms of confidence are worth having, and they are not the same.
+
+The true density is still known only to lie between about two to the minus n and two to the minus zero point six n. Kepler wrote his conjecture down in 1611 and did not think it needed a proof. The lesson of the four centuries since is not that the problem is about to fall, but that it keeps rewarding whoever looks at an old argument and asks what it would take to move it by one more factor of n.

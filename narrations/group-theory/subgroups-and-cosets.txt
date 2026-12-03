@@ -1,0 +1,13 @@
+Within every group, smaller groups may be hiding. A subgroup H of a group G is a subset that is itself a group under the same operation. It must contain the identity, be closed under multiplication, and contain the inverse of each of its elements.
+
+The subgroup highlighter demo lets you select a subgroup and watch it light up on the Cayley diagram. In S3, the rotations form a subgroup of order 3 -- the three nodes corresponding to e, r, and r squared glow while the reflections remain dim. Each reflection, together with the identity, forms a subgroup of order 2.
+
+Every group has at least two subgroups: the trivial subgroup containing only the identity, and the whole group itself. These are called improper subgroups. Any subgroup strictly between these is a proper nontrivial subgroup.
+
+Subgroups lead to one of the most elegant ideas in group theory: cosets. Given a subgroup H of G, the left coset of H by an element g is the set g H, meaning all products g times h as h ranges over H. The coset painter demo colors each coset a different color on the Cayley diagram. The visual result is striking: the group is perfectly partitioned into pieces of equal size.
+
+This equal-size partition is not an accident. It is the content of Lagrange's theorem, one of the most important results in finite group theory. The theorem states that the order of any subgroup H divides the order of the group G. The number of cosets, called the index of H in G, equals the order of G divided by the order of H.
+
+The Lagrange visual demo lets you explore this for different groups. In S3, which has order 6, the possible subgroup orders are 1, 2, 3, and 6 -- all divisors of 6. In D4, which has order 8, subgroups can have orders 1, 2, 4, and 8. You will never find a subgroup of order 5 in a group of order 8 -- Lagrange's theorem forbids it.
+
+The converse of Lagrange's theorem is false. A group of order 12 has 6 as a divisor, but not every group of order 12 has a subgroup of order 6. The alternating group A4 is the classic counterexample: it has order 12 but no subgroup of order 6.

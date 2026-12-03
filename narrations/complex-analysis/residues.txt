@@ -1,0 +1,15 @@
+Welcome to the Residue Theorem, the crown jewel of complex analysis and one of the most powerful computational tools in all of mathematics.
+
+The statement is short. The contour integral of f of z around a closed curve equals two pi i times the sum of the residues of f at the poles inside the curve. Find one number at each pole, and you know the whole integral.
+
+The first demo is a workspace where you build the function yourself. The rings are zeros and the crosses are poles. Drag them around, add new ones, and raise their order. The colors show the argument of f: red where f is a positive real number, then yellow, green, and blue as the angle turns. Around a zero the colors circle one way, and around a pole they circle the other way.
+
+Now draw a closed curve, or drag out a circle or a rectangle. A yellow dot travels along your curve, and in the small panel beside it a matching dot traces the image curve, f of the curve, around the origin. Count its turns. The argument principle says the number of turns equals the number of zeros inside minus the number of poles inside, and the two readouts always agree. Drag a zero across your curve and watch both counts jump by one.
+
+Underneath, the workspace lists the residue at each pole inside, and compares two numbers: the contour integral, computed numerically along your curve, and two pi i times the sum of the residues. They match to many decimal places, even for double and triple poles.
+
+The second demo works out residues for some classic functions. For a simple pole at z naught, the residue is the limit of z minus z naught, times f of z. For p over q, where q has a simple zero, it's p of z naught over q prime of z naught.
+
+The third demo turns residues on real integrals. Extend the integrand to the complex plane, close the path with a large semicircle in the upper half-plane, and add up the residues inside. The integral of one over one plus x squared, from minus infinity to infinity, comes out to pi.
+
+These ideas run through physics and engineering, from Feynman diagrams to control theory and signal processing.

@@ -1,0 +1,9 @@
+A category must satisfy three axioms: morphisms compose, composition is associative, and every object has an identity morphism. Composition is the heartbeat of category theory. When you have a morphism f from A to B and a morphism g from B to C, you can form the composite g after f, which goes directly from A to C.
+
+The first demo is a composition pipeline. Given f from A to B and g from B to C, the composite g after f goes from A to C. Composition is written right to left: g after f means first apply f, then apply g. Watch a particle travel along both arrows to reveal the composite path.
+
+The second demo shows identity morphisms. Every object has a special identity morphism -- a do-nothing arrow from the object to itself. For any morphism f from A to B, composing with the identity on either side gives back f. That is, f composed with the identity on A equals f, and the identity on B composed with f also equals f. Identity morphisms are the categorical analog of zero for addition or one for multiplication.
+
+The third demo is an associativity checker. Composition must be associative: h after g, all after f, equals h after the quantity g after f. This means you can write h after g after f without parentheses -- the grouping does not matter, and you always get the same result. This is one of the three axioms every category must satisfy.
+
+The fourth demo introduces commutative diagrams, the single most important concept in category theory. A diagram commutes when all paths between the same two objects compose to the same morphism. If you can get from A to D by going A to B to D, or by going A to C to D, and both composites are equal, then the diagram commutes. Diagram chasing -- following paths through commutative diagrams -- is how category theorists prove theorems.

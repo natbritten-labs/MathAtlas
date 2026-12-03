@@ -1,0 +1,11 @@
+Welcome to string theory — the boldest attempt yet to unify all of physics.
+
+Modern physics stands on two great pillars. General relativity describes gravity as the smooth curving of spacetime, and it governs stars, galaxies, and black holes. Quantum field theory describes the other three forces as exchanges of particles, and it predicts the behavior of atoms with astonishing accuracy. The problem is that these two theories contradict each other. When you try to apply both at once — inside a black hole, or at the very beginning of the universe — the calculations explode into infinities.
+
+The trouble appears at the Planck scale, around ten to the minus thirty five meters. To picture how small that is, start with an atom and zoom in ten thousand times to reach the nucleus. Zoom in further to find the quarks. Then keep going for another nineteen orders of magnitude through completely unexplored territory. The gap between a quark and the Planck length is as vast as the gap between you and a quark.
+
+Why do things break down there? In quantum field theory, particles are points, and they interact at exact spacetime points called vertices. A point of zero size can pack infinite density — and those sharp vertices are exactly where the infinities come from. Worse, measuring smaller distances requires shorter wavelengths and higher energies. Below the Planck length, the energy needed is so concentrated that it collapses into a black hole before you can measure anything at all.
+
+String theory makes one radical change: the fundamental objects are not points but tiny vibrating strings. When strings interact, they merge smoothly, like two pant legs joining into a waist — there is no singular point anywhere, and the infinities never appear. And because a string cannot be squeezed below its own length, nature acquires a built-in minimum distance.
+
+Best of all, one kind of string may be enough. Just as a single guitar string plays many notes, a single fundamental string can vibrate in many patterns — and each pattern looks to us like a different particle. That is the idea we explore next.

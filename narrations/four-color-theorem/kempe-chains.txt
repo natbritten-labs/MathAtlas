@@ -1,0 +1,15 @@
+In this lesson, we encounter Kempe chains, one of the most important ideas in the history of the four color problem, and see how a flawed proof led to a valid proof of the five color theorem.
+
+A Kempe chain is a maximal connected region of vertices using exactly two colors — it can branch, so it is not always a simple path. In a graph colored red, blue, green, and yellow, a red-blue chain traces vertices alternating between those two colors. The key insight is that swapping the two colors along a chain creates no conflicts, since the chain is self-contained. This swap can free up a color at a specific vertex.
+
+Our first demo lets you see Kempe chains directly. Select two colors to highlight the chains they form, then swap colors along a chain and watch the graph update. Notice how swapping frees colors at certain vertices, opening up new coloring possibilities.
+
+In 1879, Alfred Kempe used this technique to publish a proof of the four color theorem. His strategy was induction. Remove a vertex of low degree, color the rest, then reinsert and color it. For vertices with three or four neighbors, this works easily. For degree five, Kempe argued chain swaps could always free a color. But in 1890, Percy Heawood found the flaw. Two chain swaps can interfere with each other, with the second undoing the progress of the first.
+
+Our second demo recreates Heawood's counterexample. You see the exact configuration where Kempe's argument fails. Attempt the chain swaps yourself and watch the second swap disrupt the first. It is a vivid illustration of how a proof can be almost right yet fatally flawed in a subtle case.
+
+Despite this failure, Heawood salvaged the method to prove the five color theorem. With five colors, the only troublesome case is a degree-five vertex whose neighbors use all five colors. There, one Kempe chain swap always succeeds: if the first chain connects two opposite neighbors, it walls off another pair of neighbors, whose swap must then go through. A single swap means no interference problem at all.
+
+Our third demo walks through the five color proof step by step. Remove a low-degree vertex, color the rest by induction, reinsert the vertex, and perform one Kempe chain swap. The demo guides each case, showing why five colors provide the flexibility the argument needs.
+
+Kempe chains remain central to modern four color proofs. The technique was never the problem. The challenge was applying it at sufficient scale, which is the subject of our next lesson.

@@ -1,0 +1,9 @@
+Logic has two faces. The syntactic side works with formal proofs: sequences of formulas derived using specific rules. The semantic side works with truth: models, assignments, and satisfaction. The central question is whether these two perspectives agree.
+
+Soundness says that every provable formula is true. If you can derive a formula using the proof rules, then it is valid, true under every interpretation. This is usually straightforward to prove: check that each rule preserves truth. If the premises of a rule are true, the conclusion must be true.
+
+Completeness goes the other direction: every valid formula is provable. If a formula is true in every model, then there exists a formal proof of it within the system. This is a deep result. For propositional logic, completeness can be shown by constructing proofs from truth tables. For first-order logic, Godel proved completeness in 1929, one of the crowning achievements of mathematical logic.
+
+The syntax versus semantics demo shows both sides working in parallel. On the left, a proof tree derives a tautology using natural deduction rules. On the right, a truth table confirms the same formula with all-true results. Two completely different processes reach the same conclusion. Soundness and completeness guarantee this will always happen.
+
+The models and theories demo connects to model theory. Given a set of axioms, a model is any structure that satisfies all of them. The theory of those axioms is the set of all sentences true in every model. Different axiom systems have different classes of models. The group axioms describe everything from the two-element group to the monster group. Understanding what axioms can and cannot pin down is the beginning of model theory.

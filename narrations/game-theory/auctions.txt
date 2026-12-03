@@ -1,0 +1,11 @@
+Auctions are one of the oldest and most practical applications of game theory. Every time you bid on eBay, participate in a government spectrum sale, or compete for a contract, you're playing an auction game.
+
+The four standard auction formats each create different strategic incentives. In an English auction, the price rises until only one bidder remains. In a Dutch auction, the price starts high and drops until someone accepts. In a first-price sealed-bid auction, everyone submits a single bid and the highest bidder pays what they bid. In a Vickrey auction — also called a second-price sealed-bid — the highest bidder wins but pays the second-highest bid.
+
+Here's what makes the Vickrey auction remarkable: your optimal strategy is to bid your true valuation. Always. No matter what anyone else does. If you bid lower, you risk losing an auction you should have won. If you bid higher, you risk winning and paying more than the item is worth to you. Bidding truthfully is a dominant strategy.
+
+In a first-price auction, the calculation is different. If you bid your true valuation and win, your profit is zero — you paid exactly what the item was worth to you. So rational bidders shade their bids downward. When valuations are drawn independently and uniformly, as in the simulator here, the equilibrium bid with n bidders is n minus one over n times your valuation.
+
+Now here's the punchline. Despite these very different strategies, William Vickrey proved a stunning result: under standard assumptions — risk-neutral bidders with independent private values — all four auction formats generate the same expected revenue for the seller. This is the Revenue Equivalence Theorem.
+
+Run the simulator with different numbers of bidders and trials. Watch how the revenue distributions for all four formats converge to the same mean. The theoretical prediction is confirmed empirically, right before your eyes.

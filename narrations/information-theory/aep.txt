@@ -1,0 +1,13 @@
+Welcome to the Asymptotic Equipartition Property — the AEP. It sounds like a mouthful, but the idea behind it is one of the most surprising and useful facts in all of probability theory, and it is the reason compression works.
+
+Here is the setup. Take any source — a biased coin, a die, the letters of English — and look at a very long sample sequence X sub one through X sub n drawn independently from it. Now ask: what is the probability of that specific sequence? You might expect it to depend a lot on which sequence you got. The AEP says no. For almost every long sequence, the probability is essentially the same. Roughly two to the negative n times H of X, where H of X is the entropy.
+
+Said another way, the per-symbol log-probability — minus one over n times log P of X one through X n — converges to H of X almost surely as n grows. That is just the law of large numbers applied to the random variable minus log p of X, whose expected value is exactly the entropy.
+
+The Watch the Histogram Concentrate demo lets you see this in action. Pick a source. We sample six hundred length-n sequences and plot a histogram of their per-symbol log-probabilities. At small n the histogram is wide. As you crank n up the histogram tightens around H of X like a quivering arrow finding its mark. Sequences that fall inside the shaded epsilon band are called typical. Almost all of them eventually do.
+
+The Typical versus Atypical demo shows why this matters. The full sequence space has two to the n elements. The typical set has only about two to the n H of p. For a fair coin those numbers agree — there is no compression to be had. But when the source is biased, the typical set becomes a vanishing sliver of the full cube. Push p to zero point nine seven and the ratio between them is astronomical, even though the typical set still carries almost all of the probability.
+
+That is exactly Shannon's compression budget. The Achievable Compression Rate demo makes it concrete. We generate a long binary sequence with bias p and "compress" it by encoding only typical sequences with about n times H plus epsilon bits, and atypical ones literally with n bits. As n grows, the achieved per-symbol rate squeezes down toward H of p — the information theoretic floor. No code can do better. This is Shannon's source coding theorem. Entropy is not just a number; it is the exact bit cost of representing the source.
+
+Within the typical set, every sequence has approximately the same probability. That is the equipartition: long messages from a structured source live on a tiny near-uniform island in a sea of essentially impossible alternatives.

@@ -1,0 +1,17 @@
+Welcome to The Boundary Operator and Chain Complexes — the algebraic machinery at the heart of homology.
+
+Every simplex has a boundary. The boundary of an edge is the difference of its two endpoints: the boundary of the edge from v-zero to v-one equals v-one minus v-zero. The boundary of a triangle is the alternating sum of its three edges: boundary of the triangle v-zero v-one v-two equals the edge v-one v-two, minus the edge v-zero v-two, plus the edge v-zero v-one.
+
+Why the alternating signs? Because of the most important identity in algebraic topology: the boundary of a boundary is zero. Written symbolically, partial squared equals zero. Try it: compute the boundary of a triangle to get three edges, then compute the boundary of those edges. Each vertex appears twice — once with a plus sign and once with a minus sign — so everything cancels. The first demo lets you see this in action. Click any simplex to see its boundary light up with signed terms, then click "apply boundary twice" to watch the terms fly toward each other and annihilate.
+
+This identity is not a coincidence — it is a consequence of the sign conventions in the boundary formula, and it is the reason homology works. Because the boundary of a boundary is zero, every boundary is automatically a cycle — a chain with zero boundary. But not every cycle is a boundary. The gap between cycles and boundaries is where the topology lives.
+
+A chain complex packages all of this into a sequence of groups connected by boundary maps. We write C-two, arrow, C-one, arrow, C-zero, arrow, zero. Each C-k is the group of k-chains — formal sums of k-simplices. The arrows are the boundary maps. The condition partial squared equals zero means that the image of each boundary map lands inside the kernel of the next one.
+
+The second demo shows this visually. A flowing diagram displays the chain groups as boxes containing their basis elements, with arrows between them representing the boundary maps. Toggle to kernel-image view to see which elements are cycles — in the kernel of the boundary map — and which are boundaries — in the image of the previous boundary map. Homology classes float above as the quotient: cycles modulo boundaries.
+
+But how do we actually compute homology? The boundary operator is a linear map, so it can be represented by a matrix. The third demo walks through Smith normal form — the integer version of row reduction. Step by step, you apply row and column operations to reduce the boundary matrix to diagonal form. The diagonal entries reveal everything: zeros correspond to free generators of homology — copies of the integers — while nonzero entries reveal torsion.
+
+For example, the real projective plane RP-two has a boundary matrix with a diagonal entry of two. This means a certain cycle wraps around twice before bounding a surface. The quotient is the integers modulo two — torsion in H-one. This is topology you cannot see with the Euler characteristic alone.
+
+The chain complex is the engine. The boundary operator is the fuel. In the next lesson, we'll use them to compute homology — detecting holes algebraically.

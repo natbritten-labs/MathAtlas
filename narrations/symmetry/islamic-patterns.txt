@@ -1,0 +1,13 @@
+Welcome to Islamic Geometric Art — one of humanity's greatest achievements in mathematical design.
+
+From the 8th century onward, artists across the Islamic world developed sophisticated techniques for creating intricate geometric patterns using only compass and straightedge. These patterns encode deep mathematical structure — wallpaper symmetries, star polygons, and even quasicrystalline order — centuries before Western mathematicians formally described these concepts.
+
+The fundamental building block is the star polygon, written in the notation n over k. Place n points equally spaced on a circle and connect every k-th point. When the greatest common divisor of n and k equals one, the result is a single continuous path — a true star. When the greatest common divisor is greater than one, the figure decomposes into multiple overlapping regular polygons. This connects star polygons directly to number theory and modular arithmetic.
+
+Rosette patterns are built by the "polygons in contact" method. Inscribe star polygons in a grid of regular polygons, then extend the star edges until they meet neighboring stars. The result is an interlocking web of stars, petals, and kite-shaped regions that tiles the plane with mesmerizing complexity. The choice of underlying lattice and star polygon order determines the pattern's wallpaper group. Six-fold stars on a hexagonal lattice produce p6m symmetry. Eight-fold stars on a square lattice produce p4m.
+
+The construction process itself is remarkable. Starting from a single circle, each compass arc and straightedge line is placed with geometric precision. The construction lines form a hidden grid that is erased in the final pattern but governs its structure entirely. Master artisans understood which intersections to connect and which to ignore, encoding sophisticated geometric knowledge in craft tradition rather than formal mathematics.
+
+The decorative programs of the Alhambra, the Topkapi Palace, and the Shah Mosque showcase all 17 wallpaper groups. These artists independently discovered and used every possible two-dimensional symmetry group, achieving through artistic intuition what mathematicians would not formally classify until the late 19th century.
+
+Step through the compass and straightedge construction demo to experience this traditional process firsthand.

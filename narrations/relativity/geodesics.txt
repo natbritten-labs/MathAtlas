@@ -1,0 +1,13 @@
+Welcome to Geodesics and Free Fall — where we learn why planets orbit and apples fall, without invoking any force at all.
+
+A geodesic is the generalization of a straight line to curved spacetime. In flat space, a straight line is the shortest distance between two points. In curved spacetime, a geodesic is the path that extremizes the proper time — and freely falling objects follow these paths automatically. There is no gravitational force pulling them. They're simply following the straightest possible path through curved geometry.
+
+The geodesic equation makes this precise: d squared x mu over d tau squared plus the Christoffel symbols times the velocity components equals zero. The first term is the acceleration. The Christoffel symbols play the role of the gravitational field. When spacetime is flat, the Christoffel symbols vanish and you get straight-line motion. When spacetime is curved, the Christoffel symbols deflect the path — and that deflection is what we experience as gravity.
+
+Geodesics come in three types. Timelike geodesics, with ds squared less than zero, are the paths of massive particles — they always stay inside the light cone. Null geodesics, with ds squared equal to zero, are the paths of light. Spacelike geodesics, with ds squared greater than zero, connect causally disconnected events.
+
+The Schwarzschild solution — the spacetime around a non-rotating spherical mass — gives us the arena for orbital mechanics in general relativity. The effective potential for orbiting particles has a shape quite different from its Newtonian counterpart. At large radii, it looks familiar — a balance between gravitational attraction and centrifugal repulsion. But near a black hole, the potential develops a finite barrier and then plunges, allowing capture orbits that have no Newtonian analog. The innermost stable circular orbit — the ISCO — sits at three times the Schwarzschild radius.
+
+The greatest early triumph of general relativity was explaining Mercury's perihelion precession. For over 60 years, astronomers had observed that Mercury's orbit precesses by about 43 arc-seconds per century more than Newtonian gravity could explain. In 1915, Einstein's new theory predicted this anomalous precession exactly. It was the moment he knew the theory was correct.
+
+Explore the Schwarzschild orbit simulator. Watch how orbits precess, discover the ISCO, and see what happens when a particle plunges past the point of no return.

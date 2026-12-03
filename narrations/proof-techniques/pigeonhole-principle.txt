@@ -1,0 +1,9 @@
+The Pigeonhole Principle is one of the simplest yet most powerful ideas in mathematics. If you have more pigeons than pigeonholes, at least one hole must contain more than one pigeon. That is the entire principle. Despite this simplicity, it underlies deep results across combinatorics, number theory, and computer science.
+
+The basic pigeonhole demo makes this concrete. Drag pigeons into holes and try to avoid putting two in the same hole. With n plus 1 pigeons and n holes, a collision is inevitable. Notice that the principle tells you a double-occupied hole must exist, but it does not tell you which one. This is existence without construction.
+
+The generalized form extends the idea. If you place k n plus 1 objects into n containers, at least one container must hold k plus 1 or more objects. The proof is a clean contradiction: if every container held at most k, the total would be at most k n, which is less than k n plus 1. The generalized pigeonhole demo lets you adjust both parameters and watch the guaranteed minimum per container change.
+
+The real art of the Pigeonhole Principle lies in choosing what counts as a pigeon and what counts as a hole. Consider this classic problem: among any 5 points in a unit square, some pair must be within distance root 2 over 2. The "holes" are the four quarter-squares, and the "pigeons" are the 5 points. With 5 points in 4 regions, at least two share a region whose diagonal is root 2 over 2. The application explorer demo walks through several famous problems like this, helping you develop the instinct for identifying pigeons and holes in surprising contexts.
+
+The principle is often used to prove that patterns must repeat, that collisions must occur in hash functions, and that certain configurations are unavoidable in combinatorial structures.

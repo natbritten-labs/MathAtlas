@@ -1,0 +1,11 @@
+Eigenvalues push each other apart. The natural next question is by how much, and the answer is not a matter of degree. There are exactly three classical ensembles, labelled by a single number beta that takes the values one, two and four and nothing else. The spacing density vanishes like s to the beta at small gaps, so a spectrum tells you which class it belongs to.
+
+What decides the class is not the size of the matrix or of its entries. It is symmetry, and specifically what happens when you run time backwards. A system with time-reversal symmetry and integer spin can always be written with a real symmetric Hamiltonian: beta equals one. Break time-reversal symmetry, with a magnetic field say, and reality is no longer available, so the Hamiltonian is complex Hermitian: beta equals two. Keep time-reversal symmetry but give the particles half-integer spin and the natural entries are quaternions: beta equals four.
+
+This is Dyson's classification, written down in the early 1960s in a paper he called The Threefold Way. It says something stronger than here are three interesting ensembles. It says that once you ask a family of Hamiltonians to be closed under a symmetry group, these three are all there is.
+
+The exponent can be derived by counting. A degeneracy is a coincidence, and the question is how many things must coincide. For a two-by-two real symmetric matrix, two. Complex Hermitian, three. Quaternionic, five. Each extra condition costs one more power of s; the exponent is one less than the count, because differentiating a power drops it by one.
+
+The spacing law itself has a clean description. Wigner's surmise at index beta is exactly a chi distribution with beta plus one degrees of freedom, rescaled to have mean one. The suppression hardens fast. Two adjacent levels closer than a tenth of the mean spacing occur about nine and a half percent of the time for independent points, under one percent at beta equals one, and a few parts in a hundred thousand at beta equals four.
+
+So there are two statements tangled together. Mathematically, beta is a continuous knob and every positive value gives a genuine ensemble. Physically, only three values arise.

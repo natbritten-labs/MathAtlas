@@ -1,0 +1,15 @@
+In this final lesson, we go beyond the four color theorem and explore the ideas it has inspired across combinatorics and graph theory.
+
+We begin with chromatic polynomials, introduced by Birkhoff in 1912. The chromatic polynomial counts proper colorings of a graph using k colors. For a triangle, it is k times k minus one times k minus two. For complex graphs the polynomial grows intricate, but it always encodes structural information. The four color theorem is equivalent to saying this polynomial is positive at k equals four for every planar graph.
+
+Our first demo lets you compute chromatic polynomials for various graphs. Build a graph and see its polynomial. Evaluate it at different values of k to count colorings. At k equals four for any planar graph, the result is always positive. You can also observe how adding edges reduces the count and how the polynomial's roots reveal the minimum colors needed.
+
+Next we turn to list coloring, where each vertex has its own list of allowed colors. Surprisingly, lists of size four do not always suffice for planar graphs, even though four colors from a shared palette always work. However, Thomassen proved in 1994 that lists of size five always work, a result called five-choosability. Remarkably, this proof is short and elegant, requiring no computer.
+
+Our second demo explores list coloring interactively. Assign color lists to vertices of a planar graph and find a proper coloring. With five-element lists, you always succeed. With four-element lists, the demo shows examples where no valid coloring exists, highlighting the gap between ordinary and list coloring.
+
+Finally, we consider coloring on other surfaces. On a torus, seven colors are necessary and sufficient. The Heawood conjecture, proved by Ringel and Youngs in 1968, gives a formula for the chromatic number of any orientable surface except the sphere. For genus g, it is the floor of seven plus the square root of one plus forty-eight g, all divided by two. The sphere is the sole orientable exception: the formula happens to give the correct answer of four at genus zero, but the Heawood-style proof does not work there — establishing four colors for the sphere is exactly the four color theorem, which required its own proof. Non-orientable surfaces have a similar formula with one curious exception of their own: the Klein bottle, where the formula predicts seven colors but six suffice.
+
+Our third demo lets you color maps on different surfaces. Switch between the plane, torus, and higher-genus surfaces. On the torus, find maps requiring seven colors. The Heawood formula updates as you change surfaces, showing how geometry controls coloring.
+
+This concludes our module on the four color theorem, a journey from a student's curiosity in 1852 to one of mathematics' most fascinating chapters.

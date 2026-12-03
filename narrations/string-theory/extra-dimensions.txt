@@ -1,0 +1,11 @@
+Welcome to Extra Dimensions — where string theory tells us how many dimensions the universe has, and how the extras could hide.
+
+The idea goes back to the 1920s. Kaluza and Klein imagined that at every point of ordinary spacetime there is a tiny extra circle. Astonishingly, gravity in five dimensions with one circular dimension looks, from the outside, like four-dimensional gravity plus electromagnetism.
+
+But how does a whole dimension hide? Think of a garden hose seen from across a field. It looks like a line — one dimension. Walk closer, and suddenly you see it has thickness: an ant on the hose can walk around it, not just along it. A compact dimension is exactly that. If the circle is small enough, no experiment at ordinary energies can resolve it.
+
+The hidden circle still leaves fingerprints. A quantum field on a circle must return to itself after one full trip, so its momentum around the circle comes in whole-number steps: n over R. From our large dimensions, each step looks like a new particle with mass n over R. That ladder of particles is the Kaluza Klein tower. Shrink the radius and the tower stretches upward — the smaller the circle, the heavier its first rung, and the better it hides.
+
+Strings add something no particle can match: winding. A closed loop of string can wrap around the compact circle once, twice, w times, and the stretched string's tension gives it mass proportional to w times R. Notice the beautiful opposition: momentum modes grow heavy as the circle shrinks, winding modes grow heavy as it expands. That symmetry is the seed of T duality.
+
+Best of all, string theory doesn't leave the number of dimensions to taste. Quantizing the string in the wrong dimension breaks the symmetries of relativity through a quantum anomaly, and the cancellation only works in twenty six dimensions for the bosonic string, or ten for the superstring. So the picture is: four large dimensions times a tiny six-dimensional compact space, one copy curled up at every point of the space we see. Play with the demos — zoom into the hose, stretch the tower, wind a string — and make the hidden dimensions feel real.

@@ -1,0 +1,11 @@
+The upper half-plane model places all of hyperbolic space in the region where y is greater than zero. The metric is the Euclidean line element divided by y, which means that near the x-axis -- the boundary at infinity -- distances stretch without bound. A finite Euclidean step near y equals zero corresponds to a vast hyperbolic journey. Geodesics in this model are vertical lines and semicircles centered on the x-axis.
+
+This model is the natural home for the group PSL two R of Mobius transformations with real coefficients. It is central to the theory of modular forms, Fuchsian groups, and Teichmuller spaces -- some of the deepest areas of modern mathematics.
+
+The first demo lets you click pairs of points to draw geodesics. When two points share the same x-coordinate, the geodesic is a vertical line. Otherwise, it is a semicircle centered on the x-axis. The background shading shows the metric distortion: darker regions near the boundary represent where distances are stretched the most.
+
+The second demo explores horocycles and equidistant curves. Horocycles are circles of infinite radius -- curves equidistant from an ideal point on the boundary. In the upper half-plane, horocycles through the point at infinity are horizontal lines at constant height, while horocycles at finite boundary points are circles tangent to the x-axis. Toggle to see equidistant curves for comparison -- these are loci at constant distance from a geodesic.
+
+The third demo shows both models side by side. The Poincare disk and the upper half-plane are two windows into the same hyperbolic geometry, connected by the Cayley transform. Click in either view to place points and draw geodesics, and the corresponding figure appears simultaneously in the other model. The conformal map preserves angles but reshapes distances.
+
+The fourth demo is a PSL two R transformation explorer. Every orientation-preserving isometry of the upper half-plane is a Mobius transformation: T of z equals a z plus b divided by c z plus d, with real coefficients and determinant one. Adjust the four matrix entries to see the transformation act on a grid of geodesics in real time. The transformation is classified as elliptic, parabolic, or hyperbolic depending on the trace of the matrix, and each type has distinct qualitative dynamics.

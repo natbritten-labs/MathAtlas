@@ -1,0 +1,11 @@
+Welcome to Non-Measurable Sets — where we discover that not every subset of the real line can be assigned a consistent size.
+
+The key construction is the Vitali set, and it relies on the Axiom of Choice. Here is the argument. Define an equivalence relation on the interval from zero to one: two numbers are equivalent if their difference is rational. This partitions the interval into uncountably many equivalence classes. Using the Axiom of Choice, pick exactly one representative from each class. Call this collection V — the Vitali set.
+
+Now, suppose V were Lebesgue measurable. Consider all translates of V by rational numbers in the interval from negative one to one. These translates are disjoint — because if two points from different translates coincided, their representatives would differ by a rational, contradicting how we chose them. Moreover, the union of all these countably many translates covers the interval from zero to one, and is contained in the interval from negative one to two.
+
+By translation invariance, every translate has the same measure as V. By countable additivity, the measure of their union is the sum of countably many copies of the measure of V. If the measure of V is zero, the sum is zero — but the union contains the interval from zero to one, which has measure one. If the measure of V is positive, the sum is infinite — but the union is contained in an interval of length three. Either way, we get a contradiction.
+
+The conclusion is striking: the Vitali set cannot be Lebesgue measurable. This is exactly why we need sigma-algebras — we must restrict our attention to a well-behaved collection of sets, because the full power set is simply too wild.
+
+Explore the interactive demo on this page to step through the Vitali argument visually. See the equivalence classes, the translates, and the contradiction unfold — it makes this subtle proof feel tangible.

@@ -1,0 +1,13 @@
+Imagine you're assigning medical school graduates to hospitals. Each graduate has ranked the hospitals they prefer, and each hospital has ranked the graduates it wants. How do you make assignments so that no graduate and hospital would rather be matched to each other than to their current assignments?
+
+This is the stable matching problem, and it was solved elegantly by David Gale and Lloyd Shapley in 1962. Their algorithm, now called the Gale-Shapley algorithm, works through a series of proposals and rejections.
+
+Here's how it works. In each round, an unmatched proposer proposes to the best accepter on their list who hasn't rejected them yet. If that accepter is free, they tentatively accept. If they're already matched but prefer this new proposer, they accept the new one and release their current partner, who goes back to proposing. If they prefer their current partner, they reject the new proposal.
+
+Step through the algorithm in the demo and watch it unfold. Green highlights show current matches forming. Red strikethroughs show rejected proposals. Each round, the matching gets closer to stable.
+
+The algorithm always terminates, and the result is always stable — no blocking pair exists. But there's an asymmetry: the algorithm is proposer-optimal. Each proposer ends up with the best partner they could achieve in any stable matching. The accepting side gets their worst stable partner. Who proposes matters.
+
+This isn't just a mathematical curiosity. The National Resident Matching Program has used a version of this algorithm since the 1950s to assign medical residents to hospitals across the United States. It's also been adapted for public school choice programs in New York and Boston.
+
+Lloyd Shapley received the Nobel Prize in Economics in 2012 for this work, shared with Alvin Roth, who pioneered the practical applications. It's a beautiful example of how abstract mathematics can solve real-world problems in a way that is provably fair and efficient.

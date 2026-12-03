@@ -1,0 +1,15 @@
+Welcome to Minimal Surfaces — where geometry meets the physical world through soap films and the calculus of variations.
+
+A minimal surface is a surface with zero mean curvature everywhere. Since mean curvature H equals k one plus k two over two, this means k one equals negative k two at every point — the surface curves equally in opposite directions, creating saddle geometry everywhere. No point on a minimal surface is bowl-shaped.
+
+Why are they called minimal? Because a surface with H equal to zero is a critical point of the area functional — it locally minimizes surface area among all surfaces sharing the same boundary. This is exactly what a soap film does. Dip a wire frame into soapy water, and the film that forms is a minimal surface. Surface tension pulls equally in all directions, finding the shape with the least possible area.
+
+The catenoid, discovered by Euler in 1744, is the oldest known minimal surface besides the plane. It's the only minimal surface of revolution — formed by rotating a catenary curve around an axis. The helicoid, discovered by Meusnier in 1776, looks like a spiral staircase. It's the only ruled minimal surface besides the plane — every point lies on a straight line contained in the surface.
+
+Here's something wonderful: the catenoid and helicoid are conjugate surfaces. They belong to the same associate family — a one-parameter family of isometric minimal surfaces connected by the transformation X sub theta equals cosine theta times X plus sine theta times X star. At theta equals zero, you get the catenoid. At theta equals pi over two, you get the helicoid. The interactive demo lets you watch this smooth morphing in real time — the surface continuously deforms from one shape to the other while remaining minimal at every stage.
+
+The Enneper surface is a self-intersecting minimal surface with a beautifully simple parametrization but stunning saddle geometry. And the Scherk surface is doubly periodic — it can be viewed as two infinite perpendicular planes joined by saddle-shaped bridges.
+
+Plateau's problem — given a closed curve in space, does a minimal surface spanning it exist? — was one of the great open questions of mathematics. Jesse Douglas and Tibor Rado independently solved it in 1930, earning Douglas the first Fields Medal.
+
+Use the Mean Curvature Comparison demo to see the difference between minimal and non-minimal surfaces. Minimal surfaces appear uniformly green, confirming H equals zero everywhere, while other surfaces show the variation in their mean curvature.

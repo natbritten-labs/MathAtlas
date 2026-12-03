@@ -1,0 +1,15 @@
+Welcome to Constructions and Cyclotomy — where ancient geometry meets modern algebra.
+
+The classical problems of Greek geometry ask: what can you construct using only an unmarked straightedge and a compass? You can bisect angles, construct square roots, and build regular polygons — but can you trisect an arbitrary angle? Double a cube? Construct a regular 7-gon? Galois theory provides definitive answers.
+
+Each ruler-and-compass step either draws a line through two known points or a circle centered at a known point through another known point. Intersections of these lines and circles produce new points. The key algebraic fact: intersecting a line with a circle, or a circle with a circle, involves solving a quadratic equation. So each step extends the coordinate field by at most degree 2.
+
+This means every constructible length lives in a field extension of Q whose degree is a power of 2. The cube root of 2 has degree 3 over Q, and 3 is not a power of 2 — so doubling the cube is impossible. The cosine of 20 degrees satisfies an irreducible cubic over Q — so trisecting 60 degrees is impossible. Try these in the Ruler and Compass Simulator and see where you get stuck.
+
+Cyclotomic fields provide the connection to regular polygons. The nth roots of unity — the complex numbers z satisfying z to the n equals 1 — are equally spaced on the unit circle. Their minimal polynomial is the cyclotomic polynomial, and the Galois group of Q adjoin zeta n over Q is isomorphic to the multiplicative group of integers modulo n, written Z mod n Z star.
+
+This group is always abelian — a deep fact that makes cyclotomic extensions especially well-behaved. Animate the automorphism action in the Cyclotomic Root Visualizer: the automorphism sigma k sends zeta n to zeta n to the k, smoothly permuting roots on the circle.
+
+A regular n-gon is constructible if and only if Euler's totient of n is a power of 2. This happens exactly when n equals a power of 2 times a product of distinct Fermat primes — primes of the form 2 to the 2 to the j plus 1. The known Fermat primes are 3, 5, 17, 257, and 65537.
+
+The Constructible Polygon Gallery displays regular polygons from 3 through 20. Constructible ones appear with solid lines; non-constructible ones are dashed. Click any polygon to see its totient factorization. The highlight is n equals 17 — Gauss's famous 1796 construction, which requires exactly four nested square roots because the totient of 17 equals 16 equals 2 to the 4th.

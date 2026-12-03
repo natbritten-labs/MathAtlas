@@ -1,0 +1,13 @@
+Welcome to The Speed of Light — the foundation of everything in relativity.
+
+Here is the central fact: the speed of light in a vacuum is exactly 299,792,458 meters per second, and nothing in the universe travels faster. This isn't just an engineering limit — it's woven into the structure of spacetime itself.
+
+Einstein's key insight was that the speed of light is the same for all observers, no matter how fast they're moving. That sounds innocent, but it shatters our everyday intuitions. If you're on a train moving at half the speed of light and you shine a flashlight forward, the light doesn't travel at one-and-a-half c. It still travels at exactly c. The universe adjusts time and space themselves to make this work.
+
+The consequences are dramatic. Time dilation means that a moving clock ticks slower than a stationary one. Length contraction means that a moving object is physically shorter along its direction of motion. These aren't illusions — they're real, measurable effects described by the Lorentz factor gamma, which equals one over the square root of one minus v squared over c squared.
+
+Consider the light clock thought experiment. A photon bouncing between two mirrors takes longer to complete a round trip when the clock is moving, because the light has to travel a diagonal path. Since the speed of light can't change, time itself must slow down. This is time dilation in its purest form.
+
+Nature confirms all of this. Cosmic ray muons, created high in the atmosphere, have a half-life of just 1.56 microseconds. They shouldn't survive long enough to reach the ground — but they do, because time dilation stretches their lifetime by a factor of about 22. Your GPS satellites apply relativistic corrections every single day.
+
+Explore the demos on this page. Watch time dilation in action with the light clock, and see how velocities combine using the relativistic addition formula instead of simple addition. These effects are small at everyday speeds, but they become the dominant physics as you approach the speed of light.

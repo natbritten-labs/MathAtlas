@@ -1,0 +1,16 @@
+<svg width="512" height="512" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Main circle outline -->
+  <circle cx="32" cy="32" r="28" stroke="#4f46e5" stroke-width="2" fill="none" />
+  <!-- Vertical ellipse (prime meridian) -->
+  <ellipse cx="32" cy="32" rx="12" ry="28" stroke="#4f46e5" stroke-width="1.5" fill="none" />
+  <!-- Horizontal ellipse (equator) -->
+  <ellipse cx="32" cy="32" rx="28" ry="8" stroke="#4f46e5" stroke-width="1.5" fill="none" />
+  <!-- Upper latitude line -->
+  <ellipse cx="32" cy="20" rx="22" ry="5" stroke="#6366f1" stroke-width="1" fill="none" opacity="0.6" />
+  <!-- Lower latitude line -->
+  <ellipse cx="32" cy="44" rx="22" ry="5" stroke="#6366f1" stroke-width="1" fill="none" opacity="0.6" />
+  <!-- Secondary vertical ellipse -->
+  <ellipse cx="32" cy="32" rx="24" ry="28" stroke="#6366f1" stroke-width="1" fill="none" opacity="0.4" transform="rotate(30 32 32)" />
+  <!-- Tertiary vertical ellipse -->
+  <ellipse cx="32" cy="32" rx="24" ry="28" stroke="#6366f1" stroke-width="1" fill="none" opacity="0.4" transform="rotate(-30 32 32)" />
+</svg>

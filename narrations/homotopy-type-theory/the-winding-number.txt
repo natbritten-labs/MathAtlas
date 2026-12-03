@@ -1,0 +1,11 @@
+This is the first real theorem of the subject, and it is a beauty. The fundamental group of the circle is the integers.
+
+Half of it is easy. The circle is one point and one loop, so you can wrap: go around once, twice, three times, or backwards. That gives you an integer's worth of loops. The hard half is proving that none of them secretly coincide, and that there are no others. The obvious approach fails immediately. Path induction needs a free endpoint, and a loop has both ends pinned to the same point, so the tool does not apply.
+
+The way through is the universal cover. Classically it is a helix hovering above the circle, winding endlessly up and down, with the projection dropping each point straight onto the circle below. The fiber over any point is a stack of integers, one for each level. Walk counterclockwise around the circle and the point riding above you climbs exactly one level. Walk clockwise and it descends.
+
+In type theory that whole helix takes two lines. Define a family over the circle by sending base to the integers, and sending loop to the path that univalence builds out of the successor function. Read it aloud: going around the loop shifts the helix up one level. This is where univalence is not decoration but load-bearing machinery. It is the thing that converts a nontrivial equivalence into an actual path, which is what makes the cover twist.
+
+Now the payoff. To decode any loop, transport the number zero along it. A word like loop, then loop backwards, then loop pushes zero through successor, predecessor, successor, and the cancellations happen automatically, leaving one. Transport is computing the winding number. Going the other way, an integer decodes to that many wraps. The two operations are inverse, so the loop space of the circle is exactly the integers. And because the integers are a set, with no interesting paths between paths, the circle has no higher homotopy at all.
+
+There is a final twist worth savoring. Without univalence, the assumption that all types are sets stays perfectly consistent, and this group would collapse to nothing. So the fundamental group of the circle is a litmus test. It detects, from the inside, whether the universe you are working in has nontrivial paths.

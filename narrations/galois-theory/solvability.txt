@@ -1,0 +1,13 @@
+Welcome to Solvability and Radicals — where the abstract theory delivers its most famous consequence.
+
+An equation is solvable by radicals if you can express its roots using only addition, subtraction, multiplication, division, and nth roots — starting from the coefficients. The quadratic formula does this with one square root. Cardano's formula uses a square root inside a cube root. Ferrari's quartic method adds another layer. Galois's great theorem says: a polynomial equation is solvable by radicals if and only if its Galois group is a solvable group.
+
+A group is solvable if it can be decomposed into a tower of cyclic pieces. More precisely, it has a composition series — a chain of subgroups from the full group down to the trivial group — where every quotient between consecutive subgroups is cyclic. Each cyclic quotient corresponds to one radical extraction: adjoining an nth root creates a cyclic extension of degree dividing n.
+
+Watch this correspondence in the Radical Tower Animator. For x squared minus 2, the tower has one step: adjoin a square root, giving a cyclic extension of degree 2. For x cubed minus 2, the tower has two steps: adjoin a cube root of unity and a cube root of 2, with cyclic groups of orders 2 and 3.
+
+The derived series offers a direct test for solvability. Starting from G, repeatedly take commutator subgroups: G, then the commutator subgroup of G with G, then the commutator subgroup of that with itself, and so on. If this series reaches the trivial group, the group is solvable. If it gets stuck — if some term equals the next — the group is not solvable.
+
+For A 5 — the alternating group on 5 elements — the derived series gets stuck immediately. The commutator subgroup of A 5 is A 5 itself. This happens because A 5 is simple: it has no normal subgroups other than itself and the identity. And it is non-abelian, with order 60. Explore this in the Derived Series Visualizer.
+
+The Composition Series Compare demo makes the obstruction visual. S 4 decomposes into cyclic quotients of orders 2, 3, 2, 2 — solvable. S 5 reaches A 5, which is simple and non-abelian — not solvable. Since the general degree-5 polynomial has Galois group S 5, there can be no quintic formula in radicals. This is not a failure of human ingenuity. It is a structural impossibility, rooted in the group theory of permutations.

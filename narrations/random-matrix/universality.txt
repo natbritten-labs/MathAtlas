@@ -1,0 +1,11 @@
+Fill a symmetric matrix with Gaussian numbers and the gaps between neighbouring eigenvalues follow a particular law. Fill it with coin flips instead, every entry either plus one or minus one, no bell curve anywhere, and the gaps follow the same law. Draw the entries flat from an interval: same law again.
+
+This is the deep claim of the subject, and it is stronger than it first sounds. It is not that the three answers are similar. It is that they converge to the identical limiting distribution, so that a measurement of eigenvalue spacings carries no information whatsoever about what the entries were. The statement is known as the Wigner-Dyson-Gaudin-Mehta conjecture, and it was established for wide classes of matrices through work of the Erdos-Yau school and of Tao and Vu, by different methods reaching overlapping results. It is a body of work rather than a single paper or date.
+
+There is a trap here worth walking into deliberately. The theorem needs finite variance, so the natural expectation is that Cauchy entries, which have none, will break the spacing statistics. They do not. Measured with the local density estimated rather than assumed, Cauchy spacings move toward the Wigner curve as the matrix grows. What Cauchy destroys is the global law: the spectrum spreads without limit, and that failure grows with n rather than healing.
+
+So two questions have to be kept apart. Where are the eigenvalues is a global question, and its answer is a curve. How far apart are neighbours is a local question, whose answer survives changes that rewrite the global curve completely.
+
+Where does universality stop? The clean way to find the edge is to build something with the right global density and the wrong local structure. Take a diagonal matrix, whose eigenvalues are simply its entries, and draw those entries from the semicircle distribution itself. Now the global density is not approximately a semicircle, it is exactly one. And the spacings collapse to Poisson, because independent points do not repel.
+
+The load-bearing hypothesis is therefore independence of the entries, not the shape of their distribution. That is the direction counterexamples come from. And it is what licenses modelling a system whose Hamiltonian nobody can write down.

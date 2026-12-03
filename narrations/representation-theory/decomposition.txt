@@ -1,0 +1,13 @@
+Tensor products gave us a way to build new representations by multiplying old ones, and the result was almost never irreducible. So we keep coming back to the same question: given an arbitrary representation, how do we find its irreducible building blocks? This lesson is about the answer.
+
+Maschke's theorem is the foundation. For any finite group, over the complex numbers, every finite-dimensional representation decomposes as a direct sum of irreducible representations, and the decomposition is unique up to ordering. The list of multiplicities is a true invariant of the representation. There are no surprises, no edge cases. Every representation is a stack of irreducibles.
+
+The Decomposition Algorithm demo shows the concrete recipe. Given a representation, compute its character chi -- one number for each conjugacy class. To find the multiplicity of irreducible V sub i, take the inner product of chi with the irreducible character chi sub i, weighted by class sizes and divided by the order of the group. The answer is always a non-negative integer, and it tells you exactly how many copies of V sub i appear in the decomposition. This works because, by Schur's Lemma, the irreducible characters form an orthonormal basis for the space of class functions. Decomposition is just orthogonal projection.
+
+The Visual Block Decomposition demo turns the algebra into a picture. Start with the regular representation, the big representation where G acts on a vector space whose basis is indexed by G itself. After a suitable change of basis, the representing matrices become block diagonal, with each block an irreducible representation. The regular representation contains every irreducible, each appearing with multiplicity equal to its dimension. So a group of order n has irreducibles whose dimensions, squared and summed, give back n -- exactly the dimension formula we met in the first lesson.
+
+The Dimension Constraints demo gives you the quick sanity check. The dimension of the original representation must equal the sum of the dimensions of its irreducible components, counted with multiplicity. If the numbers do not add up, you know there is a bug somewhere. If they do, you know your decomposition is consistent.
+
+Put together, these three demos give you a complete algorithm: take traces, compute inner products, read off multiplicities, and verify with dimensions. Any representation, of any finite group, broken into atoms.
+
+In the final lesson, you will get a sandbox to try the whole machine on groups of your choice.

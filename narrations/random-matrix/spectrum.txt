@@ -1,0 +1,11 @@
+Take a large square grid and fill every cell with a random number. Copy the upper half onto the lower half so the matrix is symmetric — the only structure you impose, and it is there for one reason: symmetric matrices have real eigenvalues, so the answers lie on a line where you can look at them. Now ask for those eigenvalues. There is no reason to expect anything; an eigenvalue is a tangled function of every entry at once.
+
+What comes out is a semicircle. The eigenvalues fill the interval from minus two to two, with a density rising to one over pi at the origin, about 0.318, to a precision that improves as the matrix grows. Eight eigenvalues are noise. Eight hundred are a curve. Nothing changes along the way except the size.
+
+The obvious guess is that this is a fact about bell curves. It is not. Replace every entry with a coin flip, so the matrix contains nothing but plus one and minus one, and the same semicircle appears. Draw the entries flat from an interval and it appears again. All that is required is that they be independent, have mean zero, and have a variance at all.
+
+That last condition is not decoration. Cauchy entries look harmless, since most draws are small, but the tails are heavy enough that the variance is infinite. At n equal to 120 only about sixteen percent of the eigenvalues are anywhere near the interval, and the largest is typically in the hundreds. Both numbers get worse as n grows — the signature of a limit that does not exist.
+
+One picture gets the answer right without being a proof. For the Gaussian case the joint density of the eigenvalues reads as a Boltzmann weight: n unit charges on a line, each pulled toward the origin by a quadratic well, each pushed away from every other by a logarithmic repulsion. Switch off the repulsion and they collapse inward; switch off the well and they escape. The semicircle is where they come to rest.
+
+The curve says where the eigenvalues are, in bulk. It says nothing about how any two of them get along — and that is where the subject lives.

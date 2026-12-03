@@ -1,0 +1,9 @@
+A soap film is nature's minimal surface computer. Stretch a thin film of soapy water across a wire frame, and it instantly finds the shape with the least possible area. No algorithm, no optimization — just physics.
+
+The secret is surface tension. Every molecule inside the film is pulled equally in all directions by its neighbors — the forces cancel out. But molecules at the surface have neighbors on only one side. The result is a net inward pull, a force that tries to shrink the surface area as much as possible. The energy of the film is simply two times gamma times A, where gamma is the surface tension and A is the area. The factor of two comes from the film having two surfaces. Minimizing energy means minimizing area.
+
+The wire frame film explorer shows what happens when you dip different shapes into soap solution. A cube frame produces a beautiful network of flat films meeting at precise angles. A tetrahedron produces six triangular films converging to a central point. The films always meet in threes along edges, at exactly one hundred twenty degrees — a rule discovered by Plateau in the eighteen forties.
+
+The mathematical consequence is elegant. A surface minimizes area when its mean curvature H equals zero everywhere. This is the Euler-Lagrange equation for the area functional. The mean curvature is the average of the two principal curvatures: H equals kappa one plus kappa two divided by two. At every point on a minimal surface, the surface curves up in one direction by exactly the same amount it curves down in the perpendicular direction — a perfect saddle.
+
+The energy demo makes this visceral. Perturb a catenoid away from its minimal shape, and the area increases — you can see it in the parabolic energy graph. Release the perturbation, and the surface snaps back to the minimum like an elastic membrane returning to equilibrium.

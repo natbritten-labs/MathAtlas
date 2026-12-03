@@ -1,0 +1,9 @@
+For the last lesson, let's turn billiards inside out. Stand outside a convex table. Sight along a line that just touches one corner, with the table on your right, and jump to the point the same distance beyond that corner. Then do it again, and again. That is outer billiards.
+
+Bernhard Neumann described it in the 1950s and asked a simple question. Can you jump your way arbitrarily far from the table? Jürgen Moser later popularised it as a toy model of the solar system. Does a planet stay put for ever, or can it slowly drift away?
+
+In the first demo, click outside the table to start an orbit. Around the square, every orbit comes back to where it started. Around a smooth, rounded table, Moser showed, orbits are trapped between invariant curves and can never escape. For polygons with rational corners, every orbit is periodic. For a long time it looked as if escape was impossible.
+
+The second demo colours every point around a regular pentagon by how many jumps it takes to come home. Points with the same period form tiles, and between the tiles lies a fractal of points that never come home, yet never leave either. Click to zoom, and the same pentagonal patterns appear again and again.
+
+Then, in 2007, Richard Schwartz settled Neumann's question. Around the Penrose kite, the kite-shaped tile from the Penrose tiling, he proved that a particular orbit escapes to infinity. The third demo follows that very orbit, computed exactly, with no rounding at all, for tens of millions of jumps. Watch the chart. The orbit keeps wandering back near the kite, and keeps setting new distance records. The computer can only ever show us a finite stretch of that journey. That it goes on for ever is Schwartz's theorem.

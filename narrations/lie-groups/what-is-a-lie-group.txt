@@ -1,0 +1,11 @@
+Welcome to Lie Groups — where algebra meets geometry in one of the most powerful ideas in modern mathematics.
+
+A Lie group is a mathematical object that lives in two worlds simultaneously. It is a group, with a multiplication operation, an identity element, and inverses. And it is a smooth manifold — a curved space that locally looks like ordinary Euclidean space. The key requirement is that the group operations — multiplication and inversion — vary smoothly as you move through the manifold.
+
+The simplest example is SO(2), the group of rotations of the plane. Each rotation is specified by a single angle theta. The product of two rotations adds their angles. And nearby angles give nearby rotations — the operation is smooth. The space of all rotations forms a circle, which is a one-dimensional manifold. So SO(2) is simultaneously a group and a circle — a Lie group.
+
+The next step up is SO(3), the group of all rotations in three-dimensional space. Every 3D rotation is determined by an axis and an angle. This means SO(3) can be visualized as a solid ball of radius pi: the direction from the center gives the rotation axis, and the distance from the center gives the rotation angle. But there is a subtlety — antipodal points on the boundary represent the same rotation, because rotating by pi around an axis k is the same as rotating by pi around negative k.
+
+This topological twist — the identification of opposite boundary points — gives SO(3) a fundamentally different shape from a simple ball. It is not simply connected. There are loops that cannot be shrunk to a point. This topological structure has physical consequences that we will explore when we study SU(2) and quaternions.
+
+Explore the interactive demos to see SO(2) and SO(3) in action. Drag rotation elements and watch how the group operation varies smoothly, and browse the gallery of Lie groups to see the landscape of these remarkable mathematical objects.

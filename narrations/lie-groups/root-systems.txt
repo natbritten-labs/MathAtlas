@@ -1,0 +1,13 @@
+Welcome to Root Systems and Dynkin Diagrams — the crystallographic patterns that classify all simple Lie algebras.
+
+Root systems are finite sets of vectors in a Euclidean space that encode the structure of semisimple Lie algebras. They arise from the eigenvalues of the adjoint representation — the roots are the weights by which the algebra acts on itself. The remarkable discovery is that these root systems are completely classified: four infinite families — A, B, C, and D — and five exceptional cases — E six, E seven, E eight, F four, and G two.
+
+The simplest interesting example is the A two root system, which corresponds to the Lie algebra of SL(3). It consists of six roots arranged in a regular hexagonal star pattern. Click any root in the interactive demo to apply a Weyl reflection — a mirror through the hyperplane perpendicular to that root. The root system maps to itself under every such reflection. This rigid crystallographic symmetry is what makes the classification possible.
+
+The angles between roots are severely constrained. They can only be 30, 45, 60, 90, 120, 135, or 150 degrees. This is the Lie-theoretic analog of the crystallographic restriction we saw in the symmetry module — the internal geometry of the algebra forces the roots into a crystallographic arrangement.
+
+Dynkin diagrams distill all this information into simple graphs. Each node represents a simple root — a root that cannot be written as a sum of other positive roots. Edges encode the angles between simple roots: a single bond means 120 degrees, a double bond means 135 degrees, and a triple bond means 150 degrees. The complete classification of Dynkin diagrams — and hence of simple Lie algebras — consists of the four infinite families A n, B n, C n, D n and the five exceptional diagrams.
+
+The interactive Dynkin Diagram Builder lets you construct diagrams node by node while the system validates against the classification theorem in real time. Try building each of the classical families and the five exceptional diagrams.
+
+The most spectacular exceptional algebra is E eight, with 240 roots in 8-dimensional space. By projecting onto a carefully chosen 2D plane — the Coxeter projection — its 30-fold symmetry is revealed in a stunning pattern of concentric rings. Explore this extraordinary object in the E eight demo.

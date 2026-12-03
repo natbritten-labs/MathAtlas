@@ -1,0 +1,13 @@
+Welcome to Representation Theory -- the art of turning abstract groups into matrices, where every symmetry becomes a linear transformation you can actually compute with.
+
+The central idea is simple. A representation of a group G is a way of assigning, to each group element g, an invertible matrix rho of g, in such a way that the group operation becomes matrix multiplication. The abstract product g times h gets mapped to the matrix product rho of g times rho of h. Once you have this, the full machinery of linear algebra is suddenly available -- traces, eigenvalues, inner products, decompositions -- and we can use it to study the group itself.
+
+In this lesson we meet the Rosetta Stone of the subject: the character table. The character of a representation is just the trace of each matrix, the sum of its diagonal entries. Traces are invariant under conjugation, so the character takes the same value on every element of a conjugacy class. This means we can compress all of the trace information into a small grid: rows are the irreducible representations, columns are the conjugacy classes, and a single complex number sits in each cell. That tiny matrix of numbers is enough to determine the representation up to isomorphism.
+
+The Interactive Character Tables demo lets you pick a small group -- Z sub n, S sub 3, S sub 4, the dihedral groups -- and see its full character table fill in. Hover over any row to highlight an irreducible representation, or any column to highlight a conjugacy class. Notice an immediately surprising fact: the table is always square. The number of irreducibles always equals the number of conjugacy classes.
+
+The Character Orthogonality demo shows the deep reason all of this works. The rows of the table are orthogonal, weighted by class sizes, in a precisely measurable inner product. Different irreducibles are perpendicular, which means we can recover the multiplicity of any irreducible inside any representation just by taking an inner product, exactly the way you would project a vector onto an orthonormal basis.
+
+Finally, the Dimension Formula demo shows a striking rigidity. The dimensions of the irreducible representations, squared and summed, must equal the order of the group. For S sub 4 of order 24, the only way to write 24 as a sum of five squares is one plus one plus four plus nine plus nine. So you can read off the dimensions of the irreducibles before you even compute them.
+
+These three demos give you the language for everything that follows.

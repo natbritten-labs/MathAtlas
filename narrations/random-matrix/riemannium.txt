@@ -1,0 +1,13 @@
+The zeros of the Riemann zeta function are objects of pure arithmetic. They encode how the prime numbers are distributed, and nothing about them has anything to do with physics. The eigenvalues of a random Hermitian matrix are objects of pure probability, invented to model atomic nuclei too complicated to solve. There is no reason on earth for the two to be related.
+
+They have the same statistics. Not approximately, not in some loose qualitative sense: the spacings between zeta zeros follow the distribution of eigenvalue spacings of large random Hermitian matrices, and specifically the unitary class rather than the orthogonal one.
+
+Before comparing anything you need zeros, and a great many of them. Zeta takes complex arguments, so its zeros are not something a graph crosses. There is a standard trick. The Hardy Z function is real on the critical line and vanishes exactly where zeta does. Finding zeros becomes watching an ordinary wiggly curve change sign. Between heights nine thousand and twelve thousand this module finds about three and a half thousand zeros in under a fifth of a second.
+
+Each gap is divided by the local mean spacing before anything is compared, because zeros crowd together as you climb. Unfolded that way, their spacings sit far closer to the unitary curve than to independent points — and measurably closer to unitary than to orthogonal, a sharper claim than merely saying they are not random.
+
+The fuller question is pair correlation: given a zero, how much more or less likely is another zero at distance u than chance would suggest? Scattered points give the answer one at every distance. What Montgomery derived instead was one minus the square of sine pi u over pi u, which vanishes at the origin and then oscillates in toward one.
+
+In 1972, at afternoon tea in Fuld Hall at the Institute for Advanced Study, Chowla introduced Montgomery to Dyson. The two had not met. Montgomery described his function and Dyson recognised it on sight as the pair correlation of random Hermitian eigenvalues.
+
+The agreement is asymptotic. It is good at computable heights and better higher up, and Odlyzko had to reach zeros near the ten to the twentieth before it looked visually exact.

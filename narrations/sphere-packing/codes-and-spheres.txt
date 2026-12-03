@@ -1,0 +1,11 @@
+A radio link garbles bits. A cosmic ray flips a one to a zero somewhere between Jupiter and Pasadena. The engineering answer is an error-correcting code: do not send every possible string of bits, send only a carefully chosen few, and choose them so far apart that a handful of flipped bits can never carry one of them onto another.
+
+Read that again with a geometer's ear. Chosen points, kept far apart, in a space with a distance function. Put a ball around each one, big enough to hold everything a few errors could produce, and demand that the balls not overlap. That is the sphere packing problem word for word. Only the space has changed. We are in Hamming space, where points are binary words and distance is the number of positions where two of them differ.
+
+The dictionary is exact. Codewords are sphere centres, the decoding radius is the sphere radius, and the spheres do not overlap means the code corrects that many errors. Packing more in means sending more messages per block, so density is data rate.
+
+In June 1949 Marcel Golay published a note that ran to half a page. Among the codes he listed was one sending twenty-four bits per block, with any two of its four thousand and ninety six codewords differing in at least eight places. Spheres of radius three around them are therefore disjoint: any three errors in twenty-four bits can be repaired. Thirty years later that half page was flying past the outer planets: Voyager One and Two encoded their images of Jupiter and Saturn with the Golay code.
+
+The structure behind it is startling: seven hundred and fifty nine of its codewords have exactly eight ones, and any five of the twenty-four coordinates you name lie in exactly one of them.
+
+Then in 1967 John Leech stopped treating the code as bit patterns and started treating it as coordinates, telling you which axes get a minus sign. Follow the instruction and a lattice falls out: the Leech lattice, the densest packing in twenty-four dimensions. The best code known and the best packing known are one object — and John Conway found three brand-new sporadic simple groups sitting inside its symmetries.

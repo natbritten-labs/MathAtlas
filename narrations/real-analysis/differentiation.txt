@@ -1,0 +1,11 @@
+The derivative measures instantaneous rate of change. It is defined as a limit of difference quotients: f prime of a equals the limit as h approaches zero of f of a plus h minus f of a, all divided by h. Geometrically, secant lines through two nearby points on the graph converge to the tangent line as the gap closes.
+
+The derivative exists only when this limit exists, which requires the left-hand and right-hand difference quotients to agree. This makes differentiability a fundamentally two-sided concept. At corners, like the absolute value function at zero, the left and right slopes disagree and no derivative exists.
+
+Differentiability implies continuity, but the converse is dramatically false. The absolute value function at zero, cusps like x to the two-thirds, and vertical tangents like the cube root at zero are all continuous but not differentiable. Weierstrass even constructed a function that is continuous everywhere but differentiable nowhere, showing that the set of "smooth" functions is much smaller than the set of continuous ones.
+
+The Mean Value Theorem is the workhorse of differential calculus. If f is continuous on the closed interval a, b and differentiable on the open interval a, b, then there exists a point c between a and b where f prime of c equals the slope of the secant line: f of b minus f of a, divided by b minus a. This theorem connects local information (the derivative at a point) to global information (the average rate of change over an interval).
+
+Rolle's Theorem is the special case where f of a equals f of b. Then the secant line is horizontal, so there must be a point c where f prime of c equals zero. The geometric intuition is clear: a smooth curve that starts and ends at the same height must have a horizontal tangent somewhere in between.
+
+Taylor polynomials extend the derivative to higher-order approximations. The nth-degree Taylor polynomial of f at a point matches f and its first n derivatives at that point. Taylor's theorem bounds the error: the remainder is controlled by the next derivative. As the degree increases, the polynomial approximation improves, converging to the function within the radius of convergence for analytic functions.

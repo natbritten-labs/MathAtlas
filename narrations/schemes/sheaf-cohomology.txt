@@ -1,0 +1,13 @@
+Sheaf cohomology measures what you can do locally but not globally. On the projective line you can watch it happen, one monomial at a time.
+
+Cover P one with two charts. U zero is everything except infinity, and U one is everything except zero. They overlap in the punctured line, where the coordinate t and its inverse are both allowed. A section of the line bundle O of n on that overlap is a Laurent polynomial, and each tile in the engine is one of its monomials, t to the j.
+
+Which tiles come from which chart? A monomial extends over U zero when j is at least zero, and over U one when j is at most n. So the top row holds the sections over U zero, and the bottom row the sections over U one.
+
+Now press run. The Čech differential takes a section from each chart and subtracts them on the overlap. Watch the rows fall onto the middle. A tile hit from both sides glows gold. Those are the sections that agree on the overlap and glue into a global section. Count them: n plus one of them, the polynomials of degree n. That's H zero.
+
+Slide n below minus one and something new happens. The rows pull apart and leave a gap: tiles that neither chart can reach. They glow violet. They are data on the overlap that can't be split into a piece from each side, and they are exactly H one. There are minus n minus one of them.
+
+The readouts check the two great theorems as you slide. Riemann Roch says H zero minus H one equals the degree plus one minus the genus. P one has genus zero, so the answer is n plus one, and it always is. Serre duality says H one of O of n matches H zero of O of minus n minus two. Turn on the dual and the engine names the partner of every violet tile: multiply them together and you get x zero inverse times x one inverse, the form whose residue is one.
+
+Click any tile to see what it looks like in each chart.

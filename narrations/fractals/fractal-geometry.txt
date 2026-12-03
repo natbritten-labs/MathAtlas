@@ -1,0 +1,13 @@
+Welcome to Fractal Geometry — the classic fractals that challenged our understanding of dimension itself.
+
+These fractals are constructed by simple geometric rules applied recursively. Each iteration adds more detail, and in the limit, they possess paradoxical properties: infinite length in finite space, or infinite surface with zero volume. They were once called mathematical monsters, before Mandelbrot showed they were everywhere in nature.
+
+The Sierpinski triangle starts with a triangle, removes the middle, and repeats for each remaining triangle forever. The result has zero area but infinite boundary length. Its fractal dimension is log 3 over log 2, approximately 1.585 — more than a line but less than a plane. You can also create it with the chaos game: pick a random vertex, jump halfway toward it, plot the point, and repeat.
+
+The Koch snowflake replaces each side of a triangle with a bump, then bumps every new segment, forever. The perimeter grows without bound while the area converges to a finite value. Its dimension is log 4 over log 3, approximately 1.262.
+
+The dragon curve comes from folding a strip of paper in half repeatedly, then unfolding at right angles. It never crosses itself and eventually fills a region of the plane completely — dimension exactly 2.
+
+The Menger sponge is the three-dimensional analog. Divide a cube into 27 smaller cubes, remove the center and face centers, and repeat. The limiting object has infinite surface area but zero volume. Its dimension is approximately 2.727.
+
+These objects turn out to be practical, not just beautiful. Fractal antennas receive multiple frequencies due to their self-similarity. The bronchial tree in your lungs has fractal branching to maximize surface area. And fractal algorithms generate the realistic mountains, clouds, and plants you see in computer graphics.

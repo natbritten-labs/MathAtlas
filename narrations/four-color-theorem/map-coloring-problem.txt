@@ -1,0 +1,13 @@
+Welcome to the Four Color Theorem. In this first lesson, we explore the map coloring problem, a deceptively simple question that took over a century to resolve.
+
+The story begins in 1852, when Francis Guthrie noticed he only needed four colors to color the counties of England so that no two neighboring counties shared the same color. He wondered whether four colors would always suffice for any map. His brother passed the question to Augustus De Morgan, and a legendary problem was born.
+
+The conjecture is beautifully simple. Given any map divided into regions, you can color every region using at most four colors so that no two adjacent regions share a color. Regions that touch only at a single point are not considered adjacent, so they may share a color.
+
+In our first demo, you experiment with this directly. You are given a map and four colors. Try coloring regions yourself and see that four always suffice, even when the arrangement seems to demand a fifth. With a little rearrangement, four colors always work.
+
+Our second demo introduces more complex maps. Generate random maps with dozens of regions and watch an algorithm color them. Notice how it sometimes backtracks and recolors earlier regions to avoid getting stuck, revealing why the problem is harder than it appears.
+
+The third demo walks through the historical timeline. Kempe published a proof in 1879, but Heawood found a flaw eleven years later. The problem resisted all attempts until 1976, when Appel and Haken proved the theorem using a computer to check thousands of cases. In 1997, Robertson, Sanders, Seymour, and Thomas produced a simpler proof. Then in 2005, Gonthier and Werner created a fully machine-verified proof in Coq.
+
+What makes this theorem compelling is the gap between the simplicity of the question and the depth of the answer. A child can understand the problem, but proving it required new mathematical techniques and the power of computation. In the lessons ahead, you will see exactly what those techniques are.

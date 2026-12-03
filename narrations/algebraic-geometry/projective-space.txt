@@ -1,0 +1,9 @@
+Projective space solves a fundamental problem in geometry: parallel lines never meet. In the affine plane, two distinct lines either meet in exactly one point or are parallel. This exception is annoying — it means theorems about intersections always need special cases. Projective space eliminates the exception by adding points at infinity where parallel lines meet.
+
+The real projective plane R P two is the set of all lines through the origin in three-dimensional space. Each line is a point of R P two. If a line is not horizontal, it pierces the plane at z equals one at a single point — this gives the ordinary affine plane. But horizontal lines, those in the plane z equals zero, miss the affine chart entirely. These are the points at infinity.
+
+The R P two visualizer makes this tangible. You see a forest of colored lines through the origin, each representing a projective point. Most lines pierce the translucent plane at z equals one, producing a visible point. But one line lies in the z equals zero plane — it is a point at infinity, drawn in red, missing the affine chart entirely.
+
+Homogeneous coordinates make this precise. A point in R P two is written as a triple X, Y, Z, not all zero, with the rule that X, Y, Z and lambda X, lambda Y, lambda Z represent the same point for any nonzero lambda. The affine coordinates are recovered by dividing: x equals X over Z, y equals Y over Z. When Z equals zero, these ratios blow up — that is the point at infinity.
+
+The payoff is beautiful. A parabola y equals x squared, when homogenized to Y Z equals X squared, becomes a conic in R P two that is topologically a circle — the missing point at infinity closes it up. Every two distinct lines in R P two meet in exactly one point, with no exceptions. Bezout's theorem works perfectly here.

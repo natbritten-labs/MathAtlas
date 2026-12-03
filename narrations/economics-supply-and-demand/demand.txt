@@ -1,0 +1,9 @@
+Imagine everyone who might buy a cup of coffee this morning. Each of them has a price in mind, the most they would pay before deciding it isn't worth it. Economists call that their willingness to pay. Line people up from the keenest to the least keen, and you have drawn a demand curve.
+
+That is exactly what the first demo does. Each bar is one buyer. Drag the price line down and more bars light up, because more people value a cup at least that much. That is the law of demand: other things equal, a lower price means a larger quantity demanded. Now add buyers, ten or a hundred at a time. The steps get thinner and thinner until the staircase looks like a smooth curve. A market demand curve is just this staircase seen from far away.
+
+The second demo zooms in on three regulars, Ana, Ben and Chloe, each with their own demand for coffee over a week. To get the market curve, pick a price and add up how many cups each of them wants. The coloured bar along the price line shows that sum being taken. Notice the kinks: whenever the price drops below someone's top price, a new buyer joins and the market curve bends. Switch a buyer off and the whole market curve moves left. The number of buyers is one of the things that shifts demand.
+
+The third demo is about a distinction that trips up almost everyone. Try the buttons where the price of coffee itself changes, and the point simply slides along the curve. Economists call that a change in quantity demanded. Now try the others: incomes rising, tea getting more expensive, milk getting more expensive, a study praising coffee, students leaving town. Each of these moves the entire curve, because it changes how much people want at every price. That is a change in demand.
+
+So, a demand curve holds everything fixed except the price. Change the price and you move along it. Change anything else that matters to buyers, and the curve itself moves.

@@ -1,0 +1,11 @@
+Welcome to Calabi-Yau manifolds — the hidden shapes that may decide the laws of physics.
+
+String theory needs ten dimensions, but we only ever see four. The other six must curl up into a space so small that no experiment has ever noticed it. And not just any space will do. For the theory to preserve some supersymmetry at low energies, the hidden dimensions must form a very special kind of geometry: a Ricci-flat Kahler manifold. In 1954, Eugenio Calabi conjectured that such spaces exist. In 1977, Shing-Tung Yau proved it, and these shapes now carry both of their names.
+
+The most famous example is the quintic: the set of solutions to a degree-five polynomial equation inside the complex projective space C P four. It is a six-dimensional object that nobody can picture directly. But there is a beautiful trick. Take a two-dimensional cross-section of the manifold and project it from four dimensions down to three. That is the flowering, patchwork surface you see in the demo — a genuine slice of a Calabi-Yau, though not the whole manifold itself.
+
+Here is the deep idea: in string theory, geometry is destiny. Every point of our large four-dimensional spacetime carries an entire tiny Calabi-Yau, curled up near the Planck length. Strings vibrating through that hidden shape become the particles we observe. Continuous deformations of the shape, called moduli, shift particle masses and coupling strengths. And the topology fixes the big picture. A number called the Euler characteristic counts the manifold's essential topological content, and half of its absolute value gives the number of particle generations. The quintic's Euler characteristic is minus two hundred, predicting one hundred generations. Nature has exactly three, which is why physicists spent years hunting for manifolds where that count comes out to six.
+
+One more surprise. Calabi-Yau manifolds come in mirror pairs. Two completely different geometries, with their two key Hodge numbers exchanged, produce exactly the same physics. This mirror symmetry let physicists solve counting problems that had defeated geometers for a century.
+
+Explore the demos: rotate the quintic slice, zoom into the fabric of spacetime, deform the moduli, and swap a mirror pair with your own hands.

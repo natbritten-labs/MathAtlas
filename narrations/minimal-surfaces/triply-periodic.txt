@@ -1,0 +1,9 @@
+A triply periodic minimal surface is a minimal surface that repeats in three independent directions, tiling all of three-dimensional space like a crystallographic lattice. These are among the most visually stunning objects in all of mathematics — and they turn out to be everywhere in nature.
+
+The most famous is the Gyroid, discovered by Alan Schoen in nineteen seventy. It has no straight lines, no mirror symmetry planes, and it divides space into two congruent but intertwined labyrinthine channels. You cannot walk from one channel to the other without passing through the surface. The Gyroid can be approximated by the level set cosine x sine y plus cosine y sine z plus cosine z sine x equals zero — a remarkably simple equation for such a complex shape.
+
+The Schwarz P surface, cosine x plus cosine y plus cosine z equals zero, is perhaps the simplest triply periodic minimal surface. It looks like a cube with six circular tunnels, one through each face. Its conjugate surface, the Schwarz D or diamond surface, has a different topology but the same intrinsic geometry — related by the same associate family transformation that connects the catenoid and helicoid.
+
+The cross-section slicing demo reveals the internal structure beautifully. As a horizontal plane sweeps through a Gyroid, the intersection curve continuously morphs — a loop splits into two, two loops merge into one, creating an ever-changing topology.
+
+What makes these surfaces truly remarkable is their appearance in nature. Butterfly wing scales contain Gyroid nanostructures at the three hundred nanometer scale, producing iridescent structural color without any pigment. Block copolymers self-assemble into Gyroid phases. Bone trabecular structure approximates triply periodic geometry for optimal strength-to-weight ratio. And engineers now three-D print TPMS lattices for heat exchangers, medical implants, and lightweight aerospace structures.

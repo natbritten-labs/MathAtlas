@@ -1,0 +1,13 @@
+Two colours force a monochromatic triangle at six vertices. Add a third colour and the threshold does not creep up to seven or eight. It goes to seventeen. Sixteen vertices can be three-coloured with no triangle in any single colour; seventeen cannot, no matter what you try.
+
+That number is written R of three comma three comma three, and Robert Greenwood and Andrew Gleason determined it in 1955. It remains the only non-trivial multicolour triangle Ramsey number anybody has ever pinned down. Seventy years of computing power later, the four-colour version is known only to lie between fifty-one and sixty-two.
+
+Here is the witness. Sixteen vertices, one hundred and twenty edges, split into three classes of exactly forty, and not one class contains a triangle. Every vertex has five edges of each colour, and all three classes are the same graph: the Clebsch graph, an exceptional object that turns up throughout extremal combinatorics and does all the work here.
+
+Nobody found that partition by searching. It falls out of the field with sixteen elements. Its fifteen nonzero elements form a cyclic group under multiplication, fifteen factors as three times five, and such a group has exactly one subgroup of order five. That subgroup has three cosets — and the cosets are the colours. The only input is a single polynomial; everything else is forced.
+
+The whole content of the theorem is that seventeen fails. Since the sixteen-vertex colouring is one of only two that work, up to symmetry, the honest test is to keep it and attach a seventeenth vertex, with free choice over the sixteen new edges. Search every assignment and the best possible outcome is five monochromatic triangles. Not one. Five.
+
+The reason is two observations stacked. Sixteen edges into three colours puts six in one colour, by pigeonhole. And the largest set of mutually unjoined vertices in a Clebsch graph has five members, so any six contain an edge of that colour. That edge and the new vertex close a triangle. No computer required, and the computer agrees.
+
+Three colours were settled in 1955. Four have never been settled, nor any number after — and how fast the answer grows as the colours pile up stayed open for another seventy years.

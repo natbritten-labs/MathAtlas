@@ -1,0 +1,13 @@
+Welcome to Conformal Mappings, where geometry meets complex analysis.
+
+A conformal map preserves angles. If two curves cross at a certain angle, their images cross at the same angle. A map given by an analytic function is conformal wherever its derivative is not zero, so the theory of analytic functions is secretly a theory of angle-preserving transformations.
+
+The first demo warps a picture. Choose a map, and the right panel shows the picture after the map, pixel by pixel. Try z squared: the right half-plane opens up to fill the whole plane, and the dimmed left half would cover it a second time. The square root and the logarithm undo maps like this, so each one needs a branch cut, drawn as a red dashed line along the negative real axis. The exponential wraps a horizontal strip around the origin, and one over z turns the picture inside out.
+
+Now drag the probe. It carries a small grid and a yellow right angle. In the image, the grid bends, and the right angle turns and stretches, but the readout stays at ninety degrees. The exceptions are critical points, where the derivative is zero. At z equals zero for z squared, the angle doubles to one hundred eighty degrees.
+
+The Mobius transformations, w equals a z plus b over c z plus d, send circles and lines to circles and lines, and each one is fixed by where it sends three points. Drag the numbered points in either plane to build your own.
+
+The Joukowsky transformation, w equals z plus one over z, sends z and one over z to the same point, so the warp demo shows only the outside of the unit circle. The circle itself collapses onto the slit from minus two to two. Shift and resize a circle in the last demo, and its image becomes an airfoil, the shape of a wing.
+
+Underlying all of this is the Riemann Mapping Theorem: any simply connected region of the plane, other than the whole plane, can be mapped conformally onto the unit disk. Solve a problem on the disk, then map the answer back.

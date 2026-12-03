@@ -1,0 +1,13 @@
+The basic invariants we just met — crossing number, tricolorability, unknotting number, signature — go a long way, but they have hard limits. Many genuinely different knots agree on every one of them. To go further we need richer invariants. Welcome to Polynomial Invariants, the computational crown jewels of knot theory.
+
+In nineteen eighty-four, Vaughan Jones discovered a polynomial invariant nobody had seen coming. It distinguished knots that older invariants could not, opened a deep bridge between topology, statistical mechanics, and quantum algebra, and earned him the Fields Medal. This lesson covers it alongside its older sibling, the Alexander polynomial, and the two-variable HOMFLY polynomial that contains them both.
+
+The Jones Polynomial Calculator is your first stop. The Jones polynomial, written V of t, is a Laurent polynomial — a polynomial in t and t to the negative one. It has a wonderful property: if a knot K has Jones polynomial V of t, then the mirror image of K has Jones polynomial V of t inverse. So the right-handed trefoil has Jones polynomial t plus t cubed minus t to the fourth, while its mirror has the corresponding expression in negative powers. Those are different polynomials, which proves the two trefoils are genuinely different knots — the Jones polynomial detects chirality.
+
+The Alexander Polynomial Calculator goes back further, to nineteen twenty-eight. The Alexander polynomial is computed from a Seifert matrix or a presentation of the knot group, and it is always symmetric — it equals its own reciprocal. That symmetry has a cost: Alexander cannot detect chirality, and it has blind spots like the famous pair of knots six sub one and nine sub forty-six, which share the same Alexander polynomial despite being clearly different. This is exactly where Jones takes over.
+
+The Polynomial Invariants Comparison demo puts Jones, Alexander, and HOMFLY side by side. The HOMFLY polynomial is a two-variable invariant, P of a and z, named for the six mathematicians who discovered it independently. It generalizes both Jones and Alexander, recovering each through specific substitutions, and is the most discriminating of the classical polynomial invariants.
+
+Finally, The Power of Polynomial Invariants drives the lesson home with concrete examples. Pairs of knots that look identical to crossing number, signature, and tricolorability are pulled apart cleanly by Jones or HOMFLY. Yet no single invariant is perfect — there are still distinct knots no known polynomial can distinguish, which is part of what keeps knot theory alive.
+
+In the next lesson we move from polynomials to groups, and meet the most refined knot invariant of all: the fundamental group of the knot complement.

@@ -1,0 +1,13 @@
+Welcome to the Equivalence Principle — the idea Einstein called his happiest thought.
+
+Imagine you're in a sealed elevator with no windows. You feel your feet pressed against the floor. Are you standing on the surface of the Earth, or are you in deep space with the elevator accelerating upward? Einstein's profound insight was that no experiment you perform inside that elevator can tell the difference. Gravity and acceleration are locally indistinguishable.
+
+This equivalence between gravitational mass and inertial mass had been tested experimentally for centuries — Newton himself noted it — but Einstein elevated it from a curious coincidence to a foundational principle. It became the launching point for general relativity.
+
+The consequences are immediate and surprising. If acceleration and gravity are equivalent, then anything that happens in an accelerating frame must also happen in a gravitational field. In an accelerating rocket, a beam of light crossing the cabin follows a curved path relative to the cabin walls. By the equivalence principle, light must also bend in a gravitational field. Gravity bends light.
+
+Gravitational redshift follows from the same logic. A photon climbing upward against gravity loses energy, and since its speed can't change, its frequency must decrease — it redshifts. A photon falling downward gains energy and blueshifts. This means that clocks at different heights in a gravitational field tick at different rates. Time itself runs slower where gravity is stronger.
+
+This was confirmed experimentally in 1959 by Pound and Rebka at Harvard. They measured the frequency shift of gamma rays traveling up a 22.5-meter tower and found a fractional shift of 2.46 times ten to the minus fifteen — exactly what general relativity predicted.
+
+The equivalence principle tells us that gravity isn't a force pulling objects together. It's a manifestation of curved spacetime. Objects in free fall — following the natural geometry of spacetime — feel no gravity at all. That's why astronauts float. They're not weightless because gravity is absent. They're weightless because they're following a geodesic, the straightest possible path through curved spacetime.

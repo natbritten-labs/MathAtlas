@@ -1,0 +1,11 @@
+Welcome to Strange Attractors — the fingerprints of chaos.
+
+A strange attractor is the geometric shape that a chaotic system traces out over time. Despite being unpredictable moment to moment, the system is drawn irresistibly to this fractal structure — never repeating, but never escaping. Each attractor arises from just a few simple equations, yet the resulting shapes are infinitely complex.
+
+What makes an attractor "strange"? Three properties. First, fractal dimension — strange attractors have non-integer dimensions, existing between the classical dimensions. Second, sensitive dependence — nearby trajectories diverge exponentially, the butterfly effect. Third, dense orbits — a typical trajectory eventually comes arbitrarily close to every point on the attractor.
+
+The Lorenz attractor, discovered in 1963, started it all — two butterfly wings traced by a weather model. The Rossler attractor, designed in 1976 by Otto Rossler as a deliberately simple three-dimensional chaotic system, traces a single spiral that occasionally jumps to a higher loop. The Clifford attractors use sine and cosine functions to create flowing, organic patterns where every choice of parameters yields a unique artwork.
+
+Strange attractors appear throughout the natural world. Weather dynamics exhibit them, explaining why long-term forecasting is fundamentally limited. The healthy heart shows chaotic variability — too much regularity can actually indicate disease. Financial markets display chaotic behavior. And brain dynamics may operate at the edge of chaos, balancing stability with the flexibility needed for thought.
+
+Explore the three-dimensional attractor gallery and the two-dimensional iterated map attractors to see chaos rendered as art.

@@ -1,0 +1,11 @@
+This is the headline. Take the classical formula for the area of a surface, which is an integral of the frame field across it, and promote that field to an operator. What comes back is not an integral at all. It is a finite sum over the points where the links of a spin network puncture the surface, and each puncture of spin j contributes eight pi gamma times the square root of j times j plus one, in Planck areas.
+
+Spin network states are the eigenstates. Rovelli and Smolin found this in 1995, and Ashtekar and Lewandowski made it rigorous shortly after.
+
+Be careful about what is surprising here. Discreteness by itself is not. The operator is built from the same Casimir that makes angular momentum discrete, and nobody finds that shocking. Two other things matter. First, a geometric quantity inherited that discreteness without anyone putting it in. Second, and this is the real content, the spectrum has a gap. The smallest nonzero eigenvalue comes from a single spin-one-half puncture and it is about five Planck areas. A surface has either no area at all, or at least that much. There is nothing in between.
+
+Volume is harder, and honesty demands saying so. It lives at the nodes rather than the links, it also has a discrete spectrum, and a node needs at least four links before it has any volume at all. Beyond that the situation is murkier: there are two standard versions of the operator that disagree with each other, most results are numerical, and there is no established volume gap.
+
+Why has nobody noticed any of this? Because the gap is about ten to the minus sixty-nine square metres, and because the eigenvalues crowd together exponentially as the area grows. Long before you reach the size of a proton the spacing between allowed areas is so fine that no measurement could distinguish the ladder from a continuum.
+
+And there are caveats worth keeping. This is a kinematical operator, not a fully physical one. The surface has to be specified by something physical for the question to make invariant sense. And there is a live argument about whether the discreteness survives in a fully Lorentz-covariant treatment, which is not settled.

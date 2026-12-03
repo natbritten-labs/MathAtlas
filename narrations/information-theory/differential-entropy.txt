@@ -1,0 +1,15 @@
+Shannon entropy was built for discrete random variables. To carry the same idea into the continuous world we replace the sum with an integral and arrive at differential entropy. For a continuous random variable X with probability density f of x, differential entropy is h of X equals minus the integral of f of x times log f of x, integrated over the real line.
+
+The shape of the formula is identical to its discrete cousin, but its behaviour is different in two ways worth noting up front. First, h of X can be negative — a very narrow density rises above one in places, the log goes positive, and the contribution to h becomes negative. Second, h of X is not invariant under change of units. If you measure x in meters instead of millimeters, h shifts by log of one thousand. This is the price you pay for swapping a discrete sum for a continuous integral.
+
+The Differential Entropy Explorer demo lets you build that intuition with sliders. Pick from a uniform, exponential, Gaussian, Laplace, or Cauchy distribution, drag the parameters, and watch h of X update in closed form. Try shrinking the Gaussian sigma below about zero point two four — you will see the readout flip into the negative numbers. That is harmless. It just means the density is concentrated enough that its self-information runs negative.
+
+The deeper reason to care about differential entropy is the maximum entropy principle. Among all densities satisfying a given set of constraints, the one that maximizes h of X is, in a precise sense, the least biased choice — it assumes nothing beyond the constraints themselves. Three classic results follow.
+
+If the only constraint is that the support is the bounded interval from a to b, the max-entropy density is uniform. If x is positive and you fix only the mean mu, the max-entropy density is exponential with rate one over mu. And if x lives on the whole real line and you fix the mean mu and the variance sigma squared, the max-entropy density is the Gaussian — N of mu, sigma squared. The Three Canonical Max-Entropy Distributions demo shows all three side by side and lets you adjust the constraints in real time.
+
+That last result is one of the deepest reasons Gaussians appear everywhere — in measurement noise, in models of natural variation, in the central limit theorem, in physics. Whenever you know only the mean and variance of something and want to be honest about your ignorance of everything else, you should reach for the Gaussian.
+
+The Why the Gaussian Wins demo makes the inequality concrete. We compare three distributions all standardized to mean zero and variance one — a Gaussian, a Laplace with heavier tails, and a uniform on minus root three to root three. The Gaussian sits on top with the highest h. Drag the morph slider and you can watch a Gaussian-Laplace mixture lose entropy as it drifts away from the pure Gaussian shape.
+
+That is the core picture. In the lessons ahead — KL divergence, channel capacity, rate distortion — differential entropy is the workhorse. Once you can read h of X as the average self-information of a continuous random variable, the rest of the continuous theory falls into place.

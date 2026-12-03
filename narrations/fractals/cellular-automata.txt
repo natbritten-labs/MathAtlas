@@ -1,0 +1,11 @@
+Welcome to Cellular Automata — where the simplest possible rules create astonishing complexity.
+
+A cellular automaton is a grid of cells, each either alive or dead, that evolves step by step according to local rules. The most famous example is Conway's Game of Life, invented by mathematician John Conway in 1970. It has just two rules. A dead cell with exactly 3 live neighbors is born. A live cell with 2 or 3 neighbors survives. Everything else dies — from loneliness if too few neighbors, from overcrowding if too many.
+
+From these minimal rules emerges an entire universe of behavior. Gliders are small patterns that walk diagonally across the grid forever. The Gosper glider gun is a machine that shoots out new gliders indefinitely. Pulsars oscillate in beautiful symmetric patterns. And people have built working computers, digital clocks, and even a Game of Life simulation running inside the Game of Life.
+
+This last point is profound: the Game of Life is Turing complete — it can compute anything a computer can compute. Immense complexity and even universal computation emerge from two simple rules applied to a grid.
+
+This demonstrates a deep idea about the nature of complexity itself. The complex structures we see in biology, ecology, and society might not require complex underlying rules. Simple interactions, iterated over vast numbers of steps, can produce behavior that is indistinguishable from purposeful design. Conway's Game of Life is the most vivid demonstration we have that emergence — complex behavior arising from simple rules — is a fundamental feature of the mathematical universe.
+
+Try the interactive demo — draw your own patterns and watch them evolve, or load the glider gun to see an endless stream of gliders marching across the grid.

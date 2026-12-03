@@ -1,0 +1,11 @@
+Nothing about Ramsey's theorem is really about parties, or even about graphs. The same phenomenon shows up on the plain whole numbers, and there it is easier to state and considerably stranger.
+
+Take the numbers one, two, three and so on up to some limit, and paint each with one of two colours, however you like. Issai Schur asked in 1916, fourteen years before Ramsey wrote his paper, whether you can always avoid having x, y and their sum all wearing the same colour. With two colours you can manage up to four — put one and four in one class, two and three in the other. At five it collapses. Note that x and y may be equal, so three plus three equals six counts: no colour class may contain a number together with its double.
+
+That threshold is the Schur number. With one colour it is one, with two it is four, with three thirteen, with four forty-four. And then it stops. The five-colour value, one hundred and sixty, was not settled until 2017, and it took a SAT solver and a certificate measured in petabytes.
+
+Van der Waerden's theorem is the same shape with a different pattern. Colour the numbers and you cannot avoid an arithmetic progression — three or more numbers evenly spaced — sitting entirely in one colour. Two colours and progressions of length three force a monochromatic one by nine. Three colours and length three by twenty-seven. Two colours and length four by thirty-five. Every one of those numbers is finite, guaranteed by a theorem, and almost none of the larger ones is known.
+
+The most spectacular case took the machinery furthest. Can you two-colour the numbers so that no Pythagorean triple — x squared plus y squared equals z squared — comes out in a single colour? Up to seven thousand eight hundred and twenty-four, yes. At seven thousand eight hundred and twenty-five, no. That was settled in 2016 by a SAT solver, and the proof certificate runs to two hundred terabytes. Nobody will ever read it.
+
+The shape is always the same. Fix a family of patterns, colour far enough, and one pattern survives whole. What changes from case to case is only how far, and the answer is almost never known.

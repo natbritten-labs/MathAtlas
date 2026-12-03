@@ -1,0 +1,9 @@
+Every cup of coffee costs something to make. There are beans, milk, the paper cup, and a minute of a barista's time. Some cups are cheap to make and some are expensive, especially once a café is running flat out. Line those cups up from cheapest to dearest, and you have drawn a supply curve.
+
+In the first demo each bar is the cost of one more cup at some café. Drag the price line up and more bars light up, because every cup that costs less than the price is worth selling. That is the law of supply: other things equal, a higher price means a larger quantity supplied. The height of the curve at any quantity is the cost of that last unit, what economists call marginal cost. So a supply curve is really a marginal cost curve. Add more cups and the staircase smooths out into a rising line.
+
+The second demo adds up three cafés. Each one has its own supply curve: it starts selling once the price covers its cheapest cup, and brews more as the price rises, because extra cups mean overtime and a second machine. At each price, add up what the three of them will brew, and you have market supply. Close a café and the market curve shifts left at every price. Over longer periods, new cafés open when prices are high and others close when prices are low, which is why supply usually becomes more responsive with time.
+
+The third demo plays the shift or move along game for sellers. If the price of coffee changes, cafés slide along the same supply curve. But if something changes the cost of making coffee, the whole curve moves. Faster espresso machines shift supply to the right. A frost in Brazil, which grows more than a third of the world's coffee, shifts it to the left. So do higher wages for baristas, or a tax on every cup. New cafés opening shift it right.
+
+Supply, then, is the mirror image of demand. Demand lines buyers up by what they would pay. Supply lines units up by what they cost to make.

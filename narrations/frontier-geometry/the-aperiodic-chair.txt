@@ -1,0 +1,11 @@
+In 2023, a retired print technician named David Smith found a single shape, nicknamed the hat, that covers the plane but never in a repeating pattern. It answered a sixty-year-old question called the einstein problem. The obvious next question was: what about space?
+
+This lesson is about a claimed answer, posted in September 2026, and it starts from a very simple shape. Take a two-by-two-by-two block of cubes and remove one corner. The seven cubes left over form a chair.
+
+The chair has a remarkable property. Make one twice as big, and it splits exactly into eight ordinary chairs. Split those, and you get chairs inside chairs inside chairs. Play with this in the first demo, and pull the pieces apart to see the nesting. Any tiling built this way, with every chair belonging to exactly one bigger chair, forever, can never repeat. A repeating pattern would have to repeat the big chairs too, and eventually they become larger than the repeat itself.
+
+But the plain chair can also tile space in a perfectly repeating way, as the second demo shows. Colour the cubes of space in seven colours by a simple rule, and every chair gets one cube of each colour. So the chair alone is not enough. You need something that forces the nesting.
+
+That is what Ioannis Tsiokos, a software developer in Athens, claims to have found with the help of an AI model. His tile, Chair44, is the seven-cube chair with a tiny pyramid on each of its twenty-four square faces. The pyramids act like the bumps on a jigsaw piece. The paper argues that they force every tiling into the chair hierarchy, and so rule out every repeating pattern. The finite checks behind that argument were verified in the Lean proof assistant.
+
+It is a preprint, not yet reviewed by other mathematicians. But if it holds up, the einstein problem has been answered in three dimensions too.

@@ -1,0 +1,11 @@
+The power of category theory lies in its universality. The same framework describes wildly different areas of mathematics. Let us tour the most important categories.
+
+The first demo presents the category Set. Objects are sets, and morphisms are functions. Every element in the domain maps to exactly one element in the codomain. The isomorphisms in Set are the bijections -- functions that are both injective and surjective. Composition is ordinary function composition, and identities are identity functions. This is the category most people encounter first and the prototype for many constructions.
+
+The second demo presents the category Grp. Objects are groups, and morphisms are group homomorphisms -- functions that preserve the group operation. A homomorphism phi must satisfy phi of a times b equals phi of a times phi of b. The kernel of a homomorphism measures how much structure it forgets. The isomorphisms in Grp are the group isomorphisms: bijective homomorphisms.
+
+The third demo presents the category Top. Objects are topological spaces, and morphisms are continuous maps. A continuous map never tears the space -- nearby points stay nearby. The isomorphisms in Top are homeomorphisms, continuous maps with continuous inverses. This is why, famously, a coffee cup and a donut are isomorphic in Top -- they can be continuously deformed into each other.
+
+The fourth demo presents the category Vect. Objects are vector spaces, and morphisms are linear maps, which can be represented as matrices. Composition of linear maps is matrix multiplication, and isomorphisms are invertible matrices -- those with nonzero determinant. Linear algebra is literally the study of this single category.
+
+The fifth demo shows poset categories. Every partially ordered set is a category. The elements are objects, and there is a unique morphism from a to b whenever a is less than or equal to b. Reflexivity gives identity morphisms, transitivity gives composition, and there is at most one morphism between any two objects. Hasse diagrams display only the covering relations, showing the essential structure of the ordering.

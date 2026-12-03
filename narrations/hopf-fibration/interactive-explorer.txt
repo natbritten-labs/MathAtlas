@@ -1,0 +1,15 @@
+Now it's your turn to build a Hopf fibration from scratch.
+
+The colored rectangle at the top is an equirectangular map of the two-sphere — the same kind of projection you'd see on a world map. The top edge is the north pole, the bottom edge is the south pole, and left to right sweeps through all longitudes. Click anywhere on it, and the corresponding Hopf fiber will instantly appear in the three-dimensional viewer below.
+
+Start by clicking a single point near the center. You'll see one circle appear. Click another point nearby — a second circle appears, and if you look carefully, you'll notice the two are linked. Add a few more points along a horizontal line, which corresponds to a latitude circle on the sphere. Watch how the fibers organize into a torus shape.
+
+Now try clicking a vertical line of points — same longitude, varying latitude. You'll see a family of circles that grow from the unit circle at the top to larger and larger circles toward the bottom, approaching a straight line. Each one is linked with every other one in the collection.
+
+Scatter points randomly across the map and build up a dense fibration. Compare what you've made with the pre-built full fibration viewer below. The mathematical structure is identical — yours is just sampled at the points you chose.
+
+The Hopf fibration doesn't end here. There are higher-dimensional versions: a map from the seven-sphere to the four-sphere using quaternions, and one from the fifteen-sphere to the eight-sphere using octonions. Together with the simplest version, where the zero-sphere fibers the circle over the circle, these four Hopf fibrations are the only fiber bundles of a sphere by a sphere over a sphere — a deep fact proved by Adams.
+
+In physics, the Hopf fibration appears naturally in quantum mechanics. The Bloch sphere representation of a qubit is secretly a Hopf bundle — the global phase of a quantum state is the fiber, and the observable state is the base point. Every time a physicist draws a point on the Bloch sphere, they're using Hopf's geometry.
+
+You've just explored one of the most profound connections between geometry, topology, and physics. Enjoy building more fibrations.

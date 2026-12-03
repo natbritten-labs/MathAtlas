@@ -1,0 +1,11 @@
+Nim is one of the oldest mathematical games in the world, and it holds one of the most elegant results in all of combinatorics.
+
+The rules are simple. There are several heaps of stones. Two players take turns. On your turn, you choose one heap and remove any number of stones from it — at least one, up to the whole heap. The player who takes the last stone wins.
+
+In 1901, the mathematician Charles Bouton completely solved this game with a single insight: convert every heap size to binary and compute the exclusive or — the XOR — of all the values. If the XOR is zero, you're in a losing position. If it's non-zero, you're in a winning position and there exists a move that leaves your opponent with a XOR of zero.
+
+Play against the AI in the demo and turn on the Sprague-Grundy analysis panel. Watch the binary representations of each heap and their XOR. When it's your turn and the XOR is non-zero, there's always a way to make a move that zeroes it out. When the XOR is already zero, every move you make will leave it non-zero — giving your opponent the advantage.
+
+The deeper theory was developed independently by Roland Sprague and Patrick Grundy in the 1930s. The Sprague-Grundy theorem says that every impartial game — a game with perfect information, no chance elements, where both players always have the same moves available and the last move wins — is equivalent to a single Nim heap. Every position in any such game has a Grundy number, and the Grundy number behaves exactly like a Nim heap of that size.
+
+Even more remarkably, when you combine independent games — play them simultaneously and choose one to make a move in each turn — the Grundy number of the combined position is simply the XOR of the individual Grundy numbers. This means Bouton's 1901 XOR trick isn't just a solution to Nim. It's the key to analyzing every impartial game.

@@ -1,0 +1,13 @@
+Welcome to Curved Spacetime — where we make Einstein's central idea mathematically precise.
+
+The core message of general relativity fits in a single sentence: mass and energy tell spacetime how to curve, and curved spacetime tells matter how to move. This page is about the first half — understanding what it means for spacetime to be curved and how we describe that curvature.
+
+In flat spacetime, the distance between nearby events is given by the Minkowski metric: ds squared equals minus c squared dt squared plus dx squared plus dy squared plus dz squared. In curved spacetime, this simple formula gets replaced by a more general expression involving the metric tensor, g mu nu. The metric tensor is a four-by-four symmetric matrix that varies from point to point, encoding the geometry of spacetime at each location. It's the fundamental object of general relativity.
+
+How do we detect curvature? One elegant method is parallel transport. Take a vector and carry it along a closed loop, keeping it as "straight" as possible at each step. In flat space, the vector returns to its original orientation. In curved space, it comes back rotated. The amount of rotation tells you about the curvature enclosed by the loop.
+
+The mathematical machinery for this involves Christoffel symbols, which describe how coordinate basis vectors change from point to point — they're the connection coefficients of the geometry. The Riemann curvature tensor, built from the Christoffel symbols and their derivatives, gives the complete description of spacetime curvature. It tells you exactly how nearby geodesics converge or diverge — this is geodesic deviation, the tidal effect of gravity.
+
+Flamm's paraboloid offers a beautiful visualization. Take the spatial part of the Schwarzschild geometry — the curved spacetime around a spherical mass — and embed it in three dimensions. The result is the famous funnel shape, the rubber sheet analogy made rigorous. But remember: the funnel represents only the spatial curvature at a single moment. The full four-dimensional curvature is richer and cannot be fully visualized.
+
+Explore the curvature mesh and parallel transport demos. Watch vectors rotate as they traverse closed paths, and see how the metric tensor components change near a massive object. This is the geometry that governs the universe.

@@ -1,0 +1,11 @@
+Speedcubers memorize dozens of algorithms, short sequences that fix one small part of the cube without disturbing the rest. It can look like magic, but almost all of these algorithms are built from two ideas in group theory: commutators and conjugates. This lesson lets you build both.
+
+A commutator is written with square brackets, A comma B, and it means: do A, do B, undo A, then undo B. If A and B commuted, the undo steps would cancel the do steps perfectly and nothing would change. So a commutator measures exactly how much two moves fail to commute.
+
+Here is the beautiful part. When A and B overlap on only a few pieces, the undoing cancels almost everything, and the leftover effect is concentrated on those few pieces. Often the result is a three-cycle, three pieces trading places while the rest of the cube stays put. Open the commutator builder, choose a sequence for A and one for B, and watch which pieces move. Try A as R and B as U, then try longer sequences, and notice how small the footprint of the result can be.
+
+A conjugate is written A, B, A inverse. You set up with A, perform B, then undo the setup. Think of moving a couch through a doorway. You know how to flip the couch, but first you have to rotate it to face the door, then flip it, then rotate it back. The setup moves the problem to where your algorithm works, and the undo puts everything else back.
+
+In the conjugate builder, keep the same algorithm B and change the setup move A. The effect of B lands on different pieces each time, but its shape stays the same. A three-cycle is still a three-cycle. Conjugation preserves cycle structure, which is why one memorized algorithm, combined with a few setup moves, can reach any three corners or any three edges on the cube.
+
+Put the two ideas together and you have a recipe for solving almost anything. Blindfolded solvers rely on it, fixing pieces a few at a time using commutators placed exactly where they need them with conjugates.

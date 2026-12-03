@@ -1,0 +1,9 @@
+Imagine standing in a river. At every spot the water pushes you in some direction, with some strength. Attach that push, as an arrow, to every point, and you have a vector field. This lesson is about watching fields move, and about measuring how much a field helps or hinders you as you travel through it.
+
+In the first demo the arrows show the direction of the field, and their colour shows its strength. Thousands of particles drift along, leaving glowing trails. Click anywhere to drop a blob of dye, and watch the flow stretch it and fold it. Try the river with eddies, then the vortex, where particles near the centre race round. Switch the click to trace streamlines, the exact paths a particle would follow. Then colour the background by divergence, to find where the flow spreads out, or by curl, to find where it swirls.
+
+The second demo sends a bead along a path. At each moment it shows the field, the direction of travel, and the part of the field that points along the path. Where the field pushes you forward, the path glows green. Where it pushes back, it turns red. The strip below plots that push against distance travelled, and the shaded area adds up to the work done, the line integral. Drag the control points to reshape the path, then reverse the direction and watch every sign flip.
+
+The last demo asks when the path does not matter. For a gradient field, drawn here over its potential, both paths do exactly the same work, the change in potential from A to B, no matter how you bend them. Close the paths into loops and the work is zero. The rotation field breaks this rule. And the vortex is the subtle case. Its curl is zero everywhere it is defined, yet a loop around the origin picks up two pi. The hole at the centre is what makes the difference.
+
+So the line integral adds up a field along a path, and for gradient fields, only the endpoints count.

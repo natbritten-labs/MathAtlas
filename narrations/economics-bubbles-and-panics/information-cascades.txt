@@ -1,0 +1,11 @@
+Two restaurants sit side by side, one busy and one empty. You pick the busy one. That's sensible, since the diners presumably know something. But maybe they chose it only because it was busy when they arrived. When people learn from each other's choices, a crowd can grow confident about something that rests on almost nothing.
+
+In the first demo, an urn holds either mostly cyan balls or mostly pink ones. Each person in line draws one ball in private and then announces a guess that everyone after them hears. Press play and watch the bar at the top. It shows what the line as a whole has learned so far.
+
+The first person follows their own ball. So does the second. But if the first two guesses agree, the third person faces two balls of evidence against their one, and guesses with the crowd even if their own ball disagrees. From then on every guess is a copy, so nobody learns anything new, and the bar stops moving. That's a cascade, and it can start after just two people.
+
+Now press the button that finds a wrong herd, and reveal the truth. Everyone is copying the wrong colour, and each of them was being perfectly sensible. Then release public information. A single report can push the belief back into the middle, and people start trusting their own balls again. Cascades are fragile because they rest on so little.
+
+The second demo runs forty lines at once, all facing a mostly cyan urn. Bright squares still reveal a private ball. Faded ones are copies. Watch the rows lock in within a few people, and count how many lock onto pink. With balls that are right sixty percent of the time, nearly a third of the lines herd on the wrong answer, and they never recover, however long the line gets.
+
+The third demo puts numbers on it. The rose curve is the chance of a wrong herd at each level of accuracy, and the circles are simulations landing on it. The dashed curve is what a simple vote of twenty people's private balls would get wrong. The gap between them is information thrown away. Drag across the chart and see how the bars on the right show the herd forming, two people at a time.

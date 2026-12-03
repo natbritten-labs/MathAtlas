@@ -1,0 +1,13 @@
+Welcome to Symmetry in Physics — where Lie groups become the language of fundamental forces.
+
+Noether's theorem reveals the deep connection between symmetries and conservation laws. Every continuous symmetry of a physical system corresponds to a conserved quantity. Rotational symmetry gives conservation of angular momentum. Translational symmetry gives conservation of linear momentum. Time-translation symmetry gives conservation of energy. The theorem works in both directions: given a symmetry you can construct the conserved charge, and given a conserved charge you can reconstruct the symmetry.
+
+The interactive demo lets you toggle symmetries on and off in a potential field and watch conservation laws appear and disappear in response. When rotational symmetry is present, angular momentum stays constant. Break the symmetry, and the conserved quantity begins to fluctuate.
+
+Gauge symmetry takes this idea to a deeper level. A quantum wave function psi of x is a section of a fiber bundle over spacetime. Global phase symmetry — multiplying psi by a constant phase factor — is trivial. But local gauge symmetry — allowing the phase to vary from point to point — requires introducing a gauge field to keep the physics invariant. For the group U(1), this gauge field is the electromagnetic potential. The requirement of local gauge invariance literally forces electromagnetism into existence.
+
+The Standard Model of particle physics is built on the gauge symmetry group SU(3) times SU(2) times U(1). SU(3) governs the strong force and the color charge of quarks. SU(2) governs the weak force and isospin. U(1) governs hypercharge. The Higgs mechanism breaks SU(2) times U(1) down to electromagnetic U(1), giving mass to the W and Z bosons while leaving the photon massless.
+
+The geometric framework underlying all of gauge theory is the principal fiber bundle. A U(1) bundle over spacetime looks like circles sitting over each point. Parallel transport of the phase around a closed loop picks up a holonomy — a net rotation that depends on the enclosed electromagnetic flux. This connects gauge theory directly to the differential geometry of connections and curvature.
+
+Explore the fiber bundle visualizer to draw curves on the base space and watch parallel transport carry the phase around loops, accumulating holonomy from the curvature of the connection.

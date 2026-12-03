@@ -1,0 +1,9 @@
+In nineteen forty nine, a New Zealander studying at the London School of Economics built an economy out of plastic tanks, pipes and valves, in a garage in Croydon. Coloured water stood for money. His name was Bill Phillips, and his machine was a working computer of the whole economy, powered by water and gravity.
+
+The first demo is a version of his machine. Spending pours into the tall tank in the middle, the national income tank. From its base, income drains away and is split by valves. Some goes to the treasury as taxes. Some goes to the bank as saving. Some goes abroad to pay for imports. Whatever is left is consumption, and it is pumped back up the side to be spent again. Investment, government spending and exports are pumped up from their own tanks. Now raise government spending. Watch the level climb, and slow, and settle at the dashed line, where the water draining out exactly matches the water pouring in. Open the saving valve wider and the level falls. Raise taxes and the treasury fills while income drops.
+
+The second demo shows why the level settles where it does. Ten units of new spending pour into the first basin. That is someone's income. Part of it drips away as taxes, saving and imports, and the rest spills into the next basin, as someone else's income. Each round is smaller than the last, and the running total below climbs toward a limit. That limit is the multiplier. Open the leaks wider and the cascade dies out sooner.
+
+The third demo is the paradox of thrift. In this simple economy, income leaks only into saving. Press the button that makes everyone save twice as much. Saving jumps at first. But less spending means less income, so the income tank falls, and saving falls with it, until it is right back where it started. Everyone tried to save more, and the economy simply became poorer.
+
+Several of Phillips's machines still survive, and some still flow. Not bad for a contraption built from spare parts in a garage.

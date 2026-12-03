@@ -1,0 +1,13 @@
+Welcome to Topological Data Analysis — TDA for short. Over the next several lessons, you will learn how to take a cloud of data points and recover the shape hiding inside it. The central idea is bold and beautiful. Algebraic topology, the mathematics of holes, loops, and cavities, can be applied directly to messy real-world data. Where statistics sees noise, topology sees structure.
+
+Every TDA pipeline begins with a point cloud. A point cloud is just a finite set of points sampled from some underlying space. Maybe the points come from a sensor, an image, a protein, or a gene expression matrix. The fundamental question is the same: what is the shape of the space these points were drawn from? Are there clusters? Loops? Voids?
+
+The point cloud generator demo lets you build intuition. The circle has one big loop, so its first Betti number, written B sub one, equals one. The figure eight has two loops, so B sub one equals two. Three separate clusters give a zeroth Betti number, B sub zero, equal to three. Switch to custom mode and draw your own.
+
+To recover shape from a point cloud, we need a bridge between the discrete and the continuous. That bridge is the simplicial complex — a combinatorial structure built from simple pieces. The simplex visualizer lets you explore these pieces. A zero-simplex is a single vertex. A one-simplex is an edge between two vertices. A two-simplex is a filled triangle. A three-simplex is a solid tetrahedron. Each higher-dimensional simplex is the simplest possible shape of its dimension.
+
+A simplicial complex is a collection of simplices that fit together cleanly. If a triangle is in the complex, all three of its edges and all three of its vertices must also be in the complex. Two simplices can only meet along a shared face. This nesting property is what makes the whole machinery work.
+
+Toggle the boundary view in the simplex visualizer to see the boundary operator in action. The boundary of an edge is the difference of its two endpoints. The boundary of a triangle is the alternating sum of its three edges. The crucial identity is: the boundary of a boundary is zero. Apply the boundary twice, and everything cancels. Written as partial squared equals zero, this single equation is the seed from which all of homology grows.
+
+In the next lesson, we will turn distance between points into actual simplices using the Vietoris-Rips construction.

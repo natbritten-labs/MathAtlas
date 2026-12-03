@@ -1,0 +1,11 @@
+Here is a question that sounds like a rainy-afternoon puzzle. Does every triangular billiard table have a path that closes up and repeats itself? It has been open for more than two hundred years.
+
+For acute triangles, the answer goes back to Giovanni Fagnano in 1775. Join the feet of the three altitudes, and you get a small triangle inside that is also a billiard path: three bounces and it is home. In the first demo, drag the corners and watch it. Push one angle past ninety degrees and Fagnano's path vanishes.
+
+So the demo goes hunting. It fires balls in random directions, and whenever a ball starts to repeat the same pattern of sides, it checks exactly whether that pattern really closes. Each closed path it finds comes with a whole band of parallel neighbours, drawn faintly, that close as well.
+
+The check uses a trick called unfolding, shown in the second demo. Instead of bouncing the ball, reflect the triangle across the wall it hits. The zig-zag path becomes a single straight line through a chain of mirror images. A path is periodic exactly when the last image in the chain is the first one slid along without turning, and a straight line can thread through every shared side.
+
+The third demo is an atlas of every triangle at once, arranged by its two smaller angles. Acute triangles glow green. The obtuse ones are searched one by one and coloured by the shortest closed path found. The grey cells are where the quick search came up empty, and they cluster where triangles are very thin.
+
+Richard Schwartz turned a map like this into a proof. With exact computer arithmetic, he showed in 2009 that every triangle whose angles are all at most a hundred degrees has a periodic path. Past a hundred degrees, nobody knows. It is one of the simplest-sounding open problems in all of geometry.

@@ -1,0 +1,9 @@
+Imagine a frictionless table and a ball that rolls for ever, bouncing off the walls with the angle going in equal to the angle coming out. That is the whole game of mathematical billiards. One rule, and yet, depending on the shape of the table, it produces perfect order, true chaos, or questions nobody can answer.
+
+We start with the orderly tables. In a circle, every bounce leaves at the same angle, so every chord is the same length, and every chord touches the same smaller circle inside. Mathematicians call that inner curve a caustic. If the angle is a neat fraction of a turn, the path closes into a star. If not, it never closes, and slowly fills a ring.
+
+The ellipse is more surprising. Launch a ball in the first demo, and watch the dashed curve. Every single chord of the path touches it, for as long as you care to wait. If the ball passes between the two foci, the hidden curve is a hyperbola. If it passes outside them, it is a smaller ellipse. And a ball sent through one focus bounces through the other, again and again. Something is conserved at every bounce, much as energy is conserved for a planet.
+
+The second demo shows a gem from 1813. Jean-Victor Poncelet, a prisoner of war in Russia, proved that if one path tangent to a caustic closes up after a few bounces, then every path tangent to it closes up too, wherever it starts. Slide the starting point round, and the polygon never breaks.
+
+The third demo is George Birkhoff's way of seeing the whole system at once. Each bounce becomes a dot: where it hit, and the angle it left at. Orderly tables draw smooth curves. Birkhoff and Poritsky conjectured that the ellipse is the only convex table that is orderly all the way through. Big pieces of that were proved between 2016 and 2022, by Avila, De Simoi and Kaloshin, by Kaloshin and Sorrentino, and by Bialy and Mironov. The full conjecture is still open.

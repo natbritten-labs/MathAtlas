@@ -1,0 +1,11 @@
+We now have a connection, and the obvious move is to quantise it the way you would quantise any field. That move fails, and understanding exactly why is the point of this lesson.
+
+Quantum fields are distributions. A field at a point is not an operator; you have to smear it against a test function before it means anything. And the usual smearing is over a three-dimensional region, which needs a volume element, which needs a metric. In a background-independent theory there is no metric to reach for. The thing you would use to define the smearing is the very thing you are trying to quantise.
+
+The way out is to notice what kind of object a connection is. It is a one-form, so it wants to be integrated along a curve, and a curve is one-dimensional, and integrating a one-form along a curve needs no metric whatsoever. The result is the holonomy: the path-ordered exponential of the connection along an edge, which tells you what happens to a vector carried from one end to the other. It lives in SU(2), which is compact, so it stays bounded even where the curvature does not.
+
+Nothing is lost by this. For a small loop the holonomy is the identity plus the area times the curvature, so shrinking loops recover the curvature tensor exactly. On a sphere the statement is beautifully clean: carry a vector around a closed loop and it comes back rotated by precisely the area the loop encloses. Curvature is the density of holonomy.
+
+The partner variable is the flux of the frame field through a surface, smeared in two dimensions, again with no metric. One plus two is three, so together they cover a slice of space. That pairing is the holonomy-flux algebra, and there is a theorem about it. Demanding a diffeomorphism-invariant state fixes the representation essentially uniquely. That kind of rigidity is rare and it is one of this programme's genuine successes.
+
+The price is real too. There is no operator for the connection itself, and the representation is inequivalent to the graviton Fock space. That is what makes discrete geometry possible, and it is also what makes recovering ordinary low-energy physics hard. That problem is still open.

@@ -1,0 +1,9 @@
+An algebraic surface is the zero set of a polynomial in three variables: f of x, y, z equals zero. The degree of f controls the complexity of the surface, and a central question in classical algebraic geometry is: how many singular points can a surface of a given degree possess?
+
+The surface gallery brings these objects to life. The Cayley cubic, degree three, has four ordinary double points — nodes — arranged at the vertices of a tetrahedron. A node looks locally like a cone: x squared plus y squared minus z squared equals zero. At a node, the gradient of f vanishes, and the tangent plane is not well-defined. Instead, the surface looks like two sheets crossing.
+
+The Barth sextic is the undisputed star. This degree-six surface has sixty-five nodes, the maximum possible for a sextic, arranged with icosahedral symmetry. Its equation involves the golden ratio phi, and its construction relies on the algebraic identity phi squared equals phi plus one. Rotate it slowly and you see the icosahedral symmetry emerge — the same symmetry as a soccer ball or a twenty-sided die. The Barth decic, degree ten, pushes the count to three hundred forty-five nodes — the current record for its degree, though whether it is the true maximum remains open.
+
+The Steiner Roman surface is a different kind of wonder. It is a degree-four surface that self-intersects along three line segments meeting at the origin, creating a surface that cannot be embedded in three-space without self-crossings. It has tetrahedral symmetry and appears naturally as the image of the real projective plane under a certain projection.
+
+These surfaces are not just beautiful — they are testing grounds for deep questions about the topology and algebra of polynomial equations. Each singular point imposes algebraic constraints on the polynomial, and achieving the maximum number of singularities requires a delicate balance between degree, symmetry, and number theory.

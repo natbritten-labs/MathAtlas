@@ -1,0 +1,13 @@
+Welcome to Mean Curvature Flow — the natural extension of curve shortening flow to surfaces in three dimensions.
+
+Mean curvature flow moves each point of a surface in the direction of the inward normal, at a speed equal to the mean curvature H at that point. The equation is partial F over partial t equals H times the unit normal n. Since mean curvature is the average of the two principal curvatures, regions that are highly curved move fast while nearly flat regions barely move.
+
+The key insight is that mean curvature flow is the gradient flow of the area functional. Among all possible ways to deform a surface, MCF decreases the surface area as fast as possible. The rate of area decrease is twice the integral of H squared over the surface — always non-negative. A surface stops evolving only when H equals zero everywhere, which means it has become a minimal surface.
+
+For a sphere of radius R, the math is elegant. The mean curvature is one over R, so the sphere shrinks uniformly. The radius evolves as R of t equals the square root of R zero squared minus two t. The area decreases linearly: A of t equals A of zero minus eight pi t. The sphere vanishes at time T equals R zero squared over two, collapsing to a round point — a Type I singularity.
+
+But spheres are the simple case. The real drama begins with non-convex surfaces. Consider a dumbbell — two large spheres connected by a thin cylindrical neck. Under mean curvature flow, the neck has much higher curvature than the spheres, so it shrinks faster. The neck pinches off in finite time, creating a singularity where the curvature blows up to infinity. This is the neckpinch — the prototype of all singularity formation in geometric flows.
+
+After the neckpinch, the surface splits into two separate pieces, each of which continues to evolve and eventually shrinks to a round point. This process — singularity formation followed by topological change — is exactly what happens in Ricci flow on three-manifolds, and understanding it was the key to proving the Poincare conjecture.
+
+Explore the demos to watch 3D surfaces morph under MCF. Rotate the bumpy sphere and watch it smooth out. Then try the dumbbell and see the neck glow red as curvature concentrates before the dramatic pinch.

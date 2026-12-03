@@ -1,0 +1,13 @@
+This lesson introduces the two techniques that made proving the four color theorem possible: reducibility and discharging. Together, they form the complete proof strategy.
+
+A configuration is a small arrangement of vertices and edges within a larger graph. It is reducible if any graph containing it can be four-colored, assuming smaller graphs can be. In other words, a reducible configuration cannot appear in a minimal counterexample. To show reducibility, you remove the configuration, four-color what remains by induction, and prove the coloring extends back, often using Kempe chain arguments.
+
+Our first demo lets you test configurations for reducibility. For each one, walk through removing it, coloring the reduced graph, and extending that coloring back. Some reduce easily, while others require careful case analysis with multiple chain swaps. You develop intuition for what makes a configuration reducible.
+
+The discharging method is a counting argument rooted in Euler's formula. Assign an initial charge to each vertex and face based on degree. Euler's formula guarantees positive total charge. Then redistribute charge by moving it from high-degree vertices to low-degree ones according to specific rules. The total stays positive, so some vertices must retain positive charge. If the rules are designed carefully, only vertices in specific configurations keep positive charge. Those configurations are therefore unavoidable: every planar graph must contain at least one.
+
+Our second demo visualizes discharging. Watch charge flow through a graph as vertices send and receive according to the rules. After all transfers, see which vertices retain positive charge and identify their configurations. You can modify the rules and observe how different rules produce different unavoidable sets.
+
+The proof combines both ideas. Find an unavoidable set via discharging, then prove every configuration in it is reducible. A minimal counterexample cannot contain any reducible configuration, yet must contain one from the unavoidable set. Contradiction. No counterexample exists.
+
+Our third demo ties everything together. Verify the reducibility of each configuration in an unavoidable set. As you confirm each one, the argument tightens. Once all are verified, the proof is complete. The actual proof uses hundreds of configurations, which is why a computer was needed, the subject of our next lesson.

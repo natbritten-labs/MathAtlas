@@ -1,0 +1,13 @@
+The full dynamics is hard, so try the oldest trick in physics. Throw away almost every degree of freedom and see whether what is left is small enough to solve.
+
+For cosmology the reduction is brutal. Assume the universe is homogeneous and isotropic, so one number, the scale factor, describes all of geometry, then quantise that number with loop variables. That is loop quantum cosmology, begun by Bojowald around 2001 and put on firm footing by Ashtekar, Pawlowski and Singh in 2006.
+
+Say the caveat first, because it is the standing objection. This is the quantisation of a model that was reduced before it was quantised. Whether that gives the same answer as quantising the full theory and then specialising is genuinely open.
+
+Now the result. Recall that in this theory the connection is never an operator. Only holonomies are, and a holonomy is an exponential, so it acts by shifting the volume by a finite step rather than differentiating it. So the quantum constraint is not a differential equation. It is a difference equation, with a step size set by the area gap. And a difference equation has no last step. Where the old Wheeler-DeWitt equation marches into zero volume and stops, this one steps straight across.
+
+What is remarkable is how well that quantum evolution is tracked by something that looks almost classical. Take the Friedmann equation and multiply the right-hand side by one factor: one minus the density over a critical density. Below that critical value the correction is unmeasurable, one part in ten to the seventy-nine at nuclear density. At it, the bracket vanishes, the expansion rate goes to zero, and a contracting universe has no choice but to turn around. That critical density is about four tenths of a Planck density, which is two times ten to the ninety-six kilograms per cubic metre.
+
+Nobody added a repulsive force. The discreteness that fell out of the kinematics is what stops the collapse.
+
+Two honest qualifications. Removing a singularity does not explain the low entropy the early universe evidently had; it relocates that puzzle. And the bounce depends on a prescription for how the holonomy step scales, which the field converged on for good reasons but which was still a choice.

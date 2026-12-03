@@ -1,0 +1,13 @@
+Welcome to Gaussian and Mean Curvature — the two fundamental measures that classify the geometry of a surface at every point.
+
+Given the principal curvatures k one and k two at a point — the maximum and minimum normal curvatures — we form two combinations. The Gaussian curvature K is their product: K equals k one times k two. The mean curvature H is their average: H equals k one plus k two, divided by two. Despite their simple definitions, these two quantities encode profoundly different geometric information.
+
+Gaussian curvature tells you the intrinsic shape of the surface. When K is positive, both principal curvatures have the same sign — the surface curves the same way in every direction, like a sphere or the top of a hill. When K is negative, the principal curvatures have opposite signs — the surface is saddle-shaped, curving up in one direction and down in another. When K is zero, at least one principal curvature vanishes, like on a cylinder or a cone.
+
+The interactive visualization colors surfaces by their Gaussian curvature. Red regions have positive K — they're bowl-like. Blue regions have negative K — they're saddle-like. White regions have K near zero. On a torus, you can see all three: the outer rim is red, the inner rim is blue, and the top and bottom circles are white.
+
+Mean curvature measures the average bending of the surface. It's an extrinsic quantity — it depends on how the surface sits in three-dimensional space. When H equals zero everywhere, you have a minimal surface, like a soap film. We'll explore those in detail later.
+
+Here's the deep distinction between K and H. Gaussian curvature is intrinsic — it can be measured by a two-dimensional being living on the surface, without any knowledge of the surrounding space. This is Gauss's Theorema Egregium, one of the most profound results in all of geometry. Mean curvature, by contrast, is extrinsic. You could bend a flat sheet of paper into a cylinder, changing H, and a being on the paper couldn't tell the difference — because K remains zero in both cases.
+
+Explore the color-coded surface visualizations to build intuition for how curvature varies across familiar shapes. It's one of the most visually striking ways to see geometry in action.

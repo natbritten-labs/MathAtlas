@@ -1,0 +1,13 @@
+Welcome to Quasicrystals and Aperiodic Order — where the impossible becomes real.
+
+For centuries, crystallographers believed that ordered matter must be periodic — atoms arranged in a repeating lattice. In 1982, Dan Shechtman shattered this dogma when he discovered an aluminum-manganese alloy with sharp diffraction peaks and 10-fold symmetry. The crystallographic restriction theorem says that periodic crystals can only have 2-fold, 3-fold, 4-fold, or 6-fold rotational symmetry. Ten-fold is forbidden. Shechtman's discovery was met with fierce resistance — even Linus Pauling declared "there is no such thing as quasicrystals, only quasi-scientists." But Shechtman was right, and he received the 2011 Nobel Prize in Chemistry.
+
+The proof of the crystallographic restriction is elegant. A rotation by angle theta maps one lattice point to another. The difference between the new point and the old must also be a lattice point. This forces 2 times cosine theta to be an integer, which limits theta to 0, 60, 90, 120, or 180 degrees. Pentagons, with their 72 degree angles, fail because 2 times the cosine of 72 degrees is irrational.
+
+So how do quasicrystals achieve forbidden symmetries? The answer is the cut-and-project method. A quasicrystal is a slice of a higher-dimensional periodic lattice, projected at an irrational angle. The simplest example is one-dimensional: take a two-dimensional square lattice, select points inside a diagonal strip, and project them onto the strip's direction. When the strip's slope is irrational — specifically, one over phi — the projected points form an aperiodic sequence of long and short intervals that follows the Fibonacci substitution rule.
+
+In two dimensions, Penrose tilings arise from projecting a five-dimensional cubic lattice. The Ammann-Beenker tiling, which achieves 8-fold symmetry using squares and 45-degree rhombi, comes from a four-dimensional lattice. In general, the smallest lattice that can produce an n-fold quasicrystal has dimension equal to Euler's totient of n -- four for eight-fold, ten-fold, and twelve-fold symmetry alike, so the standard five-dimensional Penrose construction actually uses one dimension more than the minimum.
+
+The sharp diffraction peaks arise because the parent lattice is periodic — periodicity in higher dimensions projects to quasiperiodicity in lower dimensions. This beautifully explains both the long-range order and the forbidden symmetries in a single mathematical framework.
+
+Explore the Cut and Project demo to see how a two-dimensional lattice produces a one-dimensional quasicrystal, and try the Forbidden Symmetries demo to understand viscerally why pentagons cannot tile periodically.

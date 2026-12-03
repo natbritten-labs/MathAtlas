@@ -1,0 +1,9 @@
+In the nineteen sixties David Mumford drew a picture of Spec of Z adjoin x, the scheme of the polynomial ring over the integers. It has been called a treasure map ever since, and this lesson lets you walk around it.
+
+Start with the vertical lines. There is one for every prime number p, and each is a copy of the affine line over the field with p elements. The dots on it are its closed points, one for every irreducible polynomial mod p. Linear ones sit right on the line, at the height of their root. Quadratic and cubic ones are bigger and set further back. Gauss found a formula for how many there are of each degree, and the demo's dots match it.
+
+Now switch on a curve, say x squared plus one. It threads across the fibres, passing through the dots where x squared plus one vanishes mod p. Over five, thirteen and seventeen it meets the line twice, because minus one has a square root there. Over three, seven and eleven it collapses to a single bigger dot. Over two, both strands pinch together into a double point. That is quadratic reciprocity, drawn as a picture.
+
+Click anything to light up its closure. In the Zariski topology, the closure of a point is every prime that contains it. A dot is closed, so it lights up alone. A fibre lights up all of its own dots. A curve lights up exactly the dots it passes through. And the rose haze, the generic point, lights up everything, because its closure is the whole space.
+
+Then try the second mode. Pick two dots and try to separate them with basic open sets, the places where some polynomial f doesn't vanish. The demo finds an open set around each one. But the two sets always overlap, because the product of two non-zero polynomials is never zero, so the generic point sits in both. Every non-empty open set is dense, and no two points can ever be pulled apart. That sounds like a flaw. In fact it is the rigidity of polynomials, showing up as topology.

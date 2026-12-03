@@ -1,0 +1,9 @@
+So far the hidden thing was a type: a car's quality, a worker's ability, a driver's risk. Now it is an action. Once you are insured, do you still clear the gutters? Once a farmer's pay no longer depends on the harvest, does he still weed the field?
+
+The first demo is a town of forty eight houses. Each owner can take care, at a cost only she knows, and careful houses wear a small cyan shield. Press play to run the years and watch fires break out. Uninsured, care is worth a lot to an owner, and most take it. Now slide up the share of each loss the insurer pays. The shields disappear, the fires multiply, and the premium needed to break even climbs. Fully insured, nobody bothers, and one house in five burns every year. This is moral hazard, and it is why real policies come with deductibles: a little less insurance buys a lot more care.
+
+The second demo is a farm. A landlord cannot see how hard the farmer works, only the harvest, and the weather blurs it. Choose the farmer's share of the crop and play the seasons. On a fixed wage he is perfectly insured against bad weather, but he has no reason to work, and you can see him dawdle. With a fixed rent he keeps every extra bushel and works flat out, but his income swings with every storm, and since he dislikes risk, the landlord must pay him for bearing it. Half and half is a compromise. Watch both incomes on the chart below.
+
+The third demo puts the landlord's whole problem on one chart. Raising the farmer's share buys more effort, the green curve, but costs him effort and risk. The gold curve is what is left for the landlord, and its peak is the best contract. Make the farmer more cautious, or the weather wilder, and the peak slides toward a wage. Remove the risk, and the best contract is to sell him the farm outright.
+
+This trade off between incentives and insurance is the heart of the principal agent problem, developed by Bengt Holmström, who shared the Nobel Prize in twenty sixteen.

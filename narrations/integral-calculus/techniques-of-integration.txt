@@ -1,0 +1,11 @@
+Differentiation is a machine. Feed it any formula and the rules grind out a derivative. Integration asks the machine to run backwards, and there is no reverse gear. What we have instead is a toolkit, and every tool in it is a rule of differentiation read from right to left. On this page, each tool becomes a picture.
+
+In the first demo, the short dashes form a slope field. Each dash has the slope f of x, and since that slope depends only on x, every column of dashes is identical. Threading through them is a whole family of curves, the antiderivatives. They are all the same curve, slid up and down, and the amount of sliding is the constant C. Drag anywhere to pick the curve through that point. Underneath, the shaded area under f is exactly the height the curve has climbed. You can type any function you like, even ones with no formula for their antiderivative.
+
+The second demo is substitution. The top panel shows an integrand cut into strips. Press play, and the x axis bends into the u axis. Each strip stretches by a factor of g prime, and its height shrinks by the same factor, so its area never changes. When the warp is complete, you are looking at the simpler integral of f of u, made of the very same pieces.
+
+The third demo is integration by parts. The curve plots v against u. The area beside the vertical axis is the integral of u dv, and the area beneath the curve is the integral of v du. Drag the endpoints and notice that together they always fill a big rectangle minus a small one. That is the whole formula, drawn rather than derived.
+
+The last demo is partial fractions. Drag the roots of the denominator along the axis, and watch the rational function split into simple pieces that add back up to it. Each coefficient comes from the cover-up rule. Slide two roots together, and see the coefficients race off in opposite directions, until the pair becomes a double root.
+
+Four tools, four pictures. With them, a surprising amount of integration stops being guesswork.

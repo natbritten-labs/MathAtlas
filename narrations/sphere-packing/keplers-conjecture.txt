@@ -1,0 +1,13 @@
+In 1611 Johannes Kepler had a patron to thank and no money for a present, so he wrote him a pamphlet instead. On the Six-Cornered Snowflake wanders through pomegranate seeds, honeycomb and stacked cannonballs, and somewhere in the wandering it states, without a shred of argument, that the grocer's stack will be the tightest possible. That sentence took 387 years to justify.
+
+Lay down a flat layer of spheres, each touching six neighbours, drop the next layer into the hollows, and repeat. The density is pi over the square root of eighteen — about seventy four point zero five percent.
+
+Order really does beat disorder here. Pour spheres into a box and let gravity and friction do the arranging, and the pile jams near sixty four percent, each sphere touching about six others. Shake it, and spheres drop into hollows, contacts climb toward twelve, and the density creeps toward Kepler's seventy four.
+
+Then there is the subtlety at the heart of the difficulty. When the third layer goes down you have a genuine choice: it can sit directly above the first layer, or above the hollows nobody used. Both give exactly the same density, and the choice comes back at every layer forever — so there are uncountably many distinct packings tied for first place. A proof cannot work by finding the winner, because there is no winner.
+
+The route to one was mapped in 1953, when Laszlo Fejes Toth reduced the infinite question to a minimisation over finitely many arrangements of a sphere and its neighbours, and remarked that a computer might one day run it. Gauss had settled the lattice case in 1831; Hilbert put the rest on his famous list in 1900. Thomas Hales ran the calculation in 1998: a hundred thousand linear programs, three gigabytes of output, and an argument past two hundred and fifty pages.
+
+Twelve referees spent four years on it and could say only that they were ninety nine percent certain, because no human could check the computation. Hales took that as a job description. The Flyspeck project restated every line inside a proof assistant and finished in 2014.
+
+Next: the same question asked about a single sphere and its immediate neighbours.

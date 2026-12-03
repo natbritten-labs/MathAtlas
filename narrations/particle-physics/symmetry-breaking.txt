@@ -1,0 +1,13 @@
+In the previous lesson, you saw that the W and Z bosons are heavy while the photon stays massless. That difference cries out for an explanation. If the weak and electromagnetic forces are unified at high energy, why do their carriers end up so different? The answer is one of the deepest ideas in modern physics: spontaneous symmetry breaking, embodied in the Higgs mechanism.
+
+The central image is the Mexican hat. The Higgs potential, written V of phi equals minus mu squared times the magnitude of phi squared plus lambda times the magnitude of phi to the fourth, has a shape exactly like a sombrero. A little bump sits at the center, and a circular trough around it holds the lowest energy. The potential itself is perfectly symmetric — rotate it and nothing changes. But the marble at the bottom does not sit in the center. It rolls into the trough and picks one specific spot to settle. The system breaks the symmetry by choosing a vacuum.
+
+The Mexican Hat Potential demo lets you tune mu and lambda and watch the shape change. Crank mu and the hat deepens; crank lambda and the walls steepen. The marble always rolls to the rim. The radius of that rim is the vacuum expectation value, the famous v of two hundred and forty-six GeV that pervades all of empty space.
+
+The Higgs Mechanism demo shows what that broken vacuum does to other particles. Slide between the unbroken phase, where everything is massless and travels at the speed of light, and the broken phase, where the W and the Z drag through the Higgs field and acquire mass. The photon, by the way the math works out, stays massless. That is why electromagnetism is long-range and the weak force is short-range, even though they were united moments before.
+
+Goldstone vs Higgs Modes splits the excitations of the field into two flavors. Wiggles around the rim cost no energy at all — those are the massless Goldstone bosons. In the Standard Model they get eaten by the W and Z, providing the extra polarization a massive vector boson needs. Wiggles up the wall do cost energy. That radial mode is the Higgs boson itself, the one hundred and twenty-five GeV particle discovered at CERN in twenty twelve.
+
+Cosmological Symmetry Breaking sets the story in time. As the early universe cooled, the forces split off one by one — first gravity, then the strong force, then electroweak, all the way down to the QCD phase transition. The universe we live in is a frozen vacuum that picked its symmetries long ago.
+
+With mass explained, we can finally write down the most precise theory in physics: QED.

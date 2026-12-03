@@ -1,0 +1,11 @@
+Welcome to Sigma-Algebras — the foundation that makes modern measure theory possible.
+
+Let's start with a simple question: which subsets of a given set should we be able to measure? It turns out we can't just measure everything — that leads to contradictions — so we need a careful framework for selecting the "nice" subsets. That framework is the sigma-algebra.
+
+A sigma-algebra on a set X is a collection of subsets of X that satisfies three rules. First, the entire set X must be in the collection. Second, if a set is in the collection, then its complement must also be in the collection. Third — and this is the crucial one — if you take a countable union of sets in the collection, the result must also be in the collection. That third property is called closure under countable unions, and the word "countable" is what separates a sigma-algebra from a plain algebra of sets.
+
+Why does this matter? Because when we define a measure — a way to assign sizes to sets — we need it to behave well under the operations we actually use in analysis. Taking complements, taking countable unions, taking countable intersections. A sigma-algebra guarantees that whenever we perform these operations, we stay within the world of measurable sets.
+
+The most important example is the Borel sigma-algebra on the real numbers. You build it by starting with all the open intervals and then closing up under complements and countable unions. The resulting collection contains all open sets, all closed sets, all countable intersections of open sets, all countable unions of closed sets, and much more. Essentially, every set you encounter in everyday mathematics is a Borel set.
+
+Try the interactive demo on this page to see how sigma-algebras are built step by step — start with a small collection and watch the closure properties generate new sets. It makes the abstract definition feel concrete and intuitive.

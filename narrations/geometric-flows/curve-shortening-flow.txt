@@ -1,0 +1,13 @@
+Welcome to Curve Shortening Flow — where we watch curves melt into circles and vanish.
+
+Curve shortening flow moves each point of a curve in the direction of its inward-pointing normal, at a speed equal to the curvature at that point. The equation is partial gamma over partial t equals kappa times N. Where the curve bends sharply, it moves fast. Where it's nearly straight, it barely moves at all. The effect is dramatic — sharp features are attacked aggressively while gentle arcs evolve slowly.
+
+The first great result is the Gage-Hamilton theorem from 1986. If you start with a convex curve, it remains convex and shrinks to a single round point in finite time. The area decreases at a constant rate: A of t equals A of zero minus two pi t. So the extinction time is exactly A of zero over two pi. As the curve shrinks, it becomes more and more circular — the isoperimetric ratio L squared over four pi A, which measures how far a curve is from being a circle, decreases monotonically toward one.
+
+But the truly remarkable result is Grayson's theorem from 1987. Take any simple closed curve — no matter how wild, jagged, or non-convex. Under curve shortening flow, it will eventually become convex, and then shrink to a round point. The proof was a surprise. The original approach via Gage and Hamilton required convexity. Grayson showed that even deeply non-convex curves — stars, spirals, dumbbell shapes — all first untangle themselves, smooth out, become convex, and finally collapse to a point.
+
+Watch this in the interactive demo: start with a star or figure-eight shape. At first the curve develops interesting dynamics as concavities fill in and corners round off. Then suddenly it becomes convex, and from that moment on it shrinks steadily to a perfect circle before vanishing.
+
+The isoperimetric ratio tells the story quantitatively. For an elongated ellipse, L squared over four pi A starts large. For a star, it starts very large. But under the flow, this ratio always decreases, approaching one at the moment of extinction. The circle is the universal attractor.
+
+Curve shortening flow is the simplest example of a curvature-driven geometric flow, and it sets the stage for everything that follows — mean curvature flow on surfaces, and ultimately Ricci flow on Riemannian manifolds.

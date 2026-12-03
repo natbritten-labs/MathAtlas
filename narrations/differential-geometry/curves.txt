@@ -1,0 +1,15 @@
+Welcome to Curves and Frenet-Serret Frames — the starting point for differential geometry.
+
+A space curve is a path through three-dimensional space, described by a vector function r of t, giving x, y, and z coordinates at each moment. But the real insight of differential geometry is that we can attach a natural coordinate system — a moving frame — to every point along the curve.
+
+This frame is called the Frenet-Serret frame, and it consists of three orthogonal unit vectors. The tangent vector T points in the direction of motion. The normal vector N points in the direction the curve is turning. And the binormal vector B, defined as T cross N, is perpendicular to both. Together, they form a right-handed coordinate system that rides along with the curve, adapting to its local geometry at every point.
+
+The beauty of the Frenet-Serret frame lies in the equations governing how it changes. As you move along the curve at unit speed, the tangent T rotates toward N at a rate given by kappa — the curvature. The normal N rotates in a more complex way, driven by both curvature and torsion. And the binormal B rotates toward negative N at a rate given by tau — the torsion.
+
+Curvature kappa measures how sharply the curve bends. A straight line has zero curvature. A circle of radius R has curvature one over R. The larger the curvature, the tighter the turn.
+
+Torsion tau measures how much the curve twists out of its osculating plane — the plane spanned by T and N. If torsion is zero everywhere, the curve lies flat in a plane. Positive torsion means a right-handed twist; negative torsion means a left-handed twist.
+
+The helix is the perfect example to build intuition. Parametrize it as cosine t, sine t, t over two pi. It has both constant curvature and constant torsion, and in fact, the helix is the only curve besides the circle with this property. Watch the Frenet frame in the interactive demo — it rotates smoothly and uniformly, never speeding up or slowing down its twisting motion.
+
+Explore the Frenet Frame Explorer to see T, N, and B vectors — colored red, green, and blue — moving along famous space curves. You'll quickly develop an intuition for how curvature and torsion shape the geometry of curves in space.

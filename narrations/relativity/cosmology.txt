@@ -1,0 +1,15 @@
+Welcome to Cosmology — where general relativity meets the universe as a whole.
+
+Apply Einstein's field equations to a universe that's homogeneous and isotropic — the same everywhere and in every direction — and you get the Friedmann equations. These govern the scale factor, a of t, which describes how the universe expands or contracts over time. Everything in cosmology flows from these equations and the matter content of the universe.
+
+Our universe is composed of roughly 30 percent matter and 70 percent dark energy, with radiation contributing a negligible fraction today. Matter slows the expansion through gravitational attraction. Dark energy accelerates it. The interplay between these components determines the fate of the universe.
+
+Cosmic redshift provides direct evidence of expansion. As the universe expands, the wavelength of light traveling through it stretches proportionally. A galaxy with redshift z equals one emitted its light when the universe was half its current size. The relationship is simple: one plus z equals the ratio of the scale factor now to the scale factor at emission.
+
+The geometry of space itself depends on the total energy density. If the density exactly equals the critical density, space is flat — parallel lines stay parallel forever. If it exceeds the critical density, space curves like the surface of a sphere, and parallel lines eventually converge. If it's below, space is hyperbolic, and parallel lines diverge. Observations — particularly of the cosmic microwave background — indicate that our universe is flat to extraordinary precision.
+
+The observable universe has a radius of about 46 billion light-years, which is larger than 13.8 billion light-years because space itself has been expanding. The particle horizon marks the farthest distance from which light has had time to reach us. The event horizon marks the distance beyond which light emitted right now will never reach us, because the expansion carries it away faster than it can travel toward us.
+
+One of the greatest surprises in modern physics came in 1998, when observations of distant supernovae revealed that the expansion of the universe is accelerating. Something is pushing the universe apart faster and faster. We call it dark energy, but its fundamental nature remains one of the deepest mysteries in physics.
+
+Explore the scale factor evolution for different universe models. Watch how the expansion changes from decelerating to accelerating, and see how different compositions lead to dramatically different cosmic fates.

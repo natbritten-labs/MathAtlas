@@ -1,0 +1,13 @@
+Algebraic geometry has a reputation for being hard to compute with, and the reputation is deserved. Its objects live in complex projective space. They have four or six or twenty real dimensions. Answering a simple sounding question can take a page of cohomology.
+
+And then there is a corner of the subject where you can answer those same questions by looking at a polygon.
+
+Here is the claim. The triangle with corners at zero zero, one zero, and zero one is the projective plane. Not a model of it, not a picture of it — it is the projective plane. The unit square is a product of two spheres. Chop a corner off the triangle and you have performed a blow up. Count the dots inside a polygon and you have computed the dimension of a space of curves. This is the theory of toric varieties.
+
+The dictionary is precise, and it runs in both directions. Every corner of the polygon is a single point of the surface — and it is a special point, the one place where the torus symmetry stands still. Every edge is a whole curve inside the surface, a sphere. The interior of the polygon is a dense copy of the two dimensional torus. Nothing in the polygon is decoration.
+
+The reason the picture is honest has a name: the moment map. There is a torus acting on the surface by rotating coordinates, and the moment map sends each point of the surface to a point of the polygon in such a way that the fibres are exactly the orbits. Over a point in the interior sits a full two dimensional torus, because both phases can turn freely. Over a point on an edge, one coordinate has hit zero, its phase no longer means anything, and the orbit is just a circle. Over a corner, two coordinates have vanished and the orbit is a single point. Count the dimensions: two for the polygon, two for the torus fibre, four in total, which is exactly the real dimension of a complex surface. Nothing has been lost.
+
+The simplest case is worth holding on to. Take a line segment. Over every interior point put a circle, and let the circle shrink to nothing at each end. What you have built is a sphere. A segment is the projective line.
+
+Atiyah, and independently Guillemin and Sternberg, proved in nineteen eighty-two that the image of a moment map is always a convex polytope. That theorem is why any of this is possible.

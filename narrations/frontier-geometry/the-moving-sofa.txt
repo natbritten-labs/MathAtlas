@@ -1,0 +1,11 @@
+Anyone who has moved house knows this problem. You are carrying a sofa down a hallway one unit wide, and the hallway turns a right-angled corner. What is the largest sofa that can make the turn?
+
+Leo Moser asked the question in 1966. A half-disc works: it just pivots around the inner corner. That gives an area of about one and a half. In 1968 John Hammersley did better. Cut the half-disc in two, push the halves apart, fill the gap with a block, and bite a half-circle out of the bottom so the inner corner has somewhere to go. The best version has area about two point two zero seven. Watch it go round in the first demo, and try other sizes of bite.
+
+The second demo changes your point of view, and this is the key idea. Instead of moving the sofa, hold it still and move the hallway around it. Every position of the hallway shaves away whatever lies outside it, and the sofa is what survives. So choosing a sofa is really choosing a path for the inner corner. For Hammersley's sofa, that path is a semicircle.
+
+In 1992 Joseph Gerver found a better path and a better sofa, with area about two point two one nine five, just half a percent more. Its outline is made of eighteen separate curves. Gerver argued it was the best possible, but nobody could prove it. Computer searches could only show that no sofa beats two point three seven.
+
+Then, in late 2024, Jineon Baek posted a proof that Gerver's sofa is the largest. Many people expected any proof to need an enormous computer search. Baek's is almost entirely pen and paper.
+
+The last demo lets you search for yourself. It starts from Hammersley's sofa and nudges the corner's path at random, keeping any change that makes the sofa bigger. It climbs most of the way toward Gerver's area. It never gets past it, because Baek proved nothing can.

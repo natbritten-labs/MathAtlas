@@ -1,0 +1,13 @@
+Welcome to The Galois Group — the heart of the entire theory.
+
+The Galois group of a field extension E over F, written Gal of E over F, consists of all automorphisms of E that fix every element of F. An automorphism is a structure-preserving map from E to itself — it respects addition and multiplication. The requirement that it fixes F means it leaves all rational numbers unchanged. What it can do is shuffle the irrational elements — specifically, it permutes the roots of polynomials.
+
+Consider Q adjoin square root of 2 over Q. The identity automorphism fixes everything. The other automorphism sends square root of 2 to negative square root of 2 — and this is the only other option, because an automorphism must send square root of 2 to a root of its minimal polynomial x squared minus 2. The Galois group is cyclic of order 2.
+
+For Q adjoin square root of 2, square root of 3 over Q, each automorphism independently chooses the sign of square root of 2 and the sign of square root of 3. This gives four automorphisms forming the Klein 4-group — every non-identity element has order 2, and the group is abelian. Watch these automorphisms animate roots in the Automorphism Animator.
+
+The Cayley multiplication table encodes the group's complete structure. Click cells to compose elements and fill in the table progressively. For the Klein 4-group, the table is symmetric — confirming the group is abelian. For S 3, the Galois group of the splitting field of x cubed minus 2, the table is asymmetric — the group is non-abelian. This asymmetry is ultimately what connects to solvability by radicals.
+
+Every Galois group acts on the n roots of a polynomial as permutations, giving an embedding of Gal into the symmetric group S n. But the Galois group is often a proper subgroup of S n, because algebraic relations between roots constrain which permutations are valid. An automorphism cannot send square root of 2 to square root of 3 — it would violate the relation alpha squared equals 2.
+
+Explore these ideas in the Permutation Group Demo, where cycle notation and one-line notation update as you apply each automorphism.

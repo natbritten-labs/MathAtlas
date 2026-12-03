@@ -1,0 +1,11 @@
+There is a second way to make a pattern that never repeats, and it involves no cleverness about shapes at all. Take a lattice — perfectly periodic. Take a line through it at an irrational angle. Keep the lattice points near that line, and project them down. Nothing in the recipe is aperiodic. The shadow is, and the reason is a single sentence: a repeat in the shadow would need the irrational slope to be rational.
+
+Start small enough to see the whole thing. The lattice is the integer grid, the line has slope one over phi, and the strip around it is exactly one unit cell wide in the perpendicular direction. That width is the choice that makes the projection a genuine tiling of the line rather than something with gaps or overlaps. At that width, exactly one of an accepted point's two neighbours is itself accepted, so the walk along the strip is forced rather than searched.
+
+The accepted points form a staircase, and because the strip is one cell wide the staircase steps right or up but never both. So the projection is a sequence of two interval lengths, in the ratio phi.
+
+That sequence has another description with no geometry in it. Start with the letter L, and repeatedly rewrite every L as L S and every S as L. The two constructions agree, letter for letter, for as far as anyone has checked. Slicing a periodic thing and substituting forever are two descriptions of one object.
+
+And there is a proof of aperiodicity that fits in a line. Count the distinct blocks of each length appearing in the sequence. A word with period p contains at most p distinct blocks of any given length. This sequence has exactly n plus one blocks of length n, growing without bound, so no period exists — not even an eventual one.
+
+The two-dimensional version is de Bruijn's pentagrid: five families of parallel lines at seventy-two degrees to each other, one rhomb per crossing, giving a Penrose tiling. He showed these are exactly what the five-dimensional cut and project produces, which explains where Penrose's five edge directions come from. They are the shadows of five lattice axes.

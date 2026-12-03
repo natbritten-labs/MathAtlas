@@ -1,0 +1,11 @@
+Welcome to the groups of Lie type — by far the largest family in the classification of finite simple groups.
+
+The idea starts with matrices over a finite field. Take all invertible n-by-n matrices with entries in the field of q elements. That group isn't simple, but keep only the matrices of determinant one, then divide out the scalar matrices, and you get P S L n of q. For almost every n and q, it is simple.
+
+In the 1950s, Claude Chevalley found the master pattern. Every Dynkin diagram, a little picture of dots and lines, gives a simple group over every finite field. The first demo lets you choose a diagram, its size, and the field size q, and it computes the exact order of the group, digit by digit, from the standard formula.
+
+Then comes the best part: twisting. Pick D four, the diagram with three arms, and press triality. The three outer dots rotate around the center, a symmetry of order three that no other diagram has. Fold the diagram along that rotation and it becomes G two, and the twist gives a new family, the triality groups three D four of q. Flip A n end to end and you get the unitary groups. Flip E six and you get two E six. And B two, G two, and F four hide a stranger trick: turning them around reverses the arrow, swapping long and short roots. That only works over fields of characteristic two or three, and it produces the Suzuki and Ree groups. Nine diagrams plus seven twists make the sixteen families.
+
+The second demo plots P S L two of q against q. The points climb along two parallel lines, one for even q and one for odd q, because the order grows like q cubed. Look for the two hollow points that are not simple, and the coincidences: q equals four and five both give A five, and q equals nine gives A six.
+
+The third demo shows P S L two of seven in disguise, as the hundred sixty-eight symmetries of the Fano plane, seven points and seven lines. Press the moves and watch the points trade places while every line lands on a line. Or build a symmetry yourself, and see where seven times six times four comes from.

@@ -1,0 +1,15 @@
+Welcome to the First Fundamental Form — the tool that lets us measure distances, angles, and areas on a surface.
+
+Here's the central question: if you're a two-dimensional being living on a curved surface, how do you measure the distance between two nearby points? You can't step off the surface and use a ruler in three-dimensional space. You need a way to measure distances using only information available within the surface itself. That's exactly what the first fundamental form provides.
+
+Given the tangent vectors S sub u and S sub v at a point, we define three coefficients. E is the dot product of S sub u with itself — it measures how much distances stretch in the u direction. G is the dot product of S sub v with itself — the stretch in the v direction. And F is the dot product of S sub u with S sub v — it captures the angle between the coordinate directions.
+
+These three numbers at each point form a two-by-two symmetric matrix called the metric tensor. The infinitesimal distance formula is d s squared equals E d u squared plus two F d u d v plus G d v squared. To find the length of a curve on the surface, you integrate this expression along the curve.
+
+Angles between tangent vectors are computed using the metric as well. The dot product of two tangent vectors, measured intrinsically, uses E, F, and G instead of the usual Euclidean formula. When F equals zero, the coordinate curves are orthogonal — perpendicular to each other — and the formulas simplify considerably.
+
+Areas also come from the metric. The area of an infinitesimal parallelogram is the square root of E G minus F squared, times d u d v. This quantity — the square root of the determinant of the metric tensor — appears throughout differential geometry.
+
+A beautiful example is spherical coordinates on a sphere. Here E equals one, F equals zero, and G equals sine squared phi. The F equals zero tells us that meridians and parallels are perpendicular. The G varying with phi explains why the grid squares near the poles are smaller than at the equator.
+
+Explore the interactive metric tensor demo to see all of this in action. Click on a surface and watch the yellow ellipse — it shows the "unit circle" in the metric at that point. When E equals G and F equals zero, you get a perfect circle. Otherwise, the ellipse reveals exactly how the metric distorts distances and angles.

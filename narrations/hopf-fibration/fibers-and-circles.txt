@@ -1,0 +1,13 @@
+Welcome to the Hopf Fibration — one of the most beautiful objects in all of mathematics.
+
+In 1931, the German mathematician Heinz Hopf discovered something remarkable: there is a natural way to map the three-dimensional sphere onto the ordinary two-dimensional sphere, and this map has an extraordinary structure. Every single point on the two-sphere corresponds to an entire circle living inside the three-sphere. These circles are called fibers.
+
+Now, the three-sphere is hard to picture directly — it lives in four-dimensional space. But we can use stereographic projection to bring everything down into the three-dimensional space we can see. When we do that, each fiber becomes a circle floating in three-space. Well, almost each one — the fiber over the south pole becomes a straight line, stretching off to infinity in both directions.
+
+Try selecting different base points in the single fiber viewer. Notice how the south pole gives you a line, the north pole gives you the unit circle, and everything in between gives you circles of varying sizes.
+
+Here's where it gets really interesting. If you take all the fibers over a single latitude circle on the two-sphere, they don't just form a random collection of circles — they assemble into a torus. A donut shape. And the entire three-sphere decomposes into a nested family of these tori, one for each latitude, plus the two special fibers at the poles.
+
+This is called the Clifford decomposition. At the equator, the torus is perfectly balanced — a flat torus called the Clifford torus. As you move toward the poles, the torus degenerates into the singular line and circle fibers.
+
+Explore the latitude slider to watch this happen in real time. You're seeing the hidden structure of the three-sphere unfold before your eyes.

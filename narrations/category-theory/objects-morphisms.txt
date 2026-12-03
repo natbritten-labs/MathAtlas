@@ -1,0 +1,9 @@
+Category theory begins with two things: objects and morphisms. Objects are dots, morphisms are arrows between dots. Unlike set theory, category theory does not care what objects are internally -- it only cares how they relate to each other through morphisms. The same framework describes functions between sets, homomorphisms between groups, continuous maps between topological spaces, and linear maps between vector spaces. The arrows are what matter.
+
+The first demo is a category builder canvas. A category consists of objects and morphisms, together with a composition rule and identity morphisms. Click to place objects, drag to create arrows, and build your own category from scratch. This hands-on construction makes the abstract definition concrete.
+
+The second demo shows that categories are everywhere in the real world. Cities connected by flights form a category. Numbers ordered by the less-than relation form a category. Social networks with follower relationships form a category. Anywhere you have things and relationships between them, you have the raw material for a category.
+
+The third demo introduces arrow notation. A morphism f from object A to object B is written f colon A arrow B. The notation tells us three things: the morphism's name, its domain or source, and its codomain or target. This is analogous to typing in programming, where a function signature declares its input and output types.
+
+The fourth demo is the hom-set explorer. The hom-set Hom of A comma B is the collection of all morphisms from A to B. Select pairs of objects and add or remove morphisms to see how hom-sets change. Notice that Hom of A comma B and Hom of B comma A are generally different sets -- the number and nature of arrows going one way need not match the arrows going the other way. The cardinality of a hom-set tells you how many ways there are to go from one object to another.

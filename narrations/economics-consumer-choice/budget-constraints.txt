@@ -1,0 +1,11 @@
+Imagine you have sixty dollars a month to spend on two things you enjoy: coffee and books. Before we know anything about your tastes, we can already draw everything you could possibly afford. That picture is called the budget set, and it is where every choice in this module begins.
+
+In the first demo, coffee costs three dollars a cup and books six dollars each. The purple line joins all the combinations that spend exactly sixty dollars. At one end you buy twenty cups and no books. At the other, ten books and no coffee. Drag the coffee end and you change the price of coffee: the line pivots around the books end, because if you buy no coffee, its price cannot hurt you. Now grab the middle of the line and drag it. That changes your income, and the line slides out or in without changing its tilt.
+
+The tilt is the important part. Here each extra cup of coffee costs half a book. Economists call that the opportunity cost of a cup, and only the ratio of the two prices sets it.
+
+The second demo lets you go shopping. Click anywhere on the chart to put a bundle in your basket. Green bundles leave change, purple bundles spend every cent, and red bundles cost too much. Then nudge a price or your income, and watch the same basket get re-priced. Nothing about the bundles changed, but what you can afford did.
+
+The last demo shows six things that can happen to a budget. A pay rise pushes the line out in parallel. A coffee price rise makes it steeper. If every price and your income all double, nothing moves at all, because only relative prices matter. A gift card that only works at the bookshop pushes out the books end but not the coffee end, leaving a kink. A loyalty card that halves the coffee price after ten cups bends the line outward. And a ration of twelve cups puts up a wall.
+
+Real budgets come in all these shapes, and each one changes what the best choice will be.

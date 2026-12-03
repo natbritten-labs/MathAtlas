@@ -1,0 +1,11 @@
+Continuity captures the idea that a function has no jumps: small changes in input produce small changes in output. The epsilon-delta definition makes this precise. A function f is continuous at a point a if for every epsilon greater than zero, there exists a delta greater than zero such that whenever the absolute value of x minus a is less than delta, the absolute value of f of x minus f of a is less than epsilon.
+
+The order of quantifiers matters enormously. Epsilon is chosen first, by an adversary who wants to challenge us. Then we must find a delta that works. The choice of delta can depend on both epsilon and the point a. This game-like structure -- for all epsilon, there exists delta -- is the hallmark of rigorous analysis.
+
+Discontinuities come in several types. A removable discontinuity occurs when the limit exists but disagrees with (or the function is undefined at) the point. A jump discontinuity occurs when the left and right limits both exist but differ. An essential discontinuity, like sine of one over x near zero, has no limit at all.
+
+The Intermediate Value Theorem is one of the most intuitive yet profound consequences of continuity. If f is continuous on a closed interval and takes values f of a and f of b at the endpoints, then f takes every value between them. The bisection method exploits this: if f of a is negative and f of b is positive, repeatedly halving the interval locates a root. The IVT relies on completeness -- it fails for continuous functions defined only on the rationals.
+
+Uniform continuity strengthens pointwise continuity by requiring a single delta that works for all points simultaneously. The Heine-Cantor theorem guarantees that every continuous function on a closed bounded interval is uniformly continuous. This upgrade from pointwise to global control is essential for proving that continuous functions are Riemann integrable.
+
+The Extreme Value Theorem completes the picture for continuous functions on compact intervals. Such a function must attain its maximum and minimum values somewhere on the interval. Both closedness and boundedness are essential -- removing either allows the conclusion to fail. The proof uses the Bolzano-Weierstrass theorem applied to a maximizing sequence.

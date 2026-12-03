@@ -1,0 +1,13 @@
+In this lesson, we discover how mathematicians translate map coloring into the language of graph theory. This translation is the key step that makes rigorous proof possible.
+
+The central idea is the dual graph construction. Place a vertex inside each region of a map and draw an edge between vertices whose regions share a border. The resulting graph captures all the adjacency information. Coloring the map so no two neighboring regions share a color becomes coloring the graph's vertices so no two connected vertices share a color.
+
+Our first demo lets you build a dual graph yourself. Start with a map, tap regions to place vertices, and draw edges between neighbors. Watch the graph emerge on top of the map, making the correspondence between geography and abstract structure completely visible.
+
+A crucial property of these dual graphs is that they are always planar, meaning they can be drawn with no edges crossing. Since they come from flat maps, their edges route through borders without crossings. This matters because planar graphs have structural properties that general graphs lack, and the four color theorem is specifically about planar graphs.
+
+In our second demo, you explore planarity interactively. Given several graphs, determine which can be redrawn without crossings by dragging vertices to untangle edges. Some tangled-looking graphs turn out to be planar. Others truly cannot be flattened.
+
+The third demo connects everything to coloring. Color the vertices of a planar graph using as few colors as possible. The demo highlights conflicts and tracks your color count. Some planar graphs need exactly four colors, while simpler ones need two or three, but you never need a fifth.
+
+This lesson establishes the framework for everything ahead. By converting maps to graphs, we access powerful combinatorial tools. The question is no longer about countries and borders but about vertices, edges, and the constraints that planarity imposes. With this framework in hand, we are ready to explore those constraints next.

@@ -1,0 +1,13 @@
+Welcome to Spacetime Diagrams — your visual toolkit for understanding causality and the structure of the universe.
+
+A spacetime diagram plots events as points, with time on the vertical axis and space on the horizontal axis. Every object traces out a worldline — a continuous path through spacetime. A stationary object has a vertical worldline. Light travels along 45-degree lines. And nothing with mass can have a worldline tilted beyond 45 degrees, because that would mean exceeding the speed of light.
+
+The most important structure on any spacetime diagram is the light cone. Draw two 45-degree lines from any event, and they divide spacetime into three regions. The interior of the future cone contains all events that this event can influence — everything reachable at or below the speed of light. The interior of the past cone contains everything that could have influenced this event. And the exterior — the spacelike region — contains events that are causally disconnected. No signal, no influence, no information can pass between spacelike-separated events.
+
+This is the causal structure of spacetime, and it's absolute. While different observers may disagree about when and where events happen, they all agree on whether two events are inside or outside each other's light cones. Causality is universal.
+
+The twin paradox is one of the most famous consequences. One twin stays on Earth while the other takes a high-speed round trip. When they reunite, the traveling twin is younger. This isn't a paradox at all — the asymmetry comes from acceleration. The traveling twin's worldline bends, and the proper time accumulated along a bent worldline is always less than along a straight one.
+
+Penrose diagrams take these ideas to their logical extreme. By applying a conformal transformation, we compress all of infinite spacetime into a finite diamond shape. Light still travels at 45 degrees, so the causal structure is preserved, but now you can see the entire history and future of the universe at a glance. These diagrams become essential when we study black holes and cosmology.
+
+Explore the interactive light cones and try the twin paradox simulator. Build intuition for proper time — the time measured along a specific worldline — and see why the geometry of spacetime paths determines how much time actually passes.

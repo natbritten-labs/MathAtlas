@@ -1,0 +1,17 @@
+Welcome to Covering Spaces — where topology meets geometry in the most visual way imaginable.
+
+A covering space is a space that "wraps around" another space. The simplest example: the real line R covers the circle S-one. Imagine winding the real number line around and around the circle like thread on a spool. The map that sends each point on the line to its position on the circle — cosine t, sine t — is the covering map. Every point on the circle has infinitely many preimages on the line, one on each turn of the spiral.
+
+This is the universal cover of the circle. It's "universal" because it's simply connected — it has no loops that can't be contracted to a point. The fundamental group of the circle, pi-one of S-one, equals the integers, and the integers act on the real line by shifting: the integer n sends the point t to t plus two pi n. These shifts are called deck transformations — symmetries of the covering space that preserve the covering map.
+
+The first demo brings this to life. Select a base space — a circle or a torus — and drag the peel slider. Watch the covering space lift off the base like peeling wallpaper. For the circle, the helix spirals upward from the ring below. For the torus, the plane unfolds into an infinite lattice of copies of the fundamental domain. Click the deck transformation button to see the covering slide along by one period while the base stays fixed.
+
+Covering spaces have a magical property: paths can be lifted. Given a path on the base space and a starting point upstairs, there is a unique lifted path in the covering space. If the path on the base is a loop, the lifted path may or may not close up. It closes if and only if the loop represents an element of the subgroup of pi-one corresponding to the covering.
+
+The second demo makes this tangible. Draw a path on the base circle by clicking waypoints. As you draw, a glowing rose thread simultaneously weaves through the helix above. Complete a loop that winds once around the circle — the thread ends one level higher on the helix, not where it started. That's because the generator of pi-one is not in the trivial subgroup. Draw a contractible loop instead — one that doesn't wind around — and the thread returns to its starting point. Loop lifted to loop.
+
+The deepest theorem about covering spaces is the Galois correspondence: there is a one-to-one correspondence between covering spaces of X and subgroups of its fundamental group pi-one of X. Bigger subgroups correspond to smaller, more "folded" covering spaces. The trivial subgroup corresponds to the universal cover. The whole group corresponds to the trivial cover — the space itself.
+
+The third demo shows this as an interactive lattice diagram. On the left, a constellation of subgroup nodes for the circle: the trivial subgroup at the top, two-Z, three-Z, four-Z in the middle, and the full group Z at the bottom. Click any node to see the corresponding covering space appear on the right — the universal cover helix at the top, n-fold wrappings in the middle, and the circle itself at the bottom. The visual hierarchy encodes the algebraic hierarchy perfectly.
+
+This correspondence between geometry — covering spaces — and algebra — subgroups — is a preview of a grand theme in mathematics. In the next lesson, we'll push into higher dimensions with higher homotopy groups and the spectacular Hopf fibration.

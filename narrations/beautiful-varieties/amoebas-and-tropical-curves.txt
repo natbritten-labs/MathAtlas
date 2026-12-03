@@ -1,0 +1,13 @@
+Here is a strange thing to do to a curve. Take a polynomial equation in two complex variables. Its solution set is a surface living in four real dimensions, which means you cannot picture it directly at all. So throw away some information. For each solution, keep only the sizes of the two coordinates, and take their logarithms. Every solution becomes a single point in the ordinary flat plane.
+
+What comes back looks like an amoeba. There is a blobby body, tentacles reaching off toward infinity, and very often holes in the middle. The name was chosen by three mathematicians — Gelfand, Kapranov and Zelevinsky — in nineteen ninety-four, and it fits perfectly.
+
+The tentacles are not decoration. Far from the centre, one term of the polynomial usually grows so much larger than all the others that the sum cannot possibly cancel to zero. So the amoeba can only stretch out along the special directions where two terms stay comparable in size. Those directions are dictated entirely by which monomials appear in the polynomial — by a shape called the Newton polygon. Each edge of that polygon sends out tentacles in its own direction, and no choice of coefficients can change those directions — though a long edge can send out several parallel tentacles.
+
+Now comes the beautiful part. Take logarithms in a bigger and bigger base. The amoeba slims down. The body shrinks toward the bones. And in the limit, nothing is left but a graph made of straight line segments, meeting at sharp corners. This skeleton is called a tropical curve, and the squeezing process is called Maslov dequantization.
+
+Watch what happens to arithmetic along the way. If you write numbers as powers of some large base, then multiplying them adds their exponents, and adding them just picks out the larger exponent, because the bigger power swamps the smaller one. So multiplication becomes addition, and addition becomes taking a maximum, or with the other sign convention, a minimum. That is tropical arithmetic in one sentence.
+
+The name has nothing to do with the mathematics. It honours the Brazilian computer scientist Imre Simon, who pioneered this kind of algebra. French colleagues began calling it tropical in his honour, and the label stuck.
+
+Flattening a curve into a stick figure sounds like losing everything, but the surprise is how much survives. In two thousand five, Grigory Mikhalkin proved that counting complex algebraic curves through a set of points gives exactly the same answer as counting tropical stick figures. A hard problem in complex geometry became a finite search over graphs.

@@ -1,0 +1,15 @@
+What if players don't choose strategies rationally — what if strategies choose themselves, through evolution?
+
+Evolutionary game theory replaces rational deliberation with natural selection. A population of agents plays a game repeatedly. Agents with higher-scoring strategies reproduce faster, and their strategies spread. Agents with lower-scoring strategies decline. Over time, the population evolves.
+
+The replicator equation captures this mathematically. It says: the growth rate of a strategy equals the difference between its fitness and the average fitness of the population. Strategies that do better than average expand. Strategies that do worse than average contract.
+
+Watch the dynamics unfold in the simulator. In the Hawk-Dove game, the population converges to a stable mix of hawks and doves. Too many hawks and the constant fighting makes dovish behavior advantageous. Too many doves and being a hawk is extremely profitable. The equilibrium balances these forces.
+
+In the Prisoner's Dilemma, the dynamics are stark: cooperators always go extinct. Defectors earn more in every encounter, so they grow relentlessly. This mirrors the one-shot game — without repetition or spatial structure, cooperation can't survive.
+
+But now look at the spatial game. When agents only play their immediate neighbors on a grid, something remarkable happens. Cooperators form clusters. Interior cooperators interact mainly with other cooperators, earning high payoffs. Defectors can only exploit the cooperators at the edges of these clusters. The geometry of interaction protects cooperation.
+
+This is one of the deepest insights from evolutionary game theory: the structure of a population can be just as important as the payoffs of the game. Well-mixed populations follow one set of rules. Spatial populations, network populations, and structured populations can follow entirely different dynamics.
+
+From the evolution of altruism in biology to the spread of social norms in human societies, these models reveal how cooperation can emerge without any conscious planning — just through the blind mechanics of differential reproduction.

@@ -1,0 +1,18 @@
+Narration content license
+
+Copyright (c) 2025-2026 Nat Britten
+
+The narration scripts in the `narrations/` directory, and the narration audio
+served by the MathAtlas site (both synthesized and recorded), are licensed
+under the Creative Commons Attribution-NonCommercial 4.0 International License
+(CC BY-NC 4.0).
+
+You may share and adapt this material for non-commercial purposes, provided
+you give appropriate credit ("MathAtlas by Nat Britten", with a link to
+https://mathatlas.app), indicate if changes were made, and do not imply
+endorsement.
+
+Full license text: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+All other files in this repository are licensed under the MIT License; see
+LICENSE.

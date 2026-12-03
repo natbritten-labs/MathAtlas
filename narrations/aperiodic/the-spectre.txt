@@ -1,0 +1,13 @@
+The hat answered the einstein problem in March twenty twenty-three, and almost immediately somebody pointed at the reflections. A hat tiling uses both the tile and its mirror image. If you are cutting shapes out of paper that is one shape, since you can turn a piece over. If you are thinking of the tile as a physical object with a front and a back, it is arguably two.
+
+Nobody thought this was a serious flaw. Everybody wanted it gone anyway. Two months later, the same four authors published a tile that never needs its reflection at all.
+
+First, the objection is about something real. Only one of the four clusters contains a reflected hat, so the question of whether a hat tiling can avoid reflections becomes a question of whether a patch can avoid that cluster. It cannot. Past the first generation, from every seed, every patch contains them, at a share settling on exactly one third. Reflected hats are forced, at a density of about one in seven point eight five four.
+
+The spectre starts from a different point of the same family the hat belongs to: the point where the two classes of edge have equal length. There the tile has twelve edges of length one and one of length two, which is fourteen unit lengths in all. Split that double edge at its midpoint and you have the equilateral fourteen-gon the shape is usually drawn as.
+
+With straight edges, that shape tiles the plane periodically. The spectre is it with the edges replaced by curves, chosen so that a copy and its mirror image can never both appear. Equal edge lengths are what make this possible, since all fourteen edges can then carry the same curve.
+
+The mechanism is worth seeing. An edge is walked in opposite directions by the two tiles that share it, so its curve must look the same either way round — a curve with half-turn symmetry about the midpoint does. And the same curve rules the mirror out, because reflecting bulges every curve the other way.
+
+It is not that the tile becomes symmetric. Every member of the family is chiral. The curves make reflections unusable, rather than unnecessary.

@@ -1,0 +1,11 @@
+Welcome to Lebesgue Measure — the tool that lets us assign a rigorous notion of length, area, and volume to an enormous variety of sets.
+
+The idea begins with outer measure. Given any subset of the real line, we cover it with countably many open intervals and add up their lengths. The outer measure is the infimum — the greatest lower bound — over all such coverings. Every set has an outer measure, but outer measure alone has a flaw: it is not additive on all sets.
+
+This is where Caratheodory's criterion comes in. A set E is called Lebesgue measurable if, for every test set A, the outer measure of A equals the outer measure of A intersected with E, plus the outer measure of A intersected with the complement of E. In other words, E splits every set cleanly in terms of outer measure. The collection of all sets satisfying this criterion forms a sigma-algebra, and outer measure restricted to this sigma-algebra becomes a true measure — Lebesgue measure.
+
+What properties does Lebesgue measure have? The measure of an interval is simply its length. It is translation invariant, meaning shifting a set does not change its measure. It is countably additive: the measure of a countable union of disjoint measurable sets equals the sum of their individual measures. And every Borel set is Lebesgue measurable, though the Lebesgue sigma-algebra is actually larger than the Borel sigma-algebra.
+
+One subtle but important fact: any countable set has Lebesgue measure zero. The rationals, for instance, can be covered by intervals whose total length is arbitrarily small. This tells us that measure captures something fundamentally different from cardinality.
+
+Explore the interactive demo on this page to visualize coverings and see how outer measure converges. Drag intervals around and watch the infimum tighten — it brings the Caratheodory construction to life.
