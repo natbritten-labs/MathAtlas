@@ -17,6 +17,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { OptionGroup } from '@/components/shared/DemoControls';
 import { MESSAGE_MAX, MESSAGE_MIN, type FeedbackKind } from '@/lib/feedback';
+import { SOURCE_URL } from '@/lib/site-url';
 
 const COPY: Record<FeedbackKind, { title: string; description: string; placeholder: string }> = {
   correction: {
@@ -209,7 +210,7 @@ function FeedbackDialog({
 }
 
 /**
- * A quiet line of links that opens the feedback dialog. `context` names the
+ * A quiet line of links that opens the feedback dialog, plus a link to the source. `context` names the
  * page in human terms (e.g. "Random Matrices › Repulsion") for mistake reports.
  */
 export function FeedbackLinks({
@@ -242,6 +243,10 @@ export function FeedbackLinks({
         <button type="button" className={link} onClick={() => openAs('correction')}>
           Report a mistake
         </button>
+        <span aria-hidden className="mx-2 opacity-50">·</span>
+        <a href={SOURCE_URL} className={link}>
+          Source on GitHub
+        </a>
       </p>
       <FeedbackDialog open={open} onOpenChange={setOpen} kind={kind} onKindChange={setKind} context={context} />
     </div>

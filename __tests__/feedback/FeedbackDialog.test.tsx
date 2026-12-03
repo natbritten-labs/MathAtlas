@@ -12,6 +12,13 @@ describe('FeedbackLinks', () => {
     global.fetch = originalFetch;
   });
 
+  it('links to the source repository', () => {
+    render(<FeedbackLinks />);
+    expect(screen.getByRole('link', { name: 'Source on GitHub' }).getAttribute('href')).toBe(
+      'https://github.com/natbritten-labs/MathAtlas',
+    );
+  });
+
   it('sends a mistake report with the page and context, then thanks the visitor', async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response('{"ok":true}', { status: 201 }));
     global.fetch = fetchMock;

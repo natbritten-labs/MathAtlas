@@ -5,11 +5,13 @@ import { MathAtlasLogo } from '@/components/shared/MathAtlasLogo';
 import ParticleBackgroundWrapper from '@/components/shared/ParticleBackgroundWrapper';
 import { AmbientParticleField } from '@/components/shared/AmbientParticleField';
 import { FeedbackLinks } from '@/components/shared/FeedbackDialog';
+import { GitHubMark } from '@/components/shared/GitHubMark';
 import { HomeAudioPlayer } from '@/components/shared/HomeAudioPlayer';
 import { MODULE_ICONS } from '@/components/shared/ModuleIcons';
 import type { AccentColor } from '@/components/shared/ModulePageLayout';
 import { MATH_MODULES, moduleRoute } from '@/lib/modules';
 import { isModuleEnabled } from '@/lib/feature-flags';
+import { SOURCE_URL } from '@/lib/site-url';
 
 export const metadata: Metadata = {
   title: 'Interactive Math Learning | MathAtlas',
@@ -61,6 +63,14 @@ export default function HomePage() {
       {/* Hero: particle field and title, fading into the page */}
       <section className="relative flex min-h-[320px] h-[50vh] max-h-[480px] items-center justify-center overflow-hidden">
         <ParticleBackgroundWrapper />
+        <a
+          href={SOURCE_URL}
+          aria-label="MathAtlas source on GitHub"
+          title="Source on GitHub"
+          className="absolute right-4 top-4 z-20 rounded-md p-2 text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <GitHubMark size={22} />
+        </a>
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,oklch(0.55_0.2_265/0.18),transparent_60%)]"
