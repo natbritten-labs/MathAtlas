@@ -149,7 +149,8 @@ export function CompoundingRace() {
         </div>
         <DemoNote>
           Starting incomes and the default rates (average growth of GDP per person 1990–2022, {pct(recentGrowth(poorCode), 1)} and {pct(recentGrowth(richCode), 1)}) are from the
-          Maddison Project Database 2023, CC BY 4.0. The race itself assumes the rates never change, which no real country has managed.
+          Maddison Project Database 2023, CC BY 4.0. The race itself assumes the rates never change, which no real country has managed. Each country’s original sources are listed in the
+          database’s Sources sheet.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

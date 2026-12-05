@@ -5,6 +5,7 @@ import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup, 
 import { pointerPos, useCanvas } from '@/components/Calculus/shared/plot';
 import { MPD_BENCHMARKS } from '@/lib/economic-growth/data/maddison';
 import { seriesPoints, valueAt, worldPoints, type Point } from '@/lib/economic-growth/series';
+import { mpdSourcesFor } from '@/lib/economic-growth/data/maddison-sources';
 import { ECON, SMALL_FONT, TINY_FONT, countryColor, drawScreenText, frame, line, money, vMarker } from '../shared/chart';
 
 /**
@@ -175,7 +176,7 @@ export function TwoThousandYears() {
         <DemoNote>
           Maddison Project Database 2023 (Bolt and van Zanden 2024), CC BY 4.0. Dots mark isolated early estimates, such as year 1 (Scheidel and
           Friesen 2009); the dashed white line is the database’s world average, available from 1820. Before 1700 the British series is England
-          alone, and the Dutch series before 1807 is Holland.
+          alone, and the Dutch series before 1807 is Holland. {mpdSourcesFor(CHOICES)}
         </DemoNote>
       </DemoControls>
     </DemoFrame>

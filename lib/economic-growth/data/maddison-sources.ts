@@ -27,3 +27,19 @@ export const MPD_SOURCES: Record<string, string> = {
   SGP: '1900–1959: Sugimoto (2011)',
   GHA: '1885–1950: Broadberry and Gardner (2022)',
 };
+
+/** Display names for MPD_SOURCES keys. */
+const SOURCE_NAMES: Record<string, string> = {
+  GBR: 'Britain', NLD: 'Netherlands', ITA: 'Italy', ESP: 'Spain', FRA: 'France', SWE: 'Sweden', PRT: 'Portugal', DEU: 'Germany',
+  CHN: 'China', JPN: 'Japan', IND: 'India', EGY: 'Egypt', TUR: 'Turkey', MEX: 'Mexico', USA: 'United States', KOR: 'South Korea',
+  PRK: 'North Korea', TWN: 'Taiwan', SGP: 'Singapore', GHA: 'Ghana',
+};
+
+/**
+ * The original sources behind the given countries' series, as one sentence
+ * for a chart caption ("" when none of them has a listed source).
+ */
+export function mpdSourcesFor(codes: readonly string[]): string {
+  const parts = [...new Set(codes)].filter((c) => MPD_SOURCES[c]).map((c) => `${SOURCE_NAMES[c] ?? c}, ${MPD_SOURCES[c]}`);
+  return parts.length ? `Original sources: ${parts.join('; ')}.` : '';
+}

@@ -7,6 +7,7 @@ import { MPD_BENCHMARKS } from '@/lib/economic-growth/data/maddison';
 import { extremeWindows } from '@/lib/economic-growth/miracles';
 import { annualGrowth, seriesPoints, valueAt, type Point } from '@/lib/economic-growth/series';
 import { TINY_FONT, countryColor, drawScreenText, frame, line, money, pct } from '../shared/chart';
+import { mpdSourcesFor } from '@/lib/economic-growth/data/maddison-sources';
 
 /**
  * Growth miracles and disasters since 1950, from the Maddison Project:
@@ -132,7 +133,7 @@ export function Trajectories() {
         ))}
         <DemoNote>
           Maddison Project Database 2023 (Bolt and van Zanden 2024), CC BY 4.0, GDP per person in 2011 dollars. Botswana’s series starts in 1950;
-          decade figures are average annual log growth over the best and worst ten-year windows.
+          decade figures are average annual log growth over the best and worst ten-year windows. {mpdSourcesFor([...MIRACLES, ...DISASTERS, 'USA'])}
         </DemoNote>
       </DemoControls>
     </DemoFrame>

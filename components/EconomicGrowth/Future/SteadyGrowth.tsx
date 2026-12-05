@@ -6,6 +6,7 @@ import { useCanvas } from '@/components/Calculus/shared/plot';
 import { tfpByPeriod, trendFit } from '@/lib/economic-growth/future';
 import { pwtName } from '@/lib/economic-growth/pwt';
 import { seriesPoints, valueAt } from '@/lib/economic-growth/series';
+import { mpdSourcesFor } from '@/lib/economic-growth/data/maddison-sources';
 import { ECON, PART, TINY_FONT, countryColor, drawScreenText, frame, line, money, pct, withAlpha } from '../shared/chart';
 
 /**
@@ -107,7 +108,7 @@ export function SteadyGrowth() {
           </select>
         </label>
         <DemoNote>
-          Top: Maddison Project Database 2023, CC BY 4.0; the trend is a least-squares line through log GDP per person over the shaded years. Bottom:
+          Top: Maddison Project Database 2023, CC BY 4.0; the trend is a least-squares line through log GDP per person over the shaded years. {mpdSourcesFor(['USA'])} Bottom:
           Penn World Table 11.0 TFP at constant national prices (rtfpna), CC BY 4.0, average annual log growth between benchmark years; the last bar,
           2019–2023, includes the pandemic.
         </DemoNote>

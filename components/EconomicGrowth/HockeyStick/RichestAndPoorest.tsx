@@ -147,7 +147,8 @@ export function RichestAndPoorest() {
         <LabeledSlider label="Year" value={yi} displayValue={year} min={0} max={MPD_BENCHMARK_YEARS.length - 1} onValueChange={setYi} />
         <DemoNote>
           Maddison Project Database 2023, CC BY 4.0. Coverage grows over time: in 1820 many countries, especially in Africa, have no estimate, so the
-          early spread is measured across fewer places. Hover a dot to name it.
+          early spread is measured across fewer places. Hover a dot to name it. Each country’s original sources are listed in the database’s
+          Sources sheet; those for the long historical series are listed in the deep dive below.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

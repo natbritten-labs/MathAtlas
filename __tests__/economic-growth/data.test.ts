@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { MPD_BENCHMARKS, MPD_BENCHMARK_YEARS, MPD_SERIES, MPD_WORLD } from '@/lib/economic-growth/data/maddison';
-import { MPD_SOURCES } from '@/lib/economic-growth/data/maddison-sources';
+import { MPD_SOURCES, mpdSourcesFor } from '@/lib/economic-growth/data/maddison-sources';
 import { PWT, PWT_YEARS } from '@/lib/economic-growth/data/pwt';
 import { WDI_COUNTRIES, WDI_VITAL, WDI_YEARS } from '@/lib/economic-growth/data/wdi';
 import { AJR_COLONIES, AJR_WORLD, REVERSAL } from '@/lib/economic-growth/data/ajr';
@@ -129,5 +129,13 @@ describe('Acemoglu, Johnson and Robinson', () => {
     const fit2 = ols(dens.map((r) => r[3]), [dens.map((r) => r[2] as number)])!;
     expect(dens.length).toBe(91);
     expect(fit2.coef[1]).toBeCloseTo(-0.38, 2);
+  });
+});
+
+describe('Maddison original-source credits', () => {
+  it('names each listed country once and skips countries without a listed source', () => {
+    const note = mpdSourcesFor(['USA', 'USA', 'ARG']);
+    expect(note).toBe(`Original sources: United States, ${MPD_SOURCES.USA}.`);
+    expect(mpdSourcesFor(['ARG'])).toBe('');
   });
 });

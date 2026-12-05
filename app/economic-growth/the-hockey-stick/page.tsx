@@ -58,9 +58,8 @@ export default function HockeyStickPage() {
             the richest countries today is something like twenty to thirty times what it was in 1700.
           </p>
           <p className="text-sm">
-            The long series shown here come from these studies, as listed by the Maddison Project:{' '}
+            The long series charted in this module come from these studies, as listed by the Maddison Project:{' '}
             {Object.entries(MPD_SOURCES)
-              .filter(([code]) => ['GBR', 'NLD', 'ITA', 'ESP', 'SWE', 'CHN', 'JPN', 'IND', 'USA', 'EGY'].includes(code))
               .map(([code, text]) => `${MPD_BENCHMARKS[code].name}: ${text}`)
               .join('; ')}
             . Year-1 estimates are from Walter Scheidel and Steven Friesen (2009).
@@ -83,14 +82,14 @@ export default function HockeyStickPage() {
         <DeepDive title="Malthus Was Right, Until He Wasn’t" accentColor="emerald">
           <p>
             Thomas Robert Malthus published An Essay on the Principle of Population in 1798, arguing that any rise in living standards would be
-            swallowed by population growth. For the centuries before him the data agree: England’s income per person in 1700 was barely double its
+            swallowed by population growth. For the centuries before him the data agree: England’s income per person in 1700 was only about double its
             level in 1300, an average of under 0.2% a year, with long stretches of decline. The Malthusian Trap lesson in this module runs the model
             that explains why.
           </p>
           <p>
             Within a generation of his essay, Britain began to grow faster, and kept doing so. Economic historians now think of the Industrial
             Revolution less as a sudden take-off than as a gradual acceleration: British growth was perhaps 0.3% a year in the eighteenth century,
-            around 1% in the mid-nineteenth, and close to 2% in the twentieth (see the Industrial Revolution lesson). The novelty was not the speed
+            around 1% in the mid-nineteenth, and about 1.5% in the twentieth (see the Industrial Revolution lesson). The novelty was not the speed
             but the persistence: growth that never stopped.
           </p>
         </DeepDive>
@@ -111,7 +110,7 @@ export default function HockeyStickPage() {
         <DeepDive title="Divergence, Big Time" accentColor="emerald">
           <p>
             Lant Pritchett’s 1997 paper “Divergence, Big Time” made the point with arithmetic. No country can have lived for long below about $250
-            a year in today’s prices, or its people would not have survived. If the poorest countries today are near that floor and the richest
+            a year in 1985 dollars, or its people would not have survived. If the poorest countries today are near that floor and the richest
             are a hundred times above it, then two centuries ago, when even the richest were close to the floor, the ratio must have been far
             smaller. The dominant fact of modern economic history is not convergence but divergence.
           </p>

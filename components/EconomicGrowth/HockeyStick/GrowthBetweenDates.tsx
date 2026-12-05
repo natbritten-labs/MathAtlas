@@ -5,6 +5,7 @@ import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider
 import { useCanvas } from '@/components/Calculus/shared/plot';
 import { MPD_BENCHMARKS } from '@/lib/economic-growth/data/maddison';
 import { annualGrowth, seriesPoints, valueAt } from '@/lib/economic-growth/series';
+import { mpdSourcesFor } from '@/lib/economic-growth/data/maddison-sources';
 import { ECON, TINY_FONT, countryColor, dot, drawScreenText, frame, line, money, pct, withAlpha } from '../shared/chart';
 import { MathText } from '@/components/shared/MathText';
 
@@ -114,7 +115,7 @@ export function GrowthBetweenDates() {
         </label>
         <DemoNote>
           Growth is the constant annual rate that takes the first value to the second, <MathText>{'(v₁ / v₀)^(1/years) − 1'}</MathText>, with values between estimates
-          interpolated on the log scale. Maddison Project Database 2023, CC BY 4.0.
+          interpolated on the log scale. Maddison Project Database 2023 (Bolt and van Zanden 2024), CC BY 4.0. {mpdSourcesFor(CODES)}
         </DemoNote>
       </DemoControls>
     </DemoFrame>

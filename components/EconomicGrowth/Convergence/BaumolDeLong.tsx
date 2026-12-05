@@ -5,6 +5,7 @@ import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup }
 import { useCanvas } from '@/components/Calculus/shared/plot';
 import { BAUMOL_16, DE_LONG, historicSample } from '@/lib/economic-growth/convergence';
 import { ols } from '@/lib/economic-growth/regression';
+import { mpdSourcesFor } from '@/lib/economic-growth/data/maddison-sources';
 import { ECON, TINY_FONT, dot, drawScreenText, frame, legend, line, money, pct } from '../shared/chart';
 import { legendSpace } from '../Compounding/legendSpace';
 
@@ -117,7 +118,7 @@ export function BaumolDeLong() {
         />
         <DemoNote>
           GDP per person in 1870 and 1980 from the Maddison Project Database 2023 (CC BY 4.0), not the 1982 Maddison figures Baumol and De Long used, so the
-          numbers differ from theirs while the pattern is the same. Growth is in log points per year.
+          numbers differ from theirs while the pattern is the same. Growth is in log points per year. {mpdSourcesFor(codes)}
         </DemoNote>
       </DemoControls>
     </DemoFrame>

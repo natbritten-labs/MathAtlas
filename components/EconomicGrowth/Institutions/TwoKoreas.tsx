@@ -83,8 +83,8 @@ export function TwoKoreas() {
   } else {
     message = (
       <>
-        In {year} the South was about {ratio!.toFixed(0)} times as rich per person as the North. Same people, same language, same starting point:
-        what differed after 1945 was the set of rules, private property and markets with (eventually) elections in the South, central planning
+        In {year} the South was about {ratio!.toFixed(0)} times as rich per person as the North. Same people, same language, similar incomes before division:
+        the biggest difference after 1945 was the set of rules, private property and markets with (eventually) elections in the South, central planning
         under a hereditary dictatorship in the North.
       </>
     );
@@ -102,8 +102,9 @@ export function TwoKoreas() {
         <DemoCallout>{message}</DemoCallout>
         <LabeledSlider label="Year" value={year} min={1911} max={2022} onValueChange={setYear} />
         <DemoNote>
-          Maddison Project Database 2023, CC BY 4.0; Korean series from Cha, Kim, Park and Park (eds), Historical Statistics of Korea (2020). Estimates
-          for North Korea after 1990 are rough reconstructions and should be read as orders of magnitude.
+          Maddison Project Database 2023, CC BY 4.0; the database takes South Korea to 1990 and North Korea for 1911–1940 and
+          1990–2011 from Cha, Kim, Park and Park (eds), Historical Statistics of Korea (2020), and extends both to 2022. North Korea publishes almost
+          no economic statistics, so its figures after 1990 are outside reconstructions and should be read as rough orders of magnitude.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

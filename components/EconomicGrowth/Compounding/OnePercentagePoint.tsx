@@ -8,6 +8,7 @@ import { benchmark, seriesPoints } from '@/lib/economic-growth/series';
 import { compound, counterfactual } from '@/lib/economic-growth/compound';
 import { TINY_FONT, countryColor, drawScreenText, frame, legend, line, money, pct } from '../shared/chart';
 import { legendSpace } from '../Compounding/legendSpace';
+import { mpdSourcesFor } from '@/lib/economic-growth/data/maddison-sources';
 
 /**
  * Robert Barro's thought experiment: had the United States grown a point
@@ -100,7 +101,7 @@ export function OnePercentagePoint() {
         <LabeledSlider label="Change in growth every year since 1870" value={delta} displayValue={`${delta > 0 ? '+' : ''}${delta.toFixed(1)} points`} min={-2} max={2} step={0.1} onValueChange={setDelta} />
         <DemoNote>
           US GDP per person, Maddison Project Database 2023, CC BY 4.0. The counterfactual compounds the constant rate that links 1870 to 2022, plus
-          the change. The matching country is the one with the nearest 2022 income among countries of over a million people.
+          the change. The matching country is the one with the nearest 2022 income among countries of over a million people. {mpdSourcesFor(['USA'])}
         </DemoNote>
       </DemoControls>
     </DemoFrame>

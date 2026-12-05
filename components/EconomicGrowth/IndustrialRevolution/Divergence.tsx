@@ -5,6 +5,7 @@ import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider
 import { useCanvas } from '@/components/Calculus/shared/plot';
 import { MPD_BENCHMARKS } from '@/lib/economic-growth/data/maddison';
 import { seriesPoints, valueAt, type Point } from '@/lib/economic-growth/series';
+import { mpdSourcesFor } from '@/lib/economic-growth/data/maddison-sources';
 import { ECON, countryColor, frame, legend, line, money, vMarker } from '../shared/chart';
 
 /**
@@ -156,10 +157,8 @@ export function Divergence() {
           ))}
         </div>
         <DemoNote>
-          Maddison Project Database 2023, CC BY 4.0, from Broadberry et al. (2015) for Britain (England before 1700), van Zanden and van Leeuwen
-          (2012) for Holland, Chilosi and Ciccarelli (2023) and Malanima for Italy, Álvarez-Nogal and Prados de la Escosura (2013) for Spain, Schön
-          and Krantz for Sweden, Broadberry, Guan and Li (2018) for China, Bassino et al. (2018) for Japan and Broadberry, Custodis and Gupta (2015)
-          for India. Values between estimates are interpolated on the log scale; dots mark sparse series.
+          Maddison Project Database 2023 (Bolt and van Zanden 2024), CC BY 4.0. Britain is England before 1700. Values between estimates are
+          interpolated on the log scale; dots mark sparse series. {mpdSourcesFor(CODES)}
         </DemoNote>
       </DemoControls>
     </DemoFrame>

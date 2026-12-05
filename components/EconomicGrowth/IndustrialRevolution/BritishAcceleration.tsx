@@ -95,7 +95,7 @@ export function BritishAcceleration() {
         <LabeledSlider label="Window length" value={span} displayValue={`${span} years`} min={10} max={100} step={5} onValueChange={setSpan} />
         <DemoNote>
           Maddison Project Database 2023, from Broadberry, Campbell, Klein, Overton and van Leeuwen (2015) up to 1870: England before 1700, Great
-          Britain to 1870 and the United Kingdom after. Before 1950 the series is sampled every ten years, with annual values from 1252 to 1500.
+          Britain to 1870 and the United Kingdom after. Before 1950 the series is sampled every ten years, with annual values from 1252 to 1500. CC BY 4.0.
         </DemoNote>
       </DemoControls>
     </DemoFrame>
