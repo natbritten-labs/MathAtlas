@@ -5,7 +5,7 @@ import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider
 import { ECON } from '@/components/shared/economicsPalette';
 import { GDP_DEFLATOR_Q, NOMINAL_GDP_Q, REAL_GDP_Q } from '@/lib/macroeconomics/data/national-accounts';
 import { annualAverage, valueAt } from '@/lib/macroeconomics/series';
-import { dollarsFromBillions, fmt } from '../shared/chart';
+import { fmt } from '../shared/chart';
 import { TimeChart, seriesPts } from '../shared/TimeChart';
 
 /**
@@ -49,7 +49,11 @@ export function NominalVsReal() {
   const multiple = n1 / n0;
   const realMultiple = r1 / r0;
 
-  const fmtY = (v: number) => (scale === 'log' ? dollarsFromBillions(Math.pow(10, v)).replace(' trillion', 'tn').replace(' billion', 'bn') : `$${fmt(v, 0)}tn`);
+  const fmtY = (v: number) => {
+    if (scale !== 'log') return `$${fmt(v, 0)}tn`;
+    const b = Math.pow(10, v);
+    return b >= 1000 ? `$${fmt(b / 1000, 0)}tn` : `$${fmt(b, 0)}bn`;
+  };
 
   return (
     <DemoFrame>
@@ -58,6 +62,7 @@ export function NominalVsReal() {
         xRange={[FIRST, LAST + 1]}
         yLabel={scale === 'log' ? 'Billions of dollars (log scale)' : 'Trillions of dollars'}
         yFormat={fmtY}
+        yStep={scale === 'log' ? 1 : undefined}
         recessions={4}
         vLines={[
           { x: base, color: ECON.counterfactual, label: `base ${base}` },

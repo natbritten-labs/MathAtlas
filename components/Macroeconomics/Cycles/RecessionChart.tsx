@@ -8,7 +8,7 @@ import { POTENTIAL_GDP_Q, REAL_GDP_Q } from '@/lib/macroeconomics/data/national-
 import { recessionDepths, recessions } from '@/lib/macroeconomics/cycles';
 import { outputGap } from '@/lib/macroeconomics/policy';
 import { annualizedGrowth, endYear, formatDate } from '@/lib/macroeconomics/series';
-import { dollarsFromBillions, fmt } from '../shared/chart';
+import { fmt } from '../shared/chart';
 import { TimeChart, seriesPts } from '../shared/TimeChart';
 
 /**
@@ -33,8 +33,8 @@ export function RecessionChart() {
   const lines = useMemo(() => {
     if (view === 'level')
       return [
-        { pts: seriesPts(REAL_GDP_Q).map(([t, v]) => [t, v === null ? null : Math.log10(v)] as [number, number | null]), color: ECON.output, label: 'real GDP', width: 2.2 },
-        { pts: seriesPts(POTENTIAL_GDP_Q).map(([t, v]) => [t, v === null ? null : Math.log10(v)] as [number, number | null]), color: ECON.potential, label: 'CBO potential', dash: [5, 4] },
+        { pts: seriesPts(REAL_GDP_Q).map(([t, v]) => [t, v === null ? null : v / 1000] as [number, number | null]), color: ECON.output, label: 'real GDP', width: 2.2 },
+        { pts: seriesPts(POTENTIAL_GDP_Q).map(([t, v]) => [t, v === null ? null : v / 1000] as [number, number | null]), color: ECON.potential, label: 'CBO potential', dash: [5, 4] },
       ];
     if (view === 'growth') return [{ pts: seriesPts(GROWTH), color: ECON.output, label: 'growth, annual rate (%)', width: 1.6 }];
     return [{ pts: seriesPts(GAP), color: ECON.output, label: 'output gap (% of potential)' }];
@@ -46,7 +46,7 @@ export function RecessionChart() {
   const months = Math.round((m.end - m.start) * 12);
   const deepest = DEPTHS.reduce((a, b) => (b.change < a.change ? b : a));
 
-  const yFormat = view === 'level' ? (v: number) => dollarsFromBillions(Math.pow(10, v)).replace(' trillion', 'tn').replace(' billion', 'bn') : (v: number) => fmt(v, 0);
+  const yFormat = view === 'level' ? (v: number) => `$${fmt(v, 0)}tn` : (v: number) => fmt(v, 0);
 
   return (
     <DemoFrame>
@@ -54,7 +54,7 @@ export function RecessionChart() {
         lines={lines}
         xRange={[1947, END]}
         yRange={view === 'growth' ? [-30, 36] : undefined}
-        yLabel={view === 'level' ? 'Chained 2017 dollars (log scale)' : 'Percent'}
+        yLabel={view === 'level' ? 'Trillions of chained 2017 dollars' : 'Percent'}
         yFormat={yFormat}
         recessions={12}
         bands={[{ start: m.start, end: m.end, color: 'rgba(253, 230, 138, 0.22)' }]}

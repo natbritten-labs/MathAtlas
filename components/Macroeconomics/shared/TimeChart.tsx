@@ -41,6 +41,7 @@ export interface TimeChartProps {
   xLabel?: string;
   yFormat?: (v: number) => string;
   xFormat?: (v: number) => string;
+  yStep?: number;
   /** Shade NBER recessions (monthly or quarterly dates), or not. */
   recessions?: 4 | 12 | false;
   hLines?: readonly { y: number; color: string; label?: string }[];
@@ -86,6 +87,7 @@ export function TimeChart({
   xLabel,
   yFormat,
   xFormat,
+  yStep,
   recessions = 12,
   hLines = [],
   vLines = [],
@@ -131,7 +133,7 @@ export function TimeChart({
         }
       }
       if (recessions) shadeRecessions(ctx, view, recessions);
-      drawAxes(ctx, view, { yLabel, xLabel, yFormat, xFormat, zeroLine: true });
+      drawAxes(ctx, view, { yLabel, xLabel, yFormat, xFormat, yStep, zeroLine: true });
       for (const r of hLines) drawHLine(ctx, view, r.y, r.color, r.label);
       for (const v of vLines) drawVLine(ctx, view, v.x, v.color, v.label);
       for (const l of lines) drawPath(ctx, view, l.pts, { color: l.color, width: l.width ?? 2, dash: l.dash });

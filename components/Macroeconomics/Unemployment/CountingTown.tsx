@@ -50,8 +50,8 @@ export function CountingTown() {
   const { canvasRef } = useCanvas(
     (ctx, width, height) => {
       clearChart(ctx, width, height);
-      const cols = width < 500 ? 20 : 40;
-      const cell = Math.min((width - 16) / cols, 16);
+      const cols = width < 500 ? 20 : 25;
+      const cell = Math.min((width - 16) / cols, 22);
       const x0 = (width - cell * cols) / 2;
       let i = 0;
       for (const c of CATEGORIES) {
