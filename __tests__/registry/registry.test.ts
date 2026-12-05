@@ -20,7 +20,7 @@ const read = (file: string) => fs.readFileSync(path.join(root, file), 'utf8');
 const ids = MATH_MODULES.map((m) => m.id) as ModuleId[];
 
 /** Top-level app folders that are not math modules. */
-const NOT_MODULES = new Set(['api', 'atlas', 'economics', 'narrations', 'search', 'solve', 'the-cube']);
+const NOT_MODULES = new Set(['api', 'atlas', 'narrations', 'search', 'solve', 'the-cube']);
 
 /** Lesson folders (app/<dir>/<slug>/page.tsx) under a top-level app folder. */
 function lessonRoutes(dir: string): string[] {
@@ -120,7 +120,6 @@ describe('feature flags', () => {
     expect(moduleFlagName('galois-theory')).toBe('NEXT_PUBLIC_GALOIS_THEORY_ENABLED');
     expect(moduleFlagName('p-adic-numbers')).toBe('NEXT_PUBLIC_P_ADIC_NUMBERS_ENABLED');
     expect(moduleFlagName('tda')).toBe('NEXT_PUBLIC_TDA_ENABLED');
-    expect(moduleFlagName('economics')).toBe('NEXT_PUBLIC_ECONOMICS_ENABLED');
   });
 
   it('enables every module by default and disables one set to false', () => {

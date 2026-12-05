@@ -1,0 +1,13 @@
+In 1936 John Maynard Keynes compared investing to a strange newspaper competition. Readers pick the prettiest faces from a hundred photographs, and the prize goes to whoever picks the faces most popular with everyone else. So you shouldn't pick the faces you like. You should pick the ones you think others will pick, or better still, the ones you think others think others will pick.
+
+Economists turned this into a game. Everyone chooses a number from zero to a hundred, and the winner is whoever comes closest to two thirds of the average.
+
+In the first demo, you play. Choose your number and submit it. Two hundred simulated players drop their guesses onto the line, coloured by how many steps ahead they reasoned. Then the average appears, and the target slides to two thirds of it. Notice the clumps. Someone who expects random guesses averaging fifty picks about thirty three. Someone who expects that picks about twenty two.
+
+Logic says keep going. Nobody should pick above sixty seven, so nobody should pick above forty four, and so on, all the way down to zero. Zero is the only equilibrium. But zero almost never wins, because real crowds stop after a step or two.
+
+The second demo is a ladder of reasoning. Each rung is a level of thinking, with a bar showing how much of the crowd stops there. Switch between the two models. In one, each level assumes everyone else is exactly one step behind. In the other, each level responds to the whole mix of people below it. Slide the crowd's average level up and down, and watch which rung wins. The best guess is to be one step cleverer than the crowd, not infinitely clever.
+
+In the third demo the same crowd plays ten rounds, learning the winning number each time. Press play and watch the histogram melt toward zero, and the averages fall in a straight line on the log scale. Nobody worked out the equilibrium. Ordinary reasoning, repeated, carried them there.
+
+Keynes's worry was about markets, where for a while it can pay to bet on what others will think rather than on what something is worth. The same thought lies behind herds, bank runs and bubbles.

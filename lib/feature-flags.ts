@@ -5,20 +5,20 @@ import type { ModuleId } from '@/lib/modules';
  * to 'false' turns a feature off.
  */
 
-/** A section that can be switched off: a math module, or the Economics Atlas. */
-export type FlaggedSection = ModuleId | 'economics';
+/** A section that can be switched off: any registered module. */
+export type FlaggedSection = ModuleId;
 
 /**
  * The environment variable that disables a section: the id upper-cased, with
  * dashes as underscores, e.g. NEXT_PUBLIC_GALOIS_THEORY_ENABLED for
- * 'galois-theory' and NEXT_PUBLIC_ECONOMICS_ENABLED for the Economics Atlas.
+ * 'galois-theory'.
  */
 export function moduleFlagName(id: FlaggedSection): string {
   return `NEXT_PUBLIC_${id.toUpperCase().replace(/-/g, '_')}_ENABLED`;
 }
 
 /**
- * Whether a module (or the Economics Atlas) is switched on. Set its variable
+ * Whether a module is switched on. Set its variable
  * (see moduleFlagName) to 'false' to disable it: every route under /<id> then
  * redirects home (via app/<id>/layout.tsx), and it drops out of the homepage,
  * sitemap, atlas graph and search.

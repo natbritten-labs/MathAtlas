@@ -6,7 +6,7 @@ import { THE_CUBE_PAGES } from '@/lib/the-cube-config';
 
 /**
  * Every enabled math module and lesson, from the registry, plus the original
- * cube lessons. The Economics Atlas stays out while it is unlisted.
+ * cube lessons.
  */
 function sitemapSections(): { route: string; slugs: string[] }[] {
   return [

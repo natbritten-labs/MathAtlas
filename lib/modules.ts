@@ -71,6 +71,15 @@ import { HODGE_PAGES } from './hodge-conjecture-config';
 import { BSD_PAGES } from './birch-swinnerton-dyer-config';
 import { CRYPTOGRAPHY_PAGES } from './cryptography-config';
 import { POINCARE_PAGES } from './poincare-config';
+import { SUPPLY_AND_DEMAND_PAGES } from './supply-and-demand-config';
+import { CONSUMER_CHOICE_PAGES } from './consumer-choice-config';
+import { FIRMS_AND_MARKETS_PAGES } from './firms-and-markets-config';
+import { EMERGENT_ECONOMIES_PAGES } from './emergent-economies-config';
+import { SOCIAL_CHOICE_PAGES } from './social-choice-config';
+import { ECONOMIC_GEOGRAPHY_PAGES } from './economic-geography-config';
+import { BUBBLES_AND_PANICS_PAGES } from './bubbles-and-panics-config';
+import { LEMONS_AND_SIGNALS_PAGES } from './lemons-and-signals-config';
+import { CYCLES_AND_CHAOS_PAGES } from './cycles-and-chaos-config';
 
 /**
  * The math module registry: the single source of truth for which modules
@@ -185,6 +194,25 @@ export const MATH_MODULES = [
       'Random networks (Erdős-Rényi, small-world, scale-free)',
     ],
     pages: GRAPH_THEORY_PAGES,
+  },
+  {
+    id: 'economic-geography',
+    title: 'Economic Geography',
+    description: 'Why farms form rings, towns form hexagons, and industry crowds into a few places — von Thünen’s rings, Hotelling’s beach, Christaller’s hexagons, core and periphery, Zipf’s law and the gravity of trade',
+    longDescription:
+      'Why is anything where it is? Watch rings of crops form around a market town, ice cream sellers crowd the middle of a beach, '
+      + 'market towns tile the plain in hexagons, industry pile into one region as transport gets cheaper, '
+      + 'city sizes fall on a power law, and trade between countries follow a law like gravity.',
+    accentColor: 'teal',
+    features: [
+      'Von Thünen’s rings of land use around a market town',
+      'Hotelling’s ice cream sellers bunching on a beach',
+      'Christaller’s hexagonal market areas and their hierarchy',
+      'Core and periphery: industry gathering as transport costs fall',
+      'Zipf’s law in real city sizes, and growth that produces it',
+      'The gravity model fitted to trade between countries',
+    ],
+    pages: ECONOMIC_GEOGRAPHY_PAGES,
   },
   {
     id: 'proof-techniques',
@@ -559,6 +587,25 @@ export const MATH_MODULES = [
     pages: DIFF_EQUATIONS_PAGES,
   },
   {
+    id: 'cycles-and-chaos',
+    title: 'Cycles and Chaos',
+    description: 'Supply chains that whip, economies that oscillate, and markets that turn chaotic — the beer game, the multiplier and accelerator, the Goodwin cycle, chaotic markets, the babysitting co-op and the Phillips machine',
+    longDescription:
+      'Economies rarely sit still. Play the beer game and watch the bullwhip grow up the supply chain, '
+      + 'set spending and investment against each other until output oscillates, follow wages and profits round the Goodwin cycle, '
+      + 'bend a cobweb market into chaos, run a babysitting co-op into recession, and pour water through the Phillips machine.',
+    accentColor: 'fuchsia',
+    features: [
+      'The beer game and the bullwhip effect up a supply chain',
+      'Samuelson’s multiplier–accelerator and its regions of cycles',
+      'The Goodwin cycle of wages and employment',
+      'A cobweb market that bifurcates into chaos',
+      'The babysitting co-op: a recession you can cure by printing scrip',
+      'The Phillips machine: an economy built out of water',
+    ],
+    pages: CYCLES_AND_CHAOS_PAGES,
+  },
+  {
     id: 'probability',
     title: 'Probability',
     description: 'Random walks, CLT, Monte Carlo, and Markov chains',
@@ -573,6 +620,24 @@ export const MATH_MODULES = [
       'Bayesian updating with medical test paradox',
     ],
     pages: PROBABILITY_PAGES,
+  },
+  {
+    id: 'bubbles-and-panics',
+    title: 'Bubbles and Panics',
+    description: 'How crowds of sensible people produce manias, herds, bank runs and crashes — Keynes’s beauty contest, information cascades, bank runs, speculative bubbles and financial contagion',
+    longDescription:
+      'Manias and panics are made of people acting sensibly given what they can see. Guess two-thirds of the average, '
+      + 'join a queue that may be a herd, decide whether to withdraw before the bank runs dry, '
+      + 'watch trend chasers inflate a bubble and fat tails appear, and knock one bank over in a network of loans.',
+    accentColor: 'rose',
+    features: [
+      'Keynes’s beauty contest and the levels of reasoning about others',
+      'Information cascades that send a whole queue the wrong way',
+      'A bank run as a coordination game, and what stops it',
+      'Trend chasers and fundamentalists making booms, busts and fat tails',
+      'Financial contagion in a network of banks that is robust yet fragile',
+    ],
+    pages: BUBBLES_AND_PANICS_PAGES,
   },
   {
     id: 'representation-theory',
@@ -753,6 +818,43 @@ export const MATH_MODULES = [
     pages: GAME_THEORY_PAGES,
   },
   {
+    id: 'social-choice',
+    title: 'Voting and Social Choice',
+    description: 'Why every way of adding up votes has a flaw, and how to find it — the paradox of voting, voting rules as maps, Arrow’s theorem, the median voter, strategic voting, apportionment and districting',
+    longDescription:
+      'Every election turns many rankings into one result, and mathematics proves that no way of doing it is perfect. '
+      + 'Find a cycle among three voters, see five voting rules drawn as maps of the same electorate, '
+      + 'hunt for the dictator in Arrow’s theorem, chase the median voter, manipulate a ballot, '
+      + 'watch a state lose a seat when the House grows, and paint district lines.',
+    accentColor: 'indigo',
+    features: [
+      'Condorcet cycles and agenda control among three voters',
+      'Plurality, runoff, Borda and approval drawn as maps of one electorate',
+      'Arrow’s theorem explored by searching for the dictator',
+      'The median voter, and the win sets that spin out of control in two dimensions',
+      'Strategic voting and the Gibbard–Satterthwaite theorem',
+      'The Alabama paradox and districts you draw yourself',
+    ],
+    pages: SOCIAL_CHOICE_PAGES,
+  },
+  {
+    id: 'emergent-economies',
+    title: 'Emergent Economies',
+    description: 'Simple agents following simple rules grow segregation, inequality and markets nobody designed — Schelling’s segregation model, the yard-sale model of wealth, Sugarscape, and the El Farol bar',
+    longDescription:
+      'Nobody plans a segregated city, a fortune or a crowded bar. Paint a city and watch mild preferences tip it into segregation, '
+      + 'let fair coin flips pile up wealth in a few hands, grow a society on a landscape of sugar, '
+      + 'and send a crowd of agents to a bar that is only fun when it is not too full.',
+    accentColor: 'cyan',
+    features: [
+      'Schelling’s segregation model, with the tipping point swept out',
+      'Fair coin flips that concentrate wealth, and a tax that stops it',
+      'Sugarscape agents gathering, trading and dying on sugar mountains',
+      'The El Farol bar and the minority game, with predictors that compete',
+    ],
+    pages: EMERGENT_ECONOMIES_PAGES,
+  },
+  {
     id: 'measure-theory',
     title: 'Measure Theory',
     description: 'σ-algebras, the Cantor set, convergence theorems, and Lp spaces',
@@ -859,6 +961,63 @@ export const MATH_MODULES = [
     pages: OPTIMIZATION_PAGES,
   },
   {
+    id: 'supply-and-demand',
+    title: 'Supply and Demand',
+    description: 'How buyers and sellers set prices, and what happens when governments step in — demand, supply, equilibrium, elasticity, surplus, price controls, and taxes and subsidies',
+    longDescription:
+      'How do millions of buyers and sellers, none of them in charge, settle on a price? Add up buyers into a demand curve, '
+      + 'trade in a simulated market pit until the price finds equilibrium, shift both curves after a bad harvest, '
+      + 'measure elasticity along a line, shade the surplus a market creates, cap rents and watch the queue form, '
+      + 'and drive a wedge between buyers and sellers to see who really pays a tax.',
+    accentColor: 'amber',
+    features: [
+      'Demand and supply curves built up buyer by buyer and seller by seller',
+      'A trading pit where simple traders find the equilibrium price',
+      'Elasticity measured live along a demand curve',
+      'Consumer and producer surplus shaded as you move the price',
+      'Rent control, gas lines and price floors, short run and long run',
+      'Tax incidence and deadweight loss from the tax wedge',
+    ],
+    pages: SUPPLY_AND_DEMAND_PAGES,
+  },
+  {
+    id: 'consumer-choice',
+    title: 'Consumer Choice',
+    description: 'How a buyer with a budget chooses, and where demand curves come from — budget lines, preferences and utility, the best affordable bundle, income and substitution effects, and deriving demand',
+    longDescription:
+      'You have a budget and more wants than it can cover. Drag a budget line as prices and income change, '
+      + 'draw a map of indifference curves, slide along the line to the best affordable bundle, '
+      + 'split a price change into its income and substitution effects, and trace a demand curve out of the choices.',
+    accentColor: 'violet',
+    features: [
+      'A budget line you drag, tilt and kink',
+      'Indifference maps for substitutes, complements and everything between',
+      'The best affordable bundle found by sliding along the line',
+      'A price change split into substitution and income effects',
+      'Demand curves traced point by point from the best choice',
+    ],
+    pages: CONSUMER_CHOICE_PAGES,
+  },
+  {
+    id: 'firms-and-markets',
+    title: 'Firms and Markets',
+    description: 'How firms decide what to produce, from perfect competition to monopoly — production, costs, price takers, monopoly, oligopoly, cartels, and monopolistic competition',
+    longDescription:
+      'Every firm asks how much to make and what to charge. Hire bakers until the next one adds less, turn wages into cost curves, '
+      + 'run a price-taking firm and watch entry drive profits to zero, set a monopolist’s price and discriminate between buyers, '
+      + 'play a duopoly and a cartel that is tempted to cheat, and place shops around a circle.',
+    accentColor: 'emerald',
+    features: [
+      'A bakery hiring bakers and adding ovens, with marginal product on screen',
+      'Cost curves built from wages, with average and marginal cost',
+      'Long-run entry and exit driving profits to zero',
+      'A monopolist choosing quantity, price and who pays what',
+      'A Cournot duopoly and a cartel game against a rival who may cheat',
+      'Monopolistic competition and shops spaced around a circle',
+    ],
+    pages: FIRMS_AND_MARKETS_PAGES,
+  },
+  {
     id: 'electromagnetism',
     title: 'Electro­magnetism',
     description: "Electric fields, Maxwell's equations, and EM waves",
@@ -963,6 +1122,24 @@ export const MATH_MODULES = [
       'Rate-distortion curves for lossy compression',
     ],
     pages: INFORMATION_THEORY_PAGES,
+  },
+  {
+    id: 'lemons-and-signals',
+    title: 'Lemons and Signals',
+    description: 'What happens to markets when one side knows more than the other — the market for lemons, signaling, screening, moral hazard and cheap talk',
+    longDescription:
+      'What happens to a market when the seller knows the car is a lemon and the buyer doesn’t? Watch a used-car market unravel, '
+      + 'pay for a diploma that teaches nothing but signals a lot, design an insurance menu that sorts customers, '
+      + 'set incentives for someone you can’t watch, and find how much a biased adviser can usefully say.',
+    accentColor: 'orange',
+    features: [
+      'A used-car lot that unravels when quality is hidden',
+      'Spence’s job-market signals, and what a diploma is worth',
+      'Insurance menus that screen customers, and when no equilibrium exists',
+      'Moral hazard: sharecroppers, fire insurance and incentive pay',
+      'Cheap talk: how much a biased adviser can credibly say',
+    ],
+    pages: LEMONS_AND_SIGNALS_PAGES,
   },
   {
     id: 'beautiful-varieties',

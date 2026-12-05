@@ -1,9 +1,0 @@
-In this lesson the bakery starts paying its bills, and its production curves turn into cost curves.
-
-The first demo puts the two side by side. On the left are the bars from the last lesson: how many extra loaves each baker adds. On the right is what those loaves cost. Every baker earns the same daily wage, so if a baker adds a lot of loaves, each one is cheap, and if a baker adds only a few, each one is expensive. Marginal cost, the cost of one more unit, is simply the wage divided by the marginal product. Step through the bakers and you will see that the tallest bar on the left is the lowest step on the right. Rising productivity means falling cost, and diminishing returns mean rising cost. That is why cost curves are shaped like a smile.
-
-The second demo shows total cost. The grey band at the bottom is fixed cost, the rent and insurance you pay even if you bake nothing. On top sits variable cost: flour, power and wages. Drag along the curve. The steepness of the teal tangent line is marginal cost. The steepness of the green line from the origin is average total cost, the cost per tray so far. Look for the spot where the green line just grazes the curve. There, average cost is as low as it gets, and it equals marginal cost.
-
-The third demo lays out all the per-unit costs together: average fixed cost, which keeps falling as the rent is spread over more trays; average variable cost and average total cost, both U-shaped; and marginal cost, slicing through both U shapes right at their lowest points. Think of a running grade average again. When the next tray costs less than the average, it pulls the average down; when it costs more, it pulls it up.
-
-Finally, move the fixed cost slider. Average total cost slides up and down, but marginal cost does not move at all. The rent is the same whether you bake one more tray or not. Keep that in mind, because it decides when a struggling business should stay open.

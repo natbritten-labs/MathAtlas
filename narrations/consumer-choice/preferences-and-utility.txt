@@ -1,0 +1,9 @@
+A budget tells you what a buyer can have. Preferences tell you what they want. Economists describe tastes in a surprisingly simple way: they just rank bundles from better to worse.
+
+The first demo turns that ranking into a landscape. The floor is every possible bundle, and the height of the hill above each point is its utility, a number that is bigger for bundles the buyer likes more. Slide the slice up and down. Where the slice cuts the hill, you get a curve of bundles that all sit at the same height. Drop that curve onto the floor and you have an indifference curve: every bundle on it is exactly as good as every other. The faint pink lines on the floor are a whole map of them, like contour lines on a hiking map.
+
+Now try the buttons that change the height to U squared or the square root of U. The hill changes shape completely, but look at the floor. The map does not move. Only the ranking matters, so economists say utility is ordinal. The numbers are just labels for the order.
+
+In the second demo, drag the bundle around and switch between pairs of goods. Coffee and tea, for someone who treats them as interchangeable, give straight lines. Coffee and milk, if you only want them together in a fixed ratio, give L shapes. Coffee and books give smooth curves bowed toward the origin. The dashed line shows the slope at your bundle. Its steepness is the marginal rate of substitution: how many books you would give up for one more cup, and still feel just as well off.
+
+The last demo walks down one curve a single cup at a time. Each red drop is the price you would pay, in books, for the next cup. Watch the bars shrink. The more coffee you already have, the less you will give up for another. That shrinking trade-off, called diminishing marginal rate of substitution, is exactly what bends the curves into bowls. Switch to coffee and tea, and the bars stay equal, because to that buyer a cup is always a cup.

@@ -35,8 +35,6 @@ narrations/   one narration script per lesson
 __tests__/    tests, mostly for the math in lib/
 ```
 
-The Economics Atlas under `app/economics/` is experimental and unlisted.
-
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).

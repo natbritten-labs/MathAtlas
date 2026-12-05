@@ -68,8 +68,8 @@ visit(registry, node => {
 });
 // Include public learning pages outside the module registry (such as the original
 // cube lessons and solver). The homepage/search page are navigation, not results,
-// and unlisted sections (the Economics Atlas while it is being built) stay out.
-const UNLISTED = new Set(['search', 'economics']);
+// stay out.
+const UNLISTED = new Set(['search']);
 for (const entry of fs.readdirSync(path.join(root, 'app'), { withFileTypes: true })) {
   const file = path.join(root, 'app', entry.name, 'page.tsx');
   if (!entry.isDirectory() || UNLISTED.has(entry.name) || modules.some(m => m.id === entry.name) || !fs.existsSync(file)) continue;

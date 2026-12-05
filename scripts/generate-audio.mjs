@@ -200,7 +200,7 @@ const PRONUNCIATIONS = [
   ['\\bBackurs\\b', 'BACK-urs'],
   ['\\bIndyk\\b', 'IN-dick'],
 
-  // Economics Atlas names
+  // Names in the economics modules
   ['\\bCournot\\b', 'koor-NOH'],
   ['\\bBertrand\\b', 'bair-TRAHN'],
   ['\\bGiffen\\b', 'Giff-en'],
