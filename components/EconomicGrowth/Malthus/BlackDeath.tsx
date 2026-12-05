@@ -98,7 +98,12 @@ export function BlackDeath() {
           <DemoStat value={rmse.toFixed(3)} label="model miss, 1348–1600 (log RMSE)" tone="emerald" />
         </div>
         <DemoCallout>
-          {!recurring ? (
+          {!recurring && kill === 0 ? (
+            <>
+              With no plague the model stays at its pre-1348 income of {money(pre)}, while England’s rose to {money(englandPeak)} by 1400. Raise the death toll
+              to see how much of that one plague can explain.
+            </>
+          ) : !recurring ? (
             <>
               One plague killing {kill}% raises income at once, by {Math.round((Math.pow(1 / (1 - kill / 100), DEFAULT_MALTHUS.landShare) - 1) * 100)}% in the
               model, but half of the gain is gone within {halfBack ?? '—'} years as population recovers. England’s income stayed high for well over a century.

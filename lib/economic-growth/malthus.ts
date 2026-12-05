@@ -79,6 +79,15 @@ export function movingEquilibriumIncome(p: MalthusParams): number {
   return Math.sqrt(lo * hi);
 }
 
+/**
+ * Population beyond which the year-by-year demo stops: under sustained
+ * progress numbers would otherwise grow until they overflow.
+ */
+export const POPULATION_CAP = 1e6;
+
+/** Share of the population that survives the demo's plague: a third die. */
+export const PLAGUE_SURVIVORS = 2 / 3;
+
 export interface MalthusState {
   year: number;
   tech: number;

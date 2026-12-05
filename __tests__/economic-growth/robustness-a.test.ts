@@ -1,6 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { counterfactual, nearestIncome2022, richest2022 } from '@/lib/economic-growth/compound';
 import { seriesPoints } from '@/lib/economic-growth/series';
+import {
+  DEFAULT_MALTHUS,
+  equilibriumIncome,
+  equilibriumState,
+  incomeAt,
+  movingEquilibriumIncome,
+  PLAGUE_SURVIVORS,
+  POPULATION_CAP,
+  step,
+} from '@/lib/economic-growth/malthus';
 
 describe('one percentage point: matching the counterfactual to a country', () => {
   const us = seriesPoints('USA').filter((p) => p.year >= 1870);
@@ -27,5 +37,31 @@ describe('one percentage point: matching the counterfactual to a country', () =>
   it('a point slower lands on a middle-income country, a tenth slower on a rich one', () => {
     expect(counterfactual(v0, v1, 152, -0.01).value).toBeLessThan(v1 / 4);
     expect(counterfactual(v0, v1, 152, -0.001).value).toBeGreaterThan(v1 / 4);
+  });
+});
+
+describe('Malthusian simulation guards', () => {
+  it('the plague kills a third, as its button says', () => {
+    expect(1 - PLAGUE_SURVIVORS).toBeCloseTo(1 / 3, 12);
+  });
+
+  it('reaches the population cap under the fastest progress while every number is still finite', () => {
+    const p = { ...DEFAULT_MALTHUS, landShare: 0.2, techGrowth: 0.01 };
+    let s = equilibriumState({ ...p, tech: 1 }, 0);
+    let years = 0;
+    while (s.pop <= POPULATION_CAP && years < 10000) {
+      s = step(p, s);
+      years++;
+    }
+    expect(years).toBeLessThan(2000);
+    expect(Number.isFinite(s.tech) && Number.isFinite(incomeAt(p, s.tech, s.pop))).toBe(true);
+  });
+
+  it('income under fast progress is well above subsistence, so the callout must not call it slight', () => {
+    const fast = movingEquilibriumIncome({ ...DEFAULT_MALTHUS, landShare: 0.2, techGrowth: 0.01 });
+    const slow = movingEquilibriumIncome({ ...DEFAULT_MALTHUS, techGrowth: 0.001 });
+    const base = equilibriumIncome(DEFAULT_MALTHUS);
+    expect(fast / base).toBeGreaterThan(1.25);
+    expect(slow / base).toBeLessThan(1.25);
   });
 });

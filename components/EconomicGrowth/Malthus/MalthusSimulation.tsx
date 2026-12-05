@@ -9,6 +9,8 @@ import {
   equilibriumState,
   incomeAt,
   movingEquilibriumIncome,
+  PLAGUE_SURVIVORS,
+  POPULATION_CAP,
   step,
   type MalthusParams,
   type MalthusState,
@@ -68,13 +70,13 @@ export function MalthusSimulation() {
       record();
     }
     // stop before numbers grow absurd under sustained progress
-    if (stateRef.current.pop > 1e6) setRunning(false);
+    if (stateRef.current.pop > POPULATION_CAP) setRunning(false);
     setTick((t) => t + 1);
   }, running);
 
   const shock = (kind: 'plague' | 'crop') => {
     const s = stateRef.current;
-    stateRef.current = kind === 'plague' ? { ...s, pop: s.pop * 0.65 } : { ...s, tech: s.tech * 1.3 };
+    stateRef.current = kind === 'plague' ? { ...s, pop: s.pop * PLAGUE_SURVIVORS } : { ...s, tech: s.tech * 1.3 };
     const ev = { year: s.year, label: kind === 'plague' ? 'plague' : 'new crop' };
     eventsRef.current = [...eventsRef.current.filter((e) => e.year > s.year - WINDOW), ev];
     setLastEvent(ev);
@@ -140,7 +142,8 @@ export function MalthusSimulation() {
     [rows.length, last.year, last.income, landShare, techGrowth]
   );
 
-  const eq = techGrowth > 0 ? movingEquilibriumIncome(params) : equilibriumIncome(params);
+  const eq0 = equilibriumIncome(params);
+  const eq = techGrowth > 0 ? movingEquilibriumIncome(params) : eq0;
   const popGrowth = rows.length > 50 ? Math.log(last.pop / rows[rows.length - 51].pop) / 50 : 0;
   const since = lastEvent ? last.year - lastEvent.year : null;
 
@@ -148,9 +151,10 @@ export function MalthusSimulation() {
   if (techGrowth > 0) {
     verdict = (
       <>
-        Technology is improving {techGrowth.toFixed(2)}% a year, about the pace of medieval and early-modern Europe. Population keeps up by growing
-        about {(techGrowth / landShare).toFixed(2)}% a year (the rate of progress divided by land’s share), and income settles only slightly above
-        subsistence, at about {money(eq)}. Faster progress mostly buys a faster-growing population.
+        Technology is improving {techGrowth.toFixed(2)}% a year,{' '}
+        {techGrowth <= 0.2 ? 'about the pace of medieval and early-modern Europe' : 'far faster than any pre-industrial economy managed'}. Population keeps up by growing
+        about {(techGrowth / landShare).toFixed(2)}% a year (the rate of progress divided by land’s share), and income settles{' '}
+        {eq < 1.25 * eq0 ? 'only slightly above subsistence' : `at ${(eq / eq0).toFixed(1)} times the no-progress level`}, at about {money(eq)}. Faster progress mostly buys a faster-growing population.
       </>
     );
   } else if (lastEvent && since != null && since < 150) {
@@ -182,7 +186,16 @@ export function MalthusSimulation() {
         </div>
         <DemoCallout>{verdict}</DemoCallout>
         <div className="flex flex-wrap gap-2">
-          <ActionButton primary onClick={() => setRunning((r) => !r)}>{running ? 'Pause' : 'Run'}</ActionButton>
+          <ActionButton
+            primary
+            onClick={() => {
+              // after the population cap stopped the run, start again from the beginning rather than stalling
+              if (!running && stateRef.current.pop > POPULATION_CAP) reset();
+              setRunning((r) => !r);
+            }}
+          >
+            {running ? 'Pause' : 'Run'}
+          </ActionButton>
           <ActionButton tone="rose" onClick={() => shock('plague')}>Plague (a third die)</ActionButton>
           <ActionButton onClick={() => shock('crop')}>New crop (+30% output)</ActionButton>
           <ActionButton onClick={reset}>Reset</ActionButton>
