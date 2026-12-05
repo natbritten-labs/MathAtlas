@@ -11,6 +11,8 @@ import {
   POPULATION_CAP,
   step,
 } from '@/lib/economic-growth/malthus';
+import { convergenceSample } from '@/lib/economic-growth/convergence';
+import type { PwtYear } from '@/lib/economic-growth/pwt';
 import { consumptionFallCause, DEFAULT_SOLOW, goldenRuleSaving } from '@/lib/economic-growth/solow';
 
 describe('one percentage point: matching the counterfactual to a country', () => {
@@ -82,5 +84,15 @@ describe('Solow time paths: why consumption falls', () => {
       if (cause === 'oversaving') expect(s).toBeGreaterThan(goldenRuleSaving(DEFAULT_SOLOW));
       if (cause === 'undersaving') expect(s).toBeLessThan(DEFAULT_SOLOW.s);
     }
+  });
+});
+
+describe('world convergence scatter range', () => {
+  it('has starting incomes beyond the $400–$150,000 axis, which the chart pins to its edges', () => {
+    const outside = (['1960', '1980', '2000'] as const).flatMap((y) =>
+      convergenceSample(Number(y) as PwtYear, 2019).filter((o) => Math.exp(o.logY0) > 150000 || Math.exp(o.logY0) < 400),
+    );
+    expect(outside.length).toBeGreaterThan(0);
+    for (const o of outside) expect(Number.isFinite(o.logY0) && Number.isFinite(o.growth)).toBe(true);
   });
 });

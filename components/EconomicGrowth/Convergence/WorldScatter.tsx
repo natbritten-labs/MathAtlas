@@ -37,6 +37,8 @@ export function WorldScatter() {
   const X1 = 150000;
   const Y0 = -0.06;
   const Y1 = 0.1;
+  // a few oil states start above the axis (over $150,000 in 1980), so pin them to its edge like growth
+  const xOf = (o: { logY0: number }) => Math.max(X0, Math.min(X1, Math.exp(o.logY0)));
 
   const { canvasRef } = useCanvas(
     (ctx, width, height) => {
@@ -58,8 +60,8 @@ export function WorldScatter() {
         const c = reg == null ? '#cbd5e1' : MPD_REGION_COLORS[reg];
         const y = Math.max(Y0, Math.min(Y1, o.growth));
         const sel = o.code === hover;
-        dot(ctx, f.X(Math.exp(o.logY0)), f.Y(y), sel ? 5.5 : 3.4, c, sel ? ECON.text : undefined);
-        if (sel) drawScreenText(ctx, `${o.name}: ${pct(o.growth, 1)}`, f.X(Math.exp(o.logY0)) + 7, f.Y(y) - 4, { color: ECON.text, font: TINY_FONT, baseline: 'bottom', align: f.X(Math.exp(o.logY0)) > width - 130 ? 'right' : 'left' });
+        dot(ctx, f.X(xOf(o)), f.Y(y), sel ? 5.5 : 3.4, c, sel ? ECON.text : undefined);
+        if (sel) drawScreenText(ctx, `${o.name}: ${pct(o.growth, 1)}`, f.X(xOf(o)) + 7, f.Y(y) - 4, { color: ECON.text, font: TINY_FONT, baseline: 'bottom', align: f.X(xOf(o)) > width - 130 ? 'right' : 'left' });
       }
       if (fit) {
         const [a, b] = fit.fit.coef;
@@ -91,7 +93,7 @@ export function WorldScatter() {
           let best: string | null = null;
           let bd = 100;
           for (const o of sample) {
-            const d = (X(Math.exp(o.logY0)) - px) ** 2 + (Y(Math.max(Y0, Math.min(Y1, o.growth))) - py) ** 2;
+            const d = (X(xOf(o)) - px) ** 2 + (Y(Math.max(Y0, Math.min(Y1, o.growth))) - py) ** 2;
             if (d < bd) {
               bd = d;
               best = o.code;
