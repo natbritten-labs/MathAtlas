@@ -1428,6 +1428,20 @@ const PRONUNCIATIONS = [
   ['\\bTian\\b', 'Tyen'],
   ['\\bCao\\b', 'Tsao'],
   ['\\bZhu\\b', 'Joo'],
+  // Macroeconomics
+  ['\\bVolcker', 'VOHL-ker'],
+  ['\\bOkun', 'OH-kun'],
+  ['\\bSahm\\b', 'Sahhm'],
+  ['\\bCagan', 'KAY-gun'],
+  ['\\bLebergott\\b', 'LEE-ber-got'],
+  ['\\bKydland\\b', 'KID-land'],
+  ['\\bMundell', 'mun-DELL'],
+  ['\\bBlanchard\\b', 'blahn-SHAR'],
+  ['\\bBernanke\\b', 'ber-NAN-kee'],
+  ['\\bHanke\\b', 'HAHN-kee'],
+  ['\\bKrus\\b', 'Kroos'],
+  ['\\bBoskin\\b', 'BOSS-kin'],
+  ['\\bSolow\\b', 'SOH-loh'],
 ];
 
 // JavaScript's \b only knows ASCII letters, so '\\bPoincaré\\b' never matched ("é" counts as a
