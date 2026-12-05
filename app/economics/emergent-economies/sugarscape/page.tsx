@@ -85,7 +85,7 @@ export default function SugarscapePage() {
             Everyone starts with between 5 and 25 units of sugar, a Gini coefficient of only about 0.2. With ageing and
             replacement, Epstein and Axtell found that the wealth distribution becomes strongly skewed, with a few very rich
             agents and many poor ones, qualitatively like real wealth distributions. Here the Gini coefficient rises to around
-            0.4 to 0.55, higher for longer lifespans.
+            0.4 to 0.55, and tends to be higher for longer lifespans.
           </p>
           <p>
             The ingredients are all differences of circumstance and endowment: being born near a peak or in the desert, being
