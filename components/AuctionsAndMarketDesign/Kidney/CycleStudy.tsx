@@ -71,11 +71,11 @@ export function CycleStudy() {
           ctx.fill();
         });
       });
-      // legend, stacked at the top left of the plot
+      // legend, stacked at the top left of the plot, clear of the 100% gridline
       STUDY_CONFIGS.forEach((cfg, c) => {
         ctx.fillStyle = COLORS[c];
-        ctx.fillRect(b.x + 8, b.y + 6 + c * 15, 10, 10);
-        drawScreenText(ctx, cfg.label, b.x + 22, b.y + 5 + c * 15, { color: INK.text, font: FONT });
+        ctx.fillRect(b.x + 8, b.y + 12 + c * 15, 10, 10);
+        drawScreenText(ctx, cfg.label, b.x + 22, b.y + 11 + c * 15, { color: INK.text, font: FONT });
       });
     },
     [rows]

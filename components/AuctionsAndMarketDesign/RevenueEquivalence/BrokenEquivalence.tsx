@@ -6,7 +6,7 @@ import { drawScreenText, useCanvas } from '@/components/Calculus/shared/plot';
 import { TINY, panel, yTicks } from '@/components/EmergentEconomies/shared/sim';
 import { expectedRevenues, simulateRevenues, type Scenario, type ScenarioParams } from '@/lib/auctions-and-market-design/revenue';
 import { mean, mulberry32, stdev } from '@/lib/auctions-and-market-design/random';
-import { FORMAT_INK, INK, dollars } from '../shared/ink';
+import { FORMAT_INK, INK, dollars, niceTicks, tickDollars } from '../shared/ink';
 import { curve, dot, legend, vMark, xTicks, type Axes } from '../ClassicAuctions/chart';
 
 /**
@@ -58,8 +58,8 @@ export function BrokenEquivalence() {
       const title = scenario === 'asymmetric' ? 'Expected revenue as one bidder grows stronger' : scenario === 'risk-averse' ? 'Expected revenue as bidders grow more risk averse' : 'Expected revenue, standard assumptions';
       const b = panel(ctx, { x: 8, y: 8, w: width - 16, h: height - 16 }, title, { padLeft: 46, padBottom: 34 });
       const a: Axes = { b, xlo: scenario === 'risk-averse' ? xr.hi : xr.lo, xhi: scenario === 'risk-averse' ? xr.lo : xr.hi, ylo: yr.lo, yhi: yr.hi };
-      const mid = (yr.lo + yr.hi) / 2;
-      yTicks(ctx, b, [yr.lo + (yr.hi - yr.lo) * 0.15, mid, yr.hi].map((v) => Math.round(v * 100) / 100), yr.lo, yr.hi, (v) => dollars(v));
+      const yt = niceTicks(yr.lo, yr.hi, 3);
+      yTicks(ctx, b, yt, yr.lo, yr.hi, tickDollars(yt));
       if (scenario === 'standard') {
         xTicks(ctx, a, [1, 0.5, 0.05], () => '');
         const e = exact;

@@ -118,9 +118,12 @@ export function BilateralTrade() {
         const w = (v / FIRST_BEST) * (bb.w * 0.62);
         ctx.fillStyle = color;
         ctx.globalAlpha = 0.8;
-        ctx.fillRect(bb.x, y + rh * 0.45, w, rh * 0.4);
+        // label on top, bar underneath, never overlapping however short the rows get
+        const roomy = rh >= 28;
+        const textH = roomy ? 14 : 11;
+        ctx.fillRect(bb.x, y + textH + 1, w, Math.max(3, Math.min(rh * 0.4, rh - textH - 4)));
         ctx.globalAlpha = 1;
-        drawScreenText(ctx, `${label}: ${dollars(v, 2)}`, bb.x, y + 1, { color: INK.text, font: FONT });
+        drawScreenText(ctx, `${label}: ${dollars(v, 2)}`, bb.x, y + 1, { color: INK.text, font: roomy ? FONT : TINY });
       });
     },
     [points, mode, price]

@@ -63,7 +63,7 @@ export function OilLeases() {
       ctx.fillStyle = INK.background;
       ctx.fillRect(0, 0, width, height);
       // the current tract: your estimate and bid
-      const tb = panel(ctx, { x: 8, y: 8, w: width - 16, h: 104 }, revealed ? 'Last lease, revealed' : 'This lease', { padLeft: 14, padBottom: 20 });
+      const tb = panel(ctx, { x: 8, y: 8, w: width - 16, h: 104 }, revealed ? 'Last lease, revealed' : 'This lease: true value and rival bids hidden', { padLeft: 14, padBottom: 20 });
       const ta: Axes = { b: tb, xlo: LO - E, xhi: HI + E, ylo: 0, yhi: 1 };
       xTicks(ctx, ta, [10, 30, 50, 70, 90], (v) => `$${v}M`);
       if (revealed) {
@@ -77,9 +77,8 @@ export function OilLeases() {
           font: FONT,
         });
       } else {
-        vMark(ctx, ta, lease.signal, INK.you, `your geologists say ${M(lease.signal)}`, { dash: [4, 3] });
+        vMark(ctx, ta, lease.signal, INK.you, `your geologists say ${M(lease.signal)}`, { dash: [4, 3], align: lease.signal > 65 ? 'right' : lease.signal < 35 ? 'left' : 'center' });
         dot(ctx, ta, lease.signal - shade, 0.3, INK.you, 6);
-        drawScreenText(ctx, 'true value and rival bids hidden', tb.x + tb.w - 6, tb.y + 4, { color: INK.muted, align: 'right', font: TINY });
       }
       // running profit
       const pb = panel(ctx, { x: 8, y: 120, w: width - 16, h: height - 128 }, 'Your running profit', { padLeft: 50, padBottom: 14 });

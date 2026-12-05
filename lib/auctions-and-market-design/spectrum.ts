@@ -267,11 +267,23 @@ export function runReverseClock(stations: readonly Station[], graph: readonly nu
   return s;
 }
 
-/** A seeded scatter of stations, with values and volumes, for the demo. */
-export function makeStations(rand: () => number, count: number): Station[] {
+/**
+ * A seeded scatter of stations, with values and volumes, for the demo.
+ * Stations are kept at least `minGap` apart (best of 60 tries each), so
+ * their circles and offer labels do not pile on top of each other.
+ */
+export function makeStations(rand: () => number, count: number, minGap = 0.1): Station[] {
+  const placed: { x: number; y: number }[] = [];
   return Array.from({ length: count }, (_, id) => {
-    const x = 0.06 + 0.88 * rand();
-    const y = 0.08 + 0.84 * rand();
+    let best = { x: 0.5, y: 0.5, gap: -1 };
+    for (let tries = 0; tries < 60 && best.gap < minGap; tries++) {
+      const cx = 0.06 + 0.88 * rand();
+      const cy = 0.08 + 0.84 * rand();
+      const gap = Math.min(Infinity, ...placed.map((q) => Math.hypot(q.x - cx, q.y - cy)));
+      if (gap > best.gap) best = { x: cx, y: cy, gap };
+    }
+    const { x, y } = best;
+    placed.push({ x, y });
     const volume = 0.5 + rand();
     // a station's value is loosely related to its size, with plenty of noise
     const value = volume * (0.15 + 0.6 * rand());

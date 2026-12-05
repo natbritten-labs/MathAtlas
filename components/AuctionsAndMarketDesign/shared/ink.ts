@@ -57,3 +57,26 @@ export function bigMoney(x: number): string {
   if (Math.abs(x) >= 1e6) return `$${(x / 1e6).toFixed(1)} million`;
   return `$${Math.round(x).toLocaleString('en-US')}`;
 }
+
+/**
+ * Evenly spaced round ticks covering [lo, hi] (values on the $0–$100 scale
+ * as fractions of 1), about `count` of them, with a step of 1, 2, 2.5 or 5
+ * times a power of ten, so labels never round to uneven dollar amounts.
+ */
+export function niceTicks(lo: number, hi: number, count = 4): number[] {
+  if (!(hi > lo)) return [lo];
+  const raw = (hi - lo) / count;
+  const p = 10 ** Math.floor(Math.log10(raw));
+  // the round step closest to the raw one, on a log scale
+  const step = [1, 2, 2.5, 5, 10].map((m) => m * p).reduce((a, b) => (Math.abs(Math.log(b / raw)) < Math.abs(Math.log(a / raw)) ? b : a));
+  const out: number[] = [];
+  for (let k = Math.ceil(lo / step - 1e-9); k * step <= hi + 1e-12; k++) out.push(Math.round(k * step * 1e9) / 1e9);
+  return out;
+}
+
+/** dollars() with just enough decimals for a tick step (so $2.5 is not shown as $3). */
+export function tickDollars(ticks: readonly number[]): (v: number) => string {
+  const step = ticks.length > 1 ? Math.abs(ticks[1] - ticks[0]) : 1;
+  const digits = Math.round(step * 100) === step * 100 || step * 100 >= 10 ? 0 : 1;
+  return (v) => dollars(v, Math.abs(Math.round(v * 100) - v * 100) < 1e-6 ? 0 : digits);
+}

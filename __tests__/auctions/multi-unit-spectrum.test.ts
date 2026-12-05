@@ -192,6 +192,19 @@ describe('the 1999 German GSM auction', () => {
   });
 });
 
+describe('incentive auction map layout', () => {
+  it('keeps stations far enough apart that their labels do not overlap', () => {
+    for (let layout = 0; layout < 40; layout++) {
+      const stations = makeStations(mulberry32(layout * 7 + 1), 22);
+      let closest = Infinity;
+      for (let i = 0; i < stations.length; i++)
+        for (let j = i + 1; j < stations.length; j++)
+          closest = Math.min(closest, Math.hypot(stations[i].x - stations[j].x, stations[i].y - stations[j].y));
+      expect(closest).toBeGreaterThanOrEqual(0.1);
+    }
+  });
+});
+
 describe('demand reduction integral', () => {
   it('matches a large simulation to a tenth of a cent on the $100 scale, for both pricing rules', () => {
     const draws = drawRivalSets(mulberry32(5), 100_000, 6);

@@ -6,7 +6,7 @@ import { drawScreenText, useCanvas } from '@/components/Calculus/shared/plot';
 import { FONT } from '@/components/EmergentEconomies/shared/sim';
 import { bestBidOnGrid } from '@/lib/auctions-and-market-design/auctions';
 import { directMechanismProfit, naiveDirectProfit } from '@/lib/auctions-and-market-design/mechanism';
-import { INK, dollars } from '../shared/ink';
+import { INK, dollars, niceTicks, tickDollars } from '../shared/ink';
 import { chartFrame, plotCurve } from './frame';
 
 /**
@@ -42,7 +42,7 @@ export function RevelationPrinciple() {
         { x: 8, y: 8, w: width - 16, h: height - 16 },
         'Your expected profit from each report',
         { lo: 0, hi: 1, ticks: [0, 0.25, 0.5, 0.75, 1], fmt: (v) => dollars(v), label: 'the value you report' },
-        { lo: -0.6 * yMax, hi: yMax, ticks: [-0.5 * yMax, 0, yMax / 2], fmt: (v) => dollars(v) }
+        { lo: -0.6 * yMax, hi: yMax, ticks: niceTicks(-0.55 * yMax, 0.9 * yMax, 3), fmt: tickDollars(niceTicks(-0.55 * yMax, 0.9 * yMax, 3)) }
       );
       // the true value
       ctx.strokeStyle = INK.value;
@@ -52,7 +52,7 @@ export function RevelationPrinciple() {
       ctx.lineTo(f.sx(value), f.b.y + f.b.h);
       ctx.stroke();
       ctx.setLineDash([]);
-      drawScreenText(ctx, 'your true value', f.sx(value) + 4, f.b.y + f.b.h - 16, { color: INK.value, font: FONT });
+      drawScreenText(ctx, 'your true value', f.sx(value) + (value > 0.7 ? -4 : 4), f.b.y + f.b.h - 16, { color: INK.value, font: FONT, align: value > 0.7 ? 'right' : 'left' });
       plotCurve(ctx, f, naive, 0, 1, NAIVE, 2);
       plotCurve(ctx, f, direct, 0, 1, DIRECT, 2.5);
       // optima and the reader's report

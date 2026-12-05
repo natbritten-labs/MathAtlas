@@ -5,7 +5,7 @@ import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider
 import { drawScreenText, useCanvas } from '@/components/Calculus/shared/plot';
 import { TINY, panel, yTicks } from '@/components/EmergentEconomies/shared/sim';
 import { firstPriceBid, firstPriceExpectedProfit, firstPriceWinChance } from '@/lib/auctions-and-market-design/auctions';
-import { INK, dollars } from '../shared/ink';
+import { INK, dollars, niceTicks, tickDollars } from '../shared/ink';
 import { band, curve, dot, legend, vMark, xTicks, type Axes } from '../ClassicAuctions/chart';
 
 /**
@@ -27,15 +27,17 @@ export function ProfitHill() {
   const mine = firstPriceExpectedProfit(value, bid, n);
   const best = firstPriceExpectedProfit(value, star, n);
   const p = firstPriceWinChance(bid, n);
-  const yMax = Math.max(0.05, best) * 1.4;
 
   const { canvasRef } = useCanvas(
     (ctx, width, height) => {
       ctx.fillStyle = INK.background;
       ctx.fillRect(0, 0, width, height);
       const b = panel(ctx, { x: 8, y: 8, w: width - 16, h: height - 16 }, 'Expected profit of each bid', { padLeft: 46, padBottom: 34 });
+      // more headroom on narrow screens, where the legend wraps onto two lines
+      const yMax = Math.max(0.05, best) * (width < 560 ? 1.8 : 1.4);
       const a: Axes = { b, xlo: 0, xhi: 1, ylo: Math.min(-0.03, firstPriceExpectedProfit(value, 1, n) * 1.1), yhi: yMax };
-      yTicks(ctx, b, [0, Math.round((yMax / 2) * 100) / 100], a.ylo, a.yhi, (v) => dollars(v));
+      const ticks = niceTicks(a.ylo, best * 1.05, 3);
+      yTicks(ctx, b, ticks, a.ylo, a.yhi, tickDollars(ticks));
       xTicks(ctx, a, [0, 0.25, 0.5, 0.75, 1], (v) => dollars(v));
       drawScreenText(ctx, 'your bid →', b.x + b.w, b.y + b.h + 16, { color: INK.muted, align: 'right', font: TINY });
       // win chance and margin, rescaled to the profit axis for shape

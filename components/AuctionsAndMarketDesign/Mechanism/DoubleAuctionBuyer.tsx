@@ -7,7 +7,7 @@ import { FONT } from '@/components/EmergentEconomies/shared/sim';
 import { bestBidOnGrid } from '@/lib/auctions-and-market-design/auctions';
 import { buyerExpectedGain, csAsk, csBid, doubleAuction } from '@/lib/auctions-and-market-design/mechanism';
 import { mulberry32 } from '@/lib/auctions-and-market-design/random';
-import { INK, dollars } from '../shared/ink';
+import { INK, dollars, niceTicks, tickDollars } from '../shared/ink';
 import { chartFrame, plotCurve } from './frame';
 
 /**
@@ -50,7 +50,7 @@ export function DoubleAuctionBuyer() {
         { x: 8, y: 8, w: width - 16, h: height - 16 },
         'Your expected gain from each bid',
         { lo: 0, hi: 1, ticks: [0, 0.25, 0.5, 0.75, 1], fmt: (v) => dollars(v), label: 'your bid' },
-        { lo: 0, hi: yMax, ticks: [0, yMax / 2], fmt: (v) => dollars(v, 1) }
+        { lo: 0, hi: yMax, ticks: niceTicks(0, yMax * 0.9, 3), fmt: tickDollars(niceTicks(0, yMax * 0.9, 3)) }
       );
       ctx.fillStyle = 'rgba(56,189,248,0.10)';
       ctx.fillRect(f.sx(csAsk(0)), f.b.y, f.sx(csAsk(1)) - f.sx(csAsk(0)), f.b.h);

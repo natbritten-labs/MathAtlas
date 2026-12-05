@@ -6,7 +6,7 @@ import { drawScreenText, useCanvas } from '@/components/Calculus/shared/plot';
 import { TINY, panel, series, yTicks } from '@/components/EmergentEconomies/shared/sim';
 import { drawValues, firstPriceBid, rivalBid, settleReader, shadingRuleRun, type ReaderResult } from '@/lib/auctions-and-market-design/auctions';
 import { mulberry32 } from '@/lib/auctions-and-market-design/random';
-import { INK, dollars } from '../shared/ink';
+import { INK, dollars, niceTicks, tickDollars } from '../shared/ink';
 import { legend } from '../ClassicAuctions/chart';
 
 /**
@@ -66,8 +66,8 @@ export function RoundsVsBots() {
       const all = [...mine, ...eq, 0];
       const hi = Math.max(0.2, ...all) * 1.1;
       const lo = Math.min(0, ...all) * 1.1;
-      const ticks = [lo, 0, hi / 2, hi].filter((v, i, xs) => xs.indexOf(v) === i && (v === 0 || Math.abs(v) > (hi - lo) * 0.12));
-      yTicks(ctx, b, ticks, lo, hi, (v) => dollars(v));
+      const ticks = niceTicks(lo, hi, 3);
+      yTicks(ctx, b, ticks, lo, hi, tickDollars(ticks));
       const slots = Math.max(10, mine.length);
       series(ctx, b, [0, ...eq], lo, hi, { color: INK.good, width: 2, slots: slots + 1 });
       series(ctx, b, [0, ...mine], lo, hi, { color: INK.you, width: 2.5, slots: slots + 1 });

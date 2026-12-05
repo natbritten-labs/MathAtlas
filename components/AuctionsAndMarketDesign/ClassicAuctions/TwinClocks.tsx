@@ -55,7 +55,19 @@ export function TwinClocks() {
         const b = panel(ctx, box, title, { padLeft: 40, padBottom: 14 });
         const y = (v: number) => b.y + b.h - v * b.h;
         for (const v of [0, 0.25, 0.5, 0.75, 1]) drawScreenText(ctx, dollars(v), b.x - 6, y(v), { color: INK.muted, align: 'right', baseline: 'middle', font: TINY });
-        // bidders as ticks at their limits
+        // bidders as ticks at their limits; labels sit in one column to the right
+        // of every line, nudged apart so that close values do not collide
+        const labelX = b.x + 14 + b.w * 0.64;
+        const labelY = marks.map((m) => y(m));
+        const byHeight = marks.map((_, i) => i).sort((p, q) => labelY[p] - labelY[q]);
+        for (let k = 1; k < byHeight.length; k++) {
+          const [above, here] = [byHeight[k - 1], byHeight[k]];
+          labelY[here] = Math.max(labelY[here], labelY[above] + 11);
+        }
+        for (let k = byHeight.length - 1; k >= 0; k--) {
+          const limit = k === byHeight.length - 1 ? b.y + b.h : labelY[byHeight[k + 1]] - 11;
+          labelY[byHeight[k]] = Math.min(labelY[byHeight[k]], limit);
+        }
         marks.forEach((m, i) => {
           const x0 = b.x + 8 + (i % 2) * (b.w * 0.28);
           const out = gone(i);
@@ -65,15 +77,31 @@ export function TwinClocks() {
           ctx.moveTo(x0, y(m));
           ctx.lineTo(x0 + b.w * 0.36, y(m));
           ctx.stroke();
-          drawScreenText(ctx, `B${i + 1}`, x0 + b.w * 0.38, y(m), { color: ctx.strokeStyle as string, baseline: 'middle', font: TINY });
+          drawScreenText(ctx, `B${i + 1}`, labelX, labelY[i], { color: ctx.strokeStyle as string, baseline: 'middle', font: TINY });
         });
-        // the clock
+        // the clock, broken around any bidder label it would run through
+        ctx.font = TINY;
+        const gaps = marks
+          .map((_, i) => ({ ly: labelY[i], w: ctx.measureText(`B${i + 1}`).width }))
+          .filter(({ ly }) => Math.abs(ly - y(price)) < 7)
+          .map(({ w }) => [labelX - 3, labelX + w + 3] as const)
+          .sort((p, q) => p[0] - q[0]);
         ctx.strokeStyle = color;
         ctx.lineWidth = 2;
         ctx.setLineDash([6, 4]);
         ctx.beginPath();
-        ctx.moveTo(b.x, y(price));
-        ctx.lineTo(b.x + b.w, y(price));
+        let from = b.x;
+        for (const [g0, g1] of gaps) {
+          if (g0 > from) {
+            ctx.moveTo(from, y(price));
+            ctx.lineTo(g0, y(price));
+          }
+          from = Math.max(from, g1);
+        }
+        if (from < b.x + b.w) {
+          ctx.moveTo(from, y(price));
+          ctx.lineTo(b.x + b.w, y(price));
+        }
         ctx.stroke();
         ctx.setLineDash([]);
         drawScreenText(ctx, dollars(price), b.x + b.w - 2, y(price) - 3, { color, align: 'right', baseline: 'bottom', font: FONT });

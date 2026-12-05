@@ -5,7 +5,7 @@ import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider
 import { drawScreenText, useCanvas } from '@/components/Calculus/shared/plot';
 import { TINY, panel, yTicks } from '@/components/EmergentEconomies/shared/sim';
 import { bestBidOnGrid, secondPriceProfitAgainst, type RivalBehaviour } from '@/lib/auctions-and-market-design/auctions';
-import { INK, SERIES, dollars } from '../shared/ink';
+import { INK, SERIES, dollars, niceTicks, tickDollars } from '../shared/ink';
 import { curve, dot, legend, vMark, xTicks, type Axes } from '../ClassicAuctions/chart';
 
 /**
@@ -32,15 +32,18 @@ export function ProfitCurve() {
   const mine = profit(bid);
   const best = profit(value);
   const argmax = bestBidOnGrid((b) => profit(b), 0, 1.3, 260);
-  const maxY = Math.max(0.05, ...BEHAVIOURS.map((x) => profit(value, x.value))) * 1.5;
+  const maxY = Math.max(0.05, ...BEHAVIOURS.map((x) => profit(value, x.value))) * 1.7;
 
   const { canvasRef } = useCanvas(
     (ctx, width, height) => {
       ctx.fillStyle = INK.background;
       ctx.fillRect(0, 0, width, height);
       const b = panel(ctx, { x: 8, y: 8, w: width - 16, h: height - 16 }, 'Expected profit of each bid', { padLeft: 46, padBottom: 34 });
-      const a: Axes = { b, xlo: 0, xhi: 1.3, ylo: Math.min(-0.02, profit(1.3) * 1.1), yhi: maxY };
-      yTicks(ctx, b, [0, maxY / 3, (2 * maxY) / 3].map((v) => Math.round(v * 100) / 100), a.ylo, a.yhi, (v) => dollars(v));
+      // the lowest point of any of the three curves is at the highest bid
+      const ylo = Math.min(-0.02, ...BEHAVIOURS.map((x) => profit(1.3, x.value) * 1.1));
+      const a: Axes = { b, xlo: 0, xhi: 1.3, ylo, yhi: maxY };
+      const ticks = niceTicks(ylo, maxY * 0.8, 6);
+      yTicks(ctx, b, ticks, a.ylo, a.yhi, tickDollars(ticks));
       xTicks(ctx, a, [0, 0.25, 0.5, 0.75, 1, 1.25], (v) => dollars(v));
       drawScreenText(ctx, 'your bid →', b.x + b.w, b.y + b.h + 16, { color: INK.muted, align: 'right', font: TINY });
       for (const x of BEHAVIOURS) {

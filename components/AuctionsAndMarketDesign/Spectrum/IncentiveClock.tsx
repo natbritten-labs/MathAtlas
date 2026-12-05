@@ -113,7 +113,7 @@ export function IncentiveClock() {
           drawScreenText(ctx, `${dollars(state.base * st.volume)}`, x, y + r + 2, { color: INK.muted, align: 'center', font: TINY });
         }
       });
-      drawScreenText(ctx, 'grey: still bidding · numbered: on air, on that channel · amber: bought off air', 10, height - 16, { color: INK.muted, font: TINY });
+      drawScreenText(ctx, width < 560 ? 'grey: bidding · numbered: on air · amber: bought' : 'grey: still bidding · numbered: on air, on that channel · amber: bought off air', 10, height - 16, { color: INK.muted, font: TINY });
     },
     [state, stations, graph, assignment]
   );
