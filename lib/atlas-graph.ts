@@ -329,4 +329,8 @@ export const ATLAS_EDGES: readonly AtlasEdge[] = [
   { source: 'lemons-and-signals', target: 'information-theory' },
   { source: 'cycles-and-chaos', target: 'diff-equations' },
   { source: 'cycles-and-chaos', target: 'fractals' },
+  { source: 'macroeconomics', target: 'cycles-and-chaos' },
+  { source: 'macroeconomics', target: 'bubbles-and-panics' },
+  { source: 'macroeconomics', target: 'statistics' },
+  { source: 'macroeconomics', target: 'supply-and-demand' },
 ];
