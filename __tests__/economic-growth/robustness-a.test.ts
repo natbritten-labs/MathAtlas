@@ -11,6 +11,7 @@ import {
   POPULATION_CAP,
   step,
 } from '@/lib/economic-growth/malthus';
+import { consumptionFallCause, DEFAULT_SOLOW, goldenRuleSaving } from '@/lib/economic-growth/solow';
 
 describe('one percentage point: matching the counterfactual to a country', () => {
   const us = seriesPoints('USA').filter((p) => p.year >= 1870);
@@ -63,5 +64,23 @@ describe('Malthusian simulation guards', () => {
     const base = equilibriumIncome(DEFAULT_MALTHUS);
     expect(fast / base).toBeGreaterThan(1.25);
     expect(slow / base).toBeLessThan(1.25);
+  });
+});
+
+describe('Solow time paths: why consumption falls', () => {
+  it('names the right cause for each slider direction', () => {
+    expect(consumptionFallCause(DEFAULT_SOLOW, 0.35, 0.01)).toBeNull();
+    expect(consumptionFallCause(DEFAULT_SOLOW, 0.6, 0.01)).toBe('oversaving');
+    expect(consumptionFallCause(DEFAULT_SOLOW, 0.1, 0.01)).toBe('undersaving');
+    expect(consumptionFallCause(DEFAULT_SOLOW, 0.25, 0.03)).toBe('population');
+    expect(consumptionFallCause(DEFAULT_SOLOW, 0.25, -0.01)).toBeNull();
+  });
+
+  it('never blames saving past the golden rule when saving fell', () => {
+    for (let s = 0.05; s <= 0.6; s += 0.01) for (let n = -0.01; n <= 0.04; n += 0.005) {
+      const cause = consumptionFallCause(DEFAULT_SOLOW, s, n);
+      if (cause === 'oversaving') expect(s).toBeGreaterThan(goldenRuleSaving(DEFAULT_SOLOW));
+      if (cause === 'undersaving') expect(s).toBeLessThan(DEFAULT_SOLOW.s);
+    }
   });
 });

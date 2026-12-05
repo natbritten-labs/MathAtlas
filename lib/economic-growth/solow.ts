@@ -45,6 +45,18 @@ export function goldenRuleSaving(p: SolowParams): number {
   return p.alpha;
 }
 
+/**
+ * Why steady-state consumption falls when saving moves from base.s to s and
+ * labour-force growth from base.n to n: saving past the golden rule, saving
+ * less below it, or faster population growth. Null when consumption does not fall.
+ */
+export function consumptionFallCause(base: SolowParams, s: number, n: number): 'oversaving' | 'undersaving' | 'population' | null {
+  const cOld = steadyStateC(base);
+  if (!(steadyStateC({ ...base, s, n }) < cOld)) return null;
+  if (steadyStateC({ ...base, s }) < cOld) return s > goldenRuleSaving(base) ? 'oversaving' : 'undersaving';
+  return 'population';
+}
+
 /** Speed of convergence near the steady state, λ = (1 − α)(n + g + δ). */
 export function convergenceSpeed(p: SolowParams): number {
   return (1 - p.alpha) * breakEven(p);

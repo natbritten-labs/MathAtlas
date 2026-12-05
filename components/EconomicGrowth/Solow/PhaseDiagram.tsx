@@ -158,7 +158,7 @@ export function PhaseDiagram() {
           )}
         </DemoCallout>
         <div className="grid gap-3 sm:grid-cols-2">
-          <LabeledSlider label="Saving rate s" value={s} displayValue={`${(s * 100).toFixed(0)}%`} min={0.02} max={0.6} step={0.01} onValueChange={setS} tone="orange" />
+          <LabeledSlider label="Saving rate s" value={s} displayValue={`${(s * 100).toFixed(0)}%`} min={0.02} max={0.8} step={0.01} onValueChange={setS} tone="orange" />
           <LabeledSlider label="Capital share α" value={alpha} displayValue={alpha.toFixed(2)} min={0.1} max={0.8} step={0.01} onValueChange={setAlpha} />
           <LabeledSlider label="Population growth n" value={n} displayValue={`${n.toFixed(1)}%`} min={-1} max={4} step={0.1} onValueChange={setN} />
           <LabeledSlider label="Depreciation δ" value={delta} displayValue={`${delta.toFixed(0)}%`} min={1} max={15} step={1} onValueChange={setDelta} />

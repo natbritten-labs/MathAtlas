@@ -83,9 +83,18 @@ export function SolowMeetsData() {
   } else if (Math.abs(alpha - (best?.alpha ?? 0)) < 0.04) {
     verdict = (
       <>
-        Near α = {best?.alpha.toFixed(2)}, the best fit, the points line up along the diagonal. Mankiw, Romer and Weil (1992) found the same, around 0.6,
-        but national accounts say capital earns only about a third of income. Their resolution was to count schooling as a second kind of capital: switch
-        it on and see what α the data want then.
+        {schooling ? (
+          <>
+            Near α = {best?.alpha.toFixed(2)}, the best fit with schooling counted, the points line up along the diagonal. Counting human capital lowers the
+            capital share the data want, towards what national accounts say capital earns.
+          </>
+        ) : (
+          <>
+            Near α = {best?.alpha.toFixed(2)}, the best fit, the points line up along the diagonal. Mankiw, Romer and Weil (1992) found the same, around 0.6,
+            but national accounts say capital earns only about a third of income. Their resolution was to count schooling as a second kind of capital: switch
+            it on and see what α the data want then.
+          </>
+        )}
       </>
     );
   } else {

@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { useCanvas } from '@/components/Calculus/shared/plot';
-import { DEFAULT_SOLOW, simulateSolow, steadyStateC, steadyStateK } from '@/lib/economic-growth/solow';
+import { DEFAULT_SOLOW, consumptionFallCause, simulateSolow, steadyStateC, steadyStateK } from '@/lib/economic-growth/solow';
 import { ECON, PART, TINY_FONT, drawScreenText, frame, legend, line, pct, vMarker } from '../shared/chart';
 import { legendSpace } from '../Compounding/legendSpace';
 
@@ -102,16 +102,24 @@ export function TimePaths() {
       </>
     );
   } else {
+    const cause = consumptionFallCause(base, s1, n1 / 100);
     verdict =
-      cNew < cOld ? (
+      cause === 'oversaving' ? (
         <>
           Consumption {shockGap < 0 ? 'drops at once, because more output is saved,' : 'changes'} and ends {pct(Math.abs(cNew / cOld - 1), 0)} below the old path: the new saving rate,{' '}
           {pct(s1, 0)}, is so far above the golden rule (s = α = {base.alpha.toFixed(2)}) that the extra machines cost more to maintain than they yield.
         </>
+      ) : cause === 'undersaving' ? (
+        <>
+          Consumption {shockGap > 0 ? 'jumps at once, because less output is saved,' : 'changes'} and then ends {pct(Math.abs(cNew / cOld - 1), 0)} below the old path: saving{' '}
+          {pct(s1, 0)} moves further below the golden rule (s = α = {base.alpha.toFixed(2)}), leaving too few machines.
+        </>
+      ) : cause === 'population' ? (
+        <>Consumption ends {pct(Math.abs(cNew / cOld - 1), 0)} below the old path: faster population growth spreads the same saving over more new workers, so each has less capital.</>
       ) : (
         <>
-          Consumption {shockGap < 0 ? 'dips at first, because more of output is saved, then overtakes the old path' : 'jumps at once'} and ends {pct(cNew / cOld - 1, 0)} higher. Whether that is worth the early sacrifice depends on how
-          much people value the future.
+          Consumption {shockGap < -1e-4 ? 'dips at first, because more of output is saved, then overtakes the old path' : shockGap > 1e-4 ? 'jumps at once' : 'rises gradually'} and ends{' '}
+          {pct(cNew / cOld - 1, 0)} higher.{shockGap < -1e-4 ? ' Whether that is worth the early sacrifice depends on how much people value the future.' : ''}
         </>
       );
   }
