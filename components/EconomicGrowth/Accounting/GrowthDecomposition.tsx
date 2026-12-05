@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { useCanvas } from '@/components/Calculus/shared/plot';
-import { growthAccount, pwtTfpGrowth, type GrowthAccount } from '@/lib/economic-growth/accounting';
+import { growthAccount, growthStory, pwtTfpGrowth, type GrowthAccount } from '@/lib/economic-growth/accounting';
 import { PWT_YEARS, pwtCodes, pwtName, type PwtYear } from '@/lib/economic-growth/pwt';
 import { ECON, PART, TINY_FONT, drawScreenText, frame, legend, pct } from '../shared/chart';
 
@@ -111,14 +111,22 @@ export function GrowthDecomposition() {
   const tfpShare = whole && whole.output > 0 ? whole.tfp / whole.output : null;
   let callout: React.ReactNode = 'This country has no complete data for the period.';
   if (whole) {
-    if (whole.output <= 0) {
+    const story = growthStory(whole);
+    if (story === 'decline-residual') {
       callout = (
         <>
           Output per worker fell by {pct(-whole.output, 1)} a year. Capital and schooling still grew, so the residual is negative: the economy got
           less out of its inputs, the signature of a crisis, a war or a collapse in how resources were used.
         </>
       );
-    } else if (tfpShare != null && tfpShare < 0.25) {
+    } else if (story === 'decline') {
+      callout = (
+        <>
+          Output per worker fell by {pct(-whole.output, 1)} a year: capital deepening contributed {pct(whole.fromCapital, 1)}, schooling{' '}
+          {pct(whole.fromHuman, 1)} and the residual {pct(whole.tfp, 1)}.
+        </>
+      );
+    } else if (story === 'accumulation') {
       callout = (
         <>
           Accumulation dominates: of {pct(whole.output, 1)} a year, capital deepening supplied {pct(whole.fromCapital, 1)} and schooling{' '}

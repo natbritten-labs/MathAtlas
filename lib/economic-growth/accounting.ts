@@ -128,3 +128,16 @@ export function allLevelAccounts(year: PwtYear, alpha = 1 / 3, ref = 'USA'): Lev
     return r ? [r] : [];
   });
 }
+
+/**
+ * Which story a growth account tells, for the demo's callout. A fall in
+ * output per worker only reads as "inputs grew but the economy got less out
+ * of them" when capital and schooling really did contribute positively and
+ * the residual is negative.
+ */
+export type GrowthStory = 'decline-residual' | 'decline' | 'accumulation' | 'residual';
+
+export function growthStory(g: GrowthAccount): GrowthStory {
+  if (g.output <= 0) return g.tfp < 0 && g.fromCapital >= 0 && g.fromHuman >= 0 ? 'decline-residual' : 'decline';
+  return g.tfp / g.output < 0.25 ? 'accumulation' : 'residual';
+}

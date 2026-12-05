@@ -72,8 +72,9 @@ export function ResidualAndAlpha() {
         <DemoCallout>
           {share > 0.6 ? (
             <>
-              With α = {alpha.toFixed(2)}, capital gets little credit and {pct(share, 0)} of {pwtName(code)}’s growth is unexplained, close to the
-              seven-eighths Solow found for 1909–49. Capital per worker grew {g ? pct(g.capital, 1) : ''} a year, but a small α turns that into a small
+              With α = {alpha.toFixed(2)}, capital gets little credit and {pct(share, 0)} of {pwtName(code)}’s growth is unexplained,{' '}
+              {share >= 0.8 ? 'close to' : 'though still short of'} the seven-eighths Solow found for 1909–49
+              {share >= 0.8 ? '' : ', partly because rising schooling now claims a share too'}. Capital per worker grew {g ? pct(g.capital, 1) : ''} a year, but a small α turns that into a small
               contribution.
             </>
           ) : share > 0.2 ? (

@@ -91,8 +91,10 @@ export function DevelopmentAccounting() {
             <>
               {sel.name} produces {pct(sel.output, 0)} of US output per worker. Capital intensity contributes a factor of {sel.capitalTerm.toFixed(2)} and
               schooling {sel.humanTerm.toFixed(2)}; productivity has to make up the rest, a factor of {sel.tfpTerm.toFixed(2)}. Across all{' '}
-              {success.n} countries, capital and schooling account for only {pct(success.success, 0)} of the variance of log income
-              {alpha > 0.45 ? ', even with capital given this large a share' : ''}. Most of the gap between rich and poor is productivity.
+              {success.n} countries, capital and schooling account for {success.success < 0.5 ? 'only ' : ''}{pct(success.success, 0)} of the variance of log income
+              {success.success < 0.5
+                ? `${alpha > 0.45 ? ', even with capital given this large a share' : ''}. Most of the gap between rich and poor is productivity.`
+                : ', but only because capital is given an implausibly large share; at the measured share of about a third, productivity dominates.'}
             </>
           )}
         </DemoCallout>
