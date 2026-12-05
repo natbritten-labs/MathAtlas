@@ -22,7 +22,7 @@ export default function EconomicGrowthOverview() {
     >
       <p className="text-lg text-foreground/80">
         For almost all of history nearly everyone was poor. Then, around 1800, income per person in a few countries began to climb, and it has not
-        stopped. Find out why through <strong>{demoCount(getModule('economic-growth'))} interactive demonstrations</strong>, each running its model live
+        stopped. Find out why through <strong>{demoCount(getModule('economic-growth'))} interactive demonstrations</strong>, most of them
         on real data from the Maddison Project, the Penn World Table and the World Bank.
       </p>
       <p className="text-sm text-muted-foreground mt-3">

@@ -81,7 +81,7 @@ export const ECONOMIC_GROWTH_PAGES: LessonInfo[] = [
     slug: 'geography-and-culture',
     title: 'Geography, Disease and Culture',
     shortTitle: 'Geography',
-    description: 'Latitude, malaria and coastlines against institutions in a live horse race, Diamond’s continental axes, and the reversal of fortune',
+    description: 'Latitude and malaria against institutions in a live horse race, Diamond’s continental axes, and the reversal of fortune',
     demoCount: 3,
   },
   {

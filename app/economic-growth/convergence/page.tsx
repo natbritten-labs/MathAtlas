@@ -76,8 +76,8 @@ export default function ConvergencePage() {
           <p>
             That changed around the turn of the century. Dev Patel, Justin Sandefur and Arvind Subramanian (“The New Era of Unconditional Convergence”,
             Journal of Development Economics, 2021) and Michael Kremer, Jack Willis and Yang You (“Converging to Convergence”, NBER Macroeconomics Annual,
-            2022) showed that since about 2000 poorer countries have grown faster on average, partly because the determinants of growth, such as schooling
-            and policies, have themselves converged. The data here run to 2023; whether the new era lasts is an open question that the most recent years,
+            2022) showed that since the late 1990s poorer countries have grown faster on average. Kremer, Willis and You also found that schooling,
+            policies and institutions have themselves converged, while their link with growth has weakened. The data here run to 2023; whether the new era lasts is an open question that the most recent years,
             with slower growth in many poor countries after 2014 and the pandemic, may yet answer.
           </p>
         </DeepDive>
