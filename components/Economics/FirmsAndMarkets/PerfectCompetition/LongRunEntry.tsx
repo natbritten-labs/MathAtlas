@@ -187,8 +187,22 @@ export function LongRunEntry() {
           <ActionButton disabled={settled} onClick={() => setFirms(next)}>
             One step
           </ActionButton>
-          <ActionButton onClick={() => setIntercept((d) => Math.min(1600, d + 300))}>Demand boom</ActionButton>
-          <ActionButton onClick={() => setIntercept((d) => Math.max(900, d - 300))}>Demand slump</ActionButton>
+          <ActionButton
+            onClick={() => {
+              setIntercept((d) => Math.min(1600, d + 300));
+              setHistory([]);
+            }}
+          >
+            Demand boom
+          </ActionButton>
+          <ActionButton
+            onClick={() => {
+              setIntercept((d) => Math.max(900, d - 300));
+              setHistory([]);
+            }}
+          >
+            Demand slump
+          </ActionButton>
           <ActionButton
             onClick={() => {
               setFirms(40);

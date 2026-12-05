@@ -122,7 +122,7 @@ export function CartelGame() {
   if (mine.length === 0) {
     message = <>You and one rival are the only two producers. You have agreed to split the monopoly output, {num(payoffs.quota)} units each. Each round, stick to the quota or cheat by producing {num(payoffs.cheatQuantity, 3)}.</>;
   } else if (mine[last] === 'cheat' && theirs[last] === 'cooperate') {
-    message = <>You cheated while your rival kept the quota: {money(payoffs.temptation)} for you this round instead of {money(payoffs.reward)}. Your extra output pushed the price down for both of you; your rival ate most of that.</>;
+    message = <>You cheated while your rival kept the quota: {money(payoffs.temptation)} for you this round instead of {money(payoffs.reward)}. Your extra output cut the price for both of you, costing your rival {money(payoffs.reward - payoffs.sucker)}.</>;
   } else if (mine[last] === 'cheat' && theirs[last] === 'cheat') {
     message = <>You both produced more, so the price fell to the Cournot level and each of you earned {money(payoffs.punishment)}, less than the {money(payoffs.reward)} you would get by both sticking to the quota.</>;
   } else if (theirs[last] === 'cheat') {
@@ -205,10 +205,12 @@ export function CartelGame() {
         <div className="rounded-lg border p-3">
           <LabeledSlider label="Bigger cartels: number of members" value={members} min={2} max={10} step={1} onValueChange={setMembers} />
           <p className="mt-2 text-sm text-muted-foreground">
-            With {members} members each quota is {num(cheat.quota, 3)} units, earning {money(cheat.quotaProfit)} a round. The best
-            way to cheat is to produce {num(cheat.cheatQuantity, 3)}, earning {money(cheat.cheatProfit)}:{' '}
+            With {members} members each quota is {num(cheat.quota, 3)} units, earning {money(cheat.quotaProfit)} a round. The most
+            profitable one-off deviation, while everyone else keeps their quota, is to produce {num(cheat.cheatQuantity, 3)},
+            earning {money(cheat.cheatProfit)}:{' '}
             <strong className="text-foreground">{num((cheat.cheatProfit / cheat.quotaProfit - 1) * 100, 0)}% more</strong>. The more
-            members, the bigger the temptation and the harder it is to spot who cheated.
+            members, the bigger the temptation and the harder it is to spot who cheated. (The game above cheats less greedily, with
+            the Cournot output.)
           </p>
         </div>
         <DemoNote>

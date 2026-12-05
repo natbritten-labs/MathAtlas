@@ -58,15 +58,70 @@ export function peakTotalProduct(f: ProductionFunction): number {
 }
 
 /**
- * The same workshop with K ovens instead of BAKERY_OVENS. Scaling labour and
- * ovens together scales output in proportion (constant returns to scale):
- * TP(L; K) = (K/K₀)·TP(L·K₀/K). In the short run K is fixed; in the long run
- * the firm can choose it.
+ * Total product when bakers beyond the peak are sent home instead of getting
+ * in the way (free disposal of labour): TP(min(L, L*)), never falling.
  */
-export function withOvens(f: ProductionFunction, ovens: number, baseOvens = BAKERY_OVENS): ProductionFunction {
-  const s = ovens / baseOvens;
-  // (s)·[a(L/s) + b(L/s)² − c(L/s)³] = aL + (b/s)L² − (c/s²)L³
-  return { a: f.a, b: f.b / s, c: f.c / (s * s) };
+function totalProductCapped(f: ProductionFunction, L: number): number {
+  return totalProduct(f, Math.min(L, peakTotalProduct(f)));
+}
+
+/** The slope of totalProductCapped: dTP/dL up to the peak, then 0. */
+function marginalProductCapped(f: ProductionFunction, L: number): number {
+  return L >= peakTotalProduct(f) ? 0 : marginalProductRate(f, L);
+}
+
+/**
+ * The bakery with K whole ovens instead of BAKERY_OVENS. Each oven with its
+ * share of bakers is a copy of the base kitchen scaled down, so one oven
+ * worked by x bakers makes g(x) = TP(K₀x)/K₀ (for BAKERY, g(x) = 12x² − 2x³),
+ * and k busy ovens shared by L bakers make k·g(L/k): constant returns to
+ * scale. The bakery may also leave ovens idle and send bakers home (free
+ * disposal), so
+ *
+ *   TP(L, K) = max over k = 1..K and L′ ≤ L of k·g(L′/k).
+ *
+ * That never falls as L or K grows. With few bakers it pays to leave ovens
+ * idle: k·g(L/k) rises with k only while each busy oven has at least three
+ * bakers (where g's average product peaks), so once L ≥ 3K every oven is in
+ * use, TP = K·g(L/K), and doubling bakers and ovens exactly doubles output.
+ */
+export function totalProductWithOvens(f: ProductionFunction, L: number, ovens: number, baseOvens = BAKERY_OVENS): number {
+  return bestOvens(f, L, ovens, baseOvens).output;
+}
+
+/** The fewest ovens that achieve totalProductWithOvens; the rest sit idle. */
+export function ovensInUse(f: ProductionFunction, L: number, ovens: number, baseOvens = BAKERY_OVENS): number {
+  return bestOvens(f, L, ovens, baseOvens).k;
+}
+
+/**
+ * The slope of totalProductWithOvens in L (from the right): the marginal
+ * product of the busy kitchen, MP(K₀L/k) for the k ovens in use.
+ */
+export function marginalProductWithOvens(f: ProductionFunction, L: number, ovens: number, baseOvens = BAKERY_OVENS): number {
+  const best = bestOvens(f, L, ovens, baseOvens).output;
+  let slope = 0;
+  for (let k = 1; k <= ovens; k++) {
+    if (ovenOutput(f, L, k, baseOvens) >= best - 1e-9) slope = Math.max(slope, marginalProductCapped(f, (baseOvens * L) / k));
+  }
+  return slope;
+}
+
+function ovenOutput(f: ProductionFunction, L: number, k: number, baseOvens: number): number {
+  return (k / baseOvens) * totalProductCapped(f, (baseOvens * L) / k);
+}
+
+function bestOvens(f: ProductionFunction, L: number, ovens: number, baseOvens: number): { k: number; output: number } {
+  let k = 1;
+  let output = ovenOutput(f, L, 1, baseOvens);
+  for (let j = 2; j <= ovens; j++) {
+    const out = ovenOutput(f, L, j, baseOvens);
+    if (out > output + 1e-9) {
+      k = j;
+      output = out;
+    }
+  }
+  return { k, output };
 }
 
 /**

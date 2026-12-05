@@ -4,21 +4,18 @@ import React, { useRef, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { clamp, drawFunction, drawLabel, drawPoint, drawScreenText, drawSegment, useCanvas, type PlotView } from '@/components/Calculus/shared/plot';
 import { ECON } from '@/components/Economics/shared/palette';
-import {
-  BAKERY,
-  marginalProductRate,
-  peakTotalProduct,
-  totalProduct,
-  withOvens,
-} from '@/lib/economics/firms-and-markets/production';
+import { BAKERY, marginalProductWithOvens, ovensInUse, totalProductWithOvens } from '@/lib/economics/firms-and-markets/production';
 import { CHART_HEIGHT, PRODUCT, SMALL_FONT, econView, num, useCanvasDrag } from '../shared/chart';
 
 /**
  * The short run versus the long run. With the number of ovens fixed, adding
  * bakers runs into diminishing returns. Buying more ovens shifts the whole
- * total product curve up and pushes the point of diminishing returns
- * further out; doubling ovens and bakers together doubles output, because
- * this bakery has constant returns to scale.
+ * total product curve up wherever the ovens are busy and pushes the point
+ * of diminishing returns further out. With only a few bakers the spare ovens
+ * sit idle, so the curves share their low end; bakers beyond a curve's peak
+ * are sent home, so the curves level off there. Once every oven is busy
+ * (three or more bakers each), doubling ovens and bakers together exactly
+ * doubles output: constant returns to scale.
  */
 
 const L_MAX = 20;
@@ -29,25 +26,26 @@ export function MoreOvens() {
   const [L, setL] = useState(6);
   const viewRef = useRef<PlotView | null>(null);
 
-  const f = withOvens(BAKERY, ovens);
-  const tp = totalProduct(f, L);
-  const mp = marginalProductRate(f, L);
-  const half = withOvens(BAKERY, ovens / 2);
-  const halfTp = totalProduct(half, L / 2);
+  const tp = totalProductWithOvens(BAKERY, L, ovens);
+  const mp = marginalProductWithOvens(BAKERY, L, ovens);
+  const inUse = ovensInUse(BAKERY, L, ovens);
+  const halfTp = totalProductWithOvens(BAKERY, L / 2, ovens / 2);
+  /** bakers needed to reach the most this kitchen can make: four per oven */
+  const peak = 4 * ovens;
+  /** every oven is busy with at least three bakers, so scaling is exact */
+  const allBusy = L >= 3 * ovens;
 
   const { canvasRef: tpRef } = useCanvas(
     (ctx, width, height) => {
-      const view = econView(ctx, width, height, { xMax: L_MAX, yMax: 560 }, { xLabel: 'bakers L', yLabel: 'loaves per day' });
+      const view = econView(ctx, width, height, { xMax: L_MAX, yMax: 280 }, { xLabel: 'bakers L', yLabel: 'loaves per day' });
       viewRef.current = view;
       for (const k of OVEN_CHOICES) {
-        const g = withOvens(BAKERY, k);
-        const top = Math.min(L_MAX, peakTotalProduct(g) * 1.15);
         const active = k === ovens;
-        drawFunction(ctx, view, (x) => totalProduct(g, x), {
-          from: 0, to: top, color: active ? PRODUCT.total : 'rgba(148, 163, 184, 0.35)', width: active ? 2.75 : 1.5,
+        drawFunction(ctx, view, (x) => totalProductWithOvens(BAKERY, x, k), {
+          from: 0, to: L_MAX, color: active ? PRODUCT.total : 'rgba(148, 163, 184, 0.35)', width: active ? 2.75 : 1.5,
         });
-        const peak = peakTotalProduct(g);
-        drawLabel(ctx, view, `${k} oven${k > 1 ? 's' : ''}`, peak, totalProduct(g, peak), {
+        const top = 4 * k;
+        drawLabel(ctx, view, `${k} oven${k > 1 ? 's' : ''}`, top, totalProductWithOvens(BAKERY, top, k), {
           color: active ? PRODUCT.total : ECON.muted, align: 'center', dx: 0, dy: -6, font: SMALL_FONT,
         });
       }
@@ -60,15 +58,15 @@ export function MoreOvens() {
 
   const { canvasRef: mpRef } = useCanvas(
     (ctx, width, height) => {
-      const view = econView(ctx, width, height, { xMax: L_MAX, yMax: 32, yMin: -12 }, { xLabel: 'bakers L', yLabel: 'marginal product' });
+      const view = econView(ctx, width, height, { xMax: L_MAX, yMax: 30, yMin: -4 }, { xLabel: 'bakers L', yLabel: 'marginal product' });
       for (const k of OVEN_CHOICES) {
-        const g = withOvens(BAKERY, k);
         const active = k === ovens;
-        drawFunction(ctx, view, (x) => marginalProductRate(g, x), {
+        drawFunction(ctx, view, (x) => marginalProductWithOvens(BAKERY, x, k), {
           from: 0, to: L_MAX, color: active ? PRODUCT.marginal : 'rgba(148, 163, 184, 0.3)', width: active ? 2.5 : 1.25,
         });
-        const peakL = 2 * k;
-        drawLabel(ctx, view, `${k}`, peakL, marginalProductRate(g, peakL), { color: active ? PRODUCT.marginal : ECON.muted, align: 'center', dx: 0, dy: -6, font: SMALL_FONT });
+        // label each curve where all its ovens have just become busy
+        const busyL = 3 * k;
+        drawLabel(ctx, view, `${k}`, busyL, marginalProductWithOvens(BAKERY, busyL, k), { color: active ? PRODUCT.marginal : ECON.muted, align: 'center', dx: 0, dy: -6, font: SMALL_FONT });
       }
       drawSegment(ctx, view, L, view.yMin, L, view.yMax, { color: 'rgba(226, 232, 240, 0.3)', width: 1 });
       drawPoint(ctx, view, L, mp, { color: PRODUCT.marginal, r: 5 });
@@ -103,22 +101,34 @@ export function MoreOvens() {
       <DemoControls>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <DemoStat value={num(tp)} label="loaves per day" />
-          <DemoStat value={num(mp)} label="marginal product of one more baker" alarming={mp < 0} />
+          <DemoStat value={num(mp)} label="marginal product of one more baker" />
           <DemoStat value={L > 0 ? num(tp / L) : '—'} label="loaves per baker" tone="amber" />
-          <DemoStat value={num(tp / ovens)} label="loaves per oven" />
+          <DemoStat value={`${inUse} of ${ovens}`} label="ovens in use" />
         </div>
         <DemoCallout>
-          {ovens % 2 === 0 && L % 2 === 0 && L > 0 ? (
+          {ovens % 2 === 0 && L % 2 === 0 && L > 0 && allBusy ? (
             <>
               With {ovens} ovens and {L} bakers the bakery makes {num(tp)} loaves. Half of everything, {ovens / 2} oven
               {ovens / 2 > 1 ? 's' : ''} and {L / 2} bakers, makes {num(halfTp)}: exactly half. Scaling every input together
               scales output in proportion, so the long run has <strong>constant returns to scale</strong> even though the
               short run has diminishing returns.
             </>
+          ) : L > 0 && inUse < ovens ? (
+            <>
+              With only {L} baker{L > 1 ? 's' : ''}, the bakery does best using {inUse} of its {ovens} ovens and leaving the
+              rest idle, so it makes {num(tp)} loaves, the same as a smaller bakery would. Extra ovens only lift the curve
+              once there are enough bakers to keep them busy.
+            </>
+          ) : L >= peak ? (
+            <>
+              With {ovens} oven{ovens > 1 ? 's' : ''}, output tops out at {num(tp)} loaves once {peak} bakers are at work;
+              anyone more would only get in the way, so they are sent home. Another oven lifts the ceiling.
+            </>
           ) : (
             <>
-              With the ovens fixed, the {L === 0 ? 'first' : `next`} baker adds about {num(mp)} loaves. More ovens shift the
-              whole curve up and push diminishing returns further out: each oven can keep about two bakers fully busy.
+              With the ovens fixed, the {L === 0 ? 'first' : 'next'} baker adds about {num(mp)} loaves. Every extra oven
+              shifts the curve up wherever the ovens are busy and pushes diminishing returns further out: output tops out at
+              four bakers per oven. Once every oven has at least three bakers, doubling ovens and bakers doubles output.
             </>
           )}
         </DemoCallout>
@@ -149,7 +159,9 @@ export function MoreOvens() {
         </div>
         <DemoNote>
           The short run is any period in which at least one input (here, the ovens) cannot be changed. In the long run every
-          input is variable, so the firm can choose the size of its kitchen as well as its staff.
+          input is variable, so the firm can choose the size of its kitchen as well as its staff. Here a manager can leave
+          ovens idle and send home any baker who would only get in the way, so the curves share their low end (a few bakers
+          only need one or two ovens) and level off at their peaks instead of turning down.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

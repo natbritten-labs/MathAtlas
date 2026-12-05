@@ -94,7 +94,8 @@ export default function OligopolyPage() {
             Which model fits depends on the industry. Where capacity has to be built in advance (steel, cement, aircraft seats on a
             schedule) firms effectively commit to quantities and Cournot works well; David Kreps and José Scheinkman showed in 1983
             that capacity-then-price competition gives the Cournot outcome. Where firms can serve anyone at a posted price, prices
-            are fierce, unless the products differ, which is the escape route taken in the next lesson.
+            are fierce, unless the products differ: the escape route of 
+            <Link href="/economics/firms-and-markets/monopolistic-competition" className="text-module hover:underline">monopolistic competition</Link>.
           </p>
         </DeepDive>
       </section>

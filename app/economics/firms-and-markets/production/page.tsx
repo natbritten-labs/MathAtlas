@@ -106,8 +106,8 @@ export default function ProductionPage() {
           theme="emerald"
           description={
             <p>
-              Change the number of ovens and the whole total product curve moves. Then press “Double ovens and bakers” and
-              compare the output before and after.
+              Change the number of ovens and the total product curve moves. Then press “Double ovens and bakers” and compare
+              the output before and after.
             </p>
           }
         />
@@ -121,10 +121,11 @@ export default function ProductionPage() {
           <p>
             Diminishing returns are a short-run idea: they come from holding something fixed. In the long run the question is
             different: what happens if you scale every input together? If doubling all inputs doubles output, the firm has{' '}
-            <em>constant returns to scale</em>, as this bakery does by construction. If output more than doubles, it has{' '}
-            <em>increasing returns</em> (common where big machines or networks are cheaper per unit, like power stations or
-            software platforms); if less than doubles, <em>decreasing returns</em> (often blamed on the difficulty of managing
-            a very large organisation).
+            <em>constant returns to scale</em>, as this bakery does once every oven is busy: twice the ovens and twice the
+            bakers make exactly twice the bread. If output more than doubles, it has <em>increasing returns</em>, common
+            where big machines or networks are cheaper per unit, like power stations or software platforms. If output less
+            than doubles, the firm has <em>decreasing returns</em>, often blamed on the difficulty of managing a very large
+            organisation.
           </p>
           <p>
             The two ideas are independent. A firm can face sharply diminishing returns to labour in the short run and still have

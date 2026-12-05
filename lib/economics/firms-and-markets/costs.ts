@@ -21,7 +21,7 @@ export interface CubicCost {
 }
 
 /**
- * The bakery's costs (output q in batches per day, money in dollars):
+ * The bakery's costs (output q in trays per day, money in dollars):
  * TC = 256 + 60q − 12q² + q³. Chosen so the landmarks are whole numbers:
  * MC bottoms out at q = 4 ($12), AVC at q = 6 ($24), ATC at q = 8 ($60).
  */
@@ -64,10 +64,15 @@ export function minAverageVariableCost(k: CubicCost): { q: number; cost: number 
 }
 
 /**
- * Lowest average total cost: where MC = ATC, i.e. 2cq³ − bq² − F = 0. The
- * cubic has exactly one positive root (beyond b/(2c)), found by bisection.
+ * Lowest average total cost: where MC = ATC, i.e. 2cq³ − bq² − F = 0. For
+ * F > 0 the cubic has exactly one positive root (beyond b/(2c)), found by
+ * bisection; with no fixed cost ATC is AVC, so its minimum is AVC's.
  */
 export function minAverageTotalCost(k: CubicCost): { q: number; cost: number } {
+  if (k.fixed <= 0) {
+    const q = k.b / (2 * k.c);
+    return { q, cost: averageTotalCost(k, q) };
+  }
   const g = (q: number) => 2 * k.c * q * q * q - k.b * q * q - k.fixed;
   const lo = k.b / (2 * k.c);
   let hi = Math.max(1, 2 * lo);

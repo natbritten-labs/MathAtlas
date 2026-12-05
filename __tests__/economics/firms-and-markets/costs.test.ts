@@ -35,6 +35,14 @@ describe('cubic cost curves (TC = 256 + 60q − 12q² + q³)', () => {
     expect(atc.cost).toBeCloseTo(60, 10);
   });
 
+  it('puts the lowest average total cost at the lowest AVC when there is no fixed cost', () => {
+    const noRent = { ...BAKERY_COST, fixed: 0 };
+    const atc = minAverageTotalCost(noRent);
+    expect(atc.q).toBeCloseTo(6, 10);
+    expect(atc.cost).toBeCloseTo(24, 10);
+    for (const q of [1, 3, 5, 7, 9, 12]) expect(averageTotalCost(noRent, q)).toBeGreaterThanOrEqual(atc.cost);
+  });
+
   it('has MC crossing AVC and ATC at their minimums', () => {
     expect(marginalCost(BAKERY_COST, 6)).toBe(averageVariableCost(BAKERY_COST, 6));
     expect(marginalCost(BAKERY_COST, 8)).toBe(averageTotalCost(BAKERY_COST, 8));

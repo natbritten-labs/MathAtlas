@@ -8,8 +8,10 @@ import {
   peakAverageProduct,
   peakTotalProduct,
   productionStage,
+  marginalProductWithOvens,
+  ovensInUse,
   totalProduct,
-  withOvens,
+  totalProductWithOvens,
 } from '@/lib/economics/firms-and-markets/production';
 
 describe('short-run production (TP = 6L² − 0.5L³)', () => {
@@ -42,9 +44,62 @@ describe('short-run production (TP = 6L² − 0.5L³)', () => {
     expect(productionStage(BAKERY, 9)).toBe(3);
   });
 
-  it('has constant returns to scale when ovens and workers double together', () => {
-    const four = withOvens(BAKERY, 4);
-    for (const L of [1, 3, 5, 8]) expect(totalProduct(four, 2 * L)).toBeCloseTo(2 * totalProduct(BAKERY, L), 10);
-    expect(peakTotalProduct(four)).toBeCloseTo(16, 10);
+});
+
+describe('more ovens (TP = max over k ≤ K, L′ ≤ L of k·g(L′/k), g(x) = 12x² − 2x³)', () => {
+  const OVENS = [1, 2, 3, 4];
+  const BAKERS = Array.from({ length: 201 }, (_, i) => i / 10); // 0 to 20, the slider range
+  const tp = (L: number, K: number) => totalProductWithOvens(BAKERY, L, K);
+
+  it('is the two-oven bakery from 4 bakers up to its peak at 8, and flat after', () => {
+    for (const L of [4, 5, 6, 7, 8]) expect(tp(L, 2)).toBeCloseTo(totalProduct(BAKERY, L), 10);
+    for (const L of [9, 12, 20]) expect(tp(L, 2)).toBeCloseTo(128, 10);
+  });
+
+  it('beats the two-oven cubic below 4 bakers by leaving an oven idle', () => {
+    // one oven: g(L) − (6L² − 0.5L³) = 1.5L²(4 − L) > 0 for 0 < L < 4
+    for (const L of [1, 2, 3]) {
+      expect(ovensInUse(BAKERY, L, 2)).toBe(1);
+      expect(tp(L, 2)).toBeGreaterThan(totalProduct(BAKERY, L));
+    }
+  });
+
+  it('never makes negative output', () => {
+    for (const K of OVENS) for (const L of BAKERS) expect(tp(L, K)).toBeGreaterThanOrEqual(0);
+  });
+
+  it('never loses output from another baker', () => {
+    for (const K of OVENS) for (let i = 1; i < BAKERS.length; i++) expect(tp(BAKERS[i], K)).toBeGreaterThanOrEqual(tp(BAKERS[i - 1], K) - 1e-9);
+  });
+
+  it('never loses output from another oven', () => {
+    for (const L of BAKERS) for (let k = 1; k < OVENS.length; k++) expect(tp(L, OVENS[k])).toBeGreaterThanOrEqual(tp(L, OVENS[k - 1]) - 1e-9);
+    // at six bakers a third and fourth oven would sit idle
+    expect(OVENS.map((K) => tp(6, K))).toEqual([64, 108, 108, 108]);
+    // with every oven busy the curve is higher: 64, 128, 192, 256 at four bakers per oven
+    expect(OVENS.map((K) => tp(4 * K, K))).toEqual([64, 128, 192, 256]);
+  });
+
+  it('exactly doubles when bakers and ovens double, whenever L ≥ 3K (every oven busy)', () => {
+    for (const K of [1, 2]) {
+      for (const L of BAKERS.filter((x) => x >= 3 * K && 2 * x <= 20)) {
+        expect(ovensInUse(BAKERY, L, K)).toBe(K);
+        expect(tp(2 * L, 2 * K)).toBeCloseTo(2 * tp(L, K), 9);
+      }
+    }
+    // below that, idle ovens break the proportion: 2 bakers on 1 oven make 32, 1 baker makes 10
+    expect(tp(2, 2)).toBe(32);
+    expect(tp(1, 1)).toBe(10);
+  });
+
+  it('has diminishing marginal product of labour once every oven is busy', () => {
+    for (const K of OVENS) {
+      // MP = g′(L/K) = 24x − 6x², falling from 18 at three bakers per oven to 0 at four
+      expect(marginalProductWithOvens(BAKERY, 3 * K, K)).toBeCloseTo(18, 9);
+      for (let L = 3 * K; L < 4 * K - 0.1; L += 0.1) {
+        expect(marginalProductWithOvens(BAKERY, L + 0.1, K)).toBeLessThan(marginalProductWithOvens(BAKERY, L, K));
+      }
+      expect(marginalProductWithOvens(BAKERY, 4 * K + 1, K)).toBe(0);
+    }
   });
 });

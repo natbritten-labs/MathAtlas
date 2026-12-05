@@ -25,7 +25,8 @@ import { SMALL_FONT, drawLegend, econView, fillPolygon, money, num } from '../sh
  */
 
 const HEIGHT = 380;
-const Q_MAX = 120;
+/** Wide enough for the largest competitive output: demand reaches zero at Q = a ≤ 140. */
+const Q_MAX = 140;
 
 type Regime = 'competition' | 'monopoly';
 

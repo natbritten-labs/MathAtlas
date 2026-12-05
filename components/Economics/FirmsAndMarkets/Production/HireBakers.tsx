@@ -68,14 +68,19 @@ export function HireBakers() {
     [workers]
   );
 
+  const previousMp = workers > 1 ? marginalProduct(BAKERY, workers - 1) : 0;
   const message =
     workers === 0
       ? 'An empty bakery: two ovens, a work table, no bakers and no bread. Hire someone.'
-      : workers <= 4
-        ? `Baker ${workers} adds ${num(mp)} loaves, more than the one before: with more hands, one can knead while another shapes and another minds the ovens. Marginal product is rising.`
-        : mp > 0
-          ? `Baker ${workers} still adds bread (${num(mp)} loaves), but less than the last one. The two ovens are now the bottleneck, so each extra pair of hands helps less. This is diminishing marginal returns.`
-          : `Baker ${workers} gets in everyone’s way: output falls by ${num(-mp)} loaves. Marginal product is negative. No sensible bakery hires this far.`;
+      : workers === 1
+        ? `The first baker makes ${num(mp)} loaves alone, doing every job and walking back and forth to the ovens. Hire another.`
+        : mp > previousMp
+          ? `Baker ${workers} adds ${num(mp)} loaves, more than the one before: with more hands, one can knead while another shapes and another minds the ovens. Marginal product is rising.`
+          : mp === previousMp
+            ? `Baker ${workers} adds ${num(mp)} loaves, the same as the one before. Marginal product has reached its peak: the ovens are nearly full, and from here each hire will add less.`
+            : mp > 0
+              ? `Baker ${workers} still adds bread (${num(mp)} loaves), but less than the one before. The two ovens are now the bottleneck, so each extra pair of hands helps less. This is diminishing marginal returns.`
+              : `Baker ${workers} gets in everyone’s way: output falls by ${num(-mp)} loaves. Marginal product is negative. No sensible bakery hires this far.`;
 
   return (
     <DemoFrame>

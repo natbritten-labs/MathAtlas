@@ -19,8 +19,8 @@ export default function CostsPage() {
     <EconomicsPageLayout moduleId="firms-and-markets" slug="costs">
       <PageHeader title="Costs" theme="emerald">
         <p>
-          A firm’s costs are its production function with price tags attached. Every decision later in this module, from
-          when a bakery should close to how a monopolist sets its price, comes down to comparing the extra revenue from
+          A firm’s costs are its production function with price tags attached. Every decision a firm makes, from when a
+          bakery should close to how a monopolist sets its price, comes down to comparing the extra revenue from
           one more unit with the extra cost of making it. This lesson builds that cost.
         </p>
       </PageHeader>
@@ -61,7 +61,8 @@ export default function CostsPage() {
           theme="emerald"
           description={
             <p>
-              Total cost is a grey band of fixed cost with variable cost stacked on top. Drag along the curve and compare the
+              From here the bakery sells by the tray rather than the loaf. Total cost is a grey band of fixed cost with
+              variable cost stacked on top. Drag along the curve and compare the
               steepness of the teal tangent (marginal cost) with the green ray from the origin (average total cost). Find the
               point where the ray just grazes the curve.
             </p>
@@ -116,7 +117,8 @@ export default function CostsPage() {
           </p>
           <p>
             Fixed cost does not affect marginal cost: the rent is the same whether you bake one more tray or not. That simple
-            fact turns out to decide when a struggling business should keep going, in the next lesson. Jacob Viner’s 1931 paper on
+            fact turns out to decide when a struggling business should keep going (see 
+            <Link href="/economics/firms-and-markets/perfect-competition" className="text-module hover:underline">Perfect Competition</Link>). Jacob Viner’s 1931 paper on
             cost and supply curves made these diagrams standard. Famously, his draftsman Y. K. Wong pointed out that the
             long-run curve Viner asked for could not both pass through every short-run minimum and touch every short-run curve,
             and Viner printed the flawed diagram anyway.
