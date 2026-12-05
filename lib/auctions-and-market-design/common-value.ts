@@ -27,7 +27,7 @@ export function winnersCurseBias(n: number, e: number): number {
 }
 
 /** Draw n estimates of `value` with uniform errors of half-width e. */
-export function drawEstimates(rand: Rand, n: number, value: number, e: number): number[] {
+function drawEstimates(rand: Rand, n: number, value: number, e: number): number[] {
   return Array.from({ length: n }, () => value + (2 * rand() - 1) * e);
 }
 
@@ -90,4 +90,22 @@ export function settleLease(lease: ReaderLease, bid: number): { won: boolean; pr
   const top = Math.max(-Infinity, ...lease.rivalBids);
   const won = bid > top;
   return { won, profit: won ? lease.value - bid : 0 };
+}
+
+export interface JarTally {
+  /** every estimate's error (estimate − value) */
+  errors: number[];
+  /** the winning (highest) estimate's error in each auction */
+  winningErrors: number[];
+}
+
+/** Auction `jars` jars to n bidders who bid their estimates; collect all errors and the winners' errors. */
+export function jarTally(rand: Rand, n: number, e: number, jars: number, into?: JarTally): JarTally {
+  const t = into ?? { errors: [], winningErrors: [] };
+  for (let j = 0; j < jars; j++) {
+    const r = jarRound(rand, n, 0, e);
+    for (const s of r.estimates) t.errors.push(s);
+    t.winningErrors.push(r.estimates[r.winner]);
+  }
+  return t;
 }

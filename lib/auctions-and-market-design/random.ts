@@ -8,13 +8,6 @@ export { mulberry32 };
 
 export type Rand = () => number;
 
-/** A standard normal draw by Box–Muller. */
-export function normal(rand: Rand): number {
-  const u = Math.max(rand(), 1e-12);
-  const v = rand();
-  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
-}
-
 /** Fisher–Yates shuffle of a copy of `items`. */
 export function shuffled<T>(items: readonly T[], rand: Rand): T[] {
   const out = items.slice();

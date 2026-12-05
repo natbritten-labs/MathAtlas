@@ -16,7 +16,7 @@
  *    with k = 1 − 1/ω². The weak bidder bids more aggressively, so the item
  *    sometimes goes to the lower value, and the revenues differ.
  */
-import { firstPriceBid, firstPriceOutcome, secondPriceOutcome } from './auctions';
+import { FORMATS, drawValues, firstPriceBid, firstPriceOutcome, runFormat, secondPriceOutcome, type AuctionFormat } from './auctions';
 import { integrate, type Rand } from './random';
 
 export type Scenario = 'standard' | 'risk-averse' | 'asymmetric';
@@ -72,7 +72,7 @@ export function asymmetricTopBid(omega: number): number {
   return omega / (1 + omega);
 }
 
-export interface Draw {
+interface Draw {
   first: number;
   second: number;
   /** did the first-price auction give the item to the highest value? */
@@ -80,7 +80,7 @@ export interface Draw {
 }
 
 /** One set of values, and the revenue of a first-price and a second-price auction on them. */
-export function drawRevenues(rand: Rand, p: ScenarioParams): Draw {
+function drawRevenues(rand: Rand, p: ScenarioParams): Draw {
   if (p.scenario === 'asymmetric') {
     const vs = rand() * p.omega;
     const vw = rand();
@@ -145,4 +145,28 @@ export function asymmetricMisallocation(omega: number, grid = 400): number {
     1,
     grid
   );
+}
+
+/**
+ * Revenue streams for the four formats, each run on its own fresh bidders
+ * (n uniform values per auction), so the four running means race
+ * independently towards (n−1)/(n+1). Appends to `into` if given.
+ */
+export function revenueStreams(rand: Rand, n: number, trials: number, into?: Record<AuctionFormat, number[]>): Record<AuctionFormat, number[]> {
+  const out = into ?? (Object.fromEntries(FORMATS.map((f) => [f, []])) as unknown as Record<AuctionFormat, number[]>);
+  for (let t = 0; t < trials; t++) {
+    for (const f of FORMATS) out[f].push(runFormat(f, drawValues(rand, n)).price);
+  }
+  return out;
+}
+
+/** Counts of xs in `bins` equal bins over [lo, hi]; values outside are clamped into the end bins. */
+export function histogram(xs: ArrayLike<number>, lo: number, hi: number, bins: number): number[] {
+  const out = new Array(Math.max(1, bins)).fill(0);
+  const w = (hi - lo) / out.length;
+  for (let i = 0; i < xs.length; i++) {
+    const k = Math.min(out.length - 1, Math.max(0, Math.floor((xs[i] - lo) / w)));
+    out[k]++;
+  }
+  return out;
 }

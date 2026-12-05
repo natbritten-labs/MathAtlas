@@ -10,6 +10,8 @@ import {
   weakBid,
   weakInverse,
   type ScenarioParams,
+  histogram,
+  revenueStreams,
 } from '@/lib/auctions-and-market-design/revenue';
 import { bestBidOnGrid } from '@/lib/auctions-and-market-design/auctions';
 import { mean, mulberry32 } from '@/lib/auctions-and-market-design/random';
@@ -93,5 +95,23 @@ describe('asymmetric first-price equilibrium', () => {
     expect(strongBid(0.6, 1)).toBeCloseTo(0.3, 10);
     expect(weakBid(0.6, 1)).toBeCloseTo(0.3, 10);
     expect(asymmetricMisallocation(1)).toBeCloseTo(0, 6);
+  });
+});
+
+
+describe('revenue streams', () => {
+  it('converges for all four formats on independent bidders', () => {
+    const s = revenueStreams(mulberry32(3), 5, 30000);
+    for (const xs of Object.values(s)) expect(mean(xs)).toBeCloseTo(4 / 6, 2);
+    // first price is less spread out than second price, with the same mean
+    const sd = (xs: number[]) => Math.sqrt(mean(xs.map((x) => (x - mean(xs)) ** 2)));
+    expect(sd(s['first-price'])).toBeLessThan(sd(s['second-price']));
+    const more = revenueStreams(mulberry32(1), 2, 5, s);
+    expect(more.english).toHaveLength(30005);
+  });
+
+  it('bins values, clamping the ends', () => {
+    expect(histogram([0, 0.1, 0.5, 0.99, 2, -1], 0, 1, 4)).toEqual([3, 0, 1, 2]);
+    expect(histogram([], 0, 1, 0)).toEqual([0]);
   });
 });
