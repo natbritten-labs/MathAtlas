@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { EconomicsPageLayout } from '@/components/Economics/EconomicsPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
@@ -126,7 +127,11 @@ export default function VonThunenPage() {
             Von Thünen’s isolated state was an abstraction, but its patterns have been found in practice: rings of horticulture,
             dairying and grazing around nineteenth-century cities, and today the commuter belts, exurbs and agricultural zones
             around modern ones. Once there are many markets, the question becomes how they divide the land between them, which is
-            the subject of central place theory later in this module.
+            the subject of central place theory in 
+            <Link href="/economics/economic-geography/central-places" className="text-module hover:underline">
+              Christaller’s Hexagons
+            </Link>
+            .
           </p>
         </DeepDive>
       </section>

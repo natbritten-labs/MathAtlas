@@ -56,7 +56,7 @@ export default function HotellingPage() {
           <p>
             Hotelling saw the same force everywhere: in products made too alike (his example was cider, all made equally
             sweet), in churches, and in politics, where two parties competing for votes along a left–right line converge on the
-            middle. Anthony Downs developed that idea in 1957 into the median voter theorem.
+            middle. Duncan Black made it a theorem, the median voter theorem, in 1948, and Anthony Downs built a theory of party competition on it in 1957.
           </p>
           <p>
             See also:{' '}
