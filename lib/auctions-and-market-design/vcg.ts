@@ -30,7 +30,7 @@ export interface Allocation {
 }
 
 /** Bidder ids in order of first appearance. */
-export function biddersOf(bids: readonly PackageBid[]): number[] {
+function biddersOf(bids: readonly PackageBid[]): number[] {
   return [...new Set(bids.map((b) => b.bidder))];
 }
 
@@ -122,4 +122,58 @@ export function itemsLabel(mask: number, names = 'ABCD'): string {
   let s = '';
   for (let k = 0; k < names.length; k++) if (mask & (1 << k)) s += names[k];
   return s || '∅';
+}
+
+/**
+ * The same depth-first search as `winnerDetermination`, counting the
+ * partial allocations it visits, to show how fast exact winner
+ * determination grows. Without pruning it visits up to ∏(bids_i + 1) nodes.
+ */
+export function searchNodes(bids: readonly PackageBid[]): { welfare: number; nodes: number } {
+  const bidders = biddersOf(bids);
+  const byBidder = bidders.map((id) => bids.filter((b) => b.bidder === id && b.amount > 0));
+  let nodes = 0;
+  let best = 0;
+  const go = (k: number, used: number, total: number) => {
+    nodes++;
+    if (k === bidders.length) {
+      best = Math.max(best, total);
+      return;
+    }
+    go(k + 1, used, total);
+    for (const b of byBidder[k]) if (!(b.items & used)) go(k + 1, used | b.items, total + b.amount);
+  };
+  go(0, 0, 0);
+  return { welfare: best, nodes };
+}
+
+/** Random XOR package bids: each bidder bids on `perBidder` random non-empty packages of `items` items, roughly additive values with synergies. */
+export function randomPackageBids(rand: () => number, bidders: number, items: number, perBidder: number): PackageBid[] {
+  const out: PackageBid[] = [];
+  const all = (1 << items) - 1;
+  for (let b = 0; b < bidders; b++) {
+    for (let k = 0; k < perBidder; k++) {
+      let mask = 0;
+      while (mask === 0) mask = Math.floor(rand() * all) + 1;
+      // keep packages small: drop items until at most three remain
+      while (popcount(mask) > 3) mask &= mask - 1;
+      const size = popcount(mask);
+      out.push({ bidder: b, items: mask, amount: Math.round((size * (1 + rand()) + (size > 1 ? rand() * size : 0)) * 10) / 10 });
+    }
+  }
+  return out;
+}
+
+function popcount(x: number): number {
+  let c = 0;
+  while (x) {
+    x &= x - 1;
+    c++;
+  }
+  return c;
+}
+
+/** Number of ways to hand m items to n bidders or leave them unsold: (n + 1)^m. */
+export function allocationCount(bidders: number, items: number): number {
+  return (bidders + 1) ** items;
 }

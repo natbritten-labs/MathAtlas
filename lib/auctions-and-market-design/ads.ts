@@ -18,11 +18,6 @@
  * envy-free" equilibrium whose payments equal VCG's exactly.
  */
 
-export interface Advertiser {
-  value: number;
-  quality: number;
-}
-
 export interface SlotResult {
   /** advertiser index in each slot (length ≤ K) */
   order: number[];

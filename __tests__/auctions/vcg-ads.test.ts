@@ -131,3 +131,20 @@ describe('position auctions', () => {
     expect(drops).toBeGreaterThan(2);
   });
 });
+
+describe('winner determination cost', () => {
+  it('counts search nodes and agrees with the welfare of the full search', async () => {
+    const { searchNodes, randomPackageBids, allocationCount, winnerDetermination: wd } = await import('@/lib/auctions-and-market-design/vcg');
+    const { mulberry32 } = await import('@/lib/auctions-and-market-design/random');
+    const rand = mulberry32(8);
+    for (const [n, m] of [[2, 3], [5, 6], [7, 10]]) {
+      const bids = randomPackageBids(rand, n, m, 3);
+      expect(bids).toHaveLength(n * 3);
+      bids.forEach((b) => expect(b.items).toBeGreaterThan(0));
+      const s = searchNodes(bids);
+      expect(s.welfare).toBeCloseTo(wd(bids).welfare, 9);
+      expect(s.nodes).toBeLessThanOrEqual((4 ** (n + 1) - 1) / 3);
+    }
+    expect(allocationCount(3, 4)).toBe(256);
+  });
+});

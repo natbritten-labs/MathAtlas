@@ -37,7 +37,7 @@ export interface SaaParams {
 
 export type Holder = 'national' | 'local' | null;
 
-export interface SaaRound {
+interface SaaRound {
   priceA: number;
   priceB: number;
   holderA: Holder;
@@ -203,7 +203,7 @@ export function repack(onAir: readonly number[], graph: readonly number[][], cha
   return place(0) ? colour : null;
 }
 
-export type StationStatus = 'bidding' | 'on-air' | 'frozen';
+type StationStatus = 'bidding' | 'on-air' | 'frozen';
 
 export interface ClockState {
   /** the clock's base price, falling from 1 to 0 */

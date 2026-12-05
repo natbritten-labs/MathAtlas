@@ -155,3 +155,72 @@ export function exactUniformSurplus(value: number, x: number, m: number, grid = 
   }
   return s;
 }
+
+// ── The 1999 German GSM-1800 auction ─────────────────────────────────────
+
+export type GsmFirm = 'M' | 'T';
+
+export interface GsmRound {
+  round: number;
+  /** price per MHz on each of the ten blocks, DM million */
+  prices: number[];
+  holders: (GsmFirm | null)[];
+}
+
+/** Mannesmann's opening bids (Klemperer 2002, citing the FAZ of 29 Oct 1999): 18.18 on blocks 1–5, 20 on 6–10. */
+const GSM_OPENING = [18.18, 18.18, 18.18, 18.18, 18.18, 20, 20, 20, 20, 20];
+
+/** The rule of the auction: a new bid must beat the standing one by at least 10%. */
+const GSM_INCREMENT = 0.1;
+
+/**
+ * Replay the 1999 German auction of ten blocks between Mannesmann (M) and
+ * T-Mobil (T). Round 1 is Mannesmann's opening. From round 2, T-Mobil either
+ * accepts the implied split (raise blocks 1–5 by the minimum 10% to ≈ 20 and
+ * stop, as it did) or fights for every block. Each firm then keeps raising,
+ * by the minimum increment, any block the other holds while the new price
+ * stays within its value per MHz; a firm that holds what it wants at a price
+ * it accepts stops. The auction ends after a round with no new bid.
+ * Values are hypothetical: the real ones were never published.
+ */
+export function gsmAuction(strategy: 'accept' | 'fight', valueM: number, valueT: number, maxRounds = 80): { rounds: GsmRound[]; surplus: Record<GsmFirm, number> } {
+  let prices = GSM_OPENING.slice();
+  let holders: (GsmFirm | null)[] = prices.map(() => 'M');
+  const rounds: GsmRound[] = [{ round: 1, prices: prices.slice(), holders: holders.slice() }];
+  const value = { M: valueM, T: valueT };
+  // Mannesmann's opening said: take 1–5, leave 6–10. It only fights back for blocks 6–10 unless T fights.
+  let tFought = false;
+  for (let r = 2; r <= maxRounds; r++) {
+    const firm: GsmFirm = r % 2 === 0 ? 'T' : 'M';
+    const next = prices.slice();
+    const nextHolders = holders.slice();
+    let bid = false;
+    for (let b = 0; b < 10; b++) {
+      if (holders[b] === firm) continue;
+      const p = Math.round(prices[b] * (1 + GSM_INCREMENT) * 1000) / 1000;
+      if (p > value[firm] + 1e-9) continue;
+      let wants: boolean;
+      if (firm === 'T') wants = strategy === 'fight' || b < 5;
+      else wants = tFought || b >= 5;
+      if (!wants) continue;
+      next[b] = p;
+      nextHolders[b] = firm;
+      bid = true;
+      if (firm === 'T' && b >= 5) tFought = true;
+    }
+    if (!bid) {
+      // one silent round by each side ends the auction
+      if (rounds.length > 1 && rounds[rounds.length - 1].prices.every((x, i) => x === prices[i])) break;
+      rounds.push({ round: r, prices: prices.slice(), holders: holders.slice() });
+      continue;
+    }
+    prices = next;
+    holders = nextHolders;
+    rounds.push({ round: r, prices: prices.slice(), holders: holders.slice() });
+  }
+  const surplus = { M: 0, T: 0 };
+  holders.forEach((h, b) => {
+    if (h) surplus[h] += value[h] - prices[b];
+  });
+  return { rounds, surplus };
+}

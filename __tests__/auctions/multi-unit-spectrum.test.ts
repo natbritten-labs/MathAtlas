@@ -161,3 +161,33 @@ describe('incentive auction reverse clock', () => {
     }
   });
 });
+
+describe('the 1999 German GSM auction', () => {
+  it('ends in two rounds with a 5–5 split at about DM 20 million per MHz when T-Mobil accepts', async () => {
+    const { gsmAuction } = await import('@/lib/auctions-and-market-design/multi-unit');
+    const r = gsmAuction('accept', 35, 35);
+    const last = r.rounds.at(-1)!;
+    expect(last.holders.filter((h) => h === 'T')).toHaveLength(5);
+    expect(last.prices.every((p) => Math.abs(p - 20) < 0.01)).toBe(true);
+    // the bidding happened in rounds 1 and 2 only
+    expect(r.rounds.filter((x, i) => i > 0 && x.prices.some((p, b) => p !== r.rounds[i - 1].prices[b]))).toHaveLength(1);
+    expect(r.surplus.T).toBeCloseTo(5 * 15, 1);
+  });
+
+  it('bids every block up to the weaker value when T-Mobil fights', async () => {
+    const { gsmAuction } = await import('@/lib/auctions-and-market-design/multi-unit');
+    const r = gsmAuction('fight', 35, 30);
+    const last = r.rounds.at(-1)!;
+    expect(last.holders.every((h) => h === 'M')).toBe(true);
+    expect(Math.min(...last.prices)).toBeGreaterThan(30 / 1.1 - 1e-6);
+    expect(r.surplus.M).toBeLessThan(5 * 15);
+    expect(r.surplus.T).toBe(0);
+    for (const [vm, vt] of [[20, 20], [60, 60], [20, 60], [60, 20]]) {
+      for (const s of ['accept', 'fight'] as const) {
+        const g = gsmAuction(s, vm, vt);
+        expect(g.rounds.length).toBeLessThan(80);
+        expect(Number.isFinite(g.surplus.M) && Number.isFinite(g.surplus.T)).toBe(true);
+      }
+    }
+  });
+});
