@@ -30,7 +30,7 @@ export function ScaleEffect() {
         xMin: 1960,
         xMax: 2020,
         yMin: 0,
-        yMax: Math.min(0.2, Math.max(0.05, last * 1.1)),
+        yMax: Math.min(0.25, Math.max(0.05, last * 1.1)),
         yFormat: (v) => pct(v, 0),
         xFormat: (v) => String(Math.round(v)),
         yLabel: 'growth of GDP per person, a year',

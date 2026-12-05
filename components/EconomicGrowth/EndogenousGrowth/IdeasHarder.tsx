@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { useCanvas } from '@/components/Calculus/shared/plot';
-import { researchProductivity } from '@/lib/economic-growth/ideas';
+import { researchChartRange, researchProductivity } from '@/lib/economic-growth/ideas';
 import { PART, TINY_FONT, drawScreenText, frame, line, pct } from '../shared/chart';
 
 /**
@@ -21,14 +21,15 @@ export function IdeasHarder() {
   const [g0, setG0] = useState(0.35);
   const [g1, setG1] = useState(0.35);
   const r = researchProductivity(multiple, years, g0, g1);
+  const range = researchChartRange(multiple, g0, g1);
 
   const { canvasRef } = useCanvas(
     (ctx, width, height) => {
       const f = frame(ctx, width, height, {
         xMin: 0,
         xMax: years,
-        yMin: Math.min(0.5, 1 / Math.max(1.01, r.factor) / 1.5),
-        yMax: Math.max(2, multiple * 1.5),
+        yMin: range[0],
+        yMax: range[1],
         yLog: true,
         xLabel: 'years',
         yFormat: (v) => (v >= 1 ? `${v}×` : `${v}×`),
@@ -42,7 +43,7 @@ export function IdeasHarder() {
       drawScreenText(ctx, 'idea output (growth rate)', f.left + 8, f.top + 16, { color: PART.output, font: TINY_FONT });
       drawScreenText(ctx, 'research productivity', f.left + 8, f.top + 30, { color: '#fb7185', font: TINY_FONT });
     },
-    [multiple, years, g0, g1, r.factor],
+    [multiple, years, g0, g1, r.factor, range],
   );
 
   return (
@@ -61,7 +62,7 @@ export function IdeasHarder() {
             <>
               Effort rose {multiple.toFixed(0)}-fold while growth went from {pct(g0, 1)} to {pct(g1, 1)} a year, so each researcher produces{' '}
               {r.factor.toFixed(1)} times less growth than at the start: ideas got {pct(r.annual, 1)} a year harder to find. Keeping growth steady
-              with rising effort means φ = {r.impliedPhi.toFixed(2)} in Jones’s model, well below Romer’s 1.
+              with rising effort means φ = {r.impliedPhi.toFixed(2)} in Jones’s model, {r.impliedPhi < 0.9 ? 'well below' : 'close to'} Romer’s 1.
             </>
           )}
         </DemoCallout>

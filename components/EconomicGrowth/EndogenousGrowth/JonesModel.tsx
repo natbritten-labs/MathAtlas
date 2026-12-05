@@ -66,7 +66,15 @@ export function JonesModel() {
         the Limits and the Future lesson.
       </>
     );
-  } else if (phi < 1 && n === 0) {
+  } else if (phi >= 1) {
+    callout = (
+      <>
+        With φ = {phi.toFixed(2)} ideas never get harder to find, so there is no balanced growth rate to settle on: growth rises with the number of
+        researchers{phi > 1 ? ' and with the stock of ideas itself' : ''}, from {pct(run.rows[0].growth, 2)} to {pct(last.growth, 2)} a year by year {T}
+        {n > 0 || phi > 1 ? ', and it would keep accelerating beyond the chart' : ', and stays there while research effort is constant'}.
+      </>
+    );
+  } else if (n === 0) {
     callout = (
       <>
         With no population growth, the number of researchers stops rising, and because ideas get harder to find (φ = {phi.toFixed(2)} &lt; 1) growth

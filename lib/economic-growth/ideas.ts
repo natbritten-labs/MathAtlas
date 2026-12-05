@@ -120,3 +120,15 @@ export function researchProductivity(multiple: number, years: number, g0: number
   const g = (a + b) / 2;
   return { factor, annual: Math.log(factor) / y, impliedPhi: 1 - (lambda * gR) / g };
 }
+
+/**
+ * Log-axis range [min, max] that holds all three lines of the research
+ * productivity chart, each running from 1 at the start to its end value:
+ * effort (multiple), idea output (g1/g0) and research productivity
+ * (1/factor). Padded by 1.5× and never narrower than [0.5, 2].
+ */
+export function researchChartRange(multiple: number, g0: number, g1: number): [number, number] {
+  const r = researchProductivity(multiple, 1, g0, g1);
+  const ends = [Math.max(1e-9, multiple), Math.max(1e-9, g1) / Math.max(1e-9, g0), 1 / r.factor];
+  return [Math.min(0.5, ...ends) / 1.5, Math.max(2, ...ends) * 1.5];
+}
