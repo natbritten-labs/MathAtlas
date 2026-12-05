@@ -44,8 +44,8 @@ export function BritishAcceleration() {
       const f = frame(ctx, width, height, {
         xMin: 1300,
         xMax: 2022,
-        yMin: -0.015,
-        yMax: 0.035,
+        yMin: Math.min(-0.015, ...rolling.map((p) => p.value * 1.1)),
+        yMax: Math.max(0.035, ...rolling.map((p) => p.value * 1.1)),
         yFormat: (v) => pct(v, 1),
         xFormat: (v) => String(Math.round(v)),
         yLabel: `average growth over the previous ${span} years`,

@@ -6,6 +6,7 @@ import { useCanvas } from '@/components/Calculus/shared/plot';
 import { MPD_BENCHMARKS } from '@/lib/economic-growth/data/maddison';
 import { seriesPoints, valueAt, type Point } from '@/lib/economic-growth/series';
 import { mpdSourcesFor } from '@/lib/economic-growth/data/maddison-sources';
+import { overtakeYear } from '@/lib/economic-growth/industrial';
 import { ECON, countryColor, frame, legend, line, money, vMarker } from '../shared/chart';
 
 /**
@@ -17,25 +18,6 @@ import { ECON, countryColor, frame, legend, line, money, vMarker } from '../shar
 const HEIGHT = 380;
 const CODES = ['GBR', 'NLD', 'ITA', 'ESP', 'SWE', 'CHN', 'JPN', 'IND'];
 type Mode = 'level' | 'ratio';
-
-/** First year from 1300 on after which Britain stays richer than `code` (sampled every 5 years), or null. */
-function overtakeYear(gbr: Point[], other: Point[]): number | null {
-  let last: number | null = null;
-  let ahead = false;
-  for (let y = 1300; y <= 1913; y += 5) {
-    const a = valueAt(gbr, y);
-    const b = valueAt(other, y);
-    if (a == null || b == null) continue;
-    if (a > b && !ahead) {
-      last = y;
-      ahead = true;
-    } else if (a <= b) {
-      ahead = false;
-      last = null;
-    }
-  }
-  return ahead ? last : null;
-}
 
 export function Divergence() {
   const [mode, setMode] = useState<Mode>('ratio');
@@ -90,8 +72,10 @@ export function Divergence() {
       return { c, r: a != null && b ? a / b : null };
     })
     .filter((x): x is { c: string; r: number } => x.r != null);
-  const passNL = overtakeYear(gbr, series.NLD);
-  const passIT = overtakeYear(gbr, series.ITA);
+  const at = (pts: Point[]) => (y: number) => valueAt(pts, y);
+  const passNL = overtakeYear(at(gbr), at(series.NLD));
+  const passIT = overtakeYear(at(gbr), at(series.ITA));
+  const britainLeads = passNL != null && passIT != null && year >= Math.max(passNL, passIT);
   const china = (() => {
     const a = valueAt(series.CHN, year);
     const b = valueAt(gbr, year);
@@ -128,6 +112,11 @@ export function Divergence() {
               By {year} the Little Divergence is under way inside Europe: the North Sea economies of Holland and England pull ahead while Italy and
               Spain stagnate. China, at {china != null ? `${china.toFixed(2)}×` : 'a fraction of'} Britain’s income, is already falling behind,
               well before the factories: the Great Divergence began earlier than the textbook date of 1800.
+            </>
+          ) : !britainLeads ? (
+            <>
+              In {year} the Netherlands is still richer than Britain{passNL != null ? `, and stays so until ${passNL}` : ''}. China and India are
+              falling ever further behind, well before the factories, steam and coal turned the Great Divergence into a chasm.
             </>
           ) : (
             <>

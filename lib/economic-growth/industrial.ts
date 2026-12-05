@@ -53,3 +53,49 @@ export const PRESETS: { id: string; label: string; prices: Prices }[] = [
   { id: 'france', label: 'France', prices: { wage: 0.65, capital: 0.75, energy: 0.6 } },
   { id: 'india', label: 'India', prices: { wage: 0.25, capital: 0.9, energy: 0.8 } },
 ];
+
+/** Machine cost relative to the hand method after `t` years of improvement. */
+export function machineCostRatio(p: Prices, learning: number, t: number): number {
+  return unitCost(improvedMachine(MACHINE, learning, t), p) / unitCost(TRADITIONAL, p);
+}
+
+/**
+ * Log-axis range holding every economy's cost-ratio line over the horizon,
+ * never narrower than [0.2, 4]. Extreme custom prices can put a line above
+ * 6× or below 0.2×.
+ */
+export function costRatioRange(prices: readonly Prices[], learning: number, horizon: number): [number, number] {
+  let lo = 0.2;
+  let hi = 4;
+  for (const p of prices) {
+    for (let t = 0; t <= horizon; t += 2) {
+      const r = machineCostRatio(p, learning, t);
+      lo = Math.min(lo, r / 1.1);
+      hi = Math.max(hi, r * 1.1);
+    }
+  }
+  return [lo, hi];
+}
+
+/**
+ * First year (sampled every 5 years over [from, to]) after which `a` stays
+ * above `b` to the end of the window, or null if it is not ahead at the end.
+ * Years where either series has no value are skipped.
+ */
+export function overtakeYear(a: (year: number) => number | null, b: (year: number) => number | null, from = 1300, to = 1913): number | null {
+  let last: number | null = null;
+  let ahead = false;
+  for (let y = from; y <= to; y += 5) {
+    const va = a(y);
+    const vb = b(y);
+    if (va == null || vb == null) continue;
+    if (va > vb && !ahead) {
+      last = y;
+      ahead = true;
+    } else if (va <= vb) {
+      ahead = false;
+      last = null;
+    }
+  }
+  return ahead ? last : null;
+}

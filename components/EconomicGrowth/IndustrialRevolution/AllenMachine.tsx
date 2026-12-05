@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { useCanvas } from '@/components/Calculus/shared/plot';
-import { MACHINE, PRESETS, TRADITIONAL, adoptionYear, improvedMachine, unitCost, type Prices } from '@/lib/economic-growth/industrial';
+import { PRESETS, adoptionYear, costRatioRange, machineCostRatio, type Prices } from '@/lib/economic-growth/industrial';
 import { TINY_FONT, drawScreenText, frame, legend, line, pct } from '../shared/chart';
 
 /**
@@ -18,9 +18,7 @@ const START = 1770;
 const END = 1900;
 const COLORS: Record<string, string> = { britain: '#f43f5e', france: '#60a5fa', india: '#2dd4bf', custom: '#fde68a' };
 
-function ratioAt(p: Prices, learning: number, t: number): number {
-  return unitCost(improvedMachine(MACHINE, learning, t), p) / unitCost(TRADITIONAL, p);
-}
+const ratioAt = machineCostRatio;
 
 export function AllenMachine() {
   const [learning, setLearning] = useState(0.02);
@@ -31,14 +29,15 @@ export function AllenMachine() {
   const all = [...PRESETS.map((p) => ({ id: p.id, label: p.label, prices: p.prices })), { id: 'custom', label: 'Your economy', prices: custom }];
   const years = all.map((e) => ({ ...e, year: adoptionYear(e.prices, learning, START, END - START) }));
   const customRatio = ratioAt(custom, learning, 0);
+  const [yLo, yHi] = costRatioRange(all.map((e) => e.prices), learning, END - START);
 
   const { canvasRef } = useCanvas(
     (ctx, width, height) => {
       const f = frame(ctx, width, height, {
         xMin: START,
         xMax: END,
-        yMin: 0.2,
-        yMax: 4,
+        yMin: yLo,
+        yMax: yHi,
         yLog: true,
         yTicks: [0.25, 0.5, 1, 2, 4],
         yFormat: (v) => `${v}×`,
