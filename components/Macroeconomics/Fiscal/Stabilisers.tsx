@@ -60,7 +60,7 @@ export function Stabilisers() {
       ) : (
         <TimeChart
           lines={dataLines}
-          xRange={[1929, END + 1]}
+          xRange={[1929, END]}
           yRange={[-28, 6]}
           yLabel="Percent of GDP"
           recessions={12}
