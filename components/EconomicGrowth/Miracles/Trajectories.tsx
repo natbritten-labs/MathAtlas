@@ -37,7 +37,7 @@ export function Trajectories() {
   const { canvasRef } = useCanvas(
     (ctx, width, height) => {
       const f = frame(ctx, width, height, mode === 'relative'
-        ? { xMin: 1950, xMax: 2022, yMin: 0.01, yMax: 2.5, yLog: true, yTicks: [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2], yFormat: (v) => `${Math.round(v * 100)}%`, xFormat: (v) => String(Math.round(v)), yLabel: 'GDP per person as % of the United States (log scale)', pad: [28, 76, 30, 46] }
+        ? { xMin: 1950, xMax: 2022, yMin: 0.007, yMax: 2.5, yLog: true, yTicks: [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2], yFormat: (v) => `${Math.round(v * 100)}%`, xFormat: (v) => String(Math.round(v)), yLabel: 'GDP per person as % of the United States (log scale)', pad: [28, 76, 30, 46] }
         : { xMin: 1950, xMax: 2022, yMin: 300, yMax: 120000, yLog: true, yFormat: money, xFormat: (v) => String(Math.round(v)), yLabel: 'GDP per person, 2011 $ (log scale)', pad: [28, 76, 30, 46] });
       if (mode === 'relative') {
         ctx.strokeStyle = 'rgba(56, 189, 248, 0.5)';

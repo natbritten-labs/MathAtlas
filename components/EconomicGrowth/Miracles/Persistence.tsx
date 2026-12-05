@@ -3,7 +3,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { pointerPos, useCanvas } from '@/components/Calculus/shared/plot';
-import { DECADES, growthPairs, investmentPairs, pairCorrelation } from '@/lib/economic-growth/miracles';
+import { DECADES, growthPairs, investmentPairs, pairAxis, pairCorrelation } from '@/lib/economic-growth/miracles';
 import { ols } from '@/lib/economic-growth/regression';
 import { ECON, TINY_FONT, drawScreenText, frame, line, num, pct, type Frame } from '../shared/chart';
 
@@ -27,7 +27,7 @@ export function Persistence() {
   const rGrowth = useMemo(() => pairCorrelation(growthPairs(i, j)), [i, j]);
   const rInv = useMemo(() => pairCorrelation(investmentPairs(i, j)), [i, j]);
   const fit = useMemo(() => ols(pts.map((p) => p.y), [pts.map((p) => p.x)]), [pts]);
-  const lim = v === 'growth' ? [-0.08, 0.12] : [0, 0.6];
+  const lim = useMemo(() => (v === 'growth' ? pairAxis(pts, [-0.08, 0.12], 0.02) : pairAxis(pts, [0, 0.6], 0.1)), [pts, v]);
 
   const { canvasRef } = useCanvas(
     (ctx, width, height) => {
@@ -57,7 +57,7 @@ export function Persistence() {
       if (fit) line(ctx, f, [[lim[0], fit.coef[0] + fit.coef[1] * lim[0]], [lim[1], fit.coef[0] + fit.coef[1] * lim[1]]], ECON.price, { width: 2 });
       drawScreenText(ctx, 'same in both decades', f.X(lim[1]) - 4, f.Y(lim[1]) + 4, { color: ECON.muted, align: 'right', font: TINY_FONT });
     },
-    [pts, hover, v, fit]
+    [pts, hover, v, fit, lim]
   );
 
   const r = v === 'growth' ? rGrowth : rInv;

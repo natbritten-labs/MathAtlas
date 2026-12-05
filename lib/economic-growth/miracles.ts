@@ -72,3 +72,19 @@ export function extremeWindows(points: readonly { year: number; value: number }[
   }
   return best && worst ? { best, worst } : null;
 }
+
+/**
+ * Square axis limits for a decade-against-decade scatter: the default range,
+ * widened in whole steps until every point fits, so no country falls off
+ * the chart (Kuwait, Liberia or Equatorial Guinea in their boom and bust
+ * decades, for example).
+ */
+export function pairAxis(points: readonly PersistencePoint[], base: readonly [number, number], step: number): [number, number] {
+  let lo = base[0];
+  let hi = base[1];
+  for (const p of points) {
+    if (Math.min(p.x, p.y) < lo) lo = Math.floor(Math.min(p.x, p.y) / step) * step;
+    if (Math.max(p.x, p.y) > hi) hi = Math.ceil(Math.max(p.x, p.y) / step) * step;
+  }
+  return [lo, hi];
+}
