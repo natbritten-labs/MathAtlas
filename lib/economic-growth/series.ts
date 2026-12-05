@@ -69,13 +69,6 @@ export function benchmark(code: string, year: (typeof MPD_BENCHMARK_YEARS)[numbe
   return c.gdppc[MPD_BENCHMARK_YEARS.indexOf(year)] ?? null;
 }
 
-/** A country's benchmark population (thousands), or null. */
-export function benchmarkPop(code: string, year: (typeof MPD_BENCHMARK_YEARS)[number]): number | null {
-  const c = MPD_BENCHMARKS[code];
-  if (!c) return null;
-  return c.pop[MPD_BENCHMARK_YEARS.indexOf(year)] ?? null;
-}
-
 export interface Ranked {
   code: string;
   name: string;

@@ -10,7 +10,7 @@
  */
 
 export const REFERENCE_INCOME = 1200; // 2011 $ a year, about England's level before the Black Death
-export const BASE_RATE = 30; // births and deaths per thousand at the reference income
+const BASE_RATE = 30; // births and deaths per thousand at the reference income
 
 export interface MalthusParams {
   /** Productivity A (multiplies output at every population). */

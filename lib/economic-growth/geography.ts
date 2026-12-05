@@ -1,3 +1,6 @@
+import { AJR_COLONIES, AJR_WORLD, REVERSAL } from './data/ajr';
+import { iv, ols } from './regression';
+
 /**
  * Jared Diamond's continental axes (Guns, Germs, and Steel, 1997): crops and
  * animals domesticated in one place spread easily to places at the same
@@ -31,7 +34,7 @@ export function rectangleContinent(width: number, height: number, centreLat: num
  * with the change in latitude, scaled by `sensitivity` (0 means latitude
  * does not matter). Diagonal moves are not allowed.
  */
-export function crossingTime(dLat: number, sensitivity: number): number {
+function crossingTime(dLat: number, sensitivity: number): number {
   return 1 + sensitivity * Math.abs(dLat);
 }
 
@@ -94,4 +97,65 @@ export function timeToCover(times: number[][], fraction: number): number {
   const all = times.flat().filter((t) => Number.isFinite(t)).sort((a, b) => a - b);
   if (all.length === 0) return Infinity;
   return all[Math.min(all.length - 1, Math.max(0, Math.ceil(fraction * all.length) - 1))];
+}
+
+
+/**
+ * The horse race between geography and institutions (Sachs 2003; Rodrik,
+ * Subramanian and Trebbi 2004) on the 64 former colonies of Acemoglu,
+ * Johnson and Robinson: log GDP per capita in 1995 on absolute latitude, the
+ * malaria index and expropriation risk, with institutions optionally
+ * instrumented by settler mortality.
+ */
+export type RaceVar = 'lat' | 'malaria' | 'risk';
+
+interface RaceTerm {
+  name: RaceVar;
+  coef: number;
+  se: number;
+}
+
+export interface RaceResult {
+  n: number;
+  r2: number | null;
+  terms: RaceTerm[];
+  instrumented: boolean;
+}
+
+export function horseRace(vars: readonly RaceVar[], instrument: boolean): RaceResult | null {
+  if (vars.length === 0) return null;
+  const sample = AJR_COLONIES.filter((c) => vars.every((v) => c[v] != null));
+  const col = (v: RaceVar) => sample.map((c) => c[v] as number);
+  const y = sample.map((c) => c.logGdp);
+  if (instrument && vars.includes('risk')) {
+    const controls = vars.filter((v) => v !== 'risk').map(col);
+    const fit = iv(y, col('risk'), sample.map((c) => c.logMort), controls);
+    if (!fit) return null;
+    const others = vars.filter((v) => v !== 'risk');
+    return {
+      n: sample.length,
+      r2: null,
+      instrumented: true,
+      terms: [{ name: 'risk', coef: fit.coef[1], se: fit.se[1] }, ...others.map((name, i) => ({ name, coef: fit.coef[2 + i], se: fit.se[2 + i] }))],
+    };
+  }
+  const fit = ols(y, vars.map(col));
+  if (!fit) return null;
+  return { n: sample.length, r2: fit.r2, instrumented: false, terms: vars.map((name, i) => ({ name, coef: fit.coef[1 + i], se: fit.se[1 + i] })) };
+}
+
+/** Log GDP per capita 1995 on absolute latitude for every country in the AJR world file. */
+export function latitudeFit(): { slope: number; intercept: number; r2: number; n: number } | null {
+  const fit = ols(AJR_WORLD.map((r) => r[2]), [AJR_WORLD.map((r) => r[1])]);
+  return fit ? { intercept: fit.coef[0], slope: fit.coef[1], r2: fit.r2, n: fit.n } : null;
+}
+
+/** The reversal-of-fortune regression for one measure of prosperity in 1500. */
+export function reversalFit(measure: 'urban' | 'density'): { slope: number; se: number; intercept: number; r2: number; n: number; points: { code: string; x: number; y: number }[] } | null {
+  const points = REVERSAL.flatMap((r) => {
+    const x = measure === 'urban' ? r[1] : r[2];
+    return x == null ? [] : [{ code: r[0], x, y: r[3] }];
+  });
+  const fit = ols(points.map((p) => p.y), [points.map((p) => p.x)]);
+  return fit ? { intercept: fit.coef[0], slope: fit.coef[1], se: fit.se[1], r2: fit.r2, n: fit.n, points } : null;
 }

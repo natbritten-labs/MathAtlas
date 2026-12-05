@@ -1,4 +1,4 @@
-import { PWT_YEARS, pwtCodes, pwtName, pwtValue, type PwtYear } from './pwt';
+import { pwtCodes, pwtName, pwtValue, type PwtYear } from './pwt';
 import { correlation } from './regression';
 
 /**
@@ -54,4 +54,21 @@ export function pairCorrelation(points: readonly PersistencePoint[]): number {
   );
 }
 
-export { PWT_YEARS };
+
+/**
+ * The fastest and slowest average growth over any `span`-year window of an
+ * annual series (log points per year), with the window's start year.
+ */
+export function extremeWindows(points: readonly { year: number; value: number }[], span: number): { best: { start: number; rate: number }; worst: { start: number; rate: number } } | null {
+  const byYear = new Map(points.map((p) => [p.year, p.value]));
+  let best: { start: number; rate: number } | null = null;
+  let worst: { start: number; rate: number } | null = null;
+  for (const p of points) {
+    const end = byYear.get(p.year + span);
+    if (end == null) continue;
+    const rate = Math.log(end / p.value) / span;
+    if (!best || rate > best.rate) best = { start: p.year, rate };
+    if (!worst || rate < worst.rate) worst = { start: p.year, rate };
+  }
+  return best && worst ? { best, worst } : null;
+}

@@ -10,8 +10,8 @@ import { ECON } from '@/components/shared/economicsPalette';
 
 export const SMALL_FONT = '11px ui-sans-serif, system-ui, sans-serif';
 export const TINY_FONT = '10px ui-sans-serif, system-ui, sans-serif';
-export const GRID = 'rgba(148, 163, 184, 0.12)';
-export const AXIS = 'rgba(203, 213, 225, 0.5)';
+const GRID = 'rgba(148, 163, 184, 0.12)';
+const AXIS = 'rgba(203, 213, 225, 0.5)';
 
 /** Growth-accounting parts, the same in every chart. */
 export const PART = {
@@ -79,7 +79,7 @@ export function withAlpha(hex: string, alpha: number): string {
 }
 
 /** "Nice" tick values covering [lo, hi], about `count` of them. */
-export function niceTicks(lo: number, hi: number, count = 5): number[] {
+function niceTicks(lo: number, hi: number, count = 5): number[] {
   if (!(hi > lo)) return [lo];
   const raw = (hi - lo) / Math.max(1, count);
   const mag = Math.pow(10, Math.floor(Math.log10(raw)));
@@ -90,7 +90,7 @@ export function niceTicks(lo: number, hi: number, count = 5): number[] {
 }
 
 /** Ticks at 1, 2 and 5 times powers of ten inside [lo, hi] (lo > 0). */
-export function logTicks(lo: number, hi: number): { value: number; major: boolean }[] {
+function logTicks(lo: number, hi: number): { value: number; major: boolean }[] {
   const out: { value: number; major: boolean }[] = [];
   const span = Math.log10(hi / lo);
   for (let d = Math.floor(Math.log10(lo)); d <= Math.ceil(Math.log10(hi)); d++) {

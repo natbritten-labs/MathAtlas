@@ -79,9 +79,18 @@ describe('Penn World Table 11.0', () => {
   it('covers well over a hundred countries, with sensible ranges', () => {
     expect(Object.keys(PWT).length).toBeGreaterThan(130);
     for (const c of Object.values(PWT)) {
-      for (const v of c.labsh) if (v != null) expect(v).toBeGreaterThan(0.05), expect(v).toBeLessThan(0.95);
-      for (const v of c.inv) if (v != null) expect(v).toBeGreaterThan(0), expect(v).toBeLessThan(1);
-      for (const v of c.hc) if (v != null) expect(v).toBeGreaterThanOrEqual(1), expect(v).toBeLessThan(5);
+      for (const v of c.labsh) if (v != null) {
+        expect(v).toBeGreaterThan(0.05);
+        expect(v).toBeLessThan(0.95);
+      }
+      for (const v of c.inv) if (v != null) {
+        expect(v).toBeGreaterThan(0);
+        expect(v).toBeLessThan(1);
+      }
+      for (const v of c.hc) if (v != null) {
+        expect(v).toBeGreaterThanOrEqual(1);
+        expect(v).toBeLessThan(5);
+      }
     }
   });
 });

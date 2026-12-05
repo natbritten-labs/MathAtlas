@@ -1,3 +1,5 @@
+import { pwtTfpGrowth } from './accounting';
+import { PWT_YEARS, type PwtYear } from './pwt';
 import { ols } from './regression';
 import type { Point } from './series';
 
@@ -115,4 +117,16 @@ export function climatePath(p: ClimateParams, from = 2025, to = 2100): ClimateRo
     logGrowthPath += Math.log(Math.max(0.5, 1 + p.baseGrowth - (p.growthHit / 100) * extra));
   }
   return rows;
+}
+
+/** Average annual TFP growth (rtfpna, log points) between consecutive PWT benchmark years. */
+export function tfpByPeriod(code: string): { from: PwtYear; to: PwtYear; growth: number }[] {
+  const out: { from: PwtYear; to: PwtYear; growth: number }[] = [];
+  for (let i = 0; i < PWT_YEARS.length - 1; i++) {
+    const a = PWT_YEARS[i];
+    const b = PWT_YEARS[i + 1];
+    const g = pwtTfpGrowth(code, a, b);
+    if (g != null) out.push({ from: a, to: b, growth: g });
+  }
+  return out;
 }

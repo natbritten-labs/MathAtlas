@@ -1,3 +1,6 @@
+import { outputPerWorkerPPP, periodAverage, pwtCodes, pwtName, pwtValue, type PwtYear } from './pwt';
+import { ols } from './regression';
+
 /**
  * The Solow–Swan model in continuous time, per effective worker:
  *   k' = s k^α − (n + g + δ) k,   y = k^α,   c = (1 − s) y.
@@ -51,7 +54,7 @@ export function halfLife(lambda: number): number {
   return lambda > 0 ? Math.log(2) / lambda : Infinity;
 }
 
-export function kDot(p: SolowParams, k: number): number {
+function kDot(p: SolowParams, k: number): number {
   return p.s * Math.pow(Math.max(k, 0), p.alpha) - breakEven(p) * k;
 }
 
@@ -107,4 +110,51 @@ export function simulateSolow(base: SolowParams, k0: number, T: number, policy: 
 export function mrwRelative(alpha: number, s: number, n: number, sRef: number, nRef: number, gPlusDelta = 0.05): number {
   const e = alpha / (1 - alpha);
   return e * (Math.log(s) - Math.log(sRef)) - e * (Math.log(n + gPlusDelta) - Math.log(nRef + gPlusDelta));
+}
+
+export interface MrwObs {
+  code: string;
+  name: string;
+  /** Average investment share of GDP over the period. */
+  s: number;
+  /** Average annual growth of employment over the period. */
+  n: number;
+  /** Human capital index at the end of the period. */
+  h: number | null;
+  /** log output per worker at the end of the period (chained PPPs). */
+  logY: number;
+}
+
+/**
+ * Countries for a Mankiw–Romer–Weil test on the Penn World Table: investment
+ * averaged over [t0, t1), employment growth over the period, and output per
+ * worker at t1.
+ */
+export function mrwSample(t0: PwtYear, t1: PwtYear): MrwObs[] {
+  const T = t1 - t0;
+  return pwtCodes().flatMap((code) => {
+    const s = periodAverage(code, 'inv', t0, t1);
+    const e0 = pwtValue(code, 'emp', t0);
+    const e1 = pwtValue(code, 'emp', t1);
+    const y = outputPerWorkerPPP(code, t1);
+    if (s == null || !(s > 0) || e0 == null || e1 == null || !(e0 > 0) || !(e1 > 0) || y == null || T <= 0) return [];
+    const n = Math.log(e1 / e0) / T;
+    if (n + 0.05 <= 0) return [];
+    return [{ code, name: pwtName(code), s, n, h: pwtValue(code, 'hc', t1), logY: Math.log(y) }];
+  });
+}
+
+/**
+ * MRW's restricted regression: log y = c + e·[ln s − ln(n + g + δ)] (+ ln h
+ * when schooling is included, with coefficient fixed at 1). Returns the
+ * implied capital share α = e / (1 + e) and the fit's R².
+ */
+export function fitMrwAlpha(sample: readonly MrwObs[], withSchooling: boolean, gPlusDelta = 0.05): { alpha: number; e: number; r2: number; n: number } | null {
+  const used = sample.filter((o) => !withSchooling || o.h != null);
+  const x = used.map((o) => Math.log(o.s) - Math.log(o.n + gPlusDelta));
+  const y = used.map((o) => o.logY - (withSchooling ? Math.log(o.h as number) : 0));
+  const fit = ols(y, [x]);
+  if (!fit) return null;
+  const e = fit.coef[1];
+  return { alpha: e > 0 ? e / (1 + e) : 0, e, r2: fit.r2, n: used.length };
 }

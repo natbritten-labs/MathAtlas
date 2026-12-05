@@ -115,3 +115,16 @@ export function factorShareOfVariance(year: PwtYear, alpha = 1 / 3, ref = 'USA')
   const logKH = rows.map((r) => Math.log(r.capitalTerm * r.humanTerm));
   return { success: variance(logKH) / variance(logY), n: rows.length };
 }
+
+/** A country's average labour share over a period (PWT labsh), or null. */
+export function periodLabourShare(code: string, t0: PwtYear, t1: PwtYear): number | null {
+  return periodAverage(code, 'labsh', t0, t1);
+}
+
+/** Level accounts for every country with data, relative to the reference. */
+export function allLevelAccounts(year: PwtYear, alpha = 1 / 3, ref = 'USA'): LevelAccount[] {
+  return pwtCodes().flatMap((c) => {
+    const r = levelAccount(c, ref, year, alpha);
+    return r ? [r] : [];
+  });
+}

@@ -1,4 +1,4 @@
-import { WDI_COUNTRIES, WDI_YEARS } from './data/wdi';
+import { WDI_COUNTRIES, WDI_VITAL, WDI_VITAL_YEARS, WDI_YEARS } from './data/wdi';
 import { ols } from './regression';
 
 /**
@@ -44,12 +44,6 @@ export function simulateTransition(p: TransitionParams, from: number, to: number
     pop *= 1 + (births - deaths) / 1000;
   }
   return rows;
-}
-
-/** How many times the population multiplies over the whole transition. */
-export function transitionMultiplier(p: TransitionParams, from: number, to: number): number {
-  const rows = simulateTransition(p, from, to);
-  return rows[rows.length - 1].pop / rows[0].pop;
 }
 
 /**
@@ -106,4 +100,30 @@ export function fertilitySnapshot(year: (typeof WDI_YEARS)[number]): FertilityPo
 export function fertilityElasticity(points: readonly FertilityPoint[]): { slope: number; r2: number } | null {
   const fit = ols(points.map((p) => Math.log(p.tfr)), [points.map((p) => Math.log(p.gdp))]);
   return fit ? { slope: fit.coef[1], r2: fit.r2 } : null;
+}
+
+
+/**
+ * Root-mean-square miss (per thousand) between the model's birth and death
+ * rates and a country's WDI series, 1960–2023, over years with data.
+ */
+export function transitionMiss(p: TransitionParams, code: string): number | null {
+  const v = WDI_VITAL[code];
+  if (!v) return null;
+  const rows = simulateTransition(p, WDI_VITAL_YEARS.from, WDI_VITAL_YEARS.to);
+  let sum = 0;
+  let n = 0;
+  rows.forEach((r, i) => {
+    const b = v.births[i];
+    const d = v.deaths[i];
+    if (b != null) {
+      sum += (r.births - b) ** 2;
+      n++;
+    }
+    if (d != null) {
+      sum += (r.deaths - d) ** 2;
+      n++;
+    }
+  });
+  return n ? Math.sqrt(sum / n) : null;
 }

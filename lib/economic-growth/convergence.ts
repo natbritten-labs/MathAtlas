@@ -1,5 +1,5 @@
 import { MPD_BENCHMARKS, MPD_BENCHMARK_YEARS } from './data/maddison';
-import { PWT_YEARS, periodAverage, pwtCodes, pwtName, pwtValue, type PwtYear } from './pwt';
+import { periodAverage, pwtCodes, pwtName, pwtValue, type PwtYear } from './pwt';
 import { ols, type OlsFit } from './regression';
 
 /**
@@ -117,4 +117,3 @@ export function historicSample(codes: readonly string[], from: (typeof MPD_BENCH
   });
 }
 
-export { PWT_YEARS };

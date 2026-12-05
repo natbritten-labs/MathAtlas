@@ -27,7 +27,7 @@ export interface IdeasParams {
 
 export const DEFAULT_IDEAS: IdeasParams = { theta: 0.02, lambda: 1, phi: 0.5, n: 0.01, researchShare: 0.05, L0: 1 };
 
-export interface IdeasRow {
+interface IdeasRow {
   t: number;
   logA: number;
   /** Growth rate of A (and of income per person), per year. */
@@ -100,4 +100,23 @@ export function costLadder(count: number, lo: number, hi: number): number[] {
 export function surplusPerPerson(made: number, c: number, patentExpired: boolean): number {
   const p = patentExpired ? c : (1 + c) / 2;
   return (made * (1 - p) * (1 - p)) / 2;
+}
+
+/**
+ * Bloom, Jones, Van Reenen and Webb's (2020) accounting. Research
+ * productivity is idea output (a growth rate g) per unit of research effort.
+ * If effort rises `multiple`-fold over `years` while g goes from g0 to g1,
+ * productivity falls by `factor` = multiple × g0 / g1, at `annual` (log
+ * points per year). With constant growth at the average g, Jones's model
+ * A′ = θ R^λ A^φ requires (1 − φ) g = λ g_R, so φ = 1 − λ g_R / g.
+ */
+export function researchProductivity(multiple: number, years: number, g0: number, g1: number, lambda = 1): { factor: number; annual: number; impliedPhi: number } {
+  const m = Math.max(1e-9, multiple);
+  const y = Math.max(1e-9, years);
+  const a = Math.max(1e-9, g0);
+  const b = Math.max(1e-9, g1);
+  const factor = (m * a) / b;
+  const gR = Math.log(m) / y;
+  const g = (a + b) / 2;
+  return { factor, annual: Math.log(factor) / y, impliedPhi: 1 - (lambda * gR) / g };
 }

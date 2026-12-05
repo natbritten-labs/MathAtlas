@@ -166,3 +166,17 @@ describe('least squares', () => {
     expect(iv(y, x, x)!.coef[1]).toBeCloseTo(ols(y, [x])!.coef[1], 9);
   });
 });
+
+describe('Mankiw, Romer and Weil on the Penn World Table', () => {
+  it('finds a capital share well above one third without schooling, and lower with it', async () => {
+    const { mrwSample, fitMrwAlpha } = await import('@/lib/economic-growth/solow');
+    const sample = mrwSample(1960, 2019);
+    expect(sample.length).toBeGreaterThan(80);
+    const plain = fitMrwAlpha(sample, false)!;
+    const school = fitMrwAlpha(sample, true)!;
+    // MRW (1992) found an implied α of about 0.6 in the textbook model
+    expect(plain.alpha).toBeGreaterThan(0.45);
+    expect(school.alpha).toBeLessThan(plain.alpha);
+    for (const o of sample) expect(Number.isFinite(o.logY) && o.s > 0 && o.n + 0.05 > 0).toBe(true);
+  });
+});

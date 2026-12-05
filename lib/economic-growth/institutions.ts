@@ -31,7 +31,7 @@ export interface IvResult {
   iv: IvFit;
 }
 
-export function ivSample(opts: IvOptions): AjrColony[] {
+function ivSample(opts: IvOptions): AjrColony[] {
   return AJR_COLONIES.filter((c) => (!opts.ownDataOnly || c.own === 1) && (!opts.dropNeoEuropes || c.neoEurope === 0) && (!opts.dropAfrica || c.africa === 0));
 }
 
