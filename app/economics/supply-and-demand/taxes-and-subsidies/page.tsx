@@ -136,7 +136,7 @@ export default function TaxesAndSubsidiesPage() {
           <li>A tax drives a wedge between the price buyers pay and the price sellers keep; who hands it over makes no difference.</li>
           <li>Tax revenue is the wedge times the quantity still traded; deadweight loss grows with the square of the tax.</li>
           <li>Revenue rises and then falls as the tax increases: the Laffer curve.</li>
-          <li>The less elastic side of the market bears more of a tax, in the ratio of the other side’s elasticity.</li>
+          <li>The less elastic side of the market bears more of a tax: buyers’ share : sellers’ share = Es : |Ed|.</li>
           <li>A subsidy costs more than the gains it creates in its own market, unless it corrects an externality.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">

@@ -164,6 +164,11 @@ export function TaxWedge() {
         <DemoCallout>
           {tax === 0 ? (
             'No tax: drivers and stations trade at the market price. Raise the tax, or drag the buyers’ price up on the chart.'
+          ) : q < 1e-6 ? (
+            <>
+              At {money(tax)} a gallon the tax has closed the market: no driver will pay what a station would need to charge, so
+              nothing is sold, the tax raises nothing, and all ${num(out.deadweightLoss, 1)}m a day of the old surplus is lost.
+            </>
           ) : (
             <>
               The {money(tax)} wedge raises what drivers pay by {money(pb - EQ.p)} and cuts what stations keep by {money(EQ.p - ps)}

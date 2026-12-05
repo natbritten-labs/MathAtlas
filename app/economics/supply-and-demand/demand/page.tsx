@@ -89,8 +89,8 @@ export default function DemandPage() {
             it would add prices, not quantities.
           </p>
           <p>
-            Because buyers enter at different prices, the market curve is kinked: above Ana’s top price nobody buys, below it
-            only Ana does, and each time another buyer’s top price is passed the curve gets flatter. With thousands of
+            Because buyers enter at different prices, the market curve is kinked: above the highest top price nobody buys, just
+            below it only the keenest buyer does, and each time another buyer’s top price is passed the curve gets flatter. With thousands of
             buyers the kinks blur into a smooth curve, which is the picture in the first demo seen from further away.
           </p>
           <p>

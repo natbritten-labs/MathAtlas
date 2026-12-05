@@ -167,7 +167,7 @@ export default function ElasticityPage() {
           <li>Price elasticity is the percentage change in quantity per percentage change in price; above 1 in size is elastic.</li>
           <li>Elasticity changes along a straight demand curve: elastic near the top, inelastic near the bottom.</li>
           <li>A price rise raises revenue when demand is inelastic and lowers it when demand is elastic; revenue peaks at unit elasticity.</li>
-          <li>Substitutes, broad budgets, luxuries and time all make demand more elastic.</li>
+          <li>Substitutes, a large share of the budget, luxuries and time all make demand more elastic.</li>
           <li>With inelastic demand, supply shocks cause big price swings, and bad harvests can raise farm revenue.</li>
         </ul>
       </SummaryCard>

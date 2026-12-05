@@ -89,8 +89,9 @@ export default function SupplyPage() {
           <p>
             Over a longer horizon the list of sellers is not fixed. When prices are high enough to earn more than owners
             could elsewhere, new cafés open; when they are too low, some close. This <em>entry and exit</em> is why supply is
-            usually more elastic in the long run than in the short run, a theme that returns with rent control and taxes
-            later in the module.
+            usually more elastic in the long run than in the short run, which matters for 
+            <Link href="/economics/supply-and-demand/price-controls" className="text-module hover:underline">rent control</Link> and 
+            <Link href="/economics/supply-and-demand/taxes-and-subsidies" className="text-module hover:underline">taxes</Link>.
           </p>
         </DeepDive>
       </section>

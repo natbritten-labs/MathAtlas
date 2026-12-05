@@ -187,7 +187,7 @@ export function AddingUp({ side }: { side: Side }) {
           {roster.map((r, i) => (
             <LabeledSlider
               key={r.name}
-              label={isDemand ? `${r.name}: most she’d pay for a cup` : `${r.name}: lowest price it sells at`}
+              label={isDemand ? `${r.name}: most they’d pay for a cup` : `${r.name}: lowest price it sells at`}
               aria-label={isDemand ? `${r.name}'s highest price` : `${r.name}'s lowest selling price`}
               value={starts[i]}
               displayValue={money(starts[i])}

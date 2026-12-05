@@ -139,8 +139,10 @@ export function RentControl() {
           ) : (
             <>
               At {rent(ceiling)} a month, {num(out.quantityDemanded, 1)} thousand households want an apartment but landlords offer only{' '}
-              {num(out.quantitySupplied, 1)} thousand. The renters who get one gain, landlords lose more than renters gain, and the
-              difference is the deadweight loss.{' '}
+              {num(out.quantitySupplied, 1)} thousand.{' '}
+              {out.consumerSurplus >= free.consumerSurplus
+                ? 'Renters as a group gain, but landlords lose more than renters gain, and the difference is the deadweight loss. '
+                : `So few flats are left that renters as a group lose too (${millions(out.consumerSurplus - free.consumerSurplus)} a month): the cheaper rent for the lucky ones doesn't make up for the flats that are gone. Everyone is worse off, and the deadweight loss is ${millions(out.deadweightLoss)} a month. `}
               {rationing === 'random'
                 ? `Handing the scarce flats to lucky applicants rather than the keenest wastes another ${millions(misallocation)} a month.`
                 : `The gap up to ${rent(out.fullPrice)} is what the last renter would really pay; expect it to leak out as search time, waiting lists or under-the-table key money.`}
