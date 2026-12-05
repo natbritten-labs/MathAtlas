@@ -41,7 +41,7 @@ export function Hyperinflation() {
   const lines = [
     { pts: path.month.map((m, k) => [m, logPct(path.inflation[k])] as [number, number]), color: ECON.inflation, label: 'inflation this month', width: 2.4 },
     { pts: path.month.map((m, k) => [m, logPct(path.expected[k])] as [number, number]), color: ECON.counterfactual, label: 'expected inflation', dash: [5, 4] },
-    { pts: path.month.map((m, k) => [m, logPct(mu) * (m >= 3 && (!stop || m < 18) ? 1 : 0)] as [number, number]), color: ECON.money, label: 'money growth', width: 1.2 },
+    { pts: path.month.map((m) => [m, logPct(mu) * (m >= 3 && (!stop || m < 18) ? 1 : 0)] as [number, number]), color: ECON.money, label: 'money growth', width: 1.2 },
   ];
   const laffer = useMemo(() => {
     const pts: [number, number][] = [];

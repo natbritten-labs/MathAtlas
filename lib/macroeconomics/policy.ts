@@ -81,7 +81,7 @@ export interface TaylorParams {
 }
 
 /** The rule's prescription for given inflation and output gap. */
-export function taylorRate(pi: number, gap: number, p: TaylorParams): number {
+function taylorRate(pi: number, gap: number, p: TaylorParams): number {
   return p.rStar + pi + p.a * (pi - p.piStar) + p.b * gap;
 }
 

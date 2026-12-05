@@ -61,7 +61,7 @@ export interface TimeChartProps {
 }
 
 /** Linear interpolation of a line's value at x (null outside its data or across a gap). */
-export function lineValueAt(pts: readonly (readonly [number, number | null])[], x: number): number | null {
+function lineValueAt(pts: readonly (readonly [number, number | null])[], x: number): number | null {
   for (let i = 1; i < pts.length; i++) {
     const [x0, y0] = pts[i - 1];
     const [x1, y1] = pts[i];

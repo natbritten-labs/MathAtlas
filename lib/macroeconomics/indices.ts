@@ -5,14 +5,6 @@
  */
 
 import { CPI_ALL_ITEMS_A, CPI_ITEMS, CPI_ITEM_YEARS } from './data/prices';
-import type { Series } from './series';
-
-/** Rescale a series so that its value at observation `baseIndex` is 100. */
-export function rebase(s: Series, baseIndex: number): Series {
-  const b = s.values[baseIndex];
-  if (b === null || b === undefined || b === 0) return { ...s, values: s.values.map(() => null) };
-  return { ...s, values: s.values.map((v) => (v === null ? null : (100 * v) / b)) };
-}
 
 const dot = (a: readonly number[], b: readonly number[]) => a.reduce((s, x, i) => s + x * (b[i] ?? 0), 0);
 

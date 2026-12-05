@@ -73,7 +73,7 @@ export function spendingShares(t: ThreeWays) {
   };
 }
 
-export interface ValueAddedStage {
+interface ValueAddedStage {
   name: string;
   /** Price the stage sells its output for. */
   sale: number;

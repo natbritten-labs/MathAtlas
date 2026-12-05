@@ -45,7 +45,7 @@ export function bestResponse(m: BarroGordon, expected: number): number {
   return (l * m.theta * m.theta * expected + l * m.theta * m.ambition) / (1 + l * m.theta * m.theta);
 }
 
-export function loss(m: BarroGordon, pi: number, expected: number): number {
+function loss(m: BarroGordon, pi: number, expected: number): number {
   const y = m.theta * (pi - expected);
   return pi * pi + m.lambda * (y - m.ambition) ** 2;
 }
@@ -85,7 +85,7 @@ export interface FedGameSettings {
 }
 
 /** Supply (inflation) and demand (gap) shocks for each quarter of a scenario. */
-export function scenarioShocks(scenario: Scenario, quarter: number): { supply: number; demand: number } {
+function scenarioShocks(scenario: Scenario, quarter: number): { supply: number; demand: number } {
   switch (scenario) {
     case 'oil':
       return { supply: quarter >= 2 && quarter < 6 ? 1.6 : 0, demand: quarter >= 2 && quarter < 6 ? -0.3 : 0 };

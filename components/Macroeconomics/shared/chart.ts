@@ -165,7 +165,7 @@ export function drawAxes(ctx: CanvasRenderingContext2D, view: PlotView, o: AxisO
 }
 
 /** Clip to the plot rectangle until the returned function is called. */
-export function clipPlot(ctx: CanvasRenderingContext2D, view: PlotView): () => void {
+function clipPlot(ctx: CanvasRenderingContext2D, view: PlotView): () => void {
   ctx.save();
   ctx.beginPath();
   ctx.rect(view.sx(view.xMin), view.sy(view.yMax), view.sx(view.xMax) - view.sx(view.xMin), view.sy(view.yMin) - view.sy(view.yMax));
@@ -230,11 +230,6 @@ export function drawPath(
   restore();
 }
 
-/** Pair x and y arrays into points for drawPath. */
-export function zip(xs: readonly number[], ys: readonly (number | null)[]): [number, number | null][] {
-  return xs.map((x, i) => [x, ys[i] ?? null]);
-}
-
 /** A horizontal reference line with an optional label at the right. */
 export function drawHLine(ctx: CanvasRenderingContext2D, view: PlotView, y: number, color: string, label = '', dash = [4, 4]) {
   if (y < view.yMin || y > view.yMax) return;
@@ -295,29 +290,6 @@ export function drawKey(
     drawScreenText(ctx, item.label, x + 21, y, { color: ECON.text, font: SMALL_FONT });
     y += 16;
   }
-}
-
-/** Fill the area between a path and a baseline (or a second path). */
-export function fillBetween(
-  ctx: CanvasRenderingContext2D,
-  view: PlotView,
-  xs: readonly number[],
-  top: readonly number[],
-  bottom: readonly number[] | number,
-  color: string
-) {
-  if (!xs.length) return;
-  const restore = clipPlot(ctx, view);
-  ctx.fillStyle = color;
-  ctx.beginPath();
-  xs.forEach((x, i) => (i ? ctx.lineTo(view.sx(x), view.sy(top[i])) : ctx.moveTo(view.sx(x), view.sy(top[i]))));
-  for (let i = xs.length - 1; i >= 0; i--) {
-    const b = typeof bottom === 'number' ? bottom : bottom[i];
-    ctx.lineTo(view.sx(xs[i]), view.sy(b));
-  }
-  ctx.closePath();
-  ctx.fill();
-  restore();
 }
 
 /**

@@ -23,7 +23,7 @@ const LATEST = points(RESERVES_M).at(-1)!;
 
 export function ReserveMarket() {
   const [regime, setRegime] = useState<Regime>('ample');
-  const [iorb, setIorb] = useState(POLICY_RATES_LATEST.interestOnReserves);
+  const [iorb, setIorb] = useState<number>(POLICY_RATES_LATEST.interestOnReserves);
   const [reserves, setReserves] = useState(LATEST.v);
   const [target, setTarget] = useState(5.25);
   const [scarceReserves, setScarceReserves] = useState(40);

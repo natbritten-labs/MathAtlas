@@ -58,7 +58,7 @@ export function fitPhillips(pts: readonly PhillipsPoint[], from: number, to: num
  * fixed anchor (weight 1 − λ). λ = 1 is the purely backward-looking
  * expectations of the 1970s; λ = 0 is fully anchored at the target.
  */
-export function expectedInflation(prevPi: number, lambda: number, anchor: number): number {
+function expectedInflation(prevPi: number, lambda: number, anchor: number): number {
   return lambda * prevPi + (1 - lambda) * anchor;
 }
 

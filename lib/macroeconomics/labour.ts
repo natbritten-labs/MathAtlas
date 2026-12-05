@@ -46,7 +46,7 @@ export function stocksAt(t: number): Stocks | null {
  * Transition probabilities for the month starting at decimal year t: the
  * gross flow into each state divided by the stock it left the month before.
  */
-export function transitionsAt(t: number): Transitions | null {
+function transitionsAt(t: number): Transitions | null {
   const prev = stocksAt(t - 1 / 12);
   const f = (s: Series) => valueAt(s, t);
   const flows = [f(FLOW_EU), f(FLOW_EN), f(FLOW_UE), f(FLOW_UN), f(FLOW_NE), f(FLOW_NU)];

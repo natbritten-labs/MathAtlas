@@ -57,11 +57,6 @@ export function points(s: Series, from = -Infinity, to = Infinity): Point[] {
   return out;
 }
 
-/** Map each value, keeping nulls. */
-export function mapSeries(s: Series, f: (v: number, i: number) => number | null): Series {
-  return { ...s, values: s.values.map((v, i) => (v === null ? null : f(v, i))) };
-}
-
 /** Percent change over `lag` observations, e.g. lag 12 on monthly data gives the 12-month rate. */
 export function percentChange(s: Series, lag: number): Series {
   return {
@@ -146,7 +141,7 @@ export function combine(a: Series, b: Series, f: (x: number, y: number) => numbe
 }
 
 /** The start label for decimal year t at a frequency. */
-export function labelFor(t: number, freq: 1 | 4 | 12): string {
+function labelFor(t: number, freq: 1 | 4 | 12): string {
   const year = Math.floor(t + 1e-9);
   const k = Math.round((t - year) * freq);
   if (freq === 1) return String(year);
@@ -164,19 +159,6 @@ export function formatDate(t: number, freq: 1 | 4 | 12): string {
 }
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
-/** Mean of the finite values in an array (NaN for none). */
-export function mean(values: readonly (number | null)[]): number {
-  let sum = 0;
-  let n = 0;
-  for (const v of values) {
-    if (v !== null && Number.isFinite(v)) {
-      sum += v;
-      n++;
-    }
-  }
-  return n ? sum / n : NaN;
-}
 
 export interface Fit {
   slope: number;

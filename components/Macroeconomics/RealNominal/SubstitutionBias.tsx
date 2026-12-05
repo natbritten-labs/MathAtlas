@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
-import { ECON } from '@/components/shared/economicsPalette';
 import { cesQuantities, substitutionPath } from '@/lib/macroeconomics/indices';
 import { fmt } from '../shared/chart';
 import { TimeChart } from '../shared/TimeChart';
