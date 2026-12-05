@@ -35,7 +35,7 @@ export function oneToOne(proposerPrefs: number[][], receiverPrefs: number[][]): 
   return { studentPrefs: proposerPrefs, schoolPriorities: receiverPrefs, capacities: receiverPrefs.map(() => 1) };
 }
 
-export interface ProposalEvent {
+interface ProposalEvent {
   student: number;
   school: number;
   /** held: provisionally accepted; rejected: turned down; displaced: someone else was bumped to make room */
@@ -69,8 +69,13 @@ export function deferredAcceptance(m: Market): MatchResult {
   const events: ProposalEvent[] = [];
   const free = Array.from({ length: nS }, (_, i) => i);
   let guard = 0;
+  // `free` stays sorted: bumped students are inserted in place
+  const reinsert = (b: number) => {
+    let k = 0;
+    while (k < free.length && free[k] < b) k++;
+    free.splice(k, 0, b);
+  };
   while (free.length > 0 && guard++ < 100000) {
-    free.sort((a, b) => a - b);
     const s = free[0];
     if (nextChoice[s] >= m.studentPrefs[s].length) {
       free.shift();
@@ -99,7 +104,7 @@ export function deferredAcceptance(m: Market): MatchResult {
       assignment[s] = c;
       assignment[bumped] = -1;
       free.shift();
-      free.push(bumped);
+      reinsert(bumped);
       events.push({ student: s, school: c, result: 'held', bumped });
     } else {
       events.push({ student: s, school: c, result: 'rejected' });
@@ -334,4 +339,91 @@ export function randomSchoolMarket(
     })
   );
   return { studentPrefs, schoolPriorities, capacities: capacities.slice() };
+}
+
+/**
+ * Proposer-proposing deferred acceptance in a one-to-one market, seen from
+ * the receivers: the partner of each receiver (or −1).
+ */
+export function receiversPartners(proposerPrefs: number[][], receiverPrefs: number[][]): number[] {
+  const a = deferredAcceptance(oneToOne(proposerPrefs, receiverPrefs)).assignment;
+  const partner = new Array(receiverPrefs.length).fill(-1);
+  a.forEach((r, p) => {
+    if (r >= 0) partner[r] = p;
+  });
+  return partner;
+}
+
+/**
+ * Can receiver r get a better partner, under proposer-proposing deferred
+ * acceptance, by reporting a different ranking (including a shorter one)?
+ * Runs bestManipulation on the market with the sides' roles swapped, so the
+ * receiver plays the "student" whose report varies.
+ */
+export function receiverManipulation(proposerPrefs: number[][], receiverPrefs: number[][], r: number, maxLen = 4) {
+  const swapped: Market = { studentPrefs: receiverPrefs, schoolPriorities: proposerPrefs, capacities: proposerPrefs.map(() => 1) };
+  const mechanism = (m: Market) => receiversPartners(m.schoolPriorities, m.studentPrefs);
+  return bestManipulation(mechanism, swapped, r, maxLen);
+}
+
+/** Can proposer p gain by misreporting? (Never, by Dubins–Freedman and Roth; computed to show it.) */
+export function proposerManipulation(proposerPrefs: number[][], receiverPrefs: number[][], p: number, maxLen = 4) {
+  return bestManipulation((m) => deferredAcceptance(m).assignment, oneToOne(proposerPrefs, receiverPrefs), p, maxLen);
+}
+
+export type SchoolMechanism = 'boston' | 'da' | 'ttc';
+
+export interface CitySummary {
+  /** share of students placed at their first choice (by their true list) */
+  firstChoice: number;
+  /** share placed somewhere on their list within the top three */
+  topThree: number;
+  /** share left without a school on their list */
+  unassigned: number;
+  /** student–school pairs with justified envy (blocking pairs) */
+  justifiedEnvy: number;
+  /** of the students checked, how many could gain by ranking differently */
+  couldGain: number;
+  checked: number;
+}
+
+const MECHANISMS: Record<SchoolMechanism, (m: Market) => number[]> = {
+  boston: (m) => boston(m).assignment,
+  da: (m) => deferredAcceptance(m).assignment,
+  ttc: topTradingCycles,
+};
+
+/**
+ * Outcome statistics of a mechanism on a market, judged by the true lists.
+ * Gaming is checked for every `stride`-th student, trying every report of
+ * up to `maxLen` schools.
+ */
+export function citySummary(mech: SchoolMechanism, m: Market, stride = 8, maxLen = 2): CitySummary {
+  const run = MECHANISMS[mech];
+  const a = run(m);
+  const n = Math.max(1, a.length);
+  let first = 0;
+  let top3 = 0;
+  let un = 0;
+  a.forEach((c, s) => {
+    const r = choiceRank(m, s, c);
+    if (r === 0) first++;
+    if (r < 3) top3++;
+    if (c < 0) un++;
+  });
+  let couldGain = 0;
+  let checked = 0;
+  for (let s = 0; s < a.length; s += Math.max(1, stride)) {
+    checked++;
+    const g = bestManipulation(run, m, s, maxLen);
+    if (choiceRank(m, s, g.best) < choiceRank(m, s, g.truthful)) couldGain++;
+  }
+  return {
+    firstChoice: first / n,
+    topThree: top3 / n,
+    unassigned: un / n,
+    justifiedEnvy: blockingPairs(m, a).length,
+    couldGain,
+    checked,
+  };
 }

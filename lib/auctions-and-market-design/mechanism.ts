@@ -112,3 +112,19 @@ export function naiveDirectProfit(v: number, r: number, n: number): number {
   const rr = Math.min(1, Math.max(0, r));
   return (v - rr) * rr ** (n - 1);
 }
+
+export type TradeMechanism = 'first-best' | 'posted-price' | 'double-auction';
+
+/** Does the mechanism trade at (cost, value)? Posted price uses p; the double auction uses the Chatterjee–Samuelson strategies. */
+export function trades(mech: TradeMechanism, cost: number, value: number, p = 0.5): boolean {
+  if (mech === 'first-best') return value > cost;
+  if (mech === 'posted-price') return cost <= p && p <= value;
+  return csBid(value) >= csAsk(cost);
+}
+
+/** Exact expected gains from trade of each mechanism. */
+export function expectedGains(mech: TradeMechanism, p = 0.5): number {
+  if (mech === 'first-best') return FIRST_BEST;
+  if (mech === 'posted-price') return postedPriceGains(p);
+  return SECOND_BEST;
+}

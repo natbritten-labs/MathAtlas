@@ -13,7 +13,8 @@
  * The exchange chooses disjoint cycles (length ≤ L) and chains (≤ C pairs)
  * to maximise the number of transplants. That is NP-hard for L ≥ 3
  * (Abraham, Blum & Sandholm 2007); for a small pool we solve it exactly by
- * enumerating every allowed cycle and chain and running branch and bound.
+ * enumerating every allowed cycle and chain and searching over sets of
+ * members, remembering the best answer for every set already decided.
  */
 import type { Rand } from './random';
 
@@ -142,50 +143,59 @@ export interface Solution {
 
 /**
  * The exact maximum: choose disjoint exchanges with the most transplants.
- * Branch and bound over pairs in id order: for the lowest uncovered pair,
- * either leave it out or pick one exchange that contains it.
+ * For the lowest undecided member, either leave it out or pick one exchange
+ * it leads; the best total for each set of decided members is memoised, so
+ * the search visits at most 2ⁿ states (n ≤ 30).
  */
 export function maxTransplants(pool: readonly Pair[], exchanges: readonly Exchange[], nodeLimit = 2_000_000): Solution {
   const n = pool.length;
-  const byNode: Exchange[][] = Array.from({ length: n }, () => []);
-  for (const e of exchanges) byNode[Math.min(...e.nodes)].push(e);
-  // longest exchanges first finds good solutions early
-  byNode.forEach((list) => list.sort((a, b) => b.transplants - a.transplants));
-  const used = new Array(n).fill(false);
-  let best: Exchange[] = [];
-  let bestCount = 0;
+  if (n > 30) throw new Error('maxTransplants handles pools of at most 30 members');
+  // exchanges grouped by their lowest member, as bitmasks
+  const byNode: { mask: number; k: number }[][] = Array.from({ length: n }, () => []);
+  exchanges.forEach((e, k) => {
+    let mask = 0;
+    for (const v of e.nodes) mask |= 1 << v;
+    byNode[Math.min(...e.nodes)].push({ mask, k });
+  });
+  const full = n === 30 ? 0x3fffffff : (1 << n) - 1;
+  // best(mask): the most transplants among members not in mask. Memoised over the
+  // sets of members already decided, branching on the lowest undecided member:
+  // either it joins one exchange it leads, or it is left out.
+  const memo = new Map<number, number>();
   let visited = 0;
+  const best = (mask: number): number => {
+    if (mask === full) return 0;
+    const hit = memo.get(mask);
+    if (hit !== undefined) return hit;
+    if (++visited > nodeLimit) return 0;
+    let i = 0;
+    while (mask & (1 << i)) i++;
+    let value = best(mask | (1 << i));
+    for (const { mask: em, k } of byNode[i]) {
+      if (em & mask) continue;
+      const v = exchanges[k].transplants + best(mask | em);
+      if (v > value) value = v;
+    }
+    memo.set(mask, value);
+    return value;
+  };
+  const total = best(0);
+  // walk the memo to recover one optimal set of exchanges
   const chosen: Exchange[] = [];
-  const remainingPairs = (from: number) => {
-    let c = 0;
-    for (let i = from; i < n; i++) if (!used[i] && !pool[i].altruist) c++;
-    return c;
-  };
-  const go = (i: number, count: number) => {
-    if (++visited > nodeLimit) return;
-    while (i < n && used[i]) i++;
-    if (count > bestCount) {
-      bestCount = count;
-      best = chosen.slice();
-    }
-    if (i >= n) return;
-    // bound: even covering every remaining pair cannot beat the best
-    if (count + remainingPairs(i) <= bestCount) return;
-    for (const e of byNode[i]) {
-      if (e.nodes.some((v) => used[v])) continue;
-      e.nodes.forEach((v) => (used[v] = true));
-      chosen.push(e);
-      go(i + 1, count + e.transplants);
-      chosen.pop();
-      e.nodes.forEach((v) => (used[v] = false));
-    }
-    // leave pair i out
-    used[i] = true;
-    go(i + 1, count);
-    used[i] = false;
-  };
-  go(0, 0);
-  return { exchanges: best, transplants: bestCount, nodesVisited: visited, exact: visited <= nodeLimit };
+  let mask = 0;
+  let left = total;
+  while (left > 0 && mask !== full) {
+    let i = 0;
+    while (mask & (1 << i)) i++;
+    const after = (m: number) => (m === full ? 0 : (memo.get(m) ?? -Infinity));
+    const pick = byNode[i].find(({ mask: em, k }) => !(em & mask) && exchanges[k].transplants + after(mask | em) === left);
+    if (pick) {
+      chosen.push(exchanges[pick.k]);
+      mask |= pick.mask;
+      left -= exchanges[pick.k].transplants;
+    } else mask |= 1 << i;
+  }
+  return { exchanges: chosen, transplants: total, nodesVisited: visited, exact: visited <= nodeLimit };
 }
 
 /**
@@ -209,4 +219,80 @@ export function greedyTransplants(pool: readonly Pair[], exchanges: readonly Exc
 export function solvePool(pool: readonly Pair[], edges: readonly boolean[][], cycleLen: number, chainLen: number): Solution {
   const ex = [...(cycleLen >= 2 ? enumerateCycles(pool, edges, cycleLen) : []), ...(chainLen >= 1 ? enumerateChains(pool, edges, chainLen) : [])];
   return maxTransplants(pool, ex);
+}
+
+/** Chance a random donor can give to a patient of this type with this crossmatch probability. */
+export function donorMatchChance(patient: BloodType, pra: number): number {
+  return BLOOD_TYPES.reduce((s, d) => s + (bloodCompatible(d, patient) ? BLOOD_FREQUENCIES[d] * (1 - pra) : 0), 0);
+}
+
+/** The sensitisation mixture used by randomPool: 70% low (5%), 20% medium (45%), 10% high (90%). */
+const PRA_MIX: readonly { share: number; pra: number }[] = [
+  { share: 0.7, pra: 0.05 },
+  { share: 0.2, pra: 0.45 },
+  { share: 0.1, pra: 0.9 },
+];
+
+/**
+ * Blood types of patients in the population, and among pairs whose donor
+ * cannot give to them directly (the pairs that end up in an exchange pool),
+ * computed exactly from the blood-type frequencies and PRA mixture.
+ */
+export function poolComposition(): Record<BloodType, { population: number; pool: number; incompatibleChance: number }> {
+  const out = {} as Record<BloodType, { population: number; pool: number; incompatibleChance: number }>;
+  let total = 0;
+  for (const t of BLOOD_TYPES) {
+    const direct = PRA_MIX.reduce((s, { share, pra }) => s + share * donorMatchChance(t, pra), 0);
+    const inc = 1 - direct;
+    out[t] = { population: BLOOD_FREQUENCIES[t], pool: BLOOD_FREQUENCIES[t] * inc, incompatibleChance: inc };
+    total += BLOOD_FREQUENCIES[t] * inc;
+  }
+  for (const t of BLOOD_TYPES) out[t].pool /= total;
+  return out;
+}
+
+export interface StudyConfig {
+  label: string;
+  cycleLen: number;
+  chainLen: number;
+  altruists: number;
+}
+
+/** The exchange designs compared in the cycle study. */
+export const STUDY_CONFIGS: readonly StudyConfig[] = [
+  { label: 'Pairwise swaps only', cycleLen: 2, chainLen: 0, altruists: 0 },
+  { label: 'Cycles of up to 3', cycleLen: 3, chainLen: 0, altruists: 0 },
+  { label: 'Cycles of 3 + one altruist chain', cycleLen: 3, chainLen: 4, altruists: 1 },
+];
+
+/**
+ * Average share of patients transplanted over `pools` random pools of a
+ * given size, for each design. The same patients are used for every design:
+ * the altruist is drawn last, and simply ignored when a design has none.
+ */
+export function studyAtSize(rand: Rand, pairs: number, pools: number): number[] {
+  const sums = STUDY_CONFIGS.map(() => 0);
+  for (let k = 0; k < pools; k++) {
+    const { pool, edges } = randomPool(rand, pairs, 1);
+    const noAltruist = pool.filter((p) => !p.altruist);
+    STUDY_CONFIGS.forEach((c, i) => {
+      const P = c.altruists > 0 ? pool : noAltruist;
+      sums[i] += solvePool(P, edges, c.cycleLen, c.chainLen).transplants / pairs;
+    });
+  }
+  return sums.map((s) => s / Math.max(1, pools));
+}
+
+/**
+ * The pool without some members (a patient who has left, a donor who has
+ * withdrawn), renumbered so ids are positions again. `original[k]` is the
+ * old id of new member k.
+ */
+export function subPool(pool: readonly Pair[], edges: readonly boolean[][], removed: ReadonlySet<number>) {
+  const original = pool.filter((p) => !removed.has(p.id)).map((p) => p.id);
+  return {
+    pool: original.map((old, k) => ({ ...pool[old], id: k })),
+    edges: original.map((a) => original.map((b) => edges[a][b])),
+    original,
+  };
 }
