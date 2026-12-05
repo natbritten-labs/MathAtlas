@@ -67,7 +67,7 @@ export default function IncomeAndSubstitutionPage() {
           description={
             <p>
               Press Play to watch a rise in the price of rice happen in two steps. First the budget line rolls along the
-              old indifference curve to the new price ratio: the substitution effect. Then it slides out to the true new
+              old indifference curve to the new price ratio: the substitution effect. Then it slides back in to the true new
               budget: the income effect. Compare the normal, inferior and Giffen presets.
             </p>
           }

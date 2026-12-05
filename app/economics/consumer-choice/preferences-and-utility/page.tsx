@@ -125,7 +125,8 @@ export default function PreferencesAndUtilityPage() {
           <p>
             Geometrically it means preferences are <em>convex</em>: the better-than set is convex, so averages are at least
             as good as extremes. A buyer indifferent between (2 cups, 12 books) and (12 cups, 2 books) prefers (7 cups, 7
-            books). Convexity is what makes the best affordable bundle, in the next lesson, a single well-behaved point.
+            books). Convexity is what makes the best affordable bundle (see 
+            <Link href="/economics/consumer-choice/optimal-choice" className="text-module hover:underline">Optimal Choice</Link>) a single well-behaved point.
           </p>
           <p>
             It is related to, but not the same as, diminishing marginal utility of each good on its own: that idea depends

@@ -6,4 +6,4 @@ The second demo adds people up. Ana, Ben and Cleo each have their own tastes and
 
 The last demo separates two ideas that are easy to mix up. Moving the coffee price slides the dot along the curve: that is a change in the quantity demanded. Moving your income, or the price of another good, shifts the whole curve away from the dashed starting line: that is a change in demand. Pick tea, and a higher tea price pushes coffee demand to the right, because tea is a substitute. Pick croissants, and a dearer croissant pulls coffee demand left, because they go together. Pick books, and the price of books makes no difference to coffee at all.
 
-And that completes the journey, from a simple budget to the demand curve every market is built on.
+So a demand curve is just the best choice, recomputed at every price.

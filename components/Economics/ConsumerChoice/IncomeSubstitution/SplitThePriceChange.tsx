@@ -136,7 +136,7 @@ export function SplitThePriceChange() {
         else drawSegment(ctx, view, from, y - 0.08, from, y + 0.08, { color, width: 2.5 });
         drawLabel(ctx, view, `${to >= from ? '+' : '−'}${fmt(Math.abs(to - from), 2)} kg`, Math.max(from, to), y, { dx: 10, dy: 0, baseline: 'middle', color, font: '11px ui-sans-serif, system-ui, sans-serif' });
       });
-      const step = stage < 1 ? '1. substitution: same satisfaction, new relative price' : stage < 2 ? '2. income: same relative price, real income restored' : 'done: A → B → C';
+      const step = stage < 1 ? '1. substitution: same satisfaction, new relative price' : stage < 2 ? '2. income: same relative price, compensation removed' : 'done: A → B → C';
       drawScreenText(ctx, step, width - 10, 10, { color: ECON.text, align: 'right' });
       drawScreenText(ctx, `rice ${money(OLD_PX)} → ${money(newPx)} a kg`, width - 10, 28, { color: ECON.budget, align: 'right' });
     },

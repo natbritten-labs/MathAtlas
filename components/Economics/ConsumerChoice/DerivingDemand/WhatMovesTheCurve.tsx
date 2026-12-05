@@ -134,7 +134,17 @@ export function WhatMovesTheCurve() {
           <LabeledSlider label="Price of coffee (moves along)" value={px} displayValue={money(px)} min={P_MIN} max={P_MAX} step={0.05} tone="amber" onValueChange={setPx} />
           <LabeledSlider label="Income (shifts)" value={income} displayValue={money(income, 0)} min={20} max={120} step={1} onValueChange={setIncome} />
           <LabeledSlider label={`Price of ${otherName} (shifts)`} value={py} displayValue={money(py)} min={1} max={8} step={0.05} onValueChange={setPy} />
-          <LabeledSlider label="Elasticity of substitution σ" value={sigma} displayValue={fmt(sigma, 2)} min={0.2} max={4} step={0.05} tone="fuchsia" onValueChange={setSigma} />
+          <LabeledSlider
+            label={other === 'books' ? 'Elasticity of substitution σ (fixed at 1 for unrelated goods)' : 'Elasticity of substitution σ'}
+            value={sigma}
+            displayValue={fmt(sigma, 2)}
+            min={0.2}
+            max={4}
+            step={0.05}
+            tone="fuchsia"
+            disabled={other === 'books'}
+            onValueChange={setSigma}
+          />
         </div>
         <div className="flex flex-wrap gap-2">
           <ActionButton

@@ -53,8 +53,8 @@ export default function DerivingDemandPage() {
             depend on income, which makes it equal to their marginal willingness to pay, cup by cup.
           </p>
           <p>
-            The <em>law of demand</em>, that demand curves slope down, is not a theorem: the previous lesson&apos;s Giffen
-            good breaks it. What is a theorem is that compensated demand slopes down, and that ordinary demand does too for
+            The <em>law of demand</em>, that demand curves slope down, is not a theorem: a 
+            <Link href="/economics/consumer-choice/income-and-substitution" className="text-module hover:underline">Giffen good</Link> breaks it. What is a theorem is that compensated demand slopes down, and that ordinary demand does too for
             every normal good.
           </p>
         </DeepDive>

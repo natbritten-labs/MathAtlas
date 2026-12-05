@@ -122,8 +122,9 @@ export default function BudgetConstraintsPage() {
           </p>
           <p>
             <strong>In-kind transfers.</strong> A voucher that can only be spent on one good, like a book token or a food
-            stamp, shifts the budget out only where the buyer would spend at least that much on the good anyway. For
-            someone who wanted fewer books than the card covers, the card is worth less than its face value in cash. This
+            stamp, does shift the budget out, but the coffee end stays put, because the voucher can&apos;t buy coffee. So it is as
+            good as the same sum in cash only for a buyer who would spend at least that much on the good anyway. For someone
+            who wanted fewer books than the card covers, the card is worth less than its face value in cash. This
             comparison is at the heart of debates about cash versus in-kind welfare programs.
           </p>
           <p>

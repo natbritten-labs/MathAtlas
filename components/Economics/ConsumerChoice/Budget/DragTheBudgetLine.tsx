@@ -62,7 +62,8 @@ export function DragTheBudgetLine() {
       // a rise-over-run triangle showing the slope: one more cup costs px/py books
       const x0 = Math.min(ends.x * 0.3, X_MAX * 0.3);
       const y0 = (income - px * x0) / py;
-      const run = Math.min(4, ends.x * 0.25);
+      // a whole number of cups, so the drawing matches its label
+      const run = Math.max(1, Math.floor(Math.min(4, ends.x * 0.25)));
       const drop = (px / py) * run;
       if (y0 - drop > 0 && y0 < Y_MAX) {
         ctx.strokeStyle = 'rgba(226, 232, 240, 0.55)';
@@ -75,7 +76,7 @@ export function DragTheBudgetLine() {
         ctx.stroke();
         ctx.setLineDash([]);
         drawLabel(ctx, view, `−${fmt(drop, 2)} books`, x0, y0 - drop / 2, { dx: -6, dy: 0, align: 'right', baseline: 'middle', color: ECON.muted });
-        drawLabel(ctx, view, `+${fmt(run, 0)} cups`, x0 + run / 2, y0 - drop, { dx: 0, dy: 4, align: 'center', baseline: 'top', color: ECON.muted });
+        drawLabel(ctx, view, `+${run} cup${run === 1 ? '' : 's'}`, x0 + run / 2, y0 - drop, { dx: 0, dy: 4, align: 'center', baseline: 'top', color: ECON.muted });
       }
       // handles on the axes
       const hx = Math.min(ends.x, X_MAX);
