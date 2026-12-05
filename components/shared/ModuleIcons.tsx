@@ -2927,6 +2927,17 @@ export function EconomicGeographyIcon({ className = '', size = 32 }: IconProps) 
   );
 }
 
+/** Economic growth: income per person, flat for centuries, then a hockey stick */
+export function EconomicGrowthIcon({ className = '', size = 32 }: IconProps) {
+  return (
+    <Frame size={size} className={className}>
+      <path d="M 4 27 L 28 27" className="stroke-emerald-700 dark:stroke-emerald-200" strokeWidth="1.4" strokeLinecap="round" opacity="0.7" />
+      <path d="M 4 24 L 9 23.6 L 14 24 L 18 23.2 L 21 21.5 L 23.5 17.5 L 25.5 11.5 L 27 5" className="stroke-emerald-400" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" />
+      <circle cx="27" cy="5" r="2.2" className="fill-emerald-300" />
+    </Frame>
+  );
+}
+
 /** Bubbles and panics: a price that soars and crashes */
 export function BubblesAndPanicsIcon({ className = '', size = 32 }: IconProps) {
   return (
@@ -3042,6 +3053,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'social-choice': SocialChoiceIcon,
   'auctions-and-market-design': AuctionsAndMarketDesignIcon,
   'economic-geography': EconomicGeographyIcon,
+  'economic-growth': EconomicGrowthIcon,
   'bubbles-and-panics': BubblesAndPanicsIcon,
   'lemons-and-signals': LemonsAndSignalsIcon,
   'cycles-and-chaos': CyclesAndChaosIcon,
