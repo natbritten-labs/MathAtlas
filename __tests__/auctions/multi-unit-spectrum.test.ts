@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   drawRivalSets,
-  exactUniformSurplus,
+  exactLargeSurplus,
   expectedLargeSurplus,
   largeBidderSurplus,
   payAsBidAuction,
@@ -66,10 +66,10 @@ describe('multi-unit auctions', () => {
       expect(reduced).toBeGreaterThan(truthful);
       expect(expectedLargeSurplus('vickrey', 0.7, 0.7, m, draws)).toBeGreaterThanOrEqual(expectedLargeSurplus('vickrey', 0.7, 0.2, m, draws) - 1e-12);
     }
-    expect(exactUniformSurplus(0.7, 0.7, 3, 200)).toBeCloseTo(expectedLargeSurplus('uniform', 0.7, 0.7, 3, draws), 1);
-    expect(exactUniformSurplus(0.7, 0, 1)).toBeCloseTo(0.7, 6);
+    expect(exactLargeSurplus('uniform', 0.7, 0.7, 3, 200)).toBeCloseTo(expectedLargeSurplus('uniform', 0.7, 0.7, 3, draws), 1);
+    expect(exactLargeSurplus('uniform', 0.7, 0, 1)).toBeCloseTo(0.7, 6);
     // with no rivals she wins both units for nothing
-    expect(exactUniformSurplus(0.7, 0, 0)).toBeCloseTo(1.4, 12);
+    expect(exactLargeSurplus('uniform', 0.7, 0, 0)).toBeCloseTo(1.4, 12);
   });
 });
 
@@ -189,5 +189,14 @@ describe('the 1999 German GSM auction', () => {
         expect(Number.isFinite(g.surplus.M) && Number.isFinite(g.surplus.T)).toBe(true);
       }
     }
+  });
+});
+
+describe('demand reduction integral', () => {
+  it('matches a large simulation to a tenth of a cent on the $100 scale, for both pricing rules', () => {
+    const draws = drawRivalSets(mulberry32(5), 100_000, 6);
+    for (const format of ['uniform', 'vickrey'] as const)
+      for (const [v, x, m] of [[0.7, 0.7, 3], [0.7, 0.35, 3], [0.9, 0.9, 2], [1, 0.5, 6]] as const)
+        expect(Math.abs(exactLargeSurplus(format, v, x, m, 40) - expectedLargeSurplus(format, v, x, m, draws))).toBeLessThan(0.003);
   });
 });

@@ -75,7 +75,7 @@ export function Sawtooth() {
             </>
           ) : (
             <>
-              The bids climb a cent-by-cent staircase as each outbids the other for the top slot, until the price passes about{' '}
+              The bids climb a staircase, one increment at a time, as each outbids the other for the top slot, until the price passes about{' '}
               {usd(Math.min(threshold(v1), threshold(v2)))}, where one would rather take the second slot at the minimum bid. She drops,
               and the other, now able to win the top slot cheaply, drops too. Then it starts again: {cycles} collapses in {ROUNDS}{' '}
               turns. No bids are ever stable, and the seller’s revenue swings with them.

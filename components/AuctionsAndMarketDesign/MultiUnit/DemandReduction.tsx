@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { useCanvas } from '@/components/Calculus/shared/plot';
 import { panel } from '@/components/EmergentEconomies/shared/sim';
-import { drawRivalSets, exactUniformSurplus, expectedLargeSurplus } from '@/lib/auctions-and-market-design/multi-unit';
+import { drawRivalSets, exactLargeSurplus, expectedLargeSurplus } from '@/lib/auctions-and-market-design/multi-unit';
 import { mulberry32 } from '@/lib/auctions-and-market-design/random';
 import { INK, dollars } from '../shared/ink';
 import { axes, dot, legend, line, niceTicks, vMarker, xy } from '../Reserve/chart';
@@ -14,8 +14,9 @@ import { axes, dot, legend, line, niceTicks, vMarker, xy } from '../Reserve/char
  * the same to you; rivals want one each, with values uniform on $0–$100,
  * and bid them. You bid your value on the first unit; the slider is your
  * bid on the second. The amber curve is your expected surplus under a
- * uniform price, the violet curve under Vickrey pricing, both averaged over
- * the same 3,000 draws of rivals.
+ * uniform price, the violet curve under Vickrey pricing, both integrated
+ * exactly over the two highest rival values; a 3,000-draw simulation checks
+ * the point you have chosen.
  */
 
 const DRAWS = drawRivalSets(mulberry32(2024), 3000, 6);
@@ -32,17 +33,17 @@ export function DemandReduction() {
     const vic: [number, number][] = [];
     for (let i = 0; i < POINTS; i++) {
       const b = (value * i) / (POINTS - 1);
-      uni.push([b, expectedLargeSurplus('uniform', value, b, m, DRAWS)]);
-      vic.push([b, expectedLargeSurplus('vickrey', value, b, m, DRAWS)]);
+      uni.push([b, exactLargeSurplus('uniform', value, b, m, 40)]);
+      vic.push([b, exactLargeSurplus('vickrey', value, b, m, 40)]);
     }
     return { uni, vic };
   }, [value, m]);
 
   const bestUni = curves.uni.reduce((a, c) => (c[1] > a[1] ? c : a));
   const truthUni = curves.uni[POINTS - 1][1];
-  const hereUni = expectedLargeSurplus('uniform', value, x, m, DRAWS);
-  const hereVic = expectedLargeSurplus('vickrey', value, x, m, DRAWS);
-  const exactHere = useMemo(() => exactUniformSurplus(value, x, m, 120), [value, x, m]);
+  const hereUni = useMemo(() => exactLargeSurplus('uniform', value, x, m, 120), [value, x, m]);
+  const hereVic = useMemo(() => exactLargeSurplus('vickrey', value, x, m, 120), [value, x, m]);
+  const simulatedHere = expectedLargeSurplus('uniform', value, x, m, DRAWS);
 
   const { canvasRef } = useCanvas(
     (ctx, width, height) => {
@@ -72,7 +73,7 @@ export function DemandReduction() {
       <DemoControls>
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={dollars(hereUni, 1)} label="your surplus, uniform price" tone="amber" />
-          <DemoStat value={dollars(exactHere, 1)} label="same, by exact integration" />
+          <DemoStat value={dollars(simulatedHere, 1)} label="same, simulated on 3,000 draws" />
           <DemoStat value={dollars(hereVic, 1)} label="your surplus, Vickrey" tone="violet" />
         </div>
         <DemoCallout>
@@ -102,8 +103,8 @@ export function DemandReduction() {
           <LabeledSlider label="Rivals, each wanting one unit" value={m} min={1} max={6} step={1} onValueChange={setM} />
         </div>
         <DemoNote>
-          Two units for sale. Each point of a curve averages the same 3,000 seeded draws of rival values; the middle figure integrates
-          over the joint density of the two highest rival values instead, to check the simulation.
+          Two units for sale. Each curve integrates over the joint density of the two highest rival values; the middle figure checks
+          your chosen point against 3,000 seeded draws of rival values, so it can differ by a little simulation noise.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

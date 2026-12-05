@@ -100,7 +100,7 @@ export function JarOfCoins() {
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <DemoStat value={jars.toLocaleString('en-US')} label="jars auctioned" />
           <DemoStat value={jars ? `${meanErr >= 0 ? '+' : '−'}$${Math.abs(meanErr).toFixed(2)}` : '—'} label="average guess error" tone="cyan" />
-          <DemoStat value={jars ? `+$${meanWin.toFixed(2)}` : '—'} label="average winning guess error" alarming={jars > 0 && meanWin > 1} />
+          <DemoStat value={jars ? `${meanWin >= 0 ? '+' : '−'}$${Math.abs(meanWin).toFixed(2)}` : '—'} label="average winning guess error" alarming={jars > 0 && meanWin > 1} />
           <DemoStat value={`+$${bias.toFixed(2)}`} label="theory: e(n−1)/(n+1)" />
         </div>
         <DemoCallout>

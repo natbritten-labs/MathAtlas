@@ -121,7 +121,8 @@ export function drawRivalSets(rand: Rand, count: number, maxRivals: number): num
 }
 
 /**
- * Exact expected surplus under uniform pricing with two units, when the
+ * Exact expected surplus with two units (shown for uniform pricing here; the
+ * same integral works for every pricing rule), when the
  * large bidder bids `value` on her first unit and x on her second, against
  * m rivals with uniform values (R1 ≥ R2 the two highest):
  *  - x > R1: she wins both and pays R1 on each;
@@ -129,28 +130,31 @@ export function drawRivalSets(rand: Rand, count: number, maxRivals: number): num
  *  - x < R2: she wins one (if value > R2) at price R2.
  * Computed by integrating over the joint density of (R1, R2).
  */
-export function exactUniformSurplus(value: number, x: number, m: number, grid = 300): number {
-  if (m === 0) return largeBidderSurplus('uniform', value, value, x, []);
+export function exactLargeSurplus(format: MultiUnitFormat, value: number, x: number, m: number, grid = 300): number {
+  if (m === 0) return largeBidderSurplus(format, value, value, x, []);
   if (m === 1) {
     // average over the single rival's value
     let s = 0;
     for (let i = 0; i < grid; i++) {
       const r = (i + 0.5) / grid;
-      s += largeBidderSurplus('uniform', value, value, x, [r]);
+      s += largeBidderSurplus(format, value, value, x, [r]);
     }
     return s / grid;
   }
-  // joint density of the top two of m uniforms: m(m−1) r2^(m−2) on r2 < r1
+  // joint density of the top two of m uniforms is m(m−1) r2^(m−2) on r2 < r1.
+  // Writing r2 = u·r1 turns the triangle into a square, so the midpoint rule
+  // has no ragged diagonal: R1 has density m r1^(m−1), and u = R2/R1 has
+  // density (m−1) u^(m−2) on [0, 1], independent of R1.
   let s = 0;
   const h = 1 / grid;
   for (let i = 0; i < grid; i++) {
     const r1 = (i + 0.5) * h;
+    const d1 = m * r1 ** (m - 1);
     for (let j = 0; j < grid; j++) {
-      const r2 = (j + 0.5) * h;
-      if (r2 >= r1) break;
-      const dens = m * (m - 1) * r2 ** (m - 2);
+      const u = (j + 0.5) * h;
+      const d2 = (m - 1) * u ** (m - 2);
       // the lower rivals never matter: only the top two can win or set the price
-      s += dens * largeBidderSurplus('uniform', value, value, x, [r1, r2]) * h * h;
+      s += d1 * d2 * largeBidderSurplus(format, value, value, x, [r1, u * r1]) * h * h;
     }
   }
   return s;

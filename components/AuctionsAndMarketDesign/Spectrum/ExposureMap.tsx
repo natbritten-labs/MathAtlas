@@ -107,9 +107,18 @@ export function ExposureMap() {
           ) : here.exposure > 0.05 ? (
             <>
               Bidding up to {dollars(limit)}m for the pair, she is left holding a single overpriced licence in{' '}
-              {(here.exposure * 100).toFixed(0)}% of auctions. Her best limit here is about {dollars(bestLimit.l)}m, well short of the{' '}
-              {dollars(PAIR)}m the pair is worth: fear of exposure makes her bid timidly, and the auction loses value it could have
-              created.
+              {(here.exposure * 100).toFixed(0)}% of auctions.{' '}
+              {bestLimit.l < PAIR - 0.1 ? (
+                <>
+                  Her best limit here is about {dollars(bestLimit.l)}m, well short of the {dollars(PAIR)}m the pair is worth: fear of
+                  exposure makes her bid timidly, and the auction loses value it could have created.
+                </>
+              ) : (
+                <>
+                  Even so, her best limit is still about {dollars(bestLimit.l)}m: the losses are not yet big enough to make her hold back.
+                  Make the locals stronger still.
+                </>
+              )}
             </>
           ) : (
             <>
