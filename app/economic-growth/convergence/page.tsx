@@ -105,7 +105,7 @@ export default function ConvergencePage() {
           </p>
           <p>
             Conditioning answers one question by raising another. If countries converge to different steady states, what sets those steady states? Investment
-            and schooling are themselves outcomes, chosen by people responding to institutions, geography and history, which later lessons take up. Estimates
+            and schooling are themselves outcomes, chosen by people responding to institutions, geography and history (see the Institutions and Geography, Disease and Culture lessons). Estimates
             of λ also vary with method: Nazrul Islam (1995) used panel data with country fixed effects and found much faster convergence, of 4–10% a year, to
             very different steady states. The regression machinery, including the Frisch–Waugh–Lovell partialling shown in the chart, is explained in the{' '}
             <Link href="/statistics" className="text-module hover:underline">

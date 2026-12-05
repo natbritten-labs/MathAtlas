@@ -6,4 +6,4 @@ The second demo measures how fast is fast. Pick a country and drag the two dates
 
 The third demo shows every country with an estimate as a dot, grouped by region on a log axis. Slide the year from 1820 to today. In 1820 the dots sit in a tight bunch: the richest places were only a few times richer than the poorest. By 2022 the bunch has stretched into a long line, with some regions moving right as a block and others barely moving at all.
 
-So there are two puzzles. Why did growth begin, and why did it begin in some places and not others? The rest of this module works through the answers economists have proposed.
+So there are two puzzles. Why did growth begin, and why did it begin in some places and not others? This module works through the answers economists have proposed.

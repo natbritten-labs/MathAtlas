@@ -114,7 +114,7 @@ export default function GrowthAccountingPage() {
           <p>
             Francesco Caselli’s survey (Handbook of Economic Growth, 2005) put the share of the variance of log income explained by factors at about
             40%, using an earlier version of the Penn World Table. With PWT 11.0 and its human-capital index the share comes out lower, as the demo
-            shows. Either way the conclusion is the same, and it shapes the rest of this module: to understand why countries are poor, explain
+            shows. Either way the conclusion is the same: to understand why countries are poor, explain
             productivity. The Ideas, Institutions and Geography lessons are three attempts.
           </p>
           <p>

@@ -6,4 +6,4 @@ The second demo is a race. Choose a chaser and a leader, say India and the Unite
 
 The third demo runs history backwards. The sky-blue line is American income per person since 1870, growing at about one and two-thirds percent a year. Drag the slider to take one percentage point off every year. The gold line ends at the income of a middle-income country today. Robert Barro and Xavier Sala-i-Martin opened their textbook with this calculation. A difference nobody would notice in a single year decides, over a century and a half, whether a country is rich or poor.
 
-That is why economists care so much about tenths of a percent, and why the rest of this module asks what sets the rate.
+That is why economists care so much about tenths of a percent, and why this module asks what sets the rate.

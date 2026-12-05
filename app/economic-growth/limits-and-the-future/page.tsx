@@ -40,7 +40,7 @@ export default function FuturePage() {
         <DeepDive title="The Rise and Fall of American Growth" accentColor="emerald">
           <p>
             Income per person in the United States has grown at close to 2% a year since 1870, and a line fitted to the years before 1929 misses
-            today’s level by only about a fifth, Great Depression and world wars notwithstanding. Charles Jones (“The Facts of Economic Growth”, 2016)
+            today’s level by less than a fifth, Great Depression and world wars notwithstanding. Charles Jones (“The Facts of Economic Growth”, 2016)
             calls this stability one of the central facts a theory must explain. In the semi-endogenous model of the Where Ideas Come From lesson it
             holds because ever more researchers offset ideas that are ever harder to find.
           </p>
@@ -49,7 +49,7 @@ export default function FuturePage() {
             combustion engine, running water, chemicals and telephones transformed life between 1870 and 1970, with productivity growth fastest from
             the 1920s to the early 1970s. Digital technology has mattered less for productivity, apart from a burst around 1995–2005, and he expects
             slowing population growth, plateauing education, inequality and debt to act as headwinds. The Penn World Table panel starts in 1960 and
-            so misses Gordon’s golden age, but it shows the later slowdown in every economy listed. Whether it is permanent is exactly what is in
+            so misses Gordon’s golden age, but in every economy listed productivity grew far more slowly in the 2010s than in the 1960s. Whether it is permanent is exactly what is in
             dispute.
           </p>
         </DeepDive>
@@ -80,8 +80,8 @@ export default function FuturePage() {
             review (“Explosive growth from AI automation”, 2023) argued that growth above 30% a year this century is a serious possibility if AI can
             substitute for human researchers. William Nordhaus (“Are We Approaching an Economic Singularity?”, American Economic Journal:
             Macroeconomics, 2021) ran tests of such a takeoff on the data and found that, so far, they mostly fail. At the other end, Daron Acemoglu
-            (“The Simple Macroeconomics of AI”, 2024) estimated, from the share of tasks AI could profitably do and the cost savings, that it would add
-            only around 0.7% to total factor productivity over ten years.
+            (“The Simple Macroeconomics of AI”, NBER working paper 2024, Economic Policy 2025) estimated, from the share of tasks AI could profitably
+            do and the cost savings, that it would add no more than about 0.66% to total factor productivity over ten years.
           </p>
           <p>
             These estimates differ by orders of magnitude, and all of them were made before most of the evidence was in. They are a snapshot of the

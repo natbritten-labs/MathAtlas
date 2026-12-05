@@ -45,7 +45,7 @@ export default function InstitutionsPage() {
           </p>
           <p>
             The comparison is vivid but it is one pair, and the halves were not identical: the North had most of the industry and the South most of
-            the rice land, and the South received large American aid. Acemoglu and Robinson use it in Why Nations Fail (2012) as an illustration,
+            the rice land, and both received large amounts of aid, the South from the United States and the North from the Soviet Union and China. Acemoglu and Robinson use it in Why Nations Fail (2012) as an illustration,
             not a proof. A proof needs many countries and a way around the obvious problem that rich countries can afford good institutions, which
             is what the next demo is about.
           </p>
@@ -114,7 +114,7 @@ export default function InstitutionsPage() {
             The idea has a long history. Douglass North (Nobel 1993) argued that the Glorious Revolution of 1688, by constraining the English crown,
             made government borrowing and private investment safer. Critics, including Edward Glaeser and coauthors (2004), argued that the measures
             used are outcomes of prosperity rather than durable rules, and that education may drive institutions rather than the reverse. Others
-            point to fast growth under very extractive regimes, such as China since 1978, as a challenge. The debate is far from settled.
+            point to fast growth under governments with few formal checks on their power, such as China since 1978, as a challenge. The debate is far from settled.
           </p>
         </DeepDive>
       </section>

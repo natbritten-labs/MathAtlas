@@ -50,7 +50,7 @@ export default function CompoundGrowthPage() {
           </p>
           <p>
             The same arithmetic runs in reverse. Robert Lucas, in “On the Mechanics of Economic Development” (1988), noted that Indian incomes, growing
-            at 1.4% a year, would double in 50 years, while Korean incomes, growing at 6.2%, would double every 11, and wrote that once one starts to
+            at 1.4% a year from 1960 to 1980, would double every 50 years, while Korean incomes, growing at 7.0%, would double every 10, and wrote that once one starts to
             think about such questions “it is hard to think about anything else.”
           </p>
         </DeepDive>

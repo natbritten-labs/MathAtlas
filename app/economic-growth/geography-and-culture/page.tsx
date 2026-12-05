@@ -106,8 +106,9 @@ export default function GeographyPage() {
             If geography determined income directly, the places that were prosperous in 1500 should still be prosperous. Among former colonies the
             opposite is true. Acemoglu, Johnson and Robinson (2002) argued that Europeans set up extractive institutions where there were dense,
             wealthy populations to exploit and settled themselves where land was empty, so the reversal is evidence for institutions over
-            geography. Others read it as a story about who lives in each place now: in Putterman and Weil’s data, adjusting for migration since
-            1500 makes the reversal disappear.
+            geography. Others read it as a story about who lives in each place now: Areendam Chanda, Justin Cook and Louis Putterman (American
+            Economic Journal: Macroeconomics, 2014) found that once each country’s early development is measured by where its people’s ancestors
+            lived in 1500, the reversal turns into persistence.
           </p>
           <p>
             That points to the third candidate, culture: the values, beliefs and norms people carry with them. Max Weber’s The Protestant Ethic
