@@ -64,12 +64,11 @@ After your pull request is merged, the maintainer synthesizes audio for the new 
 3. Put demos in `components/<Module>/`, and their math in `lib/<module>/` with tests.
 4. Write the [narration script](#narration).
 
-## Adding a math module
+## Adding a module
 
 Please agree on the module in an issue first.
 
-
-`lib/modules.ts` (`MATH_MODULES`) is the single source of truth for math modules. The homepage cards, sitemap, atlas graph nodes, search index, overview counts and feature flags are all derived from it. `__tests__/registry/registry.test.ts` fails if routes, narrations, the sitemap, the atlas graph or accent colours drift from it.
+`lib/modules.ts` (`MATH_MODULES`) is the single source of truth for modules, whatever their field. The homepage cards, sitemap, atlas graph nodes, search index, overview counts and feature flags are all derived from it. `__tests__/registry/registry.test.ts` fails if routes, narrations, the sitemap, the atlas graph or accent colours drift from it.
 
 ### 1. Config and math library
 
@@ -94,6 +93,7 @@ Please agree on the module in an issue first.
 - Put demos in `components/<Module>/`.
 - For Three.js, build the renderer, scene, camera and controls once in a mount-only effect, push slider values in through refs, handle resize, and clean up on unmount with `disposeObject3D` from `components/shared/disposeThree.ts`. Rebuilding the scene on every slider change leaks GPU memory and drops frames.
 - Accent colours: blue, purple, teal, rose, orange, indigo, amber, cyan, emerald, violet, fuchsia.
+- Economics charts share one palette (demand sky blue, supply orange, and so on) in `components/shared/economicsPalette.ts`.
 
 The homepage, sitemap, atlas and search pick the module up from the registry automatically.
 
@@ -105,19 +105,6 @@ Write a script for every lesson, as described in [Narration](#narration). The re
 
 - `npm run typecheck` and `npx vitest run __tests__/registry`
 - `npm run build`, and check that every lesson route appears in the output
-
-## The Economics Atlas (experimental)
-
-`/economics` is a second atlas with the same module, lesson and demo structure. It is experimental and unlisted: reachable by URL, but not linked from the homepage, kept out of the sitemap and search, and marked `noindex`. Expect it to change more than the math modules.
-
-An economics module differs from a math module in a few places:
-
-- The lesson plan goes in `lib/economics/<module>/config.ts`, registered in `ECONOMICS_MODULES` in `lib/economics/atlas.ts`. Its functions live beside it in `lib/economics/<module>/`.
-- The icon goes in `components/Economics/EconomicsIcons.tsx` (`ECONOMICS_ICONS`).
-- There is no per-module layout or feature flag. Lessons use `<EconomicsPageLayout moduleId slug>` and overviews use `<EconomicsModuleOverview moduleId>`.
-- Routes are `app/economics/<module>/<lesson>/page.tsx`, with demos in `components/Economics/<Module>/`.
-- Charts use the shared `ECON` palette in `components/Economics/shared/palette.ts`.
-- Narrations go in `narrations/economics-<module>/<slug>.txt`.
 
 ## Pull requests
 

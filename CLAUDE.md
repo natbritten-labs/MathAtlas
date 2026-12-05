@@ -2,7 +2,7 @@
 
 MathAtlas is an interactive math site built with Next.js 15, TypeScript, React 19, Three.js, D3 and Tailwind CSS v4. Each module covers one topic with interactive demos and narrated lessons.
 
-**Read [CONTRIBUTING.md](CONTRIBUTING.md) first.** It has the house style, the step-by-step guide to adding a math or Economics Atlas module, and the pull request conventions. This file only adds what an agent needs on top of that.
+**Read [CONTRIBUTING.md](CONTRIBUTING.md) first.** It has the house style, the step-by-step guide to adding a module, and the pull request conventions. This file only adds what an agent needs on top of that.
 
 ## Commands
 
@@ -26,7 +26,7 @@ Lesson audio is either synthesized by ElevenLabs or a human recording listed in 
 gh workflow run generate-audio.yml --field module=<module> --field dry-run=false
 ```
 
-Merge the narration PR to `main` first. The workflow checks out `main`, so it fails with "Module not found" if the narration files aren't there yet. Economics narrations use `--field module=economics-<module>`.
+Merge the narration PR to `main` first. The workflow checks out `main`, so it fails with "Module not found" if the narration files aren't there yet.
 
 A module run skips lessons that already have audio. After a script **changes**, regenerate that lesson by adding `--field lesson=<slug>`. Listeners who played the old audio may hear it from their browser cache for a while.
 
