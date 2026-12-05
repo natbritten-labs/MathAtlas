@@ -11,7 +11,7 @@
  *    b_{k+1} q_{k+1} / q_k.
  *  - VCG for positions: the ad in slot k pays the clicks it takes from
  *    those below it.
- *  - Generalised first price (Overture, 1997–2002): pay your own bid. Bids
+ *  - Generalised first price (GoTo/Overture, from 1998): pay your own bid. Bids
  *    cycle in a saw-tooth (Edelman & Ostrovsky 2007).
  *
  * Truthful bidding is not an equilibrium of GSP, but GSP has a "locally

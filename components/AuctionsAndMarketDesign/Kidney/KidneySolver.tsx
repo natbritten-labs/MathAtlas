@@ -201,7 +201,7 @@ export function KidneySolver() {
           {removed.size > 0 && <ActionButton onClick={() => setRemoved(new Set())}>Put everyone back</ActionButton>}
         </div>
         <DemoNote>
-          P is the patient’s blood type, D the donor’s. Blood types follow US frequencies; 10% of patients are highly sensitised
+          P is the patient’s blood type, D the donor’s. Blood types follow rough US frequencies; 10% of patients are highly sensitised
           and react to 90% of donors. The solver is exact: it remembers the best answer for every set of pairs already decided.
           Click a pair to remove it.
         </DemoNote>

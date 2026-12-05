@@ -184,7 +184,7 @@ export function ReserveDial() {
         <DemoNote>
           Second-price auction with a reserve: the highest bidder wins if her value clears the reserve and pays the larger of the
           reserve and the second-highest value. Expected revenue is n ∫ φ(v) F(v)ⁿ⁻¹ f(v) dv over values above the reserve.
-          “Mostly low values” is an exponential distribution with rate 4 (mean $25) cut off at $100; “mostly high” has F(v) = v².
+          “Mostly low values” is an exponential distribution with rate 4 (mean $25 before it is cut off at $100); “mostly high” has F(v) = v².
         </DemoNote>
       </DemoControls>
     </DemoFrame>

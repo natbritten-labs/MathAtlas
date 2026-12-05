@@ -79,9 +79,9 @@ export default function AdAuctionsPage() {
           </p>
           <p>
             EOS showed that GSP has such an equilibrium in which every advertiser’s position and payment are exactly the same as in
-            the VCG auction for positions, where each pays the clicks she takes away from those below. In it, the advertiser in slot
-            k bids b<sub>k</sub> = (α<sub>k</sub>/α<sub>k−1</sub>) b<sub>k+1</sub> + (1 − α<sub>k</sub>/α<sub>k−1</sub>) v<sub>k</sub>: just enough that the advertiser above would not prefer to drop
-            to slot k. The equilibrium is efficient, and among envy-free equilibria it gives the seller the least revenue. GSP and
+            the VCG auction for positions, where each pays for the value of the clicks she takes away from those below. In it, the advertiser in slot
+            k bids b<sub>k</sub> = (α<sub>k</sub>/α<sub>k−1</sub>) b<sub>k+1</sub> + (1 − α<sub>k</sub>/α<sub>k−1</sub>) v<sub>k</sub>: the bid at which she would be exactly indifferent between her own slot at its price
+            and moving up to slot k − 1 at the price paid there. The equilibrium is efficient, and among envy-free equilibria it gives the seller the least revenue. GSP and
             VCG differ in the rules, but in this equilibrium not in the outcome.
           </p>
         </DeepDive>
@@ -101,7 +101,7 @@ export default function AdAuctionsPage() {
         <Sawtooth />
         <DeepDive title="Overture’s Bidding Wars" accentColor="amber">
           <p>
-            In 1997 GoTo.com, later renamed Overture and bought by Yahoo!, introduced the idea of selling search ads by auction, at a
+            In February 1998 GoTo.com, later renamed Overture and bought by Yahoo!, introduced the idea of selling search ads by auction, at a
             price per click. The first design was a generalised first-price auction: each advertiser paid its own bid. Bids could be
             changed at any time, and an advertiser who held the top slot could always save money by lowering its bid to just above
             the next one. Edelman and Ostrovsky found the consequence in Overture’s data: bids rose by small increments as advertisers

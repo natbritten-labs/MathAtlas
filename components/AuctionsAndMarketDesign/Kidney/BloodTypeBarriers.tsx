@@ -109,7 +109,7 @@ export function BloodTypeBarriers() {
               ))}
             </tbody>
           </table>
-          <div className="mt-1 text-[11px] text-slate-400">Blood types in the model (US shares): {BLOOD_TYPES.map((t) => `${t} ${Math.round(BLOOD_FREQUENCIES[t] * 100)}%`).join(' · ')}</div>
+          <div className="mt-1 text-[11px] text-slate-400">Blood types in the model (roughly US shares): {BLOOD_TYPES.map((t) => `${t} ${Math.round(BLOOD_FREQUENCIES[t] * 100)}%`).join(' · ')}</div>
         </div>
         <div className="space-y-4">
           <div className="space-y-1.5">
