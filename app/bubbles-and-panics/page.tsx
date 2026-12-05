@@ -1,0 +1,40 @@
+import Link from 'next/link';
+import type { Metadata } from 'next';
+import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { BubblesAndPanicsIcon } from '@/components/shared/ModuleIcons';
+import { BUBBLES_AND_PANICS_PAGES } from '@/lib/bubbles-and-panics-config';
+import { demoCount, getModule } from '@/lib/modules';
+
+export const metadata: Metadata = {
+  title: 'Bubbles and Panics | MathAtlas',
+  description:
+    'Interactive financial instability: Keynes’s beauty contest, information cascades, bank runs, speculative bubbles and contagion in financial networks.',
+};
+
+export default function BubblesAndPanicsOverview() {
+  return (
+    <ModuleOverviewLayout
+      name="Bubbles and Panics"
+      route="/bubbles-and-panics"
+      accentColor="rose"
+      icon={<BubblesAndPanicsIcon size={64} />}
+      pages={BUBBLES_AND_PANICS_PAGES}
+    >
+      <p className="text-lg text-foreground/80">
+        Manias and panics are made of people acting sensibly given what they can see. Watch crowds herd, prices balloon and banks fall like dominoes through{' '}
+        <strong>{demoCount(getModule('bubbles-and-panics'))} interactive demonstrations</strong>, and find the small changes that stop them.
+      </p>
+      <p className="text-sm text-muted-foreground mt-3">
+        See also:{' '}
+        <Link href="/game-theory" className="text-module hover:underline">
+          Game Theory
+        </Link>{' '}
+        for the coordination games behind bank runs, and{' '}
+        <Link href="/graph-theory" className="text-module hover:underline">
+          Graph Theory
+        </Link>{' '}
+        for the networks contagion spreads through.
+      </p>
+    </ModuleOverviewLayout>
+  );
+}

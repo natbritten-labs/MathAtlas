@@ -15,9 +15,9 @@ export interface RecordedNarration {
 const RECORDED: Record<string, RecordedNarration> = recordedNarrations;
 
 /**
- * The narration and audio folder for a module route. Nested routes flatten, so
- * '/economics/supply-and-demand' narrates from narrations/economics-supply-and-demand/
- * and every narration folder stays one level deep.
+ * The narration and audio folder for a module route: '/statistics' narrates
+ * from narrations/statistics/. A nested route would flatten ('/a/b' to a-b), so
+ * every narration folder stays one level deep.
  */
 export function narrationModule(moduleRoute: string): string {
   return moduleRoute.replace(/^\//, '').replaceAll('/', '-');

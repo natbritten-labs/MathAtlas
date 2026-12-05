@@ -28,6 +28,14 @@ const nextConfig = {
       },
     ];
   },
+
+  // The economics modules used to live under /economics as a separate atlas.
+  async redirects() {
+    return [
+      { source: '/economics', destination: '/', permanent: true },
+      { source: '/economics/:path*', destination: '/:path*', permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;
