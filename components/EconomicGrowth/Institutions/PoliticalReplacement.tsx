@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { useCanvas } from '@/components/Calculus/shared/plot';
-import { DEFAULT_REPLACEMENT, blockingRange, eliteValues, type ReplacementParams } from '@/lib/economic-growth/institutions';
+import { DEFAULT_REPLACEMENT, blockingRange, blocks, eliteValueRange, eliteValues, type ReplacementParams } from '@/lib/economic-growth/institutions';
 import { ECON, TINY_FONT, dot, drawScreenText, frame, legend, line, num, withAlpha } from '../shared/chart';
 
 /**
@@ -20,15 +20,15 @@ export function PoliticalReplacement() {
   const [mu, setMu] = useState(0.35);
   const range = blockingRange(p);
   const v = eliteValues(p, mu);
-  const blocking = v.block > v.innovate;
+  const blocking = blocks(p, mu);
 
   const { canvasRef } = useCanvas(
     (ctx, width, height) => {
       const grid = Array.from({ length: 201 }, (_, i) => i / 200);
       const vals = grid.map((m) => eliteValues(p, m));
-      const top = Math.max(...vals.map((x) => Math.max(x.block, x.innovate)));
+      const [bottom, top] = eliteValueRange(p);
       const f = frame(ctx, width, height, {
-        xMin: 0, xMax: 1, yMin: 0.8, yMax: Math.max(2, top * 1.15), yLog: true,
+        xMin: 0, xMax: 1, yMin: Math.min(0.8, bottom / 1.15), yMax: Math.max(2, top * 1.15), yLog: true,
         xLabel: 'μ: chance a year that the elite loses power', yLabel: 'value to the elite (log scale)',
         xFormat: (x) => x.toFixed(1), yFormat: (y) => (y >= 10 ? y.toFixed(0) : y.toFixed(1)),
         pad: [40, 14, 34, 44],

@@ -63,7 +63,7 @@ export function TwoKoreas() {
   );
 
   let message: React.ReactNode;
-  if (year < 1945) {
+  if (year < 1945 && n != null) {
     message =
       ratio != null && ratio < 1 ? (
         <>

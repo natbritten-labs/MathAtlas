@@ -102,3 +102,19 @@ export function blockingRange(p: ReplacementParams, steps = 400): [number, numbe
   }
   return lo == null || hi == null ? null : [lo, hi];
 }
+
+/**
+ * Smallest and largest elite value (blocking or innovating) over μ in
+ * [0, 1], sampled on a grid, for the chart's axis. The smallest is the
+ * one-period flow at μ = 1, which falls to the output share when rents are 0.
+ */
+export function eliteValueRange(p: ReplacementParams, steps = 200): [number, number] {
+  let lo = Infinity;
+  let hi = -Infinity;
+  for (let i = 0; i <= steps; i++) {
+    const v = eliteValues(p, i / steps);
+    lo = Math.min(lo, v.block, v.innovate);
+    hi = Math.max(hi, v.block, v.innovate);
+  }
+  return [lo, hi];
+}
