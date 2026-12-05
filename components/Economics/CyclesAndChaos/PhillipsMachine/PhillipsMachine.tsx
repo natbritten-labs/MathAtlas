@@ -264,7 +264,7 @@ export function PhillipsMachine() {
         </DemoCallout>
         <div className="grid gap-3 sm:grid-cols-3">
           <LabeledSlider label="Tax rate" value={p.taxRate} min={0} max={0.5} step={0.01} displayValue={`${Math.round(p.taxRate * 100)}%`} onValueChange={(v) => set({ taxRate: v })} tone="violet" />
-          <LabeledSlider label="Saving rate" value={p.savingRate} min={0} max={0.4} step={0.01} displayValue={`${Math.round(p.savingRate * 100)}%`} onValueChange={(v) => set({ savingRate: v })} tone="emerald" />
+          <LabeledSlider label="Saving rate" value={p.savingRate} min={0.01} max={0.4} step={0.01} displayValue={`${Math.round(p.savingRate * 100)}%`} onValueChange={(v) => set({ savingRate: v })} tone="emerald" />
           <LabeledSlider label="Government spending" value={p.government} min={0} max={50} step={1} onValueChange={(v) => set({ government: v })} tone="violet" />
           <LabeledSlider label="Investment" value={p.investment} min={0} max={40} step={1} onValueChange={(v) => set({ investment: v })} tone="emerald" />
           <LabeledSlider label="Import share" value={p.importRate} min={0} max={0.3} step={0.01} displayValue={`${Math.round(p.importRate * 100)}%`} onValueChange={(v) => set({ importRate: v })} tone="orange" />

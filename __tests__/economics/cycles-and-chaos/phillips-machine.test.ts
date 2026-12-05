@@ -9,6 +9,7 @@ import {
   phillipsStep,
   respendShare,
   steadyIncome,
+  MAX_RESPEND,
 } from '@/lib/economics/cycles-and-chaos/phillips-machine';
 
 describe('the Phillips machine', () => {
@@ -60,5 +61,18 @@ describe('the Phillips machine', () => {
     expect(steadyIncome(thrifty)).toBeCloseTo(50, 9);
     expect(flows(steadyIncome(relaxed), relaxed).saving).toBeCloseTo(10, 9);
     expect(flows(steadyIncome(thrifty), thrifty).saving).toBeCloseTo(10, 9);
+  });
+
+  it('stays finite when every leak is shut', () => {
+    const sealed = { ...P, taxRate: 0, savingRate: 0, importRate: 0 };
+    expect(respendShare(sealed)).toBe(MAX_RESPEND);
+    expect(Number.isFinite(multiplier(sealed))).toBe(true);
+    let s = { income: 100, treasury: 0, bank: 0, foreign: 0 };
+    for (let i = 0; i < 100; i++) s = phillipsStep(s, sealed, 0.05);
+    expect(Number.isFinite(s.income)).toBe(true);
+    // a state that went bad recovers once the leaks reopen
+    const healed = phillipsStep({ income: NaN, treasury: NaN, bank: NaN, foreign: NaN }, P, 0.05);
+    expect(healed.income).toBeCloseTo(steadyIncome(P), 9);
+    expect([healed.treasury, healed.bank, healed.foreign].every(Number.isFinite)).toBe(true);
   });
 });

@@ -106,8 +106,8 @@ export default function GoodwinCyclePage() {
           description={
             <p>
               Three economies leave the same point. White is the exact model; rose is the same equations stepped crudely;
-              green adds a touch of wage stickiness. Watch the loops and the conserved quantity below. Then make the crude
-              steps finer and the stickiness smaller.
+              green lets wages respond a little to the wage share itself. Watch the loops and the conserved quantity below. Then
+              make the crude steps finer and the response weaker.
             </p>
           }
         />

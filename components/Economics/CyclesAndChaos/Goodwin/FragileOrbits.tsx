@@ -14,8 +14,8 @@ import { EMPLOYMENT, FUCHSIA, WAGES, withAlpha } from '../shared/colors';
  * the exact Goodwin model integrated carefully (RK4) closes its loop
  * forever; the same equations stepped crudely with Euler's method spiral
  * outward, a numerical artefact that looks like ever-wilder cycles; and a
- * Goodwin economy with a little extra wage stickiness spirals into its
- * centre. The chart below tracks the "conserved" quantity H for each: flat
+ * Goodwin economy in which wages also respond to the wage share itself
+ * spirals into its centre. The chart below tracks the "conserved" quantity H for each: flat
  * for the true model, rising for Euler, falling with damping. Any small
  * change to the model's structure breaks the closed orbits, which is why
  * economists call it structurally unstable.
@@ -48,7 +48,7 @@ export function FragileOrbits() {
   const runs = [
     { path: exact, dt: 0.05, color: EXACT, label: 'exact (RK4)' },
     { path: euler, dt: eulerStep, color: EULER, label: `Euler, ${eulerStep.toFixed(2)}-year steps` },
-    { path: damped, dt: 0.05, color: DAMPED, label: `sticky wages, κ = ${damping.toFixed(2)}` },
+    { path: damped, dt: 0.05, color: DAMPED, label: `wage-share feedback, κ = ${damping.toFixed(2)}` },
   ];
   const h0 = conserved(START, P);
   const hMin = conserved(equilibrium(P), P);
@@ -152,22 +152,22 @@ export function FragileOrbits() {
           ref={canvasRef}
           className="block h-[600px] w-full min-[620px]:h-[360px]"
           role="img"
-          aria-label={`Three Goodwin economies from the same start: an exact closed orbit, an Euler approximation with ${eulerStep.toFixed(2)}-year steps spiralling outward, and a version with wage stickiness ${damping.toFixed(2)} spiralling inward.`}
+          aria-label={`Three Goodwin economies from the same start: an exact closed orbit, an Euler approximation with ${eulerStep.toFixed(2)}-year steps spiralling outward, and a version where wages respond to the wage share with strength ${damping.toFixed(2)}, spiralling inward.`}
         />
       </div>
       <DemoControls>
         <DemoCallout>
           {damping === 0
-            ? 'With no stickiness the green economy is the exact model again and its line merges with the white one. Any positive value, however small, eventually brings it to rest.'
+            ? 'With κ at zero the green economy is the exact model again and its line merges with the white one. Any positive value, however small, eventually brings it to rest.'
             : 'White closes its loop and its H stays perfectly flat. Rose is the same model computed carelessly: each Euler step overshoots the curve a little, so the cycles grow. Green adds a gentle pull of wages toward their centre and the cycles die away. The closed loops survive only if nothing at all is added.'}
         </DemoCallout>
         <div className="grid gap-3 sm:grid-cols-2">
           <LabeledSlider label="Euler step (years)" value={eulerStep} min={0.05} max={1} step={0.05} displayValue={eulerStep.toFixed(2)} onValueChange={setEulerStep} tone="rose" />
-          <LabeledSlider label="Wage stickiness κ" value={damping} min={0} max={0.4} step={0.01} displayValue={damping.toFixed(2)} onValueChange={setDamping} tone="emerald" />
+          <LabeledSlider label="Wages respond to the wage share, κ" value={damping} min={0} max={0.4} step={0.01} displayValue={damping.toFixed(2)} onValueChange={setDamping} tone="emerald" />
         </div>
         <Playback playing={playing} onPlayingChange={setPlaying} onReset={() => (tRef.current = 0)} resetLabel="Restart" />
         <DemoNote>
-          Stickiness adds −κ(u − u*)·u to the change in the wage share, a pull toward its long-run level; then H falls at the rate
+          The feedback adds −κ(u − u*)·u to the change in the wage share, a pull toward its long-run level; then H falls at the rate
           κ(u − u*)²/σ. Twelve years pass each second.
         </DemoNote>
       </DemoControls>

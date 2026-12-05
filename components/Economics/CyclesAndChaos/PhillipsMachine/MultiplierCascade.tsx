@@ -199,7 +199,7 @@ export function MultiplierCascade() {
         </DemoCallout>
         <div className="grid gap-3 sm:grid-cols-3">
           <LabeledSlider label="Tax rate" value={tax} min={0} max={0.5} step={0.01} displayValue={`${Math.round(tax * 100)}%`} onValueChange={(v) => { setTax(v); restart(); }} tone="violet" />
-          <LabeledSlider label="Saving rate" value={saving} min={0} max={0.4} step={0.01} displayValue={`${Math.round(saving * 100)}%`} onValueChange={(v) => { setSaving(v); restart(); }} tone="emerald" />
+          <LabeledSlider label="Saving rate" value={saving} min={0.01} max={0.4} step={0.01} displayValue={`${Math.round(saving * 100)}%`} onValueChange={(v) => { setSaving(v); restart(); }} tone="emerald" />
           <LabeledSlider label="Import share" value={imports} min={0} max={0.3} step={0.01} displayValue={`${Math.round(imports * 100)}%`} onValueChange={(v) => { setImports(v); restart(); }} tone="orange" />
         </div>
         <Playback
