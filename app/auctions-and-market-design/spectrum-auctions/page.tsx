@@ -74,14 +74,21 @@ export default function SpectrumAuctionsPage() {
           <p>
             Letting bidders bid on packages, “A and B or nothing”, removes exposure. It creates other problems: deciding which
             package bids win is a hard optimisation problem, prices for packages are harder to explain, and small bidders face a{' '}
-            <em>threshold problem</em>, each hoping the other will raise its bid enough to beat the package. The Combinatorial
-            Auctions and VCG lesson takes these up.
+            <em>threshold problem</em>, each hoping the other will raise its bid enough to beat the package. See{' '}
+            <Link href="/auctions-and-market-design/combinatorial-auctions" className="text-module hover:underline">
+              Combinatorial Auctions and VCG
+            </Link>
+            .
           </p>
           <p>
             The <em>combinatorial clock auction</em> of Lawrence Ausubel, Peter Cramton and Paul Milgrom (2006) combines a clock
             phase, where an auctioneer raises prices on products with excess demand and bidders name the packages they want, with a
             final sealed round of package bids. Versions have been used for spectrum in the United Kingdom, Canada, Australia and
-            elsewhere. Clock auctions also make collusion through coded bids, like the German example in Selling Many Units, much
+            elsewhere. Clock auctions also make collusion through coded bids, like the German example in{' '}
+            <Link href="/auctions-and-market-design/multi-unit-auctions" className="text-module hover:underline">
+              Selling Many Units
+            </Link>
+            , much
             harder, because bidders only say what they want at the posted prices.
           </p>
         </DeepDive>

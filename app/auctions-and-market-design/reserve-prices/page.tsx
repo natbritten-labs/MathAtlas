@@ -91,7 +91,11 @@ export default function ReservePricesPage() {
             letting her win cheaply costs more. This is the logic behind bid preferences for small firms in procurement, and behind
             the result in the demo that the optimal auction sometimes sells to the lower value. Myerson shared the 2007 Nobel
             Memorial Prize with Leonid Hurwicz and Eric Maskin “for having laid the foundations of mechanism design theory”.
-            See the Mechanism Design lesson for the revelation principle that his proof rests on.
+            See{' '}
+            <Link href="/auctions-and-market-design/mechanism-design" className="text-module hover:underline">
+              Mechanism Design
+            </Link>{' '}
+            for the revelation principle that his proof rests on.
           </p>
         </DeepDive>
       </section>
