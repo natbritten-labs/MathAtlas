@@ -19,8 +19,8 @@ export default function MoralHazardPage() {
     <EconomicsPageLayout moduleId="lemons-and-signals" slug="moral-hazard">
       <PageHeader title="Moral Hazard" theme="orange">
         <p>
-          So far the hidden thing was a <em>type</em>: a car’s quality, a worker’s ability, a driver’s risk. Now it is an{' '}
-          <em>action</em>. Once you are insured, do you still lock the door? Once a farmer’s pay no longer depends on the
+          In the market for lemons, signaling and screening, the hidden thing is a <em>type</em>: a car’s quality, a worker’s
+          ability, a driver’s risk. Here it is an <em>action</em>. Once you are insured, do you still lock the door? Once a farmer’s pay no longer depends on the
           harvest, does he still weed the field? When effort can’t be seen, contracts have to reward what can be.
         </p>
       </PageHeader>

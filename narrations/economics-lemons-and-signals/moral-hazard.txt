@@ -1,4 +1,4 @@
-So far the hidden thing was a type: a car's quality, a worker's ability, a driver's risk. Now it is an action. Once you are insured, do you still clear the gutters? Once a farmer's pay no longer depends on the harvest, does he still weed the field?
+In the market for lemons, in signaling and in screening, the hidden thing is a type: a car's quality, a worker's ability, a driver's risk. Here it is an action. Once you are insured, do you still clear the gutters? Once a farmer's pay no longer depends on the harvest, does he still weed the field?
 
 The first demo is a town of forty eight houses. Each owner can take care, at a cost only she knows, and careful houses wear a small cyan shield. Press play to run the years and watch fires break out. Uninsured, care is worth a lot to an owner, and most take it. Now slide up the share of each loss the insurer pays. The shields disappear, the fires multiply, and the premium needed to break even climbs. Fully insured, nobody bothers, and one house in five burns every year. This is moral hazard, and it is why real policies come with deductibles: a little less insurance buys a lot more care.
 

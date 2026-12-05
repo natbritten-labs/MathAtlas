@@ -52,7 +52,7 @@ export default function MarketForLemonsPage() {
             for the same reason; and a referee at the <em>Journal of Political Economy</em> objected that if it were right, no
             goods could be traded at all, so economics would be wrong. The <em>Quarterly Journal of Economics</em> published it,
             and it became one of the most cited papers in the field. In 2001 Akerlof shared the Nobel Prize with Michael Spence and
-            Joseph Stiglitz for their analyses of markets with asymmetric information, the subject of the rest of this module.
+            Joseph Stiglitz for their analyses of markets with asymmetric information, the subject of this whole module.
           </p>
           <p>
             Akerlof’s own examples went well beyond cars: health insurance for people over 65 (those most eager to buy are the
@@ -121,7 +121,7 @@ export default function MarketForLemonsPage() {
             Inspection splits the market in two. Owners of good cars pay to prove it and sell at full value. The uncertified
             cars sell too, but at a lower price, because buyers understand that “not certified” means “not worth certifying”.
             Silence itself carries information. When proof is free this logic runs all the way down, as Sanford Grossman and
-            Paul Milgrom showed in 1981: the best sellers disclose, then the next best, until everyone does. Adverse selection
+            Paul Milgrom each showed, independently and in separate papers, in 1981: the best sellers disclose, then the next best, until everyone does. Adverse selection
             unravels the market; costless disclosure unravels the secrecy.
           </p>
           <p>

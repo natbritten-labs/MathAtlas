@@ -121,7 +121,9 @@ export default function CheapTalkPage() {
           <p>
             Cheap talk theory has since been applied to central bank announcements, financial advice, lobbying, expert witnesses
             and committee deliberation. With several advisers of opposite biases more can be learned, and when talk is costly or
-            lies are punishable the game becomes one of the signaling or disclosure games seen earlier in this module.
+            lies are punishable the game turns into <Link href="/economics/lemons-and-signals/signaling" className="text-module hover:underline">signaling</Link>{' '}
+            or into the disclosure game of <Link href="/economics/lemons-and-signals/market-for-lemons" className="text-module hover:underline">The Market
+            for Lemons</Link>.
           </p>
           <p>
             See also: <Link href="/game-theory" className="text-module hover:underline">Game Theory</Link>.

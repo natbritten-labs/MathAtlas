@@ -19,7 +19,8 @@ export default function SignalingPage() {
     <EconomicsPageLayout moduleId="lemons-and-signals" slug="signaling">
       <PageHeader title="Signaling" theme="orange">
         <p>
-          The good cars in the last lesson had no way to stand out. Here the informed side fights back. An able worker can’t simply
+          In <Link href="/economics/lemons-and-signals/market-for-lemons" className="text-module hover:underline">the market for lemons</Link>, the good cars
+          had no way to stand out. Here the informed side fights back. An able worker can’t simply
           announce her ability (anyone can say that), but she can do something that would be too expensive for a less able worker
           to copy. A signal is believed because it is costly, and costlier to fake.
         </p>
