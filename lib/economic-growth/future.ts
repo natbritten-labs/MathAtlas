@@ -71,6 +71,21 @@ export function simulateAutomation(p: AutomationParams, T: number, dt = 0.1): { 
 }
 
 /**
+ * Where the automation model is heading. Along a balanced path capital grows
+ * with output, g_K = g_A/(1 − α) + n, so ideas grow at a constant rate only if
+ *   (φ − 1) + λβ/(1 − α) < 0,
+ * and then g_A = λn / (1 − φ − λβ/(1 − α)). Otherwise the feedback from
+ * output to research machines never weakens and growth eventually explodes,
+ * even if it takes longer than any simulation window to get there.
+ */
+export function automationLongRun(p: AutomationParams): { explosive: boolean; growth: number | null } {
+  const gap = 1 - p.phi - (p.lambda * p.beta) / (1 - p.alpha);
+  if (gap <= 1e-9) return { explosive: true, growth: null };
+  const gA = (p.lambda * p.n) / gap;
+  return { explosive: false, growth: gA / (1 - p.alpha) };
+}
+
+/**
  * Climate damages to output. "level" uses the DICE-2016R damage function,
  * output lost = 0.236% × T² (Nordhaus 2017), applied as Y / (1 + 0.00236 T²).
  * "growth" lowers the growth rate by `growthHit` per °C of warming above the

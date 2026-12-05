@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { useCanvas } from '@/components/Calculus/shared/plot';
-import { DEFAULT_AUTOMATION, simulateAutomation, type AutomationParams } from '@/lib/economic-growth/future';
+import { DEFAULT_AUTOMATION, automationLongRun, simulateAutomation, type AutomationParams } from '@/lib/economic-growth/future';
 import { ECON, TINY_FONT, drawScreenText, frame, legend, line, num, pct, vMarker } from '../shared/chart';
 import { MathText } from '@/components/shared/MathText';
 
@@ -21,6 +21,7 @@ export function AutomatedResearch() {
   const [p, setP] = useState<AutomationParams>({ ...DEFAULT_AUTOMATION, beta: 0.4 });
   const run = useMemo(() => simulateAutomation(p, T), [p]);
   const base = useMemo(() => simulateAutomation({ ...p, beta: 0 }, T), [p]);
+  const longRun = automationLongRun(p);
   // Zoom in while growth stays modest; show the full 30% scale once it runs away.
   const peak = Math.max(0, ...[...run.rows, ...base.rows].filter((r) => r.t > 0 && Number.isFinite(r.growth)).map((r) => r.growth));
   const yMax = run.explodedAt != null ? 0.3 : Math.min(0.3, Math.max(0.05, Math.ceil(peak * 1.4 * 100) / 100));
@@ -75,6 +76,12 @@ export function AutomatedResearch() {
             <>
               Without automation this is Jones’s semi-endogenous model: growth settles at a pace set by the growth of the research population, here
               slow because population growth is only {pct(p.n, 1)} a year. With falling fertility, this is Robert Gordon’s world of slowing growth.
+            </>
+          ) : longRun.explosive ? (
+            <>
+              With {Math.round(p.beta * 100)}% of research automated and φ = {num(p.phi, 2)}, the feedback from output to research machines no longer
+              weakens, so growth keeps accelerating and would pass 30% a year eventually, but not within {T} years: it reaches{' '}
+              {pct(run.rows[run.rows.length - 1].growth, 1)} by year {T}. Push automation or φ higher to see the explosion arrive sooner.
             </>
           ) : (
             <>
