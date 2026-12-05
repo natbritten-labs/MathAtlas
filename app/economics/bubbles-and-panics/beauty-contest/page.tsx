@@ -131,8 +131,8 @@ export default function BeautyContestPage() {
           </p>
           <p>
             Keynes’s worry was exactly that. If investors are rewarded for anticipating average opinion, prices can drift from
-            any fundamental value for as long as average opinion does. The next lessons follow that thought: crowds that copy
-            each other, banks that fail because depositors expect them to, and prices that rise because they have been rising.
+            any fundamental value for as long as average opinion does. The same thought lies behind crowds that copy each other,
+            banks that fail because depositors expect them to, and prices that rise because they have been rising.
             See also: <Link href="/economics/emergent-economies/el-farol" className="text-module hover:underline">The El Farol Bar
             Problem</Link>, another game where you must outguess everyone else.
           </p>

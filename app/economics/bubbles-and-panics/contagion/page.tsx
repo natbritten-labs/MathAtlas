@@ -73,7 +73,7 @@ export default function ContagionPage() {
         <DeepDive title="Haldane’s Robust-Yet-Fragile System" accentColor="rose">
           <p>
             Sparse networks are safe because a shock has nowhere to go. Dense networks are safe because every bank is
-            diversified, and no single loss can sink it. In between lies a window where contagion is both likely and, when it
+            diversified, and almost no single loss can sink it. In between lies a window where contagion is both likely and, when it
             happens, nearly total. Near the right-hand edge of that window, contagion is rare, but when it does break out, it
             still takes almost everything.
           </p>
@@ -127,7 +127,8 @@ export default function ContagionPage() {
           </p>
           <p>
             Real crises add more channels: fire sales that depress the prices of assets every bank holds, lenders who stop
-            rolling over short-term loans, and runs of the kind in the previous lessons. In September 2008 the failure of
+            rolling over short-term loans, and depositor runs like those in <Link href="/economics/bubbles-and-panics/bank-runs" className="text-module hover:underline">Bank
+            Runs</Link>. In September 2008 the failure of
             Lehman Brothers spread through all of these at once. The network models isolate one channel so that its logic is
             clear.
           </p>

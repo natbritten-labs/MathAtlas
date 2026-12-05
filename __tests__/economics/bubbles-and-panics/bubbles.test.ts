@@ -39,13 +39,43 @@ describe('fundamentalists and chartists', () => {
   it('produce bubbles, fat tails and volatility clustering when traders switch', () => {
     const market = simulate();
     const r = returns(market.p.slice(200));
-    expect(moments(r).kurtosis).toBeGreaterThan(4);
+    const { mean, sd, kurtosis } = moments(r);
+    expect(kurtosis).toBeGreaterThan(4);
+    // far more days beyond four standard deviations than a bell curve's 6.3 in 100,000
+    expect(r.filter((v) => Math.abs(v - mean) > 4 * sd).length).toBeGreaterThan(10 * r.length * 6.334e-5);
     expect(autocorrelation(r.map(Math.abs), 1)).toBeGreaterThan(0.1);
     // raw returns stay nearly unpredictable from one day to the next
     expect(Math.abs(autocorrelation(r, 1))).toBeLessThan(0.15);
     expect(Math.max(...market.p)).toBeGreaterThan(0.3);
     expect(Math.min(...market.nf)).toBeLessThan(0.2);
   });
+
+  it('stays bounded at every reachable slider setting', () => {
+    // BoomAndBust's sliders: trend chasing 0–160, switching intensity 0–2;
+    // FatTails runs the defaults for 50,000 days
+    for (const chi of [0, 100, 160]) {
+      for (const beta of [0, 1, 2]) {
+        for (let seed = 1; seed <= 30; seed++) {
+          const market = createMarket({ ...DEFAULT_MARKET, chi, beta }, seed);
+          let worst = 0;
+          for (let t = 0; t < 60000; t++) {
+            stepMarket(market);
+            const p = market.p[market.p.length - 1];
+            worst = Math.max(worst, Number.isFinite(p) ? Math.abs(p) : Infinity);
+            // trim history as the demos do; nf is indexed alongside p
+            if (market.p.length > 4000) {
+              market.p.splice(0, 2000);
+              market.nf.splice(0, 2000);
+            }
+          }
+          // a log price of ±2 is a price between 14% and 740% of value
+          expect(worst, `chi ${chi}, beta ${beta}, seed ${seed}`).toBeLessThan(2);
+          if (beta > 0) expect(worst, `chi ${chi}, beta ${beta}, seed ${seed}`).toBeLessThan(1);
+          expect(market.nf.every(Number.isFinite)).toBe(true);
+        }
+      }
+    }
+  }, 30000);
 
   it('is repeatable for a given seed', () => {
     expect(simulate({}, 300, 7).p).toEqual(simulate({}, 300, 7).p);

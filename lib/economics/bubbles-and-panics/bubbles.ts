@@ -16,8 +16,15 @@ import { mulberry32 } from '../supply-and-demand/markets';
  * which adds up recent trading profits, herding toward the majority, and
  * a growing pull toward fundamentals the further the price strays:
  *
- *   a = α₀ + α_w(W_f − W_c) + α_n(n_f − n_c) + α_p(p − p*)²,
+ *   a = α₀ + W̄ tanh(α_w(W_f − W_c) / W̄) + α_n(n_f − n_c) + α_p(p − p*)²,
  *   n_f = 1 / (1 + e^(−βa)).
+ *
+ * Profits W are exponentially weighted averages of each strategy’s orders
+ * times the log return that followed, so they are measured in the same
+ * units however far the price has strayed. Near zero the profit term is
+ * α_w(W_f − W_c); the tanh caps its pull at ±W̄, so the misalignment term
+ * always wins in the end. Without the cap, strong trend chasing makes
+ * chartist profits grow as fast as the mispricing and the price runs away.
  *
  * The predisposition, herding and misalignment weights are Franke and
  * Westerhoff’s estimates; the rest, including the profit term that lets a
@@ -49,6 +56,8 @@ export interface MarketParams {
   aW: number;
   /** memory of the profit averages η */
   eta: number;
+  /** largest pull W̄ that recent profits can exert on the choice */
+  wCap: number;
 }
 
 export const DEFAULT_MARKET: MarketParams = {
@@ -64,6 +73,7 @@ export const DEFAULT_MARKET: MarketParams = {
   aP: 12.5,
   aW: 200,
   eta: 0.95,
+  wCap: 4,
 };
 
 export interface Market {
@@ -99,8 +109,9 @@ export function stepMarket(market: Market) {
   const pt = p[t];
   const prev = p[t - 1];
   const n = nf[t];
-  // profits on the orders placed two days ago, filled at yesterday’s price
-  const gain = Math.exp(pt) - Math.exp(prev);
+  // profits on the orders placed two days ago, filled at yesterday’s price,
+  // measured as a log return so they don’t balloon with the price level
+  const gain = pt - prev;
   market.wF = m.eta * market.wF + (1 - m.eta) * gain * market.dF[0];
   market.wC = m.eta * market.wC + (1 - m.eta) * gain * market.dC[0];
   const dF = m.phi * -pt + m.sigmaF * gauss(rng);
@@ -109,8 +120,10 @@ export function stepMarket(market: Market) {
   market.dF = [market.dF[1], dF];
   market.dC = [market.dC[1], dC];
   p.push(pt + m.mu * (n * dF + (1 - n) * dC));
-  const a = m.a0 + m.aW * (market.wF - market.wC) + m.aN * (2 * n - 1) + m.aP * pt * pt;
-  nf.push(1 / (1 + Math.exp(-m.beta * a)));
+  const profit = m.wCap * Math.tanh((m.aW * (market.wF - market.wC)) / m.wCap);
+  const a = m.a0 + profit + m.aN * (2 * n - 1) + m.aP * pt * pt;
+  // clamp the logit’s argument so the exponential can never overflow
+  nf.push(1 / (1 + Math.exp(Math.max(-50, Math.min(50, -m.beta * a)))));
 }
 
 /** Daily log returns of a price path. */

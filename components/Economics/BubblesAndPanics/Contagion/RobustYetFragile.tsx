@@ -185,7 +185,7 @@ export function RobustYetFragile() {
             </>
           ) : (
             <>
-              Dense enough that every bank is diversified: no single loss can sink anyone, and the shock stops at once. Drag
+              Dense enough that every bank is diversified: almost no single loss can sink anyone, and the shock nearly always stops at once. Drag
               across the chart to explore, or change the capital buffer and watch the window move.
             </>
           )}

@@ -10,4 +10,4 @@ The second demo is a ladder of reasoning. Each rung is a level of thinking, with
 
 In the third demo the same crowd plays ten rounds, learning the winning number each time. Press play and watch the histogram melt toward zero, and the averages fall in a straight line on the log scale. Nobody worked out the equilibrium. Ordinary reasoning, repeated, carried them there.
 
-Keynes's worry was about markets, where for a while it can pay to bet on what others will think rather than on what something is worth. That thought runs through the rest of this module.
+Keynes's worry was about markets, where for a while it can pay to bet on what others will think rather than on what something is worth. The same thought lies behind herds, bank runs and bubbles.
