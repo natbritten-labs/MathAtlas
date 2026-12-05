@@ -91,7 +91,11 @@ export default function ArrowsTheoremPage() {
           <p>
             The theorem shapes what reform can achieve. Escapes involve giving something up: restricting the possible preferences (with
             single-peaked preferences majority rule is transitive, as Duncan Black showed in 1948), asking voters for more than a ranking (scores
-            or grades), or accepting a winner without a full social ranking, which runs into the strategic-voting theorem of a later lesson.
+            or grades), or accepting a winner without a full social ranking, which runs into the theorem of 
+            <Link href="/economics/social-choice/strategic-voting" className="text-module hover:underline">
+              Strategic Voting
+            </Link>
+            .
             Arrow received the Nobel memorial prize in economics in 1972.
           </p>
         </DeepDive>

@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { EconomicsPageLayout } from '@/components/Economics/EconomicsPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
@@ -120,8 +121,11 @@ export default function VotingMapsPage() {
             version here, Copeland’s method, counts head-to-head wins and uses Borda points to break ties.
           </p>
           <p>
-            None of these is simply right. Each satisfies some appealing principles and violates others, and the next lesson shows why that is
-            unavoidable.
+            None of these is simply right. Each satisfies some appealing principles and violates others, and 
+            <Link href="/economics/social-choice/arrows-theorem" className="text-module hover:underline">
+              Arrow’s Impossibility Theorem
+            </Link> 
+            shows why that is unavoidable.
           </p>
         </DeepDive>
       </section>

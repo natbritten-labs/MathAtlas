@@ -143,6 +143,28 @@ export function seatsAtVoteShare(shares: readonly number[], baseShare: number, v
 }
 
 /**
+ * The statewide vote share a party needs, under uniform swing, to win a
+ * majority of seats: it wins whenever its share is strictly above the
+ * returned value. Party 0 is A, party 1 is B; `baseShare` is A's share.
+ */
+export function majorityThreshold(shares: readonly number[], baseShare: number, party: 0 | 1): number {
+  const own = shares.map((x) => (party === 0 ? x : 1 - x)).sort((p, q) => q - p);
+  const base = party === 0 ? baseShare : 1 - baseShare;
+  const needed = Math.floor(shares.length / 2) + 1;
+  // the party takes its needed-th best district once that district passes one half
+  return base + 0.5 - own[needed - 1];
+}
+
+/**
+ * Which party the map favours, judged by who needs the smaller vote share
+ * for a majority of seats. Gaps within `tolerance` count as even.
+ */
+export function majorityHeadStart(shares: readonly number[], baseShare: number, tolerance = 0.03): 'A' | 'B' | null {
+  const gap = majorityThreshold(shares, baseShare, 1) - majorityThreshold(shares, baseShare, 0);
+  return gap > tolerance + 1e-9 ? 'A' : gap < -tolerance - 1e-9 ? 'B' : null;
+}
+
+/**
  * One step of the ReCom Markov chain (DeFord, Duchin and Solomon, 2019):
  * merge two neighbouring districts, draw a random spanning tree of the
  * merged region, and cut it at an edge that leaves two equal halves.

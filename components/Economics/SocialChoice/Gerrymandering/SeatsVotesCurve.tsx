@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { drawScreenText, useCanvas } from '@/components/Calculus/shared/plot';
 import { ECON } from '@/components/Economics/shared/palette';
-import { DISTRICTS, PLAN_PRESETS, VOTERS, districtShares, districtTallies, seatsAtVoteShare } from '@/lib/economics/social-choice/districts';
+import { DISTRICTS, PLAN_PRESETS, VOTERS, districtShares, districtTallies, majorityHeadStart, majorityThreshold, seatsAtVoteShare } from '@/lib/economics/social-choice/districts';
 import { CANDIDATE, SMALL_FONT, TINY_FONT } from '../shared/palette';
 import { drawPlan, gridGeometry } from './grid';
 
@@ -21,7 +21,7 @@ const BASE = VOTERS.filter((v) => v === 0).length / VOTERS.length;
 const CURVE_COLOUR: Record<string, string> = { blocks: '#e2e8f0', stripes: '#a78bfa', 'favour-a': CANDIDATE[0], 'favour-b': CANDIDATE[1] };
 
 export function SeatsVotesCurve() {
-  const [planId, setPlanId] = useState('favour-b');
+  const [planId, setPlanId] = useState('favour-a');
   const [vote, setVote] = useState(BASE);
   const curves = useMemo(
     () => PLAN_PRESETS.map((p) => ({ id: p.id, shares: districtShares(districtTallies(VOTERS, p.plan)) })),
@@ -31,11 +31,14 @@ export function SeatsVotesCurve() {
   const plan = PLAN_PRESETS.find((p) => p.id === planId)!;
   const seatsNow = seatsAtVoteShare(chosen.shares, BASE, vote);
   const seatsAtHalf = seatsAtVoteShare(chosen.shares, BASE, 0.5);
-  // vote share A needs for a majority of seats
-  const needed = useMemo(() => {
-    for (let v = 0.3; v <= 0.7001; v += 0.0025) if (seatsAtVoteShare(chosen.shares, BASE, v) > DISTRICTS / 2) return v;
-    return NaN;
-  }, [chosen]);
+  // vote share each party needs for a majority of seats, and who that favours
+  const needA = majorityThreshold(chosen.shares, BASE, 0);
+  const needB = majorityThreshold(chosen.shares, BASE, 1);
+  const headStart = majorityHeadStart(chosen.shares, BASE);
+  // the cracked map: A's seats at 44%, and just past the point where A takes a majority
+  const seatsAtBase = seatsAtVoteShare(chosen.shares, BASE, BASE);
+  const seatsAfterSwing = seatsAtVoteShare(chosen.shares, BASE, needA + 0.0025);
+  const pct = (v: number) => Math.round(v * 100);
 
   const { canvasRef } = useCanvas(
     (ctx, width, height) => {
@@ -126,8 +129,6 @@ export function SeatsVotesCurve() {
     [planId, vote, curves, chosen, plan, seatsNow]
   );
 
-  const bias = seatsAtHalf - DISTRICTS / 2;
-
   return (
     <DemoFrame>
       <canvas
@@ -135,16 +136,29 @@ export function SeatsVotesCurve() {
         className="block w-full"
         style={{ height: HEIGHT }}
         role="img"
-        aria-label={`Seats–votes curve for ${plan.name}. At ${Math.round(vote * 100)} percent of the vote party A wins ${seatsNow} seats; it needs ${Number.isNaN(needed) ? 'more than 70' : Math.round(needed * 100)} percent for a majority.`}
+        aria-label={`Seats–votes curve for ${plan.name}. At ${Math.round(vote * 100)} percent of the vote party A wins ${seatsNow} seats; it needs just over ${pct(needA)} percent for a majority of seats, and party B just over ${pct(needB)} percent.`}
       />
       <DemoControls>
         <OptionGroup aria-label="Map" options={PLAN_PRESETS.map((p) => ({ value: p.id, label: p.name }))} value={planId} onValueChange={setPlanId} />
         <LabeledSlider label="Party A’s statewide vote (uniform swing)" value={vote} displayValue={`${(vote * 100).toFixed(1)}%`} min={0.3} max={0.7} step={0.005} tone="amber" onValueChange={setVote} />
-        <DemoCallout tone={Math.abs(bias) >= 1 ? 'rose' : 'indigo'}>
-          With an even 50–50 vote, this map gives party A {seatsAtHalf} of {DISTRICTS} seats
-          {bias > 0 ? ', a head start for A' : bias < 0 ? ', a head start for B' : ''}. Party A needs{' '}
-          {Number.isNaN(needed) ? 'more than 70%' : `about ${Math.round(needed * 100)}%`} of the vote to win a majority of seats. On a symmetric map
-          each party would need just over half.
+        <DemoCallout tone={headStart ? 'rose' : 'indigo'}>
+          With an even 50–50 vote, this map gives party A {seatsAtHalf} of {DISTRICTS} seats. To win a majority of seats, party A needs just over{' '}
+          {pct(needA)}% of the statewide vote and party B just over {pct(needB)}%{headStart ? `, a head start for ${headStart}` : ''}. On a
+          symmetric map each party would need just over half.
+          {planId === 'favour-b' && (
+            <>
+              {' '}
+              This map is a “dummymander”. At {pct(BASE)}% for A it spends B’s votes efficiently and gives B {DISTRICTS - seatsAtBase} of{' '}
+              {DISTRICTS} seats, but every district is close, so a swing of about {pct(needA - BASE)} points hands A {seatsAfterSwing} of them.
+            </>
+          )}
+          {planId === 'blocks' && (
+            <>
+              {' '}
+              Even these party-blind lines tilt toward B, because A’s voters live packed into one town. Geography alone can do some of a
+              gerrymanderer’s work.
+            </>
+          )}
         </DemoCallout>
         <DemoNote>
           Uniform swing adds the same number of percentage points to party A in every district. It is the standard simple model for

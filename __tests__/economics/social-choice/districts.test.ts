@@ -8,6 +8,8 @@ import {
   efficiencyGap,
   isContiguous,
   isLegalPlan,
+  majorityHeadStart,
+  majorityThreshold,
   parsePlan,
   recomStep,
   seats,
@@ -58,6 +60,36 @@ describe('districting', () => {
     expect(seatsAtVoteShare(shares, 0.475, 0.53)).toBe(3);
     expect(seatsAtVoteShare(shares, 0.475, 0.425)).toBe(1.5);
     expect(districtShares([{ a: 3, b: 1, size: 4 }])).toEqual([0.75]);
+  });
+
+  const sharesOf = (id: string) => districtShares(districtTallies(VOTERS, preset(id)));
+  const BASE = 0.44;
+
+  it('finds the vote share each party needs for a majority of seats', () => {
+    // the map drawn for A: A keeps three seats down to 29%, so B needs 71%
+    expect(majorityThreshold(sharesOf('favour-a'), BASE, 0)).toBeCloseTo(0.29, 9);
+    expect(majorityThreshold(sharesOf('favour-a'), BASE, 1)).toBeCloseTo(0.71, 9);
+    expect(seatsAtVoteShare(sharesOf('favour-a'), BASE, 0.295)).toBe(3);
+    expect(seatsAtVoteShare(sharesOf('favour-a'), BASE, 0.285)).toBeLessThan(2.5);
+    // compact blocks: 54% for A, 46% for B
+    expect(majorityThreshold(sharesOf('blocks'), BASE, 0)).toBeCloseTo(0.54, 9);
+    expect(majorityThreshold(sharesOf('blocks'), BASE, 1)).toBeCloseTo(0.46, 9);
+  });
+
+  it('says which party gets a head start', () => {
+    expect(majorityHeadStart(sharesOf('favour-a'), BASE)).toBe('A');
+    // party-blind blocks still tilt to B, because A's voters are packed in one town
+    expect(majorityHeadStart(sharesOf('blocks'), BASE)).toBe('B');
+    // the cracked map is nearly symmetric around 50%: A needs 49%, B 51%
+    expect(majorityHeadStart(sharesOf('favour-b'), BASE)).toBeNull();
+  });
+
+  it('makes the map drawn for B a dummymander', () => {
+    const shares = sharesOf('favour-b');
+    // all five seats for B at 44%, but every district is within five points
+    expect(seatsAtVoteShare(shares, BASE, BASE)).toBe(0);
+    expect(majorityThreshold(shares, BASE, 0)).toBeCloseTo(0.49, 9);
+    expect(seatsAtVoteShare(shares, BASE, 0.495)).toBe(4);
   });
 
   it('keeps plans legal along the ReCom chain', () => {

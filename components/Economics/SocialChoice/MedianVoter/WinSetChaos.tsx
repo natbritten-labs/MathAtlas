@@ -199,8 +199,9 @@ export function WinSetChaos() {
         </div>
         <DemoCallout>
           {message ? `${message} ` : ''}
-          Wherever the status quo sits, the petals are never empty: some majority always prefers a change. So majority rule has no resting
-          point, and a chain of winning votes can lead from any policy to any other. Whoever controls the order of votes controls the outcome.
+          Unless the voters are perfectly symmetric, the petals are never empty wherever the status quo sits: some majority always prefers a
+          change. So majority rule has no resting point, and a chain of winning votes can lead from any policy to any other. Whoever controls
+          the order of votes controls the outcome.
         </DemoCallout>
         <div className="flex flex-wrap gap-2">
           <ActionButton primary onClick={runTour} disabled={touring}>
