@@ -89,6 +89,12 @@ export function TigerAccounting() {
         <DemoCallout>
           {!r ? (
             <>No Penn World Table data for this country and period.</>
+          ) : r.tfp < 0 && r.output > 0 ? (
+            <>
+              {r.name}’s output per worker grew {pct(r.output, 1)} a year over {per.label}, and all of it, and more, came from capital ({pct(r.fromCapital, 1)}) and
+              schooling ({pct(r.fromHuman, 1)}): measured TFP fell, by {pct(-r.tfp, 1)} a year. This is the extreme of Alwyn Young’s finding for Singapore:
+              growth by perspiration, which Paul Krugman’s “The Myth of Asia’s Miracle” (1994) argued would slow as the returns to capital fell.
+            </>
           ) : share < 0.25 ? (
             <>
               {r.name}’s output per worker grew {pct(r.output, 1)} a year over {per.label}, but only {pct(r.tfp, 1)} of that, {Math.round(share * 100)}%, was TFP.

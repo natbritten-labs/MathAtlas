@@ -55,7 +55,14 @@ export function QuantityQuality() {
   );
 
   let message: React.ReactNode;
-  if (p.wage < threshold) {
+  if (r.timeShare === 0) {
+    message = (
+      <>
+        At a wage of {num(p.wage, 1)} the family needs all of its time just to eat, so it can afford no children at all. Raise the wage above{' '}
+        {num(p.subsistence, 1)} and fertility starts to rise with income: the Malthusian regime.
+      </>
+    );
+  } else if (p.wage < threshold) {
     message = (
       <>
         Below a wage of {num(threshold, 2)} the family needs most of its time just to eat, so a higher wage frees time for children: fertility rises

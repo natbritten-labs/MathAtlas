@@ -113,7 +113,7 @@ export function FertilityAndIncome() {
             <>
               In {year}, a country with 10% higher income had on average about {num(Math.abs((el?.slope ?? 0) * 10), 1)}% fewer births per woman, and
               income alone accounts for {Math.round((el?.r2 ?? 0) * 100)}% of the variation. {below} countries were below the replacement rate of 2.1.
-              {yi > 0 ? ' Slide back to 1990 and watch the whole cloud drift down: fertility fell at every level of income.' : ' Slide forward and watch the whole cloud sink.'}
+              {yi > 0 ? ' Slide back to 1990 and forward again: the whole cloud drifts down over time, because fertility fell at every level of income.' : ' Slide forward and watch the whole cloud sink.'}
             </>
           ) : (
             <>

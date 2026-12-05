@@ -59,8 +59,13 @@ export function ClimateDamages() {
           {p.damage === 'level' ? (
             <>
               With level damages from the DICE-2016R function, {num(last.temperature, 1)}°C of warming costs {pct(loss, 1)} of 2100 income, and people are
-              still {num(last.withDamage, 1)} times richer than today. In this view climate change is costly but small next to growth, which is why
+              {last.withDamage >= 1.05 ? <>still {num(last.withDamage, 1)} times richer than today</> : last.withDamage >= 0.995 ? <>only about as rich as today, because growth is so slow</> : <>poorer than today, at {num(last.withDamage, 2)} times today’s income, because the damages outweigh such slow growth</>}. In this view climate change is costly but small next to growth, which is why
               Nordhaus’s models favoured gradual action. Switch to growth damages to see the case for alarm.
+            </>
+          ) : loss < 0.0005 ? (
+            <>
+              With {p.warming === 0 ? 'no further warming' : 'no growth lost per degree'}, growth damages cost nothing: income in 2100 is the same as on the no-damage path. Raise
+              {p.warming === 0 ? ' the warming' : ' the growth lost per °C'} to see the losses compound.
             </>
           ) : (
             <>
