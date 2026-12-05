@@ -82,7 +82,9 @@ export function CompoundingRace() {
   const ratio = y0Rich / y0Poor;
   const behind = y0Poor < y0Rich;
   let verdict: React.ReactNode;
-  if (!behind) {
+  if (y0Poor === y0Rich) {
+    verdict = <>The chaser and the leader start level, so there is no gap to close. Choose two different countries.</>;
+  } else if (!behind) {
     verdict = <>{MPD_BENCHMARKS[poorCode].name} is already richer than {MPD_BENCHMARKS[richCode].name}, so there is nothing to catch. Swap the two countries to race from behind.</>;
   } else if (!Number.isFinite(years)) {
     verdict = (
@@ -122,7 +124,7 @@ export function CompoundingRace() {
           <DemoStat value={money(y0Poor)} label={`${MPD_BENCHMARKS[poorCode].name}, 2022`} />
           <DemoStat value={money(y0Rich)} label={`${MPD_BENCHMARKS[richCode].name}, 2022`} />
           <DemoStat value={`${ratio.toFixed(1)}×`} label="gap today" />
-          <DemoStat value={Number.isFinite(years) ? (years === 0 ? 'already ahead' : `${Math.round(years)} yr`) : 'never'} label="years to catch up" tone="emerald" />
+          <DemoStat value={Number.isFinite(years) ? (years === 0 ? (y0Poor === y0Rich ? 'level' : 'already ahead') : `${Math.round(years)} yr`) : 'never'} label="years to catch up" tone="emerald" />
         </div>
         <DemoCallout>{verdict}</DemoCallout>
         <div className="flex flex-wrap items-center gap-3">

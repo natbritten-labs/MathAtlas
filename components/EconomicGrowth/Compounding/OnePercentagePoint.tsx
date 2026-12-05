@@ -3,9 +3,8 @@
 import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { useCanvas } from '@/components/Calculus/shared/plot';
-import { MPD_BENCHMARKS } from '@/lib/economic-growth/data/maddison';
-import { benchmark, seriesPoints } from '@/lib/economic-growth/series';
-import { compound, counterfactual } from '@/lib/economic-growth/compound';
+import { seriesPoints } from '@/lib/economic-growth/series';
+import { compound, counterfactual, nearestIncome2022, richest2022 } from '@/lib/economic-growth/compound';
 import { TINY_FONT, countryColor, drawScreenText, frame, legend, line, money, pct } from '../shared/chart';
 import { legendSpace } from '../Compounding/legendSpace';
 import { mpdSourcesFor } from '@/lib/economic-growth/data/maddison-sources';
@@ -20,21 +19,6 @@ import { mpdSourcesFor } from '@/lib/economic-growth/data/maddison-sources';
 const HEIGHT = 330;
 const ALT = '#fde68a';
 
-function closestCountry(value: number): { name: string; value: number } {
-  let best = { name: '—', value: 0 };
-  let bd = Infinity;
-  for (const [code, c] of Object.entries(MPD_BENCHMARKS)) {
-    const v = benchmark(code, 2022);
-    if (v == null || code === 'USA' || (c.pop[11] ?? 0) < 1000) continue;
-    const d = Math.abs(Math.log(v / value));
-    if (d < bd) {
-      bd = d;
-      best = { name: c.name, value: v };
-    }
-  }
-  return best;
-}
-
 export function OnePercentagePoint() {
   const [delta, setDelta] = useState(-1);
   const us = useMemo(() => seriesPoints('USA').filter((p) => p.year >= 1870), []);
@@ -42,7 +26,8 @@ export function OnePercentagePoint() {
   const v1 = us[us.length - 1].value;
   const T = 2022 - 1870;
   const { rate, value } = counterfactual(v0, v1, T, delta / 100);
-  const twin = closestCountry(value);
+  const twin = nearestIncome2022(value);
+  const richest = richest2022();
 
   const { canvasRef } = useCanvas(
     (ctx, width, height) => {
@@ -88,12 +73,13 @@ export function OnePercentagePoint() {
             <>
               Growing {Math.abs(delta).toFixed(1)} points slower each year, from {pct(rate, 1)} to {pct(rate + delta / 100, 1)}, the United States would
               have ended at {money(value)} per person in 2022, about the income of {twin.name} today ({money(twin.value)}). A difference too small to
-              notice in any one year compounds into the difference between a rich country and a poor one.
+              notice in any one year {value < v1 / 4 ? 'compounds into the difference between a rich country and a poor one.' : `still costs ${pct(1 - value / v1, 0)} of today’s income.`}
             </>
           ) : (
             <>
               Growing {delta.toFixed(1)} points faster every year, the United States would now have {money(value)} per person,{' '}
-              {(value / v1).toFixed(1)} times its actual income and far beyond any country on earth. That is why growth economists care so much about
+              {(value / v1).toFixed(1)} times its actual income and{' '}
+              {value > richest.value ? 'far beyond any country on earth' : `about the income of ${twin.name} today (${money(twin.value)})`}. That is why growth economists care so much about
               tenths of a percentage point.
             </>
           )}
