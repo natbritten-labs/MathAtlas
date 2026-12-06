@@ -85,7 +85,7 @@ export function ExpectationsFit() {
           {best >= 0.7
             ? `For ${a}–${to} the data prefer λ near ${fmt(best, 2)}: people expected inflation to stay where it had just been. Once that is subtracted, high unemployment does lower inflation; the curve was hidden by moving expectations, as Friedman and Phelps said.`
             : best <= 0.3
-              ? `For ${a}–${to} the best fit has λ near ${fmt(best, 2)}: expectations stayed anchored close to 2% whatever happened last year. Credibility won by the Fed after Volcker means a burst of inflation no longer feeds into the next year’s expectations.`
+              ? `For ${a}–${to} the best fit has λ near ${fmt(best, 2)}: expectations stayed anchored close to 2% whatever happened last year. Credibility won by the Fed after Volcker means a burst of inflation no longer feeds into the next year’s expectations.${scan[bestK].r2 < 0.15 ? ` Even so, the gap explains only ${fmt(scan[bestK].r2 * 100, 0)}% of the surprises: the curve has also become very flat.` : ''}`
               : `For ${a}–${to} the best λ is ${fmt(best, 2)}: expectations were partly anchored, partly backward-looking.`}{' '}
           {Math.abs(lambda - best) > 0.3 ? `Your λ of ${fmt(lambda, 2)} fits less well; click the right chart to try others.` : ''}
         </DemoCallout>

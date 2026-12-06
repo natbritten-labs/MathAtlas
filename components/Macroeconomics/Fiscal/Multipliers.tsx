@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
 import { ECON } from '@/components/shared/economicsPalette';
 import { multiplierRounds, stimulusEffect, type MultiplierSettings } from '@/lib/macroeconomics/fiscal';
-import { fmt, signed } from '../shared/chart';
+import { fmt, intLabel, signed } from '../shared/chart';
 import { TimeChart } from '../shared/TimeChart';
 
 /**
@@ -38,10 +38,10 @@ export function Multipliers() {
       <TimeChart
         lines={lines}
         xRange={[1, 15]}
-        includeZero
+        yRange={[Math.min(0, ...rounds), Math.max(e.output, first, 1) * 1.45]}
         xLabel="Round of spending"
         yLabel="Billions of dollars"
-        xFormat={(v) => fmt(v, 0)}
+        xFormat={intLabel}
         recessions={false}
         hLines={[{ y: e.output, color: ECON.counterfactual, label: `total ${fmt(e.output, 0)}` }]}
         hoverLabel={(x) => `round ${Math.round(x)}`}

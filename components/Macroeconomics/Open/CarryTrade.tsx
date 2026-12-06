@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { ECON } from '@/components/shared/economicsPalette';
 import { carryTrade, uipDepreciation } from '@/lib/macroeconomics/open';
-import { fmt, signed } from '../shared/chart';
+import { fmt, intLabel, signed } from '../shared/chart';
 import { TimeChart } from '../shared/TimeChart';
 
 /**
@@ -50,7 +50,7 @@ export function CarryTrade() {
         yRange={[0, yMax]}
         xLabel="Years"
         yLabel="Value of $100 staked"
-        xFormat={(v) => fmt(v, 0)}
+        xFormat={intLabel}
         recessions={false}
         hLines={[{ y: 100, color: 'rgba(226,232,240,0.35)', label: 'stake' }]}
         hoverLabel={(x) => `year ${fmt(x, 1)}`}
@@ -66,7 +66,11 @@ export function CarryTrade() {
           <DemoStat value={`${losers} / ${RUNS}`} label={`runs that lost money (worst month ${fmt(worstMonth, 0)}%)`} alarming={losers > RUNS / 3} />
         </div>
         <DemoCallout>
-          {parity >= 0.95
+          {target <= funding
+            ? `Here you borrow at ${fmt(funding, 1)}% and invest at only ${fmt(target, 1)}%, so the trade pays interest instead of collecting it; parity predicts the currency you buy should rise to compensate. The median run ends ${signed(median, 0)}%. A carry trade runs the other way: borrow where rates are low.`
+            : parity > 1.05
+            ? `If the target currency falls ${fmt(parity * 100, 0)}% as much as parity predicts, its fall more than cancels the interest gap, and the carry trade loses on average: the median run ends ${signed(median, 0)}%.`
+            : parity >= 0.95
             ? `With parity holding fully, the target currency falls ${fmt(uip, 1)}% a year on average, exactly cancelling the interest gap. The carry trade earns nothing on average, just risk. This is uncovered interest parity, and on average it fails in the data.`
             : `If the target currency falls only ${fmt(parity * 100, 0)}% as much as parity predicts, borrowing at ${fmt(funding, 1)}% to invest at ${fmt(target, 1)}% earns a steady premium: the median run ends ${signed(median, 0)}%. ${crash > 0 ? `But crashes, here a ${fmt(crash, 1)}% chance each month of a 15% drop, wipe out years of gains at once. Carry trades “go up by the stairs and down by the elevator”; in 2008 the Australian dollar lost nearly half its value against the yen between July and October.` : 'With no crash risk this looks like free money, which is why the crash risk matters.'}`}
         </DemoCallout>
@@ -83,7 +87,7 @@ export function CarryTrade() {
           <LabeledSlider label="Monthly crash chance" value={crash} displayValue={`${fmt(crash, 1)}%`} min={0} max={5} step={0.1} onValueChange={setCrash} tone="rose" />
         </div>
         <DemoNote>
-          Simulated, unleveraged: each month earns the interest gap plus the currency’s move (drift = −parity × gap, plus noise and
+          An illustration of the theory, not a trading strategy or investment advice. Simulated, unleveraged: each month earns the interest gap plus the currency’s move (drift = −parity × gap, plus noise and
           occasional 15% crashes). Uncovered interest parity: expected depreciation = (1 + i)/(1 + i*) − 1. Eugene Fama (1984) found
           high-interest currencies tended, if anything, to rise.
         </DemoNote>

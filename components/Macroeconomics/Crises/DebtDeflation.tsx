@@ -6,7 +6,7 @@ import { ECON } from '@/components/shared/economicsPalette';
 import { CPI_NSA_M } from '@/lib/macroeconomics/data/prices';
 import { debtDeflation } from '@/lib/macroeconomics/crises';
 import { annualAverage, valueAt } from '@/lib/macroeconomics/series';
-import { fmt, signed } from '../shared/chart';
+import { fmt, intLabel, signed } from '../shared/chart';
 import { TimeChart } from '../shared/TimeChart';
 
 /**
@@ -46,7 +46,7 @@ export function DebtDeflation() {
         yRange={[0, Math.max(160, Math.ceil(Math.max(...path.debtToIncome, ...path.realDebt) / 20) * 20)]}
         xLabel="Years"
         yLabel="Index, start = 100"
-        xFormat={(v) => fmt(v, 0)}
+        xFormat={intLabel}
         recessions={false}
         hLines={[{ y: 100, color: 'rgba(226,232,240,0.3)' }]}
         hoverLabel={(x) => `year ${fmt(x, 1)}`}
@@ -62,7 +62,7 @@ export function DebtDeflation() {
         </div>
         <DemoCallout>
           {inflation < 0
-            ? `The debtor paid back ${fmt(100 - nominalDebt, 0)} of every 100 dollars owed, yet the debt now takes ${fmt(burden, 0)}% of income instead of 100%${real > 100 ? `, and its real value has risen ${fmt(real - 100, 0)}%` : ''}. With prices falling ${fmt(-inflation, 1)}% a year, a ${fmt(nominal, 0)}% loan carries a real rate of ${fmt(path.realRate[0], 1)}%. Fisher (Econometrica, 1933): “the more the debtors pay, the more they owe.” Distressed sales push prices down further, and the spiral feeds itself.`
+            ? `${nominalDebt < 99.5 ? `The debtor paid back ${fmt(100 - nominalDebt, 0)} of every 100 dollars owed, yet` : nominalDebt <= 100.5 ? 'The debtor kept up every payment, so the dollars owed never grew, yet' : `Payments did not cover the interest, so the dollars owed grew to ${fmt(nominalDebt, 0)}, and`} the debt now takes ${fmt(burden, 0)}% of income instead of 100%${real > 100 ? `, and its real value has risen ${fmt(real - 100, 0)}%` : ''}. With prices falling ${fmt(-inflation, 1)}% a year, a ${fmt(nominal, 0)}% loan carries a real rate of ${fmt(path.realRate[0], 1)}%. Fisher (Econometrica, 1933): “the more the debtors pay, the more they owe.” Distressed sales push prices down further, and the spiral feeds itself.`
             : inflation > 2
               ? `Inflation of ${fmt(inflation, 1)}% erodes the debt: its real value falls to ${fmt(real, 0)} and the burden to ${fmt(burden, 0)}% of income. This is the reverse of debt deflation, and why borrowers gained from the inflation of the 1970s while lenders lost.`
               : `With prices roughly stable, the burden changes only through repayment, interest and income growth: ${fmt(burden, 0)}% of income after ${YEARS} years.`}{' '}

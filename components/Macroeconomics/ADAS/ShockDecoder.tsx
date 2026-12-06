@@ -35,7 +35,7 @@ const NOTES: Record<number, string> = {
   2009: 'The Great Recession: demand collapsed after the financial crisis.',
   2020: 'Pandemic lockdowns hit supply and demand at once.',
   2021: 'Reopening, stimulus and supply bottlenecks.',
-  2022: 'Energy prices spiked after Russia invaded Ukraine.',
+  2022: 'Energy prices spiked after Russia invaded Ukraine, but core inflation and the gap barely moved from their 2021 highs, so this crude rule cannot settle it.',
   2023: 'Supply chains healed: inflation fell while output held up, the “immaculate disinflation”.',
 };
 
