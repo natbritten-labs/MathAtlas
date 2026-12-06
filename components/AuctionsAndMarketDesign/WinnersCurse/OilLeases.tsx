@@ -3,7 +3,7 @@
 import { useRef, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { drawScreenText, useCanvas } from '@/components/Calculus/shared/plot';
-import { FONT, TINY, panel, series, yTicks } from '@/components/EmergentEconomies/shared/sim';
+import { FONT, panel, series, yTicks } from '@/components/EmergentEconomies/shared/sim';
 import { breakEvenShade, drawLease, settleLease, type ReaderLease } from '@/lib/auctions-and-market-design/common-value';
 import { mulberry32 } from '@/lib/auctions-and-market-design/random';
 import { INK } from '../shared/ink';
