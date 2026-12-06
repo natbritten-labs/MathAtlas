@@ -62,7 +62,7 @@ export function AutomatedResearch() {
           <DemoStat value={g50 != null ? pct(g50, 1) : '> 30%'} label="growth in year 50" tone="violet" />
           <DemoStat value={g100 != null ? pct(g100, 1) : '> 30%'} label="growth in year 100" />
           <DemoStat value={pct(base.rows[base.rows.length - 1].growth, 1)} label="without automation, year 150" />
-          <DemoStat value={run.explodedAt != null ? `year ${Math.round(run.explodedAt)}` : 'never'} label="growth passes 30% a year" alarming={run.explodedAt != null} />
+          <DemoStat value={run.explodedAt != null ? `year ${Math.round(run.explodedAt)}` : longRun.explosive ? `after year ${T}` : 'never'} label="growth passes 30% a year" alarming={run.explodedAt != null} />
         </div>
         <DemoCallout>
           {run.explodedAt != null ? (

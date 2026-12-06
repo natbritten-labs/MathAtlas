@@ -90,11 +90,19 @@ export function ConditionalConvergence() {
   const halfLife = fit?.halfLife ?? Infinity;
 
   let verdict: React.ReactNode;
-  if (on.length === 0) {
+  if (on.length === 0 && beta < 0 && t < -2) {
     verdict = (
       <>
-        With no controls this is the unconditional picture: slope {(beta * 100).toFixed(2)} (t = {t.toFixed(1)}). Poorer countries do not systematically grow
-        faster. But the Solow model never predicted that they would: it says each country converges to its own steady state. Switch on the controls that set
+        With no controls, over {period.label} the slope is already negative: {(beta * 100).toFixed(2)} (t = {t.toFixed(1)}). In recent decades poorer
+        countries have grown faster on average: the unconditional convergence that Kremer, Willis and You documented. Over 1960–2019 the slope is
+        much weaker. Switch on the controls to compare countries with similar steady states.
+      </>
+    );
+  } else if (on.length === 0) {
+    verdict = (
+      <>
+        With no controls this is the unconditional picture: slope {(beta * 100).toFixed(2)} (t = {t.toFixed(1)}). Over {period.label}, poorer countries do not
+        clearly grow faster. But the Solow model never predicted that they would: it says each country converges to its own steady state. Switch on the controls that set
         that steady state.
       </>
     );

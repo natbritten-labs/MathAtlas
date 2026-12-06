@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { pointerPos, useCanvas } from '@/components/Calculus/shared/plot';
 import { MPD_BENCHMARKS, MPD_BENCHMARK_YEARS, MPD_REGIONS } from '@/lib/economic-growth/data/maddison';
@@ -25,18 +25,13 @@ function quantile(sorted: number[], q: number): number {
 export function RichestAndPoorest() {
   const [yi, setYi] = useState(MPD_BENCHMARK_YEARS.length - 1);
   const [hover, setHover] = useState<string | null>(null);
+  // where each dot was drawn, for hit testing in two dimensions
+  const dotsRef = useRef<{ code: string; x: number; y: number }[]>([]);
   const year = MPD_BENCHMARK_YEARS[yi];
   const rows = useMemo(() => ranking(year), [year]);
   const values = rows.map((r) => r.value).sort((a, b) => a - b);
   const p90 = quantile(values, 0.9);
   const p10 = quantile(values, 0.1);
-
-  // lay the dots out in a beeswarm: one row per region
-  const layout = (width: number) => {
-    const f = { left: 150, right: width - 16 };
-    const X = (v: number) => f.left + ((Math.log(v) - Math.log(300)) / (Math.log(200000) - Math.log(300))) * (f.right - f.left);
-    return { X, ...f };
-  };
 
   const { canvasRef } = useCanvas(
     (ctx, width, height) => {
@@ -55,7 +50,8 @@ export function RichestAndPoorest() {
       MPD_REGIONS.forEach((name, r) => {
         drawScreenText(ctx, name, fr.left - 8, fr.top + rowH * (r + 0.5), { color: MPD_REGION_COLORS[r], align: 'right', baseline: 'middle', font: TINY_FONT });
       });
-      const placed: { x: number; y: number }[] = [];
+      const placed: { code: string; x: number; y: number }[] = [];
+      dotsRef.current = placed;
       for (const row of rows) {
         const reg = MPD_BENCHMARKS[row.code].region;
         const x = fr.X(row.value);
@@ -74,7 +70,7 @@ export function RichestAndPoorest() {
           }
           if (hits === 0) break;
         }
-        placed.push({ x, y });
+        placed.push({ code: row.code, x, y });
         const sel = row.code === hover;
         ctx.beginPath();
         ctx.arc(x, y, sel ? 5 : 3.2, 0, 2 * Math.PI);
@@ -112,15 +108,14 @@ export function RichestAndPoorest() {
         role="img"
         aria-label={`Incomes of ${rows.length} countries in ${year}; richest ${richest?.name}, poorest ${poorest?.name}.`}
         onPointerMove={(e) => {
-          const [px] = pointerPos(e);
-          const { X } = layout(e.currentTarget.clientWidth);
+          const [px, py] = pointerPos(e);
           let best: string | null = null;
           let bd = 8;
-          for (const r of rows) {
-            const d = Math.abs(X(r.value) - px);
-            if (d < bd) {
-              bd = d;
-              best = r.code;
+          for (const d of dotsRef.current) {
+            const dist = Math.hypot(d.x - px, d.y - py);
+            if (dist < bd) {
+              bd = dist;
+              best = d.code;
             }
           }
           setHover(best);
