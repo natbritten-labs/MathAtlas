@@ -15,7 +15,7 @@ export interface Technique {
   energy: number;
 }
 
-export const TRADITIONAL: Technique = { labour: 10, capital: 1, energy: 0 };
+const TRADITIONAL: Technique = { labour: 10, capital: 1, energy: 0 };
 export const MACHINE: Technique = { labour: 3, capital: 6, energy: 4 };
 
 export interface Prices {
@@ -24,7 +24,7 @@ export interface Prices {
   energy: number;
 }
 
-export function unitCost(t: Technique, p: Prices): number {
+function unitCost(t: Technique, p: Prices): number {
   return t.labour * p.wage + t.capital * p.capital + t.energy * p.energy;
 }
 
