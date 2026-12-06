@@ -87,7 +87,7 @@ export function CarryTrade() {
           <LabeledSlider label="Monthly crash chance" value={crash} displayValue={`${fmt(crash, 1)}%`} min={0} max={5} step={0.1} onValueChange={setCrash} tone="rose" />
         </div>
         <DemoNote>
-          An illustration of the theory, not a trading strategy or investment advice. Simulated, unleveraged: each month earns the interest gap plus the currency’s move (drift = −parity × gap, plus noise and
+          An illustration of the theory, not a trading strategy or investment advice. Simulated, unleveraged: each month earns the interest gap plus the currency’s move (an average move, crashes included, of −parity × gap, plus noise and
           occasional 15% crashes). Uncovered interest parity: expected depreciation = (1 + i)/(1 + i*) − 1. Eugene Fama (1984) found
           high-interest currencies tended, if anything, to rise.
         </DemoNote>

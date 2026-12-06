@@ -17,7 +17,8 @@ import { TimeChart, seriesPts } from '../shared/TimeChart';
  * in inflation. Pick a disinflation, or drag the window anywhere.
  */
 
-const END = Math.floor(endYear(UNEMPLOYMENT_Q) * 4) / 4;
+// the last quarter with unemployment and both inflation measures published
+const END = Math.floor(Math.min(...[UNEMPLOYMENT_Q, inflation4q('cpi'), inflation4q('corePce')].map(endYear)) * 4) / 4 - 0.25;
 const EPISODES = [
   { label: 'Volcker, 1980–85', from: 1980, to: 1985 },
   { label: '1990–94', from: 1990.75, to: 1994.75 },

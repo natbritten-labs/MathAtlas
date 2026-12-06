@@ -46,7 +46,9 @@ export interface CarrySettings {
 export function carryTrade(s: CarrySettings) {
   const rng = mulberry32(s.seed);
   const gap = (s.targetRate - s.fundingRate) / 12;
-  const drift = -s.parity * gap;
+  // `parity` sets the average move including crashes, so between crashes
+  // the currency drifts up by enough to offset their expected loss
+  const drift = -s.parity * gap + (s.crashChance / 100) * s.crashSize;
   const vol = s.volatility / Math.sqrt(12);
   let wealth = 100;
   const path = [wealth];

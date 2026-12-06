@@ -35,7 +35,7 @@ import {
   twoQuarterSignalDates,
 } from '@/lib/macroeconomics/cycles';
 import { REAL_GDP_Q } from '@/lib/macroeconomics/data/national-accounts';
-import { UNEMPLOYMENT_M } from '@/lib/macroeconomics/data/labour';
+import { UNEMPLOYMENT_M, UNEMPLOYMENT_Q } from '@/lib/macroeconomics/data/labour';
 import {
   broadMoney,
   centralBankBuys,
@@ -77,7 +77,8 @@ import { barroGordonOutcomes, bestResponse, fedScore, initialFedState, sacrifice
 import { debtDecomposition, debtPath, rMinusG, stabilisingPrimary, steadyDebt, yearsTo } from '@/lib/macroeconomics/debt';
 import { debtDeflation, fromPeak, hasData, summarise } from '@/lib/macroeconomics/crises';
 import { carryTrade, trinity, uipDepreciation, uipSpot } from '@/lib/macroeconomics/open';
-import { valueAt } from '@/lib/macroeconomics/series';
+import { endYear, valueAt } from '@/lib/macroeconomics/series';
+import { inflation4q } from '@/lib/macroeconomics/policy';
 
 describe('national accounts', () => {
   it('measures GDP by spending and by income, with a small statistical discrepancy', () => {
@@ -618,5 +619,21 @@ describe('the open economy', () => {
     const broken = trinity({ regime: 'controls', foreignRise: 3, homeRateChange: 0, reserves: 2, controls: 0 });
     expect(broken.pegBroken).toBe(true);
     expect(broken.depreciation).toBeGreaterThan(0);
+  });
+});
+
+describe('review fixes', () => {
+  it('a carry trade breaks even on average when parity holds, even with crash risk', () => {
+    const base = { fundingRate: 0.5, targetRate: 6.5, volatility: 10, parity: 1, crashChance: 2, crashSize: 15, months: 120 };
+    let total = 0;
+    const runs = 400;
+    for (let k = 0; k < runs; k++) total += Math.log(carryTrade({ ...base, seed: k }).path.at(-1)! / 100);
+    // mean monthly log return should be near zero (volatility drag only)
+    expect(Math.abs(total / runs / 120)).toBeLessThan(0.0015);
+  });
+
+  it('the sacrifice ratio is finite at the last published quarter', () => {
+    const END = Math.floor(Math.min(...[UNEMPLOYMENT_Q, inflation4q('cpi'), inflation4q('corePce')].map(endYear)) * 4) / 4 - 0.25;
+    for (const m of ['cpi', 'corePce'] as const) expect(Number.isFinite(sacrificeRatio(2022.5, END, m).inflationEnd)).toBe(true);
   });
 });
