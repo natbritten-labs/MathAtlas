@@ -41,7 +41,7 @@ const PAIRS: Record<Pair, { s: Series; label: string; unit: string; digits: numb
       { x: 1985 + 8 / 12, label: 'Plaza Accord' },
       { x: 2011 + 9 / 12, label: 'yen record high' },
       { x: 2013 + 3 / 12, label: 'Abenomics QE' },
-      { x: 2024 + 6 / 12, label: 'yen at a 38-year low' },
+      { x: 2024 + 6 / 12, label: 'yen at a 38-year low (2024)' },
     ],
   },
   cny: {
@@ -89,6 +89,7 @@ export function ExchangeRates() {
   return (
     <DemoFrame>
       <TimeChart
+        legend={false}
         lines={lines}
         xRange={[startYear(p.s), endYear(p.s)]}
         yLabel={p.unit}
@@ -120,7 +121,7 @@ export function ExchangeRates() {
             : pair === 'gbp'
               ? 'On Black Wednesday, 16 September 1992, Britain spent billions of pounds of reserves and raised rates to 12% (and announced 15%) before giving up its place in the European exchange rate mechanism. George Soros’s fund made about $1 billion betting against the pound.'
               : pair === 'cny'
-                ? 'China held the yuan at 8.28 per dollar from 1995 to July 2005, then let it rise slowly, re-pegged in the 2008 crisis, and shocked markets with a 2% devaluation in August 2015. It manages the rate with capital controls, giving up free capital flows to keep both a steady currency and its own monetary policy.'
+                ? 'China held the yuan near 8.3 per dollar from the mid-1990s to July 2005, then let it rise slowly, re-pegged in the 2008 crisis, and shocked markets with a 2% devaluation in August 2015. It manages the rate with capital controls, giving up free capital flows to keep both a steady currency and its own monetary policy.'
                 : 'The dollar rises in global panics, even ones that start in the US: investors run to dollar assets. It jumped in late 2008, in March 2020 and again in 2022.'}
         </DemoCallout>
         <OptionGroup

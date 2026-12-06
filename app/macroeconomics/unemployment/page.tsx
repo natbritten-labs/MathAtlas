@@ -46,8 +46,9 @@ export default function UnemploymentPage() {
           </p>
           <p>
             The demo uses all three states, adding flows to and from “not in the labour force”, and solves the balance equations
-            exactly. Robert Shimer (2012) and Michael Elsby, Bart Hobijn and Ayşegül Şahin (2009) used these flows to ask what
-            drives recessions: mostly a collapse in the job-finding rate, with a short spike in job loss at the start.
+            exactly. Robert Shimer (2012) used these flows to ask what drives
+            recessions and found mostly a collapse in the job-finding rate; Michael Elsby, Bart Hobijn and Ayşegül Şahin, among
+            others, find a larger role for the spike in job losses at the start.
           </p>
           <p>
             Some unemployment never goes away. <em>Frictional</em> unemployment is the time it takes to match workers to jobs;

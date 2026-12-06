@@ -48,7 +48,7 @@ export default function PhillipsCurvePage() {
           <p>
             Through the 1960s unemployment fell from 6.7% to 3.5% and inflation rose from about 1% to about 6%, and the points
             marched up the curve. In the 1970s they left it altogether: 1975 brought unemployment of 8.5% with inflation still
-            near 7%. Phillips himself, who also built the hydraulic computer in Cycles and Chaos, had died in 1975.
+            between 7% and 9%, depending on the measure. Phillips himself, who also built the hydraulic computer in Cycles and Chaos, had died in 1975.
           </p>
         </DeepDive>
       </section>
@@ -113,7 +113,7 @@ export default function PhillipsCurvePage() {
           <li>In the 1960s US data traced a downward-sloping Phillips curve; in the 1970s it vanished into stagflation.</li>
           <li>Friedman and Phelps: the trade-off is temporary, because expected inflation shifts the curve.</li>
           <li>With backward-looking expectations, holding unemployment below its natural rate makes inflation accelerate.</li>
-          <li>Since the 1990s expectations look anchored near 2%, so the curve reappears only once they are allowed for.</li>
+          <li>Since the 1990s the data prefer expectations anchored near 2%, and the curve has been very flat: big swings in unemployment barely moved inflation.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}

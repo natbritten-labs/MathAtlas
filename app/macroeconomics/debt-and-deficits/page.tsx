@@ -100,8 +100,9 @@ export default function DebtAndDeficitsPage() {
             indefinitely without ever raising taxes.
           </p>
           <p>
-            The argument depended on r staying below g. From 2022 the 10-year yield rose above 4% and the Treasury’s net interest
-            costs approached $1 trillion a year in fiscal 2025, more than the defence budget. Whether r − g stays negative is now one of
+            The argument depended on r staying below g. From 2022 the 10-year yield rose above 4%, and in fiscal 2025 federal net
+            interest outlays reached about $970 billion, more than the $917 billion spent on national defence (Treasury, Combined
+            Statement for fiscal 2025). Whether r − g stays negative is now one of
             the central open questions in fiscal policy, and nobody knows the answer.
           </p>
         </DeepDive>

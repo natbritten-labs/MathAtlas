@@ -72,7 +72,7 @@ export function Trinity() {
       <DemoControls>
         <DemoCallout>
           {s.regime === 'peg'
-            ? `With a fixed rate and open capital markets, money flows to wherever interest is higher, so the home central bank must match the anchor’s ${fmt(s.foreignRise, 1)}-point rise or lose the peg. It gives up monetary independence: output falls ${fmt(-o.output, 1)}% whether or not the home economy needed tighter money. Hong Kong has imported US rates this way since 1983.`
+            ? `With a fixed rate and open capital markets, money flows to wherever interest is higher, so the home central bank must match the anchor’s ${fmt(s.foreignRise, 1)}-point rise or lose the peg. It gives up monetary independence: output falls ${fmt(-o.output, 1)}% whether or not the home economy needed tighter money.`
             : s.regime === 'float'
               ? `A floating currency lets the central bank choose its own rate. ${s.homeRateChange < s.foreignRise ? `Holding back while the anchor tightens, the home currency falls ${fmt(o.depreciation, 1)}%, which makes imports dearer but helps exporters.` : 'Matching or exceeding the anchor keeps the currency steady or stronger, at the cost of tighter money at home.'}`
               : o.pegBroken

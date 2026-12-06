@@ -6,7 +6,7 @@ import { ECON } from '@/components/shared/economicsPalette';
 import { FEDERAL_SURPLUS_PCT_GDP_A } from '@/lib/macroeconomics/data/fiscal';
 import { simulateStabilisers } from '@/lib/macroeconomics/fiscal';
 import { endYear, valueAt } from '@/lib/macroeconomics/series';
-import { fmt } from '../shared/chart';
+import { fmt, intLabel } from '../shared/chart';
 import { TimeChart, seriesPts } from '../shared/TimeChart';
 
 /**
@@ -14,7 +14,7 @@ import { TimeChart, seriesPts } from '../shared/TimeChart';
  * economy weakens, without anyone voting for them. The simulation hits two
  * identical economies with the same random demand shocks, one with
  * stabilisers and one without. The data view shows the federal deficit
- * widening in every recession since 1929.
+ * widening in almost every recession since 1929.
  */
 
 const QUARTERS = 120;
@@ -51,7 +51,7 @@ export function Stabilisers() {
           yRange={[-4, 4]}
           xLabel="Years"
           yLabel="Percent of GDP"
-          xFormat={(v) => fmt(v, 0)}
+          xFormat={intLabel}
           recessions={false}
           hoverLabel={(x) => `year ${fmt(x, 1)}`}
           height={290}
@@ -96,7 +96,7 @@ export function Stabilisers() {
               ))}
             </div>
             <DemoCallout>
-              The deficit widens in every recession, partly by choice (stimulus) and partly automatically. In fiscal 2009 the
+              The deficit widens in almost every recession (the exceptions, 1945 and 1953–54, came as war spending was cut), partly by choice (stimulus) and partly automatically. In fiscal 2009 the
               deficit reached {fmt(-(valueAt(FEDERAL_SURPLUS_PCT_GDP_A, 2009) ?? 0), 1)}% of GDP; in 2020,{' '}
               {fmt(-(valueAt(FEDERAL_SURPLUS_PCT_GDP_A, 2020) ?? 0), 1)}%, the largest since 1945. The deep trough of the 1940s is the
               Second World War. Notice too the deficits outside recessions since 2016: those are structural, not cyclical.

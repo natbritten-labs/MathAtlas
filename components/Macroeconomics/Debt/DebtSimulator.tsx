@@ -107,8 +107,8 @@ export function DebtSimulator() {
         <DemoNote>
           debt(t+1) = debt(t) × (1 + r)/(1 + g) − primary balance. Starts from debt held by the public in fiscal {START_YEAR} (OMB
           Table 7.1). The CBO-like preset is a rough simplification inspired by the Congressional Budget Office’s Long-Term
-          Budget Outlook (March 2025), which projected debt held by the public reaching 156% of GDP in 2055; it is not CBO’s
-          projection.
+          Budget Outlook (March 2025: 156% of GDP in 2055; the March 2026 update raised this to 175% in 2056); it is not CBO’s
+          projection. All paths are illustrations, not forecasts.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

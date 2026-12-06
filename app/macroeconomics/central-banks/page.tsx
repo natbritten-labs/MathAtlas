@@ -40,7 +40,7 @@ export default function CentralBanksPage() {
         <ReserveMarket />
         <DeepDive title="From Scarce to Ample Reserves" accentColor="blue">
           <p>
-            Before 2008 banks held only about $10–50 billion of reserves beyond what they needed, and the New York Fed’s trading
+            Before 2008 banks held only about $40–50 billion of reserves in all, barely more than the law required, and the New York Fed’s trading
             desk nudged that quantity up or down each morning to keep the funds rate near target. Quantitative easing ended that
             world. By 2014 reserves exceeded $2.5 trillion, far more than banks needed, and the demand curve was flat: adding or
             removing reserves no longer moved the rate.

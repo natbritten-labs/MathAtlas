@@ -126,6 +126,7 @@ export function CounterfactualFed() {
           {COEF.a.map((x) => fmt(x, 2)).join(', ')}) and to the gap ({fmt(COEF.b, 3)}); the gap responds to the real rate
           ({fmt(-COEF.d, 3)} per point), implying a neutral real rate of {fmt(COEF.rStar, 1)}%. A backward-looking model ignores
           how people’s expectations would change under a new rule (the Lucas critique), so treat the paths as illustrations.
+          Sources: Federal Reserve Board (FEDFUNDS), BEA (PCEPILFE, GDPC1) and CBO potential GDP (GDPPOT), via FRED.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

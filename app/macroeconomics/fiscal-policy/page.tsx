@@ -61,7 +61,7 @@ export default function FiscalPolicyPage() {
           description={
             <p>
               Two economies hit by the same shocks, one with taxes and benefits that respond to the cycle and one without. Then
-              see the US deficit swing in every recession since 1929.
+              see the US deficit widen in almost every recession since 1929.
             </p>
           }
         />
@@ -75,8 +75,8 @@ export default function FiscalPolicyPage() {
           <p>
             Economists split the deficit into a cyclical part, which would vanish if the economy were at potential, and a
             structural part, which would not. The Congressional Budget Office publishes both. Since 2016 the US has run large
-            deficits even at low unemployment, which are almost entirely structural: tax cuts and spending growth, especially on
-            Social Security, Medicare and interest, not the cycle.
+            deficits even at low unemployment. Almost all of that is structural, set by tax and spending law, including rising
+            outlays on Social Security, Medicare and interest, rather than by the cycle.
           </p>
         </DeepDive>
       </section>

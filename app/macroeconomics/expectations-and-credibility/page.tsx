@@ -46,9 +46,10 @@ export default function ExpectationsAndCredibilityPage() {
           </p>
           <p>
             The 2021–22 surge peaked at 9.1% CPI inflation in June 2022. The Fed raised rates from near zero to 5.25–5.5% by July
-            2023. Inflation fell back toward 3% with unemployment staying close to 4%, a soft landing most forecasters had
-            doubted. Economists credit healing supply chains and expectations that, unlike in the 1970s, never came unanchored.
-            Five-year expected inflation measured from Treasury bonds stayed between about 2% and 3.5% throughout.
+            2023. Inflation fell back toward 3% with unemployment staying close to 4%, an outcome widely called a soft landing
+            and one many forecasters had doubted. Economists point to healing supply chains and to expectations that, unlike in
+            the 1970s, stayed anchored: five-year expected inflation measured from Treasury bonds stayed between about 2% and
+            3.5% throughout.
           </p>
         </DeepDive>
       </section>
@@ -111,7 +112,7 @@ export default function ExpectationsAndCredibilityPage() {
       <SummaryCard title="Key Takeaways" theme="blue">
         <ul className="space-y-2 text-sm">
           <li>The sacrifice ratio divides the extra unemployment of a disinflation by the fall in inflation.</li>
-          <li>The Volcker disinflation cost several point-years of unemployment; 2022–25 cost almost none.</li>
+          <li>The Volcker disinflation cost about a point-year of extra unemployment for each point of inflation removed; 2022–25 cost almost none.</li>
           <li>Discretion produces an inflation bias with no gain in output; commitment and independence avoid it.</li>
           <li>Credibility anchors expectations, so shocks fade instead of feeding on themselves.</li>
         </ul>
