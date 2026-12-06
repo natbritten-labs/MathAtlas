@@ -140,7 +140,7 @@ export function scoreSignals(signals: readonly number[], from: number, to: numbe
  * year plus a month after the first falling quarter begins.
  */
 export const SAHM_RELEASE_MONTHS = 1;
-export const GDP_RELEASE_MONTHS = 1;
+const GDP_RELEASE_MONTHS = 1;
 
 export function sahmSignalDates(triggerMonths: readonly number[]): number[] {
   return triggerMonths.map((t) => t + SAHM_RELEASE_MONTHS / 12);
