@@ -139,3 +139,12 @@ describe('Maddison original-source credits', () => {
     expect(mpdSourcesFor(['ARG'])).toBe('');
   });
 });
+
+describe('Penn World Table level comparisons', () => {
+  it('leaves out Venezuela’s implausible PPP output after 2010 but keeps earlier years', async () => {
+    const { outputPerWorkerPPP } = await import('@/lib/economic-growth/pwt');
+    expect(outputPerWorkerPPP('VEN', 2019)).toBeNull();
+    expect(outputPerWorkerPPP('VEN', 2023)).toBeNull();
+    expect(outputPerWorkerPPP('VEN', 2010)).toBeGreaterThan(0);
+  });
+});

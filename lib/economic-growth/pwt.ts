@@ -22,8 +22,17 @@ export function outputPerWorker(code: string, year: PwtYear): number | null {
   return y != null && pop != null && emp ? (y * pop) / emp : null;
 }
 
+/**
+ * PWT 11.0's expenditure-side real GDP for Venezuela falls about sixtyfold
+ * between 2010 and 2019 (rgdpe per person from $18,518 to $302), a product of
+ * its price data during hyperinflation rather than a real fall of that size,
+ * so it is left out of level comparisons in those years.
+ */
+const IMPLAUSIBLE_PPP_LEVELS: Record<string, readonly number[]> = { VEN: [2019, 2023] };
+
 /** Real GDP per person engaged at chained PPPs (for comparing levels across countries). */
 export function outputPerWorkerPPP(code: string, year: PwtYear): number | null {
+  if (IMPLAUSIBLE_PPP_LEVELS[code]?.includes(year)) return null;
   const y = pwtValue(code, 'gdpE', year);
   const pop = pwtValue(code, 'pop', year);
   const emp = pwtValue(code, 'emp', year);
