@@ -76,6 +76,7 @@ import { CONSUMER_CHOICE_PAGES } from './consumer-choice-config';
 import { FIRMS_AND_MARKETS_PAGES } from './firms-and-markets-config';
 import { EMERGENT_ECONOMIES_PAGES } from './emergent-economies-config';
 import { SOCIAL_CHOICE_PAGES } from './social-choice-config';
+import { AUCTIONS_AND_MARKET_DESIGN_PAGES } from './auctions-and-market-design-config';
 import { ECONOMIC_GEOGRAPHY_PAGES } from './economic-geography-config';
 import { BUBBLES_AND_PANICS_PAGES } from './bubbles-and-panics-config';
 import { LEMONS_AND_SIGNALS_PAGES } from './lemons-and-signals-config';
@@ -836,6 +837,28 @@ export const MATH_MODULES = [
       'The Alabama paradox and districts you draw yourself',
     ],
     pages: SOCIAL_CHOICE_PAGES,
+  },
+  {
+    id: 'auctions-and-market-design',
+    title: 'Auctions and Market Design',
+    description: 'How to write the rules of a market so that self-interested people produce good outcomes — the four classic auctions, Vickrey and revenue equivalence, the winner’s curse, spectrum and ad auctions, stable matching, school choice and kidney exchange',
+    longDescription:
+      'Some markets are designed, and the design decides who wins and what it costs. '
+      + 'Bid against simulated rivals in four classic auctions, verify revenue equivalence over thousands of simulated auctions and then break it, '
+      + 'fall for the winner’s curse, set Myerson’s optimal reserve, get exposed in a spectrum auction, compute VCG prices, '
+      + 'step through deferred acceptance proposal by proposal, game the Boston school mechanism, '
+      + 'and let a solver find the most transplants in a kidney exchange.',
+    accentColor: 'amber',
+    features: [
+      'English, Dutch, first-price and second-price auctions against simulated bidders',
+      'Revenue equivalence verified by Monte Carlo, and broken by risk aversion and asymmetry',
+      'The winner’s curse in common-value auctions, and Myerson’s optimal reserve price',
+      'Spectrum auctions: the exposure problem and the FCC incentive auction’s reverse clock',
+      'A VCG calculator for package bids, and the generalised second-price ad auction',
+      'Deferred acceptance, school choice and the Boston mechanism, and a kidney-exchange solver',
+      'The revelation principle and the Myerson–Satterthwaite impossibility theorem',
+    ],
+    pages: AUCTIONS_AND_MARKET_DESIGN_PAGES,
   },
   {
     id: 'emergent-economies',

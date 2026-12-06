@@ -2858,6 +2858,18 @@ export function FirmsAndMarketsIcon({ className = '', size = 32 }: IconProps) {
   );
 }
 
+/** Auctions and market design: a gavel striking its block, with a rising price line */
+export function AuctionsAndMarketDesignIcon({ className = '', size = 32 }: IconProps) {
+  return (
+    <Frame size={size} className={className}>
+      <rect x="9" y="5" width="11" height="6" rx="1.5" transform="rotate(-35 14.5 8)" className="fill-amber-500/20 stroke-amber-500" strokeWidth="1.4" />
+      <path d="M 17 12 L 26 22" className="stroke-amber-400" strokeWidth="2" strokeLinecap="round" />
+      <rect x="4" y="23" width="13" height="4" rx="1" className="fill-amber-300/30 stroke-amber-300" strokeWidth="1.2" />
+      <path d="M 19 28 L 22 25 L 25 26.5 L 29 21" className="stroke-sky-400" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+    </Frame>
+  );
+}
+
 /** Emergent economies: a grid of agents sorting themselves into clusters */
 export function EmergentEconomiesIcon({ className = '', size = 32 }: IconProps) {
   const cells = ['aabbb', 'aabbb', 'aaabb', 'ab.bb', 'aaa.b'];
@@ -3028,6 +3040,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'firms-and-markets': FirmsAndMarketsIcon,
   'emergent-economies': EmergentEconomiesIcon,
   'social-choice': SocialChoiceIcon,
+  'auctions-and-market-design': AuctionsAndMarketDesignIcon,
   'economic-geography': EconomicGeographyIcon,
   'bubbles-and-panics': BubblesAndPanicsIcon,
   'lemons-and-signals': LemonsAndSignalsIcon,
