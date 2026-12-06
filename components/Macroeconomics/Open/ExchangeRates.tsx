@@ -41,7 +41,7 @@ const PAIRS: Record<Pair, { s: Series; label: string; unit: string; digits: numb
       { x: 1985 + 8 / 12, label: 'Plaza Accord' },
       { x: 2011 + 9 / 12, label: 'yen record high' },
       { x: 2013 + 3 / 12, label: 'Abenomics QE' },
-      { x: 2024 + 6 / 12, label: 'yen at a 38-year low (2024)' },
+      { x: 2024 + 6 / 12, label: 'yen passes 160 per dollar (2024)' },
     ],
   },
   cny: {
