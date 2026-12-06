@@ -49,8 +49,10 @@ export function ContinentalAxes() {
     (ctx, width, height) => {
       ctx.fillStyle = ECON.background;
       ctx.fillRect(0, 0, width, height);
-      const c = Math.max(2, Math.min((width - 40) / (W + H + 4), (height - 50) / W));
-      const ox = (width - (W + H + 4) * c) / 2;
+      // leave room on the right for the latitude labels
+      const labelW = 32;
+      const c = Math.max(2, Math.min((width - 32 - labelW) / (W + H + 4), (height - 50) / W));
+      const ox = (width - (W + H + 4) * c - labelW) / 2;
       const oy = 34;
       const draw = (times: number[][], x0: number, y0: number, label: string) => {
         times.forEach((row, r) =>

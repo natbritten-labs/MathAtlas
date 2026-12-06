@@ -95,7 +95,7 @@ export function PhaseDiagram() {
       ctx.stroke();
       ctx.setLineDash([]);
       dot(ctx, f.X(kStar), f.Y(s * Math.pow(kStar, alpha)), 4.5, ECON.price, ECON.background);
-      drawScreenText(ctx, 'k*', f.X(kStar) + 4, f.Y(Math.pow(kStar, alpha)) - 4, { color: ECON.price, baseline: 'bottom', font: TINY_FONT });
+      drawScreenText(ctx, 'k*', f.X(kStar) + 5, f.Y(Math.pow(kStar, alpha)) + 6, { color: ECON.price, baseline: 'top', font: TINY_FONT });
       dot(ctx, f.X(kShown), f.bottom, 7, ECON.text, ECON.background);
       drawScreenText(ctx, 'drag', f.X(kShown), f.bottom - 22, { color: ECON.muted, align: 'center', font: TINY_FONT });
       legend(ctx, [

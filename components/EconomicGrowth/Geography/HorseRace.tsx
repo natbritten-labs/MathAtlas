@@ -31,7 +31,7 @@ function sd(xs: number[]): number {
 }
 
 export function HorseRace() {
-  const [mode, setMode] = useState<Mode>('race');
+  const [mode, setMode] = useState<Mode>('world');
   const [vars, setVars] = useState<RaceVar[]>(['lat', 'malaria']);
   const [instrument, setInstrument] = useState(false);
   const [hover, setHover] = useState<string | null>(null);
@@ -50,6 +50,7 @@ export function HorseRace() {
           xMin: 0, xMax: 70, yMin: 6, yMax: 10.6,
           xLabel: 'latitude of the country, degrees from the equator', yLabel: 'GDP per person, 1995 (log scale)',
           yFormat: (v) => money(Math.exp(v)), xFormat: (v) => `${v}°`, pad: [30, 14, 34, 52],
+          yTicks: [500, 1000, 2000, 5000, 10000, 20000].map(Math.log),
         });
         fr.current = f;
         if (world) line(ctx, f, [[0, world.intercept], [70, world.intercept + (world.slope * 70) / 90]], ECON.price, { width: 2 });
@@ -67,9 +68,11 @@ export function HorseRace() {
       // effect of one standard deviation, with 95% intervals
       const terms = race?.terms ?? [];
       const lim = Math.max(1.6, ...terms.map((t) => Math.abs(t.coef * sds[t.name]) + 1.96 * t.se * sds[t.name]));
+      // on narrow screens the variable names go above their bars, not beside them
+      const narrow = width < 520;
       const f = frame(ctx, width, height, {
         xMin: -lim, xMax: lim, yMin: 0, yMax: 3, yTicks: [],
-        xLabel: 'change in log income from a one-standard-deviation rise', pad: [24, 18, 34, Math.min(170, width * 0.36)],
+        xLabel: 'change in log income from a one-standard-deviation rise', pad: [24, 18, 34, narrow ? 14 : Math.min(170, width * 0.36)],
         xFormat: (v) => v.toFixed(1),
       });
       ctx.strokeStyle = 'rgba(226, 232, 240, 0.5)';
@@ -79,7 +82,8 @@ export function HorseRace() {
       ctx.stroke();
       VARS.forEach((v, i) => {
         const y = f.Y(2.5 - i);
-        drawScreenText(ctx, v.label, f.left - 8, y, { color: v.color, align: 'right', baseline: 'middle', font: SMALL_FONT });
+        if (narrow) drawScreenText(ctx, v.label, f.left + 4, y - (f.bottom - f.top) / 6 + 2, { color: v.color, font: SMALL_FONT });
+        else drawScreenText(ctx, v.label, f.left - 8, y, { color: v.color, align: 'right', baseline: 'middle', font: SMALL_FONT });
         const t = terms.find((x) => x.name === v.key);
         if (!t) {
           drawScreenText(ctx, 'not in the regression', f.X(0) + 6, y, { color: ECON.muted, baseline: 'middle', font: TINY_FONT });

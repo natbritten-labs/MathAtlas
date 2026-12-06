@@ -6,7 +6,7 @@ import { useCanvas } from '@/components/Calculus/shared/plot';
 import { BAUMOL_16, DE_LONG, historicSample } from '@/lib/economic-growth/convergence';
 import { ols } from '@/lib/economic-growth/regression';
 import { mpdSourcesFor } from '@/lib/economic-growth/data/maddison-sources';
-import { ECON, TINY_FONT, dot, drawScreenText, frame, legend, line, money, pct } from '../shared/chart';
+import { ECON, dot, frame, legend, line, money, pct, placeLabels, type PointLabel } from '../shared/chart';
 import { legendSpace } from '../Compounding/legendSpace';
 
 /**
@@ -47,29 +47,15 @@ export function BaumolDeLong() {
         const b = fit.coef[1];
         line(ctx, f, [[1200, a + b * Math.log(1200)], [8000, a + b * Math.log(8000)]], ECON.price, { width: 2 });
       }
-      ctx.font = TINY_FONT;
-      const placed: { x: number; y: number; w: number }[] = [];
+      const labels: PointLabel[] = [];
       for (const d of data) {
         const added = !BAUMOL_16.includes(d.code);
-        const c = added ? ADDED_COLOR : BAUMOL_COLOR;
         const px = f.X(Math.exp(d.logY0));
         const py = f.Y(d.growth);
-        dot(ctx, px, py, 4.5, c);
-        // place the label right of the dot, or nudged up or down if that space is taken
-        const w = ctx.measureText(d.name).width;
-        const right = px + 6 + w < f.right;
-        const lx = right ? px + 6 : px - 6 - w;
-        let ly = py;
-        for (const off of [0, -11, 11, -22, 22]) {
-          const y = py + off;
-          if (!placed.some((q) => Math.abs(q.y - y) < 10 && lx < q.x + q.w && q.x < lx + w)) {
-            ly = y;
-            break;
-          }
-        }
-        placed.push({ x: lx, y: ly, w });
-        drawScreenText(ctx, d.name, lx, ly, { color: added ? ADDED_COLOR : ECON.muted, baseline: 'middle', font: TINY_FONT });
+        dot(ctx, px, py, 4.5, added ? ADDED_COLOR : BAUMOL_COLOR);
+        labels.push({ x: px, y: py, text: d.name, color: added ? ADDED_COLOR : ECON.muted });
       }
+      placeLabels(ctx, labels, f);
       legend(ctx, [
         { label: 'Baumol’s rich club', color: BAUMOL_COLOR },
         ...(which === 'delong' ? [{ label: 'added by De Long', color: ADDED_COLOR }] : []),

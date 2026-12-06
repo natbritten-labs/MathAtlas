@@ -50,7 +50,11 @@ export function TwoKoreas() {
       });
       ctx.fillStyle = 'rgba(148, 163, 184, 0.06)';
       ctx.fillRect(f.X(1944), f.top, f.X(1989) - f.X(1944), f.bottom - f.top);
-      drawScreenText(ctx, 'no estimates for the North', (f.X(1944) + f.X(1989)) / 2, f.bottom - 16, { color: ECON.muted, align: 'center', font: TINY_FONT });
+      // the band is narrow on phones: shorten the label so it stays inside it
+      ctx.font = TINY_FONT;
+      const bandW = f.X(1989) - f.X(1944) - 16;
+      const gapLabel = ctx.measureText('no estimates for the North').width <= bandW ? 'no estimates for the North' : 'no North data';
+      drawScreenText(ctx, gapLabel, (f.X(1944) + f.X(1989)) / 2, f.bottom - 16, { color: ECON.muted, align: 'center', font: TINY_FONT });
       vMarker(ctx, f, 1945, 'division, 1945', 'rgba(253, 230, 138, 0.6)');
       line(ctx, f, south.map((p) => [p.year, p.value]), countryColor('KOR'), { width: 2.2 });
       for (const run of runs(north)) line(ctx, f, run.map((p) => [p.year, p.value]), countryColor('PRK'), { width: 2.2 });

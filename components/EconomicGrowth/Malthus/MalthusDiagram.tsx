@@ -12,7 +12,7 @@ import {
   REFERENCE_INCOME,
   type MalthusParams,
 } from '@/lib/economic-growth/malthus';
-import { ECON, PART, TINY_FONT, dot, drawScreenText, frame, line, money } from '../shared/chart';
+import { ECON, PART, TINY_FONT, dot, drawScreenText, frame, line, money, tag } from '../shared/chart';
 import { MathText } from '@/components/shared/MathText';
 
 /**
@@ -93,7 +93,7 @@ export function MalthusDiagram() {
       ctx.restore();
       dot(ctx, top.X(yStar), top.Y(rStar), 5, ECON.price, ECON.background);
       dot(ctx, bottom.X(yStar), bottom.Y(nStar), 5, ECON.price, ECON.background);
-      drawScreenText(ctx, `y* = ${money(yStar)}`, top.X(yStar) + 8, top.Y(rStar) - 6, { color: ECON.price, baseline: 'bottom', font: TINY_FONT });
+      tag(ctx, `y* = ${money(yStar)}`, top.X(yStar) + 10, top.Y(rStar), { color: ECON.price, baseline: 'middle', font: TINY_FONT });
       drawScreenText(ctx, `N* = ${nStar.toFixed(2)}`, bottom.left + 4, bottom.Y(nStar) - 3, { color: ECON.price, baseline: 'bottom', font: TINY_FONT });
     },
     [tech, deathScale, birthScale]

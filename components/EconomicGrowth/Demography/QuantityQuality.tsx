@@ -43,11 +43,17 @@ export function QuantityQuality() {
       ctx.setLineDash([]);
       const b = frame(ctx, width, height, {
         xMin: 0, xMax: 0.9, yMin: 0, yMax: nMax, xLabel: 'return to education η', yLabel: 'children (pink), schooling ×20 (violet)',
-        pad: [26, 14, 30, 36], size: [w, h], origin: two ? [w, 0] : [0, h], noClear: true, yTicks: [0, 2, 4, 6], xFormat: (v) => v.toFixed(1),
+        pad: [26, 14, 30, 36], size: [w, h], origin: two ? [w, 0] : [0, h], noClear: true, yTicks: [0, 2, 4, 6], xFormat: (v) => String(+v.toFixed(2)),
       });
       const etas = Array.from({ length: 91 }, (_, i) => i / 100);
       line(ctx, b, etas.map((e) => [e, quantityQuality({ ...p, eta: e }).children]), CHILD, { width: 2.2 });
+      // schooling soars as η nears 1: clip the line to the plot rather than let it run off the canvas
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(b.left, b.top, b.right - b.left, b.bottom - b.top);
+      ctx.clip();
       line(ctx, b, etas.map((e) => [e, 20 * quantityQuality({ ...p, eta: e }).education]), SCHOOL, { width: 2.2 });
+      ctx.restore();
       dot(ctx, b.X(p.eta), b.Y(Math.min(nMax, r.children)), 5, CHILD, ECON.background);
       dot(ctx, b.X(p.eta), b.Y(Math.min(nMax, 20 * r.education)), 5, SCHOOL, ECON.background);
     },

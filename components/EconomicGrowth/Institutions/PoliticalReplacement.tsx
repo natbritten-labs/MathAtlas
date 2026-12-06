@@ -30,7 +30,7 @@ export function PoliticalReplacement() {
       const f = frame(ctx, width, height, {
         xMin: 0, xMax: 1, yMin: Math.min(0.8, bottom / 1.15), yMax: Math.max(2, top * 1.15), yLog: true,
         xLabel: 'μ: chance a year that the elite loses power', yLabel: 'value to the elite (log scale)',
-        xFormat: (x) => x.toFixed(1), yFormat: (y) => (y >= 10 ? y.toFixed(0) : y.toFixed(1)),
+        xFormat: (x) => String(+x.toFixed(2)), yFormat: (y) => (y >= 10 ? y.toFixed(0) : y.toFixed(1)),
         pad: [40, 14, 34, 44],
       });
       if (range) {

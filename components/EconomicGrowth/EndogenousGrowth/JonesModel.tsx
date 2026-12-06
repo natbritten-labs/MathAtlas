@@ -47,7 +47,9 @@ export function JonesModel() {
       });
       if (Number.isFinite(bg) && bg <= 0.1) {
         line(ctx, f, [[0, bg], [T, bg]], ECON.price, { width: 1.2, dash: [5, 4] });
-        drawScreenText(ctx, `balanced growth λn/(1−φ) = ${pct(bg, 2)}`, f.right - 4, f.Y(bg) - 14, { color: ECON.price, align: 'right', font: TINY_FONT });
+        // below the dashed line when there is room: the model's path approaches it from above
+        const below = f.Y(bg) + 18 < f.bottom;
+        drawScreenText(ctx, `balanced growth λn/(1−φ) = ${pct(bg, 2)}`, f.right - 4, below ? f.Y(bg) + 4 : f.Y(bg) - 14, { color: ECON.price, align: 'right', font: TINY_FONT });
       }
       line(ctx, f, romer.rows.filter((_, i) => i % 4 === 0).map((r) => [r.t, r.growth]), 'rgba(244, 114, 182, 0.8)', { width: 1.8, dash: [6, 3] });
       line(ctx, f, run.rows.filter((_, i) => i % 4 === 0).map((r) => [r.t, r.growth]), PART.tfp, { width: 2.6 });

@@ -31,8 +31,10 @@ export function ReversalOfFortune() {
         xMin, xMax, yMin: 6, yMax: 10.6,
         xLabel: measure === 'urban' ? 'urbanisation in 1500, % of people in towns' : 'population density in 1500, people per km² (log scale)',
         yLabel: 'GDP per person, 1995 (log scale)',
-        xFormat: measure === 'urban' ? (v) => `${v}%` : (v) => (Math.exp(v) >= 10 ? Math.round(Math.exp(v)).toString() : Math.exp(v).toFixed(1)),
-        yFormat: (v) => money(Math.exp(v)), pad: [30, 14, 34, 52],
+        xFormat: measure === 'urban' ? (v) => `${v}%` : (v) => String(+Math.exp(v).toPrecision(1)),
+        // the density axis is a natural log: put its ticks at round densities
+        xTicks: measure === 'urban' ? undefined : [0.1, 0.3, 1, 3, 10, 30, 100, 300].map(Math.log).filter((v) => v >= xMin && v <= xMax),
+        yFormat: (v) => money(Math.exp(v)), yTicks: [500, 1000, 2000, 5000, 10000, 20000].map(Math.log), pad: [30, 14, 34, 52],
       });
       fr.current = f;
       if (fit) line(ctx, f, [[xMin, fit.intercept + fit.slope * xMin], [xMax, fit.intercept + fit.slope * xMax]], ECON.price, { width: 2 });

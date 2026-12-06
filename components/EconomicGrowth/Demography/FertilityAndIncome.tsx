@@ -6,6 +6,7 @@ import { pointerPos, useCanvas } from '@/components/Calculus/shared/plot';
 import { WDI_REGIONS, WDI_YEARS } from '@/lib/economic-growth/data/wdi';
 import { fertilityElasticity, fertilitySnapshot } from '@/lib/economic-growth/demography';
 import { ols } from '@/lib/economic-growth/regression';
+import { legendSpace } from '../Compounding/legendSpace';
 import { ECON, TINY_FONT, WDI_REGION_COLORS, drawScreenText, frame, legend, line, money, num, type Frame } from '../shared/chart';
 
 /**
@@ -32,7 +33,7 @@ export function FertilityAndIncome() {
       const f = frame(ctx, width, height, {
         xMin: 500, xMax: 150000, xLog: true, yMin: mode === 'tfr' ? 0 : 35, yMax: mode === 'tfr' ? 8 : 90,
         xFormat: money, xLabel: 'GDP per person, PPP, 2021 $ (log scale)', yLabel: mode === 'tfr' ? 'births per woman' : 'life expectancy at birth, years',
-        pad: [54, 14, 34, 40],
+        pad: [legendSpace(ctx, WDI_REGIONS, 40 + 4, width - 10), 14, 34, 40],
       });
       fr.current = f;
       if (mode === 'tfr') {
@@ -69,7 +70,7 @@ export function FertilityAndIncome() {
       }
       const h = pts.find((p) => p.code === hover);
       if (h) drawScreenText(ctx, `${h.name}: ${money(h.gdp)}, ${mode === 'tfr' ? `${num(h.tfr, 1)} births` : `${num(h.le ?? 0, 0)} years`}`, f.X(h.gdp), f.Y(yv(h)) - 14, { color: ECON.text, align: f.X(h.gdp) > width - 140 ? 'right' : f.X(h.gdp) < 140 ? 'left' : 'center', baseline: 'bottom', font: TINY_FONT });
-      legend(ctx, WDI_REGIONS.map((r, i) => ({ label: r, color: WDI_REGION_COLORS[i] })), f.left + 4, 2, width - 10);
+      legend(ctx, WDI_REGIONS.map((r, i) => ({ label: r, color: WDI_REGION_COLORS[i] })), f.left + 4, 6, width - 10);
     },
     [pts, hover, mode, el, leFit]
   );

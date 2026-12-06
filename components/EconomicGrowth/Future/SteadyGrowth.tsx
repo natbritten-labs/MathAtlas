@@ -43,7 +43,11 @@ export function SteadyGrowth() {
       ctx.fillRect(f.X(lo), f.top, f.X(hi) - f.X(lo), f.bottom - f.top);
       if (fit) {
         line(ctx, f, [[1870, fit.at(1870)], [2050, fit.at(2050)]], ECON.price, { width: 1.8, dash: [6, 4] });
-        drawScreenText(ctx, `trend ${pct(fit.rate, 2)} a year`, f.X(2050) - 4, f.Y(fit.at(2050)) + 6, { color: ECON.price, align: 'right', font: TINY_FONT });
+        // below the trend along the label's whole width (the line rises to the right)
+        const trendLabel = `trend ${pct(fit.rate, 2)} a year`;
+        ctx.font = TINY_FONT;
+        const labelLeft = f.invX(f.X(2050) - 4 - ctx.measureText(trendLabel).width);
+        drawScreenText(ctx, trendLabel, f.X(2050) - 4, f.Y(fit.at(labelLeft)) + 6, { color: ECON.price, align: 'right', font: TINY_FONT });
       }
       line(ctx, f, us.map((p) => [p.year, p.value]), countryColor('USA'), { width: 2 });
       // bottom: TFP growth by period

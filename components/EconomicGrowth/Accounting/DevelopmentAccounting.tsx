@@ -1,10 +1,10 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { pointerPos, useCanvas } from '@/components/Calculus/shared/plot';
 import { allLevelAccounts, factorShareOfVariance } from '@/lib/economic-growth/accounting';
-import { ECON, PART, TINY_FONT, dot, drawScreenText, frame, line, pct } from '../shared/chart';
+import { ECON, PART, TINY_FONT, dot, drawScreenText, frame, line, pct, tag } from '../shared/chart';
 import { MathText } from '@/components/shared/MathText';
 
 /**
@@ -23,34 +23,65 @@ export function DevelopmentAccounting() {
   const success = useMemo(() => factorShareOfVariance(2019, alpha), [alpha]);
   const sel = rows.find((r) => r.code === focus) ?? rows[0];
 
-  const view = { xMin: 0.005, xMax: 3, yMin: 0.05, yMax: 3 };
+  // the axes stretch to fit every country at the chosen α
+  const view = useMemo(() => {
+    const kh = rows.map((r) => r.capitalTerm * r.humanTerm);
+    const xs = rows.map((r) => r.output);
+    return {
+      xMin: Math.min(0.01, ...xs.map((v) => v / 1.3)),
+      xMax: Math.max(3, ...xs.map((v) => v * 1.3)),
+      yMin: Math.min(0.05, ...kh.map((v) => v / 1.3)),
+      yMax: Math.max(3, ...kh.map((v) => v * 1.3)),
+    };
+  }, [rows]);
+  const frameRef = useRef<{ X: (v: number) => number; Y: (v: number) => number } | null>(null);
   const { canvasRef } = useCanvas(
     (ctx, width, height) => {
       const f = frame(ctx, width, height, {
         ...view,
         xLog: true,
         yLog: true,
-        xTicks: [0.01, 0.03, 0.1, 0.3, 1, 3],
-        yTicks: [0.05, 0.1, 0.3, 1, 3],
-        xFormat: (v) => (v >= 1 ? `${v}×` : `${Math.round(v * 100)}%`),
-        yFormat: (v) => (v >= 1 ? `${v}×` : `${Math.round(v * 100)}%`),
+        xTicks: [0.003, 0.01, 0.03, 0.1, 0.3, 1, 3, 10].filter((v) => v >= view.xMin && v <= view.xMax),
+        yTicks: [0.03, 0.1, 0.3, 1, 3, 10].filter((v) => v >= view.yMin && v <= view.yMax),
+        xFormat: (v) => (v >= 1 ? `${v}×` : `${+(v * 100).toPrecision(1)}%`),
+        yFormat: (v) => (v >= 1 ? `${v}×` : `${+(v * 100).toPrecision(1)}%`),
         xLabel: 'output per worker, % of US',
         yLabel: 'what capital and schooling alone predict, % of US',
         pad: [30, 14, 34, 48],
       });
-      line(ctx, f, [[0.05, 0.05], [3, 3]], 'rgba(226, 232, 240, 0.45)', { width: 1.2, dash: [5, 4] });
+      frameRef.current = f;
+      const lo = Math.max(view.xMin, view.yMin);
+      const hi = Math.min(view.xMax, view.yMax);
+      line(ctx, f, [[lo, lo], [hi, hi]], 'rgba(226, 232, 240, 0.45)', { width: 1.2, dash: [5, 4] });
       drawScreenText(ctx, 'same TFP as the US', f.X(0.3), f.Y(0.3) + 10, { color: ECON.muted, font: TINY_FONT });
+      // dots first, then labels on boxes so later dots do not cover them
+      const labels: { x: number; y: number; name: string; on: boolean }[] = [];
       for (const r of rows) {
         const kh = r.capitalTerm * r.humanTerm;
         if (r.output < view.xMin || r.output > view.xMax || kh < view.yMin || kh > view.yMax) continue;
         const on = r.code === sel?.code;
-        dot(ctx, f.X(r.output), f.Y(kh), on ? 6 : 3.2, on ? PART.tfp : 'rgba(167, 139, 250, 0.7)', on ? ECON.background : undefined);
-        if (on || ['USA', 'CHN', 'NER', 'COD'].includes(r.code)) {
-          drawScreenText(ctx, r.name, f.X(r.output) + 7, f.Y(kh) - 3, { color: on ? ECON.text : ECON.muted, baseline: 'bottom', font: TINY_FONT });
+        if (on) continue;
+        dot(ctx, f.X(r.output), f.Y(kh), 3.2, 'rgba(167, 139, 250, 0.7)');
+        if (['USA', 'CHN', 'NER', 'COD'].includes(r.code)) labels.push({ x: f.X(r.output), y: f.Y(kh), name: r.name, on });
+      }
+      if (sel) {
+        const kh = sel.capitalTerm * sel.humanTerm;
+        if (sel.output >= view.xMin && sel.output <= view.xMax && kh >= view.yMin && kh <= view.yMax) {
+          dot(ctx, f.X(sel.output), f.Y(kh), 6, PART.tfp, ECON.background);
+          labels.push({ x: f.X(sel.output), y: f.Y(kh), name: sel.name, on: true });
         }
       }
+      ctx.font = TINY_FONT;
+      for (const l of labels) {
+        const fitsRight = l.x + 8 + ctx.measureText(l.name).width < f.right;
+        tag(ctx, l.name, fitsRight ? l.x + 8 : l.x - 8, l.y - 4, {
+          color: l.on ? ECON.text : ECON.muted,
+          align: fitsRight ? 'left' : 'right',
+          baseline: 'bottom',
+        });
+      }
     },
-    [alpha, focus, rows],
+    [alpha, focus, rows, view],
   );
 
   return (
@@ -62,11 +93,10 @@ export function DevelopmentAccounting() {
         role="img"
         aria-label={`Development accounting scatter for ${rows.length} countries in 2019. Factors explain ${pct(success.success, 0)} of the variance.`}
         onPointerDown={(e) => {
+          const f = frameRef.current;
+          if (!f) return;
           const [px, py] = pointerPos(e);
-          const w = e.currentTarget.clientWidth;
-          const h = e.currentTarget.clientHeight;
-          const X = (v: number) => 48 + ((Math.log(v) - Math.log(view.xMin)) / (Math.log(view.xMax) - Math.log(view.xMin))) * (w - 62);
-          const Y = (v: number) => h - 34 - ((Math.log(v) - Math.log(view.yMin)) / (Math.log(view.yMax) - Math.log(view.yMin))) * (h - 64);
+          const { X, Y } = f;
           let best = focus;
           let bd = 14;
           for (const r of rows) {
@@ -102,7 +132,8 @@ export function DevelopmentAccounting() {
         <DemoNote>
           Penn World Table 11.0, 2019: output per person engaged at chained PPPs, capital–output ratio at current PPPs, and the human-capital index.
           Output splits exactly as <MathText>{'(K/Y)^(α/(1−α)) × h × A^(1/(1−α))'}</MathText>, the form used by Klenow and Rodríguez-Clare (1997). The share explained is
-          Caselli’s (2005) “success” measure, var(log of capital × schooling term) ÷ var(log output). Click a dot to pick a country.
+          Caselli’s (2005) “success” measure, var(log of capital × schooling term) ÷ var(log output). Click a dot to pick a country. Venezuela is left out:
+          PWT’s price data for it during hyperinflation put its 2019 output at about $300 a person, which is not credible.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

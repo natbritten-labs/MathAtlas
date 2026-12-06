@@ -6,7 +6,8 @@ import { pointerPos, useCanvas } from '@/components/Calculus/shared/plot';
 import { MPD_BENCHMARKS } from '@/lib/economic-growth/data/maddison';
 import { seriesPoints, valueAt, worldPoints, type Point } from '@/lib/economic-growth/series';
 import { mpdSourcesFor } from '@/lib/economic-growth/data/maddison-sources';
-import { ECON, SMALL_FONT, TINY_FONT, countryColor, drawScreenText, frame, line, money, vMarker } from '../shared/chart';
+import { legendSpace } from '../Compounding/legendSpace';
+import { ECON, SMALL_FONT, countryColor, drawScreenText, frame, legend, line, money, vMarker } from '../shared/chart';
 
 /**
  * Income per person since year 1 for countries with long Maddison Project
@@ -34,6 +35,7 @@ export function TwoThousandYears() {
 
   const { canvasRef } = useCanvas(
     (ctx, width, height) => {
+      const legendItems = [...shown.map((c) => ({ label: MPD_BENCHMARKS[c].name, color: countryColor(c) })), { label: 'World', color: ECON.text }];
       const f = frame(ctx, width, height, {
         xMin: from,
         xMax: 2022,
@@ -43,7 +45,7 @@ export function TwoThousandYears() {
         yFormat: (v) => money(v),
         xFormat: (v) => String(Math.round(v)),
         yLabel: 'GDP per person, 2011 international $',
-        pad: [40, 14, 30, 50],
+        pad: [legendSpace(ctx, legendItems.map((it) => it.label), 58, width - 8), 14, 30, 50],
       });
       vMarker(ctx, f, 1800, '1800', 'rgba(253, 230, 138, 0.6)');
       for (const code of shown) {
@@ -60,17 +62,7 @@ export function TwoThousandYears() {
         }
       }
       line(ctx, f, world.map((p) => [p.year, p.value]), ECON.text, { width: 2.6, dash: [6, 4] });
-      // legend
-      let lx = f.left + 8;
-      const ly = 4;
-      ctx.font = TINY_FONT;
-      for (const [label, color] of [...shown.map((c) => [MPD_BENCHMARKS[c].name, countryColor(c)]), ['World', ECON.text]]) {
-        ctx.fillStyle = color;
-        ctx.fillRect(lx, ly + 4, 10, 3);
-        drawScreenText(ctx, label, lx + 13, ly, { color: ECON.text, font: TINY_FONT });
-        lx += ctx.measureText(label).width + 26;
-        if (lx > width - 60) break;
-      }
+      legend(ctx, legendItems, f.left + 8, 6, width - 8);
       if (cursor != null) {
         const px = f.X(cursor);
         ctx.strokeStyle = 'rgba(226, 232, 240, 0.35)';

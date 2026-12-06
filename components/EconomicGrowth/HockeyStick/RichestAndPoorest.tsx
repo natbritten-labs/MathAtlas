@@ -60,14 +60,19 @@ export function RichestAndPoorest() {
         const reg = MPD_BENCHMARKS[row.code].region;
         const x = fr.X(row.value);
         let y = fr.top + rowH * (reg + 0.5);
-        // nudge up and down to avoid overlaps
+        // nudge up and down to avoid overlaps, staying inside the region's band
+        // (when the band is full, take the least crowded spot)
+        let best = Infinity;
         for (let k = 0; k < 12; k++) {
           const off = (k % 2 === 0 ? 1 : -1) * Math.ceil(k / 2) * 6;
+          if (Math.abs(off) > rowH / 2 - 3) continue;
           const cy = fr.top + rowH * (reg + 0.5) + off;
-          if (!placed.some((p) => Math.abs(p.x - x) < 6 && Math.abs(p.y - cy) < 6)) {
+          const hits = placed.filter((p) => Math.abs(p.x - x) < 6 && Math.abs(p.y - cy) < 6).length;
+          if (hits < best) {
+            best = hits;
             y = cy;
-            break;
           }
+          if (hits === 0) break;
         }
         placed.push({ x, y });
         const sel = row.code === hover;

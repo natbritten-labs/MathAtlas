@@ -38,8 +38,16 @@ export function Replication() {
       const xs = Array.from({ length: 61 }, (_, i) => 1 + (3 * i) / 60);
       line(ctx, f, xs.map((x) => [x, x]), PART.capital, { width: 2 });
       line(ctx, f, xs.map((x) => [x, replicate(x, sigma, true)]), PART.tfp, { width: 2.4 });
-      drawScreenText(ctx, 'machines and workers copied', f.X(3.9), f.Y(3.9) + 6, { color: PART.capital, align: 'right', font: TINY_FONT });
-      drawScreenText(ctx, 'ideas grow with the economy too', f.X(2.6), f.Y(replicate(2.6, sigma, true)) - 16, { color: PART.tfp, align: 'right', font: TINY_FONT });
+      // Both curves rise to the right, so keep each label clear of its curve
+      // along the label's whole width: the orange one below its line, anchored
+      // at the right edge, the green one above its curve, anchored at the left.
+      ctx.font = TINY_FONT;
+      const copied = 'machines and workers copied';
+      const copiedLeft = f.invX(f.right - 4 - ctx.measureText(copied).width);
+      drawScreenText(ctx, copied, f.right - 4, f.Y(copiedLeft) + 8, { color: PART.capital, align: 'right', font: TINY_FONT });
+      const grows = 'ideas grow with the economy too';
+      const growsRight = f.invX(f.left + 6 + ctx.measureText(grows).width);
+      drawScreenText(ctx, grows, f.left + 6, f.Y(replicate(growsRight, sigma, true)) - 8, { color: PART.tfp, baseline: 'bottom', font: TINY_FONT });
       dot(ctx, f.X(m), f.Y(out), 6, ideas ? PART.tfp : PART.capital, ECON.background);
     },
     [m, sigma, ideas],

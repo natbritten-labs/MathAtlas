@@ -1,4 +1,4 @@
-import { drawScreenText } from '@/components/Calculus/shared/plot';
+import { drawScreenText as plotScreenText } from '@/components/Calculus/shared/plot';
 import { ECON } from '@/components/shared/economicsPalette';
 
 /**
@@ -7,6 +7,15 @@ import { ECON } from '@/components/shared/economicsPalette';
  * Colours for countries and regions are fixed here so a country keeps its
  * colour from lesson to lesson.
  */
+
+/**
+ * Text with a dark halo. The halo is stroked with round joins: the default
+ * miter joins leave thin spikes below glyphs such as y and %.
+ */
+export function drawScreenText(...args: Parameters<typeof plotScreenText>) {
+  args[0].lineJoin = 'round';
+  plotScreenText(...args);
+}
 
 export const SMALL_FONT = '11px ui-sans-serif, system-ui, sans-serif';
 export const TINY_FONT = '10px ui-sans-serif, system-ui, sans-serif';
@@ -191,27 +200,43 @@ export function frame(ctx: CanvasRenderingContext2D, width: number, height: numb
   const yf = o.yFormat ?? ((v: number) => String(Math.round(v * 1000) / 1000));
   const xt = o.xTicks ?? (o.xLog ? logTicks(o.xMin, o.xMax).map((t) => t.value) : niceTicks(o.xMin, o.xMax, Math.max(2, Math.floor((right - left) / 70))));
   const yt = o.yTicks ?? (o.yLog ? logTicks(o.yMin, o.yMax).map((t) => t.value) : niceTicks(o.yMin, o.yMax, Math.max(2, Math.floor((bottom - top) / 45))));
+  // Gridlines for every tick; labels only where they do not collide with
+  // the previous one (log axes on narrow canvases have many ticks).
+  ctx.font = TINY_FONT;
+  let lastXEnd = -Infinity;
   for (const v of xt) {
     const px = X(v);
     if (px < left - 0.5 || px > right + 0.5) continue;
     ctx.strokeStyle = GRID;
+    ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(px, top);
     ctx.lineTo(px, bottom);
     ctx.stroke();
-    drawScreenText(ctx, xf(v), px, bottom + 4, { color: ECON.muted, align: 'center', font: TINY_FONT });
+    const label = xf(v);
+    ctx.font = TINY_FONT;
+    const half = ctx.measureText(label).width / 2;
+    const cx = Math.min(Math.max(px, ox + half + 1), ox + w - half - 1);
+    if (cx - half < lastXEnd + 6) continue;
+    lastXEnd = cx + half;
+    drawScreenText(ctx, label, cx, bottom + 4, { color: ECON.muted, align: 'center', font: TINY_FONT });
   }
+  let lastY = Infinity;
   for (const v of yt) {
     const py = Y(v);
     if (py < top - 0.5 || py > bottom + 0.5) continue;
     ctx.strokeStyle = GRID;
+    ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(left, py);
     ctx.lineTo(right, py);
     ctx.stroke();
+    if (Math.abs(lastY - py) < 13) continue;
+    lastY = py;
     drawScreenText(ctx, yf(v), left - 4, py, { color: ECON.muted, align: 'right', baseline: 'middle', font: TINY_FONT });
   }
   ctx.strokeStyle = AXIS;
+  ctx.lineWidth = 1.5;
   ctx.beginPath();
   ctx.moveTo(left, top);
   ctx.lineTo(left, bottom);
@@ -284,6 +309,92 @@ export function vMarker(ctx: CanvasRenderingContext2D, f: Frame, x: number, labe
   if (label) drawScreenText(ctx, label, Math.min(px + 4, f.right - 4), f.top + 2, { color, font: TINY_FONT, align: px + 4 > f.right - 60 ? 'right' : 'left' });
 }
 
+/**
+ * A label on a solid panel-coloured box, for annotations that sit where
+ * curves cross (the box hides the lines behind the text).
+ */
+export function tag(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  px: number,
+  py: number,
+  { color = ECON.text, align = 'left' as CanvasTextAlign, baseline = 'top' as CanvasTextBaseline, font = TINY_FONT } = {},
+) {
+  ctx.font = font;
+  const w = ctx.measureText(text).width;
+  const h = parseInt(font, 10) || 10;
+  const x0 = align === 'center' ? px - w / 2 : align === 'right' || align === 'end' ? px - w : px;
+  const y0 = baseline === 'middle' ? py - h / 2 : baseline === 'bottom' || baseline === 'alphabetic' ? py - h : py;
+  ctx.fillStyle = withAlpha(ECON.background, 0.9);
+  ctx.fillRect(x0 - 3, y0 - 2, w + 6, h + 4);
+  drawScreenText(ctx, text, px, py, { color, align, baseline, font });
+}
+
+export interface PointLabel {
+  x: number;
+  y: number;
+  text: string;
+  color: string;
+}
+
+/**
+ * Label scatter points without collisions: each label tries spots right,
+ * left, above and below its dot, avoiding earlier labels and every dot, and
+ * takes the least crowded spot when none is free. Labels pushed away from
+ * their dot get a faint leader line. Draw the dots first.
+ */
+export function placeLabels(
+  ctx: CanvasRenderingContext2D,
+  items: readonly PointLabel[],
+  bounds: { left: number; right: number; top: number; bottom: number },
+  { dotRadius = 4.5, font = TINY_FONT } = {},
+) {
+  ctx.font = font;
+  const h = 11;
+  const boxes: { x: number; y: number; w: number; h: number }[] = [];
+  const hitsDot = (b: { x: number; y: number; w: number; h: number }) =>
+    items.filter((d) => d.x + dotRadius > b.x && d.x - dotRadius < b.x + b.w && d.y + dotRadius > b.y && d.y - dotRadius < b.y + b.h).length;
+  const hitsBox = (b: { x: number; y: number; w: number; h: number }) =>
+    boxes.filter((q) => b.x < q.x + q.w && q.x < b.x + b.w && b.y < q.y + q.h && q.y < b.y + b.h).length;
+  for (const it of items) {
+    const w = ctx.measureText(it.text).width;
+    const g = dotRadius + 2;
+    const cands: { x: number; y: number }[] = [];
+    for (const dy of [0, -12, 12, -24, 24]) {
+      cands.push({ x: it.x + g, y: it.y - h / 2 + dy });
+      cands.push({ x: it.x - g - w, y: it.y - h / 2 + dy });
+    }
+    cands.push({ x: it.x - w / 2, y: it.y - g - h }, { x: it.x - w / 2, y: it.y + g });
+    let best: { x: number; y: number } | null = null;
+    let bestScore = Infinity;
+    for (const c of cands) {
+      const b = { x: c.x, y: c.y, w, h };
+      if (b.x < bounds.left || b.x + w > bounds.right || b.y < bounds.top || b.y + h > bounds.bottom) continue;
+      const score = 10 * hitsBox(b) + hitsDot(b);
+      if (score < bestScore) {
+        bestScore = score;
+        best = c;
+      }
+      if (score === 0) break;
+    }
+    if (!best) continue;
+    boxes.push({ x: best.x, y: best.y, w, h });
+    const cy = best.y + h / 2;
+    if (Math.abs(cy - it.y) > h) {
+      const ex = best.x > it.x ? best.x : best.x + w > it.x ? it.x : best.x + w;
+      ctx.save();
+      ctx.strokeStyle = withAlpha('#94a3b8', 0.4);
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(it.x, it.y);
+      ctx.lineTo(ex, cy);
+      ctx.stroke();
+      ctx.restore();
+    }
+    drawScreenText(ctx, it.text, best.x, cy, { color: it.color, baseline: 'middle', font });
+  }
+}
+
 /** A row of coloured legend entries along the top of a chart, wrapping as needed. */
 export function legend(ctx: CanvasRenderingContext2D, items: readonly { label: string; color: string }[], x: number, y: number, maxX: number) {
   ctx.font = TINY_FONT;
@@ -303,4 +414,4 @@ export function legend(ctx: CanvasRenderingContext2D, items: readonly { label: s
   return cy + 13;
 }
 
-export { drawScreenText, ECON };
+export { ECON };
