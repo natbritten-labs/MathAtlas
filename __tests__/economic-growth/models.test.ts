@@ -155,9 +155,13 @@ describe('least squares', () => {
     const z = [2, 1, 4, 3, 6, 5, 7, 9];
     const y = x.map((v, i) => 1 + 2 * v + z[i] + ((i * 7) % 3) - 1);
     const full = ols(y, [x, z])!;
-    const p = partialOut(x, y, [z]);
+    const p = partialOut(x, y, [z])!;
     expect(ols(p.y, [p.x])!.coef[1]).toBeCloseTo(full.coef[1], 9);
     expect(correlation([1, 2, 3], [2, 4, 6])).toBeCloseTo(1, 12);
+  });
+
+  it('returns null rather than raw values when the controls are collinear', () => {
+    expect(partialOut([1, 2, 3, 4], [2, 1, 4, 3], [[1, 2, 3, 4], [2, 4, 6, 8]])).toBeNull();
   });
 
   it('matches OLS when the instrument is the regressor itself', () => {

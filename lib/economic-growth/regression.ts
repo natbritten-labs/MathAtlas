@@ -148,7 +148,7 @@ export function partialOut(
   x: readonly number[],
   y: readonly number[],
   controls: readonly (readonly number[])[],
-): { x: number[]; y: number[] } {
+): { x: number[]; y: number[] } | null {
   if (controls.length === 0) {
     const mx = x.reduce((s, v) => s + v, 0) / x.length;
     const my = y.reduce((s, v) => s + v, 0) / y.length;
@@ -156,6 +156,7 @@ export function partialOut(
   }
   const fx = ols(x, controls);
   const fy = ols(y, controls);
-  if (!fx || !fy) return { x: [...x], y: [...y] };
+  // returning the raw values here would plot them as if they were residuals
+  if (!fx || !fy) return null;
   return { x: fx.residuals, y: fy.residuals };
 }

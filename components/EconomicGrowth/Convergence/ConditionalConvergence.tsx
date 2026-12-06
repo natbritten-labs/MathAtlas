@@ -43,11 +43,14 @@ export function ConditionalConvergence() {
     const controls = on.map((k) =>
       used.map((c) => (k === 'inv' ? Math.log(c.inv as number) : k === 'popGrowth' ? Math.log((c.popGrowth as number) + 0.05) : Math.log(c.hc0 as number))),
     );
-    return { ...partialOut(used.map((c) => c.logY0), used.map((c) => c.growth), controls), names: used.map((c) => c.name) };
+    const res = partialOut(used.map((c) => c.logY0), used.map((c) => c.growth), controls);
+    return res ? { ...res, names: used.map((c) => c.name) } : null;
   }, [fit, on]);
 
   const XL = 3;
   const YL = 0.05;
+  const clampX = (v: number) => Math.max(-XL, Math.min(XL, v));
+  const clampY = (v: number) => Math.max(-YL, Math.min(YL, v));
 
   const { canvasRef } = useCanvas(
     (ctx, width, height) => {
@@ -66,8 +69,14 @@ export function ConditionalConvergence() {
       if (partial && fit) {
         partial.x.forEach((x, i) => {
           const sel = i === hover;
-          dot(ctx, f.X(Math.max(-XL, Math.min(XL, x))), f.Y(Math.max(-YL, Math.min(YL, partial.y[i]))), sel ? 5.5 : 3.2, sel ? ECON.text : 'rgba(52, 211, 153, 0.7)');
-          if (sel) drawScreenText(ctx, partial.names[i], f.X(x) + 7, f.Y(partial.y[i]) - 4, { color: ECON.text, font: TINY_FONT, baseline: 'bottom', align: f.X(x) > width - 120 ? 'right' : 'left' });
+          // dots beyond the axes are pinned to the edge, and so is their label
+          const px = f.X(clampX(x));
+          const py = f.Y(clampY(partial.y[i]));
+          dot(ctx, px, py, sel ? 5.5 : 3.2, sel ? ECON.text : 'rgba(52, 211, 153, 0.7)');
+          if (sel) {
+            const right = px > width - 120;
+            drawScreenText(ctx, partial.names[i], right ? px - 7 : px + 7, Math.max(f.top + 12, py - 4), { color: ECON.text, font: TINY_FONT, baseline: 'bottom', align: right ? 'right' : 'left' });
+          }
         });
         line(ctx, f, [[-XL, -XL * fit.beta], [XL, XL * fit.beta]], ECON.price, { width: 2.4 });
       }
@@ -119,7 +128,7 @@ export function ConditionalConvergence() {
           let best: number | null = null;
           let bd = 100;
           partial.x.forEach((x, i) => {
-            const d = (X(x) - px) ** 2 + (Y(partial.y[i]) - py) ** 2;
+            const d = (X(clampX(x)) - px) ** 2 + (Y(clampY(partial.y[i])) - py) ** 2;
             if (d < bd) {
               bd = d;
               best = i;

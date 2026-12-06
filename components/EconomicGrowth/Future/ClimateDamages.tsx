@@ -59,8 +59,11 @@ export function ClimateDamages() {
           {p.damage === 'level' ? (
             <>
               With level damages from the DICE-2016R function, {num(last.temperature, 1)}°C of warming costs {pct(loss, 1)} of 2100 income, and people are
-              {last.withDamage >= 1.05 ? <>still {num(last.withDamage, 1)} times richer than today</> : last.withDamage >= 0.995 ? <>only about as rich as today, because growth is so slow</> : <>poorer than today, at {num(last.withDamage, 2)} times today’s income, because the damages outweigh such slow growth</>}. In this view climate change is costly but small next to growth, which is why
-              Nordhaus’s models favoured gradual action. Switch to growth damages to see the case for alarm.
+              {last.withDamage >= 1.05 ? <>still {num(last.withDamage, 1)} times richer than today</> : last.withDamage >= 0.995 ? <>only about as rich as today, because growth is so slow</> : <>poorer than today, at {num(last.withDamage, 2)} times today’s income, because the damages outweigh such slow growth</>}.{' '}
+              {last.withDamage >= 1.05
+                ? 'In this view climate change is costly but small next to growth, which is why Nordhaus’s models favoured gradual action.'
+                : 'Without growth to outrun them, even level damages leave people poorer than they would otherwise be, year after year.'}{' '}
+              Switch to growth damages to see the case for alarm.
             </>
           ) : loss < 0.0005 ? (
             <>

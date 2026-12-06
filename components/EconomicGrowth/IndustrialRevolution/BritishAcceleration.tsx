@@ -37,7 +37,10 @@ export function BritishAcceleration() {
     const v1 = valueAt(pts, 1700);
     return v0 && v1 ? annualGrowth(v0, v1, 400) : 0;
   })();
-  const spread = rolling.length ? Math.max(...rolling.filter((p) => p.year < 1700).map((p) => p.value)) - Math.min(...rolling.filter((p) => p.year < 1700).map((p) => p.value)) : 0;
+  const preValues = rolling.filter((p) => p.year < 1700).map((p) => p.value);
+  const highPre = preValues.length ? Math.max(...preValues) : 0;
+  const lowPre = preValues.length ? Math.min(...preValues) : 0;
+  const spread = highPre - lowPre;
 
   const { canvasRef } = useCanvas(
     (ctx, width, height) => {
@@ -81,13 +84,14 @@ export function BritishAcceleration() {
         <DemoCallout>
           {span < 35 ? (
             <>
-              With a {span}-year window the line jumps around: medieval and early modern England had booms and slumps of more than a percent a year
-              either way, a spread of {pct(spread, 1)} before 1700, around an average of almost nothing. Widen the window to see the trend.
+              With a {span}-year window the line jumps around: before 1700 the window’s average growth ranges from {pct(lowPre, 1)} to{' '}
+              {pct(highPre, 1)} a year, a spread of {pct(spread, 1)}, around an average of almost nothing. Widen the window to see the trend.
             </>
           ) : (
             <>
-              Averaged over {span} years, growth creeps up: {pct(periods[0].g, 2)} a year in 1700–60, {pct(periods[2].g, 2)} in 1800–30,{' '}
-              {pct(periods[3].g, 2)} in 1830–70 and {pct(periods[5].g, 2)} after 1950. No single decade stands out as a take-off. This is the “slow
+              Over the gold periods growth rises only fitfully: {pct(periods[0].g, 2)} a year in 1700–60, {pct(periods[2].g, 2)} in 1800–30, a dip,
+              then {pct(periods[3].g, 2)} in 1830–70 and {pct(periods[5].g, 2)} in 1950–2007. No single decade stands out as a
+              take-off. This is the “slow
               growth” picture of Nicholas Crafts and Knick Harley: the revolution was in the persistence of growth, not its speed.
             </>
           )}

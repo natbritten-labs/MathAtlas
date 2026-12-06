@@ -84,12 +84,17 @@ export function TigerAccounting() {
           <DemoStat value={r ? pct(r.output, 1) : '—'} label={`${r?.name ?? focus}: output per worker, a year`} />
           <DemoStat value={r ? pct(r.fromCapital, 1) : '—'} label="from capital" tone="orange" />
           <DemoStat value={r ? pct(r.tfp, 1) : '—'} label="from TFP" tone="emerald" />
-          <DemoStat value={r ? `${Math.round(share * 100)}%` : '—'} label="TFP share of growth" />
+          <DemoStat value={r && r.output > 0 ? `${Math.round(share * 100)}%` : '—'} label="TFP share of growth" />
         </div>
         <DemoCallout>
           {!r ? (
             <>No Penn World Table data for this country and period.</>
-          ) : r.tfp < 0 && r.output > 0 ? (
+          ) : r.output <= 0 ? (
+            <>
+              {r.name}’s output per worker did not grow over {per.label} ({pct(r.output, 1)} a year), so there is no growth to split: capital contributed{' '}
+              {pct(r.fromCapital, 1)}, schooling {pct(r.fromHuman, 1)} and TFP {pct(r.tfp, 1)}.
+            </>
+          ) : r.tfp < 0 ? (
             <>
               {r.name}’s output per worker grew {pct(r.output, 1)} a year over {per.label}, and all of it, and more, came from capital ({pct(r.fromCapital, 1)}) and
               schooling ({pct(r.fromHuman, 1)}): measured TFP fell, by {pct(-r.tfp, 1)} a year. This is the extreme of Alwyn Young’s finding for Singapore:

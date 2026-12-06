@@ -137,8 +137,17 @@ export function GrowthDecomposition() {
     } else {
       callout = (
         <>
-          Of {pct(whole.output, 1)} a year, about {Math.round(100 * (tfpShare ?? 0))}% is the residual: growth that more machines and more schooling
-          do not explain. Robert Solow called it technical change; Moses Abramovitz called it “a measure of our ignorance”.
+          {tfpShare != null && tfpShare > 1 ? (
+            <>
+              The residual, {pct(whole.tfp, 1)} a year, is more than the whole {pct(whole.output, 1)} growth of output per worker, because capital
+              deepening or schooling subtracted from growth. It is growth that more machines and more schooling do not explain.
+            </>
+          ) : (
+            <>
+              Of {pct(whole.output, 1)} a year, about {Math.round(100 * (tfpShare ?? 0))}% is the residual: growth that more machines and more schooling
+              do not explain.
+            </>
+          )} Robert Solow called it technical change; Moses Abramovitz called it “a measure of our ignorance”.
         </>
       );
     }
