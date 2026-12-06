@@ -32,7 +32,7 @@ export function OilLeases() {
   const n = rivals + 1;
   const rivalShade = breakEvenShade('first', n, E);
   const [lease, setLease] = useState<ReaderLease>(() => drawLease(randRef.current, 4, LO, HI, E, breakEvenShade('first', 5, E)));
-  const [revealed, setRevealed] = useState<ReaderLease | null>(null);
+  const [revealed, setRevealed] = useState<{ lease: ReaderLease; shade: number } | null>(null);
 
   function bidOn(count: number) {
     let cur = lease;
@@ -45,7 +45,7 @@ export function OilLeases() {
       if (r.won) wins++;
       mine.push((mine.at(-1) ?? 0) + r.profit);
       naive.push((naive.at(-1) ?? 0) + nv.profit);
-      if (i === count - 1) setRevealed(cur);
+      if (i === count - 1) setRevealed({ lease: cur, shade });
       cur = drawLease(randRef.current, rivals, LO, HI, E, rivalShade);
     }
     setLease(cur);
@@ -67,11 +67,12 @@ export function OilLeases() {
       const ta: Axes = { b: tb, xlo: LO - E, xhi: HI + E, ylo: 0, yhi: 1 };
       xTicks(ctx, ta, [10, 30, 50, 70, 90], (v) => `$${v}M`);
       if (revealed) {
-        const r = settleLease(revealed, revealed.signal - shade);
-        vMark(ctx, ta, revealed.value, INK.value, undefined, { dash: [] });
-        revealed.rivalBids.forEach((b) => dot(ctx, ta, b, 0.3, INK.rival, 4));
-        dot(ctx, ta, revealed.signal - shade, 0.3, INK.you, 6);
-        drawScreenText(ctx, `Oil worth ${M(revealed.value)}: ${r.won ? `you won and ${r.profit >= 0 ? 'made' : 'lost'} ${M(Math.abs(r.profit))}` : 'a rival outbid you'}`, tb.x + tb.w - 6, tb.y + 4, {
+        const { lease: last, shade: lastShade } = revealed;
+        const r = settleLease(last, last.signal - lastShade);
+        vMark(ctx, ta, last.value, INK.value, undefined, { dash: [] });
+        last.rivalBids.forEach((b) => dot(ctx, ta, b, 0.3, INK.rival, 4));
+        dot(ctx, ta, last.signal - lastShade, 0.3, INK.you, 6);
+        drawScreenText(ctx, `Oil worth ${M(last.value)}: ${r.won ? `you won and ${r.profit >= 0 ? 'made' : 'lost'} ${M(Math.abs(r.profit))}` : 'a rival outbid you'}`, tb.x + tb.w - 6, tb.y + 4, {
           color: r.won ? (r.profit >= 0 ? INK.good : INK.bad) : INK.muted,
           align: 'right',
           font: FONT,

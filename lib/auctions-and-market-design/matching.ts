@@ -406,10 +406,13 @@ export function citySummary(mech: SchoolMechanism, m: Market, stride = 8, maxLen
   let top3 = 0;
   let un = 0;
   a.forEach((c, s) => {
+    if (c < 0) {
+      un++;
+      return;
+    }
     const r = choiceRank(m, s, c);
     if (r === 0) first++;
     if (r < 3) top3++;
-    if (c < 0) un++;
   });
   let couldGain = 0;
   let checked = 0;

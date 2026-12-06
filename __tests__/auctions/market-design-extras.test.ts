@@ -162,3 +162,16 @@ describe('sub-pools', () => {
     expect(performance.now() - t0).toBeLessThan(10000);
   });
 });
+
+describe('city summary with short lists', () => {
+  it('never counts an unassigned student as a top-three placement', () => {
+    // three students each list only school 0, which has one seat
+    const m = { studentPrefs: [[0], [0], [0]], schoolPriorities: [[0, 1, 2]], capacities: [1] };
+    for (const mech of ['boston', 'da', 'ttc'] as const) {
+      const s = citySummary(mech, m, 1, 1);
+      expect(s.unassigned).toBeCloseTo(2 / 3);
+      expect(s.topThree).toBeCloseTo(1 / 3);
+      expect(s.firstChoice).toBeCloseTo(1 / 3);
+    }
+  });
+});
