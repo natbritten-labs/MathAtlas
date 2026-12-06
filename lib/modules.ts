@@ -78,6 +78,7 @@ import { EMERGENT_ECONOMIES_PAGES } from './emergent-economies-config';
 import { SOCIAL_CHOICE_PAGES } from './social-choice-config';
 import { AUCTIONS_AND_MARKET_DESIGN_PAGES } from './auctions-and-market-design-config';
 import { ECONOMIC_GEOGRAPHY_PAGES } from './economic-geography-config';
+import { ECONOMIC_GROWTH_PAGES } from './economic-growth-config';
 import { BUBBLES_AND_PANICS_PAGES } from './bubbles-and-panics-config';
 import { LEMONS_AND_SIGNALS_PAGES } from './lemons-and-signals-config';
 import { CYCLES_AND_CHAOS_PAGES } from './cycles-and-chaos-config';
@@ -214,6 +215,28 @@ export const MATH_MODULES = [
       'The gravity model fitted to trade between countries',
     ],
     pages: ECONOMIC_GEOGRAPHY_PAGES,
+  },
+  {
+    id: 'economic-growth',
+    title: 'Economic Growth',
+    description: 'Why some countries are rich and others poor, and why the whole world was poor until about 1800 — the hockey stick, Malthus, Solow, convergence, ideas, institutions and the future of growth, on real long-run data',
+    longDescription:
+      'Two thousand years of income per person, almost flat until 1800 and then a hockey stick. Run the Malthusian trap and the Solow model live, '
+      + 'test convergence on the Penn World Table with regressions you can condition, split a country’s growth into capital, schooling and productivity, '
+      + 'simulate Romer’s ideas and Jones’s semi-endogenous growth, re-run Acemoglu, Johnson and Robinson with Albouy’s critique, '
+      + 'and weigh Gordon’s slowdown against the case for AI-driven growth.',
+    accentColor: 'emerald',
+    features: [
+      'Income per person over two thousand years, from the Maddison Project',
+      'The Malthusian trap and the Black Death, simulated and compared with England',
+      'A live Solow phase diagram, and the model tested on real countries',
+      'Convergence regressions on the Penn World Table that you can condition',
+      'Growth accounting for any country, and development accounting across them',
+      'Romer, Jones, and Aghion–Howitt creative destruction, simulated',
+      'The settler-mortality instrument with Albouy’s critique switched on and off',
+      'Demographic transition, miracles, collapses, and the future of growth',
+    ],
+    pages: ECONOMIC_GROWTH_PAGES,
   },
   {
     id: 'proof-techniques',

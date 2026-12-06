@@ -1,0 +1,9 @@
+For almost all of human history, almost everyone was poor. Not poor compared with today's rich countries, but poor in a way that barely changed from one century to the next. This lesson is about the picture that shows it, and the moment it stopped being true.
+
+The first demo plots income per person, measured in dollars of the same buying power, from the year one to today. The numbers come from the Maddison Project, a long effort by economic historians to rebuild national accounts from tax records, harvests, wages and prices. Start on the ordinary linear scale. Britain is drawn in rose, Italy in green, China in red, India in teal and the United States in sky blue, with the world average as a dashed white line. For eighteen centuries the lines hug the floor. Then, around 1800, they bend upward like the blade of a hockey stick. Now switch to the log scale, where steady growth becomes a straight line. Before 1800 the lines wobble but never climb for long. After it, they tilt up and stay tilted.
+
+The second demo measures how fast is fast. Pick a country and drag the two dates. England from 1300 to 1700 grew by less than a fifth of a percent a year. Over a seventy-year lifetime, that is an improvement nobody would notice. Japan from 1950 to 1990 grew by almost six percent a year, so incomes multiplied nearly tenfold in forty years. Growth that compounds, year after year, without stopping, is the new thing.
+
+The third demo shows every country with an estimate as a dot, grouped by region on a log axis. Slide the year from 1820 to today. In 1820 the dots sit in a tight bunch: the richest places were only a few times richer than the poorest. By 2022 the bunch has stretched into a long line, with some regions moving right as a block and others barely moving at all.
+
+So there are two puzzles. Why did growth begin, and why did it begin in some places and not others? This module works through the answers economists have proposed.
