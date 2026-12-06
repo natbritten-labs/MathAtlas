@@ -5,7 +5,7 @@ import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider
 import { ECON } from '@/components/shared/economicsPalette';
 import { REAL_GDP_Q } from '@/lib/macroeconomics/data/national-accounts';
 import { UNEMPLOYMENT_M } from '@/lib/macroeconomics/data/labour';
-import { intervalStarts, sahmIndicator, scoreSignals, triggers, twoQuarterRule } from '@/lib/macroeconomics/cycles';
+import { SAHM_RELEASE_MONTHS, sahmIndicator, sahmSignalDates, scoreSignals, triggers, twoQuarterSignalDates } from '@/lib/macroeconomics/cycles';
 import { endYear, formatDate } from '@/lib/macroeconomics/series';
 import { fmt } from '../shared/chart';
 import { TimeChart, seriesPts } from '../shared/TimeChart';
@@ -20,14 +20,14 @@ import { TimeChart, seriesPts } from '../shared/TimeChart';
  */
 
 const SAHM = sahmIndicator(UNEMPLOYMENT_M);
-const TWO_Q = intervalStarts(twoQuarterRule(REAL_GDP_Q));
+const TWO_Q = twoQuarterSignalDates(REAL_GDP_Q);
 const END = endYear(UNEMPLOYMENT_M);
 
 export function RecessionRules() {
   const [threshold, setThreshold] = useState(0.5);
   const [from, setFrom] = useState(1950);
 
-  const signals = useMemo(() => triggers(SAHM, threshold), [threshold]);
+  const signals = useMemo(() => sahmSignalDates(triggers(SAHM, threshold)), [threshold]);
   const sahmScore = scoreSignals(signals, from, END);
   const twoQScore = scoreSignals(TWO_Q, from, END);
   const recent = signals.filter((s) => s > 2023);
@@ -66,16 +66,17 @@ export function RecessionRules() {
           {threshold < 0.35
             ? `At ${fmt(threshold, 2)} points the rule is jumpy: ${sahmScore.falseAlarms} false alarms, because unemployment wobbles by a few tenths for no reason.`
             : threshold > 0.8
-              ? `At ${fmt(threshold, 2)} points the rule waits too long: it misses ${sahmScore.missed} recession${sahmScore.missed === 1 ? '' : 's'} and speaks ${fmt(sahmScore.meanLagMonths, 1)} months after the peak on average.`
-              : `At ${fmt(threshold, 2)} points the Sahm rule catches ${sahmScore.caught} of ${sahmScore.caught + sahmScore.missed} recessions, typically ${fmt(sahmScore.meanLagMonths, 1)} months after they begin, while the two-quarter rule misses ${twoQScore.missed}.${recent.length ? ` It fired in ${formatDate(recent[0], 12)} without a recession following (as of late 2026): a warning that rules of thumb can break.` : ''}`}
+              ? `At ${fmt(threshold, 2)} points the rule waits too long: ${sahmScore.missed ? `it misses ${sahmScore.missed} recession${sahmScore.missed === 1 ? '' : 's'}, and` : 'it never cries wolf, but'} it speaks ${fmt(sahmScore.meanLagMonths, 1)} months after the peak on average, when the damage is done.`
+              : `At ${fmt(threshold, 2)} points the Sahm rule catches ${sahmScore.caught} of ${sahmScore.caught + sahmScore.missed} recessions, typically ${fmt(sahmScore.meanLagMonths, 1)} months after they begin, while the two-quarter rule misses ${twoQScore.missed}.${recent.length ? ` It fired with the ${formatDate(recent[0] - SAHM_RELEASE_MONTHS / 12, 12)} jobs report without a recession following (as of late 2026): a warning that rules of thumb can break.` : ''}`}
         </DemoCallout>
         <div className="grid gap-3 sm:grid-cols-2">
           <LabeledSlider label="Sahm threshold" value={threshold} displayValue={`${fmt(threshold, 2)} points`} min={0.2} max={1.2} step={0.05} onValueChange={setThreshold} tone="rose" />
           <LabeledSlider label="Test from" value={from} min={1950} max={2000} step={1} onValueChange={setFrom} />
         </div>
         <DemoNote>
-          Rose lines mark Sahm triggers; blue lines mark the first of two or more falling quarters of real GDP (current BEA
-          vintage). A signal counts if it falls between an NBER peak and a year after the trough. Indicator computed here from
+          Lines mark when each signal could first be seen: rose for a Sahm trigger, with that month’s jobs report early the next
+          month; blue for two falling quarters of real GDP (current BEA vintage), with the advance estimate about a month after
+          the second quarter ends. A signal counts if it comes between an NBER peak and a year after the trough. Indicator computed here from
           BLS UNRATE, following Claudia Sahm (2019).
         </DemoNote>
       </DemoControls>

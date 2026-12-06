@@ -132,6 +132,24 @@ export function scoreSignals(signals: readonly number[], from: number, to: numbe
   return { caught, missed: recs.length - caught, falseAlarms, meanLagMonths: caught ? lagSum / caught : NaN };
 }
 
+/**
+ * When each rule could first be seen, so the two are compared fairly. A Sahm
+ * trigger in month t is known when that month's jobs report comes out, early
+ * the next month. Two falling quarters are known when the advance GDP estimate
+ * for the second of them is published, about a month after it ends: half a
+ * year plus a month after the first falling quarter begins.
+ */
+export const SAHM_RELEASE_MONTHS = 1;
+export const GDP_RELEASE_MONTHS = 1;
+
+export function sahmSignalDates(triggerMonths: readonly number[]): number[] {
+  return triggerMonths.map((t) => t + SAHM_RELEASE_MONTHS / 12);
+}
+
+export function twoQuarterSignalDates(gdp: Series): number[] {
+  return twoQuarterRule(gdp).map((r) => r.start + 0.5 + GDP_RELEASE_MONTHS / 12);
+}
+
 /** Turn interval starts into signal dates (for the two-quarter rule). */
 export function intervalStarts(intervals: readonly Interval[]): number[] {
   return intervals.map((r) => r.start);

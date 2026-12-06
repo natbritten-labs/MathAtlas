@@ -28,9 +28,11 @@ import {
   okunPoints,
   recessionDepths,
   sahmIndicator,
+  sahmSignalDates,
   scoreSignals,
   triggers,
   twoQuarterRule,
+  twoQuarterSignalDates,
 } from '@/lib/macroeconomics/cycles';
 import { REAL_GDP_Q } from '@/lib/macroeconomics/data/national-accounts';
 import { UNEMPLOYMENT_M } from '@/lib/macroeconomics/data/labour';
@@ -215,6 +217,22 @@ describe('business cycles', () => {
     const starts = intervalStarts(twoQuarterRule(REAL_GDP_Q));
     expect(starts.some((s) => s >= 2000.75 && s <= 2002)).toBe(false);
     expect(starts.some((s) => s >= 2008 && s <= 2009)).toBe(true);
+  });
+
+  it('dates both recession rules by when they could first be seen', () => {
+    const sahm = sahmSignalDates(triggers(sahmIndicator(UNEMPLOYMENT_M), 0.5));
+    const twoQ = twoQuarterSignalDates(REAL_GDP_Q);
+    // the July 2024 Sahm trigger arrives with the jobs report in August 2024
+    expect(sahm.some((s) => Math.abs(s - (2024 + 7 / 12)) < 1e-6)).toBe(true);
+    // a two-quarter signal is known only after the second falling quarter is published
+    const runs = twoQuarterRule(REAL_GDP_Q);
+    twoQ.forEach((s, k) => expect(s).toBeCloseTo(runs[k].start + 0.5 + 1 / 12, 6));
+    const s = scoreSignals(sahm, 1950, 2027);
+    const q = scoreSignals(twoQ, 1950, 2027);
+    // the GDP rule misses 1960 and 2001 and, dated fairly, speaks later than the Sahm rule
+    expect(q.missed).toBe(2);
+    expect(q.falseAlarms).toBe(0);
+    expect(q.meanLagMonths).toBeGreaterThan(s.meanLagMonths);
   });
 
   it('fits Okun’s law with a slope near −0.4', () => {
