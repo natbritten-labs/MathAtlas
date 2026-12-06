@@ -5,7 +5,7 @@ import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider
 import { ECON } from '@/components/shared/economicsPalette';
 import { HYPERINFLATIONS } from '@/lib/macroeconomics/data/history';
 import { caganPath, dailyRate, doublingDays, revenueMaximisingGrowth, steadySeigniorage } from '@/lib/macroeconomics/inflation';
-import { fmt } from '../shared/chart';
+import { fmt, intLabel } from '../shared/chart';
 import { TimeChart } from '../shared/TimeChart';
 
 /**
@@ -61,7 +61,7 @@ export function Hyperinflation() {
           xLabel="Month"
           yLabel="Monthly inflation (log scale)"
           yFormat={pctTick}
-          xFormat={(v) => fmt(v, 0)}
+          xFormat={intLabel}
           recessions={false}
           hLines={[{ y: logPct(50), color: 'rgba(251,113,133,0.4)', label: 'Cagan’s line: 50% a month' }]}
           hoverLabel={(x) => `month ${Math.round(x)}`}

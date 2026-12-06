@@ -172,3 +172,12 @@ describe('demo slider extremes', () => {
             }
   });
 });
+
+describe('chart helpers', () => {
+  it('labels only whole-number ticks, so no integer is printed twice', async () => {
+    const { intLabel } = await import('@/components/Macroeconomics/shared/chart');
+    const ticks = [0, 0.5, 1, 1.5, 2, 2.5, 3].map(intLabel).filter((t) => t !== '');
+    expect(ticks).toEqual(['0', '1', '2', '3']);
+    expect(new Set(ticks).size).toBe(ticks.length);
+  });
+});

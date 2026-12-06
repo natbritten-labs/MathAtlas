@@ -6,7 +6,7 @@ import { drawScreenText, useCanvas, type PlotView } from '@/components/Calculus/
 import { ECON } from '@/components/shared/economicsPalette';
 import { gdpThreeWays, spendingShares } from '@/lib/macroeconomics/accounts';
 import { NIPA_YEARS } from '@/lib/macroeconomics/data/national-accounts';
-import { SMALL_FONT, TINY_FONT, chartView, clearChart, dollarsFromBillions, drawAxes, drawKey, drawPath, drawVLine, fmt, shadeRecessions, useHover } from '../shared/chart';
+import { SMALL_FONT, TINY_FONT, chartView, clearChart, dollarsFromBillions, drawBarText, drawAxes, drawKey, drawPath, drawVLine, fmt, shadeRecessions, useHover } from '../shared/chart';
 
 /**
  * US GDP measured two of the three ways for any year since 1929. The top
@@ -76,7 +76,7 @@ export function ThreeWays() {
           }
           const mid = p.v < 0 ? (sx(p.v) + sx(0)) / 2 : (sx(a) + sx(b)) / 2;
           const w = Math.abs(sx(b) - sx(a));
-          if (w > 44) drawScreenText(ctx, `${p.name} ${fmt((100 * p.v) / t.gdp, 0)}%`, mid, y + 15, { color: '#0a0a1a', align: 'center', baseline: 'middle', font: TINY_FONT });
+          if (w > 44) drawBarText(ctx, `${p.name} ${fmt((100 * p.v) / t.gdp, 0)}%`, mid, y + 15);
         }
       };
       bar(16, 'Spending', [
@@ -106,7 +106,7 @@ export function ThreeWays() {
 
   const { canvasRef } = useCanvas(
     (ctx, width, height) => {
-      const view = chartView(width, height, { xMin: 1929, xMax: NIPA_YEARS.last + 1, yMin: -10, yMax: 80 }, { left: 40 });
+      const view = chartView(width, height, { xMin: 1929, xMax: NIPA_YEARS.last + 1, yMin: -10, yMax: 100 }, { left: 40 });
       viewRef.current = view;
       clearChart(ctx, width, height);
       shadeRecessions(ctx, view);
@@ -122,7 +122,7 @@ export function ThreeWays() {
         { color: I_COLOR, label: 'investment' },
         { color: G_COLOR, label: 'government' },
         { color: NX_COLOR, label: 'net exports' },
-      ], 'right');
+      ], 1950);
     },
     [year, hover.x, shareSeries]
   );

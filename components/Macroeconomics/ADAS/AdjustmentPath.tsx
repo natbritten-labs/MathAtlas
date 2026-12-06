@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { ECON } from '@/components/shared/economicsPalette';
 import { ADAS_BASE, adjustmentPath, type ADAS, type PolicyResponse } from '@/lib/macroeconomics/adas';
-import { fmt, signed } from '../shared/chart';
+import { fmt, intLabel, signed } from '../shared/chart';
 import { TimeChart } from '../shared/TimeChart';
 
 /**
@@ -43,7 +43,7 @@ export function AdjustmentPath() {
         yRange={[-10, 10]}
         xLabel="Years after the shock"
         yLabel="Percent"
-        xFormat={(v) => fmt(v, 0)}
+        xFormat={intLabel}
         recessions={false}
         hoverLabel={(x) => `year ${Math.round(x)}`}
         height={290}

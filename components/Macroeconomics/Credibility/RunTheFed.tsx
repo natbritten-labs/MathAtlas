@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { ECON } from '@/components/shared/economicsPalette';
 import { autopilotRate, fedScore, initialFedState, stepFed, type FedGameSettings, type FedGameState, type Scenario } from '@/lib/macroeconomics/credibility';
-import { fmt, signed } from '../shared/chart';
+import { fmt, intLabel, signed } from '../shared/chart';
 import { TimeChart } from '../shared/TimeChart';
 
 /**
@@ -75,7 +75,7 @@ export function RunTheFed() {
         yRange={[lo, hi]}
         xLabel="Years in office"
         yLabel="Percent"
-        xFormat={(v) => fmt(v, 0)}
+        xFormat={intLabel}
         recessions={false}
         hLines={[{ y: SETTINGS.target, color: 'rgba(251,113,133,0.4)', label: 'target 2%' }]}
         hoverLabel={(x) => `quarter ${Math.round(x * 4)}`}

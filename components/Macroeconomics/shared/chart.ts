@@ -17,6 +17,15 @@ export const SMALL_FONT = '11px ui-sans-serif, system-ui, sans-serif';
 export const TINY_FONT = '10px ui-sans-serif, system-ui, sans-serif';
 export const BOLD_FONT = '600 12px ui-sans-serif, system-ui, sans-serif';
 
+/** Dark text on a coloured bar, without the dark halo drawScreenText adds (which smears on light fills). */
+export function drawBarText(ctx: CanvasRenderingContext2D, text: string, x: number, y: number) {
+  ctx.font = TINY_FONT;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#0a0a1a';
+  ctx.fillText(text, x, y);
+}
+
 const GRID = 'rgba(148, 163, 184, 0.10)';
 const AXIS = 'rgba(203, 213, 225, 0.55)';
 
@@ -59,6 +68,11 @@ export function chartView(width: number, height: number, box: Box, margins: Part
 export function clearChart(ctx: CanvasRenderingContext2D, width: number, height: number) {
   ctx.fillStyle = ECON.background;
   ctx.fillRect(0, 0, width, height);
+}
+
+/** Axis labels for whole-number ticks only, so a fine tick step never prints the same integer twice. */
+export function intLabel(v: number): string {
+  return Math.abs(v - Math.round(v)) < 1e-6 ? fmt(v, 0) : '';
 }
 
 /** Format a number with a fixed number of decimals and a true minus sign. */
@@ -245,8 +259,25 @@ export function drawHLine(ctx: CanvasRenderingContext2D, view: PlotView, y: numb
   if (label) drawScreenText(ctx, label, view.sx(view.xMax) - 4, view.sy(y) - 3, { color, align: 'right', baseline: 'bottom', font: TINY_FONT });
 }
 
-/** A vertical marker line with an optional label at the top. */
-export function drawVLine(ctx: CanvasRenderingContext2D, view: PlotView, x: number, color: string, label = '', dash = [3, 4]) {
+/** Label rows for vertical lines, so that neighbouring labels stack instead of overlapping. */
+export function vLineLabelRows(ctx: CanvasRenderingContext2D, view: PlotView, lines: readonly { x: number; label?: string }[]): number[] {
+  ctx.font = TINY_FONT;
+  const mid = (view.sx(view.xMin) + view.sx(view.xMax)) / 2;
+  const taken: [number, number][][] = [];
+  return lines.map((l) => {
+    if (!l.label || l.x < view.xMin || l.x > view.xMax) return 0;
+    const px = view.sx(l.x);
+    const w = ctx.measureText(l.label).width + 8;
+    const span: [number, number] = px > mid ? [px - w, px] : [px, px + w];
+    let row = 0;
+    while ((taken[row] ?? []).some(([a, b]) => span[0] < b && span[1] > a)) row++;
+    (taken[row] ??= []).push(span);
+    return row;
+  });
+}
+
+/** A vertical marker line with an optional label at the top (moved down `row` lines). */
+export function drawVLine(ctx: CanvasRenderingContext2D, view: PlotView, x: number, color: string, label = '', dash = [3, 4], row = 0) {
   if (x < view.xMin || x > view.xMax) return;
   ctx.save();
   ctx.strokeStyle = color;
@@ -259,7 +290,7 @@ export function drawVLine(ctx: CanvasRenderingContext2D, view: PlotView, x: numb
   ctx.restore();
   if (label) {
     const right = view.sx(x) > (view.sx(view.xMin) + view.sx(view.xMax)) / 2;
-    drawScreenText(ctx, label, view.sx(x) + (right ? -4 : 4), view.sy(view.yMax) + 2, {
+    drawScreenText(ctx, label, view.sx(x) + (right ? -4 : 4), view.sy(view.yMax) + 2 + row * 12, {
       color,
       align: right ? 'right' : 'left',
       font: TINY_FONT,
@@ -272,11 +303,17 @@ export function drawKey(
   ctx: CanvasRenderingContext2D,
   view: PlotView,
   items: readonly { color: string; label: string; dash?: boolean }[],
-  corner: 'left' | 'right' = 'left'
+  corner: 'left' | 'right' | number = 'left'
 ) {
   ctx.font = SMALL_FONT;
   const w = Math.max(0, ...items.map((i) => ctx.measureText(i.label).width)) + 24;
-  const x = corner === 'left' ? view.sx(view.xMin) + 8 : view.sx(view.xMax) - w - 6;
+  // A number places the key's left edge at that x value, clamped inside the chart.
+  const x =
+    typeof corner === 'number'
+      ? Math.min(view.sx(view.xMax) - w - 6, Math.max(view.sx(view.xMin) + 8, view.sx(corner)))
+      : corner === 'left'
+        ? view.sx(view.xMin) + 8
+        : view.sx(view.xMax) - w - 6;
   let y = view.sy(view.yMax) + 6;
   for (const item of items) {
     ctx.strokeStyle = item.color;

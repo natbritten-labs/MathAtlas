@@ -56,7 +56,7 @@ export function ADASModel() {
       drawVLine(ctx, view, m.potential, ECON.potential, 'LRAS (potential)', []);
       drawPath(ctx, view, adLine(m), { color: ECON.demand, width: 2.5 });
       drawPath(ctx, view, asLine(m), { color: ECON.supply, width: 2.5 });
-      const adLabelP = Math.min(Y1 - 1, Math.max(Y0 + 1, 100 + (m.demand - X1 + 1) / m.eta));
+      const adLabelP = Math.min(Y1 - 1, Math.max(Y0 + 1, 100 + (m.demand - X0 - 4) / m.eta));
       drawScreenText(ctx, 'AD', view.sx(adOutput(m, adLabelP)) + 6, view.sy(adLabelP), { color: ECON.demand, font: SMALL_FONT });
       const asLabelY = X1 - 1;
       drawScreenText(ctx, 'SRAS', view.sx(asLabelY) - 4, view.sy(srasPrice(m, asLabelY)) - 6, { color: ECON.supply, align: 'right', baseline: 'bottom', font: SMALL_FONT });

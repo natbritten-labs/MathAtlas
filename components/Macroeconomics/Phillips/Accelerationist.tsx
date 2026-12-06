@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { ECON } from '@/components/shared/economicsPalette';
 import { acceleratorLimit, acceleratorPath, type AcceleratorSettings } from '@/lib/macroeconomics/phillips';
-import { fmt } from '../shared/chart';
+import { fmt, intLabel } from '../shared/chart';
 import { TimeChart } from '../shared/TimeChart';
 
 /**
@@ -39,7 +39,7 @@ export function Accelerationist() {
         yRange={[yMin, yMax]}
         xLabel="Year"
         yLabel="Percent"
-        xFormat={(v) => fmt(v, 0)}
+        xFormat={intLabel}
         recessions={false}
         hLines={[{ y: s.uStar, color: 'rgba(251,191,36,0.4)', label: `natural rate ${fmt(s.uStar, 1)}%` }]}
         vLines={[{ x: s.startYear, color: ECON.muted, label: 'policy starts' }]}

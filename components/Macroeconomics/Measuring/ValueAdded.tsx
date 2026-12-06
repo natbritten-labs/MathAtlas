@@ -5,7 +5,7 @@ import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider
 import { drawScreenText, useCanvas } from '@/components/Calculus/shared/plot';
 import { ECON } from '@/components/shared/economicsPalette';
 import { valueAddedChain } from '@/lib/macroeconomics/accounts';
-import { SMALL_FONT, TINY_FONT, clearChart, fmt } from '../shared/chart';
+import { SMALL_FONT, TINY_FONT, clearChart, drawBarText, fmt } from '../shared/chart';
 
 /**
  * The production approach: GDP is the sum of value added. A loaf's journey
@@ -66,7 +66,7 @@ export function ValueAdded() {
           }
           ctx.restore();
         }
-        if (w > 40) drawScreenText(ctx, `$${fmt(s.valueAdded, 2)}`, x + w / 2, 97, { color: '#0a0a1a', align: 'center', baseline: 'middle', font: TINY_FONT });
+        if (w > 40) drawBarText(ctx, `$${fmt(s.valueAdded, 2)}`, x + w / 2, 97);
         x += w;
       });
       // chain of stages

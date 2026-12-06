@@ -76,6 +76,16 @@ export function LabourFlows() {
     (ctx, width, height) => {
       clearChart(ctx, width, height);
       const pos = { E: [width * 0.2, height * 0.32], U: [width * 0.8, height * 0.32], N: [width * 0.5, height * 0.8] } as const;
+      const names = { E: 'Employed', U: 'Unemployed', N: 'Not in labour force' } as const;
+      ctx.font = BOLD_FONT;
+      const halfW = {
+        E: Math.max(44, ctx.measureText(names.E).width / 2 + 9),
+        U: Math.max(44, ctx.measureText(names.U).width / 2 + 9),
+        N: Math.max(44, ctx.measureText(names.N).width / 2 + 9),
+      };
+      // Distance from a box's centre to its edge along the unit vector (ux, uy), plus a gap.
+      const edge = (k: keyof typeof pos, ux: number, uy: number) =>
+        Math.min(halfW[k] / Math.max(1e-6, Math.abs(ux)), 24 / Math.max(1e-6, Math.abs(uy))) + 4;
       const flows: [keyof typeof pos, keyof typeof pos, number, number][] = [
         ['E', 'U', start.E * p.EU, 18],
         ['U', 'E', start.U * p.UE, 18],
@@ -92,10 +102,14 @@ export function LabourFlows() {
         const len = Math.hypot(dx, dy);
         const nx = -dy / len;
         const ny = dx / len;
-        const sx = x0 + nx * off + (dx / len) * 46;
-        const sy = y0 + ny * off + (dy / len) * 26;
-        const ex = x1 + nx * off - (dx / len) * 46;
-        const ey = y1 + ny * off - (dy / len) * 26;
+        const ux = dx / len;
+        const uy = dy / len;
+        const d0 = edge(a, ux, uy);
+        const d1 = edge(b, ux, uy) + 6;
+        const sx = x0 + nx * off + ux * d0;
+        const sy = y0 + ny * off + uy * d0;
+        const ex = x1 + nx * off - ux * d1;
+        const ey = y1 + ny * off - uy * d1;
         const w = Math.max(1.5, Math.min(12, v / 400));
         ctx.strokeStyle = b === 'E' ? E_COLOR : b === 'U' ? U_COLOR : N_COLOR;
         ctx.globalAlpha = 0.7;
@@ -112,7 +126,7 @@ export function LabourFlows() {
         ctx.lineTo(ex + Math.cos(ang - 2.5) * (w + 6), ey + Math.sin(ang - 2.5) * (w + 6));
         ctx.fill();
         ctx.globalAlpha = 1;
-        drawScreenText(ctx, `${fmt(v / 1000, 1)}m`, (sx + ex) / 2 + nx * 12, (sy + ey) / 2 + ny * 12, { color: ECON.text, align: 'center', baseline: 'middle', font: TINY_FONT });
+        drawScreenText(ctx, `${fmt(v / 1000, 1)}m`, (sx + ex) / 2 + nx * (w / 2 + 9), (sy + ey) / 2 + ny * (w / 2 + 9), { color: ECON.text, align: 'center', baseline: 'middle', font: TINY_FONT });
       }
       const box = (k: keyof typeof pos, label: string, n: number, color: string) => {
         const [x, y] = pos[k];
@@ -120,15 +134,15 @@ export function LabourFlows() {
         ctx.strokeStyle = color;
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.roundRect(x - 44, y - 24, 88, 48, 8);
+        ctx.roundRect(x - halfW[k], y - 24, 2 * halfW[k], 48, 8);
         ctx.fill();
         ctx.stroke();
         drawScreenText(ctx, label, x, y - 8, { color, align: 'center', baseline: 'middle', font: BOLD_FONT });
         drawScreenText(ctx, `${fmt(n / 1000, 1)}m`, x, y + 9, { color: ECON.text, align: 'center', baseline: 'middle', font: TINY_FONT });
       };
-      box('E', 'Employed', start.E, E_COLOR);
-      box('U', 'Unemployed', start.U, U_COLOR);
-      box('N', 'Not in labour force', start.N, N_COLOR);
+      box('E', names.E, start.E, E_COLOR);
+      box('U', names.U, start.U, U_COLOR);
+      box('N', names.N, start.N, N_COLOR);
       drawScreenText(ctx, `People moving each month, ${year} average`, 8, 8, { color: ECON.muted, font: TINY_FONT });
     },
     [year, find, lose]

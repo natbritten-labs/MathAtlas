@@ -98,8 +98,14 @@ export function CircularFlow() {
           ctx.fill();
         }
         const lx = 0.25 * x0 + 0.5 * mx + 0.25 * x1;
-        const ly = 0.25 * y0 + 0.5 * my + 0.25 * y1;
-        drawScreenText(ctx, `${label} ${fmt(value, 0)}`, lx, ly, { color, align: 'center', baseline: 'middle', font: TINY_FONT });
+        // Keep the big arcs' labels off the band and its moving dots.
+        const ly = 0.25 * y0 + 0.5 * my + 0.25 * y1 + (Math.abs(bend) > 50 ? Math.sign(bend) * (w / 2 + 9) : 0);
+        const text = `${label} ${fmt(value, 0)}`;
+        ctx.font = TINY_FONT;
+        const tw = ctx.measureText(text).width + 6;
+        ctx.fillStyle = ECON.background;
+        ctx.fillRect(lx - tw / 2, ly - 7, tw, 14);
+        drawScreenText(ctx, text, lx, ly, { color, align: 'center', baseline: 'middle', font: TINY_FONT });
       };
       arrow('households', 'firms', round.consumption, ECON.demand, 'consumption', -95);
       arrow('firms', 'households', income, ECON.output, 'income', 95);
@@ -164,6 +170,11 @@ export function CircularFlow() {
           else ctx.moveTo(x, sy(v));
         });
         ctx.stroke();
+        const last = history[history.length - 1];
+        ctx.fillStyle = ECON.output;
+        ctx.beginPath();
+        ctx.arc(x0 + ((x1 - x0) * (history.length - 1)) / (HISTORY - 1), sy(last), 3, 0, Math.PI * 2);
+        ctx.fill();
         drawScreenText(ctx, 'Income, round by round', x0, 12, { color: ECON.text, font: SMALL_FONT });
       }
     },

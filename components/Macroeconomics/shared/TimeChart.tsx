@@ -16,6 +16,7 @@ import {
   niceRange,
   shadeRecessions,
   useHover,
+  vLineLabelRows,
   type Margins,
 } from './chart';
 import { timeAt, type Series } from '@/lib/macroeconomics/series';
@@ -135,7 +136,8 @@ export function TimeChart({
       if (recessions) shadeRecessions(ctx, view, recessions);
       drawAxes(ctx, view, { yLabel, xLabel, yFormat, xFormat, yStep, zeroLine: true });
       for (const r of hLines) drawHLine(ctx, view, r.y, r.color, r.label);
-      for (const v of vLines) drawVLine(ctx, view, v.x, v.color, v.label);
+      const rows = vLineLabelRows(ctx, view, vLines);
+      vLines.forEach((v, k) => drawVLine(ctx, view, v.x, v.color, v.label, undefined, rows[k]));
       for (const l of lines) drawPath(ctx, view, l.pts, { color: l.color, width: l.width ?? 2, dash: l.dash });
       if (legend) drawKey(ctx, view, lines.filter((l) => !l.quiet).map((l) => ({ color: l.color, label: l.label, dash: !!l.dash })), legend);
       const hx = hover.x;

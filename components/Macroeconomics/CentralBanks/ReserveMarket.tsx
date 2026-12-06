@@ -48,7 +48,8 @@ export function ReserveMarket() {
       drawAxes(ctx, view, { xLabel: 'Reserves ($bn)', yLabel: 'Overnight rate (%)', yFormat: (v) => `${fmt(v, regime === 'ample' ? 2 : 0)}%` });
       ctx.fillStyle = 'rgba(167, 139, 250, 0.12)';
       ctx.fillRect(view.sx(0), view.sy(upper), view.sx(xMax) - view.sx(0), view.sy(lower) - view.sy(upper));
-      drawScreenText(ctx, 'target range', view.sx(xMax) - 6, view.sy(upper) + 2, { color: ECON.rate, align: 'right', font: SMALL_FONT });
+      // Inside the band at the lower left, clear of the right-hand line labels.
+      drawScreenText(ctx, 'target range', view.sx(xMax * 0.3), view.sy(lower) - 3, { color: ECON.rate, baseline: 'bottom', font: SMALL_FONT });
       drawHLine(ctx, view, s.discount, ECON.inflation, 'discount window (ceiling)');
       if (regime === 'ample') {
         drawHLine(ctx, view, s.iorb, ECON.money, 'interest on reserves');

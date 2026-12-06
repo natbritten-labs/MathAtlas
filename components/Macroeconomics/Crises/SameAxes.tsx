@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
 import { DEPRESSION_UNEMPLOYMENT } from '@/lib/macroeconomics/data/history';
 import { CRISES, fromPeak, hasData, summarise, type CrisisId, type CrisisMeasure } from '@/lib/macroeconomics/crises';
-import { fmt, signed } from '../shared/chart';
+import { fmt, intLabel, signed } from '../shared/chart';
 import { TimeChart } from '../shared/TimeChart';
 import { CRISIS_COLORS } from './colors';
 
@@ -55,11 +55,12 @@ export function SameAxes() {
   return (
     <DemoFrame>
       <TimeChart
+        legend={false}
         lines={lines}
         xRange={[0, months]}
         xLabel="Months after the business-cycle peak"
         yLabel={y}
-        xFormat={(v) => fmt(v, 0)}
+        xFormat={intLabel}
         recessions={false}
         hLines={[{ y: measure === 'unemployment' ? 0 : 100, color: 'rgba(226,232,240,0.35)', label: 'peak level' }]}
         hoverLabel={(x) => `month ${Math.round(x)}`}
