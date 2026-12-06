@@ -2973,6 +2973,19 @@ export function CyclesAndChaosIcon({ className = '', size = 32 }: IconProps) {
   );
 }
 
+/** Macroeconomics: a growth path through shaded recessions */
+export function MacroeconomicsIcon({ className = '', size = 32 }: IconProps) {
+  return (
+    <Frame size={size} className={className}>
+      <rect x="11" y="5" width="4" height="22" className="fill-slate-400/25" />
+      <rect x="21" y="5" width="3" height="22" className="fill-slate-400/25" />
+      <path d="M 5 4 L 5 27 L 28 27" className="stroke-blue-700 dark:stroke-blue-200" strokeWidth="1.4" strokeLinecap="round" opacity="0.7" />
+      <path d="M 6 22 L 10 18.5 L 13 20.5 L 16 16 L 20 12.5 L 22.5 14.5 L 27 7" className="stroke-blue-500" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="27" cy="7" r="2" className="fill-blue-300" />
+    </Frame>
+  );
+}
+
 export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Element> = {
   'group-theory': GroupTheoryIcon,
   'galois-theory': GaloisTheoryIcon,
@@ -3057,4 +3070,5 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'bubbles-and-panics': BubblesAndPanicsIcon,
   'lemons-and-signals': LemonsAndSignalsIcon,
   'cycles-and-chaos': CyclesAndChaosIcon,
+  'macroeconomics': MacroeconomicsIcon,
 };

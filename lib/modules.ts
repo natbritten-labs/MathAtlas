@@ -82,6 +82,7 @@ import { ECONOMIC_GROWTH_PAGES } from './economic-growth-config';
 import { BUBBLES_AND_PANICS_PAGES } from './bubbles-and-panics-config';
 import { LEMONS_AND_SIGNALS_PAGES } from './lemons-and-signals-config';
 import { CYCLES_AND_CHAOS_PAGES } from './cycles-and-chaos-config';
+import { MACROECONOMICS_PAGES } from './macroeconomics-config';
 
 /**
  * The math module registry: the single source of truth for which modules
@@ -628,6 +629,34 @@ export const MATH_MODULES = [
       'The Phillips machine: an economy built out of water',
     ],
     pages: CYCLES_AND_CHAOS_PAGES,
+  },
+  {
+    id: 'macroeconomics',
+    title: 'Macro\u00adeconomics',
+    description: 'GDP, inflation, unemployment and how central banks fight inflation, built on real US data — CPI baskets, recession rules, the Taylor rule, the Phillips curve, debt dynamics and three crises compared',
+    longDescription:
+      'How do you measure a whole economy, and what can anyone do when it stalls or overheats? Measure US GDP three ways since 1929, '
+      + 'build your own CPI basket from real BLS prices, run the labour market as flows, and spot recessions with the Sahm rule. '
+      + 'Watch a loan create a deposit, set a Taylor rule and replay history with it in charge, start a Cagan hyperinflation, '
+      + 'recover the Phillips curve from the data, drive a debt simulator, and put 1929, 2008 and 2020 on the same axes.',
+    accentColor: 'blue',
+    features: [
+      'GDP by spending and by income from BEA data since 1929',
+      'Build your own CPI basket from real BLS item prices',
+      'Labour-market flows and the steady-state unemployment rate',
+      'Recession rules tested against NBER dates',
+      'Loans that create deposits on live balance sheets',
+      'Your own Taylor rule, replayed against history in an estimated model',
+      'Cagan hyperinflations and the Hanke–Krus table',
+      'The Phillips curve before and after anchored expectations',
+      'An interactive AD–AS model with shocks and policy',
+      'Spending, transfer and balanced-budget multipliers',
+      'Run the Fed while the public decides whether to believe you',
+      'A debt simulator driven by r − g',
+      '1929, 2008 and 2020 on the same axes',
+      'Interest parity, the carry trade and the impossible trinity',
+    ],
+    pages: MACROECONOMICS_PAGES,
   },
   {
     id: 'probability',
