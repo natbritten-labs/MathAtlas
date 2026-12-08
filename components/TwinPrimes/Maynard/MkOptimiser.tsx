@@ -162,7 +162,7 @@ function MkOptimiserInner() {
         </Legend>
         <DemoCallout tone={value > 2 ? 'teal' : undefined}>{callout}</DemoCallout>
         <DemoNote>
-          F runs over combinations of (1 − t₁ − … − t_k)^c times symmetric monomials. Both integrals are exact; the best F is the top eigenvector of a
+          F runs over combinations of (1 − t₁ − … − t<sub>k</sub>)<sup>c</sup> times symmetric monomials. Both integrals are exact; the best F is the top eigenvector of a
           generalised eigenproblem. Every value found is a lower bound, since a better F can only raise the ratio.
         </DemoNote>
       </DemoControls>

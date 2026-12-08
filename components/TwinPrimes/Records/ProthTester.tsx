@@ -74,7 +74,7 @@ export function ProthTester() {
             <div key={`${r.form.sign}`} className="space-y-1 rounded border border-border p-3">
               <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
                 <span className="font-mono">
-                  {r.form.k.toString()}·2^{r.form.n} {r.form.sign > 0 ? '+' : '−'} 1
+                  {r.form.k.toString()}·2<sup>{r.form.n}</sup> {r.form.sign > 0 ? '+' : '−'} 1
                 </span>
                 <span className="text-xs text-muted-foreground">
                   {r.kind === 'proth' ? `Proth, base a = ${r.parameter}` : `Lucas–Lehmer–Riesel, P = ${r.parameter}`} · step {done} of {r.total}

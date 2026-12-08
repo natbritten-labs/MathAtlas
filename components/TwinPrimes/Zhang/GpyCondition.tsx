@@ -108,8 +108,8 @@ export function GpyCondition() {
               }. ${theta > 0.97 ? 'GPY sharpened (3.4) to show that for θ ≥ 0.971, as the Elliott–Halberstam conjecture would give, every admissible 6-tuple wins, as the amber curve does, so gaps of at most 16 would recur.' : theta < 0.53 ? 'Just above ½ the tuple has to be enormous, because the margin over ½ is tiny.' : ''}`}
         </DemoCallout>
         <DemoNote>
-          Condition (3.4) of Goldston, Pintz and Yıldırım, “Primes in tuples I” (2005). The amber curve is (θ/2)·4k(k − 1)/j²_(k−2), with j_ν the
-          first zero of the Bessel function J_ν (Polymath8a, Theorem 2.12).
+          Condition (3.4) of Goldston, Pintz and Yıldırım, “Primes in tuples I” (2005). The amber curve is (θ/2)·4k(k − 1)/j²<sub>k−2</sub>, with j<sub>ν</sub> the
+          first zero of the Bessel function J<sub>ν</sub> (Polymath8a, Theorem 2.12).
         </DemoNote>
       </DemoControls>
     </DemoFrame>

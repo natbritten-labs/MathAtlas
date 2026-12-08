@@ -70,9 +70,9 @@ export default function TwinPrimeConstantPage() {
         <ProductConvergence />
         <DeepDive title="Computing C₂ to many digits" accentColor="purple">
           <p>
-            The tail of the product after the primes up to P takes off about C₂ Σ_{'{p > P}'} 1/p², which is roughly C₂/(P log P). So the product over
+            The tail of the product after the primes up to P takes off about C₂ Σ<sub>p &gt; P</sub> 1/p², which is roughly C₂/(P log P). So the product over
             primes up to ten million is right to about eight decimals and no better. To go further, take logarithms. Since log(1 − 1/(p − 1)²) = log(1 − 2/p) − 2 log(1 − 1/p), expanding both gives
-            log C₂ = −Σ_{'{k ≥ 2}'} (2ᵏ − 2)/k · P*(k), where P*(k) = Σ_{'{p ≥ 3}'} 1/pᵏ is the prime zeta function without its first term. The series
+            log C₂ = −Σ<sub>k ≥ 2</sub> (2ᵏ − 2)/k · P*(k), where P*(k) = Σ<sub>p ≥ 3</sub> 1/pᵏ is the prime zeta function without its first term. The series
             converges geometrically, and faster still if the first few primes are handled by hand. That is how John Wrench computed
             C₂ to 42 decimal places in 1961 (Mathematics of Computation 15).
           </p>
@@ -118,7 +118,7 @@ export default function TwinPrimeConstantPage() {
 
       <SummaryCard title="Key Takeaways" theme="purple">
         <ul className="space-y-2 text-sm">
-          <li>C₂ = ∏_{'{p ≥ 3}'} (1 − 1/(p − 1)²) = 0.6601618158…, the twin prime constant.</li>
+          <li>C₂ = ∏<sub>p ≥ 3</sub> (1 − 1/(p − 1)²) = 0.6601618158…, the twin prime constant.</li>
           <li>Each prime p contributes a local factor: the chance that p divides neither n nor n + 2, divided by the chance if the events were independent.</li>
           <li>The prime 2 contributes a factor of 2, because n and n + 2 are odd together: that is the 2 in 2C₂.</li>
           <li>The partial products gain about one digit per tenfold increase in P; random sampling confirms the ratio 2C₂ ≈ 1.32 at every scale.</li>

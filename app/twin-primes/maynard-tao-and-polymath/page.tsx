@@ -32,7 +32,7 @@ export default function MaynardTaoPage() {
           theme="purple"
           description={
             <p>
-              The sieve reduces to one number, M_k, the best ratio k J(F)/I(F) over functions F on a k-dimensional simplex. Choose k and a degree, and the
+              The sieve reduces to one number, M<sub>k</sub>, the best ratio k J(F)/I(F) over functions F on a k-dimensional simplex. Choose k and a degree, and the
               best polynomial F is found live. The bars compare it with Polymath8b’s value and the thresholds 2 and 4.
             </p>
           }
@@ -40,23 +40,23 @@ export default function MaynardTaoPage() {
         <MkOptimiser />
         <DeepDive title="From sieve weights to M_k" accentColor="purple">
           <p>
-            Fix an admissible k-tuple h₁, …, h_k and weights w(n) ≥ 0. If Σ w(n)·(number of primes among n + h₁, …, n + h_k) exceeds Σ w(n) over n
-            between N and 2N, some n has at least two primes among its shifts. GPY took w(n) = (Σ λ_d)², a square of a sum over divisors d of the product
-            (n + h₁)⋯(n + h_k), with λ_d depending on d only through log(d)/log(N) (see{' '}
+            Fix an admissible k-tuple h₁, …, h<sub>k</sub> and weights w(n) ≥ 0. If Σ w(n)·(number of primes among n + h₁, …, n + h<sub>k</sub>) exceeds Σ w(n) over n
+            between N and 2N, some n has at least two primes among its shifts. GPY took w(n) = (Σ λ<sub>d</sub>)², a square of a sum over divisors d of the product
+            (n + h₁)⋯(n + h<sub>k</sub>), with λ<sub>d</sub> depending on d only through log(d)/log(N) (see{' '}
             <Link href="/twin-primes/gpy-and-zhang" className="text-module hover:underline">
               GPY and Zhang
             </Link>
-            ). Maynard let the weight depend on the divisors d₁, …, d_k of each n + h_i separately, through a smooth function F(log d₁/log N, …).
+            ). Maynard let the weight depend on the divisors d₁, …, d<sub>k</sub> of each n + h<sub>i</sub> separately, through a smooth function F(log d₁/log N, …).
           </p>
           <p>
             With level of distribution θ, the two sums become I(F) and J(F) and the condition reads k J(F)/I(F) &gt; 2/θ. So DHL[k, 2] follows from
-            M_k &gt; 2/θ: M_k &gt; 4 with Bombieri–Vinogradov, M_k &gt; 2 with Elliott–Halberstam. GPY’s one-dimensional F could never pass 4, which is why
-            they missed bounded gaps by a hair; Maynard showed M_k ≥ log k − 2 log log k − 2 for large k, so M_k passes any threshold. That also gives m
-            primes in bounded intervals: M_k &gt; 2m/θ suffices.
+            M<sub>k</sub> &gt; 2/θ: M<sub>k</sub> &gt; 4 with Bombieri–Vinogradov, M<sub>k</sub> &gt; 2 with Elliott–Halberstam. GPY’s one-dimensional F could never pass 4, which is why
+            they missed bounded gaps by a hair; Maynard showed M<sub>k</sub> ≥ log k − 2 log log k − 2 for large k, so M<sub>k</sub> passes any threshold. That also gives m
+            primes in bounded intervals: M<sub>k</sub> &gt; 2m/θ suffices.
           </p>
           <p>
             Maynard proved M₅ &gt; 2 and M₁₀₅ &gt; 4, hence gaps of at most 12 under Elliott–Halberstam and at most H(105) = 600 unconditionally. Polymath8b
-            computed M₅₄ &gt; 4.00238, then enlarged the region F may live on to get k = 50, and proved the matching upper bound M_k ≤ k/(k − 1)·log k.
+            computed M₅₄ &gt; 4.00238, then enlarged the region F may live on to get k = 50, and proved the matching upper bound M<sub>k</sub> ≤ k/(k − 1)·log k.
           </p>
         </DeepDive>
       </section>
@@ -114,8 +114,8 @@ export default function MaynardTaoPage() {
         <TupleTranslates />
         <DeepDive title="What DHL[50, 2] says" accentColor="purple">
           <p>
-            DHL[k, 2] says that every admissible k-tuple has infinitely many translates n + h₁, …, n + h_k containing at least two primes. It does not say
-            which two. For the width-246 tuple, the two primes differ by one of the differences h_j − h_i, all at most 246, so some even number up to 246
+            DHL[k, 2] says that every admissible k-tuple has infinitely many translates n + h₁, …, n + h<sub>k</sub> containing at least two primes. It does not say
+            which two. For the width-246 tuple, the two primes differ by one of the differences h<sub>j</sub> − h<sub>i</sub>, all at most 246, so some even number up to 246
             is a gap between primes infinitely often, and so is some gap between consecutive primes. Which difference it is, nobody knows: it could be
             2, which would be the twin prime conjecture, or any other.
           </p>
@@ -133,8 +133,8 @@ export default function MaynardTaoPage() {
 
       <SummaryCard title="Key Takeaways" theme="purple">
         <ul className="space-y-2 text-sm">
-          <li>Maynard and Tao (2013) let the sieve weight depend on each shift separately; the whole method then hangs on one number, M_k.</li>
-          <li>M_k &gt; 4 gives two primes in every admissible k-tuple infinitely often; M₁₀₅ &gt; 4 gave 600, and Polymath8b’s refinements gave 246 (2014).</li>
+          <li>Maynard and Tao (2013) let the sieve weight depend on each shift separately; the whole method then hangs on one number, M<sub>k</sub>.</li>
+          <li>M<sub>k</sub> &gt; 4 gives two primes in every admissible k-tuple infinitely often; M₁₀₅ &gt; 4 gave 600, and Polymath8b’s refinements gave 246 (2014).</li>
           <li>Under Elliott–Halberstam the bound is 12, and under its generalised form 6; sieves alone cannot go below 6.</li>
           <li>In 2026 Stadlmann posted 240, and Axiom Math and OpenAI claimed 212 and 186; none was refereed by 8 December 2026.</li>
         </ul>

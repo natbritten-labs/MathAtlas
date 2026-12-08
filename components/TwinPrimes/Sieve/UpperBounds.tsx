@@ -71,7 +71,7 @@ export function UpperBounds() {
             the prediction
           </Key>
           <Key colour={INK.muted} dashed>
-            naive sieve estimate, 4e^(−2γ) ≈ 1.26
+            naive sieve estimate, 4e<sup>−2γ</sup> ≈ 1.26
           </Key>
         </Legend>
         <LabeledSlider

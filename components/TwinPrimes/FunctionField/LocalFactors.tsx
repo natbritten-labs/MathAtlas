@@ -58,7 +58,7 @@ function LocalFactorsInner() {
         <Legend>
           <Key colour={INK.twin}>partial product</Key>
           <Key colour={INK.prediction} dashed>
-            S_q
+            S<sub>q</sub>
           </Key>
           <Key colour={INK.data} dashed>
             C₂
@@ -71,7 +71,7 @@ function LocalFactorsInner() {
                 q >= 11 ? 'As q grows the local corrections vanish and S_q tends to 1: in a huge field, f and f + 1 behave almost independently.' : ''
               } The integer C₂ is built the same way, prime by prime.`}
         </DemoCallout>
-        <DemoNote>S_q = ∏_P (1 − 2/|P|)/(1 − 1/|P|)² over monic irreducibles P, grouped by degree d, with |P| = q^d and Gauss’s count of how many there are.</DemoNote>
+        <DemoNote>S<sub>q</sub> = ∏<sub>P</sub> (1 − 2/|P|)/(1 − 1/|P|)² over monic irreducibles P, grouped by degree d, with |P| = q<sup>d</sup> and Gauss’s count of how many there are.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

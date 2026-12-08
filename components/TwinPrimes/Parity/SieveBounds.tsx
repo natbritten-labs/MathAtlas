@@ -97,7 +97,7 @@ export function SieveBounds() {
                 : `At s = ${s.toFixed(2)} the sifting is light and the bounds close in: f = ${f.toFixed(3)}, F = ${F.toFixed(3)}, and all three curves are near 1. Sieves are good at counting numbers with no small factors, and bad exactly when the survivors must be primes.`}
         </DemoCallout>
         <DemoNote>
-          Halves are measured against half the expected count. F and f come from the delay equations (sF)′ = f(s − 1), (sf)′ = F(s − 1) with sF = 2e^γ on
+          Halves are measured against half the expected count. F and f come from the delay equations (sF)′ = f(s − 1), (sf)′ = F(s − 1) with sF = 2e<sup>γ</sup> on
           [1, 3] and f = 0 on [1, 2]; the counts are exact, by a table of least prime factors.
         </DemoNote>
       </DemoControls>

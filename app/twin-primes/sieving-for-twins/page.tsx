@@ -40,7 +40,7 @@ export default function SievingForTwinsPage() {
         <DeepDive title="The sieve, and the count it suggests" accentColor="purple">
           <p>
             Each odd prime p strikes two of every p numbers, and 2 strikes one of every two. If those strikes were independent, the fraction surviving the
-            primes up to y would be ½ ∏_{'{2 < p ≤ y}'} (1 − 2/p), and multiplying by N gives the <strong>main term</strong>. It is the same product of
+            primes up to y would be ½ ∏<sub>2 &lt; p ≤ y</sub> (1 − 2/p), and multiplying by N gives the <strong>main term</strong>. It is the same product of
             local factors as in{' '}
             <Link href="/twin-primes/the-twin-prime-constant" className="text-module hover:underline">
               The Twin Prime Constant
@@ -70,8 +70,8 @@ export default function SievingForTwinsPage() {
         <DeepDive title="From Legendre to Brun" accentColor="purple">
           <p>
             Adrien-Marie Legendre used inclusion–exclusion in 1808 to count primes: subtract the multiples of each prime, add back the multiples of each
-            product of two, and so on. For twins the identity reads S(N, y) = Σ μ(d) A_d, with A_d the number of n ≤ N for which d divides n(n + 2). It is
-            exact. But each A_d is ρ(d)N/d plus an error of up to ρ(d), and there are 2^π(y) terms. With y as large as √N the errors overwhelm everything.
+            product of two, and so on. For twins the identity reads S(N, y) = Σ μ(d) A<sub>d</sub>, with A<sub>d</sub> the number of n ≤ N for which d divides n(n + 2). It is
+            exact. But each A<sub>d</sub> is ρ(d)N/d plus an error of up to ρ(d), and there are 2<sup>π(y)</sup> terms. With y as large as √N the errors overwhelm everything.
           </p>
           <p>
             Viggo Brun’s idea (1915–1920) was to stop early. The Bonferroni inequalities say that cutting inclusion–exclusion after the terms with an even
@@ -124,7 +124,7 @@ export default function SievingForTwinsPage() {
       <SummaryCard title="Key Takeaways" theme="purple">
         <ul className="space-y-2 text-sm">
           <li>The twin sieve strikes two residue classes for each odd prime (one for 2); sieving to √(N + 2) leaves exactly the twin pairs.</li>
-          <li>Legendre’s identity counts the survivors exactly, but its 2^π(y) error terms swamp the main term once y is large.</li>
+          <li>Legendre’s identity counts the survivors exactly, but its 2<sup>π(y)</sup> error terms swamp the main term once y is large.</li>
           <li>Brun’s truncation gives alternating upper and lower bounds and, with care, an upper bound of the right order for π₂(x).</li>
           <li>The best upper bound is 3.2996 times the prediction (Lichtman, 2025). Sieves give no lower bound: the parity problem.</li>
         </ul>

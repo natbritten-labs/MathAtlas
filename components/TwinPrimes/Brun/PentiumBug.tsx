@@ -68,7 +68,7 @@ export function PentiumBug() {
               ({PENTIUM.pairLow}, {PENTIUM.pairHigh})
             </div>
             <div className="mt-1 font-mono text-xs break-all">
-              1/{PENTIUM.pairLow} = {recip.mantissa} × 10^{recip.exponent}
+              1/{PENTIUM.pairLow} = {recip.mantissa} × 10<sup>{recip.exponent}</sup>
             </div>
             <ActionButton className="mt-2" onClick={() => setChecked({ low: isProbablePrime(BigInt(PENTIUM.pairLow)), high: isProbablePrime(BigInt(PENTIUM.pairHigh)) })}>
               Test both for primality

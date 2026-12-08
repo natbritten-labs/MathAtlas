@@ -40,7 +40,7 @@ export default function AdmissibleTuplesPage() {
         <TupleChecker />
         <DeepDive title="Why only small primes matter" accentColor="purple">
           <p>
-            Write the tuple as n + h₁, …, n + h_k. If the offsets hit every residue class mod p, then whatever n is, n + hᵢ ≡ 0 mod p for some i, so
+            Write the tuple as n + h₁, …, n + h<sub>k</sub>. If the offsets hit every residue class mod p, then whatever n is, n + hᵢ ≡ 0 mod p for some i, so
             that member is divisible by p and is prime only if it equals p. That can happen for at most finitely many n. If instead some class r is
             missed, choosing n ≡ −r mod p keeps every member coprime to p.
           </p>
@@ -67,12 +67,12 @@ export default function AdmissibleTuplesPage() {
           <p>
             In 1849 Alphonse de Polignac conjectured that every even number is the gap between consecutive primes infinitely often; the twin prime
             conjecture is the case of gap 2. In 1923 G. H. Hardy and J. E. Littlewood, in the third paper of their series “Some problems of ‘Partitio
-            numerorum’” (Acta Mathematica 44), gave a precise prediction for any admissible tuple H = (h₁, …, h_k): the number of n ≤ x with every
+            numerorum’” (Acta Mathematica 44), gave a precise prediction for any admissible tuple H = (h₁, …, h<sub>k</sub>): the number of n ≤ x with every
             n + hᵢ prime should be about
           </p>
-          <p className="text-center font-mono">𝔖(H) ∫₂ˣ dt / (log t)^k,&nbsp;&nbsp;&nbsp;𝔖(H) = ∏ₚ (1 − ν_p/p)(1 − 1/p)^(−k),</p>
+          <p className="text-center font-mono">𝔖(H) ∫₂ˣ dt / (log t)<sup>k</sup>,&nbsp;&nbsp;&nbsp;𝔖(H) = ∏ₚ (1 − ν<sub>p</sub>/p)(1 − 1/p)<sup>−k</sup>,</p>
           <p>
-            where ν_p is the number of classes mod p that H occupies. Each factor compares the chance that p divides none of the k numbers with the
+            where ν<sub>p</sub> is the number of classes mod p that H occupies. Each factor compares the chance that p divides none of the k numbers with the
             chance for k independent random numbers. 𝔖(H) is zero exactly when H is inadmissible. For twins 𝔖 = 2C₂ ≈ 1.3203; for p, p + 6 the factor
             at 3 doubles it, since 0 and 6 occupy one class mod 3 rather than two.
           </p>

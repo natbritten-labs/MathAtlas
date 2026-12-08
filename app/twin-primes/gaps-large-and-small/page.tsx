@@ -41,7 +41,7 @@ export default function GapsLargeAndSmallPage() {
           <p>
             By Hardy and Littlewood’s conjecture, the number of prime pairs p, p + g up to x is about 𝔖(g)·x/(log x)², with 𝔖(g) = 2C₂·∏(p − 1)/(p − 2)
             over the odd primes p dividing g. So a gap divisible by 3 gets a factor 2, by 5 a factor 4/3, by 7 a factor 6/5. For consecutive primes, a long
-            gap is also less likely simply because it has to avoid primes in between, which costs about e^(−g/log x). The champion balances the two:
+            gap is also less likely simply because it has to avoid primes in between, which costs about e<sup>−g/log x</sup>. The champion balances the two:
             for a long time 6 = 2·3 wins, but once log x is large enough, 30 = 2·3·5 does, and later 210.
           </p>
           <p>
@@ -66,8 +66,8 @@ export default function GapsLargeAndSmallPage() {
         <MaximalGaps />
         <DeepDive title="How large can gaps get?" accentColor="purple">
           <p>
-            Upper bounds are weak. The best unconditional result, Baker, Harman and Pintz (2001), puts a prime in every interval [x, x + x^0.525] for large
-            x, so gaps are at most p^0.525. Even the Riemann hypothesis only gives about √p·log p. Cramér conjectured (log p)², and computation agrees: the
+            Upper bounds are weak. The best unconditional result, Baker, Harman and Pintz (2001), puts a prime in every interval [x, x + x<sup>0.525</sup>] for large
+            x, so gaps are at most p<sup>0.525</sup>. Even the Riemann hypothesis only gives about √p·log p. Cramér conjectured (log p)², and computation agrees: the
             largest ratio gap/(log p)² seen past p = 7 is 0.9206, for the gap of 1132 after 1,693,182,318,746,371.
           </p>
           <p>
@@ -111,7 +111,7 @@ export default function GapsLargeAndSmallPage() {
           </p>
           <p>
             The same correction matters for large gaps. Maier (1985) showed that the primes in short intervals are not distributed as the model says, and
-            Granville (1995) concluded that maximal gaps should reach about 2e^(−γ) ≈ 1.1229 times (log p)² infinitely often, above Cramér’s guess. The
+            Granville (1995) concluded that maximal gaps should reach about 2e<sup>−γ</sup> ≈ 1.1229 times (log p)² infinitely often, above Cramér’s guess. The
             data so far cannot tell the two apart.
           </p>
         </DeepDive>

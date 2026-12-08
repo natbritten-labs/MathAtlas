@@ -41,15 +41,15 @@ export default function GpyAndZhangPage() {
         <DeepDive title="Level of distribution" accentColor="purple">
           <p>
             The primes up to x should split evenly among the φ(q) residue classes a mod q coprime to q. The <strong>level of distribution</strong> θ
-            says how large q can be, on average: the errors summed over all q ≤ x^θ stay small. The Bombieri–Vinogradov theorem (1965) proves every
+            says how large q can be, on average: the errors summed over all q ≤ x<sup>θ</sup> stay small. The Bombieri–Vinogradov theorem (1965) proves every
             θ &lt; ½, as good on average as the generalised Riemann hypothesis would give for each q. The Elliott–Halberstam conjecture (1968) says every
             θ &lt; 1.
           </p>
           <p>
-            GPY sum the weights (Σ λ_d)² over n ≤ x, where d runs over the divisors of the product (n + h₁)⋯(n + h_k) up to a cutoff R, and compare
-            with the weighted count of primes among the n + hᵢ. Computing that second sum needs primes in progressions to moduli up to R², so R² ≤ x^θ.
+            GPY sum the weights (Σ λ<sub>d</sub>)² over n ≤ x, where d runs over the divisors of the product (n + h₁)⋯(n + h<sub>k</sub>) up to a cutoff R, and compare
+            with the weighted count of primes among the n + hᵢ. Computing that second sum needs primes in progressions to moduli up to R², so R² ≤ x<sup>θ</sup>.
             Their condition (3.4) is the inequality that the expected number of primes in the tuple, under the weights, exceeds 1. With θ = ½
-            it tends to 1 as k and ℓ grow, but never passes it. Even so, GPY proved unconditionally that liminf (p_(n+1) − p_n)/log p_n = 0: gaps
+            it tends to 1 as k and ℓ grow, but never passes it. Even so, GPY proved unconditionally that liminf (p<sub>n+1</sub> − p<sub>n</sub>)/log p<sub>n</sub> = 0: gaps
             arbitrarily small compared with the average.
           </p>
         </DeepDive>
@@ -69,13 +69,13 @@ export default function GpyAndZhangPage() {
         <OptimiseWeight />
         <DeepDive title="Why the barrier is exactly ½" accentColor="purple">
           <p>
-            For a weight depending only on t₁ + … + t_k, the best possible M was found by Farkas, Pintz and Révész: 4k(k − 1)/j²_(k−2), where j_ν is
-            the first zero of the Bessel function J_ν. Since j_ν grows like ν + 1.856 ν^(1/3), M creeps up towards 4 but never reaches it. Two primes
+            For a weight depending only on t₁ + … + t<sub>k</sub>, the best possible M was found by Farkas, Pintz and Révész: 4k(k − 1)/j²<sub>k−2</sub>, where j<sub>ν</sub> is
+            the first zero of the Bessel function J<sub>ν</sub>. Since j<sub>ν</sub> grows like ν + 1.856 ν<sup>1/3</sup>, M creeps up towards 4 but never reaches it. Two primes
             need M &gt; 2/θ, which is 4 at θ = ½. So any θ above ½ is enough, for k large enough, and θ = ½ itself is never enough for this family of
             weights.
           </p>
           <p>
-            Maynard’s idea, a year after Zhang, was to drop the restriction that F depends only on the sum. With a genuinely k-dimensional F, M_k grows
+            Maynard’s idea, a year after Zhang, was to drop the restriction that F depends only on the sum. With a genuinely k-dimensional F, M<sub>k</sub> grows
             like log k, past 4 at k = 105, and the barrier disappears without any help from the level of distribution. See{' '}
             <Link href="/twin-primes/maynard-tao-and-polymath" className="text-module hover:underline">
               Maynard, Tao and Polymath

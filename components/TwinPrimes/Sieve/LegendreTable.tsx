@@ -90,8 +90,8 @@ export function LegendreTable() {
             : `The rounding errors in the terms add up to ${summary.errorSum.toFixed(0)}, small beside the main term ${summary.mainSum.toFixed(0)}, so the main term is a good estimate. Add primes, and the number of terms doubles each time while N stays put.`}
         </DemoCallout>
         <DemoNote>
-          A_d counts the n ≤ N with d | n(n + 2), exactly, by the Chinese remainder theorem. Each A_d differs from ρ(d)N/d by less than ρ(d), with ρ(2) = 1
-          and ρ(p) = 2 for odd p, so the errors can total as much as 2 · 3^(π(y) − 1).
+          A<sub>d</sub> counts the n ≤ N with d | n(n + 2), exactly, by the Chinese remainder theorem. Each A<sub>d</sub> differs from ρ(d)N/d by less than ρ(d), with ρ(2) = 1
+          and ρ(p) = 2 for odd p, so the errors can total as much as 2 · 3<sup>π(y) − 1</sup>.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

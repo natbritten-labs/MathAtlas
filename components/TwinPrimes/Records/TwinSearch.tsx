@@ -84,7 +84,7 @@ export function TwinSearch() {
         <LabeledSlider label="try every odd k up to" min={1000} max={100_000} step={1000} value={kMax} displayValue={grouped(kMax)} onValueChange={setKMax} />
         <div className="flex flex-wrap items-center gap-2">
           <ActionButton primary onClick={start} disabled={running}>
-            Search k·2^{n} ± 1
+            Search k·2<sup>{n}</sup> ± 1
           </ActionButton>
           {running && <ActionButton onClick={() => setRunning(false)}>Stop</ActionButton>}
         </div>
@@ -92,7 +92,7 @@ export function TwinSearch() {
           <div className="flex flex-wrap gap-1.5 font-mono text-xs">
             {view.found.slice(0, 12).map((k) => (
               <span key={k} className="rounded border px-1.5 py-0.5" style={{ borderColor: INK.twin, color: INK.twin }}>
-                {k}·2^{n} ± 1
+                {k}·2<sup>{n}</sup> ± 1
               </span>
             ))}
           </div>

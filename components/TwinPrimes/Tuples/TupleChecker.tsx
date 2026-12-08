@@ -131,7 +131,7 @@ export function TupleChecker() {
               ? `Admissible: every prime has at least one free class (empty squares); a prime larger than the number of offsets can never be covered, so only the small ones need checking. ${hits.count ? `It is all prime ${grouped(hits.count)} times below a million, first at n = ${hits.first.join(', ')}.` : 'It is never all prime below a million, but nothing rules it out.'}${predicted !== null && hits.count ? ` Hardy and Littlewood predict about ${grouped(Math.round(predicted))}, a ratio of ${(hits.count / predicted).toFixed(3)}.` : ''} The k-tuple conjecture says this keeps happening forever; not one admissible tuple with two or more offsets is proved to.`
               : `Not admissible: the offsets cover every class mod ${report.blocker} (red), so one of the numbers n + h is always a multiple of ${report.blocker}. ${hits.count ? `That allows only the cases where the multiple is ${report.blocker} itself: ${hits.first.join(', ')}${hits.count > hits.first.length ? ', …' : ''}.` : 'Below a million the pattern is never all prime.'}`}
         </DemoCallout>
-        <DemoNote>Offsets are shifted to start at 0. The prediction uses the singular series 𝔖(H) = ∏(1 − ν_p/p)(1 − 1/p)^(−k) and the integral of 1/(log t)^k.</DemoNote>
+        <DemoNote>Offsets are shifted to start at 0. The prediction uses the singular series 𝔖(H) = ∏(1 − ν<sub>p</sub>/p)(1 − 1/p)<sup>−k</sup> and the integral of 1/(log t)<sup>k</sup>.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

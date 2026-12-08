@@ -94,7 +94,7 @@ export function TupleTranslates() {
             ? ' Polymath8b proved that infinitely many translates hold at least two primes, which is why two primes at most 246 apart keep appearing forever.'
             : ' The 2026 papers claim the same for this tuple; that claim is what remains to be verified.'}
         </DemoCallout>
-        <DemoNote>A translate counts how many of n + h₁, …, n + h_k are prime, for every n from 1 to N, using one sieve up to N + width.</DemoNote>
+        <DemoNote>A translate counts how many of n + h₁, …, n + h<sub>k</sub> are prime, for every n from 1 to N, using one sieve up to N + width.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

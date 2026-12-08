@@ -123,7 +123,7 @@ function RecordTableInner() {
             : ' Press the button to time BigInt squarings here and extrapolate to the record’s size.'}
         </DemoCallout>
         <DemoNote>
-          Source: The Prime Pages, “The Top Twenty: Twin Primes” (t5k.org), retrieved 8 December 2026. The largest, 2996863034895·2^1290000 ± 1, was
+          Source: The Prime Pages, “The Top Twenty: Twin Primes” (t5k.org), retrieved 8 December 2026. The largest, 2996863034895·2<sup>1290000</sup> ± 1, was
           found on 14 September 2016 by Tom Greer through PrimeGrid’s Sophie Germain Prime Search. The time estimate is a power-law extrapolation from small sizes and only a rough guide.
         </DemoNote>
       </DemoControls>

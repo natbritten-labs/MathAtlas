@@ -111,7 +111,7 @@ export function PublishedCounts() {
                     className={`cursor-pointer border-t border-border hover:bg-muted/50 ${r.exponent === picked ? 'bg-primary/10' : ''}`}
                     onClick={() => setPicked(r.exponent)}
                   >
-                    <td className="py-1 pr-2">10^{r.exponent}</td>
+                    <td className="py-1 pr-2">10<sup>{r.exponent}</sup></td>
                     <td className="py-1 pr-2" style={{ color: INK.data }}>
                       {grouped(r.count)}
                       {verified[r.exponent] && <span style={{ color: INK.proved }}> ✓</span>}

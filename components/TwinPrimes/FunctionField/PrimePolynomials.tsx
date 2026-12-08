@@ -74,7 +74,7 @@ export function PrimePolynomials() {
               } The fields counted live above, with 3, 5 and 7 elements, are far too small for the theorem; there the twin prime conjecture for polynomials is as open as it is for integers, though the counts agree with it.`}
         </DemoCallout>
         <DemoNote>
-          Sawin and Shusterman, “On the Chowla and twin primes conjectures over F_q[T]”, arXiv 1808.04001 (2018, revised September 2019); Annals of
+          Sawin and Shusterman, “On the Chowla and twin primes conjectures over F<sub>q</sub>[T]”, arXiv 1808.04001 (2018, revised September 2019); Annals of
           Mathematics 196 (2022), 457–506, Theorem 1.1.
         </DemoNote>
       </DemoControls>

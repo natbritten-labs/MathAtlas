@@ -40,9 +40,9 @@ export default function ParityProblemPage() {
         <SameCounts />
         <DeepDive title="Liouville’s function and Selberg’s example" accentColor="purple">
           <p>
-            Liouville’s function is λ(n) = (−1)^Ω(n): +1 when n has an even number of prime factors counted with multiplicity, −1 when odd. So λ(12) =
+            Liouville’s function is λ(n) = (−1)<sup>Ω(n)</sup>: +1 when n has an even number of prime factors counted with multiplicity, −1 when odd. So λ(12) =
             λ(2·2·3) = −1 and λ(10) = +1. Its partial sums L(x) = Σ λ(n) are small compared with x: L(10⁶) = −530, which the demo recomputes. The
-            statement L(x) = o(x) is equivalent to the prime number theorem, and L(x) = O(x^(1/2+ε)) is equivalent to the Riemann hypothesis.
+            statement L(x) = o(x) is equivalent to the prime number theorem, and L(x) = O(x<sup>1/2+ε</sup>) is equivalent to the Riemann hypothesis.
           </p>
           <p>
             Since λ(dm) = λ(d)λ(m), the multiples of d with λ = +1 number (x/d + λ(d)L(x/d))/2, which is half of x/d up to the small error L(x/d)/2.
@@ -59,7 +59,7 @@ export default function ParityProblemPage() {
           theme="purple"
           description={
             <p>
-              Sift the numbers up to x by the primes below z = x^(1/s) and divide the survivors by the expected count x·∏(1 − 1/p). Teal lines are the
+              Sift the numbers up to x by the primes below z = x<sup>1/s</sup> and divide the survivors by the expected count x·∏(1 − 1/p). Teal lines are the
               best bounds any sieve of this kind can prove; the coloured curves are the real counts.
             </p>
           }
@@ -68,13 +68,13 @@ export default function ParityProblemPage() {
         <DeepDive title="The linear sieve and its extremal sets" accentColor="purple">
           <p>
             The linear sieve of Jurkat and Richert (1965), refined by Iwaniec, proves that the number of survivors S(x, z) lies between f(s) and F(s)
-            times the expected count, up to errors that vanish as x grows, where sF(s) = 2e^γ for s ≤ 3, f(s) = 0 for s ≤ 2, and the two are linked by
+            times the expected count, up to errors that vanish as x grows, where sF(s) = 2e<sup>γ</sup> for s ≤ 3, f(s) = 0 for s ≤ 2, and the two are linked by
             (sF(s))′ = f(s − 1) and (sf(s))′ = F(s − 1). These bounds cannot be improved, and Selberg’s two halves are the reason: sifted, the odd half
             comes out at the top and the even half at the bottom. At s = 2, sifting by the primes below √x, the survivors are exactly the primes, and the
             best possible lower bound is 0.
           </p>
           <p>
-            The true value for the integers is e^γ ω(s), with Buchstab’s function ω(s) = 1/s on [1, 2] and (sω(s))′ = ω(s − 1) beyond. It sits strictly
+            The true value for the integers is e<sup>γ</sup> ω(s), with Buchstab’s function ω(s) = 1/s on [1, 2] and (sω(s))′ = ω(s − 1) beyond. It sits strictly
             between the bounds. Knowing it requires knowing about the primes, which is what a sieve cannot supply.
           </p>
         </DeepDive>
