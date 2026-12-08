@@ -85,6 +85,7 @@ import { CYCLES_AND_CHAOS_PAGES } from './cycles-and-chaos-config';
 import { MACROECONOMICS_PAGES } from './macroeconomics-config';
 import { ABC_PAGES } from './abc-conjecture-config';
 import { TWIN_PRIMES_PAGES } from './twin-primes-config';
+import { DIOPHANTINE_PAGES } from './diophantine-approximation-config';
 
 /**
  * The math module registry: the single source of truth for which modules
@@ -1678,6 +1679,24 @@ export const MATH_MODULES = [
       'Proth and Lucas\u2013Lehmer\u2013Riesel tests in BigInt, and twin irreducible polynomials over finite fields',
     ],
     pages: TWIN_PRIMES_PAGES,
+  },
+  {
+    id: 'diophantine-approximation',
+    title: 'Diophantine Approximation',
+    description: 'How closely fractions can approach an irrational number \u2014 Dirichlet, continued fractions, Farey sequences and Ford circles, Hurwitz and the Markov numbers, Liouville numbers, Thue\u2013Siegel\u2013Roth, ineffectivity, Thue equations, Baker\u2019s linear forms in logarithms, the subspace theorem, irrationality measures, the metric theory, Littlewood\u2019s conjecture and where it stands',
+    longDescription:
+      'Sweep the denominators and watch |\u03b1 \u2212 p/q| against 1/q\u00b2, expand \u03c0, e and \u221b2 into continued fractions in exact BigInt arithmetic, walk the Stern\u2013Brocot tree and the Ford circles, climb the tree of Markov triples to the Lagrange spectrum, build Liouville numbers, '
+      + 'count the solutions of |\u03b1 \u2212 p/q| < q^(\u2212\u03bc) for \u221b2 out to 10\u00b9\u2070\u2070, see why Roth\u2019s theorem cannot find its last exception, solve Thue equations completely, cut Baker\u2019s bounds down by continued fractions, reduce lattices for simultaneous approximation, '
+      + 'run Ap\u00e9ry\u2019s sequences for \u03b6(3), sample random reals against Khintchine and Gauss\u2013Kuzmin, chase Littlewood\u2019s product, and read the December 2026 claims of effective Roth, Ridout and subspace theorems.',
+    accentColor: 'teal',
+    features: [
+      'Constants to hundreds of certified digits in BigInt, with continued fractions checked against the OEIS',
+      'Farey sequences, Ford circles, the Stern\u2013Brocot tree and the tree of Markov triples, drawn live',
+      'The exponent race from Liouville to Roth, counted live for \u221b2 and other algebraic numbers',
+      'Thue equations solved completely, Baker\u2013Davenport reduction and LLL lattice reduction in the browser',
+      'Ap\u00e9ry\u2019s proof that \u03b6(3) is irrational, the metric theory sampled, and a dated status board',
+    ],
+    pages: DIOPHANTINE_PAGES,
   },
 ] as const satisfies readonly MathModule[];
 

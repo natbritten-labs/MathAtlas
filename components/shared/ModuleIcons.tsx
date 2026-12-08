@@ -2858,6 +2858,29 @@ export function TwinPrimesIcon({ className = '', size = 32 }: IconProps) {
   );
 }
 
+/** Diophantine approximation: Ford circles on the number line, with an irrational point between them */
+export function DiophantineIcon({ className = '', size = 32 }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 32 32"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+    >
+      <path d="M 2 27 L 30 27" className="stroke-slate-400" strokeWidth="1.2" strokeLinecap="round" opacity="0.7" />
+      <circle cx="4" cy="15" r="12" className="stroke-teal-600 dark:stroke-teal-300" strokeWidth="1.2" opacity="0.55" />
+      <circle cx="28" cy="15" r="12" className="stroke-teal-600 dark:stroke-teal-300" strokeWidth="1.2" opacity="0.55" />
+      <circle cx="16" cy="24" r="3" className="stroke-teal-500" strokeWidth="1.3" />
+      <circle cx="12" cy="25.67" r="1.33" className="stroke-teal-500" strokeWidth="1" />
+      <circle cx="20" cy="25.67" r="1.33" className="stroke-teal-500" strokeWidth="1" />
+      <path d="M 18.8 6 L 18.8 27" className="stroke-amber-400" strokeWidth="1.2" strokeDasharray="1.6 1.4" />
+      <circle cx="18.8" cy="27" r="1.6" className="fill-amber-400" />
+    </svg>
+  );
+}
+
 /** Each math module's icon, keyed by registry id (see lib/modules.ts). */
 /** A 32 × 32 frame for the economics module icons */
 function Frame({ size, className, children }: IconProps & { children: React.ReactNode }) {
@@ -3109,6 +3132,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'poincare-conjecture': PoincareIcon,
   'abc-conjecture': AbcIcon,
   'twin-primes': TwinPrimesIcon,
+  'diophantine-approximation': DiophantineIcon,
   'supply-and-demand': SupplyAndDemandIcon,
   'consumer-choice': ConsumerChoiceIcon,
   'firms-and-markets': FirmsAndMarketsIcon,
