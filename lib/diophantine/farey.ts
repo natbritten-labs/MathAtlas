@@ -8,7 +8,7 @@
  * partial quotients of α.
  */
 
-export const MAX_FAREY_ORDER = 400;
+const MAX_FAREY_ORDER = 400;
 
 export interface SmallFraction {
   p: number;

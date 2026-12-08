@@ -129,7 +129,7 @@ export function solutionsForY(coeffs: readonly number[], m: number, y: number): 
   return [...xs].sort((a, b) => a - b);
 }
 
-export const MAX_THUE_Y = 200_000;
+const MAX_THUE_Y = 200_000;
 
 /** Every solution of F(x, y) = m with |y| ≤ Y (Y clamped to MAX_THUE_Y). */
 export function searchThue(coeffs: readonly number[], m: number, Y: number): [number, number][] {

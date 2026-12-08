@@ -15,7 +15,7 @@ import { log10Big } from './approx';
 const cache = new Map<number, { log2: Interval; log3: Interval; theta: Interval }>();
 
 /** log 2, log 3 and θ = log 3 / log 2 to `digits` decimals. */
-export function logs23(digits: number) {
+function logs23(digits: number) {
   let v = cache.get(digits);
   if (!v) {
     const log2 = computeLog2(digits + 10);
@@ -120,7 +120,7 @@ export function bakerDavenport(c: number, log10Bound: number): ReductionStep[] {
 export const MAX_FIB_INDEX = 1500;
 
 /** F₀, F₁, …, F_N in BigInt. */
-export function fibonacci(N: number): bigint[] {
+function fibonacci(N: number): bigint[] {
   const n = Math.max(1, Math.min(MAX_FIB_INDEX, Math.floor(Number.isFinite(N) ? N : 1)));
   const out = [ZERO, ONE];
   for (let i = 2; i <= n; i++) out.push(out[i - 1] + out[i - 2]);

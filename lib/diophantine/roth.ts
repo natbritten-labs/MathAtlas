@@ -54,7 +54,7 @@ export function bestExponentBy(year: number, d: number): { entry: RaceEntry; val
 /** The smallest exponent accepted by the search; below it the brute-force range would explode. */
 export const ROTH_MU_MIN = 2.05;
 /** Brute force covers every q up to here: 2^(1/(μ − 2)) for μ = 2.05 is 2²⁰. */
-export const MAX_ROTH_BRUTE = 1 << 20;
+const MAX_ROTH_BRUTE = 1 << 20;
 export const MAX_ROTH_HORIZON = 100;
 
 export interface RothSolution {

@@ -82,7 +82,7 @@ export function pigeonhole(alpha: Interval, Q: number): PigeonResult {
   return { parts, boxes, pair: [i, j], q, p, dist };
 }
 
-export interface ExponentSolution extends Fraction {
+interface ExponentSolution extends Fraction {
   /** −log|α − p/q| / log q: the exponent this fraction achieves. */
   exponent: number;
   log10q: number;
