@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { Key, Legend } from '@/components/Mechanics/Rotation/shared';
 import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
@@ -22,12 +22,18 @@ export function DivergeConverge() {
   const [running, setRunning] = useState(false);
   const [progress, setProgress] = useState(0);
 
-  const start = () => {
-    scanRef.current = createReciprocalScan(logCheckpoints(N, 12));
+  const start = (limit: number = N) => {
+    scanRef.current = createReciprocalScan(logCheckpoints(limit, 12));
     setPoints([]);
     setProgress(0);
     setRunning(true);
   };
+
+  // Sum to a million straight away, so the chart is never empty.
+  useEffect(() => {
+    start(1_000_000);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useChunkedLoop(
     (budget) => {
@@ -89,7 +95,7 @@ export function DivergeConverge() {
         </Legend>
         <LabeledSlider label="sum up to N (log scale)" min={3} max={8} step={0.01} value={t} displayValue={grouped(N)} onValueChange={setT} />
         <div className="flex flex-wrap items-center gap-2">
-          <ActionButton primary onClick={start} disabled={running}>
+          <ActionButton primary onClick={() => start()} disabled={running}>
             Sum both up to {grouped(N)}
           </ActionButton>
           <div className="h-2 min-w-[120px] flex-1 rounded bg-muted">
