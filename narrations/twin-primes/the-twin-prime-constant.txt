@@ -1,0 +1,9 @@
+The Hardy–Littlewood prediction for twin primes carries a constant, written C two. It is a product over the odd primes: for each prime p, multiply by one minus one over p minus one, squared. The answer is about zero point six six zero one six. Where does it come from?
+
+Start with the first demo. Pick a prime, say five, and arrange the remainders mod five around a clock. If n is a multiple of five, the remainder zero, then n is not prime; that class is outlined in blue. If n plus two is a multiple of five, the remainder three, then n plus two is not prime; that class is outlined in amber. The other three classes, filled in purple, are where the pair escapes five. So the chance is three in five. If n and n plus two were independent, each would escape five with chance four fifths, and both with chance sixteen in twenty-five. The ratio of those two chances is the local factor for five. Switch to two, and something different happens: n and n plus two are even together or odd together, so the pair escapes two half the time instead of a quarter. That factor of two is the two in two C two.
+
+The table multiplies the factors together. Each odd prime nudges the product down a little, and over all primes the product is two C two, about one point three two.
+
+The second demo multiplies over every prime up to ten million. The purple curve drops quickly, then crawls towards the teal line at C two. Switch to the error view: every time the primes go ten times further, you gain only about one more digit. In 1961 John Wrench found forty-two digits by a cleverer series.
+
+The third demo checks all this with random numbers. It picks numbers near ten to the k, tests each n and n plus two for primality, and compares the twin pairs it finds with what independence would predict. The purple line settles near one point three two, the teal dashes, and well away from the grey line at one, at every size you try.
