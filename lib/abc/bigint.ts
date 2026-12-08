@@ -6,14 +6,19 @@
  * ordinary floating-point numbers, which is all a quality needs.
  */
 
+/** Constants (the repo targets ES2017, which has no BigInt literals). */
+export const ZERO = BigInt(0);
+export const ONE = BigInt(1);
+export const TWO = BigInt(2);
+
 export function abs(n: bigint): bigint {
-  return n < 0n ? -n : n;
+  return n < ZERO ? -n : n;
 }
 
 export function gcd(a: bigint, b: bigint): bigint {
   a = abs(a);
   b = abs(b);
-  while (b !== 0n) [a, b] = [b, a % b];
+  while (b !== ZERO) [a, b] = [b, a % b];
   return a;
 }
 
@@ -26,20 +31,20 @@ export function gcdNumber(a: number, b: number): number {
 
 /** b^e mod m, for e ≥ 0 and m ≥ 1. */
 export function modPow(b: bigint, e: bigint, m: bigint): bigint {
-  if (m === 1n) return 0n;
-  let result = 1n;
+  if (m === ONE) return ZERO;
+  let result = ONE;
   b = ((b % m) + m) % m;
-  while (e > 0n) {
-    if (e & 1n) result = (result * b) % m;
+  while (e > ZERO) {
+    if (e & ONE) result = (result * b) % m;
     b = (b * b) % m;
-    e >>= 1n;
+    e >>= ONE;
   }
   return result;
 }
 
 /** Natural logarithm of a positive BigInt, accurate to double precision. */
 export function ln(n: bigint): number {
-  if (n <= 0n) return Number.NaN;
+  if (n <= ZERO) return Number.NaN;
   if (n <= BigInt(Number.MAX_SAFE_INTEGER)) return Math.log(Number(n));
   const digits = n.toString(2).length;
   const shift = digits - 60;
@@ -58,19 +63,19 @@ export function digitCount(n: bigint): number {
 
 /** ⌊n^(1/k)⌋ for n ≥ 0 and k ≥ 1, exactly. */
 export function iroot(n: bigint, k: number): bigint {
-  if (n < 0n) throw new RangeError('iroot of a negative number');
-  if (n < 2n || k === 1) return n;
+  if (n < ZERO) throw new RangeError('iroot of a negative number');
+  if (n < TWO || k === 1) return n;
   const K = BigInt(k);
   // A floating-point first guess, then Newton's method from above.
-  const guess = BigInt(Math.floor(Math.exp(ln(n) / k))) + 2n;
+  const guess = BigInt(Math.floor(Math.exp(ln(n) / k))) + TWO;
   let x = guess;
   for (;;) {
-    const y = ((K - 1n) * x + n / x ** (K - 1n)) / K;
+    const y = ((K - ONE) * x + n / x ** (K - ONE)) / K;
     if (y >= x) break;
     x = y;
   }
-  while (x ** K > n) x -= 1n;
-  while ((x + 1n) ** K <= n) x += 1n;
+  while (x ** K > n) x -= ONE;
+  while ((x + ONE) ** K <= n) x += ONE;
   return x;
 }
 
@@ -83,11 +88,11 @@ export function isqrt(n: bigint): bigint {
  * Works for n ≥ 2.
  */
 export function perfectPower(n: bigint): { base: bigint; exponent: number } | null {
-  if (n < 4n) return null;
+  if (n < BigInt(4)) return null;
   const maxK = n.toString(2).length;
   for (let k = maxK; k >= 2; k--) {
     const r = iroot(n, k);
-    if (r >= 2n && r ** BigInt(k) === n) return { base: r, exponent: k };
+    if (r >= TWO && r ** BigInt(k) === n) return { base: r, exponent: k };
   }
   return null;
 }
@@ -106,5 +111,5 @@ export function shortBig(n: bigint, maxDigits = 12): string {
   const s = abs(n).toString();
   if (s.length <= maxDigits) return grouped(n);
   const mantissa = `${s[0]}.${s.slice(1, 4)}`;
-  return `${n < 0n ? '−' : ''}${mantissa} × 10^${s.length - 1}`;
+  return `${n < ZERO ? '−' : ''}${mantissa} × 10^${s.length - 1}`;
 }

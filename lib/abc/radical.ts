@@ -2,10 +2,11 @@
  * The radical rad(n): the product of the distinct primes dividing n, its squarefree kernel.
  * rad(72) = rad(2³·3²) = 6, and rad(n) = n exactly when n is squarefree.
  */
+import { ONE } from './bigint';
 import { factor, type Factorisation, type PrimePower } from './factor';
 
 export function radFromFactors(factors: readonly PrimePower[]): bigint {
-  return factors.reduce((acc, { p }) => acc * p, 1n);
+  return factors.reduce((acc, { p }) => acc * p, ONE);
 }
 
 /** rad(n) for a BigInt, by factoring. Returns null if the factorisation could not be completed. */

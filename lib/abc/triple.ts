@@ -5,7 +5,7 @@
  * that is q > 1. The abc conjecture (Oesterlé and Masser, 1985) says that for every ε > 0 only
  * finitely many triples have q > 1 + ε.
  */
-import { gcd, ln } from './bigint';
+import { ONE, ZERO, gcd, ln } from './bigint';
 import { factor, product, type PrimePower } from './factor';
 import { radFromFactors } from './radical';
 
@@ -28,17 +28,17 @@ export interface TripleAnalysis {
 
 /** Analyse a + b = c. a and b must be positive. */
 export function analyseTriple(a: bigint, b: bigint): TripleAnalysis {
-  if (a <= 0n || b <= 0n) throw new RangeError('a and b must be positive');
+  if (a <= ZERO || b <= ZERO) throw new RangeError('a and b must be positive');
   const c = a + b;
-  const coprime = gcd(a, b) === 1n;
+  const coprime = gcd(a, b) === ONE;
   const Fa = factor(a);
   const Fb = factor(b);
   const Fc = factor(c);
   const complete = Fa.complete && Fb.complete && Fc.complete;
   // For a non-coprime pair, rad(abc) still means the product of the distinct primes of abc.
   const primes = new Set<bigint>([...Fa.factors, ...Fb.factors, ...Fc.factors].map((f) => f.p));
-  const r = complete ? [...primes].reduce((acc, p) => acc * p, 1n) : 0n;
-  const quality = complete && r > 1n ? ln(c) / ln(r) : Number.NaN;
+  const r = complete ? [...primes].reduce((acc, p) => acc * p, ONE) : ZERO;
+  const quality = complete && r > ONE ? ln(c) / ln(r) : Number.NaN;
   return {
     a,
     b,
@@ -68,7 +68,7 @@ export function parseFactorString(s: string): PrimePower[] {
     const [base, exp] = t.split('^');
     const p = BigInt(base);
     const e = exp === undefined ? 1 : Number(exp);
-    if (p === 1n) continue;
+    if (p === ONE) continue;
     map.set(p, (map.get(p) ?? 0) + e);
   }
   return [...map.entries()].map(([p, e]) => ({ p, e })).sort((u, v) => (u.p < v.p ? -1 : 1));

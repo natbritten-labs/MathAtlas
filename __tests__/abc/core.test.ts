@@ -15,39 +15,39 @@ import { analyseTriple, formatFactors, parseFactorString } from '@/lib/abc/tripl
 
 describe('BigInt helpers', () => {
   it('computes gcds, powers and roots exactly', () => {
-    expect(gcd(84n, -36n)).toBe(12n);
-    expect(modPow(2n, 1092n, 1093n * 1093n)).toBe(1n); // 1093 is a Wieferich prime
-    expect(iroot(23n ** 5n, 5)).toBe(23n);
-    expect(iroot(23n ** 5n - 1n, 5)).toBe(22n);
-    expect(iroot(10n ** 40n, 2)).toBe(10n ** 20n);
-    expect(perfectPower(6436343n)).toEqual({ base: 23n, exponent: 5 });
-    expect(perfectPower(2n ** 12n)).toEqual({ base: 2n, exponent: 12 });
-    expect(perfectPower(6436341n)).toBeNull();
+    expect(gcd(BigInt(84), -BigInt(36))).toBe(BigInt(12));
+    expect(modPow(BigInt(2), BigInt(1092), BigInt(1093) * BigInt(1093))).toBe(BigInt(1)); // 1093 is a Wieferich prime
+    expect(iroot(BigInt(23) ** BigInt(5), 5)).toBe(BigInt(23));
+    expect(iroot(BigInt(23) ** BigInt(5) - BigInt(1), 5)).toBe(BigInt(22));
+    expect(iroot(BigInt(10) ** BigInt(40), 2)).toBe(BigInt(10) ** BigInt(20));
+    expect(perfectPower(BigInt(6436343))).toEqual({ base: BigInt(23), exponent: 5 });
+    expect(perfectPower(BigInt(2) ** BigInt(12))).toEqual({ base: BigInt(2), exponent: 12 });
+    expect(perfectPower(BigInt(6436341))).toBeNull();
   });
 
   it('takes logarithms of numbers beyond 2^53', () => {
-    expect(ln(10n ** 30n)).toBeCloseTo(30 * Math.LN10, 9);
-    expect(ln(3n ** 4096n) / Math.log(3)).toBeCloseTo(4096, 6);
+    expect(ln(BigInt(10) ** BigInt(30))).toBeCloseTo(30 * Math.LN10, 9);
+    expect(ln(BigInt(3) ** BigInt(4096)) / Math.log(3)).toBeCloseTo(4096, 6);
   });
 
   it('formats big numbers the same everywhere', () => {
-    expect(grouped(6436343n)).toBe('6 436 343');
-    expect(digitCount(-12345n)).toBe(5);
-    expect(shortBig(3n ** 100n)).toBe('5.153 × 10^47');
+    expect(grouped(BigInt(6436343))).toBe('6 436 343');
+    expect(digitCount(-BigInt(12345))).toBe(5);
+    expect(shortBig(BigInt(3) ** BigInt(100))).toBe('5.153 × 10^47');
   });
 });
 
 describe('factoring', () => {
   it('factors the Reyssat triple and record-sized numbers', () => {
-    expect(formatFactors(factor(6436341n).factors)).toBe('3¹⁰·109');
-    expect(formatFactors(factor(2n * 3n ** 3n * 5n ** 23n * 953n).factors)).toBe('2·3³·5²³·953');
+    expect(formatFactors(factor(BigInt(6436341)).factors)).toBe('3¹⁰·109');
+    expect(formatFactors(factor(BigInt(2) * BigInt(3) ** BigInt(3) * BigInt(5) ** BigInt(23) * BigInt(953)).factors)).toBe('2·3³·5²³·953');
     // F_6 = 2^64 + 1 = 274177 · 67280421310721 (Landry, 1880)
-    expect(factor(2n ** 64n + 1n).factors).toEqual([
-      { p: 274177n, e: 1 },
-      { p: 67280421310721n, e: 1 },
+    expect(factor(BigInt(2) ** BigInt(64) + BigInt(1)).factors).toEqual([
+      { p: BigInt(274177), e: 1 },
+      { p: BigInt(67280421310721), e: 1 },
     ]);
     // 2^67 − 1 = 193707721 · 761838257287 (Cole, 1903)
-    expect(factor(2n ** 67n - 1n).factors.map((f) => f.p)).toEqual([193707721n, 761838257287n]);
+    expect(factor(BigInt(2) ** BigInt(67) - BigInt(1)).factors.map((f) => f.p)).toEqual([BigInt(193707721), BigInt(761838257287)]);
   });
 
   it('agrees with trial division on every n up to 3000', () => {
@@ -59,8 +59,8 @@ describe('factoring', () => {
   });
 
   it('reports an incomplete factorisation instead of guessing when the budget runs out', () => {
-    const p = 1000000000000000003n;
-    const q = 1000000000000000009n;
+    const p = BigInt('1000000000000000003');
+    const q = BigInt('1000000000000000009');
     const f = factor(p * q, 50);
     expect(f.complete).toBe(false);
     expect(f.cofactor).toBe(p * q);
@@ -69,8 +69,8 @@ describe('factoring', () => {
   it('recognises primes', () => {
     const primes = primesUpTo(2000);
     for (let n = 1; n <= 2000; n++) expect(isProbablePrime(BigInt(n))).toBe(primes.includes(n));
-    expect(isProbablePrime(2n ** 61n - 1n)).toBe(true);
-    expect(isProbablePrime(2n ** 61n + 1n)).toBe(false);
+    expect(isProbablePrime(BigInt(2) ** BigInt(61) - BigInt(1))).toBe(true);
+    expect(isProbablePrime(BigInt(2) ** BigInt(61) + BigInt(1))).toBe(false);
   });
 });
 
@@ -110,27 +110,27 @@ describe('the radical', () => {
 
 describe('triples', () => {
   it('analyses Reyssat’s triple', () => {
-    const t = analyseTriple(2n, 6436341n);
-    expect(t.c).toBe(6436343n);
-    expect(t.rad).toBe(15042n);
+    const t = analyseTriple(BigInt(2), BigInt(6436341));
+    expect(t.c).toBe(BigInt(6436343));
+    expect(t.rad).toBe(BigInt(15042));
     expect(t.quality).toBeCloseTo(1.62991, 4);
     expect(t.hit && t.coprime && t.complete).toBe(true);
   });
 
   it('handles non-coprime and ordinary pairs', () => {
-    const t = analyseTriple(4n, 6n);
+    const t = analyseTriple(BigInt(4), BigInt(6));
     expect(t.coprime).toBe(false);
     expect(t.hit).toBe(false);
-    const u = analyseTriple(5n, 7n);
-    expect(u.rad).toBe(5n * 7n * 3n * 2n);
+    const u = analyseTriple(BigInt(5), BigInt(7));
+    expect(u.rad).toBe(BigInt(5) * BigInt(7) * BigInt(3) * BigInt(2));
     expect(u.hit).toBe(false);
   });
 
   it('parses factor strings', () => {
     expect(parseFactorString('2^8*3^22*5^4')).toEqual([
-      { p: 2n, e: 8 },
-      { p: 3n, e: 22 },
-      { p: 5n, e: 4 },
+      { p: BigInt(2), e: 8 },
+      { p: BigInt(3), e: 22 },
+      { p: BigInt(5), e: 4 },
     ]);
   });
 });

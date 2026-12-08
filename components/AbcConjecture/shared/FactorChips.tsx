@@ -36,7 +36,7 @@ export function FactorChips({
           {e > 1 && <sup className="ml-px text-[0.7em]">{e}</sup>}
         </span>
       ))}
-      {unknown !== undefined && unknown > 1n && (
+      {unknown !== undefined && unknown > BigInt(1) && (
         <span className={`inline-flex rounded border border-dashed border-border font-mono text-muted-foreground ${pad}`} title="composite, not split within the time allowed">
           {unknown.toString().length}-digit composite
         </span>

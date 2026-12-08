@@ -6,7 +6,7 @@
  * Pollard's rho method. Rho is given a work budget: if a number has two large prime factors it
  * may run out, and the result then says the factorisation is incomplete instead of guessing.
  */
-import { gcd, modPow } from './bigint';
+import { ONE, TWO, ZERO, gcd, modPow } from './bigint';
 
 export interface PrimePower {
   p: bigint;
@@ -39,27 +39,27 @@ export function primesUpTo(n: number): number[] {
 const SMALL_PRIMES = primesUpTo(SMALL_PRIME_LIMIT);
 const SMALL_PRIMES_BIG = SMALL_PRIMES.map(BigInt);
 // Deterministic for n < 3.3 × 10^24 (Sorenson and Webster, 2015); beyond that a probable-prime test.
-const MR_BASES = [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n, 37n, 41n, 43n, 47n, 53n, 59n, 61n, 67n, 71n];
+const MR_BASES = [TWO, BigInt(3), BigInt(5), BigInt(7), BigInt(11), BigInt(13), BigInt(17), BigInt(19), BigInt(23), BigInt(29), BigInt(31), BigInt(37), BigInt(41), BigInt(43), BigInt(47), BigInt(53), BigInt(59), BigInt(61), BigInt(67), BigInt(71)];
 
 export function isProbablePrime(n: bigint): boolean {
-  if (n < 2n) return false;
+  if (n < TWO) return false;
   for (const p of SMALL_PRIMES_BIG.slice(0, 25)) {
     if (n === p) return true;
-    if (n % p === 0n) return false;
+    if (n % p === ZERO) return false;
   }
-  let d = n - 1n;
+  let d = n - ONE;
   let s = 0;
-  while ((d & 1n) === 0n) {
-    d >>= 1n;
+  while ((d & ONE) === ZERO) {
+    d >>= ONE;
     s++;
   }
   outer: for (const a of MR_BASES) {
-    if (a % n === 0n) continue;
+    if (a % n === ZERO) continue;
     let x = modPow(a, d, n);
-    if (x === 1n || x === n - 1n) continue;
+    if (x === ONE || x === n - ONE) continue;
     for (let r = 1; r < s; r++) {
       x = (x * x) % n;
-      if (x === n - 1n) continue outer;
+      if (x === n - ONE) continue outer;
     }
     return false;
   }
@@ -76,21 +76,21 @@ export function isPrimeNumber(n: number): boolean {
 
 /** One non-trivial factor of the odd composite n by Brent's rho, or null if the budget runs out. */
 function rho(n: bigint, budget: number): bigint | null {
-  if (n % 2n === 0n) return 2n;
-  for (let c = 1n; c < 20n && budget > 0; c++) {
-    let y = 2n;
-    let x = 2n;
-    let g = 1n;
-    let q = 1n;
-    let ys = 2n;
+  if (n % TWO === ZERO) return TWO;
+  for (let c = ONE; c < BigInt(20) && budget > 0; c++) {
+    let y = TWO;
+    let x = TWO;
+    let g = ONE;
+    let q = ONE;
+    let ys = TWO;
     let r = 1;
     const m = 64;
     const f = (v: bigint) => (v * v + c) % n;
-    while (g === 1n && budget > 0) {
+    while (g === ONE && budget > 0) {
       x = y;
       for (let i = 0; i < r; i++) y = f(y);
       let k = 0;
-      while (k < r && g === 1n) {
+      while (k < r && g === ONE) {
         ys = y;
         const steps = Math.min(m, r - k);
         for (let i = 0; i < steps; i++) {
@@ -108,9 +108,9 @@ function rho(n: bigint, budget: number): bigint | null {
       do {
         ys = f(ys);
         g = gcd(x > ys ? x - ys : ys - x, n);
-      } while (g === 1n);
+      } while (g === ONE);
     }
-    if (g !== n && g !== 1n) return g;
+    if (g !== n && g !== ONE) return g;
   }
   return null;
 }
@@ -124,27 +124,27 @@ function addFactor(map: Map<bigint, number>, p: bigint, e = 1) {
  * the default splits any number below about 10^24 in well under a second.
  */
 export function factor(n: bigint, budget = 2_000_000): Factorisation {
-  if (n < 0n) n = -n;
-  if (n === 0n) throw new RangeError('cannot factor 0');
+  if (n < ZERO) n = -n;
+  if (n === ZERO) throw new RangeError('cannot factor 0');
   const map = new Map<bigint, number>();
   let m = n;
   for (const p of SMALL_PRIMES_BIG) {
     if (p * p > m) break;
-    if (m % p === 0n) {
+    if (m % p === ZERO) {
       let e = 0;
-      while (m % p === 0n) {
+      while (m % p === ZERO) {
         m /= p;
         e++;
       }
       addFactor(map, p, e);
     }
   }
-  let unsplit = 1n;
-  const stack: bigint[] = m > 1n ? [m] : [];
+  let unsplit = ONE;
+  const stack: bigint[] = m > ONE ? [m] : [];
   while (stack.length) {
     const x = stack.pop()!;
-    if (x === 1n) continue;
-    if (x < BigInt(SMALL_PRIME_LIMIT) ** 2n || isProbablePrime(x)) {
+    if (x === ONE) continue;
+    if (x < BigInt(SMALL_PRIME_LIMIT) ** TWO || isProbablePrime(x)) {
       addFactor(map, x);
       continue;
     }
@@ -162,19 +162,19 @@ export function factor(n: bigint, budget = 2_000_000): Factorisation {
     stack.push(d, x / d);
   }
   const factors = [...map.entries()].map(([p, e]) => ({ p, e })).sort((u, v) => (u.p < v.p ? -1 : 1));
-  return { factors, complete: unsplit === 1n, cofactor: unsplit };
+  return { factors, complete: unsplit === ONE, cofactor: unsplit };
 }
 
 function sqrtExact(x: bigint): bigint | null {
   let r = BigInt(Math.floor(Math.sqrt(Number(x))));
   // Newton from the floating guess.
   for (let i = 0; i < 200; i++) {
-    const next = (r + x / r) >> 1n;
-    if (next === r || next === r + 1n) break;
+    const next = (r + x / r) >> ONE;
+    if (next === r || next === r + ONE) break;
     r = next;
   }
-  while (r * r > x) r -= 1n;
-  while ((r + 1n) * (r + 1n) <= x) r += 1n;
+  while (r * r > x) r -= ONE;
+  while ((r + ONE) * (r + ONE) <= x) r += ONE;
   return r * r === x ? r : null;
 }
 
@@ -211,5 +211,5 @@ export function factorNumber(n: number): [number, number][] {
 
 /** Multiply out a list of prime powers. */
 export function product(factors: readonly PrimePower[]): bigint {
-  return factors.reduce((acc, { p, e }) => acc * p ** BigInt(e), 1n);
+  return factors.reduce((acc, { p, e }) => acc * p ** BigInt(e), ONE);
 }

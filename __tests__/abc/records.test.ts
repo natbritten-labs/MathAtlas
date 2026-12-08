@@ -13,7 +13,7 @@ describe('the bundled table of good abc triples', () => {
   it('checks every row: a + b = c, coprime, factorisations prime, radical and quality recomputed', () => {
     for (const r of RECORD_TRIPLES) {
       expect(r.a + r.b, `#${r.rank}`).toBe(r.c);
-      expect(gcd(r.a, r.b), `#${r.rank}`).toBe(1n);
+      expect(gcd(r.a, r.b), `#${r.rank}`).toBe(BigInt(1));
       const { fa, fb, fc } = recordFactors(r);
       for (const { p } of [...fa, ...fb, ...fc]) expect(isProbablePrime(p), `#${r.rank}: ${p}`).toBe(true);
       // Factor afresh rather than trusting the printed factorisations.
@@ -21,7 +21,7 @@ describe('the bundled table of good abc triples', () => {
         const f = factor(n);
         expect(f.complete, `#${r.rank}`).toBe(true);
         return acc * radFromFactors(f.factors);
-      }, 1n);
+      }, BigInt(1));
       expect(radical, `#${r.rank}`).toBe(r.rad);
       const q = ln(r.c) / ln(radical);
       expect(Math.abs(q - r.publishedQuality), `#${r.rank}`).toBeLessThan(5.1e-5);
@@ -33,14 +33,14 @@ describe('the bundled table of good abc triples', () => {
   it('is sorted by quality, with Reyssat’s triple first', () => {
     for (let i = 1; i < RECORD_TRIPLES.length; i++) expect(RECORD_TRIPLES[i].quality).toBeLessThanOrEqual(RECORD_TRIPLES[i - 1].quality + 1e-9);
     const top = RECORD_TRIPLES[0];
-    expect([top.a, top.b, top.c]).toEqual([2n, 6436341n, 6436343n]);
-    expect(top.rad).toBe(15042n);
+    expect([top.a, top.b, top.c]).toEqual([BigInt(2), BigInt(6436341), BigInt(6436343)]);
+    expect(top.rad).toBe(BigInt(15042));
     expect(top.quality).toBeCloseTo(1.629912, 5);
     expect(finderNames(top.finders)).toBe('Eric Reyssat');
     expect(finderNames('JB JB AN')).toBe('Jerzy Browkin and Juliusz Brzeziński; Abderrahmane Nitaj');
   });
 
   it('includes triples with c beyond 10^25', () => {
-    expect(RECORD_TRIPLES.some((r) => r.c > 10n ** 25n)).toBe(true);
+    expect(RECORD_TRIPLES.some((r) => r.c > BigInt(10) ** BigInt(25))).toBe(true);
   });
 });
