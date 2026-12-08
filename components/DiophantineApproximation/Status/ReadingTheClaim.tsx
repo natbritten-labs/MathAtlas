@@ -131,19 +131,19 @@ export function ReadingTheClaim() {
 
 function ClaimCallout({ found, largestDigits, L, complete, eps }: { found: number; largestDigits: number; L: number; complete: boolean; eps: number }) {
   if (!complete) {
-    return <DemoCallout>The search ran out of precision before 10^{L}; the count is a lower bound.</DemoCallout>;
+    return <DemoCallout>The search ran out of precision before 10{superscript(L)}; the count is a lower bound.</DemoCallout>;
   }
   if (found === 0) {
     return (
       <DemoCallout tone="teal">
-        No fraction beats q^(−2−{eps === 1 ? '1' : eps.toFixed(2)}) at all out to 10^{L}. Roth already said there are only finitely many; an effective
+        No fraction beats q<sup>−2−{eps === 1 ? '1' : eps.toFixed(2)}</sup> at all out to 10{superscript(L)}. Roth already said there are only finitely many; an effective
         version would say where to stop looking, so that a search like this one could be declared complete forever.
       </DemoCallout>
     );
   }
   return (
     <DemoCallout tone="cyan">
-      {found} exception{found === 1 ? '' : 's'}, the largest with {largestDigits} digits, and nothing more out to 10^{L}. Roth’s theorem cannot say there
+      {found} exception{found === 1 ? '' : 's'}, the largest with {largestDigits} digits, and nothing more out to 10{superscript(L)}. Roth’s theorem cannot say there
       is nothing beyond. If the claimed theorem is true, there is nothing beyond its threshold either, but that threshold is a number whose digit count
       itself has more than a billion trillion digits: a proof of principle, not a search a computer could finish.
     </DemoCallout>
