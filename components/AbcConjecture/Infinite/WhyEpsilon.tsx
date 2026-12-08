@@ -27,8 +27,8 @@ export function WhyEpsilon() {
       const gap = 18;
       const h = (height - gap) / 2;
       // Top: quality lower bound.
-      const top = makePlot(width, h, [0, K_MAX], [1, 1.25], { left: 52, right: 12, top: 12, bottom: 24 });
-      drawAxes(ctx, top, [0, 10, 20, 30, 40], [1, 1.1, 1.2], { fmtY: (v) => v.toFixed(1) });
+      const top = makePlot(width, h, [0, K_MAX], [1, 1.32], { left: 52, right: 12, top: 12, bottom: 24 });
+      drawAxes(ctx, top, [0, 10, 20, 30, 40], [1, 1.1, 1.2, 1.3], { fmtY: (v) => v.toFixed(1) });
       drawCurve(ctx, top, MEMBERS.map((m) => [m.k, m.qualityLowerBound]), INK.hit, 2);
       for (const m of MEMBERS) disc(ctx, top.x(m.k), top.y(m.qualityLowerBound), 2.5, INK.hit);
       label(ctx, 'quality, at least', top.left + top.width - 6, top.top + 10, INK.hit, 'right');

@@ -29,8 +29,10 @@ export function BadPrimesByCounting() {
   const ref = useCanvas(
     (ctx, w, h) => {
       const maxP = primes[primes.length - 1];
-      const plot = makePlot(w, h, [0, maxP + 2], [-1.1, 1.1], { left: 44, right: 12, top: 14, bottom: 36 });
-      const ticks = [0, Math.round(maxP / 4), Math.round(maxP / 2), Math.round((3 * maxP) / 4), maxP];
+      const plot = makePlot(w, h, [0, maxP + 2], [-1.1, 1.1], { left: 58, right: 12, top: 14, bottom: 36 });
+      const tickStep = [10, 20, 50, 100, 200, 500, 1000].find((st) => maxP / st <= 5) ?? 1000;
+      const ticks: number[] = [];
+      for (let t = 0; t <= maxP; t += tickStep) ticks.push(t);
       drawAxes(ctx, plot, ticks, [-1, -0.5, 0, 0.5, 1], { xLabel: 'prime p', yLabel: 'a_p / 2√p', fmtY: (v) => v.toFixed(1) });
       for (const r of rows) {
         const x = plot.x(r.p);

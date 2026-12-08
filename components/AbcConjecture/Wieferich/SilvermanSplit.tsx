@@ -42,7 +42,7 @@ export function SilvermanSplit() {
 
   const ref = useCanvas(
     (ctx, w, h) => {
-      const plot = makePlot(w, h, [2, N_MAX], [0, 1.05], { left: 44, right: 12, top: 12, bottom: 36 });
+      const plot = makePlot(w, h, [2, N_MAX], [0, 1.05], { left: 54, right: 12, top: 12, bottom: 36 });
       drawAxes(ctx, plot, [2, 20, 40, 60, 80, 100], [0, 0.5, 1], { xLabel: 'n', yLabel: 'share', fmtY: (v) => v.toFixed(1) });
       const pts: [number, number][] = shares.current.map((v, i) => [i + 2, v]);
       drawCurve(ctx, plot, pts, INK.hit, 1.6);

@@ -65,13 +65,13 @@ export function ConsequenceMap() {
           <rect x="0" y="0" width={W} height={H} rx="8" fill={INK.background} />
           {CONSEQUENCES.map((x, i) => {
             const t = (2 * Math.PI * i) / n - Math.PI / 2;
-            const px = cx + R * Math.cos(t);
-            const py = cy + R * Math.sin(t);
+            const px = Math.round((cx + R * Math.cos(t)) * 100) / 100;
+            const py = Math.round((cy + R * Math.sin(t)) * 100) / 100;
             const colour = view === 'abc' ? INK.c : STATUS_COLOUR[x.status];
             const isSel = x.id === selected;
             const anchor = Math.cos(t) > 0.3 ? 'start' : Math.cos(t) < -0.3 ? 'end' : 'middle';
-            const lx = cx + (R + 16) * Math.cos(t);
-            const ly = cy + (R + 16) * Math.sin(t) + (Math.sin(t) > 0.5 ? 12 : Math.sin(t) < -0.5 ? -4 : 4);
+            const lx = Math.round((cx + (R + 16) * Math.cos(t)) * 100) / 100;
+            const ly = Math.round((cy + (R + 16) * Math.sin(t) + (Math.sin(t) > 0.5 ? 12 : Math.sin(t) < -0.5 ? -4 : 4)) * 100) / 100;
             return (
               <g key={x.id} onClick={() => setSelected(x.id)} style={{ cursor: 'pointer' }}>
                 <line x1={cx} y1={cy} x2={px} y2={py} stroke={colour} strokeOpacity={isSel ? 0.9 : 0.35} strokeWidth={isSel ? 2.5 : 1.5} />

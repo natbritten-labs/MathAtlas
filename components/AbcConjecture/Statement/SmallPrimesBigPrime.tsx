@@ -41,7 +41,7 @@ export function SmallPrimesBigPrime() {
   const brightShare = useMemo(() => grid.flat().filter((v) => v > 0.5).length / grid.flat().length, [grid]);
 
   const geometry = (width: number, height: number) => {
-    const pad = 26;
+    const pad = 40;
     const size = Math.min((width - pad - 6) / (M + 1), (height - pad - 6) / (M + 1));
     return { pad, size };
   };

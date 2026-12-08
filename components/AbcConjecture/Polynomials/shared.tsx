@@ -152,5 +152,5 @@ function niceTick(extent: number): number {
 }
 
 function fmtTick(v: number): string {
-  return Math.abs(v) >= 1 ? String(Math.round(v * 100) / 100) : v.toFixed(2);
+  return String(Math.round(v * 100) / 100).replace('-', '−');
 }

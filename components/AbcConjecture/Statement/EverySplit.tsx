@@ -44,7 +44,11 @@ export function EverySplit() {
       const plot = makePlot(width, height, [0, c / 2], [y0, y1], { left: 52, right: 12, top: 14, bottom: 36 });
       const yTicks: number[] = [];
       for (let t = y0; t <= y1; t++) yTicks.push(t);
-      const xTicks = [0, Math.round(c / 8), Math.round(c / 4), Math.round((3 * c) / 8), Math.floor(c / 2)];
+      const half = c / 2;
+      const mag = 10 ** Math.floor(Math.log10(Math.max(1, half / 4)));
+      const step = [1, 2, 5, 10].map((m) => m * mag).find((st) => half / st <= 5) ?? 10 * mag;
+      const xTicks: number[] = [];
+      for (let t = 0; t <= half * 0.97; t += step) xTicks.push(t);
       drawAxes(ctx, plot, xTicks, yTicks, { xLabel: 'a (b = c − a)', fmtY: (v) => `10^${v}`, fmtX: (v) => grouped(v) });
       // the line rad(abc) = c
       ctx.strokeStyle = INK.hit;

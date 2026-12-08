@@ -56,7 +56,7 @@ export function SquarefreeValues() {
     (ctx, w, h) => {
       const lo = Math.max(0, predicted - 0.15);
       const hi = Math.min(1, predicted + 0.15);
-      const plot = makePlot(w, h, [0, target], [lo, hi], { left: 48, right: 12, top: 14, bottom: 36 });
+      const plot = makePlot(w, h, [0, target], [lo, hi], { left: 62, right: 12, top: 14, bottom: 36 });
       drawAxes(ctx, plot, [0, Math.round(target / 2), target], [lo, predicted, hi], {
         xLabel: 'n',
         yLabel: 'share squarefree',
