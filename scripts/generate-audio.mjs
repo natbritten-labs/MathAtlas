@@ -1522,6 +1522,14 @@ const PRONUNCIATIONS = [
   ['\\bGourdon\\b', 'goor-DOHN'],
   ['\\bEngelsma\\b', 'ENG-els-mah'],
   ['\\bAxiomProver\\b', 'Axiom Prover'],
+  ['\\bDemichel\\b', 'duh-mee-SHELL'],
+  ['\\bRichstein\\b', 'RIKH-shtine'],
+  ['\\bR[öo]dseth\\b', 'RUD-set'],
+  ['\\bPenn[ée]\\b', 'pen-NAY'],
+  ['\\bWestzynthius\\b', 'vest-SIN-tee-us'],
+  ['\\bSt[äa]ckel\\b', 'SHTECK-el'],
+  ['\\bVojvoda\\b', 'VOY-voh-dah'],
+  ['\\bAstra\\b', 'ASS-truh'],
 ];
 
 // JavaScript's \b only knows ASCII letters, so '\\bPoincaré\\b' never matched ("é" counts as a
