@@ -142,7 +142,7 @@ export function quadraticForms(basis: BasisFunction[], k: number): Matrices {
 function eigen(A0: number[][]): { values: number[]; vectors: number[][] } {
   const n = A0.length;
   const A = A0.map((r) => r.slice());
-  const V = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? 1 : 0)));
+  const V: number[][] = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? 1 : 0)));
   for (let sweep = 0; sweep < 100; sweep++) {
     let off = 0;
     for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) off += A[p][q] * A[p][q];
