@@ -206,3 +206,65 @@ export function sUnitSolutions(primes: readonly number[], N: number): [number, n
   }
   return out;
 }
+
+/**
+ * Replays the steps `lll` reports on the starting basis, returning the basis after each step
+ * (the first entry is the starting basis, the last the reduced one), for stepping through.
+ */
+export function lllSnapshots(basis: readonly (readonly bigint[])[], steps: readonly LllStep[]): bigint[][][] {
+  let b = basis.map((v) => v.slice());
+  const out = [b.map((v) => v.slice())];
+  for (const s of steps) {
+    b = b.map((v) => v.slice());
+    if (s.kind === 'size') {
+      const r = s.factor ?? ZERO;
+      const j = s.j ?? 0;
+      b[s.k] = b[s.k].map((x, t) => x - r * b[j][t]);
+    } else {
+      [b[s.k], b[s.k - 1]] = [b[s.k - 1], b[s.k]];
+    }
+    out.push(b.map((v) => v.slice()));
+  }
+  return out;
+}
+
+/** The denominator q a lattice vector encodes (its first coordinate, made positive), and how good it is. */
+export function vectorApproximation(alphas: readonly Interval[], v: readonly bigint[]): SimultaneousResult | null {
+  const qv = v[0] < ZERO ? -v[0] : v[0];
+  return qv > ZERO ? simultaneousFor(alphas, qv) : null;
+}
+
+export interface DecimalStep {
+  k: number;
+  /** log₁₀ ‖bᵏα‖: how close bᵏα is to a whole number. */
+  log10Dist: number;
+  /** The exponent the fraction p/bᵏ achieves: −log|α − p/bᵏ| / log bᵏ = 1 + (−log ‖bᵏα‖)/(k log b). */
+  exponent: number;
+}
+
+/**
+ * Ridout’s setting: approximations p/bᵏ whose denominators are powers of a fixed base, for k = 1..K
+ * (K capped at 300). Ridout (1957) proved that for algebraic α, exponent 1 + ε is beaten only finitely
+ * often. α must be known to more than K·log₁₀ b + 20 digits.
+ */
+export function decimalExponents(alpha: Interval, base: number, K: number): DecimalStep[] {
+  const b = Math.max(2, Math.min(16, Math.floor(Number.isFinite(base) ? base : 10)));
+  const n = Math.max(1, Math.min(300, Math.floor(Number.isFinite(K) ? K : 1)));
+  const scaleDigits = alpha.scale.toString().length - 1;
+  const lb = Math.log10(b);
+  const out: DecimalStep[] = [];
+  let pow = ONE;
+  for (let k = 1; k <= n; k++) {
+    pow *= B(b);
+    if (k * lb + 20 > scaleDigits) break;
+    const { dist } = distanceToInteger(alpha, pow);
+    const log10Dist = dist > 0 ? Math.log10(dist) : -(scaleDigits - k * lb);
+    out.push({ k, log10Dist, exponent: 1 + -log10Dist / (k * lb) });
+  }
+  return out;
+}
+
+/** The S-unit solutions with c above `limit`, to show that the list stops. */
+export function largestSUnit(solutions: readonly [number, number, number][]): [number, number, number] | null {
+  return solutions.reduce<[number, number, number] | null>((m, s) => (!m || s[2] > m[2] ? s : m), null);
+}
