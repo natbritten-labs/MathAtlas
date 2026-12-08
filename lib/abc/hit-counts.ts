@@ -3,7 +3,9 @@
  *
  * Source: Reken mee met ABC / ABC@Home, “Synthese resultaten” (rekenmeemetabc.nl, ?item=h_stats),
  * as tabulated in the Wikipedia article “abc conjecture”, section “Computational results”
- * (retrieved 8 December 2026). Bart de Smit’s page on the project confirms the totals: the
+ * (retrieved 8 December 2026). All 17 rows were checked on 8 December 2026 against the primary
+ * table in the Internet Archive copy of 11 March 2016:
+ * http://web.archive.org/web/20160311110515/http://rekenmeemetabc.nl/?item=h_stats. Bart de Smit’s page on the project confirms the totals: the
  * volunteer network finished the complete list of all 14,482,065 triples with c < 10^18 in 2011,
  * and the 418 triples with c < 10^5 (Willem Jan Palenstijn’s Leiden PhD thesis, chapter 7,
  * describes the algorithm). Counts are mathematical facts.
