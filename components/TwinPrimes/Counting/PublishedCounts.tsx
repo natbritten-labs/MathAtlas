@@ -129,7 +129,7 @@ export function PublishedCounts() {
           <RowCallout row={row} verified={verified[row.exponent]} />
           <DemoNote>
             Counts from OEIS A007508 (retrieved 8 December 2026), computed by Brent, Richstein, Nicely, Gourdon and Sebah, and Oliveira e Silva. A tick
-            means the count was just recomputed in your browser. Select a row to read it.
+            means the count was just recomputed in your browser. Select a row to read it. OEIS data © The OEIS Foundation, CC BY-SA 4.0.
           </DemoNote>
         </DemoControls>
       </ClientOnly>

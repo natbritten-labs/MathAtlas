@@ -156,7 +156,7 @@ export function ConstellationRace() {
             : 'Sieving the first numbers…'}
         </DemoCallout>
         <DemoNote>
-          Counted by smallest member p ≤ x. The two triplet shapes have the same constant, as do twins and cousins. Counts up to 10⁸ match OEIS A007508 (twins), A152052 (cousins), A055737 (triplets) and A050258 (quadruplets) at every power of ten.
+          Counted by smallest member p ≤ x. The two triplet shapes have the same constant, as do twins and cousins. Counts up to 10⁸ match OEIS A007508 (twins), A152052 (cousins), A055737 (triplets) and A050258 (quadruplets) at every power of ten. OEIS data © The OEIS Foundation, CC BY-SA 4.0.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

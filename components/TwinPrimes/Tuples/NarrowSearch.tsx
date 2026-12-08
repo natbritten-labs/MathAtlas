@@ -133,7 +133,7 @@ export function NarrowSearch() {
               }`}
         </DemoCallout>
         <DemoNote>
-          The greedy method gives upper bounds on H(k); the exact values, proved minimal for k ≤ 342, are from Engelsma’s exhaustive search (OEIS A008407). Every tuple shown is re-checked for admissibility.
+          The greedy method gives upper bounds on H(k); the exact values, proved minimal for k ≤ 342, are from Engelsma’s exhaustive search (OEIS A008407). Every tuple shown is re-checked for admissibility. OEIS data © The OEIS Foundation, CC BY-SA 4.0.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

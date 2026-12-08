@@ -139,7 +139,7 @@ function MaximalGapsInner() {
         </DemoCallout>
         <DemoNote>
           Published maximal gaps: OEIS A002386 and A005250 (85 rows, retrieved 8 December 2026). The teal dots are found again by sieving to 10⁸ in your
-          browser.
+          browser. OEIS data © The OEIS Foundation, CC BY-SA 4.0.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

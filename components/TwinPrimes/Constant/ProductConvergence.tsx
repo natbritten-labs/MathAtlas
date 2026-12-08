@@ -93,7 +93,7 @@ export function ProductConvergence() {
               : `Up to ${grouped(last!.p)} the product is ${last!.value.toFixed(8)}, still ${error.toExponential(1)} above C₂, close to the estimate C₂/(P log P) = ${(TWIN_PRIME_CONSTANT * tail).toExponential(1)} for what the remaining primes take off. Every tenfold increase in P buys roughly one more digit, so 30 digits by brute force would need primes far beyond any sieve. Wrench (1961) got 42 digits by rewriting the product as a fast-converging series of prime zeta values.`}
           </DemoCallout>
         </ClientOnly>
-        <DemoNote>Each factor 1 − 1/(p − 1)² is less than 1, so the product only falls. The reference value is from OEIS A005597.</DemoNote>
+        <DemoNote>Each factor 1 − 1/(p − 1)² is less than 1, so the product only falls. The reference value is from OEIS A005597. OEIS data © The OEIS Foundation, CC BY-SA 4.0.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

@@ -163,7 +163,7 @@ export function BoundRace() {
         <DemoNote>
           Sources: Zhang (Annals 2014), Polymath8a (Algebra &amp; Number Theory 2014), Maynard (Annals 2015), Polymath8b (Research in the Mathematical
           Sciences 2014), Stadlmann (arXiv 2608.31126), Charton et al. (draft of 3 September 2026), OpenAI (paper dated 30 August 2026), Song and Yue (arXiv 2612.03693, 2 December 2026). The narrowest
-          widths H(k) are Engelsma’s, via OEIS A008407.
+          widths H(k) are Engelsma’s, via OEIS A008407. OEIS data © The OEIS Foundation, CC BY-SA 4.0.
         </DemoNote>
       </DemoControls>
     </DemoFrame>
