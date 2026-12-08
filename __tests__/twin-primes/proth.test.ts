@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createTwinSearch, formValue, jacobi, lucasV, runTest, runTwinSearchFor, smallFactorOfPair, startTest, stepTest, testApplies } from '@/lib/twin-primes/proth';
+import { TWIN_SEARCH_DEFAULT, createTwinSearch, formValue, jacobi, lucasV, runTest, runTwinSearchFor, smallFactorOfPair, startTest, stepTest, testApplies } from '@/lib/twin-primes/proth';
 import { isProbablePrime } from '@/lib/abc/factor';
 import { TWIN_RECORDS } from '@/lib/twin-primes/records';
 
@@ -52,6 +52,15 @@ describe('Proth and Lucas–Lehmer–Riesel', () => {
 });
 
 describe('searching for twins k·2ⁿ ± 1', () => {
+  it('finds a twin pair with the default search, so the first view is not empty', () => {
+    const { n, kMax } = TWIN_SEARCH_DEFAULT;
+    const s = createTwinSearch(n, kMax);
+    while (runTwinSearchFor(s, 5));
+    expect(s.found[0]).toBe(345);
+    const N = B(345) << B(n);
+    expect(isProbablePrime(N - B(1)) && isProbablePrime(N + B(1))).toBe(true);
+  });
+
   it('sieves and tests, finding only genuine twin pairs', () => {
     const s = createTwinSearch(100, 10_000);
     while (runTwinSearchFor(s, 2));

@@ -186,6 +186,9 @@ export interface TwinSearch {
   done: boolean;
 }
 
+/** The search the demo runs on arrival: chosen so that it finds a pair (k = 345) within a second. */
+export const TWIN_SEARCH_DEFAULT = { n: 150, kMax: 20_000 } as const;
+
 export function createTwinSearch(n: number, kMax: number): TwinSearch {
   const nn = Math.max(2, Math.min(4000, Math.floor(n)));
   return { n: nn, k: 1, kMax: Math.max(1, Math.floor(kMax)), tried: 0, sievedOut: 0, tested: 0, found: [], done: false };
