@@ -56,7 +56,7 @@ export function testApplies(f: FormNumber): boolean {
   return f.n >= 2 && f.k > ZERO && f.k % TWO === ONE && f.k < ONE << BigInt(f.n);
 }
 
-export type TestKind = 'proth' | 'llr';
+type TestKind = 'proth' | 'llr';
 
 export interface PrimalityRun {
   form: FormNumber;

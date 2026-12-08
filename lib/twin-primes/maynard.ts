@@ -17,7 +17,7 @@
  * best F is the top generalised eigenvector of (kJ, I). Every value found is a lower bound for M_k.
  */
 
-export interface Term {
+interface Term {
   /** Power of (1 − P₁). */
   c: number;
   /** Exponents of t₁ … t_k. */
@@ -107,12 +107,12 @@ function integrateLast(t: Term): Term {
   };
 }
 
-export interface Matrices {
+interface Matrices {
   I: number[][];
   J: number[][];
 }
 
-export function quadraticForms(basis: BasisFunction[], k: number): Matrices {
+function quadraticForms(basis: BasisFunction[], k: number): Matrices {
   const n = basis.length;
   const I = Array.from({ length: n }, () => new Array(n).fill(0));
   const J = Array.from({ length: n }, () => new Array(n).fill(0));

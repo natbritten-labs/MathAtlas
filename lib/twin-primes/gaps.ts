@@ -10,7 +10,7 @@
  */
 import { createPrimeStream, runPrimeStreamFor, type PrimeStream } from './sieve';
 
-export interface ChampionRecord {
+interface ChampionRecord {
   /** The prime at which the set of champions changed (gaps counted with upper end ≤ x). */
   x: number;
   champions: number[];
