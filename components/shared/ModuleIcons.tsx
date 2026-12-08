@@ -2834,6 +2834,30 @@ export function AbcIcon({ className = '', size = 32 }: IconProps) {
   );
 }
 
+/** Twin Primes: two purple dots side by side on a number line of grey ticks */
+export function TwinPrimesIcon({ className = '', size = 32 }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 32 32"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+    >
+      <path d="M 3 20 L 29 20" className="stroke-slate-400" strokeWidth="1.2" strokeLinecap="round" opacity="0.6" />
+      {[5, 9, 13, 19, 23, 27].map((x) => (
+        <path key={x} d={`M ${x} 18 L ${x} 22`} className="stroke-slate-400" strokeWidth="1" opacity="0.5" />
+      ))}
+      <circle cx="13" cy="20" r="2" className="fill-sky-400" opacity="0.8" />
+      <circle cx="13.5" cy="11" r="4" className="fill-purple-500" />
+      <circle cx="18.5" cy="11" r="4" className="fill-purple-300" opacity="0.9" />
+      <path d="M 13.5 15.5 L 13.5 18 M 18.5 15.5 L 18.5 18" className="stroke-purple-400" strokeWidth="1.2" />
+      <circle cx="27" cy="20" r="1.6" className="fill-sky-400" opacity="0.7" />
+    </svg>
+  );
+}
+
 /** Each math module's icon, keyed by registry id (see lib/modules.ts). */
 /** A 32 × 32 frame for the economics module icons */
 function Frame({ size, className, children }: IconProps & { children: React.ReactNode }) {
@@ -3084,6 +3108,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'cryptography': CryptographyIcon,
   'poincare-conjecture': PoincareIcon,
   'abc-conjecture': AbcIcon,
+  'twin-primes': TwinPrimesIcon,
   'supply-and-demand': SupplyAndDemandIcon,
   'consumer-choice': ConsumerChoiceIcon,
   'firms-and-markets': FirmsAndMarketsIcon,

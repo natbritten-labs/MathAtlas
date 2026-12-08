@@ -1,0 +1,11 @@
+How many twin primes are there up to a given number? Call the count pi two of x. Up to a thousand there are thirty-five pairs. Up to a hundred million there are four hundred and forty thousand, three hundred and twelve. Your browser can check that number in about a second.
+
+In 1923, G. H. Hardy and J. E. Littlewood predicted the count. Their reasoning goes like this. A number near t is prime with probability about one over log t, so if n and n plus two were independent, a pair would turn up with probability one over log t, squared. They are not independent, and correcting for that multiplies the guess by a constant, two times C two, about one point three two. Add up the density and you get the prediction: two C two times the integral of one over log t squared.
+
+In the first demo, the purple curve is the count, made live by a sieve. The amber dashes are the prediction. In the scaled view, the purple tracks the amber closely, and both sit above the grey line, which is the cruder version of the prediction. The orange dots are published counts at each power of ten, and the sieve lands on every one of them.
+
+The second demo lists the published counts all the way to ten to the nineteen. Up to ten to the eighteen there are about eight hundred and nine trillion pairs, and the prediction is off by about thirteen million. That sounds like a lot, but it is less than one part in sixty million. The plot shows the size of the error against the square root of x, the dashed grey line. Every dot sits well below it. Rows your browser has recomputed get a green tick.
+
+The third demo jumps far out, as far as ten to the thirteen, and sieves a window there. Each purple dot is one window: the twins found, divided by the number predicted. They cluster around one, wherever you look.
+
+All this evidence, and no proof. Nobody has even proved that the count goes to infinity.

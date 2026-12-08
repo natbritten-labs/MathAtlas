@@ -1,0 +1,9 @@
+If you cannot prove that p plus two is prime, how close can you get? In 1966 the Chinese mathematician Chen Jingrun announced an answer: there are infinitely many primes p for which p plus two is either prime, or the product of exactly two primes. His full proof appeared in 1973, and primes like this are now called Chen primes. Forty-seven is one, because forty-nine is seven times seven. Forty-three is not, because forty-five is three times three times five.
+
+The first demo shows a window of six hundred numbers with every prime in it. A purple prime is a twin: p plus two is prime too. An emerald prime is a Chen prime that is not a twin: p plus two is a product of two primes. The grey ones are neither. Click any prime to see p plus two factored. Slide the window out towards ten million. The purple gets rare, but emerald stays common.
+
+The second demo counts all three kinds of prime up to ten million, on a log scale, with primes in sky blue, Chen primes in emerald and twins in purple. Up to ten million there are 664,579 primes, about 226,000 Chen primes, and 58,980 twins: close to four Chen primes for every twin, and that ratio creeps upwards as you go further.
+
+The third demo asks how many prime factors p plus two has, across all the primes up to x. The purple bar is p plus two prime: the twins. The emerald bar is two prime factors. The sky blue bars are three or more, and the grey bars behind are the same count for all numbers, for comparison. Chen proved that purple and emerald together never run out. The twin prime conjecture is the purple bar on its own.
+
+Why stop at two? Because of the parity problem. A sieve cannot tell one prime factor from two, so it cannot isolate the twins, but it can handle the two together. Chen's insight was a clever switch that throws away the cases with three factors. Getting from at most two down to exactly one is exactly the step that parity forbids.
