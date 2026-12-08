@@ -1,0 +1,11 @@
+Here is something surprising. The abc conjecture is one of the hardest open problems about whole numbers, but if you swap whole numbers for polynomials, the same statement is a theorem, and its proof fits on a single page.
+
+For polynomials, the size of a number becomes the degree, and the radical becomes the number of distinct roots. So the theorem says this. If a plus b equals c, with no common factor, and not all three constant, then the largest of their degrees is at most the number of distinct roots of a times b times c, minus one. Walter Stothers proved it in 1981, and R. C. Mason found it again two years later.
+
+In the first demo, type two polynomials, or pick an example. The picture shows every root in the complex plane: the roots of a in sky blue, b in amber, and c in violet. Repeated roots are drawn larger, and they are what keep the count of distinct roots low. Try the first example: t cubed plus three t, all squared, plus three t squared plus eight, equals t squared plus two, all cubed. The degree is six, and there are exactly seven distinct roots, so the inequality holds with no room to spare.
+
+The second demo walks through the proof. It rests on one polynomial, the Wronskian: a times the derivative of b, minus the derivative of a times b. Every repeated root of a, b or c is also a root of the Wronskian, one time fewer. Count degrees on both sides and the theorem drops out. Press Next step and watch each claim checked by exact arithmetic.
+
+The third demo is a bonus. If a to the n plus b to the n were c to the n, the theorem would force n times the degree to be less than three times the degree. That fails for every n of three or more. So Fermat's Last Theorem for polynomials takes three lines. Try to beat it: pick a, b and n, and watch the root multiplicities refuse to line up. With n equal to two, though, solutions exist, just as Pythagorean triples do.
+
+There is no derivative of a whole number, and that is one way to see why the integer version is so much harder.
