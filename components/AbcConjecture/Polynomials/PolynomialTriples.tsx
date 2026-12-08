@@ -95,7 +95,7 @@ export function PolynomialTriples() {
         <DemoNote>
           n₀(f) counts the distinct complex roots of f. It is computed exactly as the degree of f / gcd(f, f′) with fraction
           arithmetic; the positions in the picture come from a numerical root finder and only show where the roots lie. Type
-          polynomials with t, whole numbers, +, −, *, ^ and brackets, for example 2(t+1)^3.
+          polynomials with t, whole numbers, +, −, *, ^ and brackets, for example <code>2(t+1)^3</code>.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

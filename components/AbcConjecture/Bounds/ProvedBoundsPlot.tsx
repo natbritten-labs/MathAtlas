@@ -107,7 +107,7 @@ export function ProvedBoundsPlot() {
           <Key colour={INK.hit}>hits with c ≤ 100,000 (found live)</Key>
           <Key colour={INK.data}>record triples</Key>
           <Key colour={INK.conjecture} dashed>
-            conjecture, c = rad^(1+ε)
+            conjecture, c = rad<sup>1+ε</sup>
           </Key>
           {PROVED_BOUNDS.map((b) => (
             <Key key={b.id} colour={COLOURS[b.id]} dashed={DASH[b.id].length > 0}>
@@ -116,13 +116,13 @@ export function ProvedBoundsPlot() {
           ))}
         </Legend>
         <DemoCallout tone="teal">
-          At rad(abc) = 10^{radExp}, the conjecture allows c about {digitsText(conj)} digits long. The best proved bound, Stewart and Yu’s of 2001, allows{' '}
-          {digitsText(best.lnln)} digits{logK > 0 ? `, with log K = ${logK}` : ' even with K = 1'}: the gap is a factor of about 10^{Math.max(0, ratio).toFixed(1)} in the
+          At rad(abc) = 10<sup>{radExp}</sup>, the conjecture allows c about {digitsText(conj)} digits long. The best proved bound, Stewart and Yu’s of 2001, allows{' '}
+          {digitsText(best.lnln)} digits{logK > 0 ? `, with log K = ${logK}` : ' even with K = 1'}: the gap is a factor of about 10<sup>{Math.max(0, ratio).toFixed(1)}</sup> in the
           number of digits. {zoom === 'bounds' ? 'Every real triple sits on the floor of this picture; zoom in to see them.' : 'Here the triples stay close to the conjecture’s line, and the proved bounds are far above the top of the picture.'}{' '}
           The constants K are effective but not small, and only make the gap wider.
         </DemoCallout>
         <DemoNote>
-          Plotted are log₁₀ log₁₀ c against log₁₀ rad(abc). On these axes c &lt; exp(K·rad^θ) becomes nearly a straight line of slope θ, and c ≤ rad^(1+ε) becomes the
+          Plotted are log₁₀ log₁₀ c against log₁₀ rad(abc). On these axes c &lt; exp(K·rad<sup>θ</sup>) becomes nearly a straight line of slope θ, and c ≤ rad<sup>1+ε</sup> becomes the
           slowly rising curve log₁₀((1 + ε)·log₁₀ rad). For Stewart–Yu 1991 the ε is taken as 0.01.
         </DemoNote>
       </DemoControls>

@@ -69,7 +69,7 @@ export function DoubleTheExponent() {
       <DemoControls>
         <FamilyCallout x={x} k={k} exact={result.exact} quality={result.quality} pending={pending} v2={m.v2} />
         <DemoNote>
-          b = (x − 1)(x + 1)(x² + 1)(x⁴ + 1)···(x^(2^(k−1)) + 1), and each factor after x + 1 is even but not divisible by 4. That gives the power of 2
+          b = (x − 1)(x + 1)(x² + 1)(x⁴ + 1)···(x<sup>2<sup>k−1</sup></sup> + 1), and each factor after x + 1 is even but not divisible by 4. That gives the power of 2
           exactly. The exact radical needs every factor split into primes, which stops being feasible around k = 7: beyond that the quality shown is a
           lower bound.
         </DemoNote>

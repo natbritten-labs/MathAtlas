@@ -65,8 +65,8 @@ export function BadPrimesByCounting() {
               <thead className="bg-muted/40 text-muted-foreground">
                 <tr>
                   <th className="px-2 py-1 text-left font-medium">bad p</th>
-                  <th className="px-2 py-1 text-right font-medium">#E(F_p)</th>
-                  <th className="px-2 py-1 text-right font-medium">a_p</th>
+                  <th className="px-2 py-1 text-right font-medium">#E(F<sub>p</sub>)</th>
+                  <th className="px-2 py-1 text-right font-medium">a<sub>p</sub></th>
                 </tr>
               </thead>
               <tbody className="font-mono">
@@ -91,17 +91,17 @@ export function BadPrimesByCounting() {
       </div>
       <DemoControls>
         <Legend>
-          <Key colour={INK.c}>good prime: a_p within Hasse’s bound</Key>
-          <Key colour={INK.rad}>bad prime: a node, a_p = ±1</Key>
+          <Key colour={INK.c}>good prime: a<sub>p</sub> within Hasse’s bound</Key>
+          <Key colour={INK.rad}>bad prime: a node, a<sub>p</sub> = ±1</Key>
         </Legend>
         <DemoCallout>
           Counting finds {bad.length === 0 ? 'no bad odd primes' : `the bad odd primes ${bad.map((r) => r.p).join(', ')}`} up to {primes[primes.length - 1]}
-          {beyond.length > 0 ? `; the other odd primes of abc, ${beyond.map(String).join(', ')}, are beyond the range counted` : ', and they are exactly the odd primes dividing abc'}. Each has a_p = ±1:
-          +1 where the two branches through the node are defined over F_p (split), −1 where they are not. At 2 the model y² = x(x − a)(x + b) is always singular,
+          {beyond.length > 0 ? `; the other odd primes of abc, ${beyond.map(String).join(', ')}, are beyond the range counted` : ', and they are exactly the odd primes dividing abc'}. Each has a<sub>p</sub> = ±1:
+          +1 where the two branches through the node are defined over F<sub>p</sub> (split), −1 where they are not. At 2 the model y² = x(x − a)(x + b) is always singular,
           but Tate’s algorithm finds {two ? (two.f === 0 ? 'good reduction there after a change of coordinates' : `reduction type ${two.kodaira} there, exponent ${two.f} in the conductor`) : 'the type at 2'}.
         </DemoCallout>
         <DemoNote>
-          #E(F_p) counts the solutions of y² = x(x − a)(x + b) modulo p plus the point at infinity, by completing the square and counting square roots. Every
+          #E(F<sub>p</sub>) counts the solutions of y² = x(x − a)(x + b) modulo p plus the point at infinity, by completing the square and counting square roots. Every
           count at a good prime is a multiple of 4, because the three points (0, 0), (a, 0) and (−b, 0) of order 2 survive modulo p.
         </DemoNote>
       </DemoControls>

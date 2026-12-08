@@ -102,9 +102,9 @@ export function SilvermanSplit() {
           bringing new non-Wieferich primes.
         </DemoCallout>
         <DemoNote>
-          2ⁿ − 1 is factored through its cyclotomic pieces Φ_d(2) for the divisors d of n, much smaller numbers than 2ⁿ − 1 itself, using trial division and
+          2ⁿ − 1 is factored through its cyclotomic pieces Φ<sub>d</sub>(2) for the divisors d of n, much smaller numbers than 2ⁿ − 1 itself, using trial division and
           Pollard’s rho method. Why the primes of u are safe: if p divides 2ⁿ − 1 once, the order d of 2 modulo p divides n. A Wieferich prime would force p² to
-          divide 2^d − 1, and so 2ⁿ − 1.
+          divide 2<sup>d</sup> − 1, and so 2ⁿ − 1.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

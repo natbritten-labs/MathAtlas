@@ -140,7 +140,7 @@ export default function SzpiroAndTheFreyCurvePage() {
         <ul className="space-y-2 text-sm">
           <li>The Frey curve y² = x(x − a)(x + b) of a triple has discriminant 16(abc)² and conductor rad(abc) up to a power of 2.</li>
           <li>Every odd prime of abc gives a node, multiplicative reduction, so it divides the conductor exactly once.</li>
-          <li>Szpiro’s conjecture, |Δmin| ≪ N^(6+ε), applied to Frey curves gives abc with exponent 3; a modified form is equivalent to abc (Oesterlé, 1988).</li>
+          <li>Szpiro’s conjecture, |Δmin| ≪ N<sup>6+ε</sup>, applied to Frey curves gives abc with exponent 3; a modified form is equivalent to abc (Oesterlé, 1988).</li>
           <li>The Szpiro ratio of a Frey curve lies roughly between 2q and 6q, so curves with large ratios come from triples of high quality.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">

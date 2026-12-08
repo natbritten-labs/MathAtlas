@@ -106,7 +106,7 @@ export function LowerBoundPlot() {
           forever, not about these small triples. The abc conjecture allows log(c/rad(abc)) up to about ε·log c, far more room than these lines need.
         </DemoCallout>
         <DemoNote>
-          Natural logarithms throughout. Only triples with c &gt; e^e ≈ 15.2 are plotted, where log log c is above 1.
+          Natural logarithms throughout. Only triples with c &gt; e<sup>e</sup> ≈ 15.2 are plotted, where log log c is above 1.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

@@ -108,7 +108,7 @@ function FreyBody({ F }: { F: FreyAnalysis }) {
         </Legend>
         <FreyCallout F={F} ratio={ratio} />
         <DemoNote>
-          The picture is rescaled: x is divided by c and y by c^(3/2), so the roots sit at −b/c, 0 and a/c whatever the size of the
+          The picture is rescaled: x is divided by c and y by c<sup>3/2</sup>, so the roots sit at −b/c, 0 and a/c whatever the size of the
           triple. The conductor is computed prime by prime with Tate’s algorithm (full algorithm at 2 and 3, the valuations of c₄, c₆
           and Δ at larger primes), in exact BigInt arithmetic.
         </DemoNote>

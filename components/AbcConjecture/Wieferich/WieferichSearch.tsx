@@ -138,12 +138,12 @@ export function WieferichSearch() {
       <DemoControls>
         <Legend>
           <Key colour={INK.c}>primes by their Fermat quotient</Key>
-          <Key colour={INK.hit}>the bin holding q_p = 0, where the Wieferich primes fall</Key>
+          <Key colour={INK.hit}>the bin holding q<sub>p</sub> = 0, where the Wieferich primes fall</Key>
         </Legend>
         <WieferichCallout base={base} view={view} />
         <DemoNote>
-          For each prime p the demo computes {base}^(p−1) modulo p² with exact BigInt arithmetic. Fermat’s little theorem makes it 1 + p·q_p for some q_p between 0
-          and p − 1; p is a Wieferich prime when q_p = 0. If q_p behaved like a random residue, p would be one with chance 1/p, and the expected number below N would
+          For each prime p the demo computes {base}<sup>p−1</sup> modulo p² with exact BigInt arithmetic. Fermat’s little theorem makes it 1 + p·q<sub>p</sub> for some q<sub>p</sub> between 0
+          and p − 1; p is a Wieferich prime when q<sub>p</sub> = 0. If q<sub>p</sub> behaved like a random residue, p would be one with chance 1/p, and the expected number below N would
           grow like log log N, which reaches only about 3.6 at N = 10¹⁷.
         </DemoNote>
       </DemoControls>

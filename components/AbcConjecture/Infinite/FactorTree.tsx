@@ -61,8 +61,8 @@ export function FactorTree() {
           {`The odd parts contribute ${newPrimes} odd primes so far, ${pending !== null ? 'with more being found' : 'mostly new and large'}: it is these, not the 2s, that set the radical.`}
         </DemoCallout>
         <DemoNote>
-          Two different factors x^(2^i) + 1 and x^(2^j) + 1 have no odd prime in common, the same argument that shows Fermat numbers are coprime.
-          Factors beyond x^256 + 1 are not attempted here; a dashed chip is a composite part that did not split in the time allowed. Odd primes found
+          Two different factors x<sup>2<sup>i</sup></sup> + 1 and x<sup>2<sup>j</sup></sup> + 1 have no odd prime in common, the same argument that shows Fermat numbers are coprime.
+          Factors beyond x<sup>256</sup> + 1 are not attempted here; a dashed chip is a composite part that did not split in the time allowed. Odd primes found
           beyond the deterministic Miller–Rabin range are probable primes.
         </DemoNote>
       </DemoControls>

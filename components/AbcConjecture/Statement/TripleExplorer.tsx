@@ -149,7 +149,7 @@ function TripleView({ t }: { t: BudgetedTriple }) {
       <DemoControls>
         <TripleCallout t={t} />
         <DemoNote>
-          Type a number or a product of powers (3^10*109). Factoring is exact, with BigInt arithmetic: trial division, the Miller–Rabin test and
+          Type a number or a product of powers (<code>3^10*109</code>). Factoring is exact, with BigInt arithmetic: trial division, the Miller–Rabin test and
           Pollard’s rho method. Primes up to 29 have their own colours in every demo of this module; larger primes are grey.
         </DemoNote>
       </DemoControls>

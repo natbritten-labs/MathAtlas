@@ -73,7 +73,7 @@ export function WhyEpsilon() {
           {`Whatever K you choose, the family beats it: from k = ${first} on, c > ${K >= 1e4 ? `10^${logK.toFixed(1)}` : grouped(Math.round(K))}·rad(abc). So no inequality c < K·rad(abc) can hold for all triples, and the naive conjecture is false. Meanwhile the guaranteed quality falls to ${firstMember.qualityLowerBound.toFixed(5)} and on towards 1, so the family is no evidence against c < K_ε·rad(abc)^(1+ε) for a fixed ε > 0. That is why the conjecture has an ε.`}
         </DemoCallout>
         <DemoNote>
-          c/rad(abc) ≥ (c/b)·2^(k+1)/3 because 2^(k+2) divides b. The quality is at least log c / log(3b/2^(k+1)), which tends to 1. The exact qualities
+          c/rad(abc) ≥ (c/b)·2<sup>k+1</sup>/3 because 2<sup>k+2</sup> divides b. The quality is at least log c / log(3b/2<sup>k+1</sup>), which tends to 1. The exact qualities
           are higher when the odd part of b has repeated primes, and for large k nobody can factor b to find out.
         </DemoNote>
       </DemoControls>

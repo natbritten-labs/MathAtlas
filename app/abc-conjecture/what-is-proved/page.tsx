@@ -124,8 +124,8 @@ export default function WhatIsProvedPage() {
 
       <SummaryCard title="Key Takeaways" theme="violet">
         <ul className="space-y-2 text-sm">
-          <li>Proved: c &lt; exp(K · rad^(1/3) · (log rad)³) (Stewart and Yu, 2001), after rad^15 (Stewart–Tijdeman, 1986) and rad^(2/3+ε) (Stewart–Yu, 1991).</li>
-          <li>Conjectured: c &lt; K_ε · rad^(1+ε). The gap between an exponential and a power is enormous, and every known triple sits near the conjecture.</li>
+          <li>Proved: c &lt; exp(K · rad<sup>1/3</sup> · (log rad)³) (Stewart and Yu, 2001), after rad<sup>15</sup> (Stewart–Tijdeman, 1986) and rad<sup>2/3+ε</sup> (Stewart–Yu, 1991).</li>
+          <li>Conjectured: c &lt; K<sub>ε</sub> · rad<sup>1+ε</sup>. The gap between an exponential and a power is enormous, and every known triple sits near the conjecture.</li>
           <li>c/rad(abc) is unbounded: infinitely many triples beat rad(abc) by exp(k·√(log c)/log log c), k up to 6.068.</li>
           <li>The proofs use Baker’s linear forms in logarithms, which also solve S-unit equations completely for any fixed set of primes.</li>
         </ul>

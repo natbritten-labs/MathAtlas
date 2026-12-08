@@ -131,7 +131,7 @@ export function HitsBySize() {
         </DemoCallout>
         <DemoNote>
           Source: Reken mee met ABC, “Synthese resultaten”, as tabulated on Wikipedia (retrieved 8 December 2026); Bart de Smit’s project page confirms
-          the 14,482,065 triples below 10¹⁸. Row 10^k counts triples with c &lt; 10^k.
+          the 14,482,065 triples below 10¹⁸. Row 10<sup>k</sup> counts triples with c &lt; 10<sup>k</sup>.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

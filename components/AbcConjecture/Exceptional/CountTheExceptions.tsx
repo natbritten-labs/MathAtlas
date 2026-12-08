@@ -103,7 +103,7 @@ export function CountTheExceptions() {
       </div>
       <DemoControls>
         <Legend>
-          <Key colour={INK.c}>N_λ(x), counted live</Key>
+          <Key colour={INK.c}>N<sub>λ</sub>(x), counted live</Key>
           <Key colour={INK.conjecture} dashed>
             slope 2λ/3 (classical)
           </Key>
@@ -113,8 +113,8 @@ export function CountTheExceptions() {
         </Legend>
         <CountCallout done={search.done} lambda={lambda} count={count} X={X} slope={slope} best={best?.exponent ?? null} />
         <DemoNote>
-          One search finds every coprime triple with c ≤ X and rad(abc) &lt; c^1.15, so every smaller λ is answered at once. The theorems bound the count by a
-          constant times X^(θ+ε) with unknown constants, so the dashed lines show only slopes, drawn through the last point.
+          One search finds every coprime triple with c ≤ X and rad(abc) &lt; c<sup>1.15</sup>, so every smaller λ is answered at once. The theorems bound the count by a
+          constant times X<sup>θ+ε</sup> with unknown constants, so the dashed lines show only slopes, drawn through the last point.
         </DemoNote>
       </DemoControls>
     </DemoFrame>
@@ -127,7 +127,7 @@ function CountCallout({ done, lambda, count, X, slope, best }: { done: boolean; 
     return (
       <DemoCallout tone="amber">
         With λ = {lambda.toFixed(2)} the condition is weaker than a hit: rad(abc) may exceed c a little. Here the count is meant to grow for ever, and Mazur asked
-        whether like X^(λ − 1); Kane proved that order for λ ≥ 2. The data shows growth exponent {slope === null ? 'not yet readable' : slope.toFixed(2)}.
+        whether like X<sup>λ − 1</sup>; Kane proved that order for λ ≥ 2. The data shows growth exponent {slope === null ? 'not yet readable' : slope.toFixed(2)}.
       </DemoCallout>
     );
   }
@@ -135,23 +135,21 @@ function CountCallout({ done, lambda, count, X, slope, best }: { done: boolean; 
     return (
       <DemoCallout tone="violet">
         At ε = 0 these are just the hits: {grouped(count)} up to {grouped(X)}, growing with exponent about {slope === null ? '—' : slope.toFixed(2)}. Hits never run
-        out (see Infinitely Many Hits), and Bernert’s 2025 bound X^(0.65+ε) applies to them too. The conjecture concerns ε &gt; 0: move the slider right.
+        out (see Infinitely Many Hits), and Bernert’s 2025 bound X<sup>0.65+ε</sup> applies to them too. The conjecture concerns ε &gt; 0: move the slider right.
       </DemoCallout>
     );
   }
   if (count === 0) {
     return (
       <DemoCallout tone="emerald">
-        No triple up to {grouped(X)} has rad(abc) &lt; c^{lambda.toFixed(2)}. The best quality known anywhere is 1.6299, which means rad(abc) = c^0.614, so for
+        No triple up to {grouped(X)} has rad(abc) &lt; c<sup>{lambda.toFixed(2)}</sup>. The best quality known anywhere is 1.6299, which means rad(abc) = c<sup>0.614</sup>, so for
         λ below 0.614 not a single example is known at any size.
       </DemoCallout>
     );
   }
   return (
     <DemoCallout tone="emerald">
-      {grouped(count)} triples up to {grouped(X)} have rad(abc) &lt; c^{lambda.toFixed(2)}, and over the last decade the count grew like X^
-      {slope === null ? '?' : slope.toFixed(2)}. The conjecture says this count stops growing altogether. The best theorem allows growth like X^
-      {best === null ? '?' : best.toFixed(3)}, and the trivial count X^{((2 * lambda) / 3).toFixed(3)}: the proved slopes sit well above what the data shows.
+      {grouped(count)} triples up to {grouped(X)} have rad(abc) &lt; c<sup>{lambda.toFixed(2)}</sup>, and over the last decade the count grew like X<sup>{slope === null ? '?' : slope.toFixed(2)}</sup>. The conjecture says this count stops growing altogether. The best theorem allows growth like X<sup>{best === null ? '?' : best.toFixed(3)}</sup>, and the trivial count X<sup>{((2 * lambda) / 3).toFixed(3)}</sup>: the proved slopes sit well above what the data shows.
     </DemoCallout>
   );
 }

@@ -108,7 +108,7 @@ export function PowerGaps() {
         )}
         <GapCallout k={k} count={pairs.length} exp={exp} empty={empty} />
         <DemoNote>
-          A perfect power is m^n with m, n ≥ 2. Each is shown once, with its largest exponent. The search lists every pair of perfect powers
+          A perfect power is m<sup>n</sup> with m, n ≥ 2. Each is shown once, with its largest exponent. The search lists every pair of perfect powers
           up to N that differ by exactly k, consecutive or not.
         </DemoNote>
       </DemoControls>
@@ -128,15 +128,15 @@ function GapCallout({ k, count, exp, empty }: { k: number; count: number; exp: n
   if (count === 0)
     return (
       <DemoCallout>
-        No perfect powers up to 10^{exp} differ by {k}. {empty.length > 3 ? `Gaps such as ${empty.slice(0, 4).join(', ')} never occur in this range. ` : ''}
+        No perfect powers up to 10<sup>{exp}</sup> differ by {k}. {empty.length > 3 ? `Gaps such as ${empty.slice(0, 4).join(', ')} never occur in this range. ` : ''}
         Nobody knows whether some gaps never occur at all.
       </DemoCallout>
     );
   return (
     <DemoCallout tone="emerald">
       {count} pair{count === 1 ? '' : 's'} differ by {k}. Pillai conjectured in 1931 that every gap occurs only finitely often, so raising N
-      eventually stops adding pairs. That is open for every k ≥ 2; abc would prove it, because a pair x^p − y^q = k with both powers large makes
-      a triple whose radical is at most k times (x^p)^(1/p + 1/q), far smaller than x^p.
+      eventually stops adding pairs. That is open for every k ≥ 2; abc would prove it, because a pair x<sup>p</sup> − y<sup>q</sup> = k with both powers large makes
+      a triple whose radical is at most k times (x<sup>p</sup>)<sup>1/p + 1/q</sup>, far smaller than x<sup>p</sup>.
     </DemoCallout>
   );
 }

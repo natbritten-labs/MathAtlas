@@ -74,8 +74,8 @@ export function FermatCatalanTable() {
         </div>
         <CatalanCallout index={selected} s={s} q={check.quality} e={check.exponentSum} />
         <DemoNote>
-          Every identity is multiplied out in exact BigInt arithmetic when the page loads. The quality is log z^r / log rad(xyz), the
-          quality of the abc triple x^p + y^q = z^r. The list follows Darmon and Granville (1995) and Beukers (1998).
+          Every identity is multiplied out in exact BigInt arithmetic when the page loads. The quality is log z<sup>r</sup> / log rad(xyz), the
+          quality of the abc triple x<sup>p</sup> + y<sup>q</sup> = z<sup>r</sup>. The list follows Darmon and Granville (1995) and Beukers (1998).
         </DemoNote>
       </DemoControls>
     </DemoFrame>
@@ -114,8 +114,8 @@ function CatalanCallout({ index, s, q, e }: { index: number; s: CatalanSolution;
   if (index >= 5)
     return (
       <DemoCallout tone="blue">
-        {term(s.x, s.p, false)} + {term(s.y, s.q, false)} = {term(s.z, s.r, false)}, found by computer search. Since x^p, y^q and z^r are
-        all at most z^r, rad(xyz) is at most (z^r)^(1/p + 1/q + 1/r), so the quality is at least 1/{e.toFixed(4)} ={' '}
+        {term(s.x, s.p, false)} + {term(s.y, s.q, false)} = {term(s.z, s.r, false)}, found by computer search. Since x<sup>p</sup>, y<sup>q</sup> and z<sup>r</sup> are
+        all at most z<sup>r</sup>, rad(xyz) is at most (z<sup>r</sup>)<sup>1/p + 1/q + 1/r</sup>, so the quality is at least 1/{e.toFixed(4)} ={' '}
         {(1 / e).toFixed(4)}; here it is {q.toFixed(4)}. Every solution is a triple of quality bounded away from 1, which is why abc
         allows only finitely many.
       </DemoCallout>
