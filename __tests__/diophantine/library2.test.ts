@@ -181,6 +181,8 @@ describe('Littlewood', () => {
     expect(st.best).toBeLessThan(0.05);
     expect(st.records.every((r) => Number.isFinite(r.value))).toBe(true);
     expect(padicAbs(24, 2)).toBe(1 / 8);
+    expect(padicAbs(24, 1)).toBe(1);
+    expect(padicAbs(24, Number.NaN)).toBe(1);
     const p = startLittlewood();
     stepLittlewood(p, a, null, 3, 10_000, 10_000);
     expect(p.best).toBeLessThan(0.2);
@@ -261,5 +263,27 @@ describe('Apéry forms', () => {
     expect(aperyForms(19)[18].B % BigInt(APERY_B[19])).toBe(BigInt(0));
     expect(aperyForms(Number.NaN)).toHaveLength(1);
     expect(aperyForms(1e9)).toHaveLength(150);
+  });
+});
+
+describe('Littlewood helpers', () => {
+  it('draws the orbit on the torus and names the pairs', async () => {
+    const { orbitPoints, splitById, padicValuation, LITTLEWOOD_PAIRS, startLittlewood, stepLittlewood } = await import('@/lib/diophantine/littlewood');
+    const a = splitById('sqrt2');
+    const b = splitById('cbrt4');
+    const pts = orbitPoints(a, b, 1e9);
+    expect(pts).toHaveLength(20_000);
+    expect(pts.every(([x, y]) => x >= 0 && x < 1 && y >= 0 && y < 1)).toBe(true);
+    expect(pts[0][0]).toBeCloseTo(Math.SQRT2 - 1, 12);
+    expect(pts[0][1]).toBeCloseTo(Math.cbrt(4) - 1, 12);
+    expect(orbitPoints(a, b, Number.NaN)).toHaveLength(1);
+    expect(padicValuation(48, 2)).toBe(4);
+    expect(padicValuation(7, 3)).toBe(0);
+    for (const pair of LITTLEWOOD_PAIRS) {
+      const st = startLittlewood();
+      stepLittlewood(st, splitById(pair.a), splitById(pair.b), null, 20_000, 20_000);
+      expect(Number.isFinite(st.best), pair.id).toBe(true);
+      expect(st.best, pair.id).toBeLessThan(0.1);
+    }
   });
 });

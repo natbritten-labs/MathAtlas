@@ -8,7 +8,8 @@
  * Fractional parts are tracked in double-double fixed point: α’s fractional part is split as
  * k/10¹⁵ + r with k an integer and |r| < 10⁻¹⁵, so q·k is exact and q·r stays tiny for q ≤ 10⁷.
  */
-import { floorDiv, pow10, ratioToNumber, type Interval } from './real';
+import { computeRoot, floorDiv, pow10, ratioToNumber, type Interval } from './real';
+import { numberValue, type NumberId } from './numbers';
 
 const S15 = 1e15;
 
@@ -50,6 +51,7 @@ function frac(acc: number, q: number, r: number): number {
 
 /** The p-adic absolute value |q|_p = p^(−v_p(q)). */
 export function padicAbs(q: number, p: number): number {
+  if (!(p >= 2)) return 1;
   let v = 1;
   while (q % p === 0 && q > 0) {
     q /= p;
@@ -98,4 +100,56 @@ export function factorSeries(a: SplitReal, Q: number): number[] {
     out.push(q * Math.min(f, 1 - f));
   }
   return out;
+}
+
+/** The fractional parts ({qα}, {qβ}) for q = 1..Q (Q capped at 20 000): the orbit on the torus. */
+export function orbitPoints(a: SplitReal, b: SplitReal, Q: number): [number, number][] {
+  const n = Math.max(1, Math.min(20_000, Math.floor(Number.isFinite(Q) ? Q : 1)));
+  const out: [number, number][] = [];
+  let accA = 0;
+  let accB = 0;
+  for (let q = 1; q <= n; q++) {
+    accA += a.k;
+    if (accA >= S15) accA -= S15;
+    accB += b.k;
+    if (accB >= S15) accB -= S15;
+    out.push([frac(accA, q, a.r), frac(accB, q, b.r)]);
+  }
+  return out;
+}
+
+/** The exponent of p in q. */
+export function padicValuation(q: number, p: number): number {
+  if (!(p >= 2)) return 0;
+  let v = 0;
+  while (q > 0 && q % p === 0) {
+    q /= p;
+    v++;
+  }
+  return v;
+}
+
+export interface LittlewoodPair {
+  id: string;
+  label: string;
+  a: string;
+  b: string;
+  note: string;
+}
+
+/**
+ * Pairs to try. Each entry names two numbers by id from numbers.ts, or 'cbrt4' for ∛4 = (∛2)².
+ * Cassels and Swinnerton-Dyer (1955) proved the conjecture for pairs from one cubic field, such as
+ * (∛2, ∛4); for the others it is open.
+ */
+export const LITTLEWOOD_PAIRS: readonly LittlewoodPair[] = [
+  { id: 'sqrt2-sqrt3', label: '√2, √3', a: 'sqrt2', b: 'sqrt3', note: 'Two badly approximable numbers from different quadratic fields: open.' },
+  { id: 'phi-sqrt2', label: 'φ, √2', a: 'phi', b: 'sqrt2', note: 'The worst approximable number with another quadratic irrational: open.' },
+  { id: 'cbrt2-cbrt4', label: '∛2, ∛4', a: 'cbrt2', b: 'cbrt4', note: 'One cubic field: proved by Cassels and Swinnerton-Dyer (1955).' },
+  { id: 'sqrt2-pi', label: '√2, π', a: 'sqrt2', b: 'pi', note: 'π is not known to be badly approximable or not; nothing special is known about the pair.' },
+];
+
+/** The split fractional part of a number named by id (any NumberId, or 'cbrt4'), from 60 digits. */
+export function splitById(id: string): SplitReal {
+  return splitReal(id === 'cbrt4' ? computeRoot(4, 3, 60) : numberValue(id as NumberId, 60));
 }
