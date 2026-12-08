@@ -119,7 +119,7 @@ export function ReadingTheClaim() {
         <LabeledSlider label="search out to q = 10^L" min={10} max={400} step={10} value={L} displayValue={`L = ${L}`} onValueChange={setL} />
         <ClaimCallout found={search.solutions.length} largestDigits={largest ? Math.floor(largest.log10q) + 1 : 0} L={L} complete={search.complete} eps={eps} />
         <DemoNote>
-          Same scale, other statements in the archive: EffectiveRidout.lean’s constant C(d, t) has log₂ log₂ log₂ C ≈ {ridout.log2log2log2C.toFixed(1)} for
+          The other statements in the archive are larger still: EffectiveRidout.lean’s constant C(d, t) has log₂ log₂ log₂ C ≈ {ridout.log2log2log2C.toFixed(1)} for
           this d and t = n, and EffectiveSubspace.lean’s bound for two variables and two forms has log₁₀ log₂ ≈ {subspace.log10log2.toFixed(1)}. The
           search finds every exception with q ≤ 10<sup>L</sup>: below 2<sup>1/ε</sup> every q is tried, and above it only convergents can qualify (Legendre). The
           formula is transcribed from the statement archive, read on 8 December 2026; its proof is not public.

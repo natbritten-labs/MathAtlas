@@ -15,11 +15,17 @@
  *  - log 2: Marcovecchio, Acta Arith. 139 (2009).
  *  - log 3: Bondareva, Luchin and Salikhov, Chebyshevskii Sb. 19 (2018), via MathWorld.
  *  - ζ(3): Rhin and Viola, Acta Arith. 97 (2001).
- *  - 2026 claims: OpenAI, “The irrationality exponent of pi is 2” (24 September 2026,
- *    github.com/openai/math, entry 017, with a Lean formalisation that MathWorld reports was rebuilt
- *    and checked by MathVet on 8 October and by Toledo on 10 October 2026); Liu, Jiang and Zhang,
- *    arXiv:2610.10192 (log r for rational r, v3 5 November 2026); Niedbala Giraudin,
- *    arXiv:2609.26980 (ζ(3)) and arXiv:2610.02912 (ζ(2)). None was refereed by 8 December 2026.
+ *  - 2026 results and claims: OpenAI, “The irrationality exponent of pi is 2” (manuscript dated
+ *    24 September 2026, released with github.com/openai/math, entry 017, around 6 October). Its Lean
+ *    theorem OAI.PiExponent.main states that for every ν > 2 there is a Q with q^(−ν) ≤ |π − p/q| for
+ *    all p and all q ≥ Q, and the proof has no sorry. MathVet rebuilt it and checked it with
+ *    Comparator on 8 October (github.com/mathvet/mathvet, reviews/openai-math/challenge-status.csv),
+ *    and Toledo checked it with Lean’s kernel and nanoda on 10 October (github.com/carlostoledo1891/
+ *    cert-machine, certs/openai-math-kernel.json); MathWorld’s Irrationality Measure page reports
+ *    both. Liu, Jiang and Zhang, arXiv:2610.10192 (log r for rational r, v3 5 November 2026);
+ *    Niedbala Giraudin, arXiv:2609.26980 (ζ(3), 22 September 2026) and arXiv:2610.02912 (ζ(2),
+ *    2 October 2026); Davidson and Raja, arXiv:2612.04171 (ζ(3), 2 December 2026); Casper (π²,
+ *    25 November 2026, hosted on GitHub, reported by MathWorld). None was refereed by 8 December 2026.
  */
 
 export interface MeasureRecord {
@@ -48,7 +54,7 @@ export const MEASURES: readonly MeasureRecord[] = [
       exact: true,
       who: 'OpenAI',
       date: '2026-09-24',
-      note: 'Claimed with a Lean formalisation, which MathVet (8 October) and Toledo (10 October) report rebuilding and checking; not yet refereed. The statement is for all sufficiently large q.',
+      note: 'A complete Lean proof, with no sorry, that MathVet (8 October) and Toledo (10 October) rebuilt and checked independently; machine-checked but not yet refereed. The statement is for all sufficiently large q.',
     },
   },
   {
@@ -58,7 +64,7 @@ export const MEASURES: readonly MeasureRecord[] = [
     refereedWho: 'Zudilin',
     refereedYear: 2014,
     exact: false,
-    claim: { value: 5.0193784, exact: false, who: 'Niedbala Giraudin', date: '2026-10-02', note: 'Preprint, arXiv:2610.02912 (for ζ(2) = π²/6, which has the same exponent as π²). MathWorld lists smaller announced bounds, down to 4.589897 (Casper, 25 November 2026).' },
+    claim: { value: 5.0193784, exact: false, who: 'Niedbala Giraudin', date: '2026-10-02', note: 'Preprint, arXiv:2610.02912 (for ζ(2) = π²/6, which has the same exponent as π²). MathWorld reports smaller announced bounds, down to 4.589897 (R. M. Casper, 25 November 2026, hosted on GitHub with a Lean check).' },
   },
   {
     id: 'log2',
@@ -85,7 +91,7 @@ export const MEASURES: readonly MeasureRecord[] = [
     refereedWho: 'Rhin and Viola',
     refereedYear: 2001,
     exact: false,
-    claim: { value: 5.51388, exact: false, who: 'Niedbala Giraudin', date: '2026-09-30', note: 'Preprint, arXiv:2609.26980. MathWorld lists a smaller announced bound, 4.612066287644 (Davidson and Raja, 2 December 2026), with formal verification under way.' },
+    claim: { value: 5.51388, exact: false, who: 'Niedbala Giraudin', date: '2026-09-22', note: 'Preprint, arXiv:2609.26980. A smaller bound, 4.612066287644, was announced by Davidson and Raja on 2 December 2026 (arXiv:2612.04171), who report that formal verification is under way.' },
   },
 ];
 
@@ -93,7 +99,7 @@ export const MEASURES: readonly MeasureRecord[] = [
 export const PI_HISTORY: readonly [number, number, string][] = [
   [1953, 42, 'Mahler'],
   [1974, 20.6, 'Mignotte'],
-  [1982, 19.8899, 'Chudnovsky'],
+  [1982, 19.8899944, 'Chudnovsky'],
   [1993, 8.016045, 'Hata'],
   [2008, 7.606308, 'Salikhov'],
   [2020, 7.103205334137, 'Zeilberger–Zudilin'],

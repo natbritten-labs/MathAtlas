@@ -148,7 +148,7 @@ function RaceCallout({ year, any, eff }: { year: number; any: number; eff: numbe
   return (
     <DemoCallout tone="cyan">
       The sky point is the December 2026 announcement: an effective 2 + ε for every algebraic number, which would close the gap at once. It is a statement
-      in Lean with the proof withheld, so the emerald curve, the published record, still stands at {eff}.
+      in Lean whose proof has not been released, so the emerald curve, the published record, still stands at {eff}.
     </DemoCallout>
   );
 }

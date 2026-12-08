@@ -153,7 +153,7 @@ export default function WhereItStandsPage() {
           <p>
             For transcendental constants the question is the irrationality exponent μ(α), the largest μ for which |α − p/q| &lt; q<sup>−μ</sup> has infinitely many
             solutions. Every irrational has μ ≥ 2, and almost every number has μ = 2. The table gives the best bounds published in refereed journals, and the
-            strongest claims made in 2026, none of them refereed by 8 December 2026. The details and Apéry’s proof for ζ(3) are in{' '}
+            strongest results announced in 2026, none of them refereed by 8 December 2026. The details and Apéry’s proof for ζ(3) are in{' '}
             <Link href="/diophantine-approximation/irrationality-measures" className={LINK}>
               Irrationality Measures
             </Link>
@@ -165,7 +165,7 @@ export default function WhereItStandsPage() {
                 <tr>
                   <th className="py-1 pr-3 font-medium">Number</th>
                   <th className="py-1 pr-3 font-medium">Refereed bound on μ</th>
-                  <th className="py-1 font-medium">2026 claim (unrefereed)</th>
+                  <th className="py-1 font-medium">2026 work (unrefereed)</th>
                 </tr>
               </thead>
               <tbody>
@@ -182,9 +182,10 @@ export default function WhereItStandsPage() {
             </table>
           </div>
           <p>
-            The claim for π, posted by OpenAI on 24 September 2026, came with a Lean formalisation that MathWorld reports was rebuilt and checked
-            independently in October; the others are preprints. A claim that μ = 2 says π, log 2 or log 3 are approximated no better than a typical number,
-            which is what everyone expects and nobody had proved.
+            The result for π is different in kind from the rest. OpenAI’s manuscript, dated 24 September 2026, came with a complete Lean proof, with no{' '}
+            <code>sorry</code>, that MathVet and Toledo rebuilt and checked independently in October, so μ(π) = 2 is machine-checked even though no
+            referee has yet published on it. The others are preprints without formal proofs. That μ = 2 says π, log 2 or log 3 are approximated no better
+            than a typical number, which is what everyone expected and nobody had proved before 2026.
           </p>
         </DeepDive>
       </section>

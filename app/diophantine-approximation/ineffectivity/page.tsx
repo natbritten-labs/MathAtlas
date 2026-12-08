@@ -135,7 +135,7 @@ export default function IneffectivityPage() {
             <Link href="/diophantine-approximation/where-it-stands" className="text-module hover:underline">
               Where It Stands
             </Link>
-            . The abc conjecture would also make several of these results effective; see{' '}
+            . An effective form of the abc conjecture would also make several of these results effective; see{' '}
             <Link href="/abc-conjecture/what-is-proved" className="text-module hover:underline">
               What Is Proved
             </Link>{' '}

@@ -76,7 +76,7 @@ export function RecordsChart() {
         ctx.restore();
         if (claims) {
           disc(ctx, plot.x(2026.7), plot.y(Math.log10(2)), 5, INK.claim);
-          label(ctx, 'claimed: 2', plot.x(2026.7) - 8, plot.y(Math.log10(2)) - 12, INK.claim, 'right');
+          label(ctx, '2026: 2, Lean-checked', plot.x(2026.7) - 8, plot.y(Math.log10(2)) - 12, INK.claim, 'right');
         }
       }
     },
@@ -105,7 +105,7 @@ export function RecordsChart() {
             ]}
           />
           <ToggleButton pressed={claims} onPressedChange={setClaims} tone="cyan">
-            Show 2026 claims
+            Show 2026 work
           </ToggleButton>
         </div>
         {view === 'board' && (
@@ -113,7 +113,7 @@ export function RecordsChart() {
         )}
         <Legend>
           <Key colour={INK.data}>refereed upper bound</Key>
-          <Key colour={INK.claim}>2026 claim, not refereed</Key>
+          <Key colour={INK.claim}>2026 result or claim, not refereed</Key>
           {view === 'pi' && (
             <Key colour={INK.bound} dashed>
               μ = 2, the least possible
@@ -126,21 +126,21 @@ export function RecordsChart() {
               ? `μ(${current.label}) = 2 exactly (${current.refereedWho}): the partial quotients follow a pattern that can be proved.`
               : `μ(${current.label}) ≤ ${current.refereed} (${current.refereedWho}, ${current.refereedYear}). `}
             {!current.exact && claims && current.claim
-              ? `Claimed: ${current.claim.exact ? 'μ = 2' : `μ ≤ ${current.claim.value}`} (${current.claim.who}, ${current.claim.date}). ${current.claim.note}`
+              ? `2026: ${current.claim.exact ? 'μ = 2' : `μ ≤ ${current.claim.value}`} (${current.claim.who}, ${current.claim.date}). ${current.claim.note}`
               : !current.exact && current.claim
-                ? 'Switch on the 2026 claims to see what was announced this year.'
+                ? 'Switch on the 2026 work to see what was announced this year.'
                 : null}
           </DemoCallout>
         ) : (
           <DemoCallout tone={claims ? 'cyan' : undefined}>
             {claims
-              ? 'On 24 September 2026 OpenAI posted a proof that μ(π) = 2, for all sufficiently large q, with a Lean formalisation that MathWorld reports was rebuilt and checked independently in October. It has not yet appeared in a refereed journal.'
-              : 'Each step down needed a new construction of auxiliary integrals or rational functions, from Mahler’s 42 (1953) to Zeilberger and Zudilin’s 7.103 (2020). Every refereed bound is still far from the 2 that almost every number has.'}
+              ? 'OpenAI’s manuscript dated 24 September 2026 proves μ(π) = 2, for all sufficiently large q, with a complete Lean proof that MathVet and Toledo checked independently in October. It is machine-checked but has not yet appeared in a refereed journal.'
+              : 'Each step down needed a new construction of auxiliary integrals or rational functions, from Mahler’s 42 (1953) to Zeilberger and Zudilin’s 7.103 (2020). Every bound in a refereed journal is still far from the 2 that almost every number has.'}
           </DemoCallout>
         )}
         <DemoNote>
           Sources, read 8 December 2026: Zeilberger and Zudilin (2020), Zudilin (2014), Marcovecchio (2009), Bondareva, Luchin and Salikhov (2018), Rhin and
-          Viola (2001); π’s history as listed by MathWorld; the 2026 claims from OpenAI’s github.com/openai/math (entry 017) and arXiv:2610.10192,
+          Viola (2001); π’s history as listed by MathWorld; the 2026 work from OpenAI’s github.com/openai/math (entry 017, with the MathVet and Toledo checks) and arXiv:2610.10192,
           2609.26980 and 2610.02912.
         </DemoNote>
       </DemoControls>
