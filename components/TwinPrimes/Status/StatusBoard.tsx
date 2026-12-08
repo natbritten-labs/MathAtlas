@@ -10,7 +10,7 @@ import { INK } from '../shared/canvas';
  * The dated status board: every card coloured by what kind of statement it is. Select one to read it.
  */
 
-export const KIND_STYLE: Record<StatusKind, { colour: string; label: string }> = {
+const KIND_STYLE: Record<StatusKind, { colour: string; label: string }> = {
   open: { colour: '#f87171', label: 'open' },
   proved: { colour: INK.proved, label: 'proved' },
   preprint: { colour: INK.prediction, label: 'preprint' },
