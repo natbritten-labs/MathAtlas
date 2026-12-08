@@ -4,7 +4,7 @@ import { MAX_WINDOW_LENGTH, MAX_WINDOW_TOP, clampWindow, twinsInWindow } from '@
 import { scanTwins } from '@/lib/twin-primes/twin-scan';
 import { TWIN_PRIME_CONSTANT } from '@/lib/twin-primes/hardy-littlewood';
 import { createMonteCarlo, localFactorRow, monteCarloRatio, mulberry32, productOfFactors, stepMonteCarlo, survivingResidues } from '@/lib/twin-primes/constant';
-import { BRUN_ESTIMATES, BRUN_REFERENCE, MEISSEL_MERTENS, PENTIUM, brunTail, createReciprocalScan, extrapolatedBrun, reciprocalProgress, runReciprocalScanFor } from '@/lib/twin-primes/brun';
+import { BRUN_ESTIMATES, BRUN_REFERENCE, MEISSEL_MERTENS, PENTIUM, brunTail, firstDifference, reciprocalDigits, createReciprocalScan, extrapolatedBrun, reciprocalProgress, runReciprocalScanFor } from '@/lib/twin-primes/brun';
 import { MERTENS_OVERSHOOT, UPPER_BOUND_HISTORY, exactAd, legendreSummary, mainTerm, rho, sieveCount, twinPairsAbove, twinSieveCells } from '@/lib/twin-primes/twin-sieve';
 import { isProbablePrime, primesUpTo } from '@/lib/abc/factor';
 
@@ -115,6 +115,17 @@ describe('Brun’s constant', () => {
     expect(PENTIUM.numerator / PENTIUM.denominator).toBeCloseTo(Number(PENTIUM.correct), 15);
     // x − (x/y)·y with the flawed quotient is 256.
     expect(Math.round(PENTIUM.numerator - Number(PENTIUM.flawed) * PENTIUM.denominator)).toBe(256);
+    expect(firstDifference(PENTIUM.correct, PENTIUM.flawed)).toBe(5); // 1.3338… vs 1.3337…
+    expect(firstDifference('1.5', '1.5')).toBe(-1);
+    expect(firstDifference('1.5', '1.52')).toBe(3);
+  });
+
+  it('divides exactly with BigInt', () => {
+    expect(reciprocalDigits(BigInt(7), 7)).toEqual({ mantissa: '1.428571', exponent: -1 });
+    expect(reciprocalDigits(BigInt(1), 5)).toEqual({ mantissa: '1', exponent: 0 });
+    const r = reciprocalDigits(BigInt(PENTIUM.pairLow), 16);
+    expect(r.exponent).toBe(-12);
+    expect(Number(`${r.mantissa}e${r.exponent}`)).toBeCloseTo(1 / 824633702441, 26);
   });
 });
 

@@ -116,3 +116,29 @@ export const PENTIUM = {
   pairLow: '824633702441',
   pairHigh: '824633702443',
 } as const;
+
+/** The decimal expansion of 1/n to `digits` significant digits, exactly, as “d.ddd… × 10^−k”. */
+export function reciprocalDigits(n: bigint, digits = 25): { mantissa: string; exponent: number } {
+  const ONE = BigInt(1);
+  const TEN = BigInt(10);
+  if (n <= ONE) return { mantissa: '1', exponent: 0 };
+  let r = ONE;
+  let exponent = 0;
+  while (r < n) {
+    r *= TEN;
+    exponent--;
+  }
+  let out = '';
+  for (let i = 0; i < digits; i++) {
+    out += (r / n).toString();
+    r = (r % n) * TEN;
+  }
+  return { mantissa: `${out[0]}.${out.slice(1)}`, exponent };
+}
+
+/** The first position (0-based, in the string) where two decimal strings differ, or −1. */
+export function firstDifference(a: string, b: string): number {
+  const n = Math.min(a.length, b.length);
+  for (let i = 0; i < n; i++) if (a[i] !== b[i]) return i;
+  return a.length === b.length ? -1 : n;
+}
