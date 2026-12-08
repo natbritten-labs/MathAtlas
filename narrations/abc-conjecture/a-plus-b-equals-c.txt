@@ -1,0 +1,9 @@
+Adding and multiplying are the two oldest operations in arithmetic, and they hardly talk to each other. If you know the prime factors of two numbers, you know almost nothing about the prime factors of their sum. The abc conjecture, stated by Joseph Oesterlé and David Masser in 1985, turns that impression into a precise claim.
+
+Take two whole numbers a and b with no prime factor in common, and add them to get c. Now factor all three, and multiply together the distinct primes that appear, counting each prime once however many times it divides. That product is called the radical of a b c. Try one in the first demo. Take 3 plus 125, which is 128. Here a is 3, b is 5 cubed, and c is 2 to the seventh. The distinct primes are 2, 3 and 5, so the radical is 30, which is much smaller than 128. That is unusual. For almost every choice of a and b, the radical is far bigger than c, because the sum brings in a large new prime.
+
+The second demo shows why. Each cell is a power of 2 plus a power of 3, coloured by how much of the sum is a single prime that neither summand had. Almost every cell lights up. Sums of numbers made from small primes nearly always contain a big new prime. Only a handful of cells, outlined, stay built from primes up to 7, and Kurt Mahler proved in 1933 that for any fixed set of primes there are only finitely many such sums.
+
+The abc conjecture says something far stronger. For any small positive number epsilon, there are only finitely many triples where c is bigger than the radical raised to the power one plus epsilon. However the primes are chosen, their product cannot be much smaller than c, except a limited number of times.
+
+In the last demo, fix c and try every way of splitting it. Each dot is one split, and only the dots below the green line have a radical smaller than c. For most c there are none at all. You need a c with a big repeated part, like a high power of 2, and even then only a few splits dip below.
