@@ -83,7 +83,7 @@ export function HitsBySize() {
       <div className="p-4">
         <canvas ref={ref} className="h-[300px] w-full rounded" role="img" aria-label="Number of abc hits below each power of ten, by quality" />
         <div className="mt-3 overflow-x-auto">
-          <table className="w-full text-right font-mono text-xs">
+          <table className="w-full whitespace-nowrap text-right font-mono text-xs">
             <thead className="text-muted-foreground">
               <tr>
                 <th className="py-1 pr-2 text-left">c below</th>
@@ -105,7 +105,7 @@ export function HitsBySize() {
                       10<sup>{r.exponent}</sup>
                     </td>
                     {r.counts.map((c, i) => (
-                      <td key={i} className="py-0.5 pr-2">
+                      <td key={i} className="whitespace-nowrap py-0.5 pr-2">
                         {grouped(c)}
                       </td>
                     ))}

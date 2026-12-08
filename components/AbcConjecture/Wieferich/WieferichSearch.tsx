@@ -138,7 +138,7 @@ export function WieferichSearch() {
       <DemoControls>
         <Legend>
           <Key colour={INK.c}>primes by their Fermat quotient</Key>
-          <Key colour={INK.hit}>the bin holding q<sub>p</sub> = 0, where the Wieferich primes fall</Key>
+          <Key colour={INK.hit}><span>the bin holding q<sub>p</sub> = 0, where the Wieferich primes fall</span></Key>
         </Legend>
         <WieferichCallout base={base} view={view} />
         <DemoNote>

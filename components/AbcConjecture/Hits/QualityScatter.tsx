@@ -80,7 +80,7 @@ export function QualityScatter() {
         ctx.arc(plot.x(hover.x), plot.y(hover.q), 6, 0, 2 * Math.PI);
         ctx.stroke();
       }
-      label(ctx, 'q = 1.4', plot.left + plot.width - 4, plot.y(1.4) - 9, INK.data, 'right');
+      label(ctx, 'q = 1.4', plot.left + plot.width - 4, plot.y(1.4) + 10, INK.data, 'right');
       label(ctx, `searched live up to ${grouped(search.reached)}`, plot.left + 6, plot.top + plot.height - 10, INK.hit);
     },
     [points, hover, search.reached]

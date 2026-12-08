@@ -31,13 +31,13 @@ export function WhyEpsilon() {
       drawAxes(ctx, top, [0, 10, 20, 30, 40], [1, 1.1, 1.2], { fmtY: (v) => v.toFixed(1) });
       drawCurve(ctx, top, MEMBERS.map((m) => [m.k, m.qualityLowerBound]), INK.hit, 2);
       for (const m of MEMBERS) disc(ctx, top.x(m.k), top.y(m.qualityLowerBound), 2.5, INK.hit);
-      label(ctx, 'quality, at least', top.left + 8, top.top + 10, INK.hit);
+      label(ctx, 'quality, at least', top.left + top.width - 6, top.top + 10, INK.hit, 'right');
       // Bottom: log₂ of c/rad(abc) against log₂ K.
       ctx.save();
       ctx.translate(0, h + gap);
       const yMax = 45;
-      const bottom = makePlot(width, h, [0, K_MAX], [0, yMax], { left: 52, right: 12, top: 6, bottom: 30 });
-      drawAxes(ctx, bottom, [0, 10, 20, 30, 40], [0, 15, 30, 45], { xLabel: 'k (c = 3^(2^k))', fmtY: (v) => `2^${v}` });
+      const bottom = makePlot(width, h, [0, K_MAX], [0, yMax], { left: 52, right: 12, top: 6, bottom: 42 });
+      drawAxes(ctx, bottom, [0, 10, 20, 30, 40], [0, 15, 30, 45], { xLabel: 'k, where c = 3^(2ᵏ)', fmtY: (v) => `2^${v}` });
       drawCurve(ctx, bottom, MEMBERS.map((m) => [m.k, m.lnRatioLowerBound / Math.LN2]), INK.c, 2);
       const lk = Math.log2(K);
       drawCurve(ctx, bottom, [[0, lk], [K_MAX, lk]], INK.conjecture, 1.5, [6, 4]);

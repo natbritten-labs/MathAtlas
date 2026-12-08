@@ -89,7 +89,7 @@ export function PowerfulNumbers() {
           <Key colour={INK.conjecture} dashed>
             2.173·√x
           </Key>
-          <Key colour={INK.proved}>2.173·√x − 1.488·x<sup>1/3</sup></Key>
+          <Key colour={INK.proved}><span>2.173·√x − 1.488·x<sup>1/3</sup></span></Key>
         </Legend>
         <PowerfulCallout N={N} count={count} pairs={pairs.length} />
         <DemoNote>

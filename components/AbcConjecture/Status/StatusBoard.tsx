@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { MathText } from '@/components/shared/MathText';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, ToggleButton } from '@/components/shared/DemoControls';
 import { STATUS_BOARD, STATUS_DATE, type StatusKind } from '@/lib/abc/status';
 import { ABC_PAGES } from '@/lib/abc-conjecture-config';
@@ -51,7 +52,7 @@ export function StatusBoard() {
               {KIND_STYLE[s.kind].label}
             </span>
             <div className="mt-1 font-semibold text-foreground">{s.title}</div>
-            <div className="mt-1 text-xs text-foreground/75">{s.summary}</div>
+            <div className="mt-1 text-xs text-foreground/75"><MathText>{s.summary}</MathText></div>
           </button>
         ))}
         {items.length === 0 && <p className="text-sm text-muted-foreground">Nothing selected: switch a kind back on.</p>}
@@ -59,7 +60,7 @@ export function StatusBoard() {
       {current && shown[current.kind] && (
         <div className="mx-4 mb-4 rounded-lg border p-3 text-sm">
           <div className="font-semibold text-foreground">{current.title}</div>
-          <p className="mt-1 text-foreground/80">{current.detail}</p>
+          <p className="mt-1 text-foreground/80"><MathText>{current.detail}</MathText></p>
           <p className="mt-2 text-xs text-muted-foreground">Source: {current.source}</p>
           {current.lesson && (
             <p className="mt-1 text-xs">

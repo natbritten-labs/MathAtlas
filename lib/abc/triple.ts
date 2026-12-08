@@ -78,6 +78,11 @@ export function radOfFactorString(s: string): bigint {
 }
 
 /** “2⁸·3²²·5⁴” style text for a factorisation, with “1” for the empty product. */
+/** “2^8*3^22” → “2⁸·3²²”, for display. */
+export function prettyFactorString(s: string): string {
+  return s.replace(/\^(\d+)/g, (_, e: string) => superscript(Number(e))).replace(/\*/g, '·');
+}
+
 export function formatFactors(factors: readonly PrimePower[]): string {
   if (factors.length === 0) return '1';
   return factors.map(({ p, e }) => (e === 1 ? `${p}` : `${p}${superscript(e)}`)).join('·');
@@ -96,7 +101,7 @@ const SUP: Record<string, string> = {
   '9': '⁹',
 };
 
-function superscript(n: number): string {
+export function superscript(n: number): string {
   return String(n)
     .split('')
     .map((d) => SUP[d] ?? d)

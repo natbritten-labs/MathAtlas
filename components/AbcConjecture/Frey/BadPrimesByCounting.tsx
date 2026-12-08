@@ -91,8 +91,8 @@ export function BadPrimesByCounting() {
       </div>
       <DemoControls>
         <Legend>
-          <Key colour={INK.c}>good prime: a<sub>p</sub> within Hasse’s bound</Key>
-          <Key colour={INK.rad}>bad prime: a node, a<sub>p</sub> = ±1</Key>
+          <Key colour={INK.c}><span>good prime: a<sub>p</sub> within Hasse’s bound</span></Key>
+          <Key colour={INK.rad}><span>bad prime: a node, a<sub>p</sub> = ±1</span></Key>
         </Legend>
         <DemoCallout>
           Counting finds {bad.length === 0 ? 'no bad odd primes' : `the bad odd primes ${bad.map((r) => r.p).join(', ')}`} up to {primes[primes.length - 1]}

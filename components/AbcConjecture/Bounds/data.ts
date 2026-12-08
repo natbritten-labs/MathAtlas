@@ -5,6 +5,7 @@
 import { ln } from '@/lib/abc/bigint';
 import { findHits } from '@/lib/abc/hits';
 import { RECORD_TRIPLES } from '@/lib/abc/records';
+import { prettyFactorString } from '@/lib/abc/triple';
 
 export interface LogTriple {
   label: string;
@@ -14,7 +15,7 @@ export interface LogTriple {
 }
 
 export const RECORD_POINTS: readonly LogTriple[] = RECORD_TRIPLES.map((r) => ({
-  label: `record #${r.rank}: ${r.aText} + ${r.bText} = ${r.cText}`,
+  label: `record #${r.rank}: ${prettyFactorString(r.aText)} + ${prettyFactorString(r.bText)} = ${prettyFactorString(r.cText)}`,
   logC: ln(r.c),
   logRad: ln(r.rad),
   record: true,

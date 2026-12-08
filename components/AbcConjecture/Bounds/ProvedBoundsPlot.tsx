@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
+import { MathText } from '@/components/shared/MathText';
 import { Key, Legend } from '@/components/Mechanics/Rotation/shared';
 import { logLogBound, logLogConjecture, PROVED_BOUNDS, type ProvedBound } from '@/lib/abc/bounds';
 import { INK, disc, drawAxes, drawCurve, label, makePlot, useCanvas } from '../shared/canvas';
@@ -107,11 +108,11 @@ export function ProvedBoundsPlot() {
           <Key colour={INK.hit}>hits with c ≤ 100,000 (found live)</Key>
           <Key colour={INK.data}>record triples</Key>
           <Key colour={INK.conjecture} dashed>
-            conjecture, c = rad<sup>1+ε</sup>
+            <span>conjecture, c = rad<sup>1+ε</sup></span>
           </Key>
           {PROVED_BOUNDS.map((b) => (
             <Key key={b.id} colour={COLOURS[b.id]} dashed={DASH[b.id].length > 0}>
-              {b.label}
+              <MathText>{b.label}</MathText>
             </Key>
           ))}
         </Legend>

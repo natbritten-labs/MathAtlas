@@ -6,6 +6,7 @@ import { grouped, ln } from '@/lib/abc/bigint';
 import { factorNumber } from '@/lib/abc/factor';
 import { pellPowerfulPair, pellSolutions } from '@/lib/abc/powers';
 import { consecutivePowerful, radicalSieve } from '@/lib/abc/radical';
+import { superscript } from '@/lib/abc/triple';
 import { INK } from '../shared/canvas';
 
 /**
@@ -18,7 +19,7 @@ const SIEVE_N = 1_000_000;
 
 const factorText = (n: number) =>
   factorNumber(n)
-    .map(([p, e]) => (e === 1 ? `${p}` : `${p}^${e}`))
+    .map(([p, e]) => (e === 1 ? `${p}` : `${p}${superscript(e)}`))
     .join('·');
 
 export function PowerfulNeighbours() {

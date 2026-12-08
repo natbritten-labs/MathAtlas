@@ -57,8 +57,7 @@ export default function InfinitelyManyHitsPage() {
           theme="violet"
           description={
             <p>
-              Two views of the same family for x = 3. Above, c/rad(abc) against k with a constant K that it soon passes; below, the quality, which falls
-              towards 1.
+              Two views of the same family for x = 3. Above, the quality, which falls towards 1; below, c/rad(abc) against k with a constant K that it soon passes.
             </p>
           }
         />

@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { MathText } from '@/components/shared/MathText';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/components/shared/DemoControls';
 import { CONSEQUENCES, type KnownStatus } from '@/lib/abc/status';
 import { ABC_PAGES } from '@/lib/abc-conjecture-config';
@@ -27,7 +28,7 @@ const SHORT: Record<string, string> = {
   mordell: 'Mordell',
   roth: 'Roth',
   wieferich: 'Wieferich',
-  squarefree: 'Squarefree values',
+  squarefree: 'Squarefree',
   siegel: 'Siegel zeros',
   brocard: 'Brocard',
 };
@@ -37,11 +38,11 @@ export function ConsequenceMap() {
   const [selected, setSelected] = useState('wieferich');
   const c = CONSEQUENCES.find((x) => x.id === selected) ?? CONSEQUENCES[0];
   const n = CONSEQUENCES.length;
-  const W = 600;
-  const H = 400;
+  const W = 460;
+  const H = 360;
   const cx = W / 2;
   const cy = H / 2;
-  const R = 150;
+  const R = 115;
   const counts = { proved: 0, partly: 0, open: 0 } as Record<KnownStatus, number>;
   for (const x of CONSEQUENCES) counts[x.status]++;
   const lessonTitle = (slug: string) => ABC_PAGES.find((p) => p.slug === slug)?.title ?? slug;
@@ -69,13 +70,13 @@ export function ConsequenceMap() {
             const colour = view === 'abc' ? INK.c : STATUS_COLOUR[x.status];
             const isSel = x.id === selected;
             const anchor = Math.cos(t) > 0.3 ? 'start' : Math.cos(t) < -0.3 ? 'end' : 'middle';
-            const lx = cx + (R + 18) * Math.cos(t);
-            const ly = cy + (R + 18) * Math.sin(t) + (Math.sin(t) > 0.5 ? 12 : Math.sin(t) < -0.5 ? -4 : 4);
+            const lx = cx + (R + 16) * Math.cos(t);
+            const ly = cy + (R + 16) * Math.sin(t) + (Math.sin(t) > 0.5 ? 12 : Math.sin(t) < -0.5 ? -4 : 4);
             return (
               <g key={x.id} onClick={() => setSelected(x.id)} style={{ cursor: 'pointer' }}>
                 <line x1={cx} y1={cy} x2={px} y2={py} stroke={colour} strokeOpacity={isSel ? 0.9 : 0.35} strokeWidth={isSel ? 2.5 : 1.5} />
                 <circle cx={px} cy={py} r={isSel ? 11 : 8} fill={colour} stroke={isSel ? '#fff' : 'none'} strokeWidth={2} />
-                <text x={lx} y={ly} fill={isSel ? '#fff' : INK.text} fontSize="14" textAnchor={anchor}>
+                <text x={lx} y={ly} fill={isSel ? '#fff' : INK.text} fontSize="17" textAnchor={anchor}>
                   {SHORT[x.id] ?? x.title}
                 </text>
                 <title>{x.title}</title>
@@ -96,11 +97,11 @@ export function ConsequenceMap() {
           </div>
           <p className="mt-2">
             <span className="text-muted-foreground">From abc: </span>
-            {c.fromAbc}
+            <MathText>{c.fromAbc}</MathText>
           </p>
           <p className="mt-2">
             <span className="text-muted-foreground">Without it: </span>
-            {c.known}
+            <MathText>{c.known}</MathText>
           </p>
           <p className="mt-2 text-xs text-muted-foreground">{c.who}</p>
           {c.lesson && (

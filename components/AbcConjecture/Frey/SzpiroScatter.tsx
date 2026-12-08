@@ -6,6 +6,7 @@ import { Key, Legend } from '@/components/Mechanics/Rotation/shared';
 import { analyseFrey } from '@/lib/abc/frey';
 import { findHits } from '@/lib/abc/hits';
 import { RECORD_TRIPLES } from '@/lib/abc/records';
+import { prettyFactorString } from '@/lib/abc/triple';
 import { INK, disc, drawAxes, drawCurve, label, makePlot, pointerPos, useCanvas, useChunkedLoop } from '../shared/canvas';
 
 /**
@@ -34,7 +35,7 @@ export function SzpiroScatter() {
 
   useEffect(() => {
     const hits = findHits(size).map((h) => ({ a: BigInt(h.a), b: BigInt(h.b), label: `${h.a} + ${h.b} = ${h.c}`, record: false }));
-    const records = RECORD_TRIPLES.map((r) => ({ a: r.a, b: r.b, label: `record #${r.rank}: ${r.aText} + ${r.bText} = ${r.cText}`, record: true }));
+    const records = RECORD_TRIPLES.map((r) => ({ a: r.a, b: r.b, label: `record #${r.rank}: ${prettyFactorString(r.aText)} + ${prettyFactorString(r.bText)} = ${prettyFactorString(r.cText)}`, record: true }));
     queue.current = [...records, ...hits];
     setPoints([]);
     setRunning(true);

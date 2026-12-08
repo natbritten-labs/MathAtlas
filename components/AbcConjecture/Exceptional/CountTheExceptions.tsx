@@ -79,12 +79,12 @@ export function CountTheExceptions() {
     <DemoFrame>
       <DemoControls className="border-b border-t-0">
         <LabeledSlider
-          label="ε, so the condition is rad(abc) < c^(1 − ε)"
+          label="ε, counting rad(abc) < c^λ"
           value={epsilon}
           min={-0.15}
           max={0.3}
           step={0.01}
-          displayValue={`ε = ${epsilon.toFixed(2)}, λ = ${lambda.toFixed(2)}`}
+          displayValue={`${epsilon.toFixed(2)}, λ = ${lambda.toFixed(2)}`}
           onValueChange={(v) => setEpsilon(Math.max(-0.15, Math.min(0.3, v)))}
         />
         <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
@@ -103,7 +103,7 @@ export function CountTheExceptions() {
       </div>
       <DemoControls>
         <Legend>
-          <Key colour={INK.c}>N<sub>λ</sub>(x), counted live</Key>
+          <Key colour={INK.c}><span>N<sub>λ</sub>(x), counted live</span></Key>
           <Key colour={INK.conjecture} dashed>
             slope 2λ/3 (classical)
           </Key>
