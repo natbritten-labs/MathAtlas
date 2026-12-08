@@ -1,0 +1,182 @@
+/**
+ * Irrationality measures, and Apéry’s proof that ζ(3) is irrational.
+ *
+ * The irrationality exponent μ(α) is the supremum of the μ for which |α − p/q| < q^(−μ) has
+ * infinitely many solutions. Every irrational has μ ≥ 2 (Dirichlet), algebraic irrationals have
+ * μ = 2 (Roth), and almost every number has μ = 2 (Khintchine). For most constants only upper
+ * bounds are known; this file holds the records, with their sources, and Apéry’s sequences.
+ *
+ * Sources, read 8 December 2026:
+ *  - e: μ(e) = 2, from Euler’s continued fraction (see Borwein and Borwein, Pi and the AGM, 1987).
+ *  - π: Zeilberger and Zudilin, Moscow J. Combin. Number Theory 9 (2020), arXiv:1912.06345.
+ *  - π² (equivalently ζ(2)): Zudilin, Ann. Math. Québec 38 (2014), arXiv:1310.1526.
+ *  - log 2: Marcovecchio, Acta Arith. 139 (2009).
+ *  - log 3: Bondareva, Luchin and Salikhov, Chebyshevskii Sb. 19 (2018), via MathWorld.
+ *  - ζ(3): Rhin and Viola, Acta Arith. 97 (2001).
+ *  - 2026 claims: OpenAI, “The irrationality exponent of pi is 2” (24 September 2026,
+ *    github.com/openai/math, entry 017, with a Lean formalisation that MathWorld reports was rebuilt
+ *    and checked by MathVet on 8 October and by Toledo on 10 October 2026); Liu, Jiang and Zhang,
+ *    arXiv:2610.10192 (log r for rational r, v3 5 November 2026); Niedbala Giraudin,
+ *    arXiv:2609.26980 (ζ(3)) and arXiv:2610.02912 (ζ(2)). None was refereed by 8 December 2026.
+ */
+
+export interface MeasureRecord {
+  id: string;
+  label: string;
+  /** Best upper bound published in a refereed journal (2 means the exact value is known). */
+  refereed: number;
+  refereedWho: string;
+  refereedYear: number;
+  exact: boolean;
+  /** The strongest 2026 claim, if any, not yet refereed. */
+  claim?: { value: number; exact: boolean; who: string; date: string; note: string };
+}
+
+export const MEASURES: readonly MeasureRecord[] = [
+  { id: 'e', label: 'e', refereed: 2, refereedWho: 'Euler’s continued fraction', refereedYear: 1737, exact: true },
+  {
+    id: 'pi',
+    label: 'π',
+    refereed: 7.103205334137,
+    refereedWho: 'Zeilberger and Zudilin',
+    refereedYear: 2020,
+    exact: false,
+    claim: {
+      value: 2,
+      exact: true,
+      who: 'OpenAI',
+      date: '2026-09-24',
+      note: 'Claimed with a Lean formalisation, which MathVet (8 October) and Toledo (10 October) report rebuilding and checking; not yet refereed. The statement is for all sufficiently large q.',
+    },
+  },
+  {
+    id: 'pi2',
+    label: 'π²',
+    refereed: 5.09541178,
+    refereedWho: 'Zudilin',
+    refereedYear: 2014,
+    exact: false,
+    claim: { value: 5.0193784, exact: false, who: 'Niedbala Giraudin', date: '2026-10-02', note: 'Preprint, arXiv:2610.02912. MathWorld lists smaller announced bounds, down to 4.589897 (November 2026).' },
+  },
+  {
+    id: 'log2',
+    label: 'log 2',
+    refereed: 3.57455391,
+    refereedWho: 'Marcovecchio',
+    refereedYear: 2009,
+    exact: false,
+    claim: { value: 2, exact: true, who: 'Liu, Jiang and Zhang', date: '2026-11-05', note: 'Preprint, arXiv:2610.10192 (v3), for log r with r rational; covers log 2 and log 3.' },
+  },
+  {
+    id: 'log3',
+    label: 'log 3',
+    refereed: 5.116201,
+    refereedWho: 'Bondareva, Luchin and Salikhov',
+    refereedYear: 2018,
+    exact: false,
+    claim: { value: 2, exact: true, who: 'Liu, Jiang and Zhang', date: '2026-11-05', note: 'Preprint, arXiv:2610.10192 (v3).' },
+  },
+  {
+    id: 'zeta3',
+    label: 'ζ(3)',
+    refereed: 5.513891,
+    refereedWho: 'Rhin and Viola',
+    refereedYear: 2001,
+    exact: false,
+    claim: { value: 5.51388, exact: false, who: 'Niedbala Giraudin', date: '2026-09-30', note: 'Preprint, arXiv:2609.26980. MathWorld lists a smaller announced bound, 4.612066287644 (December 2026), with formal verification under way.' },
+  },
+];
+
+/** The history of the bound for π: [year, bound, who]. */
+export const PI_HISTORY: readonly [number, number, string][] = [
+  [1953, 42, 'Mahler'],
+  [1974, 20, 'Mignotte'],
+  [1993, 8.0161, 'Hata'],
+  [2008, 7.606308, 'Salikhov'],
+  [2020, 7.103205334137, 'Zeilberger–Zudilin'],
+];
+
+const B = BigInt;
+
+function gcd(a: bigint, b: bigint): bigint {
+  a = a < B(0) ? -a : a;
+  b = b < B(0) ? -b : b;
+  while (b !== B(0)) [a, b] = [b, a % b];
+  return a;
+}
+
+export interface AperyRow {
+  n: number;
+  b: bigint;
+  /** aₙ as a reduced fraction. */
+  aNum: bigint;
+  aDen: bigint;
+  /** dₙ = lcm(1, …, n). */
+  d: bigint;
+}
+
+/**
+ * Apéry’s sequences: n³uₙ = (34n³ − 51n² + 27n − 5)·uₙ₋₁ − (n − 1)³·uₙ₋₂, with b₀ = 1, b₁ = 5
+ * (integers) and a₀ = 0, a₁ = 6 (rationals with 2·dₙ³·aₙ an integer). aₙ/bₙ → ζ(3) so fast that
+ * 2dₙ³(bₙζ(3) − aₙ), a non-zero integer combination of 1 and ζ(3), tends to 0: so ζ(3) is irrational.
+ */
+export function aperyRows(N: number): AperyRow[] {
+  const n = Math.max(1, Math.min(200, Math.floor(Number.isFinite(N) ? N : 1)));
+  const rows: AperyRow[] = [{ n: 0, b: B(1), aNum: B(0), aDen: B(1), d: B(1) }];
+  let bPrev = B(1);
+  let bCur = B(5);
+  let aPrevN = B(0);
+  let aPrevD = B(1);
+  let aCurN = B(6);
+  let aCurD = B(1);
+  let d = B(1);
+  rows.push({ n: 1, b: bCur, aNum: aCurN, aDen: aCurD, d });
+  for (let k = 2; k <= n; k++) {
+    d = lcm(d, B(k));
+    const K = B(k);
+    const P = B(34) * K ** B(3) - B(51) * K * K + B(27) * K - B(5);
+    const R = (K - B(1)) ** B(3);
+    const K3 = K ** B(3);
+    const bNext = (P * bCur - R * bPrev) / K3;
+    // a: (P·aCur − R·aPrev) / K³ as fractions
+    let num = P * aCurN * aPrevD - R * aPrevN * aCurD;
+    let den = K3 * aCurD * aPrevD;
+    const g = gcd(num, den);
+    num /= g;
+    den /= g;
+    [bPrev, bCur] = [bCur, bNext];
+    [aPrevN, aPrevD, aCurN, aCurD] = [aCurN, aCurD, num, den];
+    rows.push({ n: k, b: bCur, aNum: aCurN, aDen: aCurD, d });
+  }
+  return rows;
+}
+
+function lcm(a: bigint, b: bigint): bigint {
+  return (a / gcd(a, b)) * b;
+}
+
+/** Σ_k C(n,k)² C(n+k,k)², the closed form of bₙ. */
+export function aperyBinomial(n: number): bigint {
+  let s = B(0);
+  for (let k = 0; k <= n; k++) {
+    const c1 = binom(n, k);
+    const c2 = binom(n + k, k);
+    s += c1 * c1 * c2 * c2;
+  }
+  return s;
+}
+
+function binom(n: number, k: number): bigint {
+  let r = B(1);
+  for (let i = 1; i <= k; i++) r = (r * B(n - k + i)) / B(i);
+  return r;
+}
+
+/**
+ * The irrationality measure Apéry’s sequences give: with bₙ ≈ (1 + √2)^(4n), the error ≈ (1 + √2)^(−4n)
+ * and dₙ³ ≈ e^(3n), μ(ζ(3)) ≤ 1 + (4·log(1 + √2) + 3) / (4·log(1 + √2) − 3) = 13.4178…
+ */
+export function aperyMeasure(): number {
+  const L = 4 * Math.log(1 + Math.SQRT2);
+  return 1 + (L + 3) / (L - 3);
+}
