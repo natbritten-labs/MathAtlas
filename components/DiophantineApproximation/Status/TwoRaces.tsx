@@ -64,8 +64,8 @@ export function TwoRaces() {
       ctx.lineTo(plot.x(year), plot.top + plot.height);
       ctx.stroke();
       ctx.restore();
-      drawCurve(ctx, plot, INEFFECTIVE.filter(([x]) => x <= year), INK.ineffective, 2.5);
-      drawCurve(ctx, plot, EFFECTIVE.filter(([x]) => x <= year), INK.effective, 2.5);
+      drawCurve(ctx, plot, [...INEFFECTIVE.filter(([x]) => x <= year), [year, any.mu]], INK.ineffective, 2.5);
+      drawCurve(ctx, plot, [...EFFECTIVE.filter(([x]) => x <= year), [year, eff.mu]], INK.effective, 2.5);
       if (year >= 2026) {
         disc(ctx, plot.x(2026), plot.y(2), 5, INK.claim);
         label(ctx, 'claimed 2026', plot.x(2026) - 8, plot.y(2) + 14, INK.claim, 'right');
@@ -75,8 +75,10 @@ export function TwoRaces() {
         if (m.year > year) continue;
         disc(ctx, plot.x(m.year), plot.y(m.kappa), 3, INK.effective);
       }
-      label(ctx, `${eff.mu}`, plot.x(Math.min(year, Y1)) + 4, plot.y(eff.mu) - 9, INK.effective, 'left');
-      label(ctx, any.mu === 2 ? '2 + ε' : any.mu.toFixed(3), plot.x(Math.min(year, Y1)) + 4, plot.y(any.mu) + 10, INK.ineffective, 'left');
+      const side = year > 1990 ? -4 : 4;
+      const align = year > 1990 ? 'right' : 'left';
+      label(ctx, `${eff.mu}`, plot.x(year) + side, plot.y(eff.mu) - 9, INK.effective, align);
+      if (year < 2026 || any.mu > 2) label(ctx, any.mu === 2 ? '2 + ε' : any.mu.toFixed(3), plot.x(year) + side, plot.y(any.mu) + 10, INK.ineffective, align);
     },
     [year]
   );

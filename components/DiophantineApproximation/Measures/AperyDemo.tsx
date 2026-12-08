@@ -45,7 +45,7 @@ export function AperyDemo() {
       ctx.lineTo(plot.left + plot.width, plot.y(-logQ));
       ctx.stroke();
       ctx.restore();
-      label(ctx, `1/Q = 10${superscript(-logQ)}`, plot.left + 6, plot.y(-logQ) - 9, INK.bound);
+      label(ctx, `1/Q = 10${superscript(-logQ)}`, plot.left + plot.width - 6, plot.y(-logQ) - 9, INK.bound, 'right');
       drawCurve(ctx, plot, ALL.map((f) => [f.n, f.log10Clear] as [number, number]), INK.muted, 2);
       drawCurve(ctx, plot, ALL.map((f) => [f.n, f.log10Gap] as [number, number]), INK.data, 2);
       drawCurve(ctx, plot, ALL.map((f) => [f.n, f.log10Form] as [number, number]), INK.convergent, 2.5);

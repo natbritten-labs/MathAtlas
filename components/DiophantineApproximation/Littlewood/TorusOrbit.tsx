@@ -75,7 +75,7 @@ export function TorusOrbit() {
         drawCurve(ctx, plot, pts, INK.bound, 1.5);
       }
       for (const h of hits) disc(ctx, plot.x(h.x), plot.y(h.y), 3, INK.convergent);
-      label(ctx, '(0, 0) = an integer point', plot.x(0) + 6, plot.y(0) - 10, INK.dim);
+      label(ctx, 'centre: qα and qβ both whole', plot.left + 6, plot.top + plot.height - 10, INK.dim);
       ctx.restore();
     },
     [all, Q, c, hits]

@@ -25,8 +25,8 @@ export function RecordsChart() {
     (ctx, width, height) => {
       if (view === 'board') {
         const rows = MEASURES.length;
-        const plot = makePlot(width, height, [2, 7.6], [0, rows], { left: 48, right: 16, top: 10, bottom: 36 });
-        drawAxes(ctx, plot, [2, 3, 4, 5, 6, 7], [], { xLabel: 'upper bound on μ', fmtX: (v) => String(v) });
+        const plot = makePlot(width, height, [2, 8.4], [0, rows], { left: 48, right: 16, top: 10, bottom: 36 });
+        drawAxes(ctx, plot, [2, 3, 4, 5, 6, 7, 8], [], { xLabel: 'upper bound on μ', fmtX: (v) => String(v) });
         MEASURES.forEach((m, i) => {
           const yc = plot.top + ((i + 0.5) / rows) * plot.height;
           label(ctx, m.label, plot.left - 6, yc, m.id === sel ? INK.target : INK.dim, 'right');

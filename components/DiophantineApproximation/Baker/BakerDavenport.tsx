@@ -37,7 +37,7 @@ export function BakerDavenport() {
         ctx.fillStyle = colour;
         ctx.fillRect(plot.left, y, w, rowH * 0.6);
         const inside = w > 170;
-        label(ctx, text, inside ? plot.left + 6 : plot.left + w + 6, y + rowH * 0.3, inside ? INK.background : INK.text, 'left');
+        label(ctx, text, inside ? plot.left + 6 : plot.left + w + 6, y + rowH * 0.3, INK.text, 'left');
       };
       bar(0, L0, INK.ineffective, `Baker: a < ${tenTo(L0)}`);
       steps.forEach((s, i) => {

@@ -46,7 +46,7 @@ export function ExceptionHunt() {
         disc(ctx, plot.x(c.log10q), plot.y(Math.min(Y_MAX, c.exponent)), 1.6, INK.muted);
       }
       drawCurve(ctx, plot, [[0, 2 + delta], [horizon, 2 + delta]], INK.bound, 1.5, [6, 4]);
-      label(ctx, `2 + δ = ${(2 + delta).toFixed(2)}`, plot.left + plot.width - 4, plot.y(2 + delta) - 9, INK.bound, 'right');
+      label(ctx, `2 + δ = ${(2 + delta).toFixed(2)}`, plot.left + 4, plot.y(2 + delta) + 10, INK.bound, 'left');
       for (const s of sols) disc(ctx, plot.x(s.log10q), plot.y(Math.min(Y_MAX, s.exponent)), 4, INK.convergent);
       if (largest) {
         const x = plot.x(largest.log10q);

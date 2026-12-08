@@ -62,17 +62,24 @@ export function FareyBuilder() {
         ctx.stroke();
       }
       ctx.globalAlpha = 1;
-      // labels: every fraction while there is room, otherwise the new ones
-      const room = w / seq.length > 26;
-      const show = room ? seq : fresh.length * 30 < w ? fresh : [];
-      for (const f of show) {
-        const isNew = freshKey.has(`${f.p}/${f.q}`);
-        label(ctx, `${f.p}/${f.q}`, x(f.p / f.q), base + 14, isNew ? INK.convergent : INK.dim, 'center');
-      }
-      if (!room) {
-        label(ctx, '0', left, base + 14, INK.dim, 'center');
-        label(ctx, '1', right, base + 14, INK.dim, 'center');
-      }
+      // Labels without overlaps: the new fractions first (dropping to a second row when crowded),
+      // then the older ones wherever the first row still has room.
+      const rows: number[][] = [[], []];
+      const free = (row: number, px: number, gap: number) => rows[row].every((o) => Math.abs(o - px) >= gap);
+      const place = (f: { p: number; q: number }, isNew: boolean) => {
+        const px = x(f.p / f.q);
+        const text = `${f.p}/${f.q}`;
+        const gap = text.length * 7 + 4;
+        for (const row of isNew ? [0, 1] : [0]) {
+          if (free(row, px, gap)) {
+            rows[row].push(px);
+            label(ctx, text, px, base + 14 + row * 14, isNew ? INK.convergent : INK.dim, 'center');
+            return;
+          }
+        }
+      };
+      for (const f of fresh) place(f, true);
+      for (const f of [seq[0], seq[seq.length - 1], ...seq]) if (!freshKey.has(`${f.p}/${f.q}`)) place(f, false);
       label(ctx, `F${sub(n)}: ${seq.length} fractions; tick height ∝ 1/q`, left, 12, INK.dim);
     },
     [seq, fresh, parents, n]

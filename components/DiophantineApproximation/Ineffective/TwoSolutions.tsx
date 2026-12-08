@@ -59,9 +59,11 @@ export function TwoSolutions() {
         ctx.lineTo(plot.x(x), plot.top + plot.height);
         ctx.stroke();
       }
-      label(ctx, 'searched', plot.x(-0.5), plot.top - 10, INK.effective, 'left');
+      // Top labels, each drawn only where it clears its neighbour.
+      if (plot.x(d.loglogQ1) - plot.x(-0.5) > 80) label(ctx, 'searched', plot.x(-0.5), plot.top - 10, INK.effective, 'left');
       label(ctx, 'q₁?', plot.x(d.loglogQ1), plot.top - 10, INK.ineffective, 'center');
-      if (d.loglogCeiling <= X_MAX - 4) label(ctx, 'q₁^K', plot.x(d.loglogCeiling), plot.top - 10, INK.ineffective, 'center');
+      if (d.loglogCeiling <= X_MAX - 4 && plot.x(d.loglogCeiling) - plot.x(d.loglogQ1) > 36)
+        label(ctx, 'q₁^K', plot.x(d.loglogCeiling), plot.top - 10, INK.ineffective, 'center');
       const gapMid = (searchedLL + d.loglogQ1) / 2;
       if (plot.x(d.loglogQ1) - plot.x(searchedLL) > 40) label(ctx, '?', plot.x(gapMid), mid, INK.dim, 'center');
       if (d.loglogCeiling < X_MAX - 6) label(ctx, 'ruled out', plot.x((d.loglogCeiling + X_MAX) / 2), mid, INK.effective, 'center');

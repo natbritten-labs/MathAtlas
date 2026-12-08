@@ -31,13 +31,18 @@ export function FibonacciPowers() {
       const yt = yMax <= 4 ? Array.from({ length: yMax + 1 }, (_, i) => i) : [0, Math.round(yMax / 2), yMax];
       drawAxes(ctx, plot, [], yt, { xLabel: 'prime exponent k', fmtY: (v) => String(v) });
       const w = plot.width / Math.max(1, shown.length);
+      let lastLabel = -Infinity;
       shown.forEach((e, i) => {
         const x = plot.left + i * w;
         const top = plot.y(e.survivors);
         const hit = real.some(([, , k]) => k === e.k);
         ctx.fillStyle = hit ? INK.convergent : INK.muted;
         ctx.fillRect(x + w * 0.15, top, Math.max(1, w * 0.7), plot.y(0) - top);
-        if (i < 10 || i % 5 === 0) label(ctx, String(e.k), x + w / 2, plot.top + plot.height + 10, INK.dim, 'center');
+        const lx = x + w / 2;
+        if (lx - lastLabel >= 7 * String(e.k).length + 8) {
+          label(ctx, String(e.k), lx, plot.top + plot.height + 10, INK.dim, 'center');
+          lastLabel = lx;
+        }
       });
     },
     [shown, yMax, real]
