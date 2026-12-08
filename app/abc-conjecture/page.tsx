@@ -93,7 +93,7 @@ export default function AbcConjectureOverview() {
         <Link href="/riemann-hypothesis" className="text-module hover:underline">
           Riemann Hypothesis
         </Link>{' '}
-        for another open problem about primes and a proof released in Lean in November 2026.
+        for a problem about primes whose proof was released in Lean and certified in November 2026.
       </p>
     </ModuleOverviewLayout>
   );

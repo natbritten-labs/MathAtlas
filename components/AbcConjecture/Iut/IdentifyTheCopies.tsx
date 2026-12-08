@@ -25,7 +25,7 @@ const READINGS = [
 export function IdentifyTheCopies() {
   const [pIndex, setPIndex] = useState(3); // ℓ = 11
   const [reading, setReading] = useState<Reading>('scholze-stix');
-  const ell = PRIMES[Math.max(0, Math.min(PRIMES.length - 1, pIndex))];
+  const ell = PRIMES[Math.max(1, Math.min(PRIMES.length - 1, pIndex))];
   const s = ellStar(ell);
   const factor = thetaScaleFactor(ell);
 
@@ -42,7 +42,7 @@ export function IdentifyTheCopies() {
         <LabeledSlider
           label="the prime ℓ"
           value={pIndex}
-          min={0}
+          min={1}
           max={PRIMES.length - 1}
           step={1}
           displayValue={`ℓ = ${ell}, ℓ* = ${s}`}

@@ -32,7 +32,7 @@ export default function HuntingForTriplesPage() {
           description={
             <p>
               The number of hits with c below 10<sup>k</sup>, for k up to 18, counted by quality. Toggle the bands; rings mark the counts your browser
-              computes itself up to two million.
+              computes itself, up to a million.
             </p>
           }
         />

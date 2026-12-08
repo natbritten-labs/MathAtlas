@@ -32,6 +32,12 @@ function digitsText(lnln: number): string {
 
 type Zoom = 'data' | 'bounds';
 
+const BOUND_NAMES: Record<ProvedBound, string> = {
+  ST1986: 'Stewart and Tijdeman’s of 1986',
+  SY1991: 'Stewart and Yu’s of 1991',
+  SY2001: 'Stewart and Yu’s of 2001',
+};
+
 export function ProvedBoundsPlot() {
   const [zoom, setZoom] = useState<Zoom>('bounds');
   const [logK, setLogK] = useState(0);
@@ -43,7 +49,7 @@ export function ProvedBoundsPlot() {
   const L = radExp * LN10;
   const conj = logLogConjecture(L, epsilon);
   const proved = PROVED_BOUNDS.map((b) => ({ ...b, lnln: logLogBound(b.id, L, logK) }));
-  const best = proved.find((p) => p.id === 'SY2001')!;
+  const best = proved.reduce((m, p) => (p.lnln < m.lnln ? p : m));
 
   const ref = useCanvas(
     (ctx, w, h) => {
@@ -117,9 +123,9 @@ export function ProvedBoundsPlot() {
           ))}
         </Legend>
         <DemoCallout tone="teal">
-          At rad(abc) = 10<sup>{radExp}</sup>, the conjecture allows c about {digitsText(conj)} digits long. The best proved bound, Stewart and Yu’s of 2001, allows{' '}
+          At rad(abc) = 10<sup>{radExp}</sup>, the conjecture allows c about {digitsText(conj)} digits long. The best proved bound here, {BOUND_NAMES[best.id]}, allows{' '}
           {digitsText(best.lnln)} digits{logK > 0 ? `, with log K = ${logK}` : ' even with K = 1'}: the gap is a factor of about 10<sup>{Math.max(0, ratio).toFixed(1)}</sup> in the
-          number of digits. {zoom === 'bounds' ? 'Every real triple sits on the floor of this picture; zoom in to see them.' : 'Here the triples stay close to the conjecture’s line, and the proved bounds are far above the top of the picture.'}{' '}
+          number of digits. {zoom === 'bounds' ? 'Every real triple sits on the floor of this picture; zoom in to see them.' : 'Here the triples stay close to the conjecture’s line, and the proved bounds rise out of the top of the picture within the first few powers of ten.'}{' '}
           The constants K are effective but not small, and only make the gap wider.
         </DemoCallout>
         <DemoNote>

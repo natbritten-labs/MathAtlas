@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
-import { advanceSUnitSearch, createSUnitSearch, S_CHOICES, type SUnitSearch as Search, type SUnitSolution } from '@/lib/abc/bounds';
+import { advanceSUnitSearch, createSUnitSearch, MAX_SMOOTH, S_CHOICES, type SUnitSearch as Search, type SUnitSolution } from '@/lib/abc/bounds';
 import { factorNumber } from '@/lib/abc/factor';
 import { FactorChips } from '../shared/FactorChips';
 import { useChunkedLoop } from '../shared/canvas';
@@ -63,7 +63,7 @@ export function SUnitSearch() {
 
   const sorted = [...view.solutions].sort((x, y) => y.c - x.c);
   const largest = sorted[0];
-  const capped = view.reach < 10 ** t;
+  const capped = view.smoothCount >= MAX_SMOOTH;
 
   return (
     <DemoFrame>

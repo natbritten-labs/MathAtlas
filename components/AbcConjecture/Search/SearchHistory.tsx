@@ -111,7 +111,7 @@ export function SearchHistory() {
         </Legend>
         <DemoCallout tone="orange">
           {milestone ? `${milestone.year}: ${milestone.text} ` : ''}
-          {`By the end of ${year}, ${known.length} of the dated good triples were known${best ? `, the best still Reyssat’s` : ''}. ${year < 1993 ? 'Before 1993 only a handful were known.' : year < 2003 ? 'Between 1993 and 2003 most good triples came in batches from systematic searches.' : 'Later finds are mostly large: the list up to 20 digits was complete by 2007.'}`}
+          {`By the end of ${year}, ${known.length} of the dated good triples were known${best ? (best.rank === 1 ? ', the best still Reyssat’s' : `, the best ${finderNames(best.finders)}’s`) : ''}. ${year < 1993 ? 'Before 1993 only a few dozen at most were known.' : year < 2003 ? 'Between 1993 and 2003 most good triples came in batches from systematic searches.' : 'Later finds are mostly large: the list up to 20 digits was complete by 2007.'}`}
         </DemoCallout>
         <DemoNote>
           Dates and finders from Bart de Smit’s list of the 241 known triples with q &gt; 1.4 (updated 2 March 2019). Some entries carry no date and

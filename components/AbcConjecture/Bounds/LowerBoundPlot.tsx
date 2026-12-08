@@ -100,7 +100,7 @@ export function LowerBoundPlot() {
           </Key>
         </Legend>
         <DemoCallout tone="teal">
-          {above[0].length} of the {points.length} triples here lie above the line k = 4, {hitsAbove[0]} of them hits found live, and {above[1].length} above k = 6.563.
+          {above[0].length} of the {points.length} triples here lie above the line k = 4{hitsAbove[0] === 0 ? ', all of them record triples: no hit found live gets that far' : `, ${hitsAbove[0]} of them hits found live`}, and {above[1].length} above k = 6.563.
           The theorems say these lines are crossed infinitely often, so c/rad(abc) is unbounded and no constant K can make c ≤ K·rad(abc) true. The horizontal
           axis grows extremely slowly, though: between c = 16 and c = 10³⁰ it stays between about 1.36 and 2, so the theorems are about how the excess grows
           forever, not about these small triples. The abc conjecture allows log(c/rad(abc)) up to about ε·log c, far more room than these lines need.

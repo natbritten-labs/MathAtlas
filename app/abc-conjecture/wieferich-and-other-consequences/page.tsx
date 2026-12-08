@@ -117,7 +117,7 @@ export default function WieferichPage() {
           <li>Only two base-2 Wieferich primes are known, 1093 and 3511; a random-model heuristic predicts infinitely many, growing like log log N.</li>
           <li>Every prime dividing 2ⁿ − 1 exactly once is not a Wieferich prime, and abc forces such primes to make up almost all of 2ⁿ − 1.</li>
           <li>So abc implies infinitely many non-Wieferich primes in every base (Silverman, 1988), which is still unproved.</li>
-          <li>abc also gives squarefree values of polynomials in every degree (Granville, 1998), Erdős–Woods with finitely many exceptions (Langevin, 1993), and an effective form of Mordell (Elkies, 1991).</li>
+          <li>abc also gives squarefree values of polynomials in every degree (Granville, 1998), Erdős–Woods with finitely many exceptions (Langevin, 1993), and Mordell’s conjecture, effectively if abc is effective (Elkies, 1991).</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}

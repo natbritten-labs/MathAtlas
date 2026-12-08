@@ -129,7 +129,9 @@ export function ExponentLadder() {
             ? `By ${DATES.find((d) => d.value === date)!.label}, the best bound at λ = ${lambda.toFixed(3)} is X^(${here.exponent.toFixed(3)} + ε), from ${name(here.id).label} (${name(here.id).source}).`
             : `By ${DATES.find((d) => d.value === date)!.label} no theorem gives a bound at λ = ${lambda.toFixed(3)}.`}{' '}
           {here && here.id === 'debruijn'
-            ? 'Here the classical exponent 2λ/3 is still the best: the new bounds only beat it for λ above 9/11 ≈ 0.82, and 0.6 only beats it above 0.9.'
+            ? date === '2026-12-08'
+              ? 'Here the classical exponent 2λ/3 is still the best: the new bounds only beat it for λ above 9/11 ≈ 0.82, and 0.6 only beats it above 0.9.'
+              : 'No result known by then beats the classical exponent at this λ.'
             : ''}
           {date < '2026-12-08' && today && here && today.exponent < here.exponent - 1e-9
             ? ` Today it is ${today.exponent.toFixed(3)}.`

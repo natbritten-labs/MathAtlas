@@ -23,7 +23,7 @@ export function HallSearch() {
   const X = Math.round(10 ** exp);
   const [found, setFound] = useState<HallPair[]>([]);
   const [reached, setReached] = useState(2);
-  const [running, setRunning] = useState(false);
+  const [running, setRunning] = useState(true);
   const reachedRef = useRef(2);
 
   useChunkedLoop(

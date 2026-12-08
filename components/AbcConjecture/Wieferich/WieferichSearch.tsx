@@ -171,7 +171,7 @@ function WieferichCallout({ base, view }: { base: number; view: View }) {
   return (
     <DemoCallout tone={view.found.length ? 'emerald' : undefined}>
       {view.found.length
-        ? `In base ${base} the search has found ${view.found.join(' and ')}.`
+        ? `In base ${base} the search has found ${view.found.length > 1 ? `${view.found.slice(0, -1).join(', ')} and ${view.found[view.found.length - 1]}` : view.found[0]}.`
         : `No Wieferich primes in base ${base} so far.`}{' '}
       {base === 3 ? 'The known base-3 ones are 11 and 1006003; set the limit above a million to reach the second.' : 'Silverman’s theorem covers every base: abc would give infinitely many primes that are not Wieferich primes in base ' + base + '.'}
     </DemoCallout>

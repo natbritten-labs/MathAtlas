@@ -149,7 +149,7 @@ function CountCallout({ done, lambda, count, X, slope, best }: { done: boolean; 
   }
   return (
     <DemoCallout tone="emerald">
-      {grouped(count)} triples up to {grouped(X)} have rad(abc) &lt; c<sup>{lambda.toFixed(2)}</sup>, and over the last decade the count grew like X<sup>{slope === null ? '?' : slope.toFixed(2)}</sup>. The conjecture says this count stops growing altogether. The best theorem allows growth like X<sup>{best === null ? '?' : best.toFixed(3)}</sup>, and the trivial count X<sup>{((2 * lambda) / 3).toFixed(3)}</sup>: the proved slopes sit well above what the data shows.
+      {grouped(count)} triples up to {grouped(X)} have rad(abc) &lt; c<sup>{lambda.toFixed(2)}</sup>{slope === null ? <>, too few to read a growth rate yet.</> : <>, and over the last decade the count grew like X<sup>{slope.toFixed(2)}</sup>.</>} The conjecture says this count stops growing altogether. The best theorem allows growth like X<sup>{best === null ? '?' : best.toFixed(3)}</sup>, and the trivial count X<sup>{((2 * lambda) / 3).toFixed(3)}</sup>: the proved slopes sit well above what the data shows.
     </DemoCallout>
   );
 }
