@@ -209,3 +209,32 @@ describe('status', () => {
     expect(subspaceThreshold(2, 2, 1, 0).log10log2).toBeGreaterThan(70);
   });
 });
+
+describe('reading the claimed thresholds', () => {
+  it('computes the Roth exponent exactly, as Lean’s Nat.log does', async () => {
+    const { rothLog2TExact, coefficientNorm, tripleLog10, rothThreshold } = await import('@/lib/diophantine/status');
+    // d = 3, n = 0: ⌊log₂ 3⌋ = 1, so 2⁶⁴·1·3⁵.
+    expect(rothLog2TExact(3, 0)).toBe(B(2) ** B(64) * B(243));
+    // d = 4, n = 1: ⌊log₂ 8⌋ = 3, so 2⁶⁴·2⁶·5⁵.
+    expect(rothLog2TExact(4, 1)).toBe(B(2) ** B(64) * B(64) * B(3125));
+    expect(Number(rothLog2TExact(3, 0))).toBeCloseTo(rothThreshold(3, 0, 3).log2T, -8);
+    expect(rothLog2TExact(Number.NaN, Number.NaN)).toBe(rothLog2TExact(2, 0));
+    expect(coefficientNorm([-2, 0, 0, 1])).toBe(3);
+    expect(tripleLog10(5)).toBe(-1);
+    expect(tripleLog10(1e21)).toBeCloseTo(Math.log10(21), 10);
+    for (const n of [0, 9]) for (const d of [2, 10]) expect(Number.isFinite(tripleLog10(rothThreshold(d, n, 100).log10Digits))).toBe(true);
+  });
+});
+
+describe('the exponent race over time', () => {
+  it('steps down from Liouville to Roth', async () => {
+    const { bestExponentAt } = await import('@/lib/diophantine/status');
+    expect(bestExponentAt(3, 1900)).toEqual({ mu: 3, who: 'Liouville' });
+    expect(bestExponentAt(3, 1930).mu).toBe(2.5);
+    expect(bestExponentAt(3, 1950).mu).toBeCloseTo(Math.sqrt(6), 12);
+    expect(bestExponentAt(3, 1960)).toEqual({ mu: 2, who: 'Roth' });
+    // Siegel beats Thue for larger degrees: d = 10 gives min(10/(s+1) + s) = 10/3 + 2 or 10/4 + 3 → 5.33…
+    expect(bestExponentAt(10, 1925).who).toBe('Siegel');
+    expect(bestExponentAt(Number.NaN, Number.NaN).mu).toBe(3);
+  });
+});

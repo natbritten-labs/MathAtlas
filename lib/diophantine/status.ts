@@ -213,3 +213,47 @@ export const TIMELINE: readonly TimelineEvent[] = [
   { year: 2020, who: 'Zeilberger, Zudilin', what: 'μ(π) ≤ 7.1032', kind: 'effective' },
   { year: 2026, who: 'Alpöge, with Claude', what: 'Announced: effective Roth, Ridout and subspace (statements only)', kind: 'claimed' },
 ];
+
+/** log₂ T(d, n) = 2⁶⁴·(n+1)⁶·(⌊log₂(d(n+1))⌋ + 2)⁵ exactly, the exponent in EffectiveRoth.lean’s threshold. */
+export function rothLog2TExact(d: number, n: number): bigint {
+  const dd = Math.max(2, Math.min(1000, Math.floor(Number.isFinite(d) ? d : 2)));
+  const nn = Math.max(0, Math.min(1000, Math.floor(Number.isFinite(n) ? n : 0)));
+  // Nat.log 2 m = ⌊log₂ m⌋, computed exactly from the bit length.
+  const L = (dd * (nn + 1)).toString(2).length - 1;
+  return BigInt(2) ** BigInt(64) * BigInt(nn + 1) ** BigInt(6) * BigInt(L + 2) ** BigInt(5);
+}
+
+/** ‖f‖₁, the sum of the absolute values of the coefficients, as EffectiveRoth.lean uses it. */
+export function coefficientNorm(poly: readonly number[]): number {
+  return poly.reduce((s, c) => s + Math.abs(c), 0);
+}
+
+/**
+ * log₁₀ log₁₀ log₁₀ q from log₁₀ q, for drawing numbers of wildly different sizes on one axis.
+ * Values of q below 10¹⁰ (where the triple logarithm is not defined or negative) return −1.
+ */
+export function tripleLog10(log10q: number): number {
+  if (!(log10q > 10)) return -1;
+  return Math.log10(Math.log10(log10q));
+}
+
+/**
+ * The best exponent μ known, at the end of a given year, for which |α − p/q| < q^(−μ) has only
+ * finitely many solutions for every algebraic α of degree d ≥ 3, by any proof: Liouville d (1844),
+ * Thue d/2 + 1 (1909), Siegel min over 1 ≤ s ≤ d − 1 of d/(s + 1) + s (1921), Dyson and Gelfond
+ * √(2d) (1947), Roth 2 (1955; 2 + ε for every ε > 0, drawn as 2).
+ */
+export function bestExponentAt(d: number, year: number): { mu: number; who: string } {
+  const dd = Math.max(3, Math.min(100, Math.floor(Number.isFinite(d) ? d : 3)));
+  let best = { mu: dd, who: 'Liouville' };
+  const consider = (y: number, mu: number, who: string) => {
+    if (year >= y && mu < best.mu - 1e-12) best = { mu, who };
+  };
+  consider(1909, dd / 2 + 1, 'Thue');
+  let siegel = Infinity;
+  for (let s = 1; s <= dd - 1; s++) siegel = Math.min(siegel, dd / (s + 1) + s);
+  consider(1921, siegel, 'Siegel');
+  consider(1947, Math.sqrt(2 * dd), 'Dyson and Gelfond');
+  consider(1955, 2, 'Roth');
+  return best;
+}
