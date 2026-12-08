@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { Key, Legend } from '@/components/Mechanics/Rotation/shared';
 import { grouped } from '@/lib/abc/bigint';
@@ -29,6 +29,12 @@ export function WindowSampler() {
     for (let k = 3; k <= 12; k++) out.push(twinsInWindow(10 ** k, 10 ** k + H));
     setSamples((s) => [...s, ...out].slice(-60));
   };
+
+  // Sweep once on arrival (about 50 ms), so the chart is not empty.
+  useEffect(() => {
+    sweep();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const ref = useCanvas(
     (ctx, width, height) => {

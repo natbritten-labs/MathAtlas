@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { Key, Legend } from '@/components/Mechanics/Rotation/shared';
 import { grouped } from '@/lib/abc/bigint';
@@ -23,6 +23,9 @@ export function MonteCarloCheck() {
   const [running, setRunning] = useState(false);
   const [, bump] = useState(0);
   const mc = mcRef.current;
+
+  // Start sampling on arrival, so the chart is not empty; Reset or the slider stops it.
+  useEffect(() => setRunning(true), []);
 
   const reset = (exp: number) => {
     mcRef.current = createMonteCarlo(exp, Math.floor(Math.random() * 1e9));
@@ -51,7 +54,7 @@ export function MonteCarloCheck() {
   const ref = useCanvas(
     (ctx, width, height) => {
       const xMax = Math.max(10_000, history.length ? history[history.length - 1][0] : 0);
-      const plot = makePlot(width, height, [0, xMax], [0, 2.4], { left: 46, right: 14, top: 14, bottom: 38 });
+      const plot = makePlot(width, height, [0, xMax], [0, 2.4], { left: 46, right: 30, top: 14, bottom: 38 });
       const xt = [0, xMax / 2, xMax].map(Math.round);
       drawAxes(ctx, plot, xt, [0, 1, 1.32, 2], { xLabel: 'numbers sampled', fmtX: (v) => grouped(v), fmtY: (v) => v.toFixed(2) });
       drawCurve(ctx, plot, [[0, 1], [xMax, 1]], INK.muted, 1.5, [3, 4]);

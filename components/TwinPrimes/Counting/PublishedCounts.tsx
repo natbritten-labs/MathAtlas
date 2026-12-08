@@ -64,8 +64,9 @@ export function PublishedCounts() {
 
   return (
     <DemoFrame>
-      <ClientOnly minHeight={640}>
-        <canvas ref={ref} className="h-[260px] w-full sm:h-[300px]" role="img" aria-label="Error of the Hardy–Littlewood prediction at each power of ten" />
+      {/* The canvas sits outside ClientOnly: useCanvas attaches on mount, so it must exist then. */}
+      <canvas ref={ref} className="h-[260px] w-full sm:h-[300px]" role="img" aria-label="Error of the Hardy–Littlewood prediction at each power of ten" />
+      <ClientOnly minHeight={380}>
         <DemoControls>
           <Legend>
             {plotted === 'error' ? (
