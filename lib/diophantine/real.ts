@@ -12,7 +12,7 @@ import { abs, ln } from '@/lib/abc/bigint';
 export const ZERO = BigInt(0);
 export const ONE = BigInt(1);
 export const TWO = BigInt(2);
-export const TEN = BigInt(10);
+const TEN = BigInt(10);
 
 /** The real number lies in [lo / scale, hi / scale]. */
 export interface Interval {
@@ -26,7 +26,7 @@ export function pow10(k: number): bigint {
 }
 
 /** Clamp a requested precision to something the browser can afford. */
-export function clampDigits(digits: number): number {
+function clampDigits(digits: number): number {
   if (!Number.isFinite(digits)) return 60;
   return Math.max(20, Math.min(2000, Math.floor(digits)));
 }

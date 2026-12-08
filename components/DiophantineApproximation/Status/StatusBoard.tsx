@@ -11,7 +11,7 @@ import { formatDate } from './format';
 
 /** The state of Diophantine approximation on one board, dated. Filter by kind and open a card for detail. */
 
-export const KIND_STYLE: Record<StatusKind, { colour: string; label: string }> = {
+const KIND_STYLE: Record<StatusKind, { colour: string; label: string }> = {
   effective: { colour: INK.effective, label: 'Effective' },
   ineffective: { colour: INK.ineffective, label: 'Ineffective' },
   proved: { colour: INK.convergent, label: 'Proved' },
