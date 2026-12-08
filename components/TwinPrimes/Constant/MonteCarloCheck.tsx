@@ -81,7 +81,8 @@ export function MonteCarloCheck() {
           </Key>
         </Legend>
         <LabeledSlider
-          label="sample near X = 10^k"
+          label={<>sample near X = 10<sup>k</sup></>}
+          aria-label="sample near X = 10 to the k"
           min={MC_MIN_EXPONENT}
           max={MC_MAX_EXPONENT}
           step={1}

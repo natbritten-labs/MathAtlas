@@ -140,10 +140,10 @@ function MkOptimiserInner() {
 
   return (
     <DemoFrame>
-      <canvas ref={ref} className="h-[320px] w-full sm:h-[360px]" role="img" aria-label={`Lower bound for M_${k} against the thresholds 2 and 4`} />
+      <canvas ref={ref} className="h-[320px] w-full sm:h-[360px]" role="img" aria-label={`Lower bound for M sub ${k} against the thresholds 2 and 4`} />
       <DemoControls>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <DemoStat value={r ? r.value.toFixed(6) : '…'} label={`lower bound for M_${k}`} />
+          <DemoStat value={r ? r.value.toFixed(6) : '…'} label={<>lower bound for M<sub>{k}</sub></>} />
           <DemoStat value={published ? published.toFixed(5) : '—'} label="Polymath8b’s lower bound" tone="orange" />
           <DemoStat value={upper.toFixed(5)} label="upper bound k/(k−1)·log k" tone="cyan" />
           <DemoStat value={r ? r.size : '…'} label="basis polynomials used" tone="cyan" />

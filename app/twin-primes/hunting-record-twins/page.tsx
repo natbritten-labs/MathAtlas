@@ -89,7 +89,7 @@ export default function HuntingRecordTwinsPage() {
           theme="purple"
           description={
             <p>
-              The twenty largest known twin primes, from the Prime Pages. Orange bars were found before 2024, lighter purple since. Click a bar, then time
+              The twenty largest known twin primes, from the Prime Pages. Orange bars were found before 2024, faded purple since; the bright bar is the one selected. Click a bar, then time
               BigInt squarings in your browser to estimate how long a test of the record would take here.
             </p>
           }

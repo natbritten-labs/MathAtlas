@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { digitCount, grouped } from '@/lib/abc/bigint';
 import { createTwinSearch, runTwinSearchFor, type TwinSearch as Search } from '@/lib/twin-primes/proth';
@@ -10,6 +10,9 @@ import { INK, useCanvas, useChunkedLoop } from '../shared/canvas';
  * Search for twin primes k·2ⁿ ± 1 the way PrimeGrid does: fix n, run through odd k, throw out every
  * k for which either number has a small prime factor, and test only the survivors.
  */
+
+const SUPERSCRIPT = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const superscript = (n: number) => String(n).replace(/\d/g, (d) => SUPERSCRIPT[Number(d)]);
 
 interface View {
   tried: number;
@@ -45,6 +48,12 @@ export function TwinSearch() {
     setView({ tried: 0, sievedOut: 0, tested: 0, found: [], k: 1, done: false });
     setRunning(true);
   };
+
+  // Run the default search once, so the grid is never empty on arrival.
+  useEffect(() => {
+    start();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const canvasRef = useCanvas(
     (ctx, width, height) => {
@@ -84,7 +93,9 @@ export function TwinSearch() {
         <LabeledSlider label="try every odd k up to" min={1000} max={100_000} step={1000} value={kMax} displayValue={grouped(kMax)} onValueChange={setKMax} />
         <div className="flex flex-wrap items-center gap-2">
           <ActionButton primary onClick={start} disabled={running}>
-            Search k·2<sup>{n}</sup> ± 1
+            <span>
+              Search k·2<sup>{n}</sup> ± 1
+            </span>
           </ActionButton>
           {running && <ActionButton onClick={() => setRunning(false)}>Stop</ActionButton>}
         </div>
@@ -100,7 +111,7 @@ export function TwinSearch() {
         <DemoCallout>
           {!view
             ? 'Choose an exponent and a range of k, and search.'
-            : `${view.done ? 'Done' : 'Searching'}: of ${grouped(view.tried)} values of k, ${grouped(view.sievedOut)} were thrown out because k·2^${n} − 1 or k·2^${n} + 1 has a prime factor below 50,000, leaving ${grouped(view.tested)} to test. ${
+            : `${view.done ? 'Done' : 'Searching'}: of ${grouped(view.tried)} values of k, ${grouped(view.sievedOut)} were thrown out because k·2${superscript(n)} − 1 or k·2${superscript(n)} + 1 has a prime factor below 50,000, leaving ${grouped(view.tested)} to test. ${
                 view.found.length
                   ? `${view.found.length} gave twin primes, the first at k = ${view.found[0]}.`
                   : 'None gave twin primes yet.'

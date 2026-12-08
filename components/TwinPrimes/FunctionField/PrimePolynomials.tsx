@@ -13,6 +13,10 @@ import { INK, drawAxes, drawCurve, label, makePlot, useCanvas } from '../shared/
  * Shusterman's theorem applies: the smallest field for each characteristic p.
  */
 
+const SUPERSCRIPT = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const superscript = (n: number) => String(n).replace(/\d/g, (d) => SUPERSCRIPT[Number(d)]);
+const SUP_E = 'ᵉ';
+
 const NMAX = 16;
 const CURVES: { q: number; colour: string }[] = [
   { q: 2, colour: INK.claim },
@@ -62,14 +66,14 @@ export function PrimePolynomials() {
       <DemoControls>
         <LabeledSlider label="characteristic p" min={0} max={PRIMES.length - 1} step={1} value={pi} displayValue={grouped(p)} onValueChange={setPi} />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          <DemoStat value={`${grouped(p)}^${e}`} label="smallest field size q = p^e covered" tone="amber" />
+          <DemoStat value={<>{grouped(p)}<sup>{e}</sup></>} label={<>smallest field size q = p<sup>e</sup> covered</>} tone="amber" />
           <DemoStat value={grouped(digits)} label="digits in q" tone="cyan" />
           <DemoStat value={grouped(685090 * p * p)} label="the bound 685090·p²" tone="cyan" />
         </div>
         <DemoCallout tone="amber">
           {p === 685093
             ? `For p above 685090 the cube p³ already beats 685090·p², so the field with p³ elements qualifies: their list of examples ends with 685093³.`
-            : `Sawin and Shusterman’s theorem needs q = p^e > 685090·p². For p = ${p} the smallest such field has ${grouped(p)}^${e} elements, a ${digits}-digit number.${
+            : `Sawin and Shusterman’s theorem needs q = p${SUP_E} > 685090·p². For p = ${p} the smallest such field has ${grouped(p)}${superscript(e)} elements, ${/^(8|11|18)$|^8\d$/.test(String(digits)) ? 'an' : 'a'} ${digits}-digit number.${
                 [3, 5, 7, 11].includes(p) ? ' It is one of the examples in their paper.' : ''
               } The fields counted live above, with 3, 5 and 7 elements, are far too small for the theorem; there the twin prime conjecture for polynomials is as open as it is for integers, though the counts agree with it.`}
         </DemoCallout>

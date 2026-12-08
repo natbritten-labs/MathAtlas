@@ -113,7 +113,7 @@ function MaximalGapsInner() {
           onValueChange={setView}
         />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <DemoStat value={`${row.gap} after ${grouped(BigInt(row.p))}`} label={`maximal gap #${picked + 1}`} />
+          <DemoStat value={row.gap} label={`maximal gap #${picked + 1}, after p = ${grouped(BigInt(row.p))}`} />
           <DemoStat value={row.merit.toFixed(2)} label="merit: gap ÷ log p" tone="cyan" />
           <DemoStat value={row.csg.toFixed(4)} label="gap ÷ (log p)²" tone="amber" />
           <DemoStat value={`${nConfirmed} of 25`} label={`rows below 10⁸ recomputed${run.running ? '…' : ''}`} tone="teal" />

@@ -118,7 +118,7 @@ function TwinPolyCounterInner() {
         <Legend>
           <Key colour={INK.twin}>twin pairs counted</Key>
           <Key colour={INK.prediction} dashed>
-            prediction S<sub>q</sub> qⁿ/n²
+            <span>prediction S<sub>q</sub>·qⁿ/n²</span>
           </Key>
         </Legend>
         {fresh && fresh.examples.length > 0 && (

@@ -49,7 +49,7 @@ function LocalFactorsInner() {
       <canvas ref={ref} className="h-[280px] w-full sm:h-[320px]" role="img" aria-label="Partial products of the polynomial twin constant" />
       <DemoControls>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <DemoStat value={S.toFixed(6)} label={`S_${q}, the twin constant over F_${q}`} tone="amber" />
+          <DemoStat value={S.toFixed(6)} label={<>S<sub>{q}</sub>, the twin constant over F<sub>{q}</sub></>} tone="amber" />
           <DemoStat value={q > 2 ? d1.toFixed(4) : '0'} label={`from the ${q} linear primes T + c`} />
           <DemoStat value={grouped(irreducibleCount(q, 2))} label="primes of degree 2" tone="cyan" />
           <DemoStat value={TWIN_PRIME_CONSTANT.toFixed(6)} label="C₂ for the integers" tone="orange" />
