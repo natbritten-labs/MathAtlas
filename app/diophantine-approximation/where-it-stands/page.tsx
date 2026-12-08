@@ -94,14 +94,14 @@ export default function WhereItStandsPage() {
           <p>
             <strong>EffectiveRoth.</strong> Let α be a root of an irreducible integer polynomial f of degree d ≥ 2, and fix n ≥ 0. If x/y is a fraction
             whose denominator satisfies log y ≥ T(d, n)·(1 + log‖f‖₁), where ‖f‖₁ is the sum of the absolute values of f’s coefficients and T(d, n) =
-            2^(2⁶⁴·(n+1)⁶·(⌊log₂(d(n+1))⌋ + 2)⁵), then |α − x/y| &gt; y^(−2 − 1/(n+1)). In words: every fraction that beats Roth’s exponent 2 + ε lies
+            2<sup>2⁶⁴·(n+1)⁶·(⌊log₂(d(n+1))⌋ + 2)⁵</sup>, then |α − x/y| &gt; y<sup>−2 − 1/(n+1)</sup>. In words: every fraction that beats Roth’s exponent 2 + ε lies
             below an explicit, computable size. That is exactly what Roth’s proof could not give. The bound is so large that it could never be searched,
             but its existence would turn every theorem proved by Roth’s method into one whose exceptions are finite in a checkable sense.
           </p>
           <p>
             <strong>EffectiveRidout.</strong> The same for Ridout’s theorem: for x and y coprime, |α − x/y| times the product of the p-adic sizes of x and
-            y over a finite set S of primes exceeds y^(−2−ε) once log y passes C(d, t)·(1 + log‖f‖₁ + Σ log p), with ε = 1/(t + 1) and C(d, t) =
-            2^(((d + t + 2)^((2d + 4)^(24(t+1)² + 2)) + 2)^16000). In words: decimal approximations, or any fractions whose denominators are made of fixed
+            y over a finite set S of primes exceeds y<sup>−2−ε</sup> once log y passes C(d, t)·(1 + log‖f‖₁ + Σ log p), with ε = 1/(t + 1) and C(d, t) =
+            2<sup>((d + t + 2)<sup>(2d + 4)<sup>24(t+1)² + 2</sup></sup> + 2)<sup>16000</sup></sup>. In words: decimal approximations, or any fractions whose denominators are made of fixed
             primes, could be shown to stop beating exponent 1 + ε at an explicit point. See{' '}
             <Link href="/p-adic-numbers" className={LINK}>
               p-adic Numbers
@@ -111,7 +111,7 @@ export default function WhereItStandsPage() {
           <p>
             <strong>EffectiveSubspace.</strong> For linear forms over a number field K in r ≥ 2 variables, any nonzero solution x of the subspace inequality
             whose height exceeds an explicit bound lies in a small hyperplane. With R forms, d = [K : ℚ] and ε = 1/(n + 1), the bound is
-            singleBound = 2^((16(r + R + 1))^(3r + 70)·(d + 1)⁷(n + 1)⁶(⌊log₂((d + 1)(n + 1))⌋ + 1)⁷) times the heights of the data, and the solution lies in a hyperplane y·x = 0 whose own height is at most 4^r(r + 1)²(1 + the forms’ height). In words: the
+            singleBound = 2<sup>(16(r + R + 1))<sup>3r + 70</sup>·(d + 1)⁷(n + 1)⁶(⌊log₂((d + 1)(n + 1))⌋ + 1)⁷</sup> times the heights of the data, and the solution lies in a hyperplane y·x = 0 whose own height is at most 4<sup>r</sup>(r + 1)²(1 + the forms’ height). In words: the
             exceptional subspaces could be found, not only counted. That would make the uses of the subspace theorem, such as the finiteness of S-unit
             equations and Corvaja and Zannier’s proof of Siegel’s theorem on integer points, effective too; see{' '}
             <Link href="/diophantine-approximation/the-subspace-theorem" className={LINK}>
@@ -151,7 +151,7 @@ export default function WhereItStandsPage() {
         </ClientOnly>
         <DeepDive title="The best irrationality measures" accentColor="teal">
           <p>
-            For transcendental constants the question is the irrationality exponent μ(α), the largest μ for which |α − p/q| &lt; q^(−μ) has infinitely many
+            For transcendental constants the question is the irrationality exponent μ(α), the largest μ for which |α − p/q| &lt; q<sup>−μ</sup> has infinitely many
             solutions. Every irrational has μ ≥ 2, and almost every number has μ = 2. The table gives the best bounds published in refereed journals, and the
             strongest claims made in 2026, none of them refereed by 8 December 2026. The details and Apéry’s proof for ζ(3) are in{' '}
             <Link href="/diophantine-approximation/irrationality-measures" className={LINK}>

@@ -75,7 +75,7 @@ export function BuildALiouvilleNumber() {
         </Legend>
         <DemoCallout tone={growth === 'factorial' || growth === 'cubic-exp' ? 'emerald' : 'amber'}>{verdict(growth).long}</DemoCallout>
         <DemoNote>
-          The k-th truncation is p/q with q = b^g(k); the first digit it gets wrong is at place g(k + 1), so |α − p/q| ≈ b^(−g(k+1)) and the exponent is
+          The k-th truncation is p/q with q = b<sup>g(k)</sup>; the first digit it gets wrong is at place g(k + 1), so |α − p/q| ≈ b<sup>−g(k+1)</sup> and the exponent is
           about g(k + 1)/g(k), whatever the base. The digits shown are the first 90 places.
         </DemoNote>
       </DemoControls>

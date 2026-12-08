@@ -70,7 +70,7 @@ export function ReadingTheClaim() {
     <DemoFrame>
       <div className="space-y-4 p-4">
         <div className="rounded-lg border bg-muted/30 p-3 font-mono text-xs leading-relaxed text-foreground/90 break-words">
-          T(d, n) = 2^(2⁶⁴·(n+1)⁶·(⌊log₂(d(n+1))⌋ + 2)⁵) · if log y ≥ T·(1 + log‖f‖₁) then |α − x/y| &gt; y^(−2 − 1/(n+1))
+          T(d, n) = 2<sup>2⁶⁴·(n+1)⁶·(⌊log₂(d(n+1))⌋ + 2)⁵</sup> · if log y ≥ T·(1 + log‖f‖₁) then |α − x/y| &gt; y<sup>−2 − 1/(n+1)</sup>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <DemoStat value={`${info.label}, d = ${d}`} label="the number and its degree" />
@@ -121,7 +121,7 @@ export function ReadingTheClaim() {
         <DemoNote>
           Same scale, other statements in the archive: EffectiveRidout.lean’s constant C(d, t) has log₂ log₂ log₂ C ≈ {ridout.log2log2log2C.toFixed(1)} for
           this d and t = n, and EffectiveSubspace.lean’s bound for two variables and two forms has log₁₀ log₂ ≈ {subspace.log10log2.toFixed(1)}. The
-          search finds every exception with q ≤ 10^L: below 2^(1/ε) every q is tried, and above it only convergents can qualify (Legendre). The
+          search finds every exception with q ≤ 10<sup>L</sup>: below 2<sup>1/ε</sup> every q is tried, and above it only convergents can qualify (Legendre). The
           formula is transcribed from the statement archive, read on 8 December 2026; its proof is not public.
         </DemoNote>
       </DemoControls>

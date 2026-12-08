@@ -105,8 +105,8 @@ export function AperyDemo() {
         </DemoCallout>
         <DemoNote>
           bₙ and aₙ satisfy n³uₙ = (34n³ − 51n² + 27n − 5)uₙ₋₁ − (n − 1)³uₙ₋₂ with b₀ = 1, b₁ = 5, a₀ = 0, a₁ = 6 (Apéry, 1978), computed here in exact
-          rational arithmetic; dₙ = lcm(1, …, n), and ζ(3) to {Math.ceil(3 * N_MAX + 40)} digits. The orange curve falls like (1 + √2)^(−4n) and the grey
-          one rises like e^(3n), so the teal one falls. Apéry numbers from OEIS A005259 (oeis.org, CC BY-SA 4.0).
+          rational arithmetic; dₙ = lcm(1, …, n), and ζ(3) to {Math.ceil(3 * N_MAX + 40)} digits. The orange curve falls like (1 + √2)<sup>−4n</sup> and the grey
+          one rises like e<sup>3n</sup>, so the teal one falls. Apéry numbers from OEIS A005259 (oeis.org, CC BY-SA 4.0).
         </DemoNote>
       </DemoControls>
     </DemoFrame>

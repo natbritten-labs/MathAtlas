@@ -93,7 +93,7 @@ export function LiouvilleFloor() {
         <FloorCallout id={id} d={d} integers={rows.slice(-6).map((r) => r.integer)} minLog={minLog} maxLog={maxLog} />
         <DemoNote>
           f(x) = {polyString(poly)} is the minimal polynomial. c = 1/max|f′| on [α − 1, α + 1], bounded from the coefficients, so every p/q obeys
-          |α − p/q| ≥ c/q^d. Each integer q^d·f(p/q) is exact BigInt arithmetic; α is computed to {DIGITS} certain digits.
+          |α − p/q| ≥ c/q<sup>d</sup>. Each integer q<sup>d</sup>·f(p/q) is exact BigInt arithmetic; α is computed to {DIGITS} certain digits.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

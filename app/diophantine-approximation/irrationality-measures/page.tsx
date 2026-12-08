@@ -22,7 +22,7 @@ export default function IrrationalityMeasuresPage() {
     <DiophantineApproximationPageLayout slug="irrationality-measures">
       <PageHeader title="Irrationality Measures" theme="teal">
         <p>
-          The irrationality exponent μ(α) is the largest μ for which |α − p/q| &lt; q^(−μ) has infinitely many solutions. It is at least 2 for every
+          The irrationality exponent μ(α) is the largest μ for which |α − p/q| &lt; q<sup>−μ</sup> has infinitely many solutions. It is at least 2 for every
           irrational, by Dirichlet’s theorem; it is exactly 2 for every algebraic irrational, by Roth’s; it is 2 for almost every real number, by
           Khintchine’s; and it is infinite for Liouville numbers. For the famous constants it is usually unknown, and the best one can do is an upper
           bound, called an irrationality measure.
@@ -79,7 +79,7 @@ export default function IrrationalityMeasuresPage() {
         <DeepDive title="How a measure is proved, and the 2026 claims" accentColor="teal">
           <p>
             Almost every irrationality measure is proved the same way. Construct integers bₙ and aₙ (or a sequence of linear forms bₙα − aₙ) that are
-            not zero but are very small, with |bₙα − aₙ| ≈ e^(−λn), while bₙ ≈ e^(κn) after clearing denominators. If this works, then μ(α) ≤ 1 + κ/λ.
+            not zero but are very small, with |bₙα − aₙ| ≈ e<sup>−λn</sup>, while bₙ ≈ e<sup>κn</sup> after clearing denominators. If this works, then μ(α) ≤ 1 + κ/λ.
             Apéry’s construction for ζ(3) gives κ = 4 log(1 + √2) + 3 and λ = 4 log(1 + √2) − 3, so μ(ζ(3)) ≤ 13.42; Rhin and Viola (2001) got 5.514 by
             choosing the integrals more cleverly and exploiting a group of symmetries that removes common factors. For π the constructions go back to Mahler
             (1953) and pass through Hata (1993) and Salikhov (2008) to Zeilberger and Zudilin (2020), 7.103205334137.
@@ -119,10 +119,10 @@ export default function IrrationalityMeasuresPage() {
             Cohen, Hendrik Lenstra and Alf van der Poorten checked it within weeks, and van der Poorten’s account, “A proof that Euler missed” (Mathematical
             Intelligencer, 1979), made it famous. The ingredients fit on a page. The recurrence n³uₙ = (34n³ − 51n² + 27n − 5)uₙ₋₁ − (n − 1)³uₙ₋₂ has two
             solutions: bₙ = Σₖ C(n, k)²·C(n + k, k)², which are integers, and aₙ, with 2dₙ³aₙ an integer, where dₙ = lcm(1, 2, …, n). Both grow like (1 +
-            √2)^(4n), and bₙζ(3) − aₙ shrinks like (1 + √2)^(−4n).
+            √2)<sup>4n</sup>, and bₙζ(3) − aₙ shrinks like (1 + √2)<sup>−4n</sup>.
           </p>
           <p>
-            By the prime number theorem dₙ = e^(n + o(n)), so the integer combination 2dₙ³(bₙζ(3) − aₙ) has size about e^(3n)·(1 + √2)^(−4n) = (e³ / 33.97)^n,
+            By the prime number theorem dₙ = e<sup>n + o(n)</sup>, so the integer combination 2dₙ³(bₙζ(3) − aₙ) has size about e<sup>3n</sup>·(1 + √2)<sup>−4n</sup> = (e³ / 33.97)<sup>n</sup>,
             which tends to 0 since e³ ≈ 20.09. It is never zero. If ζ(3) = P/Q, each combination would be an integer divided by Q, nonzero, hence at least
             1/Q in size, which a sequence tending to 0 cannot stay above. So ζ(3) is irrational. Whether ζ(5), ζ(7), … are irrational is still unknown;
             Tanguy Rivoal (2000) showed that infinitely many of the odd zeta values are, and Wadim Zudilin (2001) that at least one of ζ(5), ζ(7), ζ(9),

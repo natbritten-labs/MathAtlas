@@ -76,20 +76,20 @@ export function LiouvilleConstant() {
         <LabeledSlider label="truncation k" min={1} max={K_MAX} value={k} onValueChange={setK} />
         <LabeledSlider label="degree d to rule out" min={2} max={K_MAX} value={d} onValueChange={setD} />
         <Legend>
-          <Key colour={INK.convergent}>truncations that beat q^(−d)</Key>
+          <Key colour={INK.convergent}>truncations that beat q<sup>−d</sup></Key>
           <Key colour={INK.muted}>truncations that do not</Key>
           <Key colour={INK.bound} dashed>
             Liouville’s limit for degree d
           </Key>
         </Legend>
         <DemoCallout tone="emerald">
-          The truncation at k = {k} keeps the digits up to place {kDigits} and is wrong first at place {kNext}, so it is within about q^(−{k + 1}) of
+          The truncation at k = {k} keeps the digits up to place {kDigits} and is wrong first at place {kNext}, so it is within about q<sup>−{k + 1}</sup> of
           L. {firstBeat ? `From k = ${firstBeat.k} on, every truncation beats q^(−${d}), infinitely many fractions closer than Liouville’s theorem allows for degree ${d}.` : ''}{' '}
           So L is not algebraic of degree {d}. Slide d as high as you like: the dots always pass it, so L is not algebraic at all.
         </DemoCallout>
         <DemoNote>
-          The 1s sit at places 1, 2, 6, 24, 120, 720, … (k!). The exponents use −log|L − p/q| / log q, with the error 10^(−(k+1)!)·(1 + 10^(−(k+2)! + (k+1)!)
-          + …). For k ≤ 5 the error is also computed exactly, in BigInt, from L to {EXACT_DIGITS} digits.
+          The 1s sit at places 1, 2, 6, 24, 120, 720, … (k!). The exponents use −log|L − p/q| / log q, with the error 10<sup>−(k+1)!</sup>·(1 + 10<sup>−(k+2)! + (k+1)!</sup> + …).
+          For k ≤ 5 the error is also computed exactly, in BigInt, from L to {EXACT_DIGITS} digits.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

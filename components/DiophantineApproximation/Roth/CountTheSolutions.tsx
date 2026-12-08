@@ -70,7 +70,7 @@ export function CountTheSolutions() {
         <SolutionsCallout id={id} mu={mu} count={count} largestLog={largest?.log10q} L={L} />
         <DemoNote>
           {NUMBERS[id].label} is computed to {ROTH_DIGITS} certain digits. Below q = 2²⁰ every denominator is tried; above it only convergents can
-          satisfy |α − p/q| &lt; q^(−μ) &lt; 1/(2q²) (Legendre), and each one is judged exactly from the interval. Fractions are counted in lowest
+          satisfy |α − p/q| &lt; q<sup>−μ</sup> &lt; 1/(2q²) (Legendre), and each one is judged exactly from the interval. Fractions are counted in lowest
           terms.
         </DemoNote>
       </DemoControls>

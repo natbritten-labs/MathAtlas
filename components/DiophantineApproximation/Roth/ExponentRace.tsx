@@ -119,7 +119,7 @@ function RaceCallout({ year, d, value, id }: { year: number; d: number; value: n
     return (
       <DemoCallout>
         In {year}, the best known for degree {d} is Liouville’s exponent {d}. A Thue equation F(x, y) = m of degree {d} makes x/y approximate a root
-        to within about y^(−{d}), exactly the size Liouville allows, so his theorem cannot rule out infinitely many solutions. Slide past 1909.
+        to within about y<sup>−{d}</sup>, exactly the size Liouville allows, so his theorem cannot rule out infinitely many solutions. Slide past 1909.
       </DemoCallout>
     );
   }

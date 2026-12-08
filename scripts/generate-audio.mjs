@@ -1566,7 +1566,6 @@ const PRONUNCIATIONS = [
   ['\\bVoutier\\b', 'VOO-tee-ay'],
   ['\\bLov[áa]sz\\b', 'LOH-vahss'],
   ['\\bTzanakis\\b', 'tsah-NAH-kis'],
-  ['\\bde Weger\\b', 'duh VAY-ger'],
   ['\\bTeuli[ée]\\b', 'tuh-lee-AY'],
   ['\\bde Mathan\\b', 'duh mah-TAHN'],
   ['\\bSalikhov\\b', 'sah-LEE-khoff'],

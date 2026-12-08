@@ -127,7 +127,7 @@ export function PadicLittlewood() {
               : `For ${NUMBERS[id].label} the records keep falling here too, often at multiples of high powers of ${p}. Whether the product tends to 0 for every α is the open p-adic Littlewood conjecture.`}
         </DemoCallout>
         <DemoNote>
-          |q|_p = p^(−v) when p^v is the exact power of p dividing q, so multiples of high powers of p get a discount. The p-adic absolute value is
+          |q|<sub>p</sub> = p<sup>−v</sup> when p<sup>v</sup> is the exact power of p dividing q, so multiples of high powers of p get a discount. The p-adic absolute value is
           explained in the p-adic Numbers module.
         </DemoNote>
       </DemoControls>
