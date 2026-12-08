@@ -34,6 +34,15 @@ describe('isDemoInteraction', () => {
     expect(isDemoInteraction(element('<a href="/x"><svg></svg></a>', 'svg'))).toBe(false);
     expect(isDemoInteraction(null)).toBe(false);
   });
+
+  it('ignores disclosures and decorative icons, but not icons on buttons', () => {
+    expect(
+      isDemoInteraction(element('<details><summary>Go deeper <svg class="lucide"></svg></summary></details>', 'svg')),
+    ).toBe(false);
+    expect(isDemoInteraction(element('<p><svg class="lucide"><path></path></svg> Note</p>', 'path'))).toBe(false);
+    expect(isDemoInteraction(element('<button><svg class="lucide"></svg></button>', 'svg'))).toBe(true);
+    expect(isDemoInteraction(element('<svg class="chart"><circle></circle></svg>', 'circle'))).toBe(true);
+  });
 });
 
 describe('ModulePageLayout demo tracking', () => {

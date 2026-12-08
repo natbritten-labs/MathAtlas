@@ -39,10 +39,14 @@ const DEMO_CONTROL_SELECTOR = [
 
 /**
  * Whether a pointer or key event on `target` means someone is using a demo,
- * rather than selecting text or following a link.
+ * rather than selecting text, following a link or opening a "Go deeper"
+ * disclosure.
  */
 export function isDemoInteraction(target: EventTarget | null): boolean {
   if (!(target instanceof Element)) return false;
-  if (target.closest('a')) return false;
-  return target.closest(DEMO_CONTROL_SELECTOR) !== null;
+  if (target.closest('a, summary')) return false;
+  // Lucide icons are decoration, not demo SVGs: they count only inside a control.
+  const icon = target.closest('svg.lucide');
+  const from = icon ? icon.parentElement : target;
+  return from?.closest(DEMO_CONTROL_SELECTOR) != null;
 }
