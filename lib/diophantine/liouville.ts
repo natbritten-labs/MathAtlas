@@ -101,3 +101,36 @@ export function liouvilleRows(alpha: Interval, poly: readonly number[], fraction
     return { ...f, integer, log10scaled: log10err + d * log10Big(f.q) };
   });
 }
+
+/**
+ * An explicit constant c in Liouville’s inequality |α − p/q| ≥ c/q^d, valid for every p/q.
+ * If |α − p/q| < 1 the mean value theorem gives |f(p/q)| ≤ M·|α − p/q| with M = max |f′| on
+ * [α − 1, α + 1], and |f(p/q)| ≥ 1/q^d, so |α − p/q| ≥ 1/(M·q^d). M is bounded above by
+ * Σ i·|cᵢ|·(|α| + 1)^(i−1), and c = min(1, 1/M) also covers |α − p/q| ≥ 1.
+ */
+export function liouvilleConstant(poly: readonly number[], alpha: number): number {
+  const r = Math.abs(Number.isFinite(alpha) ? alpha : 0) + 1;
+  let M = 0;
+  for (let i = 1; i < poly.length; i++) M += i * Math.abs(poly[i]) * r ** (i - 1);
+  return M > 0 ? Math.min(1, 1 / M) : 1;
+}
+
+/**
+ * Σ_{k ≥ 1} 10^(−g(k)) to `digits` decimals, exactly: the digit string has a 1 in each place g(k).
+ * The terms beyond the last digit add less than a fifth of a unit, so [lo, lo + 1] is certain.
+ */
+export function liouvilleInterval(growth: Growth, digits: number): Interval {
+  const n = Math.max(10, Math.min(5000, Math.floor(Number.isFinite(digits) ? digits : 100)));
+  const s = digitsOf(growth, n);
+  return { lo: BigInt(s), hi: BigInt(s) + BigInt(1), scale: BigInt(10) ** BigInt(n) };
+}
+
+/** The k-th truncation Σ_{j ≤ k} 10^(−g(j)) as an exact fraction p/q with q = 10^g(k). */
+export function truncationFraction(growth: Growth, k: number): Fraction {
+  const g = GROWTHS[growth].g;
+  const kk = Math.max(1, Math.min(8, Math.floor(Number.isFinite(k) ? k : 1)));
+  const top = g(kk);
+  let p = ZERO;
+  for (let j = 1; j <= kk; j++) p += BigInt(10) ** BigInt(top - g(j));
+  return { p, q: BigInt(10) ** BigInt(top) };
+}
