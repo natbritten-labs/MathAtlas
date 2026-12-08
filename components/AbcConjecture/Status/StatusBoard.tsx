@@ -8,7 +8,7 @@ import { ABC_PAGES } from '@/lib/abc-conjecture-config';
 
 /** The state of the abc conjecture on one board, dated. Filter by kind and open a card for detail. */
 
-export const KIND_STYLE: Record<StatusKind, { colour: string; label: string }> = {
+const KIND_STYLE: Record<StatusKind, { colour: string; label: string }> = {
   open: { colour: '#fb7185', label: 'Open' },
   proved: { colour: '#34d399', label: 'Proved' },
   computed: { colour: '#fb923c', label: 'Computed' },

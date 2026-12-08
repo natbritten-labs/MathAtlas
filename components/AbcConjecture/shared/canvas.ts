@@ -22,7 +22,6 @@ export {
   drawCurve,
   label,
   makePlot,
-  MONO,
   pointerPos,
   useAnimationLoop,
   useCanvas,
@@ -66,7 +65,7 @@ export const PRIME_COLOURS: Record<number, string> = {
   29: '#818cf8',
 };
 
-export const BIG_PRIME = '#64748b';
+const BIG_PRIME = '#64748b';
 
 export function primeColour(p: number | bigint): string {
   const n = typeof p === 'bigint' ? (p <= BigInt(29) ? Number(p) : 31) : p;

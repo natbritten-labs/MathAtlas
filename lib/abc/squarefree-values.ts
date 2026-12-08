@@ -80,12 +80,6 @@ export function isSquarefreeNumber(m: number): boolean {
   return r * r !== m;
 }
 
-export interface SquarefreeCount {
-  /** n tested so far (1..tested). */
-  tested: number;
-  squarefree: number;
-}
-
 /** Count n in (from, to] with f(n) squarefree. */
 export function countSquarefreeValues(poly: SquarefreePolynomial, from: number, to: number): number {
   let count = 0;

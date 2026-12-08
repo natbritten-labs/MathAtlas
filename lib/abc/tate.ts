@@ -38,7 +38,7 @@ export function invariants([a1, a2, a3, a4, a6]: Weierstrass): Invariants {
 }
 
 /** v_p(n), with v_p(0) = Infinity. */
-export function valuation(n: bigint, p: bigint): number {
+function valuation(n: bigint, p: bigint): number {
   if (n === ZERO) return Number.POSITIVE_INFINITY;
   let v = 0;
   n = abs(n);
@@ -74,7 +74,7 @@ function rootsMod(coeffs: readonly bigint[], p: bigint): bigint[] {
   return out;
 }
 
-export type Kodaira =
+type Kodaira =
   | 'I0'
   | `I${number}`
   | 'II'
@@ -86,7 +86,7 @@ export type Kodaira =
   | 'III*'
   | 'II*';
 
-export type ReductionKind = 'good' | 'split multiplicative' | 'non-split multiplicative' | 'additive';
+type ReductionKind = 'good' | 'split multiplicative' | 'non-split multiplicative' | 'additive';
 
 export interface LocalData {
   p: bigint;

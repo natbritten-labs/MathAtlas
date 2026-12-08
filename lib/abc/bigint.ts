@@ -79,10 +79,6 @@ export function iroot(n: bigint, k: number): bigint {
   return x;
 }
 
-export function isqrt(n: bigint): bigint {
-  return iroot(n, 2);
-}
-
 /**
  * The largest k ≥ 2 with n = m^k, as { base, exponent }, or null when n is not a perfect power.
  * Works for n ≥ 2.

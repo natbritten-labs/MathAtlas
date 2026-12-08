@@ -8,7 +8,7 @@
 import { POWERFUL_CONSTANT, radicalSieve, powerfulNumbers } from './radical';
 
 /** ζ(2/3)/ζ(2) ≈ −1.48795, the Bateman–Grosswald second coefficient (ζ(2/3) ≈ −2.4475807). */
-export const POWERFUL_SECOND = -1.4879506635322568;
+const POWERFUL_SECOND = -1.4879506635322568;
 
 export const MAX_POWERFUL_N = 1_000_000;
 

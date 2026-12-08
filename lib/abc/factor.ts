@@ -66,14 +66,6 @@ export function isProbablePrime(n: bigint): boolean {
   return true;
 }
 
-export function isPrimeNumber(n: number): boolean {
-  if (n < 2 || !Number.isInteger(n)) return false;
-  if (n < 4) return true;
-  if (n % 2 === 0 || n % 3 === 0) return false;
-  for (let i = 5; i * i <= n; i += 6) if (n % i === 0 || n % (i + 2) === 0) return false;
-  return true;
-}
-
 /** One non-trivial factor of the odd composite n by Brent's rho, or null if the budget runs out. */
 function rho(n: bigint, budget: number): bigint | null {
   if (n % TWO === ZERO) return TWO;

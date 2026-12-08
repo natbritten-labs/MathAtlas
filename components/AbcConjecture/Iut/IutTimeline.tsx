@@ -9,7 +9,7 @@ import { IUT_EVENTS, SIDE_LABELS, type Side } from '@/lib/abc/iut';
  * it with its source; switch the parties on and off.
  */
 
-export const SIDE_COLOURS: Record<Side, string> = {
+const SIDE_COLOURS: Record<Side, string> = {
   kyoto: '#fbbf24',
   critics: '#38bdf8',
   independent: '#94a3b8',

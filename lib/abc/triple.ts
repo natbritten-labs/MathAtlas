@@ -54,11 +54,6 @@ export function analyseTriple(a: bigint, b: bigint): TripleAnalysis {
   };
 }
 
-/** Quality of a triple whose radical is already known. */
-export function qualityOf(c: bigint, radical: bigint): number {
-  return ln(c) / ln(radical);
-}
-
 /** Parse a factorisation written like “2^8*3^22*5^4” or “19*1307” into prime powers (not checked for primality). */
 export function parseFactorString(s: string): PrimePower[] {
   const map = new Map<bigint, number>();
@@ -101,7 +96,7 @@ const SUP: Record<string, string> = {
   '9': '⁹',
 };
 
-export function superscript(n: number): string {
+function superscript(n: number): string {
   return String(n)
     .split('')
     .map((d) => SUP[d] ?? d)

@@ -43,10 +43,6 @@ export function partialRadicalSieve(N: number, upTo: number): Uint32Array {
   return r;
 }
 
-export function isSquarefreeFromRad(n: number, radN: number): boolean {
-  return n === radN;
-}
-
 /** n is powerful when every prime dividing it divides it at least twice: 1, 4, 8, 9, 16, 25, 27, 32, 36, … */
 export function powerfulNumbers(N: number, radTable: Uint32Array = radicalSieve(N)): number[] {
   const out: number[] = [];

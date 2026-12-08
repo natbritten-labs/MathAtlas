@@ -265,7 +265,7 @@ const ROWS: readonly Row[] = [
 ];
 
 /** Who the initials in the list stand for (from the same page). */
-export const FINDERS: Record<string, string> = {
+const FINDERS: Record<string, string> = {
   AN: 'Abderrahmane Nitaj',
   AR: 'Andrej Rosenheinrich',
   BdW: 'Benne de Weger',

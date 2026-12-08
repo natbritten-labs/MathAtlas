@@ -41,5 +41,3 @@ export const HIT_COUNTS: readonly HitCountRow[] = [
   { exponent: 18, counts: [14482065, 2352105, 449194, 24013, 1843, 160] },
 ];
 
-/** ABC@Home kept going past 10^18 until 2015 and found 9,345,651 more triples with 10^18 ≤ c < 2^63 (de Smit’s page). */
-export const TRIPLES_BEYOND_1E18 = 9_345_651;

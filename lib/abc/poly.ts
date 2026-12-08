@@ -14,7 +14,7 @@
  */
 import { ONE, ZERO, abs, gcd } from './bigint';
 
-export interface Frac {
+interface Frac {
   n: bigint;
   d: bigint;
 }
@@ -24,7 +24,7 @@ export type Poly = Frac[];
 /** Largest degree any parsed or computed polynomial may reach, so that typing t^999999 cannot hang the page. */
 export const MAX_DEGREE = 240;
 
-export function frac(n: bigint | number, d: bigint | number = 1): Frac {
+function frac(n: bigint | number, d: bigint | number = 1): Frac {
   let N = typeof n === 'bigint' ? n : BigInt(n);
   let D = typeof d === 'bigint' ? d : BigInt(d);
   if (D === ZERO) throw new RangeError('division by zero');
@@ -38,16 +38,16 @@ export function frac(n: bigint | number, d: bigint | number = 1): Frac {
 
 const F0 = { n: ZERO, d: ONE };
 
-export function fAdd(x: Frac, y: Frac): Frac {
+function fAdd(x: Frac, y: Frac): Frac {
   return frac(x.n * y.d + y.n * x.d, x.d * y.d);
 }
-export function fSub(x: Frac, y: Frac): Frac {
+function fSub(x: Frac, y: Frac): Frac {
   return frac(x.n * y.d - y.n * x.d, x.d * y.d);
 }
-export function fMul(x: Frac, y: Frac): Frac {
+function fMul(x: Frac, y: Frac): Frac {
   return frac(x.n * y.n, x.d * y.d);
 }
-export function fDiv(x: Frac, y: Frac): Frac {
+function fDiv(x: Frac, y: Frac): Frac {
   return frac(x.n * y.d, x.d * y.n);
 }
 const isZero = (x: Frac) => x.n === ZERO;
@@ -67,25 +67,21 @@ export function degree(p: Poly): number {
   return p.length - 1; // −1 for the zero polynomial
 }
 
-export function isZeroPoly(p: Poly): boolean {
-  return p.length === 0;
-}
-
 export function add(p: Poly, q: Poly): Poly {
   const out: Poly = [];
   for (let i = 0; i < Math.max(p.length, q.length); i++) out.push(fAdd(p[i] ?? F0, q[i] ?? F0));
   return trim(out);
 }
 
-export function neg(p: Poly): Poly {
+function neg(p: Poly): Poly {
   return p.map((c) => ({ n: -c.n, d: c.d }));
 }
 
-export function sub(p: Poly, q: Poly): Poly {
+function sub(p: Poly, q: Poly): Poly {
   return add(p, neg(q));
 }
 
-export function scale(p: Poly, k: Frac): Poly {
+function scale(p: Poly, k: Frac): Poly {
   return trim(p.map((c) => fMul(c, k)));
 }
 
@@ -136,7 +132,7 @@ export function divmod(p: Poly, q: Poly): { quotient: Poly; remainder: Poly } {
   return { quotient: trim(quotient), remainder: r };
 }
 
-export function monic(p: Poly): Poly {
+function monic(p: Poly): Poly {
   if (!p.length) return p;
   return scale(p, fDiv(frac(1), p[p.length - 1]));
 }
@@ -158,7 +154,7 @@ export function equal(p: Poly, q: Poly): boolean {
 }
 
 /** The squarefree part f / gcd(f, f′): the product of (t − r) over the distinct roots r, times a constant. */
-export function squarefreePart(f: Poly): Poly {
+function squarefreePart(f: Poly): Poly {
   if (degree(f) <= 0) return f.length ? [frac(1)] : [];
   return divmod(f, polyGcd(f, derivative(f))).quotient;
 }

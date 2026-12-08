@@ -19,7 +19,7 @@ export const MAX_K = 14;
 /** Factors x^(2^j) + 1 with j above this are not attempted (they have hundreds of digits). */
 export const MAX_FACTOR_J = 8;
 /** Rho budget per factor; enough for every factor with j ≤ 5 and several beyond. */
-export const FACTOR_BUDGET = 150_000;
+const FACTOR_BUDGET = 150_000;
 
 function v2Number(n: number): number {
   let v = 0;
