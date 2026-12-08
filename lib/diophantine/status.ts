@@ -6,13 +6,15 @@
  * and the announcement of 7 December 2026.
  *
  * The December 2026 announcement. On 7 December 2026 Levent Alpöge (Anthropic) announced on X that
- * he and a colleague, working with Claude, had proofs of a list of results that includes effective
- * versions of Roth’s theorem, Ridout’s theorem and Schmidt’s subspace theorem. The public material
+ * he and a colleague, working with Claude, had proofs of a list of results including the abc
+ * conjecture over number fields, an effective Roth’s theorem and an effective Mordell conjecture
+ * (as reported by news coverage; the post itself was not read). The public material
  * is an archive of Lean files holding theorem statements only, downloaded from
  * https://alpo.ge/statements_only.tar.gz (SHA-256 8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796,
  * the same archive the abc Conjecture module records in lib/abc/status.ts) and read on
  * 8 December 2026. Each file ends `theorem statement : Statement := sorry`: the proofs are not
- * public, so nothing can be checked. The three files used here are EffectiveRoth.lean (29 lines),
+ * public, so nothing can be checked. Besides Roth, the archive states effective versions of Ridout’s
+ * theorem and Schmidt’s subspace theorem. The three files used here are EffectiveRoth.lean (29 lines),
  * EffectiveRidout.lean (55 lines) and EffectiveSubspace.lean (77 lines); the explicit thresholds
  * below are transcribed from them. Contrast: on 20 November 2026 Alpöge released a proof of the
  * Riemann hypothesis as complete Lean code, which the Lean FRO and the Mathlib Initiative jointly
@@ -121,7 +123,7 @@ export const STATUS_BOARD: readonly StatusItem[] = [
     title: 'Announced: effective Roth, Ridout and subspace, with Claude',
     kind: 'claimed',
     summary: 'Announced 7 December 2026; Lean statements only, every proof is sorry. Unverified.',
-    detail: 'Levent Alpöge (Anthropic) announced proofs, made with Claude, of a list of results including effective versions of all three theorems, with explicit (enormous) bounds. The released Lean files state the theorems and contain no proofs, so nothing can be checked yet. His Riemann hypothesis proof of November 2026 came as complete Lean code and was certified the next day; this one has not been.',
+    detail: 'Levent Alpöge (Anthropic) announced proofs, made with Claude, of a list of results including an effective Roth’s theorem. The released archive of Lean statements also contains effective versions of Ridout’s theorem and the subspace theorem, with explicit (enormous) bounds, and no proofs, so nothing can be checked yet. His Riemann hypothesis proof of November 2026 came as complete Lean code and was certified the next day; this one has not been.',
     source: 'Announcement on X, 7 December 2026; statements archive at alpo.ge, read 8 December 2026',
   },
 ];

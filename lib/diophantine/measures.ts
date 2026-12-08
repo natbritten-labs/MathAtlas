@@ -10,6 +10,8 @@
  *  - e: μ(e) = 2, from Euler’s continued fraction (see Borwein and Borwein, Pi and the AGM, 1987).
  *  - π: Zeilberger and Zudilin, Moscow J. Combin. Number Theory 9 (2020), arXiv:1912.06345.
  *  - π² (equivalently ζ(2)): Zudilin, Ann. Math. Québec 38 (2014), arXiv:1310.1526.
+ *  - History of the bound for π: Mahler (1953), Mignotte (1974; 20.6 for every q), Chudnovsky (1982),
+ *    Hata (1993), Salikhov (2008), as listed by MathWorld’s Irrationality Measure page.
  *  - log 2: Marcovecchio, Acta Arith. 139 (2009).
  *  - log 3: Bondareva, Luchin and Salikhov, Chebyshevskii Sb. 19 (2018), via MathWorld.
  *  - ζ(3): Rhin and Viola, Acta Arith. 97 (2001).
@@ -52,11 +54,11 @@ export const MEASURES: readonly MeasureRecord[] = [
   {
     id: 'pi2',
     label: 'π²',
-    refereed: 5.09541178,
+    refereed: 5.09541179,
     refereedWho: 'Zudilin',
     refereedYear: 2014,
     exact: false,
-    claim: { value: 5.0193784, exact: false, who: 'Niedbala Giraudin', date: '2026-10-02', note: 'Preprint, arXiv:2610.02912. MathWorld lists smaller announced bounds, down to 4.589897 (November 2026).' },
+    claim: { value: 5.0193784, exact: false, who: 'Niedbala Giraudin', date: '2026-10-02', note: 'Preprint, arXiv:2610.02912 (for ζ(2) = π²/6, which has the same exponent as π²). MathWorld lists smaller announced bounds, down to 4.589897 (Casper, 25 November 2026).' },
   },
   {
     id: 'log2',
@@ -83,15 +85,16 @@ export const MEASURES: readonly MeasureRecord[] = [
     refereedWho: 'Rhin and Viola',
     refereedYear: 2001,
     exact: false,
-    claim: { value: 5.51388, exact: false, who: 'Niedbala Giraudin', date: '2026-09-30', note: 'Preprint, arXiv:2609.26980. MathWorld lists a smaller announced bound, 4.612066287644 (December 2026), with formal verification under way.' },
+    claim: { value: 5.51388, exact: false, who: 'Niedbala Giraudin', date: '2026-09-30', note: 'Preprint, arXiv:2609.26980. MathWorld lists a smaller announced bound, 4.612066287644 (Davidson and Raja, 2 December 2026), with formal verification under way.' },
   },
 ];
 
 /** The history of the bound for π: [year, bound, who]. */
 export const PI_HISTORY: readonly [number, number, string][] = [
   [1953, 42, 'Mahler'],
-  [1974, 20, 'Mignotte'],
-  [1993, 8.0161, 'Hata'],
+  [1974, 20.6, 'Mignotte'],
+  [1982, 19.8899, 'Chudnovsky'],
+  [1993, 8.016045, 'Hata'],
   [2008, 7.606308, 'Salikhov'],
   [2020, 7.103205334137, 'Zeilberger–Zudilin'],
 ];
