@@ -84,6 +84,7 @@ import { LEMONS_AND_SIGNALS_PAGES } from './lemons-and-signals-config';
 import { CYCLES_AND_CHAOS_PAGES } from './cycles-and-chaos-config';
 import { MACROECONOMICS_PAGES } from './macroeconomics-config';
 import { ABC_PAGES } from './abc-conjecture-config';
+import { TWIN_PRIMES_PAGES } from './twin-primes-config';
 
 /**
  * The math module registry: the single source of truth for which modules
@@ -1659,6 +1660,24 @@ export const MATH_MODULES = [
       'Wieferich prime search, proved bounds on a log scale, and the exceptional set counted against recent theorems',
     ],
     pages: ABC_PAGES,
+  },
+  {
+    id: 'twin-primes',
+    title: 'Twin Primes',
+    description: 'Primes two apart and the conjecture that they never run out \u2014 counting twins against Hardy\u2013Littlewood, the twin prime constant, Brun\u2019s constant, sieves and the parity problem, Chen\u2019s theorem, admissible tuples, Zhang and Maynard\u2013Tao, gaps large and small, record twins, function fields and where it stands',
+    longDescription:
+      'Light up the twin primes and see why they sit at 6n \u00b1 1, count them live to a hundred million against the Hardy\u2013Littlewood prediction and the published counts to 10\u00b9\u2079, build the twin prime constant from local factors, '
+      + 'sum Brun\u2019s constant and meet the Pentium bug, run the sieves and watch the parity problem stop them, find Chen primes, check admissible tuples, follow Zhang\u2019s 70 million down to 246 with a live variational problem, '
+      + 'chart gaps and jumping champions, test record candidates in BigInt, count twin polynomials over finite fields, and see the 2026 claims of 240, 212 and 186.',
+    accentColor: 'purple',
+    features: [
+      'Every twin pair up to 10\u2078 counted live, matching the published counts, against Hardy\u2013Littlewood to 10\u00b9\u2079',
+      'The twin prime constant built from local factors, and Brun\u2019s constant summed and extrapolated',
+      'Sieves, the parity problem and Chen primes, each computed in the browser',
+      'Admissibility checks for the width-246 tuple and the 2026 tuples, and a live Maynard variational problem',
+      'Proth and Lucas\u2013Lehmer\u2013Riesel tests in BigInt, and twin irreducible polynomials over finite fields',
+    ],
+    pages: TWIN_PRIMES_PAGES,
   },
 ] as const satisfies readonly MathModule[];
 
