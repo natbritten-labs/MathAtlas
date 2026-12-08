@@ -13,6 +13,7 @@
  */
 import { cfOfInterval } from './cf';
 import { pow10, type Interval } from './real';
+import { totients } from './farey';
 
 export const KHINCHIN = 2.6854520010653064;
 export const LEVY = Math.PI ** 2 / (12 * Math.LN2);
@@ -35,7 +36,7 @@ export function seededRandom(seed: number): () => number {
 }
 
 /** A uniformly random number in (0, 1) to `digits` decimals, as an interval of width 10^(−digits). */
-export function randomReal(rand: () => number, digits: number): Interval {
+function randomReal(rand: () => number, digits: number): Interval {
   let s = '';
   while (s.length < digits) s += Math.floor(rand() * 1e9).toString().padStart(9, '0');
   const lo = BigInt(s.slice(0, digits));
@@ -54,26 +55,7 @@ export function sampleContinuedFractions(seed: number, count: number, digits = 8
   const rand = seededRandom(seed);
   const n = Math.max(1, Math.min(4000, Math.floor(Number.isFinite(count) ? count : 1)));
   const out: MetricSample[] = [];
-  for (let i = 0; i < n; i++) {
-    const cf = cfOfInterval(randomReal(rand, digits)).slice(1);
-    const terms: number[] = [];
-    const logQ: number[] = [];
-    let qPrev = 0;
-    let q = 1;
-    let shift = 0; // log of the rescaling applied to keep q in double range
-    for (const t of cf) {
-      const a = Number(t);
-      terms.push(a);
-      [qPrev, q] = [q, a * q + qPrev];
-      if (q > 1e200) {
-        q /= 1e200;
-        qPrev /= 1e200;
-        shift += 200 * Math.LN10;
-      }
-      logQ.push(Math.log(q) + shift);
-    }
-    out.push({ terms, logQ });
-  }
+  for (let i = 0; i < n; i++) out.push(sampleOne(randomReal(rand, digits)));
   return out;
 }
 
@@ -177,4 +159,91 @@ export function expectedCount(psi: (q: number) => number, Q: number): number {
   const n = Math.max(1, Math.min(1_000_000, Math.floor(Q)));
   for (let q = 1; q <= n; q++) s += 2 * Math.min(psi(q), 0.5);
   return s;
+}
+
+/**
+ * A stream of random continued fractions, one per call, for sampling in chunks between frames.
+ * Same numbers as sampleContinuedFractions with the same seed and digits.
+ */
+export function createSampler(seed: number, digits = 80): () => MetricSample {
+  const rand = seededRandom(seed);
+  const d = Math.max(20, Math.min(2000, Math.floor(Number.isFinite(digits) ? digits : 80)));
+  return () => sampleOne(randomReal(rand, d));
+}
+
+/** The partial quotients a₁, a₂, … and log qₙ of a number given as an interval (a₀ dropped). */
+export function sampleOne(x: Interval): MetricSample {
+  const cf = cfOfInterval(x).slice(1);
+  const terms: number[] = [];
+  const logQ: number[] = [];
+  let qPrev = 0;
+  let q = 1;
+  let shift = 0;
+  for (const t of cf) {
+    const a = Number(t);
+    terms.push(a);
+    [qPrev, q] = [q, a * q + qPrev];
+    if (q > 1e200) {
+      q /= 1e200;
+      qPrev /= 1e200;
+      shift += 200 * Math.LN10;
+    }
+    logQ.push(Math.log(q) + shift);
+  }
+  return { terms, logQ };
+}
+
+/** Σ_{q ≤ Q} 2ψ(q)·φ(q)/q: the expected number of reduced solutions p/q, as in Duffin–Schaeffer. */
+export function expectedReducedCount(psi: (q: number) => number, Q: number): number {
+  const n = Math.max(1, Math.min(1_000_000, Math.floor(Number.isFinite(Q) ? Q : 1)));
+  const phi = totients(n);
+  let s = 0;
+  for (let q = 1; q <= n; q++) s += 2 * Math.min(psi(q), 0.5) * (phi[q] / q);
+  return s;
+}
+
+/** Running geometric mean of a list of partial quotients, after each term. */
+export function runningGeometricMean(terms: readonly number[]): number[] {
+  const out: number[] = [];
+  let s = 0;
+  terms.forEach((a, i) => {
+    s += Math.log(a);
+    out.push(Math.exp(s / (i + 1)));
+  });
+  return out;
+}
+
+/**
+ * The expected count Σ_{q ≤ x} 2ψ(q) (times φ(q)/q when `reduced`) at each checkpoint x, in one
+ * pass. Checkpoints must be increasing; they are capped at 10⁶.
+ */
+export function expectedCurve(psi: (q: number) => number, checkpoints: readonly number[], reduced = false): number[] {
+  const cps = checkpoints.map((c) => Math.max(1, Math.min(1_000_000, Math.floor(Number.isFinite(c) ? c : 1))));
+  const n = cps.length ? Math.max(...cps) : 1;
+  const phi = reduced ? totients(n) : null;
+  const out: number[] = [];
+  let s = 0;
+  let ci = 0;
+  for (let q = 1; q <= n && ci < cps.length; q++) {
+    s += 2 * Math.min(psi(q), 0.5) * (phi ? phi[q] / q : 1);
+    while (ci < cps.length && cps[ci] <= q) {
+      out.push(s);
+      ci++;
+    }
+  }
+  while (out.length < cps.length) out.push(s);
+  return out;
+}
+
+/** About `count` checkpoints spaced evenly in log q from 10 to Q. */
+export function logCheckpoints(Q: number, count = 24): number[] {
+  const n = Math.max(10, Math.min(1_000_000, Math.floor(Number.isFinite(Q) ? Q : 10)));
+  const k = Math.max(2, Math.min(200, Math.floor(count)));
+  const out: number[] = [];
+  for (let i = 0; i < k; i++) {
+    const c = Math.round(10 ** (1 + ((Math.log10(n) - 1) * i) / (k - 1)));
+    if (!out.length || c > out[out.length - 1]) out.push(c);
+  }
+  out[out.length - 1] = n;
+  return out;
 }
