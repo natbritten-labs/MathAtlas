@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { GEOMETRY_PAGES, getTotalGeometryDemos } from '@/lib/geometry-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { GeometryIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Geometry and Trigonometry | MathAtlas',
@@ -43,18 +44,7 @@ export const metadata: Metadata = {
     'parallel postulate',
     'non-Euclidean geometry',
   ],
-  openGraph: {
-    title: 'Geometry and Trigonometry - Euclid’s Plane, Circles and Triangles',
-    description:
-      'Construct with straightedge and compass, slide the pieces of Pythagoras’ theorem, unroll the unit circle into a sine wave and measure the Earth from a shadow.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Geometry and Trigonometry - Euclid’s Plane, Circles and Triangles',
-    description: 'From straightedge and compass to sine waves, conic sections and the parallel postulate.',
-  },
+  ...moduleShareMetadata('geometry'),
 };
 
 export default function GeometryOverview() {

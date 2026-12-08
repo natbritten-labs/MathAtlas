@@ -6,6 +6,7 @@ import {
 } from '@/lib/logic-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { LogicIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Mathematical Logic | MathAtlas',
@@ -22,19 +23,7 @@ export const metadata: Metadata = {
     'SAT solver',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Mathematical Logic - Interactive Learning',
-    description:
-      'Explore Mathematical Logic through interactive demonstrations featuring truth tables, proof trees, and SAT solvers.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Mathematical Logic - Interactive Learning',
-    description:
-      'Master logic through stunning visualizations: truth tables, Karnaugh maps, and Godel numbering.',
-  },
+  ...moduleShareMetadata('logic'),
 };
 
 export default function LogicOverview() {

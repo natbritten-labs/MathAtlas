@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { BSD_PAGES, getTotalBsdDemos } from '@/lib/birch-swinnerton-dyer-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { BsdIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Birch and Swinnerton-Dyer | MathAtlas',
@@ -35,18 +36,7 @@ export const metadata: Metadata = {
     'Kolyvagin',
     'Bhargava–Shankar',
   ],
-  openGraph: {
-    title: 'Birch and Swinnerton-Dyer - Counting the Points on a Curve',
-    description:
-      'Add points by chords and tangents, count them modulo primes, build the L-function, compute every term of the formula and watch Sha come out a perfect square, then see what is proved and what is open.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Birch and Swinnerton-Dyer - Counting the Points on a Curve',
-    description: 'The Millennium problem about rational points on elliptic curves, computed live.',
-  },
+  ...moduleShareMetadata('birch-swinnerton-dyer'),
 };
 
 export default function BsdOverview() {

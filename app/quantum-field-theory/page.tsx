@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { QFT_PAGES, getTotalQftDemos } from '@/lib/quantum-field-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { QFTIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Quantum Field Theory | MathAtlas',
@@ -34,18 +35,7 @@ export const metadata: Metadata = {
     'Hawking radiation',
     'effective field theory',
   ],
-  openGraph: {
-    title: 'Quantum Field Theory - The Machinery Behind the Standard Model',
-    description:
-      'Sample the vacuum, sum over paths, generate Feynman diagrams, renormalise an infinity and simulate a gauge theory until it confines.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Quantum Field Theory - The Machinery Behind the Standard Model',
-    description: 'The most precise theory in science, rebuilt from oscillators, random paths and a lattice.',
-  },
+  ...moduleShareMetadata('quantum-field-theory'),
 };
 
 export default function QuantumFieldTheoryOverview() {

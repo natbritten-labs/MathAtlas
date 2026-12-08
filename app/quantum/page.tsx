@@ -6,6 +6,7 @@ import {
 } from '@/lib/quantum-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { QuantumIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Quantum Mechanics & Computing | MathAtlas',
@@ -22,19 +23,7 @@ export const metadata: Metadata = {
     'qubit',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Quantum Mechanics & Computing - Interactive Learning',
-    description:
-      'Explore quantum mechanics and computing through interactive simulations and visualizations.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Quantum Mechanics & Computing - Interactive Learning',
-    description:
-      'Build quantum circuits, explore the Bloch sphere, and run Grover\'s search algorithm interactively.',
-  },
+  ...moduleShareMetadata('quantum'),
 };
 
 export default function QuantumOverview() {

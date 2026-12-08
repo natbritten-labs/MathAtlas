@@ -6,6 +6,7 @@ import {
 } from '@/lib/representation-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { RepresentationTheoryIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Representation Theory | MathAtlas',
@@ -21,19 +22,7 @@ export const metadata: Metadata = {
     'symmetric group',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Representation Theory - Interactive Learning',
-    description:
-      'Explore Representation Theory through interactive demonstrations featuring character tables, symmetry animations, and Young tableaux.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Representation Theory - Interactive Learning',
-    description:
-      'Master Representation Theory through stunning visualizations: character tables, irreducible decomposition, and Young tableaux.',
-  },
+  ...moduleShareMetadata('representation-theory'),
 };
 
 export default function RepresentationTheoryOverview() {

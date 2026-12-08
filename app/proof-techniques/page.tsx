@@ -6,6 +6,7 @@ import {
 } from '@/lib/proof-techniques-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { ProofTechniquesIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Proof Techniques | MathAtlas',
@@ -19,19 +20,7 @@ export const metadata: Metadata = {
     'discrete mathematics',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Proof Techniques - Interactive Learning',
-    description:
-      'Master proof techniques through interactive demonstrations. From the Pigeonhole Principle to advanced arguments.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Proof Techniques - Interactive Learning',
-    description:
-      'Learn mathematical proof techniques through interactive visualization and hands-on exploration.',
-  },
+  ...moduleShareMetadata('proof-techniques'),
 };
 
 export default function ProofTechniquesOverview() {

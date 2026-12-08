@@ -6,6 +6,7 @@ import {
 } from '@/lib/electromagnetism-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { ElectromagnetismIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Electromagnetism | MathAtlas',
@@ -21,17 +22,7 @@ export const metadata: Metadata = {
     'Faraday law',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Electromagnetism - Interactive Learning',
-    description: "Explore electromagnetism through interactive demonstrations: field lines, Maxwell's equations, and wave propagation.",
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Electromagnetism - Interactive Learning',
-    description: "Master electromagnetism: field visualizations, Faraday's induction, and polarization.",
-  },
+  ...moduleShareMetadata('electromagnetism'),
 };
 
 export default function ElectromagnetismOverview() {

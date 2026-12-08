@@ -7,6 +7,7 @@ import {
 } from '@/lib/differential-geometry-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { DifferentialGeometryIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Differential Geometry | MathAtlas',
@@ -22,19 +23,7 @@ export const metadata: Metadata = {
     'Frenet frame',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Differential Geometry - Interactive Learning',
-    description:
-      `Explore Differential Geometry through ${moduleCountsText('differential-geometry')} featuring curvature-colored surfaces and animated geodesics.`,
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Differential Geometry - Interactive Learning',
-    description:
-      'Master Differential Geometry through 3D visualization: curves, surfaces, curvature, and geodesics.',
-  },
+  ...moduleShareMetadata('differential-geometry'),
 };
 
 export default function DifferentialGeometryOverview() {

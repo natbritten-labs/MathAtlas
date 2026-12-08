@@ -6,6 +6,7 @@ import {
 } from '@/lib/diff-equations-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { DiffEquationsIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Differential Equations | MathAtlas',
@@ -22,19 +23,7 @@ export const metadata: Metadata = {
     'stability',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Differential Equations - Interactive Learning',
-    description:
-      'Explore Differential Equations through interactive demonstrations featuring phase portraits, bifurcation diagrams, and chaotic attractors.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Differential Equations - Interactive Learning',
-    description:
-      'Master Differential Equations through stunning visualizations: direction fields, phase portraits, and chaos.',
-  },
+  ...moduleShareMetadata('diff-equations'),
 };
 
 export default function DiffEquationsOverview() {

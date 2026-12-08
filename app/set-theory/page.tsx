@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { SET_THEORY_PAGES, getTotalSetTheoryDemos } from '@/lib/set-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { SetTheoryIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Set Theory | MathAtlas',
@@ -35,18 +36,7 @@ export const metadata: Metadata = {
     'continuum hypothesis',
     'axiom of choice',
   ],
-  openGraph: {
-    title: 'Set Theory - Sets, Functions and the Sizes of Infinity',
-    description:
-      'Draw arrow diagrams and watch them classified, build partitions and Hasse diagrams, run Cantor’s diagonal argument, and count past infinity with ordinals.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Set Theory - Sets, Functions and the Sizes of Infinity',
-    description: 'Every example computed live on your own sets, from Venn regions to Goodstein sequences.',
-  },
+  ...moduleShareMetadata('set-theory'),
 };
 
 export default function SetTheoryOverview() {

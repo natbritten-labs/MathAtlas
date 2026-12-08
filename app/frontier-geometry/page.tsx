@@ -7,6 +7,7 @@ import {
 } from '@/lib/frontier-geometry-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { FrontierGeometryIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Frontier Geometry | MathAtlas',
@@ -28,19 +29,7 @@ export const metadata: Metadata = {
     'discrete geometry',
     'recent mathematics',
   ],
-  openGraph: {
-    title: 'Frontier Geometry - Shapes Discovered This Decade',
-    description:
-      'The unit distance counterexample, the Noperthedron, Gerver’s sofa, Kakeya sets and a 3D monotile — recent geometry you can turn over in your hands.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Frontier Geometry - Shapes Discovered This Decade',
-    description:
-      'Five problems that fell between 2024 and 2026, each one a shape you can play with.',
-  },
+  ...moduleShareMetadata('frontier-geometry'),
 };
 
 export default function FrontierGeometryOverview() {

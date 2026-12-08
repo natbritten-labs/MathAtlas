@@ -4,6 +4,7 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { TwinPrimesIcon } from '@/components/shared/ModuleIcons';
 import { TWIN_PRIMES_PAGES } from '@/lib/twin-primes-config';
 import { demoCount, getModule } from '@/lib/modules';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Twin Primes | MathAtlas',
@@ -35,18 +36,7 @@ export const metadata: Metadata = {
     'Cramér model',
     'Sawin–Shusterman',
   ],
-  openGraph: {
-    title: 'Twin Primes - Two Apart, Forever?',
-    description:
-      'Count twin primes live to a hundred million, build the twin prime constant, run the sieves that almost work, and follow the bound on prime gaps from 70 million to 246 and the claims of 2026.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Twin Primes - Two Apart, Forever?',
-    description: 'The twin prime conjecture, computed live in the browser.',
-  },
+  ...moduleShareMetadata('twin-primes'),
 };
 
 export default function TwinPrimesOverview() {

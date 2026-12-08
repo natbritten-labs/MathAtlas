@@ -6,6 +6,7 @@ import {
 } from '@/lib/fractals-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { FractalsIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Fractals & Chaos Theory | MathAtlas',
@@ -22,19 +23,7 @@ export const metadata: Metadata = {
     'Game of Life',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Fractals & Chaos Theory - Interactive Learning',
-    description:
-      'Explore Fractals and Chaos Theory through stunning GPU-accelerated visualizations and interactive demos.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Fractals & Chaos Theory - Interactive Learning',
-    description:
-      'Zoom infinitely into the Mandelbrot set, explore strange attractors, and discover emergent complexity.',
-  },
+  ...moduleShareMetadata('fractals'),
 };
 
 export default function FractalsOverview() {

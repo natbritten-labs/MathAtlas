@@ -12,33 +12,12 @@ import type { AccentColor } from '@/components/shared/ModulePageLayout';
 import { MATH_MODULES, moduleRoute } from '@/lib/modules';
 import { isModuleEnabled } from '@/lib/feature-flags';
 import { SOURCE_URL } from '@/lib/site-url';
+import { SITE_DESCRIPTION, siteShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Interactive Math Learning | MathAtlas',
-  description:
-    'Learn advanced mathematics through interactive visualizations and hands-on exploration. Modules on Group Theory, Galois Theory, Complex Analysis, and more.',
-  keywords: [
-    'mathematics',
-    'interactive learning',
-    'group theory',
-    'galois theory',
-    'complex analysis',
-    'abstract algebra',
-    'educational platform',
-    'math visualization',
-  ],
-  openGraph: {
-    title: 'Interactive Math Learning',
-    description:
-      'Learn advanced mathematics through interactive visualizations and hands-on exploration.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Interactive Math Learning',
-    description: 'Learn advanced mathematics through interactive visualizations',
-  },
+  description: SITE_DESCRIPTION,
+  ...siteShareMetadata(),
 };
 
 // Full class names, so Tailwind can see them.

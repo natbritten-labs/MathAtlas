@@ -4,11 +4,13 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { ConsumerChoiceIcon } from '@/components/shared/ModuleIcons';
 import { CONSUMER_CHOICE_PAGES } from '@/lib/consumer-choice-config';
 import { demoCount, getModule } from '@/lib/modules';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Consumer Choice | MathAtlas',
   description:
     'Interactive consumer theory: budget constraints, indifference curves, the optimal bundle, income and substitution effects, and deriving demand.',
+  ...moduleShareMetadata('consumer-choice'),
 };
 
 export default function ConsumerChoiceOverview() {

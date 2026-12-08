@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { LANGLANDS_PAGES, getTotalLanglandsDemos } from '@/lib/langlands-program-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { LanglandsProgramIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'The Langlands Program | MathAtlas',
@@ -31,18 +32,7 @@ export const metadata: Metadata = {
     'geometric Langlands',
     'fundamental lemma',
   ],
-  openGraph: {
-    title: 'The Langlands Program - A Bridge Across Mathematics',
-    description:
-      'Count solutions modulo primes, then find the same numbers inside modular forms. Reciprocity, modularity, L-functions, functoriality and the geometric Langlands proof, with every claim computed live.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'The Langlands Program - A Bridge Across Mathematics',
-    description: 'Two sides of mathematics that keep producing the same numbers.',
-  },
+  ...moduleShareMetadata('langlands-program'),
 };
 
 export default function LanglandsProgramOverview() {

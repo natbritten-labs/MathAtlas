@@ -6,6 +6,7 @@ import {
 } from '@/lib/lie-groups-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { LieGroupsIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Lie Groups & Lie Algebras | MathAtlas',
@@ -23,19 +24,7 @@ export const metadata: Metadata = {
     'rotations',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Lie Groups & Lie Algebras - Interactive Learning',
-    description:
-      'Explore continuous symmetry through interactive 3D visualizations, the belt trick, root systems, and Dynkin diagrams.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Lie Groups & Lie Algebras - Interactive Learning',
-    description:
-      'Fly through SO(3), twist quaternion belts, and classify Lie algebras — all in your browser.',
-  },
+  ...moduleShareMetadata('lie-groups'),
 };
 
 export default function LieGroupsOverview() {

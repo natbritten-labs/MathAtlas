@@ -4,6 +4,7 @@ import { moduleCountsText } from '@/lib/modules';
 import { PARTICLE_PHYSICS_PAGES } from '@/lib/particle-physics-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { ParticlePhysicsIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Particle Physics & Standard Model | MathAtlas',
@@ -21,19 +22,7 @@ export const metadata: Metadata = {
     'collider physics',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Particle Physics & Standard Model - Interactive Learning',
-    description:
-      `Explore the Standard Model through ${moduleCountsText('particle-physics')}: 3D particle gallery, Feynman diagram builder, GPU collider displays, and more.`,
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Particle Physics & Standard Model - Interactive Learning',
-    description:
-      'Build Feynman diagrams, explore the Mexican hat potential, and hunt for the Higgs boson — all in your browser.',
-  },
+  ...moduleShareMetadata('particle-physics'),
 };
 
 export default function ParticlePhysicsOverview() {

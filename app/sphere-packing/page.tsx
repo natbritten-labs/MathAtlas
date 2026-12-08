@@ -7,6 +7,7 @@ import {
 } from '@/lib/sphere-packing-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { SpherePackingIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Sphere Packing | MathAtlas',
@@ -24,19 +25,7 @@ export const metadata: Metadata = {
     'Golay code',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Sphere Packing - Interactive Learning',
-    description:
-      'From stacking oranges in 1611 to a machine-checked proof in 2026 — pour spheres, orbit the E8 root system, and watch a random ellipsoid break a 78-year record.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Sphere Packing - Interactive Learning',
-    description:
-      'From stacking oranges in 1611 to a machine-checked proof in 2026 — pour spheres, orbit the E8 root system, and watch a random ellipsoid break a 78-year record.',
-  },
+  ...moduleShareMetadata('sphere-packing'),
 };
 
 export default function SpherePackingOverview() {

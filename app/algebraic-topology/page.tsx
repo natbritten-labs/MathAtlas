@@ -7,6 +7,7 @@ import {
 } from '@/lib/algebraic-topology-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { AlgebraicTopologyIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Algebraic Topology | MathAtlas',
@@ -23,19 +24,7 @@ export const metadata: Metadata = {
     'persistent homology',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Algebraic Topology - Interactive Learning',
-    description:
-      `Explore Algebraic Topology through ${moduleCountsText('algebraic-topology')}. From simplicial complexes to the Hopf fibration.`,
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Algebraic Topology - Interactive Learning',
-    description:
-      'Master Algebraic Topology through visualization: homology, cohomology, covering spaces, and more.',
-  },
+  ...moduleShareMetadata('algebraic-topology'),
 };
 
 export default function AlgebraicTopologyOverview() {

@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { TDA_PAGES, getTotalTDADemos } from '@/lib/tda-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { TDAIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Topological Data Analysis | MathAtlas',
@@ -20,19 +21,7 @@ export const metadata: Metadata = {
     'data science',
     'algebraic topology',
   ],
-  openGraph: {
-    title: 'Topological Data Analysis | MathAtlas',
-    description:
-      'Apply algebraic topology to discover the shape of data through interactive visualizations.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Topological Data Analysis | MathAtlas',
-    description:
-      'Apply algebraic topology to discover the shape of data.',
-  },
+  ...moduleShareMetadata('tda'),
 };
 
 export default function TDAOverview() {

@@ -4,11 +4,13 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { EconomicGrowthIcon } from '@/components/shared/ModuleIcons';
 import { ECONOMIC_GROWTH_PAGES } from '@/lib/economic-growth-config';
 import { demoCount, getModule } from '@/lib/modules';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Economic Growth | MathAtlas',
   description:
     'Interactive economic growth on real long-run data: the hockey stick of income per person, the Malthusian trap, the Solow model, convergence, growth accounting, Romer’s ideas, institutions, the demographic transition and the future of growth.',
+  ...moduleShareMetadata('economic-growth'),
 };
 
 export default function EconomicGrowthOverview() {

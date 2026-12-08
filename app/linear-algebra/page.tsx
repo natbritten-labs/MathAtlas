@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { LINEAR_ALGEBRA_PAGES, getTotalLinearAlgebraDemos } from '@/lib/linear-algebra-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { LinearAlgebraIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Linear Algebra | MathAtlas',
@@ -35,18 +36,7 @@ export const metadata: Metadata = {
     'PageRank',
     'vector spaces',
   ],
-  openGraph: {
-    title: 'Linear Algebra - Vectors, Matrices and the Geometry Behind Them',
-    description:
-      'Drag basis vectors and watch the grid transform, row-reduce in exact fractions, fit real data, compress an image with the SVD and rank this atlas with PageRank.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Linear Algebra - Vectors, Matrices and the Geometry Behind Them',
-    description: 'Every computation run live on your own numbers, from span to the SVD and PageRank.',
-  },
+  ...moduleShareMetadata('linear-algebra'),
 };
 
 export default function LinearAlgebraOverview() {

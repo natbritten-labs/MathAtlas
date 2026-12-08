@@ -7,6 +7,7 @@ import {
 } from '@/lib/ramsey-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { RamseyTheoryIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Ramsey Theory | MathAtlas',
@@ -25,19 +26,7 @@ export const metadata: Metadata = {
     'graph colouring',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Ramsey Theory - Interactive Learning',
-    description:
-      'Complete disorder is impossible. Colour the edges of a graph, fail to avoid a monochromatic triangle, and follow the bounds from 1930 to a machine-checked proof in 2026.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Ramsey Theory - Interactive Learning',
-    description:
-      'Complete disorder is impossible. Colour the edges of a graph, fail to avoid a monochromatic triangle, and follow the bounds from 1930 to a machine-checked proof in 2026.',
-  },
+  ...moduleShareMetadata('ramsey-theory'),
 };
 
 export default function RamseyTheoryOverview() {

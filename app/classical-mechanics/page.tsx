@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { MECHANICS_PAGES, getTotalMechanicsDemos } from '@/lib/classical-mechanics-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { MechanicsIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Classical Mechanics | MathAtlas',
@@ -35,18 +36,7 @@ export const metadata: Metadata = {
     'double pendulum',
     'chaos',
   ],
-  openGraph: {
-    title: 'Classical Mechanics - How Things Move and Why',
-    description:
-      'Launch projectiles, crash carts, throw moons into orbit and bend a path to find the one nature takes. Mechanics as simulations you run.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Classical Mechanics - How Things Move and Why',
-    description: 'From a thrown ball to a double pendulum: the foundation under the rest of physics, simulated in front of you.',
-  },
+  ...moduleShareMetadata('classical-mechanics'),
 };
 
 export default function ClassicalMechanicsOverview() {

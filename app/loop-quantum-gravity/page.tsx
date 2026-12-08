@@ -7,6 +7,7 @@ import {
 } from '@/lib/loop-quantum-gravity-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { LoopQuantumGravityIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Loop Quantum Gravity | MathAtlas',
@@ -29,19 +30,7 @@ export const metadata: Metadata = {
     'Planck scale',
     'physics education',
   ],
-  openGraph: {
-    title: 'Loop Quantum Gravity - Space as a Quantum Object',
-    description:
-      'Spin networks, quanta of area and volume, spin foams, and the bounce that replaces the Big Bang — an interactive tour of quantum geometry.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Loop Quantum Gravity - Space as a Quantum Object',
-    description:
-      'From holonomies to the big bounce — the theory that quantises geometry itself, animated.',
-  },
+  ...moduleShareMetadata('loop-quantum-gravity'),
 };
 
 export default function LoopQuantumGravityOverview() {

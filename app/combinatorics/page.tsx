@@ -6,6 +6,7 @@ import {
 } from '@/lib/combinatorics-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { CombinatoricsIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Combinatorics & Counting | MathAtlas',
@@ -22,19 +23,7 @@ export const metadata: Metadata = {
     'generating functions',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Combinatorics & Counting - Interactive Learning',
-    description:
-      'Explore Combinatorics through interactive demonstrations featuring Pascal\'s triangle, Catalan number bijections, and generating functions.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Combinatorics & Counting - Interactive Learning',
-    description:
-      'Master Combinatorics through stunning visualizations: Dyck paths, Ferrers diagrams, and inclusion-exclusion.',
-  },
+  ...moduleShareMetadata('combinatorics'),
 };
 
 export default function CombinatoricsOverview() {

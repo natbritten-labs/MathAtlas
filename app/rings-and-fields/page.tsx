@@ -6,6 +6,7 @@ import {
 } from '@/lib/rings-and-fields-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { RingsAndFieldsIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Rings & Fields | MathAtlas',
@@ -22,19 +23,7 @@ export const metadata: Metadata = {
     'abstract algebra',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Rings & Fields - Interactive Learning',
-    description:
-      'Explore Rings and Fields through interactive demonstrations featuring arithmetic tables, ideal lattices, and finite field construction.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Rings & Fields - Interactive Learning',
-    description:
-      'Master Ring Theory through stunning visualizations: ideal lattices, Gaussian integers, and RSA cryptography.',
-  },
+  ...moduleShareMetadata('rings-and-fields'),
 };
 
 export default function RingsAndFieldsOverview() {

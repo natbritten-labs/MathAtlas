@@ -4,11 +4,13 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { SupplyAndDemandIcon } from '@/components/shared/ModuleIcons';
 import { SUPPLY_AND_DEMAND_PAGES } from '@/lib/supply-and-demand-config';
 import { demoCount, getModule } from '@/lib/modules';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Supply and Demand | MathAtlas',
   description:
     'Interactive supply and demand: demand and supply curves, market equilibrium, elasticity, surplus, price controls and tax incidence.',
+  ...moduleShareMetadata('supply-and-demand'),
 };
 
 export default function SupplyAndDemandOverview() {

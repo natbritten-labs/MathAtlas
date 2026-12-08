@@ -7,6 +7,7 @@ import {
 } from '@/lib/topology-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { TopologyIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Topology & Knot Theory | MathAtlas',
@@ -22,19 +23,7 @@ export const metadata: Metadata = {
     'homeomorphism',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Topology & Knot Theory - Interactive Learning',
-    description:
-      `Explore Topology and Knot Theory through ${moduleCountsText('topology')}. From surfaces to knot invariants.`,
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Topology & Knot Theory - Interactive Learning',
-    description:
-      'Master Topology and Knot Theory through 3D visualization: surfaces, knots, and the Jones polynomial.',
-  },
+  ...moduleShareMetadata('topology'),
 };
 
 export default function TopologyOverview() {

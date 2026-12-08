@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { RL_PAGES, getTotalRLDemos } from '@/lib/reinforcement-learning-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { ReinforcementLearningIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Reinforcement Learning | MathAtlas',
@@ -31,18 +32,7 @@ export const metadata: Metadata = {
     'RLHF',
     'reward hacking',
   ],
-  openGraph: {
-    title: 'Reinforcement Learning - Learning from Reward',
-    description:
-      'Bandits, MDPs, Bellman equations, TD learning, policy gradients, deep Q-learning, MCTS and RLHF, with agents that learn live in your browser.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Reinforcement Learning - Learning from Reward',
-    description: 'No teacher, only a reward signal. Watch agents learn while you watch.',
-  },
+  ...moduleShareMetadata('reinforcement-learning'),
 };
 
 export default function ReinforcementLearningOverview() {

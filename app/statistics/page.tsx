@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { STATISTICS_PAGES, getTotalStatisticsDemos } from '@/lib/statistics-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { StatisticsIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Statistics | MathAtlas',
@@ -33,18 +34,7 @@ export const metadata: Metadata = {
     'Bayesian statistics',
     'MCMC',
   ],
-  openGraph: {
-    title: 'Statistics - Learning from Data That Could Have Come Out Differently',
-    description:
-      'Run every experiment a thousand times. Confidence intervals, p-values, power, regression, causation and Bayesian inference, shown by simulation on real data.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Statistics - Learning from Data That Could Have Come Out Differently',
-    description: 'What does 95% confident actually promise? Run it a thousand times and see.',
-  },
+  ...moduleShareMetadata('statistics'),
 };
 
 export default function StatisticsOverview() {

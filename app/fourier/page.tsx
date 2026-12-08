@@ -6,6 +6,7 @@ import {
 } from '@/lib/fourier-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { FourierIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Fourier Analysis & Epicycles | MathAtlas',
@@ -21,19 +22,7 @@ export const metadata: Metadata = {
     'signal processing',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Fourier Analysis & Epicycles - Interactive Learning',
-    description:
-      'Explore Fourier Analysis through interactive demonstrations featuring epicycle drawings, audio visualization, and 2D transforms.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Fourier Analysis & Epicycles - Interactive Learning',
-    description:
-      'Master Fourier Analysis through stunning visualizations: epicycles, spectrograms, and image transforms.',
-  },
+  ...moduleShareMetadata('fourier'),
 };
 
 export default function FourierOverview() {

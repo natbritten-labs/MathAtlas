@@ -6,6 +6,7 @@ import {
 } from '@/lib/relativity-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { RelativityIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'General Relativity & Spacetime | MathAtlas',
@@ -22,19 +23,7 @@ export const metadata: Metadata = {
     'geodesics',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'General Relativity & Spacetime - Interactive Learning',
-    description:
-      'Explore Einstein\'s general relativity through stunning GPU-accelerated visualizations and interactive simulations.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'General Relativity & Spacetime - Interactive Learning',
-    description:
-      'Bend light around black holes, watch spacetime curve, and ride gravitational waves — all in your browser.',
-  },
+  ...moduleShareMetadata('relativity'),
 };
 
 export default function RelativityOverview() {

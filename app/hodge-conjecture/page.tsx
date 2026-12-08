@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { HODGE_PAGES, getTotalHodgeDemos } from '@/lib/hodge-conjecture-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { HodgeIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Hodge Conjecture | MathAtlas',
@@ -35,18 +36,7 @@ export const metadata: Metadata = {
     'Kollár',
     'discrete exterior calculus',
   ],
-  openGraph: {
-    title: 'Hodge Conjecture - Which Holes Are Made of Equations?',
-    description:
-      'Count holes, let heat flow find harmonic forms, split flows in three, fill in Hodge diamonds and count the curves on a product of elliptic curves, then see what is proved and what is open.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Hodge Conjecture - Which Holes Are Made of Equations?',
-    description: 'The Millennium problem built from holes, harmonic forms and algebraic cycles, computed live.',
-  },
+  ...moduleShareMetadata('hodge-conjecture'),
 };
 
 export default function HodgeOverview() {

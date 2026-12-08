@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { APERIODIC_PAGES, getTotalAperiodicDemos } from '@/lib/aperiodic-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { AperiodicIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Aperiodic Tilings | MathAtlas',
@@ -21,19 +22,7 @@ export const metadata: Metadata = {
     'polykite',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Aperiodic Tilings - Interactive Learning',
-    description:
-      'One shape that tiles the plane and never repeats. Found in 2022 by an amateur with cut-out cardboard, after sixty years of searching.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Aperiodic Tilings - Interactive Learning',
-    description:
-      'One shape that tiles the plane and never repeats. Found in 2022 by an amateur with cut-out cardboard, after sixty years of searching.',
-  },
+  ...moduleShareMetadata('aperiodic'),
 };
 
 export default function AperiodicOverview() {
