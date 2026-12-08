@@ -119,8 +119,14 @@ export function ProthTester() {
             </ActionButton>
           ))}
         </div>
-        <LabeledSlider label="k (odd)" min={1} max={9999} step={2} value={k | 1} displayValue={String(kk)} onValueChange={(v) => setK(v)} />
-        <LabeledSlider label="n" min={2} max={3000} step={1} value={n} onValueChange={setN} />
+        <LabeledSlider label="k (odd)" min={1} max={9999} step={2} value={k | 1} displayValue={String(kk)} onValueChange={(v) => {
+            setK(v);
+            setRuns([]);
+          }} />
+        <LabeledSlider label="n" min={2} max={3000} step={1} value={n} onValueChange={(v) => {
+            setN(v);
+            setRuns([]);
+          }} />
         <OptionGroup
           aria-label="Which numbers"
           options={[
@@ -129,7 +135,10 @@ export function ProthTester() {
             { value: 'plus', label: 'k·2ⁿ + 1' },
           ]}
           value={which}
-          onValueChange={setWhich}
+          onValueChange={(v) => {
+            setWhich(v);
+            setRuns([]);
+          }}
         />
         <div className="flex flex-wrap items-center gap-2">
           <ActionButton primary onClick={start} disabled={running || !valid}>

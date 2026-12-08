@@ -137,6 +137,13 @@ describe('rough pairs', () => {
     for (let p = 20; p <= x; p++) if (table[p] && table[p + 2]) twins++;
     expect(g.counts[1][1]).toBe(twins);
     expect(Math.abs(g.lambdaSum)).toBeLessThanOrEqual(g.total);
+    // Parity totals use the true Ω, even at light sifting where many members have 5+ factors.
+    const light = roughPairGrid(lpf, om, x, 3);
+    let even = 0;
+    for (let n = 2; n <= x; n++) if (lpf[n] >= 3 && lpf[n + 2] >= 3 && (om[n] + om[n + 2]) % 2 === 0) even++;
+    expect(light.even).toBe(even);
+    expect(light.even + light.odd).toBe(light.total);
+    expect(light.even - light.odd).toBe(light.lambdaSum);
   });
 });
 

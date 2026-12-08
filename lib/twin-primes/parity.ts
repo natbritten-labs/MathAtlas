@@ -188,6 +188,9 @@ export interface PairGrid {
   total: number;
   /** Σ λ(n) λ(n + 2) over those pairs. */
   lambdaSum: number;
+  /** Pairs with Ω(n) + Ω(n + 2) even, and odd, using the true Ω (not the capped grid index). */
+  even: number;
+  odd: number;
 }
 
 /** Pairs (n, n + 2) with n ≤ x, both free of prime factors below z, by Ω. Needs lpf and Ω up to x + 2. */
@@ -196,13 +199,16 @@ export function roughPairGrid(lpf: Uint32Array, omega: Uint8Array, x: number, z:
   const counts = Array.from({ length: 5 }, () => [0, 0, 0, 0, 0]);
   let total = 0;
   let lambdaSum = 0;
+  let even = 0;
   for (let n = 2; n <= X; n++) {
     if (lpf[n] < z || lpf[n + 2] < z) continue;
     const a = Math.min(4, omega[n]);
     const b = Math.min(4, omega[n + 2]);
     counts[a][b]++;
     total++;
-    lambdaSum += (omega[n] + omega[n + 2]) % 2 === 0 ? 1 : -1;
+    const isEven = (omega[n] + omega[n + 2]) % 2 === 0;
+    if (isEven) even++;
+    lambdaSum += isEven ? 1 : -1;
   }
-  return { counts, total, lambdaSum };
+  return { counts, total, lambdaSum, even, odd: total - even };
 }

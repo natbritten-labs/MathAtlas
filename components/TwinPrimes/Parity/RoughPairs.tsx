@@ -25,16 +25,9 @@ export function RoughPairs() {
   const z = Math.max(3, X ** (1 / u));
   const grid = useMemo(() => (omega && lpf ? roughPairGrid(lpf, omega, X, z) : null), [omega, lpf, z]);
 
-  let evenSum = 0;
-  let oddSum = 0;
-  if (grid) {
-    for (let a = 1; a <= 4; a++) {
-      for (let b = 1; b <= 4; b++) {
-        if ((a + b) % 2 === 0) evenSum += grid.counts[a][b];
-        else oddSum += grid.counts[a][b];
-      }
-    }
-  }
+  // Totals use the true Ω: the 4+ row and column mix odd and even counts, so they can't be summed by cell.
+  const evenSum = grid ? grid.even : 0;
+  const oddSum = grid ? grid.odd : 0;
   const twins = grid ? grid.counts[1][1] : 0;
   const chen = grid ? grid.counts[1][2] : 0;
 
@@ -60,7 +53,9 @@ export function RoughPairs() {
                   const c = grid ? grid.counts[a][b] : 0;
                   const isTwin = a === 1 && b === 1;
                   const isChen = a === 1 && b === 2;
-                  const colour = isTwin ? INK.twin : isChen ? INK.chen : (a + b) % 2 === 0 ? PARITY.even : PARITY.odd;
+                  // A 4+ cell holds both parities, so it gets a neutral colour.
+                  const mixed = a === 4 || b === 4;
+                  const colour = isTwin ? INK.twin : isChen ? INK.chen : mixed ? 'var(--muted-foreground)' : (a + b) % 2 === 0 ? PARITY.even : PARITY.odd;
                   return (
                     <td
                       key={b}
@@ -91,7 +86,7 @@ export function RoughPairs() {
               : `A sieve can bound the whole table, ${grouped(grid.total)} pairs, from above, and it gets the right order of magnitude. It cannot pick out the purple corner: as far as divisibility counts go, the green cells (an even total of prime factors, like the twins’ 1 + 1) and the pink cells (odd) are indistinguishable. Chen’s theorem gets the purple and emerald cells together, ${grouped(twins + chen)} pairs here, and stops there.`
             : 'Building a table of Ω(n)…'}
         </DemoCallout>
-        <DemoNote>A column for n + 2 with Ω = 2 and n prime is a Chen pair (emerald). The counts are exact for n up to a million.</DemoNote>
+        <DemoNote>A column for n + 2 with Ω = 2 and n prime is a Chen pair (emerald). Grey cells (4 or more factors) hold both parities; the even and odd totals count every pair by its exact Ω. The counts are exact for n up to a million.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );
