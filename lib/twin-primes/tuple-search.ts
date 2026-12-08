@@ -46,7 +46,7 @@ export function greedyWindow(k: number, s: number, W: number): GreedyResult | nu
 }
 
 /** A window long enough to leave k survivors: about k log k, generously. */
-export function defaultWindow(k: number): number {
+function defaultWindow(k: number): number {
   return Math.max(12, Math.ceil(2.2 * k * Math.log(Math.max(3, k)) + 20));
 }
 

@@ -70,7 +70,7 @@ export function constellationPrediction(offsets: readonly number[], x: number, s
   return series * logIntegral(x, new Set(offsets).size);
 }
 
-export interface ConstellationSnapshot {
+interface ConstellationSnapshot {
   x: number;
   /** counts[i]: constellations of PATTERNS[i] with smallest member ≤ x. */
   counts: number[];
