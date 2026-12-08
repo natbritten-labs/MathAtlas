@@ -21,7 +21,7 @@ export default function SzpiroAndTheFreyCurvePage() {
     <AbcConjecturePageLayout slug="szpiro-and-the-frey-curve">
       <PageHeader title="Szpiro and the Frey Curve" theme="violet">
         <p>
-          In the 1970s Yves Hellegouarch, and in 1985 Gerhard Frey, attached an elliptic curve to a solution of a + b = c: y² = x(x − a)(x + b). Its discriminant is
+          In the 1970s Yves Hellegouarch, and in the mid-1980s Gerhard Frey, attached an elliptic curve to a solution of a + b = c: y² = x(x − a)(x + b). Its discriminant is
           16(abc)², built from the whole of a, b and c, while its conductor, which records the primes where the curve breaks, is built from rad(abc). So a triple
           with a small radical gives a curve whose discriminant is huge compared with its conductor. Lucien Szpiro had conjectured around 1981 that this cannot go
           too far, and for Frey curves his conjecture is the abc conjecture in disguise.
@@ -115,7 +115,7 @@ export default function SzpiroAndTheFreyCurvePage() {
         <BadPrimesByCounting />
         <DeepDive title="Why the Frey curve proved Fermat" accentColor="violet">
           <p>
-            Frey’s idea in 1985 was to apply the curve to a supposed solution of Fermat’s equation, a = x<sup>p</sup>, b = y<sup>p</sup>, c = z<sup>p</sup>. Then
+            Frey’s idea in the mid-1980s was to apply the curve to a supposed solution of Fermat’s equation, a = x<sup>p</sup>, b = y<sup>p</sup>, c = z<sup>p</sup>. Then
             Δ = 16(xyz)<sup>2p</sup> is a perfect p-th power apart from a bounded part, while the conductor is only rad(xyz) times a power of 2. Jean-Pierre Serre
             formulated what was needed, and Ken Ribet proved it in 1986: the curve’s mod-p Galois representation would come from a modular form of level 2, and
             there are none. So the curve cannot be modular. Andrew Wiles, with Richard Taylor, proved in 1994 that semistable elliptic curves are modular, and the

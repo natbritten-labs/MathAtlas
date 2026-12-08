@@ -9,7 +9,7 @@ import { INK } from '../shared/canvas';
 
 /**
  * What was released on 7 December 2026, read file by file, and what its explicit abc statement
- * says about real triples. Every file ends in `sorry`: the statements are there, the proofs are not.
+ * says about real triples. Every file's one theorem is proved by `sorry`: the statements are there, the proofs are not.
  */
 
 type Theme = 'all' | 'abc' | 'mordell' | 'vojta' | 'approximation' | 'other';

@@ -133,7 +133,7 @@ function ReadingCallout({ reading, ell, factor }: { reading: Reading; ell: numbe
     <DemoCallout tone="violet">
       Project LANA (July 2026): all agree this diagram does not commute, and repairing it would cost a factor too large for abc. LANA also finds that Mochizuki’s
       derivation does not pass through this diagram, but through a different compatibility between two constructions, which it calls (9-1) and cannot yet prove.
-      So the gap has moved, and narrowed, but has not closed.
+      LANA calls (9-1) not manifestly false, and leaves open whether the difficulty is a genuine gap or a lack of understanding on its side. So the open question has moved and narrowed, but is not settled.
     </DemoCallout>
   );
 }

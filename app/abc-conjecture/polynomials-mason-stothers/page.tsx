@@ -77,8 +77,8 @@ export default function PolynomialsMasonStothersPage() {
           <p>
             The proof uses characteristic 0: over a field with p elements the derivative of t<sup>p</sup> is p·t<sup>p−1</sup> = 0, and the
             triple t<sup>p</sup> + 1 = (t + 1)<sup>p</sup> has degree p while abc has only 2 distinct roots. There the theorem holds for
-            triples whose derivatives are not all zero. This short form of the argument is due to Noah Snyder (2000), written while he was
-            a high-school student.
+            triples whose derivatives are not all zero. This short form of the argument is due to Noah Snyder (2000), found while he was
+            still a high-school student.
           </p>
           <p>
             Nothing like a derivative exists for whole numbers, which is one way to see why the integer conjecture is so much harder.

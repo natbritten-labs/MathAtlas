@@ -16,7 +16,7 @@ const READINGS = [
 ];
 
 const STATUS_STYLE: Record<string, { colour: string; text: string }> = {
-  'not disputed': { colour: '#34d399', text: 'not in dispute' },
+  'not disputed': { colour: '#34d399', text: 'not the disputed link' },
   holds: { colour: '#fbbf24', text: 'holds, says Mochizuki' },
   gap: { colour: '#fb7185', text: 'a gap, say Scholze and Stix' },
   unclear: { colour: '#a78bfa', text: 'not yet reconstructed, says LANA' },
@@ -76,7 +76,7 @@ export function ProofChain() {
       <DemoControls>
         <DemoCallout tone="violet">
           {step.id === 'cor-312'
-            ? `${agreed} of the ${PROOF_CHAIN.length} links are not in dispute; everything turns on this one. ${
+            ? `${agreed} of the ${PROOF_CHAIN.length} links are not where these parties locate the dispute; everything turns on this one. ${
                 reading === 'kyoto'
                   ? 'Mochizuki holds that Corollary 3.12 follows from Theorem 3.11 once the theory’s distinctions are respected.'
                   : reading === 'scholze-stix'
@@ -86,7 +86,7 @@ export function ProofChain() {
             : `This link is not where the disagreement lies. ${step.id === 'szpiro' ? 'Passing from Szpiro’s inequality to abc is standard (see Szpiro and the Frey Curve).' : 'All the readings agree on what it says, if not on everything around it.'}`}
         </DemoCallout>
         <DemoNote>
-          “Not in dispute” means the published objections do not target the link; it does not mean the link has been independently checked. Sources: Scholze and
+          “Not the disputed link” means these parties’ objections do not target it; it does not mean the link has been independently checked. Kirti Joshi, for one, argues that Theorem 3.11 itself is not completely proved. Sources: Scholze and
           Stix (2018); Mochizuki’s replies (2018); Project LANA interim report (July 2026), §8–§10.
         </DemoNote>
       </DemoControls>

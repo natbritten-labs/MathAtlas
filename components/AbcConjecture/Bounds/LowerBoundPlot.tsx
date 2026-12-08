@@ -10,7 +10,7 @@ import { hitPoints, RECORD_POINTS, type LogTriple } from './data';
 /**
  * How far above rad(abc) can c go? Stewart and Tijdeman (1986) proved that infinitely many triples
  * have c > rad(abc)·exp(k·√(log c)/log log c) for every k < 4; van Frankenhuysen (2000) reached
- * k = 6.068. Plot log(c/rad) against √(log c)/log log c, where those statements are straight lines.
+ * k = 6.068 and Bright (2024) k = 6.563. Plot log(c/rad) against √(log c)/log log c, where those statements are straight lines.
  */
 
 const SIZES = [10_000, 100_000, 1_000_000] as const;
@@ -82,7 +82,7 @@ export function LowerBoundPlot() {
           <div className="grid grid-cols-2 gap-3">
             <DemoStat value={points.length} label="triples plotted" />
             <DemoStat value={above[0].length} label="above the line k = 4" tone="teal" />
-            <DemoStat value={above[1].length} label="above the line k = 6.068" tone="teal" />
+            <DemoStat value={above[1].length} label="above the line k = 6.563" tone="teal" />
             <DemoStat value={above[1].filter((p) => p.record).length} label="of those, record triples" tone="orange" />
           </div>
           <div className="min-h-[3rem] break-all rounded-md border p-2 font-mono text-xs text-muted-foreground">
@@ -96,11 +96,11 @@ export function LowerBoundPlot() {
           <Key colour={INK.data}>record triples</Key>
           <Key colour={LINE_COLOURS[0]}>k = 4, Stewart–Tijdeman 1986</Key>
           <Key colour={LINE_COLOURS[1]} dashed>
-            k = 6.068, van Frankenhuysen 2000
+            k = 6.563, Bright 2024
           </Key>
         </Legend>
         <DemoCallout tone="teal">
-          {above[0].length} of the {points.length} triples here lie above the line k = 4, {hitsAbove[0]} of them hits found live, and {above[1].length} above k = 6.068.
+          {above[0].length} of the {points.length} triples here lie above the line k = 4, {hitsAbove[0]} of them hits found live, and {above[1].length} above k = 6.563.
           The theorems say these lines are crossed infinitely often, so c/rad(abc) is unbounded and no constant K can make c ≤ K·rad(abc) true. The horizontal
           axis grows extremely slowly, though: between c = 16 and c = 10³⁰ it stays between about 1.36 and 2, so the theorems are about how the excess grows
           forever, not about these small triples. The abc conjecture allows log(c/rad(abc)) up to about ε·log c, far more room than these lines need.

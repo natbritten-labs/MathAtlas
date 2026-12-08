@@ -11,7 +11,9 @@
  *  - S. Mochizuki, “Inter-universal Teichmüller theory I–IV”, Publ. Res. Inst. Math. Sci. 57 (2021), nos. 1/2.
  *  - K. Joshi, “Construction of arithmetic Teichmüller spaces IV: proof of the abc conjecture”,
  *    arXiv 2403.10430 (March 2024), and “Final report on the Mochizuki–Scholze–Stix controversy”,
- *    arXiv 2505.10568 (May 2025).
+ *    arXiv 2505.10568 (submitted 29 April 2025).
+ *  - Frank Calegari’s 2017 remark, quoted in Quanta Magazine, 20 September 2018 (“Titans of Mathematics
+ *    Clash Over Epic Proof of ABC Conjecture”).
  *  - ZEN University, ZEN Mathematics Center, announcement of Project LANA (“Lean for ANAbelian
  *    geometry”) at a press conference on 31 March 2026, zen.ac.jp/en/zmc/topics/jwz-o8xr3v6f.
  *  - Project LANA, “Interim report on IUT theory” (last updated 16 July 2026, released 17 July 2026),
@@ -54,7 +56,7 @@ export const IUT_EVENTS: readonly IutEvent[] = [
   {
     date: '2018-08',
     title: '“Why abc is still a conjecture”',
-    text: 'Scholze and Stix write that the passage from Theorem 3.11 to Corollary 3.12 of the third paper has a gap “so severe that … small modifications will not rescue the proof strategy”. Mochizuki replies that they identified objects the theory keeps apart and so simplified it into something else.',
+    text: 'Scholze and Stix write that the passage from Theorem 3.11 to Corollary 3.12 of the third paper has a problem “so severe that … small modifications will not rescue the proof strategy”. Mochizuki replies that they identified objects the theory keeps apart and so simplified it into something else.',
     side: 'critics',
     source: 'Scholze–Stix (2018); Mochizuki, Comments on the manuscript by Scholze–Stix (2018)',
   },
@@ -82,7 +84,7 @@ export const IUT_EVENTS: readonly IutEvent[] = [
   {
     date: '2024-03',
     title: 'Joshi’s alternative',
-    text: 'Kirti Joshi (University of Arizona) posts the fourth paper of his own series on arithmetic Teichmüller spaces, titled a proof of the abc conjecture, built with perfectoid methods. In May 2025 his “Final report” argues that the Scholze–Stix objections are mistaken and that Mochizuki’s proof is also incomplete. His work has not won acceptance from either camp.',
+    text: 'Kirti Joshi (University of Arizona) posts the fourth paper of his own series on arithmetic Teichmüller spaces, titled a proof of the abc conjecture, built with perfectoid methods. In April 2025 his “Final report” argues that the Scholze–Stix objections are mistaken and that Mochizuki’s proof is also incomplete. His work has not won acceptance from either camp.',
     side: 'independent',
     source: 'arXiv 2403.10430; arXiv 2505.10568',
   },

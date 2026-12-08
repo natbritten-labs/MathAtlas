@@ -112,7 +112,7 @@ function TimelineCallout({ index, visibleCount }: { index: number; visibleCount:
   let line: string;
   if (e.date.startsWith('2012')) line = 'The claim starts here. Everything after is the attempt to check it.';
   else if (e.side === 'critics') line = 'This is the objection that still frames the debate: the step from Theorem 3.11 to Corollary 3.12.';
-  else if (e.date.startsWith('2020') || e.date.startsWith('2021')) line = 'Publication in a refereed journal usually ends a debate. Here it did not, because the referees were not the people who had raised the objection.';
+  else if (e.date.startsWith('2020') || e.date.startsWith('2021')) line = 'Publication in a refereed journal usually ends a debate. Here it did not: the critics said the published version left the step to Corollary 3.12 unrepaired, and the journal is edited at Mochizuki’s own institute, with Mochizuki as chief editor (he recused himself).';
   else if (e.side === 'lana') line = 'For the first time both sides are discussing the disputed step in a shared formal language, Lean, though what exists so far is a skeleton with gaps.';
   else line = 'Outside the two camps, attempts to explain, reformulate or test the theory continue.';
   return (

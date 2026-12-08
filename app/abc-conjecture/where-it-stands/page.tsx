@@ -42,7 +42,7 @@ export default function WhereItStandsPage() {
         <DeepDive title="How a claim becomes a theorem" accentColor="violet">
           <p>
             A claimed proof becomes accepted when experts other than its authors have read and checked it, usually through refereeing and then years of use. For
-            IUT this has not happened outside Kyoto in fourteen years, despite publication (see{' '}
+            IUT this has not happened on a broad scale in fourteen years, despite publication (see{' '}
             <Link href="/abc-conjecture/mochizuki-and-iut" className={LINK}>
               Mochizuki and IUT
             </Link>
@@ -112,14 +112,14 @@ export default function WhereItStandsPage() {
           </p>
           <p>
             <strong>What can be read.</strong> The released archive holds 41 Lean files, 7,424 lines in all, which define the objects involved and state the
-            theorems. Each ends with <code>theorem statement : Statement := sorry</code>: in Lean, sorry stands in for a proof that has not been supplied, so
+            theorems. Each states one theorem, <code>theorem statement : Statement := sorry</code>: in Lean, sorry stands in for a proof that has not been supplied, so
             nothing in the files can be checked except that the statements make sense. One file, AbcInequalityRationals, states an explicit abc for the
             rational numbers: c ≤ K · rad(abc)<sup>1+1/(n+1)</sup> with K = 2<sup>2<sup>2<sup>12n+90</sup></sup></sup>. Others state abc over number fields with
             constants depending on the degree, Szpiro’s conjecture, Vojta’s conjecture and more.
           </p>
           <p>
             <strong>The contrast with November.</strong> Alpöge’s proof of the Riemann hypothesis, released on 20 November 2026, came as about 17 million lines
-            of Lean with every proof present, and was independently certified the next day. The December release has no proofs at all. Until they appear and are
+            of Lean with every proof present, and was independently certified the next day. The December release proves none of its theorems. Until they appear and are
             checked, the abc conjecture over the rational numbers, which these statements would include, remains open.
           </p>
         </DeepDive>
@@ -130,7 +130,7 @@ export default function WhereItStandsPage() {
           <li>As of 8 December 2026 the abc conjecture is open.</li>
           <li>Proved: the polynomial version, exponential bounds, and power-saving bounds on the exceptional set. Computed: every hit below 10¹⁸.</li>
           <li>abc would settle or sharpen a dozen problems; Fermat and Catalan were proved other ways, Wieferich, Pillai, Hall and Szpiro remain open.</li>
-          <li>Mochizuki’s 2012 proof is published and disputed; the 7 December 2026 announcement has released statements only, every proof a sorry.</li>
+          <li>Mochizuki’s 2012 proof is published and disputed; the 7 December 2026 announcement has released statements only, each theorem’s proof a sorry.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}

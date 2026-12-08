@@ -6,7 +6,8 @@
  *   Stewart–Yu (1991):        c < exp(K₂ · rad^(2/3 + ε))
  *   Stewart–Yu (2001):        c < exp(K₃ · rad^(1/3) · (log rad)³)
  * Lower bounds: Stewart–Tijdeman (1986) built infinitely many triples with
- *   c > rad · exp(k · √(log c) / log log c) for every k < 4, and van Frankenhuysen (2000) k = 6.068.
+ *   c > rad · exp(k · √(log c) / log log c) for every k < 4; van Frankenhuysen (J. Number Theory 82, 2000)
+ *   reached k = 6.068 and Curtis Bright (Canad. Math. Bull. 67, 2024; arXiv 2301.11056) k = 6.563.
  *
  * Everything is returned in logarithms, since the bounds themselves overflow any float.
  */
@@ -50,7 +51,7 @@ export function lowerBoundShape(logC: number): number {
 
 export const LOWER_BOUND_CONSTANTS = [
   { k: 4, label: 'k = 4, Stewart–Tijdeman 1986 (any k < 4)' },
-  { k: 6.068, label: 'k = 6.068, van Frankenhuysen 2000' },
+  { k: 6.563, label: 'k = 6.563, Bright 2024' },
 ] as const;
 
 /* ---------------- S-unit equations ---------------- */

@@ -8,4 +8,4 @@ The second demo is a cartoon of the objection. The theory joins two copies of ar
 
 In 2026 a team at ZEN University in Japan, Project LANA, began testing the theory with the Lean proof assistant. Their July report agrees the diagram does not commute, agrees Mochizuki's argument goes another way, and finds that this other way needs a compatibility they cannot yet prove. They gave no verdict.
 
-The last demo lays out the chain from the theory to abc. Switch between the readings: only one link is in dispute. A theorem in Kyoto, a conjecture elsewhere.
+The last demo lays out the chain from the theory to abc. Switch between the readings: only one link is in dispute. As Frank Calegari put it in 2017, abc is a theorem in Kyoto but a conjecture everywhere else.

@@ -117,7 +117,7 @@ export function SUnitSearch() {
           {view.done && t >= 9
             ? 'Raising the search limit adds nothing new: the list stopped growing long before 10^' + t + '. Baker’s method proves that it is complete, with a bound on c that is effective but astronomically larger than any search.'
             : 'Raise the limit and watch the list stop growing.'}
-          {S.length === 2 ? ' For S = {2, 3} there are only three, known since Levi ben Gershon proved in 1343 that 1 and 2, 2 and 3, 3 and 4, 8 and 9 are the only 3-smooth numbers one apart.' : ''}
+          {S.length === 2 ? ' For S = {2, 3} there are only three: 1 + 2 = 3, 1 + 3 = 4 and 1 + 8 = 9. With 1 + 1 = 2 they are the four pairs of 3-smooth numbers one apart (1 and 2, 2 and 3, 3 and 4, 8 and 9) that Levi ben Gershon proved in 1343 are the only ones.' : ''}
           {capped ? ` With this many primes the list of S-numbers is cut at ${grouped(view.reach)} to keep the search quick.` : ''}
         </DemoCallout>
         <DemoNote>

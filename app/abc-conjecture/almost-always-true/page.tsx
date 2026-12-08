@@ -53,7 +53,7 @@ export default function AlmostAlwaysTruePage() {
             the classical exponent, with X<sup>33/50</sup> for rad(abc) &lt; c<sup>1−ε</sup>. They write the problem as counting integer points on
             high-dimensional varieties and bound those with the geometry of numbers and Fourier analysis, through Thue equations and the determinant method.
             Christian Bernert (arXiv 2506.13364, 16 June 2025) improved and simplified this to X<sup>(23λ+3)/40+ε</sup>, which is X<sup>0.65+ε</sup> at λ =
-            1; three days later Runbo Li (arXiv 2507.02885) posted X<sup>56/85+ε</sup> ≈ X<sup>0.6588</sup>, by optimising the original method. The merged
+            1; three days later Runbo Li (arXiv 2507.02885) posted X<sup>56/85+ε</sup> ≈ X<sup>0.6588</sup> by optimising the original method: an improvement on 33/50 though not on Bernert’s 0.65, and, Li notes, as far as that method reaches without further optimisation. The merged
             paper of all four (arXiv 2410.12234 v2, May 2026) proves X<sup>0.6+ε</sup> for every fixed λ &lt; 1, without the determinant method.
           </p>
           <p>
@@ -82,7 +82,7 @@ export default function AlmostAlwaysTruePage() {
         <DeepDive title="Above λ = 1, and what would count as a proof" accentColor="violet">
           <p>
             For λ &gt; 1 the condition rad(abc) &lt; c<sup>λ</sup> lets the radical exceed c, and the count does grow for ever. Barry Mazur asked whether it
-            grows like X<sup>λ−1</sup>; Daniel Kane proved this for λ ≥ 2, and a matching lower bound of about X<sup>λ−1</sup> holds for every λ &gt; 1. The
+            grows like X<sup>λ−1</sup>; Daniel Kane (Journal of Number Theory, 2015) proved this for λ ≥ 2, and a matching lower bound of about X<sup>λ−1</sup> holds for every λ &gt; 1. The
             line λ = 1 is the boundary, where the hits live: infinitely many of them, as{' '}
             <Link href="/abc-conjecture/infinitely-many-hits" className={LINK}>
               Infinitely Many Hits

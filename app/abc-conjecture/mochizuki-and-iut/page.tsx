@@ -24,7 +24,7 @@ export default function MochizukiAndIutPage() {
           In August 2012 Shinichi Mochizuki, of the Research Institute for Mathematical Sciences in Kyoto, released four papers developing what he called
           inter-universal Teichmüller theory, IUT for short, and claimed that they prove the abc conjecture. In 2018 Peter Scholze and Jakob Stix argued that one
           step fails. In 2021 the papers were published in Kyoto’s own journal. In 2026 a team working with the Lean proof assistant narrowed the disagreement to
-          a single question it could not yet answer. “A theorem in Kyoto, a conjecture elsewhere” is a widely quoted summary. This lesson sets out the record and
+          a single question it could not yet answer. Frank Calegari’s remark of 2017, that abc had become “a theorem in Kyoto but a conjecture everywhere else”, is often quoted. This lesson sets out the record and
           what each side says, as of December 2026.
         </p>
       </PageHeader>
@@ -123,14 +123,14 @@ export default function MochizukiAndIutPage() {
           </p>
           <p>
             <strong>Other attempts.</strong> Kirti Joshi of the University of Arizona has posted a series of preprints building arithmetic Teichmüller spaces by
-            different means, the fourth titled a proof of the abc conjecture (arXiv 2403.10430, March 2024), and in May 2025 a “Final report” (arXiv 2505.10568)
+            different means, the fourth titled a proof of the abc conjecture (arXiv 2403.10430, March 2024), and in April 2025 a “Final report” (arXiv 2505.10568)
             arguing that the Scholze–Stix objections are mistaken and that Mochizuki’s proof is also incomplete. His work has not won acceptance from either camp. In 2023 Nobuo Kawakami offered a million-dollar prize for a peer-reviewed paper showing an essential defect in IUT.
           </p>
           <p>
             <strong>Project LANA.</strong> Lean for ANAbelian geometry, announced by ZEN University’s ZEN Mathematics Center on 31 March 2026, is led by
             Fumiharu Kato with Johan Commelin, Kiran Kedlaya, Yuichiro Hoshi and Adam Topaz. It aims to formalise anabelian geometry in Lean and to test IUT by
             formalising it. Mochizuki’s group, working separately, has begun its own Lean code, and the two sides now discuss the disputed step through it. The
-            interim report of 17 July 2026 calls what exists so far a skeleton with many black boxes, not a formal proof. Formal verification can settle a proof,
+            interim report of 17 July 2026 says the Lean code built so far still contains many black boxes and is not a complete formal proof. Formal verification can settle a proof,
             but only once someone writes the missing part.
           </p>
         </DeepDive>
@@ -141,7 +141,7 @@ export default function MochizukiAndIutPage() {
           <li>Mochizuki claimed a proof of abc in 2012 through inter-universal Teichmüller theory; it was published in PRIMS in 2021.</li>
           <li>Scholze and Stix (2018) argue that the step from Theorem 3.11 to Corollary 3.12 fails: identifying copies of the real line loses a factor of order ℓ².</li>
           <li>Mochizuki replies that the copies must not be identified and that Corollary 3.12 does not compare the two sides directly.</li>
-          <li>Project LANA (July 2026) narrowed the question to one compatibility it cannot yet prove, and gave no verdict. Outside Kyoto, abc is regarded as open.</li>
+          <li>Project LANA (July 2026) narrowed the question to one compatibility it cannot yet prove, and gave no verdict. Most number theorists regard abc as open.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}

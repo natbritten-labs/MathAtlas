@@ -11,9 +11,9 @@
  * The public material is an archive of Lean files containing theorem statements only. It was
  * downloaded from https://alpo.ge/statements_only.tar.gz on 8 December 2026 (SHA-256
  * 8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796) and read directly: 41 files,
- * 7,424 lines, each ending in one `theorem statement : Statement := sorry`, so no proofs are
- * included. The announcement itself is cited in Wikipedia’s “abc conjecture” article (X post of
- * 7 December 2026) and was reported the same day. Contrast: on 20 November 2026 Alpöge released a
+ * 7,424 lines, each with one theorem, `theorem statement : Statement := sorry`, so none of the
+ * theorems is proved. The announcement itself is cited in Wikipedia’s “abc conjecture” article (X post of
+ * 7 December 2026) and was reported within a day. Contrast: on 20 November 2026 Alpöge released a
  * proof of the Riemann hypothesis as complete Lean code, which the Lean FRO and the Mathlib
  * Initiative jointly certified on 21 November (see the Riemann Hypothesis module, The State of Play).
  */
@@ -39,7 +39,7 @@ export const STATUS_BOARD: readonly StatusItem[] = [
     title: 'The abc conjecture over the rationals',
     kind: 'open',
     summary: 'Open since Oesterlé and Masser stated it in 1985.',
-    detail: 'No proof is accepted by the mathematical community at large. The Clay Mathematics Institute does not list it among the Millennium problems, and no prize is attached to it. The two claims below are a published but disputed theory and an unverified announcement.',
+    detail: 'No proof is accepted by the mathematical community at large. The Clay Mathematics Institute does not list it among the Millennium problems, and no major prize is offered for a proof. The two claims below are a published but disputed theory and an unverified announcement.',
     source: 'Oesterlé (1988), Masser (1985); Wikipedia, “abc conjecture” (retrieved 8 December 2026)',
   },
   {
@@ -56,8 +56,8 @@ export const STATUS_BOARD: readonly StatusItem[] = [
     title: 'Unconditional bounds',
     kind: 'proved',
     summary: 'c < exp(K·rad(abc)^(1/3)·(log rad(abc))³) (Stewart and Yu, 2001).',
-    detail: 'Linear forms in logarithms bound c by an exponential of a power of the radical. The conjecture asks for a power of the radical itself, so the gap is enormous. In the other direction, infinitely many triples have c > rad(abc)·exp(6.068·√(log c)/log log c) (van Frankenhuysen, 2000).',
-    source: 'Stewart and Tijdeman (1986), Stewart and Yu (1991, 2001), van Frankenhuysen (2000)',
+    detail: 'Linear forms in logarithms bound c by an exponential of a power of the radical. The conjecture asks for a power of the radical itself, so the gap is enormous. In the other direction, infinitely many triples have c > rad(abc)·exp(6.563·√(log c)/log log c) (Bright, 2024, improving van Frankenhuysen’s 6.068 of 2000).',
+    source: 'Stewart and Tijdeman (1986), Stewart and Yu (1991, 2001), van Frankenhuysen (2000), Bright (2024)',
     lesson: 'what-is-proved',
   },
   {
@@ -83,7 +83,7 @@ export const STATUS_BOARD: readonly StatusItem[] = [
     title: 'Inter-universal Teichmüller theory',
     kind: 'disputed',
     summary: 'Claimed proof (Mochizuki, 2012), published in PRIMS in 2021, disputed since 2018.',
-    detail: 'Scholze and Stix (2018) say the deduction of Corollary 3.12 from Theorem 3.11 fails. Project LANA’s interim report (July 2026) narrows the question to one compatibility at that step, which it cannot yet prove, and gives no verdict. “A theorem in Kyoto, a conjecture elsewhere” is a widely quoted summary.',
+    detail: 'Scholze and Stix (2018) say the deduction of Corollary 3.12 from Theorem 3.11 fails. Project LANA’s interim report (July 2026) narrows the question to one compatibility at that step, which it cannot yet prove, and gives no verdict. Frank Calegari said in 2017 that abc had become “a theorem in Kyoto but a conjecture everywhere else”.',
     source: 'PRIMS 57 (2021); Scholze–Stix (2018); Project LANA interim report (17 July 2026)',
     lesson: 'mochizuki-and-iut',
   },
@@ -92,7 +92,7 @@ export const STATUS_BOARD: readonly StatusItem[] = [
     title: 'Announced: abc over number fields, with Claude',
     kind: 'claimed',
     summary: 'Announced 7 December 2026; statements only, no proofs public. Unverified.',
-    detail: 'Levent Alpöge (Anthropic) announced that he and a colleague, working with Claude, have proofs of abc over number fields and related results, including Vojta’s conjecture and effective Roth, Mordell and Zilber–Pink. The released Lean files state the theorems; every proof is `sorry`, Lean’s placeholder for a missing proof, so nothing can be checked yet. His Riemann hypothesis proof of November 2026 was released as complete Lean code and certified the next day; this one has not been.',
+    detail: 'Levent Alpöge (Anthropic) announced that he and a colleague, working with Claude, have proofs of abc over number fields and related results, including Vojta’s conjecture and effective Roth, Mordell and Zilber–Pink. The released Lean files state the theorems; each theorem’s proof is `sorry`, Lean’s placeholder for a missing proof, so nothing can be checked yet. His Riemann hypothesis proof of November 2026 was released as complete Lean code and certified the next day; this one has not been.',
     source: 'Announcement on X, 7 December 2026 (cited by Wikipedia); statements archive at alpo.ge, read 8 December 2026',
   },
 ];

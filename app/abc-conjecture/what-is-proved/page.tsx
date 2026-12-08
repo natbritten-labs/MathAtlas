@@ -65,7 +65,7 @@ export default function WhatIsProvedPage() {
           theme="violet"
           description={
             <p>
-              Plot log(c/rad(abc)) against √(log c)/log log c for the hits and the record triples. The theorems of Stewart–Tijdeman and van Frankenhuysen are straight
+              Plot log(c/rad(abc)) against √(log c)/log log c for the hits and the record triples. The theorems of Stewart–Tijdeman and Bright are straight
               lines here, crossed infinitely often.
             </p>
           }
@@ -74,7 +74,7 @@ export default function WhatIsProvedPage() {
         <DeepDive title="Building triples with a small radical" accentColor="violet">
           <p>
             <strong>The theorem.</strong> Stewart and Tijdeman (1986) proved that for every k &lt; 4 there are infinitely many coprime triples with c &gt; rad(abc) ·
-            exp(k·√(log c)/log log c). Machiel van Frankenhuysen (Journal of Number Theory, 2000) raised the constant to k = 6.068. In particular c/rad(abc) is
+            exp(k·√(log c)/log log c). Machiel van Frankenhuysen (Journal of Number Theory, 2000) raised the constant to k = 6.068, and Curtis Bright (Canadian Mathematical Bulletin, 2024) to k = 6.563. In particular c/rad(abc) is
             unbounded, so c &lt; K·rad(abc) fails for every constant K, and the exponent 1 + ε in the conjecture cannot be lowered to 1.
           </p>
           <p>
@@ -126,7 +126,7 @@ export default function WhatIsProvedPage() {
         <ul className="space-y-2 text-sm">
           <li>Proved: c &lt; exp(K · rad<sup>1/3</sup> · (log rad)³) (Stewart and Yu, 2001), after rad<sup>15</sup> (Stewart–Tijdeman, 1986) and rad<sup>2/3+ε</sup> (Stewart–Yu, 1991).</li>
           <li>Conjectured: c &lt; K<sub>ε</sub> · rad<sup>1+ε</sup>. The gap between an exponential and a power is enormous, and every known triple sits near the conjecture.</li>
-          <li>c/rad(abc) is unbounded: infinitely many triples beat rad(abc) by exp(k·√(log c)/log log c), k up to 6.068.</li>
+          <li>c/rad(abc) is unbounded: infinitely many triples beat rad(abc) by exp(k·√(log c)/log log c), k up to 6.563 (Bright, 2024).</li>
           <li>The proofs use Baker’s linear forms in logarithms, which also solve S-unit equations completely for any fixed set of primes.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
