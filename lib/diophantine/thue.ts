@@ -205,7 +205,7 @@ export function solveCbrt2Certified(m: number): { solutions: [number, number][];
   const { c, kappa } = CBRT2_MEASURES[CBRT2_MEASURES.length - 1];
   const yBound = Math.ceil(10 ** cbrt2YBoundLog10(mm, c, kappa));
   const pos = cbrt2SolutionsUpTo(mm, 0, yBound);
-  const neg = cbrt2SolutionsUpTo(-mm, 1, yBound).map(([x, y]) => [-x, -y] as [number, number]);
+  const neg = cbrt2SolutionsUpTo(-mm, 1, yBound).map(([x, y]) => [-x || 0, -y] as [number, number]);
   const all = [...pos, ...neg].sort((a, b) => a[1] - b[1] || a[0] - b[0]);
   return { solutions: all, yBound };
 }
