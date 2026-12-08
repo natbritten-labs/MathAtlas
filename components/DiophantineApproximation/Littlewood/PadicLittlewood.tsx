@@ -119,13 +119,14 @@ export function PadicLittlewood() {
             1/log q
           </Key>
         </Legend>
-        <DemoCallout tone={quadratic ? 'teal' : undefined}>
-          {s.q < 10_000
-            ? 'Sweeping… watch which q set the records.'
-            : quadratic
-              ? `${NUMBERS[id].label} is quadratic, so q‖qα‖ alone stalls (grey) while the p-adic product keeps falling, roughly like 1/log q, at q carrying high powers of ${p}. For quadratic α the conjecture is proved (de Mathan and Teulié, 2004).`
-              : `For ${NUMBERS[id].label} the records keep falling here too, often at multiples of high powers of ${p}. Whether the product tends to 0 for every α is the open p-adic Littlewood conjecture.`}
-        </DemoCallout>
+        <PadicCallout
+          q={s.q}
+          label={NUMBERS[id].label}
+          quadratic={quadratic}
+          p={p}
+          best={last ?? null}
+          plainBest={plain.current.records[plain.current.records.length - 1]?.value ?? null}
+        />
         <DemoNote>
           |q|<sub>p</sub> = p<sup>−v</sup> when p<sup>v</sup> is the exact power of p dividing q, so multiples of high powers of p get a discount. The p-adic absolute value is
           explained in the p-adic Numbers module.
@@ -141,4 +142,39 @@ function sub(n: number): string {
     .split('')
     .map((d) => SUB[Number(d)])
     .join('');
+}
+
+function PadicCallout({
+  q,
+  label,
+  quadratic,
+  p,
+  best,
+  plainBest,
+}: {
+  q: number;
+  label: string;
+  quadratic: boolean;
+  p: number;
+  best: { q: number; value: number } | null;
+  plainBest: number | null;
+}) {
+  if (q < 10_000 || !best) return <DemoCallout>Sweeping… watch which q set the records.</DemoCallout>;
+  const v = padicValuation(best.q, p);
+  const where = `q = ${best.q.toLocaleString('en-US')}${v > 0 ? `, a multiple of ${p}${superscript(v)}` : ''}`;
+  if (quadratic) {
+    return (
+      <DemoCallout tone="teal">
+        {label} is quadratic, so q‖qα‖ alone stalls (grey){plainBest !== null ? ` at ${plainBest.toFixed(3)}` : ''}, while the p-adic product has reached{' '}
+        {best.value.toExponential(2)}, at {where}. For quadratic α de Mathan and Teulié (2004) proved it goes below every bound, roughly like 1/log q along
+        well-chosen q, though new records can be millions of steps apart.
+      </DemoCallout>
+    );
+  }
+  return (
+    <DemoCallout>
+      For {label} the smallest value so far is {best.value.toExponential(2)}, at {where}. Whether the product tends to 0 for every α is the open p-adic
+      Littlewood conjecture.
+    </DemoCallout>
+  );
 }

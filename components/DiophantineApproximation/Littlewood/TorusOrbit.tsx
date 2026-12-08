@@ -9,7 +9,8 @@ import { INK, disc, drawCurve, label, makePlot, useCanvas } from '../shared/canv
 /**
  * The orbit (qα, qβ) on the torus, centred on the integer point. Littlewood’s product is small when
  * the point lands in the cross-shaped region ‖x‖·‖y‖ < c/q around the axes. The rose curve is the
- * edge of that region for the largest q shown; teal points are the q with q‖qα‖‖qβ‖ < c.
+ * edge of that region for the largest q shown (the narrowest); teal points are the q with
+ * q‖qα‖‖qβ‖ < c, so those from small q can lie outside it.
  */
 
 const Q_MAX = 20_000;
@@ -98,11 +99,11 @@ export function TorusOrbit() {
         <Legend>
           <Key colour={INK.muted}>(qα, qβ) mod 1</Key>
           <Key colour={INK.convergent}>q‖qα‖‖qβ‖ &lt; c</Key>
-          <Key colour={INK.bound}>edge of ‖x‖·‖y‖ = c/Q</Key>
+          <Key colour={INK.bound}>edge of ‖x‖·‖y‖ = c/Q, the narrowest cross</Key>
         </Legend>
         <DemoCallout tone={hits.length ? 'teal' : undefined}>
           {hits.length
-            ? `${hits.length} of the first ${Q.toLocaleString('en-US')} points land inside the cross for c = ${c.toPrecision(2)}. The cross thins as Q grows, but the orbit fills the torus evenly and keeps finding it. Littlewood’s conjecture says that for every c, however small, this count grows without end.`
+            ? `${hits.length} of the first ${Q.toLocaleString('en-US')} points land inside their own cross for c = ${c.toPrecision(2)}: point q counts when ‖x‖·‖y‖ < c/q. The rose curves show the narrowest of these crosses, for q = ${Q.toLocaleString('en-US')}, so teal points from smaller q can sit outside them. The cross thins as q grows, but the orbit fills the torus evenly and keeps finding it. Littlewood’s conjecture says that for every c, however small, this count grows without end.`
             : `No point among the first ${Q.toLocaleString('en-US')} lands in the cross for c = ${c.toPrecision(2)}. Raise Q: for these pairs the computer always finds one eventually, though no one can prove it must for every pair.`}
         </DemoCallout>
         <DemoNote>

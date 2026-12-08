@@ -46,7 +46,7 @@ export default function ThueEquationsPage() {
             For x³ − 2y³ = 1, Boris Delone and Trygve Nagell showed in the 1920s that x³ − dy³ = 1 has at most one solution besides (1, 0); here it is (−1, −1). Emery
             Thomas (1990) studied the family x³ − (n − 1)x²y − (n + 2)xy² − y³, the simplest cubics, whose roots are permuted by x ↦ −1/(1 + x), and solved F = 1
             for all n beyond an effective bound; Maurice Mignotte (1993) finished the remaining n. The cases n = 0, 1 and 3 have extra solutions, shown here: nine
-            for n = 0. Nikos Tzanakis and Benne de Weger (1989) solved the quartic x⁴ − 12x²y² − 8xy³ + 4y⁴ = 1 as a showcase for their method, described below.
+            for n = 0. Nikos Tzanakis and Benne de Weger (1989) solved the quartic x⁴ − 12x²y² − 8xy³ + 4y⁴ = 1 as a showcase for their method, which combines Baker’s bounds with lattice reduction (see A Complete Solution on this page).
           </p>
         </DeepDive>
       </section>

@@ -70,7 +70,7 @@ export function BakerDavenport() {
           <Key colour={INK.ineffective}>Baker’s bound (effective, but huge)</Key>
           <Key colour={INK.effective}>after the continued-fraction reduction</Key>
         </Legend>
-        <ReductionCallout c={c} L0={L0} final={final} sols={sols} />
+        <ReductionCallout c={c} L0={L0} first={steps.length ? steps[0].after : final} final={final} sols={sols} />
         <DemoNote>
           From 3ᵇ = 2ᵃ + c, once 2ᵃ ≥ 2|c|, |b·θ − a| &lt; 2|c|/(2ᵃ log 2) with θ = log 3 / log 2. Take a convergent pₖ/qₖ of θ with qₖ₊₁ above the current
           bound; every b below it has |bθ − a| ≥ |qₖθ − pₖ|, which forces 2ᵃ &lt; 2|c|/(log 2·|qₖθ − pₖ|). θ is computed to {2 * L0 + 60} digits. Small a are
@@ -81,12 +81,12 @@ export function BakerDavenport() {
   );
 }
 
-function ReductionCallout({ c, L0, final, sols }: { c: number; L0: number; final: number; sols: [number, number][] }) {
+function ReductionCallout({ c, L0, first, final, sols }: { c: number; L0: number; first: number; final: number; sols: [number, number][] }) {
   const list = sols.map(([a, b]) => `3${sup(b)} − 2${sup(a)} = ${c}`).join(', ');
   return (
     <DemoCallout tone="emerald">
-      Starting from a &lt; {tenTo(L0)}, the first step alone brings the bound down to a few hundred, however large you make L: the convergent
-      it needs has about L digits, which only costs digits of log 3 / log 2. Repeating it ends at a ≤ {final}. A search of every a up to {final} then finds {sols.length ? list : 'no solutions at all'}
+      Starting from a &lt; {tenTo(L0)}, the first step alone brings the bound down to a ≤ {first}, about 3.3 times L, because the new bound is roughly
+      log₂ of the convergent’s denominator. That convergent has about L digits, which only costs digits of log 3 / log 2. Repeating the step ends at a ≤ {final}. A search of every a up to {final} then finds {sols.length ? list : 'no solutions at all'}
       {c === 1 ? '. The solution 3² − 2³ = 1 is the one Catalan’s conjecture says is the only pair of consecutive perfect powers.' : '.'}
     </DemoCallout>
   );

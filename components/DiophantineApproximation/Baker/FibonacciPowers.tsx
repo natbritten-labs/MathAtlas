@@ -70,7 +70,7 @@ export function FibonacciPowers() {
           <Key colour={INK.convergent}>an exponent with a perfect power</Key>
           <Key colour={INK.muted}>survivors of the residue tests (n ≥ 3)</Key>
         </Legend>
-        <FibCallout N={deferred} candidates={candidates} survivors={survivors} digits={Math.round(deferred * 0.209)} />
+        <FibCallout N={deferred} candidates={candidates} survivors={survivors} digits={Math.round(deferred * 0.209)} found={real.map(([n, b, k]) => `F${sub(n)} = ${b ** BigInt(k)} = ${b}${sup(k)}`)} />
         <DemoNote>
           For each prime k up to the bit length of F<sub>N</sub>, eight primes p ≡ 1 (mod k) are used: if F<sub>n</sub> is a k-th power, then F<sub>n</sub><sup>(p−1)/k</sup> ≡ 1 (mod p) whenever p
           does not divide F<sub>n</sub>. F<sub>n</sub> mod p comes from the recurrence, so no large number is touched until a survivor needs an exact root. Bars show the first{' '}
@@ -89,13 +89,13 @@ function sub(n: number): string {
     .join('');
 }
 
-function FibCallout({ N, candidates, survivors, digits }: { N: number; candidates: number; survivors: number; digits: number }) {
+function FibCallout({ N, candidates, survivors, digits, found }: { N: number; candidates: number; survivors: number; digits: number; found: string[] }) {
   return (
     <DemoCallout tone="emerald">
       Of {candidates.toLocaleString('en-US')} ways F<sub>n</sub> could be a k-th power with n ≤ {N} (the largest has about {digits} digits), the residue tests leave{' '}
-      {survivors}, and exact roots confirm only F₆ = 8 = 2³ and F₁₂ = 144 = 12², besides F₁ = F₂ = 1. A computer can push N as far as you like and never prove there are no
-      more. Bugeaud, Mignotte and Siksek did, in Annals of Mathematics (2006), by combining Baker’s bounds with the modular method from the proof of Fermat’s Last
-      Theorem.
+      {survivors}, and exact roots confirm only {found.length ? found.join(' and ') : 'none'}, besides F₁ = F₂ = 1. A computer can push N as far as you like and
+      never prove there are no more. Bugeaud, Mignotte and Siksek did, in Annals of Mathematics (2006), by combining Baker’s bounds with the modular method from
+      the proof of Fermat’s Last Theorem.
     </DemoCallout>
   );
 }

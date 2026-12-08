@@ -8,8 +8,8 @@ import { INK, disc, drawAxes, drawCurve, label, makePlot, superscript, useCanvas
 
 /**
  * Littlewood’s product q·‖qα‖·‖qβ‖, swept from q = 1 to ten million in chunks between frames.
- * Each teal dot is a new record low. The dashed curve is 1/(log q)², the rate Gallagher (1962)
- * proved is reached by almost every pair.
+ * Each teal dot is a new record low; records are few and far between. The dashed curve is
+ * 1/(log q)², the rate Gallagher (1962) proved is beaten by almost every pair.
  */
 
 const CHUNK = 40_000;
@@ -94,7 +94,15 @@ export function LittlewoodSweep() {
             1/(log q)², reached by almost every pair
           </Key>
         </Legend>
-        <SweepCallout q={st.q} best={last?.value ?? Infinity} note={pair.note} done={st.q >= MAX_LITTLEWOOD_Q} badly={pair.id === 'sqrt2-sqrt3' || pair.id === 'phi-sqrt2'} />
+        <SweepCallout
+          q={st.q}
+          best={last?.value ?? Infinity}
+          bestQ={last?.q ?? 0}
+          count={records.length}
+          note={pair.note}
+          done={st.q >= MAX_LITTLEWOOD_Q}
+          badly={pair.id === 'sqrt2-sqrt3' || pair.id === 'phi-sqrt2'}
+        />
         <DemoNote>
           ‖x‖ is the distance from x to the nearest integer. Fractional parts are tracked in exact integer fixed point plus a tiny correction, accurate for q
           up to 10⁷, and the sweep runs in chunks between frames. For a single badly approximable α, q‖qα‖ never goes below a fixed constant; Littlewood’s
@@ -105,15 +113,35 @@ export function LittlewoodSweep() {
   );
 }
 
-function SweepCallout({ q, best, note, done, badly }: { q: number; best: number; note: string; done: boolean; badly: boolean }) {
+function SweepCallout({
+  q,
+  best,
+  bestQ,
+  count,
+  note,
+  done,
+  badly,
+}: {
+  q: number;
+  best: number;
+  bestQ: number;
+  count: number;
+  note: string;
+  done: boolean;
+  badly: boolean;
+}) {
   if (q < 10_000) return <DemoCallout>Sweeping… each dot is a new record low. {note}</DemoCallout>;
+  // New records come rarely; say how long it has been since the last one rather than implying a steady rate.
+  const quiet = bestQ > 0 && q >= 100 * bestQ;
   return (
     <DemoCallout tone={done ? 'teal' : undefined}>
-      {done ? 'Done' : 'So far'}: out to q = {q.toLocaleString('en-US')} the product has fallen to {best.toExponential(2)}, and it keeps setting new
-      records at a slow, steady rate.{' '}
-      {badly ? 'Both numbers are quadratic, hence badly approximable, so q‖qα‖ and q‖qβ‖ each stay above a constant, yet the product of the two distances with q does not. ' : ''}
-      {note} No computation can
-      settle the conjecture: it asks whether the records go to zero for ever.
+      {done ? 'Done' : 'So far'}: out to q = {q.toLocaleString('en-US')} there have been {count} record lows, the smallest {best.toExponential(2)} at q ={' '}
+      {bestQ.toLocaleString('en-US')}.{' '}
+      {quiet
+        ? 'Nothing has beaten it since, which is typical: the decline is so slow that a new record can be millions of steps away. '
+        : 'Records arrive more and more rarely as q grows. '}
+      {badly ? 'Both numbers are quadratic, hence badly approximable, so q‖qα‖ and q‖qβ‖ each stay above a constant; their product with q still reaches new lows. ' : ''}
+      {note} No computation can settle the conjecture: it asks whether the records go to zero for ever.
     </DemoCallout>
   );
 }

@@ -116,8 +116,8 @@ export default function LittlewoodsConjecturePage() {
           </p>
           <p>
             In 2026 Menny Aka, Alexander Gorodnik, Pankaj Vishe and Lior Yifrach posted a proof of a fully inhomogeneous version, with shifts added to both
-            factors, for almost every α and for every quadratic irrational (arXiv:2609.26137, version 2 of 3 October 2026; not yet refereed as of 8 December
-            2026). The p-adic absolute value itself is the subject of the{' '}
+            factors: liminf q·|q + κ|_p·‖qα + δ‖ = 0 for every real δ and every p-adic integer κ, for almost every α and for every quadratic irrational α
+            (arXiv:2609.26137, first posted 7 August 2026, version 2 of 3 October 2026; not yet refereed as of 8 December 2026). The p-adic absolute value itself is the subject of the{' '}
             <Link href="/p-adic-numbers" className={LINK}>
               p-adic Numbers
             </Link>{' '}
@@ -129,7 +129,7 @@ export default function LittlewoodsConjecturePage() {
       <SummaryCard title="Key Takeaways" theme="teal">
         <ul className="space-y-2 text-sm">
           <li>Littlewood’s conjecture: q·‖qα‖·‖qβ‖ gets arbitrarily small for every pair α, β. Only pairs of badly approximable numbers are in doubt.</li>
-          <li>Computation shows the records falling steadily for every pair tried, but cannot prove they fall for ever.</li>
+          <li>Computation finds ever smaller values for every pair tried, but new records come rarely, and no computation can prove they keep coming.</li>
           <li>Cassels and Swinnerton-Dyer (1955) proved it for pairs from one cubic field; Einsiedler, Katok and Lindenstrauss (2006) proved the exceptions have dimension zero.</li>
           <li>The p-adic version, q·|q|_p·‖qα‖, is proved for quadratic α and open in general.</li>
         </ul>

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useDeferredValue, useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { Key, Legend } from '@/components/Mechanics/Rotation/shared';
 import { simultaneousRecords } from '@/lib/diophantine/subspace';
@@ -23,7 +23,9 @@ export function SimultaneousApproximation() {
   const alphas = useMemo(() => set.values(), [set]);
   const n = alphas.length;
   const Q = Math.round(10 ** logQ);
-  const records = useMemo(() => simultaneousRecords(alphas, Q), [alphas, Q]);
+  // Trying every q up to 10⁵ takes a noticeable moment, so let the slider stay responsive.
+  const deferredQ = useDeferredValue(Q);
+  const records = useMemo(() => simultaneousRecords(alphas, deferredQ), [alphas, deferredQ]);
   const last = records[records.length - 1];
   const below = records.filter((r) => r.q > BigInt(1) && r.dirichletRatio < 1).length;
 
@@ -81,7 +83,7 @@ export function SimultaneousApproximation() {
         <DemoCallout tone={below > 0 ? 'teal' : undefined}>
           {Q < 30
             ? `With only ${Q} denominators there is little to see. Push Q up.`
-            : `Every q up to ${Q.toLocaleString('en-US')} was tried; ${records.length} set a new record and ${below} of them dip below the rose line, as Dirichlet promises for ever. For ${set.label} the dots stay roughly level instead of sinking towards 0: no exponent better than 1/${n} keeps working. That is what Schmidt’s subspace theorem proves for algebraic numbers. ${set.note}`}
+            : `Every q up to ${deferredQ.toLocaleString('en-US')} was tried; ${records.length} set a new record and ${below} of them dip below the rose line, as Dirichlet promises for ever. For ${set.label} the dots stay roughly level instead of sinking towards 0: no exponent better than 1/${n} keeps working. That is what Schmidt’s subspace theorem proves for algebraic numbers. ${set.note}`}
         </DemoCallout>
         <DemoNote>
           ‖x‖ is the distance to the nearest whole number. Each ‖qαᵢ‖ is computed exactly from 80 digits. Dirichlet’s theorem (1842) gives infinitely many q

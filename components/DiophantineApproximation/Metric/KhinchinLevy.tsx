@@ -49,7 +49,8 @@ export function KhinchinLevy() {
 
   const n = Math.max(...SERIES.map((s) => curves[s.id].length));
   const target = view === 'khinchin' ? KHINCHIN : LEVY;
-  const yRange: [number, number] = view === 'khinchin' ? [1, 4.5] : [0.4, 2];
+  // Tall enough that e’s curve (6.5 and 2.1 after 2000 digits) stays on the chart instead of flattening at the top.
+  const yRange: [number, number] = view === 'khinchin' ? [1, 7] : [0.4, 2.4];
   const final = (id: string) => curves[id][curves[id].length - 1] ?? Number.NaN;
 
   const ref = useCanvas(

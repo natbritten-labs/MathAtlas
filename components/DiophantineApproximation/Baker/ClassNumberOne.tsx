@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useDeferredValue, useMemo, useState } from 'react';
+import React, { useDeferredValue, useMemo, useRef, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { Key, Legend } from '@/components/Mechanics/Rotation/shared';
 import { classNumbers, expPiSqrt, MAX_CLASS_LIMIT } from '@/lib/diophantine/linear-forms';
@@ -20,7 +20,17 @@ export function ClassNumberOne() {
   const [d, setD] = useState<number>(163);
   const limit = Math.round(10 ** logLimit);
   const deferred = useDeferredValue(limit);
-  const list = useMemo(() => classNumbers(deferred), [deferred]);
+  // Class numbers up to 50,000 take a few hundred milliseconds, so keep what has been computed and
+  // only extend it when the slider goes further out.
+  const cache = useRef<{ limit: number; list: [number, number][] }>({ limit: 2, list: [] });
+  const list = useMemo(() => {
+    const c = cache.current;
+    if (deferred > c.limit) {
+      c.list = c.list.concat(classNumbers(deferred, c.limit + 1));
+      c.limit = deferred;
+    }
+    return c.list.filter(([D]) => -D <= deferred);
+  }, [deferred]);
   const ones = list.filter(([, h]) => h === 1);
   const hMax = Math.max(...list.map(([, h]) => h), 2);
   const near = useMemo(() => expPiSqrt(d, 24), [d]);
@@ -109,7 +119,7 @@ function ClassCallout({ limit, ones, last, d, near }: { limit: number; ones: num
   return (
     <DemoCallout tone="emerald">
       Up to |D| = {limit.toLocaleString('en-US')} there are exactly {ones} fields with class number 1, the last at {last}, while the typical class number climbs
-      like √|D|. Siegel proved in 1935 that h(D) tends to infinity, but his lower bound is ineffective, so it could not rule out a tenth field far out. Heegner (1952),
+      like √|D|. Heilbronn proved in 1934 that h(D) tends to infinity, and Siegel’s 1935 lower bound is ineffective, so neither could rule out a tenth field far out. Heegner (1952),
       Baker (1966) and Stark (1967) did. Each of them leaves a trace: e<sup>π√{d}</sup> is within {sci(gap, 2)} of an integer, closer
       the larger d is, because the field for −{d} has class number 1.
     </DemoCallout>

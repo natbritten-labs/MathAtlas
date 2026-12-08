@@ -252,11 +252,15 @@ function gcd3(a: number, b: number, c: number): number {
 
 export const MAX_CLASS_LIMIT = 50_000;
 
-/** [D, h(D)] for every fundamental discriminant −limit ≤ D < 0 (limit clamped to [3, MAX_CLASS_LIMIT]). */
-export function classNumbers(limit: number): [number, number][] {
+/**
+ * [D, h(D)] for every fundamental discriminant −limit ≤ D < 0 (limit clamped to [3, MAX_CLASS_LIMIT]).
+ * With `from`, only |D| ≥ from, so a caller can extend a list it already has instead of starting again.
+ */
+export function classNumbers(limit: number, from = 3): [number, number][] {
   const n = Math.max(3, Math.min(MAX_CLASS_LIMIT, Math.floor(Number.isFinite(limit) ? limit : 3)));
+  const start = Math.max(3, Math.floor(Number.isFinite(from) ? from : 3));
   const out: [number, number][] = [];
-  for (let k = 3; k <= n; k++) if (isFundamental(-k)) out.push([-k, classNumber(-k)]);
+  for (let k = start; k <= n; k++) if (isFundamental(-k)) out.push([-k, classNumber(-k)]);
   return out;
 }
 

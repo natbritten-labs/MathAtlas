@@ -42,11 +42,13 @@ export function LllStepper() {
     .filter((r): r is NonNullable<typeof r> => r !== null)
     .sort((a, b) => a.dirichletRatio - b.dirichletRatio)[0];
 
+  // Keyed on the bigint q, not the result object, so the search does not rerun on every render.
+  const bestQ = best?.q ?? null;
   const brute = useMemo(() => {
-    if (!done || !best || best.q > BigInt(BRUTE_CAP)) return null;
-    const recs = simultaneousRecords(alphas, Number(best.q));
+    if (!done || bestQ === null || bestQ > BigInt(BRUTE_CAP)) return null;
+    const recs = simultaneousRecords(alphas, Number(bestQ));
     return recs[recs.length - 1];
-  }, [done, best, alphas]);
+  }, [done, bestQ, alphas]);
 
   const changeK = (v: number) => {
     setK(Math.round(v));
@@ -124,8 +126,9 @@ export function LllStepper() {
             </>
           ) : (
             <>
-              Reduced in {run.steps.length} steps, to q = {best ? short(best.q) : '—'} with score {best ? best.dirichletRatio.toFixed(3) : '—'}. A search of
-              every q up to that size is out of reach here; LLL needed only a few dozen operations on vectors.
+              Reduced in {run.steps.length} steps, to q = {best ? short(best.q) : '—'} with score {best ? best.dirichletRatio.toFixed(3) : '—'}. That is
+              beyond the {BRUTE_CAP.toLocaleString('en-US')} values of q this demo will check one by one, and a search grows with q while LLL needed only{' '}
+              {run.steps.length} operations on vectors.
             </>
           )}
         </DemoCallout>

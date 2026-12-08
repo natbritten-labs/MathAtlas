@@ -26,6 +26,10 @@ export function ThueCone() {
     const e = -v.log10Dist / v.log10y;
     return !b || e > b.e ? { e, x: v.x, y: v.y } : b;
   }, null);
+  const top = Math.log10(C * M);
+  // The line is an estimate that is only sharp for large y; a few small-y pairs poke above it.
+  const above = vals.filter((v) => v.log10Dist > top - d * v.log10y);
+  const maxYAbove = above.reduce((a, v) => Math.max(a, v.y), 0);
   const xMax = Math.log10(MAX_SMALL_RANGE);
   const yMin = -9;
 
@@ -37,7 +41,6 @@ export function ThueCone() {
         fmtX: (v) => String(v),
         fmtY: (v) => String(v),
       });
-      const top = Math.log10(C * M);
       drawCurve(ctx, plot, [[0, top], [xMax, top - d * xMax]], INK.bound, 2);
       drawCurve(ctx, plot, [[0, top], [xMax, top - (d / 2 + 1) * xMax]], INK.ineffective, 1.5, [6, 4]);
       for (const v of vals) {
@@ -47,7 +50,7 @@ export function ThueCone() {
       label(ctx, `slope −${d}: C·M/y^${d}`, plot.x(xMax) - 4, plot.y(top - d * xMax) - 12, INK.bound, 'right');
       label(ctx, `slope −${d / 2 + 1}: Thue`, plot.x(xMax) - 4, plot.y(top - (d / 2 + 1) * xMax) - 12, INK.ineffective, 'right');
     },
-    [vals, C, M, d, xMax]
+    [vals, top, d, xMax]
   );
 
   return (
@@ -77,7 +80,7 @@ export function ThueCone() {
             slope −(d/2 + 1)
           </Key>
         </Legend>
-        <ConeCallout count={vals.length} best={best} d={d} M={M} />
+        <ConeCallout count={vals.length} above={above.length} maxYAbove={maxYAbove} best={best} d={d} M={M} />
         <DemoNote>
           Vertical: log₁₀ |θ − x/y| for the nearest real root θ of F(t, 1). From F(x, y) = a₀∏(x − θᵢy), |θ − x/y| ≤ C·|F(x, y)|/y<sup>d</sup> with C = 1/(|a₀|∏|θ − θᵢ|)
           over the other roots, up to a factor close to 1. Every coprime (x, y) with 1 ≤ y ≤ {MAX_SMALL_RANGE} is tested.
@@ -87,13 +90,32 @@ export function ThueCone() {
   );
 }
 
-function ConeCallout({ count, best, d, M }: { count: number; best: { e: number; x: number; y: number } | null; d: number; M: number }) {
+function ConeCallout({
+  count,
+  above,
+  maxYAbove,
+  best,
+  d,
+  M,
+}: {
+  count: number;
+  above: number;
+  maxYAbove: number;
+  best: { e: number; x: number; y: number } | null;
+  d: number;
+  M: number;
+}) {
   if (!best) return <DemoCallout>No small values with y ≥ 2 yet. Raise M.</DemoCallout>;
+  const placement =
+    above === 0
+      ? 'they all sit under the rose line'
+      : `all but ${above} sit under the rose line (the exceptions have y ≤ ${maxYAbove}, where the estimate is rough)`;
   return (
     <DemoCallout>
-      {count} pairs give |F(x, y)| ≤ {M}, and they all sit under the rose line: each is a fraction x/y within about {`${M}/y^${d}`} of a root, an exponent near {d}. The
-      best, {best.x}/{best.y}, reaches exponent {best.e.toFixed(2)}. Thue proved in 1909 that exponents above {d / 2 + 1} (the violet line’s slope) happen only
-      finitely often, so for any fixed M the points must eventually stop. His proof is ineffective: it says the cloud ends but not where.
+      {count} pair{count === 1 ? ' gives' : 's give'} |F(x, y)| ≤ {M}, and {placement}: each is a fraction x/y within about {`${M}/y^${d}`} of a root, an exponent near{' '}
+      {d} once y is large. The best, {best.x}/{best.y}, reaches exponent {best.e.toFixed(2)}; with y this small the exponent is a rough guide. Thue proved in 1909
+      that exponents above {d / 2 + 1} (the violet line’s slope) happen only finitely often, so for any fixed M the points must eventually stop. His proof is
+      ineffective: it says the cloud ends but not where.
     </DemoCallout>
   );
 }

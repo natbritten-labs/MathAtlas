@@ -24,7 +24,7 @@ export default function MetricTheoryPage() {
         <p>
           Questions about one particular number, π or ∛2, are usually very hard. Questions about a typical number are often easy. Pick a real number at
           random and, with probability 1, its continued fraction obeys exact statistical laws, its irrationality exponent is 2, and whether it has
-          infinitely many approximations within ψ(q)/q depends only on whether Σψ(q) diverges. This is the metric theory, which measures sets of numbers
+          infinitely many approximations within ψ(q)/q depends, for decreasing ψ, only on whether Σψ(q) diverges. This is the metric theory, which measures sets of numbers
           instead of studying them one at a time.
         </p>
       </PageHeader>
