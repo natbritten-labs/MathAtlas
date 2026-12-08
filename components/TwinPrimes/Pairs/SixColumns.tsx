@@ -16,10 +16,12 @@ import { INK, useCanvas } from '../shared/canvas';
 const MODULI = [4, 6, 10, 12, 30] as const;
 type Modulus = (typeof MODULI)[number];
 const COUNT_TO = 1_000_000;
+/** Largest cell size, in CSS pixels. */
+const CELL = 44;
 
 export function SixColumns() {
   const [m, setM] = useState<Modulus>(6);
-  const rows = m <= 6 ? 24 : m <= 12 ? 16 : 8;
+  const rows = m <= 6 ? 12 : m <= 12 ? 10 : 6;
   const N = m * rows - 1;
   const kinds = useMemo(() => classify(N + 2), [N]);
   const table = useMemo(() => residueTable(m, COUNT_TO), [m]);
@@ -28,8 +30,8 @@ export function SixColumns() {
 
   const ref = useCanvas(
     (ctx, width, height) => {
-      const headH = 22;
-      const cell = Math.min(width / m, (height - headH) / rows);
+      const cell = Math.min(width / m, height / (rows + 0.7));
+      const headH = cell * 0.7;
       const ox = (width - cell * m) / 2;
       ctx.font = `${Math.max(8, Math.min(12, cell * 0.36))}px ui-monospace, monospace`;
       ctx.textAlign = 'center';
@@ -61,7 +63,13 @@ export function SixColumns() {
   return (
     <DemoFrame>
       <div className="grid gap-4 p-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,280px)]">
-        <canvas ref={ref} className="h-[420px] w-full rounded sm:h-[520px]" role="img" aria-label={`The numbers 1 to ${N} in ${m} columns`} />
+        <canvas
+          ref={ref}
+          className="mx-auto w-full rounded"
+          style={{ maxWidth: m * CELL, aspectRatio: `${m} / ${rows + 0.7}` }}
+          role="img"
+          aria-label={`The numbers 1 to ${N} in ${m} columns`}
+        />
         <div className="space-y-3">
           <div className="grid grid-cols-2 gap-3">
             <DemoStat value={`${coprime} of ${m}`} label="columns that can hold more than one prime" />
@@ -113,7 +121,7 @@ export function SixColumns() {
             'With 12 columns the primes after 3 use columns 1, 5, 7 and 11, and twin pairs start only in 5 and 11: both are 6n − 1.'}
           {m === 30 &&
             `With 30 columns only 8 can hold primes, and only 3 of those can start a twin pair: 11, 17 and 29. The local rules at 2, 3 and 5 already rule out most of the line, and they are where the twin prime constant comes from.`}
-          {` Up to ${grouped(COUNT_TO)}, every twin pair starts in one of the ${allowed.length} allowed column${allowed.length === 1 ? '' : 's'}, apart from the first few pairs that use a prime dividing ${m}.`}
+          {` Up to ${grouped(COUNT_TO)}, every twin pair starts in column ${allowed.join(', ').replace(/, (\d+)$/, ' or $1')}, apart from the first few pairs that use a prime dividing ${m}.`}
         </DemoCallout>
         <DemoNote>A column that shares a factor with the number of columns holds at most one prime, the factor itself. Counting by columns is the first step of every sieve in this module.</DemoNote>
       </DemoControls>

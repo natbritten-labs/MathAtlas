@@ -78,7 +78,7 @@ export function GapStats() {
         </div>
         <DemoCallout>
           {run.done
-            ? `Among the ${grouped(total)} gaps up to ${grouped(reached)}: one gap of 1, between 2 and 3, and ${odd === 0 ? 'no other odd gap at all, since both ends of every other gap are odd' : `${odd} odd gaps`}. Gaps of 2 and 4 are almost equally common (${grouped(g2)} and ${grouped(g4)}), and gaps of 6 beat both (${grouped(g6)}, ${(g6 / Math.max(1, g2)).toFixed(2)} times the twins), because a gap of 6 does not have to avoid a multiple of 3.${common === 6 ? ' 6 is the most common gap, the jumping champion.' : ''}`
+            ? `Among the ${grouped(total)} gaps up to ${grouped(reached)}: one gap of 1, between 2 and 3, and ${odd === 0 ? 'no other odd gap at all, since both ends of every other gap are odd' : `${odd} odd gaps`}. Gaps of 2 and 4 are almost equally common (${grouped(g2)} and ${grouped(g4)}), and gaps of 6 beat both (${grouped(g6)}, ${(g6 / Math.max(1, g2)).toFixed(2)} times the twins), because a gap of 6 does not have to avoid a multiple of 3.${common === 6 ? ' Six is the most common gap of all here: the jumping champion.' : ''}`
             : `Counting… ${grouped(total)} gaps so far, up to ${grouped(reached)}.`}
         </DemoCallout>
       </DemoControls>
