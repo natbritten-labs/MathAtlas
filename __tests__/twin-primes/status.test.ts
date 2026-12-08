@@ -8,7 +8,7 @@ describe('where it stands', () => {
   it('is dated 8 December 2026 and calls the conjecture open', () => {
     expect(STATUS_DATE).toBe('2026-12-08');
     expect(STATUS_BOARD.find((s) => s.id === 'conjecture')?.kind).toBe('open');
-    expect(STATUS_BOARD.filter((s) => s.kind === 'claimed').map((s) => s.id)).toEqual(['axiom-212', 'openai-186']);
+    expect(STATUS_BOARD.filter((s) => s.kind === 'claimed').map((s) => s.id)).toEqual(['axiom-212', 'openai-186', 'later-claims']);
     expect(STATUS_BOARD.find((s) => s.id === 'stadlmann')?.kind).toBe('preprint');
   });
 
@@ -27,7 +27,7 @@ describe('where it stands', () => {
 
   it('gives the best bound under each assumption', () => {
     expect(bestBound('none').bound).toBe(246);
-    expect(bestBound('claims').bound).toBe(186);
+    expect(bestBound('claims').bound).toBe(176);
     expect(bestBound('eh').bound).toBe(12);
     expect(bestBound('geh').bound).toBe(PARITY_BARRIER);
   });

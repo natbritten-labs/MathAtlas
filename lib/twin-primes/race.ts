@@ -11,7 +11,8 @@
  * November 2013, k = 105; Polymath8b, Research in the Mathematical Sciences 1 (2014), k = 50, and
  * k = 5 and 3 under the Elliott–Halberstam conjecture and its generalisation; Stadlmann, arXiv
  * 2608.31126 (31 August 2026), k = 49; Charton et al., preliminary draft of 3 September 2026, k = 45;
- * OpenAI, paper dated 30 August 2026, k = 40. The 2026 papers were unrefereed on 8 December 2026,
+ * OpenAI, paper dated 30 August 2026, k = 40; Song and Yue, arXiv 2612.03693 (2 December 2026),
+ * k = 38. The 2026 papers were unrefereed on 8 December 2026,
  * and the last two rest on hypotheses their Lean deductions take as inputs.
  */
 import { createPrimeStream, primeTable, runPrimeStreamFor, type PrimeStream } from './sieve';
@@ -38,7 +39,22 @@ export const MILESTONES: readonly Milestone[] = [
   { id: 'stadlmann', who: 'Julia Stadlmann', when: '31 August 2026', year: 2026.66, k: 49, bound: 240, status: 'preprint', note: 'An unrefereed preprint combining Bombieri–Vinogradov with newer estimates for smooth moduli.' },
   { id: 'charton', who: 'Charton et al. (Axiom Math)', when: '3 September 2026', year: 2026.67, k: 45, bound: 212, status: 'claim', note: 'Built on Stadlmann’s method; a Lean certificate of the deduction, with the analytic estimates as hypotheses.' },
   { id: 'openai', who: 'OpenAI', when: 'paper dated 30 August 2026', year: 2026.66, k: 40, bound: 186, status: 'claim', note: 'Attributed to the model GPT-6 Astra; Lean proof conditional on three input axioms.' },
+  { id: 'song-yue', who: 'Zhao Song and Song Yue', when: '2 December 2026', year: 2026.92, k: 38, bound: 176, status: 'claim', note: 'A 324-page arXiv preprint building on the earlier 2026 papers; no formal verification reported.' },
 ];
+
+/** The horizontal plot domain of the race chart. */
+export const RACE_X_DOMAIN: [number, number] = [-0.4, 7.6];
+
+// The 2026 band, in order of release (OpenAI's paper is dated 30 August but appeared on 3 September,
+// with Axiom's draft).
+const SLOT_2026: Record<string, number> = { stadlmann: 5.2, charton: 5.85, openai: 6.5, 'song-yue': 7.15 };
+
+/** Where a milestone sits on the race chart: 2013–14 spread out by date, 2026 in its own band. */
+export function racePlotX(m: Milestone): number {
+  if (m.status === 'conditional') return m.id === 'eh' ? 2.8 : 4.0;
+  if (m.year < 2020) return (m.year - 2013.2) * 4;
+  return SLOT_2026[m.id] ?? RACE_X_DOMAIN[1] - 0.3;
+}
 
 export const CONDITIONAL: readonly Milestone[] = [
   { id: 'eh', who: 'Maynard (2013)', when: 'assuming Elliott–Halberstam', year: 2013.88, k: 5, bound: 12, status: 'conditional', note: 'M₅ > 2, and the narrowest admissible 5-tuple has width 12.' },

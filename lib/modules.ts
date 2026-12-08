@@ -1668,7 +1668,7 @@ export const MATH_MODULES = [
     longDescription:
       'Light up the twin primes and see why they sit at 6n \u00b1 1, count them live to a hundred million against the Hardy\u2013Littlewood prediction and the published counts to 10\u00b9\u2079, build the twin prime constant from local factors, '
       + 'sum Brun\u2019s constant and meet the Pentium bug, run the sieves and watch the parity problem stop them, find Chen primes, check admissible tuples, follow Zhang\u2019s 70 million down to 246 with a live variational problem, '
-      + 'chart gaps and jumping champions, test record candidates in BigInt, count twin polynomials over finite fields, and see the 2026 claims of 240, 212 and 186.',
+      + 'chart gaps and jumping champions, test record candidates in BigInt, count twin polynomials over finite fields, and see the 2026 claims from 240 down to 176.',
     accentColor: 'purple',
     features: [
       'Every twin pair up to 10\u2078 counted live, matching the published counts, against Hardy\u2013Littlewood to 10\u00b9\u2079',

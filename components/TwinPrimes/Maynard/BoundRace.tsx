@@ -5,7 +5,7 @@ import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat 
 import { Key, Legend } from '@/components/Mechanics/Rotation/shared';
 import { grouped } from '@/lib/abc/bigint';
 import { narrowestWidth } from '@/lib/twin-primes/admissible-data';
-import { CONDITIONAL, MILESTONES, createZhangTuple, runZhangTupleFor, type Milestone, type MilestoneStatus, type ZhangTuple } from '@/lib/twin-primes/race';
+import { CONDITIONAL, MILESTONES, RACE_X_DOMAIN, createZhangTuple, racePlotX, runZhangTupleFor, type MilestoneStatus, type ZhangTuple } from '@/lib/twin-primes/race';
 import { INK, disc, drawAxes, label, makePlot, pointerPos, useCanvas, useChunkedLoop } from '../shared/canvas';
 
 /**
@@ -19,12 +19,6 @@ const COLOUR: Record<MilestoneStatus, string> = {
   claim: INK.claim,
   conditional: INK.muted,
 };
-
-// Plot positions: the 2013–14 race is spread out, and 2026 gets its own band.
-function xPos(m: Milestone): number {
-  if (m.year < 2020) return (m.year - 2013.2) * 4;
-  return 5.2 + (m.year - 2026.6) * 30 + (m.id === 'openai' ? 0.9 : 0);
-}
 
 const ALL = [...MILESTONES, ...CONDITIONAL];
 
@@ -50,10 +44,10 @@ export function BoundRace() {
 
   const ref = useCanvas(
     (ctx, width, height) => {
-      const plot = makePlot(width, height, [-0.4, 7.6], [0.5, 8.2], { left: 56, right: 14, top: 16, bottom: 34 });
+      const plot = makePlot(width, height, RACE_X_DOMAIN, [0.5, 8.2], { left: 56, right: 14, top: 16, bottom: 34 });
       drawAxes(ctx, plot, [], [1, 2, 3, 4, 5, 6, 7, 8], { fmtY: (v) => `10${'⁰¹²³⁴⁵⁶⁷⁸'[v]}`, yLabel: 'bound on the gap' });
       label(ctx, '2013–2014', plot.x(1.6), plot.y(0.5) + 14, INK.dim, 'center');
-      label(ctx, '2026', plot.x(5.9), plot.y(0.5) + 14, INK.dim, 'center');
+      label(ctx, '2026', plot.x(6.2), plot.y(0.5) + 14, INK.dim, 'center');
       const y2 = plot.y(Math.log10(2));
       ctx.save();
       ctx.setLineDash([3, 4]);
@@ -70,7 +64,7 @@ export function BoundRace() {
       ctx.lineWidth = 2;
       ctx.beginPath();
       proved.forEach((x, i) => {
-        const px = plot.x(xPos(x));
+        const px = plot.x(racePlotX(x));
         const py = plot.y(Math.log10(x.bound));
         if (i) ctx.lineTo(px, py);
         else ctx.moveTo(px, py);
@@ -78,7 +72,7 @@ export function BoundRace() {
       ctx.lineTo(plot.left + plot.width, plot.y(Math.log10(246)));
       ctx.stroke();
       for (const x of ALL) {
-        const px = x.status === 'conditional' ? plot.x(x.id === 'eh' ? 2.8 : 4.0) : plot.x(xPos(x));
+        const px = plot.x(racePlotX(x));
         const py = plot.y(Math.log10(x.bound));
         disc(ctx, px, py, x.id === picked ? 7 : 5, COLOUR[x.status]);
         if (x.id === picked) {
@@ -97,11 +91,11 @@ export function BoundRace() {
   const onPointer = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const [px, py] = pointerPos(e);
     const rect = e.currentTarget.getBoundingClientRect();
-    const plot = makePlot(rect.width, rect.height, [-0.4, 7.6], [0.5, 8.2], { left: 56, right: 14, top: 16, bottom: 34 });
+    const plot = makePlot(rect.width, rect.height, RACE_X_DOMAIN, [0.5, 8.2], { left: 56, right: 14, top: 16, bottom: 34 });
     let best = picked;
     let bestD = 30 * 30;
     for (const x of ALL) {
-      const cx = x.status === 'conditional' ? plot.x(x.id === 'eh' ? 2.8 : 4.0) : plot.x(xPos(x));
+      const cx = plot.x(racePlotX(x));
       const cy = plot.y(Math.log10(x.bound));
       const d = (cx - px) ** 2 + (cy - py) ** 2;
       if (d < bestD) {

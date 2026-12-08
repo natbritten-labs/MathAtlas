@@ -1510,6 +1510,7 @@ const PRONUNCIATIONS = [
   ['\\bShusterman\\b', 'SHOO-ster-man'],
   ['\\bStadlmann\\b', 'SHTAHD-ul-mahn'],
   ['\\bCharton\\b', 'shar-TOHN'],
+  ['\\bSong Yue\\b', 'Song yoo-EH'],
   ['\\bPolymath8b\\b', 'Polymath eight B'],
   ['\\bPolymath8a\\b', 'Polymath eight A'],
   ['\\bPolymath8\\b', 'Polymath eight'],

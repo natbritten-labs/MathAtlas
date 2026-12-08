@@ -81,17 +81,19 @@ export default function MaynardTaoPage() {
           </p>
           <p>
             When Maynard’s paper appeared the project restarted as Polymath8b and reached 246 in April 2014 (Research in the Mathematical Sciences, 2014).
-            The same paper proved 12 under the Elliott–Halberstam conjecture and 6 under its generalised form, and explained why sieve methods alone cannot
+            Maynard had shown 12 under the Elliott–Halberstam conjecture; the same paper proved 6 under its generalised form, and explained why sieve methods alone cannot
             go below 6: the parity problem (see{' '}
             <Link href="/twin-primes/the-parity-problem" className="text-module hover:underline">
               The Parity Problem
             </Link>
-            ). In August 2026 Axiom Math reported that AxiomProver had formalised Maynard’s 600 and the 246 bound in Lean, as the library PrimeGapsLib.
+            ). In August 2026 Axiom Math reported that AxiomProver had formalised Maynard’s 600 and the 246 bound in Lean, as the library PrimeGapsLib; the one input it takes on trust is the
+            Bombieri–Vinogradov theorem, proved in 1965 but not yet in Lean.
           </p>
           <p>
             Then, after twelve years, the number moved: Julia Stadlmann’s preprint of 31 August 2026 gives 240 with an admissible 49-tuple, and within days
             came the claims of 212 by Charton and colleagues at Axiom Math and 186 by OpenAI, each with a Lean deduction that takes analytic estimates and
-            numerical certificates as hypotheses. On 8 December 2026 none of the three was refereed; see{' '}
+            numerical certificates as hypotheses. Later preprints claim lower still, down to 176 (Zhao Song and Song Yue, 2 December 2026). On 8 December
+            2026 none of these was refereed; see{' '}
             <Link href="/twin-primes/where-it-stands" className="text-module hover:underline">
               Where It Stands
             </Link>
@@ -136,7 +138,7 @@ export default function MaynardTaoPage() {
           <li>Maynard and Tao (2013) let the sieve weight depend on each shift separately; the whole method then hangs on one number, M<sub>k</sub>.</li>
           <li>M<sub>k</sub> &gt; 4 gives two primes in every admissible k-tuple infinitely often; M₁₀₅ &gt; 4 gave 600, and Polymath8b’s refinements gave 246 (2014).</li>
           <li>Under Elliott–Halberstam the bound is 12, and under its generalised form 6; sieves alone cannot go below 6.</li>
-          <li>In 2026 Stadlmann posted 240, and Axiom Math and OpenAI claimed 212 and 186; none was refereed by 8 December 2026.</li>
+          <li>In 2026 Stadlmann posted 240, Axiom Math and OpenAI claimed 212 and 186, and Song and Yue claimed 176; none was refereed by 8 December 2026.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}

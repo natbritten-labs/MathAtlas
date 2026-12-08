@@ -120,7 +120,7 @@ export const TWIN_PRIMES_PAGES: LessonInfo[] = [
     title: 'Where It Stands',
     shortTitle: 'Where It Stands',
     description:
-      'A dated status board: the conjecture is open, 246 is the published bound, and the 2026 claims of 240, 212 and 186. What would follow from Elliott–Halberstam, and why 2 needs a new idea',
+      'A dated status board: the conjecture is open, 246 is the published bound, and the 2026 claims from 240 down to 176. What would follow from Elliott–Halberstam, and why 2 needs a new idea',
     demoCount: 3,
   },
 ];

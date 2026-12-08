@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { MAX_K, POLYMATH_MK, buildBasis, maxDegree, evaluateF, exactM2, mkUpperBound, optimiseMk, partitionsNoOnes } from '@/lib/twin-primes/maynard';
-import { CONDITIONAL, MILESTONES, createZhangTuple, runZhangTupleFor, translateCensus } from '@/lib/twin-primes/race';
+import { CONDITIONAL, MILESTONES, RACE_X_DOMAIN, createZhangTuple, racePlotX, runZhangTupleFor, translateCensus } from '@/lib/twin-primes/race';
 import { NAMED_TUPLES, narrowestWidth } from '@/lib/twin-primes/admissible-data';
 
 describe('Maynard’s variational problem', () => {
@@ -111,5 +111,16 @@ describe('the race from 70 million to 246', () => {
     // Translates with at least two primes keep turning up.
     expect(c.histogram.slice(2).reduce((a, b) => a + b, 0)).toBeGreaterThan(1000);
     expect(translateCensus([0, 2], -5).histogram.reduce((a, b) => a + b, 0)).toBe(1);
+  });
+
+  it('places every milestone inside the race chart, the 2026 ones apart', () => {
+    const all = [...MILESTONES, ...CONDITIONAL];
+    for (const m of all) {
+      const x = racePlotX(m);
+      expect(x, m.id).toBeGreaterThan(RACE_X_DOMAIN[0]);
+      expect(x, m.id).toBeLessThan(RACE_X_DOMAIN[1]);
+    }
+    const recent = MILESTONES.filter((m) => m.year > 2020).map(racePlotX).sort((a, b) => a - b);
+    for (let i = 1; i < recent.length; i++) expect(recent[i] - recent[i - 1]).toBeGreaterThan(0.4);
   });
 });
