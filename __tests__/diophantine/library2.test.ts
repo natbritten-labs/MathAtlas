@@ -253,6 +253,8 @@ describe('Apéry forms', () => {
     }
     // The form for n = 150 is far below 1 but nonzero.
     expect(f[149].log10Form).toBeLessThan(-25);
+    // The Q slider in the Apéry demo goes to 10⁴⁰: every such floor is crossed on the chart.
+    expect(Math.min(...f.map((r) => r.log10Form))).toBeLessThan(-40);
     const slope = (f[149].log10Form - f[99].log10Form) / 50;
     // dₙ = lcm(1, …, n) grows like e^(n + o(n)), so the measured rate wanders around the limit.
     expect(slope).toBeLessThan(APERY_SLOPE / 2);

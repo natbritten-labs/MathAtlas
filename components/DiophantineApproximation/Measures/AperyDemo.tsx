@@ -16,6 +16,8 @@ import { INK, disc, drawAxes, drawCurve, label, makePlot, niceTicks, superscript
  */
 
 const N_MAX = 150;
+/** The teal combination reaches about 10⁻⁴¹ by n = 150, so every Q up to 10⁴⁰ is crossed on the chart. */
+const Q_MAX_LOG = 40;
 
 export function AperyDemo() {
   const [n, setN] = useState(30);
@@ -78,7 +80,7 @@ export function AperyDemo() {
         <LabeledSlider
           label="suppose ζ(3) = P/Q with Q up to 10^k"
           min={2}
-          max={60}
+          max={Q_MAX_LOG}
           value={logQ}
           displayValue={`k = ${logQ}`}
           onValueChange={(v) => setLogQ(Math.round(v))}
