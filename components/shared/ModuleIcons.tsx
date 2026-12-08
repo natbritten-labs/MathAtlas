@@ -2810,6 +2810,30 @@ export function PoincareIcon({ className = '', size = 32 }: IconProps) {
   );
 }
 
+/**
+ * abc Conjecture - a short bar and a long bar laid end to end make c, with a few prime dots on each
+ */
+export function AbcIcon({ className = '', size = 32 }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 32 32"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+    >
+      <rect x="3" y="7" width="7" height="5" rx="1.5" className="fill-sky-400" opacity="0.9" />
+      <rect x="11" y="7" width="18" height="5" rx="1.5" className="fill-amber-400" opacity="0.9" />
+      <rect x="3" y="18" width="26" height="5" rx="1.5" className="fill-violet-500" />
+      <path d="M 3 15 L 29 15" className="stroke-violet-300" strokeWidth="1" strokeDasharray="1.5 1.5" opacity="0.7" />
+      <circle cx="6.5" cy="27.5" r="1.4" className="fill-pink-400" />
+      <circle cx="11" cy="27.5" r="1.4" className="fill-amber-300" />
+      <circle cx="15.5" cy="27.5" r="1.4" className="fill-emerald-400" />
+    </svg>
+  );
+}
+
 /** Each math module's icon, keyed by registry id (see lib/modules.ts). */
 /** A 32 × 32 frame for the economics module icons */
 function Frame({ size, className, children }: IconProps & { children: React.ReactNode }) {
@@ -3059,6 +3083,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'birch-swinnerton-dyer': BsdIcon,
   'cryptography': CryptographyIcon,
   'poincare-conjecture': PoincareIcon,
+  'abc-conjecture': AbcIcon,
   'supply-and-demand': SupplyAndDemandIcon,
   'consumer-choice': ConsumerChoiceIcon,
   'firms-and-markets': FirmsAndMarketsIcon,

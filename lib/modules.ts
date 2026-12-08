@@ -83,6 +83,7 @@ import { BUBBLES_AND_PANICS_PAGES } from './bubbles-and-panics-config';
 import { LEMONS_AND_SIGNALS_PAGES } from './lemons-and-signals-config';
 import { CYCLES_AND_CHAOS_PAGES } from './cycles-and-chaos-config';
 import { MACROECONOMICS_PAGES } from './macroeconomics-config';
+import { ABC_PAGES } from './abc-conjecture-config';
 
 /**
  * The math module registry: the single source of truth for which modules
@@ -1640,6 +1641,24 @@ export const MATH_MODULES = [
       'The figure-eight knot complement built from ideal tetrahedra and its hyperbolic volume',
     ],
     pages: POINCARE_PAGES,
+  },
+  {
+    id: 'abc-conjecture',
+    title: 'abc Conjecture',
+    description: 'a + b = c and the primes that divide them \u2014 the radical, quality and hits, every hit up to a million, Mason\u2013Stothers for polynomials, Fermat, perfect powers, the Frey curve and Szpiro, Wieferich primes, the proved bounds, the search, the exceptional set, Mochizuki\u2019s claim and where it stands',
+    longDescription:
+      'Add two numbers and factor all three, find every abc hit up to a million in the browser and recompute the table of record triples, double an exponent to make hits forever, '
+      + 'prove the polynomial version and get Fermat for polynomials free, see why abc would settle Fermat for large exponents, compute the Frey curve\u2019s discriminant and conductor by Tate\u2019s algorithm, '
+      + 'hunt Wieferich primes, set the proved bounds against the data, count the exceptional triples against the 2024\u20132026 theorems, and follow the inter-universal Teichm\u00fcller dispute to the end of 2026.',
+    accentColor: 'violet',
+    features: [
+      'Every abc hit up to two million found live, and the published counts recomputed',
+      'The 241 known triples of quality above 1.4, each radical and quality recomputed in BigInt',
+      'Mason\u2013Stothers for polynomials with the Wronskian proof step by step',
+      'Frey curves with discriminant and conductor from Tate\u2019s algorithm, and Szpiro ratios',
+      'Wieferich prime search, proved bounds on a log scale, and the exceptional set counted against recent theorems',
+    ],
+    pages: ABC_PAGES,
   },
 ] as const satisfies readonly MathModule[];
 
