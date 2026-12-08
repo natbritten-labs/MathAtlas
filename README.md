@@ -39,6 +39,10 @@ __tests__/    tests, mostly for the math in lib/
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Privacy
+
+The site uses [Vercel Web Analytics](https://vercel.com/docs/analytics/privacy-policy), which sets no cookies. Besides page views, it records when a lesson's demo is first used and when its narration is played or finished, with only the module and lesson attached. The events are in [`lib/analytics.ts`](lib/analytics.ts).
+
 ## License
 
 Code: [MIT](LICENSE). Narration scripts and audio: [CC BY-NC 4.0](LICENSE-CONTENT).
