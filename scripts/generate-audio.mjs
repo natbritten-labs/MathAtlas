@@ -1476,6 +1476,17 @@ const PRONUNCIATIONS = [
   ['\\bVojta\\b', 'VOY-tah'],
   ['\\bZilber\\b', 'ZIL-ber'],
   ['\\bPalenstijn\\b', 'PAH-len-stine'],
+  ['\\bLeiden\\b', 'LIE-den'],
+  ['\\bPreda\\b', 'PREH-dah'],
+  ['\\bMahler\\b', 'MAH-ler'],
+  ['\\bvan Frankenhuysen\\b', 'vahn FRANK-en-high-zen'],
+  ['\\bFrankenhuysen\\b', 'FRANK-en-high-zen'],
+  ['\\bKunrui\\b', 'KOON-ray'],
+  ['\\bDokchitser\\b', 'dok-CHIT-ser'],
+  ['\\bHellegouarch\\b', 'el-uh-GWARSH'],
+  ['\\bMirimanoff\\b', 'mee-ree-MAH-noff'],
+  ['\\bAbderrahmane\\b', 'ab-der-rah-MAHN'],
+  ['\\bde Smit\\b', 'duh SMIT'],
 ];
 
 // JavaScript's \b only knows ASCII letters, so '\\bPoincaré\\b' never matched ("é" counts as a
