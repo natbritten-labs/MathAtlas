@@ -1530,6 +1530,10 @@ const PRONUNCIATIONS = [
   ['\\bSt[äa]ckel\\b', 'SHTECK-el'],
   ['\\bVojvoda\\b', 'VOY-voh-dah'],
   ['\\bAstra\\b', 'ASS-truh'],
+  ['\\bR[ée]nyi\\b', 'RAYN-yee'],
+  ['\\bRichert\\b', 'RIKH-ert'],
+  ['\\bBuchstab\\b', 'BOOKH-shtahb'],
+  ['\\bTrudgian\\b', 'TRUDGE-ee-an'],
 ];
 
 // JavaScript's \b only knows ASCII letters, so '\\bPoincaré\\b' never matched ("é" counts as a
