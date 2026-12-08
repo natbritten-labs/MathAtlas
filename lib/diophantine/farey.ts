@@ -109,3 +109,47 @@ export function runLengths(dirs: readonly ('L' | 'R')[]): number[] {
   }
   return out;
 }
+
+/** The fractions that first appear in Fₙ: those with denominator exactly n (n ≥ 2). */
+export function newInFarey(n: number): SmallFraction[] {
+  const N = Math.max(1, Math.min(MAX_FAREY_ORDER, Math.floor(Number.isFinite(n) ? n : 1)));
+  if (N === 1) return [{ p: 0, q: 1 }, { p: 1, q: 1 }];
+  const out: SmallFraction[] = [];
+  for (let p = 1; p < N; p++) if (gcd(p, N) === 1) out.push({ p, q: N });
+  return out;
+}
+
+function gcd(a: number, b: number): number {
+  while (b) [a, b] = [b, a % b];
+  return a;
+}
+
+/** Whether every pair of neighbours in the list a/b < c/d has bc − ad = 1. */
+export function neighboursUnimodular(seq: readonly SmallFraction[]): boolean {
+  for (let i = 0; i + 1 < seq.length; i++) if (seq[i + 1].p * seq[i].q - seq[i].p * seq[i + 1].q !== 1) return false;
+  return true;
+}
+
+export interface TreeNode extends SmallFraction {
+  depth: number;
+  /** Position in the in-order listing of the tree to this depth, from 0. */
+  order: number;
+}
+
+/**
+ * The Stern–Brocot tree to the given depth (1/1 at depth 0; depth clamped to [0, 9]), every node with
+ * its in-order position, which is also its order along the number line.
+ */
+export function sternBrocotTree(depth: number): TreeNode[] {
+  const D = Math.max(0, Math.min(9, Math.floor(Number.isFinite(depth) ? depth : 0)));
+  const out: TreeNode[] = [];
+  const walk = (lo: SmallFraction, hi: SmallFraction, d: number) => {
+    if (d > D) return;
+    const m = mediant(lo, hi);
+    walk(lo, m, d + 1);
+    out.push({ ...m, depth: d, order: out.length });
+    walk(m, hi, d + 1);
+  };
+  walk({ p: 0, q: 1 }, { p: 1, q: 0 }, 0);
+  return out;
+}

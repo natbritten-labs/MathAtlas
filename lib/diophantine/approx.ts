@@ -179,6 +179,8 @@ export function bestApproximationsFirstKind(alpha: Interval, terms: readonly big
     const le = log10Error(alpha, a.p, a.q);
     if (le < best - 1e-12) {
       best = le;
+      // Two candidates can share q = 1 (a₀ and a₀ + 1); only the closer is a best approximation.
+      if (out.length && out[out.length - 1].q === a.q) out.pop();
       out.push({ p: a.p, q: a.q, kind: a.kind, log10err: le });
     }
   }
@@ -214,4 +216,83 @@ export function evertseLargeCount(d: number, delta: number): number {
   const de = Math.max(1e-4, Math.min(1, Number.isFinite(delta) ? delta : 1));
   const l = Math.log(2 * dd);
   return 2 ** 25 * de ** -3 * l * Math.max(Math.log(l / de), 1e-9);
+}
+
+export interface NearestFraction {
+  q: number;
+  p: bigint;
+  /** α − p/q, signed, as a double. */
+  signed: number;
+  /** q²·|α − p/q|: below 1 means p/q beats Dirichlet’s 1/q². */
+  scaled: number;
+}
+
+/** The fraction with denominator q nearest α (q clamped to [1, MAX_SWEEP_Q]). */
+export function nearestFraction(alpha: Interval, q: number): NearestFraction {
+  const n = Math.max(1, Math.min(MAX_SWEEP_Q, Math.floor(Number.isFinite(q) ? q : 1)));
+  const { p, signed } = distanceToInteger(alpha, BigInt(n));
+  // distanceToInteger measures qα − p; divide by q for α − p/q.
+  return { q: n, p, signed: signed / n, scaled: n * Math.abs(signed) };
+}
+
+export interface ConvergentRow extends Fraction {
+  n: number;
+  /** The partial quotient aₙ. */
+  a: bigint;
+  /** log₁₀|α − pₙ/qₙ|. */
+  log10err: number;
+  /** +1 when pₙ/qₙ is below α, −1 when above. */
+  side: 1 | -1;
+  /** qₙ²·|α − pₙ/qₙ|, always below 1. */
+  scaled: number;
+  /** Legendre’s criterion: |α − p/q| < 1/(2q²). */
+  legendre: boolean;
+}
+
+/**
+ * The first `count` convergents (at most the certain ones, and only while the interval is precise
+ * enough to judge them), with their errors, the side of α they fall on, and Legendre’s test.
+ */
+export function convergentTable(alpha: Interval, terms: readonly bigint[], count: number): ConvergentRow[] {
+  const n = Math.max(1, Math.min(terms.length, Math.floor(Number.isFinite(count) ? count : 1)));
+  const scaleDigits = alpha.scale.toString().length - 1;
+  const out: ConvergentRow[] = [];
+  const conv = convergents(terms.slice(0, n));
+  for (let i = 0; i < conv.length; i++) {
+    const { p, q } = conv[i];
+    const lq = log10Big(q);
+    if (2 * lq + 8 > scaleDigits) break;
+    const le = log10Error(alpha, p, q);
+    if (!Number.isFinite(le)) break;
+    const mid = alpha.lo + alpha.hi;
+    const side: 1 | -1 = TWO * p * alpha.scale < q * mid ? 1 : -1;
+    const ls = le + 2 * lq;
+    out.push({ n: i, p, q, a: terms[i], log10err: le, side, scaled: 10 ** ls, legendre: ls < -Math.log10(2) });
+  }
+  return out;
+}
+
+/** How many q in 1..Q have q²·|α − p/q| < 1 for the nearest p (Q clamped to MAX_SWEEP_Q). */
+export function dirichletHits(points: readonly SweepPoint[]): number {
+  let c = 0;
+  for (const pt of points) if (pt.scaled < 1) c++;
+  return c;
+}
+
+/**
+ * Best approximations of the first kind found by brute force: the q ≤ Q (Q clamped to
+ * MAX_SWEEP_Q) whose nearest fraction is closer to α than the nearest fraction of every smaller
+ * denominator. A check on the continued-fraction shortcut in bestApproximationsFirstKind.
+ */
+export function bruteBestFirstKind(alpha: Interval, Q: number): { q: number; p: bigint; log10err: number }[] {
+  const out: { q: number; p: bigint; log10err: number }[] = [];
+  let best = Infinity;
+  for (const pt of sweep(alpha, Q)) {
+    const le = Math.log10(Math.max(pt.scaled, 1e-300)) - 2 * Math.log10(pt.q);
+    if (le < best - 1e-12) {
+      best = le;
+      out.push({ q: pt.q, p: pt.p, log10err: le });
+    }
+  }
+  return out;
 }

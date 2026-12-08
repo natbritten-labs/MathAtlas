@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { CBRT2_MEASURES, cbrt2SolutionsUpTo, cbrt2YBoundLog10, curvePoints, evalForm, FORMS, realRoots, searchThue, solveCbrt2Certified, solutionsForY } from '@/lib/diophantine/thue';
 import { bakerDavenport, classNumber, classNumberOne, expPiSqrt, fibonacciPowers, isFundamental, powerPairs, searchThreeTwo } from '@/lib/diophantine/linear-forms';
 import { lll, lllApproximations, norm2, simultaneousRecords, sUnitSolutions, smoothNumbers } from '@/lib/diophantine/subspace';
-import { numberValue, numberCF } from '@/lib/diophantine/numbers';
+import { numberValue } from '@/lib/diophantine/numbers';
 import { aperyMeasure, aperyRows, MEASURES, PI_HISTORY } from '@/lib/diophantine/measures';
 import { digitHistogram, expectedCount, gaussKuzmin, geometricMean, khintchineCounts, KHINCHIN, LEVY, levyCurve, PSI, randomAlpha15, sampleContinuedFractions, seededRandom } from '@/lib/diophantine/metric';
 import { factorSeries, padicAbs, splitReal, startLittlewood, stepLittlewood } from '@/lib/diophantine/littlewood';
