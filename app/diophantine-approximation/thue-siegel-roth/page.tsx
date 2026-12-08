@@ -89,7 +89,7 @@ export default function ThueSiegelRothPage() {
             come from α computed to 260 certain digits in BigInt, enough to judge every q up to 10¹⁰⁰.
           </p>
           <p>
-            Most solutions have small q, where the exponent is inflated by small constants: 7/5 is within 0.0143 of √2, which is 5 to the power −2.64. Far out,
+            Most solutions have small q, where the exponent is inflated by small constants: 7/5 is within 0.0142 of √2, which is 5 to the power −2.64. Far out,
             a solution needs a large partial quotient. ∛2 has a 534 among its first forty partial quotients, which is why it has a solution near 10¹⁷
             that is better than its neighbours.
           </p>
@@ -113,7 +113,8 @@ export default function ThueSiegelRothPage() {
         <DeepDive title="What Roth’s theorem does not say" accentColor="teal">
           <p>
             Roth’s proof bounds the number of exceptions. Davenport and Roth (1955) made that count explicit, and Jan-Hendrik Evertse (arXiv
-            1008.2268) gave one of 2²⁵·δ⁻³·log(2d)·log(δ⁻¹·log(2d)) large solutions of |α − p/q| &lt; q<sup>−2−δ</sup>. What no one could extract from
+            1008.2268) showed that |α − p/q| &lt; H<sup>−2−δ</sup>, with H = max(|p|, q), has at most 2²⁵·δ⁻³·log(2d)·log(δ⁻¹·log(2d))
+            “large” solutions, those with H at least max(H(α), 2), where H(α) is the height of α’s minimal polynomial. What no one could extract from
             the proof was a bound on their size. The argument starts by assuming two solutions far apart and derives a contradiction, so it says
             nothing about a single solution at 10<sup>1000</sup>. For larger μ the curves above stop changing long before 10¹⁰⁰, and that is evidence, not proof. This is the subject of{' '}
             <Link href="/diophantine-approximation/ineffectivity" className="text-module hover:underline">

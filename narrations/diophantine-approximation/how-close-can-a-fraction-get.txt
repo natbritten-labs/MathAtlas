@@ -1,6 +1,6 @@
 Three hundred and fifty-five over one hundred and thirteen agrees with pi to six decimal places, with a denominator of only three digits. This module is about that trade-off. How close can a fraction p over q come to a number, for the size of q?
 
-With denominator q, the fractions sit one over q apart, so one of them is always within one over 2 q. The question is whether you can beat that, and Dirichlet's answer, from 1842, is the target in rose on every demo here: one over q squared.
+With denominator q, the fractions sit one over q apart, so one of them is always within one over 2 q. The question is whether you can beat that, and Dirichlet's answer, from 1842, is the target drawn in rose: one over q squared.
 
 The first demo takes one denominator at a time. The near-white line is your number. In the upper strip, the fractions with denominator q are marked around it. The lower strip magnifies the same picture q times, so the rose band, one over q squared on each side, always looks the same size. Slide q along. Usually the nearest fraction lands far outside the band. Now and then it falls inside, and turns teal. Seven works for pi. So does one hundred and thirteen.
 

@@ -119,8 +119,8 @@ export default function ContinuedFractionsPage() {
         <DeepDive title="Convergents, semiconvergents and which are best" accentColor="teal">
           <p>
             Between two convergents pₙ₋₂/qₙ₋₂ and pₙ/qₙ lie the semiconvergents (pₙ₋₂ + k·pₙ₋₁)/(qₙ₋₂ + k·qₙ₋₁) for 0 &lt; k &lt; aₙ; at k = aₙ the
-            formula gives pₙ/qₙ itself. For π the convergents 3/1 and 333/106 are joined through 13/4, 16/5, 19/6 and on to 311/99, and π’s 292 puts
-            291 semiconvergents between 333/106 and 103993/33102.
+            formula gives pₙ/qₙ itself. For π the convergents 3/1 and 333/106 are joined through 25/8, 47/15, 69/22 and on to 311/99, and π’s 292 puts
+            291 semiconvergents between 333/106 and 103993/33102. The first gap, between 1/0 and 22/7, holds 4/1, 7/2, 10/3, 13/4, 16/5 and 19/6.
           </p>
           <p>
             The best approximations of the second kind are exactly the convergents, a theorem going back to Lagrange (1770); this is the ringed list

@@ -90,7 +90,7 @@ export function FractionSweep() {
           <Key colour={INK.convergent}>a new record: a convergent</Key>
           <Key colour={INK.bound}>the 1/q² line is at height 1</Key>
         </Legend>
-        <SweepCallout id={id} Q={Q} bestScaled={best.scaled} bestP={best.p} bestQ={best.q} records={records.length + 1} />
+        <SweepCallout id={id} Q={Q} bestScaled={best.scaled} bestP={best.p} bestQ={best.q} records={records.length + 1} latest={records[records.length - 1] ?? pts[0]} />
         <DemoNote>
           Height is q²·|α − p/q| = q·‖qα‖ on a log scale, where ‖x‖ is the distance to the nearest integer, computed from α to 60 certain digits in
           BigInt arithmetic. A typical fraction is about 1/(4q) away, so the grey cloud rises like q/4; the question is how far below the rose line the dips go.
@@ -100,7 +100,23 @@ export function FractionSweep() {
   );
 }
 
-function SweepCallout({ id, Q, bestScaled, bestP, bestQ, records }: { id: NumberId; Q: number; bestScaled: number; bestP: bigint; bestQ: number; records: number }) {
+function SweepCallout({
+  id,
+  Q,
+  bestScaled,
+  bestP,
+  bestQ,
+  records,
+  latest,
+}: {
+  id: NumberId;
+  Q: number;
+  bestScaled: number;
+  bestP: bigint;
+  bestQ: number;
+  records: number;
+  latest: { p: bigint; q: number; scaled: number };
+}) {
   const name = NUMBERS[id].label;
   if (Q < 8) {
     return <DemoCallout>With only {Q} denominators there is little to see. Slide Q up: the grey cloud climbs with q, and a few teal dots stay below the rose line.</DemoCallout>;
@@ -116,8 +132,9 @@ function SweepCallout({ id, Q, bestScaled, bestP, bestQ, records }: { id: Number
   if (id === 'phi' || id === 'sqrt2') {
     return (
       <DemoCallout tone="teal">
-        The records for {name} level off instead of diving: the lowest so far is {bestScaled.toFixed(4)} at {short(bestP)}/{short(bestQ)}
-        {id === 'phi' ? ', approaching 1/√5 ≈ 0.4472. No number keeps its fractions further away; see The Golden Ratio Is Hardest.' : ', approaching 1/√8 ≈ 0.3536.'}
+        The records for {name} level off instead of diving: the latest, {short(latest.p)}/{short(latest.q)}, sits at {latest.scaled.toFixed(4)}, and they settle on{' '}
+        {id === 'phi' ? '1/√5 ≈ 0.4472' : '1/√8 ≈ 0.3536'}. The lowest, {bestScaled.toFixed(4)} at {short(bestP)}/{short(bestQ)}, came early and is never beaten.
+        {id === 'phi' ? ' No number keeps its fractions further away; see The Golden Ratio Is Hardest.' : ''}
       </DemoCallout>
     );
   }

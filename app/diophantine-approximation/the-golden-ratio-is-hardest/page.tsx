@@ -85,7 +85,8 @@ export default function GoldenRatioPage() {
           </p>
           <p>
             One question about the tree is still open. Frobenius asked in 1913 whether each Markov number is the largest entry of exactly one triple.
-            The uniqueness conjecture has been proved for prime powers and checked by computer far beyond any number in this demo, but not in general.
+            The uniqueness conjecture has been proved when the Markov number is a prime power (Baragar 1996, Schmutz 1996, Button 1998) and checked by
+            computer far beyond any number in this demo, but not in general.
           </p>
         </DeepDive>
       </section>

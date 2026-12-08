@@ -90,7 +90,7 @@ export function CountByExponent() {
           The curves rise steeply as μ falls towards 2, where the count becomes infinite.
         </DemoCallout>
         <DemoNote>
-          The same exhaustive search as above, read off for every μ from 2.05 to 3 at once. Every curve is a step function: it drops by one each time
+          The same exhaustive search as in the Count the Solutions demo, read off for every μ from 2.05 to 3 at once. Every curve is a step function: it drops by one each time
           μ passes the exponent of a solution.
         </DemoNote>
       </DemoControls>

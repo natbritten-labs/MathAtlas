@@ -12,7 +12,7 @@ import { BuildALiouvilleNumber } from '@/components/DiophantineApproximation/Lio
 export const metadata: Metadata = {
   title: 'Liouville Numbers | Diophantine Approximation | MathAtlas',
   description:
-    'Liouville’s theorem of 1844: an algebraic number of degree d cannot be approximated better than c/q^d, because q^d·f(p/q) is a non-zero integer. Liouville’s constant Σ10^(−k!) can be, so it is transcendental, the first number ever proved to be. Check the integers exactly and build your own Liouville numbers.',
+    'Liouville’s theorem of 1844: an algebraic number of degree d cannot be approximated better than c/q^d, because q^d·f(p/q) is a non-zero integer. Liouville’s constant Σ10^(−k!) can be, so it is transcendental, one of the first numbers ever proved to be. Check the integers exactly and build your own Liouville numbers.',
 };
 
 export default function LiouvilleNumbersPage() {
@@ -140,7 +140,7 @@ export default function LiouvilleNumbersPage() {
         <ul className="space-y-2 text-sm">
           <li>If α is algebraic of degree d, then q<sup>d</sup>·f(p/q) is a non-zero integer, so |α − p/q| ≥ c/q<sup>d</sup> with an explicit c (Liouville, 1844).</li>
           <li>Σ 10<sup>−k!</sup> is approximated to within q<sup>−(k+1)</sup> by its truncations, beyond every exponent d, so it is transcendental.</li>
-          <li>It was the first explicit transcendental number; e and π followed in 1873 and 1882 by different methods.</li>
+          <li>Liouville’s numbers were the first explicit transcendental numbers; e and π followed in 1873 and 1882 by different methods.</li>
           <li>Liouville numbers are uncountable but have measure zero, and Liouville’s exponent d is sharp only for quadratics.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">

@@ -98,7 +98,7 @@ function verdict(g: Growth): { short: string; long: string } {
     case 'double':
       return {
         short: 'nothing',
-        long: 'Exponent 2 is what every irrational number gets from its convergents, so these truncations prove nothing. The number is in fact transcendental, but that needed other methods (Kempner, 1916, for base 2).',
+        long: 'Exponent 2 is what every irrational number gets from its convergents, so these truncations prove nothing. The number is in fact transcendental, but that needed other methods (Kempner in 1916 for base 2, Mahler in 1929 for every base).',
       };
     default:
       return {

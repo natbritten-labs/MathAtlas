@@ -112,16 +112,17 @@ function HurwitzCallout({ id, boundId, beats, late, minLate }: { id: NumberId; b
     return (
       <DemoCallout>
         Every partial quotient of φ is 1, so the bars settle on 1/√5 itself, alternately just above and just below it ({beats} of {late} dip under).
-        The lowest is {minLate.toFixed(6)}. Push the line down by any amount and, after a few terms, no bar of φ gets under it: 1/√5 is the best
-        constant that works for every number.
+        The lowest is {minLate.toFixed(6)}. Draw the line even slightly lower than 1/√5 and, after a few terms, no bar of φ would get under it: 1/√5
+        is the best constant that works for every number.
       </DemoCallout>
     );
   }
   if (id === 'phi') {
     return (
       <DemoCallout>
-        Against {boundId === 'eight' ? '1/√8' : '5/√221'}, φ has no convergents below the line once it settles. Markov’s theorem says this is
-        exactly the exception: φ and the numbers whose continued fractions end in 1s are the only ones that miss the second constant.
+        {boundId === 'eight'
+          ? 'Against 1/√8, φ has no convergents below the line once it settles. Markov’s theorem says this is exactly the exception: φ and the numbers whose continued fractions end in 1s are the only ones that miss the second constant.'
+          : 'Against 5/√221, φ has no convergents below the line once it settles. Markov’s theorem says the numbers that miss the third constant are exactly those equivalent to φ or to √2: continued fractions ending in all 1s or all 2s.'}
       </DemoCallout>
     );
   }

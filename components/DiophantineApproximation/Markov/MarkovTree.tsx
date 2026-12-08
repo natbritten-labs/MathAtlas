@@ -167,8 +167,8 @@ function TreeCallout({ path, z, value }: { path: string; z: bigint; value: numbe
   if (/^R+$/.test(path)) {
     return (
       <DemoCallout tone="orange">
-        Down the right edge come the Pell numbers 29, 169, 985, … (every other one), with words that are mostly 2s, and Lagrange values near √8 rising
-        towards 3: here {value.toFixed(8)}.
+        Down the right edge come the Pell numbers 29, 169, 985, … (every other one), with words that are mostly 2s. Their Lagrange values are already
+        very close to 3 and climb towards it: here {value.toFixed(8)}.
       </DemoCallout>
     );
   }
