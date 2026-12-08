@@ -51,7 +51,7 @@ export function TupleTranslates() {
       const maxLog = Math.log10(Math.max(10, ...hist.map((c) => c + 1)));
       const plot = makePlot(width, height - stripH, [-0.5, Math.max(top, 8) + 0.5], [0, maxLog * 1.1], { left: 52, right: 12, top: stripH + 10, bottom: 36 });
       const yt = Array.from({ length: Math.floor(maxLog) + 1 }, (_, i) => i);
-      drawAxes(ctx, plot, Array.from({ length: Math.max(top, 8) + 1 }, (_, i) => i).filter((i) => i % 2 === 0), yt, {
+      drawAxes(ctx, plot, Array.from({ length: Math.max(top, 8) + 1 }, (_, i) => i).filter((i) => i % (width < 500 ? 4 : 2) === 0), yt, {
         xLabel: 'primes among the k shifted numbers',
         fmtY: (v) => `10${'⁰¹²³⁴⁵⁶⁷'[v] ?? ''}`,
       });

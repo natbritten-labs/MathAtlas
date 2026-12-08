@@ -21,6 +21,14 @@ const KIND_STYLE: Record<StatusKind, { colour: string; label: string }> = {
 
 type Filter = 'all' | StatusKind;
 
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+/** 2026-12-08 → 8 December 2026, written out so it cannot be misread as 12 August. */
+function formatStatusDate(iso: string): string {
+  const [y, m, d] = iso.split('-').map(Number);
+  return `${d} ${MONTHS[m - 1]} ${y}`;
+}
+
 export function StatusBoard() {
   const [filter, setFilter] = useState<Filter>('all');
   const [selected, setSelected] = useState('conjecture');
@@ -40,7 +48,13 @@ export function StatusBoard() {
                 type="button"
                 onClick={() => setSelected(s.id)}
                 className={`rounded-lg border p-3 text-left text-sm transition-colors hover:bg-muted/50 ${s.id === current.id ? 'bg-muted/60' : ''}`}
-                style={{ borderColor: s.id === current.id ? k.colour : undefined, borderLeftWidth: 4, borderLeftColor: k.colour }}
+                style={{
+                  borderTopColor: s.id === current.id ? k.colour : undefined,
+                  borderRightColor: s.id === current.id ? k.colour : undefined,
+                  borderBottomColor: s.id === current.id ? k.colour : undefined,
+                  borderLeftWidth: 4,
+                  borderLeftColor: k.colour,
+                }}
               >
                 <div className="text-[10px] uppercase tracking-wide" style={{ color: k.colour }}>
                   {k.label}
@@ -87,7 +101,7 @@ export function StatusBoard() {
           {current.kind === 'conditional' && 'Proved, but only assuming a conjecture about primes in arithmetic progressions that is itself open.'}
           {current.kind === 'computed' && 'Data, not proof: the counts agree with the prediction, but no computation can reach infinity.'}
         </DemoCallout>
-        <DemoNote>Status as of {STATUS_DATE.split('-').reverse().join('/')}, from the papers and repositories cited on each card. Recent claims date quickly.</DemoNote>
+        <DemoNote>Status as of {formatStatusDate(STATUS_DATE)}, from the papers and repositories cited on each card. Recent claims date quickly.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

@@ -44,10 +44,10 @@ export function BoundRace() {
 
   const ref = useCanvas(
     (ctx, width, height) => {
-      const plot = makePlot(width, height, RACE_X_DOMAIN, [0.5, 8.2], { left: 56, right: 14, top: 16, bottom: 34 });
-      drawAxes(ctx, plot, [], [1, 2, 3, 4, 5, 6, 7, 8], { fmtY: (v) => `10${'⁰¹²³⁴⁵⁶⁷⁸'[v]}`, yLabel: 'bound on the gap' });
-      label(ctx, '2013–2014', plot.x(1.6), plot.y(0.5) + 14, INK.dim, 'center');
-      label(ctx, '2026', plot.x(6.2), plot.y(0.5) + 14, INK.dim, 'center');
+      const plot = makePlot(width, height, RACE_X_DOMAIN, [0, 8.2], { left: 56, right: 14, top: 16, bottom: 34 });
+      drawAxes(ctx, plot, [], [0, 1, 2, 3, 4, 5, 6, 7, 8], { fmtY: (v) => `10${'⁰¹²³⁴⁵⁶⁷⁸'[v]}`, yLabel: 'bound on the gap' });
+      label(ctx, '2013–2014', plot.x(1.6), plot.y(0) + 14, INK.dim, 'center');
+      label(ctx, '2026', plot.x(6.2), plot.y(0) + 14, INK.dim, 'center');
       const y2 = plot.y(Math.log10(2));
       ctx.save();
       ctx.setLineDash([3, 4]);
@@ -91,7 +91,7 @@ export function BoundRace() {
   const onPointer = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const [px, py] = pointerPos(e);
     const rect = e.currentTarget.getBoundingClientRect();
-    const plot = makePlot(rect.width, rect.height, RACE_X_DOMAIN, [0.5, 8.2], { left: 56, right: 14, top: 16, bottom: 34 });
+    const plot = makePlot(rect.width, rect.height, RACE_X_DOMAIN, [0, 8.2], { left: 56, right: 14, top: 16, bottom: 34 });
     let best = picked;
     let bestD = 30 * 30;
     for (const x of ALL) {
@@ -108,7 +108,7 @@ export function BoundRace() {
 
   const H = narrowestWidth(m.k);
   const status =
-    m.status === 'proved' ? 'proved and published' : m.status === 'preprint' ? 'an unrefereed preprint' : m.status === 'claim' ? 'a claim, not independently verified' : 'conditional';
+    m.status === 'proved' ? 'proved' : m.status === 'preprint' ? 'preprint' : m.status === 'claim' ? 'unverified' : 'conditional';
 
   return (
     <DemoFrame>
@@ -162,7 +162,7 @@ export function BoundRace() {
         )}
         <DemoNote>
           Sources: Zhang (Annals 2014), Polymath8a (Algebra &amp; Number Theory 2014), Maynard (Annals 2015), Polymath8b (Research in the Mathematical
-          Sciences 2014), Stadlmann (arXiv 2608.31126), Charton et al. (draft of 3 September 2026), OpenAI (paper dated 30 August 2026). The narrowest
+          Sciences 2014), Stadlmann (arXiv 2608.31126), Charton et al. (draft of 3 September 2026), OpenAI (paper dated 30 August 2026), Song and Yue (arXiv 2612.03693, 2 December 2026). The narrowest
           widths H(k) are Engelsma’s, via OEIS A008407.
         </DemoNote>
       </DemoControls>

@@ -75,7 +75,7 @@ export function BoundLadder() {
         const onLeft = px > width * 0.62;
         label(ctx, text, px + (onLeft ? -10 : 10), y, active ? INK.text : INK.dim, onLeft ? 'right' : 'left', '11px ui-sans-serif, system-ui');
       });
-      label(ctx, 'parity barrier', x(PARITY_BARRIER) - 4, 12, '#f87171', 'right', '10px ui-sans-serif, system-ui');
+      label(ctx, 'parity barrier', left + 2, 12, '#f87171', 'left', '10px ui-sans-serif, system-ui');
     },
     [best]
   );

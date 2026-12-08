@@ -80,7 +80,7 @@ export function ClaimAnatomy() {
         </div>
         <div className="space-y-3">
           <div className="text-sm font-medium">The tuple, {tuple.length} numbers from 0 to {tuple[tuple.length - 1]}</div>
-          <div className="break-all font-mono text-[11px] leading-relaxed text-muted-foreground">{tuple.join(', ')}</div>
+          <div className="font-mono text-[11px] leading-relaxed text-muted-foreground">{tuple.join(', ')}</div>
           <div className="flex flex-wrap gap-1.5">
             {visible.map((c) => (
               <div key={c.p} className="rounded border px-1.5 py-1 font-mono text-[11px]" style={{ borderColor: c.free.length ? INK.chen : INK.claim }}>

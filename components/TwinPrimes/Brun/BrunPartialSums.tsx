@@ -35,7 +35,7 @@ export function BrunPartialSums() {
   const ref = useCanvas(
     (ctx, width, height) => {
       const plot = makePlot(width, height, [1, X_AXIS_MAX], [0.8, 2.1], { left: 46, right: 14, top: 14, bottom: 38 });
-      drawAxes(ctx, plot, [2, 4, 6, 8, 10, 12, 14, 16], [1, 1.2, 1.4, 1.6, 1.8, 1.9, 2], { xLabel: 'x', fmtX: (v) => `10^${v}`, fmtY: (v) => v.toFixed(1) });
+      drawAxes(ctx, plot, width < 500 ? [2, 6, 10, 14] : [2, 4, 6, 8, 10, 12, 14, 16], [1, 1.2, 1.4, 1.6, 1.8, 1.9, 2], { xLabel: 'x', fmtX: (v) => `10^${v}`, fmtY: (v) => v.toFixed(1) });
       drawCurve(ctx, plot, [[1, BRUN_REFERENCE], [X_AXIS_MAX, BRUN_REFERENCE]], INK.data, 1.2, [3, 4]);
       label(ctx, 'B₂ ≈ 1.902160583', plot.x(1.2), plot.y(BRUN_REFERENCE) + 12, INK.data);
       if (snaps.length) {

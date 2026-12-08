@@ -57,7 +57,7 @@ export function ZhangTuple() {
 
   const ref = useCanvas(
     (ctx, w, h) => {
-      const plot = makePlot(w, h, [0, 1], [1, 8], { left: 16, right: 60, top: 18, bottom: 38 });
+      const plot = makePlot(w, h, [0, 1], [1, 8.6], { left: 40, right: 16, top: 18, bottom: 38 });
       drawAxes(ctx, plot, [], [1, 2, 3, 4, 5, 6, 7, 8], { yLabel: '', fmtY: (v) => `10${superscript(v)}` });
       const bar = (y: number | null, colour: string, text: string, x0: number, x1: number) => {
         if (!y || !(y > 0)) return;
