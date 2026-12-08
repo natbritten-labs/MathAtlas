@@ -52,7 +52,7 @@ export function ReadingTheClaim() {
   const rows: { label: string; value: string; x: number; colour: string; off?: boolean }[] = [
     {
       label: 'largest exception found',
-      value: largest ? `q has ${Math.floor(largest.log10q) + 1} digits` : 'none found',
+      value: largest ? `q has ${Math.floor(largest.log10q) + 1} digit${Math.floor(largest.log10q) === 0 ? '' : 's'}` : 'none found',
       x: largest ? tripleLog10(largest.log10q) : -1,
       colour: INK.convergent,
     },
@@ -143,7 +143,7 @@ function ClaimCallout({ found, largestDigits, L, complete, eps }: { found: numbe
   }
   return (
     <DemoCallout tone="cyan">
-      {found} exception{found === 1 ? '' : 's'}, the largest with {largestDigits} digits, and nothing more out to 10{superscript(L)}. Roth’s theorem cannot say there
+      {found} exception{found === 1 ? '' : 's'}, the largest with {largestDigits} digit{largestDigits === 1 ? '' : 's'}, and nothing more out to 10{superscript(L)}. Roth’s theorem cannot say there
       is nothing beyond. If the claimed theorem is true, there is nothing beyond its threshold either, but that threshold is a number whose digit count
       itself has more than a billion trillion digits: a proof of principle, not a search a computer could finish.
     </DemoCallout>
