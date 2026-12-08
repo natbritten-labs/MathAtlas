@@ -22,7 +22,7 @@ export function rho(p: number): number {
   return p === 2 ? 1 : 2;
 }
 
-export type StrikeReason = 'n' | 'n+2' | 'both';
+type StrikeReason = 'n' | 'n+2' | 'both';
 
 export interface SieveCell {
   n: number;
@@ -101,7 +101,7 @@ export function exactAd(N: number, primes: readonly number[]): number {
   return total;
 }
 
-export interface LegendreTerm {
+interface LegendreTerm {
   primes: number[];
   d: number;
   mu: 1 | -1;
@@ -110,7 +110,7 @@ export interface LegendreTerm {
 }
 
 /** Every term of Legendre’s identity for the primes up to y (at most 12 primes, 4096 terms). */
-export function legendreTerms(N: number, y: number): LegendreTerm[] {
+function legendreTerms(N: number, y: number): LegendreTerm[] {
   const ps = primesUpTo(Math.floor(y)).slice(0, 12);
   const out: LegendreTerm[] = [];
   const M = Math.max(0, Math.floor(N));

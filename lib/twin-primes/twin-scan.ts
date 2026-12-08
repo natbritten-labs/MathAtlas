@@ -17,7 +17,7 @@ export interface TwinSnapshot {
   brun: number;
 }
 
-export interface MaximalGap {
+interface MaximalGap {
   /** The prime before the gap. */
   p: number;
   gap: number;

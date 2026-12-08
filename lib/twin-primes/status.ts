@@ -182,7 +182,7 @@ export const PARITY_BARRIER = 6;
 
 export type InputStatus = 'checked-here' | 'lean' | 'assumed' | 'separate';
 
-export interface ClaimInput {
+interface ClaimInput {
   label: string;
   status: InputStatus;
   note: string;
