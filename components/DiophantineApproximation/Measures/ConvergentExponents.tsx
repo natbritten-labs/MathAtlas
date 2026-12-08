@@ -119,7 +119,7 @@ function ExponentCallout({ id, tailMax, k }: { id: NumberId; tailMax: number; k:
     return (
       <DemoCallout>
         The tall point is 355/113, riding on the partial quotient 292. With q ≥ 10{superscript(k)} the largest exponent is {tailMax.toFixed(4)}, close to 2, but no
-        finite list of terms can prove that μ(π) = 2: one enormous partial quotient further out would change the answer. The refereed bound is 7.103.
+        finite list of terms can prove that μ(π) = 2: one enormous partial quotient further out would change the answer. The best bound in a refereed journal is 7.103; the 2026 result μ(π) = 2, checked in Lean, rests on a proof, not on digits.
       </DemoCallout>
     );
   }
