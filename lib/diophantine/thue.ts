@@ -218,7 +218,10 @@ export function solveCbrt2Certified(m: number): { solutions: [number, number][];
 export function cbrt2SearchRange(m: number, yFrom: number, yTo: number): [number, number][] {
   const out: [number, number][] = [];
   const M = BigInt(m);
+  const sieve = cubeSieve(m);
   for (let y = Math.max(0, yFrom); y <= yTo; y++) {
+    // m + 2y³ must be a cube modulo 7, 9 and 13; that rules out about 17 of every 18 values of y.
+    if (!sieve[y % SIEVE_MOD]) continue;
     const t = m + 2 * y * y * y;
     const x0 = Math.round(Math.cbrt(t));
     for (let x = x0 - 1; x <= x0 + 1; x++) {
@@ -230,6 +233,28 @@ export function cbrt2SearchRange(m: number, yFrom: number, yTo: number): [number
     }
   }
   return out;
+}
+
+/** 7·9·13: the cubes modulo each of these are a small fraction of the residues. */
+const SIEVE_MOD = 819;
+const sieveCache = new Map<number, Uint8Array>();
+
+/** sieve[y mod 819] is 1 when m + 2y³ is a cube modulo 7, 9 and 13, so x³ − 2y³ = m might be solvable. */
+function cubeSieve(m: number): Uint8Array {
+  let sieve = sieveCache.get(m);
+  if (sieve) return sieve;
+  const isCube = [7, 9, 13].map((p) => {
+    const cubes = new Set<number>();
+    for (let x = 0; x < p; x++) cubes.add((x * x * x) % p);
+    return { p, cubes };
+  });
+  sieve = new Uint8Array(SIEVE_MOD);
+  for (let r = 0; r < SIEVE_MOD; r++) {
+    sieve[r] = isCube.every(({ p, cubes }) => cubes.has((((m + 2 * r * r * r) % p) + p) % p)) ? 1 : 0;
+  }
+  if (sieveCache.size > 64) sieveCache.clear();
+  sieveCache.set(m, sieve);
+  return sieve;
 }
 
 export const MAX_CERTIFIED_M = 2000;
@@ -266,7 +291,7 @@ export function stepCertifiedSearch(s: CertifiedSearch, steps: number): boolean 
   if (s.phase === 'positive') {
     s.solutions.push(...cbrt2SearchRange(s.m, s.next, to));
   } else {
-    s.solutions.push(...cbrt2SearchRange(-s.m, Math.max(1, s.next), to).map(([x, y]) => [-x, -y] as [number, number]));
+    s.solutions.push(...cbrt2SearchRange(-s.m, Math.max(1, s.next), to).map(([x, y]) => [-x || 0, -y] as [number, number]));
   }
   s.next = to + 1;
   if (s.next > s.yBound) {
