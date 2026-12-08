@@ -1652,7 +1652,7 @@ export const MATH_MODULES = [
       + 'hunt Wieferich primes, set the proved bounds against the data, count the exceptional triples against the 2024\u20132026 theorems, and follow the inter-universal Teichm\u00fcller dispute to the end of 2026.',
     accentColor: 'violet',
     features: [
-      'Every abc hit up to two million found live, and the published counts recomputed',
+      'Every abc hit up to two million found live, and the published counts matched up to a million',
       'The 241 known triples of quality above 1.4, each radical and quality recomputed in BigInt',
       'Mason\u2013Stothers for polynomials with the Wronskian proof step by step',
       'Frey curves with discriminant and conductor from Tate\u2019s algorithm, and Szpiro ratios',

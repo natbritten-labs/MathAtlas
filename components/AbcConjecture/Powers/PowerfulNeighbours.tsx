@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { grouped, ln } from '@/lib/abc/bigint';
 import { factorNumber } from '@/lib/abc/factor';
@@ -22,11 +22,29 @@ const factorText = (n: number) =>
     .map(([p, e]) => (e === 1 ? `${p}` : `${p}${superscript(e)}`))
     .join('·');
 
+interface SievedPair {
+  u: number;
+  v: number;
+  rad: number;
+  pell: boolean;
+}
+
+// The sieve to a million takes about 0.1 s, so it runs once, after the first paint, and is kept.
+let sieveCache: SievedPair[] | null = null;
+function sievePairs(): SievedPair[] {
+  if (!sieveCache) {
+    const rad = radicalSieve(SIEVE_N + 1);
+    sieveCache = consecutivePowerful(SIEVE_N, rad).map(([u, v]) => ({ u, v, rad: rad[u] * rad[v], pell: isSquare(v) && isEightSquare(u) }));
+  }
+  return sieveCache;
+}
+
 export function PowerfulNeighbours() {
   const [k, setK] = useState(3);
-  const sieved = useMemo(() => {
-    const rad = radicalSieve(SIEVE_N + 1);
-    return consecutivePowerful(SIEVE_N, rad).map(([u, v]) => ({ u, v, rad: rad[u] * rad[v], pell: isSquare(v) && isEightSquare(u) }));
+  const [sieved, setSieved] = useState<SievedPair[] | null>(null);
+  useEffect(() => {
+    const id = window.setTimeout(() => setSieved(sievePairs()), 0);
+    return () => window.clearTimeout(id);
   }, []);
   const pell = useMemo(() => pellSolutions(8, [3, 1], 40).map(pellPowerfulPair), []);
   const [u, v] = pell[k - 1];
@@ -49,7 +67,14 @@ export function PowerfulNeighbours() {
                 </tr>
               </thead>
               <tbody className="font-mono">
-                {sieved.map((p) => (
+                {sieved === null && (
+                  <tr>
+                    <td colSpan={3} className="px-2 py-2 text-muted-foreground">
+                      Sieving to a million…
+                    </td>
+                  </tr>
+                )}
+                {(sieved ?? []).map((p) => (
                   <tr key={p.u} className="border-t">
                     <td className="px-2 py-1" style={{ color: p.pell ? INK.b : undefined }}>
                       {grouped(p.u)} <span className="text-muted-foreground">= {factorText(p.u)}</span>
@@ -89,7 +114,7 @@ export function PowerfulNeighbours() {
         </div>
       </div>
       <DemoControls>
-        <NeighboursCallout k={k} count={sieved.length} floor={qualityFloor} />
+        <NeighboursCallout k={k} count={sieved?.length ?? null} floor={qualityFloor} />
         <DemoNote>
           n is powerful when every prime dividing it divides it at least twice. Pairs in amber are (8y², x²) from x² − 8y² = 1; the others,
           like 675 = 3³·5² and 676 = 26², come from other Pell equations. Each new solution is (3x + 8y, x + 3y). The quality is a lower bound
@@ -109,11 +134,11 @@ function isEightSquare(n: number): boolean {
   return n % 8 === 0 && isSquare(n / 8);
 }
 
-function NeighboursCallout({ k, count, floor }: { k: number; count: number; floor: number }) {
+function NeighboursCallout({ k, count, floor }: { k: number; count: number | null; floor: number }) {
   if (k === 1)
     return (
       <DemoCallout tone="violet">
-        8 and 9: 2³ and 3². The sieve finds {count} pairs of consecutive powerful numbers up to a million, and never three in a row. Erdős
+        8 and 9: 2³ and 3². {count === null ? 'The sieve is still running.' : `The sieve finds ${count} pairs of consecutive powerful numbers up to a million, and never three in a row.`} Erdős
         conjectured in 1976 that three consecutive powerful numbers never occur; abc would allow at most finitely many, because n − 1, n,
         n + 1 all powerful makes 1 + (n² − 1) = n² a triple of quality at least about 4/3.
       </DemoCallout>
@@ -121,7 +146,7 @@ function NeighboursCallout({ k, count, floor }: { k: number; count: number; floo
   return (
     <DemoCallout tone="emerald">
       Solution #{k} gives two consecutive powerful numbers, and the triple 1 + 8y² = x² has quality at
-      least {floor.toFixed(6)} for 1 + 8y² = x². Pairs never run out, so these are infinitely many abc hits, but their quality sinks towards 1:
+      least {floor.toFixed(6)}. Pairs never run out, so these are infinitely many abc hits, but their quality sinks towards 1:
       exactly what the conjecture allows. Three in a row would push the quality up to 4/3, and no such triple is known.
     </DemoCallout>
   );
