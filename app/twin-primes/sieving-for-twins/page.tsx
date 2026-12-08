@@ -76,8 +76,8 @@ export default function SievingForTwinsPage() {
           <p>
             Viggo Brun’s idea (1915–1920) was to stop early. The Bonferroni inequalities say that cutting inclusion–exclusion after the terms with an even
             number of primes overcounts and after an odd number undercounts, as the bars show. Stopping at a level that grows slowly with N keeps the
-            errors small at the cost of a weaker main term, and Brun could still sieve with y a small power of N. That was enough for an upper bound
-            of the right order: first π₂(x) ≤ C x (log log x)²/(log x)², which Brun soon sharpened to C x/(log x)², and for the convergence of{' '}
+            errors small at the cost of a weaker main term, and Brun could still sieve with y a small power of N. That was enough for upper bounds
+            close to the truth: first π₂(x) ≤ C x (log log x)²/(log x)² (1915), then, by 1920, C x/(log x)², the right order; and for the convergence of{' '}
             <Link href="/twin-primes/bruns-constant" className="text-module hover:underline">
               Brun’s constant
             </Link>
