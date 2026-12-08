@@ -21,15 +21,20 @@ interface AudioPlayerProps {
   title: string;
   storageKey: string;
   accentColor: AccentColor;
+  /** Called the first time playback starts after mounting. */
+  onFirstPlay?: () => void;
+  /** Called when the narration plays to the end. */
+  onComplete?: () => void;
 }
 
-export function AudioPlayer({ src, title, storageKey, accentColor }: AudioPlayerProps) {
+export function AudioPlayer({ src, title, storageKey, accentColor, onFirstPlay, onComplete }: AudioPlayerProps) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [speedIndex, setSpeedIndex] = useState(1); // default 1x
+  const hasPlayed = useRef(false);
 
   const positionKey = `audio-pos:${storageKey}`;
   const speedKey = 'audio-speed';
@@ -77,10 +82,18 @@ export function AudioPlayer({ src, title, storageKey, accentColor }: AudioPlayer
     }
   }, [positionKey]);
 
+  // The media element's play event also covers media keys and lock screens.
+  const handlePlay = useCallback(() => {
+    if (hasPlayed.current) return;
+    hasPlayed.current = true;
+    onFirstPlay?.();
+  }, [onFirstPlay]);
+
   const handleEnded = useCallback(() => {
     setIsPlaying(false);
     localStorage.removeItem(positionKey);
-  }, [positionKey]);
+    onComplete?.();
+  }, [positionKey, onComplete]);
 
   const togglePlay = useCallback(async () => {
     if (!audioRef.current) return;
@@ -137,6 +150,7 @@ export function AudioPlayer({ src, title, storageKey, accentColor }: AudioPlayer
         preload="metadata"
         onTimeUpdate={handleTimeUpdate}
         onLoadedMetadata={handleLoadedMetadata}
+        onPlay={handlePlay}
         onEnded={handleEnded}
         onWaiting={() => setIsLoading(true)}
         onCanPlay={() => setIsLoading(false)}

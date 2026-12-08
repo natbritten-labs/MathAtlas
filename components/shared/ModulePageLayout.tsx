@@ -1,12 +1,13 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { AudioPlayer } from './AudioPlayer';
 import { NarrationTranscript } from './NarrationTranscript';
 import { FeedbackLinks } from './FeedbackDialog';
 import { getAudioPath } from '@/lib/audio-config';
+import { isDemoInteraction, trackLessonEvent, type LessonRef } from '@/lib/analytics';
 import { isAudioNarrationEnabled } from '@/lib/feature-flags';
 import { useKeyboardNavigation } from '@/hooks/useKeyboardNavigation';
 import { Button } from '@/components/ui/button';
@@ -86,6 +87,9 @@ export function ModulePageLayout({
 
   const showPlayer = audioEnabled && hasAudio;
 
+  const lessonRef: LessonRef = { module: moduleConfig.route.replace(/^\//, ''), lesson: slug };
+  const onDemoInteraction = useDemoInteractionTracking(lessonRef);
+
   if (!pageInfo) {
     return (
       <div data-accent={moduleConfig.accentColor} className="min-h-screen flex items-center justify-center bg-background">
@@ -152,7 +156,13 @@ export function ModulePageLayout({
           )}
         </header>
 
-        <div className="space-y-12">{children}</div>
+        <div
+          className="space-y-12"
+          onPointerDownCapture={onDemoInteraction}
+          onKeyDownCapture={onDemoInteraction}
+        >
+          {children}
+        </div>
 
         <FeedbackLinks
           className="mt-16 border-t pt-6"
@@ -167,9 +177,34 @@ export function ModulePageLayout({
           title={pageInfo.title}
           storageKey={`${moduleConfig.route}/${slug}`}
           accentColor={moduleConfig.accentColor}
+          onFirstPlay={() => trackLessonEvent('Narration Play', lessonRef)}
+          onComplete={() => trackLessonEvent('Narration Complete', lessonRef)}
         />
       )}
     </div>
+  );
+}
+
+/**
+ * Records one "Demo Interaction" per lesson visit, the first time someone
+ * clicks, drags or keys into a demo control. Tab alone only moves focus.
+ */
+function useDemoInteractionTracking({ module, lesson }: LessonRef) {
+  const tracked = useRef(false);
+
+  useEffect(() => {
+    tracked.current = false;
+  }, [module, lesson]);
+
+  return useCallback(
+    (event: React.PointerEvent | React.KeyboardEvent) => {
+      if (tracked.current) return;
+      if ('key' in event && (event.key === 'Tab' || event.key === 'Shift')) return;
+      if (!isDemoInteraction(event.target)) return;
+      tracked.current = true;
+      trackLessonEvent('Demo Interaction', { module, lesson });
+    },
+    [module, lesson],
   );
 }
 
