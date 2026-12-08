@@ -132,7 +132,7 @@ export default function TheSubspaceTheoremPage() {
             <Link href="/diophantine-approximation/ineffectivity" className={LINK}>
               Ineffectivity
             </Link>
-            , and a December 2026 claim of an effective version is described in{' '}
+            , and an unverified December 2026 claim of an effective version is described in{' '}
             <Link href="/diophantine-approximation/where-it-stands" className={LINK}>
               Where It Stands
             </Link>

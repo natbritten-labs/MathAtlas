@@ -120,7 +120,7 @@ export default function ThueSiegelRothPage() {
             <Link href="/diophantine-approximation/ineffectivity" className="text-module hover:underline">
               Ineffectivity
             </Link>
-            , and of the December 2026 claims in{' '}
+            , and of the unverified December 2026 claims in{' '}
             <Link href="/diophantine-approximation/where-it-stands" className="text-module hover:underline">
               Where It Stands
             </Link>

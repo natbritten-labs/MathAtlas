@@ -62,7 +62,7 @@ export function AperyDemo() {
       <div className="grid gap-4 p-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,260px)]">
         <canvas ref={ref} className="h-[300px] w-full rounded" role="img" aria-label="Apéry's sequences on a logarithmic scale" />
         <div className="grid grid-cols-2 content-start gap-3">
-          <DemoStat value={short(exact.b)} label={`b${sub(n)}, an integer`} />
+          <DemoStat value={compact(exact.b)} label={`b${sub(n)}, an integer of ${exact.b.toString().length} digits`} />
           <DemoStat value={`10${superscript(Math.round(row.log10Gap))}`} label={`|b${sub(n)}ζ(3) − a${sub(n)}|`} tone="orange" />
           <DemoStat value={`10${superscript(Math.round(row.log10Clear))}`} label={`2d${sub(n)}³, clears the denominators`} />
           <DemoStat value={`10^${row.log10Form.toFixed(1)}`} label="the integer combination" tone="teal" />
@@ -121,4 +121,11 @@ function sub(n: number): string {
     .split('')
     .map((d) => SUB[Number(d)])
     .join('');
+}
+
+/** Short integers in full; long ones as d.dd × 10ᵏ, so the stat fits its narrow column. */
+function compact(b: bigint): string {
+  const digits = b.toString();
+  if (digits.length <= 10) return short(b);
+  return `${digits[0]}.${digits.slice(1, 3)} × 10${superscript(digits.length - 1)}`;
 }
