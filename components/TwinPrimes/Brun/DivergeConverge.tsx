@@ -9,6 +9,11 @@ import { MEISSEL_MERTENS, createReciprocalScan, reciprocalProgress, runReciproca
 import { logCheckpoints } from '@/lib/twin-primes/twin-scan';
 import { INK, drawAxes, drawCurve, label, makePlot, useCanvas, useChunkedLoop } from '../shared/canvas';
 
+/** A small positive number as a plain decimal with two significant figures, never in e-notation. */
+const plain = (v: number) => (v > 0 ? v.toFixed(Math.min(20, Math.max(1, 1 - Math.floor(Math.log10(v))))) : '0');
+const SUPERSCRIPT = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const superscript = (n: number) => String(n).replace(/\d/g, (d) => SUPERSCRIPT[Number(d)]);
+
 /**
  * Σ 1/p over all primes against Σ (1/p + 1/(p + 2)) over twin pairs, plotted against log log x.
  * The first grows like log log x forever (Euler, Mertens); the second levels off (Brun).
@@ -106,7 +111,7 @@ export function DivergeConverge() {
           <DemoCallout>
             {!last
               ? 'Press the button to sum the reciprocals of every prime and of every twin prime up to N.'
-              : `Up to ${grouped(last.x)}, the reciprocals of all primes add to ${last.primeSum.toFixed(4)}, within ${Math.abs(last.primeSum - Math.log(Math.log(last.x)) - MEISSEL_MERTENS).toExponential(1)} of Mertens’ log log x + 0.2615. On this log log scale that is a straight line: it never stops, but to reach 4 you would need x near 10^${Math.round(Math.exp(4 - MEISSEL_MERTENS) / Math.LN10)}. The twin sum, ${last.twinSum.toFixed(4)}, is levelling off below 1.9022. A divergent and a convergent series can look much alike at any size you can reach; Brun’s theorem is what tells them apart.`}
+              : `Up to ${grouped(last.x)}, the reciprocals of all primes add to ${last.primeSum.toFixed(4)}, within ${plain(Math.abs(last.primeSum - Math.log(Math.log(last.x)) - MEISSEL_MERTENS))} of Mertens’ log log x + 0.2615. On this log log scale that is a straight line: it never stops, but to reach 4 you would need x near 10${superscript(Math.round(Math.exp(4 - MEISSEL_MERTENS) / Math.LN10))}. The twin sum, ${last.twinSum.toFixed(4)}, is levelling off below 1.9022. A divergent and a convergent series can look much alike at any size you can reach; Brun’s theorem is what tells them apart.`}
           </DemoCallout>
         </ClientOnly>
         <DemoNote>

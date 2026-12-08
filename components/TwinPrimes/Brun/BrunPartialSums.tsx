@@ -10,6 +10,9 @@ import { logCheckpoints } from '@/lib/twin-primes/twin-scan';
 import { INK, disc, drawAxes, drawCurve, label, makePlot, useCanvas } from '../shared/canvas';
 import { useTwinScan } from '../shared/useTwinScan';
 
+/** A small positive number as a plain decimal with two significant figures, never in e-notation. */
+const plain = (v: number) => (v > 0 ? v.toFixed(Math.min(20, Math.max(1, 1 - Math.floor(Math.log10(v))))) : '0');
+
 /**
  * B(x), the sum of 1/p + 1/(p + 2) over twin pairs up to x, summed live to 10^8, and the
  * extrapolation B(x) + 4C₂/log x. The published estimates sit at the right.
@@ -87,7 +90,7 @@ export function BrunPartialSums() {
           <DemoCallout>
             {!run.done || !last
               ? `Summing… ${last ? `B(${grouped(last.x)}) = ${last.brun.toFixed(8)}` : ''}`
-              : `B(${grouped(last.x)}) = ${last.brun.toFixed(10)} from ${grouped(last.twins)} pairs, still ${(BRUN_REFERENCE - last.brun).toFixed(3)} short of B₂. Even the sum to 10¹⁶, the orange dot, is 0.072 short: the tail after x is about 4C₂/log x, which shrinks like 1/log x. Adding it gives ${extra!.toFixed(6)}, within ${Math.abs(extra! - BRUN_REFERENCE).toExponential(1)} of the 2002 estimate.`}
+              : `B(${grouped(last.x)}) = ${last.brun.toFixed(10)} from ${grouped(last.twins)} pairs, still ${(BRUN_REFERENCE - last.brun).toFixed(3)} short of B₂. Even the sum to 10¹⁶, the orange dot, is 0.072 short: the tail after x is about 4C₂/log x, which shrinks like 1/log x. Adding it gives ${extra!.toFixed(6)}, within ${plain(Math.abs(extra! - BRUN_REFERENCE))} of the 2002 estimate.`}
           </DemoCallout>
         </ClientOnly>
         <DemoNote>
