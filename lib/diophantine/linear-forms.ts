@@ -9,7 +9,7 @@
  * powers in the Fibonacci sequence, and the class numbers of imaginary quadratic fields.
  */
 import { convergents, cfOfInterval, type Fraction } from './cf';
-import { computeLog2, computeLog3, computePi, floorDiv, pow10, ratioToNumber, TWO, ZERO, ONE, iroot, type Interval } from './real';
+import { computeLog2, computeLog3, computePi, floorDiv, log10Ratio, pow10, ratioToNumber, TWO, ZERO, ONE, iroot, type Interval } from './real';
 import { log10Big } from './approx';
 
 const cache = new Map<number, { log2: Interval; log3: Interval; theta: Interval }>();
@@ -105,8 +105,10 @@ export function bakerDavenport(c: number, log10Bound: number): ReductionStep[] {
     if (k < 0) break;
     const f = conv[k];
     const mid = theta.lo + theta.hi;
-    const dist = Math.abs(ratioToNumber(f.q * mid - TWO * f.p * theta.scale, TWO * theta.scale));
-    const after = Math.ceil(Math.log2((2 * ac) / (Math.LN2 * dist)));
+    // |qₖθ − pₖ| can be far below the smallest double, so work with its logarithm.
+    const num = f.q * mid - TWO * f.p * theta.scale;
+    const log10Dist = log10Ratio(num < ZERO ? -num : num, TWO * theta.scale);
+    const after = Math.ceil(Math.log2((2 * ac) / Math.LN2) - log10Dist / Math.log10(2));
     steps.push({ log10Before: L, convergent: f, log10qNext: log10Big(conv[k + 1].q), after });
     const nextL = Math.log10(Math.max(after, 2));
     if (nextL >= L - 1e-9) break;
@@ -136,30 +138,41 @@ function primesUpTo(n: number): number[] {
   return out;
 }
 
+/** b^e mod m for m < 2²⁶, so every product stays exact in a double. */
 function modPowNum(b: number, e: number, m: number): number {
   let r = 1;
   b %= m;
   while (e > 0) {
-    if (e & 1) r = Number((BigInt(r) * BigInt(b)) % BigInt(m));
-    b = Number((BigInt(b) * BigInt(b)) % BigInt(m));
+    if (e & 1) r = (r * b) % m;
+    b = (b * b) % m;
     e = Math.floor(e / 2);
   }
   return r;
+}
+
+export interface FibPowerSieve {
+  /** [n, base, k] for each perfect power F_n = base^k with n ≥ 3, plus F₁ = F₂ = 1 (k = 0). */
+  powers: [number, bigint, number][];
+  /** For each prime exponent k tried: how many n ≥ 3 survived the residue tests, and the primes used. */
+  byExponent: { k: number; survivors: number; moduli: number[] }[];
+  /** How many exact integer roots were taken. */
+  exactChecks: number;
 }
 
 /**
  * The Fibonacci numbers F_n, n ≤ N, that are perfect powers (n ≥ 1; F₁ = F₂ = 1 count as 1 = 1^k).
  * Each candidate exponent k (a prime) is first filtered by a power-residue test modulo several
  * primes p ≡ 1 (mod k), with F_n mod p computed by the recurrence, and only survivors get an exact
- * integer k-th root. Returns [n, base, k] triples.
+ * integer k-th root. Returns the powers and how much the residue tests cut away.
  */
-export function fibonacciPowers(N: number): [number, bigint, number][] {
+export function fibonacciPowerSieve(N: number): FibPowerSieve {
   const fib = fibonacci(N);
   const n = fib.length - 1;
   const maxK = Math.max(2, fib[n].toString(2).length);
   const ks = primesUpTo(maxK);
-  const out: [number, bigint, number][] = [];
   const isPower = new Map<number, [bigint, number]>();
+  const byExponent: FibPowerSieve['byExponent'] = [];
+  let exactChecks = 0;
   for (const k of ks) {
     const mods: number[] = [];
     for (let p = 2 * k + 1; mods.length < 8 && p < 5_000_000; p += 2 * k) if (isPrimeSmall(p)) mods.push(p);
@@ -173,15 +186,25 @@ export function fibonacciPowers(N: number): [number, bigint, number][] {
         [a, b] = [b, (a + b) % p];
       }
     }
+    let survivors = 0;
     for (let i = 3; i <= n; i++) {
-      if (!alive[i] || isPower.has(i)) continue;
+      if (!alive[i]) continue;
+      survivors++;
+      if (isPower.has(i)) continue;
+      exactChecks++;
       const r = iroot(fib[i], k);
       if (r ** BigInt(k) === fib[i]) isPower.set(i, [r, k]);
     }
+    byExponent.push({ k, survivors, moduli: mods });
   }
-  out.push([1, ONE, 0], [2, ONE, 0]);
-  for (const [i, [r, k]] of [...isPower.entries()].sort((x, y) => x[0] - y[0])) out.push([i, r, k]);
-  return out;
+  const powers: [number, bigint, number][] = n >= 2 ? [[1, ONE, 0], [2, ONE, 0]] : [[1, ONE, 0]];
+  for (const [i, [r, k]] of [...isPower.entries()].sort((x, y) => x[0] - y[0])) powers.push([i, r, k]);
+  return { powers, byExponent, exactChecks };
+}
+
+/** The perfect powers among F₁ … F_N, as [n, base, k] triples (see fibonacciPowerSieve). */
+export function fibonacciPowers(N: number): [number, bigint, number][] {
+  return fibonacciPowerSieve(N).powers;
 }
 
 function isPrimeSmall(p: number): boolean {
@@ -225,6 +248,16 @@ export function classNumber(D: number): number {
 function gcd3(a: number, b: number, c: number): number {
   const g = (x: number, y: number): number => (y === 0 ? x : g(y, x % y));
   return g(g(a, b), c);
+}
+
+export const MAX_CLASS_LIMIT = 50_000;
+
+/** [D, h(D)] for every fundamental discriminant −limit ≤ D < 0 (limit clamped to [3, MAX_CLASS_LIMIT]). */
+export function classNumbers(limit: number): [number, number][] {
+  const n = Math.max(3, Math.min(MAX_CLASS_LIMIT, Math.floor(Number.isFinite(limit) ? limit : 3)));
+  const out: [number, number][] = [];
+  for (let k = 3; k <= n; k++) if (isFundamental(-k)) out.push([-k, classNumber(-k)]);
+  return out;
 }
 
 /** Fundamental discriminants −|D| ≥ −limit with class number 1 (limit capped at 200 000). */

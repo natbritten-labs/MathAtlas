@@ -71,7 +71,7 @@ function evalPoly(asc: readonly number[], x: number): number {
 
 /** Real roots of a polynomial (coefficients, constant first) in doubles, by isolating them between critical points. */
 export function realRoots(asc: readonly number[]): number[] {
-  let c = asc.slice();
+  const c = asc.slice();
   while (c.length > 1 && c[c.length - 1] === 0) c.pop();
   const d = c.length - 1;
   if (d < 1) return [];
@@ -208,4 +208,192 @@ export function solveCbrt2Certified(m: number): { solutions: [number, number][];
   const neg = cbrt2SolutionsUpTo(-mm, 1, yBound).map(([x, y]) => [-x, -y] as [number, number]);
   const all = [...pos, ...neg].sort((a, b) => a[1] - b[1] || a[0] - b[0]);
   return { solutions: all, yBound };
+}
+
+/**
+ * The solutions of x³ − 2y³ = m with yFrom ≤ y ≤ yTo (y ≥ 0), fast: x is the rounded double cube
+ * root of m + 2y³, a double-precision residue rejects almost every y, and the survivors are
+ * confirmed exactly in BigInt. Valid while |m + 2y³| < 2⁹⁰ or so (y up to about 10⁸).
+ */
+export function cbrt2SearchRange(m: number, yFrom: number, yTo: number): [number, number][] {
+  const out: [number, number][] = [];
+  const M = BigInt(m);
+  for (let y = Math.max(0, yFrom); y <= yTo; y++) {
+    const t = m + 2 * y * y * y;
+    const x0 = Math.round(Math.cbrt(t));
+    for (let x = x0 - 1; x <= x0 + 1; x++) {
+      // The double residue is off by at most about 2⁻⁵²·|t|; real solutions have residue 0.
+      if (Math.abs(x * x * x - t) > 1e-12 * Math.abs(t) + 2) continue;
+      const X = BigInt(x);
+      const Y = BigInt(y);
+      if (X * X * X - BigInt(2) * Y * Y * Y === M) out.push([x, y]);
+    }
+  }
+  return out;
+}
+
+export const MAX_CERTIFIED_M = 2000;
+/** The largest y bound the certified search will run to (Bennett’s bound for |m| = 2000 is about 4.5·10⁷). */
+export const MAX_CERTIFIED_Y = 50_000_000;
+
+/** A complete search for x³ − 2y³ = m that can be advanced in chunks. */
+export interface CertifiedSearch {
+  m: number;
+  /** The bound on |y| from the chosen measure, or Infinity when it gives none. */
+  yBound: number;
+  log10Bound: number;
+  /** Whether the bound is small enough to search here. */
+  searchable: boolean;
+  /** Next y to try (positive y for m, then for −m). */
+  next: number;
+  phase: 'positive' | 'negative' | 'done';
+  solutions: [number, number][];
+}
+
+export function startCertifiedSearch(m: number, measure: { c: number; kappa: number }): CertifiedSearch {
+  const mm = Math.max(-MAX_CERTIFIED_M, Math.min(MAX_CERTIFIED_M, Math.trunc(Number.isFinite(m) ? m : 1))) || 1;
+  const log10Bound = cbrt2YBoundLog10(mm, measure.c, measure.kappa);
+  const yBound = Number.isFinite(log10Bound) ? Math.max(1, Math.ceil(10 ** log10Bound)) : Infinity;
+  const searchable = yBound <= MAX_CERTIFIED_Y;
+  return { m: mm, yBound, log10Bound, searchable, next: 0, phase: searchable ? 'positive' : 'done', solutions: [] };
+}
+
+/** Advance by up to `steps` values of y. Returns true while there is more to do. */
+export function stepCertifiedSearch(s: CertifiedSearch, steps: number): boolean {
+  if (s.phase === 'done') return false;
+  const n = Math.max(1, Math.floor(steps));
+  const to = Math.min(s.yBound, s.next + n - 1);
+  if (s.phase === 'positive') {
+    s.solutions.push(...cbrt2SearchRange(s.m, s.next, to));
+  } else {
+    s.solutions.push(...cbrt2SearchRange(-s.m, Math.max(1, s.next), to).map(([x, y]) => [-x, -y] as [number, number]));
+  }
+  s.next = to + 1;
+  if (s.next > s.yBound) {
+    if (s.phase === 'positive') {
+      s.phase = 'negative';
+      s.next = 1;
+    } else s.phase = 'done';
+  }
+  if (s.phase === 'done') s.solutions.sort((a, b) => a[1] - b[1] || a[0] - b[0]);
+  return s.phase !== 'done';
+}
+
+/** The fraction of the certified search done, from 0 to 1. */
+export function certifiedProgress(s: CertifiedSearch): number {
+  if (!s.searchable) return 0;
+  if (s.phase === 'done') return 1;
+  const half = s.yBound + 1;
+  return s.phase === 'positive' ? s.next / (2 * half) : 0.5 + s.next / (2 * half);
+}
+
+/** The real roots θ of F(t, 1), the slopes of the asymptotes x = θy of the curve F(x, y) = m. */
+export function formRoots(coeffs: readonly number[]): number[] {
+  return realRoots([...coeffs].reverse());
+}
+
+export interface SmallValue {
+  x: number;
+  y: number;
+  /** F(x, y). */
+  value: number;
+  /** log₁₀ |θ − x/y| for the nearest real root θ of F(t, 1). */
+  log10Dist: number;
+  log10y: number;
+}
+
+export const MAX_SMALL_RANGE = 400;
+
+/**
+ * Every (x, y) with 1 ≤ y ≤ N, gcd(x, y) = 1 and 0 < |F(x, y)| ≤ M: the small values of the form,
+ * which are the primitive solutions of F(x, y) = m for 0 < |m| ≤ M with y > 0. For each, how close
+ * x/y comes to a real root of F(t, 1). x runs from (smallest root)·y − M − 2 to (largest root)·y +
+ * M + 2, which contains every small value when F has a real root. N is clamped to
+ * [2, MAX_SMALL_RANGE] and M to [1, 1000]; values are exact in doubles at these sizes.
+ */
+export function smallValues(coeffs: readonly number[], N: number, M: number): SmallValue[] {
+  const n = Math.max(2, Math.min(MAX_SMALL_RANGE, Math.floor(Number.isFinite(N) ? N : 2)));
+  const mMax = Math.max(1, Math.min(1000, Math.floor(Number.isFinite(M) ? M : 1)));
+  const roots = formRoots(coeffs);
+  if (!roots.length) return [];
+  const d = coeffs.length - 1;
+  const lo = Math.min(...roots);
+  const hi = Math.max(...roots);
+  const out: SmallValue[] = [];
+  for (let y = 1; y <= n; y++) {
+    const yp = Array.from({ length: d + 1 }, (_, i) => y ** i);
+    for (let x = Math.floor(lo * y) - mMax - 2; x <= Math.ceil(hi * y) + mMax + 2; x++) {
+      let v = 0;
+      let xp = 1;
+      for (let i = d; i >= 0; i--) {
+        v += coeffs[i] * xp * yp[i];
+        xp *= x;
+      }
+      if (v === 0 || Math.abs(v) > mMax || gcdNum(Math.abs(x), y) !== 1) continue;
+      let best = Infinity;
+      for (const r of roots) best = Math.min(best, Math.abs(r - x / y));
+      out.push({ x, y, value: v, log10Dist: Math.log10(Math.max(best, 1e-300)), log10y: Math.log10(y) });
+    }
+  }
+  return out;
+}
+
+function gcdNum(a: number, b: number): number {
+  while (b) [a, b] = [b, a % b];
+  return a;
+}
+
+/**
+ * The constant C in |θ − x/y| ≤ C·|F(x, y)| / y^d near a root θ: 1 / (|a₀|·∏_{other roots} |θ − θ'|),
+ * from F(x, y) = a₀·∏(x − θᵢy). Uses all complex roots, found by Durand–Kerner in doubles.
+ */
+export function thueConstant(coeffs: readonly number[], theta: number): number {
+  const roots = complexRoots(coeffs);
+  let prod = Math.abs(coeffs[0]);
+  let skipped = false;
+  for (const [re, im] of roots) {
+    if (!skipped && Math.abs(re - theta) < 1e-6 && Math.abs(im) < 1e-6) {
+      skipped = true;
+      continue;
+    }
+    prod *= Math.hypot(theta - re, im);
+  }
+  return prod > 0 ? 1 / prod : Infinity;
+}
+
+/** All complex roots of F(t, 1) = Σ cᵢ t^(d−i), by the Durand–Kerner iteration. */
+export function complexRoots(coeffs: readonly number[]): [number, number][] {
+  const d = coeffs.length - 1;
+  const a = coeffs.map((c) => c / coeffs[0]);
+  let z: [number, number][] = Array.from({ length: d }, (_, k) => {
+    const r = 0.4 + 0.9 * k;
+    return [r * Math.cos(0.7 + k), r * Math.sin(0.7 + k)];
+  });
+  const evalAt = ([x, y]: [number, number]): [number, number] => {
+    let re = 1;
+    let im = 0;
+    for (let i = 1; i <= d; i++) [re, im] = [re * x - im * y + a[i], re * y + im * x];
+    return [re, im];
+  };
+  for (let it = 0; it < 500; it++) {
+    let moved = 0;
+    z = z.map((zi, i) => {
+      const [nr, ni] = evalAt(zi);
+      let dr = 1;
+      let di = 0;
+      z.forEach((zj, j) => {
+        if (j === i) return;
+        const ur = zi[0] - zj[0];
+        const ui = zi[1] - zj[1];
+        [dr, di] = [dr * ur - di * ui, dr * ui + di * ur];
+      });
+      const den = dr * dr + di * di || 1e-300;
+      const qr = (nr * dr + ni * di) / den;
+      const qi = (ni * dr - nr * di) / den;
+      moved = Math.max(moved, Math.hypot(qr, qi));
+      return [zi[0] - qr, zi[1] - qi];
+    });
+    if (moved < 1e-15) break;
+  }
+  return z;
 }
