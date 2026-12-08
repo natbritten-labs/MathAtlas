@@ -23,6 +23,10 @@ export type Poly = Frac[];
 
 /** Largest degree any parsed or computed polynomial may reach, so that typing t^999999 cannot hang the page. */
 export const MAX_DEGREE = 240;
+/** The largest input degree the polynomial demos accept: exact gcds over Q get slow on dense inputs beyond it. */
+export const MAX_INPUT_DEGREE = 16;
+/** The largest degree of aⁿ + bⁿ the Fermat demo computes. */
+export const MAX_FERMAT_DEGREE = 36;
 
 function frac(n: bigint | number, d: bigint | number = 1): Frac {
   let N = typeof n === 'bigint' ? n : BigInt(n);
@@ -144,7 +148,8 @@ export function polyGcd(p: Poly, q: Poly): Poly {
   while (b.length) {
     const { remainder } = divmod(a, b);
     a = b;
-    b = remainder;
+    // Keeping the remainders monic stops the fractions from growing without bound.
+    b = remainder.length ? monic(remainder) : remainder;
   }
   return monic(a);
 }

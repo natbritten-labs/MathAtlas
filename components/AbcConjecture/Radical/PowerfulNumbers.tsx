@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { Key, Legend } from '@/components/Mechanics/Rotation/shared';
 import { grouped } from '@/lib/abc/bigint';
-import { MAX_POWERFUL_N, pellForm, powerfulData, predictedPowerful } from '@/lib/abc/powerful';
+import { MAX_POWERFUL_N, pellForm, powerfulData, predictedPowerful, type PowerfulData } from '@/lib/abc/powerful';
 import { INK, drawAxes, drawCurve, makePlot, useCanvas } from '../shared/canvas';
 
 /**
@@ -15,10 +15,18 @@ import { INK, drawAxes, drawCurve, makePlot, useCanvas } from '../shared/canvas'
 const T_MIN = 2;
 const T_MAX = Math.log10(MAX_POWERFUL_N);
 
+// Large N: sieve once to the maximum and filter, so dragging the slider does not re-sieve a million numbers per step.
+let fullData: PowerfulData | null = null;
+function dataFor(N: number): PowerfulData {
+  if (N <= 100_000) return powerfulData(N);
+  fullData ??= powerfulData(MAX_POWERFUL_N);
+  return { N, list: fullData.list.filter((n) => n <= N), pairs: fullData.pairs.filter(([, b]) => b <= N) };
+}
+
 export function PowerfulNumbers() {
   const [t, setT] = useState(4);
   const N = Math.round(10 ** t);
-  const data = useMemo(() => powerfulData(N), [N]);
+  const data = useMemo(() => dataFor(N), [N]);
   const count = data.list.length;
 
   const ref = useCanvas(
@@ -102,7 +110,7 @@ export function PowerfulNumbers() {
 }
 
 function PowerfulCallout({ N, count, pairs }: { N: number; count: number; pairs: number }) {
-  if (N < 300) {
+  if (N < 289) {
     return (
       <DemoCallout>
         Up to {grouped(N)} there are {count} powerful numbers and one consecutive pair, 8 and 9: 2³ and 3². Slide N up to find 288 = 2·12² and 289 = 17².

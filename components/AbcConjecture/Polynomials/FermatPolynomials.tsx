@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
-import { add, degree, isNthPowerOverC, MAX_DEGREE, parsePoly, polyGcd, pow, rootMultiplicities, type Poly } from '@/lib/abc/poly';
+import { add, degree, isNthPowerOverC, MAX_FERMAT_DEGREE, parsePoly, polyGcd, pow, rootMultiplicities, type Poly } from '@/lib/abc/poly';
 import { INK } from '../shared/canvas';
 import { PolyInput, PolyText } from './shared';
 
@@ -39,7 +39,7 @@ export function FermatPolynomials() {
     const b = pb.poly;
     const d = Math.max(degree(a), degree(b));
     if (d < 1) return { kind: 'error', error: 'Use at least one non-constant polynomial.' };
-    if (d * n > MAX_DEGREE) return { kind: 'error', error: `That makes degree ${d * n}; keep n × degree at most ${MAX_DEGREE}.` };
+    if (d * n > MAX_FERMAT_DEGREE) return { kind: 'error', error: `That makes degree ${d * n}; keep n × degree at most ${MAX_FERMAT_DEGREE}.` };
     try {
       const c = add(pow(a, n), pow(b, n));
       const coprime = degree(polyGcd(a, b)) === 0;

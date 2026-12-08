@@ -15,6 +15,10 @@ import { ReadingTheClaim } from '@/components/AbcConjecture/Status/ReadingTheCla
 import { ExponentLadder } from '@/components/AbcConjecture/Exceptional/ExponentLadder';
 import { PowerfulNeighbours } from '@/components/AbcConjecture/Powers/PowerfulNeighbours';
 import { WhyEpsilon } from '@/components/AbcConjecture/Infinite/WhyEpsilon';
+import { FermatQuality } from '@/components/AbcConjecture/Fermat/FermatQuality';
+import { PolynomialTriples } from '@/components/AbcConjecture/Polynomials/PolynomialTriples';
+import { familyMember } from '@/lib/abc/construction';
+import { MAX_INPUT_DEGREE, masonStothers, parsePoly, polyGcd } from '@/lib/abc/poly';
 
 beforeAll(() => {
   globalThis.ResizeObserver ??= class {
@@ -76,6 +80,44 @@ describe('fixes from the review', () => {
     expect(container.textContent).toMatch(/Sieving to a million/);
     await waitFor(() => expect(container.querySelectorAll('tbody tr')).toHaveLength(8), { timeout: 5000 });
     expect(container.textContent).toMatch(/finds 8 pairs|Solution #/);
+    unmount();
+  });
+
+  it('the Fermat callout at its default n = 5 says 5/3 is above the record', () => {
+    const { container, unmount } = render(<FermatQuality />);
+    expect(container.textContent).toMatch(/above every triple ever found/);
+    expect(container.textContent).not.toMatch(/below what real triples reach/);
+    unmount();
+  });
+
+  it('1 + 24 = 25 (base 5, k = 1) is not a hit, so the family is a hit for every k only from k = 2 in base 5', () => {
+    expect(familyMember(5, 1).qualityLowerBound).toBeLessThan(1);
+    expect(familyMember(5, 2).qualityLowerBound).toBeGreaterThan(1);
+    expect(familyMember(3, 1).qualityLowerBound).toBeGreaterThan(1);
+    expect(familyMember(7, 1).qualityLowerBound).toBeGreaterThan(1);
+  });
+
+  it('dense polynomials at the input cap stay fast, and the gcd is right', () => {
+    const a = parsePoly(`(t+1)^${MAX_INPUT_DEGREE}`);
+    const b = parsePoly(`t^${MAX_INPUT_DEGREE + 1}+3`);
+    if (!a.ok || !b.ok) throw new Error('parse');
+    const t0 = performance.now();
+    const r = masonStothers(a.poly, b.poly);
+    expect(performance.now() - t0).toBeLessThan(2000);
+    expect(r.coprime).toBe(true);
+    const f = parsePoly('(t+1)^3*(t-2)');
+    const g = parsePoly('(t+1)^2*(t+5)');
+    if (!f.ok || !g.ok) throw new Error('parse');
+    const gcd = parsePoly('(t+1)^2');
+    if (!gcd.ok) throw new Error('parse');
+    expect(polyGcd(f.poly, g.poly)).toEqual(gcd.poly);
+  });
+
+  it('the polynomial demo refuses inputs above the degree cap instead of freezing', () => {
+    const { container, unmount } = render(<PolynomialTriples />);
+    const input = container.querySelector('input')!;
+    fireEvent.change(input, { target: { value: `(t+1)^${MAX_INPUT_DEGREE + 4}` } });
+    expect(container.textContent).toMatch(/Keep both degrees at most/);
     unmount();
   });
 

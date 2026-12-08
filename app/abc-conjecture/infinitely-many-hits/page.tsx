@@ -11,7 +11,7 @@ import { FactorTree } from '@/components/AbcConjecture/Infinite/FactorTree';
 export const metadata: Metadata = {
   title: 'Infinitely Many Hits | abc Conjecture | MathAtlas',
   description:
-    'The family 1 + (x^(2^k) − 1) = x^(2^k) gives a hit for every k, with c/rad(abc) growing without bound, which is why the abc conjecture needs its ε. Double the exponent, watch the quality fall towards 1, and factor the tree of x^(2^j) + 1.',
+    'The family 1 + (x^(2^k) − 1) = x^(2^k) gives a hit for every k (for x = 5, from k = 2), with c/rad(abc) growing without bound, which is why the abc conjecture needs its ε. Double the exponent, watch the quality fall towards 1, and factor the tree of x^(2^j) + 1.',
 };
 
 export default function InfinitelyManyHitsPage() {

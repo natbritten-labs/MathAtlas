@@ -166,7 +166,7 @@ function SieveCallout({ step, current, squarefree, selected, radSel }: { step: n
     return (
       <DemoCallout tone="emerald">
         Done: every cell holds its radical. {squarefree} of the 400 numbers are squarefree, {((squarefree / N) * 100).toFixed(1)}%, close to 6/π² ≈
-        60.8%. The darkest cells are the powerful numbers like 256, 288 and 324, where rad(n) is a small fraction of n. Cell {selected}: rad ={' '}
+        60.8%. The darkest cells are high powers of 2 and 3 and their multiples, such as 256, 243 and 384, where rad(n) is a small fraction of n. Cell {selected}: rad ={' '}
         {radSel}.
       </DemoCallout>
     );

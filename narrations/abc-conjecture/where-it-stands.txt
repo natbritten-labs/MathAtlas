@@ -1,6 +1,6 @@
 As of the eighth of December 2026, the abc conjecture is open.
 
-The first demo is a status board. Green cards are proved: the version for polynomials, the exponential bounds of Stewart and Yu, and the new bounds on how many exceptions there can be. The orange card is computation: every hit below ten to the eighteen has been found, and Eric Reyssat's record quality of 1.6299, from 1987, still stands. The amber card is Mochizuki's claimed proof, published in 2021 and still disputed. The violet card is the newest claim.
+The first demo is a status board. The red card is the conjecture itself, still open. Green cards are proved: the version for polynomials, the exponential bounds of Stewart and Yu, and the new bounds on how many exceptions there can be. The orange card is computation: every hit below ten to the eighteen has been found, and Eric Reyssat's record quality of 1.6299, from 1987, still stands. The amber card is Mochizuki's claimed proof, published in 2021 and still disputed. The violet card is the newest claim.
 
 On the seventh of December 2026, Levent Alpöge, a mathematician at Anthropic, announced on X that he and a colleague, working with the AI system Claude, had proofs of the abc conjecture over number fields, along with Vojta's conjecture and effective versions of the theorems of Roth and Mordell. So far only the statements are public. Treat it as announced and unverified.
 

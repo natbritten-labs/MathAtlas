@@ -143,7 +143,7 @@ export function QualityScatter() {
         <DemoCallout tone={showRecords ? 'orange' : 'emerald'}>
           {showRecords
             ? `Live hits crowd near q = 1 and the good triples are spread out to c with ${Math.round(log10(RECORD_TRIPLES.reduce((m, r) => (r.c > m ? r.c : m), BigInt(1))))} digits. Not one has quality above Reyssat’s ${topRecord.quality.toFixed(4)}, found in 1987 with c = ${shortBig(topRecord.c)}. Searches up to 10¹⁸ and beyond have not beaten it.`
-            : `${grouped(search.hits.length)} hits up to ${grouped(search.reached)}: almost all have quality below 1.2. The conjecture predicts that above any line q = 1 + ε the dots eventually stop.`}
+            : `${grouped(search.hits.length)} hits up to ${grouped(search.reached)}: most have quality below 1.2. The conjecture predicts that above any line q = 1 + ε the dots eventually stop.`}
         </DemoCallout>
         <DemoNote>
           Qualities of the good triples are recomputed here from their factorisations. Hits are drawn as small green dots; the shaded band is the range

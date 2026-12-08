@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { Key, Legend } from '@/components/Mechanics/Rotation/shared';
-import { masonStothers, parsePoly, rootMultiplicities, type Poly } from '@/lib/abc/poly';
+import { degree, MAX_INPUT_DEGREE, masonStothers, parsePoly, rootMultiplicities, type Poly } from '@/lib/abc/poly';
 import { INK } from '../shared/canvas';
 import { PolyInput, PolyText, PRESETS, RootPlane, type PresetId } from './shared';
 
@@ -25,14 +25,15 @@ export function PolynomialTriples() {
 
   const parsedA = useMemo(() => parsePoly(aText), [aText]);
   const parsedB = useMemo(() => parsePoly(bText), [bText]);
+  const tooBig = parsedA.ok && parsedB.ok && Math.max(degree(parsedA.poly), degree(parsedB.poly)) > MAX_INPUT_DEGREE;
   const result = useMemo(() => {
-    if (!parsedA.ok || !parsedB.ok) return null;
+    if (!parsedA.ok || !parsedB.ok || tooBig) return null;
     try {
       return masonStothers(parsedA.poly, parsedB.poly);
     } catch {
       return null;
     }
-  }, [parsedA, parsedB]);
+  }, [parsedA, parsedB, tooBig]);
 
   const sets = useMemo(
     () =>
@@ -86,7 +87,9 @@ export function PolynomialTriples() {
               </div>
             </>
           ) : (
-            <p className="text-sm text-muted-foreground">Type two polynomials in t to see their sum.</p>
+            <p className="text-sm text-muted-foreground">
+              {tooBig ? `Keep both degrees at most ${MAX_INPUT_DEGREE}: the exact arithmetic gets too slow beyond that.` : 'Type two polynomials in t to see their sum.'}
+            </p>
           )}
         </div>
       </div>
@@ -123,8 +126,12 @@ function TriplesCallout({ r }: { r: ReturnType<typeof masonStothers> }) {
   if (!r.coprime) {
     return (
       <DemoCallout tone="rose">
-        a and b share a factor, so they are not coprime. Then the inequality can fail, and here it does: the largest degree is{' '}
-        {r.maxDeg} but n₀(abc) − 1 is only {r.n0abc - 1}. A common factor lets you multiply any triple by a high power of t and
+        {r.holds ? (
+          <>a and b share a factor, so they are not coprime and the theorem does not apply, although the inequality happens to hold here ({r.maxDeg} ≤ {r.n0abc - 1}).</>
+        ) : (
+          <>a and b share a factor, so they are not coprime. Then the inequality can fail, and here it does: the largest degree is {r.maxDeg} but n₀(abc) − 1 is only {r.n0abc - 1}.</>
+        )}{' '}
+        A common factor lets you multiply any triple by a high power of t and
         raise the degrees without adding roots, which is why abc asks for coprime numbers too.
       </DemoCallout>
     );

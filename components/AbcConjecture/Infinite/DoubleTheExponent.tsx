@@ -101,9 +101,19 @@ function FamilyCallout({ x, k, exact, quality, pending, v2 }: { x: number; k: nu
       </DemoCallout>
     );
   }
+  if (exact && quality <= 1) {
+    return (
+      <DemoCallout>
+        {`k = ${k} for base ${x}: 1 + ${grouped(x ** (2 ** k) - 1)} = ${grouped(x ** (2 ** k))}, and rad(abc) is larger than c, so this one is not a hit. Only 2^${v2} divides b, which is not yet enough to beat the factor ${x}; from the next k on, the powers of 2 in b win every time.`}
+      </DemoCallout>
+    );
+  }
+  const guaranteed = 2 ** (v2 - 1) > x;
   return (
     <DemoCallout tone="emerald">
-      {`A hit, as for every k: 2^${v2} divides b, so rad(abc) is at most ${x}·2·b/2^${v2}, smaller than c by a factor ${grouped(2 ** (v2 - 1))}/${x} or more.`}
+      {guaranteed
+        ? `A hit: 2^${v2} divides b, so rad(abc) is at most ${x}·2·b/2^${v2}, smaller than c by a factor ${grouped(2 ** (v2 - 1))}/${x} or more.`
+        : `A hit, though the power 2^${v2} in b does not guarantee it on its own: the rest of b happens to have small primes too.`}
       {exact ? ` b factors completely here, and the exact quality is ${quality.toFixed(6)}.` : ` b has factors too big to split here; the quality is at least ${quality.toFixed(6)}.`}{' '}
       Infinitely many hits, then, but the guaranteed quality creeps down towards 1 as c grows much faster than the saving.
     </DemoCallout>

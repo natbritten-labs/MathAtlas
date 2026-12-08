@@ -136,7 +136,7 @@ function GapCallout({ k, count, exp, empty }: { k: number; count: number; exp: n
     <DemoCallout tone="emerald">
       {count} pair{count === 1 ? '' : 's'} differ by {k}. Pillai conjectured in 1931 that every gap occurs only finitely often, so raising N
       eventually stops adding pairs. That is open for every k ≥ 2; abc would prove it, because a pair x<sup>p</sup> − y<sup>q</sup> = k with both powers large makes
-      a triple whose radical is at most k times (x<sup>p</sup>)<sup>1/p + 1/q</sup>, far smaller than x<sup>p</sup>.
+      a triple whose radical is at most k times (x<sup>p</sup>)<sup>1/p + 1/q</sup>, far smaller than x<sup>p</sup> unless both are squares (and then x² − y² = k factors, so it has finitely many solutions anyway).
     </DemoCallout>
   );
 }

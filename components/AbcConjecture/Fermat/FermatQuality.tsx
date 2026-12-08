@@ -176,11 +176,19 @@ function FermatCallout({ n, floor, sum }: { n: number; floor: number; sum: Power
         exceptions to check.
       </DemoCallout>
     );
+  if (floor > RECORD_Q)
+    return (
+      <DemoCallout tone="violet">
+        A solution with n = {n} would be an abc triple of quality more than {floor.toFixed(2)}, above every triple ever found (record{' '}
+        {RECORD_Q.toFixed(4)}). The conjecture still allows finitely many exceptions, so on its own it does not rule out one particular n; n = 5
+        was settled by Dirichlet and Legendre in 1825.
+        {sum && sum.quality !== null && ` This sum, ${shortBig(sum.c)}, makes a triple of quality ${sum.quality.toFixed(3)}.`}
+      </DemoCallout>
+    );
   return (
     <DemoCallout tone="blue">
       For n = {n} a solution needs quality only above {floor.toFixed(2)}, below what real triples reach, so abc alone does not exclude
-      small exponents. The conjecture with any ε rules out all large n; the small ones (n = 3, 4, 5) were settled long ago by Euler,
-      Fermat, Dirichlet and Legendre.
+      small exponents. The conjecture with any ε rules out all large n; n = 3 and 4 were settled long ago by Euler and Fermat.
       {sum && sum.quality !== null && ` This sum, ${shortBig(sum.c)}, makes a triple of quality ${sum.quality.toFixed(3)}.`}
     </DemoCallout>
   );
