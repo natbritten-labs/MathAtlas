@@ -238,3 +238,28 @@ describe('the exponent race over time', () => {
     expect(bestExponentAt(Number.NaN, Number.NaN).mu).toBe(3);
   });
 });
+
+describe('Apéry forms', () => {
+  it('are nonzero, certain and shrink at the predicted rate', async () => {
+    const { aperyForms, APERY_SLOPE } = await import('@/lib/diophantine/measures');
+    const { APERY_B } = await import('@/lib/diophantine/oeis-data');
+    const f = aperyForms(150);
+    expect(f).toHaveLength(150);
+    for (const r of f) {
+      expect(Number.isFinite(r.log10Form)).toBe(true);
+      expect(Number.isFinite(r.log10Gap)).toBe(true);
+    }
+    // The form for n = 150 is far below 1 but nonzero.
+    expect(f[149].log10Form).toBeLessThan(-25);
+    const slope = (f[149].log10Form - f[99].log10Form) / 50;
+    // dₙ = lcm(1, …, n) grows like e^(n + o(n)), so the measured rate wanders around the limit.
+    expect(slope).toBeLessThan(APERY_SLOPE / 2);
+    expect(slope).toBeGreaterThan(APERY_SLOPE * 2);
+    // The gap alone shrinks like (1 + √2)^(−4n).
+    expect((f[149].log10Gap - f[99].log10Gap) / 50).toBeCloseTo(-4 * Math.log10(1 + Math.SQRT2), 1);
+    // The coefficients are integers built from the OEIS Apéry numbers.
+    expect(aperyForms(19)[18].B % BigInt(APERY_B[19])).toBe(BigInt(0));
+    expect(aperyForms(Number.NaN)).toHaveLength(1);
+    expect(aperyForms(1e9)).toHaveLength(150);
+  });
+});

@@ -99,6 +99,8 @@ export const PI_HISTORY: readonly [number, number, string][] = [
   [2020, 7.103205334137, 'Zeilberger–Zudilin'],
 ];
 
+import { computeZeta3 } from './real';
+
 const B = BigInt;
 
 function gcd(a: bigint, b: bigint): bigint {
@@ -183,3 +185,62 @@ export function aperyMeasure(): number {
   const L = 4 * Math.log(1 + Math.SQRT2);
   return 1 + (L + 3) / (L - 3);
 }
+
+export interface AperyForm {
+  n: number;
+  /** log₁₀ |bₙ·ζ(3) − aₙ|: how close aₙ/bₙ is, times bₙ. */
+  log10Gap: number;
+  /** log₁₀ (2dₙ³), the factor that clears the denominators of aₙ. */
+  log10Clear: number;
+  /** log₁₀ |2dₙ³(bₙ·ζ(3) − aₙ)|: an integer combination of 1 and ζ(3), never 0 if ζ(3) is irrational. */
+  log10Form: number;
+  /** The integers 2dₙ³bₙ and 2dₙ³aₙ, the coefficients of that combination. */
+  B: bigint;
+  A: bigint;
+}
+
+const LOG10_ = (x: bigint) => {
+  const s = (x < B(0) ? -x : x).toString();
+  return s.length <= 15 ? Math.log10(Number(s)) : Math.log10(Number(s.slice(0, 15))) + s.length - 15;
+};
+
+/**
+ * Apéry’s argument, computed: for n ≤ N (capped at 150), the integer combination
+ * 2dₙ³bₙ·ζ(3) − 2dₙ³aₙ, with ζ(3) to enough digits that every value is certain. It is never zero
+ * (aₙ/bₙ is never exactly ζ(3)) and tends to 0, which no combination p·ζ(3) − q with ζ(3) = q/p
+ * rational could do: it would be a nonzero multiple of 1/p.
+ */
+export function aperyForms(N: number): AperyForm[] {
+  const n = Math.max(1, Math.min(150, Math.floor(Number.isFinite(N) ? N : 1)));
+  // 2dₙ³bₙ has about 2.83n digits; 40 more make every gap certain.
+  const digits = Math.ceil(3 * n + 40);
+  const z = computeZeta3Cached(digits);
+  const zMid = z.lo + z.hi; // 2·scale·ζ(3)
+  const twoS = B(2) * z.scale;
+  return aperyRows(n)
+    .slice(1)
+    .map((r) => {
+      const clear = B(2) * r.d ** B(3);
+      const Bn = clear * r.b;
+      const An = (clear * r.aNum) / r.aDen;
+      // gap·2S = bₙ·zMid − aₙ·2S; form·2S = Bn·zMid − An·2S
+      const gapNum = r.b * zMid * r.aDen - r.aNum * twoS;
+      const formNum = Bn * zMid - An * twoS;
+      const log10Gap = LOG10_(gapNum) - LOG10_(twoS * r.aDen);
+      const log10Form = LOG10_(formNum) - LOG10_(twoS);
+      return { n: r.n, log10Gap, log10Clear: LOG10_(clear), log10Form, B: Bn, A: An };
+    });
+}
+
+const zetaCache = new Map<number, ReturnType<typeof computeZeta3>>();
+function computeZeta3Cached(digits: number) {
+  let v = zetaCache.get(digits);
+  if (!v) {
+    v = computeZeta3(digits);
+    zetaCache.set(digits, v);
+  }
+  return v;
+}
+
+/** The decay rate Apéry’s argument needs: log₁₀ of (1 + √2)^(−4)·e³ per step, negative so the forms shrink. */
+export const APERY_SLOPE = (3 - 4 * Math.log(1 + Math.SQRT2)) / Math.LN10;
