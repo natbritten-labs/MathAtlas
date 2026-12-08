@@ -1,0 +1,9 @@
+As of the eighth of December 2026, the abc conjecture is open.
+
+The first demo is a status board. Green cards are proved: the version for polynomials, the exponential bounds of Stewart and Yu, and the new bounds on how many exceptions there can be. The orange card is computation: every hit below ten to the eighteen has been found, and Eric Reyssat's record quality of 1.6299, from 1987, still stands. The amber card is Mochizuki's claimed proof, published in 2021 and still disputed. The violet card is the newest claim.
+
+On the seventh of December 2026, Levent Alpöge, a mathematician at Anthropic, announced on X that he and a colleague, working with the AI system Claude, had proofs of the abc conjecture over number fields, along with Vojta's conjecture and effective versions of the theorems of Roth and Mordell. So far only the statements are public. Treat it as announced and unverified.
+
+The second demo is a map of what abc would settle. Each dot is a problem, coloured by what is known without abc: green if it has been proved another way, like Fermat's Last Theorem and Catalan's eight and nine; amber if only part is known, like Mordell, where we know there are finitely many points but cannot find them all; and red if it is open, like the Wieferich primes or Hall's conjecture. Switch to "if abc is true" and every dot turns violet.
+
+The last demo reads the files released with the announcement. There are forty-one of them, about seven and a half thousand lines of Lean, and each one ends with the word sorry. In Lean, sorry stands in for a proof that has not been written, so there is nothing yet to check. One file states an explicit abc with a constant that is two to the two to the two to the ninety. Slide n and watch how large it gets. Compare that with November, when Alpöge's Riemann hypothesis proof came with every step in Lean and was certified the next day. Until the proofs appear and are checked, abc stays a conjecture.

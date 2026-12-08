@@ -1,0 +1,11 @@
+In August 2012 Shinichi Mochizuki, at the Research Institute for Mathematical Sciences in Kyoto, released four long papers building what he called inter-universal Teichmüller theory, and claimed they prove the abc conjecture. This lesson tells what happened next, and what each side says.
+
+The first demo is a timeline. The amber dots are Mochizuki and his institute, the sky blue ones are Peter Scholze and Jakob Stix, the violet ones are a project called LANA, and the grey ones are everyone else. Select a dot to read the event and its source.
+
+In March 2018 Scholze and Stix spent a week in Kyoto. Afterwards they wrote that one step, deriving Corollary 3.12 from Theorem 3.11 in the third paper, does not work. Mochizuki replied that they had simplified his theory into a different one. In 2021 the papers were published in Kyoto's own journal, but most number theorists still see that step as unresolved.
+
+The second demo is a cartoon of the objection. The theory joins two copies of arithmetic with what it calls the theta link, which matches q to the power j squared on one side with q on the other. Scholze and Stix say the copies of the real line on the two sides can be treated as the same line. Then the two ways round their diagram disagree by the average of the squares, the rose bar, which grows like the square of a prime called ell. Slide ell and watch the rose bar outgrow the sky blue one. A loss that large makes the final inequality too weak for abc. Mochizuki says the copies must stay apart, and that his argument never compares the two sides directly.
+
+In 2026 a team at ZEN University in Japan, Project LANA, began testing the theory with the Lean proof assistant. Their July report agrees the diagram does not commute, agrees Mochizuki's argument goes another way, and finds that this other way needs a compatibility they cannot yet prove. They gave no verdict.
+
+The last demo lays out the chain from the theory to abc. Switch between the readings: only one link is in dispute. A theorem in Kyoto, a conjecture elsewhere.
