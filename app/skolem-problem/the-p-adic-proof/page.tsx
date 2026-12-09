@@ -22,8 +22,8 @@ export default function ThePadicProofPage() {
     <SkolemProblemPageLayout slug="the-p-adic-proof">
       <PageHeader title="The p-adic Proof" theme="amber">
         <p>
-          Every proof of the Skolem–Mahler–Lech theorem uses the idea Thoralf Skolem introduced in 1934 for rational sequences, which Kurt Mahler (1935) carried to
-          algebraic numbers and Christer Lech (1953) to every field of characteristic zero. Choose a prime p that does not divide the last coefficient a<sub>k</sub>. Split
+          The classical proofs of the Skolem–Mahler–Lech theorem all use the idea Thoralf Skolem introduced in 1934 for rational sequences, which Kurt Mahler (1935)
+          carried to algebraic numbers and Christer Lech (1953) to every field of characteristic zero. Choose a prime p that does not divide the last coefficient a<sub>k</sub>. Split
           the indices into residue classes modulo a period T. On each class n = r + Tx the sequence turns out to be a p-adic analytic function of x, and a nonzero
           analytic function has only finitely many zeros. All three demos below run that argument on real sequences, in exact arithmetic, and the last one shows
           the step where it loses its grip.

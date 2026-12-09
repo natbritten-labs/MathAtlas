@@ -91,7 +91,7 @@ export default function SkolemMeetsSchanuelPage() {
           <p>
             In 1937 Skolem conjectured that a system of exponential equations with no integer solution already has no solution modulo some integer. For linear
             recurrences it says: if a simple integer recurrence, run in both directions, never takes the value 0, then there is a modulus m, coprime to a<sub>k</sub>, with
-            u(n) ≢ 0 (mod m) for every integer n. Bartolomé, Bilu and Luca (Acta Arithmetica, 2013), who named it the exponential local–global principle, proved
+            u(n) ≢ 0 (mod m) for every integer n. Bartolomé, Bilu and Luca (Acta Arithmetica, 2013), who studied it as the exponential local–global principle, proved
             it when the roots generate a multiplicative group of rank one, which includes every simple recurrence of order 2. Bertók and Hajdu showed it holds
             for “almost all” instances in a density sense. In general it is wide open.
           </p>

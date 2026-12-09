@@ -64,7 +64,7 @@ export default function DoesItEverHitZeroPage() {
           </p>
           <p>
             Terence Tao, writing about it on his blog on 25 May 2007, put it this way: “It is faintly outrageous that this problem is still open; it is saying that we
-            do not know how to decide the halting problem even for ‘linear’ automata.” For the halting problem itself, which no algorithm can decide, see{' '}
+            do not know how to decide the halting problem even for ‘linear’ automata!” For the halting problem itself, which no algorithm can decide, see{' '}
             <Link href="/computational-complexity" className="text-module hover:underline">
               Computational Complexity
             </Link>

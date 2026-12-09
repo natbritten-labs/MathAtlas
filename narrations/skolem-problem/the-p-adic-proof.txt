@@ -1,4 +1,4 @@
-Why does a linear recurrence have only finitely many zeros, apart from whole arithmetic progressions? Every proof goes back to an idea Thoralf Skolem had in 1934, and it uses the p-adic numbers.
+Why does a linear recurrence have only finitely many zeros, apart from whole arithmetic progressions? The classical proofs all go back to an idea Thoralf Skolem had in 1934, and it uses the p-adic numbers.
 
 Pick a prime p that does not divide the last coefficient. Then the indices split into residue classes, and on each class something remarkable happens. The first demo shows it. Each dot is a term of the sequence, placed by how many factors of p it contains. The teal dots are one residue class, the grey dots are the rest, and the rose dots along the top are zeros, which are divisible by every power of p. Below, the teal bars count the factors of p in the differences along the class. The first difference has at least one factor of p, the second at least two, and so on. The bars never dip below the dashed green line. That steady growth means the class is a single analytic function, defined for every p-adic number, not just for whole numbers.
 

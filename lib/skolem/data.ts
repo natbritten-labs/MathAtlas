@@ -178,7 +178,7 @@ export const exampleById = (id: string): Example => {
 
 export interface ZeroRecord {
   order: number;
-  /** Most zeros known for a non-degenerate integer sequence of this order. */
+  /** Zeros of the best example cited here for a non-degenerate integer sequence of this order. */
   count: number;
   /** Whether the count is proved to be the maximum. */
   maximal: boolean;

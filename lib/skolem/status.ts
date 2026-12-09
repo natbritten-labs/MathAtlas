@@ -159,8 +159,8 @@ export const STATUS_BOARD: readonly StatusItem[] = [
     kind: 'proved',
     summary: 'Undecidable for finite sets of 3 × 3 integer matrices (Paterson, 1970).',
     detail:
-      'Is some product of the given matrices zero? With several matrices the problem can simulate computation and is undecidable; the best results use six 3 × 3 matrices or two 15 × 15 ones (2014–15). For 2 × 2 matrices it is open. One matrix is the Skolem problem’s territory.',
-    source: 'Paterson, Stud. Appl. Math. 49 (1970); Cassaigne, Halava, Harju and Nicolas, arXiv:1404.0644; Neary, STACS 2015',
+      'Is some product of the given matrices zero? With several matrices the problem can simulate computation and is undecidable; the best results use six 3 × 3 matrices or two 15 × 15 ones (2014–15). For 2 × 2 matrices a preprint of November 2026 (Quartz, Shevchenko, De Sterck and Liu) claims undecidability with 5,799 matrices, not yet refereed. One matrix is the Skolem problem’s territory.',
+    source: 'Paterson, Stud. Appl. Math. 49 (1970); Cassaigne, Halava, Harju and Nicolas, arXiv:1404.0644; Neary, STACS 2015; Quartz, Shevchenko, De Sterck and Liu, arXiv:2611.06562 (2026)',
     lesson: 'matrix-powers-and-orbits',
   },
   {

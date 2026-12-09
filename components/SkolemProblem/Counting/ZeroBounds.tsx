@@ -90,7 +90,7 @@ export function ZeroBounds() {
       <div className="grid gap-4 p-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,230px)]">
         <canvas ref={ref} className="h-[300px] w-full rounded" role="img" aria-label="Bounds on the number of zeros against the order, on an iterated log scale, with the known records" />
         <div className="grid grid-cols-2 content-start gap-3">
-          <DemoStat value={record ? record.count : 'unknown'} label={`most zeros known at order ${order}`} tone="orange" />
+          <DemoStat value={record ? record.count : 'unknown'} label={`most zeros in an example, order ${order}`} tone="orange" />
           <DemoStat value={record ? (record.maximal ? 'proved' : 'open') : '–'} label="is that the maximum?" tone={record?.maximal ? 'emerald' : 'violet'} />
           <DemoStat value={describeDigits(av)} label="digits in the best bound, simple case" tone="emerald" />
           <DemoStat value={describeDigits(worst.tower)} label={`digits in the best bound, general (k = ${worst.k}, a = ${worst.a})`} tone="emerald" />
@@ -136,7 +136,7 @@ export function ZeroBounds() {
                 );
               })}
               <tr className="border-t border-border/50 text-orange-500 dark:text-orange-400">
-                <td className="py-1 pr-2 font-sans">Most zeros known</td>
+                <td className="py-1 pr-2 font-sans">Best example</td>
                 <td className="py-1 pr-2">{record ? record.count : '–'}</td>
                 <td className="py-1">{record ? String(record.count).length : '–'}</td>
               </tr>
@@ -145,7 +145,7 @@ export function ZeroBounds() {
         </div>
         <Legend>
           <Key colour={INK.proved}>Amoroso–Viada (solid), Allen, Evertse–Schlickewei–Schmidt and Schmidt (dashed)</Key>
-          <Key colour={INK.data}>most zeros known</Key>
+          <Key colour={INK.data}>best example</Key>
         </Legend>
         <BoundsCallout level={level} order={order} />
         <DemoNote>
@@ -173,8 +173,8 @@ function BoundsCallout({ level, order }: { level: Level; order: number }) {
     return (
       <DemoCallout tone="emerald">
         Schmidt (1999) and Allen (2007) give triple exponentials in the order; Evertse, Schlickewei and Schmidt (2002, for simple sequences) and Amoroso and Viada
-        (2011) double exponentials. All are proved, and all depend only on the order, never on the coefficients or starting values. The largest counts actually
-        found are 6, 9 and 14.
+        (2011) double exponentials. All are proved, and all depend only on the order, never on the coefficients or starting values. The best examples have 6, 9
+        and 14 zeros.
       </DemoCallout>
     );
   }

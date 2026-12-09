@@ -11,7 +11,7 @@
  *    is then checked exactly; when every eigenvalue is 0 or a root of unity the orbit is polynomial
  *    along arithmetic progressions and the equation is solved exactly; otherwise it says so.
  *  - Mortality. Is some product of matrices from a finite set the zero matrix? Undecidable for 3×3
- *    integer matrices (Paterson, 1970); open for 2×2. `mortalitySearch` runs a breadth-first search.
+ *    integer matrices (Paterson, 1970); claimed undecidable for 2×2 in a 2026 preprint (arXiv:2611.06562). `mortalitySearch` runs a breadth-first search.
  */
 import { ONE, ZERO, log10Abs } from './bigint';
 import { type Complex, C, cabs, cadd, cdiv, cmul, csub } from './complex';

@@ -22,7 +22,8 @@ export default function CountingZerosPage() {
         <p>
           A non-degenerate recurrence has only finitely many zeros: that is the Skolem–Mahler–Lech theorem. How many can it have? Remarkably, there is a bound that
           depends on nothing but the order. The coefficients and starting values can be as large as you like, and the number of zeros still stays below a fixed
-          number. That number is astronomically large, while the most zeros anyone has actually found are six at order 3, nine at order 4 and fourteen at order 5.
+          number. That number is astronomically large, while the examples with the most zeros have six at order 3 (the most possible) and, in a construction of
+          Bavencoffe and Bézivin, nine at order 4 and fourteen at order 5.
           A bound on how many zeros there are is also not the same as knowing where they are, and that gap is the Skolem problem.
         </p>
       </PageHeader>
@@ -116,7 +117,7 @@ export default function CountingZerosPage() {
             Wolfgang Schmidt (Acta Math. 182, 1999) proved that a non-degenerate recurrence of order t has at most exp exp exp(3t log t) zeros: the count depends
             only on t. Jan-Hendrik Evertse, Hans Peter Schlickewei and Schmidt (Annals of Math. 155,
             2002) bounded the number of non-degenerate solutions of a unit equation by exp((6n)³ⁿ(r + 1)), which gives exp((6t)³ᵗ) for simple recurrences. Peter
-            Allen (J. Number Theory 126, 2007) improved Schmidt’s triple exponential to exp exp exp(√(11t) log t), and Francesco Amoroso and Evelina Viada (Acta
+            Allen (J. Number Theory 126, 2007) sharpened Schmidt’s argument, bringing the triple exponential down to exp exp exp(√(11t) log t), and Francesco Amoroso and Evelina Viada (Acta
             Arith. 147, 2011) saved a whole exponential: at most (8k<sup>a</sup>)<sup>8k<sup>6a</sup></sup> zeros when the characteristic polynomial has k distinct roots, each of multiplicity at
             most a.
           </p>
@@ -139,7 +140,7 @@ export default function CountingZerosPage() {
       <SummaryCard title="Key Takeaways" theme="amber">
         <ul className="space-y-2 text-sm">
           <li>The number of zeros of a non-degenerate recurrence is bounded by a function of its order alone (Schmidt, 1999).</li>
-          <li>The best general bounds are double exponential in the order; the most zeros known are 6, 9 and 14 at orders 3, 4 and 5.</li>
+          <li>The best general bounds are double exponential in the order; the best examples have 6, 9 and 14 zeros at orders 3, 4 and 5.</li>
           <li>At order 3 six is the exact maximum, and Berstel’s sequence is the only one to reach it, up to trivial transformations (Beukers, 1991).</li>
           <li>A census of small recurrences finds the same: every sequence with six zeros is Berstel’s, shifted or reversed.</li>
           <li>Counting zeros is not locating them: the bounds come from the subspace theorem, which is ineffective about where.</li>

@@ -89,7 +89,8 @@ export function Mortality() {
           Breadth-first search over products of matrices from the set, keeping one word per distinct matrix: a product already reached at a shorter length is not extended again,
           because everything it leads to was reached sooner. The first zero found is therefore a shortest one. M. S. Paterson, “Unsolvability in 3 × 3 matrices”,
           Studies in Applied Math. 49 (1970); J. Cassaigne, V. Halava, T. Harju and F. Nicolas, arXiv:1404.0644 (2014): undecidable already for 6 matrices of
-          size 3×3, 4 of size 5×5, 3 of size 9×9 and 2 of size 15×15. For 2×2 matrices decidability is open.
+          size 3×3, 4 of size 5×5, 3 of size 9×9 and 2 of size 15×15. For 2×2 matrices, T. Quartz, I. Shevchenko, H. De Sterck and J. Liu, arXiv:2611.06562
+          (November 2026, not yet refereed), claim undecidability with 5,799 matrices.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

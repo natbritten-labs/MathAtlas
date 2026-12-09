@@ -119,7 +119,8 @@ export default function MatrixPowersAndOrbitsPage() {
           <p>
             The best known thresholds came together in 2014: mortality is undecidable for sets of six 3 × 3 integer matrices, and for two matrices of size 15 × 15
             (Cassaigne, Halava, Harju and Nicolas, arXiv:1404.0644); Turlough Neary independently reached six 3 × 3 matrices (STACS 2015). For 2 × 2 integer
-            matrices the problem is open. Some cases are easy: if every matrix is invertible no product can be zero, which is the determinant argument in the demo,
+            matrices it was long open. A preprint of 4 November 2026 by Thanin Quartz, Ivan Shevchenko, Hans De Sterck and Jun Liu (arXiv:2611.06562) claims
+            undecidability for sets of 5,799 integer 2 × 2 matrices, with the reduction checked in Lean; it has not yet been refereed. Some cases are easy: if every matrix is invertible no product can be zero, which is the determinant argument in the demo,
             and a set that generates a finite semigroup can be searched to the end. The logic behind encodings like Paterson’s, where a mechanical question is shown
             to have no algorithm, is the theme of{' '}
             <Link href="/logic/incompleteness" className="text-module hover:underline">
@@ -138,7 +139,7 @@ export default function MatrixPowersAndOrbitsPage() {
             Reaching a point instead is decidable in polynomial time (Kannan and Lipton, 1980), because eigenvectors turn it into equations λⁿ = constant.
           </li>
           <li>Targets of dimension up to 3 are decidable (Chonev, Ouaknine and Worrell, 2016); dimension 4 already contains Skolem at order 5, which is open.</li>
-          <li>With several matrices, asking whether a product is zero is undecidable (Paterson, 1970); for 2 × 2 matrices it is open.</li>
+          <li>With several matrices, asking whether a product is zero is undecidable (Paterson, 1970); a November 2026 preprint claims the same for 2 × 2 matrices.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
