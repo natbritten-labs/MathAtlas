@@ -21,7 +21,7 @@ import { type Complex, C, cabs, cadd, cmul, cscale, csolve, csub } from './compl
 import { charPoly } from './recurrence';
 import { type Root, polyRoots } from './roots';
 
-export interface ExpTerm {
+interface ExpTerm {
   root: Root;
   /** Coefficients of Pᵢ(t) = c₀ + c₁t + …, complex. */
   poly: Complex[];

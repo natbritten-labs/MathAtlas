@@ -5,11 +5,6 @@
 
 export const ZERO = BigInt(0);
 export const ONE = BigInt(1);
-export const TWO = BigInt(2);
-export const NEG_ONE = BigInt(-1);
-const TEN = BigInt(10);
-
-export const big = (n: number | bigint): bigint => (typeof n === 'bigint' ? n : BigInt(Math.trunc(n)));
 
 export const abs = (x: bigint): bigint => (x < ZERO ? -x : x);
 
@@ -20,12 +15,6 @@ export function gcd(a: bigint, b: bigint): bigint {
   b = abs(b);
   while (b !== ZERO) [a, b] = [b, a % b];
   return a;
-}
-
-/** Floor division for BigInt, which truncates toward zero by default. */
-export function floorDiv(a: bigint, b: bigint): bigint {
-  const q = a / b;
-  return (a % b !== ZERO && (a < ZERO) !== (b < ZERO)) ? q - ONE : q;
 }
 
 /** The least non-negative residue of a modulo m (m > 0). */
@@ -45,11 +34,6 @@ export function log10Abs(x: bigint): number {
   if (s === '0') return -Infinity;
   if (s.length <= 15) return Math.log10(Number(s));
   return Math.log10(Number(s.slice(0, 15))) + (s.length - 15);
-}
-
-/** x as a float when it fits, else ±Infinity. */
-export function toFloat(x: bigint): number {
-  return Number(x);
 }
 
 /**
@@ -80,30 +64,3 @@ export function valuation(x: bigint, p: bigint): number {
   }
   return v;
 }
-
-export function pow(base: bigint, e: number): bigint {
-  let result = ONE;
-  let b = base;
-  let n = e;
-  while (n > 0) {
-    if (n & 1) result *= b;
-    b *= b;
-    n = Math.floor(n / 2);
-  }
-  return result;
-}
-
-/** Modular exponentiation for BigInt. */
-export function powMod(base: bigint, e: bigint, m: bigint): bigint {
-  let result = ONE % m;
-  let b = mod(base, m);
-  let n = e;
-  while (n > ZERO) {
-    if (n & ONE) result = (result * b) % m;
-    b = (b * b) % m;
-    n >>= ONE;
-  }
-  return result;
-}
-
-export const tenTo = (e: number): bigint => pow(TEN, e);

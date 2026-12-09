@@ -21,7 +21,7 @@ const PRESETS = ['fibonacci', 'berstel', 'tribonacci', 'interleaved', 'order-fiv
 const MAX_D = 30000;
 const MAX_LEAVES = 1200;
 
-export const LEAF_INK: Record<Leaf['status'], string> = {
+const LEAF_INK: Record<Leaf['status'], string> = {
   closed: INK.proved,
   excluded: 'rgba(148, 163, 184, 0.45)',
   vanishing: INK.zero,

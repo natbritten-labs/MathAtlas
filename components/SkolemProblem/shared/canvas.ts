@@ -26,7 +26,6 @@ export {
   superscript,
   useAnimationLoop,
   useCanvas,
-  type Plot,
 } from '@/components/Complexity/shared/canvas';
 export { intTicks, niceTicks, useChunkedLoop } from '@/components/DiophantineApproximation/shared/canvas';
 

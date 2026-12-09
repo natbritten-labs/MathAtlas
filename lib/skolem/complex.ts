@@ -6,8 +6,8 @@ export interface Complex {
 }
 
 export const C = (re: number, im = 0): Complex => ({ re, im });
-export const ZERO_C: Complex = { re: 0, im: 0 };
-export const ONE_C: Complex = { re: 1, im: 0 };
+const ZERO_C: Complex = { re: 0, im: 0 };
+const ONE_C: Complex = { re: 1, im: 0 };
 
 export const cadd = (a: Complex, b: Complex): Complex => ({ re: a.re + b.re, im: a.im + b.im });
 export const csub = (a: Complex, b: Complex): Complex => ({ re: a.re - b.re, im: a.im - b.im });

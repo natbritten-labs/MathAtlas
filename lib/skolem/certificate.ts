@@ -299,7 +299,7 @@ export function strassmannSummary(search: CertificateSearch): { total: number | 
 /* The local side: a modulus that never sees a zero                    */
 /* ------------------------------------------------------------------ */
 
-export type ModulusVerdict = 'witness' | 'zero' | 'not-coprime' | 'too-long';
+type ModulusVerdict = 'witness' | 'zero' | 'not-coprime' | 'too-long';
 
 export interface ModulusTrial {
   m: number;

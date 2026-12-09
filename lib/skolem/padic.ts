@@ -88,7 +88,7 @@ function factorial(n: number): bigint {
 }
 
 /** G(J): every coefficient’s truncation error, and every coefficient past J, has valuation at least this. */
-export const precisionFloor = (J: number, p: number): number => J + 1 - Math.floor(J / (p - 1));
+const precisionFloor = (J: number, p: number): number => J + 1 - Math.floor(J / (p - 1));
 
 export interface ClassSeries {
   p: number;
@@ -204,7 +204,7 @@ export function periodModQ(rec: Recurrence, q: number, cap = 200_000): number | 
   return null;
 }
 
-export type ClassStatus = 'excluded' | 'vanishing' | 'closed' | 'open';
+type ClassStatus = 'excluded' | 'vanishing' | 'closed' | 'open';
 
 export interface ClassReport {
   /** The residue: the class is n ≡ r (mod L). */
@@ -426,12 +426,6 @@ function gcdBig(a: bigint, b: bigint): bigint {
   return a === ZERO ? ONE : a;
 }
 
-/** v_p(u(n)) for each term (Infinity at zeros). */
-export function valuationsOf(values: readonly bigint[], p: number): number[] {
-  const P = BigInt(p);
-  return values.map((v) => valuation(v, P));
-}
-
 /* ------------------------------------------------------------------ */
 /* Certificates: refine p-adically, rule out by congruences            */
 /* ------------------------------------------------------------------ */
@@ -567,7 +561,7 @@ export function skolemCertificate(
 }
 
 /** Moduli 2 to 60. */
-export function defaultModuli(): number[] {
+function defaultModuli(): number[] {
   return Array.from({ length: 59 }, (_, i) => i + 2);
 }
 

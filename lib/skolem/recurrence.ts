@@ -7,7 +7,7 @@
  *   x^k − a₁x^(k−1) − … − a_k,
  * stored, like every polynomial in lib/skolem, as coefficients from the constant term up.
  */
-import { ONE, ZERO, abs, digitCount } from './bigint';
+import { ONE, ZERO, digitCount } from './bigint';
 
 export interface Recurrence {
   /** a₁, …, a_k: u(n + k) = Σ aᵢ·u(n + k − i). */
@@ -15,9 +15,6 @@ export interface Recurrence {
   /** u(0), …, u(k − 1). */
   init: readonly bigint[];
 }
-
-/** The largest order the demos let you build. The library works for any order. */
-export const MAX_ORDER = 6;
 
 export function makeRecurrence(coeffs: readonly (number | bigint)[], init: readonly (number | bigint)[]): Recurrence {
   if (coeffs.length === 0) throw new Error('A recurrence needs at least one coefficient');
@@ -142,13 +139,6 @@ export function nthTerm(rec: Recurrence, n: number | bigint): bigint {
   const idx = BigInt(n);
   if (idx < BigInt(k)) return rec.init[Number(idx)];
   return matVec(matPow(companion(rec.coeffs), idx), rec.init as bigint[])[0];
-}
-
-/** The largest |entry| of a matrix, for display. */
-export function maxEntry(m: Matrix): bigint {
-  let best = ZERO;
-  for (const row of m) for (const x of row) if (abs(x) > best) best = abs(x);
-  return best;
 }
 
 /* ------------------------------------------------------------------ */

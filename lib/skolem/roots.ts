@@ -21,7 +21,7 @@ export interface Root {
 }
 
 /** Simple roots of a square-free polynomial with float coefficients, by the Aberth–Ehrlich method. */
-export function aberth(coeffs: readonly number[], maxIter = 500): Complex[] {
+function aberth(coeffs: readonly number[], maxIter = 500): Complex[] {
   const n = coeffs.length - 1;
   if (n < 1) return [];
   const lc = coeffs[n];
@@ -155,11 +155,3 @@ export function groupByModulus(roots: readonly Root[], relTol = 1e-9): Root[][] 
   }
   return groups;
 }
-
-/** The roots of largest modulus. */
-export function dominantGroup(roots: readonly Root[]): Root[] {
-  return groupByModulus(roots)[0] ?? [];
-}
-
-/** Total multiplicity of a set of roots. */
-export const countWithMultiplicity = (roots: readonly Root[]): number => roots.reduce((s, r) => s + r.multiplicity, 0);

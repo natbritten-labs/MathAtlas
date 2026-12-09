@@ -42,7 +42,7 @@ export function differenceValuations(rec: Recurrence, p: number, T: number, r: n
 }
 
 /** The class power series with enough precision to read about `depth` digits of its p-adic zeros. */
-export function deepClassSeries(rec: Recurrence, p: number, T: number, r: number, depth = 16): ClassSeries {
+function deepClassSeries(rec: Recurrence, p: number, T: number, r: number, depth = 16): ClassSeries {
   // The precision floor is about J(p − 2)/(p − 1); leave room for the valuations of the coefficients.
   const J = Math.min(90, Math.ceil(((depth + 6) * (p - 1)) / (p - 2)) + 4);
   const vals = termsMod(rec, r + T * J + 1, BigInt(p) ** BigInt(J + 1));
@@ -75,7 +75,7 @@ export interface ZeroReading {
  * exact search found (negative ones included); an integer n = r + Tx outside that list is checked
  * exactly when it is a natural number below 10⁶.
  */
-export function readZero(rec: Recurrence, z: PadicZero, p: number, T: number, r: number, zerosFound: readonly number[]): ZeroReading {
+function readZero(rec: Recurrence, z: PadicZero, p: number, T: number, r: number, zerosFound: readonly number[]): ZeroReading {
   if (z.natural !== null) return { digits: z.digits, kind: 'natural', x: { num: BigInt((z.natural - r) / T), den: BigInt(1) }, n: z.natural };
   const x = rationalFromDigits(z.digits, p);
   if (!x) return { digits: z.digits, kind: 'unrecognised', x: null, n: null };

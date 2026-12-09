@@ -7,7 +7,7 @@
  * For Fibonacci this is Binet’s formula. The coefficients solve a confluent Vandermonde system.
  */
 import { ONE, ZERO, abs, gcd } from './bigint';
-import { type Complex, C, cabs, cadd, cmul, cpow, cscale, csolve } from './complex';
+import { type Complex, C, cadd, cmul, cpow, cscale, csolve } from './complex';
 import { type Poly, trim } from './poly';
 import { type Recurrence, charPoly, order, terms } from './recurrence';
 import { type Root, polyRoots } from './roots';
@@ -49,7 +49,7 @@ export function closedForm(rec: Recurrence): ClosedForm | null {
 }
 
 /** One root’s contribution Pᵢ(n)·λᵢⁿ. */
-export function partAt(part: ClosedFormTerm, n: number): Complex {
+function partAt(part: ClosedFormTerm, n: number): Complex {
   let p = C(0);
   for (let j = part.poly.length - 1; j >= 0; j--) p = cadd(cscale(p, n), part.poly[j]);
   return cmul(p, cpow(part.root.z, n));
@@ -58,15 +58,6 @@ export function partAt(part: ClosedFormTerm, n: number): Complex {
 /** u(n) from the closed form (a complex number whose imaginary part is rounding error). */
 export function evalClosedForm(cf: ClosedForm, n: number): Complex {
   return cf.parts.reduce((s, part) => cadd(s, partAt(part, n)), C(0));
-}
-
-/** |Pᵢ(n)|·|λᵢ|ⁿ in log₁₀, for plotting the size of each part without overflow. */
-export function log10PartSize(part: ClosedFormTerm, n: number): number {
-  let p = C(0);
-  for (let j = part.poly.length - 1; j >= 0; j--) p = cadd(cscale(p, n), part.poly[j]);
-  const m = cabs(p);
-  if (m === 0) return -Infinity;
-  return Math.log10(m) + n * Math.log10(part.root.modulus);
 }
 
 /* ------------------------------------------------------------------ */

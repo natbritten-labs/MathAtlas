@@ -74,7 +74,7 @@ function degreeOf(mags: number[], scale: number): number {
   return 0;
 }
 
-export interface ThresholdData {
+interface ThresholdData {
   /** |c_j| of the dominant part, j = 0…d. */
   lead: number[];
   degree: number;
@@ -83,7 +83,7 @@ export interface ThresholdData {
 }
 
 /** L(n), the lower bound for |D(n)|/(n^d|λ|ⁿ). */
-export function lowerScaled(t: ThresholdData, n: number): number {
+function lowerScaled(t: ThresholdData, n: number): number {
   const d = t.degree;
   let s = t.lead[d];
   for (let j = 0; j < d; j++) s -= t.lead[j] * n ** (j - d);
@@ -91,7 +91,7 @@ export function lowerScaled(t: ThresholdData, n: number): number {
 }
 
 /** B(n), the upper bound for |R(n)|/(n^d|λ|ⁿ). */
-export function upperScaled(t: ThresholdData, n: number): number {
+function upperScaled(t: ThresholdData, n: number): number {
   const d = t.degree;
   let s = 0;
   for (const o of t.others) {
@@ -114,7 +114,7 @@ const beats = (t: ThresholdData, n: number) => lowerScaled(t, n) > upperScaled(t
  * Past n₀ the comparison is monotone, so a doubling search and a bisection find the first N there;
  * then N steps down while each smaller n still satisfies the inequality on its own.
  */
-export function thresholdFrom(t: ThresholdData, cap = 1e12): number | null {
+function thresholdFrom(t: ThresholdData, cap = 1e12): number | null {
   const d = t.degree;
   let n0 = d === 0 ? 0 : 1;
   for (const o of t.others) {
@@ -164,7 +164,7 @@ export function analyseDominant(rec: Recurrence, cap = 1e12): DominantAnalysis {
   return { kind, minimal, cf, dominant, rest, rho, threshold: thresholdFrom(data, cap), degree: data.degree };
 }
 
-export function thresholdData(dom: ClosedFormTerm, rest: readonly ClosedFormTerm[]): ThresholdData {
+function thresholdData(dom: ClosedFormTerm, rest: readonly ClosedFormTerm[]): ThresholdData {
   const lead = trimPoly(dom);
   const scale = Math.max(...lead, ...rest.flatMap(trimPoly));
   const degree = degreeOf(lead, scale);
@@ -181,7 +181,7 @@ export function thresholdData(dom: ClosedFormTerm, rest: readonly ClosedFormTerm
 /* ------------------------------------------------------------------ */
 
 /** log₁₀|P(n)| for one part (−Infinity when it vanishes). */
-export function log10PolyAt(part: ClosedFormTerm, n: number): number {
+function log10PolyAt(part: ClosedFormTerm, n: number): number {
   let re = 0;
   let im = 0;
   for (let j = part.poly.length - 1; j >= 0; j--) {

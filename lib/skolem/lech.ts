@@ -9,7 +9,7 @@
  */
 
 /** Row n of Pascal’s triangle modulo p, from row n − 1. */
-export function nextRowModP(row: readonly number[], p: number): number[] {
+function nextRowModP(row: readonly number[], p: number): number[] {
   const out = new Array<number>(row.length + 1);
   out[0] = 1;
   out[row.length] = 1;

@@ -66,25 +66,25 @@ export function analysePair(rec: Recurrence): PairAnalysis | null {
 const TWO_PI = 2 * Math.PI;
 
 /** The angle nθ + φ reduced to [0, 2π). */
-export function angleAt(pa: PairAnalysis, n: number): number {
+function angleAt(pa: PairAnalysis, n: number): number {
   const x = (n * pa.theta + pa.phi) % TWO_PI;
   return x < 0 ? x + TWO_PI : x;
 }
 
 /** δ(n): distance from nθ + φ to the nearest odd multiple of π/2, in [0, π/2]. */
-export function distanceToZeroOfCos(pa: PairAnalysis, n: number): number {
+function distanceToZeroOfCos(pa: PairAnalysis, n: number): number {
   const x = angleAt(pa, n) % Math.PI; // in [0, π)
   return Math.abs(x - Math.PI / 2);
 }
 
 /** −log₁₀|cos(nθ + φ)|: how many digits the cosine has shed. Capped at 300 for an exact hit. */
-export function closeness(pa: PairAnalysis, n: number): number {
+function closeness(pa: PairAnalysis, n: number): number {
   const s = Math.abs(Math.sin(distanceToZeroOfCos(pa, n)));
   return s > 1e-300 ? -Math.log10(s) : 300;
 }
 
 /** need(n) = log₁₀(2|c||λ|ⁿ / B(n)): the closeness a zero at n requires. Infinity when B vanishes. */
-export function need(pa: PairAnalysis, n: number): number {
+function need(pa: PairAnalysis, n: number): number {
   const logs = pa.rest.map((p) => {
     let s = 0;
     p.poly.forEach((x, j) => (s += cabs(x) * n ** j));

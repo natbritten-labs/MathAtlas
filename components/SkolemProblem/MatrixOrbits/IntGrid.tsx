@@ -79,7 +79,7 @@ export function IntVectorInput({
 }
 
 /** Radial log scaling: keep the direction of p, replace its length r by log₁₀(1 + r). Lines through 0 stay put. */
-export function radialLog(p: readonly number[]): number[] {
+function radialLog(p: readonly number[]): number[] {
   const r = Math.hypot(...p);
   if (r === 0 || !Number.isFinite(r)) return p.map(() => 0);
   const s = Math.log10(1 + r) / r;

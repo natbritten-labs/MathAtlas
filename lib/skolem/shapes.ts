@@ -86,7 +86,7 @@ export function padicDominantCount(p: Poly, prime: number): number {
 }
 
 /** The prime factors of a nonzero integer up to 10⁶ in absolute value (trial division). */
-export function primeFactors(n: bigint): number[] {
+function primeFactors(n: bigint): number[] {
   let m = Number(n < ZERO ? -n : n);
   const out: number[] = [];
   for (let q = 2; q * q <= m; q++) {
@@ -207,7 +207,7 @@ export const CENSUS_CATEGORIES: readonly CensusCategory[] = [
 ];
 
 /** The census bucket of an order-5 polynomial. */
-export function censusCategory(r: ShapeReport): CensusCategory {
+function censusCategory(r: ShapeReport): CensusCategory {
   if (r.shape === 'degenerate') return 'degenerate';
   if (!r.simple) return 'repeated';
   if (r.shape === 'single-real' || r.shape === 'conjugate-pair' || r.shape === 'three-on-circle' || r.shape === 'five-on-circle') return r.shape;

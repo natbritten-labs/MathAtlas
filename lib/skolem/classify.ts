@@ -27,7 +27,7 @@ export type Method =
   | 'special'
   | 'open';
 
-export interface PieceReport {
+interface PieceReport {
   r: number;
   shape: Shape | 'zero';
   decided: boolean;

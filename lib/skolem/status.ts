@@ -29,12 +29,6 @@ export const STATEMENTS_ARCHIVE = {
   read: '2026-12-09',
 } as const;
 
-/** The statement files used in Where It Stands: [name, lines, sorry count]. */
-export const SKOLEM_STATEMENT_FILES: readonly (readonly [string, number, number])[] = [
-  ['SkolemProblem', 183, 1],
-  ['SkolemPositivity', 215, 1],
-];
-
 export type StatusKind = 'decidable' | 'proved' | 'conditional' | 'open' | 'claimed';
 
 export interface StatusItem {

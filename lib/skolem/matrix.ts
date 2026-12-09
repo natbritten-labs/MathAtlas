@@ -117,7 +117,7 @@ export type OrbitVerdict =
   | { status: 'never'; method: OrbitMethod; detail: string }
   | { status: 'undecided'; detail: string; searchedTo: number };
 
-export type OrbitMethod = 'search' | 'eigenvalue' | 'periodic' | 'polynomial';
+type OrbitMethod = 'search' | 'eigenvalue' | 'periodic' | 'polynomial';
 
 const eq = (a: readonly bigint[], b: readonly bigint[]) => a.every((x, i) => x === b[i]);
 const isZeroMatrix = (A: Matrix) => A.every((row) => row.every((x) => x === ZERO));
@@ -300,7 +300,7 @@ const sup = (n: number) =>
 /* Mortality                                                           */
 /* ------------------------------------------------------------------ */
 
-export interface MortalityLevel {
+interface MortalityLevel {
   length: number;
   /** Distinct products of this length not seen at any shorter length. */
   fresh: number;

@@ -16,24 +16,8 @@ export function trim(p: readonly bigint[]): Poly {
 
 export const degree = (p: readonly bigint[]): number => trim(p).length - 1;
 
-export const lead = (p: readonly bigint[]): bigint => {
-  const t = trim(p);
-  return t.length ? t[t.length - 1] : ZERO;
-};
-
 export function fromNumbers(c: readonly number[]): Poly {
   return trim(c.map((x) => BigInt(x)));
-}
-
-export function add(a: readonly bigint[], b: readonly bigint[]): Poly {
-  const n = Math.max(a.length, b.length);
-  const out: bigint[] = [];
-  for (let i = 0; i < n; i++) out.push((a[i] ?? ZERO) + (b[i] ?? ZERO));
-  return trim(out);
-}
-
-export function scale(a: readonly bigint[], c: bigint): Poly {
-  return trim(a.map((x) => x * c));
 }
 
 export function mul(a: readonly bigint[], b: readonly bigint[]): Poly {
@@ -51,7 +35,7 @@ export function derivative(p: readonly bigint[]): Poly {
 }
 
 /** gcd of the coefficients, signed so the primitive part has a positive leading coefficient. */
-export function content(p: readonly bigint[]): bigint {
+function content(p: readonly bigint[]): bigint {
   const t = trim(p);
   if (!t.length) return ONE;
   let g = ZERO;
@@ -97,11 +81,6 @@ export function divideExact(a: readonly bigint[], b: readonly bigint[]): Poly {
   const { q, r } = pseudoDivide(a, b);
   if (r.length) throw new Error('divideExact: not a divisor');
   return primitive(q);
-}
-
-/** True when b divides a in ℚ[x]. */
-export function divides(b: readonly bigint[], a: readonly bigint[]): boolean {
-  return pseudoDivide(a, b).r.length === 0;
 }
 
 /** The monic-up-to-sign gcd over ℚ, as a primitive integer polynomial (primitive remainder sequence). */
@@ -156,11 +135,6 @@ export function evalAt(p: readonly bigint[], x: bigint): bigint {
   let s = ZERO;
   for (let i = p.length - 1; i >= 0; i--) s = s * x + p[i];
   return s;
-}
-
-/** The largest |coefficient|, for bounds. */
-export function height(p: readonly bigint[]): bigint {
-  return p.reduce((m, c) => (abs(c) > m ? abs(c) : m), ZERO);
 }
 
 /**

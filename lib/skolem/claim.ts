@@ -73,7 +73,7 @@ export function skolemExplicitExact(N: number, M: number, { height = 4, constant
 }
 
 /** log₂(n!) by Stirling’s series (exact enough for n ≥ 1; exact sum for small n). */
-export function log2Factorial(n: number): number {
+function log2Factorial(n: number): number {
   if (n < 2) return 0;
   if (n <= 1000) {
     let s = 0;

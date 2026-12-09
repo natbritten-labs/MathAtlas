@@ -1,13 +1,5 @@
 /** Text formatting shared by the Skolem Problem demos. */
 
-const SUB = '₀₁₂₃₄₅₆₇₈₉';
-
-export const sub = (n: number): string =>
-  String(n)
-    .split('')
-    .map((d) => SUB[Number(d)])
-    .join('');
-
 /** "u(n+3) = 2u(n+2) − 4u(n+1) + 4u(n)" for coefficients a₁…a_k. */
 export function formatRecurrence(coeffs: readonly (number | bigint)[], name = 'u'): string {
   const k = coeffs.length;
@@ -42,7 +34,7 @@ export function num(x: number, digits = 3): string {
   return s.replace(/^-/, '−');
 }
 
-export const sup = (n: number): string =>
+const sup = (n: number): string =>
   String(n)
     .split('')
     .map((d) => (d === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)]))

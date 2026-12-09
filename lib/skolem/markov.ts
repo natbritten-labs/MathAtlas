@@ -32,9 +32,9 @@ export const frac = (n: bigint | number, d: bigint | number = 1): Frac => {
   return { n: N / g, d: D / g };
 };
 
-export const fracAdd = (a: Frac, b: Frac): Frac => frac(a.n * b.d + b.n * a.d, a.d * b.d);
-export const fracMul = (a: Frac, b: Frac): Frac => frac(a.n * b.n, a.d * b.d);
-export const fracEq = (a: Frac, b: Frac): boolean => a.n === b.n && a.d === b.d;
+const fracAdd = (a: Frac, b: Frac): Frac => frac(a.n * b.d + b.n * a.d, a.d * b.d);
+const fracMul = (a: Frac, b: Frac): Frac => frac(a.n * b.n, a.d * b.d);
+const fracEq = (a: Frac, b: Frac): boolean => a.n === b.n && a.d === b.d;
 export const fracToNumber = (a: Frac): number => {
   // Scale so that huge numerators and denominators still give a float.
   const shift = Math.max(0, abs(a.d).toString(2).length - 1000);
@@ -44,7 +44,7 @@ export const fracToNumber = (a: Frac): number => {
 export const formatFrac = (a: Frac): string => (a.d === ONE ? a.n.toString() : `${a.n}/${a.d}`).replace('-', '−');
 
 /** Parse "3/4" or "1". */
-export const parseFrac = (s: string): Frac => {
+const parseFrac = (s: string): Frac => {
   const [n, d] = s.split('/');
   return frac(BigInt(n.trim()), d === undefined ? ONE : BigInt(d.trim()));
 };

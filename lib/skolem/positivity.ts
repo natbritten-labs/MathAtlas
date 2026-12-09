@@ -65,7 +65,7 @@ export type PositivityCase =
   /** The closed form could not be computed. */
   | 'unsupported';
 
-export type PositivityStatus =
+type PositivityStatus =
   /** Proved: every term is ≥ 0 (or > 0 when strict). */
   | 'positive'
   /** A negative term was found (exact), or is guaranteed to exist. */
@@ -111,7 +111,7 @@ function absPoly(part: ClosedFormTerm, n: number): number {
  * and the first N ≥ n₀ with L(N) > 2·B(N) is a threshold (the factor 2 absorbs rounding in the
  * floating-point coefficients). Found by doubling, then bisection. Null if beyond `cap`.
  */
-export function positivityThreshold(dominant: ClosedFormTerm, rest: readonly ClosedFormTerm[], cap = 1e12): number | null {
+function positivityThreshold(dominant: ClosedFormTerm, rest: readonly ClosedFormTerm[], cap = 1e12): number | null {
   const rho = dominant.root.modulus;
   const c = dominant.poly.map((z) => z.re);
   const d = c.length - 1;
@@ -350,7 +350,7 @@ export function owSignFloat(n: number, b: number, c: number): OwSign {
   return y > lo && y < hi ? 'negative' : 'nonnegative';
 }
 
-export interface OwPoint {
+interface OwPoint {
   n: number;
   /** (n + c)·tan(πδₙ). */
   y: number;

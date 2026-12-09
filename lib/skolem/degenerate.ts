@@ -31,7 +31,7 @@ export function coeffsOfMonic(p: Poly): bigint[] {
 }
 
 /** det(xI − Cᵐ) for the companion matrix C of a monic polynomial: the polynomial whose roots are the m-th powers. */
-export function powerPolynomial(p: Poly, m: number): Poly {
+function powerPolynomial(p: Poly, m: number): Poly {
   if (degree(p) < 1) return p;
   return charPolyOfMatrix(matPow(companion(coeffsOfMonic(p)), m));
 }
@@ -60,7 +60,7 @@ export function firstCollision(charPolynomial: Poly): number | null {
 
 export const isDegenerate = (coeffs: readonly bigint[]): boolean => firstCollision(charPoly(coeffs)) !== null;
 
-export interface RatioPair {
+interface RatioPair {
   /** Indices into `roots`. */
   i: number;
   j: number;
