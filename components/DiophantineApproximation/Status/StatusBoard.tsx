@@ -80,7 +80,7 @@ export function StatusBoard() {
         </div>
       )}
       <DemoControls>
-        <BoardCallout kind={current && shown[current.kind] ? current.kind : null} />
+        <BoardCallout kind={current && shown[current.kind] ? current.kind : null} refereed={current?.id !== 'pi-measure'} />
         <DemoNote>
           This board is dated. Claims about recent work will age: check the sources for anything after {formatDate(STATUS_DATE)}.
         </DemoNote>
@@ -89,7 +89,7 @@ export function StatusBoard() {
   );
 }
 
-function BoardCallout({ kind }: { kind: StatusKind | null }) {
+function BoardCallout({ kind, refereed }: { kind: StatusKind | null; refereed: boolean }) {
   switch (kind) {
     case 'effective':
       return (
@@ -105,7 +105,14 @@ function BoardCallout({ kind }: { kind: StatusKind | null }) {
         </DemoCallout>
       );
     case 'proved':
-      return <DemoCallout tone="teal">Settled, and refereed. The metric theory is in better shape than the theory of any single number.</DemoCallout>;
+      return refereed ? (
+        <DemoCallout tone="teal">Settled, and refereed. The metric theory is in better shape than the theory of any single number.</DemoCallout>
+      ) : (
+        <DemoCallout tone="teal">
+          Proved with a complete, machine-checked Lean proof, but not yet refereed. Until it is, the best bound in a refereed journal stays
+          Zeilberger and Zudilin’s 7.103.
+        </DemoCallout>
+      );
     case 'open':
       return <DemoCallout tone="rose">Open: neither proved nor refuted, despite strong computational evidence.</DemoCallout>;
     case 'claimed':

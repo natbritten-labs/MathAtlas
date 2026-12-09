@@ -107,7 +107,7 @@ function SUnitPanel() {
           </div>
           <ul className="space-y-0.5 font-mono text-xs text-foreground/85">
             {sorted.slice(-5).reverse().map(([a, b, c]) => (
-              <li key={c}>
+              <li key={`${a}+${b}=${c}`}>
                 {factorOver(a, primes)} + {factorOver(b, primes)} = {factorOver(c, primes)}
               </li>
             ))}
