@@ -17,6 +17,9 @@ import { WallPicker, wallExample } from './WallPicker';
 
 const SCAN_TARGETS = [5, 6, 7];
 
+/** An exponent for display: whole numbers once it is large, three figures otherwise. */
+const expText = (x: number): string => (Math.abs(x) >= 100 ? grouped(x).replace('-', '−') : num(x, 3));
+
 export function GapScan() {
   const [id, setId] = useState('eight-zeros');
   const [count, setCount] = useState(80);
@@ -121,7 +124,7 @@ export function GapScan() {
           <div className="grid grid-cols-2 content-start gap-3">
             <DemoStat value={s ? grouped(s.n) : '–'} label="n scanned" tone="emerald" />
             <DemoStat value={best ? `10^${num(best.log10F, 3)}` : '–'} label={best ? `closest to the curve, at n = ${grouped(best.n)}` : 'closest to the curve'} tone="amber" />
-            <DemoStat value={best ? `10^${num(log10Band(w as WallAnalysis, best.n), 4)}` : '–'} label="the band a zero needed there" tone="rose" />
+            <DemoStat value={best ? `10^${expText(log10Band(w as WallAnalysis, best.n))}` : '–'} label="the band a zero needed there" tone="rose" />
             <DemoStat value={example.zeros.length ? example.zeros[example.zeros.length - 1] : '–'} label="last zero (certified complete)" tone="rose" />
           </div>
         </div>
@@ -187,7 +190,7 @@ function GapCallout({ n, best, w }: { n: number; best: { n: number; log10F: numb
   return (
     <DemoCallout tone="violet">
       Up to n = {grouped(n)} the orbit came within 10<sup>{num(best.log10F, 3)}</sup> of the curve (at n = {grouped(best.n)}), while a zero there would have needed
-      10<sup>{num(log10Band(w, best.n), 4)}</sup>. The records fall like a power of n and the target like an exponential, so the race looks hopeless for any
+      10<sup>{expText(log10Band(w, best.n))}</sup>. The records fall like a power of n and the target like an exponential, so the race looks hopeless for any
       later zero. Turning that into a proof needs a lower bound for |F(nθ₁, nθ₂)| of the form n<sup>−C</sup>, and nobody knows how to prove one. A single cosine
       vanishes only at isolated angles, and closeness to those is a linear form in logarithms, which Baker’s theorem bounds; a sum of two cosines vanishes along a
       whole curve, and no such reduction is known.

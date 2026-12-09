@@ -85,7 +85,7 @@ export function OrderFiveCensus() {
           })}
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <DemoStat value={`${grouped(c.done)} / ${grouped(c.total)}`} label={`polynomials, coefficients in [−${box}, ${box}]`} tone="emerald" />
+          <DemoStat value={grouped(c.done)} label={`of ${grouped(c.total)} polynomials classified, coefficients in [−${box}, ${box}]`} tone="emerald" />
           <DemoStat value={grouped(c.done - hard)} label="decided by a known method" tone="emerald" />
           <DemoStat value={grouped(rescued)} label="wall shape, rescued at a prime" tone="teal" />
           <DemoStat value={grouped(hard)} label="outside every known method" tone="violet" />
