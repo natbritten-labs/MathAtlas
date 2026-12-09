@@ -484,7 +484,7 @@ export function skolemCertificate(
     maxJ?: number;
   } = {}
 ): SkolemCertificate | null {
-  const T = periodModP(rec, p, 2_000_000);
+  const T = periodModP(rec, p, maxD + 1);
   if (T === null || T > maxD) return null;
   const k = order(rec);
   const P = BigInt(p);

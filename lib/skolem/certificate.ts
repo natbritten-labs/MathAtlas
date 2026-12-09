@@ -20,7 +20,7 @@
  * Skolem conjecture), and a summary of the plain Strassmann count for one prime.
  */
 import { ZERO, gcd, mod } from './bigint';
-import { type CertificateLeaf, type LeafStatus, classSeries, periodModP, periodModQ, strassmann, termsMod } from './padic';
+import { type CertificateLeaf, type LeafStatus, classSeries, periodModP, periodModQ, primeUsable, strassmann, termsMod } from './padic';
 import { type Recurrence, makeRecurrence, negativeZeros, nthTerm, order, terms, zerosOf } from './recurrence';
 
 export interface CertificateOptions {
@@ -102,10 +102,11 @@ export class CertificateSearch {
     this.modulus = BigInt(p) ** BigInt(maxJ + 1);
     this.coeffsMod = rec.coeffs.map((c) => mod(c, this.modulus));
     this.moduliCandidates = moduliTo(moduliUpTo);
-    const T = periodModP(rec, p, 2_000_000);
+    // Stop looking for the period just past maxD: a longer one is reported as too long, not unusable.
+    const T = periodModP(rec, p, maxD + 1);
     this.T = T;
     if (T === null) {
-      this.state = 'unusable';
+      this.state = primeUsable(rec, p) ? 'too-long' : 'unusable';
       return;
     }
     if (T > maxD) {

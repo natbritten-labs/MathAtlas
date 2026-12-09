@@ -5,7 +5,7 @@
  * on ℤ some modulus coprime to a_k always works (the exponential local–global principle).
  */
 import { mod } from './bigint';
-import { type Recurrence, order } from './recurrence';
+import { type Recurrence, order, terms, zerosOf } from './recurrence';
 
 export interface ResidueCycle {
   m: number;
@@ -45,8 +45,10 @@ export function residueCycle(rec: Recurrence, m: number, cap = 250_000): Residue
 
 /** The smallest modulus m ≤ limit for which u(n) mod m is never 0, if there is one. */
 export function obstructingModulus(rec: Recurrence, limit = 200): ResidueCycle | null {
+  // A zero among the first terms is seen by every modulus, so no search is needed (and it would be slow).
+  if (zerosOf(terms(rec, 300, 2000).values).length) return null;
   for (let m = 2; m <= limit; m++) {
-    const c = residueCycle(rec, m, 50_000);
+    const c = residueCycle(rec, m, 20_000);
     if (c && c.zeroIndices.length === 0) return c;
   }
   return null;

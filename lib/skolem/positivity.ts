@@ -430,7 +430,15 @@ export interface SkolemViaPositivity {
   positivity: PositivityReport | null;
   /** The first zero of u, which is the first n with w(n) < 0. */
   firstZero: number | null;
+  /** True when w’s order is above W_ORDER_LIMIT and the checker was not run on it. */
+  tooLarge: boolean;
 }
+
+/**
+ * The largest order of w that the checker is run on. Beyond it the exact degeneracy test (a
+ * characteristic polynomial of a matrix power for every candidate order) takes seconds in the browser.
+ */
+export const W_ORDER_LIMIT = 6;
 
 /**
  * u(n) is an integer, so u(n) ≠ 0 exactly when u(n)² ≥ 1, that is w(n) = u(n)² − 1 ≥ 0. The square
@@ -445,7 +453,8 @@ export function skolemViaPositivity(rec: Recurrence): SkolemViaPositivity {
   const wTerms = terms(rec, need, 1e6).values.map((v) => v * v - ONE);
   const found = findRecurrence(wTerms);
   const w = found.coeffs && found.order > 0 ? makeRecurrence(found.coeffs, wTerms.slice(0, found.order)) : null;
-  const positivity = w ? analysePositivity(w, { search: 400 }) : null;
+  const tooLarge = w !== null && w.coeffs.length > W_ORDER_LIMIT;
+  const positivity = w && !tooLarge ? analysePositivity(w, { search: 400 }) : null;
   const zeroAt = terms(rec, 400, 3000).values.findIndex((v) => sign(v) === 0);
   return {
     order: k,
@@ -454,5 +463,6 @@ export function skolemViaPositivity(rec: Recurrence): SkolemViaPositivity {
     w,
     positivity,
     firstZero: zeroAt < 0 ? (positivity?.firstNegative ?? null) : zeroAt,
+    tooLarge,
   };
 }

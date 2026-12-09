@@ -347,7 +347,7 @@ export function advanceCensus(state: CensusState, steps: number, degenerateCache
     if (z >= 4 && state.many.length < 400) state.many.push(rec);
     const best = state.records.length ? state.records[0].zeros.length : -1;
     if (z > best) state.records = [rec];
-    else if (z === best && state.records.length < KEEP) state.records.push(rec);
+    else if (z === best && state.records.length < KEEP) state.records = [...state.records, rec]; // a new array, so memos keyed on it see the change
   }
   state.cursor = end;
   state.done = end >= state.total;

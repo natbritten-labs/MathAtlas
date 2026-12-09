@@ -99,6 +99,14 @@ export function ZeroSetGrid() {
 
 function GridCallout({ z }: { z: ZeroStructure }) {
   if (z.identicallyZero) return <DemoCallout tone="violet">Every starting value is zero, so the whole grid is one progression: every n.</DemoCallout>;
+  if (z.eventuallyZeroFrom !== null) {
+    return (
+      <DemoCallout tone="violet">
+        Every coefficient is 0, so each new term is 0: u(n) = 0 for every n ≥ {z.eventuallyZeroFrom}. The characteristic polynomial is xᵏ, all its roots are 0, and
+        the Skolem–Mahler–Lech picture is trivial. Give some coefficient a nonzero value.
+      </DemoCallout>
+    );
+  }
   if (z.progressions.length) {
     const cols = z.progressions.length === 1 ? 'One residue class vanishes' : `${z.progressions.length} residue classes vanish`;
     const rest = z.isolated.length

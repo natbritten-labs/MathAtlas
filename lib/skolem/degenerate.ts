@@ -171,6 +171,11 @@ export interface ZeroStructure {
   isolated: number[];
   searchedTo: number;
   identicallyZero: boolean;
+  /**
+   * When every coefficient is 0 (characteristic polynomial xᵏ), u(n) = 0 for every n from this index
+   * on: a whole tail of zeros, which the degeneracy test (on the nonzero roots) cannot see.
+   */
+  eventuallyZeroFrom: number | null;
   degeneracy: DegeneracyReport;
 }
 
@@ -203,5 +208,11 @@ export function zeroStructure(rec: Recurrence, limit = 400): ZeroStructure {
   const isolated: number[] = [];
   const searchedTo = Math.min(values.length, limit);
   for (let n = 0; n < searchedTo; n++) if (values[n] === ZERO && !inProgression.has(n % L)) isolated.push(n);
-  return { period: L, progressions, isolated, searchedTo, identicallyZero, degeneracy };
+  let eventuallyZeroFrom: number | null = null;
+  if (!identicallyZero && rec.coeffs.every((c) => c === ZERO)) {
+    let last = k - 1;
+    while (rec.init[last] === ZERO) last--;
+    eventuallyZeroFrom = last + 1;
+  }
+  return { period: L, progressions, isolated, searchedTo, identicallyZero, eventuallyZeroFrom, degeneracy };
 }

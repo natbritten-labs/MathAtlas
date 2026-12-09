@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import React, { useMemo, useRef, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { Key, Legend } from '@/components/Mechanics/Rotation/shared';
@@ -21,6 +22,8 @@ const PRESETS = ['berstel', 'tribonacci', 'order-five-wall', 'bavencoffe-5', 'lu
 /** Candidates up to here are confirmed with exact BigInt arithmetic. */
 const EXACT_LIMIT = 20000;
 const STEPS_PER_SLICE = 20000;
+/** Stop after this many zeros: a sequence with a zero at every n (or along a progression) would otherwise fill memory and the chart. */
+const MAX_ZEROS = 200;
 
 interface Found {
   n: number;
@@ -59,11 +62,16 @@ export function MillionTermSearch() {
       const t0 = performance.now();
       while (s.checked < target && performance.now() - t0 < budget) {
         const before = s.candidates.length;
-        s.advance(Math.min(STEPS_PER_SLICE, target - s.checked));
-        for (const n of s.candidates.slice(before)) found.current.push({ n, exact: confirm(rec, n) });
+        // Small steps while zeros are turning up, so confirming them stays inside the budget.
+        s.advance(Math.min(found.current.length ? 500 : STEPS_PER_SLICE, target - s.checked));
+        for (const n of s.candidates.slice(before)) {
+          if (found.current.length >= MAX_ZEROS) break;
+          found.current.push({ n, exact: confirm(rec, n) });
+        }
+        if (found.current.length >= MAX_ZEROS) break;
       }
       setTick((t) => (t + 1) % 1_000_000);
-      const more = s.checked < target;
+      const more = s.checked < target && found.current.length < MAX_ZEROS;
       if (!more) setRunning(false);
       return more;
     },
@@ -112,7 +120,7 @@ export function MillionTermSearch() {
         <RecurrenceEditor value={spec} onChange={reset} presets={PRESETS} />
         <LabeledSlider label="search up to n =" min={3} max={7} step={0.5} value={logTarget} displayValue={tenTo(logTarget)} onValueChange={setLogTarget} />
         <div className="flex flex-wrap gap-2">
-          <ActionButton primary={!running} onClick={() => setRunning((r) => !r)} disabled={allZero || (s.checked >= target && !running)}>
+          <ActionButton primary={!running} onClick={() => setRunning((r) => !r)} disabled={allZero || zeros.length >= MAX_ZEROS || (s.checked >= target && !running)}>
             {running ? 'Pause' : s.checked > 0 && s.checked < target ? 'Resume' : 'Search'}
           </ActionButton>
           <ActionButton onClick={() => reset(spec)}>Reset</ActionButton>
@@ -128,6 +136,7 @@ export function MillionTermSearch() {
           confirmed={confirmed.map((z) => z.n)}
           unconfirmed={unconfirmed.map((z) => z.n)}
           running={running}
+          capped={zeros.length >= MAX_ZEROS}
         />
         <DemoNote>
           The search keeps u(n) modulo the primes {SEARCH_PRIMES.map((p) => p.toLocaleString('en-US')).join(', ')}, in ordinary floating-point arithmetic. A term
@@ -146,7 +155,9 @@ function SearchCallout({
   confirmed,
   unconfirmed,
   running,
+  capped,
 }: {
+  capped: boolean;
   allZero: boolean;
   checked: number;
   target: number;
@@ -163,6 +174,18 @@ function SearchCallout({
   const caveat = unconfirmed.length
     ? ` ${unconfirmed.length === 1 ? 'One' : unconfirmed.length} of them ${unconfirmed.length === 1 ? 'vanishes' : 'vanish'} modulo all four primes but ${unconfirmed.length === 1 ? 'is' : 'are'} too large to confirm exactly here.`
     : '';
+  if (capped) {
+    return (
+      <DemoCallout tone="violet">
+        Stopped after {MAX_ZEROS} zeros, the last at n = {grouped(zs[zs.length - 1])}. A sequence with this many zeros usually has whole progressions of them, which
+        the search can never finish listing; see{' '}
+        <Link href="/skolem-problem/zeros-in-progressions" className="text-module hover:underline">
+          Zeros in Progressions
+        </Link>{' '}
+        for how to find them exactly.
+      </DemoCallout>
+    );
+  }
   if (running || checked < target) {
     return (
       <DemoCallout>

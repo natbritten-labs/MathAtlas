@@ -33,23 +33,28 @@ const EXTRA: { label: string; text: string }[] = [
 ];
 
 const MAX_TERMS = 60;
+/** Berlekamp–Massey over ℚ grows quickly with the size of the input; this keeps a run near 0.1 s even on a phone-class CPU. */
+const MAX_DIGITS = 300;
 
-function parse(text: string): { values: bigint[]; error: string | null } {
+function parse(text: string): { values: bigint[]; error: string | null; note: string | null } {
   const parts = text
     .split(/[\s,;]+/)
     .map((s) => s.replace('−', '-').trim())
     .filter(Boolean);
   const values: bigint[] = [];
+  let digits = 0;
   for (const p of parts.slice(0, MAX_TERMS)) {
-    if (!/^-?\d{1,60}$/.test(p)) return { values, error: `“${p.slice(0, 20)}” is not a whole number` };
+    if (!/^-?\d{1,60}$/.test(p)) return { values, error: `“${p.slice(0, 20)}” is not a whole number`, note: null };
+    digits += p.replace('-', '').length;
+    if (digits > MAX_DIGITS) return { values, error: null, note: `Using the first ${values.length} terms: at most ${MAX_DIGITS} digits in all.` };
     values.push(BigInt(p));
   }
-  return { values, error: null };
+  return { values, error: null, note: null };
 }
 
 export function GuessTheRule() {
   const [text, setText] = useState(OEIS_SEQUENCES[0].terms.slice(0, 12).join(', '));
-  const { values, error } = useMemo(() => parse(text), [text]);
+  const { values, error, note } = useMemo(() => parse(text), [text]);
   const found = useMemo(() => (values.length ? findRecurrence(values) : null), [values]);
   const gf = useMemo(() => {
     if (!found?.coeffs || found.order === 0 || values.length < found.order) return null;
@@ -76,6 +81,7 @@ export function GuessTheRule() {
           />
         </label>
         {error && <p className="text-xs text-rose-600 dark:text-rose-400">{error}</p>}
+        {note && <p className="text-xs text-muted-foreground">{note}</p>}
         {found && !error && (
           <div className="space-y-1 font-mono text-xs break-all">
             <p>

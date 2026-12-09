@@ -152,3 +152,14 @@ describe('the local side: moduli that never see a zero', () => {
     expect(moduliTo(60)).toHaveLength(59);
   });
 });
+
+describe('a period beyond the cap', () => {
+  it('is reported as too long, not as p dividing a_k', () => {
+    const search = new CertificateSearch(makeRecurrence([0, 2, 10, -7, 3], [0, 1, 0, 0, 1]), 23, { maxD: 60000 });
+    expect(search.state).toBe('too-long');
+    const usable = new CertificateSearch(makeRecurrence([1, 1], [0, 1]), 5, { maxD: 60000 });
+    expect(usable.state).toBe('running');
+    const divides = new CertificateSearch(makeRecurrence([1, 3], [0, 1]), 3, { maxD: 60000 });
+    expect(divides.state).toBe('unusable');
+  });
+});

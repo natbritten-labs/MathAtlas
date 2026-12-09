@@ -63,8 +63,11 @@ export function ReadingTheClaim() {
       const t0 = performance.now();
       while (cur.s.checked < SEARCH_CAP && performance.now() - t0 < budget) {
         const before = cur.s.candidates.length;
-        cur.s.advance(20000);
-        for (const n of cur.s.candidates.slice(before)) if (n > 20000 || nthTerm(rec, n) === ZERO) cur.zeros.push(n);
+        cur.s.advance(cur.zeros.length ? 500 : 20000);
+        for (const n of cur.s.candidates.slice(before)) {
+          if (cur.zeros.length > 50) break;
+          if (n > 20000 || nthTerm(rec, n) === ZERO) cur.zeros.push(n);
+        }
         if (cur.zeros.length > 50) break;
       }
       setTick((x) => (x + 1) % 1_000_000);

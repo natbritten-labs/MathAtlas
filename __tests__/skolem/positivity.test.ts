@@ -171,3 +171,15 @@ describe('Skolem reduces to Positivity', () => {
     expect(b.firstZero).toBe(0);
   });
 });
+
+describe('the Skolem-to-Positivity demo stays fast', () => {
+  it('skips the checker when w is beyond the order limit (order 4 after one click from Lucas)', () => {
+    const t0 = performance.now();
+    const s = skolemViaPositivity(makeRecurrence([1, 1, 0, 1], [2, 1, 0, 0]));
+    const s2 = skolemViaPositivity(makeRecurrence([1, 1, 1, 0], [0, 0, 1, 0]));
+    expect(performance.now() - t0).toBeLessThan(500);
+    expect(s.tooLarge).toBe(true);
+    expect(s.positivity).toBeNull();
+    expect(s2.tooLarge).toBe(true);
+  });
+});

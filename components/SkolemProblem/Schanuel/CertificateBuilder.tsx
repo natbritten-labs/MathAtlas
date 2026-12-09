@@ -227,7 +227,7 @@ function CertificateCallout({
   if (search.state === 'too-long') {
     return (
       <DemoCallout>
-        The companion matrix needs T = {search.T?.toLocaleString('en-US')} steps to return to the identity mod {p}: too many classes to draw. Try a smaller prime.
+        The companion matrix needs {search.T === null ? `more than ${MAX_D.toLocaleString('en-US')}` : `T = ${search.T.toLocaleString('en-US')}`} steps to return to the identity mod {p}: too many classes to draw. Try a smaller prime.
       </DemoCallout>
     );
   }

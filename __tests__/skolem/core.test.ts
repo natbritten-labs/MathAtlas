@@ -203,3 +203,13 @@ describe('formatComplex', () => {
     expect(formatComplex({ re: 0.5, im: -1.25 }, 3)).toBe('0.500 − 1.250i');
   });
 });
+
+describe('zeroStructure on a sequence that is eventually zero', () => {
+  it('reports the tail of zeros instead of calling the zero set finite', async () => {
+    const { zeroStructure } = await import('@/lib/skolem/degenerate');
+    expect(zeroStructure(makeRecurrence([0], [5]), 50).eventuallyZeroFrom).toBe(1);
+    expect(zeroStructure(makeRecurrence([0, 0], [3, 1]), 50).eventuallyZeroFrom).toBe(2);
+    expect(zeroStructure(makeRecurrence([0, 0], [3, 0]), 50).eventuallyZeroFrom).toBe(1);
+    expect(zeroStructure(makeRecurrence([1, 1], [0, 1]), 50).eventuallyZeroFrom).toBeNull();
+  });
+});

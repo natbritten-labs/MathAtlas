@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat } from '@/components/shared/DemoControls';
 import { Key, Legend } from '@/components/Mechanics/Rotation/shared';
 import { ZERO, log10Abs } from '@/lib/skolem/bigint';
-import { type SkolemViaPositivity, skolemViaPositivity } from '@/lib/skolem/positivity';
+import { type SkolemViaPositivity, W_ORDER_LIMIT, skolemViaPositivity } from '@/lib/skolem/positivity';
 import { makeRecurrence, terms } from '@/lib/skolem/recurrence';
 import { INK, disc, drawAxes, drawCurve, intTicks, makePlot, useCanvas } from '../shared/canvas';
 import { RecurrenceEditor, specOf, type RecurrenceSpec } from '../shared/RecurrenceEditor';
@@ -96,6 +96,7 @@ export function SkolemToPositivity() {
 
 function positivityWord(r: SkolemViaPositivity): string {
   const p = r.positivity;
+  if (r.tooLarge) return 'not run';
   if (!p) return '–';
   if (p.status === 'positive') return 'w ≥ 0';
   if (p.status === 'not-positive') return 'w < 0 somewhere';
@@ -104,6 +105,15 @@ function positivityWord(r: SkolemViaPositivity): string {
 
 function ReductionCallout({ result, zeros }: { result: SkolemViaPositivity; zeros: number[] }) {
   const p = result.positivity;
+  if (result.tooLarge && result.w) {
+    return (
+      <DemoCallout tone="violet">
+        Here w has order {result.w.coeffs.length}, and the checker on this page runs only up to order {W_ORDER_LIMIT}: beyond that its exact degeneracy test takes
+        seconds.{zeros.length ? ` The zeros of u are found directly: n = ${zeros.slice(0, 8).join(', ')}.` : ''} Squaring trades an order-k Skolem question for an
+        order k(k + 1)/2 + 1 Positivity question, which is harder to decide, not easier.
+      </DemoCallout>
+    );
+  }
   if (!p || !result.w) return <DemoCallout tone="violet">The sequence is zero from the start, so it certainly has a zero.</DemoCallout>;
   if (p.status === 'positive') {
     return (
