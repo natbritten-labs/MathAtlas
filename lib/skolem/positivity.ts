@@ -424,8 +424,13 @@ export interface SkolemViaPositivity {
   /** The recurrence of u(n)², found by Berlekamp–Massey: order at most k(k + 1)/2. */
   squareCoeffs: bigint[] | null;
   squareOrder: number;
-  /** The recurrence of w(n) = u(n)² − 1. */
+  /** The recurrence of w(n) = u(n)² − 1; null when w is identically zero. */
   w: Recurrence | null;
+  /**
+   * True when u(n)² = 1 for every n (u ≡ 1, u = (−1)ⁿ and the like): w is identically zero, so
+   * w ≥ 0 trivially and u is never zero.
+   */
+  wIdenticallyZero: boolean;
   /** The positivity verdict on w: w(n) ≥ 0 for all n exactly when u has no zero. */
   positivity: PositivityReport | null;
   /** The first zero of u, which is the first n with w(n) < 0. */
@@ -451,8 +456,10 @@ export function skolemViaPositivity(rec: Recurrence): SkolemViaPositivity {
   const sq = squaredRecurrence(rec);
   const need = 2 * (k * (k + 1) / 2 + 1) + 4;
   const wTerms = terms(rec, need, 1e6).values.map((v) => v * v - ONE);
+  // w has order at most k(k + 1)/2 + 1, so `need` zero terms (more than twice that) force w ≡ 0.
+  const wIdenticallyZero = wTerms.every((v) => v === ZERO);
   const found = findRecurrence(wTerms);
-  const w = found.coeffs && found.order > 0 ? makeRecurrence(found.coeffs, wTerms.slice(0, found.order)) : null;
+  const w = !wIdenticallyZero && found.coeffs && found.order > 0 ? makeRecurrence(found.coeffs, wTerms.slice(0, found.order)) : null;
   const tooLarge = w !== null && w.coeffs.length > W_ORDER_LIMIT;
   const positivity = w && !tooLarge ? analysePositivity(w, { search: 400 }) : null;
   const zeroAt = terms(rec, 400, 3000).values.findIndex((v) => sign(v) === 0);
@@ -461,6 +468,7 @@ export function skolemViaPositivity(rec: Recurrence): SkolemViaPositivity {
     squareCoeffs: sq.coeffs,
     squareOrder: sq.order,
     w,
+    wIdenticallyZero,
     positivity,
     firstZero: zeroAt < 0 ? (positivity?.firstNegative ?? null) : zeroAt,
     tooLarge,

@@ -64,11 +64,11 @@ export function SkolemToPositivity() {
         <div className="grid grid-cols-2 content-start gap-3">
           <DemoStat value={k} label="order of u" />
           <DemoStat value={`${result.squareOrder} ≤ ${(k * (k + 1)) / 2}`} label="order of u², at most k(k + 1)/2" tone="cyan" />
-          <DemoStat value={result.w ? result.w.coeffs.length : '–'} label="order of w = u² − 1" tone="cyan" />
+          <DemoStat value={result.w ? result.w.coeffs.length : result.wIdenticallyZero ? 0 : '–'} label="order of w = u² − 1" tone="cyan" />
           <DemoStat
             value={positivityWord(result)}
             label="positivity checker on w"
-            tone={result.positivity?.status === 'positive' ? 'emerald' : result.positivity?.status === 'not-positive' ? 'rose' : 'violet'}
+            tone={result.wIdenticallyZero || result.positivity?.status === 'positive' ? 'emerald' : result.positivity?.status === 'not-positive' ? 'rose' : 'violet'}
           />
         </div>
       </div>
@@ -79,6 +79,7 @@ export function SkolemToPositivity() {
             w: {formatRecurrence(result.w.coeffs, 'w')}
           </p>
         )}
+        {result.wIdenticallyZero && <p className="font-mono text-xs text-foreground/80">w(n) = 0 for every n</p>}
         <Legend>
           <Key colour={INK.term}>w(n) = u(n)² − 1 ≥ 0, so u(n) ≠ 0</Key>
           <Key colour={INK.zero}>w(n) = −1: u(n) = 0</Key>
@@ -96,6 +97,7 @@ export function SkolemToPositivity() {
 
 function positivityWord(r: SkolemViaPositivity): string {
   const p = r.positivity;
+  if (r.wIdenticallyZero) return 'w ≡ 0';
   if (r.tooLarge) return 'not run';
   if (!p) return '–';
   if (p.status === 'positive') return 'w ≥ 0';
@@ -114,7 +116,20 @@ function ReductionCallout({ result, zeros }: { result: SkolemViaPositivity; zero
       </DemoCallout>
     );
   }
-  if (!p || !result.w) return <DemoCallout tone="violet">The sequence is zero from the start, so it certainly has a zero.</DemoCallout>;
+  if (result.wIdenticallyZero) {
+    return (
+      <DemoCallout tone="emerald">
+        Here u(n)² = 1 for every n, so w is identically zero: w(n) ≥ 0 holds trivially, and u is never zero. No positivity checker is needed.
+      </DemoCallout>
+    );
+  }
+  if (!p || !result.w) {
+    return (
+      <DemoCallout tone="violet">
+        The recurrence for w could not be analysed here.{zeros.length ? ` The zeros of u are found directly: n = ${zeros.slice(0, 8).join(', ')}.` : ''}
+      </DemoCallout>
+    );
+  }
   if (p.status === 'positive') {
     return (
       <DemoCallout tone="emerald">

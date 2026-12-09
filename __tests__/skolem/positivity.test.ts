@@ -170,6 +170,25 @@ describe('Skolem reduces to Positivity', () => {
     const b = skolemViaPositivity(rec('berstel'));
     expect(b.firstZero).toBe(0);
   });
+
+  it('reads w ≡ 0 as never zero, not as zero from the start', () => {
+    // u ≡ 1 and u = (−1)ⁿ: u² − 1 vanishes identically, so w ≥ 0 trivially and u has no zero.
+    for (const [coeffs, init] of [
+      [[1], [1]],
+      [[-1], [1]],
+      [[0, 1], [1, -1]],
+    ]) {
+      const s = skolemViaPositivity(makeRecurrence(coeffs, init));
+      expect(s.wIdenticallyZero).toBe(true);
+      expect(s.w).toBeNull();
+      expect(s.firstZero).toBeNull();
+    }
+    // u ≡ 0 is the opposite: w ≡ −1, and u(0) = 0.
+    const zero = skolemViaPositivity(makeRecurrence([1], [0]));
+    expect(zero.wIdenticallyZero).toBe(false);
+    expect(zero.firstZero).toBe(0);
+    expect(skolemViaPositivity(rec('lucas')).wIdenticallyZero).toBe(false);
+  });
 });
 
 describe('the Skolem-to-Positivity demo stays fast', () => {
