@@ -8,6 +8,9 @@ import { drawDiagram, strandPieces } from '@/lib/knots/layout';
 import { gaussLinking, projectCurves, viewRotation } from '@/lib/knots/project';
 import { borromeanRings, braidCurve, cableCurve, circleCurve, fitCurves, hopfLink, liftDrawing, torusCurve, trefoilCurve, whiteheadDouble, whiteheadLink } from '@/lib/knots/curves';
 import { braidClosure } from '@/lib/knots/braids';
+import { scramble, tangledUnknot } from '@/lib/knots/examples';
+import { diagramCurves } from '@/lib/knots/curves';
+import { isPlanar } from '@/lib/knots/diagram';
 import { DEFAULT_RELAX, chainCurves, makeChain, minSegmentGap, relaxStep, roundness } from '@/lib/knots/relax';
 
 const knot = (name: string) => diagramOf(findKnot(name)!);
@@ -120,5 +123,31 @@ describe('relaxation', () => {
     const after = roundness(chainCurves(chain)[0]);
     expect(after).toBeLessThan(before);
     expect(after).toBeLessThan(0.05);
+  });
+
+  it('untangles a scrambled unknot without ever letting strands touch', () => {
+    for (const seed of [1, 11]) {
+      const chain = makeChain(diagramCurves(tangledUnknot(4, seed)), 140);
+      let gap = Infinity;
+      for (let i = 0; i < 4000; i++) gap = Math.min(gap, relaxStep(chain).gap);
+      expect(gap).toBeGreaterThan(1e-3);
+      const d = projectCurves(chainCurves(chain), viewRotation(0.3, 0.4)).diagram;
+      expect(d.x.length).toBe(0);
+    }
+  });
+});
+
+describe('examples built by moves', () => {
+  it('scrambles diagrams without changing the knot', () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      const u = tangledUnknot(4, seed);
+      expect(isPlanar(u)).toBe(true);
+      expect(format(jones(u))).toBe('1');
+      for (const name of ['3_1', '4_1', '5_2']) {
+        const s = scramble(knot(name), 3, seed, true);
+        expect(isPlanar(s)).toBe(true);
+        expect(equals(jones(s), jones(knot(name)))).toBe(true);
+      }
+    }
   });
 });

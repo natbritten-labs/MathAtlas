@@ -115,6 +115,16 @@ function topology(c: Chain) {
 
 /** Distance between segments [p1, p2] and [q1, q2] in space. */
 export function segmentDistance(p: Float64Array, a: number, b: number, c: number, d: number): number {
+  return segmentClosest(p, a, b, c, d, CLOSEST);
+}
+
+const CLOSEST = new Float64Array(5);
+
+/**
+ * Distance between segments [a, b] and [c, d], also writing the closest-point parameters s and t
+ * and the separation vector (from the second segment to the first) into `out`.
+ */
+function segmentClosest(p: Float64Array, a: number, b: number, c: number, d: number, out: Float64Array): number {
   const ux = p[3 * b] - p[3 * a], uy = p[3 * b + 1] - p[3 * a + 1], uz = p[3 * b + 2] - p[3 * a + 2];
   const vx = p[3 * d] - p[3 * c], vy = p[3 * d + 1] - p[3 * c + 1], vz = p[3 * d + 2] - p[3 * c + 2];
   const wx = p[3 * a] - p[3 * c], wy = p[3 * a + 1] - p[3 * c + 1], wz = p[3 * a + 2] - p[3 * c + 2];
@@ -163,6 +173,11 @@ export function segmentDistance(p: Float64Array, a: number, b: number, c: number
   const sc = Math.abs(sN) < 1e-14 ? 0 : sN / sD;
   const tc = Math.abs(tN) < 1e-14 ? 0 : tN / tD;
   const dx = wx + sc * ux - tc * vx, dy = wy + sc * uy - tc * vy, dz = wz + sc * uz - tc * vz;
+  out[0] = sc;
+  out[1] = tc;
+  out[2] = dx;
+  out[3] = dy;
+  out[4] = dz;
   return Math.hypot(dx, dy, dz);
 }
 
@@ -247,8 +262,35 @@ export function relaxStep(c: Chain, p: RelaxParams = DEFAULT_RELAX, pin?: { bead
     const b = pin.bead;
     for (let a = 0; a < 3; a++) F[3 * b + a] += 1.5 * (pin.target[a] - P[3 * b + a]);
   }
-  // Cap every move below the safety fraction of the closest approach between non-adjacent segments.
-  const gap = minSegmentGap(c, p.skip);
+  // Short-range repulsion between segments, acting at their closest points, so a strand cannot be
+  // pulled through the middle of another segment where the bead repulsion is weak. The same pass
+  // finds the closest approach, and every move is capped below a safety fraction of it.
+  let gap = Infinity;
+  const reach = 2 * h;
+  for (let i = 0; i < n; i++) {
+    const i2 = next[i];
+    for (let j = i + 1; j < n; j++) {
+      if (comp[i] === comp[j]) {
+        const len = c.starts[comp[i] + 1] - c.starts[comp[i]];
+        if (Math.min(j - i, len - (j - i)) <= p.skip + 1) continue;
+      }
+      const j2 = next[j];
+      const d = segmentClosest(P, i, i2, j, j2, CLOSEST);
+      if (d < gap) gap = d;
+      if (d >= reach) continue;
+      const dd = Math.max(d, 1e-9);
+      const f = (q * (1 / (dd * dd) - 1 / (reach * reach))) / dd;
+      energy += q * (1 / dd - 2 / reach + dd / (reach * reach));
+      const s = CLOSEST[0], t = CLOSEST[1];
+      for (let a = 0; a < 3; a++) {
+        const g = f * CLOSEST[2 + a];
+        F[3 * i + a] += (1 - s) * g;
+        F[3 * i2 + a] += s * g;
+        F[3 * j + a] -= (1 - t) * g;
+        F[3 * j2 + a] -= t * g;
+      }
+    }
+  }
   const cap = Math.min(p.maxStep * h, p.safety * gap);
   const dt = p.dt;
   let moved = 0;
