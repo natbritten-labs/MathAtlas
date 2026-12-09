@@ -53,7 +53,9 @@ export default function DominantRootsPage() {
           <p>
             Two details matter. The analysis must use the minimal recurrence of the sequence, since the starting values can give the largest root a coefficient of
             exactly 0, and then a smaller root is in charge. And the bound uses the triangle inequality, so N is a safe threshold rather than the exact last moment
-            the rest could cancel the dominant part; in practice it often lands just one step past the last zero.
+            the rest could cancel the dominant part; in practice it often lands just one step past the last zero. The argument is a proof, but the demo evaluates it
+            with closed-form coefficients computed in floating point, so it keeps a safety margin; the module’s tests check each preset’s threshold against exact
+            integer terms far beyond it. A certified version would bound the roots and coefficients with interval arithmetic.
           </p>
         </DeepDive>
       </section>

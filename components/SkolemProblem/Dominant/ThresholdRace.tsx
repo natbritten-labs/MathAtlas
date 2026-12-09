@@ -174,7 +174,7 @@ export function ThresholdRace() {
         </Legend>
         <RaceCallout draws={draws} gaps={gaps} undecided={undecided.length} total={rows.length} />
         <DemoNote>
-          Random rows have order 2 to 4 and coefficients and starting values from −3 to 3. Each threshold is proved with the bounds of the first demo; the zeros below
+          Random rows have order 2 to 4 and coefficients and starting values from −3 to 3. Each threshold comes from the bounds of the first demo, evaluated in floating point with a safety margin; the zeros below
           it come from an exact modular search, so for those rows the list is complete (a trailing … marks a search cut short at 200,000 terms).
         </DemoNote>
       </DemoControls>
