@@ -173,8 +173,14 @@ export function findZeros(f: ExpPoly, T: number, { n = 3000, touchTol = 2e-3 }: 
   for (let i = 0; i <= N; i++) {
     const [t, v] = samples[i];
     if (Math.abs(v) <= exactTol) {
-      // A sample lands on a zero (to rounding): record it once, and skip a sign test across it.
-      if (!zeros.length || t - zeros[zeros.length - 1] > TT / N / 2) zeros.push(t);
+      // Samples on a zero (to rounding). A zero of high multiplicity, such as t⁴ at 0, leaves a run
+      // of tiny samples: record the run once, at its smallest sample, and skip sign tests across it.
+      let best = i;
+      while (i < N && Math.abs(samples[i + 1][1]) <= exactTol) {
+        i++;
+        if (Math.abs(samples[i][1]) < Math.abs(samples[best][1])) best = i;
+      }
+      zeros.push(samples[best][0]);
       continue;
     }
     if (i < N) {

@@ -78,6 +78,12 @@ describe('exponential polynomials from linear ODEs', () => {
     expect(best.value).toBeGreaterThan(0);
   });
 
+  it('records a zero of high multiplicity once', () => {
+    const f = expPolyFromODE([0, 0, 0, 0, 0], [0, 0, 0, 0, 1])!; // t⁴/24
+    expect(evalExpPoly(f, 2)).toBeCloseTo(16 / 24, 10);
+    for (const T of [5, 30, 200]) expect(findZeros(f, T).zeros).toEqual([0]);
+  });
+
   it('handles the zero function, growth and the slider extremes without NaN', () => {
     const z = expPolyFromODE([0, -1], [0, 0])!;
     expect(findZeros(z, 10).identicallyZero).toBe(true);
