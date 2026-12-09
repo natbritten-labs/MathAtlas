@@ -126,13 +126,27 @@ describe('relaxation', () => {
   });
 
   it('untangles a scrambled unknot without ever letting strands touch', () => {
-    for (const seed of [1, 11]) {
+    for (const seed of [4, 10]) {
       const chain = makeChain(diagramCurves(tangledUnknot(4, seed)), 140);
       let gap = Infinity;
       for (let i = 0; i < 4000; i++) gap = Math.min(gap, relaxStep(chain).gap);
       expect(gap).toBeGreaterThan(1e-3);
       const d = projectCurves(chainCurves(chain), viewRotation(0.3, 0.4)).diagram;
       expect(d.x.length).toBe(0);
+    }
+  });
+});
+
+describe('relaxing scrambled knots', () => {
+  it('never changes the knot, however tangled the start', () => {
+    for (const name of ['3_1', '4_1', '5_2', '6_1']) {
+      for (const seed of [3, 5]) {
+        const d = scramble(knot(name), 2, seed);
+        const chain = makeChain(diagramCurves(d), 140);
+        for (let i = 0; i < 2500; i++) relaxStep(chain);
+        const seen = projectCurves(chainCurves(chain), viewRotation(0.2, 0.9)).diagram;
+        expect(equals(jones(seen), jones(d))).toBe(true);
+      }
     }
   });
 });

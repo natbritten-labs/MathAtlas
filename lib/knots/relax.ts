@@ -181,23 +181,16 @@ function segmentClosest(p: Float64Array, a: number, b: number, c: number, d: num
   return Math.hypot(dx, dy, dz);
 }
 
-/**
- * Smallest distance between two segments with more than `skip` segments between them along the
- * chain. Closer pairs are left out because the bead repulsion skips them too, so nothing would
- * stop them folding together and freezing the chain; passing one through the other is a
- * Reidemeister I move on a loop a few beads long, which cannot change the knot.
- */
-export function minSegmentGap(c: Chain, skip = DEFAULT_RELAX.skip): number {
-  const { n, comp, next } = topology(c);
+/** Smallest distance between two segments that do not share a bead. */
+export function minSegmentGap(c: Chain): number {
+  const { n, next } = topology(c);
   let best = Infinity;
   for (let i = 0; i < n; i++) {
     const i2 = next[i];
     for (let j = i + 1; j < n; j++) {
-      if (comp[i] === comp[j]) {
-        const len = c.starts[comp[i] + 1] - c.starts[comp[i]];
-        if (Math.min(j - i, len - (j - i)) <= skip + 1) continue;
-      }
-      const dd = segmentDistance(c.pos, i, i2, j, next[j]);
+      const j2 = next[j];
+      if (j === i2 || j2 === i) continue;
+      const dd = segmentDistance(c.pos, i, i2, j, j2);
       if (dd < best) best = dd;
     }
   }
@@ -270,11 +263,8 @@ export function relaxStep(c: Chain, p: RelaxParams = DEFAULT_RELAX, pin?: { bead
   for (let i = 0; i < n; i++) {
     const i2 = next[i];
     for (let j = i + 1; j < n; j++) {
-      if (comp[i] === comp[j]) {
-        const len = c.starts[comp[i] + 1] - c.starts[comp[i]];
-        if (Math.min(j - i, len - (j - i)) <= p.skip + 1) continue;
-      }
       const j2 = next[j];
+      if (j === i2 || j2 === i) continue;
       const d = segmentClosest(P, i, i2, j, j2, CLOSEST);
       if (d < gap) gap = d;
       if (d >= reach) continue;
