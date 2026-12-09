@@ -95,7 +95,7 @@ export function StepTheLoop() {
           <DemoStat value={run.exitStep ?? `> ${MAX_STEPS}`} label="iterations before exit" tone={run.exitStep === null ? 'violet' : 'rose'} />
           <DemoStat value={verdictWord(verdict)} label="decided exactly" tone={verdict.status === 'runs-forever' ? 'emerald' : verdict.status === 'terminates' ? 'rose' : 'violet'} />
           <DemoStat value={formatBig(g[Math.min(visible, g.length - 1)], 10)} label={`c·x after ${Math.min(visible, g.length - 1)} steps`} />
-          <DemoStat value={CASE_WORD[verdict.positivity.case]} label="positivity case of c·Aⁿx" />
+          <DemoStat value={CASE_WORD[verdict.positivity.case]} label="c·Aⁿx: one dominant root, sign swings, tie or split" />
         </div>
       </div>
       <DemoControls>
@@ -134,10 +134,10 @@ export function StepTheLoop() {
 }
 
 const CASE_WORD: Record<PositivityCase, string> = {
-  zero: 'all zero',
-  degenerate: 'degenerate',
+  zero: 'zero',
+  degenerate: 'split',
   unsupported: 'other',
-  'no-positive-dominant': 'oscillating',
+  'no-positive-dominant': 'swings',
   tie: 'tie',
   'dominant-positive': 'dominant',
 };
