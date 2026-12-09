@@ -82,7 +82,8 @@ export default function OrdersUpToFourPage() {
             Baker proved the first effective lower bounds for linear forms in several logarithms in a series of papers from 1966 to 1968, and received the Fields Medal
             in 1970 for this work. Later refinements made the constants explicit: Baker and Gisbert Wüstholz (1993) and E. M. Matveev (Izvestiya: Mathematics 64,
             2000), whose bound is the one most used in practice. For forms in three logarithms of algebraic numbers of small degree it gives constants of very
-            roughly 10¹⁰ to 10¹⁵, so the horizons it produces are astronomically far away.
+            roughly 10¹⁰ to 10¹⁵. For Berstel’s sequence that puts the horizon between about 10¹² and 10¹⁷ terms: finite, but far beyond a
+            term-by-term search in a browser.
           </p>
           <p>
             That does not matter for decidability: a computable horizon means a finite search. It does matter for practice. The usual remedy is a reduction step,
