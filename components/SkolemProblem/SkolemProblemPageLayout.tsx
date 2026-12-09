@@ -19,7 +19,7 @@ export function SkolemProblemPageLayout({ slug, children }: { slug: string; chil
   return (
     <ModulePageLayout slug={slug} moduleConfig={CONFIG} {...navigation}>
       {/* Readouts here carry long numbers: on a narrow screen wrap them rather than cut them off. */}
-      <div className="space-y-12 [&_.truncate.font-mono]:whitespace-normal [&_.truncate.font-mono]:break-all">{children}</div>
+      <div className="space-y-12 [&_.truncate.font-mono]:whitespace-normal [&_.truncate.font-mono]:[overflow-wrap:anywhere]">{children}</div>
     </ModulePageLayout>
   );
 }

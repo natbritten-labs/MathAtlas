@@ -92,7 +92,7 @@ export function BakerHorizon() {
           INK.proved,
           2
         );
-        label(ctx, 'N₀', plot.x(xN) + 5, plot.top + 10, INK.proved, 'left');
+        label(ctx, 'N₀', plot.x(xN) + (plot.x(xN) > plot.left + plot.width * 0.8 ? -5 : 5), plot.top + 10, INK.proved, plot.x(xN) > plot.left + plot.width * 0.8 ? 'right' : 'left');
       }
       drawCurve(ctx, plot, baker, INK.open, 2.5);
       drawCurve(ctx, plot, decay, INK.dominant, 2.5);

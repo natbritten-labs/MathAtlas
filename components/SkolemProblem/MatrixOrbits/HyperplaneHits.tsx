@@ -114,7 +114,7 @@ export function HyperplaneHits() {
         const py = cy - y * s;
         disc(ctx, cx + x * s, py, onPlane ? 5 : 2.6, onPlane ? INK.zero : INK.term);
         // Label a hit only where it will not overprint an earlier label.
-        if (onPlane && n < 60 && placed.every((q) => Math.abs(q - py) >= 12)) {
+        if (onPlane && n < 60 && placed.every((q) => Math.abs(q - py) >= 20)) {
           label(ctx, `n = ${n}`, cx + x * s + 8, py, INK.zero, 'left');
           placed.push(py);
         }

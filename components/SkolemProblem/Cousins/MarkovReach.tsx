@@ -126,7 +126,7 @@ export function MarkovReach() {
             </div>
             <div className="text-foreground/90">{mr.order ? formatRecurrence(mr.scaled.coeffs, 'v') : 'v(n) = 0'}</div>
             <div className="mt-1">
-              P(n) = {valueKey} exactly when w(n) = {value.d.toString()}·v(n) − {value.n.toString()}·{mr.d.toString()}ⁿ = 0:
+              P(n) = {valueKey} exactly when w(n) = {value.d === BigInt(1) ? '' : `${value.d.toString()}·`}v(n) − {value.n === BigInt(1) ? '' : `${value.n.toString()}·`}{mr.d.toString()}ⁿ = 0:
             </div>
             <div className="text-foreground/90">{formatRecurrence(w.coeffs, 'w')}</div>
           </div>

@@ -193,3 +193,13 @@ describe('degeneracy and the Skolem–Mahler–Lech decomposition', () => {
     expect(g[1][0].z.re).toBe(1);
   });
 });
+
+describe('formatComplex', () => {
+  it('prints parts within rounding error of an integer as integers, and ±1·i as ±i', async () => {
+    const { formatComplex } = await import('@/lib/skolem/complex');
+    expect(formatComplex({ re: 1.0000000000002, im: 2 }, 3)).toBe('1 + 2i');
+    expect(formatComplex({ re: 2, im: -0.9999999999998 }, 3)).toBe('2 − i');
+    expect(formatComplex({ re: 0, im: 1 }, 3)).toBe('i');
+    expect(formatComplex({ re: 0.5, im: -1.25 }, 3)).toBe('0.500 − 1.250i');
+  });
+});

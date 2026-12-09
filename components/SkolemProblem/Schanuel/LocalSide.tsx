@@ -118,7 +118,7 @@ export function LocalSide() {
         <Legend>
           <Key colour={INK.proved}>witness: never 0 mod m</Key>
           <Key colour={INK.zero}>0 appears mod m</Key>
-          <Key colour="rgba(148, 163, 184, 0.45)">m shares a factor with a<sub>k</sub></Key>
+          <Key colour="rgba(148, 163, 184, 0.45)"><span>m shares a factor with a<sub>k</sub></span></Key>
           <Key colour={INK.open}>period too long to check</Key>
         </Legend>
         <LocalCallout id={id} witness={trials.witness} upTo={upTo} note={ex.note} />

@@ -152,9 +152,9 @@ export function ReadingTheClaim() {
             </div>
           </div>
           <div className="rounded-lg border p-3 text-xs">
-            <div className="text-muted-foreground">Zeros found by the search</div>
+            <div className="text-muted-foreground">Where the search found zeros</div>
             <div className="mt-1 font-mono text-foreground/90">
-              {allZero ? 'every term' : search.zeros.length ? search.zeros.slice(0, 12).join(', ') + (search.zeros.length > 12 ? ', …' : '') : 'none so far'}
+              {allZero ? 'every term' : search.zeros.length ? 'n = ' + search.zeros.slice(0, 12).join(', ') + (search.zeros.length > 12 ? ', …' : '') : 'none so far'}
             </div>
             <div className="mt-1 text-muted-foreground">{running ? 'searching…' : `stopped at n = ${grouped(search.s.checked)}`}</div>
           </div>

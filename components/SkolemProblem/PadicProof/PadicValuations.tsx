@@ -127,7 +127,7 @@ export function PadicValuations() {
         <LabeledSlider label="terms shown, n <" min={40} max={400} step={10} value={count} onValueChange={setCount} />
         <Legend>
           <Key colour={INK.padic}>
-            v<sub>p</sub>(u(n)) on the chosen class, and v<sub>p</sub>(Δʲ) there
+            <span>v<sub>p</sub>(u(n)) on the chosen class, and v<sub>p</sub>(Δʲ) there</span>
           </Key>
           <Key colour={INK.muted}>the other classes</Key>
           <Key colour={INK.zero}>zeros (infinite valuation)</Key>

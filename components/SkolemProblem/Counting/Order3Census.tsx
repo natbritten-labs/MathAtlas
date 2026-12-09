@@ -68,7 +68,7 @@ export function Order3Census() {
     (ctx, width, height) => {
       const bins = Math.max(7, hist.length);
       const maxCount = Math.max(1, ...hist);
-      const yTop = Math.ceil(Math.log10(maxCount + 1)) + 0.2;
+      const yTop = Math.max(Math.ceil(Math.log10(maxCount + 1)), Math.log10(maxCount + 1) + 0.5);
       const plot = makePlot(width, height, [-0.5, bins - 0.5], [0, yTop], { left: 44, right: 12, top: 18, bottom: 38 });
       const yTicks = Array.from({ length: Math.floor(yTop) + 1 }, (_, i) => i);
       drawAxes(ctx, plot, Array.from({ length: bins }, (_, i) => i), yTicks, {

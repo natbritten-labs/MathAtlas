@@ -137,7 +137,7 @@ export function OrderSixObstruction() {
           u(n) = (n + {c})·(5ⁿ − Re λⁿ) {b < 0 ? '−' : '+'} {Math.abs(b)}·Im λⁿ,  λ = 3 + 4i,  order 6, roots 5, 5, λ, λ, λ̄, λ̄
         </p>
         <Legend>
-          <Key colour={INK.term}>y(n) = (n + c)·tan(πδₙ) for the close approaches, |y| &lt; {Y_RANGE}</Key>
+          <Key colour={INK.term}><span>y(n) = (n + c)·tan(πδₙ) for the close approaches, |y| &lt; {Y_RANGE}</span></Key>
           <Key colour={INK.zero}>u(n) &lt; 0</Key>
           <Key colour={INK.proved}>range classified</Key>
         </Legend>

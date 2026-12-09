@@ -105,7 +105,7 @@ export function MillionTermSearch() {
           <DemoStat value={grouped(s.checked)} label="terms proved nonzero or found zero" tone="emerald" />
           <DemoStat value={confirmed.length + unconfirmed.length} label="zeros found" tone="rose" />
           <DemoStat value={zeros.length ? grouped(zeros[zeros.length - 1].n) : '–'} label="last zero" tone="rose" />
-          <DemoStat value={growth > 0 ? `≈ ${num(digits, 2)}` : '–'} label={`digits in u(${grouped(s.checked)}), never written down`} />
+          <DemoStat value={growth > 0 ? `≈ ${digits < 1e6 ? grouped(digits) : num(digits, 2)}` : '–'} label={`digits in u(${grouped(s.checked)}), never written down`} />
         </div>
       </div>
       <DemoControls>

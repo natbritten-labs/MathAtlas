@@ -136,7 +136,14 @@ export function RecordZeros() {
           ctx.fillRect(x0, top, lw - (lw > 3 ? 0.6 : 0), 16);
           if (leaf.zeros.length) disc(ctx, x0 + lw / 2, top + 8, 2.2, INK.background);
         }
-        label(ctx, `residues mod ${cert.T}, refined by powers of ${cert.p}: ${cert.leaves.length} progressions`, left, top + 26, INK.dim, 'left');
+        label(
+          ctx,
+          width < 520 ? `mod ${cert.T}, refined by ${cert.p}: ${cert.leaves.length} progressions` : `residues mod ${cert.T}, refined by powers of ${cert.p}: ${cert.leaves.length} progressions`,
+          left,
+          top + 26,
+          INK.dim,
+          'left'
+        );
       } else {
         label(ctx, 'building the p-adic certificate…', left + 4, top + 8, INK.dim, 'left');
       }

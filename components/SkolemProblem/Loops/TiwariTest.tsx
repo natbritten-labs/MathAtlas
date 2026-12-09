@@ -83,11 +83,12 @@ export function TiwariTest() {
         t.slice(0, upto).forEach((g, n) => disc(ctx, plot.x(n), plot.y(g), 2.2, colour));
         if (exit >= 0) {
           disc(ctx, plot.x(exit), plot.y(t[exit]), 5, INK.zero);
-          label(ctx, `${name} exits at n = ${exit}`, plot.x(exit) + (exit > STEPS * 0.6 ? -8 : 8), plot.y(t[exit]) + dy, INK.zero, exit > STEPS * 0.6 ? 'right' : 'left');
         }
+        // Fixed slots in the lower band, in the trace's own colour, so the two labels never trade places with the dots.
+        label(ctx, exit >= 0 ? `${name} exits at n = ${exit}` : `${name}: no exit by n = ${STEPS}`, plot.left + 8, plot.y(dy), colour, 'left');
       };
-      draw(traces.probe, INK.term, pExit, 'integer start', 12);
-      draw(traces.witness, INK.dominant, wExit, 'real witness', -10);
+      draw(traces.probe, INK.term, pExit, 'integer start', -0.88);
+      draw(traces.witness, INK.dominant, wExit, 'real witness', -0.68);
     },
     [traces, wExit, pExit]
   );

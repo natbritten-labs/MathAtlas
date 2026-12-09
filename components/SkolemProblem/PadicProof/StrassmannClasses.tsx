@@ -83,9 +83,10 @@ export function StrassmannClasses() {
           1.5,
           [5, 4]
         );
-        label(ctx, `smallest valuation ${mu}`, plot.left + plot.width - 4, plot.y(mu) - 10, INK.padic, 'right');
+        // Top left, where the bars are short: the bars climb with i, so labels at the right or over bar N would collide.
+        label(ctx, `smallest valuation ${mu} (dashed)`, plot.left + 6, plot.top + 8, INK.padic, 'left');
       }
-      if (cls?.bound !== null && cls?.bound !== undefined) label(ctx, `N = ${cls.bound}`, plot.x(cls.bound), plot.y(Math.max(vals[cls.bound] ?? 0, 0.12)) - 12, INK.proved, 'center');
+      if (cls?.bound !== null && cls?.bound !== undefined) label(ctx, `N = ${cls.bound}, its last index (green bar)`, plot.left + 6, plot.top + 26, INK.proved, 'left');
     },
     [series, cls]
   );
@@ -139,7 +140,7 @@ export function StrassmannClasses() {
           <Key colour={INK.proved}>class closed: bound = zeros found, and the index N</Key>
           <Key colour={INK.open}>class open: the bound allows more zeros than were found</Key>
           <Key colour={INK.padic}>
-            coefficient valuations v<sub>p</sub>(aᵢ), smallest in full colour
+            <span>coefficient valuations v<sub>p</sub>(aᵢ), smallest in full colour</span>
           </Key>
           <Key colour="rgba(148, 163, 184, 0.5)">beyond the precision computed (valuation at least that high)</Key>
         </Legend>

@@ -76,11 +76,17 @@ export function csolve(A: Complex[][], b: Complex[]): Complex[] {
 }
 
 export function formatComplex(z: Complex, digits = 4): string {
-  const re = Math.abs(z.re) < 10 ** -digits ? 0 : z.re;
-  const im = Math.abs(z.im) < 10 ** -digits ? 0 : z.im;
+  // Snap parts within rounding error of an integer (or of 0), so 1.0000000000002 prints as 1, not 1.000.
+  const snap = (x: number) => {
+    if (Math.abs(x) < 10 ** -digits) return 0;
+    const k = Math.round(x);
+    return Math.abs(x - k) < 1e-9 * Math.max(1, Math.abs(x)) ? k : x;
+  };
+  const re = snap(z.re);
+  const im = snap(z.im);
   const f = (x: number) => (Number.isInteger(x) ? String(x) : x.toFixed(digits)).replace('-', '−');
   if (im === 0) return f(re);
-  const imPart = `${f(Math.abs(im))}i`;
+  const imPart = Math.abs(im) === 1 ? 'i' : `${f(Math.abs(im))}i`;
   if (re === 0) return im < 0 ? `−${imPart}` : imPart;
   return `${f(re)} ${im < 0 ? '−' : '+'} ${imPart}`;
 }

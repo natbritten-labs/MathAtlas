@@ -51,11 +51,14 @@ export function PrimeSweep() {
       const top = 18;
       const slot = (width - left - 8) / rows.length;
       const bw = Math.min(34, slot * 0.6);
-      const y = (v: number) => bottom - ((bottom - top) * v) / maxBar;
+      // Narrow canvases (phones) get short labels so neighbouring slots do not run together.
+      const compact = slot < 60;
+      const step = maxBar > 20 ? 10 : maxBar > 8 ? 4 : 2;
+      const yTop = Math.ceil(maxBar / step) * step;
+      const y = (v: number) => bottom - ((bottom - top) * v) / yTop;
       ctx.strokeStyle = INK.grid;
       ctx.lineWidth = 1;
-      const step = maxBar > 20 ? 10 : maxBar > 8 ? 4 : 2;
-      for (let v = 0; v <= maxBar; v += step) {
+      for (let v = 0; v <= yTop; v += step) {
         ctx.beginPath();
         ctx.moveTo(left, y(v));
         ctx.lineTo(width - 8, y(v));
@@ -64,13 +67,13 @@ export function PrimeSweep() {
       }
       rows.forEach(({ s, sum }, i) => {
         const cx = left + slot * (i + 0.5);
-        label(ctx, `p = ${s.p}`, cx, bottom + 12, INK.text, 'center');
+        label(ctx, compact ? String(s.p) : `p = ${s.p}`, cx, bottom + 12, INK.text, 'center');
         if (s.state === 'unusable') {
-          label(ctx, 'p | a_k', cx, bottom - 10, INK.dim, 'center');
+          label(ctx, compact ? 'p|a' : 'p | a_k', cx, bottom - 10, INK.dim, 'center');
           return;
         }
         if (s.state === 'too-long') {
-          label(ctx, 'T too long', cx, bottom - 10, INK.dim, 'center');
+          label(ctx, compact ? 'T?' : 'T too long', cx, bottom - 10, INK.dim, 'center');
           return;
         }
         if (!sum) {
@@ -85,9 +88,10 @@ export function PrimeSweep() {
           ctx.fillRect(cx - bw / 2, y(sum.total), bw, y(sum.found) - y(sum.total));
         }
         if (sum.total === null) label(ctx, '?', cx, y(sum.found) - 10, INK.open, 'center');
-        label(ctx, s.certified ? 'certified' : 'open', cx, bottom + 28, s.certified ? INK.proved : INK.open, 'center', '11px ui-sans-serif, system-ui, sans-serif');
+        label(ctx, s.certified ? (compact ? '✓' : 'certified') : 'open', cx, bottom + 28, s.certified ? INK.proved : INK.open, 'center', '11px ui-sans-serif, system-ui, sans-serif');
       });
-      label(ctx, 'zeros allowed by Strassmann, over the classes mod T', left, 8, INK.dim);
+      if (compact) label(ctx, 'p', left - 6, bottom + 12, INK.dim, 'right');
+      label(ctx, compact ? 'zeros allowed by Strassmann' : 'zeros allowed by Strassmann, over the classes mod T', left, 8, INK.dim);
     },
     [rows.map((r) => `${r.s.state}${r.sum?.total}`).join('|'), maxBar]
   );
