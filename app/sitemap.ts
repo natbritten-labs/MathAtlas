@@ -18,22 +18,29 @@ function sitemapSections(): { route: string; slugs: string[] }[] {
   ];
 }
 
+/**
+ * No lastModified: stamping every URL with the build time tells search engines
+ * that every page changed on every deploy, so they learn to ignore it.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = getSiteUrl();
 
   const entries: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
-      lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 1,
+    },
+    {
+      url: `${baseUrl}/atlas`,
+      changeFrequency: 'weekly',
+      priority: 0.8,
     },
   ];
 
   for (const { route, slugs } of sitemapSections()) {
     entries.push({
       url: `${baseUrl}${route}`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.8,
     });
@@ -41,7 +48,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const slug of slugs) {
       entries.push({
         url: `${baseUrl}${route}/${slug}`,
-        lastModified: new Date(),
         changeFrequency: 'monthly',
         priority: 0.6,
       });

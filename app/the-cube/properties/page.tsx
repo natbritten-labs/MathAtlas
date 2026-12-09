@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: 'Group Properties | MathAtlas',
   description:
     'Discover how the Rubik\'s Cube group behaves: non-commutativity, element order, and move cancellation.',
+  alternates: { canonical: '/the-cube/properties' },
 };
 
 export default function PropertiesPage() {

@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: 'Group Structure | MathAtlas',
   description:
     'Explore subgroups, patterns, cycle notation, and discover why there are 43 quintillion possible cube positions.',
+  alternates: { canonical: '/the-cube/structure' },
 };
 
 export default function StructurePage() {

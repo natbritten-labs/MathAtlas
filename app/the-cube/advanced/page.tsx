@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: 'Advanced Group Theory | MathAtlas',
   description:
     'Explore graduate-level concepts: normal subgroups, cosets, quotient groups, and 3D Cayley graph visualizations.',
+  alternates: { canonical: '/the-cube/advanced' },
 };
 
 export default function AdvancedPage() {
