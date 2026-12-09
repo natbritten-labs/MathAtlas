@@ -359,7 +359,8 @@ export function padicZeros(series: ClassSeries, depth: number, naturalZeros: rea
         next.push(cand);
       }
     }
-    if (!next.length) break;
+    // No digit survives: the class has no p-adic zero at all.
+    if (!next.length) return [];
     pe *= P;
     branches = next.slice(0, maxBranches);
     reached = e;
