@@ -88,7 +88,8 @@ export default function MatrixPowersAndOrbitsPage() {
           </p>
           <p>
             The hard case, eigenvalues on the unit circle that are not roots of unity, Kannan and Lipton handle with algebraic number theory: an equation λⁿ = μ between
-            algebraic numbers has at most one solution n unless λ is a root of unity, and that solution can be bounded and found. Nothing like that is available for one equation, and Kannan and Lipton already noted
+            algebraic numbers has at most one solution n unless λ is a root of unity, and that solution can be bounded and found. A hyperplane gives only one
+            equation, a sum of several such powers set to zero, and no argument like that is known for it. Kannan and Lipton already noted
             that the hyperplane version is the Skolem problem. Chonev, Ouaknine and Worrell extended the method to targets that are subspaces of dimension at most
             3 (J. ACM 63(3), 2016). Dimension 4 is where the open cases begin: a hyperplane in five dimensions is a four-dimensional target, and hitting it is
             Skolem at order 5.
