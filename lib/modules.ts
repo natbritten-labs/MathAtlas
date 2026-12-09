@@ -87,6 +87,7 @@ import { ABC_PAGES } from './abc-conjecture-config';
 import { TWIN_PRIMES_PAGES } from './twin-primes-config';
 import { DIOPHANTINE_PAGES } from './diophantine-approximation-config';
 import { SKOLEM_PAGES } from './skolem-problem-config';
+import { KNOT_THEORY_PAGES } from './knot-theory-config';
 
 /**
  * The math module registry: the single source of truth for which modules
@@ -1716,6 +1717,24 @@ export const MATH_MODULES = [
       'Dominant roots, Baker\u2019s bounds, positivity, matrix orbits and loop termination, with a dated status board',
     ],
     pages: SKOLEM_PAGES,
+  },
+  {
+    id: 'knot-theory',
+    title: 'Knot Theory',
+    description: 'Closed loops in space, up to deformation \u2014 knots that relax in 3D, diagrams and codes, Reidemeister moves, colourings, linking, Seifert surfaces, the Alexander, Jones and HOMFLY-PT polynomials, braids, knot groups, unknotting, slice and hyperbolic knots, knots in nature and where the subject stands',
+    longDescription:
+      'Grab a knot in 3D and let it relax under a charged-bead simulation that never lets strands pass through each other, project it to a diagram and read off its PD and Dowker\u2013Thistlethwaite codes, apply Reidemeister moves and simplify, browse all 2,977 prime knots up to 12 crossings from KnotInfo, '
+      + 'colour arcs by hand and by numbers mod n, compute linking numbers by counting and by Gauss\u2019s integral, build Seifert surfaces and Seifert matrices, compute the Alexander, Conway, Jones and HOMFLY-PT polynomials and the signature live, wind torus knots and close braids, '
+      + 'count representations of the knot group into S\u2083, S\u2084 and A\u2085, unknot by switching crossings, meet slice knots and Piccirillo\u2019s Conway knot theorem, build cables and Whitehead doubles, and read a dated status board for December 2026.',
+    accentColor: 'cyan',
+    features: [
+      'A knot engine that recomputes every bundled KnotInfo invariant from the PD codes, for all 2,977 prime knots up to 12 crossings',
+      'Charged-bead relaxation in 3D with a proof-carrying step limit, so strands never pass through each other',
+      'Kauffman bracket by planar tangle contraction, Alexander polynomial by Fox calculus, HOMFLY-PT by the skein relation, signature by Gordon\u2013Litherland',
+      'Seifert surfaces and matrices, braid closures, torus knots, cables, Whitehead doubles and representation counts into S\u2083, S\u2084 and A\u2085',
+      'History from Gauss and Tait to Jones, Witten and Piccirillo, with a dated status board of open problems',
+    ],
+    pages: KNOT_THEORY_PAGES,
   },
 ] as const satisfies readonly MathModule[];
 

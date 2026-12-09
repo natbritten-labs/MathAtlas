@@ -268,6 +268,8 @@ export function normalise(dr: Drawing): Drawing {
 export function drawDiagram(d: Diagram): Drawing {
   const pieces = d.x.length === 0 ? [] : isConnected(d) ? [d] : splitPieces(d);
   const parts: Drawing[] = pieces.map((p) => normalise(drawConnected(p)));
+  // Crossings are listed piece by piece; remember each one's index in d so the output follows d.
+  const order = pieces.flatMap((p) => p.x.map((q) => d.x.indexOf(q)));
   for (let k = 0; k < d.loops; k++) parts.push({ strands: [circle(0, 0, 0.8, 96)], crossings: [] });
   if (parts.length === 1) return parts[0];
   const out: Drawing = { strands: [], crossings: [] };
@@ -279,15 +281,26 @@ export function drawDiagram(d: Diagram): Drawing {
       ...shifted.crossings.map((c) => ({ ...c, over: [c.over[0] + base, c.over[1]] as [number, number], under: [c.under[0] + base, c.under[1]] as [number, number] })),
     );
   });
-  return normalise(out);
+  const sorted: DrawnCrossing[] = new Array(out.crossings.length);
+  out.crossings.forEach((c, k) => (sorted[order[k]] = c));
+  return normalise({ strands: out.strands, crossings: sorted });
+}
+
+/** A drawn piece of strand, running from one under-pass to the next. */
+export interface StrandPiece {
+  points: Vec2[];
+  /** Component it belongs to. */
+  comp: number;
+  /** Index of the crossing whose under-pass it starts after (−1 for a component with no under-passes). */
+  after: number;
 }
 
 /**
  * Splits each strand into the pieces that are actually drawn, leaving a gap of `gap` (in drawing
  * units) either side of every under-pass, so over and under can be told apart.
  */
-export function strandPieces(dr: Drawing, gap: number): Vec2[][] {
-  const out: Vec2[][] = [];
+export function strandPieces(dr: Drawing, gap: number): StrandPiece[] {
+  const out: StrandPiece[] = [];
   dr.strands.forEach((s, comp) => {
     const n = s.length;
     if (n < 2) return;
@@ -304,11 +317,12 @@ export function strandPieces(dr: Drawing, gap: number): Vec2[][] {
     const near = (c: DrawnCrossing) =>
       Math.min(Infinity, ...dr.crossings.filter((o) => o !== c).map((o) => Math.hypot(o.p[0] - c.p[0], o.p[1] - c.p[1])));
     const holes = dr.crossings
-      .filter((c) => c.under[0] === comp)
-      .map((c) => ({ s: sAt(c.under[1]), g: Math.min(gap, 0.3 * near(c)) }))
+      .map((c, idx) => ({ c, idx }))
+      .filter(({ c }) => c.under[0] === comp)
+      .map(({ c, idx }) => ({ s: sAt(c.under[1]), g: Math.min(gap, 0.3 * near(c)), idx }))
       .sort((a, b) => a.s - b.s);
     if (holes.length === 0) {
-      out.push([...s, s[0]]);
+      out.push({ points: [...s, s[0]], comp, after: -1 });
       return;
     }
     const pointAt = (len: number): Vec2 => {
@@ -335,7 +349,7 @@ export function strandPieces(dr: Drawing, gap: number): Vec2[][] {
         if (len > from && len < to) piece.push(s[i % n]);
       }
       piece.push(pointAt(to));
-      out.push(piece);
+      out.push({ points: piece, comp, after: holes[k].idx });
     }
   });
   return out;

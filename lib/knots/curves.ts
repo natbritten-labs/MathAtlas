@@ -4,7 +4,8 @@
  */
 import type { BraidWord } from './braids';
 import { strandsOf } from './braids';
-import type { Drawing } from './layout';
+import type { Diagram } from './diagram';
+import { type Drawing, drawDiagram } from './layout';
 import { type Vec3, gaussLinking } from './project';
 import { resample } from './relax';
 
@@ -331,4 +332,9 @@ export function fitCurves(curves: readonly (readonly Vec3[])[], size = 2.4): Vec
   const c = [0, 1, 2].map((a) => all.reduce((s, p) => s + p[a], 0) / all.length);
   const r = Math.max(...all.map((p) => Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2]))) || 1;
   return curves.map((cv) => cv.map((p) => [((p[0] - c[0]) * size) / r, ((p[1] - c[1]) * size) / r, ((p[2] - c[2]) * size) / r] as Vec3));
+}
+
+/** A diagram lifted into space from its circle-packed drawing, ready to relax. */
+export function diagramCurves(d: Diagram, size = 2.4): Vec3[][] {
+  return fitCurves(liftDrawing(drawDiagram(d)), size);
 }

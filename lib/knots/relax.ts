@@ -166,16 +166,23 @@ export function segmentDistance(p: Float64Array, a: number, b: number, c: number
   return Math.hypot(dx, dy, dz);
 }
 
-/** Smallest distance between two segments that do not share a bead. */
-export function minSegmentGap(c: Chain): number {
+/**
+ * Smallest distance between two segments with more than `skip` segments between them along the
+ * chain. Closer pairs are left out because the bead repulsion skips them too, so nothing would
+ * stop them folding together and freezing the chain; passing one through the other is a
+ * Reidemeister I move on a loop a few beads long, which cannot change the knot.
+ */
+export function minSegmentGap(c: Chain, skip = DEFAULT_RELAX.skip): number {
   const { n, comp, next } = topology(c);
   let best = Infinity;
   for (let i = 0; i < n; i++) {
     const i2 = next[i];
     for (let j = i + 1; j < n; j++) {
-      const j2 = next[j];
-      if (comp[i] === comp[j] && (j === i2 || j2 === i || j2 === i2 || j === i)) continue;
-      const dd = segmentDistance(c.pos, i, i2, j, j2);
+      if (comp[i] === comp[j]) {
+        const len = c.starts[comp[i] + 1] - c.starts[comp[i]];
+        if (Math.min(j - i, len - (j - i)) <= skip + 1) continue;
+      }
+      const dd = segmentDistance(c.pos, i, i2, j, next[j]);
       if (dd < best) best = dd;
     }
   }
@@ -241,7 +248,7 @@ export function relaxStep(c: Chain, p: RelaxParams = DEFAULT_RELAX, pin?: { bead
     for (let a = 0; a < 3; a++) F[3 * b + a] += 1.5 * (pin.target[a] - P[3 * b + a]);
   }
   // Cap every move below the safety fraction of the closest approach between non-adjacent segments.
-  const gap = minSegmentGap(c);
+  const gap = minSegmentGap(c, p.skip);
   const cap = Math.min(p.maxStep * h, p.safety * gap);
   const dt = p.dt;
   let moved = 0;

@@ -105,7 +105,7 @@ export function r1Add(d: Diagram, e: number, sign: 1 | -1, underFirst = true): D
 
 /** A kink added to a crossingless loop: a one-crossing diagram of the unknot. */
 export function kinkedLoop(sign: 1 | -1): Diagram {
-  return { x: [sign === 1 ? [1, 2, 2, 1] : [1, 1, 2, 2]], sign: [sign], loops: 0 };
+  return { x: [sign === 1 ? [1, 1, 2, 2] : [1, 2, 2, 1]], sign: [sign], loops: 0 };
 }
 
 // ---------------------------------------------------------------------------

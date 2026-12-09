@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { moduleCountsText } from '@/lib/modules';
 import {
@@ -50,7 +51,9 @@ export default function TopologyOverview() {
         <Link href="/algebraic-topology" className="text-rose-600 dark:text-rose-400 hover:underline">
           Algebraic Topology
         </Link>
-        {' '}for homology, cohomology, and the algebraic invariants, and{' '}
+        {' '}for homology, cohomology, and the algebraic invariants,{' '}
+        <ModuleLink href="/knot-theory">Knot Theory</ModuleLink>
+        {' '}for knot invariants computed live, from colourings to the Jones polynomial, and{' '}
         <Link href="/differential-geometry" className="text-teal-600 dark:text-teal-400 hover:underline">
           Differential Geometry
         </Link>

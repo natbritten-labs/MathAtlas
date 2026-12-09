@@ -2912,6 +2912,19 @@ export function SkolemIcon({ className = '', size = 32 }: IconProps) {
   );
 }
 
+export function KnotTheoryIcon({ className = '', size = 32 }: IconProps) {
+  // A trefoil drawn as three lobes, with gaps at the under-crossings.
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <g className="stroke-cyan-500 dark:stroke-cyan-300" strokeWidth="2.4" strokeLinecap="round" fill="none">
+        <path d="M 13.2 20.6 C 6 25 2.5 17 7 12.5 C 10 9.5 14.5 10.5 17.5 14" />
+        <path d="M 19.4 17.2 C 22.5 21 21 27.5 16 27.5 C 11.5 27.5 10.2 23 11.5 19" />
+        <path d="M 13.5 11 C 13 5.5 19.5 3 23 6.5 C 27 10.5 25 18 19 18.5 C 16.5 18.7 15 18.3 13.8 17.6" />
+      </g>
+    </svg>
+  );
+}
+
 /** Each math module's icon, keyed by registry id (see lib/modules.ts). */
 /** A 32 × 32 frame for the economics module icons */
 function Frame({ size, className, children }: IconProps & { children: React.ReactNode }) {
@@ -3165,6 +3178,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'twin-primes': TwinPrimesIcon,
   'diophantine-approximation': DiophantineIcon,
   'skolem-problem': SkolemIcon,
+  'knot-theory': KnotTheoryIcon,
   'supply-and-demand': SupplyAndDemandIcon,
   'consumer-choice': ConsumerChoiceIcon,
   'firms-and-markets': FirmsAndMarketsIcon,
