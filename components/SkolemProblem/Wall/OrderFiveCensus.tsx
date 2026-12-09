@@ -146,7 +146,7 @@ function CensusCallout({ done, total, hard, rescued, box }: { done: number; tota
   return (
     <DemoCallout tone="violet">
       {grouped(hard)} of the {grouped(total)} polynomials ({num((100 * hard) / total, 2)}%) have the wall shape with no prime to help: two conjugate pairs on one
-      circle and a smaller real root. A tiny fraction, but an infinite family, and for these no algorithm is known. What is known: Lipton, Luca, Nieuwveld,
+      circle and a smaller real root. A tiny fraction, but for sequences built on these polynomials, with generic starting values, no known method applies. What is known: Lipton, Luca, Nieuwveld,
       Ouaknine, Purser and Worrell (LICS 2022) showed order 5 is decidable if the Skolem conjecture (an exponential local–global principle) holds, and decidable
       unconditionally for reversible sequences up to order 7. Individual sequences can often be settled by certificates, as in{' '}
       <Link href="/skolem-problem/skolem-meets-schanuel" className="text-module hover:underline">
