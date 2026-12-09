@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import {
   REPRESENTATION_THEORY_PAGES,
@@ -52,9 +53,9 @@ export default function RepresentationTheoryOverview() {
           Linear Algebra
         </Link>
         {' '}for the vector spaces and matrices that representations live in, and{' '}
-        <Link href="/lie-groups" className="text-module hover:underline">
+        <ModuleLink href="/lie-groups">
           Lie Groups
-        </Link>
+        </ModuleLink>
         {' '}for representations of continuous symmetry groups.
       </p>
     </ModuleOverviewLayout>

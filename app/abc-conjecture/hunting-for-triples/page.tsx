@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { AbcConjecturePageLayout } from '@/components/AbcConjecture/AbcConjecturePageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -46,9 +46,9 @@ export default function HuntingForTriplesPage() {
             The conjecture predicts that every band above quality 1 eventually stops growing, however slowly it seems to now. Eighteen decades of data
             cannot show that, and the slowing counts fit equally well with very slow growth for ever. What the data can do is rule out simple
             alternatives, and estimates of how many extreme triples to expect are in{' '}
-            <Link href="/abc-conjecture/almost-always-true" className="text-module hover:underline">
+            <ModuleLink href="/abc-conjecture/almost-always-true">
               Almost Always True
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -112,13 +112,13 @@ export default function HuntingForTriplesPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/abc-conjecture/quality-and-hits" className="text-module hover:underline">
+          <ModuleLink href="/abc-conjecture/quality-and-hits">
             Quality and Hits
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the live hit finder and the record table, and{' '}
-          <Link href="/abc-conjecture/almost-always-true" className="text-module hover:underline">
+          <ModuleLink href="/abc-conjecture/almost-always-true">
             Almost Always True
-          </Link>{' '}
+          </ModuleLink>{' '}
           for why the conjecture holds for almost all triples.
         </p>
       </SummaryCard>

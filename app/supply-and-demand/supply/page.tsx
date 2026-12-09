@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { SupplyAndDemandPageLayout } from '@/components/SupplyAndDemand/SupplyAndDemandPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -59,9 +59,9 @@ export default function SupplyPage() {
           </p>
           <p>
             Why each firm’s marginal cost behaves as it does, and how firms decide how much to produce, is the subject of{' '}
-            <Link href="/firms-and-markets" className="text-module hover:underline">
+            <ModuleLink href="/firms-and-markets">
               Firms and Markets
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -90,8 +90,8 @@ export default function SupplyPage() {
             Over a longer horizon the list of sellers is not fixed. When prices are high enough to earn more than owners
             could elsewhere, new cafés open; when they are too low, some close. This <em>entry and exit</em> is why supply is
             usually more elastic in the long run than in the short run, which matters for 
-            <Link href="/supply-and-demand/price-controls" className="text-module hover:underline">rent control</Link> and 
-            <Link href="/supply-and-demand/taxes-and-subsidies" className="text-module hover:underline">taxes</Link>.
+            <ModuleLink href="/supply-and-demand/price-controls">rent control</ModuleLink> and 
+            <ModuleLink href="/supply-and-demand/taxes-and-subsidies">taxes</ModuleLink>.
           </p>
         </DeepDive>
       </section>
@@ -157,9 +157,9 @@ export default function SupplyPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/firms-and-markets" className="text-module hover:underline">
+          <ModuleLink href="/firms-and-markets">
             Firms and Markets
-          </Link>{' '}
+          </ModuleLink>{' '}
           for where a firm’s marginal cost curve comes from.
         </p>
       </SummaryCard>

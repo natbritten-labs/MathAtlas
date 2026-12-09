@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { TwinPrimesPageLayout } from '@/components/TwinPrimes/TwinPrimesPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -79,13 +79,13 @@ export default function AdmissibleTuplesPage() {
           <p>
             Not one case with k ≥ 2 is proved. The best results go the other way round: for some admissible tuples, at least two of the members are
             prime infinitely often, which is what{' '}
-            <Link href="/twin-primes/gpy-and-zhang" className="text-module hover:underline">
+            <ModuleLink href="/twin-primes/gpy-and-zhang">
               GPY and Zhang
-            </Link>{' '}
+            </ModuleLink>{' '}
             and{' '}
-            <Link href="/twin-primes/maynard-tao-and-polymath" className="text-module hover:underline">
+            <ModuleLink href="/twin-primes/maynard-tao-and-polymath">
               Maynard, Tao and Polymath
-            </Link>{' '}
+            </ModuleLink>{' '}
             prove.
           </p>
         </DeepDive>
@@ -127,17 +127,17 @@ export default function AdmissibleTuplesPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/twin-primes/the-twin-prime-constant" className="text-module hover:underline">
+          <ModuleLink href="/twin-primes/the-twin-prime-constant">
             The Twin Prime Constant
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the k = 2 case of the singular series,{' '}
-          <Link href="/twin-primes/gpy-and-zhang" className="text-module hover:underline">
+          <ModuleLink href="/twin-primes/gpy-and-zhang">
             GPY and Zhang
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the first finite k, and{' '}
-          <Link href="/twin-primes/maynard-tao-and-polymath" className="text-module hover:underline">
+          <ModuleLink href="/twin-primes/maynard-tao-and-polymath">
             Maynard, Tao and Polymath
-          </Link>{' '}
+          </ModuleLink>{' '}
           for k = 50 and the bound 246.
         </p>
       </SummaryCard>

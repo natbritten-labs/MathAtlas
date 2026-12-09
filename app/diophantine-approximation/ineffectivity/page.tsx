@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { DiophantineApproximationPageLayout } from '@/components/DiophantineApproximation/DiophantineApproximationPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -86,18 +86,18 @@ export default function IneffectivityPage() {
           </p>
           <p>
             The same pattern makes Thue’s theorem (1909), Siegel’s (1921), Ridout’s (1957) and Schmidt’s subspace theorem (1972) ineffective; see{' '}
-            <Link href="/diophantine-approximation/thue-siegel-roth" className="text-module hover:underline">
+            <ModuleLink href="/diophantine-approximation/thue-siegel-roth">
               Thue, Siegel and Roth
-            </Link>{' '}
+            </ModuleLink>{' '}
             and{' '}
-            <Link href="/diophantine-approximation/the-subspace-theorem" className="text-module hover:underline">
+            <ModuleLink href="/diophantine-approximation/the-subspace-theorem">
               The Subspace Theorem
-            </Link>
+            </ModuleLink>
             . Siegel’s 1935 lower bound for class numbers is ineffective for a different reason, an assumed exceptional zero of an L-function, which is why the class
             number one problem needed Baker: see{' '}
-            <Link href="/diophantine-approximation/linear-forms-in-logarithms" className="text-module hover:underline">
+            <ModuleLink href="/diophantine-approximation/linear-forms-in-logarithms">
               Linear Forms in Logarithms
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -124,21 +124,21 @@ export default function IneffectivityPage() {
             (1971) used it to get an exponent d − τ with an explicit, tiny τ &gt; 0. For particular numbers, hypergeometric (Padé) approximations do much better.
             Baker himself (1964) proved |∛2 − p/q| &gt; 10⁻⁶·q<sup>−2.955</sup>; Michael Bennett (1997) reached exponent 2.5 with constant ¼, and Paul Voutier (2007)
             2.4325, enough to solve x³ − 2y³ = m for any m by a short computer search: see{' '}
-            <Link href="/diophantine-approximation/thue-equations" className="text-module hover:underline">
+            <ModuleLink href="/diophantine-approximation/thue-equations">
               Thue Equations
-            </Link>
+            </ModuleLink>
             .
           </p>
           <p>
             No effective version of Roth’s exponent 2 + δ was known for any algebraic number of degree 3 or more for seventy years. In December 2026 one was announced
             with Lean statements but no public proofs; see{' '}
-            <Link href="/diophantine-approximation/where-it-stands" className="text-module hover:underline">
+            <ModuleLink href="/diophantine-approximation/where-it-stands">
               Where It Stands
-            </Link>
+            </ModuleLink>
             . An effective form of the abc conjecture would also make several of these results effective; see{' '}
-            <Link href="/abc-conjecture/what-is-proved" className="text-module hover:underline">
+            <ModuleLink href="/abc-conjecture/what-is-proved">
               What Is Proved
-            </Link>{' '}
+            </ModuleLink>{' '}
             in the abc Conjecture module.
           </p>
         </DeepDive>
@@ -153,17 +153,17 @@ export default function IneffectivityPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/diophantine-approximation/thue-siegel-roth" className="text-module hover:underline">
+          <ModuleLink href="/diophantine-approximation/thue-siegel-roth">
             Thue, Siegel and Roth
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the exponents themselves,{' '}
-          <Link href="/diophantine-approximation/liouville-numbers" className="text-module hover:underline">
+          <ModuleLink href="/diophantine-approximation/liouville-numbers">
             Liouville Numbers
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the first effective bound, and{' '}
-          <Link href="/diophantine-approximation/linear-forms-in-logarithms" className="text-module hover:underline">
+          <ModuleLink href="/diophantine-approximation/linear-forms-in-logarithms">
             Linear Forms in Logarithms
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the method that made Diophantine equations effective.
         </p>
       </SummaryCard>

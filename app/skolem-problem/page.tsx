@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { SkolemIcon } from '@/components/shared/ModuleIcons';
@@ -63,33 +63,33 @@ export default function SkolemProblemOverview() {
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}
-        <Link href="/diophantine-approximation" className="text-module hover:underline">
+        <ModuleLink href="/diophantine-approximation">
           Diophantine Approximation
-        </Link>{' '}
+        </ModuleLink>{' '}
         for Baker’s theorem, the subspace theorem and ineffective results,{' '}
-        <Link href="/p-adic-numbers" className="text-module hover:underline">
+        <ModuleLink href="/p-adic-numbers">
           p-adic Numbers
-        </Link>{' '}
+        </ModuleLink>{' '}
         for the numbers behind the proof,{' '}
-        <Link href="/computational-complexity" className="text-module hover:underline">
+        <ModuleLink href="/computational-complexity">
           Computational Complexity
-        </Link>{' '}
+        </ModuleLink>{' '}
         and{' '}
-        <Link href="/logic" className="text-module hover:underline">
+        <ModuleLink href="/logic">
           Logic
-        </Link>{' '}
+        </ModuleLink>{' '}
         for decidability and the halting problem,{' '}
-        <Link href="/linear-algebra" className="text-module hover:underline">
+        <ModuleLink href="/linear-algebra">
           Linear Algebra
-        </Link>{' '}
+        </ModuleLink>{' '}
         for eigenvalues and matrix powers,{' '}
-        <Link href="/number-theory" className="text-module hover:underline">
+        <ModuleLink href="/number-theory">
           Number Theory
-        </Link>{' '}
+        </ModuleLink>{' '}
         for the Fibonacci numbers, and{' '}
-        <Link href="/abc-conjecture" className="text-module hover:underline">
+        <ModuleLink href="/abc-conjecture">
           abc Conjecture
-        </Link>{' '}
+        </ModuleLink>{' '}
         for the December 2026 announcement that also covers this problem.
       </p>
     </ModuleOverviewLayout>

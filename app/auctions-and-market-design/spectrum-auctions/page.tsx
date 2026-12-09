@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { AuctionsAndMarketDesignPageLayout } from '@/components/AuctionsAndMarketDesign/AuctionsAndMarketDesignPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -75,9 +75,9 @@ export default function SpectrumAuctionsPage() {
             Letting bidders bid on packages, “A and B or nothing”, removes exposure. It creates other problems: deciding which
             package bids win is a hard optimisation problem, prices for packages are harder to explain, and small bidders face a{' '}
             <em>threshold problem</em>, each hoping the other will raise its bid enough to beat the package. See{' '}
-            <Link href="/auctions-and-market-design/combinatorial-auctions" className="text-module hover:underline">
+            <ModuleLink href="/auctions-and-market-design/combinatorial-auctions">
               Combinatorial Auctions and VCG
-            </Link>
+            </ModuleLink>
             .
           </p>
           <p>
@@ -85,9 +85,9 @@ export default function SpectrumAuctionsPage() {
             phase, where an auctioneer raises prices on products with excess demand and bidders name the packages they want, with a
             final sealed round of package bids. Versions have been used for spectrum in the United Kingdom, Canada, Australia and
             elsewhere. Clock auctions also make collusion through coded bids, like the German example in{' '}
-            <Link href="/auctions-and-market-design/multi-unit-auctions" className="text-module hover:underline">
+            <ModuleLink href="/auctions-and-market-design/multi-unit-auctions">
               Selling Many Units
-            </Link>
+            </ModuleLink>
             , much
             harder, because bidders only say what they want at the posted prices.
           </p>
@@ -117,9 +117,9 @@ export default function SpectrumAuctionsPage() {
           </p>
           <p>
             That check is a graph-colouring problem: stations are vertices, interference is an edge, channels are colours. See{' '}
-            <Link href="/graph-theory" className="text-module hover:underline">
+            <ModuleLink href="/graph-theory">
               Graph Theory
-            </Link>{' '}
+            </ModuleLink>{' '}
             for colouring. Deciding whether a graph can be coloured with k colours is NP-complete, and the real problem covered
             thousands of stations with interference rules that vary from pair to pair and channel to channel. Every price change
             needed a fresh feasibility check, one after another. Kevin Leyton-Brown, Milgrom and Segal describe the purpose-built

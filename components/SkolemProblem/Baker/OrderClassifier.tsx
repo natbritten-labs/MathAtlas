@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat } from '@/components/shared/DemoControls';
 import { Key, Legend } from '@/components/Mechanics/Rotation/shared';
 import { cn } from '@/lib/utils';
@@ -184,9 +184,9 @@ function ClassifierCallout({ c }: { c: Classification }) {
       return (
         <DemoCallout tone="emerald">
           One real root outgrows the rest, so past N the sequence cannot vanish and a search below N finds every zero. No deep theorem needed: see{' '}
-          <Link href="/skolem-problem/dominant-roots" className="text-module hover:underline">
+          <ModuleLink href="/skolem-problem/dominant-roots">
             Dominant Roots
-          </Link>
+          </ModuleLink>
           .
         </DemoCallout>
       );
@@ -230,9 +230,9 @@ function ClassifierCallout({ c }: { c: Classification }) {
           This is the configuration no known method handles: two conjugate pairs on one circle, a smaller root, and no prime where two or fewer roots dominate. The
           dominant part is a sum of two cosines and can vanish along a whole curve, not at isolated angles, so Baker’s theorem has nothing to bound. Its zeros can
           often still be certified one sequence at a time; what is missing is a method that always works. See{' '}
-          <Link href="/skolem-problem/the-order-five-wall" className="text-module hover:underline">
+          <ModuleLink href="/skolem-problem/the-order-five-wall">
             The Order-Five Wall
-          </Link>
+          </ModuleLink>
           .
         </DemoCallout>
       );

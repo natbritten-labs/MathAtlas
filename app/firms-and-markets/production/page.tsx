@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { FirmsAndMarketsPageLayout } from '@/components/FirmsAndMarkets/FirmsAndMarketsPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -93,7 +93,7 @@ export default function ProductionPage() {
             the 1760s, and in 1815 David Ricardo, Thomas Malthus and Edward West each built a theory of land rent on it.
           </p>
           <p>
-            See also: <Link href="/differential-calculus" className="text-module hover:underline">Differential Calculus</Link>{' '}
+            See also: <ModuleLink href="/differential-calculus">Differential Calculus</ModuleLink>{' '}
             for derivatives as slopes of tangent lines.
           </p>
         </DeepDive>

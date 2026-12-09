@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { ConsumerChoicePageLayout } from '@/components/ConsumerChoice/ConsumerChoicePageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -54,7 +54,7 @@ export default function DerivingDemandPage() {
           </p>
           <p>
             The <em>law of demand</em>, that demand curves slope down, is not a theorem: a 
-            <Link href="/consumer-choice/income-and-substitution" className="text-module hover:underline">Giffen good</Link> breaks it. What is a theorem is that compensated demand slopes down, and that ordinary demand does too for
+            <ModuleLink href="/consumer-choice/income-and-substitution">Giffen good</ModuleLink> breaks it. What is a theorem is that compensated demand slopes down, and that ordinary demand does too for
             every normal good.
           </p>
         </DeepDive>
@@ -131,13 +131,13 @@ export default function DerivingDemandPage() {
 
       <p className="mt-10 text-sm text-muted-foreground">
         See also:{' '}
-        <Link href="/supply-and-demand" className="text-module hover:underline">
+        <ModuleLink href="/supply-and-demand">
           Supply and Demand
-        </Link>{' '}
+        </ModuleLink>{' '}
         for what market demand meets on the other side, and{' '}
-        <Link href="/firms-and-markets" className="text-module hover:underline">
+        <ModuleLink href="/firms-and-markets">
           Firms and Markets
-        </Link>{' '}
+        </ModuleLink>{' '}
         for how sellers respond to the demand curve they face.
       </p>
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { BubblesAndPanicsPageLayout } from '@/components/BubblesAndPanics/BubblesAndPanicsPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -139,7 +139,7 @@ export default function BankRunsPage() {
             The mechanism was the one Diamond and Dybvig described, running at the speed of a phone.
           </p>
           <p>
-            See also: <Link href="/game-theory/payoff-matrices" className="text-module hover:underline">Payoff Matrices</Link> in
+            See also: <ModuleLink href="/game-theory/payoff-matrices">Payoff Matrices</ModuleLink> in
             the Game Theory module, for coordination games with more than one equilibrium.
           </p>
         </DeepDive>

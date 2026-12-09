@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { LemonsAndSignalsPageLayout } from '@/components/LemonsAndSignals/LemonsAndSignalsPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -19,7 +19,7 @@ export default function SignalingPage() {
     <LemonsAndSignalsPageLayout slug="signaling">
       <PageHeader title="Signaling" theme="orange">
         <p>
-          In <Link href="/lemons-and-signals/market-for-lemons" className="text-module hover:underline">the market for lemons</Link>, the good cars
+          In <ModuleLink href="/lemons-and-signals/market-for-lemons">the market for lemons</ModuleLink>, the good cars
           had no way to stand out. Here the informed side fights back. An able worker can’t simply
           announce her ability (anyone can say that), but she can do something that would be too expensive for a less able worker
           to copy. A signal is believed because it is costly, and costlier to fake.
@@ -130,9 +130,9 @@ export default function SignalingPage() {
             gains by setting herself apart. Signaling can be individually rational and collectively wasteful.
           </p>
           <p>
-            See also: <Link href="/game-theory/nash-equilibrium" className="text-module hover:underline">Nash Equilibrium</Link>{' '}
+            See also: <ModuleLink href="/game-theory/nash-equilibrium">Nash Equilibrium</ModuleLink>{' '}
             in the Game Theory module and{' '}
-            <Link href="/probability/bayes-theorem" className="text-module hover:underline">Bayes’ Theorem</Link> for how beliefs
+            <ModuleLink href="/probability/bayes-theorem">Bayes’ Theorem</ModuleLink> for how beliefs
             are updated.
           </p>
         </DeepDive>

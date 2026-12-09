@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { AuctionsAndMarketDesignPageLayout } from '@/components/AuctionsAndMarketDesign/AuctionsAndMarketDesignPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -53,9 +53,9 @@ export default function RevenueEquivalencePage() {
           <p>
             Equal means do not mean equal risks. First-price revenue is the winner’s shaded bid, which varies much less than the second-highest
             value, so a risk-averse seller would prefer it. The auctions lesson in{' '}
-            <Link href="/game-theory/auctions" className="text-module hover:underline">
+            <ModuleLink href="/game-theory/auctions">
               Game Theory
-            </Link>{' '}
+            </ModuleLink>{' '}
             shows the four averages on a single run; here each format draws its own bidders, and the next two demos break the theorem.
           </p>
         </DeepDive>
@@ -91,9 +91,9 @@ export default function RevenueEquivalencePage() {
             Other assumptions matter too. When values are correlated, or the item has a common value, Paul Milgrom and Robert Weber (1982)
             showed that the English auction earns more than the second-price auction, which earns more than the first-price: the more a format
             reveals about others’ information, the less the winner fears overpaying. See{' '}
-            <Link href="/auctions-and-market-design/winners-curse" className="text-module hover:underline">
+            <ModuleLink href="/auctions-and-market-design/winners-curse">
               The Winner’s Curse
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>

@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { AbcConjecturePageLayout } from '@/components/AbcConjecture/AbcConjecturePageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -47,21 +47,21 @@ export default function APlusBEqualsCPage() {
             <strong>The abc conjecture.</strong> For every ε &gt; 0 there are only finitely many abc triples with c &gt; rad(abc)<sup>1+ε</sup>.
             Equivalently, for every ε &gt; 0 there is a constant K<sub>ε</sub> with c &lt; K<sub>ε</sub>·rad(abc)<sup>1+ε</sup> for all triples. The ε
             cannot be removed: the lesson{' '}
-            <Link href="/abc-conjecture/infinitely-many-hits" className="text-module hover:underline">
+            <ModuleLink href="/abc-conjecture/infinitely-many-hits">
               Infinitely Many Hits
-            </Link>{' '}
+            </ModuleLink>{' '}
             builds triples where c/rad(abc) is as large as you like.
           </p>
           <p>
             The two found it from different directions: Oesterlé from Szpiro’s conjecture about elliptic curves (see{' '}
-            <Link href="/abc-conjecture/szpiro-and-the-frey-curve" className="text-module hover:underline">
+            <ModuleLink href="/abc-conjecture/szpiro-and-the-frey-curve">
               Szpiro and the Frey Curve
-            </Link>
+            </ModuleLink>
             ), and Masser from the analogy with polynomials, where the statement had already been proved, by Stothers in 1981 and independently by Mason
             in 1983. That theorem is the model for everything: see{' '}
-            <Link href="/abc-conjecture/polynomials-mason-stothers" className="text-module hover:underline">
+            <ModuleLink href="/abc-conjecture/polynomials-mason-stothers">
               The Theorem for Polynomials
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -88,9 +88,9 @@ export default function APlusBEqualsCPage() {
           <p>
             The abc conjecture is a far stronger, uniform version. It does not fix the primes. It says that whatever primes appear, their product cannot be
             much smaller than c, except finitely often for each ε. The best unconditional results, which come from Baker’s method, are much weaker: see{' '}
-            <Link href="/abc-conjecture/what-is-proved" className="text-module hover:underline">
+            <ModuleLink href="/abc-conjecture/what-is-proved">
               What Is Proved
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -116,9 +116,9 @@ export default function APlusBEqualsCPage() {
           </p>
           <p>
             Hits exist in every range (there are 14,482,065 of them with c below 10¹⁸), but they are a vanishing proportion of all triples. The lesson{' '}
-            <Link href="/abc-conjecture/almost-always-true" className="text-module hover:underline">
+            <ModuleLink href="/abc-conjecture/almost-always-true">
               Almost Always True
-            </Link>{' '}
+            </ModuleLink>{' '}
             counts how rare the extreme ones are.
           </p>
         </DeepDive>
@@ -133,13 +133,13 @@ export default function APlusBEqualsCPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/abc-conjecture/the-radical" className="text-module hover:underline">
+          <ModuleLink href="/abc-conjecture/the-radical">
             The Radical
-          </Link>{' '}
+          </ModuleLink>{' '}
           for rad(n) itself,{' '}
-          <Link href="/abc-conjecture/quality-and-hits" className="text-module hover:underline">
+          <ModuleLink href="/abc-conjecture/quality-and-hits">
             Quality and Hits
-          </Link>{' '}
+          </ModuleLink>{' '}
           for measuring how good a triple is, and the Number Theory module for primes and factoring.
         </p>
       </SummaryCard>

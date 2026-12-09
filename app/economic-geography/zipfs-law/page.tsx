@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { EconomicGeographyPageLayout } from '@/components/EconomicGeography/EconomicGeographyPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -94,13 +94,13 @@ export default function ZipfsLawPage() {
           </p>
           <p>
             See also:{' '}
-            <Link href="/emergent-economies/the-yard-sale" className="text-module hover:underline">
+            <ModuleLink href="/emergent-economies/the-yard-sale">
               Wealth from Coin Flips
-            </Link>{' '}
+            </ModuleLink>{' '}
             for inequality from proportional randomness, and{' '}
-            <Link href="/probability/random-walks" className="text-module hover:underline">
+            <ModuleLink href="/probability/random-walks">
               Random Walks
-            </Link>{' '}
+            </ModuleLink>{' '}
             in the Probability module.
           </p>
         </DeepDive>
@@ -137,9 +137,9 @@ export default function ZipfsLawPage() {
           </p>
           <p>
             See also:{' '}
-            <Link href="/fractals" className="text-module hover:underline">
+            <ModuleLink href="/fractals">
               Fractals
-            </Link>{' '}
+            </ModuleLink>{' '}
             for other power laws and the self-similarity they imply.
           </p>
         </DeepDive>

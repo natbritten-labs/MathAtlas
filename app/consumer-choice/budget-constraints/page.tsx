@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { ConsumerChoicePageLayout } from '@/components/ConsumerChoice/ConsumerChoicePageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -142,9 +142,9 @@ export default function BudgetConstraintsPage() {
 
       <p className="mt-10 text-sm text-muted-foreground">
         See also:{' '}
-        <Link href="/supply-and-demand" className="text-module hover:underline">
+        <ModuleLink href="/supply-and-demand">
           Supply and Demand
-        </Link>{' '}
+        </ModuleLink>{' '}
         for where the prices on these axes come from.
       </p>
 

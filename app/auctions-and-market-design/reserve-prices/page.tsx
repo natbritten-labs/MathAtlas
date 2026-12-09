@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { AuctionsAndMarketDesignPageLayout } from '@/components/AuctionsAndMarketDesign/AuctionsAndMarketDesignPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -92,9 +92,9 @@ export default function ReservePricesPage() {
             the result in the demo that the optimal auction sometimes sells to the lower value. Myerson shared the 2007 Nobel
             Memorial Prize with Leonid Hurwicz and Eric Maskin “for having laid the foundations of mechanism design theory”.
             See{' '}
-            <Link href="/auctions-and-market-design/mechanism-design" className="text-module hover:underline">
+            <ModuleLink href="/auctions-and-market-design/mechanism-design">
               Mechanism Design
-            </Link>{' '}
+            </ModuleLink>{' '}
             for the revelation principle that his proof rests on.
           </p>
         </DeepDive>
@@ -142,9 +142,9 @@ export default function ReservePricesPage() {
           <li>With unequal bidders the optimal auction handicaps the strong and sometimes sells to the lower value.</li>
           <li>
             One more bidder is worth more than any reserve (Bulow and Klemperer). See also{' '}
-            <Link href="/game-theory/auctions" className="text-module hover:underline">
+            <ModuleLink href="/game-theory/auctions">
               Auctions as Games
-            </Link>{' '}
+            </ModuleLink>{' '}
             in Game Theory.
           </li>
         </ul>

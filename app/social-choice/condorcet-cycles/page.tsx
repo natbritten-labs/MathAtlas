@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { SocialChoicePageLayout } from '@/components/SocialChoice/SocialChoicePageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -118,7 +118,7 @@ export default function CondorcetCyclesPage() {
             ranked-choice public elections, find Condorcet winners in the great majority of cases, but not in all of them.
           </p>
           <p>
-            See also: <Link href="/probability/monte-carlo" className="text-module hover:underline">Monte Carlo Methods</Link> in the
+            See also: <ModuleLink href="/probability/monte-carlo">Monte Carlo Methods</ModuleLink> in the
             Probability module.
           </p>
         </DeepDive>

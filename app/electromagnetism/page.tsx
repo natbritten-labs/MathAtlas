@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import {
   ELECTROMAGNETISM_PAGES,
@@ -43,9 +44,9 @@ export default function ElectromagnetismOverview() {
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}
-        <Link href="/fourier" className="text-module hover:underline">
+        <ModuleLink href="/fourier">
           Fourier Analysis
-        </Link>
+        </ModuleLink>
         {' '}for plane-wave solutions and spectral methods,{' '}
         <Link href="/differential-geometry" className="text-teal-600 dark:text-teal-400 hover:underline">
           Differential Geometry

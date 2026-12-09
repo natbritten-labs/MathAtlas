@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat } from '@/components/shared/DemoControls';
 import { Key, Legend } from '@/components/Mechanics/Rotation/shared';
 import { log10Abs } from '@/lib/skolem/bigint';
@@ -183,9 +183,9 @@ function DominantCallout({ a, zeros, unconfirmed, searched }: { a: DominantAnaly
         Here a complex pair λ, λ̄ ties for the largest modulus. Their parts have the same size and combine to 2|c||λ|ⁿcos(nθ + φ), which keeps passing through
         zero, so no threshold of this kind exists: the cosine can come close to 0 and let the rest cancel what is left. Deciding this case needs Baker’s theorem:
         see{' '}
-        <Link href="/skolem-problem/orders-up-to-four" className="text-module hover:underline">
+        <ModuleLink href="/skolem-problem/orders-up-to-four">
           Orders Up to Four
-        </Link>
+        </ModuleLink>
         .
       </DemoCallout>
     );
@@ -195,9 +195,9 @@ function DominantCallout({ a, zeros, unconfirmed, searched }: { a: DominantAnaly
       <DemoCallout tone="violet">
         {a.dominant.length} roots share the largest modulus, so no single part outgrows the others. If two of them are λ and −λ, or differ by another root of
         unity, the sequence is degenerate and splits into subsequences (see{' '}
-        <Link href="/skolem-problem/zeros-in-progressions" className="text-module hover:underline">
+        <ModuleLink href="/skolem-problem/zeros-in-progressions">
           Zeros in Progressions
-        </Link>
+        </ModuleLink>
         ); otherwise the tie is the hard case.
       </DemoCallout>
     );

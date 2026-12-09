@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { TwinPrimesPageLayout } from '@/components/TwinPrimes/TwinPrimesPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -79,9 +79,9 @@ export default function GapsLargeAndSmallPage() {
           </p>
           <p>
             Maynard’s sieve, built to find primes close together, turned out to find long stretches without primes as well; see{' '}
-            <Link href="/twin-primes/maynard-tao-and-polymath" className="text-module hover:underline">
+            <ModuleLink href="/twin-primes/maynard-tao-and-polymath">
               Maynard, Tao and Polymath
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -104,9 +104,9 @@ export default function GapsLargeAndSmallPage() {
             Cramér’s model captures the prime number theorem and nothing else. It treats “n is prime” as independent coin tosses, so it allows two
             consecutive numbers to be prime, and it treats n and n + 2 as independent when in fact if n is odd, so is n + 2, and if 3 does not divide n,
             it may divide n + 2. Correcting for each small prime turns the model’s x/(log x)² twins into Hardy and Littlewood’s 2C₂·x/(log x)²; see{' '}
-            <Link href="/twin-primes/the-twin-prime-constant" className="text-module hover:underline">
+            <ModuleLink href="/twin-primes/the-twin-prime-constant">
               The Twin Prime Constant
-            </Link>
+            </ModuleLink>
             .
           </p>
           <p>
@@ -126,17 +126,17 @@ export default function GapsLargeAndSmallPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/twin-primes/pairs-of-primes" className="text-module hover:underline">
+          <ModuleLink href="/twin-primes/pairs-of-primes">
             Pairs of Primes
-          </Link>{' '}
+          </ModuleLink>{' '}
           for why gaps are even,{' '}
-          <Link href="/twin-primes/counting-twins" className="text-module hover:underline">
+          <ModuleLink href="/twin-primes/counting-twins">
             Counting Twins
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the smallest gap counted, and{' '}
-          <Link href="/number-theory/prime-distribution" className="text-module hover:underline">
+          <ModuleLink href="/number-theory/prime-distribution">
             Prime Distribution
-          </Link>{' '}
+          </ModuleLink>{' '}
           in Number Theory for the prime number theorem.
         </p>
       </SummaryCard>

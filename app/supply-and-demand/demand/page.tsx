@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { SupplyAndDemandPageLayout } from '@/components/SupplyAndDemand/SupplyAndDemandPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -54,9 +54,9 @@ export default function DemandPage() {
             The <em>law of demand</em> says that, other things equal, quantity demanded falls as the price rises. The
             staircase makes it nearly automatic: a lower price can only add buyers whose values lie between the old price
             and the new one. For a single person buying many units there are two further reasons, studied in{' '}
-            <Link href="/consumer-choice" className="text-module hover:underline">
+            <ModuleLink href="/consumer-choice">
               Consumer Choice
-            </Link>
+            </ModuleLink>
             : the <em>substitution effect</em> (the good is now cheap compared with alternatives) and the{' '}
             <em>income effect</em> (the same money now buys more).
           </p>
@@ -160,9 +160,9 @@ export default function DemandPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/consumer-choice" className="text-module hover:underline">
+          <ModuleLink href="/consumer-choice">
             Consumer Choice
-          </Link>{' '}
+          </ModuleLink>{' '}
           for how a single buyer’s demand comes out of a budget and preferences.
         </p>
       </SummaryCard>

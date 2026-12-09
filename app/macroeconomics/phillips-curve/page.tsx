@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { MacroeconomicsPageLayout } from '@/components/Macroeconomics/MacroeconomicsPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -117,13 +117,13 @@ export default function PhillipsCurvePage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/cycles-and-chaos" className="text-module hover:underline">
+          <ModuleLink href="/cycles-and-chaos">
             Cycles and Chaos
-          </Link>{' '}
+          </ModuleLink>{' '}
           for Phillips’s hydraulic computer, and{' '}
-          <Link href="/macroeconomics/expectations-and-credibility" className="text-module hover:underline">
+          <ModuleLink href="/macroeconomics/expectations-and-credibility">
             Expectations and Credibility
-          </Link>{' '}
+          </ModuleLink>{' '}
           for how a central bank anchors expectations.
         </p>
       </SummaryCard>

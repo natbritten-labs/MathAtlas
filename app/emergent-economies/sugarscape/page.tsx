@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { EmergentEconomiesPageLayout } from '@/components/EmergentEconomies/EmergentEconomiesPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -60,7 +60,7 @@ export default function SugarscapePage() {
             how a population of simple, autonomous agents could grow it. “If you didn’t grow it, you didn’t explain it.”
           </p>
           <p>
-            See also: <Link href="/game-theory/evolutionary" className="text-module hover:underline">Evolutionary Game Theory</Link>,
+            See also: <ModuleLink href="/game-theory/evolutionary">Evolutionary Game Theory</ModuleLink>,
             where strategies spread or die out according to how well they do.
           </p>
         </DeepDive>
@@ -143,7 +143,7 @@ export default function SugarscapePage() {
             are now used for epidemics, traffic and housing markets.
           </p>
           <p>
-            See also: <Link href="/supply-and-demand/equilibrium" className="text-module hover:underline">Market Equilibrium</Link>{' '}
+            See also: <ModuleLink href="/supply-and-demand/equilibrium">Market Equilibrium</ModuleLink>{' '}
             in the Supply and Demand module, for the price an auctioneer would call.
           </p>
         </DeepDive>

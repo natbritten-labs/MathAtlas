@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { AbcConjecturePageLayout } from '@/components/AbcConjecture/AbcConjecturePageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -76,9 +76,9 @@ export default function PowersSideBySidePage() {
             Noam Elkies found x = 5853886516781223 with x³ − y² = 1641843, about 46.6 times smaller than √x, by lattice reduction (published
             in the proceedings of ANTS IV, 2000). The demo recomputes it with BigInt arithmetic. The polynomial version is a theorem:
             Davenport proved in 1965 that deg(f³ − g²) ≥ ½ deg f + 1 for polynomials with f³ ≠ g², a consequence of Mason–Stothers in{' '}
-            <Link href="/abc-conjecture/polynomials-mason-stothers" className="text-module hover:underline">
+            <ModuleLink href="/abc-conjecture/polynomials-mason-stothers">
               The Theorem for Polynomials
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -108,9 +108,9 @@ export default function PowersSideBySidePage() {
             most √(n² − 1)·√n, less than n<sup>3/2</sup>, so its quality is above 4/3. Erdős conjectured that no three consecutive powerful
             numbers exist; abc implies there are at most finitely many. The same reasoning makes abc predict that runs of consecutive numbers
             divisible by high powers are short, a theme continued in{' '}
-            <Link href="/abc-conjecture/wieferich-and-other-consequences" className="text-module hover:underline">
+            <ModuleLink href="/abc-conjecture/wieferich-and-other-consequences">
               Wieferich and Other Consequences
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -125,17 +125,17 @@ export default function PowersSideBySidePage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/abc-conjecture/the-radical" className="text-module hover:underline">
+          <ModuleLink href="/abc-conjecture/the-radical">
             The Radical
-          </Link>{' '}
+          </ModuleLink>{' '}
           for powerful numbers and their count,{' '}
-          <Link href="/abc-conjecture/fermat-from-abc" className="text-module hover:underline">
+          <ModuleLink href="/abc-conjecture/fermat-from-abc">
             Fermat from abc
-          </Link>{' '}
+          </ModuleLink>{' '}
           for sums of powers, and the{' '}
-          <Link href="/number-theory" className="text-module hover:underline">
+          <ModuleLink href="/number-theory">
             Number Theory
-          </Link>{' '}
+          </ModuleLink>{' '}
           module for Pell’s equation.
         </p>
       </SummaryCard>

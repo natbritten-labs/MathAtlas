@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { AbcConjecturePageLayout } from '@/components/AbcConjecture/AbcConjecturePageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -51,13 +51,13 @@ export default function FermatFromAbcPage() {
             The catch is the word explicit. The conjecture as stated asserts that some constant K(ε) exists without saying how large it is,
             and a proof that gives no bound on K gives no bound on z. Wiles’s theorem, by contrast, covers every exponent. For the real proof,
             through the Frey curve and the modularity theorem, see{' '}
-            <Link href="/langlands-program/modularity" className="text-module hover:underline">
+            <ModuleLink href="/langlands-program/modularity">
               The Modularity Theorem
-            </Link>{' '}
+            </ModuleLink>{' '}
             in the Langlands Program module, and{' '}
-            <Link href="/abc-conjecture/szpiro-and-the-frey-curve" className="text-module hover:underline">
+            <ModuleLink href="/abc-conjecture/szpiro-and-the-frey-curve">
               Szpiro and the Frey Curve
-            </Link>{' '}
+            </ModuleLink>{' '}
             for the curve itself.
           </p>
         </DeepDive>
@@ -88,9 +88,9 @@ export default function FermatFromAbcPage() {
             Andrew Beal’s prize for a proof or counterexample, held by the American Mathematical Society, stands at one million dollars.
             Catalan’s equation x<sup>p</sup> − y<sup>q</sup> = 1 is the case with 1 on one side, and Mihăilescu’s theorem says its only solution
             is 3² − 2³ = 1; see{' '}
-            <Link href="/abc-conjecture/powers-side-by-side" className="text-module hover:underline">
+            <ModuleLink href="/abc-conjecture/powers-side-by-side">
               Powers Side by Side
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -117,9 +117,9 @@ export default function FermatFromAbcPage() {
           <p>
             A search can never prove finiteness. What it shows is how rare these coincidences are: every solution is an abc triple of
             quality above 1, and the hit counts in{' '}
-            <Link href="/abc-conjecture/hunting-for-triples" className="text-module hover:underline">
+            <ModuleLink href="/abc-conjecture/hunting-for-triples">
               Hunting for Triples
-            </Link>{' '}
+            </ModuleLink>{' '}
             show how thin even quality 1.05 becomes.
           </p>
         </DeepDive>
@@ -134,13 +134,13 @@ export default function FermatFromAbcPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/abc-conjecture/polynomials-mason-stothers" className="text-module hover:underline">
+          <ModuleLink href="/abc-conjecture/polynomials-mason-stothers">
             The Theorem for Polynomials
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the same argument with polynomials, where it is a theorem, and the{' '}
-          <Link href="/langlands-program/modularity" className="text-module hover:underline">
+          <ModuleLink href="/langlands-program/modularity">
             Langlands Program
-          </Link>{' '}
+          </ModuleLink>{' '}
           module for how Fermat’s Last Theorem was actually proved.
         </p>
       </SummaryCard>

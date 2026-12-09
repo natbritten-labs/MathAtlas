@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat } from '@/components/shared/DemoControls';
 import { Key, Legend } from '@/components/Mechanics/Rotation/shared';
 import { exampleById } from '@/lib/skolem/data';
@@ -197,9 +197,9 @@ function RaceCallout({ draws, gaps, undecided, total }: { draws: number; gaps: n
       Of {total} sequences, {total - undecided} have one real root strictly largest and are decided by a threshold; for {tight} of the {gaps.length} with zeros, N is
       exactly one past the last zero. The other {undecided} have a tie at the top, usually a complex pair, and the threshold method says nothing about them. That
       case needs a lower bound for how close nθ + φ can come to an odd multiple of π/2: see{' '}
-      <Link href="/skolem-problem/orders-up-to-four" className="text-module hover:underline">
+      <ModuleLink href="/skolem-problem/orders-up-to-four">
         Orders Up to Four
-      </Link>
+      </ModuleLink>
       .
     </DemoCallout>
   );

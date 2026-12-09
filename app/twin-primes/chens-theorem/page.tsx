@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { TwinPrimesPageLayout } from '@/components/TwinPrimes/TwinPrimesPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -66,9 +66,9 @@ export default function ChensTheoremPage() {
         <DeepDive title="How Chen got around parity" accentColor="purple">
           <p>
             By{' '}
-            <Link href="/twin-primes/the-parity-problem" className="text-module hover:underline">
+            <ModuleLink href="/twin-primes/the-parity-problem">
               The Parity Problem
-            </Link>
+            </ModuleLink>
             , a sieve cannot tell p + 2 with one prime factor from p + 2 with two, so it cannot isolate the twins. Chen does not try to: he counts primes
             p for which p + 2 has no prime factor below a small power of p and at most two prime factors in all, and the parity barrier does not forbid a lower bound for a set
             that mixes one and two factors.
@@ -97,9 +97,9 @@ export default function ChensTheoremPage() {
           <p>
             The twin prime conjecture is the claim that the purple bar never drops to zero: that among the primes up to x, a positive fraction of about
             1.32/log x have p + 2 prime as well, as the Hardy–Littlewood prediction in{' '}
-            <Link href="/twin-primes/counting-twins" className="text-module hover:underline">
+            <ModuleLink href="/twin-primes/counting-twins">
               Counting Twins
-            </Link>{' '}
+            </ModuleLink>{' '}
             says. Chen’s theorem proves that the purple and emerald bars together stay above a fixed multiple of 1/log x. Both bars shrink as x grows,
             purple faster, because the typical number of prime factors creeps up like log log x.
           </p>
@@ -115,17 +115,17 @@ export default function ChensTheoremPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/twin-primes/the-parity-problem" className="text-module hover:underline">
+          <ModuleLink href="/twin-primes/the-parity-problem">
             The Parity Problem
-          </Link>{' '}
+          </ModuleLink>{' '}
           for why one factor is out of reach,{' '}
-          <Link href="/twin-primes/sieving-for-twins" className="text-module hover:underline">
+          <ModuleLink href="/twin-primes/sieving-for-twins">
             Sieving for Twins
-          </Link>{' '}
+          </ModuleLink>{' '}
           for Brun’s sieve, which Chen’s descends from, and{' '}
-          <Link href="/twin-primes/gpy-and-zhang" className="text-module hover:underline">
+          <ModuleLink href="/twin-primes/gpy-and-zhang">
             GPY and Zhang
-          </Link>{' '}
+          </ModuleLink>{' '}
           for a different road that proves bounded gaps.
         </p>
       </SummaryCard>

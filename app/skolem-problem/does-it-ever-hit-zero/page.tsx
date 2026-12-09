@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { SkolemProblemPageLayout } from '@/components/SkolemProblem/SkolemProblemPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -52,22 +52,22 @@ export default function DoesItEverHitZeroPage() {
           <p>
             The Skolem problem asks for an algorithm that takes the coefficients and starting values and decides whether some term is zero. It is named after
             Thoralf Skolem, whose 1934 theorem describes what the zeros look like (see{' '}
-            <Link href="/skolem-problem/zeros-in-progressions" className="text-module hover:underline">
+            <ModuleLink href="/skolem-problem/zeros-in-progressions">
               Zeros in Progressions
-            </Link>
+            </ModuleLink>
             ). The problem is decidable for order at most 4, a result proved independently by Maurice Mignotte, Tarlok Shorey and Robert Tijdeman (1984) and by
             Nikolai Vereshchagin (1985); see{' '}
-            <Link href="/skolem-problem/orders-up-to-four" className="text-module hover:underline">
+            <ModuleLink href="/skolem-problem/orders-up-to-four">
               Orders Up to Four
-            </Link>
+            </ModuleLink>
             . From order 5 it is open, even for integer sequences.
           </p>
           <p>
             Terence Tao, writing about it on his blog on 25 May 2007, put it this way: “It is faintly outrageous that this problem is still open; it is saying that we
             do not know how to decide the halting problem even for ‘linear’ automata!” For the halting problem itself, which no algorithm can decide, see{' '}
-            <Link href="/computational-complexity" className="text-module hover:underline">
+            <ModuleLink href="/computational-complexity">
               Computational Complexity
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -128,9 +128,9 @@ export default function DoesItEverHitZeroPage() {
             sequences (no repeated characteristic roots): if there is no zero at any integer n, negative ones included, some modulus coprime to the last
             coefficient proves it. Repeated roots really are an exception: (2n + 1)·2ⁿ is never zero, yet no such modulus works. The conjecture, now called the exponential local–global principle, is one of the two hypotheses
             behind the algorithm in{' '}
-            <Link href="/skolem-problem/skolem-meets-schanuel" className="text-module hover:underline">
+            <ModuleLink href="/skolem-problem/skolem-meets-schanuel">
               Skolem Meets Schanuel
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -145,17 +145,17 @@ export default function DoesItEverHitZeroPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/skolem-problem/linear-recurrences" className="text-module hover:underline">
+          <ModuleLink href="/skolem-problem/linear-recurrences">
             Linear Recurrences
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the closed form behind the swings,{' '}
-          <Link href="/skolem-problem/counting-zeros" className="text-module hover:underline">
+          <ModuleLink href="/skolem-problem/counting-zeros">
             Counting Zeros
-          </Link>{' '}
+          </ModuleLink>{' '}
           for why Berstel’s sequence stops at six zeros, and{' '}
-          <Link href="/number-theory" className="text-module hover:underline">
+          <ModuleLink href="/number-theory">
             Number Theory
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the Fibonacci numbers.
         </p>
       </SummaryCard>

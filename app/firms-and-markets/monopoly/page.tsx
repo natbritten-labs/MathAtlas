@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { FirmsAndMarketsPageLayout } from '@/components/FirmsAndMarkets/FirmsAndMarketsPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -93,7 +93,7 @@ export default function MonopolyPage() {
             its deadweight loss in exchange for the incentive to invent.
           </p>
           <p>
-            See also: <Link href="/supply-and-demand" className="text-module hover:underline">Supply and Demand</Link>{' '}
+            See also: <ModuleLink href="/supply-and-demand">Supply and Demand</ModuleLink>{' '}
             for consumer and producer surplus in competitive markets.
           </p>
         </DeepDive>

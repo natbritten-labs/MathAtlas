@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { EconomicGeographyPageLayout } from '@/components/EconomicGeography/EconomicGeographyPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -114,9 +114,9 @@ export default function GravityOfTradePage() {
           </p>
           <p>
             See also:{' '}
-            <Link href="/economic-geography/core-and-periphery" className="text-module hover:underline">
+            <ModuleLink href="/economic-geography/core-and-periphery">
               Core and Periphery
-            </Link>{' '}
+            </ModuleLink>{' '}
             for what falling transport costs do to where industry locates.
           </p>
         </DeepDive>

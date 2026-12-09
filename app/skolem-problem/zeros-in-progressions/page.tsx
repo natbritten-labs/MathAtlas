@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { SkolemProblemPageLayout } from '@/components/SkolemProblem/SkolemProblemPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -79,18 +79,18 @@ export default function ZerosInProgressionsPage() {
             Skolem’s proof (1934, for rational sequences), Mahler’s (1935) and Lech’s (1953) all use the same idea, Skolem’s p-adic method: on each residue class the
             sequence extends to an analytic function of a p-adic variable, and a nonzero analytic function has only finitely many zeros in a compact set. That
             argument is computed live in{' '}
-            <Link href="/skolem-problem/the-p-adic-proof" className="text-module hover:underline">
+            <ModuleLink href="/skolem-problem/the-p-adic-proof">
               The p-adic Proof
-            </Link>
+            </ModuleLink>
             . It bounds how many zeros each class can hold, but not where they are, which is why the finite part cannot be computed. Terence Tao called it one of the
             simplest results he knew of whose proof gives no effective bound.
           </p>
           <p>
             The progressions themselves are effective: L and the vanishing classes can be computed, as the demo does. A uniform count of the finite part, depending
             only on the order, came much later (Schmidt, 1999; Evertse, Schlickewei and Schmidt, 2002); see{' '}
-            <Link href="/skolem-problem/counting-zeros" className="text-module hover:underline">
+            <ModuleLink href="/skolem-problem/counting-zeros">
               Counting Zeros
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -132,17 +132,17 @@ export default function ZerosInProgressionsPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/skolem-problem/the-p-adic-proof" className="text-module hover:underline">
+          <ModuleLink href="/skolem-problem/the-p-adic-proof">
             The p-adic Proof
-          </Link>{' '}
+          </ModuleLink>{' '}
           for why the theorem is true,{' '}
-          <Link href="/skolem-problem/counting-zeros" className="text-module hover:underline">
+          <ModuleLink href="/skolem-problem/counting-zeros">
             Counting Zeros
-          </Link>{' '}
+          </ModuleLink>{' '}
           for how large the finite set can be, and{' '}
-          <Link href="/p-adic-numbers" className="text-module hover:underline">
+          <ModuleLink href="/p-adic-numbers">
             p-adic Numbers
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the numbers in the proof.
         </p>
       </SummaryCard>

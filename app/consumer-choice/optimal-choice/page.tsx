@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { ConsumerChoicePageLayout } from '@/components/ConsumerChoice/ConsumerChoicePageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -133,13 +133,13 @@ export default function OptimalChoicePage() {
 
       <p className="mt-10 text-sm text-muted-foreground">
         See also:{' '}
-        <Link href="/optimization/constrained-optimization" className="text-module hover:underline">
+        <ModuleLink href="/optimization/constrained-optimization">
           Constrained Optimization
-        </Link>{' '}
+        </ModuleLink>{' '}
         and{' '}
-        <Link href="/vector-calculus/gradients-and-optimization" className="text-module hover:underline">
+        <ModuleLink href="/vector-calculus/gradients-and-optimization">
           Gradients and Optimization
-        </Link>{' '}
+        </ModuleLink>{' '}
         for Lagrange multipliers and the KKT conditions in general.
       </p>
 

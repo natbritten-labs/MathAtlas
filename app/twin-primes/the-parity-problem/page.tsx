@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { TwinPrimesPageLayout } from '@/components/TwinPrimes/TwinPrimesPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -122,17 +122,17 @@ export default function ParityProblemPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/twin-primes/sieving-for-twins" className="text-module hover:underline">
+          <ModuleLink href="/twin-primes/sieving-for-twins">
             Sieving for Twins
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the sieves themselves,{' '}
-          <Link href="/twin-primes/chens-theorem" className="text-module hover:underline">
+          <ModuleLink href="/twin-primes/chens-theorem">
             Chen’s Theorem
-          </Link>{' '}
+          </ModuleLink>{' '}
           for how close one can get despite parity, and{' '}
-          <Link href="/twin-primes/where-it-stands" className="text-module hover:underline">
+          <ModuleLink href="/twin-primes/where-it-stands">
             Where It Stands
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the conditional bounds of 12 and 6.
         </p>
       </SummaryCard>

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import {
   LOGIC_PAGES,
@@ -44,9 +45,9 @@ export default function LogicOverview() {
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}
-        <Link href="/set-theory" className="text-module hover:underline">
+        <ModuleLink href="/set-theory">
           Set Theory
-        </Link>
+        </ModuleLink>
         {' '}for the foundational structures formal logic reasons about,{' '}
         <Link href="/model-theory" className="text-emerald-600 dark:text-emerald-400 hover:underline">
           Model Theory

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { MacroeconomicsIcon } from '@/components/shared/ModuleIcons';
@@ -59,21 +59,21 @@ export default function MacroeconomicsOverview() {
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}
-        <Link href="/cycles-and-chaos" className="text-module hover:underline">
+        <ModuleLink href="/cycles-and-chaos">
           Cycles and Chaos
-        </Link>{' '}
+        </ModuleLink>{' '}
         for the multiplier–accelerator, the babysitting co-op and the Phillips machine,{' '}
-        <Link href="/bubbles-and-panics" className="text-module hover:underline">
+        <ModuleLink href="/bubbles-and-panics">
           Bubbles and Panics
-        </Link>{' '}
+        </ModuleLink>{' '}
         for bank runs and financial contagion,{' '}
-        <Link href="/statistics" className="text-module hover:underline">
+        <ModuleLink href="/statistics">
           Statistics
-        </Link>{' '}
+        </ModuleLink>{' '}
         for the regression behind Okun’s law and the Phillips curve, and{' '}
-        <Link href="/supply-and-demand" className="text-module hover:underline">
+        <ModuleLink href="/supply-and-demand">
           Supply and Demand
-        </Link>{' '}
+        </ModuleLink>{' '}
         for the single markets that the aggregates add up.
       </p>
     </ModuleOverviewLayout>

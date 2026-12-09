@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { EmergentEconomiesIcon } from '@/components/shared/ModuleIcons';
@@ -28,13 +28,13 @@ export default function EmergentEconomiesOverview() {
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}
-        <Link href="/supply-and-demand" className="text-module hover:underline">
+        <ModuleLink href="/supply-and-demand">
           Supply and Demand
-        </Link>{' '}
+        </ModuleLink>{' '}
         for the markets these agents reinvent, and{' '}
-        <Link href="/probability" className="text-module hover:underline">
+        <ModuleLink href="/probability">
           Probability
-        </Link>{' '}
+        </ModuleLink>{' '}
         for random walks behind the yard-sale model.
       </p>
     </ModuleOverviewLayout>

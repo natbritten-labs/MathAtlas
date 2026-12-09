@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { LemonsAndSignalsPageLayout } from '@/components/LemonsAndSignals/LemonsAndSignalsPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -95,9 +95,9 @@ export default function MarketForLemonsPage() {
           </p>
           <p>
             See also:{' '}
-            <Link href="/supply-and-demand/surplus-and-efficiency" className="text-module hover:underline">
+            <ModuleLink href="/supply-and-demand/surplus-and-efficiency">
               Surplus and Efficiency
-            </Link>{' '}
+            </ModuleLink>{' '}
             for gains from trade when information is shared.
           </p>
         </DeepDive>

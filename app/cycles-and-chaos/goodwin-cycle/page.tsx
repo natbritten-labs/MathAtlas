@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { CyclesAndChaosPageLayout } from '@/components/CyclesAndChaos/CyclesAndChaosPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -57,7 +57,7 @@ export default function GoodwinCyclePage() {
             Every orbit of these equations is closed, because a certain combination of the two variables, shown as H under
             the demo, never changes along a path. Another neat property follows: averaged over a full cycle, employment and the
             wage share equal their values at the centre. See also:{' '}
-            <Link href="/diff-equations/nonlinear" className="text-module hover:underline">Nonlinear Systems</Link> in the
+            <ModuleLink href="/diff-equations/nonlinear">Nonlinear Systems</ModuleLink> in the
             Differential Equations module.
           </p>
         </DeepDive>
@@ -129,7 +129,7 @@ export default function GoodwinCyclePage() {
             The rose spiral is a cautionary tale of another kind. Euler’s method, which steps along the tangent, overshoots
             the curved orbit every time, so a computer can show growing cycles that the model does not contain. The fourth-order
             Runge–Kutta method used in these demos keeps H constant to many decimal places. See also:{' '}
-            <Link href="/diff-equations/numerical" className="text-module hover:underline">Numerical Methods</Link>.
+            <ModuleLink href="/diff-equations/numerical">Numerical Methods</ModuleLink>.
           </p>
         </DeepDive>
       </section>

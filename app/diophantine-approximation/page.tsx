@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { DiophantineIcon } from '@/components/shared/ModuleIcons';
@@ -69,25 +69,25 @@ export default function DiophantineApproximationOverview() {
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}
-        <Link href="/number-theory" className="text-module hover:underline">
+        <ModuleLink href="/number-theory">
           Number Theory
-        </Link>{' '}
+        </ModuleLink>{' '}
         for Euclid’s algorithm and the basics of continued fractions,{' '}
-        <Link href="/abc-conjecture" className="text-module hover:underline">
+        <ModuleLink href="/abc-conjecture">
           abc Conjecture
-        </Link>{' '}
+        </ModuleLink>{' '}
         for a conjecture that would make several of these results effective,{' '}
-        <Link href="/p-adic-numbers" className="text-module hover:underline">
+        <ModuleLink href="/p-adic-numbers">
           p-adic Numbers
-        </Link>{' '}
+        </ModuleLink>{' '}
         for the distances in Ridout’s theorem and the p-adic Littlewood conjecture,{' '}
-        <Link href="/real-analysis" className="text-module hover:underline">
+        <ModuleLink href="/real-analysis">
           Real Analysis
-        </Link>{' '}
+        </ModuleLink>{' '}
         for limits, series and measure zero, and{' '}
-        <Link href="/fractals" className="text-module hover:underline">
+        <ModuleLink href="/fractals">
           Fractals
-        </Link>{' '}
+        </ModuleLink>{' '}
         for sets of fractional dimension like the badly approximable numbers.
       </p>
     </ModuleOverviewLayout>

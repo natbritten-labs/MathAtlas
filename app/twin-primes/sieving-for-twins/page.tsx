@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { TwinPrimesPageLayout } from '@/components/TwinPrimes/TwinPrimesPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -42,9 +42,9 @@ export default function SievingForTwinsPage() {
             Each odd prime p strikes two of every p numbers, and 2 strikes one of every two. If those strikes were independent, the fraction surviving the
             primes up to y would be ½ ∏<sub>2 &lt; p ≤ y</sub> (1 − 2/p), and multiplying by N gives the <strong>main term</strong>. It is the same product of
             local factors as in{' '}
-            <Link href="/twin-primes/the-twin-prime-constant" className="text-module hover:underline">
+            <ModuleLink href="/twin-primes/the-twin-prime-constant">
               The Twin Prime Constant
-            </Link>
+            </ModuleLink>
             , seen from the sieve’s side.
           </p>
           <p>
@@ -78,9 +78,9 @@ export default function SievingForTwinsPage() {
             number of primes overcounts and after an odd number undercounts, as the bars show. Stopping at a level that grows slowly with N keeps the
             errors small at the cost of a weaker main term, and Brun could still sieve with y a small power of N. That was enough for upper bounds
             close to the truth: first π₂(x) ≤ C x (log log x)²/(log x)² (1915), then, by 1920, C x/(log x)², the right order; and for the convergence of{' '}
-            <Link href="/twin-primes/bruns-constant" className="text-module hover:underline">
+            <ModuleLink href="/twin-primes/bruns-constant">
               Brun’s constant
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -109,13 +109,13 @@ export default function SievingForTwinsPage() {
             That is not a lack of cleverness. Selberg showed that a sieve which only knows how many numbers fall in each residue class cannot tell numbers
             with an odd number of prime factors from those with an even number, and so cannot separate primes from products of two primes. This parity
             problem is the subject of{' '}
-            <Link href="/twin-primes/the-parity-problem" className="text-module hover:underline">
+            <ModuleLink href="/twin-primes/the-parity-problem">
               The Parity Problem
-            </Link>
+            </ModuleLink>
             , and getting around it partially gave{' '}
-            <Link href="/twin-primes/chens-theorem" className="text-module hover:underline">
+            <ModuleLink href="/twin-primes/chens-theorem">
               Chen’s Theorem
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -130,17 +130,17 @@ export default function SievingForTwinsPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/twin-primes/pairs-of-primes" className="text-module hover:underline">
+          <ModuleLink href="/twin-primes/pairs-of-primes">
             Pairs of Primes
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the residue classes the sieve strikes,{' '}
-          <Link href="/twin-primes/the-parity-problem" className="text-module hover:underline">
+          <ModuleLink href="/twin-primes/the-parity-problem">
             The Parity Problem
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the obstruction, and{' '}
-          <Link href="/twin-primes/gpy-and-zhang" className="text-module hover:underline">
+          <ModuleLink href="/twin-primes/gpy-and-zhang">
             GPY and Zhang
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the sieve that found bounded gaps instead.
         </p>
       </SummaryCard>

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { CyclesAndChaosIcon } from '@/components/shared/ModuleIcons';
@@ -28,13 +28,13 @@ export default function CyclesAndChaosOverview() {
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}
-        <Link href="/diff-equations" className="text-module hover:underline">
+        <ModuleLink href="/diff-equations">
           Differential Equations
-        </Link>{' '}
+        </ModuleLink>{' '}
         for the phase portraits behind these cycles, and{' '}
-        <Link href="/fractals" className="text-module hover:underline">
+        <ModuleLink href="/fractals">
           Fractals
-        </Link>{' '}
+        </ModuleLink>{' '}
         for the bifurcation diagram.
       </p>
     </ModuleOverviewLayout>

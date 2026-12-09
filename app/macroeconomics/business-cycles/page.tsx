@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { MacroeconomicsPageLayout } from '@/components/Macroeconomics/MacroeconomicsPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -128,13 +128,13 @@ export default function BusinessCyclesPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/cycles-and-chaos/multiplier-accelerator" className="text-module hover:underline">
+          <ModuleLink href="/cycles-and-chaos/multiplier-accelerator">
             The Multiplier and the Accelerator
-          </Link>{' '}
+          </ModuleLink>{' '}
           for an economy that cycles on its own, and{' '}
-          <Link href="/statistics/regression" className="text-module hover:underline">
+          <ModuleLink href="/statistics/regression">
             Regression
-          </Link>{' '}
+          </ModuleLink>{' '}
           for how the Okun line is fitted.
         </p>
       </SummaryCard>

@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { SkolemProblemPageLayout } from '@/components/SkolemProblem/SkolemProblemPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -56,13 +56,13 @@ export default function CountingZerosPage() {
           </p>
           <p>
             The certificate in the demo is the method of{' '}
-            <Link href="/skolem-problem/the-p-adic-proof" className="text-module hover:underline">
+            <ModuleLink href="/skolem-problem/the-p-adic-proof">
               The p-adic Proof
-            </Link>{' '}
+            </ModuleLink>{' '}
             made into an algorithm, as in{' '}
-            <Link href="/skolem-problem/skolem-meets-schanuel" className="text-module hover:underline">
+            <ModuleLink href="/skolem-problem/skolem-meets-schanuel">
               Skolem Meets Schanuel
-            </Link>
+            </ModuleLink>
             : it bounds the zeros in each residue class by Strassmann’s theorem and refines the classes until every bound matches the zeros found. For these three
             sequences it succeeds, so their zero sets are known exactly. The bound by itself never says where the zeros are.
           </p>
@@ -124,14 +124,14 @@ export default function CountingZerosPage() {
           <p>
             All of these rest on the quantitative subspace theorem, the explicit form of Schmidt’s subspace theorem that counts the exceptional subspaces even though
             it cannot locate them, combined with lower bounds for the heights of small solutions (Amoroso and Viada’s improvement is in that second part); see{' '}
-            <Link href="/diophantine-approximation/the-subspace-theorem" className="text-module hover:underline">
+            <ModuleLink href="/diophantine-approximation/the-subspace-theorem">
               The Subspace Theorem
-            </Link>
+            </ModuleLink>
             . That is why the bounds are about how many zeros, never where. Turning a count into a location would need effective lower bounds for sums of several
             exponentials, which Baker’s theorem supplies only in the simplest cases, and that is where the Skolem problem stalls; see{' '}
-            <Link href="/skolem-problem/the-order-five-wall" className="text-module hover:underline">
+            <ModuleLink href="/skolem-problem/the-order-five-wall">
               The Order-Five Wall
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -147,17 +147,17 @@ export default function CountingZerosPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/skolem-problem/zeros-in-progressions" className="text-module hover:underline">
+          <ModuleLink href="/skolem-problem/zeros-in-progressions">
             Zeros in Progressions
-          </Link>{' '}
+          </ModuleLink>{' '}
           for why the zeros are finite in the first place,{' '}
-          <Link href="/skolem-problem/the-p-adic-proof" className="text-module hover:underline">
+          <ModuleLink href="/skolem-problem/the-p-adic-proof">
             The p-adic Proof
-          </Link>{' '}
+          </ModuleLink>{' '}
           for Strassmann’s counting argument, and{' '}
-          <Link href="/diophantine-approximation/the-subspace-theorem" className="text-module hover:underline">
+          <ModuleLink href="/diophantine-approximation/the-subspace-theorem">
             The Subspace Theorem
-          </Link>{' '}
+          </ModuleLink>{' '}
           in the Diophantine Approximation module.
         </p>
       </SummaryCard>

@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { CyclesAndChaosPageLayout } from '@/components/CyclesAndChaos/CyclesAndChaosPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -56,7 +56,7 @@ export default function ChaoticMarketsPage() {
             In 1994 the Dutch economist Cars Hommes put the two together and showed that a cobweb market with adaptive
             expectations and S-shaped supply can be chaotic. The model here is in that spirit: supply 1 + tanh(λ(pᵉ − 3)),
             demand 2.05 − 0.25p, and farmers moving their expectation 20% of the way to each price, in illustrative units. See
-            also: <Link href="/supply-and-demand/equilibrium" className="text-module hover:underline">Equilibrium</Link>{' '}
+            also: <ModuleLink href="/supply-and-demand/equilibrium">Equilibrium</ModuleLink>{' '}
             in Supply and Demand, for the straight-line cobweb.
           </p>
         </DeepDive>
@@ -93,7 +93,7 @@ export default function ChaoticMarketsPage() {
           <p>
             The strip below the diagram is the <em>Lyapunov exponent</em>, the average rate at which nearby paths separate.
             Negative means the market forgets small disturbances; positive is the signature of chaos. See also:{' '}
-            <Link href="/fractals/bifurcation" className="text-module hover:underline">Bifurcation</Link> in the Fractals module.
+            <ModuleLink href="/fractals/bifurcation">Bifurcation</ModuleLink> in the Fractals module.
           </p>
         </DeepDive>
       </section>
@@ -129,7 +129,7 @@ export default function ChaoticMarketsPage() {
             The theoretical idea flourished instead. In 1997 Brock and Hommes showed in “A Rational Route to Randomness” that
             chaos can arise when producers switch between cheap, naive forecasts and costly sophisticated ones according to
             which has recently paid off. Markets full of people learning from each other can generate their own turbulence.
-            See also: <Link href="/diff-equations/lorenz" className="text-module hover:underline">The Lorenz System</Link>.
+            See also: <ModuleLink href="/diff-equations/lorenz">The Lorenz System</ModuleLink>.
           </p>
         </DeepDive>
       </section>

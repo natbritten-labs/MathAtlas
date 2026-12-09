@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { AuctionsAndMarketDesignPageLayout } from '@/components/AuctionsAndMarketDesign/AuctionsAndMarketDesignPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -89,9 +89,9 @@ export default function SchoolChoicePage() {
           </p>
           <p>
             The point is the same one the{' '}
-            <Link href="/social-choice" className="text-module hover:underline">
+            <ModuleLink href="/social-choice">
               Gibbard–Satterthwaite theorem
-            </Link>{' '}
+            </ModuleLink>{' '}
             makes about voting: when a rule rewards misreporting, the people who play it well win at the expense of those who do
             not. Strategy-proofness takes that skill out of the outcome.
           </p>

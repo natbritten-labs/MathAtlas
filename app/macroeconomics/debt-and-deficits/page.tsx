@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { MacroeconomicsPageLayout } from '@/components/Macroeconomics/MacroeconomicsPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -117,13 +117,13 @@ export default function DebtAndDeficitsPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/macroeconomics/fiscal-policy" className="text-module hover:underline">
+          <ModuleLink href="/macroeconomics/fiscal-policy">
             Fiscal Policy
-          </Link>{' '}
+          </ModuleLink>{' '}
           for what deficits buy, and{' '}
-          <Link href="/bubbles-and-panics" className="text-module hover:underline">
+          <ModuleLink href="/bubbles-and-panics">
             Bubbles and Panics
-          </Link>{' '}
+          </ModuleLink>{' '}
           for how confidence can collapse.
         </p>
       </SummaryCard>

@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { SocialChoicePageLayout } from '@/components/SocialChoice/SocialChoicePageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -82,7 +82,7 @@ export default function StrategicVotingPage() {
             computationally hard, an idea introduced by John Bartholdi, Craig Tovey and Michael Trick in 1989.
           </p>
           <p>
-            See also: <Link href="/game-theory/nash-equilibrium" className="text-module hover:underline">Nash Equilibrium</Link> in the Game
+            See also: <ModuleLink href="/game-theory/nash-equilibrium">Nash Equilibrium</ModuleLink> in the Game
             Theory module, for voting viewed as a game.
           </p>
         </DeepDive>

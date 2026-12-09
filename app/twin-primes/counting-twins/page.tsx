@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { TwinPrimesPageLayout } from '@/components/TwinPrimes/TwinPrimesPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -46,9 +46,9 @@ export default function CountingTwinsPage() {
             occur near t with probability 1/(log t)², and summing over t gives ∫ dt/(log t)². They are not independent: if n is an odd prime, n + 2 is
             certainly odd, which doubles the chance, and each odd prime p rules out two classes for n instead of the one or two that independent events
             would lose. Correcting prime by prime multiplies the guess by 2C₂ ≈ 1.3203, worked out in{' '}
-            <Link href="/twin-primes/the-twin-prime-constant" className="text-module hover:underline">
+            <ModuleLink href="/twin-primes/the-twin-prime-constant">
               The Twin Prime Constant
-            </Link>
+            </ModuleLink>
             .
           </p>
           <p>
@@ -76,9 +76,9 @@ export default function CountingTwinsPage() {
           <p>
             Richard Brent counted the twins to 10¹¹ in the 1970s. Thomas Nicely took the count to 10¹⁴ by 1995 and eventually to 2 × 10¹⁶; along the
             way he found a flaw in Intel’s Pentium chip (see{' '}
-            <Link href="/twin-primes/bruns-constant" className="text-module hover:underline">
+            <ModuleLink href="/twin-primes/bruns-constant">
               Brun’s Constant
-            </Link>
+            </ModuleLink>
             ). Xavier Gourdon and Pascal Sebah, and Tomás Oliveira e Silva, carried the counts further: there are 808,675,888,577,436 twin pairs below
             10¹⁸.
           </p>
@@ -112,9 +112,9 @@ export default function CountingTwinsPage() {
           <p>
             How short a window can be and still be guaranteed to contain a twin pair is out of reach: that would imply the conjecture. For primes alone the
             question is about gaps, taken up in{' '}
-            <Link href="/twin-primes/gaps-large-and-small" className="text-module hover:underline">
+            <ModuleLink href="/twin-primes/gaps-large-and-small">
               Gaps Large and Small
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -129,17 +129,17 @@ export default function CountingTwinsPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/number-theory/prime-distribution" className="text-module hover:underline">
+          <ModuleLink href="/number-theory/prime-distribution">
             Prime Distribution
-          </Link>{' '}
+          </ModuleLink>{' '}
           in Number Theory for the prime number theorem behind 1/log t,{' '}
-          <Link href="/twin-primes/the-twin-prime-constant" className="text-module hover:underline">
+          <ModuleLink href="/twin-primes/the-twin-prime-constant">
             The Twin Prime Constant
-          </Link>{' '}
+          </ModuleLink>{' '}
           for where 2C₂ comes from, and{' '}
-          <Link href="/twin-primes/admissible-tuples" className="text-module hover:underline">
+          <ModuleLink href="/twin-primes/admissible-tuples">
             Admissible Tuples
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the same prediction for other patterns.
         </p>
       </SummaryCard>

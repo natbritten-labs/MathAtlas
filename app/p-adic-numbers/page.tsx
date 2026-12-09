@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import {
   P_ADIC_NUMBERS_PAGES,
@@ -41,9 +42,9 @@ export default function PAdicNumbersOverview() {
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}
-        <Link href="/number-theory" className="text-module hover:underline">
+        <ModuleLink href="/number-theory">
           Number Theory
-        </Link>
+        </ModuleLink>
         {' '}for the arithmetic that motivates studying p-adic completions,{' '}
         <Link href="/rings-and-fields" className="text-emerald-600 dark:text-emerald-400 hover:underline">
           Rings &amp; Fields

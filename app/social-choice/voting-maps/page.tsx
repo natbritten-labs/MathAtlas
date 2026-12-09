@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { SocialChoicePageLayout } from '@/components/SocialChoice/SocialChoicePageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
@@ -122,9 +122,9 @@ export default function VotingMapsPage() {
           </p>
           <p>
             None of these is simply right. Each satisfies some appealing principles and violates others, and 
-            <Link href="/social-choice/arrows-theorem" className="text-module hover:underline">
+            <ModuleLink href="/social-choice/arrows-theorem">
               Arrow’s Impossibility Theorem
-            </Link> 
+            </ModuleLink> 
             shows why that is unavoidable.
           </p>
         </DeepDive>

@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { EmergentEconomiesPageLayout } from '@/components/EmergentEconomies/EmergentEconomiesPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -137,8 +137,8 @@ export default function YardSalePage() {
             typical fortune sends wealth to the few.
           </p>
           <p>
-            See also: <Link href="/probability/random-walks" className="text-module hover:underline">Random Walks</Link> and the{' '}
-            <Link href="/probability/law-of-large-numbers" className="text-module hover:underline">Law of Large Numbers</Link> in
+            See also: <ModuleLink href="/probability/random-walks">Random Walks</ModuleLink> and the{' '}
+            <ModuleLink href="/probability/law-of-large-numbers">Law of Large Numbers</ModuleLink> in
             the Probability module.
           </p>
         </DeepDive>

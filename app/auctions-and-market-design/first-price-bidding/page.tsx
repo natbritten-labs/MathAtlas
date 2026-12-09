@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { AuctionsAndMarketDesignPageLayout } from '@/components/AuctionsAndMarketDesign/AuctionsAndMarketDesignPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -51,9 +51,9 @@ export default function FirstPriceBiddingPage() {
           <p>
             Real people bid more than this. In laboratory first-price auctions bids are consistently above the risk-neutral equilibrium; the
             usual explanation is risk aversion, which the{' '}
-            <Link href="/auctions-and-market-design/revenue-equivalence" className="text-module hover:underline">
+            <ModuleLink href="/auctions-and-market-design/revenue-equivalence">
               Revenue Equivalence
-            </Link>{' '}
+            </ModuleLink>{' '}
             lesson explores.
           </p>
         </DeepDive>

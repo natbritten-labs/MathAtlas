@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { EconomicGeographyIcon } from '@/components/shared/ModuleIcons';
@@ -28,13 +28,13 @@ export default function EconomicGeographyOverview() {
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}
-        <Link href="/social-choice" className="text-module hover:underline">
+        <ModuleLink href="/social-choice">
           Voting and Social Choice
-        </Link>{' '}
+        </ModuleLink>{' '}
         for the median voter, Hotelling’s idea in politics, and{' '}
-        <Link href="/symmetry" className="text-module hover:underline">
+        <ModuleLink href="/symmetry">
           Symmetry
-        </Link>{' '}
+        </ModuleLink>{' '}
         for why hexagons tile the plane.
       </p>
     </ModuleOverviewLayout>

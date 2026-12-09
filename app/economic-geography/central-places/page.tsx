@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { EconomicGeographyPageLayout } from '@/components/EconomicGeography/EconomicGeographyPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -55,9 +55,9 @@ export default function CentralPlacesPage() {
           </p>
           <p>
             See also:{' '}
-            <Link href="/emergent-economies/segregation" className="text-module hover:underline">
+            <ModuleLink href="/emergent-economies/segregation">
               Schelling’s Segregation Model
-            </Link>{' '}
+            </ModuleLink>{' '}
             for another map that organises itself from simple local rules.
           </p>
         </DeepDive>
@@ -92,9 +92,9 @@ export default function CentralPlacesPage() {
           </p>
           <p>
             See also:{' '}
-            <Link href="/symmetry/tessellations" className="text-module hover:underline">
+            <ModuleLink href="/symmetry/tessellations">
               Tessellations
-            </Link>{' '}
+            </ModuleLink>{' '}
             in the Symmetry module, for why only three regular polygons tile the plane.
           </p>
         </DeepDive>

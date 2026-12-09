@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { FirmsAndMarketsPageLayout } from '@/components/FirmsAndMarkets/FirmsAndMarketsPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -58,7 +58,7 @@ export default function OligopolyPage() {
             shifted out, and ends up with a bigger market share and more profit.
           </p>
           <p>
-            See also: <Link href="/game-theory/nash-equilibrium" className="text-module hover:underline">Nash Equilibrium</Link> in
+            See also: <ModuleLink href="/game-theory/nash-equilibrium">Nash Equilibrium</ModuleLink> in
             the Game Theory module.
           </p>
         </DeepDive>
@@ -95,7 +95,7 @@ export default function OligopolyPage() {
             schedule) firms effectively commit to quantities and Cournot works well; David Kreps and José Scheinkman showed in 1983
             that capacity-then-price competition gives the Cournot outcome. Where firms can serve anyone at a posted price, prices
             are fierce, unless the products differ: the escape route of 
-            <Link href="/firms-and-markets/monopolistic-competition" className="text-module hover:underline">monopolistic competition</Link>.
+            <ModuleLink href="/firms-and-markets/monopolistic-competition">monopolistic competition</ModuleLink>.
           </p>
         </DeepDive>
       </section>
@@ -134,8 +134,8 @@ export default function OligopolyPage() {
             quota, and cheating is harder to detect.
           </p>
           <p>
-            See also: <Link href="/game-theory/repeated-games" className="text-module hover:underline">Repeated Games</Link> and{' '}
-            <Link href="/game-theory/payoff-matrices" className="text-module hover:underline">Payoff Matrices</Link> in the Game
+            See also: <ModuleLink href="/game-theory/repeated-games">Repeated Games</ModuleLink> and{' '}
+            <ModuleLink href="/game-theory/payoff-matrices">Payoff Matrices</ModuleLink> in the Game
             Theory module.
           </p>
         </DeepDive>

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { FirmsAndMarketsIcon } from '@/components/shared/ModuleIcons';
@@ -29,13 +29,13 @@ export default function FirmsAndMarketsOverview() {
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}
-        <Link href="/supply-and-demand" className="text-module hover:underline">
+        <ModuleLink href="/supply-and-demand">
           Supply and Demand
-        </Link>{' '}
+        </ModuleLink>{' '}
         for the market a competitive firm sells into, and{' '}
-        <Link href="/game-theory" className="text-module hover:underline">
+        <ModuleLink href="/game-theory">
           Game Theory
-        </Link>{' '}
+        </ModuleLink>{' '}
         for the strategy behind oligopoly.
       </p>
     </ModuleOverviewLayout>

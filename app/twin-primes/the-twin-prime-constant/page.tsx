@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { TwinPrimesPageLayout } from '@/components/TwinPrimes/TwinPrimesPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -48,9 +48,9 @@ export default function TwinPrimeConstantPage() {
             Multiplying over all primes gives 2C₂, and multiplying the naive density 1/(log n)² by it gives the Hardy–Littlewood density for twins. The
             argument is a heuristic: the events for different primes are not independent either, and making the bookkeeping honest is exactly what
             sieve theory tries to do, with partial success (see{' '}
-            <Link href="/twin-primes/sieving-for-twins" className="text-module hover:underline">
+            <ModuleLink href="/twin-primes/sieving-for-twins">
               Sieving for Twins
-            </Link>
+            </ModuleLink>
             ).
           </p>
         </DeepDive>
@@ -79,9 +79,9 @@ export default function TwinPrimeConstantPage() {
           <p>
             C₂ turns up beyond twins. The same constant, with extra factors for the primes dividing h, governs pairs p, p + h for every even h: the
             factor (p − 1)/(p − 2) for each odd prime p dividing h is why gaps of 6 beat gaps of 2 in{' '}
-            <Link href="/twin-primes/pairs-of-primes" className="text-module hover:underline">
+            <ModuleLink href="/twin-primes/pairs-of-primes">
               Pairs of Primes
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -108,9 +108,9 @@ export default function TwinPrimeConstantPage() {
           <p>
             It proves nothing. Random sampling near X tests the density near X, and any finite amount of evidence is consistent with the twins stopping
             at some huge size. The same kind of reasoning predicts how often every pattern of primes should occur, and it is the subject of{' '}
-            <Link href="/twin-primes/admissible-tuples" className="text-module hover:underline">
+            <ModuleLink href="/twin-primes/admissible-tuples">
               Admissible Tuples
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -125,17 +125,17 @@ export default function TwinPrimeConstantPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/twin-primes/counting-twins" className="text-module hover:underline">
+          <ModuleLink href="/twin-primes/counting-twins">
             Counting Twins
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the prediction this constant goes into,{' '}
-          <Link href="/twin-primes/twins-in-other-worlds" className="text-module hover:underline">
+          <ModuleLink href="/twin-primes/twins-in-other-worlds">
             Twins in Other Worlds
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the same product over irreducible polynomials, and{' '}
-          <Link href="/p-adic-numbers" className="text-module hover:underline">
+          <ModuleLink href="/p-adic-numbers">
             p-adic Numbers
-          </Link>{' '}
+          </ModuleLink>{' '}
           for looking at numbers one prime at a time.
         </p>
       </SummaryCard>

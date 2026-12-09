@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { LemonsAndSignalsPageLayout } from '@/components/LemonsAndSignals/LemonsAndSignalsPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -120,9 +120,9 @@ export default function MoralHazardPage() {
           </p>
           <p>
             See also:{' '}
-            <Link href="/firms-and-markets" className="text-module hover:underline">
+            <ModuleLink href="/firms-and-markets">
               Firms and Markets
-            </Link>{' '}
+            </ModuleLink>{' '}
             for the firms these contracts hold together.
           </p>
         </DeepDive>

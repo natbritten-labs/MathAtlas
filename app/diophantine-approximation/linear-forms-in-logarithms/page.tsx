@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { DiophantineApproximationPageLayout } from '@/components/DiophantineApproximation/DiophantineApproximationPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -53,9 +53,9 @@ export default function LinearFormsPage() {
             For two logarithms, as here, the bound says |a·log 2 − b·log 3| &gt; b<sup>−C</sup> for an explicit C, so 2ᵃ and 3ᵇ can be close only to within a power of
             b. Dirichlet’s theorem gives the other side: infinitely many b bring it below log 2 / b, the dashed line, and those b are the denominators of the
             convergents of log 3 / log 2; see{' '}
-            <Link href="/diophantine-approximation/continued-fractions" className="text-module hover:underline">
+            <ModuleLink href="/diophantine-approximation/continued-fractions">
               Continued Fractions and Best Approximations
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -86,9 +86,9 @@ export default function LinearFormsPage() {
             Catalan’s conjecture, that 3² − 2³ = 1 is the only case of two consecutive perfect powers, is the general version of the c = 1 case here. Robert
             Tijdeman (1976) used Baker’s theory to bound any solution of xᵖ − yᵠ = 1, an effective bound but far too large to search. Preda Mihăilescu proved the
             conjecture in 2002 by a different route, through cyclotomic fields. See{' '}
-            <Link href="/abc-conjecture/what-is-proved" className="text-module hover:underline">
+            <ModuleLink href="/abc-conjecture/what-is-proved">
               What Is Proved
-            </Link>{' '}
+            </ModuleLink>{' '}
             in the abc Conjecture module for more on Catalan.
           </p>
         </DeepDive>
@@ -160,13 +160,13 @@ export default function LinearFormsPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/diophantine-approximation/thue-equations" className="text-module hover:underline">
+          <ModuleLink href="/diophantine-approximation/thue-equations">
             Thue Equations
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the equations Baker made effective first,{' '}
-          <Link href="/diophantine-approximation/ineffectivity" className="text-module hover:underline">
+          <ModuleLink href="/diophantine-approximation/ineffectivity">
             Ineffectivity
-          </Link>{' '}
+          </ModuleLink>{' '}
           for what effective means and why Roth’s theorem is not, and the abc Conjecture module for a conjecture that would bound these equations far more sharply.
         </p>
       </SummaryCard>

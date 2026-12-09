@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { CyclesAndChaosPageLayout } from '@/components/CyclesAndChaos/CyclesAndChaosPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -131,7 +131,7 @@ export default function BeerGamePage() {
           <p>
             The lesson travels well beyond beer. Hiring, building office space, drilling for oil, adding shipping capacity:
             wherever there is a long pipeline between decision and result, ignoring what is already in the pipeline produces
-            booms and busts. See also: <Link href="/diff-equations/stability" className="text-module hover:underline">Stability</Link>{' '}
+            booms and busts. See also: <ModuleLink href="/diff-equations/stability">Stability</ModuleLink>{' '}
             in the Differential Equations module, for why delayed feedback makes systems oscillate.
           </p>
         </DeepDive>

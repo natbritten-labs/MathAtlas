@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { TwinPrimesPageLayout } from '@/components/TwinPrimes/TwinPrimesPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -43,9 +43,9 @@ export default function MaynardTaoPage() {
             Fix an admissible k-tuple h₁, …, h<sub>k</sub> and weights w(n) ≥ 0. If Σ w(n)·(number of primes among n + h₁, …, n + h<sub>k</sub>) exceeds Σ w(n) over n
             between N and 2N, some n has at least two primes among its shifts. GPY took w(n) = (Σ λ<sub>d</sub>)², a square of a sum over divisors d of the product
             (n + h₁)⋯(n + h<sub>k</sub>), with λ<sub>d</sub> depending on d only through log(d)/log(N) (see{' '}
-            <Link href="/twin-primes/gpy-and-zhang" className="text-module hover:underline">
+            <ModuleLink href="/twin-primes/gpy-and-zhang">
               GPY and Zhang
-            </Link>
+            </ModuleLink>
             ). Maynard let the weight depend on the divisors d₁, …, d<sub>k</sub> of each n + h<sub>i</sub> separately, through a smooth function F(log d₁/log N, …).
           </p>
           <p>
@@ -83,9 +83,9 @@ export default function MaynardTaoPage() {
             When Maynard’s paper appeared the project restarted as Polymath8b and reached 246 in April 2014 (Research in the Mathematical Sciences, 2014).
             Maynard had shown 12 under the Elliott–Halberstam conjecture; the same paper proved 6 under its generalised form, and explained why sieve methods alone cannot
             go below 6: the parity problem (see{' '}
-            <Link href="/twin-primes/the-parity-problem" className="text-module hover:underline">
+            <ModuleLink href="/twin-primes/the-parity-problem">
               The Parity Problem
-            </Link>
+            </ModuleLink>
             ). In August 2026 Axiom Math reported that AxiomProver had formalised Maynard’s 600 and the 246 bound in Lean, as the library PrimeGapsLib; the one input it takes on trust is the
             Bombieri–Vinogradov theorem, proved in 1965 but not yet in Lean.
           </p>
@@ -94,9 +94,9 @@ export default function MaynardTaoPage() {
             came the claims of 212 by Charton and colleagues at Axiom Math and 186 by OpenAI, each with a Lean deduction that takes analytic estimates and
             numerical certificates as hypotheses. Later preprints claim lower still, down to 176 (Zhao Song and Song Yue, 2 December 2026). On 8 December
             2026 none of these was refereed; see{' '}
-            <Link href="/twin-primes/where-it-stands" className="text-module hover:underline">
+            <ModuleLink href="/twin-primes/where-it-stands">
               Where It Stands
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -125,9 +125,9 @@ export default function MaynardTaoPage() {
             The histogram shows what the conjecture predicts and the theorem cannot yet reach: translates with many primes keep turning up, and the
             Hardy–Littlewood k-tuple conjecture says the whole tuple is prime for infinitely many n. That needs all fifty numbers prime at once, far beyond
             two (see{' '}
-            <Link href="/twin-primes/admissible-tuples" className="text-module hover:underline">
+            <ModuleLink href="/twin-primes/admissible-tuples">
               Admissible Tuples
-            </Link>
+            </ModuleLink>
             ).
           </p>
         </DeepDive>
@@ -142,17 +142,17 @@ export default function MaynardTaoPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/twin-primes/gpy-and-zhang" className="text-module hover:underline">
+          <ModuleLink href="/twin-primes/gpy-and-zhang">
             GPY and Zhang
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the weights Maynard generalised,{' '}
-          <Link href="/twin-primes/admissible-tuples" className="text-module hover:underline">
+          <ModuleLink href="/twin-primes/admissible-tuples">
             Admissible Tuples
-          </Link>{' '}
+          </ModuleLink>{' '}
           for narrow tuples, and{' '}
-          <Link href="/twin-primes/where-it-stands" className="text-module hover:underline">
+          <ModuleLink href="/twin-primes/where-it-stands">
             Where It Stands
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the 2026 claims.
         </p>
       </SummaryCard>

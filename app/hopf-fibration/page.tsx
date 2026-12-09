@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import {
   HOPF_FIBRATION_PAGES,
@@ -44,9 +45,9 @@ export default function HopfFibrationOverview() {
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}
-        <Link href="/topology" className="text-module hover:underline">
+        <ModuleLink href="/topology">
           Topology
-        </Link>
+        </ModuleLink>
         {' '}for fibrations and homotopy groups,{' '}
         <Link href="/lie-groups" className="text-rose-600 dark:text-rose-400 hover:underline">
           Lie Groups

@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { SupplyAndDemandPageLayout } from '@/components/SupplyAndDemand/SupplyAndDemandPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -134,9 +134,9 @@ export default function EquilibriumPage() {
           <p>
             Mathematically the cobweb is a linear <em>difference equation</em>, the discrete cousin of the differential
             equations in{' '}
-            <Link href="/diff-equations" className="text-module hover:underline">
+            <ModuleLink href="/diff-equations">
               Differential Equations
-            </Link>
+            </ModuleLink>
             : the deviation from equilibrium is multiplied by a fixed factor each period, so it shrinks when that factor is
             smaller than one in size and grows when it is larger.
           </p>

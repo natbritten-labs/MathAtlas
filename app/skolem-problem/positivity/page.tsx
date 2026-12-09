@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { SkolemProblemPageLayout } from '@/components/SkolemProblem/SkolemProblemPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -47,9 +47,9 @@ export default function PositivityPage() {
             infinitely often: Jason Bell and Stefan Gerhold proved this in 2007 (Israel J. Math. 157), and it disposes of every such configuration at once, including
             the order-5 case that blocks the Skolem problem. If a single positive real root ρ dominates, the sign of its coefficient wins eventually, from a
             threshold that can be computed as in{' '}
-            <Link href="/skolem-problem/dominant-roots" className="text-module hover:underline">
+            <ModuleLink href="/skolem-problem/dominant-roots">
               Dominant Roots
-            </Link>
+            </ModuleLink>
             , and the terms below the threshold can be checked one by one.
           </p>
           <p>
@@ -57,9 +57,9 @@ export default function PositivityPage() {
             decaying remainder. If c &gt; 2|c₁| it is eventually positive; if c &lt; 2|c₁| the cosine dips too low infinitely often. When c = 2|c₁| exactly,
             everything depends on how closely nθ + φ can approach an odd multiple of π, and Baker’s theorem on linear forms in logarithms gives a lower bound that
             decides it: see{' '}
-            <Link href="/diophantine-approximation/linear-forms-in-logarithms" className="text-module hover:underline">
+            <ModuleLink href="/diophantine-approximation/linear-forms-in-logarithms">
               Linear Forms in Logarithms
-            </Link>
+            </ModuleLink>
             . Ouaknine and Worrell’s SODA 2014 paper, “Positivity problems for low-order linear recurrence sequences” (arXiv:1307.2779), carries this through for
             every configuration up to order 5.
           </p>
@@ -140,17 +140,17 @@ export default function PositivityPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/skolem-problem/dominant-roots" className="text-module hover:underline">
+          <ModuleLink href="/skolem-problem/dominant-roots">
             Dominant Roots
-          </Link>{' '}
+          </ModuleLink>{' '}
           for computable thresholds,{' '}
-          <Link href="/skolem-problem/will-this-loop-terminate" className="text-module hover:underline">
+          <ModuleLink href="/skolem-problem/will-this-loop-terminate">
             Will This Loop Terminate?
-          </Link>{' '}
+          </ModuleLink>{' '}
           for where positivity questions come from in program verification, and{' '}
-          <Link href="/diophantine-approximation/the-golden-ratio-is-hardest" className="text-module hover:underline">
+          <ModuleLink href="/diophantine-approximation/the-golden-ratio-is-hardest">
             The Golden Ratio Is Hardest
-          </Link>{' '}
+          </ModuleLink>{' '}
           for Lagrange constants in the Diophantine Approximation module.
         </p>
       </SummaryCard>

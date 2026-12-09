@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { BubblesAndPanicsPageLayout } from '@/components/BubblesAndPanics/BubblesAndPanicsPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -97,7 +97,7 @@ export default function BeautyContestPage() {
             look nothing alike.
           </p>
           <p>
-            See also: <Link href="/game-theory/nash-equilibrium" className="text-module hover:underline">Nash Equilibrium</Link> in
+            See also: <ModuleLink href="/game-theory/nash-equilibrium">Nash Equilibrium</ModuleLink> in
             the Game Theory module.
           </p>
         </DeepDive>
@@ -133,8 +133,8 @@ export default function BeautyContestPage() {
             Keynes’s worry was exactly that. If investors are rewarded for anticipating average opinion, prices can drift from
             any fundamental value for as long as average opinion does. The same thought lies behind crowds that copy each other,
             banks that fail because depositors expect them to, and prices that rise because they have been rising.
-            See also: <Link href="/emergent-economies/el-farol" className="text-module hover:underline">The El Farol Bar
-            Problem</Link>, another game where you must outguess everyone else.
+            See also: <ModuleLink href="/emergent-economies/el-farol">The El Farol Bar
+            Problem</ModuleLink>, another game where you must outguess everyone else.
           </p>
         </DeepDive>
       </section>

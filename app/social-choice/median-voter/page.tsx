@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { SocialChoicePageLayout } from '@/components/SocialChoice/SocialChoicePageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -57,7 +57,7 @@ export default function MedianVoterPage() {
             the squeezed candidate always has an incentive to leapfrog.
           </p>
           <p>
-            See also: <Link href="/economic-geography" className="text-module hover:underline">Economic Geography</Link> for
+            See also: <ModuleLink href="/economic-geography">Economic Geography</ModuleLink> for
             Hotelling’s competition between firms.
           </p>
         </DeepDive>

@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { TwinPrimesPageLayout } from '@/components/TwinPrimes/TwinPrimesPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -70,9 +70,9 @@ export default function HuntingRecordTwinsPage() {
             For a fixed n, whether a prime p divides k·2ⁿ − 1 depends only on k mod p, so a sieve can strike out whole progressions of k at once, exactly as
             in the sieve of Eratosthenes, but over k. Two numbers have to survive, so a twin sieve removes about twice as many residues per prime, and
             what survives is close to the fraction ∏(1 − 2/p) that{' '}
-            <Link href="/twin-primes/sieving-for-twins" className="text-module hover:underline">
+            <ModuleLink href="/twin-primes/sieving-for-twins">
               Sieving for Twins
-            </Link>{' '}
+            </ModuleLink>{' '}
             computes. Real searches sieve with primes up to 10¹² or more before running a single test.
           </p>
           <p>
@@ -100,9 +100,9 @@ export default function HuntingRecordTwinsPage() {
             A record twin prime says nothing about the conjecture: infinitely many pairs is a statement no finite list can settle. Records are a test of
             algorithms and hardware, and they keep the heuristics honest. The number of twin pairs of a given size found by a search matches the
             Hardy–Littlewood prediction, which is how the search projects estimate how much work the next record will take (see{' '}
-            <Link href="/twin-primes/counting-twins" className="text-module hover:underline">
+            <ModuleLink href="/twin-primes/counting-twins">
               Counting Twins
-            </Link>
+            </ModuleLink>
             ).
           </p>
           <p>
@@ -121,17 +121,17 @@ export default function HuntingRecordTwinsPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/cryptography" className="text-module hover:underline">
+          <ModuleLink href="/cryptography">
             Cryptography
-          </Link>{' '}
+          </ModuleLink>{' '}
           for primality testing in practice,{' '}
-          <Link href="/twin-primes/sieving-for-twins" className="text-module hover:underline">
+          <ModuleLink href="/twin-primes/sieving-for-twins">
             Sieving for Twins
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the sieve that removes candidates, and{' '}
-          <Link href="/twin-primes/counting-twins" className="text-module hover:underline">
+          <ModuleLink href="/twin-primes/counting-twins">
             Counting Twins
-          </Link>{' '}
+          </ModuleLink>{' '}
           for how many twins of each size to expect.
         </p>
       </SummaryCard>

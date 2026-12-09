@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { SkolemProblemPageLayout } from '@/components/SkolemProblem/SkolemProblemPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -23,9 +23,9 @@ export default function WillThisLoopTerminatePage() {
           Here is about the simplest program with a loop: <code className="font-mono">while c·x &gt; 0 do x := Ax</code>. Start from x, apply the matrix A while the
           guard holds, and stop when it fails. After n steps the state is Aⁿx and the guard is c·Aⁿx, which is a linear recurrence in n. So the loop runs forever
           from x exactly when that recurrence is positive at every n: the{' '}
-          <Link href="/skolem-problem/positivity" className="text-module hover:underline">
+          <ModuleLink href="/skolem-problem/positivity">
             Positivity
-          </Link>{' '}
+          </ModuleLink>{' '}
           problem in a programmer’s clothing. Asking about every start at once turns out to be easier, and for real numbers it was settled by Ashish Tiwari in
           2004.
         </p>
@@ -50,9 +50,9 @@ export default function WillThisLoopTerminatePage() {
             Write g(n) = c·Aⁿx. By Cayley–Hamilton g is a linear recurrence whose order is at most the dimension, with the eigenvalues of A as characteristic
             roots, and the loop exits at the first n with g(n) ≤ 0. Deciding termination from one integer start is therefore the Positivity problem for g: decidable
             in low dimensions by the dominant-root analysis, and blocked in general by the same Diophantine obstacles as the{' '}
-            <Link href="/skolem-problem/positivity" className="text-module hover:underline">
+            <ModuleLink href="/skolem-problem/positivity">
               order-6 sequence
-            </Link>
+            </ModuleLink>
             . The demo decides it exactly for the presets, because each one has a dominant root or is periodic.
           </p>
           <p>
@@ -82,9 +82,9 @@ export default function WillThisLoopTerminatePage() {
             Write x in terms of eigenvectors of A. After many steps Aⁿx is dominated by the components with the largest eigenvalues, so its direction settles
             towards a dominant eigenvector, or keeps turning if the dominant eigenvalues form a complex pair. A turning orbit sweeps through every half-plane and
             must eventually leave the guard, which is the idea behind the Bell–Gerhold theorem in{' '}
-            <Link href="/skolem-problem/positivity" className="text-module hover:underline">
+            <ModuleLink href="/skolem-problem/positivity">
               Positivity
-            </Link>
+            </ModuleLink>
             . An orbit that settles along a real eigenvector v with a positive eigenvalue and c·v &gt; 0 stays inside forever.
           </p>
           <p>
@@ -139,17 +139,17 @@ export default function WillThisLoopTerminatePage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/skolem-problem/matrix-powers-and-orbits" className="text-module hover:underline">
+          <ModuleLink href="/skolem-problem/matrix-powers-and-orbits">
             Matrix Powers and Orbits
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the matrix view of recurrences,{' '}
-          <Link href="/skolem-problem/positivity" className="text-module hover:underline">
+          <ModuleLink href="/skolem-problem/positivity">
             Positivity
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the question behind a single start, and{' '}
-          <Link href="/linear-algebra/eigenvectors" className="text-module hover:underline">
+          <ModuleLink href="/linear-algebra/eigenvectors">
             Eigenvectors
-          </Link>{' '}
+          </ModuleLink>{' '}
           in Linear Algebra.
         </p>
       </SummaryCard>

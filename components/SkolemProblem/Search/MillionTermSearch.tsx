@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import React, { useMemo, useRef, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { Key, Legend } from '@/components/Mechanics/Rotation/shared';
@@ -179,9 +179,9 @@ function SearchCallout({
       <DemoCallout tone="violet">
         Stopped after {MAX_ZEROS} zeros, the last at n = {grouped(zs[zs.length - 1])}. A sequence with this many zeros usually has whole progressions of them, which
         the search can never finish listing; see{' '}
-        <Link href="/skolem-problem/zeros-in-progressions" className="text-module hover:underline">
+        <ModuleLink href="/skolem-problem/zeros-in-progressions">
           Zeros in Progressions
-        </Link>{' '}
+        </ModuleLink>{' '}
         for how to find them exactly.
       </DemoCallout>
     );

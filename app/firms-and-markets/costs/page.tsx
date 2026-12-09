@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { FirmsAndMarketsPageLayout } from '@/components/FirmsAndMarkets/FirmsAndMarketsPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -118,13 +118,13 @@ export default function CostsPage() {
           <p>
             Fixed cost does not affect marginal cost: the rent is the same whether you bake one more tray or not. That simple
             fact turns out to decide when a struggling business should keep going (see 
-            <Link href="/firms-and-markets/perfect-competition" className="text-module hover:underline">Perfect Competition</Link>). Jacob Viner’s 1931 paper on
+            <ModuleLink href="/firms-and-markets/perfect-competition">Perfect Competition</ModuleLink>). Jacob Viner’s 1931 paper on
             cost and supply curves made these diagrams standard. Famously, his draftsman Y. K. Wong pointed out that the
             long-run curve Viner asked for could not both pass through every short-run minimum and touch every short-run curve,
             and Viner printed the flawed diagram anyway.
           </p>
           <p>
-            See also: <Link href="/optimization" className="text-module hover:underline">Optimization</Link> for minimising a
+            See also: <ModuleLink href="/optimization">Optimization</ModuleLink> for minimising a
             function by setting its derivative to zero.
           </p>
         </DeepDive>

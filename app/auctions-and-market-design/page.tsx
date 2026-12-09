@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { AuctionsAndMarketDesignIcon } from '@/components/shared/ModuleIcons';
@@ -36,21 +36,21 @@ export default function AuctionsAndMarketDesignOverview() {
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}
-        <Link href="/game-theory" className="text-module hover:underline">
+        <ModuleLink href="/game-theory">
           Game Theory
-        </Link>{' '}
+        </ModuleLink>{' '}
         for equilibrium and a first look at auctions and the Gale–Shapley algorithm,{' '}
-        <Link href="/social-choice" className="text-module hover:underline">
+        <ModuleLink href="/social-choice">
           Voting and Social Choice
-        </Link>{' '}
+        </ModuleLink>{' '}
         for the Gibbard–Satterthwaite theorem on manipulating votes,{' '}
-        <Link href="/lemons-and-signals" className="text-module hover:underline">
+        <ModuleLink href="/lemons-and-signals">
           Lemons and Signals
-        </Link>{' '}
+        </ModuleLink>{' '}
         for markets where one side knows more than the other, and{' '}
-        <Link href="/graph-theory" className="text-module hover:underline">
+        <ModuleLink href="/graph-theory">
           Graph Theory
-        </Link>{' '}
+        </ModuleLink>{' '}
         for the colourings and cycles behind spectrum repacking and kidney exchange.
       </p>
     </ModuleOverviewLayout>

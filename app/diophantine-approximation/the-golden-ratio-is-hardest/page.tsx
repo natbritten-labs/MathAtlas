@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { DiophantineApproximationPageLayout } from '@/components/DiophantineApproximation/DiophantineApproximationPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -118,14 +118,14 @@ export default function GoldenRatioPage() {
           </p>
           <p>
             The badly approximable numbers have measure zero, so a random number is not one (see{' '}
-            <Link href="/diophantine-approximation/metric-theory" className="text-module hover:underline">
+            <ModuleLink href="/diophantine-approximation/metric-theory">
               Almost Every Number
-            </Link>
+            </ModuleLink>
             ). Yet Vojtěch Jarník proved in 1928 that they have Hausdorff dimension 1: a set of length zero as large as a set can be by that measure.
             The numbers with every partial quotient at most B form a Cantor-like fractal whose dimension tends to 1 as B grows; the{' '}
-            <Link href="/fractals" className="text-module hover:underline">
+            <ModuleLink href="/fractals">
               Fractals
-            </Link>{' '}
+            </ModuleLink>{' '}
             module has more on fractional dimension.
           </p>
         </DeepDive>
@@ -140,17 +140,17 @@ export default function GoldenRatioPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/diophantine-approximation/continued-fractions" className="text-module hover:underline">
+          <ModuleLink href="/diophantine-approximation/continued-fractions">
             Continued Fractions and Best Approximations
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the convergents used here,{' '}
-          <Link href="/diophantine-approximation/littlewoods-conjecture" className="text-module hover:underline">
+          <ModuleLink href="/diophantine-approximation/littlewoods-conjecture">
             Littlewood’s Conjecture
-          </Link>{' '}
+          </ModuleLink>{' '}
           for pairs of badly approximable numbers, and{' '}
-          <Link href="/diophantine-approximation/metric-theory" className="text-module hover:underline">
+          <ModuleLink href="/diophantine-approximation/metric-theory">
             Almost Every Number
-          </Link>{' '}
+          </ModuleLink>{' '}
           for what a typical continued fraction looks like.
         </p>
       </SummaryCard>

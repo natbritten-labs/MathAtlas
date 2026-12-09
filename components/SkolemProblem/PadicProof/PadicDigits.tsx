@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat } from '@/components/shared/DemoControls';
 import { Key, Legend } from '@/components/Mechanics/Rotation/shared';
 import { cn } from '@/lib/utils';
@@ -168,13 +168,13 @@ function DigitsCallout({ readings, p, r, T }: { readings: ZeroReading[] | null; 
         is not a natural number below about {p}
         <sup>{readings[0].digits.length}</sup>·{T}. It could still be one far beyond that: more digits could turn to 0s at the millionth place. The theorem counts
         zeros without saying where they are, and this is the gap. It is why the proof is ineffective, in the same way as Roth’s theorem: see{' '}
-        <Link href="/diophantine-approximation/ineffectivity" className="text-module hover:underline">
+        <ModuleLink href="/diophantine-approximation/ineffectivity">
           Ineffectivity
-        </Link>
+        </ModuleLink>
         . Ruling such a zero out takes a different argument, a congruence:{' '}
-        <Link href="/skolem-problem/skolem-meets-schanuel" className="text-module hover:underline">
+        <ModuleLink href="/skolem-problem/skolem-meets-schanuel">
           Skolem Meets Schanuel
-        </Link>{' '}
+        </ModuleLink>{' '}
         builds those certificates.
       </DemoCallout>
     );

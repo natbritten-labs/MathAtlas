@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { MacroeconomicsPageLayout } from '@/components/Macroeconomics/MacroeconomicsPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -128,13 +128,13 @@ export default function UnemploymentPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/macroeconomics/business-cycles" className="text-module hover:underline">
+          <ModuleLink href="/macroeconomics/business-cycles">
             Business Cycles
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the Sahm rule and Okun’s law, and{' '}
-          <Link href="/probability" className="text-module hover:underline">
+          <ModuleLink href="/probability">
             Probability
-          </Link>{' '}
+          </ModuleLink>{' '}
           for Markov chains like the three-state labour market.
         </p>
       </SummaryCard>

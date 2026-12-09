@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { EmergentEconomiesPageLayout } from '@/components/EmergentEconomies/EmergentEconomiesPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -61,7 +61,7 @@ export default function SegregationPage() {
             Schelling shared the 2005 Nobel memorial prize in economics for his game-theoretic work on conflict and cooperation.
           </p>
           <p>
-            See also: <Link href="/fractals/cellular-automata" className="text-module hover:underline">Cellular Automata</Link>{' '}
+            See also: <ModuleLink href="/fractals/cellular-automata">Cellular Automata</ModuleLink>{' '}
             in the Fractals module, where similarly local rules grow global patterns.
           </p>
         </DeepDive>
@@ -141,7 +141,7 @@ export default function SegregationPage() {
             better than any single cause alone.
           </p>
           <p>
-            See also: <Link href="/economic-geography" className="text-module hover:underline">Economic Geography</Link>{' '}
+            See also: <ModuleLink href="/economic-geography">Economic Geography</ModuleLink>{' '}
             for other forces that shape where people and activity cluster.
           </p>
         </DeepDive>

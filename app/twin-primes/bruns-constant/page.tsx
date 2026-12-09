@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { TwinPrimesPageLayout } from '@/components/TwinPrimes/TwinPrimesPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -73,9 +73,9 @@ export default function BrunsConstantPage() {
             Brun got that bound from a new kind of sieve. His first paper on twin primes appeared in 1915, and the convergence proof in 1919 (“La série 1/5 +
             1/7 + 1/11 + 1/13 + … est convergente ou finie”, Bulletin des Sciences Mathématiques 43). The method, truncating inclusion–exclusion so the
             errors stay under control, is the subject of{' '}
-            <Link href="/twin-primes/sieving-for-twins" className="text-module hover:underline">
+            <ModuleLink href="/twin-primes/sieving-for-twins">
               Sieving for Twins
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -116,17 +116,17 @@ export default function BrunsConstantPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/twin-primes/counting-twins" className="text-module hover:underline">
+          <ModuleLink href="/twin-primes/counting-twins">
             Counting Twins
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the density behind the extrapolation,{' '}
-          <Link href="/twin-primes/sieving-for-twins" className="text-module hover:underline">
+          <ModuleLink href="/twin-primes/sieving-for-twins">
             Sieving for Twins
-          </Link>{' '}
+          </ModuleLink>{' '}
           for Brun’s method, and{' '}
-          <Link href="/number-theory/prime-distribution" className="text-module hover:underline">
+          <ModuleLink href="/number-theory/prime-distribution">
             Prime Distribution
-          </Link>{' '}
+          </ModuleLink>{' '}
           in Number Theory for the sum of 1/p over all primes.
         </p>
       </SummaryCard>
