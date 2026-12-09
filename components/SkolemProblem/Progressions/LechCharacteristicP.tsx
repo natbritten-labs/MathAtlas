@@ -23,8 +23,9 @@ export function LechCharacteristicP() {
   const ref = useCanvas(
     (ctx, width, height) => {
       const N = tri.length;
-      const cell = Math.min((width - 40) / N, (height - 8) / N);
-      const left = 40;
+      const left = 50;
+      const cell = Math.min((width - left) / N, (height - 8) / N);
+      let lastLabel = -Infinity;
       for (let n = 0; n < N; n++) {
         const row = tri[n];
         const y = 4 + n * cell;
@@ -39,7 +40,10 @@ export function LechCharacteristicP() {
           ctx.fillStyle = vanish ? INK.zero : `rgba(251, 191, 36, ${0.35 + (0.6 * row[i]) / Math.max(1, p - 1)})`;
           ctx.fillRect(x0 + i * cell, y, Math.max(1, cell - (cell > 4 ? 1 : 0)), Math.max(1, cell - (cell > 4 ? 1 : 0)));
         }
-        if (vanish) label(ctx, `n = ${n}`, 4, y + cell / 2, INK.zero, 'left');
+        if (vanish && y - lastLabel >= 13) {
+          label(ctx, `n = ${n}`, 4, y + cell / 2, INK.zero, 'left');
+          lastLabel = y;
+        }
       }
     },
     [tri, p]
@@ -51,7 +55,6 @@ export function LechCharacteristicP() {
         <canvas ref={ref} className="h-[320px] w-full rounded" role="img" aria-label={`Pascal's triangle modulo ${p}, with the rows where (1 + x)^n − x^n − 1 vanishes marked`} />
         <div className="grid grid-cols-2 content-start gap-3">
           <DemoStat value={zeros.length} label={`zeros with n ≤ ${rows}`} tone="rose" />
-          <DemoStat value={zeros.join(', ')} label="where" tone="rose" />
           <DemoStat value="3" label="order of the recurrence" />
           <DemoStat value="none" label="root-of-unity ratios among 1 + x, x, 1" tone="emerald" />
         </div>

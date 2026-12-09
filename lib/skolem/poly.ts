@@ -236,12 +236,14 @@ export function ordersWithTotientAtMost(bound: number): number[] {
 }
 
 /** Pretty-print, e.g. "x³ − 2x² + 4x − 4". */
-export function formatPoly(p: readonly bigint[], variable = 'x'): string {
+export function formatPoly(p: readonly bigint[], variable = 'x', ascending = false): string {
   const t = trim(p);
   if (!t.length) return '0';
   const sup = (e: number) => String(e).split('').map((d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)]).join('');
   const parts: string[] = [];
-  for (let i = t.length - 1; i >= 0; i--) {
+  const order = t.map((_, i) => i);
+  if (!ascending) order.reverse();
+  for (const i of order) {
     const c = t[i];
     if (c === ZERO) continue;
     const mag = abs(c);

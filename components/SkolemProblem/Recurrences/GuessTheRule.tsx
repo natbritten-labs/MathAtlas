@@ -5,7 +5,20 @@ import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat 
 import { formatBig } from '@/lib/skolem/bigint';
 import { findRecurrence, generatingFunction, seriesOf } from '@/lib/skolem/closed-form';
 import { OEIS_SEQUENCES } from '@/lib/skolem/data';
-import { formatPoly } from '@/lib/skolem/poly';
+import { formatPoly, trim } from '@/lib/skolem/poly';
+
+/** A generating function in ascending powers, with the denominator's constant term made positive. */
+function fraction(num: readonly bigint[], den: readonly bigint[]): string {
+  const flip = (trim(den)[0] ?? BigInt(1)) < BigInt(0);
+  const neg = (p: readonly bigint[]) => p.map((c) => -c);
+  const n = flip ? neg(num) : [...num];
+  const d = flip ? neg(den) : [...den];
+  const wrap = (p: bigint[]) => {
+    const s = formatPoly(p, 'x', true);
+    return trim(p).filter((c) => c !== BigInt(0)).length > 1 ? `(${s})` : s;
+  };
+  return `${wrap(n)} / ${wrap(d)}`;
+}
 import { makeRecurrence } from '@/lib/skolem/recurrence';
 import { formatRecurrence } from '../shared/format';
 
@@ -71,7 +84,7 @@ export function GuessTheRule() {
             </p>
             {gf && (
               <p>
-                <span className="text-muted-foreground">generating function: Σ u(n)xⁿ = </span>({formatPoly(gf.numerator)}) / ({formatPoly(gf.denominator)})
+                <span className="text-muted-foreground">generating function: Σ u(n)xⁿ = </span>{fraction(gf.numerator, gf.denominator)}
               </p>
             )}
             {next.length > 0 && (

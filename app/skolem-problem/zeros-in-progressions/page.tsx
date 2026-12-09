@@ -61,8 +61,8 @@ export default function ZerosInProgressionsPage() {
           theme="amber"
           description={
             <p>
-              Lay the terms out in L columns, one per residue class. A column that vanishes is a whole arithmetic progression of zeros, proved exactly; the rest are
-              non-degenerate and hold finitely many zeros.
+              Lay the terms out in a grid whose width is a multiple of L, so each column holds one residue class mod L. A class that vanishes is a whole arithmetic
+              progression of zeros, proved exactly; the rest are non-degenerate and hold finitely many zeros.
             </p>
           }
         />
