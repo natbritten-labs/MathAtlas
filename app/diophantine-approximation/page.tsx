@@ -4,6 +4,7 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { DiophantineIcon } from '@/components/shared/ModuleIcons';
 import { DIOPHANTINE_PAGES } from '@/lib/diophantine-approximation-config';
 import { demoCount, getModule } from '@/lib/modules';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Diophantine Approximation | MathAtlas',
@@ -39,18 +40,7 @@ export const metadata: Metadata = {
     'Duffin–Schaeffer conjecture',
     'Littlewood conjecture',
   ],
-  openGraph: {
-    title: 'Diophantine Approximation - How Close Can a Fraction Get?',
-    description:
-      'Expand π and ∛2 to hundreds of certain digits, count the fractions that beat q^(−μ), solve Thue equations completely, and follow the subject from Dirichlet to the claims of December 2026.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Diophantine Approximation - How Close Can a Fraction Get?',
-    description: 'Diophantine approximation, computed live in the browser.',
-  },
+  ...moduleShareMetadata('diophantine-approximation'),
 };
 
 export default function DiophantineApproximationOverview() {
