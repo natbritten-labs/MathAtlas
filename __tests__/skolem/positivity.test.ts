@@ -202,3 +202,23 @@ describe('the Skolem-to-Positivity demo stays fast', () => {
     expect(s2.tooLarge).toBe(true);
   });
 });
+
+describe('eventually zero sequences', () => {
+  it('reports a negative leading term instead of calling every term zero', () => {
+    const r = analysePositivity(makeRecurrence([BigInt(0), BigInt(0)], [BigInt(-1), BigInt(3)]));
+    expect(r.case).toBe('eventually-zero');
+    expect(r.status).toBe('not-positive');
+    expect(r.firstNegative).toBe(0);
+    expect(r.threshold).toBe(2);
+  });
+
+  it('proves positivity when the leading terms are non-negative', () => {
+    const r = analysePositivity(makeRecurrence([BigInt(0), BigInt(0)], [BigInt(2), BigInt(3)]));
+    expect(r.case).toBe('eventually-zero');
+    expect(r.status).toBe('positive');
+  });
+
+  it('keeps the all-zero case separate', () => {
+    expect(analysePositivity(makeRecurrence([BigInt(0), BigInt(0)], [BigInt(0), BigInt(0)])).case).toBe('zero');
+  });
+});

@@ -54,6 +54,8 @@ export function firstNegative(values: readonly bigint[], strict = false): number
 export type PositivityCase =
   /** Every term is zero. */
   | 'zero'
+  /** Zero from some index on, after finitely many nonzero leading terms. */
+  | 'eventually-zero'
   /** One positive real root strictly dominates. */
   | 'dominant-positive'
   /** No positive real root among the dominant roots (Bell and Gerhold). */
@@ -181,7 +183,7 @@ export function analysePositivity(rec: Recurrence, { strict = false, search = 60
       const neg = firstNegative(head, strict);
       const zeroTail = strict ? k : null;
       const first = neg ?? zeroTail;
-      return report({ status: first === null ? 'positive' : 'not-positive', case: 'zero', strict, firstNegative: first, checkedTo: exact.length });
+      return report({ status: first === null ? 'positive' : 'not-positive', case: 'eventually-zero', strict, firstNegative: first, threshold: k, checkedTo: exact.length });
     }
     const shifted = makeRecurrence(minimal.coeffs.slice(0, k - s), terms(minimal, s + k - s, 1e6).values.slice(s, s + k - s));
     const inner = analysePositivity(shifted, { strict, search: Math.max(0, search - s) });

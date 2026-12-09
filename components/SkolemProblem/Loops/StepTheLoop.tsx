@@ -135,6 +135,7 @@ export function StepTheLoop() {
 
 const CASE_WORD: Record<PositivityCase, string> = {
   zero: 'zero',
+  'eventually-zero': 'ends at 0',
   degenerate: 'split',
   unsupported: 'other',
   'no-positive-dominant': 'swings',

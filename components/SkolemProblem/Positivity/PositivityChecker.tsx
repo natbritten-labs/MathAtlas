@@ -129,6 +129,18 @@ function verdictWord(r: PositivityReport): string {
 
 function CheckerCallout({ report: r }: { report: PositivityReport }) {
   if (r.case === 'zero') return <DemoCallout tone="violet">Every term is zero, so the sequence is non-negative, trivially. Give it a nonzero starting value.</DemoCallout>;
+  if (r.case === 'eventually-zero') {
+    return r.status === 'not-positive' ? (
+      <DemoCallout tone="rose">
+        Every term from u({r.threshold}) on is zero, so only the first {r.threshold} matter, and u({r.firstNegative}) is negative: the sequence is not
+        positive.
+      </DemoCallout>
+    ) : (
+      <DemoCallout tone="emerald">
+        Every term from u({r.threshold}) on is zero, and none of the first {r.threshold} is negative, so u(n) ≥ 0 for all n, proved.
+      </DemoCallout>
+    );
+  }
   if (r.case === 'tie' && r.firstNegative !== null) {
     return (
       <DemoCallout tone="rose">
