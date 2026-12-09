@@ -1,0 +1,9 @@
+Some sequences have infinitely many zeros, and when they do, the zeros come in a very tidy way. Take two to the n plus minus two to the n. For every odd n the two halves cancel, so the zeros are one, three, five, seven, and so on forever, an arithmetic progression.
+
+In 1934 Skolem proved that this is the only way to get infinitely many zeros. The zeros of any integer recurrence are a finite set, plus finitely many arithmetic progressions. Mahler and Lech extended it, and it is now called the Skolem, Mahler, Lech theorem.
+
+The first demo looks for the cause of progressions. Plot the characteristic roots. If two of them have a ratio that is a root of unity, like two and minus two, whose ratio is minus one, the recurrence is called degenerate, and the demo joins that pair with a dashed rose line and labels the order. The test is exact. It raises the roots to each possible power m and checks, with whole-number polynomial arithmetic, whether two of them collide. Try the example labelled ratio i, where one complex root divided by another is exactly i.
+
+The second demo lays the terms out in columns, one column for each residue class. A rose column is a whole progression of zeros, and when it is outlined in green, it has been proved to continue forever. Everything outside those columns is a non-degenerate sequence, and has only finitely many zeros. Here is the catch. The theorem says those leftover zeros are finitely many. It does not say where the last one is. That leftover finite set is the whole Skolem problem.
+
+The third demo shows that the theorem needs ordinary arithmetic. In a world where p times one is zero, characteristic p, the sequence one plus x, to the n, minus x to the n, minus one, vanishes at every power of p. The rose rows in Pascal's triangle are those powers: one, two, four, eight, sixteen. Infinitely many zeros, with gaps that keep doubling, and no progression in sight.

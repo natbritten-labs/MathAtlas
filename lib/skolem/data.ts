@@ -126,6 +126,15 @@ export const EXAMPLES: readonly Example[] = [
     source: 'Constructed for this module',
   },
   {
+    id: 'ratio-i',
+    label: 'Ratio i',
+    coeffs: [6, -18, 30, -25],
+    init: [0, 1, 2, 3],
+    note: 'Degenerate, since (1 + 2i)/(2 − i) = i, yet with only one zero: each subsequence u(4n + r) is non-degenerate and none vanishes identically.',
+    source: 'Constructed for this module: characteristic polynomial (x² − 2x + 5)(x² − 4x + 5)',
+    zeros: [0],
+  },
+  {
     id: 'interleaved',
     label: 'Fibonacci − 1, interleaved',
     coeffs: [0, 2, 0, 0, 0, -1],
@@ -141,6 +150,15 @@ export const EXAMPLES: readonly Example[] = [
     note: 'A dominant real root ≈ 1.839 and a smaller complex pair.',
     source: 'OEIS A000073',
     zeros: [0, 1],
+  },
+  {
+    id: 'lucas',
+    label: 'Lucas',
+    coeffs: [1, 1],
+    init: [2, 1],
+    note: 'The Lucas numbers 2, 1, 3, 4, 7, 11, … are never divisible by 5, so none of them is zero.',
+    source: 'Lucas numbers, OEIS A000032',
+    zeros: [],
   },
   {
     id: 'order-five-wall',
