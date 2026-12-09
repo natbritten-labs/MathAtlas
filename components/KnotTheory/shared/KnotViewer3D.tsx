@@ -46,6 +46,12 @@ export interface KnotViewerProps {
   /** Extra objects to add, rebuilt when `extraKey` changes (e.g. a Seifert surface). */
   extra?: (scene: THREE.Scene) => THREE.Object3D | null;
   extraKey?: string;
+  /**
+   * Scale the extra objects with the knot, so a surface given in the curves' own coordinates (a torus,
+   * a companion's tube) stays on the knot as the view refits it. Curves should then be centred at the
+   * origin. Off by default.
+   */
+  extraFollowsKnot?: boolean;
   ariaLabel?: string;
 }
 
@@ -71,13 +77,13 @@ function smoothRing(c: Chain, k: number, out: Float32Array | null): Float32Array
 }
 
 export const KnotViewer3D = forwardRef<KnotViewerHandle, KnotViewerProps>(function KnotViewer3D(
-  { curves, relax = false, draggable = true, params, colours, height = 380, beads = 140, tube = 0.1, autoRotate = false, onChange, onStep, extra, extraKey, ariaLabel },
+  { curves, relax = false, draggable = true, params, colours, height = 380, beads = 140, tube = 0.1, autoRotate = false, onChange, onStep, extra, extraKey, extraFollowsKnot = false, ariaLabel },
   ref,
 ) {
   const containerRef = useRef<HTMLDivElement>(null);
   const chainRef = useRef<Chain | null>(null);
-  const props = useRef({ relax, draggable, params, colours, tube, autoRotate, onChange, onStep, extra });
-  props.current = { relax, draggable, params, colours, tube, autoRotate, onChange, onStep, extra };
+  const props = useRef({ relax, draggable, params, colours, tube, autoRotate, onChange, onStep, extra, extraFollowsKnot });
+  props.current = { relax, draggable, params, colours, tube, autoRotate, onChange, onStep, extra, extraFollowsKnot };
   const api = useRef<{ rebuild: (c: Vec3[][]) => void; rebuildExtra: () => void; view: () => Rotation; setView: (y: number, p: number) => void } | null>(null);
 
   useImperativeHandle(ref, () => ({
@@ -290,6 +296,7 @@ export const KnotViewer3D = forwardRef<KnotViewerHandle, KnotViewerProps>(functi
         writeMeshes();
         props.current.onStep?.({ energy: info.energy, moved: info.moved / c.spacing, steps });
       }
+      if (extraObj && props.current.extraFollowsKnot) extraObj.scale.copy(knotGroup.scale);
       controls.autoRotate = props.current.autoRotate && !drag;
       controls.update();
       renderer.render(scene, camera);
