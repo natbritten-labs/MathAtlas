@@ -134,9 +134,13 @@ export function lastCandidate(misses: readonly NearMiss[]): number {
  * root of n·a = (C + D)·ln n + b. Returns that root (rounded up), at least 2.
  *
  * Works in floating point with C up to 10³⁰⁰, returning Infinity when ρ is 0 or 1 is not below it.
+ * With ρ = 0 there are no smaller roots, u(n) = 2|c|·|λ|ⁿ·cos(nθ + φ) exactly, and there is nothing
+ * for the exponential decay to beat: an exact zero of the cosine can sit at any n, so this argument
+ * gives no horizon. (Without degeneracy there is at most one such zero, since two would make λ/λ̄ a
+ * root of unity.)
  */
 export function bakerHorizon(pa: Pick<PairAnalysis, 'rho' | 'K' | 'restDegree'>, log10C: number): number {
-  if (!(pa.rho > 0)) return 2; // no smaller roots at all: u(n) = 0 exactly when the cosine vanishes
+  if (!(pa.rho > 0)) return Infinity;
   const a = -Math.log(pa.rho);
   if (!(a > 0)) return Infinity;
   const C = 10 ** log10C + pa.restDegree;

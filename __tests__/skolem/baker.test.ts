@@ -3,6 +3,7 @@ import { ZERO } from '@/lib/skolem/bigint';
 import { makeRecurrence, terms } from '@/lib/skolem/recurrence';
 import { analysePair, bakerHorizon, horizonSides, isCandidate, lastCandidate, nearMisses } from '@/lib/skolem/baker';
 import { exampleById } from '@/lib/skolem/data';
+import { classify } from '@/lib/skolem/classify';
 
 const rec = (id: string) => {
   const e = exampleById(id);
@@ -57,8 +58,20 @@ describe('Baker’s horizon', () => {
   });
 
   it('handles the extremes', () => {
-    expect(bakerHorizon({ rho: 0, K: 1, restDegree: 0 }, 12)).toBe(2);
+    expect(bakerHorizon({ rho: 0, K: 1, restDegree: 0 }, 12)).toBe(Infinity);
     expect(bakerHorizon({ rho: 1, K: 1, restDegree: 0 }, 12)).toBe(Infinity);
     expect(bakerHorizon({ rho: 0.999999, K: 1e6, restDegree: 2 }, 300)).toBeGreaterThan(1e300);
+  });
+});
+
+describe('a conjugate pair with no smaller roots', () => {
+  it('claims no horizon, since an exact zero of the cosine can come late', () => {
+    // u(n + 2) = u(n + 1) − 3u(n): roots (1 ± i√11)/2 and nothing else, with a zero at n = 3.
+    const r = makeRecurrence([1, -3], [2, -3]);
+    expect(terms(r, 4).values[3]).toBe(ZERO);
+    const pa = analysePair(r)!;
+    expect(pa.rho).toBe(0);
+    expect(bakerHorizon(pa, 12)).toBe(Infinity);
+    expect(classify(r).pair?.horizon).toBe(Infinity);
   });
 });

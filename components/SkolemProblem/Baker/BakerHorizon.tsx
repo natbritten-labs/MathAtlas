@@ -148,7 +148,7 @@ export function BakerHorizon() {
 }
 
 function HorizonCallout({ logC, N0, lastZero, seconds }: { logC: number; N0: number; lastZero: number; seconds: number }) {
-  if (!Number.isFinite(N0)) return <DemoCallout tone="violet">No horizon: the pair does not strictly dominate.</DemoCallout>;
+  if (!Number.isFinite(N0)) return <DemoCallout tone="violet">No horizon: either the pair does not strictly dominate, or there are no smaller roots for the decay to beat.</DemoCallout>;
   if (logC <= 3) {
     return (
       <DemoCallout tone="emerald">

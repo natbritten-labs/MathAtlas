@@ -142,6 +142,15 @@ function CaseDetails({ c }: { c: Classification }) {
       </p>
     );
   }
+  if (c.method === 'baker' && c.pair && !(c.pair.rho > 0)) {
+    return (
+      <p className="text-sm">
+        |λ| = {num(c.pair.modulus, 4)}, θ = {num(c.pair.theta / Math.PI, 4)}π, and no smaller roots: u(n) = 2|c|·|λ|ⁿ·cos(nθ + φ) exactly. With nothing smaller
+        for the decay to beat, Baker’s argument gives no horizon: the cosine can vanish exactly at a late n, though at most once. Zeros up to 2,000:{' '}
+        <span className="font-mono text-rose-600 dark:text-rose-400">{zeros}</span>.
+      </p>
+    );
+  }
   if (c.method === 'baker' && c.pair) {
     return (
       <p className="text-sm">
@@ -184,9 +193,11 @@ function ClassifierCallout({ c }: { c: Classification }) {
     case 'baker':
       return (
         <DemoCallout tone="emerald">
-          {c.shape === 'three-on-circle'
-            ? 'A complex pair and a real root share the largest circle. The dominant part can still only vanish near isolated angles, two-term expressions of the kind Baker’s theorem bounds, so zeros stop at a computable horizon.'
-            : 'A complex pair dominates: a zero needs nθ + φ exponentially close to an odd multiple of π/2, Baker’s theorem keeps it polynomially far, and the zeros stop at a computable horizon.'}{' '}
+          {c.pair && !(c.pair.rho > 0)
+            ? 'Only a complex pair: a zero needs (λ/λ̄)ⁿ = −c̄/c exactly. As λ/λ̄ is not a root of unity, at most one n can solve that, and comparing heights finds it, so no horizon is needed.'
+            : c.shape === 'three-on-circle'
+              ? 'A complex pair and a real root share the largest circle. The dominant part can still only vanish near isolated angles, two-term expressions of the kind Baker’s theorem bounds, so zeros stop at a computable horizon.'
+              : 'A complex pair dominates: a zero needs nθ + φ exponentially close to an odd multiple of π/2, Baker’s theorem keeps it polynomially far, and the zeros stop at a computable horizon.'}{' '}
           Mignotte, Shorey and Tijdeman (1984) and Vereshchagin (1985) made this work for every real sequence of order up to 4.
         </DemoCallout>
       );
