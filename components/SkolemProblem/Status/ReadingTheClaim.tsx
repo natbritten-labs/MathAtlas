@@ -54,7 +54,7 @@ export function ReadingTheClaim() {
   const key = `${spec.coeffs.join(',')}|${spec.init.join(',')}`;
   if (!searchRef.current || searchRef.current.key !== key) searchRef.current = { key, s: new ModularZeroSearch(rec), zeros: [] };
   const search = searchRef.current;
-  const running = !allZero && search.s.checked < SEARCH_CAP;
+  const running = !allZero && search.s.checked < SEARCH_CAP && search.zeros.length <= 50;
 
   useChunkedLoop(
     (budget) => {
