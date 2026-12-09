@@ -129,6 +129,14 @@ function verdictWord(r: PositivityReport): string {
 
 function CheckerCallout({ report: r }: { report: PositivityReport }) {
   if (r.case === 'zero') return <DemoCallout tone="violet">Every term is zero, so the sequence is non-negative, trivially. Give it a nonzero starting value.</DemoCallout>;
+  if (r.case === 'tie' && r.firstNegative !== null) {
+    return (
+      <DemoCallout tone="rose">
+        A positive root shares the largest modulus with complex roots, the hard case for a general proof, but none is needed here: u({r.firstNegative}) is negative,
+        an exact witness, so the sequence is not positive.
+      </DemoCallout>
+    );
+  }
   if (r.case === 'tie') {
     return (
       <DemoCallout tone="violet">
