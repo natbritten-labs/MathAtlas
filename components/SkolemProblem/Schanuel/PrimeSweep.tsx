@@ -48,7 +48,7 @@ export function PrimeSweep() {
     (ctx, width, height) => {
       const left = 30;
       const bottom = height - 40;
-      const top = 18;
+      const top = 28;
       const slot = (width - left - 8) / rows.length;
       const bw = Math.min(34, slot * 0.6);
       // Narrow canvases (phones) get short labels so neighbouring slots do not run together.
