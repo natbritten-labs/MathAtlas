@@ -2881,6 +2881,37 @@ export function DiophantineIcon({ className = '', size = 32 }: IconProps) {
   );
 }
 
+/** The Skolem problem: the terms of a recurrence as stems around an axis, one of them landing exactly on zero */
+export function SkolemIcon({ className = '', size = 32 }: IconProps) {
+  const stems: [number, number][] = [
+    [4, -5],
+    [8, 7],
+    [12, -9],
+    [20, 11],
+    [24, -12],
+    [28, 13],
+  ];
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 32 32"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+    >
+      <path d="M 2 16 L 30 16" className="stroke-slate-400" strokeWidth="1.2" strokeLinecap="round" opacity="0.7" />
+      {stems.map(([x, h]) => (
+        <g key={x}>
+          <path d={`M ${x} 16 L ${x} ${16 - h}`} className="stroke-amber-500 dark:stroke-amber-300" strokeWidth="1.3" opacity="0.8" />
+          <circle cx={x} cy={16 - h} r="1.5" className="fill-amber-500 dark:fill-amber-300" />
+        </g>
+      ))}
+      <circle cx="16" cy="16" r="2.4" className="fill-rose-500" />
+    </svg>
+  );
+}
+
 /** Each math module's icon, keyed by registry id (see lib/modules.ts). */
 /** A 32 × 32 frame for the economics module icons */
 function Frame({ size, className, children }: IconProps & { children: React.ReactNode }) {
@@ -3133,6 +3164,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'abc-conjecture': AbcIcon,
   'twin-primes': TwinPrimesIcon,
   'diophantine-approximation': DiophantineIcon,
+  'skolem-problem': SkolemIcon,
   'supply-and-demand': SupplyAndDemandIcon,
   'consumer-choice': ConsumerChoiceIcon,
   'firms-and-markets': FirmsAndMarketsIcon,
