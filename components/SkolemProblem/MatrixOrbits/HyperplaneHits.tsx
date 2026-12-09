@@ -203,7 +203,7 @@ function HitsCallout({ analysis, zeros, dim }: { analysis: Analysis; zeros: numb
     case 'singular':
       return (
         <DemoCallout tone="violet">
-          M is singular, so its characteristic polynomial has the root 0 and the recurrence has a_k = 0. The hits are exact, but the certificate needs an
+          M is singular, so its characteristic polynomial has the root 0 and the recurrence has a<sub>k</sub> = 0. The hits are exact, but the certificate needs an
           invertible M.
         </DemoCallout>
       );

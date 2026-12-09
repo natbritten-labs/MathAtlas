@@ -85,7 +85,7 @@ export function NearMisses() {
         </Legend>
         <NearCallout hasPair={!!pa} kind={kind} last={last} zeros={zeros} extra={extra} count={count} margin={margin} />
         <DemoNote>
-          With λ = |λ|e^(iθ) the dominant root and c = |c|e^(iφ) its coefficient, u(n) = 2|c||λ|ⁿcos(nθ + φ) + R(n) with |R(n)| ≤ B(n), the sum of the other
+          With λ = |λ|e<sup>iθ</sup> the dominant root and c = |c|e<sup>iφ</sup> its coefficient, u(n) = 2|c||λ|ⁿcos(nθ + φ) + R(n) with |R(n)| ≤ B(n), the sum of the other
           parts’ sizes. So u(n) = 0 forces |cos(nθ + φ)| ≤ B(n)/(2|c||λ|ⁿ): the line is log₁₀ of the right side’s reciprocal, and grows like n·log₁₀(1/ρ). With a
           single smaller root the bound is exact, so a zero sits on the line itself.
         </DemoNote>

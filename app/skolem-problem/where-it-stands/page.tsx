@@ -96,8 +96,8 @@ export default function WhereItStandsPage() {
           <p>
             <strong>SkolemProblem.lean</strong> states seven things at once, listed in the demo. The heart is skolemBound_explicit: for every order N and every
             M, a recurrence whose coefficients and starting values are at most M in size, if it has a zero, has one at index at most skolemExplicit(N, M). That
-            function is written out in full. With F = N! and P = ((2F)^(F+1))!, it multiplies a few large but ordinary factors, including (M + 1)^P, by
-            2^2^tower(4, 2N + F + 440), where tower(0, x) = x and tower(h + 1, x) = 2^tower(h, x). The file also defines its sequences with care: in
+            function is written out in full. With F = N! and P = ((2F)<sup>F+1</sup>)!, it multiplies a few large but ordinary factors, including (M + 1)<sup>P</sup>, by
+            2<sup>2<sup>tower(4, 2N + F + 440)</sup></sup>, where tower(0, x) = x and tower(h + 1, x) = 2<sup>tower(h, x)</sup>. The file also defines its sequences with care: in
             recSeq the first coefficient multiplies the most recent term, as in this module, while listRecurrence, used for positivity, multiplies the oldest
             term first. If the statement is true, the Skolem problem is decidable at every order: search to the bound. No search could get there; the point
             would be that the problem is solved in principle.

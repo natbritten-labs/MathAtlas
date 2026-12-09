@@ -111,8 +111,8 @@ export default function WillThisLoopTerminatePage() {
         <DeepDive title="Real, rational and integer inputs" accentColor="amber">
           <p>
             Ashish Tiwari proved in 2004 that termination of linear loops on every real input is decidable (“Termination of linear programs”, CAV 2004). For the
-            single-guard loops here, the eigenvalues that matter are the roots of μ_c, the minimal polynomial of the row sequence cAⁿ, which leaves out eigenvalues
-            the guard never sees. If μ_c has a positive real root λ, a matching eigenvector, or for a repeated root a vector in its Jordan chain, gives a real start
+            single-guard loops here, the eigenvalues that matter are the roots of μ<sub>c</sub>, the minimal polynomial of the row sequence cAⁿ, which leaves out eigenvalues
+            the guard never sees. If μ<sub>c</sub> has a positive real root λ, a matching eigenvector, or for a repeated root a vector in its Jordan chain, gives a real start
             that loops forever. If it has none, the guard behaves like a sum of terms in which no positive real root dominates, and every real start leaves. The
             demo counts the positive real roots exactly with a Sturm sequence.
           </p>
@@ -120,7 +120,7 @@ export default function WillThisLoopTerminatePage() {
             The witness Tiwari’s argument finds is usually irrational: for the Fibonacci matrix it points along the golden ratio, and the demo’s floating-point
             copy of it drifts off and exits after a few dozen steps. Mark Braverman showed in 2006 that termination over the rationals is also decidable, and over
             the integers for homogeneous loops like these (“Termination of integer linear programs”, CAV 2006). Rational inputs can all halt when the real ones do
-            not: the demo checks the 2 × 2 case, where that happens only when μ_c is an irreducible quadratic with negative trace, so the forever-looping direction
+            not: the demo checks the 2 × 2 case, where that happens only when μ<sub>c</sub> is an irreducible quadratic with negative trace, so the forever-looping direction
             is irrational. Ouaknine, Sousa Pinto and Worrell extended integer termination to loops with an affine update and a diagonalisable matrix (“On
             termination of integer linear loops”, SODA 2015), and Hosseini, Ouaknine and Worrell removed the diagonalisability condition (ICALP 2019).
           </p>

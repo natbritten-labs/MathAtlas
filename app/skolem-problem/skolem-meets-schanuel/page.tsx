@@ -46,9 +46,9 @@ export default function SkolemMeetsSchanuelPage() {
         </ClientOnly>
         <DeepDive title="What the certificate proves" accentColor="amber">
           <p>
-            Pick an odd prime p that does not divide the last coefficient a_k. The companion matrix M then satisfies Mᵀ ≡ I (mod p) for some period T, and on each
-            class n = r + Tx the sequence is a p-adic analytic function of x, defined for every x in the p-adic integers ℤ_p, which contain all the integers,
-            negative ones included. Strassmann’s theorem (1928) bounds the number of its zeros in ℤ_p by reading the valuations of its power-series coefficients;
+            Pick an odd prime p that does not divide the last coefficient a<sub>k</sub>. The companion matrix M then satisfies Mᵀ ≡ I (mod p) for some period T, and on each
+            class n = r + Tx the sequence is a p-adic analytic function of x, defined for every x in the p-adic integers ℤ<sub>p</sub>, which contain all the integers,
+            negative ones included. Strassmann’s theorem (1928) bounds the number of its zeros in ℤ<sub>p</sub> by reading the valuations of its power-series coefficients;
             see{' '}
             <Link href="/skolem-problem/the-p-adic-proof" className={LINK}>
               The p-adic Proof
@@ -90,7 +90,7 @@ export default function SkolemMeetsSchanuelPage() {
         <DeepDive title="The Skolem conjecture" accentColor="amber">
           <p>
             In 1937 Skolem conjectured that a system of exponential equations with no integer solution already has no solution modulo some integer. For linear
-            recurrences it says: if a simple integer recurrence, run in both directions, never takes the value 0, then there is a modulus m, coprime to a_k, with
+            recurrences it says: if a simple integer recurrence, run in both directions, never takes the value 0, then there is a modulus m, coprime to a<sub>k</sub>, with
             u(n) ≢ 0 (mod m) for every integer n. Bartolomé, Bilu and Luca (Acta Arithmetica, 2013), who named it the exponential local–global principle, proved
             it when the roots generate a multiplicative group of rank one, which includes every simple recurrence of order 2. Bertók and Hajdu showed it holds
             for “almost all” instances in a density sense. In general it is wide open.
@@ -102,7 +102,7 @@ export default function SkolemMeetsSchanuelPage() {
           </p>
           <p>
             Lipton, Luca, Nieuwveld, Ouaknine, Purser and Worrell (LICS 2022) proved that the Skolem problem is decidable for simple integer recurrences of order
-            5 assuming the Skolem conjecture alone, and unconditionally for reversible recurrences (a_k = ±1, so the sequence stays integral backwards) of order
+            5 assuming the Skolem conjecture alone, and unconditionally for reversible recurrences (a<sub>k</sub> = ±1, so the sequence stays integral backwards) of order
             at most 7. Nieuwveld’s thesis (2025) extends the conditional result to orders 6 and 7.
           </p>
         </DeepDive>
@@ -124,7 +124,7 @@ export default function SkolemMeetsSchanuelPage() {
         </ClientOnly>
         <DeepDive title="The p-adic Schanuel conjecture, and where it is needed" accentColor="amber">
           <p>
-            Schanuel’s conjecture says that if t₁, …, t_s are linearly independent over the rationals, then among t₁, …, t_s, e^t₁, …, e^t_s at least s are
+            Schanuel’s conjecture says that if t₁, …, t<sub>s</sub> are linearly independent over the rationals, then among t₁, …, t<sub>s</sub>, e<sup>t₁</sup>, …, e<sup>t<sub>s</sub></sup> at least s are
             algebraically independent. It contains most of what is known and conjectured about the transcendence of e, π and logarithms. The p-adic version
             replaces e by the p-adic exponential. The 2022 algorithm needs only a weak form: that p-adic logarithms of algebraic numbers, if linearly independent,
             satisfy no polynomial relation. The linear case is Brumer’s theorem, the p-adic analogue of Baker’s theorem; see{' '}
@@ -135,7 +135,7 @@ export default function SkolemMeetsSchanuelPage() {
           </p>
           <p>
             In the sweep, a prime with excess bound has p-adic zeros that are not integers. Some are rational: for 4ⁿ + 2 and p = 3, n = ½ is a 3-adic zero,
-            reflecting 4^½ = −2. Nobody knows how to certify in general that a p-adic zero is not an integer, and that gap is why the p-adic Skolem problem, which
+            reflecting 4<sup>1/2</sup> = −2. Nobody knows how to certify in general that a p-adic zero is not an integer, and that gap is why the p-adic Skolem problem, which
             Bacik, Ouaknine, Purser and Worrell decide assuming the p-adic Schanuel conjecture (STACS 2026, arXiv:2504.14413), does not settle the Skolem problem
             itself. For more on p-adic numbers, see{' '}
             <Link href="/p-adic-numbers/hensels-lemma" className={LINK}>

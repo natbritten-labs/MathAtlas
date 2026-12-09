@@ -43,10 +43,10 @@ export default function MatrixPowersAndOrbitsPage() {
         </ClientOnly>
         <DeepDive title="Recurrences and matrices are the same thing" accentColor="amber">
           <p>
-            For u(n + k) = a₁u(n + k − 1) + ⋯ + a_k u(n), take v = (u(0), …, u(k − 1)), let M shift the vector up and put the recurrence in the last row, and let
-            c pick out the first coordinate. Then u(n) = c·Mⁿv. In the other direction, if χ(x) = x^d − b₁x^(d−1) − ⋯ − b_d is the characteristic polynomial of a d
-            × d matrix M, Cayley–Hamilton gives M^d = b₁M^(d−1) + ⋯ + b_d I, and multiplying by c on the left and Mⁿv on the right shows that c·Mⁿv obeys the
-            recurrence with coefficients b₁, …, b_d. The demo computes that recurrence for whatever matrix you type and hands it to the p-adic certificate of{' '}
+            For u(n + k) = a₁u(n + k − 1) + ⋯ + a<sub>k</sub> u(n), take v = (u(0), …, u(k − 1)), let M shift the vector up and put the recurrence in the last row, and let
+            c pick out the first coordinate. Then u(n) = c·Mⁿv. In the other direction, if χ(x) = x<sup>d</sup> − b₁x<sup>d−1</sup> − ⋯ − b<sub>d</sub> is the characteristic polynomial of a d
+            × d matrix M, Cayley–Hamilton gives M<sup>d</sup> = b₁M<sup>d−1</sup> + ⋯ + b<sub>d</sub> I, and multiplying by c on the left and Mⁿv on the right shows that c·Mⁿv obeys the
+            recurrence with coefficients b₁, …, b<sub>d</sub>. The demo computes that recurrence for whatever matrix you type and hands it to the p-adic certificate of{' '}
             <Link href="/skolem-problem/the-p-adic-proof" className="text-module hover:underline">
               The p-adic Proof
             </Link>
@@ -111,7 +111,7 @@ export default function MatrixPowersAndOrbitsPage() {
         </ClientOnly>
         <DeepDive title="One matrix is easy, two can be undecidable" accentColor="amber">
           <p>
-            For a single matrix the question is trivial: some power is zero exactly when M is nilpotent, and then M^d = 0. With a set of matrices the products
+            For a single matrix the question is trivial: some power is zero exactly when M is nilpotent, and then M<sup>d</sup> = 0. With a set of matrices the products
             branch, and Mike Paterson showed in 1970 that mortality is undecidable for 3 × 3 integer matrices, by encoding Post’s correspondence problem in
             products of matrices. The undecidability means no search, however clever, can tell every immortal set apart from one whose zero product is just very
             long: compare the “Immortal, but the search cannot tell” set, which this search cannot classify.

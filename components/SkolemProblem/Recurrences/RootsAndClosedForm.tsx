@@ -98,7 +98,7 @@ export function RootsAndClosedForm() {
               ))}
             </div>
           ) : (
-            <p className="text-xs text-muted-foreground">a_k = 0, so 0 is a root and the closed form only holds from some n on. Make the last coefficient nonzero.</p>
+            <p className="text-xs text-muted-foreground">a<sub>k</sub> = 0, so 0 is a root and the closed form only holds from some n on. Make the last coefficient nonzero.</p>
           )}
           <div className="grid grid-cols-2 gap-3">
             <DemoStat value={formatBig(exactN, 14)} label={`u(${n}), exact`} />

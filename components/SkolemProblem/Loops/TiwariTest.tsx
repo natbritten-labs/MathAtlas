@@ -128,7 +128,7 @@ export function TiwariTest() {
           <IntVectorInput name="c" value={setup.c} onChange={(v) => setSetup({ ...setup, label: 'custom', c: v })} />
         </div>
         <p className="break-words font-mono text-xs text-foreground/80">
-          μ_c(x) = {formatPoly(real.mu)}
+          μ<sub>c</sub>(x) = {formatPoly(real.mu)}
           {real.witness ? `;  real witness ≈ (${real.witness.map((t) => t.toFixed(4)).join(', ')})`.replace(/-/g, '−') : ''}
           {intStart ? `;  integer start (${intStart.join(', ')})`.replace(/-/g, '−') : ''}
         </p>
@@ -139,7 +139,7 @@ export function TiwariTest() {
         </Legend>
         <TiwariCallout real={real} rational={rational} wExit={wExit} />
         <DemoNote>
-          μ_c is the least common multiple of the minimal polynomials of the coordinate sequences of c·Aⁿ, found exactly by Berlekamp–Massey; its roots are the
+          μ<sub>c</sub> is the least common multiple of the minimal polynomials of the coordinate sequences of c·Aⁿ, found exactly by Berlekamp–Massey; its roots are the
           eigenvalues some input can make visible to the guard. A. Tiwari, “Termination of linear programs”, CAV 2004 (decidable over ℝ); M. Braverman,
           “Termination of integer linear programs”, CAV 2006 (over ℚ, and over ℤ for homogeneous loops like this one). The rational verdict here is the 2×2 case;
           the real one works in any dimension. The vertical axis is c·xₙ/(|c|·|xₙ|), the cosine of the angle between c and the state.
@@ -154,7 +154,7 @@ function TiwariCallout({ real, rational, wExit }: { real: RealTermination; ratio
   if (real.terminatesOnAllReals) {
     return (
       <DemoCallout tone="emerald">
-        μ_c has no positive real root, so every input stops: whatever the start, c·Aⁿx has no positive dominant root and must turn negative (Bell and Gerhold). How
+        μ<sub>c</sub> has no positive real root, so every input stops: whatever the start, c·Aⁿx has no positive dominant root and must turn negative (Bell and Gerhold). How
         many iterations a start survives still depends on the start.
       </DemoCallout>
     );
@@ -170,7 +170,7 @@ function TiwariCallout({ real, rational, wExit }: { real: RealTermination; ratio
   }
   return (
     <DemoCallout tone="rose">
-      Not every input stops: μ_c has the positive root λ ≈ {real.lambda?.toFixed(4)}, and a start{real.jordan ? ' built from a generalised eigenvector (c cannot see the eigenvector itself)' : ' along its eigenvector'}{' '}
+      Not every input stops: μ<sub>c</sub> has the positive root λ ≈ {real.lambda?.toFixed(4)}, and a start{real.jordan ? ' built from a generalised eigenvector (c cannot see the eigenvector itself)' : ' along its eigenvector'}{' '}
       keeps c·x positive forever.
       {rational ? (rational.witness ? ` An integer start does it too: (${rational.witness.map(String).join(', ')}).`.replace(/-/g, '−') : ` Over the integers: ${rational.reason}.`) : ''}
       {drift}

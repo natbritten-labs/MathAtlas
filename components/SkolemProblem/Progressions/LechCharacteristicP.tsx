@@ -71,7 +71,7 @@ export function LechCharacteristicP() {
         </Legend>
         <LechCallout p={p} zeros={zeros} />
         <DemoNote>
-          (1 + x)ⁿ − xⁿ − 1 = Σ C(n, i)xⁱ over 0 &lt; i &lt; n, so it is zero in F_p[x] exactly when p divides every inner binomial coefficient of row n, which by
+          (1 + x)ⁿ − xⁿ − 1 = Σ C(n, i)xⁱ over 0 &lt; i &lt; n, so it is zero in F<sub>p</sub>[x] exactly when p divides every inner binomial coefficient of row n, which by
           Kummer’s theorem happens exactly when n is a power of p. Blank cells are coefficients divisible by p.
         </DemoNote>
       </DemoControls>

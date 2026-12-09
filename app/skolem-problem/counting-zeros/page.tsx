@@ -117,7 +117,7 @@ export default function CountingZerosPage() {
             only on t. Jan-Hendrik Evertse, Hans Peter Schlickewei and Schmidt (Annals of Math. 155,
             2002) bounded the number of non-degenerate solutions of a unit equation by exp((6n)³ⁿ(r + 1)), which gives exp((6t)³ᵗ) for simple recurrences. Peter
             Allen (J. Number Theory 126, 2007) improved Schmidt’s triple exponential to exp exp exp(√(11t) log t), and Francesco Amoroso and Evelina Viada (Acta
-            Arith. 147, 2011) saved a whole exponential: at most (8kᵃ)^(8k⁶ᵃ) zeros when the characteristic polynomial has k distinct roots, each of multiplicity at
+            Arith. 147, 2011) saved a whole exponential: at most (8k<sup>a</sup>)<sup>8k<sup>6a</sup></sup> zeros when the characteristic polynomial has k distinct roots, each of multiplicity at
             most a.
           </p>
           <p>

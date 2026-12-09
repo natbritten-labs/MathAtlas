@@ -44,7 +44,7 @@ export default function DoesItEverHitZeroPage() {
         </ClientOnly>
         <DeepDive title="Linear recurrences and the question" accentColor="amber">
           <p>
-            A <em>linear recurrence of order k</em> with integer coefficients a₁, …, a_k is a rule u(n + k) = a₁u(n + k − 1) + a₂u(n + k − 2) + … + a_ku(n). Given
+            A <em>linear recurrence of order k</em> with integer coefficients a₁, …, a<sub>k</sub> is a rule u(n + k) = a₁u(n + k − 1) + a₂u(n + k − 2) + … + a<sub>k</sub>u(n). Given
             integer starting values u(0), …, u(k − 1), it produces an integer sequence. Fibonacci is order 2: u(n + 2) = u(n + 1) + u(n). Such sequences are also
             called linear recurrence sequences, and they are among the simplest infinite objects in mathematics: the rule and k starting values describe the whole
             sequence.

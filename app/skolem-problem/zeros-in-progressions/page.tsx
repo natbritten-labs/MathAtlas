@@ -112,7 +112,7 @@ export default function ZerosInProgressionsPage() {
         </ClientOnly>
         <DeepDive title="What goes wrong" accentColor="amber">
           <p>
-            Lech gave this example in his 1953 paper. The roots 1 + x, x and 1 have no root-of-unity ratios in the field F_p(x), so the sequence is non-degenerate,
+            Lech gave this example in his 1953 paper. The roots 1 + x, x and 1 have no root-of-unity ratios in the field F<sub>p</sub>(x), so the sequence is non-degenerate,
             yet it has infinitely many zeros, at 1, p, p², …, and these do not contain an arithmetic progression. In characteristic p, (1 + x)<sup>p</sup> = 1 + x
             <sup>p</sup> (the “freshman’s dream”), and repeating it gives the zeros at every power of p.
           </p>

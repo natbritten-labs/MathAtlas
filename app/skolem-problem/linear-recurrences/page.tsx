@@ -20,9 +20,9 @@ export default function LinearRecurrencesPage() {
     <SkolemProblemPageLayout slug="linear-recurrences">
       <PageHeader title="Linear Recurrences" theme="amber">
         <p>
-          The rule u(n + k) = a₁u(n + k − 1) + … + a_ku(n) looks like a recipe for computing terms one at a time, but it hides a formula. Try u(n) = λⁿ: it fits the
-          rule exactly when λ<sup>k</sup> = a₁λ<sup>k−1</sup> + … + a_k, that is, when λ is a root of the <strong>characteristic polynomial</strong> x<sup>k</sup> −
-          a₁x<sup>k−1</sup> − … − a_k. Every solution is a combination of these powers (with polynomial factors when a root is repeated), so the whole sequence is
+          The rule u(n + k) = a₁u(n + k − 1) + … + a<sub>k</sub>u(n) looks like a recipe for computing terms one at a time, but it hides a formula. Try u(n) = λⁿ: it fits the
+          rule exactly when λ<sup>k</sup> = a₁λ<sup>k−1</sup> + … + a<sub>k</sub>, that is, when λ is a root of the <strong>characteristic polynomial</strong> x<sup>k</sup> −
+          a₁x<sup>k−1</sup> − … − a<sub>k</sub>. Every solution is a combination of these powers (with polynomial factors when a root is repeated), so the whole sequence is
           governed by a handful of complex numbers. Whether it can hit zero comes down to how those powers can cancel.
         </p>
       </PageHeader>
@@ -43,8 +43,8 @@ export default function LinearRecurrencesPage() {
         </ClientOnly>
         <DeepDive title="Exponential polynomials" accentColor="amber">
           <p>
-            If the characteristic polynomial has distinct roots λ₁, …, λ_s with multiplicities m₁, …, m_s (and a_k ≠ 0, so no root is 0), every solution of the
-            recurrence has the form u(n) = P₁(n)λ₁ⁿ + … + P_s(n)λ_sⁿ with deg Pᵢ &lt; mᵢ. Expressions of this shape are called exponential polynomials. The k
+            If the characteristic polynomial has distinct roots λ₁, …, λ<sub>s</sub> with multiplicities m₁, …, m<sub>s</sub> (and a<sub>k</sub> ≠ 0, so no root is 0), every solution of the
+            recurrence has the form u(n) = P₁(n)λ₁ⁿ + … + P<sub>s</sub>(n)λ<sub>s</sub>ⁿ with deg Pᵢ &lt; mᵢ. Expressions of this shape are called exponential polynomials. The k
             coefficients of the Pᵢ are fixed by the k starting values, by solving a Vandermonde system (a confluent one when roots repeat). A recurrence whose roots
             are all simple is called <em>simple</em>; many theorems are proved only for simple recurrences.
           </p>
@@ -80,7 +80,7 @@ export default function LinearRecurrencesPage() {
         </ClientOnly>
         <DeepDive title="Matrices and recurrences are the same thing" accentColor="amber">
           <p>
-            The companion matrix has 1s just above the diagonal and the coefficients a_k, …, a₁ in its last row. Its characteristic polynomial is the characteristic
+            The companion matrix has 1s just above the diagonal and the coefficients a<sub>k</sub>, …, a₁ in its last row. Its characteristic polynomial is the characteristic
             polynomial of the recurrence, so its eigenvalues are the roots λᵢ. Conversely, for any square integer matrix A and integer vectors b and c, the numbers
             u(n) = cᵀAⁿb satisfy a linear recurrence whose characteristic polynomial is that of A, by the Cayley–Hamilton theorem. So the Skolem problem can be
             restated: does the orbit Aⁿb ever land on the hyperplane cᵀx = 0? See{' '}
@@ -113,7 +113,7 @@ export default function LinearRecurrencesPage() {
         <DeepDive title="Generating functions" accentColor="amber">
           <p>
             A sequence satisfies a linear recurrence with constant coefficients exactly when its generating function Σ u(n)xⁿ is a rational function N(x)/Q(x) with
-            deg N &lt; deg Q. The denominator is Q(x) = 1 − a₁x − … − a_kx<sup>k</sup>, the characteristic polynomial with its coefficients reversed, and partial
+            deg N &lt; deg Q. The denominator is Q(x) = 1 − a₁x − … − a<sub>k</sub>x<sup>k</sup>, the characteristic polynomial with its coefficients reversed, and partial
             fractions turn N/Q back into the closed form. For integer sequences Fatou’s lemma (1906) says the recurrence can be taken with integer coefficients.
           </p>
           <p>

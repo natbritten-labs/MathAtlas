@@ -191,7 +191,7 @@ export function RecordZeros() {
         </Legend>
         <RecordCallout id={id} cert={cert} positive={positive} negative={negZeros} />
         <DemoNote>
-          Terms are exact BigInts; for n &lt; 0 the recurrence runs backwards, with a_k^m·u(−m) kept as an integer. The certificate (lib/skolem/padic.ts) splits the
+          Terms are exact BigInts; for n &lt; 0 the recurrence runs backwards, with a<sub>k</sub><sup>m</sup>·u(−m) kept as an integer. The certificate (lib/skolem/padic.ts) splits the
           indices into classes n ≡ r (mod T), where the companion matrix satisfies Mᵀ ≡ I (mod p), bounds the zeros of each class by Strassmann’s theorem, and
           refines a class p ways, or rules it out by a congruence u(n) ≢ 0 (mod q), until every bound equals the zeros found. Sources: {example.source}.
         </DemoNote>

@@ -77,7 +77,7 @@ export function LocalSide() {
           </div>
           {shown?.verdict === 'not-coprime' ? (
             <p className="text-xs text-muted-foreground">
-              {shownM} shares a factor with a_k = {String(rec.coeffs[rec.coeffs.length - 1]).replace('-', '−')}, so the recurrence cannot be run backwards mod {shownM}
+              {shownM} shares a factor with a<sub>k</sub> = {String(rec.coeffs[rec.coeffs.length - 1]).replace('-', '−')}, so the recurrence cannot be run backwards mod {shownM}
               and the residues need not cover the negative indices. Such moduli are not allowed.
             </p>
           ) : (
@@ -118,12 +118,12 @@ export function LocalSide() {
         <Legend>
           <Key colour={INK.proved}>witness: never 0 mod m</Key>
           <Key colour={INK.zero}>0 appears mod m</Key>
-          <Key colour="rgba(148, 163, 184, 0.45)">m shares a factor with a_k</Key>
+          <Key colour="rgba(148, 163, 184, 0.45)">m shares a factor with a<sub>k</sub></Key>
           <Key colour={INK.open}>period too long to check</Key>
         </Legend>
         <LocalCallout id={id} witness={trials.witness} upTo={upTo} note={ex.note} />
         <DemoNote>
-          With gcd(m, a_k) = 1 the companion matrix is invertible mod m, so the residues are purely periodic in both directions and one period covers every integer
+          With gcd(m, a<sub>k</sub>) = 1 the companion matrix is invertible mod m, so the residues are purely periodic in both directions and one period covers every integer
           n. Periods are computed up to 20,000. The Skolem conjecture is proved for simple sequences whose roots generate a multiplicative group of rank one,
           which includes every simple sequence of order 2 (Bartolomé, Bilu and Luca, Acta Arith. 2013).
         </DemoNote>

@@ -175,7 +175,7 @@ export function DominantVersusRest() {
 function DominantCallout({ a, zeros, unconfirmed, searched }: { a: DominantAnalysis; zeros: number[]; unconfirmed: number[]; searched: number }) {
   if (a.kind === 'zero') return <DemoCallout tone="violet">Every term is zero. Choose a nonzero starting value.</DemoCallout>;
   if (a.kind === 'root-at-zero') {
-    return <DemoCallout tone="violet">The last coefficient is 0, so 0 is a characteristic root and the closed form holds only from some n on. Make a_k nonzero.</DemoCallout>;
+    return <DemoCallout tone="violet">The last coefficient is 0, so 0 is a characteristic root and the closed form holds only from some n on. Make a<sub>k</sub> nonzero.</DemoCallout>;
   }
   if (a.kind === 'conjugate-pair') {
     return (

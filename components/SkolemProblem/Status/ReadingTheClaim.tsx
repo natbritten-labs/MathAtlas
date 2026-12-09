@@ -130,12 +130,12 @@ export function ReadingTheClaim() {
         <div className="space-y-1 rounded-lg border bg-muted/30 p-3 text-xs leading-relaxed text-foreground/85">
           <p>
             <strong>In words.</strong> If this recurrence has a zero, the file claims it has one at index at most B = skolemExplicit({N}, {M}). B is at least
-            2^2^2^2^2^2^{size.x} and less than the same tower on {size.x + 1}. Write B in decimal, count its digits, count the digits of that, and so on: after six
+            a tower of six 2s topped by {size.x} and less than the same tower on {size.x + 1}. Write B in decimal, count its digits, count the digits of that, and so on: after six
             rounds about {num(size.iteratedLog10, 4)} is left. Every other factor in the formula only adds δ to log₂ B = tower(5, {size.x}) + δ, where δ is {delta}:
             nothing, next to tower(5, {size.x}).
           </p>
           <p>
-            Beyond B, the file claims, whether u(k) = 0 depends only on k modulo skolemPeriod({N}) = ((2·{N}!)^({N}!+1))!
+            Beyond B, the file claims, whether u(k) = 0 depends only on k modulo skolemPeriod({N}) = ((2·{N}!)<sup>{N}!+1</sup>)!
             {simple ? `, and this recurrence is simple, so its sign settles by index signsExplicit(${N}, ${M}), a tower of seven 2s on ${N}! + ${M} + 490.` : '. It is not simple, so the positivity parts do not apply to it.'}
           </p>
         </div>

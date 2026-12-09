@@ -222,7 +222,7 @@ function CertificateCallout({
 }) {
   if (allZero) return <DemoCallout tone="violet">Every starting value is zero, so every term is zero: nothing to certify.</DemoCallout>;
   if (!search || !usable || search.state === 'unusable') {
-    return <DemoCallout>{p} divides the last coefficient a_k, so the recurrence does not run backwards mod {p}. Choose another prime.</DemoCallout>;
+    return <DemoCallout>{p} divides the last coefficient a<sub>k</sub>, so the recurrence does not run backwards mod {p}. Choose another prime.</DemoCallout>;
   }
   if (search.state === 'too-long') {
     return (

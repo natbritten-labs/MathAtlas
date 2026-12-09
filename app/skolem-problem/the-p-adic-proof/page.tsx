@@ -46,7 +46,7 @@ export default function ThePadicProofPage() {
         </ClientOnly>
         <DeepDive title="Skolem’s method" accentColor="amber">
           <p>
-            Write the recurrence with its companion matrix M, so u(n) = e·Mⁿ·v for a fixed row e and starting vector v. If p does not divide a<sub>k</sub>, then det M = ±a<sub>k</sub>
+            Write the recurrence with its companion matrix M, so u(n) = e·Mⁿ·v for a fixed row e and starting vector v. If p does not divide a<sub>k</sub>, then det M = ±a<sub>k</sub>{' '}
             is a unit modulo p, M is invertible over ℤ/p, and since there are finitely many invertible matrices mod p, some power is the identity: Mᵀ = I + pB for an
             integer matrix B. If p divided a<sub>k</sub>, M would be singular mod p and no power of it could be the identity, which is why those primes are excluded.
           </p>

@@ -87,7 +87,7 @@ export function SamplingDemo() {
           <div className="rounded-lg border bg-muted/30 p-3 font-mono text-xs leading-relaxed break-words">
             u(n + {rec.coeffs.length}) = {rec.coeffs.map((b, i) => `${i === 0 ? '' : b < 0 ? ' − ' : ' + '}${num(i === 0 ? b : Math.abs(b), 5)}·u(n${rec.coeffs.length - 1 - i ? ` + ${rec.coeffs.length - 1 - i}` : ''})`).join('')}
             <div className="mt-1 text-muted-foreground">
-              roots e^(λh): {rec.roots.map((r) => `${formatComplex(r.z, 3)} (|·| = ${num(r.modulus, 3)})`).join(', ')}
+              roots e<sup>λh</sup>: {rec.roots.map((r) => `${formatComplex(r.z, 3)} (|·| = ${num(r.modulus, 3)})`).join(', ')}
             </div>
           </div>
         )}
@@ -103,7 +103,7 @@ export function SamplingDemo() {
         </Legend>
         <SamplingCallout id={id} h={h} missed={missed} changes={cmp?.signChanges.length ?? 0} zeros={cmp?.zerosOfF.length ?? 0} />
         <DemoNote>
-          The samples satisfy the recurrence above exactly (up to rounding), with characteristic roots e^(λh) for the roots λ of the differential equation. For
+          The samples satisfy the recurrence above exactly (up to rounding), with characteristic roots e<sup>λh</sup> for the roots λ of the differential equation. For
           sin t and h = 1 the recurrence is u(n + 2) = 2 cos 1 · u(n + 1) − u(n), and 2 cos 1 is transcendental (Lindemann–Weierstrass), so sampling does not turn
           the continuous problem into a Skolem problem over the integers.
         </DemoNote>

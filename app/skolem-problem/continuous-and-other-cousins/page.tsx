@@ -35,7 +35,7 @@ export default function ContinuousAndOtherCousinsPage() {
           theme="amber"
           description={
             <p>
-              Choose a linear differential equation and initial values. Its solution is a sum of terms P(t)·e^(λt). Sign changes prove zeros; the circled places
+              Choose a linear differential equation and initial values. Its solution is a sum of terms P(t)·e<sup>λt</sup>. Sign changes prove zeros; the circled places
               are where the curve comes near 0 without crossing, and sampling cannot tell whether it touches.
             </p>
           }
@@ -45,7 +45,7 @@ export default function ContinuousAndOtherCousinsPage() {
         </ClientOnly>
         <DeepDive title="What is known about the continuous problem" accentColor="amber">
           <p>
-            A function f(t) = Σ Pᵢ(t)·e^(λᵢt), with the λᵢ the roots of an integer polynomial, is an <em>exponential polynomial</em>, and every solution of a linear
+            A function f(t) = Σ Pᵢ(t)·e<sup>λᵢt</sup>, with the λᵢ the roots of an integer polynomial, is an <em>exponential polynomial</em>, and every solution of a linear
             differential equation with constant integer coefficients is one; see{' '}
             <Link href="/diff-equations/second-order" className={LINK}>
               Second-Order &amp; Oscillators
@@ -75,7 +75,7 @@ export default function ContinuousAndOtherCousinsPage() {
           theme="amber"
           description={
             <p>
-              Read the continuous solution only at t = 0, h, 2h, …. The samples form a linear recurrence with roots e^(λh). Change h and see which zeros of the
+              Read the continuous solution only at t = 0, h, 2h, …. The samples form a linear recurrence with roots e<sup>λh</sup>. Change h and see which zeros of the
               curve the samples notice.
             </p>
           }
@@ -85,8 +85,8 @@ export default function ContinuousAndOtherCousinsPage() {
         </ClientOnly>
         <DeepDive title="Discrete and continuous" accentColor="amber">
           <p>
-            Sampling turns P(t)·e^(λt) into P(nh)·(e^(λh))ⁿ, so u(n) = f(nh) is a linear recurrence whose characteristic roots are e^(λh). The two problems are
-            nonetheless different. The coefficients of the sampled recurrence are symmetric functions of the e^(λh), which are transcendental for nonzero
+            Sampling turns P(t)·e<sup>λt</sup> into P(nh)·(e<sup>λh</sup>)ⁿ, so u(n) = f(nh) is a linear recurrence whose characteristic roots are e<sup>λh</sup>. The two problems are
+            nonetheless different. The coefficients of the sampled recurrence are symmetric functions of the e<sup>λh</sup>, which are transcendental for nonzero
             algebraic λh (Lindemann–Weierstrass), so the sampled sequence is not an integer recurrence. And a zero of f between two samples leaves no trace
             unless the samples change sign, while a zero of the samples needs f(nh) to be exactly 0 at a sample point.
           </p>
@@ -141,7 +141,7 @@ export default function ContinuousAndOtherCousinsPage() {
         <ul className="space-y-2 text-sm">
           <li>Solutions of linear ODEs with integer coefficients are exponential polynomials. Whether one vanishes is the continuous Skolem problem.</li>
           <li>A sign change proves a zero; a touch looks like a near miss. Bounded time is decidable assuming Schanuel’s conjecture (2016); unbounded time is open.</li>
-          <li>Sampling at times nh gives a recurrence with roots e^(λh), but with transcendental coefficients, so the problems do not reduce to each other directly.</li>
+          <li>Sampling at times nh gives a recurrence with roots e<sup>λh</sup>, but with transcendental coefficients, so the problems do not reduce to each other directly.</li>
           <li>
             Whether a Markov chain’s probability ever equals a given value is a Skolem instance, and every Skolem instance arises this way (Akshay, Antonopoulos,
             Ouaknine and Worrell, 2015).

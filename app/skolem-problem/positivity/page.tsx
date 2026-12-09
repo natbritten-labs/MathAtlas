@@ -116,7 +116,7 @@ export default function PositivityPage() {
         </ClientOnly>
         <DeepDive title="Why the reduction does not help in practice" accentColor="amber">
           <p>
-            If u has characteristic roots λ₁, …, λ_k then u(n)² is a combination of the products λᵢλⱼ, of which there are at most k(k + 1)/2, so u² satisfies a
+            If u has characteristic roots λ₁, …, λ<sub>k</sub> then u(n)² is a combination of the products λᵢλⱼ, of which there are at most k(k + 1)/2, so u² satisfies a
             recurrence of that order, and w = u² − 1 one of order at most k(k + 1)/2 + 1. A Positivity algorithm at order 15 would therefore decide Skolem at order 5.
           </p>
           <p>
