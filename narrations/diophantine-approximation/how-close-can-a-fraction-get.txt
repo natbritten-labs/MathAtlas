@@ -1,0 +1,11 @@
+Three hundred and fifty-five over one hundred and thirteen agrees with pi to six decimal places, with a denominator of only three digits. This module is about that trade-off. How close can a fraction p over q come to a number, for the size of q?
+
+With denominator q, the fractions sit one over q apart, so one of them is always within one over 2 q. The question is whether you can beat that, and Dirichlet's answer, from 1842, is the target drawn in rose: one over q squared.
+
+The first demo takes one denominator at a time. The near-white line is your number. In the upper strip, the fractions with denominator q are marked around it. The lower strip magnifies the same picture q times, so the rose band, one over q squared on each side, always looks the same size. Slide q along. Usually the nearest fraction lands far outside the band. Now and then it falls inside, and turns teal. Seven works for pi. So does one hundred and thirteen.
+
+The second demo takes every denominator at once. Each grey dot is the error of the nearest fraction, times q squared, on a log scale. The grey cloud climbs as q grows, but a few dots stay below the rose line, and the teal dots are the records, each closer than every smaller denominator. For pi, watch the record at one hundred and thirteen dive far below the rest. For the golden ratio, the records never dive at all. They level off just under one half.
+
+The last demo is Dirichlet's proof. Take the fractional parts of alpha, two alpha, and so on up to Q alpha, plus zero. That is Q plus one points, dropped into Q boxes, so two of them must share a box. The two teal points are the first such pair. Subtract them and you get a denominator q, at most Q, with q times alpha within one over Q of a whole number. Divide by q, and the fraction is closer than one over q squared. Raise Q and the pigeonholes force a better one, forever.
+
+So every irrational number has infinitely many fractions inside one over q squared, and no rational number does. What else a number allows says a lot about what kind of number it is.
