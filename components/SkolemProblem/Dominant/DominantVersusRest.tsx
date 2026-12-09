@@ -100,7 +100,7 @@ export function DominantVersusRest() {
         ctx.strokeStyle = colour;
         ctx.setLineDash(dash);
         ctx.beginPath();
-        ctx.arc(cx, cy, r * s, 0, 2 * Math.PI);
+        ctx.arc(cx, cy, Math.max(0, r * s), 0, 2 * Math.PI);
         ctx.stroke();
         ctx.restore();
       };

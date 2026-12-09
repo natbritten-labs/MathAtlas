@@ -63,7 +63,7 @@ export function RootsAndClosedForm() {
         ctx.strokeStyle = colour;
         ctx.setLineDash(dash);
         ctx.beginPath();
-        ctx.arc(cx, cy, r * scale, 0, 2 * Math.PI);
+        ctx.arc(cx, cy, Math.max(0, r * scale), 0, 2 * Math.PI);
         ctx.stroke();
         ctx.restore();
       };

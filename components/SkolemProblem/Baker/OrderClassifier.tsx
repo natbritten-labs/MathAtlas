@@ -68,7 +68,7 @@ export function OrderClassifier() {
         ctx.strokeStyle = INK.dominant;
         ctx.setLineDash([6, 4]);
         ctx.beginPath();
-        ctx.arc(cx, cy, top * s, 0, 2 * Math.PI);
+        ctx.arc(cx, cy, Math.max(0, top * s), 0, 2 * Math.PI);
         ctx.stroke();
         ctx.restore();
       }
