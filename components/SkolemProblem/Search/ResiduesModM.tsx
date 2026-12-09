@@ -29,12 +29,12 @@ export function ResiduesModM() {
     (ctx, width, height) => {
       if (!cycle) return;
       const cells = Math.min(MAX_CELLS, cycle.residues.length);
-      const cols = Math.max(8, Math.min(cells, Math.floor(width / 16)));
-      const size = Math.min(26, (width - 8) / cols);
+      const cols = Math.max(1, Math.min(cells, Math.floor(width / 16)));
+      const size = Math.min(34, (width - 8) / cols, (height - 8) / Math.ceil(cells / cols));
       const rows = Math.ceil(cells / cols);
       const top = Math.max(6, (height - rows * size) / 2);
       for (let i = 0; i < cells; i++) {
-        const x = 4 + (i % cols) * size;
+        const x = (width - cols * size) / 2 + (i % cols) * size;
         const y = top + Math.floor(i / cols) * size;
         const r = cycle.residues[i];
         const pre = i < cycle.preperiod;
@@ -61,7 +61,7 @@ export function ResiduesModM() {
   return (
     <DemoFrame>
       <div className="grid gap-4 p-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,220px)]">
-        <canvas ref={ref} className="h-[220px] w-full rounded" role="img" aria-label={`The residues of the sequence modulo ${m} over one full cycle, zeros in rose`} />
+        <canvas ref={ref} className="h-[170px] w-full rounded" role="img" aria-label={`The residues of the sequence modulo ${m} over one full cycle, zeros in rose`} />
         <div className="grid grid-cols-2 content-start gap-3">
           <DemoStat value={cycle ? cycle.period : '–'} label={`period mod ${m}`} />
           <DemoStat value={cycle ? cycle.preperiod : '–'} label="terms before the cycle starts" />

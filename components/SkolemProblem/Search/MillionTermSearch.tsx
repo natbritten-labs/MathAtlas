@@ -41,7 +41,7 @@ export function MillionTermSearch() {
   }, [rec]);
   const search = useRef(new ModularZeroSearch(rec));
   const found = useRef<Found[]>([]);
-  const [running, setRunning] = useState(false);
+  const [running, setRunning] = useState(true);
   const [, setTick] = useState(0);
   const target = Math.round(10 ** logTarget);
 
