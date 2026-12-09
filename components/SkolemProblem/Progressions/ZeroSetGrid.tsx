@@ -45,14 +45,17 @@ export function ZeroSetGrid() {
         ctx.fillStyle = isZero ? INK.zero : 'rgba(251, 191, 36, 0.28)';
         ctx.fillRect(x + 0.5, y + 0.5, size - 1, size - 1);
       }
-      if (L > 1) {
+      if (L > 1 || z.progressionsFrom > 0) {
         const vanishing = new Set(z.progressions);
         ctx.strokeStyle = INK.proved;
         ctx.lineWidth = 2;
         for (let c = 0; c < cols; c++) {
           if (!vanishing.has(c % L)) continue;
-          const filled = Math.ceil((n - c) / cols);
-          ctx.strokeRect(left + c * size + 1, 3, size - 2, filled * size);
+          // The first cell of this column past the transient, where the progression starts.
+          const first = c >= z.progressionsFrom ? c : c + Math.ceil((z.progressionsFrom - c) / cols) * cols;
+          if (first >= n) continue;
+          const filled = Math.ceil((n - first) / cols);
+          ctx.strokeRect(left + c * size + 1, 3 + Math.floor(first / cols) * size, size - 2, filled * size);
         }
       }
     },
@@ -76,7 +79,7 @@ export function ZeroSetGrid() {
         <RecurrenceEditor value={spec} onChange={setSpec} presets={PRESETS} />
         <LabeledSlider label="terms to search" min={40} max={600} step={10} value={limit} onValueChange={setLimit} />
         <p className="font-mono text-xs break-all">
-          zeros = {z.progressions.map((r) => `{${r} + ${L}m}`).join(' ∪ ')}
+          zeros = {z.progressions.map((r) => (z.progressionsFrom > r ? `{${r} + ${L}m ≥ ${z.progressionsFrom}}` : `{${r} + ${L}m}`)).join(' ∪ ')}
           {z.progressions.length ? ' ∪ ' : ''}
           {`{${isolatedText}}`}
           {z.isolated.length ? ' (found so far)' : ''}
@@ -90,7 +93,8 @@ export function ZeroSetGrid() {
         <DemoNote>
           Terms run row by row, and the number of columns is a multiple of L, so every column holds a single residue class mod L. A class is proved to vanish
           identically when the first k terms of the subsequence u(Ln + r) are 0, because the subsequence satisfies a recurrence of order k (with characteristic
-          polynomial det(xI − Mᴸ)).
+          polynomial det(xI − Mᴸ)). When a<sub>k</sub> = 0 the characteristic polynomial has the root 0, which only shapes the first few terms, so each class is
+          tested from the end of that transient on.
         </DemoNote>
       </DemoControls>
     </DemoFrame>
@@ -112,10 +116,14 @@ function GridCallout({ z }: { z: ZeroStructure }) {
     const rest = z.isolated.length
       ? `The ${z.isolated.length} other zeros sit in non-degenerate classes, so there are finitely many such zeros`
       : 'The other classes are non-degenerate and hold finitely many zeros';
+    const transient =
+      z.progressionsFrom > 0
+        ? ` The root 0 of the characteristic polynomial affects only u(0)${z.progressionsFrom > 1 ? ` to u(${z.progressionsFrom - 1})` : ''}, so the progressions are counted from n = ${z.progressionsFrom} on.`
+        : '';
     return (
       <DemoCallout tone="emerald">
-        {cols} for good: those zeros are the progressions the theorem allows, and they are found exactly. {rest}, but nobody knows in general how to tell when the
-        last one has appeared.
+        {cols} for good: those zeros are the progressions the theorem allows, and they are found exactly.{transient} {rest}, but nobody knows in general how to tell
+        when the last one has appeared.
       </DemoCallout>
     );
   }

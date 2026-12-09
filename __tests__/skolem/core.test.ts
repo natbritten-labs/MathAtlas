@@ -213,3 +213,26 @@ describe('zeroStructure on a sequence that is eventually zero', () => {
     expect(zeroStructure(makeRecurrence([1, 1], [0, 1]), 50).eventuallyZeroFrom).toBeNull();
   });
 });
+
+describe('zeroStructure with a root at 0', () => {
+  it('finds progressions that start after the transient instead of calling their zeros isolated', () => {
+    // u(n) = u(n − 2) + 0·u(n − 3) from 5, 1, 0: 5, 1, 0, 1, 0, 1, … zero at every even n ≥ 2.
+    const z = zeroStructure(makeRecurrence([0, 1, 0], [5, 1, 0]), 40);
+    expect(z.period).toBe(2);
+    expect(z.progressionsFrom).toBe(1);
+    expect(z.progressions).toEqual([0]);
+    expect(z.isolated).toEqual([]);
+    // u(n) = 2u(n − 1) + 0·u(n − 2) from 5, 0: zero for every n ≥ 1, though not degenerate.
+    const tail = zeroStructure(makeRecurrence([2, 0], [5, 0]), 40);
+    expect(tail.period).toBe(1);
+    expect(tail.progressions).toEqual([0]);
+    expect(tail.isolated).toEqual([]);
+    // A zero inside the transient that its class does not continue stays isolated.
+    const head = zeroStructure(makeRecurrence([0, 1, 0, 0], [0, 1, 2, 3]), 40);
+    expect(head.progressionsFrom).toBe(2);
+    expect(head.progressions).toEqual([]);
+    expect(head.isolated).toEqual([0]);
+    // Without a root at 0 nothing changes.
+    expect(zeroStructure(rec('interleaved'), 300).progressionsFrom).toBe(0);
+  });
+});

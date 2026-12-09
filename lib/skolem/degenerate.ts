@@ -165,9 +165,18 @@ export function subsequence(rec: Recurrence, L: number, r: number): Recurrence {
 
 export interface ZeroStructure {
   period: number;
-  /** Residues r mod L on which u vanishes identically: the progressions r, r + L, r + 2L, … */
+  /**
+   * Residues r mod L on which u vanishes identically from `progressionsFrom` on: every n ≡ r (mod L)
+   * with n ≥ progressionsFrom is a zero.
+   */
   progressions: number[];
-  /** Zeros found up to the search limit outside the progressions. */
+  /**
+   * The length of the initial transient: the multiplicity s of the root 0 (the last s coefficients
+   * are 0), or 0 when the characteristic polynomial is xᵏ. The root 0 contributes only to u(0), …,
+   * u(s − 1); from n = s on, u satisfies the recurrence of order k − s with the root removed.
+   */
+  progressionsFrom: number;
+  /** Zeros found up to the search limit outside the progressions (including any in the transient). */
   isolated: number[];
   searchedTo: number;
   identicallyZero: boolean;
@@ -181,22 +190,31 @@ export interface ZeroStructure {
 
 /**
  * The Skolem–Mahler–Lech decomposition, computed: the period L, the residues where the sequence
- * vanishes identically (each is a whole arithmetic progression, proved by k consecutive zeros of the
+ * vanishes identically (each is a whole arithmetic progression, proved by consecutive zeros of the
  * subsequence), and the other zeros up to `limit`. Whether the isolated list is complete is exactly
  * the question nobody can answer in general.
+ *
+ * A root at 0 of multiplicity s < k only shapes the first s terms, so each residue class is tested
+ * from its first index n₀ ≥ s: the subsequence u(n₀ + mL) satisfies a recurrence of order k − s,
+ * and k − s consecutive zeros of it force the rest.
  */
 export function zeroStructure(rec: Recurrence, limit = 400): ZeroStructure {
   const k = order(rec);
   const degeneracy = analyseDegeneracy(rec.coeffs);
   const L = degeneracy.period;
-  const run = terms(rec, Math.max(limit, (k + 1) * L), 4000);
+  let s = 0;
+  while (s < k && rec.coeffs[k - 1 - s] === ZERO) s++;
+  const from = s < k ? s : 0;
+  const tailOrder = k - from;
+  const run = terms(rec, Math.max(limit, from + (tailOrder + 1) * L), 4000);
   const values = run.values;
   const identicallyZero = rec.init.every((v) => v === ZERO);
   const progressions: number[] = [];
   for (let r = 0; r < L; r++) {
+    const start = r >= from ? r : r + Math.ceil((from - r) / L) * L;
     let allZero = true;
-    for (let i = 0; i < k; i++) {
-      const idx = r + i * L;
+    for (let i = 0; i < tailOrder; i++) {
+      const idx = start + i * L;
       if (idx >= values.length || values[idx] !== ZERO) {
         allZero = false;
         break;
@@ -207,12 +225,12 @@ export function zeroStructure(rec: Recurrence, limit = 400): ZeroStructure {
   const inProgression = new Set(progressions);
   const isolated: number[] = [];
   const searchedTo = Math.min(values.length, limit);
-  for (let n = 0; n < searchedTo; n++) if (values[n] === ZERO && !inProgression.has(n % L)) isolated.push(n);
+  for (let n = 0; n < searchedTo; n++) if (values[n] === ZERO && !(n >= from && inProgression.has(n % L))) isolated.push(n);
   let eventuallyZeroFrom: number | null = null;
   if (!identicallyZero && rec.coeffs.every((c) => c === ZERO)) {
     let last = k - 1;
     while (rec.init[last] === ZERO) last--;
     eventuallyZeroFrom = last + 1;
   }
-  return { period: L, progressions, isolated, searchedTo, identicallyZero, eventuallyZeroFrom, degeneracy };
+  return { period: L, progressions, progressionsFrom: from, isolated, searchedTo, identicallyZero, eventuallyZeroFrom, degeneracy };
 }
