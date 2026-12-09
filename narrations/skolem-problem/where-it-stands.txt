@@ -6,4 +6,4 @@ The second demo reads the fuchsia claim. On December seventh, 2026, Levent Alpö
 
 Compare the Riemann hypothesis. In November 2026 Alpöge released a proof of it as complete Lean code, and it was certified the next day. These Skolem statements come with no proof to certify.
 
-The last demo is a timeline, from Skolem's 1934 paper to now, one dot per result. Use the toggles to pick out decidability results, conditional ones, and claims. Since the mid-1980s, the decidable dots have stopped at order four, with conditional results around them. Whether the claim gets past that wall is not known yet.
+The last demo is a timeline, from Skolem's 1934 paper to now, one dot per result. Use the toggles to pick out decidability results, conditional ones, and claims. Since the mid-1980s, decidability for every sequence has stopped at order four, with special cases, such as reversible sequences, and conditional results around it. Whether the claim gets past that wall is not known yet.
