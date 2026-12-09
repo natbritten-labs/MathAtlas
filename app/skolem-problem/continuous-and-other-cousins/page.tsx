@@ -69,7 +69,7 @@ export default function ContinuousAndOtherCousinsPage() {
         </DeepDive>
       </section>
 
-      <section className="space-y-4">
+      <section className="mt-12 space-y-4">
         <SectionHeader
           title="Sampling at Whole-Number Times"
           theme="amber"
@@ -97,7 +97,7 @@ export default function ContinuousAndOtherCousinsPage() {
         </DeepDive>
       </section>
 
-      <section className="space-y-4">
+      <section className="mt-12 space-y-4">
         <SectionHeader
           title="Markov Chains and Exact Probabilities"
           theme="amber"

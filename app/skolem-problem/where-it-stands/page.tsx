@@ -72,7 +72,7 @@ export default function WhereItStandsPage() {
         </DeepDive>
       </section>
 
-      <section className="space-y-4">
+      <section className="mt-12 space-y-4">
         <SectionHeader
           title="Reading the Claim"
           theme="amber"
@@ -143,7 +143,7 @@ export default function WhereItStandsPage() {
         </DeepDive>
       </section>
 
-      <section className="space-y-4">
+      <section className="mt-12 space-y-4">
         <SectionHeader
           title="Ninety Years"
           theme="amber"

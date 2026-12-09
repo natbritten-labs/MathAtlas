@@ -73,7 +73,7 @@ export default function SkolemMeetsSchanuelPage() {
         </DeepDive>
       </section>
 
-      <section className="space-y-4">
+      <section className="mt-12 space-y-4">
         <SectionHeader
           title="The Local Side"
           theme="amber"
@@ -108,7 +108,7 @@ export default function SkolemMeetsSchanuelPage() {
         </DeepDive>
       </section>
 
-      <section className="space-y-4">
+      <section className="mt-12 space-y-4">
         <SectionHeader
           title="Sweeping the Primes"
           theme="amber"
