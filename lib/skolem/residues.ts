@@ -1,8 +1,8 @@
 /**
  * A recurrence modulo m is eventually periodic: its state (k consecutive residues) can take at most
  * mᵏ values. If 0 never appears among the residues, no term is zero. That is the simplest proof that
- * a sequence has no zeros, and Skolem conjectured in 1937 that for non-degenerate sequences without
- * zeros some modulus always works (the exponential local–global principle).
+ * a sequence has no zeros, and Skolem conjectured in 1937 that for simple sequences with no zeros
+ * on ℤ some modulus coprime to a_k always works (the exponential local–global principle).
  */
 import { mod } from './bigint';
 import { type Recurrence, order } from './recurrence';

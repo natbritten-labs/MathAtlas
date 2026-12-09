@@ -124,8 +124,9 @@ export default function DoesItEverHitZeroPage() {
           </p>
           <p>
             Such a proof does not always exist. A sequence with a zero has 0 among its residues for every m. A sequence without zeros might still have residues hitting
-            0 modulo every m, the terms being divisible by every m at different places. Skolem conjectured in 1937 that this cannot happen for non-degenerate
-            sequences: if there is no zero, some modulus proves it. The conjecture, now called the exponential local–global principle, is one of the two hypotheses
+            0 modulo every m, the terms being divisible by every m at different places. Skolem conjectured in 1937 that this cannot happen for simple
+            sequences (no repeated characteristic roots): if there is no zero at any integer n, negative ones included, some modulus coprime to the last
+            coefficient proves it. Repeated roots really are an exception: (2n + 1)·2ⁿ is never zero, yet no such modulus works. The conjecture, now called the exponential local–global principle, is one of the two hypotheses
             behind the algorithm in{' '}
             <Link href="/skolem-problem/skolem-meets-schanuel" className="text-module hover:underline">
               Skolem Meets Schanuel

@@ -114,7 +114,7 @@ function ResidueCallout({
     return (
       <DemoCallout tone="violet">
         No modulus up to {scan.limit} works. Either the sequence has a zero (every modulus then sees it) or the obstruction needs a larger modulus. Skolem
-        conjectured in 1937 that for a non-degenerate sequence with no zeros some modulus always works; see{' '}
+        conjectured in 1937 that for a simple sequence (no repeated roots) with no zeros at any integer n, negative ones included, some modulus always works; see{' '}
         <Link href="/skolem-problem/skolem-meets-schanuel" className="text-module hover:underline">
           Skolem Meets Schanuel
         </Link>
