@@ -5,9 +5,9 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { createRenderer, removeFallback } from '@/components/shared/webglRenderer';
 import { disposeObject3D } from '@/components/shared/disposeThree';
-import { observeVisibility, writeTube } from '@/components/Topology/tube';
+import { observeVisibility, writeTube } from './tube';
 import type { Rotation, Vec3 } from '@/lib/knots/project';
-import { type Chain, DEFAULT_RELAX, type RelaxParams, chainCurves, makeChain, recentre, relaxStep } from '@/lib/knots/relax';
+import { type Chain, DEFAULT_RELAX, type RelaxParams, chainCurves, chainRadius, makeChain, recentre, relaxStep } from '@/lib/knots/relax';
 import { STRAND_HEX } from './palette';
 
 /**
@@ -71,7 +71,7 @@ function smoothRing(c: Chain, k: number, out: Float32Array | null): Float32Array
 }
 
 export const KnotViewer3D = forwardRef<KnotViewerHandle, KnotViewerProps>(function KnotViewer3D(
-  { curves, relax = false, draggable = true, params, colours, height = 380, beads = 140, tube = 0.085, autoRotate = false, onChange, onStep, extra, extraKey, ariaLabel },
+  { curves, relax = false, draggable = true, params, colours, height = 380, beads = 140, tube = 0.1, autoRotate = false, onChange, onStep, extra, extraKey, ariaLabel },
   ref,
 ) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -123,6 +123,14 @@ export const KnotViewer3D = forwardRef<KnotViewerHandle, KnotViewerProps>(functi
     scene.add(fill);
 
     const knotGroup = new THREE.Group();
+    // The chain grows or shrinks as it relaxes; scale the group so the knot keeps filling the view.
+    const fit = (snap = false) => {
+      const c = chainRef.current;
+      if (!c) return;
+      const target = (2.7 * Math.min(1, camera.aspect)) / Math.max(chainRadius(c), 1e-6);
+      const s = snap ? target : knotGroup.scale.x + 0.08 * (target - knotGroup.scale.x);
+      knotGroup.scale.setScalar(s);
+    };
     scene.add(knotGroup);
     let meshes: THREE.Mesh[] = [];
     let rings: (Float32Array | null)[] = [];
@@ -140,7 +148,7 @@ export const KnotViewer3D = forwardRef<KnotViewerHandle, KnotViewerProps>(functi
         rings[k] = smoothRing(c, k, rings[k]);
         const m = meshes[k];
         const count = rings[k]!.length / 3;
-        m.geometry = writeTube(m.geometry as THREE.BufferGeometry, rings[k]!, count, true, props.current.tube, 12);
+        m.geometry = writeTube(m.geometry as THREE.BufferGeometry, rings[k]!, count, true, props.current.tube / knotGroup.scale.x, 12);
       }
     };
 
@@ -161,6 +169,7 @@ export const KnotViewer3D = forwardRef<KnotViewerHandle, KnotViewerProps>(functi
         return mesh;
       });
       rings = valid.map(() => null);
+      fit(true);
       writeMeshes();
     };
 
@@ -212,7 +221,9 @@ export const KnotViewer3D = forwardRef<KnotViewerHandle, KnotViewerProps>(functi
       raycaster.setFromCamera(ndc, camera);
       const hits = raycaster.intersectObjects(meshes, false);
       if (!hits.length) return;
-      const p = hits[0].point;
+      const p = hits[0].point.clone();
+      const plane = new THREE.Plane().setFromNormalAndCoplanarPoint(camera.getWorldDirection(new THREE.Vector3()).negate(), p);
+      p.divideScalar(knotGroup.scale.x);
       let best = 0, bestD = Infinity;
       for (let i = 0; i < c.pos.length / 3; i++) {
         const d = (c.pos[3 * i] - p.x) ** 2 + (c.pos[3 * i + 1] - p.y) ** 2 + (c.pos[3 * i + 2] - p.z) ** 2;
@@ -221,8 +232,7 @@ export const KnotViewer3D = forwardRef<KnotViewerHandle, KnotViewerProps>(functi
           best = i;
         }
       }
-      const normal = camera.getWorldDirection(new THREE.Vector3()).negate();
-      drag = { bead: best, plane: new THREE.Plane().setFromNormalAndCoplanarPoint(normal, p), target: [p.x, p.y, p.z] };
+      drag = { bead: best, plane, target: [p.x, p.y, p.z] };
       controls.enabled = false;
       renderer.domElement.setPointerCapture(ev.pointerId);
       ev.preventDefault();
@@ -233,7 +243,8 @@ export const KnotViewer3D = forwardRef<KnotViewerHandle, KnotViewerProps>(functi
       raycaster.setFromCamera(ndc, camera);
       const hit = new THREE.Vector3();
       if (raycaster.ray.intersectPlane(drag.plane, hit)) {
-        const lim = 6;
+        hit.divideScalar(knotGroup.scale.x);
+        const lim = 6 / knotGroup.scale.x;
         drag.target = [Math.max(-lim, Math.min(lim, hit.x)), Math.max(-lim, Math.min(lim, hit.y)), Math.max(-lim, Math.min(lim, hit.z))];
       }
     };
@@ -267,12 +278,15 @@ export const KnotViewer3D = forwardRef<KnotViewerHandle, KnotViewerProps>(functi
         let n = 0;
         if (!scratch.buf || scratch.buf.length !== c.pos.length) scratch.buf = new Float64Array(c.pos.length);
         // Spend at most ~7 ms a frame on physics.
-        while (n < 12 && performance.now() - start < 7) {
+        while (n < 24 && performance.now() - start < 7) {
           info = relaxStep(c, p, drag ? { bead: drag.bead, target: drag.target } : undefined, scratch.buf);
           n++;
         }
         steps += n;
-        if (!drag) recentre(c);
+        if (!drag) {
+          recentre(c);
+          fit();
+        }
         writeMeshes();
         props.current.onStep?.({ energy: info.energy, moved: info.moved / c.spacing, steps });
       }
@@ -322,7 +336,6 @@ export const KnotViewer3D = forwardRef<KnotViewerHandle, KnotViewerProps>(functi
 
   useEffect(() => {
     api.current?.rebuild(curves);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [curves]);
 
   useEffect(() => {
