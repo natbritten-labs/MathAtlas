@@ -41,7 +41,7 @@ export const KNOT_THEORY_PAGES: LessonInfo[] = [
     shortTitle: 'Knot Table',
     description:
       'All 2,977 prime knots up to 12 crossings from KnotInfo, drawn from their codes and relaxed in 3D, with Tait’s history, the Perko pair, chirality and the counts to 20 crossings',
-    demoCount: 3,
+    demoCount: 4,
   },
   {
     slug: 'colourings',
