@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import {
   LIE_GROUPS_PAGES,
@@ -54,9 +55,9 @@ export default function LieGroupsOverview() {
           Differential Geometry
         </Link>
         {' '}for the manifold structure that makes them smooth, and{' '}
-        <Link href="/representation-theory" className="text-module hover:underline">
+        <ModuleLink href="/representation-theory">
           Representation Theory
-        </Link>
+        </ModuleLink>
         {' '}for the linear representations central to physics applications.
       </p>
     </ModuleOverviewLayout>

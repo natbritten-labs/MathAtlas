@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { DiophantineApproximationPageLayout } from '@/components/DiophantineApproximation/DiophantineApproximationPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -74,9 +74,9 @@ export default function ThueEquationsPage() {
             Liouville’s theorem allows exponent d, so it says nothing here. Thue proved that an algebraic number of degree d has only finitely many approximations
             of exponent d/2 + 1 + ε, and d/2 + 1 &lt; d once d ≥ 3. For quadratic forms the argument fails, rightly: x² − 2y² = 1 is Pell’s equation, with
             infinitely many solutions. Thue’s proof shares the flaw described in{' '}
-            <Link href="/diophantine-approximation/ineffectivity" className="text-module hover:underline">
+            <ModuleLink href="/diophantine-approximation/ineffectivity">
               Ineffectivity
-            </Link>
+            </ModuleLink>
             : it proves the list ends without saying where.
           </p>
         </DeepDive>
@@ -108,13 +108,13 @@ export default function ThueEquationsPage() {
             reduction algorithm of Lenstra, Lenstra and Lovász (1982): a short vector in a lattice built from the logarithms shows that no solution lies between a few
             hundred and the Baker bound, and a direct search covers the rest. The same idea in one dimension, a continued fraction in place of a lattice, is the
             Baker–Davenport reduction in{' '}
-            <Link href="/diophantine-approximation/linear-forms-in-logarithms" className="text-module hover:underline">
+            <ModuleLink href="/diophantine-approximation/linear-forms-in-logarithms">
               Linear Forms in Logarithms
-            </Link>
+            </ModuleLink>
             , and lattice reduction itself appears in{' '}
-            <Link href="/diophantine-approximation/the-subspace-theorem" className="text-module hover:underline">
+            <ModuleLink href="/diophantine-approximation/the-subspace-theorem">
               The Subspace Theorem
-            </Link>
+            </ModuleLink>
             . Computer algebra systems such as PARI/GP and Magma now solve Thue equations of moderate degree this way routinely.
           </p>
         </DeepDive>
@@ -129,13 +129,13 @@ export default function ThueEquationsPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/diophantine-approximation/thue-siegel-roth" className="text-module hover:underline">
+          <ModuleLink href="/diophantine-approximation/thue-siegel-roth">
             Thue, Siegel and Roth
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the improvements to Thue’s exponent,{' '}
-          <Link href="/diophantine-approximation/ineffectivity" className="text-module hover:underline">
+          <ModuleLink href="/diophantine-approximation/ineffectivity">
             Ineffectivity
-          </Link>{' '}
+          </ModuleLink>{' '}
           for why those improvements do not solve equations, and the Number Theory module for Pell’s equation and continued fractions.
         </p>
       </SummaryCard>

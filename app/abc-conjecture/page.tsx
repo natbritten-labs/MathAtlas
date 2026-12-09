@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { AbcIcon } from '@/components/shared/ModuleIcons';
@@ -64,25 +64,25 @@ export default function AbcConjectureOverview() {
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}
-        <Link href="/number-theory" className="text-module hover:underline">
+        <ModuleLink href="/number-theory">
           Number Theory
-        </Link>{' '}
+        </ModuleLink>{' '}
         for primes, factoring and modular arithmetic,{' '}
-        <Link href="/p-adic-numbers" className="text-module hover:underline">
+        <ModuleLink href="/p-adic-numbers">
           p-adic Numbers
-        </Link>{' '}
+        </ModuleLink>{' '}
         for measuring divisibility one prime at a time,{' '}
-        <Link href="/birch-swinnerton-dyer" className="text-module hover:underline">
+        <ModuleLink href="/birch-swinnerton-dyer">
           Birch and Swinnerton-Dyer
-        </Link>{' '}
+        </ModuleLink>{' '}
         for elliptic curves, conductors and bad primes,{' '}
-        <Link href="/langlands-program" className="text-module hover:underline">
+        <ModuleLink href="/langlands-program">
           Langlands Program
-        </Link>{' '}
+        </ModuleLink>{' '}
         for modularity and the actual proof of Fermat’s Last Theorem, and{' '}
-        <Link href="/riemann-hypothesis" className="text-module hover:underline">
+        <ModuleLink href="/riemann-hypothesis">
           Riemann Hypothesis
-        </Link>{' '}
+        </ModuleLink>{' '}
         for a problem about primes whose proof was released in Lean and certified in November 2026.
       </p>
     </ModuleOverviewLayout>

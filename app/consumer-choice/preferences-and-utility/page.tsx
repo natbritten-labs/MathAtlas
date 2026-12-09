@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { ConsumerChoicePageLayout } from '@/components/ConsumerChoice/ConsumerChoicePageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -126,7 +126,7 @@ export default function PreferencesAndUtilityPage() {
             Geometrically it means preferences are <em>convex</em>: the better-than set is convex, so averages are at least
             as good as extremes. A buyer indifferent between (2 cups, 12 books) and (12 cups, 2 books) prefers (7 cups, 7
             books). Convexity is what makes the best affordable bundle (see 
-            <Link href="/consumer-choice/optimal-choice" className="text-module hover:underline">Optimal Choice</Link>) a single well-behaved point.
+            <ModuleLink href="/consumer-choice/optimal-choice">Optimal Choice</ModuleLink>) a single well-behaved point.
           </p>
           <p>
             It is related to, but not the same as, diminishing marginal utility of each good on its own: that idea depends
@@ -138,13 +138,13 @@ export default function PreferencesAndUtilityPage() {
 
       <p className="mt-10 text-sm text-muted-foreground">
         See also:{' '}
-        <Link href="/vector-calculus/functions-of-several-variables" className="text-module hover:underline">
+        <ModuleLink href="/vector-calculus/functions-of-several-variables">
           Functions of Several Variables
-        </Link>{' '}
+        </ModuleLink>{' '}
         for contour lines of surfaces like the utility hill, and{' '}
-        <Link href="/optimization/convex-sets" className="text-module hover:underline">
+        <ModuleLink href="/optimization/convex-sets">
           Convex Sets
-        </Link>{' '}
+        </ModuleLink>{' '}
         for the convexity behind bowed indifference curves.
       </p>
 

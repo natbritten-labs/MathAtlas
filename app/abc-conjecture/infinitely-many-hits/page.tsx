@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { AbcConjecturePageLayout } from '@/components/AbcConjecture/AbcConjecturePageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -70,9 +70,9 @@ export default function InfinitelyManyHitsPage() {
           <p>
             Can one do better? Stewart and Tijdeman (1986) built infinitely many triples whose ratio c/rad(abc) is at least exp(C·√(log rad)/log log rad) for a constant C, far faster than any power of log rad; later work improved C. All of these still have quality tending to 1.
             The details are in{' '}
-            <Link href="/abc-conjecture/what-is-proved" className="text-module hover:underline">
+            <ModuleLink href="/abc-conjecture/what-is-proved">
               What Is Proved
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -113,17 +113,17 @@ export default function InfinitelyManyHitsPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/abc-conjecture/quality-and-hits" className="text-module hover:underline">
+          <ModuleLink href="/abc-conjecture/quality-and-hits">
             Quality and Hits
-          </Link>{' '}
+          </ModuleLink>{' '}
           for measuring hits,{' '}
-          <Link href="/abc-conjecture/what-is-proved" className="text-module hover:underline">
+          <ModuleLink href="/abc-conjecture/what-is-proved">
             What Is Proved
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the best constructions known, and{' '}
-          <Link href="/abc-conjecture/a-plus-b-equals-c" className="text-module hover:underline">
+          <ModuleLink href="/abc-conjecture/a-plus-b-equals-c">
             a + b = c
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the statement.
         </p>
       </SummaryCard>

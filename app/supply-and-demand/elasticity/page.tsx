@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { SupplyAndDemandPageLayout } from '@/components/SupplyAndDemand/SupplyAndDemandPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -58,13 +58,13 @@ export default function ElasticityPage() {
             sales dominate and revenue falls; with inelastic demand the higher price dominates and revenue rises. Revenue is
             therefore largest where demand is unit elastic, at half the choke price on a straight line. In calculus terms,
             dR/dP = Q(1 + ε), where ε is the elasticity, and this is zero when ε = −1; see{' '}
-            <Link href="/differential-calculus" className="text-module hover:underline">
+            <ModuleLink href="/differential-calculus">
               Differential Calculus
-            </Link>{' '}
+            </ModuleLink>{' '}
             for the derivative and{' '}
-            <Link href="/optimization" className="text-module hover:underline">
+            <ModuleLink href="/optimization">
               Optimization
-            </Link>{' '}
+            </ModuleLink>{' '}
             for finding maxima.
           </p>
           <p>
@@ -147,9 +147,9 @@ export default function ElasticityPage() {
             The flip side is the <em>farm problem</em>: as technology raises yields year after year, supply keeps shifting
             right against inelastic demand, prices fall and farm incomes lag. This is one reason governments have so often
             supported farm prices, with consequences explored in{' '}
-            <Link href="/supply-and-demand/price-controls" className="text-module hover:underline">
+            <ModuleLink href="/supply-and-demand/price-controls">
               Price Ceilings and Floors
-            </Link>
+            </ModuleLink>
             .
           </p>
           <p>

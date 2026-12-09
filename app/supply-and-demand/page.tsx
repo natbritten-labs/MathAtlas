@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { SupplyAndDemandIcon } from '@/components/shared/ModuleIcons';
@@ -29,13 +29,13 @@ export default function SupplyAndDemandOverview() {
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}
-        <Link href="/consumer-choice" className="text-module hover:underline">
+        <ModuleLink href="/consumer-choice">
           Consumer Choice
-        </Link>{' '}
+        </ModuleLink>{' '}
         for where demand curves come from, and{' '}
-        <Link href="/firms-and-markets" className="text-module hover:underline">
+        <ModuleLink href="/firms-and-markets">
           Firms and Markets
-        </Link>{' '}
+        </ModuleLink>{' '}
         for where supply curves come from.
       </p>
     </ModuleOverviewLayout>

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { EconomicGrowthIcon } from '@/components/shared/ModuleIcons';
@@ -29,21 +29,21 @@ export default function EconomicGrowthOverview() {
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}
-        <Link href="/economic-geography" className="text-module hover:underline">
+        <ModuleLink href="/economic-geography">
           Economic Geography
-        </Link>{' '}
+        </ModuleLink>{' '}
         for why industry and people crowd into a few places,{' '}
-        <Link href="/emergent-economies" className="text-module hover:underline">
+        <ModuleLink href="/emergent-economies">
           Emergent Economies
-        </Link>{' '}
+        </ModuleLink>{' '}
         for how fair exchanges pile wealth into a few hands,{' '}
-        <Link href="/statistics" className="text-module hover:underline">
+        <ModuleLink href="/statistics">
           Statistics
-        </Link>{' '}
+        </ModuleLink>{' '}
         for the regression behind every scatterplot here, and{' '}
-        <Link href="/diff-equations" className="text-module hover:underline">
+        <ModuleLink href="/diff-equations">
           Differential Equations
-        </Link>{' '}
+        </ModuleLink>{' '}
         for the phase lines that the Solow and Malthus models live on.
       </p>
       <p className="text-xs text-muted-foreground mt-3">

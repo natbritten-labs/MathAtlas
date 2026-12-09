@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { SupplyAndDemandPageLayout } from '@/components/SupplyAndDemand/SupplyAndDemandPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -141,9 +141,9 @@ export default function TaxesAndSubsidiesPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/firms-and-markets" className="text-module hover:underline">
+          <ModuleLink href="/firms-and-markets">
             Firms and Markets
-          </Link>{' '}
+          </ModuleLink>{' '}
           for markets where sellers have the power to set prices.
         </p>
       </SummaryCard>

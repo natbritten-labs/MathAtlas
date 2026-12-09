@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { LemonsAndSignalsIcon } from '@/components/shared/ModuleIcons';
@@ -28,13 +28,13 @@ export default function LemonsAndSignalsOverview() {
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}
-        <Link href="/supply-and-demand" className="text-module hover:underline">
+        <ModuleLink href="/supply-and-demand">
           Supply and Demand
-        </Link>{' '}
+        </ModuleLink>{' '}
         for how markets work when everyone knows the same things, and{' '}
-        <Link href="/information-theory" className="text-module hover:underline">
+        <ModuleLink href="/information-theory">
           Information Theory
-        </Link>{' '}
+        </ModuleLink>{' '}
         for another way to measure what a signal tells you.
       </p>
     </ModuleOverviewLayout>

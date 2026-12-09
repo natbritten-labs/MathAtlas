@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { AuctionsAndMarketDesignPageLayout } from '@/components/AuctionsAndMarketDesign/AuctionsAndMarketDesignPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -80,9 +80,9 @@ export default function VickreyAuctionPage() {
           <p>
             Compare a first-price auction, where you pay your own bid. There π(b) = (v − b) G(b), the best bid depends on G, and you have to
             guess how the others bid. See{' '}
-            <Link href="/auctions-and-market-design/first-price-bidding" className="text-module hover:underline">
+            <ModuleLink href="/auctions-and-market-design/first-price-bidding">
               Bidding in a First-Price Auction
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -115,13 +115,13 @@ export default function VickreyAuctionPage() {
           </p>
           <p>
             The second-price idea runs well beyond eBay. The Vickrey–Clarke–Groves mechanism extends it to many items; see{' '}
-            <Link href="/auctions-and-market-design/combinatorial-auctions" className="text-module hover:underline">
+            <ModuleLink href="/auctions-and-market-design/combinatorial-auctions">
               Combinatorial Auctions and VCG
-            </Link>
+            </ModuleLink>
             . Search advertising adapted it, imperfectly, to ranked ad slots; see{' '}
-            <Link href="/auctions-and-market-design/ad-auctions" className="text-module hover:underline">
+            <ModuleLink href="/auctions-and-market-design/ad-auctions">
               Ad Auctions
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>

@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { LemonsAndSignalsPageLayout } from '@/components/LemonsAndSignals/LemonsAndSignalsPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -119,11 +119,11 @@ export default function ScreeningPage() {
             the citation.
           </p>
           <p>
-            See also: <Link href="/game-theory/payoff-matrices" className="text-module hover:underline">Payoff Matrices</Link> in
+            See also: <ModuleLink href="/game-theory/payoff-matrices">Payoff Matrices</ModuleLink> in
             the Game Theory module, and{' '}
-            <Link href="/consumer-choice/optimal-choice" className="text-module hover:underline">
+            <ModuleLink href="/consumer-choice/optimal-choice">
               Optimal Choice
-            </Link>{' '}
+            </ModuleLink>{' '}
             for indifference curves.
           </p>
         </DeepDive>

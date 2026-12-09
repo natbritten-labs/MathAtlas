@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { DiophantineApproximationPageLayout } from '@/components/DiophantineApproximation/DiophantineApproximationPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -51,9 +51,9 @@ export default function LiouvilleNumbersPage() {
             On the other side, f(α) = 0, and by the mean value theorem |f(p/q)| = |f(p/q) − f(α)| ≤ M·|α − p/q|, where M bounds |f′| near α.
             Together, |α − p/q| ≥ 1/(M·q<sup>d</sup>). The constant is explicit: the demo computes it from the coefficients. That makes Liouville’s
             theorem effective, unlike the sharper exponents in{' '}
-            <Link href="/diophantine-approximation/thue-siegel-roth" className="text-module hover:underline">
+            <ModuleLink href="/diophantine-approximation/thue-siegel-roth">
               Thue, Siegel and Roth
-            </Link>
+            </ModuleLink>
             .
           </p>
           <p>
@@ -90,9 +90,9 @@ export default function LiouvilleNumbersPage() {
             Hermite proved e transcendental in 1873 and Ferdinand von Lindemann did π in 1882; neither number is a Liouville number. A year after
             Hermite, Georg Cantor showed that the algebraic numbers are countable and the reals are not, so almost every real number is
             transcendental, without exhibiting one. See{' '}
-            <Link href="/set-theory/uncountable-sets" className="text-module hover:underline">
+            <ModuleLink href="/set-theory/uncountable-sets">
               Uncountable Sets
-            </Link>{' '}
+            </ModuleLink>{' '}
             in the Set Theory module.
           </p>
         </DeepDive>
@@ -119,18 +119,18 @@ export default function LiouvilleNumbersPage() {
             there are uncountably many. Yet together they have length zero: for each n, the reals within q<sup>−n</sup> of some p/q in [0, 1] have
             total length at most Σ (q + 1)·2q<sup>−n</sup>, which shrinks to 0 as n grows. They are a dense, uncountable set of measure zero, a
             standard example in{' '}
-            <Link href="/real-analysis" className="text-module hover:underline">
+            <ModuleLink href="/real-analysis">
               Real Analysis
-            </Link>
+            </ModuleLink>
             .
           </p>
           <p>
             Liouville’s exponent d decides how fast the gaps must grow for his theorem alone. Gaps growing like 3<sup>k</sup> give exponent 3, enough
             to rule out rational and quadratic numbers but not cubics. Roth’s theorem (1955) covers every exponent above 2, so it settles 3<sup>k</sup>
             {' '}too; see{' '}
-            <Link href="/diophantine-approximation/thue-siegel-roth" className="text-module hover:underline">
+            <ModuleLink href="/diophantine-approximation/thue-siegel-roth">
               Thue, Siegel and Roth
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -145,17 +145,17 @@ export default function LiouvilleNumbersPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/diophantine-approximation/thue-siegel-roth" className="text-module hover:underline">
+          <ModuleLink href="/diophantine-approximation/thue-siegel-roth">
             Thue, Siegel and Roth
-          </Link>{' '}
+          </ModuleLink>{' '}
           for how the exponent d came down to 2,{' '}
-          <Link href="/diophantine-approximation/irrationality-measures" className="text-module hover:underline">
+          <ModuleLink href="/diophantine-approximation/irrationality-measures">
             Irrationality Measures
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the exponents of e, π and ζ(3), and{' '}
-          <Link href="/diophantine-approximation/ineffectivity" className="text-module hover:underline">
+          <ModuleLink href="/diophantine-approximation/ineffectivity">
             Ineffectivity
-          </Link>{' '}
+          </ModuleLink>{' '}
           for why Liouville’s explicit constant matters.
         </p>
       </SummaryCard>

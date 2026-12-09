@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { Key, Legend } from '@/components/Mechanics/Rotation/shared';
 import { isZeroSequence, makeRecurrence } from '@/lib/skolem/recurrence';
@@ -115,9 +115,9 @@ function ResidueCallout({
       <DemoCallout tone="violet">
         No modulus up to {scan.limit} works. Either the sequence has a zero (every modulus then sees it) or the obstruction needs a larger modulus. Skolem
         conjectured in 1937 that for a simple sequence (no repeated roots) with no zeros at any integer n, negative ones included, some modulus always works; see{' '}
-        <Link href="/skolem-problem/skolem-meets-schanuel" className="text-module hover:underline">
+        <ModuleLink href="/skolem-problem/skolem-meets-schanuel">
           Skolem Meets Schanuel
-        </Link>
+        </ModuleLink>
         .
       </DemoCallout>
     );

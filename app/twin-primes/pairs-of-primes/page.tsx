@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { TwinPrimesPageLayout } from '@/components/TwinPrimes/TwinPrimesPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -75,9 +75,9 @@ export default function PairsOfPrimesPage() {
             In general, modulo the product of the primes up to y, twin pairs can start in ∏(p − 2) classes over the odd primes p ≤ y, compared with
             ∏(p − 1) classes for single primes. That ratio, corrected for the fact that pairs are counted in pairs, is where the twin prime constant
             comes from: see{' '}
-            <Link href="/twin-primes/the-twin-prime-constant" className="text-module hover:underline">
+            <ModuleLink href="/twin-primes/the-twin-prime-constant">
               The Twin Prime Constant
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -100,31 +100,31 @@ export default function PairsOfPrimesPage() {
             After 2, every prime is odd, so the gap between two odd primes is even. A gap of 1 happens once, between 2 and 3. A gap of 2 is therefore the
             smallest gap that could occur infinitely often, and the twin prime conjecture says it does. The question whether some gap occurs infinitely
             often was open until 2013, when Yitang Zhang proved that some gap below 70 million does; the bound is now 246 (see{' '}
-            <Link href="/twin-primes/gpy-and-zhang" className="text-module hover:underline">
+            <ModuleLink href="/twin-primes/gpy-and-zhang">
               GPY and Zhang
-            </Link>{' '}
+            </ModuleLink>{' '}
             and{' '}
-            <Link href="/twin-primes/maynard-tao-and-polymath" className="text-module hover:underline">
+            <ModuleLink href="/twin-primes/maynard-tao-and-polymath">
               Maynard, Tao and Polymath
-            </Link>
+            </ModuleLink>
             ).
           </p>
           <p>
             Patterns of several gaps need more care. Three numbers p, p + 2, p + 4 are in three different classes mod 3, so one of them is a multiple of 3,
             and (3, 5, 7) is the only prime triple of that shape. But p, p + 2, p + 6 can avoid 3, and there seem to be infinitely many such triples
             (5, 7, 11; 11, 13, 17; 17, 19, 23; …). Which patterns can repeat is the question of{' '}
-            <Link href="/twin-primes/admissible-tuples" className="text-module hover:underline">
+            <ModuleLink href="/twin-primes/admissible-tuples">
               Admissible Tuples
-            </Link>
+            </ModuleLink>
             .
           </p>
           <p>
             The histogram also shows that gaps of 6 are more common than gaps of 2 or 4. A gap of 2 or 4 needs p and p + 2 (or p + 4) both to avoid
             the multiples of 3, which leaves one class mod 3 out of two; a gap of 6 leaves both, so it is about twice as likely. Hardy and Littlewood’s
             conjecture makes this exact, and the jumping champions are taken up in{' '}
-            <Link href="/twin-primes/gaps-large-and-small" className="text-module hover:underline">
+            <ModuleLink href="/twin-primes/gaps-large-and-small">
               Gaps Large and Small
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -139,17 +139,17 @@ export default function PairsOfPrimesPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/number-theory/prime-distribution" className="text-module hover:underline">
+          <ModuleLink href="/number-theory/prime-distribution">
             Prime Distribution
-          </Link>{' '}
+          </ModuleLink>{' '}
           in Number Theory for how the primes themselves thin out,{' '}
-          <Link href="/twin-primes/counting-twins" className="text-module hover:underline">
+          <ModuleLink href="/twin-primes/counting-twins">
             Counting Twins
-          </Link>{' '}
+          </ModuleLink>{' '}
           for how many twins there are, and{' '}
-          <Link href="/twin-primes/sieving-for-twins" className="text-module hover:underline">
+          <ModuleLink href="/twin-primes/sieving-for-twins">
             Sieving for Twins
-          </Link>{' '}
+          </ModuleLink>{' '}
           for striking out multiples to find them.
         </p>
       </SummaryCard>

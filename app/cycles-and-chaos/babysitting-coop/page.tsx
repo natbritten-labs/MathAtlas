@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { CyclesAndChaosPageLayout } from '@/components/CyclesAndChaos/CyclesAndChaosPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -93,7 +93,7 @@ export default function BabysittingCoopPage() {
             The opposite mistake is visible too. Flood the co-op with coupons and everyone wants to go out while hardly anyone
             wants to sit. At the fixed price of one coupon per evening the excess shows up as frustrated couples; in an economy
             with flexible prices it would show up as inflation. See also:{' '}
-            <Link href="/cycles-and-chaos/phillips-machine" className="text-module hover:underline">The Phillips Machine</Link>,
+            <ModuleLink href="/cycles-and-chaos/phillips-machine">The Phillips Machine</ModuleLink>,
             where the paradox of thrift appears in water.
           </p>
         </DeepDive>
@@ -128,7 +128,7 @@ export default function BabysittingCoopPage() {
           <p>
             Krugman used the co-op to think about Japan’s long slump in the 1990s, when interest rates were near zero and
             monetary policy seemed to lose its grip. See also:{' '}
-            <Link href="/bubbles-and-panics" className="text-module hover:underline">Bubbles and Panics</Link>.
+            <ModuleLink href="/bubbles-and-panics">Bubbles and Panics</ModuleLink>.
           </p>
         </DeepDive>
       </section>

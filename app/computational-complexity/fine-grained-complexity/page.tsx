@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { ComplexityPageLayout } from '@/components/Complexity/ComplexityPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -141,9 +141,9 @@ export default function FineGrainedComplexityPage() {
             which SETH implies but which is not known to fall with it — the toggle in the demo models this. No algorithm
             in the web gets faster either way. The shape of the claimed saving resembles Williams’s n³ / 2
             <sup>Ω(√log n)</sup> for APSP, though that is a resemblance of form only. See also{' '}
-            <Link href="/computational-complexity/a-claimed-refutation" className="text-module underline">
+            <ModuleLink href="/computational-complexity/a-claimed-refutation" className="text-module underline">
               A Claimed Refutation
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>

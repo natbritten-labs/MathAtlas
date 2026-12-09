@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { EconomicGrowthPageLayout } from '@/components/EconomicGrowth/EconomicGrowthPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -54,9 +54,9 @@ export default function MalthusianTrapPage() {
           <p>
             The model has a natural home on a phase line, the one-dimensional picture of a differential equation in which population flows towards a
             stable rest point (see the{' '}
-            <Link href="/diff-equations" className="text-module hover:underline">
+            <ModuleLink href="/diff-equations">
               Differential Equations
-            </Link>{' '}
+            </ModuleLink>{' '}
             module).
           </p>
         </DeepDive>

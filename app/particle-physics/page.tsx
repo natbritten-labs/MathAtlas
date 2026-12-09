@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { moduleCountsText } from '@/lib/modules';
 import { PARTICLE_PHYSICS_PAGES } from '@/lib/particle-physics-config';
@@ -45,13 +46,13 @@ export default function ParticlePhysicsOverview() {
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}
-        <Link href="/representation-theory" className="text-module hover:underline">
+        <ModuleLink href="/representation-theory">
           Representation Theory
-        </Link>
+        </ModuleLink>
         {' '}for the irreducible representations behind every Standard Model particle,{' '}
-        <Link href="/lie-groups" className="text-module hover:underline">
+        <ModuleLink href="/lie-groups">
           Lie Groups
-        </Link>
+        </ModuleLink>
         {' '}for the SU(3) × SU(2) × U(1) gauge symmetries, and{' '}
         <Link href="/quantum" className="text-cyan-600 dark:text-cyan-400 hover:underline">
           Quantum Mechanics

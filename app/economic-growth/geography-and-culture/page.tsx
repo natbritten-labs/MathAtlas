@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { EconomicGrowthPageLayout } from '@/components/EconomicGrowth/EconomicGrowthPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -124,9 +124,9 @@ export default function GeographyPage() {
             trusted, are themselves shaped by income and institutions. This lesson has no culture dataset for that reason: the evidence comes from
             careful historical natural experiments rather than cross-country scatterplots. For how inequality can emerge even among identical people,
             see{' '}
-            <Link href="/emergent-economies" className="text-module hover:underline">
+            <ModuleLink href="/emergent-economies">
               Emergent Economies
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>

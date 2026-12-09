@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { TwinPrimesPageLayout } from '@/components/TwinPrimes/TwinPrimesPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -90,18 +90,18 @@ export default function WhereItStandsPage() {
             Selberg’s parity problem says sieve methods cannot do it. A sieve only sees how a number behaves modulo small primes, and that information
             cannot distinguish numbers with an odd number of prime factors from numbers with an even number, so it cannot certify that n + 2 has exactly
             one. Chen’s theorem, with at most two, is as close as the sieve gets. The parity problem is explained with a live demo in{' '}
-            <Link href="/twin-primes/the-parity-problem" className="text-module hover:underline">
+            <ModuleLink href="/twin-primes/the-parity-problem">
               The Parity Problem
-            </Link>
+            </ModuleLink>
             .
           </p>
           <p>
             Some parity barriers have been broken, always by bringing in information a sieve does not have: Friedlander and Iwaniec (1998) proved there
             are infinitely many primes of the form a² + b⁴ using bilinear forms, and Heath-Brown (2001) did the same for a³ + 2b³. Over finite fields,
             Sawin and Shusterman used geometry to prove the twin prime conjecture outright for large fields (see{' '}
-            <Link href="/twin-primes/twins-in-other-worlds" className="text-module hover:underline">
+            <ModuleLink href="/twin-primes/twins-in-other-worlds">
               Twins in Other Worlds
-            </Link>
+            </ModuleLink>
             ). Nothing comparable is known for twins in the integers.
           </p>
         </DeepDive>
@@ -144,17 +144,17 @@ export default function WhereItStandsPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/twin-primes/maynard-tao-and-polymath" className="text-module hover:underline">
+          <ModuleLink href="/twin-primes/maynard-tao-and-polymath">
             Maynard, Tao and Polymath
-          </Link>{' '}
+          </ModuleLink>{' '}
           for how the sieve turns tuples into bounds,{' '}
-          <Link href="/twin-primes/admissible-tuples" className="text-module hover:underline">
+          <ModuleLink href="/twin-primes/admissible-tuples">
             Admissible Tuples
-          </Link>{' '}
+          </ModuleLink>{' '}
           for checking tuples yourself, and{' '}
-          <Link href="/riemann-hypothesis" className="text-module hover:underline">
+          <ModuleLink href="/riemann-hypothesis">
             Riemann Hypothesis
-          </Link>{' '}
+          </ModuleLink>{' '}
           for another problem about primes and a proof checked in Lean.
         </p>
       </SummaryCard>

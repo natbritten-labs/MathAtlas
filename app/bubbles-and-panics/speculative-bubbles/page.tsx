@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { BubblesAndPanicsPageLayout } from '@/components/BubblesAndPanics/BubblesAndPanicsPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -93,8 +93,8 @@ export default function SpeculativeBubblesPage() {
             calm periods with stormy ones.
           </p>
           <p>
-            See also: <Link href="/probability/central-limit" className="text-module hover:underline">The Central Limit
-            Theorem</Link>, which explains why bell curves are so common and which conditions fail when they don’t appear.
+            See also: <ModuleLink href="/probability/central-limit">The Central Limit
+            Theorem</ModuleLink>, which explains why bell curves are so common and which conditions fail when they don’t appear.
           </p>
         </DeepDive>
       </section>
@@ -136,7 +136,7 @@ export default function SpeculativeBubblesPage() {
             Prices for some bulbs really did soar and collapse within weeks; how much it mattered is another question.
           </p>
           <p>
-            See also: <Link href="/cycles-and-chaos" className="text-module hover:underline">Cycles and Chaos</Link>,
+            See also: <ModuleLink href="/cycles-and-chaos">Cycles and Chaos</ModuleLink>,
             for how simple feedback rules produce irregular booms and busts.
           </p>
         </DeepDive>

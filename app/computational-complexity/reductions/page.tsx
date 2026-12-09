@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { ComplexityPageLayout } from '@/components/Complexity/ComplexityPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -61,9 +61,9 @@ export default function ReductionsPage() {
             linearly with the formula. That matters for finer questions than “polynomial or not”. If a reduction blows
             n variables up into n² vertices, a 2^√N algorithm for the target would only give a 2ⁿ algorithm for the
             source. Linear-size reductions carry exponential lower bounds across intact. See also{' '}
-            <Link href="/computational-complexity/the-exponential-time-hypothesis" className="text-module underline">
+            <ModuleLink href="/computational-complexity/the-exponential-time-hypothesis" className="text-module underline">
               The Exponential Time Hypothesis
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>

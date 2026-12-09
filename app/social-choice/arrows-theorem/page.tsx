@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { SocialChoicePageLayout } from '@/components/SocialChoice/SocialChoicePageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -92,9 +92,9 @@ export default function ArrowsTheoremPage() {
             The theorem shapes what reform can achieve. Escapes involve giving something up: restricting the possible preferences (with
             single-peaked preferences majority rule is transitive, as Duncan Black showed in 1948), asking voters for more than a ranking (scores
             or grades), or accepting a winner without a full social ranking, which runs into the theorem of 
-            <Link href="/social-choice/strategic-voting" className="text-module hover:underline">
+            <ModuleLink href="/social-choice/strategic-voting">
               Strategic Voting
-            </Link>
+            </ModuleLink>
             .
             Arrow received the Nobel memorial prize in economics in 1972.
           </p>
@@ -132,7 +132,7 @@ export default function ArrowsTheoremPage() {
             another candidate, of every pair: a dictator.
           </p>
           <p>
-            See also: <Link href="/logic" className="text-module hover:underline">Logic</Link> for more on how impossibility results are proved.
+            See also: <ModuleLink href="/logic">Logic</ModuleLink> for more on how impossibility results are proved.
           </p>
         </DeepDive>
       </section>

@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { FirmsAndMarketsPageLayout } from '@/components/FirmsAndMarkets/FirmsAndMarketsPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -83,7 +83,7 @@ export default function PerfectCompetitionPage() {
             That makes the firm’s short-run supply curve the part of its marginal cost curve above minimum AVC, with zero
             output below it. Add up the supply curves of every firm (horizontally: total quantity at each price) and you get
             the market supply curve used in{' '}
-            <Link href="/supply-and-demand" className="text-module hover:underline">Supply and Demand</Link>.
+            <ModuleLink href="/supply-and-demand">Supply and Demand</ModuleLink>.
           </p>
           <p>
             Seasonal businesses show the rule in action. A beach café that opens in winter at a loss may still be right to

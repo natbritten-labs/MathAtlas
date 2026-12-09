@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { moduleCountsText } from '@/lib/modules';
 import {
@@ -47,9 +48,9 @@ export default function NumberTheoryOverview() {
           Rings &amp; Fields
         </Link>
         {' '}for algebraic number rings and unique factorization domains,{' '}
-        <Link href="/p-adic-numbers" className="text-module hover:underline">
+        <ModuleLink href="/p-adic-numbers">
           p-adic Numbers
-        </Link>
+        </ModuleLink>
         {' '}for the alternative completions of the rationals, and{' '}
         <Link href="/galois-theory" className="text-purple-600 dark:text-purple-400 hover:underline">
           Galois Theory

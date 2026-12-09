@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { AuctionsAndMarketDesignPageLayout } from '@/components/AuctionsAndMarketDesign/AuctionsAndMarketDesignPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -125,9 +125,9 @@ export default function KidneyExchangePage() {
           </p>
           <p>
             Kidney exchange is a graph problem at heart; see{' '}
-            <Link href="/graph-theory" className="text-module hover:underline">
+            <ModuleLink href="/graph-theory">
               Graph Theory
-            </Link>{' '}
+            </ModuleLink>{' '}
             for cycles, paths and matchings in general.
           </p>
         </DeepDive>

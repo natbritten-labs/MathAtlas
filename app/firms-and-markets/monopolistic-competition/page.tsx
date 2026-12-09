@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { FirmsAndMarketsPageLayout } from '@/components/FirmsAndMarkets/FirmsAndMarketsPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -129,8 +129,8 @@ export default function MonopolisticCompetitionPage() {
             competition along a line.
           </p>
           <p>
-            See also: <Link href="/consumer-choice" className="text-module hover:underline">Consumer Choice</Link> for how
-            buyers choose among goods, and <Link href="/game-theory" className="text-module hover:underline">Game Theory</Link> for
+            See also: <ModuleLink href="/consumer-choice">Consumer Choice</ModuleLink> for how
+            buyers choose among goods, and <ModuleLink href="/game-theory">Game Theory</ModuleLink> for
             strategic location choices.
           </p>
         </DeepDive>

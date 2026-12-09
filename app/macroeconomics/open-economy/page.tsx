@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { MacroeconomicsPageLayout } from '@/components/Macroeconomics/MacroeconomicsPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -117,13 +117,13 @@ export default function OpenEconomyPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/macroeconomics/central-banks" className="text-module hover:underline">
+          <ModuleLink href="/macroeconomics/central-banks">
             Central Banks and Interest Rates
-          </Link>{' '}
+          </ModuleLink>{' '}
           for what the anchor’s central bank is doing, and{' '}
-          <Link href="/supply-and-demand" className="text-module hover:underline">
+          <ModuleLink href="/supply-and-demand">
             Supply and Demand
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the market forces behind any price, including a currency’s.
         </p>
       </SummaryCard>

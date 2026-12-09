@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { EconomicGeographyPageLayout } from '@/components/EconomicGeography/EconomicGeographyPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -60,13 +60,13 @@ export default function HotellingPage() {
           </p>
           <p>
             See also:{' '}
-            <Link href="/social-choice/median-voter" className="text-module hover:underline">
+            <ModuleLink href="/social-choice/median-voter">
               The Median Voter
-            </Link>{' '}
+            </ModuleLink>{' '}
             in Voting and Social Choice, and{' '}
-            <Link href="/game-theory/nash-equilibrium" className="text-module hover:underline">
+            <ModuleLink href="/game-theory/nash-equilibrium">
               Nash Equilibrium
-            </Link>{' '}
+            </ModuleLink>{' '}
             in the Game Theory module.
           </p>
         </DeepDive>
@@ -139,13 +139,13 @@ export default function HotellingPage() {
           </p>
           <p>
             See also:{' '}
-            <Link href="/firms-and-markets/monopolistic-competition" className="text-module hover:underline">
+            <ModuleLink href="/firms-and-markets/monopolistic-competition">
               Monopolistic Competition
-            </Link>{' '}
+            </ModuleLink>{' '}
             for Salop’s circular city, and{' '}
-            <Link href="/firms-and-markets/oligopoly" className="text-module hover:underline">
+            <ModuleLink href="/firms-and-markets/oligopoly">
               Oligopoly
-            </Link>{' '}
+            </ModuleLink>{' '}
             for the Bertrand price war.
           </p>
         </DeepDive>

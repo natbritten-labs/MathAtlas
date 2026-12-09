@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { EconomicGrowthPageLayout } from '@/components/EconomicGrowth/EconomicGrowthPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -47,9 +47,9 @@ export default function ConvergencePage() {
             Any country that was poor in 1870 and is in the sample must have grown fast, and any rich-in-1870 country that grew slowly was left out. Choosing
             instead the countries that were richest in 1870, before anyone knew the outcome, the relationship nearly vanished. The lesson applies to any
             sample chosen by its outcome, from successful companies to long-lived people, and is covered more generally in the{' '}
-            <Link href="/statistics" className="text-module hover:underline">
+            <ModuleLink href="/statistics">
               Statistics
-            </Link>{' '}
+            </ModuleLink>{' '}
             module.
           </p>
         </DeepDive>
@@ -108,9 +108,9 @@ export default function ConvergencePage() {
             and schooling are themselves outcomes, chosen by people responding to institutions, geography and history (see the Institutions and Geography, Disease and Culture lessons). Estimates
             of λ also vary with method: Nazrul Islam (1995) used panel data with country fixed effects and found much faster convergence, of 4–10% a year, to
             very different steady states. The regression machinery, including the Frisch–Waugh–Lovell partialling shown in the chart, is explained in the{' '}
-            <Link href="/statistics" className="text-module hover:underline">
+            <ModuleLink href="/statistics">
               Statistics
-            </Link>{' '}
+            </ModuleLink>{' '}
             module.
           </p>
         </DeepDive>

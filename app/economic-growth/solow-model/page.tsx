@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { EconomicGrowthPageLayout } from '@/components/EconomicGrowth/EconomicGrowthPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -50,9 +50,9 @@ export default function SolowModelPage() {
             worn-out machines. Because of diminishing returns (α &lt; 1), the investment curve flattens while the break-even line does not, so they cross
             exactly once, at k* = (s / (n + g + δ))<sup>1/(1−α)</sup>. Below k* capital grows, above it shrinks: a stable rest point on a phase line,
             exactly the picture studied in the{' '}
-            <Link href="/diff-equations" className="text-module hover:underline">
+            <ModuleLink href="/diff-equations">
               Differential Equations
-            </Link>{' '}
+            </ModuleLink>{' '}
             module.
           </p>
           <p>
@@ -117,9 +117,9 @@ export default function SolowModelPage() {
             exercise gives a best-fitting α close to their 0.6, falling somewhat once schooling is included. Later work (Klenow and Rodríguez-Clare 1997, Hall
             and Jones 1999) measured schooling more carefully and concluded that much of the gap is left for productivity, the subject of the Growth Accounting
             lesson. The regression mechanics are covered in the{' '}
-            <Link href="/statistics" className="text-module hover:underline">
+            <ModuleLink href="/statistics">
               Statistics
-            </Link>{' '}
+            </ModuleLink>{' '}
             module.
           </p>
         </DeepDive>

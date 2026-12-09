@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import {
   OPTIMIZATION_PAGES,
@@ -43,9 +44,9 @@ export default function OptimizationOverview() {
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}
-        <Link href="/linear-algebra" className="text-module hover:underline">
+        <ModuleLink href="/linear-algebra">
           Linear Algebra
-        </Link>
+        </ModuleLink>
         {' '}for convex geometry and rank-based constraints,{' '}
         <Link href="/machine-learning" className="text-emerald-600 dark:text-emerald-400 hover:underline">
           Machine Learning

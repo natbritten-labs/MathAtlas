@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { ComplexityPageLayout } from '@/components/Complexity/ComplexityPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -78,13 +78,13 @@ export default function AClaimedRefutationPage() {
           <p>
             If ETH is false, so is the Strong ETH, and every lower bound proved from them loses its justification
             (see{' '}
-            <Link href="/computational-complexity/the-exponential-time-hypothesis" className="text-module underline">
+            <ModuleLink href="/computational-complexity/the-exponential-time-hypothesis" className="text-module underline">
               The Exponential Time Hypothesis
-            </Link>{' '}
+            </ModuleLink>{' '}
             and{' '}
-            <Link href="/computational-complexity/fine-grained-complexity" className="text-module underline">
+            <ModuleLink href="/computational-complexity/fine-grained-complexity" className="text-module underline">
               Fine-Grained Complexity
-            </Link>
+            </ModuleLink>
             ). Some of those bounds become outright false: 3-Colouring on N vertices can be written as a 3-CNF with 3N
             variables, so it too would have a subexponential algorithm. Others, such as the quadratic lower bound for
             edit distance, were really proved from the Orthogonal Vectors hypothesis, which is not known to fall.

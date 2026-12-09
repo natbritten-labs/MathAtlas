@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { EconomicGeographyPageLayout } from '@/components/EconomicGeography/EconomicGeographyPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -124,9 +124,9 @@ export default function CoreAndPeripheryPage() {
           </p>
           <p>
             See also:{' '}
-            <Link href="/diff-equations/bifurcations" className="text-module hover:underline">
+            <ModuleLink href="/diff-equations/bifurcations">
               Bifurcations
-            </Link>{' '}
+            </ModuleLink>{' '}
             in the Differential Equations module.
           </p>
         </DeepDive>

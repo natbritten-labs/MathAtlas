@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { MacroeconomicsPageLayout } from '@/components/Macroeconomics/MacroeconomicsPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -128,13 +128,13 @@ export default function CentralBanksPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/macroeconomics/expectations-and-credibility" className="text-module hover:underline">
+          <ModuleLink href="/macroeconomics/expectations-and-credibility">
             Expectations and Credibility
-          </Link>{' '}
+          </ModuleLink>{' '}
           to run the Fed yourself, and{' '}
-          <Link href="/macroeconomics/inflation" className="text-module hover:underline">
+          <ModuleLink href="/macroeconomics/inflation">
             Inflation
-          </Link>{' '}
+          </ModuleLink>{' '}
           for what happens when no one controls the printing press.
         </p>
       </SummaryCard>

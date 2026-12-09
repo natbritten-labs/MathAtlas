@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { BubblesAndPanicsPageLayout } from '@/components/BubblesAndPanics/BubblesAndPanicsPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -124,7 +124,7 @@ export default function InformationCascadesPage() {
             but not why, crowds can be uniform, confident and wrong, and a little public information can be worth a great deal.
           </p>
           <p>
-            See also: <Link href="/probability/bayes-theorem" className="text-module hover:underline">Bayes’ Theorem</Link> in the
+            See also: <ModuleLink href="/probability/bayes-theorem">Bayes’ Theorem</ModuleLink> in the
             Probability module, for the updating every person in the line does.
           </p>
         </DeepDive>

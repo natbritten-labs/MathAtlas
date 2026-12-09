@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { SupplyAndDemandPageLayout } from '@/components/SupplyAndDemand/SupplyAndDemandPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -92,9 +92,9 @@ export default function SurplusAndEfficiencyPage() {
             buyers and sellers end up at the quantity a benevolent planner who knew everyone’s values and costs would choose.
             The conditions matter: no one with market power, no effects on third parties (externalities), and buyers who know
             what they are buying. When they fail, so can this result; monopoly is taken up in{' '}
-            <Link href="/firms-and-markets" className="text-module hover:underline">
+            <ModuleLink href="/firms-and-markets">
               Firms and Markets
-            </Link>
+            </ModuleLink>
             .
           </p>
           <p>
@@ -133,9 +133,9 @@ export default function SurplusAndEfficiencyPage() {
           <p>
             Where the zero-intelligence traders fall short is in the prices: individual trades scatter more widely than with
             human traders, who learn from earlier rounds. See{' '}
-            <Link href="/game-theory" className="text-module hover:underline">
+            <ModuleLink href="/game-theory">
               Game Theory
-            </Link>{' '}
+            </ModuleLink>{' '}
             for how strategic bidding is analysed.
           </p>
         </DeepDive>

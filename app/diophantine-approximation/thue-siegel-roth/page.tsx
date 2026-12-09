@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { DiophantineApproximationPageLayout } from '@/components/DiophantineApproximation/DiophantineApproximationPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -49,9 +49,9 @@ export default function ThueSiegelRothPage() {
             large, vanishing to high order at (α, α). Then P(p₁/q₁, p₂/q₂) is tiny, yet it is a rational number with a known denominator, so if it is
             non-zero it cannot be tiny. The hard part is showing P, or a low derivative of it, does not vanish at the point. That gave exponent d/2 +
             1, below d for every d ≥ 3, and with it Thue’s theorem on the equations F(x, y) = m: see{' '}
-            <Link href="/diophantine-approximation/thue-equations" className="text-module hover:underline">
+            <ModuleLink href="/diophantine-approximation/thue-equations">
               Thue Equations
-            </Link>
+            </ModuleLink>
             .
           </p>
           <p>
@@ -117,13 +117,13 @@ export default function ThueSiegelRothPage() {
             “large” solutions, those with H at least max(H(α), 2), where H(α) is the height of α’s minimal polynomial. What no one could extract from
             the proof was a bound on their size. The argument starts by assuming two solutions far apart and derives a contradiction, so it says
             nothing about a single solution at 10<sup>1000</sup>. For larger μ the curves above stop changing long before 10¹⁰⁰, and that is evidence, not proof. This is the subject of{' '}
-            <Link href="/diophantine-approximation/ineffectivity" className="text-module hover:underline">
+            <ModuleLink href="/diophantine-approximation/ineffectivity">
               Ineffectivity
-            </Link>
+            </ModuleLink>
             , and of the unverified December 2026 claims in{' '}
-            <Link href="/diophantine-approximation/where-it-stands" className="text-module hover:underline">
+            <ModuleLink href="/diophantine-approximation/where-it-stands">
               Where It Stands
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -138,17 +138,17 @@ export default function ThueSiegelRothPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/diophantine-approximation/liouville-numbers" className="text-module hover:underline">
+          <ModuleLink href="/diophantine-approximation/liouville-numbers">
             Liouville Numbers
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the exponent d and its proof,{' '}
-          <Link href="/diophantine-approximation/ineffectivity" className="text-module hover:underline">
+          <ModuleLink href="/diophantine-approximation/ineffectivity">
             Ineffectivity
-          </Link>{' '}
+          </ModuleLink>{' '}
           for why the last exception cannot be found, and{' '}
-          <Link href="/diophantine-approximation/the-subspace-theorem" className="text-module hover:underline">
+          <ModuleLink href="/diophantine-approximation/the-subspace-theorem">
             The Subspace Theorem
-          </Link>{' '}
+          </ModuleLink>{' '}
           for Schmidt’s version in higher dimensions.
         </p>
       </SummaryCard>

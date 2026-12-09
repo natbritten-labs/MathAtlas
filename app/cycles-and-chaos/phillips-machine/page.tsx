@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { CyclesAndChaosPageLayout } from '@/components/CyclesAndChaos/CyclesAndChaosPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -60,7 +60,7 @@ export default function PhillipsMachinePage() {
             Phillips became better known for something else. In 1958 he published the curve relating unemployment to the rate
             of change of money wages in Britain over almost a century: the Phillips curve, the same relationship that drives
             the wage share in{' '}
-            <Link href="/cycles-and-chaos/goodwin-cycle" className="text-module hover:underline">the Goodwin cycle</Link>.
+            <ModuleLink href="/cycles-and-chaos/goodwin-cycle">the Goodwin cycle</ModuleLink>.
           </p>
         </DeepDive>
       </section>
@@ -95,7 +95,7 @@ export default function PhillipsMachinePage() {
             Real multipliers are hotly debated, and estimates for government spending range from well below 1 to above 2.
             They are larger when interest rates are stuck near zero and there is idle capacity, and smaller when a central bank
             raises rates in response or when people expect higher taxes later. The water model leaves all of that out. See also:{' '}
-            <Link href="/cycles-and-chaos/multiplier-accelerator" className="text-module hover:underline">The Multiplier and the Accelerator</Link>.
+            <ModuleLink href="/cycles-and-chaos/multiplier-accelerator">The Multiplier and the Accelerator</ModuleLink>.
           </p>
         </DeepDive>
       </section>
@@ -124,7 +124,7 @@ export default function PhillipsMachinePage() {
             The idea is old. Bernard Mandeville’s <em>Fable of the Bees</em> (1714) told of a hive that collapsed when its bees
             became frugal, and Keynes gave the argument its modern form in 1936. It applies most strongly in a slump, when
             interest rates cannot fall to encourage investment, and it is the same mechanism that sank the{' '}
-            <Link href="/cycles-and-chaos/babysitting-coop" className="text-module hover:underline">babysitting co-op</Link>.
+            <ModuleLink href="/cycles-and-chaos/babysitting-coop">babysitting co-op</ModuleLink>.
           </p>
           <p>
             Over longer horizons, and when the economy is at full capacity, the classical view reasserts itself: saving finances

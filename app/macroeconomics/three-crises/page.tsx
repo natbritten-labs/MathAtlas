@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { MacroeconomicsPageLayout } from '@/components/Macroeconomics/MacroeconomicsPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -118,13 +118,13 @@ export default function ThreeCrisesPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/bubbles-and-panics" className="text-module hover:underline">
+          <ModuleLink href="/bubbles-and-panics">
             Bubbles and Panics
-          </Link>{' '}
+          </ModuleLink>{' '}
           for bank runs and manias, and{' '}
-          <Link href="/macroeconomics/business-cycles" className="text-module hover:underline">
+          <ModuleLink href="/macroeconomics/business-cycles">
             Business Cycles
-          </Link>{' '}
+          </ModuleLink>{' '}
           for how recessions are dated.
         </p>
       </SummaryCard>

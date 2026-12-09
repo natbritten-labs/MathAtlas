@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { AuctionsAndMarketDesignPageLayout } from '@/components/AuctionsAndMarketDesign/AuctionsAndMarketDesignPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -25,7 +25,7 @@ export default function StableMatchingPage() {
           stable matching do you pick, and will people tell you the truth about what they want?
         </p>
         <p>
-          The <Link href="/game-theory/matching" className="text-module hover:underline">Matching lesson in Game Theory</Link>{' '}
+          The <ModuleLink href="/game-theory/matching">Matching lesson in Game Theory</ModuleLink>{' '}
           steps through the one-to-one algorithm. Here the hospitals have several posts, you can build matchings yourself, and
           the question of honesty is computed rather than asserted.
         </p>
@@ -127,9 +127,9 @@ export default function StableMatchingPage() {
           </p>
           <p>
             This is a cousin of the{' '}
-            <Link href="/social-choice" className="text-module hover:underline">
+            <ModuleLink href="/social-choice">
               Gibbard–Satterthwaite theorem
-            </Link>{' '}
+            </ModuleLink>{' '}
             in voting: a rule that always produces a sensible outcome can be manipulated by somebody. What rescues deferred
             acceptance in practice is that in large markets the gains from manipulation shrink. Immorlica and Mahdian (2005) and
             Kojima and Pathak (2009) showed that as markets grow, the fraction of participants who could profit from a lie goes

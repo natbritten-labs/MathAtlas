@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { CategoryTheoryPageLayout } from '@/components/CategoryTheory/CategoryTheoryPageLayout';
 import { DeepDive } from '@/components/shared/DeepDive';
 import { FunctorMachine } from '@/components/CategoryTheory/FunctorMachine';
@@ -122,9 +122,9 @@ export default function FunctorsPage() {
           <p>
             <strong>Key insight:</strong> The hom-functors are the most fundamental functors in category theory. They encode
             how an object relates to the rest of the category. The{' '}
-            <Link href="/category-theory/yoneda" className="text-module hover:underline">
+            <ModuleLink href="/category-theory/yoneda">
               Yoneda lemma
-            </Link>{' '}
+            </ModuleLink>{' '}
             says that an object is <em>completely determined</em> by its hom-functor.
           </p>
         </DeepDive>

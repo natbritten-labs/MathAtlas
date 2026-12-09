@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { CyclesAndChaosPageLayout } from '@/components/CyclesAndChaos/CyclesAndChaosPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -92,8 +92,8 @@ export default function MultiplierAcceleratorPage() {
           <p>
             The same mathematics governs a mass on a spring, an electrical circuit and the eigenvalues of a matrix, which is
             why the economist’s cycle and the engineer’s oscillator share a vocabulary. See also:{' '}
-            <Link href="/diff-equations/second-order" className="text-module hover:underline">Second-Order Equations</Link> for the
-            continuous version, and <Link href="/linear-algebra" className="text-module hover:underline">Linear Algebra</Link> for
+            <ModuleLink href="/diff-equations/second-order">Second-Order Equations</ModuleLink> for the
+            continuous version, and <ModuleLink href="/linear-algebra">Linear Algebra</ModuleLink> for
             eigenvalues.
           </p>
         </DeepDive>
@@ -130,7 +130,7 @@ export default function MultiplierAcceleratorPage() {
             Modern macroeconomics models investment very differently, with expectations, interest rates and adjustment costs,
             but the core intuition of the accelerator survives: investment is far more volatile than consumption, because it
             responds to the change in demand rather than its level. See also:{' '}
-            <Link href="/cycles-and-chaos/goodwin-cycle" className="text-module hover:underline">The Goodwin Cycle</Link>,
+            <ModuleLink href="/cycles-and-chaos/goodwin-cycle">The Goodwin Cycle</ModuleLink>,
             where the cycle neither fades nor explodes.
           </p>
         </DeepDive>

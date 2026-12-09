@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { LanglandsPageLayout } from '@/components/Langlands/LanglandsPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
@@ -59,9 +59,9 @@ export default function ReciprocityPage() {
             root, but the primes with p ≡ 1 mod 3 give sometimes three roots and sometimes none, and no modulus on
             offer separates them. For x³ − x − 1 only m = 23 sorts any column at all, and then only half of them. The third demo on this page takes
             up the question of whether a cleverer modulus could work. See also{' '}
-            <Link href="/number-theory/quadratic-residues" className="text-module underline">
+            <ModuleLink href="/number-theory/quadratic-residues" className="text-module underline">
               Quadratic Residues
-            </Link>{' '}
+            </ModuleLink>{' '}
             in the Number Theory module.
           </p>
         </DeepDive>
@@ -105,9 +105,9 @@ export default function ReciprocityPage() {
           <p>
             The slogan to carry forward: every unramified prime gives a conjugacy class in the Galois group, and
             those classes are the data that the Langlands program sets out to describe. See also the{' '}
-            <Link href="/galois-theory" className="text-module underline">
+            <ModuleLink href="/galois-theory" className="text-module underline">
               Galois Theory
-            </Link>{' '}
+            </ModuleLink>{' '}
             module.
           </p>
         </DeepDive>
@@ -153,9 +153,9 @@ export default function ReciprocityPage() {
           <p>
             Something other than congruences has to describe those primes. In a letter to André Weil in January
             1967, Robert Langlands proposed what that something should be. See also{' '}
-            <Link href="/langlands-program/a-law-without-a-modulus" className="text-module underline">
+            <ModuleLink href="/langlands-program/a-law-without-a-modulus" className="text-module underline">
               A Law Without a Modulus
-            </Link>
+            </ModuleLink>
             , where the answer for x³ − x − 1 is computed.
           </p>
         </DeepDive>

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { ConsumerChoiceIcon } from '@/components/shared/ModuleIcons';
@@ -29,13 +29,13 @@ export default function ConsumerChoiceOverview() {
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}
-        <Link href="/supply-and-demand" className="text-module hover:underline">
+        <ModuleLink href="/supply-and-demand">
           Supply and Demand
-        </Link>{' '}
+        </ModuleLink>{' '}
         for what market demand does once it exists, and{' '}
-        <Link href="/optimization" className="text-module hover:underline">
+        <ModuleLink href="/optimization">
           Optimization
-        </Link>{' '}
+        </ModuleLink>{' '}
         for the mathematics of maximizing under a constraint.
       </p>
     </ModuleOverviewLayout>

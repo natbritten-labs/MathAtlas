@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { EmergentEconomiesPageLayout } from '@/components/EmergentEconomies/EmergentEconomiesPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -97,9 +97,9 @@ export default function ElFarolPage() {
             know the right probability, which is exactly what the puzzle denies them.
           </p>
           <p>
-            See also: <Link href="/game-theory/nash-equilibrium" className="text-module hover:underline">Nash Equilibrium</Link> in
-            the Game Theory module, and <Link href="/bubbles-and-panics" className="text-module hover:underline">Bubbles
-            and Panics</Link>, where guessing what others will guess drives markets.
+            See also: <ModuleLink href="/game-theory/nash-equilibrium">Nash Equilibrium</ModuleLink> in
+            the Game Theory module, and <ModuleLink href="/bubbles-and-panics">Bubbles
+            and Panics</ModuleLink>, where guessing what others will guess drives markets.
           </p>
         </DeepDive>
       </section>

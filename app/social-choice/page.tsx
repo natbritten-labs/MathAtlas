@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { SocialChoiceIcon } from '@/components/shared/ModuleIcons';
@@ -28,13 +28,13 @@ export default function SocialChoiceOverview() {
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}
-        <Link href="/game-theory" className="text-module hover:underline">
+        <ModuleLink href="/game-theory">
           Game Theory
-        </Link>{' '}
+        </ModuleLink>{' '}
         for the strategy behind voting, and{' '}
-        <Link href="/economic-geography" className="text-module hover:underline">
+        <ModuleLink href="/economic-geography">
           Economic Geography
-        </Link>{' '}
+        </ModuleLink>{' '}
         for Hotelling’s competition along a line.
       </p>
     </ModuleOverviewLayout>

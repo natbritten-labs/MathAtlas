@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { TwinPrimesPageLayout } from '@/components/TwinPrimes/TwinPrimesPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -69,9 +69,9 @@ export default function TwinsInOtherWorldsPage() {
           <p>
             For an integer prime p the chance that p divides neither n nor n + 2 is 1 − 2/p, against (1 − 1/p)² if the two events were independent; the
             ratio, multiplied over odd p, is C₂ (see{' '}
-            <Link href="/twin-primes/the-twin-prime-constant" className="text-module hover:underline">
+            <ModuleLink href="/twin-primes/the-twin-prime-constant">
               The Twin Prime Constant
-            </Link>
+            </ModuleLink>
             ). For a polynomial prime P the same ratio is (1 − 2/|P|)/(1 − 1/|P|)², and there are about q<sup>d</sup>/d primes of degree d, so the product converges
             quickly. The factor 2 in Hardy and Littlewood’s 2C₂ comes from the prime 2, which never divides an odd n or n + 2; over F<sub>q</sub> with q odd no prime
             is special in this way, and S<sub>q</sub> has no extra factor.
@@ -101,9 +101,9 @@ export default function TwinsInOtherWorldsPage() {
           <p>
             The key is a level of distribution beyond 1/2 for irreducible polynomials in arithmetic progressions, exactly what is missing over the integers
             (see{' '}
-            <Link href="/twin-primes/gpy-and-zhang" className="text-module hover:underline">
+            <ModuleLink href="/twin-primes/gpy-and-zhang">
               GPY and Zhang
-            </Link>
+            </ModuleLink>
             ), together with cancellation in sums of the Möbius function, the kind of information a sieve alone cannot supply. In characteristic p, the
             Möbius function of r + s<sup>p</sup> behaves like a Dirichlet character in s, a special structure the integers lack, and that is what makes both possible. Earlier, in 2015, Castillo, Hall, Lemke Oliver, Pollack
             and Thompson had adapted Maynard’s method to prove bounded gaps over F<sub>q</sub>[T].
@@ -124,17 +124,17 @@ export default function TwinsInOtherWorldsPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/twin-primes/the-parity-problem" className="text-module hover:underline">
+          <ModuleLink href="/twin-primes/the-parity-problem">
             The Parity Problem
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the obstacle the polynomial proof gets around,{' '}
-          <Link href="/twin-primes/the-twin-prime-constant" className="text-module hover:underline">
+          <ModuleLink href="/twin-primes/the-twin-prime-constant">
             The Twin Prime Constant
-          </Link>{' '}
+          </ModuleLink>{' '}
           for C₂, and{' '}
-          <Link href="/p-adic-numbers" className="text-module hover:underline">
+          <ModuleLink href="/p-adic-numbers">
             p-adic Numbers
-          </Link>{' '}
+          </ModuleLink>{' '}
           for another number system built one prime at a time.
         </p>
       </SummaryCard>

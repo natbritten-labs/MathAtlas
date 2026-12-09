@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { AuctionsAndMarketDesignPageLayout } from '@/components/AuctionsAndMarketDesign/AuctionsAndMarketDesignPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -96,9 +96,9 @@ export default function MechanismDesignPage() {
             against the efficient 1/6, about 84%. Kalyan Chatterjee and William Samuelson (1983) had shown that the
             split-the-difference double auction has an equilibrium with exactly this outcome. The lost value is a real cost of
             private information, related to the market failures in{' '}
-            <Link href="/lemons-and-signals" className="text-module hover:underline">
+            <ModuleLink href="/lemons-and-signals">
               Lemons and Signals
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -128,9 +128,9 @@ export default function MechanismDesignPage() {
             The same tension runs through the rest of this module. Vickrey’s auction makes truth dominant because the seller is a
             residual claimant who absorbs the difference; VCG’s problems in combinatorial auctions come from the same payments; and
             in voting, where no money changes hands at all, the{' '}
-            <Link href="/social-choice" className="text-module hover:underline">
+            <ModuleLink href="/social-choice">
               Gibbard–Satterthwaite theorem
-            </Link>{' '}
+            </ModuleLink>{' '}
             (Satterthwaite again) says every reasonable rule with three or more candidates can be manipulated. Market design lives
             in the space these theorems leave open: in large markets, with the right side proposing, or with a little money from
             outside, the losses can be made small.

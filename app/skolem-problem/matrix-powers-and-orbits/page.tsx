@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { SkolemProblemPageLayout } from '@/components/SkolemProblem/SkolemProblemPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -47,18 +47,18 @@ export default function MatrixPowersAndOrbitsPage() {
             c pick out the first coordinate. Then u(n) = c·Mⁿv. In the other direction, if χ(x) = x<sup>d</sup> − b₁x<sup>d−1</sup> − ⋯ − b<sub>d</sub> is the characteristic polynomial of a d
             × d matrix M, Cayley–Hamilton gives M<sup>d</sup> = b₁M<sup>d−1</sup> + ⋯ + b<sub>d</sub> I, and multiplying by c on the left and Mⁿv on the right shows that c·Mⁿv obeys the
             recurrence with coefficients b₁, …, b<sub>d</sub>. The demo computes that recurrence for whatever matrix you type and hands it to the p-adic certificate of{' '}
-            <Link href="/skolem-problem/the-p-adic-proof" className="text-module hover:underline">
+            <ModuleLink href="/skolem-problem/the-p-adic-proof">
               The p-adic Proof
-            </Link>
+            </ModuleLink>
             .
           </p>
           <p>
             So deciding whether an orbit meets a hyperplane is exactly the Skolem problem, open in general and decidable for integer matrices up to 4 × 4 (Mignotte,
             Shorey and Tijdeman, and independently Vereshchagin, 1984–85). The eigenvalues of M are the characteristic roots of the sequence, which is why the
             pictures here look like the ones in{' '}
-            <Link href="/linear-algebra/eigenvectors" className="text-module hover:underline">
+            <ModuleLink href="/linear-algebra/eigenvectors">
               Eigenvectors
-            </Link>
+            </ModuleLink>
             : an orbit stretches along the dominant eigenvector and spirals in the planes of complex pairs.
           </p>
         </DeepDive>
@@ -124,9 +124,9 @@ export default function MatrixPowersAndOrbitsPage() {
             undecidability for sets of 5,799 integer 2 × 2 matrices, with the reduction checked in Lean; it has not yet been refereed. Some cases are easy: if every matrix is invertible no product can be zero, which is the determinant argument in the demo,
             and a set that generates a finite semigroup can be searched to the end. The logic behind encodings like Paterson’s, where a mechanical question is shown
             to have no algorithm, is the theme of{' '}
-            <Link href="/logic/incompleteness" className="text-module hover:underline">
+            <ModuleLink href="/logic/incompleteness">
               Incompleteness
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -144,17 +144,17 @@ export default function MatrixPowersAndOrbitsPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/linear-algebra/eigenvectors" className="text-module hover:underline">
+          <ModuleLink href="/linear-algebra/eigenvectors">
             Eigenvectors
-          </Link>{' '}
+          </ModuleLink>{' '}
           in Linear Algebra,{' '}
-          <Link href="/skolem-problem/will-this-loop-terminate" className="text-module hover:underline">
+          <ModuleLink href="/skolem-problem/will-this-loop-terminate">
             Will This Loop Terminate?
-          </Link>{' '}
+          </ModuleLink>{' '}
           for orbits as program runs, and{' '}
-          <Link href="/computational-complexity/reductions" className="text-module hover:underline">
+          <ModuleLink href="/computational-complexity/reductions">
             Reductions
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the technique behind Paterson’s proof.
         </p>
       </SummaryCard>

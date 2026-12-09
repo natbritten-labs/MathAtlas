@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { AuctionsAndMarketDesignPageLayout } from '@/components/AuctionsAndMarketDesign/AuctionsAndMarketDesignPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -108,16 +108,16 @@ export default function WinnersCursePage() {
             less shading is needed. An English auction reveals still more: each drop-out tells the remaining bidders something about the value.
             Milgrom and Weber showed that with affiliated values this makes bidders less afraid of the curse, so the English auction raises the most
             revenue, an argument the FCC weighed when it chose open, ascending auctions for spectrum (see{' '}
-            <Link href="/auctions-and-market-design/spectrum-auctions" className="text-module hover:underline">
+            <ModuleLink href="/auctions-and-market-design/spectrum-auctions">
               Spectrum Auctions
-            </Link>
+            </ModuleLink>
             ).
           </p>
           <p>
             The same selection effect turns up beyond auctions: in{' '}
-            <Link href="/lemons-and-signals" className="text-module hover:underline">
+            <ModuleLink href="/lemons-and-signals">
               Lemons and Signals
-            </Link>
+            </ModuleLink>
             , a buyer who gets a used car at a low price should ask why the seller accepted.
           </p>
         </DeepDive>

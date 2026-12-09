@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { AbcConjecturePageLayout } from '@/components/AbcConjecture/AbcConjecturePageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -72,9 +72,9 @@ export default function QualityAndHitsPage() {
             The conjecture predicts more than finiteness. Robert, Stewart and Tenenbaum (2014) proposed a precise refinement, that c is less than
             rad(abc)·exp((4√3 + o(1))·√(log k / log log k)) with k = rad(abc), and conversely that triples exceeding a slightly smaller bound occur
             infinitely often. Constructions of such triples are in{' '}
-            <Link href="/abc-conjecture/what-is-proved" className="text-module hover:underline">
+            <ModuleLink href="/abc-conjecture/what-is-proved">
               What Is Proved
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -101,9 +101,9 @@ export default function QualityAndHitsPage() {
           <p>
             Bart de Smit at Leiden maintains the list. Jeroen Demeyer’s run of the ABC@Home algorithm in 2007 showed that it is complete up to 20
             digits, so any new good triple must be larger. The search itself is the subject of{' '}
-            <Link href="/abc-conjecture/hunting-for-triples" className="text-module hover:underline">
+            <ModuleLink href="/abc-conjecture/hunting-for-triples">
               Hunting for Triples
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -118,17 +118,17 @@ export default function QualityAndHitsPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/abc-conjecture/infinitely-many-hits" className="text-module hover:underline">
+          <ModuleLink href="/abc-conjecture/infinitely-many-hits">
             Infinitely Many Hits
-          </Link>{' '}
+          </ModuleLink>{' '}
           for a family of hits that never ends,{' '}
-          <Link href="/abc-conjecture/hunting-for-triples" className="text-module hover:underline">
+          <ModuleLink href="/abc-conjecture/hunting-for-triples">
             Hunting for Triples
-          </Link>{' '}
+          </ModuleLink>{' '}
           for how the search works, and{' '}
-          <Link href="/abc-conjecture/fermat-from-abc" className="text-module hover:underline">
+          <ModuleLink href="/abc-conjecture/fermat-from-abc">
             Fermat from abc
-          </Link>{' '}
+          </ModuleLink>{' '}
           for what a bound on quality would prove.
         </p>
       </SummaryCard>

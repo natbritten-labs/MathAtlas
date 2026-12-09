@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { BubblesAndPanicsPageLayout } from '@/components/BubblesAndPanics/BubblesAndPanicsPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -91,7 +91,7 @@ export default function ContagionPage() {
             in the demo and watch the window narrow.
           </p>
           <p>
-            See also: <Link href="/graph-theory/random-networks" className="text-module hover:underline">Random Networks</Link> in
+            See also: <ModuleLink href="/graph-theory/random-networks">Random Networks</ModuleLink> in
             the Graph Theory module, where a giant component appears suddenly as links are added.
           </p>
         </DeepDive>
@@ -127,13 +127,13 @@ export default function ContagionPage() {
           </p>
           <p>
             Real crises add more channels: fire sales that depress the prices of assets every bank holds, lenders who stop
-            rolling over short-term loans, and depositor runs like those in <Link href="/bubbles-and-panics/bank-runs" className="text-module hover:underline">Bank
-            Runs</Link>. In September 2008 the failure of
+            rolling over short-term loans, and depositor runs like those in <ModuleLink href="/bubbles-and-panics/bank-runs">Bank
+            Runs</ModuleLink>. In September 2008 the failure of
             Lehman Brothers spread through all of these at once. The network models isolate one channel so that its logic is
             clear.
           </p>
           <p>
-            See also: <Link href="/bubbles-and-panics/bank-runs" className="text-module hover:underline">Bank Runs</Link>,
+            See also: <ModuleLink href="/bubbles-and-panics/bank-runs">Bank Runs</ModuleLink>,
             for the panic that turns a liquidity shortage into a failure.
           </p>
         </DeepDive>

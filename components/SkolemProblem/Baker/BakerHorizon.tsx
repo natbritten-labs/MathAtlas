@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { Key, Legend } from '@/components/Mechanics/Rotation/shared';
 import { exampleById } from '@/lib/skolem/data';
@@ -138,9 +138,9 @@ export function BakerHorizon() {
           theorem says δ = |nθ + φ − (k + ½)π| &gt; n<sup>−C</sup>, with C effectively computable from the degrees and heights of λ/λ̄ and c̄/c. Here C is a slider:
           Matveev’s explicit version (Izv. Math. 64, 2000) gives constants of very roughly 10¹⁰ to 10¹⁵ for forms like these. The speed is measured on this page with
           the modular search from{' '}
-          <Link href="/skolem-problem/does-it-ever-hit-zero" className="text-module hover:underline">
+          <ModuleLink href="/skolem-problem/does-it-ever-hit-zero">
             Does It Ever Hit Zero?
-          </Link>
+          </ModuleLink>
         </DemoNote>
       </DemoControls>
     </DemoFrame>

@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { TwinPrimesPageLayout } from '@/components/TwinPrimes/TwinPrimesPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -77,9 +77,9 @@ export default function GpyAndZhangPage() {
           <p>
             Maynard’s idea, a year after Zhang, was to drop the restriction that F depends only on the sum. With a genuinely k-dimensional F, M<sub>k</sub> grows
             like log k, past 4 at k = 105, and the barrier disappears without any help from the level of distribution. See{' '}
-            <Link href="/twin-primes/maynard-tao-and-polymath" className="text-module hover:underline">
+            <ModuleLink href="/twin-primes/maynard-tao-and-polymath">
               Maynard, Tao and Polymath
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -123,17 +123,17 @@ export default function GpyAndZhangPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/twin-primes/admissible-tuples" className="text-module hover:underline">
+          <ModuleLink href="/twin-primes/admissible-tuples">
             Admissible Tuples
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the tuples and their widths,{' '}
-          <Link href="/twin-primes/the-parity-problem" className="text-module hover:underline">
+          <ModuleLink href="/twin-primes/the-parity-problem">
             The Parity Problem
-          </Link>{' '}
+          </ModuleLink>{' '}
           for why two primes in a tuple is not the same as twin primes, and{' '}
-          <Link href="/twin-primes/maynard-tao-and-polymath" className="text-module hover:underline">
+          <ModuleLink href="/twin-primes/maynard-tao-and-polymath">
             Maynard, Tao and Polymath
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the bound of 246.
         </p>
       </SummaryCard>

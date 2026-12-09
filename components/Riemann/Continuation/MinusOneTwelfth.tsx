@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import {
   ActionButton,
   DemoCallout,
@@ -553,9 +553,9 @@ export function MinusOneTwelfth() {
           area (720 is 6 × 120). Steve Lamoreaux’s measurement of 1997, with a sphere and a plate, agreed with the
           theory to about five per cent.
           See also:{' '}
-          <Link href="/quantum-field-theory/the-vacuum" className="text-module underline underline-offset-2">
+          <ModuleLink href="/quantum-field-theory/the-vacuum" className="text-module underline underline-offset-2">
             Quantum Field Theory, The Vacuum Is Not Empty
-          </Link>
+          </ModuleLink>
           , which carries out the subtraction with four cutoffs.
         </p>
       </div>

@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { AbcConjecturePageLayout } from '@/components/AbcConjecture/AbcConjecturePageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -107,9 +107,9 @@ export default function PolynomialsMasonStothersPage() {
           <p>
             The same template, with abc in place of Mason–Stothers, is how the abc conjecture would give Fermat for whole numbers with large
             exponents; see{' '}
-            <Link href="/abc-conjecture/fermat-from-abc" className="text-module hover:underline">
+            <ModuleLink href="/abc-conjecture/fermat-from-abc">
               Fermat from abc
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -124,17 +124,17 @@ export default function PolynomialsMasonStothersPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/abc-conjecture/the-radical" className="text-module hover:underline">
+          <ModuleLink href="/abc-conjecture/the-radical">
             The Radical
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the integer side of the analogy,{' '}
-          <Link href="/abc-conjecture/fermat-from-abc" className="text-module hover:underline">
+          <ModuleLink href="/abc-conjecture/fermat-from-abc">
             Fermat from abc
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the integer version of the last step, and the{' '}
-          <Link href="/rings-and-fields" className="text-module hover:underline">
+          <ModuleLink href="/rings-and-fields">
             Rings and Fields
-          </Link>{' '}
+          </ModuleLink>{' '}
           module for polynomial gcds.
         </p>
       </SummaryCard>

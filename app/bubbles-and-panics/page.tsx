@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { BubblesAndPanicsIcon } from '@/components/shared/ModuleIcons';
@@ -28,13 +28,13 @@ export default function BubblesAndPanicsOverview() {
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}
-        <Link href="/game-theory" className="text-module hover:underline">
+        <ModuleLink href="/game-theory">
           Game Theory
-        </Link>{' '}
+        </ModuleLink>{' '}
         for the coordination games behind bank runs, and{' '}
-        <Link href="/graph-theory" className="text-module hover:underline">
+        <ModuleLink href="/graph-theory">
           Graph Theory
-        </Link>{' '}
+        </ModuleLink>{' '}
         for the networks contagion spreads through.
       </p>
     </ModuleOverviewLayout>

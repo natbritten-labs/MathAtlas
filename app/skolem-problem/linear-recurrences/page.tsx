@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { SkolemProblemPageLayout } from '@/components/SkolemProblem/SkolemProblemPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -52,13 +52,13 @@ export default function LinearRecurrencesPage() {
             For Fibonacci the roots are φ = (1 + √5)/2 and ψ = (1 − √5)/2, and u(n) = (φⁿ − ψⁿ)/√5. This was known to de Moivre and Daniel Bernoulli in the 1720s
             and is named after Jacques Binet, who published it in 1843. The coefficients and roots of an integer recurrence are algebraic numbers, so questions about
             zeros become questions about when sums of powers of algebraic numbers vanish. That is where number theory enters: see{' '}
-            <Link href="/skolem-problem/zeros-in-progressions" className="text-module hover:underline">
+            <ModuleLink href="/skolem-problem/zeros-in-progressions">
               Zeros in Progressions
-            </Link>{' '}
+            </ModuleLink>{' '}
             and{' '}
-            <Link href="/skolem-problem/dominant-roots" className="text-module hover:underline">
+            <ModuleLink href="/skolem-problem/dominant-roots">
               Dominant Roots
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -84,13 +84,13 @@ export default function LinearRecurrencesPage() {
             polynomial of the recurrence, so its eigenvalues are the roots λᵢ. Conversely, for any square integer matrix A and integer vectors b and c, the numbers
             u(n) = cᵀAⁿb satisfy a linear recurrence whose characteristic polynomial is that of A, by the Cayley–Hamilton theorem. So the Skolem problem can be
             restated: does the orbit Aⁿb ever land on the hyperplane cᵀx = 0? See{' '}
-            <Link href="/skolem-problem/matrix-powers-and-orbits" className="text-module hover:underline">
+            <ModuleLink href="/skolem-problem/matrix-powers-and-orbits">
               Matrix Powers and Orbits
-            </Link>
+            </ModuleLink>
             , and for eigenvalues and matrix powers in general,{' '}
-            <Link href="/linear-algebra" className="text-module hover:underline">
+            <ModuleLink href="/linear-algebra">
               Linear Algebra
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -132,17 +132,17 @@ export default function LinearRecurrencesPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/skolem-problem/does-it-ever-hit-zero" className="text-module hover:underline">
+          <ModuleLink href="/skolem-problem/does-it-ever-hit-zero">
             Does It Ever Hit Zero?
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the question itself,{' '}
-          <Link href="/skolem-problem/dominant-roots" className="text-module hover:underline">
+          <ModuleLink href="/skolem-problem/dominant-roots">
             Dominant Roots
-          </Link>{' '}
+          </ModuleLink>{' '}
           for what the largest root decides, and{' '}
-          <Link href="/linear-algebra" className="text-module hover:underline">
+          <ModuleLink href="/linear-algebra">
             Linear Algebra
-          </Link>{' '}
+          </ModuleLink>{' '}
           for eigenvalues.
         </p>
       </SummaryCard>

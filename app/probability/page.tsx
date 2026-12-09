@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import {
   PROBABILITY_PAGES,
@@ -53,9 +54,9 @@ export default function ProbabilityOverview() {
           Combinatorics
         </Link>
         {' '}for counting outcomes in finite probability, and{' '}
-        <Link href="/information-theory" className="text-module hover:underline">
+        <ModuleLink href="/information-theory">
           Information Theory
-        </Link>
+        </ModuleLink>
         {' '}for entropy as a measure of uncertainty.
       </p>
     </ModuleOverviewLayout>

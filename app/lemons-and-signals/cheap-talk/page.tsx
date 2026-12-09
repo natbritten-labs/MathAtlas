@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { LemonsAndSignalsPageLayout } from '@/components/LemonsAndSignals/LemonsAndSignalsPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -89,9 +89,9 @@ export default function CheapTalkPage() {
           </p>
           <p>
             See also:{' '}
-            <Link href="/information-theory/rate-distortion" className="text-module hover:underline">
+            <ModuleLink href="/information-theory/rate-distortion">
               Rate–Distortion
-            </Link>{' '}
+            </ModuleLink>{' '}
             in the Information Theory module, where a quantizer also chops a continuous line into intervals, but for lack of
             bandwidth rather than lack of trust.
           </p>
@@ -121,12 +121,12 @@ export default function CheapTalkPage() {
           <p>
             Cheap talk theory has since been applied to central bank announcements, financial advice, lobbying, expert witnesses
             and committee deliberation. With several advisers of opposite biases more can be learned, and when talk is costly or
-            lies are punishable the game turns into <Link href="/lemons-and-signals/signaling" className="text-module hover:underline">signaling</Link>{' '}
-            or into the disclosure game of <Link href="/lemons-and-signals/market-for-lemons" className="text-module hover:underline">The Market
-            for Lemons</Link>.
+            lies are punishable the game turns into <ModuleLink href="/lemons-and-signals/signaling">signaling</ModuleLink>{' '}
+            or into the disclosure game of <ModuleLink href="/lemons-and-signals/market-for-lemons">The Market
+            for Lemons</ModuleLink>.
           </p>
           <p>
-            See also: <Link href="/game-theory" className="text-module hover:underline">Game Theory</Link>.
+            See also: <ModuleLink href="/game-theory">Game Theory</ModuleLink>.
           </p>
         </DeepDive>
       </section>

@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { MacroeconomicsPageLayout } from '@/components/Macroeconomics/MacroeconomicsPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -118,13 +118,13 @@ export default function ExpectationsAndCredibilityPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/macroeconomics/central-banks" className="text-module hover:underline">
+          <ModuleLink href="/macroeconomics/central-banks">
             Central Banks and Interest Rates
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the Taylor rule, and{' '}
-          <Link href="/macroeconomics/phillips-curve" className="text-module hover:underline">
+          <ModuleLink href="/macroeconomics/phillips-curve">
             The Phillips Curve
-          </Link>{' '}
+          </ModuleLink>{' '}
           for how expectations shift the trade-off.
         </p>
       </SummaryCard>

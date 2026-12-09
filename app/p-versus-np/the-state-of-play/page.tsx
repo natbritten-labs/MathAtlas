@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { PvsNPPageLayout } from '@/components/PvsNP/PvsNPPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -153,9 +154,9 @@ export default function TheStateOfPlayPage() {
             A proof in either direction must use a technique that does not relativise, is not natural in Razborov and
             Rudich’s sense (if it is a circuit lower bound) and does not algebrise, or else explain why those theorems
             do not apply to it. See also{' '}
-            <Link href="/p-versus-np/the-barriers" className="text-module underline">
+            <ModuleLink href="/p-versus-np/the-barriers" className="text-module underline">
               The Barriers
-            </Link>
+            </ModuleLink>
             . Three research programmes are designed around that requirement.
           </p>
           <p>

@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { AuctionsAndMarketDesignPageLayout } from '@/components/AuctionsAndMarketDesign/AuctionsAndMarketDesignPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -44,9 +44,9 @@ export default function FourClassicAuctionsPage() {
             independent draws from a distribution everyone knows, and nobody learns anything about her own value from the others. A collector
             bidding for a painting she wants to hang is the textbook case. When the item is worth the same to everyone but nobody knows how
             much, as with an oil field, the analysis changes completely; see{' '}
-            <Link href="/auctions-and-market-design/winners-curse" className="text-module hover:underline">
+            <ModuleLink href="/auctions-and-market-design/winners-curse">
               The Winner’s Curse
-            </Link>
+            </ModuleLink>
             .
           </p>
           <p>
@@ -54,9 +54,9 @@ export default function FourClassicAuctionsPage() {
             the others’ rules, averaged over what their values might be. In the English and second-price auctions the equilibrium is to bid
             your value (stay in the English clock up to it). In the first-price and Dutch auctions with n bidders whose values are uniform it
             is to bid (n−1)/n of your value: with three rivals, three quarters of it.{' '}
-            <Link href="/auctions-and-market-design/first-price-bidding" className="text-module hover:underline">
+            <ModuleLink href="/auctions-and-market-design/first-price-bidding">
               Bidding in a First-Price Auction
-            </Link>{' '}
+            </ModuleLink>{' '}
             derives that number.
           </p>
           <p>
@@ -115,9 +115,9 @@ export default function FourClassicAuctionsPage() {
             An auction is <em>efficient</em> if the item ends up with whoever values it most. In the symmetric equilibrium all four formats are
             efficient, because every bidder uses the same increasing rule, so the highest value makes the highest bid. That the average prices
             also match is the revenue equivalence theorem, the subject of{' '}
-            <Link href="/auctions-and-market-design/revenue-equivalence" className="text-module hover:underline">
+            <ModuleLink href="/auctions-and-market-design/revenue-equivalence">
               Revenue Equivalence
-            </Link>
+            </ModuleLink>
             .
           </p>
           <p>
@@ -129,9 +129,9 @@ export default function FourClassicAuctionsPage() {
           </p>
           <p>
             For the auction as a game in its own right, alongside other games, see the auctions lesson in{' '}
-            <Link href="/game-theory/auctions" className="text-module hover:underline">
+            <ModuleLink href="/game-theory/auctions">
               Game Theory
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>

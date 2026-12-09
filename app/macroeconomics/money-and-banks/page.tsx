@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { MacroeconomicsPageLayout } from '@/components/Macroeconomics/MacroeconomicsPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -127,13 +127,13 @@ export default function MoneyAndBanksPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/bubbles-and-panics/bank-runs" className="text-module hover:underline">
+          <ModuleLink href="/bubbles-and-panics/bank-runs">
             Bank Runs
-          </Link>{' '}
+          </ModuleLink>{' '}
           for why banks are fragile, and{' '}
-          <Link href="/macroeconomics/central-banks" className="text-module hover:underline">
+          <ModuleLink href="/macroeconomics/central-banks">
             Central Banks and Interest Rates
-          </Link>{' '}
+          </ModuleLink>{' '}
           for how the Fed sets the price of reserves.
         </p>
       </SummaryCard>

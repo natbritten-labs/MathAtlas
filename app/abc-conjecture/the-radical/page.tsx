@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { AbcConjecturePageLayout } from '@/components/AbcConjecture/AbcConjecturePageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
@@ -41,9 +41,9 @@ export default function TheRadicalPage() {
           <p>
             The sieve computes rad(n) for every n up to N in about N·log log N steps, the same cost as the sieve of Eratosthenes. The abc demos in this
             module use it to find hits up to two million in a fraction of a second; see{' '}
-            <Link href="/abc-conjecture/hunting-for-triples" className="text-module hover:underline">
+            <ModuleLink href="/abc-conjecture/hunting-for-triples">
               Hunting for Triples
-            </Link>
+            </ModuleLink>
             .
           </p>
           <p>
@@ -77,9 +77,9 @@ export default function TheRadicalPage() {
             2y² is powerful: 9 and 8, 289 and 288, 9801 and 9800, and infinitely many more. Each pair gives an abc triple 1 + n = n + 1, and it is always a
             hit, since rad(n)·rad(n + 1) ≤ √n·√(n + 1) &lt; n + 1, though the quality this guarantees is only just above 1. Erdős conjectured that three consecutive powerful numbers never occur; the abc conjecture
             would allow at most finitely many. More close powers are in{' '}
-            <Link href="/abc-conjecture/powers-side-by-side" className="text-module hover:underline">
+            <ModuleLink href="/abc-conjecture/powers-side-by-side">
               Powers Side by Side
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -103,9 +103,9 @@ export default function TheRadicalPage() {
           <p>
             Small radicals are rare in a precise sense. An estimate of Nicolaas de Bruijn says that at most x<sup>λ+ε</sup> of the numbers n ≤ x have
             rad(n) ≤ x<sup>λ</sup>, for any fixed λ &lt; 1 and ε &gt; 0 once x is large. That estimate is the starting point for counting exceptional abc triples: see{' '}
-            <Link href="/abc-conjecture/almost-always-true" className="text-module hover:underline">
+            <ModuleLink href="/abc-conjecture/almost-always-true">
               Almost Always True
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>
@@ -120,13 +120,13 @@ export default function TheRadicalPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/abc-conjecture/a-plus-b-equals-c" className="text-module hover:underline">
+          <ModuleLink href="/abc-conjecture/a-plus-b-equals-c">
             a + b = c
-          </Link>{' '}
+          </ModuleLink>{' '}
           for the conjecture itself,{' '}
-          <Link href="/abc-conjecture/quality-and-hits" className="text-module hover:underline">
+          <ModuleLink href="/abc-conjecture/quality-and-hits">
             Quality and Hits
-          </Link>{' '}
+          </ModuleLink>{' '}
           for triples whose radical is smaller than c, and the Number Theory module for the sieve of Eratosthenes and the zeta function.
         </p>
       </SummaryCard>

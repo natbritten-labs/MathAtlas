@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { TwinPrimesIcon } from '@/components/shared/ModuleIcons';
@@ -63,25 +63,25 @@ export default function TwinPrimesOverview() {
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}
-        <Link href="/number-theory" className="text-module hover:underline">
+        <ModuleLink href="/number-theory">
           Number Theory
-        </Link>{' '}
+        </ModuleLink>{' '}
         for the distribution of primes and the prime number theorem,{' '}
-        <Link href="/riemann-hypothesis" className="text-module hover:underline">
+        <ModuleLink href="/riemann-hypothesis">
           Riemann Hypothesis
-        </Link>{' '}
+        </ModuleLink>{' '}
         for the zeros that control the primes, whose proof was released in Lean and certified in November 2026,{' '}
-        <Link href="/abc-conjecture" className="text-module hover:underline">
+        <ModuleLink href="/abc-conjecture">
           abc Conjecture
-        </Link>{' '}
+        </ModuleLink>{' '}
         for another problem where adding and multiplying collide,{' '}
-        <Link href="/cryptography" className="text-module hover:underline">
+        <ModuleLink href="/cryptography">
           Cryptography
-        </Link>{' '}
+        </ModuleLink>{' '}
         for the primality tests behind record searches, and{' '}
-        <Link href="/p-adic-numbers" className="text-module hover:underline">
+        <ModuleLink href="/p-adic-numbers">
           p-adic Numbers
-        </Link>{' '}
+        </ModuleLink>{' '}
         for looking at numbers one prime at a time, as a sieve does.
       </p>
     </ModuleOverviewLayout>

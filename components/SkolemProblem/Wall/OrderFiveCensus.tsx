@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { Key, Legend } from '@/components/Mechanics/Rotation/shared';
 import { cn } from '@/lib/utils';
@@ -149,9 +149,9 @@ function CensusCallout({ done, total, hard, rescued, box }: { done: number; tota
       circle and a smaller real root. A tiny fraction, but for sequences built on these polynomials, with generic starting values, no known method applies. What is known: Lipton, Luca, Nieuwveld,
       Ouaknine, Purser and Worrell (LICS 2022) showed order 5 is decidable if the Skolem conjecture (an exponential local–global principle) holds, and decidable
       unconditionally for reversible sequences up to order 7. Individual sequences can often be settled by certificates, as in{' '}
-      <Link href="/skolem-problem/skolem-meets-schanuel" className="text-module hover:underline">
+      <ModuleLink href="/skolem-problem/skolem-meets-schanuel">
         Skolem Meets Schanuel
-      </Link>
+      </ModuleLink>
       ; a method guaranteed to work is what is missing.
     </DemoCallout>
   );
