@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { CRYPTOGRAPHY_PAGES, getTotalCryptographyDemos } from '@/lib/cryptography-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { CryptographyIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Cryptography | MathAtlas',
@@ -36,18 +37,7 @@ export const metadata: Metadata = {
     'ML-KEM',
     'post-quantum cryptography',
   ],
-  openGraph: {
-    title: 'Cryptography - Making and Breaking Codes',
-    description:
-      'Every cipher runs live and every attack breaks something: frequency analysis, AES, padding oracles, RSA, elliptic curves, zero knowledge, Shor’s algorithm and lattices.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Cryptography - Making and Breaking Codes',
-    description: 'Ciphers you can run and attacks you can watch, from Caesar to post-quantum lattices.',
-  },
+  ...moduleShareMetadata('cryptography'),
 };
 
 export default function CryptographyOverview() {

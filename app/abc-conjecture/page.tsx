@@ -4,6 +4,7 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { AbcIcon } from '@/components/shared/ModuleIcons';
 import { ABC_PAGES } from '@/lib/abc-conjecture-config';
 import { demoCount, getModule } from '@/lib/modules';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'abc Conjecture | MathAtlas',
@@ -35,18 +36,7 @@ export const metadata: Metadata = {
     'Mochizuki',
     'Scholze–Stix',
   ],
-  openGraph: {
-    title: 'abc Conjecture - Adding and Multiplying',
-    description:
-      'Factor a + b = c with every prime in colour, find every hit up to two million, recompute the record triples, and follow the conjecture from 1985 to the end of 2026.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'abc Conjecture - Adding and Multiplying',
-    description: 'The abc conjecture, computed live in the browser.',
-  },
+  ...moduleShareMetadata('abc-conjecture'),
 };
 
 export default function AbcConjectureOverview() {

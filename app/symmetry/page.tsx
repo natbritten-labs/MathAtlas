@@ -6,6 +6,7 @@ import {
 } from '@/lib/symmetry-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { SymmetryIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Symmetry & Tilings | MathAtlas',
@@ -23,19 +24,7 @@ export const metadata: Metadata = {
     'quasicrystals',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Symmetry & Tilings - Interactive Learning',
-    description:
-      'Explore symmetry through interactive demonstrations featuring kaleidoscopes, wallpaper groups, Penrose tilings, and Islamic geometric art.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Symmetry & Tilings - Interactive Learning',
-    description:
-      'Master symmetry through stunning visualizations: kaleidoscopes, tessellations, Penrose tilings, and quasicrystals.',
-  },
+  ...moduleShareMetadata('symmetry'),
 };
 
 export default function SymmetryOverview() {

@@ -6,6 +6,7 @@ import {
 } from '@/lib/optimization-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { OptimizationIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Optimization & Convexity | MathAtlas',
@@ -21,17 +22,7 @@ export const metadata: Metadata = {
     'traveling salesman',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Optimization & Convexity - Interactive Learning',
-    description: 'Explore optimization through interactive demos: simplex method, gradient descent, and portfolio optimization.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Optimization & Convexity - Interactive Learning',
-    description: 'Master optimization: gradient descent landscapes, LP feasible regions, and simulated annealing.',
-  },
+  ...moduleShareMetadata('optimization'),
 };
 
 export default function OptimizationOverview() {

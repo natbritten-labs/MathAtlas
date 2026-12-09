@@ -6,6 +6,7 @@ import {
 } from '@/lib/model-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { ModelTheoryIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Model Theory | MathAtlas',
@@ -21,19 +22,7 @@ export const metadata: Metadata = {
     'ultraproducts',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Model Theory - Interactive Learning',
-    description:
-      "Master model theory through interactive demonstrations. From structures to ultraproducts and Łoś's theorem.",
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Model Theory - Interactive Learning',
-    description:
-      'Learn model theory through interactive visualization and hands-on exploration.',
-  },
+  ...moduleShareMetadata('model-theory'),
 };
 
 export default function ModelTheoryOverview() {

@@ -6,6 +6,7 @@ import {
 } from '@/lib/schemes-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { SchemesIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Schemes & Modern Algebraic Geometry | MathAtlas',
@@ -25,19 +26,7 @@ export const metadata: Metadata = {
     'grothendieck',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Schemes & Modern Algebraic Geometry - Interactive Learning',
-    description:
-      "Beyond varieties — schemes, sheaves, and the geometry hiding inside every ring.",
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Schemes & Modern Algebraic Geometry - Interactive Learning',
-    description:
-      "From Spec(Z) to Riemann-Roch — Grothendieck's revolution through interactive demonstrations.",
-  },
+  ...moduleShareMetadata('schemes'),
 };
 
 export default function SchemesOverview() {

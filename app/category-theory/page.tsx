@@ -7,6 +7,7 @@ import {
 } from '@/lib/category-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { CategoryTheoryIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Category Theory (Visual Intro) | MathAtlas',
@@ -22,19 +23,7 @@ export const metadata: Metadata = {
     'commutative diagrams',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Category Theory (Visual Intro) - Interactive Learning',
-    description:
-      `Explore Category Theory through ${moduleCountsText('category-theory')}. From morphisms to monads.`,
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Category Theory (Visual Intro) - Interactive Learning',
-    description:
-      'Master Category Theory through visual, interactive diagrams: functors, adjunctions, and the Yoneda Lemma.',
-  },
+  ...moduleShareMetadata('category-theory'),
 };
 
 export default function CategoryTheoryOverview() {

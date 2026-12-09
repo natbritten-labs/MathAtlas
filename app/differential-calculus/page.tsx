@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { DIFFERENTIAL_CALCULUS_PAGES, getTotalDifferentialCalculusDemos } from '@/lib/differential-calculus-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { DifferentialCalculusIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Differential Calculus: Limits and Derivatives | MathAtlas',
@@ -27,18 +28,7 @@ export const metadata: Metadata = {
     'Riemann sums',
     'fundamental theorem of calculus',
   ],
-  openGraph: {
-    title: 'Differential Calculus - Limits and Derivatives',
-    description:
-      'Interactive differential calculus: rates of change, limits and ε–δ, continuity, the derivative, differentiation rules, implicit differentiation and related rates, optimization, the mean value theorem, linear approximation and Newton’s method.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Differential Calculus - Limits and Derivatives',
-    description: 'How fast is it changing right now? Limits, derivatives, and the theorem that ties slope to area.',
-  },
+  ...moduleShareMetadata('differential-calculus'),
 };
 
 export default function DifferentialCalculusOverview() {

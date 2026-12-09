@@ -15,3 +15,12 @@ export function moduleLayout(id: FlaggedSection) {
     return children;
   };
 }
+
+/**
+ * The layout every lesson folder exports (app/<id>/<slug>/layout.tsx). It
+ * renders nothing of its own: it exists so the folder can export the
+ * lesson's metadata, since most lesson pages are client components.
+ */
+export function LessonLayout({ children }: { children: ReactNode }) {
+  return children;
+}

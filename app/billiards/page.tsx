@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { BILLIARDS_PAGES, getTotalBilliardsDemos } from '@/lib/billiards-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { BilliardsIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Mathematical Billiards | MathAtlas',
@@ -26,18 +27,7 @@ export const metadata: Metadata = {
     'outer billiards',
     'Penrose kite',
   ],
-  openGraph: {
-    title: 'Mathematical Billiards - Order, Chaos and Darkness',
-    description:
-      'Ellipses and caustics, the chaotic stadium, periodic paths in triangles, unfolding to surfaces, rooms you cannot light, and outer billiards.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Mathematical Billiards - Order, Chaos and Darkness',
-    description: 'One rule — angle in equals angle out — and some of the hardest open problems in geometry.',
-  },
+  ...moduleShareMetadata('billiards'),
 };
 
 export default function BilliardsOverview() {

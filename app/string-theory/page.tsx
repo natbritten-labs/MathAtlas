@@ -7,6 +7,7 @@ import {
 } from '@/lib/string-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { StringTheoryIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'String Theory | MathAtlas',
@@ -24,19 +25,7 @@ export const metadata: Metadata = {
     'quantum gravity',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'String Theory - Interactive Learning',
-    description:
-      'Watch strings vibrate into particles, curl dimensions into Calabi–Yau shapes, and project the universe onto its boundary — all in your browser.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'String Theory - Interactive Learning',
-    description:
-      'Watch strings vibrate into particles, curl dimensions into Calabi–Yau shapes, and project the universe onto its boundary — all in your browser.',
-  },
+  ...moduleShareMetadata('string-theory'),
 };
 
 export default function StringTheoryOverview() {

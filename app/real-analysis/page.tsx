@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { REAL_ANALYSIS_PAGES, getTotalRealAnalysisDemos } from '@/lib/real-analysis-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { RealAnalysisIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Real Analysis | MathAtlas',
@@ -18,18 +19,7 @@ export const metadata: Metadata = {
     'riemann integration',
     'mathematics',
   ],
-  openGraph: {
-    title: 'Real Analysis',
-    description:
-      'Explore the rigorous foundations underlying calculus through interactive visualizations.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Real Analysis',
-    description: 'Interactive visualization of real analysis concepts',
-  },
+  ...moduleShareMetadata('real-analysis'),
 };
 
 export default function RealAnalysisOverview() {

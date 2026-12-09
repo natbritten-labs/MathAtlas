@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { GAME_THEORY_PAGES, getTotalGameTheoryDemos } from '@/lib/game-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { GameTheoryIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Game Theory | MathAtlas',
@@ -18,12 +19,7 @@ export const metadata: Metadata = {
     'nim',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Game Theory - Interactive Learning',
-    description: 'Explore Game Theory through interactive demonstrations.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
+  ...moduleShareMetadata('game-theory'),
 };
 
 export default function GameTheoryOverview() {

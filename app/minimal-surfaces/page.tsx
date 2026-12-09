@@ -6,6 +6,7 @@ import {
 } from '@/lib/minimal-surfaces-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { MinimalSurfacesIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Minimal Surfaces & Soap Films | MathAtlas',
@@ -24,19 +25,7 @@ export const metadata: Metadata = {
     'catenoid',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Minimal Surfaces & Soap Films - Interactive Learning',
-    description:
-      'Discover why soap films find the shapes they do. Solve Plateau\'s problem, explore triply periodic surfaces, and build surfaces from complex analysis.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Minimal Surfaces & Soap Films - Interactive Learning',
-    description:
-      'From soap bubbles to the Gyroid — nature\'s area-minimizing shapes through interactive demonstrations.',
-  },
+  ...moduleShareMetadata('minimal-surfaces'),
 };
 
 export default function MinimalSurfacesOverview() {

@@ -6,6 +6,7 @@ import {
 } from '@/lib/probability-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { ProbabilityIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Probability & Stochastic Processes | MathAtlas',
@@ -22,19 +23,7 @@ export const metadata: Metadata = {
     'distributions',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Probability & Stochastic Processes - Interactive Learning',
-    description:
-      'Explore Probability through interactive demonstrations featuring random walks, CLT visualizers, Monte Carlo simulations, and Markov chains.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Probability & Stochastic Processes - Interactive Learning',
-    description:
-      'Master Probability through stunning visualizations: random walks, distributions, Monte Carlo, and Bayesian reasoning.',
-  },
+  ...moduleShareMetadata('probability'),
 };
 
 export default function ProbabilityOverview() {

@@ -7,6 +7,7 @@ import {
 } from '@/lib/homotopy-type-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { HomotopyTypeTheoryIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Homotopy Type Theory | MathAtlas',
@@ -27,19 +28,7 @@ export const metadata: Metadata = {
     'foundations of mathematics',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Homotopy Type Theory - Foundations Rebuilt out of Paths',
-    description:
-      'Equality as a space, univalence, and spaces built from generators — an interactive walk through univalent foundations.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Homotopy Type Theory - Foundations Rebuilt out of Paths',
-    description:
-      'From proofs-as-paths to the winding number as transport — homotopy type theory, animated.',
-  },
+  ...moduleShareMetadata('homotopy-type-theory'),
 };
 
 export default function HomotopyTypeTheoryOverview() {

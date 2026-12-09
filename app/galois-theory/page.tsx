@@ -7,6 +7,7 @@ import {
 } from '@/lib/galois-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { GaloisTheoryIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Galois Theory | MathAtlas',
@@ -23,19 +24,7 @@ export const metadata: Metadata = {
     'abstract algebra',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Galois Theory - Interactive Learning',
-    description:
-      `Explore Galois Theory through ${moduleCountsText('galois-theory')}. From Babylonian quadratics to the unsolvable quintic.`,
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Galois Theory - Interactive Learning',
-    description:
-      'Master Galois Theory through visualization: field extensions, the fundamental theorem, and why quintics can\'t be solved.',
-  },
+  ...moduleShareMetadata('galois-theory'),
 };
 
 export default function GaloisTheoryOverview() {

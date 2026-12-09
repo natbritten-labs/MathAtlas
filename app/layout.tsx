@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { SHARE_IMAGE_SIZE, SITE_DESCRIPTION, SITE_NAME } from "@/lib/share/metadata";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -24,18 +25,13 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://mathatlas.app'),
   title: "MathAtlas - Interactive Math Learning",
-  description: "Learn advanced mathematics through interactive visualizations. Explore Group Theory, Galois Theory, and more with 40+ hands-on demos and comprehensive learning paths.",
+  description: SITE_DESCRIPTION,
   keywords: [
     'mathematics',
-    'interactive learning',
-    'group theory',
-    'galois theory',
-    'abstract algebra',
+    'interactive math',
+    'math visualization',
     'math education',
-    'rubiks cube',
-    'field theory',
-    'polynomial equations',
-    'educational platform',
+    'interactive demos',
   ],
   authors: [{ name: 'MathAtlas' }],
   creator: 'MathAtlas',
@@ -58,30 +54,20 @@ export const metadata: Metadata = {
     ],
   },
 
-  // Open Graph
+  // Link previews for pages without their own (modules and lessons set theirs)
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://mathatlas.app',
-    title: "MathAtlas - Interactive Math Learning",
-    description: "Learn advanced mathematics through interactive visualizations. Explore Group Theory, Galois Theory, and more with 40+ hands-on demos.",
-    siteName: 'MathAtlas',
-    images: [
-      {
-        url: '/icon-512.png',
-        width: 512,
-        height: 512,
-        alt: 'MathAtlas Logo',
-      },
-    ],
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    siteName: SITE_NAME,
+    images: [{ url: '/og', ...SHARE_IMAGE_SIZE, alt: SITE_NAME }],
   },
-
-  // Twitter
   twitter: {
-    card: 'summary',
-    title: "MathAtlas - Interactive Math Learning",
-    description: "Learn advanced mathematics through interactive visualizations and hands-on exploration.",
-    images: ['/icon-512.png'],
+    card: 'summary_large_image',
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    images: [{ url: '/og', ...SHARE_IMAGE_SIZE, alt: SITE_NAME }],
   },
 
   // Other
@@ -101,7 +87,7 @@ export const metadata: Metadata = {
     google: '650-FZCFj7xEryUnlydN34g1UFGYfo5HDowIAIFLcaM',
   },
 
-  category: 'utilities',
+  category: 'education',
 };
 
 const jsonLd = {

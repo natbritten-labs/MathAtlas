@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { MEASURE_THEORY_PAGES, getTotalMeasureTheoryDemos } from '@/lib/measure-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { MeasureTheoryIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Measure Theory & Lebesgue Integration | MathAtlas',
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
     'lp spaces',
     'mathematics education',
   ],
+  ...moduleShareMetadata('measure-theory'),
 };
 
 export default function MeasureTheoryOverview() {

@@ -7,6 +7,7 @@ import {
 } from '@/lib/graph-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { GraphTheoryIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Graph Theory | MathAtlas',
@@ -22,19 +23,7 @@ export const metadata: Metadata = {
     'planar graphs',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Graph Theory - Interactive Learning',
-    description:
-      `Explore Graph Theory through ${moduleCountsText('graph-theory')}. From basic graphs to spectral methods.`,
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Graph Theory - Interactive Learning',
-    description:
-      'Master Graph Theory through interactive visualization: paths, trees, coloring, and network flow.',
-  },
+  ...moduleShareMetadata('graph-theory'),
 };
 
 export default function GraphTheoryOverview() {

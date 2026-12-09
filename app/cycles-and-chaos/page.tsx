@@ -4,11 +4,13 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { CyclesAndChaosIcon } from '@/components/shared/ModuleIcons';
 import { CYCLES_AND_CHAOS_PAGES } from '@/lib/cycles-and-chaos-config';
 import { demoCount, getModule } from '@/lib/modules';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Cycles and Chaos | MathAtlas',
   description:
     'Interactive economic dynamics: the beer game and the bullwhip effect, the multiplier–accelerator, the Goodwin cycle, chaotic markets, the babysitting co-op and the Phillips machine.',
+  ...moduleShareMetadata('cycles-and-chaos'),
 };
 
 export default function CyclesAndChaosOverview() {

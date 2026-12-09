@@ -6,6 +6,7 @@ import {
 } from '@/lib/group-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { GroupTheoryIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Group Theory | MathAtlas',
@@ -20,19 +21,7 @@ export const metadata: Metadata = {
     'abstract algebra',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Group Theory - Interactive Learning',
-    description:
-      `Explore group theory visually through ${moduleCountsText('group-theory')}. Symmetry of shapes, Cayley diagrams, and animated quotient collapses.`,
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Group Theory - Interactive Learning',
-    description:
-      'Master group theory through visualization: symmetry, Cayley diagrams, multiplication tables, and the group zoo.',
-  },
+  ...moduleShareMetadata('group-theory'),
 };
 
 export default function GroupTheoryOverview() {

@@ -1,12 +1,19 @@
-'use client';
-
 import Link from 'next/link';
+import type { Metadata } from 'next';
 import {
   FLUIDS_PAGES,
   getTotalFluidDemos,
 } from '@/lib/fluids-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { FluidDynamicsIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
+
+export const metadata: Metadata = {
+  title: 'Fluid Dynamics & Navier-Stokes | MathAtlas',
+  description:
+    'Interactive fluid dynamics: velocity fields, vorticity, potential flow, boundary layers, turbulence and the Navier-Stokes equations.',
+  ...moduleShareMetadata('fluids'),
+};
 
 export default function FluidsOverview() {
   const totalDemos = getTotalFluidDemos();

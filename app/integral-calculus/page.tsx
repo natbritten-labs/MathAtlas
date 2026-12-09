@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { INTEGRAL_CALCULUS_PAGES, getTotalIntegralCalculusDemos } from '@/lib/integral-calculus-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { IntegralCalculusIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Integral Calculus | MathAtlas',
@@ -28,18 +29,7 @@ export const metadata: Metadata = {
     'convergence tests',
     'Taylor series',
   ],
-  openGraph: {
-    title: 'Integral Calculus',
-    description:
-      'Interactive integral calculus: area and the Fundamental Theorem, techniques of integration, numerical integration, improper integrals, volumes of revolution, arc length and work, sequences and series, and Taylor series.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Integral Calculus',
-    description: 'Areas, volumes and infinite sums: the Fundamental Theorem, integration techniques, solids of revolution, series, and Taylor polynomials.',
-  },
+  ...moduleShareMetadata('integral-calculus'),
 };
 
 export default function IntegralCalculusOverview() {

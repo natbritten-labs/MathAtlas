@@ -7,6 +7,7 @@ import {
 } from '@/lib/complex-analysis-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { ComplexAnalysisIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Complex Analysis | MathAtlas',
@@ -21,19 +22,7 @@ export const metadata: Metadata = {
     'contour integration',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Complex Analysis - Interactive Learning',
-    description:
-      `Explore Complex Analysis through ${moduleCountsText('complex-analysis')}. From complex arithmetic to conformal mappings.`,
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Complex Analysis - Interactive Learning',
-    description:
-      'Master Complex Analysis through visualization: domain coloring, contour integration, and the Residue Theorem.',
-  },
+  ...moduleShareMetadata('complex-analysis'),
 };
 
 export default function ComplexAnalysisOverview() {

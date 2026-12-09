@@ -6,6 +6,7 @@ import {
 } from '@/lib/hyperbolic-geometry-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { HyperbolicGeometryIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Hyperbolic Geometry | MathAtlas',
@@ -21,19 +22,7 @@ export const metadata: Metadata = {
     'tessellations',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Hyperbolic Geometry - Interactive Learning',
-    description:
-      'Explore non-Euclidean geometry through GPU-accelerated tilings, interactive Mobius transformations, and stunning visualizations.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Hyperbolic Geometry - Interactive Learning',
-    description:
-      'Navigate infinite tilings, trace geodesics, and fly through hyperbolic 3-space — all in your browser.',
-  },
+  ...moduleShareMetadata('hyperbolic-geometry'),
 };
 
 export default function HyperbolicGeometryOverview() {

@@ -4,11 +4,13 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { AuctionsAndMarketDesignIcon } from '@/components/shared/ModuleIcons';
 import { AUCTIONS_AND_MARKET_DESIGN_PAGES } from '@/lib/auctions-and-market-design-config';
 import { demoCount, getModule } from '@/lib/modules';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Auctions and Market Design | MathAtlas',
   description:
     'Interactive auction theory and market design: English, Dutch and sealed-bid auctions, revenue equivalence, the winner’s curse, optimal reserves, spectrum and ad auctions, VCG, stable matching, school choice, kidney exchange and mechanism design.',
+  ...moduleShareMetadata('auctions-and-market-design'),
 };
 
 export default function AuctionsAndMarketDesignOverview() {

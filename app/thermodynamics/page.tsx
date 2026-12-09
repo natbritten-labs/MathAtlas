@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { THERMO_PAGES, getTotalThermoDemos } from '@/lib/thermodynamics-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { ThermoIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Thermodynamics | MathAtlas',
@@ -37,18 +38,7 @@ export const metadata: Metadata = {
     'black-body radiation',
     'Bose–Einstein condensation',
   ],
-  openGraph: {
-    title: 'Thermodynamics - Heat, Entropy and the Motion of Many Particles',
-    description:
-      'Fill a box with a gas, drive a Carnot engine, count arrangements, run Maxwell’s demon and cool a grid of magnets. Thermodynamics as simulations you run.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Thermodynamics - Heat, Entropy and the Motion of Many Particles',
-    description: 'From bouncing particles to the second law, phase changes and the colour of hot things.',
-  },
+  ...moduleShareMetadata('thermodynamics'),
 };
 
 export default function ThermodynamicsOverview() {

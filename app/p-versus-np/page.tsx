@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { PNP_PAGES, getTotalPnpDemos } from '@/lib/p-versus-np-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { PvsNPIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'P versus NP | MathAtlas',
@@ -31,18 +32,7 @@ export const metadata: Metadata = {
     'Grover’s algorithm',
     'Millennium Prize Problems',
   ],
-  openGraph: {
-    title: 'P versus NP - Is Finding as Easy as Checking?',
-    description:
-      'Program a Turing machine, compile it into a formula, build oracle worlds, catch a lying prover, and see what turns on the most famous open problem in computer science.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'P versus NP - Is Finding as Easy as Checking?',
-    description: 'Fifty years, a million dollars, and three theorems explaining why nobody has solved it.',
-  },
+  ...moduleShareMetadata('p-versus-np'),
 };
 
 export default function PVersusNPOverview() {

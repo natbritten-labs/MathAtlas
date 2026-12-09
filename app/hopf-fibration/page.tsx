@@ -6,6 +6,7 @@ import {
 } from '@/lib/hopf-fibration-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { HopfFibrationIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Hopf Fibration Explorer | MathAtlas',
@@ -21,17 +22,7 @@ export const metadata: Metadata = {
     'linked circles',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Hopf Fibration Explorer - Interactive Learning',
-    description: 'Explore the Hopf fibration through interactive 3D demonstrations.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Hopf Fibration Explorer - Interactive Learning',
-    description: 'Visualize how every point on a sphere maps to a linked circle in 3-space.',
-  },
+  ...moduleShareMetadata('hopf-fibration'),
 };
 
 export default function HopfFibrationOverview() {

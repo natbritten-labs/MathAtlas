@@ -6,6 +6,7 @@ import {
 } from '@/lib/geometric-flows-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { GeometricFlowsIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Geometric Flows | MathAtlas',
@@ -21,19 +22,7 @@ export const metadata: Metadata = {
     'differential geometry',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Geometric Flows - Interactive Learning',
-    description:
-      'Explore Geometric Flows through interactive demonstrations featuring curve shortening flow, mean curvature flow, and Ricci flow.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Geometric Flows - Interactive Learning',
-    description:
-      'Master Geometric Flows through visualization: curve shortening, mean curvature flow, Ricci flow, and the Poincare conjecture.',
-  },
+  ...moduleShareMetadata('geometric-flows'),
 };
 
 export default function GeometricFlowsOverview() {

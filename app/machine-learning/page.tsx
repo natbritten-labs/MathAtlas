@@ -6,6 +6,7 @@ import {
 } from '@/lib/machine-learning-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { MachineLearningIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Machine Learning | MathAtlas',
@@ -26,19 +27,7 @@ export const metadata: Metadata = {
     'manifold hypothesis',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Machine Learning - Interactive Mathematical Foundations',
-    description:
-      'Every ML idea is a math object — see them visually, from loss surfaces to manifolds.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Machine Learning - Interactive Mathematical Foundations',
-    description:
-      'Loss landscapes, eigendecompositions, kernels, manifolds — the math behind machine learning, visualized.',
-  },
+  ...moduleShareMetadata('machine-learning'),
 };
 
 export default function MachineLearningOverview() {

@@ -4,6 +4,7 @@ import { moduleCountsText } from '@/lib/modules';
 import { SIMPLE_GROUPS_PAGES, getTotalSimpleGroupsDemos } from '@/lib/simple-groups-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { SimpleGroupsIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Classification of Finite Simple Groups | MathAtlas',
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
     'groups of lie type',
     'mathematics education',
   ],
+  ...moduleShareMetadata('simple-groups'),
 };
 
 export default function SimpleGroupsOverview() {

@@ -6,6 +6,7 @@ import {
 } from '@/lib/algebraic-geometry-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { AlgebraicGeometryIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Algebraic Geometry | MathAtlas',
@@ -24,19 +25,7 @@ export const metadata: Metadata = {
     'barth sextic',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Algebraic Geometry - Interactive Learning',
-    description:
-      'Where algebra meets geometry — explore varieties, curves, and surfaces through stunning 3D visualizations.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Algebraic Geometry - Interactive Learning',
-    description:
-      'From elliptic curves to the 27 lines — algebraic geometry through interactive 3D demonstrations.',
-  },
+  ...moduleShareMetadata('algebraic-geometry'),
 };
 
 export default function AlgebraicGeometryOverview() {

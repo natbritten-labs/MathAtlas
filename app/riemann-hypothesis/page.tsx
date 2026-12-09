@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { RIEMANN_PAGES, getTotalRiemannDemos } from '@/lib/riemann-hypothesis-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { RiemannIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Riemann Hypothesis | MathAtlas',
@@ -32,18 +33,7 @@ export const metadata: Metadata = {
     'Weil conjectures',
     'Millennium Prize Problems',
   ],
-  openGraph: {
-    title: 'Riemann Hypothesis - The Zeros Behind the Primes',
-    description:
-      'Proved in November 2026 after 167 years. Find zeros of the zeta function yourself, rebuild the primes from them, and see exactly what the theorem says.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Riemann Hypothesis - The Zeros Behind the Primes',
-    description: 'Open for 167 years and proved in November 2026, with every zero computed in front of you.',
-  },
+  ...moduleShareMetadata('riemann-hypothesis'),
 };
 
 export default function RiemannHypothesisOverview() {

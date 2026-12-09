@@ -6,6 +6,7 @@ import {
 } from '@/lib/information-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { InformationTheoryIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Information Theory | MathAtlas',
@@ -25,19 +26,7 @@ export const metadata: Metadata = {
     'rate distortion',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Information Theory - Interactive Learning',
-    description:
-      'From entropy to channel capacity — Shannon\'s theorems made visual.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Information Theory - Interactive Learning',
-    description:
-      'Entropy, mutual information, source coding, channel capacity, error-correcting codes — visualized.',
-  },
+  ...moduleShareMetadata('information-theory'),
 };
 
 export default function InformationTheoryOverview() {

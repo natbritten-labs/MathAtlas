@@ -6,6 +6,7 @@ import {
 } from '@/lib/four-color-theorem-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { FourColorTheoremIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Four Color Theorem | MathAtlas',
@@ -21,19 +22,7 @@ export const metadata: Metadata = {
     'Appel-Haken',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Four Color Theorem - Interactive Learning',
-    description:
-      'Master the four color theorem through interactive demonstrations. From map coloring to the computer-assisted proof.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Four Color Theorem - Interactive Learning',
-    description:
-      'Learn the four color theorem through interactive visualization and hands-on exploration.',
-  },
+  ...moduleShareMetadata('four-color-theorem'),
 };
 
 export default function FourColorTheoremOverview() {

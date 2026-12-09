@@ -6,6 +6,7 @@ import {
 } from '@/lib/p-adic-numbers-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { PAdicNumbersIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'p-adic Numbers | MathAtlas',
@@ -20,19 +21,7 @@ export const metadata: Metadata = {
     'number theory',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'p-adic Numbers - Interactive Learning',
-    description:
-      'Master p-adic numbers through interactive demonstrations. From ultrametric spaces to the p-adic universe.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'p-adic Numbers - Interactive Learning',
-    description:
-      'Learn p-adic numbers through interactive visualization and hands-on exploration.',
-  },
+  ...moduleShareMetadata('p-adic-numbers'),
 };
 
 export default function PAdicNumbersOverview() {

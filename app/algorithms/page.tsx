@@ -6,6 +6,7 @@ import {
 } from '@/lib/algorithms-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { AlgorithmsIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Data Structures & Algorithms | MathAtlas',
@@ -23,19 +24,7 @@ export const metadata: Metadata = {
     'union find',
     'mathematics',
   ],
-  openGraph: {
-    title: 'Data Structures & Algorithms - Mathematical Foundations',
-    description:
-      'Learn algorithms through their mathematical foundations. Interactive demos for monoids, Catalan numbers, FFT, and more.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Data Structures & Algorithms - Mathematical Foundations',
-    description:
-      'Master algorithms through mathematics: algebraic structures, combinatorics, information theory, and probabilistic analysis.',
-  },
+  ...moduleShareMetadata('algorithms'),
 };
 
 export default function AlgorithmsOverview() {

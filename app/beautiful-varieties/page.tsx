@@ -7,6 +7,7 @@ import {
 } from '@/lib/beautiful-varieties-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { BeautifulVarietiesIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Beautiful Varieties | MathAtlas',
@@ -27,19 +28,7 @@ export const metadata: Metadata = {
     'hilbert 16th problem',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Beautiful Varieties - A Gallery of Algebraic Geometry',
-    description:
-      'The most beautiful objects in algebraic geometry, rendered in full glory — a museum-style walk with one show-stopping variety per room.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Beautiful Varieties - A Gallery of Algebraic Geometry',
-    description:
-      'From world-record singular surfaces to the 3264 conics — algebraic geometry as a gallery of masterpieces.',
-  },
+  ...moduleShareMetadata('beautiful-varieties'),
 };
 
 export default function BeautifulVarietiesOverview() {

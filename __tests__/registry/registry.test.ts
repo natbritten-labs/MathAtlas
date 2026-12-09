@@ -20,7 +20,7 @@ const read = (file: string) => fs.readFileSync(path.join(root, file), 'utf8');
 const ids = MATH_MODULES.map((m) => m.id) as ModuleId[];
 
 /** Top-level app folders that are not math modules. */
-const NOT_MODULES = new Set(['api', 'atlas', 'narrations', 'search', 'solve', 'the-cube']);
+const NOT_MODULES = new Set(['api', 'atlas', 'narrations', 'og', 'search', 'solve', 'the-cube']);
 
 /** Lesson folders (app/<dir>/<slug>/page.tsx) under a top-level app folder. */
 function lessonRoutes(dir: string): string[] {

@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { POINCARE_PAGES, getTotalPoincareDemos } from '@/lib/poincare-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { PoincareIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Poincaré Conjecture | MathAtlas',
@@ -33,18 +34,7 @@ export const metadata: Metadata = {
     'Millennium Prize Problems',
     'exotic spheres',
   ],
-  openGraph: {
-    title: 'Poincaré Conjecture - The Shape of Three-Dimensional Space',
-    description:
-      'Lasso spheres and doughnuts, glue every closed surface, fly through the 3-sphere and hyperbolic space, and follow Ricci flow with surgery to Perelman’s proof.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Poincaré Conjecture - The Shape of Three-Dimensional Space',
-    description: 'From loops on a sphere to Perelman’s proof, with every construction computed live.',
-  },
+  ...moduleShareMetadata('poincare-conjecture'),
 };
 
 export default function PoincareOverview() {

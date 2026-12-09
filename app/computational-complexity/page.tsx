@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { COMPLEXITY_PAGES, getTotalComplexityDemos } from '@/lib/computational-complexity-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { ComputationalComplexityIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Computational Complexity | MathAtlas',
@@ -27,18 +28,7 @@ export const metadata: Metadata = {
     'orthogonal vectors',
     'edit distance lower bound',
   ],
-  openGraph: {
-    title: 'Computational Complexity - How Hard Is Hard?',
-    description:
-      'SAT, smarter search, reductions, P vs NP, the Exponential Time Hypothesis, fine-grained complexity, and the 2026 claims that ETH is false.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Computational Complexity - How Hard Is Hard?',
-    description: 'Every trick lowers the base of the exponential. Does anything remove it?',
-  },
+  ...moduleShareMetadata('computational-complexity'),
 };
 
 export default function ComputationalComplexityOverview() {

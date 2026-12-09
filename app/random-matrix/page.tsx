@@ -7,6 +7,7 @@ import {
 } from '@/lib/random-matrix-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { RandomMatrixIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Random Matrix Theory | MathAtlas',
@@ -25,19 +26,7 @@ export const metadata: Metadata = {
     'Marchenko-Pastur',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Random Matrix Theory - Interactive Learning',
-    description:
-      'Fill a matrix with noise, watch its eigenvalues form a semicircle and refuse to touch — then find the same spacing law in the zeros of the Riemann zeta function.',
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Random Matrix Theory - Interactive Learning',
-    description:
-      'Fill a matrix with noise, watch its eigenvalues form a semicircle and refuse to touch — then find the same spacing law in the zeros of the Riemann zeta function.',
-  },
+  ...moduleShareMetadata('random-matrix'),
 };
 
 export default function RandomMatrixOverview() {

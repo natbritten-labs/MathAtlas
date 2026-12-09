@@ -4,6 +4,7 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { MacroeconomicsIcon } from '@/components/shared/ModuleIcons';
 import { MACROECONOMICS_PAGES } from '@/lib/macroeconomics-config';
 import { demoCount, getModule } from '@/lib/modules';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Macroeconomics | MathAtlas',
@@ -36,6 +37,7 @@ export const metadata: Metadata = {
     'exchange rates',
     'impossible trinity',
   ],
+  ...moduleShareMetadata('macroeconomics'),
 };
 
 export default function MacroeconomicsOverview() {

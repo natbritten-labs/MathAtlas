@@ -7,6 +7,7 @@ import {
 } from '@/lib/number-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { NumberTheoryIcon } from '@/components/shared/ModuleIcons';
+import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: 'Number Theory | MathAtlas',
@@ -21,19 +22,7 @@ export const metadata: Metadata = {
     'continued fractions',
     'mathematics education',
   ],
-  openGraph: {
-    title: 'Number Theory - Interactive Learning',
-    description:
-      `Explore Number Theory through ${moduleCountsText('number-theory')}. From divisibility and primes to the Riemann Hypothesis.`,
-    type: 'website',
-    siteName: 'MathAtlas',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Number Theory - Interactive Learning',
-    description:
-      'Master Number Theory through visualization: primes, modular arithmetic, the zeta function, and continued fractions.',
-  },
+  ...moduleShareMetadata('number-theory'),
 };
 
 export default function NumberTheoryOverview() {
