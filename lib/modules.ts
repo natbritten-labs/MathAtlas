@@ -86,6 +86,7 @@ import { MACROECONOMICS_PAGES } from './macroeconomics-config';
 import { ABC_PAGES } from './abc-conjecture-config';
 import { TWIN_PRIMES_PAGES } from './twin-primes-config';
 import { DIOPHANTINE_PAGES } from './diophantine-approximation-config';
+import { SKOLEM_PAGES } from './skolem-problem-config';
 
 /**
  * The math module registry: the single source of truth for which modules
@@ -1697,6 +1698,24 @@ export const MATH_MODULES = [
       'Ap\u00e9ry\u2019s proof that \u03b6(3) is irrational, the metric theory sampled, and a dated status board',
     ],
     pages: DIOPHANTINE_PAGES,
+  },
+  {
+    id: 'skolem-problem',
+    title: 'The Skolem Problem',
+    description: 'Does an integer linear recurrence ever hit zero? Nobody knows an algorithm that always answers \u2014 zero searches, characteristic roots, the Skolem\u2013Mahler\u2013Lech theorem and its p-adic proof, dominant roots, Baker\u2019s theorem and orders up to four, the order-five wall, counting zeros, positivity, matrix orbits, loop termination, certificates and where it stands',
+    longDescription:
+      'Build a recurrence and search millions of terms for a zero, find its characteristic roots and closed form, detect root-of-unity ratios exactly and split the zeros into arithmetic progressions, turn each residue class into a p-adic analytic function and count its zeros with Strassmann\u2019s theorem, '
+      + 'compute when a dominant root makes a sequence nonzero for good, see why Baker\u2019s theorem settles orders 3 and 4 and what stops it at order 5, recompute Berstel\u2019s six zeros and search every small order-3 recurrence, test positivity and the order-6 obstruction, '
+      + 'iterate matrices towards hyperplanes, points and zero products, map which starting points make a linear loop terminate, build certificates that a list of zeros is complete, and read the unverified December 2026 claim of decidability at every order.',
+    accentColor: 'amber',
+    features: [
+      'Exact BigInt recurrences, with a modular search that proves the absence of zeros far beyond exact arithmetic',
+      'Characteristic roots with exact multiplicities, closed forms, generating functions and an exact degeneracy test',
+      'The p-adic proof computed: Strassmann bounds on every residue class and p-adic zeros read digit by digit',
+      'Certificates that a zero set is complete, in the style of Bilu, Luca, Nieuwveld, Ouaknine, Purser and Worrell',
+      'Dominant roots, Baker\u2019s bounds, positivity, matrix orbits and loop termination, with a dated status board',
+    ],
+    pages: SKOLEM_PAGES,
   },
 ] as const satisfies readonly MathModule[];
 

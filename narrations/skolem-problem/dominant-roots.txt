@@ -1,0 +1,9 @@
+Some linear recurrences are easy. If one real root of the characteristic polynomial is bigger, in absolute value, than all the others, its part of the closed form eventually swamps everything else. From then on the sequence has that part's sign, and it can never be zero.
+
+The first demo shows the race. The sky-blue curve is the size of the dominant part, on a log scale. The dashed grey curve is a bound on everything else put together. The amber dots are the actual terms, and the rose dots at the bottom are zeros. Early on the curves are close, and the rest can cancel the dominant part. That is where zeros happen. Then the curves pull apart, and at a computable point, marked by the green line, the dominant part wins for good. Every zero is to the left of that line, so searching the terms before it finds them all. For the example with five zeros, the last zero is at thirteen and the threshold is fourteen.
+
+The second demo divides each term by its dominant part. The ratio heads to one, and the amber curve shows how far it still has to go. Each step shrinks the gap by about the ratio of the two largest roots. The dashed grey lines show each smaller root's share, falling in straight lines on the log scale. When the two largest roots are close in size, as in the close race example, the gap closes slowly and the threshold comes late.
+
+The last demo lines up a row of sequences, and you can add random ones. For each, it computes the threshold and every zero below it. In the chart, every dot sits above the dashed green line: the threshold always comes after the last zero, and often right after it.
+
+But many sequences have a tie at the top, most often a pair of complex roots of the same size. Their parts swing back and forth like a cosine, and no threshold exists. That case needs much deeper mathematics.
