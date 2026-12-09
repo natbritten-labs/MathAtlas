@@ -20,7 +20,7 @@ export default function CountingZerosPage() {
     <SkolemProblemPageLayout slug="counting-zeros">
       <PageHeader title="Counting Zeros" theme="amber">
         <p>
-          A non-degenerate recurrence has only finitely many zeros: that is the Skolem–Mahler–Lech theorem. How many can it have? Remarkably, there is a bound that
+          A non-degenerate recurrence has only finitely many zeros: that is the Skolem–Mahler–Lech theorem. How many can it have? There is a bound that
           depends on nothing but the order. The coefficients and starting values can be as large as you like, and the number of zeros still stays below a fixed
           number. That number is astronomically large, while the examples with the most zeros have six at order 3 (the most possible) and, in a construction of
           Bavencoffe and Bézivin, nine at order 4 and fourteen at order 5.

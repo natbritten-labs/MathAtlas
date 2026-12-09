@@ -181,7 +181,7 @@ export function TorusOrbit() {
         <DemoNote>
           With the four dominant roots M·e<sup>±iθ₁</sup>, M·e<sup>±iθ₂</sup> and the small root r, u(n) = Mⁿ·F(nθ₁, nθ₂) + c₃rⁿ, where F(s, t) = 2|c₁|cos(s + φ₁) + 2|c₂|cos(t + φ₂).
           The background darkens where |F| is small; the band is drawn where |F| is below |c₃|ρⁿ, the size the small term has relative to Mⁿ, and is invisible once it
-          is thinner than a pixel. The zeros listed are complete: a p-adic certificate proves it in this module’s tests.
+          is thinner than a pixel. The zeros listed are complete: a p-adic certificate, of the kind built in Skolem Meets Schanuel, proves it.
         </DemoNote>
       </DemoControls>
     </DemoFrame>
