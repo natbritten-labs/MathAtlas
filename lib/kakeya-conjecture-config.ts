@@ -49,7 +49,7 @@ export const KAKEYA_CONJECTURE_PAGES: LessonInfo[] = [
     shortTitle: 'Dimension',
     description:
       'Zero area is not the end of the story. Box-counting and Hausdorff dimension computed live on Cantor sets, curves, random sets and Perron trees, with log–log fits',
-    demoCount: 3,
+    demoCount: 4,
   },
   {
     slug: 'the-plane-is-full',
@@ -73,7 +73,7 @@ export const KAKEYA_CONJECTURE_PAGES: LessonInfo[] = [
     shortTitle: 'Hairbrushes',
     description:
       'Bushes and Wolff’s hairbrush in ℝ³, Bourgain’s sums and differences of slices, and the record of dimension bounds in three dimensions from 1983 to 2025',
-    demoCount: 3,
+    demoCount: 4,
   },
   {
     slug: 'kakeya-over-finite-fields',
@@ -113,7 +113,7 @@ export const KAKEYA_CONJECTURE_PAGES: LessonInfo[] = [
     shortTitle: 'Three Dimensions',
     description:
       'The 2025 Wang–Zahl proof: sticky and non-sticky tube families in ℝ³, planiness and grains, the Convex Wolff Axioms checked live, and induction on scales',
-    demoCount: 3,
+    demoCount: 4,
   },
   {
     slug: 'where-it-stands',

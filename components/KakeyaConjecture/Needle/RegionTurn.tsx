@@ -127,7 +127,7 @@ export function RegionTurn() {
         </Legend>
         <RegionCallout id={id} u={u} swept={raster.area} area={r.area} phase={phase} />
         <DemoNote>
-          Each motion is computed from its formula: in the deltoid z(t) = ¼(2e^(it) + e^(−2it)) the needle is the chord from z(σ) to z(σ + π), which has length 1,
+          Each motion is computed from its formula: in the deltoid z(t) = ¼(2e<sup>it</sup> + e<sup>−2it</sup>) the needle is the chord from z(σ) to z(σ + π), which has length 1,
           direction σ and touches the curve; in Pál’s triangle (side 2/√3) the needle swings 60° about a corner and slides along a side, three times. The swept
           area is measured on a 360 × 360 grid, so it reads slightly under the exact area.
         </DemoNote>

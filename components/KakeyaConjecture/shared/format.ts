@@ -1,5 +1,5 @@
 /** Text formatting shared by the Kakeya Conjecture demos. */
-export { grouped, num, plural, tenTo } from '@/components/SkolemProblem/shared/format';
+export { grouped, num } from '@/components/SkolemProblem/shared/format';
 
 /** An area or length to a fixed number of decimals, with a proper minus sign. */
 export function fixed(x: number, digits = 4): string {

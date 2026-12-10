@@ -8,7 +8,7 @@
  * too small to draw; they are stored as 2.5 with `plusEpsilon` set.
  */
 
-export type BoundKind = 'Hausdorff' | 'Minkowski' | 'both';
+type BoundKind = 'Hausdorff' | 'Minkowski' | 'both';
 
 export interface DimensionBound {
   year: number;
@@ -72,6 +72,16 @@ export const R3_BOUNDS: readonly DimensionBound[] = [
     formula: (n) => (13 * n + 12) / 25,
     formulaText: '13n/25 + 12/25',
     note: 'Sums and differences of slices. Beats Wolff only in high dimensions.',
+  },
+  {
+    year: 1999,
+    who: 'Katz and Tao (Hausdorff)',
+    source: 'N. H. Katz and T. Tao, Math. Res. Lett. 6 (1999)',
+    value: (6 * 3 + 5) / 11,
+    kind: 'Hausdorff',
+    formula: (n) => (6 * n + 5) / 11,
+    formulaText: '6n/11 + 5/11',
+    note: 'The Hausdorff companion of their Minkowski bound. It never beats Wolff below n = 12, where the two tie.',
   },
   {
     year: 1999,

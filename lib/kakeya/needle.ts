@@ -20,7 +20,7 @@ export const PAL_AREA = 1 / Math.sqrt(3);
 
 const R = 0.25;
 
-export function deltoidPoint(t: number): Point {
+function deltoidPoint(t: number): Point {
   return [2 * R * Math.cos(t) + R * Math.cos(2 * t), 2 * R * Math.sin(t) - R * Math.sin(2 * t)];
 }
 
@@ -34,12 +34,12 @@ export function deltoidNeedle(sigma: number): Needle {
   return [deltoidPoint(sigma), deltoidPoint(sigma + Math.PI)];
 }
 
-export function discPolygon(n = 720): Point[] {
+function discPolygon(n = 720): Point[] {
   return Array.from({ length: n }, (_, i) => [0.5 * Math.cos((2 * Math.PI * i) / n), 0.5 * Math.sin((2 * Math.PI * i) / n)] as Point);
 }
 
 /** The needle spun about the centre of the disc, at angle θ. */
-export function discNeedle(theta: number): Needle {
+function discNeedle(theta: number): Needle {
   const c = 0.5 * Math.cos(theta);
   const s = 0.5 * Math.sin(theta);
   return [

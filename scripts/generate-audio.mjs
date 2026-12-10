@@ -1366,6 +1366,13 @@ const PRONUNCIATIONS = [
   ['\\bGijswijt\\b', 'HICE-white'],
   ['\\bGuth\\b', 'Gooth'],
   ['\\bSogge\\b', 'SOG-ee'],
+  ['\\bReuleaux\\b', 'ruh-LOH'],
+  ['\\bKoch\\b', 'Coke'],
+  ['\\bChao\\b', 'Chow'],
+  ['\\bZeev\\b', 'zeh-EV'],
+  ['\\bPlancherel\\b', 'plahn-sher-EL'],
+  ['\\bCarleson\\b', 'KAR-leh-son'],
+  ['\\bFaber\\b', 'FAH-ber'],
   // Billiards terms
   ['\\bBunimovich\\b', 'boo-nee-MOH-vitch'],
   ['\\bSinai\\b', 'see-NIGH'],

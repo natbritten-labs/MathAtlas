@@ -151,7 +151,7 @@ export function EverSmaller() {
         <SmallerCallout k={k} bound={needleBound} beat={beatDeltoid} />
         <DemoNote>
           The tree’s area is computed exactly by cutting the plane into horizontal slabs at every vertex and every crossing of two edges, where the union’s width
-          changes linearly. Depths 8 and 9 take a moment and are computed in chunks. The textbook bound says one tree has area at most α^(2k) + 2(1 − α) times the
+          changes linearly. Depths 8 and 9 take a moment and are computed in chunks. The textbook bound says one tree has area at most α<sup>2k</sup> + 2(1 − α) times the
           triangle; the violet figure is the least depth at which that bound, doubled, falls below π/8.
         </DemoNote>
       </DemoControls>

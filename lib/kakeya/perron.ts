@@ -84,11 +84,6 @@ export function elementaryTriangles(k: number, base = 2, apex = base / 2): Point
   ]);
 }
 
-/** Area of the original triangle. */
-export function triangleArea(base = 2): number {
-  return base / 2;
-}
-
 /**
  * The textbook upper bound for the area after k rounds, as a multiple of the original triangle's
  * area: α²ᵏ for the shrunken heart plus 2(1 − α) for all the sprouts.

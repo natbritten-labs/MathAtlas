@@ -69,10 +69,6 @@ export function rotate([x, y]: Point, angle: number): Point {
   return [c * x - s * y, s * x + c * y];
 }
 
-export function translate(poly: Polygon, dx: number, dy: number): Point[] {
-  return poly.map(([x, y]) => [x + dx, y + dy] as Point);
-}
-
 /**
  * Intersection of two convex polygons (Sutherland–Hodgman), as a convex polygon, possibly empty.
  * The clipping polygon is used anticlockwise whatever its input orientation.
@@ -161,7 +157,7 @@ export function widthAcross(poly: Polygon, angle: number): number {
 }
 
 /** Intersection point of segments pq and rs, or null (parallel segments count as missing). */
-export function segmentIntersection(p: Point, q: Point, r: Point, s: Point): Point | null {
+function segmentIntersection(p: Point, q: Point, r: Point, s: Point): Point | null {
   const dx1 = q[0] - p[0];
   const dy1 = q[1] - p[1];
   const dx2 = s[0] - r[0];
@@ -333,7 +329,3 @@ export function unionArea(polygons: readonly Polygon[]): number {
   return job.area;
 }
 
-/** Sum of the areas, counting overlaps as many times as they occur. */
-export function totalArea(polygons: readonly Polygon[]): number {
-  return polygons.reduce((s, p) => s + polygonArea(p), 0);
-}
