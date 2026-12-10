@@ -136,7 +136,7 @@ export function CoverArea() {
         <Legend>
           {SERIES.map((s) => (
             <Key key={s.id} colour={s.colour}>
-              {s.name}
+              <span>{s.name}</span>
             </Key>
           ))}
           <Key colour={INK.dim} dashed>

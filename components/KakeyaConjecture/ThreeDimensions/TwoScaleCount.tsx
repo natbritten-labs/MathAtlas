@@ -80,7 +80,7 @@ export function TwoScaleCount() {
           <LabeledSlider label="Thin tube width δ" min={0.04} max={0.12} step={0.01} value={width} displayValue={fixed(width, 2)} onValueChange={setWidth} />
         </div>
         <Legend>
-          <Key colour={INK.tube}>μ<sub>T</sub>, measured</Key>
+          <Key colour={INK.tube}><span>μ<sub>T</sub>, measured</span></Key>
           <Key colour={INK.proved}>the efficient product</Key>
           <Key colour={INK.muted}>the older product</Key>
         </Legend>

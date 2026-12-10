@@ -125,7 +125,7 @@ export const STATUS_CARDS: readonly StatusCard[] = [
     status: 'proved',
     date: '2008-03',
     source: 'Z. Dvir, arXiv (March 2008); J. Amer. Math. Soc. 22 (2009)',
-    summary: 'A Kakeya set in 𝔽_qⁿ has at least C(q + n − 1, n) points, by a two-page polynomial argument.',
+    summary: 'A Kakeya set in n dimensions over the field with q elements has at least C(q + n − 1, n) points, by a two-page polynomial argument.',
   },
   {
     id: 'finite-sharp',

@@ -129,7 +129,7 @@ export default function CousinsOfKakeyaPage() {
       </section>
 
       <SummaryCard title="Key Takeaways" theme="fuchsia">
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="space-y-2 text-sm">
           <li>
             A Nikodym set has, through every point, a line lying in the set apart from that point. In the small fields here they are much larger than Kakeya sets; in the
             real plane there is one of measure zero (Nikodym, 1927), and the Kakeya conjecture implies they have full dimension.

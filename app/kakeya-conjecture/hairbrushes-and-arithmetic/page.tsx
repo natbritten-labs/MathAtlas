@@ -166,7 +166,7 @@ export default function HairbrushesAndArithmeticPage() {
       </section>
 
       <SummaryCard title="Key Takeaways" theme="fuchsia">
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="space-y-2 text-sm">
           <li>A crowded point means a bush, and a bush does not compress. That alone gives dimension (n + 1)/2 (Drury, 1983).</li>
           <li>
             A crowded tube means a hairbrush. Its planes through the stem barely overlap, and each plane is a solved planar problem, which gives (n + 2)/2 (Wolff,

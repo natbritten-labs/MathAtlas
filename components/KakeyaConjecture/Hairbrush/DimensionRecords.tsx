@@ -116,7 +116,7 @@ export function DimensionRecords() {
           <Key colour={INK.open}>sticky sets only</Key>
           {FORMULA_BOUNDS.map((b, i) => (
             <Key key={b.who + b.year} colour={FORMULA_COLOURS[i]}>
-              {b.who} {b.formulaText}
+              <span>{b.who} {b.formulaText}</span>
             </Key>
           ))}
         </Legend>

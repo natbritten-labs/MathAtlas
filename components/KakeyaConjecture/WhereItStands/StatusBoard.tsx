@@ -87,8 +87,8 @@ function BoardCallout({ shown, counts, newest }: { shown: number; counts: number
   const age = newest ? Math.round((dateValue('2026-12-10') - dateValue(newest)) / 30.4) : 0;
   return (
     <DemoCallout tone={unverified ? 'violet' : 'emerald'}>
-      {shown} card{shown === 1 ? '' : 's'}: {proved} proved, {open} open, {unverified} unverified. {unverified ? 'The unverified claims are the two OpenAI announcements of autumn 2026; neither has been refereed or independently checked, so they do not change the status of the problems they address. ' : ''}
-      The newest card shown is about {age} month{age === 1 ? '' : 's'} old; statuses like these date quickly.
+      {shown} card{shown === 1 ? '' : 's'}: {proved} proved, {open} open, {unverified} unverified. {unverified ? `The unverified claim${unverified === 1 ? ' is one of' : 's are'} the OpenAI announcements of autumn 2026; ${unverified === 1 ? 'it has not' : 'neither has'} been refereed or independently checked, so ${unverified === 1 ? 'it does' : 'they do'} not change the status of the problems they address. ` : ''}
+      {age < 1 ? 'The newest card shown was checked this month' : `The newest card shown is about ${age} month${age === 1 ? '' : 's'} old`}; statuses like these date quickly.
     </DemoCallout>
   );
 }

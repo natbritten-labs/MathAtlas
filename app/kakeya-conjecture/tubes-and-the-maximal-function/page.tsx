@@ -136,7 +136,7 @@ export default function TubesAndTheMaximalFunctionPage() {
       </section>
 
       <SummaryCard title="Key Takeaways" theme="fuchsia">
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="space-y-2 text-sm">
           <li>At scale δ a Kakeya set becomes about 1/δ<sup>n−1</sup> tubes of total volume about 1; the question is how small their union can be.</li>
           <li>A small union means heavy overlap. A bush concentrates it at one point; a Perron tree spreads it out.</li>
           <li>

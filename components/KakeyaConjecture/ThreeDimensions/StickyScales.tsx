@@ -78,7 +78,10 @@ export function StickyScales() {
       label(ctx, `${coarse} fat tubes`, plot.left + plot.width - 4, plot.y(Math.log10(coarse)) + 10, INK.dim, 'right');
       // ρ/2, the fat tubes' radius.
       drawCurve(ctx, plot, [[lx(rho / 2), 0], [lx(rho / 2), yMax]], INK.accentSoft, 2);
-      label(ctx, 'ρ/2', plot.x(lx(rho / 2)) + 4, plot.top + 10, INK.accent, 'left');
+      // Labelled at the foot of the line, clear of the reference labels on the right.
+      const rhoX = plot.x(lx(rho / 2));
+      const nearRight = rhoX > plot.left + plot.width * 0.85;
+      label(ctx, 'ρ/2', rhoX + (nearRight ? -4 : 4), plot.top + plot.height - 8, INK.accent, nearRight ? 'right' : 'left');
       for (const [samples, colour] of [
         [prof.loose, INK.gap],
         [prof.sticky, INK.proved],
@@ -150,7 +153,7 @@ export function StickyScales() {
           <LabeledSlider label="Highlighted fat tube" min={0} max={coarse - 1} value={g} onValueChange={(v) => setGroup(Math.round(v))} />
         </div>
         <Legend>
-          <Key colour={INK.tube}>thin tubes (width δ = {DELTA})</Key>
+          <Key colour={INK.tube}><span>thin tubes (width δ = {DELTA})</span></Key>
           <Key colour={INK.needle}>the highlighted group</Key>
           <Key colour={INK.proved}>sticky family</Key>
           <Key colour={INK.gap}>non-sticky family, same directions</Key>

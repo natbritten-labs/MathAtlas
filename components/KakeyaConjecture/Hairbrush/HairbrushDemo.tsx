@@ -81,7 +81,9 @@ export function HairbrushDemo() {
         label(ctx, 'Counting voxels…', 12, 20, INK.dim);
         return;
       }
-      const top = Math.max(0.01, ...res.perPlane) * 1.15;
+      const naive = perPlane * capsuleVolume(RADIUS);
+      // Keep the no-overlap level inside the chart so the dashed line is always visible.
+      const top = Math.max(0.01, naive, ...res.perPlane) * 1.15;
       const plot = makePlot(width, height, [0.4, planes + 0.6], [0, top], { left: 48, right: 10, top: 12, bottom: 34 });
       drawAxes(ctx, plot, intTicks(1, planes, 8), niceTicks(0, top, 4), { xLabel: 'plane through the stem', fmtY: (v) => v.toFixed(3) });
       const bw = Math.max(2, (plot.x(1) - plot.x(0)) * 0.7);
@@ -90,7 +92,6 @@ export function HairbrushDemo() {
         const y = plot.y(v);
         ctx.fillRect(plot.x(p + 1) - bw / 2, y, bw, plot.y(0) - y);
       });
-      const naive = perPlane * capsuleVolume(RADIUS);
       ctx.strokeStyle = INK.tube;
       ctx.setLineDash([5, 4]);
       ctx.beginPath();
@@ -98,7 +99,7 @@ export function HairbrushDemo() {
       ctx.lineTo(plot.left + plot.width, plot.y(naive));
       ctx.stroke();
       ctx.setLineDash([]);
-      if (naive < top) label(ctx, `${perPlane} × |T|`, plot.left + plot.width - 4, plot.y(naive) - 8, INK.tube, 'right');
+      label(ctx, `${perPlane} × |T|`, plot.left + plot.width - 4, plot.y(naive) - 8, INK.tube, 'right');
     },
     [res, planes, perPlane]
   );

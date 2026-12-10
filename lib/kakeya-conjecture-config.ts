@@ -80,7 +80,7 @@ export const KAKEYA_CONJECTURE_PAGES: LessonInfo[] = [
     title: 'Kakeya over Finite Fields',
     shortTitle: 'Finite Fields',
     description:
-      'Lines in 𝔽_qⁿ, the smallest Kakeya sets found by exhaustive search, and Dvir’s two-page polynomial proof run step by step on a set you choose',
+      'Lines over finite fields, the smallest Kakeya sets found by exhaustive search, and Dvir’s two-page polynomial proof run step by step on a set you choose',
     demoCount: 3,
   },
   {

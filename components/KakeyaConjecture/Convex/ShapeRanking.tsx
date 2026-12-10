@@ -6,7 +6,7 @@ import { Key, Legend } from '@/components/Mechanics/Rotation/shared';
 import type { Point } from '@/lib/kakeya/geometry';
 import { PAL_AREA } from '@/lib/kakeya/needle';
 import { ConvexSearch, centroid, scaledToFit, shapeCatalogue } from '@/lib/kakeya/convex';
-import { INK, drawAxes, drawCurve, makePlot, niceTicks, useCanvas, useChunkedLoop } from '../shared/canvas';
+import { INK, disc, drawAxes, drawCurve, makePlot, niceTicks, useCanvas, useChunkedLoop } from '../shared/canvas';
 import { fixed, grouped, percent } from '../shared/format';
 
 /**
@@ -76,7 +76,9 @@ export function ShapeRanking() {
   const chartRef = useCanvas(
     (ctx, w, h) => {
       const hist = s.history;
-      const hi = Math.max(0.7, ...hist.slice(0, 3));
+      // Before the first batch, plot the starting polygon so the chart is never empty.
+      const pts: [number, number][] = hist.length ? hist.map((v, i) => [i + 1, v]) : [[0, s.bestArea]];
+      const hi = Math.max(0.7, ...pts.slice(0, 3).map(([, v]) => v));
       const plot = makePlot(w, h, [0, Math.max(10, hist.length)], [0.55, Math.min(1.2, hi)], { left: 48, right: 10, top: 10, bottom: 34 });
       drawAxes(ctx, plot, niceTicks(0, Math.max(10, hist.length), 4), niceTicks(0.55, Math.min(1.2, hi), 4), {
         xLabel: 'batches of 100 trials',
@@ -93,13 +95,9 @@ export function ShapeRanking() {
         1.5,
         [6, 4]
       );
-      drawCurve(
-        ctx,
-        plot,
-        hist.map((v, i) => [i + 1, v]),
-        INK.area,
-        2
-      );
+      drawCurve(ctx, plot, pts, INK.area, 2);
+      const [lx, ly] = pts[pts.length - 1];
+      disc(ctx, plot.x(lx), plot.y(Math.min(ly, Math.min(1.2, hi))), 3, INK.area);
     },
     [s.history.length, s.bestArea, seed, vertices]
   );
@@ -167,7 +165,7 @@ export function ShapeRanking() {
           <Key colour={INK.proved}>Pál’s triangle, and 1/√3 on the chart</Key>
           <Key colour={INK.needle}>the search’s best polygon</Key>
         </Legend>
-        <RankingCallout tried={s.tried} best={s.bestArea} angles={angles} sides={sides} />
+        <RankingCallout tried={s.tried} best={s.bestArea} angles={angles} sides={sides} ngonArea={shapes.find((sh) => sh.id === 'ngon')?.area ?? NaN} />
         <DemoNote>
           Each shape is scaled about its centroid until its least width, which for a convex region equals its shortest longest chord, is exactly 1; the area is then
           computed from the polygon. Curved shapes are traced with 720 chords, which is why the disc and the Reuleaux triangle sit a hair below their exact values.
@@ -197,12 +195,12 @@ function triangleAngles(poly: readonly Point[]): number[] {
   return out;
 }
 
-function RankingCallout({ tried, best, angles, sides }: { tried: number; best: number; angles: number[]; sides: number }) {
+function RankingCallout({ tried, best, angles, sides, ngonArea }: { tried: number; best: number; angles: number[]; sides: number; ngonArea: number }) {
   const gap = best / PAL_AREA - 1;
   if (tried === 0) {
     return (
       <DemoCallout>
-        Scaled to fit, the disc needs {fixed(Math.PI / 4, 3)}, the Reuleaux triangle {fixed((Math.PI - Math.sqrt(3)) / 2, 3)} and the {sides}-gon what the list says,
+        Scaled to fit, the disc needs {fixed(Math.PI / 4, 3)}, the Reuleaux triangle {fixed((Math.PI - Math.sqrt(3)) / 2, 3)} and the regular {sides}-gon {fixed(ngonArea, 3)},
         but the equilateral triangle needs only {fixed(PAL_AREA, 4)}. Press Search to let random convex polygons try to do better.
       </DemoCallout>
     );

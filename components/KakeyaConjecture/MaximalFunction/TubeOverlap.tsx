@@ -13,7 +13,7 @@ import {
   planarFamily,
   rasterize,
 } from '@/lib/kakeya/maximal';
-import { INK, drawAxes, heat, intTicks, label, makePlot, makeView, niceTicks, useCanvas } from '../shared/canvas';
+import { FONT, INK, drawAxes, heat, intTicks, label, makePlot, makeView, niceTicks, useCanvas } from '../shared/canvas';
 import { fixed, grouped, percent } from '../shared/format';
 import { drawHeatBar, drawHeatGrid } from './heatImage';
 
@@ -50,10 +50,15 @@ export function TubeOverlap() {
       const ph = view.y(raster.y0) - py;
       const grid = downsampleMax(raster, Math.max(1, Math.round(pw * 1.5)), Math.max(1, Math.round(ph * 1.5)));
       drawHeatGrid(ctx, grid, { x: px, y: py, w: pw, h: ph }, stats.maxMultiplicity);
+      // Leave room for the right-hand label ("128 tubes") so it is never clipped.
+      ctx.font = FONT;
+      const maxText = `${stats.maxMultiplicity} tubes`;
+      const textW = ctx.measureText(maxText).width;
       const barW = Math.min(160, width * 0.4);
-      drawHeatBar(ctx, width - barW - 40, height - 14, barW, 8);
-      label(ctx, '1', width - barW - 48, height - 10, INK.dim, 'right');
-      label(ctx, `${stats.maxMultiplicity} tubes`, width - 34, height - 10, INK.dim, 'left');
+      const barX = width - 8 - textW - 6 - barW;
+      drawHeatBar(ctx, barX, height - 14, barW, 8);
+      label(ctx, '1', barX - 8, height - 10, INK.dim, 'right');
+      label(ctx, maxText, width - 8, height - 10, INK.dim, 'right');
       label(ctx, `δ = 1/${n}`, 8, height - 10, INK.dim);
     },
     [raster, stats, n]

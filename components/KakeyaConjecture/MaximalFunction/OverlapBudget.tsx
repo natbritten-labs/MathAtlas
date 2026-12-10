@@ -124,7 +124,7 @@ export function OverlapBudget() {
         <Legend>
           {KINDS.map((kind) => (
             <Key key={kind} colour={COLOURS[kind]}>
-              {NAMES[kind]}
+              <span>{NAMES[kind]}</span>
             </Key>
           ))}
           <Key colour={INK.gap} dashed>

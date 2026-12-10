@@ -160,7 +160,7 @@ export function AreaByDepth() {
         <Legend>
           <Key colour={INK.area}>exact area</Key>
           <Key colour={INK.dim} dashed>
-            bound α²ᵏ + 2(1 − α){mode === 'optimised' ? ', at the α that minimises it' : ''}
+            <span>bound α²ᵏ + 2(1 − α){mode === 'optimised' ? ', at the α that minimises it' : ''}</span>
           </Key>
         </Legend>
         <DepthCallout mode={mode} alpha={alpha} pts={pts} done={!running} last={last} />

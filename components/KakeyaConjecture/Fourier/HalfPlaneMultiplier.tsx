@@ -82,7 +82,8 @@ export function HalfPlaneMultiplier() {
       drawCurve(ctx, plot, theory, INK.dim, 1.5, [5, 4]);
       drawCurve(ctx, plot, profile, INK.tube, 2);
       drawCurve(ctx, plot, [[1, LINE_CONSTANT], [2, LINE_CONSTANT]], INK.gap, 1.5);
-      label(ctx, 'log 2 / 2π', plot.x(2) + 4, plot.y(LINE_CONSTANT), INK.gap);
+      // Below the level, inside the shaded translate, so it never runs off the canvas.
+      label(ctx, 'log 2 / 2π', plot.x(1.5), plot.y(LINE_CONSTANT) + 14, INK.gap, 'center');
     },
     [profile, length]
   );
@@ -123,7 +124,7 @@ export function HalfPlaneMultiplier() {
           <Key colour={INK.gap} dashed>
             R translated by ℓ
           </Key>
-          <Key colour={INK.tube}>|T<sub>H</sub> χ<sub>R</sub>| along the axis</Key>
+          <Key colour={INK.tube}><span>|T<sub>H</sub> χ<sub>R</sub>| along the axis</span></Key>
           <Key colour={INK.dim} dashed>
             |log(x/(x − ℓ))| / 2π
           </Key>

@@ -144,7 +144,7 @@ export default function KakeyaAndFourierAnalysisPage() {
       </section>
 
       <SummaryCard title="Key Takeaways" theme="fuchsia">
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="space-y-2 text-sm">
           <li>
             The half-plane multiplier sends a fixed fraction of a thin rectangle onto its translate along the long side, whatever the rectangle&rsquo;s proportions.
           </li>

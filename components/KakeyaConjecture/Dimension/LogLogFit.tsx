@@ -120,7 +120,7 @@ export function LogLogFit() {
             <thead>
               <tr className="text-muted-foreground">
                 <th className="px-1 text-left font-normal">set</th>
-                <th className="px-1 text-right font-normal">slope over 2^−{fixed(lo, 2)} … 2^−{fixed(hi, 2)}</th>
+                <th className="px-1 text-right font-normal">slope over 2<sup>−{fixed(lo, 2)}</sup> … 2<sup>−{fixed(hi, 2)}</sup></th>
                 <th className="px-1 text-right font-normal">known</th>
               </tr>
             </thead>
@@ -196,7 +196,7 @@ function FitCallout({
   if (hi > finestJ + 0.5) {
     return (
       <DemoCallout tone="amber">
-        The range runs past 2^−{fixed(finestJ, 1)}, finer than the pieces this set is built from, so the slope ({fixed(slope, 3)}) mixes in the pieces’ own dimension.
+        The range runs past 2<sup>−{fixed(finestJ, 1)}</sup>, finer than the pieces this set is built from, so the slope ({fixed(slope, 3)}) mixes in the pieces’ own dimension.
         Pull the right end of the range back.
       </DemoCallout>
     );

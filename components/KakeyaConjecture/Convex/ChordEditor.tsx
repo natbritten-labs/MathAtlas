@@ -259,7 +259,7 @@ export function ChordEditor() {
         </div>
         <Legend>
           <Key colour={INK.area}>the region</Key>
-          <Key colour={INK.needle}>longest chord in the chosen direction ({degrees(shown, 0)})</Key>
+          <Key colour={INK.needle}><span>longest chord in the chosen direction ({degrees(shown, 0)})</span></Key>
           <Key colour={INK.proved}>directions with a unit chord</Key>
           <Key colour={INK.gap}>directions without one</Key>
         </Legend>

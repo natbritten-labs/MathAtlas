@@ -129,8 +129,8 @@ export function FeffermanRectangles() {
           </ToggleButton>
         </div>
         <Legend>
-          <Key colour={INK.area}>R<sub>j</sub>, inside the tree</Key>
-          <Key colour={INK.gap}>R̃_j, beyond the apexes</Key>
+          <Key colour={INK.area}><span>R<sub>j</sub>, inside the tree</span></Key>
+          <Key colour={INK.gap}><span>R̃<sub>j</sub>, beyond the apexes</span></Key>
           <Key colour={INK.needle}>the Perron tree</Key>
         </Legend>
         <DemoCallout tone={k >= 7 ? 'rose' : undefined}>

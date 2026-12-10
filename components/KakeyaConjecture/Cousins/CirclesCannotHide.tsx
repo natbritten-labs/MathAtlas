@@ -153,7 +153,7 @@ export function CirclesCannotHide() {
 
   const refChart = useCanvas(
     (ctx, width, height) => {
-      const plot = makePlot(width, height, [2.6, 7.4], [0, 1.05], { left: 44, right: 12, top: 12, bottom: 36 });
+      const plot = makePlot(width, height, [2.6, 7.4], [0, 1.05], { left: 60, right: 12, top: 12, bottom: 36 });
       drawAxes(ctx, plot, DEPTHS, niceTicks(0, 1, 5), { xLabel: 'δ = 2⁻ᵏ: k', yLabel: '|union| / Σ areas', fmtY: (v) => `${Math.round(v * 100)}%` });
       const a: [number, number][] = DEPTHS.filter((d) => st.annuli.has(keyOf(rule, d))).map((d) => [d, st.annuli.get(keyOf(rule, d)) as number]);
       const t: [number, number][] = DEPTHS.filter((d) => st.tubes.has(d)).map((d) => [d, st.tubes.get(d) as number]);
