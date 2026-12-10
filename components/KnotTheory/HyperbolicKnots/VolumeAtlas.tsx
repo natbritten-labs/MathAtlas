@@ -182,7 +182,9 @@ export function VolumeAtlas() {
               {twins.length > 6 ? ` and ${twins.length - 6} more` : ''}.{' '}
               {by === 'volume'
                 ? 'Different knots can have complements of the same volume: mutants always do, and some unrelated pairs do too.'
-                : `Volume tells ${twins.length === 1 ? 'these' : 'some of these'} apart; switch to Volume to see.`}{' '}
+                : twins.some((k) => KEY.volume(k) !== KEY.volume(record))
+                  ? `Volume tells ${twins.length === 1 ? 'these' : 'some of these'} apart; switch to Volume to see.`
+                  : `Volume cannot tell ${twins.length === 1 ? 'these' : 'them'} apart either: their complements have the same volume.`}{' '}
               Over the table, {LABEL[by].toLowerCase()} alone pins down {unique} of the {knots.length} knots.
             </>
           )}

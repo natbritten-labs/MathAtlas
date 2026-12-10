@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ascend, edgeSums, isValid, s1Range, structureFrom, volume } from '@/lib/knots/angleStructure';
+import { START, ascend, edgeSums, isValid, s1Range, structureFrom, volume } from '@/lib/knots/angleStructure';
 import { FIGURE_EIGHT_VOLUME, solve } from '@/lib/poincare/ideal';
 import { findKnot } from '@/lib/knots/table';
 
@@ -14,6 +14,14 @@ describe('angle structures on the figure-eight complement', () => {
     }
     expect(isValid(structureFrom(0.3, 0.9, 0.5))).toBe(false); // s1 below |a0 − b0|
     expect(s1Range(0.3, 0.9)[0]).toBeCloseTo(0.6, 12);
+  });
+
+  it('the demo starts from a valid angle structure', () => {
+    const [a0, b0, s1] = START;
+    expect(isValid(structureFrom(a0, b0, s1))).toBe(true);
+    const [lo, hi] = s1Range(a0, b0);
+    expect(s1).toBeGreaterThan(lo);
+    expect(s1).toBeLessThan(hi);
   });
 
   it('the regular structure has the volume of the complete structure and of KnotInfo’s 4_1', () => {

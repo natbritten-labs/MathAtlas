@@ -29,6 +29,12 @@ export function structureFrom(a0: number, b0: number, s1: number): AngleStructur
   return { tet: [[a0, b0, Math.PI - a0 - b0], [a1, b1, Math.PI - s1]] };
 }
 
+/**
+ * The lopsided but valid angle structure the Figure-Eight Volume demo starts from, as (a0, b0, s1):
+ * s1 must lie strictly between |a0 − b0| and π, or some angle of tetrahedron 1 is negative.
+ */
+export const START: [number, number, number] = [0.5, 1.6, 1.9];
+
 /** True when every angle is positive (and each triple adds to π, which structureFrom guarantees). */
 export const isValid = (s: AngleStructure) => s.tet.every((t) => t.every((a) => a > 0 && a < Math.PI));
 

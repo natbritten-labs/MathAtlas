@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat } from '@/components/shared/DemoControls';
-import { type Angles, ascend, edgeSums, s1Range, structureFrom, tetVolume, volume } from '@/lib/knots/angleStructure';
+import { type Angles, START, ascend, edgeSums, s1Range, structureFrom, tetVolume, volume } from '@/lib/knots/angleStructure';
 import { diagramCurves } from '@/lib/knots/curves';
 import { diagramOf, findKnot } from '@/lib/knots/table';
 import { FIGURE_EIGHT_VOLUME, solve } from '@/lib/poincare/ideal';
@@ -99,7 +99,6 @@ function Simplex({ ox, oy, label }: { ox: number; oy: number; label: string }) {
 const W = 380;
 const O0: [number, number] = [W / 4 + 2, 22];
 const O1: [number, number] = [(3 * W) / 4 - 2, 22];
-const START: [number, number, number] = [0.5, 1.6, 1.0];
 
 export function FigureEightVolume() {
   const [st, setSt] = useState<[number, number, number]>(START);
