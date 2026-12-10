@@ -65,6 +65,10 @@ export function SpellingAKnot() {
   const draw = (m: Mode = mode, t: string = text) => {
     try {
       const next = m === 'pd' ? parsePD(t) : diagramFromDTText(t);
+      // Some codes parse but cannot be laid out (a one-crossing kink, for one): find out here, where
+      // the error can be shown, rather than while rendering.
+      normalise(drawDiagram(next));
+      diagramCurves(next);
       setSource({ d: next, picked: null, typed: m });
       setFocus(null);
       setError(null);

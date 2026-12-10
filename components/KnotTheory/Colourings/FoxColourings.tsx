@@ -133,7 +133,7 @@ export function FoxColourings() {
             </>
           ) : (
             <>
-              No {n}-colouring of <Knot name={name} /> uses more than one number: only the {n} constant ones exist. {isPrime(n) ? <>That is because {n} does not divide the determinant, {det}.</> : <>The modulus {n} shares no factor with the Smith entries {essential(profile).join(', ')}.</>}{' '}
+              No {n}-colouring of <Knot name={name} /> uses more than one number: only the {n} constant ones exist. {isPrime(n) ? <>That is because {n} does not divide the determinant, {det}.</> : det === 1 ? <>The determinant is 1, so no modulus at all colours this knot with more than one number.</> : <>The modulus {n} shares no factor with the Smith entries {essential(profile).join(', ')}.</>}{' '}
               Try {[...new Set(primeFactors(det))].join(' or ') || 'another knot'}.
             </>
           )}

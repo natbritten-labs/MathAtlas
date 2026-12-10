@@ -18,9 +18,11 @@ const NS = Array.from({ length: 14 }, (_, k) => k + 2);
 export function ColouringGrid() {
   const [upTo, setUpTo] = useState(8);
   const [col, setCol] = useState<number | null>(3);
-  const [row, setRow] = useState<string | null>(null);
+  const [picked, setRow] = useState<string | null>(null);
   const knots = useMemo(() => knotsTo10().filter((k) => k.crossings > 0 && k.crossings <= upTo), [upTo]);
   const profiles = useMemo(() => new Map(knots.map((k) => [k.name, colouringProfile(diagramOf(k))])), [knots]);
+  // A picked knot above a newly lowered crossing limit is no longer in the grid.
+  const row = picked !== null && profiles.has(picked) ? picked : null;
   const classes = useMemo(() => colouringClasses(knotsTo10().filter((k) => k.crossings > 0)), []);
   const key = (name: string) => essential(profiles.get(name)!).join(',');
   const twins = row ? knots.filter((k) => k.name !== row && key(k.name) === key(row)) : [];
@@ -106,7 +108,7 @@ export function ColouringGrid() {
             aria-label="Largest crossing number"
             options={[6, 7, 8, 9, 10].map((v) => ({ value: v, label: `${v} crossings` }))}
             value={upTo}
-            onValueChange={(v) => setUpTo(v)}
+            onValueChange={(v) => (setUpTo(v), setRow(null))}
           />
         </div>
         <DemoCallout>
