@@ -1,0 +1,11 @@
+In 1917 the Japanese mathematician Sōichi Kakeya asked a question you can try with a pencil on a table. Take a needle one unit long. What is the smallest region in which you can turn it completely around, so that it ends up pointing the other way?
+
+The first demo hands you the needle. It is pink, with a white dot on one end so you can tell the ends apart. Grab the white end to swing the needle about the other end, or grab the middle to slide it. Everything it passes over turns blue, and the page measures that area. Sliding the needle along its own length costs nothing at all. Sliding it sideways costs the distance you move it. Swinging it costs a slice of a circle.
+
+The obvious answer is to spin the needle about its middle. That sweeps a disc of diameter one, with area pi over four, about point seven eight five. Try to beat it.
+
+The second demo turns the needle three classical ways, each computed exactly. After the disc comes the deltoid, a curve with three sharp points and sides that bow inwards. The needle keeps both ends on the curve and stays tangent to it while sliding and turning, and the region has area pi over eight, half the disc. Kakeya suspected the deltoid was the best possible. Last is the equilateral triangle of height one studied by Gyula Pál. The needle swings sixty degrees about a corner, slides along a side, and does that three times. In each swing the far end just touches the opposite side. The triangle's area is one over root three, about point five seven seven. Among convex regions, nothing smaller works.
+
+The third demo shows where this goes. In 1928 Abram Besicovitch showed that there is no smallest region at all. Slice a triangle into thin slivers and slide them together, and the area keeps falling while a unit segment survives in every direction. The pink and blue slivers on the left are two such trees at right angles, and the bars compare their area with the classical regions. The area keeps going down, slowly, but it never reaches a floor.
+
+That raises the question this module is about. If a set can hold a needle in every direction and have almost no area, in what sense is it still big?
