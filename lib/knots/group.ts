@@ -8,9 +8,9 @@
  * others.
  *
  * Telling two groups apart directly is hopeless in general, but counting homomorphisms into a fixed
- * finite group G is easy and is an invariant: isomorphic groups have the same count. A homomorphism is
- * fixed by where it sends the generators, and the relations let the images propagate along the knot,
- * so only a few choices are ever free.
+ * finite group G is easy and is an invariant: isomorphic groups have the same count. This file holds
+ * the presentation and the small groups; the count itself is countHomomorphisms in
+ * ./representations.
  */
 import type { Diagram } from './diagram';
 import { arcsOf } from './arcs';
@@ -103,86 +103,6 @@ export function generatedOrder(G: FiniteGroup, gens: readonly number[]): number 
     }
   }
   return seen.size;
-}
-
-export interface RepresentationCount {
-  /** All homomorphisms π₁ → G, the trivial one included. */
-  homomorphisms: number;
-  /** Those whose image is all of G. */
-  onto: number;
-  /** Those with non-abelian image (for a knot group, the abelian ones send every meridian to one element). */
-  nonAbelian: number;
-  /** One example of an onto homomorphism, as the image of each generator, if there is one. */
-  example: number[] | null;
-}
-
-/**
- * Counts homomorphisms from the knot group to G by assigning images to the generators. All Wirtinger
- * generators are conjugate, so once the first image g is chosen the rest lie in g's conjugacy class.
- * Stops early (and reports the counts so far as lower bounds) if `budget` assignments are exceeded.
- */
-export function countRepresentations(d: Diagram, G: FiniteGroup, budget = 2_000_000): RepresentationCount & { complete: boolean } {
-  const { generators, relations } = wirtinger(d);
-  const conjClass = (g: number) => {
-    const s = new Set<number>();
-    for (let h = 0; h < G.elements.length; h++) s.add(G.mul[G.mul[h][g]][G.inv[h]]);
-    return [...s];
-  };
-  let homs = 0;
-  let onto = 0;
-  let nonAbelian = 0;
-  let example: number[] | null = null;
-  let work = 0;
-  const conj = (o: number, a: number, s: 1 | -1) => (s === 1 ? G.mul[G.mul[o][a]][G.inv[o]] : G.mul[G.mul[G.inv[o]][a]][o]);
-  const propagate = (img: number[]): boolean => {
-    let changed = true;
-    while (changed) {
-      changed = false;
-      for (const r of relations) {
-        const ko = img[r.o] >= 0, ka = img[r.a] >= 0, kb = img[r.b] >= 0;
-        if (ko && ka) {
-          const v = conj(img[r.o], img[r.a], r.sign);
-          if (kb) {
-            if (img[r.b] !== v) return false;
-          } else {
-            img[r.b] = v;
-            changed = true;
-          }
-        } else if (ko && kb) {
-          img[r.a] = conj(img[r.o], img[r.b], r.sign === 1 ? -1 : 1);
-          changed = true;
-        }
-      }
-    }
-    return true;
-  };
-  const search = (img: number[], cls: number[]) => {
-    if (++work > budget) return;
-    const cur = img.slice();
-    if (!propagate(cur)) return;
-    const free = cur.indexOf(-1);
-    if (free < 0) {
-      homs++;
-      const distinct = [...new Set(cur)];
-      if (distinct.length > 1) nonAbelian++;
-      if (generatedOrder(G, distinct) === G.elements.length) {
-        onto++;
-        if (!example) example = cur;
-      }
-      return;
-    }
-    for (const g of cls) {
-      cur[free] = g;
-      search(cur, cls);
-    }
-  };
-  for (let g = 0; g < G.elements.length; g++) {
-    const img = new Array(generators).fill(-1);
-    img[0] = g;
-    search(img, conjClass(g));
-  }
-  // With distinct images, "non-abelian image" means the images do not all commute.
-  return { homomorphisms: homs, onto, nonAbelian, example, complete: work <= budget };
 }
 
 /** Cycle notation of a permutation, e.g. "(1 2 3)" (points numbered from 1). */

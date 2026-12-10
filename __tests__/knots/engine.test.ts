@@ -7,7 +7,8 @@ import { equals, format, mul, substitutePower } from '@/lib/knots/poly';
 import { r1Add, r1Remove, r1Sites, r2Add, r2AddOptions, r2Remove, r2Sites, r3Move, r3Sites, simplify } from '@/lib/knots/moves';
 import { braidClosure, closureComponents, freeReduce, relationMoves } from '@/lib/knots/braids';
 import { countColourings, listColourings, isColouring } from '@/lib/knots/colourings';
-import { A5, S3, S4, countRepresentations } from '@/lib/knots/group';
+import { A5, S3, S4 } from '@/lib/knots/group';
+import { countHomomorphisms } from '@/lib/knots/representations';
 import { homfly } from '@/lib/knots/homfly';
 import { identify } from '@/lib/knots/identify';
 
@@ -122,16 +123,16 @@ describe('colourings and representations', () => {
   });
 
   it('counts homomorphisms into S3, S4 and A5', () => {
-    const t = countRepresentations(knot('3_1'), S3);
+    const t = countHomomorphisms(knot('3_1'), S3);
     expect(t.homomorphisms).toBe(12);
     expect(t.onto).toBe(6);
-    expect(countRepresentations(knot('4_1'), S3).homomorphisms).toBe(6);
+    expect(countHomomorphisms(knot('4_1'), S3).homomorphisms).toBe(6);
     // Every knot group has |G| abelian homomorphisms (all meridians to one element).
     for (const name of ['5_1', '6_1', '7_7']) {
-      const r = countRepresentations(knot(name), S4);
+      const r = countHomomorphisms(knot(name), S4);
       expect(r.homomorphisms - r.nonAbelian, name).toBe(24);
     }
-    const a5 = countRepresentations(knot('5_1'), A5);
+    const a5 = countHomomorphisms(knot('5_1'), A5);
     expect(a5.complete).toBe(true);
     expect(a5.onto).toBeGreaterThan(0);
   });

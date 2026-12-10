@@ -1,7 +1,8 @@
 /**
  * Counting homomorphisms from a knot group to a small finite group, quickly enough to run on every
- * click. This is the count of ./group's countRepresentations, with two savings that make it fast on
- * the whole table:
+ * click. A homomorphism is fixed by where it sends the Wirtinger generators, and the relations let
+ * the images propagate along the knot. Two savings make the search fast on the whole table (the
+ * tests check it against a plain search over all assignments):
  *
  *  - Conjugating a homomorphism by an element of G gives another one, so the count with the first
  *    generator sent to g is the same for every g in a conjugacy class. Only one element per class is

@@ -5,7 +5,8 @@ import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, LabeledSl
 import { alexanderPolynomial, formatAlexander } from '@/lib/knots/alexander';
 import { jones } from '@/lib/knots/bracket';
 import { diagramCurves } from '@/lib/knots/curves';
-import { A5, S5, countRepresentations } from '@/lib/knots/group';
+import { A5, S5 } from '@/lib/knots/group';
+import { countHomomorphisms } from '@/lib/knots/representations';
 import { equals } from '@/lib/knots/poly';
 import { findRibbonMovie } from '@/lib/knots/ribbon';
 import { signature } from '@/lib/knots/signature';
@@ -57,8 +58,8 @@ export function ConwayPair() {
     const ac = alexanderPolynomial(dc), ak = alexanderPolynomial(dk);
     const jc = jones(dc), jk = jones(dk);
     const sc = signature(dc), sk = signature(dk);
-    const a5c = countRepresentations(dc, A5), a5k = countRepresentations(dk, A5);
-    const s5c = countRepresentations(dc, S5), s5k = countRepresentations(dk, S5);
+    const a5c = countHomomorphisms(dc, A5), a5k = countHomomorphisms(dk, A5);
+    const s5c = countHomomorphisms(dc, S5), s5k = countHomomorphisms(dk, S5);
     const rc = findRibbonMovie(dc), rk = findRibbonMovie(dk);
     const rows: Row[] = [
       {
