@@ -68,7 +68,7 @@ export function RandomLoops() {
         const s = all[next];
         const counts = { ...s.counts };
         const examples = { ...s.examples };
-        const per = next >= 150 ? 3 : next >= 75 ? 6 : 15;
+        const per = next >= 150 ? 1 : next >= 75 ? 3 : 15;
         let done = s.done;
         for (let k = 0; k < per && done < target; k++, done++) {
           const curve = gaussianPolygon(next, seeded(100003 * next + done + 1));

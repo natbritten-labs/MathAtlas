@@ -30,7 +30,8 @@ const INVS: { id: Inv; label: string; computed: boolean }[] = [
 ];
 const NAME = Object.fromEntries(INVS.map((i) => [i.id, i.label])) as Record<Inv, string>;
 const POLY = new Set<Inv>(['alexander', 'jones', 'homfly']);
-const CHUNK = 60;
+/** Milliseconds of computing per tick, so the page stays responsive on a phone. */
+const TICK_MS = 25;
 
 type Keys = ComputedKeys & ReturnType<typeof tableKeys>;
 
@@ -57,7 +58,11 @@ export function DetectionStrength() {
     const id = setTimeout(() => {
       if (!live) return;
       const next = new Map(keys);
-      for (const k of todo.slice(0, CHUNK)) next.set(k.name, { ...computeKeysOf(k), ...tableKeys(k) });
+      const t0 = performance.now();
+      for (const k of todo) {
+        next.set(k.name, { ...computeKeysOf(k), ...tableKeys(k) });
+        if (performance.now() - t0 > TICK_MS) break;
+      }
       setKeys(next);
     }, 0);
     return () => {

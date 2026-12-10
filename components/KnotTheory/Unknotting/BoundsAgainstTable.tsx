@@ -28,7 +28,8 @@ interface Row {
   upper: number;
 }
 
-const CHUNK = 40;
+/** Milliseconds of searching per tick: an 11- or 12-crossing knot can take tens of milliseconds on its own. */
+const TICK_MS = 25;
 
 const listOr = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} or ${xs[xs.length - 1]}`);
 
@@ -43,10 +44,14 @@ export function BoundsAgainstTable() {
   useEffect(() => {
     if (!queue.length) return;
     const t = window.setTimeout(() => {
-      const batch = queue.slice(0, CHUNK);
-      const done = batch.map((knot) => ({ knot, upper: fewestChanges(diagramOf(knot), { budget: 5000 }).changes?.length ?? Math.floor(knot.crossings / 2) }));
+      const t0 = performance.now();
+      const done: Row[] = [];
+      while (done.length < queue.length && performance.now() - t0 < TICK_MS) {
+        const knot = queue[done.length];
+        done.push({ knot, upper: fewestChanges(diagramOf(knot), { budget: 5000 }).changes?.length ?? Math.floor(knot.crossings / 2) });
+      }
       setRows((r) => [...r, ...done]);
-      setQueue((q) => q.slice(CHUNK));
+      setQueue((q) => q.slice(done.length));
     }, 0);
     return () => window.clearTimeout(t);
   }, [queue]);

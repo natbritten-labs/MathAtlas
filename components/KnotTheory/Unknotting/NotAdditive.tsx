@@ -27,6 +27,15 @@ export function NotAdditive() {
   const [pair, setPair] = useState<Pair>('mirror');
   const [flipped, setFlipped] = useState<number[]>([]);
   const [search, setSearch] = useState<ChangeSearch | null>(null);
+  const [searching, setSearching] = useState(false);
+  // The search takes a noticeable moment on a phone: show that it has started before it runs.
+  const runSearch = () => {
+    setSearching(true);
+    window.setTimeout(() => {
+      setSearch(fewestChanges(base, { budget: 20000 }));
+      setSearching(false);
+    }, 30);
+  };
   const a = useMemo(() => diagramOf(findKnot(SUMMAND)!), []);
   const n = a.x.length;
   // The mirror-image sum is the same picture with the second half's crossings all switched, so both sums are drawn alike.
@@ -99,8 +108,8 @@ export function NotAdditive() {
           />
         </div>
         <div className="flex flex-wrap gap-2">
-          <ActionButton primary onClick={() => setSearch(fewestChanges(base, { budget: 20000 }))} disabled={search !== null}>
-            Search this diagram
+          <ActionButton primary onClick={runSearch} disabled={search !== null || searching}>
+            {searching ? 'Searching…' : 'Search this diagram'}
           </ActionButton>
           <ActionButton onClick={() => setFlipped([])} disabled={k === 0}>
             Undo all changes
