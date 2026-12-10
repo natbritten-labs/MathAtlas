@@ -60,6 +60,26 @@ export function resample(curve: readonly Vec3[], count: number): Vec3[] {
   return out;
 }
 
+/**
+ * Resample to about `count` points while keeping every vertex of the curve: each edge is cut into
+ * pieces in proportion to its length. Unlike `resample`, this never cuts a corner, so it cannot change
+ * the knot type of a coarse polygon.
+ */
+function subdivide(curve: readonly Vec3[], count: number): Vec3[] {
+  const n = curve.length;
+  const L = curveLength(curve) || 1;
+  const out: Vec3[] = [];
+  for (let i = 0; i < n; i++) {
+    const a = curve[i], b = curve[(i + 1) % n];
+    const pieces = Math.max(1, Math.round((count * Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2])) / L));
+    for (let k = 0; k < pieces; k++) {
+      const f = k / pieces;
+      out.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f]);
+    }
+  }
+  return out;
+}
+
 function curveLength(curve: readonly Vec3[]): number {
   let L = 0;
   for (let i = 0; i < curve.length; i++) {
@@ -77,12 +97,14 @@ export function makeChain(curves: readonly (readonly Vec3[])[], beads = 160): Ch
   const lengths = curves.map(curveLength);
   const total = lengths.reduce((s, l) => s + l, 0) || 1;
   const counts = lengths.map((l) => Math.max(12, Math.round((beads * l) / total)));
-  const res = curves.map((c, i) => resample(c, counts[i]));
+  // With at least as many beads as vertices, keep the vertices: a coarse polygon (a random loop, say)
+  // could otherwise change knot type when its corners are cut.
+  const res = curves.map((c, i) => (counts[i] >= c.length ? subdivide(c, counts[i]) : resample(c, counts[i])));
   const starts = [0];
   for (const c of res) starts.push(starts[starts.length - 1] + c.length);
   const pos = new Float64Array(3 * starts[starts.length - 1]);
   res.flat().forEach((p, i) => pos.set(p, 3 * i));
-  const spacing = lengths.reduce((s, l, i) => s + l / counts[i], 0) / curves.length;
+  const spacing = lengths.reduce((s, l, i) => s + l / res[i].length, 0) / curves.length;
   return { pos, starts, spacing };
 }
 
