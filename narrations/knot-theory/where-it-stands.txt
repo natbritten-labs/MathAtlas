@@ -1,0 +1,11 @@
+This page is a status board for knot theory, dated December 2026. Each card gives a result, its source and its date. Emerald cards are proved. Violet cards are either open problems or claims that referees have not yet checked.
+
+Start with the oldest question of all: given a tangled loop, is it really knotted? We know a short proof of unknottedness always exists, and since 2021 we know a short proof of knottedness always exists too. So the problem sits in N P and co N P. Marc Lackenby announced a much faster algorithm in 2021, but no full paper has appeared, so that card stays violet.
+
+The first demo runs every test this page can compute on one diagram. Try Goeritz's unknot. Simple untangling gets stuck, so it proves nothing. But the Jones polynomial comes out as exactly one, and every knot up to twenty-four crossings has been checked, so this diagram must be the unknot. Now pick the Kinoshita Terasaka knot. Its Alexander polynomial is one, just like the unknot's, yet the Jones polynomial shows it is knotted. Whether the Jones polynomial always sees a knot is still open. Khovanov homology, a richer version of it, is proved to.
+
+The second demo shows the knot tables. Every prime knot with up to twenty crossings has now been listed: about one point eight five billion with exactly twenty. Fit the yellow line through the orange bars, predict the twenty-crossing count, then reveal it. Your line will fall short, because the growth keeps speeding up.
+
+The third demo asks which invariants can tell knots apart. Each bar counts the knots that one invariant pins down on its own, out of nearly three thousand. Cyan bars are computed on the page; orange ones come from published data. Add invariants and watch the groups they cannot split shrink. The groups that survive are mostly mutants, and even volume and the H O M F L Y polynomial together miss the Conway knot and its partner. Only the genus separates them.
+
+Finally, a few violet claims from the past two years are waiting on referees. One is a possible counterexample to the slice ribbon conjecture. Another is a proof that the Burau representation of four-strand braids is faithful. Neither has been checked yet.
