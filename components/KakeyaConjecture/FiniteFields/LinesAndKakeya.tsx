@@ -241,7 +241,7 @@ function LinesCallout({
   if (atMin)
     return (
       <DemoCallout tone="emerald">
-        {size} points: this is a smallest possible Kakeya set in 𝔽<sub>{q}</sub>², the size {q % 2 ? 'that Faber’s bound and the Blokhuis–Mazzocca examples pin down' : 'of the published minimum for even q'}.
+        {size} points: this is a smallest possible Kakeya set in 𝔽<sub>{q}</sub>², the size {q % 2 ? 'that Blokhuis and Mazzocca proved is the minimum for odd q' : 'of the published minimum for even q'}.
         It sits {size - dvir} above Dvir’s bound of {dvir}.
       </DemoCallout>
     );

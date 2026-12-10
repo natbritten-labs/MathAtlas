@@ -109,10 +109,14 @@ describe('implications', () => {
     const ls = consequences(['local-smoothing']);
     expect(ls.has('restriction')).toBe(true);
     expect(ls.has('kakeya-set')).toBe(true);
-    expect(ls.has('kakeya-maximal')).toBe(false);
-    // Without the claimed edge, restriction is not reached from local smoothing.
-    expect(consequences(['local-smoothing'], false).has('restriction')).toBe(false);
-    expect(consequences(['local-smoothing'], false).has('nikodym')).toBe(true);
+    expect(ls.has('kakeya-maximal')).toBe(true);
+    // Local smoothing ⇒ Bochner–Riesz ⇒ restriction ⇒ Kakeya is standard; only the edge into the
+    // Kakeya maximal conjecture rests on the October 2026 manuscript.
+    const standard = consequences(['local-smoothing'], false);
+    expect(standard.has('restriction')).toBe(true);
+    expect(standard.has('nikodym')).toBe(true);
+    expect(standard.has('kakeya-maximal')).toBe(false);
+    expect(IMPLICATIONS.filter((e) => e.basis === 'claimed').map((e) => e.to)).toEqual(['kakeya-maximal']);
     expect([...consequences([])]).toEqual([]);
     expect([...consequences(['nikodym'])]).toEqual(['nikodym']);
   });

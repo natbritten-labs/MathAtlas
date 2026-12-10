@@ -126,15 +126,14 @@ export default function KakeyaAndFourierAnalysisPage() {
           <p>
             The <strong>Bochner–Riesz conjecture</strong> replaces the sharp disc cut-off, which Fefferman showed is hopeless, by the smoothed multiplier (1 − |ξ|²)
             <sup>λ</sup> and asks for which λ and p it is bounded. In the plane Carleson and Sjölin proved it in 1972; in higher dimensions it is open,
-            and it too implies the Kakeya conjecture, by Fefferman&rsquo;s argument above.
+            and it too implies the Kakeya conjecture, by Fefferman&rsquo;s argument above. Tao showed in 1999 that it implies the restriction conjecture as well.
           </p>
           <p>
-            A third, Sogge&rsquo;s <strong>local smoothing</strong> conjecture for the wave equation, sits above both restriction and Kakeya: in every dimension
-            it would imply them. Guth, Wang and Zhang proved it in 2 + 1 dimensions (Annals, 2020). On 26 October 2026 OpenAI announced a manuscript, &ldquo;Local smoothing
-            for the Euclidean wave equation&rdquo;, claiming the conjecture in every dimension, which would give the Kakeya conjecture in all dimensions and
-            Stein&rsquo;s restriction conjecture. As of December 2026 the claim is <strong>unverified</strong>: it has not been peer reviewed, and its Lean
-            formalisation covers the stated estimates and the Kakeya statements rather than necessarily the whole argument. The status of each conjecture is
-            kept in{' '}
+            A third, Sogge&rsquo;s <strong>local smoothing</strong> conjecture for the wave equation, sits above all of these: it implies Bochner–Riesz, and
+            so restriction and Kakeya. Guth, Wang and Zhang proved it in 2 + 1 dimensions (Annals, 2020). On 26 October 2026 OpenAI announced a manuscript,
+            &ldquo;Local smoothing for the Euclidean wave equation&rdquo;, claiming the conjecture in every dimension, which would give the Kakeya conjecture in
+            all dimensions. As of December 2026 the claim is <strong>unverified</strong>: neither the paper nor the Lean formalisation released with it has been
+            refereed or independently checked. The status of each conjecture is kept in{' '}
             <Link href="/kakeya-conjecture/where-it-stands" className={LINK}>
               Where It Stands
             </Link>

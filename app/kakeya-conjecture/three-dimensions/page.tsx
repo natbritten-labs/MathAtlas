@@ -148,7 +148,7 @@ export default function ThreeDimensionsPage() {
             tubes) are. In the demo, the slab-packed family violates them badly and has a small union; the direction-separated and sticky families satisfy them.
           </p>
           <p>
-            <strong>The induction, in words.</strong> Following Guth’s simplification (arXiv May 2025), Assertion D(σ) says: any family satisfying the Convex Wolff
+            <strong>The induction, in words.</strong> Following Guth’s introduction to the proof (arXiv, May 2025), Assertion D(σ) says: any family satisfying the Convex Wolff
             Axioms has union at least (number of tubes)<sup>−σ</sup> times Σ|T|. Assertion E(σ) is a companion statement, with a loss of δ<sup>2σ</sup>, for families
             satisfying the Frostman version. D(1) is trivial. Two propositions drive it down: D(σ) implies E(σ), and D(σ) together with E(σ) implies D(g(σ))
             for a continuous g with g(σ) &lt; σ. Iterating pushes σ towards 0, which is the theorem.
@@ -161,7 +161,7 @@ export default function ThreeDimensionsPage() {
             the coarse scale.
           </p>
           <p>
-            <strong>What remains open.</strong> The Kakeya maximal function conjecture in ℝ³ is still open: in the maximal problem each tube carries only a fraction λ of
+            <strong>What remains open.</strong> The Kakeya maximal function conjecture in ℝ³ is still open (an OpenAI manuscript of September 2026 claims it, unverified): in the maximal problem each tube carries only a fraction λ of
             its volume (a shading), and the Córdoba-type steps in the induction turn a λ-density shading into a λ²-density one, losses that compound over many scales.
             Higher dimensions are open too; see{' '}
             <Link href="/kakeya-conjecture/where-it-stands" className={LINK}>

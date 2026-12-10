@@ -3,10 +3,11 @@
  * best proved dimension bounds in ℝⁿ, and a small graph of implications between conjectures.
  *
  * Sources: J. Zahl, "A Survey of the Kakeya conjecture, 2000–2025", arXiv:2512.09397 (10 December
- * 2025, CC BY 4.0) and the papers it cites; the arXiv listings named on each card; the OpenAI
- * announcements of 24 September and 26 October 2026 and google-deepmind/formal-conjectures issue
- * 6910 (7 October 2026) for the unverified claims; the ICM 2026 prize announcements. All retrieved
- * or checked 10 December 2026. Statuses date quickly: each card carries its own date.
+ * 2025, CC BY 4.0) and the papers it cites; the arXiv listings named on each card; for the unverified
+ * claims, the manuscripts in the github.com/openai/math repository (dated 23 and 24 September and
+ * 25 October 2026), OpenAI's announcement of 26 October 2026 and google-deepmind/formal-conjectures
+ * issue 6910 (7 October 2026); the ICM 2026 prize announcements. All retrieved or checked
+ * 10 December 2026. Statuses date quickly: each card carries its own date.
  */
 
 import { formulaBound } from './bound-formulas';
@@ -62,7 +63,7 @@ export const STATUS_CARDS: readonly StatusCard[] = [
     status: 'proved',
     date: '1977',
     source: 'A. Córdoba, Amer. J. Math. 99 (1977)',
-    summary: 'Bounded on L² with a log(1/δ) loss: the plane case of the maximal conjecture, by an L² count of tube overlaps.',
+    summary: 'Bounded on L² with a loss of only √log(1/δ): the plane case of the maximal conjecture, by an L² count of tube overlaps.',
   },
   {
     id: 'three-set',
@@ -83,13 +84,22 @@ export const STATUS_CARDS: readonly StatusCard[] = [
     summary: 'Still open after the set conjecture was proved: the shading losses in the induction are the main obstacle.',
   },
   {
+    id: 'three-maximal-claim',
+    title: 'The Kakeya maximal function in ℝ³: claimed',
+    area: 'three',
+    status: 'unverified',
+    date: '2026-09-23',
+    source: 'OpenAI, “The Kakeya maximal conjecture in three dimensions”, openai/math repository (manuscript dated 23 September 2026)',
+    summary: 'Unverified: a 97-page manuscript claiming the L³ maximal estimate with a δ^−ε loss. No refereeing or independent check has been reported.',
+  },
+  {
     id: 'four-bound',
     title: 'ℝ⁴: dimension at least 3.059',
     area: 'four',
     status: 'proved',
     date: '2019-02',
     source: 'N. H. Katz and J. Zahl, arXiv:1902.00989 (February 2019); Rev. Mat. Iberoam. 37 (2021)',
-    summary: 'The planebrush argument; the maximal-function estimate holds at dimension 3.049.',
+    summary: 'The planebrush argument (v3 of October 2025 corrects a lemma). Combined with the Wang–Wu method, it now gives the maximal-function estimate at dimension 3.054 (Borges, Chan, Chen, Liu, Xi and Zhan, arXiv:2511.22824, November 2025).',
   },
   {
     id: 'four-claim',
@@ -97,8 +107,8 @@ export const STATUS_CARDS: readonly StatusCard[] = [
     area: 'four',
     status: 'unverified',
     date: '2026-09-24',
-    source: 'OpenAI, “Every Four-Dimensional Kakeya Set Has Full Hausdorff Dimension”, openai/math repository (24 September 2026)',
-    summary: 'Unverified: no Lean proof was released with it (formal-conjectures issue 6910, 7 October 2026), and no refereeing or independent check has been reported.',
+    source: 'OpenAI, “Every Four-Dimensional Kakeya Set Has Full Hausdorff Dimension”, openai/math repository (manuscript dated 24 September 2026)',
+    summary: 'Unverified: a 175-page manuscript with no Lean proof (formal-conjectures issue 6910, 7 October 2026). No refereeing or independent check has been reported.',
   },
   {
     id: 'higher-bounds',
@@ -115,8 +125,8 @@ export const STATUS_CARDS: readonly StatusCard[] = [
     area: 'all',
     status: 'unverified',
     date: '2026-10-26',
-    source: 'OpenAI, “Local smoothing for the Euclidean wave equation”, manuscript dated 25 October 2026, announced 26 October 2026',
-    summary: 'Unverified: claims Sogge’s local smoothing conjecture for n ≥ 2, from which Kakeya and restriction would follow. Not peer reviewed; the Lean formalisation covers the stated estimates, not necessarily the whole paper.',
+    source: 'OpenAI, “Local smoothing for the Euclidean wave equation”, openai/math repository (59-page manuscript dated 25 October 2026), announced 26 October 2026',
+    summary: 'Unverified: claims Sogge’s local smoothing conjecture for n ≥ 2, and with it Bochner–Riesz, the Kakeya and Nikodym maximal conjectures and full-dimensional Kakeya sets. A Lean formalisation targeting these statements was released; neither it nor the paper has been refereed or independently checked.',
   },
   {
     id: 'finite-dvir',
@@ -151,7 +161,7 @@ export const STATUS_CARDS: readonly StatusCard[] = [
     area: 'related',
     status: 'open',
     date: '2026-12-10',
-    source: 'Plane: Fefferman (1970), Zygmund (1974)',
+    source: 'Plane: Fefferman (1970), Zygmund (1974); Kakeya link: Bourgain (1991)',
     summary: 'Proved in the plane, open for n ≥ 3. It implies the Kakeya set conjecture (Bourgain 1991).',
   },
   {
@@ -160,8 +170,8 @@ export const STATUS_CARDS: readonly StatusCard[] = [
     area: 'related',
     status: 'open',
     date: '2026-12-10',
-    source: 'Plane: Carleson and Sjölin (1972)',
-    summary: 'Proved in the plane, open for n ≥ 3. It implies the Kakeya conjecture, by Fefferman’s argument.',
+    source: 'Plane: Carleson and Sjölin (1972); implies restriction: Tao (1999)',
+    summary: 'Proved in the plane, open for n ≥ 3. It implies the restriction conjecture (Tao, 1999) and, by Fefferman’s argument, the Kakeya conjecture.',
   },
   {
     id: 'local-smoothing-2d',
@@ -177,8 +187,8 @@ export const STATUS_CARDS: readonly StatusCard[] = [
     title: 'Fields Medal for Hong Wang',
     area: 'related',
     status: 'data',
-    date: '2026-07',
-    source: 'ICM 2026, Philadelphia (July 2026)',
+    date: '2026-07-23',
+    source: 'ICM 2026, Philadelphia (23 July 2026)',
     summary: 'Cited for work including the Kakeya conjecture in three dimensions.',
   },
 ];
@@ -272,7 +282,7 @@ export const NODES: readonly StatementNode[] = [
   { id: 'local-smoothing', label: 'Local smoothing', status: 'unverified', note: 'Sogge’s conjecture for the wave equation. Proved for n = 2 (Guth–Wang–Zhang 2020); claimed for all n by OpenAI (October 2026), unverified.' },
   { id: 'bochner-riesz', label: 'Bochner–Riesz', status: 'open', note: 'Proved in the plane (Carleson–Sjölin 1972); open for n ≥ 3.' },
   { id: 'restriction', label: 'Restriction', status: 'open', note: 'Stein’s conjecture. Proved in the plane; open for n ≥ 3.' },
-  { id: 'kakeya-maximal', label: 'Kakeya maximal', status: 'open', note: 'Proved in the plane (Córdoba 1977); open from n = 3 on.' },
+  { id: 'kakeya-maximal', label: 'Kakeya maximal', status: 'open', note: 'Proved in the plane (Córdoba 1977); open from n = 3 on (OpenAI claims for n = 3 and for all n are unverified).' },
   { id: 'kakeya-set', label: 'Kakeya set (Hausdorff)', status: 'open', note: 'Proved for n = 2 and n = 3; open for n ≥ 4 (claims for n = 4 and all n are unverified).' },
   { id: 'kakeya-minkowski', label: 'Kakeya set (Minkowski)', status: 'open', note: 'The weaker box-counting version; proved for n ≤ 3.' },
   { id: 'nikodym', label: 'Nikodym', status: 'open', note: 'Nikodym sets have full dimension; implied by the Kakeya conjecture.' },
@@ -281,14 +291,15 @@ export const NODES: readonly StatementNode[] = [
 export interface Implication {
   from: NodeId;
   to: NodeId;
-  /** 'standard': in the literature this module relies on; 'claimed': stated in the October 2026 announcement. */
+  /** 'standard': in the literature this module relies on; 'claimed': stated in the October 2026 manuscript. */
   basis: 'standard' | 'claimed';
   source: string;
 }
 
 export const IMPLICATIONS: readonly Implication[] = [
-  { from: 'local-smoothing', to: 'bochner-riesz', basis: 'standard', source: 'Local smoothing implies Bochner–Riesz (a standard reduction)' },
-  { from: 'local-smoothing', to: 'restriction', basis: 'claimed', source: 'As stated in the OpenAI announcement of 26 October 2026' },
+  { from: 'local-smoothing', to: 'bochner-riesz', basis: 'standard', source: 'Local smoothing implies Bochner–Riesz, since the half-wave propagator and the Bochner–Riesz means are related by the Fourier transform' },
+  { from: 'bochner-riesz', to: 'restriction', basis: 'standard', source: 'T. Tao, Duke Math. J. 96 (1999): the Bochner–Riesz conjecture implies the restriction conjecture' },
+  { from: 'local-smoothing', to: 'kakeya-maximal', basis: 'claimed', source: 'As stated in the OpenAI manuscript of 25 October 2026, which derives the Kakeya maximal conjecture alongside local smoothing' },
   { from: 'bochner-riesz', to: 'kakeya-set', basis: 'standard', source: 'Fefferman’s argument (1971): Besicovitch sets defeat Bochner–Riesz bounds' },
   { from: 'restriction', to: 'kakeya-set', basis: 'standard', source: 'J. Bourgain, Geom. Funct. Anal. (1991)' },
   { from: 'kakeya-maximal', to: 'kakeya-set', basis: 'standard', source: 'A maximal-function bound at dimension d gives Hausdorff dimension ≥ d' },

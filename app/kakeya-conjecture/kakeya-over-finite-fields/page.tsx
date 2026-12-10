@@ -77,8 +77,8 @@ export default function KakeyaOverFiniteFieldsPage() {
         </ClientOnly>
         <DeepDive title="What is known exactly" accentColor="fuchsia">
           <p>
-            In the plane the problem is solved. For odd q the smallest Kakeya set has q(q + 1)/2 + (q − 1)/2 points: Faber proved this lower bound in 2006, and Blokhuis
-            and Mazzocca characterised the sets that attain it. For even q the minimum is q(q + 1)/2. The search on this page
+            In the plane the problem is solved. For odd q the smallest Kakeya set has q(q + 1)/2 + (q − 1)/2 points: Faber conjectured this in 2006, and Blokhuis
+            and Mazzocca proved it (2008), also characterising the sets that attain it. For even q the minimum is q(q + 1)/2. The search on this page
             recomputes the odd cases q = 3, 5, 7 and the case q = 2 from scratch.
           </p>
           <p>

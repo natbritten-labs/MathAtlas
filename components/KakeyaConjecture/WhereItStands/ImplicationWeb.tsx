@@ -138,7 +138,7 @@ export function ImplicationWeb() {
             Assume the local smoothing claim
           </ActionButton>
           <ToggleButton pressed={claimed} onPressedChange={setClaimed}>
-            Include the implication stated only in the announcement
+            Include the implication stated only in the manuscript
           </ToggleButton>
           <ActionButton onClick={() => setAssumed(new Set())} disabled={!assumed.size}>
             Clear
@@ -156,15 +156,16 @@ export function ImplicationWeb() {
         <Legend>
           <Key colour={INK.muted}>standard implication</Key>
           <Key colour={INK.open} dashed>
-            stated in the October 2026 announcement
+            stated only in the October 2026 manuscript
           </Key>
           <Key colour={INK.proved}>assumed, or follows</Key>
         </Legend>
         <WebCallout assumed={assumed} reached={reached} claimed={claimed} />
         <DemoNote>
-          Click a statement to assume it, or to drop it. Hover over an arrow for its source. Only implications standard in the literature behind this module are drawn
-          solid; local smoothing ⇒ restriction is drawn dashed because it is quoted here as stated in the OpenAI announcement of 26 October 2026. Statuses are for
-          general dimension n: several of these are proved for n = 2, and the Kakeya set conjecture also for n = 3.
+          Click a statement to assume it, or to drop it. Hover over an arrow for its source. Implications standard in the literature are drawn solid. The arrow
+          from local smoothing to the Kakeya maximal conjecture is dashed: the OpenAI manuscript of 25 October 2026 derives both, but this module knows no
+          standard reduction between them. Statuses are for general dimension n: several of these are proved for n = 2, and the Kakeya set conjecture also for
+          n = 3.
         </DemoNote>
       </DemoControls>
     </DemoFrame>
@@ -186,10 +187,10 @@ function WebCallout({ assumed, reached, claimed }: { assumed: Set<NodeId>; reach
     <DemoCallout tone={onlyLS ? 'violet' : 'emerald'}>
       Assuming {names(assumed).join(' and ')}, {extra.length ? `${extra.length} more follow: ${names(extra).join(', ')}.` : 'nothing else on this graph follows.'}{' '}
       {onlyLS
-        ? `This is what the October 2026 manuscript would give if it is correct${claimed ? '' : ' (without the dashed arrow, restriction is not reached)'}; it is unverified, so on the board these statements stay open.`
+        ? `This is what the October 2026 manuscript would give if it is correct${claimed ? '' : ' (without the dashed arrow, the Kakeya maximal conjecture is not reached)'}; it is unverified, so on the board these statements stay open.`
         : reached.has('kakeya-maximal')
           ? ''
-          : 'Note that the Kakeya maximal conjecture is not reached: no arrow here leads into it.'}
+          : 'Note that the Kakeya maximal conjecture is not reached: no solid arrow leads into it.'}
     </DemoCallout>
   );
 }

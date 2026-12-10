@@ -62,8 +62,8 @@ export const trivialLowerBound = (q: number): number => (q * (q + 1)) / 2;
 
 /**
  * The exact minimum size of a Kakeya set in the plane 𝔽_q², from the literature: q(q + 1)/2 for
- * even q, and q(q + 1)/2 + (q − 1)/2 for odd q (lower bound Faber 2006; extremal sets
- * characterised by Blokhuis and Mazzocca). The tests recompute it by exhaustive search for small q.
+ * even q, and q(q + 1)/2 + (q − 1)/2 for odd q (conjectured by Faber in 2006; proved, with the
+ * extremal sets characterised, by Blokhuis and Mazzocca, arXiv:0911.4370). The tests recompute it by exhaustive search for small q.
  */
 export const planeMinimum = (q: number): number => (q % 2 === 0 ? (q * (q + 1)) / 2 : (q * (q + 1)) / 2 + (q - 1) / 2);
 

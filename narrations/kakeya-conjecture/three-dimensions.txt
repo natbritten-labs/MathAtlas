@@ -1,4 +1,4 @@
-In February 2025 Hong Wang and Joshua Zahl posted a proof that every Kakeya set in three dimensional space has dimension three. The paper is long, and this page does not try to reproduce it. Instead it computes, on small families of tubes, the structures the proof is about.
+In February 2025 Hong Wang and Joshua Zahl posted a proof that every Kakeya set in three dimensional space has dimension three. The paper is long, and this page does not reproduce it. Instead it computes, on small families of tubes, the structures the proof is about.
 
 The first demo shows two families of thin amber tubes with the same directions. In the sticky family, tubes with nearby directions also sit close together, inside a common fat tube. The chart thickens every tube and asks how many separate tubes the family looks like at each scale. At the finest scale both look like about a hundred tubes. At the width of the fat tubes, the sticky family in emerald collapses to roughly one tube per cluster, while the other family in rose stays spread out. Zoom into one fat tube and stretch it: inside is a small copy of the same kind of picture. Wang and Zahl proved this sticky case first, in 2022.
 
@@ -8,4 +8,4 @@ The third demo looks at the tubes through one point. When their directions lie c
 
 The fourth demo checks the Convex Wolff Axioms. They say no convex set may contain more than a constant times its volume over delta squared of the tubes. The page searches for the box holding the most tubes. Pack the tubes into a slab, and the slab breaks the rule, in rose. Spread the directions out, and every box stays within the limit, in emerald. The main theorem says that tubes obeying these axioms have a union about as large as the sum of their volumes, which is what full dimension needs.
 
-The proof runs by induction on scales, using exactly these pieces. What it does not settle is the stronger maximal function conjecture in three dimensions. That is still open.
+The proof runs by induction on scales, using these pieces. What it does not settle is the stronger maximal function conjecture in three dimensions. That is still open, apart from an unverified 2026 claim.

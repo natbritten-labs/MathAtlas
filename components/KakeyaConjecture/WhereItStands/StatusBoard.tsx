@@ -84,10 +84,10 @@ export function StatusBoard() {
 function BoardCallout({ shown, counts, newest }: { shown: number; counts: number[]; newest?: string }) {
   if (!shown) return <DemoCallout>Turn on at least one status and one area.</DemoCallout>;
   const [proved, open, unverified] = counts;
-  const age = newest ? Math.round((dateValue('2026-12-10') - dateValue(newest)) / 30.4) : 0;
+  const age = newest ? Math.round((dateValue(AS_OF) - dateValue(newest)) / 30.4) : 0;
   return (
     <DemoCallout tone={unverified ? 'violet' : 'emerald'}>
-      {shown} card{shown === 1 ? '' : 's'}: {proved} proved, {open} open, {unverified} unverified. {unverified ? `The unverified claim${unverified === 1 ? ' is one of' : 's are'} the OpenAI announcements of autumn 2026; ${unverified === 1 ? 'it has not' : 'neither has'} been refereed or independently checked, so ${unverified === 1 ? 'it does' : 'they do'} not change the status of the problems they address. ` : ''}
+      {shown} card{shown === 1 ? '' : 's'}: {proved} proved, {open} open, {unverified} unverified. {unverified ? `The unverified claim${unverified === 1 ? ' is one of' : 's are'} the OpenAI announcements of autumn 2026; ${unverified === 1 ? 'it has not' : unverified === 2 ? 'neither has' : 'none has'} been refereed or independently checked, so ${unverified === 1 ? 'it does' : 'they do'} not change the status of the problems they address. ` : ''}
       {age < 1 ? 'The newest card shown was checked this month' : `The newest card shown is about ${age} month${age === 1 ? '' : 's'} old`}; statuses like these date quickly.
     </DemoCallout>
   );
