@@ -76,7 +76,8 @@ export function DvirProof() {
     full.forEach((idx, i) => idx.forEach((j) => linesInDirection(dirs[i], q)[j].forEach((p) => out.add(p))));
     return out;
   }, [full, dirs, q]);
-  const violations = dirs.filter((d, i) => !isBad(d) && full[i].length > 0).length;
+  // With no vanishing polynomial the theorem says nothing, so nothing can violate it.
+  const violations = !P ? 0 : dirs.filter((d, i) => !isBad(d) && full[i].length > 0).length;
 
   const ref = useCanvas(
     (ctx, width, height) => {
