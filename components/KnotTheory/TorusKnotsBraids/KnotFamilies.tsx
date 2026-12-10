@@ -91,7 +91,15 @@ export function KnotFamilies() {
   const comps = componentCount(d);
   const isKnot = comps === 1;
   const n = d.x.length;
-  const id = useMemo(() => (isKnot && n <= MAX_VIEW && n > 0 ? identify(d, table) : null), [d, isKnot, n, table]);
+  const id = useMemo(() => {
+    if (!projection.clean || !isKnot || n === 0 || n > MAX_VIEW) return null;
+    try {
+      return identify(d, table);
+    } catch {
+      // A view the projection could not resolve cleanly: wait for the next one.
+      return null;
+    }
+  }, [projection.clean, d, isKnot, n, table]);
   const least = id && id.matches.length ? Math.min(...id.matches.map((m) => m.knot.crossings)) : 0;
   const matches = id ? id.matches.filter((m) => m.knot.crossings === least) : [];
   const liveDet = id ? determinantOf(id.alexander) : null;

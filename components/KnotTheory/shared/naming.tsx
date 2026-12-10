@@ -25,7 +25,13 @@ export function nameDiagram(d: Diagram | null, table: readonly KnotRecord[] = kn
   if (!d) return UNKNOWN;
   if (componentCount(d) !== 1) return { ...UNKNOWN, short: 'link', long: 'This picture has more than one component, so it is a link rather than a knot.' };
   if (d.x.length === 0) return { short: 'unknot', long: 'No crossings at all: a plain loop, the unknot.', record: null, mirror: false, unknot: true };
-  const id = identify(d, table);
+  let id;
+  try {
+    id = identify(d, table);
+  } catch {
+    // A projection with strands on top of each other is not a valid diagram.
+    return { ...UNKNOWN, long: 'This view has strands lying on top of each other. Turn the knot a little.' };
+  }
   if (id.unknotCandidate && id.alexander.length === 1) {
     return {
       short: 'unknot',
