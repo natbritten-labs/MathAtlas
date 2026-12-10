@@ -115,7 +115,7 @@ export default function WhereItStandsPage() {
             Fefferman’s 1971 proof that the ball multiplier is unbounded uses Besicovitch sets: rectangles arranged like a Perron tree defeat any Lᵖ bound for p ≠ 2.
             The same construction shows that Bochner–Riesz bounds, if true, force Kakeya sets to be large. Bourgain observed in 1991 that the restriction conjecture
             implies the Kakeya set conjecture: waves from small caps of the sphere travel along tubes, and a restriction estimate controls how much those tubes can
-            overlap. Local smoothing for the wave equation in turn implies Bochner–Riesz. The arrows from the Kakeya set conjecture lead to weaker statements:
+            overlap. Tao showed in 1999 that Bochner–Riesz implies restriction, and local smoothing for the wave equation implies Bochner–Riesz. The arrows from the Kakeya set conjecture lead to weaker statements:
             Minkowski dimension is never smaller than Hausdorff dimension, and the Nikodym conjecture follows from Kakeya. See{' '}
             <Link href="/kakeya-conjecture/kakeya-and-fourier-analysis" className={LINK}>
               Kakeya and Fourier Analysis

@@ -173,8 +173,8 @@ export function NikodymSets() {
           For every point p and each of the q + 1 directions, the checker tests whether the other q − 1 points of the line through p lie in N. The search starts
           from the whole plane, visits the points in a random order, and deletes each one whose removal keeps N Nikodym; it repeats this from {RESTARTS[q]} random
           orders and keeps the smallest result. It is a heuristic and need not find the true minimum (except for q = 3, where the tests confirm it by checking all
-          512 subsets). The Kakeya minimum q(q + 1)/2 + (q − 1)/2 for odd q has its lower bound from Faber (2006), with the extremal sets characterised by Blokhuis and
-          Mazzocca; the button builds one from the tangent lines of a parabola and a vertical line.
+          512 subsets). The Kakeya minimum q(q + 1)/2 + (q − 1)/2 for odd q was conjectured by Faber (2006) and proved by Blokhuis and Mazzocca, who also characterised the
+          extremal sets; the button builds one from the tangent lines of a parabola and a vertical line.
         </DemoNote>
       </DemoControls>
     </DemoFrame>
