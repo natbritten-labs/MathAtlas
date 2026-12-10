@@ -66,7 +66,7 @@ export default function WhereItStandsPage() {
             Wolfgang Haken showed in 1961 that the unknot can be recognised by an algorithm at all, by searching for a disc that the knot bounds. Joel Hass, Jeffrey
             Lagarias and Nicholas Pippenger showed in 1999 that such a disc can always be written down compactly enough to check quickly: unknot recognition is in{' '}
             <strong>NP</strong>. The reverse, a short proof that a knot is knotted, was announced by Ian Agol in 2002, proved by Greg Kuperberg in 2014 assuming the
-            generalised Riemann hypothesis, and proved outright by Marc Lackenby in 2021. So the problem lies in NP and co-NP, where few problems believed to be hard
+            generalised Riemann hypothesis, and proved outright by Marc Lackenby (posted in 2016, published in 2021). So the problem lies in NP and co-NP, where few problems believed to be hard
             are found.
           </p>
           <p>

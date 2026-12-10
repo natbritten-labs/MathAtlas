@@ -137,6 +137,6 @@ export const KNOT_THEORY_PAGES: LessonInfo[] = [
     shortTitle: 'Where It Stands',
     description:
       'A dated status board for December 2026: unknot recognition, whether Jones detects the unknot, slice-ribbon, unknotting numbers, tabulation records and what Khovanov and Floer homology detect',
-    demoCount: 3,
+    demoCount: 4,
   },
 ];

@@ -51,7 +51,7 @@ const ITEMS: Item[] = [
     year: 2021,
     date: '2014, 2021',
     status: 'proved',
-    source: 'Kuperberg, Advances in Mathematics 256 (2014), assuming GRH; Lackenby, Advances in Mathematics (2021), unconditionally',
+    source: 'Kuperberg, Advances in Mathematics 256 (2014), assuming GRH; Lackenby, Advances in Mathematics 387 (2021), unconditionally',
     body: () => (
       <>
         Ian Agol announced a proof in 2002 but did not publish it. Greg Kuperberg proved it assuming the generalised Riemann hypothesis; Marc Lackenby removed the
