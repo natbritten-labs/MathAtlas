@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { alexanderPolynomial, formatAlexander } from '@/lib/knots/alexander';
 import { jones } from '@/lib/knots/bracket';
@@ -12,7 +12,7 @@ import { simplify } from '@/lib/knots/moves';
 import { format } from '@/lib/knots/poly';
 import { projectCurves, viewRotation } from '@/lib/knots/project';
 import { signature } from '@/lib/knots/signature';
-import { diagramOf, findKnot } from '@/lib/knots/table';
+import { diagramOf, findKnot, knotsTo12 } from '@/lib/knots/table';
 import { UNKNOT_TEST_LIMIT } from '@/lib/knots/unknotting';
 import type { Vec3 } from '@/lib/knots/project';
 import { KnotViewer3D } from '../shared/KnotViewer3D';
@@ -82,7 +82,18 @@ interface Row {
 export function UnknotDetectors() {
   const [which, setWhich] = useState<Case>('goeritz');
   const [moves, setMoves] = useState(6);
-  const built = useMemo(() => build(which, moves), [which, moves]);
+  // The two 11-crossing knots live in the lazily loaded part of the table.
+  const [tableReady, setTableReady] = useState(() => findKnot('11n_34') !== undefined);
+  useEffect(() => {
+    let live = true;
+    knotsTo12().then(() => live && setTableReady(true));
+    return () => {
+      live = false;
+    };
+  }, []);
+  const waiting = (which === 'kt' || which === 'conway') && !tableReady;
+  const shown = waiting ? 'goeritz' : which;
+  const built = useMemo(() => build(shown, moves), [shown, moves]);
   const d = built.diagram;
   const n = d.x.length;
 
@@ -196,7 +207,9 @@ export function UnknotDetectors() {
           />
         )}
         <DemoCallout>
-          {built.trivial ? (
+          {waiting ? (
+            <>Loading the 11- and 12-crossing knots from the table…</>
+          ) : built.trivial ? (
             results.left > 0 && jonesTrivial && n <= UNKNOT_TEST_LIMIT ? (
               <>
                 Greedy simplification gets stuck at {results.left} crossings, so it proves nothing here, but the Jones polynomial is 1 on a diagram of {n} crossings,
