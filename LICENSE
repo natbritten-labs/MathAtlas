@@ -22,4 +22,6 @@ SOFTWARE.
 
 This license covers the source code. The narration scripts in `narrations/`
 and the narration audio are licensed separately under CC BY-NC 4.0; see
-LICENSE-CONTENT.
+LICENSE-CONTENT. The knot tables in `lib/knots/data/` are data from KnotInfo
+(C. Livingston and A. H. Moore, KnotInfo: Table of Knot Invariants,
+knotinfo.org), not covered by this license; cite KnotInfo if you reuse them.

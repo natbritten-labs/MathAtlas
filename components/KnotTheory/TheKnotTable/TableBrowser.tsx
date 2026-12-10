@@ -175,7 +175,7 @@ export function TableBrowser() {
             </>
           )}
         </DemoCallout>
-        <p className="text-xs text-muted-foreground">Data: KnotInfo (Livingston and Moore), knotinfo.org, retrieved 9 December 2026. Orange values are KnotInfo’s; cyan values are computed on this page.</p>
+        <p className="text-xs text-muted-foreground">Data: C. Livingston and A. H. Moore, <em>KnotInfo: Table of Knot Invariants</em>, knotinfo.org, accessed 9 December 2026. Orange values are KnotInfo’s; cyan values are computed on this page.</p>
       </DemoControls>
     </DemoFrame>
   );

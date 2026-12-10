@@ -1,18 +1,20 @@
 /**
  * The prime knots with 11 and 12 crossings, from KnotInfo (loaded on demand: it is large).
  *
- * Source: C. Livingston and A. H. Moore, KnotInfo: Table of Knot Invariants, knotinfo.org, retrieved
- * 9 December 2026, through the snapshot published as the Python package database_knotinfo 2026.12.7
- * (S. Oehms, github.com/soehms/database_knotinfo; data taken from the KnotInfo spreadsheet of that date).
- * KnotInfo asks to be cited as above and states no other licence terms. The values are KnotInfo's,
- * copied without change except that the Alexander polynomial's sign is normalised so that Δ(1) = 1.
+ * Source: C. Livingston and A. H. Moore, KnotInfo: Table of Knot Invariants, knotinfo.org, accessed
+ * 9 December 2026 (KnotInfo's spreadsheet of 7 December 2026, as packaged in database_knotinfo 2026.12.7
+ * by S. Oehms, github.com/soehms/database_knotinfo). KnotInfo asks to be cited as above and states no
+ * other terms. This file holds KnotInfo's data, not code, and is not covered by the repository's MIT
+ * licence. The values are KnotInfo's, copied without change except that the Alexander polynomial's sign
+ * is normalised so that Δ(1) = 1, only the first braid word is kept where KnotInfo lists several, and
+ * trailing spaces are trimmed.
  *
  * One knot per string, fields separated by "|" (parsed by parseKnotLine in ../table.ts):
  * name | PD code (crossings separated by ";") | braid word (the first, where KnotInfo lists several) | DT code | Alexander coefficients from t⁰ |
- * Jones polynomial "lowest power:coefficients" | Conway coefficients from z⁰ | determinant | signature |
+ * Jones polynomial "lowest power:coefficients" | Conway coefficients of z⁰, z², z⁴, … | determinant | signature |
  * genus | unknotting number | smooth 4-genus | hyperbolic volume | symmetry type | alternating |
  * braid index | bridge index | fibred | Ozsváth–Szabó τ | Rasmussen s | HOMFLY-PT vector (blank here when omitted).
- * A range such as "1-2" means KnotInfo gives only bounds. KnotInfo's conventions: the right-handed trefoil
+ * A range such as "[1-2]" means KnotInfo gives only bounds. KnotInfo's conventions: the right-handed trefoil
  * has signature −2 and Jones polynomial t + t³ − t⁴.
  */
 export const KNOTINFO_11_12: readonly string[] = [

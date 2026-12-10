@@ -10,8 +10,10 @@ import { goeritz, signatureFromSeifert } from '@/lib/knots/signature';
 import { braidClosure, braidSeifertMatrix } from '@/lib/knots/braids';
 
 /**
- * Every invariant bundled from KnotInfo is recomputed here from the knot's PD code (or braid word)
- * and compared, for all 2,977 prime knots up to 12 crossings.
+ * The computable invariants bundled from KnotInfo are recomputed here from the knot's PD code (or
+ * braid word) and compared: Jones, Alexander, Conway, determinant and signature for all 2,977 prime
+ * knots up to 12 crossings, HOMFLY-PT and 3-colourings to 10 crossings. Genus, unknotting number,
+ * 4-genus, volume, symmetry type and the other bundled values are KnotInfo's and are not recomputed.
  */
 let all: KnotRecord[] = [];
 beforeAll(async () => {
