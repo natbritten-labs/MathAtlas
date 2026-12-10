@@ -10,7 +10,8 @@ import type { Tube3 } from '@/lib/kakeya/tubes3d';
 /**
  * Tubes in ℝ³, drawn as translucent cylinders that the reader can orbit. The renderer, scene, camera
  * and controls are built once on mount; a new tube list (by identity) replaces only the tube group,
- * whose geometry is disposed. Rendering pauses while the canvas is off screen.
+ * whose geometry is disposed. Rendering waits until the canvas is near the screen (so a page with
+ * several viewers does not compile all their shaders on load) and pauses while it is off screen.
  */
 
 export interface TubeViewerProps {
@@ -71,13 +72,13 @@ export function TubeViewer3D({ tubes, radius, colours = 0xfbbf24, opacity = 0.35
       new THREE.LineBasicMaterial({ color: 0x475569, transparent: true, opacity: 0.4 })
     );
     scene.add(box);
-    const state = { renderer, scene, camera, controls, group: null as THREE.Group | null, visible: true, frame: 0 };
+    const hasObserver = typeof IntersectionObserver !== 'undefined';
+    const state = { renderer, scene, camera, controls, group: null as THREE.Group | null, visible: !hasObserver, frame: 0 };
     stateRef.current = state;
 
-    const io =
-      typeof IntersectionObserver !== 'undefined'
-        ? new IntersectionObserver((entries) => entries.forEach((e) => (state.visible = e.isIntersecting)))
-        : null;
+    const io = hasObserver
+      ? new IntersectionObserver((entries) => entries.forEach((e) => (state.visible = e.isIntersecting)), { rootMargin: '200px 0px' })
+      : null;
     io?.observe(mount);
     const tick = () => {
       state.frame = requestAnimationFrame(tick);
