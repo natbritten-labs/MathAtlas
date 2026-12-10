@@ -198,10 +198,10 @@ function StickyCallout({
     );
   return (
     <DemoCallout tone={sticky ? 'emerald' : 'rose'}>
-      At the finest scale both families look like about {fineS ? num(fineS.distinct, 2) : coarse * fine} tubes. Thickened to the fat tubes’ width, the sticky family
-      looks like {num(s.distinct, 2)} tubes and the other like {num(l.distinct, 2)}: sticky tubes merge into about {coarse} fat tubes, each holding a rescaled copy of the
-      same kind of family. Katz, Łaba and Tao showed that a Besicovitch set in ℝ³ of Minkowski dimension exactly 5/2 would give tubes that are sticky, plany and
-      grainy; Wang and Zahl settled the sticky case first, in 2022.
+      At the finest scale both families look like about {fineS ? Math.round(fineS.distinct) : coarse * fine} tubes (a little under the {coarse * fine} drawn, where
+      they overlap). Thickened to the fat tubes’ width, the sticky family looks like {num(s.distinct, 1)} tubes and the other like {num(l.distinct, 1)}: the sticky
+      tubes are merging towards {coarse} fat tubes, each holding a rescaled copy of the same kind of family. Katz, Łaba and Tao showed that a Besicovitch set in ℝ³
+      with Minkowski dimension near 5/2 would have tubes that are sticky, plany and grainy; Wang and Zahl settled the sticky case first, in 2022.
     </DemoCallout>
   );
 }
