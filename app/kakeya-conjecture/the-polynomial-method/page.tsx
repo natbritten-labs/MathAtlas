@@ -85,7 +85,7 @@ export default function ThePolynomialMethodPage() {
             have lower degree: a contradiction with minimality. The saddle shows why some care is needed, since many lines can lie on one low-degree surface.
           </p>
           <p>
-            Guth and Katz then introduced <strong>polynomial partitioning</strong>: a polynomial of degree D whose zero set cuts space into about D<sup>n</sup>
+            Guth and Katz then introduced <strong>polynomial partitioning</strong>: a polynomial of degree D whose zero set cuts space into about D<sup>n</sup>{' '}
             cells, each holding an equal share of the points or tubes. It gave their near-solution of Erdős’s distinct distances problem (Annals of Mathematics,
             2015). In the Kakeya
             problem, partitioning drives Guth and Zahl’s polynomial Wolff axioms in ℝ⁴ (2018) and the improved bounds of Hickman, Rogers and Zhang (2019) and Zahl
