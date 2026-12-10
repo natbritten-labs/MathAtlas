@@ -26,7 +26,6 @@ interface Entry {
   /** Plain-text name for screen readers. */
   text: string;
   where: React.ReactNode;
-  status: 'experiment' | 'prediction';
   /** Draw as this torus knot instead of the table diagram (a cleaner picture of the same knot). */
   torus?: [number, number];
 }
@@ -43,7 +42,6 @@ const ENTRIES: Entry[] = [
         closing the loop.
       </>
     ),
-    status: 'experiment',
     torus: [2, 3],
   },
   {
@@ -57,7 +55,6 @@ const ENTRIES: Entry[] = [
         reconnecting, as in the first demo.
       </>
     ),
-    status: 'experiment',
   },
   {
     id: 'plant',
@@ -65,27 +62,25 @@ const ENTRIES: Entry[] = [
     label: 'Plant protein',
     text: 'Plant protein',
     where: <>William Taylor reported a figure-eight knot in the folded chain of a plant protein (Nature, 2000).</>,
-    status: 'experiment',
   },
   {
     id: 'dehi',
     knot: '6_1',
     label: 'Enzyme DehI',
     text: 'Enzyme DehI',
-    where: <>The <Knot name="6_1" /> knot in the enzyme DehI, reported in 2010, is the most complex knot yet found in a protein structure determined by experiment.</>,
-    status: 'experiment',
+    where: <>The <Knot name="6_1" /> knot in the enzyme DehI was reported in 2010, from its crystal structure.</>,
   },
   {
     id: 'alphafold',
     knot: '7_1',
-    label: 'AlphaFold prediction',
-    text: 'AlphaFold prediction',
+    label: 'Smallest 7₁ protein',
+    text: 'Smallest seven-one protein knot',
     where: (
       <>
-        Brems and colleagues (2022) found a <Knot name="7_1" /> knot among protein structures predicted by AlphaFold. It is a prediction, not yet confirmed by experiment.
+        Brems and colleagues (2022) found a <Knot name="7_1" /> knot among protein structures predicted by AlphaFold. In 2023 Hsu and colleagues confirmed it by
+        X-ray crystallography and NMR in Q9PR55, an 89-residue bacterial protein: the most complex knot known in a protein.
       </>
     ),
-    status: 'prediction',
   },
   {
     id: 'leigh2020',
@@ -97,7 +92,6 @@ const ENTRIES: Entry[] = [
     ),
     text: 'Synthetic 7 4 knot',
     where: <>David Leigh’s group tied a <Knot name="7_4" /> molecular knot in 2020.</>,
-    status: 'experiment',
   },
   {
     id: 'leigh2017',
@@ -114,7 +108,6 @@ const ENTRIES: Entry[] = [
         braided round metal ions, then joined.
       </>
     ),
-    status: 'experiment',
     torus: [3, 4],
   },
 ];
@@ -145,23 +138,22 @@ export function KnotGallery() {
           draggable
           autoRotate
           height={340}
-          colours={[e.status === 'prediction' ? STRAND_HEX[3] : STRAND_HEX[0]]}
+          colours={[STRAND_HEX[0]]}
           ariaLabel={`The knot type of the example: ${e.text}`}
         />
         <div className="grid grid-cols-2 content-start gap-3 p-4">
-          <DemoStat value={<Knot name={e.knot} mirror={mirrored && chiral} />} label="Knot type" tone={e.status === 'prediction' ? 'violet' : 'cyan'} />
+          <DemoStat value={<Knot name={e.knot} mirror={mirrored && chiral} />} label="Knot type" tone="cyan" />
           <DemoStat value={record.crossings} label="Crossing number" />
           <DemoStat value={formatJones(V)} label="Jones polynomial" className="col-span-2" />
           <DemoStat value={chiral ? 'chiral' : 'amphicheiral'} label="Mirror image" tone={chiral ? 'rose' : 'emerald'} />
-          <DemoStat value={e.status === 'prediction' ? 'predicted' : 'observed'} label="Status" tone={e.status === 'prediction' ? 'violet' : 'orange'} />
         </div>
       </div>
       <DemoControls>
-        <OptionGroup aria-label="Example" options={ENTRIES.map((x) => ({ value: x.id, label: x.label, tone: x.status === 'prediction' ? 'violet' : undefined }))} value={id} onValueChange={setId} />
+        <OptionGroup aria-label="Example" options={ENTRIES.map((x) => ({ value: x.id, label: x.label }))} value={id} onValueChange={setId} />
         <ToggleButton pressed={mirrored} onPressedChange={setMirrored}>
           Mirror image
         </ToggleButton>
-        <DemoCallout tone={e.status === 'prediction' ? 'violet' : undefined}>
+        <DemoCallout>
           {e.where}{' '}
           {mirrored ? (
             chiral ? (
@@ -170,7 +162,7 @@ export function KnotGallery() {
                 gloves.
               </>
             ) : (
-              <>The mirror image has the same Jones polynomial, and in fact the figure-eight knot can be deformed into its mirror image: it has no handedness.</>
+              <>The mirror image has the same Jones polynomial, and the figure-eight knot can indeed be deformed into its mirror image: it has no handedness.</>
             )
           ) : (
             <>Turn on the mirror image to see whether this knot has a handedness.</>
@@ -178,7 +170,7 @@ export function KnotGallery() {
         </DemoCallout>
         <DemoNote>
           Each example is drawn as its knot type, not as the real molecule or protein chain. Invariants are computed here from KnotInfo’s diagram (Livingston and
-          Moore). Violet marks a prediction that has not been confirmed by experiment.
+          Moore).
         </DemoNote>
       </DemoControls>
     </DemoFrame>

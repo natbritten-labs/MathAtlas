@@ -96,7 +96,7 @@ export const KNOT_THEORY_PAGES: LessonInfo[] = [
     title: 'The Knot Group',
     shortTitle: 'Knot Group',
     description:
-      'Read the Wirtinger presentation off the diagram, then count the ways to send it into S₃, S₄ and A₅: a strong invariant that is quick to compute',
+      'Read the Wirtinger presentation off the diagram, then count the ways to send it into five small permutation groups: a strong invariant that is quick to compute',
     demoCount: 3,
   },
   {

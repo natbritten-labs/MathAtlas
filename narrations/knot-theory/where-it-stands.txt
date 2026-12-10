@@ -1,6 +1,6 @@
 This page is a status board for knot theory, dated December 2026. Each card gives a result, its source and its date. Emerald cards are proved. Violet cards are either open problems or claims that referees have not yet checked.
 
-Start with the oldest question of all: given a tangled loop, is it really knotted? We know a short proof of unknottedness always exists, and Marc Lackenby proved that a short proof of knottedness always exists too. So the problem sits in N P and co N P. In 2021 he announced a much faster algorithm, but no full paper has appeared, so that card stays violet.
+Start with the oldest question of all: given a tangled loop, is it really knotted? We know a short proof of unknottedness always exists, and Marc Lackenby proved that a short proof of knottedness always exists too. So the problem sits in N P and co N P. In 2021 he announced a much faster algorithm. The first part of the write-up appeared in November 2026, but the proof of its speed has not, so that card stays violet.
 
 The first demo runs every test this page can compute on one diagram. Try Goeritz's unknot. Simple untangling gets stuck, so it proves nothing. But the Jones polynomial comes out as exactly one, and every knot up to twenty-four crossings has been checked, so this diagram must be the unknot. Now pick the Kinoshita Terasaka knot. Its Alexander polynomial is one, just like the unknot's, yet the Jones polynomial shows it is knotted. Whether the Jones polynomial always sees a knot is still open. Khovanov homology, a richer version of it, is proved to.
 

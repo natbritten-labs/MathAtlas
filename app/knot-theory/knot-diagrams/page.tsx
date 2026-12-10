@@ -97,7 +97,7 @@ export default function KnotDiagramsPage() {
             <Link href="/knot-theory/linking-number" className={LINK}>
               Linking Number
             </Link>
-            . The writhe also comes back as a correction term: the Kauffman bracket changes under kinks, and multiplying it by a power of the writhe is exactly
+            . The writhe also serves as a correction term: the Kauffman bracket changes under kinks, and multiplying it by a power of the writhe is exactly
             what turns it into the Jones polynomial.
           </p>
         </DeepDive>

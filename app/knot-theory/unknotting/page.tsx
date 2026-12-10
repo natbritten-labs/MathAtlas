@@ -102,7 +102,7 @@ export default function UnknottingPage() {
           <p>
             Recent attacks use computers to hunt for short unknotting sequences across many diagrams. Applebaum and coauthors (arXiv 2409.09032, 2024) trained
             reinforcement-learning agents to do this and reported settling 43 knots with up to 12 crossings, but those results assumed that unknotting numbers add under
-            connected sum, which the next demo shows can fail.
+            connected sum, which can fail (see the demo Three Plus Three Is Not Always Six).
           </p>
         </DeepDive>
       </section>
@@ -126,13 +126,13 @@ export default function UnknottingPage() {
             Unknotting a connected sum one half at a time always works, so u(K₁ # K₂) ≤ u(K₁) + u(K₂). Whether equality always holds was Problem 1.69(B) on
             Kirby’s list of problems in low-dimensional topology. On 30 June 2025 Mark Brittenham and Susan Hermiller posted “Unknotting number is not additive
             under connected sum” (arXiv 2506.24088), with K = <Knot name="7_1" />, the torus knot T(2, 7), and its mirror image: each has unknotting number 3, but
-            their sum can be untied in five changes. The paper has been accepted for publication in the Annals of Mathematics.
+            their sum can be untied in five changes. The paper was published in the Annals of Mathematics in 2026 (volume 204, pages 795–817).
           </p>
           <p>
             The search in the demo proves that the five changes cannot be made on the obvious diagram: there, each half must be untied separately and needs its
             own three. They exist only on another diagram of the same knot, with more crossings. The signature cannot see the difference: it adds, and the halves
             have signatures −6 and +6. For the same-handed sum it adds to −12, which forces six, so there additivity holds. The exact unknotting number of{' '}
-            <Knot name="7_1" /> # mirror <Knot name="7_1" /> is still unknown: the paper shows it is at most 5.
+            <Knot name="7_1" /> # mirror <Knot name="7_1" /> is still unknown: it is at least 2 and, by the paper, at most 5.
           </p>
         </DeepDive>
       </section>

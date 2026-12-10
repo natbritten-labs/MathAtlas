@@ -66,7 +66,7 @@ const ITEMS: Item[] = [
     year: 2021,
     date: 'February 2021',
     status: 'unrefereed',
-    source: 'Lackenby, announced February 2021; no full paper public as of December 2026',
+    source: 'Lackenby, announced February 2021; first part of the write-up posted November 2026, without the quasi-polynomial bound',
     body: () => (
       <>
         An algorithm running in quasi-polynomial time, between polynomial and exponential, was announced. Without a written proof it cannot be checked, so it
@@ -150,7 +150,7 @@ const ITEMS: Item[] = [
     year: 2025,
     date: '30 June 2025',
     status: 'proved',
-    source: 'Brittenham and Hermiller, arXiv 2506.24088, accepted for publication in the Annals of Mathematics; follow-up arXiv 2601.18757 (January 2026)',
+    source: 'Brittenham and Hermiller, Annals of Mathematics 204 (2026) 795–817 (arXiv 2506.24088); follow-up arXiv 2601.18757 (January 2026)',
     body: () => (
       <>
         <Knot name="7_1" /> has unknotting number 3, but <Knot name="7_1" /> joined to its mirror image can be unknotted with 5 changes, not 6. The exact value for

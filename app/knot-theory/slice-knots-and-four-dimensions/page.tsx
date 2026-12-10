@@ -54,7 +54,7 @@ export default function SliceKnotsPage() {
             saddle.
           </p>
           <p>
-            A disc whose film, read from the knot inwards, has saddles and births but no deaths is a <strong>ribbon disc</strong>, and its knot is a ribbon knot.
+            A disc whose film, read outwards from the centre of the ball to the knot, has births and saddles but no deaths is a <strong>ribbon disc</strong>, and its knot is a ribbon knot.
             Every ribbon knot is slice by definition. Ralph Fox asked in 1962 whether every slice knot is ribbon, and this <strong>slice-ribbon conjecture</strong>{' '}
             is still open. A preprint by Oliveira-Smith (arXiv 2603.23717, 24 March 2026, not yet refereed) reports that an 18-crossing knot, 18nh00000601, is
             slice although it is not known to be ribbon. If it is confirmed and the knot is also shown not to be ribbon, the conjecture is false; for now it is a
@@ -95,7 +95,7 @@ export default function SliceKnotsPage() {
           <p>
             All of these tests are blind to some non-slice knots. In the other direction, Michael Freedman’s work in the early 1980s implies that every knot with
             Alexander polynomial 1 bounds a disc that is continuous but not necessarily smooth: it is <strong>topologically slice</strong>. Such knots pass every
-            test built from the Alexander polynomial, and the difference between the smooth and the topological answer is one of the signatures of dimension four.
+            test built from the Alexander polynomial, and the difference between the smooth and the topological answer is one of the features peculiar to dimension four.
           </p>
         </DeepDive>
       </section>

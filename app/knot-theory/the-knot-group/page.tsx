@@ -113,9 +113,10 @@ export default function KnotGroupPage() {
         </ClientOnly>
         <DeepDive title="Two kinds of invariant" accentColor="cyan">
           <p>
-            The Alexander and Jones polynomials together separate all but three pairs of knots to 10 crossings: <Knot name="8_16" /> and <Knot name="10_156" />,{' '}
+            Compared up to mirror image, the Alexander and Jones polynomials together separate all but five pairs of knots to 10 crossings:{' '}
+            <Knot name="5_1" /> and <Knot name="10_132" />, <Knot name="8_8" /> and <Knot name="10_129" />, <Knot name="8_16" /> and <Knot name="10_156" />,{' '}
             <Knot name="10_25" /> and <Knot name="10_56" />, and <Knot name="10_40" /> and <Knot name="10_103" />. The counts of maps into the five groups split all
-            three, and the counts together with either polynomial alone tell every knot in the table from every other. On their own the counts are much coarser,
+            five, and the counts together with either polynomial alone tell every knot in the table from every other. On their own the counts are much coarser,
             because a group with few elements cannot see much of an infinite group.
           </p>
           <p>

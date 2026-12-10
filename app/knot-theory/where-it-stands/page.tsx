@@ -70,8 +70,8 @@ export default function WhereItStandsPage() {
             are found.
           </p>
           <p>
-            In February 2021 Lackenby announced an algorithm that runs in quasi-polynomial time. As of December 2026 no full paper has appeared, so this is recorded
-            as unverified. A polynomial-time algorithm is not known. For the complexity classes themselves, see{' '}
+            In February 2021 Lackenby announced an algorithm that runs in quasi-polynomial time. In November 2026 he posted the first part of the write-up, a new
+            algorithm built on hierarchies of surfaces, but the quasi-polynomial running time has not yet appeared in a public paper, so it is recorded as unverified. A polynomial-time algorithm is not known. For the complexity classes themselves, see{' '}
             <ModuleLink href="/computational-complexity">Computational Complexity</ModuleLink>, and for the generalised Riemann hypothesis, see{' '}
             <ModuleLink href="/riemann-hypothesis">Riemann Hypothesis</ModuleLink>.
           </p>

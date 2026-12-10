@@ -4,4 +4,4 @@ The first demo reads this group straight off a diagram. Each arc, the stretch of
 
 Groups like these are hard to compare head on. So the second demo counts something simpler: the ways of sending each arc to a permutation of a few objects so that every relation holds. Pick two knots, and the table shows the counts into five groups of permutations, called S three, A four, S four, A five and S five. If any count differs, the knots are different. Try eight sixteen and ten one hundred and fifty-six, which share their Alexander, Jones and HOMFLY-PT polynomials, yet differ at A five. The search has a budget; lower it, and counts that run out of steps turn violet and are shown only as lower bounds.
 
-The last demo sorts the whole table to ten crossings. Switch on the Alexander and Jones polynomials and three pairs of knots are left together. Add the counts of maps, and every knot stands on its own.
+The last demo sorts the whole table to ten crossings. Switch on the Alexander and Jones polynomials and five pairs of knots are left together. Add the counts of maps, and every knot stands on its own.

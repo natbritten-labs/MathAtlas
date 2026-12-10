@@ -126,7 +126,7 @@ export default function WhatIsAKnotPage() {
         </ClientOnly>
         <DeepDive title="Vortex atoms and the first knot tables" accentColor="cyan">
           <p>
-            Knot theory as a subject began with a wrong idea in physics. In 1867 William Thomson, later Lord Kelvin, proposed that atoms are knotted vortex tubes in
+            Gauss and Listing had studied knots, but the first knot tables began with a wrong idea in physics. In 1867 William Thomson, later Lord Kelvin, proposed that atoms are knotted vortex tubes in
             the ether, with each chemical element a different knot. If that were so, a table of knots would be a table of the elements, and Peter Guthrie Tait set
             out to make one. From 1876 to 1885 he, Thomas Kirkman and later Charles Little listed knots by their number of crossings, by hand, and Little’s census of
             knots with ten crossings was finished in 1899.
@@ -134,7 +134,7 @@ export default function WhatIsAKnotPage() {
           <p>
             The ether theory collapsed, but the tables survived, and they raised the questions that made knot theory mathematics: how do you prove that two knots
             are different, and that a knot is not the unknot? Max Dehn proved in 1914 that the trefoil is not the same as its mirror image. The tools that followed,
-            from Alexander’s polynomial of 1928 onward, are the subject of the rest of this module. The changing of crossings in this demo comes back in{' '}
+            from Alexander’s polynomial of 1928 onward, are what this module is about. Changing crossings, as in this demo, is the subject of{' '}
             <Link href="/knot-theory/unknotting" className={LINK}>
               Unknotting
             </Link>

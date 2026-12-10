@@ -96,8 +96,8 @@ export default function ReidemeisterMovesPage() {
           </p>
           <p>
             Burton and his coauthors counted moves on the sphere rather than in the plane, which is how this demo works too: a strand may pass round the back of
-            the picture. On the sphere both diagrams need only one extra crossing, as the search here finds. By an exhaustive computer search they found a
-            28-crossing unknot diagram that needs three extra crossings, and they believe the number needed has no upper bound. They also quote Lackenby’s theorem
+            the picture. On the sphere both diagrams need only one extra crossing, as the search here finds. They also built a
+            28-crossing unknot diagram and proved, by an exhaustive computer search, that it needs three extra crossings, and they believe the number needed has no upper bound. They also quote Lackenby’s theorem
             that every unknot diagram can be untangled with a number of moves bounded by a polynomial in its crossing number, never passing more than a constant
             times the square of that number.
           </p>
@@ -130,7 +130,7 @@ export default function ReidemeisterMovesPage() {
           <p>
             The simplifier here never lets the crossing count rise. It removes every kink and bigon it can find, and when none is left it slides triangles by move
             III, preferring slides that open up a removal, up to a fixed budget. Most random knots shrink all the way to the crossing number of their knot, which is
-            why programs that work with knots start with moves like these. A few stall, and from the previous demo you know why: some diagrams need to grow first.
+            why programs that work with knots start with moves like these. A few stall, for the reason An Unknot That Must Get Worse shows: some diagrams need to grow first.
           </p>
           <p>
             A stalled diagram is not a proof of anything. When the table says a stalled diagram is a knot with fewer crossings, it is matching invariants, and matching invariants is evidence, not proof, that two diagrams show the same knot. The reverse is

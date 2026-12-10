@@ -99,7 +99,7 @@ export function UnknotDetectors() {
       result: results.left === 0 ? `reaches 0 crossings` : `stuck at ${results.left} crossings`,
       verdict: results.left === 0 ? 'unknot' : 'silent',
       verdictText: results.left === 0 ? 'unknot, with a certificate' : 'says nothing',
-      status: 'A certificate exists for every unknot and can be checked quickly: unknot recognition is in NP (1999)',
+      status: 'Every unknot diagram simplifies in polynomially many moves (Lackenby 2015), so a move sequence is a quick certificate; unknot recognition was shown to be in NP in 1999',
       statusOpen: false,
       computed: true,
     },

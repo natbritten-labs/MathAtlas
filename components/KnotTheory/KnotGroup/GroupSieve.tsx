@@ -18,6 +18,13 @@ import { GroupName } from './CountingMaps';
 type Key = 'det' | 'alexander' | 'jones' | `g${number}`;
 
 const KNOTS = knotsTo10().filter((k) => k.crossings > 0);
+
+/** The Jones polynomial as a key that is the same for a knot and its mirror image (t ↦ 1/t). */
+function jonesKey({ low, c }: { low: number; c: readonly number[] }): string {
+  const own = `${low}:${c.join(',')}`;
+  const mirror = `${-(low + c.length - 1)}:${[...c].reverse().join(',')}`;
+  return own < mirror ? own : mirror;
+}
 const BATCH = 12;
 
 export function GroupSieve() {
@@ -48,7 +55,7 @@ export function GroupSieve() {
   const keyFns: { id: Key; label: React.ReactNode; f: (i: number) => string }[] = [
     { id: 'det', label: 'Determinant', f: (i) => String(KNOTS[i].determinant) },
     { id: 'alexander', label: 'Alexander Δ', f: (i) => KNOTS[i].alexander.join(',') },
-    { id: 'jones', label: 'Jones V', f: (i) => `${KNOTS[i].jones.low}:${KNOTS[i].jones.c.join(',')}` },
+    { id: 'jones', label: 'Jones V', f: (i) => jonesKey(KNOTS[i].jones) },
     ...GROUPS.map((G, g) => ({
       id: `g${g}` as Key,
       label: (

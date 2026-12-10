@@ -24,7 +24,7 @@ export default function KnotsInNaturePage() {
     <KnotTheoryPageLayout slug="knots-in-nature">
       <PageHeader title="Knots in Nature" theme="cyan">
         <p>
-          Knot theory began as a theory of atoms that turned out to be wrong, but knots turned up in nature anyway. Long molecules such as DNA tangle and knot,
+          The first knot tables grew out of a theory of atoms that turned out to be wrong, but knots turned up in nature anyway. Long molecules such as DNA tangle and knot,
           and cells keep enzymes whose job is to untie them. Some proteins fold into knots. Vortex loops in water can be tied in knots and then untie themselves.
           And since 1989 chemists have tied knots on purpose, one molecule at a time. In every case the questions are the ones of this module: which knot is it,
           and what does it take to change it?
@@ -123,8 +123,9 @@ export default function KnotsInNaturePage() {
           </p>
           <p>
             Proteins are chains that fold themselves, and a few fold into knots. William Taylor found a figure-eight knot in a plant protein in 2000 (Nature 406).
-            The most complex protein knot confirmed by an experimental structure is a <Knot name="6_1" /> in the enzyme DehI (2010). Brems and colleagues (2022)
-            searched AlphaFold’s predicted structures and found a <Knot name="7_1" />, which has not been confirmed by experiment. Proteins are open chains, so
+            A <Knot name="6_1" /> turned up in the enzyme DehI in 2010. Brems and colleagues (2022) searched AlphaFold’s predicted structures and found a{' '}
+            <Knot name="7_1" />, and in 2023 Hsu and colleagues confirmed it by X-ray crystallography and NMR in Q9PR55, an 89-residue bacterial protein (Journal
+            of Biological Chemistry 300). It is the most complex protein knot known. Proteins are open chains, so
             deciding their knot type means closing the ends off in a sensible way first.
           </p>
         </DeepDive>
@@ -136,7 +137,7 @@ export default function KnotsInNaturePage() {
           <li>Vortex knots in water untie by reconnection: a smoothing, which can split one loop into two.</li>
           <li>Long random loops are usually knotted, and the simplest knots are the commonest; this is a theorem for lattice loops.</li>
           <li>
-            Proteins fold into knots up to <Knot name="6_1" /> in confirmed structures; chemists have tied molecular knots including <Knot name="8_19" />.
+            Proteins fold into knots up to <Knot name="7_1" /> in confirmed structures; chemists have tied molecular knots including <Knot name="8_19" />.
           </li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">

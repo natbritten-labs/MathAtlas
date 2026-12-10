@@ -88,7 +88,7 @@ export default function HyperbolicKnotsPage() {
           </p>
           <p>
             For two tetrahedra to fit round an edge of the glued space, the angles meeting there must add to 360°. Any choice of angles satisfying those conditions
-            is an <strong>angle structure</strong>. Andrew Casson and Igor Rivin (Annals of Mathematics, 1994) found that the total volume is a concave function on
+            is an <strong>angle structure</strong>. Andrew Casson and, independently, Igor Rivin (Annals of Mathematics, 1994) found that the total volume is a concave function on
             angle structures, and that its maximum, when it lies inside, is the complete hyperbolic structure. For the figure-eight both tetrahedra are regular, and the
             volume is 2.0298832…, which is what KnotInfo lists for <Knot name="4_1" />. The same gluing, solved instead through complex shape parameters, is built
             step by step in <ModuleLink href="/poincare-conjecture/geometrisation-in-action">Geometrisation in Action</ModuleLink>. Chun Cao and Robert Meyerhoff
