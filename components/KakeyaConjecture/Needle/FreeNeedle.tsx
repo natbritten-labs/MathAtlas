@@ -83,8 +83,13 @@ export function FreeNeedle() {
       segment(ctx, view, a, b, INK.needle, 4);
       disc(ctx, view.x(a[0]), view.y(a[1]), 6, INK.accent);
       disc(ctx, view.x(b[0]), view.y(b[1]), 7, '#f8fafc');
+      // A ring marks the middle, where the needle can be grabbed to slide it.
       const m: Point = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-      disc(ctx, view.x(m[0]), view.y(m[1]), 3.5, INK.background);
+      ctx.strokeStyle = '#f8fafc';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(view.x(m[0]), view.y(m[1]), 5, 0, 2 * Math.PI);
+      ctx.stroke();
     },
     [raster.current.count, needle.current]
   );
