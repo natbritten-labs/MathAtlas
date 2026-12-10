@@ -17,6 +17,7 @@
 import { INK as BASE_INK } from '@/components/Complexity/shared/canvas';
 
 export {
+  FONT,
   disc,
   drawAxes,
   drawCurve,
@@ -101,6 +102,26 @@ export function makeView(width: number, height: number, [x0, x1]: [number, numbe
   };
 }
 
+/**
+ * Whether any part of a polygon's bounding box lands on the canvas. Use it to skip shapes that are
+ * far off screen (a zoomed-in view of a long motion), which are slow to draw for no visible gain.
+ */
+export function polygonOnCanvas(ctx: CanvasRenderingContext2D, view: View, pts: readonly (readonly [number, number])[]): boolean {
+  let x0 = Infinity;
+  let x1 = -Infinity;
+  let y0 = Infinity;
+  let y1 = -Infinity;
+  for (const [wx, wy] of pts) {
+    const px = view.x(wx);
+    const py = view.y(wy);
+    x0 = Math.min(x0, px);
+    x1 = Math.max(x1, px);
+    y0 = Math.min(y0, py);
+    y1 = Math.max(y1, py);
+  }
+  return x1 >= 0 && x0 <= ctx.canvas.width && y1 >= 0 && y0 <= ctx.canvas.height;
+}
+
 /** Trace a polygon given in world coordinates (call fill or stroke afterwards). */
 export function tracePolygon(ctx: CanvasRenderingContext2D, view: View, pts: readonly (readonly [number, number])[]) {
   ctx.beginPath();
@@ -124,8 +145,38 @@ export function segment(
   ctx.lineCap = 'round';
   ctx.setLineDash(dash);
   ctx.beginPath();
-  ctx.moveTo(view.x(a[0]), view.y(a[1]));
-  ctx.lineTo(view.x(b[0]), view.y(b[1]));
-  ctx.stroke();
+  // Clip to the canvas first: a dashed line thousands of canvas-widths long (a zoomed-in close-up of a
+  // long excursion) would otherwise make the browser lay out every dash, and can stall the page.
+  const clipped = clipToBox(view.x(a[0]), view.y(a[1]), view.x(b[0]), view.y(b[1]), -16, -16, ctx.canvas.width + 16, ctx.canvas.height + 16);
+  if (clipped) {
+    ctx.moveTo(clipped[0], clipped[1]);
+    ctx.lineTo(clipped[2], clipped[3]);
+    ctx.stroke();
+  }
   ctx.restore();
+}
+
+/** Liang–Barsky: the part of the segment (x0, y0)–(x1, y1) inside the box, or null if none. */
+function clipToBox(x0: number, y0: number, x1: number, y1: number, left: number, top: number, right: number, bottom: number): [number, number, number, number] | null {
+  if (![x0, y0, x1, y1].every(Number.isFinite)) return null;
+  const dx = x1 - x0;
+  const dy = y1 - y0;
+  let t0 = 0;
+  let t1 = 1;
+  for (const [p, q] of [
+    [-dx, x0 - left],
+    [dx, right - x0],
+    [-dy, y0 - top],
+    [dy, bottom - y0],
+  ]) {
+    if (p === 0) {
+      if (q < 0) return null;
+    } else {
+      const r = q / p;
+      if (p < 0) t0 = Math.max(t0, r);
+      else t1 = Math.min(t1, r);
+      if (t0 > t1) return null;
+    }
+  }
+  return [x0 + t0 * dx, y0 + t0 * dy, x0 + t1 * dx, y0 + t1 * dy];
 }

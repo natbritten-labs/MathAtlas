@@ -145,7 +145,7 @@ export function AreaVsReach() {
         <Legend>
           {rows.map((r, i) => (
             <Key key={r.k} colour={heat(0.25 + (0.75 * i) / Math.max(1, DEPTHS.length - 1))}>
-              k = {r.k}: floor {fixed(r.trees, 3)}
+              <span>k = {r.k}: floor {fixed(r.trees, 3)}</span>
             </Key>
           ))}
         </Legend>

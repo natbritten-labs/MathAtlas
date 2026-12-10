@@ -5,7 +5,7 @@ import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat,
 import { Key, Legend } from '@/components/Mechanics/Rotation/shared';
 import type { Point } from '@/lib/kakeya/geometry';
 import { type PalJoinPlan, palJoin, phaseTimes, poseAt, sectorPolygon } from '@/lib/kakeya/joins';
-import { INK, disc, drawAxes, drawCurve, label, makePlot, makeView, segment, superscript, tracePolygon, useAnimationLoop, useCanvas, type View } from '../shared/canvas';
+import { INK, disc, polygonOnCanvas, drawAxes, drawCurve, label, makePlot, makeView, segment, superscript, tracePolygon, useAnimationLoop, useCanvas, type View } from '../shared/canvas';
 import { fixed, num } from '../shared/format';
 
 /**
@@ -55,7 +55,11 @@ export function PalJoinDemo() {
         const f = Math.max(0, Math.min(1, (time - t0) / Math.max(1e-9, t1 - t0)));
         sec = { ...s, to: s.from + f * (s.to - s.from) };
       }
-      tracePolygon(ctx, view, sectorPolygon(sec, 40));
+      const poly = sectorPolygon(sec, 40);
+      // Skip sectors that lie wholly off this canvas: in a close-up the other end of a long
+      // excursion is millions of pixels away, and drawing it there is slow for no visible gain.
+      if (!polygonOnCanvas(ctx, view, poly)) return;
+      tracePolygon(ctx, view, poly);
       ctx.fillStyle = INK.areaSoft;
       ctx.fill();
       ctx.strokeStyle = INK.area;

@@ -5,7 +5,7 @@ import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat,
 import { Key, Legend } from '@/components/Mechanics/Rotation/shared';
 import { defaultAlpha, twoTreeCover } from '@/lib/kakeya/besicovitch';
 import { motionPolygons, phaseTimes, poseAt, sectorPolygon, treeMotion } from '@/lib/kakeya/joins';
-import { INK, disc, label, makeView, segment, tracePolygon, useAnimationLoop, useCanvas } from '../shared/canvas';
+import { INK, disc, label, polygonOnCanvas, makeView, segment, tracePolygon, useAnimationLoop, useCanvas } from '../shared/canvas';
 import { degrees, fixed, num, percent } from '../shared/format';
 import { useUnionArea } from '../Besicovitch/useUnionArea';
 
@@ -95,7 +95,10 @@ export function TreeTurn() {
       });
       motion.joins.slice(0, joinsDone).forEach((j) =>
         j.sectors.forEach((s) => {
-          tracePolygon(ctx, view, sectorPolygon(s, 12));
+          // The far end of a long join is off this canvas in the trees view; skip it.
+          const poly = sectorPolygon(s, 12);
+          if (!polygonOnCanvas(ctx, view, poly)) return;
+          tracePolygon(ctx, view, poly);
           ctx.fill();
         })
       );
