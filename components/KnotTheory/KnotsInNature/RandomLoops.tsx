@@ -93,7 +93,7 @@ export function RandomLoops() {
   const example = cur.examples[pick];
   const curves = useMemo(() => (example ? fitCurves([example.curve]) : null), [example]);
 
-  const W = 340, H = 170, L = 34, B = 24;
+  const W = 340, H = 182, L = 34, B = 36;
   const xs = (i: number) => L + (i / (LENGTHS.length - 1)) * (W - L - 10);
   const ys = (p: number) => H - B - p * (H - B - 24);
 
@@ -123,12 +123,12 @@ export function RandomLoops() {
               );
             })}
             {LENGTHS.map((n, i) => (
-              <text key={n} x={xs(i)} y={H - 8} fontSize={9} fill={INK.dim} textAnchor="middle">
+              <text key={n} x={xs(i)} y={H - B + 13} fontSize={9} fill={INK.dim} textAnchor="middle">
                 {n}
               </text>
             ))}
-            <text x={W - 10} y={H} fontSize={9} fill={INK.dim} textAnchor="end">
-              edges
+            <text x={(L + W - 10) / 2} y={H - 4} fontSize={9} fill={INK.dim} textAnchor="middle">
+              edges in each loop
             </text>
             <text x={L + 4} y={12} fontSize={9} fill={INK.dim}>
               knotted (bars: ±2 standard errors)
