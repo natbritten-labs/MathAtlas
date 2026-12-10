@@ -24,6 +24,8 @@ const START: Needle = [
 type Grab = { kind: 'head' | 'tail' | 'body'; offset: Point } | null;
 
 const clampBox = (v: number) => Math.max(BOX.x0 + 0.02, Math.min(BOX.x0 + BOX.size - 0.02, v));
+// The sweep raster only measures inside the box, so every position of the needle must stay in it.
+const inBox = ([x, y]: Point) => x >= BOX.x0 && x <= BOX.x0 + BOX.size && y >= BOX.y0 && y <= BOX.y0 + BOX.size;
 
 function distToSegment(p: Point, [a, b]: Needle): number {
   const dx = b[0] - a[0];
@@ -47,11 +49,13 @@ export function FreeNeedle() {
   const redraw = () => setTick((t) => (t + 1) % 1_000_000);
   const viewRef = useRef<ReturnType<typeof makeView> | null>(null);
 
-  const move = (next: Needle) => {
-    if (!next.every(([x, y]) => Number.isFinite(x) && Number.isFinite(y))) return;
+  const move = (next: Needle): boolean => {
+    if (!next.every(([x, y]) => Number.isFinite(x) && Number.isFinite(y))) return false;
+    if (!next.every(inBox)) return false;
     raster.current.moveTo(next);
     needle.current = next;
     redraw();
+    return true;
   };
 
   useAnimationLoop((dt) => {
@@ -63,9 +67,10 @@ export function FreeNeedle() {
     const c = Math.cos(step);
     const sn = Math.sin(step);
     const rot = ([x, y]: Point): Point => [m[0] + c * (x - m[0]) - sn * (y - m[1]), m[1] + sn * (x - m[0]) + c * (y - m[1])];
-    move([rot(a), rot(b)]);
+    const moved = move([rot(a), rot(b)]);
     s.left -= step;
-    if (s.left <= 1e-9) {
+    // A spin that would carry an end out of the box stops where it is rather than leaving the raster.
+    if (!moved || s.left <= 1e-9) {
       spin.current = null;
       setSpinning(false);
     }
@@ -125,7 +130,10 @@ export function FreeNeedle() {
     const [a, b] = needle.current;
     if (g.kind === 'body') {
       const half: Point = [(b[0] - a[0]) / 2, (b[1] - a[1]) / 2];
-      const m: Point = [clampBox(p[0] - g.offset[0]), clampBox(p[1] - g.offset[1])];
+      const m: Point = [
+        Math.max(BOX.x0 + Math.abs(half[0]), Math.min(BOX.x0 + BOX.size - Math.abs(half[0]), clampBox(p[0] - g.offset[0]))),
+        Math.max(BOX.y0 + Math.abs(half[1]), Math.min(BOX.y0 + BOX.size - Math.abs(half[1]), clampBox(p[1] - g.offset[1]))),
+      ];
       move([
         [m[0] - half[0], m[1] - half[1]],
         [m[0] + half[0], m[1] + half[1]],
