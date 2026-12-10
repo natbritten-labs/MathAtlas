@@ -145,8 +145,8 @@ export function BraidBuilder() {
         <DemoCallout>
           {word.length === 0 ? (
             <>
-              No letters yet: the closure is {strands} separate round loops. Click a generator to cross two neighbouring strands; σ_i puts the strand in position
-              i over the one below it, and σ_i^(−1) puts it under.
+              No letters yet: the closure is {strands} separate round loops. Click a generator to cross two neighbouring strands; σ<sub>i</sub> puts the strand in
+              position i over the one below it, and σ<sub>i</sub><sup>−1</sup> puts it under.
             </>
           ) : comps > 1 ? (
             <>
