@@ -52,7 +52,7 @@ const ENTRIES: Entry[] = [
     where: (
       <>
         Dustin Kleckner and William Irvine (Nature Physics, 2013) made trefoil-shaped vortex loops in water with 3D-printed hydrofoils. They untied themselves by
-        reconnecting, as in the first demo.
+        reconnecting, as in Pass Through or Reconnect.
       </>
     ),
   },

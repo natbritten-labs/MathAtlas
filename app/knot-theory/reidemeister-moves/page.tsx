@@ -119,7 +119,7 @@ export default function ReidemeisterMovesPage() {
           description={
             <p>
               Throw random points into a ball, join them up into a closed polygon, and look at its shadow: a random knot with dozens of crossings. The greedy
-              simplifier from the first demo then does what it can, and the result is looked up in the table.
+              simplifier from The Three Moves then does what it can, and the result is looked up in the table.
             </p>
           }
         />

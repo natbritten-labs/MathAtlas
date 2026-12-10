@@ -111,11 +111,11 @@ export function SimplifierRecord() {
             <>
               This one started with {trial.start.x.length} crossings and the simplifier stopped at {trial.end.x.length}.{' '}
               {trial.unknot ? (
-                <>But its Jones and Alexander polynomials are both 1, the values of the unknot, and no other knot with both equal to 1 is known: an unknot stuck with crossings no single move removes.</>
+                <>But its Jones and Alexander polynomials are both 1, the values of the unknot, and no other knot with both equal to 1 is known: almost certainly an unknot, stuck with crossings that no move the simplifier tried removes.</>
               ) : (
                 <>
-                  Its invariants match <Knot name={trial.knot!.name} />, which can be drawn with {trial.knot!.crossings}. Getting there needs moves that first add
-                  crossings.
+                  Its invariants match <Knot name={trial.knot!.name} />, which can be drawn with {trial.knot!.crossings}. The simplifier never adds crossings, and here
+                  it found no way down without doing so.
                 </>
               )}{' '}
               {tally.stuck} of these {BATCH} stalled like this.

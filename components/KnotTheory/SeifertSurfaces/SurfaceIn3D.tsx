@@ -82,7 +82,7 @@ export function SurfaceIn3D() {
           ) : colourBy === 'sides' ? (
             <>
               Blue is one side of the surface and pink the other. Follow any band: it carries blue to blue and pink to pink, flipping over as it twists. A surface
-              with two sides like this is <strong>orientable</strong>, and that is why the knot&rsquo;s direction (the arrows in the first demo) had to be chosen
+              with two sides like this is <strong>orientable</strong>, and that is why the knot&rsquo;s direction (the arrows in Seifert&rsquo;s Algorithm, Step by Step) had to be chosen
               first. A M&ouml;bius band could never be coloured this way.
             </>
           ) : !showKnot ? (

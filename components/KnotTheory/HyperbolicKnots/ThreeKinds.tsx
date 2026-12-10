@@ -131,7 +131,7 @@ export function ThreeKinds() {
         />
         {kind === 'torus' && (
           <div className="grid gap-3 sm:grid-cols-2">
-            <LabeledSlider label="p (times round the hole)" value={p} min={2} max={7} onValueChange={setP} />
+            <LabeledSlider label="p (times round the central axis)" value={p} min={2} max={7} onValueChange={setP} />
             <LabeledSlider label="q (times through the hole)" value={q} min={2} max={9} onValueChange={setQ} />
           </div>
         )}

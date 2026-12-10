@@ -133,7 +133,7 @@ export default function TheKnotTablePage() {
           title="How Many Knots?"
           theme="cyan"
           description={
-            <p>The number of prime knots for each crossing number, on a logarithmic scale. Each extra crossing multiplies the count by about five or six.</p>
+            <p>The number of prime knots for each crossing number, on a logarithmic scale. Each extra crossing multiplies the count, and the factor itself grows: about three at 10 crossings, and close to six from 16 crossings on.</p>
           }
         />
         <ClientOnly minHeight={560}>

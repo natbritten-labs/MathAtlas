@@ -85,7 +85,8 @@ export default function KnotsInNaturePage() {
             In the early 1960s Harry Frisch and Edel Wasserman, and independently Max Delbrück, suggested that long ring molecules in solution should almost always
             be knotted. De Witt Sumners and Stuart Whittington proved a version of this in 1988 for closed walks on a cubic lattice: the chance that a loop of n
             steps is unknotted falls off exponentially in n. Later work proved the same for other models of random loops. Short loops are another matter: a polygon
-            needs at least six straight edges to make a trefoil, so the simulation finds nothing knotted at six edges or fewer.
+            needs at least six straight edges to make a trefoil, and a six-edge loop is knotted only when its corners sit just right, so the simulation almost never
+            finds a knot at six edges.
           </p>
           <p>
             The loops here are Gaussian random polygons, the simplest model, with no thickness and no stiffness. Real DNA is stiff and electrically charged, so it
