@@ -37,7 +37,7 @@ export interface RelaxParams {
   dt: number;
 }
 
-export const DEFAULT_RELAX: RelaxParams = { spring: 0.6, bend: 0.3, charge: 0.2, skip: 3, maxStep: 0.6, safety: 0.45, dt: 0.6 };
+export const DEFAULT_RELAX: RelaxParams = { spring: 0.6, bend: 0.3, charge: 0.2, skip: 3, maxStep: 0.6, safety: 0.45, dt: 0.3 };
 
 /** Resamples a closed polyline to `count` points evenly spaced by arc length. */
 export function resample(curve: readonly Vec3[], count: number): Vec3[] {

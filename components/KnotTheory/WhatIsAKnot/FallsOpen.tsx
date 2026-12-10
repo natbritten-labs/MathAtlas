@@ -31,6 +31,8 @@ interface Sample {
 }
 
 const W = 300;
+/** Steps without a new lowest crossing count before the tube counts as settled. */
+const PLATEAU = 2500;
 const H = 110;
 
 function Trace({ samples }: { samples: Sample[] }) {
@@ -66,7 +68,6 @@ export function FallsOpen() {
   const [running, setRunning] = useState(false);
   const [samples, setSamples] = useState<Sample[]>([]);
   const [steps, setSteps] = useState(0);
-  const [settled, setSettled] = useState(false);
   const start = useMemo(() => projectCurves(curves).diagram.x.length, [curves]);
 
   const reset = (next: Choice) => {
@@ -76,7 +77,6 @@ export function FallsOpen() {
     setRunning(false);
     setSamples([]);
     setSteps(0);
-    setSettled(false);
   };
 
   const onChange = (cv: Vec3[][], view: Rotation) => {
@@ -92,6 +92,10 @@ export function FallsOpen() {
   const last = samples[samples.length - 1];
   const lowest = samples.length ? Math.min(...samples.map((s) => s.crossings)) : start;
   const isUnknot = choice.startsWith('unknot');
+  // A knotted tube never stops jiggling completely, so "settled" means the fewest crossings seen has
+  // not improved for a good while.
+  const lowestSince = samples.find((s) => s.crossings === lowest)?.steps ?? 0;
+  const settled = steps > PLATEAU && steps - lowestSince > PLATEAU;
 
   return (
     <DemoFrame>
@@ -102,7 +106,6 @@ export function FallsOpen() {
         onChange={onChange}
         onStep={(info) => {
           setSteps(info.steps);
-          if (info.steps > 600 && info.moved < 0.004) setSettled(true);
         }}
         ariaLabel="A tangled closed tube that relaxes under repulsion between its parts"
       />
@@ -129,7 +132,7 @@ export function FallsOpen() {
           {!steps ? (
             <>
               Four tangles, each with {start} or so crossings as drawn. Press Let go: every part of the tube pushes every other part away, while the tube keeps its
-              length and never passes through itself. Can you tell beforehand which tangles are knotted?
+              length and never passes through itself. Watch which tangles fall open and which keep some crossings.
             </>
           ) : lowest === 0 ? (
             <>
@@ -138,12 +141,12 @@ export function FallsOpen() {
             </>
           ) : settled && !isUnknot ? (
             <>
-              The tube has settled and still shows {last?.crossings ?? lowest} crossings, never fewer than {lowest}. This one is knotted: no amount of pushing
+              The fewest crossings has not changed for {PLATEAU.toLocaleString('en-GB')} steps, and the tube still shows {last?.crossings ?? lowest} crossings, never fewer than {lowest}. This one is knotted: no amount of pushing
               removes its last crossings. Turning the camera changes the count, but never to zero.
             </>
           ) : settled ? (
             <>
-              The tube has slowed down with {last?.crossings ?? lowest} crossings left in view. Turn the camera: from some angle the ring shows none, or press Carry on
+              The count has stopped falling with {last?.crossings ?? lowest} crossings left in view. Turn the camera: from some angle the ring shows none, or press Carry on
               to let it settle further.
             </>
           ) : (

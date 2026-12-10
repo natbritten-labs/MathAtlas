@@ -129,11 +129,20 @@ describe('relaxation', () => {
     for (const seed of [4, 10]) {
       const chain = makeChain(diagramCurves(tangledUnknot(4, seed)), 140);
       let gap = Infinity;
-      for (let i = 0; i < 4000; i++) gap = Math.min(gap, relaxStep(chain).gap);
+      for (let i = 0; i < 8000; i++) gap = Math.min(gap, relaxStep(chain).gap);
       expect(gap).toBeGreaterThan(1e-3);
       const d = projectCurves(chainCurves(chain), viewRotation(0.3, 0.4)).diagram;
       expect(d.x.length).toBe(0);
     }
+  });
+});
+
+describe('the relaxation comes to rest', () => {
+  it('an opened unknot stops moving, so the viewer can stop stepping it', () => {
+    const chain = makeChain(diagramCurves(tangledUnknot(4, 10)), 140);
+    let moved = 1;
+    for (let i = 0; i < 9000; i++) moved = relaxStep(chain).moved / chain.spacing;
+    expect(moved).toBeLessThan(0.002);
   });
 });
 

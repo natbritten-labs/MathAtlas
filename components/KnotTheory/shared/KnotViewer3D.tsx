@@ -56,6 +56,8 @@ export interface KnotViewerProps {
 }
 
 const RINGS_PER_BEAD = 3;
+/** Frames of near-stillness after which the relaxation pauses. */
+const STILL_FRAMES = 90;
 
 /** Smooth closed Catmull–Rom curve through the beads of one component, flattened to xyz triples. */
 function smoothRing(c: Chain, k: number, out: Float32Array | null): Float32Array {
@@ -158,7 +160,12 @@ export const KnotViewer3D = forwardRef<KnotViewerHandle, KnotViewerProps>(functi
       }
     };
 
+    // Steps since the curves last changed, and frames in a row in which the chain has barely moved.
+    let steps = 0;
+    let stillFrames = 0;
     const rebuild = (cv: Vec3[][]) => {
+      steps = 0;
+      stillFrames = 0;
       disposeObject3D(knotGroup);
       knotGroup.clear();
       const valid = cv.filter((c) => c.length >= 3);
@@ -270,13 +277,13 @@ export const KnotViewer3D = forwardRef<KnotViewerHandle, KnotViewerProps>(functi
     let frame = 0;
     let lastNotify = 0;
     let lastView = '';
-    let steps = 0;
     const scratch = { buf: undefined as Float64Array | undefined };
     const animate = (time: number) => {
       frame = requestAnimationFrame(animate);
       if (!visible) return;
       const c = chainRef.current;
-      const running = props.current.relax || drag !== null;
+      // A chain that has come to rest stops stepping (saving a phone's battery) until it is grabbed.
+      const running = (props.current.relax && stillFrames < STILL_FRAMES) || drag !== null;
       if (c && running) {
         const p = { ...DEFAULT_RELAX, ...props.current.params };
         const start = performance.now();
@@ -294,6 +301,7 @@ export const KnotViewer3D = forwardRef<KnotViewerHandle, KnotViewerProps>(functi
           fit();
         }
         writeMeshes();
+        stillFrames = !drag && info.moved / c.spacing < 0.002 ? stillFrames + 1 : 0;
         props.current.onStep?.({ energy: info.energy, moved: info.moved / c.spacing, steps });
       }
       if (extraObj && props.current.extraFollowsKnot) extraObj.scale.copy(knotGroup.scale);
