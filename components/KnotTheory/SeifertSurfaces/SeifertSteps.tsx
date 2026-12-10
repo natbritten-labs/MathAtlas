@@ -146,8 +146,8 @@ export function SeifertSteps() {
         <DemoCallout>
           {step === 'orient' ? (
             <>
-              Seifert&rsquo;s algorithm starts by choosing a direction along the knot, shown by the arrows. That makes every crossing right-handed (green, +) or
-              left-handed (red, −). This diagram of {knotNode} has {c} crossings. Step through the algorithm with the buttons above.
+              Seifert&rsquo;s algorithm starts by choosing a direction along the knot, shown by the arrows. That makes every crossing right-handed (emerald, +) or
+              left-handed (rose, −). This diagram of {knotNode} has {c} crossings. Step through the algorithm with the buttons above.
             </>
           ) : step === 'smooth' ? (
             <>
@@ -162,7 +162,7 @@ export function SeifertSteps() {
             </>
           ) : (
             <>
-              At each crossing a band with a half twist joins the two discs that met there: green for a right-handed twist, red for left-handed. Its two edges are the
+              At each crossing a band with a half twist joins the two discs that met there: emerald for a right-handed twist, rose for left-handed. Its two edges are the
               two strands of the crossing, so the edge of the whole surface is the knot. Its Euler characteristic is {s} − {c}, so its genus is ({c} − {s} + 1)/2 ={' '}
               {genus}.{' '}
               {genus === tableGenus ? (

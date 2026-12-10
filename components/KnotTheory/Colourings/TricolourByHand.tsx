@@ -139,8 +139,8 @@ export function TricolourByHand() {
           ) : (
             <>
               Click an arc to colour it red, click again for blue, then yellow, then blank. At each crossing the over-arc and the two under-arcs must be all the
-              same or all different. Can you use more than one colour?{' '}
-              {choice === '4_1' || choice === 'unknot' ? 'Try for a while before giving up; this one is a test.' : ''}
+              same or all different. See whether more than one colour fits.{' '}
+              {choice === '4_1' || choice === 'unknot' ? 'On this diagram it never does, however long you try.' : ''}
             </>
           )}
         </DemoCallout>

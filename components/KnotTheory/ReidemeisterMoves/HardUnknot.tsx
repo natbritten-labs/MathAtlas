@@ -53,7 +53,7 @@ const MOVE_TEXT: Record<string, string> = {
   R1: 'a kink removed (I)',
   R2: 'a bigon removed (II)',
   R3: 'a strand slid across a crossing (III)',
-  'R1 (add)': 'a kink added (I), the one step uphill',
+  'R1 (add)': 'a kink added (I), a step uphill',
   'R2 (add)': 'a finger pushed across (II), uphill',
 };
 
@@ -121,8 +121,10 @@ export function HardUnknot() {
             </>
           ) : current.move === 'R1 (add)' || current.move === 'R2 (add)' ? (
             <>
-              Uphill: {MOVE_TEXT[current.move]}, taking the diagram to {current.diagram.x.length} crossings. This is the extra crossing that the descent needs; yellow
-              dots on the chart mark the steps above the starting count.
+              Uphill: {MOVE_TEXT[current.move]}, taking the diagram to {current.diagram.x.length} crossings.{' '}
+              {current.diagram.x.length > n
+                ? 'This is the extra crossing that the descent needs; yellow dots on the chart mark the steps above the starting count.'
+                : 'The descent stalled again lower down and needed another crossing, though now it stays below the starting count.'}
             </>
           ) : current.diagram.x.length === 0 ? (
             <>
