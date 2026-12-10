@@ -6,7 +6,7 @@ import { jonesHalf } from '@/lib/knots/bracket';
 import { borromeanRings, fitCurves, hopfLink, whiteheadLink } from '@/lib/knots/curves';
 import { greedyPath } from '@/lib/knots/hard';
 import { normalise } from '@/lib/knots/layout';
-import { isTrusted, pairwiseGauss, trustedProjection } from '@/lib/knots/linking';
+import { pairwiseGauss, trustedProjection } from '@/lib/knots/linking';
 import { type Laurent, lp, pow } from '@/lib/knots/poly';
 import { type Projection, type Rotation, type Vec3, projectCurves } from '@/lib/knots/project';
 import { cameraRotation } from '@/lib/knots/views';
@@ -80,7 +80,7 @@ export function LinkedAnyway() {
     if (cv.length !== keep.length) return;
     try {
       const p = projectCurves(cv, view);
-      if (isTrusted(p)) setLive(p);
+      if (p.clean) setLive(p);
     } catch {
       // Keep the last diagram.
     }

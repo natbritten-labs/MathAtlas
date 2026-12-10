@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { fitCurves, hopfLink, torusCurve, whiteheadLink } from '@/lib/knots/curves';
 import { type Drawing, type Vec2, normalise } from '@/lib/knots/layout';
-import { crossingsBetween, isTrusted, runningGauss, trustedProjection } from '@/lib/knots/linking';
+import { crossingsBetween, runningGauss, trustedProjection } from '@/lib/knots/linking';
 import { type Projection, type Rotation, type Vec3, projectCurves } from '@/lib/knots/project';
 import { chainCurves, makeChain } from '@/lib/knots/relax';
 import { cameraRotation } from '@/lib/knots/views';
@@ -62,7 +62,7 @@ export function CountOrIntegrate() {
   const onChange = (cv: Vec3[][], view: Rotation) => {
     try {
       const p = projectCurves(cv, view);
-      if (!isTrusted(p)) return; // strands on top of each other in this view: keep the last diagram
+      if (!p.clean) return; // strands on top of each other in this view: keep the last diagram
       setProjection(p);
       const n = crossingsBetween(p, 0, 1).length;
       setSeen((s) => (s.has(n) ? s : new Set([...s, n])));

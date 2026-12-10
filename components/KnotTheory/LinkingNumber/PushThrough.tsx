@@ -3,7 +3,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { type Vec2 } from '@/lib/knots/layout';
-import { closestApproach, crossingsBetween, isTrusted, throughRing, touchingPositions } from '@/lib/knots/linking';
+import { closestApproach, crossingsBetween, throughRing, touchingPositions } from '@/lib/knots/linking';
 import { type Projection, type Vec3, gaussLinking, projectCurves } from '@/lib/knots/project';
 import { cameraRotation } from '@/lib/knots/views';
 import { DiagramView } from '../shared/DiagramView';
@@ -34,7 +34,7 @@ export function PushThrough() {
   const projection = useMemo(() => {
     try {
       const p = projectCurves(scaled(s), VIEW);
-      if (isTrusted(p)) last.current = p;
+      if (p.clean) last.current = p;
     } catch {
       // Keep the last picture.
     }

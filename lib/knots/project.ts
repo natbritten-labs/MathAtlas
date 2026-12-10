@@ -3,7 +3,7 @@
  * crosses itself, and record which strand is nearer the eye. The result is both a PD code (for the
  * invariants) and a drawing (for the picture), so what is drawn is exactly what is computed.
  */
-import { type Diagram, type Quad, canonical } from './diagram';
+import { type Diagram, type Quad, canonical, isPlanar } from './diagram';
 import type { Drawing, Vec2 } from './layout';
 
 export type Vec3 = [number, number, number];
@@ -36,7 +36,11 @@ const apply = (R: Rotation, p: Vec3): Vec3 => [
 export interface Projection {
   diagram: Diagram;
   drawing: Drawing;
-  /** False if two strands met at (nearly) the same depth, so a crossing was guessed. */
+  /**
+   * True only if the diagram can be trusted: every crossing is a transverse meeting of two strands
+   * at different depths, no stretches of strand lie on top of each other in the shadow, and the
+   * crossings form a planar diagram. Head-on views of curves lying in coordinate planes fail this.
+   */
   clean: boolean;
 }
 
@@ -60,6 +64,10 @@ export function projectCurves(curves: readonly (readonly Vec3[])[], R: Rotation 
   const passes: Pass[] = [];
   let crossingCount = 0;
   let clean = true;
+  // Tolerances scale with the picture, so the same curve gives the same verdict at any size.
+  let extent = 0;
+  for (const c of pts) for (const p of c) extent = Math.max(extent, Math.abs(p[0]), Math.abs(p[1]), Math.abs(p[2]));
+  const eps = 1e-9 * (extent || 1);
   // Bounding boxes for a quick reject.
   const box = segs.map(({ a, b }) => [Math.min(a[0], b[0]), Math.max(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[1], b[1])]);
   for (let u = 0; u < segs.length; u++) {
@@ -69,15 +77,26 @@ export function projectCurves(curves: readonly (readonly Vec3[])[], R: Rotation 
       if (S.comp === T.comp) {
         const n = pts[S.comp].length;
         const gap = Math.abs(S.i - T.i);
-        if (gap <= 1 || gap >= n - 1) continue; // neighbouring segments share a vertex
+        if (gap <= 1 || gap >= n - 1) {
+          // Neighbouring segments share a vertex. If the shadow doubles back there, a stretch of
+          // strand lies on top of the next one.
+          if (n > 2 && foldsBack(S, T)) clean = false;
+          continue;
+        }
       }
       const bu = box[u], bv = box[v];
       if (bu[1] < bv[0] || bv[1] < bu[0] || bu[3] < bv[2] || bv[3] < bu[2]) continue;
       const r: Vec2 = [S.b[0] - S.a[0], S.b[1] - S.a[1]];
       const s: Vec2 = [T.b[0] - T.a[0], T.b[1] - T.a[1]];
       const den = r[0] * s[1] - r[1] * s[0];
-      if (Math.abs(den) < 1e-14) continue;
       const qp: Vec2 = [T.a[0] - S.a[0], T.a[1] - S.a[1]];
+      const lr = Math.hypot(r[0], r[1]), ls = Math.hypot(s[0], s[1]);
+      if (Math.abs(den) <= 1e-12 * lr * ls) {
+        // Parallel in the shadow. If they also lie on one line and overlap, strands run on top of
+        // each other and no crossing data describes the picture.
+        if (overlapping(r, s, qp, lr, ls, eps)) clean = false;
+        continue;
+      }
       const t = (qp[0] * s[1] - qp[1] * s[0]) / den;
       const w = (qp[0] * r[1] - qp[1] * r[0]) / den;
       if (t < 0 || t >= 1 || w < 0 || w >= 1) continue;
@@ -86,7 +105,7 @@ export function projectCurves(curves: readonly (readonly Vec3[])[], R: Rotation 
       if (passes.some((p, idx) => idx % 2 === 0 && p.comp === S.comp && passes[idx + 1].comp === T.comp && Math.abs(p.s - sa) < 1e-7 && Math.abs(passes[idx + 1].s - sb) < 1e-7)) continue;
       const zs = S.a[2] + t * (S.b[2] - S.a[2]);
       const zt = T.a[2] + w * (T.b[2] - T.a[2]);
-      if (Math.abs(zs - zt) < 1e-9) clean = false;
+      if (Math.abs(zs - zt) < eps) clean = false;
       const k = crossingCount++;
       const len = (v2: Vec2) => Math.hypot(v2[0], v2[1]) || 1;
       passes.push({ comp: S.comp, s: S.i + t, crossing: k, depth: zs, dir: [r[0] / len(r), r[1] / len(r)] });
@@ -128,7 +147,8 @@ export function projectCurves(curves: readonly (readonly Vec3[])[], R: Rotation 
       sign.push(1);
     }
     const c = pts[under.comp];
-    const i = Math.floor(under.s);
+    // A pass a hair before the end of the last segment can round up to s = n.
+    const i = Math.min(Math.floor(under.s), c.length - 1);
     const f = under.s - i;
     const a = c[i], b = c[(i + 1) % c.length];
     crossings.push({
@@ -139,11 +159,50 @@ export function projectCurves(curves: readonly (readonly Vec3[])[], R: Rotation 
     });
   }
   const raw: Diagram = { x, sign, loops: x.length ? loops : Math.max(loops, 1) };
+  let diagram = raw;
+  if (x.length) {
+    try {
+      diagram = canonical(raw);
+      // Crossings found from a degenerate shadow (strands meeting at a vertex, a strand seen end
+      // on) can still be inconsistent in ways the checks above miss; a real diagram is planar.
+      if (clean && !isPlanar(diagram)) clean = false;
+    } catch {
+      clean = false;
+    }
+  }
   return {
-    diagram: x.length ? canonical(raw) : raw,
+    diagram,
     drawing: { strands: pts.map((c) => c.map((p) => [p[0], p[1]] as Vec2)), crossings },
     clean,
   };
+}
+
+/** Whether two shadow segments that share a vertex double back along each other there. */
+function foldsBack(S: { a: Vec3; b: Vec3 }, T: { a: Vec3; b: Vec3 }): boolean {
+  const r: Vec2 = [S.b[0] - S.a[0], S.b[1] - S.a[1]];
+  const s: Vec2 = [T.b[0] - T.a[0], T.b[1] - T.a[1]];
+  const lr = Math.hypot(r[0], r[1]), ls = Math.hypot(s[0], s[1]);
+  if (lr === 0 || ls === 0) return false;
+  const cross = r[0] * s[1] - r[1] * s[0];
+  return Math.abs(cross) <= 1e-9 * lr * ls && r[0] * s[0] + r[1] * s[1] < 0;
+}
+
+/**
+ * Whether two parallel shadow segments, from a to a + r and from a + qp to a + qp + s, lie on one
+ * line and share more than a point. A segment of (nearly) zero length counts as overlapping any
+ * segment it lies on.
+ */
+function overlapping(r: Vec2, s: Vec2, qp: Vec2, lr: number, ls: number, eps: number): boolean {
+  const [dir, len] = lr >= ls ? [r, lr] : [s, ls];
+  if (len < eps) return Math.hypot(qp[0], qp[1]) < eps;
+  const ux = dir[0] / len, uy = dir[1] / len;
+  // Distance of the second segment's start from the first segment's line.
+  if (Math.abs(qp[0] * uy - qp[1] * ux) > eps) return false;
+  const a0 = 0, a1 = r[0] * ux + r[1] * uy;
+  const b0 = qp[0] * ux + qp[1] * uy, b1 = b0 + s[0] * ux + s[1] * uy;
+  const lo = Math.max(Math.min(a0, a1), Math.min(b0, b1));
+  const hi = Math.min(Math.max(a0, a1), Math.max(b0, b1));
+  return hi - lo > eps;
 }
 
 /** The Gauss linking integral of two closed polylines, by summing the exact solid-angle formula over segment pairs. */

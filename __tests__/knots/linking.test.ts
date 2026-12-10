@@ -68,8 +68,9 @@ describe('diagrams against the integral', () => {
 
   it('avoids the degenerate head-on view of the Borromean rings', () => {
     const bad = projectCurves(borromeanRings(), viewRotation(0, 0));
-    expect(isPlanar(bad.diagram)).toBe(false);
+    expect(bad.clean).toBe(false);
     const good = trustedProjection(borromeanRings(), viewRotation(0, 0));
+    expect(good.clean).toBe(true);
     expect(isPlanar(good.diagram)).toBe(true);
     // −t³ + 3t² − 2t + 4 − 2t⁻¹ + 3t⁻² − t⁻³, in powers of t^½.
     expect(jonesHalf(good.diagram)).toEqual({ low: -6, c: [-1, 0, 3, 0, -2, 0, 4, 0, -2, 0, 3, 0, -1] });

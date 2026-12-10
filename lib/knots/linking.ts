@@ -4,7 +4,6 @@
  * Number lesson needs on top of ./project.ts: the integral built up along one loop, a family of
  * rings pushed through each other, pairwise tables, and projections that avoid degenerate views.
  */
-import { isPlanar } from './diagram';
 import { type Projection, type Rotation, type Vec3, gaussLinking, projectCurves, viewRotation } from './project';
 
 const sub3 = (u: Vec3, v: Vec3): Vec3 => [u[0] - v[0], u[1] - v[1], u[2] - v[2]];
@@ -102,7 +101,7 @@ export function touchingPositions(): number[] {
   return [-x - RING.moving, -x + RING.moving, x - RING.moving, x + RING.moving];
 }
 
-/** Views tried, in order, until one gives a planar diagram with no strands at equal depth. */
+/** Views tried, in order, until one gives a clean projection. */
 const GENERIC_VIEWS: [number, number][] = [
   [0.31, 0.43],
   [0.83, 0.27],
@@ -112,29 +111,18 @@ const GENERIC_VIEWS: [number, number][] = [
 ];
 
 /**
- * A projection whose diagram can be trusted. Head-on views of curves lying in coordinate planes can
- * put whole stretches of strand on top of each other, and then the crossing data is not a planar
- * diagram even when no two crossings share a depth; this tries the given view, then a few fixed
- * generic ones.
+ * A projection whose diagram can be trusted. Head-on views of curves lying in coordinate planes put
+ * whole stretches of strand on top of each other, so this tries the given view, then a few fixed
+ * generic ones, and returns the first that {@link projectCurves} reports clean.
  */
 export function trustedProjection(curves: readonly (readonly Vec3[])[], view?: Rotation): Projection {
   const tries: Rotation[] = [...(view ? [view] : []), ...GENERIC_VIEWS.map(([y, p]) => viewRotation(y, p))];
   let last: Projection | null = null;
   for (const R of tries) {
-    try {
-      const p = projectCurves(curves, R);
-      if (p.clean && isPlanar(p.diagram)) return p;
-      last = p;
-    } catch {
-      // Try the next view.
-    }
+    last = projectCurves(curves, R);
+    if (last.clean) return last;
   }
-  return last ?? projectCurves(curves, tries[tries.length - 1]);
-}
-
-/** True if a projection's diagram is a usable planar diagram. */
-export function isTrusted(p: Projection): boolean {
-  return p.clean && isPlanar(p.diagram);
+  return last!;
 }
 
 export interface BetweenCrossing {
