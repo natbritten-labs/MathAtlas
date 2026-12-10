@@ -172,7 +172,10 @@ export const KnotViewer3D = forwardRef<KnotViewerHandle, KnotViewerProps>(functi
     let stillFrames = 0;
     let budget = 0;
     let wasRelaxing = false;
+    // Set when the curves are replaced, so listeners hear about the new knot even if nothing moves.
+    let curvesChanged = true;
     const rebuild = (cv: Vec3[][]) => {
+      curvesChanged = true;
       steps = 0;
       stillFrames = 0;
       budget = props.current.relaxSteps;
@@ -331,8 +334,9 @@ export const KnotViewer3D = forwardRef<KnotViewerHandle, KnotViewerProps>(functi
       if (props.current.onChange && time - lastNotify > 250) {
         const v = view();
         const key = v.flat().map((x) => x.toFixed(3)).join();
-        if (running || key !== lastView) {
+        if (running || curvesChanged || key !== lastView) {
           lastView = key;
+          curvesChanged = false;
           lastNotify = time;
           if (c) props.current.onChange(chainCurves(c), v);
         }
