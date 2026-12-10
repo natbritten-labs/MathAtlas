@@ -88,6 +88,7 @@ import { TWIN_PRIMES_PAGES } from './twin-primes-config';
 import { DIOPHANTINE_PAGES } from './diophantine-approximation-config';
 import { SKOLEM_PAGES } from './skolem-problem-config';
 import { KNOT_THEORY_PAGES } from './knot-theory-config';
+import { KAKEYA_CONJECTURE_PAGES } from './kakeya-conjecture-config';
 
 /**
  * The math module registry: the single source of truth for which modules
@@ -1735,6 +1736,24 @@ export const MATH_MODULES = [
       'History from Gauss and Tait to Jones, Witten and Piccirillo, with a dated status board of open problems',
     ],
     pages: KNOT_THEORY_PAGES,
+  },
+  {
+    id: 'kakeya-conjecture',
+    title: 'The Kakeya Conjecture',
+    description: 'How small can a set be that holds a unit needle pointing in every direction? Turning a needle, Pál\u2019s triangle, Besicovitch sets of zero area, Perron trees, dimension, tubes and the maximal function, finite fields and Dvir\u2019s polynomial proof, Fourier analysis, and the 2025 proof in three dimensions',
+    longDescription:
+      'Drag and rotate a needle and measure the area it sweeps, turn it inside Kakeya\u2019s deltoid and Pál\u2019s triangle, edit convex shapes and measure their chords in every direction, build Perron trees whose exact area shrinks while a unit segment survives in every direction, turn a needle in as little area as you like with Pál joins, '
+      + 'compute box-counting dimensions with log\u2013log fits, thicken segments into \u03b4-tubes and run Córdoba\u2019s L\u00b2 argument, compute the Kakeya maximal function, grow bushes and hairbrushes in \u211d\u00b3, add and subtract slices, search for the smallest Kakeya sets over finite fields and run Dvir\u2019s polynomial proof, '
+      + 'count joints and cap sets, defeat Fefferman\u2019s ball multiplier with Perron-tree rectangles, watch waves from the circle travel along tubes, meet Nikodym and Furstenberg sets, check the Convex Wolff Axioms on sticky tube families from the Wang\u2013Zahl proof, and read a dated status board for December 2026.',
+    accentColor: 'fuchsia',
+    features: [
+      'Exact polygon unions by horizontal slabs, so every Perron-tree and tube area is computed, not drawn',
+      'The deltoid (\u03c0/8), Pál\u2019s triangle (1/\u221a3) and Pál joins, with every needle motion computed exactly',
+      'Kakeya sets over finite fields: exhaustive search for the smallest in the plane, and Dvir\u2019s polynomial argument by linear algebra mod q',
+      'Córdoba\u2019s L\u00b2 bound, the Kakeya maximal function, bushes, hairbrushes and sums of slices, computed on the tubes you place',
+      'From Kakeya (1917) and Besicovitch to Fefferman, Wolff, Bourgain, Dvir and the 2025 Wang\u2013Zahl proof, with a dated status board',
+    ],
+    pages: KAKEYA_CONJECTURE_PAGES,
   },
 ] as const satisfies readonly MathModule[];
 
