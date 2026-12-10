@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, LabeledSlider, ToggleButton } from '@/components/shared/DemoControls';
 import { alexanderPolynomial, formatAlexander } from '@/lib/knots/alexander';
 import { jones } from '@/lib/knots/bracket';
@@ -46,10 +46,9 @@ export function TableBrowser() {
   const load = () => {
     if (big || loading) return;
     setLoading(true);
-    knotsTo12().then((t) => {
-      setTable(t);
-      setLoading(false);
-    });
+    knotsTo12()
+      .then((t) => setTable(t))
+      .finally(() => setLoading(false));
   };
   useEffect(() => {
     if (n > 10) load();
@@ -57,7 +56,9 @@ export function TableBrowser() {
   }, [n]);
 
   const ofN = useMemo(() => table.filter((k) => k.crossings === n), [table, n]);
-  const knot = ofN[Math.min(index, ofN.length - 1)] ?? table.find((k) => k.name === '3_1')!;
+  // Deferred, so dragging the slider through the 12-crossing knots stays smooth: the drawing, the 3D
+  // shape and the invariants catch up when the reader pauses.
+  const knot = useDeferredValue(ofN[Math.min(index, ofN.length - 1)] ?? table.find((k) => k.name === '3_1')!);
   const d = useMemo(() => diagramOf(knot), [knot]);
   const drawing = useMemo(() => drawDiagram(d), [d]);
   const curves = useMemo(() => relaxedCurves(diagramCurves(d), 300), [d]);

@@ -7,11 +7,16 @@
 import { type Rotation, type Vec3, projectCurves } from './project';
 import { DEFAULT_RELAX, chainCurves, makeChain, recentre, relaxStep } from './relax';
 
-/** Relaxes curves for a fixed number of steps (the knot type cannot change; see ./relax.ts). */
+/**
+ * Relaxes curves for a fixed number of steps (the knot type cannot change; see ./relax.ts). A short
+ * run only needs a roomy shape, not a settled one, so it takes double-length steps: the step cap and
+ * the closest-approach rule still keep strands apart.
+ */
 export function relaxedCurves(curves: readonly (readonly Vec3[])[], steps = 300, beads = 140): Vec3[][] {
   const c = makeChain(curves, beads);
   const scratch = new Float64Array(c.pos.length);
-  for (let k = 0; k < steps; k++) relaxStep(c, DEFAULT_RELAX, undefined, scratch);
+  const p = { ...DEFAULT_RELAX, dt: 2 * DEFAULT_RELAX.dt };
+  for (let k = 0; k < steps; k++) relaxStep(c, p, undefined, scratch);
   recentre(c);
   return chainCurves(c);
 }
