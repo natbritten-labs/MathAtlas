@@ -161,15 +161,15 @@ const ITEMS: Item[] = [
   {
     id: 'ranges',
     topic: 'Unknotting',
-    title: 'Unknotting numbers and four-genera still unknown in the table',
+    title: 'Unknotting numbers still unknown in the table',
     year: 2026,
     date: 'December 2026',
     status: 'open',
     source: 'KnotInfo (Livingston and Moore), counted live from this page’s table',
     body: (t) => (
       <>
-        Of the {t.total} prime knots up to {t.total > 300 ? 12 : 10} crossings, KnotInfo gives only a range for the unknotting number of {t.uRange} and for the
-        four-genus of {t.gRange}. Applebaum and others (arXiv 2409.09032, 2024) used reinforcement learning to search for unknotting sequences, but their results
+        Of the {t.total} prime knots up to {t.total > 300 ? 12 : 10} crossings, KnotInfo gives only a range for the unknotting number of {t.uRange}
+        {t.gRange ? <>, and for the smooth four-genus of {t.gRange}</> : <>; every smooth four-genus among them is known</>}. Applebaum and others (arXiv 2409.09032, 2024) used reinforcement learning to search for unknotting sequences, but their results
         assumed additivity, which Brittenham and Hermiller showed can fail.
       </>
     ),
