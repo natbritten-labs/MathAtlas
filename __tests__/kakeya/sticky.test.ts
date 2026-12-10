@@ -57,6 +57,17 @@ describe('stickiness across scales', () => {
     expect(coarseS.multiplicity).toBeGreaterThan(coarseL.multiplicity);
   });
 
+  it('sticky and non-sticky families share every direction and differ only in position', () => {
+    const sticky = twoScale(8, 6, 0.2, true, 5);
+    const loose = twoScale(8, 6, 0.2, false, 5);
+    expect(loose.length).toBe(sticky.length);
+    sticky.forEach((t, i) => {
+      const d1 = direction(t);
+      const d2 = direction(loose[i]);
+      for (let k = 0; k < 3; k++) expect(d2[k]).toBeCloseTo(d1[k], 12);
+    });
+  });
+
   it('agrees with voxelize', () => {
     const T = scattered(20, 0.3, 1);
     const a = scaleSample(T, 0.04, 40);

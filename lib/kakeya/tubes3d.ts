@@ -126,6 +126,8 @@ export function plany(n: number, thickness: number, seed = 1): Tube3[] {
  */
 export function twoScale(coarse: number, fine: number, rho: number, sticky: boolean, seed = 1): Tube3[] {
   const r = rng(seed);
+  // Scattered positions draw from their own stream, so sticky and non-sticky families share every direction.
+  const scatter = rng(seed + 7919);
   const out: Tube3[] = [];
   const dirs = hemisphereDirections(coarse);
   for (const d of dirs) {
@@ -140,7 +142,7 @@ export function twoScale(coarse: number, fine: number, rho: number, sticky: bool
       const tilt = rho * Math.sqrt(r());
       const dirJ = unit(add(u, add(mul(e1, tilt * Math.cos(ang + 1)), mul(e2, tilt * Math.sin(ang + 1)))));
       const offset = add(mul(e1, rad * Math.cos(ang)), mul(e2, rad * Math.sin(ang)));
-      const m = sticky ? add(centre, offset) : [(r() - 0.5) * 0.8, (r() - 0.5) * 0.8, (r() - 0.5) * 0.8] as Vec3;
+      const m = sticky ? add(centre, offset) : [(scatter() - 0.5) * 0.8, (scatter() - 0.5) * 0.8, (scatter() - 0.5) * 0.8] as Vec3;
       out.push(segmentAt(m, dirJ));
     }
   }
