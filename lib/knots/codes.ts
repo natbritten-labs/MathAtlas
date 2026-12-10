@@ -146,11 +146,12 @@ function pointAt(strand: readonly Vec2[], s: number): Vec2 {
 
 /**
  * Where to write each edge label of the PD code on a drawing of the same diagram: halfway along the
- * edge, between the crossing it leaves and the next one. The drawing must be drawDiagram(d) or the
+ * edge, between the crossing it leaves and the next one (`ahead` is a point a little further on, which
+ * gives the strand's direction there, so a label can sit beside the strand instead of on it). The drawing must be drawDiagram(d) or the
  * drawing of a projection whose diagram is d, so its crossings follow d's order.
  */
-export function edgeLabelPositions(d: Diagram, dr: Drawing): { label: number; p: Vec2 }[] {
-  const res: { label: number; p: Vec2 }[] = [];
+export function edgeLabelPositions(d: Diagram, dr: Drawing): { label: number; p: Vec2; ahead: Vec2 }[] {
+  const res: { label: number; p: Vec2; ahead: Vec2 }[] = [];
   passesByComponent(d, dr).forEach((list, comp) => {
     const strand = dr.strands[comp];
     const n = strand.length;
@@ -158,7 +159,8 @@ export function edgeLabelPositions(d: Diagram, dr: Drawing): { label: number; p:
       const next = list[(k + 1) % list.length];
       let t = next.s;
       if (k === list.length - 1 || t <= pass.s) t += n;
-      res.push({ label: pass.out, p: pointAt(strand, (pass.s + t) / 2) });
+      const mid = (pass.s + t) / 2;
+      res.push({ label: pass.out, p: pointAt(strand, mid), ahead: pointAt(strand, mid + 0.5) });
     });
   });
   return res;

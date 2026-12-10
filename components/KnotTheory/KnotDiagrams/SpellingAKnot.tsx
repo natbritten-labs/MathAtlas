@@ -77,12 +77,20 @@ export function SpellingAKnot() {
   const overlay = (toScreen: (p: Vec2) => Vec2) => (
     <g pointerEvents="none">
       {showLabels === 'pd'
-        ? edgeLabels.map(({ label, p }) => {
-            const [x, y] = toScreen(p);
+        ? edgeLabels.map(({ label, p, ahead }) => {
+            // Beside the strand, on the side away from the middle of the picture, so the label never
+            // hides part of the strand (a gap there would read as an extra crossing).
+            const [px, py] = toScreen(p);
+            const [ax, ay] = toScreen(ahead);
+            const len = Math.hypot(ax - px, ay - py) || 1;
+            let nx = -(ay - py) / len, ny = (ax - px) / len;
+            const [cx, cy] = toScreen([0, 0]);
+            if (nx * (px - cx) + ny * (py - cy) < 0) [nx, ny] = [-nx, -ny];
+            const [x, y] = [px + 11 * nx, py + 11 * ny];
             const hot = focus !== null && d.x[focus]?.includes(label);
             return (
               <g key={`e${label}`}>
-                <circle cx={x} cy={y} r={8.5} fill={INK.background} stroke={hot ? INK.highlight : 'none'} strokeWidth={1.5} />
+                <circle cx={x} cy={y} r={7.5} fill={INK.background} fillOpacity={0.75} stroke={hot ? INK.highlight : 'none'} strokeWidth={1.5} />
                 <text x={x} y={y + 3.6} textAnchor="middle" fontSize={label > 9 ? 9 : 10.5} fontWeight={700} fill={hot ? INK.highlight : INK.text}>
                   {label}
                 </text>

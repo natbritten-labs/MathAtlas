@@ -26,6 +26,7 @@ const W = 600;
 const H = 230;
 const L = 38;
 const B = 22;
+const LOG_FLOOR = 0.3;
 
 export function CountingKnots() {
   const [table, setTable] = useState<KnotRecord[]>(() => knotsTo10());
@@ -40,7 +41,8 @@ export function CountingKnots() {
   const recount = useMemo(() => countsByCrossings(table), [table]);
   const maxLog = Math.log10(COUNTS[COUNTS.length - 1][1]);
   const bw = (W - L - 6) / COUNTS.length;
-  const y = (v: number) => H - B - ((H - B - 10) * Math.log10(Math.max(v, 1))) / Math.ceil(maxLog);
+    // The axis starts at 1/2, not 1, so that the single knots with 3 and 4 crossings still get a bar.
+  const y = (v: number) => H - B - ((H - B - 10) * (Math.log10(Math.max(v, 1)) + LOG_FLOOR)) / (Math.ceil(maxLog) + LOG_FLOOR);
   const count = COUNTS.find(([n]) => n === picked)![1];
   const prev = COUNTS.find(([n]) => n === picked - 1)?.[1];
   const total = COUNTS.filter(([n]) => n <= picked).reduce((s, [, c]) => s + c, 0);
@@ -101,8 +103,8 @@ export function CountingKnots() {
             </>
           ) : (
             <>
-              {count.toLocaleString('en-GB')} prime knots with {picked} crossings. {source(picked)} The counts grow by a factor of about five or six with each extra
-              crossing, so the next table will be far larger again.
+              {count.toLocaleString('en-GB')} prime knots with {picked} crossings. {source(picked)} From 16 crossings on, the counts grow by a factor close to six with
+              each extra crossing, so the next table will be far larger again.
             </>
           )}
         </DemoCallout>
