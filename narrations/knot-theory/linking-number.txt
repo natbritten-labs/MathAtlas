@@ -1,0 +1,9 @@
+Take two closed loops, a cyan one and an amber one, and ask how many times they wind round each other. There are two ways to find out, and they always agree.
+
+The first uses a diagram. Look only at the crossings where cyan passes amber, and give each one its sign, plus or minus. The signs are written beside the crossings, emerald for plus and rose for minus. Add them up and halve the total. For the Hopf link, two rings each threaded through the other, you get minus one, or plus one for its mirror image. Turn the link and the diagram changes, and so can the number of crossings, but the answer never does. You can even count just the crossings where cyan lies on top, and you get the same number again.
+
+The second way needs no diagram at all. In 1833 Gauss wrote down a double integral over the two curves in space. Run the slider and watch it build up round the cyan loop. The amber line in the chart creeps smoothly towards its final value while the cyan count jumps in whole steps. Partway round they disagree, but when the loop is finished they meet, at exactly the same whole number.
+
+Why should it be a whole number that never changes? Slide the amber ring through the cyan one in the second picture. The integral stays flat, then jumps, and every jump happens at a dashed line, the instant the rings touch. Moving a link around never lets the strands pass through each other, so the linking number is an invariant.
+
+If the linking number is not zero, the loops are certainly linked. But zero proves nothing. In the Whitehead link, the cyan loop clasps itself, and the amber ring runs round it. The crossings cancel, and the linking number is zero, yet the Jones polynomial shows they cannot be pulled apart. The Borromean rings go further. Every pair has linking number zero, and if you remove any one ring, the other two fall free. Together, all three hold fast.

@@ -1,0 +1,9 @@
+Take a piece of string, tie a knot in it, and glue the two ends together. Now the knot cannot slip off. However you push or stretch the loop, the knot stays in, unless you cut the string. That is what a mathematician means by a knot: a closed loop in space, where two loops count as the same knot if you can move one into the other without cutting it or passing it through itself. The loop with no knot at all is called the unknot.
+
+In the first demo the cyan tube is a knot you can grab. Drag the tube to pull a strand, or drag the dark background to turn it round. The strands push each other away and are never allowed to pass through one another, so every shape you make is the same knot. The panel beside it reads the picture the camera sees and names the knot by looking it up in a table. Watch the number of crossings change as you pull, while the name stays exactly the same. The crossings belong to the picture. The knot is what every picture has in common.
+
+The second demo has four tangles, all about equally messy. Press Let go, and every part of the tube pushes every other part away. Two of the tangles slowly open up into a plain ring, and the line on the chart drops to zero crossings. They were unknots all along. The other two stop losing crossings but always keep some. They really are knotted, and no amount of pushing will undo them.
+
+The last demo shows what cutting does. On the left is a flat drawing of a knot, with a gap wherever one strand passes under another. Click a crossing, and the strand on top is cut, passed underneath and glued back. A yellow ring marks each crossing you have changed. One change is enough to turn the trefoil into the unknot, and the tube on the right falls open.
+
+So the whole subject comes down to one question. Given two loops, can one be moved into the other? To answer it, we need quantities that can be read from any picture of a knot and never change when the knot is moved.
