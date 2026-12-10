@@ -127,6 +127,24 @@ describe('the half-plane multiplier', () => {
     expect(e.meanOnRect).toBeGreaterThan(0.4);
   });
 
+  it('stays near log 2 / 2π at the demo’s default and every slider extreme', () => {
+    // Default: direction 30°, length 8, width 1. Edge cells used to pull this to about 0.066.
+    expect(rectangleExperiment(256, 64, Math.PI / 6, 8, 1, Math.PI / 6).minOnNext).toBeGreaterThan(0.1);
+    for (const deg of [0, 17, 30, 45, 90, 179])
+      for (const [length, width] of [
+        [4, 0.5],
+        [4, 2],
+        [14, 0.5],
+        [14, 2],
+      ]) {
+        const a = (deg * Math.PI) / 180;
+        const e = rectangleExperiment(256, 64, a, length, width, a);
+        // Periodicity of the FFT costs most for the longest rectangles along the grid axes.
+        expect(e.minOnNext).toBeGreaterThan(0.05);
+        expect(e.minOnNext).toBeLessThan(0.16);
+      }
+  });
+
   it('loses the constant when the half-plane is turned across the rectangle', () => {
     const aligned = rectangleExperiment(128, 64, 0.5, 12, 1, 0.5);
     const turned = rectangleExperiment(128, 64, 0.5, 12, 1, 0.5 + Math.PI / 2);

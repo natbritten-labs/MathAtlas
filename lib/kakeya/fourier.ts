@@ -209,7 +209,11 @@ export interface RectangleExperiment {
   next: Point[];
   /** |T_H χ_R| on the grid. */
   output: Float64Array;
-  /** Smallest and mean value of |T_H χ_R| over the cells whose centres lie in the translate. */
+  /**
+   * Smallest value of |T_H χ_R| over the cells whose centres lie in the translate less a margin of
+   * one cell, and mean value over the whole translate. Cells cut by an edge see only part of R in
+   * the raster, which would pull the minimum down for a reason that has nothing to do with the lemma.
+   */
   minOnNext: number;
   meanOnNext: number;
   /** The same on R itself. */
@@ -229,6 +233,8 @@ export function rectangleExperiment(n: number, S: number, angle: number, length:
   const next = rectangle([(length / 2) * ux, (length / 2) * uy], angle, length, width);
   const input = rasterIndicator(rect, nn, S);
   const output = modulus(halfPlane(input, nn, phi));
+  const cell = S / nn;
+  const inner = rectangle([(length / 2) * ux, (length / 2) * uy], angle, Math.max(cell, length - 2 * cell), Math.max(cell, width - 2 * cell));
   let min = Infinity;
   let sum = 0;
   let count = 0;
@@ -239,7 +245,7 @@ export function rectangleExperiment(n: number, S: number, angle: number, length:
       const p = cellCentre(i, j, nn, S);
       if (insideConvex(next, p)) {
         const v = output[j * nn + i];
-        min = Math.min(min, v);
+        if (insideConvex(inner, p)) min = Math.min(min, v);
         sum += v;
         count++;
       } else if (insideConvex(rect, p)) {
@@ -254,7 +260,7 @@ export function rectangleExperiment(n: number, S: number, angle: number, length:
     rect,
     next,
     output,
-    minOnNext: count ? min : Number.NaN,
+    minOnNext: Number.isFinite(min) ? min : Number.NaN,
     meanOnNext: count ? sum / count : Number.NaN,
     meanOnRect: countR ? sumR / countR : Number.NaN,
   };

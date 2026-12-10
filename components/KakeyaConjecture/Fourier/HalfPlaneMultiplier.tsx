@@ -132,8 +132,9 @@ export function HalfPlaneMultiplier() {
         <HalfPlaneCallout offsetDeg={offsetDeg} exp={exp} length={length} width={width} />
         <DemoNote>
           A 256 × 256 FFT on a periodic square of side 64; the rectangle is sampled with 3 × 3 points per cell. The multiplier is 1 where ξ·e &gt; 0, ½ on the
-          boundary line, 0 elsewhere. Periodicity and the pixel edges pull the smallest value a little below the real-line constant log 2 / 2π ≈ 0.110; the mean
-          over the translate on the real line would be 2 log 2 / 2π ≈ 0.221.
+          boundary line, 0 elsewhere. The smallest value skips the cells cut by the translate&rsquo;s edges, which see only part of R. The FFT is periodic, so for the
+          longest rectangles along the grid axes the far images of R pull the smallest value below the real-line constant log 2 / 2π ≈ 0.110, to about 0.06 at
+          length 14. On the real line the mean over the translate would be 2 log 2 / 2π ≈ 0.221.
         </DemoNote>
       </DemoControls>
     </DemoFrame>
@@ -167,8 +168,8 @@ function HalfPlaneCallout({ offsetDeg, exp, length, width }: { offsetDeg: number
     return (
       <DemoCallout tone="rose">
         The half-plane&rsquo;s edge is perpendicular to the long side, so along every line parallel to that side the multiplier acts as ½(1 + iH), with H the
-        Hilbert transform. The Hilbert transform of an interval decays only like the logarithm, so on the whole translate the output stays at least{' '}
-        {fixed(exp.minOnNext, 3)}, whatever the length or the width. A thin rectangle, and a fixed fraction of its mass spilling into the next one along: that is
+        Hilbert transform. The Hilbert transform of an interval decays only like the logarithm, so on the translate the output stays at least{' '}
+        {fixed(exp.minOnNext, 3)}, close to log 2 / 2π, and changing the length or the width barely moves it. A thin rectangle, and a fixed fraction of its mass spilling into the next one along: that is
         Fefferman&rsquo;s lemma.
       </DemoCallout>
     );
