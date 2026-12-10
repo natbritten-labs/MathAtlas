@@ -14,8 +14,8 @@ import { INK } from '../shared/canvas';
 const POS: Record<NodeId, { x: number; y: number; lines: string[] }> = {
   'local-smoothing': { x: 330, y: 40, lines: ['Local smoothing'] },
   'bochner-riesz': { x: 160, y: 130, lines: ['Bochner–Riesz'] },
-  restriction: { x: 500, y: 130, lines: ['Restriction'] },
-  'kakeya-maximal': { x: 560, y: 230, lines: ['Kakeya', 'maximal'] },
+  restriction: { x: 400, y: 130, lines: ['Restriction'] },
+  'kakeya-maximal': { x: 580, y: 130, lines: ['Kakeya', 'maximal'] },
   'kakeya-set': { x: 330, y: 230, lines: ['Kakeya set', '(Hausdorff)'] },
   'kakeya-minkowski': { x: 190, y: 320, lines: ['Kakeya set', '(Minkowski)'] },
   nikodym: { x: 470, y: 320, lines: ['Nikodym'] },

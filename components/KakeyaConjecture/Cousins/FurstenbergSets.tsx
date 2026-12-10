@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { Key, Legend } from '@/components/Mechanics/Rotation/shared';
 import { type GridFurstenberg, MAX_GRID_M, gridFurstenberg, renWangBound, renWangBranch } from '@/lib/kakeya/cousins';
-import { INK, disc, drawAxes, heat, label, makePlot, pointerPos, useCanvas } from '../shared/canvas';
+import { FONT, INK, disc, drawAxes, heat, makePlot, pointerPos, useCanvas } from '../shared/canvas';
 import { fixed, grouped } from '../shared/format';
 
 /**
@@ -49,9 +49,17 @@ export function FurstenbergSets() {
       ctx.lineTo(plot.x(1), plot.y(1));
       ctx.stroke();
       ctx.restore();
-      label(ctx, 's + t', plot.x(0.78), plot.y(0.35), INK.text, 'center');
-      label(ctx, '(3s + t)/2', plot.x(0.42), plot.y(1.05), INK.text, 'center');
-      label(ctx, 's + 1', plot.x(0.75), plot.y(1.75), INK.background, 'center');
+      // Plain text on the heat map: light on the dark regions, dark on the pale corner.
+      ctx.save();
+      ctx.font = FONT;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = INK.text;
+      ctx.fillText('s + t', plot.x(0.78), plot.y(0.35));
+      ctx.fillText('(3s + t)/2', plot.x(0.42), plot.y(1.05));
+      ctx.fillStyle = INK.background;
+      ctx.fillText('s + 1', plot.x(0.75), plot.y(1.75));
+      ctx.restore();
       if (Number.isFinite(g.sEst) && Number.isFinite(g.tEst)) {
         ctx.strokeStyle = INK.area;
         ctx.lineWidth = 2;
@@ -177,7 +185,7 @@ function FurstenbergCallout({ g, m }: { g: GridFurstenberg; m: number }) {
         {grouped(g.lines)} lines, each through {g.perLine} points, use only {grouped(g.points)} points between them, not {grouped(g.lines * g.perLine)}: on average
         each point lies on {grouped(Math.round(g.incidences / g.points))} of the lines. At scale δ = 1/{m * m} this is s ≈ {fixed(g.sEst, 2)} and t ≈{' '}
         {fixed(g.tEst, 2)}, and the set has dimension about {fixed(g.dimEst, 2)}, just above the Ren–Wang bound {fixed(b, 2)} (the excess is the factor 2 in the
-        point count, which fades as m grows). Here the measured dimension meets the bound, so grids like this one show it cannot be improved at (1/2, 3/2).
+        point count, which fades as m grows). In the limit the dimension meets the bound, so grids like this one show it cannot be improved at (1/2, 3/2).
       </DemoCallout>
     );
   }

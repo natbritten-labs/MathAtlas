@@ -4,7 +4,7 @@ import React, { useRef, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { Key, Legend } from '@/components/Mechanics/Rotation/shared';
 import { CapLocalSearch, ExactCapSearch, KNOWN_MAX_CAPS, MAX_EXACT_CAP_N, digits, ellenbergGijswijtBound } from '@/lib/kakeya/caps';
-import { INK, disc, drawAxes, drawCurve, label, makePlot, superscript, useCanvas, useChunkedLoop } from '../shared/canvas';
+import { FONT, INK, disc, drawAxes, drawCurve, label, makePlot, superscript, useCanvas, useChunkedLoop } from '../shared/canvas';
 import { grouped } from '../shared/format';
 
 /**
@@ -88,8 +88,8 @@ export function CapSets() {
 
   const chart = useCanvas(
     (ctx, width, height) => {
-      const plot = makePlot(width, height, [0.5, 6.5], [0, 6], { left: 44, right: 12, top: 12, bottom: 34 });
-      drawAxes(ctx, plot, [1, 2, 3, 4, 5, 6], [0, 1, 2, 3, 4, 5, 6], { xLabel: 'n', fmtY: (v) => (v === 0 ? '1' : `10${superscript(v)}`) });
+      const plot = makePlot(width, height, [0.5, 6.5], [0, 3], { left: 44, right: 12, top: 12, bottom: 34 });
+      drawAxes(ctx, plot, [1, 2, 3, 4, 5, 6], [0, 1, 2, 3], { xLabel: 'n', fmtY: (v) => (v === 0 ? '1' : `10${superscript(v)}`) });
       const lg = (v: number) => Math.log10(Math.max(1, v));
       drawCurve(ctx, plot, [1, 2, 3, 4, 5, 6].map((k) => [k, lg(3 ** k)]), INK.muted, 1.5, [5, 4]);
       drawCurve(ctx, plot, [1, 2, 3, 4, 5, 6].map((k) => [k, lg(ellenbergGijswijtBound(k))]), INK.proved, 2);
@@ -102,10 +102,17 @@ export function CapSets() {
           ctx.fillStyle = INK.field;
           ctx.fillRect(x + 1, plot.y(lg(best.length)), w, plot.y(0) - plot.y(lg(best.length)));
         }
-        label(ctx, String(KNOWN_MAX_CAPS[k]), x - w / 2 - 1, plot.y(lg(KNOWN_MAX_CAPS[k])) - 8, INK.data, 'center');
+        // The value sits inside its bar, clear of the curves that pass just above.
+        ctx.save();
+        ctx.font = FONT;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = INK.background;
+        ctx.fillText(String(KNOWN_MAX_CAPS[k]), x - w / 2 - 1, (plot.y(lg(KNOWN_MAX_CAPS[k])) + plot.y(0)) / 2);
+        ctx.restore();
       }
       label(ctx, '3ⁿ', plot.x(6) - 4, plot.y(lg(729)) - 10, INK.dim, 'right');
-      label(ctx, 'Ellenberg–Gijswijt', plot.x(1.1), plot.y(lg(ellenbergGijswijtBound(2))) - 18, INK.proved, 'left');
+      label(ctx, 'Ellenberg–Gijswijt', plot.x(1.6), plot.y(lg(ellenbergGijswijtBound(2))) - 26, INK.proved, 'left');
     },
     [n, best.length]
   );

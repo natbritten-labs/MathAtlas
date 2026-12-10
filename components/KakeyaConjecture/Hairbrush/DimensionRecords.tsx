@@ -5,7 +5,7 @@ import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider
 import { Key, Legend } from '@/components/Mechanics/Rotation/shared';
 import { FORMULA_BOUNDS, bestFormulaAt, overtakesAt } from '@/lib/kakeya/bound-formulas';
 import { R3_BOUNDS, bestR3HausdorffBound } from '@/lib/kakeya/history';
-import { INK, disc, drawAxes, drawCurve, label, makePlot, niceTicks, useCanvas } from '../shared/canvas';
+import { FONT, INK, disc, drawAxes, drawCurve, label, makePlot, niceTicks, useCanvas } from '../shared/canvas';
 import { fixed } from '../shared/format';
 
 /**
@@ -14,6 +14,16 @@ import { fixed } from '../shared/format';
  */
 
 const FORMULA_COLOURS = [INK.area, INK.proved, INK.tube, INK.accent];
+
+/** Side of the marker and vertical offset for each year's label on the records chart. */
+function labelPlace(year: number, sticky: boolean): ['left' | 'right', number] {
+  if (year === 1983) return ['right', 12]; // Drury, below the line, clear of the 1999 stack
+  if (year === 1991) return ['right', 12]; // Bourgain
+  if (year === 1995) return ['left', -12]; // Wolff: to the left, clear of Katz–Łaba–Tao
+  if (year === 2000) return ['right', -14]; // Katz–Łaba–Tao, above the record line
+  if (year === 2019) return ['left', 14]; // Katz–Zahl, below it
+  return ['left', sticky ? 12 : -12]; // Wang–Zahl
+}
 const YEARS: [number, number] = [1966, 2028];
 
 export function DimensionRecords() {
@@ -34,7 +44,11 @@ export function DimensionRecords() {
       }
       drawCurve(ctx, plot, steps, INK.proved, 2);
       ctx.save();
-      let flip = 0;
+      // Results from the same year sit a few pixels apart, so their labels go in a stack to the right,
+      // in the order of their values, joined to their markers by short leaders.
+      const counts = new Map<number, number>();
+      for (const b of R3_BOUNDS) counts.set(b.year, (counts.get(b.year) ?? 0) + 1);
+      const stacked: { y: number; x: number; text: string; colour: string }[] = [];
       for (const b of R3_BOUNDS) {
         if (b.who.includes('plane')) continue;
         const v = b.value + (b.plusEpsilon ? 0.025 : 0);
@@ -50,9 +64,35 @@ export function DimensionRecords() {
           ctx.stroke();
         } else disc(ctx, x, y, 4.5, colour);
         const name = b.who.replace(' (sticky sets)', ', sticky').replace('Katz, Łaba and Tao', 'Katz–Łaba–Tao').replace(' and ', '–');
-        const dy = (flip++ % 2 ? 1 : -1) * 12;
-        label(ctx, `${name}${b.plusEpsilon ? ' (+c)' : ''}`, x + (b.year > 2015 ? -8 : 8), y + dy, colour, b.year > 2015 ? 'right' : 'left');
+        const text = `${name}${b.plusEpsilon ? ' (+c)' : ''}`;
+        if ((counts.get(b.year) ?? 0) > 2) {
+          stacked.push({ y, x, text, colour });
+          continue;
+        }
+        // Where each label goes, chosen so that the cluster near 5/2 stays readable at phone width.
+        const [side, dy] = labelPlace(b.year, sticky);
+        label(ctx, text, x + (side === 'left' ? -8 : 8), y + dy, colour, side === 'left' ? 'right' : 'left');
       }
+      stacked.sort((p, q) => q.y - p.y);
+      const gap = 14;
+      const mid = stacked.reduce((t, p) => t + p.y, 0) / Math.max(1, stacked.length);
+      ctx.font = FONT;
+      const widest = Math.max(0, ...stacked.map((p) => ctx.measureText(p.text).width));
+      // To the right if the stack fits, otherwise to the left of the markers.
+      const toRight = stacked.length > 0 && stacked[0].x + 30 + widest < width - 4;
+      const sgn = toRight ? 1 : -1;
+      stacked.forEach((p, i) => {
+        const ly = mid + ((stacked.length - 1) / 2 - i) * gap;
+        ctx.strokeStyle = p.colour;
+        ctx.globalAlpha = 0.6;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(p.x + sgn * 6, p.y);
+        ctx.lineTo(p.x + sgn * 26, ly);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+        label(ctx, p.text, p.x + sgn * 30, ly, p.colour, toRight ? 'left' : 'right');
+      });
       ctx.restore();
     },
     []
@@ -135,7 +175,7 @@ export function DimensionRecords() {
           )}
         </DemoCallout>
         <DemoNote>
-          Dates and values come from Zahl&rsquo;s survey (arXiv:2512.09397, December 2025) and the papers it cites. Bourgain&rsquo;s 1999 and Katz and Tao&rsquo;s
+          Dates and values come from the original papers, as cited in Zahl&rsquo;s survey (arXiv:2512.09397, December 2025). Bourgain&rsquo;s 1999 and Katz and Tao&rsquo;s
           1999 formulas bound the Minkowski dimension; later improvements for large n (Katz and Tao 2002, and work using polynomial partitioning) are not formulas of
           this simple kind and are left off. Bounds written &ldquo;+c&rdquo; exceed 5/2 by an absolute constant too small to draw, so they are lifted slightly.
         </DemoNote>
