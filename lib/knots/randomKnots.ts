@@ -41,7 +41,7 @@ export function gaussianPolygon(n: number, rand: () => number): Vec3[] {
 export type KnotClass = { kind: 'unknot' } | { kind: 'knot'; name: string | null; crossings: number } | { kind: 'undecided'; crossings: number };
 
 /** Largest contraction width evaluated (the Jones computation's cost grows like 2 to this power). */
-export const MAX_WIDTH = 16;
+const MAX_WIDTH = 16;
 
 /** Identifies the knot type of a closed curve, as described in the file header. */
 export function classifyCurve(curve: readonly Vec3[], table: readonly KnotRecord[]): KnotClass {

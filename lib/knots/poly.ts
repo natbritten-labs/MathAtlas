@@ -12,7 +12,7 @@ export interface Laurent {
   readonly c: readonly number[];
 }
 
-export class PolynomialOverflowError extends Error {
+class PolynomialOverflowError extends Error {
   constructor() {
     super('A coefficient grew beyond exact integer range.');
   }
@@ -42,7 +42,7 @@ export const mono = (e: number, k = 1): Laurent => lp(e, [k]);
 export const isZero = (p: Laurent) => p.c.length === 0;
 
 /** Highest exponent (−∞ for the zero polynomial). */
-export const high = (p: Laurent) => (p.c.length ? p.low + p.c.length - 1 : -Infinity);
+const high = (p: Laurent) => (p.c.length ? p.low + p.c.length - 1 : -Infinity);
 
 export function add(p: Laurent, q: Laurent): Laurent {
   if (isZero(p)) return q;
@@ -55,9 +55,6 @@ export function add(p: Laurent, q: Laurent): Laurent {
   return lp(low, c);
 }
 
-export const scale = (p: Laurent, k: number): Laurent => lp(p.low, p.c.map((v) => v * k));
-export const neg = (p: Laurent): Laurent => scale(p, -1);
-export const sub = (p: Laurent, q: Laurent): Laurent => add(p, neg(q));
 /** Multiplies by x^e. */
 export const shift = (p: Laurent, e: number): Laurent => (isZero(p) ? p : { low: p.low + e, c: p.c });
 
@@ -112,19 +109,9 @@ export function divideExponents(p: Laurent, d: number): Laurent {
   return lp(low, c);
 }
 
-/** Value at x = v (floating point). */
-export function evaluate(p: Laurent, v: number): number {
-  let s = 0;
-  p.c.forEach((k, i) => (s += k * Math.pow(v, p.low + i)));
-  return s;
-}
-
-/** Sum of coefficients, i.e. the value at x = 1, exactly. */
-export const atOne = (p: Laurent) => p.c.reduce((s, v) => s + v, 0);
-
 const SUPERSCRIPT = '⁰¹²³⁴⁵⁶⁷⁸⁹';
 /** Superscript digits with a superscript minus, e.g. −3 → ⁻³. */
-export function superscript(n: number): string {
+function superscript(n: number): string {
   const digits = String(Math.abs(n))
     .split('')
     .map((d) => SUPERSCRIPT[Number(d)])
@@ -159,9 +146,6 @@ export function format(p: Laurent, variable = 't', { ascending = false, half = f
   }
   return out;
 }
-
-/** Span: highest minus lowest exponent (0 for monomials and zero). */
-export const span = (p: Laurent) => (isZero(p) ? 0 : p.c.length - 1);
 
 // ---------------------------------------------------------------------------
 // Two-variable Laurent polynomials, for HOMFLY-PT: keys "a,z" → coefficient.

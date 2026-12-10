@@ -28,7 +28,7 @@ export interface SurfaceViewerProps {
   ariaLabel: string;
 }
 
-export const SIDE_COLOURS = { positive: '#38bdf8', negative: '#f472b6' } as const;
+const SIDE_COLOURS = { positive: '#38bdf8', negative: '#f472b6' } as const;
 const BAND = '#cbd5e1';
 const SCALE = 2.3;
 

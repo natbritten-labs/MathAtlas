@@ -25,7 +25,7 @@ export interface ComputedKeys {
 const smaller = (a: string, b: string) => (a < b ? a : b);
 
 /** The Jones polynomial up to mirror image (t ↔ t⁻¹). */
-export const jonesKey = (p: Laurent) => smaller(format(p), format(substitutePower(p, -1)));
+const jonesKey = (p: Laurent) => smaller(format(p), format(substitutePower(p, -1)));
 
 /**
  * The HOMFLY-PT polynomial up to mirror image. With KnotInfo's skein relation the mirror image has

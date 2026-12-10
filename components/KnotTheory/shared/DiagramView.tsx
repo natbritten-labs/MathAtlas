@@ -10,7 +10,7 @@ import { INK, STRAND } from './palette';
  * counterclockwise order in the PD code is counterclockwise on screen too.
  */
 
-export interface CrossingMark {
+interface CrossingMark {
   index: number;
   colour: string;
   label?: string;

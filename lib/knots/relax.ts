@@ -60,7 +60,7 @@ export function resample(curve: readonly Vec3[], count: number): Vec3[] {
   return out;
 }
 
-export function curveLength(curve: readonly Vec3[]): number {
+function curveLength(curve: readonly Vec3[]): number {
   let L = 0;
   for (let i = 0; i < curve.length; i++) {
     const a = curve[i], b = curve[(i + 1) % curve.length];
@@ -114,7 +114,7 @@ function topology(c: Chain) {
 }
 
 /** Distance between segments [p1, p2] and [q1, q2] in space. */
-export function segmentDistance(p: Float64Array, a: number, b: number, c: number, d: number): number {
+function segmentDistance(p: Float64Array, a: number, b: number, c: number, d: number): number {
   return segmentClosest(p, a, b, c, d, CLOSEST);
 }
 

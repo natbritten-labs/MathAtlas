@@ -24,7 +24,7 @@
  */
 import { type Diagram, edgeEnds, faces } from './diagram';
 
-export interface SeifertCircle {
+interface SeifertCircle {
   /** Edges of the diagram met going round the circle in its orientation. */
   edges: number[];
   /** The crossing passed (as a smoothing arc) after each edge. */
@@ -37,7 +37,7 @@ export interface SeifertCircle {
   depth: number;
 }
 
-export interface SeifertBand {
+interface SeifertBand {
   crossing: number;
   sign: 1 | -1;
   /** The circles joined: [the one through the incoming under-edge, the one through the outgoing under-edge]. */
@@ -84,7 +84,7 @@ class UnionFind {
 }
 
 /** The outgoing edge each incoming edge turns into under the oriented smoothing. */
-export function smoothingSuccessor(d: Diagram): Map<number, number> {
+function smoothingSuccessor(d: Diagram): Map<number, number> {
   const next = new Map<number, number>();
   d.x.forEach((q, i) => {
     if (d.sign[i] === 1) {
@@ -464,7 +464,7 @@ export function seifertPicture(d: Diagram, S: Seifert, dr: DrawingLike): Seifert
   return { runs, ends, centres, rounded, polygons };
 }
 
-export interface SurfaceDisc {
+interface SurfaceDisc {
   circle: number;
   /** The boundary polygon in the plane, and the height of the disc. */
   polygon: Vec2[];
@@ -473,7 +473,7 @@ export interface SurfaceDisc {
   up: boolean;
 }
 
-export interface SurfaceBand {
+interface SurfaceBand {
   band: number;
   /** grid[i][j]: the point at step i along the band (from its first circle) and j across it. */
   grid: Vec3[][];

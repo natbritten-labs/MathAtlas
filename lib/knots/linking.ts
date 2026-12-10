@@ -80,7 +80,7 @@ function segmentDistance(p1: Vec3, p2: Vec3, q1: Vec3, q2: Vec3): number {
 }
 
 /** Radius of the fixed ring and of the moving ring in {@link throughRing}, and the moving ring's offset. */
-export const RING = { fixed: 1.5, moving: 1, offset: 0.15 } as const;
+const RING = { fixed: 1.5, moving: 1, offset: 0.15 } as const;
 
 /**
  * Two round rings: a fixed one in the horizontal plane, and one in an upright plane whose centre

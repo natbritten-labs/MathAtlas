@@ -135,9 +135,6 @@ export function determinantOf(delta: readonly number[]): number {
   return Math.abs(delta.reduce((s, c, i) => s + (i % 2 === 0 ? c : -c), 0));
 }
 
-/** Half the span of Δ: a lower bound for the genus. */
-export const genusBound = (delta: readonly number[]) => (delta.length - 1) / 2;
-
 /**
  * Conway's polynomial ∇(z), coefficients from z⁰ up, from a symmetric Δ with Δ(1) = 1, using
  * t + t⁻¹ = z² + 2.
@@ -192,20 +189,5 @@ export function formatAlexander(delta: readonly number[]): string {
     if (out === '') out = c < 0 ? `−${body}` : body;
     else out += c < 0 ? ` − ${body}` : ` + ${body}`;
   }
-  return out || '0';
-}
-
-/** Formats ∇(z), lowest power first, e.g. "1 + z²". */
-export function formatConway(z: readonly number[]): string {
-  const sup = (k: number) => String(k).split('').map((ch) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(ch)]).join('');
-  let out = '';
-  z.forEach((c, i) => {
-    if (c === 0) return;
-    const power = i === 0 ? '' : i === 1 ? 'z' : `z${sup(i)}`;
-    const mag = Math.abs(c);
-    const body = i === 0 ? String(mag) : mag === 1 ? power : `${mag}${power}`;
-    if (out === '') out = c < 0 ? `−${body}` : body;
-    else out += c < 0 ? ` − ${body}` : ` + ${body}`;
-  });
   return out || '0';
 }

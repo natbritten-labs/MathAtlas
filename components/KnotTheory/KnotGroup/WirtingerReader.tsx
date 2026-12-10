@@ -27,7 +27,7 @@ export function Gen({ arc, inverse = false }: { arc: number; inverse?: boolean }
   );
 }
 
-export function Relation({ r }: { r: WirtingerRelation }) {
+function Relation({ r }: { r: WirtingerRelation }) {
   return (
     <span className="whitespace-nowrap">
       <Gen arc={r.b} /> = {r.sign === 1 ? <Gen arc={r.o} /> : <Gen arc={r.o} inverse />} <Gen arc={r.a} />{' '}

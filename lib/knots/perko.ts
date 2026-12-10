@@ -15,7 +15,7 @@ import { r1Add, r2Add, r2AddOptions, r3Move, r3Sites } from './moves';
 import { diagramOf, findKnot } from './table';
 
 /** Moves that make a diagram worse: finger moves, the occasional kink, and triangle slides, recorded. */
-export function mixPath(d: Diagram, rounds: number, seed: number): PathStep[] {
+function mixPath(d: Diagram, rounds: number, seed: number): PathStep[] {
   const rand = seeded(seed);
   let cur = d;
   const out: PathStep[] = [{ diagram: d, move: 'start' }];

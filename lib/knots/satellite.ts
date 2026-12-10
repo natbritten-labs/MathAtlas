@@ -72,7 +72,7 @@ export function substitute(a: readonly number[], w: number): number[] {
 }
 
 /** Alexander polynomial of a satellite: companion polynomial at t^w times the pattern's. */
-export function satelliteAlexander(companion: readonly number[], pattern: readonly number[], winding: number): number[] {
+function satelliteAlexander(companion: readonly number[], pattern: readonly number[], winding: number): number[] {
   return normaliseAlexander(mul(substitute(companion, Math.abs(winding)), pattern));
 }
 

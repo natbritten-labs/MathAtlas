@@ -13,7 +13,7 @@ import { type Diagram, edgeEnds, faces, isConnected, overInPos, splitPieces } fr
 
 export type Vec2 = [number, number];
 
-export interface DrawnCrossing {
+interface DrawnCrossing {
   /** Position in the drawing. */
   p: Vec2;
   /** Component and sample index (fractional) of the over- and under-passes. */

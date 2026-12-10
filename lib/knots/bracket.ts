@@ -13,7 +13,7 @@
  * ⟨unknot⟩ = 1; and V(t) = (−A³)^(−writhe)·⟨D⟩ with A = t^(−1/4). These give the right-handed trefoil
  * V = t + t³ − t⁴, matching KnotInfo (checked for every knot in the table by the tests).
  */
-import { type Diagram, type Quad, components, writhe } from './diagram';
+import { type Diagram, type Quad, writhe } from './diagram';
 import { type Laurent, ONE, ZERO, add, divideExponents, isZero, lp, mono, mul, pow, shift } from './poly';
 
 /** d = −A² − A⁻², the value of a closed loop. */
@@ -94,7 +94,7 @@ function join(m: Matching, arcs: readonly [number, number][]): { m: Matching; lo
  * An order for absorbing the crossings: always the one sharing most edges with the tangle so far,
  * which keeps the boundary short.
  */
-export function contractionOrder(x: readonly Quad[]): number[] {
+function contractionOrder(x: readonly Quad[]): number[] {
   const n = x.length;
   if (n === 0) return [];
   const done = new Array(n).fill(false);
@@ -207,9 +207,6 @@ export function jones(d: Diagram): Laurent {
   return divideExponents(jonesHalf(d), 2);
 }
 
-/** True when the diagram has a single component, so V lives in ℤ[t, t⁻¹]. */
-export const isKnot = (d: Diagram) => components(d).length + d.loops === 1;
-
 // ---------------------------------------------------------------------------
 // The state sum written out, for small diagrams (the animated demo)
 // ---------------------------------------------------------------------------
@@ -224,7 +221,7 @@ export interface SmoothingState {
 }
 
 /** Evaluates one state: smooths each crossing as chosen and counts the loops. */
-export function evaluateState(d: Diagram, choice: readonly ('A' | 'B')[]): SmoothingState {
+function evaluateState(d: Diagram, choice: readonly ('A' | 'B')[]): SmoothingState {
   let m: Matching = new Map();
   let loops = 0;
   d.x.forEach(([a, b, c, e], i) => {

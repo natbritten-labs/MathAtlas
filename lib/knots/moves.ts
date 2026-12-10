@@ -11,7 +11,6 @@ import {
   type Diagram,
   type Quad,
   canonical,
-  components,
   edgeEnds,
   faces,
   isInPos,
@@ -57,12 +56,6 @@ export function smooth(d: Diagram, i: number): Diagram {
     [q[0], q[(o + 2) % 4]],
     [q[o], q[2]],
   ]);
-}
-
-/** The unoriented smoothings used by the Kauffman bracket: 'A' joins a–b and c–d, 'B' joins a–d and b–c. */
-export function smoothAB(d: Diagram, i: number, kind: 'A' | 'B'): Diagram {
-  const [a, b, c, e] = d.x[i];
-  return erase(d, new Set([i]), kind === 'A' ? [[a, b], [c, e]] : [[a, e], [b, c]]);
 }
 
 const throughJoins = (q: Quad): [number, number][] => [
@@ -333,6 +326,3 @@ export function simplify(d: Diagram, maxR3 = 200): { diagram: Diagram; steps: Si
   // Drop trailing R3 moves that led nowhere? They do not change the crossing count, so keep the record.
   return { diagram: cur, steps };
 }
-
-/** Number of components (with crossings) — re-exported for callers that only need the simplifier. */
-export const pieces = (d: Diagram) => components(d).length;

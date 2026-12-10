@@ -112,7 +112,7 @@ export function edgeEnds(d: Diagram): EdgeEnds {
 }
 
 /** The edge that follows e along its component. */
-export function successor(d: Diagram): Map<number, number> {
+function successor(d: Diagram): Map<number, number> {
   const next = new Map<number, number>();
   d.x.forEach((q, i) => {
     next.set(q[0], q[2]);
@@ -144,8 +144,6 @@ export function components(d: Diagram): number[][] {
 
 export const componentCount = (d: Diagram) => components(d).length + d.loops;
 
-export const crossingCount = (d: Diagram) => d.x.length;
-
 export const writhe = (d: Diagram) => d.sign.reduce<number>((s, v) => s + v, 0);
 
 /** Which component each edge belongs to. */
@@ -171,12 +169,6 @@ export function linkingNumber(d: Diagram, i: number, j: number): number {
   return s / 2;
 }
 
-/** Writhe counted over self-crossings only (crossings of a component with itself). */
-export function selfWrithe(d: Diagram): number {
-  const cc = crossingComponents(d);
-  return cc.reduce((s, [u, o], k) => (u === o ? s + d.sign[k] : s), 0);
-}
-
 /** Relabels the edges 1, 2, 3, … along each component in turn (the standard form of a PD code). */
 export function canonical(d: Diagram): Diagram {
   const map = new Map<number, number>();
@@ -184,9 +176,6 @@ export function canonical(d: Diagram): Diagram {
   for (const c of components(d)) for (const e of c) map.set(e, k++);
   return { x: d.x.map((q) => q.map((e) => map.get(e)!) as unknown as Quad), sign: d.sign.slice(), loops: d.loops };
 }
-
-/** The PD code as a list of quads. */
-export const pdOf = (d: Diagram): Quad[] => d.x.map((q) => [...q] as unknown as Quad);
 
 /** The mirror image: every crossing switched. */
 export function mirror(d: Diagram): Diagram {

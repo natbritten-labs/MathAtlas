@@ -22,7 +22,7 @@ export function randomPolygon(n: number, seed: number): Vec3[] {
   return pts;
 }
 
-export type TrialOutcome = 'minimal' | 'stuck' | 'unknown';
+type TrialOutcome = 'minimal' | 'stuck' | 'unknown';
 
 export interface Trial {
   seed: number;

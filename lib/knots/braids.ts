@@ -54,7 +54,7 @@ export function braidClosure(w: BraidWord, strands = strandsOf(w)): Diagram {
 }
 
 /** The permutation a braid induces on strand positions (bottom position → top position). */
-export function braidPermutation(w: BraidWord, strands = strandsOf(w)): number[] {
+function braidPermutation(w: BraidWord, strands = strandsOf(w)): number[] {
   const at = Array.from({ length: strands }, (_, i) => i); // at[pos] = strand
   for (const g of w) {
     const i = Math.abs(g) - 1;
@@ -122,26 +122,6 @@ export const conjugate = (w: BraidWord): number[] => (w.length ? [w[w.length - 1
 /** Markov stabilisation: add a new strand and the letter σₙ^(±1) (same closure, one more crossing). */
 export function stabilise(w: BraidWord, strands: number, positive = true): { word: number[]; strands: number } {
   return { word: [...w, positive ? strands : -strands], strands: strands + 1 };
-}
-
-/** Formats a word as σ₁σ₂⁻¹σ₁…, with powers grouped. */
-export function formatBraid(w: BraidWord): string {
-  if (!w.length) return 'the empty braid';
-  const SUB = '₀₁₂₃₄₅₆₇₈₉';
-  const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
-  const sub = (n: number) => String(n).split('').map((c) => SUB[Number(c)]).join('');
-  const sup = (n: number) => String(n).split('').map((c) => SUP[Number(c)]).join('');
-  const parts: string[] = [];
-  for (let k = 0; k < w.length; ) {
-    let j = k;
-    while (j < w.length && w[j] === w[k]) j++;
-    const run = j - k;
-    const g = w[k];
-    const power = g > 0 ? (run > 1 ? sup(run) : '') : `⁻${run > 1 ? sup(run) : '¹'}`;
-    parts.push(`σ${sub(Math.abs(g))}${power}`);
-    k = j;
-  }
-  return parts.join('');
 }
 
 // ---------------------------------------------------------------------------

@@ -16,7 +16,7 @@ import type { Drawing, Vec2 } from './layout';
 /** Largest DT code rebuilt (the search is exponential in the worst case). */
 export const MAX_DT_CROSSINGS = 16;
 /** Largest PD code accepted from text. */
-export const MAX_PD_CROSSINGS = 30;
+const MAX_PD_CROSSINGS = 30;
 
 const integers = (text: string) => (text.match(/-?\d+/g) ?? []).map(Number);
 

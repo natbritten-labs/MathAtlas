@@ -36,15 +36,6 @@ export function wirtinger(d: Diagram): Wirtinger {
   };
 }
 
-const SUB = '₀₁₂₃₄₅₆₇₈₉';
-const sub = (n: number) => String(n).split('').map((c) => SUB[Number(c)]).join('');
-
-/** A relation written out, e.g. "x₃ = x₁ x₂ x₁⁻¹" (arcs numbered from 1). */
-export function formatRelation(r: WirtingerRelation): string {
-  const x = (i: number) => `x${sub(i + 1)}`;
-  return r.sign === 1 ? `${x(r.b)} = ${x(r.o)} ${x(r.a)} ${x(r.o)}⁻¹` : `${x(r.b)} = ${x(r.o)}⁻¹ ${x(r.a)} ${x(r.o)}`;
-}
-
 // ---------------------------------------------------------------------------
 // Finite permutation groups
 // ---------------------------------------------------------------------------

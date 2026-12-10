@@ -33,9 +33,3 @@ export function identify(d: Diagram, table: readonly KnotRecord[]): Identificati
   }
   return { jones: J, alexander: A, matches, unknotCandidate: J.c.length === 1 && J.low === 0 && J.c[0] === 1 };
 }
-
-/** A short description of an identification, e.g. "5₂ (mirror image)". */
-export function describeMatch(m: { knot: KnotRecord; mirror: boolean }, pretty: (name: string) => string): string {
-  const amph = m.knot.symmetry.includes('amphicheiral');
-  return m.mirror && !amph ? `the mirror image of ${pretty(m.knot.name)}` : pretty(m.knot.name);
-}

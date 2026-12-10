@@ -41,7 +41,7 @@ const fmul = (a: Frac, b: Frac) => fr(a.n * b.n, a.d * b.d);
 const fdiv = (a: Frac, b: Frac) => fr(a.n * b.d, a.d * b.n);
 
 /** Signature (number of positive minus negative eigenvalues) and nullity of a symmetric matrix. */
-export function symmetricSignature(m: readonly (readonly number[])[]): { signature: number; nullity: number } {
+function symmetricSignature(m: readonly (readonly number[])[]): { signature: number; nullity: number } {
   const n = m.length;
   const a: Frac[][] = m.map((row) => row.map((v) => fr(BigInt(v))));
   let pos = 0;
@@ -88,62 +88,6 @@ export function symmetricSignature(m: readonly (readonly number[])[]): { signatu
 /** Signature of a knot from a Seifert matrix: sign(V + Vᵀ). */
 export function signatureFromSeifert(V: readonly (readonly number[])[]): number {
   return symmetricSignature(V.map((row, i) => row.map((v, j) => v + V[j][i]))).signature;
-}
-
-/**
- * The Levine–Tristram signature σ_ω = sign((1 − ω)V + (1 − ω̄)Vᵀ) at ω = e^(iθ), by eigenvalues of
- * the Hermitian matrix in floating point (for plotting only).
- */
-export function tristramLevine(V: readonly (readonly number[])[], theta: number): number {
-  const n = V.length;
-  if (n === 0) return 0;
-  const c = Math.cos(theta);
-  const s = Math.sin(theta);
-  // (1 − ω)V + (1 − ω̄)Vᵀ = (1 − c)(V + Vᵀ) + i·s(Vᵀ − V)·(−1)… written as a real symmetric 2n×2n matrix.
-  const re = V.map((row, i) => row.map((v, j) => (1 - c) * (v + V[j][i])));
-  const im = V.map((row, i) => row.map((v, j) => s * (v - V[j][i])));
-  // Hermitian H = re + i·im with im antisymmetric; the real form [[re, −im], [im, re]] has each eigenvalue twice.
-  const big = Array.from({ length: 2 * n }, (_, i) =>
-    Array.from({ length: 2 * n }, (_, j) => {
-      const r = i % n, cc = j % n;
-      if (i < n && j < n) return re[r][cc];
-      if (i >= n && j >= n) return re[r][cc];
-      if (i < n && j >= n) return -im[r][cc];
-      return im[r][cc];
-    }),
-  );
-  const ev = jacobiEigenvalues(big);
-  const tol = 1e-9 * Math.max(1, ...ev.map(Math.abs));
-  return (ev.filter((e) => e > tol).length - ev.filter((e) => e < -tol).length) / 2;
-}
-
-/** Eigenvalues of a real symmetric matrix by cyclic Jacobi rotations. */
-export function jacobiEigenvalues(m: readonly (readonly number[])[]): number[] {
-  const n = m.length;
-  const a = m.map((r) => r.slice());
-  for (let sweep = 0; sweep < 60; sweep++) {
-    let off = 0;
-    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) off += a[i][j] * a[i][j];
-    if (off < 1e-22) break;
-    for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) {
-      if (Math.abs(a[p][q]) < 1e-300) continue;
-      const theta = (a[q][q] - a[p][p]) / (2 * a[p][q]);
-      const t = Math.sign(theta || 1) / (Math.abs(theta) + Math.sqrt(theta * theta + 1));
-      const c = 1 / Math.sqrt(t * t + 1);
-      const s = t * c;
-      for (let k = 0; k < n; k++) {
-        const akp = a[k][p], akq = a[k][q];
-        a[k][p] = c * akp - s * akq;
-        a[k][q] = s * akp + c * akq;
-      }
-      for (let k = 0; k < n; k++) {
-        const apk = a[p][k], aqk = a[q][k];
-        a[p][k] = c * apk - s * aqk;
-        a[q][k] = s * apk + c * aqk;
-      }
-    }
-  }
-  return a.map((r, i) => r[i]);
 }
 
 // ---------------------------------------------------------------------------

@@ -11,7 +11,7 @@ export type Vec3 = [number, number, number];
 /** A 3×3 rotation, rows are the screen x, screen y and towards-the-eye axes. */
 export type Rotation = [Vec3, Vec3, Vec3];
 
-export const IDENTITY: Rotation = [
+const IDENTITY: Rotation = [
   [1, 0, 0],
   [0, 1, 0],
   [0, 0, 1],
@@ -238,17 +238,4 @@ function segmentLinking(a1: Vec3, a2: Vec3, b1: Vec3, b2: Vec3): number {
   const omega = clampAsin(dot3(n1, n2)) + clampAsin(dot3(n2, n3)) + clampAsin(dot3(n3, n4)) + clampAsin(dot3(n4, n1));
   const sgn = Math.sign(dot3(cross3(sub3(b2, b1), sub3(a2, a1)), r13));
   return omega * sgn;
-}
-
-/** Writhe of a single closed polyline in space (Gauss double integral over the curve with itself). */
-export function writhe3D(a: readonly Vec3[]): number {
-  let total = 0;
-  const n = a.length;
-  for (let i = 0; i < n; i++) {
-    for (let j = i + 2; j < n; j++) {
-      if (i === 0 && j === n - 1) continue;
-      total += segmentLinking(a[i], a[(i + 1) % n], a[j], a[(j + 1) % n]);
-    }
-  }
-  return (2 * total) / (4 * Math.PI);
 }

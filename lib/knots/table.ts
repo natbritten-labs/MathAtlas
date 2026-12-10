@@ -51,7 +51,7 @@ function range(s: string): number | [number, number] {
 }
 
 /** Parses one line of the bundled data (format in the data file's header). */
-export function parseKnotLine(line: string): KnotRecord {
+function parseKnotLine(line: string): KnotRecord {
   const f = line.split('|');
   const [low, coeffs] = f[5].split(':');
   const name = f[0];

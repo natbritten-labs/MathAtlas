@@ -23,7 +23,7 @@ export interface BraidHighlight {
 }
 
 /** Component index of each strand (by starting position), in the order the 3D closure uses. */
-export function strandComponents(w: BraidWord, strands: number): number[] {
+function strandComponents(w: BraidWord, strands: number): number[] {
   const posOf = Array.from({ length: strands }, (_, i) => i);
   for (const g of w) {
     const i = Math.abs(g) - 1;

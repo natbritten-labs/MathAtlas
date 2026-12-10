@@ -18,7 +18,7 @@ import { type Diagram, components, edgeEnds, overInPos, switchCrossings } from '
 import { r1Remove, r1Sites, smooth } from './moves';
 import { type Laurent2, add2, l2, monomial2, mul2 } from './poly';
 
-export const MAX_HOMFLY_CROSSINGS = 16;
+const MAX_HOMFLY_CROSSINGS = 16;
 
 /** δ = (v⁻¹ − v)/z, the value of a two-component unlink. Exponent pairs are [v, z]. */
 const DELTA: Laurent2 = l2([
