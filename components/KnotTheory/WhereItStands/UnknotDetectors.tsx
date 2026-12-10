@@ -160,7 +160,7 @@ export function UnknotDetectors() {
     <DemoFrame>
       <div className="grid gap-0 md:grid-cols-[2fr_3fr]">
         <div>
-          <KnotViewer3D curves={built.curves} relax={which !== 'wd3' && which !== 'wd4'} draggable height={300} ariaLabel="The chosen knot diagram in 3D" />
+          <KnotViewer3D curves={built.curves} relaxSteps={Infinity} relax={which !== 'wd3' && which !== 'wd4'} draggable height={300} ariaLabel="The chosen knot diagram in 3D" />
           <div className="grid grid-cols-2 gap-3 p-3">
             <DemoStat value={n} label="Crossings in the diagram" tone="cyan" />
             <DemoStat value={built.trivial ? 'unknot' : 'knotted'} label="What it really is" tone={built.trivial ? 'cyan' : 'emerald'} />

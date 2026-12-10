@@ -92,7 +92,7 @@ export function UntieIt() {
             ariaLabel={`Diagram of ${prettyName(id)} with ${k} crossings changed. Click a crossing to change it.`}
           />
         </div>
-        <KnotViewer3D curves={curves} relax draggable height={300} ariaLabel="The diagram as a tube in 3D, relaxing after each change" />
+        <KnotViewer3D curves={curves} relax relaxSteps={Infinity} draggable height={300} ariaLabel="The diagram as a tube in 3D, relaxing after each change" />
       </div>
       <div className="grid grid-cols-2 gap-3 p-4 sm:grid-cols-5">
         <DemoStat value={k} label="Crossings changed" tone="amber" />
@@ -116,7 +116,7 @@ export function UntieIt() {
           {k === 0 && !searched ? (
             <>
               Click crossings to change them, and watch the tube. The green number is a floor from the signature: no diagram of <Knot name={id} /> can be untied in
-              fewer changes. Can you reach it?
+              fewer changes. Try to reach it, or press Find the fewest.
             </>
           ) : name.unknot ? (
             <>

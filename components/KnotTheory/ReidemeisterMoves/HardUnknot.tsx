@@ -89,7 +89,7 @@ export function HardUnknot() {
           <DiagramView drawing={drawing} height={320} ariaLabel={`Step ${at} of ${steps.length - 1}: a diagram of the unknot with ${current.diagram.x.length} crossings.`} />
         </div>
         <div className="flex flex-col">
-          <KnotViewer3D curves={curves} relax draggable height={220} ariaLabel={`${hard.name} as a tube in 3D, relaxing`} />
+          <KnotViewer3D curves={curves} relax relaxSteps={Infinity} draggable height={220} ariaLabel={`${hard.name} as a tube in 3D, relaxing`} />
           <div className="px-3 pt-2">
             <CountChart counts={counts} at={at} start={n} />
           </div>

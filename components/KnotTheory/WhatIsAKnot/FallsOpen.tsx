@@ -102,6 +102,7 @@ export function FallsOpen() {
       <KnotViewer3D
         curves={curves}
         relax={running}
+        relaxSteps={Infinity}
         draggable={false}
         onChange={onChange}
         onStep={(info) => {

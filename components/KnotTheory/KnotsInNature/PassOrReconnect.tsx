@@ -82,7 +82,7 @@ export function PassOrReconnect() {
             ariaLabel={`Diagram with ${d.x.length} crossings and ${comps} loops. Click a crossing to ${mode === 'pass' ? 'pass one strand through the other' : 'reconnect the strands'}.`}
           />
         </div>
-        <KnotViewer3D curves={curves} relax draggable height={300} ariaLabel="The same loop or loops as tubes in 3D" />
+        <KnotViewer3D curves={curves} relax relaxSteps={Infinity} draggable height={300} ariaLabel="The same loop or loops as tubes in 3D" />
       </div>
       <div className="flex flex-wrap items-center gap-1 px-4 pt-3 text-xs">
         {names.map((nm, i) => (

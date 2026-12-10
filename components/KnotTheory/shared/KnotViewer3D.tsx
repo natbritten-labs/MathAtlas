@@ -30,6 +30,13 @@ export interface KnotViewerProps {
   curves: Vec3[][];
   /** Run the relaxation. */
   relax?: boolean;
+  /**
+   * Steps of relaxation after the curves change (and a few hundred more after each drag). The
+   * charged-bead model slowly pulls the knotted parts of a long relaxation tight, so a knot looks
+   * best after a short one; demos where an unknot must be seen to fall open pass Infinity. A chain
+   * that comes to rest stops early either way.
+   */
+  relaxSteps?: number;
   /** Let the reader grab the tube and pull it. */
   draggable?: boolean;
   params?: Partial<RelaxParams>;
@@ -79,13 +86,13 @@ function smoothRing(c: Chain, k: number, out: Float32Array | null): Float32Array
 }
 
 export const KnotViewer3D = forwardRef<KnotViewerHandle, KnotViewerProps>(function KnotViewer3D(
-  { curves, relax = false, draggable = true, params, colours, height = 380, beads = 140, tube = 0.1, autoRotate = false, onChange, onStep, extra, extraKey, extraFollowsKnot = false, ariaLabel },
+  { curves, relax = false, relaxSteps = 1200, draggable = true, params, colours, height = 380, beads = 140, tube = 0.1, autoRotate = false, onChange, onStep, extra, extraKey, extraFollowsKnot = false, ariaLabel },
   ref,
 ) {
   const containerRef = useRef<HTMLDivElement>(null);
   const chainRef = useRef<Chain | null>(null);
-  const props = useRef({ relax, draggable, params, colours, tube, autoRotate, onChange, onStep, extra, extraFollowsKnot });
-  props.current = { relax, draggable, params, colours, tube, autoRotate, onChange, onStep, extra, extraFollowsKnot };
+  const props = useRef({ relax, relaxSteps, draggable, params, colours, tube, autoRotate, onChange, onStep, extra, extraFollowsKnot });
+  props.current = { relax, relaxSteps, draggable, params, colours, tube, autoRotate, onChange, onStep, extra, extraFollowsKnot };
   const api = useRef<{ rebuild: (c: Vec3[][]) => void; rebuildExtra: () => void; view: () => Rotation; setView: (y: number, p: number) => void } | null>(null);
 
   useImperativeHandle(ref, () => ({
@@ -163,9 +170,12 @@ export const KnotViewer3D = forwardRef<KnotViewerHandle, KnotViewerProps>(functi
     // Steps since the curves last changed, and frames in a row in which the chain has barely moved.
     let steps = 0;
     let stillFrames = 0;
+    let budget = 0;
+    let wasRelaxing = false;
     const rebuild = (cv: Vec3[][]) => {
       steps = 0;
       stillFrames = 0;
+      budget = props.current.relaxSteps;
       disposeObject3D(knotGroup);
       knotGroup.clear();
       const valid = cv.filter((c) => c.length >= 3);
@@ -264,6 +274,8 @@ export const KnotViewer3D = forwardRef<KnotViewerHandle, KnotViewerProps>(functi
     const onUp = (ev: PointerEvent) => {
       if (!drag) return;
       drag = null;
+      budget = Math.max(budget, steps + 300);
+      stillFrames = 0;
       controls.enabled = true;
       if (renderer.domElement.hasPointerCapture(ev.pointerId)) renderer.domElement.releasePointerCapture(ev.pointerId);
     };
@@ -283,7 +295,10 @@ export const KnotViewer3D = forwardRef<KnotViewerHandle, KnotViewerProps>(functi
       if (!visible) return;
       const c = chainRef.current;
       // A chain that has come to rest stops stepping (saving a phone's battery) until it is grabbed.
-      const running = (props.current.relax && stillFrames < STILL_FRAMES) || drag !== null;
+      // Switching the relaxation (back) on grants a fresh budget.
+      if (props.current.relax && !wasRelaxing) budget = Math.max(budget, steps + props.current.relaxSteps);
+      wasRelaxing = props.current.relax;
+      const running = (props.current.relax && stillFrames < STILL_FRAMES && steps < budget) || drag !== null;
       if (c && running) {
         const p = { ...DEFAULT_RELAX, ...props.current.params };
         const start = performance.now();
@@ -303,6 +318,11 @@ export const KnotViewer3D = forwardRef<KnotViewerHandle, KnotViewerProps>(functi
         writeMeshes();
         stillFrames = !drag && info.moved / c.spacing < 0.002 ? stillFrames + 1 : 0;
         props.current.onStep?.({ energy: info.energy, moved: info.moved / c.spacing, steps });
+      } else if (c) {
+        // The view eases towards fitting the knot; let it finish after the physics stops.
+        const before = knotGroup.scale.x;
+        fit();
+        if (Math.abs(knotGroup.scale.x - before) > 1e-4 * before) writeMeshes();
       }
       if (extraObj && props.current.extraFollowsKnot) extraObj.scale.copy(knotGroup.scale);
       controls.autoRotate = props.current.autoRotate && !drag;

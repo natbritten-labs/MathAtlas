@@ -85,7 +85,7 @@ export function NotAdditive() {
             ariaLabel={`Connected sum of 7_1 with ${pair === 'same' ? 'itself' : 'its mirror image'}, ${k} crossings changed. Click a crossing to change it.`}
           />
         </div>
-        <KnotViewer3D curves={curves} relax draggable height={380} beads={180} ariaLabel="The connected sum as a tube in 3D" />
+        <KnotViewer3D curves={curves} relax relaxSteps={300} draggable height={380} beads={180} ariaLabel="The connected sum as a tube in 3D" />
       </div>
       <div className="grid grid-cols-2 gap-3 p-4 sm:grid-cols-5">
         <DemoStat value={k} label="Crossings changed" tone="amber" />

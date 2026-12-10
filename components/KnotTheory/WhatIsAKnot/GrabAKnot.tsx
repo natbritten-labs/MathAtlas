@@ -67,6 +67,7 @@ export function GrabAKnot() {
           <KnotViewer3D
             curves={curves}
             relax={relax}
+            relaxSteps={Infinity}
             draggable
             onChange={onChange}
             ariaLabel={`A knotted tube in 3D, currently ${target}. Drag the tube to pull it; drag the background to turn the view.`}

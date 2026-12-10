@@ -49,7 +49,7 @@ export function CutAndRejoin() {
             ariaLabel={`Diagram of ${prettyName(id)} with ${flipped.length} crossings changed. Click a crossing to change which strand is on top.`}
           />
         </div>
-        <KnotViewer3D curves={curves} relax draggable height={300} ariaLabel="The same diagram as a tube in 3D, relaxing" />
+        <KnotViewer3D curves={curves} relax relaxSteps={Infinity} draggable height={300} ariaLabel="The same diagram as a tube in 3D, relaxing" />
       </div>
       <div className="grid grid-cols-3 gap-3 p-4">
         <DemoStat value={flipped.length} label="Crossings changed" tone="amber" />
