@@ -2925,6 +2925,21 @@ export function KnotTheoryIcon({ className = '', size = 32 }: IconProps) {
   );
 }
 
+export function KakeyaIcon({ className = '', size = 32 }: IconProps) {
+  // A fan of unit segments, one per direction, slid together so they overlap: a Perron tree.
+  const tips = [5, 9.5, 14, 18.5, 23, 27.5];
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <g className="stroke-fuchsia-500 dark:stroke-fuchsia-300" strokeWidth="1.8" strokeLinecap="round">
+        {tips.map((x, i) => (
+          <line key={x} x1={x} y1="5" x2={11 + i * 2} y2="27" />
+        ))}
+      </g>
+      <line x1="4" y1="27" x2="28" y2="27" className="stroke-fuchsia-600/50 dark:stroke-fuchsia-400/50" strokeWidth="1.2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 /** Each math module's icon, keyed by registry id (see lib/modules.ts). */
 /** A 32 × 32 frame for the economics module icons */
 function Frame({ size, className, children }: IconProps & { children: React.ReactNode }) {
@@ -3179,6 +3194,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'diophantine-approximation': DiophantineIcon,
   'skolem-problem': SkolemIcon,
   'knot-theory': KnotTheoryIcon,
+  'kakeya-conjecture': KakeyaIcon,
   'supply-and-demand': SupplyAndDemandIcon,
   'consumer-choice': ConsumerChoiceIcon,
   'firms-and-markets': FirmsAndMarketsIcon,
