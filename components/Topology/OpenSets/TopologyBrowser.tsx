@@ -50,7 +50,7 @@ export function TopologyBrowser() {
   return (
     <DemoFrame>
       <div className="overflow-x-auto p-4" style={{ background: INK.background }}>
-        <table className="w-full min-w-[20rem] text-right font-mono text-xs" style={{ color: INK.text }}>
+        <table className="w-full min-w-[28rem] text-right font-mono text-xs [&_td]:px-2 [&_td]:py-0.5 [&_th]:px-2 [&_th]:pb-1 [&_th]:align-bottom" style={{ color: INK.text }}>
           <thead style={{ color: INK.dim }}>
             <tr>
               <th className="text-left font-normal">points</th>
