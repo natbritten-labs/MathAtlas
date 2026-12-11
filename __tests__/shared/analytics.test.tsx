@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { isDemoInteraction } from '@/lib/analytics';
 import { ModulePageLayout } from '@/components/shared/ModulePageLayout';
+import { TooltipProvider } from '@/components/ui/tooltip';
 
 const track = vi.hoisted(() => vi.fn());
 vi.mock('@vercel/analytics', () => ({ track }));
@@ -53,16 +54,18 @@ describe('ModulePageLayout demo tracking', () => {
 
   function renderLesson() {
     render(
-      <ModulePageLayout
-        slug="mandelbrot"
-        moduleConfig={{ name: 'Fractals', route: '/fractals', accentColor: 'purple' }}
-        getPageInfo={() => page}
-        getPreviousPage={() => null}
-        getNextPage={() => null}
-      >
-        <p>Explanation</p>
-        <button type="button">Zoom</button>
-      </ModulePageLayout>,
+      <TooltipProvider>
+        <ModulePageLayout
+          slug="mandelbrot"
+          moduleConfig={{ name: 'Fractals', route: '/fractals', accentColor: 'purple' }}
+          getPageInfo={() => page}
+          getPreviousPage={() => null}
+          getNextPage={() => null}
+        >
+          <p>Explanation</p>
+          <button type="button">Zoom</button>
+        </ModulePageLayout>
+      </TooltipProvider>,
     );
   }
 
