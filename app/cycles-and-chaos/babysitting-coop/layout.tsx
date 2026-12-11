@@ -1,5 +1,5 @@
-import { LessonLayout } from '@/lib/module-layout';
+import { lessonLayout } from '@/lib/module-layout';
 import { lessonMetadata } from '@/lib/share/metadata';
 
-export default LessonLayout;
+export default lessonLayout('cycles-and-chaos', 'babysitting-coop');
 export const metadata = lessonMetadata('cycles-and-chaos', 'babysitting-coop');

@@ -1,5 +1,5 @@
-import { LessonLayout } from '@/lib/module-layout';
+import { lessonLayout } from '@/lib/module-layout';
 import { lessonMetadata } from '@/lib/share/metadata';
 
-export default LessonLayout;
+export default lessonLayout('topology', 'surfaces');
 export const metadata = lessonMetadata('topology', 'surfaces');

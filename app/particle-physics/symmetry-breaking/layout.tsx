@@ -1,5 +1,5 @@
-import { LessonLayout } from '@/lib/module-layout';
+import { lessonLayout } from '@/lib/module-layout';
 import { lessonMetadata } from '@/lib/share/metadata';
 
-export default LessonLayout;
+export default lessonLayout('particle-physics', 'symmetry-breaking');
 export const metadata = lessonMetadata('particle-physics', 'symmetry-breaking');

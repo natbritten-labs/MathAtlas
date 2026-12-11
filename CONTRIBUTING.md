@@ -87,6 +87,7 @@ Please agree on the module in an issue first.
 - Create `components/<Module>/<Module>PageLayout.tsx`, which wraps `ModulePageLayout` with the module's name, route and accent colour (matching the registry).
 - Create `app/<module>/page.tsx`: the overview, a server component with a `metadata` export, `ModuleOverviewLayout` and the lesson grid.
 - Create `app/<module>/<lesson>/page.tsx` for each lesson, with its demos, explanation and key takeaways.
+- Beside each lesson page, create `app/<module>/<lesson>/layout.tsx` (copy another lesson's and change the module id and slug). It exports the lesson's link-preview metadata and renders its structured data for search engines.
 
 ### 4. Demo components
 
