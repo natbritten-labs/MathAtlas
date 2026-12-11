@@ -29,11 +29,16 @@ const nextConfig = {
     ];
   },
 
-  // The economics modules used to live under /economics as a separate atlas.
   async redirects() {
     return [
+      // The economics modules used to live under /economics as a separate atlas.
       { source: '/economics', destination: '/', permanent: true },
       { source: '/economics/:path*', destination: '/:path*', permanent: true },
+      // The knot lessons that Topology used to hold now live in the Knot Theory module.
+      { source: '/topology/knot-basics', destination: '/knot-theory/what-is-a-knot', permanent: true },
+      { source: '/topology/basic-invariants', destination: '/knot-theory/colourings', permanent: true },
+      { source: '/topology/polynomial-invariants', destination: '/knot-theory/the-jones-polynomial', permanent: true },
+      { source: '/topology/advanced-topics', destination: '/knot-theory/seifert-surfaces', permanent: true },
     ];
   },
 };

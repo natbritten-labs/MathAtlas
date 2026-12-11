@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { PoincarePageLayout } from '@/components/Poincare/PoincarePageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
@@ -157,10 +158,10 @@ export default function ManifoldsPage() {
             closed up on a scale smaller than the distance light has travelled since the early universe, we would see the same regions more than once in different
             directions, much as the walker sees copies of the room. One search looks for matching pairs of circles in the maps of the cosmic microwave background. No
             convincing repetition has been found, so if space does close up, it seems to do so on a scale comparable to the observable universe or larger. See also{' '}
-            <Link href="/topology/basics" className={LINK}>
-              Topology basics
-            </Link>
-            .
+            <ModuleLink href="/topology/applications" className={LINK}>
+              Topology at Work
+            </ModuleLink>{' '}
+            in the Topology module.
           </p>
         </DeepDive>
       </section>

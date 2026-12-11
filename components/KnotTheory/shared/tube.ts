@@ -1,9 +1,8 @@
 import * as THREE from 'three';
 
 /**
- * Adapted from components/Topology/tube.ts, with the triangle winding reversed so the outside of the
- * tube is the front face: with the original order the renderer culls the outer surface and shows
- * the unlit inside of the far wall.
+ * Triangles are wound so that the outside of the tube is the front face; the opposite order makes
+ * the renderer cull the outer surface and show the unlit inside of the far wall.
  *
  * Fills (or creates) a tube BufferGeometry around a polyline. Frames are
  * parallel-transported along the curve; for closed curves the leftover

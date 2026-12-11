@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { PoincarePageLayout } from '@/components/Poincare/PoincarePageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
@@ -60,10 +61,10 @@ export default function GeometrisationInActionPage() {
             <strong>The gluing in the picture.</strong> The face pairings shown were found by searching every orientation-consistent way of gluing two tetrahedra in pairs
             for one with two edges of six, a single torus cusp and first homology ℤ, which a knot complement must have. The same search also finds gluings of the
             figure-eight complement’s “sister”, which has the same volume but homology ℤ ⊕ ℤ/5, so homology is what tells them apart. The demo computes the edges, the cusp and H₁ from the pairings each time it loads. See also{' '}
-            <Link href="/topology/knot-basics" className={LINK}>
-              Knot Basics
-            </Link>{' '}
-            in the Topology module.
+            <ModuleLink href="/knot-theory/hyperbolic-knots" className={LINK}>
+              Hyperbolic Knots
+            </ModuleLink>{' '}
+            in the Knot Theory module.
           </p>
           <p>
             <strong>Volume.</strong> The volume of an ideal tetrahedron with angles α, β, γ is Λ(α) + Λ(β) + Λ(γ), where Λ(θ) = −∫<sub>0</sub>

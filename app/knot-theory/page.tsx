@@ -62,7 +62,7 @@ export default function KnotTheoryOverview() {
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}
-        <ModuleLink href="/topology">Topology</ModuleLink> for a gentler first look at knots and surfaces,{' '}
+        <ModuleLink href="/topology">Topology</ModuleLink> for deformation, surfaces and the fundamental group in general,{' '}
         <ModuleLink href="/algebraic-topology">Algebraic Topology</ModuleLink> for fundamental groups and covering spaces,{' '}
         <ModuleLink href="/poincare-conjecture">Poincaré Conjecture</ModuleLink> for the figure-eight knot complement built from ideal tetrahedra,{' '}
         <ModuleLink href="/hyperbolic-geometry">Hyperbolic Geometry</ModuleLink> for the geometry most knot complements carry,{' '}
