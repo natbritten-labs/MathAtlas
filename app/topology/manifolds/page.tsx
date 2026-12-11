@@ -8,7 +8,7 @@ import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
 import { ChartsOnCircle } from '@/components/Topology/Manifolds/ChartsOnCircle';
 import { LocalTest } from '@/components/Topology/Manifolds/LocalTest';
-import { RobotArmTorus } from '@/components/Topology/Manifolds/RobotArmTorus';
+import { RobotArmTorus } from '@/components/Topology/lazyDemos';
 
 export const metadata: Metadata = {
   title: 'Manifolds | Topology | MathAtlas',

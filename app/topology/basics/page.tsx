@@ -7,8 +7,7 @@ import { DeepDive } from '@/components/shared/DeepDive';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
 import { LetterSort } from '@/components/Topology/Basics/LetterSort';
-import { MugToDoughnut } from '@/components/Topology/Basics/MugToDoughnut';
-import { EulerBuilder } from '@/components/Topology/Basics/EulerBuilder';
+import { MugToDoughnut, EulerBuilder } from '@/components/Topology/lazyDemos';
 
 export const metadata: Metadata = {
   title: 'What Is Topology? | Topology | MathAtlas',

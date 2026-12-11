@@ -6,10 +6,9 @@ import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/
 import { DeepDive } from '@/components/shared/DeepDive';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
-import { BushVolume } from '@/components/KakeyaConjecture/Hairbrush/BushVolume';
-import { HairbrushDemo } from '@/components/KakeyaConjecture/Hairbrush/HairbrushDemo';
 import { SumsDifferences } from '@/components/KakeyaConjecture/Hairbrush/SumsDifferences';
 import { DimensionRecords } from '@/components/KakeyaConjecture/Hairbrush/DimensionRecords';
+import { BushVolume, HairbrushDemo } from '@/components/KakeyaConjecture/lazyDemos';
 
 export const metadata: Metadata = {
   title: 'Hairbrushes and Arithmetic | The Kakeya Conjecture | MathAtlas',

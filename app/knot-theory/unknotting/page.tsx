@@ -6,10 +6,9 @@ import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/
 import { DeepDive } from '@/components/shared/DeepDive';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
-import { UntieIt } from '@/components/KnotTheory/Unknotting/UntieIt';
 import { BoundsAgainstTable } from '@/components/KnotTheory/Unknotting/BoundsAgainstTable';
-import { NotAdditive } from '@/components/KnotTheory/Unknotting/NotAdditive';
 import { Knot } from '@/components/KnotTheory/shared/Knot';
+import { UntieIt, NotAdditive } from '@/components/KnotTheory/lazyDemos';
 
 export const metadata: Metadata = {
   title: 'Unknotting | Knot Theory | MathAtlas',

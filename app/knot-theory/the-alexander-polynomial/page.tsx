@@ -6,10 +6,9 @@ import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/
 import { DeepDive } from '@/components/shared/DeepDive';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
-import { AlexanderTwoWays } from '@/components/KnotTheory/AlexanderPolynomial/AlexanderTwoWays';
 import { SkeinRelation } from '@/components/KnotTheory/AlexanderPolynomial/SkeinRelation';
-import { AlexanderBlindSpots } from '@/components/KnotTheory/AlexanderPolynomial/AlexanderBlindSpots';
 import { Knot } from '@/components/KnotTheory/shared/Knot';
+import { AlexanderTwoWays, AlexanderBlindSpots } from '@/components/KnotTheory/lazyDemos';
 
 export const metadata: Metadata = {
   title: 'The Alexander Polynomial | Knot Theory | MathAtlas',

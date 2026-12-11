@@ -6,10 +6,8 @@ import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/
 import { DeepDive } from '@/components/shared/DeepDive';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
-import { ThreeKinds } from '@/components/KnotTheory/HyperbolicKnots/ThreeKinds';
-import { FigureEightVolume } from '@/components/KnotTheory/HyperbolicKnots/FigureEightVolume';
-import { VolumeAtlas } from '@/components/KnotTheory/HyperbolicKnots/VolumeAtlas';
 import { Knot } from '@/components/KnotTheory/shared/Knot';
+import { ThreeKinds, FigureEightVolume, VolumeAtlas } from '@/components/KnotTheory/lazyDemos';
 
 export const metadata: Metadata = {
   title: 'Hyperbolic Knots | Knot Theory | MathAtlas',

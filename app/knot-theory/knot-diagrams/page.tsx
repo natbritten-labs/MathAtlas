@@ -6,9 +6,8 @@ import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/
 import { DeepDive } from '@/components/shared/DeepDive';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
-import { TurnTheKnot } from '@/components/KnotTheory/KnotDiagrams/TurnTheKnot';
 import { CrossingSigns } from '@/components/KnotTheory/KnotDiagrams/CrossingSigns';
-import { SpellingAKnot } from '@/components/KnotTheory/KnotDiagrams/SpellingAKnot';
+import { TurnTheKnot, SpellingAKnot } from '@/components/KnotTheory/lazyDemos';
 
 export const metadata: Metadata = {
   title: 'Knot Diagrams | Knot Theory | MathAtlas',

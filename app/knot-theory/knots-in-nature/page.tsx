@@ -6,10 +6,8 @@ import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/
 import { DeepDive } from '@/components/shared/DeepDive';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
-import { PassOrReconnect } from '@/components/KnotTheory/KnotsInNature/PassOrReconnect';
-import { RandomLoops } from '@/components/KnotTheory/KnotsInNature/RandomLoops';
-import { KnotGallery } from '@/components/KnotTheory/KnotsInNature/KnotGallery';
 import { Knot } from '@/components/KnotTheory/shared/Knot';
+import { PassOrReconnect, RandomLoops, KnotGallery } from '@/components/KnotTheory/lazyDemos';
 
 export const metadata: Metadata = {
   title: 'Knots in Nature | Knot Theory | MathAtlas',

@@ -7,9 +7,8 @@ import { DeepDive } from '@/components/shared/DeepDive';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
 import { SeifertSteps } from '@/components/KnotTheory/SeifertSurfaces/SeifertSteps';
-import { SurfaceIn3D } from '@/components/KnotTheory/SeifertSurfaces/SurfaceIn3D';
-import { SeifertMatrix } from '@/components/KnotTheory/SeifertSurfaces/SeifertMatrix';
 import { Knot } from '@/components/KnotTheory/shared/Knot';
+import { SurfaceIn3D, SeifertMatrix } from '@/components/KnotTheory/lazyDemos';
 
 export const metadata: Metadata = {
   title: 'Seifert Surfaces | Knot Theory | MathAtlas',

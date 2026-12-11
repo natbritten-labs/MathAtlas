@@ -6,10 +6,8 @@ import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/
 import { DeepDive } from '@/components/shared/DeepDive';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
-import { RibbonFilm } from '@/components/KnotTheory/SliceKnots/RibbonFilm';
-import { SliceSieve } from '@/components/KnotTheory/SliceKnots/SliceSieve';
-import { ConwayPair } from '@/components/KnotTheory/SliceKnots/ConwayPair';
 import { Knot } from '@/components/KnotTheory/shared/Knot';
+import { RibbonFilm, SliceSieve, ConwayPair } from '@/components/KnotTheory/lazyDemos';
 
 export const metadata: Metadata = {
   title: 'Slice Knots and Four Dimensions | Knot Theory | MathAtlas',

@@ -6,10 +6,9 @@ import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/
 import { DeepDive } from '@/components/shared/DeepDive';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
-import { KnotFamilies } from '@/components/KnotTheory/TorusKnotsBraids/KnotFamilies';
-import { BraidBuilder } from '@/components/KnotTheory/TorusKnotsBraids/BraidBuilder';
 import { BraidMoves } from '@/components/KnotTheory/TorusKnotsBraids/BraidMoves';
 import { Knot } from '@/components/KnotTheory/shared/Knot';
+import { KnotFamilies, BraidBuilder } from '@/components/KnotTheory/lazyDemos';
 
 export const metadata: Metadata = {
   title: 'Torus Knots and Braids | Knot Theory | MathAtlas',

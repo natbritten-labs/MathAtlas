@@ -7,10 +7,9 @@ import { DeepDive } from '@/components/shared/DeepDive';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
 import { StatusBoard } from '@/components/KnotTheory/WhereItStands/StatusBoard';
-import { UnknotDetectors } from '@/components/KnotTheory/WhereItStands/UnknotDetectors';
 import { TabulationGrowth } from '@/components/KnotTheory/WhereItStands/TabulationGrowth';
-import { DetectionStrength } from '@/components/KnotTheory/WhereItStands/DetectionStrength';
 import { Knot } from '@/components/KnotTheory/shared/Knot';
+import { UnknotDetectors, DetectionStrength } from '@/components/KnotTheory/lazyDemos';
 
 export const metadata: Metadata = {
   title: 'Where It Stands | Knot Theory | MathAtlas',

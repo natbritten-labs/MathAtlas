@@ -8,8 +8,8 @@ import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
 import { BrouwerDemo } from '@/components/Topology/FixedPoints/BrouwerDemo';
 import { SpernerDemo } from '@/components/Topology/FixedPoints/SpernerDemo';
-import { HairyBall } from '@/components/Topology/FixedPoints/HairyBall';
 import { BorsukUlamDemo } from '@/components/Topology/FixedPoints/BorsukUlamDemo';
+import { HairyBall } from '@/components/Topology/lazyDemos';
 
 export const metadata: Metadata = {
   title: 'Fixed Points | Topology | MathAtlas',

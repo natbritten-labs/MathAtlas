@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { Suspense, useEffect, useRef, useState } from 'react';
 
 /** How far outside the viewport a demo starts to mount, so it is ready by the time it scrolls in. */
 const DEFAULT_ROOT_MARGIN = '600px 0px';
@@ -11,6 +11,9 @@ const DEFAULT_ROOT_MARGIN = '600px 0px';
  * so a demo further down a lesson does not build its 3D scene or start its
  * animation while the page is still loading. The block is also what the
  * server renders, so the children only ever render in the browser.
+ *
+ * Children loaded with next/dynamic keep the block until their code has
+ * arrived, so a demo's script is only fetched once it is needed.
  */
 export function LazyMount({
   children,
@@ -45,5 +48,5 @@ export function LazyMount({
   }, [rootMargin]);
 
   if (!mounted) return <div ref={placeholder} style={{ minHeight }} aria-hidden="true" />;
-  return <>{children}</>;
+  return <Suspense fallback={<div style={{ minHeight }} aria-hidden="true" />}>{children}</Suspense>;
 }

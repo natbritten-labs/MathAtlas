@@ -75,6 +75,23 @@ describe('LazyMount', () => {
     expect(observer.disconnected).toBe(true);
   });
 
+  it('keeps the placeholder while a lazily loaded demo fetches its code', async () => {
+    let load!: (module: { default: React.ComponentType }) => void;
+    const LazyDemo = React.lazy(() => new Promise<{ default: React.ComponentType }>((resolve) => (load = resolve)));
+    const { container } = render(
+      <LazyMount minHeight={560}>
+        <LazyDemo />
+      </LazyMount>,
+    );
+    FakeObserver.instances[0].report(true);
+
+    expect(container.firstElementChild).toHaveStyle({ minHeight: '560px' });
+    expect(load).toBeTypeOf('function');
+
+    await act(async () => load({ default: () => <p>Demo</p> }));
+    expect(screen.getByText('Demo')).toBeInTheDocument();
+  });
+
   it('stops watching when it unmounts first', () => {
     const { unmount } = render(
       <LazyMount minHeight={400}>
