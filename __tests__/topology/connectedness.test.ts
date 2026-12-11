@@ -41,6 +41,12 @@ describe('intermediate value theorem', () => {
     const steps = bisection((x) => x * x - 2, 0, 2)!;
     expect(steps[steps.length - 1].mid).toBeCloseTo(Math.SQRT2, 10);
     expect(bisection((x) => x * x + 1, -1, 1)).toBeNull();
+    // A zero at either endpoint is returned rather than halved away.
+    const left = bisection((x) => x, 0, 1)!;
+    expect(left[left.length - 1].mid).toBe(0);
+    expect(left[left.length - 1].fMid).toBe(0);
+    const right = bisection((x) => x - 1, 0, 1)!;
+    expect(right[right.length - 1].mid).toBe(1);
   });
 
   it('levels a table on any floor of bumps: g(θ + 90°) = −g(θ), and a zero in between', () => {

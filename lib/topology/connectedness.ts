@@ -186,6 +186,9 @@ export function bisection(f: (x: number) => number, a: number, b: number, maxSte
   let fa = f(a);
   const fb = f(b);
   if (!Number.isFinite(fa) || !Number.isFinite(fb) || fa * fb > 0) return null;
+  // An endpoint that is already a zero is the answer; halving would throw it away.
+  if (fa === 0) return [{ a, b, mid: a, fMid: 0 }];
+  if (fb === 0) return [{ a, b, mid: b, fMid: 0 }];
   const steps: BisectionStep[] = [];
   let lo = a;
   let hi = b;
