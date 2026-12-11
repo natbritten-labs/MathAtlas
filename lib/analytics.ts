@@ -8,7 +8,7 @@ import { track } from '@vercel/analytics';
  * anything a visitor typed, or anything that could identify them. Vercel's
  * Pro plan also caps custom events at two properties.
  */
-export type LessonEvent = 'Demo Interaction' | 'Narration Play' | 'Narration Complete';
+export type LessonEvent = 'Demo Interaction' | 'Narration Play' | 'Narration Complete' | 'Lesson Share';
 
 export interface LessonRef {
   /** Module route without the leading slash, e.g. `fractals`. */

@@ -13,6 +13,8 @@ import { useKeyboardNavigation } from '@/hooks/useKeyboardNavigation';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { MathText } from './MathText';
+import { ShareLessonButton } from './ShareLessonButton';
+import { plainText } from '@/lib/share/metadata';
 
 /**
  * Generic page info interface that matches the structure used by all module configs
@@ -127,8 +129,9 @@ export function ModulePageLayout({
               </Link>
             </Button>
 
-            {/* Previous/Next */}
             <div className="flex items-center gap-1">
+              <ShareLessonButton lesson={lessonRef} title={plainText(pageInfo.title)} />
+              {/* Previous/Next */}
               <PageStep direction="previous" href={previousHref} title={previousPage?.title} />
               <PageStep direction="next" href={nextHref} title={nextPage?.title} />
             </div>
