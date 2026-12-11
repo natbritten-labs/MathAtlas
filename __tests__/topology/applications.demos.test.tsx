@@ -4,7 +4,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MotionPlanning } from '@/components/Topology/Applications/MotionPlanning';
 import { ShapeOfData } from '@/components/Topology/Applications/ShapeOfData';
 import { InscribedSquares } from '@/components/Topology/Applications/InscribedSquares';
-import { exerciseDemo, expectFiniteText } from './exercise-demo';
+import { exerciseDemo, expectFinite } from './driveDemo';
 
 afterEach(cleanup);
 
@@ -18,14 +18,16 @@ describe('Topology at Work demos survive every control', () => {
   });
 
   it('the shape of data across every cloud and scale', () => {
+    exerciseDemo(render(<ShapeOfData />).container);
+    cleanup();
+    // A fresh mount, so the sample is the default one rather than one drawn by "New sample".
     const { container } = render(<ShapeOfData />);
-    exerciseDemo(container);
     fireEvent.click(screen.getByRole('radio', { name: 'Circle' }));
     fireEvent.change(screen.getByRole('slider', { name: 'points' }), { target: { value: 30 } });
     fireEvent.change(screen.getByRole('slider', { name: 'noise' }), { target: { value: 0.03 } });
-    fireEvent.change(screen.getByRole('slider', { name: 'scale ε' }), { target: { value: 0.5 } });
+    fireEvent.change(screen.getByRole('slider', { name: 'scale ε' }), { target: { value: 1 } });
     expect(screen.getByText(/1 loop/)).toBeTruthy();
-    expectFiniteText(container);
+    expectFinite(container);
   });
 
   it('inscribed squares on every preset', () => {

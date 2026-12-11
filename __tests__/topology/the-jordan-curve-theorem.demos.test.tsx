@@ -5,7 +5,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { InsideOutside } from '@/components/Topology/JordanCurve/InsideOutside';
 import { HardToSee } from '@/components/Topology/JordanCurve/HardToSee';
 import { HornedSphere, buildScene } from '@/components/Topology/JordanCurve/HornedSphere';
-import { exerciseDemo, expectFiniteText } from './exercise-demo';
+import { exerciseDemo, expectFinite } from './driveDemo';
 
 afterEach(cleanup);
 
@@ -17,7 +17,7 @@ describe('Jordan Curve Theorem demos survive every control', () => {
     exerciseDemo(container);
     fireEvent.click(screen.getByRole('button', { name: 'Draw a new polygon' }));
     expect(screen.getByText(/Click to place corners/)).toBeTruthy();
-    expectFiniteText(container);
+    expectFinite(container);
   });
 
   it('the maze and the snowflake at every size', () => {
@@ -26,7 +26,7 @@ describe('Jordan Curve Theorem demos survive every control', () => {
     fireEvent.click(screen.getByRole('radio', { name: 'Koch snowflake' }));
     fireEvent.change(screen.getByRole('slider', { name: 'steps' }), { target: { value: 6 } });
     expect(screen.getByText(/12,288 edges/)).toBeTruthy();
-    expectFiniteText(container);
+    expectFinite(container);
   });
 
   it('the horned sphere demo mounts without WebGL, and every stage builds a scene', () => {

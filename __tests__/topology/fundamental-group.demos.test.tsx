@@ -3,13 +3,13 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { PuncturedLoops } from '@/components/Topology/FundamentalGroup/PuncturedLoops';
 import { SpacesAndGroups } from '@/components/Topology/FundamentalGroup/SpacesAndGroups';
 import { CoveringSpaces } from '@/components/Topology/FundamentalGroup/CoveringSpaces';
-import { exerciseDemo } from './exerciseDemo';
+import { exerciseComponent } from './driveDemo';
 
 afterEach(cleanup);
 
 describe('Fundamental Group demos', () => {
   it('every control of each demo leaves finite numbers on screen', () => {
-    for (const Demo of [PuncturedLoops, SpacesAndGroups, CoveringSpaces]) exerciseDemo(Demo);
+    for (const Demo of [PuncturedLoops, SpacesAndGroups, CoveringSpaces]) exerciseComponent(Demo);
   });
 
   it('ab and ba are reported as not homotopic, though they wind the same', () => {

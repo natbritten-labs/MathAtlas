@@ -7,7 +7,7 @@ import { SpernerDemo } from '@/components/Topology/FixedPoints/SpernerDemo';
 import { HairyBall, build } from '@/components/Topology/FixedPoints/HairyBall';
 import { BorsukUlamDemo } from '@/components/Topology/FixedPoints/BorsukUlamDemo';
 import { sphereField, sphereZeros } from '@/lib/topology/vector-fields';
-import { exerciseDemo, expectFiniteText } from './exercise-demo';
+import { exerciseDemo, expectFinite } from './driveDemo';
 
 afterEach(cleanup);
 
@@ -16,7 +16,7 @@ describe('Fixed Points demos survive every control', () => {
     const { container } = render(<BrouwerDemo />);
     exerciseDemo(container);
     fireEvent.click(screen.getByRole('radio', { name: 'The interval' }));
-    expectFiniteText(container);
+    expectFinite(container);
   });
 
   it('Sperner: walking to the end always finds a fully coloured triangle', () => {
@@ -49,6 +49,6 @@ describe('Fixed Points demos survive every control', () => {
     fireEvent.click(screen.getByRole('radio', { name: 'Ham sandwich cut' }));
     fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
     expect(screen.getByText(/Add a point of each colour/)).toBeTruthy();
-    expectFiniteText(container);
+    expectFinite(container);
   });
 });

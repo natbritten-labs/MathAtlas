@@ -4,7 +4,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { DrawAndWind } from '@/components/Topology/WindingNumbers/DrawAndWind';
 import { CircleDegree } from '@/components/Topology/WindingNumbers/CircleDegree';
 import { PolynomialWinding } from '@/components/Topology/WindingNumbers/PolynomialWinding';
-import { exerciseDemo, expectFiniteText } from './exercise-demo';
+import { exerciseDemo, expectFinite } from './driveDemo';
 
 afterEach(cleanup);
 
@@ -23,7 +23,7 @@ describe('Winding Numbers demos survive every control', () => {
     fireEvent.change(screen.getByRole('slider', { name: 'b' }), { target: { value: 3 } });
     fireEvent.change(screen.getByRole('slider', { name: '|c|' }), { target: { value: 1 } });
     fireEvent.change(screen.getByRole('slider', { name: 'angle of c' }), { target: { value: 180 } });
-    expectFiniteText(container);
+    expectFinite(container);
     expect(screen.getByText('undefined')).toBeTruthy();
   });
 
@@ -32,8 +32,8 @@ describe('Winding Numbers demos survive every control', () => {
     exerciseDemo(container);
     for (let k = 0; k < 6; k++) fireEvent.click(screen.getByRole('button', { name: 'Add a root' }));
     fireEvent.change(screen.getByRole('slider', { name: 'radius r' }), { target: { value: 2.5 } });
-    expectFiniteText(container);
+    expectFinite(container);
     for (let k = 0; k < 6; k++) fireEvent.click(screen.getByRole('button', { name: 'Remove a root' }));
-    expectFiniteText(container);
+    expectFinite(container);
   });
 });

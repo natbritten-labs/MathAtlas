@@ -3,13 +3,13 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { ClassifyWords } from '@/components/Topology/Surfaces/ClassifyWords';
 import { NormalFormSteps } from '@/components/Topology/Surfaces/NormalFormSteps';
 import { TriangulationLab } from '@/components/Topology/Surfaces/TriangulationLab';
-import { exerciseDemo } from './exerciseDemo';
+import { exerciseComponent } from './driveDemo';
 
 afterEach(cleanup);
 
 describe('Classification of Surfaces demos', () => {
   it('every control of each demo leaves finite numbers on screen', () => {
-    for (const Demo of [ClassifyWords, NormalFormSteps, TriangulationLab]) exerciseDemo(Demo);
+    for (const Demo of [ClassifyWords, NormalFormSteps, TriangulationLab]) exerciseComponent(Demo);
   });
 
   it('the normal form runs to the end on a long word and copes with a boundary word', () => {

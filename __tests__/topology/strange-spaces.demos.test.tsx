@@ -4,7 +4,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { CantorSet } from '@/components/Topology/StrangeSpaces/CantorSet';
 import { SpaceFilling } from '@/components/Topology/StrangeSpaces/SpaceFilling';
 import { CoveringDimension } from '@/components/Topology/StrangeSpaces/CoveringDimension';
-import { exerciseDemo, expectFiniteText } from './exercise-demo';
+import { exerciseDemo, expectFinite } from './driveDemo';
 
 afterEach(cleanup);
 
@@ -17,7 +17,7 @@ describe('Strange Spaces demos survive every control', () => {
     expect(screen.getByText(/not the end of any removed gap/)).toBeTruthy();
     fireEvent.click(screen.getByRole('radio', { name: '½' }));
     expect(screen.getByText(/needs the digit 1/)).toBeTruthy();
-    expectFiniteText(container);
+    expectFinite(container);
   });
 
   it('space-filling curves at every order, and the repeated centre point', () => {
@@ -26,7 +26,7 @@ describe('Strange Spaces demos survive every control', () => {
     exerciseDemo(container);
     fireEvent.click(screen.getByRole('radio', { name: 'Hilbert (1891)' }));
     fireEvent.change(screen.getByRole('slider', { name: 'order' }), { target: { value: 7 } });
-    expectFiniteText(container);
+    expectFinite(container);
   });
 
   it('covering dimension in every mode', () => {
