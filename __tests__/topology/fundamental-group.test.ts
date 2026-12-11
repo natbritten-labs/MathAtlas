@@ -14,7 +14,7 @@ import {
   treePosition,
   type FWord,
 } from '@/lib/topology/freeGroup';
-import type { Pt } from '@/lib/topology/plane-curves';
+import { foldIntoSquare, type Pt } from '@/lib/topology/plane-curves';
 
 const W = (s: string): FWord => parseF(s)!;
 const P: Pt[] = [
@@ -100,5 +100,26 @@ describe('the tree of the figure eight', () => {
     expect(lift[lift.length - 1].length).toBe(4);
     const back = liftToTree(W('abb⁻¹a⁻¹'));
     expect(back[back.length - 1].length).toBe(0);
+  });
+});
+
+describe('foldIntoSquare', () => {
+  it('splits a loop round the torus at every seam and keeps each piece in the square', () => {
+    const pieces = foldIntoSquare([
+      [0.5, 0.5],
+      [1.5, 0.5],
+      [1.5, 1.5],
+      [0.5, 1.5],
+      [0.5, 0.5],
+    ]);
+    // Each of the four sides crosses one seam, so each becomes two pieces.
+    expect(pieces.length).toBe(8);
+    for (const piece of pieces)
+      for (const [x, y] of piece) {
+        expect(x).toBeGreaterThanOrEqual(-1e-12);
+        expect(x).toBeLessThanOrEqual(1 + 1e-12);
+        expect(y).toBeGreaterThanOrEqual(-1e-12);
+        expect(y).toBeLessThanOrEqual(1 + 1e-12);
+      }
   });
 });

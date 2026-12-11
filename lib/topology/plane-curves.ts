@@ -250,3 +250,31 @@ export function seededRandom(seed: number): () => number {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
+
+
+/**
+ * Folds a path in the covering plane into the unit square, splitting every segment where it crosses
+ * a tile edge so each piece lies in one tile and reappears on the opposite side after the seam.
+ */
+export function foldIntoSquare(path: readonly Pt[]): Pt[][] {
+  const out: Pt[][] = [];
+  for (let k = 0; k + 1 < path.length; k++) {
+    const [p, q] = [path[k], path[k + 1]];
+    const ts = [0, 1];
+    for (const axis of [0, 1] as const) {
+      const lo = Math.min(p[axis], q[axis]);
+      const hi = Math.max(p[axis], q[axis]);
+      for (let c = Math.ceil(lo); c <= hi; c++) if (hi > lo) ts.push((c - p[axis]) / (q[axis] - p[axis]));
+    }
+    ts.sort((x, y) => x - y);
+    for (let i = 0; i + 1 < ts.length; i++) {
+      const [t0, t1] = [ts[i], ts[i + 1]];
+      if (t1 - t0 < 1e-12) continue;
+      const at = (t: number): Pt => [p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])];
+      const mid = at((t0 + t1) / 2);
+      const [fx, fy] = [Math.floor(mid[0]), Math.floor(mid[1])];
+      out.push([at(t0), at(t1)].map(([x, y]) => [x - fx, y - fy] as Pt));
+    }
+  }
+  return out;
+}

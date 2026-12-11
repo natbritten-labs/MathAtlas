@@ -3,7 +3,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { formatF, freeReduce, torusWord, type FWord, type Gen } from '@/lib/topology/freeGroup';
-import { angleWinding, type Pt } from '@/lib/topology/plane-curves';
+import { angleWinding, foldIntoSquare, type Pt } from '@/lib/topology/plane-curves';
 import { INK } from '../shared/palette';
 import { GEN_COLOURS } from './PuncturedLoops';
 
@@ -110,18 +110,7 @@ function TorusLoops() {
   const { word, m, n } = useMemo(() => torusWord(closed), [closed]);
   const S = (p: Pt) => `${(p[0] - 0.5) / 2},${-(p[1] - 0.5) / 2}`;
   // The same path folded into one square.
-  const folded: Pt[][] = [];
-  let cur: Pt[] = [];
-  closed.forEach((p, k) => {
-    const q: Pt = [p[0] - Math.floor(p[0]), p[1] - Math.floor(p[1])];
-    const prev = closed[k - 1];
-    if (prev && (Math.floor(prev[0]) !== Math.floor(p[0]) || Math.floor(prev[1]) !== Math.floor(p[1]))) {
-      folded.push(cur);
-      cur = [];
-    }
-    cur.push(q);
-  });
-  folded.push(cur);
+  const folded = foldIntoSquare(closed);
   return (
     <>
       <div className="grid grid-cols-2 gap-2">
