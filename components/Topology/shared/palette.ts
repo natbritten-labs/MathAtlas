@@ -36,7 +36,7 @@ export const INK_HEX = {
 };
 
 /** Distinct colours for components, cover sets, generators, Sperner labels and so on. */
-export const COLOURS = ['#a78bfa', '#38bdf8', '#fbbf24', '#34d399', '#fb7185', '#fb923c', '#f472b6', '#a3e635', '#2dd4bf', '#e879f9', '#93c5fd', '#fca5a5'];
+const COLOURS = ['#a78bfa', '#38bdf8', '#fbbf24', '#34d399', '#fb7185', '#fb923c', '#f472b6', '#a3e635', '#2dd4bf', '#e879f9', '#93c5fd', '#fca5a5'];
 
 /** A colour for index k, cycling through COLOURS. */
 export const colourOf = (k: number) => COLOURS[((k % COLOURS.length) + COLOURS.length) % COLOURS.length];

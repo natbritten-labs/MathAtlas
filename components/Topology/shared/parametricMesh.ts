@@ -48,7 +48,7 @@ export function reshapeParametric(geometry: THREE.BufferGeometry, f: Param3, nu:
 }
 
 /** A double-sided surface material: violet outside, a second colour inside, so one-sidedness shows. */
-export function twoToneMaterials(front: number, back: number, opacity = 1): THREE.Material[] {
+function twoToneMaterials(front: number, back: number, opacity = 1): THREE.Material[] {
   const common = { transparent: opacity < 1, opacity, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 };
   return [
     new THREE.MeshStandardMaterial({ color: front, side: THREE.FrontSide, roughness: 0.55, metalness: 0.05, ...common }),
