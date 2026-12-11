@@ -176,16 +176,18 @@ export const MATH_MODULES = [
   {
     id: 'topology',
     title: 'Topology',
-    description: 'Rubber sheet geometry and knots in 3D',
+    description: 'Shapes up to continuous deformation \u2014 open sets, continuity, metrics, connectedness, compactness, gluing and the classification of surfaces, manifolds, homotopy and the fundamental group, winding numbers, the Jordan curve theorem, fixed points and strange spaces',
     longDescription:
-      'Journey into the fascinating world of topology and knot theory. Manipulate 3D knots, explore surfaces, compute the Jones polynomial, and discover connections to DNA biology, chemistry, and quantum physics. Features stunning 3D visualizations and interactive knot tools.',
+      'Build a topology on a few points by clicking and watch the axioms checked live, enumerate all 355 topologies on four points, compute closures and boundaries, test continuity as preimages of open sets, draw the unit balls of six metrics, count the components of a region you paint, thin open covers to finite subcovers, '
+      + 'glue polygons by words into tori, Klein bottles and projective planes and reduce them to normal form, check which shapes are manifolds and map a robot arm\u2019s configurations onto a torus, reduce loop words in the fundamental group, watch a polynomial wind round zero, '
+      + 'test inside and outside a curve you draw, find fixed points with Brouwer, Sperner and Borsuk\u2013Ulam, build Cantor sets and space-filling curves, and read a dated board of open problems.',
     accentColor: 'purple',
     features: [
-      '3D knot manipulation and visualization',
-      'Jones polynomial calculator',
-      'Reidemeister moves interactive demo',
-      'Fundamental group explorer',
-      'DNA topology and molecular knots',
+      'Every topology on up to four points enumerated and checked against OEIS A000798, with closure, interior and boundary computed live',
+      'Continuity tested as preimages of open sets, six metrics with their unit balls, and connected components found by flood fill',
+      'Polygons glued by words, with Euler characteristic, orientability and the cut-and-paste normal form computed step by step',
+      'Fundamental groups with words reduced live, exact winding numbers, and the fundamental theorem of algebra by degree',
+      'Brouwer, Sperner, hairy ball and Borsuk\u2013Ulam computed on the reader\u2019s own input, with history from Euler and Listing to Brouwer and Alexander',
     ],
     pages: TOPOLOGY_PAGES,
   },

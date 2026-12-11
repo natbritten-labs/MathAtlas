@@ -115,61 +115,13 @@ export function ComplexAnalysisIcon({ className = '', size = 32 }: IconProps) {
  * Topology - Trefoil knot
  */
 export function TopologyIcon({ className = '', size = 32 }: IconProps) {
+  // A torus: the outline of a doughnut with its hole, and one meridian circle round the tube.
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 32 32"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-    >
-      {/* Trefoil knot - simplified 2D representation */}
-      {/* Under strand */}
-      <path
-        d="M16,6 C8,6 4,14 8,20 C10,23 14,24 16,22"
-        className="stroke-purple-300 dark:stroke-purple-700"
-        strokeWidth="3"
-        fill="none"
-        strokeLinecap="round"
-      />
-      <path
-        d="M24,20 C28,14 24,6 16,6"
-        className="stroke-purple-300 dark:stroke-purple-700"
-        strokeWidth="3"
-        fill="none"
-        strokeLinecap="round"
-      />
-      <path
-        d="M16,22 C18,24 22,23 24,20"
-        className="stroke-purple-300 dark:stroke-purple-700"
-        strokeWidth="3"
-        fill="none"
-        strokeLinecap="round"
-      />
-
-      {/* Over strand */}
-      <path
-        d="M10,10 C12,14 14,16 16,16 C18,16 20,14 22,10"
-        className="stroke-purple-500"
-        strokeWidth="3"
-        fill="none"
-        strokeLinecap="round"
-      />
-      <path
-        d="M8,20 C10,18 13,17 16,19 C19,21 20,24 16,26"
-        className="stroke-purple-500"
-        strokeWidth="3"
-        fill="none"
-        strokeLinecap="round"
-      />
-      <path
-        d="M16,26 C12,24 12,21 16,19"
-        className="stroke-purple-500"
-        strokeWidth="3"
-        fill="none"
-        strokeLinecap="round"
-      />
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <ellipse cx="16" cy="16" rx="13" ry="8.5" className="stroke-purple-500 dark:stroke-purple-300" strokeWidth="2.4" />
+      <path d="M 9.5 15 C 12.5 18.6 19.5 18.6 22.5 15" className="stroke-purple-500 dark:stroke-purple-300" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M 11.5 16.8 C 13.5 14.6 18.5 14.6 20.5 16.8" className="stroke-purple-500 dark:stroke-purple-300" strokeWidth="2.2" strokeLinecap="round" />
+      <ellipse cx="16" cy="20.9" rx="1.9" ry="3.6" className="stroke-purple-300 dark:stroke-purple-600" strokeWidth="1.4" />
     </svg>
   );
 }
