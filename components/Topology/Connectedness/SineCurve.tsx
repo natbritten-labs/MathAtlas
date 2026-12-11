@@ -38,8 +38,9 @@ export function SineCurve() {
     const pixel = width / (PW - LEFT - 10);
     const xMinVisible = Math.sqrt(pixel / (2 * Math.PI));
     const uStart = 1 / width;
-    const uEnd = Math.min(1 / xMinVisible, uStart + MAX_PERIODS * 2 * Math.PI);
-    const steps = Math.ceil(((uEnd - uStart) / (2 * Math.PI)) * PER_PERIOD);
+    // Zoomed far in, even the first period is under a pixel: then the whole window is the band.
+    const uEnd = Math.max(uStart, Math.min(1 / xMinVisible, uStart + MAX_PERIODS * 2 * Math.PI));
+    const steps = Math.max(1, Math.ceil(((uEnd - uStart) / (2 * Math.PI)) * PER_PERIOD));
     const parts: string[] = [];
     for (let k = 0; k <= steps; k++) {
       const u = uStart + ((uEnd - uStart) * k) / steps;
