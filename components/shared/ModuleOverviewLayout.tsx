@@ -2,11 +2,15 @@ import React from 'react';
 import Link from 'next/link';
 import { Home } from 'lucide-react';
 import ParticleBackgroundWrapper from './ParticleBackgroundWrapper';
+import { JsonLd } from './JsonLd';
 import { LessonGrid } from './LessonGrid';
 import type { AccentColor } from './ModulePageLayout';
+import { isModuleId } from '@/lib/modules';
+import { moduleStructuredData } from '@/lib/share/structured-data';
 
 interface ModuleOverviewLayoutProps {
   name: string;
+  /** The module's route, "/<id>"; it also picks the module's structured data */
   route: string;
   accentColor: AccentColor;
   icon: React.ReactNode;
@@ -31,8 +35,10 @@ export function ModuleOverviewLayout({
   children,
   home = { href: '/', label: 'All Modules' },
 }: ModuleOverviewLayoutProps) {
+  const moduleId = route.slice(1);
   return (
     <div data-accent={accentColor} className="min-h-screen bg-background">
+      {isModuleId(moduleId) && <JsonLd data={moduleStructuredData(moduleId)} />}
       {/* Hero: accent-tinted particle field, module icon and title */}
       <section className="relative flex h-[40vh] min-h-[280px] max-h-[400px] items-center justify-center overflow-hidden">
         <ParticleBackgroundWrapper accent />

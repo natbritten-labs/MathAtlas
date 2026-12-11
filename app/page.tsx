@@ -7,12 +7,14 @@ import { AmbientParticleField } from '@/components/shared/AmbientParticleField';
 import { FeedbackLinks } from '@/components/shared/FeedbackDialog';
 import { GitHubMark } from '@/components/shared/GitHubMark';
 import { HomeAudioPlayer } from '@/components/shared/HomeAudioPlayer';
+import { JsonLd } from '@/components/shared/JsonLd';
 import { MODULE_ICONS } from '@/components/shared/ModuleIcons';
 import type { AccentColor } from '@/components/shared/ModulePageLayout';
 import { MATH_MODULES, moduleRoute } from '@/lib/modules';
 import { isModuleEnabled } from '@/lib/feature-flags';
 import { SOURCE_URL } from '@/lib/site-url';
 import { SITE_DESCRIPTION, siteShareMetadata } from '@/lib/share/metadata';
+import { siteStructuredData } from '@/lib/share/structured-data';
 
 export const metadata: Metadata = {
   title: 'Interactive Math Learning | MathAtlas',
@@ -39,6 +41,7 @@ export default function HomePage() {
   const visibleModules = MATH_MODULES.filter((module) => isModuleEnabled(module.id));
   return (
     <div className="min-h-screen bg-background">
+      <JsonLd data={siteStructuredData(visibleModules.map((module) => module.id))} />
       {/* Hero: particle field and title, fading into the page */}
       <section className="relative flex min-h-[320px] h-[50vh] max-h-[480px] items-center justify-center overflow-hidden">
         <ParticleBackgroundWrapper />

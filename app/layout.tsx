@@ -90,28 +90,6 @@ export const metadata: Metadata = {
   category: 'education',
 };
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'MathAtlas',
-  url: 'https://mathatlas.app',
-  description: 'Learn advanced mathematics through interactive visualizations and hands-on exploration.',
-  publisher: {
-    '@type': 'Organization',
-    name: 'MathAtlas',
-    url: 'https://mathatlas.app',
-    logo: {
-      '@type': 'ImageObject',
-      url: 'https://mathatlas.app/icon-512.png',
-    },
-  },
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: 'https://mathatlas.app/search?q={search_term_string}',
-    'query-input': 'required name=search_term_string',
-  },
-};
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -124,10 +102,6 @@ export default function RootLayout({
     >
       <head>
         <link rel="apple-touch-icon" href="/icon-192.png" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
       </head>
       <body className="antialiased">
         <TooltipProvider>{children}</TooltipProvider>
