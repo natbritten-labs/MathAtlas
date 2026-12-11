@@ -29,6 +29,10 @@ describe('the topologist’s sine curve', () => {
   it('crosses each height of the segment ever more often near 0', () => {
     expect(crossings(0, 1 / (10 * Math.PI) - 1e-9, 1)).toBe(10);
     expect(crossingsInDisc(0.5, 0.1, 1e-6)).toBeGreaterThan(crossingsInDisc(0.5, 0.1, 1e-3));
+    // At the ends of the segment the curve touches the line once per period, not twice.
+    expect(crossings(1, 1 / (10 * Math.PI) - 1e-9, 1)).toBe(5);
+    expect(crossings(-1, 1 / (10 * Math.PI) - 1e-9, 1)).toBe(5);
+    expect(crossingsInDisc(1, 0.1, 1e-4)).toBe(crossings(1, 1e-4, 0.1));
   });
 
   it('keeps oscillating over the whole of [−1, 1] however late the path', () => {

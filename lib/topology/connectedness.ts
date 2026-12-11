@@ -117,13 +117,14 @@ export function gridFromRows(rows: string[]): Grid {
 
 /**
  * The number of times the curve y = sin(1/x), x in [xMin, xMax] with 0 < xMin, crosses the
- * horizontal line y = c (|c| < 1): the solutions of 1/x = arcsin c + 2πk or π − arcsin c + 2πk.
+ * horizontal line y = c (|c| ≤ 1): the solutions of 1/x = arcsin c + 2πk or π − arcsin c + 2πk.
  */
 export function crossings(c: number, xMin: number, xMax: number): number {
-  if (!(xMin > 0) || xMax <= xMin || Math.abs(c) >= 1) return 0;
+  if (!(xMin > 0) || xMax <= xMin || Math.abs(c) > 1) return 0;
   const uLo = 1 / xMax;
   const uHi = 1 / xMin;
-  const base = [Math.asin(c), Math.PI - Math.asin(c)];
+  // At c = ±1 the two families of solutions coincide: the curve touches the line once per period.
+  const base = Math.abs(c) === 1 ? [Math.asin(c)] : [Math.asin(c), Math.PI - Math.asin(c)];
   let total = 0;
   for (const b of base) {
     // Count k with uLo ≤ b + 2πk ≤ uHi.
@@ -142,7 +143,7 @@ export function crossings(c: number, xMin: number, xMax: number): number {
  */
 export function crossingsInDisc(c: number, r: number, xMin: number): number {
   if (r <= 0) return 0;
-  return crossings(Math.max(-0.999999, Math.min(0.999999, c)), xMin, r);
+  return crossings(Math.max(-1, Math.min(1, c)), xMin, r);
 }
 
 /**
