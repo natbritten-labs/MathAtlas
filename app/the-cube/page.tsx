@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: 'The Cube -- A Secret Page | MathAtlas',
   description:
     "You found the secret page! Interactive visualization of how Rubik's Cube demonstrates mathematical group theory.",
+  alternates: { canonical: '/the-cube' },
 };
 
 export default function TheCubeOverview() {

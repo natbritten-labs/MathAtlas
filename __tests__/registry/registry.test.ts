@@ -154,9 +154,10 @@ describe('sitemap', () => {
   const paths = () => sitemap().map(({ url }) => new URL(url).pathname);
   const sectionPaths = (route: string, slugs: readonly string[]) => [route, ...slugs.map((s) => `${route}/${s}`)];
 
-  it('covers every registered module and lesson, the cube, and nothing else', () => {
+  it('covers every registered module and lesson, the atlas, the cube, and nothing else', () => {
     const expected = [
       '/',
+      '/atlas',
       ...MATH_MODULES.flatMap((m) => sectionPaths(`/${m.id}`, m.pages.map((p) => p.slug))),
       ...sectionPaths('/the-cube', THE_CUBE_PAGES.map((p) => p.slug)),
     ];

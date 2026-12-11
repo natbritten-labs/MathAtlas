@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: 'Algorithmic Tools | MathAtlas',
   description:
     'Master commutators and conjugates - the powerful building blocks of speedcubing algorithms and cube solving.',
+  alternates: { canonical: '/the-cube/algorithms' },
 };
 
 export default function AlgorithmsPage() {

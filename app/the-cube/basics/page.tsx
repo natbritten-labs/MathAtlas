@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: 'Group Theory Basics | MathAtlas',
   description:
     'Learn the four fundamental properties that make the Rubik\'s Cube a mathematical group: identity, inverse, closure, and associativity.',
+  alternates: { canonical: '/the-cube/basics' },
 };
 
 export default function BasicsPage() {
