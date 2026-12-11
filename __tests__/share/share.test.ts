@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { GET, generateStaticParams } from '@/app/og/[[...path]]/route';
 import { MATH_MODULES } from '@/lib/modules';
-import { lessonMetadata, moduleShareMetadata, plainText, shareImagePath } from '@/lib/share/metadata';
+import { lessonMetadata, moduleShareMetadata, shareImagePath } from '@/lib/share/metadata';
+import { plainText } from '@/lib/share/plain-text';
 
 const root = path.resolve(__dirname, '../..');
 const read = (file: string) => fs.readFileSync(path.join(root, file), 'utf8');

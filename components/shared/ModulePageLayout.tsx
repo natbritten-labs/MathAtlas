@@ -14,7 +14,7 @@ import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { MathText } from './MathText';
 import { ShareLessonButton } from './ShareLessonButton';
-import { plainText } from '@/lib/share/metadata';
+import { plainText } from '@/lib/share/plain-text';
 
 /**
  * Generic page info interface that matches the structure used by all module configs

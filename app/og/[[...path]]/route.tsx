@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { renderShareCard } from '@/lib/share/card';
-import { plainText, SITE_DESCRIPTION } from '@/lib/share/metadata';
+import { SITE_DESCRIPTION } from '@/lib/share/metadata';
+import { plainText } from '@/lib/share/plain-text';
 import { isModuleEnabled } from '@/lib/feature-flags';
 import { MATH_MODULES, getModule, isModuleId, plainTitle } from '@/lib/modules';
 
