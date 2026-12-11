@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { PoincarePageLayout } from '@/components/Poincare/PoincarePageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
@@ -68,10 +69,10 @@ export default function HigherDimensionsFirstPage() {
           </p>
           <p>
             See also{' '}
-            <Link href="/topology/knot-basics" className={LINK}>
-              Knot Basics
-            </Link>{' '}
-            in the Topology module.
+            <ModuleLink href="/knot-theory/colourings" className={LINK}>
+              Colourings
+            </ModuleLink>{' '}
+            in the Knot Theory module.
           </p>
         </DeepDive>
       </section>

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import {
   HYPERBOLIC_GEOMETRY_PAGES,
@@ -52,10 +53,8 @@ export default function HyperbolicGeometryOverview() {
           Group Theory
         </Link>
         {' '}for the isometry groups of the hyperbolic plane, and{' '}
-        <Link href="/topology" className="text-purple-600 dark:text-purple-400 hover:underline">
-          Topology
-        </Link>
-        {' '}for hyperbolic surfaces as quotients of H².
+        <ModuleLink href="/topology">Topology</ModuleLink>
+        {' '}for surfaces glued from polygons.
       </p>
     </ModuleOverviewLayout>
   );

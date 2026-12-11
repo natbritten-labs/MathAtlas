@@ -1,151 +1,168 @@
-'use client';
-
+import React from 'react';
+import Link from 'next/link';
+import type { Metadata } from 'next';
 import { TopologyPageLayout } from '@/components/Topology/TopologyPageLayout';
+import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
-import { SurfaceGallery } from '@/components/Topology/SurfaceGallery';
-import { EulerCalculator } from '@/components/Topology/EulerCalculator';
-import { GenusAdjuster } from '@/components/Topology/GenusAdjuster';
-import { SurfaceClassifier } from '@/components/Topology/SurfaceClassifier';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
+import { ClassifyWords } from '@/components/Topology/Surfaces/ClassifyWords';
+import { NormalFormSteps } from '@/components/Topology/Surfaces/NormalFormSteps';
+import { TriangulationLab } from '@/components/Topology/Surfaces/TriangulationLab';
+
+export const metadata: Metadata = {
+  title: 'The Classification of Surfaces | Topology | MathAtlas',
+  description:
+    'Every closed surface is a sphere with handles or crosscaps. Read the Euler characteristic, orientability and boundary from any polygon word, run the cut-and-paste normal form step by step, and edit a triangulation to see why χ never changes.',
+};
+
+const LINK = 'text-module hover:underline';
 
 export default function SurfacesPage() {
   return (
     <TopologyPageLayout slug="surfaces">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Understanding Surfaces
-        </h2>
-        <p className="text-foreground/80">
-          A surface looks like a flat plane up close but can curve and loop back on itself
-          globally. Remarkably, a few simple numbers are enough to tell every compact surface
-          apart.
+      <PageHeader title="The Classification of Surfaces" theme="purple">
+        <p>
+          A surface is a space that looks like a piece of the plane near every point. The sphere, the torus and the Klein bottle are examples, and so is anything glued from
+          polygons as in{' '}
+          <Link href="/topology/gluing-and-quotients" className={LINK}>
+            Gluing and Quotients
+          </Link>
+          . There seem to be endless possibilities, but for closed surfaces (compact, connected, with no boundary) there is a complete list. Every one is a sphere with some number
+          of handles added, or a sphere with some number of crosscaps added. Two numbers decide which: the <strong>Euler characteristic</strong> χ and whether the surface is{' '}
+          <strong>orientable</strong>.
         </p>
-      </section>
+      </PageHeader>
 
-      {/* Demo 1: Surface Gallery */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          3D Surface Gallery
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Select a surface and watch it rotate in 3D. Compare the two-sided sphere, torus, and
-          double torus with the one-sided Mobius strip and Klein bottle.
-        </p>
-        <SurfaceGallery />
-        <DeepDive title="3D Surface Gallery" accentColor="purple">
+      <section className="space-y-4">
+        <SectionHeader
+          title="Name Any Surface"
+          theme="purple"
+          description={
+            <p>
+              Type faces as words, separated by commas. The page glues them, counts points, edges and faces, checks for a twist, and finds the surface in the list. Corners that
+              become one point share a colour across all the faces.
+            </p>
+          }
+        />
+        <ClientOnly minHeight={640}>
+          <ClassifyWords />
+        </ClientOnly>
+        <DeepDive title="The theorem, and surfaces with boundary" accentColor="purple">
           <p>
-            A <strong>surface</strong> is a two-dimensional manifold -- intuitively, something
-            that locally looks like a flat plane, but globally can be curved and have
-            interesting topology. Surfaces are classified by a few key properties: their
-            genus (number of holes), whether they are orientable, and their Euler
-            characteristic.
+            <strong>Classification theorem.</strong> Every closed surface is homeomorphic to exactly one of: the sphere S²; the connected sum of g ≥ 1 tori, with χ = 2 − 2g; or
+            the connected sum of k ≥ 1 projective planes, with χ = 2 − k. So the sphere, torus, double torus, … are told apart by χ, and so are the projective plane, Klein bottle
+            (k = 2), and so on. A surface is in the first list exactly when it is orientable.
           </p>
           <p>
-            One of the most beautiful results in topology is the <strong>Classification of
-            Surfaces Theorem</strong>, which states that every compact surface can be
-            completely classified by these properties. In this lesson, you will explore
-            these concepts through interactive 3D visualizations and calculators.
+            A compact surface with boundary has a finite number b of boundary circles. Gluing a disc onto each gives a closed surface with χ larger by b, so compact surfaces are
+            classified by χ, orientability and b together. The disc is the sphere with one hole, the annulus the sphere with two, and the Möbius band the projective plane with one.
           </p>
           <p>
-            Explore different topological surfaces in 3D. Each surface has unique properties
-            like genus (number of holes) and orientability. Select a surface to see it
-            rendered and rotating in three dimensions.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The sphere, torus, and double torus are all
-            orientable surfaces with genus 0, 1, and 2 respectively. The Mobius strip and
-            Klein bottle are non-orientable -- they have only one side.
+            None of this needs the surface to be curved or measured. The theorem is purely topological, which is why{' '}
+            <ModuleLink href="/differential-geometry">Differential Geometry</ModuleLink> can then ask the further question of which shapes and curvatures each surface admits.
           </p>
         </DeepDive>
       </section>
 
-      {/* Demo 2: Euler Calculator */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Euler Characteristic Calculator
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Select a polyhedron and adjust its vertices, edges, and faces. Notice that V - E + F
-          comes out to 2 for every shape homeomorphic to a sphere.
-        </p>
-        <EulerCalculator />
-        <DeepDive title="Euler Characteristic Calculator" accentColor="purple">
+      <section className="space-y-4">
+        <SectionHeader
+          title="Cut and Paste to Normal Form"
+          theme="purple"
+          description={
+            <p>
+              The proof is an algorithm. Cut the polygon along a diagonal, glue the two pieces back along another pair of edges, and the surface stays the same while its word
+              changes. A few rules applied in order bring any word to aa⁻¹, to a run of handles a₁b₁a₁⁻¹b₁⁻¹⋯, or to a run of crosscaps a₁a₁a₂a₂⋯.
+            </p>
+          }
+        />
+        <ClientOnly minHeight={760}>
+          <NormalFormSteps />
+        </ClientOnly>
+        <DeepDive title="Why each step works" accentColor="purple">
           <p>
-            The Euler characteristic is a topological invariant defined as V - E + F
-            (vertices minus edges plus faces). For any polyhedron homeomorphic to a sphere,
-            the Euler characteristic equals 2. Select a polyhedron and adjust its values.
+            <strong>Folds.</strong> A pair xx⁻¹ side by side closes like a zip and can be removed, unless it is the whole word, which is the sphere.
           </p>
           <p>
-            <strong>Key insight:</strong> The Euler characteristic is a topological
-            invariant. No matter how you subdivide a surface (adding vertices, edges, and
-            faces), the value of V - E + F stays the same. All five Platonic solids have
-            Euler characteristic 2 because they are all homeomorphic to a sphere.
-          </p>
-        </DeepDive>
-      </section>
-
-      {/* Demo 3: Genus Adjuster */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Genus Adjuster
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Add or remove handles and watch the genus and Euler characteristic change together.
-        </p>
-        <GenusAdjuster />
-        <DeepDive title="Genus Adjuster" accentColor="purple">
-          <p>
-            The genus is the number of &quot;holes&quot; or &quot;handles&quot; in a surface.
-            Add or remove handles to see how the genus changes the surface&apos;s topology
-            and Euler characteristic.
+            <strong>One point.</strong> If corners fall into several points, take an edge a from a point P to a different point Q, followed by an edge b leaving Q. Cut off the
+            triangle formed by a, b and the diagonal, and glue it back along the other copy of b. One corner at Q disappears and one at P appears. Repeat until Q has a single
+            corner; that corner then sits between x and x⁻¹, a fold, and cancelling it removes Q. The Euler characteristic is unchanged throughout, and since the edge count and
+            face count stay fixed, so does the number of points once it reaches one.
           </p>
           <p>
-            <strong>Key insight:</strong> Every closed, orientable surface can be classified
-            by its genus. The Classification of Surfaces Theorem states that any such
-            surface is homeomorphic to a sphere with g handles attached. The genus
-            completely determines the topology.
+            <strong>Crosscaps.</strong> A word a S a T, with a pointing the same way twice, becomes a a T S⁻¹ by cutting from the head of one a to the head of the other and gluing
+            along a. Crosscaps already made lie wholly in S or in T and survive.
+          </p>
+          <p>
+            <strong>Handles.</strong> With one point and every twist collected, each remaining pair x … x⁻¹ must be interlocked with some y: going round you meet x, y, x⁻¹, y⁻¹.
+            Otherwise the letters between x and x⁻¹ would only be glued to each other, and the corners at either end of that stretch would be different points. Two cuts make
+            xyx⁻¹y⁻¹ consecutive.
+          </p>
+          <p>
+            <strong>Handle beside a crosscap.</strong> In the presence of a crosscap, a handle can be traded for two more crosscaps: the torus plus a projective plane is three
+            projective planes. This is often called Dyck’s theorem, after Walther von Dyck’s work of 1888. It is why no surface needs both handles and crosscaps.
           </p>
         </DeepDive>
       </section>
 
-      {/* Demo 4: Surface Classifier */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Surface Classification
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Answer the questions about closure, orientability, and Euler characteristic, and the
-          classifier names the surface.
-        </p>
-        <SurfaceClassifier />
-        <DeepDive title="Surface Classification" accentColor="purple">
+      <section className="space-y-4">
+        <SectionHeader
+          title="Triangulations and Connected Sums"
+          theme="purple"
+          description={
+            <p>
+              The Euler characteristic can be counted on any triangulation of a surface. Change the triangulation and V, E and F all move, but V − E + F does not. Then add a
+              handle or a crosscap and watch χ drop.
+            </p>
+          }
+        />
+        <ClientOnly minHeight={680}>
+          <TriangulationLab />
+        </ClientOnly>
+        <DeepDive title="Why χ is an invariant, and the history of the proof" accentColor="purple">
           <p>
-            The Classification of Surfaces Theorem states that every compact surface can be
-            classified by just three properties: whether it is closed, whether it is
-            orientable, and its Euler characteristic. Answer the questions below to classify
-            a surface.
+            Each local move changes the counts in a balanced way. Subdividing a triangle adds 1 point, 3 edges and 2 triangles; splitting an edge does the same; flipping an edge
+            changes nothing. Any two triangulations of the same surface have a common subdivision (for surfaces this was settled in the 1920s, alongside Radó’s theorem below),
+            and subdividing never changes χ, so χ depends only on the surface. For polyhedra the same count is Euler’s V − E + F = 2; see{' '}
+            <Link href="/topology/basics" className={LINK}>
+              What Is Topology?
+            </Link>
+            .
           </p>
           <p>
-            <strong>Key insight:</strong> Every compact surface is homeomorphic to either
-            a sphere with g handles (orientable) or a sphere with k cross-caps
-            (non-orientable). These properties completely determine the surface up to
-            homeomorphism.
+            The connected sum S # T removes a small disc from each and glues the two boundary circles. With triangulations: drop one triangle from each and glue the holes. The
+            three points and three edges of the holes are counted twice and the two removed triangles are lost, so χ(S # T) = χ(S) + χ(T) − 2. Adding a handle lowers χ by 2,
+            adding a crosscap by 1.
+          </p>
+          <p>
+            <strong>History.</strong> August Möbius (1863) and Camille Jordan (1866) classified closed orientable surfaces, Möbius by cutting them into elementary pieces and Jordan by
+            counting the curves along which a surface can be cut without falling apart. Max Dehn and Poul Heegaard set out the classification of all closed surfaces, with polygon
+            words, in their article on analysis situs in the <em>Encyklopädie der mathematischen Wissenschaften</em> (1907). Henry Brahana gave the first rigorous proof in the{' '}
+            <em>Annals of Mathematics</em> (1921), assuming every surface can be triangulated; Tibor Radó proved that in 1925. A shorter argument, John Conway’s ZIP proof (zero
+            irrelevancy proof), was written up by George Francis and Jeffrey Weeks in the <em>American Mathematical Monthly</em> in 1999.
           </p>
         </DeepDive>
       </section>
 
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>Genus counts holes: a sphere has genus 0, a torus 1, and a pretzel 2.</li>
-          <li>The Euler characteristic V - E + F is invariant; for closed orientable surfaces it equals 2 - 2g.</li>
-          <li>Non-orientable surfaces like the Mobius strip have only one side.</li>
-          <li>Closure, orientability, and Euler characteristic determine every compact surface.</li>
+      <SummaryCard title="Key Takeaways" theme="purple">
+        <ul className="space-y-2 text-sm">
+          <li>Every closed surface is a sphere, a connected sum of g tori (χ = 2 − 2g) or a connected sum of k projective planes (χ = 2 − k).</li>
+          <li>The Euler characteristic and orientability decide which; for surfaces with boundary, add the number of boundary circles.</li>
+          <li>The cut-and-paste proof turns any polygon word into a normal form, one cut and one gluing at a time.</li>
+          <li>V − E + F is the same for every triangulation of a surface, and χ(S # T) = χ(S) + χ(T) − 2.</li>
+          <li>With a crosscap present, a handle is worth two crosscaps, so no surface needs both.</li>
         </ul>
-      </section>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also:{' '}
+          <Link href="/topology/manifolds" className={LINK}>
+            Manifolds
+          </Link>{' '}
+          for the higher-dimensional version of the question,{' '}
+          <ModuleLink href="/poincare-conjecture/surfaces-classified">Poincaré Conjecture</ModuleLink> for how the surface story leads to three dimensions,{' '}
+          <ModuleLink href="/algebraic-topology/homology">Algebraic Topology</ModuleLink> for χ as an alternating sum of Betti numbers, and{' '}
+          <ModuleLink href="/differential-geometry">Differential Geometry</ModuleLink> for Gauss–Bonnet, which ties χ to curvature.
+        </p>
+      </SummaryCard>
     </TopologyPageLayout>
   );
 }

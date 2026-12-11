@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { BILLIARDS_PAGES, getTotalBilliardsDemos } from '@/lib/billiards-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
@@ -54,21 +54,21 @@ export default function BilliardsOverview() {
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}
-        <Link href="/diff-equations" className="text-sky-600 dark:text-sky-400 hover:underline">
+        <ModuleLink href="/diff-equations">
           Differential Equations
-        </Link>
+        </ModuleLink>
         {' '}for chaos in flows,{' '}
-        <Link href="/fractals" className="text-emerald-600 dark:text-emerald-400 hover:underline">
+        <ModuleLink href="/fractals">
           Fractals
-        </Link>
+        </ModuleLink>
         {' '}for self-similar sets like the pentagon’s outer-billiard picture,{' '}
-        <Link href="/topology" className="text-teal-600 dark:text-teal-400 hover:underline">
+        <ModuleLink href="/topology">
           Topology
-        </Link>
+        </ModuleLink>
         {' '}for the surfaces billiard tables unfold into, and{' '}
-        <Link href="/frontier-geometry" className="text-orange-600 dark:text-orange-400 hover:underline">
+        <ModuleLink href="/frontier-geometry">
           Frontier Geometry
-        </Link>
+        </ModuleLink>
         {' '}for more open problems about shapes in the plane.
       </p>
     </ModuleOverviewLayout>

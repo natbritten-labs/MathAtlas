@@ -3,38 +3,23 @@
 import React from 'react';
 import { ModulePageLayout, ModuleConfig } from '@/components/shared/ModulePageLayout';
 import { TopologyIcon } from '@/components/shared/ModuleIcons';
-import {
-  getTopologyPageInfo,
-  getPreviousTopologyPage,
-  getNextTopologyPage,
-} from '@/lib/topology-config';
+import { lessonNavigation } from '@/lib/lesson-navigation';
+import { TOPOLOGY_PAGES } from '@/lib/topology-config';
 
-const TOPOLOGY_CONFIG: ModuleConfig = {
+const CONFIG: ModuleConfig = {
   name: 'Topology',
   route: '/topology',
   accentColor: 'purple',
   icon: <TopologyIcon />,
 };
 
-interface TopologyPageLayoutProps {
-  slug: string;
-  children: React.ReactNode;
-}
+const navigation = lessonNavigation(TOPOLOGY_PAGES);
 
-/**
- * Layout wrapper for Topology & Knot Theory learning pages
- * Provides consistent structure, navigation, and progress tracking
- */
-export function TopologyPageLayout({ slug, children }: TopologyPageLayoutProps) {
+export function TopologyPageLayout({ slug, children }: { slug: string; children: React.ReactNode }) {
   return (
-    <ModulePageLayout
-      slug={slug}
-      moduleConfig={TOPOLOGY_CONFIG}
-      getPageInfo={getTopologyPageInfo}
-      getPreviousPage={getPreviousTopologyPage}
-      getNextPage={getNextTopologyPage}
-    >
-      {children}
+    <ModulePageLayout slug={slug} moduleConfig={CONFIG} {...navigation}>
+      {/* Words and set lists can be long: on a narrow screen wrap them rather than cut them off. */}
+      <div className="space-y-12 [&_.truncate.font-mono]:whitespace-normal [&_.truncate.font-mono]:[overflow-wrap:anywhere]">{children}</div>
     </ModulePageLayout>
   );
 }

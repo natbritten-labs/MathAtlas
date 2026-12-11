@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { TDA_PAGES, getTotalTDADemos } from '@/lib/tda-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
@@ -45,10 +46,8 @@ export default function TDAOverview() {
           Algebraic Topology
         </Link>
         {' '}for the homology theory persistent homology builds on,{' '}
-        <Link href="/topology" className="text-purple-600 dark:text-purple-400 hover:underline">
-          Topology
-        </Link>
-        {' '}for the simplicial complexes that turn point clouds into shapes, and{' '}
+        <ModuleLink href="/topology">Topology</ModuleLink>
+        {' '}for connectedness, the Euler characteristic and the spaces underneath, and{' '}
         <Link href="/machine-learning" className="text-emerald-600 dark:text-emerald-400 hover:underline">
           Machine Learning
         </Link>

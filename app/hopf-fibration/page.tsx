@@ -48,7 +48,7 @@ export default function HopfFibrationOverview() {
         <ModuleLink href="/topology">
           Topology
         </ModuleLink>
-        {' '}for fibrations and homotopy groups,{' '}
+        {' '}for homotopy and the fundamental group,{' '}
         <Link href="/lie-groups" className="text-rose-600 dark:text-rose-400 hover:underline">
           Lie Groups
         </Link>

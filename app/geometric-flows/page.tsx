@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import {
   GEOMETRIC_FLOWS_PAGES,
@@ -52,10 +53,8 @@ export default function GeometricFlowsOverview() {
           Differential Equations
         </Link>
         {' '}for the parabolic PDEs governing geometric evolution, and{' '}
-        <Link href="/topology" className="text-purple-600 dark:text-purple-400 hover:underline">
-          Topology
-        </Link>
-        {' '}for the topological changes Ricci flow can produce.
+        <ModuleLink href="/topology">Topology</ModuleLink>
+        {' '}for the classification of surfaces that flows respect.
       </p>
     </ModuleOverviewLayout>
   );

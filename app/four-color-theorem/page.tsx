@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import {
   FOUR_COLOR_THEOREM_PAGES,
@@ -46,10 +47,8 @@ export default function FourColorTheoremOverview() {
           Graph Theory
         </Link>
         {' '}for the graph coloring framework the proof reduces to,{' '}
-        <Link href="/topology" className="text-purple-600 dark:text-purple-400 hover:underline">
-          Topology
-        </Link>
-        {' '}for the planarity that makes four colors enough, and{' '}
+        <ModuleLink href="/topology">Topology</ModuleLink>
+        {' '}for the Jordan curve theorem and maps on other surfaces, and{' '}
         <Link href="/proof-techniques" className="text-teal-600 dark:text-teal-400 hover:underline">
           Proof Techniques
         </Link>

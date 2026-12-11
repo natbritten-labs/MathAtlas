@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { PoincarePageLayout } from '@/components/Poincare/PoincarePageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
@@ -158,10 +159,10 @@ export default function BuildingThreeManifoldsPage() {
             work in dimension three: every knot, every link and every coefficient gives a 3-manifold, and they are endlessly varied. Thurston showed that for a hyperbolic knot,
             such as the figure-eight knot, all but finitely many surgeries give hyperbolic manifolds. Telling these spaces apart, and recognising S³ among them, is what geometrisation and Perelman’s proof
             eventually made possible. See also{' '}
-            <Link href="/topology/knot-basics" className={LINK}>
-              Knot Basics
-            </Link>{' '}
-            in the Topology module and{' '}
+            <ModuleLink href="/knot-theory/what-is-a-knot" className={LINK}>
+              What Is a Knot?
+            </ModuleLink>{' '}
+            in the Knot Theory module and{' '}
             <Link href="/poincare-conjecture/poincares-homology-sphere" className={LINK}>
               Poincaré’s Homology Sphere
             </Link>

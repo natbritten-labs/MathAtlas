@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { SetTheoryPageLayout } from '@/components/SetTheory/SetTheoryPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
@@ -157,9 +158,9 @@ export default function EquivalenceRelationsPage() {
               Algebraic Topology: building spaces
             </Link>{' '}
             and{' '}
-            <Link href="/topology/surfaces" className={LINK}>
-              Topology: surfaces
-            </Link>
+            <ModuleLink href="/topology/gluing-and-quotients" className={LINK}>
+              Topology: gluing and quotients
+            </ModuleLink>
             .
           </p>
           <p>
