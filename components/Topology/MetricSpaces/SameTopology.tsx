@@ -22,6 +22,9 @@ const CHOICES: { value: MetricId; label: string }[] = [
 ];
 
 const LADDER = [1, 0.3, 0.1, 0.03, 0.01];
+/** Metrics from norms: any two of them have the same open sets at every point. */
+const NORMS = new Set<MetricId>(['euclidean', 'taxicab', 'max']);
+const isRail = (id: MetricId) => id === 'british-rail' || id === 'sncf';
 const P = 2;
 
 function Panel({ outer, inner, x, r, s, title, onPick }: { outer: MetricId; inner: MetricId; x: P2; r: number; s: number; title: string; onPick: (p: P2) => void }) {
@@ -59,6 +62,7 @@ export function SameTopology() {
   const ladder = useMemo(() => LADDER.map((rr) => ({ r: rr, s12: innerRadius(m1, m2, P, x, rr), s21: innerRadius(m2, m1, P, x, rr) })), [m1, m2, x]);
   const fails12 = ladder.some((row) => row.s12 === 0);
   const fails21 = ladder.some((row) => row.s21 === 0);
+  const atHub = x[0] === 0 && x[1] === 0;
 
   return (
     <DemoFrame>
@@ -95,6 +99,16 @@ export function SameTopology() {
         <DemoCallout tone={fails12 || fails21 ? 'rose' : 'emerald'}>
           {a === b ? (
             <>Pick two different metrics.</>
+          ) : !fails12 && !fails21 && atHub && (isRail(a) || isRail(b)) ? (
+            <>
+              At the hub the railway balls are round discs, so here every ball of each metric contains a ball of the other. That is not true elsewhere: move the
+              point off the hub.
+            </>
+          ) : !fails12 && !fails21 && !NORMS.has(a) ? (
+            <>
+              Away from the hub, small balls of both metrics are just the point itself, so they agree here. At the hub they do not: British Rail balls there are discs
+              and discrete ones are single points, so the discrete topology is strictly finer and the two are not equivalent.
+            </>
           ) : !fails12 && !fails21 ? (
             <>
               At this point every {m1.label} ball contains a {m2.label} ball and the other way round, at every radius in the table, with the radius shrinking in proportion.
@@ -114,7 +128,6 @@ export function SameTopology() {
               and the two are not equivalent.
             </>
           )}
-          {(a === 'british-rail' || b === 'british-rail' || a === 'sncf' || b === 'sncf') && x[0] === 0 && x[1] === 0 ? ' At the hub itself the railway balls are round; move the point off the hub.' : ''}
         </DemoCallout>
         <DemoNote>
           Click either picture to move the point. The inner radius is the least second-metric distance to a sampled point at first-metric distance r or more: 362

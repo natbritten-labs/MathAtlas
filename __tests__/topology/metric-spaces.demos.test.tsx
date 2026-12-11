@@ -40,6 +40,10 @@ describe('Metric Spaces demos', () => {
     fireEvent.click(screen.getAllByRole('radio', { name: 'Euclidean' })[0]);
     fireEvent.click(screen.getAllByRole('radio', { name: 'British Rail' })[1]);
     expect(container.textContent).toMatch(/strictly finer/);
+    // Off the hub, discrete and British Rail balls are both single points, but the topologies differ at the hub.
+    fireEvent.click(screen.getAllByRole('radio', { name: 'Discrete' })[0]);
+    expect(container.textContent).toMatch(/At the hub they do not/);
+    expect(container.textContent).not.toMatch(/they generate the same topology/);
     const slider = screen.getByRole('slider');
     for (const v of ['0.02', '1.5']) {
       fireEvent.change(slider, { target: { value: v } });
