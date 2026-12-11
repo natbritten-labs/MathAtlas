@@ -39,9 +39,10 @@ const BOARD: { title: string; status: string; detail: React.ReactNode }[] = [
     detail: (
       <>
         If a locally compact group acts faithfully on a connected manifold, must it be a Lie group? Known for actions by Lipschitz maps (Dušan Repovš and
-        Evgenij Ščepin, 1997) and on 3-manifolds (John Pardon, <em>Journal of the American Mathematical Society</em>, 2013). In October 2026 OpenAI posted a large batch of
-        machine-generated manuscripts (the openai/math repository on GitHub), one of which claims the conjecture in every finite dimension. As of 11 December
-        2026 we found no independent verification and no machine-checked proof of it; treat it as a claim.
+        Evgenij Ščepin, 1997) and on 3-manifolds (John Pardon, <em>Journal of the American Mathematical Society</em>, 2013). On 6 October 2026 OpenAI posted a large batch of
+        machine-generated manuscripts (the openai/math repository on GitHub), one of which (family 304) claims the conjecture in every finite dimension. The
+        repository lists no Lean formalization for it, and a survey of the release by Ying Xie (arXiv:2610.17090) catalogues it without checking the proof. As
+        of 11 December 2026 we found no independent verification; treat it as an unverified claim.
       </>
     ),
   },

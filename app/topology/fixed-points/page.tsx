@@ -68,7 +68,7 @@ export default function FixedPointsPage() {
           </p>
           <p>
             Henri Poincaré proved an equivalent result in 1886, and Piers Bohl proved the three-dimensional case in 1904, though his work went unnoticed.
-            L. E. J. Brouwer proved the case of three dimensions in 1909, Jacques Hadamard the general case for differentiable maps in 1910, and Brouwer the
+            L. E. J. Brouwer proved the case of three dimensions in 1909, Jacques Hadamard the general case in 1910, and Brouwer the
             general continuous case in a paper in <em>Mathematische Annalen</em> volume 71 (1911). Iteration does not find the fixed point in general: click a
             point in the stirred disc to see its orbit circle round without settling.
           </p>
@@ -186,8 +186,8 @@ export default function FixedPointsPage() {
           </p>
           <p>
             <strong>Necklace splitting.</strong> Two thieves steal an open necklace with an even number of beads of each of n kinds and want to share every kind
-            equally using as few cuts as possible. n cuts always suffice: Charles Goldberg and Douglas West proved it in 1985, and Noga Alon found a short proof
-            through Borsuk–Ulam and extended it to any number of thieves in 1987.
+            equally using as few cuts as possible. n cuts always suffice: Charles Goldberg and Douglas West proved it in 1985, Noga Alon and West found a short proof
+            through Borsuk–Ulam in 1986, and Alon extended it to any number of thieves in 1987.
           </p>
         </DeepDive>
       </section>
