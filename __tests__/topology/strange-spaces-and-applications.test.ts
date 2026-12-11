@@ -67,6 +67,7 @@ describe('space-filling curves', () => {
     expect(curvePoint('hilbert', 1)[1]).toBeCloseTo(0, 5);
     expect(curvePoint('peano', 1)[0]).toBeCloseTo(1, 5);
     expect(curvePoint('peano', 1)[1]).toBeCloseTo(1, 5);
+    expect(curvePoint('hilbert', Number.NaN)).toEqual(curvePoint('hilbert', 0));
     expect(curvePoint('hilbert', 0.5)[0]).toBeCloseTo(0.5, 5);
     expect(curvePoint('hilbert', 0.5)[1]).toBeCloseTo(0.5, 5);
   });

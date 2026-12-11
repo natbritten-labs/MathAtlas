@@ -83,7 +83,7 @@ export function curvePath(kind: CurveKind, order: number): [number, number][] {
 export function curvePoint(kind: CurveKind, t: number, depth = 20): [number, number] {
   const rule = RULES[kind];
   const b2 = rule.base * rule.base;
-  let u = Math.max(0, Math.min(1, t));
+  let u = Number.isFinite(t) ? Math.max(0, Math.min(1, t)) : 0;
   // Compose affine maps: point = origin + M · q, with M a signed permutation matrix times scale.
   let ox = 0;
   let oy = 0;
