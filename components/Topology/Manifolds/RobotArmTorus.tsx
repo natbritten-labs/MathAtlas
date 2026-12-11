@@ -18,6 +18,8 @@ import { INK, INK_HEX, colourOf } from '../shared/palette';
 
 const N = 72;
 const TAU = 2 * Math.PI;
+// The configuration square sits in a slightly larger viewBox, leaving room for its axis labels.
+const SQUARE_VIEW = { x: -0.08, y: -0.02, size: 1.12 };
 const R_BIG = 0.78;
 const R_TUBE = 0.34;
 
@@ -74,8 +76,9 @@ export function RobotArmTorus() {
     if (e.type === 'pointermove' && e.buttons === 0) return;
     const box = squareRef.current?.getBoundingClientRect();
     if (!box || !box.width) return;
-    const u = (e.clientX - box.left) / box.width;
-    const v = 1 - (e.clientY - box.top) / box.height;
+    // Convert through the viewBox so the label margin is allowed for.
+    const u = SQUARE_VIEW.x + ((e.clientX - box.left) / box.width) * SQUARE_VIEW.size;
+    const v = 1 - (SQUARE_VIEW.y + ((e.clientY - box.top) / box.height) * SQUARE_VIEW.size);
     if (Number.isFinite(u) && Number.isFinite(v)) setPose(Math.min(0.9999, Math.max(0, u)) * TAU, Math.min(0.9999, Math.max(0, v)) * TAU);
   };
 
@@ -232,7 +235,7 @@ export function RobotArmTorus() {
         </svg>
         <svg
           ref={squareRef}
-          viewBox="-0.08 -0.02 1.12 1.12"
+          viewBox={`${SQUARE_VIEW.x} ${SQUARE_VIEW.y} ${SQUARE_VIEW.size} ${SQUARE_VIEW.size}`}
           width="100%"
           style={{ maxWidth: 300, display: 'block', margin: '0 auto', touchAction: 'none' }}
           role="img"
