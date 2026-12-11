@@ -21,7 +21,8 @@ export function ShapeOfData() {
   const [kind, setKind] = useState<CloudKind>('circle');
   const [count, setCount] = useState(30);
   const [noise, setNoise] = useState(0.05);
-  const [seed, setSeed] = useState(1);
+  // Seed 4 gives an evenly spread default circle, so the loop is easy to see.
+  const [seed, setSeed] = useState(4);
   const [eps, setEps] = useState(0.45);
 
   const points = useMemo(() => samplePoints(kind, count, noise, seed), [kind, count, noise, seed]);
@@ -53,7 +54,10 @@ export function ShapeOfData() {
   if (b0 > 1 && b1 === 0) message = `At ε = ${eps.toFixed(2)} the cloud is still ${b0} separate clusters. Grow ε and they merge: each merge ends one sky bar.`;
   else if (b1 > 0)
     message = `At ε = ${eps.toFixed(2)}: ${b0} component${b0 === 1 ? '' : 's'} and ${b1} loop${b1 === 1 ? '' : 's'}. ${longest && longest.death - longest.birth > 0.4 ? `The longest amber bar lives from ${longest.birth.toFixed(2)} to ${longest.death.toFixed(2)}: a hole that persists that long is a real feature of the data, not noise.` : 'The loops are short-lived: noise rather than shape.'}`;
-  else message = `At ε = ${eps.toFixed(2)} everything is one component with no loops left. Slide ε back to find the range where the hole showed.`;
+  else if (longest && eps < longest.birth)
+    message = `At ε = ${eps.toFixed(2)} the cloud is one piece but the ring has not closed yet. Grow ε past ${longest.birth.toFixed(2)} and the loop appears.`;
+  else if (longest) message = `At ε = ${eps.toFixed(2)} everything is one component with no loops left. Slide ε back to find the range where the hole showed.`;
+  else message = `At ε = ${eps.toFixed(2)} everything is one component, and at no scale does a loop appear: this cloud has no hole.`;
 
   return (
     <DemoFrame>

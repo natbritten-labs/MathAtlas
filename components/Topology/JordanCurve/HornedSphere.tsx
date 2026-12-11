@@ -49,8 +49,11 @@ export function buildScene(stage: number, showLoop: boolean): THREE.Object3D {
     );
     root.add(loop);
   }
-  root.position.set(0, -0.75, 0);
-  root.scale.setScalar(0.78);
+  // The model runs from y = −1 (the bottom of the ball) to about 2.36 (the top of the first ring).
+  // Frame the horns and the top of the ball, where the clasps are, rather than the whole ball.
+  const scale = 1.2;
+  root.scale.setScalar(scale);
+  root.position.set(0, -1.45 * scale, 0);
   const holder = new THREE.Group();
   holder.add(root);
   return holder;

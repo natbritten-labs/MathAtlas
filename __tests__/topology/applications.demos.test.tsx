@@ -22,6 +22,8 @@ describe('Topology at Work demos survive every control', () => {
     cleanup();
     // A fresh mount, so the sample is the default one rather than one drawn by "New sample".
     const { container } = render(<ShapeOfData />);
+    // The default circle is one piece before its loop is born, and the callout says so.
+    expect(screen.getByText(/ring has not closed yet/)).toBeTruthy();
     fireEvent.click(screen.getByRole('radio', { name: 'Circle' }));
     fireEvent.change(screen.getByRole('slider', { name: 'points' }), { target: { value: 30 } });
     fireEvent.change(screen.getByRole('slider', { name: 'noise' }), { target: { value: 0.03 } });

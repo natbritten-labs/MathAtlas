@@ -35,7 +35,7 @@ export interface Ring {
 export const HALF_GAP = 0.5;
 /** Child centre offset as a fraction of the child radius; below 1 the two children link. */
 const OFFSET = 0.4;
-const TUBE = 0.075;
+const TUBE = 0.1;
 export const HORNED_MAX_STAGE = 5;
 
 /** A point of a ring at angle φ. */

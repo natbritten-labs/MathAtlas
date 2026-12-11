@@ -14,7 +14,7 @@ import { Viewer3D } from '../shared/Viewer3D';
  */
 
 const NU = 220;
-const NV = 72;
+const NV = 180;
 const CORE_SAMPLES = 160;
 
 export function MugToDoughnut() {

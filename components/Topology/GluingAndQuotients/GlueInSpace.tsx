@@ -98,7 +98,8 @@ export function GlueInSpace() {
     const [nu, nv] = RES[k];
     const f = gluedSurface(k, tRef.current);
     const geometry = parametricGeometry(f, nu, nv);
-    const group = twoToneMesh(geometry, INK_HEX.space, INK_HEX.image);
+    // The square's parametrisations face their outside away from the default camera, so the violet front goes on that side.
+    const group = k === 'projective' ? twoToneMesh(geometry, INK_HEX.space, INK_HEX.image) : twoToneMesh(geometry, INK_HEX.image, INK_HEX.space);
     const seamLines = seams(k).map((s) => {
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(s.uv.length * 3), 3));

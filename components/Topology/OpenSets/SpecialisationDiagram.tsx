@@ -49,9 +49,11 @@ export function SpecialisationDiagram({ family, n, height = 150 }: { family: Fam
       })}
       {reps.map((r) => {
         const [x, y] = pos.get(r)!;
+        // A pill wide enough for every point the node holds.
+        const w = Math.max(28, 7 * label(r).length + 14);
         return (
           <g key={r}>
-            <circle cx={x} cy={y} r={14} fill={INK.panel} stroke={openPoint(r) ? INK.open : INK.space} strokeWidth={2} />
+            <rect x={x - w / 2} y={y - 14} width={w} height={28} rx={14} fill={INK.panel} stroke={openPoint(r) ? INK.open : INK.space} strokeWidth={2} />
             <text x={x} y={y + 4} textAnchor="middle" fontSize={11} fill={INK.text} fontFamily="monospace">
               {label(r)}
             </text>
