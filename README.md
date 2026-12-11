@@ -41,7 +41,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Privacy
 
-The site uses [Vercel Web Analytics](https://vercel.com/docs/analytics/privacy-policy), which sets no cookies. Besides page views, it records when a lesson's demo is first used and when its narration is played or finished, with only the module and lesson attached. The events are in [`lib/analytics.ts`](lib/analytics.ts).
+The site uses [Vercel Web Analytics](https://vercel.com/docs/analytics/privacy-policy), which sets no cookies. Besides page views, it records when a lesson's demo is first used, when its narration is played or finished, and when it is shared with its share button (not how or where), with only the module and lesson attached. The events are in [`lib/analytics.ts`](lib/analytics.ts).
 
 ## License
 
