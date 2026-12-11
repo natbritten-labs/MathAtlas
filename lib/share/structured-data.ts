@@ -1,6 +1,7 @@
 import { getModule, moduleRoute, plainTitle, type MathModule, type ModuleId } from '@/lib/modules';
 import { getSiteUrl, SOURCE_URL } from '@/lib/site-url';
-import { plainText, shareImagePath, SITE_DESCRIPTION, SITE_NAME } from '@/lib/share/metadata';
+import { shareImagePath, SITE_DESCRIPTION, SITE_NAME } from '@/lib/share/metadata';
+import { plainText } from '@/lib/share/plain-text';
 
 /**
  * schema.org structured data (JSON-LD) for search engines, built from the
