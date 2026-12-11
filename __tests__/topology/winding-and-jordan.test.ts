@@ -138,6 +138,18 @@ describe('the fundamental theorem of algebra by winding', () => {
     jumps.forEach((r, k) => expect(r).toBeCloseTo(moduli[k], 4));
   });
 
+  it('finds every jump when several roots of different moduli share one grid interval', () => {
+    // A coarse grid of 4 steps on [0, 2] puts moduli 0.6, 0.7 and 0.8 in the same interval.
+    const close: [number, number][] = [
+      [0.6, 0],
+      [0, 0.7],
+      [-0.8, 0],
+    ];
+    const { jumps } = windingProfile(close, 2, 4);
+    expect(jumps).toHaveLength(3);
+    [0.6, 0.7, 0.8].forEach((m, k) => expect(jumps[k]).toBeCloseTo(m, 4));
+  });
+
   it('a root on the circle makes the winding number undefined', () => {
     expect(polynomialWinding([[1, 0]], 1).winding).toBeNull();
   });

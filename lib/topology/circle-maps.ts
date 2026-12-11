@@ -140,40 +140,36 @@ export function windingProfile(roots: readonly Complex[], maxRadius: number, ste
     windings.push(polynomialWinding(roots, r, 256).winding);
   }
   const jumps: number[] = [];
+  const W = (r: number) => polynomialWinding(roots, r, 1024).winding;
+  // The winding number counts the roots inside the circle, so it only grows with the radius:
+  // equal values at both ends of an interval mean no jump inside it. Split until each jump is pinned.
+  const locate = (lo: number, wLo: number, hi: number, wHi: number, depth: number) => {
+    if (wLo === wHi) return;
+    if (depth >= 26) {
+      jumps.push((lo + hi) / 2);
+      return;
+    }
+    let mid = (lo + hi) / 2;
+    let wMid = W(mid);
+    // Null means the image passes too close to 0 to call; step a little to either side.
+    for (const f of [0.49, 0.51, 0.45, 0.55, 0.4, 0.6]) {
+      if (wMid !== null) break;
+      mid = lo + (hi - lo) * f;
+      wMid = W(mid);
+    }
+    if (wMid === null) {
+      jumps.push((lo + hi) / 2);
+      return;
+    }
+    locate(lo, wLo, mid, wMid, depth + 1);
+    locate(mid, wMid, hi, wHi, depth + 1);
+  };
   let last = 0;
   let lastValue: number | null = windings[0];
   for (let k = 1; k <= steps; k++) {
     const w = windings[k];
     if (w === null) continue;
-    if (lastValue !== null && w !== lastValue) {
-      // Bisect between radii[last] and radii[k] for each jump; several roots may share an interval.
-      let lo = radii[last];
-      let hi = radii[k];
-      for (let it = 0; it < 26; it++) {
-        const mid = (lo + hi) / 2;
-        const wm = polynomialWinding(roots, mid, 1024).winding;
-        // Null means the image passes too close to 0 to call: the jump is here, to that precision.
-        if (wm === null) {
-          // Close in from both sides instead.
-          const left = (lo + mid) / 2;
-          const right = (mid + hi) / 2;
-          const wl = polynomialWinding(roots, left, 1024).winding;
-          const wr = polynomialWinding(roots, right, 1024).winding;
-          if (wl === null && wr === null) {
-            lo = left;
-            hi = right;
-            break;
-          }
-          if (wl === lastValue) lo = left;
-          else if (wl !== null) hi = left;
-          if (wr !== null && wr !== lastValue) hi = Math.min(hi, right);
-          continue;
-        }
-        if (wm === lastValue) lo = mid;
-        else hi = mid;
-      }
-      jumps.push((lo + hi) / 2);
-    }
+    if (lastValue !== null && w !== lastValue) locate(radii[last], lastValue, radii[k], w, 0);
     last = k;
     lastValue = w;
   }
