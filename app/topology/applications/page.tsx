@@ -35,7 +35,7 @@ const BOARD: { title: string; status: string; detail: React.ReactNode }[] = [
   },
   {
     title: 'The Hilbert–Smith conjecture',
-    status: 'Claimed proof under scrutiny',
+    status: 'Open, with an unverified claim',
     detail: (
       <>
         If a locally compact group acts faithfully on a connected manifold, must it be a Lie group? Known for actions by Lipschitz maps (Dušan Repovš and
@@ -89,9 +89,9 @@ export default function ApplicationsPage() {
     <TopologyPageLayout slug="applications">
       <PageHeader title="Topology at Work" theme="purple">
         <p>
-          Topology studies what survives continuous deformation, which sounds far from practical. But many real questions are exactly of that kind. Can a
-          robot get from here to there at all? Does a cloud of measurements have a hole in it? Is a property of a material robust to every small imperfection?
-          These ask about connected pieces, loops and invariants, and topology answers them without needing exact shapes. This lesson computes two of them
+          Topology studies what survives continuous deformation, which sounds far from practical, but many real questions are of that kind: whether a robot
+          can get from one place to another at all, whether a cloud of measurements has a hole in it, whether a property of a material survives small
+          imperfections. They are about connected pieces, loops and invariants, and topology answers them without needing exact shapes. This lesson computes two of them
           and tries a problem that is still open, and ends with a dated board of where things stand.
         </p>
       </PageHeader>
