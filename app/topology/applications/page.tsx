@@ -39,9 +39,9 @@ const BOARD: { title: string; status: string; detail: React.ReactNode }[] = [
     detail: (
       <>
         If a locally compact group acts faithfully on a connected manifold, must it be a Lie group? Known for actions by Lipschitz maps (Dušan Repovš and
-        Evgenij Ščepin, 1997) and on 3-manifolds (John Pardon, <em>Journal of the American Mathematical Society</em>, 2013). In October 2026 OpenAI released a
-        manuscript titled “The Hilbert–Smith conjecture in every finite dimension” claiming the full conjecture, and a related Lean formalisation was
-        registered later that month. As of 11 December 2026 we found no published expert verification; treat it as a claim.
+        Evgenij Ščepin, 1997) and on 3-manifolds (John Pardon, <em>Journal of the American Mathematical Society</em>, 2013). In October 2026 OpenAI posted a large batch of
+        machine-generated manuscripts (the openai/math repository on GitHub), one of which claims the conjecture in every finite dimension. As of 11 December
+        2026 we found no independent verification and no machine-checked proof of it; treat it as a claim.
       </>
     ),
   },
