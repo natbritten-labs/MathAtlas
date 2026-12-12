@@ -6,9 +6,8 @@ import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/
 import { DeepDive } from '@/components/shared/DeepDive';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
-import { CountOrIntegrate } from '@/components/KnotTheory/LinkingNumber/CountOrIntegrate';
 import { PushThrough } from '@/components/KnotTheory/LinkingNumber/PushThrough';
-import { LinkedAnyway } from '@/components/KnotTheory/LinkingNumber/LinkedAnyway';
+import { CountOrIntegrate, LinkedAnyway } from '@/components/KnotTheory/lazyDemos';
 
 export const metadata: Metadata = {
   title: 'Linking Number | Knot Theory | MathAtlas',

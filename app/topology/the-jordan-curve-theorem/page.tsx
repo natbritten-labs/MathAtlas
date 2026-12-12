@@ -8,7 +8,7 @@ import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
 import { InsideOutside } from '@/components/Topology/JordanCurve/InsideOutside';
 import { HardToSee } from '@/components/Topology/JordanCurve/HardToSee';
-import { HornedSphere } from '@/components/Topology/JordanCurve/HornedSphere';
+import { HornedSphere } from '@/components/Topology/lazyDemos';
 
 export const metadata: Metadata = {
   title: 'The Jordan Curve Theorem | Topology | MathAtlas',

@@ -7,8 +7,8 @@ import { DeepDive } from '@/components/shared/DeepDive';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
 import { GlueByWord } from '@/components/Topology/GluingAndQuotients/GlueByWord';
-import { GlueInSpace } from '@/components/Topology/GluingAndQuotients/GlueInSpace';
 import { WalkOnGlued } from '@/components/Topology/GluingAndQuotients/WalkOnGlued';
+import { GlueInSpace } from '@/components/Topology/lazyDemos';
 
 export const metadata: Metadata = {
   title: 'Gluing and Quotients | Topology | MathAtlas',

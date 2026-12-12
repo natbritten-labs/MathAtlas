@@ -6,9 +6,8 @@ import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/
 import { DeepDive } from '@/components/shared/DeepDive';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
-import { MovesLive } from '@/components/KnotTheory/ReidemeisterMoves/MovesLive';
-import { HardUnknot } from '@/components/KnotTheory/ReidemeisterMoves/HardUnknot';
 import { SimplifierRecord } from '@/components/KnotTheory/ReidemeisterMoves/SimplifierRecord';
+import { MovesLive, HardUnknot } from '@/components/KnotTheory/lazyDemos';
 
 export const metadata: Metadata = {
   title: 'Reidemeister Moves | Knot Theory | MathAtlas',

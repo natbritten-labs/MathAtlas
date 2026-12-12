@@ -6,10 +6,8 @@ import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/
 import { DeepDive } from '@/components/shared/DeepDive';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
-import { StickyScales } from '@/components/KakeyaConjecture/ThreeDimensions/StickyScales';
 import { TwoScaleCount } from '@/components/KakeyaConjecture/ThreeDimensions/TwoScaleCount';
-import { PlaninessGrains } from '@/components/KakeyaConjecture/ThreeDimensions/PlaninessGrains';
-import { WolffAxioms } from '@/components/KakeyaConjecture/ThreeDimensions/WolffAxioms';
+import { StickyScales, PlaninessGrains, WolffAxioms } from '@/components/KakeyaConjecture/lazyDemos';
 
 export const metadata: Metadata = {
   title: 'Three Dimensions | The Kakeya Conjecture | MathAtlas',

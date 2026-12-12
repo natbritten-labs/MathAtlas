@@ -6,9 +6,7 @@ import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/
 import { DeepDive } from '@/components/shared/DeepDive';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
-import { GrabAKnot } from '@/components/KnotTheory/WhatIsAKnot/GrabAKnot';
-import { FallsOpen } from '@/components/KnotTheory/WhatIsAKnot/FallsOpen';
-import { CutAndRejoin } from '@/components/KnotTheory/WhatIsAKnot/CutAndRejoin';
+import { GrabAKnot, FallsOpen, CutAndRejoin } from '@/components/KnotTheory/lazyDemos';
 
 export const metadata: Metadata = {
   title: 'What Is a Knot? | Knot Theory | MathAtlas',

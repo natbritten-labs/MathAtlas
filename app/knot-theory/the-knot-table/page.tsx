@@ -7,10 +7,9 @@ import { DeepDive } from '@/components/shared/DeepDive';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
 import { Knot } from '@/components/KnotTheory/shared/Knot';
-import { TableBrowser } from '@/components/KnotTheory/TheKnotTable/TableBrowser';
 import { PerkoPair } from '@/components/KnotTheory/TheKnotTable/PerkoPair';
-import { MirrorTest } from '@/components/KnotTheory/TheKnotTable/MirrorTest';
 import { CountingKnots } from '@/components/KnotTheory/TheKnotTable/CountingKnots';
+import { TableBrowser, MirrorTest } from '@/components/KnotTheory/lazyDemos';
 
 export const metadata: Metadata = {
   title: 'The Knot Table | Knot Theory | MathAtlas',

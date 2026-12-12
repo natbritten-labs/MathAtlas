@@ -154,8 +154,11 @@ export function ModulePageLayout({
           <p className="relative text-muted-foreground text-pretty">
             <MathText>{pageInfo.description}</MathText>
           </p>
-          {showPlayer && (
-            <NarrationTranscript moduleRoute={moduleConfig.route} slug={slug} />
+          {/* The transcript link keeps its line while the audio check runs, so the lesson does not jump down when it appears. */}
+          {audioEnabled && (
+            <div className={showPlayer ? undefined : 'invisible'}>
+              <NarrationTranscript moduleRoute={moduleConfig.route} slug={slug} />
+            </div>
           )}
         </header>
 

@@ -7,9 +7,9 @@ import { DeepDive } from '@/components/shared/DeepDive';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
 import { StateSum } from '@/components/KnotTheory/JonesPolynomial/StateSum';
-import { JonesLive } from '@/components/KnotTheory/JonesPolynomial/JonesLive';
 import { StrongerRelatives } from '@/components/KnotTheory/JonesPolynomial/StrongerRelatives';
 import { Knot } from '@/components/KnotTheory/shared/Knot';
+import { JonesLive } from '@/components/KnotTheory/lazyDemos';
 
 export const metadata: Metadata = {
   title: 'The Jones Polynomial | Knot Theory | MathAtlas',
