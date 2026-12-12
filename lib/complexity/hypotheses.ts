@@ -112,7 +112,7 @@ export const WEB_NODES: WebNode[] = [
     name: '3SUM hypothesis',
     statement:
       'Given n integers, deciding whether three of them sum to 0 requires n^{2−o(1)} time: no O(n^{2−ε}) algorithm for any ε > 0.',
-    best: 'about n² / (log n / log log n)^{2/3} (Grønlund & Pettie 2014)',
+    best: 'about n² / (log n / log log n)^{2/3} (Grønlund & Pettie 2014); a 2026 preprint, not yet peer reviewed, claims about n^{1.9992} (Alman & Vassilevska Williams)',
     lower: 'conjectured: no n^{2−ε} algorithm',
     reference: 'Gajentaan & Overmars (1995), who introduced 3SUM-hardness',
     x: 610,
@@ -137,7 +137,7 @@ export const WEB_NODES: WebNode[] = [
     name: 'APSP hypothesis',
     statement:
       'All-pairs shortest paths in an n-vertex graph with integer edge weights needs n^{3−o(1)} time: no O(n^{3−ε}) algorithm for any ε > 0.',
-    best: 'n³ / 2^{Ω(√log n)} (Williams 2014): faster than n³/logᶜ n for every c, yet not n^{3−ε}',
+    best: 'n³ / 2^{Ω(√log n)} (Williams 2014): faster than n³/logᶜ n for every c, yet not n^{3−ε}; a 2026 preprint, not yet peer reviewed, claims about n^{2.9995} (Alman & Vassilevska Williams)',
     lower: 'conjectured: no n^{3−ε} algorithm',
     reference: 'Floyd–Warshall O(n³) is the textbook algorithm',
     x: 860,

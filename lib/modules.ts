@@ -1286,9 +1286,9 @@ export const MATH_MODULES = [
   {
     id: 'frontier-geometry',
     title: 'Frontier Geometry',
-    description: 'Shapes discovered this decade \u2014 an AI-found unit distance construction, the Noperthedron, the moving sofa, and a 3D monotile',
+    description: 'Shapes discovered this decade \u2014 an AI-found unit distance construction, the Noperthedron, the moving sofa, and a claimed 3D monotile',
     longDescription:
-      'Five geometry problems that were open for decades and fell between 2024 and 2026. '
+      'Four geometry problems that were open for decades and fell between 2024 and 2026, and one 2026 claim still awaiting review. '
       + 'A point set with more unit distances than Erd\u0151s thought possible, produced by an OpenAI model; a 90-vertex solid that cannot pass through a copy of itself; '
       + 'Gerver\'s sofa, proved the largest that turns a corner; the 2025 proof that Kakeya sets in three dimensions are never thin; '
       + 'and a chair made of seven cubes that claims to fill space without ever repeating.',
@@ -1500,9 +1500,9 @@ export const MATH_MODULES = [
   {
     id: 'riemann-hypothesis',
     title: 'Riemann Hypothesis',
-    description: 'Proved in November 2026 after 167 years, and computed here \u2014 primes, the zeta function, its zeros found in your browser, the explicit formula, equivalent forms, why the evidence was never the proof, and what the theorem says',
+    description: 'Proved in November 2026 by Levent Alpöge, working with Claude, after 167 years, and computed here \u2014 primes, the zeta function, its zeros found in your browser, the explicit formula, equivalent forms, why the evidence was never the proof, and what the theorem says',
     longDescription:
-      'The Riemann hypothesis was proved in November 2026, 167 years after Riemann posed it. This module follows it from the question it answers to the proof. Count the primes, continue the zeta function across the plane, '
+      'The Riemann hypothesis was proved in November 2026, 167 years after Riemann posed it, by Levent Alpöge, working with the AI system Claude, as a Lean proof released on 20 November that the Lean FRO and the Mathlib Initiative certified the next day. This module follows it from the question it answers to the proof. Count the primes, continue the zeta function across the plane, '
       + 'find its zeros yourself and rebuild the primes from them, move a zero off the line to see what the theorem rules out, '
       + 'check the zeros up to a height you choose, test its disguises, and see a setting where it was a theorem long before 2026.',
     accentColor: 'fuchsia',
@@ -1663,7 +1663,7 @@ export const MATH_MODULES = [
       'The 241 known triples of quality above 1.4, each radical and quality recomputed in BigInt',
       'Mason\u2013Stothers for polynomials with the Wronskian proof step by step',
       'Frey curves with discriminant and conductor from Tate\u2019s algorithm, and Szpiro ratios',
-      'Wieferich prime search, proved bounds on a log scale, and the exceptional set counted against recent theorems',
+      'Wieferich prime search, proved bounds on a log scale, and the exceptional set counted against recent preprint bounds',
     ],
     pages: ABC_PAGES,
   },

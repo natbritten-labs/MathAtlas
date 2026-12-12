@@ -115,7 +115,7 @@ export default function LittlewoodsConjecturePage() {
             exceptions, if any, have Hausdorff dimension zero. It is open in general, including for ∛2.
           </p>
           <p>
-            In 2026 Menny Aka, Alexander Gorodnik, Pankaj Vishe and Lior Yifrach posted a proof of a fully inhomogeneous version, with shifts added to both
+            In 2026 Menny Aka, Alexander Gorodnik, Pankaj Vishe and Yuval Yifrach posted a proof of a fully inhomogeneous version, with shifts added to both
             factors: liminf q·|q + κ|_p·‖qα + δ‖ = 0 for every real δ and every p-adic integer κ, for almost every α and for every quadratic irrational α
             (arXiv:2609.26137, first posted 7 August 2026, version 2 of 3 October 2026; not yet refereed as of 8 December 2026). The p-adic absolute value itself is the subject of the{' '}
             <Link href="/p-adic-numbers" className={LINK}>

@@ -322,8 +322,8 @@ export function ZerosOnTheLine() {
           aria-label="For contrast, the first ten zeros of the Riemann zeta function, at heights between 14 and 50 on its critical line."
         />
         <p className="px-3 pb-2 text-[11px]" style={{ color: INK.dim }}>
-          For Riemann’s zeta function the same statement is conjectured for all zeros; verified for the first ten trillion
-          or so; unproved.
+          For Riemann’s zeta function the same statement was verified for the first ten trillion zeros or so long before
+          it was proved for all of them, in November 2026.
         </p>
       </div>
 

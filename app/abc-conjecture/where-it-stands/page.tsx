@@ -128,9 +128,9 @@ export default function WhereItStandsPage() {
       <SummaryCard title="Key Takeaways" theme="violet">
         <ul className="space-y-2 text-sm">
           <li>As of 8 December 2026 the abc conjecture is open.</li>
-          <li>Proved: the polynomial version, exponential bounds, and power-saving bounds on the exceptional set. Computed: every hit below 10¹⁸.</li>
+          <li>Proved: the polynomial version and exponential bounds; power-saving bounds on the exceptional set are proved in preprints (2024–2026). Computed: every hit below 10¹⁸.</li>
           <li>abc would settle or sharpen a dozen problems; Fermat and Catalan were proved other ways, Wieferich, Pillai, Hall and Szpiro remain open.</li>
-          <li>Mochizuki’s 2012 proof is published and disputed; the 7 December 2026 announcement has released statements only, each theorem’s proof a sorry.</li>
+          <li>Mochizuki’s claimed proof of 2012 was published in 2021 and is disputed; the 7 December 2026 announcement has released statements only, each theorem’s proof a sorry.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}

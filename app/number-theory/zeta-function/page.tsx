@@ -47,7 +47,8 @@ export default function ZetaFunctionPage() {
           <p>
             Riemann&apos;s 1859 paper showed that the zeros of &zeta;(s) control the distribution of
             primes. The <strong>Riemann Hypothesis</strong> &mdash; that all non-trivial zeros have
-            real part 1/2 &mdash; is the most famous unsolved problem in mathematics. This page
+            real part 1/2 &mdash; was the most famous unsolved problem in mathematics until its
+            machine-checked proof in November 2026. This page
             connects directly to <em>Complex Analysis</em> (domain coloring, analytic continuation)
             and <em>Real Analysis</em> (series convergence).
           </p>
@@ -99,7 +100,7 @@ export default function ZetaFunctionPage() {
             The Hardy Z-function tracks &zeta;(1/2 + it) along the critical line. Each sign
             change corresponds to a zero of &zeta;. Click the red dots to explore individual
             zeros. Over 10 trillion zeros have been computed &mdash; all on the critical line,
-            consistent with the Riemann Hypothesis.
+            as the Riemann Hypothesis, proved in November 2026, requires.
           </p>
         </DeepDive>
       </section>

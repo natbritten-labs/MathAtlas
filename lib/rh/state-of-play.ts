@@ -69,7 +69,6 @@ const SRC = {
   remark: 'https://alpo.ge/remark.pdf',
   sutherland: 'https://math.mit.edu/~drew/grh/',
   rubinstein: 'https://mrubinst.github.io/grh-lean-verification/',
-  xena: 'https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/',
   tao: 'https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/',
   quantaNovember: 'https://www.quantamagazine.org/update/169569/',
   quantaOctober: 'https://www.quantamagazine.org/ai-proved-the-quasi-riemann-hypothesis-what-happens-now-20261019/',
@@ -843,7 +842,7 @@ export const PROOF_BOARD: BoardRow[] = [
     date: '2026-11-21',
     basis: 'primary',
     text: 'The theorem proved is Mathlib’s RiemannHypothesis: every zero of Mathlib’s ζ other than the trivial ones has real part ½. That definition was written and vetted before this proof existed. Two tools, comparator and con-leche, confirmed that the library proves exactly that statement, with nothing redefined along the way.',
-    sources: [SRC.leanStatement, SRC.xena],
+    sources: [SRC.leanStatement, SRC.sutherland],
   },
   {
     id: 'human-readable',

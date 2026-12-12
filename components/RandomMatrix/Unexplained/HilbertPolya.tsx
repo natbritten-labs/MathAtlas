@@ -20,10 +20,10 @@ interface Step {
 const CHAIN: Step[] = [
   {
     id: 'zeros',
-    claim: 'The zeros of zeta all appear to lie on the critical line',
-    status: 'conjecture',
+    claim: 'The zeros of zeta all lie on the critical line',
+    status: 'established',
     detail:
-      'This is the Riemann hypothesis. Every zero ever computed — and that is now trillions of them — has real part exactly one half. No proof exists, and it is generally held to be the most important open problem in mathematics.',
+      'This is the Riemann hypothesis. Every zero ever computed — and that is now trillions of them — has real part exactly one half. It was proved in November 2026, by a machine-checked proof that produced no operator of the kind below; that operator is still unknown.',
   },
   {
     id: 'selfadjoint',
@@ -37,7 +37,7 @@ const CHAIN: Step[] = [
     claim: 'So: is there an operator whose eigenvalues are the zeros?',
     status: 'open',
     detail:
-      'If some natural self-adjoint operator had the imaginary parts of the zeta zeros as its spectrum, the Riemann hypothesis would follow immediately — those imaginary parts would be real, pinning every zero to the critical line, because eigenvalues of such an operator have to be real. This is the Hilbert–Pólya idea. Nobody has produced the operator.',
+      'If some natural self-adjoint operator had the imaginary parts of the zeta zeros as its spectrum, the Riemann hypothesis would have followed immediately — those imaginary parts would be real, pinning every zero to the critical line, because eigenvalues of such an operator have to be real. This is the Hilbert–Pólya idea. Nobody has produced the operator.',
   },
   {
     id: 'statistics',
@@ -112,9 +112,9 @@ export function HilbertPolya() {
       })}
 
       <p className="text-xs text-muted-foreground pt-1">
-        Two of these are theorems, one is the most famous open problem there is,
-        and the link between them is a missing object nobody has been able to
-        construct. The statistics in this module are the fourth line: the
+        Two of these are theorems: the first only since November 2026, proved
+        without any operator. The link between them is a missing object nobody
+        has been able to construct. The statistics in this module are the fourth line: the
         strongest evidence that the object exists, and no help at all in finding
         it.
       </p>

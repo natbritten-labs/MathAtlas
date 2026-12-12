@@ -102,7 +102,7 @@ export const STATUS_BOARD: readonly StatusItem[] = [
     kind: 'claimed',
     summary: 'OpenAI, paper dated 30 August 2026, released 3 September. Unverified.',
     detail:
-      'Says the proof is due to the model GPT-6 Astra. It proves DHL[40, 2] for an admissible 40-tuple of width 186. The Lean development is conditional on three axioms: two Kloosterman sum estimates from the literature and a bundle of numerical integral bounds checked by a separate program. No independent verification.',
+      'Says the proof is due to the model GPT-6 Astra. It claims DHL[40, 2] for an admissible 40-tuple of width 186. The Lean development is conditional on three axioms: two Kloosterman sum estimates from the literature and a bundle of numerical integral bounds checked by a separate program. No independent verification.',
     source: 'OpenAI, “Improved short gaps between primes”; github.com/openai/PrimeGaps186',
   },
   {

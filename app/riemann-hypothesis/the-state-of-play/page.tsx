@@ -233,8 +233,9 @@ export default function TheStateOfPlayPage() {
             Langlands programme carries a hypothesis of the same form, the certificate covers ζ, the library is
             reported to contain Dirichlet L-functions as well, and the general case is untouched. The earlier
             claims in the demo are there for one reason. Each depended on specialists reading an argument, and
-            none survived that. The proof of 2026 passed a check that no reading can match for reliability and
-            that supplies nothing a reading supplies: no explanation, no method to reuse. Turning a certificate
+            none survived that. The proof of 2026 passed a different check, by Lean’s kernel: it relies on that
+            kernel and on Mathlib’s definitions meaning what they should, and it supplies nothing a reading
+            supplies: no explanation, no method to reuse. Turning a certificate
             into understanding is the work now starting. See also:{' '}
             <Link href="/langlands-program/l-functions" className={LINK}>
               L-functions

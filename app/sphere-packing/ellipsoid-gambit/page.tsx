@@ -47,8 +47,10 @@ export default function EllipsoidGambitPage() {
             off the result. The gain was a factor of n — density{' '}
             <strong>c·n·2⁻ⁿ</strong> instead of 2⁻ⁿ. In 1992 Keith Ball sharpened
             the argument and improved the constant, but the shape of the bound,
-            c·n·2⁻ⁿ, did not move. For <strong>78 years</strong> nobody could win
-            another factor of anything.
+            c·n·2⁻ⁿ, did not move. For <strong>78 years</strong> the only further
+            gains were logarithmic: a factor of log log n from Venkatesh in 2013,
+            and a factor of log n from Campos, Jenssen, Michelen and Sahasrabudhe
+            in 2023 (arXiv:2312.10026).
           </p>
           <p>
             Then in 2025 Bo&rsquo;az Klartag — a convex geometer who had never
@@ -58,9 +60,10 @@ export default function EllipsoidGambitPage() {
             freezing each direction the moment a lattice point landed on the
             boundary. That single edit bought a second factor of n:{' '}
             <strong>c·n²·2⁻ⁿ</strong>, the largest improvement to the lower bound
-            since 1947. In dimension d it packs roughly d times more spheres than
-            any earlier method — about a hundredfold in 100 dimensions, a
-            millionfold in a million.
+            since 1947. In dimension d it packs roughly d times as many spheres as
+            Rogers&rsquo; method — about a hundredfold in 100 dimensions, a
+            millionfold in a million — and about d/log d times as many as the 2023
+            record.
           </p>
           <p>
             Everything that follows rests on one observation, and it is worth

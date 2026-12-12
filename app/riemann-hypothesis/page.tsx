@@ -9,7 +9,7 @@ import { moduleShareMetadata } from '@/lib/share/metadata';
 export const metadata: Metadata = {
   title: 'Riemann Hypothesis | MathAtlas',
   description:
-    'The Riemann hypothesis was proved in November 2026, after 167 years. Count primes, continue the zeta function, find its zeros in your browser, rebuild the primes from them with the explicit formula, check zeros with Turing’s method, test the equivalent forms, and see what the theorem says and why it was so hard.',
+    'The Riemann hypothesis was proved in November 2026, after 167 years, by Levent Alpöge, working with the AI system Claude, as a Lean proof certified by the Lean FRO and the Mathlib Initiative. Count primes, continue the zeta function, find its zeros in your browser, rebuild the primes from them with the explicit formula, check zeros with Turing’s method, test the equivalent forms, and see what the theorem says and why it was so hard.',
   keywords: [
     'Riemann hypothesis',
     'Riemann zeta function',
@@ -48,8 +48,9 @@ export default function RiemannHypothesisOverview() {
       pages={RIEMANN_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        The Riemann hypothesis was proved in November 2026, by a machine-checked proof, 167 years
-        after it was posed. In 1859 Bernhard Riemann wrote eight pages on counting primes and
+        The Riemann hypothesis was proved in November 2026, 167 years after it was posed, by Levent
+        Alpöge, working with the AI system Claude, as a Lean proof released on 20 November that the
+        Lean FRO and the Mathlib Initiative certified the next day. In 1859 Bernhard Riemann wrote eight pages on counting primes and
         remarked, in passing, that certain numbers “very probably” all lie on one line; nobody
         could prove it until then. This module follows that remark from the question it answers to
         the proof and what it leaves to do, across{' '}

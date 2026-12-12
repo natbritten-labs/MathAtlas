@@ -81,7 +81,7 @@ const MILESTONES: Milestone[] = [
     title: 'Poincare Conjecture Proved',
     person: 'Grigori Perelman',
     description: 'Proved the Poincare conjecture using Ricci flow with surgery, settling a century-old problem. Declined the Fields Medal and the $1M Clay prize.',
-    significance: 'The only solved Millennium Prize Problem. Vindicated Poincare\'s 1895 vision.',
+    significance: 'The first Millennium Prize Problem to be solved, and so far the only one Clay has awarded. Vindicated Poincare\'s 1895 vision.',
     color: '#f43f5e',
   },
   {

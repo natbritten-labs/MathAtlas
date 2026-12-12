@@ -98,7 +98,7 @@ export default function PoincareConjecturePage() {
           </div>
           <ul className="space-y-2 text-sm">
             <li><strong>One of seven:</strong> Clay Mathematics Institute Millennium Problems</li>
-            <li><strong>First solved:</strong> The only Millennium Problem resolved so far</li>
+            <li><strong>First solved:</strong> The first Millennium Problem to be resolved, and so far the only one for which Clay has awarded the prize</li>
             <li><strong>Declined:</strong> Perelman refused both the Fields Medal and the prize</li>
           </ul>
         </DeepDive>

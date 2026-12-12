@@ -345,9 +345,9 @@ export function WhatAstraDid() {
             <strong>On verification.</strong> This result shipped as one of ten,
             each with a proof written in Lean 4 and published in a public
             repository, <code className="font-mono">openai/ten-proofs</code>. A
-            Lean proof that compiles has been checked line by line by a machine
-            whose logic is itself checked, which is a stronger guarantee than most
-            published mathematics carries. It is not the same thing as acceptance
+            Lean proof that compiles has been checked line by line by Lean&rsquo;s
+            small trusted kernel, which rules out broken steps but not a
+            mis-stated theorem. It is not the same thing as acceptance
             by the mathematical community: at announcement none of the ten had
             been through conventional peer review, and what a referee supplies —
             that the statement proved is the statement that matters, that the

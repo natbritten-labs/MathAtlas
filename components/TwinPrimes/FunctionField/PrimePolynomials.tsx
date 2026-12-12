@@ -60,7 +60,7 @@ export function PrimePolynomials() {
           ))}
         </Legend>
         <DemoCallout>
-          {`Gauss’s formula gives the number of monic irreducible polynomials of degree n exactly; over F₃ in degree 10 it is ${grouped(i10)}, against 3¹⁰/10 = ${grouped(Math.round(3 ** 10 / 10))}. Multiplied by n/qⁿ every curve rushes to 1, with an error about q^(−n/2): the polynomial prime number theorem comes with the square-root error that the Riemann hypothesis would give for the integers, and here it drops straight out of Gauss’s formula. The deeper finite-field results, Weil’s Riemann hypothesis for curves (1948) and Deligne’s bounds for exponential sums, are among the tools behind Sawin and Shusterman’s proof.`}
+          {`Gauss’s formula gives the number of monic irreducible polynomials of degree n exactly; over F₃ in degree 10 it is ${grouped(i10)}, against 3¹⁰/10 = ${grouped(Math.round(3 ** 10 / 10))}. Multiplied by n/qⁿ every curve rushes to 1, with an error about q^(−n/2): the polynomial prime number theorem comes with the square-root error that the Riemann hypothesis gives for the integers, and here it drops straight out of Gauss’s formula. The deeper finite-field results, Weil’s Riemann hypothesis for curves (1948) and Deligne’s bounds for exponential sums, are among the tools behind Sawin and Shusterman’s proof.`}
         </DemoCallout>
       </DemoControls>
       <DemoControls>
