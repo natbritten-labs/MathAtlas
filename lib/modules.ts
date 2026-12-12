@@ -1500,9 +1500,9 @@ export const MATH_MODULES = [
   {
     id: 'riemann-hypothesis',
     title: 'Riemann Hypothesis',
-    description: 'Proved in November 2026 after 167 years, and computed here \u2014 primes, the zeta function, its zeros found in your browser, the explicit formula, equivalent forms, why the evidence was never the proof, and what the theorem says',
+    description: 'Proved in November 2026 by Levent Alpöge, working with Claude, after 167 years, and computed here \u2014 primes, the zeta function, its zeros found in your browser, the explicit formula, equivalent forms, why the evidence was never the proof, and what the theorem says',
     longDescription:
-      'The Riemann hypothesis was proved in November 2026, 167 years after Riemann posed it. This module follows it from the question it answers to the proof. Count the primes, continue the zeta function across the plane, '
+      'The Riemann hypothesis was proved in November 2026, 167 years after Riemann posed it, by Levent Alpöge, working with the AI system Claude, as a Lean proof released on 20 November that the Lean FRO and the Mathlib Initiative certified the next day. This module follows it from the question it answers to the proof. Count the primes, continue the zeta function across the plane, '
       + 'find its zeros yourself and rebuild the primes from them, move a zero off the line to see what the theorem rules out, '
       + 'check the zeros up to a height you choose, test its disguises, and see a setting where it was a theorem long before 2026.',
     accentColor: 'fuchsia',
