@@ -5,6 +5,7 @@ import ParticleBackgroundWrapper from './ParticleBackgroundWrapper';
 import { JsonLd } from './JsonLd';
 import { LessonGrid } from './LessonGrid';
 import type { AccentColor } from './ModulePageLayout';
+import { atlasOf, atlasTitle, getAtlas } from '@/lib/atlases';
 import { isModuleId } from '@/lib/modules';
 import { moduleStructuredData } from '@/lib/share/structured-data';
 
@@ -17,7 +18,7 @@ interface ModuleOverviewLayoutProps {
   pages: React.ComponentProps<typeof LessonGrid>['pages'];
   /** Intro paragraphs and "See also" links, shown between the hero and the lesson grid */
   children: React.ReactNode;
-  /** Where the back link goes; modules of another atlas return to that atlas */
+  /** Where the back link goes; by default, the homepage of the module's atlas */
   home?: { href: string; label: string };
 }
 
@@ -33,9 +34,11 @@ export function ModuleOverviewLayout({
   icon,
   pages,
   children,
-  home = { href: '/', label: 'All Modules' },
+  home: homeLink,
 }: ModuleOverviewLayoutProps) {
   const moduleId = route.slice(1);
+  const atlas = isModuleId(moduleId) ? atlasOf(moduleId) : 'math';
+  const home = homeLink ?? { href: getAtlas(atlas).route, label: atlasTitle(atlas) };
   return (
     <div data-accent={accentColor} className="min-h-screen bg-background">
       {isModuleId(moduleId) && <JsonLd data={moduleStructuredData(moduleId)} />}

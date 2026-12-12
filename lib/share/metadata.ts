@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { plainText } from './plain-text';
+import { atlasTitle, getAtlas, type AtlasId } from '@/lib/atlases';
 import { getModule, moduleRoute, plainTitle, type ModuleId } from '@/lib/modules';
 
 /**
@@ -42,6 +43,17 @@ function shareFields({
 /** For the homepage, beside its own title and description. */
 export function siteShareMetadata() {
   return shareFields({ title: SITE_NAME, description: SITE_DESCRIPTION, path: '/', image: shareImagePath() });
+}
+
+/** Everything a sister atlas's homepage needs: Physics, Computer Science or Economics. */
+export function atlasMetadata(id: Exclude<AtlasId, 'math'>): Metadata {
+  const atlas = getAtlas(id);
+  const title = atlasTitle(id);
+  return {
+    title: `${title}: Interactive ${atlas.name} | ${SITE_NAME}`,
+    description: atlas.description,
+    ...shareFields({ title, description: atlas.description, path: atlas.route, image: shareImagePath() }),
+  };
 }
 
 /** For a module's overview page, beside its own title and description. */

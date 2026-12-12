@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { ATLASES } from '@/lib/atlases';
 import { getSiteUrl } from '@/lib/site-url';
 import { MATH_MODULES, moduleRoute } from '@/lib/modules';
 import { isModuleEnabled } from '@/lib/feature-flags';
@@ -31,6 +32,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 1,
     },
+    ...ATLASES.filter((atlas) => atlas.route !== '/').map((atlas) => ({
+      url: `${baseUrl}${atlas.route}`,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+    })),
     {
       url: `${baseUrl}/atlas`,
       changeFrequency: 'weekly',
