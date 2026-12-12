@@ -60,7 +60,7 @@ const CLAIMS: Claim[] = [
   {
     text: 'There is an operator whose eigenvalues are the zeta zeros',
     standing: 'unknown',
-    note: 'The Hilbert–Pólya idea. No candidate has worked, and its truth would immediately give the Riemann hypothesis.',
+    note: 'The Hilbert–Pólya idea. No candidate has worked. It would have given the Riemann hypothesis at once; that was proved without it in November 2026.',
   },
   {
     text: 'There is a reason the primes and random matrices agree',

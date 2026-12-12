@@ -250,7 +250,7 @@ export function WhatWouldFall() {
         <DemoNote>
           Click any card for details, then switch scenarios and click it again. Under “If the claims are correct”,
           red cards are refuted, amber cards lose the hypothesis they were proved from, grey cards are unaffected and
-          green cards would become theorems. Nothing here has been confirmed: as of 1 November 2026 both claims are
+          green cards would become theorems. Nothing here has been confirmed: as of 21 November 2026 both claims are
           under review.
         </DemoNote>
       </DemoControls>

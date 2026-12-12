@@ -125,7 +125,9 @@ export default function FineGrainedComplexityPage() {
             time. Ryan Williams’s 2014 algorithm runs in n³ / 2<sup>Ω(√log n)</sup> — faster than n³ / logᶜ n for
             every c, yet not n<sup>3−ε</sup>. Vassilevska Williams and Williams (2010) showed that APSP, min-plus
             product, negative triangle and replacement paths are subcubically equivalent: a truly subcubic algorithm for
-            one gives one for all. None of the three hypotheses is known to imply another.
+            one gives one for all. None of the three hypotheses is known to imply another. In October 2026 a preprint by
+            Alman and Vassilevska Williams (arXiv:2610.06783), not yet peer reviewed, claimed algorithms running in about
+            n<sup>1.9992</sup> time for 3SUM and n<sup>2.9995</sup> for APSP, which would refute both hypotheses.
           </p>
           <p>
             Virginia Vassilevska Williams’s survey for the 2018 International Congress of Mathematicians, “On some

@@ -140,10 +140,11 @@ export default function TurbulencePage() {
             </p>
           </blockquote>
           <p>
-            As of today, only one of the seven Millennium Problems has been solved (the
-            Poincar&eacute; Conjecture, by Grigori Perelman in 2003). The Navier-Stokes
-            problem remains wide open &mdash; a testament to how much we still do not
-            understand about the equations that govern every fluid flow around us.
+            Perelman&apos;s proof of the Poincar&eacute; Conjecture is the only Millennium
+            Problem for which the Clay Institute has awarded the prize. The Riemann Hypothesis
+            was proved by a machine-checked proof in November 2026. For Navier-Stokes, OpenAI
+            claimed in September 2026 a Lean-checked proof of blowup in finite time; that claim
+            is disputed, and the problem is not settled.
           </p>
         </DeepDive>
       </section>

@@ -202,7 +202,7 @@ export default function TheFrontierPage() {
         <ul className="space-y-2 text-sm">
           <li>The Langlands program is a family of conjectures, sorted by group, field and setting, not one statement.</li>
           <li>Over function fields and Riemann surfaces much is proved; over number fields the proved region is narrow.</li>
-          <li>Genus 2 curves have 4 × 4 Euler factors, and their modularity was proved for a positive proportion in 2025.</li>
+          <li>Genus 2 curves have 4 × 4 Euler factors, and their modularity was claimed for a positive proportion in a 2025 preprint by Boxer, Calegari, Gee and Pilloni.</li>
           <li>Functoriality and reciprocity in general, and the Ramanujan and Selberg conjectures, remain open.</li>
         </ul>
       </SummaryCard>

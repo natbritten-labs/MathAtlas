@@ -116,7 +116,8 @@ export default function NoperthedronPage() {
         <DeepDive title="How the Proof Rules Out Every Passage" accentColor="orange">
           <p>
             In August 2025 Jakob Steininger and Sergey Yurkevich posted “A convex polyhedron without
-            Rupert’s property” (arXiv:2508.18475). Their solid, which they nicknamed the
+            Rupert’s property” (arXiv:2508.18475). It is a preprint: as of December 2026 it has not
+            appeared in a journal. Their solid, which they nicknamed the
             Noperthedron, is the convex hull of three points under a group of 30 symmetries: the
             fifteen rotations about one axis by multiples of 24°, each with or without reflection
             through the centre. It has 90 vertices, 240 edges and 152 faces, and it looks almost like
@@ -147,7 +148,7 @@ export default function NoperthedronPage() {
           <li>A cube can pass through a hole in an identical cube, and through one up to 3√2/4 times its own size.</li>
           <li>Passing through a tunnel is the same as one shadow fitting strictly inside another.</li>
           <li>The Noperthedron is the hull of three points under 30 symmetries: 90 vertices, 152 faces.</li>
-          <li>A computer-assisted proof over about 18 million cells shows it is not Rupert, disproving the 2017 conjecture.</li>
+          <li>A computer-assisted proof over about 18 million cells, in a 2025 preprint, shows it is not Rupert, disproving the 2017 conjecture.</li>
         </ul>
       </SummaryCard>
     </FrontierGeometryPageLayout>

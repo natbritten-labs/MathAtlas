@@ -188,7 +188,7 @@ export default function KissingNumbersPage() {
           <p>
             <strong>Try it:</strong> Hover across the dimensions and watch the
             amber bands open up. Dimension 5 is off by four spheres; dimension 12
-            could be anywhere from 840 to 1,355; dimension 19 spans a factor of
+            could be anywhere from 841 to 1,355; dimension 19 spans a factor of
             2.6, and its lower end was pushed up as recently as 2026. Every one of
             those bands is a live question.
           </p>

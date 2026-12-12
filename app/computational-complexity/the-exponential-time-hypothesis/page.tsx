@@ -141,7 +141,7 @@ export default function ExponentialTimeHypothesisPage() {
             False”) and Anthropic (“A 2<sup>o(n)</sup> Time Algorithm for 3-SAT”, written by Claude). Both describe
             deterministic algorithms that count the satisfying assignments of k-CNF formulas in time roughly
             2<sup>O(n·log log n/√log n)</sup>, both come with Lean formalizations, and neither has been peer reviewed; an
-            independent working group led by Impagliazzo, Paturi and Ryan Williams is examining OpenAI’s. The claims are
+            independent working group led by Impagliazzo, Paturi and Ryan Williams is examining the claims. The claims are
             unverified and under review. If they hold, ETH and SETH are both false and every derived lower bound above
             loses its foundation — though not one of the algorithms changes. See also:{' '}
             <ModuleLink href="/computational-complexity/a-claimed-refutation" className="text-module underline">

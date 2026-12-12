@@ -90,8 +90,9 @@ export default function UnitDistancesPage() {
         <DeepDive title="What the 2026 Construction Does" accentColor="orange">
           <p>
             On 20 May 2026 OpenAI announced that an internal model had produced point sets with at
-            least n<sup>1+δ</sup> unit distances for a fixed δ &gt; 0, disproving the conjecture. Lijie Chen
-            ran the model; Mark Sellke and Mehtaab Sawhney checked the argument. Soon after, nine
+            least n<sup>1+δ</sup> unit distances for a fixed δ &gt; 0, disproving the conjecture. OpenAI
+            researchers Mark Sellke and Mehtaab Sawhney asked outside mathematicians, among them Daniel
+            Litt, to check it. Soon after, nine
             mathematicians (Alon, Bloom, Gowers, Litt, Sawin, Shankar, Tsimerman, Wang and Wood)
             posted a short, human-verified digest of the proof (arXiv:2605.20695), and pointed out
             that its methods

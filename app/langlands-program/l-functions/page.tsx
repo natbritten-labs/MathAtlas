@@ -111,7 +111,8 @@ export default function LFunctionsPage() {
           </p>
           <p>
             The generalised Riemann hypothesis predicts that every non-trivial zero of every such L-function lies on
-            its critical line. It is open for every L-function, the Riemann zeta function included. What the demo
+            its critical line. For the Riemann zeta function it was proved in November 2026; for these L-functions,
+            and in general, it is open. What the demo
             shows is numerical: a sign change of the real function Z(t) locates a zero <em>on</em> the line, up to
             height 18 for six curves. It does not prove that there are no zeros off the line.
           </p>

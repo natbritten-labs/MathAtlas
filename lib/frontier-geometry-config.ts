@@ -5,7 +5,7 @@
  * Shapes from the last few years of research: the unit distance conjecture an
  * AI model disproved, the first convex solid that cannot pass through itself,
  * the largest sofa that turns a corner, needles that turn in no area at all,
- * and a single chair-shaped tile that fills space without ever repeating.
+ * and a single chair-shaped tile claimed to fill space without ever repeating.
  */
 
 interface FrontierGeometryPageInfo {

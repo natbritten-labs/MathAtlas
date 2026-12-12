@@ -121,7 +121,7 @@ export default function TheStateOfPlayPage() {
             they are. P versus NP is untouched, because ETH implies P ≠ NP and not the other way round; the map above
             leaves both P = NP and P ≠ NP open when ETH is assumed false. Cryptography rests on the hardness of
             different problems, on average rather than in the worst case, and at key sizes where a saving that shows
-            only for astronomically large n means nothing. What the episode does show is that a hardness belief that was
+            only for astronomically large n means nothing. If the claims hold, the episode will show that a hardness belief
             widely held for more than twenty-five years can be wrong, which is a reason for care about every other
             such belief, in both directions.
           </p>

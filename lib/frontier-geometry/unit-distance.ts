@@ -7,8 +7,9 @@
  *   u(n) ≤ O(n^{4/3})                Spencer, Szemerédi and Trotter 1984
  * Erdős conjectured the grid was essentially optimal: u(n) ≤ n^{1+o(1)}.
  * In May 2026 an OpenAI model produced a counterexample with u(n) ≥ n^{1+δ}
- * for some fixed δ > 0, verified by Mark Sellke and Mehtaab Sawhney; Will
- * Sawin pushed the exponent to 1.014 within days.
+ * for some fixed δ > 0, which OpenAI researchers Mark Sellke and Mehtaab
+ * Sawhney asked outside mathematicians to check; Will Sawin pushed the
+ * exponent to 1.014 within days.
  */
 
 export interface Pt {
@@ -176,7 +177,7 @@ export const UNIT_DISTANCE_MILESTONES: Milestone[] = [
   },
   {
     year: 2026,
-    who: 'OpenAI model; verified by Sellke and Sawhney',
+    who: 'OpenAI model',
     exponent: 1 + 6.24e-38,
     kind: 'lower',
     note: 'A fixed δ > 0 with n^{1+δ}; the digested human version computes δ ≈ 6 × 10⁻³⁸',

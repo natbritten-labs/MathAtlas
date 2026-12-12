@@ -51,8 +51,8 @@ export default function TheRosettaStonePage() {
             Gauss found the exact number of irreducible polynomials of degree n with leading coefficient 1 over the
             field with q elements: (1/n) Σ μ(d) q<sup>n/d</sup>, summed over the divisors d of n, where μ is the Möbius
             function. Writing x = q<sup>n</sup>, the main term is x / log<sub>q</sub> x, the shape of the prime number
-            theorem, and the error is at most about √x / n. For whole numbers an error of that size is what the Riemann
-            hypothesis would give, and it is unproved. For polynomials it is an exercise.
+            theorem, and the error is at most about √x / n. For whole numbers an error of about that size is what the Riemann
+            hypothesis gives, a theorem only since November 2026. For polynomials it is an exercise.
           </p>
           <p>
             The zeta function of F<sub>q</sub>[t] is the sum of |f|<sup>−s</sup> over all polynomials f with leading
@@ -115,8 +115,8 @@ export default function TheRosettaStonePage() {
             What makes the middle column easier is geometry. There is an actual curve, the Frobenius map acts on it,
             and the zeros are eigenvalues of Frobenius on its cohomology: the same Frobenius whose traces are the a
             <sub>p</sub> throughout this module. Number fields have no known analogue of that geometric picture, which
-            is one way to say why the Riemann hypothesis itself is hard. For Riemann’s zeta function the statement
-            remains a conjecture, supported by extensive computation.
+            is one way to say why the Riemann hypothesis itself was hard. For Riemann’s zeta function the statement
+            stayed open, supported by extensive computation, until a machine-checked proof in November 2026.
           </p>
         </DeepDive>
       </section>

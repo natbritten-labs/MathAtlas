@@ -187,7 +187,7 @@ export const RAMSEY_TIMELINE: RamseyEvent[] = [
     title: 'Erdős Problem 183 resolved',
     who: 'OpenAI’s Astra model',
     summary:
-      'The k-colour triangle Ramsey number grows like k^Θ(k), so its k-th root diverges. Erdős offered $100 for a proof that the limit was finite; it is not.',
+      'The k-colour triangle Ramsey number grows like k^Θ(k), so its k-th root diverges. Erdős offered $100 for a proof that the limit was finite. Released by OpenAI in August 2026 with a Lean proof; not yet refereed.',
   },
 ];
 
