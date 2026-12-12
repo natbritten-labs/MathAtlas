@@ -138,7 +138,7 @@ const APPLICATIONS: Record<ApplicationArea, Application> = {
     howComplexAnalysisIsUsed: [
       'Riemann zeta function: ζ(s) = Σ 1/n^s extends to ℂ via analytic continuation',
       'Prime number theorem proved using ζ(s) and its zeros',
-      'Riemann Hypothesis: all non-trivial zeros have Re(s) = 1/2 (unsolved!)',
+      'Riemann Hypothesis: all non-trivial zeros have Re(s) = 1/2',
       'Functional equation: ζ(s) = 2^s π^(s-1) sin(πs/2) Γ(1-s) ζ(1-s)',
       'Contour integration counts primes in intervals',
     ],
@@ -149,7 +149,7 @@ const APPLICATIONS: Record<ApplicationArea, Application> = {
     realWorldExample:
       'Cryptography (RSA), random number generation, hash functions, understanding prime distribution',
     funFact:
-      'The million-dollar Riemann Hypothesis is a problem in complex analysis! Solving it would revolutionize cryptography and number theory.',
+      'The Riemann Hypothesis, a million-dollar Millennium Problem proved in November 2026, is a statement in complex analysis.',
   },
 };
 

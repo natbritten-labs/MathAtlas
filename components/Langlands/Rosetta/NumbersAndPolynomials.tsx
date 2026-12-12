@@ -540,7 +540,7 @@ function CountView({ q, setQ }: { q: number; setQ: (q: number) => void }) {
           approximation the prime number theorem provides. Violet is polynomials over the field with q elements, where a
           polynomial of degree n has size x = q<sup>n</sup>. The lower charts divide each error by √x over the logarithm
           of x. On the right that ratio is trapped between −2 and 2 by a short calculation. On the left, the Riemann
-          hypothesis is equivalent to the error being at most a constant times √x · ln x, and nobody can prove it.
+          hypothesis is equivalent to the error being at most a constant times √x · ln x, which was proved only in November 2026.
         </DemoNote>
       </DemoControls>
     </>

@@ -60,7 +60,9 @@ export default function UnexplainedPage() {
             since long before anyone noticed the statistics. It is usually called
             the <strong>Hilbert–Pólya idea</strong>, and it is less a conjecture
             than a wish with a precise form: find the right operator and the
-            Riemann hypothesis falls out as a triviality.
+            Riemann hypothesis would have fallen out as a triviality. The
+            hypothesis was proved in November 2026 without one, and the operator
+            is still unknown.
           </p>
           <p>
             <strong>Try it:</strong> Note which lines are marked established. The
@@ -183,7 +185,7 @@ export default function UnexplainedPage() {
         </h2>
         <ul className="space-y-2 text-foreground/80">
           <li>Zeta zeros and random matrix eigenvalues share statistics, with no derivation connecting them.</li>
-          <li>An operator whose eigenvalues were the zeros would prove the Riemann hypothesis.</li>
+          <li>An operator whose eigenvalues were the zeros would have proved the Riemann hypothesis; it was proved in November 2026 without one.</li>
           <li>Chaotic quantum systems show random matrix statistics, and so do the zeros.</li>
           <li>Universality: local statistics depend on symmetry, not details.</li>
         </ul>
