@@ -31,9 +31,9 @@ const nextConfig = {
 
   async redirects() {
     return [
-      // The economics modules used to live under /economics as a separate atlas.
-      { source: '/economics', destination: '/', permanent: true },
-      { source: '/economics/:path*', destination: '/:path*', permanent: true },
+      // The economics modules used to live under /economics/<module>. /economics
+      // itself is now the Economics Atlas homepage, so match one segment or more.
+      { source: '/economics/:path+', destination: '/:path+', permanent: true },
       // The knot lessons that Topology used to hold now live in the Knot Theory module.
       { source: '/topology/knot-basics', destination: '/knot-theory/what-is-a-knot', permanent: true },
       { source: '/topology/basic-invariants', destination: '/knot-theory/colourings', permanent: true },

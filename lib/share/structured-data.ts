@@ -1,3 +1,4 @@
+import { atlasOf, atlasTitle, getAtlas, type AtlasId } from '@/lib/atlases';
 import { getModule, moduleRoute, plainTitle, type MathModule, type ModuleId } from '@/lib/modules';
 import { getSiteUrl, SOURCE_URL } from '@/lib/site-url';
 import { shareImagePath, SITE_DESCRIPTION, SITE_NAME } from '@/lib/share/metadata';
@@ -7,8 +8,9 @@ import { plainText } from '@/lib/share/plain-text';
  * schema.org structured data (JSON-LD) for search engines, built from the
  * module registry like the rest of the page metadata, so new modules and
  * lessons get it without extra work. Each module overview describes a
- * Course, each lesson a LearningResource that is part of it, and the
- * homepage the site, its publisher and the list of courses.
+ * Course, each lesson a LearningResource that is part of it, the homepage
+ * the site, its publisher and the list of courses, and each sister atlas's
+ * homepage a collection of its courses.
  */
 
 type JsonLd = Record<string, unknown>;
@@ -64,6 +66,28 @@ function breadcrumbs(items: { name: string; path: string }[]): JsonLd {
   };
 }
 
+/** The breadcrumb trail down to a module: the site, then its atlas unless that is MathAtlas. */
+function moduleTrail(moduleId: ModuleId): { name: string; path: string }[] {
+  const atlas = atlasOf(moduleId);
+  const trail = [{ name: SITE_NAME, path: '/' }];
+  if (atlas !== 'math') trail.push({ name: atlasTitle(atlas), path: getAtlas(atlas).route });
+  const mod = getModule(moduleId);
+  trail.push({ name: plainTitle(mod), path: moduleRoute(moduleId) });
+  return trail;
+}
+
+function moduleList(name: string, moduleIds: readonly ModuleId[]): JsonLd {
+  return {
+    '@type': 'ItemList',
+    name,
+    itemListElement: moduleIds.map((id, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: absolute(moduleRoute(id)),
+    })),
+  };
+}
+
 /** For the homepage: the site, its publisher, and every module as a course list. */
 export function siteStructuredData(moduleIds: readonly ModuleId[]): JsonLd {
   return {
@@ -88,15 +112,32 @@ export function siteStructuredData(moduleIds: readonly ModuleId[]): JsonLd {
         logo: { '@type': 'ImageObject', url: absolute('/icon-512.png'), width: 512, height: 512 },
         sameAs: [SOURCE_URL],
       },
+      moduleList(`${SITE_NAME} modules`, moduleIds),
+    ],
+  };
+}
+
+/** For a sister atlas's homepage: a collection of its modules, inside the site. */
+export function atlasStructuredData(id: Exclude<AtlasId, 'math'>, moduleIds: readonly ModuleId[]): JsonLd {
+  const atlas = getAtlas(id);
+  const title = atlasTitle(id);
+  return {
+    '@context': CONTEXT,
+    '@graph': [
       {
-        '@type': 'ItemList',
-        name: `${SITE_NAME} modules`,
-        itemListElement: moduleIds.map((id, i) => ({
-          '@type': 'ListItem',
-          position: i + 1,
-          url: absolute(moduleRoute(id)),
-        })),
+        '@type': 'CollectionPage',
+        '@id': `${absolute(atlas.route)}#page`,
+        name: title,
+        description: atlas.description,
+        url: absolute(atlas.route),
+        inLanguage: LANGUAGE,
+        isPartOf: { '@id': absolute('/#website') },
+        mainEntity: moduleList(`${title} modules`, moduleIds),
       },
+      breadcrumbs([
+        { name: SITE_NAME, path: '/' },
+        { name: title, path: atlas.route },
+      ]),
     ],
   };
 }
@@ -116,10 +157,7 @@ export function moduleStructuredData(moduleId: ModuleId): JsonLd {
           return { '@type': 'LearningResource', '@id': `${url}#lesson`, name: plainText(lesson.title), url };
         }),
       },
-      breadcrumbs([
-        { name: SITE_NAME, path: '/' },
-        { name: plainTitle(mod), path: route },
-      ]),
+      breadcrumbs(moduleTrail(moduleId)),
     ],
   };
 }
@@ -149,11 +187,7 @@ export function lessonStructuredData(moduleId: ModuleId, slug: string): JsonLd {
         publisher: organization(),
         isPartOf: course(moduleId),
       },
-      breadcrumbs([
-        { name: SITE_NAME, path: '/' },
-        { name: plainTitle(mod), path: route },
-        { name, path },
-      ]),
+      breadcrumbs([...moduleTrail(moduleId), { name, path }]),
     ],
   };
 }

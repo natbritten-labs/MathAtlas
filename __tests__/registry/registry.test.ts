@@ -8,6 +8,7 @@ import { moduleLayout } from '@/lib/module-layout';
 import { MATH_MODULES, demoCount, getModule, lessonCount, moduleCountsText, type ModuleId } from '@/lib/modules';
 import { MODULE_ICONS } from '@/components/shared/ModuleIcons';
 import { THE_CUBE_PAGES } from '@/lib/the-cube-config';
+import { ATLASES, atlasOf } from '@/lib/atlases';
 
 /**
  * Drift tests: the module registry (lib/modules.ts) is the single source of
@@ -20,7 +21,10 @@ const read = (file: string) => fs.readFileSync(path.join(root, file), 'utf8');
 const ids = MATH_MODULES.map((m) => m.id) as ModuleId[];
 
 /** Top-level app folders that are not math modules. */
-const NOT_MODULES = new Set(['api', 'atlas', 'narrations', 'og', 'search', 'solve', 'the-cube']);
+const NOT_MODULES = new Set(['(atlases)', 'api', 'atlas', 'narrations', 'og', 'search', 'solve', 'the-cube']);
+
+/** The atlas homepages live in a route group, which adds no URL segment. */
+const ATLAS_GROUP = '(atlases)';
 
 /** Lesson folders (app/<dir>/<slug>/page.tsx) under a top-level app folder. */
 function lessonRoutes(dir: string): string[] {
@@ -154,9 +158,9 @@ describe('sitemap', () => {
   const paths = () => sitemap().map(({ url }) => new URL(url).pathname);
   const sectionPaths = (route: string, slugs: readonly string[]) => [route, ...slugs.map((s) => `${route}/${s}`)];
 
-  it('covers every registered module and lesson, the atlas, the cube, and nothing else', () => {
+  it('covers the atlas homepages, every registered module and lesson, the atlas graph, the cube, and nothing else', () => {
     const expected = [
-      '/',
+      ...ATLASES.map((atlas) => atlas.route),
       '/atlas',
       ...MATH_MODULES.flatMap((m) => sectionPaths(`/${m.id}`, m.pages.map((p) => p.slug))),
       ...sectionPaths('/the-cube', THE_CUBE_PAGES.map((p) => p.slug)),
@@ -166,13 +170,31 @@ describe('sitemap', () => {
 
   it('lists only pages that exist', () => {
     for (const p of paths()) {
-      expect(fs.existsSync(path.join(root, 'app', p, 'page.tsx')), p).toBe(true);
+      const page = (dir: string) => fs.existsSync(path.join(root, 'app', dir, p, 'page.tsx'));
+      expect(page('') || page(ATLAS_GROUP), p).toBe(true);
     }
   });
 
   it('drops a disabled module', () => {
     vi.stubEnv('NEXT_PUBLIC_SCHEMES_ENABLED', 'false');
     expect(paths().some((p) => p === '/schemes' || p.startsWith('/schemes/'))).toBe(false);
+  });
+});
+
+describe('atlases', () => {
+  it('gives every atlas a homepage and at least one module', () => {
+    for (const atlas of ATLASES) {
+      expect(fs.existsSync(path.join(root, 'app', ATLAS_GROUP, atlas.route, 'page.tsx')), atlas.id).toBe(true);
+      expect(ids.some((id) => atlasOf(id) === atlas.id), atlas.id).toBe(true);
+    }
+  });
+
+  it('keeps atlas routes clear of module routes', () => {
+    for (const atlas of ATLASES) expect(ids, atlas.id).not.toContain(atlas.route.slice(1));
+  });
+
+  it('keeps the module registry out of the atlas list, which the client imports', () => {
+    expect(read('lib/atlases.ts')).not.toMatch(/^import (?!type )[^;]*@\/lib\/modules/m);
   });
 });
 

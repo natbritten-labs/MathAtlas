@@ -1,93 +1,34 @@
 'use client';
 
-import { useEffect, useRef, useCallback } from 'react';
+import { useEffect, useRef } from 'react';
+import { getAtlas, type AtlasId } from '@/lib/atlases';
+import { PARTICLE_SHAPES, SHAPE_STRETCH } from './particleShapes';
 
 interface Particle {
   x: number;
   y: number;
-  targetX: number;
-  targetY: number;
-  baseX: number;
-  baseY: number;
+  /** Where the particle is heading, in shape coordinates (about [-1, 1]²) */
+  nx: number;
+  ny: number;
   size: number;
   alpha: number;
+  /** Drifting rainbow hue, and the hue actually drawn, which eases toward the atlas's colour */
   hue: number;
+  shownHue: number;
   phase: number;
   speed: number;
 }
 
-type CurveType = 'lissajous' | 'spiral' | 'rose' | 'hypotrochoid';
-
-interface CurveParams {
-  type: CurveType;
-  a: number;
-  b: number;
-  delta: number;
-  spiralRate: number;
-  petalK: number;
-  R: number;
-  rInner: number;
-  d: number;
+interface ShapeRef {
+  atlas: AtlasId;
+  index: number;
 }
 
-const CURVE_PRESETS: CurveParams[] = [
-  { type: 'lissajous', a: 3, b: 2, delta: Math.PI / 2, spiralRate: 0, petalK: 0, R: 0, rInner: 0, d: 0 },
-  { type: 'lissajous', a: 5, b: 4, delta: Math.PI / 4, spiralRate: 0, petalK: 0, R: 0, rInner: 0, d: 0 },
-  { type: 'lissajous', a: 3, b: 4, delta: Math.PI / 3, spiralRate: 0, petalK: 0, R: 0, rInner: 0, d: 0 },
-  { type: 'spiral', a: 0, b: 0, delta: 0, spiralRate: 0.15, petalK: 0, R: 0, rInner: 0, d: 0 },
-  { type: 'spiral', a: 0, b: 0, delta: 0, spiralRate: 0.08, petalK: 0, R: 0, rInner: 0, d: 0 },
-  { type: 'rose', a: 0, b: 0, delta: 0, spiralRate: 0, petalK: 5, R: 0, rInner: 0, d: 0 },
-  { type: 'rose', a: 0, b: 0, delta: 0, spiralRate: 0, petalK: 7, R: 0, rInner: 0, d: 0 },
-  { type: 'rose', a: 0, b: 0, delta: 0, spiralRate: 0, petalK: 3, R: 0, rInner: 0, d: 0 },
-  { type: 'hypotrochoid', a: 0, b: 0, delta: 0, spiralRate: 0, petalK: 0, R: 5, rInner: 3, d: 3.5 },
-  { type: 'hypotrochoid', a: 0, b: 0, delta: 0, spiralRate: 0, petalK: 0, R: 7, rInner: 2, d: 2.5 },
-];
-
-function getCurvePoint(
-  t: number,
-  curve: CurveParams,
-  scale: number,
-  centerX: number,
-  centerY: number
-): { x: number; y: number } {
-  let x = 0, y = 0;
-
-  switch (curve.type) {
-    case 'lissajous':
-      x = Math.sin(curve.a * t + curve.delta);
-      y = Math.sin(curve.b * t);
-      break;
-    case 'spiral': {
-      const r = curve.spiralRate * t;
-      x = r * Math.cos(t);
-      y = r * Math.sin(t);
-      const maxR = curve.spiralRate * Math.PI * 6;
-      x /= maxR;
-      y /= maxR;
-      break;
-    }
-    case 'rose': {
-      const rRose = Math.cos(curve.petalK * t);
-      x = rRose * Math.cos(t);
-      y = rRose * Math.sin(t);
-      break;
-    }
-    case 'hypotrochoid': {
-      const diff = curve.R - curve.rInner;
-      const ratio = diff / curve.rInner;
-      x = diff * Math.cos(t) + curve.d * Math.cos(ratio * t);
-      y = diff * Math.sin(t) - curve.d * Math.sin(ratio * t);
-      const maxVal = diff + curve.d;
-      x /= maxVal;
-      y /= maxVal;
-      break;
-    }
-  }
-
-  return {
-    x: centerX + x * scale,
-    y: centerY + y * scale,
-  };
+interface Transition {
+  from: Float32Array;
+  to: ShapeRef;
+  start: number;
+  duration: number;
 }
 
 const PARTICLE_COUNT = 300;
@@ -95,80 +36,38 @@ const MOUSE_RADIUS = 150;
 const MOUSE_STRENGTH = 30;
 const TRANSITION_DURATION = 3000;
 const CURVE_HOLD_DURATION = 4000;
+/** Switching atlas re-forms the particles faster than the idle cycle does */
+const ATLAS_TRANSITION_DURATION = 1500;
 
 interface ParticleBackgroundProps {
   /** Tint particles with the surrounding [data-accent] colour instead of the rainbow */
   accent?: boolean;
+  /** Trace this atlas's shapes in its colours; defaults to MathAtlas's curves */
+  atlas?: AtlasId;
 }
 
-export default function ParticleBackground({ accent = false }: ParticleBackgroundProps) {
+function shapePoint({ atlas, index }: ShapeRef, i: number): readonly [number, number] {
+  const [x, y] = PARTICLE_SHAPES[atlas][index](i, PARTICLE_COUNT);
+  return [x * SHAPE_STRETCH[atlas], y];
+}
+
+/** Shortest signed step from one hue to another, in degrees */
+function hueStep(from: number, to: number): number {
+  return ((((to - from) % 360) + 540) % 360) - 180;
+}
+
+export default function ParticleBackground({ accent = false, atlas = 'math' }: ParticleBackgroundProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const mouseRef = useRef({ x: -1000, y: -1000 });
-  const particlesRef = useRef<Particle[]>([]);
-  const animFrameRef = useRef<number>(0);
-  const curveIndexRef = useRef(0);
-  const nextCurveIndexRef = useRef(1);
-  const transitionStartRef = useRef(0);
-  const isTransitioningRef = useRef(false);
-  const lastCurveChangeRef = useRef(0);
-  const isDarkRef = useRef(false);
-  const sizeRef = useRef({ width: 0, height: 0 });
+  // The animation loop reads the atlas from a ref, so changing it re-forms
+  // the particles instead of restarting the effect
+  const atlasRef = useRef(atlas);
+  const switchAtlasRef = useRef<(atlas: AtlasId) => void>(() => {});
 
-  const initParticles = useCallback((width: number, height: number) => {
-    const particles: Particle[] = [];
-    const curve = CURVE_PRESETS[0];
-    const scale = Math.min(width, height) * 0.38;
-    const centerX = width / 2;
-    const centerY = height / 2;
-
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
-      const t = (i / PARTICLE_COUNT) * Math.PI * 2 * 3;
-      const point = getCurvePoint(t, curve, scale, centerX, centerY);
-
-      particles.push({
-        x: point.x + (Math.random() - 0.5) * 20,
-        y: point.y + (Math.random() - 0.5) * 20,
-        targetX: point.x,
-        targetY: point.y,
-        baseX: point.x,
-        baseY: point.y,
-        size: Math.random() * 1.5 + 0.5,
-        alpha: Math.random() * 0.5 + 0.15,
-        hue: (i / PARTICLE_COUNT) * 360,
-        phase: Math.random() * Math.PI * 2,
-        speed: Math.random() * 0.3 + 0.1,
-      });
-    }
-    return particles;
-  }, []);
-
-  const updateTargets = useCallback((width: number, height: number, curveIdx: number, blend?: { nextIdx: number; t: number }) => {
-    const particles = particlesRef.current;
-    const scale = Math.min(width, height) * 0.38;
-    const centerX = width / 2;
-    const centerY = height / 2;
-    const curve = CURVE_PRESETS[curveIdx];
-
-    for (let i = 0; i < particles.length; i++) {
-      const t = (i / particles.length) * Math.PI * 2 * 3;
-      const point = getCurvePoint(t, curve, scale, centerX, centerY);
-
-      if (blend) {
-        const nextCurve = CURVE_PRESETS[blend.nextIdx];
-        const nextPoint = getCurvePoint(t, nextCurve, scale, centerX, centerY);
-        const ease = blend.t * blend.t * (3 - 2 * blend.t);
-        particles[i].targetX = point.x + (nextPoint.x - point.x) * ease;
-        particles[i].targetY = point.y + (nextPoint.y - point.y) * ease;
-      } else {
-        particles[i].targetX = point.x;
-        particles[i].targetY = point.y;
-      }
-
-      particles[i].baseX = particles[i].targetX;
-      particles[i].baseY = particles[i].targetY;
-    }
-  }, []);
+  useEffect(() => {
+    atlasRef.current = atlas;
+    switchAtlasRef.current(atlas);
+  }, [atlas]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -179,7 +78,7 @@ export default function ParticleBackground({ accent = false }: ParticleBackgroun
     if (!ctx) return;
 
     // The site is dark-only via a class on <html>, not the OS preference
-    isDarkRef.current = document.documentElement.classList.contains('dark');
+    const isDark = document.documentElement.classList.contains('dark');
     // The accent is passed to the canvas as-is (browsers may resolve it to lab()),
     // so tinted particles carry their alpha through globalAlpha instead
     const tint = accent
@@ -188,30 +87,75 @@ export default function ParticleBackground({ accent = false }: ParticleBackgroun
     const colorFor = (hue: number, alpha: number) => {
       ctx.globalAlpha = tint ? alpha : 1;
       if (tint) return tint;
-      return isDarkRef.current
-        ? `hsla(${hue}, 70%, 65%, ${alpha})`
-        : `hsla(${hue}, 60%, 45%, ${alpha})`;
+      return isDark ? `hsla(${hue}, 70%, 65%, ${alpha})` : `hsla(${hue}, 60%, 45%, ${alpha})`;
     };
+
+    let size = { width: 0, height: 0 };
+    let particles: Particle[] = [];
+    let shape: ShapeRef = { atlas: atlasRef.current, index: 0 };
+    let transition: Transition | null = null;
+    let lastChange = performance.now();
+    const mouse = { x: -1000, y: -1000 };
+
+    const target = (i: number, now: number): readonly [number, number] => {
+      if (!transition) return shapePoint(shape, i);
+      const t = Math.min(1, (now - transition.start) / transition.duration);
+      const ease = t * t * (3 - 2 * t);
+      const [x, y] = shapePoint(transition.to, i);
+      const fx = transition.from[2 * i];
+      const fy = transition.from[2 * i + 1];
+      return [fx + (x - fx) * ease, fy + (y - fy) * ease];
+    };
+
+    /** Blend from wherever the particles are heading now to another shape */
+    const beginTransition = (to: ShapeRef, duration: number) => {
+      const from = new Float32Array(PARTICLE_COUNT * 2);
+      particles.forEach((p, i) => {
+        from[2 * i] = p.nx;
+        from[2 * i + 1] = p.ny;
+      });
+      transition = { from, to, start: performance.now(), duration };
+    };
+
+    switchAtlasRef.current = (next) => {
+      if ((transition?.to.atlas ?? shape.atlas) === next) return;
+      beginTransition({ atlas: next, index: 0 }, ATLAS_TRANSITION_DURATION);
+    };
+
+    const layout = () => ({
+      scale: Math.min(size.width, size.height) * 0.38,
+      centerX: size.width / 2,
+      centerY: size.height / 2,
+    });
 
     const resize = () => {
       const rect = container.getBoundingClientRect();
       const dpr = window.devicePixelRatio || 1;
-      const width = rect.width;
-      const height = rect.height;
-
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      canvas.style.width = `${rect.width}px`;
+      canvas.style.height = `${rect.height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      size = { width: rect.width, height: rect.height };
 
-      sizeRef.current = { width, height };
-
-      if (particlesRef.current.length === 0) {
-        particlesRef.current = initParticles(width, height);
-        lastCurveChangeRef.current = performance.now();
-      } else {
-        updateTargets(width, height, curveIndexRef.current);
+      if (particles.length === 0) {
+        const { scale, centerX, centerY } = layout();
+        particles = Array.from({ length: PARTICLE_COUNT }, (_, i) => {
+          const [nx, ny] = shapePoint(shape, i);
+          const hue = (i / PARTICLE_COUNT) * 360;
+          return {
+            x: centerX + nx * scale + (Math.random() - 0.5) * 20,
+            y: centerY + ny * scale + (Math.random() - 0.5) * 20,
+            nx,
+            ny,
+            size: Math.random() * 1.5 + 0.5,
+            alpha: Math.random() * 0.5 + 0.15,
+            hue,
+            shownHue: hue,
+            phase: Math.random() * Math.PI * 2,
+            speed: Math.random() * 0.3 + 0.1,
+          };
+        });
       }
     };
 
@@ -220,88 +164,45 @@ export default function ParticleBackground({ accent = false }: ParticleBackgroun
 
     const handleMouseMove = (e: MouseEvent) => {
       const rect = canvas.getBoundingClientRect();
-      mouseRef.current.x = e.clientX - rect.left;
-      mouseRef.current.y = e.clientY - rect.top;
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
     };
-
     const handleMouseLeave = () => {
-      mouseRef.current.x = -1000;
-      mouseRef.current.y = -1000;
+      mouse.x = -1000;
+      mouse.y = -1000;
     };
-
     container.addEventListener('mousemove', handleMouseMove);
     container.addEventListener('mouseleave', handleMouseLeave);
 
+    let frame = 0;
     const animate = (now: number) => {
-      const { width, height } = sizeRef.current;
-      const particles = particlesRef.current;
-
+      const { width, height } = size;
       ctx.clearRect(0, 0, width, height);
 
-      const timeSinceChange = now - lastCurveChangeRef.current;
-
-      if (!isTransitioningRef.current && timeSinceChange > CURVE_HOLD_DURATION) {
-        isTransitioningRef.current = true;
-        transitionStartRef.current = now;
-        nextCurveIndexRef.current = (curveIndexRef.current + 1) % CURVE_PRESETS.length;
+      if (!transition && now - lastChange > CURVE_HOLD_DURATION) {
+        const count = PARTICLE_SHAPES[shape.atlas].length;
+        beginTransition({ atlas: shape.atlas, index: (shape.index + 1) % count }, TRANSITION_DURATION);
+      }
+      if (transition && now - transition.start >= transition.duration) {
+        shape = transition.to;
+        transition = null;
+        lastChange = now;
       }
 
-      if (isTransitioningRef.current) {
-        const transitionProgress = Math.min(1, (now - transitionStartRef.current) / TRANSITION_DURATION);
-        updateTargets(width, height, curveIndexRef.current, {
-          nextIdx: nextCurveIndexRef.current,
-          t: transitionProgress,
-        });
+      const { scale, centerX, centerY } = layout();
+      const atlasHue = getAtlas(transition?.to.atlas ?? shape.atlas).hue;
 
-        if (transitionProgress >= 1) {
-          isTransitioningRef.current = false;
-          curveIndexRef.current = nextCurveIndexRef.current;
-          lastCurveChangeRef.current = now;
-        }
-      }
-
-      const mx = mouseRef.current.x;
-      const my = mouseRef.current.y;
-
-      const isDark = isDarkRef.current;
-      const connectionAlpha = isDark ? 0.08 : 0.05;
-
-      // Draw connection lines
+      // Update particles
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
-        for (let j = i + 1; j < Math.min(i + 8, particles.length); j++) {
-          const q = particles[j];
-          const dx = p.x - q.x;
-          const dy = p.y - q.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
+        [p.nx, p.ny] = target(i, now);
 
-          if (dist < 50) {
-            const lineAlpha = connectionAlpha * (1 - dist / 50);
-            const avgHue = (p.hue + q.hue) / 2;
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = colorFor(avgHue, lineAlpha);
-            ctx.lineWidth = 0.5;
-            ctx.stroke();
-          }
-        }
-      }
+        let goalX = centerX + p.nx * scale + Math.sin(now * 0.001 * p.speed + p.phase) * 3;
+        let goalY = centerY + p.ny * scale + Math.cos(now * 0.001 * p.speed + p.phase + 1) * 3;
 
-      // Update and draw particles
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-
-        const oscillateX = Math.sin(now * 0.001 * p.speed + p.phase) * 3;
-        const oscillateY = Math.cos(now * 0.001 * p.speed + p.phase + 1) * 3;
-
-        let goalX = p.baseX + oscillateX;
-        let goalY = p.baseY + oscillateY;
-
-        const dxm = p.x - mx;
-        const dym = p.y - my;
+        const dxm = p.x - mouse.x;
+        const dym = p.y - mouse.y;
         const distMouse = Math.sqrt(dxm * dxm + dym * dym);
-
         if (distMouse < MOUSE_RADIUS && distMouse > 0) {
           const force = (1 - distMouse / MOUSE_RADIUS) * MOUSE_STRENGTH;
           goalX += (dxm / distMouse) * force;
@@ -312,34 +213,54 @@ export default function ParticleBackground({ accent = false }: ParticleBackgroun
         p.y += (goalY - p.y) * 0.04;
 
         p.hue = (p.hue + 0.05) % 360;
+        // Sister atlases keep a narrow band of hues around their colour
+        const goalHue = atlasHue === null ? p.hue : atlasHue + 22 * Math.sin((p.hue * Math.PI) / 180);
+        p.shownHue = (p.shownHue + hueStep(p.shownHue, goalHue) * 0.05 + 360) % 360;
+      }
 
-        const alpha = isDark ? p.alpha : p.alpha * 0.7;
+      // Draw connection lines
+      const connectionAlpha = isDark ? 0.08 : 0.05;
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        for (let j = i + 1; j < Math.min(i + 8, particles.length); j++) {
+          const q = particles[j];
+          const dist = Math.hypot(p.x - q.x, p.y - q.y);
+          if (dist < 50) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = colorFor(p.shownHue + hueStep(p.shownHue, q.shownHue) / 2, connectionAlpha * (1 - dist / 50));
+            ctx.lineWidth = 0.5;
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Draw particles
+      for (const p of particles) {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = colorFor(p.hue, alpha);
+        ctx.fillStyle = colorFor(p.shownHue, isDark ? p.alpha : p.alpha * 0.7);
         ctx.fill();
       }
 
-      animFrameRef.current = requestAnimationFrame(animate);
+      frame = requestAnimationFrame(animate);
     };
 
-    animFrameRef.current = requestAnimationFrame(animate);
+    frame = requestAnimationFrame(animate);
 
     return () => {
-      cancelAnimationFrame(animFrameRef.current);
+      cancelAnimationFrame(frame);
+      switchAtlasRef.current = () => {};
       window.removeEventListener('resize', resize);
       container.removeEventListener('mousemove', handleMouseMove);
       container.removeEventListener('mouseleave', handleMouseLeave);
     };
-  }, [accent, initParticles, updateTargets]);
+  }, [accent]);
 
   return (
     <div ref={containerRef} className="absolute inset-0 overflow-hidden">
-      <canvas
-        ref={canvasRef}
-        className="absolute inset-0"
-        aria-hidden="true"
-      />
+      <canvas ref={canvasRef} className="absolute inset-0" aria-hidden="true" />
     </div>
   );
 }

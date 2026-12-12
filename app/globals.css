@@ -104,6 +104,36 @@
   animation: slide-up 0.3s ease-out;
 }
 
+/* The homepage title's atlas name rolls like an odometer; --roll is +1 or -1 */
+@keyframes atlas-word-in {
+  from {
+    transform: translateY(calc(var(--roll) * 100%));
+    opacity: 0;
+  }
+}
+
+@keyframes atlas-word-out {
+  to {
+    transform: translateY(calc(var(--roll) * -100%));
+    opacity: 0;
+  }
+}
+
+.animate-atlas-word-in {
+  animation: atlas-word-in 0.55s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+
+.animate-atlas-word-out {
+  animation: atlas-word-out 0.55s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-atlas-word-in,
+  .animate-atlas-word-out {
+    animation: none;
+  }
+}
+
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);

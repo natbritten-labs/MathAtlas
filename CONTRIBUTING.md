@@ -79,6 +79,7 @@ Please agree on the module in an issue first.
 
 - Add an entry to `MATH_MODULES` in `lib/modules.ts` (id, title, description, longDescription, accentColor, features, `pages: <MODULE>_PAGES`). The id is the route folder name, and array order is homepage order.
 - Add `<Module>Icon` to `components/shared/ModuleIcons.tsx` and register it in `MODULE_ICONS`. The compiler requires one per id.
+- Modules are math modules unless listed in `SISTER_MODULES` in `lib/atlases.ts`. Add physics, computer science and economics modules there, so they appear on that atlas's homepage (`/physics`, `/computer-science` or `/economics`) and not on MathAtlas's.
 - Create `app/<module>/layout.tsx` containing `export default moduleLayout('<module>');` (from `@/lib/module-layout`). It applies the feature flag to the overview and every lesson, so pages never check flags themselves. Setting `NEXT_PUBLIC_<ID>_ENABLED=false` (id upper-cased, dashes as underscores) hides the module everywhere.
 - If the overview page has a "See also:" paragraph, add matching edges to `ATLAS_EDGES` in `lib/atlas-graph.ts`. The registry test compares them.
 
@@ -96,7 +97,7 @@ Please agree on the module in an issue first.
 - Accent colours: blue, purple, teal, rose, orange, indigo, amber, cyan, emerald, violet, fuchsia.
 - Economics charts share one palette (demand sky blue, supply orange, and so on) in `components/shared/economicsPalette.ts`.
 
-The homepage, sitemap, atlas and search pick the module up from the registry automatically.
+The atlas homepages, sitemap, atlas graph and search pick the module up from the registry automatically.
 
 ### 5. Narration
 

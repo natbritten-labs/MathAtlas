@@ -15,7 +15,7 @@ Interactive, narrated math lessons, each built around a demo you can play with.
 
 ## What's inside
 
-- **90+ modules**, each on one topic: group theory, fractals, knot theory, the Riemann hypothesis, quantum field theory, statistics, game theory, macroeconomics and many more. Most are mathematics; some are physics, computer science or economics.
+- **90+ modules**, each on one topic: group theory, fractals, knot theory, the Riemann hypothesis, quantum field theory, statistics, game theory, macroeconomics and many more. Most are mathematics; the physics, computer science and economics modules have atlases of their own, a spin of the globe away.
 - **850+ lessons**, every one with an audio narration and its transcript.
 - **2,700+ interactive demos**, in 3D (Three.js), on canvas and in SVG (D3). The math is computed live, not pre-rendered.
 - **An atlas** of how the modules connect, and **search** across the lessons.
