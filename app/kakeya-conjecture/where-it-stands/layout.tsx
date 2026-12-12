@@ -1,5 +1,5 @@
-import { LessonLayout } from '@/lib/module-layout';
+import { lessonLayout } from '@/lib/module-layout';
 import { lessonMetadata } from '@/lib/share/metadata';
 
-export default LessonLayout;
+export default lessonLayout('kakeya-conjecture', 'where-it-stands');
 export const metadata = lessonMetadata('kakeya-conjecture', 'where-it-stands');
