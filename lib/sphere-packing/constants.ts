@@ -158,9 +158,30 @@ export const KISSING_RECORDS: KissingRecord[] = [
     note: 'The 240 roots of E₈, each touching the centre',
   },
   { dimension: 9, lower: 306, upper: 363, proven: false, arrangement: 'Λ₉' },
-  { dimension: 10, lower: 500, upper: 553, proven: false, arrangement: 'P₁₀ᵇ' },
-  { dimension: 11, lower: 582, upper: 868, proven: false, arrangement: 'P₁₁ᵃ' },
-  { dimension: 12, lower: 840, upper: 1355, proven: false, arrangement: 'P₁₂ₐ' },
+  {
+    dimension: 10,
+    lower: 510,
+    upper: 553,
+    proven: false,
+    arrangement: 'Ganzhinov’s highly symmetric configuration',
+    note: 'Lower bound raised from 500 to 510 in 2025',
+  },
+  {
+    dimension: 11,
+    lower: 604,
+    upper: 868,
+    proven: false,
+    arrangement: 'Configuration found by Bianchi, Kwon, Pappu and Zou',
+    note: 'Long-standing lower bound 582; 604 is from a 2026 preprint',
+  },
+  {
+    dimension: 12,
+    lower: 841,
+    upper: 1355,
+    proven: false,
+    arrangement: 'Takhanov, Assylbekov and Yun’s configuration',
+    note: 'Lower bound raised from 840 to 841 in a 2026 preprint',
+  },
   { dimension: 16, lower: 4320, upper: 7355, proven: false, arrangement: 'Λ₁₆' },
   {
     dimension: 19,
@@ -255,7 +276,7 @@ export const BOUNDS_TIMELINE: BoundEvent[] = [
     exponent: 1,
     prefactor: 'c·n',
     summary:
-      'Growing an ellipsoid inside a lattice gains a factor of n. This record stands, in essence, for 78 years.',
+      'Growing an ellipsoid inside a lattice gains a factor of n. For 78 years later work improves on it only by logarithmic factors.',
   },
   {
     year: 1978,
