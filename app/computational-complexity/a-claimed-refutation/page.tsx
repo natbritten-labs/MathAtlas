@@ -21,7 +21,7 @@ export default function AClaimedRefutationPage() {
         <p>
           On 26 October 2026, OpenAI and Anthropic posted papers hours apart, each written by an AI model, each
           claiming that 3-SAT can be solved in 2<sup>o(n)</sup> time, which would make the Exponential Time Hypothesis
-          false. Both came with Lean proofs. As of 1 November 2026, neither has been independently verified. This
+          false. Both came with Lean proofs. As of 21 November 2026, neither has been independently verified. This
           lesson is about what is claimed, what it would mean, and how to tell.
         </p>
       </PageHeader>
@@ -127,8 +127,8 @@ export default function AClaimedRefutationPage() {
             definition files, and the meaning of the result is settled by the research community.
           </p>
           <p>
-            For OpenAI’s claim, Russell Impagliazzo and Ramamohan Paturi, who proposed ETH in 1999, and Ryan Williams
-            are leading an independent working group. They stress that their involvement is not an endorsement.
+            Russell Impagliazzo and Ramamohan Paturi, who proposed ETH in 1999, and Ryan Williams are leading an
+            independent working group, set up for OpenAI’s claim; by 19 November its review covered both. They stress that their involvement is not an endorsement.
             Williams has said that some parts of the proof look routine but “two or three” look alien, and that if the
             claims hold, a decade of conditional results will need revisiting. Anthropic’s condensed account of its
             key idea concerns contracting tensor networks on complete graphs, recursively shrinking the exponent of

@@ -40,15 +40,15 @@ export default function WhereItStandsPage() {
         <StatusBoard />
         <DeepDive title="Four days in 2026" accentColor="purple">
           <p>
-            On 31 August 2026 Julia Stadlmann (University of Illinois Urbana–Champaign) posted “Bounded gaps between primes” to arXiv, proving H₁ ≤ 240
+            On 31 August 2026 Julia Stadlmann (University of Illinois Urbana–Champaign) posted “Bounded gaps between primes” to arXiv, a preprint giving H₁ ≤ 240
             with an admissible 49-tuple: the first improvement on 246 in twelve years. Her idea is to change the shape of the region the sieve weights
             live on, so that the moduli that appear, though larger than x<sup>1/2</sup>, still factor in the ways that newer equidistribution estimates
             for smooth moduli can handle.
           </p>
           <p>
             Within three days a team at Axiom Math, François Charton, Letong Hong, Kenny Lau, Ken Ono, Guillaume Remy, Ho Chung Siu, Ashvin
-            Swaminathan, Jesse Thorner and Yunzhou Xie, optimised her method with a large numerical search and released a draft proving 212, dated
-            3 September. The same day OpenAI released “Improved short gaps between primes”, dated 30 August, proving 186 and saying the proof is due to
+            Swaminathan, Jesse Thorner and Yunzhou Xie, optimised her method with a large numerical search and released a draft claiming 212, dated
+            3 September. The same day OpenAI released “Improved short gaps between primes”, dated 30 August, claiming 186 and saying the proof is due to
             its model GPT-6 Astra. Science News (Dana Mackenzie, 11 September 2026) reported OpenAI’s announcement within two hours of Axiom’s.
             MathWorld lists further claims from the same week: 236 (Shiva Kintali, 1 September), another 240 (H. Zhang, 2 September), and 180
             conditional on four analytic hypotheses (Allahyar and Yianni). Later claims went lower: 182, in a manuscript credited to GPT-6 Astra

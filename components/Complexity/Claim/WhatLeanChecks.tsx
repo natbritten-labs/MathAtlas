@@ -174,11 +174,11 @@ const LAYERS: Layer[] = [
     claims: {
       openai: {
         status: 'pending',
-        text: 'An independent working group led by Russell Impagliazzo and Ramamohan Paturi (UC San Diego), who proposed ETH, and Ryan Williams (MIT) is examining it, unpaid and without non-disclosure agreements. They write: “Our involvement should not be taken as certification of the claim.” OpenAI agreed to release its raw data and fund a conference.',
+        text: 'An independent working group led by Russell Impagliazzo and Ramamohan Paturi (UC San Diego), who proposed ETH, and Ryan Williams (MIT) is examining it, unpaid and without non-disclosure agreements; by 19 November its review covered both claims. They write: “Our involvement should not be taken as certification of the claim.” OpenAI agreed to release its raw data and fund a conference.',
       },
       anthropic: {
         status: 'pending',
-        text: 'Released with the paper and full Lean formalization for anyone to examine; the README says a link on Hexagon, a platform for mathematical discussion, is to appear. No independent verdict had been reported as of 1 November 2026.',
+        text: 'Released with the paper and full Lean formalization for anyone to examine; the README says a link on Hexagon, a platform for mathematical discussion, is to appear. UC San Diego reported on 19 November that the independent working group’s review now covers this claim too. No independent verdict had been reported as of 21 November 2026.',
       },
     },
   },
@@ -278,7 +278,7 @@ export function WhatLeanChecks() {
         <DemoNote>
           Click the links of the chain on the left, and switch between the two claims. Only link 3 is guaranteed by
           a computer. Links 2 and 4 are short enough for experts to check by reading, and links 1 and 5 are where the
-          review is happening. Statuses as of 1 November 2026, from the two public repositories and press reports.
+          review is happening. Statuses as of 21 November 2026, from the two public repositories and press reports.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

@@ -1286,9 +1286,9 @@ export const MATH_MODULES = [
   {
     id: 'frontier-geometry',
     title: 'Frontier Geometry',
-    description: 'Shapes discovered this decade \u2014 an AI-found unit distance construction, the Noperthedron, the moving sofa, and a 3D monotile',
+    description: 'Shapes discovered this decade \u2014 an AI-found unit distance construction, the Noperthedron, the moving sofa, and a claimed 3D monotile',
     longDescription:
-      'Five geometry problems that were open for decades and fell between 2024 and 2026. '
+      'Four geometry problems that were open for decades and fell between 2024 and 2026, and one 2026 claim still awaiting review. '
       + 'A point set with more unit distances than Erd\u0151s thought possible, produced by an OpenAI model; a 90-vertex solid that cannot pass through a copy of itself; '
       + 'Gerver\'s sofa, proved the largest that turns a corner; the 2025 proof that Kakeya sets in three dimensions are never thin; '
       + 'and a chair made of seven cubes that claims to fill space without ever repeating.',
@@ -1663,7 +1663,7 @@ export const MATH_MODULES = [
       'The 241 known triples of quality above 1.4, each radical and quality recomputed in BigInt',
       'Mason\u2013Stothers for polynomials with the Wronskian proof step by step',
       'Frey curves with discriminant and conductor from Tate\u2019s algorithm, and Szpiro ratios',
-      'Wieferich prime search, proved bounds on a log scale, and the exceptional set counted against recent theorems',
+      'Wieferich prime search, proved bounds on a log scale, and the exceptional set counted against recent preprint bounds',
     ],
     pages: ABC_PAGES,
   },
