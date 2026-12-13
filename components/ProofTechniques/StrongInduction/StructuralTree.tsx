@@ -85,7 +85,12 @@ export function StructuralTree() {
             const highlighted = inSel(n.path);
             const colour = !highlighted ? (n.kind === 'leaf' ? INK.holds : INK.step) : n.path === selected ? INK.highlight : n.path.startsWith(selected + 'L') ? INK.object : INK.second;
             return (
-              <g key={n.path || 'root'} role="button" aria-label={`${n.kind === 'leaf' ? 'Leaf' : 'Internal node'} at ${n.path || 'the root'}`} onClick={() => click(n.path)} style={{ cursor: 'pointer' }}>
+              <g key={n.path || 'root'} role="button" aria-label={`${n.kind === 'leaf' ? 'Leaf' : 'Internal node'} at ${n.path || 'the root'}`} tabIndex={0} onClick={() => click(n.path)} onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  click(n.path);
+                }
+              }} style={{ cursor: 'pointer' }}>
                 {n.kind === 'leaf' ? (
                   <rect x={px(n.x) - r * 0.8} y={py(n.y) - r * 0.8} width={r * 1.6} height={r * 1.6} rx={2} fill={colour} fillOpacity={highlighted || mode === 'build' ? 0.9 : 0.4} />
                 ) : (

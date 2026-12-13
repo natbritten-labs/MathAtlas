@@ -89,6 +89,31 @@ export function countFibonacciSums(n: bigint): bigint {
   return go(n, top);
 }
 
+/**
+ * The number of ways to write n as a sum of distinct Fibonacci numbers F_j (j ≥ 2) with no two
+ * consecutive indices. Zeckendorf's theorem says it is 1 for every n ≥ 1; this counts them
+ * independently, by recursion on the largest index allowed, pruned by the lemma of the uniqueness
+ * proof: such a sum with largest index at most j is less than F_{j+1}.
+ */
+export function countNonConsecutiveSums(n: bigint): bigint {
+  const f = fibonacciUpTo(n + ONE);
+  const top = f.length - 1;
+  f.push(f[f.length - 1] + f[f.length - 2]);
+  const memo = new Map<string, bigint>();
+  const go = (m: bigint, j: number): bigint => {
+    if (m === ZERO) return ONE;
+    if (j < 2 || m >= f[j + 1]) return ZERO;
+    const key = `${m}:${j}`;
+    const hit = memo.get(key);
+    if (hit !== undefined) return hit;
+    let total = go(m, j - 1);
+    if (f[j] <= m) total += go(m - f[j], j - 2);
+    memo.set(key, total);
+    return total;
+  };
+  return go(n, top);
+}
+
 /** Up to `cap` of those sums, each as a list of indices, largest first. */
 export function listFibonacciSums(n: bigint, cap = 40): number[][] {
   const f = fibonacciUpTo(n + ONE);

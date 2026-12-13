@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat } from '@/components/shared/DemoControls';
-import { countFibonacciSums, fibonacciUpTo, hasConsecutive, listFibonacciSums, zeckendorf, zeckendorfWord } from '@/lib/proofs/zeckendorf';
+import { countFibonacciSums, countNonConsecutiveSums, fibonacciUpTo, hasConsecutive, listFibonacciSums, zeckendorf, zeckendorfWord } from '@/lib/proofs/zeckendorf';
 import { parseNatural } from '@/lib/proofs/naturalInput';
 import { INK } from '../shared/palette';
 
@@ -35,8 +35,9 @@ export function ZeckendorfDemo() {
     const z = zeckendorf(n);
     const f = fibonacciUpTo(n);
     const count = countFibonacciSums(n);
+    const clean = countNonConsecutiveSums(n);
     const sums = listFibonacciSums(n, MAX_SUMS_SHOWN);
-    return { z, f, count, sums, isFib: z.indices.length === 1 };
+    return { z, f, count, clean, sums, isFib: z.indices.length === 1 };
   }, [n]);
 
   const set = (v: bigint) => setText(v.toString());
@@ -131,7 +132,7 @@ export function ZeckendorfDemo() {
           <div className="grid grid-cols-3 gap-3">
             <DemoStat value={data.z.indices.length} label="Fibonacci numbers in the representation" />
             <DemoStat value={data.count.toString().length > 12 ? `${data.count.toString().length} digits` : data.count.toString()} label="Sums of distinct Fibonacci numbers in all" />
-            <DemoStat value="1" label="Of those with no two consecutive" tone="emerald" />
+            <DemoStat value={data.clean.toString()} label="Of those, with no two consecutive (counted)" tone="emerald" />
           </div>
         )}
         <DemoCallout tone={data ? undefined : 'rose'}>
@@ -154,8 +155,8 @@ export function ZeckendorfDemo() {
           )}
         </DemoCallout>
         <DemoNote>
-          Everything is exact integer arithmetic. The count of all sums (OEIS A000119) is computed by recursion on the largest Fibonacci number allowed, remembering
-          results already found, so it stays fast even for 300-digit n.
+          Everything is exact integer arithmetic. Both counts, of all sums (OEIS A000119) and of those with no two consecutive, are computed by recursion on the largest
+          Fibonacci number allowed, remembering results already found, so they stay fast even for 300-digit n. The second count is a check on the theorem, not a proof of it.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

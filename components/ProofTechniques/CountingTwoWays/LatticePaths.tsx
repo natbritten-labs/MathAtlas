@@ -157,8 +157,8 @@ export function LatticePaths() {
           {mode === 'pascal' ? (
             <>
               {total.toString()} paths of {n} steps with {kk} up. Every one ends with R (from the teal point, {fromLeft.toString()} ways) or with U (from the amber point,{' '}
-              {fromBelow.toString()} ways), never both, so C({n}, {kk}) = C({n - 1}, {kk}) + C({n - 1}, {kk - 1}): {total.toString()} = {fromLeft.toString()} +{' '}
-              {fromBelow.toString()}. This path ends with {lastR ? 'R, so it is one of the teal ones' : 'U, so it is one of the amber ones'}.
+              {fromBelow.toString()} ways), never both, so C({n}, {kk}) = C({n - 1}, {kk}) + C({n - 1}, {kk === 0 ? '−1' : kk - 1}): {total.toString()} = {fromLeft.toString()} +{' '}
+              {fromBelow.toString()}.{kk === 0 ? ` With no up-steps no path ends with U, so the second count is C(${n - 1}, −1) = 0.` : kk === n ? ` With every step up no path ends with R, so the first count is C(${n - 1}, ${n}) = 0.` : ''} This path ends with {lastR ? 'R, so it is one of the teal ones' : 'U, so it is one of the amber ones'}.
             </>
           ) : (
             <>

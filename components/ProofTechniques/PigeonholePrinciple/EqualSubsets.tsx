@@ -99,7 +99,7 @@ export function EqualSubsets() {
             </>
           )}
         </DemoCallout>
-        <DemoNote>The search runs through all 2ⁿ − 1 subsets and stops at nothing: with at most {MAX_SUBSET_NUMBERS} numbers that is at most {(2 ** MAX_SUBSET_NUMBERS - 1).toLocaleString('en-US')} sums.</DemoNote>
+        <DemoNote>The search runs through every one of the 2ⁿ − 1 subsets: with at most {MAX_SUBSET_NUMBERS} numbers that is at most {(2 ** MAX_SUBSET_NUMBERS - 1).toLocaleString('en-US')} sums.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

@@ -111,7 +111,7 @@ export function LeastCounterexample() {
         </DemoCallout>
         <DemoNote>
           Every case is tested exactly, factoring by trial division in integer arithmetic. Goldbach’s claim is tested on every odd composite up to {claimById('goldbach-odd').limit},
-          and the counterexamples 5777 and 5993 match OEIS A060003.
+          and the counterexamples it finds, 5777 and 5993, are the odd composites in OEIS A060003.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

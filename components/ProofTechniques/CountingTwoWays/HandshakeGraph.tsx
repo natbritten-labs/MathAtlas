@@ -79,6 +79,13 @@ export function HandshakeGraph() {
                   stroke={d % 2 ? INK.fails : INK.object}
                   strokeWidth={d % 2 ? 3 : 2}
                   onClick={() => clickVertex(v)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      clickVertex(v);
+                    }
+                  }}
+                  tabIndex={0}
                   style={{ cursor: 'pointer' }}
                   role="button"
                   aria-label={`Vertex ${v + 1}, degree ${d}`}

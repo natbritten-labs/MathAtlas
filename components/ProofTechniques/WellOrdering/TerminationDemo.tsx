@@ -169,8 +169,8 @@ export function TerminationDemo() {
                   : `This start has not reached 1 after ${COLLATZ_CAP} steps, where the page stops. That proves nothing either way: the Collatz process has no known measure that always falls, so there is no argument that it stops, and none that it does not.`}
         </DemoCallout>
         <DemoNote>
-          All arithmetic is exact, in BigInt. The chart samples at most {BARS} steps evenly; the counts are exact. Gabriel Lamé proved his bound in 1844; it is often called the
-          first analysis of an algorithm’s running time.
+          All arithmetic is exact, in BigInt. The chart samples at most {BARS} steps evenly; the counts are exact. Gabriel Lamé proved his bound in 1844, one of the earliest analyses of an
+          algorithm’s running time.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

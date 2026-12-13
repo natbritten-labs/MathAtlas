@@ -84,6 +84,44 @@ describe('checking summation formulas', () => {
     expect(c.firstFailure).toBe(2);
   });
 
+  it('rejects a formula that agrees with the sum for five rows, by its step', () => {
+    const preset = SUM_PRESETS.find((q) => q.id === 'late-fails')!;
+    const c = checkSumFormula(parse(preset.summand), parse(preset.closed), preset.start);
+    expect(c.baseHolds).toBe(true);
+    expect(c.rows.slice(0, 5).every((r) => r.equal)).toBe(true);
+    expect(c.firstFailure).toBe(6);
+    expect(c.stepHolds).toBe(false);
+    expect(c.stepZeros).toEqual([1, 2, 3, 4]);
+  });
+
+  it('the symbolic step agrees with the exact step at every k, on random formulas', () => {
+    // Soundness check: the step is declared to hold exactly when g(k) + f(k + 1) = g(k + 1) for
+    // k = 0 … 30, computed in exact rationals, so a false step is never accepted.
+    let seed = 7;
+    const rand = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
+    const atoms = ['n', '2^n', '3^n', 'n^2', 'n^3', '1', '2^(n+1)', 'n*2^n', '1/2', '(n+1)', '4^n'];
+    const term = () => `${Math.floor(rand() * 5) - 2}*${atoms[Math.floor(rand() * atoms.length)]}*${atoms[Math.floor(rand() * atoms.length)]}`;
+    let accepted = 0;
+    for (let t = 0; t < 600; t++) {
+      const fs = `${term()} + ${term()}`;
+      const gs = rand() < 0.5 ? `${term()} + ${term()} + ${term()}` : fs;
+      const f = parseExpression(fs);
+      const g = parseExpression(gs);
+      if (!f.ok || !g.ok) continue;
+      const c = checkSumFormula(f.expr, g.expr, 0);
+      let exact = true;
+      for (let k = 0; k <= 30 && exact; k++) {
+        const lhs = evaluate(g.expr, k);
+        const add = evaluate(f.expr, k + 1);
+        const rhs = evaluate(g.expr, k + 1);
+        exact = lhs.n * add.d * rhs.d + add.n * lhs.d * rhs.d === rhs.n * lhs.d * add.d;
+      }
+      expect(c.stepHolds, `${fs} | ${gs}`).toBe(exact);
+      if (c.stepHolds) accepted++;
+    }
+    expect(accepted).toBeGreaterThan(0);
+  });
+
   it('reports isolated k where a wrong step happens to hold', () => {
     // g(n) = n² claimed for Σ (2i − 1) starting at 1, but with summand 3i − 2: residual 3(k+1) − 2 − (2k + 1) = k.
     const c = checkSumFormula(parse('3i - 2'), parse('n^2'), 0);
@@ -143,6 +181,21 @@ describe('dominoes', () => {
     expect(run.fallen.slice(0, 3)).toEqual([true, false, false]);
     expect(run.stopsAt).toBe(1);
     expect(runDominoes('power-beats-poly', params, 5, 21).provedForAll).toBe(true);
+  });
+
+  it('suggests a base where P is true and the step works, not just where the step works', () => {
+    // The step for 2ⁿ > n² works from k = 3, but P(3) and P(4) are false: the working base is 5.
+    expect(runDominoes('power-beats-poly', params, 0, 21).workingBase).toBe(5);
+    expect(runDominoes('power-beats-poly', params, 3, 21).workingBase).toBe(5);
+    expect(runDominoes('power-beats-poly', params, 7, 21).workingBase).toBe(7);
+    expect(runDominoes('never-even', params, 0, 21).workingBase).toBeNull();
+    expect(runDominoes('bernoulli', { ...params, tenths: -30 }, 0, 21).workingBase).toBeNull();
+    for (const id of ['power-beats-poly', 'factorial-beats-power'] as DominoClaimId[])
+      for (let b = 2; b <= 5; b++)
+        for (let p = 1; p <= 6; p++) {
+          const w = runDominoes(id, { b, p, tenths: 0 }, 0, 21).workingBase;
+          if (w !== null) expect(runDominoes(id, { b, p, tenths: 0 }, w, 21).provedForAll, `${id} ${b} ${p}`).toBe(true);
+        }
   });
 
   it('a step that always works proves nothing without a base', () => {

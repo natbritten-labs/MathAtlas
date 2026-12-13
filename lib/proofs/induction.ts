@@ -100,6 +100,11 @@ export interface DominoRun {
   stepAlwaysValid: boolean;
   /** The first n ≥ base where P(n) is false, among those shown. */
   firstFalse: number | null;
+  /**
+   * The least base, among those shown and at least the current one, from which the proof works:
+   * P is true there and the step is valid from there on. Null if there is none.
+   */
+  workingBase: number | null;
 }
 
 export function runDominoes(id: DominoClaimId, params: DominoParams, base: number, count: number): DominoRun {
@@ -123,7 +128,14 @@ export function runDominoes(id: DominoClaimId, params: DominoParams, base: numbe
       firstFalse = n;
       break;
     }
-  return { truth, step, fallen, stopsAt, provedForAll: truth[base] && stepAlwaysValid, stepAlwaysValid, firstFalse };
+  let workingBase: number | null = null;
+  if (from !== null)
+    for (let n = Math.max(from, base); n < count; n++)
+      if (truth[n]) {
+        workingBase = n;
+        break;
+      }
+  return { truth, step, fallen, stopsAt, provedForAll: truth[base] && stepAlwaysValid, stepAlwaysValid, firstFalse, workingBase };
 }
 
 /* ---------- preset summation formulas ---------- */
@@ -144,6 +156,14 @@ export const SUM_PRESETS: SumPreset[] = [
   { id: 'cubes', label: 'cubes', summand: 'i^3', closed: '(n(n+1)/2)^2', start: 1, note: 'Nicomachus’s identity: the sum of the cubes is the square of the sum.' },
   { id: 'powers', label: 'powers of 2', summand: '2^i', closed: '2^(n+1) - 1', start: 0, note: 'A geometric series, checked exactly with 2ⁿ as a symbol.' },
   { id: 'arith-geo', label: 'i·2ⁱ', summand: 'i*2^i', closed: '(n-1)*2^(n+1) + 2', start: 1, note: 'An exponential and a polynomial together.' },
+  {
+    id: 'late-fails',
+    label: 'right five times, then wrong',
+    summand: 'i',
+    closed: 'n(n+1)/2 + (n-1)(n-2)(n-3)(n-4)(n-5)',
+    start: 1,
+    note: 'The extra product is zero for n = 1 to 5, so the table agrees five times before it breaks at n = 6. Checking examples would have passed it; the step does not.',
+  },
   { id: 'base-fails', label: 'step works, base fails', summand: 'i', closed: '(n^2 + n + 1)/2', start: 1, note: 'Off by one half for every n: the step goes through, but there is nothing for it to start from.' },
   { id: 'step-fails', label: 'base works, step fails', summand: 'i^3', closed: 'n^2', start: 1, note: 'True at n = 1 and nowhere after.' },
 ];

@@ -58,7 +58,7 @@ export default function CountingTwoWaysPage() {
         <DeepDive title="The name, Euler, and what double counting needs" accentColor="teal">
           <p>
             The name comes from a party: if everyone counts the hands they shook, the total is twice the number of handshakes, and the number of people who shook an odd number
-            of hands is even. Leonhard Euler used the same count in his paper on the bridges of Königsberg (presented in 1736, published in 1741): adding up the bridges at each
+            of hands is even. Leonhard Euler used the same count in his paper on the bridges of Königsberg (presented in 1735, published in 1741): adding up the bridges at each
             landmass counts every bridge twice. See <ModuleLink href="/graph-theory/foundations">Graph Theory: Graph Foundations</ModuleLink>.
           </p>
           <p>

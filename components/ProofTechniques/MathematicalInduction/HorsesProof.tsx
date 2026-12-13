@@ -60,7 +60,12 @@ export function HorsesProof() {
           {bracket(current.groupA, 40, INK.object, true)}
           {bracket(current.groupB, 132, INK.second, false)}
           {herd.map((c, i) => (
-            <g key={i} role="button" aria-label={`Horse ${i + 1}, ${HORSE_NAMES[c]}. Click to change its colour.`} onClick={() => recolour(i)} style={{ cursor: 'pointer' }}>
+            <g key={i} role="button" aria-label={`Horse ${i + 1}, ${HORSE_NAMES[c]}. Click to change its colour.`} tabIndex={0} onClick={() => recolour(i)} onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  recolour(i);
+                }
+              }} style={{ cursor: 'pointer' }}>
               <circle cx={hx(i)} cy={86} r={20} fill={HORSE_COLOURS[c]} stroke={current.groupA.includes(i) || current.groupB.includes(i) ? INK.highlight : INK.muted} strokeWidth={current.groupA.includes(i) && current.groupB.includes(i) ? 4 : 2} />
               <text x={hx(i)} y={91} fontSize={13} textAnchor="middle" fill={INK.background} fontWeight={600}>
                 h{sub(i + 1)}

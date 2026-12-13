@@ -111,8 +111,8 @@ export default function StrongInductionPage() {
         </ClientOnly>
         <DeepDive title="Golomb’s theorem, and recursion as induction" accentColor="teal">
           <p>
-            Solomon Golomb proved the theorem in “Checker boards and polyominoes” (<em>American Mathematical Monthly</em> 61, 1954), the article that introduced the words
-            polyomino and tromino. The proof is by induction on n. For n = 1 the board is 2 × 2 minus a square, which is a tromino. For the step, cut a 2ⁿ × 2ⁿ board into four
+            Solomon Golomb proved the theorem in “Checker boards and polyominoes” (<em>American Mathematical Monthly</em> 61, 1954), the article that brought the word
+            polyomino into print. The proof is by induction on n. For n = 1 the board is 2 × 2 minus a square, which is a tromino. For the step, cut a 2ⁿ × 2ⁿ board into four
             quarters; the missing square lies in one of them. Place a tromino at the centre covering one square of each of the other three quarters. Now each quarter is a 2
             <sup>n−1</sup> × 2<sup>n−1</sup> board with one square missing, and the hypothesis tiles it.
           </p>
@@ -125,7 +125,8 @@ export default function StrongInductionPage() {
           <p>
             Other sizes need more care. An n × n board missing one square has n² − 1 squares, which is a multiple of 3 exactly when 3 does not divide n, so that is
             necessary. I-Ping Chu and Richard Johnsonbaugh (<em>Mathematics Magazine</em>, 1986) extended Golomb’s theorem to square boards whose side is not a power of 2,
-            where the quarters no longer split evenly and a different induction is needed.
+            where the quarters no longer split evenly and a different induction is needed. The condition is not sufficient on its own: on a 5 × 5 board a search over all
+            25 positions of the missing square finds only 9 from which the rest can be tiled.
           </p>
         </DeepDive>
       </section>

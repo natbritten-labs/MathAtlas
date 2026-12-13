@@ -129,9 +129,9 @@ export default function ProofByCasesPage() {
           <p>
             The Four Colour Theorem was proved in exactly this shape. Kenneth Appel and Wolfgang Haken, with John Koch, showed that every planar map must contain one of a finite list of
             configurations (an <em>unavoidable set</em>), and that none of them can occur in a smallest counterexample (each is <em>reducible</em>), so no counterexample exists. The
-            first step was done by hand with a discharging procedure of 487 rules; the second was checked by computer, configuration by configuration. Their announcement in 1976 used
-            1,936 configurations; the version published in the Illinois Journal of Mathematics in 1977 had 1,482. Sources disagree slightly on the published count: Robin Thomas’s
-            summary of the proof gives 1,476.
+            first step was done largely by hand with a discharging procedure of 487 rules; the second was checked by computer, configuration by configuration. The proof
+            announced in 1976 used 1,936 configurations. The version published in the Illinois Journal of Mathematics in 1977 removed redundant ones and noted that more could
+            be dropped, and the final count is usually given as 1,482, though Robin Thomas’s summary of the proof gives 1,476.
           </p>
           <p>
             In 1997 Neil Robertson, Daniel Sanders, Paul Seymour and Robin Thomas gave a new proof along the same lines with an unavoidable set of 633 configurations and 32 discharging

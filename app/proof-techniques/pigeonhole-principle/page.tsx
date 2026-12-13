@@ -63,10 +63,10 @@ export default function PigeonholePrinciplePage() {
           <p>
             The idea is old. The earliest known written use is in Jean Leurechon’s Selectæ Propositiones (1622), in one sentence: two men must have the same number of hairs,
             écus or other things. A fuller statement appeared in 1624 in Récréations mathématiques, a book usually attributed to Leurechon though its authorship is disputed
-            (Rittaud and Heeffer, The Mathematical Intelligencer, 2014). The principle is named after Peter Gustav Lejeune Dirichlet, who used it in his 1842 work on
-            approximating real numbers by fractions, the subject of the last demo, and whose German name for it, Schubfachprinzip (drawer principle), gave “Dirichlet’s box
-            principle”. The date 1834 often given for Dirichlet is repeated widely, but Rittaud and Heeffer point to 1842 as his use. The English word “pigeonhole” came
-            much later.
+            (Rittaud and Heeffer, The Mathematical Intelligencer, 2014). The principle is named after Peter Gustav Lejeune Dirichlet, who used it in papers of 1842, including
+            his work on approximating real numbers by fractions, the subject of the Dirichlet demo on this page. He gave it no name there and did not present it as new; the
+            German name Schubfachprinzip (drawer principle) became attached to him later, hence “Dirichlet’s box principle”. The year 1834, often given for Dirichlet, has no
+            known source, according to Rittaud and Heeffer. The English word “pigeonhole” came much later.
           </p>
           <p>
             The proof above is itself a proof by contradiction: see{' '}
@@ -155,8 +155,9 @@ export default function PigeonholePrinciplePage() {
         <DeepDive title="Points in a square, and choosing the boxes" accentColor="teal">
           <p>
             The same move proves a geometric fact. Place five points in a square of side 1. Cut the square into four squares of side ½. Two of the five points lie in one small
-            square (on its boundary counts), and two points in a square of side ½ are at most its diagonal apart, √2/2 ≈ 0.707. Four points at the corners show the bound is
-            the best possible for five points: with only four, they can be a full distance 1 apart.
+            square (on its boundary counts), and two points in a square of side ½ are at most its diagonal apart, √2/2 ≈ 0.707. The bound cannot be improved: the four corners and
+            the centre are five points whose closest pair is exactly √2/2 apart. With only four points the argument fails, and indeed the four corners are a full distance 1
+            apart.
           </p>
           <p>
             The art is in the boxes. For equal sums, the boxes are the possible totals, and the count works only because subsets grow like 2ⁿ while totals grow like 100n. The

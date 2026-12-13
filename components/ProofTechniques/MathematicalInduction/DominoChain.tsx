@@ -180,7 +180,11 @@ export function DominoChain() {
               {run.stepAlwaysValid
                 ? ' The step is valid at every k from here on, which is exactly the trap: a perfect inductive step with no true base case. '
                 : ' '}
-              {claim === 'never-even' ? 'n² + n + 1 is odd for every n, so no choice of base can start this chain.' : 'Move the base to a value where P is true.'}
+              {claim === 'never-even'
+                ? 'n² + n + 1 is odd for every n, so no choice of base can start this chain.'
+                : run.workingBase !== null
+                  ? `Move the base to ${run.workingBase}, where P is true and the step works from there on.`
+                  : 'Move the base to a value where P is true.'}
             </>
           ) : run.provedForAll ? (
             <>
@@ -191,8 +195,11 @@ export function DominoChain() {
             <>
               The chain stops at n = {stopAt}. The step from {stopAt - 1} to {stopAt} needs {sideCondition(claim, b, p)}, and at k = {stopAt - 1} that fails.{' '}
               {run.truth[stopAt]
-                ? `P(${stopAt}) is in fact true, but this argument does not reach it.${from !== null ? ` Start the base at ${Math.max(from, base)} or later, where the step always works and P is true.` : ''}`
+                ? `P(${stopAt}) is in fact true, but this argument does not reach it.`
                 : `P(${stopAt}) is false as well, so no argument could have reached it.`}
+              {run.workingBase !== null
+                ? ` Start the base at ${run.workingBase}: P(${run.workingBase}) is true and the step works at every k from there on.`
+                : ''}
             </>
           ) : (
             <>Every domino shown falls, but the step is not valid at every k beyond them, so the argument does not cover all n.</>

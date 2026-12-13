@@ -60,6 +60,13 @@ export function PigeonholeBoxes() {
                   stroke={full ? INK.highlight : INK.grid}
                   strokeWidth={full ? 2 : 1}
                   onClick={() => drop(b)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      drop(b);
+                    }
+                  }}
+                  tabIndex={0}
                   style={{ cursor: 'pointer' }}
                   role="button"
                   aria-label={`Drop an object in box ${b + 1}`}

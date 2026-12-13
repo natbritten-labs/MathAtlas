@@ -95,7 +95,8 @@ export default function MathematicalInductionPage() {
           description={
             <p>
               Type a term f(i) and a claimed total g(n), or pick one. The page checks the base case and then the inductive step, g(k) + f(k + 1) = g(k + 1), as an identity
-              between formulas in k. When both hold it writes out the proof. The last two presets fail in opposite ways.
+              between formulas in k. When both hold it writes out the proof. The last three presets fail: one agrees with the sum five times before breaking, and the
+              other two fail in opposite ways.
             </p>
           }
         />

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { countFibonacciSums, fibonacciUpTo, hasConsecutive, listFibonacciSums, zeckendorf, zeckendorfWord } from '@/lib/proofs/zeckendorf';
+import { countFibonacciSums, countNonConsecutiveSums, fibonacciUpTo, hasConsecutive, listFibonacciSums, zeckendorf, zeckendorfWord } from '@/lib/proofs/zeckendorf';
 import { MAX_TROMINO_ORDER, isLTromino, tileBoard } from '@/lib/proofs/tromino';
 import { LEAF, MAX_INTERNAL, brackets, grow, internal, layout, leaves, parseBrackets, prune, type Tree } from '@/lib/proofs/binaryTrees';
 import { parseNatural } from '@/lib/proofs/naturalInput';
@@ -44,6 +44,12 @@ describe('Zeckendorf representations', () => {
       const clean = all.filter((s) => !hasConsecutive(s));
       expect(clean).toEqual([zeckendorf(B(n)).indices]);
     }
+  });
+
+  it('counts the sums without consecutive indices independently, and finds exactly one', () => {
+    for (let n = 1; n <= 2000; n++) expect(countNonConsecutiveSums(B(n)), String(n)).toBe(B(1));
+    expect(countNonConsecutiveSums(B('9'.repeat(300)))).toBe(B(1));
+    expect(countNonConsecutiveSums(B(10) ** B(299))).toBe(B(1));
   });
 
   it('counts quickly for large inputs', () => {

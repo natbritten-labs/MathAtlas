@@ -72,6 +72,13 @@ export function ErdosSzekeres() {
                 fill={i === sel ? INK.highlight : runSet.has(i) ? INK.holds : INK.text}
                 stroke={INK.background}
                 onClick={() => setPicked(i === sel ? null : i)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setPicked(i === sel ? null : i);
+                  }
+                }}
+                tabIndex={0}
                 style={{ cursor: 'pointer' }}
                 role="button"
                 aria-label={`Term ${i + 1}, value ${v}, label (${lab.inc[i]}, ${lab.dec[i]})`}
@@ -137,11 +144,13 @@ export function ErdosSzekeres() {
         <DemoCallout tone={L > 0 ? 'emerald' : undefined}>
           {!parsed.ok || L === 0 ? (
             <>Type a sequence of distinct numbers, or shuffle one.</>
+          ) : L === 1 ? (
+            <>One term, with label (1, 1): it is a monotone run of length 1 on its own. Add more terms to see the labels spread out.</>
           ) : sel !== null ? (
             <>
               Term {sel + 1} (value {seq[sel]}) has label ({lab.inc[sel]}, {lab.dec[sel]}): the longest increasing subsequence ending there has {lab.inc[sel]} term
-              {lab.inc[sel] === 1 ? '' : 's'} (teal line), the longest decreasing one {lab.dec[sel]} (amber line). Any earlier term smaller than it would give a longer
-              increasing run, any larger one a longer decreasing run, so no two terms share a label.
+              {lab.inc[sel] === 1 ? '' : 's'} (teal line), the longest decreasing one {lab.dec[sel]} (amber line). Every earlier term smaller than it has a smaller first label, since this
+              term extends its increasing run, and every earlier larger term has a smaller second label. So no two terms share a label.
             </>
           ) : L > 1 && L === longest * longest ? (
             <>

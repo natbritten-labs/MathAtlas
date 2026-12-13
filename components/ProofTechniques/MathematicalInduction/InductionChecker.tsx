@@ -173,7 +173,8 @@ export function InductionChecker() {
           ) : check.baseHolds ? (
             <>
               The base case holds{check.firstFailure !== null ? ` but the formula breaks at n = ${check.firstFailure}` : ''}: the step fails, so nothing carries P from one n to
-              the next. Checking a few cases would not have caught every such formula; the symbolic step does. {note ?? ''}
+              the next.{check.stepZeros.length ? ' The step happens to hold at a few k, which is why the first rows of the table agree; it is not an identity, so it proves nothing.' : ''}{' '}
+              {note ?? ''}
             </>
           ) : (
             <>Neither the base case nor the step holds. Compare the two columns of the table to find a better formula for the total.</>
