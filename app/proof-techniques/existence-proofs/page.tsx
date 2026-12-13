@@ -43,7 +43,7 @@ export default function ExistenceProofsPage() {
           description={
             <p>
               Are there irrational numbers a and b with aᵇ rational? A short proof says yes without deciding which of two pairs works. Follow both cases, then switch on the
-              transcendence theorems and see which case is real. The second view is a family of numbers where every question can be settled; the third is a constructive answer.
+              transcendence theorems and see which case is real. The second view is a family of numbers where every question can be settled once those theorems are allowed; the third is a constructive answer.
             </p>
           }
         />
@@ -186,7 +186,7 @@ export default function ExistenceProofsPage() {
             construction; for large n, sampling cannot certify anything without counting cliques in a huge graph. The upper bound R(k, k) ≤ C(2k − 2, k − 1) &lt; 4<sup>k</sup> goes back
             to Erdős and Szekeres in 1935; in March 2023 Campos, Griffiths, Morris and Sahasrabudhe lowered the base below 4 for the first time. See{' '}
             <ModuleLink href="/ramsey-theory/probabilistic-method">Ramsey Theory: The Probabilistic Method</ModuleLink> and{' '}
-            <ModuleLink href="/ramsey-theory/breaking-four-to-the-k">Ramsey Theory: Breaking Four to the k</ModuleLink>, and{' '}
+            <ModuleLink href="/ramsey-theory/breaking-four-to-the-k">Ramsey Theory: Breaking 4<sup>k</sup></ModuleLink>, and{' '}
             <ModuleLink href="/probability">Probability</ModuleLink> for expectation.
           </p>
         </DeepDive>

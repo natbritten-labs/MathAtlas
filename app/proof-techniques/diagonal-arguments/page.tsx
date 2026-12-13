@@ -66,7 +66,7 @@ export default function DiagonalArgumentsPage() {
             Georg Cantor first proved that the real numbers cannot be listed in 1874, in a paper whose stated subject was that the algebraic numbers can be listed. That proof used nested
             intervals, not a diagonal. The diagonal argument came in 1891, in “Über eine elementare Frage der Mannigfaltigkeitslehre” (Jahresbericht der Deutschen
             Mathematiker-Vereinigung). Cantor worked with sequences of two letters, m and w, rather than digits, and in the same paper he applied the idea to show that the functions from
-            a set to {'{'}0, 1{'}'} always outnumber its elements, which is the theorem in the next section.
+            a set to {'{'}0, 1{'}'} always outnumber its elements: Cantor’s theorem, run in “More Subsets than Elements” on this page.
           </p>
           <p>
             To apply the argument to real numbers, list them by decimal expansions. The danger is that one number can have two expansions, 0.4999… = 0.5000…, so a D that differs from
@@ -112,9 +112,9 @@ export default function DiagonalArgumentsPage() {
           </p>
           <p>
             The finite check in the demo is honest but limited: for |A| = 4 it confirms all 65,536 maps, and for |A| = 5 all 33,554,432, but the proof covers every set, infinite ones
-            included, by one line of reasoning. Applied repeatedly it gives an endless ladder of infinities, ℕ, 𝒫(ℕ), 𝒫(𝒫(ℕ)), … . In 1969 F. William Lawvere showed that Cantor’s
-            theorem, Russell’s paradox, Gödel’s incompleteness theorem and Turing’s halting theorem are all instances of a single fixed-point theorem in category theory (“Diagonal
-            arguments and cartesian closed categories”).
+            included, by one line of reasoning. Applied repeatedly it gives an endless ladder of infinities, ℕ, 𝒫(ℕ), 𝒫(𝒫(ℕ)), … . In 1969 F. William Lawvere showed that the
+            arguments of Cantor, Russell, Gödel and Tarski are instances of a single fixed-point theorem in category theory (“Diagonal arguments and cartesian closed
+            categories”), and Turing’s halting argument fits the same pattern.
           </p>
         </DeepDive>
       </section>
@@ -148,7 +148,7 @@ export default function DiagonalArgumentsPage() {
             name “halting problem” and the version above came later. Alonzo Church reached the same negative answer to Hilbert’s Entscheidungsproblem the same year with the λ-calculus.
             The table in the demo is exactly Cantor’s, with programs as rows and the diagonal flipped; the program D plays the part of the missing sequence. Kurt Gödel’s 1931
             incompleteness proof builds a sentence that says of itself that it is unprovable, another diagonal construction; see{' '}
-            <ModuleLink href="/logic/incompleteness">Logic: Incompleteness</ModuleLink>.
+            <ModuleLink href="/logic/incompleteness">Logic: Gödel &amp; Incompleteness</ModuleLink>.
           </p>
           <p>
             Program P₅ in the table halts exactly when it finds an even number from its starting point on that is not a sum of two primes. A halting decider would settle Goldbach’s

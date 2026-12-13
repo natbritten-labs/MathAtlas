@@ -163,7 +163,7 @@ export function CantorDiagonal() {
           onValueChange={(v) => {
             setRows(randomRows(v, base, seed));
             setAdded(0);
-    setLastEdit(null);
+            setLastEdit(null);
           }}
         />
         <div className="flex flex-wrap gap-2">
@@ -172,7 +172,7 @@ export function CantorDiagonal() {
               setSeed((s) => s + 1);
               setRows(randomRows(n, base, seed + 1));
               setAdded(0);
-    setLastEdit(null);
+              setLastEdit(null);
             }}
           >
             Random list
@@ -181,7 +181,7 @@ export function CantorDiagonal() {
             onClick={() => {
               setRows(trapRows(n, base));
               setAdded(0);
-    setLastEdit(null);
+              setLastEdit(null);
             }}
           >
             The 0.4999… list

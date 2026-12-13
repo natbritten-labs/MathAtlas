@@ -6,7 +6,7 @@ import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/
 import { DeepDive } from '@/components/shared/DeepDive';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
-import { Formula, TheoremProof } from '@/components/ProofTechniques/shared/Proof';
+import { TheoremProof } from '@/components/ProofTechniques/shared/Proof';
 import { FalseDerivation } from '@/components/ProofTechniques/WhenProofsGoWrong/FalseDerivation';
 import { OneWaySteps } from '@/components/ProofTechniques/WhenProofsGoWrong/OneWaySteps';
 import { MissingSquare } from '@/components/ProofTechniques/WhenProofsGoWrong/MissingSquare';
@@ -152,7 +152,7 @@ export default function WhenProofsGoWrongPage() {
             becomes even harder to see while the missing square stays the same size. The same trick turns an 8 × 8 square into a 5 × 13 rectangle: 64 = 65.
           </p>
           <p>
-            Martin Gardner credited the puzzle to Paul Curry, an amateur magician in New York, and discussed it as “Curry’s paradox” in <em>Mathematics, Magic and Mystery</em> (1956).
+            Martin Gardner credited the puzzle to Paul Curry, an amateur magician in New York, and discussed it in <em>Mathematics, Magic and Mystery</em> (1956).
             Pictures can be part of a proof, but only for facts that the picture’s construction guarantees. A line that looks straight is not a fact.
           </p>
         </DeepDive>
@@ -190,7 +190,7 @@ export default function WhenProofsGoWrongPage() {
             If it does contain v₃, a path from v₁ to v₃ in colours 1 and 3, together with v, forms a closed curve in the plane with v₂ on one side and v₄ on the other. A chain in colours
             2 and 4 cannot cross it, so the 2–4 chain through v₂ does not contain v₄. Swap 2 and 4 on that chain: v₂ becomes 4 and colour 2 is free for v.
           </p>
-          <Formula>In both cases v can be coloured, completing the induction.</Formula>
+          <p>In both cases v can be coloured, completing the induction.</p>
         </TheoremProof>
         <DeepDive title="Kempe, Heawood, and why one swap is safe and two are not" accentColor="teal">
           <p>
@@ -203,13 +203,13 @@ export default function WhenProofsGoWrongPage() {
             The five-colour proof needs only one swap. Kempe’s four-colour argument, for a vertex whose five neighbours use colours A, B, C, D, B, needs two: it shows that each swap alone
             is safe, then makes both. The two chains it swaps can lie next to each other, and in the demo a vertex recoloured by one swap ends up beside a vertex recoloured by the other,
             in the same colour. Made one after the other instead, the first swap can destroy the very chain that made the second safe. Errera’s 17-vertex graph is from Alfred Errera’s
-            1921 thesis; smaller examples are the 9-vertex graphs of Rudolf and Gerda Fritsch (in their 1998 book <em>The Four-Color Theorem</em>) and of Alexander Soifer, which Ellen
-            Gethner and William Springer showed in 2003 to be the smallest possible.
+            1921 thesis; smaller examples are the 9-vertex graph of Rudolf and Gerda Fritsch (from their 1998 book <em>The Four-Color Theorem</em>) and Alexander Soifer’s graph, which
+            is the Fritsch graph with one edge removed.
           </p>
           <p>
             Kempe’s idea survived the error. Kempe chains are the main tool in the reducibility arguments of Appel and Haken’s 1976 proof and of the 1997 proof by Robertson, Sanders,
-            Seymour and Thomas; see <ModuleLink href="/four-color-theorem/kempe-chains">Four Color Theorem: Kempe Chains</ModuleLink> and{' '}
-            <ModuleLink href="/four-color-theorem/computer-assisted-proof">Four Color Theorem: Computer-Assisted Proof</ModuleLink>, and{' '}
+            Seymour and Thomas; see <ModuleLink href="/four-color-theorem/kempe-chains">Four Color Theorem: Kempe Chains &amp; Early Proof Attempts</ModuleLink> and{' '}
+            <ModuleLink href="/four-color-theorem/computer-assisted-proof">Four Color Theorem: The Computer-Assisted Proof</ModuleLink>, and{' '}
             <Link href="/proof-techniques/proofs-and-computers" className={LINK}>
               Proofs and Computers
             </Link>{' '}

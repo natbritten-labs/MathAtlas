@@ -143,6 +143,7 @@ export function PowerSetDiagonal() {
             setN(v);
             setF(randomMap(v, seed));
             setForced(null);
+            setRunKey(0);
           }}
         />
         <div className="flex flex-wrap gap-2">
@@ -162,9 +163,13 @@ export function PowerSetDiagonal() {
           >
             Random map
           </ActionButton>
-          <ActionButton primary disabled={checking} onClick={() => setRunKey((k) => k + 1)}>
-            Check every map for |A| = {n}
-          </ActionButton>
+          {checking ? (
+            <ActionButton onClick={() => setRunKey(0)}>Stop the check</ActionButton>
+          ) : (
+            <ActionButton primary onClick={() => setRunKey((k) => k + 1)}>
+              Check every map for |A| = {n}
+            </ActionButton>
+          )}
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <DemoStat value={set(d)} label={mode === 'russell' ? 'R, the sets not members of themselves' : 'D, the diagonal set'} />
@@ -196,8 +201,8 @@ export function PowerSetDiagonal() {
             : ''}
         </DemoCallout>
         <DemoNote>
-          A has {n} element{n === 1 ? '' : 's'} and {2 ** n} subsets. The full check visits all (2<sup>{n}</sup>)<sup>{n}</sup> maps in chunks; for |A| = 5 that is 33,554,432 maps and
-          takes a few seconds.
+          A has {n} element{n === 1 ? '' : 's'} and {2 ** n} subsets. The full check visits all (2<sup>{n}</sup>)<sup>{n}</sup> maps in chunks; for |A| = 5 that is 33,554,432 maps, and
+          the check can be stopped at any time.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

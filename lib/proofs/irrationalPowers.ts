@@ -10,8 +10,8 @@
  *    lowest terms then 2ᵐvⁿ = uⁿ, and comparing powers of 2 forces n | m.
  *  - y ≠ 0: the exponent is a real quadratic irrational. Then 2^(x + y√2) is transcendental, so
  *    irrational: Kuzmin (1930) for real quadratic exponents, Gelfond and Schneider (1934) for
- *    every irrational algebraic exponent. Without those theorems the question is open, and the
- *    demo says “not known” in its elementary mode.
+ *    every irrational algebraic exponent. No elementary proof is known, so in its elementary
+ *    mode the demo says “not known”.
  *
  * b = r + s√2 is irrational exactly when s ≠ 0, because √2 is irrational.
  */
@@ -86,7 +86,7 @@ function powerOfTwoStatus(e: QuadSurd, knowledge: Knowledge): Verdict {
     return { status: 'irrational', reason: `2^${fracText(e.x)} is irrational: a fractional power of 2 (unique factorisation)` };
   }
   if (knowledge === 'transcendence') return { status: 'irrational', reason: 'transcendental by Kuzmin (1930) and Gelfond–Schneider (1934)' };
-  return { status: 'not known', reason: 'an irrational exponent: elementary methods cannot decide this' };
+  return { status: 'not known', reason: 'an irrational exponent: no elementary proof is known either way' };
 }
 
 /** Is r + s√2 rational? Always decidable: exactly when s = 0. */

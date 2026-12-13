@@ -211,7 +211,7 @@ export function IrrationalPowers() {
               xKnown ? (
                 <>Case 1 assumes x is rational. With Gelfond–Schneider we know x is transcendental, so this case never happens; the proof did not need to know that.</>
               ) : (
-                <>Case 1: if x is rational, then a = b = √2 already works, because √2 is irrational. Nothing elementary tells us whether this case is the real one.</>
+                <>Case 1: if x is rational, then a = b = √2 already works, because √2 is irrational. No elementary argument is known that decides whether this case is the real one.</>
               )
             ) : (
               <>
@@ -219,7 +219,7 @@ export function IrrationalPowers() {
                 {xKnown ? (
                   <>This is the case that holds: x is transcendental, so the witness is a = √2^√2, b = √2.</>
                 ) : (
-                  <>Elementary means do not tell us x is irrational, so we cannot point to this pair either. Switch on the transcendence theorems to settle it.</>
+                  <>No elementary argument is known to show that x is irrational, so we cannot point to this pair either. Switch on the transcendence theorems to settle it.</>
                 )}
               </>
             )

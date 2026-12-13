@@ -120,8 +120,8 @@ export default function InvariantsPage() {
             dominoes along it. The lesson’s tests check all 32 × 32 = 1,024 such boards.
           </p>
           <p>
-            In general, equal colour counts are necessary but not sufficient, as the “Balanced but stuck” board shows. The exact condition is Philip Hall’s marriage theorem
-            (1935): a tiling exists exactly when every set of squares of one colour has at least as many neighbours of the other colour. The search in the demo is a bipartite
+            In general, equal colour counts are necessary but not sufficient, as the “Balanced but stuck” board shows. The exact condition comes from Philip Hall’s marriage theorem
+            (1935): a tiling exists exactly when the colours balance and every set of dark squares has at least as many light neighbours. The search in the demo is a bipartite
             matching, and when it fails it returns a set that breaks Hall’s condition: those are the rose squares, and their neighbours the amber ones.
           </p>
         </DeepDive>
@@ -156,14 +156,15 @@ export default function InvariantsPage() {
           <p>
             Douglas Hofstadter opened Gödel, Escher, Bach (1979) with this puzzle. Inside the system one can only apply rules, and a search that never finds MU proves nothing: it
             might simply not have looked far enough. The invariant is an argument about the system, made from outside it, and it settles the question for strings of every length.
-            That is the demo’s lesson too: the search reaches thousands of strings and never MU, but only the remainder mod 3 proves it never will.
+            That is the demo’s lesson too: the search reaches hundreds of strings and never MU, but only the remainder mod 3 proves it never will.
           </p>
           <p>
             The induction above is a soundness argument in miniature: every rule preserves a property that the starting string has, so every derived string has it. The same
             shape of argument shows that a logical proof system proves only true statements. See{' '}
             <ModuleLink href="/logic/soundness-completeness">Logic: Soundness &amp; Completeness</ModuleLink> and{' '}
-            <ModuleLink href="/logic/incompleteness">Incompleteness</ModuleLink>. Note what the invariant cannot do: for a target whose I-count is not a multiple of 3 it is silent,
-            and reaching such a target needs a route, found by hand or by search.
+            <ModuleLink href="/logic/incompleteness">Gödel &amp; Incompleteness</ModuleLink>. Note what the invariant cannot do: for a target whose I-count is not a multiple of 3 it is silent,
+            and reaching such a target needs a route. In fact every string made of M followed by I’s and U’s whose I-count is not a multiple of 3 can be derived from MI, so here the
+            invariant is the whole story, as it was for the 15-puzzle; but proving that takes a construction, not an invariant.
           </p>
         </DeepDive>
       </section>

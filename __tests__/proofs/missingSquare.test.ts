@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CURRY, CURRY_PIECES, buildPuzzle, doubledArea, fibonacci, fibonacciPuzzle, placedCells } from '@/lib/proofs/missingSquare';
+import { CURRY, CURRY_PIECES, buildPuzzle, doubledArea, fibonacci, fibonacciPuzzle, largerFigure, placedCells } from '@/lib/proofs/missingSquare';
 
 describe('Curry’s triangle', () => {
   it('has slopes 3/8, 2/5 and 5/13', () => {
@@ -52,6 +52,18 @@ describe('the Fibonacci family', () => {
       expect(Math.abs(p.fillerA - p.fillerB)).toBe(1);
       expect(p.doubledSliverA).toBe(1);
       expect(p.doubledSliverB).toBe(1);
+    }
+  });
+
+  it('the extra room is in figure B for even k and figure A for odd k, matching the filler counts', () => {
+    expect(largerFigure(CURRY)).toBe('B');
+    expect(largerFigure(fibonacciPuzzle(7))).toBe('A');
+    for (let k = 5; k <= 10; k++) {
+      const p = fibonacciPuzzle(k);
+      const extra = p.fillerB - p.fillerA;
+      expect(largerFigure(p)).toBe(k % 2 === 0 ? 'B' : 'A');
+      expect(largerFigure(p)).toBe(extra > 0 ? 'B' : 'A');
+      expect(p.figureB.doubledOutline - p.figureA.doubledOutline).toBe(2 * extra);
     }
   });
 

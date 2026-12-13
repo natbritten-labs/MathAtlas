@@ -64,6 +64,11 @@ describe('When proofs go wrong demos', () => {
     expect(container.textContent).toMatch(/Together they make the 1 square that moved/);
     fireEvent.click(screen.getByRole('radio', { name: 'Fibonacci sizes' }));
     expect(container.textContent).toMatch(/13 × 5 triangle and 8 × 3 triangle|13 × 5 and 8 × 3/);
+    // k = 7: the 13 × 5 triangle has the steeper slope, so figure A, not B, has the extra room.
+    expect(container.textContent).toMatch(/Figure B’s edge sags below the diagonal/);
+    fireEvent.click(screen.getByRole('button', { name: 'Shade the gap' }));
+    fireEvent.change(screen.getByLabelText('Magnifier zoom'), { target: { value: '1' } });
+    expect(container.textContent).toMatch(/figure A has room for 1 more filler square/);
     expectFinite(container);
   });
 

@@ -168,6 +168,15 @@ export function placedCells(piece: { cells: Point[] }, offset: Point): Point[] {
   return piece.cells.map(([x, y]) => [x + offset[0], y + offset[1]] as Point);
 }
 
+/**
+ * The arrangement whose outline encloses more: the one whose bend lies above the true diagonal.
+ * In Curry's puzzle that is B (33 against 32); with the two triangles' slopes the other way round
+ * it is A.
+ */
+export function largerFigure(p: Puzzle): 'A' | 'B' {
+  return p.figureB.doubledOutline > p.figureA.doubledOutline ? 'B' : 'A';
+}
+
 /** Consecutive Fibonacci numbers F(k) with F(1) = F(2) = 1. */
 export function fibonacci(k: number): number {
   let [x, y] = [0, 1];

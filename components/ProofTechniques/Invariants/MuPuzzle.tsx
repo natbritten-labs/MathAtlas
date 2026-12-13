@@ -138,7 +138,7 @@ export function MuPuzzle() {
               {searched
                 ? searched.seen.has(t)
                   ? `The search found it, without passing through any string longer than ${searched.maxLength}.`
-                  : `The search, keeping every string to ${searched.maxLength} letters, did not reach it; a longer detour may still get there. An invariant can prove a string unreachable, never reachable.`
+                  : `The search, keeping every string to ${searched.maxLength} letters, did not reach it. A longer detour does: every M-string whose I-count is not a multiple of 3 can be derived, but showing that takes a construction. An invariant can prove a string unreachable, never reachable.`
                 : 'Run the search to look for a route.'}
             </>
           )}

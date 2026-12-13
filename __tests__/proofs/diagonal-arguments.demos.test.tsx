@@ -49,6 +49,19 @@ describe('Diagonal arguments demos', () => {
     expectFinite(container);
   }, 30_000);
 
+  it('the 33-million-map check can be stopped, and a new set size never starts one by itself', async () => {
+    const { container } = render(<PowerSetDiagonal />);
+    fireEvent.change(screen.getByLabelText('Size of A'), { target: { value: '5' } });
+    fireEvent.click(button('Check every map for |A| = 5'));
+    fireEvent.click(await screen.findByRole('button', { name: 'Stop the check' }));
+    expect(button('Check every map for |A| = 5')).toBeTruthy();
+    expect(container.textContent).not.toMatch(/maps checked of/);
+    fireEvent.click(button('Check every map for |A| = 5'));
+    fireEvent.change(screen.getByLabelText('Size of A'), { target: { value: '4' } });
+    expect(screen.queryByRole('button', { name: 'Stop the check' })).toBeNull();
+    expect(container.textContent).not.toMatch(/maps checked of/);
+  });
+
   it('differs from every program and contradicts any decider', () => {
     const { container } = render(<HaltingTable />);
     expect(container.textContent).toMatch(/P₀ on 0 is claimed H, so D loops on 0/);

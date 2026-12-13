@@ -153,7 +153,7 @@ export function FifteenPuzzle() {
           ) : inv ? (
             <>
               The invariant is odd here and even for the solved puzzle. Every slide preserves it, so this position cannot be solved however long you try. That is what Johnson
-              proved in 1879, and why the 14–15 position could never be won.
+              proved in 1879, and why the {last - 1}–{last} position can never be won.
             </>
           ) : (
             <>Even invariant, the same as the solved puzzle. Slide tiles next to the blank: each slide flips both parities at once.</>

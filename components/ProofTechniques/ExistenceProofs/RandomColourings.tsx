@@ -108,8 +108,26 @@ export function RandomColourings() {
       </div>
       <DemoControls>
         <div className="grid gap-3 sm:grid-cols-2">
-          <LabeledSlider label="k, the clique size" min={3} max={MAX_SAMPLE_K} value={k} onValueChange={setK} />
-          <LabeledSlider label="n, the number of vertices" min={3} max={MAX_SAMPLE_N} value={n} onValueChange={setN} />
+          <LabeledSlider
+            label="k, the clique size"
+            min={3}
+            max={MAX_SAMPLE_K}
+            value={k}
+            onValueChange={(v) => {
+              setK(v);
+              setRun(null);
+            }}
+          />
+          <LabeledSlider
+            label="n, the number of vertices"
+            min={3}
+            max={MAX_SAMPLE_N}
+            value={n}
+            onValueChange={(v) => {
+              setN(v);
+              setRun(null);
+            }}
+          />
         </div>
         <OptionGroup
           aria-label="Samples"
@@ -118,7 +136,10 @@ export function RandomColourings() {
             { value: 2000, label: '2,000 colourings' },
           ]}
           value={samples}
-          onValueChange={setSamples}
+          onValueChange={(v) => {
+            setSamples(v);
+            setRun(null);
+          }}
         />
         <div className="flex flex-wrap gap-2">
           <ActionButton primary disabled={working} onClick={() => setRun((r) => ({ n, k, samples, key: (r?.key ?? 0) + 1 }))}>
@@ -138,7 +159,7 @@ export function RandomColourings() {
               a colouring in hand.{' '}
               {current && !working && freeShare !== null && markov !== null ? (
                 <>
-                  Of the colourings drawn, {(freeShare * 100).toFixed(1)}% have none, consistent with the guarantee of at least {(markov * 100).toFixed(1)}% (one minus E).
+                  Of the colourings drawn, {(freeShare * 100).toFixed(1)}% have none. Among all colourings the argument guarantees at least {(markov * 100).toFixed(1)}% (one minus E); a sample can fall a little short by chance.
                   {current.firstFree ? ' The first one found is a construction, but the argument never needed it.' : ''}
                 </>
               ) : (

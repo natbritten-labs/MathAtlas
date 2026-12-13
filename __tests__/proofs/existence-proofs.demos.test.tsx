@@ -72,7 +72,10 @@ describe('Existence proofs demos', () => {
     expect(container.textContent).toMatch(/15\/32/);
     expect(container.textContent).toMatch(/R\(4, 4\) > 6/);
     fireEvent.click(button('Draw random colourings'));
-    expect(await screen.findByText(/consistent with the guarantee of at least 53\.1%/, undefined, { timeout: 10_000 })).toBeTruthy();
+    expect(await screen.findByText(/the argument guarantees at least 53\.1%/, undefined, { timeout: 10_000 })).toBeTruthy();
+    // Moving a slider cancels the run, so no stale sample sits beside the new E.
+    fireEvent.change(screen.getByLabelText('n, the number of vertices'), { target: { value: '7' } });
+    expect(container.textContent).not.toMatch(/Sample mean over/);
     fireEvent.change(screen.getByLabelText('k, the clique size'), { target: { value: '8' } });
     fireEvent.change(screen.getByLabelText('n, the number of vertices'), { target: { value: '30' } });
     fireEvent.click(button('Draw random colourings'));

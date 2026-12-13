@@ -2,7 +2,7 @@
 
 import React, { useId, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
-import { CURRY_PIECES, buildPuzzle, fibonacciPuzzle, placedCells, type Figure, type Point, type Puzzle } from '@/lib/proofs/missingSquare';
+import { CURRY_PIECES, buildPuzzle, fibonacciPuzzle, largerFigure, placedCells, type Figure, type Point, type Puzzle } from '@/lib/proofs/missingSquare';
 import { INK, colourOf } from '../shared/palette';
 
 /**
@@ -120,6 +120,10 @@ export function MissingSquare() {
 
   const nearBend = Math.abs(focus / 100 - puzzle.a / puzzle.width) < 0.06 || Math.abs(focus / 100 - puzzle.c / puzzle.width) < 0.06;
   const diff = puzzle.fillerB - puzzle.fillerA;
+  // Which arrangement has the extra room: B in Curry's puzzle, but A for odd Fibonacci indices.
+  const bigger = largerFigure(puzzle);
+  const smaller = bigger === 'A' ? 'B' : 'A';
+  const sliverOf = (w: 'A' | 'B') => half(w === 'A' ? puzzle.doubledSliverA : puzzle.doubledSliverB);
 
   return (
     <DemoFrame>
@@ -157,8 +161,8 @@ export function MissingSquare() {
         <DemoCallout tone={showSliver || (zoom >= 8 && nearBend) ? 'rose' : undefined}>
           {showSliver ? (
             <>
-              The rose slivers are what the eye misses. Figure A’s edge sags below the diagonal by a thin triangle of area {half(puzzle.doubledSliverA)}; figure B’s bulges above by{' '}
-              {half(puzzle.doubledSliverB)}. Together they make the {Math.abs(diff)} square{Math.abs(diff) === 1 ? '' : 's'} that moved. Neither figure is the {puzzle.width} × {puzzle.height}{' '}
+              The rose slivers are what the eye misses. Figure {smaller}’s edge sags below the diagonal by a thin triangle of area {sliverOf(smaller)}; figure {bigger}’s bulges above by{' '}
+              {sliverOf(bigger)}. Together they make the {Math.abs(diff)} square{Math.abs(diff) === 1 ? '' : 's'} that moved. Neither figure is the {puzzle.width} × {puzzle.height}{' '}
               triangle, so the “proof” that rearranging pieces changes their area assumed a fact about the picture that was never checked.
             </>
           ) : zoom >= 8 && nearBend ? (
@@ -170,7 +174,7 @@ export function MissingSquare() {
             <>Move the magnifier to where the two triangles meet, {Math.round((puzzle.a / puzzle.width) * 100)}% of the way along in figure A and {Math.round((puzzle.c / puzzle.width) * 100)}% in figure B.</>
           ) : (
             <>
-              Both outlines look like the same triangle, {puzzle.width} wide and {puzzle.height} tall, made of the same pieces, yet figure B has room for{' '}
+              Both outlines look like the same triangle, {puzzle.width} wide and {puzzle.height} tall, made of the same pieces, yet figure {bigger} has room for{' '}
               {curry ? 'an empty square' : `${Math.abs(diff)} more filler square${Math.abs(diff) === 1 ? '' : 's'}`}. The argument “same pieces, same shape, so same area” has a broken step:
               find it with the magnifier.
             </>
