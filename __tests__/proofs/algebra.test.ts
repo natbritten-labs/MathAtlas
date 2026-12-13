@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { content, divideOut, equal, evaluatePoly, formatDivided, formatPoly, parsePoly, residueCheck, substitute, type Poly } from '@/lib/proofs/algebra';
+import { content, divideOut, equal, evaluatePoly, formatDivided, formatPoly, parsePoly, reduceModPrime, residueCheck, substitute, type Poly } from '@/lib/proofs/algebra';
 
 const ZERO = BigInt(0);
 const TWO = BigInt(2);
@@ -50,5 +50,29 @@ describe('Integer polynomials', () => {
     // Agrees with direct evaluation on many integers.
     for (let n = -BigInt(50); n <= BigInt(50); n++) expect(evaluatePoly(P('n⁵ − n'), { n }) % BigInt(30)).toBe(ZERO);
     expect(residueCheck(P('a + b + c + d'), 100).complete).toBe(false);
+  });
+
+  it('caps the residue enumeration and decides the rest by Fermat reduction', () => {
+    const letters = 'abcdefghijkl'.split('');
+    const sum = P(`(${letters.join(' + ')})^2`);
+    const squares = P(letters.map((v) => `${v}^2`).join(' + '));
+    const diff = substitute(sum, {});
+    const d = new Map(diff);
+    for (const [k, c] of squares) d.set(k, (d.get(k) ?? ZERO) - c);
+    for (const [k, c] of d) if (c === ZERO) d.delete(k);
+    // 2¹² classes × 66 terms is over the work cap, so enumeration declines …
+    expect(residueCheck(d, 2).complete).toBe(false);
+    // … and reduction decides: the cross terms 2xy vanish mod 2, but not mod 3.
+    expect(reduceModPrime(d, 2)!.size).toBe(0);
+    expect(reduceModPrime(d, 3)!.size).toBeGreaterThan(0);
+    // x^p ≡ x: n² − n and n³ − n vanish mod 2 and mod 3 although their coefficients do not.
+    expect(reduceModPrime(P('n² − n'), 2)!.size).toBe(0);
+    expect(reduceModPrime(P('n³ − n'), 3)!.size).toBe(0);
+    expect(formatPoly(reduceModPrime(P('n² + 1'), 3)!)).toBe('n² + 1');
+    expect(reduceModPrime(P('n'), 4)).toBeNull();
+    // Agrees with enumeration wherever enumeration is possible.
+    for (const s of ['a²b − ab²', 'a³ + b³ − (a + b)³', 'n⁴ − n²', 'ab + 1', 'a⁵ − a']) {
+      for (const q of [2, 3]) expect(reduceModPrime(P(s), q)!.size === 0).toBe(residueCheck(P(s), q).counterexample === null);
+    }
   });
 });

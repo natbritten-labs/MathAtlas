@@ -191,8 +191,9 @@ export interface ResidueCheck {
   counterexample: Record<string, number> | null;
 }
 
-/** Residue classes checked at most. */
+/** Residue classes checked at most, and term evaluations (cases × terms) at most, per check. */
 const MAX_RESIDUE_CASES = 100_000;
+const MAX_RESIDUE_WORK = 200_000;
 
 /**
  * Check p mod d on every assignment of residues 0, …, d − 1 to the variables. Since p has integer
@@ -202,7 +203,7 @@ export function residueCheck(p: Poly, d: number): ResidueCheck {
   const vars = variablesOf(p);
   const D = BigInt(d);
   const total = d ** vars.length;
-  if (d < 1 || !Number.isInteger(d) || total > MAX_RESIDUE_CASES) return { complete: false, cases: 0, remainders: [], counterexample: null };
+  if (d < 1 || !Number.isInteger(d) || total > MAX_RESIDUE_CASES || total * Math.max(1, p.size) > MAX_RESIDUE_WORK) return { complete: false, cases: 0, remainders: [], counterexample: null };
   const seen = new Set<number>();
   let counterexample: Record<string, number> | null = null;
   for (let idx = 0; idx < total; idx++) {
@@ -217,6 +218,27 @@ export function residueCheck(p: Poly, d: number): ResidueCheck {
     if (r !== 0 && !counterexample) counterexample = Object.fromEntries(vars.map((v) => [v, Number(values[v])]));
   }
   return { complete: true, cases: total, remainders: [...seen].sort((a, b) => a - b), counterexample };
+}
+
+/**
+ * p reduced modulo a prime q as a function on the integers: coefficients taken mod q, and each
+ * power xᵉ (e ≥ 1) lowered to x^(1 + (e − 1) mod (q − 1)), since x^q ≡ x (mod q) for every integer x
+ * (Fermat’s little theorem). Reduced polynomials with every exponent below q are distinct as
+ * functions on residues, so p ≡ 0 (mod q) for all integer values exactly when the result is the
+ * zero polynomial. This decides the question however many letters p has, without enumerating
+ * residue classes. Returns null if q is not a prime below 1000.
+ */
+export function reduceModPrime(p: Poly, q: number): Poly | null {
+  if (!Number.isInteger(q) || q < 2 || q > 1000) return null;
+  for (let k = 2; k * k <= q; k++) if (q % k === 0) return null;
+  const Q = BigInt(q);
+  const out: Poly = new Map();
+  for (const [key, c] of p) {
+    const reducedKey = makeKey(parseKey(key).map(([v, e]) => [v, 1 + ((e - 1) % (q - 1))]));
+    out.set(reducedKey, ((out.get(reducedKey) ?? ZERO) + c) % Q);
+  }
+  for (const [k, c] of out) if (((c % Q) + Q) % Q === ZERO) out.delete(k);
+  return out;
 }
 
 // ---------------------------------------------------------------------------------------------

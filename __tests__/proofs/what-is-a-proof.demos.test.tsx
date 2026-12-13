@@ -39,8 +39,12 @@ describe('What Is a Proof? demos', () => {
     await act(async () => {
       await new Promise((r) => setTimeout(r, 400));
     });
-    expect(container.textContent).toMatch(/10,000,000/);
+    // Only the short run to 10⁶ starts by itself.
+    expect(container.textContent).toMatch(/1,000,000/);
+    expect(container.textContent).not.toMatch(/10,000,000/);
     expect(container.textContent).toMatch(/never rises above it/);
+    // L(1) = 1 is not a counterexample, so nothing on the chart is rose before n = 906,150,257.
+    expect(container.querySelector('svg rect[fill="#fb7185"]')).toBeNull();
     driveOptions(container, false);
     fireEvent.click(screen.getByRole('radio', { name: 'Mertens: |M(n)| < √n' }));
     expect(container.textContent).toMatch(/Odlyzko/);

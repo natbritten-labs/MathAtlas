@@ -56,4 +56,15 @@ describe('The direct-proof checker', () => {
     const junk = checkProof(t, [...base, typedLine('1/0', 0)]);
     expect(junk.lines[3].status).toBe('error');
   });
+
+  it('rejects, without throwing, a typed line that outgrows the limits once definitions are substituted', () => {
+    const t = findTheorem('odd-product');
+    const base = lines(t.id, ['assume', 'def']);
+    for (const text of ['(mn)^20', '(m + n)^30']) {
+      const r = checkProof(t, [...base, typedLine(text, 0)]);
+      expect(r.lines[2].status).toBe('error');
+      expect(r.lines[2].message).toMatch(/Too large to expand/);
+      expect(r.complete).toBe(false);
+    }
+  });
 });

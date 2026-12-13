@@ -55,6 +55,40 @@ describe('Patterns that fail', () => {
     expect(gcdPattern(GCD_FIRST_FAILURE + gcd)).toBe(gcd);
   });
 
+  it('the first gcd failure follows from the resultant, so it is the first, not just a failure', () => {
+    // Every common divisor of f(n) = n¹⁷ + 9 and g(n) = (n + 1)¹⁷ + 9 divides their resultant,
+    // the determinant of the 34 × 34 Sylvester matrix (computed exactly by Bareiss elimination).
+    const binom = (n: number, k: number) => {
+      let r = ONE;
+      for (let i = 0; i < k; i++) r = (r * BigInt(n - i)) / BigInt(i + 1);
+      return r;
+    };
+    const f = [ONE, ...Array<bigint>(16).fill(BigInt(0)), BigInt(9)];
+    const g = Array.from({ length: 18 }, (_, i) => binom(17, 17 - i) + (i === 17 ? BigInt(9) : BigInt(0)));
+    const N = 34;
+    const A: bigint[][] = [];
+    for (let i = 0; i < 17; i++) A.push(Array.from({ length: N }, (_, j) => (j >= i && j - i < 18 ? f[j - i] : BigInt(0))));
+    for (let i = 0; i < 17; i++) A.push(Array.from({ length: N }, (_, j) => (j >= i && j - i < 18 ? g[j - i] : BigInt(0))));
+    let sign = ONE;
+    let prev = ONE;
+    for (let k = 0; k < N - 1; k++) {
+      if (A[k][k] === BigInt(0)) {
+        const s = A.findIndex((row, i) => i > k && row[k] !== BigInt(0));
+        [A[k], A[s]] = [A[s], A[k]];
+        sign = -sign;
+      }
+      for (let i = k + 1; i < N; i++) for (let j = k + 1; j < N; j++) A[i][j] = (A[i][j] * A[k][k] - A[i][k] * A[k][j]) / prev;
+      prev = A[k][k];
+    }
+    const resultant = sign * A[N - 1][N - 1];
+    const p = BigInt('8936582237915716659950962253358945635793453256935559');
+    // The resultant is ±p, a prime, so the gcd exceeds 1 only when n is in a single residue class
+    // mod p; the stated n is below p, so it is the smallest positive n in that class.
+    expect(resultant === p || resultant === -p).toBe(true);
+    expect(GCD_FIRST_FAILURE < p).toBe(true);
+    expect(gcdPattern(GCD_FIRST_FAILURE)).toBe(p);
+  });
+
   it('caps every pattern and survives silly counts', () => {
     for (const p of PATTERNS) {
       expect(checkPattern(p.id, 1e9).length).toBe(p.maxCases);

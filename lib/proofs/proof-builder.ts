@@ -240,8 +240,15 @@ export function checkProof(theorem: BuilderTheorem, lines: ProofLine[]): ProofCh
         if (!parsed.ok) return { status: 'error', message: parsed.error };
         const unknown = variablesOf(parsed.poly).filter((v) => !known.has(v) && !(v in definitions));
         if (unknown.length) return { status: 'error', message: `The letter ${unknown[0]} has not been introduced.` };
-        const target = previous ?? (start ? normalise(start) : null);
-        const here = normalise(parsed.poly);
+        let target: Poly | null;
+        let here: Poly;
+        try {
+          target = previous ?? (start ? normalise(start) : null);
+          here = normalise(parsed.poly);
+        } catch (e) {
+          // Substituting the definitions can outgrow the polynomial limits, e.g. (mn)²⁰.
+          return { status: 'error', message: e instanceof RangeError ? `Too large to expand: ${e.message}` : 'This line could not be expanded.' };
+        }
         if (target && !equal(here, target)) {
           return {
             status: 'error',

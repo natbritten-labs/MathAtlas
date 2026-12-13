@@ -65,6 +65,13 @@ describe('Direct Proof demos', () => {
     fireEvent.change(right, { target: { value: 'n' } });
     fireEvent.click(screen.getByRole('radio', { name: 'modulo 2' }));
     expect(container.textContent).toMatch(/every remainder of every letter/);
+    // Twelve letters: too many classes to list, decided exactly by reduction instead.
+    const letters = 'abcdefghijkl'.split('');
+    fireEvent.change(left, { target: { value: `(${letters.join(' + ')})^2` } });
+    fireEvent.change(right, { target: { value: letters.map((v) => `${v}^2`).join(' + ') } });
+    expect(container.textContent).toMatch(/reducing it with Fermat/);
+    fireEvent.click(screen.getByRole('radio', { name: 'modulo 3' }));
+    expect(container.textContent).toMatch(/Not an identity/);
     expectFinite(container);
   });
 });

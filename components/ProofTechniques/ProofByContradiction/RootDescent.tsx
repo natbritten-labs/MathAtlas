@@ -146,8 +146,16 @@ export function RootDescent() {
             </>
           ) : descent.end === 'left-interval' && steps.length === 1 ? (
             <>
-              {pText}/{qText} is not between {a.toString()} and {(a + BigInt(1)).toString()}, so it is not near √{n} and the first step already fails to give a smaller positive
-              denominator. Press “Closer fraction”.
+              {steps[0].p.toString()}/{steps[0].q.toString()} is too far from √{n} for even one step. The step needs {a.toString()} &lt; p/q &lt; {(a + BigInt(1)).toString()}, so
+              that the new denominator p − {a.toString()}q is positive and smaller than q, and p/q &lt; {n}/{a.toString()}, so that the new numerator {n}q − {a.toString()}p is
+              positive. Press “Closer fraction”.
+            </>
+          ) : descent.end === 'cap' ? (
+            <>
+              After {steps.length - 1} steps, the demo’s limit, the denominator has come down from {steps[0].q.toString().length} digits to {steps[steps.length - 1].q.toString().length},
+              and it is still shrinking. It must stop eventually, since your p² − {n}q² ={' '}
+              {steps[0].gap.toString()} is not 0 and every step multiplies it by {(a * a - N).toString()}; only an exact fraction could go on forever, and no list of positive
+              integers decreases forever. Press “Simpler fraction” to watch a complete descent.
             </>
           ) : (
             <>

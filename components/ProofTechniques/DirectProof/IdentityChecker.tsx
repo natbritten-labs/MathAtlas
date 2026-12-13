@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
-import { type Poly, divideOut, evaluatePoly, formatDivided, formatPoly, parsePoly, residueCheck, sub, variablesOf } from '@/lib/proofs/algebra';
+import { type Poly, divideOut, evaluatePoly, formatDivided, formatPoly, parsePoly, reduceModPrime, residueCheck, sub, variablesOf } from '@/lib/proofs/algebra';
 import { seededRandom } from '@/lib/topology/plane-curves';
 import { INK } from '../shared/palette';
 
@@ -71,9 +71,12 @@ export function IdentityChecker() {
     const divided = modulus && !exact ? divideOut(diff, modulus) : null;
     // Modulo d, check every residue class of every letter: exact, and it also catches identities
     // such as n² ≡ n (mod 2) whose coefficients are not multiples of d.
+    // With many letters there are too many classes to list; then Fermat’s x^d ≡ x (d = 2 or 3 is
+    // prime) reduces the difference to a form that is zero exactly when it vanishes mod d.
     const residues = modulus && !exact ? residueCheck(diff, modulus) : null;
+    const reduced = modulus && !exact && !residues?.complete ? reduceModPrime(diff, modulus) : null;
     const symbolic = modulus
-      ? exact || (residues?.complete ? residues.counterexample === null : divided !== null && divided.r === ZERO)
+      ? exact || (residues?.complete ? residues.counterexample === null : reduced !== null && reduced.size === 0)
       : exact;
     return { diff, vars, agreed, counterexample, symbolic, divided, residues };
   }, [L, R, modulus]);
@@ -140,7 +143,13 @@ export function IdentityChecker() {
             <DemoStat value={`${result.agreed} / ${SAMPLES}`} label={`Random integer substitutions where left ${sameText} right`} alarming={result.agreed < SAMPLES} />
             <DemoStat
               value={result.symbolic ? 'identity' : 'not an identity'}
-              label={result.residues?.complete ? `Exact check: every remainder mod ${modulus} (${result.residues.cases} cases)` : 'Symbolic check (expand both sides)'}
+              label={
+                result.residues?.complete
+                  ? `Exact check: every remainder mod ${modulus} (${result.residues.cases} cases)`
+                  : modulus
+                    ? `Exact check: expand, then reduce with x^${modulus} ≡ x (mod ${modulus})`
+                    : 'Symbolic check (expand both sides)'
+              }
              tone={result.symbolic ? 'emerald' : undefined} alarming={!result.symbolic} />
           </div>
         )}
@@ -150,7 +159,9 @@ export function IdentityChecker() {
             <>
               {modulus && result.residues?.complete
                 ? `The two sides agree modulo ${modulus} for every remainder of every letter (${result.residues.cases} cases), and since a polynomial’s remainder depends only on the remainders of its letters, that is a proof for every integer.`
-                : 'The two sides are the same polynomial: expanding left − right gives 0. That is a proof for every integer.'} The 1,000 random substitutions agreeing is only evidence; the expansion is what settles it.
+                : modulus && !result.residues?.complete && formatPoly(result.diff) !== '0'
+                  ? `Expanded, left − right has too many letters to list every remainder, but reducing it with Fermat’s x^${modulus} ≡ x (mod ${modulus}) leaves 0, which proves the two sides agree modulo ${modulus} for every integer.`
+                  : 'The two sides are the same polynomial: expanding left − right gives 0. That is a proof for every integer.'} The 1,000 random substitutions agreeing is only evidence; the expansion is what settles it.
               {preset === 'dream' && modulus === 2 ? ' This is the “freshman’s dream”: false as an identity, true modulo 2, because the cross term 2ab is even.' : ''}
             </>
           )}

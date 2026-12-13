@@ -120,8 +120,8 @@ export function PatternBreaker() {
           )}
           {id === 'euler' && firstFailure && (
             <>
-              At n = 40 the value is 1681 = 41 × 41. In hindsight it had to fail there: put n = 40 or n = 41 and every term is a multiple of 41, so 41 divides the whole
-              value, and the same happens at every n that is 0 or 40 more than a multiple of 41. Of the first {cases.length} values, {cases.length - failures} are prime.
+              At n = 40 the value is 1681 = 41 × 41. In hindsight it had to fail there: n² + n = n(n + 1), and at n = 40 or n = 41 one of those two factors is 41, so 41
+              divides the whole value. The same happens at every n that is a multiple of 41 or one less than a multiple of 41. Of the first {cases.length} values, {cases.length - failures} are prime.
               The pattern was never a theorem; it was a run of luck with an explanation.
             </>
           )}

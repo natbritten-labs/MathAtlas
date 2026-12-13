@@ -81,12 +81,18 @@ export function StatementForms() {
             </>
           ) : (
             <>
-              Neither the statement nor its converse fails between −{radius} and {radius}. If both are true, P and Q are equivalent: “P if and only if Q”. For “n² is
-              even” and “n is even” both directions have short proofs; see{' '}
-              <Link href="/proof-techniques/proof-by-contrapositive" className="text-module hover:underline">
-                Proof by Contrapositive
-              </Link>
-              . The window cannot show this by itself.
+              Neither the statement nor its converse fails between −{radius} and {radius}. If both are true, P and Q are equivalent: “P if and only if Q”. The window
+              cannot show this by itself; it takes a proof of each direction.
+              {[pId, qId].sort().join() === 'even,square-even' && (
+                <>
+                  {' '}
+                  For “n² is even” and “n is even” both directions have short proofs; see{' '}
+                  <Link href="/proof-techniques/proof-by-contrapositive" className="text-module hover:underline">
+                    Proof by Contrapositive
+                  </Link>
+                  .
+                </>
+              )}
             </>
           )}
         </DemoCallout>

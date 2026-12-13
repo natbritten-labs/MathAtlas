@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_N, SEQUENCES, findSequence, proverAnswer, scanTail, scepticEpsilon, tailBound } from '@/lib/proofs/sequences';
+import { MAX_N, OFF_BY, SEQUENCES, claimedLimit, findSequence, proverAnswer, scanTail, scepticEpsilon, tailBound } from '@/lib/proofs/sequences';
 
 describe('The ε–N game', () => {
   it('every tail bound really bounds the tail (checked on the first 10⁶ terms and at large n)', () => {
@@ -39,6 +39,18 @@ describe('The ε–N game', () => {
     expect(proverAnswer(sign, 0, 0.5).kind).toBe('concede');
     expect(proverAnswer(sign, 0, 2)).toEqual({ kind: 'N', N: 1 });
     expect(scepticEpsilon(sign, 0, null)).toBe(0.5);
+  });
+
+  it('every wrong claim is wrong even at ε = 0.1 exactly: the prover concedes and the terms bear it out', () => {
+    for (const seq of SEQUENCES) {
+      const { c } = claimedLimit(seq, true);
+      expect(proverAnswer(seq, c, OFF_BY).kind).toBe('concede');
+      // Far out, terms at distance ≥ 0.1 from the wrong limit keep appearing.
+      for (const N of [1e3, 1e6, 1e9]) expect(scanTail(seq, c, N, OFF_BY).violation).not.toBeNull();
+    }
+    // 1/ln(n + 1) approaches 0 from above, so the wrong claim sits below the terms.
+    expect(claimedLimit(findSequence('slow'), true)).toEqual({ c: -0.1, label: '−0.1' });
+    expect(claimedLimit(findSequence('ratio'), true).label).toBe('1 + 0.1');
   });
 
   it('the slow sequence needs an astronomical N for small ε', () => {

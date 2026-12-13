@@ -68,7 +68,7 @@ function FormulaInput({ value, onChange, label }: { value: string; onChange: (v:
 
 export function TruthTableLab() {
   const [mode, setMode] = useState<Mode>('formula');
-  const [text, setText] = useState('(P → Q) ∧ P → Q');
+  const [text, setText] = useState('P → Q');
   const [other, setOther] = useState('');
   const [letters, setLetters] = useState<2 | 3>(2);
   const [outputs, setOutputs] = useState<boolean[]>([true, false, true, true]);

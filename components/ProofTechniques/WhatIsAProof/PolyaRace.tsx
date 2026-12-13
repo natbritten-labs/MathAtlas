@@ -9,6 +9,11 @@ import { INK } from '../shared/palette';
  * The Pólya and Mertens conjectures, computed live: a segmented sieve runs through n = 1, 2, 3, …
  * in chunks of a few milliseconds, drawing L(n) and M(n) as it goes. Run far enough and L(n)
  * turns positive at 906,150,257, exactly where Tanaka found it in 1980.
+ *
+ * Only the run to 10⁶ (a few milliseconds of work) starts by itself; the longer runs start when
+ * the reader picks them. Memory stays bounded whatever the target: one 2¹⁶-number segment
+ * (a Float64Array and two Uint8Arrays, about 640 kB), the ~3,400 primes below √(906,600,000),
+ * and two windows of 360 buckets.
  */
 
 type Claim = 'polya' | 'mertens';
@@ -73,9 +78,11 @@ function Chart({ w, claim, upTo, title, highlightPositive }: { w: SampleWindow; 
   }
   let rootPath = '';
   if (claim === 'mertens') {
+    // Draw ±√n only as far as the sieve has reached, so it stays inside the vertical range.
+    const last = Math.max(0, Math.min(1, (upTo - w.from + 1) / span));
     const pts = Array.from({ length: 121 }, (_, i) => {
-      const n = w.from + (i / 120) * span;
-      return [PAD_L + (i / 120) * (W - PAD_L - PAD_R), Math.sqrt(n)] as const;
+      const f = (i / 120) * last;
+      return [PAD_L + f * (W - PAD_L - PAD_R), Math.sqrt(w.from + f * span)] as const;
     });
     rootPath =
       pts.map(([x, r], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${sy(r).toFixed(1)}`).join(' ') +
@@ -105,16 +112,19 @@ function Chart({ w, claim, upTo, title, highlightPositive }: { w: SampleWindow; 
 
 export function PolyaRace() {
   const [claim, setClaim] = useState<Claim>('polya');
-  const [targetIndex, setTargetIndex] = useState(1);
+  const [targetIndex, setTargetIndex] = useState(0);
   const [running, setRunning] = useState(false);
   const [, setTick] = useState(0);
   const sieveRef = useRef<Sieve | null>(null);
   const runningRef = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /** Milliseconds spent running before the current stretch, and when the current stretch began. */
+  const spentBefore = useRef(0);
   const startedAt = useRef(0);
   const [elapsed, setElapsed] = useState(0);
 
   const stop = useCallback(() => {
+    if (runningRef.current) spentBefore.current += performance.now() - startedAt.current;
     runningRef.current = false;
     if (timer.current) clearTimeout(timer.current);
     timer.current = null;
@@ -127,7 +137,7 @@ export function PolyaRace() {
     const t0 = performance.now();
     let more = true;
     while (more && performance.now() - t0 < 30) more = sieve.step();
-    setElapsed(performance.now() - startedAt.current);
+    setElapsed(spentBefore.current + performance.now() - startedAt.current);
     setTick((t) => t + 1);
     if (more) timer.current = setTimeout(loop, 0);
     else stop();
@@ -137,11 +147,14 @@ export function PolyaRace() {
     (index: number, fresh: boolean) => {
       if (fresh || !sieveRef.current) {
         const target = TARGETS[index];
-        const windows: { from: number; to: number; buckets: number }[] = [{ from: 1, to: target, buckets: BUCKETS }];
+        // The charts start at n = 2: both conjectures are about n ≥ 2, and L(1) = M(1) = 1.
+        const windows: { from: number; to: number; buckets: number }[] = [{ from: 2, to: target, buckets: BUCKETS }];
         if (target >= ZOOM.to) windows.push({ ...ZOOM, buckets: BUCKETS });
         sieveRef.current = createSummatorySieve(target, 1 << 16, windows);
-        startedAt.current = performance.now();
+        spentBefore.current = 0;
+        setElapsed(0);
       }
+      startedAt.current = performance.now();
       runningRef.current = true;
       setRunning(true);
       if (timer.current) clearTimeout(timer.current);
@@ -151,7 +164,7 @@ export function PolyaRace() {
   );
 
   useEffect(() => {
-    start(1, true);
+    start(0, true);
     return () => {
       runningRef.current = false;
       if (timer.current) clearTimeout(timer.current);
@@ -183,11 +196,11 @@ export function PolyaRace() {
             claim={claim}
             upTo={reached}
             title={claim === 'polya' ? 'L(n) = λ(1) + … + λ(n); Pólya: never above 0 for n ≥ 2' : 'M(n) = μ(1) + … + μ(n); Mertens: always between ±√n (dashed)'}
-            highlightPositive={!!crossed}
+            highlightPositive={claim === 'polya' && !!crossed}
           />
         )}
         {zoom && zoomStarted && (
-          <Chart w={zoom} claim={claim} upTo={reached} title={`Zoom: n from 906,000,000 to 906,600,000`} highlightPositive={!!crossed} />
+          <Chart w={zoom} claim={claim} upTo={reached} title={`Zoom: n from 906,000,000 to 906,600,000`} highlightPositive={claim === 'polya' && !!crossed} />
         )}
       </div>
       <DemoControls>
@@ -235,7 +248,9 @@ export function PolyaRace() {
               λ(n) is +1 when n has an even number of prime factors (counted with repetition) and −1 when odd. Pólya asked in 1919 whether the odd ones always keep
               the lead, so that L(n) ≤ 0 from n = 2 on. Up to {fmt(reached)}, the largest value is {reached >= 2 ? fmt(state!.maxL) : '0'}: the curve touches 0 and
               never rises above it.{' '}
-              {targetIndex < 3 ? 'Choose 906,600,000 and let it run; it takes several seconds on a fast computer and longer on a phone.' : 'Keep it running.'}
+              {targetIndex < 3
+                ? 'Choose 906,600,000 and let it run: it takes around a quarter of a minute on a fast computer and a few minutes on a phone, and you can pause at any time.'
+                : 'Keep it running.'}
             </>
           )}
           {claim === 'polya' && crossed && (
@@ -247,8 +262,8 @@ export function PolyaRace() {
           )}
           {claim === 'mertens' && (
             <>
-              μ(n) is λ(n) for numbers with no repeated prime factor and 0 otherwise. Stieltjes and Mertens conjectured that |M(n)| &lt; √n for every n &gt; 1, and the
-              largest ratio so far is {reached >= 2 ? state!.maxMertensRatio.toFixed(3) : '–'}, comfortably below 1. In 1985 Andrew Odlyzko and Herman te Riele proved
+              μ(n) is λ(n) for numbers with no repeated prime factor and 0 otherwise. Stieltjes and Mertens conjectured that |M(n)| &lt; √n for every n &gt; 1. Up to{' '}
+              {fmt(reached)} the largest ratio |M(n)|/√n is {reached >= 2 ? `${state!.maxMertensRatio.toFixed(3)}, at n = ${fmt(state!.maxMertensAt)}` : '–'}, below 1. In 1985 Andrew Odlyzko and Herman te Riele proved
               the conjecture false, without producing a counterexample. Nobody knows one: computation has found none below 10¹⁶, and the first is thought to be
               astronomically far out. Here no amount of running the demo would help.
             </>

@@ -16,8 +16,11 @@ describe('Statements and Quantifiers demos', () => {
 
   it('truth tables: tautologies, comparisons, bad input, and formulas for clicked columns', () => {
     const { container } = render(<TruthTableLab />);
-    expect(container.textContent).toMatch(/a tautology/);
+    // P → Q to start: false on one row only.
+    expect(container.textContent).toMatch(/P → Q is false only on the row/);
     const input = container.querySelector('input[type="text"]')!;
+    fireEvent.change(input, { target: { value: '(P -> Q) & P -> Q' } });
+    expect(container.textContent).toMatch(/a tautology/);
     fireEvent.change(input, { target: { value: 'P -> Q' } });
     fireEvent.click(screen.getByRole('button', { name: 'Compare with another formula' }));
     expect(container.textContent).toMatch(/equivalent/);
@@ -56,7 +59,7 @@ describe('Statements and Quantifiers demos', () => {
   it('ε–N game: the computer answers, concedes, and presses', () => {
     const { container } = render(<EpsilonNGame />);
     expect(container.textContent).toMatch(/the computer answers N = 101/);
-    fireEvent.click(screen.getByRole('radio', { name: /limit is 0 \+ 0\.1/ }));
+    fireEvent.click(screen.getByRole('radio', { name: /limit is 0\.1/ }));
     fireEvent.change(container.querySelector('input[type="range"]')!, { target: { value: '-2' } });
     expect(container.textContent).toMatch(/The computer concedes/);
     fireEvent.click(screen.getByRole('radio', { name: 'You are the prover' }));
@@ -72,5 +75,20 @@ describe('Statements and Quantifiers demos', () => {
     fireEvent.click(screen.getByRole('radio', { name: 'You are the sceptic' }));
     expect(container.textContent).toMatch(/very slowly/);
     expectFinite(container);
+  });
+
+  it('ε–N game: after a lost round the retry is judged against the same ε', () => {
+    const { container } = render(<EpsilonNGame />);
+    fireEvent.click(screen.getByRole('radio', { name: 'You are the prover' }));
+    const slider = () => container.querySelector('input[type="range"]')!;
+    // The computer opens with ε = 0.5 for (−1)ⁿ/n; N = 2 loses, since |a₂| = 0.5.
+    expect(container.textContent).toMatch(/picked ε = 0\.5000/);
+    fireEvent.change(slider(), { target: { value: String(Math.log10(2)) } });
+    fireEvent.click(screen.getByRole('button', { name: 'Answer with this N' }));
+    expect(container.textContent).toMatch(/found n = 2 with/);
+    fireEvent.change(slider(), { target: { value: '1' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Answer with this N' }));
+    expect(container.textContent).toMatch(/Your N = 10 held/);
+    expect(container.textContent).toMatch(/0\.5000Smallest ε you have answered/);
   });
 });

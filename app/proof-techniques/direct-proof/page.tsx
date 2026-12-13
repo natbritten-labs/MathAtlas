@@ -153,7 +153,8 @@ export default function DirectProofPage() {
           <p>
             Modulo d, “identity” has two meanings. (a + b)² − (a² + b²) = 2ab has every coefficient even, so the identity holds modulo 2 as polynomials: this is the
             “freshman’s dream”, and (a + b)ᵖ ≡ aᵖ + bᵖ modulo any prime p. But n² − n is even for every integer n although its coefficients are not: as functions on the
-            integers, n² and n agree modulo 2. The demo checks every remainder of every letter, which decides the second, stronger question exactly.
+            integers, n² and n agree modulo 2. The demo answers this second question, agreement as functions, exactly: it checks every remainder of every letter, or, when
+            there are too many letters to list, reduces the difference using xᵖ ≡ x (mod p), Fermat’s little theorem.
           </p>
           <p>
             The last preset, (a² + b²)(c² + d²) = (ac − bd)² + (ad + bc)², says a product of two sums of two squares is again a sum of two squares. It appears in

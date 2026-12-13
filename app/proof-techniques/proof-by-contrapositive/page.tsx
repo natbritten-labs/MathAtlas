@@ -95,7 +95,7 @@ export default function ProofByContrapositivePage() {
           <p>
             A counterexample to P → Q is an n with P and not Q: the top-right box. The contrapositive is refuted by the very same n, so the two always stand or fall together. The
             converse Q → P is refuted by the bottom-left box, and so is the inverse ¬P → ¬Q, which is the contrapositive of the converse. That makes two pairs, and the pairs are
-            independent: “if n is prime then n is odd” fails only at 2, while its converse fails at 1, 9, 15 and every other odd composite.
+            independent: “if n is prime then n is odd” fails only at 2, while its converse fails at 1 and at every odd composite number: 9, 15, 21 and so on.
           </p>
           <p>
             Confusing a statement with its converse is the most common logical slip in proofs. “Every prime greater than 2 is odd” is true; “every odd number greater than 2 is prime”

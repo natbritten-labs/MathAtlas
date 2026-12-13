@@ -110,9 +110,10 @@ export default function ProofByContradictionPage() {
         <DeepDive title="Euclid argued directly; the contradiction came later" accentColor="teal">
           <p>
             Euclid’s own statement (Elements, Book IX, Proposition 20, around 300 BCE) reads, in Heath’s translation, “Prime numbers are more than any assigned multitude of prime numbers.”
-            His proof takes three primes, forms their product plus one, and shows a new prime must exist. It is a direct construction, not a proof by contradiction, and it never claims N
-            is itself prime. The familiar version, “suppose there are only finitely many primes, multiply them all and add one”, wraps the same construction in a contradiction. The
-            wrapping is harmless but unnecessary: the proof above, like Euclid’s, needs no false assumption at all.
+            His proof takes three primes, forms their product plus one, and shows a new prime must exist. It is a construction, and it never claims N is itself prime. Its only
+            contradiction is the small one in the proof above: a prime factor of N that was on the list would divide 1. The familiar version, “suppose there are only finitely many
+            primes, multiply them all and add one”, wraps the whole construction in a second contradiction. That outer wrapping is harmless but unnecessary: the statement “any
+            finite list misses a prime” is proved without ever assuming the list holds every prime.
           </p>
           <p>
             N need not be prime: 2·3·5·7·11·13 + 1 = 30031 = 59 × 509, both new. In 1963 Albert Mullin asked what happens if you start from nothing and always add the smallest new prime.
@@ -162,7 +163,7 @@ export default function ProofByContradictionPage() {
           </p>
           <p>
             Many “proofs by contradiction” are direct proofs in disguise. If the argument assumes not Q, proves some R, and then shows R is impossible without ever using the assumption
-            again, the assumption was idle and the proof is direct. Euclid’s primes is the standard example. Checking whether the assumption is ever used is a good way to tidy a proof.
+            again, the assumption was idle and the proof is direct. Euclid’s primes is the standard example: “suppose these are all the primes” is never used. Checking whether the assumption is ever used is a good way to tidy a proof.
           </p>
           <p>
             Logicians separate two moves that look alike. Proving “not A” by assuming A and deriving a contradiction is valid even in intuitionistic logic, which rejects the law of excluded

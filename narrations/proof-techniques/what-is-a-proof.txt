@@ -4,8 +4,8 @@ In the first demo, pick a claim and check more and more cases. Each square is on
 
 Below the demo is a complete proof that no polynomial can be prime for every n. It checks no cases at all, yet it covers infinitely many.
 
-The second demo puts points on a circle and joins every pair with a sky-blue chord. One point gives one region, then two, four, eight, sixteen. Six points give thirty-one, not thirty-two. Space the points evenly and some crossings, marked in rose, have three chords through them, and you lose a region more.
+The second demo puts points on a circle and joins every pair with a sky-blue chord. One point gives one region, then two, four, eight, sixteen. Six points give thirty-one, not thirty-two. Space six points evenly and three chords pass through the centre, marked in rose, so you get only thirty.
 
-The third demo is the biggest. Your browser factors every whole number in turn and keeps a running score, drawn in teal. Pólya asked whether the score ever rises above zero. Run it to nine hundred million and keep an eye on the zoom panel: at nine hundred and six million, one hundred and fifty thousand, two hundred and fifty-seven, it crosses. Then switch to the Mertens conjecture. It's known to be false, and no one has ever found a counterexample.
+The third demo is the biggest. Your browser factors every whole number in turn and keeps a running score, drawn in teal. Pólya asked whether the score ever rises above zero. It starts with a short run to a million. Choose the longest run, to just over nine hundred million, and keep an eye on the zoom panel: at nine hundred and six million, one hundred and fifty thousand, two hundred and fifty-seven, it crosses. Then switch to the Mertens conjecture. It's known to be false, and no one has ever found a counterexample.
 
 So what is a proof? It's a chain of steps, each one following from the hypotheses, from definitions, or from earlier results, ending at the claim. It convinces because a reader can check every step, and it covers every case at once.

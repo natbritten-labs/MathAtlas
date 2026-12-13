@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
-import { MAX_N, SCAN, SEQUENCES, findSequence, proverAnswer, scanTail, scepticEpsilon, tailBound } from '@/lib/proofs/sequences';
+import { MAX_N, OFF_BY, SCAN, SEQUENCES, claimedLimit, findSequence, proverAnswer, scanTail, scepticEpsilon, tailBound } from '@/lib/proofs/sequences';
 import { INK } from '../shared/palette';
 
 /**
@@ -45,8 +45,8 @@ export function EpsilonNGame() {
   const [nExp, setNExp] = useState(1);
   const [rounds, setRounds] = useState<{ eps: number; N: number; violation: number | null }[]>([]);
   const seq = findSequence(seqId);
-  const c = seq.limit === null ? (claim === 'true' ? 0 : 1) : seq.limit + (claim === 'off' ? 0.1 : 0);
-  const claimLabel = seq.limit === null ? (claim === 'true' ? '0' : '1') : claim === 'off' ? `${seq.limitLabel} + 0.1` : seq.limitLabel;
+  const { c, label: claimLabel } = claimedLimit(seq, claim === 'off');
+  const wrongLabel = claimedLimit(seq, true).label;
 
   const reset = () => {
     setRounds([]);
@@ -54,19 +54,17 @@ export function EpsilonNGame() {
   };
 
   // Reader as sceptic: ε from the slider, N from the computer, then a test n from the reader.
-  const eps = role === 'sceptic' ? 10 ** epsExp : scepticEpsilon(seq, c, rounds.length ? rounds[rounds.length - 1].N : null);
+  const lastN = rounds.length ? rounds[rounds.length - 1].N : null;
+  const computerEps = useMemo(() => scepticEpsilon(seq, c, lastN), [seq, c, lastN]);
+  const eps = role === 'sceptic' ? 10 ** epsExp : computerEps;
   const prover = useMemo(() => proverAnswer(seq, c, eps), [seq, c, eps]);
   const readerN = Math.min(MAX_N, Math.round(10 ** nExp));
   const N = role === 'sceptic' ? (prover.kind === 'N' ? prover.N : null) : readerN;
   const testN = N === null ? null : Math.min(MAX_N, Math.round(N * 10 ** testExp));
   const testDistance = testN === null ? null : Math.abs(seq.term(testN) - c);
-  const scan = useMemo(() => (N === null ? null : scanTail(seq, c, N, eps)), [seq, c, N, eps]);
+  const scan = useMemo(() => (role === 'sceptic' && N !== null ? scanTail(seq, c, N, eps) : null), [role, seq, c, N, eps]);
   const bound = N === null ? null : tailBound(seq, c, N);
 
-  const submit = () => {
-    if (!scan) return;
-    setRounds((r) => [...r, { eps, N: readerN, violation: scan.violation }].slice(-12));
-  };
   const answered = rounds.filter((r) => r.violation === null).map((r) => r.eps);
   const smallestAnswered = answered.length ? Math.min(...answered) : null;
   const lastRound = rounds[rounds.length - 1];
@@ -74,6 +72,12 @@ export function EpsilonNGame() {
   // After a lost round the sceptic keeps the same ε, so recompute it from the round before.
   const currentEps = awaitingRetry ? lastRound.eps : eps;
   const currentScan = useMemo(() => (role === 'prover' ? scanTail(seq, c, readerN, currentEps) : scan), [role, seq, c, readerN, currentEps, scan]);
+  const lastCertified = lastRound ? (tailBound(seq, c, lastRound.N) ?? Infinity) < lastRound.eps : false;
+  const submit = () => {
+    // Judge the reader's N against the ε on screen: after a lost round that is the same ε again.
+    if (!currentScan) return;
+    setRounds((r) => [...r, { eps: currentEps, N: readerN, violation: currentScan.violation }].slice(-12));
+  };
   const shownEps = role === 'prover' ? currentEps : eps;
 
   // The chart: log₁₀ of the distance |aₙ − c| against log₁₀ n.
@@ -166,7 +170,7 @@ export function EpsilonNGame() {
                   ]
                 : [
                     { value: 'true', label: `claim: the limit is ${seq.limitLabel}` },
-                    { value: 'off', label: `claim: the limit is ${seq.limitLabel} + 0.1` },
+                    { value: 'off', label: `claim: the limit is ${wrongLabel}` },
                   ]
             }
             value={claim}
@@ -233,7 +237,7 @@ export function EpsilonNGame() {
             <>
               For ε = {fmt(eps)} the computer answers N = {fmt(prover.N)}: the proved bound (amber, dashed) is below ε from there on, so every n ≥ N has |aₙ − {claimLabel}|
               &lt; ε. Your test at n = {testN === null ? '–' : fmt(testN)} gives {testDistance === null ? '–' : fmt(testDistance)}, inside the band, as it must be.
-              {claim === 'off' ? ' The claim is off by 0.1, but your ε is generous enough to forgive it; push ε below 0.1.' : ' Shrink ε: the prover always has an answer.'}
+              {claim === 'off' ? ` The claim is off by ${OFF_BY}, but your ε is generous enough to forgive it; push ε down to ${OFF_BY}.` : ' Shrink ε: the prover always has an answer.'}
             </>
           )}
           {role === 'sceptic' && prover.kind === 'astronomical' && (
@@ -261,7 +265,7 @@ export function EpsilonNGame() {
           )}
           {role === 'prover' && rounds.length > 0 && lastRound.violation === null && (
             <>
-              Your N = {fmt(lastRound.N)} held{scanTail(seq, c, lastRound.N, lastRound.eps).certified ? ' (and the proved bound covers every later n, not only the ones searched)' : ' for every term searched'}. The
+              Your N = {fmt(lastRound.N)} held{lastCertified ? ' (and the proved bound covers every later n, not only the ones searched)' : ' for every term searched'}. The
               computer now presses with a smaller ε = {fmt(currentEps)}, half the largest distance it found beyond your N. It will never run out of smaller ε; a proof
               must answer all of them at once, with a formula for N in terms of ε.
             </>
@@ -269,7 +273,7 @@ export function EpsilonNGame() {
         </DemoCallout>
         <DemoNote>
           The chart plots the distance |aₙ − c| on logarithmic axes; the green line is ε, the sky line N. Proved bounds: 1/n for (−1)ⁿ/n and sin(n)/n, 1/(n + 1) for
-          n/(n + 1), e/(2n) for (1 + 1/n)ⁿ, 1/ln(n + 1) for itself, plus 0.1 when the claim is off. The computer searches {fmt(SCAN)} terms from N.
+          n/(n + 1), e/(2n) for (1 + 1/n)ⁿ, 1/ln(n + 1) for itself, plus {OFF_BY} when the claim is off. The computer searches {fmt(SCAN)} terms from N.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

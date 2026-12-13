@@ -25,7 +25,7 @@ export default function WhatIsAProofPage() {
       <PageHeader title="What Is a Proof?" theme="teal">
         <p>
           A pattern that holds in every case you try is evidence, and sometimes very strong evidence. It is not a proof. The demos on this page test claims that hold for
-          40 cases, for a billion cases, and for more cases than any computer could ever check, and then fail. A <strong>proof</strong> is an argument that leaves no
+          40 cases, for nearly a billion cases, and for more cases than any computer could ever check, and then fail. A <strong>proof</strong> is an argument that leaves no
           case unchecked: a chain of steps, each following from the hypotheses, from definitions, or from results already proved, that ends at the claim.
         </p>
       </PageHeader>
@@ -51,8 +51,8 @@ export default function WhatIsAProofPage() {
             Stark (1966–67) the largest prime for which that happens is 41. So the pattern is explained by deep theory, and the same theory says where it stops.
           </p>
           <p>
-            No polynomial can do better, and the proof is short enough to give below. Fermat’s claim about 2<sup>2ⁿ</sup> + 1 fell to Euler in 1732. Théophile Pépin
-            gave his test in 1877, and Fermat numbers from F₅ up to F₃₂ are now known to be composite. For 2ᵖ − 1, Édouard Lucas found the test in 1876 and Derrick
+            No polynomial can be prime for every n, and the proof is short enough to give below. Fermat’s claim about 2<sup>2ⁿ</sup> + 1 fell to Euler in 1732. Théophile Pépin
+            gave his test in 1877, and Fermat numbers from F₅ up to F₃₂ are now known to be composite. For 2ᵖ − 1, Édouard Lucas found the test in the 1870s and Derrick
             Lehmer completed it in 1930; it is how the largest known primes are found today.
           </p>
           <p>
@@ -120,8 +120,9 @@ export default function WhatIsAProofPage() {
           </p>
           <Formula>regions = 1 + C(n, 2) + C(n, 4) = 1, 2, 4, 8, 16, 31, 57, 99, …</Formula>
           <p>
-            (OEIS A000127). The doubling was a coincidence of small numbers: 1 + C(n, 2) + C(n, 4) agrees with 2ⁿ⁻¹ for n ≤ 5 because 2ⁿ⁻¹ = C(n − 1, 0) + C(n − 1,
-            1) + … + C(n − 1, n − 1) and the two sums share their first five terms. Richard Guy collected examples like this in “The Strong Law of Small Numbers”
+            (OEIS A000127). The doubling was a coincidence of small numbers. Pascal’s rule turns 1 + C(n, 2) + C(n, 4) into C(n − 1, 0) + C(n − 1, 1) + … + C(n − 1, 4),
+            the first five terms of the sum C(n − 1, 0) + … + C(n − 1, n − 1) = 2ⁿ⁻¹. While n ≤ 5 those five terms are the whole sum; from n = 6 on, terms are
+            missing. Richard Guy collected examples like this in “The Strong Law of Small Numbers”
             (American Mathematical Monthly, 1988): there are not enough small numbers to meet the many demands made of them.
           </p>
           <p>
@@ -133,7 +134,7 @@ export default function WhatIsAProofPage() {
 
       <section className="space-y-4">
         <SectionHeader
-          title="A Billion Cases"
+          title="Nearly a Billion Cases"
           theme="teal"
           description={
             <p>
@@ -161,7 +162,7 @@ export default function WhatIsAProofPage() {
             one is believed to be far beyond anything computable.
           </p>
           <p>
-            The same lesson came earlier from the primes themselves. The number of primes up to x, π(x), is smaller than the logarithmic integral li(x) for every x
+            The primes themselves had taught the same lesson. The number of primes up to x, π(x), is smaller than the logarithmic integral li(x) for every x
             anyone has computed, yet J. E. Littlewood proved in 1914 that the order switches infinitely often. See <ModuleLink href="/riemann-hypothesis/evidence-and-its-limits">Riemann Hypothesis: Evidence and Its Limits</ModuleLink>.
           </p>
         </DeepDive>

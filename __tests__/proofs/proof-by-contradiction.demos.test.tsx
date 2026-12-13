@@ -22,7 +22,13 @@ describe('Proof by contradiction demos', () => {
     expect(container.textContent).toMatch(/capped at 40 digits/);
     fireEvent.change(screen.getByLabelText('Numerator p'), { target: { value: '5' } });
     fireEvent.change(screen.getByLabelText('Denominator q'), { target: { value: '1' } });
-    expect(container.textContent).toMatch(/is not between 1 and 2/);
+    expect(container.textContent).toMatch(/5\/1 is too far from √2 for even one step/);
+    // A fraction between a and a + 1 can still be too far: for √5, 27/10 > 5/2 gives a negative numerator.
+    fireEvent.change(screen.getByLabelText('n (the claim: √n is irrational)'), { target: { value: '5' } });
+    fireEvent.change(screen.getByLabelText('Numerator p'), { target: { value: '27' } });
+    fireEvent.change(screen.getByLabelText('Denominator q'), { target: { value: '10' } });
+    expect(container.textContent).toMatch(/27\/10 is too far from √5/);
+    fireEvent.change(screen.getByLabelText('n (the claim: √n is irrational)'), { target: { value: '2' } });
     for (let i = 0; i < 40; i++) fireEvent.click(screen.getByRole('button', { name: 'Closer fraction' }));
     expect(container.textContent).toMatch(/The descent ran \d+ steps/);
     fireEvent.change(screen.getByLabelText('n (the claim: √n is irrational)'), { target: { value: '9' } });

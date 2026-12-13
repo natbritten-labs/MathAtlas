@@ -23,18 +23,40 @@ export interface Sequence {
   boundLabel?: string;
   /** For a divergent sequence: limsup of |aₙ − c|. */
   limsupDistance?: (c: number) => number;
+  /**
+   * The wrong limit offered to the reader is limit + offClaim. Its sign puts the wrong limit on
+   * the side away from the terms (infinitely often), so |aₙ − c| ≥ |offClaim| for infinitely
+   * many n and the prover rightly concedes every ε ≤ |offClaim|, ε = |offClaim| included.
+   */
+  offClaim?: number;
 }
+
+/** The size of the error in the wrong claims. */
+export const OFF_BY = 0.1;
 
 export const SEQUENCES: Sequence[] = [
   { id: 'alternating-reciprocal', label: '(−1)ⁿ/n', limit: 0, limitLabel: '0', term: (n) => (n % 2 === 0 ? 1 : -1) / n, bound: (n) => 1 / n, boundLabel: '1/n' },
   { id: 'ratio', label: 'n/(n + 1)', limit: 1, limitLabel: '1', term: (n) => n / (n + 1), bound: (n) => 1 / (n + 1), boundLabel: '1/(n + 1)' },
   { id: 'sine', label: 'sin(n)/n', limit: 0, limitLabel: '0', term: (n) => Math.sin(n) / n, bound: (n) => 1 / n, boundLabel: '1/n' },
   { id: 'compound', label: '(1 + 1/n)ⁿ', limit: Math.E, limitLabel: 'e', term: (n) => Math.exp(n * Math.log1p(1 / n)), bound: (n) => Math.E / (2 * n), boundLabel: 'e/(2n)' },
-  { id: 'slow', label: '1/ln(n + 1)', limit: 0, limitLabel: '0', term: (n) => 1 / Math.log(n + 1), bound: (n) => 1 / Math.log(n + 1), boundLabel: '1/ln(n + 1)' },
+  { id: 'slow', label: '1/ln(n + 1)', limit: 0, limitLabel: '0', term: (n) => 1 / Math.log(n + 1), bound: (n) => 1 / Math.log(n + 1), boundLabel: '1/ln(n + 1)', offClaim: -OFF_BY },
   { id: 'sign', label: '(−1)ⁿ', limit: null, limitLabel: 'none', term: (n) => (n % 2 === 0 ? 1 : -1), limsupDistance: (c) => Math.max(Math.abs(1 - c), Math.abs(1 + c)) },
 ];
 
 export const findSequence = (id: string) => SEQUENCES.find((s) => s.id === id) ?? SEQUENCES[0];
+
+/**
+ * The claimed limit c and its label. For a convergent sequence the wrong claim is the limit
+ * moved by OFF_BY, away from the terms; for (−1)ⁿ the claims are 0 and 1.
+ */
+export function claimedLimit(seq: Sequence, wrong: boolean): { c: number; label: string } {
+  if (seq.limit === null) return wrong ? { c: 1, label: '1' } : { c: 0, label: '0' };
+  if (!wrong) return { c: seq.limit, label: seq.limitLabel };
+  const off = seq.offClaim ?? OFF_BY;
+  const c = seq.limit + off;
+  if (seq.limit === 0) return { c, label: off < 0 ? `−${-off}` : `${off}` };
+  return { c, label: `${seq.limitLabel} ${off < 0 ? '−' : '+'} ${Math.abs(off)}` };
+}
 
 /** Largest index the game uses for N; terms are scanned up to N + SCAN. */
 export const MAX_N = 1e15;
