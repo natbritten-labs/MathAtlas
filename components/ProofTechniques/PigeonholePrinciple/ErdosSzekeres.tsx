@@ -88,7 +88,7 @@ export function ErdosSzekeres() {
           <text x={20} y={12} fontSize={9} fill={INK.dim}>
             decreasing label d →
           </text>
-          <text x={10} y={30} fontSize={9} fill={INK.dim} transform="rotate(90 10 30)">
+          <text x={3} y={30} fontSize={9} fill={INK.dim} transform="rotate(90 3 30)">
             increasing label i →
           </text>
           {Array.from({ length: G * G }, (_, c) => {

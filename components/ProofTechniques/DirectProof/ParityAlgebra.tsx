@@ -97,7 +97,7 @@ export function ParityAlgebra() {
       </div>
       <DemoControls>
         <label className="block space-y-1 text-xs text-muted-foreground">
-          <span>Expression in m and n (× may be left out; powers as n^2 or n²)</span>
+          <span>Expression in m and n (× may be left out; powers as <code>n^2</code> or n²)</span>
           <input
             type="text"
             value={text}

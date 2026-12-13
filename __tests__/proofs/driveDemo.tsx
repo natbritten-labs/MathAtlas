@@ -65,7 +65,7 @@ export function pressButtons(root: HTMLElement, name?: RegExp, rounds = 2) {
  * include empty, malformed, negative, huge and non-numeric entries, which a demo must reject
  * gracefully rather than crash or print NaN.
  */
-export const AWKWARD_INPUTS = ['', ' ', '0', '-1', '1e9', '99999999999999999999', 'abc', '1/0', '()', '√2', '3.5', '-0'];
+const AWKWARD_INPUTS = ['', ' ', '0', '-1', '1e9', '99999999999999999999', 'abc', '1/0', '()', '√2', '3.5', '-0'];
 
 export function typeIntoInputs(root: HTMLElement, values: readonly string[] = AWKWARD_INPUTS) {
   const count = all(root, TEXT_INPUTS).length;

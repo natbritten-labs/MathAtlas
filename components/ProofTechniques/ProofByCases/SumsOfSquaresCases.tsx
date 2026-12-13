@@ -94,7 +94,7 @@ export function SumsOfSquaresCases() {
           )}
         </DemoCallout>
         <DemoNote>
-          The cases are counted by repeated convolution: the remainders of t squares are built one square at a time, so all m^t cases are covered without listing them. The search for n tries
+          The cases are counted by repeated convolution: the remainders of t squares are built one square at a time, so all m<sup>t</sup> cases are covered without listing them. The search for n tries
           x₁ ≥ x₂ ≥ … ≥ 0 directly.
         </DemoNote>
       </DemoControls>

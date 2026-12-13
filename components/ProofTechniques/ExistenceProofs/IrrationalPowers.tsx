@@ -215,7 +215,7 @@ export function IrrationalPowers() {
               )
             ) : (
               <>
-                Case 2: if x is irrational, take a = x and b = √2. Then aᵇ = √2^(√2·√2) = √2² = 2.{' '}
+                Case 2: if x is irrational, take a = x and b = √2. Then a<sup>b</sup> = √2<sup>√2·√2</sup> = √2² = 2.{' '}
                 {xKnown ? (
                   <>This is the case that holds: x is transcendental, so the witness is a = √2^√2, b = √2.</>
                 ) : (
@@ -244,7 +244,7 @@ export function IrrationalPowers() {
             )
           ) : cw.bIrrational ? (
             <>
-              √2^(log₂ {cw.m * cw.m}) = 2^(log₂ {cw.m}) = {cw.m}. And log₂ {cw.m * cw.m} is irrational: if it were u/v, then 2^u = {cw.m}^(2v), but {cw.oddFactor} divides the right side
+              √2<sup>log₂ {cw.m * cw.m}</sup> = 2<sup>log₂ {cw.m}</sup> = {cw.m}. And log₂ {cw.m * cw.m} is irrational: if it were u/v, then 2<sup>u</sup> = {cw.m}<sup>2v</sup>, but {cw.oddFactor} divides the right side
               and not the left. Both numbers are named and both facts are checked: a constructive proof.
             </>
           ) : (
@@ -254,8 +254,8 @@ export function IrrationalPowers() {
           )}
         </DemoCallout>
         <DemoNote>
-          Exponents are multiplied exactly in the numbers p + q√2. A power 2^(x + y√2) with y ≠ 0 is transcendental by Kuzmin (1930) and Gelfond–Schneider (1934); without those
-          theorems its rationality is marked “not known”. The decimal 1.6325 is √2^√2 to four places.
+          Exponents are multiplied exactly in the numbers p + q√2. A power 2<sup>x + y√2</sup> with y ≠ 0 is transcendental by Kuzmin (1930) and Gelfond–Schneider (1934); without those
+          theorems its rationality is marked “not known”. The decimal 1.6325 is √2<sup>√2</sup> to four places.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

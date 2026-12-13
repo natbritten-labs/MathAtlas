@@ -181,7 +181,7 @@ export function InductionChecker() {
         </DemoCallout>
         <DemoNote>
           The step is checked exactly: both sides are expanded as sums of terms c·kʲ·bᵏ with rational coefficients, and two such formulas agree for every whole number k
-          only when their coefficients agree. Polynomials up to degree 12 and exponentials such as 3^n are accepted; anything else is refused with a reason.
+          only when their coefficients agree. Polynomials up to degree 12 and exponentials such as <code>3^n</code> are accepted; anything else is refused with a reason.
         </DemoNote>
       </DemoControls>
     </DemoFrame>
