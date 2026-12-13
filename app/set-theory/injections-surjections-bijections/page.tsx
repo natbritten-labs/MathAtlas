@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { SetTheoryPageLayout } from '@/components/SetTheory/SetTheoryPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
@@ -61,9 +62,9 @@ export default function InjectionsSurjectionsBijectionsPage() {
             injection from a bigger finite set into a smaller one, so if n + 1 pigeons sit in n holes, some hole holds two. When |A| = |B| is finite, the three
             properties coincide: an injection between equal finite sets hits |A| = |B| targets, which is all of them. Bijections are how set theory defines “the same
             size”, and for infinite sets that coincidence fails: n ↦ n + 1 on ℕ is injective but misses 0. See also{' '}
-            <Link href="/proof-techniques/pigeonhole-principle" className={LINK}>
+            <ModuleLink href="/proof-techniques/pigeonhole-principle" className={LINK}>
               Proof Techniques: the pigeonhole principle
-            </Link>
+            </ModuleLink>
             .
           </p>
           <p>

@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { GEOMETRY_PAGES, getTotalGeometryDemos } from '@/lib/geometry-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
@@ -72,9 +73,7 @@ export default function GeometryOverview() {
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}
-        <Link href="/proof-techniques" className="text-teal-600 dark:text-teal-400 hover:underline">
-          Proof Techniques
-        </Link>
+        <ModuleLink href="/proof-techniques">Proof Techniques</ModuleLink>
         {' '}for how a proof is built,{' '}
         <Link href="/linear-algebra" className="text-indigo-600 dark:text-indigo-400 hover:underline">
           Linear Algebra

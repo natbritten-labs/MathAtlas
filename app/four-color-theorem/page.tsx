@@ -49,10 +49,9 @@ export default function FourColorTheoremOverview() {
         {' '}for the graph coloring framework the proof reduces to,{' '}
         <ModuleLink href="/topology">Topology</ModuleLink>
         {' '}for the Jordan curve theorem and maps on other surfaces, and{' '}
-        <Link href="/proof-techniques" className="text-teal-600 dark:text-teal-400 hover:underline">
-          Proof Techniques
-        </Link>
-        {' '}for the case-analysis style of the computer-assisted proof.
+        <ModuleLink href="/proof-techniques">Proof Techniques</ModuleLink>
+        {' '}for <ModuleLink href="/proof-techniques/proof-by-cases">proof by cases</ModuleLink>, the style of the computer-assisted proof, and for{' '}
+        <ModuleLink href="/proof-techniques/proofs-and-computers">proofs checked by computer</ModuleLink>.
       </p>
     </ModuleOverviewLayout>
   );

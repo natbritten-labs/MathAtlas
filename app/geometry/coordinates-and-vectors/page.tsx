@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { GeometryPageLayout } from '@/components/Geometry/GeometryPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
@@ -110,9 +111,9 @@ export default function CoordinatesAndVectorsPage() {
               Circles
             </Link>{' '}
             and{' '}
-            <Link href="/proof-techniques/direct-proof" className={LINK}>
+            <ModuleLink href="/proof-techniques/direct-proof" className={LINK}>
               Direct Proof
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>

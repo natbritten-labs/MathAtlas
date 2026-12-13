@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { SetTheoryPageLayout } from '@/components/SetTheory/SetTheoryPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
@@ -58,9 +59,9 @@ export default function CountingByBijectionPage() {
             numbers 1, …, 2n have only n possible odd parts, 1, 3, …, 2n − 1. So among n + 1 of them two share an odd part, say 2<sup>i</sup>q and 2<sup>j</sup>q with
             i &lt; j, and the first divides the second. The bound is sharp: n + 1, …, 2n are n numbers no one of which divides another, since the smallest multiple of
             any of them other than itself is at least 2(n + 1). See also{' '}
-            <Link href="/proof-techniques/pigeonhole-principle" className={LINK}>
+            <ModuleLink href="/proof-techniques/pigeonhole-principle" className={LINK}>
               Proof Techniques: the pigeonhole principle
-            </Link>{' '}
+            </ModuleLink>{' '}
             for more applications, and{' '}
             <Link href="/set-theory/injections-surjections-bijections" className={LINK}>
               Injective, Surjective, Bijective

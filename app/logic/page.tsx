@@ -53,9 +53,7 @@ export default function LogicOverview() {
           Model Theory
         </Link>
         {' '}for the semantic side of formal languages, and{' '}
-        <Link href="/proof-techniques" className="text-teal-600 dark:text-teal-400 hover:underline">
-          Proof Techniques
-        </Link>
+        <ModuleLink href="/proof-techniques">Proof Techniques</ModuleLink>
         {' '}for the deduction patterns in everyday math.
       </p>
     </ModuleOverviewLayout>
