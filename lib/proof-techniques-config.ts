@@ -82,8 +82,9 @@ export const PROOF_TECHNIQUES_PAGES: LessonInfo[] = [
     slug: 'pigeonhole-principle',
     title: 'The Pigeonhole Principle',
     shortTitle: 'Pigeonhole',
-    description: 'The basic and generalised principle, Erdős–Szekeres labels computed on your own sequence, points in a square, and Dirichlet’s approximation theorem',
-    demoCount: 3,
+    description:
+      'The basic and generalised principle, Erdős–Szekeres labels computed on your own sequence, equal-sum subsets among your numbers, and Dirichlet’s approximation theorem',
+    demoCount: 4,
   },
   {
     slug: 'counting-two-ways',
@@ -97,7 +98,7 @@ export const PROOF_TECHNIQUES_PAGES: LessonInfo[] = [
     title: 'Invariants and Monovariants',
     shortTitle: 'Invariants',
     description: 'The 15-puzzle’s parity, dominoes on boards you cut, Hofstadter’s MU puzzle, and processes that must terminate',
-    demoCount: 3,
+    demoCount: 4,
   },
   {
     slug: 'existence-proofs',
