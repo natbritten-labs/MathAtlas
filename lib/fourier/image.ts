@@ -81,7 +81,7 @@ export function scene(n: number): Float64Array {
 }
 
 /** The modified Shepp–Logan head phantom: ten ellipses [intensity, a, b, x₀, y₀, tilt°]. */
-const SHEPP_LOGAN: [number, number, number, number, number, number][] = [
+export const SHEPP_LOGAN: [number, number, number, number, number, number][] = [
   [1, 0.69, 0.92, 0, 0, 0],
   [-0.8, 0.6624, 0.874, 0, -0.0184, 0],
   [-0.2, 0.11, 0.31, 0.22, 0, -18],
@@ -246,4 +246,147 @@ export function energyFraction(spec: ImageSpectrum, mask: ArrayLike<number>): nu
     kept += e * mask[i] * mask[i];
   }
   return total ? kept / total : 1;
+}
+
+/**
+ * A second test image of plain shapes: a disc, a ring, a triangle, bars and a letter-like
+ * block. Its outlines are strong and its texture weak, the opposite of `scene`, so swapping the
+ * two images' phases shows clearly which carries the structure.
+ */
+export function shapes(n: number): Float64Array {
+  const out = new Float64Array(n * n);
+  for (let py = 0; py < n; py++) {
+    for (let px = 0; px < n; px++) {
+      const x = px / n;
+      const y = py / n;
+      let v = 0.15;
+      if (Math.hypot(x - 0.3, y - 0.3) < 0.17) v = 0.9;
+      const r = Math.hypot(x - 0.72, y - 0.68);
+      if (r > 0.12 && r < 0.2) v = 0.75;
+      // triangle with apex at (0.72, 0.08) and base on y = 0.42
+      if (y > 0.08 && y < 0.42 && Math.abs(x - 0.72) < ((y - 0.08) / 0.34) * 0.2) v = 0.6;
+      // three bars
+      if (y > 0.6 && y < 0.92 && x > 0.08 && x < 0.44 && Math.floor((x - 0.08) / 0.06) % 2 === 0) v = 0.95;
+      out[py * n + px] = v;
+    }
+  }
+  return out;
+}
+
+/** Pearson correlation of two images: 1 for the same picture up to brightness and contrast. */
+export function correlation(a: ArrayLike<number>, b: ArrayLike<number>): number {
+  const n = Math.min(a.length, b.length);
+  if (n === 0) return 0;
+  let ma = 0;
+  let mb = 0;
+  for (let i = 0; i < n; i++) {
+    ma += a[i];
+    mb += b[i];
+  }
+  ma /= n;
+  mb /= n;
+  let sab = 0;
+  let saa = 0;
+  let sbb = 0;
+  for (let i = 0; i < n; i++) {
+    const da = a[i] - ma;
+    const db = b[i] - mb;
+    sab += da * db;
+    saa += da * da;
+    sbb += db * db;
+  }
+  return saa > 0 && sbb > 0 ? sab / Math.sqrt(saa * sbb) : 0;
+}
+
+/**
+ * Combine the magnitude of one spectrum with the phase of another and transform back:
+ * |F_mag| e^(i arg F_phase). Pass null for `mag` to keep the phase alone (unit magnitude),
+ * or null for `phase` to keep the magnitude alone (zero phase).
+ */
+export function hybrid(mag: ImageSpectrum | null, phase: ImageSpectrum | null, n: number): Float64Array {
+  const re = new Float64Array(n * n);
+  const im = new Float64Array(n * n);
+  for (let i = 0; i < n * n; i++) {
+    const m = mag ? Math.hypot(mag.re[i], mag.im[i]) : 1;
+    if (phase) {
+      const a = Math.atan2(phase.im[i], phase.re[i]);
+      re[i] = m * Math.cos(a);
+      im[i] = m * Math.sin(a);
+    } else {
+      re[i] = m;
+    }
+  }
+  fft2dInPlace(re, im, n, n, true);
+  return re;
+}
+
+/** Rescale an image linearly so its values fill [0, 1] (a flat image becomes 0.5). */
+export function stretch(values: ArrayLike<number>): Float64Array {
+  let lo = Infinity;
+  let hi = -Infinity;
+  for (let i = 0; i < values.length; i++) {
+    if (values[i] < lo) lo = values[i];
+    if (values[i] > hi) hi = values[i];
+  }
+  const span = hi - lo;
+  return Float64Array.from(values, (v) => (span > 1e-12 && Number.isFinite(span) ? (v - lo) / span : 0.5));
+}
+
+/**
+ * Stripes of interference added to an image, as a faulty camera or scanner adds them:
+ * amplitude · cos(2π(kx·x + ky·y)/n). The spectrum gains two bright spikes at ±(kx, ky).
+ */
+export function addInterference(img: ArrayLike<number>, n: number, amplitude: number, kx: number, ky: number): Float64Array {
+  const out = new Float64Array(n * n);
+  for (let y = 0; y < n; y++) {
+    for (let x = 0; x < n; x++) out[y * n + x] = img[y * n + x] + amplitude * Math.cos((2 * Math.PI * (kx * x + ky * y)) / n);
+  }
+  return out;
+}
+
+/**
+ * A mask in natural FFT order from a disc in the centred view: keep frequencies within
+ * `radius` (low-pass), or outside it (high-pass). The DC term is always kept by a high-pass
+ * so the picture keeps its average brightness.
+ */
+export function radialMask(n: number, radius: number, kind: 'low' | 'high'): Float64Array {
+  const mask = new Float64Array(n * n);
+  for (let v = 0; v < n; v++) {
+    for (let u = 0; u < n; u++) {
+      const r = Math.hypot(signedFrequency(u, n), signedFrequency(v, n));
+      mask[v * n + u] = kind === 'low' ? (r <= radius ? 1 : 0) : r > radius || r === 0 ? 1 : 0;
+    }
+  }
+  return mask;
+}
+
+/**
+ * Isolated spikes in a spectrum: frequencies (natural order) whose magnitude is more than
+ * `factor` times the median magnitude at the same distance from the centre, ignoring the
+ * lowest `skipRadius` frequencies where every image is bright. Used to find periodic noise.
+ * Returned strongest first.
+ */
+export function findSpikes(spec: ImageSpectrum, factor = 20, skipRadius = 4): number[] {
+  const { n } = spec;
+  const byRing = new Map<number, number[]>();
+  const mag = new Float64Array(n * n);
+  for (let i = 0; i < n * n; i++) {
+    mag[i] = Math.hypot(spec.re[i], spec.im[i]);
+    const r = Math.round(Math.hypot(signedFrequency(i % n, n), signedFrequency(Math.floor(i / n), n)));
+    const ring = byRing.get(r);
+    if (ring) ring.push(mag[i]);
+    else byRing.set(r, [mag[i]]);
+  }
+  const median = new Map<number, number>();
+  byRing.forEach((list, r) => {
+    const sorted = [...list].sort((a, b) => a - b);
+    median.set(r, sorted[Math.floor(sorted.length / 2)]);
+  });
+  const out: number[] = [];
+  for (let i = 0; i < n * n; i++) {
+    const r = Math.round(Math.hypot(signedFrequency(i % n, n), signedFrequency(Math.floor(i / n), n)));
+    if (r <= skipRadius) continue;
+    if (mag[i] > factor * (median.get(r) ?? Infinity)) out.push(i);
+  }
+  return out.sort((a, b) => mag[b] - mag[a]);
 }

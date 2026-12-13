@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { blockBits, dct, dct8x8, idct, idct8x8, jpegRoundTrip, psnr, quantTable, sizeCategory, ZIGZAG, LUMA_QUANT } from '@/lib/fourier/dct';
+import { blockBits, dct, dct8x8, dctBasisImage, estimatedBytes, idct, idct8x8, jpegRoundTrip, JPEG_OVERHEAD_BYTES, psnr, quantTable, sizeCategory, ZIGZAG, LUMA_QUANT } from '@/lib/fourier/dct';
 import { seededRandom } from '@/lib/fourier/random';
 import { scene } from '@/lib/fourier/image';
 
@@ -42,5 +42,29 @@ describe('lib/fourier/dct', () => {
     expect(psnr(img, hi.pixels)).toBeGreaterThan(30);
     // a block of zeros costs just its DC code and end-of-block
     expect(blockBits(new Int16Array(64), 0)).toBe(3 + 4);
+  });
+
+  it('the basis images are the inverse transforms of single coefficients, and orthonormal', () => {
+    for (const [u, v] of [
+      [0, 0],
+      [3, 1],
+      [7, 7],
+    ]) {
+      const unit = new Float64Array(64);
+      unit[v * 8 + u] = 1;
+      const viaIdct = idct8x8(unit);
+      dctBasisImage(u, v).forEach((x, i) => expect(x).toBeCloseTo(viaIdct[i], 12));
+      expect(dctBasisImage(u, v).reduce((s, x) => s + x * x, 0)).toBeCloseTo(1, 12);
+    }
+    expect(dctBasisImage(1, 0).reduce((s, x, i) => s + x * dctBasisImage(0, 1)[i], 0)).toBeCloseTo(0, 12);
+  });
+
+  it('estimates file sizes that shrink with quality and stay below the raw size', () => {
+    const img = Float64Array.from(scene(64), (v) => v * 255);
+    const q90 = estimatedBytes(jpegRoundTrip(img, 64, 64, 90));
+    const q20 = estimatedBytes(jpegRoundTrip(img, 64, 64, 20));
+    expect(q20).toBeLessThan(q90);
+    expect(q20).toBeGreaterThan(JPEG_OVERHEAD_BYTES);
+    expect(estimatedBytes(jpegRoundTrip(new Float64Array(64 * 64).fill(128), 64, 64, 50))).toBeLessThan(JPEG_OVERHEAD_BYTES + 64 * 2);
   });
 });
