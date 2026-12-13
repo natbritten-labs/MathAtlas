@@ -118,14 +118,15 @@ export const PROOF_TECHNIQUES_PAGES: LessonInfo[] = [
     slug: 'when-proofs-go-wrong',
     title: 'When Proofs Go Wrong',
     shortTitle: 'Broken Proofs',
-    description: 'Stepping through false proofs to find the broken line: hidden division by zero, the missing-square puzzle, and Kempe’s 1879 four-colour argument',
-    demoCount: 3,
+    description:
+      'Stepping through false proofs to find the broken line: hidden division by zero, squaring that adds solutions, the missing-square puzzle, and Kempe’s 1879 four-colour argument',
+    demoCount: 4,
   },
   {
     slug: 'proofs-and-computers',
     title: 'Proofs and Computers',
     shortTitle: 'Computers',
-    description: 'A proof checker running in your browser, computer-assisted proofs from the Four Colour Theorem onwards, proof assistants, and AI, dated and sourced',
+    description: 'A tactic proof checker and a SAT solver running in your browser, and computer-assisted proofs, proof assistants and AI results from the Four Colour Theorem to 2026, dated and sourced',
     demoCount: 3,
   },
 ];
