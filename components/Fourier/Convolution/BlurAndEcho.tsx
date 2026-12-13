@@ -132,7 +132,7 @@ export function BlurAndEcho() {
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={gap.toExponential(1)} label="largest gap, sliding sum vs FFT" tone="emerald" />
           <DemoStat value={directOps.toLocaleString('en-GB')} label="multiply-adds, sliding sum" />
-          <DemoStat value={(3 * n * Math.log2(n)).toLocaleString('en-GB')} label="about, three FFTs" />
+          <DemoStat value={(3 * n * Math.log2(n)).toLocaleString('en-GB')} label="operations, three FFTs (roughly)" />
         </div>
         <DemoCallout>{message}</DemoCallout>
         <OptionGroup aria-label="Kernel" options={KERNELS} value={kind} onValueChange={setKind} />

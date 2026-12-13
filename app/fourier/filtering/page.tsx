@@ -55,7 +55,7 @@ export default function FilteringPage() {
           description={
             <p>
               The ideal low-pass filter’s impulse response is a sinc that never ends. A real filter must stop somewhere. Cut the sinc off abruptly and you get the
-              Gibbs overshoot of about 9%; taper it with a window and the leaks shrink. Then try few taps against many.
+              Gibbs overshoot, approaching 9% as the filter gets longer; taper it with a window and the leaks shrink. Then try few taps against many.
             </p>
           }
         />

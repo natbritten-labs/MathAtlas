@@ -102,16 +102,17 @@ export default function ConvolutionPage() {
         </ClientOnly>
         <DeepDive title="From Karatsuba to n log n" accentColor="purple">
           <p>
-            Schoolbook multiplication of two n-digit numbers takes about n<sup>2</sup> digit products, and Andrey Kolmogorov conjectured around 1956 that
-            nothing could do better. Anatoly Karatsuba, then a student in Kolmogorov’s seminar, refuted it in 1960 with a trick that needs about n
-            <sup>1.585</sup>. Arnold Schönhage and Volker Strassen used FFTs in 1971 to reach n log n log log n, running the transform over a ring of integers
+            Schoolbook multiplication of two n-digit numbers takes about n<sup>2</sup> digit products, and Andrey Kolmogorov conjectured that nothing
+            could do better, stating it at his Moscow State University seminar in 1960. Within a week Anatoly Karatsuba, a 23-year-old student there, refuted it
+            with a trick that needs about n<sup>1.585</sup>; Kolmogorov published it in 1962 under the names of Karatsuba and Yuri Ofman. Arnold Schönhage and Volker Strassen used FFTs in 1971 to reach n log n log log n, running the transform over a ring of integers
             modulo a number of the form 2<sup>k</sup> + 1 so that no rounding is needed. In 2019 David Harvey and Joris van der Hoeven reached n log n
             (“Integer multiplication in time O(n log n)”, published in Annals of Mathematics in 2021), the bound Schönhage and Strassen had conjectured to be
             optimal. Their algorithm only pays off for numbers far larger than any computer holds.
           </p>
           <p>
-            The demo uses an ordinary floating-point FFT and rounds. That is safe while the rounding error stays well under one half; the furthest output from
-            a whole number is shown, and for 2,000 digits it is around 10<sup>−11</sup>. Programs that multiply numbers with billions of digits, such as those
+            The demo uses an ordinary floating-point FFT and rounds. That is safe while the rounding error stays under one half. Known error bounds for
+            floating-point FFT convolution put it at a few times 10<sup>−9</sup> for two 2,000-digit numbers of all nines, the worst case; the furthest output
+            from a whole number is shown, and in practice it is around 10<sup>−11</sup>. Every product is also checked against exact BigInt arithmetic. Programs that multiply numbers with billions of digits, such as those
             computing π to record precision, use FFTs or number-theoretic transforms in the same way. See{' '}
             <ModuleLink href="/algorithms/fft">Fast Fourier Transform</ModuleLink> in Algorithms for the number-theoretic transform.
           </p>

@@ -31,10 +31,16 @@ export function AliasingHeard() {
   const mirrored = aliasIsMirrored(f, fs);
 
   // Measure what the samples give back: reconstruct a quarter-second at 16 kHz and find its peak.
+  // When every sample lands on a zero crossing (the tone is a whole multiple of fₛ/2) the
+  // samples are all zero to rounding, the reconstruction is silent, and an FFT peak would be noise.
   const measured = useMemo(() => {
     const samples = sampleSine(f, fs, Math.round(fs * 0.25));
+    let peak = 0;
+    for (const v of samples) peak = Math.max(peak, Math.abs(v));
+    if (peak < 1e-6) return NaN;
     return dominantFrequency(bandlimitedResample(samples, fs, 16000, 24), 16000);
   }, [f, fs]);
+  const silent = Number.isNaN(measured);
 
   // Time view: PERIODS sample periods.
   const tMax = PERIODS / fs;
@@ -57,10 +63,11 @@ export function AliasingHeard() {
   };
 
   let message: string;
-  if (alias < 1e-6) message = `${fmt(f, 0)} Hz is a whole multiple of the sampling rate, so every sample catches the wave at the same point in its cycle. The samples are constant: the tone has aliased all the way down to 0 Hz.`;
+  if (alias < 1e-6) message = `${fmt(f, 0)} Hz is a whole multiple of the sampling rate, so every sample catches the wave at the same point in its cycle, here a zero crossing. The samples are all zero: the tone has aliased all the way down to 0 Hz, and the reconstruction is silent.`;
   else if (f < nyquist)
     message = `${fmt(f, 0)} Hz is below the Nyquist frequency of ${fmt(nyquist, 0)} Hz, so no slower sine fits these samples. Reconstruction gives the tone back: play both and they sound the same.`;
-  else if (f === nyquist) message = `Exactly at the Nyquist frequency the samples alternate, and they cannot tell a sine from its phase: this is the edge case the theorem excludes.`;
+  else if (Math.abs(alias - nyquist) < 1e-6)
+    message = `${fmt(f, 0)} Hz lands exactly on the Nyquist frequency after folding. Every sample of this sine falls on a zero crossing, so the samples are all zero and the reconstruction is silent; a cosine at the same frequency would give samples alternating +1, −1. At exactly fₛ/2 the samples cannot tell amplitude from phase, which is why the theorem needs frequencies strictly below fₛ/2.`;
   else
     message = `${fmt(f, 0)} Hz is above the Nyquist frequency of ${fmt(nyquist, 0)} Hz. The yellow samples are exactly those of a ${fmt(alias, 0)} Hz sine${mirrored ? ' turned upside down' : ''} (amber), so that is what any reconstruction plays. Listen: the pitch you hear is the amber one.`;
 
@@ -95,9 +102,9 @@ export function AliasingHeard() {
           <DemoStat value={`${fmt(f, 0)} Hz`} label="tone" />
           <DemoStat value={`${fmt(nyquist, 0)} Hz`} label="Nyquist frequency fₛ/2" />
           <DemoStat value={`${fmt(alias, 0)} Hz`} label="alias, predicted by folding" tone={f > nyquist ? 'rose' : undefined} />
-          <DemoStat value={`${fmt(measured, 0)} Hz`} label="measured in the reconstruction" tone="emerald" />
+          <DemoStat value={silent ? 'silent' : `${fmt(measured, 0)} Hz`} label="measured in the reconstruction" tone="emerald" />
         </div>
-        <DemoCallout tone={f > nyquist ? 'rose' : undefined}>{message}</DemoCallout>
+        <DemoCallout tone={f >= nyquist ? 'rose' : undefined}>{message}</DemoCallout>
         <div className="grid gap-3 sm:grid-cols-2">
           <LabeledSlider label="tone frequency" value={f} min={100} max={MAX_F} step={10} displayValue={`${fmt(f, 0)} Hz`} onValueChange={setF} />
           <LabeledSlider label="sampling rate fₛ" value={fs} min={1000} max={16000} step={100} displayValue={`${fmt(fs, 0)} Hz`} onValueChange={setFs} tone="amber" />

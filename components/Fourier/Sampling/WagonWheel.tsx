@@ -71,7 +71,8 @@ export function WagonWheel() {
 
   const gapPerFrame = (speed / fps) * spokes; // spoke gaps moved per frame
   let message: string;
-  if (Math.abs(apparent) < 1e-6)
+  if (speed === 0) message = 'The wheel is not turning, so both views stand still. Speed it up.';
+  else if (Math.abs(apparent) < 1e-6)
     message = `Between frames the wheel turns exactly ${fmt(Math.round(gapPerFrame), 0)} spoke gap${Math.round(gapPerFrame) === 1 ? '' : 's'}, so every frame looks the same: the filmed wheel stands still while the real one spins at ${fmt(speed, 2)} turns a second.`;
   else if (apparent < 0)
     message = `Each frame the wheel turns ${fmt(gapPerFrame, 2)} spoke gaps. The nearest match is ${fmt(Math.round(gapPerFrame) - gapPerFrame, 2)} of a gap, backwards, so on film it creeps backwards at ${fmt(Math.abs(apparent), 2)} turns a second.`;

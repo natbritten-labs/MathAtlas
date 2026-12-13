@@ -77,10 +77,13 @@ export function Denoise() {
 
   const play = () => sound.play((ctx, out) => playSamples(ctx, out, (hear === 'clean' ? clean : hear === 'noisy' ? noisy : cleaned).map((v) => v * 0.7), RATE, { onEnded: sound.ended }));
 
-  const gain = after - before;
+  // With no noise the noisy signal is the clean one, so its SNR is infinite and an improvement is undefined.
+  const gain = Number.isFinite(before) ? after - before : NaN;
+  const dB = (v: number) => (v === Infinity ? '∞' : fmt(v, 1));
   const paramLabel = method === 'average' ? `${width} samples` : method === 'lowpass' ? `${fmt(cutoff, 0)} Hz` : method === 'gate' ? `${fmt(factor, 1)} × the noise floor` : '—';
   let message: string;
-  if (noise === 0) message = 'No noise at all: every filter can only make things worse. Add some noise.';
+  if (noise === 0)
+    message = `No noise at all, so the signal-to-noise ratio is infinite${method === 'none' ? '' : `, and filtering can only distort the chord: ${dB(after)} dB after`}. Add some noise.`;
   else if (method === 'none') message = `White noise spreads its energy evenly across every frequency (the flat floor in the spectrum), while the chord puts its energy into a few peaks. The signal-to-noise ratio is ${fmt(before, 1)} dB. Pick a filter.`;
   else if (method === 'average')
     message = `A moving average over ${width} samples is a crude low-pass: its spectrum is a sinc, so it lets some high noise back through its sidelobes and also dents the chord’s upper harmonics. SNR ${fmt(before, 1)} → ${fmt(after, 1)} dB.`;
@@ -111,9 +114,9 @@ export function Denoise() {
       </div>
       <DemoControls>
         <div className="grid grid-cols-3 gap-3">
-          <DemoStat value={`${fmt(before, 1)} dB`} label="SNR with noise" />
-          <DemoStat value={`${fmt(after, 1)} dB`} label="SNR after filtering" tone={gain > 0.5 ? 'emerald' : gain < -0.5 ? 'rose' : undefined} />
-          <DemoStat value={`${gain >= 0 ? '+' : ''}${fmt(gain, 1)} dB`} label="improvement" tone={gain > 0.5 ? 'emerald' : gain < -0.5 ? 'rose' : undefined} />
+          <DemoStat value={`${dB(before)} dB`} label="SNR with noise" />
+          <DemoStat value={`${dB(after)} dB`} label="SNR after filtering" tone={gain > 0.5 ? 'emerald' : gain < -0.5 ? 'rose' : undefined} />
+          <DemoStat value={Number.isFinite(gain) ? `${gain >= 0 ? '+' : ''}${fmt(gain, 1)} dB` : '—'} label="improvement" tone={gain > 0.5 ? 'emerald' : gain < -0.5 ? 'rose' : undefined} />
         </div>
         <DemoCallout tone={gain < -0.5 ? 'rose' : undefined}>{message}</DemoCallout>
         <OptionGroup aria-label="Method" options={METHODS} value={method} onValueChange={setMethod} />

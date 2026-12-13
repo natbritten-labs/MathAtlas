@@ -57,7 +57,7 @@ export function TransformRules() {
       scale > 1
         ? `f(${fmt(scale, 2)}t) is ${fmt(scale, 2)} times narrower, so its transform F(ω/${fmt(scale, 2)})/${fmt(scale, 2)} is that much wider and lower. Playing a recording faster raises every frequency by the same factor.`
         : scale < 1
-          ? `f(${fmt(scale, 2)}t) is stretched, so its transform squeezes and grows taller. The area under |F| keeps the energy balanced.`
+          ? `f(${fmt(scale, 2)}t) is stretched, so its transform squeezes and grows taller. The area under F stays 2π·f(0), so a narrower peak must be taller.`
           : 'At a = 1 nothing changes.';
 
   return (

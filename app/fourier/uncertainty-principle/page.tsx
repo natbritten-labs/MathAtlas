@@ -46,7 +46,9 @@ export default function UncertaintyPrinciplePage() {
         </ClientOnly>
         <Theorem kind="Theorem" name="Heisenberg, Kennard, Weyl">
           For any signal f with ∫|f|² dt finite and nonzero, with σ<sub>t</sub> the spread of |f(t)|² and σ<sub>ω</sub> the spread of |F(ω)|²,
-          σ<sub>t</sub>·σ<sub>ω</sub> ≥ 1/2, with equality exactly when f is a Gaussian, possibly shifted in time and frequency.
+          σ<sub>t</sub>·σ<sub>ω</sub> ≥ 1/2, with equality exactly when f is a Gaussian, possibly shifted in time and frequency. Here F(ω) = ∫f(t)e
+          <sup>−iωt</sup> dt with ω in radians per second; measured instead in ordinary frequency ω/2π, in hertz, the same bound reads σ<sub>t</sub>·σ<sub>f</sub> ≥
+          1/(4π) ≈ 0.08.
         </Theorem>
         <Proof>
           <p>
@@ -88,7 +90,7 @@ export default function UncertaintyPrinciplePage() {
           </p>
           <p>
             Dennis Gabor brought it back to signals in 1946 (“Theory of communication”, Journal of the IEE). He pictured the time–frequency plane as tiled by
-            cells of area about one, each carrying one piece of information, which he called logons, and proposed Gaussian-windowed tones as the most compact
+            cells of a smallest possible area, each carrying one piece of information, which he called logons, and proposed Gaussian-windowed tones as the most compact
             building blocks. These Gabor atoms are the ancestors of the windowed Fourier transform used in the spectrogram below and of wavelets.
           </p>
         </DeepDive>

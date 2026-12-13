@@ -28,6 +28,13 @@ describe('Sampling and Aliasing demos', () => {
     expect(container.textContent).toMatch(/below the Nyquist frequency/);
     slider('tone frequency', 4000);
     expect(container.textContent).toMatch(/0 Hz/);
+    expect(container.textContent).toMatch(/silent/);
+    // Exactly at the Nyquist frequency, and folded onto it, every sample of the sine is zero.
+    for (const f of [2000, 6000]) {
+      slider('tone frequency', f);
+      expect(container.textContent).toMatch(/samples are all zero and the reconstruction is silent/);
+      expect(container.textContent).not.toMatch(/\d Hz\s*measured in the reconstruction/);
+    }
     fireEvent.click(screen.getByRole('button', { name: 'Play' }));
     fireEvent.click(screen.getByRole('button', { name: 'Stop' }));
     fireEvent.click(screen.getByRole('radio', { name: 'The tone itself' }));
@@ -48,6 +55,8 @@ describe('Sampling and Aliasing demos', () => {
     expect(container.textContent).toMatch(/backwards/);
     slider('wheel speed', 1);
     expect(container.textContent).toMatch(/keeps up/);
+    slider('wheel speed', 0);
+    expect(container.textContent).toMatch(/not turning/);
     act(() => {
       vi.advanceTimersByTime(200);
     });

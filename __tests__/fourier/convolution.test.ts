@@ -133,6 +133,31 @@ describe('polynomials and big integers', () => {
     expect(multiplyDigits([9, 9], [9, 9]).raw).toEqual([81, 162, 81]);
   });
 
+  it('multiplies at the maximum length exactly, worst case included, with a wide rounding margin', () => {
+    const r = seededRandom(5);
+    const cases = [
+      ['9'.repeat(2000), '9'.repeat(2000)],
+      ['9'.repeat(2000), '1' + '0'.repeat(1999)],
+      [String(1 + Math.floor(r() * 9)) + Array.from({ length: 1999 }, () => Math.floor(r() * 10)).join(''), '9'.repeat(2000)],
+    ];
+    for (const [a, b] of cases) {
+      const p = multiplyDigits(parseDigits(a, 2000)!, parseDigits(b, 2000)!);
+      expect(p.product).toBe((BigInt(a) * BigInt(b)).toString());
+      // The error bound for this length is about 3e-9; the guard only triggers at 0.25.
+      expect(p.roundingError).toBeLessThan(1e-8);
+    }
+  });
+
+  it('rounds integer polynomial products exactly even with the largest coefficients allowed', () => {
+    const big = Array.from({ length: 64 }, () => 1e6);
+    const alt = Array.from({ length: 64 }, (_, i) => (i % 2 ? -999999 : 1e6));
+    for (const q of [big, alt]) {
+      const prod = multiplyPolynomials(big, q);
+      expect(prod).toEqual(Array.from(convolveDirect(big, q)));
+      expect(prod.every(Number.isInteger)).toBe(true);
+    }
+  });
+
   it('counts costs', () => {
     expect(multiplicationCosts(1000, 1000).schoolbook).toBe(1e6);
     expect(multiplicationCosts(1000, 1000).fft).toBeLessThan(1e5);

@@ -62,6 +62,11 @@ describe('Filtering demos', () => {
     expect(container.textContent).toMatch(/upper harmonics/);
     slider('noise level', 0);
     expect(container.textContent).toMatch(/No noise at all/);
+    // Zero noise: the SNR is shown as infinite and the improvement as undefined, never −∞ or NaN.
+    expect(container.textContent).toMatch(/∞ dB/);
+    expect(container.textContent).not.toMatch(/NaN|−?Infinity/);
+    fireEvent.click(screen.getByRole('radio', { name: 'No filter' }));
+    expect(container.textContent).toMatch(/infinite\. Add some noise/);
     fireEvent.click(screen.getByRole('button', { name: 'Play' }));
     expectFinite(container);
   });
