@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { LinearAlgebraPageLayout } from '@/components/LinearAlgebra/LinearAlgebraPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
@@ -118,9 +119,7 @@ export default function SingularValueDecompositionPage() {
             <strong>Real images.</strong> A photograph is a matrix of brightnesses whose singular values fall fast, since neighbouring rows look alike. Formats such as
             JPEG use a fixed cosine basis rather than the SVD, which would have to store its own u’s and v’s for every picture, but the principle of keeping the large
             components and discarding the small is the same. See also{' '}
-            <Link href="/fourier" className={LINK}>
-              Fourier
-            </Link>
+            <ModuleLink href="/fourier/2d-fourier">Fourier in Two Dimensions</ModuleLink>
             .
           </p>
         </DeepDive>
