@@ -19,7 +19,7 @@ const H = 220;
 const PAD_L = 34;
 const PAD_R = 10;
 const PAD_T = 10;
-const PAD_B = 22;
+const PAD_B = 32;
 const Y_LO = -13;
 const Y_HI = 1;
 
@@ -120,12 +120,12 @@ export function EpsilonNGame() {
           {Array.from({ length: xMax + 1 }, (_, lx) => lx)
             .filter((lx) => lx % Math.ceil(xMax / 6) === 0)
             .map((lx) => (
-              <text key={lx} x={sx(lx)} y={H - 6} fontSize={9} fill={INK.muted} textAnchor="middle">
+              <text key={lx} x={sx(lx)} y={H - 16} fontSize={9} fill={INK.muted} textAnchor="middle">
                 {`10${sup(lx)}`}
               </text>
             ))}
-          <text x={W - PAD_R} y={H - 6 - 10} fontSize={9} fill={INK.dim} textAnchor="end">
-            n
+          <text x={(PAD_L + W - PAD_R) / 2} y={H - 3} fontSize={9} fill={INK.dim} textAnchor="middle">
+            n (log scale)
           </text>
           {boundPath && <path d={boundPath} fill="none" stroke={INK.second} strokeDasharray="5 3" strokeWidth={1.3} />}
           <line x1={PAD_L} x2={W - PAD_R} y1={sy(Math.log10(shownEps))} y2={sy(Math.log10(shownEps))} stroke={INK.holds} strokeWidth={1.6} />

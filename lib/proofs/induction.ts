@@ -203,7 +203,7 @@ export function horseStep(colours: number[]): HorseLine[] {
       detail: 'Nothing to check: this only names the horses.',
     },
     {
-      text: `Leave out h${sub(k + 1)}. The other ${k} are a group of ${k}, so by P(${k}) they share a colour.`,
+      text: `Leave out h${sub(k + 1)}. ${k === 1 ? 'The other one is a group of 1' : `The other ${k} are a group of ${k}`}, so by P(${k}) ${k === 1 ? 'it has one colour' : 'they share a colour'}.`,
       groupA: first,
       groupB: [],
       status: firstSame ? 'holds' : 'hypothesis-fails',
@@ -212,7 +212,7 @@ export function horseStep(colours: number[]): HorseLine[] {
         : `On your herd these ${k} horses do not share a colour, so P(${k}) is false here and the step has nothing to work with. That is no flaw: the step only promises P(${k + 1}) when P(${k}) holds.`,
     },
     {
-      text: `Leave out h₁. The other ${k} are a group of ${k}, so by P(${k}) they share a colour.`,
+      text: `Leave out h₁. ${k === 1 ? 'The other one is a group of 1' : `The other ${k} are a group of ${k}`}, so by P(${k}) ${k === 1 ? 'it has one colour' : 'they share a colour'}.`,
       groupA: [],
       groupB: last,
       status: lastSame ? 'holds' : 'hypothesis-fails',

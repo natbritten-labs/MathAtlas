@@ -52,10 +52,12 @@ export function RootDescent() {
   const lastGap = steps.length ? steps[steps.length - 1].gap : BigInt(0);
   const inputError = !ok ? [p, q].map((x) => ('error' in x && x.error !== 'empty' ? x.error : '')).find(Boolean) || 'Type a numerator and a denominator.' : null;
 
+  const chartH = steps.length ? 34 + Math.min(12, steps.length) * 15 + (steps.length > 12 ? 16 : 0) : 70;
+
   return (
     <DemoFrame>
       <div className="p-2" style={{ background: INK.background }}>
-        <svg viewBox="0 0 400 230" width="100%" role="img" aria-label={`Denominators in the descent for the square root of ${n}, ${steps.length} step${steps.length === 1 ? '' : 's'}.`}>
+        <svg viewBox={`0 0 400 ${chartH}`} width="100%" role="img" aria-label={`Denominators in the descent for the square root of ${n}, ${steps.length} step${steps.length === 1 ? '' : 's'}.`}>
           <text x={8} y={16} fontSize={10} fill={INK.dim}>
             denominator at each step (bar length = number of digits)
           </text>
@@ -75,12 +77,12 @@ export function RootDescent() {
             );
           })}
           {steps.length > 12 && (
-            <text x={26} y={218} fontSize={9} fill={INK.muted}>
+            <text x={26} y={chartH - 6} fontSize={9} fill={INK.muted}>
               … {steps.length - 12} more steps
             </text>
           )}
           {!steps.length && (
-            <text x={200} y={115} fontSize={11} fill={INK.dim} textAnchor="middle">
+            <text x={200} y={48} fontSize={11} fill={INK.dim} textAnchor="middle">
               type a fraction p/q below
             </text>
           )}

@@ -72,8 +72,11 @@ export function HorsesProof() {
               </text>
             </g>
           ))}
-          <text x={8} y={18} fontSize={10} fill={INK.dim}>
-            teal bracket: first group · amber bracket: second group · click a horse to change its colour
+          <text x={8} y={14} fontSize={10} fill={INK.dim}>
+            teal bracket: first group · amber bracket: second group
+          </text>
+          <text x={8} y={27} fontSize={10} fill={INK.dim}>
+            click a horse to change its colour
           </text>
         </svg>
       </div>

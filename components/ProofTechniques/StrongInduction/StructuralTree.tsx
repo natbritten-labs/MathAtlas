@@ -136,7 +136,7 @@ export function StructuralTree() {
           <DemoStat value={leaves(tree) - internal(tree)} label="Leaves − internal nodes" tone="emerald" />
         </div>
         <div className="grid gap-3 text-xs sm:grid-cols-2">
-          <pre className="overflow-x-auto rounded-md p-3 font-mono" style={{ background: INK.panel, color: INK.text }}>
+          <pre className="overflow-x-auto whitespace-pre-wrap rounded-md p-3 font-mono" style={{ background: INK.panel, color: INK.text }}>
             {`leaves(t) =
   if t is a leaf: 1
   else: leaves(left) + leaves(right)
