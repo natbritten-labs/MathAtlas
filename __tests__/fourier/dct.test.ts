@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { blockBits, dct, dct8x8, idct, idct8x8, jpegRoundTrip, psnr, quantTable, sizeCategory, ZIGZAG, LUMA_QUANT } from '@/lib/fourier/dct';
-import { seededRandom } from '@/lib/fourier/signals';
+import { seededRandom } from '@/lib/fourier/random';
 import { scene } from '@/lib/fourier/image';
 
 describe('lib/fourier/dct', () => {

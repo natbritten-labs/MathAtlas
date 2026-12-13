@@ -11,7 +11,7 @@
  */
 
 import { fftInPlace, isPowerOfTwo } from './fft';
-import { gaussianRandom, seededRandom } from './signals';
+import { gaussianRandom, seededRandom } from './random';
 import type { Complex } from './types';
 
 export type Modulation = 'qpsk' | '16qam';

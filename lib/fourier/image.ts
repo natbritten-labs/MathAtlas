@@ -5,7 +5,7 @@
  */
 
 import { fft2dInPlace, mirrorIndex, signedFrequency } from './fft';
-import { seededRandom } from './signals';
+import { seededRandom } from './random';
 
 /**
  * Sinusoidal stripes: `cycles` across the image, the wave vector at `angle`

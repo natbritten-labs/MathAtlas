@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { binGains, circularConvolve, convolveBySpectra, filterSpectrum, gainAt, makeKernel, presetGain } from '@/lib/fourier/filter';
 import { fft } from '@/lib/fourier/fft';
-import { synthesize, seededRandom, resample } from '@/lib/fourier/signals';
+import { synthesize, resample } from '@/lib/fourier/signals';
+import { seededRandom } from '@/lib/fourier/random';
 
 describe('lib/fourier/filter', () => {
   it('convolution theorem: sliding sum equals IFFT(FFT(x)·FFT(h))', () => {
