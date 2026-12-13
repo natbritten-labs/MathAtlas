@@ -1,0 +1,9 @@
+How do you prove that something can't be done? Not by trying and failing, because you might just not have tried hard enough. Instead, find a quantity that none of the allowed moves can change. That's an invariant. If it has one value at the start and a different value at the target, the target is out of reach, forever.
+
+The first demo is the fifteen puzzle. Slide tiles into the gap and watch two things. One is whether the arrangement of the squares is an even or an odd permutation. The other is how far the gap is from the bottom right corner. Every slide flips both at once, so their sum keeps the same parity. Now lift out fourteen and fifteen and swap them. The frame turns rose: the sum is odd, the solved puzzle is even, and no amount of sliding will ever fix it. On the three by three board, the page can visit every reachable position, and finds exactly half of all arrangements.
+
+The second demo is a board for dominoes. Click squares to cut them out. Every domino covers one dark square and one light one, so if the counts differ, there's no tiling, and that's the whole proof. When a tiling exists the dominoes appear in teal. But try the board called balanced but stuck. The colours match, and there's still no tiling. Rings in rose and amber show the squares that can't all be covered.
+
+The third demo is Douglas Hofstadter's MU puzzle. Start from M I and apply the rules, trying to reach M U. Watch the number of I's. Its remainder when you divide by three starts at one, and no rule can ever make it zero. M U has no I's at all, so you'll never get there.
+
+The last demo turns this around. A monovariant is a whole number that falls with every move. Sort bars by swapping neighbours, or split a group of rivals, and watch the count drop. A whole number can't drop forever, so the process has to stop.

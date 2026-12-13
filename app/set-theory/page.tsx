@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { SET_THEORY_PAGES, getTotalSetTheoryDemos } from '@/lib/set-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
@@ -69,9 +70,7 @@ export default function SetTheoryOverview() {
           Logic
         </Link>
         {' '}for the formal language the axioms are written in,{' '}
-        <Link href="/proof-techniques" className="text-teal-600 dark:text-teal-400 hover:underline">
-          Proof Techniques
-        </Link>
+        <ModuleLink href="/proof-techniques">Proof Techniques</ModuleLink>
         {' '}for proving a function injective or a set countable,{' '}
         <Link href="/combinatorics" className="text-orange-600 dark:text-orange-400 hover:underline">
           Combinatorics

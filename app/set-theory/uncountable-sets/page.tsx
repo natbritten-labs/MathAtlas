@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { SetTheoryPageLayout } from '@/components/SetTheory/SetTheoryPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
@@ -109,7 +110,11 @@ export default function UncountableSetsPage() {
             <Link href="/p-versus-np/what-is-a-computation" className={LINK}>
               P versus NP: What Is a Computation?
             </Link>
-            , which runs a diagonal machine.
+            , which runs a diagonal machine, and{' '}
+            <ModuleLink href="/proof-techniques/diagonal-arguments" className={LINK}>
+              Proof Techniques: Diagonal Arguments
+            </ModuleLink>
+            , which puts Cantor, Russell and Turing side by side.
           </p>
         </DeepDive>
       </section>

@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { SetTheoryPageLayout } from '@/components/SetTheory/SetTheoryPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
@@ -158,9 +159,9 @@ export default function OrdersPage() {
             <strong>Counting.</strong> The demo counts linear extensions by building them up one down-set at a time: the number of ways to reach a down-set S is the sum,
             over the maximal elements x of S, of the number of ways to reach S without x. Counting linear extensions in general is hard (it is #P-complete, a result of
             Brightwell and Winkler), so this works only for small posets. See also{' '}
-            <Link href="/proof-techniques/well-ordering-principle" className={LINK}>
+            <ModuleLink href="/proof-techniques/well-ordering-principle" className={LINK}>
               Proof Techniques: the well-ordering principle
-            </Link>{' '}
+            </ModuleLink>{' '}
             and{' '}
             <Link href="/machine-learning/backpropagation" className={LINK}>
               Machine Learning: backpropagation

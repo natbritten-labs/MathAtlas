@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { SetTheoryPageLayout } from '@/components/SetTheory/SetTheoryPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
@@ -60,9 +61,9 @@ export default function CountableSetsPage() {
             elements must send two elements to the same place. So for a finite set, “a part is smaller than the whole” is a theorem, and for an infinite one it fails.
             (Showing that every set which is not finite has a countably infinite subset, and so satisfies Dedekind’s definition, needs a little of the axiom of choice.)
             See also{' '}
-            <Link href="/proof-techniques/pigeonhole-principle" className={LINK}>
+            <ModuleLink href="/proof-techniques/pigeonhole-principle" className={LINK}>
               Proof Techniques: the pigeonhole principle
-            </Link>
+            </ModuleLink>
             .
           </p>
           <p>

@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { GeometryPageLayout } from '@/components/Geometry/GeometryPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
@@ -71,9 +72,9 @@ export default function PythagorasPage() {
             the stories about him were written down centuries after his death. It was known much earlier. Old Babylonian
             tablets from around 1800 BCE use it (see the third demo), and in China the Zhoubi Suanjing states it as the
             “gougu” theorem, after the names for the two shorter sides. See also:{' '}
-            <Link href="/proof-techniques/direct-proof" className={LINK}>
+            <ModuleLink href="/proof-techniques/direct-proof" className={LINK}>
               Direct Proof
-            </Link>
+            </ModuleLink>
             .
           </p>
         </DeepDive>

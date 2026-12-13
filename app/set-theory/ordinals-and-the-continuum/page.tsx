@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { SetTheoryPageLayout } from '@/components/SetTheory/SetTheoryPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
@@ -60,9 +61,9 @@ export default function OrdinalsAndTheContinuumPage() {
             β below a limit λ then P(λ) holds. If some ordinal failed, the least failure would be 0, a successor or a limit, and each case is ruled out. Example:
             ordinal addition is defined by α + 0 = α, α + (β + 1) = (α + β) + 1, and α + λ = the least ordinal above every α + β with β &lt; λ. Then 0 + β = β for
             all β: 0 + 0 = 0; 0 + (β + 1) = (0 + β) + 1 = β + 1; and at a limit, 0 + λ is the least ordinal above every β &lt; λ, which is λ. See also{' '}
-            <Link href="/proof-techniques/mathematical-induction" className={LINK}>
+            <ModuleLink href="/proof-techniques/mathematical-induction" className={LINK}>
               Proof Techniques: Mathematical Induction
-            </Link>
+            </ModuleLink>
             .
           </p>
           <p>

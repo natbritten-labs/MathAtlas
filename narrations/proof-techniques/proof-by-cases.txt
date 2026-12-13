@@ -1,0 +1,11 @@
+When one argument will not cover everything, split the problem into cases, prove each case, and make sure the cases between them cover every possibility.
+
+For whole numbers, the natural split is by remainder. Every integer leaves exactly one remainder when you divide by m, and the remainder of n squared depends only on the remainder of n. So a claim about infinitely many integers can come down to m small checks.
+
+The first demo draws the remainders round a circle. A blue arrow runs from each remainder to the remainder of its square. Teal dots are remainders a square can leave; rose rings are remainders it never can. With m equal to four, even squares leave zero and odd squares leave one. So a square is never three more than a multiple of four, and no square is checked one by one to know it. Try cubes, and m equal to seven.
+
+The second demo adds squares together. Each choice of remainders is a case, and the bars count where the cases land. Modulo four, two squares can never add up to three, so twenty-three is not a sum of two squares. But cases only rule numbers out. Twenty-one passes the test and still is not a sum of two squares. With four squares, nothing is ever ruled out, and Lagrange proved in seventeen seventy that every positive whole number is a sum of four squares.
+
+The third demo lets the computer check the cases. Type a polynomial and a divisor, say n to the fifth minus n, and thirty. The page checks all thirty remainders, turning each square green, and a single rose square is a counterexample. Thirty cases prove the claim for every integer, because no integer falls outside them.
+
+The Four Colour Theorem was proved in this shape. Appel and Haken showed in nineteen seventy-six that every map must contain one of a finite list of configurations, nearly two thousand of them, and a computer checked each one. In nineteen ninety-seven, Robertson, Sanders, Seymour and Thomas cut the list to six hundred and thirty-three.
