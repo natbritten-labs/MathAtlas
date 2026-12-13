@@ -102,7 +102,7 @@ export default function TheDftAndFftPage() {
           <p>
             Carl Friedrich Gauss used the idea around 1805, to interpolate the orbits of the asteroids Pallas and Juno from a handful of observations. He split
             the sums the same way, but the work stayed in his notebooks: it appeared in Latin in volume 3 of his collected works in 1866, after his death, and
-            went unnoticed. The connection was made by Michael Heideman, Don Johnson and Sidney Burrus in 1984. Others rediscovered parts of the method in
+            went unnoticed. Herman Goldstine pointed it out in his 1977 history of numerical analysis, and Michael Heideman, Don Johnson and Sidney Burrus traced the story in detail in 1984. Others rediscovered parts of the method in
             between, among them Danielson and Lanczos in 1942.
           </p>
           <p>

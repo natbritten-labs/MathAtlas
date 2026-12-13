@@ -54,20 +54,31 @@ export function ErrorCurve() {
   const slopeAt = (m: number) => (errors[2 * m] > 0 && errors[m] > 0 ? Math.log(errors[2 * m] / errors[m]) / Math.log(2) : NaN);
   const slope = used >= 4 && 2 * used < errors.length ? slopeAt(used) : NaN;
 
+  // Circles of any real size. A symmetric curve such as the square uses only a fraction of the
+  // frequencies, and its error drops to rounding level once they are all in.
+  const nonzero = curve.cycles.filter((c) => c.radius > 1e-9 * size).length;
   // Smooth or cornered, judged over the whole curve: doubling from 40 to 80 circles cuts a smooth
-  // curve's error by far more than a power law with corners would.
-  const smooth = errors.length > 80 && (errors[80] === 0 || errors[40] / errors[80] > 8);
+  // curve's error by far more than a power law with corners would. Only meaningful while circles
+  // of real size remain beyond 80.
+  const smooth = nonzero > 80 && errors.length > 80 && errors[40] / errors[80] > 8;
 
   let message: string;
   if (!total || size < 1e-9) message = 'A curve with no size has nothing to approximate. Pick a curve or drag to draw one.';
-  else if (rel < 1e-6) message = `At ${used} circles the error has fallen below a millionth of the curve’s size.`;
+  else if (rel < 1e-6)
+    message =
+      used >= nonzero && nonzero < total
+        ? `At ${used} circles the error is gone, up to rounding. This curve has only ${nonzero} circles of any size: its symmetry rules every other frequency out, so once they are all in there is nothing left to add.`
+        : `At ${used} circles the error has fallen below a millionth of the curve’s size.`;
+  else if (rel < 1e-4) message = `At ${used} circles the error is already below a ten-thousandth of the curve’s size; what is left are details far too small to see.`;
   else
     message = `At ${used} circles the error is ${fmt(rel * 100, 3)}% of the size; 1% takes ${need1} circles and 0.1% takes ${need01}. ${
       Number.isFinite(slope) ? `Doubling the circles from here cuts the error by a factor of ${fmt(2 ** -slope, 1)}. ` : ''
     }${
       smooth
         ? 'Further along the curve bends down ever more steeply: faster than any power law, the mark of a smooth curve.'
-        : 'Further along the curve stays close to a straight line, a power law: corners or sharp turns are slowing it down.'
+        : nonzero <= 80
+          ? `Until all ${nonzero} circles of real size are in, the curve stays close to a straight line, a power law set by the corners; then the error drops to nothing, because symmetry rules out every other frequency.`
+          : 'Further along the curve stays close to a straight line, a power law: corners or sharp turns are slowing it down.'
     }`;
 
   return (

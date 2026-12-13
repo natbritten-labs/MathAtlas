@@ -70,12 +70,15 @@ export function WindingMachine() {
   const sig = makeFrame(W, 120, [0, duration], [-reach, reach], { left: 36 });
 
   const size = cabs(centre);
-  const match = parts.find((p) => Math.abs(p.freq - nu) < 0.051);
+  // A component counts as matched only within a small fraction of the peak width 1/T, so the callout's
+  // "half the amplitude" stays true for long signals, whose peaks are narrow.
+  const tolerance = Math.min(0.051, 0.15 / duration);
+  const match = parts.find((p) => Math.abs(p.freq - nu) < tolerance);
   let message: string;
-  if (match && match.freq === 0 && nu < 0.051)
+  if (match && match.freq === 0)
     message = `At ν = 0 nothing is wound: the centre of mass is just the average of the signal, ${fmt(centre.re, 3)}. That is the constant term, the coefficient at frequency 0.`;
   else if (match)
-    message = `ν matches the ${fmt(match.freq, 1)} Hz component: every lap of the winding puts its peaks on the same side, so the wound curve is lopsided and its centre sits ${fmt(size, 3)} from the origin, half the component’s amplitude (${fmt(match.amp / 2, 3)}). Its angle is the component’s phase.`;
+    message = `ν matches the ${fmt(match.freq, 1)} Hz component: every lap of the winding puts its peaks on the same side, so the wound curve is lopsided and its centre sits ${fmt(size, 3)} from the origin, close to half the component’s amplitude (${fmt(match.amp / 2, 3)}); the other components leak in a little over a finite stretch. Its angle is the component’s phase.`;
   else if (size < 0.03)
     message = `At ν = ${fmt(nu, 2)} the winding spreads the signal evenly round the origin, and its centre of mass is close to 0 (${fmt(size, 3)}). There is no ${fmt(nu, 2)} Hz in this signal.`;
   else
@@ -127,7 +130,7 @@ export function WindingMachine() {
           <LabeledSlider label="length of signal T" value={duration} min={1} max={8} step={0.5} onValueChange={setDuration} displayValue={`${fmt(duration, 1)} s`} />
         </div>
         <DemoNote>
-          {`The centre of mass is the average of ${samples} wound points, (1/T)∫ g(t)e^(−2πiνt) dt by the rectangle rule; the dashed green ring is the same integral done exactly. The sky-blue curve is its distance from 0 for every ν, which is the magnitude of the Fourier transform of the stretch of signal shown.`}
+          {`The centre of mass is the average of ${samples} wound points, (1/T)∫ g(t)e^(−2πiνt) dt by the rectangle rule; the dashed green ring is the same integral done exactly. The sky-blue curve is its distance from 0 for every ν, which is, up to the factor 1/T, the magnitude of the Fourier transform of the stretch of signal shown.`}
         </DemoNote>
       </DemoControls>
     </DemoFrame>

@@ -17,7 +17,7 @@ type Show = 'both' | 'dirichlet' | 'fejer';
 const W = 600;
 const N_MAX = 40;
 const NOTE =
-  'D_N(x) = sin((N + ½)x)/sin(x/2) and F_N(x) = sin²((N + 1)x/2)/((N + 1) sin²(x/2)). The integrals are midpoint sums with at least 4000 panels, enough to resolve every oscillation.';
+  'D_N(x) = sin((N + ½)x)/sin(x/2) and F_N(x) = sin²((N + 1)x/2)/((N + 1) sin²(x/2)). The Fejér integral is a midpoint sum with 4000 panels; the Lebesgue constants use their exact formula, 1/(2N + 1) + (2/π)Σ tan(πk/(2N + 1))/k.';
 
 export function Kernels() {
   const [n, setN] = useState(8);

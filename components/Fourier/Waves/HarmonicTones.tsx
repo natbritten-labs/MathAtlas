@@ -48,7 +48,9 @@ export function HarmonicTones() {
 
   const maxRatio = Math.max(...partials.map((p) => p.ratio), 1);
   const spec = makeFrame(W, SPEC_H, [0, Math.ceil(maxRatio) + 0.8], [0, 1.05], { left: 36, bottom: 24 });
-  const ampMax = Math.max(1e-9, ...partials.map((p) => Math.abs(p.amp)));
+  // Bars are drawn relative to the loudest partial; once every bar is at zero, edits start again on a scale of 1.
+  const loudest = Math.max(0, ...partials.map((p) => Math.abs(p.amp)));
+  const ampMax = loudest > 1e-6 ? loudest : 1;
 
   // Drag on the spectrum to set the nearest partial's height.
   const edit = (e: React.PointerEvent<SVGSVGElement>) => {

@@ -78,7 +78,7 @@ export default function EpicyclesPage() {
             The DFT keeps lengths: (1/N)Σ|z<sub>j</sub>|² = Σ|c<sub>k</sub>|², Parseval’s identity for the discrete transform. Apply it to the difference
             between the curve and a reconstruction that keeps some circles and drops others: the difference has exactly the dropped coefficients, so its mean
             square size is the sum of their squared radii. To make that as small as possible with m circles, drop the smallest. No other choice of m circles
-            can do better, which is why every demo here sorts by size.
+            can do better, which is why every demo here sorts by size (after the fixed centre term, the curve’s centre of mass, which the demos always keep).
           </p>
           <p>
             A curve that looks the same after turning by 1/k of a full turn, traced once anticlockwise, satisfies z(t + 1/k) = e<sup>2πi/k</sup>z(t).
@@ -105,7 +105,7 @@ export default function EpicyclesPage() {
         </ClientOnly>
         <DeepDive title="Ptolemy’s epicycles" accentColor="purple">
           <p>
-            Circles on circles are older than Fourier by seventeen centuries. To explain why the planets sometimes seem to move backwards across the sky, Greek
+            Circles on circles are older than Fourier by about two thousand years. To explain why the planets sometimes seem to move backwards across the sky, Greek
             astronomers put each planet on a small circle, the epicycle, whose centre rides round a large one, the deferent. Apollonius of Perga and Hipparchus
             used the idea in the 3rd and 2nd centuries BCE, and Ptolemy’s <em>Almagest</em>, written around 150 CE, built a whole planetary system from it, with refinements such as the
             equant that are not pure circles. Copernicus, putting the Sun at the centre in 1543, still needed epicycles; Kepler’s ellipses (1609) replaced them.

@@ -41,7 +41,8 @@ export function StandingWaves() {
     phase: isString ? 0 : (phaseDeg * Math.PI) / 180,
   };
   const frame = makeFrame(W, 240, [0, LENGTH], [-2.2, 2.2], { left: 30, bottom: 22 });
-  const { nodes, antinodes } = nodesAndAntinodes(w, 0, LENGTH);
+  // With no leftward wave every point swings equally, so there are no near-nodes to mark.
+  const { nodes, antinodes } = w.left === 0 ? { nodes: [], antinodes: [] } : nodesAndAntinodes(w, 0, LENGTH);
   const exactNodes = w.left === w.right;
   const swr = standingWaveRatio(w.right, w.left);
   const minSwing = Math.abs(w.right - w.left);

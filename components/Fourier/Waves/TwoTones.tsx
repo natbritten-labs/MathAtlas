@@ -109,7 +109,8 @@ export function TwoTones() {
   const interval = intervalName(f1, f2);
 
   let message: string;
-  if (a1 === 0 || a2 === 0) message = 'One wave has amplitude 0, so the sum is just the other wave.';
+  if (a1 === 0 && a2 === 0) message = 'Both waves have amplitude 0, so there is nothing to add and nothing to hear.';
+  else if (a1 === 0 || a2 === 0) message = 'One wave has amplitude 0, so the sum is just the other wave.';
   else if (same) {
     const pct = amp / (a1 + a2);
     message =
@@ -124,7 +125,9 @@ export function TwoTones() {
   else
     message = interval
       ? `${f1} Hz and ${f2} Hz are in a simple ratio, ${interval}: the sum repeats exactly every ${fmt(1000 / gcdHz(f1, f2), 1)} ms, and you hear two notes that blend.`
-      : `The waves are far apart in frequency, so the ear separates them into two notes. The sum still repeats, every 1/${gcdHz(f1, f2)} of a second, but that is too slow to hear as a pitch.`;
+      : gcdHz(f1, f2) < 20
+        ? `The waves are far apart in frequency, so the ear separates them into two notes. The sum still repeats, every 1/${gcdHz(f1, f2)} of a second, but that is too slow to hear as a pitch.`
+        : `The waves are far apart in frequency, so the ear separates them into two notes. The sum repeats ${gcdHz(f1, f2)} times a second, since both are harmonics of ${gcdHz(f1, f2)} Hz, but their ratio is not a simple one, so the notes do not blend.`;
 
   const play = () =>
     sound.play((ctx, out) => {

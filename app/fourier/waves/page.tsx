@@ -102,7 +102,7 @@ export default function WavesPage() {
         </ClientOnly>
         <DeepDive title="Why strings and pipes make harmonics, and bells do not" accentColor="purple">
           <p>
-            A string tied at both ends can only hold standing waves with a whole number of half-wavelengths along it, as the second demo showed. Their
+            A string tied at both ends can only hold standing waves with a whole number of half-wavelengths along it, as the standing-wave demo shows. Their
             frequencies are f, 2f, 3f and so on, because the wave speed is the same for all of them. Plucking excites many at once: a string plucked at a point
             a fifth of the way along has no fifth, tenth or fifteenth harmonic, since those modes have a node exactly where the finger was. The amplitudes in the
             plucked recipe are computed from that triangle shape.

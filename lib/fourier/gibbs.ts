@@ -116,10 +116,15 @@ export function kernelL1(kernel: (x: number) => number, steps = 4000): number {
 /**
  * The Lebesgue constant L_N = (1/2π)∫|D_N|: the worst factor by which S_N can magnify a bounded
  * function. It grows like (4/π²) ln N, which is why continuous functions can have divergent
- * Fourier series. Panels scale with N so each oscillation is resolved.
+ * Fourier series. Computed from the exact finite sum
+ *   L_N = 1/(2N + 1) + (2/π) Σ_{k=1}^{N} tan(πk/(2N + 1))/k,
+ * which the tests check against numerical integration of |D_N|.
  */
 export function lebesgueConstant(n: number): number {
-  return kernelL1((x) => dirichletKernel(x, n), Math.max(4000, 40 * (2 * n + 1)));
+  const N = Math.max(0, Math.floor(n));
+  let s = 1 / (2 * N + 1);
+  for (let k = 1; k <= N; k++) s += ((2 / Math.PI) * Math.tan((Math.PI * k) / (2 * N + 1))) / k;
+  return s;
 }
 
 /* Parseval's identity: (1/π)∫ f² = a₀²/2 + Σ (aₙ² + bₙ²). */

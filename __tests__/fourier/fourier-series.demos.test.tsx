@@ -86,4 +86,13 @@ describe('Fourier Series demos survive every control', () => {
     expect(screen.getByText(/Your drawing’s coefficients fall like/)).toBeTruthy();
     expectFinite(container);
   });
+
+  it('coefficient integral: a₀ is explained as twice the average, not as an amount of cos 0x', () => {
+    render(<CoefficientIntegral />);
+    fireEvent.click(screen.getByRole('radio', { name: 'Pulse' }));
+    fireEvent.click(screen.getByRole('radio', { name: /cos nx/ }));
+    fireEvent.change(screen.getByRole('slider', { name: 'harmonic n' }), { target: { value: 0 } });
+    expect(screen.getByText(/twice its average value/)).toBeTruthy();
+    expect(screen.queryByText(/of cos 0x/)).toBeNull();
+  });
 });

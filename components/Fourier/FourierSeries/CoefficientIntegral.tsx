@@ -84,6 +84,10 @@ export function CoefficientIntegral() {
           ? 'The wave is even, f(−x) = f(x), and sin nx is odd, so the product is odd and its two halves cancel: an even wave has no sines.'
           : `The wave has no ${kind} ${n}x in it.`
     }`;
+  else if (kind === 'cos' && n === 0)
+    message = `a₀ = ${fmt(value, 4)}: with cos 0x = 1 the integral is just (1/π) times the area under the wave, twice its average value. The series starts from the constant a₀/2 = ${fmt(value / 2, 4)}${
+      exact !== null ? `; the formula gives a₀ = ${fmt(exact, 4)}` : ''
+    }.`;
   else
     message = `${name} = ${fmt(value, 4)}. The product leans ${value > 0 ? 'positive' : 'negative'}, so the wave contains ${fmt(Math.abs(value), 3)} of ${kind} ${n}x${
       exact !== null ? `; the formula gives ${fmt(exact, 4)}` : ''

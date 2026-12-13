@@ -77,4 +77,14 @@ describe('Epicycles demos survive every control and every drawing', () => {
     expect(screen.getByText(/A curve with no size/)).toBeTruthy();
     expectFinite(container);
   });
+
+  it('error curve: the square’s error vanishes once its few circles are in, and is not called smooth', () => {
+    render(<ErrorCurve />);
+    fireEvent.click(screen.getByRole('radio', { name: 'Square' }));
+    fireEvent.change(screen.getByRole('slider', { name: 'circles' }), { target: { value: 30 } });
+    expect(screen.queryByText(/mark of a smooth curve/)).toBeNull();
+    expect(screen.getByText(/symmetry rules out every other frequency/)).toBeTruthy();
+    fireEvent.change(screen.getByRole('slider', { name: 'circles' }), { target: { value: 100 } });
+    expect(screen.getByText(/the error is gone, up to rounding/)).toBeTruthy();
+  });
 });

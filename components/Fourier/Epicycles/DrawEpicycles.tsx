@@ -47,7 +47,7 @@ export function DrawEpicycles() {
     message = `${used} circles, largest first. The amber path has the right overall shape but misses details: its RMS distance from your curve is ${fmt(relErr * 100, 1)}% of the curve’s size. Corners and sharp turns need many small, fast circles.`;
   else
     message = `${used} circles redraw the curve to within ${fmt(relErr * 100, 2)}% of its size.${
-      curve.crossings > 0 ? ` The curve crosses itself ${curve.crossings} time${curve.crossings === 1 ? '' : 's'}; the transform does not mind, since it only sees a sequence of points.` : ''
+      curve.crossings > 0 ? ` The curve crosses itself ${curve.crossings} time${curve.crossings === 1 ? '' : 's'} (counting each pair of crossing strands); the transform does not mind, since it only sees a sequence of points.` : ''
     } With all ${total} circles the path passes exactly through all ${SAMPLES} sample points.`;
 
   return (
@@ -69,7 +69,7 @@ export function DrawEpicycles() {
         <div className="space-y-3 text-sm">
           <DemoStat value={`${used} of ${total}`} label="circles used, largest first" />
           <DemoStat value={`${fmt(relErr * 100, 2)}%`} label="RMS error, share of the curve’s size" />
-          <DemoStat value={curve.raw.length ? curve.crossings : '—'} label="places the curve crosses itself" />
+          <DemoStat value={curve.raw.length ? curve.crossings : '—'} label="self-crossings (pairs of strands)" />
           <p className="text-xs text-muted-foreground">
             Violet: the curve. Sky blue: the circles, each riding on the last. Amber: the path the last one traces.
           </p>

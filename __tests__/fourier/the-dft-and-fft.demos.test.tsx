@@ -64,4 +64,15 @@ describe('The DFT and the FFT demos', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Start' }));
     unmount();
   });
+
+  it('the DFT matrix does not claim the even rows of a square wave vanish for odd N', () => {
+    render(<DftMatrix />);
+    fireEvent.click(screen.getByRole('radio', { name: 'Square' }));
+    fireEvent.change(screen.getByRole('slider', { name: 'N, the number of samples' }), { target: { value: 5 } });
+    fireEvent.change(screen.getByRole('slider', { name: 'row k' }), { target: { value: 2 } });
+    expect(screen.queryByText(/X\[2\] = 0/)).toBeNull();
+    expect(screen.getByText(/With an odd N/)).toBeTruthy();
+    fireEvent.change(screen.getByRole('slider', { name: 'N, the number of samples' }), { target: { value: 6 } });
+    expect(screen.getByText(/X\[2\] = 0/)).toBeTruthy();
+  });
 });

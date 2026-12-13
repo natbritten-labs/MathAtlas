@@ -66,4 +66,18 @@ describe('Waves demos survive every control', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Play the tone' }));
     expectFinite(container);
   });
+
+  it('two tones: callouts stay true at silence and for a far-apart pair with an audible common pitch', () => {
+    render(<TwoTones />);
+    fireEvent.change(slider('amplitude of wave 1'), { target: { value: 0 } });
+    fireEvent.change(slider('amplitude of wave 2'), { target: { value: 0 } });
+    expect(screen.getByText(/Both waves have amplitude 0/)).toBeTruthy();
+    fireEvent.change(slider('amplitude of wave 1'), { target: { value: 1 } });
+    fireEvent.change(slider('amplitude of wave 2'), { target: { value: 1 } });
+    // 330 Hz and 770 Hz are 3 : 7, both harmonics of 110 Hz: the sum repeats 110 times a second.
+    fireEvent.change(slider('frequency of wave 1'), { target: { value: 330 } });
+    fireEvent.change(slider('frequency of wave 2'), { target: { value: 770 } });
+    expect(screen.getByText(/repeats 110 times a second/)).toBeTruthy();
+    expect(screen.queryByText(/too slow to hear/)).toBeNull();
+  });
 });

@@ -75,7 +75,7 @@ export default function ConvergenceAndGibbsPage() {
         </TheoremProof>
         <DeepDive title="Wilbraham, Michelson and Gibbs" accentColor="purple">
           <p>
-            The overshoot was first described by Henry Wilbraham, a 22-year-old Cambridge student, in the <em>Cambridge and Dublin Mathematical Journal</em> in
+            The overshoot was first described by Henry Wilbraham, a 22-year-old Cambridge graduate, in the <em>Cambridge and Dublin Mathematical Journal</em> in
             1848. His paper went almost unnoticed for decades.
           </p>
           <p>

@@ -93,6 +93,13 @@ describe('Dirichlet and Fejér kernels', () => {
     const l1000 = lebesgueConstant(1000);
     expect((l1000 - l100) / Math.log(10)).toBeCloseTo(4 / Math.PI ** 2, 2);
   });
+
+  it('the closed form for the Lebesgue constants agrees with integrating |D_N| finely', () => {
+    for (const n of [0, 1, 2, 5, 13, 40]) {
+      const integral = kernelL1((x) => dirichletKernel(x, n), 400000);
+      expect(Math.abs(lebesgueConstant(n) - integral)).toBeLessThan(1e-6);
+    }
+  });
 });
 
 describe("Parseval's identity and the zeta values", () => {
@@ -124,4 +131,5 @@ describe("Parseval's identity and the zeta values", () => {
     expect(int((x) => x)).toBeCloseTo(PARSEVAL.sawtooth.energy, 6);
     expect(int((x) => Math.abs(x))).toBeCloseTo(PARSEVAL.triangle.energy, 6);
   });
+
 });

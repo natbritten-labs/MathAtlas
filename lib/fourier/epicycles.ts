@@ -283,7 +283,8 @@ export function presetCurve(id: PresetId, count = 400): Pt[] {
       }
       return pts;
     case 'trefoil':
-      // A three-petalled rose with a loop round the middle: r = 0.45 + 0.45 cos 3t.
+      // A three-petalled rose with three small inner loops: r = 0.35 + 0.55 cos 3t, which passes
+      // through the origin six times (so selfCrossings counts its 15 pairs of strands there).
       for (let i = 0; i < n; i++) {
         const t = (2 * Math.PI * i) / n;
         const r = 0.35 + 0.55 * Math.cos(3 * t);

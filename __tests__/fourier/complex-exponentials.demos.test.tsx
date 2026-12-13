@@ -47,4 +47,20 @@ describe('Complex Exponentials demos survive every control', () => {
     expect(screen.getByText(/the constant term/)).toBeTruthy();
     expectFinite(container);
   });
+
+  it('winding machine: a near miss on a long signal is not called a match', () => {
+    render(<WindingMachine />);
+    fireEvent.click(screen.getByRole('radio', { name: '2 Hz' }));
+    fireEvent.change(screen.getByRole('slider', { name: 'length of signal T' }), { target: { value: 8 } });
+    fireEvent.change(screen.getByRole('slider', { name: 'winding frequency ν' }), { target: { value: 2.04 } });
+    expect(screen.queryByText(/half the component’s amplitude/)).toBeNull();
+    fireEvent.change(screen.getByRole('slider', { name: 'winding frequency ν' }), { target: { value: 2 } });
+    expect(screen.getByText(/close to half the component’s amplitude/)).toBeTruthy();
+  });
+
+  it('Euler series: one term is just the 1', () => {
+    render(<EulerSeries />);
+    fireEvent.change(screen.getByRole('slider', { name: 'number of terms' }), { target: { value: 1 } });
+    expect(screen.getByText(/One term so far/)).toBeTruthy();
+  });
 });

@@ -50,7 +50,8 @@ export function EulerSeries() {
   const nextSize = Math.abs(theta) ** terms / factorial(terms);
 
   let message: string;
-  if (terms <= 2) message = `So far 1 + iθ: a step right then a step straight up, of length θ = ${fmt(theta, 2)}. Each new term turns a quarter-turn anticlockwise from the last.`;
+  if (terms === 1) message = 'One term so far, the 1: a single step to the right. Add terms and each new one turns a quarter-turn anticlockwise from the last.';
+  else if (terms === 2) message = `So far 1 + iθ: a step right then a step straight up, of length θ = ${fmt(theta, 2)}. Each new term turns a quarter-turn anticlockwise from the last.`;
   else if (terms < Math.abs(theta))
     message = `The terms are still growing: the next is θ/k times the last, and θ = ${fmt(Math.abs(theta), 2)} is bigger than k = ${terms}. The path swings wide before it can settle.`;
   else if (err > 1e-3) message = `Now each term is smaller than the last, so the spiral tightens on the green point. The gap is ${fmt(err, 4)}, inside the bound ${fmt(bound, 4)} from the next terms.`;

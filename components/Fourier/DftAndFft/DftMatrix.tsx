@@ -91,7 +91,9 @@ export function DftMatrix() {
     message = `The impulse is 1 at n = 0 and 0 elsewhere, so every row picks out its first entry, which is always 1. The spectrum is flat: an instant contains every frequency equally.`;
   else if (kind === 'square')
     message =
-      k % 2 === 0 && k !== 0
+      n % 2 === 1
+        ? `With an odd N the two halves of the square wave have different lengths, so no row cancels exactly: |X[${k}]| = ${fmt(magK, 2)}. Pick an even N to see the even rows vanish.`
+        : k % 2 === 0 && k !== 0
         ? `Even rows turn a whole number of times over each half of the square wave, so the two halves cancel: X[${k}] = 0. A square wave has only odd harmonics.`
         : `Row ${k}: |X[${k}]| = ${fmt(magK, 2)}. The odd rows carry the square wave, falling off roughly as 1/k.`;
   else message = `For a random input no row lines up perfectly and none cancels completely. Row ${k}’s chain wanders to |X[${k}]| = ${fmt(magK, 2)}.`;

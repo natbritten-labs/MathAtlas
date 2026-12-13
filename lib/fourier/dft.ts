@@ -214,6 +214,7 @@ export function createRace(sizes: readonly number[], now: () => number, seed = 1
   let index = 0;
   let row = 0;
   let naiveElapsed = 0;
+  let warmedUp = false;
   let current: {
     n: number;
     re: Float64Array;
@@ -237,9 +238,13 @@ export function createRace(sizes: readonly number[], now: () => number, seed = 1
 
   const finishSize = () => {
     const c = current!;
-    // Time the FFT: repeat until at least 4 ms have passed (or 4096 repetitions).
+    // Time the FFT: one untimed run first (it builds the twiddle and bit-reversal tables and lets
+    // the JIT compile), then repeat until at least 4 ms have passed (or 4096 repetitions).
     const fr = new Float64Array(c.n);
     const fi = new Float64Array(c.n);
+    fr.set(c.re);
+    fi.set(c.im);
+    fftInPlace(fr, fi);
     let reps = 0;
     const t0 = now();
     let elapsed = 0;
@@ -277,11 +282,34 @@ export function createRace(sizes: readonly number[], now: () => number, seed = 1
     /** Do roughly `budgetMs` of work. */
     step(budgetMs: number): void {
       const start = now();
+      if (!warmedUp) {
+        // An untimed small transform first, so the first size timed is not paying for compilation.
+        const w = setup(64);
+        for (let r = 0; r < 20; r++) dftRows(w.re, w.im, w.outRe, w.outIm, 0, w.n, w.table);
+        warmedUp = true;
+      }
       while (index < sizes.length && now() - start < budgetMs) {
         if (!current) current = setup(sizes[index]);
         const c = current;
         // Rows per block: aim for blocks of about 2 × 10⁵ multiply-adds.
         const block = Math.max(1, Math.floor(200000 / c.n));
+        if (row === 0 && block >= c.n) {
+          // The whole direct transform is one short block. Browsers round performance.now() to
+          // between 5 µs and 1 ms, so a single run would read as 0 or one tick: repeat it, as
+          // for the FFT, until at least 4 ms have passed, and take the average.
+          let reps = 0;
+          const t0 = now();
+          let elapsed = 0;
+          do {
+            dftRows(c.re, c.im, c.outRe, c.outIm, 0, c.n, c.table);
+            reps++;
+            elapsed = now() - t0;
+          } while (elapsed < 4 && reps < 4096);
+          naiveElapsed = elapsed / reps;
+          row = c.n;
+          finishSize();
+          continue;
+        }
         const t0 = now();
         dftRows(c.re, c.im, c.outRe, c.outIm, row, row + block, c.table);
         naiveElapsed += now() - t0;

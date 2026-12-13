@@ -148,4 +148,23 @@ describe('the timing race', () => {
     }
     expect(race.progress()).toEqual({ n: null, fraction: 1 });
   });
+
+  it('averages repeated runs, so a coarse browser clock still times small transforms', () => {
+    // A clock that ticks once per millisecond and only every 50 calls, like a rounded performance.now().
+    let calls = 0;
+    const now = () => Math.floor(calls++ / 50);
+    const race = createRace([16, 32], now);
+    let slices = 0;
+    while (!race.done && slices < 10000) {
+      race.step(5);
+      slices++;
+    }
+    for (const r of race.results) {
+      // One run would read as 0 or a whole tick; the average of many lies strictly between.
+      expect(r.naiveMs).toBeGreaterThan(0);
+      expect(r.naiveMs).toBeLessThan(0.5);
+      expect(r.fftMs).toBeGreaterThan(0);
+      expect(r.fftMs).toBeLessThan(0.5);
+    }
+  });
 });

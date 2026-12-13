@@ -160,8 +160,10 @@ export function TimingRace() {
         </div>
         <DemoNote>
           Times are measured with performance.now() in this tab, so they vary with the device and whatever else it is doing. The direct transform uses a
-          precomputed table of sines and cosines, so it is timed doing arithmetic, not trigonometry. Each FFT is repeated until it has run for at least 4 ms and
-          the average is shown. The dashed lines are N² and N log N, drawn through the first points.
+          precomputed table of sines and cosines, so it is timed doing arithmetic, not trigonometry. Both run once untimed first, so compiling and building
+          tables are not counted. Browsers round the clock to between 5 µs and 1 ms, so each FFT, and each direct transform small enough to finish in one
+          slice, is repeated until it has run for at least 4 ms and the average is shown. Both are plain JavaScript on one thread; optimised libraries are
+          faster, but the ratio is the point. The dashed lines are N² and N log N, drawn through the first points.
         </DemoNote>
       </DemoControls>
     </DemoFrame>
