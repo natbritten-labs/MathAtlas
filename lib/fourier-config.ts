@@ -64,8 +64,8 @@ export const FOURIER_PAGES: LessonInfo[] = [
     title: 'Sampling and Aliasing',
     shortTitle: 'Sampling',
     description:
-      'Sample a wave below the Nyquist rate and watch it fold to a false frequency, the wagon-wheel effect, and perfect reconstruction by sinc interpolation',
-    demoCount: 3,
+      'Hear a tone sampled too slowly fold to a false pitch, watch a filmed wheel turn backwards, rebuild a signal exactly with sincs, and see why zero-padding is not resolution',
+    demoCount: 4,
   },
   {
     slug: 'fourier-transform',
@@ -80,7 +80,7 @@ export const FOURIER_PAGES: LessonInfo[] = [
     title: 'The Uncertainty Principle',
     shortTitle: 'Uncertainty',
     description:
-      'Squeeze a pulse and its spectrum spreads, Gaussians at the minimum width product, and windows and spectrograms trading time against frequency',
+      'Squeeze a pulse and hear its pitch dissolve as its spectrum spreads, try to draw a pulse that beats the Gaussian’s bound, and trade time against frequency in a spectrogram',
     demoCount: 3,
   },
   {
@@ -96,8 +96,8 @@ export const FOURIER_PAGES: LessonInfo[] = [
     title: 'Filtering',
     shortTitle: 'Filtering',
     description:
-      'Low-, high- and band-pass filters on synthesised signals, the ringing of an ideal filter against smooth windows, denoising and an equaliser you can hear',
-    demoCount: 3,
+      'Low-, high- and band-pass filters on synthesised sounds, why a sharp filter rings and how windows tame its leaks, a chord pulled out of noise, and an equaliser you can hear',
+    demoCount: 4,
   },
   {
     slug: 'audio-visualization',
@@ -113,7 +113,7 @@ export const FOURIER_PAGES: LessonInfo[] = [
     shortTitle: '2D Fourier',
     description:
       'Images as sums of plane waves, magnitude and phase swapped between two images, masks drawn in frequency space, and JPEG’s 8 × 8 cosine transform with the bytes it saves',
-    demoCount: 3,
+    demoCount: 4,
   },
   {
     slug: 'heat-equation',
@@ -129,14 +129,14 @@ export const FOURIER_PAGES: LessonInfo[] = [
     shortTitle: 'Strings and Drums',
     description:
       'The wave equation, a plucked string’s modes and their sound, a circular drum’s Bessel modes, Chladni patterns on a square plate, and whether you can hear the shape of a drum',
-    demoCount: 3,
+    demoCount: 4,
   },
   {
     slug: 'applications',
     title: 'Fourier at Work',
     shortTitle: 'Applications',
     description:
-      'MRI from undersampled k-space, CT, crystallography, Wi-Fi’s subcarriers, audio fingerprinting and tides predicted from their harmonic constituents',
+      'MRI from undersampled k-space, CT by filtered back-projection, diffraction by crystals, tides predicted from NOAA’s harmonic constituents, Wi-Fi’s subcarriers and audio fingerprinting',
     demoCount: 3,
   },
 ];
