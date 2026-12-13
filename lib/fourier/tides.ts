@@ -60,7 +60,7 @@ export const ARGUMENTS: Record<string, Argument> = {
 };
 
 /** Rates of T, s, h, p, N, p₁ in degrees per hour. */
-export const RATES = [15, 0.54901653, 0.04106864, 0.00464183, -0.00220641, 0.00000196];
+const RATES = [15, 0.54901653, 0.04106864, 0.00464183, -0.00220641, 0.00000196];
 
 const DEG = Math.PI / 180;
 const J2000 = Date.UTC(2000, 0, 1, 12);

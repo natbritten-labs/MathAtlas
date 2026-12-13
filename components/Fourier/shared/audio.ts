@@ -23,7 +23,7 @@ function contextClass(): AudioContextClass | undefined {
 }
 
 /** True if this browser can make sound at all. */
-export function audioSupported(): boolean {
+function audioSupported(): boolean {
   return contextClass() !== undefined;
 }
 

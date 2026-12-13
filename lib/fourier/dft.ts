@@ -69,7 +69,7 @@ export function rowTerms(x: readonly Complex[], k: number): Complex[] {
  * Rows k0 ≤ k < k1 of the naive DFT, written into outRe/outIm. O(N) work per row, O(N²) in all.
  * Uses a cosine/sine table of length N so the race measures arithmetic, not Math.cos.
  */
-export function dftRows(
+function dftRows(
   re: ArrayLike<number>,
   im: ArrayLike<number>,
   outRe: Float64Array,
@@ -98,7 +98,7 @@ export function dftRows(
 }
 
 /** cos and sin of 2πm/N for m = 0 … N − 1. */
-export function twiddleTable(n: number): { cos: Float64Array; sin: Float64Array } {
+function twiddleTable(n: number): { cos: Float64Array; sin: Float64Array } {
   const cos = new Float64Array(n);
   const sin = new Float64Array(n);
   for (let m = 0; m < n; m++) {
@@ -125,7 +125,7 @@ export function bitReverse(i: number, bits: number): number {
 }
 
 /** One butterfly: a ← a + ωᵏb, b ← a − ωᵏb, with ω = e^(−2πi/size). */
-export interface Butterfly {
+interface Butterfly {
   top: number;
   bottom: number;
   /** The twiddle exponent k and the block size, so the twiddle is e^(−2πik/size). */

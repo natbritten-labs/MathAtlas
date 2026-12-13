@@ -126,20 +126,3 @@ export function paintGrid(
   }
   ctx.putImageData(img, 0, 0);
 }
-
-/** Min and max of an array. */
-export function extent(values: ArrayLike<number>): [number, number] {
-  let lo = Infinity;
-  let hi = -Infinity;
-  for (let i = 0; i < values.length; i++) {
-    if (values[i] < lo) lo = values[i];
-    if (values[i] > hi) hi = values[i];
-  }
-  return [lo, hi];
-}
-
-/** Pointer position as fractions (0–1) of the element's box. */
-export function pointerFraction(e: { clientX: number; clientY: number; currentTarget: Element }): [number, number] {
-  const r = e.currentTarget.getBoundingClientRect();
-  return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height];
-}

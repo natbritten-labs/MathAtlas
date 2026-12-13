@@ -96,7 +96,7 @@ export function numericTransform(f: (t: number) => number, omegas: ArrayLike<num
 }
 
 /** The same sum for samples already weighted by the quadrature rule: dt·Σ v[i] e^(−iω(t0 + i·dt)). */
-export function numericTransformOfSamples(values: ArrayLike<number>, t0: number, dt: number, omegas: ArrayLike<number>): ComplexValue[] {
+function numericTransformOfSamples(values: ArrayLike<number>, t0: number, dt: number, omegas: ArrayLike<number>): ComplexValue[] {
   const out: ComplexValue[] = [];
   for (let j = 0; j < omegas.length; j++) {
     const om = omegas[j];

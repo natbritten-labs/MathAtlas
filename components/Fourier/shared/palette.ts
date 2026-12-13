@@ -26,16 +26,6 @@ export const INK = {
   data: '#fb923c',
 };
 
-export const INK_HEX = {
-  background: 0x0a0a1a,
-  signal: 0xa78bfa,
-  approx: 0xfbbf24,
-  spectrum: 0x38bdf8,
-  error: 0xfb7185,
-  exact: 0x34d399,
-  highlight: 0xfde047,
-};
-
 /** Distinct colours for harmonics, components, subcarriers and so on. */
 const COLOURS = ['#a78bfa', '#38bdf8', '#fbbf24', '#34d399', '#fb7185', '#fb923c', '#f472b6', '#a3e635', '#2dd4bf', '#e879f9', '#93c5fd', '#fca5a5'];
 

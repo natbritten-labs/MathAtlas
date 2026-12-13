@@ -16,7 +16,7 @@ import type { Complex } from './types';
 
 export type Modulation = 'qpsk' | '16qam';
 
-export const BITS_PER_SYMBOL: Record<Modulation, number> = { qpsk: 2, '16qam': 4 };
+const BITS_PER_SYMBOL: Record<Modulation, number> = { qpsk: 2, '16qam': 4 };
 
 /** Gray-coded amplitude levels for 2 bits on one axis of 16-QAM. */
 const LEVELS_4 = [-3, -1, 3, 1]; // index = 2-bit value; adjacent levels differ in one bit

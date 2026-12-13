@@ -6,7 +6,7 @@ import { vi } from 'vitest';
  * the browser APIs jsdom lacks: a 2D canvas context that records nothing, and a Web Audio
  * context whose nodes do nothing, so sounding demos can be clicked through.
  */
-export { driveOptions, driveSliders, exerciseComponent, exerciseDemo, expectFinite, pressButtons, typeIntoInputs } from '../proofs/driveDemo';
+export { exerciseComponent, exerciseDemo, expectFinite } from '../proofs/driveDemo';
 
 /** A 2D context whose every method is a no-op; property reads give back something harmless. */
 function fakeContext2d(canvas: HTMLCanvasElement): CanvasRenderingContext2D {

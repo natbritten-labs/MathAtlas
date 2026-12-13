@@ -16,7 +16,7 @@ export type Pt = [number, number];
 /** A cap on raw input points; longer strokes are thinned first so a huge drawing stays fast. */
 export const MAX_INPUT_POINTS = 4000;
 /** The most samples (and circles) the demos use. */
-export const MAX_SAMPLES = 512;
+const MAX_SAMPLES = 512;
 
 /** Keep every k-th point so at most `cap` remain (always keeping the last). Drops non-finite points. */
 export function thinPoints(points: readonly Pt[], cap = MAX_INPUT_POINTS): Pt[] {

@@ -5,8 +5,8 @@
  */
 import type { Complex } from './types';
 
-export const C = (re: number, im = 0): Complex => ({ re, im });
-export const cadd = (a: Complex, b: Complex): Complex => ({ re: a.re + b.re, im: a.im + b.im });
+const C = (re: number, im = 0): Complex => ({ re, im });
+const cadd = (a: Complex, b: Complex): Complex => ({ re: a.re + b.re, im: a.im + b.im });
 export const cmul = (a: Complex, b: Complex): Complex => ({ re: a.re * b.re - a.im * b.im, im: a.re * b.im + a.im * b.re });
 export const cscale = (a: Complex, s: number): Complex => ({ re: a.re * s, im: a.im * s });
 export const cabs = (a: Complex): number => Math.hypot(a.re, a.im);

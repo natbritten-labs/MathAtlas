@@ -70,7 +70,7 @@ export function heatModes(profile: ArrayLike<number>, boundary: HeatBoundary, mo
 }
 
 /** The wavenumber of mode n: nπ/L on a rod, 2πn/L on a ring. */
-export function wavenumber(n: number, boundary: HeatBoundary, length = Math.PI): number {
+function wavenumber(n: number, boundary: HeatBoundary, length = Math.PI): number {
   return boundary === 'ring' ? (2 * Math.PI * n) / length : (n * Math.PI) / length;
 }
 

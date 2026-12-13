@@ -5,7 +5,7 @@
  * follows how baseline JPEG entropy-codes each block.
  */
 
-export const BLOCK = 8;
+const BLOCK = 8;
 
 /** DCT-II basis C[u][x] = c(u) cos((2x + 1)uπ / 2N), orthonormal (c(0) = √(1/N), else √(2/N)). */
 function basis(n: number): Float64Array {

@@ -94,7 +94,7 @@ export function stringSound(coeffs: Float64Array, f0: number, seconds: number, s
   return normalizePeak(out, 0.8);
 }
 
-export function normalizePeak(x: Float32Array, peak: number): Float32Array {
+function normalizePeak(x: Float32Array, peak: number): Float32Array {
   let max = 0;
   for (let i = 0; i < x.length; i++) max = Math.max(max, Math.abs(x[i]));
   if (max > 0) for (let i = 0; i < x.length; i++) x[i] = (x[i] / max) * peak;

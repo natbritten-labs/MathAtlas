@@ -112,7 +112,7 @@ export const VOWELS: Vowel[] = [
 ];
 
 /** Bandwidths in hertz used for the three resonances. Illustrative values, not from the 1952 study. */
-export const FORMANT_BANDWIDTHS: [number, number, number] = [80, 110, 160];
+const FORMANT_BANDWIDTHS: [number, number, number] = [80, 110, 160];
 
 /**
  * Gain of the vocal tract at frequency f: three second-order resonances in cascade, each with
