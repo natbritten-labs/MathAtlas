@@ -56,6 +56,23 @@ const MODEL_ID = 'eleven_multilingual_v2';
 // files stay clean — only the TTS input is modified. Add new entries as you
 // discover mispronunciations.
 const PRONUNCIATIONS = [
+  // Proof Techniques names and terms
+  ['\\bPólya\\b', 'Poy-ah'],
+  ['\\bMaurolico\\b', 'mow-ROH-lee-ko'],
+  ['\\bZeckendorf\\b', 'ZECK-en-dorf'],
+  ['\\bLekkerkerker\\b', 'LECK-er-ker-ker'],
+  ['\\bHaselgrove\\b', 'HAY-zel-grove'],
+  ['\\bMullin\\b', 'MULL-in'],
+  ['\\bGoldbach\\b', 'GOLD-bahk'],
+  ['\\bCollatz\\b', 'KOLL-ahts'],
+  ['\\bPépin\\b', 'pay-PAN'],
+  ['\\bJarden\\b', 'YAR-den'],
+  ['\\bSchneider\\b', 'SHNY-der'],
+  ['\\bHofstadter\\b', 'HOFF-stat-er'],
+  ['\\bLeurechon\\b', 'leur-SHON'],
+  ['\\bGomory\\b', 'GOM-or-ee'],
+  ['\\bGolomb\\b', 'GOL-umb'],
+  ['\\bErrera\\b', 'eh-RAIR-uh'],
   // Cryptography names and terms
   ['\\bVigenere\\b', 'VEE-zhuh-nair'],
   ['\\bnonces\\b', 'NON-siz'],
