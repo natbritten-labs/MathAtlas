@@ -14,9 +14,12 @@
 export type Point = readonly [number, number];
 
 /**
- * The two drums, as used in the COMSOL Multiphysics "Isospectral Drums" model (after Driscoll,
- * "Eigenmodes of isospectral drums", SIAM Review 39, 1997). Each is seven right isosceles
- * triangles with legs of length 2: area 14 and perimeter 12 + 6√2 ≈ 20.49.
+ * The two drums of Gordon, Webb and Wolpert ("Isospectral plane domains and surfaces via
+ * Riemannian orbifolds", Inventiones Math. 110, 1992), each assembled from seven right isosceles
+ * triangles with legs of length 2: area 14 and perimeter 12 + 6√2 ≈ 20.49. The corners were laid
+ * out here from that construction, at the scale of the eigenvalues in T. A. Driscoll, "Eigenmodes
+ * of isospectral drums", SIAM Review 39 (1997); the tests check the area and that the computed
+ * spectra agree and approach Driscoll's values.
  */
 export const GWW_DRUMS: { name: string; vertices: Point[] }[] = [
   {
