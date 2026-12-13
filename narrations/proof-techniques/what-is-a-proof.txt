@@ -1,0 +1,11 @@
+A pattern that holds every time you check it feels like a fact. This lesson is about why that feeling can't be trusted, and what a proof gives you instead.
+
+In the first demo, pick a claim and check more and more cases. Each square is one case, computed as you watch: emerald where the claim holds, rose where it fails. Start with Euler's polynomial, n squared plus n plus forty-one. It gives a prime for n equals zero, one, two, all the way to thirty-nine. Forty primes in a row. Then at forty the value is forty-one times forty-one. Fermat believed that two to the power two to the n, plus one, is always prime; the sixth case breaks it. And the claim that n to the seventeenth plus nine shares no factor with the next value holds until n has fifty-two digits. The button tests that exact number, and a fifty-two-digit prime appears.
+
+Below the demo is a complete proof that no polynomial can be prime for every n. It checks no cases at all, yet it covers infinitely many.
+
+The second demo puts points on a circle and joins every pair with a sky-blue chord. One point gives one region, then two, four, eight, sixteen. Six points give thirty-one, not thirty-two. Space the points evenly and some crossings, marked in rose, have three chords through them, and you lose a region more.
+
+The third demo is the biggest. Your browser factors every whole number in turn and keeps a running score, drawn in teal. Pólya asked whether the score ever rises above zero. Run it to nine hundred million and keep an eye on the zoom panel: at nine hundred and six million, one hundred and fifty thousand, two hundred and fifty-seven, it crosses. Then switch to the Mertens conjecture. It's known to be false, and no one has ever found a counterexample.
+
+So what is a proof? It's a chain of steps, each one following from the hypotheses, from definitions, or from earlier results, ending at the claim. It convinces because a reader can check every step, and it covers every case at once.

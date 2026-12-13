@@ -15,7 +15,7 @@ export const PROOF_TECHNIQUES_PAGES: LessonInfo[] = [
     title: 'What Is a Proof?',
     shortTitle: 'What Is a Proof?',
     description:
-      'Patterns that hold for thousands of cases and then fail: Euler’s prime-generating polynomial, points on a circle, the Pólya conjecture computed live, and what a proof adds that examples cannot',
+      'Patterns that hold for thousands of cases and then fail: Euler’s prime-generating polynomial, Fermat numbers, points on a circle, and the Pólya conjecture computed live to its first counterexample',
     demoCount: 3,
   },
   {
@@ -24,14 +24,14 @@ export const PROOF_TECHNIQUES_PAGES: LessonInfo[] = [
     shortTitle: 'Statements',
     description:
       'Truth tables built by clicking, the converse, contrapositive and negation of a statement you compose, pushing ¬ through ∀ and ∃, and an ε–N game against the computer',
-    demoCount: 3,
+    demoCount: 4,
   },
   {
     slug: 'direct-proof',
     title: 'Direct Proof',
     shortTitle: 'Direct',
     description:
-      'Assume, unfold the definitions, compute: parity and divisibility as algebra you can check, and a proof builder whose every step is checked',
+      'Assume, unfold the definitions, compute: parity and divisibility as algebra you can check, a proof builder whose every step is checked, and whether an identity really is one',
     demoCount: 3,
   },
   {
