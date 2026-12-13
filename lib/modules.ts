@@ -250,15 +250,16 @@ export const MATH_MODULES = [
   {
     id: 'proof-techniques',
     title: 'Proof Techniques',
-    description: 'Master fundamental methods of mathematical proof',
+    description: 'How to prove things, practised by hand on problems you work',
     longDescription:
-      'Learn essential proof techniques through interactive demonstrations. Master the Pigeonhole Principle with draggable visualizations, then explore Mathematical Induction through animated dominoes and step-by-step proof builders.',
+      'Learn to write proofs, not only to recognise their names. Watch patterns that held for millions of cases break, negate statements with quantifiers, and work every technique by hand: direct proof, contrapositive, contradiction, cases, induction in its strong and structural forms, well-ordering and descent, pigeonhole, counting two ways, invariants, existence proofs and diagonal arguments. The computer checks each step you take, exposes the broken line in famous false proofs, and runs a small proof checker in your browser.',
     accentColor: 'teal',
     features: [
-      'Interactive pigeonhole demonstrations',
-      'Animated domino induction visualizations',
-      'Classic problem explorer (birthdays, socks, handshakes)',
-      'Step-by-step proof walkthroughs',
+      'Conjectures tested live until they break, the Pólya conjecture included',
+      'Proof builders whose every step the computer checks',
+      'Descents, factorisations, tilings and Ramsey searches run on your own input',
+      'Famous broken proofs stepped through to the faulty line',
+      'A proof checker in the browser, and computer-assisted proofs dated and sourced',
     ],
     pages: PROOF_TECHNIQUES_PAGES,
   },

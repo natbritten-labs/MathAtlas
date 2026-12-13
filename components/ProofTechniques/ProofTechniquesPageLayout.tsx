@@ -3,38 +3,23 @@
 import React from 'react';
 import { ModulePageLayout, ModuleConfig } from '@/components/shared/ModulePageLayout';
 import { ProofTechniquesIcon } from '@/components/shared/ModuleIcons';
-import {
-  getProofTechniquesPageInfo,
-  getPreviousProofTechniquesPage,
-  getNextProofTechniquesPage,
-} from '@/lib/proof-techniques-config';
+import { lessonNavigation } from '@/lib/lesson-navigation';
+import { PROOF_TECHNIQUES_PAGES } from '@/lib/proof-techniques-config';
 
-const PROOF_TECHNIQUES_CONFIG: ModuleConfig = {
+const CONFIG: ModuleConfig = {
   name: 'Proof Techniques',
   route: '/proof-techniques',
   accentColor: 'teal',
   icon: <ProofTechniquesIcon />,
 };
 
-interface ProofTechniquesPageLayoutProps {
-  slug: string;
-  children: React.ReactNode;
-}
+const navigation = lessonNavigation(PROOF_TECHNIQUES_PAGES);
 
-/**
- * Layout wrapper for Proof Techniques learning pages
- * Provides consistent structure, navigation, and progress tracking
- */
-export function ProofTechniquesPageLayout({ slug, children }: ProofTechniquesPageLayoutProps) {
+export function ProofTechniquesPageLayout({ slug, children }: { slug: string; children: React.ReactNode }) {
   return (
-    <ModulePageLayout
-      slug={slug}
-      moduleConfig={PROOF_TECHNIQUES_CONFIG}
-      getPageInfo={getProofTechniquesPageInfo}
-      getPreviousPage={getPreviousProofTechniquesPage}
-      getNextPage={getNextProofTechniquesPage}
-    >
-      {children}
+    <ModulePageLayout slug={slug} moduleConfig={CONFIG} {...navigation}>
+      {/* Formulas and long numbers can be wide: on a narrow screen wrap them rather than cut them off. */}
+      <div className="space-y-12 [&_.truncate.font-mono]:whitespace-normal [&_.truncate.font-mono]:[overflow-wrap:anywhere]">{children}</div>
     </ModulePageLayout>
   );
 }
