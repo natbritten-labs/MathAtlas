@@ -61,7 +61,7 @@ export default function ProofsAndComputersPage() {
             logic they agree. Soundness says every provable formula is true in every row; completeness says every formula true in every row has a proof. See{' '}
             <ModuleLink href="/logic/soundness-completeness">Logic: Soundness and Completeness</ModuleLink> and{' '}
             <ModuleLink href="/logic/natural-deduction">Logic: Natural Deduction</ModuleLink>. For richer logics there is no truth table to fall back on, and in arithmetic Gödel showed in
-            1931 that some true statements have no proof at all; see <ModuleLink href="/logic/incompleteness">Logic: Incompleteness</ModuleLink>.
+            1931 that some true statements have no proof at all; see <ModuleLink href="/logic/incompleteness">Logic: Gödel &amp; Incompleteness</ModuleLink>.
           </p>
           <p>
             Excluded middle, ¬¬P → P and Peirce’s law are true in every row, yet the checker can prove them only with <code>by_contra</code>, the rule that assumes the negation of the goal. Without it,
@@ -119,7 +119,7 @@ export default function ProofsAndComputersPage() {
           </p>
           <p>
             The Schur numbers record the largest n for which 1, …, n can be split into k sets with no x + y = z inside one: S(1) = 1, S(2) = 4, S(3) = 13, S(4) = 44, found by Leonard
-            Baumert by computer in 1965 and checked again live by the demo in a few seconds, and S(5) = 160, proved by Marijn Heule in 2017 with a proof of about two petabytes. Both
+            Baumert by computer in 1965 and checked again live by the demo in seconds on a desktop computer, and S(5) = 160, proved by Marijn Heule in 2017 with a proof of about two petabytes. Both
             problems are Ramsey-type questions; see <ModuleLink href="/ramsey-theory/on-the-integers">Ramsey Theory: On the Integers</ModuleLink>.
           </p>
         </DeepDive>
@@ -156,9 +156,9 @@ export default function ProofsAndComputersPage() {
             AI systems add a third question: not whether a computation is right, but whether a proof that a program wrote is right. The answer depends on what checked it. AlphaProof’s
             silver-medal-standard solutions at the 2024 International Mathematical Olympiad were Lean proofs, so Lean checked them, but the problems had been translated into Lean by hand
             and some solutions took days. At the 2025 Olympiad, Google DeepMind’s Gemini Deep Think and an experimental OpenAI model each scored 35 of 42, gold-medal standard, writing in
-            plain language; the IMO’s coordinators graded and certified the first, while the second was graded by former medallists, not by the IMO. In 2026 an OpenAI model disproved a
-            conjecture of Erdős on unit distances (checked by mathematicians, not formally), and on 4 September 2026 Anthropic announced a complete Lean formalisation of Fermat’s Last
-            Theorem, which Kevin Buzzard compiled and reported to check out. A formal proof can be trusted as far as its statement and its checker; an informal one, as far as the people
+            plain language; the IMO’s coordinators graded and certified the first, while the second was graded by former medallists, not by the IMO. In May 2026 OpenAI announced that one of its
+            models had disproved Erdős’s unit-distance conjecture (checked, OpenAI says, by outside mathematicians, but not formally), and on 4 September 2026 Anthropic announced a complete Lean formalisation of Fermat’s Last
+            Theorem, which Kevin Buzzard compiled and reported to check out (Xena blog, 4 September 2026). A formal proof can be trusted as far as its statement and its checker; an informal one, as far as the people
             who read it. That was true before computers too.
           </p>
         </DeepDive>

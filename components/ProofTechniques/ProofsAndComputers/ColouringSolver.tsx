@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
-import { type ColouringProblem, type SolverState, colouringFrom, createSolver, monochromaticTriple, pythagoreanProblem, runSolver, schurProblem } from '@/lib/proofs/sat';
+import { type ColouringProblem, type SolverState, DEMO_MAX_WORK, colouringFrom, createSolver, monochromaticTriple, pythagoreanProblem, runSolver, schurProblem } from '@/lib/proofs/sat';
 import { INK, colourOf } from '../shared/palette';
 import { useChunkedRun } from '../shared/useChunkedRun';
 
@@ -19,7 +19,7 @@ const KINDS = [
   { value: 'schur' as Kind, label: 'x + y = z, k colours' },
 ];
 const CHUNK = 400_000;
-const MAX_WORK = 150_000_000;
+const MAX_WORK = DEMO_MAX_WORK;
 const SCHUR_NUMBERS: Record<number, number> = { 1: 1, 2: 4, 3: 13, 4: 44, 5: 160 };
 const PYTHAGOREAN_COLOURS = [INK.second, INK.step];
 

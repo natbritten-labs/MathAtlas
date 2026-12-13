@@ -55,6 +55,12 @@ function enqueue(s: SolverState, lit: number) {
 }
 
 /**
+ * The work cap the Proofs and Computers demo uses. Proving 1 … 45 has no 4-colouring (so
+ * S(4) = 44) takes about 148 million units, so the cap leaves room for that proof.
+ */
+export const DEMO_MAX_WORK = 250_000_000;
+
+/**
  * Set up a solver on a formula. `maxWork` caps the total clause visits before giving up. Choices
  * go to the variables in most clauses first, or in numerical order if `natural` is set.
  */

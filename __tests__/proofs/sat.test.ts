@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { colouringFrom, createSolver, monochromaticTriple, pythagoreanProblem, pythagoreanTriples, runSolver, schurProblem, schurTriples } from '@/lib/proofs/sat';
+import { DEMO_MAX_WORK, colouringFrom, createSolver, monochromaticTriple, pythagoreanProblem, pythagoreanTriples, runSolver, schurProblem, schurTriples } from '@/lib/proofs/sat';
 
 const solve = (p: ReturnType<typeof schurProblem>, natural = false, cap = 400_000_000) => runSolver(createSolver(p.cnf, cap, natural), Number.MAX_SAFE_INTEGER);
 
@@ -44,7 +44,7 @@ describe('the DPLL solver', () => {
     const s = solve(yes, true);
     expect(s.status).toBe('sat');
     expect(monochromaticTriple(yes.triples, colouringFrom(yes, s))).toBeNull();
-    expect(solve(schurProblem(45, 4), true).status).toBe('unsat');
+    expect(solve(schurProblem(45, 4), true, DEMO_MAX_WORK).status).toBe('unsat');
   }, 60_000);
 
   it('colours 1 … 3000 with no monochromatic Pythagorean triple, checked independently', () => {
