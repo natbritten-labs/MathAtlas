@@ -139,7 +139,8 @@ export function IsospectralDrums() {
           Both drums are drawn on a grid of spacing h, and −Δ is replaced by the 5-point difference. The corners sit on whole numbers and the slanted edges at 45°,
           so every edge runs exactly through grid points. Eigenvalues are found by block inverse iteration (conjugate-gradient solves, then Rayleigh–Ritz) and
           shown when every residual is below 10<sup>−10</sup>. Click a column to see that mode. The sound plays the six lowest modes, each at a pitch proportional
-          to √λ.
+          to √λ. Driscoll’s accurate values for these drums (1997) begin 2.53794, 3.65551, 5.17556, 6.53756, 7.24808, 9.20929; at h = 1/8 the grid’s are
+          within 1% of them.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

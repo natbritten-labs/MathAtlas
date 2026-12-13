@@ -110,7 +110,7 @@ export default function SeeingSoundPage() {
           <p>
             <strong>Autocorrelation</strong> compares the sound with itself shifted by τ: r(τ) = Σ x(n) x(n + τ). A sound that repeats every T seconds matches
             itself at τ = T, 2T, …, so the first strong peak gives the period and the pitch is 1/T. It needs nothing at the fundamental frequency itself, only
-            repetition, which is why it hears the missing fundamental as the ear does. The Wiener–Khinchin theorem says r is the inverse Fourier transform of the
+            repetition, which is why it usually hears the missing fundamental as the ear does; when one harmonic dominates it can lock on to that instead, as the demo shows for some vowels. The Wiener–Khinchin theorem says r is the inverse Fourier transform of the
             power spectrum, so it can be computed with two FFTs.
           </p>
           <p>

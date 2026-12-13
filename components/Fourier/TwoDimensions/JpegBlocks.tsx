@@ -149,7 +149,8 @@ export function JpegBlocks() {
         <DemoNote>
           A grayscale {N} × {N} image, 8 bits a pixel raw. Each block’s orthonormal 2D DCT-II is divided by the JPEG standard’s example luminance table, scaled
           for quality as the libjpeg library does, and rounded. The size is an estimate of baseline JPEG’s Huffman coding (zig-zag order, runs of zeros, an
-          end-of-block code) plus about 600 bytes of headers and tables, not a real file.
+          end-of-block code) plus about 600 bytes of headers and tables, not a real file. For these three images it lands within about a fifth of the size the libjpeg
+          library writes at the same quality.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

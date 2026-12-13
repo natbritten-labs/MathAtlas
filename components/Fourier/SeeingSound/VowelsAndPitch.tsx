@@ -55,14 +55,22 @@ export function VowelsAndPitch() {
   const acfError = analysis.acf.frequency > 0 ? (100 * (analysis.acf.frequency - f0)) / f0 : NaN;
   const hpsError = analysis.hps > 0 ? (100 * (analysis.hps - f0)) / f0 : NaN;
   const hpsOctave = Math.abs(analysis.hps / f0 - 2) < 0.05;
+  const acfOctave = Math.abs(analysis.acf.frequency / f0 - 2) < 0.05;
+  const acfRight = Math.abs(acfError) < 1;
   const spacing = f0;
   const sparse = f0 > vowel.formants[0] * 0.8;
 
   let message: string;
   if (drop)
-    message = `The fundamental at ${f0} Hz has been removed: there is no energy there at all. Autocorrelation still finds ${fmt(analysis.acf.frequency, 1)} Hz, because the sound still repeats every 1/${f0} of a second, and so does your ear. ${hpsOctave ? `The harmonic product spectrum multiplies in the empty bin and jumps an octave to ${fmt(analysis.hps, 0)} Hz.` : ''}`;
+    message = `The fundamental at ${f0} Hz has been removed: there is no energy there at all. ${
+      acfRight
+        ? `Autocorrelation still finds ${fmt(analysis.acf.frequency, 1)} Hz, because the sound still repeats every 1/${f0} of a second, and so does your ear.`
+        : acfOctave
+          ? `Autocorrelation reports ${fmt(analysis.acf.frequency, 1)} Hz, an octave up: with the fundamental gone, the second harmonic sits near F1 and dominates, so the wave almost repeats every half period. At other pitches it finds ${f0} Hz again.`
+          : `Autocorrelation reports ${analysis.acf.frequency > 0 ? `${fmt(analysis.acf.frequency, 1)} Hz` : 'no clear pitch'}.`
+    } ${hpsOctave ? `The harmonic product spectrum multiplies in the empty bin and jumps an octave to ${fmt(analysis.hps, 0)} Hz.` : ''}`;
   else if (sparse)
-    message = `At ${f0} Hz the harmonics are ${spacing} Hz apart, wider than the first formant is from zero (F1 = ${vowel.formants[0]} Hz), so the comb samples the envelope too coarsely to outline it. This is why the words of very high singing are hard to make out.`;
+    message = `At ${f0} Hz the harmonics are ${spacing} Hz apart, close to or beyond the first formant itself (F1 = ${vowel.formants[0]} Hz), so the comb samples the envelope too coarsely to outline it. This is why the words of very high singing are hard to make out.`;
   else
     message = `“${vowel.word}”: the harmonics sit every ${f0} Hz, and the amber envelope lifts those near F1 = ${vowel.formants[0]} Hz and F2 = ${vowel.formants[1]} Hz. Change the pitch and the comb slides under the same envelope; change the vowel and the envelope changes over the same comb.`;
 
@@ -134,8 +142,8 @@ export function VowelsAndPitch() {
       <DemoControls>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <DemoStat value={`${f0} Hz`} label="pitch played" />
-          <DemoStat value={analysis.acf.frequency > 0 ? `${fmt(analysis.acf.frequency, 1)} Hz` : '—'} label={`autocorrelation (${fmt(acfError, 2)}% off)`} tone={Math.abs(acfError) < 1 ? 'emerald' : 'rose'} />
-          <DemoStat value={analysis.hps > 0 ? `${fmt(analysis.hps, 1)} Hz` : '—'} label={`harmonic product (${fmt(hpsError, 2)}% off)`} tone={Math.abs(hpsError) < 1 ? 'emerald' : 'rose'} />
+          <DemoStat value={analysis.acf.frequency > 0 ? `${fmt(analysis.acf.frequency, 1)} Hz` : '—'} label={Number.isFinite(acfError) ? `autocorrelation (${fmt(acfError, 2)}% off)` : 'autocorrelation'} tone={acfRight ? 'emerald' : 'rose'} />
+          <DemoStat value={analysis.hps > 0 ? `${fmt(analysis.hps, 1)} Hz` : '—'} label={Number.isFinite(hpsError) ? `harmonic product (${fmt(hpsError, 2)}% off)` : 'harmonic product'} tone={Math.abs(hpsError) < 1 ? 'emerald' : 'rose'} />
           <DemoStat value={`${vowel.formants[0]}, ${vowel.formants[1]}`} label={`F1, F2 of “${vowel.word}” (Hz)`} />
         </div>
         <DemoCallout>{message}</DemoCallout>

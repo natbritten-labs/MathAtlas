@@ -173,6 +173,13 @@ describe('isospectral drums', () => {
     for (let k = 1; k < 6; k++) expect(a.values[k] - a.values[k - 1]).toBeGreaterThan(0.3);
   });
 
+  it('approach Driscoll’s published eigenvalues as the grid is refined', () => {
+    // T. A. Driscoll, "Eigenmodes of isospectral drums", SIAM Review 39 (1997), table 3.1
+    const driscoll = [2.5379439998, 3.65550971352, 5.17555935622, 6.53755744376, 7.24807786256, 9.2092949984];
+    const s = drumEigenvalues(GWW_DRUMS[0].vertices, 8, 6, 1e-10);
+    for (let k = 0; k < 6; k++) expect(Math.abs(s.values[k] / driscoll[k] - 1)).toBeLessThan(0.01);
+  });
+
   it('steps a little at a time, and Weyl’s law grows with area', () => {
     let s = startEigen(drumGrid(GWW_DRUMS[0].vertices, 2), 3);
     s = stepEigen(s);

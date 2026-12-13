@@ -60,6 +60,8 @@ export function LiveSpectrogram() {
   const started = useRef(0);
   const mic = useRef<{ stream: MediaStream; nodes: AudioNode[]; analyser: AnalyserNode; buffer: Float32Array<ArrayBuffer>; rate: number } | null>(null);
   const micImage = useRef<ImageData | null>(null);
+  // Whether the demo is mounted and on screen, checked again once the permission prompt returns.
+  const present = useRef({ mounted: true, onScreen: true });
 
   const sound0 = useMemo(() => demoSound(source, SR), [source]);
   const sg = useMemo(() => spectrogram(sound0.samples, SR, FRAME, HOP), [sound0]);
@@ -118,13 +120,21 @@ export function LiveSpectrogram() {
     }
   }, []);
 
-  useEffect(() => stopMic, [stopMic]);
+  useEffect(() => {
+    const state = present.current;
+    state.mounted = true;
+    return () => {
+      state.mounted = false;
+      stopMic();
+    };
+  }, [stopMic]);
 
   // Release the microphone when the demo scrolls out of view.
   useEffect(() => {
     const el = ref.current;
     if (!el || typeof IntersectionObserver === 'undefined') return;
     const io = new IntersectionObserver(([entry]) => {
+      present.current.onScreen = entry.isIntersecting;
       if (!entry.isIntersecting && mic.current) {
         stopMic();
         setStatus('idle');
@@ -198,6 +208,13 @@ export function LiveSpectrogram() {
     }
     try {
       const stream = await md.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+      // The reader may have left, or scrolled away, while the browser was asking: release it at once.
+      if (!present.current.mounted || !present.current.onScreen) {
+        stream.getTracks().forEach((t) => t.stop());
+        if (present.current.mounted) setStatus('idle');
+        return;
+      }
+      stopMic();
       const src = audio.ctx.createMediaStreamSource(stream);
       const analyser = audio.ctx.createAnalyser();
       analyser.fftSize = 2048;
@@ -214,7 +231,7 @@ export function LiveSpectrogram() {
     whistle: 'A whistle is nearly one pure frequency, so it draws a single bright line that rises and falls with the tune. The yellow dots are the pitch found by autocorrelation, and they sit on the line.',
     chords: 'Each chord is a stack of horizontal lines: every note contributes its fundamental and a few harmonics above it. When the chord changes, the whole stack jumps at once.',
     vowels: 'A sung vowel is a comb of evenly spaced harmonics, all multiples of the pitch. The brighter bands across the comb are the formants, and they jump when the vowel changes while the comb hardly moves.',
-    birdsong: 'Each chirp sweeps down through two thousand hertz in a fifth of a second, a steep stroke. Fast sweeps smear slightly: a 1024-sample window cannot be sharp in both time and frequency.',
+    birdsong: 'Each chirp falls by about 1,400 hertz in a sixth of a second, a steep stroke. Fast sweeps smear slightly: a 1024-sample window cannot be sharp in both time and frequency.',
   };
 
   let message: string;

@@ -92,11 +92,11 @@ export function GridVsFourier() {
 
   const frame = makeFrame(W, H, [0, Math.PI], [-0.4, 1.2], { left: 34, bottom: 24 });
   const shown = Float64Array.from(u, (v) => Math.max(-0.4, Math.min(1.2, v)));
-  const errorCurve = Float64Array.from(u, (v, i) => (blown ? NaN : -0.3 + 10 * Math.abs(v - exactAtNodes[i])));
+  const errorCurve = Float64Array.from(u, (v, i) => (blown ? NaN : Math.min(1.2, -0.3 + 10 * Math.abs(v - exactAtNodes[i]))));
 
   let message: string;
   if (blown) {
-    message = `It exploded after ${steps} steps. With r = ${fmt(r, 2)} one step multiplies the grid’s zigzag mode by ${fmt(-worst, 2)}, which is more than 1 in size, so rounding-level wiggles grow without limit. Bring r down to ½ or below.`;
+    message = `It exploded after ${steps} steps. With r = ${fmt(r, 2)} one step multiplies the grid’s zigzag mode by ${fmt(-worst, 2)}, which is more than 1 in size, so any zigzag in the solution, down to rounding error, grows without limit. Bring r down to ½ or below.`;
   } else if (!stable) {
     message = `r = ${fmt(r, 2)} is above ½: one step multiplies the shortest wave on the grid by ${fmt(-worst, 2)}. ${steps === 0 ? 'Press Play and watch for a zigzag.' : 'A zigzag is growing between the nodes.'}`;
   } else if (steps === 0) {

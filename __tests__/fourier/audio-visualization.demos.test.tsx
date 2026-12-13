@@ -1,5 +1,5 @@
 import React from 'react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { LiveSpectrogram } from '@/components/Fourier/SeeingSound/LiveSpectrogram';
 import { ChordPeaks } from '@/components/Fourier/SeeingSound/ChordPeaks';
@@ -60,5 +60,31 @@ describe('Seeing sound demos', () => {
     fireEvent.click(screen.getByRole('radio', { name: 'i heed' }));
     fireEvent.change(screen.getByLabelText('pitch (Hz)'), { target: { value: '300' } });
     expect(container.textContent).toMatch(/samples the envelope too coarsely/);
+  });
+
+  it('vowels: when autocorrelation locks on to the second harmonic, the callout says so', () => {
+    const { container } = render(<VowelsAndPitch />);
+    fireEvent.click(screen.getByRole('radio', { name: 'i heed' }));
+    fireEvent.change(screen.getByLabelText('pitch (Hz)'), { target: { value: '150' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Remove the fundamental' }));
+    expect(container.textContent).toMatch(/Autocorrelation reports 300\.\d Hz, an octave up/);
+    expect(container.textContent).not.toMatch(/still finds/);
+    expectFinite(container);
+  });
+
+  it('spectrogram: a microphone granted after the demo has gone is released at once', async () => {
+    const stop = vi.fn();
+    let grant: (s: MediaStream) => void = () => undefined;
+    Object.defineProperty(navigator, 'mediaDevices', {
+      configurable: true,
+      value: { getUserMedia: () => new Promise<MediaStream>((resolve) => (grant = resolve)) },
+    });
+    const { unmount } = render(<LiveSpectrogram />);
+    fireEvent.click(screen.getByRole('button', { name: /Use my microphone/ }));
+    unmount();
+    grant({ getTracks: () => [{ stop }] } as unknown as MediaStream);
+    await new Promise((r) => setTimeout(r, 0));
+    expect(stop).toHaveBeenCalled();
+    Object.defineProperty(navigator, 'mediaDevices', { configurable: true, value: undefined });
   });
 });

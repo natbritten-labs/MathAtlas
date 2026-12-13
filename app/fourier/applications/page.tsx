@@ -26,7 +26,7 @@ export default function ApplicationsPage() {
         <p>
           The Fourier transform is not only a way of thinking about signals; it is built into machines. Hospital scanners record transforms and invert them to
           make pictures. Crystals and lenses perform transforms with light. Tide tables were computed for a century by machines that added cosines with pulleys,
-          and every Wi-Fi router runs fast Fourier transforms thousands of times a second. This lesson takes a few of these apart and runs them.
+          and a Wi-Fi radio runs a fast Fourier transform for every few microseconds of signal, hundreds of thousands of times a second. This lesson takes a few of these apart and runs them.
         </p>
       </PageHeader>
 

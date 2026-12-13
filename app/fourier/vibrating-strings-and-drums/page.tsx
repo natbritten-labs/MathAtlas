@@ -97,7 +97,7 @@ export default function VibratingStringsAndDrumsPage() {
           description={
             <p>
               A square metal plate has modes too, and sand shows them. Wherever the plate moves the grains are thrown about; along the nodal lines it is still, so
-              the grains stop there. Change n and m to change the mode, and switch between the plus and minus combinations, which have the same pitch.
+              the grains stop there. Change n and m to change the mode, and switch between the plus and minus combinations. The patterns come from a simple model of the plate, so they are illustrative: close to the real figures, not exact.
             </p>
           }
         />

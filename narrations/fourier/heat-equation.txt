@@ -1,4 +1,4 @@
-Fourier series were not invented to study music or signals. They were invented to answer one question: how does heat spread through a solid? Joseph Fourier presented his answer to the Paris Institute in 1807, and it was so bold that the examiners, including Lagrange, refused to accept it.
+Fourier series were not invented to study music or signals. They were invented to answer one question: how does heat spread through a solid? Joseph Fourier presented his answer to the Paris Institute in 1807, and it was so bold that one of the examiners, Lagrange, objected to it, and the memoir was not published.
 
 His idea was this. Split the starting temperature into sine waves. Each sine wave keeps its shape as the body cools; it simply shrinks. And the short, wiggly waves shrink far faster than the long, gentle ones. Mode number n fades like e to the minus n squared t, so mode ten fades a hundred times faster than mode one.
 

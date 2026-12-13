@@ -87,7 +87,7 @@ export function ChladniPlate() {
     : degenerate
       ? `With n = m and the minus sign the two terms cancel everywhere: there is no such mode. Pick different n and m, or the plus sign.`
       : settled
-        ? `The sand has found the nodal lines of the (${n}, ${m}, ${sign > 0 ? '+' : '−'}) pattern: the plate does not move there, so nothing throws it off. ${n !== m ? `Its pitch is proportional to n² + m² = ${chladniPitch(n, m)}, the same for the plus and minus patterns, which shows how two shapes can share one note.` : ''}`
+        ? `The sand has found the nodal lines of the (${n}, ${m}, ${sign > 0 ? '+' : '−'}) pattern: the plate does not move there, so nothing throws it off. ${n !== m ? `In this approximation its pitch is proportional to n² + m² = ${chladniPitch(n, m)}, the same for the plus and minus patterns. On a real free plate the two pitches differ slightly, and the figures bend.` : ''}`
         : 'The plate is vibrating and the sand is bouncing. Grains that land where the plate is still stay there, so the pattern draws itself.';
 
   return (
@@ -114,7 +114,7 @@ export function ChladniPlate() {
       </div>
       <DemoControls>
         <div className="grid grid-cols-3 gap-3">
-          <DemoStat value={degenerate ? '—' : chladniPitch(n, m)} label="pitch ∝ n² + m²" />
+          <DemoStat value={degenerate ? '—' : chladniPitch(n, m)} label="pitch ∝ n² + m² (in the model)" />
           <DemoStat value={fmt(restless, 3)} label="average motion under the sand" />
           <DemoStat value={settled ? 'settled' : 'moving'} label="sand" />
         </div>
@@ -140,8 +140,9 @@ export function ChladniPlate() {
           </ToggleButton>
         </div>
         <DemoNote>
-          The plate is cos(nπx)cos(mπy) ± cos(mπx)cos(nπy), the standard approximation to a free square plate; Walther Ritz computed the true modes in 1909, and
-          they differ in detail. Each step every grain jumps a random distance proportional to the plate’s motion under it.
+          The plate is cos(nπx)cos(mπy) ± cos(mπx)cos(nπy), the standard textbook approximation to a free square plate, so the figures are illustrative: they are
+          exact modes of a plate whose edges slide but cannot tilt. Walther Ritz computed the true free-plate modes in 1909; their nodal lines curve, and the
+          plus and minus pitches split. Each step every grain jumps a random distance proportional to the plate’s motion under it.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

@@ -41,6 +41,7 @@ export function FrequencyMasks() {
   const [brush, setBrush] = useState(4);
   const [paintMode, setPaintMode] = useState<'remove' | 'restore'>('remove');
   const [action, setAction] = useState<Action>('none');
+  const [notched, setNotched] = useState(0);
 
   const clean = useMemo(() => (base === 'scene' ? scene(N) : phantom(N)), [base]);
   const input = useMemo(() => (noisy ? addInterference(clean, N, 0.15, NOISE[0], NOISE[1]) : clean), [clean, noisy]);
@@ -82,7 +83,14 @@ export function FrequencyMasks() {
     const spikes = findSpikes(spec);
     const top = spikes.length ? Math.hypot(spec.re[spikes[0]], spec.im[spikes[0]]) : 0;
     const natural = Float64Array.from(mask);
-    for (const i of spikes) if (Math.hypot(spec.re[i], spec.im[i]) >= top / 4) natural[i] = 0;
+    let count = 0;
+    for (const i of spikes) {
+      if (Math.hypot(spec.re[i], spec.im[i]) >= top / 4) {
+        natural[i] = 0;
+        count++;
+      }
+    }
+    setNotched(count);
     apply(toCentred(natural), 'notch');
   };
 
@@ -103,9 +111,11 @@ export function FrequencyMasks() {
       message = `High-pass: the slow waves inside ${radius} cycles are removed (except the average). What is left is edges and texture; the broad areas of brightness have gone grey.`;
       break;
     case 'notch':
-      message = noisy
+      message = notched === 0
+        ? 'No frequency stands out from the others at its distance from the centre, so there is nothing to remove: this picture has no strong periodic pattern.'
+        : noisy
         ? `The two spikes at ±(${NOISE[0]}, ${NOISE[1]}) stood far above everything else at that distance from the centre, so they were found and removed. The stripes vanish and the error against the clean picture drops to ${fmt(error, 4)}.`
-        : 'No interference is switched on, so the only spikes found are the image’s own regular patterns, such as the fence and the bricks: removing them blurs exactly those.';
+        : `No interference is switched on, so the ${notched} spikes found are the image’s own regular patterns, such as the fence and the bricks: removing them blurs exactly those.`;
       break;
     case 'paint':
       message = `You have removed ${removed} of ${N * N} frequencies, keeping ${fmt(100 * kept, 2)}% of the energy. ${noisy ? 'Paint over the two bright off-centre dots to remove the stripes by hand.' : ''}`;

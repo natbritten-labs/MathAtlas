@@ -56,6 +56,17 @@ describe('2D Fourier demos', () => {
     expectFinite(container);
   });
 
+  it('masks: a picture with no periodic pattern has no spikes to remove, and says so', () => {
+    const { container } = render(<FrequencyMasks />);
+    fireEvent.click(screen.getByRole('button', { name: 'Interference' }));
+    fireEvent.click(screen.getByRole('radio', { name: 'Head phantom' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Remove spikes' }));
+    expect(container.textContent).toMatch(/nothing to remove/);
+    fireEvent.click(screen.getByRole('radio', { name: 'Landscape' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Remove spikes' }));
+    expect(container.textContent).toMatch(/the \d+ spikes found are the image’s own regular patterns/);
+  });
+
   it('JPEG: lower quality, fewer nonzero weights and a smaller file', () => {
     const { container } = render(<JpegBlocks />);
     const size = () => parseFloat((container.textContent ?? '').match(/of 64([\d.]+) KBestimated size/)?.[1] ?? 'NaN');

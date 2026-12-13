@@ -56,6 +56,22 @@ describe('Heat equation demos', () => {
     expect(container.textContent).not.toMatch(/exploded/);
   });
 
+  it('grid: a growing zigzag stays on the chart until it is declared exploded', () => {
+    const { container } = render(<GridVsFourier />);
+    fireEvent.change(slider('r = αΔt/Δx²'), { target: { value: '0.6' } });
+    act(() => {
+      for (let i = 0; i < 12; i++) fireEvent.click(screen.getByRole('button', { name: 'One step' }));
+    });
+    expect(container.textContent).not.toMatch(/exploded/);
+    const svg = container.querySelector('svg[aria-label*="exact temperature"]')!;
+    const height = Number(svg.getAttribute('viewBox')!.split(' ')[3]);
+    for (const path of svg.querySelectorAll('path')) {
+      const ys = Array.from((path.getAttribute('d') ?? '').matchAll(/[ML]\s*-?[\d.]+[ ,]+(-?[\d.]+)/g), (m) => Number(m[1]));
+      for (const y of ys) expect(y >= 0 && y <= height).toBe(true);
+    }
+    expectFinite(container);
+  });
+
   it('ring and rods: the ring and the insulated rod keep their heat', () => {
     const { container } = render(<RingAndRod />);
     fireEvent.change(slider('time t'), { target: { value: '6' } });

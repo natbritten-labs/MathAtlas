@@ -1,6 +1,6 @@
 Pluck a guitar string and it vibrates in a shape that seems complicated, but it is really a sum of simple patterns called modes. The first mode is one smooth arch, the second has a still point in the middle, the third has two, and so on. Each mode vibrates at its own frequency, a whole-number multiple of the lowest, and that is why a string sounds like a musical note.
 
-In the first demo you choose where to pluck. Pluck near the middle and the even modes vanish, because a point in the middle cannot excite a mode that is still there; the sound is mellow. Pluck near the end and the high modes grow, and the sound becomes bright and twangy, just as a guitarist plucking near the bridge hears. Press hear it to listen to the sum.
+In the first demo you choose where to pluck. Pluck exactly at the middle and the even modes vanish, because a pluck there cannot excite a mode that is still there; the sound is mellow and hollow. Pluck near the end and the high modes grow, and the sound becomes bright and twangy, just as a guitarist plucking near the bridge hears. Press hear it to listen to the sum.
 
 A round drum is different. Its modes are rings and spokes, described by Bessel functions, and their frequencies are not whole-number multiples of the lowest. That is why a drum sounds like a thud rather than a note. In the second demo, pick a mode to watch it move, and strike the drum in different places to hear how the mix changes. Strike the centre and only the ring-shaped modes sound.
 
