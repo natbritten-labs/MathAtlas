@@ -47,7 +47,8 @@ export function SeriesToTransform() {
   let peak = 1;
   for (let i = 0; i <= 200; i++) peak = Math.max(peak, periodic(-period / 2 + (period * i) / 200));
   const top = 1.2 * peak;
-  const tf = makeFrame(560, 150, [-T_VIEW, T_VIEW], [-0.2, top], { left: 34, bottom: 24 });
+  // Room below the zero line for the 'one period' bar and its label.
+  const tf = makeFrame(560, 160, [-T_VIEW, T_VIEW], [-0.38, top], { left: 34, bottom: 24 });
   const F0 = F(0).re;
   const wf = makeFrame(560, 230, [-OMEGA_MAX, OMEGA_MAX], [kind === 'box' ? -0.5 * F0 : -0.1 * F0, 1.15 * F0], { left: 40, bottom: 26 });
   const spacing = (2 * Math.PI) / period;

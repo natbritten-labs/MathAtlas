@@ -50,7 +50,7 @@ export function BeatTheBound() {
 
   const df = makeFrame(560, 200, [-T, T], [-1.1, 1.1], { left: 34, bottom: 24 });
   const SMAX = 3;
-  const pf = makeFrame(560, 240, [0, SMAX], [0, SMAX], { left: 40, bottom: 28 });
+  const pf = makeFrame(560, 246, [0, SMAX], [0, SMAX], { left: 40, right: 14, bottom: 34 });
 
   const record = () => {
     const r = measure(values);
@@ -133,7 +133,10 @@ export function BeatTheBound() {
         </svg>
         <svg viewBox={`0 0 ${pf.width} ${pf.height}`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="Spread in time against spread in frequency, with the forbidden region below the hyperbola shaded">
           <path d={forbidden} fill={INK.error} opacity={0.1} />
-          <Axes frame={pf} xLabel="σₜ" />
+          <Axes frame={pf} />
+          <text x={pf.right} y={pf.bottom + 27} fontSize={10} fill={INK.dim} textAnchor="end">
+            σₜ
+          </text>
           <text x={pf.left + 4} y={pf.top + 10} fontSize={10} fill={INK.dim}>
             <SvgMathText>{'σ_ω'}</SvgMathText>
           </text>

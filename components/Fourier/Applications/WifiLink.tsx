@@ -70,7 +70,11 @@ export function WifiLink() {
         </figure>
         <figure>
           <svg viewBox={`0 0 ${BAR_W} ${BAR_H}`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="How strongly the echo scales each subcarrier">
-            <Axes frame={bFrame} xTicks={[0, 16, 32, 48, 64]} yTicks={[0, 1]} yLabel="channel gain" />
+            <Axes frame={bFrame} xTicks={[0, 16, 32, 48, 64]} yTicks={[0, 1]} />
+            {/* Above the plot, so the tallest bars cannot cover it. */}
+            <text x={bFrame.left + 4} y={13} fontSize={10} fill={INK.dim}>
+              channel gain
+            </text>
             {gains.map((g, c) => (
               <rect key={c} x={bFrame.x(c) + 0.5} width={Math.max(1, bFrame.x(1) - bFrame.x(0) - 1)} y={bFrame.y(g)} height={bFrame.y(0) - bFrame.y(g)} fill={colourOf(c)} opacity={0.85} />
             ))}

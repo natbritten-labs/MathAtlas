@@ -122,8 +122,8 @@ export function JpegBlocks() {
                   {Array.from({ length: 8 }, (_, u) => {
                     const q = coeffs[v * 8 + u];
                     return (
-                      <td key={u} className={`px-1.5 py-0.5 text-right ${q === 0 ? 'text-muted-foreground/50' : 'text-module'}`}>
-                        {q}
+                      <td key={u} className={`w-9 px-1 py-0.5 text-right ${q === 0 ? 'text-muted-foreground/50' : 'text-module'}`}>
+                        {String(q).replace('-', '−')}
                       </td>
                     );
                   })}

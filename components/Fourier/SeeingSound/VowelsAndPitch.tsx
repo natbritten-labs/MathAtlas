@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useId, useMemo, useRef, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
 import { playSamples, useSound } from '@/components/Fourier/shared/audio';
 import { INK } from '@/components/Fourier/shared/palette';
@@ -28,6 +28,7 @@ export function VowelsAndPitch() {
   const [drop, setDrop] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const sound = useSound(ref);
+  const clipId = `vowel-plot-${useId().replace(/\W/g, '')}`;
   const vowel = VOWELS.find((v) => v.id === vowelId) ?? VOWELS[0];
 
   const partials = useMemo(() => vowelPartials(vowel, f0, { dropFundamental: drop }), [vowel, f0, drop]);
@@ -115,7 +116,13 @@ export function VowelsAndPitch() {
             </g>
           ))}
           <path d={linePath(analysis.fs, analysis.ls, frame)} fill="none" stroke={INK.spectrum} strokeWidth={1.2} />
-          <path d={linePath(envelope.fs, envelope.ls, frame)} fill="none" stroke={INK.approx} strokeWidth={2} strokeDasharray="6 4" />
+          <defs>
+            <clipPath id={clipId}>
+              <rect x={frame.left} y={frame.top} width={frame.right - frame.left} height={frame.bottom - frame.top} />
+            </clipPath>
+          </defs>
+          {/* The envelope falls below −80 dB near 4 kHz for open vowels: keep it inside the plot. */}
+          <path d={linePath(envelope.fs, envelope.ls, frame)} clipPath={`url(#${clipId})`} fill="none" stroke={INK.approx} strokeWidth={2} strokeDasharray="6 4" />
           {drop && (
             <text x={frame.x(f0)} y={frame.bottom - 6} fontSize={11} fill={INK.error} textAnchor="middle">
               ×

@@ -167,7 +167,8 @@ export default function ApplicationsPage() {
             Rotate coordinates so that s = x cos θ + y sin θ and t = −x sin θ + y cos θ; the rotation keeps areas. Then p<sub>θ</sub>(s) = ∫ f dt, and
           </p>
           <Formula>
-            p̂<sub>θ</sub>(ω) = ∫ p<sub>θ</sub>(s) e<sup>−iωs</sup> ds = ∬ f e<sup>−iωs</sup> dt ds = ∬ f(x, y) e<sup>−iω(x cos θ + y sin θ)</sup> dx dy,
+            <span className="whitespace-nowrap">p̂<sub>θ</sub>(ω) = ∫ p<sub>θ</sub>(s) e<sup>−iωs</sup> ds</span> <span className="whitespace-nowrap">= ∬ f e<sup>−iωs</sup> dt ds</span>{' '}
+            <span className="whitespace-nowrap">= ∬ f(x, y) e<sup>−iω(x cos θ + y sin θ)</sup> dx dy,</span>
           </Formula>
           <p>
             which is f̂ evaluated at frequency (ω cos θ, ω sin θ). Inverting the 2D transform in polar coordinates brings in the Jacobian |ω|, which is

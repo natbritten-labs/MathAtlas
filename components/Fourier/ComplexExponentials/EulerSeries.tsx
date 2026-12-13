@@ -13,6 +13,8 @@ import { cis, eulerSeries, eulerTailBound } from '@/lib/fourier/complex';
 
 const SIZE = 420;
 const MAX_TERMS = 30;
+const LABEL_TOP = 26;
+const LABEL_BOTTOM = 24;
 
 /** A square view centred on the box holding every point, at least [−1.3, 1.3]². */
 function viewFor(points: { re: number; im: number }[]) {
@@ -29,11 +31,13 @@ function viewFor(points: { re: number; im: number }[]) {
   const half = (Math.max(x1 - x0, y1 - y0) / 2) * 1.08;
   const cx = (x0 + x1) / 2;
   const cy = (y0 + y1) / 2;
-  const scale = SIZE / (2 * half);
+  // Bands at the top and bottom hold the series and the legend, clear of the path.
+  const box = SIZE - LABEL_TOP - LABEL_BOTTOM;
+  const scale = box / (2 * half);
   return {
     scale,
     x: (v: number) => (v - cx) * scale + SIZE / 2,
-    y: (v: number) => SIZE / 2 - (v - cy) * scale,
+    y: (v: number) => LABEL_TOP + box / 2 - (v - cy) * scale,
   };
 }
 
@@ -100,7 +104,7 @@ export function EulerSeries() {
         </div>
       </div>
       <DemoControls>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid gap-3 sm:grid-cols-3">
           <DemoStat value={`${fmt(last.re, 4)} ${last.im < 0 ? '−' : '+'} ${fmt(Math.abs(last.im), 4)}i`} label={`sum of ${terms} terms`} />
           <DemoStat value={`${fmt(target.re, 4)} ${target.im < 0 ? '−' : '+'} ${fmt(Math.abs(target.im), 4)}i`} label="cos θ + i sin θ" />
           <DemoStat value={err < 1e-12 ? '< 10⁻¹²' : err.toExponential(2)} label="distance between them" />

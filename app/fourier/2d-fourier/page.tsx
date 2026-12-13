@@ -143,7 +143,7 @@ export default function TwoDFourierPage() {
           F{'{'}h{'}'}.
         </Theorem>
         <Formula>
-          (f ∗ h)(x, y) = Σ<sub>s,t</sub> f(s, t) h(x − s, y − t) &nbsp;⟷&nbsp; F(u, v) H(u, v)
+          <span className="whitespace-nowrap">(f ∗ h)(x, y) = Σ<sub>s,t</sub> f(s, t) h(x − s, y − t)</span> <span className="whitespace-nowrap">&nbsp;⟷&nbsp; F(u, v) H(u, v)</span>
         </Formula>
         <p className="text-sm text-muted-foreground">
           A mask in frequency space is a filter. A disc around the centre is a blur, a ring is a band-pass, and two holes remove one stripe pattern. The one-dimensional

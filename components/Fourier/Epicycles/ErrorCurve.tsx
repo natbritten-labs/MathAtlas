@@ -13,7 +13,8 @@ import { CURVE_OPTIONS, CurvePad, SAMPLES, curvePath, useCurve } from './CurvePa
  * a power law, like the coefficients of a wave with corners.
  */
 
-const W = 600;
+const W = 420;
+const H = 280;
 const LOG_MIN = -6;
 
 export function ErrorCurve() {
@@ -34,7 +35,7 @@ export function ErrorCurve() {
   const used = Math.min(count, total);
   const trace = useMemo(() => (total ? traceCurve(curve.cycles, used, 500) : []), [curve.cycles, used, total]);
 
-  const plot = makeFrame(W, 260, [0, Math.log10(SAMPLES)], [LOG_MIN, 0.2], { left: 44, bottom: 26 });
+  const plot = makeFrame(W, H, [0, Math.log10(SAMPLES)], [LOG_MIN, 0.2], { left: 44, right: 16, top: 26, bottom: 34 });
   const logCurve = (errs: Float64Array, s: number) => {
     const xs: number[] = [];
     const ys: number[] = [];
@@ -84,15 +85,17 @@ export function ErrorCurve() {
   return (
     <DemoFrame>
       <div className="grid gap-3 p-4 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <svg viewBox={`0 0 ${W} 260`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="RMS error against the number of circles on logarithmic axes">
+        <svg viewBox={`0 0 ${W} ${H}`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="RMS error against the number of circles on logarithmic axes">
           <Axes
             frame={plot}
             xTicks={[0, 1, 2, Math.log10(256)]}
             formatX={(v) => String(Math.round(10 ** v))}
             yTicks={[-6, -4, -2, 0]}
             formatY={(v) => (v === 0 ? '1' : `10${String(v).replace('-', '⁻').replace(/\d/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)])}`)}
-            xLabel="circles"
           />
+          <text x={plot.right} y={plot.bottom + 28} fontSize={10} fill={INK.dim} textAnchor="end">
+            circles
+          </text>
           {presets.map((p, i) =>
             p.id === curve.choice ? null : (
               <g key={p.id}>

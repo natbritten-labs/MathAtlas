@@ -29,7 +29,7 @@ export function LogSpectrum({
   dbRange = [-80, 0],
   gainRange = [-40, 6],
   label,
-  height = 210,
+  height = 216,
 }: {
   curves: SpectrumCurve[];
   gain?: { freqs: ArrayLike<number>; db: ArrayLike<number> };
@@ -40,8 +40,8 @@ export function LogSpectrum({
   label: string;
   height?: number;
 }) {
-  const frame = makeFrame(560, height, [Math.log10(fMin), Math.log10(fMax)], dbRange, { left: 38, right: gain ? 40 : 10, bottom: 24 });
-  const gFrame = makeFrame(560, height, [Math.log10(fMin), Math.log10(fMax)], gainRange, { left: 38, right: 40, bottom: 24 });
+  const frame = makeFrame(560, height, [Math.log10(fMin), Math.log10(fMax)], dbRange, { left: 38, right: gain ? 40 : 10, bottom: 30 });
+  const gFrame = makeFrame(560, height, [Math.log10(fMin), Math.log10(fMax)], gainRange, { left: 38, right: 40, bottom: 30 });
   const clip = (v: number, [lo, hi]: [number, number]) => Math.max(lo - 5, Math.min(hi + 5, v));
   const logs = (fs: ArrayLike<number>) => Array.from(fs, (f) => (f > 0 ? Math.log10(f) : NaN));
   const dbTicks: number[] = [];
@@ -72,7 +72,7 @@ export function LogSpectrum({
           </text>
         </g>
       ))}
-      <text x={frame.right} y={frame.bottom + 22} fontSize={9} fill={INK.dim} textAnchor="end">
+      <text x={frame.right} y={frame.bottom + 26} fontSize={9} fill={INK.dim} textAnchor="end">
         Hz
       </text>
       <text x={frame.left + 4} y={frame.top + 9} fontSize={9} fill={INK.spectrum}>

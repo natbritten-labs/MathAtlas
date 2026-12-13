@@ -73,7 +73,7 @@ export function TidePredictor() {
   const start = (startDay - 1) * 24;
   const end = Math.min(HOURS - 1, start + SPAN);
   const hours = useMemo(() => Float64Array.from({ length: end - start + 1 }, (_, k) => start + k), [start, end]);
-  const frame = useMemo(() => makeFrame(W, H, [start, end], [-1.4, 1.4], { left: 38, bottom: 24, top: 12 }), [start, end]);
+  const frame = useMemo(() => makeFrame(W, H, [start, end], [-1.4, 1.4], { left: 38, right: 22, bottom: 24, top: 12 }), [start, end]);
   const noaa = hours.map((h) => SAN_FRANCISCO_PREDICTIONS[h]);
   const ours = hours.map((h) => total[h]);
 

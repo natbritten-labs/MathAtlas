@@ -147,10 +147,10 @@ export default function VibratingStringsAndDrumsPage() {
         <SectionHeader title="The Wave Equation, Solved by Modes" theme="purple" />
         <TheoremProof
           name="Bernoulli, 1753; d’Alembert, 1747"
-          statement={<>A string of length 1 and wave speed 1, fixed at both ends and released at rest from the shape f(x) = Σ b<sub>n</sub> sin(nπx), moves as</>}
+          statement={<>A string of length 1 and wave speed 1, fixed at both ends and released at rest from the shape f(x) = Σ b<sub>n</sub> sin(nπx), moves as u(x, t) = Σ b<sub>n</sub> sin(nπx) cos(nπt).</>}
         >
           <Formula>
-            u(x, t) = Σ<sub>n≥1</sub> b<sub>n</sub> sin(nπx) cos(nπt) = ½[f̃(x − t) + f̃(x + t)],
+            <span className="whitespace-nowrap">u(x, t) = Σ<sub>n≥1</sub> b<sub>n</sub> sin(nπx) cos(nπt)</span> <span className="whitespace-nowrap">= ½[f̃(x − t) + f̃(x + t)],</span>
           </Formula>
           <p>
             where f̃ is f extended to be odd about 0 and periodic with period 2. Each mode sin(nπx)cos(nπt) satisfies u<sub>tt</sub> = u<sub>xx</sub>, vanishes at x

@@ -39,8 +39,8 @@ export function ParsevalBasel() {
     return { xs, ys };
   }, [c, partials]);
   const lo = Math.min(...curve.ys);
-  const frame = makeFrame(W, 220, [0, 4], [lo - (c.target - lo) * 0.08, c.target + (c.target - lo) * 0.12], { left: 46, bottom: 24, right: 26 });
-  const errFrame = makeFrame(W, 150, [0, 4], [-9, 0], { left: 46, bottom: 24, right: 26 });
+  const frame = makeFrame(W, 236, [0, 4], [lo - (c.target - lo) * 0.08, c.target + (c.target - lo) * 0.12], { left: 46, top: 26, bottom: 24, right: 26 });
+  const errFrame = makeFrame(W, 156, [0, 4], [-9, 0], { left: 46, top: 26, bottom: 24, right: 26 });
   const errCurve = curve.ys.map((y) => Math.log10(Math.max(1e-9, Math.abs(c.target - y) / c.target)));
 
   const rate = id === 'triangle' ? '1/N³' : '1/N';
@@ -58,7 +58,7 @@ export function ParsevalBasel() {
   return (
     <DemoFrame>
       <div className="space-y-2 p-4">
-        <svg viewBox={`0 0 ${W} 220`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="The estimate from Parseval's identity against the number of terms">
+        <svg viewBox={`0 0 ${W} ${frame.height}`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="The estimate from Parseval's identity against the number of terms">
           <Axes frame={frame} xTicks={[0, 1, 2, 3, 4]} formatX={(v) => (10 ** v).toLocaleString('en-GB')} formatY={(v) => fmt(v, 2)} />
           <line x1={frame.left} x2={frame.right} y1={frame.y(c.target)} y2={frame.y(c.target)} stroke={INK.exact} strokeDasharray="6 4" />
           <path d={linePath(curve.xs, curve.ys, frame)} fill="none" stroke={INK.approx} strokeWidth={2.2} />
@@ -67,7 +67,7 @@ export function ParsevalBasel() {
             <tspan fill={INK.approx}>estimate from Σ(aₙ² + bₙ²), N terms</tspan> · <tspan fill={INK.exact}>{c.identity}</tspan>
           </text>
         </svg>
-        <svg viewBox={`0 0 ${W} 140`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="Relative error on a logarithmic scale">
+        <svg viewBox={`0 0 ${W} ${errFrame.height}`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="Relative error on a logarithmic scale">
           <Axes frame={errFrame} xTicks={[0, 1, 2, 3, 4]} formatX={(v) => (10 ** v).toLocaleString('en-GB')} yTicks={[-8, -4, 0]} formatY={(v) => (v === 0 ? '1' : `10${sup(v)}`)} />
           <path d={linePath(curve.xs, errCurve, errFrame)} fill="none" stroke={INK.error} strokeWidth={2} />
           <circle cx={errFrame.x(Math.log10(n))} cy={errFrame.y(Math.log10(Math.max(1e-9, Math.abs(err) / c.target)))} r={4.5} fill={INK.highlight} />
@@ -77,7 +77,7 @@ export function ParsevalBasel() {
         </svg>
       </div>
       <DemoControls>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <DemoStat value={fmt(estimate, 8)} label="estimate" />
           <DemoStat value={fmt(c.target, 8)} label={c.identity.split(' = ').pop() ?? ''} tone="emerald" />
           <DemoStat value={`${fmt((partials[n] / c.energy) * 100, 4)}%`} label="energy captured" />

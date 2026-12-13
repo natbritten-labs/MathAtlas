@@ -153,7 +153,7 @@ function LabeledSpectrum({ noisy, cleaned }: { noisy: { freqs: Float64Array; db:
   return (
     <LogSpectrum
       label="Denoising spectrum: noisy and cleaned"
-      height={180}
+      height={186}
       curves={[
         { ...noisy, colour: INK.error, opacity: 0.45, width: 1.2 },
         { ...cleaned, colour: INK.spectrum, width: 1.6 },

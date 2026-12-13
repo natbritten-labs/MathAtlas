@@ -126,7 +126,7 @@ export function SqueezePulse() {
           {Number.isFinite(sigmaHz) && (
             <rect x={ff.x(Math.max(-F_VIEW, meanHz - sigmaHz))} y={ff.top} width={Math.max(0, ff.x(Math.min(F_VIEW, meanHz + sigmaHz)) - ff.x(Math.max(-F_VIEW, meanHz - sigmaHz)))} height={ff.bottom - ff.top} fill={INK.highlight} opacity={0.12} />
           )}
-          <Axes frame={ff} xLabel="f (Hz)" formatX={(v) => fmt(v, 0)} />
+          <Axes frame={ff} xLabel="f (Hz)" xTicks={[-1000, -500, 0, 500, 1000]} formatX={(v) => fmt(v, 0)} />
           <path d={linePath(fx, fy, ff)} fill="none" stroke={INK.spectrum} strokeWidth={2} />
           <text x={ff.left + 6} y={ff.top + 10} fontSize={10} fill={INK.highlight}>
             <SvgMathText>{'±σ_f'}</SvgMathText>

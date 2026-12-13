@@ -74,7 +74,11 @@ export function TransformPairs() {
           </text>
         </svg>
         <svg viewBox={`0 0 ${wf.width} ${wf.height}`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="The numerical transform over the closed form">
-          <Axes frame={wf} xLabel="ω" formatY={(v) => fmt(v, Math.abs(v) < 10 ? 1 : 0)} />
+          <Axes frame={wf} formatY={(v) => fmt(v, Math.abs(v) < 10 ? 1 : 0)} />
+          {/* On the tick row, past the last tick, where the transform's tail cannot cover it. */}
+          <text x={wf.right} y={wf.bottom + 13} fontSize={10} fill={INK.dim} textAnchor="end">
+            ω
+          </text>
           <path d={linePath(omegas, numeric.map((z) => z.re), wf)} fill="none" stroke={INK.spectrum} strokeWidth={3} strokeOpacity={0.75} />
           {kind === 'one-sided' && <path d={linePath(omegas, numeric.map((z) => z.im), wf)} fill="none" stroke={INK.approx} strokeWidth={3} strokeOpacity={0.75} />}
           <path d={linePath(omegas, exact.map((z) => z.re), wf)} fill="none" stroke={INK.exact} strokeWidth={1.4} strokeDasharray="5 4" />

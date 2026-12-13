@@ -52,6 +52,8 @@ export function SlideAndMultiply() {
   for (const v of curve) maxC = Math.max(maxC, v);
   const bottom = makeFrame(560, 170, RANGE, [-0.05 * maxC, 1.15 * maxC], { left: 34, bottom: 24 });
   const traced = ts.filter((s) => s <= t);
+  // The integration grid runs past the view; drop those points so the flipped g stays inside the chart.
+  const inView = useMemo(() => taus.map((v) => (v < RANGE[0] || v > RANGE[1] ? NaN : v)), [taus]);
 
   // Product region as a filled path.
   let fill = '';
@@ -77,7 +79,7 @@ export function SlideAndMultiply() {
           <path d={fill} fill={INK.highlight} opacity={0.22} />
           <Axes frame={top} xLabel="τ" />
           <path d={functionPath(f, top, 900)} fill="none" stroke={INK.signal} strokeWidth={2.2} />
-          <path d={linePath(taus, now.flipped, top)} fill="none" stroke={INK.approx} strokeWidth={2.2} />
+          <path d={linePath(inView, now.flipped, top)} fill="none" stroke={INK.approx} strokeWidth={2.2} />
           <line x1={top.x(t)} x2={top.x(t)} y1={top.top} y2={top.bottom} stroke={INK.highlight} strokeDasharray="3 4" strokeOpacity={0.6} />
           <text x={top.left + 6} y={top.top + 10} fontSize={11} fill={INK.signal}>
             f(τ)
@@ -90,7 +92,11 @@ export function SlideAndMultiply() {
           </text>
         </svg>
         <svg viewBox={`0 0 ${bottom.width} ${bottom.height}`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="The convolution traced as t moves">
-          <Axes frame={bottom} xLabel="t" />
+          <Axes frame={bottom} />
+          {/* On the tick row, clear of the curves that run along zero. */}
+          <text x={bottom.right} y={bottom.bottom + 13} fontSize={10} fill={INK.dim} textAnchor="end">
+            t
+          </text>
           <path d={linePath(ts, curve, bottom)} fill="none" stroke={INK.spectrum} strokeOpacity={0.25} strokeWidth={1.5} />
           {exact && <path d={functionPath(exact, bottom, 400)} fill="none" stroke={INK.exact} strokeWidth={1.3} strokeDasharray="5 4" />}
           <path d={linePath(traced, curve.slice(0, traced.length), bottom)} fill="none" stroke={INK.spectrum} strokeWidth={2.4} />
@@ -108,7 +114,7 @@ export function SlideAndMultiply() {
       <DemoControls>
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={fmt(value, 3)} label={`(f ∗ g)(${fmt(t, 2)})`} />
-          <DemoStat value={`${fmt(areaF, 3)} × ${fmt(areaG, 3)}`} label="area of f × area of g" />
+          <DemoStat value={fmt(areaF * areaG, 3)} label={`area of f × area of g, ${fmt(areaF, 3)} × ${fmt(areaG, 3)}`} />
           <DemoStat value={fmt(areaConv, 3)} label="area of f ∗ g (they agree)" tone="emerald" />
         </div>
         <DemoCallout>{message}</DemoCallout>

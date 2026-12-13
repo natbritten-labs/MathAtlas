@@ -35,7 +35,7 @@ export function CircleSpectrum() {
   const size = drawingRadius(curve.samples) || 1;
 
   const maxR = Math.max(1e-9, ...bySize.filter((c) => c.freq !== 0).map((c) => c.radius));
-  const spec = makeFrame(W, 200, [-SHOWN - 0.5, SHOWN + 0.5], [0, maxR * 1.08], { left: 40, bottom: 24 });
+  const spec = makeFrame(W, 226, [-SHOWN - 0.5, SHOWN + 0.5], [0, maxR * 1.08], { left: 40, right: 16, top: 26, bottom: 34 });
   const barW = Math.max(1.5, (spec.right - spec.left) / (2 * SHOWN + 1) - 2);
 
   const eS = errSize[used] ?? 0;
@@ -58,8 +58,11 @@ export function CircleSpectrum() {
   return (
     <DemoFrame>
       <div className="space-y-2 p-4">
-        <svg viewBox={`0 0 ${W} 200`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="Radius of each circle against its frequency, with the circles in use highlighted">
-          <Axes frame={spec} xTicks={[-40, -20, -10, 0, 10, 20, 40]} yTicks={[]} xLabel="turns per lap" />
+        <svg viewBox={`0 0 ${W} ${spec.height}`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="Radius of each circle against its frequency, with the circles in use highlighted">
+          <Axes frame={spec} xTicks={[-40, -20, -10, 0, 10, 20, 40]} yTicks={[]} />
+          <text x={spec.right} y={spec.bottom + 28} fontSize={10} fill={INK.dim} textAnchor="end">
+            turns per lap
+          </text>
           {bySize
             .filter((c) => Math.abs(c.freq) <= SHOWN && c.freq !== 0)
             .map((c) => (

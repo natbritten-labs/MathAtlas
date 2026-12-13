@@ -19,7 +19,8 @@ const TONES: { value: ToneId; label: string }[] = (['sine', 'flute', 'clarinet',
 }));
 
 const W = 600;
-const SPEC_H = 170;
+const SPEC_H = 200;
+const WAVE_H = 186;
 
 export function HarmonicTones() {
   const [tone, setTone] = useState<ToneId>('clarinet');
@@ -47,7 +48,7 @@ export function HarmonicTones() {
   };
 
   const maxRatio = Math.max(...partials.map((p) => p.ratio), 1);
-  const spec = makeFrame(W, SPEC_H, [0, Math.ceil(maxRatio) + 0.8], [0, 1.05], { left: 36, bottom: 24 });
+  const spec = makeFrame(W, SPEC_H, [0, Math.ceil(maxRatio) + 0.8], [0, 1.05], { left: 36, top: 30, bottom: 34 });
   // Bars are drawn relative to the loudest partial; once every bar is at zero, edits start again on a scale of 1.
   const loudest = Math.max(0, ...partials.map((p) => Math.abs(p.amp)));
   const ampMax = loudest > 1e-6 ? loudest : 1;
@@ -82,7 +83,7 @@ export function HarmonicTones() {
     for (let i = 0; i <= 800; i++) peak = Math.max(peak, Math.abs(toneAt(partials, f0, (span * i) / 800 / 1000, false)));
     return { peak: Math.max(peak, 1e-9) };
   }, [partials, f0, span]);
-  const waveFrame = makeFrame(W, 170, [0, span], [-1.1, 1.1], { left: 36 });
+  const waveFrame = makeFrame(W, WAVE_H, [0, span], [-1.1, 1.1], { left: 36, top: 26, bottom: 34 });
 
   const shares = powerShares(partials);
   const fundamentalShare = partials.reduce((s, p, i) => s + (p.ratio === 1 ? shares[i] : 0), 0);
@@ -111,8 +112,11 @@ export function HarmonicTones() {
   return (
     <DemoFrame>
       <div ref={ref} className="space-y-2 p-4">
-        <svg viewBox={`0 0 ${W} 170`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="The waveform of the tone over four periods of its fundamental">
-          <Axes frame={waveFrame} xLabel="milliseconds" yTicks={[-1, 0, 1]} />
+        <svg viewBox={`0 0 ${W} ${WAVE_H}`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="The waveform of the tone over four periods of its fundamental">
+          <Axes frame={waveFrame} yTicks={[-1, 0, 1]} />
+          <text x={waveFrame.right} y={waveFrame.bottom + 28} fontSize={10} fill={INK.dim} textAnchor="end">
+            milliseconds
+          </text>
           <path d={functionPath((ms) => toneAt(partials, f0, ms / 1000, false) / wave.peak, waveFrame, 800)} fill="none" stroke={INK.signal} strokeWidth={2} />
           <text x={W - 12} y={18} fontSize={11} fill={INK.signal} textAnchor="end">
             waveform (scaled to fit)
@@ -135,7 +139,10 @@ export function HarmonicTones() {
           onPointerUp={() => (dragging.current = false)}
           onPointerCancel={() => (dragging.current = false)}
         >
-          <Axes frame={spec} yTicks={[0, 0.5, 1]} xTicks={Array.from({ length: Math.ceil(maxRatio) }, (_, i) => i + 1)} xLabel="× fundamental" />
+          <Axes frame={spec} yTicks={[0, 0.5, 1]} xTicks={Array.from({ length: Math.ceil(maxRatio) }, (_, i) => i + 1)} />
+          <text x={spec.right} y={spec.bottom + 28} fontSize={10} fill={INK.dim} textAnchor="end">
+            × fundamental
+          </text>
           {partials.map((p, i) => {
             const h = Math.abs(p.amp) / ampMax;
             return (

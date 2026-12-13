@@ -37,7 +37,8 @@ export function FilterDesign() {
   const m = (h.length - 1) / 2;
   const hMax = Math.max(...h.map(Math.abs), 1e-9);
   const hf = makeFrame(270, 170, [-m - 1, m + 1], [-0.35 * hMax, 1.15 * hMax], { left: 30, bottom: 22, right: 8 });
-  const rf = makeFrame(270, 170, [0, 2000], [-100, 8], { left: 34, bottom: 22, right: 8 });
+  // Headroom above 0 dB keeps the 'gain (dB)' title off the pass-band line.
+  const rf = makeFrame(270, 170, [0, 2000], [-100, 20], { left: 34, bottom: 22, right: 8 });
   const sView: [number, number] = [150, 850];
   const sf = makeFrame(560, 170, sView, [-1.35, 1.35], { left: 34, bottom: 22 });
   const sIdx = Array.from({ length: sView[1] - sView[0] }, (_, i) => sView[0] + i);
@@ -65,7 +66,10 @@ export function FilterDesign() {
             </text>
           </svg>
           <svg viewBox={`0 0 ${rf.width} ${rf.height}`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="The frequency response in decibels, against the ideal brick wall">
-            <Axes frame={rf} xLabel="Hz" yTicks={[-100, -60, -20, 0]} formatX={(v) => fmt(v, 0)} />
+            <Axes frame={rf} xTicks={[0, 500, 1000, 1500]} yTicks={[-100, -60, -20, 0]} formatX={(v) => fmt(v, 0)} />
+            <text x={rf.right} y={rf.bottom + 13} fontSize={10} fill={INK.dim} textAnchor="end">
+              Hz
+            </text>
             <path d={`M${rf.x(0)},${rf.y(0)}L${rf.x(CUT)},${rf.y(0)}L${rf.x(CUT)},${rf.y(-100)}`} fill="none" stroke={INK.exact} strokeDasharray="5 4" />
             <path d={linePath(freqs, resp, rf)} fill="none" stroke={INK.spectrum} strokeWidth={1.6} />
             {!leaky && <line x1={rf.left} x2={rf.right} y1={rf.y(summary.stopbandDb)} y2={rf.y(summary.stopbandDb)} stroke={INK.error} strokeDasharray="2 4" strokeOpacity={0.6} />}

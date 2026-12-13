@@ -40,7 +40,7 @@ export function Phasors() {
   const sum = { re: forward.re + backward.re, im: forward.im + backward.im };
 
   // Trace of the last SPAN seconds, newest at the left like a pen recorder.
-  const frame = makeFrame(W, SIZE, [0, SPAN], [-1.15, 1.15], { left: 30 });
+  const frame = makeFrame(W, SIZE, [0, SPAN], [-1.15, 1.15], { left: 30, top: 26, bottom: 34 });
   const at = (s: number) => t - s;
 
   const turns = (omega * t) / (2 * Math.PI);
@@ -98,7 +98,10 @@ export function Phasors() {
           </text>
         </svg>
         <svg viewBox={`0 0 ${W} ${SIZE}`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="The waves traced over time, newest on the left">
-          <Axes frame={frame} xLabel="seconds ago" yTicks={[-1, 0, 1]} />
+          <Axes frame={frame} yTicks={[-1, 0, 1]} />
+          <text x={frame.right} y={frame.bottom + 28} fontSize={10} fill={INK.dim} textAnchor="end">
+            seconds ago
+          </text>
           {mode === 'one' ? (
             <>
               <path d={functionPath((s) => amp * Math.cos(omega * at(s) + phase), frame, 400)} fill="none" stroke={INK.signal} strokeWidth={2} />
@@ -119,7 +122,7 @@ export function Phasors() {
         </svg>
       </div>
       <DemoControls>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <DemoStat value={fmt(turns, 2)} label="turns so far" />
           <DemoStat value={mode === 'one' ? `${fmt(one.re, 2)} ${one.im < 0 ? '−' : '+'} ${fmt(Math.abs(one.im), 2)}i` : fmt(sum.re, 3)} label={mode === 'one' ? 'the arrow’s tip' : 'the sum (always real)'} />
           <DemoStat value={mode === 'one' ? fmt(Math.hypot(one.re, one.im), 3) : Math.abs(sum.im) < 1e-12 ? '0' : fmt(sum.im, 3)} label={mode === 'one' ? 'its length' : 'imaginary part of the sum'} />

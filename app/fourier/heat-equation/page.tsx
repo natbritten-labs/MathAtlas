@@ -126,13 +126,16 @@ export default function HeatEquationPage() {
           name="Fourier, 1807 and 1822"
           statement={
             <>
-              On a rod of length L with its ends held at 0, the temperature that starts as f(x) = Σ b<sub>n</sub> sin(nπx/L) is, at every later time,
+              On a rod of length L with its ends held at 0, the temperature that starts as f(x) = Σ b<sub>n</sub> sin(nπx/L) is u(x, t) = Σ b<sub>n</sub> e<sup>−α(nπ/L)²t</sup> sin(nπx/L) at every later time t.
             </>
           }
         >
           <Formula>
-            u(x, t) = Σ<sub>n≥1</sub> b<sub>n</sub> e<sup>−α(nπ/L)²t</sup> sin(nπx/L), &nbsp; b<sub>n</sub> = (2/L) ∫<sub>0</sub>
-            <sup>L</sup> f(x) sin(nπx/L) dx.
+            <span className="whitespace-nowrap">u(x, t) = Σ<sub>n≥1</sub> b<sub>n</sub> e<sup>−α(nπ/L)²t</sup> sin(nπx/L),</span>{' '}
+            <span className="ml-2 whitespace-nowrap">
+              b<sub>n</sub> = (2/L) ∫<sub>0</sub>
+              <sup>L</sup> f(x) sin(nπx/L) dx.
+            </span>
           </Formula>
           <p>
             Each term is a separated solution, so the sum satisfies u<sub>t</sub> = αu<sub>xx</sub> and vanishes at both ends. At t = 0 it is the Fourier sine

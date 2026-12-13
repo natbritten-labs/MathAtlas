@@ -114,7 +114,7 @@ export function ChladniPlate() {
       </div>
       <DemoControls>
         <div className="grid grid-cols-3 gap-3">
-          <DemoStat value={degenerate ? '—' : chladniPitch(n, m)} label="pitch ∝ n² + m² (in the model)" />
+          <DemoStat value={degenerate ? '—' : chladniPitch(n, m)} label="n² + m² ∝ pitch" />
           <DemoStat value={fmt(restless, 3)} label="average motion under the sand" />
           <DemoStat value={settled ? 'settled' : 'moving'} label="sand" />
         </div>

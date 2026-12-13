@@ -35,7 +35,7 @@ export function Kernels() {
   const kernel = makeFrame(W, 240, [-Math.PI, Math.PI], [Math.min(-0.3 * top, -1), top * 1.05], { left: 40 });
   // The asymptote (4/π²) ln N + c, with c matched at N = N_MAX.
   const c = lebesgue[N_MAX] - (4 / Math.PI ** 2) * Math.log(N_MAX);
-  const lf = makeFrame(W, 150, [0, N_MAX], [0, Math.max(3, lebesgue[N_MAX] * 1.1)], { left: 40, bottom: 24 });
+  const lf = makeFrame(W, 176, [0, N_MAX], [0, Math.max(3, lebesgue[N_MAX] * 1.1)], { left: 40, right: 18, top: 26, bottom: 34 });
 
   let message: string;
   if (n === 0) message = 'With N = 0 both kernels are the constant 1: the “partial sum” is just the average of the wave.';
@@ -58,8 +58,11 @@ export function Kernels() {
             <tspan fill={INK.signal}>{`Dirichlet D${sub(n)}`}</tspan> · <tspan fill={INK.approx}>{`Fejér F${sub(n)}`}</tspan>
           </text>
         </svg>
-        <svg viewBox={`0 0 ${W} 150`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="Lebesgue constants against N, with their logarithmic growth">
-          <Axes frame={lf} xLabel="N" />
+        <svg viewBox={`0 0 ${W} ${lf.height}`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="Lebesgue constants against N, with their logarithmic growth">
+          <Axes frame={lf} />
+          <text x={lf.right} y={lf.bottom + 28} fontSize={10} fill={INK.dim} textAnchor="end">
+            N
+          </text>
           <path d={functionPath((x) => (x >= 1 ? (4 / Math.PI ** 2) * Math.log(x) + c : NaN), lf, 300)} fill="none" stroke={INK.exact} strokeDasharray="5 3" />
           <line x1={lf.left} x2={lf.right} y1={lf.y(1)} y2={lf.y(1)} stroke={INK.approx} strokeDasharray="2 3" />
           <path d={linePath(lebesgue.map((_, k) => k), lebesgue, lf)} fill="none" stroke={INK.signal} strokeWidth={1.5} />

@@ -23,6 +23,8 @@ const PRESETS: { value: Preset; label: string; f1: number; f2: number; a2: numbe
 ];
 
 const W = 600;
+const CLOSE_H = 226;
+const LONG_H = 186;
 const CLOSE_MS = 12;
 const SAMPLE_RATE = 44100;
 
@@ -71,11 +73,11 @@ export function TwoTones() {
   };
 
   // Close-up: the two waves and their sum over a few milliseconds.
-  const close = makeFrame(W, 200, [0, CLOSE_MS], [-peak * 1.1, peak * 1.1], { left: 36 });
+  const close = makeFrame(W, CLOSE_H, [0, CLOSE_MS], [-peak * 1.1, peak * 1.1], { left: 36, top: 26, bottom: 34 });
   const ms = (t: number) => t / 1000;
 
   // A whole second, drawn as the range the sum covers in each pixel column.
-  const LONG = makeFrame(W, 160, [0, 1], [-peak * 1.1, peak * 1.1], { left: 36 });
+  const LONG = makeFrame(W, LONG_H, [0, 1], [-peak * 1.1, peak * 1.1], { left: 36, top: 26, bottom: 34 });
   const band = useMemo(() => {
     const cols = 280;
     const sub = 48;
@@ -143,8 +145,11 @@ export function TwoTones() {
   return (
     <DemoFrame>
       <div ref={ref} className="space-y-2 p-4">
-        <svg viewBox={`0 0 ${W} 200`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="The two waves and their sum over a few milliseconds">
-          <Axes frame={close} xLabel="milliseconds" />
+        <svg viewBox={`0 0 ${W} ${CLOSE_H}`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="The two waves and their sum over a few milliseconds">
+          <Axes frame={close} />
+          <text x={close.right} y={close.bottom + 28} fontSize={10} fill={INK.dim} textAnchor="end">
+            milliseconds
+          </text>
           <path d={functionPath((t) => sineAt(w1, ms(t)), close, 600)} fill="none" stroke={INK.signal} strokeWidth={1.5} strokeOpacity={0.8} />
           <path d={functionPath((t) => sineAt(w2, ms(t)), close, 600)} fill="none" stroke={INK.approx} strokeWidth={1.5} strokeOpacity={0.8} />
           <path d={functionPath((t) => superpose([w1, w2], ms(t)), close, 600)} fill="none" stroke={INK.text} strokeWidth={2.2} />
@@ -152,8 +157,11 @@ export function TwoTones() {
             <tspan fill={INK.signal}>wave 1</tspan> + <tspan fill={INK.approx}>wave 2</tspan> = <tspan fill={INK.text}>sum</tspan>
           </text>
         </svg>
-        <svg viewBox={`0 0 ${W} 160`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="The sum over one second, with its beat envelope">
-          <Axes frame={LONG} xLabel="seconds" />
+        <svg viewBox={`0 0 ${W} ${LONG_H}`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="The sum over one second, with its beat envelope">
+          <Axes frame={LONG} />
+          <text x={LONG.right} y={LONG.bottom + 28} fontSize={10} fill={INK.dim} textAnchor="end">
+            seconds
+          </text>
           <path d={bandPath} fill={INK.text} fillOpacity={0.35} stroke="none" />
           <path d={functionPath((t) => beatEnvelope(w1, w2, t), LONG, 800)} fill="none" stroke={INK.exact} strokeWidth={1.5} strokeDasharray="5 3" />
           <path d={functionPath((t) => -beatEnvelope(w1, w2, t), LONG, 800)} fill="none" stroke={INK.exact} strokeWidth={1.5} strokeDasharray="5 3" />
@@ -163,7 +171,7 @@ export function TwoTones() {
         </svg>
       </div>
       <DemoControls>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <DemoStat value={`${df} Hz`} label="beat rate |f₁ − f₂|" />
           <DemoStat value={same ? fmt(amp, 2) : `${fmt(Math.abs(a1 - a2), 2)} to ${fmt(a1 + a2, 2)}`} label={same ? 'amplitude of the sum' : 'envelope swings between'} />
           <DemoStat value={`${fmt((f1 + f2) / 2, 0)} Hz`} label="average frequency" />

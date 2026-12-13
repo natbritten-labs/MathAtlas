@@ -88,34 +88,35 @@ export function IsospectralDrums() {
         ))}
       </div>
       <DemoControls>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[300px] text-left font-mono text-xs tabular-nums">
-            <thead className="text-muted-foreground">
-              <tr>
-                <th className="py-1 pr-2 font-normal">λ</th>
-                {Array.from({ length: WANTED }, (_, i) => (
-                  <th key={i} className="py-1 pr-2 font-normal">
-                    <button type="button" className={i === mode ? 'text-module underline' : 'hover:underline'} onClick={() => setMode(i)} aria-label={`Show mode ${i + 1}`}>
-                      {i + 1}
-                    </button>
-                  </th>
+        {/* One row per mode, the two drums side by side: easy to compare, and narrow enough for a phone. */}
+        <table className="w-full max-w-sm text-left font-mono text-xs tabular-nums">
+          <thead className="text-muted-foreground">
+            <tr>
+              <th className="py-1 pr-2 font-normal">λ</th>
+              {GWW_DRUMS.map((drum) => (
+                <th key={drum.name} className="whitespace-nowrap py-1 pr-2 font-normal">
+                  {drum.name}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {Array.from({ length: WANTED }, (_, i) => (
+              <tr key={i} className={i === mode ? 'text-foreground' : 'text-foreground/70'}>
+                <td className="py-1 pr-2">
+                  <button type="button" className={i === mode ? 'text-module underline' : 'text-muted-foreground hover:underline'} onClick={() => setMode(i)} aria-label={`Show mode ${i + 1}`}>
+                    {i + 1}
+                  </button>
+                </td>
+                {GWW_DRUMS.map((drum, d) => (
+                  <td key={drum.name} className="py-1 pr-2">
+                    {values[d][i] !== undefined && states[d] ? fmt(values[d][i], done ? 6 : 2) : '…'}
+                  </td>
                 ))}
               </tr>
-            </thead>
-            <tbody>
-              {GWW_DRUMS.map((drum, d) => (
-                <tr key={drum.name}>
-                  <td className="py-1 pr-2 text-muted-foreground">{drum.name}</td>
-                  {Array.from({ length: WANTED }, (_, i) => (
-                    <td key={i} className={`py-1 pr-2 ${i === mode ? 'text-foreground' : 'text-foreground/70'}`}>
-                      {values[d][i] !== undefined && states[d] ? fmt(values[d][i], done ? 6 : 2) : '…'}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+            ))}
+          </tbody>
+        </table>
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={fmt(polygonArea(GWW_DRUMS[0].vertices), 0)} label="area of each" />
           <DemoStat value={fmt(polygonPerimeter(GWW_DRUMS[0].vertices), 3)} label="perimeter of each" />
@@ -138,7 +139,7 @@ export function IsospectralDrums() {
         <DemoNote>
           Both drums are drawn on a grid of spacing h, and −Δ is replaced by the 5-point difference. The corners sit on whole numbers and the slanted edges at 45°,
           so every edge runs exactly through grid points. Eigenvalues are found by block inverse iteration (conjugate-gradient solves, then Rayleigh–Ritz) and
-          shown when every residual is below 10<sup>−10</sup>. Click a column to see that mode. The sound plays the six lowest modes, each at a pitch proportional
+          shown when every residual is below 10<sup>−10</sup>. Click a mode number to see that mode. The sound plays the six lowest modes, each at a pitch proportional
           to √λ. Driscoll’s accurate values for these drums (1997) begin 2.53794, 3.65551, 5.17556, 6.53756, 7.24808, 9.20929; at h = 1/8 the grid’s are
           within 1% of them.
         </DemoNote>

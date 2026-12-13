@@ -46,11 +46,11 @@ export function CoefficientIntegral() {
   const partial = running_[upto];
   const exact = wave.wave ? (kind === 'cos' ? wave.wave.a(n) : n === 0 ? 0 : wave.wave.b(n)) : null;
 
-  const top = makeFrame(W, 210, [-Math.PI, Math.PI], VIEW, { left: 36 });
+  const top = makeFrame(W, 226, [-Math.PI, Math.PI], VIEW, { left: 36, top: 26 });
   const pMax = Math.max(1, ...Array.from(product, Math.abs));
-  const mid = makeFrame(W, 150, [-Math.PI, Math.PI], [-pMax * 1.05, pMax * 1.05], { left: 36 });
+  const mid = makeFrame(W, 166, [-Math.PI, Math.PI], [-pMax * 1.05, pMax * 1.05], { left: 36, top: 26 });
   const rMax = Math.max(0.5, ...Array.from(running_, Math.abs), Math.abs(exact ?? 0)) * 1.15;
-  const bot = makeFrame(W, 130, [-Math.PI, Math.PI], [-rMax, rMax], { left: 36 });
+  const bot = makeFrame(W, 146, [-Math.PI, Math.PI], [-rMax, rMax], { left: 36, top: 26 });
 
   // Shaded product up to the sweep point: positive in sky blue, negative in rose.
   const area = (sign: 1 | -1) => {
@@ -104,7 +104,7 @@ export function CoefficientIntegral() {
             <tspan fill={INK.signal}>f(x)</tspan>, drag to draw · <tspan fill={INK.spectrum}>{`${kind} ${n}x`}</tspan>
           </text>
         </DrawSurface>
-        <svg viewBox={`0 0 ${W} 150`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="The product of the wave and the basis wave, with its area shaded">
+        <svg viewBox={`0 0 ${W} ${mid.height}`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="The product of the wave and the basis wave, with its area shaded">
           <Axes frame={mid} xTicks={PI_TICKS} formatX={formatPi} yTicks={[]} />
           <path d={area(1)} fill={INK.spectrum} fillOpacity={0.45} />
           <path d={area(-1)} fill={INK.error} fillOpacity={0.45} />
@@ -113,7 +113,7 @@ export function CoefficientIntegral() {
             {`f(x) · ${kind} ${n}x`}
           </text>
         </svg>
-        <svg viewBox={`0 0 ${W} 130`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="The running integral, which ends at the coefficient">
+        <svg viewBox={`0 0 ${W} ${bot.height}`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="The running integral, which ends at the coefficient">
           <Axes frame={bot} xTicks={PI_TICKS} formatX={formatPi} />
           {exact !== null && <line x1={bot.left} x2={bot.right} y1={bot.y(exact)} y2={bot.y(exact)} stroke={INK.exact} strokeDasharray="5 3" />}
           <path d={linePath(Array.from(xs.slice(0, upto + 1)), Array.from(running_.slice(0, upto + 1)), bot)} fill="none" stroke={INK.approx} strokeWidth={2.2} />

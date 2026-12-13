@@ -39,7 +39,7 @@ export function ZeroPadding() {
   const fx = inView.map((k) => spec.freqs[k]);
   const fy = inView.map((k) => spec.mags[k]);
   const top = Math.max(1.1, ...fy) * 1.08;
-  const frame = makeFrame(560, 220, VIEW, [0, top], { left: 34, bottom: 26 });
+  const frame = makeFrame(560, 228, VIEW, [0, top], { left: 34, right: 14, bottom: 34 });
 
   // The record itself, then the zeros.
   const tFrame = makeFrame(560, 90, [0, n], [-2.2, 2.2], { left: 34, bottom: 18 });
@@ -68,7 +68,10 @@ export function ZeroPadding() {
     <DemoFrame>
       <div className="space-y-2 p-4">
         <svg viewBox={`0 0 ${frame.width} ${frame.height}`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="The magnitude spectrum near the two tones, with one dot per DFT bin">
-          <Axes frame={frame} xLabel="frequency (Hz)" />
+          <Axes frame={frame} />
+          <text x={frame.right} y={frame.bottom + 27} fontSize={10} fill={INK.dim} textAnchor="end">
+            frequency (Hz)
+          </text>
           {[F1, F1 + gap].map((f0) => (
             <line key={f0} x1={frame.x(f0)} x2={frame.x(f0)} y1={frame.top} y2={frame.bottom} stroke={INK.exact} strokeDasharray="3 4" strokeOpacity={0.7} />
           ))}

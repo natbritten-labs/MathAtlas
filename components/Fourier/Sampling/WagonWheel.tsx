@@ -63,7 +63,7 @@ export function WagonWheel() {
 
   // Apparent against true speed.
   const maxSpeed = 12;
-  const frame = makeFrame(560, 170, [0, maxSpeed], [-fps / (2 * spokes) - 0.2, Math.max(fps / (2 * spokes), 0.5) + 0.2], { left: 40, bottom: 26 });
+  const frame = makeFrame(560, 180, [0, maxSpeed], [-fps / (2 * spokes) - 0.2, Math.max(fps / (2 * spokes), 0.5) + 0.2], { left: 40, right: 14, bottom: 34 });
   const xs = Float64Array.from({ length: 1201 }, (_, i) => (i * maxSpeed) / 1200);
   const ys = xs.map((v) => wagonWheelRate(v, fps, spokes));
   // Break the sawtooth at its jumps.
@@ -87,7 +87,10 @@ export function WagonWheel() {
           <Wheel angles={[filmed]} spokes={spokes} label={`as filmed at ${fps} fps`} colour={INK.approx} />
         </div>
         <svg viewBox={`0 0 ${frame.width} ${frame.height}`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="Apparent rotation rate against true rotation rate: a sawtooth">
-          <Axes frame={frame} xLabel="true speed (turns per second)" yLabel="speed on film" />
+          <Axes frame={frame} yLabel="speed on film" />
+          <text x={frame.right} y={frame.bottom + 27} fontSize={10} fill={INK.dim} textAnchor="end">
+            true speed (turns per second)
+          </text>
           <path d={linePath(xs, ysBroken, frame)} fill="none" stroke={INK.spectrum} strokeWidth={2} />
           <circle cx={frame.x(speed)} cy={frame.y(apparent)} r={5} fill={INK.highlight} />
         </svg>

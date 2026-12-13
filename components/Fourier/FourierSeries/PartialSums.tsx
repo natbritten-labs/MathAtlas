@@ -36,9 +36,9 @@ export function PartialSums() {
   const share = total > 0 ? Math.min(1, captured / total) : 1;
   const err = rmsError(wave.samples, coefs, terms);
 
-  const top = makeFrame(W, 230, [-Math.PI, Math.PI], [-4, 4], { left: 36 });
+  const top = makeFrame(W, 246, [-Math.PI, Math.PI], [-4, 4], { left: 36, top: 26 });
   const specMax = Math.max(0.2, ...sizes.slice(1)) * 1.1;
-  const spec = makeFrame(W, 140, [-0.5, MAX_N + 0.5], [0, specMax], { left: 36, bottom: 24 });
+  const spec = makeFrame(W, 166, [-0.5, MAX_N + 0.5], [0, specMax], { left: 36, top: 26, bottom: 34 });
   const barW = Math.max(2, (spec.right - spec.left) / (MAX_N + 1) - 2);
 
   let message: string;
@@ -69,8 +69,11 @@ export function PartialSums() {
             <tspan fill={INK.spectrum}>newest</tspan>
           </text>
         </DrawSurface>
-        <svg viewBox={`0 0 ${W} 140`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="The size of each harmonic, with those in the sum highlighted">
-          <Axes frame={spec} xTicks={[0, 10, 20, 30, 40, 50, 60]} yTicks={[]} xLabel="harmonic n" />
+        <svg viewBox={`0 0 ${W} ${spec.height}`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="The size of each harmonic, with those in the sum highlighted">
+          <Axes frame={spec} xTicks={[0, 10, 20, 30, 40, 50, 60]} yTicks={[]} />
+          <text x={spec.right} y={spec.bottom + 28} fontSize={10} fill={INK.dim} textAnchor="end">
+            harmonic n
+          </text>
           {sizes.map((v, n) => (
             <rect
               key={n}

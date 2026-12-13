@@ -16,6 +16,7 @@ import { leftWave, nodesAndAntinodes, rightWave, standingEnvelope, standingWaveR
 type Mode = 'open' | 'string';
 const LENGTH = 6;
 const W = 600;
+const H = 256;
 
 export function StandingWaves() {
   const [mode, setMode] = useState<Mode>('open');
@@ -40,7 +41,7 @@ export function StandingWaves() {
     // A fixed end at x = 0 needs the two waves to cancel there: φ = 0 in this convention.
     phase: isString ? 0 : (phaseDeg * Math.PI) / 180,
   };
-  const frame = makeFrame(W, 240, [0, LENGTH], [-2.2, 2.2], { left: 30, bottom: 22 });
+  const frame = makeFrame(W, H, [0, LENGTH], [-2.2, 2.2], { left: 40, top: 26, bottom: 34 });
   // With no leftward wave every point swings equally, so there are no near-nodes to mark.
   const { nodes, antinodes } = w.left === 0 ? { nodes: [], antinodes: [] } : nodesAndAntinodes(w, 0, LENGTH);
   const exactNodes = w.left === w.right;
@@ -61,8 +62,12 @@ export function StandingWaves() {
   return (
     <DemoFrame>
       <div ref={ref} className="p-4">
-        <svg viewBox={`0 0 ${W} 240`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="Two travelling waves and their sum, with its envelope, nodes and antinodes">
-          <Axes frame={frame} xTicks={[0, 1, 2, 3, 4, 5, 6]} yTicks={[-2, -1, 0, 1, 2]} xLabel="position x" />
+        <svg viewBox={`0 0 ${W} ${H}`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="Two travelling waves and their sum, with its envelope, nodes and antinodes">
+          {/* The 0 label is left off: a node at x = 0 sits right on it. */}
+          <Axes frame={frame} xTicks={[0, 1, 2, 3, 4, 5, 6]} yTicks={[-2, -1, 0, 1, 2]} formatY={(v) => (v === 0 ? '' : fmt(v, 0))} />
+          <text x={frame.right} y={frame.bottom + 28} fontSize={10} fill={INK.dim} textAnchor="end">
+            position x
+          </text>
           <path d={functionPath(envelope, frame, 400)} fill="none" stroke={INK.exact} strokeDasharray="5 3" strokeOpacity={0.8} />
           <path d={functionPath((x) => -envelope(x), frame, 400)} fill="none" stroke={INK.exact} strokeDasharray="5 3" strokeOpacity={0.8} />
           <path d={functionPath((x) => rightWave(w, x, t), frame, 400)} fill="none" stroke={INK.signal} strokeWidth={1.4} strokeOpacity={0.75} />

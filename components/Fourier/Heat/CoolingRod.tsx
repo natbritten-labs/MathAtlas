@@ -59,7 +59,7 @@ export function CoolingRod() {
   const rodValues = useMemo(() => Array.from({ length: 60 }, (_, i) => profile[Math.round((i / 59) * (PLOT_POINTS - 1))]), [profile]);
 
   // Bars: mode sizes now (sky) over their starting sizes (outline).
-  const barFrame = makeFrame(W, 150, [0.4, BARS + 0.6], [0, 1], { left: 34, bottom: 24, top: 10 });
+  const barFrame = makeFrame(W, 150, [0.4, BARS + 0.6], [0, 1], { left: 34, bottom: 24, top: 22 });
   const biggest = Math.max(1e-9, ...Array.from(start.slice(boundary === 'fixed' ? 1 : 0, BARS + 1)));
   const barW = ((barFrame.right - barFrame.left) / BARS) * 0.62;
 
@@ -112,7 +112,7 @@ export function CoolingRod() {
               </g>
             );
           })}
-          <text x={barFrame.left + 4} y={barFrame.top + 10} fontSize={10} fill={INK.dim}>
+          <text x={barFrame.left + 4} y={14} fontSize={10} fill={INK.dim}>
             mode n: size now (filled) and at the start (outline)
           </text>
         </svg>

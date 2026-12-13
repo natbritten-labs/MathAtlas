@@ -49,7 +49,7 @@ export function AliasingHeard() {
   const sign = mirrored ? -1 : 1;
 
   // Fold view: apparent frequency against true frequency.
-  const fold = makeFrame(560, 170, [0, MAX_F], [0, nyquist * 1.12], { left: 44, bottom: 26 });
+  const fold = makeFrame(560, 180, [0, MAX_F], [0, nyquist * 1.12], { left: 44, right: 18, bottom: 34 });
   const foldXs = Float64Array.from({ length: 801 }, (_, i) => (i * MAX_F) / 800);
   const foldYs = foldXs.map((v) => aliasFrequency(v, fs));
 
@@ -87,7 +87,10 @@ export function AliasingHeard() {
         </svg>
         <svg viewBox={`0 0 ${fold.width} ${fold.height}`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="Apparent frequency against true frequency: a zigzag folding at multiples of the Nyquist frequency">
           <rect x={fold.x(nyquist)} y={fold.top} width={Math.max(0, fold.right - fold.x(nyquist))} height={fold.bottom - fold.top} fill={INK.error} opacity={0.07} />
-          <Axes frame={fold} xLabel="true frequency (Hz)" yLabel="frequency after sampling" />
+          <Axes frame={fold} yLabel="frequency after sampling" />
+          <text x={fold.right} y={fold.bottom + 27} fontSize={10} fill={INK.dim} textAnchor="end">
+            true frequency (Hz)
+          </text>
           <line x1={fold.left} x2={fold.right} y1={fold.y(nyquist)} y2={fold.y(nyquist)} stroke={INK.error} strokeDasharray="4 4" strokeOpacity={0.7} />
           <text x={fold.right - 4} y={fold.y(nyquist) - 4} fontSize={10} fill={INK.error} textAnchor="end">
             Nyquist frequency fₛ/2

@@ -36,7 +36,9 @@ const SIGNALS: { value: SignalId; label: string; parts: Component[] }[] = [
 
 const PLANE = 300;
 const NU_MAX = 5;
-const W = 600;
+const W = 440;
+const SIG_H = 130;
+const SPEC_H = 190;
 
 export function WindingMachine() {
   const [signal, setSignal] = useState<SignalId>('two');
@@ -60,14 +62,15 @@ export function WindingMachine() {
   }, [parts, duration]);
 
   const reach = parts.reduce((s, p) => s + Math.abs(p.amp), 0) * 1.1 || 1;
-  const scale = PLANE / 2 / reach;
+  // Leave a band at the top for the label, so the loops never run under it.
+  const scale = (PLANE / 2 - 24) / reach;
   const px = (re: number) => PLANE / 2 + re * scale;
   const py = (im: number) => PLANE / 2 - im * scale;
   const windPath = wound.map((p, i) => `${i ? 'L' : 'M'}${px(p.re).toFixed(1)},${py(p.im).toFixed(1)}`).join('');
 
   const specMax = Math.max(0.6, ...spectrum.ys) * 1.1;
-  const spec = makeFrame(W, 170, [0, NU_MAX], [0, specMax], { left: 36 });
-  const sig = makeFrame(W, 120, [0, duration], [-reach, reach], { left: 36 });
+  const spec = makeFrame(W, SPEC_H, [0, NU_MAX], [0, specMax], { left: 36, top: 26, bottom: 34 });
+  const sig = makeFrame(W, SIG_H, [0, duration], [-reach, reach], { left: 36, top: 26, bottom: 34 });
 
   const size = cabs(centre);
   // A component counts as matched only within a small fraction of the peak width 1/T, so the callout's
@@ -99,15 +102,21 @@ export function WindingMachine() {
           </text>
         </svg>
         <div className="space-y-2">
-          <svg viewBox={`0 0 ${W} 120`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="The signal over time">
-            <Axes frame={sig} xLabel="seconds" yTicks={[]} />
+          <svg viewBox={`0 0 ${W} ${SIG_H}`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="The signal over time">
+            <Axes frame={sig} yTicks={[]} />
+            <text x={sig.right} y={sig.bottom + 28} fontSize={10} fill={INK.dim} textAnchor="end">
+              seconds
+            </text>
             <path d={functionPath((t) => signalAt(parts, t), sig, 600)} fill="none" stroke={INK.signal} strokeWidth={1.8} />
             <text x={W - 10} y={16} fontSize={11} textAnchor="end" fill={INK.signal}>
               the signal g(t)
             </text>
           </svg>
-          <svg viewBox={`0 0 ${W} 170`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="Distance of the centre of mass from the origin against winding frequency">
-            <Axes frame={spec} xLabel="winding frequency ν (Hz)" />
+          <svg viewBox={`0 0 ${W} ${SPEC_H}`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="Distance of the centre of mass from the origin against winding frequency">
+            <Axes frame={spec} />
+            <text x={spec.right} y={spec.bottom + 28} fontSize={10} fill={INK.dim} textAnchor="end">
+              winding frequency ν (Hz)
+            </text>
             <path d={linePath(spectrum.xs, spectrum.ys, spec)} fill="none" stroke={INK.spectrum} strokeWidth={2} />
             <line x1={spec.x(nu)} x2={spec.x(nu)} y1={spec.top} y2={spec.bottom} stroke={INK.highlight} strokeOpacity={0.6} />
             <circle cx={spec.x(nu)} cy={spec.y(size)} r={5} fill={INK.highlight} />

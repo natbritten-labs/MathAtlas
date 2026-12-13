@@ -50,7 +50,7 @@ export function PluckedString() {
   const position = fmt(a, 2);
   let message: string;
   if (silent.length > 0) {
-    message = `Harmonic${silent.length > 1 ? 's' : ''} ${silent.slice(0, 5).join(', ')}${silent.length > 5 ? ', …' : ''} ${silent.length > 1 ? 'are' : 'is'} missing: ${kind === 'pluck' ? 'plucking' : 'striking'} at ${position} puts the string’s ${silent.length > 1 ? 'modes' : 'mode'} ${silent[0]}${silent.length > 1 ? ', …' : ''} at a node, where ${silent.length > 1 ? 'they do' : 'it does'} not move, so ${silent.length > 1 ? 'they get' : 'it gets'} no energy.`;
+    message = `Harmonic${silent.length > 1 ? 's' : ''} ${silent.slice(0, 5).join(', ')}${silent.length > 5 ? ', …' : ''} ${silent.length > 1 ? 'are' : 'is'} missing: ${kind === 'pluck' ? 'plucking' : 'striking'} at ${position} lands on a node of ${silent.length > 1 ? 'each of those modes' : 'that mode'}, where ${silent.length > 1 ? 'they do' : 'it does'} not move, so ${silent.length > 1 ? 'they get' : 'it gets'} no energy.`;
   } else if (kind === 'pluck') {
     message = `A pluck at ${position} makes a triangle, and its modes shrink like 1/n². ${a < 0.12 ? 'Near the end, many modes get a share: the tone is bright and thin.' : 'Move it to the middle and every even harmonic drops out, for a hollow tone.'}`;
   } else {

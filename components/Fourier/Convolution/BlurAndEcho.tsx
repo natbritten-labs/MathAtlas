@@ -88,7 +88,8 @@ export function BlurAndEcho() {
   for (const i of fIdx) xPeak = Math.max(xPeak, spectra.X[i], spectra.Y[i]);
   let hPeak = 1e-12;
   for (const i of fIdx) hPeak = Math.max(hPeak, spectra.H[i]);
-  const ff = makeFrame(560, 160, [0, fxs[fxs.length - 1] || 1], [0, 1.1], { left: 34, bottom: 24 });
+  // Headroom above 1 keeps the legend clear of a kernel that peaks at the top right (the edge detector).
+  const ff = makeFrame(560, 170, [0, fxs[fxs.length - 1] || 1], [0, 1.35], { left: 34, right: 16, bottom: 24 });
 
   const play = () =>
     sound.play((ctx, out) => playSamples(ctx, out, hear === 'original' ? x : viaFFT.map((v) => Math.max(-1, Math.min(1, v * 0.9))), RATE, { onEnded: sound.ended }));

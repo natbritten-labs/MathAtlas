@@ -38,7 +38,7 @@ export function SmoothnessDecay() {
   const thumb = makeFrame(W, 170, [-Math.PI, Math.PI], VIEW, { left: 36 });
   const thumbYs = useMemo(() => Float64Array.from({ length: 512 }, (_, j) => wave.samples[j * (M / 512)]), [wave.samples]);
 
-  const plot = makeFrame(W, 300, [0, Math.log10(MAX_N)], [LOG_FLOOR, 0.5], { left: 40, bottom: 26 });
+  const plot = makeFrame(W, 316, [0, Math.log10(MAX_N)], [LOG_FLOOR, 0.5], { left: 40, top: 26, bottom: 34 });
   const logPoints = (s: number[]) => {
     const lx: number[] = [];
     const ly: number[] = [];
@@ -101,15 +101,17 @@ export function SmoothnessDecay() {
             {wave.wave ? `${wave.wave.label} (drag to draw your own)` : 'your drawing'}
           </text>
         </DrawSurface>
-        <svg viewBox={`0 0 ${W} 300`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="Coefficient size against harmonic number on logarithmic axes">
+        <svg viewBox={`0 0 ${W} ${plot.height}`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="Coefficient size against harmonic number on logarithmic axes">
           <Axes
             frame={plot}
             xTicks={[0, Math.log10(2), Math.log10(5), 1, Math.log10(20), Math.log10(50)]}
             formatX={(v) => String(Math.round(10 ** v))}
             yTicks={[-6, -4, -2, 0]}
             formatY={(v) => (v === 0 ? '1' : `10${supDigit(v)}`)}
-            xLabel="harmonic n"
           />
+          <text x={plot.right} y={plot.bottom + 28} fontSize={10} fill={INK.dim} textAnchor="end">
+            harmonic n
+          </text>
           {presets.map(({ id, sizes: s }, i) => {
             if (id === wave.source) return null;
             const { lx, ly } = logPoints(s);
@@ -123,8 +125,9 @@ export function SmoothnessDecay() {
             const n = 40;
             if (id === wave.source || !(s[n - 1] > 10 ** LOG_FLOOR || s[n] > 10 ** LOG_FLOOR)) return null;
             const v = Math.max(s[n], s[n - 1]);
+            // Below and to the left of the falling line, so the label never sits on it or runs off the right edge.
             return (
-              <text key={id} x={plot.x(Math.log10(n)) + 4} y={plot.y(Math.log10(v)) - 4} fontSize={10} fill={colourOf(i + 1)} fillOpacity={0.8}>
+              <text key={id} x={plot.x(Math.log10(n))} y={plot.y(Math.log10(v)) + 14} fontSize={10} fill={colourOf(i + 1)} fillOpacity={0.8} textAnchor="end">
                 {WAVES[id].label.toLowerCase()}
               </text>
             );
