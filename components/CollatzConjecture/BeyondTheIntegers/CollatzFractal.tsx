@@ -144,7 +144,11 @@ export function CollatzFractal() {
   const y1 = view.halfWidth * ASPECT;
   const num = (v: number) => (Math.abs(v) < 1e-9 ? '0' : (+v.toPrecision(4)).toString().replace('-', '−'));
   const callout = done
-    ? `Real part ${num(x0)} to ${num(x1)}, imaginary part ${num(view.cy - y1)} to ${num(view.cy + y1)}: ${pct(progress.escaped)} of the points escape within ${maxIter} steps, ${pct(progress.settled)} settle onto the cycle 1 ↔ 2, and ${pct(progress.bounded)} stay bounded without reaching it, mostly settling at another fixed point such as 0 or −1, both fixed by T. ${
+    ? `Real part ${num(x0)} to ${num(x1)}, imaginary part ${num(view.cy - y1)} to ${num(view.cy + y1)}: ${pct(progress.escaped)} of the points escape within ${maxIter} steps, ${pct(progress.settled)} settle onto the cycle 1 ↔ 2, and ${pct(progress.bounded)} stay bounded without reaching it, ${
+        map === 'critical'
+          ? 'mostly settling at 0 or −1, which T fixes and which this map makes superattracting.'
+          : 'mostly settling at 0, at an attracting fixed point near −1.28, or on the second attracting cycle near 1.19 ↔ 2.14 (here −1 repels).'
+      } ${
         map === 'critical'
           ? 'With every integer a critical point, each positive integer sits in a superattracting basin: the emerald blobs strung along the positive real axis, one around each whole number whose orbit reaches 1.'
           : 'Off the real axis almost everything escapes: the cosine terms grow like e to the π |Im z|. The structure clusters along the real line, where the map agrees with T at the integers.'

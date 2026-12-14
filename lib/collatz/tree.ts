@@ -26,12 +26,17 @@ export function predecessors(m: number): number[] {
 /** Whether m has an odd predecessor (a branch point of the tree). */
 export const branches = (m: number) => m % 6 === 4 && m !== 4;
 
+/** The deepest level treeLevels lists: level k reaches 2ᵏ, so k ≤ 53 keeps every value an exact Number. */
+export const MAX_TREE_LEVEL = 53;
+
 /**
  * Levels 0..depth of the tree: level k holds every number with total stopping time exactly k, in
- * increasing order. Stops early (with `truncated`) once more than `maxNodes` numbers are listed.
+ * increasing order. Stops early (with `truncated`) once more than `maxNodes` numbers are listed, and
+ * never goes past MAX_TREE_LEVEL (also reported as `truncated`).
  */
 export function treeLevels(depth: number, maxNodes = 2_000_000): { levels: number[][]; truncated: boolean } {
-  const D = Math.max(0, Math.min(80, Math.floor(depth)));
+  const asked = Number.isFinite(depth) ? Math.max(0, Math.floor(depth)) : 0;
+  const D = Math.min(MAX_TREE_LEVEL, asked);
   const levels: number[][] = [[1]];
   let total = 1;
   for (let k = 1; k <= D; k++) {
@@ -40,9 +45,9 @@ export function treeLevels(depth: number, maxNodes = 2_000_000): { levels: numbe
     next.sort((a, b) => a - b);
     total += next.length;
     levels.push(next);
-    if (total > maxNodes) return { levels, truncated: k < D };
+    if (total > maxNodes) return { levels, truncated: k < asked };
   }
-  return { levels, truncated: false };
+  return { levels, truncated: D < asked };
 }
 
 export interface TreeNode {

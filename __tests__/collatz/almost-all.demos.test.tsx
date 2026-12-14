@@ -81,4 +81,14 @@ describe('Almost All demos', () => {
     expect(container.textContent).toMatch(/3-digit starts/);
     unmount();
   });
+
+  it('AlmostBoundedCheck does not compare with a zero prediction for f(N) = N', async () => {
+    const { container, unmount } = render(<AlmostBoundedCheck sampleCount={12} />);
+    fireEvent.click(screen.getByRole('radio', { name: 'N' }));
+    await settle(400);
+    expect(container.textContent).toMatch(/12 of 12 sampled 100-digit starts have fallen below N/);
+    expect(container.textContent).toMatch(/predicts almost none/);
+    expect(container.textContent).not.toMatch(/against 0 predicted/);
+    unmount();
+  });
 });

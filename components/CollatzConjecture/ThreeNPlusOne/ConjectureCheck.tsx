@@ -25,24 +25,12 @@ export function ConjectureCheck({ limits = LIMITS }: { limits?: readonly number[
   const done = scan.next - 1;
   const finished = !scanRunning(scan);
 
-  const hist = useMemo(() => {
-    const h: number[] = [];
-    for (let n = 1; n <= done; n++) {
-      const t = scan.times[n];
-      while (h.length <= t) h.push(0);
-      h[t]++;
-    }
-    return h;
-    // The typed array is filled in place; `done` changes whenever it does.
-  }, [scan.times, done]);
+  // The scan keeps the histogram and the sum as it goes, so a redraw never walks ten million entries.
+  const hist = scan.stepCounts;
 
   const longest = scan.delayRecords[scan.delayRecords.length - 1];
   const highest = scan.peakRecords[scan.peakRecords.length - 1];
-  const mean = useMemo(() => {
-    let sum = 0;
-    for (let n = 1; n <= done; n++) sum += scan.times[n];
-    return done ? sum / done : 0;
-  }, [scan.times, done]);
+  const mean = done ? scan.totalSteps / done : 0;
   const mode = hist.reduce((best, c, i) => (c > hist[best] ? i : best), 0);
 
   const callout = !longest

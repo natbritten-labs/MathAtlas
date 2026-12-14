@@ -38,8 +38,15 @@ export interface RecordScan {
   next: number;
   /** times[n] = total stopping time of n, filled for n < next. */
   times: Uint16Array;
-  /** stops[n] = stopping time of n (steps until the orbit first drops below n), for n < next. */
-  stops: Uint16Array;
+  /**
+   * stops[n] = stopping time of n (steps until the orbit first drops below n), for n < next. Only
+   * kept when asked for, so a ten-million scan holds one 20 MB array rather than two.
+   */
+  stops: Uint16Array | null;
+  /** stepCounts[t] = how many of the starts 1..next − 1 take exactly t steps to reach 1. */
+  stepCounts: number[];
+  /** Sum of the total stopping times of 1..next − 1. */
+  totalSteps: number;
   delayRecords: DelayRecord[];
   peakRecords: PeakRecord[];
   /** The largest total stopping time so far, and the largest peak so far. */
@@ -47,14 +54,16 @@ export interface RecordScan {
   bestPeak: number;
 }
 
-/** A fresh scan of 1..limit (1 ≤ limit ≤ MAX_SCAN). */
-export function startRecordScan(limit: number): RecordScan {
+/** A fresh scan of 1..limit (1 ≤ limit ≤ MAX_SCAN); `keepStops` also records every stopping time. */
+export function startRecordScan(limit: number, keepStops = false): RecordScan {
   const L = Math.max(1, Math.min(MAX_SCAN, Math.floor(Number.isFinite(limit) ? limit : 1)));
   return {
     limit: L,
     next: 1,
     times: new Uint16Array(L + 1),
-    stops: new Uint16Array(L + 1),
+    stops: keepStops ? new Uint16Array(L + 1) : null,
+    stepCounts: [],
+    totalSteps: 0,
     delayRecords: [],
     peakRecords: [],
     bestSteps: -1,
@@ -71,7 +80,8 @@ export const scanRunning = (s: RecordScan) => s.next <= s.limit;
  */
 export function advanceRecordScan(s: RecordScan, budget = 400_000): RecordScan {
   const { limit, times, stops } = s;
-  let { next, bestSteps, bestPeak } = s;
+  let { next, bestSteps, bestPeak, totalSteps } = s;
+  const stepCounts = s.stepCounts.slice();
   const delayRecords = s.delayRecords.slice();
   const peakRecords = s.peakRecords.slice();
   let work = 0;
@@ -81,7 +91,7 @@ export function advanceRecordScan(s: RecordScan, budget = 400_000): RecordScan {
     let peak = n;
     if (n === 1) {
       steps = 0;
-      stops[1] = 0;
+      if (stops) stops[1] = 0;
     } else {
       let x = n;
       let k = 0;
@@ -100,14 +110,17 @@ export function advanceRecordScan(s: RecordScan, budget = 400_000): RecordScan {
         const f = flightOf(n);
         steps = f.steps;
         peak = typeof f.peak === 'number' ? f.peak : Number.MAX_SAFE_INTEGER;
-        stops[n] = Math.min(65535, k);
+        if (stops) stops[n] = Math.min(65535, k);
       } else {
         steps = k + times[x];
-        stops[n] = k;
+        if (stops) stops[n] = k;
       }
       work += k;
     }
     times[n] = Math.min(65535, steps);
+    while (stepCounts.length <= steps) stepCounts.push(0);
+    stepCounts[steps]++;
+    totalSteps += steps;
     if (steps > bestSteps) {
       bestSteps = steps;
       delayRecords.push({ n, steps });
@@ -119,12 +132,12 @@ export function advanceRecordScan(s: RecordScan, budget = 400_000): RecordScan {
     work += 4;
     next++;
   }
-  return { ...s, next, bestSteps, bestPeak, delayRecords, peakRecords };
+  return { ...s, next, bestSteps, bestPeak, totalSteps, stepCounts, delayRecords, peakRecords };
 }
 
-/** Run a whole scan synchronously (for tests and small limits). */
-export function runRecordScan(limit: number): RecordScan {
-  let s = startRecordScan(limit);
+/** Run a whole scan synchronously (for tests and small limits), keeping the stopping times. */
+export function runRecordScan(limit: number, keepStops = true): RecordScan {
+  let s = startRecordScan(limit, keepStops);
   while (scanRunning(s)) s = advanceRecordScan(s, 5_000_000);
   return s;
 }
@@ -174,11 +187,13 @@ export const PUBLISHED_PEAK_PAIRS = PUBLISHED_PEAK_RECORDS.map((r) => ({ n: r.n,
 
 /**
  * A histogram of stopping times (steps until the orbit first drops below n) over 2..N, from a
- * finished part of a scan. Index s holds the count of starts with stopping time s.
+ * finished part of a scan that kept them (empty otherwise). Index s holds the count of starts with
+ * stopping time s.
  */
 export function stoppingTimeHistogram(s: RecordScan, upTo = s.next - 1): number[] {
   const N = Math.min(upTo, s.next - 1);
   const hist: number[] = [];
+  if (!s.stops) return hist;
   for (let n = 2; n <= N; n++) {
     const t = s.stops[n];
     while (hist.length <= t) hist.push(0);

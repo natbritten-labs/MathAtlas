@@ -108,7 +108,7 @@ export function RecordScanner({ limits = LIMITS }: { limits?: readonly number[] 
                   formatY={kind === 'delay' ? undefined : powerLabel}
                 />
                 <rect x={b.left} y={b.top} width={Math.max(0, xLimit - b.left)} height={b.bottom - b.top} fill={INK.holds} fillOpacity={0.06} />
-                <text x={Math.min(b.right - 4, Math.max(b.left + 4, xLimit - 4))} y={b.top + 12} fontSize={FONT.tick} fill={INK.holds} textAnchor="end">
+                <text x={Math.min(b.right - 4, Math.max(b.left + 4, xLimit - 4))} y={b.top + 30} fontSize={FONT.tick} fill={INK.holds} textAnchor="end">
                   scanned
                 </text>
                 {points.map((p, i) =>

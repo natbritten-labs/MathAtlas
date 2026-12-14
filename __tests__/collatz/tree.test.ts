@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { totalStoppingTime } from '@/lib/collatz/core';
-import { branches, coralParities, coralPath, layoutTree, oddPredecessorResidue, predecessors, residueCountsByLevel, treeLevels } from '@/lib/collatz/tree';
+import { MAX_TREE_LEVEL, branches, coralParities, coralPath, layoutTree, oddPredecessorResidue, predecessors, residueCountsByLevel, treeLevels } from '@/lib/collatz/tree';
 
 // OEIS A005186: the number of n with total stopping time k, k = 0..50 (CC BY-SA 4.0, b-file retrieved 2026-12-13).
 const A005186 = [
@@ -25,6 +25,16 @@ describe('the inverse map', () => {
     const { levels, truncated } = treeLevels(50);
     expect(truncated).toBe(false);
     expect(levels.map((l) => l.length)).toEqual(A005186);
+  });
+
+  it('stops at level 53, where Number arithmetic would start miscounting, and says so', () => {
+    // A005186 terms 51 to 53 (b-file); past level 53 values exceed 2⁵³ and the counts used to drift
+    // (408,002 instead of 408,009 at level 57).
+    const { levels, truncated } = treeLevels(80, 1e8);
+    expect(levels).toHaveLength(MAX_TREE_LEVEL + 1);
+    expect(truncated).toBe(true);
+    expect(levels.slice(51).map((l) => l.length)).toEqual([100144, 126542, 159930]);
+    expect(treeLevels(Number.NaN).levels).toHaveLength(1);
   });
 
   it('puts every number on the level of its total stopping time', () => {

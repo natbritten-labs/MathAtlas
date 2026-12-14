@@ -5,7 +5,7 @@ import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat,
 import { cycleFromPattern, isRepetition, patternOf } from '@/lib/collatz/cycles';
 import { mulberry32 } from '@/lib/collatz/generalised';
 import { shortNumber } from '@/lib/collatz/input';
-import { PixelSvg, FONT, linear, pathThrough } from '../shared/chart';
+import { PixelSvg, FONT, linear, pathThrough, WRAP_STAT } from '../shared/chart';
 import { INK } from '../shared/palette';
 
 /**
@@ -57,10 +57,12 @@ export function CycleEquation() {
   }, [c]);
 
   let callout: string;
-  if (integer && c.num > BigInt(0)) {
+  if (K === 0) {
+    callout = `With no odd step S = 0, so n = 0: halving 0 gives 0 for ever. Every pattern with at least one odd step has S > 0 and a non-zero n.`;
+  } else if (integer && c.num > BigInt(0)) {
     callout = repeated
-      ? `This pattern is 1 → 2 repeated, so its cycle is 1 → 2 again. No other positive whole number is known to cycle; the pattern odd, even is the only one found among positive integers.`
-      : `n = 1: the pattern odd, even is the trivial cycle 1 → 2 → 1, with 2² − 3¹ = 1 and S = 1. Try changing a step: n stops being a whole number at once.`;
+      ? `This pattern is the trivial cycle repeated, so its cycle is 1 → 2 → 1 again, entered at n = ${fraction(c.num, c.den)}. No other positive whole number is known to cycle.`
+      : `n = ${fraction(c.num, c.den)}: this is the trivial cycle 1 → 2 → 1${c.num === BigInt(2) ? ', entered at 2' : ''}, with 2^${N} − 3^${K} = ${shortNumber(c.gap, 16)} and S = ${shortNumber(c.S, 16)}. Try changing a step: n stops being a whole number at once.`;
   } else if (integer && c.num < BigInt(0)) {
     callout = `n = ${fraction(c.num, c.den)}, a negative whole number: here 3^${K} > 2^${N}, so the gap is negative and so is n. This is one of the cycles among the negative integers, which are the 3n − 1 problem in disguise (see Other Rules and Beyond the Integers).`;
   } else if (c.gap > BigInt(0)) {
@@ -128,11 +130,11 @@ export function CycleEquation() {
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <DemoStat value={`${N} / ${K}`} label="Steps N / odd steps K" />
-          <DemoStat value={shortNumber(c.gap, 14)} label="2ᴺ − 3ᴷ" alarming={c.gap < BigInt(0)} />
-          <DemoStat value={shortNumber(c.S, 14)} label="S" />
+          <DemoStat value={shortNumber(c.gap, 14)} label="2ᴺ − 3ᴷ" alarming={c.gap < BigInt(0)} className={WRAP_STAT} />
+          <DemoStat value={shortNumber(c.S, 14)} label="S" className={WRAP_STAT} />
           <DemoStat value={fraction(c.num, c.den)} label="n = S/(2ᴺ − 3ᴷ)" tone={integer ? 'emerald' : undefined} />
         </div>
-        <DemoCallout tone={integer && c.num > BigInt(0) ? 'emerald' : integer ? 'rose' : undefined}>{callout}</DemoCallout>
+        <DemoCallout tone={integer && c.num > BigInt(0) ? 'emerald' : integer && c.num < BigInt(0) ? 'rose' : undefined}>{callout}</DemoCallout>
         <DemoNote>
           Tap a step to switch it between odd (O) and even (E). Every pattern has exactly one solution n, computed exactly; the orbit printed above is the map run on n,
           as numerators over the same odd denominator.

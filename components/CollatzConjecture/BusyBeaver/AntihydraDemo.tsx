@@ -99,7 +99,8 @@ function MachinePart() {
 
   const last = rows[rows.length - 1];
   const allMatch = rows.every((r) => r.matches);
-  const finished = rows.length >= MACHINE_CONFIGS + 1;
+  // The run stops itself once MACHINE_CONFIGS configurations have been checked (see machineDone).
+  const finished = rows.length >= MACHINE_CONFIGS || (machine.current?.halted ?? false);
   return (
     <div ref={box} className="space-y-3 border-b p-3" style={{ background: INK.background, color: INK.text }}>
       <p className="text-sm" style={{ color: INK.dim }}>
@@ -177,7 +178,9 @@ function IterationPart({ targets }: { targets: readonly number[] }) {
 
   const callout = s.halted
     ? `The machine would halt here, at rule step ${s.step}.`
-    : `After ${groupDigits(s.step)} rule steps b has ${groupDigits(digits)} digits and the counter stands at ${groupDigits(s.a)}: ${groupDigits(s.evens)} even values (+2 each) against ${groupDigits(s.odds)} odd ones (−1 each). The machine halts only if the counter ever hits 0 on an odd b; the closest it came after the first 20 steps was ${lowestLate ?? '—'}. If parities were fair coin flips the counter would drift up by ½ per step (pink), and the chance of ever falling from ${groupDigits(s.a)} to −1 would be about 0.618 to the power ${groupDigits(s.a + 1)}${s.a > 1500 ? ', less than 10⁻³⁰⁰' : `, ${modelHaltProbability(s.a).toExponential(1)}`}. That is a heuristic. Proving Antihydra never halts is a Collatz-like problem nobody can solve, and BB(6) cannot be settled without it.`;
+    : s.step === 0
+      ? `Antihydra starts with b = 4 and the counter at 0. Each rule step adds 2 to the counter for an even b and takes 1 away for an odd one; the run goes while this demo is on screen. The machine halts only if the counter ever hits 0 on an odd b.`
+      : `After ${groupDigits(s.step)} rule steps b has ${groupDigits(digits)} digits and the counter stands at ${groupDigits(s.a)}: ${groupDigits(s.evens)} even values (+2 each) against ${groupDigits(s.odds)} odd ones (−1 each). The machine halts only if the counter ever hits 0 on an odd b; the closest it came after the first 20 steps was ${lowestLate ?? '—'}. If parities were fair coin flips the counter would drift up by ½ per step (pink), and the chance of ever falling from ${groupDigits(s.a)} to −1 would be about 0.618 to the power ${groupDigits(s.a + 1)}${s.a > 1500 ? ', less than 10⁻³⁰⁰' : `, ${modelHaltProbability(s.a).toExponential(1)}`}. That is a heuristic. Proving Antihydra never halts is a Collatz-like problem nobody can solve, and BB(6) cannot be settled without it.`;
 
   return (
     <>

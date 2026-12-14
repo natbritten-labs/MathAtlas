@@ -46,7 +46,7 @@ export function CycleSearch() {
     callout = `(3n ${b < 0 ? '−' : '+'} ${Math.abs(b)})/2 has ${census.cycles.length} cycles in this range${running ? ' so far' : ''}. Dividing a cycle of it by ${b} gives a cycle of 3n + 1 made of fractions with denominator ${Math.abs(b)}: this is how Lagarias (1990) studied the rational cycles${b > 0 && b % 3 !== 0 ? ', and he conjectured that for every such b (prime to 6) at least one cycle has numbers prime to b' : ''}.`;
   else
     callout = `With a = ${a} an odd step multiplies by about ${a}/2 and is followed on average by one more halving, so orbits grow by about ${a}/4 per odd step: ${census.escaped} of ${done} starts passed 10¹² and are counted as escaping. The cycles below are still found exactly.`;
-  if (b % 3 === 0 && a === 3) callout += ` Since b is a multiple of 3, the multiples of 3 map among themselves and the search finds cycles of (3n + ${b / 3})/2 scaled by 3 as well.`;
+  if (b % 3 === 0 && a === 3) callout += ` Since b is a multiple of 3, the multiples of 3 map among themselves and the search finds cycles of (3n ${b < 0 ? '−' : '+'} ${Math.abs(b / 3)})/2 scaled by 3 as well.`;
 
   return (
     <DemoFrame>

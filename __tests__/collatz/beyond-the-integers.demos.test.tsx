@@ -47,10 +47,14 @@ describe('Beyond the Integers demos', () => {
     for (let i = 0; i < 300 && /Drawing row/.test(container.textContent ?? ''); i++) await wait(20);
     expect(container.textContent).toMatch(/Real part −4 to 8/);
     expect(container.textContent).toMatch(/settle onto the cycle 1 ↔ 2/);
+    // Chamberland's map repels at −1; the bounded points go to its other attractors.
+    expect(container.textContent).toMatch(/attracting fixed point near −1\.28/);
+    expect(container.textContent).not.toMatch(/0 or −1, both fixed/);
     fireEvent.click(screen.getByRole('radio', { name: 'Letherman–Schleicher–Wood' }));
     fireEvent.click(screen.getByRole('button', { name: 'Around 1 and 2' }));
     for (let i = 0; i < 300 && /Drawing row/.test(container.textContent ?? ''); i++) await wait(20);
     expect(container.textContent).toMatch(/superattracting basin/);
+    expect(container.textContent).toMatch(/mostly settling at 0 or −1, which T fixes/);
     expectFinite(container);
   }, 20_000);
 });

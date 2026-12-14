@@ -108,6 +108,26 @@ describe('the Collatz map on the reals and the complex plane', () => {
     expect(Array.from(out).every((v) => v >= -2 && v <= 60)).toBe(true);
   });
 
+  it('has the attractors the fractal callout names: Chamberland’s −1 repels, −1.28 and 1.19 ↔ 2.14 attract; f₀ superattracts 0 and −1', () => {
+    const d = (map: 'chamberland' | 'critical', x: number) => (stepReal(map, x + 1e-6) - stepReal(map, x - 1e-6)) / 2e-6;
+    // −1 is fixed by both maps, but repelling for Chamberland's.
+    expect(stepReal('chamberland', -1)).toBeCloseTo(-1, 12);
+    expect(Math.abs(d('chamberland', -1))).toBeGreaterThan(1);
+    // Real orbits near −1 and near 1.2 settle on Chamberland's other attractors.
+    const fixed = realOrbit('chamberland', -1.1, 400).at(-1)!;
+    expect(fixed).toBeCloseTo(-1.2777, 3);
+    expect(Math.abs(d('chamberland', fixed))).toBeLessThan(1);
+    const late = realOrbit('chamberland', 1.2, 400).slice(-2).sort((a, b) => a - b);
+    expect(late[0]).toBeCloseTo(1.1925, 3);
+    expect(late[1]).toBeCloseTo(2.1386, 3);
+    expect(Math.abs(d('chamberland', late[0]) * d('chamberland', late[1]))).toBeLessThan(1);
+    // For f₀ both 0 and −1 are fixed with derivative 0.
+    for (const x of [0, -1]) {
+      expect(stepReal('critical', x)).toBeCloseTo(x, 12);
+      expect(Math.abs(d('critical', x))).toBeLessThan(1e-6);
+    }
+  });
+
   it('follows real orbits and stops when they run off', () => {
     const o = realOrbit('chamberland', 3, 50);
     expect(o[1]).toBeCloseTo(5, 9);

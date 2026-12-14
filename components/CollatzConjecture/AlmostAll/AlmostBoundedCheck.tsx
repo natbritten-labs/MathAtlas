@@ -72,7 +72,11 @@ export function AlmostBoundedCheck({ sampleCount = 200 }: { sampleCount?: number
   const callout =
     count === 0
       ? 'Drawing starts…'
-      : `${summary.landed} of ${count} sampled ${digits}-digit starts have fallen below ${spec.formula.replace(/^f\(N\) = /, '')}${small ? ` (here f(N) is ${fText})` : ''}${summary.escaped ? `; ${summary.escaped} had not within ${MAX_STEPS.toLocaleString('en-US')} steps` : ''}. The median first passage took ${summary.median} steps, against ${Math.round(summary.predicted)} predicted by the random walk (pink). ${
+      : `${summary.landed} of ${count} sampled ${digits}-digit starts have fallen below ${spec.formula.replace(/^f\(N\) = /, '')}${small ? ` (here f(N) is ${fText})` : ''}${summary.escaped ? `; ${summary.escaped} had not within ${MAX_STEPS.toLocaleString('en-US')} steps` : ''}. The median first passage took ${summary.median} steps, ${
+          summary.predicted >= 1
+            ? `against ${Math.round(summary.predicted)} predicted by the random walk (pink).`
+            : 'while the random walk, which only tracks the average drift, predicts almost none: the orbit has to fall below its own start, so the first few coin flips decide it.'
+        } ${
           small
             ? `Below so small a bound every orbit is under 2⁷¹, where the conjecture is checked, so each of these starts reaches 1. Tao's theorem says the same holds for almost all N in logarithmic density, for any f tending to infinity; a sample can illustrate that, never prove it, and his theorem says nothing about any single N.`
             : `${bound === 'terras' ? 'Terras (1976) and Everett (1977) proved that almost every N falls below itself' : 'Korec (1994) proved that almost every N falls below N^0.7925'}; the passage is quick because the orbit only has to lose a fraction of its digits.`
@@ -98,7 +102,7 @@ export function AlmostBoundedCheck({ sampleCount = 200 }: { sampleCount?: number
                 {summary.predicted > 0 && (
                   <>
                     <line x1={x(summary.predicted)} x2={x(summary.predicted)} y1={b.top} y2={b.bottom} stroke={INK.model} strokeDasharray="5 4" />
-                    <text x={Math.min(b.right - 4, x(summary.predicted) + 4)} y={b.top + 12} fontSize={FONT.tick} fill={INK.model} textAnchor={x(summary.predicted) > b.right - 90 ? 'end' : 'start'}>
+                    <text x={x(summary.predicted) > b.right - 90 ? x(summary.predicted) - 4 : x(summary.predicted) + 4} y={b.top + 12} fontSize={FONT.tick} fill={INK.model} textAnchor={x(summary.predicted) > b.right - 90 ? 'end' : 'start'}>
                       model
                     </text>
                   </>

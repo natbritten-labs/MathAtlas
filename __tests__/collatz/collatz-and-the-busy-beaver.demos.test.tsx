@@ -87,6 +87,10 @@ describe('Collatz and the Busy Beaver demos', () => {
     expect(container.textContent).toMatch(/configurations reached, every one exactly as the rule/);
     expect(container.textContent).not.toMatch(/✗/);
     expect(container.textContent).toMatch(/After 2,000 rule steps/);
+    // Once the page stops the machine it says so, and the button cannot restart it.
+    for (let i = 0; i < 100 && !/the page stops it here/.test(container.textContent ?? ''); i++) await settle(50);
+    expect(container.textContent).toMatch(/14 configurations reached.*the page stops it here/);
+    expect((screen.getByText('Continue the machine').closest('button') as HTMLButtonElement).disabled).toBe(true);
     exerciseDemo(container);
     await settle(50);
     expectFinite(container);

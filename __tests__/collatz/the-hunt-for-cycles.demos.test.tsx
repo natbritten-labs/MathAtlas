@@ -20,7 +20,7 @@ describe('The Hunt for Cycles demos', () => {
     const { container } = render(<CycleEquation />);
     expect(container.textContent).toMatch(/5\/7/);
     fireEvent.click(screen.getByRole('button', { name: '1 → 2' }));
-    expect(container.textContent).toMatch(/n = 1: the pattern odd, even is the trivial cycle/);
+    expect(container.textContent).toMatch(/n = 1: this is the trivial cycle 1 → 2 → 1, with .* = 1 and S = 1\./);
     fireEvent.click(screen.getByRole('button', { name: '−1' }));
     expect(container.textContent).toMatch(/n = −1, a negative whole number/);
     fireEvent.click(screen.getByRole('button', { name: 'the −17 cycle' }));
@@ -30,6 +30,21 @@ describe('The Hunt for Cycles demos', () => {
     expect(container.textContent).toMatch(/negative fraction|n = −1/);
     driveSliders(container);
     pressButtons(container, /Random pattern/, 5);
+    expectFinite(container);
+  });
+
+  it('cycle equation: the all-even pattern gives 0, not a "positive fraction", and odd, even rotated gives 2', () => {
+    const { container } = render(<CycleEquation />);
+    // Default pattern O O E E: shrink it to one step (O, the −1 cycle), then flip that step to E.
+    const slider = container.querySelector('input[type="range"]') as HTMLInputElement;
+    fireEvent.change(slider, { target: { value: '1' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Step 1: odd' }));
+    expect(container.textContent).toMatch(/S = 0, so n = 0/);
+    expect(container.textContent).not.toMatch(/is positive, but it is a fraction/);
+    // E, O: the trivial cycle entered at 2.
+    fireEvent.change(slider, { target: { value: '2' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Step 2: even' }));
+    expect(container.textContent).toMatch(/n = 2: this is the trivial cycle 1 → 2 → 1, entered at 2/);
     expectFinite(container);
   });
 

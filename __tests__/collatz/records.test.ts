@@ -83,7 +83,26 @@ describe('record scans', () => {
     expect(hist[1]).toBe(500); // the evens 2..1000
     expect(hist[3]).toBe(249); // 5, 9, …, 997
     expect(hist.reduce((a, b) => a + b, 0)).toBe(999);
-    expect(s.stops[27]).toBe(96);
+    expect(s.stops?.[27]).toBe(96);
+  });
+
+  it('keeps the step histogram and sum as it goes, without a second 10⁷-entry array', () => {
+    let s = startRecordScan(50_000);
+    expect(s.stops).toBeNull();
+    expect(stoppingTimeHistogram(s)).toEqual([]);
+    while (scanRunning(s)) s = advanceRecordScan(s, 3_001);
+    const hist: number[] = [];
+    let sum = 0;
+    for (let n = 1; n <= 50_000; n++) {
+      const t = s.times[n];
+      while (hist.length <= t) hist.push(0);
+      hist[t]++;
+      sum += t;
+    }
+    expect(s.stepCounts).toEqual(hist);
+    expect(s.totalSteps).toBe(sum);
+    expect(s.stepCounts[111]).toBeGreaterThan(0); // 27 among them
+    expect(runRecordScan(100).stops).not.toBeNull();
   });
 });
 

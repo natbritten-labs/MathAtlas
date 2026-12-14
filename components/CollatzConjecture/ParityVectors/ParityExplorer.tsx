@@ -5,7 +5,7 @@ import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat,
 import { ONE } from '@/lib/collatz/core';
 import { parseStart, shortNumber } from '@/lib/collatz/input';
 import { coefficientStoppingTime, oddCounts, parityVector, tStoppingTime } from '@/lib/collatz/parity';
-import { superscript } from '../shared/chart';
+import { superscript, WRAP_STAT } from '../shared/chart';
 import { NumberField } from '../shared/NumberField';
 import { INK } from '../shared/palette';
 import { MathText } from '@/components/shared/MathText';
@@ -71,7 +71,7 @@ export function ParityExplorer() {
     const firstDiff = half.bits.findIndex((b, j) => b !== mine.bits[j]);
     callout = `${shortNumber(data.n)} ≡ ${shortNumber(data.residue)} (mod 2${superscript(k)}). ${
       same ? `Adding 2${superscript(k)} or 5·2${superscript(k)} changes none of the first ${k} parities.` : 'Unexpectedly, adding a multiple of 2ᵏ changed a parity.'
-    } Adding 2${superscript(k - 1)} instead flips the last binary digit of the residue, and the pattern agrees for ${firstDiff < 0 ? k : firstDiff} step${firstDiff === 1 ? '' : 's'} and then differs${
+    } Adding 2${superscript(k - 1)} instead flips the highest binary digit of the residue, and the pattern agrees for ${firstDiff < 0 ? k : firstDiff} step${firstDiff === 1 ? '' : 's'} and then differs${
       firstDiff === k - 1 ? ', exactly at the last one' : ''
     } (rose). `;
     if (data.tau !== null && data.tau <= k)
@@ -136,7 +136,7 @@ export function ParityExplorer() {
         </div>
         <LabeledSlider label="k, the number of steps" value={k} min={1} max={MAX_K} onValueChange={(v) => setK(Math.round(v))} />
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-          <DemoStat value={data ? shortNumber(data.residue, 10) : '—'} label={`n mod 2${superscript(k)}`} />
+          <DemoStat value={data ? shortNumber(data.residue, 10) : '—'} label={`n mod 2${superscript(k)}`} className={WRAP_STAT} />
           <DemoStat value={data?.tau ?? '—'} label="Coefficient stopping time" tone="emerald" />
           <DemoStat value={data?.sigma ?? '—'} label="Stopping time under T" />
         </div>
