@@ -175,7 +175,7 @@ export function TagSystemDemo() {
           </ActionButton>
           <ActionButton onClick={() => reset(n)}>Reset</ActionButton>
         </div>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <DemoStat value={r ? groupDigits(r.steps) : '—'} label="Tag steps" />
           <DemoStat value={r ? groupDigits(r.length) : '—'} label="Word length" />
           <DemoStat value={passes.length} label="Collatz steps computed" tone={allMatch ? 'emerald' : 'rose'} />

@@ -95,7 +95,7 @@ export function PredictedStoppingTimes({ tops = TOPS, per = 12 }: { tops?: reado
         />
         <OptionGroup aria-label="Largest start" options={tops.map((t) => ({ value: t, label: `up to ${t} digits` }))} value={top} onValueChange={setTop} />
         <ActionButton onClick={() => setSeed((k) => k + 1)}>New random starts</ActionButton>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <DemoStat value={fitted !== null ? fitted.toFixed(2) : '—'} label="Measured steps per unit of ln n" />
           <DemoStat value={slope.toFixed(2)} label="Predicted" tone="fuchsia" />
           <DemoStat value={`${run.done.length} / ${run.levels.length}`} label="Sizes sampled" />

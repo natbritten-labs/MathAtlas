@@ -111,7 +111,7 @@ export function ContinuedFraction() {
                   <td className="pr-2 text-right">{groupDigits(g.p)}</td>
                   <td className="pr-2 text-right">{groupDigits(g.q)}</td>
                   <td className="text-right" style={{ color: g.above ? INK.odd : INK.even }}>
-                    {g.above ? '2ᵖ > 3^q' : '2ᵖ < 3^q'}
+                    {g.above ? <>2ᵖ &gt; 3<sup>q</sup></> : <>2ᵖ &lt; 3<sup>q</sup></>}
                   </td>
                 </tr>
               ))}
@@ -121,7 +121,7 @@ export function ContinuedFraction() {
       </div>
       <DemoControls>
         <LabeledSlider label="Precision" value={bits} min={64} max={4000} step={16} displayValue={`${bits} bits`} onValueChange={(v) => setBits(Math.round(v))} />
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <DemoStat value={data.digits.length - 2} label="Decimal places certain" />
           <DemoStat value={data.cf.length} label="Continued-fraction terms certain" />
           <DemoStat value={`${matched}/${compared}`} label="Agree with OEIS A028507" tone={matched === compared ? 'emerald' : 'rose'} />

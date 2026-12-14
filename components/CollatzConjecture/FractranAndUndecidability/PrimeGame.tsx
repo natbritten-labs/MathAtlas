@@ -121,7 +121,7 @@ export function PrimeGame() {
             Restart from 2
           </ActionButton>
         </div>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <DemoStat value={run.steps.toLocaleString('en-US')} label="Steps" />
           <DemoStat value={primes.length} label="Primes found" tone="emerald" />
           <DemoStat value={last ? `2${superscript(last[1])}` : '—'} label="Latest power of 2" />

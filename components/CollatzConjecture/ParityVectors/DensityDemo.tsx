@@ -5,7 +5,7 @@ import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider
 import { log10Big } from '@/lib/collatz/core';
 import { groupDigits, shortNumber } from '@/lib/collatz/input';
 import { guaranteedDropShare, runBijectionCheck, survivorCounts, tStoppingTimesUpTo } from '@/lib/collatz/parity';
-import { Axes, PixelSvg, linear, niceTicks, superscript } from '../shared/chart';
+import { Axes, FONT, PixelSvg, linear, niceTicks, superscript } from '../shared/chart';
 import { INK } from '../shared/palette';
 
 /**
@@ -75,9 +75,14 @@ export function DensityDemo() {
                   xTicks={niceTicks(0, kMax, w < 420 ? 4 : 6)}
                   yTicks={yTicks}
                   xLabel="steps k"
-                  yLabel={view === 'share' ? 'share forced down, F(k)' : 'share not yet forced, 1 − F(k)'}
+                  yLabel={view === 'share' ? undefined : 'share not yet forced, 1 − F(k)'}
                   formatY={view === 'share' ? (v) => `${v * 100}%` : (v) => `10${superscript(v)}`}
                 />
+                {view === 'share' && (
+                  <text x={b.right - 4} y={b.bottom - 8} textAnchor="end" fontSize={FONT.label} fill={INK.text}>
+                    share forced down, F(k)
+                  </text>
+                )}
                 <path d={curve} fill="none" stroke={INK.holds} strokeWidth={2} />
                 <path d={realPath} fill="none" stroke={INK.orbit} strokeWidth={1.4} strokeDasharray="4 3" />
                 {enumerated.map((v, i) => (i + 1 <= kMax ? <circle key={i} cx={x(i + 1)} cy={y(yv(v))} r={3} fill={INK.orbit} /> : null))}
@@ -98,7 +103,7 @@ export function DensityDemo() {
           value={view}
           onValueChange={setView}
         />
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <DemoStat value={`${(100 * F).toFixed(F > 0.9999 ? 5 : 2)}%`} label={`F(${k}), exact`} tone="emerald" />
           <DemoStat value={shortNumber(survivors[k], 9)} label="Residues not yet forced (A076227)" />
           <DemoStat value={`${(100 * real[k]).toFixed(2)}%`} label={`Starts up to ${groupDigits(REAL_N)} dropped`} />

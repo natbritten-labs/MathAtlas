@@ -10,6 +10,7 @@ import { Axes, FONT, PixelSvg, linear, superscript } from '../shared/chart';
 import { NumberField } from '../shared/NumberField';
 import { INK } from '../shared/palette';
 import { FlightChart } from '../ThreeNPlusOne/FlightChart';
+import { MathText } from '@/components/shared/MathText';
 
 /**
  * Two clocks on one flight: the stopping time (steps until the orbit first drops below its start)
@@ -109,11 +110,11 @@ export function StoppingTimes({ histN = HIST_N }: { histN?: number }) {
         <div className="flex flex-wrap gap-2">
           {['27', '7', '11', '13', '2^100 - 1', '2^200 + 1'].map((t) => (
             <ActionButton key={t} onClick={() => setText(t)}>
-              {t}
+              <MathText>{t.replace(' - ', ' − ')}</MathText>
             </ActionButton>
           ))}
         </div>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <DemoStat value={sigma ?? '—'} label="Stopping time: first drop below n" tone="emerald" />
           <DemoStat value={data ? (data.o.reachedOne ? data.o.steps : `> ${CAP}`) : '—'} label="Total stopping time: reaches 1" />
           <DemoStat value={sigma !== null ? `${((100 * (hist[sigma] ?? 0)) / total).toFixed(2)}%` : '—'} label={`Starts up to ${histN.toLocaleString('en-US')} with that stopping time`} tone="amber" />

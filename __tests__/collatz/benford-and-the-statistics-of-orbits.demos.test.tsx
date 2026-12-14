@@ -22,6 +22,13 @@ const settle = (ms = 30) =>
 const EXTREME = ['', '0', '-5', 'abc', '2^999', '7'.repeat(300), '1', '2^64', '1e9'];
 
 describe('Benford and the Statistics of Orbits demos', () => {
+  it('LeadingDigits starts from a valid number', () => {
+    const { container, unmount } = render(<LeadingDigits />);
+    expect(container.querySelector('[aria-invalid="true"]')).toBeNull();
+    expect(container.textContent).not.toMatch(/limited to/);
+    unmount();
+  });
+
   it('LeadingDigits survives every control and extreme input', () => {
     exerciseComponent(LeadingDigits);
     const { container, unmount } = render(<LeadingDigits />);

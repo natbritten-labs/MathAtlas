@@ -148,7 +148,7 @@ export function HailstoneRunner() {
           </ActionButton>
         </div>
         <LabeledSlider label="Run speed (steps per second)" value={speed} min={2} max={400} step={2} onValueChange={setSpeed} />
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <DemoStat value={flight ? (flight.o.reachedOne ? total : `> ${MAX_STEPS}`) : '—'} label="Steps to reach 1" />
           <DemoStat value={flight ? shortNumber(flight.o.peak, 10) : '—'} label="Highest point" />
           <DemoStat value={flight ? flight.o.oddSteps : '—'} label="Odd steps (3n + 1)" />

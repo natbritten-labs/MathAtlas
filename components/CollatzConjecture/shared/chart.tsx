@@ -124,7 +124,7 @@ export interface Margins {
   bottom: number;
 }
 
-export const MARGINS: Margins = { left: 44, right: 12, top: 12, bottom: 34 };
+export const MARGINS: Margins = { left: 44, right: 18, top: 12, bottom: 34 };
 
 /**
  * Axes with gridlines and tick labels. Pass the plot box, the scales and the tick values; labels

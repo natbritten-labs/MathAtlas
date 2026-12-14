@@ -105,7 +105,7 @@ export function RuleExplorer() {
           ))}
         </div>
         {orbit && (
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             <DemoStat value={orbit.values.length - 1} label="Steps run" />
             <DemoStat value={shortNumber(orbit.peak, 12)} label="Highest value" />
             <DemoStat value={orbit.outcome === 'cycle' ? (cycle && cycle.min === BigInt(1) ? 'reaches 1' : 'other cycle') : orbit.outcome === 'escaped' ? 'passed the cap' : 'no verdict'} label="Outcome" alarming={orbit.outcome !== 'cycle' || (cycle !== null && cycle.min !== BigInt(1))} />

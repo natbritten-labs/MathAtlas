@@ -148,7 +148,7 @@ export function NeighboursDemo() {
           </ActionButton>
         </div>
         {stats && (
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             <DemoStat value={stats.left} label="Steps for n − 1" />
             <DemoStat value={stats.mid} label="Steps for n" tone="amber" />
             <DemoStat value={stats.right} label="Steps for n + 1" />

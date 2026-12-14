@@ -132,7 +132,7 @@ export function TreeGrower() {
           <ActionButton onClick={() => setDepth(1)}>Back to 1</ActionButton>
         </div>
         <NumberField label="Find a number" value={text} onChange={setText} error={pick.ok ? null : pick.error} />
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <DemoStat value={counts[D] ?? level.length} label={`Numbers taking exactly ${D} steps`} />
           <DemoStat value={branchPoints} label="Branch points on that level" tone="orange" />
           <DemoStat value={tree.nodes.length} label="Numbers drawn" />

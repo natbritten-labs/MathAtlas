@@ -92,8 +92,8 @@ function CountView({ countTo }: { countTo: number }) {
                 <line x1={b.left} x2={b.right} y1={y(spec.logDensity)} y2={y(spec.logDensity)} stroke={INK.model} strokeDasharray="5 4" />
                 <path d={pathThrough(pts.map((p) => [x(Math.log10(p.x)), y(p.natural)]))} stroke={INK.orbit} strokeWidth={2} fill="none" />
                 <path d={pathThrough(pts.map((p) => [x(Math.log10(p.x)), y(p.logarithmic)]))} stroke={INK.holds} strokeWidth={2} fill="none" />
-                <text x={b.right} y={y(spec.logDensity) - 5} textAnchor="end" fontSize={FONT.tick} fill={INK.model}>
-                  {spec.natural === null ? `log density ${spec.logDensity.toFixed(3)}` : `density ${spec.natural}`}
+                <text x={b.right - 4} y={b.bottom - 6} textAnchor="end" fontSize={FONT.tick} fill={INK.model}>
+                  {spec.natural === null ? `dashed: log density ${spec.logDensity.toFixed(3)}` : `dashed: density ${spec.natural}`}
                 </text>
               </>
             );
@@ -105,7 +105,7 @@ function CountView({ countTo }: { countTo: number }) {
       </div>
       <DemoControls>
         <OptionGroup aria-label="Set" options={DENSITY_SETS.map((d) => ({ value: d.id, label: d.label }))} value={set} onValueChange={setSet} />
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <DemoStat value={groupDigits(run.n)} label="Counted up to" />
           <DemoStat value={last ? last.natural.toFixed(4) : '—'} label="Natural share" />
           <DemoStat value={last ? last.logarithmic.toFixed(4) : '—'} label="Logarithmic share" tone="emerald" />
@@ -173,7 +173,7 @@ function MoveView() {
           onValueChange={setLaw}
         />
         <LabeledSlider label="Syracuse steps" value={steps} min={0} max={40} onValueChange={(v) => setSteps(Math.round(v))} />
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <DemoStat value={result.fitAfter.distance.toFixed(3)} label="Distance from the best fit of the same law" tone={result.fitAfter.distance < 0.15 ? 'emerald' : 'rose'} />
           <DemoStat value={result.meanShift.toFixed(2)} label="Mean change in log₁₀ (decades)" />
           <DemoStat value={SAMPLES} label={`Odd starts, ${lawName}`} />

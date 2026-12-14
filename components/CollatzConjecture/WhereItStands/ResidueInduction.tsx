@@ -76,7 +76,7 @@ export function ResidueInduction() {
       <DemoControls>
         <LabeledSlider label="k (classes mod 2ᵏ, k shortcut steps)" value={k} min={1} max={K_MAX} onValueChange={(v) => setK(Math.round(v))} />
         <NumberField label="Inspect the class of n" value={text} onChange={setText} error={parsed.ok ? null : parsed.error} />
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <DemoStat value={k <= 24 ? groupDigits(row.total) : `2${superscript(k)}`} label="Classes" />
           <DemoStat value={groupDigits(row.unsettled)} label="Not settled" tone="violet" />
           <DemoStat value={`${(100 * share).toPrecision(3)}%`} label="Share not settled" />

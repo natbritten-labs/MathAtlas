@@ -101,7 +101,7 @@ export function SieveDemo() {
         <ToggleButton pressed={mod3} onPressedChange={setMod3}>
           {mod3 ? 'Mod 3 sieve on' : 'Mod 3 sieve off'}
         </ToggleButton>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <DemoStat value={surv.length.toLocaleString('en-US')} label={`Classes mod 2${superscript(k)} kept`} />
           <DemoStat value={`${(100 * total).toPrecision(3)}%`} label="Share left to iterate" tone="emerald" />
           <DemoStat value={`${(1 / total).toPrecision(3)}×`} label="Fewer numbers to run" />

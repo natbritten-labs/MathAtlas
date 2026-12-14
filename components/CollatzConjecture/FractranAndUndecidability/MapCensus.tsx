@@ -83,7 +83,7 @@ export function MapCensus() {
       </div>
       <DemoControls>
         <LabeledSlider label="Test starts 1 to N" value={N} min={10} max={5000} step={10} displayValue={N.toLocaleString('en-US')} onValueChange={(v) => setN(Math.round(v))} />
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <DemoStat value={counts['holds so far']} label="Hold so far" tone="emerald" />
           <DemoStat value={counts.fails} label="Refuted" tone="rose" />
           <DemoStat value={counts.undecided} label={running ? 'Undecided (running)' : 'Undecided'} tone="violet" />

@@ -128,7 +128,7 @@ export function LiveVerifier() {
             );
           }}
         </PixelSvg>
-        <div className="grid grid-cols-2 gap-3 text-xs sm:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 text-xs min-[420px]:grid-cols-2 sm:grid-cols-4">
           <DemoStat value={shortNumber(s.frontier, 16)} label="Everything below is done" />
           <DemoStat value={shortNumber(covered(s))} label="Starts accounted for" />
           <DemoStat value={rate > 0 ? `${shortNumber(Math.round(rate))}/s` : '—'} label="Speed now" tone="emerald" />

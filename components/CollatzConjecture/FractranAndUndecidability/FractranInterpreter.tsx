@@ -130,7 +130,7 @@ export function FractranInterpreter() {
           ))}
         </div>
         {result && (
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             <DemoStat value={result.steps.toLocaleString('en-US')} label="Steps" />
             <DemoStat value={result.halted ? 'halted' : 'running'} label="Status" tone={result.halted ? 'emerald' : 'violet'} />
             <DemoStat value={result.program.fractions.length} label="Fractions" />

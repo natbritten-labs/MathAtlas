@@ -84,7 +84,7 @@ export function WalkVsOrbit() {
         </div>
         <LabeledSlider label="Random walks" value={walks} min={1} max={12} onValueChange={(v) => setWalks(Math.round(v))} tone="fuchsia" />
         <ActionButton onClick={() => setSeed((k) => k + 1)}>New coin flips</ActionButton>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <DemoStat value={data?.real.reachedOne ? realSteps : '—'} label="Real orbit: steps of T" />
           <DemoStat value={meanWalk ? meanWalk.toFixed(0) : '—'} label="Walks: mean steps" tone="fuchsia" />
           <DemoStat value={data ? predicted.toFixed(0) : '—'} label={`Prediction: 6.95 × ln n${data ? ` = 6.95 × ${data.ln.toFixed(1)}` : ''}`} tone="fuchsia" />

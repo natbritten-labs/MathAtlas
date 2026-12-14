@@ -108,7 +108,7 @@ export function MantissaCircle() {
         <OptionGroup aria-label="Sequence" options={SEQUENCES} value={kind} onValueChange={setKind} />
         {needsStart && <NumberField label="Start" value={text} onChange={setText} error={parsed.ok ? null : parsed.error} />}
         <LabeledSlider label="How many terms" value={countExp} min={10} max={40} displayValue={count.toLocaleString('en-US')} onValueChange={(v) => setCountExp(Math.round(v))} />
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <DemoStat value={N} label="Points" />
           <DemoStat value={d.toFixed(3)} label="Discrepancy" tone={d < 0.05 ? 'emerald' : 'amber'} />
           <DemoStat value={lsBound(N).toFixed(2)} label="2N^(−1/36)" />

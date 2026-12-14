@@ -94,7 +94,7 @@ export function CycleLengthBound() {
       </div>
       <DemoControls>
         <LabeledSlider label="Verified up to" value={k} min={K_MIN} max={K_MAX} displayValue={`2^${k}`} onValueChange={(v) => setK(Math.round(v))} />
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <DemoStat value={groupDigits(b.oddSteps)} label="Fewest odd steps K" />
           <DemoStat value={groupDigits(b.tSteps)} label="Fewest halvings N" />
           <DemoStat value={groupDigits(b.collatzSteps)} label="Fewest steps of 3n + 1" tone="emerald" />

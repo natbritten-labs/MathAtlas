@@ -22,7 +22,7 @@ type Which = 'shortcut' | 'collatz' | 'odd';
 const CAP = 60_000;
 
 export function LeadingDigits() {
-  const [text, setText] = useState('2^1000 + 1');
+  const [text, setText] = useState('2^900 + 1');
   const [which, setWhich] = useState<Which>('shortcut');
   const parsed = useMemo(() => parseStart(text), [text]);
 
@@ -47,7 +47,7 @@ export function LeadingDigits() {
   let callout: string;
   let tone: 'rose' | 'emerald' | 'amber' | 'blue' = 'blue';
   if (!parsed.ok || !data) {
-    callout = 'Type a positive whole number, such as 2^1000 + 1 or a long string of digits, up to 300 digits.';
+    callout = 'Type a positive whole number, such as 2^900 + 1 or a long string of digits, up to 300 digits.';
     tone = 'rose';
   } else if (data.count < 60) {
     callout = `Only ${data.count} values: too few for digit frequencies to settle. Try a start with 50 or more digits, whose orbit has hundreds of values.`;

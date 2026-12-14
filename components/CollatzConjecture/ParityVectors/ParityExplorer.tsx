@@ -8,6 +8,7 @@ import { coefficientStoppingTime, oddCounts, parityVector, tStoppingTime } from 
 import { superscript } from '../shared/chart';
 import { NumberField } from '../shared/NumberField';
 import { INK } from '../shared/palette';
+import { MathText } from '@/components/shared/MathText';
 
 /**
  * The first k parities of n under T(n) = n/2 or (3n + 1)/2 depend only on n mod 2ᵏ. The reader's n
@@ -129,12 +130,12 @@ export function ParityExplorer() {
         <div className="flex flex-wrap gap-2">
           {['27', '7', '11', '255', '2^100 - 1', '10^80 + 7'].map((t) => (
             <ActionButton key={t} onClick={() => setText(t)}>
-              {t}
+              <MathText>{t.replace(' - ', ' − ')}</MathText>
             </ActionButton>
           ))}
         </div>
         <LabeledSlider label="k, the number of steps" value={k} min={1} max={MAX_K} onValueChange={(v) => setK(Math.round(v))} />
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <DemoStat value={data ? shortNumber(data.residue, 10) : '—'} label={`n mod 2${superscript(k)}`} />
           <DemoStat value={data?.tau ?? '—'} label="Coefficient stopping time" tone="emerald" />
           <DemoStat value={data?.sigma ?? '—'} label="Stopping time under T" />

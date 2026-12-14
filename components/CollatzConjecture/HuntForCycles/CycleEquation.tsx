@@ -105,7 +105,7 @@ export function CycleEquation() {
                 ))}
                 <line x1={x(N)} x2={x(N)} y1={box.top} y2={box.bottom} stroke={INK.grid} strokeDasharray="3 3" />
                 <text x={box.left} y={14} fontSize={FONT.tick} fill={INK.dim}>
-                  orange = odd step (3x + 1)/2 · cyan = even step x/2 · yellow = n, back after {N} steps
+                  {w < 560 ? `orange odd · cyan even · yellow n, again after ${N} steps` : `orange = odd step (3x + 1)/2 · cyan = even step x/2 · yellow = n, back after ${N} steps`}
                 </text>
               </>
             );

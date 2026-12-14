@@ -168,7 +168,7 @@ function SmallRun({ code, note }: { code: string; note: string }) {
             Reset
           </ActionButton>
         </div>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <DemoStat value={t} label="Steps" />
           <DemoStat value={ones} label="Ones on the tape" />
           <DemoStat value={halted ? 'halted' : STATE_NAMES[row.state]} label="State" tone={halted ? 'emerald' : undefined} />

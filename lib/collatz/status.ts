@@ -53,7 +53,7 @@ export const STATUS_CARDS: readonly StatusCard[] = [
     status: 'open',
     topic: 'conjecture',
     date: AS_OF,
-    source: 'L. Collatz (1937 notebooks); J. C. Lagarias, Amer. Math. Monthly 92 (1985)',
+    source: 'Posed by L. Collatz in the 1930s; J. C. Lagarias, Amer. Math. Monthly 92 (1985)',
     summary: 'No proof and no counterexample. A counterexample would be a start whose orbit either diverges to infinity or falls into a cycle other than 1 → 4 → 2 → 1.',
   },
   {

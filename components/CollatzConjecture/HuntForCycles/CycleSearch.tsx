@@ -87,7 +87,7 @@ export function CycleSearch() {
               {cy.values.length > 6 ? ' → …' : ''}
               <span style={{ color: INK.dim }}>
                 {' '}
-                ({cy.values.length} steps, {oddCount(cy)} odd; {count} starts)
+                ({cy.values.length} {cy.values.length === 1 ? 'step' : 'steps'}, {oddCount(cy)} odd; {count} {count === 1 ? 'start' : 'starts'})
               </span>
             </li>
           ))}
@@ -107,7 +107,7 @@ export function CycleSearch() {
           <LabeledSlider label="Constant b (odd)" value={b} min={-15} max={15} step={2} onValueChange={(v) => setB(Math.round(v) | 1)} />
           <LabeledSlider label="Search from −R to R" value={range} min={100} max={20000} step={100} displayValue={`R = ${range}`} onValueChange={(v) => setRange(Math.round(v))} />
         </div>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <DemoStat value={`${done}/${total}`} label={running ? 'Starts searched (running)' : 'Starts searched'} />
           <DemoStat value={census.cycles.length} label="Cycles found" tone="emerald" />
           <DemoStat value={census.escaped} label="Escaped past 10¹²" alarming={census.escaped > 0} />

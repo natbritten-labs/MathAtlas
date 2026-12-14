@@ -127,7 +127,7 @@ export function OtherStarts() {
           <LabeledSlider label="Census denominator q" value={qIndex} min={0} max={DENOMINATORS.length - 1} displayValue={q === 1 ? '1 (negative integers)' : String(q)} onValueChange={(v) => setQIndex(Math.round(v))} />
           <LabeledSlider label="Numerators up to" value={range} min={100} max={10000} step={100} displayValue={range.toLocaleString('en-US')} onValueChange={(v) => setRange(Math.round(v))} />
         </div>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <DemoStat value={census.cycles.length} label={q === 1 ? `Cycles among −${range} to −1` : `Cycles with denominator ${q}`} tone="emerald" />
           <DemoStat value={census.escaped + census.capped} label="Starts without a verdict" alarming={census.escaped + census.capped > 0} />
           <DemoStat value={orbit && orbit.outcome === 'cycle' ? orbit.values.length - orbit.cycleStart : '—'} label="Your start’s cycle length" />

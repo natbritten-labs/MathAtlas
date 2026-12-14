@@ -64,7 +64,7 @@ function advanceCoral(r: CoralRun): CoralRun {
 const coralRunning = (r: CoralRun) => r.next <= r.N || r.drawn < r.paths.length;
 
 const PRESETS = [
-  { label: 'Seaweed', even: 8.6, odd: 17.2 },
+  { label: 'Seaweed', even: 8, odd: 9 },
   { label: 'Tight curl', even: 12, odd: 25 },
   { label: 'Straight halvings', even: 0, odd: 20 },
   { label: 'Equal turns', even: 10, odd: 10 },
@@ -72,8 +72,8 @@ const PRESETS = [
 
 export function CoralDemo({ counts = COUNTS }: { counts?: readonly number[] }) {
   const [N, setN] = useState<number>(counts[1] ?? counts[0]);
-  const [even, setEven] = useState(8.6);
-  const [odd, setOdd] = useState(17.2);
+  const [even, setEven] = useState(8);
+  const [odd, setOdd] = useState(9);
   const [text, setText] = useState('27');
   const frame = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -197,7 +197,7 @@ export function CoralDemo({ counts = COUNTS }: { counts?: readonly number[] }) {
           ))}
         </div>
         <NumberField label="Highlight an orbit" value={text} onChange={setText} error={pick.ok ? null : pick.error} />
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <DemoStat value={groupDigits(run.paths.length)} label="Orbits computed" />
           <DemoStat value={groupDigits(run.segments)} label="Steps drawn" />
           <DemoStat value={pickSteps ?? '—'} label="Steps in your orbit" tone="amber" />

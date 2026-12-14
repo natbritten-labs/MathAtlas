@@ -173,7 +173,7 @@ export function CollatzFractal() {
           <ActionButton onClick={() => setView({ ...view, halfWidth: Math.min(50, view.halfWidth * 2) })}>Zoom out</ActionButton>
         </div>
         <LabeledSlider label="Steps before giving up" value={maxIter} min={10} max={200} step={10} displayValue={String(maxIter)} onValueChange={(v) => setMaxIter(Math.round(v))} />
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <DemoStat value={pct(progress.escaped)} label="Escape to infinity" />
           <DemoStat value={pct(progress.settled)} label="Settle onto 1 ↔ 2" tone="emerald" />
           <DemoStat value={pct(progress.bounded)} label="Bounded, elsewhere" tone="violet" />

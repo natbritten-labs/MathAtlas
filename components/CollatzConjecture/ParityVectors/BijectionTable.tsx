@@ -152,7 +152,7 @@ export function BijectionTable() {
             {builtOk ? ', as asked.' : ', which differs.'}
           </p>
         </div>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <DemoStat value={groupDigits(check.distinct)} label={`Different patterns (of 2${superscript(check.k)})`} tone="emerald" />
           <DemoStat value={check.collisions} label="Repeats" alarming={check.collisions > 0} />
           <DemoStat value={`${groupDigits(check.next)} / ${groupDigits(size)}`} label="Residues checked" />

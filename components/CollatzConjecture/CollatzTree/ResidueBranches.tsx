@@ -125,7 +125,7 @@ export function ResidueBranches() {
         <ToggleButton pressed={prune} onPressedChange={setPrune}>
           {prune ? 'Show the multiples of 3' : 'Prune the multiples of 3'}
         </ToggleButton>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <DemoStat value={`${drawn.length}`} label="Numbers drawn" />
           <DemoStat value={`${drawnBranches} / ${allBranches}`} label="Branch points kept" tone="emerald" />
           <DemoStat value={`${((100 * stats.multiples) / stats.total).toFixed(1)}%`} label={`Multiples of 3 on levels 0–${COUNT_DEPTH}`} tone="rose" />

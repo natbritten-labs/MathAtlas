@@ -163,7 +163,7 @@ export function RecordScanner({ limits = LIMITS }: { limits?: readonly number[] 
           onValueChange={setKind}
         />
         <OptionGroup aria-label="Scan every start up to" options={limits.map((l) => ({ value: l, label: `scan to ${groupDigits(l)}` }))} value={limit} onValueChange={setLimit} />
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <DemoStat value={groupDigits(reached)} label="Starts scanned" />
           <DemoStat value={rows.length} label="Records found live" />
           <DemoStat value={allMatch ? 'all agree' : 'differs'} label="Against the OEIS list" tone={allMatch ? 'emerald' : 'rose'} />

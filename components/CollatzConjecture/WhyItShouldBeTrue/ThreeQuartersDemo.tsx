@@ -70,7 +70,7 @@ export function ThreeQuartersDemo({ samples = SAMPLES }: { samples?: readonly nu
         <LabeledSlider label="Digits in each odd number" value={digits} min={1} max={200} onValueChange={(v) => setDigits(Math.round(v))} />
         <OptionGroup aria-label="Sample size" options={samples.map((c) => ({ value: c, label: `${c.toLocaleString('en-US')} numbers` }))} value={count} onValueChange={setCount} />
         <ActionButton onClick={() => setSeed((k) => k + 1)}>New random sample</ActionButton>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <DemoStat value={s.meanHalvings.toFixed(3)} label="Mean halvings (model: 2)" />
           <DemoStat value={factor.toFixed(3)} label="Mean factor to the next odd (model: 0.75)" tone="fuchsia" />
           <DemoStat value={`#${seed}`} label="Sample number" />

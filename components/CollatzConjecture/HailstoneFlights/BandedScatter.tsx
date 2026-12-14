@@ -17,7 +17,7 @@ import { usePausableRun } from '@/components/CollatzConjecture/shared/usePausabl
 
 const LIMITS = [10_000, 100_000, 1_000_000, 3_000_000] as const;
 const advance = (s: RecordScan) => advanceRecordScan(s, 200_000);
-const PAD = { left: 46, right: 10, top: 10, bottom: 34 };
+const PAD = { left: 46, right: 22, top: 10, bottom: 34 };
 
 type Scale = 'linear' | 'log';
 
@@ -186,7 +186,7 @@ export function BandedScatter({ limits = LIMITS }: { limits?: readonly number[] 
           onValueChange={setScale}
         />
         <NumberField label="Mark a start" value={text} onChange={setText} error={pick.ok ? null : pick.error} />
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <DemoStat value={groupDigits(done)} label="Starts drawn" />
           <DemoStat value={`${(100 * sameShare).toFixed(1)}%`} label="Same steps as the start before" />
           <DemoStat value={pickedSteps ?? '—'} label="Steps for your start" tone="amber" />

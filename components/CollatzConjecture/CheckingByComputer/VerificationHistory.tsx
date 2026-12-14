@@ -92,7 +92,7 @@ export function VerificationHistory() {
                     <title>{`${m.who}, ${m.when}: ${m.bound}`}</title>
                   </circle>
                 ))}
-                <text x={x(last.year) - 6} y={y(last.log2) + 16} fontSize={FONT.tick} fill={INK.data} textAnchor="end">
+                <text x={x(last.year) - 6} y={y(last.log2) - 10} fontSize={FONT.tick} fill={INK.data} textAnchor="end">
                   Barina, 2⁷¹
                 </text>
               </>

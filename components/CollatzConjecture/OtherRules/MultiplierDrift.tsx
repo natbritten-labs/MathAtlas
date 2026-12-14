@@ -81,7 +81,7 @@ export function MultiplierDrift() {
       <DemoControls>
         <LabeledSlider label="Multiplier q (odd)" value={q} min={1} max={11} step={2} displayValue={`${q}n + 1`} onValueChange={(v) => setQ(Math.round(v) | 1)} />
         <ActionButton onClick={() => setSeed((s) => s + 1)}>New random starts</ActionButton>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <DemoStat value={drift.mean.toFixed(3)} label="Measured mean ln change per odd step" />
           <DemoStat value={predicted.toFixed(3)} label={`Predicted ln(${q}/4)`} tone="fuchsia" />
           <DemoStat value={drift.samples.toLocaleString('en-US')} label="Odd steps measured" />

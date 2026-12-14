@@ -87,7 +87,7 @@ export function WhereStartsGo() {
       <DemoControls>
         <OptionGroup aria-label="Rule" options={(Object.keys(LABEL) as Rule[]).map((r) => ({ value: r, label: LABEL[r] }))} value={rule} onValueChange={setRule} />
         <LabeledSlider label="Starts 1 to N" value={N} min={100} max={50000} step={100} displayValue={N.toLocaleString('en-US')} onValueChange={(v) => setN(Math.round(v))} />
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <DemoStat value={`${done.toLocaleString('en-US')}`} label={running ? 'Starts classified (running)' : 'Starts classified'} />
           <DemoStat value={cycles.length} label="Cycles found" tone="emerald" />
           <DemoStat value={`${share(census.escaped).toFixed(1)}%`} label="Escaped past 10¹²" alarming={census.escaped > 0} />
