@@ -58,7 +58,7 @@ export const COLLATZ_CONJECTURE_PAGES: LessonInfo[] = [
     shortTitle: 'Cycles',
     description:
       'A cycle needs 2ᵃ close to 3ᵇ, which ties it to the continued fraction of log₂ 3. Steiner’s theorem, the m-cycle bounds and a live cycle search',
-    demoCount: 3,
+    demoCount: 4,
   },
   {
     slug: 'checking-by-computer',
@@ -97,7 +97,7 @@ export const COLLATZ_CONJECTURE_PAGES: LessonInfo[] = [
     title: 'Almost All',
     shortTitle: 'Almost All',
     description:
-      'Krasikov–Lagarias, Korec and Tao’s 2019 theorem: almost every orbit gets below almost any bound. Syracuse random variables and logarithmic density, checked on real orbits',
+      'Terras, Korec, Krasikov–Lagarias and Tao’s 2019 theorem: almost every orbit gets below any bound that grows to infinity. Syracuse valuations against the geometric law, why logarithmic density, and the theorem tested on 300-digit orbits',
     demoCount: 3,
   },
   {
@@ -105,7 +105,7 @@ export const COLLATZ_CONJECTURE_PAGES: LessonInfo[] = [
     title: 'Benford and the Statistics of Orbits',
     shortTitle: 'Statistics',
     description:
-      'Leading digits of hailstone values follow Benford’s law, and stopping times follow a predictable spread. Both measured live against the predictions',
+      'Leading digits of hailstone values follow Benford’s law and stopping times spread like a random walk’s first passage. Both measured live against the predictions, with the mantissa circle showing why',
     demoCount: 3,
   },
   {
@@ -113,7 +113,7 @@ export const COLLATZ_CONJECTURE_PAGES: LessonInfo[] = [
     title: 'Collatz and the Busy Beaver',
     shortTitle: 'Busy Beaver',
     description:
-      'Tag systems that compute Collatz, small Turing machines run live, and Antihydra: a six-state machine whose halting is a Collatz-like open problem',
+      'De Mol’s tag system that computes Collatz, the busy beaver champions run live up to BB(5) = 47,176,870, and Antihydra: a six-state machine whose halting is a Collatz-like open problem',
     demoCount: 3,
   },
   {
@@ -121,7 +121,7 @@ export const COLLATZ_CONJECTURE_PAGES: LessonInfo[] = [
     title: 'Where It Stands',
     shortTitle: 'Where It Stands',
     description:
-      'A dated status board for December 2026: what is proved, what is checked, the prizes, why the usual proof strategies fail, and recent claims read from their sources',
+      'A dated status board for December 2026: what is proved, checked and claimed, the prizes, and two natural proof strategies run until they break',
     demoCount: 3,
   },
 ];
