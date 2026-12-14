@@ -2892,6 +2892,24 @@ export function KakeyaIcon({ className = '', size = 32 }: IconProps) {
   );
 }
 
+export function CollatzConjectureIcon({ className = '', size = 32 }: IconProps) {
+  // The hailstone flight of 7: up to 52 and back down to 1, on a square-root scale.
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <line x1="3" y1="28.5" x2="29" y2="28.5" className="stroke-blue-600/40 dark:stroke-blue-400/40" strokeWidth="1.2" strokeLinecap="round" />
+      <polyline
+        points="4,19.5 5.5,12.9 7,17.3 8.5,9.3 10,14.7 11.5,5 13,11.6 14.5,16.3 16,7.8 17.5,13.6 19,17.8 20.5,20.8 22,15.1 23.5,18.8 25,21.7 26.5,23.9 28,27"
+        className="stroke-blue-500 dark:stroke-blue-300"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      />
+      <circle cx="11.5" cy="5" r="1.8" className="fill-orange-400" />
+      <circle cx="28" cy="27" r="1.8" className="fill-emerald-400" />
+    </svg>
+  );
+}
+
 /** Each math module's icon, keyed by registry id (see lib/modules.ts). */
 /** A 32 × 32 frame for the economics module icons */
 function Frame({ size, className, children }: IconProps & { children: React.ReactNode }) {
@@ -3147,6 +3165,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'skolem-problem': SkolemIcon,
   'knot-theory': KnotTheoryIcon,
   'kakeya-conjecture': KakeyaIcon,
+  'collatz-conjecture': CollatzConjectureIcon,
   'supply-and-demand': SupplyAndDemandIcon,
   'consumer-choice': ConsumerChoiceIcon,
   'firms-and-markets': FirmsAndMarketsIcon,
