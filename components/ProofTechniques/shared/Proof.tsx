@@ -1,5 +1,6 @@
 import React from 'react';
 import { cn } from '@/lib/utils';
+import type { AccentColor } from '@/components/shared/ModulePageLayout';
 
 /**
  * A finished proof, typeset the way it would appear in a book: the statement in a labelled
@@ -12,6 +13,7 @@ export function Theorem({
   name,
   children,
   className,
+  accent = 'teal',
 }: {
   /** "Theorem", "Lemma", "Claim", "Proposition", "Corollary"… */
   kind?: string;
@@ -19,9 +21,11 @@ export function Theorem({
   name?: React.ReactNode;
   children: React.ReactNode;
   className?: string;
+  /** The module accent the box is drawn in; Proof Techniques' teal unless another module uses it. */
+  accent?: AccentColor;
 }) {
   return (
-    <div className={cn('rounded-lg border border-primary/30 bg-primary/5 px-4 py-3', className)} data-accent="teal">
+    <div className={cn('rounded-lg border border-primary/30 bg-primary/5 px-4 py-3', className)} data-accent={accent}>
       <p className="text-sm leading-relaxed text-foreground">
         <span className="font-semibold text-module">{kind}</span>
         {name ? <span className="text-muted-foreground"> ({name})</span> : null}
@@ -32,9 +36,19 @@ export function Theorem({
 }
 
 /** The argument itself, closed by the tombstone ∎ at the right margin. */
-export function Proof({ label = 'Proof', children, className }: { label?: string; children: React.ReactNode; className?: string }) {
+export function Proof({
+  label = 'Proof',
+  children,
+  className,
+  accent = 'teal',
+}: {
+  label?: string;
+  children: React.ReactNode;
+  className?: string;
+  accent?: AccentColor;
+}) {
   return (
-    <div className={cn('space-y-2 border-l-2 border-primary/30 pl-4 text-sm leading-relaxed text-foreground/85', className)} data-accent="teal">
+    <div className={cn('space-y-2 border-l-2 border-primary/30 pl-4 text-sm leading-relaxed text-foreground/85', className)} data-accent={accent}>
       <p className="font-semibold italic text-foreground">{label}.</p>
       {children}
       <p className="flex justify-end text-base text-module">
@@ -55,18 +69,20 @@ export function TheoremProof({
   name,
   statement,
   children,
+  accent,
 }: {
   kind?: string;
   name?: React.ReactNode;
   statement: React.ReactNode;
   children: React.ReactNode;
+  accent?: AccentColor;
 }) {
   return (
     <div className="space-y-3">
-      <Theorem kind={kind} name={name}>
+      <Theorem kind={kind} name={name} accent={accent}>
         {statement}
       </Theorem>
-      <Proof>{children}</Proof>
+      <Proof accent={accent}>{children}</Proof>
     </div>
   );
 }
