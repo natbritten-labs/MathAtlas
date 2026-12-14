@@ -153,7 +153,7 @@ export function CollatzFractal() {
           ? 'With every integer a critical point, each positive integer sits in a superattracting basin: the emerald blobs strung along the positive real axis, one around each whole number whose orbit reaches 1.'
           : 'Off the real axis almost everything escapes: the cosine terms grow like e to the π |Im z|. The structure clusters along the real line, where the map agrees with T at the integers.'
       }`
-    : `Drawing row ${progress.rows} of ${progress.of}${running ? '' : ' (paused while off screen)'}.`;
+    : `Drawing row ${progress.rows} of ${progress.of}.`;
 
   return (
     <DemoFrame>
