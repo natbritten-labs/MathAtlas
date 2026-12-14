@@ -36,8 +36,8 @@ export default function HailstoneFlightsPage() {
           theme="blue"
           description={
             <p>
-              A delay record is a start that takes more steps to reach 1 than any smaller start; a peak record climbs higher than any smaller start. Scan every start up to ten
-              million in your browser and compare what it finds, record by record, with the published lists.
+              A delay record is a start that takes more steps to reach 1 than any smaller start; a peak record climbs higher than any smaller start. Scan every start up to a limit you
+              choose, as far as ten million, in your browser and compare what it finds, record by record, with the published lists.
             </p>
           }
         />
@@ -68,7 +68,7 @@ export default function HailstoneFlightsPage() {
           theme="blue"
           description={
             <p>
-              Plot the number of steps against the start for every start up to three million. The points do not form a cloud: they lie on curved bands, and runs of
+              Plot the number of steps against the start for every start up to a limit you choose, as far as three million. The points do not form a cloud: they lie on curved bands, and runs of
               consecutive starts land on exactly the same height.
             </p>
           }
@@ -121,7 +121,7 @@ export default function HailstoneFlightsPage() {
         <DeepDive title="The stopping time is decided by binary digits" accentColor="blue">
           <p>
             Half of all starts (the even ones) drop after one step and a quarter (n ≡ 1 mod 4) after three. The odd starts n ≡ 3 (mod 16) drop after six steps, n ≡ 11 or 23
-            (mod 32) after eight, and so on: each stopping time belongs to a set of residue classes modulo a power of 2, as the histogram’s halving bars suggest. The reason is
+            (mod 32) after eight, and so on: each stopping time belongs to a set of residue classes modulo a power of 2, as the histogram’s quickly shrinking bars suggest. The reason is
             that the first k steps of an orbit, odd or even, depend only on n mod 2ᵏ, which{' '}
             <Link href="/collatz-conjecture/parity-vectors" className={LINK}>
               Parity Vectors

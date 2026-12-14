@@ -54,7 +54,7 @@ export default function BenfordPage() {
           </p>
           <p>
             Each shortcut step of a Collatz orbit adds log₁₀(3/2) or log₁₀(1/2) to the logarithm, give or take a tiny correction. If the choices were coin flips, the sum would
-            spread evenly around the circle in the demo below. Alex Kontorovich and Steven J. Miller (Acta Arithmetica 120, 2005) proved a Benford law for ratios of the odd
+            spread evenly around the mantissa circle. Alex Kontorovich and Steven J. Miller (Acta Arithmetica 120, 2005) proved a Benford law for ratios of the odd
             values of an orbit to its start, in a double limit, for bases B with log₂ B irrational of finite Diophantine type, such as 10. Lagarias and Soundararajan then treated all the iterates, in every base.
           </p>
         </DeepDive>
@@ -106,7 +106,7 @@ export default function BenfordPage() {
           <p>
             Model each shortcut step as multiplying by 3/2 or by 1/2 with equal chance. Then ln x performs a random walk whose steps have mean μ = ½ ln(3/4) ≈ −0.1438 and
             variance s² = (ln 3)²/4 ≈ 0.3017. A walk with negative drift starting at ln n first reaches 0 after about ln n/|μ| steps, which is 6.952 ln n, and the spread of
-            that first passage time has variance about ln n · s²/|μ|³, giving the standard deviation 10.07 √(ln n). The constant 2/ln(4/3) ≈ 6.95212 appears in the
+            that first passage time has variance about ln n · s²/|μ|³, giving the standard deviation 10.07 √(ln n); this spread constant is this page’s own calculation from the coin-flip model, not a figure from the literature. The constant 2/ln(4/3) ≈ 6.95212 appears in the
             stochastic models of Lagarias and Allan Weiss (Annals of Applied Probability, 1992) and of Alexander Borovkov and Dietmar Pfeifer (2000).
           </p>
           <p>
@@ -125,7 +125,7 @@ export default function BenfordPage() {
           <li>The leading digits of a long orbit follow Benford’s law: about 30.1% start with 1, 4.6% with 9.</li>
           <li>Benford’s law is the statement that logarithms are evenly spread mod 1; each orbit step adds log₁₀(3/2) or log₁₀(1/2), both irrational.</li>
           <li>Lagarias and Soundararajan (2006) proved it for the first N iterates of most starts, with discrepancy at most 2N<sup>−1/36</sup>.</li>
-          <li>Total stopping times average 6.952 ln n shortcut steps and spread by about 10.07 √(ln n), as a random walk’s first passage would.</li>
+          <li>Total stopping times average 6.952 ln n shortcut steps and spread by about 10.07 √(ln n), the first-passage spread of the coin-flip model as computed on this page.</li>
           <li>These are statistics of most orbits. None of them rules out a single orbit that never comes down.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
