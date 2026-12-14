@@ -54,8 +54,8 @@ export default function BenfordPage() {
           </p>
           <p>
             Each shortcut step of a Collatz orbit adds log₁₀(3/2) or log₁₀(1/2) to the logarithm, give or take a tiny correction. If the choices were coin flips, the sum would
-            spread evenly around the circle of the next demo. Alex Kontorovich and Steven J. Miller (Acta Arithmetica 120, 2005) proved a Benford law for ratios of the odd
-            values of an orbit to its start, in a double limit, for bases that are not powers of 2. Lagarias and Soundararajan then treated all the iterates, in every base.
+            spread evenly around the circle in the demo below. Alex Kontorovich and Steven J. Miller (Acta Arithmetica 120, 2005) proved a Benford law for ratios of the odd
+            values of an orbit to its start, in a double limit, for bases B with log₂ B irrational of finite Diophantine type, such as 10. Lagarias and Soundararajan then treated all the iterates, in every base.
           </p>
         </DeepDive>
       </section>

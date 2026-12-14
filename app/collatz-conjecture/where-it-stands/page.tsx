@@ -50,8 +50,8 @@ export default function WhereItStandsPage() {
           </p>
           <p>
             Prizes have been offered for a solution: $50 by Coxeter in 1970, $500 by Erdős, and £1,000 by Thwaites (all recorded by Jeffrey Lagarias in 1985). Erdős’s
-            remark appears in Lagarias’s survey “The 3x + 1 problem and its generalizations” (American Mathematical Monthly 92, 1985); it is often quoted as “Mathematics may
-            not be ready for such problems”, the form in Richard Guy’s Unsolved Problems in Number Theory. In conversation with Lagarias, Erdős was blunter: “Hopeless.
+            remark appears in Lagarias’s survey “The 3x + 1 problem and its generalizations” (American Mathematical Monthly 92, 1985); it is also widely quoted as “Mathematics may
+            not be ready for such problems”, and Guy’s 1983 Monthly article gives it as “Mathematics is not yet ripe enough for such questions”. In conversation with Lagarias, Erdős was blunter: “Hopeless.
             Absolutely hopeless.” Guy’s 1983 Monthly article on it and similar problems is titled “Don’t try to solve these problems!”
           </p>
           <p>
@@ -130,14 +130,14 @@ export default function WhereItStandsPage() {
           </p>
           <p>
             <em>July 2026.</em> An AI-assisted Lean development claiming that the conjecture is <em>false</em> was published on 25 July 2026 and accepted by Lean’s kernel.
-            It exploited a soundness bug in the kernel’s handling of nested inductive types (lean4 issue 14576), fixed within days. Leo de Moura’s postmortem of 1 August 2026
+            It exploited a soundness bug in the kernel’s handling of nested inductive types (lean4 issue 14576), fixed the day it was reported, 28 July. Leo de Moura’s postmortem of 1 August 2026
             states that it is not a valid proof.
           </p>
           <p>
-            <em>September and October 2026.</em> An independent preprint of September 2026, and a paper from the company Axiom Math refining it (Kenny Lau, “Explicit
-            positive lower density for the Collatz Conjecture”, posted on hexagonmath.org as 2610.00249 on 14 October 2026), claim that a fixed positive proportion of
+            <em>September and October 2026.</em> A manuscript of 6 September 2026 by Lech Mazur (posted on proofatlas.ai, a site for AI-produced mathematics), and a paper from the company Axiom Math making its constants explicit (Kenny Lau, “Explicit
+            positive lower density for the Collatz Conjecture”, posted on 14 October 2026 to Hexagon, hexagonmath.org, an unrefereed repository that accepts AI-generated mathematics, as 2610.00249), claim that a fixed positive proportion of
             starts reach 1 within about 10.46 ln n steps. The proportion is astronomically small, at least 1/2<sup>2<sup>2<sup>163</sup></sup></sup> in Axiom’s version. The paper says Axiom’s
-            AxiomProver system produced the mathematics and a Lean formalisation; even if correct, it does not prove the conjecture. As of 13 December 2026 neither has been refereed or independently checked, so the board lists
+            AxiomProver system produced the mathematics and a Lean formalisation; even if correct, it does not prove the conjecture. As of 13 December 2026 neither has appeared in a refereed journal, so the board lists
             them as claims. If they hold, they would realise a possibility Tao noted in 2019: a set of starts of positive density that provably reaches 1.
           </p>
           <p>

@@ -34,12 +34,12 @@ export function CycleLengthBound() {
   }, []);
   const b = useMemo(() => cycleBoundFromVerification(BigInt(1) << BigInt(k)), [k]);
 
-  let callout = `If every start below 2${superscript(k)} reaches 1, a cycle of other numbers would need N/K inside a window of width about ${b.window.toExponential(1)} above log₂ 3. The simplest fraction there is ${groupDigits(b.tSteps)}/${groupDigits(b.oddSteps)}, so the cycle needs at least ${groupDigits(b.oddSteps)} odd steps and ${groupDigits(b.collatzSteps)} steps of 3n + 1.`;
+  let callout = `If every start below 2${superscript(k)} reaches 1, a cycle of other numbers would need N/K inside a window of width about ${b.window.toExponential(1)} above log₂ 3. The simplest fraction there is ${groupDigits(b.tSteps)}/${groupDigits(b.oddSteps)}, so the cycle needs at least ${groupDigits(b.oddSteps)} odd steps and ${groupDigits(b.collatzSteps)} Collatz steps in all.`;
   if (k === 40)
     callout += ' This is Shalom Eliahou’s 1993 bound: with the checks of the time, past 2⁴⁰, any cycle has at least 17,087,915 steps of T (odd and even values, counted once each).';
   if (k === 71)
     callout +=
-      ' David Barina finished checking every start below 2⁷¹ in January 2025. This simple window gives 7.2 × 10¹⁰ odd steps; Christian Hercher’s sharper estimate of the window (2023) needs only 3 × 2⁶⁹ to reach the next convergent, 217,976,794,617/137,528,045,312, so a cycle needs more than 1.375 × 10¹¹ odd steps and at least 355,504,839,929 steps of 3n + 1.';
+      ' David Barina finished checking every start below 2⁷¹ in January 2025. This simple window gives 7.2 × 10¹⁰ odd steps; Christian Hercher’s sharper estimate of the window (2023) needs only 3 × 2⁶⁹ to reach the next convergent, 217,976,794,617/137,528,045,312, so a cycle needs more than 1.375 × 10¹¹ odd steps, and at least 355,504,839,929 Collatz steps in all.';
   if (k < 20) callout += ' Small bounds give tiny windows that many fractions fit in; the bound grows in jumps when the window shrinks past a convergent.';
 
   return (

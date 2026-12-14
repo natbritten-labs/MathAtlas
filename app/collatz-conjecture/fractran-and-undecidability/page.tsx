@@ -26,7 +26,7 @@ export default function FractranPage() {
         <p>
           The Collatz map does one thing on even numbers and another on odd ones. Allow more residue classes and other multipliers, and you get{' '}
           <strong>generalised Collatz maps</strong>: on each class r mod d, n goes to (a<sub>r</sub>·n + b<sub>r</sub>)/d. In 1972 John Conway showed that these maps can carry out any
-          computation whatever. So there can be no general method for deciding whether such a map sends every number to 1. The 3n + 1 problem is one instance of a question
+          computation whatever. So there can be no general method for deciding where such a map sends a given number, and, as Kurtz and Simon showed, none for deciding whether it sends every number to 1. The 3n + 1 problem is one instance of a question
           that is unsolvable in general.
         </p>
       </PageHeader>

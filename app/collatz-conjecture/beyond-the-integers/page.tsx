@@ -127,13 +127,13 @@ export default function BeyondTheIntegersPage() {
         <Formula>f(z) = z + ¼ − ((2z + 1)/4)·cos πz</Formula>
         <p className="text-sm text-muted-foreground">
           Since cos πn is 1 for even n and −1 for odd n, f(n) is n/2 or (3n + 1)/2: f agrees with T on every integer. Marc Chamberland studied f on the real line in “A continuous
-          extension of the 3x + 1 problem to the real line” (<em>Dynamics of Continuous, Discrete and Impulsive Dynamical Systems</em> 2, 1996). On an interval from about 0.278
+          extension of the 3x + 1 problem to the real line” (<em>Dynamics of Continuous, Discrete and Impulsive Systems</em> 2, 1996, 495–509). On an interval from about 0.278
           to 2.446 almost every point is attracted to one of two cycles, the familiar 1 ↔ 2 and a second one near 1.193 ↔ 2.139, and he showed that any other cycle of 3n + 1 on
           the positive integers would be an attracting cycle of f.
         </p>
         <DeepDive title="Letherman, Schleicher and Wood: every integer a critical point" accentColor="blue">
           <p>
-            Simon Letherman, Dierk Schleicher and Reg Wood took the complex route in “On the 3x + 1 problem and holomorphic dynamics” (<em>Experimental Mathematics</em> 8,
+            Simon Letherman, Dierk Schleicher and Reg Wood took the complex route in “The 3n + 1-problem and holomorphic dynamics” (<em>Experimental Mathematics</em> 8,
             1999). They studied a family of entire functions agreeing with T on the integers and having every integer as a critical point; the simplest is
           </p>
           <Formula>f₀(z) = z/2 + (z + ½)·(1 − cos πz)/2 + (1/π)·(½ − cos πz)·sin πz,</Formula>

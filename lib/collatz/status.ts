@@ -7,7 +7,7 @@
  * (arXiv:1909.03562, whose introduction states the Allouche, Korec and Krasikov–Lagarias results);
  * D. Barina, J. Supercomputing 81 (2025) article 810; C. Hercher, J. Integer Sequences 26 (2023)
  * article 23.3.5; the bbchallenge wiki and arXiv:2509.12337; K. Lau, "Explicit positive lower density for the
- * Collatz Conjecture", hexagonmath.org 2610.00249 (v1 14 October 2026), and its Lean formalisation
+ * Collatz Conjecture", Hexagon (hexagonmath.org) 2610.00249 (v1 14 October 2026), and its Lean formalisation
  * at github.com/AxiomMath/CollatzPositiveDensity; L. de Moura, "Postmortem for kernel soundness bug #14576"
  * (1 August 2026). Each card carries its own date because statuses age.
  */
@@ -116,7 +116,7 @@ export const STATUS_CARDS: readonly StatusCard[] = [
     status: 'proved',
     topic: 'cycles',
     date: '1977',
-    source: 'R. P. Steiner, Proc. 7th Manitoba Conf. on Numerical Math. (1977) 553–559',
+    source: 'R. P. Steiner, “A theorem on the Syracuse problem”, Proc. 7th Manitoba Conf. on Numerical Math. and Computing (1977), Congr. Numer. 20 (1978) 553–559',
     summary: 'The only cycle made of one run of odd steps followed by one run of halvings (a 1-cycle) is 1 → 4 → 2 → 1.',
   },
   {
@@ -125,7 +125,7 @@ export const STATUS_CARDS: readonly StatusCard[] = [
     status: 'proved',
     topic: 'cycles',
     date: '2023-03-15',
-    source: 'C. Hercher, J. Integer Sequences 26 (2023) art. 23.3.5; corrigendum 14 June 2026, result unchanged',
+    source: 'C. Hercher, J. Integer Sequences 26 (2023) art. 23.3.5; corrigendum of 14 June 2026 repairs a step in the proof; the main result stands',
     summary: 'A non-trivial cycle needs at least 92 separate runs of rises and falls, extending Simons and de Weger’s m ≤ 68 (Acta Arith. 117, 2005).',
   },
   {
@@ -144,7 +144,7 @@ export const STATUS_CARDS: readonly StatusCard[] = [
     topic: 'logic',
     date: '1972',
     source: 'J. H. Conway, “Unpredictable iterations”, Proc. 1972 Number Theory Conf., Boulder, 49–52',
-    summary: 'No algorithm decides, for every map of the form n ↦ aᵢn + bᵢ on residue classes, whether a given orbit reaches 1. Says nothing about 3n + 1 itself.',
+    summary: 'No algorithm decides, for every map that multiplies n by a fixed rational on each residue class, whether the orbit of a given start reaches a power of 2. Says nothing about 3n + 1 itself.',
   },
   {
     id: 'kurtz-simon',
@@ -198,7 +198,7 @@ export const STATUS_CARDS: readonly StatusCard[] = [
     topic: 'conjecture',
     date: '2026-07-25',
     source: 'L. de Moura, “Postmortem for kernel soundness bug #14576” (1 August 2026); lean4 issue 14576',
-    summary: 'An AI-assisted Lean file claiming the conjecture is false was accepted by Lean’s kernel. It exploited a soundness bug, fixed within days, and is not a valid proof.',
+    summary: 'An AI-assisted Lean file claiming the conjecture is false was accepted by Lean’s kernel. It exploited a soundness bug, fixed the day it was reported (28 July), and is not a valid proof.',
   },
   {
     id: 'positive-density',
@@ -206,9 +206,9 @@ export const STATUS_CARDS: readonly StatusCard[] = [
     status: 'claim',
     topic: 'almost-all',
     date: '2026-10-14',
-    source: 'K. Lau (Axiom Math), “Explicit positive lower density for the Collatz Conjecture”, hexagonmath.org 2610.00249 (v1 14 October 2026); Lean code at github.com/AxiomMath/CollatzPositiveDensity',
+    source: 'K. Lau (Axiom Math), “Explicit positive lower density for the Collatz Conjecture”, Hexagon (hexagonmath.org, an unrefereed repository) 2610.00249 (v1 14 October 2026, v2 21 October); L. Mazur, manuscript of 6 September 2026 (proofatlas.ai); Lean code at github.com/AxiomMath/CollatzPositiveDensity',
     summary:
-      'Claims, with a Lean formalisation produced by Axiom’s AxiomProver system, that a fixed (astronomically small: at least 1/2^(2^(2^163))) proportion of starts reach 1 within about 10.46 ln n steps, refining an independent preprint of September 2026. Unrefereed, and it does not prove the conjecture.',
+      'Claims, with a Lean formalisation produced by Axiom’s AxiomProver system, that a fixed (astronomically small: at least 1/2^(2^(2^163))) proportion of starts reach 1 within about 10.46 ln n steps, making explicit the constants of Lech Mazur’s manuscript of September 2026. Unrefereed, and it does not prove the conjecture.',
   },
 ];
 

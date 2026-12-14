@@ -120,8 +120,8 @@ export default function ThreeNPlusOnePage() {
         </p>
         <DeepDive title="A problem with many names" accentColor="blue">
           <p>
-            The problem is traditionally credited to Lothar Collatz, who studied iterations of this kind in his notebooks in the 1930s; his own later account dates the 3n + 1
-            question to 1937. He described it to Helmut Hasse in 1952, when they were colleagues in Hamburg, and others say he circulated it at the International Congress of
+            The problem is traditionally credited to Lothar Collatz, who studied iterations of this kind in his notebooks in the 1930s. A notebook entry of 1 July 1932 poses a related
+            question, and 1937 is the date usually given for 3n + 1 itself, though Collatz’s own accounts give no exact year. He described it to Helmut Hasse in 1952, when they were colleagues in Hamburg, and others say he circulated it at the International Congress of
             Mathematicians in Cambridge, Massachusetts, in 1950.
           </p>
           <p>

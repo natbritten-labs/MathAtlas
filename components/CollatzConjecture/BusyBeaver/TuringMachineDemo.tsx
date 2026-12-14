@@ -213,7 +213,7 @@ function BigRun({ code, chunk, expectedSteps, expectedOnes }: { code: string; ch
   const span = r.nonBlank().cells.length;
   const done = r.halted;
   const callout = done
-    ? `Halted after ${groupDigits(r.steps)} steps with ${groupDigits(r.ones)} ones, the values ${r.steps === expectedSteps && r.ones === expectedOnes ? 'Heiner Marxen and Jürgen Buntrock found in 1989' : 'expected'}. In 2024 the bbchallenge collaboration proved, with a proof checked in Coq, that no other five-state machine that halts runs longer: BB(5) = 47,176,870. Most of the work was proving that every other machine either halts sooner or never halts; at six states, some of those questions are Collatz-like and open.`
+    ? `Halted after ${groupDigits(r.steps)} steps with ${groupDigits(r.ones)} ones, the values ${r.steps === expectedSteps && r.ones === expectedOnes ? 'Heiner Marxen and Jürgen Buntrock found in 1989 (published 1990)' : 'expected'}. In 2024 the bbchallenge collaboration proved, with a proof checked in Coq, that no other five-state machine that halts runs longer: BB(5) = 47,176,870. Most of the work was proving that every other machine either halts sooner or never halts; at six states, some of those questions are Collatz-like and open.`
     : r.steps === 0
       ? 'The five-state champion. Press Run: it takes 47,176,870 steps, computed here in chunks of about a million between frames.'
       : `${groupDigits(r.steps)} steps so far (${((100 * r.steps) / expectedSteps).toFixed(1)}%), ${groupDigits(r.ones)} ones, state ${STATE_NAMES[r.state]}. The machine builds long blocks of ones and sweeps back and forth over them, which is why the step count is so much larger than the tape.`;

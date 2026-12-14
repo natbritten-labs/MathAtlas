@@ -80,7 +80,7 @@ export default function TheHuntForCyclesPage() {
             If every start up to X₀ is known to reach 1, a cycle avoiding 1 has x<sub>min</sub> &gt; X₀, so N/K is a fraction in a window of width about 1/(3·X₀·ln 2) just above log₂
             3. Fractions with small denominators cannot get that close to an irrational number, so K must be large. Richard Crandall used this in 1978, and Shalom
             Eliahou made it precise in 1993 (Discrete Mathematics 118): with the checks then reaching 2⁴⁰, any non-trivial cycle has at least 17,087,915 elements under T,
-            and its size must have the form 301994a + 17087915b + 85137581c with whole numbers a, b, c and b ≥ 1. Those three numbers are numerators of convergents of log₂
+            and its size must have the form 301994a + 17087915b + 85137581c with whole numbers a, b, c, b ≥ 1 and ac = 0. Those three numbers are numerators of convergents of log₂
             3.
           </p>
         </DeepDive>
@@ -127,16 +127,16 @@ export default function TheHuntForCyclesPage() {
         </Theorem>
         <DeepDive title="From Steiner’s 1-cycles to Hercher’s 91" accentColor="blue">
           <p>
-            Ray Steiner showed in 1977 (Proceedings of the 7th Manitoba Conference on Numerical Mathematics) that the only cycle made of one run of odd steps followed by one
+            Ray Steiner showed in 1977 (Proceedings of the 7th Manitoba Conference on Numerical Mathematics, published in 1978) that the only cycle made of one run of odd steps followed by one
             run of even steps is 1 → 2. For such a cycle the window above is so narrow that N/K must be a convergent of log₂ 3, and Alan Baker’s bounds on linear forms in
             two logarithms cap K from above; checking the convergents in between leaves only the trivial cycle.
           </p>
           <p>
-            John Simons proved the same for 2-cycles in 2004, and Simons and Benne de Weger extended the method to every m ≤ 68 (Acta Arithmetica 117, 2005), then to m ≤
+            John Simons proved the same for 2-cycles (Mathematics of Computation, 2005), and Simons and Benne de Weger extended the method to every m ≤ 68 (Acta Arithmetica 117, 2005), then to m ≤
             75 in a 2010 revision using newer verification bounds. Christian Hercher, in “There are no Collatz m-cycles with m ≤ 91” (Journal of Integer Sequences 26,
             2023, article 23.3.5), sharpened the estimates of how much the 1/x terms can add up to and reached m ≤ 91. The same paper shows that once every start up to 3 ×
             2⁶⁹ is checked, a non-trivial cycle needs more than 1.375 × 10¹¹ odd steps. David Barina’s check passed 3 × 2⁶⁹ (that is 1.5 × 2⁷⁰) in November 2023 and reached
-            2⁷¹ in January 2025, and his paper records the consequence: a non-trivial cycle would have at least 355,504,839,929 steps of 3n + 1.
+            2⁷¹ in January 2025, and his paper records the consequence: a non-trivial cycle would have at least 355,504,839,929 steps of the Collatz map: at least 137,528,045,312 odd steps and 217,976,794,617 halvings.
           </p>
           <p>
             None of this rules out cycles altogether: the window never closes, it only narrows as the checks grow. A proof that there are no non-trivial cycles is still

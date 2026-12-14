@@ -113,7 +113,7 @@ export function SieveDemo() {
         </DemoCallout>
         <DemoNote>
           Cyan: skipped by the 2ᵏ sieve; violet: skipped by the mod 3 sieve; orange: must be run. The blue curve is the share this sieve keeps, built by testing every class exactly for
-          all its members past 2ᵏ; the amber dashed curve is the published count, OEIS A076227, which tests only the leading coefficient (3<sup>f</sup> &lt; 2ʲ for some j ≤ k). They
+          all its members past 2ᵏ; the amber dashed curve is the published count, OEIS A076227 (CC BY-SA 4.0), which tests only the leading coefficient (3<sup>f</sup> &lt; 2ʲ for some j ≤ k). They
           coincide, so the blue curve hides the amber one.
         </DemoNote>
       </DemoControls>
