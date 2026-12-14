@@ -173,7 +173,7 @@ export default function WellOrderingPage() {
           <p>
             The Collatz process, n ↦ n/2 or 3n + 1, has no known measure. The conjecture that it always reaches 1 was posed by Lothar Collatz in 1937 and is open. Computer
             checks have verified it for every start up to enormous bounds, and Terence Tao proved in 2019 that almost every start reaches values that are almost bounded, but
-            a check is not a proof, and a measure would be. Whether a program halts cannot be decided in general, which is why termination proofs need ideas like these;
+            a check is not a proof, and a measure would be; the whole story is in <ModuleLink href="/collatz-conjecture">The Collatz Conjecture</ModuleLink>. Whether a program halts cannot be decided in general, which is why termination proofs need ideas like these;
             see <ModuleLink href="/computational-complexity">Computational Complexity</ModuleLink>.
           </p>
         </DeepDive>
