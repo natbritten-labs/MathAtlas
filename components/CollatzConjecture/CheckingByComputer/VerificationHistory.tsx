@@ -82,7 +82,7 @@ export function VerificationHistory() {
             const narrow = w < 480;
             return (
               <>
-                <Axes box={box} x={x} y={y} xTicks={narrow ? [1980, 2000, 2020] : [1970, 1980, 1990, 2000, 2010, 2020, 2030]} yTicks={[20, 40, 60, 80]} formatX={(v) => String(v)} formatY={(v) => `2${superscript(v)}`} xLabel="year" />
+                <Axes box={box} x={x} y={y} xTicks={narrow ? [1980, 2000, 2020] : [1980, 1990, 2000, 2010, 2020, 2030]} yTicks={[20, 40, 60, 80]} formatX={(v) => String(v)} formatY={(v) => `2${superscript(v)}`} xLabel="year" />
                 <line x1={box.left} x2={box.right} y1={y(target)} y2={y(target)} stroke={INK.highlight} strokeDasharray="4 3" />
                 <text x={box.left + 4} y={y(target) - 4} fontSize={FONT.tick} fill={INK.highlight}>
                   your target 2{superscript(target)}

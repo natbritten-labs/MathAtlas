@@ -6,7 +6,7 @@ import { qnPlusC, runOrbit } from '@/lib/collatz/generalised';
 import { logBig } from '@/lib/collatz/core';
 import { parseStart, shortNumber } from '@/lib/collatz/input';
 import { NumberField } from '../shared/NumberField';
-import { Axes, PixelSvg, linear, niceTicks, pathThrough, superscript } from '../shared/chart';
+import { Axes, PixelSvg, linear, niceTicks, pathThrough, superscript, WRAP_STAT } from '../shared/chart';
 import { INK } from '../shared/palette';
 
 /**
@@ -107,7 +107,7 @@ export function RuleExplorer() {
         {orbit && (
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             <DemoStat value={orbit.values.length - 1} label="Steps run" />
-            <DemoStat value={shortNumber(orbit.peak, 12)} label="Highest value" />
+            <DemoStat value={shortNumber(orbit.peak, 12)} label="Highest value" className={WRAP_STAT} />
             <DemoStat value={orbit.outcome === 'cycle' ? (cycle && cycle.min === BigInt(1) ? 'reaches 1' : 'other cycle') : orbit.outcome === 'escaped' ? 'passed the cap' : 'no verdict'} label="Outcome" alarming={orbit.outcome !== 'cycle' || (cycle !== null && cycle.min !== BigInt(1))} />
           </div>
         )}

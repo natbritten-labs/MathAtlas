@@ -6,7 +6,7 @@ import { parseStart, shortNumber } from '@/lib/collatz/input';
 import { BENFORD, CHI2_8_CRITICAL, benfordDistance, chiSquared, digitCounts, discrepancy, mantissa, shortcutOrbit } from '@/lib/collatz/benford';
 import { orbit } from '@/lib/collatz/core';
 import { NumberField } from '../shared/NumberField';
-import { Axes, FONT, PixelSvg, linear, niceTicks } from '../shared/chart';
+import { Axes, FONT, PixelSvg, linear, niceTicks, WRAP_STAT } from '../shared/chart';
 import { INK } from '../shared/palette';
 
 /**
@@ -105,7 +105,7 @@ export function LeadingDigits() {
           <DemoStat value={data ? data.count : '—'} label="Values counted" />
           <DemoStat value={data ? data.chi2.toFixed(1) : '—'} label={`Chi-squared (5% threshold ${CHI2_8_CRITICAL})`} tone={data && data.chi2 < CHI2_8_CRITICAL ? 'emerald' : 'amber'} />
           <DemoStat value={data ? data.tv.toFixed(3) : '—'} label="Distance from Benford" />
-          <DemoStat value={parsed.ok ? shortNumber(parsed.value, 12) : '—'} label="Start" />
+          <DemoStat value={parsed.ok ? shortNumber(parsed.value, 12) : '—'} label="Start" className={WRAP_STAT} />
         </div>
         <DemoCallout tone={tone}>{callout}</DemoCallout>
         <DemoNote>

@@ -108,7 +108,7 @@ export function TreeGrower() {
                         strokeWidth={1.4}
                       />
                       {showLabel && (
-                        <text x={px(nd.x)} y={py(nd.depth) - 5} fontSize={FONT.tick} fill={onPath.has(i) ? INK.highlight : INK.text} textAnchor="middle">
+                        <text x={px(nd.x)} y={py(nd.depth) - 5} fontSize={FONT.tick} fill={onPath.has(i) ? INK.highlight : INK.text} textAnchor="middle" stroke={INK.background} strokeWidth={3} strokeLinejoin="round" paintOrder="stroke">
                           {nd.value}
                         </text>
                       )}

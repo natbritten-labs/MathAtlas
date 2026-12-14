@@ -30,6 +30,9 @@ export interface FlightMark {
   label?: string;
 }
 
+/** A dark outline behind a label so it stays legible where it crosses the flight. */
+const HALO = { stroke: INK.background, strokeWidth: 3, strokeLinejoin: 'round' as const, paintOrder: 'stroke' };
+
 /** Integer powers of ten covering 0..maxLog, about four of them. */
 function logTicks(maxLog: number): number[] {
   const top = Math.max(1, Math.ceil(maxLog));
@@ -77,15 +80,10 @@ export function FlightChart({
         const y = linear(0, yTop, box.bottom, box.top);
         return (
           <>
-            <Axes box={box} x={x} y={y} xTicks={niceTicks(0, steps, w < 420 ? 4 : 6)} yTicks={yTicks} xLabel={xLabel} yLabel={yLabel} formatX={xFormat} formatY={powerLabel} />
+            <Axes box={box} x={x} y={y} xTicks={niceTicks(0, steps, w < 420 ? 4 : 6)} yTicks={yTicks} xLabel={xLabel} formatX={xFormat} formatY={powerLabel} />
             {hLines.map((l, i) => (
               <g key={`h${i}`}>
                 <line x1={box.left} x2={box.right} y1={y(l.log)} y2={y(l.log)} stroke={l.colour} strokeDasharray="5 4" strokeWidth={1.2} />
-                {l.label && (
-                  <text x={box.right - 4} y={y(l.log) - 4} textAnchor="end" fontSize={FONT.tick} fill={l.colour}>
-                    {l.label}
-                  </text>
-                )}
               </g>
             ))}
             {series.map((s, i) => {
@@ -119,13 +117,26 @@ export function FlightChart({
                 <g key={`m${i}`}>
                   <circle cx={mx} cy={my} r={4} fill={m.colour} stroke={INK.background} strokeWidth={1.5} />
                   {m.label && (
-                    <text x={mx + (right ? -7 : 7)} y={Math.max(box.top + 10, my - 6)} textAnchor={right ? 'end' : 'start'} fontSize={FONT.tick} fill={m.colour}>
+                    <text x={mx + (right ? -7 : 7)} y={Math.max(box.top + 10, my - 6)} textAnchor={right ? 'end' : 'start'} fontSize={FONT.tick} fill={m.colour} {...HALO}>
                       {m.label}
                     </text>
                   )}
                 </g>
               );
             })}
+            {/* Labels go last, with a halo so the flight cannot hide them; line labels sit below their line. */}
+            {yLabel && (
+              <text x={box.left + 4} y={box.top + 12} fontSize={FONT.label} fill={INK.text} {...HALO}>
+                {yLabel}
+              </text>
+            )}
+            {hLines.map((l, i) =>
+              l.label ? (
+                <text key={`hl${i}`} x={box.right - 4} y={Math.min(box.bottom - 4, y(l.log) + 13)} textAnchor="end" fontSize={FONT.tick} fill={l.colour} {...HALO}>
+                  {l.label}
+                </text>
+              ) : null,
+            )}
           </>
         );
       }}

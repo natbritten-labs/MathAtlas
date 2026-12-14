@@ -5,7 +5,7 @@ import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider
 import { parseStart, shortNumber } from '@/lib/collatz/input';
 import { meanVariance, orbitValuations, pairTable, totalVariation, valuationTable, valuationsOfOddRange } from '@/lib/collatz/syracuse';
 import { NumberField } from '../shared/NumberField';
-import { Axes, FONT, PixelSvg, linear, niceTicks } from '../shared/chart';
+import { Axes, FONT, PixelSvg, linear, niceTicks, WRAP_STAT } from '../shared/chart';
 import { INK } from '../shared/palette';
 
 /**
@@ -167,7 +167,7 @@ export function SyracuseValuations() {
           <DemoStat value={n} label={source === 'orbit' ? 'Syracuse steps to 1' : 'Odd numbers'} />
           <DemoStat value={stats ? stats.mean.toFixed(3) : '—'} label="Mean a (model: 2)" />
           <DemoStat value={stats ? stats.tv.toFixed(3) : '—'} label="Distance from Geom(2)" tone="fuchsia" />
-          <DemoStat value={parsed.ok ? shortNumber(parsed.value, 12) : '—'} label="Start" />
+          <DemoStat value={parsed.ok ? shortNumber(parsed.value, 12) : '—'} label="Start" className={WRAP_STAT} />
         </div>
         {source === 'orbit' && data && !data.reachedOne && <DemoNote>Stopped after {ORBIT_CAP.toLocaleString('en-US')} Syracuse steps.</DemoNote>}
         <DemoCallout tone={tone}>{callout}</DemoCallout>

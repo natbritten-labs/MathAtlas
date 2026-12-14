@@ -116,7 +116,7 @@ function SmallRun({ code, note }: { code: string; note: string }) {
   const callout = halted
     ? `Halted after ${last} steps with ${ones} ones on the tape. ${note} No machine with this many states that halts runs longer; proving that means showing every other machine either halts sooner or never halts.`
     : t === 0
-      ? `A blank tape and the head (yellow outline) in state A. Each step reads the cell under the head, writes, moves one cell and changes state, following the highlighted entry of the table. Step through or play.`
+      ? `A blank tape and the head (yellow outline) in state A. Each step reads the cell under the head, writes, moves one cell and changes state, following the highlighted entry of the table. The faint pattern is the whole run to come. Step through or play.`
       : `Step ${t} of ${last}: state ${STATE_NAMES[row.state]}, ${ones} ones so far. Time runs down the diagram; each row is the tape after one more step.`;
 
   return (
@@ -136,6 +136,17 @@ function SmallRun({ code, note }: { code: string; note: string }) {
             const x0 = (w - cols * cell) / 2;
             return (
               <>
+                {/* The whole run, faint, so the diagram has its shape before Play; revealed rows draw over it. */}
+                <rect x={x0 - 1} y={3} width={cols * cell + 2} height={rows.length * cell + 2} fill="none" stroke={INK.grid} strokeWidth={1} />
+                <g opacity={0.22}>
+                  {rows.slice(t + 1).map((r, kk) => {
+                    const k = t + 1 + kk;
+                    return Array.from({ length: cols }, (_, j) => {
+                      const i = lo + j;
+                      return symbolAt(r, i) ? <rect key={`${k}-${j}`} x={x0 + j * cell} y={4 + k * cell} width={cell - (cell > 4 ? 1 : 0)} height={cell - (cell > 4 ? 1 : 0)} fill={INK.orbit} /> : null;
+                    });
+                  })}
+                </g>
                 {rows.slice(0, t + 1).map((r, k) => (
                   <g key={k}>
                     {Array.from({ length: cols }, (_, j) => {

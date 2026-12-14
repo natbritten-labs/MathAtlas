@@ -79,7 +79,7 @@ export function DensityDemo() {
                   formatY={view === 'share' ? (v) => `${v * 100}%` : (v) => `10${superscript(v)}`}
                 />
                 {view === 'share' && (
-                  <text x={b.right - 4} y={b.bottom - 8} textAnchor="end" fontSize={FONT.label} fill={INK.text}>
+                  <text x={b.right - 4} y={b.bottom - 8} textAnchor="end" fontSize={FONT.label} fill={INK.text} stroke={INK.background} strokeWidth={3} strokeLinejoin="round" paintOrder="stroke">
                     share forced down, F(k)
                   </text>
                 )}

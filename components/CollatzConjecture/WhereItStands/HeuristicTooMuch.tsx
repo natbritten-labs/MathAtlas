@@ -50,7 +50,7 @@ export function HeuristicTooMuch({ limits = LIMITS }: { limits?: readonly number
   return (
     <DemoFrame>
       <div ref={box} className="space-y-3 p-3" style={{ background: INK.background, color: INK.text }}>
-        <PixelSvg height={Math.max(90, 34 + groups.length * 30)} label={`Where the starts up to ${census.n} end under ${spec.label}: one bar per cycle found, and one for starts that escaped.`}>
+        <PixelSvg height={Math.max(60, 14 + groups.length * 30)} label={`Where the starts up to ${census.n} end under ${spec.label}: one bar per cycle found, and one for starts that escaped.`}>
           {(w) => {
             const left = 8;
             const right = w - 60;

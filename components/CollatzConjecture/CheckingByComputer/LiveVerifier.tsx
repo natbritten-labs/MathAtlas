@@ -4,7 +4,7 @@ import React, { useRef, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { advanceVerify, covered, startVerify, type VerifyMode, type VerifyState } from '@/lib/collatz/verify';
 import { shortNumber } from '@/lib/collatz/input';
-import { FONT, PixelSvg, linear, useLoop } from '../shared/chart';
+import { FONT, PixelSvg, linear, useLoop, WRAP_STAT } from '../shared/chart';
 import { INK } from '../shared/palette';
 
 /**
@@ -109,13 +109,23 @@ export function LiveVerifier() {
                 {(['full', 'drop', 'sieve'] as const).map((m, i) => {
                   const r = rates[m] ?? 0;
                   const y = 14 + i * 30;
+                  const barW = r > 1 ? Math.max(1, x(Math.log10(r)) - left) : 0;
+                  // A long bar leaves no room after it: write its value inside, at the end.
+                  const inside = left + barW > w - 80;
                   return (
                     <g key={m}>
                       <text x={4} y={y + 14} fontSize={FONT.label} fill={INK.text}>
                         {MODES.find((o) => o.value === m)!.label}
                       </text>
-                      <rect x={left} y={y} width={r > 1 ? Math.max(1, x(Math.log10(r)) - left) : 0} height={20} fill={MODE_COLOUR[m]} fillOpacity={0.85} rx={3} />
-                      <text x={left + 4 + (r > 1 ? Math.max(1, x(Math.log10(r)) - left) : 0)} y={y + 14} fontSize={FONT.tick} fill={INK.dim}>
+                      <rect x={left} y={y} width={barW} height={20} fill={MODE_COLOUR[m]} fillOpacity={0.85} rx={3} />
+                      <text
+                        x={inside ? left + barW - 4 : left + 4 + barW}
+                        y={y + 14}
+                        textAnchor={inside ? 'end' : 'start'}
+                        fontSize={FONT.tick}
+                        fill={inside ? INK.background : INK.dim}
+                        fontWeight={inside ? 600 : undefined}
+                      >
                         {r > 0 ? `${shortNumber(Math.round(r))}/s` : 'not measured'}
                       </text>
                     </g>
@@ -128,11 +138,11 @@ export function LiveVerifier() {
             );
           }}
         </PixelSvg>
-        <div className="grid grid-cols-1 gap-3 text-xs min-[420px]:grid-cols-2 sm:grid-cols-4">
-          <DemoStat value={shortNumber(s.frontier, 16)} label="Everything below is done" />
-          <DemoStat value={shortNumber(covered(s))} label="Starts accounted for" />
+        <div className="grid grid-cols-2 gap-3 text-xs sm:grid-cols-4">
+          <DemoStat value={shortNumber(s.frontier, 16)} label="Everything below is done" className={WRAP_STAT} />
+          <DemoStat value={shortNumber(covered(s))} label="Starts accounted for" className={WRAP_STAT} />
           <DemoStat value={rate > 0 ? `${shortNumber(Math.round(rate))}/s` : '—'} label="Speed now" tone="emerald" />
-          <DemoStat value={shortNumber(s.peak, 12)} label="Highest value met" />
+          <DemoStat value={shortNumber(s.peak, 16)} label="Highest value met" className={WRAP_STAT} />
         </div>
       </div>
       <DemoControls>

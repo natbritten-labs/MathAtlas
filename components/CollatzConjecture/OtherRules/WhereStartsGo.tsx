@@ -46,7 +46,8 @@ export function WhereStartsGo() {
   else if (rule === '5n+1')
     callout = `Under 5n + 1, ${share(census.escaped).toFixed(1)}% of starts climb past 10¹² (rose) and the rest fall into the cycles through ${cycles.map((c) => c.cy.min).join(', ')}. Stochastic models (Kontorovich and Lagarias, 2010) predict that almost every orbit of 5n + 1 escapes to infinity, yet not one orbit has been proved to.`;
   else callout = `Under 7n + 1 the typical factor per odd step is 7/4, and ${share(census.escaped).toFixed(1)}% of starts escape past 10¹². Only a few fall back into cycles.`;
-  if (running) callout += ' (Still running.)';
+  if (done === 0) callout = `Classifying the starts 1 to ${N.toLocaleString('en-US')} under ${LABEL[rule]}; the census runs while this demo is on screen.`;
+  else if (running) callout += ' (Still running.)';
 
   return (
     <DemoFrame>

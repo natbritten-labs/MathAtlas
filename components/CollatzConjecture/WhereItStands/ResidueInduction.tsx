@@ -49,12 +49,15 @@ export function ResidueInduction() {
             const pts = COUNTS.map((c) => [x(c.k), y(Math.log10(c.share))] as [number, number]);
             return (
               <>
-                <Axes box={b} x={x} y={y} xTicks={[1, 10, 20, 30, 40, 50, 60]} yTicks={[-3, -2, -1, 0]} formatY={(v) => ['0.1%', '1%', '10%', '100%'][v + 3]} xLabel="k" yLabel="unsettled share" />
+                <Axes box={b} x={x} y={y} xTicks={[1, 10, 20, 30, 40, 50, 60]} yTicks={[-3, -2, -1, 0]} formatY={(v) => ['0.1%', '1%', '10%', '100%'][v + 3]} xLabel="k" />
                 <path d={pathThrough(pts)} stroke={INK.orbit} strokeWidth={2} fill="none" />
                 <line x1={x(k)} x2={x(k)} y1={b.top} y2={b.bottom} stroke={INK.highlight} strokeDasharray="4 3" />
                 <circle cx={x(k)} cy={y(Math.log10(share))} r={4.5} fill={INK.highlight} />
                 <text x={Math.min(b.right - 4, x(k) + 6)} y={y(Math.log10(share)) - 8} textAnchor={x(k) > b.right - 80 ? 'end' : 'start'} fontSize={FONT.tick} fill={INK.highlight}>
                   {(100 * share).toPrecision(2)}%
+                </text>
+                <text x={b.left + 4} y={b.top + 12} fontSize={FONT.label} fill={INK.text} stroke={INK.background} strokeWidth={3} strokeLinejoin="round" paintOrder="stroke">
+                  unsettled share
                 </text>
               </>
             );

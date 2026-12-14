@@ -80,7 +80,7 @@ export function StoppingTimes({ histN = HIST_N }: { histN?: number }) {
             const b = { left: 44, right: w - 8, top: 12, bottom: h - 34 };
             const show = bars.slice(0, w < 420 ? 10 : 14);
             const x = linear(0, show.length, b.left, b.right);
-            const y = linear(0, 0.55, b.bottom, b.top);
+            const y = linear(0, 0.64, b.bottom, b.top);
             const bw = (b.right - b.left) / Math.max(1, show.length);
             return (
               <>

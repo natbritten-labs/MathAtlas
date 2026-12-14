@@ -84,7 +84,7 @@ function CountView({ countTo }: { countTo: number }) {
                   x={x}
                   y={y}
                   xTicks={Array.from({ length: decades }, (_, i) => i + 1).filter((t) => w > 420 || t % 2 === 1)}
-                  yTicks={niceTicks(0, 1, 4)}
+                  yTicks={niceTicks(0, 1, 4).filter((t) => t > 0)}
                   formatX={(t) => `10${superscript(t)}`}
                   xLabel="counted up to x"
                   yLabel="share of [1, x]"

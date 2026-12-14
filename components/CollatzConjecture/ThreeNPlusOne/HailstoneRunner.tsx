@@ -4,7 +4,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { ONE, log10Big, orbit } from '@/lib/collatz/core';
 import { parseStart, shortNumber } from '@/lib/collatz/input';
-import { useLoop } from '../shared/chart';
+import { useLoop, WRAP_STAT } from '../shared/chart';
 import { NumberField } from '../shared/NumberField';
 import { INK } from '../shared/palette';
 import { FlightChart } from './FlightChart';
@@ -150,7 +150,7 @@ export function HailstoneRunner() {
         <LabeledSlider label="Run speed (steps per second)" value={speed} min={2} max={400} step={2} onValueChange={setSpeed} />
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <DemoStat value={flight ? (flight.o.reachedOne ? total : `> ${MAX_STEPS}`) : '—'} label="Steps to reach 1" />
-          <DemoStat value={flight ? shortNumber(flight.o.peak, 10) : '—'} label="Highest point" />
+          <DemoStat value={flight ? shortNumber(flight.o.peak, 10) : '—'} label="Highest point" className={WRAP_STAT} />
           <DemoStat value={flight ? flight.o.oddSteps : '—'} label="Odd steps (3n + 1)" />
         </div>
         <DemoCallout tone={tone}>{callout}</DemoCallout>

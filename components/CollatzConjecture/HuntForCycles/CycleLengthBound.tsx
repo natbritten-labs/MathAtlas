@@ -77,14 +77,14 @@ export function CycleLengthBound() {
                   return (
                     <g key={m.k}>
                       <circle cx={x(m.k)} cy={y(c.log10)} r={4} fill={INK.data} />
-                      <text x={x(m.k) + 6} y={y(c.log10) + (m.k === 40 ? 16 : -8)} fontSize={FONT.tick} fill={INK.data}>
+                      <text x={x(m.k) + (m.k === 40 ? 6 : -6)} y={y(c.log10) + (m.k === 40 ? 16 : -8)} textAnchor={m.k === 40 ? 'start' : 'end'} fontSize={FONT.tick} fill={INK.data} stroke={INK.background} strokeWidth={3} strokeLinejoin="round" paintOrder="stroke">
                         {m.label}
                       </text>
                     </g>
                   );
                 })}
                 {here && <circle cx={x(k)} cy={y(here.log10)} r={5} fill="none" stroke={INK.highlight} strokeWidth={2} />}
-                <text x={box.left + 4} y={box.top + 12} fontSize={FONT.label} fill={INK.text}>
+                <text x={box.left + 4} y={box.top + 12} fontSize={FONT.label} fill={INK.text} stroke={INK.background} strokeWidth={3} strokeLinejoin="round" paintOrder="stroke">
                   shortest possible cycle (steps of 3n + 1)
                 </text>
               </>

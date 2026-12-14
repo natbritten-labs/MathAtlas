@@ -13,6 +13,12 @@ import { INK } from './palette';
 /** Chart text sizes in CSS pixels. */
 export const FONT = { tick: 11, label: 12, title: 13 } as const;
 
+/**
+ * className for a DemoStat whose value can be a long number: the value wraps (breaking anywhere
+ * if it must) instead of being cut short with an ellipsis.
+ */
+export const WRAP_STAT = '[&>div:first-child]:whitespace-normal [&>div:first-child]:[overflow-wrap:anywhere]';
+
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 /** The rendered width of an element, updated on resize. `fallback` is used before measuring. */

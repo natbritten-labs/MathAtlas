@@ -66,7 +66,7 @@ export function ContinuedFraction() {
             const maxQ = Math.max(2, ...pts.map((g) => g.log10Q));
             const minGap = Math.min(-1, ...pts.map((g) => g.log10Gap));
             const x = linear(0, maxQ, box.left, box.right);
-            const y = linear(0.5, minGap, box.top, box.bottom);
+            const y = linear(0.5, minGap * 1.06 - 0.5, box.top, box.bottom);
             return (
               <>
                 <Axes
@@ -80,12 +80,12 @@ export function ContinuedFraction() {
                   xLabel="denominator q"
                 />
                 <line x1={x(0)} y1={y(0)} x2={x(maxQ)} y2={y(-maxQ)} stroke={INK.model} strokeDasharray="4 3" />
-                <text x={x(maxQ * 0.45)} y={y(-maxQ * 0.45) - 6} fontSize={FONT.tick} fill={INK.model}>
-                  1/q
-                </text>
                 {pts.map((g) => (
                   <circle key={g.k} cx={x(g.log10Q)} cy={y(g.log10Gap)} r={3} fill={g.above ? INK.odd : INK.even} />
                 ))}
+                <text x={x(maxQ * 0.45) + 8} y={y(-maxQ * 0.45) - 12} fontSize={FONT.tick} fill={INK.model} stroke={INK.background} strokeWidth={3} strokeLinejoin="round" paintOrder="stroke">
+                  1/q
+                </text>
               </>
             );
           }}
