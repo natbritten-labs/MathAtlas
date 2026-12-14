@@ -63,12 +63,12 @@ export default function BeyondTheIntegersPage() {
               The Hunt for Cycles
             </Link>
             , read the other way round: instead of asking which patterns give a whole number, accept every answer. A fraction p/q stays a fraction with the same denominator
-            under T, because T(p/q) = T_q(p)/q with T_q(p) = p/2 or (3p + q)/2. So the cycles with denominator q are the integer cycles of the map T_q, the census above.
+            under T, because T(p/q) = T<sub>q</sub>(p)/q with T<sub>q</sub>(p) = p/2 or (3p + q)/2. So the cycles with denominator q are the integer cycles of the map T<sub>q</sub>, the census above.
           </p>
           <p>
-            Jeffrey Lagarias studied these maps in “The set of rational cycles for the 3x + 1 problem” (<em>Acta Arithmetica</em> 56, 1990). He conjectured that every T_q, for q
-            coprime to 6, has a cycle of numerators sharing no factor with q, which is a genuinely new rational cycle. He proved that infinitely many q have at least q^(1 − ε)
-            such cycles of period at most log q, and that infinitely many q have none of period shorter than q^(1/3). Rational cycles are plentiful, and the positive
+            Jeffrey Lagarias studied these maps in “The set of rational cycles for the 3x + 1 problem” (<em>Acta Arithmetica</em> 56, 1990). He conjectured that every T<sub>q</sub>, for q
+            coprime to 6, has a cycle of numerators sharing no factor with q, which is a genuinely new rational cycle. He proved that infinitely many q have at least q<sup>1 − ε</sup>{' '}
+            such cycles of period at most log q, and that infinitely many q have none of period shorter than q<sup>1/3</sup>. Rational cycles are plentiful, and the positive
             integers, with their single known cycle, are the exception.
           </p>
         </DeepDive>

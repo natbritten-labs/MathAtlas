@@ -52,14 +52,14 @@ export default function TheHuntForCyclesPage() {
           name="the cycle equation"
           statement={
             <>
-              Let a pattern of N steps of T have K odd steps, at positions j₁ &lt; j₂ &lt; … &lt; j_K. The orbit of n follows the pattern and returns to n exactly when
-              n·(2ᴺ − 3ᴷ) = S, where S = Σᵢ 3^(K−i)·2^(jᵢ). In particular a cycle of positive integers needs 2ᴺ &gt; 3ᴷ.
+              Let a pattern of N steps of T have K odd steps, at positions j₁ &lt; j₂ &lt; … &lt; j<sub>K</sub>. The orbit of n follows the pattern and returns to n exactly when
+              n·(2ᴺ − 3ᴷ) = S, where S = Σᵢ 3<sup>K−i</sup>·2<sup>jᵢ</sup>. In particular a cycle of positive integers needs 2ᴺ &gt; 3ᴷ.
             </>
           }
         >
           <p>
-            One step multiplies by 1/2 or 3/2 and, on an odd step, adds 1/2. After j steps the value is therefore (3^f·n + S_j)/2ʲ, where f counts the odd steps so far
-            and S_j is a whole number: an even step leaves S_j alone, and an odd step at position j replaces S_j by 3·S_j + 2ʲ. After all N steps,
+            One step multiplies by 1/2 or 3/2 and, on an odd step, adds 1/2. After j steps the value is therefore (3<sup>f</sup>·n + S<sub>j</sub>)/2ʲ, where f counts the odd steps so far
+            and S<sub>j</sub> is a whole number: an even step leaves S<sub>j</sub> alone, and an odd step at position j replaces S<sub>j</sub> by 3·S<sub>j</sub> + 2ʲ. After all N steps,
           </p>
           <Formula>Tᴺ(n) = (3ᴷ·n + S)/2ᴺ.</Formula>
           <p>
@@ -73,11 +73,11 @@ export default function TheHuntForCyclesPage() {
           </p>
           <Formula>2ᴺ = ∏ over odd x in the cycle of (3 + 1/x).</Formula>
           <p>
-            Each factor lies between 3 and 3 + 1/x_min, where x_min is the smallest number in the cycle. Taking logarithms base 2 and dividing by K,
+            Each factor lies between 3 and 3 + 1/x<sub>min</sub>, where x<sub>min</sub> is the smallest number in the cycle. Taking logarithms base 2 and dividing by K,
           </p>
-          <Formula>log₂ 3 &lt; N/K &lt; log₂ 3 + log₂(1 + 1/(3·x_min)).</Formula>
+          <Formula>log₂ 3 &lt; N/K &lt; log₂ 3 + log₂(1 + 1/(3·x<sub>min</sub>)).</Formula>
           <p>
-            If every start up to X₀ is known to reach 1, a cycle avoiding 1 has x_min &gt; X₀, so N/K is a fraction in a window of width about 1/(3·X₀·ln 2) just above log₂
+            If every start up to X₀ is known to reach 1, a cycle avoiding 1 has x<sub>min</sub> &gt; X₀, so N/K is a fraction in a window of width about 1/(3·X₀·ln 2) just above log₂
             3. Fractions with small denominators cannot get that close to an irrational number, so K must be large. Richard Crandall used this in 1978, and Shalom
             Eliahou made it precise in 1993 (Discrete Mathematics 118): with the checks then reaching 2⁴⁰, any non-trivial cycle has at least 17,087,915 elements under T,
             and its size must have the form 301994a + 17087915b + 85137581c with whole numbers a, b, c and b ≥ 1. Those three numbers are numerators of convergents of log₂
@@ -92,7 +92,7 @@ export default function TheHuntForCyclesPage() {
           theme="blue"
           description={
             <p>
-              The best fractions p/q for log₂ 3 are its convergents, read from the continued fraction. Each one is a pair of powers 2ᵖ and 3^q closer than any with a
+              The best fractions p/q for log₂ 3 are its convergents, read from the continued fraction. Each one is a pair of powers 2ᵖ and 3<sup>q</sup> closer than any with a
               smaller q. Raise the precision and the page computes more of them, exactly.
             </p>
           }

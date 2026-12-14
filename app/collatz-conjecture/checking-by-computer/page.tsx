@@ -50,18 +50,18 @@ export default function CheckingByComputerPage() {
           name="the 2ᵏ sieve"
           statement={
             <>
-              Let n = r + 2ᵏm with 0 ≤ r &lt; 2ᵏ. For j ≤ k, Tʲ(n) = Tʲ(r) + 3^f·2^(k−j)·m, where f is the number of odd values among r, T(r), …, T^(j−1)(r). So if 3^f &lt;
-              2ʲ and Tʲ(r) − r &lt; 2^(k−j)·(2ʲ − 3^f), then Tʲ(n) &lt; n for every n ≡ r (mod 2ᵏ) with n ≥ 2ᵏ.
+              Let n = r + 2ᵏm with 0 ≤ r &lt; 2ᵏ. For j ≤ k, Tʲ(n) = Tʲ(r) + 3<sup>f</sup>·2<sup>k−j</sup>·m, where f is the number of odd values among r, T(r), …, T<sup>j−1</sup>(r). So if 3<sup>f</sup> &lt;
+              2ʲ and Tʲ(r) − r &lt; 2<sup>k−j</sup>·(2ʲ − 3<sup>f</sup>), then Tʲ(n) &lt; n for every n ≡ r (mod 2ᵏ) with n ≥ 2ᵏ.
             </>
           }
         >
           <p>
-            Induction on j. For j = 0 there is nothing to prove. Suppose Tʲ(n) = Tʲ(r) + 3^f·2^(k−j)·m with j &lt; k. The added term is even, because k − j ≥ 1, so Tʲ(n) and
-            Tʲ(r) have the same parity and T takes the same branch on both. If they are even, halving both halves the added term to 3^f·2^(k−j−1)·m. If odd, (3x + 1)/2
-            multiplies it by 3/2, giving 3^(f+1)·2^(k−j−1)·m, and f goes up by one. Either way the formula holds for j + 1.
+            Induction on j. For j = 0 there is nothing to prove. Suppose Tʲ(n) = Tʲ(r) + 3<sup>f</sup>·2<sup>k−j</sup>·m with j &lt; k. The added term is even, because k − j ≥ 1, so Tʲ(n) and
+            Tʲ(r) have the same parity and T takes the same branch on both. If they are even, halving both halves the added term to 3<sup>f</sup>·2<sup>k−j−1</sup>·m. If odd, (3x + 1)/2
+            multiplies it by 3/2, giving 3<sup>f+1</sup>·2<sup>k−j−1</sup>·m, and f goes up by one. Either way the formula holds for j + 1.
           </p>
           <p>For the drop, subtract n = r + 2ᵏm:</p>
-          <Formula>Tʲ(n) − n = (Tʲ(r) − r) − m·2^(k−j)·(2ʲ − 3^f),</Formula>
+          <Formula>Tʲ(n) − n = (Tʲ(r) − r) − m·2<sup>k−j</sup>·(2ʲ − 3<sup>f</sup>),</Formula>
           <p>which is negative for every m ≥ 1 under the two conditions, since the subtracted term only grows with m.</p>
         </TheoremProof>
       </section>

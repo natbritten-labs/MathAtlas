@@ -16,7 +16,7 @@
 
 import { ONE } from './core';
 
-export interface Fraction {
+interface Fraction {
   num: bigint;
   den: bigint;
 }

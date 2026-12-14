@@ -116,7 +116,7 @@ export default function ParityVectorsPage() {
         <DeepDive title="Coefficient stopping time and Terras’s conjecture" accentColor="blue">
           <p>
             Terras defined the coefficient stopping time τ(n) as the first j with 3ᵐ &lt; 2ʲ. Before that step the coefficient is above 1 and ρ ≥ 0, so Tʲ(n) &gt; n: the orbit
-            cannot have dropped yet. At step τ(n) the orbit drops for every n in its residue class mod 2^τ(n) except finitely many small ones. 3ᵐ &lt; 2ʲ means that fewer than 1/log₂ 3 ≈ 63% of the first j
+            cannot have dropped yet. At step τ(n) the orbit drops for every n in its residue class mod 2<sup>τ(n)</sup> except finitely many small ones. 3ᵐ &lt; 2ʲ means that fewer than 1/log₂ 3 ≈ 63% of the first j
             entries are odd. A random string of coin flips eventually gets there, because the average share is ½, so the share of residue classes still waiting shrinks to 0. That is
             the density theorem.
           </p>

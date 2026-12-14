@@ -84,7 +84,7 @@ export function FractranInterpreter() {
           />
         </label>
         <label className="block text-xs" style={{ color: INK.dim }}>
-          Input n (for example 2^5 3^4)
+          Input n (for example <code>2^5 3^4</code>)
           <input
             className="mt-1 w-full rounded-md border bg-background px-2 py-1 font-mono text-sm text-foreground"
             value={inputText}
@@ -110,7 +110,7 @@ export function FractranInterpreter() {
         {D !== null && parsedProgram.ok && (
           <p className="text-xs [overflow-wrap:anywhere]" style={{ color: INK.dim }}>
             As a generalised Collatz map: write D = {shortNumber(D, 20)}, the least common multiple of the denominators. Whether a fraction p/q gives a whole number
-            depends only on n mod D, so the program is the map g(n) = (p_r/q_r)·n on each class r mod D, halting on classes where no fraction applies.
+            depends only on n mod D, so the program is the map g(n) = (p<sub>r</sub>/q<sub>r</sub>)·n on each class r mod D, halting on classes where no fraction applies.
           </p>
         )}
       </div>

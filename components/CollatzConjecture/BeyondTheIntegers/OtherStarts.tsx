@@ -134,7 +134,7 @@ export function OtherStarts() {
         </div>
         <DemoCallout>{callout}</DemoCallout>
         <DemoNote>
-          A fraction p/q with q odd is run as T(p/q) = T_q(p)/q, with T_q(p) = p/2 for even p and (3p + q)/2 for odd p. Rose marks the cycle; orange and cyan the odd
+          A fraction p/q with q odd is run as T(p/q) = T<sub>q</sub>(p)/q, with T<sub>q</sub>(p) = p/2 for even p and (3p + q)/2 for odd p. Rose marks the cycle; orange and cyan the odd
           and even steps before it. The census runs every numerator from −{range} to {range} (or −{range} to −1 for q = 1); a numerator sharing a factor with q gives a cycle
           of a smaller denominator.
         </DemoNote>

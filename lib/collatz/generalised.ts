@@ -16,7 +16,7 @@
 
 import { ONE, ZERO, bitLength } from './core';
 
-export interface Branch {
+interface Branch {
   /** Multiplier a_r. */
   a: number;
   /** Constant b_r. */
@@ -97,7 +97,7 @@ export function canonicalCycle(values: readonly bigint[]): Cycle {
   return { values: rotated, min: rotated[0] };
 }
 
-export type OrbitOutcome = 'cycle' | 'escaped' | 'capped';
+type OrbitOutcome = 'cycle' | 'escaped' | 'capped';
 
 export interface GeneralisedOrbit {
   /** The values visited, starting with n (the cycle is included once). */
@@ -173,7 +173,7 @@ export interface Census {
 
 export const ESCAPED = -1;
 export const CAPPED = -2;
-export const MAX_CENSUS = 200_000;
+const MAX_CENSUS = 200_000;
 
 export function startCensus(
   map: GeneralisedMap,

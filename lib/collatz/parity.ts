@@ -18,7 +18,7 @@
 import { ONE, ZERO, shortcutStep } from './core';
 
 /** log₂ 3. */
-export const LOG2_3 = Math.log2(3);
+const LOG2_3 = Math.log2(3);
 
 /** The first k parities (1 = odd) of the T-orbit of n. Works for any integer n. */
 export function parityVector(n: bigint, k: number): number[] {
@@ -69,7 +69,7 @@ export function oddCounts(bits: readonly number[]): number[] {
 }
 
 /** True if 3ᵐ < 2ʲ. log₂ 3 is irrational, so equality never happens and a float comparison is safe here. */
-export const coefficientBelowOne = (m: number, j: number) => m * LOG2_3 < j;
+const coefficientBelowOne = (m: number, j: number) => m * LOG2_3 < j;
 
 /** The coefficient stopping time of a parity vector: least j ≥ 1 with 3^(m_j) < 2ʲ, or null within its length. */
 export function coefficientStoppingTime(bits: readonly number[]): number | null {

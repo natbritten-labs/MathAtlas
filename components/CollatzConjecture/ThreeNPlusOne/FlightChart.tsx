@@ -31,7 +31,7 @@ export interface FlightMark {
 }
 
 /** Integer powers of ten covering 0..maxLog, about four of them. */
-export function logTicks(maxLog: number): number[] {
+function logTicks(maxLog: number): number[] {
   const top = Math.max(1, Math.ceil(maxLog));
   const ticks = niceTicks(0, top, 4).filter((t) => Number.isInteger(t));
   return ticks.length >= 2 ? ticks : [0, top];

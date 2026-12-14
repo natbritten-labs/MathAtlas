@@ -19,14 +19,14 @@ import { DELAY_RECORDS, PEAK_RECORDS } from './data/records';
 const SAFE = Math.floor((Number.MAX_SAFE_INTEGER - 1) / 3);
 
 /** The largest scan the browser demos allow. */
-export const MAX_SCAN = 10_000_000;
+const MAX_SCAN = 10_000_000;
 
-export interface DelayRecord {
+interface DelayRecord {
   n: number;
   steps: number;
 }
 
-export interface PeakRecord {
+interface PeakRecord {
   n: number;
   peak: number;
 }

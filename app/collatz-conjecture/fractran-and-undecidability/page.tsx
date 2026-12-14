@@ -25,7 +25,7 @@ export default function FractranPage() {
       <PageHeader title="FRACTRAN and Undecidability" theme="blue">
         <p>
           The Collatz map does one thing on even numbers and another on odd ones. Allow more residue classes and other multipliers, and you get{' '}
-          <strong>generalised Collatz maps</strong>: on each class r mod d, n goes to (a_r·n + b_r)/d. In 1972 John Conway showed that these maps can carry out any
+          <strong>generalised Collatz maps</strong>: on each class r mod d, n goes to (a<sub>r</sub>·n + b<sub>r</sub>)/d. In 1972 John Conway showed that these maps can carry out any
           computation whatever. So there can be no general method for deciding whether such a map sends every number to 1. The 3n + 1 problem is one instance of a question
           that is unsolvable in general.
         </p>
@@ -47,7 +47,7 @@ export default function FractranPage() {
         </ClientOnly>
         <DeepDive title="How fractions compute" accentColor="blue">
           <p>
-            Write n as a product of prime powers, n = 2^e₂ · 3^e₃ · 5^e₅ · …. Multiplying by 15/2 subtracts 1 from e₂ and adds 1 to e₃ and e₅, and it gives a whole number
+            Write n as a product of prime powers, n = 2<sup>e₂</sup> · 3<sup>e₃</sup> · 5<sup>e₅</sup> · …. Multiplying by 15/2 subtracts 1 from e₂ and adds 1 to e₃ and e₅, and it gives a whole number
             exactly when e₂ ≥ 1. So the exponents are registers holding whole numbers, each fraction is an instruction that tests some registers, decrements them and
             increments others, and the order of the list decides which instruction runs. That is a register machine of the kind Marvin Minsky showed in 1961 can compute
             anything a Turing machine can.
@@ -77,10 +77,10 @@ export default function FractranPage() {
         </ClientOnly>
         <Theorem accent="blue" kind="Theorem" name="Conway 1972">
           For every computable partial function f from whole numbers to whole numbers there is a map g, multiplying n by a fixed rational number on each residue class
-          modulo some m, such that the orbit of 2ⁿ under g later reaches a power of 2 exactly when f(n) is defined, and the first power of 2 after the start is 2^f(n). In particular
+          modulo some m, such that the orbit of 2ⁿ under g later reaches a power of 2 exactly when f(n) is defined, and the first power of 2 after the start is 2<sup>f(n)</sup>. In particular
           there is no algorithm that decides, given such a map and a start, whether the orbit ever reaches a power of 2.
         </Theorem>
-        <Formula>g(n) = (p_r / q_r)·n for n ≡ r (mod m), with q_r dividing every n in that class</Formula>
+        <Formula>g(n) = (p<sub>r</sub> / q<sub>r</sub>)·n for n ≡ r (mod m), with q<sub>r</sub> dividing every n in that class</Formula>
       </section>
 
       <section className="space-y-4">
@@ -127,7 +127,7 @@ export default function FractranPage() {
         <ul className="space-y-2 text-sm">
           <li>A generalised Collatz map applies a different affine rule on each residue class mod d; 3n + 1 is the case d = 2.</li>
           <li>FRACTRAN programs are such maps: the exponents of n are registers and each fraction is a guarded instruction.</li>
-          <li>PRIMEGAME, fourteen fractions started at 2, reaches exactly the powers 2^p with p prime, in order.</li>
+          <li>PRIMEGAME, fourteen fractions started at 2, reaches exactly the powers 2ᵖ with p prime, in order.</li>
           <li>Conway (1972): these maps can compute anything, so whether an orbit reaches a power of 2 is undecidable.</li>
           <li>Kurtz and Simon (2007): whether every start reaches 1 is Π⁰₂-complete for these maps. This says nothing directly about 3n + 1 itself.</li>
         </ul>

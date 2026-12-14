@@ -98,7 +98,7 @@ export function ContinuedFraction() {
                 <th className="pr-2 text-right font-normal">aₖ</th>
                 <th className="pr-2 text-right font-normal">p (halvings)</th>
                 <th className="pr-2 text-right font-normal">q (odd steps)</th>
-                <th className="text-right font-normal">2ᵖ vs 3^q</th>
+                <th className="text-right font-normal">2ᵖ vs 3<sup>q</sup></th>
               </tr>
             </thead>
             <tbody>

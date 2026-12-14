@@ -52,8 +52,5 @@ export const VERIFICATION_MILESTONES: readonly VerificationMilestone[] = [
  * arXiv:2602.10466 (11 February 2026), Section 1.1: one CPU core checked all n < 2^50 in 176 minutes,
  * and an RTX 3060 checked all n < 2^60 in 24.4 hours; a preprint, not yet refereed.
  */
-export const BARINA_GPU_SECONDS_PER_2_40 = 4.2;
 export const BARINA_CPU_YEARS = 12_395;
 export const BARINA_GPU_YEARS = 159;
-export const ANGELTVEIT_CPU_MINUTES_TO_2_50 = 176;
-export const ANGELTVEIT_GPU_HOURS_TO_2_60 = 24.4;

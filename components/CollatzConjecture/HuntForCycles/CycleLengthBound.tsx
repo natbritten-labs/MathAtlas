@@ -101,7 +101,7 @@ export function CycleLengthBound() {
         </div>
         <DemoCallout>{callout}</DemoCallout>
         <DemoNote>
-          The window uses x_min &gt; X₀ and log₂(1 + 1/(3X₀)) ≤ 1/(3X₀ ln 2), with every quantity rounded outward, and the simplest fraction is found exactly with the
+          The window uses x<sub>min</sub> &gt; X₀ and log₂(1 + 1/(3X₀)) ≤ 1/(3X₀ ln 2), with every quantity rounded outward, and the simplest fraction is found exactly with the
           Stern–Brocot tree. The steps to the right of 2⁷¹ are hypothetical: they show what future checks would buy.
         </DemoNote>
       </DemoControls>
