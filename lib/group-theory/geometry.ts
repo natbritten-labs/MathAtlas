@@ -94,14 +94,14 @@ export function getAllSymmetries(n: number, radius: number = 1): Transform[] {
     });
   }
 
-  // Reflections
+  // Reflections sr^k. Products in this module read right to left (a * b
+  // applies b first), so sr^k = s ∘ r^k: rotate by k steps, then reflect.
   const refBase = applyReflection(n);
   for (let k = 0; k < n; k++) {
     const rot = applyRotation(n, k);
-    // Compose: first reflect, then rotate by k
     const perm = new Array(n);
     for (let i = 0; i < n; i++) {
-      perm[i] = rot[refBase[i]];
+      perm[i] = refBase[rot[i]];
     }
     symmetries.push({
       vertices: applyPermutationToPoints(baseVertices, perm),
