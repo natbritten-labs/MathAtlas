@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { RotateCcw, Play } from 'lucide-react';
 import { ActionButton } from '@/components/shared/DemoControls';
+import { getCanvasPoint } from '@/lib/canvas-pointer';
 
 interface Vertex {
   id: string;
@@ -359,9 +360,7 @@ export function EulerianPathFinder() {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const { x, y } = getCanvasPoint(e, canvas);
 
     const vertex = findVertexAt(x, y);
 

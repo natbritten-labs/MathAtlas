@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { RotateCcw } from 'lucide-react';
 import { ToggleButton } from '@/components/shared/DemoControls';
+import { getCanvasPoint } from '@/lib/canvas-pointer';
 
 interface Vertex {
   id: string;
@@ -219,9 +220,7 @@ export function FacesExplorer() {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const { x, y } = getCanvasPoint(e, canvas);
 
     const face = findFaceAt(x, y);
     if (face) {
@@ -232,13 +231,11 @@ export function FacesExplorer() {
   };
 
   // Handle mouse move for hover effect
-  const handleMouseMove = (e: React.MouseEvent<HTMLCanvasElement>) => {
+  const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const { x, y } = getCanvasPoint(e, canvas);
 
     const face = findFaceAt(x, y);
     setHoveredFace(face?.id || null);
@@ -359,8 +356,8 @@ export function FacesExplorer() {
             width={canvasWidth}
             height={canvasHeight}
             onClick={handleCanvasClick}
-            onMouseMove={handleMouseMove}
-            onMouseLeave={() => setHoveredFace(null)}
+            onPointerMove={handlePointerMove}
+            onPointerLeave={() => setHoveredFace(null)}
             className="cursor-pointer bg-card rounded w-full"
             aria-label="Faces explorer"
           />

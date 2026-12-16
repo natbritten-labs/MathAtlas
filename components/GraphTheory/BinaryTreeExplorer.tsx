@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { RotateCcw, Plus, Trash2 } from 'lucide-react';
 import { ActionButton } from '@/components/shared/DemoControls';
+import { getCanvasPoint } from '@/lib/canvas-pointer';
 
 interface BinaryNode {
   id: string;
@@ -257,9 +258,7 @@ export function BinaryTreeExplorer() {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const { x, y } = getCanvasPoint(e, canvas);
 
     const positions = calculatePositions();
     const clickedNode = findNodeAt(x, y, positions);

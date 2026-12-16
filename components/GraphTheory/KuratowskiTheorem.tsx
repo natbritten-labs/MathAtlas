@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { RotateCcw } from 'lucide-react';
+import { getCanvasPoint } from '@/lib/canvas-pointer';
 
 interface Vertex {
   id: string;
@@ -165,35 +166,34 @@ export function KuratowskiTheorem() {
   );
 
   // Mouse handlers
-  const handleMouseDown = (e: React.MouseEvent<HTMLCanvasElement>) => {
+  const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas || e.button !== 0) return;
 
-    const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const { x, y } = getCanvasPoint(e, canvas);
 
     const vertex = findVertexAt(x, y);
     if (vertex) {
+      canvas.setPointerCapture?.(e.pointerId);
       setDraggingVertex(vertex.id);
       setDragOffset({ x: x - vertex.x, y: y - vertex.y });
     }
   };
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLCanvasElement>) => {
+  const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (!draggingVertex) return;
 
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const rect = canvas.getBoundingClientRect();
+    const point = getCanvasPoint(e, canvas);
     const x = Math.max(
       vertexRadius,
-      Math.min(canvasWidth - vertexRadius, e.clientX - rect.left - dragOffset.x)
+      Math.min(canvasWidth - vertexRadius, point.x - dragOffset.x)
     );
     const y = Math.max(
       vertexRadius,
-      Math.min(canvasHeight - vertexRadius, e.clientY - rect.top - dragOffset.y)
+      Math.min(canvasHeight - vertexRadius, point.y - dragOffset.y)
     );
 
     setVertices(
@@ -201,7 +201,7 @@ export function KuratowskiTheorem() {
     );
   };
 
-  const handleMouseUp = () => {
+  const handlePointerUp = () => {
     setDraggingVertex(null);
   };
 
@@ -368,10 +368,12 @@ export function KuratowskiTheorem() {
             ref={canvasRef}
             width={canvasWidth}
             height={canvasHeight}
-            onMouseDown={handleMouseDown}
-            onMouseMove={handleMouseMove}
-            onMouseUp={handleMouseUp}
-            onMouseLeave={handleMouseUp}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerUp}
+            // Vertices are dragged, so stop touch drags from scrolling the page.
+            style={{ touchAction: 'none' }}
             className="cursor-grab active:cursor-grabbing bg-card rounded w-full"
             aria-label="Kuratowski theorem demo"
           />
