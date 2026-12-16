@@ -1,7 +1,10 @@
 'use client';
 
 import React, { useState, useRef } from 'react';
-import { regularPolygonVertices, getAllSymmetries, interpolatePoints, type Point } from '@/lib/group-theory/geometry';
+import {
+  regularPolygonVertices, getAllSymmetries, applyPermutationToPoints, R_SCREEN_TURN, type Point,
+} from '@/lib/group-theory/geometry';
+import { interpolateSymmetry } from '@/lib/group-theory/rigid-motion';
 import { toCycleNotation } from '@/lib/galois/groups';
 import { ActionButton } from '@/components/shared/DemoControls';
 import { MathText } from '@/components/shared/MathText';
@@ -22,6 +25,7 @@ export function SymmetryComposition() {
 
   const permA = symmetries[symA].permutation;
   const permB = symmetries[symB].permutation;
+  // A * B = A∘B: do B first, then A.
   const composed = new Array(n);
   for (let i = 0; i < n; i++) composed[i] = permA[permB[i]];
 
@@ -29,7 +33,7 @@ export function SymmetryComposition() {
     const start = performance.now();
     const run = (now: number) => {
       const t = Math.min((now - start) / 600, 1);
-      setPoints(interpolatePoints(from, to, t));
+      setPoints(interpolateSymmetry(from, to, t, { turn: R_SCREEN_TURN }));
       if (t < 1) {
         animRef.current = requestAnimationFrame(run);
       } else {
@@ -46,16 +50,13 @@ export function SymmetryComposition() {
     setPoints(start);
     setPhase('first');
 
-    // Apply B first
-    const afterB = new Array(n);
-    for (let i = 0; i < n; i++) afterB[permB[i]] = baseVertices[i];
+    // Apply B first, then A as a fixed motion of the plane: B's picture, then A∘B's.
+    const afterB = applyPermutationToPoints(baseVertices, permB);
+    const afterAB = applyPermutationToPoints(baseVertices, composed);
 
     setTimeout(() => {
       animate(start, afterB, () => {
         setPhase('second');
-        // Then apply A
-        const afterAB = new Array(n);
-        for (let i = 0; i < n; i++) afterAB[composed[i]] = baseVertices[i];
         setTimeout(() => {
           animate(afterB, afterAB, () => setPhase('done'));
         }, 300);

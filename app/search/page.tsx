@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { SearchForm } from '@/components/search/SearchForm';
 import { searchAtlas } from '@/lib/search';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { SearchResults } from '@/components/search/SearchResults';
 
 export const metadata: Metadata = {
   title: 'Search | MathAtlas',
@@ -38,30 +38,7 @@ export default async function SearchPage({ searchParams }: {
               {pageCount > 1 && ` · Page ${page} of ${pageCount}`}
             </p>
             {results.length === 0 && <p>Try a broader term or a different spelling, such as “symmetry”, “eigenvalues”, or “PCA”.</p>}
-            <ol className="space-y-4" start={(page - 1) * PAGE_SIZE + 1}>
-              {shown.map(({ document, excerpt, relatedTo }) => (
-                <li key={document.href}>
-                  <Card className="transition-shadow hover:ring-primary/30">
-                    <CardHeader className="gap-2">
-                      <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                        {document.moduleTitle} · {document.kind === 'module' ? 'Module overview' : document.kind === 'lesson' ? 'Lesson' : 'Page'}
-                      </p>
-                      <CardTitle className="text-lg">
-                        <h2>
-                          <Link href={document.href} className="rounded-sm underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50">
-                            {document.title}
-                          </Link>
-                        </h2>
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-2">
-                      {relatedTo && <p className="text-sm text-muted-foreground">Connected in the atlas to {relatedTo}</p>}
-                      <CardDescription className="leading-relaxed"><p>{excerpt}</p></CardDescription>
-                    </CardContent>
-                  </Card>
-                </li>
-              ))}
-            </ol>
+            <SearchResults results={shown} start={(page - 1) * PAGE_SIZE + 1} />
             {pageCount > 1 && (
               <nav aria-label="Search result pages" className="mt-8 flex items-center justify-between gap-4">
                 {page > 1 ? <Button asChild variant="outline"><Link href={pageHref(page - 1)}>← Previous</Link></Button> : <span />}
