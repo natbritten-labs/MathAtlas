@@ -57,8 +57,8 @@ describe('price dynamics', () => {
   it('cobweb deviations shrink by b/d each season when supply is steeper', () => {
     const steep = { c: 2, d: 2 };
     const seasons = cobweb(D, steep, 4, 30);
-    expect(seasons[0]).toEqual({ expectedPrice: 4, q: 1, p: 9 });
-    expect(seasons[1]).toEqual({ expectedPrice: 9, q: 3.5, p: 6.5 });
+    expect(seasons[0]).toEqual({ expectedPrice: 4, q: 1, p: 9, floored: false });
+    expect(seasons[1]).toEqual({ expectedPrice: 9, q: 3.5, p: 6.5, floored: false });
     const pStar = 22 / 3;
     expect((seasons[1].p - pStar) / (seasons[0].p - pStar)).toBeCloseTo(-0.5, 12);
     expect(seasons[29].p).toBeCloseTo(pStar, 6);

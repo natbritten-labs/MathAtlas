@@ -1,6 +1,7 @@
 import {
   demandPrice,
   excessDemand,
+  quantityDemanded,
   quantitySupplied,
   type LinearDemand,
   type LinearSupply,
@@ -132,6 +133,8 @@ export interface CobwebStep {
   q: number;
   /** price that sells the harvest */
   p: number;
+  /** true when the harvest was so large that buyers would only take it below $0, so the $0 floor set the price */
+  floored: boolean;
 }
 
 /**
@@ -140,17 +143,79 @@ export interface CobwebStep {
  * pay, and that price guides next season's planting. Deviations from
  * equilibrium are multiplied by −b/d each season, so they shrink when supply
  * is steeper than demand (d > b) and grow when it is flatter.
+ *
+ * Prices cannot fall below $0. Once a glut is big enough to hit that floor the
+ * dynamics stop being linear: the swings stop growing, and the market locks
+ * into a two-season cycle between $0 and the price that clears what farmers
+ * plant when they expect $0. Each step is flagged `floored` when the floor
+ * set its price.
  */
 export function cobweb(D: LinearDemand, S: LinearSupply, p0: number, seasons: number): CobwebStep[] {
   const out: CobwebStep[] = [];
   let p = p0;
   for (let i = 0; i < seasons; i++) {
     const q = quantitySupplied(S, p);
-    const next = Math.max(0, demandPrice(D, q));
-    out.push({ expectedPrice: p, q, p: next });
+    const clearing = demandPrice(D, q);
+    const next = Math.max(0, clearing);
+    out.push({ expectedPrice: p, q, p: next, floored: clearing < 0 });
     p = next;
   }
   return out;
+}
+
+/**
+ * What a cobweb run has done so far. `inward`, `box` and `outward` are the
+ * linear story, set by the gap multiplier b/d; `floored` means a shown season
+ * hit the $0 price floor, after which that multiplier no longer describes
+ * the path.
+ */
+export type CobwebRegime = 'inward' | 'box' | 'outward' | 'floored';
+
+export function cobwebRegime(D: LinearDemand, S: LinearSupply, shown: readonly CobwebStep[]): CobwebRegime {
+  if (shown.some((s) => s.floored)) return 'floored';
+  const ratio = D.b / S.d;
+  if (Math.abs(ratio - 1) < 0.03) return 'box';
+  return ratio < 1 ? 'inward' : 'outward';
+}
+
+/**
+ * The size of season i's gap from the equilibrium price pStar relative to
+ * the season before's (for i = 0, relative to the starting price). In the
+ * linear model this is always b/d; once the floor binds it is whatever the
+ * path actually did. NaN when the earlier gap is zero.
+ */
+export function observedGapRatio(steps: readonly CobwebStep[], i: number, pStar: number): number {
+  const before = i === 0 ? steps[0].expectedPrice : steps[i - 1].p;
+  const gap = before - pStar;
+  return gap === 0 ? NaN : Math.abs((steps[i].p - pStar) / gap);
+}
+
+/**
+ * The cycle a floored cobweb falls into: from a $0 price farmers plant
+ * `plantedAtZero`, which sells for `high`. When that harvest in turn floors
+ * the next price, the market alternates between $0 and `high` for ever
+ * (`locked`).
+ */
+export function cobwebFloorCycle(D: LinearDemand, S: LinearSupply): { plantedAtZero: number; high: number; locked: boolean } {
+  const [lean, glut] = cobweb(D, S, 0, 2);
+  return { plantedAtZero: lean.q, high: lean.p, locked: glut.floored };
+}
+
+/**
+ * Axis limits that hold every point a cobweb can visit. Prices never exceed
+ * the choke price a (a harvest is never negative) or the starting price, so
+ * the highest price is max(a, pStartMax); the biggest harvest is what
+ * farmers plant at that price. The quantity axis also reaches the demand
+ * curve's own intercept a/b so both curves are drawn whole. Both are rounded
+ * up to a multiple of `step`.
+ */
+export function cobwebChartBounds(D: LinearDemand, S: LinearSupply, pStartMax: number, step = 2): { qMax: number; pMax: number } {
+  const up = (v: number) => Math.ceil(v / step - 1e-9) * step;
+  const pTop = Math.max(D.a, pStartMax);
+  return {
+    qMax: up(Math.max(quantitySupplied(S, pTop), quantityDemanded(D, 0))),
+    pMax: up(pTop),
+  };
 }
 
 export interface Trade {
