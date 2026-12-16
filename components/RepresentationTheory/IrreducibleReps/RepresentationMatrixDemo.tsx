@@ -3,42 +3,10 @@
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { MathText } from '@/components/shared/MathText';
 import { fillMathText } from '@/lib/math-text';
-import { interpolateSymmetry } from '@/lib/group-theory/rigid-motion';
+import { D4_ELEMENTS, SQUARE_VERTICES, d4Frame, toScreen } from '@/lib/representation-theory/symmetry-actions';
 
 const W = 700;
 const H = 420;
-
-// Dihedral group D4 acting on the square
-// Standard 2D representation: r -> rotation by 90deg, s -> reflection
-interface D4Element {
-  name: string;
-  label: string;
-  matrix: [number, number, number, number];
-  type: 'rotation' | 'reflection';
-}
-
-const D4_ELEMENTS: D4Element[] = [
-  { name: 'e', label: 'Identity', matrix: [1, 0, 0, 1], type: 'rotation' },
-  { name: 'r', label: 'Rotate 90', matrix: [0, -1, 1, 0], type: 'rotation' },
-  { name: 'r²', label: 'Rotate 180', matrix: [-1, 0, 0, -1], type: 'rotation' },
-  { name: 'r³', label: 'Rotate 270', matrix: [0, 1, -1, 0], type: 'rotation' },
-  { name: 's', label: 'Reflect x', matrix: [1, 0, 0, -1], type: 'reflection' },
-  { name: 'rs', label: 'Reflect y=x', matrix: [0, 1, 1, 0], type: 'reflection' },
-  { name: 'r²s', label: 'Reflect y', matrix: [-1, 0, 0, 1], type: 'reflection' },
-  { name: 'r³s', label: 'Reflect y=-x', matrix: [0, -1, -1, 0], type: 'reflection' },
-];
-
-const SQUARE_VERTICES = [
-  { x: 1, y: 1 },
-  { x: -1, y: 1 },
-  { x: -1, y: -1 },
-  { x: 1, y: -1 },
-];
-
-const BASIS = [{ x: 1, y: 0 }, { x: 0, y: 1 }];
-const linear = (t: number) => t;
-// r is a quarter-turn anticlockwise, so r³ is shown as 270° the same way.
-const MOTION = { turn: 1 as const, ease: linear };
 
 const CORNER_COLORS = ['#f472b6', '#a78bfa', '#22d3ee', '#34d399'];
 
@@ -82,8 +50,7 @@ export function RepresentationMatrixDemo() {
     ctx.setLineDash([4, 4]);
     ctx.beginPath();
     SQUARE_VERTICES.forEach((v, i) => {
-      const px = cx + v.x * scale;
-      const py = cy - v.y * scale;
+      const { x: px, y: py } = toScreen(v, cx, cy, scale);
       if (i === 0) ctx.moveTo(px, py);
       else ctx.lineTo(px, py);
     });
@@ -92,13 +59,10 @@ export function RepresentationMatrixDemo() {
     ctx.setLineDash([]);
 
     // Animated square
-    const targets = SQUARE_VERTICES.map(v => ({
-      x: mat[0] * v.x + mat[1] * v.y,
-      y: mat[2] * v.x + mat[3] * v.y,
-    }));
-    const transformed = interpolateSymmetry(SQUARE_VERTICES, targets, t, MOTION).map((v, i) => ({
-      x: cx + v.x * scale,
-      y: cy - v.y * scale,
+    // The square and the matrix columns move by the same motion, in maths coordinates.
+    const frame = d4Frame(el, t);
+    const transformed = frame.vertices.map((v, i) => ({
+      ...toScreen(v, cx, cy, scale),
       color: CORNER_COLORS[i],
     }));
 
@@ -199,7 +163,7 @@ export function RepresentationMatrixDemo() {
 
     // Matrix entries
     // The columns are the images of the basis vectors, moved by the same rigid motion.
-    const [c1, c2] = interpolateSymmetry(BASIS, [{ x: mat[0], y: mat[2] }, { x: mat[1], y: mat[3] }], t, MOTION);
+    const [c1, c2] = frame.columns;
     const entries = [
       [c1.x, c2.x],
       [c1.y, c2.y],

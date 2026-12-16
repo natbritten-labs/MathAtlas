@@ -26,7 +26,8 @@ export default function IrreducibleRepresentationsPage() {
         <p className="text-foreground/80 mb-4">
           Pick a representation &mdash; trivial, sign, or standard &mdash; then apply an element of
           S<sub>3</sub> to the triangle and watch its matrix. Only the 2D standard representation shows the
-          triangle&apos;s real geometry.
+          triangle&apos;s real geometry. The matrices use ordinary x–y coordinates with y pointing up,
+          so the 120° rotation (123) turns the triangle and the arrows anticlockwise.
         </p>
         <SymmetryActionDemo />
         <DeepDive title="Irreducible Representations" accentColor="rose">

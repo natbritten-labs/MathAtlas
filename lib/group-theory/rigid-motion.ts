@@ -16,7 +16,7 @@ export type RigidMotion =
 
 const EPS = 1e-9;
 
-/** +1 or -1: the sign of the turn taken by a rotation of angle `angle`. */
+/** +1 or -1: the sign of the angle a rotation sweeps. */
 type Turn = 1 | -1;
 
 function cross(a: Point, b: Point): number {
@@ -94,14 +94,4 @@ export function interpolateSymmetry(
   const motion = motionBetween(from, to, turn);
   const s = ease(t);
   return from.map(p => applyPartial(p, motion, s));
-}
-
-/**
- * The direction r turns a labelled regular polygon when r acts on the labels:
- * each vertex moves to where the previous label sits, so vertex 1 moves to
- * vertex 0's place. Once the polygon has been reflected, this direction is
- * reversed on screen.
- */
-export function dihedralTurn(points: Point[]): Turn {
-  return cross(points[1], points[0]) >= 0 ? 1 : -1;
 }
