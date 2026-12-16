@@ -31,11 +31,13 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-// Pointer events at drawing point (x, y), as one touch pointer.
-const at = (x: number, y: number, pointerId = 1) => ({
+// Pointer events at drawing point (x, y), as a touch pointer. Finger 1 is the
+// lone first finger (primary); other ids are extra fingers unless stated.
+const at = (x: number, y: number, pointerId = 1, isPrimary = pointerId === 1) => ({
   clientX: x * displayScale,
   clientY: y * displayScale,
   pointerId,
+  isPrimary,
   button: 0,
   pointerType: 'touch',
 });
@@ -95,7 +97,7 @@ describe('useSinglePointerDrag', () => {
     // Once both fingers lift, a new one-finger drag works.
     fireEvent.pointerUp(c, at(2, 2, 1));
     fireEvent.pointerUp(c, at(6, 6, 2));
-    fireEvent.pointerDown(c, at(1, 1, 3));
+    fireEvent.pointerDown(c, at(1, 1, 3, true));
     expect(log.at(-1)).toBe('start 3');
   });
 });
@@ -183,6 +185,18 @@ describe('Game of Life painting', () => {
     expect(status()).toEqual({ generation: 1, population: 3 });
     fireEvent.pointerCancel(canvas, at(75, 63));
     expect(status()).toEqual({ generation: 1, population: 3 });
+  });
+
+  it('a preset loaded mid-stroke stays; only cells painted after it are taken back', () => {
+    const canvas = mount();
+    paintBlinker(canvas);
+    fireEvent.click(screen.getByRole('button', { name: 'glider' }));
+    expect(status().population).toBe(5);
+    fireEvent.pointerMove(canvas, at(63, 99));
+    fireEvent.pointerMove(canvas, at(69, 99));
+    expect(status().population).toBe(7);
+    fireEvent.pointerCancel(canvas, at(69, 99));
+    expect(status()).toEqual({ generation: 0, population: 5 });
   });
 
   it('running: a tick mid-stroke is never rolled back and generations keep counting', () => {
