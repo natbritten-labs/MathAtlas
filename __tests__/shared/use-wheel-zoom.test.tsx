@@ -86,6 +86,13 @@ describe('useWheelZoom', () => {
     expect(onZoom).not.toHaveBeenCalled();
   });
 
+  it('ignores wheel events it cannot cancel', () => {
+    const onZoom = vi.fn(() => true);
+    render(<Zoomable onZoom={onZoom} />);
+    wheel(screen.getByTestId('zoomable'), { deltaY: -100, cancelable: false });
+    expect(onZoom).not.toHaveBeenCalled();
+  });
+
   it('removes its listeners on unmount', () => {
     const onZoom = vi.fn(() => true);
     const { unmount } = render(<Zoomable onZoom={onZoom} />);

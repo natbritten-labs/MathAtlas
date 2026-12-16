@@ -56,6 +56,7 @@ export function normalizeWheelDelta(delta: number, deltaMode: number, pageHeight
  * - at a zoom limit the handler returns false and the page scrolls on;
  * - horizontal-dominant swipes are left alone;
  * - wheel events that continue a page scroll scroll on (see `scrollThroughMs`);
+ * - uncancelable wheel events are ignored, since the page scrolls regardless;
  * - a pinch is always cancelled while pinch is enabled, so the browser never
  *   zooms the whole page from over the canvas.
  */
@@ -86,6 +87,12 @@ export function useWheelZoom<T extends HTMLElement>(
 
     const onWheel = (e: WheelEvent) => {
       const now = performance.now();
+      // The browser has already committed to scrolling (Chrome sends some
+      // mid-gesture wheel events uncancelable): zooming too would do both.
+      if (!e.cancelable) {
+        lastScroll = now;
+        return;
+      }
       const isPinch = e.ctrlKey;
       if (isPinch && !pinch) return;
       if (!isPinch) {
