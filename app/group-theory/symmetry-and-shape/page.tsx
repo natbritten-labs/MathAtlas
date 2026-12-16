@@ -27,9 +27,11 @@ export default function SymmetryAndShapePage() {
           Symmetry Explorer
         </h2>
         <p className="text-foreground/80 mb-4">
-          Choose a shape, then click the rotation and reflection buttons. Watch
-          where each colored vertex lands, and read the result in cycle notation
-          below.
+          Choose a shape, then click the rotation and reflection buttons. Here r
+          turns the shape anticlockwise by 360/n degrees and s flips it across
+          the vertical axis, and each click applies to the shape as it stands
+          now. Watch where each colored vertex lands, and read the result in
+          cycle notation below.
         </p>
         <SymmetryExplorer />
         <DeepDive title="Symmetry & Shape" accentColor="teal">
@@ -91,9 +93,9 @@ export default function SymmetryAndShapePage() {
           Composing Symmetries
         </h2>
         <p className="text-foreground/80 mb-4">
-          Pick a First and a Second symmetry and press Compose. The second is
-          applied first, and the result is always another symmetry of the
-          square.
+          Pick a First and a Second symmetry and press Compose. A * B means do
+          B first, then A, so the second symmetry is applied first, and the
+          result is always another symmetry of the square.
         </p>
         <SymmetryComposition />
         <DeepDive title="Composing Symmetries" accentColor="teal">
