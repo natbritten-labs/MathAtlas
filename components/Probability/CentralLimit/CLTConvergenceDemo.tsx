@@ -2,46 +2,16 @@
 
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { RangeInput } from '@/components/shared/DemoControls';
-
-interface DistConfig {
-  name: string;
-  sample: () => number;
-  mean: number;
-  variance: number;
-}
-
-function boxMullerNormal(mu: number, sigma: number): number {
-  const u1 = Math.random();
-  const u2 = Math.random();
-  return mu + sigma * Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
-}
-
-const DIST_CONFIGS: DistConfig[] = [
-  {
-    name: 'Uniform [0,1]',
-    sample: () => Math.random(),
-    mean: 0.5,
-    variance: 1 / 12,
-  },
-  {
-    name: 'Exponential (\u03BB=1)',
-    sample: () => -Math.log(1 - Math.random()),
-    mean: 1,
-    variance: 1,
-  },
-  {
-    name: 'Bernoulli (p=0.3)',
-    sample: () => (Math.random() < 0.3 ? 1 : 0),
-    mean: 0.3,
-    variance: 0.3 * 0.7,
-  },
-  {
-    name: 'Bimodal',
-    sample: () => (Math.random() < 0.5 ? boxMullerNormal(-2, 0.6) : boxMullerNormal(2, 0.6)),
-    mean: 0,
-    variance: 4.36, // E[X^2] = 0.5*(4+0.36) + 0.5*(4+0.36) = 4.36
-  },
-];
+import { cn } from '@/lib/utils';
+import {
+  CLT_DISTRIBUTIONS,
+  type CLTViewMode,
+  axisLabel,
+  empiricalSD,
+  panelHistogram,
+  sampleMeanSD,
+  sampleMeans,
+} from '@/lib/probability/clt-convergence';
 
 function normalPDF(x: number, mean: number, std: number): number {
   if (std === 0) return 0;
@@ -51,30 +21,83 @@ function normalPDF(x: number, mean: number, std: number): number {
 
 const NUM_SAMPLES = 2000;
 
+const VIEW_OPTIONS: { value: CLTViewMode; label: string }[] = [
+  { value: 'raw', label: 'Raw sample means' },
+  { value: 'standardized', label: 'Standardized: z = (x̄ − μ)/(σ/√n)' },
+];
+
+/**
+ * Two-option radiogroup for the view. Arrow keys move the choice and are kept
+ * from reaching the lesson's ArrowLeft/ArrowRight page navigation.
+ */
+function ViewModeToggle({
+  value,
+  onChange,
+}: {
+  value: CLTViewMode;
+  onChange: (mode: CLTViewMode) => void;
+}) {
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const current = VIEW_OPTIONS.findIndex((o) => o.value === value);
+    const step = e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 1;
+    const next = (current + step + VIEW_OPTIONS.length) % VIEW_OPTIONS.length;
+    onChange(VIEW_OPTIONS[next].value);
+    refs.current[next]?.focus();
+  };
+  return (
+    <div
+      role="radiogroup"
+      aria-label="Histogram view"
+      data-keyboard-scope
+      onKeyDown={onKeyDown}
+      className="flex flex-wrap gap-2"
+    >
+      {VIEW_OPTIONS.map((option, i) => {
+        const checked = option.value === value;
+        return (
+          <button
+            key={option.value}
+            ref={(el) => {
+              refs.current[i] = el;
+            }}
+            type="button"
+            role="radio"
+            aria-checked={checked}
+            tabIndex={checked ? 0 : -1}
+            onClick={() => onChange(option.value)}
+            className={cn(
+              'rounded-md border px-3 py-1.5 text-xs font-medium transition-colors',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+              checked
+                ? 'border-amber-500 bg-amber-500 text-black'
+                : 'border-border bg-background text-foreground/80 hover:bg-muted',
+            )}
+          >
+            {option.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 export function CLTConvergenceDemo() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [sampleSize, setSampleSize] = useState(1);
+  const [mode, setMode] = useState<CLTViewMode>('raw');
   const dataRef = useRef<number[][]>([]);
+  const dataNRef = useRef<number | null>(null);
 
   const W = 700;
   const H = 500;
 
   // Generate sample means for all 4 distributions
   const generateData = useCallback((n: number) => {
-    const allMeans: number[][] = [];
-    for (let d = 0; d < 4; d++) {
-      const config = DIST_CONFIGS[d];
-      const means: number[] = [];
-      for (let i = 0; i < NUM_SAMPLES; i++) {
-        let sum = 0;
-        for (let j = 0; j < n; j++) {
-          sum += config.sample();
-        }
-        means.push(sum / n);
-      }
-      allMeans.push(means);
-    }
-    return allMeans;
+    return CLT_DISTRIBUTIONS.map((config) => sampleMeans(config, n, NUM_SAMPLES, Math.random));
   }, []);
 
   const draw = useCallback(() => {
@@ -102,7 +125,7 @@ export function CLTConvergenceDemo() {
       const col = d % cols;
       const cx = gap + col * (cellW + gap);
       const cy = topPad + gap + row * (cellH + gap);
-      const config = DIST_CONFIGS[d];
+      const config = CLT_DISTRIBUTIONS[d];
       const means = data[d];
 
       // Cell background
@@ -118,26 +141,26 @@ export function CLTConvergenceDemo() {
       ctx.textAlign = 'center';
       ctx.fillText(config.name, cx + cellW / 2, cy + 14);
 
+      // SD of the sample mean: the shrinking spread, legible in both views
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = '9px monospace';
+      ctx.fillText(
+        `SD of x̄ = σ/√n = ${sampleMeanSD(config.variance, sampleSize).toFixed(3)}` +
+          `  (observed ${empiricalSD(means).toFixed(3)})`,
+        cx + cellW / 2,
+        cy + 27,
+      );
+
       // Plot area within cell
-      const plotPad = { top: 22, bottom: 20, left: 8, right: 8 };
+      const plotPad = { top: 34, bottom: 30, left: 8, right: 8 };
       const plotX = cx + plotPad.left;
       const plotY = cy + plotPad.top;
       const plotW = cellW - plotPad.left - plotPad.right;
       const plotH = cellH - plotPad.top - plotPad.bottom;
 
-      // Determine range
-      const theoreticalStd = Math.sqrt(config.variance / sampleSize);
-      const rangeMin = config.mean - 4 * Math.sqrt(config.variance);
-      const rangeMax = config.mean + 4 * Math.sqrt(config.variance);
-
-      // Bin data
-      const numBins = 40;
-      const binWidth = (rangeMax - rangeMin) / numBins;
-      const binCounts = new Array(numBins).fill(0);
-      for (const val of means) {
-        const idx = Math.min(Math.floor((val - rangeMin) / binWidth), numBins - 1);
-        if (idx >= 0 && idx < numBins) binCounts[idx]++;
-      }
+      const hist = panelHistogram(means, config, sampleSize, mode);
+      const { rangeMin, rangeMax, binWidth, counts: binCounts } = hist;
+      const numBins = binCounts.length;
       const maxCount = Math.max(...binCounts, 1);
       const barW = plotW / numBins;
 
@@ -165,14 +188,14 @@ export function CLTConvergenceDemo() {
       }
 
       // Normal overlay
-      if (theoreticalStd > 0) {
+      if (hist.curveSD > 0) {
         ctx.strokeStyle = '#22d3ee';
         ctx.lineWidth = 1.8;
         ctx.beginPath();
         let started = false;
         for (let px = 0; px <= plotW; px += 2) {
           const val = rangeMin + (px / plotW) * (rangeMax - rangeMin);
-          const pdfVal = normalPDF(val, config.mean, theoreticalStd);
+          const pdfVal = normalPDF(val, hist.curveMean, hist.curveSD);
           const scaledH = (pdfVal * means.length * binWidth / maxCount) * plotH;
           const py = plotY + plotH - scaledH;
           if (py >= plotY && py <= plotY + plotH) {
@@ -200,17 +223,22 @@ export function CLTConvergenceDemo() {
       ctx.fillStyle = '#6b7280';
       ctx.font = '8px monospace';
       ctx.textAlign = 'center';
-      for (let i = 0; i <= 4; i++) {
-        const val = rangeMin + ((rangeMax - rangeMin) * i) / 4;
+      hist.ticks.forEach((val, i) => {
         const lx = plotX + (plotW * i) / 4;
-        ctx.fillText(val.toFixed(1), lx, plotY + plotH + 12);
-      }
+        ctx.fillText(val.toFixed(hist.tickDigits), lx, plotY + plotH + 12);
+      });
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '9px sans-serif';
+      ctx.fillText(axisLabel(mode), plotX + plotW / 2, plotY + plotH + 24);
     }
-  }, [sampleSize]);
+  }, [sampleSize, mode]);
 
-  // Regenerate data when sampleSize changes
+  // Regenerate data when sampleSize changes; a view switch only redraws
   useEffect(() => {
-    dataRef.current = generateData(sampleSize);
+    if (dataNRef.current !== sampleSize) {
+      dataRef.current = generateData(sampleSize);
+      dataNRef.current = sampleSize;
+    }
     draw();
   }, [sampleSize, generateData, draw]);
 
@@ -230,6 +258,9 @@ export function CLTConvergenceDemo() {
     <div className="bg-card rounded-lg border border-border overflow-hidden">
       <canvas
         ref={canvasRef}
+        role="img"
+        aria-label={`Histograms of ${NUM_SAMPLES} sample means for four distributions at n = ${sampleSize}; x-axis: ${axisLabel(mode)}`}
+        data-view-mode={mode}
         style={{ width: W, height: H, maxWidth: '100%' }}
         className="w-full"
       />
@@ -256,16 +287,40 @@ export function CLTConvergenceDemo() {
           </div>
         </div>
 
-        <div className="flex items-center gap-4">
+        <ViewModeToggle value={mode} onChange={setMode} />
+
+        <div className="flex items-center gap-4 flex-wrap">
           <div className="flex items-center gap-1.5">
             <span className="inline-block w-4 h-0.5 bg-cyan-400 rounded" />
-            <span className="text-xs text-muted-foreground">Normal curve</span>
+            <span className="text-xs text-muted-foreground">
+              {mode === 'standardized' ? 'Standard normal N(0, 1)' : 'Normal curve'}
+            </span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="inline-block w-3 h-3 rounded-sm bg-amber-500" />
-            <span className="text-xs text-muted-foreground">Histogram of sample means</span>
+            <span className="text-xs text-muted-foreground">
+              {mode === 'standardized'
+                ? 'Histogram of standardized sample means'
+                : 'Histogram of sample means'}
+            </span>
           </div>
+          <span className="text-xs text-muted-foreground" data-testid="clt-axis-label">
+            x-axis: {axisLabel(mode)}
+          </span>
         </div>
+
+        <p className="text-xs text-muted-foreground font-mono" data-testid="clt-sd-readout">
+          SD of x&#772; = &sigma;/&radic;n at n = {sampleSize}:{' '}
+          {CLT_DISTRIBUTIONS.map(
+            (d) => `${d.name.split(' ')[0]} ${sampleMeanSD(d.variance, sampleSize).toFixed(3)}`,
+          ).join(' · ')}
+        </p>
+
+        <p className="text-xs text-muted-foreground">
+          The standardized view rescales each panel by its own &sigma;/&radic;n so the shapes
+          stay comparable at every n; it does not change the samples, and the shrinking spread
+          is still reported as each panel&apos;s SD of x&#772;.
+        </p>
 
         <p className="text-xs text-muted-foreground">
           Drag the slider to see how fast each distribution converges to normal. Symmetric
