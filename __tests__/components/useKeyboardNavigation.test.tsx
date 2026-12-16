@@ -1,7 +1,7 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, cleanup, fireEvent } from '@testing-library/react';
-import { useKeyboardNavigation } from '@/hooks/useKeyboardNavigation';
+import { shouldIgnoreKeyNav, useKeyboardNavigation } from '@/hooks/useKeyboardNavigation';
 
 const push = vi.fn();
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push }) }));
@@ -76,6 +76,11 @@ describe('arrow-key lesson navigation', () => {
       window.removeEventListener('keydown', game);
     }
     expect(push).not.toHaveBeenCalled();
+  });
+
+  it('ignores keys pressed while an IME is composing', () => {
+    expect(shouldIgnoreKeyNav(new KeyboardEvent('keydown', { key: 'ArrowRight', isComposing: true }))).toBe(true);
+    expect(shouldIgnoreKeyNav(new KeyboardEvent('keydown', { key: 'ArrowRight' }))).toBe(false);
   });
 
   it.each(['metaKey', 'ctrlKey', 'altKey', 'shiftKey'])('ignores %s + arrow', (modifier) => {
