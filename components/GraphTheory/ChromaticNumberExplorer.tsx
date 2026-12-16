@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { RotateCcw, Palette } from 'lucide-react';
 import { ActionButton, ToggleButton } from '@/components/shared/DemoControls';
+import { getCanvasPoint } from '@/lib/canvas-pointer';
 
 interface ColoredVertex {
   id: string;
@@ -132,6 +133,8 @@ export function ChromaticNumberExplorer() {
   const [vertices, setVertices] = useState<ColoredVertex[]>(presets[0].vertices);
   const [edges, setEdges] = useState<Edge[]>(presets[0].edges);
   const [selectedColor, setSelectedColor] = useState(0);
+  // Announced after each colouring, so keyboard and screen reader users hear the result.
+  const [announcement, setAnnouncement] = useState('');
 
   const canvasWidth = 400;
   const canvasHeight = 270;
@@ -184,10 +187,21 @@ export function ChromaticNumberExplorer() {
 
   // Color a vertex
   const colorVertex = (vertexId: string) => {
-    setVertices(
-      vertices.map((v) =>
-        v.id === vertexId ? { ...v, color: selectedColor } : v
-      )
+    const next = vertices.map((v) =>
+      v.id === vertexId ? { ...v, color: selectedColor } : v
+    );
+    setVertices(next);
+
+    const label = next.find((v) => v.id === vertexId)?.label ?? vertexId;
+    const used = new Set(next.filter((v) => v.color !== null).map((v) => v.color)).size;
+    const clashes = edges.filter((e) => {
+      const a = next.find((v) => v.id === e.source)?.color ?? null;
+      const b = next.find((v) => v.id === e.target)?.color ?? null;
+      return a !== null && a === b;
+    }).length;
+    setAnnouncement(
+      `${label} coloured ${COLOR_NAMES[selectedColor]}. ${used} ${used === 1 ? 'colour' : 'colours'} used, ` +
+        `${clashes} ${clashes === 1 ? 'conflict' : 'conflicts'}.`
     );
   };
 
@@ -263,9 +277,7 @@ export function ChromaticNumberExplorer() {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const { x, y } = getCanvasPoint(e, canvas);
 
     const vertex = findVertexAt(x, y);
     if (vertex) {
@@ -309,6 +321,8 @@ export function ChromaticNumberExplorer() {
             }`}
             style={{ backgroundColor: color }}
             title={COLOR_NAMES[i]}
+            aria-label={COLOR_NAMES[i]}
+            aria-pressed={selectedColor === i}
           />
         ))}
       </div>
@@ -326,7 +340,31 @@ export function ChromaticNumberExplorer() {
           />
         </div>
         <p className="text-xs text-center text-muted-foreground mt-2">
-          Click a vertex to color it with the selected color
+          Click a vertex, or use the vertex buttons below, to color it with the selected color
+        </p>
+        {/* The same action without a pointer: one button per vertex. */}
+        <div
+          role="group"
+          aria-label="Vertices"
+          className="flex flex-wrap items-center justify-center gap-2 mt-3"
+        >
+          {vertices.map((v) => (
+            <button
+              key={v.id}
+              type="button"
+              onClick={() => colorVertex(v.id)}
+              aria-label={`Vertex ${v.label}, ${
+                v.color === null ? 'uncoloured' : COLOR_NAMES[v.color]
+              }. Color it ${COLOR_NAMES[selectedColor]}`}
+              className="w-9 h-9 rounded-full border-2 border-gray-500 text-sm font-bold text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-violet-400 focus-visible:ring-offset-2"
+              style={{ backgroundColor: v.color === null ? '#94A3B8' : COLORS[v.color] }}
+            >
+              {v.label}
+            </button>
+          ))}
+        </div>
+        <p className="sr-only" aria-live="polite">
+          {announcement}
         </p>
       </div>
 

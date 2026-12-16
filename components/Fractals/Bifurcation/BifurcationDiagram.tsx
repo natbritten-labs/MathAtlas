@@ -8,6 +8,7 @@ import {
   PERIOD_DOUBLING_POINTS,
 } from '@/lib/fractals/bifurcation';
 import { ActionButton } from '@/components/shared/DemoControls';
+import { getCanvasPoint } from '@/lib/canvas-pointer';
 
 export function BifurcationDiagram() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -149,22 +150,19 @@ export function BifurcationDiagram() {
     renderBifurcation();
   }, [renderBifurcation]);
 
-  const handleCanvasClick = (e: React.MouseEvent) => {
-    const rect = canvasRef.current?.getBoundingClientRect();
-    if (!rect) return;
-
-    const px = e.clientX - rect.left;
-    const r = rMin + (px / width) * (rMax - rMin);
-    setSelectedR(r);
+  // r at the pointer, read along the axis as drawn (the canvas shrinks on narrow screens).
+  const rAtPointer = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    const { x } = getCanvasPoint(e, e.currentTarget);
+    const t = Math.min(1, Math.max(0, x / width));
+    return rMin + t * (rMax - rMin);
   };
 
-  const handleCanvasMove = (e: React.MouseEvent) => {
-    const rect = canvasRef.current?.getBoundingClientRect();
-    if (!rect) return;
+  const handleClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    setSelectedR(rAtPointer(e));
+  };
 
-    const px = e.clientX - rect.left;
-    const r = rMin + (px / width) * (rMax - rMin);
-    setHoveredR(r);
+  const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    setHoveredR(rAtPointer(e));
   };
 
   const zoomToRegion = (newMin: number, newMax: number) => {
@@ -174,6 +172,9 @@ export function BifurcationDiagram() {
 
   const period = selectedR !== null ? findPeriod(selectedR) : null;
   const lambda = selectedR !== null ? lyapunovExponent(selectedR) : null;
+  // Zooming changes the view, not the selection, so a selected r can sit outside
+  // the range on screen. Say so rather than show a readout with no line to match.
+  const selectedOutOfView = selectedR !== null && (selectedR < rMin || selectedR > rMax);
 
   return (
     <div className="bg-card rounded-lg border border-border overflow-hidden">
@@ -183,9 +184,10 @@ export function BifurcationDiagram() {
         height={height}
         className="w-full cursor-crosshair"
         style={{ maxWidth: width }}
-        onClick={handleCanvasClick}
-        onMouseMove={handleCanvasMove}
-        onMouseLeave={() => setHoveredR(null)}
+        onClick={handleClick}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={() => setHoveredR(null)}
+        aria-label="Bifurcation diagram of the logistic map"
       />
 
       <div className="p-4 border-t border-border space-y-4">
@@ -200,6 +202,7 @@ export function BifurcationDiagram() {
             <>
               <span className="text-red-500">
                 Selected: r = {selectedR.toFixed(4)}
+                {selectedOutOfView && <span>, outside this view</span>}
               </span>
               <span className="text-muted-foreground">
                 Period: {period === -1 ? 'Chaotic' : period}

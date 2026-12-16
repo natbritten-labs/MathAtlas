@@ -122,7 +122,9 @@ export default function EquilibriumPage() {
           <p>
             Each year the gap from equilibrium is multiplied by minus the ratio of the slopes, b/d, which with the curves
             drawn through the same point is the ratio of the supply elasticity to the demand elasticity. If supply is less
-            elastic than demand the cycles die out; if more elastic they grow; if equal they repeat for ever.
+            elastic than demand the cycles die out; if more elastic they grow; if equal they repeat for ever. The growth
+            has a limit, though: a price can’t fall below zero, and in the demo a bust that hits $0 ends the
+            growth and locks the market into a two-year cycle between $0 and the most any buyer will pay.
           </p>
           <p>
             Economists in the 1920s and 1930s noticed regular cycles in pig prices in Germany and the United States, and in
