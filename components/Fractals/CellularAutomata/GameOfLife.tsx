@@ -3,6 +3,8 @@
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { ActionButton, RangeInput } from '@/components/shared/DemoControls';
 import { getCanvasPoint } from '@/lib/canvas-pointer';
+import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
+import { cancelStroke, paintCell, startStroke, type PaintStroke } from '@/lib/fractals/paint-stroke';
 
 interface GameOfLifeProps {
   initialPattern?: 'random' | 'glider' | 'gliderGun' | 'pulsar' | 'clear';
@@ -61,7 +63,6 @@ export function GameOfLife({ initialPattern = 'random' }: GameOfLifeProps) {
   const [isRunning, setIsRunning] = useState(false);
   const [generation, setGeneration] = useState(0);
   const [speed, setSpeed] = useState(100);
-  const [isDrawing, setIsDrawing] = useState(false);
 
   const width = gridWidth * cellSize;
   const height = gridHeight * cellSize;
@@ -186,22 +187,27 @@ export function GameOfLife({ initialPattern = 'random' }: GameOfLifeProps) {
     }
   }, [grid, width, height]);
 
-  // Drawing
-  const handlePointerEvent = (e: React.PointerEvent<HTMLCanvasElement>, drawing: boolean) => {
-    if (!drawing && !isDrawing) return;
-
+  // Drawing: one pointer paints cells to life. A pinch (second finger, or the
+  // browser cancelling the pointer) takes back only what the stroke painted,
+  // and only if no tick or button has changed the grid since.
+  const paintAt = (e: React.PointerEvent<HTMLCanvasElement>, stroke: PaintStroke) => {
     const point = getCanvasPoint(e, e.currentTarget);
     const x = Math.floor(point.x / cellSize);
     const y = Math.floor(point.y / cellSize);
-
     if (x >= 0 && x < gridWidth && y >= 0 && y < gridHeight) {
-      setGrid((prev) => {
-        const newGrid = prev.map((row) => [...row]);
-        newGrid[y][x] = true;
-        return newGrid;
-      });
+      setGrid((prev) => paintCell(prev, x, y, stroke));
     }
   };
+
+  const paint = useSinglePointerDrag({
+    onStart: (e) => {
+      const stroke = startStroke();
+      paintAt(e, stroke);
+      return stroke;
+    },
+    onMove: paintAt,
+    onCancel: (stroke) => setGrid((prev) => cancelStroke(prev, stroke)),
+  });
 
   return (
     <div className="bg-card rounded-lg border border-border overflow-hidden">
@@ -210,17 +216,9 @@ export function GameOfLife({ initialPattern = 'random' }: GameOfLifeProps) {
         width={width}
         height={height}
         className="w-full cursor-crosshair"
-        // Drawing is a drag, so stop touch drags from scrolling the page.
-        style={{ maxWidth: width, touchAction: 'none' }}
-        onPointerDown={(e) => {
-          if (e.button !== 0) return;
-          e.currentTarget.setPointerCapture?.(e.pointerId);
-          setIsDrawing(true);
-          handlePointerEvent(e, true);
-        }}
-        onPointerMove={(e) => handlePointerEvent(e, false)}
-        onPointerUp={() => setIsDrawing(false)}
-        onPointerCancel={() => setIsDrawing(false)}
+        // One finger draws instead of scrolling; two fingers still pinch-zoom the page.
+        style={{ maxWidth: width, touchAction: 'pinch-zoom' }}
+        {...paint}
       />
 
       <div className="p-4 border-t border-border space-y-4">
