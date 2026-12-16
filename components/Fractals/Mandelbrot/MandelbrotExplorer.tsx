@@ -3,6 +3,7 @@
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { FRACTAL_PALETTES, ColorPalette } from '@/lib/fractals/coloring';
 import { ActionButton, RangeInput } from '@/components/shared/DemoControls';
+import { getCanvasPoint } from '@/lib/canvas-pointer';
 
 export function MandelbrotExplorer() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -175,31 +176,31 @@ export function MandelbrotExplorer() {
     gl.drawArrays(gl.TRIANGLES, 0, 6);
   }, [center, zoom, maxIterations, palette]);
 
-  // Mouse handlers
-  const handleMouseDown = (e: React.MouseEvent) => {
+  // Pointer handlers. Positions are in canvas pixels, which the shader's zoom is
+  // measured in, so a shrunk canvas still pans with the pointer.
+  const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (e.button !== 0) return;
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    const { x, y } = getCanvasPoint(e, e.currentTarget);
     setIsDragging(true);
-    setDragStart([e.clientX, e.clientY]);
+    setDragStart([x, y]);
     setDragCenterStart(center);
   };
 
-  const handleMouseMove = (e: React.MouseEvent) => {
-    const rect = canvasRef.current?.getBoundingClientRect();
-    if (rect) {
-      const x = e.clientX - rect.left;
-      const y = rect.height - (e.clientY - rect.top); // Flip Y
-      const cx = (x - width / 2) / zoom + center[0];
-      const cy = (y - height / 2) / zoom + center[1];
-      setMousePos([cx, cy]);
-    }
+  const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    const { x, y } = getCanvasPoint(e, e.currentTarget);
+    const cx = (x - width / 2) / zoom + center[0];
+    const cy = (height - y - height / 2) / zoom + center[1]; // Flip Y
+    setMousePos([cx, cy]);
 
     if (isDragging) {
-      const dx = (e.clientX - dragStart[0]) / zoom;
-      const dy = (e.clientY - dragStart[1]) / zoom;
+      const dx = (x - dragStart[0]) / zoom;
+      const dy = (y - dragStart[1]) / zoom;
       setCenter([dragCenterStart[0] - dx, dragCenterStart[1] + dy]);
     }
   };
 
-  const handleMouseUp = () => {
+  const handlePointerUp = () => {
     setIsDragging(false);
   };
 
@@ -233,13 +234,14 @@ export function MandelbrotExplorer() {
         ref={canvasRef}
         width={width}
         height={height}
-        onMouseDown={handleMouseDown}
-        onMouseMove={handleMouseMove}
-        onMouseUp={handleMouseUp}
-        onMouseLeave={handleMouseUp}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
         onWheel={handleWheel}
         className="w-full cursor-crosshair"
-        style={{ maxWidth: width }}
+        // Panning is a drag, so stop touch drags from scrolling the page.
+        style={{ maxWidth: width, touchAction: 'none' }}
       />
 
       <div className="p-4 border-t border-border space-y-4">

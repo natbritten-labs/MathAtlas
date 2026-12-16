@@ -2,6 +2,7 @@
 
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { ActionButton, RangeInput } from '@/components/shared/DemoControls';
+import { getCanvasPoint } from '@/lib/canvas-pointer';
 
 interface GameOfLifeProps {
   initialPattern?: 'random' | 'glider' | 'gliderGun' | 'pulsar' | 'clear';
@@ -186,14 +187,12 @@ export function GameOfLife({ initialPattern = 'random' }: GameOfLifeProps) {
   }, [grid, width, height]);
 
   // Drawing
-  const handleMouseEvent = (e: React.MouseEvent, drawing: boolean) => {
+  const handlePointerEvent = (e: React.PointerEvent<HTMLCanvasElement>, drawing: boolean) => {
     if (!drawing && !isDrawing) return;
 
-    const rect = canvasRef.current?.getBoundingClientRect();
-    if (!rect) return;
-
-    const x = Math.floor((e.clientX - rect.left) / cellSize);
-    const y = Math.floor((e.clientY - rect.top) / cellSize);
+    const point = getCanvasPoint(e, e.currentTarget);
+    const x = Math.floor(point.x / cellSize);
+    const y = Math.floor(point.y / cellSize);
 
     if (x >= 0 && x < gridWidth && y >= 0 && y < gridHeight) {
       setGrid((prev) => {
@@ -211,14 +210,17 @@ export function GameOfLife({ initialPattern = 'random' }: GameOfLifeProps) {
         width={width}
         height={height}
         className="w-full cursor-crosshair"
-        style={{ maxWidth: width }}
-        onMouseDown={(e) => {
+        // Drawing is a drag, so stop touch drags from scrolling the page.
+        style={{ maxWidth: width, touchAction: 'none' }}
+        onPointerDown={(e) => {
+          if (e.button !== 0) return;
+          e.currentTarget.setPointerCapture?.(e.pointerId);
           setIsDrawing(true);
-          handleMouseEvent(e, true);
+          handlePointerEvent(e, true);
         }}
-        onMouseMove={(e) => handleMouseEvent(e, false)}
-        onMouseUp={() => setIsDrawing(false)}
-        onMouseLeave={() => setIsDrawing(false)}
+        onPointerMove={(e) => handlePointerEvent(e, false)}
+        onPointerUp={() => setIsDrawing(false)}
+        onPointerCancel={() => setIsDrawing(false)}
       />
 
       <div className="p-4 border-t border-border space-y-4">
