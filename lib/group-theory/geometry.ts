@@ -14,13 +14,16 @@ interface Transform {
 }
 
 /**
- * Compute vertices of a regular n-gon centered at origin with given radius
- * Vertex 0 is at the top (angle -PI/2)
+ * Compute vertices of a regular n-gon centered at origin with given radius.
+ * Vertex 0 is at the top, and the positions run anticlockwise on screen
+ * (SVG coordinates, y down): position i is at angle -PI/2 - 2PI i/n. So the
+ * rotation r (i -> i + 1) turns the polygon anticlockwise, and the reflection
+ * s (i -> -i) is across the vertical axis through vertex 0.
  */
 export function regularPolygonVertices(n: number, radius: number = 1): Point[] {
   const vertices: Point[] = [];
   for (let i = 0; i < n; i++) {
-    const angle = (2 * Math.PI * i) / n - Math.PI / 2;
+    const angle = -Math.PI / 2 - (2 * Math.PI * i) / n;
     vertices.push({
       x: radius * Math.cos(angle),
       y: radius * Math.sin(angle),
@@ -28,6 +31,13 @@ export function regularPolygonVertices(n: number, radius: number = 1): Point[] {
   }
   return vertices;
 }
+
+/**
+ * The way r turns on screen, as a sign of the screen angle (y down): -1 is
+ * anticlockwise. For animating rotations with `interpolateSymmetry`, so r^k
+ * always sweeps k steps anticlockwise.
+ */
+export const R_SCREEN_TURN = -1;
 
 /**
  * Apply rotation by k steps (k * 2pi/n) to vertex indices
@@ -44,30 +54,13 @@ export function applyReflection(n: number): number[] {
 }
 
 /**
- * Apply a permutation to a set of points, returning new positions
+ * Draw the polygon after the symmetry `perm`, which sends vertex j to position
+ * perm[j]: entry j of the result is where label j is drawn. With this active
+ * convention, applying B and then A draws the composite A∘B
+ * (`compose(A, B)`), so A * B means "do B first, then A".
  */
-function applyPermutationToPoints(points: Point[], perm: number[]): Point[] {
-  const result = new Array(points.length);
-  for (let i = 0; i < perm.length; i++) {
-    result[perm[i]] = points[i];
-  }
-  return result;
-}
-
-/**
- * Interpolate between two sets of points for animation
- * t ranges from 0 to 1
- */
-export function interpolatePoints(from: Point[], to: Point[], t: number): Point[] {
-  const eased = cubicEaseOut(t);
-  return from.map((p, i) => ({
-    x: p.x + (to[i].x - p.x) * eased,
-    y: p.y + (to[i].y - p.y) * eased,
-  }));
-}
-
-function cubicEaseOut(t: number): number {
-  return 1 - Math.pow(1 - t, 3);
+export function applyPermutationToPoints(points: Point[], perm: number[]): Point[] {
+  return perm.map(position => points[position]);
 }
 
 /**

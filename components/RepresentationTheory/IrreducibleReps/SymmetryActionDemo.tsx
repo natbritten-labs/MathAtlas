@@ -2,67 +2,13 @@
 
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { ToggleButton } from '@/components/shared/DemoControls';
+import { S3_ELEMENTS, TRIANGLE_VERTICES, s3Frame, toScreen } from '@/lib/representation-theory/symmetry-actions';
 
 const W = 700;
 const H = 500;
 
-interface Point { x: number; y: number }
-
-// S3 acting on a triangle: 6 elements
-const TRIANGLE_VERTICES: Point[] = [
-  { x: 0, y: -1 },
-  { x: Math.sin(2 * Math.PI / 3), y: -Math.cos(2 * Math.PI / 3) },
-  { x: -Math.sin(2 * Math.PI / 3), y: -Math.cos(2 * Math.PI / 3) },
-];
-
 const VERTEX_COLORS = ['#f472b6', '#a78bfa', '#22d3ee'];
 const VERTEX_LABELS = ['1', '2', '3'];
-
-interface S3Element {
-  name: string;
-  permutation: number[]; // where each vertex goes
-  matrix2d: [number, number, number, number]; // 2x2 matrix for standard rep
-  character: { trivial: number; sign: number; standard: number };
-}
-
-const S3_ELEMENTS: S3Element[] = [
-  {
-    name: 'e (identity)',
-    permutation: [0, 1, 2],
-    matrix2d: [1, 0, 0, 1],
-    character: { trivial: 1, sign: 1, standard: 2 },
-  },
-  {
-    name: '(12) swap',
-    permutation: [1, 0, 2],
-    matrix2d: [0.5, -Math.sqrt(3) / 2, -Math.sqrt(3) / 2, -0.5],
-    character: { trivial: 1, sign: -1, standard: 0 },
-  },
-  {
-    name: '(13) swap',
-    permutation: [2, 1, 0],
-    matrix2d: [0.5, Math.sqrt(3) / 2, Math.sqrt(3) / 2, -0.5],
-    character: { trivial: 1, sign: -1, standard: 0 },
-  },
-  {
-    name: '(23) swap',
-    permutation: [0, 2, 1],
-    matrix2d: [-1, 0, 0, 1],
-    character: { trivial: 1, sign: -1, standard: 0 },
-  },
-  {
-    name: '(123) rotate',
-    permutation: [1, 2, 0],
-    matrix2d: [-0.5, -Math.sqrt(3) / 2, Math.sqrt(3) / 2, -0.5],
-    character: { trivial: 1, sign: 1, standard: -1 },
-  },
-  {
-    name: '(132) rotate',
-    permutation: [2, 0, 1],
-    matrix2d: [-0.5, Math.sqrt(3) / 2, -Math.sqrt(3) / 2, -0.5],
-    character: { trivial: 1, sign: 1, standard: -1 },
-  },
-];
 
 type RepType = 'trivial' | 'sign' | 'standard';
 
@@ -107,8 +53,7 @@ export function SymmetryActionDemo() {
     ctx.setLineDash([4, 4]);
     ctx.beginPath();
     TRIANGLE_VERTICES.forEach((v, i) => {
-      const px = cx1 + v.x * scale;
-      const py = cy1 + v.y * scale;
+      const { x: px, y: py } = toScreen(v, cx1, cy1, scale);
       if (i === 0) ctx.moveTo(px, py);
       else ctx.lineTo(px, py);
     });
@@ -118,8 +63,7 @@ export function SymmetryActionDemo() {
 
     // Ghost vertex dots
     TRIANGLE_VERTICES.forEach((v, i) => {
-      const px = cx1 + v.x * scale;
-      const py = cy1 + v.y * scale;
+      const { x: px, y: py } = toScreen(v, cx1, cy1, scale);
       ctx.fillStyle = VERTEX_COLORS[i] + '30';
       ctx.beginPath();
       ctx.arc(px, py, 8, 0, Math.PI * 2);
@@ -127,16 +71,13 @@ export function SymmetryActionDemo() {
     });
 
     // Draw animated triangle
-    const animatedVertices = TRIANGLE_VERTICES.map((v, i) => {
-      const targetIdx = el.permutation[i];
-      const target = TRIANGLE_VERTICES[targetIdx];
-      return {
-        x: cx1 + lerp(v.x, target.x, t) * scale,
-        y: cy1 + lerp(v.y, target.y, t) * scale,
-        color: VERTEX_COLORS[i],
-        label: VERTEX_LABELS[i],
-      };
-    });
+    // The triangle and the matrix columns move by the same motion, in maths coordinates.
+    const frame = s3Frame(el, t);
+    const animatedVertices = frame.vertices.map((v, i) => ({
+      ...toScreen(v, cx1, cy1, scale),
+      color: VERTEX_COLORS[i],
+      label: VERTEX_LABELS[i],
+    }));
 
     // Triangle fill with gradient
     ctx.fillStyle = 'rgba(244, 114, 182, 0.06)';
@@ -165,20 +106,17 @@ export function SymmetryActionDemo() {
 
     // Motion trail particles during animation
     if (t > 0 && t < 1) {
-      TRIANGLE_VERTICES.forEach((v, i) => {
-        const targetIdx = el.permutation[i];
-        const target = TRIANGLE_VERTICES[targetIdx];
-        for (let s = 0; s < 5; s++) {
-          const trailT = Math.max(0, t - s * 0.04);
-          const tx = cx1 + lerp(v.x, target.x, trailT) * scale;
-          const ty = cy1 + lerp(v.y, target.y, trailT) * scale;
+      for (let s = 0; s < 5; s++) {
+        const trailT = Math.max(0, t - s * 0.04);
+        s3Frame(el, trailT).vertices.forEach((p, i) => {
+          const { x: tx, y: ty } = toScreen(p, cx1, cy1, scale);
           const alpha = (1 - s / 5) * 0.3;
           ctx.fillStyle = VERTEX_COLORS[i] + Math.floor(alpha * 255).toString(16).padStart(2, '0');
           ctx.beginPath();
           ctx.arc(tx, ty, 4 - s * 0.5, 0, Math.PI * 2);
           ctx.fill();
-        }
-      });
+        });
+      }
     }
 
     // Vertices with glow
@@ -245,10 +183,11 @@ export function SymmetryActionDemo() {
 
       // Matrix entries with animation
       const mat = el.matrix2d;
-      const identMat = [1, 0, 0, 1];
+      // The columns are the images of the basis vectors, moved with the triangle.
+      const [c1, c2] = frame.columns;
       const entries = [
-        [lerp(identMat[0], mat[0], t), lerp(identMat[1], mat[1], t)],
-        [lerp(identMat[2], mat[2], t), lerp(identMat[3], mat[3], t)],
+        [c1.x, c2.x],
+        [c1.y, c2.y],
       ];
 
       entries.forEach((row, i) => {
@@ -279,20 +218,18 @@ export function SymmetryActionDemo() {
       const vecScale = 60;
 
       // e1 vector
-      const e1x = lerp(1, mat[0], t);
-      const e1y = lerp(0, mat[2], t);
-      drawArrow(ctx, cx2 - 80, vecBaseY, cx2 - 80 + e1x * vecScale, vecBaseY - e1y * vecScale, '#f472b6');
+      const e1 = toScreen(c1, cx2 - 80, vecBaseY, vecScale);
+      drawArrow(ctx, cx2 - 80, vecBaseY, e1.x, e1.y, '#f472b6');
       ctx.fillStyle = '#f472b6';
       ctx.font = '11px monospace';
       ctx.textAlign = 'center';
-      ctx.fillText('e1', cx2 - 80 + e1x * vecScale + 10, vecBaseY - e1y * vecScale);
+      ctx.fillText('e1', e1.x + 10, e1.y);
 
       // e2 vector
-      const e2x = lerp(0, mat[1], t);
-      const e2y = lerp(1, mat[3], t);
-      drawArrow(ctx, cx2 + 80, vecBaseY, cx2 + 80 + e2x * vecScale, vecBaseY - e2y * vecScale, '#a78bfa');
+      const e2 = toScreen(c2, cx2 + 80, vecBaseY, vecScale);
+      drawArrow(ctx, cx2 + 80, vecBaseY, e2.x, e2.y, '#a78bfa');
       ctx.fillStyle = '#a78bfa';
-      ctx.fillText('e2', cx2 + 80 + e2x * vecScale + 10, vecBaseY - e2y * vecScale);
+      ctx.fillText('e2', e2.x + 10, e2.y);
 
       // Origin dots
       ctx.fillStyle = '#334155';
