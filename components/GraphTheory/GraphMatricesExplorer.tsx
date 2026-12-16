@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { RotateCcw } from 'lucide-react';
 import { ToggleButton } from '@/components/shared/DemoControls';
+import { getCanvasPoint } from '@/lib/canvas-pointer';
 
 interface Vertex {
   id: string;
@@ -218,9 +219,7 @@ export function GraphMatricesExplorer() {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const rect = canvas.getBoundingClientRect();
-    const x = (e.clientX - rect.left) * (canvasWidth / rect.width);
-    const y = (e.clientY - rect.top) * (canvasHeight / rect.height);
+    const { x, y } = getCanvasPoint(e, canvas);
 
     const vertex = findVertexAt(x, y);
 

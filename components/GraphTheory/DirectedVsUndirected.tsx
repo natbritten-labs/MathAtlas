@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { RotateCcw, ArrowRight, Minus } from 'lucide-react';
+import { getCanvasPoint } from '@/lib/canvas-pointer';
 
 interface Vertex {
   id: string;
@@ -218,53 +219,86 @@ export function DirectedVsUndirected() {
     });
   }, [vertices, directedEdges, selectedVertex, activeCanvas]);
 
+  // Pick a vertex (or nothing) on one of the graphs. The first pick selects a
+  // vertex; a second, different vertex on the same graph adds an edge from it.
+  const pickVertex = (vertexId: string | null, type: 'undirected' | 'directed') => {
+    if (!vertexId) {
+      setSelectedVertex(null);
+      setActiveCanvas(null);
+      return;
+    }
+
+    if (selectedVertex && activeCanvas === type && selectedVertex !== vertexId) {
+      const newEdge = { source: selectedVertex, target: vertexId };
+
+      if (type === 'undirected') {
+        // Check if edge exists (in either direction)
+        const exists = undirectedEdges.some(
+          (e) =>
+            (e.source === selectedVertex && e.target === vertexId) ||
+            (e.source === vertexId && e.target === selectedVertex)
+        );
+        if (!exists) {
+          setUndirectedEdges([...undirectedEdges, newEdge]);
+        }
+      } else {
+        // For directed, check only this direction
+        const exists = directedEdges.some(
+          (e) => e.source === selectedVertex && e.target === vertexId
+        );
+        if (!exists) {
+          setDirectedEdges([...directedEdges, newEdge]);
+        }
+      }
+      setSelectedVertex(null);
+      setActiveCanvas(null);
+    } else {
+      setSelectedVertex(vertexId);
+      setActiveCanvas(type);
+    }
+  };
+
   // Handle canvas click
   const handleCanvasClick = (
     e: React.MouseEvent<HTMLCanvasElement>,
     type: 'undirected' | 'directed'
   ) => {
-    const canvas = e.currentTarget;
-    const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    const vertex = findVertexAt(x, y);
-
-    if (vertex) {
-      if (selectedVertex && selectedVertex !== vertex.id) {
-        // Add edge
-        const newEdge = { source: selectedVertex, target: vertex.id };
-
-        if (type === 'undirected') {
-          // Check if edge exists (in either direction)
-          const exists = undirectedEdges.some(
-            (e) =>
-              (e.source === selectedVertex && e.target === vertex.id) ||
-              (e.source === vertex.id && e.target === selectedVertex)
-          );
-          if (!exists) {
-            setUndirectedEdges([...undirectedEdges, newEdge]);
-          }
-        } else {
-          // For directed, check only this direction
-          const exists = directedEdges.some(
-            (e) => e.source === selectedVertex && e.target === vertex.id
-          );
-          if (!exists) {
-            setDirectedEdges([...directedEdges, newEdge]);
-          }
-        }
-        setSelectedVertex(null);
-        setActiveCanvas(null);
-      } else {
-        setSelectedVertex(vertex.id);
-        setActiveCanvas(type);
-      }
-    } else {
-      setSelectedVertex(null);
-      setActiveCanvas(null);
-    }
+    const { x, y } = getCanvasPoint(e, e.currentTarget);
+    pickVertex(findVertexAt(x, y)?.id ?? null, type);
   };
+
+  // The same action without a pointer: one button per vertex under each graph.
+  const vertexButtons = (type: 'undirected' | 'directed') => (
+    <div
+      role="group"
+      aria-label={`${type === 'undirected' ? 'Undirected' : 'Directed'} graph vertices`}
+      className="flex flex-wrap items-center gap-2 mt-3"
+    >
+      {vertices.map((v) => {
+        const selected = selectedVertex === v.id && activeCanvas === type;
+        return (
+          <button
+            key={v.id}
+            type="button"
+            onClick={() => pickVertex(v.id, type)}
+            aria-pressed={selected}
+            className={`w-8 h-8 rounded-full text-sm font-bold text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-offset-2 ${
+              type === 'undirected'
+                ? `focus-visible:ring-teal-400 ${selected ? 'bg-cyan-500' : 'bg-teal-500'}`
+                : `focus-visible:ring-violet-400 ${selected ? 'bg-violet-400' : 'bg-violet-500'}`
+            }`}
+          >
+            {v.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+
+  const selectionMessage =
+    selectedVertex && activeCanvas
+      ? `${vertices.find((v) => v.id === selectedVertex)?.label} selected on the ${activeCanvas} graph. Pick another vertex to add an edge.`
+      : '';
 
   // Reset graphs
   const handleReset = () => {
@@ -303,6 +337,7 @@ export function DirectedVsUndirected() {
               aria-label="Undirected graph"
             />
           </div>
+          {vertexButtons('undirected')}
           <div className="mt-3 text-sm text-muted-foreground">
             <p>
               Edges: {undirectedEdges.length} | Edge notation: {'{'}u, v{'}'}
@@ -328,6 +363,7 @@ export function DirectedVsUndirected() {
               aria-label="Directed graph"
             />
           </div>
+          {vertexButtons('directed')}
           <div className="mt-3 text-sm text-muted-foreground">
             <p>
               Edges: {directedEdges.length} | Edge notation: (u, v) or u → v
@@ -335,6 +371,10 @@ export function DirectedVsUndirected() {
           </div>
         </div>
       </div>
+
+      <p className="text-sm text-center text-muted-foreground mb-6" aria-live="polite">
+        {selectionMessage || 'Click two vertices, or press two vertex buttons, to add an edge.'}
+      </p>
 
       {/* Degree Comparison */}
       <div className="grid md:grid-cols-2 gap-6 mb-6">
