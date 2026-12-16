@@ -66,7 +66,7 @@ export function SymmetryExplorer() {
 
     setCurrentPerm(newPerm);
     animRef.current = requestAnimationFrame(animate);
-  }, [n, currentPerm, baseVertices]);
+  }, [currentPerm, baseVertices]);
 
   const reset = () => {
     if (animRef.current) cancelAnimationFrame(animRef.current);
