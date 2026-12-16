@@ -97,6 +97,7 @@ import {
   type ViewTransform,
 } from './useTilingState';
 import { ActionButton, RangeInput, ToggleButton } from '@/components/shared/DemoControls';
+import { useWheelZoom } from '@/hooks/useWheelZoom';
 
 /* ------------------------------------------------------------------ */
 /* Palette                                                             */
@@ -798,26 +799,24 @@ export function TilingCanvas({
     [caps.inspect, patch, scheduleIdleRender, toWorld],
   );
 
-  // Wheel has to be a non-passive listener or the page scrolls under the zoom.
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas || !caps.zoom) return;
-    const handler = (event: WheelEvent) => {
-      if (!state.view) return;
-      event.preventDefault();
-      const rect = canvas.getBoundingClientRect();
-      const px = event.clientX - rect.left - rect.width / 2;
-      const py = event.clientY - rect.top - rect.height / 2;
+  // Wheel zoom about the cursor; at the scale limits the page scrolls on.
+  useWheelZoom(
+    canvasRef,
+    ({ factor, x, y }) => {
+      const canvas = canvasRef.current;
+      if (!canvas || !state.view) return false;
+      const px = x - canvas.clientWidth / 2;
+      const py = y - canvas.clientHeight / 2;
+      const scale = clampScale(state.view.scale * factor);
+      if (scale === state.view.scale) return false;
       const worldX = state.view.x + px / state.view.scale;
       const worldY = state.view.y - py / state.view.scale;
-      const factor = Math.exp(-event.deltaY * 0.0015);
-      const scale = clampScale(state.view.scale * factor);
       // Keep the point under the cursor fixed.
       applyView({ x: worldX - px / scale, y: worldY + py / scale, scale }, true);
-    };
-    canvas.addEventListener('wheel', handler, { passive: false });
-    return () => canvas.removeEventListener('wheel', handler);
-  }, [applyView, caps.zoom, state.view]);
+      return true;
+    },
+    { enabled: caps.zoom },
+  );
 
   useEffect(
     () => () => {

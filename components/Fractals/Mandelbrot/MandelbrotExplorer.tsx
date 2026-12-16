@@ -1,10 +1,17 @@
 'use client';
 
-import React, { useRef, useEffect, useState, useCallback } from 'react';
+import React, { useRef, useEffect, useState, useCallback, useId } from 'react';
 import { FRACTAL_PALETTES, ColorPalette } from '@/lib/fractals/coloring';
 import { ActionButton, RangeInput } from '@/components/shared/DemoControls';
 import { getCanvasPoint } from '@/lib/canvas-pointer';
 import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
+import { panZoomKey, useWheelZoom } from '@/hooks/useWheelZoom';
+
+// Zoom is in pixels per unit. Past MAX_ZOOM the shader's 32-bit floats run out of precision.
+const MIN_ZOOM = 10;
+const MAX_ZOOM = 1e7;
+const KEY_ZOOM = 1.25;
+const KEY_PAN = 0.1; // fraction of the view per arrow press
 
 export function MandelbrotExplorer() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -19,6 +26,9 @@ export function MandelbrotExplorer() {
   const [dragStart, setDragStart] = useState<[number, number]>([0, 0]);
   const [dragCenterStart, setDragCenterStart] = useState<[number, number]>([0, 0]);
   const [mousePos, setMousePos] = useState<[number, number] | null>(null);
+  const zoomRef = useRef(zoom);
+  const iterationCreditRef = useRef(0);
+  const helpId = useId();
 
   const width = 700;
   const height = 500;
@@ -211,43 +221,70 @@ export function MandelbrotExplorer() {
     pan.onPointerMove(e);
   };
 
-  const handleWheel = (e: React.WheelEvent) => {
-    e.preventDefault();
-    const factor = e.deltaY > 0 ? 0.8 : 1.25;
-    setZoom((prev) => Math.max(10, prev * factor));
+  // Zoom about the centre; returns false when already at a limit.
+  const zoomBy = (factor: number) => {
+    const prev = zoomRef.current;
+    const next = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, prev * factor));
+    if (next === prev) return false;
+    zoomRef.current = next;
+    setZoom(next);
 
-    // Increase iterations at high zoom
-    if (factor > 1 && zoom > 1000) {
-      setMaxIterations((prev) => Math.min(2000, prev + 50));
+    // Add detail at high zoom: 50 iterations per 1.25x zoomed in, however
+    // finely a trackpad splits the gesture.
+    if (next > prev && prev > 1000) {
+      iterationCreditRef.current += (50 * Math.log(next / prev)) / Math.log(1.25);
+      const whole = Math.floor(iterationCreditRef.current);
+      if (whole > 0) {
+        iterationCreditRef.current -= whole;
+        setMaxIterations((it) => Math.min(2000, it + whole));
+      }
+    }
+    return true;
+  };
+
+  useWheelZoom(canvasRef, ({ factor }) => zoomBy(factor));
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    const action = panZoomKey(e);
+    if (!action) return;
+    // Stop handled keys reaching the window-level lesson navigation (arrows would change lesson).
+    e.preventDefault();
+    e.stopPropagation();
+    if ('zoom' in action) {
+      zoomBy(action.zoom > 0 ? KEY_ZOOM : 1 / KEY_ZOOM);
+    } else {
+      const [dx, dy] = action.pan;
+      const z = zoomRef.current;
+      setCenter(([cx, cy]) => [cx + (dx * KEY_PAN * width) / z, cy + (dy * KEY_PAN * height) / z]);
     }
   };
 
-  const resetView = () => {
-    setCenter([-0.5, 0]);
-    setZoom(200);
-    setMaxIterations(200);
-  };
-
-  // Famous locations
   const goToLocation = (cx: number, cy: number, z: number, iter: number) => {
     setCenter([cx, cy]);
+    zoomRef.current = z;
     setZoom(z);
     setMaxIterations(iter);
   };
 
+  const resetView = () => goToLocation(-0.5, 0, 200, 200);
+
   return (
-    <div className="bg-card rounded-lg border border-border overflow-hidden">
+    <div className="bg-card rounded-lg border border-border overflow-hidden" data-keyboard-scope>
       <canvas
         ref={canvasRef}
         width={width}
         height={height}
+        tabIndex={0}
+        role="application"
+        aria-label="Mandelbrot set explorer"
+        aria-describedby={helpId}
         onPointerDown={pan.onPointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={pan.onPointerUp}
         onPointerCancel={pan.onPointerCancel}
         onLostPointerCapture={pan.onLostPointerCapture}
-        onWheel={handleWheel}
-        className="w-full cursor-crosshair"
+        onKeyDown={handleKeyDown}
+        className="w-full cursor-crosshair focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-400"
         // One finger pans instead of scrolling; two fingers still pinch-zoom the page.
         style={{ maxWidth: width, touchAction: 'pinch-zoom' }}
       />
@@ -305,6 +342,15 @@ export function MandelbrotExplorer() {
           </div>
         </div>
 
+        <div className="flex flex-wrap gap-2">
+          <ActionButton onClick={() => zoomBy(KEY_ZOOM)} disabled={zoom >= MAX_ZOOM} size="default">
+            Zoom in
+          </ActionButton>
+          <ActionButton onClick={() => zoomBy(1 / KEY_ZOOM)} disabled={zoom <= MIN_ZOOM} size="default">
+            Zoom out
+          </ActionButton>
+        </div>
+
         {/* Famous locations */}
         <div>
           <label className="block text-sm font-medium text-foreground/80 mb-2">
@@ -338,9 +384,10 @@ export function MandelbrotExplorer() {
           </div>
         </div>
 
-        <p className="text-sm text-muted-foreground">
-          <strong>Drag</strong> to pan, <strong>scroll</strong> to zoom. GPU-accelerated
-          rendering allows smooth exploration of infinite fractal detail.
+        <p id={helpId} className="text-sm text-muted-foreground">
+          <strong>Drag</strong> to pan, <strong>scroll</strong> or pinch to zoom. With the image
+          focused, <strong>+</strong> and <strong>−</strong> zoom and the arrow keys pan.
+          GPU-accelerated rendering allows smooth exploration of infinite fractal detail.
         </p>
       </div>
     </div>

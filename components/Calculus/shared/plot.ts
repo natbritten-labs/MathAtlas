@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import { niceStep, sampleCurve, type Fn1 } from '@/lib/calculus/numeric';
 import { formatNumber } from '@/lib/calculus/expr';
 import { fillMathText, strokeMathText } from '@/lib/math-text';
+import type { WheelZoomEvent } from '@/hooks/useWheelZoom';
 
 /**
  * 2D plotting for the calculus modules. One semantic palette is shared by
@@ -479,7 +480,8 @@ export function pointerPos(e: { clientX: number; clientY: number; currentTarget:
 
 /**
  * Pan by dragging empty space and zoom with the wheel or a pinch, keeping
- * the point under the cursor fixed. Returns handlers to spread on the canvas.
+ * the point under the cursor fixed. Returns pointer handlers to spread on the
+ * canvas, and `onWheelZoom` to pass to `useWheelZoom`.
  * `onBoxChange` receives the new box; `isFree(px, py)` lets a demo reserve
  * pointer-downs for its own draggable handles.
  */
@@ -511,21 +513,15 @@ export function panZoomHandlers(
     onPointerUp() {
       drag = null;
     },
-    onWheel(e: React.WheelEvent<HTMLCanvasElement>) {
+    /** For `useWheelZoom`: returns false at the span limits so the page scrolls on. */
+    onWheelZoom({ factor: magnify, x, y }: WheelZoomEvent): boolean {
       const view = getView();
-      if (!view) return;
-      const [px, py] = pointerPos(e);
-      const factor = Math.exp(e.deltaY * 0.0015);
+      if (!view) return false;
+      const factor = 1 / magnify;
       const span = (view.xMax - view.xMin) * factor;
-      if (span < minSpan || span > maxSpan) return;
-      const cx = view.wx(px);
-      const cy = view.wy(py);
-      onBoxChange({
-        xMin: cx - (cx - view.xMin) * factor,
-        xMax: cx + (view.xMax - cx) * factor,
-        yMin: cy - (cy - view.yMin) * factor,
-        yMax: cy + (view.yMax - cy) * factor,
-      });
+      if (span < minSpan || span > maxSpan) return false;
+      onBoxChange(zoomBox(view, view.wx(x), view.wy(y), factor));
+      return true;
     },
   };
 }
