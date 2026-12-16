@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useRef, useCallback, useEffect } from 'react';
-import { regularPolygonVertices, getAllSymmetries, interpolatePoints, type Point } from '@/lib/group-theory/geometry';
+import { regularPolygonVertices, getAllSymmetries, type Point } from '@/lib/group-theory/geometry';
+import { dihedralTurn, interpolateSymmetry } from '@/lib/group-theory/rigid-motion';
 import { toCycleNotation, identity, type Permutation } from '@/lib/galois/groups';
 import { ActionButton } from '@/components/shared/DemoControls';
 import { MathText } from '@/components/shared/MathText';
@@ -50,14 +51,17 @@ export function SymmetryExplorer() {
       targetPoints[newPerm[i]] = baseVertices[i];
     }
 
-    fromPointsRef.current = [...displayPoints];
+    // Start from the settled state: a flip caught mid-animation is not a rigid image.
+    fromPointsRef.current = toPointsRef.current;
     toPointsRef.current = targetPoints;
     startTimeRef.current = performance.now();
+    // Symmetries here act on positions, so r always turns the way it turns the start shape.
+    const turn = dihedralTurn(baseVertices);
 
     const animate = (now: number) => {
       const elapsed = now - startTimeRef.current;
       const t = Math.min(elapsed / 600, 1);
-      const interpolated = interpolatePoints(fromPointsRef.current, toPointsRef.current, t);
+      const interpolated = interpolateSymmetry(fromPointsRef.current, toPointsRef.current, t, { turn });
       setDisplayPoints(interpolated);
       if (t < 1) {
         animRef.current = requestAnimationFrame(animate);
@@ -68,7 +72,7 @@ export function SymmetryExplorer() {
 
     setCurrentPerm(newPerm);
     animRef.current = requestAnimationFrame(animate);
-  }, [n, currentPerm, displayPoints, baseVertices]);
+  }, [n, currentPerm, baseVertices]);
 
   const reset = () => {
     if (animRef.current) cancelAnimationFrame(animRef.current);

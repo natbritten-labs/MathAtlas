@@ -55,22 +55,6 @@ function applyPermutationToPoints(points: Point[], perm: number[]): Point[] {
 }
 
 /**
- * Interpolate between two sets of points for animation
- * t ranges from 0 to 1
- */
-export function interpolatePoints(from: Point[], to: Point[], t: number): Point[] {
-  const eased = cubicEaseOut(t);
-  return from.map((p, i) => ({
-    x: p.x + (to[i].x - p.x) * eased,
-    y: p.y + (to[i].y - p.y) * eased,
-  }));
-}
-
-function cubicEaseOut(t: number): number {
-  return 1 - Math.pow(1 - t, 3);
-}
-
-/**
  * Get all symmetries of a regular n-gon as labeled transforms
  */
 export function getAllSymmetries(n: number, radius: number = 1): Transform[] {

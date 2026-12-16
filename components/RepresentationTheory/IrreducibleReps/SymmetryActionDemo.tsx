@@ -2,6 +2,7 @@
 
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { ToggleButton } from '@/components/shared/DemoControls';
+import { interpolateSymmetry } from '@/lib/group-theory/rigid-motion';
 
 const W = 700;
 const H = 500;
@@ -14,6 +15,9 @@ const TRIANGLE_VERTICES: Point[] = [
   { x: Math.sin(2 * Math.PI / 3), y: -Math.cos(2 * Math.PI / 3) },
   { x: -Math.sin(2 * Math.PI / 3), y: -Math.cos(2 * Math.PI / 3) },
 ];
+
+const BASIS: Point[] = [{ x: 1, y: 0 }, { x: 0, y: 1 }];
+const LINEAR = { ease: (t: number) => t };
 
 const VERTEX_COLORS = ['#f472b6', '#a78bfa', '#22d3ee'];
 const VERTEX_LABELS = ['1', '2', '3'];
@@ -127,16 +131,13 @@ export function SymmetryActionDemo() {
     });
 
     // Draw animated triangle
-    const animatedVertices = TRIANGLE_VERTICES.map((v, i) => {
-      const targetIdx = el.permutation[i];
-      const target = TRIANGLE_VERTICES[targetIdx];
-      return {
-        x: cx1 + lerp(v.x, target.x, t) * scale,
-        y: cy1 + lerp(v.y, target.y, t) * scale,
-        color: VERTEX_COLORS[i],
-        label: VERTEX_LABELS[i],
-      };
-    });
+    const targets = el.permutation.map(j => TRIANGLE_VERTICES[j]);
+    const animatedVertices = interpolateSymmetry(TRIANGLE_VERTICES, targets, t, LINEAR).map((v, i) => ({
+      x: cx1 + v.x * scale,
+      y: cy1 + v.y * scale,
+      color: VERTEX_COLORS[i],
+      label: VERTEX_LABELS[i],
+    }));
 
     // Triangle fill with gradient
     ctx.fillStyle = 'rgba(244, 114, 182, 0.06)';
@@ -165,20 +166,18 @@ export function SymmetryActionDemo() {
 
     // Motion trail particles during animation
     if (t > 0 && t < 1) {
-      TRIANGLE_VERTICES.forEach((v, i) => {
-        const targetIdx = el.permutation[i];
-        const target = TRIANGLE_VERTICES[targetIdx];
-        for (let s = 0; s < 5; s++) {
-          const trailT = Math.max(0, t - s * 0.04);
-          const tx = cx1 + lerp(v.x, target.x, trailT) * scale;
-          const ty = cy1 + lerp(v.y, target.y, trailT) * scale;
+      for (let s = 0; s < 5; s++) {
+        const trailT = Math.max(0, t - s * 0.04);
+        interpolateSymmetry(TRIANGLE_VERTICES, targets, trailT, LINEAR).forEach((p, i) => {
+          const tx = cx1 + p.x * scale;
+          const ty = cy1 + p.y * scale;
           const alpha = (1 - s / 5) * 0.3;
           ctx.fillStyle = VERTEX_COLORS[i] + Math.floor(alpha * 255).toString(16).padStart(2, '0');
           ctx.beginPath();
           ctx.arc(tx, ty, 4 - s * 0.5, 0, Math.PI * 2);
           ctx.fill();
-        }
-      });
+        });
+      }
     }
 
     // Vertices with glow
@@ -245,10 +244,11 @@ export function SymmetryActionDemo() {
 
       // Matrix entries with animation
       const mat = el.matrix2d;
-      const identMat = [1, 0, 0, 1];
+      // The columns are the images of the basis vectors, moved by the same rigid motion.
+      const [c1, c2] = interpolateSymmetry(BASIS, [{ x: mat[0], y: mat[2] }, { x: mat[1], y: mat[3] }], t, LINEAR);
       const entries = [
-        [lerp(identMat[0], mat[0], t), lerp(identMat[1], mat[1], t)],
-        [lerp(identMat[2], mat[2], t), lerp(identMat[3], mat[3], t)],
+        [c1.x, c2.x],
+        [c1.y, c2.y],
       ];
 
       entries.forEach((row, i) => {
@@ -279,8 +279,8 @@ export function SymmetryActionDemo() {
       const vecScale = 60;
 
       // e1 vector
-      const e1x = lerp(1, mat[0], t);
-      const e1y = lerp(0, mat[2], t);
+      const e1x = c1.x;
+      const e1y = c1.y;
       drawArrow(ctx, cx2 - 80, vecBaseY, cx2 - 80 + e1x * vecScale, vecBaseY - e1y * vecScale, '#f472b6');
       ctx.fillStyle = '#f472b6';
       ctx.font = '11px monospace';
@@ -288,8 +288,8 @@ export function SymmetryActionDemo() {
       ctx.fillText('e1', cx2 - 80 + e1x * vecScale + 10, vecBaseY - e1y * vecScale);
 
       // e2 vector
-      const e2x = lerp(0, mat[1], t);
-      const e2y = lerp(1, mat[3], t);
+      const e2x = c2.x;
+      const e2y = c2.y;
       drawArrow(ctx, cx2 + 80, vecBaseY, cx2 + 80 + e2x * vecScale, vecBaseY - e2y * vecScale, '#a78bfa');
       ctx.fillStyle = '#a78bfa';
       ctx.fillText('e2', cx2 + 80 + e2x * vecScale + 10, vecBaseY - e2y * vecScale);

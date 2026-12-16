@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useRef } from 'react';
-import { regularPolygonVertices, getAllSymmetries, interpolatePoints, type Point } from '@/lib/group-theory/geometry';
+import { regularPolygonVertices, getAllSymmetries, type Point } from '@/lib/group-theory/geometry';
+import { dihedralTurn, interpolateSymmetry } from '@/lib/group-theory/rigid-motion';
 import { toCycleNotation } from '@/lib/galois/groups';
 import { ActionButton } from '@/components/shared/DemoControls';
 import { MathText } from '@/components/shared/MathText';
@@ -27,9 +28,11 @@ export function SymmetryComposition() {
 
   const animate = (from: Point[], to: Point[], onDone: () => void) => {
     const start = performance.now();
+    // Each step acts on the labels, so r turns the way vertex 1 → vertex 0 runs now.
+    const turn = dihedralTurn(from);
     const run = (now: number) => {
       const t = Math.min((now - start) / 600, 1);
-      setPoints(interpolatePoints(from, to, t));
+      setPoints(interpolateSymmetry(from, to, t, { turn }));
       if (t < 1) {
         animRef.current = requestAnimationFrame(run);
       } else {

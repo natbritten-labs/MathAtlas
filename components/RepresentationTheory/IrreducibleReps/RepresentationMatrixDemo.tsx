@@ -3,6 +3,7 @@
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { MathText } from '@/components/shared/MathText';
 import { fillMathText } from '@/lib/math-text';
+import { interpolateSymmetry } from '@/lib/group-theory/rigid-motion';
 
 const W = 700;
 const H = 420;
@@ -34,6 +35,11 @@ const SQUARE_VERTICES = [
   { x: 1, y: -1 },
 ];
 
+const BASIS = [{ x: 1, y: 0 }, { x: 0, y: 1 }];
+const linear = (t: number) => t;
+// r is a quarter-turn anticlockwise, so r³ is shown as 270° the same way.
+const MOTION = { turn: 1 as const, ease: linear };
+
 const CORNER_COLORS = ['#f472b6', '#a78bfa', '#22d3ee', '#34d399'];
 
 export function RepresentationMatrixDemo() {
@@ -44,7 +50,6 @@ export function RepresentationMatrixDemo() {
   const startTimeRef = useRef(0);
 
   const easeInOut = (t: number) => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-  const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
   const draw = useCallback(() => {
     const canvas = canvasRef.current;
@@ -87,15 +92,15 @@ export function RepresentationMatrixDemo() {
     ctx.setLineDash([]);
 
     // Animated square
-    const transformed = SQUARE_VERTICES.map((v, i) => {
-      const targetX = mat[0] * v.x + mat[1] * v.y;
-      const targetY = mat[2] * v.x + mat[3] * v.y;
-      return {
-        x: cx + lerp(v.x, targetX, t) * scale,
-        y: cy - lerp(v.y, targetY, t) * scale,
-        color: CORNER_COLORS[i],
-      };
-    });
+    const targets = SQUARE_VERTICES.map(v => ({
+      x: mat[0] * v.x + mat[1] * v.y,
+      y: mat[2] * v.x + mat[3] * v.y,
+    }));
+    const transformed = interpolateSymmetry(SQUARE_VERTICES, targets, t, MOTION).map((v, i) => ({
+      x: cx + v.x * scale,
+      y: cy - v.y * scale,
+      color: CORNER_COLORS[i],
+    }));
 
     // Fill
     ctx.fillStyle = el.type === 'rotation' ? 'rgba(244, 114, 182, 0.06)' : 'rgba(167, 139, 250, 0.06)';
@@ -193,9 +198,11 @@ export function RepresentationMatrixDemo() {
     ctx.stroke();
 
     // Matrix entries
+    // The columns are the images of the basis vectors, moved by the same rigid motion.
+    const [c1, c2] = interpolateSymmetry(BASIS, [{ x: mat[0], y: mat[2] }, { x: mat[1], y: mat[3] }], t, MOTION);
     const entries = [
-      [lerp(1, mat[0], t), lerp(0, mat[1], t)],
-      [lerp(0, mat[2], t), lerp(1, mat[3], t)],
+      [c1.x, c2.x],
+      [c1.y, c2.y],
     ];
 
     entries.forEach((row, i) => {
