@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef } from 'react';
 import {
   catalan,
   generateAllBinaryTrees,
@@ -28,7 +28,7 @@ export function CatalanTreeEnumerator() {
   const safeIndex = Math.min(selectedIndex, catalanN - 1);
 
   return (
-    <div className="bg-card rounded-lg p-6 border border-border">
+    <div className="bg-card rounded-lg p-4 sm:p-6 border border-border">
       {/* Controls */}
       <div className="flex flex-wrap gap-4 mb-6 items-end">
         <div>
@@ -39,6 +39,7 @@ export function CatalanTreeEnumerator() {
             min={0}
             max={5}
             value={n}
+            aria-label="n (nodes/pairs)"
             onChange={(e) => {
               setN(Number(e.target.value));
               setSelectedIndex(0);
@@ -50,13 +51,14 @@ export function CatalanTreeEnumerator() {
           </span>
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Representations to show">
           {(['all', 'trees', 'paths', 'parens'] as ViewMode[]).map((mode) => (
             <ToggleButton
               pressed={viewMode === mode}
               onPressedChange={() => setViewMode(mode)}
               tone="emerald"
               size="default"
+              className="h-11 px-3 sm:h-9"
               key={mode}
             >
               {mode === 'all' && 'All Three'}
@@ -71,7 +73,7 @@ export function CatalanTreeEnumerator() {
       {/* Catalan Number Display */}
       <div className="mb-6 p-4 bg-emerald-50 dark:bg-emerald-900/30 rounded-lg">
         <div className="flex items-center gap-4">
-          <div>
+          <div className="whitespace-nowrap">
             <span className="text-sm text-emerald-700 dark:text-emerald-300">
               C<sub>{n}</sub> =
             </span>
@@ -87,35 +89,11 @@ export function CatalanTreeEnumerator() {
 
       {/* Structure Selector */}
       {catalanN > 1 && (
-        <div className="mb-6">
-          <label className="block text-sm font-medium text-foreground/80 mb-2">
-            Select structure ({safeIndex + 1} of {catalanN})
-          </label>
-          <div className="flex gap-2 flex-wrap">
-            {Array.from({ length: Math.min(catalanN, 14) }, (_, i) => (
-              <button
-                key={i}
-                onClick={() => setSelectedIndex(i)}
-                className={`w-8 h-8 rounded text-sm font-medium transition-colors ${
-                  i === safeIndex
-                    ? 'bg-emerald-600 text-white'
-                    : 'bg-secondary text-foreground/80 hover:bg-gray-200'
-                }`}
-              >
-                {i + 1}
-              </button>
-            ))}
-            {catalanN > 14 && (
-              <span className="text-sm text-gray-500 self-center">
-                ...and {catalanN - 14} more
-              </span>
-            )}
-          </div>
-        </div>
+        <StructureSelector count={catalanN} index={safeIndex} onSelect={setSelectedIndex} />
       )}
 
       {/* Visualizations */}
-      <div className={`grid gap-6 ${viewMode === 'all' ? 'md:grid-cols-3' : 'grid-cols-1'}`}>
+      <div className={`grid grid-cols-1 gap-6 ${viewMode === 'all' ? 'md:grid-cols-3' : ''}`}>
         {/* Binary Trees */}
         {(viewMode === 'all' || viewMode === 'trees') && (
           <div className="bg-muted/50 rounded-lg p-4">
@@ -179,80 +157,157 @@ export function CatalanTreeEnumerator() {
   );
 }
 
-// Tree visualization component
+const NAV_BUTTON =
+  'inline-flex h-11 items-center justify-center rounded-lg border border-border px-3 text-sm font-medium text-foreground/80 ' +
+  'hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 ' +
+  'focus-visible:ring-offset-card';
+
+/**
+ * Previous/next stepping plus one numbered button per structure. The numbers form a
+ * radio group with a roving tab stop, and the whole selector is a keyboard scope:
+ * the arrow keys step through structures here instead of changing the lesson.
+ */
+function StructureSelector({
+  count,
+  index,
+  onSelect,
+}: {
+  count: number;
+  index: number;
+  onSelect: (index: number) => void;
+}) {
+  const radios = useRef<Array<HTMLButtonElement | null>>([]);
+
+  const select = (next: number, focusRadio: boolean) => {
+    const wrapped = (next + count) % count;
+    onSelect(wrapped);
+    if (focusRadio) {
+      const radio = radios.current[wrapped];
+      radio?.focus();
+      radio?.scrollIntoView?.({ block: 'nearest' });
+    }
+  };
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    const inRadios = e.target instanceof HTMLElement && e.target.getAttribute('role') === 'radio';
+    let next: number | null = null;
+    if (e.key === 'ArrowRight' || (inRadios && e.key === 'ArrowDown')) next = index + 1;
+    else if (e.key === 'ArrowLeft' || (inRadios && e.key === 'ArrowUp')) next = index - 1;
+    else if (inRadios && e.key === 'Home') next = 0;
+    else if (inRadios && e.key === 'End') next = count - 1;
+    if (next === null || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    select(next, inRadios);
+  };
+
+  return (
+    <div className="mb-6" data-keyboard-scope onKeyDown={onKeyDown}>
+      <div className="mb-2 flex flex-wrap items-center gap-2">
+        <button type="button" className={NAV_BUTTON} onClick={() => select(index - 1, false)} aria-label="Previous structure">
+          ‹ Prev
+        </button>
+        <button type="button" className={NAV_BUTTON} onClick={() => select(index + 1, false)} aria-label="Next structure">
+          Next ›
+        </button>
+        <output aria-live="polite" className="px-1 text-sm font-medium tabular-nums text-foreground/80">
+          Structure {index + 1} of {count}
+        </output>
+      </div>
+      <div
+        role="radiogroup"
+        aria-label={`Structure, 1 to ${count}`}
+        className="flex max-h-[9.5rem] flex-wrap gap-1.5 overflow-y-auto p-1"
+      >
+        {Array.from({ length: count }, (_, i) => (
+          <button
+            key={i}
+            ref={(el) => {
+              radios.current[i] = el;
+            }}
+            type="button"
+            role="radio"
+            aria-checked={i === index}
+            aria-label={`Structure ${i + 1}`}
+            tabIndex={i === index ? 0 : -1}
+            onClick={() => onSelect(i)}
+            className={`h-10 min-w-10 rounded text-sm font-medium tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card ${
+              i === index
+                ? 'bg-emerald-600 text-white'
+                : 'bg-secondary text-foreground/80 hover:bg-muted'
+            }`}
+          >
+            {i + 1}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const TREE_COLUMN = 26;
+const TREE_LEVEL = 40;
+const TREE_PAD = 14;
+/** Drawings scale up to 1.5× their natural size, and never past their panel. */
+const MAX_SCALE = 1.5;
+
+/**
+ * Binary tree, laid out by in-order position: every node (internal and leaf) gets its
+ * own column, so the drawing is 2n + 1 columns wide instead of growing as 2^depth.
+ */
 function TreeVisualization({ tree }: { tree: BinaryTreeNode }) {
   const { nodes, edges, width, height } = useMemo(() => {
-    const nodes: Array<{ id: string; x: number; y: number; isLeaf: boolean }> = [];
+    const nodes: Array<{ x: number; y: number; isLeaf: boolean }> = [];
     const edges: Array<{ x1: number; y1: number; x2: number; y2: number }> = [];
+    let column = 0;
+    let maxDepth = 0;
 
-    const nodeRadius = 12;
-    const levelHeight = 40;
-    const minWidth = 200;
-
-    function layout(
-      node: BinaryTreeNode,
-      depth: number,
-      left: number,
-      right: number
-    ): { x: number; y: number } {
-      const x = (left + right) / 2;
-      const y = depth * levelHeight + 20;
-      const isLeaf = !node.left && !node.right;
-
-      nodes.push({ id: node.id, x, y, isLeaf });
-
-      if (node.left) {
-        const childPos = layout(node.left, depth + 1, left, x);
-        edges.push({ x1: x, y1: y + nodeRadius, x2: childPos.x, y2: childPos.y - nodeRadius });
+    function layout(node: BinaryTreeNode, depth: number): { x: number; y: number } {
+      maxDepth = Math.max(maxDepth, depth);
+      const left = node.left ? layout(node.left, depth + 1) : null;
+      const pos = { x: TREE_PAD + column * TREE_COLUMN, y: TREE_PAD + depth * TREE_LEVEL };
+      column += 1;
+      const right = node.right ? layout(node.right, depth + 1) : null;
+      nodes.push({ ...pos, isLeaf: !node.left && !node.right });
+      for (const child of [left, right]) {
+        if (child) edges.push({ x1: pos.x, y1: pos.y, x2: child.x, y2: child.y });
       }
-      if (node.right) {
-        const childPos = layout(node.right, depth + 1, x, right);
-        edges.push({ x1: x, y1: y + nodeRadius, x2: childPos.x, y2: childPos.y - nodeRadius });
-      }
-
-      return { x, y };
+      return pos;
     }
 
-    // Calculate tree depth
-    function getDepth(node: BinaryTreeNode): number {
-      if (!node.left && !node.right) return 0;
-      return 1 + Math.max(
-        node.left ? getDepth(node.left) : 0,
-        node.right ? getDepth(node.right) : 0
-      );
-    }
-
-    const depth = getDepth(tree);
-    const treeWidth = Math.max(minWidth, Math.pow(2, depth) * 30);
-    const treeHeight = (depth + 1) * levelHeight + 20;
-
-    layout(tree, 0, 0, treeWidth);
-
-    return { nodes, edges, width: treeWidth, height: treeHeight };
+    layout(tree, 0);
+    return {
+      nodes,
+      edges,
+      width: 2 * TREE_PAD + (column - 1) * TREE_COLUMN,
+      height: 2 * TREE_PAD + maxDepth * TREE_LEVEL,
+    };
   }, [tree]);
 
   return (
-    <svg width={Math.min(width, 200)} height={height} viewBox={`0 0 ${width} ${height}`}>
-      {/* Edges */}
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      width="100%"
+      className="block h-auto"
+      style={{ maxWidth: width * MAX_SCALE }}
+      role="img"
+      aria-label={`Binary tree with ${nodes.filter((n) => !n.isLeaf).length} internal nodes`}
+    >
       {edges.map((edge, i) => (
         <line
           key={i}
-          x1={edge.x1}
-          y1={edge.y1}
-          x2={edge.x2}
-          y2={edge.y2}
+          {...edge}
           stroke="currentColor"
           className="text-muted-foreground"
-          strokeWidth={2}
+          strokeWidth={2.5}
+          vectorEffect="non-scaling-stroke"
         />
       ))}
-      {/* Nodes */}
       {nodes.map((node) => (
         <circle
-          key={node.id}
+          key={`${node.x},${node.y}`}
           cx={node.x}
           cy={node.y}
-          r={node.isLeaf ? 6 : 12}
+          r={node.isLeaf ? 6 : 11}
           className={node.isLeaf
             ? 'fill-gray-300 dark:fill-gray-600'
             : 'fill-emerald-500 dark:fill-emerald-400'
@@ -288,7 +343,14 @@ function DyckPathVisualization({ path }: { path: DyckPath }) {
   }, [path, width, height, padding]);
 
   return (
-    <svg width={width} height={height}>
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      width="100%"
+      className="block h-auto"
+      style={{ maxWidth: width * MAX_SCALE }}
+      role="img"
+      aria-label="Dyck path"
+    >
       {/* Grid lines */}
       <line
         x1={padding}
@@ -337,7 +399,7 @@ function ParenthesizationVisualization({ paren }: { paren: Parenthesization }) {
         return (
           <div
             key={i}
-            className="flex items-end justify-center w-6"
+            className="flex min-w-0 items-end justify-center w-6"
             style={{ height: '100%' }}
           >
             <div
