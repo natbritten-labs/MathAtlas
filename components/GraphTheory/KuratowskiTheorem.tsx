@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { RotateCcw } from 'lucide-react';
 import { getCanvasPoint } from '@/lib/canvas-pointer';
+import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
 
 interface Vertex {
   id: string;
@@ -72,7 +73,6 @@ export function KuratowskiTheorem() {
   const [vertices, setVertices] = useState<Vertex[]>(k5Vertices);
   const [edges, setEdges] = useState<Edge[]>(k5Edges);
   const [draggingVertex, setDraggingVertex] = useState<string | null>(null);
-  const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
 
   const canvasWidth = 400;
   const canvasHeight = 270;
@@ -165,45 +165,28 @@ export function KuratowskiTheorem() {
     [vertices]
   );
 
-  // Mouse handlers
-  const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    const canvas = canvasRef.current;
-    if (!canvas || e.button !== 0) return;
-
-    const { x, y } = getCanvasPoint(e, canvas);
-
-    const vertex = findVertexAt(x, y);
-    if (vertex) {
-      canvas.setPointerCapture?.(e.pointerId);
+  // Drag a vertex with one pointer. A pinch (second finger, or the browser
+  // cancelling the pointer) puts the vertex back where the drag started.
+  const vertexDrag = useSinglePointerDrag({
+    onStart: (e) => {
+      const { x, y } = getCanvasPoint(e, e.currentTarget);
+      const vertex = findVertexAt(x, y);
+      if (!vertex) return null;
       setDraggingVertex(vertex.id);
-      setDragOffset({ x: x - vertex.x, y: y - vertex.y });
-    }
-  };
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    if (!draggingVertex) return;
-
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const point = getCanvasPoint(e, canvas);
-    const x = Math.max(
-      vertexRadius,
-      Math.min(canvasWidth - vertexRadius, point.x - dragOffset.x)
-    );
-    const y = Math.max(
-      vertexRadius,
-      Math.min(canvasHeight - vertexRadius, point.y - dragOffset.y)
-    );
-
-    setVertices(
-      vertices.map((v) => (v.id === draggingVertex ? { ...v, x, y } : v))
-    );
-  };
-
-  const handlePointerUp = () => {
-    setDraggingVertex(null);
-  };
+      return { id: vertex.id, offset: { x: x - vertex.x, y: y - vertex.y }, origin: { x: vertex.x, y: vertex.y } };
+    },
+    onMove: (e, drag) => {
+      const point = getCanvasPoint(e, e.currentTarget);
+      const x = Math.max(vertexRadius, Math.min(canvasWidth - vertexRadius, point.x - drag.offset.x));
+      const y = Math.max(vertexRadius, Math.min(canvasHeight - vertexRadius, point.y - drag.offset.y));
+      setVertices((prev) => prev.map((v) => (v.id === drag.id ? { ...v, x, y } : v)));
+    },
+    onEnd: () => setDraggingVertex(null),
+    onCancel: (drag) => {
+      setVertices((prev) => prev.map((v) => (v.id === drag.id ? { ...v, ...drag.origin } : v)));
+      setDraggingVertex(null);
+    },
+  });
 
   // Reset
   const handleReset = () => {
@@ -368,12 +351,9 @@ export function KuratowskiTheorem() {
             ref={canvasRef}
             width={canvasWidth}
             height={canvasHeight}
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={handlePointerUp}
-            onPointerCancel={handlePointerUp}
-            // Vertices are dragged, so stop touch drags from scrolling the page.
-            style={{ touchAction: 'none' }}
+            {...vertexDrag}
+            // One finger drags a vertex instead of scrolling; two fingers still pinch-zoom the page.
+            style={{ touchAction: 'pinch-zoom' }}
             className="cursor-grab active:cursor-grabbing bg-card rounded w-full"
             aria-label="Kuratowski theorem demo"
           />
