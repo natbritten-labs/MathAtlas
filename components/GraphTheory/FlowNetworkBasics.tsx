@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { RotateCcw } from 'lucide-react';
 import { ActionButton, ToggleButton } from '@/components/shared/DemoControls';
+import { getCanvasPoint } from '@/lib/canvas-pointer';
 
 interface Vertex {
   id: string;
@@ -206,9 +207,7 @@ export function FlowNetworkBasics() {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const rect = canvas.getBoundingClientRect();
-    const x = (e.clientX - rect.left) * (canvasWidth / rect.width);
-    const y = (e.clientY - rect.top) * (canvasHeight / rect.height);
+    const { x, y } = getCanvasPoint(e, canvas);
 
     const edge = findEdgeAt(x, y);
     setSelectedEdge(edge?.id || null);

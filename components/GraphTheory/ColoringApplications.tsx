@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { RotateCcw, Play, Calendar } from 'lucide-react';
 import { ActionButton } from '@/components/shared/DemoControls';
+import { getCanvasPoint } from '@/lib/canvas-pointer';
 
 interface Exam {
   id: string;
@@ -215,9 +216,7 @@ export function ColoringApplications() {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const { x, y } = getCanvasPoint(e, canvas);
 
     const exam = findExamAt(x, y);
     if (exam) {

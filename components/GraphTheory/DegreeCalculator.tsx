@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { RotateCcw } from 'lucide-react';
+import { getCanvasPoint } from '@/lib/canvas-pointer';
 
 interface Vertex {
   id: string;
@@ -218,9 +219,7 @@ export function DegreeCalculator() {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const { x, y } = getCanvasPoint(e, canvas);
 
     const vertex = findVertexAt(x, y);
 
@@ -239,13 +238,11 @@ export function DegreeCalculator() {
   };
 
   // Handle mouse move
-  const handleMouseMove = (e: React.MouseEvent<HTMLCanvasElement>) => {
+  const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const { x, y } = getCanvasPoint(e, canvas);
 
     const vertex = findVertexAt(x, y);
     setHoveredVertex(vertex?.id || null);
@@ -265,8 +262,8 @@ export function DegreeCalculator() {
               width={canvasWidth}
               height={canvasHeight}
               onClick={handleCanvasClick}
-              onMouseMove={handleMouseMove}
-              onMouseLeave={() => setHoveredVertex(null)}
+              onPointerMove={handlePointerMove}
+              onPointerLeave={() => setHoveredVertex(null)}
               className="cursor-pointer bg-card rounded w-full"
               aria-label="Degree calculator graph"
             />

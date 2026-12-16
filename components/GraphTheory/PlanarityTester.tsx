@@ -3,6 +3,8 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { RotateCcw, Move } from 'lucide-react';
 import { ToggleButton } from '@/components/shared/DemoControls';
+import { getCanvasPoint } from '@/lib/canvas-pointer';
+import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
 
 interface Vertex {
   id: string;
@@ -129,7 +131,6 @@ export function PlanarityTester() {
   const [vertices, setVertices] = useState<Vertex[]>(presets[0].vertices);
   const [edges, setEdges] = useState<Edge[]>(presets[0].edges);
   const [draggingVertex, setDraggingVertex] = useState<string | null>(null);
-  const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
 
   const canvasWidth = 400;
   const canvasHeight = 270;
@@ -221,42 +222,28 @@ export function PlanarityTester() {
     [vertices]
   );
 
-  // Handle mouse down
-  const handleMouseDown = (e: React.MouseEvent<HTMLCanvasElement>) => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    const vertex = findVertexAt(x, y);
-    if (vertex) {
+  // Drag a vertex with one pointer. A pinch (second finger, or the browser
+  // cancelling the pointer) puts the vertex back where the drag started.
+  const vertexDrag = useSinglePointerDrag({
+    onStart: (e) => {
+      const { x, y } = getCanvasPoint(e, e.currentTarget);
+      const vertex = findVertexAt(x, y);
+      if (!vertex) return null;
       setDraggingVertex(vertex.id);
-      setDragOffset({ x: x - vertex.x, y: y - vertex.y });
-    }
-  };
-
-  // Handle mouse move
-  const handleMouseMove = (e: React.MouseEvent<HTMLCanvasElement>) => {
-    if (!draggingVertex) return;
-
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const rect = canvas.getBoundingClientRect();
-    const x = Math.max(vertexRadius, Math.min(canvasWidth - vertexRadius, e.clientX - rect.left - dragOffset.x));
-    const y = Math.max(vertexRadius, Math.min(canvasHeight - vertexRadius, e.clientY - rect.top - dragOffset.y));
-
-    setVertices(
-      vertices.map((v) => (v.id === draggingVertex ? { ...v, x, y } : v))
-    );
-  };
-
-  // Handle mouse up
-  const handleMouseUp = () => {
-    setDraggingVertex(null);
-  };
+      return { id: vertex.id, offset: { x: x - vertex.x, y: y - vertex.y }, origin: { x: vertex.x, y: vertex.y } };
+    },
+    onMove: (e, drag) => {
+      const point = getCanvasPoint(e, e.currentTarget);
+      const x = Math.max(vertexRadius, Math.min(canvasWidth - vertexRadius, point.x - drag.offset.x));
+      const y = Math.max(vertexRadius, Math.min(canvasHeight - vertexRadius, point.y - drag.offset.y));
+      setVertices((prev) => prev.map((v) => (v.id === drag.id ? { ...v, x, y } : v)));
+    },
+    onEnd: () => setDraggingVertex(null),
+    onCancel: (drag) => {
+      setVertices((prev) => prev.map((v) => (v.id === drag.id ? { ...v, ...drag.origin } : v)));
+      setDraggingVertex(null);
+    },
+  });
 
   // Reset to preset positions
   const handleReset = () => {
@@ -415,10 +402,9 @@ export function PlanarityTester() {
             ref={canvasRef}
             width={canvasWidth}
             height={canvasHeight}
-            onMouseDown={handleMouseDown}
-            onMouseMove={handleMouseMove}
-            onMouseUp={handleMouseUp}
-            onMouseLeave={handleMouseUp}
+            {...vertexDrag}
+            // One finger drags a vertex instead of scrolling; two fingers still pinch-zoom the page.
+            style={{ touchAction: 'pinch-zoom' }}
             className="cursor-grab active:cursor-grabbing bg-card rounded w-full"
             aria-label="Planarity tester - drag vertices"
           />
