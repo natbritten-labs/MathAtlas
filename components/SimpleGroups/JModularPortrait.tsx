@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { GLSL_OKLAB_HUE, useShaderCanvas } from '@/components/ComplexAnalysis/useShaderCanvas';
 import { jInvariant, reduceTau, type Cx } from '@/lib/simple-groups/moonshine';
+import { useWheelZoom } from '@/hooks/useWheelZoom';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
 
 /*
@@ -186,18 +187,18 @@ export function JModularPortrait() {
     return fitAspect({ xmin, xmax: xmin + w, ymin: cy - fy * h, ymax: cy - fy * h + h });
   };
 
-  useEffect(() => {
+  useWheelZoom(canvasRef, ({ factor, x, y }) => {
     const el = canvasRef.current;
-    if (!el) return;
-    const onWheel = (e: WheelEvent) => {
-      e.preventDefault();
-      const t = toTau(e.clientX, e.clientY);
-      setView((v) => zoomAt(v, t.re, t.im, Math.exp(e.deltaY * 0.0015)));
-    };
-    el.addEventListener('wheel', onWheel, { passive: false });
-    return () => el.removeEventListener('wheel', onWheel);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [canvasRef, fitAspect]);
+    if (!el) return false;
+    const r = el.getBoundingClientRect();
+    const v = viewRef.current;
+    const t = toTau(x + r.left, y + r.top, v);
+    const next = zoomAt(v, t.re, t.im, 1 / factor);
+    if (next === v) return false;
+    viewRef.current = next;
+    setView(next);
+    return true;
+  });
 
   const onPointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId);

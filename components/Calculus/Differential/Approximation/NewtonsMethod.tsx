@@ -33,6 +33,7 @@ import { compile1, diff, formatNumber, parse, toText, type Expr } from '@/lib/ca
 import { autoRange } from '@/lib/calculus/limits';
 import { correctDigits, newtonBasin, newtonOrbit, newtonSteps, rootsOfUnity } from '@/lib/calculus/newton';
 import { MathText } from '@/components/shared/MathText';
+import { useWheelZoom } from '@/hooks/useWheelZoom';
 
 /**
  * Newton’s method. On the real line: from a guess x₀, follow the tangent down
@@ -417,6 +418,15 @@ function ComplexNewton({ modeSwitch }: { modeSwitch: React.ReactNode }) {
     [n, box, orbit]
   );
 
+  useWheelZoom(canvasRef, ({ factor, x, y }) => {
+    const v = viewRef.current;
+    if (!v) return false;
+    const span = (box.xMax - box.xMin) / factor;
+    if (span < 1e-9 || span > 20) return false;
+    setBox(zoomBox(box, v.wx(x), v.wy(y), 1 / factor));
+    return true;
+  });
+
   const zoomAt = (factor: number) => {
     const cx = start ? start[0] : (box.xMin + box.xMax) / 2;
     const cy = start ? start[1] : (box.yMin + box.yMax) / 2;
@@ -463,15 +473,6 @@ function ComplexNewton({ modeSwitch }: { modeSwitch: React.ReactNode }) {
           setStart([v.wx(px), v.wy(py)]);
         }}
         onPointerCancel={() => (panRef.current = null)}
-        onWheel={(e) => {
-          const v = viewRef.current;
-          if (!v) return;
-          const [px, py] = pointerPos(e);
-          const span = box.xMax - box.xMin;
-          const factor = Math.exp(e.deltaY * 0.0015);
-          if (span * factor < 1e-9 || span * factor > 20) return;
-          setBox(zoomBox(box, v.wx(px), v.wy(py), factor));
-        }}
       />
       <DemoControls>
         {modeSwitch}

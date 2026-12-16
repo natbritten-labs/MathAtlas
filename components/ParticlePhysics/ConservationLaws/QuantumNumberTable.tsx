@@ -5,6 +5,7 @@ import { STANDARD_MODEL_PARTICLES, formatMass } from '@/lib/particle-physics/par
 import { PARTICLE_COLORS } from '@/lib/particle-physics/constants';
 import { Particle } from '@/lib/particle-physics/types';
 import { fillMathText } from '@/lib/math-text';
+import { useWheelZoom } from '@/hooks/useWheelZoom';
 
 /**
  * QuantumNumberTable -- A complete reference table of every Standard Model
@@ -142,6 +143,7 @@ const TABLE_Y = 52;
 const HEADER_H = 38;
 const ROW_H = 28;
 const GROUP_HEADER_H = 24;
+const BOTTOM_FADE_H = 40;
 
 export function QuantumNumberTable() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -254,12 +256,22 @@ export function QuantumNumberTable() {
     [getCanvasCoords],
   );
 
-  const handleWheel = useCallback(
-    (e: React.WheelEvent<HTMLCanvasElement>) => {
-      setScrollY((prev) => Math.max(0, prev + e.deltaY * 0.5));
+  // Rows scroll inside the canvas; at the top or bottom the page scrolls instead.
+  const contentH = grouped.reduce((h, g) => h + (g.type ? GROUP_HEADER_H : 0) + g.particles.length * ROW_H, 0);
+  const maxScroll = Math.max(0, contentH - (HEIGHT - TABLE_Y - HEADER_H - BOTTOM_FADE_H));
+  useWheelZoom(
+    canvasRef,
+    ({ deltaY }) => {
+      const next = Math.min(maxScroll, Math.max(0, scrollY + deltaY * 0.5));
+      if (next === scrollY) return false;
+      setScrollY(next);
+      return true;
     },
-    [],
+    { pinch: false },
   );
+  useEffect(() => {
+    if (scrollY > maxScroll) setScrollY(maxScroll);
+  }, [scrollY, maxScroll]);
 
   // --- Render loop ---
   useEffect(() => {
@@ -433,7 +445,7 @@ export function QuantumNumberTable() {
 
       // Bottom fade
       ctx.restore();
-      const fadeH = 40;
+      const fadeH = BOTTOM_FADE_H;
       const fade = ctx.createLinearGradient(0, HEIGHT - fadeH, 0, HEIGHT);
       fade.addColorStop(0, 'rgba(10, 10, 26, 0)');
       fade.addColorStop(1, 'rgba(10, 10, 26, 1)');
@@ -456,7 +468,6 @@ export function QuantumNumberTable() {
         className="w-full cursor-pointer"
         onClick={handleClick}
         onMouseMove={handleMouseMove}
-        onWheel={handleWheel}
       />
     </div>
   );

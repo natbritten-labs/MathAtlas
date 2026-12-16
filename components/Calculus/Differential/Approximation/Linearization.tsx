@@ -31,6 +31,7 @@ import {
 import { compile1, diff, formatNumber, parse, toText, type Expr } from '@/lib/calculus/expr';
 import { autoRange } from '@/lib/calculus/limits';
 import { errorOrder, linearization, quadraticApproximation } from '@/lib/calculus/approximation';
+import { useWheelZoom } from '@/hooks/useWheelZoom';
 
 /**
  * The tangent line as the best straight-line guess. L(x) = f(a) + f′(a)(x − a)
@@ -172,6 +173,8 @@ export function Linearization() {
     return { lin, qd };
   }, [m, a, fa, dfa, ddfa, dx]);
 
+  useWheelZoom(canvasRef, pan.onWheelZoom);
+
   const { canvasRef: logRef } = useCanvas(
     (ctx, width, height) => {
       const ys = curves.lin.map((p) => p[1]).filter(Number.isFinite);
@@ -295,7 +298,6 @@ export function Linearization() {
             dragRef.current = null;
             pan.onPointerUp();
           }}
-          onWheel={pan.onWheel}
         />
         <canvas
           ref={logRef}

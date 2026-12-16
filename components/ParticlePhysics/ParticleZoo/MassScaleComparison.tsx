@@ -6,6 +6,7 @@ import { PARTICLE_COLORS } from '@/lib/particle-physics/constants';
 import { Particle } from '@/lib/particle-physics/types';
 import { ActionButton } from '@/components/shared/DemoControls';
 import { fillMathText } from '@/lib/math-text';
+import { useWheelZoom } from '@/hooks/useWheelZoom';
 
 /**
  * MassScaleComparison -- A horizontal logarithmic mass scale spanning
@@ -140,32 +141,28 @@ export function MassScaleComparison() {
 
   const handleMouseUp = useCallback(() => setDragging(false), []);
 
-  const handleWheel = useCallback(
-    (e: React.WheelEvent<HTMLCanvasElement>) => {
-      e.preventDefault();
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-      const rect = canvas.getBoundingClientRect();
-      const sx = WIDTH / rect.width;
-      const mx = (e.clientX - rect.left) * sx;
-      const anchorLog = toLogM(mx);
+  useWheelZoom(canvasRef, ({ factor, x }) => {
+    const canvas = canvasRef.current;
+    if (!canvas || !canvas.clientWidth) return false;
+    const mx = x * (WIDTH / canvas.clientWidth);
+    const anchorLog = toLogM(mx);
 
-      const zoomFactor = e.deltaY > 0 ? 1.1 : 0.9;
-      const range = viewMax - viewMin;
-      const newRange = Math.max(0.5, Math.min(FULL_MAX - FULL_MIN + 2, range * zoomFactor));
+    const range = viewMax - viewMin;
+    const newRange = Math.max(0.5, Math.min(FULL_MAX - FULL_MIN + 2, range / factor));
+    // At either limit, let the page scroll instead.
+    if (Math.abs(newRange - range) < 1e-9) return false;
 
-      const ratio = (anchorLog - viewMin) / range;
-      let newMin = anchorLog - ratio * newRange;
-      let newMax = anchorLog + (1 - ratio) * newRange;
+    const ratio = (anchorLog - viewMin) / range;
+    let newMin = anchorLog - ratio * newRange;
+    let newMax = anchorLog + (1 - ratio) * newRange;
 
-      if (newMin < FULL_MIN - 1) newMin = FULL_MIN - 1;
-      if (newMax > FULL_MAX + 1) newMax = FULL_MAX + 1;
+    if (newMin < FULL_MIN - 1) newMin = FULL_MIN - 1;
+    if (newMax > FULL_MAX + 1) newMax = FULL_MAX + 1;
 
-      setViewMin(newMin);
-      setViewMax(newMax);
-    },
-    [viewMin, viewMax, toLogM],
-  );
+    setViewMin(newMin);
+    setViewMax(newMax);
+    return true;
+  });
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -339,7 +336,6 @@ export function MassScaleComparison() {
           handleMouseUp();
           setHoveredId(null);
         }}
-        onWheel={handleWheel}
       />
       <div className="p-3 flex items-center justify-between text-sm">
         <span className="text-gray-400">Drag to pan, scroll to zoom</span>
