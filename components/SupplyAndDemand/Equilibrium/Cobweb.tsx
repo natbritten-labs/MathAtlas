@@ -13,7 +13,13 @@ import {
 import { drawPoint, drawScreenText, useAnimationFrame, useCanvas } from '@/components/Calculus/shared/plot';
 import { ECON } from '@/components/shared/economicsPalette';
 import { demandThrough, supplyThrough } from '@/lib/supply-and-demand/curves';
-import { cobweb } from '@/lib/supply-and-demand/markets';
+import {
+  cobweb,
+  cobwebChartBounds,
+  cobwebFloorCycle,
+  cobwebRegime,
+  observedGapRatio,
+} from '@/lib/supply-and-demand/markets';
 import {
   SMALL_FONT,
   clearChart,
@@ -31,12 +37,13 @@ import {
  * price they saw last autumn; the harvest must then sell for whatever buyers
  * will pay, and that price guides next spring's planting. Traced on the
  * chart, quantity and price spiral around the equilibrium, inwards when
- * farmers respond less strongly to price than buyers do, outwards when more.
+ * farmers respond less strongly to price than buyers do, outwards when more,
+ * until the price hits its $0 floor and the market locks into a two-year
+ * cycle.
  */
 
 const HEIGHT = 380;
-const Q_MAX = 12;
-const P_MAX = 12;
+const START_MAX = 9;
 const Q0 = 6;
 const P0 = 6;
 const DEMAND_ELASTICITY = 1;
@@ -53,9 +60,15 @@ export function Cobweb() {
   const D = useMemo(() => demandThrough(Q0, P0, DEMAND_ELASTICITY), []);
   const S = useMemo(() => supplyThrough(Q0, P0, supplyE), [supplyE]);
   const path = useMemo(() => cobweb(D, S, start, SEASONS), [D, S, start]);
+  // axes sized from the supply curve and the slider's highest starting price,
+  // so every point this elasticity can reach is on the chart
+  const { qMax: Q_MAX, pMax: P_MAX } = useMemo(() => cobwebChartBounds(D, S, START_MAX), [D, S]);
   const ratio = D.b / S.d;
   const visible = path.slice(0, shownSeasons);
   const last = visible[visible.length - 1];
+  const regime = cobwebRegime(D, S, visible);
+  const firstFloored = visible.findIndex((s) => s.floored);
+  const observed = last && regime === 'floored' ? observedGapRatio(path, visible.length - 1, P0) : NaN;
 
   useAnimationFrame((dt) => {
     clockRef.current += dt;
@@ -91,8 +104,8 @@ export function Cobweb() {
           [s.q, s.p],
         ];
         for (const [q, p] of pts) {
-          const x = view.sx(Math.min(q, Q_MAX));
-          const y = view.sy(Math.min(p, P_MAX));
+          const x = view.sx(q);
+          const y = view.sy(p);
           if (first) {
             ctx.moveTo(view.sx(0), y);
             ctx.lineTo(x, y);
@@ -103,11 +116,20 @@ export function Cobweb() {
       ctx.stroke();
       visible.forEach((s, i) => {
         const latest = i === visible.length - 1;
-        drawPoint(ctx, view, Math.min(s.q, Q_MAX), Math.min(s.p, P_MAX), { color: latest ? ECON.price : 'rgba(253, 230, 138, 0.6)', r: latest ? 6 : 3 });
+        drawPoint(ctx, view, s.q, s.p, { color: latest ? ECON.price : 'rgba(253, 230, 138, 0.6)', r: latest ? 6 : 3 });
       });
-      if (last) drawScreenText(ctx, `year ${visible.length}`, view.sx(Math.min(last.q, Q_MAX)) + 8, view.sy(Math.min(last.p, P_MAX)), { color: ECON.price, font: SMALL_FONT, baseline: 'middle' });
+      if (last) {
+        // keep the label inside the chart when the point sits at the right edge
+        const right = view.sx(last.q) + 60 > width;
+        drawScreenText(ctx, `year ${visible.length}`, view.sx(last.q) + (right ? -8 : 8), view.sy(last.p) - (last.p === 0 ? 10 : 0), {
+          color: ECON.price,
+          font: SMALL_FONT,
+          baseline: 'middle',
+          align: right ? 'right' : 'left',
+        });
+      }
     },
-    [D, S, visible, start]
+    [D, S, visible, start, Q_MAX, P_MAX]
   );
 
   const { canvasRef: seriesRef } = useCanvas(
@@ -118,19 +140,29 @@ export function Cobweb() {
       drawPriceLine(ctx, view, P0, { color: 'rgba(253, 230, 138, 0.45)', label: `equilibrium ${money(P0, 0)}` });
       const barW = (view.sx(1) - view.sx(0)) * 0.6;
       visible.forEach((s, i) => {
-        const p = Math.min(s.p, P_MAX);
+        const p = s.p;
         ctx.fillStyle = p >= P0 ? 'rgba(244, 63, 94, 0.55)' : 'rgba(52, 211, 153, 0.55)';
         const x = view.sx(i + 1) - barW / 2;
         ctx.fillRect(x, Math.min(view.sy(p), view.sy(P0)), barW, Math.abs(view.sy(p) - view.sy(P0)));
       });
+      if (firstFloored >= 0) {
+        drawScreenText(ctx, '$0 floor', view.sx(firstFloored + 1), view.sy(0) - 8, {
+          color: ECON.price,
+          font: SMALL_FONT,
+          align: 'center',
+          baseline: 'bottom',
+        });
+      }
     },
-    [visible]
+    [visible, firstFloored, P_MAX]
   );
 
   const verdict =
-    Math.abs(ratio - 1) < 0.03
+    regime === 'floored'
+      ? flooredVerdict(firstFloored + 1, cobwebFloorCycle(D, S))
+      : regime === 'box'
       ? 'Farmers respond exactly as strongly as buyers, so the web is a box: the price flips between the same two values for ever.'
-      : ratio < 1
+      : regime === 'inward'
         ? `Each year’s gap from equilibrium is ${num(ratio, 2)} times the last, with the sign flipped. The web spirals in and the market settles.`
         : `Each year’s gap from equilibrium is ${num(ratio, 2)} times the last, with the sign flipped. Farmers overreact and the web spirals outwards: boom, bust, bigger boom.`;
 
@@ -157,7 +189,11 @@ export function Cobweb() {
           <DemoStat value={visible.length} label="years so far" />
           <DemoStat value={last ? num(last.q, 1) : '–'} label="harvest (million bushels)" tone="orange" />
           <DemoStat value={last ? money(last.p) : '–'} label="price that sells it" tone="amber" />
-          <DemoStat value={num(ratio, 2)} label="gap multiplier per year" alarming={ratio > 1.03} />
+          {regime === 'floored' ? (
+            <DemoStat value={Number.isFinite(observed) ? num(observed, 2) : '–'} label="gap multiplier last year (held by the $0 floor)" />
+          ) : (
+            <DemoStat value={num(ratio, 2)} label="gap multiplier per year" alarming={ratio > 1.03} />
+          )}
         </div>
         <DemoCallout>{verdict}</DemoCallout>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -202,10 +238,18 @@ export function Cobweb() {
         </div>
         <DemoNote>
           Demand has elasticity 1 at the equilibrium of 6 million bushels at $6. The multiplier is the ratio of the
-          slopes, steepness of demand over steepness of supply; above 1 the cycle grows until something (storage,
-          futures markets, smarter forecasts) breaks it.
+          slopes, steepness of demand over steepness of supply; above 1 the cycle grows until something breaks it. Here
+          that is the $0 floor on prices; in real markets storage, futures markets and smarter forecasts step in sooner.
         </DemoNote>
       </DemoControls>
     </DemoFrame>
   );
+}
+
+function flooredVerdict(year: number, cycle: { plantedAtZero: number; high: number; locked: boolean }): string {
+  const planting = cycle.plantedAtZero > 0.05 ? `only ${num(cycle.plantedAtZero, 1)} million bushels` : 'nothing';
+  const start = `Prices can’t fall below $0. In year ${year} the glut was so big that the price hit that floor, and at $0 farmers plant ${planting}.`;
+  return cycle.locked
+    ? `${start} The swings stop growing: the market locks into a two-year boom and bust between $0 and ${money(cycle.high)}.`
+    : `${start} From then on the swings no longer grow by the same factor each year.`;
 }
