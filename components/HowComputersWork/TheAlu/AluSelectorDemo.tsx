@@ -7,6 +7,7 @@ import { ALU_UNIT, RV32I_MNEMONIC, allResults } from '@/lib/computers/arithmetic
 import { bin, bitsOf, fromTwos } from '@/lib/computers/bits';
 import { BitCells } from '../shared/BitCells';
 import { INK } from '../shared/palette';
+import { num } from '../shared/format';
 
 /**
  * An 8-bit ALU with an operation selector. Inside, every unit computes at once, the adder (for add
@@ -39,7 +40,7 @@ export function AluSelectorDemo() {
   const results = useMemo(() => allResults(a, b, BITS), [a, b]);
   const r = results[op];
   const flip = (v: bigint, i: number) => v ^ (BigInt(1) << BigInt(BITS - 1 - i));
-  const signed = (v: bigint) => Number(fromTwos(v, BITS));
+  const signed = (v: bigint) => num(fromTwos(v, BITS));
   const unit = ALU_UNIT[op];
 
   let extra = '';

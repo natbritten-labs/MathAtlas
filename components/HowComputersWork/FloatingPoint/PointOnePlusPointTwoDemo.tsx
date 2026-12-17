@@ -154,7 +154,7 @@ export function PointOnePlusPointTwoDemo() {
                     <g key={t}>
                       <line x1={pos(t)} x2={pos(t)} y1={52} y2={68} stroke={t === 0 ? INK.machine : INK.dim} strokeWidth={t === 0 ? 3 : 1.5} />
                       <text x={pos(t)} y={84} textAnchor="middle" fill={t === 0 ? INK.machine : INK.dim}>
-                        {t === 0 ? 'result' : `${t > 0 ? '+' : ''}${t}`}
+                        {t === 0 ? 'result' : `${t > 0 ? '+' : '−'}${Math.abs(t)}`}
                       </text>
                     </g>
                   ))}

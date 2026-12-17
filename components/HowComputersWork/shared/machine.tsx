@@ -6,6 +6,7 @@ import { assemble, type Program } from '@/lib/computers/assembler';
 import { createMachine, step as stepMachine, load, type Machine, type StepRecord } from '@/lib/computers/cpu';
 import { ABI_NAMES, decode, fields, type Field } from '@/lib/computers/riscv-isa';
 import { FIELD_COLOURS, INK } from './palette';
+import { num } from './format';
 
 /** Most instructions a "Run" will execute before stopping to say the program may not end. */
 export const MAX_RUN_STEPS = 200_000;
@@ -110,7 +111,7 @@ export function useMachine(source: string, ref: RefObject<Element | null>, onSte
 }
 
 /** A register's value for display. */
-const regText = (v: number, mode: 'dec' | 'hex') => (mode === 'hex' ? `0x${(v >>> 0).toString(16).padStart(8, '0')}` : String(v));
+const regText = (v: number, mode: 'dec' | 'hex') => (mode === 'hex' ? `0x${(v >>> 0).toString(16).padStart(8, '0')}` : num(v));
 
 /** The 32 registers in a grid, the one just written highlighted. */
 export function RegisterTable({ regs, written, mode = 'dec', only }: { regs: Int32Array; written?: number | null; mode?: 'dec' | 'hex'; only?: readonly number[] }) {

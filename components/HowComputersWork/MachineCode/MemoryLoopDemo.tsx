@@ -9,6 +9,7 @@ import { BUBBLE_SORT, SUM_ARRAY } from '@/lib/computers/programs';
 import { disassemble } from '@/lib/computers/riscv-isa';
 import { Listing, MemoryTable, labelsByAddress, useMachine } from '../shared/machine';
 import { INK } from '../shared/palette';
+import { num } from '../shared/format';
 
 /**
  * Loops, branches and memory: sum an array or bubble-sort one, with the words in memory shown as
@@ -108,7 +109,7 @@ export function MemoryLoopDemo() {
         </>
       ) : (
         <>
-          Sorted: {now.join(', ')}. That took {c.loads} loads, {c.stores} stores (two per swap, so {c.stores / 2} swaps) and {machine.steps} instructions. Bubble sort compares
+          Sorted: {now.map(num).join(', ')}. That took {c.loads} loads, {c.stores} stores (two per swap, so {c.stores / 2} swaps) and {machine.steps} instructions. Bubble sort compares
           every neighbouring pair on each pass, so its work grows with the square of the array’s length.
         </>
       );

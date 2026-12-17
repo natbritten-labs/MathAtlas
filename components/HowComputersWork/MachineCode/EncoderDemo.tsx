@@ -7,6 +7,7 @@ import { assemble } from '@/lib/computers/assembler';
 import { ABI_NAMES, decode, disassemble, fields, signExtend, type Decoded } from '@/lib/computers/riscv-isa';
 import { EncodedWord } from '../shared/machine';
 import { FIELD_COLOURS, INK } from '../shared/palette';
+import { num } from '../shared/format';
 
 /**
  * Type one RISC-V instruction and see the 32 bits it assembles to, every field coloured; or type
@@ -41,7 +42,7 @@ function describe(d: Decoded): string {
   if (d.def.funct3 !== undefined && d.def.cls !== 'system') parts.push(`funct3 ${d.def.funct3.toString(2).padStart(3, '0')}${d.def.funct7 !== undefined ? ` and funct7 ${d.def.funct7.toString(2).padStart(7, '0')} pick` : ' picks'} ${d.name}`);
   const regs = fields(w, d.def.format).filter((f) => f.name === 'rd' || f.name === 'rs1' || f.name === 'rs2');
   if (regs.length) parts.push(regs.map((f) => `${f.name} = ${f.value} (${ABI_NAMES[f.value]})`).join(', '));
-  if (d.def.format !== 'R' && d.def.cls !== 'system') parts.push(`the immediate is ${d.def.format === 'U' ? `0x${d.imm.toString(16)}` : d.imm}`);
+  if (d.def.format !== 'R' && d.def.cls !== 'system') parts.push(`the immediate is ${d.def.format === 'U' ? `0x${d.imm.toString(16)}` : num(d.imm)}`);
   return parts.join('; ');
 }
 
@@ -81,7 +82,7 @@ export function EncoderDemo() {
       <>
         <span className="font-mono">{disassemble(word)}</span> = 0x{(word >>> 0).toString(16).padStart(8, '0')}. {describe(decoded)}. {FORMAT_NOTE[decoded.def.format]}
         {mode === 'encode' && encoded.words.length > 1 ? ` “${text.trim()}” is a pseudo-instruction: the assembler turned it into ${encoded.words.length} real instructions, ${encoded.words.map((w) => disassemble(w)).join(' then ')}.` : ''}
-        {decoded.def.format === 'I' && decoded.imm < 0 ? ` The immediate ${decoded.imm} is stored as ${(decoded.imm & 0xfff).toString(2)}, its 12-bit two’s complement.` : ''}
+        {decoded.def.format === 'I' && decoded.imm < 0 ? ` The immediate ${num(decoded.imm)} is stored as ${(decoded.imm & 0xfff).toString(2)}, its 12-bit two’s complement.` : ''}
       </>
     );
 
@@ -131,7 +132,7 @@ export function EncoderDemo() {
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={decoded ? decoded.def.format : '–'} label="format" />
           <DemoStat value={decoded ? decoded.name : '–'} label="instruction" />
-          <DemoStat value={word === null ? '–' : signExtend(word, 32)} label="the same bits as a signed number" />
+          <DemoStat value={word === null ? '–' : num(signExtend(word, 32))} label="the same bits as a signed number" />
         </div>
         <DemoCallout>{callout}</DemoCallout>
         <DemoNote>The encodings follow the RISC-V unprivileged specification, RV32I. Registers can be written by number (x10) or by their ABI name (a0).</DemoNote>

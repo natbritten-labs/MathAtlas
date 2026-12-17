@@ -6,6 +6,7 @@ import { PixelSvg } from '@/components/CollatzConjecture/shared/chart';
 import { bin, fromTwos, negateSteps } from '@/lib/computers/bits';
 import { patternOf, wheelAdd, type WheelMove } from '@/lib/computers/numbers';
 import { INK } from '../shared/palette';
+import { num } from '../shared/format';
 
 /**
  * Two's complement on a wheel. The 2ⁿ bit patterns sit round a circle; read unsigned they run
@@ -49,14 +50,14 @@ export function TwosComplementWheelDemo() {
   if (last.kind === 'start')
     callout = (
       <>
-        The pointer is on {bin(pattern, bits)}. Read as an unsigned number that is {pattern}; read as two’s complement it is <strong>{s}</strong>. Patterns starting with 1 are the
+        The pointer is on {bin(pattern, bits)}. Read as an unsigned number that is {pattern}; read as two’s complement it is <strong>{num(s)}</strong>. Patterns starting with 1 are the
         negative half: the top bit is worth −{half} instead of +{half}.
       </>
     );
   else if (last.kind === 'move') {
     const { move, k } = last;
     const sFrom = signed(move.from);
-    const sum = `${sFrom} ${k < 0 ? '−' : '+'} ${Math.abs(k)}`;
+    const sum = `${num(sFrom)} ${k < 0 ? '−' : '+'} ${Math.abs(k)}`;
     if (move.signedOverflow && move.unsignedWrap)
       callout = (
         <>
@@ -68,20 +69,20 @@ export function TwosComplementWheelDemo() {
       callout = (
         <>
           <strong style={{ color: SEAM_S }}>Signed overflow.</strong> {sum} should be {move.signedTrue}, but {bits} bits only reach {k > 0 ? half - 1 : `−${half}`}, so the pointer
-          crossed the rose seam and landed on {bin(move.to, bits)} = {signed(move.to)}. The unsigned reading, {move.from} {k < 0 ? '−' : '+'} {Math.abs(k)} = {move.to}, is fine.
+          crossed the rose seam and landed on {bin(move.to, bits)} = {num(signed(move.to))}. The unsigned reading, {move.from} {k < 0 ? '−' : '+'} {Math.abs(k)} = {move.to}, is fine.
         </>
       );
     else if (move.unsignedWrap)
       callout = (
         <>
           The pointer crossed the orange seam: as unsigned numbers {move.from} {k < 0 ? '−' : '+'} {Math.abs(k)} = {move.unsignedTrue} doesn’t fit, and a carry {k < 0 ? '(a borrow)' : ''}{' '}
-          fell off the top. But the signed answer is exactly right: {sum} = <strong>{signed(move.to)}</strong>. That is why one adder serves both kinds of number.
+          fell off the top. But the signed answer is exactly right: {sum} = <strong>{num(signed(move.to))}</strong>. That is why one adder serves both kinds of number.
         </>
       );
     else
       callout = (
         <>
-          {sum} = <strong>{signed(move.to)}</strong>, pattern {bin(move.to, bits)}. No seam crossed, so the signed and unsigned readings are both right.
+          {sum} = <strong>{num(signed(move.to))}</strong>, pattern {bin(move.to, bits)}. No seam crossed, so the signed and unsigned readings are both right.
         </>
       );
   } else {
@@ -102,8 +103,8 @@ export function TwosComplementWheelDemo() {
     else
       callout = (
         <>
-          Negating {signed(from)}: invert every bit, {bin(from, bits)} → {bin(inverted, bits)} (that is {signed(inverted)}, one less than the answer), then add one →{' '}
-          <strong>{bin(to, bits)}</strong> = {signed(to)}. The pattern and its negative add to 2<sup>{bits}</sup>, which wraps to 0.
+          Negating {num(signed(from))}: invert every bit, {bin(from, bits)} → {bin(inverted, bits)} (that is {num(signed(inverted))}, one less than the answer), then add one →{' '}
+          <strong>{bin(to, bits)}</strong> = {num(signed(to))}. The pattern and its negative add to 2<sup>{bits}</sup>, which wraps to 0.
         </>
       );
   }
@@ -163,7 +164,7 @@ export function TwosComplementWheelDemo() {
                         </text>
                       )}
                       <text x={ix} y={iy + 4} textAnchor="middle" fontSize={11} fontWeight={on ? 700 : 400} fill={on ? INK.one : neg ? INK.machine : INK.text}>
-                        {signed(p)}
+                        {num(signed(p))}
                       </text>
                     </g>
                   );
@@ -213,7 +214,7 @@ export function TwosComplementWheelDemo() {
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={bin(pattern, bits)} label="bit pattern" />
           <DemoStat value={pattern} label="read unsigned" />
-          <DemoStat value={s} label="read as two’s complement" />
+          <DemoStat value={num(s)} label="read as two’s complement" />
         </div>
         <DemoCallout>{callout}</DemoCallout>
         <DemoNote>

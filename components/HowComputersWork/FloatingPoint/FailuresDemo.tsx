@@ -19,6 +19,7 @@ import {
   type IntConversion,
 } from '@/lib/computers/fp-stories';
 import { INK } from '../shared/palette';
+import { grouped } from '../shared/format';
 
 /**
  * Two real failures worked through with the module's own arithmetic. The Patriot battery at
@@ -50,7 +51,7 @@ export function FailuresDemo() {
   if (story === 'patriot')
     callout = (
       <>
-        After {hours} hour{hours === 1 ? '' : 's'} the clock has counted {ticksIn(hours).toLocaleString('en-US')} tenths of a second. Each was converted with a 1/10 that is{' '}
+        After {hours} hour{hours === 1 ? '' : 's'} the clock has counted {grouped(ticksIn(hours))} tenths of a second. Each was converted with a 1/10 that is{' '}
         {decimals.error} too small, so the computed time is behind by <strong style={{ color: drift > 0.1 ? INK.fault : INK.text }}>{drift.toFixed(4)} s</strong>.{' '}
         {gaoRow ? (
           <>
@@ -65,15 +66,15 @@ export function FailuresDemo() {
   else if (conversion.fits)
     callout = (
       <>
-        {bh.toLocaleString('en-US')} rounds to {conversion.rounded.toLocaleString('en-US')}, which fits in a 16-bit signed integer ({INT16_MIN.toLocaleString('en-US')} to{' '}
-        {INT16_MAX.toLocaleString('en-US')}). On Ariane 4’s trajectory the value stayed in this range, which is why the conversion was left unprotected. Ariane 5 built up
+        {grouped(bh)} rounds to {grouped(conversion.rounded)}, which fits in a 16-bit signed integer ({grouped(INT16_MIN)} to{' '}
+        {grouped(INT16_MAX)}). On Ariane 4’s trajectory the value stayed in this range, which is why the conversion was left unprotected. Ariane 5 built up
         horizontal velocity about five times faster.
       </>
     );
   else if (conv === 'trap')
     callout = (
       <>
-        <strong style={{ color: INK.fault }}>Operand Error.</strong> {bh.toLocaleString('en-US')} does not fit in 16 bits. On flight 501 this exception, unhandled, shut down the
+        <strong style={{ color: INK.fault }}>Operand Error.</strong> {grouped(bh)} does not fit in 16 bits. On flight 501 this exception, unhandled, shut down the
         inertial reference computer about 37 seconds after the main engines started to ignite; the backup unit had failed the same way one 72 ms data cycle earlier. The failed unit
         sent a diagnostic bit pattern, which the flight computer read as flight data. It swung the engine nozzles to full deflection, the angle of attack passed 20 degrees, and the
         aerodynamic loads broke the boosters away, which triggered self-destruction.
@@ -82,14 +83,14 @@ export function FailuresDemo() {
   else if (conv === 'wrap')
     callout = (
       <>
-        Keeping the low 16 bits turns {conversion.rounded.toLocaleString('en-US')} into <strong style={{ color: INK.fault }}>{conversion.value!.toLocaleString('en-US')}</strong>:
+        Keeping the low 16 bits turns {grouped(conversion.rounded)} into <strong style={{ color: INK.fault }}>{grouped(conversion.value!)}</strong>:
         no error at all, just a wrong number, possibly with the wrong sign. Silent wrap-around is not safer than an exception, only quieter.
       </>
     );
   else
     callout = (
       <>
-        Clamping gives {conversion.value!.toLocaleString('en-US')}: wrong, but at least the nearest value that fits. Whether that is acceptable depends on what the number is used
+        Clamping gives {grouped(conversion.value!)}: wrong, but at least the nearest value that fits. Whether that is acceptable depends on what the number is used
         for, which is the analysis the Inquiry Board found missing.
       </>
     );
@@ -193,7 +194,7 @@ export function FailuresDemo() {
                     </text>
                     <line x1={sx(v)} x2={sx(v)} y1={30} y2={70} stroke={conversion.fits ? INK.one : INK.fault} strokeWidth={3} />
                     <text x={Math.max(40, Math.min(w - 40, sx(v)))} y={98} textAnchor="middle" fill={conversion.fits ? INK.one : INK.fault} fontSize={FONT.label}>
-                      {bh.toLocaleString('en-US')}
+                      {grouped(bh)}
                     </text>
                   </g>
                 );
@@ -217,7 +218,7 @@ export function FailuresDemo() {
             <LabeledSlider label="Hours of continuous running" value={hours} min={0} max={100} onValueChange={(v) => setHours(Math.round(v))} />
             <div className="grid grid-cols-3 gap-3">
               <DemoStat value={`${drift.toFixed(4)} s`} label="clock error (24-bit register)" alarming={hours >= 20} />
-              <DemoStat className={WRAP_STAT} value={`${driftWithFormat(hours, BINARY64).toExponential(1).replace('e', ' × 10^')} s`} label="the same with a binary64 tenth" />
+              <DemoStat className={WRAP_STAT} value={`${driftWithFormat(hours, BINARY64).toExponential(1).replace('e', ' × 10^').replace('^-', '^−')} s`} label="the same with a binary64 tenth" />
               <DemoStat value={gaoRow ? `${gaoRow.shiftMetres} m` : '—'} label="GAO range-gate shift" />
             </div>
           </>
@@ -233,7 +234,7 @@ export function FailuresDemo() {
             />
             <OptionGroup<IntConversion> aria-label="Conversion" value={conv} onValueChange={setConv} options={CONVERSIONS} />
             <div className="grid grid-cols-2 gap-3">
-              <DemoStat value={conversion.value === null ? 'exception' : conversion.value.toLocaleString('en-US')} label="16-bit result" alarming={!conversion.fits} />
+              <DemoStat value={conversion.value === null ? 'exception' : grouped(conversion.value)} label="16-bit result" alarming={!conversion.fits} />
               <DemoStat value={conversion.fits ? 'yes' : 'no'} label="fits in −32,768 to 32,767" alarming={!conversion.fits} />
             </div>
           </>

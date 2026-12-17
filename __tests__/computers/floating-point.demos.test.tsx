@@ -53,7 +53,7 @@ describe('Floating Point demos', () => {
     fireEvent.click(screen.getByText('Ariane 5 flight 501, 1996'));
     expect(container.textContent).toMatch(/Operand Error\. 40,000 does not fit/);
     fireEvent.click(screen.getByText('Keep the low 16 bits'));
-    expect(container.textContent).toMatch(/turns 40,000 into -25,536/);
+    expect(container.textContent).toMatch(/turns 40,000 into −25,536/);
     exerciseDemo(container);
     unmount();
   });

@@ -47,7 +47,7 @@ describe('Machine Code and Assembly demos', () => {
     fireEvent.change(input, { target: { value: '5, -2, 7, 0' } });
     fireEvent.click(screen.getByText('Run to the end'));
     await settleUntil(container, /Sorted:/);
-    expect(container.textContent).toMatch(/Sorted: -2, 0, 5, 7/);
+    expect(container.textContent).toMatch(/Sorted: −2, 0, 5, 7/);
     fireEvent.click(screen.getByText('Sum an array'));
     fireEvent.click(screen.getByText('Run to the end'));
     await settleUntil(container, /Done: a0/);

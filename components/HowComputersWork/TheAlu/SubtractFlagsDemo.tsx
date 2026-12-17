@@ -7,6 +7,7 @@ import { columnCarries, overflowRule } from '@/lib/computers/arithmetic';
 import { bitsOf, fromTwos } from '@/lib/computers/bits';
 import { BitCells } from '../shared/BitCells';
 import { INK } from '../shared/palette';
+import { num } from '../shared/format';
 
 /**
  * Subtraction is addition: a − b = a + (NOT b) + 1. The adder below is the same one for both
@@ -69,23 +70,23 @@ export function SubtractFlagsDemo() {
   if (V)
     callout = (
       <>
-        <strong style={{ color: INK.fault }}>Signed overflow.</strong> As signed numbers, {sA} {sym} {sB} = {trueSigned}, which doesn’t fit in {bits} bits (they reach {-(2 ** (bits - 1))}{' '}
-        to {2 ** (bits - 1) - 1}), so the result reads {sR}. The rule: the adder’s two inputs had the same sign bit ({rule.signA}) and the result’s sign bit is different. Equivalently,
+        <strong style={{ color: INK.fault }}>Signed overflow.</strong> As signed numbers, {num(sA)} {sym} {num(sB)} = {num(trueSigned)}, which doesn’t fit in {bits} bits (they reach {num(-(2 ** (bits - 1)))}{' '}
+        to {2 ** (bits - 1) - 1}), so the result reads {num(sR)}. The rule: the adder’s two inputs had the same sign bit ({rule.signA}) and the result’s sign bit is different. Equivalently,
         the carry into the top column ({rule.carryIntoTop}) differs from the carry out ({rule.carryOut}).
       </>
     );
   else if (op === 'SUB')
     callout = (
       <>
-        {sA} − {sB} = <strong>{sR}</strong>. The adder never subtracts: it adds A to B with every bit inverted, plus a carry in of 1, which is adding −B. The carry flag is{' '}
-        {C ? '1, meaning no borrow: as unsigned numbers A ≥ B' : `0, meaning a borrow: as unsigned numbers ${a} < ${b}, so ${a} − ${b} = ${trueUnsigned} wrapped`}.
+        {num(sA)} − {num(sB)} = <strong>{num(sR)}</strong>. The adder never subtracts: it adds A to B with every bit inverted, plus a carry in of 1, which is adding −B. The carry flag is{' '}
+        {C ? '1, meaning no borrow: as unsigned numbers A ≥ B' : `0, meaning a borrow: as unsigned numbers ${a} < ${b}, so ${a} − ${b} = ${num(trueUnsigned)} wrapped`}.
         {Z ? ' The result is zero, so Z is set: this is how a processor with flags tests whether two numbers are equal.' : ''}
       </>
     );
   else
     callout = (
       <>
-        {sA} + {sB} = <strong>{sR}</strong>{C ? ` as signed numbers; as unsigned numbers, ${a} + ${b} = ${trueUnsigned} doesn’t fit, so the carry flag is set` : ''}. No signed overflow:
+        {num(sA)} + {num(sB)} = <strong>{num(sR)}</strong>{C ? ` as signed numbers; as unsigned numbers, ${a} + ${b} = ${trueUnsigned} doesn’t fit, so the carry flag is set` : ''}. No signed overflow:
         the inputs {rule.signA === rule.signB ? 'have the same sign and so does the result' : 'have different signs, and adding numbers of opposite sign can never overflow'}.
       </>
     );
@@ -119,7 +120,7 @@ export function SubtractFlagsDemo() {
                   </td>
                 ))}
                 <td className="pl-2 text-[11px]" style={{ color: INK.dim }}>
-                  {sA}
+                  {num(sA)}
                 </td>
               </tr>
               <tr>
@@ -132,7 +133,7 @@ export function SubtractFlagsDemo() {
                   </td>
                 ))}
                 <td className="pl-2 text-[11px]" style={{ color: INK.dim }}>
-                  {op === 'SUB' ? `${Number(fromTwos(adderB, bits))} (= −${sB} − 1)` : sB}
+                  {op === 'SUB' ? `${num(fromTwos(adderB, bits))} (= −${sB < 0 ? `(${num(sB)})` : sB} − 1)` : num(sB)}
                 </td>
               </tr>
               <tr style={{ borderTop: `1px solid ${INK.axis}` }}>
@@ -145,7 +146,7 @@ export function SubtractFlagsDemo() {
                   </td>
                 ))}
                 <td className="pl-2 text-[11px]" style={{ color: V ? INK.fault : INK.dim }}>
-                  {sR}
+                  {num(sR)}
                 </td>
               </tr>
             </tbody>
@@ -197,11 +198,11 @@ export function SubtractFlagsDemo() {
         />
         <div className="space-y-1">
           <span className="text-xs text-muted-foreground">
-            A = {sA} signed, {a.toString()} unsigned
+            A = {num(sA)} signed, {a.toString()} unsigned
           </span>
           <BitCells bits={row(a)} onToggle={(i) => setA(flip(a, i))} label="A" size="sm" />
           <span className="text-xs text-muted-foreground">
-            B = {sB} signed, {b.toString()} unsigned
+            B = {num(sB)} signed, {b.toString()} unsigned
           </span>
           <BitCells bits={row(b)} onToggle={(i) => setB(flip(b, i))} label="B" size="sm" />
         </div>

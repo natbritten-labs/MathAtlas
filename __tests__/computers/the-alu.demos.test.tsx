@@ -11,9 +11,9 @@ beforeAll(installResizeObserver);
 describe('The ALU demos', () => {
   it('SubtractFlagsDemo flags overflow and borrows', () => {
     const { container, unmount } = render(<SubtractFlagsDemo />);
-    expect(container.textContent).toMatch(/Signed overflow.*100 \+ 50 = 150.*reads -106/);
+    expect(container.textContent).toMatch(/Signed overflow.*100 \+ 50 = 150.*reads −106/);
     fireEvent.click(screen.getByText('5 − 7'));
-    expect(container.textContent).toMatch(/5 − 7 = -2.*a borrow/);
+    expect(container.textContent).toMatch(/5 − 7 = −2.*a borrow/);
     fireEvent.click(screen.getByText('6 − 6'));
     expect(container.textContent).toMatch(/zero flag|Z is set/);
     exerciseDemo(container);
@@ -30,7 +30,7 @@ describe('The ALU demos', () => {
 
   it('AluSelectorDemo keeps the chosen unit’s result', () => {
     const { container, unmount } = render(<AluSelectorDemo />);
-    expect(container.textContent).toMatch(/SRA fills with 1s.*-106 becomes -14/);
+    expect(container.textContent).toMatch(/SRA fills with 1s.*−106 becomes −14/);
     fireEvent.click(screen.getAllByText('SLTU')[0]);
     expect(container.textContent).toMatch(/SLT and SLTU disagree/);
     exerciseDemo(container);

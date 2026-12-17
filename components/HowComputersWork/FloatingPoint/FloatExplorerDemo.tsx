@@ -25,6 +25,7 @@ import {
 } from '@/lib/computers/float';
 import { FloatBits } from './FloatBits';
 import { INK } from '../shared/palette';
+import { num } from '../shared/format';
 
 /**
  * IEEE 754 by hand: tap any bit of a binary16, binary32 or binary64 number, or type a value, and
@@ -86,7 +87,7 @@ export function FloatExplorerDemo() {
             {d.exponent} − {b}
           </sup>{' '}
           = {sign}
-          {frac.length > 30 ? `${frac.slice(0, 28)}…` : frac} (binary) × 2<sup>{d.unbiased}</sup>. The leading 1 is not stored: every normal number has one, so the format gets a
+          {frac.length > 30 ? `${frac.slice(0, 28)}…` : frac} (binary) × 2<sup>{num(d.unbiased)}</sup>. The leading 1 is not stored: every normal number has one, so the format gets a
           free bit. Its exact value is the decimal below, with no rounding at all.
           {inexact && (
             <>
@@ -101,7 +102,7 @@ export function FloatExplorerDemo() {
       callout = (
         <>
           A subnormal number: the exponent field is all zeros, so there is no hidden 1 and the value is {sign}0.
-          <span style={{ color: FRAC }}>fraction</span> × 2<sup>{1 - b}</sup>. Subnormals fill the gap between zero and the smallest normal number with evenly spaced values, so
+          <span style={{ color: FRAC }}>fraction</span> × 2<sup>{num(1 - b)}</sup>. Subnormals fill the gap between zero and the smallest normal number with evenly spaced values, so
           that x − y = 0 only when x = y.
         </>
       );
@@ -223,7 +224,7 @@ export function FloatExplorerDemo() {
         </div>
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={d.kind} label="kind" />
-          <DemoStat value={special || d.kind === 'zero' ? '—' : d.unbiased} label="exponent after the bias" />
+          <DemoStat value={special || d.kind === 'zero' ? '—' : num(d.unbiased)} label="exponent after the bias" />
           <DemoStat className={WRAP_STAT} value={`${1 + f.expBits + f.fracBits} = 1 + ${f.expBits} + ${f.fracBits}`} label="bits: sign + exponent + fraction" />
         </div>
         <DemoCallout>{callout}</DemoCallout>
