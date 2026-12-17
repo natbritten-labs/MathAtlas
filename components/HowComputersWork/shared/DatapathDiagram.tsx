@@ -92,8 +92,17 @@ function Box({ b, on, kind }: { b: Block; on: boolean; kind?: 'mux' | 'alu' }) {
   );
 }
 
-export function DatapathDiagram({ record, label = 'Single-cycle RISC-V datapath' }: { record: StepRecord | null; label?: string }) {
-  const on = activeWires(record);
+export function DatapathDiagram({
+  record,
+  label = 'Single-cycle RISC-V datapath',
+  wires,
+}: {
+  record: StepRecord | null;
+  label?: string;
+  /** Light only these wires (for example one phase of the instruction) instead of all it uses. */
+  wires?: ReadonlySet<DatapathWire>;
+}) {
+  const on = wires ?? activeWires(record);
   const blockOn = (k: string) => {
     if (!record?.decoded) return false;
     const touching = (Object.keys(WIRES) as DatapathWire[]).filter((w) => on.has(w));

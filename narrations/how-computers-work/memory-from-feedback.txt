@@ -1,0 +1,11 @@
+A circuit built from gates alone forgets. Its outputs depend only on its inputs right now. To remember, a circuit needs feedback: outputs wired back into the gates that drive them.
+
+The first demo is the simplest memory there is, two NOR gates, each feeding the other. Yellow wires carry a one, grey a zero, and orange means unknown. When the latch is first switched on, both outputs are orange: nothing has told it what to hold, and either answer would be stable. Press S, for set, and Q goes to one. Let go, and Q stays at one. Each gate holds the other in place. Press R, for reset, and Q drops to zero, and stays there. That loop is one bit of memory.
+
+Now press both at once. Both outputs go to zero, which breaks the rule that Q bar is the opposite of Q. Let go of both at exactly the same instant and the two gates chase each other, flipping together for ever. Real gates are never perfectly matched, so a real latch falls one way after a while, and nobody can say which way. That is metastability. Let one input go a moment early and the latch settles on its side.
+
+The second demo compares a D latch with a flip-flop. Tap the slots to draw the data signal. The blue latch copies D the whole time the clock is high, so a blip goes straight through. The green flip-flop changes only just after the clock rises, the dashed lines, taking whatever D was at that instant.
+
+The third demo asks how fast the clock can go. A register feeds an adder whose sum goes back into the register, so each clock edge adds a number. The bars show how long each cycle's sum takes to settle, and the yellow line is the clock period. Drag the period down. Once a bar pokes above the line, a flip-flop catches its input while it is still changing, and the simulator marks it unknown. Switch the check off and you get something worse: a wrong number, and nothing to say so. The clock period must cover the slowest path through the logic, plus the flip-flop's own delays.
+
+Flip-flops of this kind go back to William Eccles and Frank Jordan, who patented their trigger relay, made from two vacuum tubes, in 1918.
