@@ -91,6 +91,7 @@ import { KNOT_THEORY_PAGES } from './knot-theory-config';
 import { KAKEYA_CONJECTURE_PAGES } from './kakeya-conjecture-config';
 import { COLLATZ_CONJECTURE_PAGES } from './collatz-conjecture-config';
 import { THEORY_OF_COMPUTATION_PAGES } from './theory-of-computation-config';
+import { HOW_COMPUTERS_WORK_PAGES } from './how-computers-work-config';
 
 /**
  * The math module registry: the single source of truth for which modules
@@ -1382,6 +1383,25 @@ export const MATH_MODULES = [
       'Green, Stokes and Gauss, seen in 3D',
     ],
     pages: VECTOR_CALCULUS_PAGES,
+  },
+  {
+    id: 'how-computers-work',
+    title: 'How Computers Work',
+    description: 'How does a lump of silicon run a program? Bits, switches and transistors, logic gates, adders, memory from feedback, a working RISC-V processor, machine code, the stack, a tiny compiler, floating point, caches, pipelines and branch prediction, and Moore\u2019s law',
+    longDescription:
+      'Build a computer from the bottom up and run it. Count in binary and wrap around two\u2019s complement, light CMOS gates with current, wire up circuits by tapping and watch their truth tables fill in, minimise them with Karnaugh maps, '
+      + 'race a ripple-carry adder against carry lookahead with real gate delays, make memory from two cross-coupled gates and catch a timing violation, then step a single-cycle RISC-V processor through fetch, decode and execute. '
+      + 'Write assembly and see every bit of its encoding, recurse with the stack growing, compile a toy language to machine code, add 0.1 and 0.2 bit by bit, run access patterns through a cache, and race branch predictors on real programs.',
+    accentColor: 'purple',
+    features: [
+      'Every circuit runs live in an event-driven gate-level simulator with propagation delay, so carries ripple and glitches show',
+      'A circuit editor that works by tap, mouse or keyboard, with live truth tables',
+      'A RISC-V (RV32I subset) assembler, disassembler, single-cycle processor and five-stage pipeline',
+      'A tiny compiler from a toy language to RISC-V, run on the same simulator',
+      'Bit-exact IEEE 754 for binary16, binary32 and binary64, checked against the JavaScript engine',
+      'From Boole (1854) and Shannon (1937) to RISC-V (2010) and Spectre (2018)',
+    ],
+    pages: HOW_COMPUTERS_WORK_PAGES,
   },
   {
     id: 'theory-of-computation',
