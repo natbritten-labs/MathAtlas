@@ -96,7 +96,9 @@ export function RippleCarryDemo() {
             const left = 44;
             const right = 34;
             const colW = (w - left - right) / n;
-            const boxW = Math.min(46, colW * 0.62);
+            const boxW = Math.min(46, colW * 0.7);
+            // At 8 bits on a phone a box is about 20px wide: label it with the bit index alone.
+            const narrow = boxW < 32;
             const v = (id: string) => valueDuring(tr, id, t);
             const busy = (i: number) => [...tr.history.entries()].some(([id, h]) => id.startsWith(`fa${i}_`) && h.some((e) => e.time > t - 1 && e.time <= t));
             const x = (i: number) => left + (n - 1 - i + 0.5) * colW;
@@ -129,7 +131,7 @@ export function RippleCarryDemo() {
                       <line x1={cx + 7} x2={cx + 7} y1={50} y2={62} stroke={wireColour(bi)} strokeWidth={bi === 1 ? 2.4 : 1.5} />
                       <rect x={cx - boxW / 2} y={62} width={boxW} height={40} rx={5} fill={INK.panelLight} stroke={busy(i) ? INK.machine : INK.machineDim} strokeWidth={busy(i) ? 2.6 : 1.4} />
                       <text x={cx} y={86} textAnchor="middle" fontSize={11} fill={INK.dim}>
-                        FA{i}
+                        {narrow ? i : `FA${i}`}
                       </text>
                       {/* carry into this bit, from the right */}
                       <line x1={cx + boxW / 2} x2={i === 0 ? w - 28 : cx + colW - boxW / 2} y1={82} y2={82} stroke={wireColour(cIn)} strokeWidth={cIn === 1 ? 2.6 : 1.5} />
@@ -217,7 +219,7 @@ export function RippleCarryDemo() {
         </div>
         <DemoCallout>{callout}</DemoCallout>
         <DemoNote>
-          Each box is a full adder of five gates, every gate taking one time unit. A box outlined brightly has a gate changing at this moment. The timing diagram shows each sum bit
+          Each box is a full adder of five gates, numbered by bit from the right, every gate taking one time unit. A box outlined brightly has a gate changing at this moment. The timing diagram shows each sum bit
           over time; the dashed line marks when the last output settles.
         </DemoNote>
       </DemoControls>

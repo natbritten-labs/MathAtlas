@@ -66,7 +66,8 @@ export function TransistorDemo() {
             : d >= 2.6 && d < 100
               ? 'That is slower than either of Moore’s forecasts.'
               : ''}{' '}
-        {chip.name} ({chip.year}, {chip.designer}) has {count(chip.transistors)} transistors, {doublings.toFixed(1)} doublings beyond the Intel 4004
+        {chip.name} ({chip.year}, {chip.designer}) has {count(chip.transistors)} transistors
+        {chip.name === 'Intel 4004' ? '' : `, ${doublings.toFixed(1)} doublings beyond the Intel 4004`}
         {vsTrend !== null &&
           (Math.abs(Math.log(vsTrend)) < Math.log(1.15) ? (
             <>, right on the fitted line</>
@@ -85,7 +86,7 @@ export function TransistorDemo() {
           {(w, h) => {
             const box = { left: 44, right: w - 10, top: 14, bottom: h - 38 };
             const sx = linear(FIRST - 1, LAST + 1, box.left, box.right);
-            const sy = linear(3, 12, box.bottom, box.top);
+            const sy = linear(2.4, 12, box.bottom, box.top);
             const xt = (w < 420 ? [1970, 1990, 2010] : [1970, 1980, 1990, 2000, 2010, 2020]).filter((t) => t >= FIRST - 1);
             return (
               <g>
@@ -109,15 +110,28 @@ export function TransistorDemo() {
                     />
                   );
                 })}
-                <text
-                  x={sx(chip.year) < (box.left + box.right) / 2 ? sx(chip.year) + 9 : sx(chip.year) - 9}
-                  y={Math.max(box.top + 26, sy(Math.log10(chip.transistors)) - 8)}
-                  textAnchor={sx(chip.year) < (box.left + box.right) / 2 ? 'start' : 'end'}
-                  fontSize={FONT.label}
-                  fill={INK.text}
-                >
-                  {chip.name}
-                </text>
+                {(() => {
+                  // The trend rises left to right, so the empty side of the chart is below-right of
+                  // the early chips and above-left of the late ones: put the label there, with a halo.
+                  const cx = sx(chip.year);
+                  const cy = sy(Math.log10(chip.transistors));
+                  const early = cx < (box.left + box.right) / 2;
+                  return (
+                    <text
+                      x={early ? cx + 10 : cx - 10}
+                      y={early ? Math.min(box.bottom - 6, cy + 20) : Math.max(box.top + 26, cy - 12)}
+                      textAnchor={early ? 'start' : 'end'}
+                      fontSize={FONT.label}
+                      fill={INK.text}
+                      stroke={INK.background}
+                      strokeWidth={4}
+                      strokeLinejoin="round"
+                      paintOrder="stroke"
+                    >
+                      {chip.name}
+                    </text>
+                  );
+                })()}
               </g>
             );
           }}

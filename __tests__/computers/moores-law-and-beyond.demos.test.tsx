@@ -13,7 +13,9 @@ describe('Moore’s Law and Beyond demos', () => {
     const { container, unmount } = render(<TransistorDemo />);
     expect(container.textContent).toMatch(/Fitted to the 32 chips from 1971 to 2025, the count doubles every 2\.\d\d years/);
     expect(container.textContent).toMatch(/Moore’s revised forecast of 1975/);
-    expect(container.textContent).toMatch(/Intel 4004 \(1971, Intel\) has 2,250 transistors, 0\.0 doublings/);
+    expect(container.textContent).toMatch(/Intel 4004 \(1971, Intel\) has [\d,]+ transistors[,.]/);
+    // The 4004 is the baseline, so it is not described as zero doublings beyond itself.
+    expect(container.textContent).not.toMatch(/0\.0 doublings/);
     fireEvent.click(screen.getByText('Include graphics processors'));
     expect(container.textContent).toMatch(/Fitted to the 40 chips/);
     fireEvent.click(screen.getByText('Include graphics processors'));

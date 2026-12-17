@@ -31,6 +31,10 @@ function humanDuration(seconds: number): string {
   return `${+(seconds / (86400 * 365.25)).toPrecision(2)} years`;
 }
 
+/** Below this chart width the labels go above the bars instead of beside them. */
+const STACK_BELOW = 520;
+const rowH = (w: number) => (w < STACK_BELOW ? 40 : 26);
+
 const L1 = 0.5;
 const L2 = 7;
 const MEM = 100;
@@ -69,28 +73,31 @@ export function LatencyDemo() {
   return (
     <DemoFrame>
       <div className="p-3" style={{ background: INK.background }}>
-        <PixelSvg height={DEAN_2009.length * 26 + 34} label="Latencies on a log scale, from an L1 cache hit to a transatlantic round trip">
+        <PixelSvg height={(w) => DEAN_2009.length * rowH(w) + 34} label="Latencies on a log scale, from an L1 cache hit to a transatlantic round trip">
           {(w) => {
-            const textW = Math.min(220, w * 0.5);
+            // On a phone each label gets its own line above its bar, so nothing is cut short.
+            const stacked = w < STACK_BELOW;
+            const rh = rowH(w);
+            const textW = stacked ? 0 : Math.min(220, w * 0.5);
             const sx = linear(Math.log10(0.1), Math.log10(1e9), textW + 8, w - 8);
             return (
               <g fontSize={FONT.tick}>
                 {[0, 3, 6, 9].map((p) => (
                   <g key={p}>
-                    <line x1={sx(p)} x2={sx(p)} y1={18} y2={DEAN_2009.length * 26 + 22} stroke={INK.grid} />
+                    <line x1={sx(p)} x2={sx(p)} y1={18} y2={DEAN_2009.length * rh + 22} stroke={INK.grid} />
                     <text x={sx(p)} y={12} textAnchor="middle" fill={INK.dim}>
                       {scale === 'real' ? ['1 ns', '1 µs', '1 ms', '1 s'][p / 3] : ['2 s', '33 min', '23 days', '63 yr'][p / 3]}
                     </text>
                   </g>
                 ))}
                 {DEAN_2009.map((l, i) => {
-                  const y = 22 + i * 26;
+                  const y = 22 + i * rh + (stacked ? 14 : 0);
                   const x0 = sx(Math.log10(0.1));
                   const x1 = sx(Math.log10(l.ns));
                   return (
                     <g key={l.what}>
-                      <text x={4} y={y + 14} fill={INK.text}>
-                        {w < 420 && l.what.length > 28 ? `${l.what.slice(0, 27)}…` : l.what}
+                      <text x={stacked ? 8 : 4} y={stacked ? y - 1 : y + 14} fill={INK.text}>
+                        {l.what}
                       </text>
                       <rect x={x0} y={y + 3} width={Math.max(2, x1 - x0)} height={16} rx={3} fill={LEVEL_COLOUR[l.level]} opacity={0.75} />
                       <text x={Math.min(x1 + 4, w - 4)} y={y + 15} fill={INK.text} textAnchor={x1 + 60 > w ? 'end' : 'start'}>
