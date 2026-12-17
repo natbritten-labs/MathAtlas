@@ -60,18 +60,32 @@ const key = (t: Implicant) => `${t.value & ~t.mask}/${t.mask}`;
  * shared: one NOT per complemented input used anywhere, one AND per distinct product of two or
  * more literals, and one OR per output with two or more terms.
  */
-export function multiOutputCost(outputs: readonly (readonly Implicant[])[], n: number): { nots: number; ands: number; ors: number; gates: number; sharedTerms: number } {
+export function multiOutputCost(
+  outputs: readonly (readonly Implicant[])[],
+  n: number,
+): { nots: number; ands: number; ors: number; gates: number; inputs: number; sharedTerms: number } {
   const negated = new Set<number>();
   const products = new Map<string, number>();
+  const productInputs = new Map<string, number>();
   let ors = 0;
+  let orInputs = 0;
   for (const terms of outputs) {
-    if (terms.length >= 2) ors++;
+    if (terms.length >= 2) {
+      ors++;
+      orInputs += terms.length;
+    }
     for (const t of terms) {
       for (let bit = 0; bit < n; bit++) if (!((t.mask >> bit) & 1) && !((t.value >> bit) & 1)) negated.add(bit);
-      if (literalCount(t, n) >= 2) products.set(key(t), (products.get(key(t)) ?? 0) + 1);
+      if (literalCount(t, n) >= 2) {
+        products.set(key(t), (products.get(key(t)) ?? 0) + 1);
+        productInputs.set(key(t), literalCount(t, n));
+      }
     }
   }
   const ands = products.size;
   const sharedTerms = [...products.values()].filter((c) => c > 1).length;
-  return { nots: negated.size, ands, ors, gates: negated.size + ands + ors, sharedTerms };
+  // Gate inputs (each NOT has one, each AND one per literal, each OR one per term) track wiring and
+  // transistor count better than the number of gates, since a four-input AND costs more than a two-input one.
+  const inputs = negated.size + [...productInputs.values()].reduce((a, b) => a + b, 0) + orInputs;
+  return { nots: negated.size, ands, ors, gates: negated.size + ands + ors, inputs, sharedTerms };
 }

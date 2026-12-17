@@ -140,7 +140,7 @@ export default function DesigningCircuitsPage() {
           <p>
             Minimising each segment on its own, as here, is not quite the cheapest decoder. A term that is not a prime implicant for one segment can still be worth using if another
             segment needs exactly that term already: it costs one wire instead of one gate. Multi-output minimisers search for such shared terms, and can
-            find decoders a few gates smaller than the separately minimised segments give. Turn on A–F in the demo to see how much this matters: with no don’t-cares, the separately minimised segments need more gates than the canonical form, whose sixteen full-row terms are each built once and shared by every segment that uses them.
+            find decoders a few gates smaller than the separately minimised segments give. Turn on A–F in the demo to see how much this matters: with no don’t-cares, the separately minimised segments need more gates than the canonical form, whose sixteen full-row terms are each built once and shared by every segment that uses them. They still need fewer gate inputs, because every one of those sixteen terms is a four-input AND, and gate inputs are the better guide to transistors and wiring.
           </p>
         </DeepDive>
       </section>

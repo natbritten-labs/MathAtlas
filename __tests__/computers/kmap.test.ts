@@ -31,7 +31,7 @@ describe('multi-output cost', () => {
     // Y1 = A·B̄ + C, Y2 = A·B̄: one NOT (B), one AND shared, one OR.
     const t = { value: 0b100, mask: 0b001 };
     const c = { value: 0b001, mask: 0b110 };
-    expect(multiOutputCost([[t, c], [t]], 3)).toEqual({ nots: 1, ands: 1, ors: 1, gates: 3, sharedTerms: 1 });
+    expect(multiOutputCost([[t, c], [t]], 3)).toEqual({ nots: 1, ands: 1, ors: 1, gates: 3, inputs: 5, sharedTerms: 1 });
   });
 
   it('prices the minimal seven-segment decoder below the canonical one', () => {
@@ -42,5 +42,14 @@ describe('multi-output cost', () => {
     expect(m.gates).toBeLessThan(k.gates);
     // Canonical: every digit 0–9 is lit somewhere, so ten distinct 4-literal ANDs.
     expect(k.ands).toBe(10);
+  });
+
+  it('counts gate inputs, which favour the minimised decoder even with A–F defined', () => {
+    const full = (s: (typeof SEGMENTS)[number]) => segmentTable(s, 15);
+    const minimal = SEGMENTS.map((s) => minimalSop(full(s), 4));
+    const canonical = SEGMENTS.map((s) => full(s).flatMap((v: Cell, i) => (v === 1 ? [{ value: i, mask: 0 }] : [])));
+    const m = multiOutputCost(minimal, 4);
+    const k = multiOutputCost(canonical, 4);
+    expect(m.inputs).toBeLessThan(k.inputs);
   });
 });

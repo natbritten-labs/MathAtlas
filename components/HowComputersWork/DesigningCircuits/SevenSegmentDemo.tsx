@@ -88,7 +88,8 @@ export function SevenSegmentDemo() {
         {hexDigits
           ? 'With all sixteen inputs defined there are no don’t-cares, so the circuits are bigger.'
           : 'Inputs 10 to 15 never occur, so their cells are don’t-cares; the minimiser fills them in however makes the groups biggest, which is why those displays show odd shapes.'}{' '}
-        All seven segments together take {costMin.gates} gates{costMin.sharedTerms ? `, sharing ${costMin.sharedTerms} AND term${costMin.sharedTerms === 1 ? '' : 's'} between segments` : ''}.
+        All seven segments together take {costMin.gates} gates with {costMin.inputs} inputs between them
+        {costMin.sharedTerms ? `, sharing ${costMin.sharedTerms} AND term${costMin.sharedTerms === 1 ? '' : 's'} between segments` : ''}, against {costCan.inputs} inputs for the canonical form.
       </>
     );
 
@@ -158,14 +159,15 @@ export function SevenSegmentDemo() {
           <ActionButton onClick={() => setTables(standard(maxDigit))}>Reset the tables</ActionButton>
         </div>
         <div className="grid grid-cols-3 gap-3">
-          <DemoStat value={costCan.gates} label="gates, canonical (all seven)" />
-          <DemoStat value={costMin.gates} label="gates, minimised (all seven)" tone="emerald" />
+          <DemoStat value={costCan.inputs} label={`gate inputs, canonical (${costCan.gates} gates)`} />
+          <DemoStat value={costMin.inputs} label={`gate inputs, minimised (${costMin.gates} gates)`} tone="emerald" />
           <DemoStat value={segTerms.length} label={`terms for segment ${seg}`} />
         </div>
         <DemoCallout>{callout}</DemoCallout>
         <DemoNote>
-          Inputs are four bits A B C D, with A worth 8 and D worth 1. Tap a map cell to cycle 0, 1, × (don’t care). Dimmed displays are inputs whose cells are don’t-cares. Gate
-          counts share inverters and identical AND terms between segments.
+          Inputs are four bits A B C D, with A worth 8 and D worth 1. Tap a map cell to cycle 0, 1, × (don’t care). Dimmed displays are inputs whose cells are don’t-cares. Counts
+          share inverters and identical AND terms between segments. Gate inputs (one per wire into a gate) track transistors and wiring better than the number of
+          gates, because a four-input AND costs more than a two-input one.
         </DemoNote>
       </DemoControls>
     </DemoFrame>
