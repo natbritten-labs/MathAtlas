@@ -4,6 +4,7 @@ import React from 'react';
 import { activeWires, type DatapathWire } from '@/lib/computers/datapath';
 import type { StepRecord } from '@/lib/computers/cpu';
 import { INK } from './palette';
+import { num } from './format';
 
 /**
  * The single-cycle RV32I datapath, drawn once in a fixed 560 × 340 frame with 17.5-unit labels, so
@@ -181,7 +182,7 @@ export function DatapathValues({ record }: { record: StepRecord | null }) {
   if (r.memAddress !== null) rows.push([r.store ? 'store to' : 'load from', hx(r.memAddress)]);
   if (r.memValue !== null) rows.push(['loaded', String(r.memValue)]);
   if (r.store) rows.push(['stored', String(r.store.value)]);
-  if (r.writeback) rows.push([`write x${r.writeback.rd}`, String(r.writeback.value)]);
+  if (r.writeback) rows.push([`write x${r.writeback.rd}`, num(r.writeback.value)]);
   rows.push(['next PC', hx(r.nextPc)]);
   return (
     <table className="font-mono text-xs" aria-label="Values on the datapath">

@@ -6,6 +6,7 @@ import { CALL_TWICE, CallTracker, NESTED_SAVED, NESTED_UNSAVED, type CallEvent }
 import type { Machine } from '@/lib/computers/cpu';
 import { RegisterTable, labelsByAddress, useMachine } from '../shared/machine';
 import { INK } from '../shared/palette';
+import { num } from '../shared/format';
 import { CodeArcs, type Jump } from './CodeArcs';
 
 /**
@@ -67,7 +68,7 @@ export function CallReturnDemo() {
   else if (m.halted)
     callout = (
       <>
-        Finished with a0 = <strong>{m.regs[10]}</strong> after {m.steps} instructions: {tracker.calls} calls, {tracker.returns} returns, and every return went back to the
+        Finished with a0 = <strong>{num(m.regs[10])}</strong> after {m.steps} instructions: {tracker.calls} calls, {tracker.returns} returns, and every return went back to the
         instruction after its own call.
       </>
     );
@@ -106,7 +107,7 @@ export function CallReturnDemo() {
     callout = (
       <>
         <code>ret</code> is <code>jalr zero, 0(ra)</code>: jump to the address in ra, {hex(last.target)}, the line after the call that entered {last.frame.name}. a0 carries the
-        result back: {m.regs[10]}.
+        result back: {num(m.regs[10])}.
       </>
     );
 

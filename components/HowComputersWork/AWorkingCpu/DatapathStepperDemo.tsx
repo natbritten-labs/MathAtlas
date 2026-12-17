@@ -8,6 +8,7 @@ import { ABI_NAMES, disassemble } from '@/lib/computers/riscv-isa';
 import { DatapathDiagram, DatapathValues } from '../shared/DatapathDiagram';
 import { Listing, useMachine } from '../shared/machine';
 import { INK } from '../shared/palette';
+import { num } from '../shared/format';
 
 /**
  * The single-cycle RV32I datapath running a real program one instruction per click. The wires the
@@ -92,11 +93,11 @@ export function DatapathStepperDemo() {
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={m.machine.steps} label="instructions executed" />
           <DemoStat value={hex(m.machine.pc)} label="PC" />
-          <DemoStat value={m.machine.regs[10]} label="a0" />
+          <DemoStat value={num(m.machine.regs[10])} label="a0" />
         </div>
         <DemoCallout>
           {last ? describeStep(last) : `Nothing has run yet. The PC is 0, where the first instruction of “${PROGRAMS.find((p) => p.id === progId)!.title}” sits. Step to fetch it.`}
-          {m.machine.halted && !m.machine.error ? ` The program has finished with a0 = ${m.machine.regs[10]}.` : ''}
+          {m.machine.halted && !m.machine.error ? ` The program has finished with a0 = ${num(m.machine.regs[10])}.` : ''}
         </DemoCallout>
         <DemoNote>
           Yellow wires carried data for this instruction; the dashed blue one is the ALU telling the PC multiplexer whether a branch is taken. The memory boxes are drawn apart

@@ -7,6 +7,7 @@ import { decode } from '@/lib/computers/riscv-isa';
 import { FACTORIAL_LOOP, FIBONACCI, SUM_TO_TEN } from '@/lib/computers/programs';
 import { AsmErrors, Listing, MAX_RUN_STEPS, RegisterTable, useMachine } from '../shared/machine';
 import { INK } from '../shared/palette';
+import { num } from '../shared/format';
 
 /**
  * An assembly editor on the module's RISC-V machine: edit a preset or write your own program,
@@ -71,14 +72,14 @@ export function AssemblyEditorDemo() {
   else if (machine.halted)
     callout = (
       <>
-        Finished after {machine.steps} instructions with a0 = <strong>{machine.regs[10]}</strong>
+        Finished after {machine.steps} instructions with a0 = <strong>{num(machine.regs[10])}</strong>
         {machine.output ? `, printing “${machine.output.slice(0, 60)}”` : ''}. {program.text.length} words of machine code, {program.text.length * 4} bytes, did it.
       </>
     );
   else if (last && last.writeback && last.writeback.rd !== 0)
     callout = (
       <>
-        The last instruction wrote {last.writeback.value} to register x{last.writeback.rd} (it held {last.writeback.old}), highlighted in green. {machine.steps} instructions so
+        The last instruction wrote {num(last.writeback.value)} to register x{last.writeback.rd} (it held {num(last.writeback.old)}), highlighted in green. {machine.steps} instructions so
         far; the next is marked ▶.
       </>
     );
@@ -139,7 +140,7 @@ export function AssemblyEditorDemo() {
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={machine.steps} label="instructions run" />
           <DemoStat value={program.text.length} label="instructions in the program" />
-          <DemoStat value={machine.regs[10]} label="a0" />
+          <DemoStat value={num(machine.regs[10])} label="a0" />
         </div>
         <DemoCallout>{callout}</DemoCallout>
         <DemoNote>

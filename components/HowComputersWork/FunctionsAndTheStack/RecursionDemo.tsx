@@ -8,6 +8,7 @@ import { CallTracker, frameExtents, withArgument, type CallEvent } from '@/lib/c
 import { createMachine, load, step, type Machine } from '@/lib/computers/cpu';
 import { FACTORIAL_RECURSIVE, FIB_RECURSIVE } from '@/lib/computers/programs';
 import { INK } from '../shared/palette';
+import { num } from '../shared/format';
 
 /**
  * Recursion on the real machine: each call pushes a frame (its return address and its n, and for
@@ -112,7 +113,7 @@ export function RecursionDemo() {
   if (m.halted)
     callout = (
       <>
-        {spec.fn}({n}) = <strong style={{ color: INK.good }}>{m.regs[10]}</strong> after {m.steps.toLocaleString('en-US')} instructions and {t.calls} calls. The stack was never
+        {spec.fn}({n}) = <strong style={{ color: INK.good }}>{num(m.regs[10])}</strong> after {m.steps.toLocaleString('en-US')} instructions and {t.calls} calls. The stack was never
         more than <strong>{t.maxDepth}</strong> frames deep ({t.maxDepth * (which === 'fact' ? 8 : 12)} bytes)
         {which === 'fib'
           ? `: the calls form a tree with ${t.calls} nodes, but only one path of it, at most ${t.maxDepth} long, is ever on the stack at once.`
@@ -137,7 +138,7 @@ export function RecursionDemo() {
   else
     callout = (
       <>
-        {callName(last)} returned <strong>{m.regs[10]}</strong> to {hex(last.target)} and its frame is gone: sp is back to {hex(sp)}. The caller finds its own n still on the stack,
+        {callName(last)} returned <strong>{num(m.regs[10])}</strong> to {hex(last.target)} and its frame is gone: sp is back to {hex(sp)}. The caller finds its own n still on the stack,
         exactly where it left it.
       </>
     );

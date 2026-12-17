@@ -104,7 +104,7 @@ export function MemoryLoopDemo() {
     callout =
       which === 'sum' ? (
         <>
-          Done: a0 = <strong>{machine.regs[10]}</strong>, the sum of all {n} words, after {c.loads} loads, one per word, and {c.taken} taken branches back to the top of the loop.
+          Done: a0 = <strong>{num(machine.regs[10])}</strong>, the sum of all {n} words, after {c.loads} loads, one per word, and {c.taken} taken branches back to the top of the loop.
           Each lw read the address in t0 and the loop added 4 to t0, because each word is 4 bytes.
         </>
       ) : (
