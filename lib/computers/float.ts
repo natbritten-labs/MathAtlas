@@ -275,8 +275,9 @@ function addReal(a: Real, b: Real, mode: RoundingMode): Real {
   const num = sa * a.value.num * b.value.den + sb * b.value.num * a.value.den;
   const den = a.value.den * b.value.den;
   if (num === BigInt(0)) {
-    // Exact zero sum: −0 only if both are −0, or (for x + (−x)) when rounding down.
-    const negative = a.value.num === BigInt(0) && b.value.num === BigInt(0) ? a.negative && b.negative : mode === 'down';
+    // Exact zero sum: operands of the same sign (−0 + −0, +0 + +0) keep it; otherwise, as for
+    // x + (−x) and (+0) + (−0), the sum is +0, or −0 when rounding down (IEEE 754 §6.3).
+    const negative = a.negative === b.negative ? a.negative : mode === 'down';
     return { kind: 'finite', negative, value: { num: BigInt(0), den: BigInt(1) } };
   }
   return { kind: 'finite', negative: num < BigInt(0), value: reduce({ num: num < BigInt(0) ? -num : num, den }) };
