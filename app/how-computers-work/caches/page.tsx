@@ -40,7 +40,7 @@ export default function CachesPage() {
           theme="purple"
           description={
             <p>
-              Four ways of reading the same kilobyte of data, through a direct-mapped cache. Press Play and watch the cells turn green for hits and rose for misses; purple outlines
+              Four ways of reading the same 256 values, through a direct-mapped cache. Press Play and watch the cells turn green for hits and rose for misses; purple outlines
               mark what the cache holds. Then give the cache more lines or bigger blocks.
             </p>
           }
