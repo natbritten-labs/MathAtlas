@@ -141,7 +141,10 @@ export function PipelineDemo() {
                 ))}
                 {chart.rows.length === 0 && (
                   <text x={w / 2} y={110} textAnchor="middle" fill={INK.dim} fontSize={FONT.label}>
-                    Press Step cycle to fetch the first instruction.
+                    <tspan x={w / 2}>Press Step cycle to fetch</tspan>
+                    <tspan x={w / 2} dy={FONT.label + 4}>
+                      the first instruction.
+                    </tspan>
                   </text>
                 )}
                 {chart.rows.map((r, k) => {
