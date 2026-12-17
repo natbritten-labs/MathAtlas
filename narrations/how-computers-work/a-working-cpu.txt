@@ -4,6 +4,6 @@ In the first demo, choose a program and step through it. After each instruction,
 
 The second demo slows one instruction down: fetch, decode, execute, memory, write back, and the new PC. Each phase lights only its own wires and shows a line of register-transfer notation, such as "instruction gets memory at PC". Type your own instruction to follow it through. In the real circuit all six happen within one clock cycle, which is why the clock must be slow enough for the slowest instruction, a load.
 
-The third demo is the control unit, and it is just a table. The opcode, the low seven bits of the instruction, picks one row, and the row is the control signals: whether to write a register, which immediate to build, what the ALU's inputs are, whether to read or write memory, and what to write back. Choose an instruction to see its row and the datapath it lights.
+The third demo is the control unit, and it is just a table. The opcode, the low seven bits of the instruction, picks one row, and the row is the control signals: whether to write a register, which immediate to build, what the ALU's inputs are, whether to read or write memory, what to write back, and whether to branch or jump. Choose an instruction to see its row and the datapath it lights.
 
 Keeping the program in the same memory as the data is the stored-program idea, first published in John von Neumann's report on the EDVAC in 1945, describing a design he worked out with J. Presper Eckert and John Mauchly.
