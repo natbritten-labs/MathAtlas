@@ -1786,6 +1786,8 @@ const PRONUNCIATIONS = [
   ['\\bFriedberg\\b', 'FREED-berg'],
   ['\\bMarxen\\b', 'MARK-sen'],
   ['\\bBuntrock\\b', 'BUN-trock'],
+  ['\\bHeiner\\b', 'HY-ner'],
+  ['\\bHerbrand\\b', 'air-BRAHND'],
   ['\\bLZ77\\b', 'L Z seventy-seven'],
 ];
 
