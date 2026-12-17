@@ -246,7 +246,7 @@ export function BinaryCounterDemo() {
                 setLast({ kind: 'set', text: t.trim() });
               }
             }}
-            className="mt-1 block w-full rounded border border-border bg-background px-2 py-1 font-mono text-sm text-foreground"
+            className="mt-1 block w-full rounded border border-border bg-background px-2 py-1 font-mono text-base text-foreground sm:text-sm"
           />
         </label>
         <div className="grid grid-cols-3 gap-3">

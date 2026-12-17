@@ -83,7 +83,7 @@ export function CompoundGateDemo() {
             autoComplete="off"
             spellCheck={false}
             onChange={(e) => setText(e.target.value.slice(0, 120))}
-            className="mt-1 block w-full rounded border border-border bg-background px-2 py-1 font-mono text-sm text-foreground"
+            className="mt-1 block w-full rounded border border-border bg-background px-2 py-1 font-mono text-base text-foreground sm:text-sm"
           />
         </label>
         <OptionGroup<string> aria-label="Example expressions" value={PRESETS.some((p) => p.value === text) ? text : ''} onValueChange={setText} options={PRESETS} />

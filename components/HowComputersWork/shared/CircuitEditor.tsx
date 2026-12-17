@@ -245,7 +245,7 @@ function NetlistTable({ value, onChange, kinds }: { value: EditableCircuit; onCh
                     ) : (
                       <select
                         aria-label={`Kind of ${name(g.id)}`}
-                        className="min-h-8 rounded border bg-background px-1 py-1 font-mono"
+                        className="min-h-8 rounded border bg-background px-1 py-1 font-mono text-base sm:text-xs"
                         value={g.kind}
                         onChange={(ev) => onChange(setKind(value, g.id, ev.target.value as GateKind))}
                       >
@@ -263,7 +263,7 @@ function NetlistTable({ value, onChange, kinds }: { value: EditableCircuit; onCh
                         <select
                           key={pin}
                           aria-label={`${name(g.id)} input ${pin + 1}`}
-                          className="min-h-8 rounded border bg-background px-1 py-1 font-mono"
+                          className="min-h-8 rounded border bg-background px-1 py-1 font-mono text-base sm:text-xs"
                           value={g.inputs[pin] ?? ''}
                           onChange={(ev) => onChange(setInput(value, g.id, pin, ev.target.value === '' ? null : ev.target.value))}
                         >
@@ -296,7 +296,7 @@ function NetlistTable({ value, onChange, kinds }: { value: EditableCircuit; onCh
         </table>
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-2">
-        <select aria-label="Kind of part to add" className="rounded border bg-background px-1 py-1 font-mono text-xs" value={newKind} onChange={(ev) => setNewKind(ev.target.value as GateKind)}>
+        <select aria-label="Kind of part to add" className="rounded border bg-background px-1 py-1 font-mono text-base sm:text-xs" value={newKind} onChange={(ev) => setNewKind(ev.target.value as GateKind)}>
           {kinds.map((k) => (
             <option key={k} value={k}>
               {KIND_LABEL[k] ?? k}
