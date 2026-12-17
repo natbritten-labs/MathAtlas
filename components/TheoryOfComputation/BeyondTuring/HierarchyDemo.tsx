@@ -101,8 +101,12 @@ export function HierarchyDemo() {
               <>
                 {cols.map((k) => (
                   <g key={k}>
-                    <text x={xOf(k)} y={yOf(k) - 14} textAnchor="middle" fontSize={FONT.label} fill={k[0] === 'Σ' ? EXISTS : k[0] === 'Π' ? FORALL : INK.text}>
-                      {levelName(k === 'Δ0' ? { kind: 'Δ0' } : { kind: k[0] as 'Σ' | 'Π', n: Number(k[1]) }).replace(' (decidable)', '')}
+                    {/* A real subscript: the Unicode subscript digits render at about half size. */}
+                    <text x={xOf(k)} y={yOf(k) - 14} textAnchor="middle" fontSize={FONT.title + 2} fill={k[0] === 'Σ' ? EXISTS : k[0] === 'Π' ? FORALL : INK.text}>
+                      {k[0]}
+                      <tspan fontSize={FONT.label} dy={4}>
+                        {k[1]}
+                      </tspan>
                     </text>
                     {(groups.get(k) ?? []).map((p, j, arr) => (
                       <circle
