@@ -16,6 +16,12 @@ describe('Moore’s Law and Beyond demos', () => {
     expect(container.textContent).toMatch(/Intel 4004 \(1971, Intel\) has 2,250 transistors, 0\.0 doublings/);
     fireEvent.click(screen.getByText('Include graphics processors'));
     expect(container.textContent).toMatch(/Fitted to the 40 chips/);
+    fireEvent.click(screen.getByText('Include graphics processors'));
+    // A short range whose fitted line falls: no "doubles every never".
+    fireEvent.change(screen.getByLabelText('Fit from'), { target: { value: '1974' } });
+    fireEvent.change(screen.getByLabelText('Fit to'), { target: { value: '1975' } });
+    expect(container.textContent).toMatch(/from 1974 to 1975, the count does not double/);
+    expect(container.textContent).not.toMatch(/every never/);
     exerciseDemo(container);
     unmount();
   });

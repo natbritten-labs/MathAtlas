@@ -49,9 +49,16 @@ export function TransistorDemo() {
     const d = fit.doublingYears;
     callout = (
       <>
-        Fitted to the {inFit.length} chips from {lo} to {hi}, the count doubles every{' '}
-        <strong style={{ color: INK.one }}>{d > 0 && d < 100 ? `${d.toFixed(2)} years` : 'never'}</strong>
-        {d > 0 && d < 100 && <> (a factor of {(2 ** (10 / d)).toFixed(0)} per decade)</>}.{' '}
+        Fitted to the {inFit.length} chips from {lo} to {hi},{' '}
+        {d > 0 && d < 100 ? (
+          <>
+            the count doubles every <strong style={{ color: INK.one }}>{d.toFixed(2)} years</strong> (a factor of {(2 ** (10 / d)).toFixed(0)} per decade).
+          </>
+        ) : (
+          <>
+            the count <strong style={{ color: INK.one }}>does not double</strong>: over so short a range the fitted line is flat or falling.
+          </>
+        )}{' '}
         {d > 0 && d < 1.4
           ? 'That is close to Moore’s first forecast of 1965: doubling every year.'
           : d >= 1.4 && d < 2.6
