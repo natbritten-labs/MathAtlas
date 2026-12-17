@@ -1,4 +1,4 @@
-Once one problem is known to be unsolvable, many more follow,. The tool is a reduction. To show that some question is undecidable, show that a decider for it would let you decide whether a program halts.
+Once one problem is known to be unsolvable, many more follow. The tool is a reduction. To show that some question is undecidable, show that a decider for it would let you decide whether a program halts.
 
 The first demo builds these reductions in front of you. Pick a question, such as "does this program ever print 1?", and pick a program P with an input x. The page writes a new program, shown in violet, that first runs P on x, and only afterwards prints 1. If P halts, the new program prints 1. If P runs for ever, it never gets that far. So anyone who could answer "does it print 1?" for every program could answer the halting question, and that is impossible. The same trick works for running on a blank input, and for asking whether two programs compute the same thing.
 

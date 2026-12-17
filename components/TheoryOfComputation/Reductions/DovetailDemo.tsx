@@ -18,10 +18,13 @@ import { INK } from '../shared/palette';
 const PROGRAMS = 400;
 const COLS = 20;
 const MAX_STAGE = 1500;
+/** Stages already run when the demo appears (and after Reset), so the grid is not empty. */
+const FIRST_STAGES = 30;
+const firstFrame = () => new Dovetailer(PROGRAMS).run(FIRST_STAGES);
 
 export function DovetailDemo() {
   const dt = useRef<Dovetailer | null>(null);
-  if (dt.current === null) dt.current = new Dovetailer(PROGRAMS);
+  if (dt.current === null) dt.current = firstFrame();
   const d = dt.current;
   const [, setVersion] = useState(0);
   const bump = () => setVersion((v) => v + 1);
@@ -53,7 +56,7 @@ export function DovetailDemo() {
   const longest = d.entries.reduce((m, e) => (e.found !== null ? Math.max(m, e.state.steps) : m), 0);
 
   let callout: string;
-  if (d.stage === 0) callout = `Each program is a register machine with registers a and b, started with a = ${INPUT_A}. Press Play: stage s admits program s − 1 and gives every running program one more step. Nothing is ever waited on for ever.`;
+  if (d.stage === FIRST_STAGES) callout = `Each program is a register machine with registers a and b, started with a = ${INPUT_A}. Stage s admits program s − 1 and gives every running program one more step, so nothing is ever waited on for ever. The first ${FIRST_STAGES} stages have run: ${d.found.length} programs listed, ${d.running} still running. Press Play to go on.`;
   else if (d.stage >= MAX_STAGE) callout = `Stage ${d.stage}: ${d.found.length} of the first ${PROGRAMS} programs have been listed as halting. The other ${d.running} are still running and, for these tiny programs, almost all of them loop for ever; but the enumeration itself never finds that out. It lists a set without deciding it.`;
   else callout = `Stage ${d.stage}: ${d.entries.length} programs admitted, ${d.found.length} found to halt, ${d.running} still running. ${inversions > 0 ? `${inversions} times a program was listed before a smaller-numbered one, because it halted sooner: the list comes out in order of finishing, not of number.` : 'So far programs are listed in order of number; wait for one that takes a while to halt.'}`;
 
@@ -70,7 +73,7 @@ export function DovetailDemo() {
                 {Array.from({ length: PROGRAMS }, (_, i) => {
                   const e = d.entries[i];
                   const fill = !e ? INK.panel : e.found !== null ? INK.accept : INK.open;
-                  const fresh = e?.found !== null && e?.found !== undefined && d.stage - e.found < 3;
+                  const justFound = e?.found !== null && e?.found !== undefined && d.stage - e.found < 3;
                   return (
                     <rect
                       key={i}
@@ -80,8 +83,8 @@ export function DovetailDemo() {
                       height={cell - 2}
                       rx={2}
                       fill={fill}
-                      opacity={!e ? 1 : e.found !== null ? (fresh ? 1 : 0.75) : 0.35}
-                      stroke={i === shown ? INK.current : fresh ? INK.text : 'none'}
+                      opacity={!e ? 1 : e.found !== null ? (justFound ? 1 : 0.75) : 0.35}
+                      stroke={i === shown ? INK.current : justFound ? INK.text : 'none'}
                       strokeWidth={i === shown ? 2.5 : 1}
                       onClick={() => setSel(i)}
                       style={{ cursor: 'pointer' }}
@@ -132,7 +135,7 @@ export function DovetailDemo() {
           <ActionButton onClick={() => advance(100)} disabled={d.stage >= MAX_STAGE}>
             100 stages
           </ActionButton>
-          <ActionButton onClick={() => { dt.current = new Dovetailer(PROGRAMS); setPlaying(false); setSel(null); bump(); }}>Reset</ActionButton>
+          <ActionButton onClick={() => { dt.current = firstFrame(); setPlaying(false); setSel(null); bump(); }}>Reset</ActionButton>
           <ActionButton onClick={() => setSel((s) => Math.max(0, (s ?? lastFound ?? 1) - 1))} aria-label="Show the previous program">
             ← program
           </ActionButton>

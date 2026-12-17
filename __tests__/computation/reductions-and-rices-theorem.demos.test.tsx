@@ -33,11 +33,14 @@ describe('Reductions and Rice’s Theorem demos', () => {
 
   it('DovetailDemo lists halting programs stage by stage', () => {
     const { container, unmount } = render(<DovetailDemo />);
-    fireEvent.click(screen.getByText('100 stages'));
-    expect(container.textContent).toMatch(/100Stage/);
+    // The grid is not empty before Play: the first 30 stages are already run.
+    expect(container.textContent).toMatch(/30Stage/);
     expect(container.textContent).not.toMatch(/none yet/);
+    expect(container.textContent).toMatch(/The first 30 stages have run: 10 programs listed, 20 still running/);
+    fireEvent.click(screen.getByText('100 stages'));
+    expect(container.textContent).toMatch(/130Stage/);
     fireEvent.click(screen.getByText('Reset'));
-    expect(container.textContent).toMatch(/0Stage/);
+    expect(container.textContent).toMatch(/30Stage/);
     exerciseDemo(container);
     unmount();
   });
