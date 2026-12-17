@@ -90,6 +90,7 @@ import { SKOLEM_PAGES } from './skolem-problem-config';
 import { KNOT_THEORY_PAGES } from './knot-theory-config';
 import { KAKEYA_CONJECTURE_PAGES } from './kakeya-conjecture-config';
 import { COLLATZ_CONJECTURE_PAGES } from './collatz-conjecture-config';
+import { THEORY_OF_COMPUTATION_PAGES } from './theory-of-computation-config';
 
 /**
  * The math module registry: the single source of truth for which modules
@@ -1381,6 +1382,24 @@ export const MATH_MODULES = [
       'Green, Stokes and Gauss, seen in 3D',
     ],
     pages: VECTOR_CALCULUS_PAGES,
+  },
+  {
+    id: 'theory-of-computation',
+    title: 'Theory of Computation',
+    description: 'What can a machine compute at all? Finite automata, regular expressions, grammars and stacks, Turing machines, the Church\u2013Turing thesis, the lambda calculus, universal machines, the halting problem, Rice\u2019s theorem, undecidable puzzles, busy beavers, tiny universal systems, Kolmogorov complexity and what lies beyond',
+    longDescription:
+      'Build finite automata by tapping, determinise them and watch the 2\u207f blow-up, minimise them, and turn regular expressions into machines and back. Play the pumping lemma against your own machine, parse with CYK and watch a stack, '
+      + 'step Turing machines through their tapes and edit their rules, compute one function five ways, reduce lambda terms step by step, run a universal machine on an encoded one, build the machine that defeats any halting checker, '
+      + 'search Post\u2019s dominoes, enumerate every small busy beaver and run BB(5) to its 47,176,870th step, browse all 256 elementary cellular automata, compress strings as a bound on their complexity, and climb the arithmetical hierarchy.',
+    accentColor: 'teal',
+    features: [
+      'Every machine runs live: automata, grammars, stacks, Turing machines, counter machines, lambda terms, combinators, tag systems and cellular automata',
+      'Editors for automata and machines that work by tap, mouse or keyboard, with presets to load',
+      'The subset construction, minimisation, Thompson\u2019s construction and state elimination, all computed',
+      'The halting problem\u2019s diagonal built against the checker you choose, and undecidable puzzles searched until they give up',
+      'From Hilbert\u2019s Entscheidungsproblem (1928) through Church and Turing (1936) to BB(5) (2024)',
+    ],
+    pages: THEORY_OF_COMPUTATION_PAGES,
   },
   {
     id: 'computational-complexity',
