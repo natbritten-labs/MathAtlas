@@ -30,6 +30,8 @@ const STAGE_COLOUR: Record<Stage, string> = {
   MEM: '#fbbf24',
   WB: '#f472b6',
 };
+/** One letter per stage for narrow columns: IF and ID would both read as I. */
+const LETTER: Record<Stage, string> = { IF: 'F', ID: 'D', EX: 'E', MEM: 'M', WB: 'W' };
 const SHORT: Record<Stage, string> = {
   IF: 'IF',
   ID: 'ID',
@@ -162,7 +164,12 @@ export function PipelineDemo() {
                   return (
                     <g key={r.seq} opacity={r.squashed ? 0.45 : 1}>
                       <text x={2} y={y + 15} fill={r.squashed ? INK.fault : INK.text} textDecoration={r.squashed ? 'line-through' : undefined}>
-                        {r.text.length > Math.floor(labelW / 6.7) ? `${r.text.slice(0, Math.floor(labelW / 6.7) - 1)}…` : r.text}
+                        {(() => {
+                          // A word fetched past the program's end decodes to nothing ('??' from the pipeline).
+                          const text = r.text === '??' ? '(no code)' : r.text;
+                          const fit = Math.floor(labelW / 6.7);
+                          return text.length > fit ? `${text.slice(0, fit - 1)}…` : text;
+                        })()}
                       </text>
                       {[...r.cells.entries()]
                         .filter(([c]) => c >= chart.firstCycle)
@@ -173,7 +180,7 @@ export function PipelineDemo() {
                             <g key={c}>
                               <rect x={x + 1} y={y + 2} width={cw - 2} height={20} rx={3} fill={`${colour}33`} stroke={colour} strokeDasharray={cell.stalled ? '3 2' : undefined} />
                               <text x={x + cw / 2} y={y + 16} textAnchor="middle" fill={colour}>
-                                {cw >= 22 ? SHORT[cell.stage] : SHORT[cell.stage][0]}
+                                {cw >= 22 ? SHORT[cell.stage] : LETTER[cell.stage]}
                               </text>
                               {cell.forwarded && <circle cx={x + cw - 4} cy={y + 5} r={3} fill={INK.good} />}
                             </g>
