@@ -130,7 +130,7 @@ export default function UndecidablePuzzlesPage() {
           </p>
         </TheoremProof>
         <p className="text-sm leading-relaxed text-muted-foreground">
-          David Hilbert put the question tenth in his list of 23 problems in 1900, asking for “a process according to which it can be determined in a finite number of operations”.
+          David Hilbert put the question tenth in his list of 23 problems in 1900, asking for “a process according to which it can be determined by a finite number of operations whether the equation is solvable in rational integers” (Mary Winston Newson’s 1902 translation).
           Martin Davis, Hilary Putnam and Julia Robinson proved the theorem for equations that may also use exponentiation (Annals of Mathematics, 1961), and Yuri Matiyasevich, aged
           22, removed the exponentiation in January 1970 by showing that the Fibonacci numbers grow exponentially in a way a polynomial can express. A striking consequence: there
           are polynomials whose positive values, as the variables range over the natural numbers, are exactly the primes. The three-cubes preset shows how hard even tiny cases are:
