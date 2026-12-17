@@ -2,6 +2,7 @@
 
 import { LogicPageLayout } from '@/components/Logic/LogicPageLayout';
 import { DeepDive } from '@/components/shared/DeepDive';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { GodelNumberingDemo } from '@/components/Logic/GodelNumberingDemo';
 import { SelfReferenceMachineDemo } from '@/components/Logic/SelfReferenceMachineDemo';
 import { IncompletenessLandscapeDemo } from '@/components/Logic/IncompletenessLandscapeDemo';
@@ -104,6 +105,10 @@ export default function IncompletenessPage() {
           <li>Incompleteness requires enough expressive power (addition + multiplication).</li>
           <li>Simple theories (propositional logic, Presburger) can be complete and decidable.</li>
         </ul>
+        <p className="mt-4 text-sm text-muted-foreground">
+          See also: <ModuleLink href="/theory-of-computation/the-halting-problem">Theory of Computation: The Halting Problem</ModuleLink>, where the same
+          diagonal argument shows that no program can decide which programs halt.
+        </p>
       </section>
     </LogicPageLayout>
   );

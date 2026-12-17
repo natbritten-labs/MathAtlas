@@ -98,6 +98,7 @@ export const ATLAS_EDGES: readonly AtlasEdge[] = [
   { source: 'computational-complexity', target: 'algorithms' },
   { source: 'computational-complexity', target: 'logic' },
   { source: 'computational-complexity', target: 'graph-theory' },
+  { source: 'computational-complexity', target: 'theory-of-computation' },
   { source: 'differential-calculus', target: 'integral-calculus' },
   { source: 'integral-calculus', target: 'vector-calculus' },
   { source: 'differential-calculus', target: 'real-analysis' },
