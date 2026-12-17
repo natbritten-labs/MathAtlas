@@ -9,6 +9,7 @@ import { GrammarDemo } from '@/components/TheoryOfComputation/GrammarsAndStacks/
 import { RegexToAutomataDemo } from '@/components/TheoryOfComputation/RegularExpressions/RegexToAutomataDemo';
 import { DfaBuilderDemo } from '@/components/TheoryOfComputation/FiniteAutomata/DfaBuilderDemo';
 import { TwoTapesDemo } from '@/components/TheoryOfComputation/TuringMachines/TwoTapesDemo';
+import { SkiDemo } from '@/components/TheoryOfComputation/LambdaCalculus/SkiDemo';
 import { expectFinite, installResizeObserver } from './demoHelpers';
 
 beforeAll(installResizeObserver);
@@ -96,6 +97,15 @@ describe('fixes found in review (lessons 1–9)', () => {
     fireEvent.click(screen.getByText('Change the last letter'));
     expect(container.textContent).toMatch(/about as long as the two-tape machine spends just copying/);
     expect(container.textContent).not.toMatch(/before the two-tape machine has finished copying/);
+    unmount();
+  });
+
+  it('SkiDemo says when a growing term hits the size limit instead of ignoring clicks', () => {
+    const { container, unmount } = render(<SkiDemo />);
+    fireEvent.change(screen.getByRole('textbox', { name: /λ-term to translate/ }), { target: { value: '(λx.x x x) (λx.x x x)' } });
+    fireEvent.click(screen.getByText('Run to the end'));
+    expect(container.textContent).toMatch(/Stopped after \d+ steps: the term would grow past 1,500 symbols/);
+    expect((screen.getByText('Step') as HTMLButtonElement).disabled).toBe(true);
     unmount();
   });
 });

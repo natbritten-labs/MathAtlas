@@ -67,11 +67,12 @@ export function SkiDemo() {
   const [trace, setTrace] = useState<{ key: string; comb: Comb; steps: number } | null>(null);
   const key = text;
   const shown = setup ? (trace && trace.key === key ? trace : { key, comb: setup.applied, steps: 0 }) : null;
-  const done = shown ? combStep(shown.comb) === null : false;
+  const next = shown ? combStep(shown.comb) : null;
+  const done = shown !== null && next === null;
+  // Past the size cap the buttons stop, rather than appearing to do nothing.
+  const blocked = (next !== null && combSize(next) > 1500) || (shown !== null && combSize(shown.comb) > 1500);
   const step = () => {
-    if (!shown) return;
-    const next = combStep(shown.comb);
-    if (next && combSize(next) <= 1500) setTrace({ key, comb: next, steps: shown.steps + 1 });
+    if (shown && next && !blocked) setTrace({ key, comb: next, steps: shown.steps + 1 });
   };
   const finish = () => {
     if (!shown) return;
@@ -93,6 +94,9 @@ export function SkiDemo() {
       : `The combinator term stopped at ${clipText(showComb(shown.comb), 120)}. Its λ-reading does not match the β-normal form here, which can happen when the original is still a function after ${setup.vars.length} arguments.`;
   } else if (shown.steps === 0) {
     callout = `${text.trim() || 'The term'} becomes ${combSize(setup.ski)} symbols of S, K and I (the λ-term has ${size(parsed.term!)} nodes). Applied to ${setup.vars.join(', ')}, step it with the three rules, or run it to the end.`;
+  } else if (blocked) {
+    callout = `Stopped after ${shown.steps} steps: the term would grow past 1,500 symbols, the demo’s limit.`;
+    tone = 'orange';
   } else callout = `Step ${shown.steps}. Every step rewrites the leftmost I x, K x y or S x y z; S copies its third argument to both of the first two, K discards, I passes through.`;
   if (setup && setup.final.stop !== 'normal' && !done && shown && shown.steps === 0) {
     callout +=
@@ -126,10 +130,10 @@ export function SkiDemo() {
         <OptionGroup aria-label="Term" options={PRESETS.map((p) => ({ value: p.id, label: p.label }))} value={id} onValueChange={(x) => { setId(x); setText(PRESETS.find((p) => p.id === x)!.term); }} />
         <WordField label="λ-term to translate" value={text} onChange={setText} error={parsed.error} />
         <div className="flex flex-wrap gap-2">
-          <ActionButton primary onClick={step} disabled={!shown || done}>
+          <ActionButton primary onClick={step} disabled={!shown || done || blocked}>
             Step
           </ActionButton>
-          <ActionButton onClick={finish} disabled={!shown || done}>
+          <ActionButton onClick={finish} disabled={!shown || done || blocked}>
             Run to the end
           </ActionButton>
           <ActionButton onClick={() => setTrace(null)}>Reset</ActionButton>
