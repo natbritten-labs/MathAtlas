@@ -7,7 +7,7 @@
  */
 
 import { fft2dInPlace } from './fft';
-import { seededRandom } from './signals';
+import { seededRandom } from './random';
 import type { ImageSpectrum } from './image';
 
 export type ScanPattern = 'sequential' | 'center-out' | 'skip2' | 'skip4' | 'random' | 'radial';

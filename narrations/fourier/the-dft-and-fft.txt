@@ -1,0 +1,11 @@
+A computer never holds a whole wave. It holds a list of numbers, samples taken one after another. The discrete Fourier transform takes N of those samples and asks how much of each of N frequencies they contain.
+
+Look at the first demo. Every little arrow in the grid is one entry of the transform matrix. Row zero doesn't turn at all. Row one turns once around the circle as you read across it, row two turns twice, and so on. To get the k-th output, you multiply each sample by the arrow above it and add the results. On the right, those products are laid head to tail as a violet chain, and the dashed green arrow is where the chain ends up. Pick a cosine and slide the yellow row. When the row turns at the same rate as the cosine, the arrows keep pointing the same way and the chain marches off. Any other row, and the chain curls round and closes up at zero.
+
+Done this way, N outputs each need N multiplications: N squared in all. For a million samples, that's a trillion.
+
+The second demo shows the shortcut. Split the samples into the even ones and the odd ones. Each half has its own transform of half the length, and the full answer is the even part plus a twist of the odd part, or the even part minus it. That pair is called a butterfly. Split again, and again, until every piece is a single number. Press next stage and watch the blue bars change as each column of butterflies fires. After log two of N stages, the last column matches the direct answer to about fifteen decimal places, with a small fraction of the work.
+
+Carl Friedrich Gauss worked this out around 1805, to fit the orbits of two asteroids, but it stayed in his notebooks. James Cooley and John Tukey published it in 1965, just as computers began to fill up with sampled data, and it spread everywhere.
+
+The third demo times both methods on your own device. Each time N doubles, the direct method takes about four times as long, and the fast one only a bit over twice as long. By a few thousand points, the gap is hundreds to one.

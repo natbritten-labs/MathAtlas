@@ -1,0 +1,9 @@
+Play a long note on a piano and you hear its pitch clearly. Make the note shorter and shorter, and somewhere it stops being a note at all and becomes a click. Where did the pitch go?
+
+The first demo shows the answer. The violet curve is a pulse, and the blue curve is its spectrum. The yellow bands mark how spread out each one is. Slide the width down. As the pulse gets narrow in time, its spectrum gets wide in frequency, and the product of the two spreads stays the same. Press play to hear the pulse as a burst of tone. A long one is a clear note. A one-millisecond one is a click, because its energy is smeared across hundreds of hertz. For the Gaussian bell, the product of the spreads is exactly one half, measured with omega in radians. Every other shape comes out higher.
+
+That one half is a floor, and nothing gets underneath it. The second demo dares you to try. Drag across the top chart to draw any pulse you like. Its two spreads are computed exactly and plotted as a yellow point below. The rose region under the green curve is forbidden. Smooth single bumps come close. Sharp edges, jagged corners or two separate bumps all push the point up and away.
+
+The proof is short. Integrate by parts, use the Cauchy–Schwarz inequality, and the bound drops out, with equality only for a Gaussian. Werner Heisenberg reached the same idea in 1927 for the position and momentum of a particle, whose wave functions are Fourier transforms of each other. In 1946, Dennis Gabor brought it back to signals, picturing time and frequency as a plane tiled by cells that can't be made smaller.
+
+The third demo puts this to work. A spectrogram slides a window along a sound and finds the frequencies in each piece. Short windows show the two clicks as separate lines but blur the two close tones together. Long windows split the tones but merge the clicks. Try to find a window that does both. You won't, and now you know why.

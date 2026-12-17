@@ -5,7 +5,7 @@
  * follows how baseline JPEG entropy-codes each block.
  */
 
-export const BLOCK = 8;
+const BLOCK = 8;
 
 /** DCT-II basis C[u][x] = c(u) cos((2x + 1)uπ / 2N), orthonormal (c(0) = √(1/N), else √(2/N)). */
 function basis(n: number): Float64Array {
@@ -209,3 +209,24 @@ export function psnr(a: ArrayLike<number>, b: ArrayLike<number>): number {
   const mse = se / a.length;
   return mse === 0 ? Infinity : 10 * Math.log10((255 * 255) / mse);
 }
+
+/**
+ * The 8×8 basis image for coefficient (u, v): horizontal frequency u, vertical frequency v,
+ * row-major. Every 8×8 block is a weighted sum of these 64 patterns.
+ */
+export function dctBasisImage(u: number, v: number): Float64Array {
+  const out = new Float64Array(64);
+  for (let y = 0; y < BLOCK; y++) for (let x = 0; x < BLOCK; x++) out[y * BLOCK + x] = BASIS8[v * BLOCK + y] * BASIS8[u * BLOCK + x];
+  return out;
+}
+
+/** Estimated compressed size in bytes: the entropy-coded bits, plus about 600 bytes of headers and tables. */
+export function estimatedBytes(result: JpegResult): number {
+  return Math.ceil(result.bits / 8) + JPEG_OVERHEAD_BYTES;
+}
+
+/**
+ * A baseline JPEG file also carries markers, one quantisation table (69 bytes) and the four
+ * standard Huffman tables (about 420 bytes); rounded up for the frame and scan headers.
+ */
+export const JPEG_OVERHEAD_BYTES = 600;

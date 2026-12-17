@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { MechanicsPageLayout } from '@/components/Mechanics/MechanicsPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
@@ -146,9 +147,7 @@ export default function OscillationsPage() {
             changed, for a radio’s tuning circuit, for an atom absorbing light and for the nuclei in an MRI scanner.
             And since any repeating push can be written as a sum of sines, knowing the response to each sine is enough
             to know the response to all of them. See also:{' '}
-            <Link href="/fourier" className={LINK}>
-              Fourier Analysis
-            </Link>
+            <ModuleLink href="/fourier/fourier-series">Fourier Series</ModuleLink>
             ,{' '}
             <Link href="/diff-equations/second-order" className={LINK}>
               Second-Order &amp; Oscillators
@@ -209,9 +208,7 @@ export default function OscillationsPage() {
               From Oscillators to Fields
             </Link>
             ,{' '}
-            <Link href="/fourier/waves" className={LINK}>
-              Introduction to Waves
-            </Link>
+            <ModuleLink href="/fourier/vibrating-strings-and-drums">Vibrating Strings and Drums</ModuleLink>
             . The atoms in a molecule vibrate in normal modes too, and infrared spectroscopy identifies molecules by
             the frequencies of those modes.
           </p>

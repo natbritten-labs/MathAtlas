@@ -1,215 +1,207 @@
-'use client';
-
+import React from 'react';
+import Link from 'next/link';
+import type { Metadata } from 'next';
 import { FourierPageLayout } from '@/components/Fourier/FourierPageLayout';
-import { JpegCompressorDemo } from '@/components/Fourier/Applications/JpegCompressorDemo';
-import { MriKSpaceDemo } from '@/components/Fourier/Applications/MriKSpaceDemo';
-import { OfdmLinkDemo } from '@/components/Fourier/Applications/OfdmLinkDemo';
+import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Formula, TheoremProof } from '@/components/ProofTechniques/shared/Proof';
+import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
+import { ImagingLab } from '@/components/Fourier/Applications/ImagingLab';
+import { TidePredictor } from '@/components/Fourier/Applications/TidePredictor';
+import { WifiLink } from '@/components/Fourier/Applications/WifiLink';
+
+export const metadata: Metadata = {
+  title: 'Fourier at Work | Fourier | MathAtlas',
+  description:
+    'Where Fourier analysis earns its keep: MRI and CT scanners that build pictures from transforms, diffraction patterns that reveal crystals, a tide-predicting machine checked against NOAA’s real predictions, and the OFDM scheme inside Wi-Fi.',
+};
+
+const LINK = 'text-module hover:underline';
 
 export default function ApplicationsPage() {
   return (
     <FourierPageLayout slug="applications">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Fourier is Everywhere
-        </h2>
-        <p className="text-foreground/80">
-          Every time you play a song, snap a photo, or join Wi-Fi, a Fourier transform is
-          running somewhere. Below are three working machines built on one: an image
-          compressor, an MRI scanner and a radio link.
+      <PageHeader title="Fourier at Work" theme="purple">
+        <p>
+          The Fourier transform is not only a way of thinking about signals; it is built into machines. Hospital scanners record transforms and invert them to
+          make pictures. Crystals and lenses perform transforms with light. Tide tables were computed for a century by machines that added cosines with pulleys,
+          and a Wi-Fi radio runs a fast Fourier transform for every few microseconds of signal, hundreds of thousands of times a second. This lesson takes a few of these apart and runs them.
         </p>
-        <p className="text-foreground/80 mt-4">
-          They are a small sample. Noise-cancelling headphones analyse incoming sound by
-          frequency; seismologists read the Earth&apos;s interior from the spectra of
-          earthquake waves; speech recognisers start from spectrograms; X-ray
-          crystallography recovers molecules from diffraction patterns, which are Fourier
-          transforms; radar measures speed from frequency shifts; and Shor&apos;s factoring
-          algorithm hinges on a quantum Fourier transform.
-        </p>
-      </section>
+      </PageHeader>
 
-      {/* JPEG */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">A JPEG Compressor</h2>
-        <p className="text-foreground/80 mb-6">
-          Drag the quality slider down and watch the estimated size fall. Tap the image to
-          move the zoom window and compare the original and compressed pixels up close; the
-          grid of numbers is the green block&apos;s quantised coefficients, and most of them
-          are zero. Switch the view to see every block&apos;s coefficients, or the error.
-        </p>
-        <JpegCompressorDemo />
-
-        <DeepDive title="How JPEG Works" accentColor="purple">
+      <section className="space-y-4">
+        <SectionHeader
+          title="Seeing Inside: MRI, CT and Diffraction"
+          theme="purple"
+          description={
+            <p>
+              Three ways of imaging that all go through a 2D Fourier transform. In <strong>MRI</strong>, magnetic field gradients make the scanner record the
+              body’s 2D transform directly, one line of k-space at a time; try skipping lines to save time and watch the ghosts appear. In <strong>CT</strong>,
+              X-ray shadows from many angles are combined; fewer angles leave streaks. In <strong>Diffraction</strong>, light passing through a small opening
+              spreads into the opening’s transform, which is how the structure of crystals is read.
+            </p>
+          }
+        />
+        <ClientOnly minHeight={720}>
+          <ImagingLab />
+        </ClientOnly>
+        <DeepDive title="From shadows to slices: CT and MRI" accentColor="purple">
           <p>
-            JPEG cuts the image into 8×8 blocks and takes the 2D{' '}
-            <strong>discrete cosine transform</strong> (DCT) of each. The DCT is a Fourier
-            transform that uses only cosines, which avoids a false jump where the block&apos;s
-            right edge meets its left. The result is 64 coefficients per block: the average
-            brightness in the top-left corner, then patterns that get finer to the right and
-            downwards.
+            A CT scanner sends X-rays through the body from one direction and measures how much gets through. Each reading is the total attenuation along
+            one line, so one direction gives a projection: the body’s density summed along parallel lines. Johann Radon showed in 1917 that a function on
+            the plane is determined by all of its line integrals and gave an inversion formula. Allan Cormack worked out a practical reconstruction in the
+            early 1960s, and Godfrey Hounsfield built the first clinical scanner at EMI, which imaged a patient in 1971. They shared the 1979 Nobel Prize in
+            Physiology or Medicine.
           </p>
           <p>
-            Each coefficient is divided by a step from the <strong>quantisation table</strong>{' '}
-            and rounded to a whole number. The steps are small for coarse patterns and large
-            for fine ones, because the eye notices fine detail least. Lower quality scales
-            every step up, so more coefficients round to zero.
+            The link to Fourier is the projection-slice theorem below: the 1D transform of the projection at angle θ is the line through the centre of the
+            image’s 2D transform at angle θ. Projections from all angles fill the 2D transform with spokes, and inverting it gives the slice. Because the spokes
+            crowd together at the centre, each projection is first multiplied in frequency by |ω|, the ramp filter, and then smeared back across the image:
+            filtered back-projection, still the standard method.
           </p>
           <p>
-            The coefficients are then read in a zig-zag from coarse to fine, so the zeros
-            bunch up at the end, and run-length and Huffman coding squeeze them out. Only the
-            rounding loses information; every other step is exactly reversible.
-          </p>
-        </DeepDive>
-
-        <DeepDive title="Reading the Artifacts" accentColor="purple">
-          <p>
-            <strong>Blocking:</strong> each block is compressed on its own. At low quality a
-            block may keep only its average, and you see a mosaic of flat 8×8 tiles with
-            visible seams. Turn on the grid to see that they line up exactly.
+            MRI skips the projections. Paul Lauterbur showed in 1973 that a magnetic field gradient makes the radio frequency of hydrogen nuclei depend on
+            their position, so the signal is a Fourier transform of where they are. Peter Mansfield developed the mathematics and fast acquisition methods,
+            including echo-planar imaging, which records a whole slice in a fraction of a second. They shared the 2003 Nobel Prize in Physiology or Medicine.
+            Each echo traces one line of k-space; because scan time is set by the number of lines, modern scanners record fewer lines than the picture has
+            rows and fill in the rest using several receiver coils (parallel imaging) or the assumption that the picture is simple (compressed sensing).
           </p>
           <p>
-            <strong>Ringing:</strong> near a sharp edge, like the checkerboard&apos;s corners or
-            the house&apos;s windows, the missing fine cosines leave ripples. It is the Gibbs
-            effect again, the same overshoot a square wave shows when its series is cut short.
-          </p>
-          <p>
-            Smooth areas such as the sky cost almost nothing, while the grass texture and the
-            fence keep many coefficients. That is why photos of foliage make larger JPEGs
-            than photos of clear skies.
-          </p>
-        </DeepDive>
-
-        <DeepDive title="The Same Trick for Sound: MP3" accentColor="purple">
-          <p>
-            MP3 and AAC use a close relative, the Modified Discrete Cosine Transform (MDCT),
-            on short overlapping slices of audio. A psychoacoustic model then decides which
-            frequencies the ear cannot hear, because a louder sound nearby masks them or
-            because they fall below the threshold of hearing, and quantises those coarsely or
-            drops them. The result is around a tenth of the size of CD audio with little
-            audible difference.
+            X-ray crystallography is the same idea with nature doing the transform. Max von Laue showed in 1912 that X-rays passing through a crystal make a
+            pattern of spots, and William Henry and Lawrence Bragg used such patterns to work out the first crystal structures. The spots record only the
+            squared magnitude of the transform, so the phase has to be recovered by other means, the crystallographer’s phase problem. The X-shaped pattern
+            in Photo 51, taken in Rosalind Franklin’s laboratory in 1952, is the transform of a helix.
           </p>
         </DeepDive>
       </section>
 
-      {/* MRI */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">MRI: Filling k-Space</h2>
-        <p className="text-foreground/80 mb-6">
-          An MRI scanner never measures pixels. It measures the image&apos;s 2D Fourier
-          transform, called k-space, one line at a time, and the picture on the right is the
-          inverse FFT of the lines measured so far. Try centre-out to see why the middle
-          matters most, then skip lines to halve the scan time and watch the ghosts appear.
-        </p>
-        <MriKSpaceDemo />
-
-        <DeepDive title="Why MRI Measures Frequencies" accentColor="purple">
+      <section className="space-y-4">
+        <SectionHeader
+          title="A Tide-Predicting Machine"
+          theme="purple"
+          description={
+            <p>
+              The tide at a port is very nearly a sum of cosines whose speeds are set by the Moon and Sun. Each crank is one constituent, turning at its own
+              speed, with a size and starting angle measured at San Francisco. The violet curve is their sum; the orange curve is NOAA’s official prediction for
+              January 2026. Start with M2, the Moon’s twice-daily pull, and add constituents until the curves agree.
+            </p>
+          }
+        />
+        <ClientOnly minHeight={640}>
+          <TidePredictor />
+        </ClientOnly>
+        <DeepDive title="Kelvin’s machine and the harmonic method" accentColor="purple">
           <p>
-            In a strong magnetic field, hydrogen nuclei precess at a rate proportional to the
-            field. The scanner adds <strong>gradient</strong> fields that make the field, and
-            so the precession rate, vary with position. The radio signal the body sends back
-            is then a sum of frequencies that encode where the tissue is: exactly one sample
-            of the image&apos;s Fourier transform at a time.
+            The speeds of the constituents are not fitted; they come from astronomy. The Moon’s pull repeats every half lunar day, 12.42 hours, which is
+            M2. The Sun gives S2 at exactly 12 hours, and because the Moon’s orbit is tilted and elliptical, further constituents appear at combinations of
+            the rates of the Moon’s longitude, its perigee and its node. What has to be measured at each port is only the amplitude and phase of each
+            constituent, which depend on the shape of the coast and the sea floor. NOAA fits them to years of tide-gauge readings.
           </p>
           <p>
-            Each repetition of the pulse sequence reads one line of k-space, and each takes
-            time, often hundreds of milliseconds. A full 256-line image can take several
-            minutes, which is why scan time is the thing everyone wants to cut.
+            William Thomson, later Lord Kelvin, set up this harmonic analysis of tides and designed a machine to do the summing. The first, built in
+            1872–73, combined ten constituents: each was a pulley on a crank turning at its constituent’s speed, and a single wire passing over all of the
+            pulleys added up their movements and drew the tide on a paper roll. Later machines summed more: the US Coast and Geodetic Survey’s second
+            machine handled 37 constituents and was used for official tide tables until the 1960s, when electronic computers took over.
           </p>
           <p>
-            The centre of k-space holds the low frequencies, the overall shape and contrast.
-            The edges hold the fine detail. A scan with only the centre gives a blurry but
-            correctly shaded image.
-          </p>
-        </DeepDive>
-
-        <DeepDive title="Ghosts and Faster Scans" accentColor="purple">
-          <p>
-            Measuring every other line is the same as sampling k-space at half the rate, and
-            sampling too coarsely in one domain makes copies in the other. The field of view
-            halves, so the parts of the head outside it fold back on top: that is aliasing,
-            the same effect that makes wagon wheels spin backwards on film.
-          </p>
-          <p>
-            Real scanners use this deliberately. <strong>Parallel imaging</strong> skips lines
-            and uses several receiver coils, each seeing the body from a different place, to
-            unfold the ghosts. <strong>Compressed sensing</strong> skips lines at random, so
-            the missing data looks like noise rather than ghosts, and then searches for the
-            simplest image consistent with the data. Both can cut scan times by a factor of
-            two to eight.
+            The machine here also applies the nodal corrections: the Moon’s orbit wobbles with an 18.6-year period, which changes the size of the lunar
+            constituents by a few per cent. Without them the prediction is noticeably worse. The same idea, a sum of waves whose frequencies are known in
+            advance, appears in number theory, where waves with frequencies taken from the zeros of the zeta function add up to the primes: see{' '}
+            <ModuleLink href="/riemann-hypothesis/primes-from-zeros">Primes from Zeros</ModuleLink>.
           </p>
         </DeepDive>
       </section>
 
-      {/* OFDM */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">A Wi-Fi Link: OFDM</h2>
-        <p className="text-foreground/80 mb-6">
-          Follow one symbol through panels 1 to 4: bits become points on each subcarrier, an inverse
-          FFT turns them into one time signal, the channel adds noise, and the receiver&apos;s
-          FFT recovers the points in panel 5. Lower the signal-to-noise ratio until points
-          land in the wrong square, then turn on the echo and try switching the cyclic prefix
-          and the equaliser off.
-        </p>
-        <OfdmLinkDemo />
-
-        <DeepDive title="How OFDM Works" accentColor="purple">
+      <section className="space-y-4">
+        <SectionHeader
+          title="Many Waves at Once: Wi-Fi"
+          theme="purple"
+          description={
+            <p>
+              Wi-Fi, 4G, 5G and digital radio all use OFDM: the data is split across dozens of closely spaced subcarriers, each carrying a few bits as one point
+              of a constellation. An inverse FFT turns the whole set into one burst of signal, and the receiver’s FFT splits it apart again. Add an echo, as
+              walls produce, and see what the cyclic prefix and the equaliser are for.
+            </p>
+          }
+        />
+        <ClientOnly minHeight={680}>
+          <WifiLink />
+        </ClientOnly>
+        <DeepDive title="Why the echo becomes one multiplication, and how songs are recognised" accentColor="purple">
           <p>
-            <strong>Orthogonal Frequency Division Multiplexing</strong> sends data on many
-            closely spaced frequencies, the subcarriers, at once. Each subcarrier carries one
-            constellation point per symbol: with QPSK that is 2 bits (one of four phases),
-            with 16-QAM 4 bits (one of sixteen amplitude-and-phase combinations). Wi-Fi uses
-            up to 1024-QAM, 10 bits per subcarrier, when the signal is clean.
+            An echo is a convolution: the received signal is the sent one plus a delayed, weaker copy. By the convolution theorem a convolution becomes a
+            multiplication after a Fourier transform, but that holds exactly only for circular convolution, where the signal wraps around. The cyclic
+            prefix makes the linear echo look circular: each burst starts with a copy of its own end, so as long as the echo is shorter than the prefix,
+            the receiver sees a wrapped copy and each subcarrier is simply multiplied by one complex number. Dividing by it is the whole equaliser. Robert
+            Chang at Bell Labs described orthogonal multicarrier transmission in 1966; Stephen Weinstein and Paul Ebert proposed generating it with the
+            discrete Fourier transform in 1971. The Wi-Fi standard 802.11a (1999) uses a 64-point FFT with 48 data subcarriers, 4 pilots, subcarriers
+            312.5 kHz apart and a 0.8 μs prefix.
           </p>
           <p>
-            Building the sum of all those waves is exactly an inverse FFT, and pulling them
-            apart again is an FFT. The subcarriers are <strong>orthogonal</strong>: over one
-            symbol each completes a whole number of cycles, so the FFT separates them
-            perfectly even though their spectra overlap. Wi-Fi, 4G and 5G, digital TV and
-            DAB radio all work this way.
-          </p>
-          <p>
-            Noise blurs each received point into a cloud. When the clouds spill over the
-            decision lines, bits flip. 16-QAM packs points closer together, so it carries
-            twice the data of QPSK but needs a cleaner signal: real links switch between them
-            as conditions change.
-          </p>
-        </DeepDive>
-
-        <DeepDive title="Echoes and the Cyclic Prefix" accentColor="purple">
-          <p>
-            Indoors, the signal reaches you directly and again a moment later off the walls.
-            On a single fast carrier, those echoes smear each bit into the next. OFDM&apos;s
-            answer is the <strong>cyclic prefix</strong>: copy the last few samples of each
-            symbol and send them first. As long as the echo is shorter than the prefix, the
-            echo of one symbol never reaches the next, and within a symbol the echo acts like
-            a circular convolution.
-          </p>
-          <p>
-            By the convolution theorem, circular convolution becomes multiplication after the
-            FFT. Each subcarrier is simply scaled and rotated by one complex number, the
-            channel&apos;s response at that frequency, which you can see by turning the echo on
-            with the equaliser off: the constellation scatters into rotated, resized copies, one per subcarrier. The{' '}
-            <strong>equaliser</strong> divides each subcarrier by its number and the points
-            snap back. Remove the prefix and the echo leaks between symbols, and no division
-            can undo it.
-          </p>
-        </DeepDive>
-
-        <DeepDive title="Why Is Fourier So Universal?" accentColor="purple">
-          <p>
-            All three machines rely on the same fact: sines and cosines pass through linear,
-            time-invariant systems (an echoing room, a blurring lens, a precessing nucleus)
-            unchanged in shape, only scaled and shifted. Describe a signal by its frequencies
-            and those systems become simple multiplication.
-          </p>
-          <p>
-            The FFT, published by Cooley and Tukey in 1965 (and anticipated by Gauss around
-            1805), made the transform cheap enough to run everywhere. It now sits inside
-            nearly every phone, camera, scanner and radio.
+            A different trick lets a phone name a song from a few seconds of noisy recording. Avery Wang’s method, described in 2003 for Shazam, takes a
+            spectrogram of the recording, keeps only its strongest peaks (a “constellation” of points in time and frequency), and turns pairs of nearby
+            peaks into hashes made of their two frequencies and the time between them. Each hash is looked up in a database built from the same peaks of
+            millions of songs. Matches from the right song all agree on one time offset between the clip and the original, so a sharp spike in a histogram
+            of offsets identifies the song even when most peaks were lost to noise. Spectrograms are explained in{' '}
+            <Link href="/fourier/audio-visualization" className={LINK}>
+              Seeing Sound
+            </Link>
+            .
           </p>
         </DeepDive>
       </section>
+
+      <section className="space-y-4">
+        <SectionHeader title="The Projection-Slice Theorem" theme="purple" />
+        <TheoremProof
+          name="Projection-slice"
+          statement={
+            <>
+              Let f(x, y) be an integrable function on the plane, and let p<sub>θ</sub>(s) be its projection at angle θ, the integral of f along the line
+              x cos θ + y sin θ = s. Then the 1D Fourier transform of the projection is a slice of the 2D Fourier transform of f through the origin at the same angle: p̂<sub>θ</sub>(ω) = f̂(ω cos θ, ω sin θ).
+            </>
+          }
+        >
+          <p>
+            Rotate coordinates so that s = x cos θ + y sin θ and t = −x sin θ + y cos θ; the rotation keeps areas. Then p<sub>θ</sub>(s) = ∫ f dt, and
+          </p>
+          <Formula>
+            <span className="whitespace-nowrap">p̂<sub>θ</sub>(ω) = ∫ p<sub>θ</sub>(s) e<sup>−iωs</sup> ds</span> <span className="whitespace-nowrap">= ∬ f e<sup>−iωs</sup> dt ds</span>{' '}
+            <span className="whitespace-nowrap">= ∬ f(x, y) e<sup>−iω(x cos θ + y sin θ)</sup> dx dy,</span>
+          </Formula>
+          <p>
+            which is f̂ evaluated at frequency (ω cos θ, ω sin θ). Inverting the 2D transform in polar coordinates brings in the Jacobian |ω|, which is
+            exactly the ramp filter of filtered back-projection.
+          </p>
+        </TheoremProof>
+      </section>
+
+      <SummaryCard title="Key Takeaways" theme="purple">
+        <ul className="space-y-2 text-sm">
+          <li>An MRI scanner records the 2D Fourier transform of the body line by line; skipping lines saves time and folds ghosts into the picture.</li>
+          <li>Each CT projection is one slice through the image’s 2D transform; filtered back-projection puts the slices together, using the ramp filter |ω|.</li>
+          <li>A diffraction pattern is the squared magnitude of an aperture’s transform; a crystal lattice gives a lattice of spots.</li>
+          <li>Tides are predicted as sums of cosines with astronomically known speeds; a few dozen constituents match NOAA’s predictions to about two centimetres.</li>
+          <li>OFDM sends data on many subcarriers at once with an inverse FFT; a cyclic prefix turns an echo into one multiplication per subcarrier.</li>
+        </ul>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also:{' '}
+          <Link href="/fourier/2d-fourier" className={LINK}>
+            Fourier in Two Dimensions
+          </Link>{' '}
+          for the 2D transform itself,{' '}
+          <Link href="/fourier/convolution" className={LINK}>
+            Convolution
+          </Link>{' '}
+          for the theorem behind the equaliser,{' '}
+          <Link href="/fourier/the-dft-and-fft" className={LINK}>
+            The DFT and the FFT
+          </Link>{' '}
+          for the algorithm every one of these machines runs, <ModuleLink href="/information-theory">Information Theory</ModuleLink> for how many bits a
+          channel can carry, and <ModuleLink href="/riemann-hypothesis/primes-from-zeros">Primes from Zeros</ModuleLink> for a tide machine for primes.
+        </p>
+      </SummaryCard>
     </FourierPageLayout>
   );
 }

@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { RiemannPageLayout } from '@/components/Riemann/RiemannPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
@@ -121,9 +122,7 @@ export default function PrimesFromZerosPage() {
             and in the spectrum as a peak that grows like a power of X where ln X is predicted. The agreement in the
             demo is a double-precision computation at heights below 200; it illustrates the duality and proves
             nothing about zeros further up. See also:{' '}
-            <Link href="/fourier" className={LINK}>
-              Fourier Analysis
-            </Link>
+            <ModuleLink href="/fourier/fourier-transform">The Fourier Transform</ModuleLink>
             , for a signal and its spectrum, and{' '}
             <Link href="/number-theory/zeta-function" className={LINK}>
               The Riemann Zeta Function

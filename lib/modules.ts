@@ -344,16 +344,16 @@ export const MATH_MODULES = [
   {
     id: 'fourier',
     title: 'Fourier',
-    description: 'Draw any shape with rotating circles',
+    description: 'Every signal as a sum of waves',
     longDescription:
-      'Discover the magic of Fourier analysis through stunning visualizations. Draw any shape and watch rotating circles (epicycles) recreate it, explore audio spectrograms, and see how 2D Fourier transforms reveal hidden patterns in images.',
+      'Take sounds, drawings, images and heat apart into waves, with every idea computed live: Fourier coefficients integrated from waves you draw, the Gibbs overshoot, epicycles, the FFT run step by step and timed, aliasing, the uncertainty principle, convolution and filters, spectrograms of your voice, JPEG, the heat equation, drums and Chladni plates, and MRI.',
     accentColor: 'purple',
     features: [
-      'Interactive epicycle drawing demos',
-      'Real-time audio visualization',
-      'FFT and signal processing',
-      '2D Fourier image transforms',
-      'Heat equation simulation',
+      'Fourier series of waves you draw, with coefficients integrated live',
+      'Epicycles that redraw any closed curve',
+      'The FFT run butterfly by butterfly and raced against the naive transform',
+      'Aliasing, sampling and the uncertainty principle you can hear and see',
+      'Spectrograms, filters, JPEG, drum modes and MRI reconstruction',
     ],
     pages: FOURIER_PAGES,
   },

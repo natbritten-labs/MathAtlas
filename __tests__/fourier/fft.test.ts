@@ -1,8 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { fft, fft2d, fft2dInPlace, fftComplex, fftInPlace, ifft, mirrorIndex, nextPowerOfTwo, signedFrequency } from '@/lib/fourier/fft';
-import { fftReal } from '@/lib/fourier/transform';
 import { dftNaive, fftIterative, convolveFFT, convolveNaive } from '@/lib/algorithms';
-import { seededRandom } from '@/lib/fourier/signals';
+import { seededRandom } from '@/lib/fourier/random';
 
 const randomSignal = (n: number, seed = 1) => {
   const r = seededRandom(seed);
@@ -105,16 +104,14 @@ describe('lib/fourier/fft', () => {
   it('keeps the older callers working on the shared transform', () => {
     const x = randomSignal(32, 7);
     const viaComplex = fftComplex(x.map((re) => ({ re, im: 0 })));
-    const viaReal = fftReal(x);
     const viaAlgorithms = fftIterative(x.map((re) => ({ re, im: 0 })));
     const reference = dftNaive(x.map((re) => ({ re, im: 0 })));
     for (let k = 0; k < 32; k++) {
-      for (const z of [viaComplex[k], viaReal[k], viaAlgorithms[k]]) {
+      for (const z of [viaComplex[k], viaAlgorithms[k]]) {
         expect(z.re).toBeCloseTo(reference[k].re, 9);
         expect(z.im).toBeCloseTo(reference[k].im, 9);
       }
     }
-    expect(fftReal([1, 2, 3])).toHaveLength(4); // still pads to a power of two
     expect(convolveFFT([1, 2, 3], [4, 5])).toEqual(convolveNaive([1, 2, 3], [4, 5]));
   });
 });

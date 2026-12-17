@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { RiemannPageLayout } from '@/components/Riemann/RiemannPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
@@ -73,14 +74,8 @@ export default function TheMirrorPage() {
             source point of a ring a time x/4π after heat is released there, and the two sides are the two ways of
             solving the heat equation on a ring. Everything about the symmetry of ζ in the rest of this lesson is this
             one identity, carried through an integral. See also:{' '}
-            <Link href="/fourier/fourier-transform" className={LINK}>
-              Fourier Analysis
-            </Link>
-            , for the transform, and its lesson on the{' '}
-            <Link href="/fourier/heat-equation" className={LINK}>
-              heat equation
-            </Link>
-            .
+            <ModuleLink href="/fourier/fourier-transform">The Fourier Transform</ModuleLink> and{' '}
+            <ModuleLink href="/fourier/heat-equation">The Heat Equation</ModuleLink>, which solves it on a ring.
           </p>
         </DeepDive>
       </section>
