@@ -69,7 +69,7 @@ export function Rule110Demo() {
     const dir = measured.shift === 0 ? 'stays put' : `moves ${Math.abs(measured.shift)} cells ${measured.shift > 0 ? 'right' : 'left'}`;
     callout = `Glider ${glider.name}: measured from the run, it repeats every ${measured.period} generations and ${dir} each time, a speed of ${measured.shift}/${measured.period}. The ether around it repeats every 7 generations with a 14-cell pattern. The ring wraps round, so the glider comes back in from the other side.`;
   } else
-    callout = `A random row of 280 cells. Within a few dozen generations most of it organises into the ether, and what is left are gliders (yellow with the filter on) that travel, collide and annihilate or create new ones. ${defects} cells are still outside the ether at the bottom. Cook built a universal computer by arranging such collisions precisely.`;
+    callout = `A random row of 280 cells. Within a few dozen generations patches of ether appear, and between them gliders (yellow with the filter on) travel, collide, and annihilate or create new ones. ${defects} of the 280 cells are still outside the ether at the bottom: the collisions go on for a long time. Cook built a universal computer by arranging such collisions precisely.`;
 
   return (
     <DemoFrame>

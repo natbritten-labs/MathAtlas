@@ -23,10 +23,13 @@ const POST_STARTS = [
   { value: 'abb', label: 'abb' },
 ];
 
+/** Columns of the word picture: as wide as the longest word shown (it was once the shortest), at most MAX_COLS. */
+export const pictureColumns = (words: readonly string[]) => Math.max(1, Math.min(MAX_COLS, Math.max(0, ...words.map((w) => w.length))));
+
 function WordPicture({ words, alphabet, label }: { words: string[]; alphabet: string[]; label: string }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const shown = words.slice(0, MAX_ROWS);
-  const cols = Math.max(1, Math.min(MAX_COLS, ...shown.map((w) => w.length)));
+  const cols = pictureColumns(shown);
   useEffect(() => {
     const c = canvas.current;
     const ctx = c?.getContext?.('2d');

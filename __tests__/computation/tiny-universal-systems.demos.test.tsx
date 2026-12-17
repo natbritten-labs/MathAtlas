@@ -3,7 +3,8 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { EcaBrowserDemo } from '@/components/TheoryOfComputation/TinyUniversalSystems/EcaBrowserDemo';
 import { Rule110Demo } from '@/components/TheoryOfComputation/TinyUniversalSystems/Rule110Demo';
-import { TagSystemsDemo } from '@/components/TheoryOfComputation/TinyUniversalSystems/TagSystemsDemo';
+import { pictureColumns, TagSystemsDemo } from '@/components/TheoryOfComputation/TinyUniversalSystems/TagSystemsDemo';
+import { runTag, POST_TAG } from '@/lib/computation/tag';
 import { exerciseDemo, expectFinite, installResizeObserver, typeIntoInputs } from './demoHelpers';
 
 beforeAll(installResizeObserver);
@@ -25,6 +26,13 @@ describe('Tiny Universal Systems demos', () => {
     expectFinite(container);
     exerciseDemo(container);
     unmount();
+  });
+
+  it('the tag picture is as wide as the longest word, not the shortest', () => {
+    const run = runTag(POST_TAG, 'babbaabbbaab', 3000, 20_000, 601);
+    expect(pictureColumns(run.words)).toBe(56);
+    expect(pictureColumns(['a'.repeat(900)])).toBe(400);
+    expect(pictureColumns([])).toBe(1);
   });
 
   it('TagSystemsDemo runs Post’s system to a halt and a cycle', () => {
