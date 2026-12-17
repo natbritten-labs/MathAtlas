@@ -17,16 +17,14 @@ import {
   ulp,
   type FloatFormat,
 } from '@/lib/computers/float';
+import { f16bitsOf, f16round, referenceF16round } from './f16-reference';
 
 const f32bits = (x: number) => {
   const v = new DataView(new ArrayBuffer(4));
   v.setFloat32(0, x);
   return BigInt(v.getUint32(0));
 };
-const f16bits = (x: number) => {
-  const a = new Float16Array([x]);
-  return BigInt(new Uint16Array(a.buffer)[0]);
-};
+const f16bits = f16bitsOf;
 
 /** Many doubles: special values, powers of two, boundaries and seeded random bit patterns. */
 function sampleDoubles(): number[] {
@@ -64,11 +62,16 @@ describe('IEEE 754 encoding', () => {
     }
   });
 
+  it.skipIf(typeof (Math as unknown as { f16round?: unknown }).f16round !== 'function')('has a binary16 reference that agrees with Math.f16round', () => {
+    const builtin = (Math as unknown as { f16round: (x: number) => number }).f16round;
+    for (const x of sampleDoubles()) expect(Object.is(referenceF16round(x), builtin(x)) || (Number.isNaN(x) && Number.isNaN(referenceF16round(x))), String(x)).toBe(true);
+  });
+
   it('binary16 matches Math.f16round and Float16Array', () => {
     for (const x of xs) {
       const bits = encodeNumber(x, BINARY16);
       expect(bits, String(x)).toBe(f16bits(x));
-      expect(Object.is(bitsToNumber(bits, BINARY16), Math.f16round(x)), String(x)).toBe(true);
+      expect(Object.is(bitsToNumber(bits, BINARY16), f16round(x)), String(x)).toBe(true);
     }
   });
 
@@ -130,7 +133,7 @@ describe('IEEE 754 arithmetic', () => {
   const fmts: [FloatFormat, (x: number) => number][] = [
     [BINARY64, (x) => x],
     [BINARY32, Math.fround],
-    [BINARY16, Math.f16round],
+    [BINARY16, f16round],
   ];
 
   it('0.1 + 0.2 is not 0.3 in binary64, and is in binary32', () => {

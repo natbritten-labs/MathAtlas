@@ -14,6 +14,7 @@ import {
   type Real,
   type RoundingMode,
 } from '@/lib/computers/float';
+import { f16round } from './f16-reference';
 
 /** Compare two exact reals (finite or infinite); NaN is not used here. */
 function cmp(a: Real, b: Real): number {
@@ -91,7 +92,7 @@ describe('directed rounding is exact, not a shortcut', () => {
         }
         // Round to nearest agrees with the engine.
         const ne = encodeReal(exact, f, 'nearest-even');
-        const engine = f === BINARY64 ? x : f === BINARY32 ? Math.fround(x) : Math.f16round(x);
+        const engine = f === BINARY64 ? x : f === BINARY32 ? Math.fround(x) : f16round(x);
         expect(Object.is(bitsToReal(ne, f).kind === 'infinity' ? (x < 0 ? -Infinity : Infinity) : engine, engine), `${f.name} ${x}`).toBe(true);
         expect(encodeNumber(engine, f), `${f.name} ${x}`).toBe(ne);
       }
