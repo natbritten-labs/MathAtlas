@@ -16,7 +16,7 @@ export const THEORY_OF_COMPUTATION_PAGES: LessonInfo[] = [
     title: 'What Is Computation?',
     shortTitle: 'What Is Computation?',
     description:
-      'Hilbert asked for a mechanical method to decide any mathematical statement. Follow rules without understanding them, run a first machine by hand, and see why Turing and Church needed a precise definition before they could say no',
+      'Hilbert and Ackermann asked for a mechanical method to decide any statement of logic. Run a turnstile, add by table lookup and step a Turing machine by hand, and see why Turing and Church needed a precise definition before they could say no',
     demoCount: 3,
   },
   {
@@ -96,7 +96,7 @@ export const THEORY_OF_COMPUTATION_PAGES: LessonInfo[] = [
     title: 'The Halting Problem',
     shortTitle: 'Halting Problem',
     description:
-      'Propose a halting checker and watch the page build the machine that defeats it, along the diagonal. Programs that print themselves, and Kleene’s recursion theorem',
+      'Propose a halting checker and watch the page build the program that defeats it, along the diagonal. Programs that print themselves, and Kleene’s recursion theorem',
     demoCount: 3,
   },
   {
@@ -113,7 +113,7 @@ export const THEORY_OF_COMPUTATION_PAGES: LessonInfo[] = [
     shortTitle: 'Undecidable Puzzles',
     description:
       'Undecidability far from computers: Post’s correspondence dominoes with a search that finds or gives up, Wang tiles, Hilbert’s tenth problem, the word problem for groups and mortal matrices',
-    demoCount: 3,
+    demoCount: 4,
   },
   {
     slug: 'the-busy-beaver',
