@@ -193,9 +193,24 @@ export default function MooresLawPage() {
           <ModuleLink href="/computational-complexity">Computational Complexity</ModuleLink> for what faster hardware cannot change.
         </p>
         <p className="mt-3 text-xs text-muted-foreground">
-          Data: transistor counts from the Wikipedia article “Transistor count” (revision of 2 December 2026), Wikipedia contributors, CC BY-SA 4.0. Clock frequency and power from
-          Karl Rupp, “Microprocessor Trend Data” (github.com/karlrupp/microprocessor-trend-data), CC BY 4.0, with data to 2010 collected by M. Horowitz, F. Labonte, O. Shacham, K.
-          Olukotun, L. Hammond and C. Batten.
+          Data: transistor counts, a selection of chips, from the Wikipedia article{' '}
+          <a href="https://en.wikipedia.org/w/index.php?title=Transistor_count&oldid=1389280420" className="underline" target="_blank" rel="noopener noreferrer">
+            “Transistor count”
+          </a>{' '}
+          (revision of 2 December 2026), Wikipedia contributors,{' '}
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/" className="underline" target="_blank" rel="noopener noreferrer">
+            CC BY-SA 4.0
+          </a>
+          . Clock frequency and power, rounded to four significant figures, from Karl Rupp,{' '}
+          <a href="https://github.com/karlrupp/microprocessor-trend-data" className="underline" target="_blank" rel="noopener noreferrer">
+            “Microprocessor Trend Data”
+          </a>
+          ,{' '}
+          <a href="https://creativecommons.org/licenses/by/4.0/" className="underline" target="_blank" rel="noopener noreferrer">
+            CC BY 4.0
+          </a>
+          , with data to 2010 collected by M. Horowitz, F. Labonte, O. Shacham, K. Olukotun, L. Hammond and C. Batten. Intel gives 2,300 transistors for the 4004; the Wikipedia
+          table gives 2,250.
         </p>
       </SummaryCard>
     </HowComputersWorkPageLayout>

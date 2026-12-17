@@ -6,7 +6,9 @@
  * https://www.cs.cornell.edu/projects/ladis2009/talks/dean-keynote-ladis2009.pdf, retrieved
  * 17 December 2026). These are 2009 figures for a typical server. Today's numbers differ (main
  * memory is still about 100 ns; flash storage, absent from the list, sits between memory and
- * disk), but the ratios between levels, which are what the lesson uses, have held.
+ * disk), but the ratios between levels, which are what the lesson uses, have held. Later versions
+ * of the list (for example Colin Scott's interactive "Latency Numbers Every Programmer Should Know",
+ * which extrapolates by year) give different figures; these are Dean's 2009 originals.
  */
 
 export interface Latency {
