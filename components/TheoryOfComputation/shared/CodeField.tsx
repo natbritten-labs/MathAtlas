@@ -28,12 +28,13 @@ export function CodeField({
     <label className={`block text-xs text-muted-foreground ${className ?? ''}`}>
       {label}
       <textarea
-        className="mt-1 w-full rounded-md border bg-background px-2 py-1 font-mono text-sm text-foreground"
+        className="mt-1 w-full rounded-md border bg-background px-2 py-1 font-mono text-base text-foreground sm:text-sm"
         value={value}
         rows={rows}
         spellCheck={false}
         autoComplete="off"
         autoCapitalize="off"
+        autoCorrect="off"
         placeholder={placeholder}
         aria-label={label}
         aria-invalid={error ? true : undefined}
@@ -70,11 +71,12 @@ export function WordField({
       {label}
       <input
         type="text"
-        className="mt-1 w-full rounded-md border bg-background px-2 py-1 font-mono text-sm text-foreground"
+        className="mt-1 w-full rounded-md border bg-background px-2 py-1 font-mono text-base text-foreground sm:text-sm"
         value={value}
         spellCheck={false}
         autoComplete="off"
         autoCapitalize="off"
+        autoCorrect="off"
         placeholder={placeholder}
         aria-label={label}
         aria-invalid={error ? true : undefined}

@@ -1,0 +1,9 @@
+A logic gate takes bits in and puts a bit out. AND gives one only when all its inputs are one. OR gives one when any input is. NOT flips its single input. XOR gives one when exactly one of its two inputs is one. Put a small circle on the output and you get the opposite: NAND, NOR and XNOR.
+
+The first demo is a circuit builder. Choose Place to put down a switch, a gate or a lamp. Choose Wire, tap where a signal comes from, then tap the gate or lamp it should feed. Flip the switches and watch the wires: yellow carries a one, grey a zero, and orange means unknown, which is what an unconnected input gives you. Under the diagram is the truth table, every combination of switches with the current one highlighted. The starting circuit builds exclusive or out of AND, OR and NOT. If you'd rather use the keyboard, open the table of parts and wires.
+
+The second demo offers only NAND gates. Pick a target, NOT, AND, OR, NOR or XOR, and wire NANDs until your truth table matches. A tick in the target column marks each row that agrees. NOT takes one NAND, with both inputs tied together. AND takes two, OR three, and XOR four. That NAND alone can build every gate means it can build every circuit at all, which is why chip designers reach for it first: in CMOS, NAND is one of the cheapest gates to make.
+
+The third demo routes signals. A multiplexer passes one of its data inputs to the output, and the select lines, read as a binary number, say which one. A decoder lights exactly one of its outputs, the one numbered by its input. Inside a processor, multiplexers choose which register to read and which result the arithmetic unit hands back, and a decoder picks which register to write.
+
+Henry Sheffer showed in 1913 that a single operation is enough for all of logic, and Charles Sanders Peirce had noticed it around 1880 without publishing.

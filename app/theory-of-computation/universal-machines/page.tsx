@@ -157,7 +157,8 @@ export default function UniversalMachinesPage() {
             The Halting Problem
           </Link>{' '}
           for what a universal machine cannot do, <ModuleLink href="/fractals/cellular-automata">Fractals: Cellular Automata</ModuleLink>,{' '}
-          <ModuleLink href="/collatz-conjecture/fractran-and-undecidability">Collatz Conjecture: FRACTRAN and Undecidability</ModuleLink>, and{' '}
+          <ModuleLink href="/collatz-conjecture/fractran-and-undecidability">Collatz Conjecture: FRACTRAN and Undecidability</ModuleLink>,{' '}
+          <ModuleLink href="/how-computers-work/a-working-cpu">How Computers Work: A Working CPU</ModuleLink> for a stored-program machine built from gates, and{' '}
           <ModuleLink href="/algorithms">Algorithms</ModuleLink>.
         </p>
       </SummaryCard>

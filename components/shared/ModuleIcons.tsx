@@ -2910,6 +2910,25 @@ export function CollatzConjectureIcon({ className = '', size = 32 }: IconProps) 
   );
 }
 
+export function HowComputersWorkIcon({ className = '', size = 32 }: IconProps) {
+  // A chip: a package with three pins on each side and a logic gate (an AND) on its die.
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      {[10, 16, 22].map((p) => (
+        <g key={p} className="stroke-purple-600/70 dark:stroke-purple-400/70" strokeWidth="1.8" strokeLinecap="round">
+          <line x1={p} y1="2.5" x2={p} y2="6.5" />
+          <line x1={p} y1="25.5" x2={p} y2="29.5" />
+          <line x1="2.5" y1={p} x2="6.5" y2={p} />
+          <line x1="25.5" y1={p} x2="29.5" y2={p} />
+        </g>
+      ))}
+      <rect x="6.5" y="6.5" width="19" height="19" rx="2.5" className="stroke-purple-500 dark:stroke-purple-300" strokeWidth="1.8" />
+      <path d="M 11.5 11.5 H 16 A 4.5 4.5 0 0 1 16 20.5 H 11.5 Z" className="fill-purple-500/25 stroke-purple-500 dark:stroke-purple-300" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M 20.5 16 H 23" className="stroke-amber-400" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export function TheoryOfComputationIcon({ className = '', size = 32 }: IconProps) {
   // A Turing machine: a strip of tape with some cells written, and the head over one cell.
   return (
@@ -3185,6 +3204,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'knot-theory': KnotTheoryIcon,
   'kakeya-conjecture': KakeyaIcon,
   'collatz-conjecture': CollatzConjectureIcon,
+  'how-computers-work': HowComputersWorkIcon,
   'theory-of-computation': TheoryOfComputationIcon,
   'supply-and-demand': SupplyAndDemandIcon,
   'consumer-choice': ConsumerChoiceIcon,

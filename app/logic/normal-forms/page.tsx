@@ -2,6 +2,7 @@
 
 import { LogicPageLayout } from '@/components/Logic/LogicPageLayout';
 import { DeepDive } from '@/components/shared/DeepDive';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { CNFDNFConverterDemo } from '@/components/Logic/CNFDNFConverterDemo';
 import { LogicGateDemo } from '@/components/Logic/LogicGateDemo';
 import { KarnaughMapDemo } from '@/components/Logic/KarnaughMapDemo';
@@ -108,6 +109,10 @@ export default function NormalFormsPage() {
           <li>Karnaugh maps provide a visual method for finding minimal boolean expressions.</li>
           <li>CNF is the standard input for SAT solvers, the workhorses of automated reasoning.</li>
         </ul>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also: <ModuleLink href="/how-computers-work/designing-circuits">How Computers Work: Designing Circuits</ModuleLink> for sums of products and Karnaugh maps
+          turned into gates, and the processor those gates add up to.
+        </p>
       </section>
     </LogicPageLayout>
   );
