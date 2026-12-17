@@ -175,7 +175,7 @@ export function PointOnePlusPointTwoDemo() {
                     </g>
                   )}
                   <text x={10} y={14} fill={INK.dim}>
-                    Ticks are neighbouring {fmt} values, one unit in the last place apart
+                    {w < 460 ? `Ticks: neighbouring ${fmt} values, 1 ulp apart` : `Ticks are neighbouring ${fmt} values, one unit in the last place (ulp) apart`}
                   </text>
                 </g>
               );
