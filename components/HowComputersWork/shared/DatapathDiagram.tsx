@@ -6,15 +6,15 @@ import type { StepRecord } from '@/lib/computers/cpu';
 import { INK } from './palette';
 
 /**
- * The single-cycle RV32I datapath, drawn once in a fixed 560 × 340 frame with 16-unit labels, so
- * at a phone's 358px the labels still render at about 10px; on wide screens it stops growing at
+ * The single-cycle RV32I datapath, drawn once in a fixed 560 × 340 frame with 17.5-unit labels, so
+ * inside a phone-width card (about 330px) the labels still render at 10px or more; on wide screens it stops growing at
  * 680px. The wires the current instruction uses are lit; the rest are dim. Values travel in the
  * table beside it (see DatapathValues), not on the wires, so nothing has to be squeezed in.
  */
 
 const W = 560;
 const H = 340;
-const FONT = 16;
+const FONT = 17.5;
 
 type Block = { x: number; y: number; w: number; h: number; label: string[] };
 

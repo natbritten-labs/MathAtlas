@@ -24,7 +24,7 @@ export default function AWorkingCpuPage() {
     <HowComputersWorkPageLayout slug="a-working-cpu">
       <PageHeader title="A Working CPU" theme="purple">
         <p>
-          Everything is now in place to build a processor. A register holds the address of the next instruction, the program counter or PC. Memory holds the instructions and
+          A processor is built from a handful of parts made of gates. A register holds the address of the next instruction, the program counter or PC. Memory holds the instructions and
           the data (see{' '}
           <Link href="/how-computers-work/memory" className={LINK}>
             Memory
