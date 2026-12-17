@@ -23,7 +23,13 @@ describe('Caches demos', () => {
     expect(container.textContent).toMatch(/Hit rate 75%\. Reading in memory order/);
     fireEvent.click(screen.getByText('Linked list'));
     fireEvent.click(screen.getByText('Run to the end'));
-    expect(container.textContent).toMatch(/Hit rate 0%\. The nodes were allocated in shuffled order.*gets 75%/);
+    expect(container.textContent).toMatch(/Hit rate 0%\. The nodes were allocated in shuffled order.*every node is a new block.*gets 75%/);
+    // With 32-byte blocks two nodes share a block, so a few list reads hit: the callout must not
+    // still say every node is a new block.
+    fireEvent.click(screen.getByText('32-byte'));
+    fireEvent.click(screen.getByText('Run to the end'));
+    expect(container.textContent).toMatch(/Hit rate 23%\. .*the few hits are nodes that happen to share a block/);
+    expect(container.textContent).not.toMatch(/every node is a new block/);
     exerciseDemo(container);
     unmount();
   });

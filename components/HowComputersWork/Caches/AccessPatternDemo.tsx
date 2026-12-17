@@ -7,9 +7,9 @@ import { ELEMENT, GRID, NODE, patternTrace, runTrace, type Pattern } from '@/lib
 import { INK } from '../shared/palette';
 
 /**
- * A direct-mapped cache running real access patterns over the same 1 KiB of data: a 16 × 16 matrix
- * of 4-byte integers read by rows or by columns, an array scanned in order, and a linked list
- * whose 16-byte nodes were allocated in shuffled order. Each cell shows whether its last access hit
+ * A direct-mapped cache running real access patterns over 256 values: a 16 × 16 matrix of 4-byte
+ * integers read by rows or by columns, an array scanned in order, and a linked list whose 16-byte
+ * nodes (4 KiB in all) were allocated in shuffled order. Each cell shows whether its last access hit
  * or missed; purple outlines mark the data the cache holds right now.
  */
 
@@ -104,8 +104,11 @@ export function AccessPatternDemo() {
   else
     callout = (
       <>
-        Hit rate {Math.round(finalRate * 100)}%. The nodes were allocated in shuffled order, so following the next pointers jumps around memory and every node is a new block. The
-        array holds the same data in the same 1 KiB and gets {Math.round(runTrace(config, patternTrace('array')).cache.hitRate * 100)}
+        Hit rate {Math.round(finalRate * 100)}%. The nodes were allocated in shuffled order, so following the next pointers jumps around memory and{' '}
+        {finalRate === 0
+          ? 'every node is a new block.'
+          : 'almost every node is in a block the cache does not hold; the few hits are nodes that happen to share a block with one visited shortly before.'}{' '}
+        An array of the same 256 values, read in order, gets {Math.round(runTrace(config, patternTrace('array')).cache.hitRate * 100)}
         %.
       </>
     );
