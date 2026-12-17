@@ -11,7 +11,10 @@ export const MAX_EDIT_STATES = 12;
 
 export function addState(a: Automaton): Automaton {
   if (a.states >= MAX_EDIT_STATES) return a;
-  const names = a.names ? [...a.names, `q${a.states}`] : undefined;
+  // After a deletion the names need not be q0 … qn−1, so pick the first unused one.
+  let k = a.states;
+  while (a.names?.includes(`q${k}`)) k++;
+  const names = a.names ? [...a.names, `q${k}`] : undefined;
   return { ...a, states: a.states + 1, accepting: [...a.accepting, false], names };
 }
 

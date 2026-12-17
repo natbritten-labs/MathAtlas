@@ -228,33 +228,25 @@ const isRedex = (t: Term) => t.k === 'app' && t.fn.k === 'lam';
 
 /** The path to the next redex under the strategy, or null if the term is in normal form. */
 export function findRedex(t: Term, strategy: Strategy): Path | null {
-  if (strategy === 'normal') {
-    if (isRedex(t)) return [];
-    if (t.k === 'lam') {
-      const p = findRedex(t.body, strategy);
-      return p && ['b', ...p];
-    }
-    if (t.k === 'app') {
-      const p = findRedex(t.fn, strategy);
-      if (p) return ['f', ...p];
-      const q = findRedex(t.arg, strategy);
-      return q && ['a', ...q];
-    }
-    return null;
-  }
-  // Applicative: the leftmost redex none of whose subterms contains a redex.
-  if (t.k === 'lam') {
-    const p = findRedex(t.body, strategy);
-    return p && ['b', ...p];
-  }
-  if (t.k === 'app') {
-    const p = findRedex(t.fn, strategy);
-    if (p) return ['f', ...p];
-    const q = findRedex(t.arg, strategy);
-    if (q) return ['a', ...q];
-    return isRedex(t) ? [] : null;
-  }
-  return null;
+  // The path is collected deepest step first and reversed once, so the cost is linear in depth.
+  const rev: Path = [];
+  const found = strategy === 'normal' ? normalRedex(t, rev) : applicativeRedex(t, rev);
+  return found ? rev.reverse() : null;
+}
+
+/** Normal order: the leftmost, outermost redex. */
+function normalRedex(t: Term, rev: Path): boolean {
+  if (isRedex(t)) return true;
+  if (t.k === 'lam') return normalRedex(t.body, rev) && rev.push('b') > 0;
+  if (t.k === 'app') return (normalRedex(t.fn, rev) && rev.push('f') > 0) || (normalRedex(t.arg, rev) && rev.push('a') > 0);
+  return false;
+}
+
+/** Applicative order: the leftmost redex none of whose subterms contains a redex. */
+function applicativeRedex(t: Term, rev: Path): boolean {
+  if (t.k === 'lam') return applicativeRedex(t.body, rev) && rev.push('b') > 0;
+  if (t.k === 'app') return (applicativeRedex(t.fn, rev) && rev.push('f') > 0) || (applicativeRedex(t.arg, rev) && rev.push('a') > 0) || isRedex(t);
+  return false;
 }
 
 function at(t: Term, path: Path): Term {

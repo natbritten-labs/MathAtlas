@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
-import { GrammarError, cyk, generate, leftmostDerivation, parseGrammar, parseTrees, toCNF, type Grammar } from '@/lib/computation/grammar';
+import { GrammarError, cyk, generate, leftmostDerivation, parseGrammar, parseTrees, toCNF, type CnfGrammar, type Grammar } from '@/lib/computation/grammar';
 import { CodeField, WordField } from '../shared/CodeField';
 import { INK } from '../shared/palette';
 
@@ -22,12 +22,15 @@ const PRESETS: Record<string, { label: string; text: string; word: string }> = {
 
 const MAX_WORD = 12;
 
-function read(text: string): { g: Grammar | null; error: string | null } {
+function read(text: string): { g: Grammar | null; cnf: CnfGrammar | null; error: string | null } {
+  let g: Grammar | null = null;
   try {
-    return { g: parseGrammar(text), error: null };
+    g = parseGrammar(text);
+    return { g, cnf: toCNF(g), error: null };
   } catch (e) {
-    if (e instanceof GrammarError) return { g: null, error: `line ${e.line}: ${e.message}` };
-    return { g: null, error: e instanceof Error ? e.message : 'could not read the grammar' };
+    // A grammar too large to normalise still lists its words; only the CYK table is lost.
+    if (e instanceof GrammarError) return { g, cnf: null, error: g ? e.message : `line ${e.line}: ${e.message}` };
+    return { g, cnf: null, error: e instanceof Error ? e.message : 'could not read the grammar' };
   }
 }
 
@@ -35,9 +38,8 @@ export function GrammarDemo() {
   const [preset, setPreset] = useState('anbn');
   const [text, setText] = useState(PRESETS.anbn.text);
   const [word, setWord] = useState(PRESETS.anbn.word);
-  const { g, error } = useMemo(() => read(text), [text]);
+  const { g, cnf, error } = useMemo(() => read(text), [text]);
   const words = useMemo(() => (g ? generate(g, 8, 24) : null), [g]);
-  const cnf = useMemo(() => (g ? toCNF(g) : null), [g]);
   const badChar = g ? [...word].find((c) => !g.terminals.includes(c)) : undefined;
   const wordError = word.length > MAX_WORD ? `keep the word to ${MAX_WORD} symbols for the table` : null;
   const table = useMemo(() => (cnf && !wordError ? cyk(cnf, word) : null), [cnf, word, wordError]);
@@ -52,15 +54,21 @@ export function GrammarDemo() {
   };
 
   let callout: React.ReactNode;
+  // The parse-tree search can stop at its work cap before finding any tree CYK says exists.
+  const treeCount = trees ? (trees.trees.length === 0 ? null : `${trees.truncated ? 'at least ' : ''}${trees.trees.length}`) : null;
   if (!g || !table) callout = error ? 'Fix the grammar to parse with it.' : 'Shorten the word to fill the table.';
   else if (n === 0) callout = table.accepted ? 'The empty word is in the language: the start symbol can vanish.' : 'The empty word is not in the language.';
   else if (table.accepted)
     callout = (
       <>
         The top cell, for the whole word, contains the start symbol {g.start}: <strong style={{ color: INK.accept }}>{word} is in the language</strong>.{' '}
-        {trees && trees.trees.length > 1
-          ? `It has ${trees.truncated ? 'at least ' : ''}${trees.trees.length} different parse trees: the grammar is ambiguous.`
-          : 'It has exactly one parse tree.'}
+        {treeCount === null
+          ? 'Listing its parse trees took too long, so the derivation is not shown.'
+          : trees!.trees.length > 1
+            ? `It has ${treeCount} different parse trees: the grammar is ambiguous.`
+            : trees!.truncated
+              ? 'The parse-tree search stopped at its cap after finding one tree.'
+              : 'It has exactly one parse tree.'}
       </>
     );
   else

@@ -32,6 +32,9 @@ export class GrammarError extends Error {
 
 const MAX_RULES = 60;
 
+/** The most rules the Chomsky normal form may have, to keep the CYK table quick to fill. */
+const MAX_CNF_RULES = 3000;
+
 /** Parse grammar text. Throws GrammarError (with a 1-based line number) on bad input. */
 export function parseGrammar(text: string): Grammar {
   const productions: Production[] = [];
@@ -137,8 +140,9 @@ export interface CnfGrammar {
 }
 
 /**
- * Convert to Chomsky normal form: a fresh start symbol, terminals replaced by T_a symbols inside
- * long rules, long rules split with fresh symbols, ε-rules and unit rules removed.
+ * Convert to Chomsky normal form: ε-rules and unit rules removed, terminals replaced by T_a symbols
+ * inside long rules, long rules split with fresh symbols. Whether ε is in the language is kept
+ * separately. Throws GrammarError if the normal form would pass MAX_CNF_RULES rules.
  */
 export function toCNF(g: Grammar): CnfGrammar {
   const nul = nullable(g);
@@ -160,6 +164,7 @@ export function toCNF(g: Grammar): CnfGrammar {
       if (!seen.has(key)) {
         seen.add(key);
         expanded.push({ lhs: p.lhs, rhs });
+        if (expanded.length > MAX_CNF_RULES) throw new GrammarError('too many symbols that can vanish: the normal form would be too large', 1);
       }
     }
   }
@@ -192,6 +197,7 @@ export function toCNF(g: Grammar): CnfGrammar {
         if (!nuSeen.has(key)) {
           nuSeen.add(key);
           nonUnit.push({ lhs: A, rhs: p.rhs });
+          if (nonUnit.length > MAX_CNF_RULES) throw new GrammarError('too many chains of single-symbol rules: the normal form would be too large', 1);
         }
       }
     }
@@ -223,6 +229,7 @@ export function toCNF(g: Grammar): CnfGrammar {
       lhs = name;
     }
     binary.push({ lhs, left: syms[0], right: syms[1] });
+    if (binary.length > MAX_CNF_RULES) throw new GrammarError('the normal form would be too large: shorten the rules', 1);
   }
   return { start: g.start, binary, unit, acceptsEmpty, nonterminals: allNT };
 }
@@ -276,7 +283,11 @@ export interface ParseTree {
  */
 export function parseTrees(g: Grammar, word: string, limit = 12): { trees: ParseTree[]; truncated: boolean } {
   const memo = new Map<string, ParseTree[]>();
-  const active = new Set<string>();
+  /** Keys being derived, with their depth in the recursion. */
+  const active = new Map<string, number>();
+  let depth = 0;
+  /** The shallowest active key a cut cycle has led back to, within the current derivation. */
+  let low = Infinity;
   let truncated = false;
   let work = 0;
   const WORK_CAP = 200_000;
@@ -285,8 +296,15 @@ export function parseTrees(g: Grammar, word: string, limit = 12): { trees: Parse
     const key = `${A}|${i}|${j}`;
     const hit = memo.get(key);
     if (hit) return hit;
-    if (active.has(key)) return [];
-    active.add(key);
+    const cycle = active.get(key);
+    if (cycle !== undefined) {
+      low = Math.min(low, cycle);
+      return [];
+    }
+    const mine = depth++;
+    active.set(key, mine);
+    const outerLow = low;
+    low = Infinity;
     const out: ParseTree[] = [];
     for (const p of g.productions) {
       if (p.lhs !== A) continue;
@@ -300,7 +318,11 @@ export function parseTrees(g: Grammar, word: string, limit = 12): { trees: Parse
       if (out.length >= limit) break;
     }
     active.delete(key);
-    memo.set(key, out);
+    depth--;
+    // A result that cut a cycle back to an enclosing derivation is only right in that context,
+    // so it is not remembered: elsewhere the same span may have more trees.
+    if (low >= mine) memo.set(key, out);
+    low = Math.min(outerLow, low);
     return out;
   };
 

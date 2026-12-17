@@ -62,11 +62,26 @@ export class RegexError extends Error {
 /** The longest regex text accepted, to keep Thompson NFAs small enough to draw and determinise. */
 export const MAX_REGEX_LENGTH = 80;
 
+/**
+ * The most nodes a parsed expression may have. r+ is stored as r r*, which copies r, so nested
+ * pluses double the size each time ("a++++…" would otherwise grow exponentially).
+ */
+export const MAX_REGEX_NODES = 240;
+
 /** Parse a regular expression. Throws RegexError with a position on malformed input. */
 export function parseRegex(text: string): Regex {
   if (text.length > MAX_REGEX_LENGTH) throw new RegexError(`keep it to ${MAX_REGEX_LENGTH} characters`, MAX_REGEX_LENGTH);
   const src = text;
   let i = 0;
+  // Node counts, cached so that the shared halves of r r* are not counted twice over.
+  const sizes = new WeakMap<Regex, number>();
+  const sizeOf = (r: Regex): number => {
+    const hit = sizes.get(r);
+    if (hit !== undefined) return hit;
+    const n = r.type === 'cat' || r.type === 'alt' ? 1 + sizeOf(r.left) + sizeOf(r.right) : r.type === 'star' ? 1 + sizeOf(r.inner) : 1;
+    sizes.set(r, n);
+    return n;
+  };
   const skip = () => {
     while (i < src.length && /\s/.test(src[i])) i++;
   };
@@ -102,6 +117,7 @@ export function parseRegex(text: string): Regex {
       } else if (c === '+') {
         i++;
         r = { type: 'cat', left: r, right: { type: 'star', inner: r } };
+        if (sizeOf(r) > MAX_REGEX_NODES) throw new RegexError('too many nested + signs: each one copies what it repeats', i - 1);
       } else if (c === '?') {
         i++;
         r = { type: 'alt', left: r, right: EPS };

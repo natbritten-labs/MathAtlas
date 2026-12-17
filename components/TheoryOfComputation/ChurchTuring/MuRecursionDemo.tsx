@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
-import { evalRec, parseRecursive, RecError, RECURSIVE_PRESET, showRec, type RecProgram } from '@/lib/computation/recursive';
+import { evalRec, parseRecursive, RecError, RECURSIVE_PRESET, showRec, usesMu, type RecProgram } from '@/lib/computation/recursive';
 import { CodeField, WordField } from '../shared/CodeField';
 import { INK } from '../shared/palette';
 
@@ -65,7 +65,7 @@ export function MuRecursionDemo() {
   } else if (result.stop === 'steps') {
     tone = 'orange';
     callout =
-      fn.term.k === 'Mn' || JSON.stringify(fn.term).includes('"Mn"')
+      usesMu(fn.term)
         ? `No answer after ${STEP_CAP.toLocaleString('en-US')} steps. μ searches y = 0, 1, 2, … for a zero, and if there is none it searches for ever: ${fn.name}(${args.join(', ')}) may be undefined. Allowing μ is what makes partial functions, and with them every computable function, possible.`
         : `No answer within ${STEP_CAP.toLocaleString('en-US')} steps. Primitive recursive functions always halt, but some halt very late: these steps count every use of zero, successor and a projection.`;
   } else {

@@ -63,6 +63,29 @@ export function showRec(r: Rec): string {
   }
 }
 
+/** Does the term use μ anywhere, including inside the functions it calls? */
+export function usesMu(r: Rec): boolean {
+  // Named functions are shared between uses, so each is visited once.
+  const seen = new Set<Rec>();
+  const go = (x: Rec): boolean => {
+    if (seen.has(x)) return false;
+    seen.add(x);
+    switch (x.k) {
+      case 'Mn':
+        return true;
+      case 'Cn':
+        return go(x.f) || x.gs.some(go);
+      case 'Pr':
+        return go(x.f) || go(x.g);
+      case 'name':
+        return go(x.body);
+      default:
+        return false;
+    }
+  };
+  return go(r);
+}
+
 // ---------------------------------------------------------------------------------------------
 // Parsing equations
 

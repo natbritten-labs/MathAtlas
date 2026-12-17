@@ -265,7 +265,8 @@ export function minimiseDFA(input: Automaton): MinimiseResult {
   if (!isDeterministic(input)) throw new Error('minimisation needs a DFA');
   const a = completeDFA(input);
   const reach = [...reachableStates(a)].sort((x, y) => x - y);
-  const unreachable = Array.from({ length: input.states }, (_, q) => q).filter((q) => !reach.includes(q));
+  const reachSet = new Set(reach);
+  const unreachable = Array.from({ length: input.states }, (_, q) => q).filter((q) => !reachSet.has(q));
   const delta = dfaTable(a);
   let cls = new Map<number, number>(reach.map((q) => [q, a.accepting[q] ? 1 : 0]));
   // Renumber so that the class indices are 0 … k − 1 in order of first appearance.
@@ -389,12 +390,58 @@ export function wordsUpTo(alphabet: readonly string[], maxLength: number, limit 
   return out;
 }
 
-/** The accepted words up to a length, shortest first, at most `limit` of them. */
-export function acceptedWords(a: Automaton, maxLength: number, limit = 50): string[] {
+/**
+ * The accepted words up to a length, shortest first (then in alphabet order), at most `limit` of
+ * them. For a DFA the words are grown breadth-first along the transitions, skipping any prefix from
+ * which no accepting state is close enough, so a large alphabet costs little; `maxWork` bounds the
+ * prefixes examined either way.
+ */
+export function acceptedWords(a: Automaton, maxLength: number, limit = 50, maxWork = 200_000): string[] {
   const out: string[] = [];
-  for (const w of wordsUpTo(a.alphabet, maxLength, 200_000)) {
-    if (accepts(a, w)) out.push(w);
-    if (out.length >= limit) break;
+  if (!isDeterministic(a)) {
+    for (const w of wordsUpTo(a.alphabet, maxLength, maxWork)) {
+      if (accepts(a, w)) out.push(w);
+      if (out.length >= limit) break;
+    }
+    return out;
+  }
+  const delta = dfaTable(a);
+  // Distance from each state to the nearest accepting state, by reverse breadth-first search.
+  const dist = new Array<number>(a.states).fill(Infinity);
+  const queue: number[] = [];
+  a.accepting.forEach((acc, q) => {
+    if (acc && q < a.states) {
+      dist[q] = 0;
+      queue.push(q);
+    }
+  });
+  for (let k = 0; k < queue.length; k++) {
+    const t = queue[k];
+    for (let q = 0; q < a.states; q++) {
+      if (dist[q] === Infinity && delta[q].includes(t)) {
+        dist[q] = dist[t] + 1;
+        queue.push(q);
+      }
+    }
+  }
+  let level: [string, number][] = a.start < a.states && dist[a.start] <= maxLength ? [['', a.start]] : [];
+  let work = 0;
+  for (let len = 0; len <= maxLength && level.length && out.length < limit; len++) {
+    const next: [string, number][] = [];
+    for (const [w, q] of level) {
+      if (a.accepting[q]) {
+        out.push(w);
+        if (out.length >= limit) break;
+      }
+      if (len === maxLength) continue;
+      for (let i = 0; i < a.alphabet.length; i++) {
+        const t = delta[q][i];
+        if (t < 0 || len + 1 + dist[t] > maxLength) continue;
+        if (++work > maxWork) return out;
+        next.push([w + a.alphabet[i], t]);
+      }
+    }
+    level = next;
   }
   return out;
 }
