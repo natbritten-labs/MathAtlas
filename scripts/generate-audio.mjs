@@ -1770,6 +1770,23 @@ const PRONUNCIATIONS = [
   ['\\bAnalysis Situs\\b', 'uh-NAL-ih-sis SY-tus'],
   ['\\bSNCF\\b', 'S N C F'],
   ['\\bhomeomorphi(c|sm)', 'hoh-mee-oh-MOR-fi$1'],
+  // Theory of Computation names and terms
+  ['\\bEntscheidungsproblem\\b', 'ent-SHY-dungs-pro-blame'],
+  ['\\bKleene\\b', 'KLAY-nee'],
+  ['\\bNerode\\b', 'nuh-RODE'],
+  ['\\bMyhill\\b', 'MY-hill'],
+  ['\\bMcCulloch\\b', 'muh-CULL-uck'],
+  ['\\bGödel\\b', 'Gur-del'],
+  ['\\bSchönfinkel\\b', 'SHURN-fink-el'],
+  ['\\bMatiyasevich\\b', 'mah-tee-yah-SAY-vich'],
+  ['\\bNovikov\\b', 'NOH-vee-kof'],
+  ['\\bChaitin\\b', 'CHY-tin'],
+  ['\\bSolomonoff\\b', 'SOL-uh-MON-off'],
+  ['\\bMuchnik\\b', 'MOOCH-nik'],
+  ['\\bFriedberg\\b', 'FREED-berg'],
+  ['\\bMarxen\\b', 'MARK-sen'],
+  ['\\bBuntrock\\b', 'BUN-trock'],
+  ['\\bLZ77\\b', 'L Z seventy-seven'],
 ];
 
 // JavaScript's \b only knows ASCII letters, so '\\bPoincaré\\b' never matched ("é" counts as a
