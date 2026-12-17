@@ -206,11 +206,18 @@ function NetlistTable({ value, onChange, kinds }: { value: EditableCircuit; onCh
   const [newKind, setNewKind] = useState<GateKind>(kinds.find((k) => k !== 'INPUT' && k !== 'OUTPUT') ?? kinds[0]);
   const gates = value.circuit.gates;
   const sources = gates.filter((g) => g.kind !== 'OUTPUT');
-  const name = (id: string) => gates.find((g) => g.id === id)?.label ?? id;
+  // Presets reuse labels (two gates both called AND): add the id where a label is not unique.
+  const labelCount = new Map<string, number>();
+  for (const g of gates) if (g.label) labelCount.set(g.label, (labelCount.get(g.label) ?? 0) + 1);
+  const name = (id: string) => {
+    const label = gates.find((g) => g.id === id)?.label;
+    if (!label) return id;
+    return (labelCount.get(label) ?? 0) > 1 ? `${label} (${id})` : label;
+  };
   const logicKinds = kinds.filter((k) => k !== 'INPUT' && k !== 'OUTPUT');
   return (
     <details className="rounded-md border px-3 py-2 text-sm">
-      <summary className="cursor-pointer text-xs text-muted-foreground">Parts and wires (edit by keyboard)</summary>
+      <summary className="cursor-pointer py-1 text-xs text-muted-foreground">Parts and wires (edit by keyboard)</summary>
       <div className="mt-2 overflow-x-auto">
         <table className="text-xs" aria-label="Parts and their input wires">
           <thead>
@@ -226,19 +233,19 @@ function NetlistTable({ value, onChange, kinds }: { value: EditableCircuit; onCh
               const slots = Math.max(ARITY[g.kind][0], g.inputs.length);
               return (
                 <tr key={g.id}>
-                  <td className="px-1 font-mono">{name(g.id)}</td>
+                  <td className="whitespace-nowrap px-1 font-mono">{name(g.id)}</td>
                   <td className="px-1">
                     {g.kind === 'INPUT' ? (
                       <label className="flex items-center gap-1">
                         switch
-                        <input type="checkbox" aria-label={`Switch ${name(g.id)} on`} checked={value.inputs[g.id] === 1} onChange={() => onChange(toggleInput(value, g.id))} />
+                        <input type="checkbox" className="h-5 w-5" aria-label={`Switch ${name(g.id)} on`} checked={value.inputs[g.id] === 1} onChange={() => onChange(toggleInput(value, g.id))} />
                       </label>
                     ) : g.kind === 'OUTPUT' ? (
                       'lamp'
                     ) : (
                       <select
                         aria-label={`Kind of ${name(g.id)}`}
-                        className="rounded border bg-background px-1 py-0.5 font-mono"
+                        className="min-h-8 rounded border bg-background px-1 py-1 font-mono"
                         value={g.kind}
                         onChange={(ev) => onChange(setKind(value, g.id, ev.target.value as GateKind))}
                       >
@@ -256,7 +263,7 @@ function NetlistTable({ value, onChange, kinds }: { value: EditableCircuit; onCh
                         <select
                           key={pin}
                           aria-label={`${name(g.id)} input ${pin + 1}`}
-                          className="rounded border bg-background px-1 py-0.5 font-mono"
+                          className="min-h-8 rounded border bg-background px-1 py-1 font-mono"
                           value={g.inputs[pin] ?? ''}
                           onChange={(ev) => onChange(setInput(value, g.id, pin, ev.target.value === '' ? null : ev.target.value))}
                         >
@@ -273,7 +280,12 @@ function NetlistTable({ value, onChange, kinds }: { value: EditableCircuit; onCh
                     </div>
                   </td>
                   <td className="px-1">
-                    <button type="button" className="rounded px-1 text-muted-foreground hover:text-foreground" aria-label={`Delete ${name(g.id)}`} onClick={() => onChange(removeGate(value, g.id))}>
+                    <button
+                      type="button"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded text-muted-foreground hover:text-foreground"
+                      aria-label={`Delete ${name(g.id)}`}
+                      onClick={() => onChange(removeGate(value, g.id))}
+                    >
                       ✕
                     </button>
                   </td>
