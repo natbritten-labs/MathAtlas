@@ -137,9 +137,9 @@ export default function LimitsOfFiniteMemoryPage() {
             language regular?”, since it works both ways and also gives the minimal machine.
           </p>
           <p>
-            The pumping idea goes back to Rabin and Scott’s 1959 paper, where a repeated state shows that an automaton accepting a long word accepts infinitely many. Yehoshua
-            Bar-Hillel, Micha Perles and Eli Shamir’s “On formal properties of simple phrase structure grammars” (1961) proved the corresponding pumping lemma for context-free grammars,
-            where two pieces are pumped together: it shows that aⁿbⁿcⁿ needs more than a stack (see{' '}
+            The pumping lemma for automata is usually credited to Rabin and Scott’s 1959 paper, where a repeated state shows that an automaton accepting a long word accepts
+            infinitely many. Yehoshua Bar-Hillel, Micha Perles and Eli Shamir’s “On formal properties of simple phrase structure grammars” (1961) stated it again, in the form used
+            today, as a special case of their pumping lemma for context-free grammars, where two pieces are pumped together: it shows that aⁿbⁿcⁿ needs more than a stack (see{' '}
             <Link href="/theory-of-computation/grammars-and-stacks" className={LINK}>
               Grammars and Stacks
             </Link>
