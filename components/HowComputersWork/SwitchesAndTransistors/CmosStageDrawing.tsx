@@ -29,12 +29,26 @@ export function stageGeometry(stage: CmosStage, unit: number) {
   return { up, down, cells, height: TOP + (up.height + GAP + down.height) * unit + BOTTOM };
 }
 
+/**
+ * Where a stage drawn in `width` pixels from `x0` puts its networks' left edge, its output node
+ * (height in pixels from the top of the stage) and the output lead's end.
+ */
+export function stagePlacement(stage: CmosStage, x0: number, width: number, unit: number) {
+  const g = stageGeometry(stage, unit);
+  const netsWidth = g.cells * unit;
+  const left = x0 + Math.max(8, (width - 70 - netsWidth) / 2 + 16);
+  const cx = left + netsWidth / 2;
+  const outX = Math.min(x0 + width - 44, cx + netsWidth / 2 + 30);
+  return { g, netsWidth, left, cx, outX, nodeY: TOP + (g.up.height + GAP / 2) * unit };
+}
+
 export function CmosStageDrawing({
   stage,
   inputs,
   x0,
   width,
   unit,
+  y0 = 0,
   outputLabel,
 }: {
   stage: CmosStage;
@@ -43,27 +57,24 @@ export function CmosStageDrawing({
   /** Horizontal room in pixels, including the output lead on the right. */
   width: number;
   unit: number;
+  /** Vertical offset in pixels, to line output nodes up across stages. */
+  y0?: number;
   outputLabel: string;
 }) {
-  const g = stageGeometry(stage, unit);
+  const { g, netsWidth, left, cx, outX, nodeY } = stagePlacement(stage, x0, width, unit);
   const v = stageValue(stage, inputs);
   const litUp = v === 1 || v === 'short' ? pathNodes(stage.pullUp, inputs) : new Set<string>();
   const litDown = v === 0 || v === 'short' ? pathNodes(stage.pullDown, inputs) : new Set<string>();
-  const netsWidth = g.cells * unit;
-  const left = x0 + Math.max(8, (width - 70 - netsWidth) / 2 + 16);
-  const cx = left + netsWidth / 2;
   const upX = left + (netsWidth - g.up.width * unit) / 2;
   const downX = left + (netsWidth - g.down.width * unit) / 2;
   const upY = TOP;
-  const nodeY = TOP + (g.up.height + GAP / 2) * unit;
   const downY = TOP + (g.up.height + GAP) * unit;
   const groundY = downY + g.down.height * unit;
   const outColour = stageColour(v);
-  const outX = Math.min(x0 + width - 44, cx + netsWidth / 2 + 30);
   const upLit = litUp.has(stage.pullUp.id);
   const downLit = litDown.has(stage.pullDown.id);
   return (
-    <g fontFamily="ui-monospace, monospace">
+    <g fontFamily="ui-monospace, monospace" transform={y0 ? `translate(0 ${y0})` : undefined}>
       {/* Supply rail */}
       <line x1={cx - Math.max(30, netsWidth / 2)} x2={cx + Math.max(30, netsWidth / 2)} y1={upY - 10} y2={upY - 10} stroke={INK.one} strokeWidth={2} />
       <text x={cx + Math.max(30, netsWidth / 2) + 4} y={upY - 6} fontSize={11} fill={INK.one}>

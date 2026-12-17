@@ -5,7 +5,7 @@ import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup, 
 import { PixelSvg } from '@/components/CollatzConjecture/shared/chart';
 import { cmosGate, evalStages, flipTop, stageInputs, stageValue, transistorCount, type CmosGateKind, type CmosStage, type Inputs } from '@/lib/computers/switches';
 import { INK } from '../shared/palette';
-import { CmosStageDrawing, stageGeometry, stageText } from './CmosStageDrawing';
+import { CmosStageDrawing, stageGeometry, stagePlacement, stageText } from './CmosStageDrawing';
 
 /**
  * CMOS gates at the transistor level. Each stage has a pull-up network of p-type transistors to
@@ -16,6 +16,20 @@ import { CmosStageDrawing, stageGeometry, stageText } from './CmosStageDrawing';
  */
 
 const KINDS: CmosGateKind[] = ['NOT', 'NAND', 'NOR', 'AND', 'OR'];
+
+/**
+ * Side-by-side stages share one scale, and later stages are shifted down so every output node sits
+ * at the same height: the first stage's output then leads straight across into the inverter.
+ */
+function twoStageLayout(stages: CmosStage[], w: number) {
+  const per = w / stages.length;
+  const unit = Math.min(70, ...stages.map((s) => (per - 90) / stageGeometry(s, 1).cells));
+  const nodes = stages.map((s) => stagePlacement(s, 0, per, unit).nodeY);
+  const top = Math.max(...nodes);
+  const offsets = nodes.map((n) => top - n);
+  const height = Math.max(...stages.map((s, k) => stageGeometry(s, unit).height + offsets[k])) + 4;
+  return { per, unit, offsets, height };
+}
 
 const rowsOf = (vars: string[]): Inputs[] =>
   Array.from({ length: 1 << vars.length }, (_, r) => Object.fromEntries(vars.map((v, k) => [v, ((r >> (vars.length - 1 - k)) & 1) as 0 | 1])));
@@ -86,20 +100,30 @@ export function CmosGatesDemo() {
   return (
     <DemoFrame>
       <div className="p-3" style={{ background: INK.background }}>
-        <PixelSvg
-          height={(w) => {
-            const per = w / stages.length;
-            return Math.max(...stages.map((s) => stageGeometry(s, Math.min(70, (per - 90) / stageGeometry(s, 1).cells)).height)) + 4;
-          }}
-          label={`CMOS ${kind} gate, output ${stageText(out)}`}
-        >
+        <PixelSvg height={(w) => twoStageLayout(stages, w).height} label={`CMOS ${kind} gate, output ${stageText(out)}`}>
           {(w) => {
-            const per = w / stages.length;
+            const { per, unit, offsets } = twoStageLayout(stages, w);
             return (
               <g>
-                {stages.map((s, k) => {
-                  const unit = Math.min(70, (per - 90) / stageGeometry(s, 1).cells);
-                  return <CmosStageDrawing key={s.output} stage={s} inputs={all} x0={k * per} width={per} unit={unit} outputLabel={s.output} />;
+                {stages.map((s, k) => (
+                  <CmosStageDrawing key={s.output} stage={s} inputs={all} x0={k * per} width={per} unit={unit} y0={offsets[k]} outputLabel={s.output} />
+                ))}
+                {stages.slice(1).map((s, k) => {
+                  // The first stage's output drives the next stage's gates: an arrow from its output
+                  // node to the gate labels, coloured by its value.
+                  const from = stagePlacement(stages[k], k * per, per, unit);
+                  const to = stagePlacement(s, (k + 1) * per, per, unit);
+                  const y = offsets[k] + from.nodeY;
+                  const x1 = from.outX + 24;
+                  const x2 = to.left + unit * 0.24 - 32;
+                  if (x2 - x1 < 12) return null;
+                  const colour = all[stages[k].output] === 1 ? INK.one : INK.zero;
+                  return (
+                    <g key={s.output}>
+                      <line x1={x1} x2={x2 - 6} y1={y} y2={y} stroke={colour} strokeWidth={1.6} strokeDasharray="4 3" />
+                      <path d={`M ${x2} ${y} l -7 -4 v 8 z`} fill={colour} />
+                    </g>
+                  );
                 })}
               </g>
             );
