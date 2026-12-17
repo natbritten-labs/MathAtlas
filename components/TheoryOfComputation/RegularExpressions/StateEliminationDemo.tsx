@@ -58,7 +58,16 @@ export function StateEliminationDemo() {
   const removed = new Set(steps.slice(0, shown).map((s) => s.removed));
   const remaining = Array.from({ length: n }, (_, q) => q).filter((q) => !removed.has(q));
 
-  const inner = useMemo(() => layoutStates(n, a.edges, a.start), [n, a]);
+  const inner = useMemo(() => {
+    const pos = layoutStates(n, a.edges, a.start);
+    // A machine laid out in one row would put S, every state and F on one line, with the arrows
+    // and their labels piled on top of each other; zigzag the row instead.
+    if (pos.length > 1 && pos.every((p) => p.y === pos[0].y)) {
+      const order = pos.map((p, q) => ({ x: p.x, q })).sort((u, v) => u.x - v.x);
+      order.forEach(({ q }, k) => (pos[q] = { x: pos[q].x, y: k % 2 === 0 ? 0.82 : 0.18 }));
+    }
+    return pos;
+  }, [n, a]);
   const positionOf = (q: number) => (q === S ? { x: 0, y: 0.5 } : q === F ? { x: 1, y: 0.5 } : { x: 0.18 + 0.64 * inner[q].x, y: inner[q].y });
   const nodes = [S, ...remaining, F];
   const index = new Map(nodes.map((q, i) => [q, i]));

@@ -31,12 +31,14 @@ export function PdaDemo() {
   const i = Math.min(at, Math.max(0, path.length - 1));
   const conf = path[i];
   const rule = conf && conf.via >= 0 ? m.rules[conf.via] : null;
-  // Start and accept low at the sides, the reading states high in the middle with room for their loops.
+  // Start low at the left, the reading states high with room for their loops. With two reading
+  // states the accept state sits low between them, so the arrows into it from both stay apart.
   const positions = useMemo(() => {
     const n = m.states;
     return Array.from({ length: n }, (_, q) => {
       if (q === 0) return { x: 0, y: 0.9 };
-      if (q === n - 1) return { x: 1, y: 0.9 };
+      if (q === n - 1) return { x: n === 4 ? 0.6 : 1, y: 0.9 };
+      if (n === 4) return { x: q === 1 ? 0.22 : 0.98, y: 0.3 };
       return { x: n === 3 ? 0.5 : 0.25 + (0.5 * (q - 1)) / Math.max(1, n - 3), y: 0.3 };
     });
   }, [m]);

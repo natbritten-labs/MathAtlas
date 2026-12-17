@@ -281,9 +281,11 @@ export function StateDiagram({
           const cy = py(s.y);
           const on = active.includes(q);
           const stroke = on ? INK.current : (s.colour ?? INK.machine);
+          // Room inside the circle, or inside the inner ring of an accepting state.
+          const room = 2 * (s.accepting ? r - 4 : r) - 6;
           let size: number = FONT.state;
-          while (size > FONT.min && textWidth(s.label, size) - 6 > 2 * r - 6) size--;
-          const fits = textWidth(s.label, size) - 6 <= 2 * r - 4;
+          while (size > FONT.min && textWidth(s.label, size) - 6 > room) size--;
+          const fits = textWidth(s.label, size) - 6 <= room + 2;
           return (
             <g key={q}>
               <circle cx={cx} cy={cy} r={r} fill={on ? 'rgba(253, 224, 71, 0.22)' : s.colour ? `${s.colour}33` : INK.panel} stroke={stroke} strokeWidth={on ? 2.6 : 1.8} />
