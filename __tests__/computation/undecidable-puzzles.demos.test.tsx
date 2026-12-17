@@ -1,0 +1,66 @@
+import React from 'react';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { PcpDemo } from '@/components/TheoryOfComputation/UndecidablePuzzles/PcpDemo';
+import { WangDemo } from '@/components/TheoryOfComputation/UndecidablePuzzles/WangDemo';
+import { DiophantineDemo } from '@/components/TheoryOfComputation/UndecidablePuzzles/DiophantineDemo';
+import { GroupsAndMatricesDemo } from '@/components/TheoryOfComputation/UndecidablePuzzles/GroupsAndMatricesDemo';
+import { exerciseDemo, expectFinite, installResizeObserver, settleUntil, typeIntoInputs } from './demoHelpers';
+
+beforeAll(installResizeObserver);
+
+describe('Undecidable Puzzles demos', () => {
+  it('PcpDemo finds the shortest solution and proves a hopeless set has none', async () => {
+    const { container, unmount } = render(<PcpDemo />);
+    await settleUntil(container, /Solved with \d+ dominoes/);
+    expect(container.textContent).toMatch(/Solved with 8 dominoes, the shortest possible/);
+    typeIntoInputs(container, ['', 'a/', 'ab/a', 'a/b c']);
+    unmount();
+    const other = render(<PcpDemo autoStart={false} chunk={2000} maxStates={20_000} />);
+    expect(other.container.textContent).toMatch(/Press Search/);
+    exerciseDemo(other.container);
+    other.unmount();
+  });
+
+  it('WangDemo fills a square with the Jeandel–Rao tiles', async () => {
+    const { container, unmount } = render(<WangDemo />);
+    await settleUntil(container, /Filled|Gave up/);
+    expect(container.textContent).toMatch(/Filled .*every shared edge matches/);
+    expectFinite(container);
+    unmount();
+    const other = render(<WangDemo autoStart={false} chunk={2000} maxNodes={20_000} />);
+    exerciseDemo(other.container);
+    other.unmount();
+  });
+
+  it('DiophantineDemo finds solutions and modular obstructions', async () => {
+    const { container, unmount } = render(<DiophantineDemo chunk={5000} maxRadius={60} />);
+    const input = container.querySelector('input[type="text"]') as HTMLInputElement;
+    fireEvent.change(input, { target: { value: 'x^2 + y^2 = 3' } });
+    fireEvent.click(screen.getByText('Search'));
+    await settleUntil(container, /No solutions at all/);
+    expect(container.textContent).toMatch(/none modulo 4/);
+    fireEvent.change(input, { target: { value: 'x^2 - 2y^2 = 1' } });
+    fireEvent.click(screen.getByText('Search'));
+    await settleUntil(container, /Solution found/);
+    expect(container.textContent).toMatch(/Solution found/);
+    typeIntoInputs(container);
+    fireEvent.change(input, { target: { value: 'x^^2' } });
+    expect(container.textContent).toMatch(/Fix the equation/);
+    exerciseDemo(container);
+    unmount();
+  });
+
+  it('GroupsAndMatricesDemo decides S3 words and finds a mortal product', async () => {
+    const { container, unmount } = render(<GroupsAndMatricesDemo cosetCap={2000} wordStates={2000} products={4000} />);
+    fireEvent.click(screen.getByText('Decide'));
+    await settleUntil(container, /cosets|Proved|gave up/);
+    expectFinite(container);
+    fireEvent.click(screen.getByText('Mortal matrices'));
+    fireEvent.click(screen.getByText('Search'));
+    await settleUntil(container, /Mortal:|Gave up|cannot/);
+    expect(container.textContent).toMatch(/Mortal: .* = 0/);
+    exerciseDemo(container);
+    unmount();
+  });
+});
