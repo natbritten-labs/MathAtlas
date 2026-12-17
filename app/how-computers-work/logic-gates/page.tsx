@@ -49,7 +49,7 @@ export default function LogicGatesPage() {
         </ClientOnly>
         <p className="text-sm leading-relaxed text-muted-foreground">
           The truth table is the whole story of a circuit without memory: two circuits with the same table are interchangeable, however different their wiring. With n switches the
-          table has 2ⁿ rows, and since each row can be 0 or 1, there are 2^(2ⁿ) different functions of n bits: 16 of two bits, 256 of three.
+          table has 2ⁿ rows, and since each row can be 0 or 1, there are 2<sup>2<sup>n</sup></sup> different functions of n bits: 16 of two bits, 256 of three.
         </p>
       </section>
 
