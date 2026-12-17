@@ -3,9 +3,8 @@
 import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { canonicalSop, mintermsOf, sopCircuit, termText, type Cell } from '@/lib/computers/boolean';
-import { autoLayout, type CircuitLayout } from '@/lib/computers/layout';
 import { circuitDepth, evaluate, gateCount, type Logic } from '@/lib/computers/logic';
-import { CircuitView } from '../shared/CircuitView';
+import { SopDiagram } from './SopDiagram';
 import { INK } from '../shared/palette';
 
 /**
@@ -26,21 +25,6 @@ const PRESETS: Record<string, { n: N; ones: number[]; label: string }> = {
 
 const tableOf = (n: number, ones: number[]): Cell[] => Array.from({ length: 1 << n }, (_, i) => (ones.includes(i) ? 1 : 0));
 
-function handLayout(n: number, terms: number, ids: string[]): CircuitLayout {
-  const rows = Math.max(terms, n * 1.5);
-  const l: CircuitLayout = {};
-  for (let i = 0; i < n; i++) {
-    const y = n === 1 ? 0 : (i * (rows - 1)) / (n - 1);
-    l[NAMES[i]] = { x: 0, y };
-    l[`not_${NAMES[i]}`] = { x: 1, y: y + 0.45 };
-  }
-  for (let k = 0; k < terms; k++) l[`and${k}`] = { x: 2, y: terms === 1 ? (rows - 1) / 2 : (k * (rows - 1)) / Math.max(1, terms - 1) };
-  l.or = { x: 3, y: (rows - 1) / 2 };
-  l.Y = { x: 4, y: (rows - 1) / 2 };
-  for (const id of ids) if (!l[id]) l[id] = { x: 3, y: (rows - 1) / 2 };
-  return l;
-}
-
 export function TruthTableCircuitDemo() {
   const [n, setN] = useState<N>(3);
   const [table, setTable] = useState<Cell[]>(tableOf(3, PRESETS.majority.ones));
@@ -49,10 +33,6 @@ export function TruthTableCircuitDemo() {
   const names = useMemo(() => NAMES.slice(0, n), [n]);
   const terms = useMemo(() => canonicalSop(table), [table]);
   const circuit = useMemo(() => sopCircuit(terms, names), [terms, names]);
-  const layout = useMemo(() => {
-    const ids = circuit.gates.map((g) => g.id);
-    return terms.length === 0 ? autoLayout(circuit) : handLayout(n, terms.length, ids);
-  }, [circuit, terms.length, n]);
   const values = useMemo(() => evaluate(circuit, Object.fromEntries(names.map((v) => [v, (inputs[v] ?? 0) as Logic]))), [circuit, inputs, names]);
   const row = names.reduce((r, v) => r * 2 + (inputs[v] ?? 0), 0);
   const out = values.get('Y');
@@ -80,14 +60,7 @@ export function TruthTableCircuitDemo() {
   return (
     <DemoFrame>
       <div className="p-3" style={{ background: INK.background }}>
-        <CircuitView
-          circuit={circuit}
-          layout={layout}
-          value={(id) => values.get(id) ?? 2}
-          label="Canonical sum-of-products circuit"
-          onToggleInput={(id) => setInputs((s) => ({ ...s, [id]: s[id] ? 0 : 1 }))}
-          rowHeight={terms.length > 5 ? 46 : 52}
-        />
+        <SopDiagram names={names} terms={terms} value={(id) => values.get(id) ?? 2} onToggle={(id) => setInputs((s) => ({ ...s, [id]: s[id] ? 0 : 1 }))} />
       </div>
       <DemoControls>
         <OptionGroup<N>
