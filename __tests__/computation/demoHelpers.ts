@@ -5,7 +5,7 @@ import { act } from '@testing-library/react';
  * __tests__/proofs/driveDemo, a ResizeObserver stand-in for jsdom, and a way to let chunked runs
  * (setTimeout loops) make progress.
  */
-export { exerciseDemo, expectFinite, pressButtons, typeIntoInputs, driveOptions } from '../proofs/driveDemo';
+export { exerciseDemo, expectFinite, typeIntoInputs } from '../proofs/driveDemo';
 
 export function installResizeObserver() {
   globalThis.ResizeObserver ??= class {
@@ -16,7 +16,7 @@ export function installResizeObserver() {
 }
 
 /** Let timers run for `ms` milliseconds inside act(). */
-export const settle = (ms = 30) =>
+const settle = (ms = 30) =>
   act(async () => {
     await new Promise((r) => setTimeout(r, ms));
   });

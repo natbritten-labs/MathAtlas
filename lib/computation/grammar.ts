@@ -8,7 +8,7 @@
  * well as "->". The first rule's left side is the start symbol.
  */
 
-export interface Production {
+interface Production {
   lhs: string;
   /** Symbols on the right; nonterminals are those in `nonterminals`. Empty for ε. */
   rhs: string[];
@@ -61,20 +61,10 @@ export function parseGrammar(text: string): Grammar {
   return { start: productions[0].lhs, nonterminals, terminals, productions };
 }
 
-export const isNonterminal = (g: Grammar, s: string) => g.nonterminals.includes(s);
-
-/** Grammar back to text, one line per nonterminal. */
-export function grammarToString(g: Grammar): string {
-  return g.nonterminals
-    .map((A) => {
-      const alts = g.productions.filter((p) => p.lhs === A).map((p) => (p.rhs.length ? p.rhs.join(' ') : 'ε'));
-      return `${A} → ${alts.join(' | ')}`;
-    })
-    .join('\n');
-}
+const isNonterminal = (g: Grammar, s: string) => g.nonterminals.includes(s);
 
 /** The nonterminals that can derive the empty word. */
-export function nullable(g: Grammar): Set<string> {
+function nullable(g: Grammar): Set<string> {
   const out = new Set<string>();
   let changed = true;
   while (changed) {
@@ -248,10 +238,10 @@ export interface CykResult {
 /** CYK: the classic O(n³) table for membership in a CNF grammar. */
 export function cyk(cnf: CnfGrammar, word: string): CykResult {
   const n = word.length;
-  if (n === 0) return { accepted: cnf.acceptsEmpty, table: [], trees: cnf.acceptsEmpty ? 1n : 0n };
+  if (n === 0) return { accepted: cnf.acceptsEmpty, table: [], trees: cnf.acceptsEmpty ? BigInt(1) : BigInt(0) };
   const count: Map<string, bigint>[][] = Array.from({ length: n }, () => Array.from({ length: n }, () => new Map()));
   for (let i = 0; i < n; i++) {
-    for (const r of cnf.unit) if (r.terminal === word[i]) count[0][i].set(r.lhs, (count[0][i].get(r.lhs) ?? 0n) + 1n);
+    for (const r of cnf.unit) if (r.terminal === word[i]) count[0][i].set(r.lhs, (count[0][i].get(r.lhs) ?? BigInt(0)) + BigInt(1));
   }
   for (let len = 2; len <= n; len++) {
     for (let i = 0; i + len <= n; i++) {
@@ -263,14 +253,14 @@ export function cyk(cnf: CnfGrammar, word: string): CykResult {
         for (const r of cnf.binary) {
           const a = left.get(r.left);
           const b = right.get(r.right);
-          if (a && b) cell.set(r.lhs, (cell.get(r.lhs) ?? 0n) + a * b);
+          if (a && b) cell.set(r.lhs, (cell.get(r.lhs) ?? BigInt(0)) + a * b);
         }
       }
     }
   }
   const table = count.map((row) => row.map((cell) => [...cell.keys()].sort()));
-  const trees = count[n - 1][0].get(cnf.start) ?? 0n;
-  return { accepted: trees > 0n, table, trees };
+  const trees = count[n - 1][0].get(cnf.start) ?? BigInt(0);
+  return { accepted: trees > BigInt(0), table, trees };
 }
 
 export interface ParseTree {

@@ -19,12 +19,12 @@ export type Regex =
   | { type: 'alt'; left: Regex; right: Regex }
   | { type: 'star'; inner: Regex };
 
-export const EMPTY: Regex = { type: 'empty' };
-export const EPS: Regex = { type: 'eps' };
-export const sym = (symbol: string): Regex => ({ type: 'sym', symbol });
+const EMPTY: Regex = { type: 'empty' };
+const EPS: Regex = { type: 'eps' };
+const sym = (symbol: string): Regex => ({ type: 'sym', symbol });
 
 /** Concatenation, simplified: ∅ absorbs, ε is the identity. */
-export function cat(left: Regex, right: Regex): Regex {
+function cat(left: Regex, right: Regex): Regex {
   if (left.type === 'empty' || right.type === 'empty') return EMPTY;
   if (left.type === 'eps') return right;
   if (right.type === 'eps') return left;
@@ -32,7 +32,7 @@ export function cat(left: Regex, right: Regex): Regex {
 }
 
 /** Union, simplified: ∅ is the identity, and r | r = r. */
-export function alt(left: Regex, right: Regex): Regex {
+function alt(left: Regex, right: Regex): Regex {
   if (left.type === 'empty') return right;
   if (right.type === 'empty') return left;
   if (regexToString(left) === regexToString(right)) return left;
@@ -43,7 +43,7 @@ export function alt(left: Regex, right: Regex): Regex {
 }
 
 /** Star, simplified: ∅* = ε* = ε, (r*)* = r*. */
-export function star(inner: Regex): Regex {
+function star(inner: Regex): Regex {
   if (inner.type === 'empty' || inner.type === 'eps') return EPS;
   if (inner.type === 'star') return inner;
   return { type: 'star', inner };
@@ -167,7 +167,7 @@ export function regexToString(r: Regex): string {
 }
 
 /** The symbols a regex uses, sorted. */
-export function regexAlphabet(r: Regex): string[] {
+function regexAlphabet(r: Regex): string[] {
   const out = new Set<string>();
   const walk = (x: Regex) => {
     if (x.type === 'sym') out.add(x.symbol);

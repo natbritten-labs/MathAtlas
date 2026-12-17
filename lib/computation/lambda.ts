@@ -15,7 +15,7 @@
 export type Term = { k: 'var'; name: string } | { k: 'lam'; param: string; body: Term } | { k: 'app'; fn: Term; arg: Term };
 
 export const v = (name: string): Term => ({ k: 'var', name });
-export const lam = (param: string, body: Term): Term => ({ k: 'lam', param, body });
+const lam = (param: string, body: Term): Term => ({ k: 'lam', param, body });
 export const app = (fn: Term, arg: Term): Term => ({ k: 'app', fn, arg });
 
 export class LambdaError extends Error {
@@ -28,7 +28,7 @@ export class LambdaError extends Error {
 }
 
 /** Largest term (in nodes) any operation will build. */
-export const MAX_TERM_SIZE = 6000;
+const MAX_TERM_SIZE = 6000;
 const MAX_SOURCE = 600;
 const MAX_NUMERAL = 200;
 
@@ -164,7 +164,7 @@ export function size(t: Term): number {
   return n;
 }
 
-export function freeVars(t: Term, out = new Set<string>(), bound: string[] = []): Set<string> {
+function freeVars(t: Term, out = new Set<string>(), bound: string[] = []): Set<string> {
   if (t.k === 'var') {
     if (!bound.includes(t.name)) out.add(t.name);
   } else if (t.k === 'lam') {
@@ -271,7 +271,7 @@ function replaceAt(t: Term, path: Path, by: Term, i = 0): Term {
 }
 
 /** Contract the redex at a path: (λx.M) N → M[x := N]. */
-export function contract(t: Term, path: Path): Term {
+function contract(t: Term, path: Path): Term {
   const r = at(t, path);
   if (r.k !== 'app' || r.fn.k !== 'lam') throw new Error('no redex at that path');
   return replaceAt(t, path, substitute(r.fn.body, r.fn.param, r.arg));
@@ -357,7 +357,7 @@ export function printParts(t: Term, path: Path | null): [string, string, string]
 }
 
 /** A canonical form up to renaming of bound variables (de Bruijn indices; free names kept). */
-export function deBruijn(t: Term, env: string[] = []): string {
+function deBruijn(t: Term, env: string[] = []): string {
   if (t.k === 'var') {
     const i = env.lastIndexOf(t.name);
     return i < 0 ? t.name : `#${env.length - 1 - i}`;

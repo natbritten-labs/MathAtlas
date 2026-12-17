@@ -111,10 +111,10 @@ export function counterRun(p: CounterProgram, s: CounterState, maxSteps: number)
       break;
     }
     if (ins.op === 'inc') {
-      s.regs[ins.reg] = (s.regs[ins.reg] ?? 0n) + 1n;
+      s.regs[ins.reg] = (s.regs[ins.reg] ?? BigInt(0)) + BigInt(1);
       s.pc = ins.next;
-    } else if ((s.regs[ins.reg] ?? 0n) > 0n) {
-      s.regs[ins.reg] -= 1n;
+    } else if ((s.regs[ins.reg] ?? BigInt(0)) > BigInt(0)) {
+      s.regs[ins.reg] -= BigInt(1);
       s.pc = ins.next;
     } else s.pc = ins.zero;
     s.steps++;
@@ -154,7 +154,7 @@ const PRIMES = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29];
 /** The packed value 2^a · 3^b · 5^c ⋯ of register values, in register order. */
 export function godelPack(values: readonly (number | bigint)[]): bigint {
   if (values.length > PRIMES.length) throw new Error(`at most ${PRIMES.length} registers`);
-  return values.reduce<bigint>((acc, v, i) => acc * BigInt(PRIMES[i]) ** BigInt(v), 1n);
+  return values.reduce<bigint>((acc, v, i) => acc * BigInt(PRIMES[i]) ** BigInt(v), BigInt(1));
 }
 
 /** Unpack 2^a · 3^b ⋯ into register values. */
@@ -162,8 +162,8 @@ export function godelUnpack(n: bigint, count: number): bigint[] {
   const out: bigint[] = [];
   for (let i = 0; i < count; i++) {
     const p = BigInt(PRIMES[i]);
-    let e = 0n;
-    while (n > 0n && n % p === 0n) {
+    let e = BigInt(0);
+    while (n > BigInt(0) && n % p === BigInt(0)) {
       n /= p;
       e++;
     }

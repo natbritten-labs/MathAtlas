@@ -32,7 +32,7 @@ export interface DiagramEdge {
   label: string;
 }
 
-export const FONT = { state: 13, edge: 12, min: 10 } as const;
+const FONT = { state: 13, edge: 12, min: 10 } as const;
 
 /** Positions for n states: breadth-first layers from the start, left to right. */
 export function layoutStates(n: number, edges: readonly { from: number; to: number }[], start = 0): { x: number; y: number }[] {
@@ -221,8 +221,8 @@ export function StateDiagram({
               <g key={`${e.from}>${e.to}`}>
                 <path d={`M ${x1} ${y1} C ${cx - r * 1.4} ${top}, ${cx + r * 1.4} ${top}, ${x2} ${y1}`} fill="none" stroke={colour} strokeWidth={live ? 2.4 : 1.6} />
                 <Arrowhead x={x2} y={y1} angle={Math.atan2(y1 - top, x2 - (cx + r * 1.4))} colour={colour} />
-                <rect x={cx - tw / 2} y={top - 9} width={tw} height={16} rx={3} fill={INK.background} opacity={0.85} />
-                <text x={cx} y={top + 3} textAnchor="middle" fontSize={FONT.edge} fill={textColour} fontFamily="ui-monospace, monospace">
+                <rect x={clampX(cx, tw) - tw / 2} y={top - 9} width={tw} height={16} rx={3} fill={INK.background} opacity={0.85} />
+                <text x={clampX(cx, tw)} y={top + 3} textAnchor="middle" fontSize={FONT.edge} fill={textColour} fontFamily="ui-monospace, monospace">
                   {e.label}
                 </text>
               </g>

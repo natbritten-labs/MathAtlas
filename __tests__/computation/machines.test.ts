@@ -132,12 +132,12 @@ describe('counter machines', () => {
         expect(m.halted).toBe(true);
         expect(m.regs.c).toBe(BigInt(a * b));
       }
-    expect(runCounter(dbl, { a: 21 }).regs.b).toBe(42n);
+    expect(runCounter(dbl, { a: 21 }).regs.b).toBe(BigInt(42));
   });
 
   it('packs registers into 2^a 3^b 5^c', () => {
-    expect(godelPack([3, 2, 1])).toBe(360n);
-    expect(godelUnpack(360n, 3)).toEqual([3n, 2n, 1n]);
+    expect(godelPack([3, 2, 1])).toBe(BigInt(360));
+    expect(godelUnpack(BigInt(360), 3)).toEqual([BigInt(3), BigInt(2), BigInt(1)]);
   });
 
   it('Minsky’s two-counter machine computes the same results, much more slowly', () => {
@@ -156,14 +156,14 @@ describe('counter machines', () => {
       expect(add.registers).toEqual(['b', 'a']);
       const packed = runCounter(two, { x: godelPack([b, a]), y: 0 }, 50_000_000);
       expect(packed.halted).toBe(true);
-      expect(godelUnpack(packed.regs.x, 2)).toEqual([0n, BigInt(a + b)]);
+      expect(godelUnpack(packed.regs.x, 2)).toEqual([BigInt(0), BigInt(a + b)]);
       if (a + b > 1) expect(packed.steps).toBeGreaterThan(10 * direct.steps);
     }
     const mul = parseCounterProgram(COUNTER_PRESETS.multiply);
     expect(mul.registers).toEqual(['a', 'b', 'c', 't']);
     const packed = runCounter(compileToTwoCounter(mul), { x: godelPack([2, 2, 0, 0]) }, 50_000_000);
     expect(packed.halted).toBe(true);
-    expect(godelUnpack(packed.regs.x, 4)).toEqual([0n, 2n, 4n, 0n]);
+    expect(godelUnpack(packed.regs.x, 4)).toEqual([BigInt(0), BigInt(2), BigInt(4), BigInt(0)]);
   });
 
   it('reports errors with line numbers and caps loops', () => {
@@ -184,7 +184,7 @@ describe('counter machines', () => {
     const loop = parseCounterProgram('a: INC r a');
     const s = runCounter(loop, {}, 1000);
     expect(s.halted).toBe(false);
-    expect(s.regs.r).toBe(1000n);
+    expect(s.regs.r).toBe(BigInt(1000));
   });
 });
 

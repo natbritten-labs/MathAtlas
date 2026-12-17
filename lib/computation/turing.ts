@@ -14,7 +14,7 @@
  * `blank: 0`. A machine halts when no rule applies; it accepts if it halts in an accept state.
  */
 
-export type Move = 'L' | 'R' | 'S';
+type Move = 'L' | 'R' | 'S';
 
 export interface TmRule {
   state: string;
@@ -96,15 +96,6 @@ export function parseTM(text: string): TuringMachine {
   const startState = start ?? rules[0].state;
   note(startState);
   return { tapes, start: startState, accept, reject, blank, rules, states };
-}
-
-/** Rule text for a machine (the inverse of parseTM, up to spacing and comments). */
-export function tmToText(m: TuringMachine): string {
-  const head = [`start: ${m.start}`];
-  if (m.accept.length) head.push(`accept: ${m.accept.join(' ')}`);
-  if (m.reject.length) head.push(`reject: ${m.reject.join(' ')}`);
-  if (m.blank !== '_') head.push(`blank: ${m.blank}`);
-  return [...head, ...m.rules.map((r) => `${r.state} ${r.read} -> ${r.next} ${r.write} ${r.moves.join('')}`)].join('\n');
 }
 
 /** One tape that grows in both directions. Cells hold single characters. */

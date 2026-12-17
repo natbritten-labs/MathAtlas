@@ -106,7 +106,7 @@ export function runDFA(a: Automaton, word: string): DfaRun {
 }
 
 /** The ε-closure of a set of states. */
-export function epsilonClosure(a: Automaton, set: Iterable<number>): Set<number> {
+function epsilonClosure(a: Automaton, set: Iterable<number>): Set<number> {
   const out = new Set(set);
   const stack = [...out];
   while (stack.length) {
@@ -122,7 +122,7 @@ export function epsilonClosure(a: Automaton, set: Iterable<number>): Set<number>
 }
 
 /** The states reachable from a set on one symbol, followed by ε-closure. */
-export function move(a: Automaton, set: Iterable<number>, symbol: string): Set<number> {
+function move(a: Automaton, set: Iterable<number>, symbol: string): Set<number> {
   const next = new Set<number>();
   for (const q of set) for (const e of a.edges) if (e.from === q && e.symbol === symbol) next.add(e.to);
   return epsilonClosure(a, next);

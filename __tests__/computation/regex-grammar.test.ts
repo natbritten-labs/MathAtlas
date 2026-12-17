@@ -91,7 +91,7 @@ describe('context-free grammars', () => {
       expect(parseTrees(expr, w, 50).trees.length, w).toBe(catalan[i]);
     });
     expect(cyk(cnf, 'a+').accepted).toBe(false);
-    expect(cyk(cnf, '(a+a)*a').trees).toBe(1n);
+    expect(cyk(cnf, '(a+a)*a').trees).toBe(BigInt(1));
   });
 
   it('parse trees yield the word, and give leftmost derivations', () => {

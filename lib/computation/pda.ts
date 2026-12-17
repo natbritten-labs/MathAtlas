@@ -26,7 +26,7 @@ export interface Pda {
   alphabet: string[];
 }
 
-export interface PdaConfig {
+interface PdaConfig {
   state: number;
   /** Characters of the input read so far. */
   pos: number;

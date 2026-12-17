@@ -15,7 +15,7 @@
  * undecided rather than guessed.
  */
 
-export interface BbTransition {
+interface BbTransition {
   write: 0 | 1;
   move: 1 | -1;
   /** Next state, or −1 to halt. */
@@ -27,7 +27,7 @@ export type BbTable = (BbTransition | null)[];
 
 export type BbVerdict = 'halts' | 'cycler' | 'translated-cycler' | 'undecided';
 
-export interface BbMachine {
+interface BbMachine {
   /** bbchallenge notation, e.g. 1RB1LB_1LA1RZ ("---" for an unused transition). */
   code: string;
   verdict: BbVerdict;
@@ -39,7 +39,7 @@ export interface BbMachine {
 
 const LETTERS = 'ABCDEFGHIJ';
 
-export function bbCode(table: BbTable, states: number): string {
+function bbCode(table: BbTable, states: number): string {
   const groups: string[] = [];
   for (let s = 0; s < states; s++) {
     let g = '';
