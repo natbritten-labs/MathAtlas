@@ -1,11 +1,11 @@
 import React from 'react';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { PcpDemo } from '@/components/TheoryOfComputation/UndecidablePuzzles/PcpDemo';
 import { WangDemo } from '@/components/TheoryOfComputation/UndecidablePuzzles/WangDemo';
 import { DiophantineDemo } from '@/components/TheoryOfComputation/UndecidablePuzzles/DiophantineDemo';
 import { GroupsAndMatricesDemo } from '@/components/TheoryOfComputation/UndecidablePuzzles/GroupsAndMatricesDemo';
-import { exerciseDemo, expectFinite, installResizeObserver, settleUntil, typeIntoInputs } from './demoHelpers';
+import { exerciseDemo, expectFinite, installResizeObserver, runSlicesUntil, settleUntil, typeIntoInputs } from './demoHelpers';
 
 beforeAll(installResizeObserver);
 
@@ -58,15 +58,22 @@ describe('Undecidable Puzzles demos', () => {
   });
 
   it('DiophantineDemo does not say a paused search gave up', async () => {
-    const { container, unmount } = render(<DiophantineDemo chunk={200} />);
-    const input = container.querySelector('input[type="text"]') as HTMLInputElement;
-    fireEvent.change(input, { target: { value: 'x^3 + y^3 + z^3 = 33' } });
-    fireEvent.click(screen.getByText('Search'));
-    await settleUntil(container, /Every point with all coordinates between −[1-9]/, 3000);
-    fireEvent.click(screen.getByText('Pause'));
-    expect(container.textContent).toMatch(/Paused\. Every point/);
-    expect(container.textContent).not.toMatch(/Both searches gave up/);
-    unmount();
+    // The search never ends by itself, so drive its slices by hand rather than through act().
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    try {
+      const { container, unmount } = render(<DiophantineDemo chunk={200} />);
+      const input = container.querySelector('input[type="text"]') as HTMLInputElement;
+      fireEvent.change(input, { target: { value: 'x^3 + y^3 + z^3 = 33' } });
+      fireEvent.click(screen.getByText('Search'));
+      runSlicesUntil(container, /Every point with all coordinates between −[1-9]/, () => vi.advanceTimersToNextTimer());
+      expect(container.textContent).toMatch(/Every point with all coordinates between −[1-9]/);
+      fireEvent.click(screen.getByText('Pause'));
+      expect(container.textContent).toMatch(/Paused\. Every point/);
+      expect(container.textContent).not.toMatch(/Both searches gave up/);
+      unmount();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('GroupsAndMatricesDemo decides S3 words and finds a mortal product', async () => {
