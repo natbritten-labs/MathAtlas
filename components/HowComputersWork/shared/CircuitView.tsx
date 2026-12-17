@@ -42,6 +42,12 @@ export interface CircuitViewProps {
   /** Extra columns of empty space on the right, for editors. */
   extraColumns?: number;
   extraRows?: number;
+  /**
+   * Route every feedback wire (one running right to left) along its own lane below the whole
+   * diagram, the longest lowest, instead of just under the two gates it joins. For fixed circuits
+   * with several feedback loops, where the default routes would overlap.
+   */
+  feedbackLanes?: boolean;
   className?: string;
 }
 
@@ -166,6 +172,7 @@ export function CircuitView({
   showValues = false,
   extraColumns = 0,
   extraRows = 0,
+  feedbackLanes = false,
   className,
 }: CircuitViewProps) {
   const [ref, measured] = useWidth<HTMLDivElement>();
@@ -180,7 +187,6 @@ export function CircuitView({
   const padL = 26 + Math.min(60, longestIn * 7.4);
   const padR = 22 + Math.min(70, longestOut * 7.4);
   const colW = (w - padL - padR) / maxX;
-  const h = Math.round(24 + (maxY + 1) * rowHeight);
   const px = (x: number) => padL + x * colW;
   const py = (y: number) => 12 + rowHeight / 2 + y * rowHeight;
   const toGrid = (X: number, Y: number) => ({
@@ -276,6 +282,29 @@ export function CircuitView({
   }
   const wires: React.ReactNode[] = [];
   const dots: React.ReactNode[] = [];
+  // Feedback lanes: below every gate, one per wire, the widest span lowest so loops nest.
+  const laneOf = new Map<string, number>();
+  const stubOf = new Map<string, number>();
+  const riserOf = new Map<string, number>();
+  if (feedbackLanes) {
+    const back: { key: string; span: number }[] = [];
+    const perColumn = new Map<number, number>();
+    for (const [src, list] of fanout) {
+      const from = pinMap.get(src)!.out;
+      for (const t of list)
+        if (t.to.x <= from.x + 8) {
+          back.push({ key: `${t.gate}.${t.pin}`, span: from.x - t.to.x });
+          const col = Math.round(t.to.x);
+          const k = perColumn.get(col) ?? 0;
+          perColumn.set(col, k + 1);
+          riserOf.set(`${t.gate}.${t.pin}`, 10 + 6 * k);
+        }
+      if (list.some((t) => t.to.x <= from.x + 8)) stubOf.set(src, 10 + 5 * stubOf.size);
+    }
+    back.sort((a, b) => a.span - b.span).forEach((b, i) => laneOf.set(b.key, i));
+  }
+  const bottom = Math.max(0, ...[...boxes.values()].map((b) => b.cy + b.h / 2));
+  const h = Math.round(Math.max(24 + (maxY + 1) * rowHeight, laneOf.size ? bottom + 14 + 7 * laneOf.size : 0));
   for (const [src, list] of fanout) {
     const from = pinMap.get(src)!.out;
     const sb = boxes.get(src)!;
@@ -290,8 +319,10 @@ export function CircuitView({
       else {
         // Feedback: out to the right, round below, and back in from the left.
         const tb = boxes.get(gate)!;
-        const below = Math.max(sb.cy + sb.h / 2, tb.cy + tb.h / 2) + 10 + 6 * pin;
-        d = `M ${from.x} ${from.y} H ${from.x + 10} V ${below} H ${to.x - 10 - 4 * pin} V ${to.y} H ${to.x}`;
+        const lane = laneOf.get(`${gate}.${pin}`);
+        const below = lane !== undefined ? bottom + 10 + 7 * lane : Math.max(sb.cy + sb.h / 2, tb.cy + tb.h / 2) + 10 + 6 * pin;
+        const stub = stubOf.get(src) ?? 10;
+        d = `M ${from.x} ${from.y} H ${from.x + stub} V ${below} H ${to.x - (riserOf.get(`${gate}.${pin}`) ?? 10 + 4 * pin)} V ${to.y} H ${to.x}`;
       }
       wires.push(<path key={`${gate}.${pin}`} d={d} fill="none" stroke={colour} strokeWidth={width} strokeLinejoin="round" />);
     });

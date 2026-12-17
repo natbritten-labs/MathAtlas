@@ -23,14 +23,15 @@ const NODE: Record<number, { x: number; y: number }> = { 0: { x: 70, y: 40 }, 1:
 /** A hand layout for the controller: next-state logic, the two flip-flops, then the lamp decoder. */
 const LAYOUT: CircuitLayout = {
   C: { x: 0, y: 0 },
-  CLK: { x: 0, y: 2.4 },
+  CLK: { x: 2.35, y: 2.4 },
   or: { x: 1, y: 0 },
-  ns1: { x: 1, y: 1 },
-  n0: { x: 2, y: 0.5 },
-  n1: { x: 2, y: 1.6 },
-  s0: { x: 3, y: 0.6 },
-  s1: { x: 3, y: 2 },
-  ns0: { x: 4, y: 3.2 },
+  n0: { x: 2, y: 0.1 },
+  n1: { x: 2, y: 1.3 },
+  s0: { x: 3, y: 0.4 },
+  s1: { x: 3, y: 1.6 },
+  // The inverters sit below the decoder so the state wires reach it without crossing a gate.
+  ns1: { x: 4, y: 3.7 },
+  ns0: { x: 4, y: 4.5 },
   mg: { x: 5, y: 0 },
   my: { x: 5, y: 1 },
   sg: { x: 5, y: 2 },
@@ -193,7 +194,10 @@ export function TrafficLightDemo() {
             })}
           </svg>
         </div>
-        <CircuitView circuit={sim.circuit} layout={LAYOUT} value={(id) => sim.get(id)} label="The controller's gates and flip-flops" rowHeight={46} showValues />
+        {/* Seven columns of gates need about 600px; narrower screens scroll the diagram sideways. */}
+        <div className="overflow-x-auto" tabIndex={0} aria-label="Controller circuit, scrolls sideways on narrow screens">
+          <CircuitView className="min-w-[600px]" circuit={sim.circuit} layout={LAYOUT} value={(id) => sim.get(id)} label="The controller's gates and flip-flops" rowHeight={46} showValues feedbackLanes />
+        </div>
         <div className="overflow-x-auto">
           <table className="mx-auto font-mono text-xs" aria-label="Next-state table">
             <thead>
