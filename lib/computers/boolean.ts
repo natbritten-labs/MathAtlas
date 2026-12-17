@@ -100,7 +100,7 @@ export function minimalSop(table: readonly Cell[], n: number): Implicant[] {
   if (ones.length === 0) return [];
   const primes = primeImplicants(table, n);
   const chosen: Implicant[] = [];
-  let left = new Set(ones);
+  const left = new Set(ones);
   // Essential primes: the only prime covering some 1.
   for (const m of ones) {
     const coverers = primes.filter((p) => covers(p, m));
