@@ -88,10 +88,14 @@ export function DiophantineDemo({ chunk = 30_000, maxRadius = MAX_RADIUS }: { ch
   } else if (obstruction) {
     tone = 'rose';
     callout = `No solutions at all: the equation has none modulo ${obstruction}, checked for all ${fmt(obstruction ** vars.length)} residues, so it has none in the integers. The box search alone could never have shown this.`;
-  } else if (running) callout = `Every point with all coordinates between −${radius} and ${radius} fails. Mod ${modP?.modulus ?? 2}: still looking for a modulus with no solution.`;
-  else {
+  } else if (running || boxP.status === 'searching' || modP?.status === 'searching') {
+    const boxText = boxP.radius < 0 ? 'No box finished yet.' : `Every point with all coordinates between −${radius} and ${radius} fails.`;
+    const modText = modP?.status === 'searching' ? `Mod ${modP.modulus}: still looking for a modulus with no solution.` : 'Every modulus tried has a solution.';
+    callout = `${running ? '' : 'Paused. '}${boxText} ${modText}`;
+  } else {
     tone = 'orange';
-    callout = `Both searches gave up: no solution with coordinates up to ${radius} in size, and a solution modulo every m up to 40. Neither is a proof. By the MRDP theorem, no program settles every equation; some will always slip through like this.`;
+    const lastModulus = modP?.witnesses[modP.witnesses.length - 1]?.modulus ?? 1;
+    callout = `Both searches gave up: no solution with coordinates up to ${radius} in size, and a solution modulo every m from 2 to ${lastModulus}. Neither is a proof. By the MRDP theorem, no program settles every equation; some will always slip through like this.`;
   }
 
   return (

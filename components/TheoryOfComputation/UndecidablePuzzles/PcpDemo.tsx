@@ -21,7 +21,8 @@ const PRESETS = [
   { id: 'grows', label: 'Runs away', text: 'aa/a ab/b' },
 ];
 
-const MAX_STATES = 2_000_000;
+/** Every overhang is kept (about 190 bytes each for the gives-up preset), so this caps memory near 50 MB. */
+const MAX_STATES = 250_000;
 const MAX_OVERHANG = 200;
 
 function DominoCard({ d, index, highlight }: { d: Domino; index: number; highlight?: boolean }) {

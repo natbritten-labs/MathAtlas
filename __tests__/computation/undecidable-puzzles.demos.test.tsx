@@ -14,13 +14,19 @@ describe('Undecidable Puzzles demos', () => {
     const { container, unmount } = render(<PcpDemo />);
     await settleUntil(container, /Solved with \d+ dominoes/);
     expect(container.textContent).toMatch(/Solved with 8 dominoes, the shortest possible/);
+    // The gives-up preset stops at the default cap, which keeps its memory near 50 MB (it was
+    // 2,000,000 overhangs, about 380 MB).
+    fireEvent.click(screen.getByText('Gives up'));
+    fireEvent.click(screen.getByText('Search'));
+    await settleUntil(container, /Gave up after/, 20_000);
+    expect(container.textContent).toMatch(/Gave up after 249,999 overhangs/);
     typeIntoInputs(container, ['', 'a/', 'ab/a', 'a/b c']);
     unmount();
     const other = render(<PcpDemo autoStart={false} chunk={2000} maxStates={20_000} />);
     expect(other.container.textContent).toMatch(/Press Search/);
     exerciseDemo(other.container);
     other.unmount();
-  });
+  }, 30_000);
 
   it('WangDemo fills a square with the Jeandel–Rao tiles', async () => {
     const { container, unmount } = render(<WangDemo />);
@@ -48,6 +54,18 @@ describe('Undecidable Puzzles demos', () => {
     fireEvent.change(input, { target: { value: 'x^^2' } });
     expect(container.textContent).toMatch(/Fix the equation/);
     exerciseDemo(container);
+    unmount();
+  });
+
+  it('DiophantineDemo does not say a paused search gave up', async () => {
+    const { container, unmount } = render(<DiophantineDemo chunk={200} />);
+    const input = container.querySelector('input[type="text"]') as HTMLInputElement;
+    fireEvent.change(input, { target: { value: 'x^3 + y^3 + z^3 = 33' } });
+    fireEvent.click(screen.getByText('Search'));
+    await settleUntil(container, /Every point with all coordinates between −[1-9]/, 3000);
+    fireEvent.click(screen.getByText('Pause'));
+    expect(container.textContent).toMatch(/Paused\. Every point/);
+    expect(container.textContent).not.toMatch(/Both searches gave up/);
     unmount();
   });
 
