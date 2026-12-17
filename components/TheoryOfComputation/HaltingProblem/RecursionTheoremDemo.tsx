@@ -28,12 +28,15 @@ export function RecursionTheoremDemo() {
   const opts = useMemo(() => ({ checker, checkLimit: 1000 }), [checker]);
   const program = selfReferential(body);
   const result = useMemo(() => {
+    let compiled;
     try {
       parseToy(body);
+      // The wrapped program is about twice the body's length, so it can pass the length limit alone.
+      compiled = parseToy(program);
     } catch (e) {
-      return { error: e instanceof ToyError ? `line ${e.line}: ${e.message}` : 'could not read the body', run: null, said: null };
+      return { error: e instanceof ToyError ? `${e.message.startsWith('keep programs') ? 'the whole program is too long: ' : `line ${e.line}: `}${e.message}` : 'could not read the body', run: null, said: null };
     }
-    const run = startToy(parseToy(program), '', BUDGET, opts, true);
+    const run = startToy(compiled, '', BUDGET, opts, true);
     while (run.step());
     const said = /\bcheck\(/.test(body) ? checkerVerdict(program, '', opts) : null;
     return { error: null, run, said };

@@ -42,6 +42,10 @@ describe('Halting Problem demos', () => {
     expect(container.textContent).toMatch(/yesme = its own text/);
     fireEvent.click(screen.getByText('Defy the checker'));
     expect(container.textContent).toMatch(/yesme = its own text/);
+    // A body under the length limit whose wrapped program is over it used to throw while rendering.
+    const field = container.querySelector('textarea') as HTMLTextAreaElement;
+    fireEvent.change(field, { target: { value: `print "${'x'.repeat(2500)}"` } });
+    expect(container.textContent).toMatch(/the whole program is too long/i);
     exerciseDemo(container);
     unmount();
   }, 20000);
