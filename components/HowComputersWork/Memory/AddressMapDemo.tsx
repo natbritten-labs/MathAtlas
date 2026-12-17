@@ -23,7 +23,7 @@ const MILESTONES: Record<number, string> = {
   16: 'That is exactly the memory of this module’s RISC-V machine, and of 8-bit home computers built on the 6502 or Z80.',
   20: 'Twenty bits give 1 MiB, the address space of the original IBM PC’s 8088 processor.',
   32: 'Thirty-two bits give 4 GiB, the ceiling that pushed desktop processors to 64-bit addresses in the 2000s. RV32I, the instruction set used here, has 32-bit addresses.',
-  48: 'Many 64-bit processors translate only 48 bits of virtual address, 256 TiB, because no machine yet needs more.',
+  48: 'Most 64-bit x86 and Arm processors use only 48 bits of virtual address, 256 TiB; newer ones can use 52 or 57.',
   64: 'Sixty-four bits name 16 EiB, about 1.8 × 10¹⁹ bytes.',
 };
 

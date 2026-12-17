@@ -127,7 +127,7 @@ export default function PipelinesAndPredictionPage() {
             Caches
           </Link>
           ). Spectre trains the predictor so that the victim speculatively reads memory it is not allowed to, and uses the value to choose which cache line to load. The
-          architectural results are rolled back; the cache is not. Meltdown, disclosed at the same time by Moritz Lipp and colleagues, exploited a related flaw in how some
+          architectural results are rolled back; the cache is not. Meltdown, found independently by Horn, by Moritz Lipp and colleagues, and by Werner Haas and Thomas Prescher of Cyberus Technology, and disclosed at the same time, exploited a related flaw in how some
           processors checked permissions during speculation.
         </p>
         <DeepDive title="Why Spectre is still with us" accentColor="purple">

@@ -45,7 +45,7 @@ export default function SwitchesAndTransistorsPage() {
           <RelaySwitchesDemo />
         </ClientOnly>
         <p className="text-sm leading-relaxed text-muted-foreground">
-          In 1937 Claude Shannon, a 21-year-old graduate student at MIT, submitted a master’s thesis called “A Symbolic Analysis of Relay and Switching Circuits”, published the next
+          In 1937 Claude Shannon, a 21-year-old graduate student at MIT, wrote a master’s thesis called “A Symbolic Analysis of Relay and Switching Circuits”, published the next
           year in the Transactions of the American Institute of Electrical Engineers. He noticed that the algebra George Boole had published in 1854 for reasoning about true and
           false describes networks of relay contacts exactly: contacts in series behave like AND, contacts in parallel like OR, and a contact that opens when its relay is energised
           like NOT. Designing a switching circuit became a matter of writing and simplifying a formula, the subject of{' '}
@@ -86,7 +86,7 @@ export default function SwitchesAndTransistorsPage() {
           A transistor is a switch with no moving parts. In a MOSFET, the kind in every processor, a voltage on the gate electrode lets current flow along a channel underneath it.
           An n-type transistor conducts when its gate is high (1); a p-type transistor conducts when its gate is low (0), shown with a bubble. Complementary MOS, or CMOS, puts the
           two together: p-type transistors between the supply and the output pull it up to 1, n-type transistors between the output and ground pull it down to 0, and they are wired
-          so that exactly one network conducts for every input. Frank Wanlass and Chih-Tang Sah presented the idea at Fairchild Semiconductor in 1963. Its great virtue is that
+          so that exactly one network conducts for every input. Frank Wanlass and Chih-Tang Sah of Fairchild Semiconductor presented the idea in 1963. Its great virtue is that
           once the output has settled, no path runs from the supply to ground, so a CMOS gate uses almost no power except when it switches.
         </p>
         <p className="text-sm leading-relaxed text-muted-foreground">

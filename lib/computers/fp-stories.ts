@@ -16,8 +16,8 @@
  * Ariane 4, converted a 64-bit floating-point value related to the horizontal bias (BH) to a
  * 16-bit signed integer. On Ariane 5's faster trajectory the value was larger than a 16-bit
  * signed integer can hold; the conversion was not protected, the resulting Operand Error stopped
- * both inertial reference computers, and the launcher broke up about 37 seconds after main engine
- * ignition. The report does not publish the value of BH, so the lesson lets the reader choose it.
+ * both inertial reference computers about 37 seconds after main engine ignition (H0 + 36.7 s, about
+ * 30 seconds after lift-off), and the launcher began to break up at about H0 + 39 s. The report does not publish the value of BH, so the lesson lets the reader choose it.
  */
 import {
   BINARY32,

@@ -49,8 +49,8 @@ export default function AddingWithGatesPage() {
         </ClientOnly>
         <p className="text-sm leading-relaxed text-muted-foreground">
           The two outputs of a full adder, carry and sum, are the number of its inputs that are 1, written in binary. The sum bit is 1 when that count is odd, an XOR of the three
-          inputs; the carry is 1 when at least two are 1, the majority function. In November 1937 George Stibitz, a mathematician at Bell Labs, wired two telephone relays, two
-          flashlight bulbs and strips cut from a tin can on his kitchen table into a one-bit binary adder. His family called it the Model K, for kitchen, and it led to Bell Labs’
+          inputs; the carry is 1 when at least two are 1, the majority function. In 1937 (the Computer History Museum says 1936) George Stibitz, a mathematician at Bell Labs, wired two telephone relays, two
+          flashlight bulbs and strips cut from a tin can on his kitchen table into a one-bit binary adder. It became known as the Model K, for kitchen, and it led to Bell Labs’
           relay calculators.
         </p>
       </section>

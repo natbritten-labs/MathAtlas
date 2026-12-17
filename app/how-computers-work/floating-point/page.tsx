@@ -142,7 +142,7 @@ export default function FloatingPointPage() {
           subtracted two times, one converted the old way and one by a corrected routine that had been added to only some places in the code, so the errors did not cancel.
         </p>
         <p className="text-sm leading-relaxed text-muted-foreground">
-          On 4 June 1996 the first Ariane 5 rocket broke up about 37 seconds after its main engines ignited. The Inquiry Board chaired by Jacques-Louis Lions (report of 19 July
+          On 4 June 1996 the first Ariane 5 rocket lost its guidance about 37 seconds after main engine ignition (about 30 seconds after lift-off) and broke up two seconds later. The Inquiry Board chaired by Jacques-Louis Lions (report of 19 July
           1996) found that the inertial reference software, reused from Ariane 4, converted a 64-bit floating-point value related to the horizontal velocity, the horizontal bias
           BH, to a 16-bit signed integer. Of seven such conversions at risk, four had been protected; BH was left unprotected because on Ariane 4’s trajectory it could not grow
           that large. Ariane 5 built up horizontal velocity about five times faster. The conversion raised an Operand Error, the computers shut down, and the function that failed
