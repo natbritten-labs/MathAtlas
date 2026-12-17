@@ -118,7 +118,7 @@ export function TwoTapesDemo() {
             ? `The two-tape machine ${run.accepted ? 'accepts' : 'rejects'} ${word} after ${run.steps} steps: copy (${n} steps), rewind one head, compare forwards with backwards. `
             : `Step ${run.steps}, state ${run.state}. The first phase copies the word onto tape 2; then tape 1 rewinds and the heads move in opposite directions, comparing. `}
           {spoil
-            ? `With the last letter changed, the one-tape machine finds the mismatch on its first trip (${here.one} steps), before the two-tape machine has finished copying. Running times depend on the input; the chart compares palindromes, where every symbol must be checked.`
+            ? `With the last letter changed, the one-tape machine finds the mismatch on its first trip (${here.one} steps), about as long as the two-tape machine spends just copying the word. Running times depend on the input; the chart compares palindromes, where every symbol must be checked.`
             : `On this palindrome the one-tape machine needs ${here.one} steps, ${ratio.toFixed(1)} times as many. Double n and the two-tape count doubles while the one-tape count roughly quadruples. Simulating the two tapes on one tape brings the quadratic cost back, but no more: a second tape saves time, never computing power.`}
         </DemoCallout>
         <DemoNote>The simulation count is exact for the standard construction: one tape with two tracks, the head sweeping from the leftmost head marker to the rightmost and back for every simulated step.</DemoNote>

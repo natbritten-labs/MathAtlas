@@ -47,12 +47,12 @@ export function MyhillNerodeDemo() {
     const inA = L.test(pair[0] + suffix);
     callout = (
       <>
-        Add the suffix <strong style={{ color: INK.symbol }}>{show(suffix)}</strong>: {show(pair[0] + suffix)} is {inA ? 'in' : 'not in'} the language and {show(pair[1] + suffix)} is{' '}
-        {inA ? 'not' : ''}. So any DFA for this language must be in different states after reading {show(pair[0])} and {show(pair[1])}: otherwise it would treat both the same.
+        Add the suffix <strong style={{ color: INK.symbol }}>{show(suffix)}</strong>: {show(pair[0] + suffix)} is {inA ? 'in' : 'not in'} the language and {show(pair[1] + suffix)} is
+        {inA ? ' not' : ''}. So any DFA for this language must be in different states after reading {show(pair[0])} and {show(pair[1])}: otherwise it would treat both the same.
       </>
     );
   } else if (L.minimal !== null)
-    callout = `Prefixes up to length ${len} fall into ${prefixes.length} distinguishable classes, and the count stops at ${L.minimal}: exactly the states of the smallest DFA. Tap two prefixes to see the suffix that tells them apart.`;
+    callout = `Prefixes up to length ${len} fall into ${prefixes.length} distinguishable class${prefixes.length === 1 ? '' : 'es'}, and the count stops at ${L.minimal}: exactly the states of the smallest DFA. Tap two prefixes to see the suffix that tells them apart.`;
   else
     callout = `${prefixes.length} prefixes up to length ${len}, every pair told apart by some suffix. The count ${grows ? 'keeps growing' : 'grows'} with the length, so a DFA would need ever more states. Tap two prefixes to see why they differ.`;
 

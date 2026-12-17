@@ -65,7 +65,9 @@ export function MinimiseDemo() {
     return i < 0 ? -1 : rounds[r][i];
   };
   const count = (r: number) => new Set(rounds[r]).size;
-  const hasDead = reach.includes(a.states);
+  // The minimal machine leaves its dead state implicit: it has one when some arrow is missing. (If
+  // nothing is accepted, its single state is the dead state itself.)
+  const hasDead = dfa.accepting.some(Boolean) && dfa.edges.length < dfa.states * dfa.alphabet.length;
   const check = useMemo(() => findDifference(a, dfa), [a, dfa]);
 
   const choose = (id: PresetId) => {

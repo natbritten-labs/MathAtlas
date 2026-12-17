@@ -108,7 +108,8 @@ export function BetaReductionDemo() {
     callout = `After ${steps} step${steps === 1 ? '' : 's'}, Ω is exactly where it started: (λx.x x)(λx.x x) reduces to itself. It has no normal form.`;
     tone = 'orange';
   } else if (presetId === 'y' && text === 'Y g') {
-    callout = `After ${steps} steps: ${'g ('.repeat(Math.max(0, Math.floor(steps / 2)))}…: each round of Y g produces one more g. Y g behaves like g (Y g), which is how λ-terms get recursion.`;
+    // Step 1 unpacks Y; every step after that puts one more g in front.
+    callout = `After ${steps} step${steps === 1 ? '' : 's'}: ${'g ('.repeat(Math.min(40, Math.max(0, steps - 1)))}…: each step produces one more g. Y g behaves like g (Y g), which is how λ-terms get recursion.`;
   } else callout = `Step ${steps}: substituting the argument for the bound variable. Size ${size(current)} nodes.`;
 
   return (

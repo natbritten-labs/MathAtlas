@@ -95,7 +95,10 @@ export function SkiDemo() {
     callout = `${text.trim() || 'The term'} becomes ${combSize(setup.ski)} symbols of S, K and I (the λ-term has ${size(parsed.term!)} nodes). Applied to ${setup.vars.join(', ')}, step it with the three rules, or run it to the end.`;
   } else callout = `Step ${shown.steps}. Every step rewrites the leftmost I x, K x y or S x y z; S copies its third argument to both of the first two, K discards, I passes through.`;
   if (setup && setup.final.stop !== 'normal' && !done && shown && shown.steps === 0) {
-    callout += ` This one does not finish within ${CAP.toLocaleString('en-US')} steps: like its λ original, it has no normal form.`;
+    callout +=
+      setup.target.stop === 'normal'
+        ? ` This one does not finish within the demo’s limits (${CAP.toLocaleString('en-US')} steps or 1,500 symbols), though β-reduction of the original does.`
+        : ` This one does not finish within ${CAP.toLocaleString('en-US')} steps, and neither does β-reduction of the original applied to the same letters.`;
     tone = 'orange';
   }
 

@@ -77,16 +77,18 @@ export function AutomatonEditor({
 
   const update = (automaton: Automaton, nextPositions = positions) => onChange({ automaton, positions: nextPositions });
 
+  // A source chosen before a state was deleted (say from the table) may no longer exist.
+  const from = source !== null && source < a.states ? source : null;
   const tapState = (q: number) => {
     if (tool === 'edge') {
-      if (source === null) setSource(q);
+      if (from === null) setSource(q);
       else {
-        update(setTransition(a, source, currentSymbol, q, deterministic));
+        update(setTransition(a, from, currentSymbol, q, deterministic));
         setSource(null);
       }
     } else if (tool === 'accept') update(toggleAccepting(a, q));
     else if (tool === 'start') update(setStart(a, q));
-    else if (tool === 'delete') {
+    else if (tool === 'delete' && a.states > 1) {
       update(
         removeState(a, q),
         positions.filter((_, s) => s !== q),
@@ -115,7 +117,7 @@ export function AutomatonEditor({
         start={a.start}
         active={active}
         activeEdges={activeEdges}
-        selected={tool === 'edge' ? source : null}
+        selected={tool === 'edge' ? from : null}
         label={label}
         aspect={aspect}
         onTapState={tapState}
@@ -147,12 +149,14 @@ export function AutomatonEditor({
           />
         )}
       </div>
-      <p className="text-xs" style={{ color: INK.dim }}>
-        {tool === 'edge' && source !== null
-          ? `From ${stateName(a, source)} on ${edgeLabel(currentSymbol)}: now tap the target state.`
+      <p className="text-xs" style={{ color: INK.dim }} aria-live="polite">
+        {tool === 'edge' && from !== null
+          ? `From ${stateName(a, from)} on ${edgeLabel(currentSymbol)}: now tap the target state.`
           : tool === 'state' && a.states >= MAX_EDIT_STATES
             ? `At most ${MAX_EDIT_STATES} states.`
-            : TOOL_HINT[tool]}
+            : tool === 'delete' && a.states <= 1
+              ? 'The last state cannot be deleted.'
+              : TOOL_HINT[tool]}
       </p>
       {showTable && <TransitionTable value={value} onChange={onChange} deterministic={deterministic} active={active} />}
     </div>

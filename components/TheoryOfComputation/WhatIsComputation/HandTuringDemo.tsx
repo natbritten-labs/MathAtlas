@@ -23,7 +23,8 @@ const ALLOWED: Record<Id, RegExp> = { increment: /^[01]*$/, addition: /^[1+]*$/ 
 function inputError(id: Id, s: string): string | null {
   if (s.length > MAX_INPUT) return `keep the input to ${MAX_INPUT} symbols`;
   if (!ALLOWED[id].test(s)) return id === 'increment' ? 'use only the digits 0 and 1' : 'use only 1s and one +, like 111+11';
-  if (id === 'addition' && (s.match(/\+/g) ?? []).length > 1) return 'use one + sign';
+  // The machine turns the + into a 1 and erases one 1, so without a + it would lose a 1.
+  if (id === 'addition' && (s.match(/\+/g) ?? []).length !== 1) return 'use one + sign between the two blocks of 1s';
   return null;
 }
 

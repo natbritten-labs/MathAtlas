@@ -39,8 +39,12 @@ const powerText = (n: bigint) => {
 
 export function TwoCounterDemo({ cap = CAP, chartN = CHART_N }: { cap?: number; chartN?: number }) {
   const [op, setOp] = useState<Op>('add');
-  const [a, setA] = useState(2);
-  const [b, setB] = useState(3);
+  const [aWanted, setA] = useState(2);
+  const [bWanted, setB] = useState(3);
+  // Multiplication allows smaller inputs; clamp so switching from a + b keeps them in range.
+  const maxInput = op === 'add' ? 6 : 3;
+  const a = Math.min(aWanted, maxInput);
+  const b = Math.min(bWanted, maxInput);
   const [go, setGo] = useState(0);
   const box = useRef<HTMLDivElement>(null);
   const { source, program } = twoCounterProgram(op);
@@ -143,8 +147,8 @@ export function TwoCounterDemo({ cap = CAP, chartN = CHART_N }: { cap?: number; 
       <DemoControls>
         <OptionGroup aria-label="Function" options={[{ value: 'add', label: 'a + b' }, { value: 'mult', label: 'a × b' }]} value={op} onValueChange={(v) => { setOp(v); setGo(0); }} />
         <div className="grid gap-3 sm:grid-cols-2">
-          <LabeledSlider label="a" value={a} min={0} max={op === 'add' ? 6 : 3} onValueChange={(v) => { setA(Math.round(v)); setGo(0); }} />
-          <LabeledSlider label="b" value={b} min={0} max={op === 'add' ? 6 : 3} onValueChange={(v) => { setB(Math.round(v)); setGo(0); }} />
+          <LabeledSlider label="a" value={a} min={0} max={maxInput} onValueChange={(v) => { setA(Math.round(v)); setGo(0); }} />
+          <LabeledSlider label="b" value={b} min={0} max={maxInput} onValueChange={(v) => { setB(Math.round(v)); setGo(0); }} />
         </div>
         <div className="flex flex-wrap gap-2">
           <ActionButton primary onClick={() => setGo((g) => g + 1)} disabled={started && (st.halted || st.steps >= cap)}>
