@@ -34,6 +34,7 @@ export function CodeField({
         spellCheck={false}
         autoComplete="off"
         autoCapitalize="off"
+        autoCorrect="off"
         placeholder={placeholder}
         aria-label={label}
         aria-invalid={error ? true : undefined}
@@ -75,6 +76,7 @@ export function WordField({
         spellCheck={false}
         autoComplete="off"
         autoCapitalize="off"
+        autoCorrect="off"
         placeholder={placeholder}
         aria-label={label}
         aria-invalid={error ? true : undefined}
