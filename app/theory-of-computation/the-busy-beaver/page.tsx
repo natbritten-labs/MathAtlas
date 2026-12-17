@@ -145,8 +145,8 @@ export default function BusyBeaverPage() {
         <p className="text-sm leading-relaxed text-muted-foreground">
           The whole question is how small n can be. Adam Yedidia and Scott Aaronson built such a machine with 7,910 states in May 2016 (“A relatively small Turing machine whose
           behavior is independent of set theory”, Complex Systems 25). Stefan O’Rear cut it to 1,919 states in September 2016 and later to 748; Johannes Riebel reached 745 in July
-          2023 in his bachelor’s thesis; and Rohan Ridenour reached 643 states in July 2024 (as recorded by Pascal Michel’s busy beaver history, retrieved December 2026). Nobody
-          knows the true threshold, which could be far smaller. Between 5, where the value is known, and 643, where it provably cannot be proved in ZFC, lies a long stretch of
+          2023; and Rohan Ridenour reached 643 states in July 2024 (as recorded by Pascal Michel’s busy beaver history, retrieved December 2026). The bbchallenge paper on S(5)
+          mentions further claims, of 636 and even 432 states, that had not been verified. Nobody knows the true threshold, which could be far smaller. Between 5, where the value is known, and 643, where it provably cannot be proved in ZFC, lies a long stretch of
           values that may be knowable but are certainly very hard. For Gödel’s theorem itself, see <ModuleLink href="/logic/incompleteness">Logic: Incompleteness</ModuleLink>.
         </p>
       </section>
