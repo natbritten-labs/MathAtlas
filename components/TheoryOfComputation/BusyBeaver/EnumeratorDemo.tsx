@@ -170,7 +170,7 @@ export function EnumeratorDemo({ chunk = 60, autoStart = true }: { chunk?: numbe
         <DemoCallout tone={tone}>{callout}</DemoCallout>
         <DemoNote>
           Machines are built in tree normal form: a rule is chosen, in every possible way, only when the run first needs it, with states named in order of use and the first move fixed
-          as 1RB, so each machine counts once up to renaming. Each runs for up to {states === 2 ? 50 : 200} steps.
+          as 1RB (1LB is its mirror image), so each machine counts once up to renaming states and reflecting the tape, and rules a run never uses are left out. Each runs for up to {states === 2 ? 50 : 200} steps.
         </DemoNote>
       </DemoControls>
     </DemoFrame>
