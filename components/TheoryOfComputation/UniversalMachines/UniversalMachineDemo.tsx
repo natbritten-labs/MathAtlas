@@ -35,6 +35,8 @@ interface Pair {
 function start(code: string): Pair | { error: string } {
   try {
     encodeForUniversal(code);
+    // The direct run beside it (bbToText) names states A to H.
+    if (code.trim().split('_').length > 8) return { error: 'at most 8 states here' };
     return { code, utm: new TmRun(universalMachine(), universalInputs(code)), direct: new TmRun(parseTM(bbToText(code))), simulated: 0 };
   } catch (e) {
     return { error: e instanceof TmError ? e.message : 'not a machine' };
@@ -183,7 +185,7 @@ export function UniversalMachineDemo() {
           <DemoStat value={pair ? (agree ? 'yes' : 'no') : '–'} label="Tapes agree" tone={agree ? 'emerald' : 'rose'} />
         </div>
         <DemoCallout tone={tone}>{callout}</DemoCallout>
-        <DemoNote>The universal machine handles any two-symbol machine with up to 12 states, and two-symbol machines can compute anything. Runs stop at {CAP.toLocaleString('en-US')} universal steps.</DemoNote>
+        <DemoNote>The universal machine handles any two-symbol machine (up to 8 states here, so the direct run can keep up beside it), and two-symbol machines can compute anything. Runs stop at {CAP.toLocaleString('en-US')} universal steps.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );
