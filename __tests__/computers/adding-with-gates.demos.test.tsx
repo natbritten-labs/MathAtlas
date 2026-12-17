@@ -30,6 +30,8 @@ describe('Adding with Gates demos', () => {
   it('LookaheadDemo compares delays at 32 bits', () => {
     const { container, unmount } = render(<LookaheadDemo />);
     expect(container.textContent).toMatch(/At 32 bits the ripple adder takes 64 gate delays/);
+    // Both increments are for the same doubling (16 to 32 bits), not ripple's next one.
+    expect(container.textContent).toMatch(/Doubling the width from 16 to 32 bits adds 32 delays to ripple but only 2 to lookahead/);
     fireEvent.click(screen.getByText('Gate count'));
     expect(container.textContent).toMatch(/uses 160 gates/);
     exerciseDemo(container);

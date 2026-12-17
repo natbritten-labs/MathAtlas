@@ -44,7 +44,7 @@ export function LookaheadDemo() {
         At {n} bits the ripple adder takes <strong style={{ color: RIPPLE }}>{fmt(pick(r))}</strong> gate delays {measure === 'worst' ? 'in the worst case' : 'on average for random operands'}, and the
         lookahead adder <strong style={{ color: LOOK }}>{fmt(pick(l))}</strong>.{' '}
         {measure === 'worst'
-          ? `Doubling the width adds ${2 * n} delays to ripple but only ${k > 0 ? data.look[k].worst - data.look[k - 1].worst : data.look[1].worst - data.look[0].worst} to lookahead: one more round of combining carries.`
+          ? `Doubling the width from ${WIDTHS[Math.max(1, k) - 1]} to ${WIDTHS[Math.max(1, k)]} bits adds ${data.ripple[Math.max(1, k)].worst - data.ripple[Math.max(1, k) - 1].worst} delays to ripple but only ${data.look[Math.max(1, k)].worst - data.look[Math.max(1, k) - 1].worst} to lookahead: one more round of combining carries.`
           : 'Random sums rarely carry all the way, so the ripple adder usually finishes sooner than its worst case; but the clock has to allow for the worst case every time.'}
       </>
     );
