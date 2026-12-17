@@ -339,3 +339,19 @@ describe('five-stage pipeline', () => {
     expect(recs[2].stages.EX).toBe(0);
   });
 });
+
+describe('datapath wires', () => {
+  it('lights the wires each kind of instruction uses', async () => {
+    const { activeWires } = await import('@/lib/computers/datapath');
+    const m = createMachine(assemble('addi t0, zero, 3\nsw t0, -4(sp)\nlw t1, -4(sp)\nbeq t0, t1, 8\nnop\njal ra, 8\nnop\nli a7, 10\necall'));
+    const recs = Array.from({ length: 6 }, () => step(m));
+    const [addi, sw, lw, beq, jal] = recs.map(activeWires);
+    expect(addi.has('imm-bmux') && addi.has('alu-wb') && addi.has('add4-pcmux')).toBe(true);
+    expect(addi.has('alu-dmem')).toBe(false);
+    expect(sw.has('rs2-dmem') && sw.has('alu-dmem') && !sw.has('wb-regs')).toBe(true);
+    expect(lw.has('dmem-wb') && lw.has('wb-regs')).toBe(true);
+    expect(beq.has('tadd-pcmux') && beq.has('rs2-bmux') && !beq.has('add4-pcmux')).toBe(true);
+    expect(jal.has('pc-amux') && jal.has('add4-wb') && jal.has('alu-pcmux')).toBe(true);
+    expect(activeWires(null).size).toBe(0);
+  });
+});

@@ -554,3 +554,13 @@ export function truthTable(c: Circuit, maxInputs = 8): TruthRow[] | null {
 
 /** A readable name for a value. */
 export const logicText = (v: Logic) => (v === X ? 'X' : String(v));
+
+/** A wire's value at time t from its recorded history (`initial` before the first event). */
+export function valueAt(history: readonly WireEvent[], t: number, initial: Logic = X): Logic {
+  let v = initial;
+  for (const e of history) {
+    if (e.time > t) break;
+    v = e.value;
+  }
+  return v;
+}
