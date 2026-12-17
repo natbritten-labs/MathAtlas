@@ -521,6 +521,37 @@ export function evaluate(c: Circuit, inputs: Record<string, Logic>): Map<string,
   return values;
 }
 
+/**
+ * Whether the circuit has a stable state for these inputs: an assignment of 0s and 1s to the
+ * gates on feedback loops under which every gate's output equals its function of its inputs. An
+ * SR latch with both inputs off has two; a ring of three inverters has none. Brute force over the
+ * loop gates, so null (unknown) when more than `maxLoopGates` gates are on loops.
+ */
+export function hasStableState(c: Circuit, inputs: Record<string, Logic>, maxLoopGates = 14): boolean | null {
+  const loop = feedbackGates(c);
+  if (loop.size === 0) return true;
+  if (loop.size > maxLoopGates) return null;
+  // With the loop gates treated as sources, the rest of the circuit is acyclic.
+  const cut: Circuit = { gates: c.gates.map((g) => (loop.has(g.id) ? { ...g, inputs: [] } : g)) };
+  const order = topologicalOrder(cut);
+  if (!order) return null;
+  const byId = new Map(c.gates.map((g) => [g.id, g]));
+  const loopIds = [...loop];
+  for (let a = 0; a < 1 << loopIds.length; a++) {
+    const values = new Map<string, Logic>();
+    loopIds.forEach((id, k) => values.set(id, ((a >> k) & 1) as Logic));
+    for (const id of order) {
+      if (loop.has(id)) continue;
+      const g = byId.get(id)!;
+      if (g.kind === 'INPUT') values.set(id, inputs[id] ?? X);
+      else if (g.kind === 'DFF') values.set(id, X);
+      else values.set(id, evalGate(g.kind, g.inputs.map((i) => values.get(i) ?? X)));
+    }
+    if (loopIds.every((id) => byId.get(id)!.kind !== 'DFF' && evalGate(byId.get(id)!.kind, byId.get(id)!.inputs.map((i) => values.get(i) ?? X)) === values.get(id))) return true;
+  }
+  return false;
+}
+
 /** Input and output gates in circuit order. */
 const inputIds = (c: Circuit) => c.gates.filter((g) => g.kind === 'INPUT').map((g) => g.id);
 const outputIds = (c: Circuit) => c.gates.filter((g) => g.kind === 'OUTPUT').map((g) => g.id);

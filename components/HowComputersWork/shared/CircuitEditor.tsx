@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoNote, OptionGroup } from '@/components/shared/DemoControls';
-import { ARITY, LogicSim, X, type Circuit, type GateKind, type Logic } from '@/lib/computers/logic';
+import { ARITY, LogicSim, X, hasStableState, type Circuit, type GateKind, type Logic } from '@/lib/computers/logic';
 import { sanitizeCircuit } from '@/lib/computers/layout';
 import {
   MAX_EDIT_GATES,
@@ -24,7 +24,9 @@ import { INK } from './palette';
  * Simulate an editable circuit with its switch positions: every wire powers up at 0 (so a loop
  * with no stable state oscillates at once), then the inputs are applied and the circuit runs until
  * it settles or the event budget runs out. An oscillating circuit is reported with the gates that
- * kept flipping, never simulated for ever.
+ * kept flipping, never simulated for ever. A loop that does have stable states (an SR latch with
+ * both inputs off) can still flip in step from that symmetric start; it is reported as undecided,
+ * not as oscillating, since real gates would fall into one state or the other.
  */
 export function useSimulatedCircuit(e: EditableCircuit) {
   return useMemo(() => simulateEditable(e), [e]);
@@ -34,6 +36,8 @@ export interface SimulatedCircuit {
   circuit: Circuit;
   values: Map<string, Logic>;
   oscillating: boolean;
+  /** The loop kept flipping only because of the symmetric start: it has stable states, none chosen yet. */
+  undecided: boolean;
   toggling: Set<string>;
   value: (id: string) => Logic;
 }
@@ -41,10 +45,12 @@ export interface SimulatedCircuit {
 function simulateEditable(e: EditableCircuit, maxEvents = 20_000): SimulatedCircuit {
   const circuit = sanitizeCircuit(e.circuit, minInputs);
   const sim = new LogicSim(circuit, { initial: 0 });
-  const r = sim.apply(Object.fromEntries(circuit.gates.filter((g) => g.kind === 'INPUT').map((g) => [g.id, e.inputs[g.id] ?? 0])), maxEvents);
+  const inputs = Object.fromEntries(circuit.gates.filter((g) => g.kind === 'INPUT').map((g) => [g.id, e.inputs[g.id] ?? 0])) as Record<string, Logic>;
+  const r = sim.apply(inputs, maxEvents);
+  const undecided = r.oscillating && hasStableState(circuit, inputs) === true;
   const values = new Map<string, Logic>();
   for (const g of circuit.gates) values.set(g.id, r.oscillating && r.toggling.includes(g.id) ? X : sim.get(g.id));
-  return { circuit, values, oscillating: r.oscillating, toggling: new Set(r.toggling), value: (id) => values.get(id) ?? X };
+  return { circuit, values, oscillating: r.oscillating && !undecided, undecided, toggling: new Set(r.toggling), value: (id) => values.get(id) ?? X };
 }
 
 type Tool = 'add' | 'wire' | 'toggle' | 'delete';
@@ -182,6 +188,12 @@ export function CircuitEditor({
       {sim.oscillating && (
         <p className="text-xs" style={{ color: INK.fault }}>
           This circuit never settles: the loop through {[...sim.toggling].slice(0, 6).join(', ')} keeps flipping, so those wires are shown as unknown.
+        </p>
+      )}
+      {sim.undecided && (
+        <p className="text-xs" style={{ color: INK.dim }}>
+          The loop through {[...sim.toggling].slice(0, 6).join(', ')} has stable states, but nothing has chosen one: from power-up its gates flip in step, so those wires are
+          shown as unknown. Drive one side to pick a state.
         </p>
       )}
       {showTable && <NetlistTable value={value} onChange={onChange} kinds={kinds} />}

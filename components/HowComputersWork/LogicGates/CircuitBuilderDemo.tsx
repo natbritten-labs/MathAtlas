@@ -81,11 +81,14 @@ export function CircuitBuilderDemo() {
   const sim = useSimulatedCircuit(value);
   const outputs = value.circuit.gates.filter((g) => g.kind === 'OUTPUT');
   const lit = outputs.filter((g) => sim.value(g.id) === 1).length;
-  const depth = sim.oscillating ? null : circuitDepth(sim.circuit);
+  const depth = sim.oscillating || sim.undecided ? null : circuitDepth(sim.circuit);
   const named = useMemo(() => nameFunction(sim.circuit), [sim.circuit]);
 
   let callout: React.ReactNode;
   if (sim.oscillating) callout = 'A loop with no stable state: the signal chases itself round and round. Loops are how memory is made (see Memory from Feedback), but this one never settles.';
+  else if (sim.undecided)
+    callout =
+      'A loop that could hold either of two states, like the SR latch in Memory from Feedback. Nothing has picked one yet, so its wires read as unknown; this builder simulates each change from power-up, so it does not remember a state between edits.';
   else if (outputs.length === 0) callout = 'Place a lamp (Place → Lamp) and wire something into it to see an output.';
   else if (outputs.some((g) => g.inputs.length === 0)) callout = 'A lamp with nothing wired into it shows X: unknown. Choose Wire, tap a gate, then tap the lamp.';
   else if (named)
