@@ -128,7 +128,7 @@ export default function FloatingPointPage() {
         <SectionHeader
           title="Two Real Failures"
           theme="purple"
-          description={<p>Choose a story. Every number in the Patriot case is recomputed from the binary expansion of 1/10 and checked against the GAO report’s table.</p>}
+          description={<p>Choose a story. The Patriot clock errors are recomputed from the binary expansion of 1/10 and checked against the GAO report’s table; the range-gate shifts are quoted from that table.</p>}
         />
         <ClientOnly minHeight={620}>
           <FailuresDemo />
