@@ -12,6 +12,10 @@ describe('Pipelines and Prediction demos', () => {
   it('PipelineDemo shows forwarding, the load-use stall and the CPI', () => {
     const { container, unmount } = render(<PipelineDemo />);
     expect(container.textContent).toMatch(/Press Step cycle/);
+    // While the pipeline fills it must not claim five instructions are in flight.
+    fireEvent.click(screen.getByText('Step cycle'));
+    expect(container.textContent).toMatch(/Cycle 1: no hazards\. One instruction is in flight/);
+    fireEvent.click(screen.getByText('Reset'));
     let sawForward = false;
     let sawStall = false;
     for (let i = 0; i < 12; i++) {

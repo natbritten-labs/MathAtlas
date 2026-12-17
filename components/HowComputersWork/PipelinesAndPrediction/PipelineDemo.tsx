@@ -122,7 +122,17 @@ export function PipelineDemo() {
         skipping the wait for write-back. Without it, this instruction would stall.
       </>
     );
-  else callout = <>Cycle {last.cycle}: no hazards. Five instructions are in flight at once.</>;
+  else {
+    const inFlight = Object.values(last.stages).filter((s) => s !== null).length;
+    callout = (
+      <>
+        Cycle {last.cycle}: no hazards.{' '}
+        {inFlight === 5
+          ? 'Five instructions are in flight at once.'
+          : `${inFlight === 1 ? 'One instruction is' : `${['No', 'One', 'Two', 'Three', 'Four'][inFlight]} instructions are`} in flight; the other stages hold bubbles while the pipeline fills or drains.`}
+      </>
+    );
+  }
 
   return (
     <DemoFrame>
