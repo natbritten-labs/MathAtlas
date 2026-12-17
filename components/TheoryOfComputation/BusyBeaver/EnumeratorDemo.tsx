@@ -68,7 +68,7 @@ export function EnumeratorDemo({ chunk = 60, autoStart = true }: { chunk?: numbe
     callout = `All ${fmt(stats.machines)} machines classified: ${fmt(stats.halting)} halt, and every other one is proved to run for ever by repeating itself exactly (${fmt(stats.cyclers)}) or shifted along the tape (${fmt(stats.translated)}). So S(2) = ${stats.champion?.steps}, no guessing involved.`;
   } else {
     tone = 'orange';
-    callout = `${fmt(stats.machines)} machines: ${fmt(stats.halting)} halt, the longest after ${stats.champion?.steps} steps, and ${fmt(stats.cyclers + stats.translated)} are proved never to halt. That leaves ${fmt(stats.undecided)} that these two simple tests cannot classify (orange chips). Each is still running at step 200 and does in fact run for ever, but proving it takes a stronger argument; open one to see why it is not a simple repeat.`;
+    callout = `${fmt(stats.machines)} machines: ${fmt(stats.halting)} halt, the longest after ${stats.champion?.steps} steps, and ${fmt(stats.cyclers + stats.translated)} are proved never to halt. That leaves ${fmt(stats.undecided)} that these two simple tests cannot classify (orange chips). Each is still running at step ${en.current?.cap ?? 200} and does in fact run for ever, but proving it takes a stronger argument; open one to see why it is not a simple repeat.`;
   }
 
   return (
@@ -170,7 +170,7 @@ export function EnumeratorDemo({ chunk = 60, autoStart = true }: { chunk?: numbe
         <DemoCallout tone={tone}>{callout}</DemoCallout>
         <DemoNote>
           Machines are built in tree normal form: a rule is chosen, in every possible way, only when the run first needs it, with states named in order of use and the first move fixed
-          as 1RB, so each machine counts once up to renaming. Each runs for up to 200 steps.
+          as 1RB, so each machine counts once up to renaming. Each runs for up to {states === 2 ? 50 : 200} steps.
         </DemoNote>
       </DemoControls>
     </DemoFrame>
