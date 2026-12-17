@@ -24,6 +24,8 @@ const MACHINES = [
 ] as const;
 
 const CAP = 2_000_000;
+/** Universal machine steps per frame for To the end (the champions up to BB(4) finish in the first). */
+const END_SLICE = 20_000;
 
 interface Pair {
   code: string;
@@ -68,7 +70,7 @@ export function UniversalMachineDemo() {
   }
   const [, setVersion] = useState(0);
   const bump = () => setVersion((v) => v + 1);
-  const [speed, setSpeed] = useState<'slow' | 'fast' | null>(null);
+  const [speed, setSpeed] = useState<'slow' | 'fast' | 'end' | null>(null);
   const box = useRef<HTMLDivElement>(null);
   const acc = useRef(0);
   const pair = 'error' in pairRef.current ? null : pairRef.current;
@@ -77,7 +79,8 @@ export function UniversalMachineDemo() {
 
   useLoop(box, speed !== null && pair !== null, (dt) => {
     if (!pair) return;
-    acc.current += dt * (speed === 'fast' ? 4000 : 12);
+    // 'end' (To the end) runs a fixed slice per frame, so a run to the step cap never freezes the page.
+    acc.current += speed === 'end' ? END_SLICE : dt * (speed === 'fast' ? 4000 : 12);
     const k = Math.floor(acc.current);
     if (k <= 0) return;
     acc.current -= k;
@@ -94,8 +97,8 @@ export function UniversalMachineDemo() {
   };
   const toEnd = () => {
     if (!pair) return;
-    while (!finished(pair)) utmStep(pair);
-    setSpeed(null);
+    for (let i = 0; i < END_SLICE && !finished(pair); i++) utmStep(pair);
+    setSpeed(finished(pair) ? null : 'end');
     bump();
   };
 

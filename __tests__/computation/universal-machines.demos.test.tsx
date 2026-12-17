@@ -28,9 +28,23 @@ describe('Universal Machines demos', () => {
     fireEvent.click(screen.getByText('BB(3)'));
     fireEvent.click(screen.getByText('To the end'));
     expect(container.textContent).toMatch(/yesTapes agree/);
+    // A machine that never halts no longer runs all 2,000,000 steps inside one click: the first
+    // slice is 20,000 steps, and the rest go frame by frame.
+    const field = container.querySelector('input[type="text"]') as HTMLInputElement;
+    fireEvent.change(field, { target: { value: '0RA0RA' } });
+    fireEvent.click(screen.getByText('To the end'));
+    expect(container.textContent).toMatch(/20,000Universal machine steps/);
     exerciseDemo(container);
     unmount();
   }, 20000);
+
+  it('UniversalMachineDemo: 9 states and more are refused with a clear message', () => {
+    const { container, unmount } = render(<UniversalMachineDemo />);
+    const field = container.querySelector('input[type="text"]') as HTMLInputElement;
+    fireEvent.change(field, { target: { value: Array(9).fill('1RA1RZ').join('_') } });
+    expect(container.textContent).toMatch(/at most 8 states here/i);
+    unmount();
+  });
 
   it('SmallUniversalDemo plots the records and describes each machine', () => {
     const { container, unmount } = render(<SmallUniversalDemo />);
