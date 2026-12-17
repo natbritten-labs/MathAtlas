@@ -12,7 +12,9 @@ import { INK } from './palette';
  * pushdown automata and Turing machines alike.
  *
  * For editing, pass `onTapState`, `onTapEmpty` and `onMoveState`: a tap (press and release
- * without moving) calls one of the first two, and dragging a state moves it. Every editor that
+ * without moving) calls one of the first two, and dragging a state moves it. On a touch screen a
+ * vertical swipe that starts off the states still scrolls the page; only the states themselves
+ * take every one-finger drag. Every editor that
  * uses this must also offer a keyboard route (a transition table or buttons).
  */
 
@@ -199,7 +201,7 @@ export function StateDiagram({
         viewBox={`0 0 ${w} ${h}`}
         role="img"
         aria-label={label}
-        style={{ display: 'block', touchAction: editable ? 'pinch-zoom' : undefined, cursor: editable ? 'pointer' : undefined, userSelect: 'none' }}
+        style={{ display: 'block', touchAction: editable ? 'pan-y pinch-zoom' : undefined, cursor: editable ? 'pointer' : undefined, userSelect: 'none' }}
         {...(editable ? drag : {})}
       >
         <rect x={0} y={0} width={w} height={h} fill={INK.background} />
@@ -287,7 +289,7 @@ export function StateDiagram({
           while (size > FONT.min && textWidth(s.label, size) - 6 > room) size--;
           const fits = textWidth(s.label, size) - 6 <= room + 2;
           return (
-            <g key={q}>
+            <g key={q} style={onMoveState ? { touchAction: 'pinch-zoom' } : undefined}>
               <circle cx={cx} cy={cy} r={r} fill={on ? 'rgba(253, 224, 71, 0.22)' : s.colour ? `${s.colour}33` : INK.panel} stroke={stroke} strokeWidth={on ? 2.6 : 1.8} />
               {s.accepting && <circle cx={cx} cy={cy} r={r - 4} fill="none" stroke={stroke} strokeWidth={1.4} />}
               {selected === q && <circle cx={cx} cy={cy} r={r + 5} fill="none" stroke={INK.current} strokeWidth={1.5} strokeDasharray="4 3" />}
