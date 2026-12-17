@@ -25,14 +25,14 @@ import type React from 'react';
  * start a drag. `onEnd` runs after a normal release, `onCancel` after any
  * of the cancellations above, so it can undo what the drag changed.
  */
-export interface SinglePointerDragOptions<S> {
-  onStart: (e: React.PointerEvent<HTMLCanvasElement>) => S | null;
-  onMove: (e: React.PointerEvent<HTMLCanvasElement>, state: S) => void;
+export interface SinglePointerDragOptions<S, E extends Element = HTMLCanvasElement> {
+  onStart: (e: React.PointerEvent<E>) => S | null;
+  onMove: (e: React.PointerEvent<E>, state: S) => void;
   onEnd?: (state: S) => void;
   onCancel?: (state: S) => void;
 }
 
-export function useSinglePointerDrag<S>(options: SinglePointerDragOptions<S>) {
+export function useSinglePointerDrag<S, E extends Element = HTMLCanvasElement>(options: SinglePointerDragOptions<S, E>) {
   const latest = useRef(options);
   latest.current = options;
   const active = useRef<{ pointerId: number; state: S } | null>(null);
@@ -48,14 +48,14 @@ export function useSinglePointerDrag<S>(options: SinglePointerDragOptions<S>) {
     else latest.current.onEnd?.(drag.state);
   };
 
-  const lift = (e: React.PointerEvent<HTMLCanvasElement>, cancelled: boolean) => {
+  const lift = (e: React.PointerEvent<E>, cancelled: boolean) => {
     touches.current.delete(e.pointerId);
     if (touches.current.size === 0) pinching.current = false;
     finish(e.pointerId, cancelled);
   };
 
   return {
-    onPointerDown: (e: React.PointerEvent<HTMLCanvasElement>) => {
+    onPointerDown: (e: React.PointerEvent<E>) => {
       if (e.pointerType === 'touch') {
         // A primary touch is the only finger on the screen, so any contacts
         // still recorded lifted somewhere this element did not hear about.
@@ -80,13 +80,13 @@ export function useSinglePointerDrag<S>(options: SinglePointerDragOptions<S>) {
       active.current = { pointerId: e.pointerId, state };
       e.currentTarget.setPointerCapture?.(e.pointerId);
     },
-    onPointerMove: (e: React.PointerEvent<HTMLCanvasElement>) => {
+    onPointerMove: (e: React.PointerEvent<E>) => {
       const drag = active.current;
       if (drag && drag.pointerId === e.pointerId) latest.current.onMove(e, drag.state);
     },
-    onPointerUp: (e: React.PointerEvent<HTMLCanvasElement>) => lift(e, false),
-    onPointerCancel: (e: React.PointerEvent<HTMLCanvasElement>) => lift(e, true),
+    onPointerUp: (e: React.PointerEvent<E>) => lift(e, false),
+    onPointerCancel: (e: React.PointerEvent<E>) => lift(e, true),
     // Fires after every pointerup too, by which time the drag has already ended.
-    onLostPointerCapture: (e: React.PointerEvent<HTMLCanvasElement>) => lift(e, true),
+    onLostPointerCapture: (e: React.PointerEvent<E>) => lift(e, true),
   };
 }

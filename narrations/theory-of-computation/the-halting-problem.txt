@@ -1,0 +1,11 @@
+Some programs stop, and some run forever. Wouldn't it be useful to have a checker, a program that reads any other program and tells you, correctly, whether it will halt? In 1936 Alan Turing showed that no such checker can exist. This page lets you watch his argument work.
+
+In the first demo, choose a checker from the menu. Each one is a reasonable idea. Run the program for a thousand steps and see if it stopped. Look for the program repeating itself exactly. Or just read the code and say that anything with a loop in it loops. The table shows what your checker claims about each program, down the side, when it is given the text of each program, across the top. Green cells are right. Rose cells, with a cross, are wrong. Orange cells are runs that are still going, where no amount of waiting can tell.
+
+Now look at the last row, the program called D. D takes a program's text, asks the checker whether that program halts when run on itself, and then does the opposite. If the checker says halts, D loops forever. If the checker says loops, D stops. Then run D on its own text. Whatever the checker says about D, D does the other thing. Press run and see it happen: the checker is wrong, every time, whichever one you pick. And the argument never needed to know how the checker worked.
+
+The table is Cantor's diagonal argument again, with programs in place of numbers. The yellow outlined diagonal is where D is built.
+
+The second demo is a quine, a program whose output is its own text, character for character. It can't open its own file. Instead it stores half of itself in a string and prints that string twice, once in quotes and once plain. Try the near misses to see why the quotes matter.
+
+The third demo turns that trick into a tool. Write anything that uses a variable called me, and the page adds two lines that set me to the program's own text. This is Kleene's recursion theorem, from 1938: any program can be written as if it knows its own source code. Choose defy the checker, and you get the halting argument in one program that asks about itself and does the opposite.

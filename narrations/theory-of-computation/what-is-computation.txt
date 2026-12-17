@@ -1,0 +1,9 @@
+In 1928 David Hilbert and Wilhelm Ackermann asked for a mechanical method that could take any statement of logic and decide whether it is valid. They called it the Entscheidungsproblem, the decision problem. Before anyone could prove that no such method exists, someone had to say exactly what a mechanical method is. That definition is where computation as a subject begins.
+
+Start with a turnstile. It has two states, locked and open. Tap Insert a coin and the yellow state moves to open. Push, and it locks again behind you. Put in a second coin while it is open and nothing changes: the machine has no way to remember that you paid twice. Switch to the vending machine and the state is your credit so far. The double ring marks twenty pence, where a snack can be bought. These are finite automata: a fixed set of states, and one arrow to follow for each input.
+
+The second demo adds binary numbers without thinking. Look at the two digits in the column and the carry, find the one matching row in a table of eight rules, write its digit and pass on its carry. The yellow row is the rule about to be used. A clerk who knows nothing about numbers could do this, and so can a circuit.
+
+The third demo is a Turing machine, stepped by hand. It has a tape, a head shown as a yellow frame, and a state. Each step looks up one rule for the current state and the symbol under the head, then writes, moves one square and changes state. Feed it one zero one one, and after eight steps the tape reads one one zero zero: eleven plus one is twelve, and the machine never knew it was counting.
+
+In 1936 Alonzo Church, Alan Turing and Emil Post each gave a precise definition of a mechanical procedure, and Church and Turing used theirs to prove that Hilbert's problem has no solution. Gödel's incompleteness theorem of 1931 had already shown that proof has limits. The 1936 results showed that calculation has limits too.

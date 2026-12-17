@@ -2910,6 +2910,25 @@ export function CollatzConjectureIcon({ className = '', size = 32 }: IconProps) 
   );
 }
 
+export function TheoryOfComputationIcon({ className = '', size = 32 }: IconProps) {
+  // A Turing machine: a strip of tape with some cells written, and the head over one cell.
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <path d="M 1.5 17.5 H 30.5 M 1.5 25.5 H 30.5" className="stroke-teal-600/60 dark:stroke-teal-400/60" strokeWidth="1.3" strokeLinecap="round" />
+      {[7.5, 13.5, 19.5, 25.5].map((x) => (
+        <line key={x} x1={x} y1="17.5" x2={x} y2="25.5" className="stroke-teal-600/60 dark:stroke-teal-400/60" strokeWidth="1.3" />
+      ))}
+      {[3, 9, 21].map((x) => (
+        <rect key={x} x={x} y="19.5" width="3" height="4" rx="0.6" className="fill-teal-500 dark:fill-teal-300" />
+      ))}
+      <rect x="12.6" y="16.6" width="7.8" height="9.8" rx="1" className="stroke-amber-400" strokeWidth="1.8" />
+      <circle cx="16.5" cy="7" r="4.2" className="stroke-teal-500 dark:stroke-teal-300" strokeWidth="1.8" />
+      <path d="M 16.5 11.2 V 15" className="stroke-amber-400" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M 14.4 13.2 L 16.5 15.4 L 18.6 13.2" className="stroke-amber-400" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 /** Each math module's icon, keyed by registry id (see lib/modules.ts). */
 /** A 32 × 32 frame for the economics module icons */
 function Frame({ size, className, children }: IconProps & { children: React.ReactNode }) {
@@ -3166,6 +3185,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'knot-theory': KnotTheoryIcon,
   'kakeya-conjecture': KakeyaIcon,
   'collatz-conjecture': CollatzConjectureIcon,
+  'theory-of-computation': TheoryOfComputationIcon,
   'supply-and-demand': SupplyAndDemandIcon,
   'consumer-choice': ConsumerChoiceIcon,
   'firms-and-markets': FirmsAndMarketsIcon,

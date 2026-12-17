@@ -1,0 +1,9 @@
+A finite automaton is the simplest machine that reads. It has a handful of states, a start state marked by an arrow from nowhere, and some accepting states drawn with a double ring. For each state and each symbol there is one arrow to follow. Read a word one symbol at a time, and if you finish in an accepting state, the word is accepted.
+
+The first demo lets you build one. Pick a tool, then tap the diagram: add states, draw arrows, make states accepting. If you prefer the keyboard, open the transition table. Type a word and press Step, and the current state lights up yellow as each symbol is read. Below, the page lists every short word your machine accepts, so each edit shows you the language it now recognises. The even number of ones machine needs only two states, even and odd, because that is all it has to remember.
+
+The second demo divides. Is a binary numeral a multiple of three? Reading left to right, the only thing worth keeping is the remainder so far. Appending a digit doubles the number and adds the digit, so remainder r becomes two r plus the digit, mod three. Three states, r zero, r one and r two, handle numerals of any length. Change the divisor, or switch to decimal, where a table replaces the picture.
+
+The third demo shrinks machines. Minimisation starts by splitting states into accepting and rejecting, and each round splits any group whose members disagree about where some symbol leads. The colours show the groups after each round. When a round splits nothing, each colour becomes one state of the smallest machine. The six-state remainder machine for divisibility by three collapses to three states, because it was tracking remainders mod six when mod three was enough.
+
+These machines began as models of the brain, in the nerve nets of McCulloch and Pitts in 1943. Edward Moore's minimisation dates from 1956, and Michael Rabin and Dana Scott gave the modern definition in 1959.

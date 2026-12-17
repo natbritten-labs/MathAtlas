@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { COMPLEXITY_PAGES, getTotalComplexityDemos } from '@/lib/computational-complexity-config';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { ComputationalComplexityIcon } from '@/components/shared/ModuleIcons';
 import { moduleShareMetadata } from '@/lib/share/metadata';
@@ -61,7 +62,8 @@ export default function ComputationalComplexityOverview() {
         <Link href="/logic" className="text-blue-600 dark:text-blue-400 hover:underline">
           Mathematical Logic
         </Link>
-        {' '}for normal forms and Gödel, and{' '}
+        {' '}for normal forms and Gödel,{' '}
+        <ModuleLink href="/theory-of-computation">Theory of Computation</ModuleLink> for what can be computed at all, before asking what it costs, and{' '}
         <Link href="/graph-theory" className="text-teal-600 dark:text-teal-400 hover:underline">
           Graph Theory
         </Link>
