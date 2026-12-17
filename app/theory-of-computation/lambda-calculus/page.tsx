@@ -86,7 +86,7 @@ export default function LambdaCalculusPage() {
         <Proof label="Consequence: a term has at most one normal form" accent="teal">
           <p>
             Suppose M reduces to normal forms N₁ and N₂. By the theorem both reduce to a common P. But a normal form contains no redex, so the only reduction from it is the empty
-            one: N₁ = P and N₂ = P, up to renaming bound variables. So N₁ = N₂, whatever order of reduction reached them. This is why the green rows of the table agree.
+            one: N₁ = P and N₂ = P, up to renaming bound variables. So N₁ = N₂, whatever order of reduction reached them. This is why, wherever both orders finish in the table, they reach the same term.
           </p>
         </Proof>
         <p className="text-sm leading-relaxed text-muted-foreground">

@@ -85,7 +85,7 @@ export default function GrammarsAndStacksPage() {
           <p>
             A compiler’s parser builds the parse tree of a program. CYK works for any context-free grammar but its n³ time is too slow for long programs, so compilers restrict the
             grammar to classes such as LR (Knuth, 1965) and LL that parse in linear time with a stack, often generated automatically by tools such as yacc (Stephen Johnson, Bell Labs,
-            1970s). The stack in those parsers is the stack of the next demo.
+            1970s). The stack in those parsers is the stack of the pushdown automaton below.
           </p>
         </DeepDive>
       </section>
