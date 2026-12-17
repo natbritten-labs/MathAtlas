@@ -91,6 +91,13 @@ export function AssociativityDemo() {
         same set and it has {ways === 1 ? 'only one line' : `only ${ways} ways`}. Try {arrays === 2 ? '2' : '4'}-way with the same capacity.
       </>
     );
+  else if (ways < arrays)
+    callout = (
+      <>
+        Hit rate {rate}%: {arrays} arrays still compete for {ways} ways per set. LRU and FIFO always evict the block that is about to be needed and miss every time; random
+        replacement sometimes keeps it by luck, so a few reads hit. Try {arrays === 2 ? '2' : '4'}-way with the same capacity.
+      </>
+    );
   else
     callout = (
       <>

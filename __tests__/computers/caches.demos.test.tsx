@@ -44,6 +44,12 @@ describe('Caches demos', () => {
     fireEvent.click(screen.getByText('a, b and c'));
     fireEvent.click(screen.getByText('Run to the end'));
     expect(container.textContent).toMatch(/Hit rate 0%/);
+    // Three arrays in two ways with random replacement: some hits, but the blocks do not "live
+    // side by side", and the callout must say why the hits happen.
+    fireEvent.click(screen.getByText('Random'));
+    fireEvent.click(screen.getByText('Run to the end'));
+    expect(container.textContent).toMatch(/Hit rate 22%: 3 arrays still compete for 2 ways per set/);
+    expect(container.textContent).not.toMatch(/live side by side/);
     exerciseDemo(container);
     unmount();
   });
