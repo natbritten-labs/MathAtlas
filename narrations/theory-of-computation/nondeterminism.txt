@@ -1,0 +1,9 @@
+A nondeterministic automaton is allowed to hesitate. One state may have two arrows on the same symbol, or none at all, and epsilon arrows let it move without reading anything. It accepts a word if some way of making the choices ends in an accepting state. It is as if the machine always guesses right.
+
+You do not need luck to run one. The first demo tracks every state the machine could be in at once, lit in yellow. Take the machine for the third symbol from the end is a one. State q zero loops on everything, and every time it reads a one it also starts a guess that this one is third from the end. Step through a word and watch guesses appear, march along through q one and q two, and either reach the accepting q three at exactly the right moment or fall off the end.
+
+Those sets of live states are the key to the second demo, the subset construction of Michael Rabin and Dana Scott from 1959. Each set becomes one state of an ordinary deterministic machine. Start with the set the machine begins in, call it A, and work out where it goes on each symbol. Any new set gets the next letter. The legend shows which original states each letter stands for. Orange states are found but not yet processed. When nothing new appears, you have a deterministic machine that accepts exactly the same words.
+
+The catch is size. A machine with n states has two to the n subsets. The third demo measures this for the n-th symbol from the end is a one. The nondeterministic machine, in teal, needs n plus one states. The deterministic one, in violet, needs two to the n, and minimising it removes none: the bars double with every step. The proof is short. Two different words of length n differ somewhere, and adding a few more symbols moves that place to n from the end, so the machine must keep all of them apart.
+
+Rabin and Scott shared the 1976 Turing Award for this idea of nondeterminism.

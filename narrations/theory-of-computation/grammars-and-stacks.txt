@@ -1,0 +1,9 @@
+A grammar builds words instead of checking them. Start with the symbol S and keep replacing capital letters using the rules until only ordinary letters are left. The rule S becomes a S b, or nothing, produces a b, a a b b, and so on: exactly a to the n, b to the n, the language no finite automaton can recognise. Noam Chomsky introduced grammars like this in 1956 to describe the structure of sentences. Today they define the syntax of programming languages.
+
+The first demo lets you type a grammar. The page lists the shortest words it generates, and checks any word with the C Y K algorithm. The triangular table builds up from the bottom: the bottom row says what can produce each single letter, each row above handles longer stretches, and the word is in the language when the top cell contains the start symbol, outlined in emerald. Below it is the derivation, step by step.
+
+The second demo is about ambiguity. With the flat grammar for arithmetic, one plus two times three has two parse trees. Read each tree as a calculation. One does the addition first and gives nine; the other does the multiplication first and gives seven. A programming language cannot allow that, so its grammar is layered: sums are made of terms, and terms of factors. Switch to that grammar and one tree remains.
+
+The third demo is a pushdown automaton: a finite automaton with a stack. For a to the n, b to the n it pushes an X for every a and pops one for every b. Step along the run and watch the violet stack grow and shrink. The w w reversed machine has to guess where the middle of the word is, and here guessing really adds power: no machine without guessing can do it.
+
+Last comes the Chomsky hierarchy. Regular languages sit inside context free ones, which sit inside context sensitive ones, inside the languages Turing machines recognise. Each step up gives the machine more memory.
