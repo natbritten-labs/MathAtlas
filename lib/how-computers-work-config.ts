@@ -23,7 +23,7 @@ export const HOW_COMPUTERS_WORK_PAGES: LessonInfo[] = [
     title: 'Switches and Transistors',
     shortTitle: 'Switches',
     description:
-      'Switches in series and in parallel compute AND and OR, as Shannon showed in 1937. Then CMOS: NOT, NAND and NOR built from transistors, with the current lighting the pull-up and pull-down networks',
+      'Switches in series and in parallel compute AND and OR, as Shannon showed in 1937. Then CMOS: NOT, NAND and NOR built from transistors with their pull-up and pull-down paths lit, and a whole formula turned into one transistor network',
     demoCount: 3,
   },
   {
@@ -47,7 +47,7 @@ export const HOW_COMPUTERS_WORK_PAGES: LessonInfo[] = [
     title: 'Adding with Gates',
     shortTitle: 'Adding',
     description:
-      'Half adders, full adders and the ripple-carry adder, with the carry crawling through the gates in real time. Then carry lookahead, and the delay measured as the adder grows: linear against logarithmic',
+      'Half adders, full adders and the ripple-carry adder, with the carry crawling through the gates in slow motion. Then carry lookahead, and the delay measured as the adder grows: linear against logarithmic',
     demoCount: 3,
   },
   {
