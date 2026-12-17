@@ -66,7 +66,7 @@ const GROWTH: Record<string, string> = {
   increment: 'grow in step with n: the head runs to the right end and back once, about 2n steps. Linear time.',
   addition: 'grow in step with n: one pass to the right and one step back. Linear time.',
   palindrome: 'grow like n²: each round trip crosses the whole remaining word to compare two symbols, and there are about n/2 round trips. Quadratic time.',
-  copy: 'grow like n²: every 1 is carried across the whole tape on its own journey. Quadratic time.',
+  copy: 'grow like n²: every 1 is carried across the whole tape on its own. Quadratic time.',
 };
 
 export function SpaceTimeDemo() {
