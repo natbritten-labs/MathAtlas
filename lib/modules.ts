@@ -89,6 +89,7 @@ import { DIOPHANTINE_PAGES } from './diophantine-approximation-config';
 import { SKOLEM_PAGES } from './skolem-problem-config';
 import { KNOT_THEORY_PAGES } from './knot-theory-config';
 import { KAKEYA_CONJECTURE_PAGES } from './kakeya-conjecture-config';
+import { COLLATZ_CONJECTURE_PAGES } from './collatz-conjecture-config';
 
 /**
  * The math module registry: the single source of truth for which modules
@@ -1757,6 +1758,25 @@ export const MATH_MODULES = [
       'From Kakeya (1917) and Besicovitch to Fefferman, Wolff, Bourgain, Dvir and the 2025 Wang\u2013Zahl proof, with a dated status board',
     ],
     pages: KAKEYA_CONJECTURE_PAGES,
+  },
+  {
+    id: 'collatz-conjecture',
+    title: 'The Collatz Conjecture',
+    description: 'Halve it if even, triple it and add one if odd: does every start reach 1? Hailstone flights and records, the tree of all numbers, the 3/4 heuristic, Terras\u2019s parity vectors, the hunt for cycles, computer verification, other rules, FRACTRAN and undecidability, 2-adic and complex extensions, Tao\u2019s almost-all theorem, Benford\u2019s law, busy beavers and where it stands',
+    longDescription:
+      'Type any number and fly its hailstone orbit in exact BigInt arithmetic, recompute the delay and peak records against the OEIS tables, grow the tree of every number that reaches 1 and draw the Collatz coral, '
+      + 'set random walks against real orbits and predicted stopping times against the data, check Terras\u2019s theorem that every parity pattern occurs exactly once, chase cycles through the continued fraction of log\u2082 3, '
+      + 'run a chunked verifier with residue sieves and time it, find the cycles of 5n + 1 and 3n \u2212 1, run Conway\u2019s PRIMEGAME, follow the map through negative and 2-adic integers to the Collatz fractal, '
+      + 'test Tao\u2019s almost-all theorem on real orbits, measure Benford\u2019s law in leading digits, run busy beaver machines and Antihydra, and read a dated status board for December 2026.',
+    accentColor: 'blue',
+    features: [
+      'Hailstone orbits of numbers with hundreds of digits, computed exactly in BigInt',
+      'Delay and peak records recomputed live in the browser and checked against the OEIS',
+      'Terras\u2019s parity-vector bijection, the cycle bounds and the continued fraction of log\u2082 3, all computed',
+      'A live verifier with residue-class sieves, 5n + 1, 3n \u2212 1, FRACTRAN and the Collatz fractal',
+      'From Collatz (1937) through Terras, Conway, Lagarias and Tao to the busy beaver cryptids, with a dated status board',
+    ],
+    pages: COLLATZ_CONJECTURE_PAGES,
   },
 ] as const satisfies readonly MathModule[];
 

@@ -1,0 +1,11 @@
+Every whole number below two to the seventy-one, about two point four billion trillion, is known to reach one. David Barina's project finished that check in January 2025, running on supercomputers across Europe. It did not run that many orbits all the way down. This lesson shows the three tricks that make such a check possible, and lets your own browser try them.
+
+The first trick is order. If you check starts from the bottom up, you can stop each orbit the moment it drops below where it began, because everything smaller is already done. An even number drops after one step.
+
+The second trick is the sieve in the first demo. The first k steps of any number depend only on its last k binary digits. So a whole residue class modulo two to the k can be shown to drop at once, without running any of its members. Slide k up and watch the grid: cyan numbers are skipped by this sieve, violet ones by a second sieve, and only the orange ones are ever run. That second sieve is the third trick. A number of the form three t plus two is the next step after two t plus one, a smaller start, so it is already covered. With a sieve of two to the sixteen classes and the mod three sieve, about two numbers in a hundred need any work at all.
+
+The second demo is a verifier running in your browser. Measure all three methods on the same numbers: running every orbit to one in rose, stopping at the first drop in blue, and adding the sieves in emerald. The speeds are timed on your device, and the sieved version is many times faster.
+
+The last demo puts this beside fifty years of published records, in amber, from Dunn's check in 1973 to Barina's in 2025. Measure your browser and pick a target to see how many years it would need on its own.
+
+In February 2026 Vigleik Angeltveit posted a preprint with a faster algorithm, which builds the sieve one binary digit at a time. He estimates that resources like Barina's could reach two to the seventy-seven. That is still a projection; the checked bound remains two to the seventy-one. And no check, however far, can prove the conjecture.

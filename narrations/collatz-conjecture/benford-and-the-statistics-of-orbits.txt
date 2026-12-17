@@ -1,0 +1,9 @@
+A Collatz orbit is completely determined by its start. Yet its statistics look as if someone were flipping coins.
+
+The first demo counts the leading digits of every value in an orbit. The blue bars are the orbit; the pink circles are Benford's law, which says a number starts with the digit one about thirty per cent of the time and with nine under five per cent of the time. Type a number with a few hundred digits and the bars sit on the circles, and a chi-squared test cannot tell them apart. Type a small number and there are too few values to say anything.
+
+Why Benford? The second demo places each value on a circle, at an angle given by its logarithm, base ten, ignoring the whole-number part. The arc for the digit one takes up thirty per cent of the circle, so Benford's law holds exactly when the points spread evenly. Each step of an orbit turns the point by the logarithm of three halves or of one half, and neither turn is a ratio of two whole numbers, so the points never settle into a repeating pattern. Powers of two spread evenly for the same reason. The whole numbers one, two, three, and so on, do not: they crowd towards the top of each decade. In 2006 Jeffrey Lagarias and Kannan Soundararajan proved that, for most starting values, the first N steps of an orbit are close to Benford. Their bound is honest but weak: it only says something once N passes about sixty-nine billion.
+
+The third demo times orbits. It runs random starts all the way to one and measures how far each total stopping time is from six point nine five times the natural log of n. The blue histogram is the data. The pink curve is the prediction of a random walk that multiplies by three halves or one half with equal chance. Its spread, about ten times the square root of log n, matches the data closely for large starts.
+
+All of this describes most orbits. None of it rules out a single orbit that climbs forever.
