@@ -109,8 +109,8 @@ describe('validation and loops', () => {
     const c = rippleCarryAdder(64);
     const t0 = Date.now();
     const sim = new LogicSim(c);
-    sim.apply({ ...busValue('A', 64, (1n << 64n) - 1n), ...busValue('B', 64, 1), Cin: 0 });
-    expect(readBus((id) => sim.get(id), 'S', 64)).toBe(0n);
+    sim.apply({ ...busValue('A', 64, (BigInt(1) << BigInt(64)) - BigInt(1)), ...busValue('B', 64, 1), Cin: 0 });
+    expect(readBus((id) => sim.get(id), 'S', 64)).toBe(BigInt(0));
     expect(sim.get('Cout')).toBe(1);
     expect(Date.now() - t0).toBeLessThan(2000);
   });
@@ -167,27 +167,27 @@ describe('adders', () => {
       return BigInt(seed);
     };
     for (let k = 0; k < 300; k++) {
-      const a = (rand() << 16n) ^ rand();
-      const b = (rand() << 16n) ^ rand();
+      const a = (rand() << BigInt(16)) ^ rand();
+      const b = (rand() << BigInt(16)) ^ rand();
       const cin = (k & 1) as 0 | 1;
       const ins = { ...busValue('A', 32, a), ...busValue('B', 32, b), Cin: cin };
       const total = BigInt.asUintN(32, a) + BigInt.asUintN(32, b) + BigInt(cin);
       const v1 = evaluate(rc32, ins);
       const v2 = evaluate(la32, ins);
-      expect(readBus((id) => v1.get(id)!, 'S', 32)).toBe(total & 0xffffffffn);
-      expect(readBus((id) => v2.get(id)!, 'S', 32)).toBe(total & 0xffffffffn);
-      expect(v2.get('Cout')).toBe(Number(total >> 32n));
+      expect(readBus((id) => v1.get(id)!, 'S', 32)).toBe(total & BigInt(0xffffffff));
+      expect(readBus((id) => v2.get(id)!, 'S', 32)).toBe(total & BigInt(0xffffffff));
+      expect(v2.get('Cout')).toBe(Number(total >> BigInt(32)));
     }
   });
 
   it('ripple delay grows linearly and lookahead delay logarithmically', () => {
     const worst = (n: number): [[bigint, bigint, 0 | 1], [bigint, bigint, 0 | 1]] => [
-      [(1n << BigInt(n)) - 1n, 0n, 0],
-      [(1n << BigInt(n)) - 1n, 0n, 1],
+      [(BigInt(1) << BigInt(n)) - BigInt(1), BigInt(0), 0],
+      [(BigInt(1) << BigInt(n)) - BigInt(1), BigInt(0), 1],
     ];
     const ripple = [4, 8, 16, 32].map((n) => adderSettleTime(rippleCarryAdder(n), n, ...worst(n)));
     const look = [4, 8, 16, 32].map((n) => adderSettleTime(carryLookaheadAdder(n), n, ...worst(n)));
-    for (const r of [...ripple, ...look]) expect(r.sum).toBe(0n);
+    for (const r of [...ripple, ...look]) expect(r.sum).toBe(BigInt(0));
     // Ripple: two gate delays per bit.
     expect(ripple[1].time - ripple[0].time).toBe(8);
     expect(ripple[3].time - ripple[2].time).toBe(32);
@@ -324,10 +324,10 @@ describe('memory from feedback', () => {
     resetState(sim, ['q0', 'q1', 'q2', 'q3']);
     sim.apply({ ...busValue('D', 4, 9), LD: 1, CLK: 0 });
     sim.apply({ CLK: 1 });
-    expect(readBus((id) => sim.get(id), 'Q', 4)).toBe(9n);
+    expect(readBus((id) => sim.get(id), 'Q', 4)).toBe(BigInt(9));
     sim.apply({ ...busValue('D', 4, 5), LD: 0, CLK: 0 });
     sim.apply({ CLK: 1 });
-    expect(readBus((id) => sim.get(id), 'Q', 4)).toBe(9n);
+    expect(readBus((id) => sim.get(id), 'Q', 4)).toBe(BigInt(9));
   });
 });
 

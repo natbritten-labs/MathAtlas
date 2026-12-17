@@ -6,7 +6,7 @@ describe('adder transitions', () => {
   it('records the carry crawling through a ripple adder', () => {
     const n = 4;
     const tr = adderTransition(rippleCarryAdder(n), n, ...worstCase(n));
-    expect(tr.sum).toBe(0n);
+    expect(tr.sum).toBe(BigInt(0));
     expect(tr.carry).toBe(1);
     // Two gate delays per bit: an AND and an OR.
     expect(tr.settle).toBe(2 * n);
@@ -20,8 +20,8 @@ describe('adder transitions', () => {
   it('shows glitches: a sum bit that changes more than once', () => {
     // 0 + 0 → 0111 + 0001: S1 and S2 go to 1 as soon as their XORs see the new bits, then back to 0
     // when the carry arrives.
-    const tr = adderTransition(rippleCarryAdder(4), 4, [0n, 0n, 0], [0b0111n, 0b0001n, 0]);
-    expect(tr.sum).toBe(0b1000n);
+    const tr = adderTransition(rippleCarryAdder(4), 4, [BigInt(0), BigInt(0), 0], [BigInt(0b0111), BigInt(0b0001), 0]);
+    expect(tr.sum).toBe(BigInt(0b1000));
     expect(tr.changes.S1).toBe(2);
     expect(tr.changes.S2).toBe(2);
     // The worst case has no glitches: every sum bit falls once, as the carry reaches it.
@@ -38,7 +38,7 @@ describe('adder transitions', () => {
         const r = adderTransition(buildAdder('ripple', n), n, a, b);
         const l = adderTransition(buildAdder('lookahead', n), n, a, b);
         expect(r.sum).toBe(l.sum);
-        expect(r.sum).toBe((b[0] + b[1]) & ((1n << BigInt(n)) - 1n));
+        expect(r.sum).toBe((b[0] + b[1]) & ((BigInt(1) << BigInt(n)) - BigInt(1)));
       }
     }
   });

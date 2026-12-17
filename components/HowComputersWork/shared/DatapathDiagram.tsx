@@ -164,6 +164,7 @@ export function DatapathDiagram({
 export function DatapathValues({ record }: { record: StepRecord | null }) {
   if (!record || !record.decoded) return <p className="text-xs text-muted-foreground">Step to fetch the first instruction.</p>;
   const r = record;
+  const decoded = record.decoded;
   const c = r.control!;
   const hx = (v: number) => `0x${(v >>> 0).toString(16)}`;
   const rows: [string, string][] = [
@@ -171,7 +172,7 @@ export function DatapathValues({ record }: { record: StepRecord | null }) {
     ['instruction', `0x${(r.word >>> 0).toString(16).padStart(8, '0')}`],
   ];
   if (c.ImmSel !== '-') rows.push([`immediate (${c.ImmSel}-type)`, String(r.imm)]);
-  if (r.decoded.def.cls !== 'system') {
+  if (decoded.def.cls !== 'system') {
     rows.push(['ALU A', `${r.aluA} (${c.ASel === 'rs1' ? 'rs1' : c.ASel === 'pc' ? 'PC' : 'zero'})`]);
     rows.push(['ALU B', `${r.aluB} (${c.BSel === 'rs2' ? 'rs2' : 'immediate'})`]);
     rows.push([`ALU ${r.aluOp}`, String(r.aluResult)]);

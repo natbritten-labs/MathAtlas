@@ -19,7 +19,6 @@ import { alu } from './alu';
 import { decode, disassemble, type Decoded } from './riscv-isa';
 
 export type Stage = 'IF' | 'ID' | 'EX' | 'MEM' | 'WB';
-export const STAGES: readonly Stage[] = ['IF', 'ID', 'EX', 'MEM', 'WB'];
 
 interface Slot {
   /** Sequence number of the fetched instruction (its row in the diagram). */
@@ -49,7 +48,7 @@ export interface CycleRecord {
   committed: number | null;
 }
 
-export interface FetchedInstr {
+interface FetchedInstr {
   seq: number;
   pc: number;
   text: string;

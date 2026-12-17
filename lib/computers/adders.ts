@@ -63,8 +63,8 @@ export const buildAdder = (kind: AdderKind, n: number) => (kind === 'ripple' ? r
  * carry has to travel through every bit.
  */
 export const worstCase = (n: number): [Operands, Operands] => [
-  [(1n << BigInt(n)) - 1n, 0n, 0],
-  [(1n << BigInt(n)) - 1n, 0n, 1],
+  [(BigInt(1) << BigInt(n)) - BigInt(1), BigInt(0), 0],
+  [(BigInt(1) << BigInt(n)) - BigInt(1), BigInt(0), 1],
 ];
 
 /** A small seeded generator (mulberry32), so random operands are the same on every load. */
@@ -81,8 +81,8 @@ export function seeded(seed: number) {
 
 export function randomOperands(n: number, rand: () => number): Operands {
   const word = () => {
-    let v = 0n;
-    for (let i = 0; i < n; i++) if (rand() < 0.5) v |= 1n << BigInt(i);
+    let v = BigInt(0);
+    for (let i = 0; i < n; i++) if (rand() < 0.5) v |= BigInt(1) << BigInt(i);
     return v;
   };
   return [word(), word(), 0];

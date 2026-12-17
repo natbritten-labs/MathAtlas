@@ -13,7 +13,7 @@ export function columnCarries(a: bigint, b: bigint, cin: 0 | 1, bits: number): (
   const carries: (0 | 1)[] = [cin];
   let c = cin as number;
   for (let i = 0; i < bits; i++) {
-    const s = Number((a >> BigInt(i)) & 1n) + Number((b >> BigInt(i)) & 1n) + c;
+    const s = Number((a >> BigInt(i)) & BigInt(1)) + Number((b >> BigInt(i)) & BigInt(1)) + c;
     c = s >> 1;
     carries.push(c as 0 | 1);
   }
@@ -34,10 +34,10 @@ export interface OverflowRule {
 
 /** Both forms of the signed overflow rule for the addition the adder actually performs. */
 export function overflowRule(a: bigint, adderB: bigint, cin: 0 | 1, bits: number): OverflowRule {
-  const m = (1n << BigInt(bits)) - 1n;
+  const m = (BigInt(1) << BigInt(bits)) - BigInt(1);
   const top = BigInt(bits - 1);
   const sum = (a + adderB + BigInt(cin)) & m;
-  const sign = (v: bigint) => Number((v >> top) & 1n) as 0 | 1;
+  const sign = (v: bigint) => Number((v >> top) & BigInt(1)) as 0 | 1;
   const carries = columnCarries(a & m, adderB & m, cin, bits);
   const signA = sign(a & m);
   const signB = sign(adderB & m);

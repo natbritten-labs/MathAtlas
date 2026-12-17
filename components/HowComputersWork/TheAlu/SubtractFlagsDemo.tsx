@@ -25,7 +25,7 @@ const PRESETS: Record<string, { bits: Bits; op: Op; a: number; b: number; label:
   zero: { bits: 4, op: 'SUB', a: 6, b: 6, label: '6 − 6' },
 };
 
-const mask = (bits: number) => (1n << BigInt(bits)) - 1n;
+const mask = (bits: number) => (BigInt(1) << BigInt(bits)) - BigInt(1);
 
 function Flag({ name, on, text }: { name: string; on: boolean; text: string }) {
   return (
@@ -46,8 +46,8 @@ function Flag({ name, on, text }: { name: string; on: boolean; text: string }) {
 export function SubtractFlagsDemo() {
   const [bits, setBits] = useState<Bits>(8);
   const [op, setOp] = useState<Op>('ADD');
-  const [a, setA] = useState(BigInt.asUintN(8, 100n));
-  const [b, setB] = useState(BigInt.asUintN(8, 50n));
+  const [a, setA] = useState(BigInt.asUintN(8, BigInt(100)));
+  const [b, setB] = useState(BigInt.asUintN(8, BigInt(50)));
   const r = alu(op, a, b, bits);
   const adderB = r.adderB!;
   const cin = r.carryIn!;
@@ -60,7 +60,7 @@ export function SubtractFlagsDemo() {
   const trueUnsigned = op === 'ADD' ? Number(a + b) : Number(a) - Number(b);
   const sym = op === 'ADD' ? '+' : '−';
   const { Z, N, C, V } = r.flags;
-  const flip = (v: bigint, i: number) => v ^ (1n << BigInt(bits - 1 - i));
+  const flip = (v: bigint, i: number) => v ^ (BigInt(1) << BigInt(bits - 1 - i));
 
   const cols = Array.from({ length: bits }, (_, k) => bits - 1 - k);
   const row = (v: bigint) => bitsOf(v, bits);

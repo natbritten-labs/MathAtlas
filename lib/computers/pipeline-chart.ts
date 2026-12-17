@@ -5,7 +5,7 @@
  */
 import type { PipelineState, Stage } from './pipeline';
 
-export interface ChartCell {
+interface ChartCell {
   stage: Stage;
   /** Held in ID by a stall this cycle. */
   stalled: boolean;

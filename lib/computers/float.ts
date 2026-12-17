@@ -16,10 +16,8 @@ export interface FloatFormat {
 export const BINARY16: FloatFormat = { name: 'binary16', expBits: 5, fracBits: 10 };
 export const BINARY32: FloatFormat = { name: 'binary32', expBits: 8, fracBits: 23 };
 export const BINARY64: FloatFormat = { name: 'binary64', expBits: 11, fracBits: 52 };
-export const FORMATS = [BINARY16, BINARY32, BINARY64] as const;
 
 export type RoundingMode = 'nearest-even' | 'toward-zero' | 'up' | 'down';
-export const ROUNDING_MODES: readonly RoundingMode[] = ['nearest-even', 'toward-zero', 'up', 'down'];
 
 export const totalBits = (f: FloatFormat) => 1 + f.expBits + f.fracBits;
 export const bias = (f: FloatFormat) => (1 << (f.expBits - 1)) - 1;
@@ -36,16 +34,16 @@ export type Real = { kind: 'finite'; negative: boolean; value: Rational } | { ki
 
 const gcd = (a: bigint, b: bigint): bigint => {
   while (b) [a, b] = [b, a % b];
-  return a < 0n ? -a : a;
+  return a < BigInt(0) ? -a : a;
 };
 
 export function reduce(r: Rational): Rational {
-  if (r.num === 0n) return { num: 0n, den: 1n };
+  if (r.num === BigInt(0)) return { num: BigInt(0), den: BigInt(1) };
   const g = gcd(r.num, r.den);
   return { num: r.num / g, den: r.den / g };
 }
 
-const bitLength = (n: bigint) => (n === 0n ? 0 : n.toString(2).length);
+const bitLength = (n: bigint) => (n === BigInt(0) ? 0 : n.toString(2).length);
 
 /** floor(log2(num/den)) for a positive rational. */
 function floorLog2(r: Rational): number {
@@ -73,19 +71,19 @@ export interface Decoded {
 /** Split a bit pattern into its fields and its exact value. */
 export function decodeBits(bits: bigint, f: FloatFormat): Decoded {
   const b = BigInt.asUintN(totalBits(f), bits);
-  const fraction = b & ((1n << BigInt(f.fracBits)) - 1n);
+  const fraction = b & ((BigInt(1) << BigInt(f.fracBits)) - BigInt(1));
   const exponent = Number((b >> BigInt(f.fracBits)) & BigInt(maxBiased(f)));
   const sign = Number(b >> BigInt(f.expBits + f.fracBits)) as 0 | 1;
   const bs = bias(f);
-  if (exponent === maxBiased(f)) return { sign, exponent, fraction, kind: fraction === 0n ? 'infinity' : 'nan', unbiased: exponent - bs, value: null };
+  if (exponent === maxBiased(f)) return { sign, exponent, fraction, kind: fraction === BigInt(0) ? 'infinity' : 'nan', unbiased: exponent - bs, value: null };
   if (exponent === 0) {
     const E = 1 - bs;
-    const value = reduce(scale({ num: fraction, den: 1n }, E - f.fracBits));
-    return { sign, exponent, fraction, kind: fraction === 0n ? 'zero' : 'subnormal', unbiased: E, value };
+    const value = reduce(scale({ num: fraction, den: BigInt(1) }, E - f.fracBits));
+    return { sign, exponent, fraction, kind: fraction === BigInt(0) ? 'zero' : 'subnormal', unbiased: E, value };
   }
   const E = exponent - bs;
-  const sig = (1n << BigInt(f.fracBits)) | fraction;
-  return { sign, exponent, fraction, kind: 'normal', unbiased: E, value: reduce(scale({ num: sig, den: 1n }, E - f.fracBits)) };
+  const sig = (BigInt(1) << BigInt(f.fracBits)) | fraction;
+  return { sign, exponent, fraction, kind: 'normal', unbiased: E, value: reduce(scale({ num: sig, den: BigInt(1) }, E - f.fracBits)) };
 }
 
 /** r × 2^k. */
@@ -98,10 +96,10 @@ export function composeBits(sign: 0 | 1, exponent: number, fraction: bigint, f: 
   return (BigInt(sign) << BigInt(f.expBits + f.fracBits)) | (BigInt(exponent) << BigInt(f.fracBits)) | fraction;
 }
 
-export const infinityBits = (negative: boolean, f: FloatFormat) => composeBits(negative ? 1 : 0, maxBiased(f), 0n, f);
+export const infinityBits = (negative: boolean, f: FloatFormat) => composeBits(negative ? 1 : 0, maxBiased(f), BigInt(0), f);
 /** The canonical quiet NaN (top fraction bit set). */
-export const nanBits = (f: FloatFormat) => composeBits(0, maxBiased(f), 1n << BigInt(f.fracBits - 1), f);
-export const maxFiniteBits = (negative: boolean, f: FloatFormat) => composeBits(negative ? 1 : 0, maxBiased(f) - 1, (1n << BigInt(f.fracBits)) - 1n, f);
+export const nanBits = (f: FloatFormat) => composeBits(0, maxBiased(f), BigInt(1) << BigInt(f.fracBits - 1), f);
+export const maxFiniteBits = (negative: boolean, f: FloatFormat) => composeBits(negative ? 1 : 0, maxBiased(f) - 1, (BigInt(1) << BigInt(f.fracBits)) - BigInt(1), f);
 
 /**
  * Round an exact real to the nearest representable value in the format, by the given mode,
@@ -113,7 +111,7 @@ export function encodeReal(x: Real, f: FloatFormat, mode: RoundingMode = 'neares
   if (x.kind === 'infinity') return infinityBits(x.negative, f);
   const sign: 0 | 1 = x.negative ? 1 : 0;
   const v = x.value;
-  if (v.num === 0n) return composeBits(sign, 0, 0n, f);
+  if (v.num === BigInt(0)) return composeBits(sign, 0, BigInt(0), f);
   const bs = bias(f);
   const emin = 1 - bs;
   const emax = bs;
@@ -123,12 +121,12 @@ export function encodeReal(x: Real, f: FloatFormat, mode: RoundingMode = 'neares
   const scaled = scale(v, shift);
   let M = scaled.num / scaled.den;
   const rem = scaled.num - M * scaled.den; // remainder / den is the fraction left over
-  if (rem !== 0n) {
-    const twice = 2n * rem;
+  if (rem !== BigInt(0)) {
+    const twice = BigInt(2) * rem;
     let up: boolean;
     switch (mode) {
       case 'nearest-even':
-        up = twice > scaled.den || (twice === scaled.den && (M & 1n) === 1n);
+        up = twice > scaled.den || (twice === scaled.den && (M & BigInt(1)) === BigInt(1));
         break;
       case 'toward-zero':
         up = false;
@@ -140,10 +138,10 @@ export function encodeReal(x: Real, f: FloatFormat, mode: RoundingMode = 'neares
         up = x.negative;
         break;
     }
-    if (up) M += 1n;
+    if (up) M += BigInt(1);
   }
-  const hidden = 1n << BigInt(f.fracBits);
-  if (M === hidden << 1n) {
+  const hidden = BigInt(1) << BigInt(f.fracBits);
+  if (M === hidden << BigInt(1)) {
     M = hidden;
     E += 1;
   }
@@ -171,13 +169,13 @@ export function numberToBits64(x: number): bigint {
   return view.getBigUint64(0);
 }
 
-export function bits64ToNumber(b: bigint): number {
+function bits64ToNumber(b: bigint): number {
   view.setBigUint64(0, BigInt.asUintN(64, b));
   return view.getFloat64(0);
 }
 
 /** A JavaScript number as an exact real. */
-export const numberToReal = (x: number): Real => bitsToReal(numberToBits64(x), BINARY64);
+const numberToReal = (x: number): Real => bitsToReal(numberToBits64(x), BINARY64);
 
 /** Encode a JavaScript number in a format (NaN becomes the canonical quiet NaN). */
 export const encodeNumber = (x: number, f: FloatFormat, mode: RoundingMode = 'nearest-even') =>
@@ -201,7 +199,7 @@ export function parseReal(text: string): Real | null {
   const frac = /^([+-]?)(\d+)\s*\/\s*(\d+)$/.exec(t);
   if (frac) {
     const den = BigInt(frac[3]);
-    if (den === 0n) return null;
+    if (den === BigInt(0)) return null;
     return { kind: 'finite', negative: frac[1] === '-', value: reduce({ num: BigInt(frac[2]), den }) };
   }
   const m = /^([+-]?)(\d*)(?:\.(\d*))?(?:e([+-]?\d+))?$/.exec(t);
@@ -210,11 +208,11 @@ export function parseReal(text: string): Real | null {
   let exp10 = (m[4] ? parseInt(m[4], 10) : 0) - (m[3] ?? '').length;
   if (!Number.isFinite(exp10) || Math.abs(exp10) > MAX_DECIMAL_EXPONENT) {
     // Far beyond any format: round to an extreme rather than build an enormous number.
-    if (/^0*$/.test(digits)) return { kind: 'finite', negative: m[1] === '-', value: { num: 0n, den: 1n } };
+    if (/^0*$/.test(digits)) return { kind: 'finite', negative: m[1] === '-', value: { num: BigInt(0), den: BigInt(1) } };
     exp10 = Math.sign(exp10) * MAX_DECIMAL_EXPONENT;
   }
   const n = BigInt(digits || '0');
-  const value = exp10 >= 0 ? { num: n * 10n ** BigInt(exp10), den: 1n } : { num: n, den: 10n ** BigInt(-exp10) };
+  const value = exp10 >= 0 ? { num: n * BigInt(10) ** BigInt(exp10), den: BigInt(1) } : { num: n, den: BigInt(10) ** BigInt(-exp10) };
   return { kind: 'finite', negative: m[1] === '-', value: reduce(value) };
 }
 
@@ -233,18 +231,18 @@ export function exactDecimal(bits: bigint, f: FloatFormat, maxDigits = 120): str
 export function rationalToDecimal(v: Rational, maxDigits = 120): string {
   const intPart = v.num / v.den;
   let rem = v.num % v.den;
-  if (rem === 0n) return intPart.toString();
+  if (rem === BigInt(0)) return intPart.toString();
   let digits = '';
-  let significant = intPart === 0n ? 0 : intPart.toString().length;
-  let started = intPart !== 0n;
-  while (rem !== 0n) {
-    rem *= 10n;
+  let significant = intPart === BigInt(0) ? 0 : intPart.toString().length;
+  let started = intPart !== BigInt(0);
+  while (rem !== BigInt(0)) {
+    rem *= BigInt(10);
     const d = rem / v.den;
     rem %= v.den;
     digits += d.toString();
-    if (d !== 0n) started = true;
+    if (d !== BigInt(0)) started = true;
     if (started) significant++;
-    if (significant >= maxDigits && rem !== 0n) return `${intPart}.${digits}…`;
+    if (significant >= maxDigits && rem !== BigInt(0)) return `${intPart}.${digits}…`;
     if (digits.length > 4000) return `${intPart}.${digits}…`;
   }
   return `${intPart}.${digits}`;
@@ -255,7 +253,7 @@ export function ulp(bits: bigint, f: FloatFormat): Rational | null {
   const d = decodeBits(bits, f);
   if (d.kind === 'nan' || d.kind === 'infinity') return null;
   const E = d.kind === 'normal' ? d.unbiased : 1 - bias(f);
-  return scale({ num: 1n, den: 1n }, E - f.fracBits);
+  return scale({ num: BigInt(1), den: BigInt(1) }, E - f.fracBits);
 }
 
 /** The next representable value towards +∞. */
@@ -263,8 +261,8 @@ export function nextUp(bits: bigint, f: FloatFormat): bigint {
   const d = decodeBits(bits, f);
   if (d.kind === 'nan') return bits;
   if (d.kind === 'infinity') return d.sign ? maxFiniteBits(true, f) : bits;
-  if (d.kind === 'zero') return 1n; // smallest positive subnormal
-  return d.sign === 0 ? bits + 1n : bits - 1n;
+  if (d.kind === 'zero') return BigInt(1); // smallest positive subnormal
+  return d.sign === 0 ? bits + BigInt(1) : bits - BigInt(1);
 }
 
 function addReal(a: Real, b: Real, mode: RoundingMode): Real {
@@ -272,16 +270,16 @@ function addReal(a: Real, b: Real, mode: RoundingMode): Real {
   if (a.kind === 'infinity' && b.kind === 'infinity') return a.negative === b.negative ? a : { kind: 'nan' };
   if (a.kind === 'infinity') return a;
   if (b.kind === 'infinity') return b;
-  const sa = a.negative ? -1n : 1n;
-  const sb = b.negative ? -1n : 1n;
+  const sa = a.negative ? -BigInt(1) : BigInt(1);
+  const sb = b.negative ? -BigInt(1) : BigInt(1);
   const num = sa * a.value.num * b.value.den + sb * b.value.num * a.value.den;
   const den = a.value.den * b.value.den;
-  if (num === 0n) {
+  if (num === BigInt(0)) {
     // Exact zero sum: −0 only if both are −0, or (for x + (−x)) when rounding down.
-    const negative = a.value.num === 0n && b.value.num === 0n ? a.negative && b.negative : mode === 'down';
-    return { kind: 'finite', negative, value: { num: 0n, den: 1n } };
+    const negative = a.value.num === BigInt(0) && b.value.num === BigInt(0) ? a.negative && b.negative : mode === 'down';
+    return { kind: 'finite', negative, value: { num: BigInt(0), den: BigInt(1) } };
   }
-  return { kind: 'finite', negative: num < 0n, value: reduce({ num: num < 0n ? -num : num, den }) };
+  return { kind: 'finite', negative: num < BigInt(0), value: reduce({ num: num < BigInt(0) ? -num : num, den }) };
 }
 
 export type FloatOp = '+' | '−' | '×' | '÷';
@@ -296,7 +294,7 @@ export function floatOp(op: FloatOp, aBits: bigint, bBits: bigint, f: FloatForma
   }
   if (a.kind === 'nan' || b0.kind === 'nan') return nanBits(f);
   const negative = a.negative !== b0.negative;
-  const isZero = (r: Real) => r.kind === 'finite' && r.value.num === 0n;
+  const isZero = (r: Real) => r.kind === 'finite' && r.value.num === BigInt(0);
   if (op === '×') {
     if ((a.kind === 'infinity' && isZero(b0)) || (b0.kind === 'infinity' && isZero(a))) return nanBits(f);
     if (a.kind === 'infinity' || b0.kind === 'infinity') return infinityBits(negative, f);
@@ -308,7 +306,7 @@ export function floatOp(op: FloatOp, aBits: bigint, bBits: bigint, f: FloatForma
   if (a.kind === 'infinity' && b0.kind === 'infinity') return nanBits(f);
   if (isZero(a) && isZero(b0)) return nanBits(f);
   if (a.kind === 'infinity') return infinityBits(negative, f);
-  if (b0.kind === 'infinity') return composeBits(negative ? 1 : 0, 0, 0n, f);
+  if (b0.kind === 'infinity') return composeBits(negative ? 1 : 0, 0, BigInt(0), f);
   if (isZero(b0)) return infinityBits(negative, f);
   const av = (a as { value: Rational }).value;
   const bv = (b0 as { value: Rational }).value;

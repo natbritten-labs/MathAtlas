@@ -10,7 +10,7 @@ export type AluOp = 'ADD' | 'SUB' | 'AND' | 'OR' | 'XOR' | 'SLL' | 'SRL' | 'SRA'
 
 export const ALU_OPS: readonly AluOp[] = ['ADD', 'SUB', 'AND', 'OR', 'XOR', 'SLL', 'SRL', 'SRA', 'SLT', 'SLTU'];
 
-export interface Flags {
+interface Flags {
   /** Zero: the result is all zeros. */
   Z: boolean;
   /** Negative: the top bit of the result is 1. */
@@ -29,17 +29,17 @@ export interface AluResult {
   carryIn?: 0 | 1;
 }
 
-const mask = (bits: number) => (1n << BigInt(bits)) - 1n;
+const mask = (bits: number) => (BigInt(1) << BigInt(bits)) - BigInt(1);
 
 /** Add with carry in, returning the n-bit sum, carry out and signed overflow. */
-export function addWithFlags(a: bigint, b: bigint, carryIn: 0 | 1, bits: number): { sum: bigint; carry: boolean; overflow: boolean } {
+function addWithFlags(a: bigint, b: bigint, carryIn: 0 | 1, bits: number): { sum: bigint; carry: boolean; overflow: boolean } {
   const m = mask(bits);
   const ua = a & m;
   const ub = b & m;
   const full = ua + ub + BigInt(carryIn);
   const sum = full & m;
   const carry = full > m;
-  const top = 1n << BigInt(bits - 1);
+  const top = BigInt(1) << BigInt(bits - 1);
   const overflow = (ua & top) === (ub & top) && (sum & top) !== (ua & top);
   return { sum, carry, overflow };
 }
@@ -86,13 +86,13 @@ export function alu(op: AluOp, a: bigint, b: bigint, bits = 32): AluResult {
       result = BigInt.asUintN(bits, fromTwos(ua, bits) >> BigInt(shamt));
       break;
     case 'SLT':
-      result = fromTwos(ua, bits) < fromTwos(ub, bits) ? 1n : 0n;
+      result = fromTwos(ua, bits) < fromTwos(ub, bits) ? BigInt(1) : BigInt(0);
       break;
     case 'SLTU':
-      result = ua < ub ? 1n : 0n;
+      result = ua < ub ? BigInt(1) : BigInt(0);
       break;
   }
-  const flags: Flags = { Z: result === 0n, N: ((result >> BigInt(bits - 1)) & 1n) === 1n, C, V };
+  const flags: Flags = { Z: result === BigInt(0), N: ((result >> BigInt(bits - 1)) & BigInt(1)) === BigInt(1), C, V };
   return { result, flags, adderB, carryIn };
 }
 
@@ -117,10 +117,10 @@ export function shiftAndAdd(a: bigint, b: bigint, bits: number): MulStep[] {
   const ua = a & m;
   const ub = b & m;
   const steps: MulStep[] = [];
-  let product = 0n;
+  let product = BigInt(0);
   for (let i = 0; i < bits; i++) {
-    const bit = Number((ub >> BigInt(i)) & 1n) as 0 | 1;
-    const addend = bit ? ua << BigInt(i) : 0n;
+    const bit = Number((ub >> BigInt(i)) & BigInt(1)) as 0 | 1;
+    const addend = bit ? ua << BigInt(i) : BigInt(0);
     product += addend;
     steps.push({ step: i, bit, addend, product });
   }

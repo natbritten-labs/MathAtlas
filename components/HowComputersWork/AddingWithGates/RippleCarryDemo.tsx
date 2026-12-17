@@ -31,8 +31,8 @@ const SPEED = 5; // gate delays per second
 export function RippleCarryDemo() {
   const [n, setN] = useState<Width>(4);
   const circuit = useMemo(() => rippleCarryAdder(n), [n]);
-  const [ops, setOps] = useState<Operands>([0b0111n, 0b0001n, 0]);
-  const [tr, setTr] = useState<Transition>(() => adderTransition(rippleCarryAdder(4), 4, [0n, 0n, 0], [0b0111n, 0b0001n, 0]));
+  const [ops, setOps] = useState<Operands>([BigInt(0b0111), BigInt(0b0001), 0]);
+  const [tr, setTr] = useState<Transition>(() => adderTransition(rippleCarryAdder(4), 4, [BigInt(0), BigInt(0), 0], [BigInt(0b0111), BigInt(0b0001), 0]));
   const [t, setT] = useState(0);
   const [running, setRunning] = useState(true);
   const ref = useRef<HTMLDivElement>(null);
@@ -55,12 +55,12 @@ export function RippleCarryDemo() {
   };
 
   const [a, b, cin] = ops;
-  const bitsOf = (v: bigint) => Array.from({ length: n }, (_, i) => Number((v >> BigInt(n - 1 - i)) & 1n) as 0 | 1);
-  const flip = (v: bigint, i: number) => v ^ (1n << BigInt(n - 1 - i));
+  const bitsOf = (v: bigint) => Array.from({ length: n }, (_, i) => Number((v >> BigInt(n - 1 - i)) & BigInt(1)) as 0 | 1);
+  const flip = (v: bigint, i: number) => v ^ (BigInt(1) << BigInt(n - 1 - i));
   const now = Math.floor(t);
   const settled = t >= tr.settle;
-  const finalSum = (a + b + BigInt(cin)) & ((1n << BigInt(n)) - 1n);
-  const wrongBits = Array.from({ length: n }, (_, i) => i).filter((i) => valueDuring(tr, `S${i}`, now) !== Number((finalSum >> BigInt(i)) & 1n));
+  const finalSum = (a + b + BigInt(cin)) & ((BigInt(1) << BigInt(n)) - BigInt(1));
+  const wrongBits = Array.from({ length: n }, (_, i) => i).filter((i) => valueDuring(tr, `S${i}`, now) !== Number((finalSum >> BigInt(i)) & BigInt(1)));
   const glitches = Array.from({ length: n }, (_, i) => `S${i}`).filter((id) => tr.changes[id] > 1);
 
   let callout: React.ReactNode;
@@ -162,8 +162,8 @@ export function RippleCarryDemo() {
           value={n}
           onValueChange={(w) => {
             setN(w);
-            const m = (1n << BigInt(w)) - 1n;
-            apply([a & m, b & m, cin], w, [0n, 0n, 0]);
+            const m = (BigInt(1) << BigInt(w)) - BigInt(1);
+            apply([a & m, b & m, cin], w, [BigInt(0), BigInt(0), 0]);
           }}
           options={[
             { value: 4, label: '4 bits' },

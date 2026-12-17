@@ -47,7 +47,7 @@ export function TruthTableCircuitDemo() {
   const [preset, setPreset] = useState('majority');
   const [inputs, setInputs] = useState<Record<string, 0 | 1>>({ A: 1, B: 0, C: 1 });
   const names = useMemo(() => NAMES.slice(0, n), [n]);
-  const terms = useMemo(() => canonicalSop(table, n), [table, n]);
+  const terms = useMemo(() => canonicalSop(table), [table]);
   const circuit = useMemo(() => sopCircuit(terms, names), [terms, names]);
   const layout = useMemo(() => {
     const ids = circuit.gates.map((g) => g.id);

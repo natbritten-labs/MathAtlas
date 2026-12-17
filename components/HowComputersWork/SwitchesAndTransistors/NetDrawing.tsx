@@ -13,11 +13,6 @@ import { INK } from '../shared/palette';
 
 export const NET_FONT = 12;
 
-export function netSize(net: SwitchNet) {
-  const l = layoutNet(net);
-  return { width: l.width, height: l.height, layout: l };
-}
-
 export function NetDrawing({
   net,
   layout,

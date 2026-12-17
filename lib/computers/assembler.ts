@@ -17,18 +17,17 @@ import { BY_NAME, encode, immRange, regNumber, signExtend, type Instr } from './
 export const MEMORY_SIZE = 0x10000;
 export const TEXT_BASE = 0x0;
 export const DATA_BASE = 0x2000;
-export const STACK_TOP = MEMORY_SIZE;
-export const MEMORY_LAYOUT = { size: MEMORY_SIZE, text: TEXT_BASE, data: DATA_BASE, stackTop: STACK_TOP } as const;
+export const STACK_TOP = 0x10000; // the stack starts at the top of memory and grows down
 
 const MAX_LINES = 4000;
 const MAX_INSTRUCTIONS = (DATA_BASE - TEXT_BASE) / 4;
 
-export interface AsmError {
+interface AsmError {
   line: number;
   message: string;
 }
 
-export interface ListingEntry {
+interface ListingEntry {
   address: number;
   word: number;
   /** 1-based source line. */

@@ -66,34 +66,34 @@ export function PointOnePlusPointTwoDemo() {
     // What the reader expects: the exact answer on the typed decimals, rounded to nearest.
     const ar = a as Extract<typeof a, { kind: 'finite' }>;
     const br = b as Extract<typeof b, { kind: 'finite' }>;
-    const tA = (ar.negative ? -1n : 1n) * ar.value.num;
-    const tB = (br.negative ? -1n : 1n) * br.value.num;
+    const tA = (ar.negative ? -BigInt(1) : BigInt(1)) * ar.value.num;
+    const tB = (br.negative ? -BigInt(1) : BigInt(1)) * br.value.num;
     let num: bigint;
     let den: bigint;
     if (op === '+' || op === '−') {
-      num = tA * br.value.den + (op === '+' ? 1n : -1n) * tB * ar.value.den;
+      num = tA * br.value.den + (op === '+' ? BigInt(1) : -BigInt(1)) * tB * ar.value.den;
       den = ar.value.den * br.value.den;
     } else if (op === '×') {
       num = tA * tB;
       den = ar.value.den * br.value.den;
     } else {
       num = tA * br.value.den;
-      den = ar.value.den * (tB === 0n ? 1n : tB);
-      if (den < 0n) {
+      den = ar.value.den * (tB === BigInt(0) ? BigInt(1) : tB);
+      if (den < BigInt(0)) {
         num = -num;
         den = -den;
       }
     }
     const intended =
-      tB === 0n && op === '÷'
+      tB === BigInt(0) && op === '÷'
         ? null
         : {
             kind: 'finite' as const,
-            negative: num < 0n,
-            value: { num: num < 0n ? -num : num, den },
+            negative: num < BigInt(0),
+            value: { num: num < BigInt(0) ? -num : num, den },
           };
     const intendedBits = intended ? encodeReal(intended, f) : null;
-    const exactInputs = [errorOf(aBits, f, a!), errorOf(bBits, f, b!)].every((e) => !!e && e.value.num === 0n);
+    const exactInputs = [errorOf(aBits, f, a!), errorOf(bBits, f, b!)].every((e) => !!e && e.value.num === BigInt(0));
     const exactResult = !!exact && positionInUlps(exact, result, f) === 0;
     return {
       aBits,

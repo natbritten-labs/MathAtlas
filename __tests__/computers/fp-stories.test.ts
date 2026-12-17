@@ -6,8 +6,8 @@ describe('the Patriot clock', () => {
   it('chops 1/10 to 23 binary places', () => {
     expect(binaryDigits(TENTH, 24)).toBe('000110011001100110011001');
     expect(binaryDigits(PATRIOT_TENTH, 24)).toBe('000110011001100110011000');
-    expect(PATRIOT_TENTH).toEqual({ num: 838860n / 4n, den: 8388608n / 4n }); // 838860 / 2²³, reduced
-    expect(chop({ num: 1n, den: 3n }, 4)).toEqual({ num: 5n, den: 16n });
+    expect(PATRIOT_TENTH).toEqual({ num: BigInt(838860) / BigInt(4), den: BigInt(8388608) / BigInt(4) }); // 838860 / 2²³, reduced
+    expect(chop({ num: BigInt(1), den: BigInt(3) }, 4)).toEqual({ num: BigInt(5), den: BigInt(16) });
   });
   it('loses about 9.5e-8 seconds per tick', () => {
     expect(Number(PATRIOT_TICK_ERROR.num) / Number(PATRIOT_TICK_ERROR.den)).toBeCloseTo(9.5367431640625e-8, 20);
@@ -77,7 +77,7 @@ describe('0.1 + 0.2', () => {
     const sum = floatOp('+', a, b, F);
     expect(bitsToNumber(sum, F)).toBe(0.1 + 0.2);
     expect(exactDecimal(sum, F)).toBe('0.3000000000000000444089209850062616169452667236328125');
-    expect(sum - point3).toBe(1n);
+    expect(sum - point3).toBe(BigInt(1));
     expect(floatOp('+', a, b, F, 'toward-zero')).toBe(point3);
     const exact = exactOp('+', a, b, F)!;
     expect(positionInUlps(exact, sum, F)).toBeCloseTo(-0.5, 10);

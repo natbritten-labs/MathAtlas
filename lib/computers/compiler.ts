@@ -30,7 +30,7 @@ export type Node =
   | { id: number; type: 'while'; cond: Node; body: Node[]; line: number }
   | { id: number; type: 'block'; body: Node[]; line: number };
 
-export type BinOp = '+' | '-' | '*' | '&' | '|' | '^' | '<<' | '>>' | '<' | '>' | '<=' | '>=' | '==' | '!=';
+type BinOp = '+' | '-' | '*' | '&' | '|' | '^' | '<<' | '>>' | '<' | '>' | '<=' | '>=' | '==' | '!=';
 
 const COMPARE = new Set<BinOp>(['<', '>', '<=', '>=', '==', '!=']);
 
@@ -62,7 +62,7 @@ class Fail extends Error {
   }
 }
 
-export function tokenize(src: string): Token[] {
+function tokenize(src: string): Token[] {
   const out: Token[] = [];
   let line = 1;
   let col = 1;

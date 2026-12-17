@@ -43,7 +43,7 @@ export function wheelAdd(pattern: number, k: number, bits: number): WheelMove {
 /** The pattern of a signed value (wrapping), as a number. */
 export const patternOf = (v: number, bits: number) => Number(toTwos(v, bits));
 
-export interface Utf8Byte {
+interface Utf8Byte {
   value: number;
   /** The fixed marker bits at the top: 0, 110, 1110, 11110 for a lead byte, 10 for a continuation. */
   marker: string;
@@ -71,6 +71,3 @@ export function utf8Layout(cp: number): Utf8Layout {
   const total = groups.reduce((s, g) => s + g, 0);
   return { codeBits: cp.toString(2).padStart(total, '0'), groups, bytes: out };
 }
-
-/** Code units a string takes in UTF-16 (what JavaScript's length counts). */
-export const utf16Units = (text: string) => text.length;

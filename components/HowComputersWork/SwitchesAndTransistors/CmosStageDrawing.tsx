@@ -11,10 +11,10 @@ import { NetDrawing, NET_FONT } from './NetDrawing';
  * output is connected to the supply, a 1); the pull-down path in blue (connected to ground, a 0).
  */
 
-export const PULL_UP = INK.one;
-export const PULL_DOWN = INK.selected;
+const PULL_UP = INK.one;
+const PULL_DOWN = INK.selected;
 
-export const stageColour = (v: StageValue) => (v === 1 ? INK.one : v === 0 ? INK.zero : v === 'Z' ? INK.unknown : INK.fault);
+const stageColour = (v: StageValue) => (v === 1 ? INK.one : v === 0 ? INK.zero : v === 'Z' ? INK.unknown : INK.fault);
 export const stageText = (v: StageValue) => (v === 'Z' ? 'floating' : v === 'short' ? 'short' : String(v));
 
 const TOP = 26;

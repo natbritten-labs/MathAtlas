@@ -6,13 +6,13 @@
 const DIGITS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
 /** The digits of a non-negative integer in base b (2–36), most significant first. */
-export function toDigits(n: bigint | number, base: number): number[] {
+function toDigits(n: bigint | number, base: number): number[] {
   let v = BigInt(n);
-  if (v < 0n) throw new RangeError('toDigits needs a non-negative number');
-  if (v === 0n) return [0];
+  if (v < BigInt(0)) throw new RangeError('toDigits needs a non-negative number');
+  if (v === BigInt(0)) return [0];
   const b = BigInt(base);
   const out: number[] = [];
-  while (v > 0n) {
+  while (v > BigInt(0)) {
     out.push(Number(v % b));
     v /= b;
   }
@@ -29,7 +29,7 @@ export const toBase = (n: bigint | number, base: number) =>
 export function parseBase(text: string, base: number): bigint | null {
   const t = text.trim().toUpperCase().replace(/_/g, '');
   if (!t || t.length > 200) return null;
-  let v = 0n;
+  let v = BigInt(0);
   for (const ch of t) {
     const d = DIGITS.indexOf(ch);
     if (d < 0 || d >= base) return null;
@@ -56,21 +56,14 @@ export const fromTwos = (pattern: bigint | number, bits: number): bigint => BigI
 /** Bits of an unsigned pattern, most significant first. */
 export function bitsOf(pattern: bigint | number, bits: number): (0 | 1)[] {
   const p = BigInt.asUintN(bits, BigInt(pattern));
-  return Array.from({ length: bits }, (_, i) => Number((p >> BigInt(bits - 1 - i)) & 1n) as 0 | 1);
+  return Array.from({ length: bits }, (_, i) => Number((p >> BigInt(bits - 1 - i)) & BigInt(1)) as 0 | 1);
 }
-
-/** The pattern with the given bits (most significant first). */
-export const fromBits = (bits: readonly (0 | 1)[]): bigint => bits.reduce((v, b) => (v << 1n) | BigInt(b), 0n);
-
-/** Range of n-bit unsigned and two's complement values. */
-export const unsignedRange = (bits: number): [bigint, bigint] => [0n, (1n << BigInt(bits)) - 1n];
-export const signedRange = (bits: number): [bigint, bigint] => [-(1n << BigInt(bits - 1)), (1n << BigInt(bits - 1)) - 1n];
 
 /** Negate in two's complement by inverting every bit and adding one, with both steps returned. */
 export function negateSteps(pattern: bigint, bits: number): { inverted: bigint; result: bigint } {
-  const mask = (1n << BigInt(bits)) - 1n;
+  const mask = (BigInt(1) << BigInt(bits)) - BigInt(1);
   const inverted = ~pattern & mask;
-  return { inverted, result: (inverted + 1n) & mask };
+  return { inverted, result: (inverted + BigInt(1)) & mask };
 }
 
 export interface Utf8Char {

@@ -7,34 +7,31 @@
  */
 import type { StepRecord } from './cpu';
 
-export const DATAPATH_WIRES = [
-  'pc-imem',
-  'pc-add4',
-  'pc-tadd',
-  'imm-tadd',
-  'add4-pcmux',
-  'tadd-pcmux',
-  'alu-pcmux',
-  'alu-taken',
-  'pcmux-pc',
-  'imem-ctrl',
-  'imem-regs',
-  'imem-imm',
-  'rs1-amux',
-  'pc-amux',
-  'rs2-bmux',
-  'imm-bmux',
-  'amux-alu',
-  'bmux-alu',
-  'alu-dmem',
-  'rs2-dmem',
-  'alu-wb',
-  'dmem-wb',
-  'add4-wb',
-  'wb-regs',
-] as const;
-
-export type DatapathWire = (typeof DATAPATH_WIRES)[number];
+export type DatapathWire =
+  | 'pc-imem'
+  | 'pc-add4'
+  | 'pc-tadd'
+  | 'imm-tadd'
+  | 'add4-pcmux'
+  | 'tadd-pcmux'
+  | 'alu-pcmux'
+  | 'alu-taken'
+  | 'pcmux-pc'
+  | 'imem-ctrl'
+  | 'imem-regs'
+  | 'imem-imm'
+  | 'rs1-amux'
+  | 'pc-amux'
+  | 'rs2-bmux'
+  | 'imm-bmux'
+  | 'amux-alu'
+  | 'bmux-alu'
+  | 'alu-dmem'
+  | 'rs2-dmem'
+  | 'alu-wb'
+  | 'dmem-wb'
+  | 'add4-wb'
+  | 'wb-regs';
 
 export function activeWires(r: StepRecord | null): Set<DatapathWire> {
   const on = new Set<DatapathWire>();

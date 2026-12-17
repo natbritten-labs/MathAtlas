@@ -69,11 +69,11 @@ export function FloatExplorerDemo() {
   const toggle = (i: number) => {
     setText('');
     setTypedError(null);
-    setBits((x) => x ^ (1n << BigInt(n - 1 - i)));
+    setBits((x) => x ^ (BigInt(1) << BigInt(n - 1 - i)));
   };
   const typed = parseReal(text);
   const typedErr = typed ? errorOf(bits, f, typed) : null;
-  const inexact = !!typedErr && typedErr.value.num !== 0n;
+  const inexact = !!typedErr && typedErr.value.num !== BigInt(0);
 
   let callout: React.ReactNode;
   const frac = `1.${fields.fraction}`;
@@ -168,7 +168,7 @@ export function FloatExplorerDemo() {
           onValueChange={(v) => {
             setFmt(v);
             const r = parseReal(text);
-            setBits(r ? encodeReal(r, FORMAT[v]) : 0n);
+            setBits(r ? encodeReal(r, FORMAT[v]) : BigInt(0));
           }}
           options={[
             { value: 'binary16', label: 'binary16 (half)' },
@@ -183,7 +183,7 @@ export function FloatExplorerDemo() {
           <ActionButton
             onClick={() => {
               setText('');
-              setBits(composeBits(1, 0, 0n, f));
+              setBits(composeBits(1, 0, BigInt(0), f));
             }}
           >
             −0
@@ -191,7 +191,7 @@ export function FloatExplorerDemo() {
           <ActionButton
             onClick={() => {
               setText('');
-              setBits(1n);
+              setBits(BigInt(1));
             }}
           >
             Smallest subnormal

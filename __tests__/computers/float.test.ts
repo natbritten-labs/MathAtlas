@@ -32,10 +32,10 @@ const f16bits = (x: number) => {
 function sampleDoubles(): number[] {
   const out = [0, -0, 1, -1, 0.1, 0.2, 0.3, 1 / 3, Math.PI, 1e-7, 1e10, 65504, 65520, 65519.99, 6e-8, 5.960464477539063e-8, 2.98e-8, 3e-8, 1.401298464324817e-45, 3.4028235677973366e38, 3.4028236e38, Number.MIN_VALUE, Number.MAX_VALUE, 2.2250738585072014e-308, 2.225073858507201e-308, Infinity, -Infinity];
   for (let k = -1080; k <= 1030; k += 7) out.push(2 ** k, -(2 ** k) * 1.5);
-  let s = 987654321n;
+  let s = BigInt(987654321);
   const view = new DataView(new ArrayBuffer(8));
   for (let i = 0; i < 4000; i++) {
-    s = (s * 6364136223846793005n + 1442695040888963407n) & 0xffffffffffffffffn;
+    s = (s * BigInt(6364136223846793005) + BigInt(1442695040888963407)) & BigInt(0xffffffffffffffff);
     view.setBigUint64(0, s);
     const x = view.getFloat64(0);
     if (!Number.isNaN(x)) out.push(x);
@@ -95,10 +95,10 @@ describe('IEEE 754 encoding', () => {
   });
 
   it('classifies subnormals and shows the fields', () => {
-    const tiny = decodeBits(1n, BINARY32);
+    const tiny = decodeBits(BigInt(1), BINARY32);
     expect(tiny.kind).toBe('subnormal');
-    expect(bitsToNumber(1n, BINARY32)).toBe(1.401298464324817e-45);
-    expect(bitsToNumber(1n, BINARY16)).toBe(2 ** -24);
+    expect(bitsToNumber(BigInt(1), BINARY32)).toBe(1.401298464324817e-45);
+    expect(bitsToNumber(BigInt(1), BINARY16)).toBe(2 ** -24);
     const one = encodeNumber(1, BINARY32);
     expect(bitFields(one, BINARY32)).toEqual({ sign: '0', exponent: '01111111', fraction: '0'.repeat(23) });
     expect(bitsHex(encodeNumber(0.1, BINARY32), BINARY32)).toBe('3DCCCCCD');
@@ -113,7 +113,7 @@ describe('IEEE 754 encoding', () => {
     const dn = encodeReal(r, BINARY32, 'down');
     expect(ne).toBe(up); // 0.1 rounds up to the nearest
     expect(tz).toBe(dn);
-    expect(up - dn).toBe(1n);
+    expect(up - dn).toBe(BigInt(1));
     const big = parseReal('1e40')!;
     expect(decodeBits(encodeReal(big, BINARY32, 'nearest-even'), BINARY32).kind).toBe('infinity');
     expect(bitsToNumber(encodeReal(big, BINARY32, 'toward-zero'), BINARY32)).toBe(3.4028234663852886e38);
@@ -139,7 +139,7 @@ describe('IEEE 754 arithmetic', () => {
     const s = floatOp('+', a, b, BINARY64);
     expect(bitsToNumber(s, BINARY64)).toBe(0.1 + 0.2);
     expect(s).not.toBe(encodeNumber(0.3, BINARY64));
-    expect(s - encodeNumber(0.3, BINARY64)).toBe(1n); // one ulp apart
+    expect(s - encodeNumber(0.3, BINARY64)).toBe(BigInt(1)); // one ulp apart
     const a32 = encodeNumber(0.1, BINARY32);
     const b32 = encodeNumber(0.2, BINARY32);
     expect(floatOp('+', a32, b32, BINARY32)).toBe(encodeNumber(0.3, BINARY32));
@@ -181,9 +181,9 @@ describe('IEEE 754 arithmetic', () => {
 
   it('gaps between floats double with each power of two', () => {
     const g = (x: number) => ulp(encodeNumber(x, BINARY32), BINARY32)!;
-    expect(g(1)).toEqual({ num: 1n, den: 1n << 23n });
-    expect(g(2)).toEqual({ num: 1n, den: 1n << 22n });
-    expect(g(2 ** 24)).toEqual({ num: 2n, den: 1n });
+    expect(g(1)).toEqual({ num: BigInt(1), den: BigInt(1) << BigInt(23) });
+    expect(g(2)).toEqual({ num: BigInt(1), den: BigInt(1) << BigInt(22) });
+    expect(g(2 ** 24)).toEqual({ num: BigInt(2), den: BigInt(1) });
     expect(bitsToNumber(nextUp(encodeNumber(1, BINARY32), BINARY32), BINARY32)).toBe(1 + 2 ** -23);
     expect(bitsToNumber(nextUp(encodeNumber(-0, BINARY32), BINARY32), BINARY32)).toBe(2 ** -149);
   });

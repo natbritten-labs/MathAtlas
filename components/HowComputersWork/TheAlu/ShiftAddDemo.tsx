@@ -19,8 +19,8 @@ type Bits = 4 | 8;
 
 export function ShiftAddDemo() {
   const [bits, setBits] = useState<Bits>(4);
-  const [a, setA] = useState(13n);
-  const [b, setB] = useState(11n);
+  const [a, setA] = useState(BigInt(13));
+  const [b, setB] = useState(BigInt(11));
   const [step, setStep] = useState(-1);
   const [running, setRunning] = useState(false);
   const [clock, setClock] = useState(0);
@@ -28,7 +28,7 @@ export function ShiftAddDemo() {
   const steps = useMemo(() => shiftAndAdd(a, b, bits), [a, b, bits]);
   const width = 2 * bits;
   const done = step >= bits - 1;
-  const product = step < 0 ? 0n : steps[step].product;
+  const product = step < 0 ? BigInt(0) : steps[step].product;
   const adds = steps.slice(0, step + 1).filter((s) => s.bit === 1).length;
   const ones = steps.filter((s) => s.bit === 1).length;
 
@@ -47,7 +47,7 @@ export function ShiftAddDemo() {
     setStep(-1);
     setRunning(false);
   };
-  const flip = (v: bigint, i: number) => v ^ (1n << BigInt(bits - 1 - i));
+  const flip = (v: bigint, i: number) => v ^ (BigInt(1) << BigInt(bits - 1 - i));
 
   let callout: React.ReactNode;
   if (step < 0)
@@ -147,8 +147,8 @@ export function ShiftAddDemo() {
           value={bits}
           onValueChange={(k) => {
             setBits(k);
-            setA(k === 4 ? 13n : 200n);
-            setB(k === 4 ? 11n : 57n);
+            setA(k === 4 ? BigInt(13) : BigInt(200));
+            setB(k === 4 ? BigInt(11) : BigInt(57));
             reset();
           }}
           options={[

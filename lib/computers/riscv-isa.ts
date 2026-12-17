@@ -245,7 +245,7 @@ export function decode(word: number): Decoded | null {
 }
 
 /** A register's name for display. */
-export const regName = (k: number, abi = true) => (abi ? ABI_NAMES[k] : `x${k}`);
+const regName = (k: number, abi = true) => (abi ? ABI_NAMES[k] : `x${k}`);
 
 /**
  * Disassemble a word as assembly text. Branch and jump targets are shown as absolute addresses

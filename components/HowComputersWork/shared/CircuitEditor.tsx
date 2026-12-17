@@ -38,7 +38,7 @@ export interface SimulatedCircuit {
   value: (id: string) => Logic;
 }
 
-export function simulateEditable(e: EditableCircuit, maxEvents = 20_000): SimulatedCircuit {
+function simulateEditable(e: EditableCircuit, maxEvents = 20_000): SimulatedCircuit {
   const circuit = sanitizeCircuit(e.circuit, minInputs);
   const sim = new LogicSim(circuit, { initial: 0 });
   const r = sim.apply(Object.fromEntries(circuit.gates.filter((g) => g.kind === 'INPUT').map((g) => [g.id, e.inputs[g.id] ?? 0])), maxEvents);

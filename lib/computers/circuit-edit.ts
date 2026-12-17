@@ -18,7 +18,7 @@ export interface EditableCircuit {
 const INPUT_NAMES = 'ABCDEFGHJKLMNPQRSTUVW'.split('');
 const OUTPUT_NAMES = ['Y', 'Z', 'Y2', 'Z2', 'Y3', 'Z3', 'Y4', 'Z4'];
 
-export function freshId(c: Circuit, kind: GateKind): string {
+function freshId(c: Circuit, kind: GateKind): string {
   const used = new Set(c.gates.map((g) => g.id));
   if (kind === 'INPUT') return INPUT_NAMES.find((n) => !used.has(n)) ?? `I${c.gates.length}`;
   if (kind === 'OUTPUT') return OUTPUT_NAMES.find((n) => !used.has(n)) ?? `O${c.gates.length}`;

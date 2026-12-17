@@ -142,8 +142,6 @@ export function createMachine(program: Pick<Program, 'text' | 'data'>): Machine 
   return { pc: TEXT_BASE, regs, mem, halted: false, error: null, exitCode: null, output: '', steps: 0, textEnd: TEXT_BASE + 4 * program.text.length };
 }
 
-export const cloneMachine = (m: Machine): Machine => ({ ...m, regs: new Int32Array(m.regs), mem: new Uint8Array(m.mem) });
-
 /** Read a little-endian value; null if out of range. */
 export function load(mem: Uint8Array, address: number, size: number, signed: boolean): number | null {
   if (address < 0 || address + size > mem.length) return null;

@@ -16,7 +16,7 @@
 import { Cache } from './cache';
 import { Predictor } from './predictor';
 
-export const PROBE_BASE = 0x10000;
+const PROBE_BASE = 0x10000;
 export const PROBE_STRIDE = 64;
 export const ARRAY1_SIZE = 16;
 /** Model timings, in cycles. */

@@ -19,22 +19,22 @@ describe('bits', () => {
     expect(toBase(255, 2)).toBe('11111111');
     expect(toBase(255, 16)).toBe('FF');
     expect(toBase(0, 2)).toBe('0');
-    expect(parseBase('ff', 16)).toBe(255n);
+    expect(parseBase('ff', 16)).toBe(BigInt(255));
     expect(parseBase('102', 2)).toBeNull();
     expect(parseBase('', 10)).toBeNull();
-    expect(placeValues(13, 2).map((p) => p.value)).toEqual([8n, 4n, 0n, 1n]);
+    expect(placeValues(13, 2).map((p) => p.value)).toEqual([BigInt(8), BigInt(4), BigInt(0), BigInt(1)]);
   });
 
   it('wraps two’s complement, so −1 is all ones', () => {
-    expect(toTwos(-1, 8)).toBe(255n);
-    expect(fromTwos(255, 8)).toBe(-1n);
-    expect(fromTwos(128, 8)).toBe(-128n);
-    expect(toTwos(128, 8)).toBe(128n);
-    expect(fromTwos(toTwos(127 + 1, 8), 8)).toBe(-128n); // overflow wraps
+    expect(toTwos(-1, 8)).toBe(BigInt(255));
+    expect(fromTwos(255, 8)).toBe(-BigInt(1));
+    expect(fromTwos(128, 8)).toBe(-BigInt(128));
+    expect(toTwos(128, 8)).toBe(BigInt(128));
+    expect(fromTwos(toTwos(127 + 1, 8), 8)).toBe(-BigInt(128)); // overflow wraps
     expect(bitsOf(-2, 4)).toEqual([1, 1, 1, 0]);
     for (let v = -128; v < 128; v++) {
       const { result } = negateSteps(toTwos(v, 8), 8);
-      expect(fromTwos(result, 8)).toBe(v === -128 ? -128n : BigInt(-v));
+      expect(fromTwos(result, 8)).toBe(v === -128 ? -BigInt(128) : BigInt(-v));
     }
   });
 
@@ -61,7 +61,7 @@ describe('boolean minimisation', () => {
       const t = tableOf(n, () => (rand() < 0.15 ? 'x' : rand() < 0.5 ? 1 : 0));
       const sop = minimalSop(t, n);
       for (let r = 0; r < 1 << n; r++) if (t[r] !== 'x') expect(evalSop(sop, r)).toBe(t[r] === 1);
-      expect(sop.length).toBeLessThanOrEqual(canonicalSop(t, n).length);
+      expect(sop.length).toBeLessThanOrEqual(canonicalSop(t).length);
       // Every chosen term is a prime implicant.
       const primes = primeImplicants(t, n);
       for (const term of sop) expect(primes.some((p) => p.mask === term.mask && (p.value & ~p.mask) === (term.value & ~term.mask))).toBe(true);
@@ -97,7 +97,7 @@ describe('boolean minimisation', () => {
       const c = sopCircuit(sop, names, seg);
       const rows = truthTable(c)!;
       for (let d = 0; d <= 9; d++) expect(rows[d].outputs[0], `${seg} ${d}`).toBe(t[d]);
-      expect(sopCost(sop, names).gates).toBeLessThan(sopCost(canonicalSop(t, 4), names).gates);
+      expect(sopCost(sop, names).gates).toBeLessThan(sopCost(canonicalSop(t), names).gates);
     }
     expect(covers({ value: 0b100, mask: 0b011 }, 0b110)).toBe(true);
   });
@@ -113,11 +113,11 @@ describe('ALU', () => {
     // 5 − 5 = 0: carry set (no borrow).
     expect(alu('SUB', s(5), s(5), 8).flags).toEqual({ Z: true, N: false, C: true, V: false });
     // 3 − 5 = −2: borrow, so carry clear.
-    expect(alu('SUB', s(3), s(5), 8)).toMatchObject({ result: 254n, flags: { Z: false, N: true, C: false, V: false } });
+    expect(alu('SUB', s(3), s(5), 8)).toMatchObject({ result: BigInt(254), flags: { Z: false, N: true, C: false, V: false } });
     // −128 − 1 overflows to 127.
     expect(alu('SUB', s(128), s(1), 8).flags).toEqual({ Z: false, N: false, C: true, V: true });
     // Subtraction feeds ~B with carry in 1.
-    expect(alu('SUB', s(10), s(3), 8)).toMatchObject({ result: 7n, adderB: 252n, carryIn: 1 });
+    expect(alu('SUB', s(10), s(3), 8)).toMatchObject({ result: BigInt(7), adderB: BigInt(252), carryIn: 1 });
   });
 
   it('computes every operation like JavaScript’s 32-bit integers', () => {
@@ -163,7 +163,7 @@ describe('ALU', () => {
       expect(steps).toHaveLength(8);
       expect(steps[7].product).toBe(BigInt(a * b));
     }
-    expect(shiftAndAdd(13n, 11n, 4).filter((x) => x.bit === 1).map((x) => x.addend)).toEqual([13n, 26n, 104n]);
+    expect(shiftAndAdd(BigInt(13), BigInt(11), 4).filter((x) => x.bit === 1).map((x) => x.addend)).toEqual([BigInt(13), BigInt(26), BigInt(104)]);
   });
 });
 

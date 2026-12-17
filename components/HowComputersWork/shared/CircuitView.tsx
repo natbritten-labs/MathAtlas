@@ -63,7 +63,7 @@ function gateSize(g: Gate, colW: number): { w: number; h: number } {
 }
 
 /** The pin positions of a gate. */
-export function pins(g: Gate, b: Box) {
+function pins(g: Gate, b: Box) {
   const left = b.cx - b.w / 2;
   const n = g.kind === 'DFF' ? 2 : Math.max(1, g.inputs.length);
   const ins = Array.from({ length: n }, (_, k) => ({ x: left, y: g.kind === 'DFF' ? b.cy + (k === 0 ? -b.h / 4 : b.h / 4) : b.cy + (n === 1 ? 0 : ((k / (n - 1)) - 0.5) * (b.h - 10)) }));

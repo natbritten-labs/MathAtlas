@@ -40,7 +40,7 @@ import {
 /** r chopped (truncated toward zero) to `fracBits` bits after the binary point. */
 export function chop(r: Rational, fracBits: number): Rational {
   const scaled = (r.num << BigInt(fracBits)) / r.den;
-  return reduce({ num: scaled, den: 1n << BigInt(fracBits) });
+  return reduce({ num: scaled, den: BigInt(1) << BigInt(fracBits) });
 }
 
 /** The first `n` bits after the binary point of a rational in [0, 1). */
@@ -48,17 +48,17 @@ export function binaryDigits(r: Rational, n: number): string {
   let rem = r.num % r.den;
   let out = '';
   for (let i = 0; i < n; i++) {
-    rem *= 2n;
+    rem *= BigInt(2);
     out += rem >= r.den ? '1' : '0';
     if (rem >= r.den) rem -= r.den;
   }
   return out;
 }
 
-export const TENTH: Rational = { num: 1n, den: 10n };
+export const TENTH: Rational = { num: BigInt(1), den: BigInt(10) };
 
 /** Bits after the binary point kept by the Patriot's 24-bit register (one bit is the sign). */
-export const PATRIOT_FRACTION_BITS = 23;
+const PATRIOT_FRACTION_BITS = 23;
 
 /** The value the Patriot used for 1/10. */
 export const PATRIOT_TENTH = chop(TENTH, PATRIOT_FRACTION_BITS);
@@ -166,7 +166,7 @@ export function cancellation(k: number, f: FloatFormat = BINARY32): Cancellation
     }),
   };
   const stored = encodeReal(xReal, f);
-  const one = encodeReal({ kind: 'finite', negative: false, value: { num: 1n, den: 1n } }, f);
+  const one = encodeReal({ kind: 'finite', negative: false, value: { num: BigInt(1), den: BigInt(1) } }, f);
   const diffBits = floatOp('−', stored, one, f);
   const difference = bitsToNumber(diffBits, f);
   const trueDifference = 10 ** -kk;
@@ -191,8 +191,8 @@ export function exactOp(op: FloatOp, aBits: bigint, bBits: bigint, f: FloatForma
   const a = bitsToReal(aBits, f);
   const b = bitsToReal(bBits, f);
   if (a.kind !== 'finite' || b.kind !== 'finite') return null;
-  const sa = a.negative ? -1n : 1n;
-  const sb = b.negative ? -1n : 1n;
+  const sa = a.negative ? -BigInt(1) : BigInt(1);
+  const sb = b.negative ? -BigInt(1) : BigInt(1);
   let num: bigint;
   let den: bigint;
   switch (op) {
@@ -208,15 +208,15 @@ export function exactOp(op: FloatOp, aBits: bigint, bBits: bigint, f: FloatForma
       den = a.value.den * b.value.den;
       break;
     case '÷':
-      if (b.value.num === 0n) return null;
+      if (b.value.num === BigInt(0)) return null;
       num = sa * sb * a.value.num * b.value.den;
       den = a.value.den * b.value.num;
       break;
   }
   return {
     kind: 'finite',
-    negative: num < 0n,
-    value: reduce({ num: num < 0n ? -num : num, den }),
+    negative: num < BigInt(0),
+    value: reduce({ num: num < BigInt(0) ? -num : num, den }),
   };
 }
 
@@ -225,12 +225,12 @@ export function positionInUlps(x: Real, center: bigint, f: FloatFormat): number 
   const c = bitsToReal(center, f);
   const u = ulp(center, f);
   if (x.kind !== 'finite' || c.kind !== 'finite' || !u) return null;
-  const sx = x.negative ? -1n : 1n;
-  const sc = c.negative ? -1n : 1n;
+  const sx = x.negative ? -BigInt(1) : BigInt(1);
+  const sc = c.negative ? -BigInt(1) : BigInt(1);
   // (x − c) / u, as an exact rational, then to a number.
   const num = (sx * x.value.num * c.value.den - sc * c.value.num * x.value.den) * u.den;
   const den = x.value.den * c.value.den * u.num;
-  const neg = num < 0n;
+  const neg = num < BigInt(0);
   return (neg ? -1 : 1) * rationalToNumber(reduce({ num: neg ? -num : num, den }));
 }
 

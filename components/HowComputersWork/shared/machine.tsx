@@ -2,7 +2,7 @@
 
 import React, { useCallback, useMemo, useRef, useState, type RefObject } from 'react';
 import { useChunkLoop } from '@/components/TheoryOfComputation/shared/useChunkLoop';
-import { assemble, DATA_BASE, STACK_TOP, type Program } from '@/lib/computers/assembler';
+import { assemble, type Program } from '@/lib/computers/assembler';
 import { createMachine, step as stepMachine, load, type Machine, type StepRecord } from '@/lib/computers/cpu';
 import { ABI_NAMES, decode, fields, type Field } from '@/lib/computers/riscv-isa';
 import { FIELD_COLOURS, INK } from './palette';
@@ -110,7 +110,7 @@ export function useMachine(source: string, ref: RefObject<Element | null>, onSte
 }
 
 /** A register's value for display. */
-export const regText = (v: number, mode: 'dec' | 'hex') => (mode === 'hex' ? `0x${(v >>> 0).toString(16).padStart(8, '0')}` : String(v));
+const regText = (v: number, mode: 'dec' | 'hex') => (mode === 'hex' ? `0x${(v >>> 0).toString(16).padStart(8, '0')}` : String(v));
 
 /** The 32 registers in a grid, the one just written highlighted. */
 export function RegisterTable({ regs, written, mode = 'dec', only }: { regs: Int32Array; written?: number | null; mode?: 'dec' | 'hex'; only?: readonly number[] }) {
@@ -173,9 +173,6 @@ export function MemoryTable({
 
 /** Address → label name, for memory tables. */
 export const labelsByAddress = (p: Program) => new Map([...p.labels.entries()].map(([name, a]) => [a, name]));
-
-export const DATA_WINDOW = DATA_BASE;
-export const STACK_WINDOW_TOP = STACK_TOP;
 
 /** A 32-bit instruction word as coloured bits, one group per field, with field names beneath. */
 export function EncodedWord({ word, compact = false }: { word: number; compact?: boolean }) {

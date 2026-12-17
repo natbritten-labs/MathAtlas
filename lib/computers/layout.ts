@@ -5,7 +5,7 @@
  */
 import type { Circuit } from './logic';
 
-export interface GatePosition {
+interface GatePosition {
   /** Column (0 = inputs). Fractional values are allowed. */
   x: number;
   /** Row. Fractional values are allowed. */

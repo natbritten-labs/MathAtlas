@@ -52,17 +52,17 @@ export const bus = (prefix: string, n: number) => Array.from({ length: n }, (_, 
 export function busValue(prefix: string, n: number, v: number | bigint): Record<string, Logic> {
   const big = BigInt.asUintN(n, BigInt(v));
   const out: Record<string, Logic> = {};
-  for (let i = 0; i < n; i++) out[`${prefix}${i}`] = Number((big >> BigInt(i)) & 1n) as Logic;
+  for (let i = 0; i < n; i++) out[`${prefix}${i}`] = Number((big >> BigInt(i)) & BigInt(1)) as Logic;
   return out;
 }
 
 /** Read an n-bit bus as an unsigned bigint, or null if any bit is X. */
 export function readBus(get: (id: string) => Logic, prefix: string, n: number): bigint | null {
-  let v = 0n;
+  let v = BigInt(0);
   for (let i = n - 1; i >= 0; i--) {
     const b = get(`${prefix}${i}`);
     if (b !== 0 && b !== 1) return null;
-    v = (v << 1n) | BigInt(b);
+    v = (v << BigInt(1)) | BigInt(b);
   }
   return v;
 }

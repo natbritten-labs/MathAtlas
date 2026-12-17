@@ -14,7 +14,7 @@
  */
 
 /** 'n': closes when its literal is 1 (n-channel, normally open). 'p': closes when it is 0 (p-channel, normally closed). */
-export type SwitchType = 'n' | 'p';
+type SwitchType = 'n' | 'p';
 
 export interface Literal {
   name: string;
@@ -82,14 +82,12 @@ export function flipTop(net: SwitchNet): SwitchNet {
 let counter = 0;
 const nextId = (p: string) => `${p}${counter++}`;
 
-export const sw = (name: string, type: SwitchType = 'n', negated = false, id?: string): SwitchNet => ({
+const sw = (name: string, type: SwitchType = 'n', negated = false, id?: string): SwitchNet => ({
   kind: 'switch',
   id: id ?? nextId('s'),
   type,
   literal: { name, negated },
 });
-export const series = (...parts: SwitchNet[]): SwitchNet => ({ kind: 'series', id: nextId('S'), parts });
-export const parallel = (...parts: SwitchNet[]): SwitchNet => ({ kind: 'parallel', id: nextId('P'), parts });
 
 // ── CMOS gates ──────────────────────────────────────────────────────────────
 
@@ -168,7 +166,7 @@ export function stageInputs(stages: readonly CmosStage[]): string[] {
 
 export type Expr = { op: 'var'; name: string; negated: boolean } | { op: 'and' | 'or'; args: Expr[] };
 
-export const MAX_LITERALS = 12;
+const MAX_LITERALS = 12;
 
 /**
  * Parse a Boolean expression over single-letter variables A–H: · * & or juxtaposition for AND,

@@ -446,9 +446,6 @@ export class LogicSim {
   }
 }
 
-/** Gates of a kind, in circuit order. */
-export const gatesOfKind = (c: Circuit, kind: GateKind) => c.gates.filter((g) => g.kind === kind);
-
 /** Count of logic gates (not inputs, outputs or constants). */
 export function gateCount(c: Circuit): number {
   return c.gates.filter((g) => !['INPUT', 'OUTPUT', 'CONST0', 'CONST1'].includes(g.kind)).length;
@@ -473,7 +470,7 @@ export function circuitDepth(c: Circuit): number | null {
 }
 
 /** Gates in an order where every gate comes after its inputs, or null if there is a loop. */
-export function topologicalOrder(c: Circuit): string[] | null {
+function topologicalOrder(c: Circuit): string[] | null {
   const indeg = new Map<string, number>();
   const out = new Map<string, string[]>();
   for (const g of c.gates) {
@@ -525,8 +522,8 @@ export function evaluate(c: Circuit, inputs: Record<string, Logic>): Map<string,
 }
 
 /** Input and output gates in circuit order. */
-export const inputIds = (c: Circuit) => c.gates.filter((g) => g.kind === 'INPUT').map((g) => g.id);
-export const outputIds = (c: Circuit) => c.gates.filter((g) => g.kind === 'OUTPUT').map((g) => g.id);
+const inputIds = (c: Circuit) => c.gates.filter((g) => g.kind === 'INPUT').map((g) => g.id);
+const outputIds = (c: Circuit) => c.gates.filter((g) => g.kind === 'OUTPUT').map((g) => g.id);
 
 export interface TruthRow {
   inputs: Bit[];
@@ -555,12 +552,3 @@ export function truthTable(c: Circuit, maxInputs = 8): TruthRow[] | null {
 /** A readable name for a value. */
 export const logicText = (v: Logic) => (v === X ? 'X' : String(v));
 
-/** A wire's value at time t from its recorded history (`initial` before the first event). */
-export function valueAt(history: readonly WireEvent[], t: number, initial: Logic = X): Logic {
-  let v = initial;
-  for (const e of history) {
-    if (e.time > t) break;
-    v = e.value;
-  }
-  return v;
-}

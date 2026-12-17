@@ -4,15 +4,15 @@ import { allResults, columnCarries, overflowRule } from '@/lib/computers/arithme
 
 describe('column carries', () => {
   it('match the hand-worked 0111 + 0001', () => {
-    expect(columnCarries(0b0111n, 0b0001n, 0, 4)).toEqual([0, 1, 1, 1, 0]);
-    expect(columnCarries(0b1111n, 0b0000n, 1, 4)).toEqual([1, 1, 1, 1, 1]);
+    expect(columnCarries(BigInt(0b0111), BigInt(0b0001), 0, 4)).toEqual([0, 1, 1, 1, 0]);
+    expect(columnCarries(BigInt(0b1111), BigInt(0b0000), 1, 4)).toEqual([1, 1, 1, 1, 1]);
   });
 });
 
 describe('the overflow rule', () => {
   it('both forms agree with the ALU’s V flag for every 4-bit addition and subtraction', () => {
-    for (let a = 0n; a < 16n; a++)
-      for (let b = 0n; b < 16n; b++)
+    for (let a = BigInt(0); a < BigInt(16); a++)
+      for (let b = BigInt(0); b < BigInt(16); b++)
         for (const op of ['ADD', 'SUB'] as const) {
           const r = alu(op, a, b, 4);
           const rule = overflowRule(a, r.adderB!, r.carryIn!, 4);
@@ -23,19 +23,19 @@ describe('the overflow rule', () => {
   });
 
   it('flags 100 + 50 in 8 bits', () => {
-    const r = alu('ADD', 100n, 50n, 8);
-    expect(r.result).toBe(150n);
+    const r = alu('ADD', BigInt(100), BigInt(50), 8);
+    expect(r.result).toBe(BigInt(150));
     expect(r.flags).toEqual({ Z: false, N: true, C: false, V: true });
   });
 });
 
 describe('all results', () => {
   it('computes every operation', () => {
-    const all = allResults(0b1001_0110n, 3n, 8);
-    expect(all.ADD.result).toBe(0b1001_1001n);
-    expect(all.SRL.result).toBe(0b0001_0010n);
-    expect(all.SRA.result).toBe(0b1111_0010n);
-    expect(all.SLT.result).toBe(1n);
-    expect(all.SLTU.result).toBe(0n);
+    const all = allResults(BigInt(0b1001_0110), BigInt(3), 8);
+    expect(all.ADD.result).toBe(BigInt(0b1001_1001));
+    expect(all.SRL.result).toBe(BigInt(0b0001_0010));
+    expect(all.SRA.result).toBe(BigInt(0b1111_0010));
+    expect(all.SLT.result).toBe(BigInt(1));
+    expect(all.SLTU.result).toBe(BigInt(0));
   });
 });

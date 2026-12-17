@@ -7,7 +7,7 @@ import { expect } from 'vitest';
  * (useChunkLoop) make progress, and a variant of the finite-number check for the floating-point
  * lesson, where NaN and Infinity are legitimate values on screen.
  */
-export { exerciseDemo, expectFinite, typeIntoInputs, pressButtons } from '../proofs/driveDemo';
+export { exerciseDemo, typeIntoInputs } from '../proofs/driveDemo';
 
 export function installResizeObserver() {
   globalThis.ResizeObserver ??= class {
@@ -19,7 +19,7 @@ export function installResizeObserver() {
 }
 
 /** Let timers run for `ms` milliseconds inside act(). */
-export const settle = (ms = 30) =>
+const settle = (ms = 30) =>
   act(async () => {
     await new Promise((r) => setTimeout(r, ms));
   });
@@ -35,7 +35,7 @@ export async function settleUntil(root: HTMLElement, pattern: RegExp, maxMs = 50
  * style attributes) must be free of NaN and Infinity, and text outside elements marked
  * data-ieee-special must be too.
  */
-export function expectFiniteDrawing(root: HTMLElement) {
+function expectFiniteDrawing(root: HTMLElement) {
   const clone = root.cloneNode(true) as HTMLElement;
   clone.querySelectorAll('[data-ieee-special]').forEach((el) => el.remove());
   expect(clone.textContent ?? '').not.toMatch(/NaN|Infinity/);

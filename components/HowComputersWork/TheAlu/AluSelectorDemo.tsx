@@ -34,11 +34,11 @@ const ABOUT: Record<AluOp, string> = {
 
 export function AluSelectorDemo() {
   const [op, setOp] = useState<AluOp>('SRA');
-  const [a, setA] = useState(0b1001_0110n);
-  const [b, setB] = useState(3n);
+  const [a, setA] = useState(BigInt(0b1001_0110));
+  const [b, setB] = useState(BigInt(3));
   const results = useMemo(() => allResults(a, b, BITS), [a, b]);
   const r = results[op];
-  const flip = (v: bigint, i: number) => v ^ (1n << BigInt(BITS - 1 - i));
+  const flip = (v: bigint, i: number) => v ^ (BigInt(1) << BigInt(BITS - 1 - i));
   const signed = (v: bigint) => Number(fromTwos(v, BITS));
   const unit = ALU_UNIT[op];
 

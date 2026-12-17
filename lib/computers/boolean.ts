@@ -17,8 +17,6 @@ export interface Implicant {
 
 export type Cell = 0 | 1 | 'x';
 
-export const MAX_VARS = 6;
-
 /** The minterm rows (rows equal to 1). */
 export const mintermsOf = (table: readonly Cell[]) => table.flatMap((v, i) => (v === 1 ? [i] : []));
 export const dontCaresOf = (table: readonly Cell[]) => table.flatMap((v, i) => (v === 'x' ? [i] : []));
@@ -49,7 +47,7 @@ export function termText(imp: Implicant, names: readonly string[]): string {
 export const sopText = (terms: readonly Implicant[], names: readonly string[]) => (terms.length ? terms.map((t) => termText(t, names)).join(' + ') : '0');
 
 /** The canonical sum of products: one full term per 1 row. */
-export const canonicalSop = (table: readonly Cell[], n: number): Implicant[] => mintermsOf(table).map((m) => ({ value: m, mask: 0 }));
+export const canonicalSop = (table: readonly Cell[]): Implicant[] => mintermsOf(table).map((m) => ({ value: m, mask: 0 }));
 
 const popcount = (x: number) => {
   let c = 0;
@@ -215,7 +213,7 @@ export type Segment = (typeof SEGMENTS)[number];
  * right, c lower right, d bottom, e lower left, f upper left, g middle. 6, 7 and 9 use the forms
  * with a tail (6 and 9 light a and d; 7 lights a, b, c); b and d are lower case.
  */
-export const SEVEN_SEGMENT: Record<number, string> = {
+const SEVEN_SEGMENT: Record<number, string> = {
   0: 'abcdef',
   1: 'bc',
   2: 'abdeg',

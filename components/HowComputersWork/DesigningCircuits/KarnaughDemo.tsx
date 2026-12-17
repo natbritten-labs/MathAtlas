@@ -31,7 +31,7 @@ export function KarnaughDemo() {
   const [preset, setPreset] = useState('corners');
   const names = NAMES.slice(0, n);
   const minimal = useMemo(() => minimalSop(table, n), [table, n]);
-  const canonical = useMemo(() => canonicalSop(table, n), [table, n]);
+  const canonical = useMemo(() => canonicalSop(table), [table]);
   const primes = useMemo(() => primeImplicants(table, n).length, [table, n]);
   const costMin = sopCost(minimal, names);
   const costCan = sopCost(canonical, names);

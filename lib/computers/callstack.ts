@@ -37,8 +37,8 @@ export interface CallEvent {
   depth: number;
 }
 
-export const isCall = (r: StepRecord) => !!r.decoded && (r.decoded.def.cls === 'jal' || r.decoded.def.cls === 'jalr') && r.decoded.rd === 1;
-export const isReturn = (r: StepRecord) => !!r.decoded && r.decoded.def.cls === 'jalr' && r.decoded.rd === 0 && r.decoded.rs1 === 1;
+const isCall = (r: StepRecord) => !!r.decoded && (r.decoded.def.cls === 'jal' || r.decoded.def.cls === 'jalr') && r.decoded.rd === 1;
+const isReturn = (r: StepRecord) => !!r.decoded && r.decoded.def.cls === 'jalr' && r.decoded.rd === 0 && r.decoded.rs1 === 1;
 
 /** Keeps the active calls as the machine steps. Feed it every StepRecord in order. */
 export class CallTracker {
