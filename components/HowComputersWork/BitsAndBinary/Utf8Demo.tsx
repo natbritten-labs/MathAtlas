@@ -58,7 +58,7 @@ export function Utf8Demo() {
       callout = (
         <>
           {intro} Above {lastChar.length === 2 ? '127' : lastChar.length === 3 ? '2047' : '65,535'} it needs {lastChar.length} bytes. The first starts with{' '}
-          {lastChar.length} ones and a zero ({l.bytes[0].marker}), saying how many bytes follow, and each other byte starts with 10. The {l.codeBits.length} bits of the code
+          {lastChar.length} ones and a zero ({l.bytes[0].marker}), counting the bytes in the character, and each other byte starts with 10. The {l.codeBits.length} bits of the code
           point are dealt out {l.groups.join(', ')} across the bytes.
         </>
       );

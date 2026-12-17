@@ -140,7 +140,7 @@ export default function DesigningCircuitsPage() {
           <p>
             Minimising each segment on its own, as here, is not quite the cheapest decoder. A term that is not a prime implicant for one segment can still be worth using if another
             segment needs exactly that term already: it costs one wire instead of one gate. Multi-output minimisers search for such shared terms, and can
-            find decoders a few gates smaller than the separately minimised segments give.
+            find decoders a few gates smaller than the separately minimised segments give. Turn on A–F in the demo to see how much this matters: with no don’t-cares, the separately minimised segments need more gates than the canonical form, whose sixteen full-row terms are each built once and shared by every segment that uses them.
           </p>
         </DeepDive>
       </section>
@@ -150,7 +150,7 @@ export default function DesigningCircuitsPage() {
           <li>Every truth table becomes a circuit: one AND per row that outputs 1, all into one OR. This is the canonical sum of products.</li>
           <li>Terms that differ in one input merge: X·B + X·B̄ = X. A Karnaugh map puts such terms side by side, so merging is grouping neighbouring 1s, edges wrapping round.</li>
           <li>A group of 2<sup>k</sup> cells drops k inputs. Don’t-cares can join groups to make them bigger.</li>
-          <li>A seven-segment decoder is seven functions of the same inputs; don’t-cares and shared terms make it much smaller than its canonical form.</li>
+          <li>A seven-segment decoder is seven functions of the same inputs. Don’t-cares let each segment’s groups grow, and a term two segments need is built once.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also: <ModuleLink href="/logic">Logic</ModuleLink> for normal forms,{' '}

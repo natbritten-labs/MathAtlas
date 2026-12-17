@@ -73,7 +73,7 @@ export function SevenSegmentDemo() {
       <>
         <strong style={{ color: INK.unknown }}>Digit {wrong[0].toString(16).toUpperCase()} no longer looks right:</strong> segment{segWrong.length > 1 ? 's' : ''}{' '}
         {segWrong.join(', ')} {segWrong.length > 1 ? 'are' : 'is'} wrong. {wrong.length > 1 ? `${wrong.length} digits are affected. ` : ''}Tap the cell for that digit on segment{' '}
-        {segWrong[0]}’s map to put it back, or press Reset.
+        {segWrong[0]}’s map to put it back, or press Reset the tables.
       </>
     );
   else

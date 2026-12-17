@@ -209,8 +209,8 @@ export function ShiftAddDemo() {
         </div>
         <DemoCallout>{callout}</DemoCallout>
         <DemoNote>
-          Rows in yellow are the multiplicand shifted into place; grey rows of zeros are skipped additions. Swapping the factors changes how many additions are needed but not the
-          answer.
+          Rows in yellow are the multiplicand shifted into place; grey rows of zeros are skipped additions. Swapping the factors can change how many additions are needed, but never
+          the answer.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

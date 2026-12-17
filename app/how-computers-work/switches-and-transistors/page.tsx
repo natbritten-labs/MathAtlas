@@ -148,7 +148,7 @@ export default function SwitchesAndTransistorsPage() {
             supply shorts to ground.
           </li>
           <li>Every CMOS stage inverts. NOT takes two transistors, NAND and NOR four, and AND and OR six, because they need an extra inverter.</li>
-          <li>Any AND–OR formula becomes a single network with two transistors per variable, limited in practice by how many transistors sit in series.</li>
+          <li>Any AND–OR formula becomes a single network with two transistors for each appearance of a variable, limited in practice by how many transistors sit in series.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
