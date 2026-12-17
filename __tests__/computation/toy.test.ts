@@ -58,6 +58,18 @@ describe('the toy language', () => {
     expect(runToy('while 1 { print 1 }', '', 1e6).status).toBe('error');
   });
 
+  it('repeat detection stays cheap when a variable holds a long string', () => {
+    // A 16,384-character string, then a counter that never repeats a configuration. Every key
+    // holds the string, so recording 200,000 of them took gigabytes; recording now stops at a cap.
+    const src = 's = "x"\nwhile len(s) < 10000 { s = s + s }\ni = 0\nwhile 1 { i = i + 1 }';
+    const t0 = Date.now();
+    const r = runToy(src, 0, 200_000, {}, true);
+    expect(r.status).toBe('budget');
+    expect(Date.now() - t0).toBeLessThan(5000);
+    // Small programs still have their loops proved.
+    expect(runToy('n = 3\nwhile 1 { n = 3 }', 0, 1000, {}, true).status).toBe('loops');
+  });
+
   it('steps line by line with the right line numbers', () => {
     const r = startToy(parseToy('n = 2\nwhile n > 0 {\n  n = n - 1\n}\nprint n'), '', 100);
     const lines: number[] = [];

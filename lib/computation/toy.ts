@@ -59,6 +59,9 @@ export interface ToyProgram {
 const MAX_SOURCE = 4000;
 const MAX_NUMBER = 1e15;
 const MAX_STRING = 20_000;
+/** Repeat detection records at most this many configurations, or this many characters of them. */
+const MAX_SEEN = 200_000;
+const MAX_SEEN_CHARS = 20_000_000;
 /** Nested runs deeper than this count as having used up their budget. */
 export const MAX_DEPTH = 300;
 
@@ -310,6 +313,7 @@ export class ToyRun {
   /** Line of the most recent `check` call and what it answered, for display. */
   lastCheck: { line: number; answer: 0 | 1 } | null = null;
   private seen: Set<string> | null;
+  private seenChars = 0;
   private readonly startBudget: number;
 
   constructor(
@@ -346,14 +350,16 @@ export class ToyRun {
   step(): boolean {
     if (this.status !== 'running') return false;
     if (this.seen) {
-      if (this.seen.size < 200_000) {
-        const key = this.configKey();
-        if (this.seen.has(key)) {
-          this.status = 'loops';
-          return false;
-        }
-        this.seen.add(key);
+      const key = this.configKey();
+      if (this.seen.has(key)) {
+        this.status = 'loops';
+        return false;
       }
+      this.seen.add(key);
+      this.seenChars += key.length;
+      // Stop recording past a size cap. Keys hold every variable, so a program with a long string
+      // would otherwise keep hundreds of megabytes of them (and pay for each key on every step).
+      if (this.seen.size >= MAX_SEEN || this.seenChars > MAX_SEEN_CHARS) this.seen = null;
     }
     if (this.meter.left <= 0) {
       this.status = 'budget';
