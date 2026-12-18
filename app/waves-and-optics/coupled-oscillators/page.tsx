@@ -94,7 +94,7 @@ export default function CoupledOscillatorsPage() {
         </ClientOnly>
         <p className="text-sm leading-relaxed text-muted-foreground">
           Mass i obeys m uᵢ″ = K(uᵢ₊₁ − 2uᵢ + uᵢ₋₁). When the displacement changes slowly from mass to mass, the bracket is a² times the second derivative of u along the chain, so
-          the equation becomes u_tt = (Ka²/m) u_xx: the wave equation, with speed a√(K/m). Waves only a few masses long see the graininess, travel more slowly, and a narrow bump
+          the equation becomes u<sub>tt</sub> = (Ka²/m) u<sub>xx</sub>: the wave equation, with speed a√(K/m). Waves only a few masses long see the graininess, travel more slowly, and a narrow bump
           spreads out. This is dispersion, and it returns in{' '}
           <Link href="/waves-and-optics/light-is-a-wave" className={LINK}>
             Light Is a Wave
