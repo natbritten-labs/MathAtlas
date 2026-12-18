@@ -195,6 +195,6 @@ export function shade(rgb: readonly [number, number, number], a: number): [numbe
 }
 
 /** A diverging two-class shade from a probability p of class 1: class 0 colour below ½, class 1 above. */
-export function probabilityShade(p: number, c0: readonly [number, number, number], c1: readonly [number, number, number], strength = 0.55) {
+export function probabilityShade(p: number, c0: readonly [number, number, number], c1: readonly [number, number, number], strength = 0.35) {
   return p >= 0.5 ? shade(c1, (p - 0.5) * 2 * strength + 0.06) : shade(c0, (0.5 - p) * 2 * strength + 0.06);
 }
