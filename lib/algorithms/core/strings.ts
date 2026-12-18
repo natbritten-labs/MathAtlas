@@ -5,7 +5,7 @@
  * points, so accented letters count as one character.
  */
 
-export interface Attempt {
+interface Attempt {
   /** Where the pattern's first character sits in the text. */
   shift: number;
   /** Characters compared at this shift, in the order compared (pattern indices). */
@@ -125,8 +125,7 @@ export interface RabinKarpRun extends MatchRun {
 export function rabinKarpSearch(text: string, pattern: string, modulus = 1_000_003, base = 256, record = false): RabinKarpRun {
   const T = chars(text).map((c) => c.codePointAt(0)!);
   const P = chars(pattern).map((c) => c.codePointAt(0)!);
-  const { run, keep } = recorder(record);
-  const out: RabinKarpRun = { ...run, spurious: 0, hashChecks: 0 };
+  const out: RabinKarpRun = { matches: [], comparisons: 0, attempts: [], truncated: false, spurious: 0, hashChecks: 0 };
   const m = P.length;
   if (!m || m > T.length) return out;
   // Hashes stay below 2³¹ so sums of two never lose precision; products go through BigInt when needed.

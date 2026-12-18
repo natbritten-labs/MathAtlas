@@ -62,88 +62,6 @@ export function multiplyPolynomials(p: number[], q: number[]): number[] {
   return convolveFFT(p, q);
 }
 
-/**
- * Step-by-step convolution for visualization
- */
-interface ConvolutionStep {
-  step: number;
-  name: string;
-  description: string;
-  data: {
-    inputA?: Complex[];
-    inputB?: Complex[];
-    fftA?: Complex[];
-    fftB?: Complex[];
-    product?: Complex[];
-    result?: Complex[];
-  };
-}
-
-export function convolveWithSteps(a: number[], b: number[]): {
-  result: number[];
-  steps: ConvolutionStep[];
-} {
-  const steps: ConvolutionStep[] = [];
-  const resultLength = a.length + b.length - 1;
-  const n = Math.pow(2, Math.ceil(Math.log2(resultLength)));
-
-  // Pad to power of 2
-  const paddedA: Complex[] = a.map(x => complex(x));
-  const paddedB: Complex[] = b.map(x => complex(x));
-
-  while (paddedA.length < n) paddedA.push(complex(0));
-  while (paddedB.length < n) paddedB.push(complex(0));
-
-  steps.push({
-    step: 1,
-    name: 'Pad inputs',
-    description: `Zero-pad both inputs to length ${n} (power of 2)`,
-    data: { inputA: [...paddedA], inputB: [...paddedB] },
-  });
-
-  // Transform to frequency domain
-  const fftA = fftIterative(paddedA);
-  const fftB = fftIterative(paddedB);
-
-  steps.push({
-    step: 2,
-    name: 'FFT of A',
-    description: 'Transform first polynomial to frequency domain',
-    data: { inputA: [...paddedA], fftA: [...fftA] },
-  });
-
-  steps.push({
-    step: 3,
-    name: 'FFT of B',
-    description: 'Transform second polynomial to frequency domain',
-    data: { inputB: [...paddedB], fftB: [...fftB] },
-  });
-
-  // Pointwise multiply
-  const fftProduct = fftA.map((a, i) => multiply(a, fftB[i]));
-
-  steps.push({
-    step: 4,
-    name: 'Pointwise multiply',
-    description: 'Multiply corresponding frequency components',
-    data: { fftA: [...fftA], fftB: [...fftB], product: [...fftProduct] },
-  });
-
-  // Transform back
-  const ifftResult = fftComplex(fftProduct, true);
-
-  steps.push({
-    step: 5,
-    name: 'Inverse FFT',
-    description: 'Transform product back to coefficient domain',
-    data: { product: [...fftProduct], result: [...ifftResult] },
-  });
-
-  const result = ifftResult.slice(0, resultLength).map(z => Math.round(z.re * 1e10) / 1e10);
-
-  return { result, steps };
-}
-
 export function generateSignal(type: 'sine' | 'square' | 'triangle' | 'impulse', n: number): number[] {
   const signal: number[] = [];
 
@@ -196,12 +114,6 @@ export function generateKernel(type: 'gaussian' | 'boxcar' | 'derivative', size:
  * Number Theoretic Transform (NTT) - FFT over finite fields
  * Used for exact integer arithmetic (no floating-point errors)
  */
-export const NTT_PRIMES = [
-  { p: 998244353, g: 3, maxN: 1 << 23 },  // Common competitive programming prime
-  { p: 167772161, g: 3, maxN: 1 << 25 },
-  { p: 469762049, g: 3, maxN: 1 << 26 },
-];
-
 export function modPow(base: bigint, exp: bigint, mod: bigint): bigint {
   let result = BigInt(1);
   base = base % mod;

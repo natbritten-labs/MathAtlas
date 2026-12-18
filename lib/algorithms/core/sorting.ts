@@ -273,7 +273,7 @@ export const SORT_NAMES: Record<SortAlgorithm, string> = {
 };
 
 /** Apply one recorded event to an array (in place). Returns the array for chaining. */
-export function applyEvent(a: number[], e: SortEvent): number[] {
+function applyEvent(a: number[], e: SortEvent): number[] {
   if (e.t === 'swap') {
     const t = a[e.i];
     a[e.i] = a[e.j];

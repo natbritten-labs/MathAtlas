@@ -7,7 +7,7 @@
 import { kruskal, type Point } from './mst';
 import type { Edge } from './graph';
 
-export const distance = (p: Point, q: Point) => Math.hypot(p.x - q.x, p.y - q.y);
+const distance = (p: Point, q: Point) => Math.hypot(p.x - q.x, p.y - q.y);
 
 export function tourLength(points: readonly Point[], tour: readonly number[]): number {
   let s = 0;

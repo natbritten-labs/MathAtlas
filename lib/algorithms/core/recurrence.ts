@@ -53,7 +53,7 @@ export function recursionLevels(rec: DivideConquer, n: number): Level[] {
   return levels;
 }
 
-export type MasterCase = 'leaves' | 'balanced' | 'root';
+type MasterCase = 'leaves' | 'balanced' | 'root';
 
 export interface MasterVerdict {
   /** log_b a: the exponent of the number of leaves. */

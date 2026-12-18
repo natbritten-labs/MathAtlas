@@ -19,7 +19,7 @@ export function seededRng(seed: number): Rng {
 }
 
 /** An integer in [lo, hi], both inclusive. */
-export function randomInt(rng: Rng, lo: number, hi: number): number {
+function randomInt(rng: Rng, lo: number, hi: number): number {
   return lo + Math.floor(rng() * (hi - lo + 1));
 }
 

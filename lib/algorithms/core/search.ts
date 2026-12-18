@@ -4,7 +4,7 @@
  * after a cap so a broken search that loops for ever still returns.
  */
 
-export interface Probe {
+interface Probe {
   lo: number;
   hi: number;
   mid: number;

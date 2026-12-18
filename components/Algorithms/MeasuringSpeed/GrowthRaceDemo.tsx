@@ -31,7 +31,6 @@ export function GrowthRaceDemo() {
   const [factor, setFactor] = useState(1);
   const [logY, setLogY] = useState(true);
   const models = GROWTH_MODELS.filter((m) => SHOWN.includes(m.id));
-  const maxN = 10 ** maxExp;
   const series = useMemo(() => {
     const xs: number[] = [];
     for (let k = 0; k <= 120; k++) xs.push(Math.round(10 ** ((maxExp * k) / 120) * 1000) / 1000);

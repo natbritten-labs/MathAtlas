@@ -93,7 +93,7 @@ export function neighbourGraph(points: readonly Point[], k = 4): Edge[] {
   return edges;
 }
 
-export interface MstStep {
+interface MstStep {
   /** Index of the edge considered. */
   edge: number;
   accepted: boolean;
