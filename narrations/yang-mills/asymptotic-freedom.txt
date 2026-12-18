@@ -1,0 +1,9 @@
+Electric charge looks stronger the closer you get. The vacuum around it fills with pairs, and they hide part of the charge. Get inside the cloud, and you see more of it.
+
+The strong force does the opposite. Get closer, and it fades. This is called asymptotic freedom, and in the first demo you can see where it comes from. Every particle does two things. Its charge, in blue, screens. Its spin, in amber, acts like a little magnet, and pulls the other way. For gluons, the spin wins by a factor of twelve. Start adding quarks, and they push back. For three colours, sixteen kinds of quark are allowed. Add a seventeenth, and the freedom is gone.
+
+Now run the same story towards low energy. The force grows, and at some distance it becomes strong. That distance is nowhere in the equations. The theory made it up by itself, and the mass gap should be set by it. But the formula for it has a strange property. Expand it in powers of the coupling, and every single term is zero. You could calculate for ever, order by order, and never see a mass.
+
+So people measure. The second demo has real results from six lattices, each one finer than the last. On the left, the masses sink towards zero, because the lattice is getting finer. On the right, divide one mass by the other, and the ratio hardly moves. Follow the green line back to zero spacing, and you have a number that belongs to the continuum.
+
+The last demo is a cousin of the theory, small enough to run in front of you. Arrows on a flat sheet, coloured by direction. Turn the coupling up a little, and the patches of colour get about twice as big. Turn it up again, and they double again. They never become infinite, as far as anyone can tell. That is a mass gap, at work.

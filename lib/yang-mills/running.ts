@@ -75,6 +75,17 @@ export function runCoupling(alpha0: number, b: { b0: number; b1: number }, decad
   return out;
 }
 
+/**
+ * The lattice spacing in units of 1/Λ for SU(N) without quarks at β = 2N/g², from two loops:
+ * aΛ = (c₀g²)^(−c₁/2c₀²) e^{−1/2c₀g²}, with c₀ = b₀/16π² and c₁ = b₁/(16π²)².
+ */
+export function twoLoopSpacing(colours: number, beta: number): number {
+  const { b0, b1 } = betaCoefficients({ colours, fermions: 0, scalars: 0 });
+  const c0 = b0 / (16 * Math.PI ** 2);
+  const x = (c0 * 2 * colours) / beta;
+  return x ** (-b1 / (2 * b0 * b0)) * Math.exp(-1 / (2 * x));
+}
+
 // --- 2. The O(3) model in two dimensions ---------------------------------------------------------------------
 
 /** Spins on an L × L torus with weight e^{β Σ s·s′}, updated by Wolff's cluster algorithm (1989). */

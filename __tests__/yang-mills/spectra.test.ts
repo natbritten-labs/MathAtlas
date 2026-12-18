@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { su2AsymptoticScaling } from '@/lib/qft/lattice-gauge';
 import { makeRng, meanAndError } from '@/lib/qft/numerics';
 import { advanceSu2Sim, makeSu2Sim, su2LoopAverages } from '@/lib/qft/lattice-gauge';
 import { boxLevels, chainCorrelation, chainGap, chainRatio, chainResponse, CHAINS, isingLowest, isingMode, isingSectors, makeDrivenChain, sampleChain, stepDrivenChain, tridiagonalLowest } from '@/lib/yang-mills/chains';
 import { CANDIDATES, gridX, imaginaryStep, meanEnergy, normaliseState, positivity, realStep, wellLevels, wellState, WELLS } from '@/lib/yang-mills/euclid';
-import { betaCoefficients, correlationLength, helicityContribution, makeSpinSim, o3AsymptoticLength, runCoupling, structureFactors, wolffStep } from '@/lib/yang-mills/running';
+import { betaCoefficients, correlationLength, helicityContribution, makeSpinSim, o3AsymptoticLength, runCoupling, structureFactors, twoLoopSpacing, wolffStep } from '@/lib/yang-mills/running';
 import { ACTIONS, character, continuumLoop, latticeLoopAtSpacing, loopFactor, planeLoop, plaquetteWeight, torusLoop } from '@/lib/yang-mills/two-d';
 import { fitLine, GLUEBALLS_BY_N, massRatio, O3_LENGTHS, SPECTRA, SU2_3D, SU2_3D_CONTINUUM, SU2_4D, SU3_4D } from '@/lib/yang-mills/data';
 
@@ -156,5 +157,17 @@ describe('published tables', () => {
     expect(fitLine([{ x: 1, y: [1, 1] }, { x: 1, y: [2, 1] }])).toBeNull();
     for (const g of GLUEBALLS_BY_N) expect(g.masses['0++']![0]).toBeLessThan(g.masses['2++']![0]);
     for (const s of SPECTRA) expect(Math.min(...s.states.map((x) => x.mev))).toBe(s.states[0].mev);
+  });
+});
+
+describe('two-loop spacing', () => {
+  it('agrees with the SU(2) formula of the quantum field theory module', () => {
+    const r = (b: number) => twoLoopSpacing(2, b) ** 2 / su2AsymptoticScaling(b);
+    expect(r(2.7) / r(2.3)).toBeCloseTo(1, 9);
+  });
+  it('falls more slowly than the measured SU(2) spacing at these couplings', () => {
+    const a = SU2_4D[0];
+    const b = SU2_4D[SU2_4D.length - 1];
+    expect(a.sqrtSigma[0] / b.sqrtSigma[0]).toBeGreaterThan(twoLoopSpacing(2, a.beta) / twoLoopSpacing(2, b.beta));
   });
 });
