@@ -1,0 +1,54 @@
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { act, cleanup, fireEvent, render } from '@testing-library/react';
+import { exerciseComponent, expectFinite } from '../proofs/driveDemo';
+import { AFirstLook } from '@/components/YangMills/TheProblem/AFirstLook';
+import { GrowTheBox } from '@/components/YangMills/TheProblem/GrowTheBox';
+import { WhichGroup } from '@/components/YangMills/TheProblem/WhichGroup';
+
+const DEMOS = {
+  WhichGroup, GrowTheBox, AFirstLook,
+};
+
+beforeAll(() => {
+  globalThis.ResizeObserver ??= class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  } as unknown as typeof ResizeObserver;
+});
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+});
+
+describe('every demo stays finite under every control', () => {
+  for (const [name, Demo] of Object.entries(DEMOS)) {
+    it(name, () => exerciseComponent(Demo), 30000);
+  }
+});
+
+/** Let timers and frames run for a while, so that simulations get past their first slices. */
+async function wait(ms: number) {
+  await act(async () => {
+    await new Promise((r) => setTimeout(r, ms));
+  });
+}
+
+describe('demos that compute over time', () => {
+  it('keep producing finite numbers as they run', async () => {
+    const all = Object.entries(DEMOS).map(([name, Demo]) => ({ name, ...render(<Demo />) }));
+    await wait(1500);
+    for (const { container } of all) expectFinite(container);
+  }, 30000);
+});
+
+describe('the problem', () => {
+  it('names the group and excludes U(1)', () => {
+    const { getByText, container } = render(<WhichGroup />);
+    expect(container.textContent).toContain('SU(3) is on the list');
+    fireEvent.click(getByText('U(1)'));
+    expect(container.textContent).toContain('U(1) is not on the list');
+    fireEvent.click(getByText('Exceptional'));
+    expect(container.textContent).toContain('G₂ is on the list');
+  });
+});

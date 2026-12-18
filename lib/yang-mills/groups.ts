@@ -221,5 +221,8 @@ export function coxeterProjection(family: Family, rank: number): { x: number; y:
     const long = dot(vec, vec) > 1.99;
     out.push({ x, y, long }, { x: -x, y: -y, long });
   }
-  return out;
+  // Turn the picture so that its first root points straight up.
+  const size = Math.hypot(out[0].x, out[0].y);
+  const [c, s] = [out[0].y / size, out[0].x / size];
+  return out.map((p) => ({ x: c * p.x - s * p.y, y: s * p.x + c * p.y, long: p.long }));
 }
