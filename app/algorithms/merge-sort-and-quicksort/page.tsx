@@ -7,7 +7,7 @@ import { DeepDive } from '@/components/shared/DeepDive';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
 import { Formula, TheoremProof } from '@/components/ProofTechniques/shared/Proof';
-import { SortStepper } from '@/components/Algorithms/shared/SortStepper';
+import { MergeQuickStepper } from '@/components/Algorithms/MergeQuick/MergeQuickStepper';
 import { MergeTreeDemo } from '@/components/Algorithms/MergeQuick/MergeTreeDemo';
 import { SortRaceDemo } from '@/components/Algorithms/MergeQuick/SortRaceDemo';
 
@@ -43,16 +43,7 @@ export default function MergeQuickPage() {
             }
           />
           <ClientOnly minHeight={700}>
-            <SortStepper
-              algorithms={['merge', 'quick']}
-              initial="merge"
-              initialN={20}
-              maxN={64}
-              quickControls
-              summary={(alg, c, n) =>
-                `n log₂ n = ${Math.round(n * Math.log2(n))} and n(n − 1)/2 = ${(n * (n - 1)) / 2}.${alg === 'quick' ? ' Try sorted input with the first-element pivot.' : ''}`
-              }
-            />
+            <MergeQuickStepper />
           </ClientOnly>
           <p className="text-sm leading-relaxed text-muted-foreground">
             Merging two sorted lists is easy: compare their front values and take the smaller, so each comparison places one value. Partitioning is just as cheap: one sweep compares
