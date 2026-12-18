@@ -65,11 +65,6 @@ export function bloomOptimalK(m: number, n: number): number {
   return Math.max(1, Math.round((m / n) * Math.LN2));
 }
 
-/** Bits per key needed for false positive rate p with the best k: −ln p / (ln 2)². */
-export function bloomBitsPerKey(p: number): number {
-  return -Math.log(p) / (Math.LN2 * Math.LN2);
-}
-
 /** Insert n distinct keys, then test `trials` keys never inserted; the measured false positive rate. */
 export function measureBloom(m: number, k: number, n: number, trials: number, seed = 1): number {
   const f = new BloomFilter(m, k);

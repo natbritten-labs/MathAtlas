@@ -101,7 +101,7 @@ export default function ArraysAndMemoryPage() {
             <Link href="/data-structures/balanced-trees" className={LINK}>
               Balanced Trees
             </Link>{' '}
-            do better, about log_B n, by putting B keys in every node.
+            do better, about log<sub>B</sub> n, by putting B keys in every node.
           </p>
         </DeepDive>
       </section>

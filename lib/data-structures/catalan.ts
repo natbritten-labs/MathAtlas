@@ -117,7 +117,7 @@ export function shapeOfOrder(keys: readonly number[]): Shape | null {
   return strip(root);
 }
 
-export function harmonic(n: number): number {
+function harmonic(n: number): number {
   let s = 0;
   for (let k = 1; k <= n; k++) s += 1 / k;
   return s;

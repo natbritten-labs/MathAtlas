@@ -4,10 +4,10 @@
  * undo and redo.
  */
 
-export const OPENERS: Record<string, string> = { '(': ')', '[': ']', '{': '}' };
+const OPENERS: Record<string, string> = { '(': ')', '[': ']', '{': '}' };
 const CLOSERS: Record<string, string> = { ')': '(', ']': '[', '}': '{' };
 
-export interface BracketStep {
+interface BracketStep {
   index: number;
   char: string;
   action: 'push' | 'pop' | 'mismatch' | 'unexpected';

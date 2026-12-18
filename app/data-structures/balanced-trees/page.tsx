@@ -50,7 +50,7 @@ export default function BalancedTreesPage() {
           <p>
             Let N(h) be the fewest nodes an AVL tree of height h can have. Such a tree has a root, one subtree of height h − 1 and, at the thinnest, another of height h − 2, so
             N(h) = N(h − 1) + N(h − 2) + 1 with N(1) = 1 and N(2) = 2. Adding 1 to both sides shows that N(h) + 1 follows the Fibonacci recurrence, and N(h) = F(h + 2) − 1. Since
-            F(k) &gt; φᵏ⁻² with φ = (1 + √5)/2, a tree of height h has n ≥ F(h + 2) − 1 &gt; φʰ − 1 keys, so h &lt; log_φ(n + 1) = log₂(n + 1)/log₂ φ ≈ 1.44 log₂(n + 1), within
+            F(k) &gt; φᵏ⁻² with φ = (1 + √5)/2, a tree of height h has n ≥ F(h + 2) − 1 &gt; φʰ − 1 keys, so h &lt; log<sub>φ</sub>(n + 1) = log₂(n + 1)/log₂ φ ≈ 1.44 log₂(n + 1), within
             the bound stated.
           </p>
         </TheoremProof>
@@ -89,7 +89,7 @@ export default function BalancedTreesPage() {
         <DeepDive title="Why the height bound is so small" accentColor="cyan">
           <p>
             The root has at least one key and two children, and every other internal node has at least t children, so depth d below the root holds at least 2tᵈ⁻¹ nodes, each with
-            at least t − 1 keys. A tree whose leaves are h levels below the root therefore holds n ≥ 2tʰ − 1 keys, and h ≤ log_t((n + 1)/2). For t = 100 and a million keys,
+            at least t − 1 keys. A tree whose leaves are h levels below the root therefore holds n ≥ 2tʰ − 1 keys, and h ≤ log<sub>t</sub>((n + 1)/2). For t = 100 and a million keys,
             h ≤ 2.85: the leaves are at most two levels below the root, three levels in all. The upper levels are few enough to stay
             in memory, so a search usually costs one disk read. The same reasoning applies to cache lines in memory, as in{' '}
             <Link href="/data-structures/arrays-and-memory" className={LINK}>

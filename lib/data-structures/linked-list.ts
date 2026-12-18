@@ -7,7 +7,7 @@
 import { Cache, type CacheConfig } from '@/lib/computers/cache';
 import { seededRng, shuffled } from '@/lib/algorithms/core/random';
 
-export interface ListNode {
+interface ListNode {
   value: number;
   /** Index of the next node in the pool, or −1 for the end of the list. */
   next: number;
@@ -127,7 +127,7 @@ export function reverse(list: LinkedList): LinkedList {
 // Cycle detection
 // ---------------------------------------------------------------------------------------------
 
-export interface FloydStep {
+interface FloydStep {
   tortoise: number;
   hare: number;
   phase: 'meet' | 'find-start' | 'measure';
@@ -243,9 +243,9 @@ export function rhoShape(mu: number, lambda: number): number[] {
 // Array against linked list, counted in cache misses
 // ---------------------------------------------------------------------------------------------
 
-export const DEMO_CACHE: CacheConfig = { sets: 64, ways: 4, blockSize: 64, policy: 'LRU' };
+const DEMO_CACHE: CacheConfig = { sets: 64, ways: 4, blockSize: 64, policy: 'LRU' };
 /** Cycles charged per access in the cost model: a hit in cache, a miss to main memory. */
-export const HIT_CYCLES = 1;
+const HIT_CYCLES = 1;
 export const MISS_CYCLES = 100;
 
 export interface InsertCost {

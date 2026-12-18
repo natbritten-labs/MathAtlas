@@ -38,7 +38,7 @@ function newNode(key: number, red = false): TreeNode {
   return { key, left: null, right: null, height: 1, red };
 }
 
-export function cloneTree(n: TreeNode | null): TreeNode | null {
+function cloneTree(n: TreeNode | null): TreeNode | null {
   if (!n) return null;
   return { key: n.key, height: n.height, red: n.red, left: cloneTree(n.left), right: cloneTree(n.right) };
 }

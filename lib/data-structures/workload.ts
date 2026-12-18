@@ -327,7 +327,7 @@ function heapFillGap(a: number[], i: number): number {
   }
 }
 
-export function makeImpl(name: ImplName): SetImpl {
+function makeImpl(name: ImplName): SetImpl {
   switch (name) {
     case 'unsorted':
       return unsortedArray();

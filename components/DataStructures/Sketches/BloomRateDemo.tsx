@@ -29,7 +29,7 @@ export function BloomRateDemo() {
           label={`False positive rate against the number of hash functions at ${bits} bits per key`}
           height={270}
           series={[
-            { label: 'predicted: (1 − e^(−kn/m))ᵏ', colour: INK.theory, dashed: true, points: KS.map((j) => [j, bloomFalsePositiveRate(m, KEYS, j)] as [number, number]) },
+            { label: 'predicted by the formula', colour: INK.theory, dashed: true, points: KS.map((j) => [j, bloomFalsePositiveRate(m, KEYS, j)] as [number, number]) },
             { label: 'measured', colour: INK.item, dotsOnly: true, points: KS.map((j, i) => [j, measured[i]] as [number, number]) },
             { label: 'your k', colour: INK.current, dotsOnly: true, points: [[k, rate]] },
           ]}

@@ -51,15 +51,15 @@ export default function ProbabilisticStructuresPage() {
         <TheoremProof
           accent="cyan"
           name="false positive rate"
-          statement={<>With m bits, n stored keys and k random hash functions, the false positive rate is about (1 − e^(−kn/m))ᵏ, smallest when k = (m/n) ln 2, where it is about 0.6185 to the power m/n.</>}
+          statement={<>With m bits, n stored keys and k random hash functions, the false positive rate is about (1 − e<sup>−kn/m</sup>)ᵏ, smallest when k = (m/n) ln 2, where it is about 0.6185<sup>m/n</sup>.</>}
         >
           <p>
-            Storing n keys picks kn bits at random. A given bit is missed by all of them with probability (1 − 1/m)ᵏⁿ ≈ e^(−kn/m), so a fraction of about p = 1 − e^(−kn/m) of the bits is on. A new
+            Storing n keys picks kn bits at random. A given bit is missed by all of them with probability (1 − 1/m)<sup>kn</sup> ≈ e<sup>−kn/m</sup>, so a fraction of about p = 1 − e<sup>−kn/m</sup> of the bits is on. A new
             key’s k bits are then all on with probability about pᵏ. This treats the bits as independent, which is very nearly true for large m.
           </p>
           <p>
             To choose k, write k = −(m/n) ln(1 − p). The logarithm of the rate is k ln p = −(m/n) ln(1 − p) ln p, and the product ln(1 − p) ln p is symmetric in p and 1 − p and largest at
-            p = 1/2. So the best filter is half full: e^(−kn/m) = 1/2, giving k = (m/n) ln 2 and a rate of (1/2)ᵏ = 0.6185… to the power m/n. Ten bits per key give a rate just under 1%,
+            p = 1/2. So the best filter is half full: e<sup>−kn/m</sup> = 1/2, giving k = (m/n) ln 2 and a rate of (1/2)ᵏ = 0.6185…<sup>m/n</sup>. Ten bits per key give a rate just under 1%,
             whatever the size of the keys.
           </p>
         </TheoremProof>
