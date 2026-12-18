@@ -1,0 +1,11 @@
+To make a quantum theory, Richard Feynman said, add up every possible history, each with its own spinning phase. For one particle that works well. For a field filling all of space and time, nobody knows how to say exactly what the sum means.
+
+There is a trick, and it looks like a joke. Let time be imaginary.
+
+The first demo shows what that does. A blue wave sits in a well. In real time, it sloshes back and forth for ever, and its energy never changes. Switch to imaginary time, and it sinks. The dashed green curve is the ground state, the calmest state there is, and the blue wave settles onto it. On the right, the energy falls in a straight line, and the steepness of that line is the gap.
+
+In imaginary time, the spinning phases become ordinary positive weights. That is a problem in probability, and a computer can sample it.
+
+But you want to come back to real time at the end. When is that allowed? Konrad Osterwalder and Robert Schrader answered in the nineteen seventies. The heart of it is called reflection positivity, and the second demo lets you test it. Choose a candidate, drawn in orange. The bell curve looks perfectly well behaved. But the test finds a combination of times, in red, whose squared length would be negative. No quantum theory can contain such a thing, so the bell curve is rejected. The simple exponential passes. So does a slow power law, which has no gap at all. The axioms do not give you a gap for free.
+
+The last demo is a ledger. Pick a theory, and see which boxes it ticks. A free field meets every axiom, but its particles ignore each other. Yang-Mills theory in two dimensions is completely solved, but two is not four. In the autumn of twenty twenty-six, a construction in four dimensions filled in most of the column. One box is still marked open, in violet. It is the mass gap.

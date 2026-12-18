@@ -19,6 +19,9 @@ import { UniformFields } from '@/components/YangMills/Equations/UniformFields';
 import { QuantumChain } from '@/components/YangMills/MassGap/QuantumChain';
 import { CorrelationDecay } from '@/components/YangMills/MassGap/CorrelationDecay';
 import { DriveTheChain } from '@/components/YangMills/MassGap/DriveTheChain';
+import { TurnTime } from '@/components/YangMills/Quantising/TurnTime';
+import { ReflectionTest } from '@/components/YangMills/Quantising/ReflectionTest';
+import { AxiomLedger } from '@/components/YangMills/Quantising/AxiomLedger';
 import { AFirstLook } from '@/components/YangMills/TheProblem/AFirstLook';
 import { GrowTheBox } from '@/components/YangMills/TheProblem/GrowTheBox';
 import { WhichGroup } from '@/components/YangMills/TheProblem/WhichGroup';
@@ -31,6 +34,7 @@ const DEMOS = {
   ColourTransport, WavesThatCollide, WhoInteracts,
   InstantonViewer, CoolingToInstantons, UniformFields,
   QuantumChain, CorrelationDecay, DriveTheChain,
+  TurnTime, ReflectionTest, AxiomLedger,
 };
 
 beforeAll(() => {
