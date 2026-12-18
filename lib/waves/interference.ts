@@ -52,15 +52,13 @@ export function slitsIntensity(theta: number, wavelength: number, a: number, d: 
   return single * array;
 }
 
-/** Angles of the bright orders of a grating of spacing d: sin θₘ = mλ/d, for every m that exists. */
-export function gratingOrders(wavelength: number, d: number): { m: number; theta: number }[] {
-  const out: { m: number; theta: number }[] = [];
-  const max = Math.floor(d / wavelength);
-  for (let m = -max; m <= max; m++) {
-    const s = (m * wavelength) / d;
-    if (Math.abs(s) <= 1) out.push({ m, theta: Math.asin(s) });
-  }
-  return out;
+/**
+ * Reflection grating lit at angle θᵢ from the normal: d (sin θₘ − sin θᵢ) = mλ, with m = 0 the
+ * mirror reflection. Angles are measured from the normal on the mirror side.
+ */
+export function gratingAngle(m: number, wavelength: number, d: number, incidence: number): number {
+  const s = Math.sin(incidence) + (m * wavelength) / d;
+  return Math.abs(s) > 1 ? NaN : Math.asin(s);
 }
 
 /**

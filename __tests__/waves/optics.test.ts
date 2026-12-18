@@ -7,7 +7,7 @@ import {
   filmReflectance,
   filmReflectanceTwoBeam,
   fringeSpacing,
-  gratingOrders,
+  gratingAngle,
   phasorSum,
   rayleighAngle,
   slitsIntensity,
@@ -89,7 +89,12 @@ describe('interference', () => {
     }
     // Principal maximum at sin θ = λ/d.
     expect(slitsIntensity(Math.asin(0.5), 1, 0, d, N)).toBeCloseTo(1, 9);
-    expect(gratingOrders(0.65, 1.6).map((o) => o.m)).toEqual([-2, -1, 0, 1, 2]);
+    expect(Math.sin(gratingAngle(1, 0.65, 1.6, 0))).toBeCloseTo(0.65 / 1.6, 12);
+    // Red light straight down on a CD has two orders a side; on a Blu-ray disc it has none.
+    expect([-3, -2, -1, 0, 1, 2, 3].filter((m) => Number.isFinite(gratingAngle(m, 0.65, 1.6, 0)))).toEqual([-2, -1, 0, 1, 2]);
+    expect(gratingAngle(1, 0.65, 0.32, 0)).toBeNaN();
+    // m = 0 is the mirror reflection.
+    expect(gratingAngle(0, 0.65, 1.6, 0.4)).toBeCloseTo(0.4, 12);
   });
 
   it('Bessel J₁ and the Airy pattern', () => {
