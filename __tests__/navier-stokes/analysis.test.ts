@@ -14,7 +14,8 @@ import {
 } from '@/lib/navier-stokes/scaling';
 import { bkmIntegral, boxDimension, candidateSet, dyadicRadii, parabolicCounts, scaledDissipation, trapezoid } from '@/lib/navier-stokes/regularity';
 import { FLOW_EXAMPLES, kolmogorovScales, kolmogorovSpectrum } from '@/lib/navier-stokes/turbulence';
-import { negativeNorm, oscillationStages, peanoNumerical, peanoSolution } from '@/lib/navier-stokes/nonuniqueness';
+import { jumpEntropyProduction, weakResidual } from '@/lib/navier-stokes/burgers';
+import { logClockSolution, negativeNorm, oscillationStages, peanoNumerical, peanoSolution, periodicAverage, twoJumpSolution } from '@/lib/navier-stokes/nonuniqueness';
 import { forcingNorms } from '@/lib/navier-stokes/forcing';
 import { CLAY_STATEMENTS, STATUS_ENTRIES } from '@/lib/navier-stokes/status';
 
@@ -139,5 +140,36 @@ describe('status data', () => {
     }
     const dates = STATUS_ENTRIES.map((e) => e.date);
     expect([...dates].sort()).toEqual(dates);
+  });
+});
+
+describe('Families of solutions from one start', () => {
+  it('logClockSolution solves t y′ = y − y³ and vanishes at t = 0', () => {
+    for (const C of [0, 0.5, 2, -3]) {
+      expect(logClockSolution(C, 0)).toBeCloseTo(0, 15);
+      for (const t of [0.01, 0.4, 2]) {
+        const h = 1e-5 * t;
+        const slope = (logClockSolution(C, t + h) - logClockSolution(C, t - h)) / (2 * h);
+        const y = logClockSolution(C, t);
+        expect(t * slope).toBeCloseTo(y - y ** 3, 7);
+      }
+    }
+  });
+
+  it('every two-jump solution passes the weak test and creates energy', () => {
+    for (const m of [-3, -1, 0, 0.7, 1, 4]) {
+      const s = twoJumpSolution(-1, 1, m);
+      expect(s.creation).toBeGreaterThan(0);
+      expect(s.creation).toBeCloseTo(jumpEntropyProduction(-1, m, s.speeds[0]) + jumpEntropyProduction(m, 1, s.speeds[1]), 12);
+      for (const x0 of [-1, 0, 0.5, 1.5]) expect(Math.abs(weakResidual(s.u, { x0, t0: 1.5, a: 1, b: 0.9 }, 300))).toBeLessThan(0.006);
+    }
+  });
+
+  it('periodicAverage keeps the mean and removes fast waves', () => {
+    const n = 4096;
+    const w = Float64Array.from({ length: n }, (_, j) => 1 + Math.cos((2 * Math.PI * 64 * j) / n));
+    const avg = periodicAverage(w, 256);
+    expect(Math.max(...avg.map((v) => Math.abs(v - 1)))).toBeLessThan(0.01);
+    expect(periodicAverage([3, 3, 3, 3], 0)).toEqual(Float64Array.from([3, 3, 3, 3]));
   });
 });

@@ -78,6 +78,45 @@ export function oscillationStages(target: (x: number) => number, lambda0: number
   return out;
 }
 
+/**
+ * A solution of y′ = (y − y³)/t, y(0) = 0, for each constant C: y = Ct/√(1 + C²t²). In the clock
+ * τ = ln t the equation is dy/dτ = y − y³, whose state y = 0 is unstable, so a whole family leaves it
+ * from τ = −∞. This is the branching of Jia and Šverák's programme in one variable.
+ */
+export function logClockSolution(C: number, t: number): number {
+  const s = C * t;
+  return s / Math.sqrt(1 + s * s);
+}
+
+/** A moving average of periodic samples over a window of `width` samples centred on each one. */
+export function periodicAverage(values: ArrayLike<number>, width: number): Float64Array {
+  const n = values.length;
+  const half = Math.max(0, Math.min(Math.floor(n / 2) - 1, Math.round(width / 2)));
+  let sum = 0;
+  for (let j = -half; j <= half; j++) sum += values[(j + n) % n];
+  const out = new Float64Array(n);
+  for (let j = 0; j < n; j++) {
+    out[j] = sum / (2 * half + 1);
+    sum += values[(j + half + 1) % n] - values[(j - half + n) % n];
+  }
+  return out;
+}
+
+/**
+ * A family of weak solutions of Burgers' equation from the same rising step (uL < uR): insert any
+ * middle value m, bounded by two jumps that each move at the average of their sides. `creation` is
+ * the energy the jumps create per unit time, Σ(rise)³/12, positive for every m.
+ */
+export function twoJumpSolution(uL: number, uR: number, m: number): { u: (x: number, t: number) => number; speeds: [number, number]; creation: number } {
+  const s1 = (uL + m) / 2;
+  const s2 = (m + uR) / 2;
+  return {
+    u: (x, t) => (x < s1 * t ? uL : x < s2 * t ? m : uR),
+    speeds: [s1, s2],
+    creation: ((m - uL) ** 3 + (uR - m) ** 3) / 12,
+  };
+}
+
 /** The branching solutions of y′ = 2√|y|, y(0) = 0: zero until c, then (t − c)². */
 export function peanoSolution(c: number, t: number): number {
   return t <= c ? 0 : (t - c) ** 2;
