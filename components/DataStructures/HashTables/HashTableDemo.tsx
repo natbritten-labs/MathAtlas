@@ -80,11 +80,13 @@ export function HashTableDemo() {
     else if (last.op === 'insert')
       callout =
         collision === 'linear'
-          ? last.r.probes === 1
+          ? last.r.at === last.r.home && last.r.probes > 1
+            ? `${what} That slot held a tombstone. It checked ${last.r.probes} slots to be sure the word was not stored further along, then reused slot ${last.r.at}.`
+            : last.r.probes === 1
             ? `${what} The slot was free: stored at once.`
-            : `${what} Slot ${last.r.home} was taken, so it probed onward (orange) and stored the word in slot ${last.r.at} after ${last.r.probes} probes.`
+            : `${what} Slot ${last.r.home} was taken, so it probed onward (orange) for ${last.r.probes} probes in all and stored the word in slot ${last.r.at}.`
           : `${what} It joins the chain in bucket ${last.r.home}, ${last.r.probes === 0 ? 'which was empty' : `after comparing with the ${last.r.probes} key${last.r.probes === 1 ? '' : 's'} already there`}.`;
-    else if (last.op === 'find') callout = `${what} ${last.r.ok ? `Found after ${last.r.probes} probe${last.r.probes === 1 ? '' : 's'}.` : `Not there: ${collision === 'linear' ? 'the search stops at the first empty slot' : 'the chain ran out'}, after ${last.r.probes} probe${last.r.probes === 1 ? '' : 's'}.`}`;
+    else if (last.op === 'find') callout = `${what} ${last.r.ok ? `Found after ${last.r.probes} probe${last.r.probes === 1 ? '' : 's'}.` : `Not there: ${collision === 'chaining' ? 'the chain ran out' : t.slots.includes(null) ? 'the search stops at the first empty slot' : 'with no empty slot to stop at, the search checked them all'}, after ${last.r.probes} probe${last.r.probes === 1 ? '' : 's'}.`}`;
     else callout = `${what} ${last.r.ok ? (collision === 'linear' ? `Deleted, leaving a tombstone (†) in slot ${last.r.at}: an empty slot there would cut the run and hide keys stored beyond it.` : 'Removed from its chain.') : 'It was not in the table.'}`;
   }
   return (

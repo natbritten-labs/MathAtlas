@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { seededRng } from '@/lib/algorithms/core/random';
 import { HashTable, collidingKeys, TOMBSTONE } from '@/lib/data-structures/hash-table';
-import { birthdayCollisionProbability, birthdayHalf, chainingExpected, linearProbingExpected, mix32, stringHash } from '@/lib/data-structures/hashing';
+import { birthdayCollisionProbability, birthdayHalf, chainingExpected, linearProbingExact, linearProbingExpected, mix32, stringHash } from '@/lib/data-structures/hashing';
 import { accountingFee, boundaryWorkload, growthSummary, runPushPop, simulatePushes } from '@/lib/data-structures/dynamic-array';
 import { brent, cycleByMemory, deleteAt, floyd, insertAt, insertCost, listValues, makeList, reverse, rhoShape } from '@/lib/data-structures/linked-list';
 import { RingBuffer, edit, matchBrackets, redo, startHistory, undo } from '@/lib/data-structures/stacks-queues';
@@ -44,6 +44,32 @@ describe('hashing', () => {
     expect(linearProbingExpected(0.5, false)).toBe(2.5);
     expect(linearProbingExpected(1, false)).toBe(Infinity);
     expect(chainingExpected(2, true)).toBe(2);
+  });
+
+  it('matches linear probing averaged over every possible sequence of hashes', () => {
+    const m = 5;
+    for (let n = 0; n < m; n++) {
+      let hit = 0;
+      let miss = 0;
+      for (let code = 0; code < m ** n; code++) {
+        const full = Array<boolean>(m).fill(false);
+        for (let i = 0, c = code; i < n; i++, c = Math.floor(c / m)) {
+          let at = c % m;
+          for (hit++; full[at]; hit++) at = (at + 1) % m;
+          full[at] = true;
+        }
+        for (let home = 0; home < m; home++) {
+          miss++;
+          for (let at = home; full[at]; at = (at + 1) % m) miss++;
+        }
+      }
+      expect(linearProbingExact(m, n, false)).toBeCloseTo(miss / (m ** n * m), 10);
+      if (n) expect(linearProbingExact(m, n, true)).toBeCloseTo(hit / (m ** n * n), 10);
+    }
+    // The large-table formula is the limit.
+    expect(linearProbingExact(1_000_000, 500_000, false)).toBeCloseTo(linearProbingExpected(0.5, false), 3);
+    expect(linearProbingExact(1024, 973, false)).toBeCloseTo(111.6, 1);
+    expect(linearProbingExact(5, 5, false)).toBeNaN();
   });
 });
 

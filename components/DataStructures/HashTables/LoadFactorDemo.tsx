@@ -6,7 +6,7 @@ import { CountChart } from '@/components/Algorithms/shared/CountChart';
 import { PixelSvg } from '@/components/CollatzConjecture/shared/chart';
 import { seededRng } from '@/lib/algorithms/core/random';
 import { HashTable } from '@/lib/data-structures/hash-table';
-import { chainingExpected, linearProbingExpected } from '@/lib/data-structures/hashing';
+import { chainingExpected, linearProbingExact } from '@/lib/data-structures/hashing';
 import { INK } from '../shared/palette';
 
 const SLOTS = 1024;
@@ -43,7 +43,7 @@ function measure(seed: number): Snapshot[] {
 
 /**
  * Fill a 1,024-slot table with random keys and measure the average probes to find a key and to
- * miss one, for linear probing and for chaining, against the formulas Knuth derived in 1963.
+ * miss one, for linear probing and for chaining, against Knuth's exact averages.
  */
 export function LoadFactorDemo() {
   const [seed, setSeed] = useState(1);
@@ -55,14 +55,14 @@ export function LoadFactorDemo() {
     { label: 'linear probing, miss', colour: INK.wrong, points: snaps.map((x) => [x.alpha, x.linMiss] as [number, number]) },
     { label: 'linear probing, hit', colour: INK.moving, points: snaps.map((x) => [x.alpha, x.linHit] as [number, number]) },
     { label: 'chaining, hit', colour: INK.item, points: snaps.map((x) => [x.alpha, x.chainHit] as [number, number]) },
-    { label: 'theory: miss', colour: INK.wrong, dashed: true, points: ALPHAS.map((a) => [a, linearProbingExpected(a, false)] as [number, number]) },
-    { label: 'theory: hit', colour: INK.moving, dashed: true, points: ALPHAS.map((a) => [a, linearProbingExpected(a, true)] as [number, number]) },
+    { label: 'theory: miss', colour: INK.wrong, dashed: true, points: ALPHAS.map((a) => [a, linearProbingExact(SLOTS, Math.round(a * SLOTS), false)] as [number, number]) },
+    { label: 'theory: hit', colour: INK.moving, dashed: true, points: ALPHAS.map((a) => [a, linearProbingExact(SLOTS, Math.round(a * SLOTS), true)] as [number, number]) },
     { label: 'theory: chaining', colour: INK.item, dashed: true, points: ALPHAS.map((a) => [a, chainingExpected(a, true)] as [number, number]) },
   ];
   let callout: string;
   if (alpha <= 0.5) callout = `At α = ${alpha.toFixed(2)} a search costs about ${s.linHit.toFixed(2)} probes on average, whatever the table’s size: that is what “constant time” means for a hash table. The cost depends on how full the table is, not how big.`;
   else if (alpha < 0.8) callout = `Runs of filled slots (above) start to merge. A key that lands anywhere in a run must probe to its end, and it then makes the run longer: clusters grow fastest where they are already long. Misses now cost ${s.linMiss.toFixed(1)} probes.`;
-  else callout = `At α = ${alpha.toFixed(2)} the longest run is ${s.longest} slots and a miss averages ${s.linMiss.toFixed(0)} probes, as the formula ½(1 + 1/(1 − α)²) predicts. Chaining degrades gently (${s.chainHit.toFixed(2)} to find a key), which is why probing tables resize at about 0.7.`;
+  else callout = `At α = ${alpha.toFixed(2)} the longest run is ${s.longest} slots and a miss averages ${s.linMiss.toFixed(0)} probes; over many tables this size the average is ${linearProbingExact(SLOTS, Math.round(alpha * SLOTS), false).toFixed(0)}. Chaining degrades gently (${s.chainHit.toFixed(2)} to find a key), which is why probing tables resize at about 0.7.`;
   return (
     <DemoFrame>
       <div className="space-y-2 p-3" style={{ background: INK.background }}>
@@ -91,7 +91,7 @@ export function LoadFactorDemo() {
         </div>
         <ActionButton onClick={() => setSeed((x) => x + 1)}>New random keys</ActionButton>
         <DemoCallout>{callout}</DemoCallout>
-        <DemoNote>Measured with FNV-1a on 1,024 slots, counting every key compared. Dashed: the expected values for a perfectly random hash, from Knuth’s analysis.</DemoNote>
+        <DemoNote>Measured with FNV-1a on 1,024 slots, counting every key compared. Dashed: the exact averages for a perfectly random hash in a table this size, from Knuth’s analysis. One table can stray far from them when it is nearly full.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

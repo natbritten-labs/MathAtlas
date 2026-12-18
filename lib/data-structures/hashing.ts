@@ -83,13 +83,31 @@ export function birthdayHalf(m: number): number {
 }
 
 /**
- * Knuth's (1963) expected probe counts for linear probing at load factor α < 1, with a random hash:
+ * Knuth's expected probe counts for linear probing at load factor α < 1 in a large table, with a random hash:
  * ½(1 + 1/(1 − α)) for a successful search and ½(1 + 1/(1 − α)²) for an unsuccessful one.
  */
 export function linearProbingExpected(alpha: number, successful: boolean): number {
   if (!(alpha >= 0) || alpha >= 1) return Infinity;
   const q = 1 / (1 - alpha);
   return successful ? 0.5 * (1 + q) : 0.5 * (1 + q * q);
+}
+
+/**
+ * The exact expected probes for linear probing with n keys in m slots (Knuth): ½(1 + Q₀(m, n − 1))
+ * to find a stored key and ½(1 + Q₁(m, n)) to miss, where Qᵣ(m, n) = Σₖ C(k + r, k) n(n − 1)⋯(n − k + 1)/mᵏ.
+ * The formulas in α are the limit for a large table; near α = 1 a small table costs much less.
+ */
+export function linearProbingExact(m: number, n: number, successful: boolean): number {
+  if (!(m >= 1) || !(n >= 0) || n >= m) return NaN;
+  if (successful && n < 1) return NaN;
+  const top = successful ? n - 1 : n;
+  let term = 1;
+  let q = 1;
+  for (let k = 1; k <= top; k++) {
+    term *= (top - k + 1) / m;
+    q += successful ? term : (k + 1) * term;
+  }
+  return 0.5 * (1 + q);
 }
 
 /** Expected keys examined with separate chaining at load factor α: 1 + α/2 to find a key, α to miss one. */
