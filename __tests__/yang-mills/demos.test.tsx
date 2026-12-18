@@ -22,6 +22,9 @@ import { DriveTheChain } from '@/components/YangMills/MassGap/DriveTheChain';
 import { TurnTime } from '@/components/YangMills/Quantising/TurnTime';
 import { ReflectionTest } from '@/components/YangMills/Quantising/ReflectionTest';
 import { AxiomLedger } from '@/components/YangMills/Quantising/AxiomLedger';
+import { LatticeLab } from '@/components/YangMills/Lattice/LatticeLab';
+import { OneLink } from '@/components/YangMills/Lattice/OneLink';
+import { PlaquetteScan } from '@/components/YangMills/Lattice/PlaquetteScan';
 import { AFirstLook } from '@/components/YangMills/TheProblem/AFirstLook';
 import { GrowTheBox } from '@/components/YangMills/TheProblem/GrowTheBox';
 import { WhichGroup } from '@/components/YangMills/TheProblem/WhichGroup';
@@ -35,6 +38,7 @@ const DEMOS = {
   InstantonViewer, CoolingToInstantons, UniformFields,
   QuantumChain, CorrelationDecay, DriveTheChain,
   TurnTime, ReflectionTest, AxiomLedger,
+  LatticeLab, OneLink, PlaquetteScan,
 };
 
 beforeAll(() => {
