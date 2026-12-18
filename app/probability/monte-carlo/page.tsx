@@ -1,148 +1,131 @@
-'use client';
-
+import React from 'react';
+import Link from 'next/link';
 import { ProbabilityPageLayout } from '@/components/Probability/ProbabilityPageLayout';
+import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
-import { EstimatePiDemo } from '@/components/Probability/MonteCarlo/EstimatePiDemo';
-import { MonteCarloIntegrationDemo } from '@/components/Probability/MonteCarlo/MonteCarloIntegrationDemo';
-import { BuffonsNeedleDemo } from '@/components/Probability/MonteCarlo/BuffonsNeedleDemo';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
+import { Formula } from '@/components/ProofTechniques/shared/Proof';
+import { PiDartsDemo } from '@/components/Probability/MonteCarlo/PiDartsDemo';
+import { BuffonDemo } from '@/components/Probability/MonteCarlo/BuffonDemo';
+import { ImportanceDemo } from '@/components/Probability/MonteCarlo/ImportanceDemo';
+
+const LINK = 'text-module hover:underline';
 
 export default function MonteCarloPage() {
   return (
     <ProbabilityPageLayout slug="monte-carlo">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Monte Carlo Methods
-        </h2>
-        <p className="text-foreground/80">
-          Throw enough random darts and you can measure almost anything &mdash; even &pi;. Monte
-          Carlo methods turn randomness into answers.
+      <PageHeader title="Monte Carlo Methods" theme="amber">
+        <p>
+          Everywhere else in this module, simulation checks a probability that was computed exactly. Monte Carlo methods turn that around: when a number is too hard
+          to compute, write it as a probability or an average, then simulate and measure it. The answer is never exact, but the law of large numbers says it converges
+          and the central limit theorem says how fast: the error shrinks like 1/√n, whatever the problem.
         </p>
-      </section>
+      </PageHeader>
 
-      {/* Demo 1: Estimate Pi */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Estimating Pi with Random Points
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Press Start to scatter random points in the square. Four times the fraction landing inside
-          the circle estimates &pi;; watch it creep toward 3.14159.
+      <section className="space-y-4">
+        <SectionHeader
+          title="Darts at a Circle"
+          theme="amber"
+          description={
+            <p>
+              A circle fills π/4 of the square around it. Throw darts uniformly at the square, and the share that land inside estimates π/4. Watch how slowly the digits
+              come.
+            </p>
+          }
+        />
+        <ClientOnly minHeight={620}>
+          <PiDartsDemo />
+        </ClientOnly>
+        <Formula>standard error = σ / √n</Formula>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          Each dart is a Bernoulli trial with p = π/4, so four times the hit rate has standard deviation 4√(p(1 − p)) ≈ 1.64, and the average of n darts has
+          standard error 1.64/√n. Ten times the accuracy costs a hundred times the darts. For π itself this is hopeless; for a twenty-dimensional integral, where grid
+          methods need astronomically many points, the same 1/√n rate is a bargain, because it does not depend on the dimension.
         </p>
-        <EstimatePiDemo />
-        <DeepDive title="Estimating Pi with Random Points" accentColor="amber">
+        <DeepDive title="Where the name comes from" accentColor="amber">
           <p>
-            Monte Carlo methods use <strong>random sampling</strong> to solve problems that
-            might be deterministic in principle but intractable in practice. The core idea
-            is simple: generate many random samples, use them to compute some quantity of
-            interest, and rely on the law of large numbers to guarantee convergence to the
-            true answer as the number of samples grows.
-          </p>
-          <p>
-            Named after the Monte Carlo Casino in Monaco, these methods were formalized
-            during the Manhattan Project by Stanislaw Ulam and John von Neumann. Today they
-            are indispensable in physics, finance, machine learning, and computational
-            biology. In this lesson, you will estimate pi two different ways and explore
-            how Monte Carlo integration approximates definite integrals.
-          </p>
-          <p>
-            Inscribe a circle of radius 1 inside a 2x2 square. The ratio of the
-            circle&apos;s area (<strong>&pi;</strong>) to the square&apos;s area (4) equals
-            &pi;/4. By generating uniform random points in the square and counting how many
-            fall inside the circle, we estimate this ratio -- and hence &pi; itself. Press
-            Start and watch the estimate converge.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The estimate converges at a rate of
-            O(1/&radic;N) -- to halve the error, you need four times as many samples.
-            This slow convergence is a fundamental limitation of basic Monte Carlo, but
-            the method works in any number of dimensions where traditional numerical
-            integration becomes impractical.
+            Stanisław Ulam had the idea in 1946, while recovering from an illness and playing solitaire: rather than compute the chance of winning by combinatorics, deal
+            many hands and count. With John von Neumann he turned it into a method for the neutron transport problems of the Los Alamos weapons programme, on the
+            ENIAC computer. Their colleague Nicholas Metropolis suggested the name, after the casino in Monaco. Metropolis and Ulam published &ldquo;The Monte Carlo
+            Method&rdquo; in 1949.
           </p>
         </DeepDive>
       </section>
 
-      {/* Demo 2: Monte Carlo Integration */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Monte Carlo Integration
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick a function and throw darts into its bounding box. The fraction below the curve
-          estimates the area; the chart on the right tracks the error against 1/&radic;N.
-        </p>
-        <MonteCarloIntegrationDemo />
-        <DeepDive title="Monte Carlo Integration" accentColor="amber">
+      <section className="space-y-4">
+        <SectionHeader
+          title="Buffon’s Needle"
+          theme="amber"
+          description={
+            <p>
+              Drop a needle on a floor of parallel boards. How often does it cross a crack? The answer involves π, so dropping needles is a way to measure it, and a famous
+              way to fake a measurement.
+            </p>
+          }
+        />
+        <ClientOnly minHeight={600}>
+          <BuffonDemo />
+        </ClientOnly>
+        <Formula>P(needle crosses a line) = 2L / (π d), &nbsp; for L ≤ d</Formula>
+        <DeepDive title="Buffon, and a result that was too good" accentColor="amber">
           <p>
-            To estimate <strong>&int; f(x) dx</strong>, enclose the function in a bounding
-            box and throw random darts. The fraction landing below the curve, multiplied by
-            the box area, approximates the integral. Try different functions and observe how
-            the error decreases with more samples. The convergence chart on the right
-            compares actual error against the theoretical 1/&radic;N rate.
+            Georges-Louis Leclerc, Comte de Buffon, posed the problem in 1733 and published the solution in 1777. It was the first problem in geometric probability. The
+            needle crosses a line when its centre is within (L/2) sin θ of one, and averaging that over the angle θ produces the factor 2/π.
           </p>
           <p>
-            <strong>Key insight:</strong> Unlike deterministic quadrature rules (trapezoid,
-            Simpson&apos;s), Monte Carlo integration does not suffer from the curse of
-            dimensionality. Its convergence rate of O(1/&radic;N) is independent of the
-            number of dimensions, making it the method of choice for high-dimensional
-            integrals in physics and finance.
-          </p>
-        </DeepDive>
-      </section>
-
-      {/* Demo 3: Buffon's Needle */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Buffon&apos;s Needle
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Adjust the needle-to-spacing ratio and drop needles onto the lined floor. Crossings show
-          in amber, and their rate gives another estimate of &pi;.
-        </p>
-        <BuffonsNeedleDemo />
-        <DeepDive title="Buffon's Needle" accentColor="amber">
-          <p>
-            One of the oldest problems in geometric probability: drop a needle of
-            length <em>L</em> onto a floor with parallel lines spaced <em>t</em> apart.
-            The probability of the needle crossing a line
-            is <strong>P = 2L / (&pi;t)</strong>. Rearranging gives an estimate of &pi;.
-            Adjust the needle-to-spacing ratio and watch needles accumulate. Crossing
-            needles are highlighted in amber.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Buffon&apos;s Needle (1777) was one of the
-            first connections between probability and geometry. The crossing probability
-            depends on &pi; because it involves the projection of a randomly oriented
-            line segment -- an inherently circular (angular) calculation. When
-            L/t = 1, the crossing probability is exactly 2/&pi; &asymp; 0.6366.
+            In 1901 the Italian mathematician Mario Lazzarini reported 1,808 crossings in 3,408 throws of a needle 5/6 of the line spacing, which gives π ≈ 355/113,
+            correct to six decimal places. Lee Badger analysed it in 1994: 355/113 is the best simple fraction for π, 3,408 is a multiple of 213 that makes it come out,
+            and stopping at a lucky moment would explain the rest. An honest experiment of that size has a typical error of about 0.05.
           </p>
         </DeepDive>
       </section>
 
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-amber-50 to-yellow-50 dark:from-amber-900/20 dark:to-yellow-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>
-            <strong>Random sampling</strong> -- turn a hard calculation into an average over random
-            samples.
-          </li>
-          <li>
-            <strong>Convergence rate</strong> -- error falls as 1/&radic;N in any number of
-            dimensions.
-          </li>
-          <li>
-            <strong>Dimensional advantage</strong> -- grid methods blow up exponentially in high
-            dimensions; Monte Carlo does not.
-          </li>
-          <li>
-            <strong>Geometric probability</strong> -- Buffon&apos;s Needle finds &pi; with random
-            drops.
-          </li>
+      <section className="space-y-4">
+        <SectionHeader
+          title="Importance Sampling"
+          theme="amber"
+          description={
+            <p>
+              Plain Monte Carlo spends its points evenly, even where the function is nearly zero. Choose a sampling density that puts the points where the area is, and
+              correct for it with weights.
+            </p>
+          }
+        />
+        <ClientOnly minHeight={560}>
+          <ImportanceDemo />
+        </ClientOnly>
+        <Formula>∫ f(x) dx = E[f(X) / g(X)] &nbsp; for X with density g</Formula>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          The identity holds for any density g that is positive wherever f is not zero, so the estimate is always unbiased. A good g makes f/g nearly constant and the
+          variance small; a bad g, thin where f is large, makes it worse than doing nothing. The same idea estimates the probability of rare events, such as a bridge
+          failing or a portfolio losing half its value, which plain simulation would almost never see. Another family of methods builds a{' '}
+          <Link href="/probability/markov-chains" className={LINK}>
+            Markov chain
+          </Link>{' '}
+          whose stationary distribution is the one to be sampled; it is behind much of modern Bayesian <ModuleLink href="/statistics">Statistics</ModuleLink>.
+        </p>
+      </section>
+
+      <SummaryCard title="Key Takeaways" theme="amber">
+        <ul className="space-y-2 text-sm">
+          <li>Monte Carlo writes a number as an expected value and estimates it by averaging random samples.</li>
+          <li>The error falls like σ/√n in any dimension: each extra digit costs a hundred times the work.</li>
+          <li>Buffon&rsquo;s needle estimates π from crossings; Lazzarini&rsquo;s too-accurate result shows what an honest error bar is for.</li>
+          <li>Importance sampling reduces σ by sampling where the integrand matters and reweighting by f/g.</li>
         </ul>
-      </section>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also:{' '}
+          <Link href="/probability/law-of-large-numbers" className={LINK}>
+            The Law of Large Numbers
+          </Link>{' '}
+          and{' '}
+          <Link href="/probability/central-limit" className={LINK}>
+            The Central Limit Theorem
+          </Link>
+          , the two theorems that make Monte Carlo work.
+        </p>
+      </SummaryCard>
     </ProbabilityPageLayout>
   );
 }
