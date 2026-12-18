@@ -155,13 +155,6 @@ export function norm(a: Matrix): number {
   return Math.sqrt(a.reduce((s, row) => s + row.reduce((t, v) => t + v * v, 0), 0));
 }
 
-/** Remove the trace, so the matrix describes an incompressible flow. */
-export function traceless(a: Matrix): Matrix {
-  const d = a.length;
-  const tr = trace(a) / d;
-  return a.map((row, i) => row.map((v, j) => v - (i === j ? tr : 0)));
-}
-
 export interface RestrictedEulerRun {
   path: { t: number; q: number; r: number; norm: number }[];
   /** Time at which |A| passed the cap (an estimate of the blow-up time), or null if it never did. */

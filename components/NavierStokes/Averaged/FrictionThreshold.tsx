@@ -86,7 +86,7 @@ export function FrictionThreshold({ lengths = LENGTHS as readonly number[] }: { 
         </div>
         <DemoCallout>{callout}</DemoCallout>
         <DemoNote>
-          Scale n loses energy to friction at the rate 2νλ^(2αn) with λ = 2. Each run lasts until t = {UNTIL}. Values under 0.0001% are drawn at the bottom. The pink dashed line is α =
+          Scale n loses energy to friction at the rate 2νλ<sup>2αn</sup> with λ = 2. Each run lasts until t = {UNTIL}. Values under 0.0001% are drawn at the bottom. The pink dashed line is α =
           2/5.
         </DemoNote>
       </DemoControls>

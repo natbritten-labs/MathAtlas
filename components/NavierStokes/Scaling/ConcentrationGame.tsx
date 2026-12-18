@@ -95,7 +95,7 @@ export function ConcentrationGame() {
         </div>
         <DemoCallout>{callout}</DemoCallout>
         <DemoNote>
-          Order-of-magnitude reasoning, with numerical factors dropped: energy U²ℓᵈ = 1 gives the speed U = ℓ^(−d/2), and ν = {NU}. It shows what energy fails to
+          Order-of-magnitude reasoning, with numerical factors dropped: energy U²ℓᵈ = 1 gives the speed U = ℓ<sup>−d/2</sup>, and ν = {NU}. It shows what energy fails to
           forbid, not that a real flow would do it: squeezing fluid without losing energy needs the rest of the flow to cooperate.
         </DemoNote>
       </DemoControls>

@@ -113,7 +113,7 @@ export function TaylorGreenDecay({ grid = 32 }: { grid?: number }) {
         </div>
         <DemoCallout>{callout}</DemoCallout>
         <DemoNote>
-          The exact solution is u = sin mx cos my, v = −cos mx sin my, times e^(−2νm²t). It survives because its advection term is a pure gradient, which the pressure
+          The exact solution is u = sin mx cos my, v = −cos mx sin my, times e<sup>−2νm²t</sup>. It survives because its advection term is a pure gradient, which the pressure
           cancels. G. I. Taylor described it in 1923. Grid {grid} × {grid}.
         </DemoNote>
       </DemoControls>

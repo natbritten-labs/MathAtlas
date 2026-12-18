@@ -106,7 +106,7 @@ export function DyadicCascade({ shells = SHELLS, pace = 0.35 }: { shells?: numbe
         <DemoCallout>{callout}</DemoCallout>
         <DemoNote>
           Arrival means reaching a tenth of the height of the settled profile. The bottom scale swallows whatever reaches it, in place of the endless smaller scales a computer
-          cannot hold. Friction here acts as νλ^(0.4n), weaker than in a real fluid.
+          cannot hold. Friction here acts as νλ<sup>0.4n</sup>, weaker than in a real fluid.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

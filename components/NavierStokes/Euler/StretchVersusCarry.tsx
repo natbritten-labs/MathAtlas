@@ -122,7 +122,7 @@ export function StretchVersusCarry({ n = 512 }: { n?: number }) {
         </div>
         <DemoCallout>{callout}</DemoCallout>
         <DemoNote>
-          ω_t + a u ω_x = u_x ω, with u_x the Hilbert transform of ω. The run stops once a hundred-millionth of the curve’s energy has reached the finest waves the {n} points
+          ω<sub>t</sub> + a u ω<sub>x</sub> = u<sub>x</sub> ω, with u<sub>x</sub> the Hilbert transform of ω. The run stops once a hundred-millionth of the curve’s energy has reached the finest waves the {n} points
           can hold.
         </DemoNote>
       </DemoControls>

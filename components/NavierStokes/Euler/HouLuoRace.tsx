@@ -118,7 +118,7 @@ export function HouLuoRace({ grid = 256 }: { grid?: (typeof GRIDS)[number] }) {
         </div>
         <DemoCallout>{callout}</DemoCallout>
         <DemoNote>
-          ω_t + u ω_x = θ_x and θ_t + u θ_x = 0, with u_x the Hilbert transform of ω, starting from ω = 0 and θ = cos x. The right-hand chart plots 1 ÷ max|ω|: if vorticity
+          ω<sub>t</sub> + u ω<sub>x</sub> = θ<sub>x</sub> and θ<sub>t</sub> + u θ<sub>x</sub> = 0, with u<sub>x</sub> the Hilbert transform of ω, starting from ω = 0 and θ = cos x. The right-hand chart plots 1 ÷ max|ω|: if vorticity
           grows like 1/(T − t), this is a straight line that reaches zero at T.
         </DemoNote>
       </DemoControls>

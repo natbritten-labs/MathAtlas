@@ -107,7 +107,7 @@ export function WeakFormTester() {
         </div>
         <DemoCallout>{callout}</DemoCallout>
         <DemoNote>
-          The equation is Burgers’, ∂u/∂t + ∂(u²/2)/∂x = 0, the simplest with this behaviour. Its weak form is ∬(u φ_t + ½u² φ_x) dx dt = 0 for every smooth bump φ. The
+          The equation is Burgers’, ∂u/∂t + ∂(u²/2)/∂x = 0, the simplest with this behaviour. Its weak form is ∬(u φ<sub>t</sub> + ½u² φ<sub>x</sub>) dx dt = 0 for every smooth bump φ. The
           number shown is that integral divided by the size of its terms. Tap the picture to move the bump; the dashed line shows the speed that works.
         </DemoNote>
       </DemoControls>

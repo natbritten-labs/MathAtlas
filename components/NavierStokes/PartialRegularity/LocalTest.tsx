@@ -68,7 +68,7 @@ export function LocalTest() {
         </div>
         <DemoCallout>{callout}</DemoCallout>
         <DemoNote>
-          A model, not a solution: a fixed profile shrinking like (T − t)^γ, integrated over |x| &lt; r and the last r² of time. The theorem provides some threshold ε
+          A model, not a solution: a fixed profile shrinking like (T − t)<sup>γ</sup>, integrated over |x| &lt; r and the last r² of time. The theorem provides some threshold ε
           without a practical value; ε = {EPS} here is only for illustration.
         </DemoNote>
       </DemoControls>

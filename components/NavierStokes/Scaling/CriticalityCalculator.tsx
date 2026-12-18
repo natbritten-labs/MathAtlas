@@ -148,7 +148,7 @@ export function CriticalityCalculator() {
         </div>
         <DemoCallout>{callout}</DemoCallout>
         <DemoNote>
-          Exponents come from substituting u_λ(x) = λu(λx) into each integral: energy λ^(2−d), enstrophy λ^(4−d), the Lᵖ norm λ^(1−d/p) and the Ḣˢ norm λ^(1+s−d/2). The half-derivative norm is Ḣˢ with s = ½. The
+          Exponents come from substituting u<sub>λ</sub>(x) = λu(λx) into each integral: energy λ<sup>2−d</sup>, enstrophy λ<sup>4−d</sup>, the Lᵖ norm λ<sup>1−d/p</sup> and the Ḣˢ norm λ<sup>1+s−d/2</sup>. The half-derivative norm is Ḣˢ with s = ½. The
           second chart shows six of them for the dimension you chose.
         </DemoNote>
       </DemoControls>

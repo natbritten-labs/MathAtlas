@@ -78,7 +78,7 @@ export function ForcingLoophole() {
         </div>
         <DemoCallout>{callout}</DemoCallout>
         <DemoNote>
-          The vortex is ω = (λ²/π) e^(−λ²r²) with λ = (1 − t)^(−γ). A round vortex does not carry itself anywhere, so the curl of the force is exactly ∂ω/∂t − ν∇²ω.
+          The vortex is ω = (λ²/π) e<sup>−λ²r²</sup> with λ = (1 − t)<sup>−γ</sup>. A round vortex does not carry itself anywhere, so the curl of the force is exactly ∂ω/∂t − ν∇²ω.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

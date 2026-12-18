@@ -131,8 +131,8 @@ export function SameEnergyDifferentFate({ pace = 0.8 }: { pace?: number }) {
         </div>
         <DemoCallout>{callout}</DemoCallout>
         <DemoNote>
-          A: da_n/dt = λ^(n−1) a_(n−1)² − λ^n a_n a_(n+1). B: da_n/dt = λ^(n−1) a_(n−1) a_n − λ^n a_(n+1)². Here λ = 2 with {SHELLS} scales, and “small scales” is the sum of
-          4^n a_n². Collapse means that energy has reached the last scale.
+          A: da<sub>n</sub>/dt = λ<sup>n−1</sup> a<sub>n−1</sub>² − λ<sup>n</sup> a<sub>n</sub> a<sub>n+1</sub>. B: da<sub>n</sub>/dt = λ<sup>n−1</sup> a<sub>n−1</sub> a<sub>n</sub> − λ<sup>n</sup> a<sub>n+1</sub>². Here λ = 2 with {SHELLS} scales, and “small scales” is the sum of
+          4<sup>n</sup> a<sub>n</sub>². Collapse means that energy has reached the last scale.
         </DemoNote>
       </DemoControls>
     </DemoFrame>
