@@ -1,0 +1,11 @@
+A language model does one thing. Given some text, it gives a probability for every possible next token. Autocomplete, translation and chat assistants are all built by picking tokens from those probabilities, one at a time. This lesson builds the pieces at small scale, on the first two chapters of Alice's Adventures in Wonderland.
+
+The first demo learns a vocabulary with byte-pair encoding. It starts from single characters and keeps merging the most frequent neighbouring pair into a new token. Slide the number of merges up and watch common words fuse into single tokens, while rare words stay in pieces. Every character stays in the vocabulary, so no text is ever impossible to spell.
+
+The second demo predicts the next character, and scores each model in bits per character on text it never saw. That score is the cross-entropy. An n-gram model just counts what followed each short context. Raise its order and the green training score keeps improving, but the rose score on unseen text gets worse once the contexts are long enough to memorise. Then train the small neural model, the dashed blue line, which learns a vector for each character and so shares what it learns between similar contexts.
+
+The third demo generates text. Temperature reshapes the probabilities before sampling. Near zero, the model always picks its favourite and soon loops. At two, it wanders into nonsense. Top-k and top-p cut off the unlikely tail. Ari Holtzman and colleagues proposed top-p, nucleus sampling, in twenty nineteen.
+
+The last demo is about scaling. A fixed compute budget can buy a bigger model or more training data. Both curves fix the budget and vary the model size, green for one published fit and amber for the other, and each dot marks the best split. Jordan Hoffmann and colleagues at DeepMind fitted a law in twenty twenty-two that says to grow both together, about twenty tokens per parameter. Their Chinchilla model beat the four-times-larger Gopher on the same compute. A twenty twenty-four refit by Tamay Besiroglu and colleagues at Epoch AI corrected the published constants, and still lands near twenty tokens per parameter.
+
+These laws predict loss, not abilities. And in practice, smaller models are now trained far past this point, because they are cheaper to run.

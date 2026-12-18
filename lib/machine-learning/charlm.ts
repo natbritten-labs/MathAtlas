@@ -19,7 +19,7 @@ export function alphabetOf(text: string): string {
   return [...new Set(Array.from(text))].sort().join('');
 }
 
-/** An n-gram model with add-k smoothing; an unseen context backs off to a shorter one. */
+/** A character n-gram model, interpolating each context with shorter ones (Witten–Bell). */
 export class NGramModel implements CharModel {
   private readonly tables: Map<string, Float64Array>[] = [];
   private readonly index: Map<string, number>;
@@ -45,15 +45,33 @@ export class NGramModel implements CharModel {
     }
   }
 
+  /**
+   * Witten–Bell interpolation: each context length mixes its own counts with the next-shorter
+   * context's distribution, giving the shorter one weight in proportion to how many different
+   * characters have followed this context. The empty context uses add-k smoothing, so every
+   * character keeps a nonzero probability.
+   */
   probs(context: string): Float64Array {
-    for (let len = Math.min(this.order - 1, context.length); len >= 0; len--) {
+    const V = this.alphabet.length;
+    const base = this.tables[0].get('');
+    let p = new Float64Array(V);
+    const total0 = (base ? base.reduce((a, b) => a + b, 0) : 0) + this.k * V;
+    for (let i = 0; i < V; i++) p[i] = ((base ? base[i] : 0) + this.k) / total0;
+    const maxLen = Math.min(this.order - 1, context.length);
+    for (let len = 1; len <= maxLen; len++) {
       const row = this.tables[len].get(context.slice(context.length - len));
-      if (row) {
-        const total = row.reduce((a, b) => a + b, 0) + this.k * row.length;
-        return row.map((c) => (c + this.k) / total);
+      if (!row) break;
+      let total = 0;
+      let types = 0;
+      for (let i = 0; i < V; i++) {
+        total += row[i];
+        if (row[i] > 0) types++;
       }
+      const next = new Float64Array(V);
+      for (let i = 0; i < V; i++) next[i] = (row[i] + types * p[i]) / (total + types);
+      p = next;
     }
-    return new Float64Array(this.alphabet.length).fill(1 / this.alphabet.length);
+    return p;
   }
 
   /** Number of distinct contexts stored, summed over the lengths. */
