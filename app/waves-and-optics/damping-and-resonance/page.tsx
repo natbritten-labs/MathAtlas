@@ -40,8 +40,8 @@ export default function DampingAndResonancePage() {
           <DampingDemo />
         </ClientOnly>
         <p className="text-sm leading-relaxed text-muted-foreground">
-          Add a friction force proportional to the velocity, −γv per unit mass, and the equation becomes x″ + γx′ + ω₀²x = 0. Trying x = e<sup>rt</sup> gives
-          r² + γr + ω₀² = 0, whose two roots decide everything. When they are complex (γ &lt; 2ω₀) the motion is a swing inside a shrinking envelope e<sup>−γt/2</sup>; when
+          Add a friction force proportional to the velocity, −γv per unit mass, and the equation becomes x″ + γx′ + ω<sub>0</sub>²x = 0. Trying x = e<sup>rt</sup> gives
+          r² + γr + ω<sub>0</sub>² = 0, whose two roots decide everything. When they are complex (γ &lt; 2ω<sub>0</sub>) the motion is a swing inside a shrinking envelope e<sup>−γt/2</sup>; when
           they are equal it is critically damped; when they are real and different it creeps back without ever crossing.
         </p>
       </section>
@@ -67,17 +67,17 @@ export default function DampingAndResonancePage() {
           statement={
             <>
               Driven by a force per unit mass f cos ωt, the damped oscillator settles into x = A cos(ωt − δ), oscillating at the drive frequency, with amplitude and lag
-              <span className="block overflow-x-auto py-1 text-center font-serif not-italic">A = f / √((ω₀² − ω²)² + γ²ω²),  tan δ = γω / (ω₀² − ω²).</span>
+              <span className="block overflow-x-auto py-1 text-center font-serif not-italic">A = f / √((ω<sub>0</sub>² − ω²)² + γ²ω²),  tan δ = γω / (ω<sub>0</sub>² − ω²).</span>
             </>
           }
         >
           <p>
-            Write the drive as the real part of f e<sup>iωt</sup> and try x = Re(Z e<sup>iωt</sup>). The equation becomes (ω₀² − ω² + iγω)Z = f, so Z = f/(ω₀² − ω² + iγω).
+            Write the drive as the real part of f e<sup>iωt</sup> and try x = Re(Z e<sup>iωt</sup>). The equation becomes (ω<sub>0</sub>² − ω² + iγω)Z = f, so Z = f/(ω<sub>0</sub>² − ω² + iγω).
             Its modulus is A and its argument is −δ. Whatever the oscillator started with is a solution of the undriven equation, which dies away as e<sup>−γt/2</sup>.
           </p>
         </TheoremProof>
         <p className="text-sm leading-relaxed text-muted-foreground">
-          At resonance the amplitude is Q = ω₀/γ times the stretch a steady force would produce, and the peak of the power curve is about γ wide, so Q is also the frequency
+          At resonance the amplitude is Q = ω<sub>0</sub>/γ times the stretch a steady force would produce, and the peak of the power curve is about γ wide, so Q is also the frequency
           divided by the width. High Q means a tall, narrow peak: a tuning fork has a Q in the thousands, a quartz watch crystal tens of thousands, and the tuned
           circuit of a radio enough to hear one station and not its neighbour.
         </p>
@@ -120,9 +120,9 @@ export default function DampingAndResonancePage() {
 
       <SummaryCard title="Key Takeaways" theme="fuchsia">
         <ul className="space-y-2 text-sm">
-          <li>Damping makes x″ + γx′ + ω₀²x = 0: underdamped swings in a shrinking envelope e^(−γt/2), critical damping returns fastest, overdamping creeps.</li>
+          <li>Damping makes x″ + γx′ + ω<sub>0</sub>²x = 0: underdamped swings in a shrinking envelope e<sup>−γt/2</sup>, critical damping returns fastest, overdamping creeps.</li>
           <li>A driven oscillator settles at the drive frequency, with a peak of height Q times the static response and width about γ, and a lag of 90° at resonance.</li>
-          <li>Q = ω₀/γ measures sharpness: how long the oscillator rings and how narrow its resonance is.</li>
+          <li>Q = ω<sub>0</sub>/γ measures sharpness: how long the oscillator rings and how narrow its resonance is.</li>
           <li>Tacoma Narrows was torsional flutter, a self-excited oscillation from negative aerodynamic damping, not forced resonance.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">

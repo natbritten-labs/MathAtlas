@@ -80,12 +80,12 @@ export default function LensesPage() {
         </p>
         <DeepDive title="The lensmaker’s equation" accentColor="fuchsia">
           <p>
-            A surface of radius R between air and glass of index n bends a ray at height y, near the axis, by an angle (n − 1)y/(nR) inside the glass. Adding the bending at two surfaces with radii R₁ and R₂, a small distance apart, a ray is
+            A surface of radius R between air and glass of index n bends a ray at height y, near the axis, by an angle (n − 1)y/(nR) inside the glass. Adding the bending at two surfaces with radii R<sub>1</sub> and R<sub>2</sub>, a small distance apart, a ray is
             turned in total by y/f, where
           </p>
-          <Formula>1/f = (n − 1)(1/R₁ − 1/R₂).</Formula>
+          <Formula>1/f = (n − 1)(1/R<sub>1</sub> − 1/R<sub>2</sub>).</Formula>
           <p>
-            A radius is positive if the centre of the sphere is on the far side. For a lens with two equal bulging faces, R₂ = −R₁ and 1/f = 2(n − 1)/R₁. Since n is about 0.7% larger for blue light than for red, n − 1 is about 2% larger, and
+            A radius is positive if the centre of the sphere is on the far side. For a lens with two equal bulging faces, R<sub>2</sub> = −R<sub>1</sub> and 1/f = 2(n − 1)/R<sub>1</sub>. Since n is about 0.7% larger for blue light than for red, n − 1 is about 2% larger, and
             so the focal length for blue is about 2% shorter.
           </p>
           <p>The demo does not use this formula to trace rays. It applies Snell’s law at each face, and the formula, with a correction for the thickness of the glass, predicts where the rays near the axis meet.</p>

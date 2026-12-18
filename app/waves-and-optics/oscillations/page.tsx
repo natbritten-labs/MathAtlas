@@ -91,10 +91,10 @@ export default function OscillationsPage() {
             Conservation of energy gives the angular speed at every angle, and the period is the time to cover the swing at that speed: an integral that cannot be written with
             elementary functions. It is a complete elliptic integral, and Gauss found in 1799 that it equals π/2 divided by the arithmetic–geometric mean of two numbers. Here:
           </p>
-          <Formula>T = 2π√(L/g) / AGM(1, cos(θ₀/2)).</Formula>
+          <Formula>T = 2π√(L/g) / AGM(1, cos(θ<sub>0</sub>/2)).</Formula>
           <p>
             The AGM of a and b is found by replacing them with their average (a + b)/2 and their geometric mean √(ab) again and again; the two meet very fast, doubling the
-            correct digits each round. At θ₀ = 90° the period is 1.18034 times the small-swing value, and expanding for small angles gives T ≈ 2π√(L/g)(1 + θ₀²/16), which is
+            correct digits each round. At θ<sub>0</sub> = 90° the period is 1.18034 times the small-swing value, and expanding for small angles gives T ≈ 2π√(L/g)(1 + θ<sub>0</sub>²/16), which is
             the correction a clockmaker needs.
           </p>
         </DeepDive>

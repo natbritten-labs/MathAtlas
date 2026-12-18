@@ -40,8 +40,8 @@ export default function CoupledOscillatorsPage() {
           <TwoPendulumsDemo />
         </ClientOnly>
         <p className="text-sm leading-relaxed text-muted-foreground">
-          The sum x₁ + x₂ does not stretch the spring, so it swings at the pendulums’ own frequency ω₀. The difference x₁ − x₂ stretches it twice over, and swings faster, at
-          √(ω₀² + 2κ). Starting one pendulum alone is half of each. The two modes drift in and out of step, and when they are half a cycle apart the first pendulum is at rest
+          The sum x<sub>1</sub> + x<sub>2</sub> does not stretch the spring, so it swings at the pendulums’ own frequency ω<sub>0</sub>. The difference x<sub>1</sub> − x<sub>2</sub> stretches it twice over, and swings faster, at
+          √(ω<sub>0</sub>² + 2κ). Starting one pendulum alone is half of each. The two modes drift in and out of step, and when they are half a cycle apart the first pendulum is at rest
           and the second has all the energy. This is the same arithmetic as the beats between two close musical notes in{' '}
           <Link href="/waves-and-optics/sound" className={LINK}>
             Sound
@@ -93,7 +93,7 @@ export default function CoupledOscillatorsPage() {
           <ChainToWaveDemo />
         </ClientOnly>
         <p className="text-sm leading-relaxed text-muted-foreground">
-          Mass i obeys m uᵢ″ = K(uᵢ₊₁ − 2uᵢ + uᵢ₋₁). When the displacement changes slowly from mass to mass, the bracket is a² times the second derivative of u along the chain, so
+          Mass i obeys m u<sub>i</sub>″ = K(u<sub>i+1</sub> − 2u<sub>i</sub> + u<sub>i−1</sub>). When the displacement changes slowly from mass to mass, the bracket is a² times the second derivative of u along the chain, so
           the equation becomes u<sub>tt</sub> = (Ka²/m) u<sub>xx</sub>: the wave equation, with speed a√(K/m). Waves only a few masses long see the graininess, travel more slowly, and a narrow bump
           spreads out. This is dispersion, and it returns in{' '}
           <Link href="/waves-and-optics/light-is-a-wave" className={LINK}>
@@ -114,7 +114,7 @@ export default function CoupledOscillatorsPage() {
       <SummaryCard title="Key Takeaways" theme="fuchsia">
         <ul className="space-y-2 text-sm">
           <li>Coupled oscillators move as a sum of normal modes, in each of which everything swings at one frequency.</li>
-          <li>Two equal pendulums swap their energy completely every π/(ω₂ − ω₁): beats between the two modes.</li>
+          <li>Two equal pendulums swap their energy completely every π/(ω<sub>2</sub> − ω<sub>1</sub>): beats between the two modes.</li>
           <li>The modes are the eigenvectors of the stiffness matrix, and the frequencies are square roots of its eigenvalues.</li>
           <li>A long chain obeys the wave equation for long waves, with speed a√(K/m); short waves are slower, so pulses spread.</li>
         </ul>

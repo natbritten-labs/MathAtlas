@@ -82,7 +82,7 @@ export default function TravellingWavesPage() {
             Every demo in this lesson replaces the string by points Δx apart and time by steps Δt. The second derivatives become differences, and the leapfrog scheme gives the
             next position of each point from its last two positions and those of its neighbours:
           </p>
-          <Formula>uᵢⁿ⁺¹ = 2uᵢⁿ − uᵢⁿ⁻¹ + (cΔt/Δx)² (uᵢ₊₁ⁿ − 2uᵢⁿ + uᵢ₋₁ⁿ).</Formula>
+          <Formula>u<sub>i</sub><sup>n+1</sup> = 2u<sub>i</sub><sup>n</sup> − u<sub>i</sub><sup>n−1</sup> + (cΔt/Δx)² (u<sub>i+1</sub><sup>n</sup> − 2u<sub>i</sub><sup>n</sup> + u<sub>i−1</sub><sup>n</sup>).</Formula>
           <p>
             In 1928 Richard Courant, Kurt Friedrichs and Hans Lewy showed that such a scheme can only work if cΔt ≤ Δx: in one step, the wave must not travel further than the
             grid can see. Break the condition and errors double every few steps until the numbers explode. The solver enforces it by choosing Δt from Δx and the fastest wave
@@ -116,7 +116,7 @@ export default function TravellingWavesPage() {
           <li>The wave equation u<sub>tt</sub> = c²u<sub>xx</sub> says any shape can travel either way unchanged; a string has c = √(T/μ).</li>
           <li>A fixed end reflects a pulse upside down, a free end the right way up; both follow from an imaginary image pulse.</li>
           <li>A steady wave obeys v = fλ: the source sets the frequency, the medium sets the speed, and together they fix the wavelength.</li>
-          <li>Where the impedance changes, a wave is partly reflected, with heights (Z₁ − Z₂)/(Z₁ + Z₂) and 2Z₁/(Z₁ + Z₂).</li>
+          <li>Where the impedance changes, a wave is partly reflected, with heights (Z<sub>1</sub> − Z<sub>2</sub>)/(Z<sub>1</sub> + Z<sub>2</sub>) and 2Z<sub>1</sub>/(Z<sub>1</sub> + Z<sub>2</sub>).</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}

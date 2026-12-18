@@ -45,18 +45,18 @@ export default function RefractionPage() {
           accent="fuchsia"
           statement={
             <>
-              Crossing from a material where light travels at speed v₁ to one where it travels at v₂, the quickest path satisfies sin θ₁/v₁ = sin θ₂/v₂, with both angles measured from the perpendicular. With n = c/v, this is n₁ sin
-              θ₁ = n₂ sin θ₂.
+              Crossing from a material where light travels at speed v<sub>1</sub> to one where it travels at v<sub>2</sub>, the quickest path satisfies sin θ<sub>1</sub>/v<sub>1</sub> = sin θ<sub>2</sub>/v<sub>2</sub>, with both angles measured from the perpendicular. With n = c/v, this is n<sub>1</sub> sin
+              θ<sub>1</sub> = n<sub>2</sub> sin θ<sub>2</sub>.
             </>
           }
         >
           <p>
-            Let the start be a height a above the surface and the end a depth b below it, L further along. Crossing at distance x takes time T(x) = √(a² + x²)/v₁ + √(b² + (L − x)²)/v₂. At the quickest crossing the derivative is zero:
+            Let the start be a height a above the surface and the end a depth b below it, L further along. Crossing at distance x takes time T(x) = √(a² + x²)/v<sub>1</sub> + √(b² + (L − x)²)/v<sub>2</sub>. At the quickest crossing the derivative is zero:
           </p>
           <Formula>
-            x / (v₁√(a² + x²)) − (L − x) / (v₂√(b² + (L − x)²)) = 0.
+            x / (v<sub>1</sub>√(a² + x²)) − (L − x) / (v<sub>2</sub>√(b² + (L − x)²)) = 0.
           </Formula>
-          <p>The two fractions are sin θ₁/v₁ and sin θ₂/v₂. The second derivative of T is positive everywhere, so this is the only minimum.</p>
+          <p>The two fractions are sin θ<sub>1</sub>/v<sub>1</sub> and sin θ<sub>2</sub>/v<sub>2</sub>. The second derivative of T is positive everywhere, so this is the only minimum.</p>
         </TheoremProof>
         <p className={PROSE}>
           How does light know which way is quickest? It does not need to. A wave goes everywhere. Near the quickest path, neighbouring paths take almost the same time, so their waves arrive in step and add up. Around any other path
@@ -84,13 +84,13 @@ export default function RefractionPage() {
             (p), the reflected shares of the energy are
           </p>
           <Formula>
-            R<sub>s</sub> = ((n₁ cos θ₁ − n₂ cos θ₂) / (n₁ cos θ₁ + n₂ cos θ₂))²,
+            R<sub>s</sub> = ((n<sub>1</sub> cos θ<sub>1</sub> − n<sub>2</sub> cos θ<sub>2</sub>) / (n<sub>1</sub> cos θ<sub>1</sub> + n<sub>2</sub> cos θ<sub>2</sub>))²,
           </Formula>
           <Formula>
-            R<sub>p</sub> = ((n₂ cos θ₁ − n₁ cos θ₂) / (n₂ cos θ₁ + n₁ cos θ₂))².
+            R<sub>p</sub> = ((n<sub>2</sub> cos θ<sub>1</sub> − n<sub>1</sub> cos θ<sub>2</sub>) / (n<sub>2</sub> cos θ<sub>1</sub> + n<sub>1</sub> cos θ<sub>2</sub>))².
           </Formula>
           <p>
-            At θ₁ = 0 both reduce to ((n₁ − n₂)/(n₁ + n₂))², the same formula as for two strings tied together. R<sub>p</sub> has a zero at{' '}
+            At θ<sub>1</sub> = 0 both reduce to ((n<sub>1</sub> − n<sub>2</sub>)/(n<sub>1</sub> + n<sub>2</sub>))², the same formula as for two strings tied together. R<sub>p</sub> has a zero at{' '}
             <Link href="/waves-and-optics/polarisation" className={LINK}>
               Brewster’s angle
             </Link>
@@ -112,9 +112,9 @@ export default function RefractionPage() {
 
       <SummaryCard title="Key Takeaways" theme="fuchsia">
         <ul className="space-y-2 text-sm">
-          <li>Light between two points takes a path of least time (strictly, of stationary time), and Snell’s law n₁ sin θ₁ = n₂ sin θ₂ follows.</li>
+          <li>Light between two points takes a path of least time (strictly, of stationary time), and Snell’s law n<sub>1</sub> sin θ<sub>1</sub> = n<sub>2</sub> sin θ<sub>2</sub> follows.</li>
           <li>Entering a slower material, light bends towards the perpendicular; leaving it, away.</li>
-          <li>Going from a slower to a faster material beyond the critical angle, arcsin(n₂/n₁), all the light is reflected.</li>
+          <li>Going from a slower to a faster material beyond the critical angle, arcsin(n<sub>2</sub>/n<sub>1</sub>), all the light is reflected.</li>
           <li>An optical fibre traps rays by total reflection, as long as they enter near the axis and the bends are gentle.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">

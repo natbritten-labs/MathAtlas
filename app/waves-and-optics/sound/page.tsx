@@ -43,7 +43,7 @@ export default function SoundPage() {
         <p className={PROSE}>
           On a string the motion is across the direction of travel. In air it is along it, because a gas resists being squeezed but not being sheared. Pitch is frequency: double it and
           the note goes up an octave. Loudness follows the size of the pressure swing, on a scale of ratios, because hearing copes with pressures that differ a millionfold. Level in
-          decibels is 20 log₁₀(p/p₀), with p₀ = 20 micropascals, roughly the quietest sound a young person can hear.
+          decibels is 20 log<sub>10</sub>(p/p<sub>0</sub>), with p<sub>0</sub> = 20 micropascals, roughly the quietest sound a young person can hear.
         </p>
         <div className="overflow-x-auto rounded-xl border bg-card p-4">
           <table className="w-full text-sm">
@@ -98,8 +98,8 @@ export default function SoundPage() {
           <BeatsDemo />
         </ClientOnly>
         <p className={PROSE}>
-          Adding two sines gives sin 2πf₁t + sin 2πf₂t = 2 cos(π(f₁ − f₂)t) sin(π(f₁ + f₂)t). The second factor is a tone at the average frequency, and the first is a slow swell. The ear hears a
-          swell whether the cosine is positive or negative, so the loudness peaks |f₁ − f₂| times a second. Piano tuners count these beats to set intervals far more finely than they could
+          Adding two sines gives sin 2πf<sub>1</sub>t + sin 2πf<sub>2</sub>t = 2 cos(π(f<sub>1</sub> − f<sub>2</sub>)t) sin(π(f<sub>1</sub> + f<sub>2</sub>)t). The second factor is a tone at the average frequency, and the first is a slow swell. The ear hears a
+          swell whether the cosine is positive or negative, so the loudness peaks |f<sub>1</sub> − f<sub>2</sub>| times a second. Piano tuners count these beats to set intervals far more finely than they could
           judge pitch by ear.
         </p>
       </section>
@@ -144,7 +144,7 @@ export default function SoundPage() {
         <ul className="space-y-2 text-sm">
           <li>Sound is a travelling squeeze. Frequency sets the pitch, the pressure swing sets the level, and 20 dB more means ten times the swing.</li>
           <li>Its speed in a gas is √(γRT/M): it depends on temperature, not on pressure, pitch or loudness.</li>
-          <li>Two tones f₁ and f₂ beat |f₁ − f₂| times a second.</li>
+          <li>Two tones f<sub>1</sub> and f<sub>2</sub> beat |f<sub>1</sub> − f<sub>2</sub>| times a second.</li>
           <li>A moving source squeezes its crests ahead and stretches them behind; past the speed of sound they form a cone with sin α = 1/M.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">

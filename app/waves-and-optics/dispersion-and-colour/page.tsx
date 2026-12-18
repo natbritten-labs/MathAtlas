@@ -81,12 +81,12 @@ export default function DispersionPage() {
           scattered grows as 1/λ⁴. The sky is blue because we see scattered light; the sunset is red because we see what is left. Water droplets in a cloud are larger than the wavelength and scatter all colours alike, so clouds are white.
         </p>
         <DeepDive title="Where the fourth power comes from" accentColor="fuchsia">
-          <p>Rayleigh’s first argument needed only units. Let light of height E₀ strike a small particle of volume V. At distance r the scattered wave has height E, and the ratio E/E₀ has no units.</p>
+          <p>Rayleigh’s first argument needed only units. Let light of height E<sub>0</sub> strike a small particle of volume V. At distance r the scattered wave has height E, and the ratio E/E<sub>0</sub> has no units.</p>
           <p>
             The scattered wave should be proportional to the number of molecules in the particle, and so to V. Its energy spreads over a sphere, so its height falls as 1/r. That gives V/r, with the units of an area. The only length left to
             divide by is the wavelength, and it must appear as 1/λ². So
           </p>
-          <Formula>E/E₀ ∝ V / (rλ²), and the brightness ∝ 1/λ⁴.</Formula>
+          <Formula>E/E<sub>0</sub> ∝ V / (rλ²), and the brightness ∝ 1/λ⁴.</Formula>
           <p>
             Physically, a charge shaken at frequency f radiates a field proportional to its acceleration, and so to f². Squaring gives f⁴. If violet is scattered even more than blue, why is the sky not violet? Sunlight contains
             less violet than blue, and our eyes respond to it weakly. The demo includes both effects, and the colour comes out blue.

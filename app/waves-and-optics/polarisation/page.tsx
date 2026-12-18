@@ -39,10 +39,10 @@ export default function PolarisationPage() {
           kind="Theorem"
           name="Malus’s law (1809)"
           accent="fuchsia"
-          statement={<>Polarised light of brightness I₀ passing an ideal polariser whose axis is at angle θ to its vibration comes out with brightness I₀ cos² θ. Unpolarised light comes out with half its brightness.</>}
+          statement={<>Polarised light of brightness I<sub>0</sub> passing an ideal polariser whose axis is at angle θ to its vibration comes out with brightness I<sub>0</sub> cos² θ. Unpolarised light comes out with half its brightness.</>}
         >
           <p>
-            Split the field E₀ into E₀ cos θ along the axis and E₀ sin θ across it. The polariser passes the first and absorbs the second. Brightness is proportional to the square of the field, so what passes is I₀ cos² θ.
+            Split the field E<sub>0</sub> into E<sub>0</sub> cos θ along the axis and E<sub>0</sub> sin θ across it. The polariser passes the first and absorbs the second. Brightness is proportional to the square of the field, so what passes is I<sub>0</sub> cos² θ.
           </p>
           <p>Unpolarised light has every direction equally, with no fixed relation between them, so its brightness is multiplied by the average of cos² θ over a full turn, which is ½.</p>
         </TheoremProof>
@@ -82,7 +82,7 @@ export default function PolarisationPage() {
         </ClientOnly>
         <p className={PROSE}>
           In 1808 Étienne-Louis Malus looked through a crystal of Iceland spar at the setting Sun reflected in the windows of the Luxembourg Palace, and saw that the reflection changed as he turned the crystal. David Brewster found the rule for the angle
-          in 1815: tan θ = n₂/n₁. There is a simple picture behind it. The reflected ray is made by electrons shaking inside the surface, and a shaking charge sends nothing along the line of its own motion. When the reflected ray would leave along that
+          in 1815: tan θ = n<sub>2</sub>/n<sub>1</sub>. There is a simple picture behind it. The reflected ray is made by electrons shaking inside the surface, and a shaking charge sends nothing along the line of its own motion. When the reflected ray would leave along that
           line, at right angles to the bent ray, the in-plane part has nothing to send.
         </p>
         <p className={PROSE}>
@@ -93,9 +93,9 @@ export default function PolarisationPage() {
       <SummaryCard title="Key Takeaways" theme="fuchsia">
         <ul className="space-y-2 text-sm">
           <li>Light vibrates across its direction of travel, and a polariser passes the part of the vibration along its axis.</li>
-          <li>The brightness that passes is I₀ cos² θ, and half for unpolarised light.</li>
+          <li>The brightness that passes is I<sub>0</sub> cos² θ, and half for unpolarised light.</li>
           <li>A polariser also resets the direction, so a third one can let light through a crossed pair.</li>
-          <li>Reflected light is partly polarised, and completely so at Brewster’s angle, tan θ = n₂/n₁.</li>
+          <li>Reflected light is partly polarised, and completely so at Brewster’s angle, tan θ = n<sub>2</sub>/n<sub>1</sub>.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}

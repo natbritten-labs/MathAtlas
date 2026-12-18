@@ -46,8 +46,8 @@ export default function InterferencePage() {
           statement={<>Two sources in step, a distance d apart, make bright fringes on a screen at distance L spaced λL/d apart, when L is much larger than d and the fringes are near the middle.</>}
         >
           <p>
-            A point on the screen at height x is at distances r₁ and r₂ from the sources, with r₁² − r₂² = (x + d/2)² − (x − d/2)² = 2xd. The left side is (r₁ − r₂)(r₁ + r₂), and r₁ + r₂ ≈ 2L, so the path
-            difference is r₁ − r₂ ≈ xd/L.
+            A point on the screen at height x is at distances r<sub>1</sub> and r<sub>2</sub> from the sources, with r<sub>1</sub>² − r<sub>2</sub>² = (x + d/2)² − (x − d/2)² = 2xd. The left side is (r<sub>1</sub> − r<sub>2</sub>)(r<sub>1</sub> + r<sub>2</sub>), and r<sub>1</sub> + r<sub>2</sub> ≈ 2L, so the path
+            difference is r<sub>1</sub> − r<sub>2</sub> ≈ xd/L.
           </p>
           <p>
             The waves arrive in step when that difference is a whole number of wavelengths, mλ. So bright fringes lie at x<sub>m</sub> = mλL/d, and neighbours are λL/d apart.
@@ -95,7 +95,7 @@ export default function InterferencePage() {
           <p>
             and cancel when 2nt = mλ. With t near zero they cancel for every colour. A lens coating has the light meeting a denser material both times, so both reflections flip and the conditions swap.
           </p>
-          <p>The demo adds all the internal bounces, not only the first two. With r₀₁ and r₁₂ the reflected fractions of height at the two surfaces and δ = 4πnt/λ, the geometric series sums to</p>
+          <p>The demo adds all the internal bounces, not only the first two. With r<sub>01</sub> and r<sub>12</sub> the reflected fractions of height at the two surfaces and δ = 4πnt/λ, the geometric series sums to</p>
           <Formula>
             r = (r<sub>01</sub> + r<sub>12</sub> e<sup>iδ</sup>) / (1 + r<sub>01</sub> r<sub>12</sub> e<sup>iδ</sup>),
           </Formula>
