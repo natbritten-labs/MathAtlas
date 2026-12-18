@@ -153,7 +153,7 @@ export default function PipelinesAndPredictionPage() {
             Moore’s Law and Beyond
           </Link>{' '}
           for why processors turned to parallelism, <ModuleLink href="/cryptography">Cryptography</ModuleLink> for side-channel attacks, and{' '}
-          <ModuleLink href="/algorithms/algebraic-foundations">Algorithms</ModuleLink> for the algebra that lets work be split across parallel hardware.
+          <ModuleLink href="/data-structures/choosing-a-structure">Data Structures: Choosing a Structure</ModuleLink> for the associative operations that let work be split into pieces and combined.
         </p>
       </SummaryCard>
     </HowComputersWorkPageLayout>

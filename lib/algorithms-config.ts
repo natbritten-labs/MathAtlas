@@ -2,9 +2,9 @@
  * Algorithms module configuration.
  *
  * What is an algorithm, how do we know it is correct, and how do we measure how fast it is? Every
- * algorithm in the first fifteen lessons runs step by step on input the reader controls, with its
- * operations counted live by the instrumented implementations in lib/algorithms/core/. The six
- * lessons after them (algebraic foundations to advanced trees) cover data structures.
+ * algorithm runs step by step on input the reader controls, with its operations counted live by
+ * the instrumented implementations in lib/algorithms/core/. Data structures have their own module
+ * (lib/data-structures-config.ts).
  */
 import { lessonNavigation, type LessonInfo } from './lesson-navigation';
 
@@ -128,54 +128,6 @@ export const ALGORITHMS_PAGES: LessonInfo[] = [
     description:
       'Solve the travelling salesman problem exactly by brute force and Held–Karp, measure how close fast heuristics come, and meet subset sum, whose clever algorithm is still exponential in the digits',
     demoCount: 3,
-  },
-  {
-    slug: 'algebraic-foundations',
-    title: 'Algebraic Foundations of Data Structures',
-    shortTitle: 'Algebra',
-    description:
-      'Discover the hidden algebraic structures in algorithms: monoids, semigroups, and how they power segment trees and parallel computation',
-    demoCount: 4,
-  },
-  {
-    slug: 'tree-combinatorics',
-    title: 'Combinatorics of Trees',
-    shortTitle: 'Catalan',
-    description:
-      'Explore Catalan numbers, generating functions, and the surprising connections between binary trees, Dyck paths, and parenthesizations',
-    demoCount: 4,
-  },
-  {
-    slug: 'probabilistic-structures',
-    title: 'Probabilistic Data Structures',
-    shortTitle: 'Probabilistic',
-    description:
-      'Explore skip lists, Bloom filters, and HyperLogLog—structures that trade exactness for remarkable efficiency using probability',
-    demoCount: 5,
-  },
-  {
-    slug: 'amortized-analysis',
-    title: 'Amortized Analysis',
-    shortTitle: 'Amortized',
-    description:
-      'Learn to analyze sequences of operations using potential functions, proving that expensive operations are rare enough to be efficient',
-    demoCount: 4,
-  },
-  {
-    slug: 'union-find',
-    title: 'Union-Find & Inverse Ackermann',
-    shortTitle: 'Union-Find',
-    description:
-      'Discover Union-Find with path compression and union by rank, achieving the almost-impossible O(α(n)) bound',
-    demoCount: 4,
-  },
-  {
-    slug: 'advanced-trees',
-    title: 'Advanced Tree Structures',
-    shortTitle: 'Trees',
-    description:
-      'Study B-trees for disk optimization, persistent trees for version control, and van Emde Boas trees for integer keys',
-    demoCount: 4,
   },
 ];
 
