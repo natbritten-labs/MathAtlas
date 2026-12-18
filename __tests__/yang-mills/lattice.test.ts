@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { GEV_PER_FM_IN_NEWTONS, pairEnergy, pairForce, raisedArea, STRING_TENSION } from '@/lib/yang-mills/strings';
 import { advanceSu2Sim, makeGaugeLattice, makeSu2Sim, sampleHeatBathTrace, su2AveragePlaquette, su2Cold, su2Hot, su2LoopAverages, su2RandomGaugeTransform } from '@/lib/qft/lattice-gauge';
 import { integrate, makeRng, meanAndError } from '@/lib/qft/numerics';
 import {
@@ -175,4 +176,24 @@ describe('compact U(1)', () => {
     const loops = su2LoopAverages(makeGaugeLattice([4, 4]), su2Cold(makeGaugeLattice([4, 4])), 2);
     expect(loops[3]).toBeCloseTo(1, 12);
   }, 60000);
+});
+
+describe('strings and surfaces', () => {
+  it('counts the walls of a raised surface', () => {
+    const tiles = (s: string) => Array.from(s, (c) => c === '1');
+    expect(raisedArea(tiles('000000000'), 3, 3)).toBe(9);
+    expect(raisedArea(tiles('000010000'), 3, 3)).toBe(13);
+    expect(raisedArea(tiles('100000000'), 3, 3)).toBe(13);
+    expect(raisedArea(tiles('110000000'), 3, 3)).toBe(15);
+    expect(raisedArea(tiles('111111111'), 3, 3)).toBe(21);
+  });
+  it('has forces that are the slopes of the energies', () => {
+    for (const kind of ['electric', 'heavy', 'light', 'adjoint'] as const) {
+      for (const r of [0.3, 0.9, 1.1, 2]) {
+        const slope = (pairEnergy(kind, r + 1e-5) - pairEnergy(kind, r - 1e-5)) / 2e-5;
+        expect(pairForce(kind, r)).toBeCloseTo(slope, 5);
+      }
+    }
+    expect((STRING_TENSION * GEV_PER_FM_IN_NEWTONS) / 9806.65).toBeCloseTo(16, 0);
+  });
 });

@@ -25,6 +25,9 @@ import { AxiomLedger } from '@/components/YangMills/Quantising/AxiomLedger';
 import { LatticeLab } from '@/components/YangMills/Lattice/LatticeLab';
 import { OneLink } from '@/components/YangMills/Lattice/OneLink';
 import { PlaquetteScan } from '@/components/YangMills/Lattice/PlaquetteScan';
+import { TileTheLoop } from '@/components/YangMills/Confinement/TileTheLoop';
+import { ForceScan } from '@/components/YangMills/Confinement/ForceScan';
+import { PullApart } from '@/components/YangMills/Confinement/PullApart';
 import { AFirstLook } from '@/components/YangMills/TheProblem/AFirstLook';
 import { GrowTheBox } from '@/components/YangMills/TheProblem/GrowTheBox';
 import { WhichGroup } from '@/components/YangMills/TheProblem/WhichGroup';
@@ -39,6 +42,7 @@ const DEMOS = {
   QuantumChain, CorrelationDecay, DriveTheChain,
   TurnTime, ReflectionTest, AxiomLedger,
   LatticeLab, OneLink, PlaquetteScan,
+  TileTheLoop, ForceScan, PullApart,
 };
 
 beforeAll(() => {
