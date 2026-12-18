@@ -51,7 +51,8 @@ export default function ElectromagnetismOverview() {
         <Link href="/differential-geometry" className="text-teal-600 dark:text-teal-400 hover:underline">
           Differential Geometry
         </Link>
-        {' '}for Maxwell&apos;s equations on curved spacetime, and{' '}
+        {' '}for Maxwell&apos;s equations on curved spacetime,{' '}
+        <ModuleLink href="/waves-and-optics">Waves and Optics</ModuleLink> for what light does as a wave, and{' '}
         <Link href="/relativity" className="text-amber-600 dark:text-amber-400 hover:underline">
           Relativity
         </Link>

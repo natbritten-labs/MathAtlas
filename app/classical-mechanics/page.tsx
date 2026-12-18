@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { MECHANICS_PAGES, getTotalMechanicsDemos } from '@/lib/classical-mechanics-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
@@ -80,6 +81,7 @@ export default function ClassicalMechanicsOverview() {
           Quantum
         </Link>
         {' '}for what happens at the scale of atoms,{' '}
+        <ModuleLink href="/waves-and-optics">Waves and Optics</ModuleLink> for oscillators, sound and light,{' '}
         <Link href="/electromagnetism" className="text-blue-600 dark:text-blue-400 hover:underline">
           Electromagnetism
         </Link>
