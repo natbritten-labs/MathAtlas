@@ -1,0 +1,9 @@
+Here is the good news. For a fluid that only moves in a flat plane, the great question has been settled. Smooth flows stay smooth for ever. Jean Leray proved it for the whole plane in nineteen thirty-three, and Olga Ladyzhenskaya proved it for flows inside a container, at the end of the nineteen fifties.
+
+The first demo shows the reason. The yellow curve is the enstrophy, the total amount of spin in the fluid. Push the fluid and the curve jumps up, at a dashed red line. Let go, and it slides down again, every time. It can never rise by itself, because in a flat flow there is nothing to stretch a vortex. A quantity that can only fall can never reach infinity, and that is enough to keep the whole flow smooth.
+
+Walls make things harder, because spin is created where fluid rubs against them. Ladyzhenskaya's way round is an inequality about how sharply a function can peak, and you can test it in the second demo. Squeeze a bump in two dimensions, and the green line stays perfectly flat. Try rings, or pairs of bumps. Nothing gets past the dashed pink line. Now switch to three variables, squeeze again, and the red line climbs without end. That is the exact step where the proof stops working in space.
+
+So what do we know in three dimensions? The last demo is a map of promises. Along the bottom is the starting energy, and up the side is the starting enstrophy. In the green corner the flow is gentle enough that viscosity wins from the start, and smoothness for ever is a theorem. Outside it, you get two weaker promises. The flow is smooth for a short while, and it is smooth again after a very long time, once its energy has drained away. In between is a red stretch, and that red stretch is where a singularity would have to be.
+
+Switch the map to two dimensions, and it all turns green.
