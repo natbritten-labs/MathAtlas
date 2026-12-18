@@ -17,6 +17,11 @@ export interface Source {
   omega: number;
   amplitude: number;
   phase?: number;
+  /**
+   * A hard source sets the displacement of its cell. A soft source instead pushes on the cell
+   * with a force of this amplitude, which is how a shaker drives a plate at its own frequencies.
+   */
+  soft?: boolean;
 }
 
 export interface MembraneOptions {
@@ -173,7 +178,10 @@ export class Membrane {
       const j = Math.round(s.y);
       if (i < 0 || j < 0 || i >= nx || j >= ny) continue;
       const k = this.index(i, j);
-      if (!wall[k]) next[k] = s.amplitude * Math.sin(s.omega * t + (s.phase ?? 0));
+      if (wall[k]) continue;
+      const drive = s.amplitude * Math.sin(s.omega * t + (s.phase ?? 0));
+      if (s.soft) next[k] += (drive * this.dt * this.dt) / (1 + g[k]);
+      else next[k] = drive;
     }
     this.prev = u;
     this.u = next;
@@ -203,6 +211,15 @@ export class Membrane {
       }
     return e;
   }
+}
+
+/**
+ * Natural angular frequency of the grid with free edges for the mode cos(mπi/(nx−1))·cos(nπj/(ny−1)),
+ * including the leapfrog time step, so a drive at this frequency is exactly on resonance.
+ */
+export function freeGridFrequency(m: number, n: number, nx: number, ny: number, dt: number): number {
+  const lambda = 4 * Math.sin((m * Math.PI) / (2 * (nx - 1))) ** 2 + 4 * Math.sin((n * Math.PI) / (2 * (ny - 1))) ** 2;
+  return (2 / dt) * Math.asin(Math.min(1, (dt * Math.sqrt(lambda)) / 2));
 }
 
 /** Mark the cells of a thick line segment from (x0, y0) to (x1, y1) as walls. */
