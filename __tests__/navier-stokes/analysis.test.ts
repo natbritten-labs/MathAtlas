@@ -17,7 +17,7 @@ import { FLOW_EXAMPLES, kolmogorovScales, kolmogorovSpectrum } from '@/lib/navie
 import { jumpEntropyProduction, weakResidual } from '@/lib/navier-stokes/burgers';
 import { logClockSolution, negativeNorm, oscillationStages, peanoNumerical, peanoSolution, periodicAverage, twoJumpSolution } from '@/lib/navier-stokes/nonuniqueness';
 import { forcingNorms } from '@/lib/navier-stokes/forcing';
-import { CLAY_STATEMENTS, STATUS_ENTRIES } from '@/lib/navier-stokes/status';
+import { CLAY_STATEMENTS, STATUS_ENTRIES, clayVerdict, type ResultShape } from '@/lib/navier-stokes/status';
 
 describe('scaling', () => {
   it('classifies the standard norms', () => {
@@ -171,5 +171,20 @@ describe('Families of solutions from one start', () => {
     const avg = periodicAverage(w, 256);
     expect(Math.max(...avg.map((v) => Math.abs(v - 1)))).toBeLessThan(0.01);
     expect(periodicAverage([3, 3, 3, 3], 0)).toEqual(Float64Array.from([3, 3, 3, 3]));
+  });
+});
+
+describe('clayVerdict', () => {
+  const base: ResultShape = { equation: 'navier-stokes', where: 'space', start: 'smooth', force: 'none', outcome: 'one flow breaks down' };
+  it('follows the official description', () => {
+    expect(clayVerdict(base)).toMatchObject({ settles: 'C', refutes: 'A' });
+    expect(clayVerdict({ ...base, where: 'torus' })).toMatchObject({ settles: 'D', refutes: 'B' });
+    expect(clayVerdict({ ...base, force: 'smooth' })).toMatchObject({ settles: 'C', refutes: null });
+    expect(clayVerdict({ ...base, outcome: 'every flow stays smooth' })).toMatchObject({ settles: 'A', refutes: null });
+    expect(clayVerdict({ ...base, where: 'torus', outcome: 'every flow stays smooth', force: 'smooth' }).settles).toBe('B');
+  });
+  it('rules out everything outside it', () => {
+    const outside: Partial<ResultShape>[] = [{ equation: 'euler' }, { where: 'wall' }, { start: 'rough' }, { force: 'singular' }, { outcome: 'two solutions from one start' }];
+    for (const change of outside) expect(clayVerdict({ ...base, ...change }).settles).toBeNull();
   });
 });

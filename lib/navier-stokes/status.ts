@@ -186,7 +186,8 @@ export const STATUS_ENTRIES: readonly StatusEntry[] = [
     forced: 'forced',
     clay: 'C and D',
     standing: 'claimed',
-    source: 'OpenAI, “Finite Time Blowup for Navier–Stokes”, 8 September 2026; simplified by Zhen Lei and Xiao Ren, arXiv:2611.41379',
+    source:
+      'OpenAI, “Finite Time Blowup for Navier–Stokes”, 8 September 2026; rewritten and simplified by Zhen Lei and Xiao Ren, arXiv:2609.35406, 2611.06869 and 2611.41379; its Lean version questioned by Bastounis, Circelli and Hansen, arXiv:2610.08144',
   },
   {
     id: 'openai-euler',
@@ -275,3 +276,35 @@ export const CLAY_STATEMENTS: readonly ClayStatement[] = [
 
 /** The date the status entries were last checked. */
 export const STATUS_DATE = '18 December 2026';
+
+/** A hypothetical (or real) result, described by what the official statement cares about. */
+export interface ResultShape {
+  equation: 'navier-stokes' | 'euler';
+  where: 'space' | 'torus' | 'wall';
+  start: 'smooth' | 'rough';
+  force: 'none' | 'smooth' | 'singular';
+  outcome: 'every flow stays smooth' | 'one flow breaks down' | 'two solutions from one start';
+}
+
+export interface ClayVerdict {
+  /** The statement this would settle, if any. */
+  settles: 'A' | 'B' | 'C' | 'D' | null;
+  /** The existence statement it would also disprove, if any. */
+  refutes: 'A' | 'B' | null;
+  reason: string;
+}
+
+/** Which Clay statement a result of this shape would settle, and why or why not. */
+export function clayVerdict(r: ResultShape): ClayVerdict {
+  const none = (reason: string): ClayVerdict => ({ settles: null, refutes: null, reason });
+  if (r.equation === 'euler') return none('The problem is about fluids with viscosity, ν > 0. Euler’s equation has none.');
+  if (r.where === 'wall') return none('The problem is posed in all of space or in a periodic box. A fluid with a wall is neither.');
+  if (r.start === 'rough') return none('The starting velocity must be smooth. A rough start may break down for reasons of its own.');
+  if (r.force === 'singular') return none('The force must be smooth. A singular force can simply push the fluid into a singularity.');
+  if (r.outcome === 'two solutions from one start') return none('The problem asks whether smooth solutions last. Two weak solutions are not a breakdown of a smooth one, although there could be two only if smoothness failed.');
+  const space = r.where === 'space';
+  if (r.outcome === 'every flow stays smooth')
+    return { settles: space ? 'A' : 'B', refutes: null, reason: r.force === 'smooth' ? 'Smoothness under every smooth force includes the case of no force, which is all that is asked.' : 'This is the existence statement itself.' };
+  if (r.force === 'none') return { settles: space ? 'C' : 'D', refutes: space ? 'A' : 'B', reason: 'Zero is a smooth force, so this counts as a breakdown, and it also shows that the existence statement is false.' };
+  return { settles: space ? 'C' : 'D', refutes: null, reason: 'A smooth force is allowed in the breakdown statements. But the existence statement has no force, so it would remain open.' };
+}
