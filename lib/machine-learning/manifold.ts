@@ -185,10 +185,9 @@ export function correlation(a: readonly number[], b: readonly number[]): number 
   return aa > 0 && bb > 0 ? ab / Math.sqrt(aa * bb) : 0;
 }
 
-/** TwoNN estimate of intrinsic dimension: d = N / Σ log(r₂/r₁). */
-export function twoNN(pts: readonly ArrayLike<number>[]): number {
-  let s = 0;
-  let n = 0;
+/** For each point, μ = r₂/r₁, the ratio of its second to its first nearest-neighbour distance. */
+export function twoNNRatios(pts: readonly ArrayLike<number>[]): number[] {
+  const out: number[] = [];
   for (let i = 0; i < pts.length; i++) {
     let r1 = Infinity;
     let r2 = Infinity;
@@ -200,12 +199,19 @@ export function twoNN(pts: readonly ArrayLike<number>[]): number {
         r1 = d;
       } else if (d < r2) r2 = d;
     }
-    if (r1 > 0 && Number.isFinite(r2)) {
-      s += Math.log(r2 / r1);
-      n++;
-    }
+    if (r1 > 0 && Number.isFinite(r2)) out.push(r2 / r1);
   }
-  return s > 0 ? n / s : 0;
+  return out;
+}
+
+/**
+ * TwoNN estimate of intrinsic dimension: if the data are locally uniform on a d-dimensional
+ * manifold, μ follows the Pareto law P(μ > x) = x^−d, whose maximum-likelihood d is N / Σ log μ.
+ */
+export function twoNN(pts: readonly ArrayLike<number>[]): number {
+  const mu = twoNNRatios(pts);
+  const s = mu.reduce((a, m) => a + Math.log(m), 0);
+  return s > 0 ? mu.length / s : 0;
 }
 
 /** Points uniform in the unit cube of dimension d, embedded in `ambient` dimensions by a fixed rotation-free padding. */
