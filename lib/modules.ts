@@ -1177,18 +1177,18 @@ export const MATH_MODULES = [
   {
     id: 'machine-learning',
     title: 'Machine Learning',
-    description: 'The math behind machine learning — loss landscapes, eigendecompositions, kernels, and manifolds',
+    description: 'How machines learn from examples, from fitting a line to training a small language model',
     longDescription:
-      'Every machine learning idea is a mathematical object. Loss surfaces and gradient descent, PCA as an eigendecomposition, kernels as inner products in implicit Hilbert spaces, '
-      + 'backprop as the chain rule, Bayesian updating, cross-entropy, equivariant convolutions, and the manifold hypothesis — all visualized.',
+      'Training is minimising a loss. Fit curves and watch them overfit, train classifiers, trees, kernel machines and neural networks on points you place, '
+      + 'run backpropagation by hand, and follow text through a tokeniser, embeddings and attention to a next-character prediction, with every model training live.',
     accentColor: 'emerald',
     features: [
-      'Loss surface explorer with GD, momentum, and Newton',
-      'PCA via the SVD on real point clouds',
-      'Kernel decision boundaries on nonlinearly separable data',
-      'Backprop on a draggable computation graph',
-      'Equivariant CNN demonstrator',
-      't-SNE / UMAP / autoencoder embeddings',
+      'Gradient descent, momentum and Adam on loss surfaces',
+      'Double descent with random features',
+      'A neural network trained live on spirals',
+      'Backpropagation checked against finite differences',
+      'A tiny CNN that learns to read digits',
+      'Attention, BPE and a character language model',
     ],
     pages: MACHINE_LEARNING_PAGES,
   },
