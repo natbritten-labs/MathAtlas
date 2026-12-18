@@ -20,7 +20,7 @@ export function ClosedBox() {
 
   return (
     <DemoFrame>
-      <div className="grid sm:grid-cols-2">
+      <div className="grid bg-[#0a0a1a] sm:grid-cols-2">
         <Stage height={270} label="A cube whose twelve edges each carry an angle. Select an edge to change it.">
           {(w, h) => {
             const s = Math.min(w, h) * 0.5;

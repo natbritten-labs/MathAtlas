@@ -42,7 +42,7 @@ export function AFirstLook() {
 
   return (
     <DemoFrame>
-      <div ref={ref} className="grid sm:grid-cols-2">
+      <div ref={ref} className="grid bg-[#0a0a1a] sm:grid-cols-2">
         <div>
           <SliceView lat={sim.lat} links={sim.links} height={260} />
           <HeatKey />

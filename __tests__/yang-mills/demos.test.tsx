@@ -13,6 +13,9 @@ import { DiracSphere } from '@/components/YangMills/Electromagnetism/DiracSphere
 import { ColourTransport } from '@/components/YangMills/NonAbelian/ColourTransport';
 import { WavesThatCollide } from '@/components/YangMills/NonAbelian/WavesThatCollide';
 import { WhoInteracts } from '@/components/YangMills/NonAbelian/WhoInteracts';
+import { InstantonViewer } from '@/components/YangMills/Equations/InstantonViewer';
+import { CoolingToInstantons } from '@/components/YangMills/Equations/CoolingToInstantons';
+import { UniformFields } from '@/components/YangMills/Equations/UniformFields';
 import { AFirstLook } from '@/components/YangMills/TheProblem/AFirstLook';
 import { GrowTheBox } from '@/components/YangMills/TheProblem/GrowTheBox';
 import { WhichGroup } from '@/components/YangMills/TheProblem/WhichGroup';
@@ -23,6 +26,7 @@ const DEMOS = {
   DrawALoop, ShrinkTheLoop, RollingBall,
   HiddenSolenoid, ClosedBox, DiracSphere,
   ColourTransport, WavesThatCollide, WhoInteracts,
+  InstantonViewer, CoolingToInstantons, UniformFields,
 };
 
 beforeAll(() => {
