@@ -126,6 +126,17 @@ export function chainOps(n: number, finds: number): Op[] {
   return out;
 }
 
+/**
+ * A knockout tournament on n elements: neighbouring sets of equal size merge, round by round, which
+ * makes trees as deep as union by rank allows (log₂ n), then every element is looked up, last first.
+ */
+export function tournamentOps(n: number): Op[] {
+  const out: Op[] = [];
+  for (let size = 1; size < n; size *= 2) for (let i = 0; i + size < n; i += 2 * size) out.push({ kind: 'union', a: i, b: i + size });
+  for (let i = n - 1; i >= 0; i--) out.push({ kind: 'find', a: i, b: i });
+  return out;
+}
+
 /** Run ops and return the parent pointers followed. */
 export function runOps(n: number, ops: readonly Op[], link: LinkRule, compress: CompressRule): { hops: number; maxDepth: number } {
   const uf = new UnionFind(n, link, compress);

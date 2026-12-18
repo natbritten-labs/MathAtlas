@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { seededRng, shuffled } from '@/lib/algorithms/core/random';
 import { aliceFrequencies, aliceWords, autocomplete, createTrie, lcpArray, radixNodeCount, suffixArray, suffixSearch, trieHas, trieInsert, trieWords, wordsOf } from '@/lib/data-structures/trie';
-import { allShapes, averageDepthExact, catalan, catalanBig, catalanByRecurrence, dyckPath, heightDistribution, internalPathLength, ordersForShape, shapeHeight, shapeKey, shapeOfOrder } from '@/lib/data-structures/catalan';
-import { UnionFind, ackermann, chainOps, inverseAckermann, kruskalMaze, randomOps, runOps } from '@/lib/data-structures/union-find';
+import { allShapes, averageDepthExact, catalan, catalanBig, catalanByRecurrence, dyckPath, heightDistribution, internalPathLength, ordersForShape, shapeHeight, shapeKey, shapeOfOrder, uniformHeightDistribution } from '@/lib/data-structures/catalan';
+import { UnionFind, ackermann, chainOps, inverseAckermann, kruskalMaze, randomOps, runOps, tournamentOps } from '@/lib/data-structures/union-find';
 import { BloomFilter, CountMinSketch, HyperLogLog, bloomFalsePositiveRate, bloomOptimalK, countMinBound, hllStandardError, measureBloom, measureHll } from '@/lib/data-structures/sketches';
 import { adjacencyLists, bfsCost, breakEvenEdges, csr, hasEdgeCost, memoryBytes, randomGraph, wordGraph } from '@/lib/data-structures/graphs';
 import { ADT_IMPLS, COMBINES, IMPLS, buildSegmentTree, findCounterexample, foldRange, makeWorkload, runAdt, referenceAnswers, runWorkload, segmentQuery, segmentUpdate, type CombineName } from '@/lib/data-structures/workload';
@@ -126,6 +126,20 @@ describe('Catalan numbers and random BSTs', () => {
     expect(d.pmf.reduce((s, p) => s + p, 0)).toBeCloseTo(1, 9);
     expect(d.expected).toBeGreaterThan(Math.log2(201));
     expect(d.expected).toBeLessThan(4.311 * Math.log(200));
+  });
+
+  it('gives the exact heights of uniformly random shapes', () => {
+    for (let n = 1; n <= 8; n++) {
+      const shapes = allShapes(n);
+      const d = uniformHeightDistribution(n);
+      for (let h = 0; h <= n; h++) expect(d.pmf[h] ?? 0).toBeCloseTo(shapes.filter((s) => shapeHeight(s) === h).length / shapes.length, 10);
+    }
+    // Flajolet and Odlyzko: the mean height grows like 2√(πn), approached from below.
+    const d = uniformHeightDistribution(400);
+    const limit = 2 * Math.sqrt(Math.PI * 400);
+    expect(d.pmf.reduce((s, p) => s + p, 0)).toBeCloseTo(1, 9);
+    expect(d.expected).toBeLessThan(limit);
+    expect(d.expected).toBeGreaterThan(0.9 * limit);
   });
 
   it('matches simulation: random BSTs of 1,000 keys average depth near 2 ln n', () => {

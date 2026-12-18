@@ -129,36 +129,45 @@ export function averageDepthExact(n: number): number {
   return 2 * (1 + 1 / n) * harmonic(n) - 4;
 }
 
+/** Heights h = 0, 1, 2, … with P[height = h], and the expected height. */
+export interface HeightDistribution {
+  expected: number;
+  pmf: number[];
+}
+
 /**
- * The exact distribution of the height (levels) of a random BST on n keys: P[height ≤ h] by the
- * recurrence p(n, h) = (1/n) Σ_r p(r − 1, h − 1) p(n − r, h − 1), each root rank r equally likely.
- * Returns the expected height and P[height = h] for each h. O(n² · n) time; n ≤ 400.
+ * Let a(n, h) be the weight of trees on n nodes with height at most h. Splitting at the root,
+ * a(n, h) = w(n) Σ_r a(r − 1, h − 1) a(n − r, h − 1). With w(n) = 1/n the weights are probabilities
+ * for a random insertion order; with w(n) = 1 they count shapes, to be divided by Cₙ. n ≤ 400.
  */
-export function heightDistribution(n: number): { expected: number; pmf: number[] } {
+function heightsBy(n: number, weight: (m: number) => number, total: number): HeightDistribution {
   const N = Math.max(0, Math.min(400, Math.floor(n)));
-  // atMost[h][m] = P(height of random BST on m keys ≤ h)
-  const atMost: Float64Array[] = [];
-  const row0 = new Float64Array(N + 1);
-  row0[0] = 1;
-  atMost.push(row0);
+  let prev = new Float64Array(N + 1);
+  prev[0] = 1;
+  const atMost = [prev[N] / total];
   for (let hgt = 1; hgt <= N; hgt++) {
-    const prev = atMost[hgt - 1];
     const row = new Float64Array(N + 1);
     row[0] = 1;
     for (let m = 1; m <= N; m++) {
       let s = 0;
       for (let r = 1; r <= m; r++) s += prev[r - 1] * prev[m - r];
-      row[m] = s / m;
+      row[m] = s * weight(m);
     }
-    atMost.push(row);
-    if (row[N] > 1 - 1e-15) break;
+    atMost.push(row[N] / total);
+    prev = row;
+    if (row[N] / total > 1 - 1e-12) break;
   }
-  const pmf: number[] = [];
-  let expected = 0;
-  for (let hgt = 0; hgt < atMost.length; hgt++) {
-    const p = atMost[hgt][N] - (hgt ? atMost[hgt - 1][N] : 0);
-    pmf.push(Math.max(0, p));
-    expected += hgt * Math.max(0, p);
-  }
-  return { expected, pmf };
+  const pmf = atMost.map((p, h) => Math.max(0, p - (h ? atMost[h - 1] : 0)));
+  return { expected: pmf.reduce((s, p, h) => s + p * h, 0), pmf };
+}
+
+/** The exact distribution of the height (levels) of a BST built from a random order of n keys. */
+export function heightDistribution(n: number): HeightDistribution {
+  return heightsBy(n, (m) => 1 / m, 1);
+}
+
+/** The exact distribution of the height when every one of the Cₙ shapes is equally likely. */
+export function uniformHeightDistribution(n: number): HeightDistribution {
+  const N = Math.max(0, Math.min(400, Math.floor(n)));
+  return heightsBy(N, () => 1, catalan(N));
 }
