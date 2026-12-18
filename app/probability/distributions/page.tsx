@@ -106,7 +106,7 @@ export default function DistributionsPage() {
         <DeepDive title="De Moivre’s discovery" accentColor="amber">
           <p>
             Abraham de Moivre found this approximation for coin tossing in a short Latin paper dated 12 November 1733, and extended it in later editions of his book{' '}
-            <em>The Doctrine of Chances</em>. It was the first appearance of the normal curve, eighty years before Gauss and Laplace made it central to the theory of
+            <em>The Doctrine of Chances</em>. It was the first appearance of the normal curve, more than seventy years before Gauss and Laplace made it central to the theory of
             errors. De Moivre&rsquo;s result is the first case of the central limit theorem: a binomial count is a sum of independent Bernoulli trials.
           </p>
         </DeepDive>

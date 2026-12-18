@@ -76,7 +76,7 @@ export default function RandomWalksPage() {
             positive chance of escaping. George Pólya proved this in 1921, reportedly after repeatedly running into the same couple on walks in a park.
           </p>
           <p>
-            Shizuo Kakutani summed it up: a drunk man will find his way home, but a drunk bird may get lost for ever.
+            Shizuo Kakutani is often quoted as putting it this way: a drunk man will find his way home, but a drunk bird may get lost for ever.
           </p>
         </DeepDive>
       </section>

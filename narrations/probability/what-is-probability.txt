@@ -8,4 +8,4 @@ The second demo is the sample space for two dice: thirty-six squares, one for ea
 
 Counting like that only works when the outcomes are equally likely, and the last demo shows how easy it is to get wrong. In seventeen fifty-four, d'Alembert argued that two coin tosses give at least one head with probability two thirds, because the outcomes are heads, tails-heads and tails-tails. But heads on the first toss is twice as likely as either of the others. Run the experiment and the frequency heads straight for three quarters.
 
-The other reading of probability is degree of belief: how confident you should be, given what you know. That's the only reading that makes sense for tomorrow's weather, which happens once. Remarkably, both readings obey exactly the same rules.
+The other reading of probability is degree of belief: how confident you should be, given what you know. That's the only reading that makes sense for tomorrow's weather, which happens once. Both readings obey exactly the same rules.

@@ -40,8 +40,8 @@ export default function ParadoxesAndPitfallsPage() {
         </ClientOnly>
         <DeepDive title="What the Berkeley study concluded" accentColor="amber">
           <p>
-            Peter Bickel, Eugene Hammel and William O&rsquo;Connell published the analysis in <em>Science</em> in 1975. Across all 85 departments, about 44% of men and
-            35% of women were admitted; the six largest are shown here. Within departments they found no significant bias against women, and a small one in their
+            Peter Bickel, Eugene Hammel and William O&rsquo;Connell published the analysis in <em>Science</em> in 1975. Over all 12,763 applications, about 44% of the 8,442 men and
+            35% of the 4,321 women were admitted; the six largest departments are shown here. Within departments they found no significant bias against women, and a small one in their
             favour. The pooled gap arose because women applied in greater numbers to departments that were harder to get into for everyone. The paper did not settle
             why the application patterns differed.
           </p>

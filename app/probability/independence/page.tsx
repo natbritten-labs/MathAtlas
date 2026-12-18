@@ -57,8 +57,8 @@ export default function IndependencePage() {
           <StreakBiasDemo />
         </ClientOnly>
         <Theorem kind="Theorem" name="Miller and Sanjurjo, 2018" accent="amber">
-          In a finite sequence of fair coin flips, the expected proportion of heads among the flips that immediately follow k heads in a row is strictly less than 1/2,
-          for every k ≥ 1 and every sequence length long enough to contain such a flip.
+          In a sequence of n fair coin flips, the expected proportion of heads among the flips that immediately follow k heads in a row is strictly less than 1/2,
+          for every k ≥ 1 and every sequence length n ≥ k + 2. (With n = k + 1, only the last flip can follow the streak, and the average is exactly 1/2.)
         </Theorem>
         <DeepDive title="How the bias overturned a famous result" accentColor="amber">
           <p>

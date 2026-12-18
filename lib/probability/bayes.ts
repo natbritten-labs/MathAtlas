@@ -128,7 +128,7 @@ export function gridMean(grid: readonly number[], w: readonly number[]): number 
   return grid.reduce((s, p, i) => s + p * w[i], 0);
 }
 
-/** The narrowest central interval holding at least `mass` of the weights: [lo, hi]. */
+/** The equal-tailed interval holding at least `mass` of the weights: [lo, hi]. */
 export function gridInterval(grid: readonly number[], w: readonly number[], mass = 0.95): [number, number] {
   const tail = (1 - mass) / 2;
   let acc = 0;

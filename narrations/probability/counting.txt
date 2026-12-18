@@ -2,7 +2,7 @@ When every outcome is equally likely, probability is just counting. Count the wa
 
 The first demo covers the four basic ways of choosing. Does order matter, and can you pick the same thing twice? Choose three letters from five, order not mattering, and you get ten ways. Switch to ordered and it jumps to sixty, because each choice of three can be arranged six ways. The amber chips list every selection, and the count underneath is made by brute force, so you can see the formula is right.
 
-Now the birthday problem. How many people do you need in a room before two of them probably share a birthday? Most people guess around a hundred and eighty. The answer is twenty-three. On the chart, the cyan curve is the exact probability and the amber dots are simulated rooms. They sit right on the curve, and the curve crosses one half at twenty-three.
+Now the birthday problem. How many people do you need in a room before two of them probably share a birthday? A common guess is around a hundred and eighty. The answer is twenty-three. On the chart, the cyan curve is the exact probability and the amber dots are simulated rooms. They sit right on the curve, and the curve crosses one half at twenty-three.
 
 Why so few? Because the question isn't about you. Twenty-three people make two hundred and fifty-three pairs, and any one of those pairs could match. Below the chart you can see one room laid out across the year, with the shared day marked in green. Switch to a hundred-day year, or to twelve months, and the threshold shrinks roughly with the square root of the number of days.
 

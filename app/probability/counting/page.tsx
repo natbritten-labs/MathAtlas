@@ -49,7 +49,7 @@ export default function CountingPage() {
           theme="amber"
           description={
             <p>
-              How many people must be in a room before two of them probably share a birthday? Most people guess somewhere near 183, half of 365. The answer is 23.
+              How many people must be in a room before two of them probably share a birthday? A common guess is about 183, half of 365. The answer is 23.
               Slide the room size and compare the exact chance with simulated rooms.
             </p>
           }

@@ -70,8 +70,8 @@ export default function ConditionalProbabilityPage() {
           </p>
           <p>
             Change the host and the answer changes. A host who opens doors at random, and might have revealed the car, gives you evidence when he does not: both closed
-            doors become equally likely. A host who only offers a switch when you have the car makes switching always wrong. Vos Savant’s column did not say how the
-            host behaves, and the answer depends on it.
+            doors become equally likely. A host who only offers a switch when you have the car makes switching always wrong. The question as printed in vos Savant’s
+            column did not say that the host always opens a door and always offers a switch, and the answer depends on it.
           </p>
         </DeepDive>
       </section>
