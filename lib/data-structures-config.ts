@@ -104,7 +104,7 @@ export const DATA_STRUCTURES_PAGES: LessonInfo[] = [
     shortTitle: 'Probabilistic',
     description:
       'Bloom filters with their false positive rate measured against theory, a count–min sketch counting the words of Alice, and HyperLogLog counting a million distinct items in a few kilobytes',
-    demoCount: 3,
+    demoCount: 4,
   },
   {
     slug: 'graphs-as-data',
