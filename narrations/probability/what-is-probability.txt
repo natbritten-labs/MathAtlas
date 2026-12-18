@@ -1,0 +1,11 @@
+A forecast says thirty percent chance of rain. A die lands on six one time in six. What do those numbers actually mean?
+
+One answer is frequency. Do the thing over and over, and the probability is the share of times it turns out a certain way. The first demo lets you watch that happen. Pick a coin or a die and roll. The amber bars show how often each face has come up, and the cyan outlines show the probabilities. After ten rolls the bars are all over the place. Press keep rolling and watch the line below. It wobbles, then settles onto the dashed cyan line. The gap doesn't shrink steadily, but its typical size falls like one over the square root of the number of rolls. A hundred times more rolls, ten times smaller.
+
+Try the loaded die. Nothing about it looks different, but the six comes up half the time. Only the rolls tell you.
+
+The second demo is the sample space for two dice: thirty-six squares, one for each ordered pair. An event is just a set of those squares. Choose "sum is seven" and six squares light up green, so the probability is six over thirty-six. Or tap squares to build your own event, then roll a few thousand pairs and see how often you land inside it.
+
+Counting like that only works when the outcomes are equally likely, and the last demo shows how easy it is to get wrong. In seventeen fifty-four, d'Alembert argued that two coin tosses give at least one head with probability two thirds, because the outcomes are heads, tails-heads and tails-tails. But heads on the first toss is twice as likely as either of the others. Run the experiment and the frequency heads straight for three quarters.
+
+The other reading of probability is degree of belief: how confident you should be, given what you know. That's the only reading that makes sense for tomorrow's weather, which happens once. Remarkably, both readings obey exactly the same rules.
