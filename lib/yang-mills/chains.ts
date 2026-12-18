@@ -31,7 +31,11 @@ export function chainRatio(model: ChainModel, beta: number): number {
 }
 
 /** The gap of the chain, −ln λ, whose inverse is the correlation length. */
-export const chainGap = (model: ChainModel, beta: number): number => -Math.log(chainRatio(model, beta));
+export function chainGap(model: ChainModel, beta: number): number {
+  // −ln tanh β, written so that it survives rounding when tanh β is nearly 1.
+  if (model === 'ising') return Math.log1p(2 / Math.expm1(2 * beta));
+  return -Math.log(chainRatio(model, beta));
+}
 
 /** Draw s·s′ from its exact distribution on the sphere in ℝᵈ. */
 function sampleCosine(d: number, beta: number, rng: Rng): number {
@@ -194,9 +198,6 @@ export function isingSectors(n: number, h: number): { even: number; odd: number 
   // In the odd sector the k = 0 mode must be filled, and costs 2(h − 1), with its sign.
   return { even, odd: odd + (h - 1) };
 }
-
-/** The gap of the infinite chain: the least one-particle energy 2|1 − h|. */
-export const isingGap = (h: number): number => 2 * Math.abs(1 - h);
 
 // --- 3. Coupled pendulums driven at one end -----------------------------------------------------------
 

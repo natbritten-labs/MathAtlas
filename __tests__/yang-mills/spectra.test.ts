@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { makeRng, meanAndError } from '@/lib/qft/numerics';
 import { advanceSu2Sim, makeSu2Sim, su2LoopAverages } from '@/lib/qft/lattice-gauge';
-import { boxLevels, chainCorrelation, chainGap, chainRatio, chainResponse, CHAINS, isingGap, isingLowest, isingSectors, makeDrivenChain, sampleChain, stepDrivenChain, tridiagonalLowest } from '@/lib/yang-mills/chains';
+import { boxLevels, chainCorrelation, chainGap, chainRatio, chainResponse, CHAINS, isingLowest, isingMode, isingSectors, makeDrivenChain, sampleChain, stepDrivenChain, tridiagonalLowest } from '@/lib/yang-mills/chains';
 import { CANDIDATES, gridX, imaginaryStep, meanEnergy, normaliseState, positivity, realStep, wellLevels, wellState, WELLS } from '@/lib/yang-mills/euclid';
 import { betaCoefficients, correlationLength, helicityContribution, makeSpinSim, o3AsymptoticLength, runCoupling, structureFactors, wolffStep } from '@/lib/yang-mills/running';
 import { ACTIONS, character, continuumLoop, latticeLoopAtSpacing, loopFactor, planeLoop, plaquetteWeight, torusLoop } from '@/lib/yang-mills/two-d';
@@ -23,7 +23,9 @@ describe('chains', () => {
       expect(isingLowest(n, h, 1)[0]).toBeCloseTo(exact.even, 6);
       expect(isingLowest(n, h, -1)[0]).toBeCloseTo(exact.odd, 6);
     }
-    expect(isingGap(1)).toBe(0);
+    // The first excited state of the even sector fills the two cheapest modes, k = ±π/n.
+    const [e0, e1] = isingLowest(8, 1.7, 1, 2, 80);
+    expect(e1 - e0).toBeCloseTo(2 * isingMode(1.7, Math.PI / 8), 5);
     expect(isingSectors(400, 1.5).odd - isingSectors(400, 1.5).even).toBeCloseTo(1, 6);
     // At the critical point the gap closes like π/(2n).
     const g = isingSectors(200, 1);

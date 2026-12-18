@@ -16,6 +16,9 @@ import { WhoInteracts } from '@/components/YangMills/NonAbelian/WhoInteracts';
 import { InstantonViewer } from '@/components/YangMills/Equations/InstantonViewer';
 import { CoolingToInstantons } from '@/components/YangMills/Equations/CoolingToInstantons';
 import { UniformFields } from '@/components/YangMills/Equations/UniformFields';
+import { QuantumChain } from '@/components/YangMills/MassGap/QuantumChain';
+import { CorrelationDecay } from '@/components/YangMills/MassGap/CorrelationDecay';
+import { DriveTheChain } from '@/components/YangMills/MassGap/DriveTheChain';
 import { AFirstLook } from '@/components/YangMills/TheProblem/AFirstLook';
 import { GrowTheBox } from '@/components/YangMills/TheProblem/GrowTheBox';
 import { WhichGroup } from '@/components/YangMills/TheProblem/WhichGroup';
@@ -27,6 +30,7 @@ const DEMOS = {
   HiddenSolenoid, ClosedBox, DiracSphere,
   ColourTransport, WavesThatCollide, WhoInteracts,
   InstantonViewer, CoolingToInstantons, UniformFields,
+  QuantumChain, CorrelationDecay, DriveTheChain,
 };
 
 beforeAll(() => {

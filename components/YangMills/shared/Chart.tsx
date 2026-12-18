@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { Axes, FONT, linear, niceTicks, pathThrough, PixelSvg, superscript, tickText } from '@/components/CollatzConjecture/shared/chart';
+import { SvgMathText, withMath } from '@/components/shared/MathText';
 import { C } from './palette';
 
 type Point = readonly [x: number, y: number];
@@ -106,7 +107,7 @@ export function Chart({
               />
               {yLabel && (
                 <text x={6} y={14} fontSize={FONT.label} fill={C.text}>
-                  {yLabel}
+                  <SvgMathText>{yLabel}</SvgMathText>
                 </text>
               )}
               <clipPath id={id}>
@@ -165,7 +166,7 @@ export function Legend({ items }: { items: readonly { color: string; name: React
           <svg width={16} height={8} aria-hidden className="shrink-0">
             {it.dot ? <circle cx={8} cy={4} r={3.4} fill={it.color} /> : <line x1={0} x2={16} y1={4} y2={4} stroke={it.color} strokeWidth={2.5} strokeDasharray={it.dashed ? '4 3' : undefined} />}
           </svg>
-          <span>{it.name}</span>
+          <span>{withMath(it.name)}</span>
         </li>
       ))}
     </ul>
