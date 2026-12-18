@@ -87,7 +87,7 @@ export const WELLS: readonly Well[] = [
     V: (x) => 0.5 * (1 - Math.exp(-x)) ** 2,
     dV: (x) => (1 - Math.exp(-x)) * Math.exp(-x),
     curvature: 1,
-    range: [-0.9, 3],
+    range: [-0.65, 3],
   },
   { id: 'quartic', name: 'Flat-bottomed: V = x⁴/4', V: (x) => x ** 4 / 4, dV: (x) => x ** 3, curvature: 0, range: [-2, 2] },
 ];
