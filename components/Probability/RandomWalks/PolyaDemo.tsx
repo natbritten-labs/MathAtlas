@@ -21,7 +21,10 @@ const WALKERS = 2000;
 const COLOURS: Record<Dim, string> = { 1: INK.event, 2: INK.alt, 3: INK.exact };
 const EVER: Record<Dim, number> = { 1: 1, 2: 1, 3: POLYA_3D };
 
-/** A short 2D picture of one walk: its path projected onto the first two axes. */
+/**
+ * A picture of one walk: in one dimension its position against time, in two and three its path
+ * on the first two axes (for 3D, its shadow on the floor).
+ */
 function walkPicture(seed: number, d: Dim, steps: number) {
   const rng = mulberry32(seed);
   const pts: [number, number][] = [[0, 0]];
@@ -30,7 +33,7 @@ function walkPicture(seed: number, d: Dim, steps: number) {
   for (let s = 1; s <= steps; s++) {
     const axis = Math.floor(rng() * d);
     pos[axis] += rng() < 0.5 ? 1 : -1;
-    pts.push([pos[0], d === 1 ? 0 : pos[1]]);
+    pts.push(d === 1 ? [s, pos[0]] : [pos[0], pos[1]]);
     if (returned < 0 && pos.every((c) => c === 0)) returned = s;
   }
   return { pts, returned };
@@ -80,16 +83,27 @@ export function PolyaDemo() {
               .map(([s, v]) => <circle key={s} cx={x(s)} cy={y(v)} r={2.6} fill={INK.sim} />)
           }
         </LineChart>
-        <PixelSvg height={150} label={`One walker's path in ${d} dimensions${d === 3 ? ', seen from above' : ''}.`}>
+        <PixelSvg
+          height={(w) => Math.min(240, Math.max(180, w * 0.4))}
+          label={d === 1 ? 'One walker’s position against time, with the start level marked.' : `One walker's path in ${d} dimensions${d === 3 ? ', seen from above' : ''}.`}
+        >
           {(w, h) => {
+            // Fit the walk's bounding box: same scale on both axes for a path, separate scales
+            // for position against time.
             const xs = pic.pts.map((p) => p[0]);
             const ys = pic.pts.map((p) => p[1]);
-            const span = Math.max(4, ...xs.map(Math.abs), ...ys.map(Math.abs));
-            const sc = Math.min((w - 20) / (2 * span), (h - 20) / (2 * span));
-            const X = (v: number) => w / 2 + v * sc;
-            const Y = (v: number) => h / 2 - v * sc;
+            const pad = 12;
+            const [xlo, xhi] = [Math.min(...xs), Math.max(...xs)];
+            const [ylo, yhi] = [Math.min(-2, ...ys), Math.max(2, ...ys)];
+            const sx = (w - 2 * pad) / Math.max(4, xhi - xlo);
+            const sy = (h - 2 * pad) / Math.max(4, yhi - ylo);
+            const sc = Math.min(sx, sy);
+            const [kx, ky] = d === 1 ? [sx, sy] : [sc, sc];
+            const X = (v: number) => w / 2 + (v - (xlo + xhi) / 2) * kx;
+            const Y = (v: number) => h / 2 - (v - (ylo + yhi) / 2) * ky;
             return (
               <>
+                {d === 1 && <line x1={X(xlo)} x2={X(xhi)} y1={Y(0)} y2={Y(0)} stroke={INK.axis} strokeDasharray="3 3" />}
                 <polyline points={pic.pts.map(([a, b]) => `${X(a)},${Y(b)}`).join(' ')} fill="none" stroke={COLOURS[d]} strokeOpacity={0.7} strokeWidth={1.2} />
                 <circle cx={X(0)} cy={Y(0)} r={4} fill={INK.pick} />
                 <circle cx={X(pic.pts[pic.pts.length - 1][0])} cy={Y(pic.pts[pic.pts.length - 1][1])} r={3} fill={INK.fail} />
@@ -104,6 +118,7 @@ export function PolyaDemo() {
             { colour: INK.exact, label: '3D exact' },
             { colour: INK.sim, label: 'simulated' },
             { colour: INK.pick, label: 'start' },
+            { colour: INK.fail, label: 'end' },
           ]}
         />
       </ChartPanel>
@@ -126,7 +141,7 @@ export function PolyaDemo() {
         </div>
         <DemoCallout>{callout}</DemoCallout>
         <DemoNote>
-          Each step moves one unit along a randomly chosen axis. A 1D walk is drawn along a line, a 3D walk as its shadow on the floor. The exact curves solve the
+          Each step moves one unit along a randomly chosen axis. The picture shows a 1D walk as its position against time (the dashed line is the start) and a 3D walk as its shadow on the floor. The exact curves solve the
           renewal equation linking the chance of being at the start after 2n steps to the chance of first returning then.
         </DemoNote>
       </DemoControls>

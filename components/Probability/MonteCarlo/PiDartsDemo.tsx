@@ -17,24 +17,35 @@ import { fix, int } from '../shared/format';
 
 const SHOW = 1500;
 const MAX = 10_000_000;
+/** Darts already thrown when the demo opens, so the square is not empty before any press. */
+const START = 200;
+
+type Dart = { x: number; y: number; inside: boolean };
+
+function startRun() {
+  const recent: Dart[] = [];
+  const inside = throwDarts(mulberry32(3), START, recent);
+  return { n: START, inside, recent, history: [[START, Math.abs(piEstimate(inside, START).estimate - Math.PI)]] as [number, number][] };
+}
 
 export function PiDartsDemo() {
   const rng = useRef(mulberry32(355));
   const frameRef = useRef<HTMLDivElement>(null);
   const [running, setRunning] = useState(false);
-  const [run, setRun] = useState({ n: 0, inside: 0, recent: [] as { x: number; y: number; inside: boolean }[], history: [] as [number, number][] });
+  const [run, setRun] = useState(startRun);
 
   const throwN = (k: number) => {
     const take = Math.min(k, MAX - run.n);
     if (take <= 0) return setRunning(false);
-    const out: { x: number; y: number; inside: boolean }[] = [];
-    const fresh = throwDarts(rng.current, take, take <= SHOW ? out : undefined);
+    // Big throws keep only their last SHOW darts for the picture.
+    const out: Dart[] = [];
+    const fresh = throwDarts(rng.current, Math.max(0, take - SHOW)) + throwDarts(rng.current, Math.min(take, SHOW), out);
     const n = run.n + take;
     const inside = run.inside + fresh;
     setRun({
       n,
       inside,
-      recent: take <= SHOW ? [...run.recent, ...out].slice(-SHOW) : run.recent,
+      recent: [...run.recent, ...out].slice(-SHOW),
       history: [...run.history, [n, Math.abs(piEstimate(inside, n).estimate - Math.PI)]],
     });
   };
@@ -127,7 +138,7 @@ export function PiDartsDemo() {
         </div>
         <DemoCallout>{callout}</DemoCallout>
         <DemoNote>
-          Only the most recent {int(SHOW)} darts of small throws are drawn. The standard error is 4√(p(1 − p)/n) with p = π/4: about 1.64/√n.
+          Only the most recent {int(SHOW)} darts are drawn. The standard error is 4√(p(1 − p)/n) with p = π/4: about 1.64/√n.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

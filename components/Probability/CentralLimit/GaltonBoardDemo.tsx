@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, ToggleButton } from '@/components/shared/DemoControls';
-import { PixelSvg, useLoop } from '@/components/CollatzConjecture/shared/chart';
+import { PixelSvg, WRAP_STAT, useLoop } from '@/components/CollatzConjecture/shared/chart';
 import { binomialPmf, normalPdf } from '@/lib/statistics/distributions';
 import { galtonDrop } from '@/lib/probability/limits';
 import { normalApproximationError } from '@/lib/probability/distributions';
@@ -19,13 +19,24 @@ import { int, pct } from '../shared/format';
  */
 
 const TRAIL = 12;
+/** Balls already on the board when the demo opens, so the pile is visible before any press. */
+const START_BALLS = 300;
+
+/** A board of `rows` rows with `k` balls dropped from a seeded generator. */
+function seeded(rows: number, p: number, k: number) {
+  const rng = mulberry32(1873);
+  const counts = new Array<number>(rows + 1).fill(0);
+  const balls = Array.from({ length: k }, () => galtonDrop(rng, rows, p));
+  for (const b of balls) counts[b.bin]++;
+  return { counts, total: k, paths: balls.slice(-TRAIL).map((b) => b.path) };
+}
 
 export function GaltonBoardDemo() {
   const [rows, setRows] = useState(12);
   const [p, setP] = useState(0.5);
   const [running, setRunning] = useState(false);
-  const [state, setState] = useState(() => ({ counts: new Array(13).fill(0) as number[], total: 0, paths: [] as number[][] }));
-  const rng = useRef(mulberry32(1873));
+  const [state, setState] = useState(() => seeded(12, 0.5, START_BALLS));
+  const rng = useRef(mulberry32(1874));
   const frameRef = useRef<HTMLDivElement>(null);
   const carry = useRef(0);
 
@@ -136,7 +147,7 @@ export function GaltonBoardDemo() {
         </div>
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={int(state.total)} label="balls" />
-          <DemoStat value={`${mu.toFixed(1)} ± ${sd.toFixed(2)}`} label="mean ± sd, exact" tone="cyan" />
+          <DemoStat value={`${mu.toFixed(1)} ± ${sd.toFixed(2)}`} label="mean ± sd, exact" tone="cyan" className={WRAP_STAT} />
           <DemoStat value={pct(dist, 1)} label="gap to the bell curve" tone="fuchsia" />
         </div>
         <DemoCallout>{callout}</DemoCallout>

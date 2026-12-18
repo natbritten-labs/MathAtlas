@@ -19,12 +19,20 @@ import { fix, int, pct } from '../shared/format';
 const W = 8;
 const H = 5;
 const SHOW = 400;
+/** Needles already dropped when the demo opens, so the floor is not empty before any press. */
+const START = 60;
+
+function startState() {
+  const rng = mulberry32(1733);
+  const needles = Array.from({ length: START }, () => dropNeedle(rng, 0.75, 1, W, H));
+  return { n: START, crossings: needles.filter((nd) => nd.crosses).length, needles };
+}
 
 export function BuffonDemo() {
   const [ratio, setRatio] = useState(0.75);
   const [lazzarini, setLazzarini] = useState(false);
   const rng = useRef(mulberry32(1777));
-  const [state, setState] = useState({ n: 0, crossings: 0, needles: [] as Needle[] });
+  const [state, setState] = useState(startState);
   const L = lazzarini ? LAZZARINI.ratio : ratio;
   const p = buffonProbability(L, 1);
 

@@ -72,8 +72,9 @@ export function RationalsDemo() {
                     </g>
                   );
                 })}
-                {cover.slice(0, 8).map((c) => (
-                  <text key={`${c.p}/${c.q}`} x={X(c.value)} y={100} fontSize={10} fill={INK.dim} textAnchor="middle">
+                {/* Label 0, 1, halves, thirds and quarters only: 1/5 would crowd 1/4 on a phone. */}
+                {cover.slice(0, 7).map((c) => (
+                  <text key={`${c.p}/${c.q}`} x={X(c.value)} y={100} fontSize={11} fill={INK.dim} textAnchor="middle">
                     {c.q === 1 ? String(c.p) : `${c.p}/${c.q}`}
                   </text>
                 ))}

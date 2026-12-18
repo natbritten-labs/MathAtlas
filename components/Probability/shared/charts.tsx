@@ -156,6 +156,16 @@ function logTicks(lo: number, hi: number): number[] {
   return out;
 }
 
+/**
+ * Nice linear ticks, asking for a few more when the requested count leaves fewer than three on the
+ * axis (−4 to 4 in three steps rounds to a step of 5, which keeps only the 0).
+ */
+function linearTicks(lo: number, hi: number, count: number): number[] {
+  let ticks = niceTicks(lo, hi, count);
+  for (let c = count + 1; ticks.length < 3 && c <= count + 3; c++) ticks = niceTicks(lo, hi, c);
+  return ticks;
+}
+
 export function LineChart({
   series,
   xDomain,
@@ -182,7 +192,7 @@ export function LineChart({
         const x = logX ? (v: number) => xl(Math.log10(Math.max(1e-12, v))) : xl;
         const yRaw = linear(y0, y1, box.bottom, box.top);
         const y = (v: number) => Math.max(box.top - 4, Math.min(box.bottom + 4, yRaw(v)));
-        const xTicks = logX ? logTicks(x0, x1) : niceTicks(x0, x1, Math.max(2, Math.floor((box.right - box.left) / 70)));
+        const xTicks = logX ? logTicks(x0, x1) : linearTicks(x0, x1, Math.max(2, Math.floor((box.right - box.left) / 70)));
         return (
           <>
             {band && (
