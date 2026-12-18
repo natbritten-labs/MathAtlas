@@ -1,0 +1,13 @@
+Put a ball on a table. Roll it to the right, then away from you, then to the left, then back towards you, without letting it slip or spin. It returns to the spot where it began. But if it had a painted mark on top, that mark is now somewhere else.
+
+That is the third demo in this lesson, and it holds the whole idea. A rule for carrying something along a path is called a connection. What happens when you carry it round a closed loop is called holonomy. And the holonomy of a tiny loop, for each unit of area, is the curvature.
+
+In the first demo the thing being carried is just an angle. The orange and blue patches are curvature, pulling one way and the other. Drag the corners of the yellow loop. One number is collected by walking along the loop, adding up small turns, and never looking inside. The other adds up the colour inside, and never looks at the path. They agree. That is Stokes's theorem.
+
+Now change the gauge. The pale lines, which show the connection, swing about everywhere. The number round the loop does not move.
+
+The second demo replaces angles by matrices, and something new appears. Matrices do not commute. So even if the connection is the same at every point, going across and then up is different from going up and then across. The chart shows a square loop shrinking to a point, and the estimate from the loop closing in on an exact formula. That formula has two parts. One is a derivative, just as in electromagnetism. The other is a commutator, A x times A y minus A y times A x.
+
+Set the slope to zero and the derivative disappears. The curvature is still there, all of it from the commutator.
+
+That extra term is what makes Yang and Mills's theory different from Maxwell's. It means that the field can act on itself.

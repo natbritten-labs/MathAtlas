@@ -4,6 +4,9 @@ import { exerciseComponent, expectFinite } from '../proofs/driveDemo';
 import { Currencies } from '@/components/YangMills/LocalSymmetry/Currencies';
 import { WhatSurvives } from '@/components/YangMills/LocalSymmetry/WhatSurvives';
 import { FixTheGauge } from '@/components/YangMills/LocalSymmetry/FixTheGauge';
+import { DrawALoop } from '@/components/YangMills/Curvature/DrawALoop';
+import { ShrinkTheLoop } from '@/components/YangMills/Curvature/ShrinkTheLoop';
+import { RollingBall } from '@/components/YangMills/Curvature/RollingBall';
 import { AFirstLook } from '@/components/YangMills/TheProblem/AFirstLook';
 import { GrowTheBox } from '@/components/YangMills/TheProblem/GrowTheBox';
 import { WhichGroup } from '@/components/YangMills/TheProblem/WhichGroup';
@@ -11,6 +14,7 @@ import { WhichGroup } from '@/components/YangMills/TheProblem/WhichGroup';
 const DEMOS = {
   WhichGroup, GrowTheBox, AFirstLook,
   Currencies, WhatSurvives, FixTheGauge,
+  DrawALoop, ShrinkTheLoop, RollingBall,
 };
 
 beforeAll(() => {
