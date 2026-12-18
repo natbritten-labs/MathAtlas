@@ -386,6 +386,12 @@ function stapleSum(lat: GaugeLattice, u: Float64Array, site: number, mu: number)
   STAPLE[3] = s3;
 }
 
+/** The staple sum of a link, copied to `out`, for lessons that cool or smear configurations. */
+export function su2Staple(lat: GaugeLattice, links: Float64Array, site: number, mu: number, out: Float64Array): void {
+  stapleSum(lat, links, site, mu);
+  out.set(STAPLE);
+}
+
 /**
  * Draw a₀ ∈ [−1, 1] with density ∝ √(1 − a₀²) e^(α a₀): the distribution of
  * ½ Tr of an SU(2) element in a fixed background. Creutz's method (1980) for
