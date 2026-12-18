@@ -2,8 +2,8 @@
  * Core type definitions for the Algorithms module
  * Focuses on algebraic structures, combinatorics, and algorithm analysis
  *
- * NOTE: Types that are also defined in specific module files (like Complex, FFTStep,
- * DecisionTreeNode, SkipListNode, etc.) should be imported from those modules
+ * NOTE: Types that are also defined in specific module files (like SkipListNode
+ * and BTreeNode) should be imported from those modules
  * to avoid duplicate export conflicts.
  */
 
@@ -71,39 +71,6 @@ export interface Parenthesization {
 }
 
 // ============================================================================
-// Recurrence Relations
-// ============================================================================
-
-/** A recurrence relation T(n) = aT(n/b) + f(n) */
-export interface DivideConquerRecurrence {
-  a: number;
-  b: number;
-  f: (n: number) => number;
-}
-
-/** Master theorem analysis result */
-export interface MasterTheoremResult {
-  case: 1 | 2 | 3;
-  complexity: string;
-  logBaseBA: number;
-  explanation: string;
-}
-
-/** A node in the recursion tree visualization */
-export interface RecursionTreeNode {
-  n: number;
-  work: number;
-  depth: number;
-  children: RecursionTreeNode[];
-}
-
-// ============================================================================
-// Information Theory
-// ============================================================================
-
-// NOTE: DecisionTreeNode is defined in information/decision-tree.ts
-
-// ============================================================================
 // Probabilistic Data Structures
 // ============================================================================
 
@@ -120,12 +87,6 @@ export interface RecursionTreeNode {
 // ============================================================================
 
 // NOTE: UnionFindState is defined in structures/union-find.ts
-
-// ============================================================================
-// FFT
-// ============================================================================
-
-// NOTE: Complex and FFTStep are defined in fft/complex.ts and fft/fft.ts
 
 // ============================================================================
 // Advanced Trees

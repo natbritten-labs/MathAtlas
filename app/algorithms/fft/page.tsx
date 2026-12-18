@@ -1,165 +1,130 @@
+import React from 'react';
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { AlgorithmsPageLayout } from '@/components/Algorithms/AlgorithmsPageLayout';
-import { RootsOfUnityVisualizer } from '@/components/Algorithms/RootsOfUnityVisualizer';
-import { PolynomialMultiplicationCompare } from '@/components/Algorithms/PolynomialMultiplicationCompare';
-import { FFTButterflyStepper } from '@/components/Algorithms/FFTButterflyStepper';
-import { ConvolutionVisualizer } from '@/components/Algorithms/ConvolutionVisualizer';
-import { NumberTheoreticTransform } from '@/components/Algorithms/NumberTheoreticTransform';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
+import { TheoremProof } from '@/components/ProofTechniques/shared/Proof';
+import { MultiplyRaceDemo } from '@/components/Algorithms/FastMultiplication/MultiplyRaceDemo';
+import { RootsOfUnityDemo } from '@/components/Algorithms/FastMultiplication/RootsOfUnityDemo';
+import { ButterflyDemo } from '@/components/Algorithms/FastMultiplication/ButterflyDemo';
 
 export const metadata: Metadata = {
-  title: 'Fast Fourier Transform | Algorithms',
+  title: 'Fast Multiplication and the FFT | Algorithms | MathAtlas',
   description:
-    'Master the FFT algorithm: how roots of unity enable O(n log n) polynomial multiplication and signal processing.',
+    'Multiply numbers with thousands of digits by long multiplication, Karatsuba’s method and the fast Fourier transform, counting every operation; multiply polynomials through their values at roots of unity; and step through the FFT’s butterfly network.',
 };
 
-export default function FFTPage() {
+const LINK = 'text-module hover:underline';
+
+export default function FftPage() {
   return (
     <AlgorithmsPageLayout slug="fft">
-      {/* Introduction */}
-      <PageHeader title="O(n log n) Polynomial Multiplication" theme="fuchsia">
-        <p>
-          The <strong>Fast Fourier Transform</strong> multiplies polynomials and filters signals in
-          O(n log n) instead of O(n²). Its trick is to evaluate at the <strong>roots of unity</strong>,
-          which lets every step split the problem in half.
-        </p>
-      </PageHeader>
+      <div className="space-y-12">
+        <PageHeader title="Fast Multiplication and the FFT">
+          <p>
+            Multiplying two n-digit numbers the way it is taught at school takes n² single-digit products. For centuries nobody thought it could be done with fewer. It can, by a lot:
+            cryptography, computer algebra and record computations of π all multiply numbers with millions of digits, and they use methods that take not much more than n steps.
+            The fastest rest on the fast Fourier transform.
+          </p>
+        </PageHeader>
 
-      {/* Demo 1: Roots of Unity */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="Roots of Unity"
-          theme="fuchsia"
-          description={
-            <p className="mb-0">
-              Choose n and a power k, and click a root to select it. Then switch between the
-              cancellation, halving, and summation lemmas &mdash; the three facts FFT is built on.
+        <section className="space-y-4">
+          <SectionHeader
+            title="Three Ways to Multiply"
+            description={
+              <p>Multiply random numbers of up to 4,096 digits, or your own, three ways. The counts come from running each method.</p>
+            }
+          />
+          <ClientOnly minHeight={600}>
+            <MultiplyRaceDemo />
+          </ClientOnly>
+          <TheoremProof
+            accent="indigo"
+            name="Karatsuba’s method"
+            statement={<>Two n-digit numbers can be multiplied with O(n<sup>log₂ 3</sup>) ≈ O(n<sup>1.585</sup>) single-digit multiplications.</>}
+          >
+            <p>
+              Split each number into halves: x = x₁·10ᵐ + x₀ and y = y₁·10ᵐ + y₀. Then xy = x₁y₁·10²ᵐ + (x₁y₀ + x₀y₁)·10ᵐ + x₀y₀, which seems to need four half-size products. But
+              x₁y₀ + x₀y₁ = (x₁ + x₀)(y₁ + y₀) − x₁y₁ − x₀y₀, so three are enough. Doing the same inside each of the three gives the recurrence T(n) = 3T(n/2) + O(n), and the
+              master theorem gives T(n) = O(n<sup>log₂ 3</sup>).
             </p>
-          }
-        />
-        <RootsOfUnityVisualizer />
-        <DeepDive title="Roots of Unity" accentColor="indigo">
-          <p>
-            The <strong>Fast Fourier Transform</strong> is one of the most important algorithms
-            ever discovered. It transforms signals between time and frequency domains in
-            O(n log n) instead of O(n²), revolutionizing signal processing, image compression,
-            and polynomial arithmetic.
+          </TheoremProof>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            Anatoly Karatsuba found this in 1960, as a 23-year-old student in a seminar where Andrey Kolmogorov had conjectured that n² was the best possible; the seminar was ended,
+            and the method was published in 1962. In practice the extra additions make Karatsuba slower than long multiplication for short numbers, so real libraries switch to it
+            only above a few dozen machine words.
           </p>
-          <p>
-            The key insight: evaluating a polynomial at the <strong>nth roots of unity</strong>{' '}
-            has special structure. Because ω<sup>k+n/2</sup> = -ω<sup>k</sup>, we can split
-            the problem in half at each step — the classic divide-and-conquer pattern.
-          </p>
-          <p>
-            The nth roots of unity are complex numbers ω where ω<sup>n</sup> = 1. They sit
-            evenly spaced on the unit circle and satisfy remarkable properties:
-            the <strong>cancellation</strong>, <strong>halving</strong>, and{' '}
-            <strong>summation</strong> lemmas that make FFT possible.
-          </p>
-        </DeepDive>
-      </section>
+        </section>
 
-      {/* Demo 2: Polynomial Multiplication */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="Coefficient vs Point-Value"
-          theme="fuchsia"
-          description={
-            <p className="mb-0">
-              Enter two polynomials and switch between the coefficient and point-value views.
-              Compare how much work multiplication takes in each form.
+        <section className="space-y-4">
+          <SectionHeader
+            title="Multiplying Through Values"
+            description={
+              <p>
+                A polynomial of degree d is fixed by its values at d + 1 points, and multiplying values is cheap. Type two polynomials and step through evaluate, multiply,
+                interpolate.
+              </p>
+            }
+          />
+          <ClientOnly minHeight={600}>
+            <RootsOfUnityDemo />
+          </ClientOnly>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            A number is a polynomial in disguise, 472 = 4·10² + 7·10 + 2, so multiplying numbers is multiplying polynomials and then carrying. The middle step costs only n
+            multiplications; the work is in evaluating and interpolating, each n² if done directly. The fast Fourier transform does both in O(n log n) by choosing the points
+            cleverly: the complex nth roots of unity, whose squares are the (n/2)th roots of unity. Splitting a polynomial into its even and odd coefficients turns one evaluation at n
+            points into two evaluations at n/2 points.
+          </p>
+        </section>
+
+        <section className="space-y-4">
+          <SectionHeader
+            title="The Butterfly Network"
+            description={<p>Step through the FFT on 8 or 16 inputs. Each stage combines pairs of transforms into transforms twice as long.</p>}
+          />
+          <ClientOnly minHeight={640}>
+            <ButterflyDemo />
+          </ClientOnly>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            The recursion unrolls into log₂ n stages of n/2 butterflies each, so the transform takes (n/2) log₂ n complex multiplications. James Cooley and John Tukey published the
+            algorithm in 1965, and it spread at once through signal processing; it later emerged that Carl Friedrich Gauss had used the same idea around 1805, in unpublished notes on
+            the orbits of asteroids. The same transform analyses sound, compresses images and solves differential equations: see{' '}
+            <ModuleLink href="/fourier">Fourier</ModuleLink>.
+          </p>
+          <DeepDive title="How fast can multiplication go?" accentColor="indigo">
+            <p>
+              The FFT works with floating-point numbers, whose rounding errors grow with the length, so the record algorithms are more careful. Arnold Schönhage and Volker Strassen
+              (1971) used a transform over integers modulo 2ᵏ + 1, where the roots of unity are powers of 2 and all arithmetic is exact, to multiply n-digit numbers in O(n log n log
+              log n) steps, and conjectured that O(n log n) is possible. After improvements by Martin Fürer (2007) and others, David Harvey and Joris van der Hoeven reached O(n log n)
+              in 2019 (published in the Annals of Mathematics in 2021). It is believed, but not proved, that no algorithm can do better. Their method only wins for numbers far beyond
+              anything practical; libraries such as GMP use Karatsuba, its relatives and Schönhage–Strassen at different sizes.
             </p>
-          }
-        />
-        <PolynomialMultiplicationCompare />
-        <DeepDive title="Coefficient vs Point-Value" accentColor="indigo">
-          <p>
-            A polynomial can be represented as <strong>coefficients</strong> [a₀, a₁, ...]
-            or as <strong>point-values</strong> [(x₀, y₀), (x₁, y₁), ...]. Multiplication
-            is O(n²) in coefficient form but O(n) in point-value form. FFT converts
-            between them in O(n log n)!
-          </p>
-        </DeepDive>
-      </section>
-
-      {/* Demo 3: Butterfly Diagram */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="The Butterfly Diagram"
-          theme="fuchsia"
-          description={
-            <p className="mb-0">
-              Enter an input sequence and step through the stages. At each stage, pairs of values
-              combine using twiddle factors, the powers of ω.
+            <p className="mt-2">
+              A transform modulo a prime, the number-theoretic transform, does the same job with exact integers: modulo 998,244,353 = 119·2²³ + 1, for example, 3 generates the
+              multiplicative group, and its powers provide roots of unity of every power-of-two order up to 2²³. Programs that multiply large polynomials exactly often use it.
             </p>
-          }
-        />
-        <FFTButterflyStepper />
-        <DeepDive title="The Butterfly Diagram" accentColor="indigo">
-          <p>
-            The Cooley-Tukey FFT algorithm uses <strong>butterfly operations</strong> that
-            combine pairs of values using twiddle factors (powers of ω). Step through
-            the iterative FFT and watch how data flows through log₂(n) stages.
-          </p>
-        </DeepDive>
-      </section>
+          </DeepDive>
+        </section>
 
-      {/* Demo 4: Convolution */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="Convolution via FFT"
-          theme="fuchsia"
-          description={
-            <p className="mb-0">
-              Choose a signal and a kernel to see them convolved, or switch to polynomial mode and
-              step through the FFT route: transform, multiply pointwise, transform back.
-            </p>
-          }
-        />
-        <ConvolutionVisualizer />
-        <DeepDive title="Convolution via FFT" accentColor="indigo">
-          <p>
-            <strong>Convolution in time = multiplication in frequency.</strong> Instead of
-            O(n²) direct convolution, we FFT both signals, multiply pointwise, then
-            inverse FFT — all in O(n log n). This powers audio processing, image filters,
-            and neural network layers.
+        <SummaryCard title="Key Takeaways">
+          <ul className="space-y-2 text-sm">
+            <li>Long multiplication takes n² digit products; Karatsuba’s three-for-four trick gives O(n<sup>1.585</sup>).</li>
+            <li>Multiplying polynomials is easy on values: evaluate, multiply pointwise, interpolate.</li>
+            <li>Evaluating at the roots of unity lets each step split the problem in half, so the FFT takes O(n log n) time.</li>
+            <li>Integer multiplication in O(n log n) was achieved in 2019; whether that is optimal is open.</li>
+          </ul>
+          <p className="mt-3 text-sm text-muted-foreground">
+            See also:{' '}
+            <Link href="/algorithms/recurrences" className={LINK}>
+              Recurrences and the Master Theorem
+            </Link>{' '}
+            for the recurrences behind both methods, and <ModuleLink href="/fourier">Fourier</ModuleLink> for the transform itself.
           </p>
-        </DeepDive>
-      </section>
-
-      {/* Demo 5: NTT */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="Number Theoretic Transform"
-          theme="fuchsia"
-          description={
-            <p className="mb-0">
-              Pick a prime modulus and enter two integer polynomials. The same algorithm runs mod
-              the prime, so the product comes out exact.
-            </p>
-          }
-        />
-        <NumberTheoreticTransform />
-        <DeepDive title="Number Theoretic Transform" accentColor="indigo">
-          <p>
-            The <strong>NTT</strong> is FFT over finite fields — using roots of unity
-            mod a prime instead of complex numbers. No floating-point errors! NTT powers
-            big integer multiplication, cryptography (lattice-based schemes), and
-            competitive programming.
-          </p>
-        </DeepDive>
-      </section>
-
-      {/* Key takeaways */}
-      <SummaryCard title="Key Takeaways" theme="fuchsia">
-        <ul className="space-y-1 list-disc list-inside">
-          <li><strong>Roots of unity</strong>: ω<sup>n</sup> = 1; squares of n roots = n/2 roots (halving lemma)</li>
-          <li><strong>Butterfly operations</strong>: Combine pairs with twiddle factors</li>
-          <li><strong>Convolution theorem</strong>: Multiply in frequency domain</li>
-          <li><strong>NTT</strong>: Exact arithmetic over finite fields</li>
-        </ul>
-      </SummaryCard>
+        </SummaryCard>
+      </div>
     </AlgorithmsPageLayout>
   );
 }

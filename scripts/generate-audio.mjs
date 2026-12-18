@@ -1812,6 +1812,11 @@ const PRONUNCIATIONS = [
   ['\\bAriane\\b', 'ah-ree-AHN'],
   ['\\b4004\\b', 'forty oh four'],
   ['\\bPeirce\\b', 'purse'],
+  // Algorithms (names that appear in no other module's narration)
+  ['\\bal-Khwarizmi\\b', 'al-KHWAH-riz-mee'],
+  ['\\bLamé\\b', 'lah-MAY'],
+  ['\\bKnuth\\b', 'kuh-NOOTH'],
+  ['\\bChristofides\\b', 'kris-TOFF-ih-deez'],
 ];
 
 // JavaScript's \b only knows ASCII letters, so '\\bPoincaré\\b' never matched ("é" counts as a
