@@ -42,7 +42,7 @@ export default function MinimumSpanningTreesPage() {
           </ClientOnly>
           <p className="text-sm leading-relaxed text-muted-foreground">
             Kruskal’s algorithm (Joseph Kruskal, 1956) sorts the edges and keeps each one that joins two separate pieces; telling whether two points are already in the same piece is the
-            job of a union–find structure, which makes the check nearly constant time, so sorting dominates and the total is O(E log E). Prim’s algorithm (Robert Prim, 1957, found
+            job of a <ModuleLink href="/data-structures/union-find">union–find structure</ModuleLink>, which makes the check nearly constant time, so sorting dominates and the total is O(E log E). Prim’s algorithm (Robert Prim, 1957, found
             earlier by Vojtěch Jarník in 1930) grows one tree, using a priority queue exactly as Dijkstra’s algorithm does, in O(E log V). The oldest method is Otakar Borůvka’s, from
             1926, devised for planning an electricity network in Moravia: in each round every piece adds its shortest outgoing edge, so the number of pieces at least halves.
           </p>

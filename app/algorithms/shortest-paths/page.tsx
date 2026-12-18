@@ -56,7 +56,7 @@ export default function ShortestPathsPage() {
             </p>
           </TheoremProof>
           <p className="text-sm leading-relaxed text-muted-foreground">
-            Edsger Dijkstra designed the algorithm in 1956, by his own account in about twenty minutes at a café in Amsterdam, and published it in 1959. With a binary heap for the
+            Edsger Dijkstra designed the algorithm in 1956, by his own account in about twenty minutes at a café in Amsterdam, and published it in 1959. With a <ModuleLink href="/data-structures/heaps-and-priority-queues">binary heap</ModuleLink> for the
             queue it takes O((V + E) log V) time on a graph with V vertices and E edges. A Fibonacci heap (Michael Fredman and Robert Tarjan, 1984) lowers that to O(E + V log V).
           </p>
           <DeepDive title="Recent results: is Dijkstra the end of the story?" accentColor="indigo">
