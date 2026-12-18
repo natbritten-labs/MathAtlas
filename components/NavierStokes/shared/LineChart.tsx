@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useId } from 'react';
 import { Axes, FONT, PixelSvg, linear, niceTicks, pathThrough, superscript, tickText } from '@/components/CollatzConjecture/shared/chart';
 import { INK } from './palette';
 
@@ -53,6 +53,7 @@ export function LineChart({
   formatX?: (v: number) => string;
   formatY?: (v: number) => string;
 }) {
+  const clipId = useId();
   const tx = (v: number) => (logX ? (v > 0 ? Math.log10(v) : NaN) : v);
   const ty = (v: number) => (logY ? (v > 0 ? Math.log10(v) : NaN) : v);
   const xs: number[] = [];
@@ -90,10 +91,12 @@ export function LineChart({
     const step = Math.max(1, Math.ceil((b - a + 1) / count));
     const out: number[] = [];
     for (let k = a; k <= b; k += step) out.push(k);
-    return out.length ? out : [lo];
+    // Less than a decade or so: ordinary round numbers in between, labelled in full.
+    return out.length >= 2 ? out : niceTicks(lo, hi, 3);
   };
-  const fx = formatX ?? (logX ? (v: number) => `10${superscript(Math.round(v))}` : tickText);
-  const fy = formatY ?? (logY ? (v: number) => `10${superscript(Math.round(v))}` : tickText);
+  const logText = (v: number) => (Math.abs(v - Math.round(v)) < 1e-9 ? `10${superscript(Math.round(v))}` : fmt(10 ** v, 2));
+  const fx = formatX ?? (logX ? logText : tickText);
+  const fy = formatY ?? (logY ? logText : tickText);
   const legend = series.filter((s) => s.label);
 
   return (
@@ -103,7 +106,6 @@ export function LineChart({
         const b = { left: 52, right: w - 12, top: 12 + legendRows * 16, bottom: h - 36 };
         const X = linear(x0, x1, b.left, b.right);
         const Y = linear(y0, y1, b.bottom, b.top);
-        const clipId = `clip-${label.length}-${Math.round(w)}`;
         const perRow = w < 420 ? 2 : 3;
         return (
           <>
@@ -135,7 +137,7 @@ export function LineChart({
                   <g key={`m${i}`}>
                     <line x1={mx} x2={mx} y1={b.top} y2={b.bottom} stroke={m.color} strokeDasharray="4 4" strokeWidth={1.4} />
                     {m.label && (
-                      <text x={Math.min(mx + 4, b.right - 60)} y={b.bottom - 6} fontSize={FONT.tick} fill={m.color}>
+                      <text x={mx > (b.left + b.right) / 2 ? mx - 4 : mx + 4} textAnchor={mx > (b.left + b.right) / 2 ? 'end' : 'start'} y={b.bottom - 6} fontSize={FONT.tick} fill={m.color}>
                         {m.label}
                       </text>
                     )}

@@ -119,7 +119,7 @@ export function PressureProjection() {
 
   return (
     <DemoFrame>
-      <div className="grid gap-3 p-3 sm:grid-cols-3" style={{ background: INK.background }}>
+      <div className="grid grid-cols-1 gap-3 p-3 sm:grid-cols-3" style={{ background: INK.background }}>
         <Arrows field={all} title="What the fluid would like to do" scale={scale} divScale={divScale} />
         <Arrows field={free} title="What it can do: no divergence" scale={scale} divScale={divScale} />
         <Arrows field={gradient} title="What the pressure removes: a gradient" scale={scale} divScale={divScale} />

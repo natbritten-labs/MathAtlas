@@ -13,6 +13,10 @@ export interface FlowSimSetup extends FlowOptions {
   dye?: (n: number) => Float64Array;
   /** Stop advancing at this time (default: run for ever). */
   until?: number;
+  /** Asked at every sample: true ends the run (until reset), for example when the grid is outrun. */
+  stop?: (flow: Flow2D) => boolean;
+  /** Called after every step, for particles and other passengers. */
+  onStep?: (flow: Flow2D, dt: number) => void;
   /** Most simulated time per second of watching, so a fast computer does not rush past the action. */
   rate?: number;
 }
@@ -28,6 +32,7 @@ export function useFlowSim(ref: RefObject<Element | null>, setup: FlowSimSetup, 
   const history = useRef<FlowDiagnostics[]>([]);
   const nextSample = useRef(0);
   const allowance = useRef(0);
+  const stopped = useRef(false);
   const [version, setVersion] = useState(0);
   const setupRef = useRef(setup);
   setupRef.current = setup;
@@ -42,6 +47,7 @@ export function useFlowSim(ref: RefObject<Element | null>, setup: FlowSimSetup, 
     dye.current = s.dye ? s.dye(s.n) : null;
     history.current = [f.diagnostics()];
     nextSample.current = sampleEvery;
+    stopped.current = false;
     setVersion((v) => v + 1);
   }, [sampleEvery]);
 
@@ -71,7 +77,7 @@ export function useFlowSim(ref: RefObject<Element | null>, setup: FlowSimSetup, 
 
   const advance = useCallback(() => {
     const f = flow.current;
-    if (!f || f.broken) return false;
+    if (!f || f.broken || stopped.current) return false;
     const until = setupRef.current.until;
     if (until !== undefined && f.t >= until) return false;
     const dt = f.step();
@@ -79,8 +85,10 @@ export function useFlowSim(ref: RefObject<Element | null>, setup: FlowSimSetup, 
       const { u, v } = f.velocity();
       dye.current = advectDye(dye.current, u, v, f.n, dt);
     }
+    if (dt > 0) setupRef.current.onStep?.(f, dt);
     if (f.t >= nextSample.current) {
       history.current.push(f.diagnostics());
+      if (setupRef.current.stop?.(f)) stopped.current = true;
       if (history.current.length > 1200) history.current = history.current.filter((_, i) => i % 2 === 0);
       nextSample.current = f.t + sampleEvery;
     }
@@ -124,5 +132,5 @@ export function useFlowSim(ref: RefObject<Element | null>, setup: FlowSimSetup, 
     [advance],
   );
 
-  return { flow: flow.current!, dye: dye.current, history: history.current, tick: tick + version * 1_000_000, reset: build, stir, runFor };
+  return { flow: flow.current!, dye: dye.current, history: history.current, stopped: stopped.current, tick: tick + version * 1_000_000, reset: build, stir, runFor };
 }

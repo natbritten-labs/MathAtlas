@@ -22,6 +22,7 @@ export function FieldCanvas({
   colormap = 'diverging',
   extent = [2 * Math.PI, 2 * Math.PI],
   onStir,
+  onPick,
   label,
   maxHeight = 520,
   overlay,
@@ -35,6 +36,8 @@ export function FieldCanvas({
   colormap?: Colormap;
   extent?: [number, number];
   onStir?: (x: number, y: number, dx: number, dy: number) => void;
+  /** Reports a tap or click position in field coordinates (and drags, while the pointer is down). */
+  onPick?: (x: number, y: number) => void;
   label: string;
   maxHeight?: number;
   /** Extra drawing on top, in canvas CSS pixels. */
@@ -91,9 +94,15 @@ export function FieldCanvas({
   };
 
   const drag = useSinglePointerDrag<{ x: number; y: number }>({
-    onStart: (e) => (onStir ? toField(e) : null),
+    onStart: (e) => {
+      if (!onStir && !onPick) return null;
+      const p = toField(e);
+      onPick?.(p.x, p.y);
+      return p;
+    },
     onMove: (e, state) => {
       const p = toField(e);
+      onPick?.(p.x, p.y);
       const dx = p.x - state.x;
       const dy = p.y - state.y;
       if (dx * dx + dy * dy > 1e-6) onStir?.(p.x, p.y, dx, dy);
@@ -120,8 +129,8 @@ export function FieldCanvas({
         aria-label={label}
         tabIndex={onStir ? 0 : undefined}
         onKeyDown={onKeyDown}
-        style={{ width: drawWidth, height, display: 'block', margin: '0 auto', touchAction: onStir ? 'pinch-zoom' : undefined, cursor: onStir ? 'crosshair' : undefined }}
-        {...(onStir ? drag : {})}
+        style={{ width: drawWidth, height, display: 'block', margin: '0 auto', touchAction: onStir || onPick ? 'pinch-zoom' : undefined, cursor: onStir || onPick ? 'crosshair' : undefined }}
+        {...(onStir || onPick ? drag : {})}
       />
     </div>
   );
