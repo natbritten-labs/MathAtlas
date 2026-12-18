@@ -1,12 +1,16 @@
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { exerciseComponent, expectFinite } from '../proofs/driveDemo';
+import { Currencies } from '@/components/YangMills/LocalSymmetry/Currencies';
+import { WhatSurvives } from '@/components/YangMills/LocalSymmetry/WhatSurvives';
+import { FixTheGauge } from '@/components/YangMills/LocalSymmetry/FixTheGauge';
 import { AFirstLook } from '@/components/YangMills/TheProblem/AFirstLook';
 import { GrowTheBox } from '@/components/YangMills/TheProblem/GrowTheBox';
 import { WhichGroup } from '@/components/YangMills/TheProblem/WhichGroup';
 
 const DEMOS = {
   WhichGroup, GrowTheBox, AFirstLook,
+  Currencies, WhatSurvives, FixTheGauge,
 };
 
 beforeAll(() => {
