@@ -7,7 +7,7 @@
 import { WATER_DAIMON_20C, BK7_SCHOTT, type Sellmeier } from './data/refractive-index';
 
 /** Refractive index from Sellmeier coefficients: n² − 1 = Σ Bᵢλ²/(λ² − Cᵢ), λ in micrometres. */
-export function sellmeier(coefficients: Sellmeier, nm: number): number {
+function sellmeier(coefficients: Sellmeier, nm: number): number {
   const l2 = (nm / 1000) ** 2;
   let s = 1;
   for (let i = 0; i < coefficients.B.length; i++) s += (coefficients.B[i] * l2) / (l2 - coefficients.C[i]);
@@ -135,7 +135,7 @@ export function airmass(z: number): number {
 }
 
 /** Rayleigh phase function, normalised to average 1 over the sphere: ¾(1 + cos²θ). */
-export function rayleighPhase(cosTheta: number): number {
+function rayleighPhase(cosTheta: number): number {
   return 0.75 * (1 + cosTheta * cosTheta);
 }
 

@@ -141,7 +141,7 @@ export function rayleighAngle(wavelength: number, aperture: number): number {
  * `separation`: the brightness along the line joining them, as a function of angle, and the
  * ratio of the dip between them to the peaks (1 when they have merged into one blob).
  */
-export function twoStarProfile(angle: number, separation: number, wavelength: number, aperture: number): number {
+function twoStarProfile(angle: number, separation: number, wavelength: number, aperture: number): number {
   const k = (Math.PI * aperture) / wavelength;
   return airy(k * Math.sin(angle - separation / 2)) + airy(k * Math.sin(angle + separation / 2));
 }

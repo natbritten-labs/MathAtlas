@@ -46,7 +46,7 @@ export function pairEnergies(x1: number, x2: number, v1: number, v2: number, ome
 // ---------------------------------------------------------------------------
 
 /** The stiffness matrix of N equal masses joined by equal springs (k/m = 1) between fixed walls. */
-export function chainStiffness(n: number): number[][] {
+function chainStiffness(n: number): number[][] {
   return Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? 2 : Math.abs(i - j) === 1 ? -1 : 0)));
 }
 

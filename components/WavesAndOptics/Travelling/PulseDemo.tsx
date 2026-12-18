@@ -200,7 +200,7 @@ export function PulseDemo() {
           </Key>
         </Legend>
         <DemoNote>
-          The wave equation u_tt = c²u_xx on {POINTS} points, stepped with the leapfrog scheme at Courant number cΔt/Δx = 1, where it happens to be exact for waves travelling on
+          The wave equation u<sub>tt</sub> = c²u<sub>xx</sub> on {POINTS} points, stepped with the leapfrog scheme at Courant number cΔt/Δx = 1, where it happens to be exact for waves travelling on
           the grid. The open ends use Mur’s absorbing condition. The exact curve is drawn only until a wave reaches the left end.
         </DemoNote>
       </DemoControls>

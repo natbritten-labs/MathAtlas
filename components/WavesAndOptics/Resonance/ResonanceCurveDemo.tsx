@@ -178,8 +178,8 @@ export function ResonanceCurveDemo() {
           <Key colour={INK.energy}>half-power width</Key>
         </Legend>
         <DemoNote>
-          Units with natural frequency ω_0 = 1 and force per unit mass 0.1. Each measurement simulates the oscillator from rest with fourth-order Runge–Kutta, waits until the
-          transient has decayed by e^12, then records the largest displacement over three drive cycles. The width is the distance between the two frequencies where the power,
+          Units with natural frequency ω<sub>0</sub> = 1 and force per unit mass 0.1. Each measurement simulates the oscillator from rest with fourth-order Runge–Kutta, waits until the
+          transient has decayed by e<sup>12</sup>, then records the largest displacement over three drive cycles. The width is the distance between the two frequencies where the power,
           amplitude squared, is half its peak.
         </DemoNote>
       </DemoControls>

@@ -187,7 +187,7 @@ function intersect(o: Vec, d: Vec, s: Surface, index: number): Hit | null {
   return null;
 }
 
-export interface TraceEvent {
+interface TraceEvent {
   point: Vec;
   surface: number;
   kind: 'refract' | 'reflect' | 'total' | 'mirror' | 'absorb';

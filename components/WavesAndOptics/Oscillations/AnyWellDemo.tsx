@@ -116,7 +116,7 @@ export function AnyWellDemo() {
         <DemoCallout>
           {well.id === 'quartic' ? (
             <>
-              This well is flat at the bottom, V''(0) = 0, so there is no spring to fit and no fixed period: released from {fmt(Math.abs(x0), 2)} it takes {fmt(period, 2)}, and
+              This well is flat at the bottom, V″(0) = 0, so there is no spring to fit and no fixed period: released from {fmt(Math.abs(x0), 2)} it takes {fmt(period, 2)}, and
               halving the release doubles the time. Simple harmonic motion needs a well that curves at the bottom.
             </>
           ) : well.id === 'spring' ? (

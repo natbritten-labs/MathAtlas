@@ -196,7 +196,7 @@ export function RippleTankDemo() {
         </div>
         <DemoCallout>{CALLOUT[scene]}</DemoCallout>
         <DemoNote>
-          Pink is above the still surface, blue below. The wave equation u_tt = c²(u_xx + u_yy) is solved on a {NX} × {NY} grid with c = 1 cell per time unit and Courant number {COURANT} (the limit in
+          Pink is above the still surface, blue below. The wave equation u<sub>tt</sub> = c²(u<sub>xx</sub> + u<sub>yy</sub>) is solved on a {NX} × {NY} grid with c = 1 cell per time unit and Courant number {COURANT} (the limit in
           two dimensions is 1/√2 ≈ 0.707). A sponge round the rim absorbs waves so the tank seems endless. Real water ripples also change speed with wavelength, which this leaves out.
         </DemoNote>
       </DemoControls>

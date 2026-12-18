@@ -160,7 +160,7 @@ export function DampingDemo() {
           </Key>
         </Legend>
         <DemoNote>
-          Natural frequency 1 Hz (ω_0 = 2π per second), released from rest at x = 1. Stepped with fourth-order Runge–Kutta at 600 steps a second. γ is measured by a
+          Natural frequency 1 Hz (ω<sub>0</sub> = 2π per second), released from rest at x = 1. Stepped with fourth-order Runge–Kutta at 600 steps a second. γ is measured by a
           least-squares fit of log(peak height) against time over the first twelve peaks.
         </DemoNote>
       </DemoControls>

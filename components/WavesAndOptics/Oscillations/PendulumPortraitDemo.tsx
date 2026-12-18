@@ -195,7 +195,7 @@ export function PendulumPortraitDemo() {
         </Legend>
         <DemoNote>
           Units with g/L = 1, stepped with fourth-order Runge–Kutta at 400 steps per unit time, shown 2.5 times faster than that. The period is timed between two turning points
-          and compared with the exact formula T = 2π√(L/g) / AGM(1, cos(θ_0/2)), the arithmetic–geometric mean form of the complete elliptic integral that Gauss found.
+          and compared with the exact formula T = 2π√(L/g) / AGM(1, cos(θ<sub>0</sub>/2)), the arithmetic–geometric mean form of the complete elliptic integral that Gauss found.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

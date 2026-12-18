@@ -167,7 +167,7 @@ export function FlutterDemo() {
           </Key>
         </Legend>
         <DemoNote>
-          A caricature, not a model of the real bridge: θ″ + (γ − αU + βθ²)θ′ + ω_0²θ = 0 with ω_0 = 1, γ = 0.04, α = 0.005 and β = 2 in arbitrary units. The limit amplitude
+          A caricature, not a model of the real bridge: θ″ + (γ − αU + βθ²)θ′ + ω<sub>0</sub>²θ = 0 with ω<sub>0</sub> = 1, γ = 0.04, α = 0.005 and β = 2 in arbitrary units. The limit amplitude
           2√((αU − γ)/β) comes from averaging over a cycle and is accurate when the net damping is small. Real flutter analysis uses measured aerodynamic derivatives of the deck
           section, as Robert Scanlan developed in the 1970s.
         </DemoNote>

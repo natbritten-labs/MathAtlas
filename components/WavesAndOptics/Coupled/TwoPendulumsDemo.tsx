@@ -137,7 +137,7 @@ export function TwoPendulumsDemo() {
           </Key>
         </Legend>
         <DemoNote>
-          Small swings, so the motion is linear and given exactly by the two modes: x_1 = s cos ω_1 t + d cos ω_2 t and x_2 = s cos ω_1 t − d cos ω_2 t. Each pendulum alone swings
+          Small swings, so the motion is linear and given exactly by the two modes: x<sub>1</sub> = s cos ω<sub>1</sub> t + d cos ω<sub>2</sub> t and x<sub>2</sub> = s cos ω<sub>1</sub> t − d cos ω<sub>2</sub> t. Each pendulum alone swings
           0.8 times a second; κ is the spring’s stiffness divided by the bob’s mass, in s⁻², and the swings are drawn exaggerated.
         </DemoNote>
       </DemoControls>

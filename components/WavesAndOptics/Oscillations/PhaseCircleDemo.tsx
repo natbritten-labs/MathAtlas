@@ -225,7 +225,7 @@ export function PhaseCircleDemo() {
           </Key>
         </Legend>
         <DemoNote>
-          Stepped with the classical fourth-order Runge–Kutta method, 600 steps a second, and compared at every frame with the exact solution x = x_0 cos ωt + (v_0/ω) sin ωt.
+          Stepped with the classical fourth-order Runge–Kutta method, 600 steps a second, and compared at every frame with the exact solution x = x<sub>0</sub> cos ωt + (v<sub>0</sub>/ω) sin ωt.
           No friction. The phase plane is drawn with v/ω up the side so that the path is a circle rather than an ellipse.
         </DemoNote>
       </DemoControls>

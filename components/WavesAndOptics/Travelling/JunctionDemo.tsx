@@ -128,12 +128,12 @@ export function JunctionDemo() {
           ) : ratio > 1.05 ? (
             <>
               Meeting a heavier string, part of the pulse bounces back upside down ({fmt(best.current.r, 2)}), as from a fixed end, and a smaller, slower pulse goes on. Energy
-              balances: R² + (Z_2/Z_1)T² = {fmt(energyBalance, 3)}.
+              balances: R² + (Z<sub>2</sub>/Z<sub>1</sub>)T² = {fmt(energyBalance, 3)}.
             </>
           ) : ratio < 0.95 ? (
             <>
               Meeting a lighter string, part of the pulse bounces back the right way up, as from a free end, and a taller, faster pulse goes on. Taller does not mean more
-              energy: R² + (Z_2/Z_1)T² = {fmt(energyBalance, 3)}.
+              energy: R² + (Z<sub>2</sub>/Z<sub>1</sub>)T² = {fmt(energyBalance, 3)}.
             </>
           ) : (
             <>The two strings match, so nothing reflects: the knot is invisible to the wave.</>

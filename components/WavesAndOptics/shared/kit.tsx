@@ -1,10 +1,10 @@
 'use client';
 
-import React, { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
+import React, { useCallback, useEffect, useState, type RefObject } from 'react';
 import { ActionButton } from '@/components/shared/DemoControls';
 import { useAnimationLoop } from '@/components/Complexity/shared/canvas';
 
-export { useCanvas, makePlot, drawAxes, drawCurve, disc, type Plot } from '@/components/Complexity/shared/canvas';
+export { useCanvas, makePlot, drawAxes, drawCurve, disc } from '@/components/Complexity/shared/canvas';
 export { label } from '@/components/Mechanics/shared/canvas';
 
 /**
@@ -52,7 +52,7 @@ export function fmt(v: number, digits = 2): string {
 }
 
 /** True while the element is on screen (or when the browser cannot tell). */
-export function useOnScreen<T extends Element>(ref: RefObject<T | null>): boolean {
+function useOnScreen<T extends Element>(ref: RefObject<T | null>): boolean {
   const [visible, setVisible] = useState(true);
   useEffect(() => {
     const el = ref.current;
@@ -75,18 +75,6 @@ export function useRedraw(): [number, () => void] {
   const [tick, setTick] = useState(0);
   const redraw = useCallback(() => setTick((t) => (t + 1) % 1_000_000), []);
   return [tick, redraw];
-}
-
-/** Call `onTick` at most every `seconds` of animation, to throttle React updates. */
-export function useThrottle(seconds = 0.12) {
-  const acc = useRef(0);
-  return (dt: number, onTick: () => void) => {
-    acc.current += dt;
-    if (acc.current >= seconds) {
-      acc.current = 0;
-      onTick();
-    }
-  };
 }
 
 /** Pointer position in CSS pixels relative to the element. */

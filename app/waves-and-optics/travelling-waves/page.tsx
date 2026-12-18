@@ -51,7 +51,7 @@ export default function TravellingWavesPage() {
           }
         >
           <p>
-            Change variables to ξ = x − ct and η = x + ct. The chain rule turns u<sub>tt</sub> − c²u<sub>xx</sub> into −4c² u<sub>ξη</sub>, so the equation says u<sub>ξη</sub> = 0: the η-derivative of u<sub>ξ</sub> is zero, so u<sub>ξ</sub>
+            Change variables to ξ = x − ct and η = x + ct. The chain rule turns u<sub>tt</sub> − c²u<sub>xx</sub> into −4c² u<sub>ξη</sub>, so the equation says u<sub>ξη</sub> = 0: the η-derivative of u<sub>ξ</sub> is zero, so u<sub>ξ</sub>{' '}
             depends on ξ alone, and integrating, u = f(ξ) + g(η). Starting from rest means u<sub>t</sub> = −cf′ + cg′ = 0 at t = 0, so f = g up to a constant, and u(x, 0) = φ gives f = g =
             φ/2.
           </p>
