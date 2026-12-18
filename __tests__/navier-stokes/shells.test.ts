@@ -85,3 +85,30 @@ describe('dyadic model', () => {
     expect(geometricLimit([1, 2, 3, 4, 5, 6, 7])).toBeNaN();
   });
 });
+
+describe('Obukhov coupling', () => {
+  const run = (obukhov: number) => new Dyadic({ shells: 18, nu: 0, alpha: 0.3, start: (n) => 0.8 * 4 ** -n, obukhov });
+
+  it('balances the energy account for every mix of couplings', () => {
+    for (const q of [0, 0.3, 0.7, 1]) {
+      const d = run(q);
+      const e0 = d.energy();
+      const dt = d.a.slice();
+      d.nonlinear(d.a, dt);
+      expect(Math.abs(d.a.reduce((s, v, n) => s + v * dt[n], 0))).toBeLessThan(1e-12);
+      d.advance(2.2, 40_000);
+      expect(d.energy() + d.escaped).toBeCloseTo(e0, 5);
+    }
+  });
+
+  it('collapses with the Katz–Pavlović coupling and not with Obukhov’s', () => {
+    const a = run(0);
+    a.advance(2, 40_000);
+    expect(a.escaped).toBeGreaterThan(0.001);
+    const b = run(1);
+    b.advance(8, 40_000);
+    expect(b.t).toBeCloseTo(8, 9);
+    expect(b.escaped).toBeLessThan(1e-12);
+    expect(b.sobolev(1)).toBeLessThan(1000);
+  });
+});

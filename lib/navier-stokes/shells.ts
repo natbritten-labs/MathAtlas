@@ -11,6 +11,9 @@
  * - The dyadic model (Desnyansky–Novikov, Katz–Pavlović): real aₙ ≥ 0 at scale λ⁻ⁿ,
  *     daₙ/dt = λⁿ⁻¹ aₙ₋₁² − λⁿ aₙ aₙ₊₁ − ν λ^{2αn} aₙ,
  *   in which energy only moves to smaller scales.
+ * - Obukhov's coupling of the same shells, daₙ/dt = λⁿ⁻¹ aₙ₋₁ aₙ − λⁿ aₙ₊₁² − ν λ^{2αn} aₙ, with
+ *   terms of the same size and the same energy identity. Kiselev and Zlatoš (IMRN 2005) proved that
+ *   without viscosity the first coupling always blows up and this one never does from smooth data.
  */
 
 /* ------------------------------------------------------------------------------------------------
@@ -246,10 +249,14 @@ export interface DyadicOptions {
   /** Ratio between neighbouring scales. */
   lambda?: number;
   nu: number;
-  /** Dissipation degree: the viscous rate of shell n is ν λ^{2αn}. matching the 3D Navier–Stokes scaling gives α = 2/5. */
+  /** Dissipation degree: the viscous rate of shell n is ν λ^{2αn}. Matching the 3D Navier–Stokes scaling gives α = 2/5. */
   alpha: number;
-  /** Starting amplitude in shell 0 (all other shells start empty). */
+  /** Starting amplitude in shell 0 (all other shells start empty unless `start` fills them). */
   a0?: number;
+  /** Starting amplitudes of every shell, overriding a0. */
+  start?: (n: number) => number;
+  /** Share of Obukhov's coupling in the nonlinear term, from 0 (Katz–Pavlović) to 1. */
+  obukhov?: number;
 }
 
 export class Dyadic {
@@ -257,9 +264,10 @@ export class Dyadic {
   readonly lambda: number;
   nu: number;
   alpha: number;
+  readonly obukhov: number;
   readonly a: Float64Array;
   t = 0;
-  /** Energy that has crossed from shell n to n + 1 so far, ∫ λⁿ aₙ² aₙ₊₁ dt. */
+  /** Energy that has crossed from shell n to n + 1 so far, ∫ flux(n) dt. */
   readonly crossed: Float64Array;
   /** Energy dissipated so far by viscosity. */
   dissipated = 0;
@@ -284,7 +292,9 @@ export class Dyadic {
     this.nu = Math.max(0, options.nu);
     this.alpha = Math.max(0, options.alpha);
     this.a = new Float64Array(N);
+    this.obukhov = Math.min(1, Math.max(0, options.obukhov ?? 0));
     this.a[0] = options.a0 ?? 1;
+    if (options.start) for (let n = 0; n < N; n++) this.a[n] = options.start(n);
     this.crossed = new Float64Array(N);
     this.arrival = new Float64Array(N).fill(NaN);
     this.arrival[0] = 0;
@@ -302,11 +312,19 @@ export class Dyadic {
   /** The nonlinear part of daₙ/dt. */
   nonlinear(a: Float64Array, out: Float64Array): void {
     const N = this.shells;
+    const q = this.obukhov;
     for (let n = 0; n < N; n++) {
-      const gain = n > 0 ? this.lam[n - 1] * a[n - 1] * a[n - 1] : 0;
-      const loss = n + 1 < N ? this.lam[n] * a[n] * a[n + 1] : 0;
+      const gain = n > 0 ? this.lam[n - 1] * a[n - 1] * ((1 - q) * a[n - 1] + q * a[n]) : 0;
+      const loss = n + 1 < N ? this.lam[n] * a[n + 1] * ((1 - q) * a[n] + q * a[n + 1]) : 0;
       out[n] = gain - loss;
     }
+  }
+
+  /** Rate at which energy passes from shell n to shell n + 1. */
+  flux(n: number): number {
+    if (n < 0 || n + 1 >= this.shells) return 0;
+    const { a, obukhov: q } = this;
+    return this.lam[n] * a[n] * a[n + 1] * ((1 - q) * a[n] + q * a[n + 1]);
   }
 
   /** Step size: a fraction of the fastest transfer time. */
@@ -339,15 +357,14 @@ export class Dyadic {
     for (let n = 0; n < N; n++) s[n] = half[n] * half[n] * a[n] + h * half[n] * k3[n];
     this.nonlinear(s, k4);
     // Record the energy crossing each interface with the trapezoid rule over the step.
-    const fluxBefore = Float64Array.from({ length: N }, (_, n) => (n + 1 < N ? this.lam[n] * a[n] * a[n] * a[n + 1] : 0));
+    const fluxBefore = Float64Array.from({ length: N }, (_, n) => this.flux(n));
     for (let n = 0; n < N; n++) {
       const e2 = half[n];
       const e = e2 * e2;
       a[n] = e * a[n] + (h / 6) * (e * k1[n] + 2 * e2 * (k2[n] + k3[n]) + k4[n]);
     }
     for (let n = 0; n + 1 < N; n++) {
-      const fluxAfter = this.lam[n] * a[n] * a[n] * a[n + 1];
-      this.crossed[n] += (h * (fluxBefore[n] + fluxAfter)) / 2;
+      this.crossed[n] += (h * (fluxBefore[n] + this.flux(n))) / 2;
     }
     this.t += h;
     for (let n = 0; n < N; n++) if (Number.isNaN(this.arrival[n]) && a[n] >= this.front[n]) this.arrival[n] = this.t;

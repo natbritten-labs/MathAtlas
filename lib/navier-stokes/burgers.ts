@@ -403,8 +403,6 @@ export function weakResidual(
   // φ = ψ(ξ)ψ(τ) with ψ(s) = exp(−1/(1 − s²)) on |s| < 1: smooth and compactly supported.
   const psi = (s: number) => (Math.abs(s) < 1 ? Math.exp(-1 / (1 - s * s)) : 0);
   const dpsi = (s: number) => (Math.abs(s) < 1 ? psi(s) * ((-2 * s) / (1 - s * s) ** 2) : 0);
-  const dx = (2 * a) / grid;
-  const dt = (2 * b) / grid;
   let sum = 0;
   let scale = 0;
   for (let i = 0; i < grid; i++) {
