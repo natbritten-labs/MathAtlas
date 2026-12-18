@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { TextField } from '@/components/Algorithms/shared/TextField';
 import { BloomFilter, bloomFalsePositiveRate } from '@/lib/data-structures/sketches';
-import { aliceFrequencies, wordsOf } from '@/lib/data-structures/trie';
+import { aliceFrequencies } from '@/lib/data-structures/trie';
 import { Cells } from '../shared/Cells';
 import { INK } from '../shared/palette';
 
@@ -71,7 +71,7 @@ export function BloomDemo() {
         </div>
         <DemoCallout>{callout}</DemoCallout>
         <DemoNote>
-          Green: the tested word’s bits, all on because it was stored. Yellow: a bit it needs that is off. Rose: a false positive. Stored: {words.length ? wordsOf(words.join(' ')).join(', ') : 'nothing'}.
+          Green: the tested word’s bits, all on because it was stored. Yellow: a bit it needs that is off. Rose: a false positive. Stored: {words.length ? words.join(', ') : 'nothing'}.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

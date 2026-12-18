@@ -2,9 +2,10 @@
  * Choosing a structure: the same stream of operations run on six implementations of a set of
  * integers, with each implementation's elementary steps (comparisons, probes, pointer hops and
  * element moves) counted. Inserted keys are always new (the workload guarantees it), so an
- * unsorted array, a list or a heap can insert without first searching for a duplicate. Also abstract data types as contracts (a stack and a queue each with two
- * implementations, and a broken one caught by checking the laws on random sequences), and the
- * segment tree, which answers range queries for any associative operation (a monoid).
+ * unsorted array, a list or a heap can insert without first searching for a duplicate. Also
+ * abstract data types as contracts (a stack and a queue each with two implementations, and a
+ * broken one caught by checking the laws on random sequences), and the segment tree, which answers
+ * range queries for any associative operation (a monoid).
  */
 import { seededRng } from '@/lib/algorithms/core/random';
 import { HashTable } from './hash-table';
@@ -383,7 +384,8 @@ export function makeWorkload(initial: number, count: number, weights: Partial<Re
           break;
         }
       }
-    // Searches and deletes hit a live key half the time.
+    // Half of the searches and deletes ask for a key that was inserted at some point (it may be gone
+    // again by now), and half for a random key.
     const key = kind === 'insert' ? fresh() : !live.length || rng() < 0.5 ? any() : live[Math.floor(rng() * live.length)];
     if (kind === 'insert') live.push(key);
     ops.push({ kind, key });
@@ -580,14 +582,14 @@ const gcd = (a: number, b: number): number => {
   return a;
 };
 
-/** Each operation with its identity (if it has one). Subtraction and averaging are not associative. */
-export const COMBINES: Record<CombineName, { label: string; op: (a: number, b: number) => number; identity: number; associative: boolean }> = {
-  sum: { label: 'Sum', op: (a, b) => a + b, identity: 0, associative: true },
-  min: { label: 'Minimum', op: (a, b) => Math.min(a, b), identity: Infinity, associative: true },
-  max: { label: 'Maximum', op: (a, b) => Math.max(a, b), identity: -Infinity, associative: true },
-  gcd: { label: 'Greatest common divisor', op: gcd, identity: 0, associative: true },
-  subtract: { label: 'Subtract', op: (a, b) => a - b, identity: 0, associative: false },
-  average: { label: 'Average of two', op: (a, b) => (a + b) / 2, identity: NaN, associative: false },
+/** The operations on offer. Subtraction and averaging are not associative. */
+export const COMBINES: Record<CombineName, { label: string; op: (a: number, b: number) => number; associative: boolean }> = {
+  sum: { label: 'Sum', op: (a, b) => a + b, associative: true },
+  min: { label: 'Minimum', op: (a, b) => Math.min(a, b), associative: true },
+  max: { label: 'Maximum', op: (a, b) => Math.max(a, b), associative: true },
+  gcd: { label: 'Greatest common divisor', op: gcd, associative: true },
+  subtract: { label: 'Subtract', op: (a, b) => a - b, associative: false },
+  average: { label: 'Average of two', op: (a, b) => (a + b) / 2, associative: false },
 };
 
 /** Fold left to right: the answer the range query should give. */

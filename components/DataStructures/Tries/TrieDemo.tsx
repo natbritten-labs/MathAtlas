@@ -67,7 +67,7 @@ export function TrieDemo() {
   else if (!walk.node) callout = `The path for “${query}” stops after ${matched ? `“${query.slice(0, matched)}”` : 'the root'}: no branch for “${query[matched]}”. So “${query}” is not stored, and no stored word begins with it.`;
   else {
     const more = walk.node.total - walk.node.count;
-    callout = `“${query}” is ${walk.node.count ? 'a stored word' : 'a path in the trie but not a stored word: its last node is not marked'}, found in ${query.length} steps, one per letter. ${more ? `${more} longer word${more === 1 ? ' begins' : 's begin'} with it, all in the subtree below.` : 'No longer word begins with it.'}`;
+    callout = `“${query}” is ${walk.node.count ? 'a stored word' : 'a path in the trie but not a stored word: its last node is not marked'}, found in ${query.length} step${query.length === 1 ? '' : 's'}, one per letter. ${more ? `${more} longer word${more === 1 ? ' begins' : 's begin'} with it, all in the subtree below.` : 'No longer word begins with it.'}`;
   }
   return (
     <DemoFrame>

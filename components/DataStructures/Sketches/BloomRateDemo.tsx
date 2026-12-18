@@ -49,7 +49,7 @@ export function BloomRateDemo() {
             : k === best
               ? `k = ${best} is the best for ${bits} bits per key. About half the bits are on, which is when the filter holds the most information.`
               : `With k = ${k}, every key turns on so many bits that the filter fills up. ${best} would do better.`}{' '}
-          Storing a 64-bit key exactly takes {(64 / bits).toFixed(0)} times the space or more.
+          Storing a 64-bit key exactly takes at least {Math.floor(64 / bits)} times the space.
         </DemoCallout>
         <DemoNote>
           Each dot: a filter loaded with {KEYS.toLocaleString('en-US')} keys and asked about {TRIALS.toLocaleString('en-US')} others. Dots are missing where no false positive occurred.

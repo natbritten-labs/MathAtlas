@@ -28,7 +28,7 @@ export function AddressDemo() {
     const r = order === 'row' ? Math.floor(k / cols) : k % rows;
     const c = order === 'row' ? k % cols : Math.floor(k / rows);
     const here = r === i && c === j;
-    const sameLine = order === 'row' ? r === i : c === j;
+    const sameLine = r === i;
     return { text: `${r},${c}`, fill: here ? INK.current : sameLine ? INK.item : INK.itemDim, ink: here || sameLine ? INK.background : INK.text };
   });
   const move = (e: React.KeyboardEvent) => {
@@ -61,7 +61,7 @@ export function AddressDemo() {
                   tabIndex={-1}
                   onClick={() => setSel([r, c])}
                   className="h-9 w-9 rounded font-mono text-xs sm:h-10 sm:w-11"
-                  style={{ background: here ? INK.current : INK.panelLight, color: here ? INK.background : INK.text }}
+                  style={{ background: here ? INK.current : r === i ? INK.itemDim : INK.panelLight, color: here ? INK.background : INK.text }}
                 >
                   {r},{c}
                 </button>
@@ -103,12 +103,12 @@ export function AddressDemo() {
           <DemoStat value={address} label="address" />
         </div>
         <DemoCallout>
-          Element ({i}, {j}) is at {addressFormula(i, j, rows, cols, elem, BASE, order)} = {address}: one multiply-add, the same work for a {n}-element array as for a billion.{' '}
+          Element ({i}, {j}) is at {addressFormula(i, j, rows, cols, elem, BASE, order)} = {address}: a few steps of arithmetic, the same work for a {n}-element array as for a billion.{' '}
           {neighbour
             ? `Stored ${order === 'row' ? 'row by row' : 'column by column'}, its neighbour in memory is ${neighbour}, ${elem} byte${elem === 1 ? '' : 's'} on, so reading along ${order === 'row' ? 'a row' : 'a column'} walks straight through memory.`
             : `It is the last of its ${order === 'row' ? 'row' : 'column'}; the next address starts the next one.`}
         </DemoCallout>
-        <DemoNote>The array starts at address {BASE}. Yellow: the chosen element. Bright: the other elements of its {order === 'row' ? 'row' : 'column'}, which sit together in memory.</DemoNote>
+        <DemoNote>The array starts at address {BASE}. Yellow: the chosen element. Bright cyan: the rest of its row, {order === 'row' ? 'which sits together in memory' : `now spread out, ${rows * elem} bytes from each to the next`}.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

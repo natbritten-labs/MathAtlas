@@ -19,7 +19,7 @@ export function StrideDemo() {
   const [elem, setElem] = useState(8);
   const curve = useMemo(() => Array.from({ length: 32 }, (_, k) => strideMisses(READS, k + 1, elem)), [elem]);
   const now = curve[stride - 1];
-  const perBlock = Math.max(1, Math.floor(BLOCK / (stride * elem)));
+  const perBlock = Math.max(1, BLOCK / (stride * elem));
   const shown = 48;
   const cells = Array.from({ length: shown }, (_, k) => {
     const block = Math.floor((k * elem) / BLOCK);
@@ -64,7 +64,7 @@ export function StrideDemo() {
         <DemoCallout>
           {now.missRate >= 1
             ? `Each read is ${stride * elem} bytes past the last, at least a whole block, so every read misses: the cache fetches ${BLOCK} bytes and the program uses ${elem} of them.`
-            : `Reads are ${stride * elem} bytes apart, so each ${BLOCK}-byte block the cache fetches serves ${perBlock} read${perBlock === 1 ? '' : 's'}: only ${(now.missRate * 100).toFixed(0)}% miss. ${stride === 1 ? 'This is why scanning an array in order is so fast.' : 'Make the stride larger and the reads per block fall.'}`}
+            : `Reads are ${stride * elem} bytes apart, so each ${BLOCK}-byte block the cache fetches serves ${Number.isInteger(perBlock) ? perBlock : `about ${perBlock.toFixed(1)}`} read${perBlock === 1 ? '' : 's'}: ${(now.missRate * 100).toFixed(0)}% miss. ${stride === 1 ? 'This is why scanning an array in order is so fast.' : 'Make the stride larger and the reads per block fall.'}`}
         </DemoCallout>
         <DemoNote>A 2 KB, two-way cache with 64-byte blocks, least recently used replacement, starting empty. A miss costs a trip to main memory, about a hundred times slower than a hit.</DemoNote>
       </DemoControls>

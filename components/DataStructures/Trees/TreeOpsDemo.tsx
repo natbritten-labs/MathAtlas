@@ -86,7 +86,7 @@ export function TreeOpsDemo({ kinds, initial, note }: { kinds: readonly TreeKind
           edge={edge}
           caption={caption}
           onNodeClick={(x) => setKeyText(String(x))}
-          label={`A ${KIND_LABEL[kind]} tree holding ${n} keys`}
+          label={`${kind === 'avl' ? 'An' : 'A'} ${KIND_LABEL[kind]} tree holding ${n} keys`}
           rowHeight={42}
           minHeight={200}
         />
@@ -120,7 +120,7 @@ export function TreeOpsDemo({ kinds, initial, note }: { kinds: readonly TreeKind
           <DemoStat value={n} label="keys" />
           <DemoStat value={height(root)} label={`height (best possible ${Math.ceil(Math.log2(n + 1))})`} />
           {kind === 'llrb' ? (
-            <DemoStat value={violations.length ? 'broken' : blackHeightOf(root)} label={violations.length ? 'mid-repair' : 'black links on every path'} />
+            <DemoStat value={violations.length ? 'broken' : blackHeightOf(root)} label={violations.length ? 'mid-repair' : 'black nodes on every path down'} />
           ) : kind === 'avl' ? (
             <DemoStat value={isAvl(shown) ? 'balanced' : 'repairing'} label="every |balance| ≤ 1" />
           ) : (

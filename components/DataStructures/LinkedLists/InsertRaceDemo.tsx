@@ -31,7 +31,7 @@ export function InsertRaceDemo() {
   if (k === n) callout = `Inserting at the very end: the array shifts nothing and costs a few cycles, while the list (without a tail pointer) walks all ${n} nodes first.`;
   else if (k === 0) callout = `Inserting at the front: the list just writes two pointers, while the array shifts all ${n} items one place right. This is where lists win.`;
   else
-    callout = `The array touched ${a.accesses.toLocaleString()} memory words but missed the cache only ${a.misses.toLocaleString()} times, since it moves through memory in order. The list touched only ${l.accesses.toLocaleString()}, yet ${l.misses.toLocaleString()} of them missed: every node is somewhere new. ${ratio > 1 ? `The list is about ${ratio.toFixed(1)}× slower.` : `Here the list is faster, by ${(1 / ratio).toFixed(1)}×.`}`;
+    callout = `The array touched ${a.accesses.toLocaleString()} memory words but missed the cache only ${a.misses.toLocaleString()} times, since it moves through memory in order. The list touched only ${l.accesses.toLocaleString()}, yet ${l.misses.toLocaleString()} of them missed: ${l.misses > 0.8 * l.accesses ? 'nearly every node is somewhere new' : 'the nodes are scattered, though here some share a block'}. ${ratio > 1 ? `The list is about ${ratio.toFixed(1)}× slower.` : `Here the list is faster, by ${(1 / ratio).toFixed(1)}×.`}`;
   return (
     <DemoFrame>
       <div className="p-3" style={{ background: INK.background }}>

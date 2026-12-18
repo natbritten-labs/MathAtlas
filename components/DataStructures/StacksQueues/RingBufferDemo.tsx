@@ -36,11 +36,13 @@ export function RingBufferDemo() {
       if (at === null) setLast({ what, at: null, failed: true });
       else {
         next.current++;
-        if ((what === 'pushBack' && at === 0 && b.size > 1) || (what === 'pushFront' && at === b.capacity - 1)) setWraps((w) => w + 1);
+        // Slot 0 is a wrap unless the ring is simply starting there.
+        if ((what === 'pushBack' && at === 0 && (b.size > 1 || (last?.what === 'popFront' && last.at === b.capacity - 1))) || (what === 'pushFront' && at === b.capacity - 1)) setWraps((w) => w + 1);
         setLast({ what, at, value: v });
       }
     } else {
       const r = what === 'popFront' ? b.popFront() : b.popBack();
+      if (r && ((what === 'popFront' && r.at === b.capacity - 1) || (what === 'popBack' && r.at === 0 && b.size > 0))) setWraps((w) => w + 1);
       setLast(r ? { what, at: r.at, value: r.value } : { what, at: null, failed: true });
     }
     bump();
@@ -50,7 +52,7 @@ export function RingBufferDemo() {
   if (!last) callout = 'An empty ring of slots. Add to the back of the queue; remove from the front. Keep going round and watch the ends wrap past the last slot to the first.';
   else if (last.failed) callout = last.what.startsWith('push') ? `The ring is full: all ${b.capacity} slots are in use. A fixed buffer must refuse (or overwrite the oldest, as audio and logging buffers do); a growable one would copy into a bigger ring.` : 'The ring is empty: nothing to remove.';
   else if (last.what === 'pushBack') callout = `Added ${last.value} at slot ${last.at}, the back. The back is (front + size) mod ${b.capacity}, so after the last slot it wraps to slot 0. Nothing moved.`;
-  else if (last.what === 'popFront') callout = `Removed ${last.value} from slot ${last.at}, the front, and moved the front on by one. In an ordinary array, removing the first item would shift all ${items.length} others left.`;
+  else if (last.what === 'popFront') callout = `Removed ${last.value} from slot ${last.at}, the front, and moved the front on by one. In an ordinary array, removing the first item would shift ${items.length === 0 ? 'every item behind it' : items.length === 1 ? 'the one behind it' : `all ${items.length} behind it`} left.`;
   else if (last.what === 'pushFront') callout = `Added ${last.value} before the front, at slot ${last.at}: a deque can grow at both ends.`;
   else callout = `Removed ${last.value} from the back, slot ${last.at}: used this way, the back end is a stack.`;
   return (
@@ -60,8 +62,9 @@ export function RingBufferDemo() {
           {(w, h) => {
             const cx = w / 2;
             const cy = h / 2;
-            const R = Math.min(h * 0.36, w * 0.3);
-            const r = Math.max(12, Math.min(22, (Math.PI * R) / b.capacity * 0.8));
+            // Leave room outside the ring for the “front” and “back” labels.
+            const R = Math.min(h * 0.33, w * 0.3);
+            const r = Math.max(12, Math.min(20, (Math.PI * R) / b.capacity * 0.8));
             return (
               <g>
                 <circle cx={cx} cy={cy} r={R} fill="none" stroke={INK.grid} strokeWidth={2} />
@@ -107,8 +110,8 @@ export function RingBufferDemo() {
           <ActionButton onClick={() => act('popBack')}>Remove from back</ActionButton>
         </div>
         <LabeledSlider label="Slots (starts afresh)" value={capacity} min={4} max={12} onValueChange={resize} />
-        <div className="grid grid-cols-3 gap-3">
-          <DemoStat value={items.length ? items.join(' ') : '–'} label="queue, front to back" />
+        <div className="grid grid-cols-2 gap-3">
+          <DemoStat className="col-span-2" value={<span className="text-sm">{items.length ? items.join(' ') : '–'}</span>} label="queue, front to back" />
           <DemoStat value={b.size ? b.head : '–'} label="front slot" />
           <DemoStat value={wraps} label="times an end wrapped round" />
         </div>

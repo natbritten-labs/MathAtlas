@@ -49,9 +49,9 @@ export function OrderDemo() {
   const best = Math.ceil(Math.log2(n + 1));
   let callout: string;
   if (order === 'sorted') callout = `Each key is larger than every key before it, so it always goes right: the tree is a path of height ${h}, and searching it is a linear scan. Sorted input is common in practice, which makes this a real danger.`;
-  else if (order === 'zigzag') callout = `Alternating smallest and largest builds a zigzag path, height ${h}. Any order in which each key is the new minimum or maximum does the same.`;
+  else if (order === 'zigzag') callout = `Alternating smallest and largest builds a zigzag path, height ${h}. Any order in which each key is the smallest or largest of those still to come does the same.`;
   else if (order === 'balanced') callout = `Inserting the median first, then the medians of each half, gives the shortest possible tree: height ${h} = ⌈log₂(${n} + 1)⌉.`;
-  else callout = `A random order gives height ${h}, against ${best} at best and ${n} at worst; the average depth of a key is ${avgDepth.toFixed(1)}, against an expected ${averageDepthExact(n).toFixed(1)} over all orders, about 2 ln n. Shuffle to see the spread.`;
+  else callout = `A random order gives height ${h}, against ${best} at best and ${n} at worst; the average depth of a key is ${avgDepth.toFixed(1)}, against an expected ${averageDepthExact(n).toFixed(1)} over all orders, which grows like 2 ln n. Shuffle to see the spread.`;
   return (
     <DemoFrame>
       <div className="space-y-2 p-2" style={{ background: INK.background }}>

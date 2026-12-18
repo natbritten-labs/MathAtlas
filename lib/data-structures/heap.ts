@@ -55,11 +55,11 @@ function siftDown(a: number[], i: number, n: number, run: HeapRun, record: boole
     }
     run.comparisons++;
     if (record && run.steps.length < MAX_STEPS)
-      run.steps.push({ heap: a.slice(), focus: [i, c], kind: 'compare', note: `Compare ${a[i]} with its smaller child ${a[c]}.` });
+      run.steps.push({ heap: a.slice(), focus: [i, c], kind: 'compare', note: `Compare ${a[i]} with its ${r < n ? 'smaller' : 'only'} child ${a[c]}.` });
     if (a[i] <= a[c]) return;
     [a[i], a[c]] = [a[c], a[i]];
     run.swaps++;
-    if (record && run.steps.length < MAX_STEPS) run.steps.push({ heap: a.slice(), focus: [c, i], kind: 'swap', note: `${a[i]} is larger than its child: swap them.` });
+    if (record && run.steps.length < MAX_STEPS) run.steps.push({ heap: a.slice(), focus: [c, i], kind: 'swap', note: `${a[c]} is larger than its child: swap them.` });
     i = c;
   }
 }

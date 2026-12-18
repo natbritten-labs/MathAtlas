@@ -23,6 +23,9 @@ function size(bytes: number): string {
   return `${v >= 100 || k === 0 ? v.toFixed(0) : v.toFixed(1)} ${units[k]}`;
 }
 
+/** A percentage to two significant figures, without exponents (100 would print as 1.0e+2). */
+const share = (p: number) => `${p.toLocaleString('en-US', { maximumSignificantDigits: 2 })}%`;
+
 /** Memory for a graph of n vertices as its average degree grows, in four representations. */
 export function MemoryDemo() {
   const [logN, setLogN] = useState(10);
@@ -69,7 +72,7 @@ export function MemoryDemo() {
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={size(lists)} label="adjacency lists" />
           <DemoStat value={size(bits)} label="bit matrix" tone="purple" />
-          <DemoStat value={`${((degree / (n - 1)) * 100).toPrecision(2)}%`} label="of all possible edges present" />
+          <DemoStat value={share((degree / (n - 1)) * 100)} label="of all possible edges present" />
         </div>
         <DemoCallout>
           {lists < bits

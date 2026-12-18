@@ -28,7 +28,7 @@ export function SkipListDemo() {
   const [list, setList] = useState(() => makeList(14, 0.5, 2));
   const [keyText, setKeyText] = useState('50');
   const [lastInsert, setLastInsert] = useState<{ key: number; level: number } | null>(null);
-  const key = parseWhole(keyText, 0, 999);
+  const key = parseWhole(keyText, 0, 99);
   const result = useMemo(() => (key === null ? null : skipSearch(list, key)), [list, key]);
   const copy = (l: SkipList): SkipList => ({ ...l, keys: [...l.keys], levels: [...l.levels] });
   const levels = topLevel(list);
@@ -69,7 +69,7 @@ export function SkipListDemo() {
                     const lv = li + 1;
                     const isFound = result?.found && result.index === i;
                     const peeked = onPath.get(`${lv}:${i}`);
-                    const fill = isFound && peeked === 'found' ? INK.done : peeked === 'down' ? INK.wrong : visited.has(`${lv}:${i}`) ? INK.pointer : lastInsert && lastInsert.key === kk ? INK.moving : INK.item;
+                    const fill = lastInsert?.key === kk ? INK.moving : isFound && peeked === 'found' ? INK.done : peeked === 'down' ? INK.wrong : visited.has(`${lv}:${i}`) ? INK.pointer : INK.item;
                     return (
                       <g key={`${i}-${lv}`}>
                         <rect x={X(i) - Math.min(14, cw * 0.45)} y={Y(lv) - 10} width={Math.min(28, cw * 0.9)} height={20} rx={3} fill={fill} />
@@ -86,10 +86,10 @@ export function SkipListDemo() {
         </PixelSvg>
       </div>
       <DemoControls>
-        <TextField label="Key to search for, insert or delete (0 to 999)" value={keyText} onChange={(v) => {
+        <TextField label="Key to search for, insert or delete (0 to 99)" value={keyText} onChange={(v) => {
             setKeyText(v);
             setLastInsert(null);
-          }} error={key === null ? 'enter a whole number from 0 to 999' : null} numeric />
+          }} error={key === null ? 'enter a whole number from 0 to 99' : null} numeric />
         <div className="flex flex-wrap gap-2">
           <ActionButton
             primary

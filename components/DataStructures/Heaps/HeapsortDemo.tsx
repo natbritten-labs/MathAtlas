@@ -85,7 +85,7 @@ export function HeapsortDemo() {
         </div>
         <DemoCallout>
           {stepper.finished
-            ? `Sorted in ${run.comparisons} comparisons, ${(run.comparisons / log).toFixed(2)} times n log₂ n. ${input === 'random' ? 'Try sorted or reversed input: the count hardly changes.' : 'An awkward starting order does not hurt: there is no quadratic worst case.'}`
+            ? `Sorted in ${run.comparisons} comparisons, ${(run.comparisons / log).toFixed(2)} times n log₂ n. ${input === 'random' ? 'Try sorted or reversed input: the count changes only a little.' : 'An awkward starting order does not hurt: there is no quadratic worst case.'}`
             : step
               ? step.note
               : `First ${build} steps turn the array into a max-heap, with the largest at the front. Then each swap sends the current largest to the back.`}

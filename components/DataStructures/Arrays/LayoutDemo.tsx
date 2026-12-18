@@ -55,7 +55,7 @@ export function LayoutDemo() {
         <DemoCallout>
           {fields === 1
             ? 'With one field the two layouts are the same array.'
-            : `Summing x over ${N} particles reads 16 KB of useful data. As records, each 64-byte block holds ${Math.max(1, Math.floor(16 / fields))} x${Math.floor(16 / fields) === 1 ? '' : '’s'} and the rest is other fields carried along for nothing: ${(aos.misses / soa.misses).toFixed(0)}× the misses. As one array per field, every byte fetched is an x.`}
+            : `Summing x over ${N} particles reads 16 KB of useful data. As records, each 64-byte block holds ${16 % fields ? `about ${(16 / fields).toFixed(1)}` : 16 / fields} x${fields === 16 ? '' : '’s'} and the rest is other fields carried along for nothing: ${(aos.misses / soa.misses).toFixed(0)}× the misses. As one array per field, every byte fetched is an x.`}
         </DemoCallout>
         <DemoNote>Each field is a 4-byte number. Yellow cells are the field being summed. Game engines and databases that scan one column at a time choose the second layout for exactly this reason.</DemoNote>
       </DemoControls>

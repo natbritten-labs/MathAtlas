@@ -76,7 +76,7 @@ export function ForestDemo() {
   const { at, columns, depth } = useMemo(() => placeForest(uf.parent), [uf]);
   const x = parseWhole(a, 0, N - 1);
   const y = parseWhole(b, 0, N - 1);
-  const push = (op: Op) => setOps((o) => [...o.slice(-199), op]);
+  const push = (op: Op) => setOps((o) => [...o, op]);
   const tap = (i: number) => {
     if (taps % 2 === 0) setA(String(i));
     else setB(String(i));

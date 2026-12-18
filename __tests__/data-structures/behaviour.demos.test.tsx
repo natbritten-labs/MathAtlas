@@ -13,6 +13,9 @@ import { EditGraphDemo } from '@/components/DataStructures/Graphs/EditGraphDemo'
 import { WorkloadDemo } from '@/components/DataStructures/Choosing/WorkloadDemo';
 import { ContractDemo } from '@/components/DataStructures/Choosing/ContractDemo';
 import { SegmentTreeDemo } from '@/components/DataStructures/Choosing/SegmentTreeDemo';
+import { BTreeDemo } from '@/components/DataStructures/Trees/BTreeDemo';
+import { MemoryDemo } from '@/components/DataStructures/Graphs/MemoryDemo';
+import { RingBufferDemo } from '@/components/DataStructures/StacksQueues/RingBufferDemo';
 import { SkipListDemo } from '@/components/DataStructures/Trees/SkipListDemo';
 import { installResizeObserver } from '../computers/demoHelpers';
 
@@ -36,6 +39,40 @@ describe('What the Data Structures demos say', () => {
     const { container } = render(<HeapsortDemo />);
     click('Finish');
     expect(container.textContent).toMatch(/Sorted in \d+ comparisons/);
+  });
+
+  it('BTreeDemo inserts a key, refuses it twice, and deletes it', () => {
+    const { container } = render(<BTreeDemo />);
+    click('Insert');
+    click('Finish');
+    expect(container.textContent).toMatch(/Inserted with \d+ split/);
+    click('Insert');
+    click('Finish');
+    expect(container.textContent).toMatch(/already in the tree/);
+    click('Delete');
+    click('Finish');
+    expect(container.textContent).toMatch(/Deleted/);
+    click('Delete');
+    click('Finish');
+    expect(container.textContent).toMatch(/35 is not in the tree/);
+  });
+
+  it('RingBufferDemo counts each end as it wraps', () => {
+    const { container } = render(<RingBufferDemo />);
+    for (let i = 0; i < 8; i++) click('Add to back');
+    expect(container.textContent).toMatch(/0times an end wrapped/);
+    for (let i = 0; i < 8; i++) click('Remove from front');
+    expect(container.textContent).toMatch(/1times an end wrapped/);
+    click('Add to back');
+    expect(container.textContent).toMatch(/2times an end wrapped/);
+  });
+
+  it('MemoryDemo never prints an exponent', () => {
+    const { container } = render(<MemoryDemo />);
+    for (const b of screen.getAllByRole('button')) {
+      fireEvent.click(b);
+      expect(container.textContent).not.toMatch(/\de[+-]\d/);
+    }
   });
 
   it('SkipListDemo inserts, finds and deletes', () => {

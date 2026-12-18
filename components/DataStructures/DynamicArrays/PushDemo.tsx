@@ -35,7 +35,7 @@ export function PushDemo() {
   let callout: string;
   if (!last) callout = 'The array is empty, with room for one item. Press Push.';
   else if (last.copies > 0)
-    callout = `Push ${n} found the array full: it allocated a block of ${capacity}, copied all ${last.copies} items across (orange) and wrote the new one, cost ${last.cost}. Expensive, but the next ${capacity - n} pushes are free of copies.`;
+    callout = `Push ${n} found the array full: it allocated a block of ${capacity}, copied ${last.copies === 1 ? 'its one item' : `all ${last.copies} items`} across (orange) and wrote the new one, cost ${last.cost}. ${capacity === n ? 'It is full again already, so the next push will copy too.' : `Expensive, but the next ${capacity - n === 1 ? 'push is' : `${capacity - n} pushes are`} free of copies.`}`;
   else callout = `Push ${n} had room: cost 1. ${capacity - n === 0 ? 'The array is now full, so the next push will copy everything.' : `${capacity - n} slot${capacity - n === 1 ? '' : 's'} left before the next copy.`}`;
   return (
     <DemoFrame>

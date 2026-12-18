@@ -17,7 +17,7 @@ const PRESETS: { label: string; weights: Weights }[] = [
 ];
 const WHY: Record<ImplName, string> = {
   unsorted: 'An insert just appends, and nothing here needs enough searching to make it pay for that.',
-  sorted: 'Binary search finds keys quickly and the minimum sits at the end, and there are few enough changes that shifting items costs little.',
+  sorted: 'The minimum sits at the end and binary search finds any key quickly, and for this mix and size shifting items costs little.',
   list: 'An insert at the head touches one node, and nothing here needs enough searching to make it pay for that.',
   hash: 'Inserts, searches and deletes go straight to one bucket. It has no idea where the minimum is, but this mix seldom asks.',
   avl: 'Every operation follows one short path from the root. It is rarely the best at any single thing, and never bad.',
