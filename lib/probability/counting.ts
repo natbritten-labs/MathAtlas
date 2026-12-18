@@ -129,8 +129,8 @@ export const HAND_COUNTS: Record<HandCategory, number> = {
 export const TOTAL_HANDS = choose(52, 5);
 
 /** A card is 0..51: rank = card % 13 (0 = two … 12 = ace), suit = floor(card / 13). */
-export const rankOf = (card: number) => card % 13;
-export const suitOf = (card: number) => Math.floor(card / 13);
+const rankOf = (card: number) => card % 13;
+const suitOf = (card: number) => Math.floor(card / 13);
 
 const RANKS = '23456789TJQKA';
 const SUITS = '♠♥♦♣';

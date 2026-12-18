@@ -53,7 +53,7 @@ export function DiceSumsDemo() {
   const tapFace = (i: number) => {
     const next = weights.slice();
     next[i] = (next[i] + 1) % 5;
-    if (next.every((w) => w === 0)) next[i] = 1;
+    if (!next.some((w) => w > 0)) next[i] = 1;
     setWeights(next);
     setPreset('custom');
   };

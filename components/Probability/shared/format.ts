@@ -25,8 +25,3 @@ export function oneIn(p: number): string {
   if (n < 1e12) return `1 in ${+(n / 1e9).toFixed(1)} billion`;
   return `1 in ${n.toExponential(1)}`;
 }
-
-/** Plural helper: "1 flip", "2 flips". */
-export function count(n: number, word: string, plural = `${word}s`): string {
-  return `${int(n)} ${n === 1 ? word : plural}`;
-}

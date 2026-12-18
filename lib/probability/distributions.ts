@@ -22,7 +22,7 @@ export interface Params {
 
 export const DEFAULT_PARAMS: Params = { n: 20, p: 0.3, lambda: 4, a: 0, b: 1, mu: 0, sigma: 1 };
 
-export interface ParamSpec {
+interface ParamSpec {
   key: keyof Params;
   label: string;
   min: number;

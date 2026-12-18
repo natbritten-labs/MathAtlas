@@ -76,7 +76,7 @@ export function PolyaDemo() {
           {({ x, y }) =>
             sim
               .map((v, i) => [2 * i, v] as [number, number])
-              .filter(([s], i) => i > 0 && (i <= 10 || i % 10 === 0))
+              .filter((_, i) => i > 0 && (i <= 10 || i % 10 === 0))
               .map(([s, v]) => <circle key={s} cx={x(s)} cy={y(v)} r={2.6} fill={INK.sim} />)
           }
         </LineChart>

@@ -123,7 +123,7 @@ export function BarChart({
   );
 }
 
-export interface Series {
+interface Series {
   points: readonly (readonly [number, number])[];
   colour: string;
   width?: number;

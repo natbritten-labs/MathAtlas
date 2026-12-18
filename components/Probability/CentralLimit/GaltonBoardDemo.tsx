@@ -141,7 +141,7 @@ export function GaltonBoardDemo() {
         </div>
         <DemoCallout>{callout}</DemoCallout>
         <DemoNote>
-          Changing the rows or the tilt clears the board. The gap is the largest difference between the binomial's cumulative probabilities and the normal approximation with the continuity correction.
+          Changing the rows or the tilt clears the board. The gap is the largest difference between the binomial&rsquo;s cumulative probabilities and the normal approximation with the continuity correction.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

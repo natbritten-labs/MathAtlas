@@ -111,7 +111,7 @@ export type EnvelopePrior = 'uniform' | 'doubling';
  *  - doubling: 2ᵏ with probability (1/3)(2/3)ᵏ, k = 0, 1, 2, … (capped at 2⁴⁰), the prior for
  *    which switching looks better whatever you see.
  */
-export function smallerAmount(rng: Rng, prior: EnvelopePrior): number {
+function smallerAmount(rng: Rng, prior: EnvelopePrior): number {
   if (prior === 'uniform') return 1 + 99 * rng();
   let k = 0;
   while (rng() < 2 / 3 && k < 40) k++;

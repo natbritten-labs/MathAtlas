@@ -47,7 +47,7 @@ export function WeatherDemo() {
 
   const forecast = useMemo(() => {
     const out: number[][] = [];
-    let d = STATES.map((_, i) => (i === startState ? 1 : 0));
+    let d: number[] = STATES.map((_, i) => (i === startState ? 1 : 0));
     for (let t = 0; t <= DAYS; t++) {
       out.push(d);
       d = step(d, P);

@@ -138,7 +138,7 @@ export const TWO_COIN_EVENTS: readonly FiniteEvent[] = [
   { id: 'C', label: 'C: the coins differ', has: (o) => o === 1 || o === 2 },
 ];
 
-export function eventProbability(weights: readonly number[], has: (o: number) => boolean): number {
+function eventProbability(weights: readonly number[], has: (o: number) => boolean): number {
   return weights.reduce((s, w, o) => (has(o) ? s + w : s), 0);
 }
 
