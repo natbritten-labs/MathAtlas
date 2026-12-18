@@ -1,0 +1,7 @@
+A sorted array is quick to search and slow to change. A hash table is quick to change but has no idea of order. A binary search tree gives you some of each. Every node holds a key. Smaller keys go to its left, and larger keys to its right.
+
+Start with the tree in the first demo. Search for a key, and watch the comparisons turn yellow as they lead down a single path. Insert a key, and it lands, in green, exactly where a search for it would have fallen off the tree. Now delete a node that has two children. It cannot just vanish, so the next larger key takes its place.
+
+Everything costs one walk from the top, so what matters is the height. And the height depends on the order in which the keys arrived. In the second demo, a random order gives a bushy tree, with its deepest nodes in orange. Choose sorted order, and the tree collapses into a single line. On the chart, rose is the sorted case, climbing as fast as the number of keys. Cyan is the random case, and it stays close to the dashed green line, the best that any tree can do. The trouble is that sorted input is common. Dates, serial numbers and alphabetical names all tend to arrive in order.
+
+The third demo walks through the whole tree in four different ways. Nodes turn yellow as they are visited, and green afterwards. Choose the in-order walk, which takes the left side, then the node, then the right side. The keys come out perfectly sorted. This is what the tree offers that a hash table cannot. It can tell you the smallest key, the next key after this one, or everything between two dates.

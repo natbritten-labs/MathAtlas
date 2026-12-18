@@ -1,0 +1,7 @@
+A computer's memory is one long row of numbered bytes. An array is the simplest thing you can put there: items of equal size, side by side, with no gaps. That plainness is its strength. To find item number one million, the machine does not count past the others. It multiplies the position by the item size and adds the starting address. One small sum, whatever the length of the array.
+
+In the first demo, a grid of rows and columns is laid out in that single row of memory. Tap a cell and it turns yellow in both pictures, and the rest of its row glows bright cyan. Stored row by row, a row sits together. Switch to column by column, and the same row is scattered.
+
+Why does that matter? Because memory is slow, and it arrives in blocks. When a program asks for one number, the processor fetches a block of sixty-four bytes and keeps it nearby, hoping the neighbours will be wanted too. The second demo reads every item of an array, then every second item, then every third. Follow the cyan curve. With a stride of one, seven reads in eight are already waiting. As the stride grows, more reads miss, until every one is a trip to main memory.
+
+The last demo applies this to a real design decision. Suppose a simulation stores thousands of particles, each with a position and a velocity, and you want to add up one field. If each particle's fields sit together, the yellow cells you need are spread thinly among cells you do not need. Give each field an array of its own, and every byte fetched is useful. Both versions do the same arithmetic. One of them simply waits less.

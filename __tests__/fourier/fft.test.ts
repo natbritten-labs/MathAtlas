@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { fft, fft2d, fft2dInPlace, fftComplex, fftInPlace, ifft, mirrorIndex, nextPowerOfTwo, signedFrequency } from '@/lib/fourier/fft';
-import { dftNaive, fftIterative, convolveFFT, convolveNaive } from '@/lib/algorithms';
+import { dftNaive, fftIterative, convolveFFT, convolveNaive } from '@/lib/algorithms/fft';
 import { seededRandom } from '@/lib/fourier/random';
 
 const randomSignal = (n: number, seed = 1) => {
