@@ -543,3 +543,44 @@ export function layout(root: TreeNode | null): LaidOutNode[] {
   walk(root, 0, null);
   return out;
 }
+
+export type Traversal = 'in' | 'pre' | 'post' | 'level';
+
+/** The order in which a traversal visits the keys: in-order (left, node, right), pre-order, post-order or level by level. */
+export function traverse(root: TreeNode | null, kind: Traversal): number[] {
+  const out: number[] = [];
+  if (kind === 'level') {
+    const queue: TreeNode[] = root ? [root] : [];
+    for (let i = 0; i < queue.length; i++) {
+      out.push(queue[i].key);
+      if (queue[i].left) queue.push(queue[i].left!);
+      if (queue[i].right) queue.push(queue[i].right!);
+    }
+    return out;
+  }
+  const walk = (n: TreeNode | null) => {
+    if (!n) return;
+    if (kind === 'pre') out.push(n.key);
+    walk(n.left);
+    if (kind === 'in') out.push(n.key);
+    walk(n.right);
+    if (kind === 'post') out.push(n.key);
+  };
+  walk(root);
+  return out;
+}
+
+/** Keys of n nodes in an order that builds a perfectly balanced BST: the median first, then each half's median. */
+export function balancedOrder(keys: readonly number[]): number[] {
+  const sorted = keys.slice().sort((a, b) => a - b);
+  const out: number[] = [];
+  const queue: [number, number][] = [[0, sorted.length - 1]];
+  for (let i = 0; i < queue.length; i++) {
+    const [lo, hi] = queue[i];
+    if (lo > hi) continue;
+    const mid = (lo + hi) >> 1;
+    out.push(sorted[mid]);
+    queue.push([lo, mid - 1], [mid + 1, hi]);
+  }
+  return out;
+}

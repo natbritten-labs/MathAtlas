@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { seededRng, shuffled } from '@/lib/algorithms/core/random';
-import { build, height, inOrder, insert, insertFast, isAvl, isLlrb, isSearchTree, layout, remove, search, size, blackHeightOf, type TreeKind, type TreeNode } from '@/lib/data-structures/trees';
+import { balancedOrder, traverse, build, height, inOrder, insert, insertFast, isAvl, isLlrb, isSearchTree, layout, remove, search, size, blackHeightOf, type TreeKind, type TreeNode } from '@/lib/data-structures/trees';
 import { createSkipList, skipDelete, skipInsert, skipSearch, topLevel } from '@/lib/data-structures/skip-list';
 import { bHeight, bHeightBounds, bInsert, bKeys, bSearch, bTreeViolations, buildBTree, createBTree } from '@/lib/data-structures/b-tree';
 import { buildByPushes, heapPop, heapPush, heapify, heapsort, isMinHeap } from '@/lib/data-structures/heap';
@@ -94,6 +94,26 @@ describe('binary search trees', () => {
       [4, 3, 0],
       [6, 4, 1],
     ]);
+  });
+});
+
+describe('traversals', () => {
+  it('visit keys in the four orders', () => {
+    const root = build('bst', [4, 2, 6, 1, 3, 5, 7]);
+    expect(traverse(root, 'in')).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    expect(traverse(root, 'pre')).toEqual([4, 2, 1, 3, 6, 5, 7]);
+    expect(traverse(root, 'post')).toEqual([1, 3, 2, 5, 7, 6, 4]);
+    expect(traverse(root, 'level')).toEqual([4, 2, 6, 1, 3, 5, 7]);
+    expect(traverse(null, 'level')).toEqual([]);
+  });
+
+  it('builds a perfectly balanced tree from the median-first order', () => {
+    for (const n of [1, 7, 15, 100, 1000]) {
+      const keys = Array.from({ length: n }, (_, i) => i * 2);
+      const order = balancedOrder(keys);
+      expect(order.slice().sort((a, b) => a - b)).toEqual(keys);
+      expect(height(build('bst', order))).toBe(Math.ceil(Math.log2(n + 1)));
+    }
   });
 });
 
