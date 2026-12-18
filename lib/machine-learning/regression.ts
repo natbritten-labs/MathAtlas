@@ -1,288 +1,269 @@
 /**
- * Linear regression as orthogonal projection.
+ * Fitting curves to points: polynomial least squares (optionally ridge-regularised), gradient
+ * descent on the same loss, robust fits by iteratively reweighted least squares, and the
+ * experiments of the generalisation lesson: train and test error, the bias–variance split,
+ * k-fold cross-validation, and double descent with random features.
  *
- * The geometric picture: y is a vector in R^n, the design matrix X has columns
- * that span a subspace (the column space) of R^n. Least squares finds the
- * projection of y onto that subspace — the closest point in the column space.
- * The fitted ŷ = X β̂ is that projection; the residual r = y − ŷ is orthogonal
- * to every column of X.
- *
- * The normal equations Xᵀ X β = Xᵀ y enforce exactly that orthogonality:
- *   Xᵀ (y − X β) = 0  ⇔  Xᵀ y = Xᵀ X β.
- *
- * Ridge regression replaces Xᵀ X with Xᵀ X + λ I, shrinking coefficients
- * toward zero. Geometrically this is projection with a soft constraint —
- * not the exact closest point, but the closest point with a penalty on size.
+ * Inputs x live in [−1, 1], so powers of x stay of order one and the fits stay well conditioned.
  */
 
-type Matrix = number[][];
-type Vector = number[];
+import { mulberry32, randn, type Rng } from '@/lib/rl/random';
+import { dot, leastSquares, type Matrix } from './linalg';
 
-// -- Tiny matrix utilities (no external dependency) -------------------------
-
-function transpose(A: Matrix): Matrix {
-  const rows = A.length;
-  const cols = A[0]?.length ?? 0;
-  const T: Matrix = Array.from({ length: cols }, () => new Array(rows).fill(0));
-  for (let i = 0; i < rows; i++) {
-    for (let j = 0; j < cols; j++) {
-      T[j][i] = A[i][j];
-    }
-  }
-  return T;
+export interface Sample {
+  x: number;
+  y: number;
 }
 
-function matMul(A: Matrix, B: Matrix): Matrix {
-  const m = A.length;
-  const k = A[0]?.length ?? 0;
-  const n = B[0]?.length ?? 0;
-  const C: Matrix = Array.from({ length: m }, () => new Array(n).fill(0));
-  for (let i = 0; i < m; i++) {
-    for (let p = 0; p < k; p++) {
-      const aip = A[i][p];
-      if (aip === 0) continue;
-      for (let j = 0; j < n; j++) {
-        C[i][j] += aip * B[p][j];
-      }
-    }
-  }
-  return C;
-}
+export type TruthKind = 'wave' | 'line' | 'bump' | 'step';
 
-function matVec(A: Matrix, x: Vector): Vector {
-  const m = A.length;
-  const n = A[0]?.length ?? 0;
-  const out: Vector = new Array(m).fill(0);
-  for (let i = 0; i < m; i++) {
-    let s = 0;
-    for (let j = 0; j < n; j++) s += A[i][j] * x[j];
-    out[i] = s;
+/** The hidden functions the data are drawn from. */
+export const TRUTHS: Record<TruthKind, { label: string; f: (x: number) => number }> = {
+  wave: { label: 'A wave', f: (x) => 0.9 * Math.sin(2.6 * x) + 0.25 * x },
+  line: { label: 'A straight line', f: (x) => 0.7 * x - 0.1 },
+  bump: { label: 'A bump', f: (x) => 1.3 * Math.exp(-6 * x * x) - 0.4 },
+  step: { label: 'A step', f: (x) => (x < 0.1 ? -0.5 : 0.6) },
+};
+
+/**
+ * n points with x on [−1, 1] and y = f(x) + Gaussian noise. With `spread`, x is uniform within
+ * each of n equal slices of the interval, so the data always reach both ends.
+ */
+export function sampleCurve(f: (x: number) => number, n: number, noise: number, seed: number | Rng, spread = false): Sample[] {
+  const rng = typeof seed === 'number' ? mulberry32(seed) : seed;
+  const out: Sample[] = [];
+  const count = Math.max(0, Math.min(5000, Math.floor(n)));
+  for (let i = 0; i < count; i++) {
+    const x = spread ? -1 + ((i + rng()) * 2) / count : rng() * 2 - 1;
+    out.push({ x, y: f(x) + noise * randn(rng) });
   }
   return out;
 }
 
-/**
- * Solve a square linear system A x = b using Gaussian elimination with partial
- * pivoting. Mutates copies of A and b; returns the solution vector. For ill-
- * conditioned systems, we add a tiny ridge to the diagonal as a safety net.
- */
-function solveLinearSystem(A: Matrix, b: Vector): Vector {
-  const n = A.length;
-  // Augmented matrix
-  const M: Matrix = A.map((row, i) => [...row, b[i]]);
+export const MAX_DEGREE = 15;
 
-  for (let k = 0; k < n; k++) {
-    // Partial pivot: pick the row with largest |M[i][k]|, swap into row k
-    let pivot = k;
-    let pivotMag = Math.abs(M[k][k]);
-    for (let i = k + 1; i < n; i++) {
-      const mag = Math.abs(M[i][k]);
-      if (mag > pivotMag) {
-        pivotMag = mag;
-        pivot = i;
-      }
-    }
-    if (pivot !== k) {
-      const tmp = M[k];
-      M[k] = M[pivot];
-      M[pivot] = tmp;
-    }
-    if (Math.abs(M[k][k]) < 1e-12) {
-      // Add a tiny ridge to avoid divide-by-zero on a singular system
-      M[k][k] += 1e-10;
-    }
-    const pivotVal = M[k][k];
-    for (let i = k + 1; i < n; i++) {
-      const factor = M[i][k] / pivotVal;
-      if (factor === 0) continue;
-      for (let j = k; j <= n; j++) {
-        M[i][j] -= factor * M[k][j];
-      }
-    }
+/** The row 1, x, x², …, x^degree. */
+export function polyRow(x: number, degree: number): number[] {
+  const row = [1];
+  for (let k = 1; k <= degree; k++) row.push(row[k - 1] * x);
+  return row;
+}
+
+/** Coefficients c₀…c_d of the least-squares polynomial of the given degree (ridge λ on all but c₀). */
+export function fitPolynomial(data: readonly Sample[], degree: number, lambda = 0): number[] {
+  const d = Math.max(0, Math.min(MAX_DEGREE, Math.floor(degree)));
+  if (data.length === 0) return new Array(d + 1).fill(0);
+  const X: Matrix = data.map((s) => polyRow(s.x, d));
+  const y = data.map((s) => s.y);
+  if (lambda > 0) {
+    // Leave the intercept unpenalised: centre y, fit the rest with ridge, then restore the mean.
+    const my = y.reduce((a, b) => a + b, 0) / y.length;
+    const means = X[0].map((_, j) => X.reduce((a, r) => a + r[j], 0) / X.length);
+    const Xc = X.map((r) => r.slice(1).map((v, j) => v - means[j + 1]));
+    const w = d === 0 ? [] : leastSquares(Xc, y.map((v) => v - my), lambda) ?? new Array(d).fill(0);
+    const c0 = my - w.reduce((a, wj, j) => a + wj * means[j + 1], 0);
+    return [c0, ...w];
   }
-
-  // Back-substitute
-  const x: Vector = new Array(n).fill(0);
-  for (let i = n - 1; i >= 0; i--) {
-    let s = M[i][n];
-    for (let j = i + 1; j < n; j++) s -= M[i][j] * x[j];
-    x[i] = s / M[i][i];
-  }
-  return x;
+  const w = leastSquares(X, y);
+  // Too few distinct points for this degree: fall back to the smallest-norm exact fit.
+  return w ?? leastSquares(X, y, 1e-10) ?? new Array(d + 1).fill(0);
 }
 
-// -- Ordinary least squares -------------------------------------------------
-
-/**
- * Solve the normal equations  Xᵀ X β = Xᵀ y  for β.
- * X is n-by-p (rows are samples, columns are features); y is length n.
- */
-function leastSquaresSolve(X: Matrix, y: Vector): Vector {
-  const Xt = transpose(X);
-  const XtX = matMul(Xt, X);
-  const Xty = matVec(Xt, y);
-  return solveLinearSystem(XtX, Xty);
-}
-
-/**
- * Solve the ridge-regularized normal equations
- *    (Xᵀ X + λ I) β = Xᵀ y
- * for β. Setting λ = 0 recovers OLS.
- */
-export function ridgeSolve(X: Matrix, y: Vector, lambda: number): Vector {
-  const Xt = transpose(X);
-  const XtX = matMul(Xt, X);
-  const p = XtX.length;
-  for (let i = 0; i < p; i++) XtX[i][i] += lambda;
-  const Xty = matVec(Xt, y);
-  return solveLinearSystem(XtX, Xty);
-}
-
-// -- Convenience helpers for the demos --------------------------------------
-
-/**
- * Simple linear regression on 2D scatter:  y = m x + b.
- * Returns slope, intercept, fitted ŷ values, and SSE.
- */
-export function ols2D(
-  points: Array<{ x: number; y: number }>
-): { slope: number; intercept: number; yhat: number[]; sse: number } {
-  if (points.length < 2) {
-    return { slope: 0, intercept: 0, yhat: points.map(() => 0), sse: 0 };
-  }
-  const X: Matrix = points.map((p) => [1, p.x]);
-  const y: Vector = points.map((p) => p.y);
-  const beta = leastSquaresSolve(X, y);
-  const intercept = beta[0];
-  const slope = beta[1];
-  const yhat = points.map((p) => intercept + slope * p.x);
-  let sse = 0;
-  for (let i = 0; i < points.length; i++) {
-    const r = points[i].y - yhat[i];
-    sse += r * r;
-  }
-  return { slope, intercept, yhat, sse };
-}
-
-/**
- * Build a polynomial design matrix of degree d for inputs x_i:
- *   row i = [1, x_i, x_i^2, ..., x_i^d].
- * Standardizing via x_i / xScale keeps high powers numerically tractable.
- */
-export function polynomialDesign(
-  xs: Vector,
-  degree: number,
-  xScale = 1
-): Matrix {
-  return xs.map((x) => {
-    const row: Vector = [];
-    let power = 1;
-    const xn = x / xScale;
-    for (let k = 0; k <= degree; k++) {
-      row.push(power);
-      power *= xn;
-    }
-    return row;
-  });
-}
-
-/**
- * Evaluate a polynomial whose coefficients are given by `beta` at `x`.
- * Uses the same xScale that built the design matrix.
- */
-export function evalPolynomial(beta: Vector, x: number, xScale = 1): number {
-  const xn = x / xScale;
+export function evalPolynomial(c: readonly number[], x: number): number {
   let s = 0;
-  let power = 1;
-  for (let k = 0; k < beta.length; k++) {
-    s += beta[k] * power;
-    power *= xn;
+  for (let k = c.length - 1; k >= 0; k--) s = s * x + c[k];
+  return s;
+}
+
+export function meanSquaredError(data: readonly Sample[], predict: (x: number) => number): number {
+  if (data.length === 0) return 0;
+  let s = 0;
+  for (const p of data) s += (predict(p.x) - p.y) ** 2;
+  return s / data.length;
+}
+
+/** Closed-form least-squares line y = b + w·x. */
+export function fitLine(data: readonly Sample[]): { b: number; w: number } {
+  const [b, w] = fitPolynomial(data, 1);
+  return { b, w };
+}
+
+/**
+ * Gradient descent on the mean squared error of a line y = b + w·x, from (b0, w0). Returns every
+ * iterate with its loss, stopping early if the loss blows up.
+ */
+export function lineGradientDescent(
+  data: readonly Sample[],
+  start: { b: number; w: number },
+  lr: number,
+  steps: number,
+): { b: number; w: number; loss: number }[] {
+  let { b, w } = start;
+  const n = Math.max(1, data.length);
+  const lossOf = (bb: number, ww: number) => meanSquaredError(data, (x) => bb + ww * x);
+  const path = [{ b, w, loss: lossOf(b, w) }];
+  for (let t = 0; t < Math.min(steps, 5000); t++) {
+    let gb = 0;
+    let gw = 0;
+    for (const p of data) {
+      const r = b + w * p.x - p.y;
+      gb += (2 * r) / n;
+      gw += (2 * r * p.x) / n;
+    }
+    b -= lr * gb;
+    w -= lr * gw;
+    const loss = lossOf(b, w);
+    if (!Number.isFinite(loss) || loss > 1e12) break;
+    path.push({ b, w, loss });
+  }
+  return path;
+}
+
+/**
+ * The Hessian of the line's mean squared error is 2·[[1, x̄], [x̄, mean x²]]. Gradient descent
+ * converges exactly when the step size is below 2 / (its largest eigenvalue).
+ */
+export function lineStepLimit(data: readonly Sample[]): number {
+  const n = Math.max(1, data.length);
+  const mx = data.reduce((a, p) => a + p.x, 0) / n;
+  const mxx = data.reduce((a, p) => a + p.x * p.x, 0) / n;
+  const tr = 1 + mxx;
+  const det = mxx - mx * mx;
+  const lmax = 2 * ((tr + Math.sqrt(Math.max(0, tr * tr - 4 * det))) / 2);
+  return 2 / lmax;
+}
+
+export type RobustLoss = 'squares' | 'absolute' | 'huber';
+
+/**
+ * Fit a line minimising Σ ρ(residual) by iteratively reweighted least squares. 'absolute' is
+ * least absolute deviations; 'huber' is squared within ±delta and linear outside.
+ */
+export function robustLine(data: readonly Sample[], loss: RobustLoss, delta = 0.3, iterations = 60): { b: number; w: number } {
+  let { b, w } = fitLine(data);
+  if (loss === 'squares' || data.length < 2) return { b, w };
+  for (let it = 0; it < iterations; it++) {
+    const weights = data.map((p) => {
+      const r = Math.abs(b + w * p.x - p.y);
+      if (loss === 'absolute') return 1 / Math.max(r, 1e-6);
+      return r <= delta ? 1 : delta / r;
+    });
+    const sw = weights.reduce((a, v) => a + v, 0);
+    const mx = data.reduce((a, p, i) => a + weights[i] * p.x, 0) / sw;
+    const my = data.reduce((a, p, i) => a + weights[i] * p.y, 0) / sw;
+    let sxx = 0;
+    let sxy = 0;
+    data.forEach((p, i) => {
+      sxx += weights[i] * (p.x - mx) ** 2;
+      sxy += weights[i] * (p.x - mx) * (p.y - my);
+    });
+    const nw = sxx > 1e-15 ? sxy / sxx : 0;
+    const nb = my - nw * mx;
+    const done = Math.abs(nw - w) + Math.abs(nb - b) < 1e-12;
+    w = nw;
+    b = nb;
+    if (done) break;
+  }
+  return { b, w };
+}
+
+/** Sum of ρ(residual) for the robust losses, for reporting. */
+export function robustLoss(data: readonly Sample[], fit: { b: number; w: number }, loss: RobustLoss, delta = 0.3): number {
+  let s = 0;
+  for (const p of data) {
+    const r = Math.abs(fit.b + fit.w * p.x - p.y);
+    s += loss === 'squares' ? r * r : loss === 'absolute' ? r : r <= delta ? 0.5 * r * r : delta * (r - 0.5 * delta);
   }
   return s;
 }
 
-// -- 3D projection geometry for the projection visualizer -------------------
-
-export type V3 = [number, number, number];
-
-function dot3(a: V3, b: V3): number {
-  return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+/**
+ * Bias² and variance of the degree-d polynomial fit, estimated by refitting on `trials` fresh
+ * training sets of size n and averaging over a grid of x. Their sum plus the noise variance is
+ * the expected test error.
+ */
+export function biasVariance(
+  f: (x: number) => number,
+  degree: number,
+  n: number,
+  noise: number,
+  trials: number,
+  seed: number,
+  lambda = 0,
+): { bias2: number; variance: number; noise: number; fits: number[][] } {
+  const rng = mulberry32(seed);
+  const grid = Array.from({ length: 37 }, (_, i) => -0.9 + i / 20);
+  const preds = grid.map(() => [] as number[]);
+  const fits: number[][] = [];
+  for (let t = 0; t < trials; t++) {
+    const c = fitPolynomial(sampleCurve(f, n, noise, rng, true), degree, lambda);
+    fits.push(c);
+    grid.forEach((x, i) => preds[i].push(evalPolynomial(c, x)));
+  }
+  let bias2 = 0;
+  let variance = 0;
+  grid.forEach((x, i) => {
+    const m = preds[i].reduce((a, v) => a + v, 0) / trials;
+    bias2 += (m - f(x)) ** 2;
+    variance += preds[i].reduce((a, v) => a + (v - m) ** 2, 0) / trials;
+  });
+  return { bias2: bias2 / grid.length, variance: variance / grid.length, noise: noise * noise, fits };
 }
 
-function add3(a: V3, b: V3): V3 {
-  return [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
-}
-
-function sub3(a: V3, b: V3): V3 {
-  return [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-}
-
-function scale3(a: V3, s: number): V3 {
-  return [a[0] * s, a[1] * s, a[2] * s];
-}
-
-function norm3(a: V3): number {
-  return Math.sqrt(dot3(a, a));
-}
-
-function cross3(a: V3, b: V3): V3 {
-  return [
-    a[1] * b[2] - a[2] * b[1],
-    a[2] * b[0] - a[0] * b[2],
-    a[0] * b[1] - a[1] * b[0],
-  ];
+/** Mean validation error of k-fold cross-validation, the folds taken in order (shuffle first). */
+export function kFoldError(data: readonly Sample[], k: number, fit: (train: Sample[]) => (x: number) => number): number {
+  const folds = Math.max(2, Math.min(data.length, Math.floor(k)));
+  let total = 0;
+  for (let f = 0; f < folds; f++) {
+    const val = data.filter((_, i) => i % folds === f);
+    const train = data.filter((_, i) => i % folds !== f);
+    total += meanSquaredError(val, fit(train));
+  }
+  return total / folds;
 }
 
 /**
- * Project the vector y onto the plane spanned by columns c1 and c2 of an
- * n=3 design matrix. Returns the projection ŷ, the residual r = y − ŷ,
- * the orthonormal basis (u1, u2) of the column space (Gram-Schmidt), and
- * the regression coefficients β = (c1·c1 c1·c2; c2·c1 c2·c2)^{-1} (Cᵀ y).
- *
- * Used by the 3D ProjectionVisualizer demo.
+ * Random ReLU features on [−1, 1]: φⱼ(x) = max(0, aⱼx + bⱼ), with kinks spread across the
+ * interval. Fitting a linear model on p of them is a one-hidden-layer network whose first layer
+ * is frozen at random values.
  */
-export function projectOntoPlane3(
-  c1: V3,
-  c2: V3,
-  y: V3
-): {
-  yhat: V3;
-  residual: V3;
-  beta: [number, number];
-  basis: [V3, V3];
-  normal: V3;
-} {
-  // Solve the 2x2 normal equations  CᵀC β = Cᵀy  exactly.
-  const a = dot3(c1, c1);
-  const b = dot3(c1, c2);
-  const d = dot3(c2, c2);
-  const e = dot3(c1, y);
-  const f = dot3(c2, y);
-  const det = a * d - b * b;
-  let beta1 = 0;
-  let beta2 = 0;
-  if (Math.abs(det) > 1e-12) {
-    beta1 = (d * e - b * f) / det;
-    beta2 = (-b * e + a * f) / det;
+export function randomReluFeatures(p: number, seed: number): (x: number) => number[] {
+  const rng = mulberry32(seed);
+  const a: number[] = [];
+  const b: number[] = [];
+  for (let j = 0; j < p; j++) {
+    const s = rng() < 0.5 ? -1 : 1;
+    const knot = rng() * 2.2 - 1.1;
+    a.push(s);
+    b.push(-s * knot);
   }
-  const yhat = add3(scale3(c1, beta1), scale3(c2, beta2));
-  const residual = sub3(y, yhat);
+  return (x) => a.map((aj, j) => Math.max(0, aj * x + b[j]));
+}
 
-  // Gram-Schmidt for an orthonormal basis (used when drawing the plane)
-  const n1 = norm3(c1) || 1;
-  const u1 = scale3(c1, 1 / n1);
-  const proj = scale3(u1, dot3(c2, u1));
-  const w = sub3(c2, proj);
-  const nw = norm3(w) || 1;
-  const u2 = scale3(w, 1 / nw);
-  const normal = cross3(u1, u2);
-  const nn = norm3(normal) || 1;
-
-  return {
-    yhat,
-    residual,
-    beta: [beta1, beta2],
-    basis: [u1, u2],
-    normal: scale3(normal, 1 / nn),
-  };
+/**
+ * Test error of least squares on p random features, for each p in `ps`, averaged over `seeds`
+ * feature draws. With λ = 0 and p > n this is the minimum-norm interpolating fit; the test error
+ * spikes near p = n and falls again beyond it (double descent).
+ */
+export function doubleDescent(
+  train: readonly Sample[],
+  test: readonly Sample[],
+  ps: readonly number[],
+  lambda: number,
+  seeds: number,
+  seed0 = 1,
+): { p: number; train: number; test: number }[] {
+  return ps.map((p) => {
+    let tr = 0;
+    let te = 0;
+    for (let s = 0; s < seeds; s++) {
+      const phi = randomReluFeatures(p, seed0 + 7919 * s + p);
+      const X = train.map((d) => phi(d.x));
+      const w = leastSquares(X, train.map((d) => d.y), lambda) ?? leastSquares(X, train.map((d) => d.y), 1e-8) ?? new Array(p).fill(0);
+      const predict = (x: number) => dot(phi(x), w);
+      tr += meanSquaredError(train, predict);
+      te += meanSquaredError(test, predict);
+    }
+    return { p, train: tr / seeds, test: te / seeds };
+  });
 }
