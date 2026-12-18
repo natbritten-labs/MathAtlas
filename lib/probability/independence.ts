@@ -101,21 +101,45 @@ export function afterStreak(seq: readonly boolean[], k: number): { opportunities
 /**
  * Miller and Sanjurjo's streak selection bias: the expected proportion of heads among flips that
  * follow k heads in a row, averaged over all 2ⁿ sequences of n fair flips in which such a flip
- * exists. It is below 1/2 although every flip is fair. Exact by enumeration (n ≤ 20).
+ * exists. It is below 1/2 for n ≥ k + 2 although every flip is fair (for n = k + 1 only the last
+ * flip can qualify, and the average is exactly 1/2).
+ *
+ * Exact by dynamic programming over (current run of heads capped at k, qualifying flips so far,
+ * heads among them), which gives the same answer as enumerating all 2ⁿ sequences in O(k n³)
+ * steps instead of O(n 2ⁿ). n is capped at 200.
  */
 export function expectedProportionAfterStreak(n: number, k: number): number {
-  const m = Math.min(20, Math.max(1, Math.floor(n)));
+  const m = Math.min(200, Math.max(1, Math.floor(n)));
+  const K = Math.max(1, Math.floor(k));
+  // mass[r][o][h]: probability of the current run r (capped at K), o qualifying flips, h heads among them.
+  const zero = () => Array.from({ length: K + 1 }, () => Array.from({ length: m + 1 }, () => new Array<number>(m + 1).fill(0)));
+  let mass = zero();
+  mass[0][0][0] = 1;
+  for (let i = 0; i < m; i++) {
+    const next = zero();
+    for (let r = 0; r <= K; r++)
+      for (let o = 0; o <= i; o++)
+        for (let h = 0; h <= o; h++) {
+          const p = mass[r][o][h];
+          if (!p) continue;
+          const counts = r >= K;
+          const o2 = counts ? o + 1 : o;
+          next[Math.min(K, r + 1)][o2][counts ? h + 1 : h] += p / 2; // heads
+          next[0][o2][h] += p / 2; // tails
+        }
+    mass = next;
+  }
   let sum = 0;
   let counted = 0;
-  const seq = new Array<boolean>(m);
-  for (let mask = 0; mask < 1 << m; mask++) {
-    for (let i = 0; i < m; i++) seq[i] = ((mask >> i) & 1) === 1;
-    const { opportunities, heads } = afterStreak(seq, k);
-    if (!opportunities) continue;
-    sum += heads / opportunities;
-    counted++;
-  }
-  return counted ? sum / counted : NaN;
+  for (let r = 0; r <= K; r++)
+    for (let o = 1; o <= m; o++)
+      for (let h = 0; h <= o; h++) {
+        const p = mass[r][o][h];
+        if (!p) continue;
+        sum += (p * h) / o;
+        counted += p;
+      }
+  return counted > 0 ? sum / counted : NaN;
 }
 
 // ---------------------------------------------------------------------------

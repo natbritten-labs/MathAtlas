@@ -72,6 +72,31 @@ describe('runs and streaks', () => {
     expect(expectedProportionAfterStreak(100, 3)).toBeLessThan(0.5);
   });
 
+  it('streak selection bias: the dynamic programme agrees with enumerating every sequence', () => {
+    const brute = (n: number, k: number) => {
+      let sum = 0;
+      let counted = 0;
+      const seq = new Array<boolean>(n);
+      for (let mask = 0; mask < 1 << n; mask++) {
+        for (let i = 0; i < n; i++) seq[i] = ((mask >> i) & 1) === 1;
+        const { opportunities, heads } = afterStreak(seq, k);
+        if (!opportunities) continue;
+        sum += heads / opportunities;
+        counted++;
+      }
+      return counted ? sum / counted : NaN;
+    };
+    for (let k = 1; k <= 4; k++)
+      for (let n = k + 1; n <= 14; n++) expect(expectedProportionAfterStreak(n, k)).toBeCloseTo(brute(n, k), 12);
+    // n = k + 1: only the last flip can follow the streak, so the average is exactly 1/2;
+    // from n = k + 2 on it is strictly below.
+    for (let k = 1; k <= 5; k++) {
+      expect(expectedProportionAfterStreak(k + 1, k)).toBeCloseTo(0.5, 12);
+      for (let n = k + 2; n <= 20; n++) expect(expectedProportionAfterStreak(n, k)).toBeLessThan(0.5);
+    }
+    expect(expectedProportionAfterStreak(3, 5)).toBeNaN();
+  });
+
   it('but pooled over all flips, heads after a streak is 1/2', () => {
     const rng = mulberry32(4);
     const s = flips(rng, 400_000);

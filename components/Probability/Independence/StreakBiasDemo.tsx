@@ -46,7 +46,9 @@ export function StreakBiasDemo() {
   const pooledShare = pooled.opportunities ? pooled.heads / pooled.opportunities : NaN;
 
   let callout = `In 200,000 fair flips, ${int(pooled.opportunities)} flips came right after ${k} head${k > 1 ? 's' : ''} in a row, and ${pct(pooledShare)} of them were heads. No tail was due. `;
-  if (Number.isFinite(exact))
+  if (Number.isFinite(exact) && exact > 0.5 - 1e-9)
+    callout += `With sequences of only ${n} flips, the one flip that can follow a streak of ${k} is the last, so every qualifying sequence counts that single flip and the average is exactly one half. Add a flip and the bias appears.`;
+  else if (Number.isFinite(exact))
     callout += `But split the flips into sequences of ${n}, work out the share of heads after a streak within each sequence, and average those shares: the exact answer is ${pct(exact)}, and the simulation gives ${pct(perSequence.mean)}. A fair coin looks as if it turns against streaks, purely because of how the shares were averaged.`;
   else callout += `Sequences of ${n} flips are too short to contain a streak of ${k} followed by another flip.`;
 
@@ -77,7 +79,17 @@ export function StreakBiasDemo() {
       </ChartPanel>
       <DemoControls>
         <div className="grid gap-4 sm:grid-cols-2">
-          <LabeledSlider label="Streak length k (heads in a row)" value={k} min={1} max={5} onValueChange={(v) => setK(Math.round(v))} />
+          <LabeledSlider
+            label="Streak length k (heads in a row)"
+            value={k}
+            min={1}
+            max={5}
+            onValueChange={(v) => {
+              const next = Math.round(v);
+              setK(next);
+              setN((m) => Math.max(m, next + 1));
+            }}
+          />
           <LabeledSlider label="Flips per sequence" value={n} min={k + 1} max={20} onValueChange={(v) => setN(Math.round(v))} />
         </div>
         <ActionButton onClick={() => setSeed((s) => s + 1)}>New flips</ActionButton>
