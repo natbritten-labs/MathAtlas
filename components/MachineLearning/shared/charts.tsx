@@ -30,6 +30,7 @@ export function LineChart({
   vLines = [],
   formatX = tickText,
   formatY,
+  xTicks,
   children,
 }: {
   series: readonly Series[];
@@ -44,6 +45,8 @@ export function LineChart({
   vLines?: readonly { x: number; colour: string; label?: string }[];
   formatX?: (v: number) => string;
   formatY?: (v: number) => string;
+  /** Fixed x tick positions, e.g. for an axis plotted in log₁₀. */
+  xTicks?: readonly number[];
   children?: (sx: (x: number) => number, sy: (y: number) => number, box: { left: number; right: number; top: number; bottom: number }) => React.ReactNode;
 }) {
   const ty = (y: number) => (logY ? (y > 0 ? Math.log10(y) : NaN) : y);
@@ -74,7 +77,7 @@ export function LineChart({
           : niceTicks(ya, yb, 4);
         return (
           <g>
-            <Axes box={box} x={sx} y={syRaw} xTicks={niceTicks(xa, xb, Math.max(3, Math.floor(w / 90)))} yTicks={yTicks} xLabel={xLabel} yLabel={yLabel} formatX={formatX} formatY={fmtY} />
+            <Axes box={box} x={sx} y={syRaw} xTicks={xTicks ? [...xTicks] : niceTicks(xa, xb, Math.max(3, Math.floor(w / 90)))} yTicks={yTicks} xLabel={xLabel} yLabel={yLabel} formatX={formatX} formatY={fmtY} />
             {vLines.map((v, i) => (
               <g key={i}>
                 <line x1={sx(v.x)} x2={sx(v.x)} y1={box.top} y2={box.bottom} stroke={v.colour} strokeDasharray="4 3" strokeWidth={1.5} />
