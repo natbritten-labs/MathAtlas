@@ -1,0 +1,7 @@
+Light from one point of a flower spreads in every direction. A lens gathers some of it and brings it back to a point, and it does this for every point of the flower at once. The result is an image.
+
+In the first demo, drag the pink arrow towards the lens and away from it. The yellow rays from its tip bend at the lens and cross on the other side, and that is where the image of the tip is. Far away, the image is small and upside down, as in a camera. Between one and two focal lengths away, it is larger than the arrow, as in a projector. Bring the arrow inside the focus, and the rays no longer meet. They only seem to come from a larger, upright image, drawn in red. Now you have a magnifying glass.
+
+The second demo is a hollow mirror. With a round mirror, parallel rays near the middle meet halfway to the centre of the sphere, but the outer rays cross closer in. Together they draw the bright curve with a sharp point that you can see inside a coffee cup on a sunny day. Choose the parabolic mirror, and every ray meets at a single point, however wide the mirror. That is the shape of a telescope mirror or a satellite dish.
+
+The third demo is a real piece of glass, with each ray traced through both of its faces. The panel underneath is a close-up of the focus. With a wide beam, the outer rays cross too soon, and there is no sharp focus anywhere. The red bar marks the narrowest place. Make the beam narrower, and the blur shrinks. Then choose blue, green and red. Blue bends most and focuses first. Lens designers spend their careers making these errors cancel.
