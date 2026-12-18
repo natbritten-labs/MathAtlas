@@ -32,7 +32,7 @@ export const INK = {
   other: '#38bdf8',
   otherSoft: 'rgba(56, 189, 248, 0.25)',
   exact: '#2dd4bf',
-  energy: '#34d399',
+  energy: '#a3e635',
   measured: '#fbbf24',
   drive: '#fb7185',
   matter: '#94a3b8',
