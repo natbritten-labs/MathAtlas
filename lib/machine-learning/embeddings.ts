@@ -164,20 +164,28 @@ export class SkipGram {
   }
 }
 
-/**
- * Embeddings from positive pointwise mutual information: count co-occurrences within the window,
- * set PPMI(w, c) = max(0, log P(w, c) / (P(w) P(c))), and keep the top `dim` eigenvectors
- * scaled by √|eigenvalue|.
- */
-export function ppmiEmbeddings(ids: readonly number[], V: number, window: number, dim: number): number[][] {
+/** Co-occurrence counts: C[w][c] = how often c appears within `window` words of w. */
+export function cooccurrence(ids: readonly number[], V: number, window: number): number[][] {
   const C = Array.from({ length: V }, () => new Array(V).fill(0));
   for (let i = 0; i < ids.length; i++)
     for (let j = Math.max(0, i - window); j <= Math.min(ids.length - 1, i + window); j++) if (j !== i) C[ids[i]][ids[j]]++;
+  return C;
+}
+
+/** Positive pointwise mutual information, PPMI(w, c) = max(0, log P(w, c) / (P(w) P(c))). */
+export function ppmi(C: readonly (readonly number[])[]): number[][] {
   const row = C.map((r) => r.reduce((a, b) => a + b, 0));
   const total = row.reduce((a, b) => a + b, 0) || 1;
-  const M = C.map((r, i) => r.map((c, j) => (c > 0 && row[i] > 0 && row[j] > 0 ? Math.max(0, Math.log((c * total) / (row[i] * row[j]))) : 0)));
+  return C.map((r, i) => r.map((c, j) => (c > 0 && row[i] > 0 && row[j] > 0 ? Math.max(0, Math.log((c * total) / (row[i] * row[j]))) : 0)));
+}
+
+/**
+ * Embeddings from the PPMI matrix of the co-occurrence counts: its top `dim` eigenvectors (by
+ * |eigenvalue|), scaled by √|eigenvalue|.
+ */
+export function ppmiEmbeddings(ids: readonly number[], V: number, window: number, dim: number): number[][] {
+  const M = ppmi(cooccurrence(ids, V, window));
   const { values, vectors } = symmetricEigen(M);
-  // Largest |eigenvalue| first.
   const order = values.map((v, i) => i).sort((a, b) => Math.abs(values[b]) - Math.abs(values[a])).slice(0, dim);
   return Array.from({ length: V }, (_, w) => order.map((k) => vectors[k][w] * Math.sqrt(Math.abs(values[k]))));
 }
