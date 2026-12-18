@@ -68,7 +68,10 @@ export function LineChart({
         const sx = linear(xa, xb, box.left, box.right);
         const syRaw = linear(ya, yb, box.bottom, box.top);
         const clampY = (v: number) => Math.max(box.top - 4, Math.min(box.bottom + 4, syRaw(v)));
-        const yTicks = logY ? niceTicks(Math.ceil(ya), Math.floor(yb), 4).filter(Number.isInteger) : niceTicks(ya, yb, 4);
+        const decades = Math.max(1, Math.ceil((Math.floor(yb) - Math.ceil(ya)) / 4));
+        const yTicks = logY
+          ? Array.from({ length: Math.floor((Math.floor(yb) - Math.ceil(ya)) / decades) + 1 }, (_, i) => Math.ceil(ya) + i * decades)
+          : niceTicks(ya, yb, 4);
         return (
           <g>
             <Axes box={box} x={sx} y={syRaw} xTicks={niceTicks(xa, xb, Math.max(3, Math.floor(w / 90)))} yTicks={yTicks} xLabel={xLabel} yLabel={yLabel} formatX={formatX} formatY={fmtY} />
