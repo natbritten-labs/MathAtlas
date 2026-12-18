@@ -576,6 +576,68 @@ export class Flow2D {
     return { u, v };
   }
 
+  /** Divergence ∇·u on the grid (zero to rounding error while the pressure term is on). */
+  divergence(): Float64Array {
+    const n = this.n;
+    const re = new Float64Array(n * n);
+    const im = new Float64Array(n * n);
+    for (let y = 0; y < n; y++)
+      for (let x = 0; x < n; x++) {
+        const i = y * n + x;
+        const kx = this.k[x];
+        const ky = this.k[y];
+        // i(kx û + ky v̂)
+        re[i] = -(kx * this.ui[i] + ky * this.vi[i]);
+        im[i] = kx * this.ur[i] + ky * this.vr[i];
+      }
+    ifft2(re, im, n);
+    return re;
+  }
+
+  /** Largest |∇ω| on the grid, from spectral derivatives. */
+  maxVorticityGradient(): number {
+    const n = this.n;
+    const wr = new Float64Array(n * n);
+    const wi = new Float64Array(n * n);
+    this.vorticityHat(wr, wi);
+    // a = ∂x ω + i ∂y ω (both real fields), from one complex inverse transform.
+    const ar = new Float64Array(n * n);
+    const ai = new Float64Array(n * n);
+    for (let y = 0; y < n; y++)
+      for (let x = 0; x < n; x++) {
+        const i = y * n + x;
+        const kx = this.k[x];
+        const ky = this.k[y];
+        ar[i] = -kx * wi[i] - ky * wr[i];
+        ai[i] = kx * wr[i] - ky * wi[i];
+      }
+    ifft2(ar, ai, n);
+    let m = 0;
+    for (let i = 0; i < n * n; i++) m = Math.max(m, ar[i] * ar[i] + ai[i] * ai[i]);
+    return Math.sqrt(m);
+  }
+
+  /**
+   * Share of the energy in the outer third of the resolved wavenumbers: once it is no longer
+   * tiny, the flow has structure finer than the grid can represent and the run should not be
+   * trusted further.
+   */
+  tailShare(): number {
+    const n = this.n;
+    const cut = n / 3;
+    let all = 0;
+    let top = 0;
+    for (let y = 0; y < n; y++)
+      for (let x = 0; x < n; x++) {
+        const i = y * n + x;
+        const e = this.ur[i] ** 2 + this.ui[i] ** 2 + this.vr[i] ** 2 + this.vi[i] ** 2;
+        all += e;
+        const k = Math.max(Math.abs(this.k[x]), Math.abs(this.k[y]));
+        if (k >= (2 * cut) / 3 && k < cut) top += e;
+      }
+    return all > 0 ? top / all : 0;
+  }
+
   /** Largest |ω| on the grid. */
   maxVorticity(): number {
     const w = this.vorticity(this.cr);

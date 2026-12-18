@@ -169,3 +169,38 @@ describe('Flow2D', () => {
     expect(() => new Flow2D({ n: 4, nu: 0 })).toThrow();
   });
 });
+
+describe('dye', () => {
+  it('is carried exactly by a uniform flow over whole cells, and keeps its range', async () => {
+    const { advectDye, addDye, samplePeriodic, stripes } = await import('@/lib/navier-stokes/dye');
+    const n = 16;
+    const dye = Float64Array.from({ length: n * n }, (_, k) => (k % n) / n);
+    const u = new Float64Array(n * n).fill(1);
+    const v = new Float64Array(n * n);
+    const h = (2 * Math.PI) / n;
+    const moved = advectDye(dye, u, v, n, h);
+    for (let j = 0; j < n; j++) for (let i = 1; i < n; i++) expect(moved[j * n + i]).toBeCloseTo(dye[j * n + i - 1], 12);
+    expect(samplePeriodic(dye, n, 2 * Math.PI + h, 0)).toBeCloseTo(dye[1], 12);
+    const s = stripes(n);
+    addDye(s, n, 1, 1);
+    for (const x of s) expect(x).toBeLessThanOrEqual(1);
+  });
+});
+
+describe('Flow2D field helpers', () => {
+  it('computes the divergence, the vorticity gradient and the resolution tail', () => {
+    const n = 32;
+    const flow = new Flow2D({ n, nu: 0.01, pressure: false });
+    const { u, v } = taylorGreen(n, 1);
+    // Add a compressive part u = sin x, whose divergence is cos x.
+    const u2 = u.map((val, k) => val + Math.sin((2 * Math.PI * (k % n)) / n));
+    flow.setVelocity(u2, v);
+    const div = flow.divergence();
+    for (let k = 0; k < n * n; k += 17) expect(div[k]).toBeCloseTo(Math.cos((2 * Math.PI * (k % n)) / n), 10);
+    const tg = new Flow2D({ n, nu: 0 });
+    tg.setVelocity(u, v);
+    // ω = 2 sin x sin y, so |∇ω| peaks at 2.
+    expect(tg.maxVorticityGradient()).toBeCloseTo(2, 6);
+    expect(tg.tailShare()).toBeLessThan(1e-20);
+  });
+});

@@ -2910,6 +2910,20 @@ export function CollatzConjectureIcon({ className = '', size = 32 }: IconProps) 
   );
 }
 
+export function NavierStokesIcon({ className = '', size = 32 }: IconProps) {
+  // A vortex: a spiral wound by the flow, fed by streamlines, with its core (where a singularity would sit) lit.
+  const spiral =
+    '17.4,16.0 17.5,15.6 17.6,15.2 17.5,14.8 17.3,14.4 16.9,14.0 16.5,13.6 15.9,13.4 15.3,13.3 14.7,13.4 14.0,13.6 13.4,14.0 12.9,14.6 12.5,15.3 12.2,16.2 12.2,17.0 12.4,18.0 12.8,18.8 13.4,19.6 14.2,20.3 15.2,20.7 16.3,21.0 17.5,20.9 18.6,20.6 19.7,20.0 20.7,19.2 21.4,18.1 21.9,16.9 22.1,15.5 22.0,14.1 21.6,12.7 20.8,11.4 19.8,10.3 18.4,9.4 16.9,8.9 15.3,8.7 13.6,8.9 11.9,9.5 10.5,10.4 9.2,11.7 8.3,13.3 7.7,15.1 7.5,17.0 7.8,19.0 8.5,20.8 9.7,22.5 11.2,23.9 13.1,24.9';
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <path d="M 2 5.5 C 9 5.5, 12 3.5, 18 4.5 C 24 5.5, 26 8, 29 9" className="stroke-violet-600/50 dark:stroke-violet-400/50" strokeWidth="1.3" strokeLinecap="round" />
+      <path d="M 3 26.5 C 8 28, 14 29, 20 27.5" className="stroke-violet-600/50 dark:stroke-violet-400/50" strokeWidth="1.3" strokeLinecap="round" />
+      <polyline points={spiral} className="stroke-violet-500 dark:stroke-violet-300" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="16" cy="16" r="1.8" className="fill-amber-400" />
+    </svg>
+  );
+}
+
 export function HowComputersWorkIcon({ className = '', size = 32 }: IconProps) {
   // A chip: a package with three pins on each side and a logic gate (an AND) on its die.
   return (
@@ -3195,6 +3209,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'geometry': GeometryIcon,
   'hodge-conjecture': HodgeIcon,
   'birch-swinnerton-dyer': BsdIcon,
+  'navier-stokes': NavierStokesIcon,
   'cryptography': CryptographyIcon,
   'poincare-conjecture': PoincareIcon,
   'abc-conjecture': AbcIcon,
