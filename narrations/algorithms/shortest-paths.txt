@@ -1,0 +1,9 @@
+When the links of a graph have lengths, the shortest route is the one with the smallest total, not the fewest steps. Finding it is one of the most used computations there is, run every time a phone plans a journey.
+
+The first demo is a map of eight towns. Each town shows its tentative distance, the shortest route found so far, starting at infinity everywhere except the start, which is zero. Dijkstra's algorithm repeatedly settles the town with the smallest tentative distance, shown in yellow, then tries every road out of it. Roads that lower a distance flash orange. The queue under the map lists the waiting towns, cheapest first. Change a road's length or the starting town, and run it again. When it finishes, the green roads form a tree of shortest routes. Why is each settled distance final? Any shorter route would have to leave through a town still in the queue, which is already at least as far away, and roads cannot have negative length.
+
+Edsger Dijkstra designed the algorithm in 1956 in about twenty minutes, sitting at a café in Amsterdam. Remarkably, the question of how fast shortest paths can be found is still moving: new theoretical bounds appeared in 2024 and 2025.
+
+The second demo is a terrain map you paint: open ground costs one to cross, hills three and marsh nine. Dijkstra's algorithm spreads evenly in every direction. A star adds a guess of the cost still to go, the number of steps to the goal as if every one were open ground. Because the guess never overestimates, A star still finds the cheapest route, and it examines far fewer cells. Weighted A star triples the guess: faster again, but its route can cost more.
+
+The third demo makes one road negative. Dijkstra's answers, in the left column, go wrong, shown in rose. Bellman-Ford instead relaxes every road, round after round, and gets them right. Create a negative cycle and no shortest route exists at all: Bellman-Ford detects it.
