@@ -2,6 +2,7 @@
 
 import { FluidsPageLayout } from '@/components/Fluids/FluidsPageLayout';
 import { DeepDive } from '@/components/shared/DeepDive';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { LaminarToTurbulent } from '@/components/Fluids/Turbulence/LaminarToTurbulent';
 import { EnergyCascade } from '@/components/Fluids/Turbulence/EnergyCascade';
 import { MillenniumProblem } from '@/components/Fluids/Turbulence/MillenniumProblem';
@@ -108,6 +109,10 @@ export default function TurbulencePage() {
           stays smooth forever, while in 3D vortex stretching might drive a blow-up.
         </p>
         <MillenniumProblem />
+        <p className="text-foreground/80 mt-4 mb-4">
+          The mathematics of this question, with a dated record of the 2026 claims, has a module of its own:{' '}
+          <ModuleLink href="/navier-stokes">The Navier–Stokes Problem</ModuleLink>.
+        </p>
         <DeepDive title="The Navier-Stokes Millennium Prize Problem" accentColor="blue">
           <p>
             The Navier-Stokes equations have been used successfully for over 150 years to
