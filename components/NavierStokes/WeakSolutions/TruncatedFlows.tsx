@@ -86,7 +86,7 @@ export function TruncatedFlows({ sizes = SIZES, until = 10 }: { sizes?: number[]
   const callout =
     last.t < 0.5
       ? 'All three runs start from the same flow, which even the coarsest one can hold exactly. Let them run.'
-      : `By t = ${last.t.toFixed(1)} the run with waves up to ${waves[0]} is ${fmt(100 * last.gap[0], 2)}% away from the finest, and the run up to ${waves[1]} is ${fmt(100 * last.gap[1], 2)}% away. ${last.gap[1] < 0.01 ? 'Adding waves makes the answers settle down, as they must in two dimensions.' : 'At this viscosity fine detail matters, and more waves are needed before the answers settle.'} In three dimensions they always settle in the weak sense, at least along a subsequence, but nobody has proved the limit keeps its smoothness.`;
+      : `By t = ${last.t.toFixed(1)} the run with waves up to ${waves[0]} is ${fmt(100 * last.gap[0], 2)}% away from the finest, and the run up to ${waves[1]} is ${fmt(100 * last.gap[1], 2)}% away. ${last.gap[1] < 0.01 ? 'Adding waves makes the answers settle down, as they must in two dimensions.' : 'At this viscosity fine detail matters, and more waves are needed before the answers settle.'} In three dimensions they always settle in the weak sense, at least along a subsequence, but there is no accepted proof that the limit keeps its smoothness.`;
 
   return (
     <DemoFrame>

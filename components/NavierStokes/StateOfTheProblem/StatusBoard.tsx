@@ -8,9 +8,9 @@ import { STATUS_DATE, STATUS_ENTRIES, type Standing } from '@/lib/navier-stokes/
 
 const STANDING: Record<Standing, { label: string; className: string; means: string }> = {
   theorem: { label: 'Proved and refereed', className: 'border-emerald-500/50 text-emerald-500', means: 'Published in a refereed journal.' },
+  partial: { label: 'Proof partly refereed', className: 'border-teal-500/50 text-teal-500', means: 'Part of the proof has been published in a refereed journal. For the rest we found only a preprint.' },
+  claimed: { label: 'Claimed, not refereed', className: 'border-amber-500/50 text-amber-500', means: 'The authors have made a full proof public. We found no refereed version.' },
   numerical: { label: 'Computed', className: 'border-sky-500/50 text-sky-500', means: 'A computation, with no claim to be a proof.' },
-  unrefereed: { label: 'Unrefereed proof', className: 'border-amber-500/50 text-amber-500', means: 'A public preprint that claims a full proof. We found no refereed version.' },
-  claimed: { label: 'Claimed', className: 'border-rose-500/50 text-rose-500', means: 'Announced by its authors and still being examined by others.' },
 };
 type StandingFilter = Standing | 'all';
 type EquationFilter = 'all' | 'Navier–Stokes' | 'Euler' | 'model';

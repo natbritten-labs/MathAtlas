@@ -25,7 +25,7 @@ export default function TheProblemPage() {
       <PageHeader title="The Problem" theme="violet">
         <p>
           Water, air, oil and blood all obey the same equations, written down by Claude-Louis Navier in 1822 and put on a firm footing by George Gabriel Stokes in 1845.
-          Engineers solve them every day. Yet nobody knows whether they always make sense. Start a fluid moving smoothly in three dimensions and let it go: might it, after
+          Engineers solve them every day. Yet there is no accepted answer to a basic question about them. Start a fluid moving smoothly in three dimensions and let it go: might it, after
           a finite time, develop a point where the velocity changes infinitely fast? That question is one of the seven Millennium Prize problems the Clay Mathematics
           Institute announced in 2000, each worth a million dollars. Here the fluid is real: a solver of the equations runs in your browser, and you can stir it.
         </p>
@@ -77,7 +77,7 @@ export default function TheProblemPage() {
           <Link href="/navier-stokes/two-dimensions-is-solved" className={LINK}>
             Two Dimensions Is Solved
           </Link>
-          . In three dimensions a spinning tube of fluid can be stretched and spin faster, and nobody has proved that this cannot run away. The criterion that any
+          . In three dimensions a spinning tube of fluid can be stretched and spin faster, and whether that can run away is the open question. The criterion that any
           blow-up must send ∫ max|ω| dt to infinity is the Beale–Kato–Majda theorem of{' '}
           <Link href="/navier-stokes/partial-regularity" className={LINK}>
             Partial Regularity

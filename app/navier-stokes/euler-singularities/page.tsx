@@ -88,8 +88,8 @@ export default function EulerSingularitiesPage() {
           <p>
             A computer cannot follow a flow to infinity, but it can find an approximate blow-up <em>profile</em>: a shape that stays the same while it shrinks and grows taller.
             If the profile nearly solves the equation, with an error that has been rigorously bounded using interval arithmetic, and if it is stable, then an exact solution must
-            exist close by. Jiajie Chen and Hou used this plan for the cylinder with a wall in preprints of 2022 and 2023. They are long, and we found no journal version as of
-            December 2026.
+            exist close by. Jiajie Chen and Hou used this plan for the cylinder with a wall in two long preprints of 2022 and 2023. The second, with the rigorous
+            numerics, appeared in a refereed journal in 2025. As of 18 December 2026 we found no journal version of the first, which holds the analysis.
           </p>
           <p>
             Without a wall, Tarek Elgindi proved in 2021 that Euler flows on all of space can blow up if the starting velocity is slightly rough: it has a derivative, but the
@@ -109,7 +109,7 @@ export default function EulerSingularitiesPage() {
           'In two dimensions Euler flows stay smooth for ever, though their gradients can grow as fast as a double exponential.',
           'Stretching on its own blows up, with an exact formula. Carrying the vorticity along can slow the blow-up or prevent it.',
           'Estimates of a singular time that agree on finer and finer grids are evidence. Turning them into a proof takes rigorous error bounds.',
-          'Blow-up for 3D Euler is a published theorem for slightly rough starts. For smooth ones there are long proofs and 2026 claims that have not been refereed.',
+          'Blow-up for 3D Euler is a published theorem for slightly rough starts. For smooth ones there is a computer-assisted proof beside a wall, refereed in part, and without a wall two claims of 2026 that have not been refereed.',
         ]}
         seeAlso={
           <>

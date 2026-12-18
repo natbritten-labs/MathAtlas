@@ -21,7 +21,7 @@ export function ClayStatements() {
 
   let callout: string;
   if (answer === 'smooth')
-    callout = `Statement ${id} asks for a proof that every smooth start stays smooth, with no force. A solution of this one would mean the equations never break down${domain === 'R3' ? ' in all of space' : ' in a periodic box'}. An unforced blow-up example would refute it, and that is what the November 2026 claim below asserts; it had not been checked when this board was dated.`;
+    callout = `Statement ${id} asks for a proof that every smooth start stays smooth, with no force. A solution of this one would mean the equations never break down${domain === 'R3' ? ' in all of space' : ' in a periodic box'}. An unforced blow-up example would refute it, and that is what the November 2026 claim below asserts. We found no independent confirmation of it by ${STATUS_DATE}.`;
   else
     callout = `Statement ${id} asks for one smooth start and one smooth force for which no smooth solution lasts for ever. The force is allowed, which is why a forced blow-up construction can address it even though it says nothing about fluids left to themselves. Solving A or B, or C or D, wins the prize: the problem is “prove smoothness or prove breakdown”.`;
 
@@ -51,7 +51,7 @@ export function ClayStatements() {
               {bearing.map((e) => (
                 <li key={e.id}>
                   <span className="font-medium">{e.who}</span> ({e.date.slice(0, 10)}): {e.what}{' '}
-                  <span className={e.standing === 'theorem' ? 'text-emerald-500' : 'text-amber-500'}>[{e.standing === 'claimed' ? 'claimed, not yet verified' : e.standing}]</span>
+                  <span className={e.standing === 'theorem' ? 'text-emerald-500' : 'text-amber-500'}>[{e.standing === 'claimed' ? 'claimed, not refereed' : e.standing}]</span>
                 </li>
               ))}
             </ul>

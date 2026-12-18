@@ -4,7 +4,11 @@
  * coverage cited in each entry; retrieved 18 December 2026. Recent entries will date quickly.
  */
 
-export type Standing = 'theorem' | 'numerical' | 'unrefereed' | 'claimed';
+/**
+ * 'theorem': published in a refereed journal. 'partial': part of the proof is. 'claimed': a full
+ * proof is public, but we found no refereed version. 'numerical': a computation, not a proof.
+ */
+export type Standing = 'theorem' | 'partial' | 'claimed' | 'numerical';
 
 export interface StatusEntry {
   id: string;
@@ -17,7 +21,7 @@ export interface StatusEntry {
   /** Whether an outside force is used ('n/a' for results that are not about blow-up). */
   forced: 'forced' | 'unforced' | 'n/a';
   /** Which Clay statement the result would bear on, if any. */
-  clay: 'C and D' | 'C or D' | 'none';
+  clay: 'C and D' | 'none';
   standing: Standing;
   source: string;
 }
@@ -141,8 +145,9 @@ export const STATUS_ENTRIES: readonly StatusEntry[] = [
     equation: 'Euler',
     forced: 'unforced',
     clay: 'none',
-    standing: 'unrefereed',
-    source: 'arXiv:2210.07191 (2022) and arXiv:2305.05660 (2023); we found no journal version',
+    standing: 'partial',
+    source:
+      'Part I (analysis), arXiv:2210.07191, for which we found no journal version; Part II (rigorous numerics), Multiscale Modeling & Simulation 23 (2025) 25–130; reviewed by the authors in Proceedings of the National Academy of Sciences 122 (2025) e2500940122',
   },
   {
     id: 'wlgb',
@@ -159,8 +164,8 @@ export const STATUS_ENTRIES: readonly StatusEntry[] = [
     id: 'unstable',
     date: '2025-09-17',
     who: 'Wang, Gómez-Serrano, Buckmaster, Lai and colleagues at Google DeepMind and several universities',
-    what: 'New families of unstable self-similar singularities for model fluid equations (porous media, Boussinesq), computed to near machine precision.',
-    equation: 'model',
+    what: 'New families of unstable self-similar singularities for flow in porous media and for Euler beside a wall, some of them computed to near machine precision.',
+    equation: 'Euler',
     forced: 'unforced',
     clay: 'none',
     standing: 'numerical',
@@ -174,20 +179,20 @@ export const STATUS_ENTRIES: readonly StatusEntry[] = [
     equation: 'Navier–Stokes',
     forced: 'unforced',
     clay: 'none',
-    standing: 'unrefereed',
+    standing: 'claimed',
     source: 'arXiv:2509.25116 (revised November 2026); a Lean formalisation followed in arXiv:2612.04720',
   },
   {
     id: 'openai-ns',
     date: '2026-09-08',
     who: 'OpenAI (an internal model running about 10,000 agents)',
-    what: 'A fluid at rest, driven by a smooth force, develops a singularity in finite time with finite energy. Proof of 166 pages with a Lean formalisation; OpenAI says it will not claim the prize.',
+    what: 'A fluid at rest, driven by a smooth force, develops a singularity in finite time with finite energy; a periodic version is claimed too. Proof of 166 pages with a Lean formalisation; OpenAI says it will not claim the prize.',
     equation: 'Navier–Stokes',
     forced: 'forced',
     clay: 'C and D',
     standing: 'claimed',
     source:
-      'OpenAI, “Finite Time Blowup for Navier–Stokes”, 8 September 2026; rewritten and simplified by Zhen Lei and Xiao Ren, arXiv:2609.35406, 2611.06869 and 2611.41379; its Lean version questioned by Bastounis, Circelli and Hansen, arXiv:2610.08144',
+      'OpenAI, “Finite Time Blowup for Navier–Stokes”, 8 September 2026; rewritten by Zhen Lei and Xiao Ren, arXiv:2609.35406 and 2611.06869, with a simplified proof in arXiv:2611.41379; the match between its written and Lean proofs questioned by Bastounis, Circelli and Hansen, arXiv:2610.08144',
   },
   {
     id: 'openai-euler',
@@ -208,19 +213,19 @@ export const STATUS_ENTRIES: readonly StatusEntry[] = [
     equation: 'Euler',
     forced: 'unforced',
     clay: 'none',
-    standing: 'unrefereed',
+    standing: 'claimed',
     source: 'arXiv:2611.26772',
   },
   {
     id: 'ab-ns',
     date: '2026-11-20',
     who: 'Levent Alpöge and Tristan Buckmaster',
-    what: 'Finite-time blow-up for the unforced Navier–Stokes equations from smooth data: a 79-page paper with a Lean library of about 600,000 lines. The numerical certificate the proof relies on had not been released when it was reported on.',
+    what: 'Finite-time blow-up for the unforced Navier–Stokes equations from smooth data, in all of space and in a periodic box: a 79-page paper with a Lean library of about 600,000 lines. The numerical certificate it relies on is checked outside that library, and we found no release of it by 18 December 2026.',
     equation: 'Navier–Stokes',
     forced: 'unforced',
-    clay: 'C or D',
+    clay: 'C and D',
     standing: 'claimed',
-    source: 'Preprint posted on GitHub, 20 November 2026; reported by Scientific American and The Next Web, 20–21 November 2026',
+    source: 'Preprint and README posted on GitHub (tristanbuckmaster/navier-stokes), 20 November 2026; described as awaiting independent validation by Newton, Gibbon and Sreenivasan, arXiv:2612.09131',
   },
 ];
 
@@ -299,12 +304,24 @@ export function clayVerdict(r: ResultShape): ClayVerdict {
   const none = (reason: string): ClayVerdict => ({ settles: null, refutes: null, reason });
   if (r.equation === 'euler') return none('The problem is about fluids with viscosity, ν > 0. Euler’s equation has none.');
   if (r.where === 'wall') return none('The problem is posed in all of space or in a periodic box. A fluid with a wall is neither.');
-  if (r.start === 'rough') return none('The starting velocity must be smooth. A rough start may break down for reasons of its own.');
-  if (r.force === 'singular') return none('The force must be smooth. A singular force can simply push the fluid into a singularity.');
-  if (r.outcome === 'two solutions from one start') return none('The problem asks whether smooth solutions last. Two weak solutions are not a breakdown of a smooth one, although there could be two only if smoothness failed.');
+  const smoothing = r.outcome === 'every flow stays smooth';
+  if (r.outcome === 'two solutions from one start')
+    return none('The problem asks whether a smooth solution lasts, and two weak solutions from one start do not show that one broke down.');
+  if (r.start === 'rough' && !smoothing) return none('The starting velocity must be smooth. A rough start may break down for reasons of its own.');
+  if (r.force === 'singular')
+    return none(smoothing ? 'No such theorem is possible: a singular enough force makes any flow singular.' : 'The force must be smooth. A singular force can simply push the fluid into a singularity.');
   const space = r.where === 'space';
-  if (r.outcome === 'every flow stays smooth')
-    return { settles: space ? 'A' : 'B', refutes: null, reason: r.force === 'smooth' ? 'Smoothness under every smooth force includes the case of no force, which is all that is asked.' : 'This is the existence statement itself.' };
+  if (smoothing)
+    return {
+      settles: space ? 'A' : 'B',
+      refutes: null,
+      reason:
+        r.start === 'rough'
+          ? 'It would prove more than is asked: the statement only concerns smooth starts, and they are included.'
+          : r.force === 'smooth'
+            ? 'Smoothness under every smooth force includes the case of no force, which is all that is asked.'
+            : 'This is the existence statement itself.',
+    };
   if (r.force === 'none') return { settles: space ? 'C' : 'D', refutes: space ? 'A' : 'B', reason: 'Zero is a smooth force, so this counts as a breakdown, and it also shows that the existence statement is false.' };
   return { settles: space ? 'C' : 'D', refutes: null, reason: 'A smooth force is allowed in the breakdown statements. But the existence statement has no force, so it would remain open.' };
 }

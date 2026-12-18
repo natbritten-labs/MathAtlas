@@ -20,7 +20,7 @@ const PRESETS: { id: string; label: string; shape: ResultShape; note: string }[]
     id: 'ab',
     label: 'Alpöge–Buckmaster, November 2026',
     shape: { equation: 'navier-stokes', where: 'space', start: 'smooth', force: 'none', outcome: 'one flow breaks down' },
-    note: 'A claim, not refereed.',
+    note: 'A claim, not refereed. The periodic version is claimed too.',
   },
   {
     id: 'abc',
@@ -38,7 +38,7 @@ const PRESETS: { id: string; label: string; shape: ResultShape; note: string }[]
     id: 'chen-hou',
     label: 'Chen–Hou, 2022',
     shape: { equation: 'euler', where: 'wall', start: 'smooth', force: 'none', outcome: 'one flow breaks down' },
-    note: 'A preprint with a computer-assisted proof.',
+    note: 'A computer-assisted proof, partly refereed.',
   },
 ];
 

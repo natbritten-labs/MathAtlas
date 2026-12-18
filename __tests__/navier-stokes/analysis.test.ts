@@ -175,6 +175,13 @@ describe('Families of solutions from one start', () => {
 });
 
 describe('clayVerdict', () => {
+  it('counts a smoothness theorem for rough starts, which include smooth ones', () => {
+    const all: ResultShape = { equation: 'navier-stokes', where: 'space', start: 'rough', force: 'none', outcome: 'every flow stays smooth' };
+    expect(clayVerdict(all)).toMatchObject({ settles: 'A', refutes: null });
+    expect(clayVerdict({ ...all, where: 'torus', force: 'smooth' }).settles).toBe('B');
+    expect(clayVerdict({ ...all, force: 'singular' }).settles).toBeNull();
+    expect(clayVerdict({ ...all, outcome: 'one flow breaks down' }).settles).toBeNull();
+  });
   const base: ResultShape = { equation: 'navier-stokes', where: 'space', start: 'smooth', force: 'none', outcome: 'one flow breaks down' };
   it('follows the official description', () => {
     expect(clayVerdict(base)).toMatchObject({ settles: 'C', refutes: 'A' });

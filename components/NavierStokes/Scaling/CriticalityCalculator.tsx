@@ -46,7 +46,7 @@ export function CriticalityCalculator() {
   else if (cls === 'supercritical')
     callout = `In ${d}D, ${name} is supercritical: shrinking a flow by a factor of 10 multiplies it by ${fmt(10 ** e)}. A bound on it gets weaker the closer you zoom in, so a blow-up could hide under it at small scales.${kind === 'energy' ? ' This is the only kind of global bound we have in three dimensions.' : ''}`;
   else
-    callout = `In ${d}D, ${name} is subcritical: shrinking a flow by a factor of 10 multiplies it by ${fmt(10 ** e)}. A bound on it would forbid concentration and prove smoothness. ${d === 3 ? 'Nobody knows how to prove such a bound in three dimensions.' : ''}`;
+    callout = `In ${d}D, ${name} is subcritical: shrinking a flow by a factor of 10 multiplies it by ${fmt(10 ** e)}. A bound on it would forbid concentration and prove smoothness. ${d === 3 ? 'There is no accepted proof of such a bound in three dimensions.' : ''}`;
 
   return (
     <DemoFrame>
