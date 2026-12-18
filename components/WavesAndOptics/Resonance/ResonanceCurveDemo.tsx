@@ -78,7 +78,7 @@ export function ResonanceCurveDemo() {
   const curveRef = useCanvas(
     (ctx, width, height) => {
       const amax = Math.max(peak, 0.15) * 1.1;
-      const plot = makePlot(width, height, [0, 2], [0, amax], { left: 46, right: 12, top: 12, bottom: 34 });
+      const plot = makePlot(width, height, [0, 2], [0, amax], { left: 46, right: 12, top: 12, bottom: 42 });
       const yt = [0, amax / 4, amax / 2, (3 * amax) / 4];
       drawAxes(ctx, plot, [0, 0.5, 1, 1.5, 2], yt, { xLabel: 'drive frequency ÷ natural frequency', fmtY: (v) => fmt(v, 2) });
       const curve: [number, number][] = [];

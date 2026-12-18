@@ -51,7 +51,7 @@ export function AnyWellDemo() {
     (ctx, width, height) => {
       const xr: [number, number] = wellId === 'morse' ? [-1.2, 3.2] : wellId === 'quartic' ? [-2.2, 2.2] : [-3.3, 3.3];
       const ymax = wellId === 'morse' ? 0.75 : wellId === 'quartic' ? 2.5 : wellId === 'pendulum' ? 2.4 : 4.6;
-      const plot = makePlot(width, height, xr, [-0.1 * ymax, ymax], { left: 40, right: 12, top: 12, bottom: 34 });
+      const plot = makePlot(width, height, xr, [-0.1 * ymax, ymax], { left: 40, right: 12, top: 12, bottom: 42 });
       const ticks = (lo: number, hi: number, step: number) => {
         const out: number[] = [];
         for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(Number(v.toFixed(6)));

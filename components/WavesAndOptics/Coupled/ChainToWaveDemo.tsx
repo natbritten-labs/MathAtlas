@@ -79,7 +79,7 @@ export function ChainToWaveDemo() {
       for (let i = 0; i < N; i += every) disc(ctx, pts[i][0], pts[i][1], 2.2, INK.wave);
       label(ctx, `t = ${fmt(c.t, 0)}`, 14, 14, INK.dim);
       // Dispersion curve with the excited wavenumbers marked.
-      const dp = makePlot(w, h, [0, Math.PI], [0, 2.1], { left: 44, right: 12, top: 170, bottom: 34 });
+      const dp = makePlot(w, h, [0, Math.PI], [0, 2.1], { left: 44, right: 20, top: 170, bottom: 42 });
       drawAxes(ctx, dp, [0, Math.PI / 4, Math.PI / 2, (3 * Math.PI) / 4, Math.PI], [0, 1, 2], {
         xLabel: 'wavenumber k (radians per mass)',
         fmtX: (v) => (v === 0 ? '0' : `${fmt(v / Math.PI, 2)}π`),

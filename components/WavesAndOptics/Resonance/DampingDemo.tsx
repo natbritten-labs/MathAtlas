@@ -79,7 +79,7 @@ export function DampingDemo() {
       ctx.fillStyle = INK.wave;
       ctx.fillRect(massW / 2 - 14, cy - 18, 28, 28);
       // The graph.
-      const plot = makePlot(width, height, [0, SPAN], [-1.1, 1.1], { left: massW + 36, right: 12, top: 10, bottom: 32 });
+      const plot = makePlot(width, height, [0, SPAN], [-1.1, 1.1], { left: massW + 36, right: 12, top: 10, bottom: 42 });
       drawAxes(ctx, plot, [0, 1, 2, 3, 4, 5, 6], [-1, 0, 1], { xLabel: 'time (s)' });
       const exact: [number, number][] = [];
       const env: [number, number][] = [];

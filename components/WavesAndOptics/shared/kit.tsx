@@ -95,7 +95,7 @@ export function Key({ colour, dashed = false, dot = false, children }: { colour:
       ) : (
         <span aria-hidden className="inline-block w-5" style={{ borderTop: `${dashed ? '2px dashed' : '3px solid'} ${colour}` }} />
       )}
-      {children}
+      <span>{children}</span>
     </span>
   );
 }
