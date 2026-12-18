@@ -69,7 +69,6 @@ export function FibCallsDemo() {
     return { naive, table };
   }, []);
 
-  const showLabels = placed.length <= 41;
   let callout: string;
   if (k === 0)
     callout = memo
@@ -88,7 +87,10 @@ export function FibCallsDemo() {
           {(w, h) => {
             const X = (x: number) => 14 + (leaves > 1 ? (x / (leaves - 1)) * (w - 28) : (w - 28) / 2);
             const Y = (d: number) => 14 + (depth ? (d / depth) * (h - 30) : 0);
-            const r = placed.length > 120 ? 1.8 : placed.length > 40 ? 3 : 10;
+            // Label the calls only when neighbouring leaves are far enough apart for a readable circle.
+            const gap = leaves > 1 ? (w - 28) / (leaves - 1) : w;
+            const showLabels = placed.length <= 41 && gap >= 15;
+            const r = showLabels ? Math.min(10, gap / 2 - 0.5) : placed.length > 120 ? 1.8 : placed.length > 40 ? 3 : 4;
             return (
               <g>
                 {placed.map((p, i) =>

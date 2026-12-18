@@ -51,8 +51,9 @@ export function OperationCounterDemo() {
     <DemoFrame>
       <div className="space-y-1 overflow-x-auto p-3 font-mono text-xs sm:text-sm" style={{ background: INK.background, color: INK.text }}>
         {program.lines.map((line, k) => (
-          <div key={k} className="grid grid-cols-[minmax(0,1fr)_7.5rem] items-center gap-3 sm:grid-cols-[minmax(0,1fr)_11rem]">
-            <span className="whitespace-pre" style={{ color: k === program.basic ? INK.current : INK.text }}>
+          <div key={k} className="grid grid-cols-[minmax(0,1fr)_6.5rem] items-center gap-2 sm:grid-cols-[minmax(0,1fr)_11rem] sm:gap-3">
+            {/* Long lines wrap on phones rather than running under the count bars. */}
+            <span className="whitespace-pre-wrap break-words" style={{ color: k === program.basic ? INK.current : INK.text }}>
               {line}
             </span>
             <span className="relative block h-5 rounded" style={{ background: INK.panel }}>

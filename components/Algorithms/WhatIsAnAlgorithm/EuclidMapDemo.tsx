@@ -32,7 +32,8 @@ export function EuclidMapDemo() {
   const [pick, setPick] = useState<[number, number]>([55, 34]);
   const [wrapRef, width] = useWidth<HTMLDivElement>(480);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const size = Math.max(200, Math.min(520, width - 16));
+  // Leave room for the padding and the vertical axis label beside the canvas.
+  const size = Math.max(200, Math.min(520, width - 40));
 
   const grid = useMemo(() => {
     const steps = new Uint8Array(N * N);

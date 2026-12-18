@@ -106,7 +106,14 @@ export function CountChart({
                   <g key={k}>
                     {!s.dotsOnly && <path d={pathThrough(p)} fill="none" stroke={s.colour} strokeWidth={s.dashed ? 1.5 : 2} strokeDasharray={s.dashed ? '5 4' : undefined} />}
                     {s.dotsOnly
-                      ? p.map(([px, py], i) => <circle key={i} cx={px} cy={py} r={p.length > 60 ? 2.5 : 4.5} fill={s.colour} stroke={INK.background} strokeWidth={1} />)
+                      ? p.map(([px, py], i) =>
+                          // Dense runs of dots read as a band; an outline on each would scallop it into a rope.
+                          p.length > 120 ? (
+                            <circle key={i} cx={px} cy={py} r={1.6} fill={s.colour} />
+                          ) : (
+                            <circle key={i} cx={px} cy={py} r={p.length > 60 ? 2.5 : 4.5} fill={s.colour} stroke={INK.background} strokeWidth={1} />
+                          ),
+                        )
                       : !s.dashed && p.length <= 60 && p.map(([px, py], i) => <circle key={i} cx={px} cy={py} r={3} fill={s.colour} />)}
                   </g>
                 );

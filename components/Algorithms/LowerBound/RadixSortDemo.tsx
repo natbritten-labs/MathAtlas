@@ -76,10 +76,11 @@ export function RadixSortDemo() {
           <ActionButton onClick={() => setSeed((s) => s + 1)}>New keys</ActionButton>
         </div>
         <StepControls stepper={stepper} label="passes" showSpeed={false} />
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <DemoStat value={run.passes.length} label={`passes (digits in base ${base})`} />
           <DemoStat value={0} label="comparisons between keys" tone="emerald" />
-          <DemoStat value={`${(radixOps / 1e6).toFixed(1)}M vs ${(comparisonLowerBound(big) / 1e6).toFixed(1)}M`} label="100 000 keys: radix steps vs fewest comparisons" />
+          <DemoStat value={`${(radixOps / 1e6).toFixed(1)}M`} label="radix sort steps for 100 000 keys" />
+          <DemoStat value={`${(comparisonLowerBound(big) / 1e6).toFixed(1)}M`} label="fewest comparisons any comparison sort needs" />
         </div>
         <DemoCallout>
           {k === 0
