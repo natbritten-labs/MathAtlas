@@ -34,8 +34,8 @@ export default function TwoDimensionsPage() {
         minHeight={820}
       >
         <Theorem name="Global regularity in two dimensions" accent="violet">
-          Let u₀ be a smooth, divergence-free velocity on the periodic square. Then the Navier–Stokes equations with ν &gt; 0 and no force have exactly one solution
-          starting from u₀, and it is smooth for all t &gt; 0.
+          Let u<sub>0</sub> be a smooth, divergence-free velocity on the periodic square. Then the Navier–Stokes equations with ν &gt; 0 and no force have exactly one solution
+          starting from u<sub>0</sub>, and it is smooth for all t &gt; 0.
         </Theorem>
         <Proof accent="violet" label="Proof idea">
           In the plane the stretching term vanishes, so ∂ω/∂t + (u·∇)ω = νΔω. Multiply by ω and integrate: d/dt ½∫ω² = −ν∫|∇ω|² ≤ 0. The enstrophy never exceeds its

@@ -60,7 +60,7 @@ export function LocalTest() {
         />
       </div>
       <DemoControls>
-        <LabeledSlider label="How fast the flow concentrates, γ (size ∝ (T − t)^γ)" value={g} min={2} max={16} displayValue={gamma.toFixed(2)} onValueChange={(v) => setG(Math.round(v))} />
+        <LabeledSlider label="How fast the flow concentrates, γ: its size is (T − t)^γ" value={g} min={2} max={16} displayValue={gamma.toFixed(2)} onValueChange={(v) => setG(Math.round(v))} />
         <LabeledSlider label="Zoom in on the point" value={level} min={0} max={12} displayValue={`radius ${fmt(r)}`} onValueChange={(v) => setLevel(Math.round(v))} />
         <div className="grid grid-cols-2 gap-3">
           <DemoStat value={fmt(here)} label="r⁻¹ ∬|∇u|² over the cylinder" tone={passes ? 'emerald' : 'rose'} />

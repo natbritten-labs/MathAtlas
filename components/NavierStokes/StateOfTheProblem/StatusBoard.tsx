@@ -26,7 +26,7 @@ export function StatusBoard() {
   if (!shown.length) callout = 'Nothing on this board matches both choices.';
   else if (open.length === 0) callout = `${plural(shown.length, 'entry', 'entries')} shown. ${shown.length === 1 ? 'It settles' : 'Together they settle'} none of the four Clay statements.`;
   else
-    callout = `${plural(shown.length, 'entry', 'entries')} shown. ${open.length === 1 ? 'One of them, if correct, settles a Clay statement' : `${open.length} of them, if correct, each settle a Clay statement`}, and by ${STATUS_DATE} ${open.length === 1 ? 'it had not been refereed' : 'none of those had been refereed'}.`;
+    callout = `${plural(shown.length, 'entry', 'entries')} shown. ${open.length === 1 ? 'One of them, if correct, settles Clay statements' : `${open.length} of them, if correct, each settle Clay statements`}, and by ${STATUS_DATE} ${open.length === 1 ? 'it had not been refereed' : 'none of those had been refereed'}.`;
 
   return (
     <DemoFrame>

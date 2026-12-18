@@ -247,7 +247,7 @@ export const CLAY_STATEMENTS: readonly ClayStatement[] = [
     domain: 'ℝ³',
     kind: 'existence and smoothness',
     force: 'No force: f ≡ 0.',
-    data: 'Any smooth, divergence-free u₀ whose derivatives all decay faster than any power of |x|.',
+    data: 'Any smooth, divergence-free u_0 whose derivatives all decay faster than any power of |x|.',
     asks: 'Show there is a smooth solution for all t ≥ 0 with bounded energy.',
   },
   {
@@ -256,7 +256,7 @@ export const CLAY_STATEMENTS: readonly ClayStatement[] = [
     domain: 'the torus ℝ³/ℤ³',
     kind: 'existence and smoothness',
     force: 'No force: f ≡ 0.',
-    data: 'Any smooth, divergence-free, periodic u₀.',
+    data: 'Any smooth, divergence-free, periodic u_0.',
     asks: 'Show there is a smooth periodic solution for all t ≥ 0.',
   },
   {
@@ -265,8 +265,8 @@ export const CLAY_STATEMENTS: readonly ClayStatement[] = [
     domain: 'ℝ³',
     kind: 'breakdown',
     force: 'A smooth force f, decaying in x and t, is allowed.',
-    data: 'Some smooth, rapidly decaying, divergence-free u₀.',
-    asks: 'Exhibit u₀ and f for which no smooth, finite-energy solution exists for all time.',
+    data: 'Some smooth, rapidly decaying, divergence-free u_0.',
+    asks: 'Exhibit u_0 and f for which no smooth, finite-energy solution exists for all time.',
   },
   {
     id: 'D',
@@ -274,8 +274,8 @@ export const CLAY_STATEMENTS: readonly ClayStatement[] = [
     domain: 'the torus ℝ³/ℤ³',
     kind: 'breakdown',
     force: 'A smooth periodic force f, decaying in t, is allowed.',
-    data: 'Some smooth, divergence-free, periodic u₀.',
-    asks: 'Exhibit u₀ and f for which no smooth periodic solution exists for all time.',
+    data: 'Some smooth, divergence-free, periodic u_0.',
+    asks: 'Exhibit u_0 and f for which no smooth periodic solution exists for all time.',
   },
 ];
 

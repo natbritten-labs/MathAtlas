@@ -40,7 +40,7 @@ export function WatchList({ grid = 64, until = 12 }: { grid?: number; until?: nu
   const measured = hist.map((d) => [d.t, value(quantity, d)] as [number, number]);
   const last = hist[hist.length - 1];
   const peak = Math.max(...measured.map((p) => p[1]));
-  const names: Record<Quantity, string> = { vorticity: 'largest |ω|', enstrophy: 'enstrophy ½⟨ω²⟩', bkm: '∫₀ᵗ max|ω| dt' };
+  const names: Record<Quantity, string> = { vorticity: 'largest |ω|', enstrophy: 'enstrophy ½⟨ω²⟩', bkm: '∫ max|ω| dt' };
 
   let callout = `After t = ${last.t.toFixed(1)} the ${names[quantity]} of the flow has reached at most ${fmt(peak)}, against ${fmt(first)} at the start. `;
   if (quantity === 'bkm')
@@ -56,7 +56,7 @@ export function WatchList({ grid = 64, until = 12 }: { grid?: number; until?: nu
           label={`The ${names[quantity]} of a running 2D flow against a model that blows up.`}
           series={[
             { points: measured, color: INK.flow, label: `flow: ${names[quantity]}` },
-            { points: model, color: INK.exact, dashed: true, label: 'model y′ ∝ y²' },
+            { points: model, color: INK.exact, dashed: true, label: 'model y′ = cy²' },
           ]}
           xDomain={[0, until]}
           yDomain={[0, Math.max(peak * 1.5, first * 4, 1e-9)]}
@@ -84,7 +84,7 @@ export function WatchList({ grid = 64, until = 12 }: { grid?: number; until?: nu
           value={quantity}
           onValueChange={setQuantity}
         />
-        <LabeledSlider label="Model growth rate y₀" value={y0Tenths} min={1} max={20} displayValue={y0.toFixed(1)} onValueChange={(v) => setY0Tenths(Math.round(v))} />
+        <LabeledSlider label="Model growth rate y_0" value={y0Tenths} min={1} max={20} displayValue={y0.toFixed(1)} onValueChange={(v) => setY0Tenths(Math.round(v))} />
         <div className="flex flex-wrap gap-2">
           <ActionButton primary onClick={() => setRunning((r) => !r)}>
             {running ? 'Pause' : 'Run'}
@@ -94,12 +94,12 @@ export function WatchList({ grid = 64, until = 12 }: { grid?: number; until?: nu
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={last.t.toFixed(2)} label="Time" />
           <DemoStat value={fmt(value(quantity, last))} label={`Now: ${names[quantity]}`} tone="amber" />
-          <DemoStat value={fmt(tBlow)} label="Model blow-up time 1/y₀" tone="rose" />
+          <DemoStat value={fmt(tBlow)} label="Model blow-up time 1/y_0" tone="rose" />
         </div>
         <DemoCallout>{callout}</DemoCallout>
         <DemoNote>
           The violet curve is measured on a {grid} × {grid} solver with ν = 0.002, sampled every 0.05 time units up to t = {until}. The dashed curve is the exact solution
-          of y′ = y₀y²/y(0), drawn from the same starting value: it shows what a finite-time breakdown looks like on a chart.
+          of y′ = y<sub>0</sub>y²/y(0), drawn from the same starting value: it shows what a finite-time breakdown looks like on a chart.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

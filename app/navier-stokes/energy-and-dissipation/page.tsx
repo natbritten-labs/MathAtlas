@@ -71,7 +71,7 @@ export default function EnergyPage() {
         </Prose>
         <DeepDive title="What is controlled for ever, and what is not" accentColor="violet">
           <p>
-            Integrate the energy identity in time with no force. For every T, ½‖u(T)‖² + ν∫₀ᵀ‖∇u‖² dt = ½‖u₀‖². Two facts follow in any dimension: the energy is bounded at
+            Integrate the energy identity in time with no force. For every T, ½‖u(T)‖² + ν∫<sub>0</sub><sup>T</sup>‖∇u‖² dt = ½‖u<sub>0</sub>‖². Two facts follow in any dimension: the energy is bounded at
             every moment, and the enstrophy has a finite integral over all time. The second allows the enstrophy to be huge, or infinite, at isolated moments, as long as
             they are brief.
           </p>

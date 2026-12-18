@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/components/shared/DemoControls';
+import { MathText } from '@/components/shared/MathText';
 import { CLAY_STATEMENTS, STATUS_DATE, STATUS_ENTRIES } from '@/lib/navier-stokes/status';
 
 /**
@@ -36,11 +37,15 @@ export function ClayStatements() {
           <dt className="text-muted-foreground">Where</dt>
           <dd>{st.domain}</dd>
           <dt className="text-muted-foreground">Starting velocity</dt>
-          <dd>{st.data}</dd>
+          <dd>
+            <MathText>{st.data}</MathText>
+          </dd>
           <dt className="text-muted-foreground">Force</dt>
           <dd>{st.force}</dd>
           <dt className="text-muted-foreground">To win</dt>
-          <dd>{st.asks}</dd>
+          <dd>
+            <MathText>{st.asks}</MathText>
+          </dd>
         </dl>
         <div>
           <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Bearing on ({st.id}), as of {STATUS_DATE}</p>

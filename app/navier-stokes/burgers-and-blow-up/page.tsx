@@ -34,12 +34,12 @@ export default function BurgersPage() {
         minHeight={900}
       >
         <Theorem name="Breaking time" accent="violet">
-          Let u₀ be smooth and periodic. The solution of <span className="whitespace-nowrap">∂u/∂t + u ∂u/∂x = 0</span> starting from u₀ is smooth until exactly{' '}
-          <span className="whitespace-nowrap">T* = 1/max(−u₀′)</span>, when its slope becomes infinite.
+          Let u<sub>0</sub> be smooth and periodic. The solution of <span className="whitespace-nowrap">∂u/∂t + u ∂u/∂x = 0</span> starting from u<sub>0</sub> is smooth until exactly{' '}
+          <span className="whitespace-nowrap">T* = 1/max(−u<sub>0</sub>′)</span>, when its slope becomes infinite.
         </Theorem>
         <Proof accent="violet">
-          Along a path moving with speed u the equation says du/dt = 0, so u keeps its value and the path is the straight line x = ξ + u₀(ξ)t. Differentiating
-          u(x, t) = u₀(ξ) gives the slope u₀′(ξ)/(1 + u₀′(ξ)t). The denominator first reaches zero at t = 1/max(−u₀′).
+          Along a path moving with speed u the equation says du/dt = 0, so u keeps its value and the path is the straight line x = ξ + u<sub>0</sub>(ξ)t. Differentiating
+          u(x, t) = u<sub>0</sub>(ξ) gives the slope u<sub>0</sub>′(ξ)/(1 + u<sub>0</sub>′(ξ)t). The denominator first reaches zero at t = 1/max(−u<sub>0</sub>′).
         </Proof>
         <Prose>
           The slope s of each point obeys ds/dt = −s², the same equation as the runaway growth in <LessonLink slug="the-problem" />. The velocity itself stays bounded: it is
@@ -84,7 +84,9 @@ export default function BurgersPage() {
 
       <Takeaways
         points={[
-          'Without viscosity, a Burgers wave with a falling part breaks at T* = 1/max(−u₀′).',
+          <>
+            Without viscosity, a Burgers wave with a falling part breaks at T* = 1/max(−u<sub>0</sub>′).
+          </>,
           'With ordinary viscosity it never breaks, because the largest velocity can only fall.',
           'Weaken the friction to νk²ᵅ and waves can break when α is below ½, but never when α is ½ or more.',
           'A computation that runs out of resolution looks like a blow-up. Only a proof can tell them apart.',

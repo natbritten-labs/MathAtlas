@@ -104,7 +104,7 @@ export default function NonUniquenessPage() {
         points={[
           'Weak solutions of some equations are wildly non-unique unless an extra condition, such as an energy rule, is added.',
           'Fast oscillations average to zero, but their squares do not. Convex integration uses this to build finite-energy solutions of Navier–Stokes that start from rest.',
-          'Leray–Hopf solutions are not unique when a force is allowed. Without a force there is a computer-assisted proof that has not been refereed.',
+          'Leray–Hopf solutions are not unique when a force is allowed. Without a force there is a computer-assisted proof, not refereed as of December 2026.',
           'While a solution stays smooth it is the only one.',
         ]}
         seeAlso={

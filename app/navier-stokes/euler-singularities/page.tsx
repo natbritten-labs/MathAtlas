@@ -49,13 +49,13 @@ export default function EulerSingularitiesPage() {
           ∂ω/∂t + a u ∂ω/∂x = ω ∂u/∂x, <span className="whitespace-nowrap">with ∂u/∂x = Hω</span>
         </Formula>
         <Theorem name="Constantin, Lax and Majda, 1985" accent="violet">
-          For a = 0 the solution is <span className="whitespace-nowrap">ω(x, t) = 4ω₀ / ((2 − t Hω₀)² + t² ω₀²).</span> It blows up if and only if there is a point where ω₀ = 0
-          and Hω₀ &gt; 0, and then at the time 2/max Hω₀ taken over such points.
+          For a = 0 the solution is <span className="whitespace-nowrap">ω(x, t) = 4ω<sub>0</sub> / ((2 − t Hω<sub>0</sub>)² + t² ω<sub>0</sub>²).</span> It blows up if and only if there is a point where ω<sub>0</sub> = 0
+          and Hω<sub>0</sub> &gt; 0, and then at the time 2/max Hω<sub>0</sub> taken over such points.
         </Theorem>
         <Proof accent="violet">
           The function z = Hω + iω is the boundary value of an analytic function, and the model is the imaginary part of <span className="whitespace-nowrap">dz/dt = z²/2</span>.
-          At each x this is an ordinary equation with the solution <span className="whitespace-nowrap">z = 2z₀/(2 − tz₀)</span>. Its imaginary part is the formula above, and it
-          becomes infinite only when tz₀ = 2, which needs z₀ to be real and positive.
+          At each x this is an ordinary equation with the solution <span className="whitespace-nowrap">z = 2z<sub>0</sub>/(2 − tz<sub>0</sub>)</span>. Its imaginary part is the formula above, and it
+          becomes infinite only when tz<sub>0</sub> = 2, which needs z<sub>0</sub> to be real and positive.
         </Proof>
         <Prose>
           H is the Hilbert transform, which shifts every wave by a quarter of its length (see <ModuleLink href="/fourier">Fourier Analysis</ModuleLink>). Salvatore De Gregorio
@@ -109,7 +109,7 @@ export default function EulerSingularitiesPage() {
           'In two dimensions Euler flows stay smooth for ever, though their gradients can grow as fast as a double exponential.',
           'Stretching on its own blows up, with an exact formula. Carrying the vorticity along can slow the blow-up or prevent it.',
           'Estimates of a singular time that agree on finer and finer grids are evidence. Turning them into a proof takes rigorous error bounds.',
-          'Blow-up for 3D Euler is a published theorem for slightly rough starts. For smooth ones there is a computer-assisted proof beside a wall, refereed in part, and without a wall two claims of 2026 that have not been refereed.',
+          'Blow-up for 3D Euler is a published theorem for slightly rough starts. For smooth ones there is a computer-assisted proof beside a wall, refereed in part, and without a wall two claims of 2026 that had not been refereed by December.',
         ]}
         seeAlso={
           <>

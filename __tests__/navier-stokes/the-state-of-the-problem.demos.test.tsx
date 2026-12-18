@@ -13,7 +13,7 @@ describe('The State of the Problem demos', () => {
   it('StatusBoard filters the record', () => {
     exerciseComponent(StatusBoard);
     const { container, unmount } = render(<StatusBoard />);
-    expect(container.textContent).toMatch(/2 of them, if correct, each settle a Clay statement/);
+    expect(container.textContent).toMatch(/2 of them, if correct, each settle Clay statements/);
     fireEvent.click(screen.getByRole('radio', { name: 'Proved and refereed' }));
     expect(container.textContent).toMatch(/settle none of the four/);
     expect(container.textContent).not.toMatch(/OpenAI/);

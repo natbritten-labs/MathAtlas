@@ -70,7 +70,7 @@ export function CylinderWake({ nx = 220, ny = 80 }: { nx?: number; ny?: number }
           label="Cross-stream velocity at the probe behind the cylinder."
           series={[{ points: signal, color: INK.highlight }]}
           xDomain={[(from * f.speed) / f.diameter, Math.max(1, now)]}
-          yDomain={[-1, 1]}
+          yDomain={[-1, 1.5]}
           height={150}
           xLabel="time, in units of D/U"
           yLabel="sideways velocity at the yellow probe"

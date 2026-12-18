@@ -34,8 +34,8 @@ export default function WeakSolutionsPage() {
         minHeight={760}
       >
         <Theorem name="Leray, 1934; Hopf, 1951" accent="violet">
-          For every divergence-free u₀ with finite energy there is a weak solution u of the Navier–Stokes equations on ℝ³ for all t ≥ 0, with{' '}
-          <span className="whitespace-nowrap">½‖u(t)‖² + ν∫₀ᵗ‖∇u‖² ds ≤ ½‖u₀‖².</span>
+          For every divergence-free u<sub>0</sub> with finite energy there is a weak solution u of the Navier–Stokes equations on ℝ³ for all t ≥ 0, with{' '}
+          <span className="whitespace-nowrap">½‖u(t)‖² + ν∫<sub>0</sub><sup>t</sup>‖∇u‖² ds ≤ ½‖u<sub>0</sub>‖².</span>
         </Theorem>
         <Prose>
           Note the “≤” where a smooth flow has “=”. Some energy might vanish in the limit without passing through viscosity. The theorem also says nothing about there being

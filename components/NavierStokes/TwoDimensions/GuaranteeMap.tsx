@@ -82,10 +82,10 @@ export function GuaranteeMap() {
                   </g>
                 ))}
                 <text x={(46 + w - 12) / 2} y={h - 6} textAnchor="middle" fontSize={12} fill={INK.text}>
-                  starting energy ‖u₀‖²
+                  starting energy ‖u(0)‖²
                 </text>
                 <text x={52} y={26} fontSize={12} fill={INK.text}>
-                  starting enstrophy ‖∇u₀‖²
+                  starting enstrophy ‖∇u(0)‖²
                 </text>
                 <circle cx={X(le / 10)} cy={Y(lz / 10)} r={7} fill={INK.highlight} stroke={INK.background} strokeWidth={2} />
               </g>
@@ -139,7 +139,7 @@ export function GuaranteeMap() {
         </div>
         <DemoCallout>{callout}</DemoCallout>
         <DemoNote>
-          Tap or drag on the map, or use the sliders. The constants in the theorems are set to 1, so the numbers show how the promises scale, ν³/(2Z₀²) and E₀²/(2ν⁵), and
+          Tap or drag on the map, or use the sliders. The constants in the theorems are set to 1, so the numbers show how the promises scale, ν³/(2Z<sub>0</sub>²) and E<sub>0</sub>²/(2ν⁵), and
           not their true values. The timeline has a logarithmic scale.
         </DemoNote>
       </DemoControls>

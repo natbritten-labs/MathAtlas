@@ -87,7 +87,7 @@ export const NAVIER_STOKES_PAGES: LessonInfo[] = [
     title: 'Burgers and Blow-Up',
     shortTitle: 'Burgers',
     description:
-      'Waves that steepen into shocks at exactly T* = 1/max(−u₀′), viscosity that stops them (checked against the exact Cole–Hopf solution), and the critical dissipation of fractal Burgers',
+      'Waves that steepen into shocks at a moment you can compute in advance, viscosity that stops them (checked against the exact Cole–Hopf solution), and the critical dissipation of fractal Burgers',
     demoCount: 3,
   },
   {

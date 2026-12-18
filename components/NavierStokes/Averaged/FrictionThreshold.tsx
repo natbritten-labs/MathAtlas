@@ -65,10 +65,11 @@ export function FrictionThreshold({ lengths = LENGTHS as readonly number[] }: { 
           label="Share of energy that crosses every scale, against the degree of friction alpha, for each ladder length."
           series={sweeps.map((s, i) => ({ points: s.done.map((p) => [p[0], Math.max(p[1], 1e-4)] as [number, number]), color: seriesColour(i), dots: true, width: s.n === chosen.n ? 3 : 1.5, label: `${s.n} scales` }))}
           logY
-          xDomain={[0.08, 0.6]}
+          // The middle lies just left of 1/3, which puts the first label on that side of its line.
+          xDomain={[0.08, 0.585]}
           yDomain={[1e-4, 300]}
           markers={[
-            { x: 1 / 3, color: INK.dissipation, label: '← blow-up proved' },
+            { x: 1 / 3, color: INK.dissipation, label: 'blow-up proved' },
             { x: 0.4, color: INK.exact },
           ]}
           height={(w) => Math.min(340, Math.max(260, w * 0.5))}

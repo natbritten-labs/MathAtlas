@@ -143,11 +143,11 @@ export function Characteristics() {
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={fmt(t)} label="Time" />
           <DemoStat value={folded ? '∞' : fmt(slope)} label="Steepest slope" tone="amber" />
-          <DemoStat value={flat ? 'never' : fmt(shock.time)} label="Breaking time T* = 1/max(−u₀′)" tone="rose" />
+          <DemoStat value={flat ? 'never' : fmt(shock.time)} label="Breaking time T* = 1/max(−u_{0}′)" tone="rose" />
         </div>
         <DemoCallout>{callout}</DemoCallout>
         <DemoNote>
-          The wave is drawn exactly, by moving each starting point ξ to ξ + u₀(ξ)t. Parts of the wave above zero move right and parts below move left; the picture
+          The wave is drawn exactly, by moving each starting point ξ to ξ + u<sub>0</sub>(ξ)t. Parts of the wave above zero move right and parts below move left; the picture
           repeats every 2π.
         </DemoNote>
       </DemoControls>

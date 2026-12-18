@@ -21,7 +21,7 @@ export default function PartialRegularityPage() {
     <NavierStokesPageLayout slug="partial-regularity">
       <PageHeader title="Partial Regularity" theme="violet">
         <p>
-          Nobody can prove that singularities never happen, but it is possible to prove that they are rare. Vladimir Scheffer began this programme in the 1970s, and in
+          Nobody has proved that singularities never happen, but it is possible to prove that they are rare. Vladimir Scheffer began this programme in the 1970s, and in
           1982 Luis Caffarelli, Robert Kohn and Louis Nirenberg proved the strongest result of its kind: the singular points in space and time could not fill even a short
           curve. Together with a criterion for when breakdown can happen at all, this says a good deal about what a singularity would have to look like.
         </p>
@@ -87,7 +87,7 @@ export default function PartialRegularityPage() {
         points={[
           'Parabolic boxes, r wide and r² long, are the fair way to measure sets in space-time for these equations.',
           'The singular set of a suitable weak solution has zero one-dimensional parabolic measure. No singularity can persist in time.',
-          'A smooth flow can break down at T only if ∫₀ᵀ max|ω| dt is infinite.',
+          'A smooth flow can break down at T only if the integral of max|ω| from 0 to T is infinite.',
           'A point is smooth if the dissipation nearby, divided by the radius, is small at small scales.',
         ]}
         seeAlso={

@@ -103,7 +103,7 @@ export function CriticalityCalculator() {
                     <g key={r.label}>
                       <line x1={x(0)} x2={x(r.e)} y1={y} y2={y} stroke={c} strokeWidth={3} />
                       <circle cx={x(r.e)} cy={y} r={5} fill={c} />
-                      <text x={r.e > 1.2 ? x(r.e) - 10 : r.e < 0 ? 12 : x(r.e) + 10} y={r.e > 1.2 || r.e < 0 ? y - 8 : y + 4} textAnchor={r.e > 1.2 ? 'end' : 'start'} fontSize={11.5} fill={INK.text}>
+                      <text x={r.e > 1.2 ? x(r.e) - 10 : x(Math.max(0, r.e)) + 10} y={r.e > 1.2 ? y - 8 : y + 4} textAnchor={r.e > 1.2 ? 'end' : 'start'} fontSize={11.5} fill={INK.text}>
                         {r.label}
                       </text>
                     </g>

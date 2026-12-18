@@ -131,7 +131,7 @@ export function VorticityCarried({ grid, until = 12 }: { grid?: number; until?: 
   const grad = flow.maxVorticityGradient();
   let callout = viscous
     ? `With viscosity on, neighbouring fluid shares its spin: the ${NAMES[chosen]} drop began with vorticity ${fmt(w0)} and now has ${fmt(wNow)}. The largest vorticity anywhere has gone from ${fmt(first.maxVorticity)} to ${fmt(d.maxVorticity)}. It can fall, never rise.`
-    : `Without viscosity the ${NAMES[chosen]} drop keeps its vorticity wherever the flow takes it: ${fmt(w0)} when you dropped it, ${fmt(wNow)} now. The same is true of every drop, so the largest vorticity, ${fmt(d.maxVorticity)}, can never grow.`;
+    : `Without viscosity the ${NAMES[chosen]} drop keeps its vorticity wherever the flow takes it: ${fmt(w0)} when you dropped it, ${fmt(wNow)} now. The same is true of every drop, so the largest vorticity, ${fmt(d.maxVorticity)}, can never grow. Any change in the last digit is the grid’s doing.`;
   if (sim.stopped)
     callout += ' The run has stopped here because the layers of spin have become as thin as the grid can hold. Start again, or switch viscosity on and then start again to go further.';
 
