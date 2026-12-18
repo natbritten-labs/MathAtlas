@@ -13,7 +13,8 @@ import { useStepper } from '../shared/useStepper';
  */
 
 const SHELLS = 20;
-const UNTIL = 3.2;
+/** Long enough for the slowest setting (λ = 1.5 with the most friction) to reach the last scale. */
+const UNTIL = 4.2;
 const NUS = [0, 0.01, 0.02, 0.05, 0.1];
 const ALPHA = 0.2;
 const MAX_STEPS = 260_000;
@@ -84,7 +85,7 @@ export function DyadicCascade({ shells = SHELLS, pace = 0.35 }: { shells?: numbe
             ...(Number.isFinite(limit) && reached > 8 ? [{ points: [[0, limit], [shells - 1, limit]] as [number, number][], color: INK.dissipation, dashed: true, label: `limit, t = ${fmt(limit)}` }] : []),
           ]}
           xDomain={[0, shells - 1]}
-          yDomain={[0, 3]}
+          yDomain={[0, Math.max(3, Number.isFinite(limit) ? Math.min(UNTIL, limit * 1.1) : 0)]}
           height={270}
           xLabel="scale n"
         />
@@ -105,8 +106,8 @@ export function DyadicCascade({ shells = SHELLS, pace = 0.35 }: { shells?: numbe
         </div>
         <DemoCallout>{callout}</DemoCallout>
         <DemoNote>
-          Arrival means reaching a tenth of the height of the settled profile. The bottom scale swallows whatever reaches it, in place of the endless smaller scales a computer
-          cannot hold. Friction here acts as νλ<sup>0.4n</sup>, weaker than in a real fluid.
+          Arrival means reaching a tenth of the height of the settled profile. The bottom scale is not computed: it is held at its settled height beside its neighbour, in place of the
+          endless smaller scales a computer cannot hold, and the energy that enters it counts as gone. Friction here acts as νλ<sup>0.4n</sup>, weaker than in a real fluid.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

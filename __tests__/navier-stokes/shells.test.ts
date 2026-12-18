@@ -67,6 +67,24 @@ describe('dyadic model', () => {
     expect(d.energy() + d.escaped).toBeCloseTo(0.5, 6);
   });
 
+  it('settles on the profile aₙ ∝ λ^(−n/3) right down to the last scales, with no wiggle', () => {
+    for (const nu of [0, 0.05]) {
+      const d = new Dyadic({ shells: 20, nu, alpha: 0.2 });
+      d.advance(3.2, 400_000);
+      expect(d.t).toBeCloseTo(3.2, 9);
+      for (let n = 10; n < 19; n++) expect(Math.abs((d.a[n + 1] / d.a[n]) * 2 ** (1 / 3) - 1)).toBeLessThan(0.006);
+    }
+  });
+
+  it('reaches the last scale within the time the demo runs, at every setting the sliders allow', () => {
+    for (const lambda of [1.5, 1.7, 2, 2.5]) {
+      const d = new Dyadic({ shells: 20, lambda, nu: 0.1, alpha: 0.2 });
+      d.advance(4.2, 120_000);
+      expect(d.arrival[19]).toBeLessThan(4);
+      expect(d.escaped).toBeGreaterThan(5e-7);
+    }
+  });
+
   it('strong dissipation (α = 1) stops the cascade; weak dissipation (α = 0.25) does not', () => {
     const strong = new Dyadic({ shells: 24, nu: 0.01, alpha: 1 });
     strong.advance(4);

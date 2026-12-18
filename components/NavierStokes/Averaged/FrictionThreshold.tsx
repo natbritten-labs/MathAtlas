@@ -55,7 +55,7 @@ export function FrictionThreshold({ lengths = LENGTHS as readonly number[] }: { 
   const callout = !complete
     ? `Trying α = ${(last ? last[0] + 0.04 : ALPHAS[0]).toFixed(2)} on a ladder of ${chosen.n} scales.`
     : `With ν = ${nu}, energy got through for α up to about ${leak.length ? leak[leak.length - 1][0].toFixed(2) : '0.1'}: ${fmt(low?.[1] ?? 0, 2)}% at α = 0.10 and ${(mid?.[1] ?? 0) < 0.01 ? 'under 0.01' : fmt(mid?.[1] ?? 0, 2)}% at α = 0.42. ${
-        leak.length && leak[leak.length - 1][0] > 0.34 ? 'Past 1/3 the little that leaks is the short ladder’s fault: compare the lengths, and the longer ones leak less.' : 'Thinner fluids leak closer to the threshold.'
+        leak.length && leak[leak.length - 1][0] > 0.34 ? 'Past 1/3 what leaks is the short ladder’s fault: compare the lengths, and the longer ones leak less.' : 'Thinner fluids leak closer to the threshold.'
       }`;
 
   return (

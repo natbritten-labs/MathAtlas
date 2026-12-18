@@ -272,8 +272,11 @@ export class Dyadic {
   /** Energy dissipated so far by viscosity. */
   dissipated = 0;
   /**
-   * Energy that has passed beyond the last shell tracked. The last shell absorbs whatever reaches
-   * it, standing in for the infinitely many smaller scales a finite computer cannot hold.
+   * Energy that has passed beyond the shells tracked. The last shell is not evolved: it is held at
+   * the height the settled cascade profile aₙ ∝ λ^{−n/3} gives it beside its neighbour, standing in
+   * for the infinitely many smaller scales a finite computer cannot hold. What flows into it has
+   * left the ladder, so it is not counted in the energy. (Emptying the last shell at every step
+   * instead starves its neighbour, and the error alternates in sign a few shells up the ladder.)
    */
   escaped = 0;
   /**
@@ -303,9 +306,15 @@ export class Dyadic {
     this.diss = Float64Array.from({ length: N }, (_, n) => this.nu * this.lambda ** (2 * this.alpha * n));
   }
 
+  /** Sets the last shell from its neighbour by the settled profile. */
+  private close(a: Float64Array): void {
+    const N = this.shells;
+    a[N - 1] = Math.max(0, a[N - 2]) * this.lambda ** (-1 / 3);
+  }
+
   energy(): number {
     let s = 0;
-    for (let n = 0; n < this.shells; n++) s += this.a[n] ** 2;
+    for (let n = 0; n + 1 < this.shells; n++) s += this.a[n] ** 2;
     return s / 2;
   }
 
@@ -321,17 +330,17 @@ export class Dyadic {
   }
 
   /** Rate at which energy passes from shell n to shell n + 1. */
-  flux(n: number): number {
+  flux(n: number, a: Float64Array = this.a): number {
     if (n < 0 || n + 1 >= this.shells) return 0;
-    const { a, obukhov: q } = this;
+    const q = this.obukhov;
     return this.lam[n] * a[n] * a[n + 1] * ((1 - q) * a[n] + q * a[n + 1]);
   }
 
   /** Step size: a fraction of the fastest transfer time. */
   stableDt(): number {
     let rate = 1e-12;
-    for (let n = 0; n < this.shells; n++) {
-      const next = n + 1 < this.shells ? this.a[n + 1] : 0;
+    for (let n = 0; n + 1 < this.shells; n++) {
+      const next = this.a[n + 1];
       const prev = n > 0 ? this.lam[n - 1] * Math.abs(this.a[n - 1]) : 0;
       rate = Math.max(rate, this.lam[n] * (Math.abs(this.a[n]) + Math.abs(next)) + prev);
     }
@@ -349,13 +358,21 @@ export class Dyadic {
     const s = new Float64Array(N);
     const half = Float64Array.from({ length: N }, (_, n) => Math.exp((-this.diss[n] * h) / 2));
     const before = this.energy();
+    this.close(a);
     this.nonlinear(a, k1);
+    let out = this.flux(N - 2, a);
     for (let n = 0; n < N; n++) s[n] = half[n] * (a[n] + (h / 2) * k1[n]);
+    this.close(s);
     this.nonlinear(s, k2);
+    out += 2 * this.flux(N - 2, s);
     for (let n = 0; n < N; n++) s[n] = half[n] * a[n] + (h / 2) * k2[n];
+    this.close(s);
     this.nonlinear(s, k3);
+    out += 2 * this.flux(N - 2, s);
     for (let n = 0; n < N; n++) s[n] = half[n] * half[n] * a[n] + h * half[n] * k3[n];
+    this.close(s);
     this.nonlinear(s, k4);
+    out += this.flux(N - 2, s);
     // Record the energy crossing each interface with the trapezoid rule over the step.
     const fluxBefore = Float64Array.from({ length: N }, (_, n) => this.flux(n));
     for (let n = 0; n < N; n++) {
@@ -363,15 +380,16 @@ export class Dyadic {
       const e = e2 * e2;
       a[n] = e * a[n] + (h / 6) * (e * k1[n] + 2 * e2 * (k2[n] + k3[n]) + k4[n]);
     }
+    this.close(a);
     for (let n = 0; n + 1 < N; n++) {
       this.crossed[n] += (h * (fluxBefore[n] + this.flux(n))) / 2;
     }
     this.t += h;
     for (let n = 0; n < N; n++) if (Number.isNaN(this.arrival[n]) && a[n] >= this.front[n]) this.arrival[n] = this.t;
-    const absorbed = (a[N - 1] * a[N - 1]) / 2;
-    a[N - 1] = 0;
+    const absorbed = (h * out) / 6;
     this.escaped += absorbed;
-    this.dissipated += Math.max(0, before - absorbed - this.energy());
+    // Without viscosity nothing is dissipated, and energy() + escaped checks the integration.
+    if (this.nu > 0) this.dissipated += Math.max(0, before - absorbed - this.energy());
     return h;
   }
 
@@ -388,7 +406,7 @@ export class Dyadic {
   /** H^s norm Σ λ^{2sn} aₙ², which blows up when energy reaches arbitrarily small scales. */
   sobolev(s: number): number {
     let sum = 0;
-    for (let n = 0; n < this.shells; n++) sum += this.lambda ** (2 * s * n) * this.a[n] ** 2;
+    for (let n = 0; n + 1 < this.shells; n++) sum += this.lambda ** (2 * s * n) * this.a[n] ** 2;
     return sum;
   }
 }
@@ -397,7 +415,7 @@ export class Dyadic {
  * The limit of an increasing sequence whose gaps shrink geometrically, such as the arrival times
  * tₙ of the cascade front: with gaps dₘ and ratio r = (dₘ/dₘ₋₄)^{1/4} (averaging over four gaps
  * smooths an even–odd wobble), the remaining gaps sum to dₘ r/(1 − r). Pass the times of the
- * shells that are free to evolve (the absorbing last shell arrives early). NaN while there are too
+ * shells that are free to evolve (the last shell only copies its neighbour). NaN while there are too
  * few terms or the gaps are not shrinking.
  */
 export function geometricLimit(seq: readonly number[]): number {
