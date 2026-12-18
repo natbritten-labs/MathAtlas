@@ -60,7 +60,7 @@ export default function StateOfTheProblemPage() {
             <strong>With a force.</strong> OpenAI published a 166-page proof on 8 September 2026 together with a version in the Lean proof assistant. Diego
             Córdoba and Luis Martínez-Zoroa had earlier made Euler flows break down under a force, and the paper acknowledges their priority there while describing its own
             construction as different. Zhen Lei and Xiao Ren have since rewritten the proof in two parts, claiming no original mathematics (arXiv:2609.35406, 2611.06869), and then
-            given a simplified proof of their own (arXiv:2611.41379). These are preprints too. Peter Constantin, Mihaela Ignatova and Vlad Vicol showed that a construction with
+            given a simplified proof of their own (arXiv:2611.41379). These are preprints too. Peter Constantin, Mihaela Ignatova and Vlad Vicol argue in a preprint that a construction with
             the same structure needs a force that is neither zero near the singular point nor analytic there (arXiv:2609.20803).
           </p>
           <p>
