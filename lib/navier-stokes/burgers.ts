@@ -433,3 +433,37 @@ export function weakResidual(
 export function jumpEntropyProduction(uL: number, uR: number, s: number): number {
   return -s * (uR * uR - uL * uL) / 2 + (uR ** 3 - uL ** 3) / 3;
 }
+
+/**
+ * Energy ∫₀^{2π} ½u² dx of the inviscid entropy solution of Burgers' equation that starts from
+ * u₀ = sin x. Before the shock (t ≤ 1) it is π/2. Afterwards a shock stands at x = π and swallows the
+ * characteristics that reach it: those from ξ* onward, where ξ* + t sin ξ* = π, and the energy is
+ *   2 ∫₀^{ξ*} ½ sin²ξ (1 + t cos ξ) dξ = (ξ* − ½ sin 2ξ*)/2 + (t/3) sin³ξ*.
+ * It falls at the rate Δ³/12, with Δ = 2 sin ξ* the jump, although there is no viscosity at all.
+ */
+export function sineShockEnergy(t: number): { energy: number; jump: number } {
+  if (t <= 1) return { energy: Math.PI / 2, jump: 0 };
+  let lo = Math.acos(-1 / t); // where ξ + t sin ξ is largest: the folded branch lies beyond it
+  let hi = 0;
+  // On (0, acos(−1/t)) the map ξ ↦ ξ + t sin ξ increases from 0 past π.
+  for (let i = 0; i < 80; i++) {
+    const mid = (lo + hi) / 2;
+    if (mid + t * Math.sin(mid) > Math.PI) lo = mid;
+    else hi = mid;
+  }
+  const xi = (lo + hi) / 2;
+  const s = Math.sin(xi);
+  return { energy: (xi - 0.5 * Math.sin(2 * xi)) / 2 + (t / 3) * s ** 3, jump: 2 * s };
+}
+
+/** Energy ∫₀^{2π} ½u² dx of the exact viscous solution from u₀ = sin x, by Cole–Hopf on a grid fine enough for the shock. */
+export function sineViscousEnergy(nu: number, t: number, points = 400): number {
+  const profile: Profile = { id: 'sine', label: 'sine', u: Math.sin, du: Math.cos };
+  // Cluster points at x = π, where the shock forms: x = π − π(1 − y)³ for y in [0, 1], by symmetry.
+  const ys = Array.from({ length: points }, (_, i) => (i + 0.5) / points);
+  const xs = ys.map((y) => Math.PI - Math.PI * (1 - y) ** 3);
+  const u = coleHopf(profile, nu, t, xs);
+  let s = 0;
+  for (let i = 0; i < points; i++) s += 0.5 * u[i] * u[i] * 3 * Math.PI * (1 - ys[i]) ** 2;
+  return (2 * s) / points;
+}

@@ -10,6 +10,8 @@ import {
   jumpEntropyProduction,
   riemannSolution,
   shockTime,
+  sineShockEnergy,
+  sineViscousEnergy,
   viscousShockSlope,
   weakResidual,
 } from '@/lib/navier-stokes/burgers';
@@ -129,5 +131,27 @@ describe('weak solutions of the Riemann problem', () => {
     expect(jumpEntropyProduction(1, 0, 0.5)).toBeCloseTo(-1 / 12, 12);
     expect(jumpEntropyProduction(-1, 1, 0)).toBeCloseTo(8 / 12, 12);
     for (const [l, r] of [[2, -1], [0.5, 0.1], [-3, 4]]) expect(jumpEntropyProduction(l, r, (l + r) / 2)).toBeCloseTo(-((l - r) ** 3) / 12, 10);
+  });
+});
+
+describe('dissipation as the viscosity goes to zero', () => {
+  it('the entropy solution from sin x loses energy at the rate Δ³/12 after the shock', () => {
+    expect(sineShockEnergy(0.7).energy).toBeCloseTo(Math.PI / 2, 12);
+    for (const t of [1.3, 2, 4]) {
+      const h = 1e-4;
+      const rate = (sineShockEnergy(t - h).energy - sineShockEnergy(t + h).energy) / (2 * h);
+      expect(rate).toBeCloseTo(sineShockEnergy(t).jump ** 3 / 12, 6);
+    }
+  });
+
+  it('the viscous solutions approach it: the energy lost does not go to zero with ν', () => {
+    expect(sineViscousEnergy(0.05, 0)).toBeCloseTo(Math.PI / 2, 4);
+    const limit = sineShockEnergy(2).energy;
+    const gaps = [0.05, 0.01, 0.002].map((nu) => Math.abs(sineViscousEnergy(nu, 2) - limit));
+    expect(gaps[1]).toBeLessThan(gaps[0]);
+    expect(gaps[2]).toBeLessThan(gaps[1]);
+    expect(gaps[2]).toBeLessThan(0.02);
+    // Before the shock the loss does vanish with ν.
+    expect(Math.PI / 2 - sineViscousEnergy(0.002, 0.5)).toBeLessThan(0.01);
   });
 });
