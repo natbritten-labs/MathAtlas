@@ -68,7 +68,7 @@ export function HatCheckDemo() {
                         <text x={ox + (i + 0.5) * step} y={46} fontSize={FONT.tick} fill={INK.background} textAnchor="middle">
                           {i + 1}
                         </text>
-                        <text x={ox + (i + 0.5) * step} y={10} fontSize={9} fill={INK.dim} textAnchor="middle">
+                        <text x={ox + (i + 0.5) * step} y={10} fontSize={10} fill={INK.dim} textAnchor="middle">
                           {h + 1}
                         </text>
                       </>
