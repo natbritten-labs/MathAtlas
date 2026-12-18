@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
+import { MathText } from '@/components/shared/MathText';
 import { DEFAULT_PARAMS, FAMILIES, getFamily, validParams, type FamilyId, type Params } from '@/lib/probability/distributions';
 import { mulberry32 } from '@/lib/probability/random';
 import { BarChart, ChartPanel, Legend, LineChart } from '../shared/charts';
@@ -128,7 +129,9 @@ export function FamilyExplorerDemo() {
       </ChartPanel>
       <DemoControls>
         <OptionGroup aria-label="Family" options={FAMILIES.map((f) => ({ value: f.id, label: f.name }))} value={id} onValueChange={setId} />
-        <p className="font-mono text-sm text-muted-foreground">{fam.formula}</p>
+        <p className="font-mono text-sm text-muted-foreground">
+          <MathText>{fam.formula}</MathText>
+        </p>
         <div className="grid gap-4 sm:grid-cols-2">
           {fam.params.map((s) => (
             <LabeledSlider

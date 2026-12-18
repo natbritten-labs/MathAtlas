@@ -96,8 +96,8 @@ export default function LawOfLargeNumbersPage() {
         </ClientOnly>
         <DeepDive title="Why averaging cannot tame a Cauchy" accentColor="amber">
           <p>
-            Write the characteristic function of a standard Cauchy draw: E[e^(itX)] = e^(−|t|). The average of n independent draws has characteristic function
-            (e^(−|t|/n))ⁿ = e^(−|t|), the same as one draw. So the average of a thousand Cauchy draws is exactly as spread out as a single one. A few enormous values,
+            Write the characteristic function of a standard Cauchy draw: E[e<sup>itX</sup>] = e<sup>−|t|</sup>. The average of n independent draws has characteristic function
+            (e<sup>−|t|/n</sup>)<sup>n</sup> = e<sup>−|t|</sup>, the same as one draw. So the average of a thousand Cauchy draws is exactly as spread out as a single one. A few enormous values,
             which the slowly falling tails make common, dominate any sum.
           </p>
           <p>

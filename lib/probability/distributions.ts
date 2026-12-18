@@ -150,7 +150,7 @@ export const FAMILIES: readonly Family[] = [
     variance: (q) => q.sigma * q.sigma,
     sample: (rng, q) => q.mu + q.sigma * randn(rng),
     range: (q) => [q.mu - 4 * q.sigma, q.mu + 4 * q.sigma],
-    formula: 'f(x) = e^−(x − μ)²/2σ² / (σ√(2π))',
+    formula: 'f(x) = e^(−(x − μ)²/2σ²) / (σ√(2π))',
   },
 ];
 

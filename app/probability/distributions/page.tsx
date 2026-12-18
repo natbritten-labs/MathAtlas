@@ -73,7 +73,7 @@ export default function DistributionsPage() {
           <BinomialPoissonDemo />
         </ClientOnly>
         <Theorem kind="Theorem" name="law of rare events" accent="amber">
-          If X has the Binomial(n, λ/n) distribution, then P(X = k) → e^−λ λᵏ / k! as n → ∞, for every k. More precisely, the two distributions differ by at most λ²/n on
+          If X has the Binomial(n, λ/n) distribution, then P(X = k) → e<sup>−λ</sup> λ<sup>k</sup> / k! as n → ∞, for every k. More precisely, the two distributions differ by at most λ²/n on
           any event.
         </Theorem>
         <DeepDive title="Poisson, and the soldiers who made him famous" accentColor="amber">
