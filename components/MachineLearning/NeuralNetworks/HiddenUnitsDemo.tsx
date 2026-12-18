@@ -91,7 +91,11 @@ export function HiddenUnitsDemo() {
     callout = (
       <>
         {units} hand-set units join the target&apos;s values at {units + 1} evenly spaced points with straight pieces. Each unit switches on at one knot and changes the slope there.
-        Mean squared error {mse.toExponential(1)}; {units < 30 ? 'add units and it falls roughly as 1/N², for any continuous target.' : 'every continuous function on an interval can be matched this way, to any accuracy.'}
+        Mean squared error {mse.toExponential(1)}; {truth === 'step'
+          ? 'a jump is not continuous, so a steep ramp between two knots has to stand in for it, and the error falls only slowly as units are added.'
+          : units < 30
+            ? 'for a smooth target the gaps shrink like 1/N², so the mean squared error falls like 1/N⁴: double the units and it drops about sixteenfold.'
+            : 'every continuous function on an interval can be matched this way, to any accuracy.'}
         {truth === 'step' ? ' The step is not continuous, so the error near the jump never vanishes: the steepest piece has slope N.' : ''}
       </>
     );
