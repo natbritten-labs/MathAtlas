@@ -126,7 +126,7 @@ export default function ManifoldHypothesisPage() {
         </TheoremProof>
         <DeepDive title="Real images, and what the hypothesis buys" accentColor="emerald">
           <p>
-            Phillip Pope and colleagues (ICLR 2021) estimated that ImageNet, whose images are 150,528 numbers each, has intrinsic dimension between 26 and 43, and that across
+            Phillip Pope and colleagues (ICLR 2021) estimated that ImageNet, whose images at the usual 224 × 224 pixels are 150,528 numbers each, has intrinsic dimension between 26 and 43, and that across
             datasets the number of training examples a classifier needs tracks the intrinsic dimension rather than the pixel count. That is the practical content of the manifold
             hypothesis: learning is hard in the dimension of the data&apos;s surface, not of its coordinates, which is how the{' '}
             <Link href="/machine-learning/nearest-neighbours-and-trees" className={LINK}>

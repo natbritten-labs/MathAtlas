@@ -1,4 +1,4 @@
-Not every learner has weights and a loss to slide down. The two oldest ideas in machine learning just look things up.
+Not every learner has weights and a loss to slide down. Two of the simplest ideas in machine learning answer a new case by looking at the examples most like it.
 
 In the first demo, the blue and orange points are the training data. To classify a new point, k nearest neighbours finds the k closest training points and takes a vote. The yellow square is a query point, with yellow lines to its neighbours. Tap anywhere to move it. Start with k equal to one. Every training point is its own nearest neighbour, so the training error is zero, but look at the little islands of colour around stray points. That's memorised noise, and the red line in the chart, the error on fresh points, is well above zero. Slide k up. The boundary smooths out and the fresh error falls, until k gets so large that the boundary cuts through the curve of the moons. The dashed amber line is leave-one-out error: classify each point using all the others. It finds a good k without any fresh data at all.
 

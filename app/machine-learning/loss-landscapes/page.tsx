@@ -92,7 +92,7 @@ export default function LossLandscapesPage() {
           <p>
             In real training the loss is an average over millions of examples, and computing its exact gradient at every step would be far too slow. Stochastic gradient descent
             estimates the gradient from a small random minibatch instead. The estimate is right on average and noisy in each step. The idea goes back to Herbert Robbins and Sutton
-            Monro&apos;s stochastic approximation (1951). The noise is not only a cost: it lets training escape saddle points and shallow basins, as the next demo shows.
+            Monro&apos;s stochastic approximation (1951). The noise is not only a cost: it lets training escape saddle points and shallow basins, as the basins demo below shows.
           </p>
         </DeepDive>
       </section>

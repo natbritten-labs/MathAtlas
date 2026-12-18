@@ -24,7 +24,7 @@ export default function NeuralNetworksPage() {
     <MachineLearningPageLayout slug="neural-networks">
       <PageHeader title="Neural Networks" theme="emerald">
         <p>
-          A neural network is a stack of simple functions: multiply by a matrix, add a vector, apply a fixed nonlinearity, repeat. Every model in this module so far needed its
+          A neural network is a stack of simple functions: multiply by a matrix, add a vector, apply a fixed nonlinearity, repeat. Linear models, logistic regression and kernel machines need their
           features chosen in advance. A network learns its own, and that one change is behind most of what machine learning has done since 2012.
         </p>
       </PageHeader>
@@ -61,7 +61,7 @@ export default function NeuralNetworksPage() {
             <sub>i</sub> the slope of the i-th piece,
           </p>
           <Formula>
-            g(x) = f(a) + m₀ ReLU(x − k₀) + Σ<sub>i≥1</sub> (m<sub>i</sub> − m<sub>i−1</sub>) ReLU(x − k<sub>i</sub>),
+            <span className="whitespace-nowrap">g(x) = f(a) + m₀ ReLU(x − k₀)</span> <span className="whitespace-nowrap">+ Σ<sub>i≥1</sub> (m<sub>i</sub> − m<sub>i−1</sub>) ReLU(x − k<sub>i</sub>),</span>
           </Formula>
           <p>since each term switches on at its knot and changes the slope by exactly the right amount. This is the &ldquo;Build it by hand&rdquo; network in the demo.</p>
         </TheoremProof>

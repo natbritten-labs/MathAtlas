@@ -24,8 +24,8 @@ export default function NearestNeighboursAndTreesPage() {
     <MachineLearningPageLayout slug="nearest-neighbours-and-trees">
       <PageHeader title="Nearest Neighbours and Trees" theme="emerald">
         <p>
-          Not every learner has weights and a loss to descend. The two oldest ideas in this module answer a new case by looking it up: find the most similar examples and copy
-          their answer, or ask a short series of yes-or-no questions about it. Both are still in daily use, and a forest of trees is often the strongest model there is for a
+          Not every learner has weights and a loss to descend. Two of the simplest ideas in machine learning answer a new case by looking it up: find the most similar examples and copy
+          their answer, or ask a short series of yes-or-no questions about it. Both are still in daily use, and ensembles of trees are often among the strongest models for a
           spreadsheet of data.
         </p>
       </PageHeader>

@@ -59,7 +59,7 @@ export default function LearningFromExamplesPage() {
           small:
         </Theorem>
         <Formula>
-          minimise L(θ) = (1/n) Σ<sub>i</sub> ℓ(f<sub>θ</sub>(x<sub>i</sub>), y<sub>i</sub>), for example ℓ(ŷ, y) = (ŷ − y)².
+          <span className="whitespace-nowrap">minimise L(θ) = (1/n) Σ<sub>i</sub> ℓ(f<sub>θ</sub>(x<sub>i</sub>), y<sub>i</sub>),</span> <span className="whitespace-nowrap">for example ℓ(ŷ, y) = (ŷ − y)².</span>
         </Formula>
       </section>
 
@@ -89,8 +89,8 @@ export default function LearningFromExamplesPage() {
         </p>
         <DeepDive title="Why “learning” and not just “fitting”?" accentColor="emerald">
           <p>
-            Fitting a line to data by least squares goes back to Adrien-Marie Legendre (1805) and Carl Friedrich Gauss (1809). The phrase &ldquo;machine learning&rdquo; comes
-            from Arthur Samuel, whose 1959 paper &ldquo;Some Studies in Machine Learning Using the Game of Checkers&rdquo; described a program that improved its play by adjusting
+            Fitting a line to data by least squares goes back to Adrien-Marie Legendre (1805) and Carl Friedrich Gauss (1809). The phrase &ldquo;machine learning&rdquo; is usually
+            credited to Arthur Samuel, whose 1959 paper &ldquo;Some Studies in Machine Learning Using the Game of Checkers&rdquo; described a program that improved its play by adjusting
             the weights of a scoring function from experience. The mathematics was the same; what changed was the scale and the purpose. Statistics usually fits a small model
             to understand the process that made the data. Machine learning usually fits a large model to predict well on new cases, and is content to treat it as a black box if it
             does.
