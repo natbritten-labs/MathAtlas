@@ -85,10 +85,15 @@ export function SkyDemo() {
       off.getContext('2d')?.putImageData(img, 0, 0);
       ctx.imageSmoothingEnabled = true;
       ctx.drawImage(off, 0, 0, width, ph);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, width, ph);
+      ctx.clip();
       disc(ctx, width / 2, ph * (1 - alt / 90), 11, sun);
       ctx.strokeStyle = 'rgba(255,255,255,0.7)';
       ctx.lineWidth = 1;
       ctx.stroke();
+      ctx.restore();
       ctx.fillStyle = '#05070c';
       ctx.fillRect(0, ph - 2, width, 6);
       label(ctx, 'straight up', 8, 12, '#ffffff');
@@ -135,7 +140,7 @@ export function SkyDemo() {
         <DemoCallout>
           {alt < 4 ? (
             <>
-              The light now crosses {fmt(m, 0)} times as much air as at noon overhead. Almost all the blue has been scattered out of the beam along the way, over somebody else’s head, and what reaches you directly is {alt < 2 ? 'red' : 'orange'}.
+              The light now crosses {fmt(m, 0)} times as much air as at noon overhead. Almost all the blue has been scattered out of the beam along the way, over somebody else’s head, and what reaches you directly is {alt < 2 ? 'orange and red' : 'orange'}.
             </>
           ) : alt < 20 ? (
             <>As the Sun sinks its light crosses more air and loses more blue, so it yellows. Near the horizon the sky is paler, because there you look through so much air that even red has been scattered.</>
