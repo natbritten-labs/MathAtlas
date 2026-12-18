@@ -189,6 +189,15 @@ describe('union–find', () => {
     expect(runOps(5000, rnd, 'rank', 'full').hops).toBeLessThan(3 * 20_000);
   });
 
+  it('builds the deepest trees rank allows from a tournament', () => {
+    const ops = tournamentOps(1024);
+    const plain = runOps(1024, ops, 'rank', 'none');
+    expect(plain.maxDepth).toBe(10);
+    // Depths in a binomial tree are the numbers of 1 bits, which total n log₂(n) / 2.
+    expect(plain.hops).toBe(1024 * 5);
+    expect(runOps(1024, ops, 'rank', 'full').hops).toBeLessThan(2 * 1024);
+  });
+
   it('evaluates Ackermann and its inverse', () => {
     expect([0, 1, 2, 3].map((m) => ackermann(m, m))).toEqual([1, 3, 7, 61]);
     expect(ackermann(4, 0)).toBe(13);
