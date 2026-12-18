@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { seededRng, shuffled } from '@/lib/algorithms/core/random';
 import { balancedOrder, traverse, build, height, inOrder, insert, insertFast, isAvl, isLlrb, isSearchTree, layout, remove, search, size, blackHeightOf, type TreeKind, type TreeNode } from '@/lib/data-structures/trees';
 import { createSkipList, skipDelete, skipInsert, skipSearch, topLevel } from '@/lib/data-structures/skip-list';
-import { bHeight, bHeightBounds, bInsert, bKeys, bSearch, bTreeViolations, buildBTree, createBTree } from '@/lib/data-structures/b-tree';
+import { bDelete, bHeight, bHeightBounds, bInsert, bKeys, bSearch, bTreeViolations, buildBTree, createBTree } from '@/lib/data-structures/b-tree';
 import { buildByPushes, heapPop, heapPush, heapify, heapsort, isMinHeap } from '@/lib/data-structures/heap';
 
 const canon = (n: TreeNode | null): string => (n ? `(${canon(n.left)} ${n.key}${n.red ? 'r' : ''}:${n.height} ${canon(n.right)})` : '.');
@@ -169,6 +169,46 @@ describe('B-trees', () => {
       expect(bHeight(tree)).toBeLessThanOrEqual(max);
       expect(bSearch(tree, 1797).nodesRead).toBe(bHeight(tree));
     });
+
+  for (const t of [2, 3, 5])
+    it(`minimum degree ${t}: agrees with a Set and keeps every rule through random inserts and deletes`, () => {
+      let tree = createBTree(t);
+      const ref = new Set<number>();
+      const rng = seededRng(t * 31);
+      for (let i = 0; i < 3000; i++) {
+        const k = Math.floor(rng() * 250);
+        const record = i % 5 === 0;
+        // Alternate growing and shrinking spells, so the tree gains and loses levels.
+        if (rng() < (Math.floor(i / 500) % 2 ? 0.25 : 0.75)) {
+          tree = bInsert(tree, k, record).tree;
+          ref.add(k);
+        } else {
+          const old = record ? bKeys(tree.root) : null;
+          const r = bDelete(tree, k, record);
+          if (old) expect(bKeys(tree.root)).toEqual(old);
+          expect(r.deleted).toBe(ref.has(k));
+          tree = r.tree;
+          ref.delete(k);
+        }
+        expect(bTreeViolations(tree)).toEqual([]);
+        expect(bKeys(tree.root)).toEqual([...ref].sort((a, b) => a - b));
+      }
+      for (const k of [...ref]) tree = bDelete(tree, k, false).tree;
+      expect(bKeys(tree.root)).toEqual([]);
+      expect(bHeight(tree)).toBe(1);
+    });
+
+  it('bounds the height exactly, with no rounding at whole powers', () => {
+    for (const t of [2, 3, 10, 100])
+      for (let h = 1; h <= 4; h++) {
+        const fullest = (2 * t) ** h - 1;
+        const emptiest = 2 * t ** h - 1;
+        expect(bHeightBounds(fullest, t).min).toBe(h);
+        expect(bHeightBounds(fullest + 1, t).min).toBe(h + 1);
+        expect(bHeightBounds(emptiest - 1, t).max).toBe(h);
+        expect(bHeightBounds(emptiest, t).max).toBe(h + 1);
+      }
+  });
 
   it('grows only at the root, and holds a million keys in few levels', () => {
     const r = bInsert(buildBTree(2, [1, 2, 3]), 4);

@@ -3,6 +3,8 @@
  * block, so a search reads few blocks. With minimum degree t, every node but the root holds between
  * t − 1 and 2t − 1 keys, and all leaves are at the same depth. Insertion follows Cormen et al.: on the
  * way down, split any full node before entering it, so there is always room for the key at the leaf.
+ * Deletion mirrors it: before entering a node with the fewest keys allowed, give it one from a
+ * sibling, or merge it with a sibling, so a key can always be spared at the leaf.
  */
 
 export interface BNode {
@@ -20,7 +22,7 @@ export interface BFrame {
   /** The node being worked on, as the path of child indices from the root. */
   path: number[];
   note: string;
-  kind: 'visit' | 'split' | 'insert' | 'found' | 'missing' | 'done';
+  kind: 'visit' | 'split' | 'insert' | 'found' | 'missing' | 'borrow' | 'merge' | 'replace' | 'delete';
 }
 
 const leaf = (n: BNode) => n.children.length === 0;
@@ -164,6 +166,90 @@ export function bInsert(tree: BTree, key: number, record = true): { tree: BTree;
   return { tree: out, frames, splits, inserted: true };
 }
 
+/** Delete a key, returning the new tree and frames of each repair. With record off, the tree is changed in place. */
+export function bDelete(tree: BTree, key: number, record = true): { tree: BTree; frames: BFrame[]; merges: number; borrows: number; deleted: boolean } {
+  const frames: BFrame[] = [];
+  if (!bSearch(tree, key).found) {
+    if (record) frames.push({ root: tree.root, path: [], note: `${key} is not in the tree.`, kind: 'missing' });
+    return { tree, frames, merges: 0, borrows: 0, deleted: false };
+  }
+  const t = tree.t;
+  const out: BTree = { t, root: record ? cloneNode(tree.root) : tree.root };
+  const snap = (path: number[], note: string, kind: BFrame['kind']) => {
+    if (record && frames.length < 400) frames.push({ root: cloneNode(out.root), path: path.slice(), note, kind });
+  };
+  let merges = 0;
+  let borrows = 0;
+  let n = out.root;
+  let k = key;
+  let path: number[] = [];
+  /** Join children i and i + 1 of n around the key between them, and step into the result. */
+  const mergeInto = (i: number) => {
+    const y = n.children[i];
+    const z = n.children[i + 1];
+    const sep = n.keys[i];
+    y.keys.push(sep, ...z.keys);
+    y.children.push(...z.children);
+    n.keys.splice(i, 1);
+    n.children.splice(i + 1, 1);
+    merges++;
+    const emptied = n === out.root && n.keys.length === 0;
+    if (emptied) out.root = y;
+    path = emptied ? [] : [...path, i];
+    snap(path, `Two siblings hold only ${t - 1} key${t === 2 ? '' : 's'} each: merge them around ${sep} from the parent.${emptied ? ' That emptied the root, so the tree loses a level.' : ''}`, 'merge');
+    n = y;
+  };
+  for (;;) {
+    let i = 0;
+    while (i < n.keys.length && k > n.keys[i]) i++;
+    const here = i < n.keys.length && n.keys[i] === k;
+    if (leaf(n)) {
+      n.keys.splice(i, 1);
+      snap(path, `Remove ${k} from the leaf, which can spare it.`, 'delete');
+      return { tree: out, frames, merges, borrows, deleted: true };
+    }
+    if (here) {
+      // Replace an inner key by its neighbour in sorted order, from whichever child can spare one.
+      const before = n.children[i].keys.length >= t;
+      if (before || n.children[i + 1].keys.length >= t) {
+        let m = n.children[before ? i : i + 1];
+        while (!leaf(m)) m = m.children[before ? m.children.length - 1 : 0];
+        const swap = m.keys[before ? m.keys.length - 1 : 0];
+        n.keys[i] = swap;
+        snap(path, `${k} is not in a leaf: ${swap}, the next key ${before ? 'below' : 'above'} it, takes its place. Now delete the old ${swap}.`, 'replace');
+        k = swap;
+        path = [...path, before ? i : i + 1];
+        n = n.children[before ? i : i + 1];
+      } else mergeInto(i);
+      continue;
+    }
+    const c = n.children[i];
+    if (c.keys.length >= t) {
+      path = [...path, i];
+      n = c;
+      continue;
+    }
+    const left = i > 0 ? n.children[i - 1] : null;
+    const right = i < n.keys.length ? n.children[i + 1] : null;
+    if (left && left.keys.length >= t) {
+      c.keys.unshift(n.keys[i - 1]);
+      n.keys[i - 1] = left.keys.pop()!;
+      if (!leaf(left)) c.children.unshift(left.children.pop()!);
+    } else if (right && right.keys.length >= t) {
+      c.keys.push(n.keys[i]);
+      n.keys[i] = right.keys.shift()!;
+      if (!leaf(right)) c.children.push(right.children.shift()!);
+    } else {
+      mergeInto(right ? i : i - 1);
+      continue;
+    }
+    borrows++;
+    path = [...path, i];
+    snap(path, `The child to enter has no key to spare, so it borrows one: a key comes down from the parent, and a sibling’s moves up to replace it.`, 'borrow');
+    n = c;
+  }
+}
+
 /** Build a B-tree of minimum degree t from keys, without recording. */
 export function buildBTree(t: number, keys: readonly number[]): BTree {
   let tree = createBTree(t);
@@ -174,7 +260,11 @@ export function buildBTree(t: number, keys: readonly number[]): BTree {
 /** The fewest and most levels a B-tree of minimum degree t holding n keys can have. */
 export function bHeightBounds(n: number, t: number): { min: number; max: number } {
   if (n < 1) return { min: 1, max: 1 };
-  const min = Math.max(1, Math.ceil(Math.log(n + 1) / Math.log(2 * t)));
-  const max = 1 + Math.floor(Math.log((n + 1) / 2) / Math.log(t));
+  // Whole-number arithmetic: logarithms round exact powers the wrong way. A tree of h levels holds
+  // at most (2t)ʰ − 1 keys and at least 2tʰ⁻¹ − 1.
+  let min = 1;
+  for (let full = 2 * t; full - 1 < n; full *= 2 * t) min++;
+  let max = 1;
+  for (let thin = 2 * t; thin - 1 <= n; thin *= t) max++;
   return { min, max };
 }

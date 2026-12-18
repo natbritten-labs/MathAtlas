@@ -6,7 +6,7 @@ import { TextField } from '@/components/Algorithms/shared/TextField';
 import { StepControls } from '@/components/Algorithms/shared/StepControls';
 import { useStepper } from '@/components/Algorithms/shared/useStepper';
 import { seededRng } from '@/lib/algorithms/core/random';
-import { bHeight, bHeightBounds, bInsert, bKeys, bNodeCount, bSearch, buildBTree, createBTree, type BFrame, type BNode, type BTree } from '@/lib/data-structures/b-tree';
+import { bDelete, bHeight, bHeightBounds, bInsert, bKeys, bNodeCount, bSearch, buildBTree, createBTree, type BFrame, type BNode, type BTree } from '@/lib/data-structures/b-tree';
 import { INK } from '../shared/palette';
 import { parseWhole } from '../shared/parse';
 
@@ -46,14 +46,15 @@ function place(root: BNode): { placed: Placed; width: number; height: number } {
 
 /**
  * A B-tree of minimum degree t: every node but the root holds t − 1 to 2t − 1 keys. Insert keys
- * and step through the splits; search to count the nodes (disk blocks) read.
+ * and step through the splits, delete them and step through the merges, or search to count the
+ * nodes (disk blocks) read.
  */
 export function BTreeDemo() {
   const [t, setT] = useState(2);
   const [tree, setTree] = useState<BTree>(() => buildBTree(2, [20, 40, 10, 30, 50, 60, 70, 15, 25]));
   const [frames, setFrames] = useState<BFrame[] | null>(null);
   const [before, setBefore] = useState<BTree | null>(null);
-  const [info, setInfo] = useState<{ op: string; splits?: number; reads?: number; found?: boolean } | null>(null);
+  const [info, setInfo] = useState<{ op: string; splits?: number; merges?: number; borrows?: number; reads?: number; found?: boolean } | null>(null);
   const [keyText, setKeyText] = useState('35');
   const [seed, setSeed] = useState(1);
   const key = parseWhole(keyText, 0, 999);
@@ -69,7 +70,14 @@ export function BTreeDemo() {
     const r = bInsert(tree, x);
     setBefore(tree);
     setFrames(r.frames);
-    setInfo({ op: 'insert', splits: r.splits });
+    setInfo({ op: 'insert', splits: r.splits, found: !r.inserted });
+    setTree(r.tree);
+  };
+  const deleteKey = (x: number) => {
+    const r = bDelete(tree, x);
+    setBefore(tree);
+    setFrames(r.frames);
+    setInfo({ op: 'delete', merges: r.merges, borrows: r.borrows, found: r.deleted });
     setTree(r.tree);
   };
   const doSearch = () => {
@@ -101,7 +109,7 @@ export function BTreeDemo() {
         {p.children.map((c, i) => (
           <line key={`e${i}`} x1={p.x + i * CELL} y1={p.y + 22} x2={c.x + c.w / 2} y2={c.y} stroke={INK.axis} strokeWidth={1.2} />
         ))}
-        <rect x={p.x} y={p.y} width={p.w} height={22} rx={4} fill={active ? (frame?.kind === 'split' ? INK.moving : frame?.kind === 'found' || frame?.kind === 'insert' ? INK.done : INK.current) : INK.item} stroke={INK.background} />
+        <rect x={p.x} y={p.y} width={p.w} height={22} rx={4} fill={active ? (frame && ['split', 'merge', 'borrow', 'replace'].includes(frame.kind) ? INK.moving : frame?.kind === 'found' || frame?.kind === 'insert' ? INK.done : INK.current) : INK.item} stroke={INK.background} />
         {p.node.keys.map((key, i) => (
           <g key={i}>
             {i > 0 && <line x1={p.x + i * CELL} y1={p.y} x2={p.x + i * CELL} y2={p.y + 22} stroke={INK.background} strokeOpacity={0.5} />}
@@ -116,11 +124,18 @@ export function BTreeDemo() {
   };
   const bounds = bHeightBounds(1_000_000, 100);
   let callout: string;
-  if (frame) callout = frame.note;
+  if (frame && !stepper.finished) callout = frame.note;
+  else if (info?.op === 'insert' && stepper.finished && info.found) callout = 'That key is already in the tree, so it is not stored twice.';
   else if (info?.op === 'insert' && stepper.finished) callout = `Inserted with ${info.splits} split${info.splits === 1 ? '' : 's'}. ${info.splits ? 'A split moves one key up and makes room; only splitting the root makes the tree taller, so all leaves stay at the same depth.' : 'The leaf had room, so nothing else changed.'}`;
+  else if (info?.op === 'delete' && stepper.finished)
+    callout = !info.found
+      ? `${frames?.[0]?.note ?? ''} Nothing changed.`
+      : info.merges || info.borrows
+        ? `Deleted with ${info.merges} merge${info.merges === 1 ? '' : 's'} and ${info.borrows} borrowed key${info.borrows === 1 ? '' : 's'}. A merge undoes a split; only emptying the root makes the tree shorter, so all leaves stay at the same depth.`
+        : 'Deleted. Every node on the way had a key to spare, so nothing else changed.';
   else if (info?.op === 'search' && stepper.finished) callout = `${info.found ? 'Found' : 'Not found'} after reading ${info.reads} node${info.reads === 1 ? '' : 's'}. On disk each node is one block read, and a block read takes far longer than searching the keys inside it.`;
   else if (frames) callout = 'Press Step to go through the operation.';
-  else callout = `Every node holds between ${t - 1} and ${2 * t - 1} keys${t > 2 ? ' (the root may hold as few as 1)' : ''}, and every leaf is at the same depth. Insert a key that lands in a full node to see a split.`;
+  else callout = `Every node holds between ${t - 1} and ${2 * t - 1} keys${t > 2 ? ' (the root may hold as few as 1)' : ''}, and every leaf is at the same depth. Insert a key that lands in a full node to see a split, or delete keys until nodes merge.`;
   return (
     <DemoFrame>
       <div ref={ref} className="overflow-x-auto p-2" style={{ background: INK.background }}>
@@ -137,6 +152,9 @@ export function BTreeDemo() {
           </ActionButton>
           <ActionButton onClick={doSearch} disabled={key === null}>
             Search
+          </ActionButton>
+          <ActionButton onClick={() => key !== null && deleteKey(key)} disabled={key === null}>
+            Delete
           </ActionButton>
           <ActionButton onClick={addRandom} disabled={count >= MAX_KEYS}>
             Insert 6 random keys
@@ -159,7 +177,7 @@ export function BTreeDemo() {
         </div>
         <DemoCallout>{callout}</DemoCallout>
         <DemoNote>
-          Yellow: the node being read. Orange: a split. Green: where the key went. Real B-trees use t in the hundreds: with t = 100, a million keys need at most {bounds.max} levels, so a
+          Yellow: the node being read. Orange: a split, a merge, or a key that moved to another node. Green: where the key went. Real B-trees use t in the hundreds: with t = 100, a million keys need at most {bounds.max} levels, so a
           lookup reads {bounds.max} blocks, against about 20 for a balanced binary tree.
         </DemoNote>
       </DemoControls>
