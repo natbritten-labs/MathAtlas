@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { FlatEuler } from '@/components/NavierStokes/Euler/FlatEuler';
 import { StretchVersusCarry } from '@/components/NavierStokes/Euler/StretchVersusCarry';
-import { HouLuoRace } from '@/components/NavierStokes/Euler/HouLuoRace';
+import { GIVES_OUT, HouLuoRace } from '@/components/NavierStokes/Euler/HouLuoRace';
+import { Model1D } from '@/lib/navier-stokes/models1d';
 import { driveSliders, expectFinite } from '../proofs/driveDemo';
 import { letRun, stubObservers } from './demoSetup';
 
@@ -39,6 +40,18 @@ describe('Euler Singularities demos', () => {
     await letRun(4500);
     expect(container.textContent).toMatch(/128 points gave out at t = 1/);
     expectFinite(container);
+    unmount();
+  });
+
+  it('HouLuoRace shows its progress against the time each grid really gives out', () => {
+    for (const n of [128, 256]) {
+      const m = new Model1D({ n, kind: 'hou-luo' });
+      m.set(() => 0, Math.cos);
+      while (m.tailShare() < 1e-8 && m.t < 4) m.step(0.01);
+      expect(Math.abs(m.t - GIVES_OUT[n])).toBeLessThan(0.03);
+    }
+    const { unmount } = render(<HouLuoRace grid={128} />);
+    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0');
     unmount();
   });
 });

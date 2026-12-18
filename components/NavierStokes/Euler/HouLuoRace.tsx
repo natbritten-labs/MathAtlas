@@ -14,6 +14,8 @@ import { useStepper } from '../shared/useStepper';
 
 const GRIDS = [128, 256, 512, 1024] as const;
 const OUTRUN = 1e-8;
+/** When each grid gives out, from running them all: used only to show how far a run has got. */
+export const GIVES_OUT: Record<number, number> = { 128: 1.34, 256: 1.52, 512: 1.65, 1024: 1.75 };
 const TAU = 2 * Math.PI;
 
 interface Run {
@@ -36,6 +38,8 @@ export function HouLuoRace({ grid = 256 }: { grid?: (typeof GRIDS)[number] }) {
   const [n, setN] = useState<number>(grid);
   const [running, setRunning] = useState(true);
   const [version, setVersion] = useState(0);
+  // The finest grid takes a phone many seconds, so narrow screens stop at 512 points.
+  const grids = useMemo(() => (typeof window !== 'undefined' && window.innerWidth < 640 ? GRIDS.slice(0, 3) : GRIDS), []);
   const box = useRef<HTMLDivElement>(null);
   const finished = useRef<Map<number, Run>>(new Map());
   const run = useMemo(() => {
@@ -64,6 +68,7 @@ export function HouLuoRace({ grid = 256 }: { grid?: (typeof GRIDS)[number] }) {
   const shown = [...new Map([...finished.current, [n, run] as const]).values()].sort((p, q) => p.n - q.n);
   const guesses = shown.filter((r) => r.done).map((r) => ({ n: r.n, t: estimate(r), stop: r.m.t }));
   const colour = (g: number) => seriesColour(GRIDS.indexOf(g as 128));
+  const percent = run.done ? 100 : Math.min(99, Math.floor((100 * m.t) / GIVES_OUT[n]));
   const line = (w: ArrayLike<number>) => Array.from({ length: n + 1 }, (_, j) => [(j * TAU) / n, w[j % n]] as [number, number]);
 
   let callout: string;
@@ -72,7 +77,8 @@ export function HouLuoRace({ grid = 256 }: { grid?: (typeof GRIDS)[number] }) {
     callout = `${n} points gave out at t = ${m.t.toFixed(2)}, when the vorticity was only ${fmt(max)}. Extending the trend puts the blow-up near t = ${fmt(estimate(run))}. Try other grids and see whether they agree.`;
   else {
     const times = guesses.map((g) => g.t).filter(Number.isFinite);
-    callout = `Your ${guesses.length} grids estimate the blow-up at ${guesses.map((g) => fmt(g.t)).join(', ')}, from coarse to fine. They differ by ${fmt(Math.max(...times) - Math.min(...times), 2)}, and each finer grid follows the curve for longer. For this model the blow-up has been proved, so here the trend can be trusted.`;
+    const spread = times.length > 1 ? `They differ by ${fmt(Math.max(...times) - Math.min(...times), 2)}, and` : 'So far';
+    callout = `Your ${guesses.length} grids estimate the blow-up at ${guesses.map((g) => fmt(g.t)).join(', ')}, from coarse to fine. ${spread} each finer grid follows the curve for longer. For this model the blow-up has been proved, so here the trend can be trusted.`;
   }
 
   return (
@@ -104,12 +110,20 @@ export function HouLuoRace({ grid = 256 }: { grid?: (typeof GRIDS)[number] }) {
         />
       </div>
       <DemoControls>
-        <OptionGroup aria-label="Grid points" options={GRIDS.map((g) => ({ value: String(g), label: `${g} points` }))} value={String(n)} onValueChange={(g) => setN(Number(g))} />
+        <OptionGroup aria-label="Grid points" options={grids.map((g) => ({ value: String(g), label: `${g} points` }))} value={String(n)} onValueChange={(g) => setN(Number(g))} />
         <div className="flex flex-wrap gap-2">
           <ActionButton primary onClick={() => setRunning((r) => !r)}>
             {running ? 'Pause' : 'Run'}
           </ActionButton>
           <ActionButton onClick={() => setVersion((v) => v + 1)}>Start again</ActionButton>
+        </div>
+        <div className="space-y-1">
+          <div className="h-1.5 overflow-hidden rounded-full bg-muted" role="progressbar" aria-label={`Progress of the run with ${n} points`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}>
+            <div className="h-full bg-primary" style={{ width: `${percent}%` }} />
+          </div>
+          <p className="text-xs text-muted-foreground">
+            {run.done ? `The run with ${n} points has finished.` : `Computing with ${n} points: ${percent}% done. ${n > 512 ? 'This one takes a few seconds; pause it or choose another grid at any time.' : ''}`}
+          </p>
         </div>
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={m.t.toFixed(2)} label="Time" />
