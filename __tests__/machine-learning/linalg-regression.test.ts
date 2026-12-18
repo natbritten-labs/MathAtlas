@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dot, leastSquares, symmetricEigen, matVec, transpose } from '@/lib/machine-learning/linalg';
+import { dot, leastSquares, pseudoInverseSolve, symmetricEigen, matVec, transpose } from '@/lib/machine-learning/linalg';
 import {
   TRUTHS,
   biasVariance,
@@ -147,14 +147,25 @@ describe('generalisation experiments', () => {
     expect(cv[1]).toBeLessThan(cv[2]);
   });
 
-  it('shows double descent: a test-error peak where features ≈ training points', () => {
-    const train = sampleCurve(TRUTHS.wave.f, 20, 0.2, 5);
+  it('shows double descent: a test-error peak near the interpolation threshold, then a second descent', () => {
+    const train = sampleCurve(TRUTHS.wave.f, 20, 0.2, 5, true);
     const test = sampleCurve(TRUTHS.wave.f, 300, 0.2, 6);
-    const curve = doubleDescent(train, test, [5, 20, 200], 0, 8);
-    expect(curve[1].test).toBeGreaterThan(2 * curve[0].test);
-    expect(curve[1].test).toBeGreaterThan(2 * curve[2].test);
-    expect(curve[2].train).toBeLessThan(1e-8);
-    const ridge = doubleDescent(train, test, [20], 1e-2, 8);
-    expect(ridge[0].test).toBeLessThan(curve[1].test / 2);
+    const curve = doubleDescent(train, test, [5, 16, 19, 20, 21, 24, 30, 300], 0, 10);
+    const peak = Math.max(...curve.slice(1, 7).map((c) => c.test));
+    expect(peak).toBeGreaterThan(4 * curve[0].test);
+    expect(peak).toBeGreaterThan(4 * curve[7].test);
+    expect(curve[7].train).toBeLessThan(1e-8);
+    const ridge = doubleDescent(train, test, [16, 19, 20, 21, 24, 30], 1e-2, 10);
+    expect(Math.max(...ridge.map((c) => c.test))).toBeLessThan(peak / 3);
+  });
+
+  it('the pseudoinverse gives the minimum-norm solution even when rank-deficient', () => {
+    const w = pseudoInverseSolve([[1, 1, 0], [2, 2, 0]], [1, 2]);
+    expect(w[0]).toBeCloseTo(0.5, 10);
+    expect(w[1]).toBeCloseTo(0.5, 10);
+    expect(w[2]).toBe(0);
+    const v = pseudoInverseSolve([[1, 0], [0, 1], [1, 1]], [1, 2, 3]);
+    expect(v[0]).toBeCloseTo(1, 10);
+    expect(v[1]).toBeCloseTo(2, 10);
   });
 });

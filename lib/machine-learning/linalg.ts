@@ -177,3 +177,39 @@ export function symmetricEigen(M: Matrix, maxSweeps = 60): { values: number[]; v
   const order = a.map((_, i) => i).sort((i, j) => a[j][j] - a[i][i]);
   return { values: order.map((i) => a[i][i]), vectors: order.map((i) => V.map((row) => row[i])) };
 }
+
+/**
+ * The pseudoinverse solution X⁺y: the least-squares solution of smallest norm, even when X is
+ * rank-deficient. Computed from the eigendecomposition of the smaller of XᵀX and XXᵀ, treating
+ * eigenvalues below rcond × the largest as zero.
+ */
+export function pseudoInverseSolve(X: Matrix, y: readonly number[], rcond = 1e-10): number[] {
+  const n = X.length;
+  const p = X[0]?.length ?? 0;
+  if (n === 0 || p === 0) return new Array(p).fill(0);
+  if (p <= n) {
+    const G = Array.from({ length: p }, (_, i) => Array.from({ length: p }, (_, j) => X.reduce((s, r) => s + r[i] * r[j], 0)));
+    const Xty = Array.from({ length: p }, (_, i) => X.reduce((s, r, k) => s + r[i] * y[k], 0));
+    const { values, vectors } = symmetricEigen(G);
+    const cut = rcond * Math.max(values[0], 0);
+    const w = new Array(p).fill(0);
+    values.forEach((lam, k) => {
+      if (lam <= cut || lam <= 0) return;
+      const c = dot(vectors[k], Xty) / lam;
+      for (let i = 0; i < p; i++) w[i] += c * vectors[k][i];
+    });
+    return w;
+  }
+  const K = X.map((a) => X.map((b) => dot(a, b)));
+  const { values, vectors } = symmetricEigen(K);
+  const cut = rcond * Math.max(values[0], 0);
+  const z = new Array(n).fill(0);
+  values.forEach((lam, k) => {
+    if (lam <= cut || lam <= 0) return;
+    const c = dot(vectors[k], y) / lam;
+    for (let i = 0; i < n; i++) z[i] += c * vectors[k][i];
+  });
+  const w = new Array(p).fill(0);
+  X.forEach((row, i) => row.forEach((v, j) => (w[j] += z[i] * v)));
+  return w;
+}

@@ -8,7 +8,7 @@
  */
 
 import { mulberry32, randn, type Rng } from '@/lib/rl/random';
-import { dot, leastSquares, type Matrix } from './linalg';
+import { dot, leastSquares, pseudoInverseSolve, type Matrix } from './linalg';
 
 export interface Sample {
   x: number;
@@ -223,27 +223,26 @@ export function kFoldError(data: readonly Sample[], k: number, fit: (train: Samp
 }
 
 /**
- * Random ReLU features on [−1, 1]: φⱼ(x) = max(0, aⱼx + bⱼ), with kinks spread across the
- * interval. Fitting a linear model on p of them is a one-hidden-layer network whose first layer
- * is frozen at random values.
+ * Random ReLU features on [−1, 1]: φⱼ(x) = max(0, ±(x − kⱼ)) with the knot kⱼ uniform on
+ * [−1, 1] and the sign random. Fitting a linear model on p of them is a one-hidden-layer network
+ * whose first layer is frozen at random values.
  */
-export function randomReluFeatures(p: number, seed: number): (x: number) => number[] {
+export function randomFeatures(p: number, seed: number): (x: number) => number[] {
   const rng = mulberry32(seed);
-  const a: number[] = [];
-  const b: number[] = [];
+  const s: number[] = [];
+  const k: number[] = [];
   for (let j = 0; j < p; j++) {
-    const s = rng() < 0.5 ? -1 : 1;
-    const knot = rng() * 2.2 - 1.1;
-    a.push(s);
-    b.push(-s * knot);
+    s.push(rng() < 0.5 ? -1 : 1);
+    k.push(rng() * 2 - 1);
   }
-  return (x) => a.map((aj, j) => Math.max(0, aj * x + b[j]));
+  return (x) => s.map((sj, j) => Math.max(0, sj * (x - k[j])));
 }
 
 /**
  * Test error of least squares on p random features, for each p in `ps`, averaged over `seeds`
- * feature draws. With λ = 0 and p > n this is the minimum-norm interpolating fit; the test error
- * spikes near p = n and falls again beyond it (double descent).
+ * feature draws. With λ = 0 the fit is the pseudoinverse (minimum-norm) solution; once the
+ * features can interpolate the data the test error spikes, then falls again as p grows (double
+ * descent).
  */
 export function doubleDescent(
   train: readonly Sample[],
@@ -257,9 +256,10 @@ export function doubleDescent(
     let tr = 0;
     let te = 0;
     for (let s = 0; s < seeds; s++) {
-      const phi = randomReluFeatures(p, seed0 + 7919 * s + p);
+      const phi = randomFeatures(p, seed0 + 7919 * s + p);
       const X = train.map((d) => phi(d.x));
-      const w = leastSquares(X, train.map((d) => d.y), lambda) ?? leastSquares(X, train.map((d) => d.y), 1e-8) ?? new Array(p).fill(0);
+      const y = train.map((d) => d.y);
+      const w = lambda > 0 ? leastSquares(X, y, lambda) ?? new Array(p).fill(0) : pseudoInverseSolve(X, y);
       const predict = (x: number) => dot(phi(x), w);
       tr += meanSquaredError(train, predict);
       te += meanSquaredError(test, predict);
