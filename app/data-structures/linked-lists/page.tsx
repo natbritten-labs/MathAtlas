@@ -56,8 +56,8 @@ export default function LinkedListsPage() {
         <Prose>
           <p>
             Shifting an array streams through memory, so each 64-byte block serves several items. Walking a list whose nodes were allocated at different times jumps to a new
-            block at nearly every step. Bjarne Stroustrup, who designed C++, made this point in a 2012 talk with a benchmark in which a vector beat a list at inserting numbers into their sorted
-            places, at every size he tried. Lists still earn their place where pointers into the middle are already held, and in structures built from them: the chains of a
+            block at nearly every step. Bjarne Stroustrup, who designed C++, made this point in a 2012 talk with a benchmark that inserts random numbers into their
+            sorted places and then removes them at random: the vector beat the list, mostly because finding each place means walking the list. Lists still earn their place where pointers into the middle are already held, and in structures built from them: the chains of a
             hash table, the adjacency lists of a graph, and the free lists of a memory allocator.
           </p>
         </Prose>

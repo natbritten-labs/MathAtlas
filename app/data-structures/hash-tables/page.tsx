@@ -41,7 +41,7 @@ export default function HashTablesPage() {
             The attack works because every hash is public. Sum of letters sends all anagrams to one slot. The polynomial hash gives “Aa” and “BB” the same value, so all strings
             built from those two blocks collide too, in every table size. Then every search walks one long chain and the table is a slow list. In 2003 Scott Crosby and Dan Wallach
             showed such attacks on real software, and in December 2011 Alexander Klink and Julian Wälde showed that web servers in PHP, Java, Python and Ruby could be stalled by a
-            single request full of colliding keys. Languages responded by seeding their hashes randomly at startup, and many adopted SipHash (Aumasson and Bernstein, 2012), a
+            single request full of colliding keys. Several languages responded by seeding their hashes randomly at startup, and many have since adopted SipHash (Aumasson and Bernstein, 2012), a
             hash keyed by a secret.
           </p>
         </Prose>
@@ -73,10 +73,11 @@ export default function HashTablesPage() {
             takes 1 + (i − 1)/m comparisons, and the average over i = 1 … n is 1 + (n − 1)/2m &lt; 1 + α/2.
           </p>
         </TheoremProof>
-        <Formula>linear probing: ½(1 + 1/(1 − α)) probes to find a key, ½(1 + 1/(1 − α)²) to miss one</Formula>
+        <Formula>linear probing in a large table: ½(1 + 1/(1 − α)) probes to find a key, ½(1 + 1/(1 − α)²) to miss one</Formula>
         <Prose>
           <p>
-            Donald Knuth derived the linear probing formulas in 1963, and later said it was this analysis that started him on the analysis of algorithms. The cost depends on α,
+            Donald Knuth worked these formulas out in the summer of 1962 and wrote them up in 1963, and later called it his first analysis of an algorithm. They are the limit for a large table; the
+            dashed curves above use his exact sums for 1,024 slots, which are lower when the table is nearly full. The cost depends on α,
             not on n, so a table that resizes to keep α below a constant (doubling, as in{' '}
             <Link href="/data-structures/dynamic-arrays" className={LINK}>
               Dynamic Arrays
@@ -86,12 +87,13 @@ export default function HashTablesPage() {
         </Prose>
         <DeepDive title="A forty-year-old conjecture overturned (2025)" accentColor="cyan">
           <p>
-            In 1985 Andrew Yao proved that a classical form of open addressing, uniform probing, is optimal in a natural sense, and conjectured more: that no open-addressed table
-            that never moves keys after inserting them, and takes the first free slot it finds, can do better on its worst search than about 1/δ expected probes when a fraction δ of
+            In 1985 Andrew Yao proved that a classical form of open addressing, uniform probing, has the best possible average search cost among tables that always take the first free slot they find. He
+            conjectured more: that no open-addressed table
+            that never moves keys after inserting them, and always takes the first free slot it finds, can do better for its worst key than about 1/δ expected probes when a fraction δ of
             the slots is empty.
           </p>
           <p>
-            In January 2025 Martín Farach-Colton, Andrew Krapivin and William Kuszmaul posted a paper (arXiv 2501.02305) that disproves it. Their “funnel hashing” takes the first
+            Martín Farach-Colton, Andrew Krapivin and William Kuszmaul disproved it, in a paper in the proceedings of the FOCS 2024 conference that was posted publicly in January 2025 (arXiv 2501.02305). Their “funnel hashing” takes the first
             free slot it finds and reaches O(log²(1/δ)) expected probes in the worst case, and “elastic hashing”, which may skip free slots, reaches O(1) on average and O(log(1/δ))
             in the worst case. They also prove lower bounds showing both results are the best possible for their classes. Krapivin found the idea as an undergraduate at Rutgers,
             without knowing of Yao’s conjecture, as Quanta Magazine reported in February 2025. The result is about the limits of a model; the tables in today’s software are not
@@ -122,7 +124,7 @@ export default function HashTablesPage() {
       <SummaryCard>
         <ul className="space-y-2 text-sm">
           <li>A hash function maps a key to a slot; with no collision, insert and search take one step.</li>
-          <li>Collisions are certain early (after about √m keys), so tables chain them in lists or probe for another slot.</li>
+          <li>Collisions come early (likely after about √m keys), so tables chain them in lists or probe for another slot.</li>
           <li>Expected cost depends on the load factor α, not the size: keep α bounded by resizing and every operation is constant time on average.</li>
           <li>Linear probing is fast while α is moderate but its clusters grow quickly past about 0.7; deletions leave tombstones.</li>
           <li>A public, weak hash lets an attacker force every key into one slot; randomly seeded and keyed hashes defend against it.</li>

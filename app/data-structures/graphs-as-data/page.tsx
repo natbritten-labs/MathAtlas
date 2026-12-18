@@ -49,7 +49,7 @@ export default function GraphsAsDataPage() {
         <Prose>
           <p>
             The matrix grows with n² whatever the graph contains. The lists grow with n + 2m, where m is the number of edges. For a sparse graph such as a road map the matrix is out of
-            the question. For a small or dense graph it is compact and fast, and it has a use of its own: entry (i, j) of the matrix multiplied by itself k times counts the walks of k steps
+            the question. For a small or dense graph it is compact and fast, and it has a use of its own: entry (i, j) of the matrix’s k-th power counts the walks of k steps
             from i to j.
           </p>
         </Prose>

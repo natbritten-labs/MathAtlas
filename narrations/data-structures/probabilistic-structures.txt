@@ -6,4 +6,4 @@ The second demo checks how often that happens. The dots are measurements, and th
 
 The third demo counts how often words occur in a chapter of Alice in Wonderland, using a small grid of counters. Every row has its own hash. Several words may share a counter, so a count can be too high but never too low. Take the smallest of the rows, in green. Amber is the true count, and rose is the excess.
 
-The last demo is the boldest. It counts distinct items with a list of tiny numbers, each remembering the longest run of zeros it has seen at the start of a hash. Long runs are rare, so a long run means that many different items have gone by. Slide up to a million items. Less than a kilobyte of memory, and the cyan line stays within a few percent of the truth.
+The last demo is the boldest. It counts distinct items with a list of tiny numbers, each remembering the longest run of zeros it has seen at the start of a hash. Long runs are rare, so a long run means that many different items have gone by. Slide up to a million items. Less than a kilobyte of memory, and the cyan line stays close to the truth, usually within a few percent.

@@ -108,7 +108,7 @@ export default function ArraysAndMemoryPage() {
 
       <SummaryCard>
         <ul className="space-y-2 text-sm">
-          <li>An array stores equal-sized items with no gaps, so item i is at base + i × size: one multiply-add, whatever the length.</li>
+          <li>An array stores equal-sized items with no gaps, so item i is at base + i × size: one small sum, whatever the length.</li>
           <li>A two-dimensional array is laid out row by row (C) or column by column (Fortran); walking it in storage order is fastest.</li>
           <li>Memory moves in 64-byte blocks, so reading neighbours is nearly free and jumping around is expensive.</li>
           <li>Keeping the field you scan in its own array (one array per field) wastes no bandwidth.</li>

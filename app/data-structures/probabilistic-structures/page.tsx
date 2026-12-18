@@ -102,7 +102,7 @@ export default function ProbabilisticStructuresPage() {
           <p>
             One run of tails is a noisy guide, so the sketch uses the first bits of each hash to deal items among m registers, and each register remembers its own longest run. A harmonic mean
             combines them, which keeps one lucky register from spoiling the estimate. Philippe Flajolet, Éric Fusy, Olivier Gandouet and Frédéric Meunier published it in 2007, the last of
-            a line that Flajolet began with Nigel Martin in the early 1980s. The typical error is 1.04/√m, and it does not depend on how many items there are.
+            a line that Flajolet began with Nigel Martin in the 1980s. The typical error is 1.04/√m, and it does not depend on how many items there are.
           </p>
           <p>
             Two sketches with the same hash function combine by taking the larger value in each register, which gives exactly the sketch of both streams together. So a site can count each day

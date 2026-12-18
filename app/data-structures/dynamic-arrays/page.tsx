@@ -94,7 +94,7 @@ export default function DynamicArraysPage() {
         </ClientOnly>
         <Prose>
           <p>
-            The fix is hysteresis: grow at full, shrink at a quarter. After any resize the array is exactly half full, so it takes many cheap operations to reach either trigger, and
+            The fix is hysteresis: grow at full, shrink at a quarter. After any resize the array is about half full, so it takes many cheap operations to reach either trigger, and
             those operations pay for the next resize. The same idea keeps a thermostat from switching on and off every second.
           </p>
         </Prose>
@@ -104,7 +104,7 @@ export default function DynamicArraysPage() {
         <ul className="space-y-2 text-sm">
           <li>A dynamic array allocates spare room and copies into a block twice as big when it fills: some pushes are expensive, but n pushes cost under 3n.</li>
           <li>Amortised cost bounds the total over any sequence; the aggregate, accounting and potential methods are three ways to prove it.</li>
-          <li>Any growth factor g &gt; 1 gives constant amortised cost, about 1 + g/(g − 1); smaller factors waste less memory and copy more.</li>
+          <li>Any growth factor g &gt; 1 gives constant amortised cost, at most 1 + g/(g − 1); smaller factors waste less memory and copy more.</li>
           <li>Shrinking at half full thrashes on alternating pushes and pops; shrinking at a quarter keeps the cost constant.</li>
         </ul>
         <p className="text-sm text-muted-foreground">

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { DataStructuresIcon } from '@/components/shared/ModuleIcons';
@@ -56,7 +57,7 @@ export default function DataStructuresOverview() {
         <strong>{demoCount(getModule('data-structures'))} interactive demonstrations</strong>, every structure is drawn live as you insert, delete and search, and every probe,
         comparison, copy and pointer hop is counted. You will see why a hash table lookup takes constant time on average and how an adversary can make it slow, why a heap is the
         right shape for a priority queue, how rotations keep a tree balanced, why a growing array that copies everything is still fast, and how a few kilobytes can count a
-        million distinct things. The last lesson puts them side by side, so you can choose a structure for a job by measuring.
+        million distinct things. <Link href="/data-structures/choosing-a-structure" className="text-module hover:underline">Choosing a Structure</Link> runs them side by side on the same work.
       </p>
       <p className="mt-3 text-sm text-muted-foreground">
         See also: <ModuleLink href="/algorithms">Algorithms</ModuleLink> for the searching, sorting and graph algorithms these structures serve,{' '}
