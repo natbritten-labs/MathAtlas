@@ -47,10 +47,13 @@ export function SvmDemo() {
   const sv = useMemo(() => new Set(supportVectors(model)), [model]);
   const score = useMemo(() => (x: number, y: number) => svmScore(model, [x, y]), [model]);
   const lines = useMemo(() => [-1, 0, 1].map((lv) => ({ lv, segs: contourSegments(score, DOMAIN, 60, lv) })), [score]);
-  const heat = useMemo(() => (x: number, y: number) => {
-    const s = score(x, y);
-    return shade(CLASS_RGB[s > 0 ? 1 : 0], Math.abs(s) < 1 ? 0.14 : 0.3);
-  }, [score]);
+  const heat = useMemo(
+    () => (x: number, y: number) => {
+      const s = score(x, y);
+      return shade(CLASS_RGB[s > 0 ? 1 : 0], Math.abs(s) < 1 ? 0.14 : 0.3);
+    },
+    [score],
+  );
   const errors = points.filter((p) => (score(p.x, p.y) > 0 ? 1 : 0) !== p.label).length;
   const w = kind === 'linear' && points.length ? linearWeights(model) : null;
   const margin = w ? 2 / Math.hypot(w[0], w[1]) : null;
@@ -184,8 +187,8 @@ export function SvmDemo() {
         </div>
         <DemoCallout>{callout}</DemoCallout>
         <DemoNote>
-          Trained by sequential minimal optimisation ({model.iterations.toLocaleString('en-US')} pair updates). Score f(x) = Σ αᵢyᵢk(xᵢ, x) + b; the Gaussian kernel is e^(−γ|a −
-          b|²).
+          Trained by sequential minimal optimisation ({model.iterations.toLocaleString('en-US')} pair updates). Score f(x) = Σ αᵢyᵢk(xᵢ, x) + b; the Gaussian kernel is e
+          <sup>−γ|a − b|²</sup>.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

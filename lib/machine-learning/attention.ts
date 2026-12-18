@@ -50,7 +50,7 @@ export function layerNorm(x: readonly number[]): number[] {
 }
 
 /** GELU, in the tanh approximation GPT-2 uses. */
-export const gelu = (x: number) => 0.5 * x * (1 + Math.tanh(Math.sqrt(2 / Math.PI) * (x + 0.044715 * x ** 3)));
+const gelu = (x: number) => 0.5 * x * (1 + Math.tanh(Math.sqrt(2 / Math.PI) * (x + 0.044715 * x ** 3)));
 
 /**
  * The hand-built attention head of the pronoun demo. Every word has a kind; the head's query and
@@ -61,7 +61,7 @@ export const gelu = (x: number) => 0.5 * x * (1 + Math.tanh(Math.sqrt(2 / Math.P
 export type WordKind = 'sgNoun' | 'plNoun' | 'sgPron' | 'plPron' | 'verb' | 'other';
 const KIND_INDEX: Record<WordKind, number> = { sgNoun: 0, plNoun: 1, sgPron: 2, plPron: 3, verb: 4, other: 5 };
 
-export const LEXICON: Record<string, WordKind> = {
+const LEXICON: Record<string, WordKind> = {
   cat: 'sgNoun',
   dog: 'sgNoun',
   fox: 'sgNoun',

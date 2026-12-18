@@ -109,7 +109,7 @@ export function growTree(data: readonly LabeledPoint[], classes: number, opts: T
 }
 
 /** The leaf a point falls in. */
-export function treeLeaf(node: TreeNode, x: number, y: number): Extract<TreeNode, { leaf: true }> {
+function treeLeaf(node: TreeNode, x: number, y: number): Extract<TreeNode, { leaf: true }> {
   let n = node;
   while (!n.leaf) n = (n.axis === 0 ? x : y) < n.threshold ? n.left : n.right;
   return n;

@@ -98,7 +98,7 @@ export function predict(net: Mlp, x: ArrayLike<number>): Float64Array {
 /** Targets: a class index per example (softmax) or a target vector (linear). */
 export type Target = number | ArrayLike<number>;
 
-export function zeroGrads(net: Mlp): Grads {
+function zeroGrads(net: Mlp): Grads {
   return { W: net.W.map((w) => new Float64Array(w.length)), b: net.b.map((v) => new Float64Array(v.length)) };
 }
 

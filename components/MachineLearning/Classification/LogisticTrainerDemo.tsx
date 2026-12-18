@@ -70,7 +70,8 @@ export function LogisticTrainerDemo() {
   };
 
   let callout: React.ReactNode;
-  if (points.length < 2 || !points.some((p) => p.label === 0) || !points.some((p) => p.label === 1)) callout = <>Place points of both classes to give the model something to separate.</>;
+  if (points.length < 2 || !points.some((p) => p.label === 0) || !points.some((p) => p.label === 1))
+    callout = <>Place points of both classes to give the model something to separate.</>;
   else if (which === 'rings' && correct < 0.8 * points.length)
     callout = (
       <>
@@ -89,7 +90,9 @@ export function LogisticTrainerDemo() {
     callout = (
       <>
         {correct} of {points.length} points on the right side of the line. Cross-entropy {loss.toFixed(3)} nats per point.{' '}
-        {lambda > 0 ? `The penalty λ|w|²/2 keeps |w| at ${norm.toFixed(2)}, so the model stays modest about points near the boundary.` : 'Points near the boundary get probabilities near ½: the model is unsure exactly where the classes overlap.'}
+        {lambda > 0
+          ? `The penalty λ|w|²/2 keeps |w| at ${norm.toFixed(2)}, so the model stays modest about points near the boundary.`
+          : 'Points near the boundary get probabilities near ½: the model is unsure exactly where the classes overlap.'}
       </>
     );
 
@@ -152,10 +155,18 @@ export function LogisticTrainerDemo() {
           ]}
         />
         <div className="grid gap-3 sm:grid-cols-2">
-          <LabeledSlider label="Regularisation λ" value={lambda} displayValue={lambda.toFixed(3)} min={0} max={0.2} step={0.005} onValueChange={(v) => {
+          <LabeledSlider
+            label="Regularisation λ"
+            value={lambda}
+            displayValue={lambda.toFixed(3)}
+            min={0}
+            max={0.2}
+            step={0.005}
+            onValueChange={(v) => {
               setLambda(v);
               restart();
-            }} />
+            }}
+          />
           <LabeledSlider label="Learning rate" value={lr} displayValue={lr.toFixed(1)} min={0.1} max={5} step={0.1} onValueChange={setLr} />
         </div>
         <div className="flex flex-wrap gap-2">
@@ -174,7 +185,7 @@ export function LogisticTrainerDemo() {
         </div>
         <DemoCallout>{callout}</DemoCallout>
         <DemoNote>
-          Model: p(class 1) = σ(w₁x + w₂y + b) with σ(z) = 1/(1 + e^(−z)). Full-batch gradient descent, {steps.current.toLocaleString('en-US')} of at most{' '}
+          Model: p(class 1) = σ(w₁x + w₂y + b) with σ(z) = 1/(1 + e<sup>−z</sup>). Full-batch gradient descent, {steps.current.toLocaleString('en-US')} of at most{' '}
           {MAX_STEPS.toLocaleString('en-US')} steps.
         </DemoNote>
       </DemoControls>

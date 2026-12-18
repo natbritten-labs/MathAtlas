@@ -6,7 +6,7 @@ import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/
 import { DeepDive } from '@/components/shared/DeepDive';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
-import { Formula, TheoremProof } from '@/components/ProofTechniques/shared/Proof';
+import { TheoremProof } from '@/components/ProofTechniques/shared/Proof';
 import { ProjectionDemo } from '@/components/MachineLearning/LinearRegression/ProjectionDemo';
 import { NormalVsDescentDemo } from '@/components/MachineLearning/LinearRegression/NormalVsDescentDemo';
 import { OutlierDemo } from '@/components/MachineLearning/LinearRegression/OutlierDemo';

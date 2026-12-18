@@ -7,7 +7,7 @@
 
 import { symmetricEigen } from './linalg';
 
-export function columnMeans(data: readonly ArrayLike<number>[]): number[] {
+function columnMeans(data: readonly ArrayLike<number>[]): number[] {
   const d = data[0]?.length ?? 0;
   const m = new Array(d).fill(0);
   for (const row of data) for (let j = 0; j < d; j++) m[j] += row[j];

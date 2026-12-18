@@ -275,7 +275,7 @@ export function entropyBits(p: ArrayLike<number>): number {
   return h;
 }
 
-export function sampleIndex(p: ArrayLike<number>, rng: Rng): number {
+function sampleIndex(p: ArrayLike<number>, rng: Rng): number {
   let r = rng();
   for (let i = 0; i < p.length; i++) {
     r -= p[i];

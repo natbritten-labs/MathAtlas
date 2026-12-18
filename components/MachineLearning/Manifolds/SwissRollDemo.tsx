@@ -22,7 +22,7 @@ const SHORTCUT = 1.5;
 /** How far the view tilts from looking straight down the roll's axis. */
 const TILT = 0.5;
 
-export const alongColour = (t: number) => `hsl(${Math.round(260 - 220 * ((t - T0) / (T1 - T0)))}, 85%, 62%)`;
+const alongColour = (t: number) => `hsl(${Math.round(260 - 220 * ((t - T0) / (T1 - T0)))}, 85%, 62%)`;
 
 type Method = 'pca' | 'isomap';
 

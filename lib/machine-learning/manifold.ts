@@ -9,8 +9,6 @@
 
 import { mulberry32, randn, type Rng } from '@/lib/rl/random';
 
-export type Pt = number[];
-
 export interface RollPoint {
   p: [number, number, number];
   /** Position along the roll (unrolled x) and across it (unrolled y). */

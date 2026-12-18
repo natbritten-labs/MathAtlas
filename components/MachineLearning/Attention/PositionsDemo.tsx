@@ -73,12 +73,13 @@ export function PositionsDemo() {
           <LabeledSlider label="Second position" value={q} displayValue={String(q)} min={0} max={N - 1} step={1} onValueChange={(v) => setQ(Math.round(v))} />
         </div>
         <DemoCallout>
-          The two curves coincide wherever both are defined (largest difference {diff.toExponential(0)}, rounding error): the similarity between positions depends only on how
-          far apart they are, not on where they are. Each encoding has length √{D / 2} ≈ {Math.sqrt(D / 2).toFixed(2)}, so the peak at offset 0 is {D / 2}; nearby positions
-          stay similar and distant ones are told apart by the slow columns.
+          The two curves coincide wherever both are defined (largest difference {diff.toExponential(0)}, rounding error): the similarity between positions depends only on how far
+          apart they are, not on where they are. Each encoding has length √{D / 2} ≈ {Math.sqrt(D / 2).toFixed(2)}, so the peak at offset 0 is {D / 2}; nearby positions stay
+          similar and distant ones are told apart by the slow columns.
         </DemoCallout>
         <DemoNote>
-          PE(p)₂ᵢ = sin(p / 10000^(2i/d)), PE(p)₂ᵢ₊₁ = cos(p / 10000^(2i/d)), with d = {D}. The heat map shows positions 0–31, green positive and rose negative.
+          PE(p)<sub>2i</sub> = sin(p / 10000<sup>2i/d</sup>), PE(p)<sub>2i+1</sub> = cos(p / 10000<sup>2i/d</sup>), with d = {D}. The heat map shows positions 0–31, green positive
+          and rose negative.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

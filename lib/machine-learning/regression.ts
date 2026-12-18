@@ -40,10 +40,10 @@ export function sampleCurve(f: (x: number) => number, n: number, noise: number, 
   return out;
 }
 
-export const MAX_DEGREE = 15;
+const MAX_DEGREE = 15;
 
 /** The row 1, x, x², …, x^degree. */
-export function polyRow(x: number, degree: number): number[] {
+function polyRow(x: number, degree: number): number[] {
   const row = [1];
   for (let k = 1; k <= degree; k++) row.push(row[k - 1] * x);
   return row;

@@ -14,14 +14,6 @@ export interface LabeledPoint {
 
 export type DatasetKind = 'blobs' | 'moons' | 'rings' | 'spirals' | 'xor';
 
-export const DATASET_LABELS: Record<DatasetKind, string> = {
-  blobs: 'Two clouds',
-  moons: 'Moons',
-  rings: 'Rings',
-  spirals: 'Spirals',
-  xor: 'Checkerboard',
-};
-
 /** The square every 2D demo draws: [−VIEW, VIEW]². */
 export const VIEW = 2;
 

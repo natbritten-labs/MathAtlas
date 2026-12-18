@@ -13,7 +13,7 @@ export function dot(a: ArrayLike<number>, b: ArrayLike<number>): number {
   return s;
 }
 
-export function norm(a: ArrayLike<number>): number {
+function norm(a: ArrayLike<number>): number {
   return Math.sqrt(dot(a, a));
 }
 
@@ -138,7 +138,7 @@ function minNormSolve(X: Matrix, y: readonly number[]): number[] | null {
 export function symmetricEigen(M: Matrix, maxSweeps = 60): { values: number[]; vectors: number[][] } {
   const n = M.length;
   const a = M.map((r) => r.slice());
-  const V = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? 1 : 0)));
+  const V: number[][] = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? 1 : 0)));
   let total = 0;
   for (const r of a) for (const v of r) total += v * v;
   for (let sweep = 0; sweep < maxSweeps; sweep++) {
