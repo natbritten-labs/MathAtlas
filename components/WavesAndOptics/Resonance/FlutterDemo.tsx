@@ -132,7 +132,7 @@ export function FlutterDemo() {
             <>
               <DemoStat value={fmt(net, 3)} label="net damping γ − αU" alarming={net < 0} />
               <DemoStat value={fmt(crit, 1)} label="critical wind speed γ/α" tone="teal" />
-              <DemoStat value={`${fmt((sim.current.recentMax * 180) / Math.PI, 1)}° / ${fmt((predicted * 180) / Math.PI, 1)}°`} label="twist now / predicted limit" tone="amber" />
+              <DemoStat value={`${fmt((sim.current.recentMax * 180) / Math.PI, 1)}°`} label={`twist now (predicted limit ${fmt((predicted * 180) / Math.PI, 1)}°)`} tone="amber" />
             </>
           ) : (
             <>

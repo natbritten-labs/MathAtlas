@@ -32,7 +32,7 @@ export function DiscGratingDemo() {
   for (let m = -8; m <= 8; m++) {
     if (m === 0) continue;
     const angles = NMS.map((nm) => gratingAngle(m, nm, d, ti)).filter(Number.isFinite);
-    if (angles.length) orders.push({ m, from: Math.min(...angles), to: Math.max(...angles) });
+    if (angles.length > 1) orders.push({ m, from: Math.min(...angles), to: Math.max(...angles) });
   }
   const violet = gratingAngle(1, 420, d, ti);
   const red = gratingAngle(1, 650, d, ti);
@@ -53,11 +53,18 @@ export function DiscGratingDemo() {
       // Coloured rays for every order, weakest orders fainter.
       for (const o of orders)
         for (const nm of NMS) {
-          const th = gratingAngle(o.m, nm, d, ti);
-          if (!Number.isFinite(th)) continue;
-          const [x, y] = P(th, R);
-          ctx.globalAlpha = 0.6 / Math.abs(o.m) ** 0.7;
-          line(ctx, ...P(th, 10), x, y, wavelengthColour(nm), Math.max(1.5, R * 0.006));
+          // A thin wedge from this wavelength to the next, so wide orders stay filled in.
+          const from = gratingAngle(o.m, nm - 2, d, ti);
+          const to = gratingAngle(o.m, nm + 2.4, d, ti);
+          if (!Number.isFinite(from) || !Number.isFinite(to)) continue;
+          ctx.globalAlpha = 0.9 / Math.abs(o.m);
+          ctx.fillStyle = wavelengthColour(nm);
+          ctx.beginPath();
+          ctx.moveTo(...P(from, 10));
+          ctx.lineTo(...P(from, R));
+          ctx.lineTo(...P(to, R));
+          ctx.lineTo(...P(to, 10));
+          ctx.fill();
         }
       ctx.globalAlpha = 1;
       const [ix, iy] = P(-ti, R);
