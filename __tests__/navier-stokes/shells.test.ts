@@ -1,0 +1,87 @@
+import { describe, expect, it } from 'vitest';
+import { Dyadic, Sabra, geometricLimit, logSlope } from '@/lib/navier-stokes/shells';
+
+describe('Sabra shell model', () => {
+  it('conserves energy exactly without viscosity and forcing', () => {
+    const s = new Sabra({ shells: 16, nu: 0, forcing: 0, seed: 3 });
+    for (let n = 0; n < s.shells; n++) {
+      s.re[n] = Math.cos(n) * 0.3 * 2 ** (-n / 3);
+      s.im[n] = Math.sin(2 * n) * 0.3 * 2 ** (-n / 3);
+    }
+    const e0 = s.energy();
+    // The nonlinear term does no work: Σ Re(u* N) = 0 at any state.
+    const nr = new Float64Array(16);
+    const ni = new Float64Array(16);
+    s.nonlinear(s.re, s.im, nr, ni);
+    let work = 0;
+    for (let n = 0; n < 16; n++) work += s.re[n] * nr[n] + s.im[n] * ni[n];
+    expect(Math.abs(work)).toBeLessThan(1e-14);
+    s.advance(20);
+    expect(s.energy() / e0).toBeCloseTo(1, 7);
+  });
+
+  it('develops a Kolmogorov cascade: constant flux and |uₙ|² ∝ kₙ^(−2/3) with a small correction', () => {
+    const s = new Sabra({ shells: 22, nu: 1e-7, forcing: 5e-3, forcedShell: 0 });
+    s.advance(150);
+    s.advance(300, true);
+    const ms = Array.from(s.meanSquare, (v) => v / s.averagedTime);
+    const flux = Array.from(s.meanFlux, (v) => v / s.averagedTime);
+    const slope = logSlope(s.k, ms, 3, 13);
+    // Kolmogorov 1941 predicts −2/3; shell models, like real turbulence, measure about −0.72.
+    expect(slope).toBeLessThan(-0.62);
+    expect(slope).toBeGreaterThan(-0.82);
+    const mid = flux.slice(3, 14);
+    const mean = mid.reduce((a, b) => a + b, 0) / mid.length;
+    for (const f of mid) expect(Math.abs(f / mean - 1)).toBeLessThan(0.1);
+  });
+
+  it('fits log-log slopes exactly for a power law', () => {
+    const xs = [1, 2, 4, 8, 16];
+    expect(logSlope(xs, xs.map((x) => 3 * x ** -1.5), 0, 4)).toBeCloseTo(-1.5, 12);
+    expect(logSlope([1], [1], 0, 0)).toBeNaN();
+  });
+});
+
+describe('dyadic model', () => {
+  it('conserves energy in its nonlinear term and only moves energy to smaller scales', () => {
+    const d = new Dyadic({ shells: 12, nu: 0, alpha: 1 });
+    const a = Float64Array.from({ length: 12 }, (_, n) => 1 / (n + 1));
+    const out = new Float64Array(12);
+    d.nonlinear(a, out);
+    let work = 0;
+    for (let n = 0; n < 12; n++) work += a[n] * out[n];
+    expect(Math.abs(work)).toBeLessThan(1e-12);
+  });
+
+  it('without dissipation the cascade front reaches every shell in a finite time', () => {
+    const d = new Dyadic({ shells: 20, nu: 0, alpha: 0 });
+    d.advance(2.2, 400_000);
+    const arrivals = Array.from(d.arrival);
+    expect(arrivals.every(Number.isFinite)).toBe(true);
+    const T = geometricLimit(arrivals.slice(0, -1));
+    expect(T).toBeGreaterThan(1.5);
+    expect(T).toBeLessThan(2);
+    // A fifth or more of the energy has gone beyond the last shell, with none dissipated.
+    expect(d.escaped).toBeGreaterThan(0.15);
+    expect(d.dissipated).toBeLessThan(1e-6);
+    expect(d.energy() + d.escaped).toBeCloseTo(0.5, 6);
+  });
+
+  it('strong dissipation (α = 1) stops the cascade; weak dissipation (α = 0.25) does not', () => {
+    const strong = new Dyadic({ shells: 24, nu: 0.01, alpha: 1 });
+    strong.advance(4);
+    expect(strong.escaped).toBeLessThan(1e-12);
+    expect(strong.crossed[12]).toBeLessThan(1e-20);
+    const weak = new Dyadic({ shells: 20, nu: 0.01, alpha: 0.25 });
+    weak.advance(2.2, 400_000);
+    expect(weak.escaped).toBeGreaterThan(0.1);
+    expect(weak.energy() + weak.escaped + weak.dissipated).toBeCloseTo(0.5, 5);
+  });
+
+  it('extrapolates the limit of a sequence with geometrically shrinking gaps', () => {
+    const seq = Array.from({ length: 8 }, (_, n) => 2 - 0.5 ** n);
+    expect(geometricLimit(seq)).toBeCloseTo(2, 12);
+    expect(geometricLimit([1, 2])).toBeNaN();
+    expect(geometricLimit([1, 2, 3, 4, 5, 6, 7])).toBeNaN();
+  });
+});
