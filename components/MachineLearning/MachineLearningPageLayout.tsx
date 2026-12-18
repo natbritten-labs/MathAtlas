@@ -3,37 +3,22 @@
 import React from 'react';
 import { ModulePageLayout, ModuleConfig } from '@/components/shared/ModulePageLayout';
 import { MachineLearningIcon } from '@/components/shared/ModuleIcons';
-import {
-  getMachineLearningPageInfo,
-  getPreviousMachineLearningPage,
-  getNextMachineLearningPage,
-} from '@/lib/machine-learning-config';
+import { lessonNavigation } from '@/lib/lesson-navigation';
+import { MACHINE_LEARNING_PAGES } from '@/lib/machine-learning-config';
 
-const MACHINE_LEARNING_CONFIG: ModuleConfig = {
+const CONFIG: ModuleConfig = {
   name: 'Machine Learning',
   route: '/machine-learning',
   accentColor: 'emerald',
   icon: <MachineLearningIcon />,
 };
 
-interface MachineLearningPageLayoutProps {
-  slug: string;
-  children: React.ReactNode;
-}
+const navigation = lessonNavigation(MACHINE_LEARNING_PAGES);
 
-export function MachineLearningPageLayout({
-  slug,
-  children,
-}: MachineLearningPageLayoutProps) {
+export function MachineLearningPageLayout({ slug, children }: { slug: string; children: React.ReactNode }) {
   return (
-    <ModulePageLayout
-      slug={slug}
-      moduleConfig={MACHINE_LEARNING_CONFIG}
-      getPageInfo={getMachineLearningPageInfo}
-      getPreviousPage={getPreviousMachineLearningPage}
-      getNextPage={getNextMachineLearningPage}
-    >
-      {children}
+    <ModulePageLayout slug={slug} moduleConfig={CONFIG} {...navigation}>
+      <div className="space-y-12">{children}</div>
     </ModulePageLayout>
   );
 }
