@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { emptyGrid, findCycle, gridComponents, makeMaze, percolates, randomSites, searchGrid, searchSnapshot, topologicalSort, type Edge, type Grid } from '@/lib/algorithms/core/graph';
-import { bellmanFord, dijkstra, floydWarshall, gridPath, MinHeap } from '@/lib/algorithms/core/paths';
+import { bellmanFord, dijkstra, dijkstraSteps, floydWarshall, gridPath, MinHeap } from '@/lib/algorithms/core/paths';
 import { boruvka, kruskal, lightestCrossing, mstClusters, neighbourGraph, prim, randomPoints } from '@/lib/algorithms/core/mst';
 import { seededRng } from '@/lib/algorithms/core/random';
 
@@ -106,6 +106,11 @@ describe('shortest paths', () => {
       for (const s of [0, 5]) {
         expect(dijkstra(n, edges, s, true).dist).toEqual(fw[s]);
         expect(bellmanFord(n, edges, s, true).dist).toEqual(fw[s]);
+        const steps = dijkstraSteps(n, edges, s, true);
+        expect(steps.map((st) => st.settle)).toEqual(dijkstra(n, edges, s, true).settled);
+        expect(steps[steps.length - 1].dist).toEqual(fw[s]);
+        // Settled distances never decrease: the invariant behind the proof.
+        for (let k = 1; k < steps.length; k++) expect(fw[s][steps[k].settle]).toBeGreaterThanOrEqual(fw[s][steps[k - 1].settle]);
       }
     }
   });

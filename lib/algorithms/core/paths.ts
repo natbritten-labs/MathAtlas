@@ -96,6 +96,48 @@ export function dijkstra(n: number, edges: readonly Edge[], source: number, dire
   return { dist, parent, settled, improvements };
 }
 
+export interface DijkstraStep {
+  /** The node settled at this step. */
+  settle: number;
+  /** Tentative distances after relaxing its edges. */
+  dist: number[];
+  parent: number[];
+  /** Edges (indices into the input) that lowered a distance at this step. */
+  improved: number[];
+  /** Live heap entries after the step, cheapest first (stale entries left out). */
+  queue: [number, number][];
+}
+
+/** Dijkstra's algorithm one settled node at a time, for replaying it. */
+export function dijkstraSteps(n: number, edges: readonly Edge[], source: number, directed = false): DijkstraStep[] {
+  const adj = adjacency(n, edges, directed);
+  const dist = new Array<number>(n).fill(Infinity);
+  const parent = new Array<number>(n).fill(-1);
+  const done = new Array<boolean>(n).fill(false);
+  const heap = new MinHeap();
+  const steps: DijkstraStep[] = [];
+  dist[source] = 0;
+  heap.push(0, source);
+  while (heap.size) {
+    const [d, u] = heap.pop()!;
+    if (done[u] || d > dist[u]) continue;
+    done[u] = true;
+    const improved: number[] = [];
+    for (const { to, w, edge } of adj[u]) {
+      if (done[to] || d + w >= dist[to]) continue;
+      dist[to] = d + w;
+      parent[to] = u;
+      improved.push(edge);
+      heap.push(dist[to], to);
+    }
+    const queue: [number, number][] = [];
+    for (let v = 0; v < n; v++) if (!done[v] && dist[v] < Infinity) queue.push([dist[v], v]);
+    queue.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    steps.push({ settle: u, dist: dist.slice(), parent: parent.slice(), improved, queue });
+  }
+  return steps;
+}
+
 export type Heuristic = 'none' | 'manhattan' | 'euclidean';
 
 export interface GridPathResult {
