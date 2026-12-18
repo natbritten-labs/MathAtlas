@@ -85,7 +85,7 @@ export default function InformationTheoryPage() {
             <sub>i</sub> &gt; 0:
           </p>
           <Formula>
-            −KL(p‖q) · ln 2 = Σ p<sub>i</sub> ln(q<sub>i</sub>/p<sub>i</sub>) ≤ Σ p<sub>i</sub>(q<sub>i</sub>/p<sub>i</sub> − 1) = Σ q<sub>i</sub> − 1 ≤ 0.
+            <span className="whitespace-nowrap">−KL(p‖q) · ln 2 = Σ p<sub>i</sub> ln(q<sub>i</sub>/p<sub>i</sub>)</span> <span className="whitespace-nowrap">≤ Σ p<sub>i</sub>(q<sub>i</sub>/p<sub>i</sub> − 1)</span> <span className="whitespace-nowrap">= Σ q<sub>i</sub> − 1 ≤ 0.</span>
           </Formula>
           <p>
             Equality needs q<sub>i</sub> = p<sub>i</sub> wherever p<sub>i</sub> &gt; 0, and no mass of q elsewhere: q = p.

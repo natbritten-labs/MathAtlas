@@ -56,7 +56,7 @@ export default function OverfittingPage() {
           }
         >
           <p>Write m = E f̂(x). Then y − f̂ = ε + (f − m) + (m − f̂), three terms. Square and take expectations:</p>
-          <Formula>E[(y − f̂)²] = E[ε²] + (f − m)² + E[(m − f̂)²] + cross terms.</Formula>
+          <Formula><span className="whitespace-nowrap">E[(y − f̂)²] = E[ε²] + (f − m)²</span> <span className="whitespace-nowrap">+ E[(m − f̂)²] + cross terms.</span></Formula>
           <p>
             The cross terms vanish: ε has mean 0 and is independent of f̂, and E[m − f̂] = 0 by the definition of m, while f − m is a constant. What remains is σ² + bias² + variance.
           </p>
@@ -84,7 +84,7 @@ export default function OverfittingPage() {
             drawn from a Gaussian with mean 0 and variance τ². Bayes&apos; theorem says the posterior probability of coefficients c is proportional to likelihood × prior:
           </p>
           <Formula>
-            p(c | data) ∝ exp(−Σ(yᵢ − f<sub>c</sub>(xᵢ))² / 2σ²) × exp(−Σ c<sub>k</sub>² / 2τ²).
+            <span className="whitespace-nowrap">p(c | data) ∝ exp(−Σ(yᵢ − f<sub>c</sub>(xᵢ))² / 2σ²)</span> <span className="whitespace-nowrap">× exp(−Σ c<sub>k</sub>² / 2τ²).</span>
           </Formula>
           <p>
             Taking −log, the most probable coefficients (the maximum a posteriori estimate) minimise Σ(yᵢ − f<sub>c</sub>(xᵢ))² + (σ²/τ²) Σ c<sub>k</sub>²: ridge regression with

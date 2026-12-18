@@ -83,7 +83,7 @@ export default function KernelsPage() {
         >
           <p>Write 1 + a·b = 1·1 + a₁b₁ + ⋯ + a<sub>n</sub>b<sub>n</sub>, a sum of n + 1 terms, and expand its d-th power by the multinomial theorem:</p>
           <Formula>
-            (1 + a·b)<sup>d</sup> = Σ d! / (m₀! ⋯ m<sub>n</sub>!) · (a₁b₁)<sup>m₁</sup> ⋯ (a<sub>n</sub>b<sub>n</sub>)<sup>m<sub>n</sub></sup>.
+            <span className="whitespace-nowrap">(1 + a·b)<sup>d</sup></span> <span className="whitespace-nowrap">= Σ d! / (m₀! ⋯ m<sub>n</sub>!) · (a₁b₁)<sup>m₁</sup> ⋯ (a<sub>n</sub>b<sub>n</sub>)<sup>m<sub>n</sub></sup>.</span>
           </Formula>
           <p>
             Each term splits as (coefficient<sup>½</sup> a₁<sup>m₁</sup>⋯a<sub>n</sub>
@@ -120,7 +120,7 @@ export default function KernelsPage() {
           separates the classes with the widest empty strip around it. Scaling w so that the closest points have score ±1, the strip has width 2/|w|, so the machine solves
         </p>
         <Formula>
-          minimise ½|w|² + C Σ ξ<sub>i</sub> subject to y<sub>i</sub>(w·x<sub>i</sub> + b) ≥ 1 − ξ<sub>i</sub>, ξ<sub>i</sub> ≥ 0,
+          <span className="whitespace-nowrap">minimise ½|w|² + C Σ ξ<sub>i</sub></span> <span className="whitespace-nowrap">subject to y<sub>i</sub>(w·x<sub>i</sub> + b) ≥ 1 − ξ<sub>i</sub>,</span> <span className="whitespace-nowrap">ξ<sub>i</sub> ≥ 0,</span>
         </Formula>
         <p className="text-sm leading-relaxed text-muted-foreground">
           where the slack ξ<sub>i</sub> lets a point into the margin at a price C. In the dual problem the data appear only as dot products, so the kernel slots straight in, and

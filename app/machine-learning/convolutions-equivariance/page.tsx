@@ -75,7 +75,7 @@ export default function ConvolutionsEquivariancePage() {
         >
           <p>Expand both sides at a pixel (i, j):</p>
           <Formula>
-            ((T<sub>a,b</sub>x) ⋆ k)[i, j] = Σ k[u, v] · x[i + u − a, j + v − b] = (x ⋆ k)[i − a, j − b] = (T<sub>a,b</sub>(x ⋆ k))[i, j].
+            <span className="whitespace-nowrap">((T<sub>a,b</sub>x) ⋆ k)[i, j]</span> <span className="whitespace-nowrap">= Σ k[u, v] · x[i + u − a, j + v − b]</span> <span className="whitespace-nowrap">= (x ⋆ k)[i − a, j − b]</span> <span className="whitespace-nowrap">= (T<sub>a,b</sub>(x ⋆ k))[i, j].</span>
           </Formula>
           <p>
             On a finite image the same holds wherever neither route pushes pixels past the border, which is why the demo keeps its digit away from the edges. Conversely, any

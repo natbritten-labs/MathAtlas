@@ -94,9 +94,8 @@ export function TransformerBlockDemo() {
           />
           <ActionButton onClick={() => setSeed((s) => s + 1)}>New random weights</ActionButton>
         </div>
-        <div className="grid grid-cols-3 gap-3">
-          <DemoStat className={WRAP_STAT} value={fmt(counts.total)} label="parameters" />
-          <DemoStat value={(counts.total / 1e6).toFixed(1) + 'M'} label="in millions" />
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <DemoStat className={WRAP_STAT} value={fmt(counts.total)} label={`parameters (${(counts.total / 1e6).toFixed(1)} million)`} />
           <DemoStat value={change.toFixed(2)} label="block's change ÷ input size" />
         </div>
         <DemoCallout>

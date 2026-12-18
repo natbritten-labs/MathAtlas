@@ -47,7 +47,15 @@ export function SkipGramDemo() {
   // Recomputed every frame: a PCA of about 20 vectors in 16 dimensions is cheap.
   const vecs = shown.map((s) => sg.input[s.id]);
   const basis = pca(vecs);
-  const coords = vecs.map((v) => project(basis, v, 2));
+  const raw = vecs.map((v) => project(basis, v, 2));
+  // PCA fixes each axis only up to sign, and as the vectors train the sign would flip from frame
+  // to frame. Orient the picture by meaning instead: people on the left, animals at the top.
+  const groupMean = (g: number, axis: number) => {
+    const idx = shown.map((s, i) => (s.colour === GROUPS[g].colour ? i : -1)).filter((i) => i >= 0);
+    return idx.reduce((t, i) => t + raw[i][axis], 0) / Math.max(1, idx.length);
+  };
+  const flip = [groupMean(0, 0) > 0 ? -1 : 1, groupMean(1, 1) < 0 ? -1 : 1];
+  const coords = raw.map((c) => [c[0] * flip[0], c[1] * flip[1]]);
   const span = Math.max(1e-6, ...coords.flatMap((c) => c.map(Math.abs))) * 1.25;
   const fid = vocab.index.get(focus)!;
   const near = nearestWords(sg.input, sg.input[fid], 5, [fid]);

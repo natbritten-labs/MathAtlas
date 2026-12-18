@@ -102,7 +102,7 @@ export default function AttentionAndTransformersPage() {
           Each pair of coordinates of the sinusoidal encoding is a point on a circle, turning at its own frequency ω<sub>i</sub> as the position advances. Moving k positions
           rotates every pair by the angle kω<sub>i</sub>, whatever the starting position:
         </p>
-        <Formula>(sin((p + k)ω), cos((p + k)ω)) = R(kω) · (sin pω, cos pω),</Formula>
+        <Formula><span className="whitespace-nowrap">(sin((p + k)ω), cos((p + k)ω))</span> <span className="whitespace-nowrap">= R(kω) · (sin pω, cos pω),</span></Formula>
         <p className="text-sm leading-relaxed text-muted-foreground">
           with R a fixed rotation matrix, so &ldquo;k places earlier&rdquo; is a linear map the network can learn, and dot products depend only on k. GPT-2 learned its position
           vectors instead. Many recent models use rotary position embeddings (Jianlin Su and colleagues, 2021), which apply exactly this rotation to the queries and keys

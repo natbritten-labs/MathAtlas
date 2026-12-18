@@ -117,7 +117,7 @@ export default function LanguageModelsPage() {
         >
           <p>Substitute D = C/(6N) and differentiate with respect to N:</p>
           <Formula>
-            −αA N<sup>−α−1</sup> + βB (C/6)<sup>−β</sup> N<sup>β−1</sup> = 0, so N<sup>α+β</sup> = (αA / βB)(C/6)<sup>β</sup>.
+            <span className="whitespace-nowrap">−αA N<sup>−α−1</sup> + βB (C/6)<sup>−β</sup> N<sup>β−1</sup> = 0,</span> <span className="whitespace-nowrap">so N<sup>α+β</sup> = (αA / βB)(C/6)<sup>β</sup>.</span>
           </Formula>
           <p>
             Taking the (α + β)-th root gives N*. The function tends to infinity as N → 0 and as N → ∞ with a single stationary point, so this is the minimum. With α ≈ β, N* and D*
