@@ -9,7 +9,8 @@ const SPEEDS = [1, 2, 4, 8, 16, 32, 64, 128, 256, 512];
 /** Back, Step, Play/Pause, Finish and Reset buttons with a speed slider, for a useStepper run. */
 export function StepControls({ stepper, label = 'steps', showSpeed = true }: { stepper: Stepper; label?: string; showSpeed?: boolean }) {
   const { step, setStep, playing, setPlaying, speed, setSpeed, total, finished } = stepper;
-  const speedIndex = Math.max(0, SPEEDS.indexOf(speed));
+  // The preset nearest the current speed, so a demo can start at a speed between presets.
+  const speedIndex = SPEEDS.reduce((best, v, i) => (Math.abs(Math.log(v / speed)) < Math.abs(Math.log(SPEEDS[best] / speed)) ? i : best), 0);
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-2">
@@ -38,7 +39,7 @@ export function StepControls({ stepper, label = 'steps', showSpeed = true }: { s
           value={speedIndex}
           min={0}
           max={SPEEDS.length - 1}
-          displayValue={`${SPEEDS[speedIndex]} ${label} per second`}
+          displayValue={`${SPEEDS[speedIndex]} ${SPEEDS[speedIndex] === 1 ? label.replace(/s$/, '') : label} per second`}
           onValueChange={(v) => setSpeed(SPEEDS[v] ?? 4)}
         />
       )}

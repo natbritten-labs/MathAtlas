@@ -89,7 +89,7 @@ export function TerrainDemo() {
   const run = useMemo(() => gridPath(grid, start, goal, m.heuristic, m.weight), [grid, start, goal, m]);
   const best = useMemo(() => (method === 'dijkstra' ? run : gridPath(grid, start, goal, 'none')), [grid, start, goal, method, run]);
   const ref = useRef<HTMLDivElement>(null);
-  const stepper = useStepper(ref, run.expanded.length, run, 20);
+  const stepper = useStepper(ref, run.expanded.length, run, 16);
   const k = stepper.step;
   const done = stepper.finished;
   const expandedAt = useMemo(() => {

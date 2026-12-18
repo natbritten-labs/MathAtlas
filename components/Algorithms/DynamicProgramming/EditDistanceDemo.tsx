@@ -31,7 +31,7 @@ export function EditDistanceDemo() {
   const cols = B.length;
   const cells = rows * cols;
   const ref = useRef<HTMLDivElement>(null);
-  const stepper = useStepper(ref, cells, table, 6);
+  const stepper = useStepper(ref, cells, table, 8);
   const k = stepper.step;
   const done = stepper.finished;
   const filled = (i: number, j: number) => i === 0 || j === 0 || (i - 1) * cols + (j - 1) < k;
@@ -108,8 +108,8 @@ export function EditDistanceDemo() {
           onValueChange={setMode}
         />
         <div className="grid grid-cols-2 gap-3">
-          <TextField label={`First word (rows, up to ${MAX})`} value={a} onChange={setA} maxLength={MAX} />
-          <TextField label={`Second word (columns, up to ${MAX})`} value={b} onChange={setB} maxLength={MAX} />
+          <TextField label={`Rows (up to ${MAX})`} value={a} onChange={setA} maxLength={MAX} />
+          <TextField label={`Columns (up to ${MAX})`} value={b} onChange={setB} maxLength={MAX} />
         </div>
         <StepControls stepper={stepper} label="cells" />
         <div className="grid grid-cols-3 gap-3">

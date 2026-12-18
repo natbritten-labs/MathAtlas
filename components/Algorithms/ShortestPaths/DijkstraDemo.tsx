@@ -47,7 +47,7 @@ export function DijkstraDemo() {
   const [picked, setPicked] = useState(1);
   const steps = useMemo(() => dijkstraSteps(NAMES.length, edges, source), [edges, source]);
   const ref = useRef<HTMLDivElement>(null);
-  const stepper = useStepper(ref, steps.length, steps, 1.5);
+  const stepper = useStepper(ref, steps.length, steps, 2);
   const k = stepper.step;
   const st = k > 0 ? steps[k - 1] : null;
   const settled = new Set(steps.slice(0, k).map((s) => s.settle));

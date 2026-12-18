@@ -11,16 +11,16 @@ import { useStepper } from '../shared/useStepper';
 const TASKS = ['Survey', 'Foundation', 'Drains', 'Frame', 'Roof', 'Wiring', 'Plumbing', 'Windows', 'Plaster', 'Paint'];
 /** Positions on a 0..1 square, roughly in layers. */
 const POS: [number, number][] = [
-  [0.08, 0.5],
-  [0.27, 0.3],
-  [0.27, 0.75],
-  [0.46, 0.3],
-  [0.65, 0.12],
-  [0.65, 0.42],
-  [0.65, 0.75],
-  [0.8, 0.2],
+  [0, 0.5],
+  [0.2, 0.22],
+  [0.2, 0.82],
+  [0.4, 0.22],
+  [0.6, 0.02],
+  [0.6, 0.45],
+  [0.6, 0.85],
+  [0.8, 0.02],
   [0.8, 0.6],
-  [0.94, 0.42],
+  [1, 0.6],
 ];
 const START_EDGES: [number, number][] = [
   [0, 1],
@@ -85,10 +85,11 @@ export function TopoSortDemo() {
   return (
     <DemoFrame>
       <div ref={ref} style={{ background: INK.background }}>
-        <PixelSvg height={(w) => Math.max(260, Math.min(380, w * 0.55))} label="Dependency graph of building tasks">
+        <PixelSvg height={(w) => Math.max(300, Math.min(380, w * 0.55))} label="Dependency graph of building tasks">
           {(w, h) => {
-            const X = (i: number) => 44 + POS[i][0] * (w - 88);
-            const Y = (i: number) => 24 + POS[i][1] * (h - 48);
+            const X = (i: number) => 36 + POS[i][0] * (w - 72);
+            const Y = (i: number) => 24 + POS[i][1] * (h - 60);
+            const r = w < 500 ? 15 : 20;
             return (
               <g>
                 <defs>
@@ -105,16 +106,15 @@ export function TopoSortDemo() {
                   const x2 = X(v);
                   const y2 = Y(v);
                   const len = Math.hypot(x2 - x1, y2 - y1) || 1;
-                  const r = 22;
-                  const bad = cycleEdge(u, v);
+                                    const bad = cycleEdge(u, v);
                   const gone = taken.has(u);
                   return (
                     <line
                       key={e}
-                      x1={x1 + ((x2 - x1) / len) * r}
-                      y1={y1 + ((y2 - y1) / len) * r}
-                      x2={x2 - ((x2 - x1) / len) * r}
-                      y2={y2 - ((y2 - y1) / len) * r}
+                      x1={x1 + ((x2 - x1) / len) * (r + 2)}
+                      y1={y1 + ((y2 - y1) / len) * (r + 2)}
+                      x2={x2 - ((x2 - x1) / len) * (r + 2)}
+                      y2={y2 - ((y2 - y1) / len) * (r + 2)}
                       stroke={bad ? INK.wrong : INK.axis}
                       strokeOpacity={gone ? 0.15 : 0.9}
                       strokeWidth={1.6}
@@ -126,11 +126,11 @@ export function TopoSortDemo() {
                   const fill = taken.has(i) ? INK.done : ready.has(i) ? INK.frontier : inCycle.has(i) ? INK.wrong : INK.item;
                   return (
                     <g key={t} onClick={() => tap(i)} style={{ cursor: 'pointer' }}>
-                      <circle cx={X(i)} cy={Y(i)} r={20} fill={INK.panelLight} stroke={first === i ? INK.current : fill} strokeWidth={first === i ? 3 : 2} />
+                      <circle cx={X(i)} cy={Y(i)} r={r} fill={INK.panelLight} stroke={first === i ? INK.current : fill} strokeWidth={first === i ? 3 : 2} />
                       <text x={X(i)} y={Y(i) + 4} textAnchor="middle" fontSize={FONT.tick} fill={INK.text}>
                         {taken.has(i) ? taken.get(i) : indegree[i]}
                       </text>
-                      <text x={X(i)} y={Y(i) + 34} textAnchor="middle" fontSize={FONT.tick} fill={fill}>
+                      <text x={X(i)} y={Y(i) + r + 13} textAnchor="middle" fontSize={FONT.tick} fill={fill}>
                         {t}
                       </text>
                     </g>

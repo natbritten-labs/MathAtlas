@@ -105,7 +105,9 @@ export function CountChart({
                 return (
                   <g key={k}>
                     {!s.dotsOnly && <path d={pathThrough(p)} fill="none" stroke={s.colour} strokeWidth={s.dashed ? 1.5 : 2} strokeDasharray={s.dashed ? '5 4' : undefined} />}
-                    {!s.dashed && p.length <= 60 && p.map(([px, py], i) => <circle key={i} cx={px} cy={py} r={3} fill={s.colour} />)}
+                    {s.dotsOnly
+                      ? p.map(([px, py], i) => <circle key={i} cx={px} cy={py} r={p.length > 60 ? 2.5 : 4.5} fill={s.colour} stroke={INK.background} strokeWidth={1} />)
+                      : !s.dashed && p.length <= 60 && p.map(([px, py], i) => <circle key={i} cx={px} cy={py} r={3} fill={s.colour} />)}
                   </g>
                 );
               })}
@@ -118,7 +120,11 @@ export function CountChart({
         {series.map((s, k) => (
           <span key={k} className="inline-flex items-center gap-1.5">
             <svg width="18" height="8" aria-hidden>
-              <line x1="1" x2="17" y1="4" y2="4" stroke={s.colour} strokeWidth={2} strokeDasharray={s.dashed ? '4 3' : undefined} />
+              {s.dotsOnly ? (
+                <circle cx="9" cy="4" r="3.5" fill={s.colour} />
+              ) : (
+                <line x1="1" x2="17" y1="4" y2="4" stroke={s.colour} strokeWidth={2} strokeDasharray={s.dashed ? '4 3' : undefined} />
+              )}
             </svg>
             {s.label}
           </span>

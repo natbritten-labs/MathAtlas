@@ -108,7 +108,10 @@ export function CoinChangeDemo() {
           <CoinRow coins={best} colour={INK.done} />
         </div>
         <CountChart
-          series={[{ label: 'extra coins greedy uses', colour: INK.wrong, points: extra, dotsOnly: true }]}
+          series={[
+            { label: 'greedy is optimal', colour: INK.theory, points: extra.filter(([, y]) => y === 0), dotsOnly: true },
+            { label: 'extra coins greedy uses', colour: INK.wrong, points: extra.filter(([, y]) => y > 0), dotsOnly: true },
+          ]}
           logX={false}
           logY={false}
           yRange={[0, Math.max(2, ...extra.map(([, y]) => y))]}

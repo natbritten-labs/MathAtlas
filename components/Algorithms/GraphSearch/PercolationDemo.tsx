@@ -63,7 +63,7 @@ export function PercolationDemo() {
         <CountChart
           series={[
             { label: 'largest component ÷ all cells (this grid)', colour: INK.data, points: curve },
-            { label: 'you are here', colour: INK.current, dotsOnly: true, points: [[pct / 100, sizes.length ? Math.max(...sizes) / (W * H) : 0]] },
+            { label: 'you are here', colour: INK.special, dotsOnly: true, points: [[pct / 100, sizes.length ? Math.max(...sizes) / (W * H) : 0]] },
           ]}
           logX={false}
           logY={false}

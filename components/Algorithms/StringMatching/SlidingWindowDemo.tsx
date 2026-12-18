@@ -43,7 +43,7 @@ export function SlidingWindowDemo() {
   }, [method, text, pattern, tinyHash]);
   const fail = useMemo(() => failureFunction(pattern), [pattern]);
   const ref = useRef<HTMLDivElement>(null);
-  const stepper = useStepper(ref, run.attempts.length, run, 3);
+  const stepper = useStepper(ref, run.attempts.length, run, 4);
   const k = stepper.step;
   const done = stepper.finished;
   const att = k > 0 ? run.attempts[k - 1] : null;

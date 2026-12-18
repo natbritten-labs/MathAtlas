@@ -51,7 +51,7 @@ export function FibCallsDemo() {
   const { placed, leaves, depth } = useMemo(() => layout(tree), [tree]);
   const total = countCalls(tree);
   const ref = useRef<HTMLDivElement>(null);
-  const stepper = useStepper(ref, placed.length, placed, memo ? 3 : 12);
+  const stepper = useStepper(ref, placed.length, placed, memo ? 4 : 16);
   const k = stepper.step;
   const repeats = useMemo(() => {
     // How often each fib(m) is called in the plain recursion.

@@ -24,7 +24,7 @@ export function MstBuildDemo() {
   const run = useMemo(() => (method === 'kruskal' ? kruskal(N, edges) : prim(N, edges, 0)), [method, edges]);
   const other = useMemo(() => (method === 'kruskal' ? prim(N, edges, 0) : kruskal(N, edges)), [method, edges]);
   const ref = useRef<HTMLDivElement>(null);
-  const stepper = useStepper(ref, run.steps.length, run, 3);
+  const stepper = useStepper(ref, run.steps.length, run, 4);
   const k = stepper.step;
   const done = stepper.finished;
   const cur = k > 0 ? run.steps[k - 1] : null;

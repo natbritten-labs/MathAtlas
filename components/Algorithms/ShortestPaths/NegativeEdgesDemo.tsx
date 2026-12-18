@@ -126,7 +126,7 @@ export function NegativeEdgesDemo() {
                       <path d={`M${sx},${sy} Q${cx},${cy} ${ex},${ey}`} fill="none" stroke="transparent" strokeWidth={14} />
                       <rect x={lx - 12} y={ly - 9} width={24} height={17} rx={4} fill={INK.background} />
                       <text x={lx} y={ly + 4} textAnchor="middle" fontSize={FONT.tick} fill={e.w < 0 ? INK.moving : pick ? INK.current : INK.dim}>
-                        {e.w}
+                        {fmt(e.w)}
                       </text>
                     </g>
                   );
@@ -195,11 +195,11 @@ export function NegativeEdgesDemo() {
               className="rounded border px-1.5 py-0.5 text-xs"
               style={{ borderColor: i === picked ? INK.current : 'rgba(148,163,184,0.3)', color: INK.text }}
             >
-              {NAMES[e.u]}→{NAMES[e.v]} {e.w}
+              {NAMES[e.u]}→{NAMES[e.v]} {fmt(e.w)}
             </button>
           ))}
         </div>
-        <LabeledSlider label={`Length of road ${NAMES[edges[picked].u]} → ${NAMES[edges[picked].v]}`} value={edges[picked].w} min={-8} max={10} onValueChange={setWeight} />
+        <LabeledSlider label={`Length of road ${NAMES[edges[picked].u]} → ${NAMES[edges[picked].v]}`} value={edges[picked].w} min={-8} max={10} displayValue={fmt(edges[picked].w)} onValueChange={setWeight} />
         <StepControls stepper={stepper} label="rounds" showSpeed={false} />
         <DemoCallout>{callout}</DemoCallout>
         <DemoNote>Roads are one-way. Orange numbers in the table changed in that round; orange roads are negative. Tap a road or its button to pick it, then set its length.</DemoNote>

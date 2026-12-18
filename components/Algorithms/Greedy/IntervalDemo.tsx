@@ -63,7 +63,7 @@ export function IntervalDemo() {
   const chosen = useMemo(() => greedySchedule(intervals, rule), [intervals, rule]);
   const best = useMemo(() => maxDisjointBrute(intervals), [intervals]);
   const ref = useRef<HTMLDivElement>(null);
-  const stepper = useStepper(ref, chosen.length, chosen, 1.5);
+  const stepper = useStepper(ref, chosen.length, chosen, 2);
   const k = stepper.step;
   const done = stepper.finished;
   const picked = chosen.slice(0, k);

@@ -81,7 +81,7 @@ export function MultiplyRaceDemo() {
       ? [
           {
             label: 'your numbers',
-            colour: INK.current,
+            colour: '#f8fafc',
             dotsOnly: true,
             points: [
               [here, result.s.multiplications],
