@@ -30,7 +30,7 @@ function sizeText(v: number): string {
  */
 export function GrowthRaceDemo() {
   const [on, setOn] = useState<Set<string>>(new Set(['n', 'nlogn', 'n2', '2n']));
-  const [maxExp, setMaxExp] = useState(3);
+  const [maxExp, setMaxExp] = useState(2);
   const [factor, setFactor] = useState(1);
   const [logY, setLogY] = useState(true);
   const models = GROWTH_MODELS.filter((m) => SHOWN.includes(m.id));
@@ -44,7 +44,11 @@ export function GrowthRaceDemo() {
         return {
           label: m.id === 'nlogn' && factor > 1 ? `${factor} · n log n` : m.label,
           colour: seriesColour(SHOWN.indexOf(m.id)),
-          points: xs.map((n) => [n, c * 10 ** Math.min(300, m.log10(Math.max(1, n)))] as [number, number]),
+          // Values past 10³⁰⁰ are left off (the line leaves the top of the chart) rather than drawn flat at a cap.
+          points: xs.map((n) => {
+            const lg = m.log10(Math.max(1, n));
+            return [n, lg > 300 ? Infinity : c * 10 ** lg] as [number, number];
+          }),
         };
       });
   }, [models, on, maxExp, factor]);
@@ -70,11 +74,11 @@ export function GrowthRaceDemo() {
       <div className="p-2" style={{ background: INK.background }}>
         <CountChart
           series={series}
-          logX={false}
+          logX={logY}
           logY={logY}
           yRange={logY ? undefined : capY}
           xLabel="input size n"
-          yLabel={logY ? 'operations (log scale)' : 'operations'}
+          yLabel={logY ? 'operations (log–log axes)' : 'operations'}
           label="Growth functions compared"
         />
       </div>
@@ -125,7 +129,7 @@ export function GrowthRaceDemo() {
         <DemoCallout>
           {factor === 1 ? (
             <>
-              On a log scale every polynomial is a straight-ish line whose slope is its power, and 2ⁿ and n! curve away upwards. Turn the log scale off to see how completely the fast
+              On log–log axes every power of n is a straight line whose slope is its power, while 2ⁿ and n! curve away upwards. Turn the log scale off to see how completely the fast
               growers dwarf the slow ones. Then give n log n a large constant factor.
             </>
           ) : (

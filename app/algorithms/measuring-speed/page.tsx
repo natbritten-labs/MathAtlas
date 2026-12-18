@@ -55,7 +55,7 @@ export default function MeasuringSpeedPage() {
             title="A Race Between Growth Rates"
             description={
               <p>
-                Choose which growth functions to draw, how far to push n, and whether the vertical axis is logarithmic. The table shows how big an input each can handle at a billion
+                Choose which growth functions to draw, how far to push n, and whether the axes are logarithmic. The table shows how big an input each can handle at a billion
                 operations per second.
               </p>
             }
