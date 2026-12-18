@@ -16,7 +16,10 @@ const BUDGETS = [
 function sizeText(v: number): string {
   if (!Number.isFinite(v)) return 'any';
   if (v >= 1e15) return '> 10¹⁵';
-  if (v >= 1e6) return `${(v / 1e6).toLocaleString('en-GB', { maximumFractionDigits: 1 })} million`;
+  const one = (x: number) => x.toLocaleString('en-GB', { maximumFractionDigits: 1 });
+  if (v >= 1e12) return `${one(v / 1e12)} trillion`;
+  if (v >= 1e9) return `${one(v / 1e9)} billion`;
+  if (v >= 1e6) return `${one(v / 1e6)} million`;
   return v.toLocaleString('en-GB');
 }
 

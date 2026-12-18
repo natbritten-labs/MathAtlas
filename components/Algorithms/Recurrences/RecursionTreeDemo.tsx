@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
-import { PixelSvg, FONT, superscript } from '@/components/CollatzConjecture/shared/chart';
+import { PixelSvg, FONT, superscript, WRAP_STAT } from '@/components/CollatzConjecture/shared/chart';
 import { masterTheorem, recursionLevels, solveExactly, type DivideConquer } from '@/lib/algorithms/core/recurrence';
 import { INK } from '../shared/palette';
 import { RECURRENCE_PRESETS } from './presets';
@@ -75,7 +75,7 @@ export function RecursionTreeDemo() {
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={`n^${crit.toFixed(2)}`} label={`leaves: a^(log_b n) = n^(log_b a)`} />
           <DemoStat value={fmtBig(total)} label="T(n), exactly" />
-          <DemoStat value={`Θ(${verdict.growth})`} label="master theorem" tone="emerald" />
+          <DemoStat value={`Θ(${verdict.growth})`} label="master theorem" tone="emerald" className={WRAP_STAT} />
         </div>
         <DemoCallout>{callout}</DemoCallout>
         <DemoNote>Green: the leaves, each costing 1. Sizes round up (⌈n/b⌉) when b does not divide them.</DemoNote>
