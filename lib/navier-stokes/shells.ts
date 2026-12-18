@@ -246,7 +246,7 @@ export interface DyadicOptions {
   /** Ratio between neighbouring scales. */
   lambda?: number;
   nu: number;
-  /** Dissipation degree: the viscous rate of shell n is ν λ^{2αn}. α = 1 is the Navier–Stokes value in this model. */
+  /** Dissipation degree: the viscous rate of shell n is ν λ^{2αn}. matching the 3D Navier–Stokes scaling gives α = 2/5. */
   alpha: number;
   /** Starting amplitude in shell 0 (all other shells start empty). */
   a0?: number;
