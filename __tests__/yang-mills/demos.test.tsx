@@ -10,6 +10,9 @@ import { RollingBall } from '@/components/YangMills/Curvature/RollingBall';
 import { HiddenSolenoid } from '@/components/YangMills/Electromagnetism/HiddenSolenoid';
 import { ClosedBox } from '@/components/YangMills/Electromagnetism/ClosedBox';
 import { DiracSphere } from '@/components/YangMills/Electromagnetism/DiracSphere';
+import { ColourTransport } from '@/components/YangMills/NonAbelian/ColourTransport';
+import { WavesThatCollide } from '@/components/YangMills/NonAbelian/WavesThatCollide';
+import { WhoInteracts } from '@/components/YangMills/NonAbelian/WhoInteracts';
 import { AFirstLook } from '@/components/YangMills/TheProblem/AFirstLook';
 import { GrowTheBox } from '@/components/YangMills/TheProblem/GrowTheBox';
 import { WhichGroup } from '@/components/YangMills/TheProblem/WhichGroup';
@@ -19,9 +22,12 @@ const DEMOS = {
   Currencies, WhatSurvives, FixTheGauge,
   DrawALoop, ShrinkTheLoop, RollingBall,
   HiddenSolenoid, ClosedBox, DiracSphere,
+  ColourTransport, WavesThatCollide, WhoInteracts,
 };
 
 beforeAll(() => {
+  // jsdom has no canvas; the drawing code treats a missing context as nothing to draw on.
+  HTMLCanvasElement.prototype.getContext = (() => null) as typeof HTMLCanvasElement.prototype.getContext;
   globalThis.ResizeObserver ??= class {
     observe() {}
     unobserve() {}
