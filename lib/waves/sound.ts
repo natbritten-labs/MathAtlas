@@ -97,3 +97,30 @@ export function noteName(f: number): { name: string; cents: number } {
   const name = `${names[((nearest % 12) + 12) % 12]}${octave}`;
   return { name, cents: Math.round((semis - nearest) * 100) };
 }
+
+/**
+ * Emission times τ of the sound that reaches a listener at (along, side) at time t, from a source
+ * moving along x with position vτ: the solutions of t = τ + r(τ)/c with τ ≤ t. One below the speed
+ * of sound; none or two above it (before and after the boom).
+ */
+export function emissionTimes(t: number, v: number, along: number, side: number, c: number): number[] {
+  // (c(t − τ))² = (along − vτ)² + side², a quadratic in τ with the causal condition τ ≤ t.
+  const A = c * c - v * v;
+  const B = -2 * (c * c * t - v * along);
+  const K = c * c * t * t - along * along - side * side;
+  if (Math.abs(A) < 1e-9) {
+    const tau = -K / B;
+    return tau <= t && Number.isFinite(tau) ? [tau] : [];
+  }
+  const disc2 = B * B - 4 * A * K;
+  if (disc2 < 0) return [];
+  const s = Math.sqrt(disc2);
+  return [(-B - s) / (2 * A), (-B + s) / (2 * A)].filter((tau) => tau <= t + 1e-12);
+}
+
+/** Frequency heard divided by frequency sent, for sound that left at τ. */
+export function heardRatio(tau: number, v: number, along: number, side: number, c: number): number {
+  const dx = along - v * tau;
+  const r = Math.hypot(dx, side);
+  return 1 / Math.abs(1 - (v / c) * (dx / Math.max(r, 1e-9)));
+}

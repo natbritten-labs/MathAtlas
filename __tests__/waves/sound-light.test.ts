@@ -5,6 +5,8 @@ import {
   decibels,
   dopplerAtAngle,
   dopplerShift,
+  emissionTimes,
+  heardRatio,
   machAngle,
   measuredWavelengths,
   noteName,
@@ -86,6 +88,29 @@ describe('sound', () => {
     expect(noteName(440)).toEqual({ name: 'A4', cents: 0 });
     expect(noteName(261.63).name).toBe('C4');
     expect(noteName(NaN).name).toBe('—');
+  });
+});
+
+describe('sound reaching a listener beside the road', () => {
+  it('solves t = τ + r(τ)/c, with one answer below the speed of sound', () => {
+    for (const v of [0, 30, 200, 330]) {
+      const taus = emissionTimes(0.4, v, 5, 12, 343);
+      expect(taus).toHaveLength(1);
+      expect(taus[0] + Math.hypot(5 - v * taus[0], 12) / 343).toBeCloseTo(0.4, 9);
+    }
+  });
+
+  it('is silent before the boom and double after it, above the speed of sound', () => {
+    // The Mach cone reaches a listener at sideways distance s when t = along/v + (s/c) cos α.
+    const v = 686;
+    const boom = (10 / 343) * Math.cos(machAngle(2));
+    expect(emissionTimes(boom - 1e-4, v, 0, 10, 343)).toHaveLength(0);
+    expect(emissionTimes(boom + 1e-4, v, 0, 10, 343)).toHaveLength(2);
+  });
+
+  it('gives the textbook shifts far ahead and far behind', () => {
+    expect(heardRatio(0, 34.3, 1e6, 0, 343)).toBeCloseTo(dopplerShift(1, 343, 34.3), 9);
+    expect(heardRatio(0, 34.3, -1e6, 0, 343)).toBeCloseTo(dopplerShift(1, 343, -34.3), 9);
   });
 });
 
