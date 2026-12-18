@@ -18,6 +18,16 @@ import { oneIn, pct } from '../shared/format';
 const rateAt = (pos: number, lo: number, hi: number) => 1 / (lo * Math.pow(hi / lo, pos / 100));
 const posOf = (rate: number, lo: number, hi: number) => (100 * Math.log(1 / rate / lo)) / Math.log(hi / lo);
 
+/** A compact "1 in N" for the stat tiles, e.g. "1:73M". */
+function short(p: number): string {
+  const n = 1 / p;
+  if (!Number.isFinite(n)) return '—';
+  if (n >= 1e9) return `1:${+(n / 1e9).toFixed(1)}B`;
+  if (n >= 1e6) return `1:${+(n / 1e6).toFixed(1)}M`;
+  if (n >= 1e3) return `1:${Math.round(n / 1e3)}k`;
+  return `1:${Math.round(n)}`;
+}
+
 const SIDS = [1000, 50_000] as const;
 const MURDER = [10_000, 10_000_000] as const;
 
@@ -52,8 +62,7 @@ export function TwoDeathsDemo() {
       <div className="p-3" style={{ background: INK.background, color: INK.text }}>
         <PixelSvg height={170} label="Chance of each explanation for two infant deaths in one family, on a log scale.">
           {(w) => {
-            const left = Math.min(150, w * 0.38);
-            const x = linear(-12, -3, left, w - 14);
+            const x = linear(-12, -3, 14, w - 18);
             const lg = (p: number) => Math.max(-12, Math.min(-3, Math.log10(p)));
             return (
               <>
@@ -67,13 +76,13 @@ export function TwoDeathsDemo() {
                 ))}
                 {bars.map((b, i) => (
                   <g key={b.label}>
-                    <text x={left - 6} y={30 + i * 40} fontSize={FONT.tick} fill={INK.text} textAnchor="end">
-                      {b.label}
+                    <text x={x(-12) + 4} y={20 + i * 40} fontSize={FONT.tick} fill={INK.text}>
+                      {b.label}: {oneIn(b.p)}
                     </text>
-                    <rect x={x(-12)} y={16 + i * 40} width={Math.max(0, x(lg(b.p)) - x(-12))} height={20} fill={b.colour} fillOpacity={0.8} />
+                    <rect x={x(-12)} y={25 + i * 40} width={Math.max(0, x(lg(b.p)) - x(-12))} height={14} fill={b.colour} fillOpacity={0.8} />
                   </g>
                 ))}
-                <text x={(left + w) / 2} y={164} fontSize={FONT.tick} fill={INK.dim} textAnchor="middle">
+                <text x={w / 2} y={164} fontSize={FONT.tick} fill={INK.dim} textAnchor="middle">
                   probability for a family (log scale)
                 </text>
               </>
@@ -89,8 +98,8 @@ export function TwoDeathsDemo() {
           <LabeledSlider label="A second murder after a first is × (illustrative)" value={murderDep} min={1} max={1000} onValueChange={(v) => setMurderDep(Math.round(v))} />
         </div>
         <div className="grid grid-cols-3 gap-3">
-          <DemoStat value={oneIn(r.squared)} label="the figure in court" />
-          <DemoStat value={oneIn(r.twoSids)} label="two SIDS deaths, with dependence" tone="emerald" />
+          <DemoStat value={short(r.squared)} label="the figure in court" />
+          <DemoStat value={short(r.twoSids)} label="two SIDS deaths, with dependence" tone="emerald" />
           <DemoStat value={pct(r.pInnocent)} label="P(natural | two deaths)" tone="cyan" />
         </div>
         <DemoCallout>{callout}</DemoCallout>

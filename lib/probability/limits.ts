@@ -121,3 +121,63 @@ export function tailShare(values: readonly number[], z: number): { observed: num
   const outside = values.filter((v) => Math.abs(v) > z).length;
   return { observed: values.length ? outside / values.length : 0, normal: 2 * (1 - normalCdf(z)) };
 }
+
+/**
+ * A running-mean path like `runningMeanPath`, together with the last step at which the running
+ * mean was more than eps from `target`. The strong law says that, with probability 1, there is
+ * such a last step: after it the mean never leaves the band again.
+ */
+export function runningMeanWithExit(
+  rng: Rng,
+  source: Source,
+  n: number,
+  target: number,
+  eps: number,
+  points = 240,
+): { path: { n: number; mean: number }[]; lastExit: number } {
+  const marks = checkpoints(n, points);
+  const path: { n: number; mean: number }[] = [];
+  let sum = 0;
+  let m = 0;
+  let lastExit = 0;
+  for (let i = 1; i <= n; i++) {
+    sum += source.sample(rng);
+    const mean = sum / i;
+    if (!(Math.abs(mean - target) <= eps)) lastExit = i;
+    if (i === marks[m]) {
+      path.push({ n: i, mean });
+      m++;
+    }
+  }
+  return { path, lastExit };
+}
+
+/** Means of `count` independent samples of size n. */
+export function sampleMeansOf(rng: Rng, source: Source, n: number, count: number): number[] {
+  const out: number[] = [];
+  for (let c = 0; c < count; c++) {
+    let s = 0;
+    for (let i = 0; i < n; i++) s += source.sample(rng);
+    out.push(s / n);
+  }
+  return out;
+}
+
+/**
+ * Running means of `paths` coin-flip sequences (heads with probability p), recorded at the given
+ * checkpoints (ascending). Row r holds path r's means at each checkpoint.
+ */
+export function coinMeanPaths(rng: Rng, p: number, marks: readonly number[], paths: number): number[][] {
+  const out: number[][] = [];
+  for (let r = 0; r < paths; r++) {
+    const row: number[] = [];
+    let heads = 0;
+    let i = 0;
+    for (const m of marks) {
+      for (; i < m; i++) if (rng() < p) heads++;
+      row.push(heads / m);
+    }
+    out.push(row);
+  }
+  return out;
+}

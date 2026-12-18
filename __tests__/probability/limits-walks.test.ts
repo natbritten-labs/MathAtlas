@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { SOURCES, checkpoints, distanceFromNormal, galtonDrop, getSource, runningMeanPath, scaledSums, tailShare } from '@/lib/probability/limits';
-import { sumDistribution } from '@/lib/probability/variance';
+import { SOURCES, checkpoints, coinMeanPaths, distanceFromNormal, galtonDrop, getSource, runningMeanPath, runningMeanWithExit, sampleMeansOf, scaledSums, tailShare } from '@/lib/probability/limits';
+import { binomialDeviation, sumDistribution } from '@/lib/probability/variance';
 import {
   POLYA_3D,
   aheadDistribution,
@@ -224,5 +224,48 @@ describe('Poisson processes', () => {
     expect(t.expected[0]).toBeCloseTo(108.7, 1);
     expect(t.expected[1]).toBeCloseTo(66.3, 1);
     expect(countTable(all, 4).mean).toBeCloseTo(0.7, 12);
+  });
+});
+
+describe('running means with a last exit, sample means and coin paths', () => {
+  it('finds the last step outside the band, matching a direct scan', () => {
+    const src = getSource('die');
+    const { path, lastExit } = runningMeanWithExit(mulberry32(5), src, 5000, 3.5, 0.1);
+    const rng = mulberry32(5);
+    let sum = 0;
+    let last = 0;
+    for (let i = 1; i <= 5000; i++) {
+      sum += src.sample(rng);
+      if (Math.abs(sum / i - 3.5) > 0.1) last = i;
+    }
+    expect(lastExit).toBe(last);
+    expect(path[path.length - 1].n).toBe(5000);
+    expect(path[path.length - 1].mean).toBeCloseTo(sum / 5000, 12);
+  });
+
+  it('keeps Cauchy averages as spread as single draws: about half beyond 1 for every n', () => {
+    const src = getSource('cauchy');
+    for (const n of [1, 100]) {
+      const means = sampleMeansOf(mulberry32(n), src, n, 4000);
+      const share = means.filter((m) => Math.abs(m) > 1).length / means.length;
+      expect(Math.abs(share - 0.5)).toBeLessThan(0.03);
+    }
+  });
+
+  it('shrinks normal averages like 1/√n', () => {
+    const means = sampleMeansOf(mulberry32(3), getSource('normal'), 100, 4000);
+    const sd = Math.sqrt(means.reduce((s, m) => s + m * m, 0) / means.length);
+    expect(sd).toBeGreaterThan(0.09);
+    expect(sd).toBeLessThan(0.11);
+  });
+
+  it('records coin paths at the checkpoints, with the deviation share near the exact binomial tail', () => {
+    const marks = checkpoints(400, 40);
+    const rows = coinMeanPaths(mulberry32(8), 0.5, marks, 3000);
+    expect(rows).toHaveLength(3000);
+    expect(rows[0]).toHaveLength(marks.length);
+    const last = marks.length - 1;
+    const outside = rows.filter((r) => Math.abs(r[last] - 0.5) >= 0.05 - 1e-12).length / rows.length;
+    expect(Math.abs(outside - binomialDeviation(400, 0.5, 0.05))).toBeLessThan(0.03);
   });
 });
