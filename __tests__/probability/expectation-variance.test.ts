@@ -143,3 +143,31 @@ describe('variance and Chebyshev', () => {
     expect(binomialDeviation(4, 0.5, 0.25)).toBeCloseTo(10 / 16, 12);
   });
 });
+
+describe('tail cases and linked dice', () => {
+  it('tail-case samplers are standardised and match the exact tails', async () => {
+    const { sampleTailCase, linkedDiceSum, sampleLinkedDice } = await import('@/lib/probability/variance');
+    const rng = mulberry32(17);
+    for (const c of TAIL_CASES) {
+      const xs = Array.from({ length: 100_000 }, () => sampleTailCase(rng, c.id));
+      const m = xs.reduce((a, b) => a + b, 0) / xs.length;
+      const v = xs.reduce((a, b) => a + (b - m) ** 2, 0) / xs.length;
+      expect(Math.abs(m), c.id).toBeLessThan(0.02);
+      expect(v, c.id).toBeCloseTo(1, 1);
+      for (const k of [1.5, 2]) {
+        const share = xs.filter((x) => Math.abs(x) >= k - 1e-12).length / xs.length;
+        expect(Math.abs(share - exactTail(c.id, k)), `${c.id} ${k}`).toBeLessThan(0.006);
+      }
+    }
+    for (const linking of ['independent', 'copies', 'opposites'] as const)
+      for (const n of [1, 2, 5, 6]) {
+        const d = linkedDiceSum(n, linking);
+        const m = moments([...d.keys()], [...d.values()]);
+        const expected = linking === 'independent' ? n * 35 / 12 : linking === 'copies' ? n * n * 35 / 12 : (n % 2) * 35 / 12;
+        expect(m.variance, `${linking} ${n}`).toBeCloseTo(expected, 9);
+        expect(m.mean).toBeCloseTo(3.5 * n, 9);
+        const x = sampleLinkedDice(rng, n, linking);
+        expect(d.has(x)).toBe(true);
+      }
+  });
+});

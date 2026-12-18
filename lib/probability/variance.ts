@@ -86,3 +86,55 @@ export function binomialDeviation(n: number, p: number, eps: number): number {
   const above = 1 - binomialCdf(Math.ceil(n * (p + eps) - 1e-9) - 1, n, p);
   return Math.min(1, Math.max(0, below + above));
 }
+
+/** A draw from each tail case, standardised to mean 0 and standard deviation 1. */
+export function sampleTailCase(rng: () => number, kind: TailCase, k0 = 2): number {
+  switch (kind) {
+    case 'normal': {
+      const u = 1 - rng();
+      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rng());
+    }
+    case 'uniform':
+      return Math.sqrt(3) * (2 * rng() - 1);
+    case 'exponential':
+      return -Math.log(1 - rng()) - 1;
+    case 'binomial': {
+      let s = 0;
+      for (let i = 0; i < 10; i++) if (rng() < 0.5) s++;
+      return (s - 5) / Math.sqrt(2.5);
+    }
+    case 'extreme': {
+      // Mass 1/(2k0²) at each of ±k0 and the rest at 0: variance 1.
+      const u = rng();
+      const q = 1 / (2 * k0 * k0);
+      return u < q ? -k0 : u < 2 * q ? k0 : 0;
+    }
+  }
+}
+
+export type Linking = 'independent' | 'copies' | 'opposites';
+
+/**
+ * The sum of n dice that are independent, all showing the same face, or paired off so that each
+ * pair shows opposite faces (x and 7 − x). Exact distribution of the sum.
+ */
+export function linkedDiceSum(n: number, linking: Linking): Map<number, number> {
+  const die = [1, 2, 3, 4, 5, 6];
+  const p = die.map(() => 1 / 6);
+  if (linking === 'independent') return sumDistribution(die, p, n);
+  if (linking === 'copies') return new Map(die.map((f) => [n * f, 1 / 6]));
+  const pairs = Math.floor(n / 2);
+  const out = new Map<number, number>();
+  if (n % 2 === 0) out.set(7 * pairs, 1);
+  else die.forEach((f) => out.set(7 * pairs + f, 1 / 6));
+  return out;
+}
+
+/** One draw of that sum. */
+export function sampleLinkedDice(rng: () => number, n: number, linking: Linking): number {
+  if (linking === 'copies') return n * (1 + Math.floor(rng() * 6));
+  if (linking === 'opposites') return 7 * Math.floor(n / 2) + (n % 2 ? 1 + Math.floor(rng() * 6) : 0);
+  let s = 0;
+  for (let i = 0; i < n; i++) s += 1 + Math.floor(rng() * 6);
+  return s;
+}
