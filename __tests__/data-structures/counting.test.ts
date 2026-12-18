@@ -90,8 +90,8 @@ describe('Catalan numbers and random BSTs', () => {
 
   it('counts the insertion orders of each shape, summing to n!', () => {
     for (let n = 1; n <= 7; n++) {
-      const total = allShapes(n).reduce((s, sh) => s + ordersForShape(sh), 0n);
-      let f = 1n;
+      const total = allShapes(n).reduce((s, sh) => s + ordersForShape(sh), BigInt(0));
+      let f = BigInt(1);
       for (let k = 2; k <= n; k++) f *= BigInt(k);
       expect(total).toBe(f);
     }

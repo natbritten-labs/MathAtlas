@@ -12,7 +12,7 @@ export interface Shape {
 
 /** Cₙ exactly, as a BigInt. */
 export function catalanBig(n: number): bigint {
-  let c = 1n;
+  let c = BigInt(1);
   for (let k = 0; k < n; k++) c = (c * BigInt(2 * (2 * k + 1))) / BigInt(k + 2);
   return c;
 }
@@ -24,9 +24,9 @@ export function catalan(n: number): number {
 
 /** Cₙ by the recurrence Cₙ = Σ Cᵢ Cₙ₋₁₋ᵢ: choose the root, then a shape on each side. */
 export function catalanByRecurrence(n: number): bigint[] {
-  const c: bigint[] = [1n];
+  const c: bigint[] = [BigInt(1)];
   for (let m = 1; m <= n; m++) {
-    let s = 0n;
+    let s = BigInt(0);
     for (let i = 0; i < m; i++) s += c[i] * c[m - 1 - i];
     c.push(s);
   }
@@ -72,8 +72,8 @@ export function dyckPath(s: Shape | null): number[] {
 
 /** The number of insertion orders of n distinct keys that produce this BST shape: n!/∏ subtree sizes. */
 export function ordersForShape(s: Shape | null): bigint {
-  let num = 1n;
-  let den = 1n;
+  let num = BigInt(1);
+  let den = BigInt(1);
   const n = shapeSize(s);
   for (let k = 2; k <= n; k++) num *= BigInt(k);
   const walk = (t: Shape | null): number => {

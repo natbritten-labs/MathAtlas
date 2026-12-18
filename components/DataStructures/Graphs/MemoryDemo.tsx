@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
-import { CountChart } from '@/components/Algorithms/shared/CountChart';
+import { CountChart, type Series } from '@/components/Algorithms/shared/CountChart';
 import { breakEvenEdges, memoryBytes } from '@/lib/data-structures/graphs';
 import { INK } from '../shared/palette';
 
@@ -47,13 +47,13 @@ export function MemoryDemo() {
           yLabel="bytes"
           label={`Memory for a graph of ${n} vertices against its average degree`}
           height={280}
-          series={[
+          series={([
             { label: 'matrix, one byte a cell', colour: INK.wrong, points: line(() => memoryBytes('matrix', n, 0)) },
             { label: 'matrix, one bit a cell', colour: INK.special, points: line(() => bits) },
             { label: 'adjacency lists', colour: INK.item, points: line((e) => memoryBytes('lists', n, e)) },
             { label: 'packed lists (CSR)', colour: INK.done, points: line((e) => memoryBytes('csr', n, e)) },
             { label: 'your graph, as lists', colour: INK.current, dotsOnly: true, points: [[degree, lists]] },
-          ].map((s) => (s.dotsOnly ? s : { ...s, points: s.points.filter((_, i) => i % 5 === 0) }))}
+          ] as Series[]).map((s) => (s.dotsOnly ? s : { ...s, points: s.points.filter((_, i) => i % 5 === 0) }))}
         />
       </div>
       <DemoControls>
