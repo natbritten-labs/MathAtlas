@@ -33,7 +33,7 @@ const STEPS: Step[] = [
     title: 'In 2D: YES (proven)',
     equation: 'sup |v(x,t)| < \u221E  for all t > 0',
     description:
-      'Ladyzhenskaya (1969) proved that in two dimensions, smooth initial data always produce smooth solutions for all time. The vortex-stretching mechanism that could create singularities does not exist in 2D.',
+      'Ladyzhenskaya (1959) proved that in two dimensions, smooth initial data always produce smooth solutions for all time. The vortex-stretching mechanism that could create singularities does not exist in 2D.',
   },
   {
     title: 'In 3D: UNKNOWN',

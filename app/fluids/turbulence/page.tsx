@@ -122,7 +122,7 @@ export default function TurbulencePage() {
             infinite vorticity) in finite time.
           </p>
           <p>
-            In 2D the question is settled: Olga Ladyzhenskaya proved in 1969 that smooth
+            In 2D the question is settled: Olga Ladyzhenskaya proved in 1959 that smooth
             solutions exist for all time. The key difference is that in 2D there is no{' '}
             <strong>vortex stretching</strong> &mdash; the mechanism by which vortex tubes in 3D
             can intensify without bound. In 3D, vortex stretching is present, and nobody has
