@@ -41,5 +41,7 @@ export function pick(rng: Rng, weights: readonly number[]): number {
     r -= Math.max(0, weights[i]);
     if (r < 0) return i;
   }
+  // Rounding can leave r at 0: fall back to the last index that has weight.
+  for (let i = weights.length - 1; i >= 0; i--) if (weights[i] > 0) return i;
   return weights.length - 1;
 }

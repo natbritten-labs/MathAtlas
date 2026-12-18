@@ -1,146 +1,143 @@
-'use client';
-
+import React from 'react';
+import Link from 'next/link';
 import { ProbabilityPageLayout } from '@/components/Probability/ProbabilityPageLayout';
+import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
-import { DiceSumDemo } from '@/components/Probability/CentralLimit/DiceSumDemo';
-import { SampleMeanDemo } from '@/components/Probability/CentralLimit/SampleMeanDemo';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
+import { Formula, Theorem } from '@/components/ProofTechniques/shared/Proof';
+import { GaltonBoardDemo } from '@/components/Probability/CentralLimit/GaltonBoardDemo';
+import { DiceSumsDemo } from '@/components/Probability/CentralLimit/DiceSumsDemo';
 import { CLTConvergenceDemo } from '@/components/Probability/CentralLimit/CLTConvergenceDemo';
+import { HeavyTailsDemo } from '@/components/Probability/CentralLimit/HeavyTailsDemo';
+
+const LINK = 'text-module hover:underline';
 
 export default function CentralLimitPage() {
   return (
     <ProbabilityPageLayout slug="central-limit">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          The Central Limit Theorem
-        </h2>
-        <p className="text-foreground/80">
-          Average enough random things together and a bell curve appears, whatever you started with.
-          Watch it happen with dice, lopsided distributions, and a side-by-side race.
+      <PageHeader title="The Central Limit Theorem" theme="amber">
+        <p>
+          The law of large numbers says an average settles on the mean. The central limit theorem says how the remaining error is distributed: add up many independent
+          random quantities and the total is close to a normal distribution, whatever the shape of each piece. It is why heights, measurement errors and poll results
+          all look bell-shaped, and it is the reason the normal curve is everywhere in statistics.
         </p>
-      </section>
+      </PageHeader>
 
-      {/* Demo 1: Dice Sum */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Dice Sums: From Uniform to Bell Curve
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Raise the number of dice from 1 to 10 and roll thousands of times. By 3 or 4 dice, the
-          flat histogram is already a bell.
-        </p>
-        <DiceSumDemo />
-        <DeepDive title="Dice Sums: From Uniform to Bell Curve" accentColor="amber">
+      <section className="space-y-4">
+        <SectionHeader
+          title="The Galton Board"
+          theme="amber"
+          description={
+            <p>
+              Balls fall through rows of pins, bouncing left or right at each one. Run the board, or drop a thousand at once, and watch the pile take shape. Then tilt it.
+            </p>
+          }
+        />
+        <ClientOnly minHeight={680}>
+          <GaltonBoardDemo />
+        </ClientOnly>
+        <DeepDive title="Galton’s quincunx" accentColor="amber">
           <p>
-            The Central Limit Theorem (CLT) is one of the most remarkable results in all
-            of mathematics. It says that if you take <strong>any</strong> distribution --
-            no matter how skewed, lumpy, or strange -- and repeatedly draw samples of size
-            n, then the distribution of sample means will approach a <strong>normal (bell)
-            curve</strong> as n grows. You do not need to know the shape of the original
-            distribution; the averaging process itself creates normality.
-          </p>
-          <p>
-            This explains why the normal distribution appears so often in nature: heights,
-            measurement errors, and test scores are all shaped by the sum of many small,
-            independent random effects. Below, three interactive demos let you watch the
-            CLT in action and build deep intuition for why it works.
-          </p>
-          <p>
-            Rolling a single die gives a perfectly <strong>uniform</strong> distribution --
-            each outcome from 1 to 6 is equally likely. But when you sum multiple dice,
-            something magical happens: the histogram of sums begins to look like a bell
-            curve. Try increasing the number of dice from 1 to 10 and rolling thousands of
-            times to watch the transformation.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Even with just 3 or 4 dice, the histogram is
-            already recognizably bell-shaped. The CLT is not just a theoretical limit --
-            convergence happens surprisingly fast for symmetric distributions like the
-            uniform.
+            Francis Galton had the board built in 1873 and described it in his book <em>Natural Inheritance</em> (1889), calling it a quincunx after the pattern of the
+            pins. He used it to show how many small independent causes add up to the normal curve he kept finding in measurements of people. The board is a physical
+            version of de Moivre&rsquo;s theorem from{' '}
+            <Link href="/probability/distributions" className={LINK}>
+              Distributions
+            </Link>
+            : each bin counts the right bounces, a binomial count.
           </p>
         </DeepDive>
       </section>
 
-      {/* Demo 2: Sample Means */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Sample Means from Any Distribution
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick an exponential, uniform, or bimodal source and increase the sample size n. The left
-          panel is the source; on the right, the sample means close in on the normal curve and
-          narrow as n grows.
+      <section className="space-y-4">
+        <SectionHeader
+          title="Any Die Will Do"
+          theme="amber"
+          description={
+            <p>
+              Make a strange die, as lopsided as you like, by tapping its faces. Then add up several rolls. The distribution of the total is computed exactly, and it goes
+              bell-shaped anyway.
+            </p>
+          }
+        />
+        <ClientOnly minHeight={700}>
+          <DiceSumsDemo />
+        </ClientOnly>
+        <Theorem kind="Theorem" name="central limit theorem" accent="amber">
+          Let X₁, X₂, … be independent with the same distribution, mean μ and finite variance σ² &gt; 0, and let Sₙ = X₁ + … + Xₙ. Then for every z, P((Sₙ − nμ) / (σ√n)
+          ≤ z) → Φ(z), the standard normal cumulative distribution.
+        </Theorem>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          In words: the total has mean nμ and standard deviation σ√n, and once it is measured in those units its shape is the same for every starting distribution.
+          The die only decides how fast the bell appears.
         </p>
-        <SampleMeanDemo />
-        <DeepDive title="Sample Means from Any Distribution" accentColor="amber">
+      </section>
+
+      <section className="space-y-4">
+        <SectionHeader
+          title="Four Shapes, One Limit"
+          theme="amber"
+          description={
+            <p>
+              Here are averages of n draws from four very different distributions. Drag n up and they all turn normal. Switch to the standardized view to put each one on
+              the same scale, mean 0 and standard deviation 1, so you can compare shapes rather than widths.
+            </p>
+          }
+        />
+        <ClientOnly minHeight={520}>
+          <CLTConvergenceDemo />
+        </ClientOnly>
+        <Formula>sup |P(Zₙ ≤ z) − Φ(z)| ≤ C ρ / (σ³ √n), &nbsp; ρ = E|X − μ|³</Formula>
+        <DeepDive title="How fast, and who proved it" accentColor="amber">
           <p>
-            The CLT works for <strong>any</strong> source distribution with finite variance.
-            Choose from exponential, uniform, or bimodal distributions and watch how the
-            distribution of sample means evolves as you increase the sample size n. The left
-            panel shows the raw source distribution; the right panel shows the distribution
-            of sample means with a theoretical normal overlay.
+            The bound above is the Berry–Esseen theorem, proved independently by Andrew Berry in 1941 and Carl-Gustav Esseen in 1942. The error falls like 1/√n, and
+            skewed distributions, with a large third moment ρ, converge more slowly than symmetric ones. Symmetric distributions often look normal by n = 5; a strongly
+            skewed one can still be visibly lopsided at n = 30.
           </p>
           <p>
-            <strong>Key insight:</strong> The standard deviation of the sample mean shrinks
-            as 1/&radic;n. This means doubling your sample size does not halve the spread --
-            you need to quadruple it. The theoretical mean of the sample means equals the
-            population mean, while the standard error equals &sigma;/&radic;n.
+            Laplace stated a general version in his <em>Théorie analytique des probabilités</em> of 1812. Aleksandr Lyapunov gave the first rigorous proof under general
+            conditions in 1901, and Jarl Lindeberg found nearly the weakest possible conditions in 1922. The name was given by George Pólya in 1920: central as in
+            fundamental to probability.
           </p>
         </DeepDive>
       </section>
 
-      {/* Demo 3: Convergence Rate */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Convergence Speed: Which Distributions Are Fastest?
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Drag the single slider to raise n for all four distributions at once. The symmetric ones
-          turn normal first; the skewed ones need around n = 30.
+      <section className="space-y-4">
+        <SectionHeader
+          title="When It Fails"
+          theme="amber"
+          description={
+            <p>
+              The theorem needs a finite variance. Compare a source that has one with sources that do not, and look at the tails, where the difference shows.
+            </p>
+          }
+        />
+        <ClientOnly minHeight={600}>
+          <HeavyTailsDemo />
+        </ClientOnly>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          Without a finite variance, sums can still settle into a fixed shape after rescaling, but it is one of Paul Lévy&rsquo;s stable distributions rather than the
+          normal, and its tails are heavy. Using the normal curve for such data underestimates the chance of extreme events, sometimes by orders of magnitude. The
+          eigenvalues of large random matrices obey their own limit laws, studied in <ModuleLink href="/random-matrix">Random Matrices</ModuleLink>.
         </p>
-        <CLTConvergenceDemo />
-        <DeepDive title="Convergence Speed: Which Distributions Are Fastest?" accentColor="amber">
-          <p>
-            Not all distributions converge to normal at the same speed. Symmetric distributions
-            like the uniform converge very quickly (n = 3 or 4 is often enough). Skewed
-            distributions like the exponential need larger n. This 2&times;2 grid lets you
-            drag a single slider and compare all four simultaneously.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The Berry-Esseen theorem quantifies this: the
-            approximation error is at most C&rho;/(&sigma;&sup3;&radic;n), where &rho; is the
-            third absolute moment E|X&minus;&mu;|&sup3; &mdash; a measure of how heavy-tailed
-            and asymmetric the source distribution is. Light-tailed, near-symmetric
-            distributions have small &rho;/&sigma;&sup3; and converge faster. By
-            n &asymp; 30, even highly skewed distributions are approximately normal.
-          </p>
-        </DeepDive>
       </section>
 
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-amber-50 to-yellow-50 dark:from-amber-900/20 dark:to-yellow-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>
-            <strong>Universality</strong> -- sums and averages of any finite-variance distribution
-            become normal.
-          </li>
-          <li>
-            <strong>Standard error</strong> -- the spread of the mean is &sigma;/&radic;n, so
-            precision grows with &radic;n.
-          </li>
-          <li>
-            <strong>Convergence speed</strong> -- symmetric sources converge in a few samples;
-            skewed ones may need n &ge; 30.
-          </li>
-          <li>
-            <strong>Normality everywhere</strong> -- heights, errors, scores, and returns are sums
-            of many small effects.
-          </li>
+      <SummaryCard title="Key Takeaways" theme="amber">
+        <ul className="space-y-2 text-sm">
+          <li>A sum of n independent copies has mean nμ and standard deviation σ√n; standardised, it is close to normal for large n.</li>
+          <li>Only a finite variance is needed. The starting shape affects the speed, which is of order 1/√n, not the limit.</li>
+          <li>The Galton board is the theorem in wood: each ball&rsquo;s bin is a sum of independent left-or-right steps.</li>
+          <li>Heavy tails break it. Infinite variance gives stable laws with far more extreme values than a bell curve allows.</li>
         </ul>
-      </section>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also:{' '}
+          <Link href="/probability/law-of-large-numbers" className={LINK}>
+            The Law of Large Numbers
+          </Link>{' '}
+          for where the average goes, and <ModuleLink href="/statistics">Statistics</ModuleLink> for confidence intervals, which rest on this theorem.
+        </p>
+      </SummaryCard>
     </ProbabilityPageLayout>
   );
 }
