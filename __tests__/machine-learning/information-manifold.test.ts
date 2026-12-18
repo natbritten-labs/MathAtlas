@@ -1,5 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { GRID, bestGaussians, crossEntropy, entropy, gaussian, klDensities, klDivergence, mixtureDensity, normalise } from '@/lib/machine-learning/information';
+import {
+  GRID,
+  bestGaussians,
+  crossEntropy,
+  entropy,
+  gaussian,
+  huffmanLengths,
+  klDensities,
+  klDivergence,
+  letterCounts,
+  mixtureDensity,
+  normalise,
+  sharpen,
+  smoothed,
+} from '@/lib/machine-learning/information';
+import { ALICE } from '@/lib/machine-learning/data/alice';
 import { Tsne, classicalMds, components, correlation, graphDistances, swissRoll, twoNN, uniformCube } from '@/lib/machine-learning/manifold';
 import { DIGITS } from '@/lib/machine-learning/data/digits';
 import { pca, project } from '@/lib/machine-learning/pca';
@@ -20,6 +35,32 @@ describe('entropy, cross-entropy and KL', () => {
     expect(klDivergence(p, p)).toBe(0);
     expect(Math.abs(klDivergence(p, q) - klDivergence(q, p))).toBeGreaterThan(0.01);
     expect(crossEntropy([0.5, 0.5], [1, 0])).toBe(Infinity);
+  });
+
+  it('a Huffman code averages between H and H + 1 bits, exactly H for powers of two', () => {
+    const dyadic = [0.5, 0.25, 0.125, 0.125];
+    expect(huffmanLengths(dyadic)).toEqual([1, 2, 3, 3]);
+    const p = smoothed(letterCounts(ALICE), 0);
+    const L = huffmanLengths(p).reduce((s, l, i) => s + l * p[i], 0);
+    expect(L).toBeGreaterThanOrEqual(entropy(p));
+    expect(L).toBeLessThan(entropy(p) + 1);
+    // Kraft: Σ 2^-l = 1 for a complete prefix code.
+    expect(huffmanLengths(p).reduce((s, l) => s + 2 ** -l, 0)).toBeCloseTo(1, 12);
+    // Letters and the space in Alice: about 4.1 bits each, against log₂ 27 ≈ 4.75 for uniform guessing.
+    expect(entropy(p)).toBeGreaterThan(3.9);
+    expect(entropy(p)).toBeLessThan(4.2);
+  });
+
+  it('sharpening moves entropy between 0 and the maximum, and unsmoothed small samples give infinite cross-entropy', () => {
+    const p = smoothed(letterCounts(ALICE), 0);
+    expect(entropy(sharpen(p, 0))).toBe(0);
+    expect(entropy(sharpen(p, 1))).toBeCloseTo(entropy(p), 10);
+    expect(entropy(sharpen(p, 1000))).toBeCloseTo(Math.log2(27), 2);
+    const q0 = smoothed(letterCounts(ALICE.slice(0, 200)), 0);
+    expect(crossEntropy(p, q0)).toBe(Infinity);
+    const q1 = smoothed(letterCounts(ALICE.slice(0, 200)), 0.5);
+    expect(crossEntropy(p, q1)).toBeCloseTo(entropy(p) + klDivergence(p, q1), 10);
+    expect(Number.isFinite(crossEntropy(p, q1))).toBe(true);
   });
 
   it('forward KL covers both modes, reverse KL picks one', () => {

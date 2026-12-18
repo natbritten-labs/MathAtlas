@@ -90,3 +90,49 @@ export function bestGaussians(p: readonly number[]): { forward: { mu: number; sd
   }
   return { forward, reverse: { mu: best.mu, sd: best.sd } };
 }
+
+/**
+ * Codeword lengths of a Huffman code for p (Huffman, 1952): repeatedly merge the two least likely
+ * symbols. Its average length L satisfies H(p) ≤ L < H(p) + 1, the best any symbol-by-symbol
+ * prefix code can do. Symbols with zero probability get no codeword (length 0).
+ */
+export function huffmanLengths(p: readonly number[]): number[] {
+  const lengths = p.map(() => 0);
+  let nodes = p.flatMap((w, i) => (w > 0 ? [{ w, symbols: [i] }] : []));
+  if (nodes.length === 1) lengths[nodes[0].symbols[0]] = 1;
+  while (nodes.length > 1) {
+    nodes.sort((a, b) => a.w - b.w);
+    const [a, b] = nodes;
+    for (const s of [...a.symbols, ...b.symbols]) lengths[s]++;
+    nodes = [{ w: a.w + b.w, symbols: [...a.symbols, ...b.symbols] }, ...nodes.slice(2)];
+  }
+  return lengths;
+}
+
+/** Counts of the letters a–z and the space in text (other characters ignored), in that order. */
+export const LETTERS = 'abcdefghijklmnopqrstuvwxyz ';
+export function letterCounts(text: string): number[] {
+  const counts = new Array<number>(LETTERS.length).fill(0);
+  for (const c of text.toLowerCase()) {
+    const i = LETTERS.indexOf(c);
+    if (i >= 0) counts[i]++;
+  }
+  return counts;
+}
+
+/** Add-k smoothed probabilities from counts. With k = 0 an unseen symbol gets probability 0. */
+export function smoothed(counts: readonly number[], k: number): number[] {
+  const total = counts.reduce((a, b) => a + b, 0) + k * counts.length;
+  return total > 0 ? counts.map((c) => (c + k) / total) : counts.map(() => 1 / counts.length);
+}
+
+/** p raised to the power 1/T and renormalised; T → 0 keeps only the likeliest symbol. */
+export function sharpen(p: readonly number[], T: number): number[] {
+  if (T <= 1e-3) {
+    const m = p.indexOf(Math.max(...p));
+    return p.map((_, i) => (i === m ? 1 : 0));
+  }
+  const logs = p.map((v) => (v > 0 ? Math.log(v) / T : -Infinity));
+  const mx = Math.max(...logs);
+  return normalise(logs.map((l) => Math.exp(l - mx)));
+}
