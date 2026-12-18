@@ -1,0 +1,9 @@
+Take the viscosity out of the Navier Stokes equations and you get the equations that Leonhard Euler published in seventeen fifty-seven. With nothing left to smooth the flow, this is the natural place to look for a breakdown.
+
+The first demo is flat, a two dimensional flow. Orange turns one way, blue turns the other. Watch the layers being drawn out, thinner and thinner. The purple line is the largest vorticity, and it doesn't move. The other curve, the steepest gradient, keeps climbing. When the layers get too thin for the grid, the run stops. Pick a finer grid and it follows the same curve for longer. There is a proof that the true curve never reaches infinity.
+
+In three dimensions, vortices can also be stretched. The second demo is a model on a circle, with just two effects, stretching and carrying. At zero, stretching acts alone, and there's an exact solution, shown as pink dots. It blows up right on time. The red line shows one divided by the tallest point, so a blow-up is the moment it hits zero. Now turn up the carrying. The blow-up comes later and later, and at one, the curve sine x simply stands still.
+
+The last demo models a discovery that Guo Luo and Thomas Hou made on a computer in twenty fourteen. They found a swirling flow in a cylinder where the vorticity grows without any sign of stopping, right at the wall. Run the model on several grids. Each one gives out at some point, and each one suggests a time for the singularity. The question is whether those times agree. For this small model there is a proof that the blow-up is real.
+
+For the full equations, the story is still being written. There are long computer assisted proofs, and since September of twenty twenty-six, claims of blow-up from perfectly smooth starts. None of those have been refereed. And even a true singularity for Euler would leave the question of whether a little viscosity can prevent it.
