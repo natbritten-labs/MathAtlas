@@ -79,8 +79,8 @@ export default function StringMatchingPage() {
             On English text the naive method and KMP both do about one comparison per character, because most alignments fail on the first letter. Horspool’s simplification (Nigel
             Horspool, 1980) of the Boyer–Moore algorithm (Robert Boyer and J Strother Moore, 1977) does far better by reading the pattern from its right end: if the text character
             there does not occur in the pattern at all, no alignment covering it can match, and the pattern jumps its whole length. Searching for “the White Rabbit” it makes 1,193
-            comparisons in all, about one for every nine characters of text, and the longer the pattern the fewer it needs. Variants of Boyer–Moore are what text editors and the
-            grep tool use.
+            comparisons in all, about one for every nine characters of text, and the longer the pattern the fewer it needs. GNU grep, for one, uses a Boyer–Moore
+            variant to search for fixed strings.
           </p>
         </section>
 

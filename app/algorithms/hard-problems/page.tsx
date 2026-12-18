@@ -112,7 +112,7 @@ export default function HardProblemsPage() {
             A guarantee is a worst case, and typical maps are far kinder: 2-opt, which promises nothing, usually beats the double tree, which promises a factor of 2. Practical solvers
             combine both ideas. Local search such as the Lin–Kernighan heuristic (Shen Lin and Brian Kernighan, 1973) finds tours within a percent or two of optimal on maps of
             millions of cities, and lower bounds from linear programming prove how close they are. That is how the Concorde solver (David Applegate, Robert Bixby, Vašek Chvátal and
-            William Cook) proved a tour through 85,900 points of a circuit-board layout optimal in 2006: hard in the worst case does not mean hopeless in practice.
+            William Cook) proved a tour through 85,900 points of a computer-chip layout optimal in 2006: hard in the worst case does not mean hopeless in practice.
           </p>
         </section>
 

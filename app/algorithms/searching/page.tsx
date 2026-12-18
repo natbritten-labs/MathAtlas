@@ -27,7 +27,7 @@ export default function SearchingPage() {
           <p>
             Finding an item in an unsorted list means looking at every item, n probes in the worst case. If the list is sorted, one probe in the middle rules out half of it, and
             repeating that finds any item among a million in 20 probes. Binary search is the first big payoff from keeping data in order, and also a famous trap: it is short, and
-            remarkably easy to get wrong.
+            easy to get wrong.
           </p>
         </PageHeader>
 

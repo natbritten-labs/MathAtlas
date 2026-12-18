@@ -65,7 +65,7 @@ export default function ShortestPathsPage() {
               results moved that picture. In 2024 Bernhard Haeupler, Richard Hladík, Václav Rozhoň, Robert Tarjan and Jakub Tětek showed that Dijkstra’s algorithm with a suitably
               designed heap is <em>universally optimal</em> for the problem of producing the vertices in distance order: on every graph, it is as fast as any algorithm can be on that
               graph’s worst choice of edge lengths (best paper at FOCS 2024). Then in 2025 Ran Duan, Jiayi Mao, Xiao Mao, Xinkai Shu and Longhui Yin gave a deterministic algorithm for
-              directed graphs running in O(E log<sup>2/3</sup> V) time, the first to beat Dijkstra’s bound on sparse graphs in the comparison-addition model, by not sorting the
+              directed graphs with non-negative real lengths running in O(E log<sup>2/3</sup> V) time, the first to beat Dijkstra’s bound on sparse graphs in the comparison-addition model, by not sorting the
               vertices at all (best paper at STOC 2025). It is a theoretical advance; for road maps, practical route planners instead precompute shortcuts so that each query explores
               only a tiny part of the map.
             </p>
