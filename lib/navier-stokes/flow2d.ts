@@ -829,3 +829,50 @@ export function rescaled(flow: Flow2D, lambda: number): Flow2D {
 export function resolvedWavenumber(n: number): number {
   return Math.ceil(n / 3) - 1;
 }
+
+/**
+ * Split a periodic velocity field into a divergence-free part and a gradient part (the Helmholtz
+ * decomposition, which is what the pressure does in the equations): u = w + ∇φ with ∇·w = 0. The
+ * mean flow goes with the divergence-free part.
+ */
+export function helmholtz(
+  u: ArrayLike<number>,
+  v: ArrayLike<number>,
+  n: number,
+): { free: { u: Float64Array; v: Float64Array }; gradient: { u: Float64Array; v: Float64Array } } {
+  if (!isPowerOfTwo(n) || u.length !== n * n || v.length !== n * n) throw new RangeError('helmholtz: n must be a power of two matching the fields');
+  const ur = Float64Array.from(u);
+  const ui = new Float64Array(n * n);
+  const vr = Float64Array.from(v);
+  const vi = new Float64Array(n * n);
+  fft2(ur, ui, n);
+  fft2(vr, vi, n);
+  const gur = new Float64Array(n * n);
+  const gui = new Float64Array(n * n);
+  const gvr = new Float64Array(n * n);
+  const gvi = new Float64Array(n * n);
+  for (let y = 0; y < n; y++) {
+    const ky = wavenumber(y, n);
+    for (let x = 0; x < n; x++) {
+      const kx = wavenumber(x, n);
+      const k2 = kx * kx + ky * ky;
+      if (k2 === 0) continue;
+      const i = y * n + x;
+      const dr = (kx * ur[i] + ky * vr[i]) / k2;
+      const di = (kx * ui[i] + ky * vi[i]) / k2;
+      gur[i] = kx * dr;
+      gui[i] = kx * di;
+      gvr[i] = ky * dr;
+      gvi[i] = ky * di;
+      ur[i] -= gur[i];
+      ui[i] -= gui[i];
+      vr[i] -= gvr[i];
+      vi[i] -= gvi[i];
+    }
+  }
+  ifft2(ur, ui, n);
+  ifft2(vr, vi, n);
+  ifft2(gur, gui, n);
+  ifft2(gvr, gvi, n);
+  return { free: { u: ur, v: vr }, gradient: { u: gur, v: gvr } };
+}

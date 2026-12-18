@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { fft, fft2, ifft, ifft2 } from '@/lib/navier-stokes/fft';
-import { Flow2D, gaussianVortices, randomVorticity, rescaled, sampleGrid, shearLayers, taylorGreen } from '@/lib/navier-stokes/flow2d';
+import { Flow2D, gaussianVortices, helmholtz, randomVorticity, rescaled, sampleGrid, shearLayers, taylorGreen } from '@/lib/navier-stokes/flow2d';
 
 describe('FFT', () => {
   it('matches the direct DFT and inverts exactly', () => {
@@ -202,5 +202,25 @@ describe('Flow2D field helpers', () => {
     // ω = 2 sin x sin y, so |∇ω| peaks at 2.
     expect(tg.maxVorticityGradient()).toBeCloseTo(2, 6);
     expect(tg.tailShare()).toBeLessThan(1e-20);
+  });
+});
+
+describe('helmholtz', () => {
+  it('splits a field into a divergence-free part and a gradient, orthogonally', () => {
+    const n = 32;
+    const tg = taylorGreen(n, 1);
+    // Gradient of φ = cos(x + 2y): (−sin(x + 2y), −2 sin(x + 2y)).
+    const g = (k: number) => Math.sin((2 * Math.PI * (k % n)) / n + (4 * Math.PI * Math.floor(k / n)) / n);
+    const u = tg.u.map((val, k) => val - g(k) + 0.3);
+    const v = tg.v.map((val, k) => val - 2 * g(k));
+    const { free, gradient } = helmholtz(u, v, n);
+    let dot = 0;
+    for (let k = 0; k < n * n; k++) {
+      expect(free.u[k]).toBeCloseTo(tg.u[k] + 0.3, 10);
+      expect(free.v[k]).toBeCloseTo(tg.v[k], 10);
+      expect(gradient.u[k] + free.u[k]).toBeCloseTo(u[k], 10);
+      dot += free.u[k] * gradient.u[k] + free.v[k] * gradient.v[k];
+    }
+    expect(Math.abs(dot) / (n * n)).toBeLessThan(1e-10);
   });
 });

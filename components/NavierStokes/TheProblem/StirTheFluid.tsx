@@ -63,7 +63,7 @@ export function StirTheFluid({ grid }: { grid?: number }) {
   const d = flow.diagnostics();
   const w = view === 'vorticity' ? flow.vorticity() : sim.dye!;
   const first = sim.history[0];
-  const scale = view === 'vorticity' ? Math.max(1, (first?.maxVorticity ?? 1) * 0.8, 2) : 1;
+  const scale = view === 'vorticity' ? Math.max(0.3, (first?.maxVorticity ?? 1) * 0.3, d.maxVorticity * 0.8) : 1;
 
   const restart = (s: Start) => {
     setStart(s);

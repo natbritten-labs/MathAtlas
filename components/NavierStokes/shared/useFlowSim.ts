@@ -13,6 +13,8 @@ export interface FlowSimSetup extends FlowOptions {
   dye?: (n: number) => Float64Array;
   /** Stop advancing at this time (default: run for ever). */
   until?: number;
+  /** Most simulated time per second of watching, so a fast computer does not rush past the action. */
+  rate?: number;
 }
 
 /**
@@ -25,6 +27,7 @@ export function useFlowSim(ref: RefObject<Element | null>, setup: FlowSimSetup, 
   const dye = useRef<Float64Array | null>(null);
   const history = useRef<FlowDiagnostics[]>([]);
   const nextSample = useRef(0);
+  const allowance = useRef(0);
   const [version, setVersion] = useState(0);
   const setupRef = useRef(setup);
   setupRef.current = setup;
@@ -84,7 +87,18 @@ export function useFlowSim(ref: RefObject<Element | null>, setup: FlowSimSetup, 
     return true;
   }, [sampleEvery]);
 
-  const tick = useStepper(ref, running, advance, budgetMs);
+  const paced = useCallback(() => {
+    if (allowance.current <= 0) return false;
+    const before = flow.current?.t ?? 0;
+    const did = advance();
+    allowance.current -= (flow.current?.t ?? 0) - before;
+    return did;
+  }, [advance]);
+  const earn = useCallback((dt: number) => {
+    const rate = setupRef.current.rate ?? 2;
+    allowance.current = Math.min(allowance.current + dt * rate, 0.1 * rate);
+  }, []);
+  const tick = useStepper(ref, running, paced, budgetMs, earn);
 
   const stir = useCallback((x: number, y: number, dx: number, dy: number, strength = 6, radius = 0.4) => {
     const f = flow.current;

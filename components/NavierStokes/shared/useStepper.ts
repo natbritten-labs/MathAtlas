@@ -7,11 +7,13 @@ import { useLoop } from '@/components/CollatzConjecture/shared/chart';
  * Run `advance` repeatedly on each animation frame, for at most `budgetMs` of work per frame, while
  * `running` is true and the element is on screen, then re-render once. `advance` returns false
  * when there is nothing left to do this frame. Returns a counter that changes every frame that did
- * work, to use as a render key.
+ * work, to use as a render key. `onFrame` is told the seconds since the last frame before any work is
+ * done, for demos that limit how much simulated time passes per second.
  */
-export function useStepper(ref: RefObject<Element | null>, running: boolean, advance: () => boolean, budgetMs = 10): number {
+export function useStepper(ref: RefObject<Element | null>, running: boolean, advance: () => boolean, budgetMs = 10, onFrame?: (dt: number) => void): number {
   const [tick, setTick] = useState(0);
-  useLoop(ref, running, () => {
+  useLoop(ref, running, (dt) => {
+    onFrame?.(dt);
     const t0 = performance.now();
     let did = false;
     let guard = 0;
