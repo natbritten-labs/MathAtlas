@@ -91,7 +91,7 @@ export function OrderDemo() {
           <DemoStat value={avgDepth.toFixed(1)} label="average depth of a key" />
         </div>
         <DemoCallout>{callout}</DemoCallout>
-        <DemoNote>Orange: the deepest nodes. The insertion order is: {keys.slice(0, 24).join(', ')}{keys.length > 24 ? ', …' : ''}.</DemoNote>
+        <DemoNote>Orange: the deepest nodes. The insertion order is: {keys.slice(0, 24).join(', ')}{keys.length > 24 ? ', …' : '.'}</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

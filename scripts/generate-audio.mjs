@@ -1817,6 +1817,8 @@ const PRONUNCIATIONS = [
   ['\\bLamé\\b', 'lah-MAY'],
   ['\\bKnuth\\b', 'kuh-NOOTH'],
   ['\\bChristofides\\b', 'kris-TOFF-ih-deez'],
+  // Data Structures (appears in no other module's narration)
+  ['\\bAVL\\b', 'A V L'],
 ];
 
 // JavaScript's \b only knows ASCII letters, so '\\bPoincaré\\b' never matched ("é" counts as a

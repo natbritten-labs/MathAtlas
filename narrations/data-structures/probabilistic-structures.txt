@@ -1,0 +1,9 @@
+How many different people visited a busy site today? To answer exactly, you would have to remember every one of them. But if you can live with an answer that is right to within a percent or two, a few kilobytes will do.
+
+The first demo is a Bloom filter, a short row of bits. To store a word, hash it in a few different ways, and switch on those bits. To test a word, see whether its bits are on. If even one is off, shown in yellow, the word was certainly never stored. If they are all on, it probably was. Press the button to find a false positive, and the bits turn rose. Other words happened to switch on every one of them.
+
+The second demo checks how often that happens. The dots are measurements, and the dashed curve is the prediction. With too few hash functions, coincidences are easy. With too many, the filter fills up. The best choice leaves half the bits on, and ten bits for each item keep mistakes under one in a hundred.
+
+The third demo counts how often words occur in a chapter of Alice in Wonderland, using a small grid of counters. Every row has its own hash. Several words may share a counter, so a count can be too high but never too low. Take the smallest of the rows, in green. Amber is the true count, and rose is the excess.
+
+The last demo is the boldest. It counts distinct items with a list of tiny numbers, each remembering the longest run of zeros it has seen at the start of a hash. Long runs are rare, so a long run means that many different items have gone by. Slide up to a million items. Less than a kilobyte of memory, and the cyan line stays within a few percent of the truth.
