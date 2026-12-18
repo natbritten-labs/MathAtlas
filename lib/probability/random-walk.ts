@@ -55,17 +55,19 @@ function logChooseCentral(n: number): number {
  */
 export function originProbabilities(d: 1 | 2 | 3, maxN: number): number[] {
   const u: number[] = [1];
+  // log m! for m = 0..maxN, computed once for the three-dimensional double sum.
+  const lf = d === 3 ? Array.from({ length: maxN + 1 }, (_, m) => logGamma(m + 1)) : [];
   for (let n = 1; n <= maxN; n++) {
     const one = Math.exp(logChooseCentral(n) - 2 * n * Math.log(2));
     if (d === 1) u.push(one);
     else if (d === 2) u.push(one * one);
     else {
       let s = 0;
-      const lf = logGamma(n + 1);
+      const base = lf[n] - (n * Math.log(9)) / 2;
       for (let i = 0; i <= n; i++)
         for (let j = 0; i + j <= n; j++) {
-          const k = n - i - j;
-          s += Math.exp(2 * (lf - logGamma(i + 1) - logGamma(j + 1) - logGamma(k + 1)) - n * Math.log(9));
+          const t = base - lf[i] - lf[j] - lf[n - i - j];
+          s += Math.exp(2 * t);
         }
       u.push(one * s);
     }
@@ -135,11 +137,6 @@ export function stepsAhead(path: readonly number[]): number {
 export function aheadDistribution(n: number): number[] {
   const u = originProbabilities(1, n);
   return Array.from({ length: n + 1 }, (_, k) => u[k] * u[n - k]);
-}
-
-/** The arcsine density 1/(π√(x(1 − x))) on (0, 1). */
-export function arcsineDensity(x: number): number {
-  return x > 0 && x < 1 ? 1 / (Math.PI * Math.sqrt(x * (1 - x))) : 0;
 }
 
 /** The arcsine distribution function (2/π) arcsin √x. */
