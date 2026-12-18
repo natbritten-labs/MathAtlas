@@ -31,25 +31,29 @@ export interface MontyGame {
   switchTo: number;
 }
 
+/** What the host does once the car is placed and you have picked: the doors he opens, and whether he offers a switch. */
+export function hostMove(rng: Rng, kind: HostKind, doors: number, opens: number, car: number, pick: number): { opened: number[]; offered: boolean } {
+  const others = Array.from({ length: doors }, (_, i) => i).filter((d) => d !== pick);
+  if (kind === 'hostile' && pick !== car) return { opened: [], offered: false };
+  const allowed = kind === 'ignorant' ? others : others.filter((d) => d !== car);
+  let opened: number[];
+  if (kind === 'lazy') opened = allowed.slice(0, opens);
+  else {
+    const pool = allowed.slice();
+    opened = [];
+    for (let i = 0; i < opens && pool.length; i++) opened.push(pool.splice(randInt(rng, pool.length), 1)[0]);
+  }
+  return { opened: opened.sort((a, b) => a - b), offered: true };
+}
+
 /** Play one game with `doors` doors where the host opens `opens` of the others. */
 export function playMonty(rng: Rng, kind: HostKind, doors = 3, opens = 1, pickDoor?: number): MontyGame {
   const car = randInt(rng, doors);
   const pick = pickDoor ?? randInt(rng, doors);
-  const others = Array.from({ length: doors }, (_, i) => i).filter((d) => d !== pick);
-  let opened: number[] = [];
-  let offered = true;
-  if (kind === 'hostile' && pick !== car) offered = false;
-  if (offered) {
-    const allowed = kind === 'ignorant' ? others.slice() : others.filter((d) => d !== car);
-    if (kind === 'lazy') opened = allowed.slice(0, opens);
-    else {
-      const pool = allowed.slice();
-      for (let i = 0; i < opens && pool.length; i++) opened.push(pool.splice(randInt(rng, pool.length), 1)[0]);
-    }
-  }
-  const closed = others.filter((d) => !opened.includes(d));
+  const { opened, offered } = hostMove(rng, kind, doors, opens, car, pick);
+  const closed = Array.from({ length: doors }, (_, i) => i).filter((d) => d !== pick && !opened.includes(d));
   const switchTo = closed.length ? closed[randInt(rng, closed.length)] : pick;
-  return { doors, car, pick, opened: opened.sort((a, b) => a - b), offered, void: opened.includes(car), switchTo };
+  return { doors, car, pick, opened, offered, void: opened.includes(car), switchTo };
 }
 
 /**
