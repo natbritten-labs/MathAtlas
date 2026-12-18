@@ -86,7 +86,9 @@ export default function EnergyPage() {
         points={[
           'With no force, the energy of a smooth flow falls at the rate ν∫|∇u|², and what is lost becomes heat.',
           'Advection and pressure move energy about but never create or destroy it.',
-          'The Taylor–Green vortex is an exact two-dimensional solution whose energy decays as e^(−4νm²t).',
+          <React.Fragment key="tg">
+            The Taylor–Green vortex is an exact two-dimensional solution whose energy decays as e<sup>−4νm²t</sup>.
+          </React.Fragment>,
           'A bounded energy allows any amount of enstrophy, so energy alone cannot rule out a singularity.',
         ]}
         seeAlso={

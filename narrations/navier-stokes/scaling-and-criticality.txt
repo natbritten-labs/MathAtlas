@@ -1,0 +1,11 @@
+Film a swirl of water. Shrink the picture to half its size, and play the film four times as fast. What you see is another perfectly good solution of the Navier Stokes equations. That symmetry is the best short explanation of why the three-dimensional problem is so hard.
+
+You can test it in the first demo. One picture shows a flow, and the other shows a copy at half the size. You choose how fast the copy moves and how fast its clock runs. With twice the speed and four times the pace, the two stay in step, and the mismatch is close to zero. Choose anything else and the chart turns red as they drift apart.
+
+Now think like someone hunting for a singularity, which is a place where things happen on smaller and smaller scales. You want a measurement that stays useful as you zoom in. The second demo is a calculator for that. It shrinks a flow and tells you what happens to the quantity you picked. If the quantity stays the same, marked in yellow, it is called critical. If it grows, marked in green, it is subcritical, and a bound on it would be wonderful. If it fades away, marked in red, it is supercritical, and a tiny violent flow could hide beneath it.
+
+In two dimensions, energy is critical. In three dimensions, energy is supercritical. And energy is the main thing we know how to bound.
+
+The last demo makes this physical. Take one unit of energy in a ball of fluid and squeeze the ball. In two dimensions, the race between the motion and the viscosity comes out the same at every size, so the green line is flat. In three dimensions, the red line climbs. The smaller the ball, the further the motion gets ahead of the friction that is supposed to smooth it out.
+
+That does not prove that a fluid can break down. It shows that energy on its own cannot forbid it.
