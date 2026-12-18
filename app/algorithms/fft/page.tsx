@@ -44,12 +44,12 @@ export default function FftPage() {
           <TheoremProof
             accent="indigo"
             name="Karatsuba’s method"
-            statement={<>Two n-digit numbers can be multiplied with O(n^(log₂ 3)) ≈ O(n^1.585) single-digit multiplications.</>}
+            statement={<>Two n-digit numbers can be multiplied with O(n<sup>log₂ 3</sup>) ≈ O(n<sup>1.585</sup>) single-digit multiplications.</>}
           >
             <p>
               Split each number into halves: x = x₁·10ᵐ + x₀ and y = y₁·10ᵐ + y₀. Then xy = x₁y₁·10²ᵐ + (x₁y₀ + x₀y₁)·10ᵐ + x₀y₀, which seems to need four half-size products. But
               x₁y₀ + x₀y₁ = (x₁ + x₀)(y₁ + y₀) − x₁y₁ − x₀y₀, so three are enough. Doing the same inside each of the three gives the recurrence T(n) = 3T(n/2) + O(n), and the
-              master theorem gives T(n) = O(n^(log₂ 3)).
+              master theorem gives T(n) = O(n<sup>log₂ 3</sup>).
             </p>
           </TheoremProof>
           <p className="text-sm leading-relaxed text-muted-foreground">
@@ -111,7 +111,7 @@ export default function FftPage() {
 
         <SummaryCard title="Key Takeaways">
           <ul className="space-y-2 text-sm">
-            <li>Long multiplication takes n² digit products; Karatsuba’s three-for-four trick gives O(n^1.585).</li>
+            <li>Long multiplication takes n² digit products; Karatsuba’s three-for-four trick gives O(n<sup>1.585</sup>).</li>
             <li>Multiplying polynomials is easy on values: evaluate, multiply pointwise, interpolate.</li>
             <li>Evaluating at the roots of unity lets each step split the problem in half, so the FFT takes O(n log n) time.</li>
             <li>Integer multiplication in O(n log n) was achieved in 2019; whether that is optimal is open.</li>

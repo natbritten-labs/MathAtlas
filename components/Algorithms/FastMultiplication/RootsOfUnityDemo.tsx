@@ -189,7 +189,7 @@ export function RootsOfUnityDemo() {
           <DemoStat value={work.fftAgrees ? 'yes' : 'no'} label="FFT gives the same values?" />
         </div>
         <DemoCallout>{callout}</DemoCallout>
-        <DemoNote>ω = e^(2πi/n), a rotation by one nth of a turn; its powers are the violet points. Values are rounded to two decimals. Orange lines join each root to its square.</DemoNote>
+        <DemoNote>ω = e<sup>2πi/n</sup>, a rotation by one nth of a turn; its powers are the violet points. Values are rounded to two decimals. Orange lines join each root to its square.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

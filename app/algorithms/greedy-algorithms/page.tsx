@@ -50,10 +50,10 @@ export default function GreedyAlgorithmsPage() {
             statement={<>Repeatedly booking the talk that finishes first, among those that do not clash with talks already booked, books as many talks as possible.</>}
           >
             <p>
-              Let the greedy bookings be g₁, g₂, …, g_k in order of finishing time, and let o₁, o₂, …, o_m be any other clash-free set of bookings, also in order. Greedy stays
-              ahead: g_i finishes no later than o_i, for every i ≤ k. For i = 1 this is the rule itself. If g_i finishes no later than o_i, then o_(i+1), which starts after o_i ends, also
-              starts after g_i ends, so it was available when greedy chose g_(i+1), and greedy chose something finishing no later. Now if m were bigger than k, the talk o_(k+1) would
-              start after o_k, and so after g_k, ends, and greedy would not have stopped at k. So m ≤ k.
+              Let the greedy bookings be g₁, g₂, …, g<sub>k</sub> in order of finishing time, and let o₁, o₂, …, o<sub>m</sub> be any other clash-free set of bookings, also in order. Greedy stays
+              ahead: g<sub>i</sub> finishes no later than o<sub>i</sub>, for every i ≤ k. For i = 1 this is the rule itself. If g<sub>i</sub> finishes no later than o<sub>i</sub>, then o<sub>i+1</sub>, which starts after o<sub>i</sub> ends,
+              also starts after g<sub>i</sub> ends, so it was available when greedy chose g<sub>i+1</sub>, and greedy chose something finishing no later. Now if m were bigger than k, the talk o<sub>k+1</sub> would
+              start after o<sub>k</sub>, and so after g<sub>k</sub>, ends, and greedy would not have stopped at k. So m ≤ k.
             </p>
           </TheoremProof>
         </section>

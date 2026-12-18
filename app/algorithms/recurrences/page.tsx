@@ -46,22 +46,24 @@ export default function RecurrencesPage() {
           </ClientOnly>
           <p className="text-sm leading-relaxed text-muted-foreground">
             Level k has aᵏ subproblems of size n/bᵏ, so it does aᵏ(n/bᵏ)ᵈ = nᵈ(a/bᵈ)ᵏ work. The levels form a geometric series with ratio a/bᵈ, and a geometric series is dominated by
-            its largest term. If the ratio is below 1 the top level wins; if it is above 1 the bottom level, with its n^(log_b a) leaves, wins; if it is exactly 1 every level costs
-            nᵈ, and there are log_b n of them.
+            its largest term. If the ratio is below 1 the top level wins; if it is above 1 the bottom level, with its n<sup>log<sub>b</sub> a</sup> leaves, wins; if it is exactly 1 every level costs
+            nᵈ, and there are log<sub>b</sub> n of them.
           </p>
           <TheoremProof
             accent="indigo"
             name="the master theorem"
             statement={
               <>
-                Let T(n) = a·T(n/b) + Θ(nᵈ) with a ≥ 1, b &gt; 1, d ≥ 0, and let c = log_b a. Then T(n) = Θ(nᶜ) if d &lt; c; T(n) = Θ(nᵈ log n) if d = c; and T(n) = Θ(nᵈ) if d &gt; c.
+                Let T(n) = a·T(n/b) + Θ(nᵈ) with a ≥ 1, b &gt; 1, d ≥ 0, and let c = log<sub>b</sub> a. Then T(n) = Θ(nᶜ) if d &lt; c; T(n) = Θ(nᵈ log n) if d = c; and T(n) = Θ(nᵈ) if d &gt; c.
               </>
             }
           >
-            <p>Sum the levels of the recursion tree, from level 0 to level log_b n, with r = a/bᵈ:</p>
-            <Formula>T(n) = Θ(nᵈ · (1 + r + r² + … + r^(log_b n))).</Formula>
+            <p>Sum the levels of the recursion tree, from level 0 to level log<sub>b</sub> n, with r = a/bᵈ:</p>
+            <Formula>
+              T(n) = Θ(nᵈ · (1 + r + r² + … + r<sup>log<sub>b</sub> n</sup>)).
+            </Formula>
             <p>
-              If d &lt; c then r &gt; 1 and the last term dominates: nᵈ r^(log_b n) = nᵈ · n^(log_b a − d) = nᶜ. If d = c then r = 1 and the bracket is log_b n + 1. If d &gt; c then
+              If d &lt; c then r &gt; 1 and the last term dominates: nᵈ r<sup>log<sub>b</sub> n</sup> = nᵈ · n<sup>log<sub>b</sub> a − d</sup> = nᶜ. If d = c then r = 1 and the bracket is log<sub>b</sub> n + 1. If d &gt; c then
               r &lt; 1 and the bracket is at most 1/(1 − r), a constant.
             </p>
           </TheoremProof>
@@ -82,7 +84,7 @@ export default function RecurrencesPage() {
           </ClientOnly>
           <p className="text-sm leading-relaxed text-muted-foreground">
             Anatoly Karatsuba found in 1960 that two n-digit numbers can be multiplied with three half-size products instead of four. The master theorem turns that one saving into a
-            new exponent, log₂ 3 ≈ 1.585 instead of 2. Volker Strassen did the same for matrices in 1969, with 7 half-size products instead of 8, giving n^2.807. The multiplication
+            new exponent, log₂ 3 ≈ 1.585 instead of 2. Volker Strassen did the same for matrices in 1969, with 7 half-size products instead of 8, giving n<sup>2.807</sup>. The multiplication
             story continues in{' '}
             <Link href="/algorithms/fft" className={LINK}>
               Fast Multiplication and the FFT
@@ -116,7 +118,9 @@ export default function RecurrencesPage() {
             <p>
               In 1998 Mohamad Akra and Louay Bazzi gave a method that handles unequal pieces. For T(n) = Σ aᵢ T(bᵢ n) + g(n), find the number p with Σ aᵢ bᵢᵖ = 1. Then
             </p>
-            <Formula>T(n) = Θ(nᵖ (1 + ∫₁ⁿ g(u) / u^(p+1) du)).</Formula>
+            <Formula>
+              T(n) = Θ(nᵖ (1 + ∫₁ⁿ g(u) / u<sup>p+1</sup> du)).
+            </Formula>
             <p>
               For the lopsided quicksort, a₁ = a₂ = 1, b₁ = α, b₂ = 1 − α, so p = 1 for every α, and g(u) = u makes the integral ln n: Θ(n log n), as the demo measured. For the
               median-of-medians selection algorithm (Blum, Floyd, Pratt, Rivest and Tarjan, 1973), T(n) = T(n/5) + T(7n/10) + n has 1/5 + 7/10 &lt; 1, so p &lt; 1 and the cost is
@@ -129,7 +133,7 @@ export default function RecurrencesPage() {
           <ul className="space-y-2 text-sm">
             <li>A divide-and-conquer algorithm’s cost satisfies a recurrence T(n) = a·T(n/b) + nᵈ.</li>
             <li>The recursion tree’s level costs form a geometric series with ratio a/bᵈ; the largest term decides the growth.</li>
-            <li>Master theorem: compare d with log_b a. Leaves win (nᶜ), every level ties (nᵈ log n), or the root wins (nᵈ).</li>
+            <li>Master theorem: compare d with log<sub>b</sub> a. Leaves win (nᶜ), every level ties (nᵈ log n), or the root wins (nᵈ).</li>
             <li>Uneven but fixed splits still give n log n; only splits that remove a constant number of items at a time give n².</li>
           </ul>
           <p className="mt-3 text-sm text-muted-foreground">

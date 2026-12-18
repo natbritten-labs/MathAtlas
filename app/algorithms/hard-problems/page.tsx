@@ -25,7 +25,7 @@ export default function HardProblemsPage() {
       <div className="space-y-12">
         <PageHeader title="Hard Problems">
           <p>
-            Every algorithm so far runs in polynomial time: n log n, n², n³. For some problems nobody knows such an algorithm, and most experts believe none exists. The travelling
+            Sorting, searching, shortest paths and spanning trees all have algorithms that run in polynomial time: n log n, n², n³. For some problems nobody knows such an algorithm, and most experts believe none exists. The travelling
             salesperson problem is the classic example: given cities and the distances between them, find the shortest round trip that visits each once. It is easy to state, easy to
             check a proposed answer, and, as far as anyone knows, impossible to solve quickly in general. What can still be done is the subject of this lesson.
           </p>

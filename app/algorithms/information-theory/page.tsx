@@ -56,7 +56,7 @@ export default function SortingLowerBoundPage() {
           >
             <p>
               Different orderings need different rearrangements, so they must end at different leaves of the decision tree: the tree has at least n! leaves. A binary tree of height h
-              has at most 2ʰ leaves, so 2ʰ ≥ n! and h ≥ log₂ n!. The average depth of N leaves in a binary tree is at least log₂ N, by Kraft’s inequality: Σ 2^(−depth) ≤ 1.
+              has at most 2ʰ leaves, so 2ʰ ≥ n! and h ≥ log₂ n!. The average depth of N leaves in a binary tree is at least log₂ N, by Kraft’s inequality: Σ 2<sup>−depth</sup> ≤ 1.
             </p>
             <p>Finally, by comparing the sum with an integral,</p>
             <Formula>log₂ n! = Σₖ log₂ k ≥ ∫₁ⁿ log₂ x dx = n log₂ n − (n − 1) log₂ e.</Formula>
