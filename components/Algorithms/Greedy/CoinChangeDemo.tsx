@@ -67,7 +67,9 @@ export function CoinChangeDemo() {
   const coins = useMemo(() => coinKey.split(',').map(Number), [coinKey]);
   const table = useMemo(() => fewestCoinsTable(MAX_AMOUNT, coins), [coins]);
   const bound = counterexampleBound(coins);
-  const counter = useMemo(() => greedyCounterexamples(coins, MAX_AMOUNT), [coins]);
+  // Search past the slider when needed: Kozen and Zaks only promise a failure below `bound`.
+  const counter = useMemo(() => greedyCounterexamples(coins, Math.max(MAX_AMOUNT, bound)), [coins, bound]);
+  const inRange = counter.filter((a) => a <= MAX_AMOUNT);
   const greedy = greedyChange(amount, coins);
   const best = optimalChange(amount, table);
   const hasOne = coins.includes(1);
@@ -87,10 +89,12 @@ export function CoinChangeDemo() {
   else if (!greedy) callout = `Greedy gets stuck on ${amount}: after taking the largest coins, what is left cannot be paid. The fewest coins is ${best.length}.`;
   else if (greedy.length > best.length)
     callout = `Greedy pays ${amount} with ${greedy.length} coins (${greedy.join(' + ')}), but ${best.length} will do (${best.join(' + ')}). Taking the biggest coin first looked safe and was not.`;
+  else if (inRange.length)
+    callout = `Greedy is optimal for ${amount}, but not for every amount: it fails on ${inRange.length} amounts up to ${MAX_AMOUNT}, the first being ${inRange[0]}. Try that one.`;
   else if (counter.length)
-    callout = `Greedy is optimal for ${amount}, but not for every amount: it fails on ${counter.length} amounts up to ${MAX_AMOUNT}, the first being ${counter[0]}. Try that one.`;
+    callout = `Greedy is optimal for every amount up to ${MAX_AMOUNT}, but not beyond: it first fails at ${counter[0]}, below ${bound}, the sum of the two largest coins.`;
   else
-    callout = `Greedy is optimal for ${amount}, and for every amount: ${hasOne ? `Kozen and Zaks showed that any failure would show up below ${bound}, the sum of the two largest coins, and there is none.` : 'there is no counterexample up to 400.'}`;
+    callout = `Greedy is optimal for ${amount}, and for every amount: ${hasOne ? `Kozen and Zaks showed that any failure would show up below ${bound}, the sum of the two largest coins, and there is none.` : `there is no counterexample up to ${MAX_AMOUNT}.`}`;
 
   return (
     <DemoFrame>
@@ -124,9 +128,9 @@ export function CoinChangeDemo() {
       <DemoControls>
         <OptionGroup aria-label="Coin system" options={SYSTEMS.map(({ value, label }) => ({ value, label }))} value={system} onValueChange={setSystem} />
         {system === 'own' && <TextField label="Coin values" value={ownText} onChange={setOwnText} error={'error' in parsed ? parsed.error : null} />}
-        <LabeledSlider label="Amount to pay" value={amount} min={1} max={200} onValueChange={setAmount} />
+        <LabeledSlider label="Amount to pay" value={amount} min={1} max={MAX_AMOUNT} onValueChange={setAmount} />
         <div className="grid grid-cols-3 gap-3">
-          <DemoStat value={counter.length} label={`amounts up to ${MAX_AMOUNT} where greedy loses`} />
+          <DemoStat value={inRange.length} label={`amounts up to ${MAX_AMOUNT} where greedy loses`} />
           <DemoStat value={counter.length ? counter[0] : '–'} label="smallest" />
           <DemoStat value={bound} label="Kozen–Zaks search bound" />
         </div>

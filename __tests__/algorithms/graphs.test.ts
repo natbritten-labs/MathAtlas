@@ -157,7 +157,10 @@ describe('shortest paths', () => {
         const a = gridPath(g, 0, 191, h, 1);
         expect(a.cost).toBe(fw);
         expect(a.expanded.length).toBeLessThanOrEqual(d.expanded.length);
-        expect(gridPath(g, 0, 191, h, 3).cost).toBeGreaterThanOrEqual(fw);
+        // Weighted A* trades optimality for speed, but never by more than its weight.
+        const weighted = gridPath(g, 0, 191, h, 3);
+        expect(weighted.cost).toBeGreaterThanOrEqual(fw);
+        expect(weighted.cost).toBeLessThanOrEqual(3 * fw);
       }
     }
   });

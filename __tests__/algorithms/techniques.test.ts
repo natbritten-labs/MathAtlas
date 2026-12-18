@@ -81,6 +81,10 @@ describe('greedy', () => {
       if (all.length) expect(all[0]).toBeLessThan(bound);
       else expect(greedyCounterexamples(coins, bound)).toEqual([]);
     }
+    // The first failure can lie past the demo's 400 amounts while still below the bound.
+    const wide = [1, 300, 450, 500];
+    expect(greedyCounterexamples(wide, 400)).toEqual([]);
+    expect(greedyCounterexamples(wide, counterexampleBound(wide))[0]).toBe(600);
     expect(greedyChange(3, [2])).toBeNull();
     expect(optimalChange(3, fewestCoinsTable(3, [2]))).toBeNull();
   });
