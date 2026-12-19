@@ -19,6 +19,9 @@ import { YieldCurveDemo } from '@/components/Finance/Bonds/YieldCurveDemo';
 import { DividendModelDemo } from '@/components/Finance/Stocks/DividendModelDemo';
 import { GrowthStoryDemo } from '@/components/Finance/Stocks/GrowthStoryDemo';
 import { PayoutDemo } from '@/components/Finance/Stocks/PayoutDemo';
+import { MeansDemo } from '@/components/Finance/Risk/MeansDemo';
+import { SpreadDemo } from '@/components/Finance/Risk/SpreadDemo';
+import { SequenceDemo } from '@/components/Finance/Risk/SequenceDemo';
 
 globalThis.ResizeObserver ??= class {
   observe() {}
@@ -34,6 +37,7 @@ const DEMOS: Record<string, React.ComponentType[]> = {
   'inflation-and-real-returns': [PurchasingPowerDemo, FisherDemo, RealReturnsDemo],
   bonds: [PriceYieldDemo, DurationDemo, HorizonDemo, YieldCurveDemo],
   stocks: [DividendModelDemo, GrowthStoryDemo, PayoutDemo],
+  'risk-and-return': [MeansDemo, SpreadDemo, SequenceDemo],
 };
 
 describe.each(Object.entries(DEMOS))('%s demos', (_, demos) => {
