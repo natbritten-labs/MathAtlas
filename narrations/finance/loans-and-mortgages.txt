@@ -1,0 +1,9 @@
+Borrow three hundred thousand dollars at six percent, and repay it over thirty years. After five years of payments you have handed over about a hundred and eight thousand dollars. You still owe about two hundred and seventy-nine thousand. Where did the money go? Nobody has cheated you. It all follows from one rule. Each month, interest is charged on whatever you still owe.
+
+The first demo splits every payment in two. Orange is interest. Blue pays off the loan. At the start you owe the full amount, so almost all of the payment is orange. Each payment shrinks the debt a little, so next month's interest is a little smaller and a little more goes to the loan. The blue part grows like compound interest, slowly and then quickly. Drag along the chart to find the payment where blue overtakes orange.
+
+How does the lender choose the size of the payment? The payments, valued today at the loan's own rate, must add up to the amount you borrowed. That one condition fixes the payment exactly. It also tells you the balance at any moment. What you owe is today's value of the payments still to come.
+
+In the second demo, pay more than you must. The dashed line is the original plan, and the blue line is yours. An extra dollar comes straight off the balance, so it cancels its own interest for every month that remains. That is why the same lump sum saves far more in year two than in year twenty.
+
+The third demo compares two offers, one blue and one pink. A lower rate often comes with a fee, so one line starts higher but climbs more slowly. Where they cross is the point where the fee has paid for itself. Clear the loan before then and the fee was wasted. Keep it longer and you come out ahead. A shorter term is a different trade. You pay more each month, and much less in total.

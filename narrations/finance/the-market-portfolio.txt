@@ -1,0 +1,9 @@
+Spread your money widely enough, and the risk that belongs to any one company fades away. What is left is the risk of moving with everybody else. In the nineteen sixties, economists turned that thought into a theory of what every investment should earn.
+
+Start with the first demo. Each dot is one month. Left and right shows how the market did, and up and down shows your fund. The slope of the pale line is called beta. A beta of one point two means that when the market falls ten percent, your fund tends to fall about twelve. Move some money into cash, and beta shrinks in exact proportion.
+
+The second demo adds something safe, like short-term government bills. Mix it with any portfolio and you get a straight line. The best line, in green, just touches the pale curve at one point. So in this theory a cautious person and a bold one hold the same risky portfolio, and simply hold different amounts of it. If everyone does that, the portfolio has to be the whole market. From there it follows that an asset's reward should depend only on its beta. This is called the capital asset pricing model.
+
+Is it true? The third demo checks eighty-six years of American stocks, sorted into ten groups. The dashed line is the prediction. The purple line is what happened, and it is nearly flat. Shares with high betas carried far more risk and were hardly paid for it. The theory is a beautiful argument, and its central prediction fails.
+
+One idea survives, and it needs no theory at all. Index funds hold everything, so they earn the market's return. The market is the average of everyone in it. So all the other investors, taken together, must earn the market's return too, before costs. In the last demo, change the share of money in index funds, and that fact doesn't move. But active funds charge more. The rose gap between the purple and orange lines is what that costs, year after year.

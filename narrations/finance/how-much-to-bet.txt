@@ -1,0 +1,9 @@
+Suppose a coin lands your way sixty percent of the time and pays even money. You'd be glad to play. But how much of your money should you stake on each toss?
+
+In nineteen fifty-six John Kelly, who worked at Bell Labs, found the stake that makes money grow fastest. It is the edge divided by the odds. For this coin that comes to twenty percent. The first demo draws growth as a hill. Drag the orange dot up to the green line and you're at the top. Now keep going to the right. Growth falls, and somewhere near twice the Kelly stake it's gone. Past there you lose money over time, on a bet that favours you every single time. A big loss needs an even bigger win to repair it.
+
+The second demo sets four bettors against the same coin tosses. They get exactly the same wins and losses, and end up with wildly different amounts. Play a few histories. The bettor who stakes twice Kelly sometimes shoots ahead and then crashes. Then look at the median in the table, which is the typical result over every possible race. A large stake can have a huge average and a typical result close to zero, because a few incredibly lucky histories carry the whole average.
+
+Real investments are harder, because nobody hands you the odds. In the last demo three hundred investors estimate their edge from past returns. Each dot is one of them. Many guess too high and slide down the far side of the hill. On the right, the orange curve shows the average result for different degrees of caution. The peak is well below the full Kelly amount. Betting half as much keeps about three quarters of the growth.
+
+The economist Paul Samuelson had another objection. Growing fastest doesn't have to be what you want. If bad outcomes trouble you more, staking less is perfectly sensible. He once made the case in a paper where every word but the last had just one syllable. The last word was syllable.

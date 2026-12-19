@@ -1,0 +1,9 @@
+Two people look at the same share. One is certain it will rise, and the other is certain it will fall. Surely they can't agree on what a call option is worth? In fact they have to. And the reason is one of the cleverest ideas in economics. You can make a copy of the option, out of things whose prices you already know.
+
+The first demo keeps it simple. The share can do only two things, go up or go down. Hold the right number of shares, borrow the right amount of money, and you finish with exactly what the call pays, in both cases. So the call has to cost what your copy costs. Now move the slider for your own opinion about the chances. The price doesn't react at all.
+
+Real shares can do more than two things. So the second demo chains many small steps into a tree. Orange nodes are places where the option still has value. Start at the right, where the payoffs are known, and work backwards, one small copy at a time. As you add steps, the price on the right zigzags, and then settles on the pale line.
+
+That line is the Black Scholes formula, published in nineteen seventy-three. In the third demo, the bold orange curve is the value of the option today. Its slope tells you how many shares the copy needs right now. Turn up the volatility and the curve lifts, for calls and for puts. If you hold a choice, uncertainty is worth having.
+
+Does it work outside the textbook? In the last demo, you sell a call and hedge it. The orange line is what you owe, and the green line is your hedge. Adjust it often and the two stay close together. But make the share wilder than you assumed, and the bars below slide into the rose. Trading isn't free, volatility isn't known, and prices sometimes jump. The formula is exact. The world it describes is only close to ours.
