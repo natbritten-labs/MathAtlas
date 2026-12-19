@@ -33,6 +33,8 @@ export interface PlotPoint {
   color: string;
   r?: number;
   label?: string;
+  /** Put the label under the point, where another label sits above. */
+  below?: boolean;
   hollow?: boolean;
 }
 
@@ -260,7 +262,7 @@ export function Plot({
               <g key={i}>
                 <circle cx={px} cy={py} r={p.r ?? 5} fill={p.hollow ? FIN.background : p.color} stroke={p.hollow ? p.color : '#f8fafc'} strokeWidth={p.hollow ? 2 : 1} />
                 {p.label && (
-                  <text x={px + (flip ? -8 : 8)} y={py - 7 < f.top + 6 ? py + 16 : py - 7} textAnchor={flip ? 'end' : 'start'} fontSize={FONT.tick} fill={p.color} style={HALO}>
+                  <text x={px + (flip ? -8 : 8)} y={p.below || py - 7 < f.top + 6 ? py + 16 : py - 7} textAnchor={flip ? 'end' : 'start'} fontSize={FONT.tick} fill={p.color} style={HALO}>
                     {p.label}
                   </text>
                 )}
