@@ -37,6 +37,10 @@ import { ForesightDemo } from '@/components/Finance/Efficient/ForesightDemo';
 import { PayoffDemo } from '@/components/Finance/Options/PayoffDemo';
 import { ParityDemo } from '@/components/Finance/Options/ParityDemo';
 import { BuilderDemo } from '@/components/Finance/Options/BuilderDemo';
+import { OneStepDemo } from '@/components/Finance/Pricing/OneStepDemo';
+import { TreeDemo } from '@/components/Finance/Pricing/TreeDemo';
+import { BlackScholesDemo } from '@/components/Finance/Pricing/BlackScholesDemo';
+import { HedgeDemo } from '@/components/Finance/Pricing/HedgeDemo';
 
 globalThis.ResizeObserver ??= class {
   observe() {}
@@ -57,6 +61,7 @@ const DEMOS: Record<string, React.ComponentType[]> = {
   'the-market-portfolio': [BetaDemo, CapitalLineDemo, BetaEvidenceDemo, IndexFundsDemo],
   'efficient-markets': [RandomWalkDemo, PredictDemo, LuckDemo, ForesightDemo],
   options: [PayoffDemo, ParityDemo, BuilderDemo],
+  'pricing-options': [OneStepDemo, TreeDemo, BlackScholesDemo, HedgeDemo],
 };
 
 describe.each(Object.entries(DEMOS))('%s demos', (_, demos) => {
