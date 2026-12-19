@@ -56,6 +56,16 @@ const MODEL_ID = 'eleven_multilingual_v2';
 // files stay clean — only the TTS input is modified. Add new entries as you
 // discover mispronunciations.
 const PRONUNCIATIONS = [
+  // Probability names (checked against every narration: none of these words occurs in another module)
+  ['\\bBortkiewicz\\b', 'bort-KYEH-vitch'],
+  ['\\bLadislaus\\b', 'LAD-iss-lows'],
+  ['\\bBuffon\\b', 'boo-FOHN'],
+  ['\\bLazzarini\\b', 'lahts-ah-REE-nee'],
+  ['\\bde Moivre\\b', 'duh MWAH-vruh'],
+  ['\\bOnegin\\b', 'on-YEH-gin'],
+  ['\\bPushkin\\b', 'POOSH-kin'],
+  ['\\bLucien Le Cam\\b', 'loo-SYAN luh KAM'],
+  ['\\bSanjurjo\\b', 'san-HOOR-ho'],
   // Proof Techniques names and terms
   ['\\bPólya\\b', 'Poy-ah'],
   ['\\bMaurolico\\b', 'mow-ROH-lee-ko'],
@@ -1556,6 +1566,22 @@ const PRONUNCIATIONS = [
   ['\\bMirimanoff\\b', 'mee-ree-MAH-noff'],
   ['\\bAbderrahmane\\b', 'ab-der-rah-MAHN'],
   ['\\bde Smit\\b', 'duh SMIT'],
+  // Navier–Stokes names and terms
+  ['\\bClaude-Louis Navier\\b', 'klohd loo-EE nav-YAY'],
+  ['\\bNavier Stokes\\b', 'nav-YAY Stokes'],
+  ['\\bLeray\\b', 'luh-RAY'],
+  ['\\bLadyzhenskaya\\b', 'lah-dih-ZHEN-skah-yah'],
+  ['\\bStrouhal\\b', 'STROO-hahl'],
+  ['\\bKármán\\b', 'KAR-mahn'],
+  ['\\bKraichnan\\b', 'KRAYK-nan'],
+  ['\\bMajda\\b', 'MY-dah'],
+  ['\\bCaffarelli\\b', 'kah-fah-RELL-ee'],
+  ['\\bNirenberg\\b', 'NEER-en-berg'],
+  ['\\bBrué\\b', 'broo-AY'],
+  ['\\bVicol\\b', 'VEE-kol'],
+  ['\\bLuo\\b', 'loo-oh'],
+  ['\\benstrophy\\b', 'EN-struh-fee'],
+
   // Twin Primes
   ['\\bPolignac\\b', 'poh-lee-NYAK'],
   ['\\bBrun\\b', 'Broon'],
@@ -1812,21 +1838,13 @@ const PRONUNCIATIONS = [
   ['\\bAriane\\b', 'ah-ree-AHN'],
   ['\\b4004\\b', 'forty oh four'],
   ['\\bPeirce\\b', 'purse'],
-  // Navier–Stokes names and terms
-  ['\\bClaude-Louis Navier\\b', 'klohd loo-EE nav-YAY'],
-  ['\\bNavier Stokes\\b', 'nav-YAY Stokes'],
-  ['\\bLeray\\b', 'luh-RAY'],
-  ['\\bLadyzhenskaya\\b', 'lah-dih-ZHEN-skah-yah'],
-  ['\\bStrouhal\\b', 'STROO-hahl'],
-  ['\\bKármán\\b', 'KAR-mahn'],
-  ['\\bKraichnan\\b', 'KRAYK-nan'],
-  ['\\bMajda\\b', 'MY-dah'],
-  ['\\bCaffarelli\\b', 'kah-fah-RELL-ee'],
-  ['\\bNirenberg\\b', 'NEER-en-berg'],
-  ['\\bBrué\\b', 'broo-AY'],
-  ['\\bVicol\\b', 'VEE-kol'],
-  ['\\bLuo\\b', 'loo-oh'],
-  ['\\benstrophy\\b', 'EN-struh-fee'],
+
+  // Machine Learning names and terms
+  ['\\bHuber\\b', 'HYOO-ber'],
+  ['\\bYoav\\b', 'YO-av'],
+  ['\\bOmer Levy\\b', 'OH-mer LEH-vee'],
+  ['\\bReLU\\b', 'RAY-loo'],
+  ['\\bPPMI\\b', 'P P M I'],
 ];
 
 // JavaScript's \b only knows ASCII letters, so '\\bPoincaré\\b' never matched ("é" counts as a

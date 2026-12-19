@@ -674,16 +674,23 @@ export const MATH_MODULES = [
   {
     id: 'probability',
     title: 'Probability',
-    description: 'Random walks, CLT, Monte Carlo, and Markov chains',
+    description: 'Chance computed exactly and simulated live, from dice and Monty Hall to the central limit theorem',
     longDescription:
-      'Discover the mathematics of randomness through interactive simulations. Watch random walks converge to Brownian motion, see the Central Limit Theorem transform any distribution into a bell curve, estimate pi with Monte Carlo, and explore Markov chains as flowing particle systems.',
+      'Take the classic traps head on: the birthday problem, Monty Hall, base rates, the gambler’s fallacy and regression to the mean. '
+      + 'Every probability is computed exactly beside a live simulation, from sample spaces and Bayes’ theorem through expectation and variance '
+      + 'to the laws of large numbers, the central limit theorem, random walks, Markov chains and Monte Carlo.',
     accentColor: 'amber',
     features: [
-      'Animated 1D/2D random walks with Brownian motion limit',
-      'Central Limit Theorem with live histogram morphing',
-      'Monte Carlo pi estimation and integration',
-      'Markov chain particle visualizer',
-      'Bayesian updating with medical test paradox',
+      'Frequencies converging on exact probabilities',
+      'The birthday problem and every poker hand counted',
+      'Monty Hall against four different hosts',
+      'Real and made-up coin sequences, and the streak bias',
+      'Base rates, natural frequencies and the Sally Clark case',
+      'Galton board, exact dice sums and heavy tails',
+      'Pólya’s return theorem and the arcsine law',
+      'Markov’s Eugene Onegin chain and PageRank',
+      'Bortkiewicz’s horse kicks and the bus paradox',
+      'Simpson’s paradox in the Berkeley admissions',
     ],
     pages: PROBABILITY_PAGES,
   },
@@ -1178,18 +1185,18 @@ export const MATH_MODULES = [
   {
     id: 'machine-learning',
     title: 'Machine Learning',
-    description: 'The math behind machine learning — loss landscapes, eigendecompositions, kernels, and manifolds',
+    description: 'How machines learn from examples, from fitting a line to training a small language model',
     longDescription:
-      'Every machine learning idea is a mathematical object. Loss surfaces and gradient descent, PCA as an eigendecomposition, kernels as inner products in implicit Hilbert spaces, '
-      + 'backprop as the chain rule, Bayesian updating, cross-entropy, equivariant convolutions, and the manifold hypothesis — all visualized.',
+      'Training is minimising a loss. Fit curves and watch them overfit, train classifiers, trees, kernel machines and neural networks on points you place, '
+      + 'run backpropagation by hand, and follow text through a tokeniser, embeddings and attention to a next-character prediction, with every model training live.',
     accentColor: 'emerald',
     features: [
-      'Loss surface explorer with GD, momentum, and Newton',
-      'PCA via the SVD on real point clouds',
-      'Kernel decision boundaries on nonlinearly separable data',
-      'Backprop on a draggable computation graph',
-      'Equivariant CNN demonstrator',
-      't-SNE / UMAP / autoencoder embeddings',
+      'Gradient descent, momentum and Adam on loss surfaces',
+      'Double descent with random features',
+      'A neural network trained live on spirals',
+      'Backpropagation checked against finite differences',
+      'A tiny CNN that learns to read digits',
+      'Attention, BPE and a character language model',
     ],
     pages: MACHINE_LEARNING_PAGES,
   },
