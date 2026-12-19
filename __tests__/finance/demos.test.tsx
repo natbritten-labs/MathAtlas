@@ -9,6 +9,9 @@ import { AnnuityDemo } from '@/components/Finance/PresentValue/AnnuityDemo';
 import { AmortisationDemo } from '@/components/Finance/Loans/AmortisationDemo';
 import { OverpayDemo } from '@/components/Finance/Loans/OverpayDemo';
 import { CompareDemo } from '@/components/Finance/Loans/CompareDemo';
+import { PurchasingPowerDemo } from '@/components/Finance/Inflation/PurchasingPowerDemo';
+import { FisherDemo } from '@/components/Finance/Inflation/FisherDemo';
+import { RealReturnsDemo } from '@/components/Finance/Inflation/RealReturnsDemo';
 
 globalThis.ResizeObserver ??= class {
   observe() {}
@@ -21,6 +24,7 @@ const DEMOS: Record<string, React.ComponentType[]> = {
   'compound-interest': [GrowthDemo, FrequencyDemo, Rule72Demo],
   'present-value': [DiscountDemo, ProjectDemo, AnnuityDemo],
   'loans-and-mortgages': [AmortisationDemo, OverpayDemo, CompareDemo],
+  'inflation-and-real-returns': [PurchasingPowerDemo, FisherDemo, RealReturnsDemo],
 };
 
 describe.each(Object.entries(DEMOS))('%s demos', (_, demos) => {
