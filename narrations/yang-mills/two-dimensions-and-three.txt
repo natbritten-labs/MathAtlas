@@ -1,0 +1,9 @@
+When a problem is too hard, try a smaller one. So let us take away two dimensions.
+
+In a flat world with one direction of space and one of time, Yang-Mills theory can be solved completely. Every small square of the lattice fluctuates by itself, and ignores its neighbours. So the average of a loop is one number, multiplied by itself once for every square inside.
+
+The first demo puts that to the test. A simulation runs on the left, and the lime points are its loops. The green curve is pure mathematics, with nothing adjusted. Compare a long thin loop, one by four, with a square one, two by two. The area is the same, and so is the answer. Now make the lattice small and the coupling weak. The curve turns back up. On a little torus, a big loop can be filled from the inside or from the outside, and the theory knows it.
+
+The second demo asks a deeper question. There is more than one way to build a lattice theory. Here are three, in orange, blue and lime. On a coarse lattice they disagree. Keep refining, and they close in on the dashed green line. So the continuum theory does not care how you built it. In two dimensions, that is a theorem. In four, nobody has proved it yet.
+
+Now step up to three dimensions, where there is no exact solution. The orange points in the last demo are real measurements, published in twenty sixteen. Push the spacing to zero, and read off the string tension, or the mass gap itself. The violet line is a famous estimate, worked out with pen and paper. It misses by about three per cent. That is close enough to be exciting, and far enough to show that it is not the whole story. Even here, in three dimensions, the gap has been measured, and it has not been proved.

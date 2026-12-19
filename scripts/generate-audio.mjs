@@ -1812,6 +1812,14 @@ const PRONUNCIATIONS = [
   ['\\bAriane\\b', 'ah-ree-AHN'],
   ['\\b4004\\b', 'forty oh four'],
   ['\\bPeirce\\b', 'purse'],
+  // Yang–Mills and the Mass Gap
+  ['\\bYakir\\b', 'yah-KEER'],
+  ['\\bEhrenberg\\b', 'AIR-en-berg'],
+  ['\\bSiday\\b', 'SY-day'],
+  ['\\bOsterwalder\\b', 'OH-ster-vahl-der'],
+  ['\\bSchrader\\b', 'SHRAH-der'],
+  ['\\bJaffe\\b', 'JAFF-ee'],
+  ['\\bfemtometres\\b', 'FEM-toh-mee-terz'],
 ];
 
 // JavaScript's \b only knows ASCII letters, so '\\bPoincaré\\b' never matched ("é" counts as a

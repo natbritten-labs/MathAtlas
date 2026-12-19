@@ -1,0 +1,9 @@
+Take away all the quarks. What is left to make a particle from? Only the field itself. And because this field feels its own pull, it can tie itself into a lump. The lump is called a glueball, and the mass of the lightest one is the mass gap.
+
+You can measure it yourself, in the first demo. The computer makes a disturbance in the field, and looks for it a little later. On the left, the lime points fall away, step by step. How steeply they fall is the mass. On the right, in orange, you see that mass directly, and the dashed amber line is the published value, from a much larger calculation. Give it a minute, and they should meet. Then choose the point-like probe, and see how much worse it does. A poor probe stirs up heavy states, and they get in the way.
+
+The next demo shows the real thing, three colours and four dimensions. Each coloured bar is a kind of glueball, with its spin beside it. Underneath, there is a wide empty space. That is the gap. The lightest glueball is heavier than a proton, and it is built entirely from something with no mass.
+
+Then try other groups. Two colours, three colours, all the way to twelve. Every one of them has a gap, and the masses settle down smoothly as the number of colours grows.
+
+So why is this not a proof? The last demo plays a trick. It hides a light particle in the data, in red, which your probe can barely touch. Look at the lime points. They settle on the wrong answer, and nothing warns you. Collect more data, and at last the truth shows. Nobody believes that nature is hiding a particle like that. Many separate calculations agree. But a computer can only tell you what it looked for, and that is why mathematicians are still waiting for a proof.

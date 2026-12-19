@@ -1,0 +1,13 @@
+Take a gauge field and add up the square of its curvature over all of space and time. That total is called the action. Nature's classical fields are the ones where no small change can shift it, and the condition for that is the Yang-Mills equations.
+
+Some solutions are waves. But in four dimensions there is something stranger: a lump. It is concentrated near one point in space, and also near one moment in time. It flashes into being and is gone, so it is called an instanton.
+
+The first demo shows one, glowing orange. Make it smaller, and it becomes sharper and brighter. But the total action stays exactly the same: eight pi squared, divided by the square of the coupling. Add a second one, and the total doubles. Move them about. The integral beneath, the charge, sits on a whole number and will not budge.
+
+Four mathematicians found the first instanton in nineteen seventy-five. The proof that it has the least possible action takes only a few lines, and you can read it under the demo.
+
+In the second demo, nobody puts an instanton in. The computer starts with a random field, full of noise, and then cools it, setting one link at a time to its best value. The orange curve, the action, falls from hundreds. Sometimes it runs down to nothing. But often it pauses, near one. On the left, a patch of orange or blue is left glowing. That is an instanton, found in the noise. The lattice is coarse, so a small one may later shrink, slip between the points and vanish.
+
+The third demo is a warning about how unruly these equations are. Make the field the same everywhere in space, and it moves like a ball in a valley shaped like a cross. The red curve follows two balls that start a hundred-millionth apart. They part exponentially fast.
+
+Simon Donaldson used the space of all instantons to prove things about four-dimensional shapes that nobody had suspected. The classical theory has been a gift to geometry. The unsolved problem begins when it becomes quantum.
