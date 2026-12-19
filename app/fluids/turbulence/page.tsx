@@ -148,8 +148,9 @@ export default function TurbulencePage() {
             Perelman&apos;s proof of the Poincar&eacute; Conjecture is the only Millennium
             Problem for which the Clay Institute has awarded the prize. The Riemann Hypothesis
             was proved by a machine-checked proof in November 2026. For Navier-Stokes, OpenAI
-            claimed in September 2026 a Lean-checked proof of blowup in finite time; that claim
-            is disputed, and the problem is not settled.
+            claimed in September 2026 a Lean-checked proof of blowup in finite time with an outside
+            force, and Alp&ouml;ge and Buckmaster claimed blowup without one in November. As of
+            December 2026 neither has been refereed, and the problem is not settled.
           </p>
         </DeepDive>
       </section>
