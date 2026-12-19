@@ -1,0 +1,9 @@
+A bond is a loan you can sell. A government or a company promises you fixed payments: a small coupon every six months, and the full face value at the end. Those promises never change. So when interest rates move, something else has to give, and that is the price.
+
+Say your bond pays four percent, and new ones start paying six. Nobody will pay full price for yours. They will only buy it at a discount. In the first demo, the blue curve shows the price at every yield. It always slopes down. The pale dashed line is a quick estimate of how the price will move. For a small change it is excellent. For a big one it falls below the blue curve, because the curve bends.
+
+How sensitive is a bond? The second demo turns it into a balancing act. Each payment is a weight on a beam, as heavy as its value today. The orange marker sits where the beam balances. That point is called the duration. A bond that balances at eight years loses a little under eight percent of its price when yields rise by one point. Remove the coupons, and the only weight left is at the very end.
+
+In the third demo, yields jump the day after you buy. If they go up, the blue line starts below the pale one. You have lost money on paper. But every coupon is now reinvested at the higher rate, so the blue line catches up. It crosses at about the duration. Hold on for that long, and the jump has hardly mattered.
+
+The last demo plays real yields on United States government bonds, month by month since nineteen ninety. Usually the curve slopes upwards, because lenders want more for tying up their money for longer. Now and then it turns rose and slopes down. That is an inversion, and it means investors expect rates to fall. It came before every American recession from nineteen sixty-nine to twenty twenty. But it has given false alarms as well, so treat it as a clue and not a verdict.
