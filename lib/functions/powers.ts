@@ -1,4 +1,4 @@
-import type { Fn } from './formula';
+import type { Fn, Point } from './formula';
 
 /** Powers with whole, fractional and negative exponents, on the real line. */
 
@@ -49,3 +49,13 @@ export const scaledUp = (factor: number) => ({
   /** Weight over bone cross-section: the load each square centimetre carries. */
   load: factor,
 });
+
+/**
+ * The best a·xᵖ with the exponent p held fixed, judged by ratios: `a` makes the misses balance in
+ * logarithms, and `spread` is the typical factor by which the data miss the curve (1 = exact).
+ */
+export function powerThrough(points: readonly Point[], p: number): { a: number; spread: number } {
+  const logs = points.map(([x, y]) => Math.log(y) - p * Math.log(x));
+  const mean = logs.reduce((s, v) => s + v, 0) / logs.length;
+  return { a: Math.exp(mean), spread: Math.exp(Math.sqrt(logs.reduce((s, v) => s + (v - mean) ** 2, 0) / logs.length)) };
+}
