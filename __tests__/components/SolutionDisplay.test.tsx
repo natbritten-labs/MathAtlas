@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, type Mock } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { SolutionDisplay } from '@/components/SolutionDisplay/SolutionDisplay';
 import { Solution, SolutionStep } from '@/lib/solver';
@@ -33,7 +33,7 @@ describe('SolutionDisplay - Stepwise Navigation', () => {
     optimized: false,
   };
 
-  let onStepChangeMock: ReturnType<typeof vi.fn>;
+  let onStepChangeMock: Mock<(index: number) => void>;
 
   beforeEach(() => {
     onStepChangeMock = vi.fn();
