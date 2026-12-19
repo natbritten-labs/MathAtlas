@@ -3124,6 +3124,24 @@ export function MacroeconomicsIcon({ className = '', size = 32 }: IconProps) {
   );
 }
 
+export function WavesAndOpticsIcon({ className = '', size = 32 }: IconProps) {
+  // A wave arriving at a convex lens, which bends it into rays that meet at a focus.
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <path
+        d="M 2 16 Q 3.75 9 5.5 16 T 9 16 T 12.5 16"
+        className="stroke-fuchsia-500 dark:stroke-fuchsia-300"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <ellipse cx="16" cy="16" rx="2.6" ry="11" className="fill-fuchsia-500/20 stroke-fuchsia-600/80 dark:stroke-fuchsia-400/80" strokeWidth="1.5" />
+      <path d="M 18.5 9 L 29 16 M 18.5 23 L 29 16 M 18.6 16 H 29" className="stroke-amber-400" strokeWidth="1.5" strokeLinecap="round" />
+      <circle cx="29" cy="16" r="1.4" className="fill-amber-300" />
+    </svg>
+  );
+}
+
 export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Element> = {
   'group-theory': GroupTheoryIcon,
   'galois-theory': GaloisTheoryIcon,
@@ -3192,6 +3210,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'riemann-hypothesis': RiemannIcon,
   'classical-mechanics': MechanicsIcon,
   'thermodynamics': ThermoIcon,
+  'waves-and-optics': WavesAndOpticsIcon,
   'geometry': GeometryIcon,
   'hodge-conjecture': HodgeIcon,
   'birch-swinnerton-dyer': BsdIcon,

@@ -1812,6 +1812,16 @@ const PRONUNCIATIONS = [
   ['\\bAriane\\b', 'ah-ree-AHN'],
   ['\\b4004\\b', 'forty oh four'],
   ['\\bPeirce\\b', 'purse'],
+
+  // Waves and Optics: names
+  ['\\bHuygens\\b', 'HY-genz'],
+  ['\\bChristiaan\\b', 'KRIS-tee-ahn'],
+  ['\\bd\'Alembert(?= showed)', 'dah-lahm-BAIR'],
+  ['\\bHippolyte Fizeau\\b', 'ee-poh-LEET fee-ZOH'],
+  ['\\bFizeau\\b', 'fee-ZOH'],
+  ['\\bMalus\\b', 'mah-LOOS'],
+  ['\\bde Broglie\\b', 'duh BROY'],
+  ['\\bMach two\\b', 'Mock two'],
 ];
 
 // JavaScript's \b only knows ASCII letters, so '\\bPoincaré\\b' never matched ("é" counts as a

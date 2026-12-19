@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import {
   QUANTUM_PAGES,
@@ -52,7 +53,8 @@ export default function QuantumOverview() {
         <Link href="/fourier" className="text-purple-600 dark:text-purple-400 hover:underline">
           Fourier Analysis
         </Link>
-        {' '}for the quantum Fourier transform behind Shor&apos;s algorithm, and{' '}
+        {' '}for the quantum Fourier transform behind Shor&apos;s algorithm,{' '}
+        <ModuleLink href="/waves-and-optics">Waves and Optics</ModuleLink> for interference and the double slit, and{' '}
         <Link href="/representation-theory" className="text-rose-600 dark:text-rose-400 hover:underline">
           Representation Theory
         </Link>
