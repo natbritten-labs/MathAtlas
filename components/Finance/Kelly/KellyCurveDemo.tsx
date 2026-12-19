@@ -52,7 +52,7 @@ export function KellyCurveDemo() {
         lines={[{ pts: curve, color: FIN.stock, width: 2.8 }]}
         vRules={[
           ...(k > 0 ? [{ at: k, color: FIN.cash, label: `Kelly ${pct(k, 1)}` }] : []),
-          ...(be > 0 && be < hi ? [{ at: be, color: FIN.loss, label: `zero at ${pct(be, 1)}` }] : []),
+          ...(be > 0 && be < hi ? [{ at: be, color: FIN.loss, label: `zero ${pct(be, 1)}` }] : []),
           ...(mine > 0 && Math.abs(mine - k) > 0.004 && mine < hi ? [{ at: mine, color: FIN.model, label: 'your taste' }] : []),
         ]}
         points={[{ x: f, y: Math.max(rate, -1), color: FIN.option, r: 7, label: pct(rate, 2), below: true }]}

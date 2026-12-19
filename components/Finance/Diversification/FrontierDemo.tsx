@@ -49,7 +49,7 @@ export function FrontierDemo() {
           { pts: frontier.filter((p) => p.mean >= least.mean).map((p) => [p.sd, p.mean] as [number, number]), color: FIN.model, label: 'efficient frontier', width: 2.8 },
         ]}
         points={[
-          ...FUNDS.map((f, i) => ({ x: Math.sqrt(RECORD.cov[i][i]), y: means[i], color: f.color, label: f.name })),
+          ...FUNDS.map((f, i) => ({ x: Math.sqrt(RECORD.cov[i][i]), y: means[i], color: f.color, label: f.key === 'international' ? 'overseas' : f.name, below: f.key === 'stocks' })),
           { x: better.sd, y: better.mean, color: FIN.model, hollow: true },
           { x: mine.sd, y: mine.mean, color: FIN.cash, r: 7, label: 'your mix', below: true },
         ]}

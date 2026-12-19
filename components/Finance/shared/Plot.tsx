@@ -245,7 +245,8 @@ export function Plot({
           )}
           {vRules.map((r, i) => {
             if (!r.label || r.at < x[0] || r.at > x1) return null;
-            const flip = sx(r.at) > (f.left + f.right) / 2;
+            // To the right of its line when there is room, so it stays clear of what the line marks off.
+            const flip = sx(r.at) + 6 + r.label.length * 6.2 > f.right;
             return (
               <text key={i} x={sx(r.at) + (flip ? -4 : 4)} y={f.top + 10 + (i % 4) * 14} textAnchor={flip ? 'end' : 'start'} fontSize={FONT.tick} fill={r.color} style={HALO}>
                 {r.label}
@@ -257,7 +258,7 @@ export function Plot({
             if (!Number.isFinite(p.y) || !Number.isFinite(p.x)) return null;
             const px = sx(p.x);
             const py = Math.max(f.top, Math.min(f.bottom, sy(p.y)));
-            const flip = px > f.right - 90;
+            const flip = px + 10 + (p.label?.length ?? 0) * 6.2 > f.right;
             return (
               <g key={i}>
                 <circle cx={px} cy={py} r={p.r ?? 5} fill={p.hollow ? FIN.background : p.color} stroke={p.hollow ? p.color : '#f8fafc'} strokeWidth={p.hollow ? 2 : 1} />

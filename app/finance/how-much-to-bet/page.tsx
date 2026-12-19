@@ -19,7 +19,7 @@ export default function KellyPage() {
     <FinancePageLayout slug="how-much-to-bet">
       <PageHeader title="How Much to Bet" theme="purple">
         <p>
-          A coin lands your way 60% of the time and pays even money. You may bet as often as you like. Clearly you should play, but what share of your money should go on each toss? Bet it all and the first loss finishes you. Bet almost nothing and you
+          A coin lands your way 60% of the time and pays even money. You may bet as often as you like. The odds favour you, but what share of your money should go on each toss? Bet it all and the first loss finishes you. Bet almost nothing and you
           waste the advantage. John Kelly, at Bell Labs, worked out the answer in 1956.
         </p>
       </PageHeader>

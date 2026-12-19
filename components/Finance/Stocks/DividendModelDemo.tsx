@@ -39,7 +39,7 @@ export function DividendModelDemo() {
           onPick={(v) => setG(Math.round(Math.min(v, 0.1) * 400) / 400)}
           legend={false}
           lines={[{ pts: sample((x) => gordonValue(d, r, x), 0, r - 0.0003, 400), color: FIN.stock, label: 'value', width: 2.8 }]}
-          vRules={[{ at: r, color: FIN.loss, label: 'growth = return' }]}
+          vRules={[{ at: r, color: FIN.loss, label: 'g = r' }]}
           points={finite ? [{ x: g, y: value, color: FIN.stock, label: show(value) }] : []}
         />
         <Plot
