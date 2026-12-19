@@ -1,0 +1,9 @@
+Suppose everybody knew that a share would go up tomorrow. They would all buy it today, so it would go up today instead. Any change you can predict has already happened. What moves prices after that is news, and news is a surprise by definition.
+
+In the first demo there are three charts. One is the price of a real fund of American companies. One uses exactly the same days, in a random order. And one is built from coin tosses. Take your time. All of them have peaks and crashes and what look like trends. Then show the names. Louis Bachelier saw this in nineteen hundred, in a thesis in Paris about prices on the stock exchange.
+
+The second demo looks for patterns. Each purple bar compares one day with another, some days later. Inside the grey band, a bar is no bigger than chance would make it. For returns, nearly all the bars are tiny. Now switch to the size of the moves. The bars stand up tall. Wild days follow wild days. So you can often say that tomorrow will be rough, but not which way it will go.
+
+The third demo fills an industry with managers who toss coins. After ten years, the orange bar counts those who beat the market every single year. With two thousand of them, there are usually one or two. They have no skill at all, but their records look marvellous.
+
+So are prices right? The last demo is the case against. The pale line is what shares were worth to someone who could see every dividend to come. It is smooth. The purple line is what people actually paid, and it lurches up and down. Robert Shiller made that comparison in nineteen eighty-one. Either people get carried away, or the reward they want for taking risk keeps changing. Testing one idea means assuming something about the other. In twenty thirteen, Shiller shared a Nobel prize with Eugene Fama, who had shown how hard prices are to predict. Both findings stand, and the argument goes on.
