@@ -32,7 +32,7 @@ export const andThen = (s: Transform, t: Transform): Transform => ({
 /** The transformation that undoes `t`. */
 export const undo = (t: Transform): Transform => ({ a: 1 / t.a, b: 1 / t.b, h: -t.b * t.h, k: -t.k / t.a });
 
-export type StepKind = 'right' | 'up' | 'wide' | 'tall' | 'flipX' | 'flipY';
+type StepKind = 'right' | 'up' | 'wide' | 'tall' | 'flipX' | 'flipY';
 
 export interface Step {
   kind: StepKind;

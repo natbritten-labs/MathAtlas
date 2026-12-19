@@ -172,7 +172,7 @@ export function Label({ x, y, colour = INK.text, anchor = 'start', size = FONT.t
 }
 
 /** SVG path data through points, with off-screen heights brought back to just outside the plot. */
-export function pathOf(points: readonly Point[], s: Scales): string {
+function pathOf(points: readonly Point[], s: Scales): string {
   const far = 4 * (s.box.bottom - s.box.top);
   let d = '';
   for (const [vx, vy] of points) {

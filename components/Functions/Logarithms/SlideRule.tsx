@@ -6,7 +6,6 @@ import { useWidth } from '@/components/CollatzConjecture/shared/chart';
 import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
 import { fixed, show } from '@/lib/functions/format';
 import { read, readingError, settingToDivide, settingToMultiply, ticksFor, type ScaleName } from '@/lib/functions/sliderule';
-import { INK } from '../shared/palette';
 import { Stage } from '../shared/ui';
 
 type Job = 'multiply' | 'divide' | 'root' | 'free';

@@ -1,4 +1,4 @@
-import { sampleCurve, type Fn, type Point } from './formula';
+import { sampleCurve, type Fn } from './formula';
 
 /** Undoing a function: when it can be done, and how to do it numerically. */
 
@@ -73,8 +73,6 @@ export function halvingSteps(f: Fn, y: number, lo: number, hi: number, steps: nu
   }
   return out;
 }
-
-export const mirror = (points: readonly Point[]): Point[] => points.map(([x, y]) => [y, x]);
 
 /** Operations a chain can be built from, each with its undoing. */
 export type OpKind = 'add' | 'times' | 'cube' | 'square' | 'reciprocal' | 'exp2';

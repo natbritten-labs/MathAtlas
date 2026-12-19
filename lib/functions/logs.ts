@@ -9,20 +9,6 @@ export const logBase = (base: number, x: number) => {
   return Math.log(x) / Math.log(base);
 };
 
-/** x written as m × 10^e with 1 ≤ m < 10. */
-export function scientific(x: number): { m: number; e: number } {
-  let e = Math.floor(Math.log10(x));
-  let m = x / 10 ** e;
-  if (m >= 10) {
-    m /= 10;
-    e++;
-  } else if (m < 1) {
-    m *= 10;
-    e--;
-  }
-  return { m, e };
-}
-
 /** The integer square root of a BigInt, by Newton's method. */
 export function isqrt(n: bigint): bigint {
   if (n < BigInt(2)) return n;

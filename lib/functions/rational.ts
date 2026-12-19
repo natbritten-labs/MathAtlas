@@ -8,7 +8,7 @@ export interface Rational {
 }
 
 /** A factor shared by top and bottom at x cancels, leaving a hole at height y instead of a pole. */
-export interface Hole {
+interface Hole {
   x: number;
   y: number;
 }

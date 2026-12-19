@@ -4,7 +4,6 @@ import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/components/shared/DemoControls';
 import { show } from '@/lib/functions/format';
 import { bend, onPaper } from '@/lib/functions/paper';
-import { INK } from '../shared/palette';
 import { Curve, Plot } from '../shared/Plot';
 import { FormulaField, Stage, useFormula } from '../shared/ui';
 

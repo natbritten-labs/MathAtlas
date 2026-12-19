@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { ageFromShare, atomLifetimes, compounded, compoundingSteps, doublingTime, eBySeries, logistic, overtakes } from '@/lib/functions/growth';
-import { briggs, isqrt, logBase, multiplyByTable, scientific } from '@/lib/functions/logs';
+import { briggs, isqrt, logBase, multiplyByTable } from '@/lib/functions/logs';
 import { place, read, readingError, settingToDivide, settingToMultiply, slipTo, ticksFor, type ScaleName } from '@/lib/functions/sliderule';
 import { combineDecibels, differenceFor, hydrogenIons, LOG_SCALES, ratioBetween } from '@/lib/functions/scales';
 import { compose, cobweb, fateOf, fixedPoint, lineThen, orbit, ordersAgree } from '@/lib/functions/compose';
-import { applyOp, halvingSteps, inverseOn, mirror, oneToOne, preimages, runChain, undoChain, undoOp, type Op, type OpKind } from '@/lib/functions/inverse';
+import { applyOp, halvingSteps, inverseOn, oneToOne, preimages, runChain, undoChain, undoOp, type Op, type OpKind } from '@/lib/functions/inverse';
 
 describe('growth', () => {
   it('doubles in a doubling time', () => {
@@ -71,15 +71,6 @@ describe('logarithms', () => {
       }
       expect(logBase(b, b)).toBeCloseTo(1, 12);
       expect(logBase(b, 1) + 0).toBe(0);
-    }
-  });
-
-  it('writes numbers in scientific form', () => {
-    for (const x of [1, 9.999999999999999, 10, 1000, 0.001, 6.02e23, 1e-300]) {
-      const { m, e } = scientific(x);
-      expect(m).toBeGreaterThanOrEqual(1);
-      expect(m).toBeLessThan(10);
-      expect(m * 10 ** e / x).toBeCloseTo(1, 12);
     }
   });
 
@@ -223,7 +214,6 @@ describe('inverses', () => {
     expect(preimages((x) => x * x, 4, -5, 5).map((x) => Math.round(x * 1e6) / 1e6)).toEqual([-2, 2]);
     expect(preimages(Math.sin, 0.5, 0, 2 * Math.PI)).toHaveLength(2);
     expect(preimages((x) => 1 / x, 0, -5, 5)).toEqual([]);
-    expect(mirror([[1, 2]])).toEqual([[2, 1]]);
   });
 
   it('undoes chains in reverse order', () => {

@@ -103,7 +103,7 @@ export interface FamilyFit {
 type Model = (p: readonly number[], x: number) => number;
 
 /** Gauss–Newton with damping (Levenberg–Marquardt), for formulas that are not sums of fixed pieces. */
-export function refine(model: Model, start: readonly number[], points: readonly Point[], rounds = 200): number[] {
+function refine(model: Model, start: readonly number[], points: readonly Point[], rounds = 200): number[] {
   let p = [...start];
   const cost = (q: readonly number[]) => {
     const s = points.reduce((sum, [x, y]) => sum + (y - model(q, x)) ** 2, 0);

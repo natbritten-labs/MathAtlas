@@ -12,7 +12,7 @@ export type Fn = (x: number) => number;
 export type Formula = { f: Fn; text: string; error: null } | { f: null; text: ''; error: string };
 
 /** Longest formula accepted, which keeps parsing and drawing fast whatever is typed. */
-export const MAX_FORMULA = 80;
+const MAX_FORMULA = 80;
 
 /** Read a formula in `variable`. Here log means log₁₀, as on a calculator; ln is the natural log. */
 export function readFormula(src: string, variable = 'x'): Formula {
