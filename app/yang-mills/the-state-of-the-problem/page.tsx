@@ -21,7 +21,7 @@ export default function StatePage() {
     <YangMillsPageLayout slug="the-state-of-the-problem">
       <PageHeader title="The State of the Problem" theme="orange">
         <p>
-          The problem has two halves: construct quantum Yang–Mills theory in four dimensions, and prove that it has a mass gap. In the autumn of 2026 the first half moved further than it had in thirty years. The second half is open. This page was checked
+          The problem has two halves: construct quantum Yang–Mills theory in four dimensions, and prove that it has a mass gap. In the autumn of 2026 there was a large step on the first half, which is still being examined. The second half is open. This page was checked
           against its sources on {STATUS_DATE}, and parts of it will go out of date.
         </p>
       </PageHeader>
@@ -35,16 +35,17 @@ export default function StatePage() {
         <DeepDive title="What the 2026 construction does and does not show" accentColor="orange">
           <p>
             The proof announced by OpenAI on 26 October 2026 is about a million lines of Lean, a language in which a computer checks every step. A computer can confirm that the steps are valid. People have to judge whether the theorem that was proved is the one
-            that was wanted. That was the task of the Yang–Mills group: Michael Douglas, David Gross, Arthur Jaffe, Igor Klebanov and Nikita Nekrasov. They have no connection with the Clay Institute, and say that they do not yet claim to understand the
-            proof fully.
+            that was wanted. That was the task of the Yang–Mills group: Michael Douglas, David Gross, Arthur Jaffe, Igor Klebanov and Nikita Nekrasov. OpenAI asked Gross to
+            take charge of the proof and its release, and he chose the others. They used OpenAI’s software to help them analyse it. The group says that it has no present connection with the Clay Institute, though Jaffe is an author of the official problem. It also says that it does not yet claim to understand the proof fully.
           </p>
           <p>
-            In their words, “the submission proves that a relativistic quantum field theory satisfying the Wightman axioms can be constructed as a scaling limit of four-dimensional Wilson lattice gauge theory for any simple compact gauge group. It does not prove that the infinite-volume
+            Their assessment of 10 November reads: “In our judgment the submission proves that a relativistic quantum field theory satisfying the Wightman axioms can be constructed as a scaling limit of four-dimensional Wilson lattice gauge theory for any simple compact gauge group. It does not prove that the infinite-volume
             limit is unique or that there is a mass gap.” They add that it “provides no evidence for or against a mass gap”.
           </p>
           <p>
-            The limit is taken along a subsequence of growing boxes. What comes out may be a mixture of several theories, called pure phases, and each phase satisfies the axioms. Everyone expects that there is only one phase and only one limit. That has not been proved, and a proof of
-            a uniform gap on the lattice would be a natural way to get it.
+            The limit is taken along a subsequence of growing boxes. What comes out may be a mixture of several theories, called pure phases, and each phase satisfies the axioms. Most physicists expect only one phase and only one limit. That has not been proved, and a proof of
+            a uniform gap on the lattice would be a natural way to get it. Critics point to the official
+            statement of the problem, which says that a limit found by compactness alone is not enough unless other methods show that it has the right properties. The group answers that this submission does establish such properties, the axioms among them.
           </p>
         </DeepDive>
         <Prose>
@@ -95,8 +96,8 @@ export default function StatePage() {
       <SummaryCard title="Key Takeaways" theme="orange">
         <ul className="space-y-2 text-sm">
           <li>On {STATUS_DATE} the Clay Institute listed Yang–Mills existence and mass gap as unsolved.</li>
-          <li>A construction in four dimensions, announced in October 2026, has been judged correct by one expert group. It has not been refereed by a journal, and it leaves uniqueness and the gap open.</li>
-          <li>On a lattice the gap is proved at strong coupling only, at spacings about the size of a proton.</li>
+          <li>A construction in four dimensions, announced in October 2026, is a proof in the judgement of one expert group. No journal review had been reported by {STATUS_DATE}, and it leaves uniqueness and the gap open.</li>
+          <li>On a lattice the gap is proved at strong coupling only, at spacings of about a proton’s radius.</li>
           <li>Simulations measure the gap where it has not been proved, and they agree that it is there.</li>
         </ul>
       </SummaryCard>

@@ -66,7 +66,7 @@ export default function GlueballsPage() {
             In the real world there are quarks, so a glueball can mix with ordinary mesons that have the same quantum numbers, and it decays quickly. For the scalar, the mesons f<sub>0</sub>(1500) and f<sub>0</sub>(1710) have long been discussed as candidates, and no assignment is agreed.
           </p>
           <p>
-            In 2024 the BESIII collaboration found that a state called X(2370), with a mass of 2395 MeV with errors of +28 and −95, has the quantum numbers 0⁻⁺ (arXiv:2312.05324). The lattice value for the lightest 0⁻⁺ glueball is about 2560 MeV. A preprint of July 2026 (arXiv:2607.20366) argues that a glueball is its main component. This is debated as of December 2026.
+            In 2024 the BESIII collaboration found that a state called X(2370), with a mass of 2395 MeV with errors of +28 and −95, has the quantum numbers 0⁻⁺ (arXiv:2312.05324). The lattice value for the lightest 0⁻⁺ glueball is about 2560 MeV. A preprint by the same collaboration in July 2026 (arXiv:2607.20366) argues that a glueball is its main component. This is debated as of December 2026.
           </p>
           <p>None of this bears directly on the Millennium problem, which is about the theory without quarks.</p>
         </DeepDive>

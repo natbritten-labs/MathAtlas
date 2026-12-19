@@ -8,6 +8,7 @@ import { EVENTS, STATUS_DATE, type EventKind } from '@/lib/yang-mills/status';
 const KINDS: Record<EventKind, { name: string; dot: string }> = {
   idea: { name: 'Ideas', dot: 'bg-slate-400' },
   proved: { name: 'Proofs', dot: 'bg-emerald-400' },
+  preprint: { name: 'Preprints', dot: 'bg-teal-600' },
   measured: { name: 'Measurements', dot: 'bg-sky-400' },
   assessed: { name: 'Assessed, not refereed', dot: 'bg-amber-400' },
   unverified: { name: 'Unverified claims', dot: 'bg-rose-400' },
@@ -50,12 +51,12 @@ export function StatusBoard() {
             <><strong>Nothing here is a gap in the continuum.</strong> The proofs of a gap are on lattices at strong coupling, and the continuum proofs are in two dimensions, in finite volume or for short times.</>
           ) : filter === 'measured' ? (
             <><strong>The measurements all say yes.</strong> More than forty years of them agree that a gap exists, and they give its size.</>
-          ) : filter === 'assessed' || filter === 'unverified' ? (
-            <><strong>These entries may change.</strong> They describe what could be read on {STATUS_DATE}. None had been refereed and generally accepted by then.</>
+          ) : filter === 'assessed' || filter === 'unverified' || filter === 'preprint' ? (
+            <><strong>These entries may change.</strong> They describe what could be read on {STATUS_DATE}. None of the arguments had been refereed and generally accepted by then.</>
           ) : filter === 'idea' ? (
             <><strong>The questions are old.</strong> Pauli’s question about the mass was asked before the paper of 1954 was written.</>
           ) : (
-            <><strong>On {STATUS_DATE} the problem was open.</strong> The first half, existence, had a construction judged correct by one group of experts. The second half, the mass gap, had no accepted proof.</>
+            <><strong>On {STATUS_DATE} the problem was open.</strong> The first half, existence, had a construction that one group of experts judged to be a proof, with no journal review yet. The second half, the mass gap, had no accepted proof.</>
           )}
         </DemoCallout>
       </DemoControls>

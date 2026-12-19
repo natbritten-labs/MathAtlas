@@ -3,8 +3,9 @@
  * this file is the one to revisit when something changes.
  *
  * Sources: the problem page and prize rules at claymath.org; the Yang–Mills group's assessment of
- * 10 November 2026 and statement of 25 November 2026 (github.com/yang-mills-group); the repository
- * github.com/ethanwsussman/Yang--Mills-LLM-experiment; and the papers named in each entry.
+ * 10 November 2026 (github.com/yang-mills-group) and its statement of 25 November 2026
+ * (online.kitp.ucsb.edu); the repository github.com/ethanwsussman/Yang--Mills-LLM-experiment; the
+ * report in Quanta Magazine of 9 December 2026; and the papers named in each entry.
  */
 import { besselI } from '@/lib/qft/lattice-gauge';
 import { SU2_4D, SU3_4D } from './data';
@@ -12,7 +13,7 @@ import { twoLoopSpacing } from './running';
 
 export const STATUS_DATE = '18 December 2026';
 
-export type EventKind = 'proved' | 'measured' | 'assessed' | 'unverified' | 'idea';
+export type EventKind = 'proved' | 'preprint' | 'measured' | 'assessed' | 'unverified' | 'idea';
 
 export interface StatusEvent {
   year: number;
@@ -34,11 +35,12 @@ export const EVENTS: readonly StatusEvent[] = [
   { year: 1999, date: '1999', kind: 'measured', title: 'The glueball spectrum', detail: 'Morningstar and Peardon calculate the masses of the lightest glueballs of SU(3), starting near 1.7 GeV.', source: 'Physical Review D 60, 034509' },
   { year: 2000, date: '2000', kind: 'idea', title: 'A Millennium problem', detail: 'The Clay Mathematics Institute offers a million dollars for existence and a mass gap, for every compact simple group. The statement is by Arthur Jaffe and Edward Witten.', source: 'claymath.org' },
   { year: 2021, date: '2021', kind: 'measured', title: 'Two to twelve colours', detail: 'Athenodorou and Teper extrapolate glueball masses to zero spacing for eight groups SU(N). All have a gap.', source: 'arXiv:2106.00364' },
-  { year: 2022, date: '2022', kind: 'proved', title: 'Strong coupling by a new route', detail: 'Shen, Zhu and Zhu prove a gap and a unique infinite-volume limit on the lattice by running a random evolution, with an explicit range of couplings.', source: 'arXiv:2204.12737' },
+  { year: 2022, date: '2022', kind: 'proved', title: 'Strong coupling by a new route', detail: 'Shen, Zhu and Zhu prove a gap and a unique infinite-volume limit on the lattice by running a random evolution, with an explicit range of couplings.', source: 'Communications in Mathematical Physics 400, 805 (2023); arXiv:2204.12737' },
   { year: 2024, date: '2022–2024', kind: 'proved', title: 'Random evolution in the continuum', detail: 'Chandra, Chevyrev, Hairer and Shen make sense of the noisy Yang–Mills flow in two dimensions and, for short times, in three.', source: 'arXiv:2006.04987 and 2201.03487' },
-  { year: 2026.8, date: '26 October 2026', kind: 'assessed', title: 'A construction in four dimensions', detail: 'OpenAI announces a machine-checked proof, in the language Lean, that the continuum theory exists. On 10 November a group chaired by David Gross judges that it constructs a theory satisfying the Wightman axioms as a scaling limit of the lattice, for any simple compact group. It proves neither that the infinite-volume limit is unique nor that there is a gap, and gives no evidence about the gap. On 25 November the group adds that earlier work is not properly credited in it. It has not been refereed by a journal.', source: 'github.com/yang-mills-group' },
-  { year: 2026.86, date: 'November 2026', kind: 'unverified', title: 'A second construction', detail: 'Levent Alpöge and Ethan Sussman post a long argument for existence in four dimensions, produced mostly with AI systems including Claude, and later a version in Lean. They say that all its claims are tentative until verified. It does not address the gap.', source: 'github.com/ethanwsussman/Yang--Mills-LLM-experiment' },
-  { year: 2026.91, date: '28 November 2026', kind: 'proved', title: 'A gap with unequal couplings', detail: 'In a preprint, Hao Shen proves a gap on lattices whose coupling depends on direction, with some directions allowed to be weakly coupled. The abstract calls the gap at every β “so far an open problem”.', source: 'arXiv:2611.39042, preprint' },
+  { year: 2026.8, date: '26 October 2026', kind: 'assessed', title: 'A construction in four dimensions', detail: 'OpenAI announces a machine-checked proof, in the language Lean, that the continuum theory exists. On 10 November a group chaired by David Gross judges that it constructs a theory satisfying the Wightman axioms as a scaling limit of the lattice, for any simple compact group. It proves neither that the infinite-volume limit is unique nor that there is a gap, and gives no evidence about the gap. On 25 November the group adds that the earlier work it rests on is not properly credited. No journal had reported refereeing it by 18 December.', source: 'github.com/yang-mills-group; the group’s statement of 25 November' },
+  { year: 2026.86, date: 'November 2026', kind: 'unverified', title: 'A second construction', detail: 'Levent Alpöge and Ethan Sussman post a long argument for existence in four dimensions on 9 November, written largely by AI systems including Claude, and on 20 November a version in Lean for the group SU(2). They say that all its claims are tentative until verified. It does not address the gap. The Yang–Mills group had it under review on 25 November.', source: 'github.com/ethanwsussman/Yang--Mills-LLM-experiment' },
+  { year: 2026.91, date: '28 November 2026', kind: 'preprint', title: 'A gap with unequal couplings', detail: 'Hao Shen gives a proof of a gap on lattices whose coupling depends on direction, with some directions allowed to be weakly coupled. It has not yet been refereed. The abstract calls the gap at every β “so far an open problem”.', source: 'arXiv:2611.39042' },
+  { year: 2026.94, date: '9 December 2026', kind: 'assessed', title: 'What other mathematicians say', detail: 'Quanta Magazine reports on both constructions. John Imbrie, who worked with Bałaban, calls OpenAI’s control of short distances a “huge accomplishment” and its way of reaching infinite volume “a bit of a cop-out”. Others are rewriting the arguments so that people can follow them. Neither construction settles uniqueness or the gap.', source: 'Quanta Magazine, 9 December 2026' },
   { year: 2026.96, date: 'as of 18 December 2026', kind: 'unverified', title: 'Claims of a complete solution', detail: 'Several papers and preprints from 2025 and 2026 claim the whole problem, gap included. None has been generally accepted, and the Clay Institute lists the problem as unsolved.', source: 'claymath.org, read 18 December 2026' },
 ];
 
