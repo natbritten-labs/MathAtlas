@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
+import { MathText } from '@/components/shared/MathText';
 import { CANDIDATES, positivity, type Candidate } from '@/lib/yang-mills/euclid';
 import { Chart } from '../shared/Chart';
 import { C } from '../shared/palette';
@@ -55,10 +56,10 @@ export function ReflectionTest() {
           <LabeledSlider label="Mass scale m" value={m} displayValue={m.toFixed(1)} min={0.2} max={3} step={0.1} onValueChange={setM} />
           {c.knob && <LabeledSlider label={c.knob} value={w} displayValue={w.toFixed(2)} min={0} max={1} step={0.05} onValueChange={setW} />}
         </div>
-        <div className="grid grid-cols-2 gap-4">
-          <DemoStat value={<span>{c.formula.replace(/\^\((.*?)\)/g, ' exp($1)').replace('e exp', 'exp').replace('e exp', 'exp').replace('^2', '²')}</span>} label="G(τ)" tone="amber" />
-          <DemoStat value={digits} label="least squared length of a state" tone="emerald" alarming={fails} />
-        </div>
+        <p className="text-sm">
+          <span className="text-muted-foreground">Candidate: </span>G(τ) = <MathText>{c.formula}</MathText>
+        </p>
+        <DemoStat value={digits} label="least squared length of a state" tone="emerald" alarming={fails} />
         <DemoCallout tone={fails ? 'rose' : 'emerald'}>
           {fails ? (
             <><strong>Rejected.</strong> {id === 'gauss' ? 'The bell curve looks harmless: positive, smooth and quickly falling.' : id === 'ring' ? 'A correlation that rings would need complex energies.' : 'One of the two energies enters with a negative probability.'} Yet a certain combination of fields, drawn on the right, would be a state of squared length {digits}. No quantum theory has one.</>
