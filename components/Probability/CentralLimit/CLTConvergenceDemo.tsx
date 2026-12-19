@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useRef, useEffect, useState, useCallback } from 'react';
-import { RangeInput } from '@/components/shared/DemoControls';
+import { DemoCallout, RangeInput } from '@/components/shared/DemoControls';
 import { cn } from '@/lib/utils';
+import { mulberry32 } from '@/lib/probability/random';
 import {
   CLT_DISTRIBUTIONS,
   type CLTViewMode,
@@ -85,6 +86,21 @@ function ViewModeToggle({
   );
 }
 
+/** What to notice at sample size n: the skewness of the two lopsided sources, which falls like 1/√n. */
+function convergenceCallout(n: number, mode: CLTViewMode): string {
+  const expSkew = 2 / Math.sqrt(n);
+  const bernSkew = (1 - 2 * 0.3) / Math.sqrt(n * 0.3 * 0.7);
+  let text =
+    n === 1
+      ? 'At n = 1 each panel is just the source distribution: flat, skewed, two spikes and two humps.'
+      : `At n = ${n} the averages of the exponential still have skewness 2/√n = ${expSkew.toFixed(2)} and those of the Bernoulli ${bernSkew.toFixed(2)}, where a normal curve has 0. The uniform and the two-humped source are symmetric, so only their shape has to change, and they look normal sooner.`;
+  text +=
+    mode === 'raw'
+      ? ' In this view the histograms also narrow, like σ/√n.'
+      : ' In the standardized view every panel has mean 0 and standard deviation 1, so what remains is the difference in shape.';
+  return text;
+}
+
 export function CLTConvergenceDemo() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [sampleSize, setSampleSize] = useState(1);
@@ -97,7 +113,9 @@ export function CLTConvergenceDemo() {
 
   // Generate sample means for all 4 distributions
   const generateData = useCallback((n: number) => {
-    return CLT_DISTRIBUTIONS.map((config) => sampleMeans(config, n, NUM_SAMPLES, Math.random));
+    // Seeded by n, so a given sample size always shows the same picture.
+    const rng = mulberry32(1733 + n);
+    return CLT_DISTRIBUTIONS.map((config) => sampleMeans(config, n, NUM_SAMPLES, rng));
   }, []);
 
   const draw = useCallback(() => {
@@ -315,6 +333,7 @@ export function CLTConvergenceDemo() {
             (d) => `${d.name.split(' ')[0]} ${sampleMeanSD(d.variance, sampleSize).toFixed(3)}`,
           ).join(' · ')}
         </p>
+        <DemoCallout>{convergenceCallout(sampleSize, mode)}</DemoCallout>
 
         <p className="text-xs text-muted-foreground">
           The standardized view rescales each panel by its own &sigma;/&radic;n so the shapes
