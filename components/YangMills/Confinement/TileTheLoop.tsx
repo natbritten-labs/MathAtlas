@@ -7,6 +7,7 @@ import { raisedArea } from '@/lib/yang-mills/strings';
 import { Chart, Stage } from '../shared/Chart';
 import { C } from '../shared/palette';
 import { useSimulation } from '../shared/useSimulation';
+import { sci } from '../shared/sci';
 
 const WARM = 30;
 const CAP = 240;
@@ -23,7 +24,7 @@ function step(run: Run): boolean {
   return run.series.count < CAP;
 }
 
-const power = (x: number) => (x >= 0.001 ? x.toFixed(4) : x.toExponential(1));
+const power = (x: number) => (x >= 0.001 ? x.toFixed(4) : sci(x));
 
 /** Span a Wilson loop with tiles, raise bumps in the surface, and compare the bookkeeping with a simulation. */
 export function TileTheLoop() {

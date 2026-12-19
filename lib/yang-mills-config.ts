@@ -114,7 +114,7 @@ export const YANG_MILLS_PAGES: LessonInfo[] = [
     shortTitle: 'Glueballs',
     description:
       'The lightest particle of the theory is made of the field alone. Measure its mass yourself on a three-dimensional lattice, read the published spectra with their errors, and see what evidence of this kind cannot settle',
-    demoCount: 3,
+    demoCount: 4,
   },
   {
     slug: 'the-state-of-the-problem',

@@ -5,6 +5,7 @@ import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider
 import { CANDIDATES, positivity, type Candidate } from '@/lib/yang-mills/euclid';
 import { Chart } from '../shared/Chart';
 import { C } from '../shared/palette';
+import { sci } from '../shared/sci';
 
 const SIZE = 6;
 const DELTA = 0.35;
@@ -18,7 +19,7 @@ export function ReflectionTest() {
   const g = (tau: number) => c.g(tau, m, w);
   const report = positivity(g, SIZE, DELTA);
   const fails = !report.positive;
-  const digits = Math.abs(report.lowest) < 1e-3 ? (Math.abs(report.lowest) < 1e-11 ? '≈ 0' : report.lowest.toExponential(1)) : report.lowest.toFixed(3);
+  const digits = Math.abs(report.lowest) < 1e-3 ? (Math.abs(report.lowest) < 1e-11 ? '≈ 0' : sci(report.lowest)) : report.lowest.toFixed(3);
 
   return (
     <DemoFrame>

@@ -6,6 +6,7 @@ import { makeRng } from '@/lib/qft/numerics';
 import { chainCorrelation, chainGap, chainRatio, CHAINS, sampleChain, type ChainModel } from '@/lib/yang-mills/chains';
 import { Chart, Stage } from '../shared/Chart';
 import { C, diverging } from '../shared/palette';
+import { sci } from '../shared/sci';
 
 const LENGTH = 40_000;
 const REACH = 24;
@@ -59,13 +60,13 @@ export function CorrelationDecay() {
           <ActionButton onClick={() => setSeed((s) => s + 1)}>New chain</ActionButton>
         </div>
         <div className="grid grid-cols-3 gap-4">
-          <DemoStat value={gap < 0.001 ? gap.toExponential(1) : gap.toFixed(3)} label="gap Δ, exact" tone="emerald" />
-          <DemoStat value={1 / gap > 1e5 ? (1 / gap).toExponential(1) : (1 / gap).toFixed(1)} label="correlation length 1/Δ, in sites" tone="amber" />
+          <DemoStat value={gap < 0.001 ? sci(gap) : gap.toFixed(3)} label="gap Δ, exact" tone="emerald" />
+          <DemoStat value={1 / gap > 1e5 ? sci(1 / gap) : (1 / gap).toFixed(1)} label="correlation length 1/Δ, in sites" tone="amber" />
           <DemoStat value={measured[1] > 0 ? Math.max(0, -Math.log(measured[1])).toFixed(3) : 'lost in noise'} label="gap read off the first step" />
         </div>
         <DemoCallout>
           {gap < 0.02 ? (
-            <><strong>A long correlation length, and still a gap.</strong> The line looks flat on this chart, but Δ is {gap < 0.001 ? gap.toExponential(1) : gap.toFixed(3)}, not zero. In one dimension no finite β ever closes it.</>
+            <><strong>A long correlation length, and still a gap.</strong> The line looks flat on this chart, but Δ is {gap < 0.001 ? sci(gap) : gap.toFixed(3)}, not zero. In one dimension no finite β ever closes it.</>
           ) : lost < 6 ? (
             <><strong>The signal is gone after {Math.max(1, lost)} {lost <= 1 ? 'site' : 'sites'}.</strong> With a large gap the correlation falls below the noise almost at once. The same problem limits real glueball measurements.</>
           ) : (

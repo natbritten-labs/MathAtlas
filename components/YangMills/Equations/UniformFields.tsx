@@ -5,6 +5,7 @@ import { DemoCallout, DemoControls, DemoFrame, DemoStat, LabeledSlider, OptionGr
 import { divergence, type Uniform } from '@/lib/yang-mills/classical';
 import { Chart } from '../shared/Chart';
 import { C } from '../shared/palette';
+import { sci } from '../shared/sci';
 
 /** Fields that are the same everywhere in space move like a particle in the potential ½g²x²y². */
 export function UniformFields() {
@@ -60,7 +61,7 @@ export function UniformFields() {
         </div>
         <div className="grid grid-cols-2 gap-4">
           <DemoStat value="0.00000001" label="distance between the twins at the start" tone="emerald" />
-          <DemoStat value={gap < 0.001 ? gap.toExponential(1) : gap.toFixed(2)} label={`distance at time ${time}`} tone="rose" />
+          <DemoStat value={gap < 0.001 ? sci(gap) : gap.toFixed(2)} label={`distance at time ${time}`} tone="rose" />
         </div>
         <DemoCallout>
           {kind === 'maxwell' ? (

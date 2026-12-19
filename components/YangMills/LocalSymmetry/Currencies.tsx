@@ -5,6 +5,7 @@ import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoStat, LabeledSl
 import { loopGain, rateBetween, redenominate, type Trade } from '@/lib/yang-mills/gauge-graph';
 import { arrowHead, Stage } from '../shared/Chart';
 import { C } from '../shared/palette';
+import { sci } from '../shared/sci';
 
 const NAMES = ['Aldon', 'Brava', 'Corin', 'Delve'];
 const COINS = ['ald', 'bra', 'cor', 'del'];
@@ -13,7 +14,7 @@ const PLACES: [number, number][] = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
 const PRICES = [1, 4, 0.5, 20];
 const TRADES: readonly Trade[] = [[0, 1], [1, 2], [2, 3], [3, 0], [0, 2]].map(([from, to]) => ({ from, to, rate: PRICES[to] / PRICES[from] }));
 
-const show = (v: number) => (v >= 1000 || v < 0.01 ? v.toExponential(1).replace('e+', '×10^').replace('e-', '×10^-') : `${+v.toPrecision(3)}`);
+const show = (v: number) => (v >= 1000 || v < 0.01 ? sci(v) : `${+v.toPrecision(3)}`);
 
 /** Exchange rates as a gauge field: redenominating a currency changes rates, never the profit round a loop. */
 export function Currencies() {

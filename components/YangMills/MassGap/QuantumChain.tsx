@@ -5,6 +5,7 @@ import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider
 import { isingLowest, isingMode, isingSectors } from '@/lib/yang-mills/chains';
 import { Chart } from '../shared/Chart';
 import { C } from '../shared/palette';
+import { sci } from '../shared/sci';
 
 /** First excitation above the ground state of each sector of an n-site ring, from the exact solution. */
 function excitations(n: number, h: number): { flip: number; pair: number } {
@@ -44,7 +45,7 @@ export function QuantumChain() {
           <LabeledSlider label="Sites on the ring" value={k} displayValue={n} min={0} max={6} onValueChange={setK} />
         </div>
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-          <DemoStat value={now.flip < 1e-9 ? '0' : now.flip < 0.001 ? now.flip.toExponential(1) : now.flip.toFixed(4)} label="least excitation, exact formula" />
+          <DemoStat value={now.flip < 1e-9 ? '0' : now.flip < 0.001 ? sci(now.flip) : now.flip.toFixed(4)} label="least excitation, exact formula" />
           <DemoStat value={lanczos === null ? 'too big' : Math.abs(lanczos) < 1e-7 ? '0' : lanczos.toFixed(4)} label={`same, from the ${n <= 10 ? 2 ** n : `2^${n}`}-state matrix`} tone="blue" />
           <DemoStat value={infinite.toFixed(2)} label="gap of the infinite chain" tone="emerald" />
           <DemoStat value={infinite > 0 ? (1 / Math.abs(Math.log(Math.max(h, 1e-3)))).toFixed(1) : '∞'} label="correlation length, in sites" tone="amber" />
