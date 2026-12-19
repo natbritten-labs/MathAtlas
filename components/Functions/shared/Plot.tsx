@@ -90,7 +90,7 @@ export function Plot({
   const w = Math.max(240, measured);
   const bottom = xLabel ? 36 : 22;
   const top = 12;
-  const right = 12;
+  const right = 16;
   const inner = w - left - right;
   const h = Math.round(equal ? (inner * (yd[1] - yd[0])) / (xd[1] - xd[0]) + top + bottom : typeof height === 'function' ? height(w) : height);
   const box = { left, right: w - right, top, bottom: h - bottom };

@@ -24,7 +24,7 @@ export function SprintForecast() {
   return (
     <DemoFrame>
       <Stage>
-        <Plot x={[1890, end]} y={[bottom, 12.6]} xLabel="year" yLabel="winning time, seconds" formatX={String} label="Olympic 100 metres winning times with straight lines run into the future">
+        <Plot x={[1890, end]} y={[bottom, 13.2]} xLabel="year" yLabel="winning time, seconds" formatX={String} label="Olympic 100 metres winning times with straight lines run into the future">
           {(s) => (
             <>
               <Curve f={(y) => at(men, y)} s={s} colour={INK.g} width={2} />

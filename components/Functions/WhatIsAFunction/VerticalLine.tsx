@@ -36,7 +36,7 @@ export function VerticalLine() {
     points.length < 2
       ? 'Draw a curve on the chart with a mouse, a pen or one finger. Then slide the line across it.'
       : `${hits.length === 0 ? `At x = ${show(x)} the line misses the curve, so ${show(x)} has no output.` : hits.length === 1 ? `At x = ${show(x)} the line meets the curve once, at height ${show(hits[0], 3)}: one input, one output.` : `At x = ${show(x)} the line meets the curve ${hits.length} times, at heights ${hits.map((h) => show(h, 3)).join(' and ')}. Which one would be the output?`} ${
-          pass ? 'No vertical line meets this curve twice, so it is the graph of a function.' : `So this curve is not the graph of a function of x: near x = ${show(test.at, 2)} there are ${Number.isFinite(test.most) ? test.most : 'endlessly many'} heights to choose from.`
+          pass ? 'No vertical line meets this curve twice, so it is the graph of a function.' : hits.length > 1 ? 'So this curve is not the graph of a function of x.' : `This curve is not the graph of a function of x: near x = ${show(test.at, 2)} there are ${Number.isFinite(test.most) ? test.most : 'endlessly many'} heights to choose from.`
         }`;
   return (
     <DemoFrame>
