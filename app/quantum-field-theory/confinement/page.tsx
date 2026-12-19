@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { QFTPageLayout } from '@/components/QFT/QFTPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { AGaugeTheoryYouCanRun } from '@/components/QFT/Confinement/AGaugeTheoryYouCanRun';
 import { TheStringBetweenQuarks } from '@/components/QFT/Confinement/TheStringBetweenQuarks';
 import { MeltingTheString } from '@/components/QFT/Confinement/MeltingTheString';
@@ -178,9 +179,10 @@ export default function ConfinementPage() {
           <p>
             The classical Yang–Mills equations have only massless waves, like light. The quantum theory appears to
             have none: its lightest excitation, a glueball, is massive, and that mass gap is why the strong force
-            has a short range even though the gluon has no mass term. Simulations show it. Nobody has proved it, and
-            nobody has proved that the continuum theory the simulations approximate exists. That is the Clay problem
-            stated in the card above.
+            has a short range even though the gluon has no mass term. Simulations show it, and
+            no proof has been accepted. That is the Clay problem stated in the card above. For the progress of 2026 on the
+            existence of the continuum theory, see{' '}
+            <ModuleLink href="/yang-mills/the-state-of-the-problem">Yang–Mills and the Mass Gap: The State of the Problem</ModuleLink>.
           </p>
         </DeepDive>
       </section>
