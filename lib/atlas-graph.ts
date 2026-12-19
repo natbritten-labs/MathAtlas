@@ -436,6 +436,8 @@ export const ATLAS_EDGES: readonly AtlasEdge[] = [
   { source: 'finance', target: 'optimization' },
   { source: 'finance', target: 'game-theory' },
   { source: 'finance', target: 'diff-equations' },
+  { source: 'macroeconomics', target: 'finance' },
+  { source: 'bubbles-and-panics', target: 'finance' },
   { source: 'macroeconomics', target: 'cycles-and-chaos' },
   { source: 'macroeconomics', target: 'bubbles-and-panics' },
   { source: 'macroeconomics', target: 'statistics' },
