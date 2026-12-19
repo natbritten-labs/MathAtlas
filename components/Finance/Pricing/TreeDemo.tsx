@@ -135,7 +135,7 @@ export function TreeDemo() {
           <LabeledSlider label="Ringed node: step" value={layer} min={0} max={n} onValueChange={(v) => setAt([v, Math.min(ups, v)])} />
           <LabeledSlider label="Ringed node: rises so far" value={ups} min={0} max={Math.max(1, layer)} onValueChange={(v) => setAt([layer, Math.min(v, layer)])} disabled={layer === 0} />
         </ControlGrid>
-        <DemoNote>A {money(BASE.spot)} share, 4% interest, six months. Tap a node to ring it. Each step multiplies the price by e^(σ√Δt) or divides by it, the choice made by Cox, Ross and Rubinstein in 1979.</DemoNote>
+        <DemoNote>A {money(BASE.spot)} share, 4% interest, six months. Tap a node to ring it. Each step multiplies the price by e<sup>σ√Δt</sup> or divides by it, the choice made by Cox, Ross and Rubinstein in 1979.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

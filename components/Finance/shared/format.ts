@@ -11,7 +11,11 @@ export function money(v: number, digits = 0): string {
   if (!Number.isFinite(v)) return 'no finite value';
   const a = Math.abs(v);
   const sign = v < 0 && Number(a.toFixed(digits)) !== 0 ? '−' : '';
-  if (a >= 1e15) return `${sign}$${(a / 1e12).toExponential(1).replace('e+', ' × 10^')} trillion`;
+  if (a >= 1e15) {
+    const [digitsPart, power] = (a / 1e12).toExponential(1).split('e+');
+    const raised = [...power].map((c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(c)]).join('');
+    return `${sign}$${digitsPart} × 10${raised} trillion`;
+  }
   if (a >= 1e12) return `${sign}$${(a / 1e12).toFixed(a >= 1e13 ? 0 : 1)} trillion`;
   if (a >= 1e9) return `${sign}$${(a / 1e9).toFixed(a >= 1e10 ? 0 : 1)} billion`;
   if (a >= 1e7) return `${sign}$${(a / 1e6).toFixed(1)} million`;
