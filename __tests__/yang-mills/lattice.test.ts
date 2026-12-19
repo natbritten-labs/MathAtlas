@@ -96,7 +96,6 @@ describe('cooling and charge', () => {
       const a = run.action[run.action.length - 1];
       const q = run.charge[run.charge.length - 1];
       expect(a).toBeGreaterThan(Math.abs(q) * 0.85 - 0.1);
-      if (process.env.YM_PRINT) console.log(seed, a.toFixed(3), q.toFixed(3));
       if (Math.abs(q) > 0.75) found++;
     }
     expect(found).toBeGreaterThan(0);
@@ -125,7 +124,6 @@ describe('glueball measurement', () => {
     const run = makeGlueballRun(12, 12, 6, 7, 4000);
     while (run.count < 1800) stepGlueball(run);
     const r = glueballResult(run);
-    if (process.env.YM_PRINT) console.log(r.plaquette, r.correlator.slice(0, 5), r.mass.slice(0, 4));
     expect(pull(r.plaquette.value, r.plaquette.error, 0.82477909)).toBeLessThan(4);
     // 1.1908(26) at this coupling in arXiv:1609.03873; the effective mass approaches it from above.
     expect(r.mass[0].value).toBeGreaterThan(1.1908 - 3 * r.mass[0].error);
@@ -162,10 +160,8 @@ describe('compact U(1)', () => {
   });
   it('loses its force in 4D at weak coupling while SU(2) keeps one', () => {
     const run = (g: 'SU(2)' | 'U(1)', betas: number[]) => {
-      const t0 = Date.now();
       const scan = makeTensionScan(g, 4, betas, 30, 60, 3);
       while (stepTensionScan(scan));
-      if (process.env.YM_PRINT) console.log(g, Date.now() - t0, scan.points.map((p) => [p.beta, p.plaquette.value.toFixed(3), p.force.value.toFixed(3), p.force.error.toFixed(3)].join(' ')));
       return scan.points;
     };
     const u = run('U(1)', [0.7, 0.9, 1.1, 1.4]);
