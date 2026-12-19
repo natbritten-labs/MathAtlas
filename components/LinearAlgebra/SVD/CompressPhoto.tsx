@@ -204,7 +204,7 @@ function SpectrumChart({ S, k, onPick }: { S: number[] | null; k: number; onPick
       onPointerMove={(e) => {
         if (e.buttons === 1) pick(e);
       }}
-      className="h-[320px] w-full cursor-pointer bg-[#0a0a1a]"
+      className="h-[320px] w-full cursor-pointer touch-pan-y touch-pinch-zoom bg-[#0a0a1a]"
       aria-label="The singular values of the photograph on a log scale, and the relative error and storage cost against the rank k; click to choose k"
     />
   );

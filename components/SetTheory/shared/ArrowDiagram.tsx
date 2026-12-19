@@ -43,6 +43,7 @@
 import React, { useCallback, useId, useMemo, useRef, useState } from 'react';
 import { classify, type PartialFunction } from '@/lib/set-theory/functions';
 import { INK, SETS, SETS_SOFT } from './canvas';
+import { useHoldTouch } from '@/hooks/useTouchDrag';
 
 export interface ArrowHighlight {
   /** Two inputs with the same target: both arrows glow in INK.bad. */
@@ -275,6 +276,8 @@ export function ArrowDiagram({
     setDrag({ from: { col, idx }, x, y, sx: e.clientX, sy: e.clientY, moved: false });
   };
 
+  useHoldTouch(svgRef, () => drag !== null);
+
   const onPointerMove = (e: React.PointerEvent) => {
     if (!drag) return;
     const [x, y] = toViewBox(e.clientX, e.clientY);
@@ -471,7 +474,7 @@ export function ArrowDiagram({
                 onKeyDown={live ? (e) => onKeyDown(e, k, i) : undefined}
                 onFocus={() => setFocused(key)}
                 onBlur={() => setFocused((f) => (f === key ? null : f))}
-                style={{ cursor: live ? 'pointer' : 'default', outline: 'none', touchAction: live ? 'none' : undefined }}
+                style={{ cursor: live ? 'pointer' : 'default', outline: 'none' }}
               >
                 {live && <circle cx={x} cy={y} r={23} fill="transparent" />}
                 {missed && <circle cx={x} cy={y} r={R + 6} fill="none" stroke={INK.missed} strokeWidth={2.5} strokeDasharray="4 3" />}

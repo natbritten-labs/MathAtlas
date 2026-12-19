@@ -1,0 +1,9 @@
+Two bets can have exactly the same expected value and still feel nothing alike. One pays a little every time. The other pays nothing most of the time and a fortune once in a while. Variance is the number that tells them apart.
+
+In the first demo, you draw a distribution yourself. Drag the amber bars up and down. The cyan line is the mean, the balance point. The shaded band stretches one standard deviation either side of it. Variance is the average squared distance from the mean, so moving weight far from the middle makes it grow fast. Try the preset with weight piled at both ends: that's the most spread you can get between zero and ten.
+
+How much can be far from the mean? Chebyshev's inequality gives an answer that works for every distribution at once. At most one over k squared of the probability can lie k or more standard deviations away. At two standard deviations, that's at most a quarter. In the second demo the pink dashed curve is that bound, and the cyan curve is the exact tail of the distribution you choose. For the normal distribution the bound is very loose: less than five percent really lies beyond two standard deviations. But choose Chebyshev's worst case, and the cyan dot sits right on the pink one at k equals two. The bound can't be improved without knowing more.
+
+The last demo is about sums. Roll several dice and add them. If the dice are independent, their variances simply add, so the standard deviation grows like the square root of the number of dice. The bars show the exact distribution and the amber ones a simulation. Now link the dice so they all show the same face. The sum is just one die multiplied, and the spread explodes. Then pair them up so each pair shows opposite faces. Every pair adds to seven, and with an even number of dice the variance drops to zero.
+
+That square root, from adding independent variances, is behind the shrinking error of every average in this module.

@@ -1,126 +1,142 @@
+import React from 'react';
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { MachineLearningPageLayout } from '@/components/MachineLearning/MachineLearningPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
-import { LossSurfaceExplorer } from '@/components/MachineLearning/LossLandscapes/LossSurfaceExplorer';
-import { OptimizerComparison } from '@/components/MachineLearning/LossLandscapes/OptimizerComparison';
-import { SaddlePointExplorer } from '@/components/MachineLearning/LossLandscapes/SaddlePointExplorer';
-import { SGDNoise } from '@/components/MachineLearning/LossLandscapes/SGDNoise';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
+import { Formula, TheoremProof } from '@/components/ProofTechniques/shared/Proof';
+import { DescentDemo } from '@/components/MachineLearning/LossLandscapes/DescentDemo';
+import { OptimizerRaceDemo } from '@/components/MachineLearning/LossLandscapes/OptimizerRaceDemo';
+import { BasinsDemo } from '@/components/MachineLearning/LossLandscapes/BasinsDemo';
 
 export const metadata: Metadata = {
-  title: 'Loss Landscapes & Gradient Descent | Machine Learning | MathAtlas',
+  title: 'Loss Landscapes and Gradient Descent | Machine Learning | MathAtlas',
   description:
-    'A loss function is a surface — training is rolling down it. Compare gradient descent, momentum, and Newton on real loss landscapes.',
+    'Gradient descent on loss surfaces you can explore: the step size at which it diverges, why narrow valleys make it zigzag, how momentum and Adam help, and how the starting point decides which minimum you reach.',
 };
+
+const LINK = 'text-module hover:underline';
 
 export default function LossLandscapesPage() {
   return (
     <MachineLearningPageLayout slug="loss-landscapes">
-      <PageHeader title="Loss Landscapes & Gradient Descent" theme="emerald">
+      <PageHeader title="Loss Landscapes and Gradient Descent" theme="emerald">
         <p>
-          Training a model means rolling a ball downhill on a loss surface. Try different
-          surfaces and different rolling rules, and see where each one gets stuck.
+          A model&apos;s loss depends on its parameters, so it can be pictured as a landscape: one direction for each parameter, height for the loss. Training is a walk downhill
+          on it. A real neural network has millions or billions of parameters and the landscape cannot be drawn, but the rules of the walk are the same as on the two-parameter
+          surfaces below, where every step can be seen.
         </p>
       </PageHeader>
 
-      <section className="mt-12">
+      <section className="space-y-4">
         <SectionHeader
-          title="Loss Surface Explorer"
-          description="Pick a surface, click to set a starting point, and run gradient descent. The bowl, Rosenbrock, saddle, and Himmelblau surfaces each trip it up in a different way."
+          title="Walking Downhill"
           theme="emerald"
+          description={<p>Choose a surface, tap to place the start, and change the step size. On the narrow valley, find the step size at which descent stops converging.</p>}
         />
-        <LossSurfaceExplorer />
-        <DeepDive title="Rolling downhill" accentColor="emerald">
+        <ClientOnly minHeight={700}>
+          <DescentDemo />
+        </ClientOnly>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          The gradient ∇L is the vector of partial derivatives, and it points straight uphill. Gradient descent, proposed by Augustin-Louis Cauchy in 1847 for solving systems
+          of equations, steps the other way: θ ← θ − η∇L(θ). The step size η, called the learning rate in machine learning, is the most important setting there is. Too small and
+          progress crawls; too large and every step overshoots. On a quadratic bowl the boundary is exact.
+        </p>
+        <TheoremProof
+          kind="Theorem"
+          name="stable step sizes"
+          accent="emerald"
+          statement={
+            <>
+              Let L(θ) = ½ θᵀHθ with H symmetric and positive definite, with largest eigenvalue λ<sub>max</sub>. Gradient descent with step η converges to the minimum from every
+              start if and only if 0 &lt; η &lt; 2/λ<sub>max</sub>.
+            </>
+          }
+        >
           <p>
-            Training a machine learning model means choosing parameters that make some loss
-            function L as small as possible. If your model has two parameters, the loss is a
-            surface over the plane — a landscape, with hills, valleys, ridges, and saddles.
-            Training is the act of rolling a ball down that surface. The math is the geometry
-            of the surface; the algorithm is the rolling rule.
+            The gradient is Hθ, so one step gives θ ← (I − ηH)θ. Write θ in the eigenvectors of H: the component along an eigenvector with eigenvalue λ is multiplied by (1 − ηλ)
+            at every step.
           </p>
+          <Formula>
+            θ<sub>t</sub> along v<sub>λ</sub> = (1 − ηλ)<sup>t</sup> × (its starting value).
+          </Formula>
           <p>
-            The most basic rule is <strong>gradient descent</strong>: at each step, take the
-            direction of steepest descent — the negative gradient of L — and move a small
-            distance in that direction. The gradient is the local first derivative; it tells
-            you only what is happening immediately around your current point. Curvature, the
-            second derivative, is encoded in the Hessian. Different optimizers use different
-            amounts of this geometric information, and that choice determines whether you
-            smoothly reach the minimum, oscillate, escape a saddle, or diverge.
+            All components shrink to zero exactly when |1 − ηλ| &lt; 1 for every eigenvalue λ, that is 0 &lt; ηλ &lt; 2. The binding case is the largest eigenvalue. Near any
+            smooth minimum the loss is close to such a quadratic, with H its Hessian, so the same limit governs the last stage of any descent.
           </p>
-          <ul className="space-y-3">
-            <li>
-              <strong>Loss function:</strong> a smooth scalar function L(θ) of the parameters θ.
-              In practice θ is high-dimensional; we visualize 2D slices to build intuition that
-              transfers.
-            </li>
-            <li>
-              <strong>Gradient ∇L:</strong> a vector field on parameter space pointing in the
-              direction of steepest increase. The negative gradient is the steepest-descent
-              direction.
-            </li>
-          </ul>
+        </TheoremProof>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          The proof also explains the zigzag. The narrow valley has curvatures 0.5 and 5. A step size safe for the steep direction (below 0.4) shrinks the shallow direction by a
+          factor of only 1 − 0.5η per step, at best 0.8. The ratio λ<sub>max</sub>/λ<sub>min</sub>, the condition number, measures how badly shaped the problem is.
+        </p>
+      </section>
+
+      <section className="space-y-4">
+        <SectionHeader
+          title="Momentum and Adam"
+          theme="emerald"
+          description={<p>Three optimisers race from the same start. Change the shared step size and the momentum β, or tap to move the start.</p>}
+        />
+        <ClientOnly minHeight={860}>
+          <OptimizerRaceDemo />
+        </ClientOnly>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          Boris Polyak&apos;s heavy-ball method (1964) adds momentum: each step continues in the direction of the previous ones, like a ball that keeps rolling. Across the valley
+          the gradients alternate in sign and cancel; along it they agree and accumulate. Adam (Diederik Kingma and Jimmy Ba, 2014) keeps running averages of each parameter&apos;s
+          gradient and squared gradient and divides one by the square root of the other, so every parameter takes steps of a similar size whatever its curvature. Adam and its
+          variants train most large neural networks today.
+        </p>
+        <DeepDive title="Stochastic gradients" accentColor="emerald">
+          <p>
+            In real training the loss is an average over millions of examples, and computing its exact gradient at every step would be far too slow. Stochastic gradient descent
+            estimates the gradient from a small random minibatch instead. The estimate is right on average and noisy in each step. The idea goes back to Herbert Robbins and Sutton
+            Monro&apos;s stochastic approximation (1951). The noise is not only a cost: it lets training escape saddle points and shallow basins, as the basins demo below shows.
+          </p>
         </DeepDive>
       </section>
 
-      <section className="mt-12">
+      <section className="space-y-4">
         <SectionHeader
-          title="Optimizer Race — GD vs Momentum vs Newton"
-          description="Race gradient descent, momentum, and Newton&apos;s method from the same start. Momentum adds velocity; Newton uses the full Hessian."
+          title="Which Valley?"
           theme="emerald"
+          description={<p>Each colour marks the starts that drain into one minimum. Tap a start, then add gradient noise and press &ldquo;New noise&rdquo; a few times.</p>}
         />
-        <OptimizerComparison />
-        <DeepDive title="The math objects" accentColor="emerald">
-          <ul className="space-y-3">
-            <li>
-              <strong>Newton step:</strong> x ← x − H⁻¹ ∇L. When the Hessian is positive
-              definite, Newton&apos;s method converges quadratically — but each step costs a
-              matrix inversion, which is why we settle for first-order methods at scale.
-            </li>
-            <li>
-              <strong>Momentum:</strong> a moving average of past gradients. It dampens
-              oscillation across the steep directions of a long valley and speeds up motion
-              along the gentle direction. Geometrically, it&apos;s a discretization of a
-              second-order ODE — the trajectory of a damped massive ball.
-            </li>
-          </ul>
+        <ClientOnly minHeight={700}>
+          <BasinsDemo />
+        </ClientOnly>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          A loss that is not convex can have many minima, and gradient descent finds the one whose basin it starts in. For linear and logistic regression the loss is convex and
+          there is only one valley; see <ModuleLink href="/optimization">Optimization</ModuleLink>. For neural networks it is not, and yet training works far better than the
+          picture of a landscape full of traps would suggest. In very many dimensions a critical point is much more likely to be a saddle, with some directions still going down,
+          than a minimum; Yann Dauphin and colleagues argued in 2014 that saddles, not bad local minima, are the main obstacle. Large networks also have many different minima that
+          fit the training data about equally well.
+        </p>
+        <DeepDive title="Why not use the curvature directly?" accentColor="emerald">
+          <p>
+            Newton&apos;s method steps θ ← θ − H⁻¹∇L, rescaling every direction by its curvature, and on a quadratic it jumps to the minimum in one step. But a network with n
+            parameters has an n × n Hessian: for a billion parameters, 10¹⁸ entries. Momentum and Adam are cheap stand-ins that use only gradients. Adam&apos;s per-parameter scaling
+            is a crude diagonal approximation of what Newton&apos;s method does exactly.
+          </p>
         </DeepDive>
       </section>
 
-      <section className="mt-12">
-        <SectionHeader
-          title="Saddle Points & the Hessian"
-          description="Click to place the ball and read the Hessian&apos;s eigenvalues: both positive is a minimum, both negative a maximum, mixed signs a saddle. Start exactly on the saddle, then just off it."
-          theme="emerald"
-        />
-        <SaddlePointExplorer />
-        <DeepDive title="The math objects" accentColor="emerald">
-          <ul className="space-y-3">
-            <li>
-              <strong>Hessian H:</strong> the matrix of second partial derivatives. Its
-              eigenvalues are the principal curvatures, and their signs classify minima,
-              maxima, and saddles.
-            </li>
-            <li>Saddle points are where gradient descent slows — the escape direction is the negative-eigenvalue eigenvector of the Hessian.</li>
-          </ul>
-        </DeepDive>
-      </section>
-
-      <section className="mt-12">
-        <SectionHeader
-          title="SGD Noise on a Multi-Modal Landscape"
-          description="Run noisy SGD and clean batch GD on the same bumpy landscape. Turn up the noise and watch SGD hop a ridge into a deeper basin that GD never finds."
-          theme="emerald"
-        />
-        <SGDNoise />
-      </section>
-
-      <SummaryCard title="Key takeaways" theme="green">
+      <SummaryCard title="Key Takeaways" theme="emerald">
         <ul className="space-y-2 text-sm">
-          <li>A loss function is a surface; training is descent.</li>
-          <li>The gradient gives the steepest direction; the Hessian gives the local shape.</li>
-          <li>Different optimizers exploit different amounts of curvature information.</li>
-          <li>SGD&apos;s noise lets it cross ridges that deterministic methods cannot.</li>
+          <li>Gradient descent steps against the gradient: θ ← θ − η∇L(θ).</li>
+          <li>On a quadratic it converges exactly when η &lt; 2/λ<sub>max</sub>; a large ratio of curvatures makes it zigzag and crawl.</li>
+          <li>Momentum accumulates consistent directions; Adam scales each parameter&apos;s step by its gradient history.</li>
+          <li>On a non-convex loss the start decides the minimum; gradient noise lets training move between basins.</li>
         </ul>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also:{' '}
+          <Link href="/machine-learning/backpropagation" className={LINK}>
+            Backpropagation
+          </Link>{' '}
+          for how the gradient of a network is computed, <ModuleLink href="/optimization">Optimization</ModuleLink> for convexity and convergence rates, and{' '}
+          <ModuleLink href="/vector-calculus">Vector Calculus</ModuleLink> for gradients and Hessians.
+        </p>
       </SummaryCard>
     </MachineLearningPageLayout>
   );

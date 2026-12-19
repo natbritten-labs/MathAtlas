@@ -56,6 +56,16 @@ const MODEL_ID = 'eleven_multilingual_v2';
 // files stay clean — only the TTS input is modified. Add new entries as you
 // discover mispronunciations.
 const PRONUNCIATIONS = [
+  // Probability names (checked against every narration: none of these words occurs in another module)
+  ['\\bBortkiewicz\\b', 'bort-KYEH-vitch'],
+  ['\\bLadislaus\\b', 'LAD-iss-lows'],
+  ['\\bBuffon\\b', 'boo-FOHN'],
+  ['\\bLazzarini\\b', 'lahts-ah-REE-nee'],
+  ['\\bde Moivre\\b', 'duh MWAH-vruh'],
+  ['\\bOnegin\\b', 'on-YEH-gin'],
+  ['\\bPushkin\\b', 'POOSH-kin'],
+  ['\\bLucien Le Cam\\b', 'loo-SYAN luh KAM'],
+  ['\\bSanjurjo\\b', 'san-HOOR-ho'],
   // Proof Techniques names and terms
   ['\\bPólya\\b', 'Poy-ah'],
   ['\\bMaurolico\\b', 'mow-ROH-lee-ko'],
@@ -1497,6 +1507,12 @@ const PRONUNCIATIONS = [
   ['\\bTian\\b', 'Tyen'],
   ['\\bCao\\b', 'Tsao'],
   ['\\bZhu\\b', 'Joo'],
+  // Finance names
+  ['\\bPacioli\\b', 'pah-CHOH-lee'],
+  ['\\bBachelier\\b', 'bash-uh-LYAY'],
+  ['\\bScholes\\b', 'shohlz'],
+  ['\\bFama\\b', 'FAH-muh'],
+
   // Macroeconomics
   ['\\bVolcker', 'VOHL-ker'],
   ['\\bOkun', 'OH-kun'],
@@ -1812,11 +1828,13 @@ const PRONUNCIATIONS = [
   ['\\bAriane\\b', 'ah-ree-AHN'],
   ['\\b4004\\b', 'forty oh four'],
   ['\\bPeirce\\b', 'purse'],
-  // Finance names
-  ['\\bPacioli\\b', 'pah-CHOH-lee'],
-  ['\\bBachelier\\b', 'bash-uh-LYAY'],
-  ['\\bScholes\\b', 'shohlz'],
-  ['\\bFama\\b', 'FAH-muh'],
+
+  // Machine Learning names and terms
+  ['\\bHuber\\b', 'HYOO-ber'],
+  ['\\bYoav\\b', 'YO-av'],
+  ['\\bOmer Levy\\b', 'OH-mer LEH-vee'],
+  ['\\bReLU\\b', 'RAY-loo'],
+  ['\\bPPMI\\b', 'P P M I'],
 ];
 
 // JavaScript's \b only knows ASCII letters, so '\\bPoincaré\\b' never matched ("é" counts as a

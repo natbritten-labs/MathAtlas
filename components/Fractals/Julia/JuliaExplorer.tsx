@@ -3,6 +3,7 @@
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { FRACTAL_PALETTES, ColorPalette } from '@/lib/fractals/coloring';
 import { ActionButton } from '@/components/shared/DemoControls';
+import { useTouchAsMouse } from '@/hooks/useTouchDrag';
 
 export function JuliaExplorer() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -181,6 +182,9 @@ export function JuliaExplorer() {
   }, [isAnimating]);
 
   // C parameter picker (small Mandelbrot preview)
+  const pickerRef = useRef<HTMLCanvasElement | null>(null);
+  useTouchAsMouse(pickerRef, { held: () => isDraggingC });
+
   const handleCPickerClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width;
@@ -230,6 +234,7 @@ export function JuliaExplorer() {
               className="border border-border rounded cursor-crosshair bg-gray-900"
               style={{ width: 180, height: 180 }}
               ref={(canvas) => {
+                pickerRef.current = canvas;
                 if (canvas) {
                   const ctx = canvas.getContext('2d');
                   if (ctx) {
