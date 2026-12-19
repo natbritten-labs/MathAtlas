@@ -34,6 +34,13 @@ import { SpinCousin } from '@/components/YangMills/Freedom/SpinCousin';
 import { ExactLoops } from '@/components/YangMills/LowDimensions/ExactLoops';
 import { SameLimit } from '@/components/YangMills/LowDimensions/SameLimit';
 import { ThreeDimensions } from '@/components/YangMills/LowDimensions/ThreeDimensions';
+import { MeasureTheGap } from '@/components/YangMills/Glueballs/MeasureTheGap';
+import { Spectrum } from '@/components/YangMills/Glueballs/Spectrum';
+import { ManyColours } from '@/components/YangMills/Glueballs/ManyColours';
+import { HiddenState } from '@/components/YangMills/Glueballs/HiddenState';
+import { StatusBoard } from '@/components/YangMills/State/StatusBoard';
+import { HowFar } from '@/components/YangMills/State/HowFar';
+import { WhatCounts } from '@/components/YangMills/State/WhatCounts';
 import { AFirstLook } from '@/components/YangMills/TheProblem/AFirstLook';
 import { GrowTheBox } from '@/components/YangMills/TheProblem/GrowTheBox';
 import { WhichGroup } from '@/components/YangMills/TheProblem/WhichGroup';
@@ -51,6 +58,8 @@ const DEMOS = {
   TileTheLoop, ForceScan, PullApart,
   ScreenOrNot, ContinuumLimit, SpinCousin,
   ExactLoops, SameLimit, ThreeDimensions,
+  MeasureTheGap, Spectrum, ManyColours, HiddenState,
+  StatusBoard, HowFar, WhatCounts,
 };
 
 beforeAll(() => {

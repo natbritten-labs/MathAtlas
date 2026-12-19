@@ -1,0 +1,11 @@
+So where does the problem stand? This was checked in the middle of December, twenty twenty-six, and some of it will already have changed by the time you hear it.
+
+The question has two halves. First, does quantum Yang-Mills theory exist, in four dimensions, as a precise piece of mathematics? Second, does it have a mass gap?
+
+The first demo is a record of the answers, year by year. The green dots are proofs. The blue dots are measurements. Press the amber one, from October twenty twenty-six. OpenAI announced a proof, checked line by line by a computer, that the theory can be constructed. A group of physicists and mathematicians, led by David Gross, studied it, and judged that it does what it says. It has not been through a journal, and they say that earlier work deserved more credit. And it leaves two things open. The limit might not be unique. And about the mass gap, it says nothing at all.
+
+So the second half is untouched. The next demo shows how far away we are. On the left, in green, is the range where a gap has been proved. Slide towards it, and look at the spacing of the lattice. It is about the size of a whole proton. Now slide right, to the amber points. That is where the simulations are, and there the gap is measured, but it is not proved. The real world is further still, all the way at the right-hand end.
+
+In the last demo, you can be the judge. Tick the boxes that a solution would need. Try the simulations, or the plane, or the new construction. Each of them fills some of the boxes, and none of them fills them all.
+
+More than seventy years ago, Wolfgang Pauli asked Yang a simple question. What is the mass of these particles? Computers can now tell you, to about one per cent. The reason why it is not zero is still waiting for somebody to find it.
