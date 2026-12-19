@@ -6,6 +6,7 @@ import { useWidth } from '@/components/CollatzConjecture/shared/chart';
 import type { Circuit, Gate, Logic } from '@/lib/computers/logic';
 import type { CircuitLayout } from '@/lib/computers/layout';
 import { INK, wireColour } from './palette';
+import { useHoldTouch } from '@/hooks/useTouchDrag';
 
 /**
  * A circuit diagram drawn in real pixels at its container's width, so labels stay at 11–12px on
@@ -224,11 +225,16 @@ export function CircuitView({
     return best;
   };
 
+  // Whether the last press landed on a gate that moves, so dragging it up or down does not scroll.
+  const holding = useRef(false);
+  useHoldTouch(svgRef, () => holding.current);
   const drag = useSinglePointerDrag<DragState, SVGSVGElement>({
     onStart: (e) => {
       if (!interactive) return null;
       const { X, Y } = local(e);
-      return { gate: hit(X, Y), x0: X, y0: Y, moved: false };
+      const gate = hit(X, Y);
+      holding.current = gate !== null && !!onMoveGate;
+      return { gate, x0: X, y0: Y, moved: false };
     },
     onMove: (e, d) => {
       const { X, Y } = local(e);
@@ -357,11 +363,10 @@ export function CircuitView({
           const out = value(g.id);
           const name = g.label ?? g.id;
           const ring = alarm?.has(g.id) ? INK.fault : selected === g.id ? INK.selected : null;
-          const touch = onMoveGate ? { touchAction: 'pinch-zoom' as const } : undefined;
           if (g.kind === 'INPUT') {
             const on = out === 1;
             return (
-              <g key={g.id} style={touch} aria-label={`input ${name} is ${out === 2 ? 'unknown' : out}`}>
+              <g key={g.id} aria-label={`input ${name} is ${out === 2 ? 'unknown' : out}`}>
                 <text x={b.cx - b.w / 2 - 6} y={b.cy + 4} textAnchor="end" fontSize={FONT.label} fill={INK.text} fontFamily="ui-monospace, monospace">
                   {name}
                 </text>
@@ -376,7 +381,7 @@ export function CircuitView({
           }
           if (g.kind === 'OUTPUT') {
             return (
-              <g key={g.id} style={touch} aria-label={`output ${name} is ${out === 2 ? 'unknown' : out}`}>
+              <g key={g.id} aria-label={`output ${name} is ${out === 2 ? 'unknown' : out}`}>
                 <circle cx={b.cx} cy={b.cy} r={b.w / 2} fill={out === 1 ? INK.one : out === 2 ? 'rgba(251, 146, 60, 0.3)' : INK.panel} stroke={wireColour(out)} strokeWidth={2} />
                 {out === 1 && <circle cx={b.cx} cy={b.cy} r={b.w / 2 + 5} fill="none" stroke="rgba(250, 204, 21, 0.35)" strokeWidth={3} />}
                 <text x={b.cx + b.w / 2 + 6} y={b.cy + 4} fontSize={FONT.label} fill={INK.text} fontFamily="ui-monospace, monospace">
@@ -388,7 +393,7 @@ export function CircuitView({
           }
           const pm = pinMap.get(g.id)!;
           return (
-            <g key={g.id} style={touch}>
+            <g key={g.id}>
               <GateShape g={g} b={b} stroke={g.kind === 'BUF' && g.inputs.length === 0 ? INK.unknown : INK.machine} fill={INK.panelLight} />
               {g.kind !== 'DFF' && g.kind !== 'CONST0' && g.kind !== 'CONST1' && (
                 <text x={b.cx - (g.kind === 'NOT' || g.kind === 'BUF' ? b.w * 0.18 : 0)} y={b.cy + 4} textAnchor="middle" fontSize={FONT.small - 1} fill={INK.dim} fontFamily="ui-monospace, monospace">

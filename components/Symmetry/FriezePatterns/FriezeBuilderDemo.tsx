@@ -3,6 +3,7 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { RotateCcw } from 'lucide-react';
 import { ActionButton } from '@/components/shared/DemoControls';
+import { useTouchAsMouse } from '@/hooks/useTouchDrag';
 
 const CANVAS_WIDTH = 700;
 const CANVAS_HEIGHT = 400;
@@ -346,6 +347,8 @@ export function FriezeBuilderDemo() {
     },
     [isDrawing, getCanvasPos, isInDrawBox]
   );
+
+  useTouchAsMouse(canvasRef, { held: () => isDrawing });
 
   const handleMouseUp = useCallback(() => {
     if (isDrawing && currentStroke.length > 1) {

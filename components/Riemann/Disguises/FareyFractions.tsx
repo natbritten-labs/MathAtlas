@@ -306,7 +306,7 @@ export function FareyFractions() {
       <div style={{ background: INK.background }}>
         <canvas
           ref={pictureRef}
-          className="h-[330px] w-full cursor-crosshair"
+          className="h-[330px] w-full cursor-crosshair touch-pan-y touch-pinch-zoom"
           role="img"
           aria-label={`The ${picture.total + 1} Farey fractions of order ${order} on a line, joined to ${picture.total} evenly spaced points on a second line; the displacements add up to ${fixed(picture.scan.absSum, 3)}`}
           onPointerDown={choose}

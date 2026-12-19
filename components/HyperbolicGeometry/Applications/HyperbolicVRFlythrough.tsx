@@ -4,6 +4,7 @@ import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { FULLSCREEN_QUAD_VERTEX } from '@/lib/hyperbolic-geometry/shaders/vertex';
 import { H3_RAYMARCHER_FRAGMENT } from '@/lib/hyperbolic-geometry/shaders/h3-raymarcher';
 import { ActionButton, RangeInput } from '@/components/shared/DemoControls';
+import { useTouchAsMouse } from '@/hooks/useTouchDrag';
 
 const WIDTH = 700;
 const HEIGHT = 450;
@@ -230,6 +231,8 @@ export function HyperbolicVRFlythrough() {
     [isActive]
   );
 
+  useTouchAsMouse(canvasRef, { grabs: () => isActive });
+
   const handleMouseUp = useCallback(() => {
     isDragging.current = false;
   }, []);
@@ -250,7 +253,7 @@ export function HyperbolicVRFlythrough() {
 
         {/* Instructions overlay */}
         {!isActive && (
-          <div className="absolute inset-0 flex items-center justify-center bg-black/40">
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/40">
             <div className="text-center text-white">
               <p className="text-lg font-semibold mb-2">Click to Activate</p>
               <p className="text-sm opacity-80">

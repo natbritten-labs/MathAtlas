@@ -2,6 +2,7 @@
 
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { ActionButton, RangeInput } from '@/components/shared/DemoControls';
+import { useTouchAsMouse } from '@/hooks/useTouchDrag';
 
 interface Point3D {
   x: number;
@@ -219,6 +220,8 @@ export function LorenzAttractorDemo() {
     angleXRef.current = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, angleXRef.current));
     lastMouseRef.current = { x: mx, y: my };
   }, []);
+
+  useTouchAsMouse(canvasRef, { sideways: true });
 
   const handleMouseUp = useCallback(() => {
     draggingRef.current = false;

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useRef, useEffect, useState, useCallback } from 'react';
+import { useTouchAsMouse } from '@/hooks/useTouchDrag';
 
 /**
  * SO(2) Circle Group — drag two points on a circle; see their product
@@ -46,6 +47,8 @@ export function SO2CircleGroup() {
     if (dragging === 1) setAngle1(a);
     else setAngle2(a);
   }, [dragging, getAngleFromMouse]);
+
+  useTouchAsMouse(canvasRef, { held: () => dragging !== null });
 
   const handleMouseUp = useCallback(() => setDragging(null), []);
 
