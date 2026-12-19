@@ -3,10 +3,11 @@ import { US_EQUITIES } from './data/us-equities';
 
 /**
  * The growing-dividend formula: next year's dividend d, growing at g for ever, discounted at r, is
- * worth d / (r − g). With g at or above r the sum has no finite value.
+ * worth d / (r − g). With g at or above r the sum has no finite value; rates that differ only by
+ * rounding count as equal, or 0.07 − 0.06999… would give a value in the trillions.
  */
 export function gordonValue(d: number, r: number, g: number): number {
-  return r > g ? d / (r - g) : Infinity;
+  return r - g > 1e-9 ? d / (r - g) : Infinity;
 }
 
 /** The growth rate that makes the formula agree with a price. */

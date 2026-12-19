@@ -37,6 +37,14 @@ describe('inflation', () => {
 });
 
 describe('stock values', () => {
+  it('growth equal to the return has no finite value, whatever the rounding', () => {
+    for (let k = 12; k <= 40; k++) {
+      const r = k * 0.0025;
+      expect(gordonValue(2, r, r + 1e-17)).toBe(Infinity);
+      expect(gordonValue(2, r + 0.01, +(r + 0.01).toFixed(4))).toBe(Infinity);
+      expect(gordonValue(2, r, r - 0.0025)).toBeCloseTo(800, 4);
+    }
+  });
   it('the formula is the limit of the sum', () => {
     expect(dividendValues(3, 0.08, 0.03, 2000).reduce((a, b) => a + b, 0)).toBeCloseTo(gordonValue(3, 0.08, 0.03), 8);
     expect(gordonValue(3, 0.08, 0.08)).toBe(Infinity);

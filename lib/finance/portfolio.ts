@@ -69,7 +69,8 @@ const dot = (a: readonly number[], b: readonly number[]) => a.reduce((s, x, i) =
 
 /**
  * The least-risk weights for a target mean when any asset may be sold short: the closed form from
- * the two Lagrange conditions (weights sum to one, mean equals the target).
+ * the two Lagrange conditions (weights sum to one, mean equals the target). When every mean is the
+ * same the target is either out of reach or no constraint at all, and the least-risk mix answers it.
  */
 export function frontierWeights(target: number, means: readonly number[], cov: readonly (readonly number[])[]): number[] | null {
   const ones = means.map(() => 1);
@@ -79,6 +80,7 @@ export function frontierWeights(target: number, means: readonly number[], cov: r
   const A = dot(ones, u);
   const B = dot(ones, v);
   const C = dot(means, v);
+  if (Math.max(...means) - Math.min(...means) < 1e-9) return Math.abs(means[0] - target) < 1e-9 ? u.map((x) => x / A) : null;
   const D = A * C - B * B;
   if (Math.abs(D) < 1e-14) return null;
   const l = (C - B * target) / D;

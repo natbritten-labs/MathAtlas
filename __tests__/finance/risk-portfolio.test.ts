@@ -66,6 +66,16 @@ describe('daily data', () => {
 });
 
 describe('portfolios', () => {
+  it('with equal expected returns the target is met by the least risky mix', () => {
+    const cov = [[0.04, 0, 0], [0, 0.01, 0], [0, 0, 0.01]];
+    const w = longOnlyWeights(0.05, [0.05, 0.05, 0.05], cov)!;
+    [1 / 9, 4 / 9, 4 / 9].forEach((x, i) => expect(w[i]).toBeCloseTo(x, 9));
+    expect(longOnlyWeights(0.06, [0.05, 0.05, 0.05], cov)).toBeNull();
+    // Two assets share the target mean and the third does not: the pair is still considered.
+    const pair = longOnlyWeights(0.05, [0.05, 0.05, 0.08], cov)!;
+    expect(pair[0]).toBeCloseTo(0.2, 9);
+    expect(pair[1]).toBeCloseTo(0.8, 9);
+  });
   const a = { mean: 0.08, sd: 0.2 };
   const b = { mean: 0.04, sd: 0.1 };
   it('two assets: straight line at correlation 1, zero risk at −1', () => {

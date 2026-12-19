@@ -57,6 +57,10 @@ describe('options', () => {
     for (const vol of [0.05, 0.3, 1.5]) expect(impliedVolatility('call', M, 120, blackScholes('call', { ...M, vol }, 120).price)).toBeCloseTo(vol, 6);
     expect(impliedVolatility('call', M, 100, 4)).toBeNull();
     expect(impliedVolatility('call', M, 100, 101)).toBeNull();
+    // A call worth nearly the share needs an enormous volatility, but not an impossible one.
+    const dear = impliedVolatility('call', { ...M, years: 1 / 12 }, 100, 90);
+    expect(dear).toBeGreaterThan(5);
+    expect(blackScholes('call', { ...M, years: 1 / 12, vol: dear! }, 100).price).toBeCloseTo(90, 6);
   });
   it('degenerate inputs stay finite', () => {
     for (const m of [{ ...M, vol: 0 }, { ...M, years: 0 }, { ...M, spot: 0 }]) for (const v of Object.values(blackScholes('call', m, 100))) expect(Number.isFinite(v)).toBe(true);

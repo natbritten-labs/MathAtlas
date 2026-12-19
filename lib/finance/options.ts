@@ -65,12 +65,13 @@ export function blackScholes(kind: OptionKind, { spot, rate, vol, years }: Marke
     : { price: K * normalCdf(-d2) - spot * normalCdf(-d1), delta: normalCdf(d1) - 1, gamma, vega, theta: decay + rate * K * normalCdf(-d2) };
 }
 
-/** The volatility at which Black–Scholes gives `price`; null when none up to 500% does. */
+/** The volatility at which Black–Scholes gives `price`; null when none does, because the
+ * price is at or outside the limits that rule out a sure profit. */
 export function impliedVolatility(kind: OptionKind, market: Omit<Market, 'vol'>, strike: number, price: number): number | null {
   let lo = 1e-6;
-  let hi = 5;
+  let hi = 100;
   const f = (vol: number) => blackScholes(kind, { ...market, vol }, strike).price;
-  if (!(price > f(lo)) || price > f(hi)) return null;
+  if (!(price > f(lo)) || price >= f(hi)) return null;
   for (let k = 0; k < 80; k++) {
     const mid = (lo + hi) / 2;
     if (f(mid) < price) lo = mid;
