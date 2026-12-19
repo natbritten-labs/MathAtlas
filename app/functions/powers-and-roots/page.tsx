@@ -78,7 +78,7 @@ export default function PowersPage() {
           </p>
           <p>
             Later collections with hundreds of species give answers between 2/3 and 3/4 depending on which animals are included and how temperature is allowed for, and biologists still
-            argue about whether there is a single exponent at all. What nobody disputes is that it is well below 1: gram for gram, small animals burn much more than large ones.
+            argue about whether there is a single exponent at all. What most agree on is that it is below 1: gram for gram, small animals burn much more than large ones.
           </p>
         </Deeper>
       </DemoSection>

@@ -63,11 +63,11 @@ export function CensusForecast() {
             ? 'Switch on a curve to see its forecast.'
             : `Fitted to the censuses up to ${year}, ${shown.map((k) => `the ${k.name.toLowerCase()} curve gives ${show(k.fit?.f(2020) ?? NaN, 3)} million for 2020`).join(', and ')}. The count was ${fixed(LAST[1], 1)} million.`}{' '}
           {year === 1910 && on.includes('logistic') && limit
-            ? `This curve can never pass ${show(limit, 3)} million. Raymond Pearl and Lowell Reed published almost the same curve in 1920, with a ceiling of about 197 million. The country passed that in 1968.`
+            ? `This curve can never pass ${show(limit, 3)} million. Raymond Pearl and Lowell Reed published almost the same curve in 1920, with a ceiling of about 197 million. The country passed that in 1967.`
             : ''}
         </DemoCallout>
         <DemoNote>
-          Data: US Census Bureau. The early censuses left out most Native Americans and counted enslaved people. Solid dots are used for the fits; hollow ones came later. The fits weigh every census equally, in millions of people.
+          Data: US Census Bureau, with the counts to 1900 as listed on Wikipedia. The early censuses left out most Native Americans and counted enslaved people. Solid dots are used for the fits; hollow ones came later. The fits weigh every census equally, in millions of people.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

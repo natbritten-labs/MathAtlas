@@ -85,7 +85,7 @@ export function DrawYourOwn() {
         </div>
         <DemoCallout>
           {fit
-            ? `${chosen === 'best' ? 'Simplest good fit: ' : ''}${nameOf(fit.family)}, ${fitText(fit)}. It typically misses by ${show(fit.rms, 2)}${best && fit !== best ? `, against ${show(best.rms, 2)} for the ${nameOf(best.family).toLowerCase()} curve` : ''}.`
+            ? `${chosen === 'best' ? 'The choice here: ' : ''}${nameOf(fit.family)}, ${fitText(fit)}. It typically misses by ${show(fit.rms, 2)}${best && fit !== best ? `, against ${show(best.rms, 2)} for the ${nameOf(best.family).toLowerCase()} curve` : ''}.`
             : 'There are too few separate points for this family. Add one or two more.'}{' '}
           {points.length <= 4 ? 'With so few points almost anything fits, so a good fit means little.' : ''}
         </DemoCallout>

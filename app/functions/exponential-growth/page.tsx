@@ -78,7 +78,7 @@ export default function ExponentialPage() {
           y = L / (1 + e<sup>−r(x − m)</sup>)
         </Formula>
         <Prose>
-          This S-shaped curve is called logistic, a name given to it by Pierre-François Verhulst, who proposed it for human populations in 1838. Growth is fast while the total is
+          This S-shaped curve is called logistic, the name Pierre-François Verhulst gave it in the 1840s after proposing it for human populations in 1838. Growth is fast while the total is
           small next to the limit L, fastest at half of it, and dies away as the room runs out.
         </Prose>
       </DemoSection>

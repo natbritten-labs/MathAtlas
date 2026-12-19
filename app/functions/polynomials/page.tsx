@@ -18,8 +18,8 @@ export default function PolynomialsPage() {
       slug="polynomials"
       intro={
         <p>
-          Polynomials are what you can build from x using only adding and multiplying. That makes them the easiest functions to calculate, and calculators and computers lean on them
-          for nearly everything else. Their graphs can have as many humps as you like, but two things tame them: where they are zero, and which power is highest.
+          Polynomials are what you can build from x using only adding and multiplying. That makes them the easiest functions to calculate, and computers often use them
+          to stand in for harder ones. Their graphs can have as many humps as you like, but two things tame them: where they are zero, and which power is highest.
         </p>
       }
     >
@@ -63,7 +63,7 @@ export default function PolynomialsPage() {
       >
         <Prose>
           Going through every point is not the same as being right in between. A curve with one adjustable number for each measurement will always fit perfectly and may still tell you
-          nothing, a theme that returns in <LessonLink to="finding-the-formula">Finding the Formula</LessonLink>.
+          nothing. The same trap is in <LessonLink to="finding-the-formula">Finding the Formula</LessonLink>.
         </Prose>
       </DemoSection>
 

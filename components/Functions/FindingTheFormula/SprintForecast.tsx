@@ -73,7 +73,7 @@ export function SprintForecast() {
                 : ''}
         </DemoCallout>
         <DemoNote>
-          Data: winners of the Olympic finals, men from 1900 and women from 1928; early races were timed by hand. The women’s title of 2000 was later taken away, and that time is kept only because the study of 2004 used it.
+          Data: winners of the Olympic finals as listed on Wikipedia, men from 1900 and women from 1928; early races were timed by hand. The women’s title of 2000 was later taken away, and that time is kept only because the study of 2004 used it.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

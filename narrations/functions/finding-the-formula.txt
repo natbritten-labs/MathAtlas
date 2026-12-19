@@ -4,6 +4,6 @@ The first demo has real data, and five families of curves to try. Start with the
 
 In the second demo, the white dots are yours to move. See how little it takes for one family to overtake another, and how hard one stray point can pull.
 
-Then come two forecasts. In nineteen twenty, Raymond Pearl and Lowell Reed fitted a purple curve like this one to the American census. It fitted beautifully. It also said that the population could never pass about a hundred and ninety-seven million. The country went past that in nineteen sixty-eight. The curve could not know about the baby boom, or about immigration.
+Then come two forecasts. In nineteen twenty, Raymond Pearl and Lowell Reed fitted a purple curve like this one to the American census. It fitted beautifully. It also said that the population could never pass about a hundred and ninety-seven million. The country went past that in nineteen sixty-seven. The curve could not know about the baby boom, or about immigration.
 
 The last one is more fun. In two thousand and four, a short article fitted straight lines to the winning times in the Olympic hundred metres. The women's line falls faster, and the two cross just before the year twenty-one fifty-six. Follow the lines that far, if you like. Then keep going. By about twenty-seven hundred, the women finish before the starting gun. The lines were never bad descriptions of the past. They just say nothing about where the trend must end. Inside your data, a formula is a guide. Far outside it, it is only a guess.

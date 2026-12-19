@@ -1814,7 +1814,7 @@ const PRONUNCIATIONS = [
   ['\\bPeirce\\b', 'purse'],
 
   // ── Functions and Their Graphs ──
-  ['\\bal-Khwarizmi\\b', 'al-HWAH-riz-mee'],
+  ['\\bal-Khwarizmi\\b', 'al-KHWAH-riz-mee'],
   ['\\bKleiber\\b', 'KLY-ber'],
   ['\\bNapier\\b', 'NAY-pee-er'],
   ['\\bQuito\\b', 'KEE-toh'],

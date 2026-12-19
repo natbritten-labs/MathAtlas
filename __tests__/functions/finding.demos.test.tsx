@@ -55,11 +55,11 @@ describe('Finding the Formula demos', () => {
 
   it('your own points: doubling is recognised', () => {
     const { container } = render(<DrawYourOwn />);
-    expect(container.textContent).toMatch(/Simplest good fit: Exponential/);
+    expect(container.textContent).toMatch(/The choice here: Exponential/);
     press('Levelling off');
-    expect(container.textContent).toMatch(/Simplest good fit: Logistic/);
+    expect(container.textContent).toMatch(/The choice here: Logistic/);
     press('There and back');
-    expect(container.textContent).toMatch(/Simplest good fit: Quadratic/);
+    expect(container.textContent).toMatch(/The choice here: Quadratic/);
   });
 
   it('words for a fit', () => {

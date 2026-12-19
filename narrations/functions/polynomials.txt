@@ -1,4 +1,4 @@
-Polynomials are what you can build out of x using only adding and multiplying. That makes them easy to calculate, and calculators lean on them for nearly everything else. The graphs can wiggle up and down, but two facts will tell you most of what you need to know. Where is it zero? And what is its highest power?
+Polynomials are what you can build out of x using only adding and multiplying. That makes them easy to calculate, and computers often use them to stand in for harder functions. The graphs can wiggle up and down, but two facts will tell you most of what you need to know. Where is it zero? And what is its highest power?
 
 In the first demo the green dots are the roots, the places where the polynomial is zero. Drag one, and the orange curve follows. Each root gives the formula a factor. If the curve is zero at two, then x minus two divides it. Now slide two dots on top of each other. The curve stops crossing the axis there. It comes down, touches, and turns back, because something squared is never negative. Put three together, and it crosses again, but it lies almost flat on the way through.
 
