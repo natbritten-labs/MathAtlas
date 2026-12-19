@@ -5,8 +5,8 @@
  * Source: Federal Retirement Thrift Investment Board. 1989–2003 from its published history of fund
  * returns (tsp.gov, kept by the National Archives' 2004 web harvest at webharvest.gov); 2004–2022
  * computed from its daily share prices (stock-fund-daily.ts). Public domain. The figures for
- * 2023–2025 are the Board's published returns as reported by two independent sites
- * (q3adv.com and fedratecalc.com), because tsp.gov could not be read directly. Retrieved 2026-12-18.
+ * 2023–2025 are from the Board's fund fact sheet as printed in the US Postal Service's Postal
+ * Bulletin 22712 (2026), which also matches this table for 2016–2022. Retrieved 2026-12-18.
  */
 export const STOCK_FUND_ANNUAL: readonly (readonly [number, number])[] = [
   [1989, 31.03], [1990, -3.15], [1991, 30.77], [1992, 7.7], [1993, 10.13], [1994, 1.33], [1995, 37.41], [1996, 22.85],

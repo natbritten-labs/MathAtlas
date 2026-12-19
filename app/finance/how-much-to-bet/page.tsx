@@ -68,7 +68,8 @@ export default function KellyPage() {
         minHeight={860}
       >
         <Prose>
-          The bettor with the largest stake has the highest average result over all possible histories, and nearly always ends with almost nothing. A handful of absurdly lucky histories hold the whole average up. The Kelly bettor gives up that average and
+          The bettor with the largest stake has the highest average result over all possible histories. Raise your own stake to 80% and that average becomes astronomical, yet nearly every history leaves you with almost nothing. A handful of absurdly
+          lucky ones hold the whole average up. The Kelly bettor gives up that average and
           gets the highest typical result instead.
         </Prose>
       </DemoSection>
@@ -104,8 +105,8 @@ export default function KellyPage() {
             every word but the last has one syllable.
           </p>
           <p>
-            His mathematics is right, and so is Kelly’s. One describes what the stake does, and the other asks what you want. The slider for how much you dislike risk, in the first demo, moves between them. Staking more than Kelly is harder to defend: it
-            brings more risk and, in the long run, less growth.
+            His mathematics is right, and so is Kelly’s. One describes what the stake does, and the other asks what you want. The slider for how much you dislike risk, in the first demo, moves between them. Only someone who minds risk less than the
+            logarithm does would stake more than Kelly, and the price is more risk and, in the long run, less growth.
           </p>
         </DeepDive>
       </DemoSection>

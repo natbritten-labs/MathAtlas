@@ -3,7 +3,9 @@
  * year, and dividends paid less dividends received from other companies, in billions of dollars.
  * Holding gains plus dividends, divided by the market value a year earlier, is the total return on
  * the whole sector. It covers closely held companies (valued by the Fed from listed ones) and leaves
- * out banks and insurers, so it differs a little from any stock index.
+ * out banks and insurers, so it differs a little from any stock index. Net dividends dip in 2005 and
+ * 2018 because tax changes led US companies to bring home large dividends from their foreign
+ * subsidiaries, which count as dividends received.
  *
  * Source: Board of Governors of the Federal Reserve System, Z.1 Financial Accounts of the United
  * States, release of 10 December 2026, table S.11.1.i.a: LM103164105, FR103164105, and FU106121001

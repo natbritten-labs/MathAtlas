@@ -60,7 +60,7 @@ export default function PresentValuePage() {
           </p>
           <p>
             The choice of rate matters most for projects whose benefits arrive late. Economists disagree about the rate to use for damage from climate change a century away, and their recommended policies differ
-            largely for that reason: at 1.4% a year, $1 million in 100 years is worth about $249,000 today, and at 4.3% about $15,000.
+            largely for that reason. The Stern Review for the British government in 2006 used about 1.4% a year, which makes $1 million in 100 years worth about $249,000 today. William Nordhaus preferred about 4.3%, which makes it about $15,000.
           </p>
         </DeepDive>
       </DemoSection>

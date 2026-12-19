@@ -101,8 +101,8 @@ export default function BondsPage() {
       >
         <Prose>
           A long yield reflects the short rates people expect over its life, plus some extra pay for tying money up. So an inverted curve means investors expect rates to fall, and rates usually fall in recessions. An inversion of the 10-year and
-          3-month yields came before each of the eight US recessions from 1969 to 2020. It isn’t a law. The Federal Reserve Bank of Cleveland lists false alarms in 1966 and 1998, and the long inversion from late 2022 to late 2024 had not been
-          followed by a recession by December 2026. <ModuleLink href="/macroeconomics/central-banks">Central Banks</ModuleLink> covers who sets the short end and why.
+          3-month yields came before each of the eight US recessions from 1969 to 2020. It isn’t a law. The Federal Reserve Bank of Cleveland lists three false alarms: an inversion in late 1966, a very flat curve in late 1998,
+          and the long inversion from late 2022 to late 2024. <ModuleLink href="/macroeconomics/central-banks">Central Banks</ModuleLink> covers who sets the short end and why.
         </Prose>
       </DemoSection>
 

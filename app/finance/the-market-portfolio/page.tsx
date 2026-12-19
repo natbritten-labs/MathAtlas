@@ -52,7 +52,7 @@ export default function MarketPage() {
           accent="purple"
           statement={
             <>
-              Suppose everyone agrees on the risks and returns, and can borrow and lend at the safe rate r<sub>f</sub>. Then the tangency portfolio is the whole market, and every asset’s expected return is r<sub>f</sub> + β (expected market
+              Suppose everyone cares only about the mean and variance of their return, agrees on the risks and returns, and can borrow and lend at the safe rate r<sub>f</sub>. Then the tangency portfolio is the whole market, and every asset’s expected return is r<sub>f</sub> + β (expected market
               return − r<sub>f</sub>).
             </>
           }
@@ -67,7 +67,7 @@ export default function MarketPage() {
           </p>
         </TheoremProof>
         <Prose>
-          This is the capital asset pricing model, published by William Sharpe in 1964 and John Lintner in 1965. Sharpe shared the 1990 prize in economic sciences with Harry Markowitz and Merton Miller.
+          This is the capital asset pricing model, published by William Sharpe in 1964, John Lintner in 1965 and Jan Mossin in 1966. Jack Treynor had reached it independently a few years earlier in papers he didn’t publish. Sharpe shared the 1990 prize in economic sciences with Harry Markowitz and Merton Miller.
         </Prose>
       </DemoSection>
 
@@ -106,7 +106,7 @@ export default function MarketPage() {
         <DeepDive title="The record, and the fine print" accentColor="purple">
           <p>
             Vanguard opened the first index fund for the public in August 1976 and raised about $11 million, against a hoped-for $50 to $150 million. By the end of 2025 index funds held more than half of the money in US funds, according to
-            Morningstar. Its count for the ten years to June 2026 found that 13% of active funds investing in large US companies survived and beat their index rivals.
+            Morningstar. Morningstar also counted the active funds in large US companies that survived and beat their average index rival over the ten years to June 2026. Among growth funds it was 5%, among value funds about a quarter.
           </p>
           <p>
             The arithmetic has fine print. Lasse Heje Pedersen pointed out in 2018 that the market changes as companies issue and buy back shares, so even index funds must trade, and active investors can gain at their expense. And if nobody were

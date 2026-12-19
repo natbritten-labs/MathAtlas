@@ -36,8 +36,8 @@ export default function TailsPage() {
         </Prose>
         <DeepDive title="The day the franc jumped" accentColor="purple">
           <p>
-            Choose the Swiss franc. From September 2011 the Swiss National Bank held its currency down, at no more than one euro to 1.20 francs. Volatility was tiny and trading against the bank looked hopeless. On the morning of 15 January 2015 the bank
-            gave up without warning. The franc rose by as much as 30% against the euro within minutes, and closed the day about 14% up against the dollar in the Federal Reserve’s figures.
+            Choose the Swiss franc. From September 2011 the Swiss National Bank stopped its currency from rising past a limit: a euro would always cost at least 1.20 francs. Volatility was tiny and trading against the bank looked hopeless. On the morning of 15 January 2015 the bank
+            gave up without warning. The franc rose by about 30% against the euro within minutes. By noon in New York it stood about 14% higher against the dollar than at noon the day before, in the Federal Reserve’s figures.
           </p>
           <p>
             That is more than twenty standard deviations. A bell curve gives such a day a probability too small to mean anything, and the right conclusion is that the bell curve was the wrong model. A promise by a central bank is safe until the day it
@@ -80,7 +80,7 @@ export default function TailsPage() {
       >
         <Prose>
           The fund opened in February 1994. John Meriwether had gathered some of the best bond traders on Wall Street, and Robert Merton and Myron Scholes were among his partners. They looked for pairs of very similar bonds at slightly different prices,
-          bought the cheap one, sold the dear one, and waited for the gap to close. Each gap was tiny, so they borrowed heavily to make it worth having. The returns after fees were 19.9%, 42.8%, 40.8% and 17.1% in the first four years.
+          bought the cheap one, sold the dear one, and waited for the gap to close. Each gap was tiny, so they borrowed heavily to make it worth having. The returns after fees were 19.9% in what remained of 1994, then 42.8%, 40.8% and 17.1% in the next three years.
         </Prose>
         <Prose>
           On 17 August 1998 Russia devalued the rouble and stopped paying part of its debt. Frightened investors everywhere wanted the safest and easiest things to sell, so the dear bonds got dearer and the cheap ones cheaper, all over the world at once.

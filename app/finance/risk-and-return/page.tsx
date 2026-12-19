@@ -82,7 +82,7 @@ export default function RiskPage() {
       <SummaryCard title="Key Takeaways" theme="purple">
         <ul className="space-y-2 text-sm">
           <li>Wealth grows at the geometric mean of returns, which is below the average by about half the variance.</li>
-          <li>Over time a loss becomes less likely, but the range of outcomes in dollars keeps widening.</li>
+          <li>When growth is positive, a loss becomes less likely over time, but the range of outcomes in dollars keeps widening.</li>
           <li>The average outcome is pulled up by a few very good ones. The median is what a typical investor gets.</li>
           <li>Once you add or withdraw money, the order of the returns matters as much as their average.</li>
         </ul>
