@@ -160,6 +160,15 @@ export function makeCooling(size: number, beta: number, seed: number): CoolingRu
 
 export const COOLING_WARMUP = 40;
 
+/**
+ * Did the run hold a lump that has since gone? On a coarse lattice an instanton can shrink until it
+ * fits between the sites and vanish, taking its charge with it.
+ */
+export function chargeSlipped(run: CoolingRun): boolean {
+  const last = run.charge[run.charge.length - 1] ?? 0;
+  return Math.abs(last) < 0.3 && run.charge.some((q, k) => k >= 20 && Math.abs(q) > 0.5);
+}
+
 /** Do up to `sites` more site visits: first warm-up updates at β, then cooling. Returns true when a cooling sweep ends. */
 export function advanceCooling(run: CoolingRun, sites: number): boolean {
   const { sim } = run;
@@ -597,4 +606,22 @@ export function stepTensionScan(scan: TensionScan): boolean {
   scan.index++;
   scan.done = 0;
   return scan.index < scan.betas.length;
+}
+
+/**
+ * The midpoint of the largest fall in the force between neighbouring couplings. Falls smaller than
+ * three standard errors are passed over, since short runs at strong coupling are mostly noise.
+ */
+export function steepestFall(points: readonly { beta: number; force: Estimate }[]): number {
+  let best = 0;
+  let where = NaN;
+  for (let i = 1; i < points.length; i++) {
+    const [a, b] = [points[i - 1], points[i]];
+    const fall = a.force.value - b.force.value;
+    if (fall > best && fall > 3 * Math.hypot(a.force.error, b.force.error)) {
+      best = fall;
+      where = (a.beta + b.beta) / 2;
+    }
+  }
+  return where;
 }

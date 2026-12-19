@@ -115,10 +115,12 @@ export function TurnTime() {
             <><strong>In real time the wave sloshes for ever.</strong> Its energy never changes, and nothing settles. The integral over all histories has oscillating weights e<sup>iS</sup>, which is why nobody can simulate it by drawing random histories.</>
           ) : !finished ? (
             <><strong>In imaginary time it sinks.</strong> Each excited part fades like e<sup>−Eτ</sup>, so the highest energies vanish first and the ground state is left.</>
-          ) : Math.abs(centre) < 0.05 && well !== 'double' ? (
+          ) : Math.abs(centre) < 0.05 ? (
             <><strong>A symmetric start misses the first excited state.</strong> That state is odd, so your wave contains none of it, and the decay is set by the next one up. A measured slope shows only states that the probe can create.</>
+          ) : well === 'double' ? (
+            <><strong>Two states are left, not one.</strong> The two lowest levels here differ by only {(e1 - e0).toFixed(3)}, because the particle tunnels slowly between the wells. The wave would need a time of about 1/Δ = {Math.round(1 / (e1 - e0))} to spread evenly over both.</>
           ) : (
-            <><strong>Only the ground state is left.</strong> {Number.isFinite(slope) ? `The slope gave ${slope.toFixed(2)} for the gap, and the matrix says ${(e1 - e0).toFixed(2)}.` : 'The excess energy has fallen below rounding error.'} The weights are now e<sup>−S</sup>, positive numbers that a computer can sample.</>
+            <><strong>{energy - e0 < 1e-3 ? 'Only the ground state is left.' : 'The ground state is nearly all that is left.'}</strong> {Number.isFinite(slope) ? `The slope gave ${slope.toFixed(2)} for the gap, and the matrix says ${(e1 - e0).toFixed(2)}.` : 'The excess energy has fallen below rounding error.'} The weights are now e<sup>−S</sup>, positive numbers that a computer can sample.</>
           )}
         </DemoCallout>
       </DemoControls>

@@ -3,7 +3,7 @@ import { GEV_PER_FM_IN_NEWTONS, pairEnergy, pairForce, raisedArea, STRING_TENSIO
 import { advanceSu2Sim, makeGaugeLattice, makeSu2Sim, sampleHeatBathTrace, su2AveragePlaquette, su2Cold, su2Hot, su2LoopAverages, su2RandomGaugeTransform } from '@/lib/qft/lattice-gauge';
 import { integrate, makeRng, meanAndError } from '@/lib/qft/numerics';
 import {
-  advanceCooling, coolSites, coshMass, glueballResult, instantonUnits, makeCooling, makeGlueballRun, makeTensionScan, makeU1Sim, metropolisLink, sliceLoops, smearSpatial, stepGlueball,
+  advanceCooling, chargeSlipped, coolSites, coshMass, glueballResult, instantonUnits, makeCooling, makeGlueballRun, makeTensionScan, makeU1Sim, metropolisLink, sliceLoops, smearSpatial, steepestFall, stepGlueball,
   stepTensionScan, su2StrongPlaquette, su2StrongTension, su2WeakPlaquette, topologicalCharge, traceDensity, u1LoopAverages, u1RandomGauge, u1Update, vonMises,
 } from '@/lib/yang-mills/lattice';
 
@@ -195,5 +195,22 @@ describe('strings and surfaces', () => {
       }
     }
     expect((STRING_TENSION * GEV_PER_FM_IN_NEWTONS) / 9806.65).toBeCloseTo(16, 0);
+  });
+});
+
+describe('what the demos say about their own runs', () => {
+  it('finds the U(1) transition in the shortest scan, where single points at strong coupling are noise', () => {
+    const betas = Array.from({ length: 15 }, (_, i) => 0.6 + 0.05 * i);
+    const scan = makeTensionScan('U(1)', 4, betas, 40, 20, 23);
+    while (stepTensionScan(scan));
+    expect(Math.abs(steepestFall(scan.points) - 1)).toBeLessThan(0.06);
+    expect(steepestFall([])).toBeNaN();
+  });
+  it('tells an instanton that slipped through the lattice from a field that never had one', () => {
+    const run = (charge: number[]) => ({ ...makeCooling(4, 2.3, 1), charge });
+    const held = Array.from({ length: 60 }, () => -0.8);
+    expect(chargeSlipped(run([...held, -0.01]))).toBe(true);
+    expect(chargeSlipped(run(held))).toBe(false);
+    expect(chargeSlipped(run(Array.from({ length: 60 }, () => 0)))).toBe(false);
   });
 });

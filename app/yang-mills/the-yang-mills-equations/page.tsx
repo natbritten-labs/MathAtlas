@@ -78,7 +78,7 @@ export default function EquationsPage() {
         <DeepDive title="Donaldson and four-dimensional space" accentColor="orange">
           <p>
             Karen Uhlenbeck proved in 1982 the analytic facts about connections with small curvature that make spaces of instantons manageable, including how a sequence of instantons can fail
-            to converge only by shrinking to a point (<em>Communications in Mathematical Physics</em> 83, 11). Using them, Simon Donaldson, then a graduate student, studied the space of all
+            to converge only by shrinking to a point (<em>Communications in Mathematical Physics</em> 83, 11 and 31). Using them, Simon Donaldson, then a graduate student, studied the space of all
             instantons of charge 1 on a smooth four-dimensional manifold. He used that space, whose edge is a copy of the manifold itself, to prove that if the intersection form of a smooth, simply connected, compact 4-manifold is
             definite, it is the simplest possible one, a sum of squares (<em>Journal of Differential Geometry</em> 18, 279, 1983).
           </p>
@@ -98,7 +98,7 @@ export default function EquationsPage() {
       >
         <Prose>
           The energy here is ½(ẋ² + ẏ²) + ½g²x²y², which comes from the commutator and is absent from Maxwell’s theory. Sergei Matinyan, George Savvidy and Natalia Ter-Arutyunyan-Savvidy
-          showed in 1981 that the motion is chaotic. The quantum version holds a small surprise: although the valleys run off to infinity and a ball can roll along them for ever, the
+          found chaotic motion in computer runs published in 1981. The quantum version holds a small surprise: although the valleys run off to infinity and a ball can roll along them for ever, the
           quantum energy levels are discrete, because the valley narrows and squeezing a wave costs energy. Barry Simon proved that in 1983. It is a cartoon of how a theory can lack a classical scale and still
           have a gap, as <Lesson slug="what-a-mass-gap-is" /> explores with models that can be solved.
         </Prose>
@@ -109,7 +109,7 @@ export default function EquationsPage() {
           <li>The Yang–Mills action adds up the square of the curvature, and its critical points solve D<sub>μ</sub>F<sub>μν</sub> = 0.</li>
           <li>The action is at least 8π²/g² times the size of a whole number, the topological charge.</li>
           <li>Instantons are the fields that reach that bound, and they can have any size.</li>
-          <li>Cooling a random lattice field often leaves an instanton behind.</li>
+          <li>Cooling a random lattice field often uncovers an instanton.</li>
           <li>Spaces of instantons gave Donaldson his theorem about smooth 4-manifolds.</li>
         </ul>
       </SummaryCard>

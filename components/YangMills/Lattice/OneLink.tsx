@@ -105,6 +105,8 @@ export function OneLink() {
         <DemoCallout>
           {method === 'heat' ? (
             <><strong>Every draw is fresh.</strong> For SU(2) the sum of the neighbouring staples is itself a multiple of an SU(2) matrix, so the exact distribution of one link has a single number in it, α. Michael Creutz used this in 1979.</>
+          ) : accept > 0.85 && size >= 0.4 ? (
+            <><strong>The neighbours hardly pull, so almost any proposal will do.</strong> At α = 0 nothing is ever refused, and the link is a random element of SU(2). Raise α to see refusals.</>
           ) : accept > 0.85 ? (
             <><strong>Nearly everything is accepted, because nearly nothing changes.</strong> The trace on the right creeps, and neighbouring draws repeat the same news. Try a bigger step.</>
           ) : accept < 0.2 ? (

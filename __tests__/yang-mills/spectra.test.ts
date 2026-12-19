@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { su2AsymptoticScaling } from '@/lib/qft/lattice-gauge';
 import { makeRng, meanAndError } from '@/lib/qft/numerics';
 import { advanceSu2Sim, makeSu2Sim, su2LoopAverages } from '@/lib/qft/lattice-gauge';
-import { boxLevels, chainCorrelation, chainGap, chainRatio, chainResponse, CHAINS, isingLowest, isingMode, isingSectors, makeDrivenChain, sampleChain, stepDrivenChain, tridiagonalLowest } from '@/lib/yang-mills/chains';
+import { boxLevels, chainCorrelation, chainGap, chainRatio, chainResponse, CHAINS, isingLength, isingLowest, isingMode, isingSectors, makeDrivenChain, sampleChain, stepDrivenChain, tridiagonalLowest } from '@/lib/yang-mills/chains';
 import { CANDIDATES, gridX, imaginaryStep, meanEnergy, normaliseState, positivity, realStep, wellLevels, wellState, WELLS } from '@/lib/yang-mills/euclid';
 import { betaCoefficients, correlationLength, helicityContribution, makeSpinSim, o3AsymptoticLength, runCoupling, structureFactors, twoLoopSpacing, wolffStep } from '@/lib/yang-mills/running';
 import { ACTIONS, character, continuumLoop, latticeLoopAtSpacing, loopFactor, planeLoop, plaquetteWeight, torusLoop } from '@/lib/yang-mills/two-d';
@@ -169,5 +169,49 @@ describe('two-loop spacing', () => {
     const a = SU2_4D[0];
     const b = SU2_4D[SU2_4D.length - 1];
     expect(a.sqrtSigma[0] / b.sqrtSigma[0]).toBeGreaterThan(twoLoopSpacing(2, a.beta) / twoLoopSpacing(2, b.beta));
+  });
+});
+
+describe('the correlation length of the quantum Ising chain', () => {
+  // ⟨Z₀Z_n⟩ in the infinite chain is a Toeplitz determinant (Pfeuty, 1970).
+  function correlation(h: number, n: number): number {
+    const N = 2048;
+    const c = (r: number) => {
+      let s = 0;
+      for (let j = 0; j < N; j++) {
+        const p = (2 * Math.PI * (j + 0.5)) / N;
+        const [x, y] = [1 - h * Math.cos(p), -h * Math.sin(p)];
+        s += (x * Math.cos(r * p) + y * Math.sin(r * p)) / Math.hypot(x, y);
+      }
+      return s / N;
+    };
+    const a = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => c(i - j)));
+    let det = 1;
+    for (let i = 0; i < n; i++) {
+      let p = i;
+      for (let r = i + 1; r < n; r++) if (Math.abs(a[r][i]) > Math.abs(a[p][i])) p = r;
+      if (p !== i) {
+        [a[i], a[p]] = [a[p], a[i]];
+        det = -det;
+      }
+      det *= a[i][i];
+      for (let r = i + 1; r < n; r++) {
+        const f = a[r][i] / a[i][i];
+        for (let k = i; k < n; k++) a[r][k] -= f * a[i][k];
+      }
+    }
+    return Math.abs(det);
+  }
+  it('is half as long below h = 1, where a pair of flips is needed', () => {
+    const rate = (h: number, floor: number) => Math.log((correlation(h, 10) - floor) / (correlation(h, 12) - floor)) / 2;
+    // Power-law prefactors make the rate at n ≈ 11 a little too high.
+    const below = rate(0.7, (1 - 0.7 ** 2) ** 0.25) * isingLength(0.7);
+    const above = rate(1 / 0.7, 0) * isingLength(1 / 0.7);
+    expect(below).toBeGreaterThan(1);
+    expect(below).toBeLessThan(1.35);
+    expect(above).toBeGreaterThan(1);
+    expect(above).toBeLessThan(1.2);
+    expect(isingLength(1)).toBe(Infinity);
+    expect(isingLength(0)).toBe(0);
   });
 });

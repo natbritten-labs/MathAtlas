@@ -187,6 +187,16 @@ export function isingLowest(n: number, h: number, parity: 1 | -1, k = 2, iterati
 /** Energy of one fermion mode, 2√(1 + h² − 2h cos k), from Pfeuty's exact solution (1970). */
 export const isingMode = (h: number, k: number): number => 2 * Math.sqrt(Math.max(0, 1 + h * h - 2 * h * Math.cos(k)));
 
+/**
+ * Correlation length of the infinite chain at zero temperature, in sites. A single flip carries the
+ * correlation when h > 1. When h < 1 it takes a pair, so the length is half as long.
+ */
+export function isingLength(h: number): number {
+  if (h <= 0) return 0;
+  if (h === 1) return Infinity;
+  return 1 / (Math.abs(Math.log(h)) * (h < 1 ? 2 : 1));
+}
+
 /** Ground energies of the even and odd sectors of an n-site ring, summed over the exact modes. */
 export function isingSectors(n: number, h: number): { even: number; odd: number } {
   let even = 0;

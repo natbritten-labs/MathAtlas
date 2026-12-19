@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, ToggleButton } from '@/components/shared/DemoControls';
-import { advanceCooling, COOLING_WARMUP, makeCooling, type CoolingRun } from '@/lib/yang-mills/lattice';
+import { advanceCooling, chargeSlipped, COOLING_WARMUP, makeCooling, type CoolingRun } from '@/lib/yang-mills/lattice';
 import { Chart, Stage } from '../shared/Chart';
 import { C, diverging } from '../shared/palette';
 import { useSimulation } from '../shared/useSimulation';
@@ -32,7 +32,7 @@ function bestSlice(density: Float64Array): number {
 /** Relax a random lattice field towards a minimum of the action and see whole units of charge appear. */
 export function CoolingToInstantons() {
   const ref = useRef<HTMLDivElement>(null);
-  const [seed, setSeed] = useState(6);
+  const [seed, setSeed] = useState(13);
   const [running, setRunning] = useState(true);
   const { sim: run, finished } = useSimulation<CoolingRun>(ref, `${seed}`, () => makeCooling(SIZE, 2.3, seed), step, { running, slice: 6, every: 80 });
   const warming = run.sim.updates < COOLING_WARMUP;
@@ -88,9 +88,11 @@ export function CoolingToInstantons() {
             <><strong>A typical quantum field.</strong> Its action is hundreds of instantons’ worth, nearly all of it noise at the scale of one link. Cooling sets each link in turn to its best value.</>
           ) : run.sweeps < 25 ? (
             <><strong>The noise is draining away.</strong> Short ripples go first. Watch whether the orange curve levels off before it reaches zero.</>
+          ) : action < 0.25 && chargeSlipped(run) ? (
+            <><strong>The lump slipped through the lattice.</strong> The field held a unit of charge for a while. Then the lump shrank to the size of one spacing and vanished, which a continuous field does not allow. Try another field.</>
           ) : action < 0.25 ? (
             <><strong>This one cooled to nothing.</strong> Its charge was zero, or its lumps cancelled in pairs, so nothing stopped it reaching the vacuum. Try another field.</>
-          ) : Math.abs(action - Math.abs(charge)) < 0.35 ? (
+          ) : Math.abs(charge) > 0.5 && Math.abs(action - Math.abs(charge)) < 0.35 ? (
             <><strong>The action has settled near {Math.round(action)}, and so has the size of the charge.</strong> Equal action and charge mean the field is close to {charge > 0 ? 'self-dual: an instanton' : 'anti-self-dual: an anti-instanton'}. Nobody told the computer to look for one.</>
           ) : (
             <><strong>Still settling.</strong> The action is above the size of the charge, which is what a lump next to a lump of the opposite sign looks like, or one still losing its ripples.</>

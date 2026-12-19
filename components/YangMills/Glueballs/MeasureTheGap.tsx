@@ -75,11 +75,13 @@ export function MeasureTheGap() {
         </div>
         <DemoCallout>
           {!best ? (
-            <><strong>Stirring the field and starting to measure.</strong> Each point needs many independent fields before it settles.</>
+            <><strong>Stirring the field and starting to measure.</strong> Each point needs many independent fields, so a good answer takes up to a minute. The run pauses when it is off the screen.</>
           ) : probe === 'point' ? (
             <><strong>A point-like probe mostly creates heavy states.</strong> The first mass comes out much too high, and by the time the heavy states have faded the signal is lost in noise.</>
+          ) : off < -2.5 ? (
+            <><strong>Below the published mass for now.</strong> With few measurements the error bars are themselves uncertain. {finished ? 'Run it again from another start and compare.' : 'Let it run: a full run takes up to a minute.'}</>
           ) : off < 2.5 ? (
-            <><strong>You have measured a mass gap.</strong> The correlation falls by a factor of about {Math.exp(best.value).toFixed(1)} with each step, and your value is {Math.abs(off).toFixed(1)} standard errors from the published one.{!finished && ' It is still improving.'}</>
+            <><strong>You have measured a mass gap.</strong> The correlation falls by a factor of about {Math.exp(best.value).toFixed(1)} with each step, and your value is {Math.abs(off).toFixed(1)} standard errors from the published one.{!finished && ' It is still improving, and a full run takes up to a minute.'}</>
           ) : (
             <><strong>Still above the published mass.</strong> At short separations heavier states are mixed in and push the reading up. It should come down at larger t, where the errors grow.</>
           )}

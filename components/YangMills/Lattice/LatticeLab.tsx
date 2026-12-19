@@ -40,6 +40,7 @@ export function LatticeLab() {
   const [beta, setBeta] = useState(2.3);
   const [running, setRunning] = useState(true);
   const [scrambles, setScrambles] = useState(0);
+  const [scrambledRun, setScrambledRun] = useState<Lab | null>(null);
   const { sim: lab, finished, restart } = useSimulation<Lab>(
     ref,
     `${dim}-${beta}`,
@@ -53,9 +54,11 @@ export function LatticeLab() {
   );
   const [h, c] = lab.history[lab.history.length - 1];
   const gap = Math.abs(h - c);
+  const scrambled = scrambledRun === lab;
   const scramble = () => {
     su2RandomGaugeTransform(lab.hot.lat, lab.hot.links, makeRng(900 + scrambles));
     setScrambles((n) => n + 1);
+    setScrambledRun(lab);
   };
 
   return (
@@ -94,7 +97,7 @@ export function LatticeLab() {
         <DemoCallout>
           {beta === 0 ? (
             <><strong>At β = 0 the energy does not count.</strong> Every link is an independent random element of SU(2), and the smooth start is forgotten in one sweep.</>
-          ) : scrambles > 0 && !running ? (
+          ) : scrambled && (!running || finished) ? (
             <><strong>You changed the frame at every site.</strong> Each link is different, and the average link is close to zero as before. The plaquettes, and so every colour in the picture, are unchanged.</>
           ) : gap < 0.02 ? (
             <><strong>The two runs agree to within {Math.max(0.001, gap).toFixed(3)}.</strong> One came down from perfect order and the other came up from chaos. Once they meet, the memory of the start has gone and measurements can begin.</>

@@ -34,6 +34,7 @@ export function HiddenState() {
   const cross = Math.log((1 - eps) / eps) / (MASS - light);
   const height = eps * Math.exp(-light * Math.max(0, cross));
   const visible = height > 3 * noise && cross < TIMES - 2;
+  const beyond = cross >= TIMES - 2;
   const needed = Math.ceil(2 * Math.log10(3 / height));
 
   return (
@@ -76,7 +77,7 @@ export function HiddenState() {
         </div>
         <ActionButton onClick={() => setSeed((s) => s + 1)}>New data</ActionButton>
         <div className="grid grid-cols-3 gap-4">
-          <DemoStat value={light.toFixed(2)} label="real gap" tone="blue" />
+          <DemoStat value={light === 0 ? 'none' : light.toFixed(2)} label="real gap" tone="blue" />
           <DemoStat value={MASS.toFixed(2)} label="mass of the state the probe likes" tone="emerald" />
           <DemoStat value={visible ? 'yes' : 'no'} label="would this run show it?" tone="amber" alarming={!visible} />
         </div>
@@ -84,7 +85,7 @@ export function HiddenState() {
           {visible ? (
             <><strong>The data give it away.</strong> The effective mass starts near {MASS} and then drops, because the light state outlives the heavy one.</>
           ) : (
-            <><strong>You would report a gap of {MASS} and be wrong.</strong> The light state takes over at t ≈ {Math.round(cross)}, where its signal is {height > 1e-3 ? height.toFixed(3) : sci(height, 0)} and the noise is {noise >= 1e-3 ? noise.toFixed(3) : sci(noise, 0)}. {needed <= 20 ? <>You would need about 10<sup>{needed}</sup> fields, or a better probe.</> : 'No realistic run would find it with this probe.'}</>
+            <><strong>You would report a gap of {MASS} and be wrong.</strong> The light state takes over at t ≈ {Math.round(cross)}, where its signal is {height > 1e-3 ? height.toFixed(3) : sci(height, 0)} and the noise is {noise >= 1e-3 ? noise.toFixed(3) : sci(noise, 0)}. {beyond ? 'That is beyond the separations measured here, so more fields alone would be of little help.' : needed <= 20 ? <>You would need about 10<sup>{needed}</sup> fields, or a better probe.</> : 'No realistic run would find it with this probe.'}</>
           )}
         </DemoCallout>
         <DemoNote>An invented spectrum with invented noise. Real studies use many different probes at once to make such a miss unlikely, and nobody has seen a sign of a light state in pure Yang–Mills theory.</DemoNote>

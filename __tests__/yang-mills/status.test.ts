@@ -20,6 +20,9 @@ describe('the status board', () => {
     expect(new Set(EVENTS.map((e) => e.title)).size).toBe(EVENTS.length);
     for (const e of EVENTS) expect(e.source.length).toBeGreaterThan(5);
   });
+  it('calls nothing from 2026 a proof, since none of it had been refereed', () => {
+    for (const e of EVENTS) if (e.year >= 2026) expect(['assessed', 'preprint', 'unverified']).toContain(e.kind);
+  });
   it('claims a gap in the continuum for nothing', () => {
     const ids = CONDITIONS.map((c) => c.id);
     for (const c of CASES) {

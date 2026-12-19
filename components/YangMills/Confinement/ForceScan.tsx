@@ -3,7 +3,7 @@
 import { useRef, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { besselI } from '@/lib/qft/lattice-gauge';
-import { makeTensionScan, stepTensionScan, su2StrongTension, type ScanGroup, type TensionScan } from '@/lib/yang-mills/lattice';
+import { makeTensionScan, steepestFall, stepTensionScan, su2StrongTension, type ScanGroup, type TensionScan } from '@/lib/yang-mills/lattice';
 import { Chart } from '../shared/Chart';
 import { C } from '../shared/palette';
 import { useSimulation } from '../shared/useSimulation';
@@ -25,15 +25,7 @@ export function ForceScan() {
   const { betas, range } = GRID[group];
   const { sim: scan, finished } = useSimulation<TensionScan>(ref, `${group}-${effort}`, () => makeTensionScan(group, 4, betas, 40, Number(effort), 23), stepTensionScan);
   const points = scan.points;
-  let drop = 0;
-  let where = NaN;
-  for (let i = 1; i < points.length; i++) {
-    const d = points[i - 1].force.value - points[i].force.value;
-    if (d > drop) {
-      drop = d;
-      where = (points[i].beta + points[i - 1].beta) / 2;
-    }
-  }
+  const where = steepestFall(points);
   const last = points[points.length - 1];
   const dots = (pick: (p: (typeof points)[number]) => { value: number; error: number }) => ({ points: points.map((p) => [p.beta, pick(p).value] as const), errors: points.map((p) => pick(p).error) });
 
@@ -70,13 +62,13 @@ export function ForceScan() {
         <div className="grid grid-cols-3 gap-4">
           <DemoStat value={`${points.length} / ${betas.length}`} label="couplings done" tone="blue" />
           <DemoStat value={last ? last.force.value.toFixed(3) : '…'} label={last ? `force at β = ${last.beta.toFixed(2)}` : 'force'} />
-          <DemoStat value={finished ? where.toFixed(2) : '…'} label="steepest fall near β" tone="amber" />
+          <DemoStat value={finished && Number.isFinite(where) ? where.toFixed(2) : '…'} label="steepest fall near β" tone="amber" />
         </div>
         <DemoCallout>
           {!finished ? (
             <><strong>Scanning from strong coupling to weak.</strong> On the left the force follows the green curve of the strong-coupling expansion, for either group.</>
           ) : group === 'U(1)' ? (
-            <><strong>U(1) lets go.</strong> The force drops abruptly near β = {where.toFixed(2)}. Beyond it charges obey Coulomb’s law and there is a photon with no mass. A lattice theory can confine at strong coupling and be ordinary electromagnetism at weak coupling.</>
+            <><strong>U(1) lets go.</strong> The force drops abruptly{Number.isFinite(where) && ` near β = ${where.toFixed(2)}`}. Beyond it charges obey Coulomb’s law and there is a photon with no mass. A lattice theory can confine at strong coupling and be ordinary electromagnetism at weak coupling.</>
           ) : (
             <><strong>SU(2) bends and does not break.</strong> The force leaves the strong-coupling curve and falls quickly, and there is no jump. On this evidence the strong-coupling phase continues all the way to the continuum. No proof exists.</>
           )}
