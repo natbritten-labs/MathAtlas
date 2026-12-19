@@ -31,6 +31,9 @@ import { PullApart } from '@/components/YangMills/Confinement/PullApart';
 import { ScreenOrNot } from '@/components/YangMills/Freedom/ScreenOrNot';
 import { ContinuumLimit } from '@/components/YangMills/Freedom/ContinuumLimit';
 import { SpinCousin } from '@/components/YangMills/Freedom/SpinCousin';
+import { ExactLoops } from '@/components/YangMills/LowDimensions/ExactLoops';
+import { SameLimit } from '@/components/YangMills/LowDimensions/SameLimit';
+import { ThreeDimensions } from '@/components/YangMills/LowDimensions/ThreeDimensions';
 import { AFirstLook } from '@/components/YangMills/TheProblem/AFirstLook';
 import { GrowTheBox } from '@/components/YangMills/TheProblem/GrowTheBox';
 import { WhichGroup } from '@/components/YangMills/TheProblem/WhichGroup';
@@ -47,6 +50,7 @@ const DEMOS = {
   LatticeLab, OneLink, PlaquetteScan,
   TileTheLoop, ForceScan, PullApart,
   ScreenOrNot, ContinuumLimit, SpinCousin,
+  ExactLoops, SameLimit, ThreeDimensions,
 };
 
 beforeAll(() => {
