@@ -1,0 +1,28 @@
+import { describe, it } from 'vitest';
+import { exerciseComponent } from '../proofs/driveDemo';
+import { GrowthDemo } from '@/components/Finance/CompoundInterest/GrowthDemo';
+import { FrequencyDemo } from '@/components/Finance/CompoundInterest/FrequencyDemo';
+import { Rule72Demo } from '@/components/Finance/CompoundInterest/Rule72Demo';
+import { DiscountDemo } from '@/components/Finance/PresentValue/DiscountDemo';
+import { ProjectDemo } from '@/components/Finance/PresentValue/ProjectDemo';
+import { AnnuityDemo } from '@/components/Finance/PresentValue/AnnuityDemo';
+import { AmortisationDemo } from '@/components/Finance/Loans/AmortisationDemo';
+import { OverpayDemo } from '@/components/Finance/Loans/OverpayDemo';
+import { CompareDemo } from '@/components/Finance/Loans/CompareDemo';
+
+globalThis.ResizeObserver ??= class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+};
+
+/** Every control to its extremes, and awkward text in every box, with nothing on screen going NaN. */
+const DEMOS: Record<string, React.ComponentType[]> = {
+  'compound-interest': [GrowthDemo, FrequencyDemo, Rule72Demo],
+  'present-value': [DiscountDemo, ProjectDemo, AnnuityDemo],
+  'loans-and-mortgages': [AmortisationDemo, OverpayDemo, CompareDemo],
+};
+
+describe.each(Object.entries(DEMOS))('%s demos', (_, demos) => {
+  it.each(demos.map((d) => [d.name, d] as const))('%s stays finite', (_name, Demo) => exerciseComponent(Demo), 30000);
+});

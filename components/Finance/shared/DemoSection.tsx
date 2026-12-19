@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import { SectionHeader } from '@/components/Algorithms/ui/Cards';
 import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
 
@@ -25,4 +26,13 @@ export function DemoSection({
 /** Body text under a demo. */
 export function Prose({ children }: { children: React.ReactNode }) {
   return <p className="text-sm leading-relaxed text-muted-foreground">{children}</p>;
+}
+
+/** A link to another lesson of this module, by slug. */
+export function LessonLink({ to, children }: { to: string; children: React.ReactNode }) {
+  return (
+    <Link href={`/finance/${to}`} className="text-module hover:underline">
+      {children}
+    </Link>
+  );
 }
