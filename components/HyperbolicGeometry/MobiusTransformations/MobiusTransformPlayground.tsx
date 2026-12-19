@@ -21,6 +21,7 @@ import {
   colorToCss,
 } from '@/lib/hyperbolic-geometry/visualization';
 import { ActionButton } from '@/components/shared/DemoControls';
+import { useTouchAsMouse } from '@/hooks/useTouchDrag';
 
 const WIDTH = 600;
 const HEIGHT = 600;
@@ -328,6 +329,8 @@ export function MobiusTransformPlayground() {
     },
     [isDragging, getMouseDiskPoint],
   );
+
+  useTouchAsMouse(canvasRef, { held: () => isDragging });
 
   const handleMouseUp = useCallback(() => {
     setIsDragging(false);

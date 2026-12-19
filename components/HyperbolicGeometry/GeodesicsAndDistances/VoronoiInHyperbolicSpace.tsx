@@ -9,6 +9,7 @@ import {
 } from '@/lib/hyperbolic-geometry';
 import type { PoincareDiskPoint } from '@/lib/hyperbolic-geometry';
 import { ActionButton } from '@/components/shared/DemoControls';
+import { useTouchAsMouse } from '@/hooks/useTouchDrag';
 
 const WIDTH = 700;
 const HEIGHT = 600;
@@ -258,6 +259,8 @@ export function VoronoiInHyperbolicSpace() {
     },
     [getCanvasPos]
   );
+
+  useTouchAsMouse(canvasRef, { held: () => draggingRef.current !== null });
 
   const handleMouseUp = useCallback(
     () => {

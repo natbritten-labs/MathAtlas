@@ -3,6 +3,7 @@
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { ChevronDown, Trash2 } from 'lucide-react';
 import { ActionButton } from '@/components/shared/DemoControls';
+import { useTouchAsMouse, type ClientPoint } from '@/hooks/useTouchDrag';
 
 type FlowPreset = 'single-vortex' | 'two-vortices' | 'source-vortex';
 
@@ -366,7 +367,7 @@ export function CirculationCalculator() {
   }, []);
 
   const getCanvasCoords = useCallback(
-    (e: React.MouseEvent<HTMLCanvasElement>): Point => {
+    (e: ClientPoint): Point => {
       const canvas = canvasRef.current;
       if (!canvas) return { x: 0, y: 0 };
       const rect = canvas.getBoundingClientRect();
@@ -433,6 +434,13 @@ export function CirculationCalculator() {
     },
     [dragIndex, isDraggingContour, getCanvasCoords]
   );
+
+  useTouchAsMouse(canvasRef, {
+    grabs: (at) => {
+      const { x, y } = getCanvasCoords(at);
+      return points.some((p) => Math.hypot(p.x - x, p.y - y) < 12) || (points.length >= 3 && isInsidePolygon(x, y, points));
+    },
+  });
 
   const handleMouseUp = useCallback(() => {
     setDragIndex(null);

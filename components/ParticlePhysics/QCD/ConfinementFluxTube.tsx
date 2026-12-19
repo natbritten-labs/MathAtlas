@@ -4,6 +4,7 @@ import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { fluxTubeEnergy, stringBreakingDistance } from '@/lib/particle-physics/qcd';
 import { COLOR_CHARGE_COLORS } from '@/lib/particle-physics/constants';
 import { ActionButton } from '@/components/shared/DemoControls';
+import { useTouchAsMouse } from '@/hooks/useTouchDrag';
 
 const WIDTH = 700;
 const HEIGHT = 500;
@@ -82,6 +83,8 @@ export function ConfinementFluxTube() {
     const q = quarksRef.current[dragRef.current];
     if (q) q.x = Math.max(QUARK_R, Math.min(WIDTH - QUARK_R, x));
   }, [getCanvasCoords]);
+
+  useTouchAsMouse(canvasRef, { held: () => dragRef.current !== null });
 
   const handleMouseUp = useCallback(() => { dragRef.current = null; }, []);
 

@@ -7,6 +7,7 @@ import { Particle } from '@/lib/particle-physics/types';
 import { ActionButton } from '@/components/shared/DemoControls';
 import { fillMathText } from '@/lib/math-text';
 import { useWheelZoom } from '@/hooks/useWheelZoom';
+import { useTouchAsMouse } from '@/hooks/useTouchDrag';
 
 /**
  * MassScaleComparison -- A horizontal logarithmic mass scale spanning
@@ -138,6 +139,8 @@ export function MassScaleComparison() {
     },
     [dragging, toX, getStaggerY, sortedParticles],
   );
+
+  useTouchAsMouse(canvasRef, { sideways: true });
 
   const handleMouseUp = useCallback(() => setDragging(false), []);
 

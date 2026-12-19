@@ -4,6 +4,7 @@ import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { breitWigner, RESONANCE_PEAKS, generateEECrossSection } from '@/lib/particle-physics/cross-sections';
 import { ToggleButton } from '@/components/shared/DemoControls';
 import { fillMathText } from '@/lib/math-text';
+import { useTouchAsMouse } from '@/hooks/useTouchDrag';
 
 const WIDTH = 700;
 const HEIGHT = 520;
@@ -81,6 +82,8 @@ export function CrossSectionCalculator() {
     const clamped = Math.max(MARGIN.left, Math.min(MARGIN.left + PLOT_W, px));
     setCursorEnergy(xToEnergy(clamped));
   }, [isDragging, getCanvasX]);
+
+  useTouchAsMouse(canvasRef, { sideways: true });
 
   const handleMouseUp = useCallback(() => {
     setIsDragging(false);
