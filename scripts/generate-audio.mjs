@@ -1834,6 +1834,9 @@ const PRONUNCIATIONS = [
   ['\\bAnalysis Situs\\b', 'uh-NAL-ih-sis SY-tus'],
   ['\\bSNCF\\b', 'S N C F'],
   ['\\bhomeomorphi(c|sm)', 'hoh-mee-oh-MOR-fi$1'],
+  // Data Structures (appears in no other module's narration)
+  ['\\bAVL\\b', 'A V L'],
+
   // Theory of Computation names and terms
   ['\\bEntscheidungsproblem\\b', 'ent-SHY-dungs-pro-blame'],
   ['\\bKleene\\b', 'KLAY-nee'],

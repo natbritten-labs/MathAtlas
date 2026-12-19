@@ -9,6 +9,7 @@ import { LINEAR_ALGEBRA_PAGES } from './linear-algebra-config';
 import { REAL_ANALYSIS_PAGES } from './real-analysis-config';
 import { NUMBER_THEORY_PAGES } from './number-theory-config';
 import { ALGORITHMS_PAGES } from './algorithms-config';
+import { DATA_STRUCTURES_PAGES } from './data-structures-config';
 import { DIFFERENTIAL_GEOMETRY_PAGES } from './differential-geometry-config';
 import { FOURIER_PAGES } from './fourier-config';
 import { FRACTALS_PAGES } from './fractals-config';
@@ -334,6 +335,24 @@ export const MATH_MODULES = [
       'Exact and heuristic tours for the travelling salesman',
     ],
     pages: ALGORITHMS_PAGES,
+  },
+  {
+    id: 'data-structures',
+    title: 'Data Structures',
+    description: 'How to organise data so the operations you need are fast: arrays, lists, stacks, hash tables, balanced trees, heaps, tries, union–find and probabilistic sketches',
+    longDescription:
+      'Every structure is drawn live as you insert, delete and search, with its costs counted and plotted. Count the copies a growing array makes and prove the average is constant, chase pointers through scattered memory, '
+      + 'watch hash table clusters grow with the load factor and break a weak hash on purpose, rotate AVL and red–black trees step by step, sift a heap drawn as tree and array, autocomplete Alice in Wonderland with a trie, '
+      + 'count tree shapes with the Catalan numbers, merge sets with union–find, measure a Bloom filter against theory, and run one workload on six structures to choose between them.',
+    accentColor: 'cyan',
+    features: [
+      'Every structure built live and checked against a reference on thousands of seeded operations',
+      'AVL and red–black rotations and B-tree splits stepped one at a time',
+      'Hash tables, heaps and union–find with every probe, comparison and pointer hop counted',
+      'Tries, sketches and graphs run on the text of Alice in Wonderland',
+      'A workload builder that measures six structures on the same operations',
+    ],
+    pages: DATA_STRUCTURES_PAGES,
   },
   {
     id: 'differential-geometry',

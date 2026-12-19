@@ -34,6 +34,13 @@ const nextConfig = {
       // The economics modules used to live under /economics/<module>. /economics
       // itself is now the Economics Atlas homepage, so match one segment or more.
       { source: '/economics/:path+', destination: '/:path+', permanent: true },
+      // The data structures lessons that Algorithms used to hold now live in the Data Structures module.
+      { source: '/algorithms/algebraic-foundations', destination: '/data-structures/choosing-a-structure', permanent: true },
+      { source: '/algorithms/tree-combinatorics', destination: '/data-structures/counting-trees', permanent: true },
+      { source: '/algorithms/probabilistic-structures', destination: '/data-structures/probabilistic-structures', permanent: true },
+      { source: '/algorithms/amortized-analysis', destination: '/data-structures/dynamic-arrays', permanent: true },
+      { source: '/algorithms/union-find', destination: '/data-structures/union-find', permanent: true },
+      { source: '/algorithms/advanced-trees', destination: '/data-structures/balanced-trees', permanent: true },
       // The knot lessons that Topology used to hold now live in the Knot Theory module.
       { source: '/topology/knot-basics', destination: '/knot-theory/what-is-a-knot', permanent: true },
       { source: '/topology/basic-invariants', destination: '/knot-theory/colourings', permanent: true },

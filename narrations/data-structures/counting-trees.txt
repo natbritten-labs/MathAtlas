@@ -1,0 +1,9 @@
+Give a computer the same keys in different orders, and it may build different search trees. How many shapes are possible? And which ones are likely?
+
+The first demo draws them all. One node makes one shape. Two nodes make two, then five, then fourteen, then forty-two. These are the Catalan numbers, and they turn up in all sorts of places. Pick a shape, and it is redrawn in pink. Beside it, in yellow, is the same shape as a row of brackets, and as a mountain path, going up for each opening bracket and down for each closing one. The path never dips below the ground. Every tree gives one such path, and every path gives one tree.
+
+But the shapes are not equally likely. In the second demo, type an order for the keys and see what it builds. The cyan bars show the share of all the orders that lead to each shape, and the yellow dots come from thousands of random orders. Bushy trees have tall bars, because their two sides can be filled in many different sequences. A tree that is one long line can be made in only one way.
+
+The third demo follows the height as trees get bigger. The cyan curve is the exact chance of each height when the keys arrive in random order. It is narrow, and it stays low. The violet curve is what you would get by choosing fairly from the list of all shapes, and those trees are much taller. So chance is kinder than the list of possibilities suggests.
+
+There is even an exact formula for the depth of a typical key. It comes to about one point four times the best possible. Shuffle your data first, and an ordinary search tree will almost surely serve you well.

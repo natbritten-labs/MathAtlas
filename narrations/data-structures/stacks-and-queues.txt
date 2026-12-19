@@ -1,0 +1,7 @@
+A stack and a queue both hold items that are waiting. The difference is who goes next. In a stack it is the newest arrival, like the top plate of a pile. In a queue it is the oldest, like the front of a line. Both are deliberately limited, and the limits make them fast and easy to reason about.
+
+Brackets show why stacks matter. Whichever bracket was opened last has to be closed first. In the first demo, step through a line of code. Each opening bracket goes onto the stack in cyan. Each closing bracket must match the one on top, and the pair turns green. Try the crossed example, and the mismatch is caught in red as soon as it happens. Function calls work the same way. Each call is placed on a stack, and the last one called is the first to return.
+
+A queue in an ordinary array has a problem. Take the first item away, and everything behind it has to shuffle forward. The second demo avoids that by bending the array into a ring. The items stay where they are, and the ends move. Violet marks the front item, and green marks the slot just used. Add and remove for a while, and watch both ends run past the last slot and come round to the first. Because it can add and remove at either end, this is also a double-ended queue.
+
+The last demo is the undo button. Every edit puts the old text on the undo stack, in cyan. Undo moves back, and places what you undid on a second stack, in violet, ready for redo. Now undo a few steps and type something new. The redo stack empties. The future you abandoned no longer follows from the text you have, so the editor forgets it.

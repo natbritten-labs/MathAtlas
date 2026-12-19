@@ -459,6 +459,23 @@ export function AlgorithmsIcon({ className = '', size = 32 }: IconProps) {
   );
 }
 
+/**
+ * Data Structures - a small search tree above the array that stores it
+ */
+export function DataStructuresIcon({ className = '', size = 32 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <path d="M16 7 L9 15 M16 7 L23 15" className="stroke-cyan-400" strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="16" cy="6.5" r="3.5" className="fill-cyan-400" />
+      <circle cx="9" cy="15" r="3" className="fill-cyan-500" />
+      <circle cx="23" cy="15" r="3" className="fill-cyan-500" />
+      <rect x="3.5" y="22" width="25" height="6.5" rx="1.2" className="stroke-cyan-300" strokeWidth="1.4" />
+      <path d="M9.75 22 V28.5 M16 22 V28.5 M22.25 22 V28.5" className="stroke-cyan-300" strokeWidth="1.4" />
+      <rect x="11" y="23.5" width="3.75" height="3.5" rx="0.5" className="fill-cyan-400" />
+    </svg>
+  );
+}
+
 export function QuantumIcon({ className = '', size = 32 }: IconProps) {
   return (
     <svg
@@ -3169,6 +3186,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'real-analysis': RealAnalysisIcon,
   'number-theory': NumberTheoryIcon,
   'algorithms': AlgorithmsIcon,
+  'data-structures': DataStructuresIcon,
   'differential-geometry': DifferentialGeometryIcon,
   'fourier': FourierIcon,
   'fractals': FractalsIcon,

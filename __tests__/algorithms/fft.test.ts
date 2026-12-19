@@ -38,7 +38,7 @@ import {
   generateKernel,
   multiplyNTT,
   modPow,
-} from '@/lib/algorithms';
+} from '@/lib/algorithms/fft';
 
 describe('Complex Number Operations', () => {
   it('creates complex numbers', () => {
