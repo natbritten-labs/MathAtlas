@@ -39,7 +39,7 @@ export interface AbSim {
   time: number;
 }
 
-export const AB_STEP = 0.35;
+const AB_STEP = 0.35;
 
 /** Is this site solid wall? */
 export function isWall(c: AbConfig, x: number, y: number): boolean {
@@ -48,7 +48,7 @@ export function isWall(c: AbConfig, x: number, y: number): boolean {
   return d < c.block || d >= c.block + c.slit;
 }
 
-export function screenColumn(c: AbConfig): number {
+function screenColumn(c: AbConfig): number {
   return c.nx - 26;
 }
 
@@ -163,10 +163,4 @@ export function totalProbability(sim: AbSim): number {
 /** Time steps for the packet to cross the box and land on the screen. */
 export function abSteps(c: AbConfig): number {
   return Math.ceil((1.25 * c.nx) / (2 * Math.sin(c.wavenumber)) / AB_STEP);
-}
-
-/** The height of the centre of the pattern's main band, from its first Fourier mode at the fringe spacing. */
-export function fringeSpacing(c: AbConfig): number {
-  const slitDistance = 2 * c.block + c.slit;
-  return ((2 * Math.PI) / c.wavenumber) * ((screenColumn(c) - c.wall - 2) / slitDistance);
 }

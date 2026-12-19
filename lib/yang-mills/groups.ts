@@ -83,7 +83,7 @@ export function positiveRoots(cartan: number[][]): number[][] {
 }
 
 /** Determinant by fraction-free elimination; exact for the small integer matrices used here. */
-export function determinant(m: number[][]): number {
+function determinant(m: number[][]): number {
   const a = m.map((r) => r.slice());
   const n = a.length;
   let sign = 1;
@@ -136,7 +136,7 @@ export interface GroupFacts {
   b0: number;
 }
 
-export function groupName(family: Family, rank: number): string {
+function groupName(family: Family, rank: number): string {
   if (family === 'A') return `SU(${rank + 1})`;
   if (family === 'B') return `Spin(${2 * rank + 1})`;
   if (family === 'C') return `Sp(${rank})`;

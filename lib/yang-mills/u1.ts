@@ -28,7 +28,7 @@ export const CUBE_FACES: readonly CubeFace[] = [
 ];
 
 /** The sum of link angles round a face, not reduced. */
-export function faceAngle(edges: readonly number[], face: CubeFace): number {
+function faceAngle(edges: readonly number[], face: CubeFace): number {
   let sum = 0;
   for (let i = 0; i < 4; i++) {
     const a = face.corners[i];

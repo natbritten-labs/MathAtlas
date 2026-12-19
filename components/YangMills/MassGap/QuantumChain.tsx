@@ -59,7 +59,7 @@ export function QuantumChain() {
             <><strong>Two vacua.</strong> The orange curve sinks to zero, but not because of a light particle. “All up” and “all down” are both ground states here. Above the pair, the blue curve keeps a gap of {infinite.toFixed(2)}.</>
           )}
         </DemoCallout>
-        <DemoNote>H = −Σ Z_i Z_(i+1) − h Σ X_i on a ring. Pierre Pfeuty solved it exactly in 1970. Up to ten sites the energy is also found directly from the full matrix by Lanczos iteration.</DemoNote>
+        <DemoNote>H = −Σ Z<sub>i</sub>Z<sub>i+1</sub> − h Σ X<sub>i</sub> on a ring. Pierre Pfeuty solved it exactly in 1970. Up to ten sites the energy is also found directly from the full matrix by Lanczos iteration.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

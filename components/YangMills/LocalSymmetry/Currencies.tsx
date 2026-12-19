@@ -53,7 +53,7 @@ export function Currencies() {
                 const f = diagonal ? 0.3 : 0.5;
                 const mx = x1 + (x2 - x1) * f;
                 const my = y1 + (y2 - y1) * f;
-                const text = `1 ${COINS[t.from]} = ${show(t.rate)} ${COINS[t.to]}`.replace('^-', '⁻').replace(/\^(\d)/, (_, d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]);
+                const text = `1 ${COINS[t.from]} = ${show(t.rate)} ${COINS[t.to]}`;
                 return (
                   <g key={k}>
                     <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={onRoute ? C.gauge : C.faint} strokeWidth={onRoute ? 3 : 2} />

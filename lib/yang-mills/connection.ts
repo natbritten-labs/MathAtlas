@@ -106,7 +106,7 @@ const axAt = (c: Su2Connection, p: Point): Vec3 => add(c.ax, scale(c.axY, p.y));
 const ayAt = (c: Su2Connection, p: Point): Vec3 => add(c.ay, scale(c.ayX, p.x));
 
 /** Parallel transport along a straight segment: dψ/ds = −A ψ, by the midpoint exponential. */
-export function transport(c: Su2Connection, p: Point, q: Point, steps = 24): Su2 {
+function transport(c: Su2Connection, p: Point, q: Point, steps = 24): Su2 {
   let u = IDENTITY;
   const dx = (q.x - p.x) / steps;
   const dy = (q.y - p.y) / steps;
@@ -118,7 +118,7 @@ export function transport(c: Su2Connection, p: Point, q: Point, steps = 24): Su2
 }
 
 /** Transport anticlockwise round the square of side ε with lower-left corner p. */
-export function squareHolonomy(c: Su2Connection, p: Point, eps: number): Su2 {
+function squareHolonomy(c: Su2Connection, p: Point, eps: number): Su2 {
   const corners = [p, { x: p.x + eps, y: p.y }, { x: p.x + eps, y: p.y + eps }, { x: p.x, y: p.y + eps }];
   let u: Su2 = IDENTITY;
   for (let i = 0; i < 4; i++) u = mul(transport(c, corners[i], corners[(i + 1) % 4]), u);

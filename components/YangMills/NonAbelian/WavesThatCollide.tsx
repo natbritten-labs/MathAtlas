@@ -93,7 +93,7 @@ export function WavesThatCollide() {
           )}
         </DemoCallout>
         <DemoNote>
-          An exact reduction of the SU(2) equations to two fields on a line: A_y = u(x, t) along colour 1 and A_z = v(x, t) along colour 2, with u_tt = u_xx − g²uv² and v_tt = v_xx − g²vu². This is classical, so it says nothing yet about a mass gap.
+          An exact reduction of the SU(2) equations to two fields on a line: A<sub>y</sub> = u(x, t) along colour 1 and A<sub>z</sub> = v(x, t) along colour 2, with u<sub>tt</sub> = u<sub>xx</sub> − g²uv² and v<sub>tt</sub> = v<sub>xx</sub> − g²vu². This is classical, so it says nothing yet about a mass gap.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

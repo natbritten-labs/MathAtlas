@@ -98,7 +98,7 @@ export function ColourTransport() {
         </div>
         <DemoCallout>
           {generatorsCommute ? (
-            <><strong>λ_{first + 1} and λ_{second + 1} commute.</strong> The order makes no difference, and these two fields behave like two separate kinds of light. SU(3) has only two independent generators that commute with each other.</>
+            <><strong>λ<sub>{first + 1}</sub> and λ<sub>{second + 1}</sub> commute.</strong> The order makes no difference, and these two fields behave like two separate kinds of light. SU(3) has only two independent generators that commute with each other.</>
           ) : gap < 1e-9 ? (
             <><strong>These particular matrices commute.</strong> At this strength one of them is a multiple of the identity on what matters. Move either slider.</>
           ) : seen < 0.005 ? (

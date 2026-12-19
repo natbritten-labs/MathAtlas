@@ -117,7 +117,7 @@ export function wrapAngle(a: number): number {
 
 // --- 3. Gauging links away on a grid ----------------------------------------------------------------
 
-export interface GridLink {
+interface GridLink {
   a: number;
   b: number;
   angle: number;

@@ -532,7 +532,7 @@ export function u1RandomGauge(sim: U1Sim): void {
 
 export type ScanGroup = 'SU(2)' | 'U(1)';
 
-export interface TensionPoint {
+interface TensionPoint {
   beta: number;
   plaquette: Estimate;
   /** The Creutz ratio χ(2, 2), an estimate of the force at two lattice spacings. */

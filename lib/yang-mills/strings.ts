@@ -16,21 +16,21 @@ export function raisedArea(raised: readonly boolean[], R: number, T: number): nu
 }
 
 /** ħc in GeV·fm, and the string tension in GeV/fm for the usual convention √σ = 440 MeV. */
-export const HBAR_C = 0.197327;
+const HBAR_C = 0.197327;
 export const STRING_TENSION = 0.44 ** 2 / HBAR_C;
 /** One GeV/fm in newtons. */
 export const GEV_PER_FM_IN_NEWTONS = 1.602177e-10 / 1e-15;
 
 /** Distance at which the string between heavy quarks breaks when light quarks exist, in fm (Bali et al., 2005). */
-export const BREAKING_DISTANCE = 1.25;
+const BREAKING_DISTANCE = 1.25;
 
 export type ChargePair = 'electric' | 'heavy' | 'light' | 'adjoint';
 
 /** The Cornell form −(π/12)ħc/R + σR, with Lüscher's coefficient for the string's zero-point energy. */
-export const stringEnergy = (r: number): number => (-Math.PI / 12) * (HBAR_C / r) + STRING_TENSION * r;
+const stringEnergy = (r: number): number => (-Math.PI / 12) * (HBAR_C / r) + STRING_TENSION * r;
 
 /** SU(2) Casimir ratio j(j + 1)/(3/4) for the triplet: the string between gluon charges starts 8/3 as strong. */
-export const ADJOINT_RATIO = 8 / 3;
+const ADJOINT_RATIO = 8 / 3;
 
 /**
  * Energy in GeV of two static charges a distance r (fm) apart, up to a constant. Strings to charges

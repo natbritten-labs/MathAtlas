@@ -114,7 +114,7 @@ export function TileTheLoop() {
         </div>
         <DemoCallout>
           {bumps > 0 ? (
-            <><strong>Your surface has {area - R * T} more tiles than the flat one,</strong> so its weight is smaller by u^{area - R * T} = {power(u ** (area - R * T))}. The strong-coupling expansion adds up all such surfaces. At small β the flat one wins easily.</>
+            <><strong>Your surface has {area - R * T} more tiles than the flat one,</strong> so its weight is smaller by u<sup>{area - R * T}</sup> = {power(u ** (area - R * T))}. The strong-coupling expansion adds up all such surfaces. At small β the flat one wins easily.</>
           ) : beta <= 1.4 ? (
             <><strong>At strong coupling the loop pays by the tile.</strong> Each unit of area costs a factor u = {u.toFixed(3)}, so the logarithm is a straight line in the area. That is confinement, with tension −ln u = {(-Math.log(u)).toFixed(2)}.</>
           ) : (

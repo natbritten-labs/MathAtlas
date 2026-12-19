@@ -27,7 +27,7 @@ export function wellPotential(w: Well, x: number): number {
 }
 
 /** H = −½ d²/dx² + V on a grid with walls at the ends, as a tridiagonal matrix. */
-export function hamiltonian(w: Well): { diag: number[]; off: number } {
+function hamiltonian(w: Well): { diag: number[]; off: number } {
   const k = 1 / (step * step);
   return { diag: Array.from({ length: GRID.n }, (_, i) => k + wellPotential(w, gridX(i))), off: -k / 2 };
 }
@@ -153,7 +153,7 @@ export const CANDIDATES: readonly CandidateInfo[] = [
  * The matrix G(τᵢ + τⱼ) on times τᵢ = i·δ. Reflection positivity says it has no negative
  * eigenvalue: each is the squared length of a state ∫f(τ)φ(τ)Ω built from fields at positive times.
  */
-export function reflectionMatrix(g: (tau: number) => number, size = 6, delta = 0.35): number[][] {
+function reflectionMatrix(g: (tau: number) => number, size = 6, delta = 0.35): number[][] {
   return Array.from({ length: size }, (_, i) => Array.from({ length: size }, (_, j) => g((i + j) * delta)));
 }
 

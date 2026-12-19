@@ -157,7 +157,7 @@ export function Chart({
 }
 
 /** Colour key under a drawing, as text that wraps on a phone. */
-export function Legend({ items }: { items: readonly { color: string; name: React.ReactNode; dashed?: boolean; dot?: boolean }[] }) {
+function Legend({ items }: { items: readonly { color: string; name: React.ReactNode; dashed?: boolean; dot?: boolean }[] }) {
   if (!items.length) return null;
   return (
     <ul className="flex flex-wrap gap-x-4 gap-y-1 px-4 py-2 text-xs text-slate-300" style={{ background: C.background }}>

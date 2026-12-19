@@ -5,7 +5,7 @@
 
 export type Mat3 = Float64Array;
 
-export const zero3 = (): Mat3 => new Float64Array(18);
+const zero3 = (): Mat3 => new Float64Array(18);
 
 export function identity3(): Mat3 {
   const m = zero3();
@@ -32,7 +32,7 @@ export function mul3(a: Mat3, b: Mat3): Mat3 {
   return out;
 }
 
-export function combine3(a: Mat3, b: Mat3, x: number, y: number): Mat3 {
+function combine3(a: Mat3, b: Mat3, x: number, y: number): Mat3 {
   const out = zero3();
   for (let i = 0; i < 18; i++) out[i] = x * a[i] + y * b[i];
   return out;
@@ -83,7 +83,7 @@ export const GELL_MANN: readonly Mat3[] = (() => {
 })();
 
 /** Matrix exponential by scaling and squaring of the Taylor series. */
-export function expm3(a: Mat3): Mat3 {
+function expm3(a: Mat3): Mat3 {
   let size = 0;
   for (let i = 0; i < 18; i++) size = Math.max(size, Math.abs(a[i]));
   const squarings = size > 0.1 ? Math.ceil(Math.log2(size / 0.1)) : 0;
@@ -132,7 +132,7 @@ const commutator3 = (a: Mat3, b: Mat3): Mat3 => combine3(mul3(a, b), mul3(b, a),
  * f_abc from [λ_a/2, λ_b/2] = i f_abc λ_c/2, so f_abc = −(i/4) Tr([λ_a, λ_b] λ_c). Indices run
  * from 0.
  */
-export function structureConstant(a: number, b: number, c: number): number {
+function structureConstant(a: number, b: number, c: number): number {
   const t = trace3(mul3(commutator3(GELL_MANN[a], GELL_MANN[b]), GELL_MANN[c]));
   const f = t[1] / 4;
   return Math.abs(f) < 1e-14 ? 0 : f;

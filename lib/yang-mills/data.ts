@@ -81,7 +81,7 @@ export const GLUEBALLS_BY_N: readonly { n: number; masses: Partial<Record<Channe
 /** The paper's own extrapolations to infinitely many colours, [AT21]. */
 export const GLUEBALLS_LARGE_N: Partial<Record<Channel, Measured>> = { '0++': [3.072, 0.014], '2++': [4.599, 0.014], '0-+': [4.711, 0.026] };
 
-export interface SpectrumState {
+interface SpectrumState {
   /** Spin J, parity P and charge conjugation C. */
   j: number;
   pc: '++' | '-+' | '+-' | '--';

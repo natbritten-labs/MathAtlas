@@ -98,7 +98,7 @@ export function chainCorrelation(model: ChainModel, spins: Float64Array, maxR: n
 // --- 2. The quantum Ising chain ------------------------------------------------------------------------
 
 /** H|s⟩ for H = −Σ Z_iZ_{i+1} − h Σ X_i on a ring of n spins. */
-export function isingApply(n: number, h: number, v: Float64Array, out: Float64Array): void {
+function isingApply(n: number, h: number, v: Float64Array, out: Float64Array): void {
   const size = 1 << n;
   for (let s = 0; s < size; s++) {
     let bonds = 0;
@@ -216,7 +216,7 @@ export function makeDrivenChain(n: number, mass: number, omega: number): DrivenC
   return { n, mass, omega, u: new Float64Array(n), v: new Float64Array(n), time: 0, envelope: new Float64Array(n) };
 }
 
-export const DRIVE_STEP = 0.05;
+const DRIVE_STEP = 0.05;
 
 /** Leapfrog for ü = u_{i+1} − 2u_i + u_{i−1} − m²u_i − damping, with u₀ held to sin ωt. */
 export function stepDrivenChain(s: DrivenChain): void {

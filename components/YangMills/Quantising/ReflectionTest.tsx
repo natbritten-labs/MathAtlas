@@ -71,7 +71,7 @@ export function ReflectionTest() {
           )}
         </DemoCallout>
         <DemoNote>
-          The test builds the matrix G(τ_i + τ_j) for six times and finds its lowest eigenvalue. Passing at six times is necessary, not sufficient: the axiom demands it for every set of times and for all the fields together.
+          The test builds the matrix G(τ<sub>i</sub> + τ<sub>j</sub>) for six times and finds its lowest eigenvalue. Passing at six times is necessary, not sufficient: the axiom demands it for every set of times and for all the fields together.
         </DemoNote>
       </DemoControls>
     </DemoFrame>
