@@ -15,8 +15,8 @@ export function DividendModelDemo() {
   const [d, setD] = useState(2);
   const [r, setR] = useState(0.07);
   const [g, setG] = useState(0.04);
-  const finite = r > g;
   const value = gordonValue(d, r, g);
+  const finite = Number.isFinite(value);
   const flows = dividendValues(d, r, g, YEARS);
   const cap = finite ? Math.max(value * 2.2, gordonValue(d, r, 0) * 3) : gordonValue(d, r, 0) * 8;
   const within = (n: number) => flows.slice(0, n).reduce((a, b) => a + b, 0) / value;
@@ -62,10 +62,10 @@ export function DividendModelDemo() {
         </StatRow>
         <DemoCallout>
           {!finite ? (
-            <>If dividends grow as fast as you discount them, each is worth as much today as the last and the sum has no limit. No company outgrows the economy for ever, so treat this as a sign that the assumption is wrong, not that the share is priceless.</>
+            <>If dividends grow as fast as you discount them, each is worth at least as much today as the last and the sum has no limit. No company outgrows the economy for ever, so treat this as a sign that the assumption is wrong, not that the share is priceless.</>
           ) : r - g < 0.015 ? (
             <>
-              The gap r − g is only {pct(r - g, 2)}, so the value is {(value / d).toFixed(0)} dividends and hangs almost entirely on payments decades away. One more quarter-point of growth would add {cell(0, 0.0025) < Infinity ? pct(cell(0, 0.0025) / value - 1, 0) : 'an unlimited amount'}.
+              The gap r − g is only {pct(r - g, 2)}, so the value is {(value / d).toFixed(0)} dividends, and only {pct(within(20), 0)} of it comes from the first twenty. One more quarter-point of growth would add {cell(0, 0.0025) < Infinity ? pct(cell(0, 0.0025) / value - 1, 0) : 'an unlimited amount'}.
             </>
           ) : (
             <>

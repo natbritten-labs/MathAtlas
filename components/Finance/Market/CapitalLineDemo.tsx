@@ -21,7 +21,9 @@ export function CapitalLineDemo() {
   const t = tangency(FRONTIER, rf);
   const slope = (t.mean - rf) / t.sd;
   const mine = { sd: risky * t.sd, mean: rf + risky * (t.mean - rf) };
-  const xMax = 0.2;
+  // Room for the point at 200%, whichever portfolio the line touches.
+  const xMax = Math.max(0.2, 2 * t.sd * 1.08);
+  const yMax = Math.max(0.14, (rf + 2 * (t.mean - rf)) * 1.08);
   // The frontier portfolio with the same risk, for comparison.
   const upper = FRONTIER.filter((p) => p.mean >= FRONTIER.reduce((a, b) => (b.sd < a.sd ? b : a)).mean);
   const same = upper.reduce((a, b) => (Math.abs(b.sd - mine.sd) < Math.abs(a.sd - mine.sd) ? b : a));
@@ -32,7 +34,7 @@ export function CapitalLineDemo() {
       <Plot
         label={`Safe rate ${pct(rf, 1)}. The line touches the frontier at a portfolio with return ${pct(t.mean, 1)} and risk ${pct(t.sd, 1)}. With ${pct(risky, 0)} in it, you expect ${pct(mine.mean, 1)} at a risk of ${pct(mine.sd, 1)}.`}
         x={[0, xMax]}
-        y={[0, 0.14]}
+        y={[0, yMax]}
         height={330}
         xLabel="Risk (standard deviation of a year’s return)"
         yLabel="Expected return a year"
@@ -78,7 +80,7 @@ export function CapitalLineDemo() {
             <>
               {pct(risky, 0)} in the tangency portfolio and {pct(1 - risky, 0)} safe.{' '}
               {gain !== null && gain > 0.0005 ? `At the same risk, the best mix of funds alone would be expected to return ${pct(gain, 1)} less. ` : ''}
-              However cautious or bold you are, the risky part of your money has the same make-up. Only the amount changes.
+              In this model the cautious and the bold hold the same risky portfolio. Only the amount changes.
             </>
           )}
         </DemoCallout>

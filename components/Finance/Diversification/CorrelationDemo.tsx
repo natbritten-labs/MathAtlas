@@ -87,7 +87,7 @@ export function CorrelationDemo() {
           ) : now < -0.1 ? (
             <>Stocks and bonds tended to move in opposite directions in this window, so bonds softened the bad months. Plans built on that assumption had a hard time in 2022.</>
           ) : (
-            <>Almost no correlation in this window: knowing one told you little about the other. Drag along the line to find when that changed.</>
+            <>Little correlation in this window: knowing one month’s return on stocks told you little about bonds. Drag along the line to find when that changed.</>
           )}
         </DemoCallout>
         <OptionGroup

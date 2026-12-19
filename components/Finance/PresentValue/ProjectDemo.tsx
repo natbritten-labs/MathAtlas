@@ -21,6 +21,7 @@ export function ProjectDemo() {
   const [flows, setFlows] = useState(PRESETS[0].flows);
   const [rate, setRate] = useState(PRESETS[0].rate);
   const value = npv(rate, flows);
+  const plain = flows.reduce((a, b) => a + b, 0);
   const roots = internalRates(flows, -0.5, 3);
   const shown = roots.filter((r) => r >= 0 && r <= MAX_RATE);
   const curve = sample((r) => npv(r, flows), 0, MAX_RATE, 200);
@@ -66,26 +67,28 @@ export function ProjectDemo() {
       <DemoControls>
         <StatRow>
           <DemoStat value={money(value)} label={`net present value at ${pct(rate, 1)}`} tone={value >= 0 ? 'emerald' : 'rose'} />
-          <DemoStat value={money(flows.reduce((a, b) => a + b, 0))} label="plain sum, ignoring time" />
+          <DemoStat value={money(plain)} label="plain sum, ignoring time" />
           <DemoStat value={roots.length ? roots.map((r) => pct(r, 1)).join(', ') : 'none'} label={roots.length > 1 ? 'internal rates of return' : 'internal rate of return'} tone="orange" />
           <DemoStat value={signChanges} label="changes of sign in the cash flows" />
         </StatRow>
         <DemoCallout>
-          {roots.length > 1 ? (
+          {flows.every((f) => f === 0) ? (
+            <>There are no cash flows, so the value is zero at every rate. Enter some amounts or pick an example.</>
+          ) : roots.length > 1 ? (
             <>
               These cash flows have {roots.length} internal rates of return, {roots.map((r) => pct(r, 1)).join(' and ')}, so “the” rate of return means nothing. The net present value still gives one clear answer at each
               discount rate: {money(value)} at {pct(rate, 1)}.
             </>
           ) : roots.length === 0 ? (
-            <>No discount rate makes this worth exactly zero, so it has no internal rate of return. Its net present value at {pct(rate, 1)} is {money(value)}.</>
+            <>No discount rate between −50% and 300% makes this worth zero, so no internal rate of return was found. Its net present value at {pct(rate, 1)} is {money(value)}.</>
           ) : value >= 0 ? (
             <>
-              At {pct(rate, 1)} the project is worth {money(value)} more than it costs. {flows[0] < 0 ? 'It stops being worthwhile' : 'This one starts with money coming in, so its value rises with the rate, and it crosses zero'} at {pct(roots[0], 1)}, its
-              internal rate of return.
+              At {pct(rate, 1)} the money coming in is worth {money(value)} more today than the money going out. The value crosses zero at {pct(roots[0], 1)}, the internal rate of return
+              {npv(roots[0] + 0.01, flows) > 0 ? ', and is higher at rates above it, as a loan is for the borrower' : ''}.
             </>
           ) : (
             <>
-              At {pct(rate, 1)} this loses {money(-value)} in today’s money, even though the plain sum is {money(flows.reduce((a, b) => a + b, 0))}. It breaks even at {pct(roots[0], 1)}, its internal rate of return.
+              At {pct(rate, 1)} this loses {money(-value)} in today’s money{plain > 0 ? `, even though the plain sum is ${money(plain)}` : ''}. It breaks even at {pct(roots[0], 1)}, its internal rate of return.
             </>
           )}
         </DemoCallout>

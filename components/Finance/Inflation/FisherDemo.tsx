@@ -46,11 +46,14 @@ export function FisherDemo() {
           <DemoStat value={pct(nominalRate(0.02, inflation), 2)} label="interest needed to earn 2% real" />
         </StatRow>
         <DemoCallout>
-          {Math.abs(real) < 0.00005 ? (
+          {nominal === 0 && inflation === 0 ? (
+            <>No interest and no inflation: the same dollars buy the same things.</>
+          ) : Math.abs(real) < 0.00005 ? (
             <>Interest and inflation cancel. You have more dollars and they buy exactly what you started with.</>
           ) : real < 0 ? (
             <>
-              $100 becomes ${(100 * (1 + nominal)).toFixed(2)}, but what cost $100 now costs ${(100 * (1 + inflation)).toFixed(2)}. You can buy {pct(-real, 1)} less than before. The account shows a gain and you are poorer.
+              {nominal > 0 ? `$100 becomes $${(100 * (1 + nominal)).toFixed(2)}` : '$100 stays $100'}, but what cost $100 now costs ${(100 * (1 + inflation)).toFixed(2)}. You can buy {pct(-real, 1)} less than before, though the account
+              {nominal > 0 ? ' shows a gain' : ' shows no loss'}.
             </>
           ) : (
             <>

@@ -73,12 +73,14 @@ export function PriceYieldDemo() {
             </>
           ) : (
             <>
-              The yield went {to > from ? 'up' : 'down'} by {(Math.abs(to - from) * 100).toFixed(2)} points and the price {to > from ? 'fell' : 'rose'} {pct(Math.abs(actual), 1)}. The estimate says {pct(Math.abs(guess), 1)}.{' '}
+              The yield went {to > from ? 'up' : 'down'} by {(Math.abs(to - from) * 100).toFixed(2)} points and the price {to > from ? 'fell' : 'rose'} {pct(Math.abs(actual), 1)}. The estimate says {guess > 0 ? 'a rise' : 'a fall'} of {pct(Math.abs(guess), 1)}.{' '}
               {Math.abs(actual - guess) < 0.002
                 ? 'For a move this small they agree.'
                 : estimate === 'line'
                   ? 'The straight line always promises a price below the real one, because the curve bends upwards.'
-                  : 'Adding the bend gets much closer, though it still drifts off for large moves.'}
+                  : Math.abs(actual - guess) < Math.abs(actual - estimatedChange(bond, from, to - from, false))
+                    ? 'Adding the bend gets closer, though it still drifts off for large moves.'
+                    : 'For a move this large, adding the bend overshoots and does worse than the straight line.'}
             </>
           )}
         </DemoCallout>

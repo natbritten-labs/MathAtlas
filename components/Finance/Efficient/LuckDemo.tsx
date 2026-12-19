@@ -65,7 +65,7 @@ export function LuckDemo() {
         <DemoCallout>
           {stars > 0 ? (
             <>
-              {stars === 1 ? 'One manager has' : `${stars} managers have`} beaten the market {years} years running, and none of them has any skill. Each tossed a coin. A perfect record means little until you know how many people were playing.
+              {stars === 1 ? 'One manager has' : `${stars.toLocaleString('en-US')} managers have`} beaten the market {years} years running, without any skill. Everyone here tossed a coin. A perfect record means little until you know how many people were playing.
             </>
           ) : (
             <>

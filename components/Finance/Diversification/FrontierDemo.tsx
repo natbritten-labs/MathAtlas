@@ -81,7 +81,9 @@ export function FrontierDemo() {
           ))}
         </div>
         <DemoCallout>
-          {gap < 0.0015 ? (
+          {gap < 0.0015 && mine.mean < least.mean - 0.0005 ? (
+            <>Nothing else gives this return for less risk, yet your mix is on the dashed lower edge: the least risky mix of all is expected to return more.</>
+          ) : gap < 0.0015 ? (
             <>Your mix is on the frontier. With these inputs, nothing else gives the same return for less risk.</>
           ) : (
             <>

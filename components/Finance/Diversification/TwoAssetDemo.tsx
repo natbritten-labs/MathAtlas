@@ -56,7 +56,9 @@ export function TwoAssetDemo() {
           <DemoStat value={`${pct(best, 0)} A`} label="mix with the least risk (hollow dot)" tone="amber" />
         </StatRow>
         <DemoCallout>
-          {rho > 0.995 ? (
+          {w === 0 || w === 1 ? (
+            <>Everything is in {w === 1 ? 'A' : 'B'}, so nothing is spread. Move the share to follow the curve between the two.</>
+          ) : rho > 0.995 ? (
             <>At a correlation of 1 the two always move together, so mixing them only averages their risks. The curve is a straight line.</>
           ) : low.sd < 0.0005 ? (
             <>With a correlation of −1 the two cancel. At {pct(best, 1)} in A the risk disappears altogether, and you would still expect {pct(low.mean, 1)} a year. Pairs like this are very hard to find in practice.</>

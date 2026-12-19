@@ -33,7 +33,7 @@ export function OneStepDemo() {
   return (
     <DemoFrame>
       <Plot
-        label={`The share goes from ${money(SPOT)} to ${n(SPOT * u)} or ${n(SPOT * d)}. The ${kind} pays ${n(pu)} or ${n(pd)} and is worth ${n(price)} today.`}
+        label={`The share goes from ${money(SPOT)} to ${n(SPOT * u)} or ${n(SPOT * d)}. The ${kind} pays ${n(pu)} or ${n(pd)} ${ok ? `and is worth ${n(price)} today` : 'and has no fair price at this interest rate'}.`}
         x={[-0.35, 1.5]}
         y={[40, 165]}
         height={250}
@@ -58,7 +58,7 @@ export function OneStepDemo() {
               {money(SPOT)}
             </text>
             <text x={sx(0)} y={sy(SPOT) + 22} textAnchor="middle" fill={FIN.option}>
-              {kind} {n(price)}
+              {kind} {ok ? n(price) : '?'}
             </text>
             {[
               [SPOT * u, pu],
@@ -117,8 +117,9 @@ export function OneStepDemo() {
             <>This {kind} pays nothing either way, so it is worth nothing.</>
           ) : (
             <>
-              The copy costs {n(price)} and pays exactly what the {kind} pays, up or down. So the {kind} must cost {n(price)} too. You think the share will rise with probability {pct(chance, 0)}? That would suggest {n(guess)}, but anyone paying{' '}
-              {Math.abs(guess - price) < 0.005 ? 'any other price' : 'that'} hands a sure profit to someone who builds the copy. Move the probability: the price doesn’t react.
+              The copy costs {n(price)} and pays exactly what the {kind} pays, up or down. So the {kind} must cost {n(price)} too. You think the share will rise with probability {pct(chance, 0)}? {Math.abs(guess - price) < 0.005
+                ? `That gives ${n(guess)} as well, but only by coincidence.`
+                : `That would suggest ${n(guess)}, but anyone ${guess > price ? 'buying' : 'selling'} at that price hands a sure profit to whoever takes the other side and trades the copy against it.`}{' '} Move the probability: the price doesn’t react.
             </>
           )}
         </DemoCallout>

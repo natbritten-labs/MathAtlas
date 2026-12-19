@@ -28,6 +28,7 @@ export function ParityDemo() {
   const { callSide, putSide, gap } = parityGap(call, put, SPOT, strike, rate, YEARS);
   const pv = strike * Math.exp(-rate * YEARS);
   const matched = Math.abs(gap) < 0.06;
+  const parityPut = Math.round((put + gap) * 10) / 10;
   const c = payoff('call', end, strike);
   const p = payoff('put', end, strike);
   const xs = [LO, strike, HI];
@@ -115,14 +116,15 @@ export function ParityDemo() {
         </div>
         <ControlGrid>
           <LabeledSlider label="Price of the call" value={call} displayValue={money(call, 2)} min={0} max={50} step={0.1} onValueChange={(v) => setCall(+v.toFixed(1))} tone="orange" />
-          <LabeledSlider label="Price of the put" value={put} displayValue={money(put, 2)} min={0} max={50} step={0.1} onValueChange={(v) => setPut(+v.toFixed(1))} tone="fuchsia" />
+          <LabeledSlider label="Price of the put" value={put} displayValue={money(put, 2)} min={0} max={80} step={0.1} onValueChange={(v) => setPut(+v.toFixed(1))} tone="fuchsia" />
           <LabeledSlider label="Strike of both" value={strike} displayValue={money(strike)} min={70} max={130} step={5} onValueChange={setStrike} tone="amber" />
           <RateSlider label="Interest rate a year" value={rate} onValue={setRate} max={0.12} step={0.005} digits={1} tone="violet" />
           <LabeledSlider label="Share price at expiry" value={end} displayValue={money(end)} min={LO} max={HI} onValueChange={setEnd} />
         </ControlGrid>
-        <ActionButton onClick={() => setPut(Math.max(0, Math.round((put + gap) * 10) / 10))} disabled={matched}>
+        <ActionButton onClick={() => setPut(Math.max(0, parityPut))} disabled={matched || parityPut < 0}>
           Move the put to the price parity gives
         </ActionButton>
+        {parityPut < 0 && <p className="text-sm">No price of the put can restore parity here. The call costs less than the share minus the discounted strike, so the call itself is too cheap.</p>}
         <DemoNote>The share costs {money(SPOT)}, pays no dividend, and the options can only be used after exactly one year.</DemoNote>
       </DemoControls>
     </DemoFrame>

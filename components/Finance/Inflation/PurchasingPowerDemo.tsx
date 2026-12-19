@@ -59,17 +59,21 @@ export function PurchasingPowerDemo() {
         <DemoCallout>
           {years === 0 ? (
             <>Pick two different years. Drag along the chart to move the second one.</>
+          ) : worth === amount ? (
+            <>The index was the same in {from} and {to}, so {money(amount, 2)} bought the same in both years.</>
+          ) : to < from && worth > amount ? (
+            <>Going back in time, {money(amount, 2)} of {from} money matches {money(worth, 2)} in {to}. Prices fell {pct(1 - amount / worth, 0)} between {to} and {from}.</>
           ) : worth < amount ? (
             <>
               {to > from ? (
                 <>Prices fell between {from} and {to}, by {pct(1 - worth / amount, 0)}. Cash in a drawer gained buying power without earning a cent, and a debt fixed in dollars became harder to repay.</>
               ) : (
-                <>Going back in time, {money(amount, 2)} of {from} money matches {money(worth, 2)} in {to}: prices were {(amount / worth).toFixed(1)} times lower.</>
+                <>Going back in time, {money(amount, 2)} of {from} money matches {money(worth, 2)} in {to}. Prices rose {(amount / worth).toFixed(amount / worth < 2 ? 2 : 1)}-fold between {to} and {from}, an average of {pct(rate, 1)} a year.</>
               )}
             </>
           ) : (
             <>
-              Prices rose {(worth / amount).toFixed(worth / amount < 2 ? 2 : 1)}-fold {to > from ? `in ${plural(years, 'year')}` : `going back from ${from} to ${to}`}. That averages only {pct(rate, 1)} a year, because price rises compound just as interest does.
+              Prices rose {(worth / amount).toFixed(worth / amount < 2 ? 2 : 1)}-fold in {plural(years, 'year')}. That averages {pct(rate, 1)} a year{years > 1 ? ', because price rises compound just as interest does' : ''}.
             </>
           )}
         </DemoCallout>

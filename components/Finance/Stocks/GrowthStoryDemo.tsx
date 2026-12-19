@@ -24,6 +24,7 @@ export function GrowthStoryDemo() {
   const early = all[years - sooner];
   const top = all[Math.min(MAX_YEARS, years + 6)].total;
   const steady = all[0].total;
+  const cut = early.total / now.total - 1;
 
   return (
     <DemoFrame>
@@ -51,7 +52,7 @@ export function GrowthStoryDemo() {
           <DemoStat value={money(now.total, 2)} label={`value if the boom lasts ${plural(years, 'year')}`} />
           <DemoStat value={pct(now.late / now.total, 0)} label="of it comes after the boom" />
           <DemoStat value={money(steady, 2)} label="value with no boom at all" tone="amber" />
-          <DemoStat value={years > 0 ? `${early.total <= now.total ? '−' : '+'}${pct(Math.abs(early.total / now.total - 1), 0)}` : '–'} label={years > 0 ? `if it ends ${plural(sooner, 'year')} sooner` : 'no boom to cut short'} tone="rose" />
+          <DemoStat value={years === 0 ? '–' : Math.abs(cut) < 0.0005 ? 'no change' : `${cut < 0 ? '−' : '+'}${pct(Math.abs(cut), 1)}`} label={years > 0 ? `if it ends ${plural(sooner, 'year')} sooner` : 'no boom to cut short'} tone="rose" />
         </StatRow>
         <DemoCallout>
           {years === 0 ? (

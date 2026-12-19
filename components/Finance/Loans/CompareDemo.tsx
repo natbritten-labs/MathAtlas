@@ -105,7 +105,9 @@ export function CompareDemo() {
             <>
               Offer {cheap} costs {money(Math.abs(totals[0] - totals[1]))} less over its full term.{' '}
               {(cheap === 'A' ? a.payment > b.payment : b.payment > a.payment) ? (
-                <>In return it asks for {money(Math.abs(a.payment - b.payment))} more each month, because the loan is paid off faster.</>
+                <>In return it asks for {money(Math.abs(a.payment - b.payment))} more each month{(cheap === 'A' ? a.months < b.months : b.months < a.months) ? ', because the loan is paid off faster' : ''}.</>
+              ) : Math.abs(a.payment - b.payment) < 0.5 ? (
+                <>The monthly payments are the same.</>
               ) : (
                 <>It is also {money(Math.abs(a.payment - b.payment))} cheaper each month.</>
               )}

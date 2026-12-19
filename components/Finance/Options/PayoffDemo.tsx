@@ -28,13 +28,14 @@ export function PayoffDemo() {
   const net = xs.map((s) => [s, sign * (payoff(kind, s, strike) - premium)] as [number, number]);
   const clamp = (v: number) => Math.max(LO, Math.min(HI, Math.round(v)));
   const used = worth > 0;
+  const reach = Math.max(70, payoff(kind, kind === 'call' ? HI : LO, strike) * 1.08);
 
   return (
     <DemoFrame>
       <Plot
         label={`${side === 'buy' ? 'Bought' : 'Sold'} ${kind} with strike ${money(strike)} for ${money(premium)}. With the share at ${money(spot)} at expiry, the profit is ${money(profit)}.`}
         x={[LO, HI]}
-        y={[-70, 70]}
+        y={[-reach, reach]}
         height={310}
         xLabel="Share price on the last day"
         yLabel="Dollars, per share"
@@ -61,7 +62,7 @@ export function PayoffDemo() {
             used ? (
               <>
                 The share ended at {money(spot)} and your {kind} lets you {kind === 'call' ? 'buy' : 'sell'} at {money(strike)}, so you use it and gain {money(worth)}.{' '}
-                {profit >= 0 ? `After the ${money(premium)} you paid, that is a ${pct(profit / premium, 0)} return on your stake. The share itself moved ${pct(Math.abs(spot / SPOT - 1), 0)}.` : `It cost ${money(premium)}, so you still lose a little.`}
+                {profit >= 0 ? `After the ${money(premium)} you paid, that is a ${pct(profit / premium, 0)} return on your stake. The share itself moved ${pct(Math.abs(spot / SPOT - 1), 0)}.` : `It cost ${money(premium)}, so you still lose ${money(-profit)}.`}
               </>
             ) : (
               <>

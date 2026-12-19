@@ -24,13 +24,14 @@ export function LtcmDemo() {
   const ruin = equity / assets;
   const line = (e: number) => [[0, e], [MAX_LOSS, e - assets * MAX_LOSS]] as [number, number][];
   const top = Math.max(6, equity * 1.2);
+  const low = Math.min(-top * 0.5, (equity - assets * MAX_LOSS) * 1.08);
 
   return (
     <DemoFrame>
       <Plot
         label={`Assets of ${bn(assets, 0)} on capital of ${bn(equity)}: a fall of ${pct(loss, 2)} leaves ${bn(left)}. The capital is gone at a fall of ${pct(ruin, 1)}.`}
         x={[0, MAX_LOSS]}
-        y={[-top * 0.5, top]}
+        y={[low, top]}
         height={310}
         xLabel="Fall in the value of everything the fund owns"
         yLabel="Owners’ capital left, billions of dollars"
@@ -38,7 +39,7 @@ export function LtcmDemo() {
         fy={(v) => moneyTick(v)}
         readout={false}
         onPick={(v) => setLoss(Math.round(v * 10000) / 10000)}
-        areas={[{ pts: [[0, 0], [MAX_LOSS, 0]], base: [[0, -top], [MAX_LOSS, -top]], color: 'rgba(251, 113, 133, 0.16)' }]}
+        areas={[{ pts: [[0, 0], [MAX_LOSS, 0]], base: [[0, low], [MAX_LOSS, low]], color: 'rgba(251, 113, 133, 0.16)' }]}
         lines={[{ pts: line(equity), color: FIN.stock, label: `at ${fmt(lev, 0)} to 1`, width: 2.8 }]}
         vRules={ruin <= MAX_LOSS ? [{ at: ruin, color: FIN.loss, label: `gone at ${pct(ruin, 1)}` }] : []}
         points={[{ x: loss, y: left, color: left > 0 ? FIN.stock : FIN.loss, r: 7, label: bn(left) }]}

@@ -98,6 +98,8 @@ export function YieldCurveDemo() {
             <>The curve is inverted: lending for three months paid more than lending for ten years. Investors accept that when they expect short rates to come down.</>
           ) : slope > 2.5 ? (
             <>A steep curve. Short rates were well below long ones, which usually means the central bank had cut them and investors expected them to rise again.</>
+          ) : slope < 0.5 ? (
+            <>An almost flat curve: lending for ten years paid only {slope.toFixed(2)} points more than lending for three months.</>
           ) : (
             <>An ordinary upward slope of {slope.toFixed(2)} points. Lenders usually ask for a little more to tie money up for longer.</>
           )}

@@ -20,6 +20,7 @@ export function SpreadDemo() {
   const bands = useMemo(() => Array.from({ length: years * 2 }, (_, i) => ({ t: (i + 1) / 2, ...lognormalHorizon(mu, sigma, (i + 1) / 2) })), [mu, sigma, years]);
   const paths = useMemo(() => Array.from({ length: 6 }, (_, k) => wealthPath(lognormalReturns(mu, sigma, years, seed * 100 + k))), [mu, sigma, years, seed]);
   const end = lognormalHorizon(mu, sigma, years);
+  const firstLoss = lognormalHorizon(mu, sigma, 1).loss;
   const [p5, , median, , p95] = end.quantiles;
   const wealth = view === 'wealth';
   const show = (v: number, t: number) => (wealth ? v : Math.pow(v, 1 / t) - 1);
@@ -68,12 +69,12 @@ export function SpreadDemo() {
             <>With no volatility there is one outcome and no risk. Add some.</>
           ) : wealth ? (
             <>
-              The longer you wait, the less likely a loss: {pct(lognormalHorizon(mu, sigma, 1).loss, 0)} after one year, {pct(end.loss, end.loss < 0.01 ? 1 : 0)} after {years}. But the fan keeps opening. The luckiest one in twenty now have at least{' '}
+              {end.loss < firstLoss - 0.0005 ? 'With these inputs a loss grows less likely with time' : end.loss > firstLoss + 0.0005 ? 'With these inputs a loss grows more likely with time' : 'With these inputs time leaves the chance of a loss where it was'}: {pct(firstLoss, 0)} after one year, {pct(end.loss, end.loss < 0.01 ? 1 : 0)} after {years}. The fan keeps opening. The luckiest one in twenty now have at least{' '}
               {(p95 / p5).toFixed(1)} times as much as the unluckiest one in twenty.
             </>
           ) : (
             <>
-              As a yearly rate, the spread narrows: after {plural(years, 'year')} nine in ten outcomes are within about {pct(half, 1)} of the middle. That looks like safety. Switch back to wealth, though, and the same outcomes are further apart than ever.
+              As a yearly rate, the spread narrows: after {plural(years, 'year')} nine in ten outcomes are within about {pct(half, 1)} of the middle. Switch back to wealth, though, and the same outcomes are further apart than ever.
             </>
           )}
         </DemoCallout>

@@ -31,7 +31,7 @@ export function GuessDemo() {
     <DemoFrame>
       <div className="grid md:grid-cols-2">
         <Plot
-          label={`${PEOPLE} investors each guess the edge from ${years} years of returns and hold ${pct(share, 0)} of the Kelly amount for their guess. ${over} of them have negative growth.`}
+          label={`${PEOPLE} investors each guess the edge from ${years} years of returns and hold ${pct(share, 0)} of the Kelly amount for their guess. ${over} of them do worse than cash.`}
           x={[0, hiX]}
           y={[-yl * 2, yl]}
           height={310}
@@ -72,7 +72,7 @@ export function GuessDemo() {
           <DemoStat value={`${fmt(k, 2)}×`} label="true Kelly holding" tone="emerald" />
           <DemoStat value={`±${pct(sigma / Math.sqrt(years), 1)}`} label={`typical error of a guess from ${plural(years, 'year')}`} tone="amber" />
           <DemoStat value={pct(average(share), 2)} label="average growth, guessing" tone={average(share) >= 0 ? 'orange' : 'rose'} />
-          <DemoStat value={`${over} of ${PEOPLE}`} label="chose a holding that shrinks money" tone="rose" />
+          <DemoStat value={`${over} of ${PEOPLE}`} label="hold so much that they do worse than cash" tone="rose" />
         </StatRow>
         <DemoCallout>
           {mu === 0 ? (

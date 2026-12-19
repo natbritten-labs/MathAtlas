@@ -93,30 +93,30 @@ export function HedgeDemo() {
           <DemoStat value={money(many.sd, 2)} label="typical size of the error around it" tone="amber" />
         </StatRow>
         <DemoCallout>
-          {Math.abs(realised - MARKET.vol) >= 0.03 ? (
+          {n === 1 ? (
+            <>You bought {run.steps[0].shares.toFixed(2)} shares at the start and never touched them. The result is a wide spread of gains and losses. Adjust more often and watch the bars draw together.</>
+          ) : Math.abs(realised - MARKET.vol) >= 0.03 ? (
             <>
               You priced the call for a volatility of 25% and the share delivered {pct(realised, 0)}. The hedge {many.mean < 0 ? 'loses' : 'gains'} {money(Math.abs(many.mean), 2)} on average, however often you adjust it. In practice an option trade is a bet on volatility,
               not on direction.
             </>
           ) : cost > 0 && n > 42 ? (
             <>Each trade costs money, and {n} rounds of them add up: the average is now {signed(many.mean)}. Less frequent trading costs less and leaves larger errors. The theory assumes trading is free.</>
-          ) : n === 1 ? (
-            <>You bought {run.steps[0].shares.toFixed(2)} shares at the start and never touched them. The result is a wide spread of gains and losses. Adjust more often and watch the bars close in on zero.</>
           ) : (
             <>
-              Adjusting {n} times leaves an error of about {money(many.sd, 2)}. Four times as many adjustments roughly halve it. With continuous trading it would vanish, which is why the price is certain even though the share isn’t. Change the share’s average growth and nothing
+              Adjusting {n === 2 ? 'once' : `${n - 1} times`} leaves an error of about {money(many.sd, 2)}. Four times as many adjustments roughly halve it. With continuous trading it would vanish, which is why the price is certain even though the share isn’t. Change the share’s average growth and nothing
               much happens.
             </>
           )}
         </DemoCallout>
         <ActionButton primary onClick={() => setSeed((s) => s + 1)}>Another history</ActionButton>
         <ControlGrid columns={2}>
-          <LabeledSlider label="How often the hedge is adjusted" value={k} displayValue={NAMES[n] ?? plural(n, 'time')} min={0} max={TIMES.length - 1} onValueChange={setK} tone="emerald" />
+          <LabeledSlider label="How often the hedge is adjusted" value={k} displayValue={NAMES[n] ?? plural(n - 1, 'time')} min={0} max={TIMES.length - 1} onValueChange={setK} tone="emerald" />
           <RateSlider label="Volatility the share really has" value={realised} onValue={setRealised} min={0.05} max={0.6} step={0.01} digits={0} tone="orange" />
           <RateSlider label="Cost of trading, share of each trade" value={cost} onValue={setCost} max={0.01} step={0.0005} tone="rose" />
           <RateSlider label="Average growth of the share a year" value={drift} onValue={setDrift} min={-0.3} max={0.5} step={0.01} digits={0} />
         </ControlGrid>
-        <DemoNote>You sell a six-month call with a {money(STRIKE)} strike on a {money(MARKET.spot)} share at its Black–Scholes price for 25% volatility, and hold delta shares against it, borrowing at 4%. Invented histories from the model’s own assumptions.</DemoNote>
+        <DemoNote>You sell a six-month call with a {money(STRIKE)} strike on a {money(MARKET.spot)} share at its Black–Scholes price for 25% volatility, and hold delta shares against it, borrowing at 4%. The end bars gather everything beyond {money(range)} either way. Invented histories from the model’s own assumptions.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

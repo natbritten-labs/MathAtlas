@@ -21,7 +21,10 @@ export function KellyCurveDemo() {
   const best = growthRate(bet, k);
   const mine = utilityFraction(bet, a);
   const e = edge(bet);
-  const hi = Math.min(0.99, Math.max(0.3, be * 1.35));
+  // The hill fills the chart until the stake goes past it; then show every stake. One switch, so
+  // dragging along the chart never chases its own axis.
+  const near = Math.min(0.99, Math.max(0.3, be * 1.35));
+  const hi = f > near ? 0.99 : near;
   const curve = sample((x) => Math.expm1(growthRate(bet, x)), 0, hi, 240);
   const y1 = Math.max(0.004, Math.expm1(best) * 1.25);
   const rate = Math.expm1(g);
@@ -52,7 +55,7 @@ export function KellyCurveDemo() {
           ...(be > 0 && be < hi ? [{ at: be, color: FIN.loss, label: `zero at ${pct(be, 1)}` }] : []),
           ...(mine > 0 && Math.abs(mine - k) > 0.004 && mine < hi ? [{ at: mine, color: FIN.model, label: 'your taste' }] : []),
         ]}
-        points={[{ x: Math.min(f, hi), y: Math.max(rate, -1), color: FIN.option, r: 7, label: pct(rate, 2), below: true }]}
+        points={[{ x: f, y: Math.max(rate, -1), color: FIN.option, r: 7, label: pct(rate, 2), below: true }]}
       />
       <DemoControls>
         <StatRow>
@@ -73,7 +76,7 @@ export function KellyCurveDemo() {
             </>
           ) : f > k * 1.05 ? (
             <>
-              Past the peak. You take more risk than at {pct(k, 1)} and grow more slowly. There is no reason to be on this side of the hill, whatever your taste for risk over the long run.
+              Past the peak. This takes more risk than staking {pct(k, 1)} and grows more slowly in the long run. Only someone who minds risk less than Kelly’s logarithm does would choose it.
             </>
           ) : f >= k * 0.95 ? (
             <>This is the Kelly stake. Nothing grows faster in the long run, and the ride is rough. With small stakes, a Kelly bettor’s chance of seeing their money halve at some point is about one half.</>

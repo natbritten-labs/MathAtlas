@@ -61,7 +61,10 @@ export function MeansDemo() {
             </>
           ) : (
             <>
-              Averages say {pct(mean, 1)} a year, but the money grows at {pct(growth, 2)}. After a loss of {pct(Math.abs(Math.min(down, up)), 0)} you need a gain of {Math.min(down, up) < 0 ? pct(1 / (1 + Math.min(down, up)) - 1, 0) : '0%'} to get back to where you were.
+              Averages say {pct(mean, 1)} a year, but the money grows at {pct(growth, 2)}.{' '}
+              {Math.min(down, up) < 0
+                ? `After a loss of ${pct(-Math.min(down, up), 0)} you need a gain of ${pct(1 / (1 + Math.min(down, up)) - 1, 0)} to get back to where you were.`
+                : 'The gap comes from the swings alone: there is no losing year here.'}
             </>
           )}
         </DemoCallout>

@@ -84,11 +84,11 @@ export function LeverageDemo() {
             </>
           ) : calls.length > 0 ? (
             <>
-              {plural(calls.length, 'margin call')}, the first on {STOCK_FUND.dates[from + calls[0]]}. The broker sold stock after a steep fall to protect the loan, so there was less left to recover.{plainEnd >= START && end < START ? 'The unborrowed investor was back ahead by the end. You were not.' : ''}
+              {plural(calls.length, 'margin call')}, the first on {STOCK_FUND.dates[from + calls[0]]}. The broker sold stock after a steep fall to protect the loan, so there was less left to recover. {plainEnd >= START && end < START ? 'The unborrowed investor was back ahead by the end. You were not.' : ''}
             </>
           ) : (
             <>
-              No margin call this time. {end > plainEnd ? 'Borrowing multiplied the gains, and' : 'Even so, borrowing left you behind, and'} your deepest fall was {pct(fall, 0)} against {pct(plainFall, 0)}. Starting today, a drop of {trigger !== null && trigger > 0 ? pct(trigger, 0) : '0%'} would trigger a call.
+              No margin call this time. {end > plainEnd ? 'Borrowing multiplied the gains, and' : 'Even so, borrowing left you behind, and'} your deepest fall was {pct(fall, 0)} against {pct(plainFall, 0)}. {trigger !== null && trigger > 0 ? `At the starting leverage, a drop of ${pct(trigger, 0)} would trigger a call.` : ''}
             </>
           )}
         </DemoCallout>

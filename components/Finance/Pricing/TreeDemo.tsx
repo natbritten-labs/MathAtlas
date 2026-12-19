@@ -88,7 +88,7 @@ export function TreeDemo() {
           xLabel="Number of steps"
           yLabel="Price the tree gives"
           xTicks={[1, 20, 40, 60, 80, 100]}
-          fy={(v) => `$${v.toFixed(1)}`}
+          fy={(v) => `$${v.toFixed(hi - lo + 2 * mid < 0.6 ? 2 : 1)}`}
           readout={false}
           onPick={(v) => setN(Math.max(1, Math.min(40, Math.round(v))))}
           lines={[{ pts: prices, color: FIN.option, label: 'tree', width: 1.6 }]}

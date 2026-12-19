@@ -59,14 +59,14 @@ export function HorizonDemo() {
           {jump === 0 || y1 === y0 ? (
             <>With no change in yields the two lines are one. Move the jump.</>
           ) : jump > 0 ? (
-            t < D ? (
+            after < before ? (
               <>
                 The higher yield has cost you {pct(Math.abs(after / before - 1), 1)} after {plural(t, 'year')}. But coupons are now reinvested at a better rate, so the gap closes. It is gone by about {D.toFixed(1)} years, the bond’s duration.
               </>
             ) : (
               <>After {plural(t, 'year')} the rise in yields has left you ahead by {pct(after / before - 1, 1)}. The first-day loss has been paid back by reinvesting coupons at the higher rate.</>
             )
-          ) : t < D ? (
+          ) : after > before ? (
             <>Falling yields raised the price at once, and you are {pct(after / before - 1, 1)} ahead. Coupons now earn less, so the lead fades and is gone by about {D.toFixed(1)} years.</>
           ) : (
             <>After {plural(t, 'year')} the fall in yields has left you {pct(Math.abs(after / before - 1), 1)} behind. The first-day gain was real, but every coupon since has been reinvested at a lower rate.</>
