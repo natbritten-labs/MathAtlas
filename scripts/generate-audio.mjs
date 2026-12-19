@@ -1456,6 +1456,13 @@ const PRONUNCIATIONS = [
   ['\\bcycloid', 'SY-kloyd'],
   ['\\bcardioid', 'KAR-dee-oyd'],
   ['\\bAmsler\\b', 'AHM-sler'],
+  // ── Functions and Their Graphs ──
+  ['\\bal-Khwarizmi\\b', 'al-KHWAH-riz-mee'],
+  ['\\bKleiber\\b', 'KLY-ber'],
+  ['\\bNapier\\b', 'NAY-pee-er'],
+  ['\\bQuito\\b', 'KEE-toh'],
+  ['\\bPunta Arenas\\b', 'POON-tah ah-RAY-nahss'],
+
   // Linear Algebra
   ['\\bCholesky\\b', 'sho-LESS-kee'],
   ['\\bMauna Loa\\b', 'MOW-nuh LOH-uh'],

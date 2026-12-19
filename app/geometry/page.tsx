@@ -75,6 +75,8 @@ export default function GeometryOverview() {
         See also:{' '}
         <ModuleLink href="/proof-techniques">Proof Techniques</ModuleLink>
         {' '}for how a proof is built,{' '}
+        <ModuleLink href="/functions">Functions and Their Graphs</ModuleLink>
+        {' '}for parabolas and sine waves as graphs you can move,{' '}
         <Link href="/linear-algebra" className="text-indigo-600 dark:text-indigo-400 hover:underline">
           Linear Algebra
         </Link>

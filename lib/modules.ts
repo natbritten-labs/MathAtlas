@@ -90,6 +90,7 @@ import { SKOLEM_PAGES } from './skolem-problem-config';
 import { KNOT_THEORY_PAGES } from './knot-theory-config';
 import { KAKEYA_CONJECTURE_PAGES } from './kakeya-conjecture-config';
 import { COLLATZ_CONJECTURE_PAGES } from './collatz-conjecture-config';
+import { FUNCTIONS_PAGES } from './functions-config';
 import { THEORY_OF_COMPUTATION_PAGES } from './theory-of-computation-config';
 import { HOW_COMPUTERS_WORK_PAGES } from './how-computers-work-config';
 
@@ -1333,6 +1334,25 @@ export const MATH_MODULES = [
       'Schwartz\'s escaping kite orbit, computed exactly',
     ],
     pages: BILLIARDS_PAGES,
+  },
+  {
+    id: 'functions',
+    title: 'Functions and Their Graphs',
+    description: 'How one quantity depends on another, and how to recognise the shape of that dependence \u2014 graphs, lines, parabolas, powers, exponentials, logarithms, waves, and fitting formulas to real data',
+    longDescription:
+      'Functions as things you move. Type any formula and see its graph, drag points, roots and poles and watch the formula follow, complete the square with real squares, '
+      + 'multiply on a working slide rule, compute logarithms the way Henry Briggs did in 1624, '
+      + 'and fit curves to measurements by Robert Boyle, Max Kleiber and the US census, finding out which ones can be trusted to predict.',
+    accentColor: 'orange',
+    features: [
+      'Any formula you type, graphed with its gaps, jumps and poles left honest',
+      'Shifts, stretches and flips as four numbers you can drag',
+      'Parabolas, polynomials and rational functions built from roots you place',
+      'A working slide rule, and logarithms computed from square roots',
+      'Boyle\u2019s air, Kleiber\u2019s animals, real tides and real daylight, fitted live',
+      'Two famous forecasts rerun, with what happened next',
+    ],
+    pages: FUNCTIONS_PAGES,
   },
   {
     id: 'differential-calculus',

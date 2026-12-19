@@ -1,0 +1,9 @@
+A graph packs a whole history into one picture. Its height tells you how much there is. Its steepness tells you how fast that is changing. Most mistakes come from mixing the two up.
+
+In the first demo the graph shows how far a walker is from home, minute by minute. Drag the orange points up and down, and the story underneath rewrites itself. A line going up means walking away. A line going down means coming back. A level line means standing still. It is easy to look at a peak and think of a hill, but nobody is climbing anything. Press walk it, and watch the green dot go along the straight path below.
+
+The second demo pours water into a glass at a steady rate. The depth does not rise steadily, unless the sides are straight. Where the vessel is narrow, the water climbs quickly and the graph is steep. Where it is wide, the same amount of water spreads out and the graph flattens. Drag the walls into a shape of your own, and try to guess the graph before you look.
+
+The third demo reads any formula you type. Cyan dots mark the zeros, where the curve meets the horizontal axis. Green dots mark the peaks and pink dots the troughs. The two yellow points measure an average rate: how much the height changes, divided by how far you moved across. That is the steepness of the dashed line between them.
+
+The last demo uses real measurements of carbon dioxide in the air above Hawaii. The numbers never change, but you can move the bottom of the axis. Start the bars at three hundred instead of zero, and a rise of about sixteen percent since the year two thousand is drawn as if it were more than eighty. Bars should start at zero, because we read their whole length. A line chart may zoom in, because we read its shape, but only if the axis says so. Before you trust a chart, look at where its axis starts.
