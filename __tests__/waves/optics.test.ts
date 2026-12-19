@@ -182,6 +182,19 @@ describe('rays', () => {
     expect(parallelRayFocus(2.8, lens)).toBeLessThan(focus - 0.1);
   });
 
+  it('a lens with one flat face passes every ray through exactly two surfaces', () => {
+    const n = 1.5;
+    const R = 100 * (n - 1);
+    for (const [R1, R2] of [[R, -1e7], [1e7, -R]]) {
+      const lens = sphericalLens(0, R1, R2, 9, n, 26);
+      for (let y = -25; y <= 25; y += 0.625) {
+        const r = trace([-60, y], [1, 0], lens, { escapeLength: 1 });
+        expect(r.events.map((e) => e.kind)).toEqual(['refract', 'refract']);
+      }
+      expect(parallelRayFocus(0.01, lens, -60)).toBeCloseTo(R1 > 1e6 ? 104.5 : 98.5, 2);
+    }
+  });
+
   it('a concave mirror brings paraxial rays to R/2', () => {
     const R = 10;
     const mirror: Surface = { kind: 'arc', centre: [0, 0], radius: R, start: -0.4, sweep: 0.8, front: 1, back: 1, mirror: true };

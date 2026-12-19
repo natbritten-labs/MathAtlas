@@ -91,7 +91,7 @@ export function CurvedMirrorDemo() {
           onValueChange={setShape}
           aria-label="Shape of the mirror"
         />
-        <LabeledSlider label="Half-width of the mirror (R = 10)" value={half} displayValue={fmt(half, 1)} min={1} max={9.5} step={0.1} onValueChange={setHalf} />
+        <LabeledSlider label="Half-width of the mirror (R = 10)" value={half} displayValue={fmt(half, 1)} min={1} max={8.5} step={0.1} onValueChange={setHalf} />
         <LabeledSlider label="Distance of the lamp" value={source} displayValue={parallel ? 'very far (parallel light)' : fmt(source, 1)} min={6} max={31} step={0.5} onValueChange={setSource} />
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={fmt(inner, 2)} label="inner rays cross at" tone="amber" />

@@ -129,6 +129,8 @@ export function ThinLensDemo() {
             <>Inside the focus the rays still spread after the lens, and seem to come from a larger, upright image behind the object. You are using the lens as a magnifying glass, at {fmt(m, 1)} times.</>
           ) : u > 2 * f ? (
             <>Beyond twice the focal length, the image is real, upside down and smaller than the object. This is a camera, and your eye.</>
+          ) : u === 2 * f ? (
+            <>At exactly twice the focal length, the image is real, upside down and the same size as the object, and just as far from the lens on the other side.</>
           ) : (
             <>Between one and two focal lengths, the image is real, upside down and larger than the object. This is a projector.</>
           )}

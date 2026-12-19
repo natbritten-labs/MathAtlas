@@ -278,12 +278,17 @@ export function axisCrossing(p: Vec, d: Vec): number {
 /**
  * A biconvex or other spherical lens of index n centred at x = cx on the axis: two arcs with
  * radii R1 (left surface) and R2 (right surface), sign convention as in `lensmaker`, centre
- * thickness d, semi-aperture h. Returns the surfaces for `trace` (glass on the back side).
+ * thickness d, semi-aperture h. A radius of a million or more means a flat face. Returns the surfaces for `trace` (glass on the back side).
  */
 export function sphericalLens(cx: number, R1: number, R2: number, thickness: number, n: number, h: number, outside = 1): Surface[] {
   const v1 = cx - thickness / 2;
   const v2 = cx + thickness / 2;
   const arc = (vertex: number, R: number, left: boolean): Surface => {
+    // A circle this large is a flat face, and hitting it as a circle would lose rays to rounding.
+    if (Math.abs(R) >= 1e6) {
+      const sign = left ? 1 : -1;
+      return { kind: 'segment', a: [vertex, sign * h], b: [vertex, -sign * h], front: outside, back: n };
+    }
     const centre: Vec = [vertex + R, 0];
     const half = Math.asin(Math.min(1, h / Math.abs(R)));
     // The part of the circle facing the vertex.

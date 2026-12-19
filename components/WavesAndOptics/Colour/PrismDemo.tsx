@@ -55,7 +55,7 @@ export function PrismDemo() {
         const real = glassIndex(nm);
         const index = wide ? n + (real - n) * 6 : real;
         const r = trace(geometry.start, geometry.d, geometry.surfaces(index), { escapeLength: 4 });
-        return { nm, r, through: r.escaped && r.events.length === 2 && r.events.every((e) => e.kind === 'refract') };
+        return { nm, r };
       }),
     [geometry, n, wide],
   );
@@ -100,15 +100,14 @@ export function PrismDemo() {
       const p0 = rays[0].r.points;
       polyline(ctx, [[X(p0[0][0]), Y(p0[0][1])], [X(p0[1][0]), Y(p0[1][1])]], '#ffffff', 4);
       label(ctx, 'white light', Math.max(8, X(p0[0][0]) + 4), Y(p0[0][1]) + 16, '#ffffff');
-      const plot = makePlot(width, height, [20, 90], [30, 70], { left: 44, right: 14, top: ph + 26, bottom: 40 });
-      const yTicks = [30, 50, 70];
-      drawAxes(ctx, plot, [20, 40, 60, 80], yTicks, { xLabel: 'angle of incidence', fmtX: (v) => `${v}°`, fmtY: (v) => `${v}°` });
+      const plot = makePlot(width, height, [20, 90], [20, 75], { left: 44, right: 14, top: ph + 26, bottom: 40 });
+      drawAxes(ctx, plot, [20, 40, 60, 80], [30, 50, 70], { xLabel: 'angle of incidence', fmtX: (v) => `${v}°`, fmtY: (v) => `${v}°` });
       for (const nm of [430, 530, 650]) {
         const pts: [number, number][] = [];
         for (let a = 20; a <= 90; a += 0.5) pts.push([a, prismDeviation(Math.min(a, 89.9) * DEG, A, glassIndex(nm)) / DEG]);
         drawCurve(ctx, plot, pts, wavelengthColour(nm), 2);
       }
-      if (Number.isFinite(traced.yellow) && traced.yellow / DEG >= 30 && traced.yellow / DEG <= 70 && inc >= 20) disc(ctx, plot.x(inc), plot.y(traced.yellow / DEG), 6, INK.measured);
+      if (Number.isFinite(traced.yellow) && traced.yellow / DEG <= 75) disc(ctx, plot.x(inc), plot.y(traced.yellow / DEG), 6, INK.measured);
       label(ctx, 'total turn of the light', plot.left, ph + 12, INK.dim);
     },
     [rays, geometry, traced, A, inc],

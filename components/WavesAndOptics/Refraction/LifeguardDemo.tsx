@@ -53,8 +53,10 @@ export function LifeguardDemo() {
       disc(ctx, X(x), shore, 8, INK.wave);
       label(ctx, 'lifeguard', G[0] + 12, G[1], INK.drive);
       label(ctx, 'swimmer', S[0] - 12, S[1], INK.other, 'right');
-      const plot = makePlot(width, height, [0, ALONG], [0, 45], { left: 40, right: 22, top: g.bottom + 32, bottom: 40 });
-      drawAxes(ctx, plot, [0, 10, 20, 30, 40, 50], [0, 20, 40], { xLabel: 'where you enter the water (m along the shore)' });
+      // The curve has a single dip, so its highest point is at one end.
+      const slowest = Math.max(...[0, ALONG].map((p) => crossingTime(p, GUARD, SWIMMER, ALONG, run, swim)));
+      const plot = makePlot(width, height, [0, ALONG], [0, slowest > 45 ? Math.ceil(slowest / 10) * 10 : 45], { left: 40, right: 22, top: g.bottom + 32, bottom: 40 });
+      drawAxes(ctx, plot, [0, 10, 20, 30, 40, 50], slowest > 45 ? [0, 40, 80] : [0, 20, 40], { xLabel: 'where you enter the water (m along the shore)' });
       const pts: [number, number][] = [];
       for (let j = 0; j <= 200; j++) pts.push([(ALONG * j) / 200, crossingTime((ALONG * j) / 200, GUARD, SWIMMER, ALONG, run, swim)]);
       drawCurve(ctx, plot, pts, INK.measured, 2);
