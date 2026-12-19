@@ -7,6 +7,7 @@ import { ConservationResult } from '@/lib/particle-physics/types';
 import { PARTICLE_COLORS } from '@/lib/particle-physics/constants';
 import { ActionButton } from '@/components/shared/DemoControls';
 import { fillMathText } from '@/lib/math-text';
+import { useTouchAsMouse, type ClientPoint } from '@/hooks/useTouchDrag';
 
 /**
  * ConservationChecker -- Drag particles into reactant/product zones and
@@ -79,7 +80,7 @@ export function ConservationChecker() {
 
   // Canvas coordinate helper
   const getCanvasCoords = useCallback(
-    (e: React.MouseEvent<HTMLCanvasElement>) => {
+    (e: ClientPoint) => {
       const canvas = canvasRef.current;
       if (!canvas) return { x: 0, y: 0 };
       const rect = canvas.getBoundingClientRect();
@@ -155,6 +156,13 @@ export function ConservationChecker() {
     },
     [dragging, getCanvasCoords, REACT_X, PROD_X, ZONE_W, ZONE_Y, ZONE_H],
   );
+
+  useTouchAsMouse(canvasRef, {
+    grabs: (at) => {
+      const { x, y } = getCanvasCoords(at);
+      return x >= PALETTE_X && x <= PALETTE_X + PALETTE_W && PALETTE_IDS.some((_, i) => Math.abs(y - (ZONE_Y + i * 28 + 14)) <= 12);
+    },
+  });
 
   const handleMouseUp = useCallback(() => {
     if (!dragging) return;

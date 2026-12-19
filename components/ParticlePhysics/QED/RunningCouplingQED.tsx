@@ -383,7 +383,7 @@ export function RunningCouplingQED() {
         ref={canvasRef}
         width={WIDTH}
         height={HEIGHT}
-        className="w-full cursor-crosshair"
+        className="w-full cursor-crosshair touch-pan-y touch-pinch-zoom"
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}

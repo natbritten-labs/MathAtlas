@@ -16,6 +16,7 @@ import {
 } from 'd3';
 import type { AtlasEdge, AtlasNode } from '@/lib/atlas-graph';
 import type { AccentColor } from '@/components/shared/ModulePageLayout';
+import { useHoldTouch } from '@/hooks/useTouchDrag';
 
 /** The 500-shade hex of each accent colour, for node fills and edge strokes. */
 const COLOR_HEX: Record<AccentColor, string> = {
@@ -188,6 +189,8 @@ export function AtlasGraph({ nodes: atlasNodes, edges: atlasEdges }: AtlasGraphP
     const cy = rect.top + rect.height / 2;
     return (Math.atan2(e.clientY - cy, e.clientX - cx) * 180) / Math.PI;
   };
+
+  useHoldTouch(svgRef, () => draggedNodeRef.current !== null);
 
   const onPointerDown = (e: React.PointerEvent<SVGSVGElement>) => {
     if (!e.shiftKey) return;

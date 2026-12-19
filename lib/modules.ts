@@ -88,11 +88,11 @@ import { TWIN_PRIMES_PAGES } from './twin-primes-config';
 import { DIOPHANTINE_PAGES } from './diophantine-approximation-config';
 import { SKOLEM_PAGES } from './skolem-problem-config';
 import { KNOT_THEORY_PAGES } from './knot-theory-config';
+import { YANG_MILLS_PAGES } from './yang-mills-config';
 import { KAKEYA_CONJECTURE_PAGES } from './kakeya-conjecture-config';
 import { COLLATZ_CONJECTURE_PAGES } from './collatz-conjecture-config';
 import { THEORY_OF_COMPUTATION_PAGES } from './theory-of-computation-config';
 import { HOW_COMPUTERS_WORK_PAGES } from './how-computers-work-config';
-import { YANG_MILLS_PAGES } from './yang-mills-config';
 
 /**
  * The math module registry: the single source of truth for which modules
@@ -674,16 +674,23 @@ export const MATH_MODULES = [
   {
     id: 'probability',
     title: 'Probability',
-    description: 'Random walks, CLT, Monte Carlo, and Markov chains',
+    description: 'Chance computed exactly and simulated live, from dice and Monty Hall to the central limit theorem',
     longDescription:
-      'Discover the mathematics of randomness through interactive simulations. Watch random walks converge to Brownian motion, see the Central Limit Theorem transform any distribution into a bell curve, estimate pi with Monte Carlo, and explore Markov chains as flowing particle systems.',
+      'Take the classic traps head on: the birthday problem, Monty Hall, base rates, the gambler’s fallacy and regression to the mean. '
+      + 'Every probability is computed exactly beside a live simulation, from sample spaces and Bayes’ theorem through expectation and variance '
+      + 'to the laws of large numbers, the central limit theorem, random walks, Markov chains and Monte Carlo.',
     accentColor: 'amber',
     features: [
-      'Animated 1D/2D random walks with Brownian motion limit',
-      'Central Limit Theorem with live histogram morphing',
-      'Monte Carlo pi estimation and integration',
-      'Markov chain particle visualizer',
-      'Bayesian updating with medical test paradox',
+      'Frequencies converging on exact probabilities',
+      'The birthday problem and every poker hand counted',
+      'Monty Hall against four different hosts',
+      'Real and made-up coin sequences, and the streak bias',
+      'Base rates, natural frequencies and the Sally Clark case',
+      'Galton board, exact dice sums and heavy tails',
+      'Pólya’s return theorem and the arcsine law',
+      'Markov’s Eugene Onegin chain and PageRank',
+      'Bortkiewicz’s horse kicks and the bus paradox',
+      'Simpson’s paradox in the Berkeley admissions',
     ],
     pages: PROBABILITY_PAGES,
   },
@@ -1178,18 +1185,18 @@ export const MATH_MODULES = [
   {
     id: 'machine-learning',
     title: 'Machine Learning',
-    description: 'The math behind machine learning — loss landscapes, eigendecompositions, kernels, and manifolds',
+    description: 'How machines learn from examples, from fitting a line to training a small language model',
     longDescription:
-      'Every machine learning idea is a mathematical object. Loss surfaces and gradient descent, PCA as an eigendecomposition, kernels as inner products in implicit Hilbert spaces, '
-      + 'backprop as the chain rule, Bayesian updating, cross-entropy, equivariant convolutions, and the manifold hypothesis — all visualized.',
+      'Training is minimising a loss. Fit curves and watch them overfit, train classifiers, trees, kernel machines and neural networks on points you place, '
+      + 'run backpropagation by hand, and follow text through a tokeniser, embeddings and attention to a next-character prediction, with every model training live.',
     accentColor: 'emerald',
     features: [
-      'Loss surface explorer with GD, momentum, and Newton',
-      'PCA via the SVD on real point clouds',
-      'Kernel decision boundaries on nonlinearly separable data',
-      'Backprop on a draggable computation graph',
-      'Equivariant CNN demonstrator',
-      't-SNE / UMAP / autoencoder embeddings',
+      'Gradient descent, momentum and Adam on loss surfaces',
+      'Double descent with random features',
+      'A neural network trained live on spirals',
+      'Backpropagation checked against finite differences',
+      'A tiny CNN that learns to read digits',
+      'Attention, BPE and a character language model',
     ],
     pages: MACHINE_LEARNING_PAGES,
   },
@@ -1636,25 +1643,6 @@ export const MATH_MODULES = [
     pages: HODGE_PAGES,
   },
   {
-    id: 'birch-swinnerton-dyer',
-    title: 'Birch and Swinnerton-Dyer',
-    description: 'The Millennium problem about the rational points on elliptic curves and the function that counts them modulo primes \u2014 congruent numbers, chords and tangents, generators and torsion, point counts and the L-function, heights, periods, the full formula, Sha, Heegner points and where it stands',
-    longDescription:
-      'One of the seven Millennium Prize problems, and still open. Turn right triangles into points on a curve, add points by chords and tangents in exact fractions, find generators and points of finite order, '
-      + 'count points modulo primes and rerun the 1960s experiment, build the L-function and watch it vanish at the centre, measure points by their heights, compute the real period by Gauss\u2019s mean, '
-      + 'put every term of the formula together and see the order of Sha come out a perfect square, build a rational point from a modular form, and see what is proved, what is claimed and what is open.',
-    accentColor: 'amber',
-    features: [
-      'Right triangles with rational sides turned into points on a curve',
-      'Chords and tangents in exact fractions that grow at every step',
-      'Point counts modulo primes and the experiment Birch and Swinnerton-Dyer ran',
-      'The L-function computed from point counts, vanishing to the order of the rank',
-      'Every term of the formula computed, with Sha coming out a perfect square',
-      'A rational point built from a modular form, as Gross and Zagier did',
-    ],
-    pages: BSD_PAGES,
-  },
-  {
     id: 'yang-mills',
     title: 'Yang\u2013Mills and the Mass Gap',
     description: 'The Millennium problem about the quantum fields behind the nuclear forces \u2014 gauge symmetry, connections and curvature, Aharonov\u2013Bohm, non-abelian fields, instantons, mass gaps, axioms, lattice gauge theory, confinement, asymptotic freedom, exact two-dimensional theory, glueballs and where it stands',
@@ -1672,6 +1660,25 @@ export const MATH_MODULES = [
       'A status board for December 2026, with every claim sourced and labelled',
     ],
     pages: YANG_MILLS_PAGES,
+  },
+  {
+    id: 'birch-swinnerton-dyer',
+    title: 'Birch and Swinnerton-Dyer',
+    description: 'The Millennium problem about the rational points on elliptic curves and the function that counts them modulo primes \u2014 congruent numbers, chords and tangents, generators and torsion, point counts and the L-function, heights, periods, the full formula, Sha, Heegner points and where it stands',
+    longDescription:
+      'One of the seven Millennium Prize problems, and still open. Turn right triangles into points on a curve, add points by chords and tangents in exact fractions, find generators and points of finite order, '
+      + 'count points modulo primes and rerun the 1960s experiment, build the L-function and watch it vanish at the centre, measure points by their heights, compute the real period by Gauss\u2019s mean, '
+      + 'put every term of the formula together and see the order of Sha come out a perfect square, build a rational point from a modular form, and see what is proved, what is claimed and what is open.',
+    accentColor: 'amber',
+    features: [
+      'Right triangles with rational sides turned into points on a curve',
+      'Chords and tangents in exact fractions that grow at every step',
+      'Point counts modulo primes and the experiment Birch and Swinnerton-Dyer ran',
+      'The L-function computed from point counts, vanishing to the order of the rank',
+      'Every term of the formula computed, with Sha coming out a perfect square',
+      'A rational point built from a modular form, as Gross and Zagier did',
+    ],
+    pages: BSD_PAGES,
   },
   {
     id: 'cryptography',

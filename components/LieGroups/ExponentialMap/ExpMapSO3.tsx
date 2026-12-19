@@ -2,6 +2,7 @@
 
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { RangeInput } from '@/components/shared/DemoControls';
+import { useTouchAsMouse } from '@/hooks/useTouchDrag';
 
 /**
  * Exponential Map on SO(3)
@@ -414,6 +415,8 @@ export function ExpMapSO3() {
     setAxisPhi(Math.atan2(dy, dx));
     setAxisTheta(Math.atan2(dy, Math.abs(dx)) * 0.5);
   }, [dragging]);
+
+  useTouchAsMouse(canvasRef, { held: () => dragging });
 
   const handleMouseUp = useCallback(() => setDragging(false), []);
 

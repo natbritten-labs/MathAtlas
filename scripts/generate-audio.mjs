@@ -56,6 +56,16 @@ const MODEL_ID = 'eleven_multilingual_v2';
 // files stay clean — only the TTS input is modified. Add new entries as you
 // discover mispronunciations.
 const PRONUNCIATIONS = [
+  // Probability names (checked against every narration: none of these words occurs in another module)
+  ['\\bBortkiewicz\\b', 'bort-KYEH-vitch'],
+  ['\\bLadislaus\\b', 'LAD-iss-lows'],
+  ['\\bBuffon\\b', 'boo-FOHN'],
+  ['\\bLazzarini\\b', 'lahts-ah-REE-nee'],
+  ['\\bde Moivre\\b', 'duh MWAH-vruh'],
+  ['\\bOnegin\\b', 'on-YEH-gin'],
+  ['\\bPushkin\\b', 'POOSH-kin'],
+  ['\\bLucien Le Cam\\b', 'loo-SYAN luh KAM'],
+  ['\\bSanjurjo\\b', 'san-HOOR-ho'],
   // Proof Techniques names and terms
   ['\\bPólya\\b', 'Poy-ah'],
   ['\\bMaurolico\\b', 'mow-ROH-lee-ko'],
@@ -1297,6 +1307,15 @@ const PRONUNCIATIONS = [
   ['\\bquasicrystals\\b', 'KWAY-zy-crystals'],
   ['\\bEin Stein\\b', 'Ine Shtine'],
 
+  // Yang–Mills and the Mass Gap
+  ['\\bYakir\\b', 'yah-KEER'],
+  ['\\bEhrenberg\\b', 'AIR-en-berg'],
+  ['\\bSiday\\b', 'SY-day'],
+  ['\\bOsterwalder\\b', 'OH-ster-vahl-der'],
+  ['\\bSchrader\\b', 'SHRAH-der'],
+  ['\\bJaffe\\b', 'JAFF-ee'],
+  ['\\bfemtometres\\b', 'FEM-toh-mee-terz'],
+
   // Loop quantum gravity — names
   ['\\bAshtekar\\b', 'ASH-teh-kar'],
   ['\\bBarbero\\b', 'Bar-BEH-roh'],
@@ -1812,14 +1831,13 @@ const PRONUNCIATIONS = [
   ['\\bAriane\\b', 'ah-ree-AHN'],
   ['\\b4004\\b', 'forty oh four'],
   ['\\bPeirce\\b', 'purse'],
-  // Yang–Mills and the Mass Gap
-  ['\\bYakir\\b', 'yah-KEER'],
-  ['\\bEhrenberg\\b', 'AIR-en-berg'],
-  ['\\bSiday\\b', 'SY-day'],
-  ['\\bOsterwalder\\b', 'OH-ster-vahl-der'],
-  ['\\bSchrader\\b', 'SHRAH-der'],
-  ['\\bJaffe\\b', 'JAFF-ee'],
-  ['\\bfemtometres\\b', 'FEM-toh-mee-terz'],
+
+  // Machine Learning names and terms
+  ['\\bHuber\\b', 'HYOO-ber'],
+  ['\\bYoav\\b', 'YO-av'],
+  ['\\bOmer Levy\\b', 'OH-mer LEH-vee'],
+  ['\\bReLU\\b', 'RAY-loo'],
+  ['\\bPPMI\\b', 'P P M I'],
 ];
 
 // JavaScript's \b only knows ASCII letters, so '\\bPoincaré\\b' never matched ("é" counts as a

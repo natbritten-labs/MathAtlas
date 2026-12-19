@@ -16,6 +16,7 @@ import {
 } from '@/lib/hyperbolic-geometry';
 import type { PoincareDiskPoint, PoincareDiskGeodesic } from '@/lib/hyperbolic-geometry';
 import { ActionButton, RangeInput } from '@/components/shared/DemoControls';
+import { useTouchAsMouse, type ClientPoint } from '@/hooks/useTouchDrag';
 
 const WIDTH = 600;
 const HEIGHT = 600;
@@ -270,10 +271,11 @@ export function FundamentalDomainBuilder() {
   }, [draw]);
 
   // Paint handler
-  const doPaint = useCallback(
-    (clientX: number, clientY: number) => {
+  /** The disk point under the pointer, or null outside the triangle that can be painted. */
+  const pointInTriangle = useCallback(
+    ({ clientX, clientY }: ClientPoint) => {
       const canvas = canvasRef.current;
-      if (!canvas) return;
+      if (!canvas) return null;
       const rect = canvas.getBoundingClientRect();
       const scaleX = WIDTH / rect.width;
       const scaleY = HEIGHT / rect.height;
@@ -282,8 +284,16 @@ export function FundamentalDomainBuilder() {
 
       const diskPt = canvasToDisk(cx, cy, CX, CY, DISK_RADIUS);
 
-      if (diskPt.x * diskPt.x + diskPt.y * diskPt.y >= 0.98) return;
-      if (!isInsideTriangle(diskPt)) return;
+      if (diskPt.x * diskPt.x + diskPt.y * diskPt.y >= 0.98) return null;
+      return isInsideTriangle(diskPt) ? diskPt : null;
+    },
+    [isInsideTriangle]
+  );
+
+  const doPaint = useCallback(
+    (at: ClientPoint) => {
+      const diskPt = pointInTriangle(at);
+      if (!diskPt) return;
 
       const grid = diskToPaintGrid(diskPt);
       if (!grid) return;
@@ -312,38 +322,23 @@ export function FundamentalDomainBuilder() {
         });
       }
     },
-    [paintColor, brushSize, isInsideTriangle, diskToPaintGrid, paintGridToDisk],
+    [paintColor, brushSize, pointInTriangle, isInsideTriangle, diskToPaintGrid, paintGridToDisk],
   );
 
   const handleMouseDown = (e: React.MouseEvent) => {
     isPaintingRef.current = true;
-    doPaint(e.clientX, e.clientY);
+    doPaint(e);
   };
 
   const handleMouseMove = (e: React.MouseEvent) => {
     if (isPaintingRef.current) {
-      doPaint(e.clientX, e.clientY);
+      doPaint(e);
     }
   };
+
+  useTouchAsMouse(canvasRef, { grabs: (at) => pointInTriangle(at) !== null });
 
   const handleMouseUp = () => {
-    isPaintingRef.current = false;
-  };
-
-  const handleTouchStart = (e: React.TouchEvent) => {
-    e.preventDefault();
-    isPaintingRef.current = true;
-    doPaint(e.touches[0].clientX, e.touches[0].clientY);
-  };
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    e.preventDefault();
-    if (isPaintingRef.current) {
-      doPaint(e.touches[0].clientX, e.touches[0].clientY);
-    }
-  };
-
-  const handleTouchEnd = () => {
     isPaintingRef.current = false;
   };
 
@@ -360,9 +355,6 @@ export function FundamentalDomainBuilder() {
           onMouseMove={handleMouseMove}
           onMouseUp={handleMouseUp}
           onMouseLeave={handleMouseUp}
-          onTouchStart={handleTouchStart}
-          onTouchMove={handleTouchMove}
-          onTouchEnd={handleTouchEnd}
         />
       </div>
 

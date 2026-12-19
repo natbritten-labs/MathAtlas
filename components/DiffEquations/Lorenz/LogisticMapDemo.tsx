@@ -2,6 +2,7 @@
 
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { ActionButton, RangeInput } from '@/components/shared/DemoControls';
+import { useTouchAsMouse } from '@/hooks/useTouchDrag';
 
 interface ZoomRegion {
   rMin: number;
@@ -356,6 +357,8 @@ export function LogisticMapDemo() {
     },
     [],
   );
+
+  useTouchAsMouse(bifCanvasRef, { held: () => isDraggingRef.current });
 
   const handleBifMouseUp = useCallback(() => {
     if (!isDraggingRef.current || !dragStartRef.current || !dragEndRef.current) {

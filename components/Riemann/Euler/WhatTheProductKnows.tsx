@@ -301,7 +301,7 @@ export function WhatTheProductKnows() {
             ref={latticeRef}
             onPointerDown={choosePoint}
             onPointerMove={choosePoint}
-            className="h-[340px] w-full cursor-crosshair"
+            className="h-[340px] w-full cursor-crosshair touch-pan-y touch-pinch-zoom"
             role="img"
             aria-label={`Lattice points up to ${box} by ${box}. The ${grouped(pairsInBox)} points whose coordinates share no factor are bright: they are the ones visible from the origin.`}
           />

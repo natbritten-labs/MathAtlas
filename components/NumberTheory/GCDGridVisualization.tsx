@@ -3,6 +3,7 @@
 import { useState, useMemo, useCallback, useRef } from 'react';
 import { gcd } from '@/lib/number-theory/divisibility';
 import { RangeInput } from '@/components/shared/DemoControls';
+import { useHoldTouch } from '@/hooks/useTouchDrag';
 
 export function GCDGridVisualization() {
   const [a, setA] = useState(12);
@@ -30,6 +31,8 @@ export function GCDGridVisualization() {
 
   const toSvgX = (x: number) => padding + x * cellSize;
   const toSvgY = (y: number) => svgH - padding - y * cellSize;
+
+  useHoldTouch(svgRef, () => dragging);
 
   const handlePointerMove = useCallback((e: React.PointerEvent<SVGSVGElement>) => {
     if (!dragging || !svgRef.current) return;
@@ -95,6 +98,7 @@ export function GCDGridVisualization() {
           className="select-none"
           onPointerMove={handlePointerMove}
           onPointerUp={() => setDragging(false)}
+          onPointerCancel={() => setDragging(false)}
           onPointerLeave={() => setDragging(false)}>
 
           {/* Grid lines */}

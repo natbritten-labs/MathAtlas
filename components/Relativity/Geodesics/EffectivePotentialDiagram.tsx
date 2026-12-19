@@ -5,6 +5,7 @@ import { effectivePotentialCurve } from '@/lib/relativity/schwarzschild';
 import { RangeInput } from '@/components/shared/DemoControls';
 import { fillMathText } from '@/lib/math-text';
 import { MathText } from '@/components/shared/MathText';
+import { useTouchAsMouse } from '@/hooks/useTouchDrag';
 
 // ---------------------------------------------------------------------------
 // Effective Potential Diagram
@@ -316,6 +317,14 @@ export function EffectivePotentialDiagram() {
     },
     [dragging],
   );
+
+  useTouchAsMouse(canvasRef, {
+    // On a touch screen only the energy line drags, so a swipe anywhere else scrolls the page.
+    grabs: ({ clientY }) => {
+      const rect = canvasRef.current!.getBoundingClientRect();
+      return Math.abs(clientY - rect.top - 40 - ((1.2 - energySq) / 0.4) * (rect.height - 80)) < 10;
+    },
+  });
 
   const handleMouseUp = useCallback(() => {
     setDragging(false);
