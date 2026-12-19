@@ -4,7 +4,7 @@ import React, { useId, useMemo, useRef } from 'react';
 import { FONT, linear, niceTicks, useWidth } from '@/components/CollatzConjecture/shared/chart';
 import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
 import { sampleCurve, type Fn, type Point } from '@/lib/functions/formula';
-import { show, superscript } from '@/lib/functions/format';
+import { show } from '@/lib/functions/format';
 import { INK } from './palette';
 
 /**
