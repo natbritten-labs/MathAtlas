@@ -55,7 +55,7 @@ export default function QuantaPage() {
           <OneAtATimeDemo />
         </ClientOnly>
         <p className={PROSE}>
-          Geoffrey Taylor photographed interference fringes in light so faint that there was rarely more than one photon in the box, in 1909. With electrons, Merli, Missiroli and Pozzi filmed a pattern building up in 1976, and Tonomura’s group at Hitachi made
+          Geoffrey Taylor photographed interference fringes in 1909, in light so faint that, by today’s reckoning, there was rarely more than one photon in the box. With electrons, Merli, Missiroli and Pozzi published pictures of a pattern building up in 1976, and Tonomura’s group at Hitachi made
           a celebrated version in 1989, using a charged wire in place of slits. In 2025 a group at MIT scattered light from single atoms, used as the two slits, and confirmed that the more an atom’s state records the photon’s
           path, the weaker the fringes, by just the amount quantum mechanics predicts.
         </p>

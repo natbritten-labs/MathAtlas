@@ -77,7 +77,7 @@ export default function DispersionPage() {
           <SkyDemo />
         </ClientOnly>
         <p className={PROSE}>
-          An air molecule is a few thousand times smaller than a wavelength of light. The wave shakes its electrons all together, and the shaken charge sends out light in all directions. Lord Rayleigh showed in 1871 that the share
+          An air molecule is more than a thousand times smaller than a wavelength of light. The wave shakes its electrons all together, and the shaken charge sends out light in all directions. Lord Rayleigh showed in 1871 that the share
           scattered grows as 1/λ⁴. The sky is blue because we see scattered light; the sunset is red because we see what is left. Water droplets in a cloud are larger than the wavelength and scatter all colours alike, so clouds are white.
         </p>
         <DeepDive title="Where the fourth power comes from" accentColor="fuchsia">

@@ -63,7 +63,7 @@ export default function OscillationsPage() {
         </TheoremProof>
         <p className="text-sm leading-relaxed text-muted-foreground">
           The independence of amplitude is what makes oscillators good clocks: a balance spring in a watch keeps the same beat whether it swings wide just after winding or
-          narrowly hours later. The phase angle ωt + φ will matter in every lesson that follows. Two waves that add up or cancel are, at each point, two of these circles
+          narrowly hours later. Waves carry the same phase angle ωt + φ. Two waves that add up or cancel are, at each point, two of these circles
           turning in or out of step.
         </p>
       </section>
@@ -83,7 +83,7 @@ export default function OscillationsPage() {
         </ClientOnly>
         <p className="text-sm leading-relaxed text-muted-foreground">
           A pendulum is pulled back by the part of gravity along its arc, proportional to sin θ rather than θ. For small swings sin θ ≈ θ and the pendulum is a spring with
-          period 2π√(L/g), the rule Christiaan Huygens used for the first pendulum clock in 1656. Large swings are slower. The closed loops of the phase portrait are swings; the
+          period 2π√(L/g), a result published in 1673 by Christiaan Huygens, who had built the first pendulum clock in 1656. Large swings are slower. The closed loops of the phase portrait are swings; the
           red curve through ±180° separates them from the motions that go right over the top.
         </p>
         <DeepDive title="The exact period and the arithmetic–geometric mean" accentColor="fuchsia">

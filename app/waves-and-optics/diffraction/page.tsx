@@ -91,17 +91,17 @@ export default function DiffractionPage() {
           the first dark ring of the other. This is why telescopes are built large. A bigger mirror collects more light, and it also draws smaller discs.
         </p>
         <p className={PROSE}>
-          Radio astronomers face a harder version, since their wavelengths are a hundred thousand times longer. They combine dishes far apart so that D becomes the distance between dishes. The Event Horizon Telescope, which made
+          Radio astronomers face a harder version, since their wavelengths are thousands to hundreds of thousands of times longer. They combine dishes far apart so that D becomes the distance between dishes. The Event Horizon Telescope, which made
           the first picture of a black hole’s shadow in 2019, links dishes across the Earth: at a wavelength of 1.3 mm, with D about the size of the planet, λ/D is some twenty-five millionths of an arcsecond.
         </p>
         <DeepDive title="The bright spot that settled an argument" accentColor="fuchsia">
           <p>
-            In 1818 the French Academy offered a prize for an account of diffraction. Augustin Fresnel sent in a wave theory. One of the judges, Siméon Poisson, believed light was made of particles, and looked for a flaw. He
+            In 1818 Augustin Fresnel sent the French Academy a wave theory of diffraction, as an entry for its prize on the subject. One of the judges, Siméon Poisson, believed light was made of particles, and looked for a flaw. He
             found that Fresnel’s theory predicted something that seemed absurd: in the middle of the shadow of a small round disc there should be a bright spot, as bright as if the disc were not there.
           </p>
           <p>
             The reason is symmetry. The centre of the shadow is equally far from every point on the disc’s rim, so all the light bending round the edge arrives in step. François Arago, another judge, did the experiment and saw the
-            spot. Fresnel won the prize.
+            spot. Fresnel won the prize in 1819.
           </p>
         </DeepDive>
       </section>

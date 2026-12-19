@@ -1,4 +1,4 @@
-Every wave is built from oscillations. Each bit of a string, of the air or of a pond moves back and forth about where it rests, a little out of step with its neighbours. So this module starts with one thing that oscillates: a mass on a spring.
+Every wave is built from oscillations. Each bit of a string, of the air or of a pond moves back and forth about where it rests, a little out of step with its neighbours. So start with one thing that oscillates: a mass on a spring.
 
 Pull the mass aside and the spring pulls back with a force proportional to how far you pulled. Robert Hooke published that rule in 1678. In the first demo, drag the pink mass sideways and let it go. On the right, its state is one point: position across, velocity up. That point goes round a circle at a steady rate, and the yellow dot below it, its shadow on the axis, slides back and forth exactly as the mass does. Simple harmonic motion is circular motion seen edge on. Pull the mass further and the circle gets bigger, but it is still covered in the same time, so the period does not change. That is why springs and pendulums make good clocks.
 
