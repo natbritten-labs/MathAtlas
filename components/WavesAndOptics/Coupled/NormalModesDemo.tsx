@@ -138,7 +138,9 @@ export function NormalModesDemo() {
           <DemoStat value={fmt(chainModeFrequency(1, n), 4)} label="2 sin(π / 2(N + 1)), exact" tone="teal" />
         </div>
         <DemoCallout>
-          {pure ? (
+          {coeffs.every((c) => Math.abs(c) <= 0.02) ? (
+            <>Every mass starts at rest in its place, so nothing moves. Drag one up or down, or press a mode number.</>
+          ) : pure ? (
             <>
               A pure mode: every mass moves in step, with the same frequency, and the shape only scales up and down. A normal mode is an eigenvector of the stiffness matrix, and
               the frequency is the square root of its eigenvalue.

@@ -3,6 +3,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { exerciseDemo } from '../proofs/driveDemo';
 
+import { useDemoSound } from '@/components/WavesAndOptics/shared/kit';
 import { AnyWellDemo } from '@/components/WavesAndOptics/Oscillations/AnyWellDemo';
 import { PendulumPortraitDemo } from '@/components/WavesAndOptics/Oscillations/PendulumPortraitDemo';
 import { PhaseCircleDemo } from '@/components/WavesAndOptics/Oscillations/PhaseCircleDemo';
@@ -65,6 +66,7 @@ function recordingContext(canvas: HTMLCanvasElement) {
     getImageData: (_x, _y, w, h) => ({ width: w, height: h, data: new Uint8ClampedArray(Number(w) * Number(h) * 4) }),
     createLinearGradient: () => gradient,
     createRadialGradient: () => gradient,
+    createConicGradient: () => gradient,
     getLineDash: () => [],
     getTransform: () => ({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 }),
   };
@@ -133,6 +135,113 @@ describe('Waves and Optics demos', () => {
     unmount();
     expect([...new Set(bad)].slice(0, 5)).toEqual([]);
   }, 60000);
+});
+
+/** Move the slider with this label to a value. */
+const slide = (name: RegExp, value: number) => fireEvent.change(screen.getByRole('slider', { name }), { target: { value: String(value) } });
+
+describe('callouts agree with the numbers beside them', () => {
+  it('a near-critical swing is not said to ring for zero swings', () => {
+    const { container } = render(<DampingDemo />);
+    slide(/Damping rate/, 12.55);
+    expect(container.textContent).toContain('Underdamped');
+    expect(container.textContent).not.toMatch(/about 0 swings|γ = —/);
+  });
+
+  it('at the critical wind the twist is not said to grow', () => {
+    const { container } = render(<FlutterDemo />);
+    slide(/Wind speed/, 8);
+    expect(container.textContent).toContain('Exactly at the critical speed');
+  });
+
+  it('claims Q times only at the natural frequency', () => {
+    const { container } = render(<ResonanceCurveDemo />);
+    slide(/Drive frequency/, 1);
+    expect(container.textContent).toContain('Q = 8 times as far');
+    slide(/Drive frequency/, 1.03);
+    expect(container.textContent).not.toContain('Q = 8 times as far');
+    expect(container.textContent).toContain('Close to resonance');
+  });
+
+  it('a lamp at twice the focal length gives an image of the same size', () => {
+    const { container } = render(<ThinLensDemo />);
+    slide(/Distance of the object/, 30);
+    expect(container.textContent).toContain('the same size as the object');
+    slide(/Distance of the object/, 25);
+    expect(container.textContent).toContain('larger than the object');
+  });
+
+  it('two crossed polarisers are not said to turn the light', () => {
+    const { container } = render(<ThreePolarisersDemo />);
+    fireEvent.click(screen.getByText('A whole stack'));
+    slide(/Polarisers, turned/, 2);
+    expect(container.textContent).toContain('nothing gets through');
+  });
+
+  it('counts every rainbow of a coarse grating in slanted light', () => {
+    const { container } = render(<DiscGratingDemo />);
+    fireEvent.click(screen.getByText('Choose the spacing'));
+    slide(/Spacing of the lines/, 4000);
+    slide(/Slant/, 80);
+    // d(1 + sin 80°)/400 nm = 19.8 orders thrown back, and none forward.
+    expect(container.textContent).toMatch(/(19)rainbows/);
+  });
+
+  it('every metal gives enough readings to fit a line', () => {
+    const { container } = render(<PhotoelectricDemo />);
+    fireEvent.click(screen.getByText('Platinum'));
+    fireEvent.click(screen.getByText('Measure at many colours'));
+    fireEvent.click(screen.getByText('Measure at many colours'));
+    const h = Number(/([\d.]+) × 10−34Planck/.exec(container.textContent ?? '')?.[1]);
+    expect(Math.abs(h - 6.626)).toBeLessThan(0.7);
+  });
+
+  it('a siren too fast to play says so without blaming the browser', () => {
+    const { container } = render(<DopplerDemo />);
+    fireEvent.click(screen.getByText('Mach 2'));
+    expect(container.textContent).toContain('to hear it go past');
+    expect(container.textContent).not.toContain('This browser cannot play sound');
+  });
+});
+
+describe('demo sound', () => {
+  it('stops when the reader switches tabs and when the demo unmounts', () => {
+    const stopped = vi.fn();
+    function Probe() {
+      const ref = React.useRef<HTMLDivElement>(null);
+      const sound = useDemoSound(ref);
+      return (
+        <div ref={ref}>
+          <button onClick={() => sound.play(() => stopped)}>{sound.playing ? 'on' : 'off'}</button>
+        </div>
+      );
+    }
+    const node = { gain: { value: 0, setTargetAtTime() {} }, connect() {} };
+    vi.stubGlobal(
+      'AudioContext',
+      class {
+        state = 'running';
+        currentTime = 0;
+        destination = {};
+        createGain = () => node;
+      },
+    );
+    const hidden = vi.spyOn(document, 'hidden', 'get');
+    const { unmount } = render(<Probe />);
+    const button = screen.getByRole('button');
+    fireEvent.click(button);
+    expect(button.textContent).toBe('on');
+    hidden.mockReturnValue(true);
+    fireEvent(document, new Event('visibilitychange'));
+    expect(stopped).toHaveBeenCalledTimes(1);
+    expect(button.textContent).toBe('off');
+    hidden.mockReturnValue(false);
+    fireEvent.click(button);
+    unmount();
+    expect(stopped).toHaveBeenCalledTimes(2);
+    hidden.mockRestore();
+    vi.unstubAllGlobals();
+  });
 });
 
 describe('Waves and Quanta callouts', () => {

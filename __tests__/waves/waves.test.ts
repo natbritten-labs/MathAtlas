@@ -11,7 +11,7 @@ import {
   pairMotion,
   transferTime,
 } from '@/lib/waves/coupled';
-import { WaveString, harmonicFrequency, junction, modeSum, pluckCoefficient, pluckShape, sineCoefficients, stringSpeed } from '@/lib/waves/string';
+import { WaveString, harmonicFrequency, junction, modeSum, pluckCoefficient, pluckShape, sineCoefficients, stringSpeed, trackJunction } from '@/lib/waves/string';
 import { MAX_COURANT_2D, Membrane, drawWall, freeSquareFrequency, huygensEnvelope } from '@/lib/waves/membrane';
 
 describe('coupled pendulums', () => {
@@ -130,6 +130,23 @@ describe('the string solver', () => {
     const e0 = s.energy();
     while (s.t < 1.2) s.step();
     expect(s.energy() / e0).toBeLessThan(1e-3);
+  });
+
+  it('the knot demo’s measured heights match the formulas for very light and very heavy strings', () => {
+    for (const ratio of [0.01, 0.25, 4, 100]) {
+      const c2 = 1 / Math.sqrt(ratio);
+      const w = new WaveString({ points: 1201, speed: (x) => (x < 0.5 ? 1 : c2), left: 'open', right: 'open', courant: 0.95 });
+      w.setTravelling((x) => Math.exp(-(((x - 0.2) / 0.035) ** 2)), 1);
+      const best = { r: 0, t: 0 };
+      // Run on until every pulse has left: the record must not fade with them.
+      while (w.t < 1) {
+        w.step();
+        trackJunction(w, best, 0.42);
+      }
+      const expected = junction(1, c2);
+      expect(Math.abs(best.r - expected.reflected)).toBeLessThan(0.004);
+      expect(Math.abs(best.t - expected.transmitted)).toBeLessThan(0.004);
+    }
   });
 
   it('a junction reflects and transmits the amounts impedance predicts', () => {

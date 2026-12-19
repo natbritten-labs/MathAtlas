@@ -68,6 +68,8 @@ export function FocusDemo() {
   const target: [number, number] = shape === 'ellipse' ? [CX + c, CY] : [P_VERTEX - P_FOCUS, CY];
   const arrival = shape === 'ellipse' ? 2 * A * s : P_VERTEX - 34 + P_FOCUS;
   const END = arrival * 1.6;
+  // Straight up from the focus the wall is A·s·(1 − e²) away; keep the pebble clear of it.
+  const maxOffset = Math.min(30, Math.floor(A * s * (1 - ecc * ecc)) - 5);
 
   const build = (sh: Shape, e: number, at: [number, number] | null) => {
     let m: Membrane;
@@ -185,7 +187,7 @@ export function FocusDemo() {
               value={ecc}
               displayValue={fmt(ecc, 2)}
               min={0}
-              max={0.9}
+              max={0.8}
               step={0.01}
               onValueChange={(v) => {
                 setEcc(v);
@@ -198,7 +200,7 @@ export function FocusDemo() {
               value={drop ? Math.round(Math.hypot(drop[0] - f1[0], drop[1] - f1[1])) : 0}
               displayValue={drop ? `${fmt(Math.hypot(drop[0] - f1[0], drop[1] - f1[1]), 0)} cells` : 'on it'}
               min={0}
-              max={30}
+              max={maxOffset}
               step={1}
               onValueChange={(v) => {
                 const at: [number, number] | null = v === 0 ? null : [f1[0], f1[1] - v];

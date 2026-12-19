@@ -43,14 +43,14 @@ export function PendulumPortraitDemo() {
         // A turning point: the angular velocity changes sign from positive to negative.
         if (before > 0 && s.s[1] <= 0) {
           const tc = s.t - (H * s.s[1]) / (s.s[1] - before);
-          s.turns.push(tc);
+          if (s.turns.length < 2) s.turns.push(tc);
+          else continue;
           if (s.turns.length === 2) {
             const period = s.turns[1] - s.turns[0];
             const deg = release;
             setTimings((list) => [...list.filter((p) => Math.abs(p.deg - deg) > 0.5).slice(-24), { deg, ratio: period / (2 * Math.PI) }]);
           }
         }
-        if (s.t > 200) break;
       }
       trail.current.push([s.s[0], s.s[1]]);
       if (trail.current.length > 500) trail.current.shift();

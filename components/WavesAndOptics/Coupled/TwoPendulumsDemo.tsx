@@ -33,14 +33,19 @@ export function TwoPendulumsDemo() {
     redraw();
   };
 
+  const T = transferTime(W0, kappa);
+
   useSimLoop(
     (dt) => {
       time.current += dt * SPEED;
       const [a, b] = STARTS[start];
       const m = pairMotion(a * 0.25, b * 0.25, W0, kappa, time.current);
       const [e1, e2] = pairEnergies(m.x1, m.x2, m.v1, m.v2, W0, kappa);
-      trace.current.push([time.current, e1, e2]);
-      if (trace.current.length > 2000) trace.current.shift();
+      // Enough samples to cover the whole window, however slow the exchange.
+      const window = Math.max(4 * T, 10);
+      const last = trace.current[trace.current.length - 1];
+      if (!last || time.current - last[0] >= window / 1600) trace.current.push([time.current, e1, e2]);
+      while (trace.current.length && trace.current[0][0] < time.current - window * 1.02) trace.current.shift();
       redraw();
     },
     running,
@@ -50,7 +55,6 @@ export function TwoPendulumsDemo() {
   const [a, b] = STARTS[start];
   const m = pairMotion(a * 0.25, b * 0.25, W0, kappa, time.current);
   const { together, opposite } = pairModes(W0, kappa);
-  const T = transferTime(W0, kappa);
 
   const ref = useCanvas(
     (ctx, width, height) => {
@@ -88,7 +92,7 @@ export function TwoPendulumsDemo() {
       line(ctx, plot.left, plot.y(0), plot.left + plot.width, plot.y(0), INK.grid);
       drawCurve(ctx, plot, tr.map(([t, e]) => [t, e / e0] as [number, number]), INK.wave, 2);
       drawCurve(ctx, plot, tr.map(([t, , e]) => [t, e / e0] as [number, number]), INK.other, 2);
-      for (let k = 1; k * T < plot.xInv(plot.left + plot.width); k++) {
+      for (let k = 1; start === 'one' && k * T < plot.xInv(plot.left + plot.width); k++) {
         const x = plot.x(k * T);
         if (x > plot.left) line(ctx, x, plot.top, x, plot.top + plot.height, INK.exact, 1, [3, 4]);
       }
@@ -110,7 +114,7 @@ export function TwoPendulumsDemo() {
           <ActionButton onClick={() => restart('together')}>Both together</ActionButton>
           <ActionButton onClick={() => restart('opposite')}>Both opposite</ActionButton>
         </PlayButtons>
-        <LabeledSlider label="Spring strength κ" value={kappa} displayValue={fmt(kappa, 1)} min={0.2} max={12} step={0.2} onValueChange={(v) => { setKappa(v); restart(); }} />
+        <LabeledSlider label="Spring strength κ" value={kappa} displayValue={fmt(kappa, 1)} min={0.6} max={12} step={0.2} onValueChange={(v) => { setKappa(v); restart(); }} />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <DemoStat value={`${fmt(together / (2 * Math.PI), 3)} Hz`} label="together mode" />
           <DemoStat value={`${fmt(opposite / (2 * Math.PI), 3)} Hz`} label="opposite mode" />
@@ -120,7 +124,7 @@ export function TwoPendulumsDemo() {
         <DemoCallout>
           {start === 'one' ? (
             <>
-              Only one pendulum starts swinging, yet after {fmt(T, 1)} s (the dashed lines) all the energy is in the other. Starting one alone is half of each mode, and the two
+              Only one pendulum starts swinging, yet after {fmt(T, 1)} s (the dashed lines) {kappa <= 4 ? 'all' : 'almost all'} the energy is in the other. Starting one alone is half of each mode, and the two
               modes drift out of step at the beat rate ω<sub>2</sub> − ω<sub>1</sub>. Weaken the spring and the exchange slows down.
             </>
           ) : start === 'together' ? (

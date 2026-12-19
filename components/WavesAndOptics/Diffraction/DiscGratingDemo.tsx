@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { gratingAngle } from '@/lib/waves/interference';
 import { wavelengthColour } from '@/lib/waves/colour';
-import { CanvasBox, DEG, INK, disc, fmt, label, line, useCanvas } from '../shared/kit';
+import { CanvasBox, DEG, INK, clamp, disc, fmt, label, line, useCanvas } from '../shared/kit';
 
 /**
  * A compact disc as a reflection grating: white light comes down on evenly spaced tracks, and each
@@ -29,7 +29,8 @@ export function DiscGratingDemo() {
   const ti = incidence * DEG;
 
   const orders: { m: number; from: number; to: number }[] = [];
-  for (let m = -8; m <= 8; m++) {
+  const highest = Math.ceil((2 * d) / NMS[0]); // |sin θₘ − sin θᵢ| cannot pass 2
+  for (let m = -highest; m <= highest; m++) {
     if (m === 0) continue;
     const angles = NMS.map((nm) => gratingAngle(m, nm, d, ti)).filter(Number.isFinite);
     if (angles.length > 1) orders.push({ m, from: Math.min(...angles), to: Math.max(...angles) });
@@ -51,21 +52,20 @@ export function DiscGratingDemo() {
         line(ctx, cx, cy, x, y, INK.grid, 1, [3, 4]);
       }
       // Coloured rays for every order, weakest orders fainter.
-      for (const o of orders)
+      for (const o of orders) {
+        // One fan per order, filled with a gradient that turns with the angle, so there are no seams.
+        const fan = ctx.createConicGradient(o.from - Math.PI / 2, cx, cy);
         for (const nm of NMS) {
-          // A thin wedge from this wavelength to the next, so wide orders stay filled in.
-          const from = gratingAngle(o.m, nm - 2, d, ti);
-          const to = gratingAngle(o.m, nm + 2.4, d, ti);
-          if (!Number.isFinite(from) || !Number.isFinite(to)) continue;
-          ctx.globalAlpha = 0.9 / Math.abs(o.m);
-          ctx.fillStyle = wavelengthColour(nm);
-          ctx.beginPath();
-          ctx.moveTo(...P(from, 10));
-          ctx.lineTo(...P(from, R));
-          ctx.lineTo(...P(to, R));
-          ctx.lineTo(...P(to, 10));
-          ctx.fill();
+          const th = gratingAngle(o.m, nm, d, ti);
+          if (Number.isFinite(th)) fan.addColorStop(clamp((th - o.from) / (2 * Math.PI), 0, 1), wavelengthColour(nm));
         }
+        ctx.globalAlpha = 0.9 / Math.abs(o.m);
+        ctx.fillStyle = fan;
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, o.from - Math.PI / 2, o.to - Math.PI / 2);
+        ctx.arc(cx, cy, 10, o.to - Math.PI / 2, o.from - Math.PI / 2, true);
+        ctx.fill();
+      }
       ctx.globalAlpha = 1;
       const [ix, iy] = P(-ti, R);
       line(ctx, ix, iy, cx, cy, '#ffffff', 4);

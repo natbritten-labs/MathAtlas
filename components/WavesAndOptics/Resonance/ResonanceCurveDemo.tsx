@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
-import { drivenAmplitude, drivenPhaseLag, powerHalfWidth, resonantFrequency, rk4, simulateDrivenAmplitude, type State } from '@/lib/waves/oscillators';
+import { drivenAmplitude, drivenPhaseLag, halfPowerPoints, resonantFrequency, rk4, simulateDrivenAmplitude, type State } from '@/lib/waves/oscillators';
 import { CanvasBox, INK, Key, Legend, PlayButtons, disc, drawAxes, drawCurve, fmt, label, line, makePlot, useCanvas, useRedraw, useSimLoop } from '../shared/kit';
 
 /**
@@ -59,6 +59,7 @@ export function ResonanceCurveDemo() {
     setPoints(ws.map((w) => ({ w, a: simulateDrivenAmplitude(W0, gamma, w, 0.1) })));
   };
 
+  const half = halfPowerPoints(W0, gamma);
   const peak = drivenAmplitude(W0, gamma, resonantFrequency(W0, gamma), 0.1);
   const traceRef = useCanvas(
     (ctx, width, height) => {
@@ -88,11 +89,9 @@ export function ResonanceCurveDemo() {
       }
       drawCurve(ctx, plot, curve, INK.exact, 2);
       // Half-power width.
-      const width2 = powerHalfWidth(W0, gamma);
-      const wr = resonantFrequency(W0, gamma);
-      if (Number.isFinite(width2)) {
+      if (half) {
         const y = plot.y(peak / Math.SQRT2);
-        line(ctx, plot.x(wr - width2 / 2), y, plot.x(wr + width2 / 2), y, INK.energy, 2);
+        line(ctx, plot.x(half[0]), y, plot.x(half[1]), y, INK.energy, 2);
       }
       line(ctx, plot.x(omega), plot.top, plot.x(omega), plot.top + plot.height, INK.wave, 1, [4, 4]);
       for (const p of points) disc(ctx, plot.x(p.w), plot.y(p.a), 4, INK.measured);
@@ -103,7 +102,7 @@ export function ResonanceCurveDemo() {
 
   const steady = drivenAmplitude(W0, gamma, omega, 0.1);
   const lag = drivenPhaseLag(W0, gamma, omega);
-  const fwhm = powerHalfWidth(W0, gamma);
+  const fwhm = half ? half[1] - half[0] : NaN;
   return (
     <DemoFrame>
       <div ref={box}>
@@ -154,19 +153,24 @@ export function ResonanceCurveDemo() {
           <DemoStat value={fmt(W0 / fwhm, 1)} label="ω_0 ÷ width: Q again" tone="amber" />
         </div>
         <DemoCallout>
-          {Math.abs(omega - 1) < 0.04 ? (
+          {omega === 1 ? (
             <>
-              At resonance the response is Q = {Q} times larger than a slow push of the same strength would give, and it lags the drive by a quarter cycle: the push is always
+              Driven at its natural frequency, the mass swings Q = {Q} times as far as a steady push of the same strength would move it, and it lags the drive by a quarter cycle: the push is always
               in step with the velocity, so it adds energy on every swing until friction takes it out as fast.
+            </>
+          ) : Math.abs(omega - 1) < 0.75 / Q ? (
+            <>
+              Close to resonance: {fmt(steady / 0.1, 1)} times the static stretch, against {Q} at ω = ω<sub>0</sub>. The lag of {fmt((lag * 180) / Math.PI, 0)}° is changing fast here. Within a band about 1/Q
+              wide it swings from nearly in step to nearly opposite.
             </>
           ) : omega < 1 ? (
             <>
-              Driven slowly, the mass follows the force almost in step (a lag of {fmt((lag * 180) / Math.PI, 0)}°). The first few swings mix the drive frequency with the natural
+              Driven slowly, the mass more or less follows the force (a lag of {fmt((lag * 180) / Math.PI, 0)}°). The first few swings mix the drive frequency with the natural
               one, a transient that dies away at the damping rate. Move the drive towards 1.
             </>
           ) : (
             <>
-              Driven faster than it likes to swing, the mass cannot keep up: the amplitude falls and it moves nearly opposite to the force ({fmt((lag * 180) / Math.PI, 0)}° behind).
+              Driven faster than it likes to swing, the mass cannot keep up: the amplitude falls and it moves more and more against the force ({fmt((lag * 180) / Math.PI, 0)}° behind).
             </>
           )}
         </DemoCallout>

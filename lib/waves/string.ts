@@ -167,6 +167,22 @@ export class WaveString {
   }
 }
 
+/**
+ * Keep the tallest reflected and transmitted displacements seen so far, for a pulse that started on
+ * the left of a knot at the middle. `split` is the time by which the incoming pulse has gone; before
+ * that the left side still holds it. The right side counts from the start, because on a light string
+ * the pulse crosses and leaves quickly.
+ */
+export function trackJunction(w: WaveString, best: { r: number; t: number }, split: number) {
+  const half = Math.floor(w.n / 2);
+  const t = w.peak(half + 10, w.n).value;
+  if (Math.abs(t) > Math.abs(best.t)) best.t = t;
+  if (w.t > split) {
+    const r = w.peak(0, half - 10).value;
+    if (Math.abs(r) > Math.abs(best.r)) best.r = r;
+  }
+}
+
 /** Wave speed on a string of tension T and mass per length μ: √(T/μ). */
 export function stringSpeed(tension: number, density: number): number {
   return Math.sqrt(tension / density);

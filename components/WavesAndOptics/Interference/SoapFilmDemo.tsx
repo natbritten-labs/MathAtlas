@@ -123,7 +123,7 @@ export function SoapFilmDemo() {
               </>
             )
           ) : film === 'oil' ? (
-            <>An oil slick works the same way. Its sheen changes with thickness, so the bands on a wet road are a contour map of the oil. Where it thins out, it fades to black against the water.</>
+            <>An oil slick works the same way. Its sheen changes with thickness, so the bands on a wet road are a contour map of the oil. Where it thins out to almost nothing the colours go, and only water’s own faint reflection is left.</>
           ) : (
             <>
               Bare glass reflects {fmt(filmReflectance(0, 550, 1, 1.38, 1.52) * 100, 1)}%. Now both reflections flip, so a layer a quarter of a wavelength thick, about {fmt(550 / 4 / 1.38, 0)} nm, makes them cancel. Green light is reduced most, and the

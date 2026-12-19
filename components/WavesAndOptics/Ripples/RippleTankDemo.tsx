@@ -15,6 +15,7 @@ const NX = 148;
 const NY = 111;
 const COURANT = 0.6;
 const STEPS = 3;
+const GAP = 11; // open cells between the two pieces of wall, once their thickness is counted
 
 type Tool = 'pebble' | 'wall' | 'erase';
 type Scene = 'empty' | 'mirror' | 'gap' | 'corner';
@@ -53,7 +54,11 @@ export function RippleTankDemo() {
   const sim = useRef<Membrane | null>(null);
 
   const setSource = (m: Membrane, on: boolean, wavelength: number) => {
-    m.sources = on ? [{ x: 34, y: 55, omega: (2 * Math.PI) / wavelength, amplitude: 1 }] : [];
+    const omega = (2 * Math.PI) / wavelength;
+    // Carry the phase over, so a change of wavelength does not jerk the dipper.
+    const old = m.sources[0];
+    const phase = old ? (old.omega * m.t + (old.phase ?? 0) - omega * m.t) % (2 * Math.PI) : -omega * m.t;
+    m.sources = on ? [{ x: 34, y: 55, omega, amplitude: 1, phase }] : [];
   };
   const build = (next: Scene) => {
     const m = new Membrane({ nx: NX, ny: NY, edge: 'absorbing', courant: COURANT, sponge: 14, damping: 0.001 });
@@ -192,7 +197,7 @@ export function RippleTankDemo() {
         />
         <div className="grid grid-cols-2 gap-3">
           <DemoStat value={`${fmt((100 * lit) / m.u.length, 0)}%`} label="of the water is moving" tone="amber" />
-          <DemoStat value={fmt(14 / lambda, 2)} label="gap width ÷ wavelength (in “A wall with a gap”)" />
+          <DemoStat value={fmt(GAP / lambda, 2)} label="gap width ÷ wavelength (in “A wall with a gap”)" />
         </div>
         <DemoCallout>{CALLOUT[scene]}</DemoCallout>
         <DemoNote>

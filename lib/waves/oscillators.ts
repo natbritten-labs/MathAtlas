@@ -206,12 +206,13 @@ export function resonantFrequency(omega0: number, gamma: number): number {
 }
 
 /**
- * Full width at half maximum of the power curve A(ω)², found numerically by bisection on each
- * side of the peak. For light damping it is very nearly γ, so Q ≈ ω₀ / width.
+ * The two frequencies at which the power A(ω)² is half its peak, found by bisection on each side.
+ * For light damping they are very nearly γ apart, so Q ≈ ω₀ / width. Null when the damping is so
+ * heavy that the curve never falls to half below the peak.
  */
-export function powerHalfWidth(omega0: number, gamma: number): number {
+export function halfPowerPoints(omega0: number, gamma: number): [number, number] | null {
   const peak = resonantFrequency(omega0, gamma);
-  if (peak === 0) return NaN;
+  if (peak === 0) return null;
   const P = (w: number) => drivenAmplitude(omega0, gamma, w) ** 2;
   const half = P(peak) / 2;
   const solve = (lo: number, hi: number, rising: boolean) => {
@@ -222,10 +223,10 @@ export function powerHalfWidth(omega0: number, gamma: number): number {
     }
     return 0.5 * (lo + hi);
   };
-  if (P(0) > half) return NaN;
+  if (P(0) > half) return null;
   const left = solve(0, peak, true);
   const right = solve(peak, peak * 10 + 10 * gamma, false);
-  return right - left;
+  return [left, right];
 }
 
 /** Drive the oscillator at ω from rest and return the steady amplitude it settles to, by simulation. */

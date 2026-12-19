@@ -14,7 +14,7 @@ import {
   harmonic,
   measuredPeriod,
   pendulumPeriodRatio,
-  powerHalfWidth,
+  halfPowerPoints,
   qualityFactor,
   resonantFrequency,
   rk4,
@@ -130,9 +130,25 @@ describe('resonance', () => {
     expect(resonantFrequency(1, 2)).toBe(0);
   });
 
+  it('half-power points have half the peak power and sit either side of the peak', () => {
+    for (const gamma of [0.05, 0.3, 0.5]) {
+      const [lo, hi] = halfPowerPoints(1, gamma)!;
+      const peak = resonantFrequency(1, gamma);
+      expect(lo).toBeLessThan(peak);
+      expect(hi).toBeGreaterThan(peak);
+      for (const w of [lo, hi]) expect(drivenAmplitude(1, gamma, w) ** 2 / drivenAmplitude(1, gamma, peak) ** 2).toBeCloseTo(0.5, 9);
+    }
+    expect(halfPowerPoints(1, 1)).toBeNull();
+    expect(halfPowerPoints(1, 2)).toBeNull();
+  });
+
   it('the power curve is γ wide, so Q ≈ ω₀/width', () => {
+    const width = (gamma: number) => {
+      const [lo, hi] = halfPowerPoints(1, gamma)!;
+      return hi - lo;
+    };
     for (const gamma of [0.02, 0.05, 0.1]) {
-      expect(powerHalfWidth(1, gamma)).toBeCloseTo(gamma, 3);
+      expect(width(gamma)).toBeCloseTo(gamma, 3);
       expect(qualityFactor(1, gamma)).toBeCloseTo(1 / gamma, 9);
     }
   });

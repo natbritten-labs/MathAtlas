@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
-import { WaveString, junction } from '@/lib/waves/string';
+import { WaveString, junction, trackJunction } from '@/lib/waves/string';
 import { CanvasBox, INK, Key, Legend, PlayButtons, fmt, label, line, polyline, useCanvas, useRedraw, useSimLoop } from '../shared/kit';
 
 /**
@@ -13,6 +13,7 @@ import { CanvasBox, INK, Key, Legend, PlayButtons, fmt, label, line, polyline, u
 
 const POINTS = 1201;
 const SPEED = 0.22;
+const SPLIT = 0.42; // by now the incoming pulse has finished splitting
 
 export function JunctionDemo() {
   const [ratio, setRatio] = useState(4); // mass per length of the right string ÷ the left
@@ -20,7 +21,7 @@ export function JunctionDemo() {
   const [tick, redraw] = useRedraw();
   const box = useRef<HTMLDivElement>(null);
   const str = useRef<WaveString | null>(null);
-  const best = useRef({ r: 0, t: 0, e0: 1 });
+  const best = useRef({ r: 0, t: 0 });
   const carry = useRef(0);
 
   const build = (q: number) => {
@@ -28,7 +29,7 @@ export function JunctionDemo() {
     const w = new WaveString({ points: POINTS, speed: (x) => (x < 0.5 ? 1 : c2), left: 'open', right: 'open', courant: 0.95 });
     w.setTravelling((x) => Math.exp(-(((x - 0.2) / 0.035) ** 2)), 1);
     str.current = w;
-    best.current = { r: 0, t: 0, e0: w.energy() };
+    best.current = { r: 0, t: 0 };
   };
   if (!str.current) build(ratio);
   const reset = (q = ratio) => {
@@ -40,16 +41,11 @@ export function JunctionDemo() {
     (dt) => {
       const w = str.current!;
       carry.current += dt * SPEED;
+      let steps = 0;
       while (carry.current >= w.dt) {
         carry.current -= w.dt;
         w.step();
-      }
-      if (w.t > 0.42) {
-        const half = Math.floor(w.n / 2);
-        const r = w.peak(0, half - 10).value;
-        const t = w.peak(half + 10, w.n).value;
-        best.current.r = r;
-        best.current.t = t;
+        if (++steps % 4 === 0) trackJunction(w, best.current, SPLIT);
       }
       if (w.t > 1) reset();
       redraw();
@@ -61,7 +57,7 @@ export function JunctionDemo() {
   const w = str.current!;
   const c2 = 1 / Math.sqrt(ratio);
   const predicted = junction(1, c2);
-  const done = w.t > 0.42;
+  const done = w.t > SPLIT;
 
   const ref = useCanvas(
     (ctx, width, height) => {
@@ -148,7 +144,7 @@ export function JunctionDemo() {
         </Legend>
         <DemoNote>
           Equal tension on both strings, so the impedance Z = √(Tμ) is proportional to √μ and the wave speed to 1/√μ. Solved by finite differences on {POINTS} points with
-          absorbing ends; heights are measured as the largest displacement on each side once the pulse has split.
+          absorbing ends; heights are measured as the largest displacement seen on each side of the knot.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

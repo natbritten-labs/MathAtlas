@@ -33,6 +33,12 @@ export function FlutterDemo() {
     redraw();
   };
 
+  /** A deck that has come to rest needs a fresh nudge, or a stronger wind has nothing to feed. */
+  const changeWind = (v: number) => {
+    setWind(v);
+    if (sim.current.recentMax < 0.01) restart();
+  };
+
   useSimLoop(
     (dt) => {
       carry.current += dt * SPEED;
@@ -123,7 +129,7 @@ export function FlutterDemo() {
         />
         <PlayButtons running={running} onToggle={() => setRunning((r) => !r)} onReset={restart} resetLabel="Nudge from rest" />
         {mode === 'wind' ? (
-          <LabeledSlider label="Wind speed" value={wind} displayValue={fmt(wind, 1)} min={0} max={20} step={0.5} onValueChange={(v) => setWind(v)} />
+          <LabeledSlider label="Wind speed" value={wind} displayValue={fmt(wind, 1)} min={0} max={20} step={0.5} onValueChange={changeWind} />
         ) : (
           <LabeledSlider label="Push frequency ÷ the deck’s own" value={pushFreq} displayValue={fmt(pushFreq, 2)} min={0.2} max={2} step={0.01} onValueChange={(v) => { setPushFreq(v); restart(); }} />
         )}
@@ -152,6 +158,11 @@ export function FlutterDemo() {
             <>
               Below {fmt(crit, 1)} the wind’s push is outweighed by the deck’s own damping (net {fmt(net, 3)} &gt; 0) and a disturbance dies away. Raise the wind past the
               critical speed.
+            </>
+          ) : predicted === 0 ? (
+            <>
+              Exactly at the critical speed the wind feeds in just what the damping takes out, and a small twist neither grows nor fades by much. Raise the wind a little and the
+              twist builds up.
             </>
           ) : (
             <>

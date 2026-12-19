@@ -17,6 +17,7 @@ const SLAB0 = 430;
 const SLAB1 = 760;
 const COURANT = 0.5;
 const STEPS = 6;
+const ECHO_GONE = 2 * SLAB0 - START - 130;
 
 export function MaxwellDemo() {
   const [eps, setEps] = useState(2.25);
@@ -61,10 +62,12 @@ export function MaxwellDemo() {
         m.s0 = f.t;
         m.xs = c;
       } else if (f.t - m.s0 > 30) m.inSlab = (c - m.xs) / (f.t - m.s0);
+    }
+    // The echo, once it is clear of the face and before it runs off the left end.
+    if (f.t > enter && f.t < ECHO_GONE) {
       let peak = 0;
       for (let i = 1; i < SLAB0 - 5; i++) if (Math.abs(f.E[i]) > Math.abs(peak)) peak = f.E[i];
-      if (shape === 'pulse') m.reflected = peak;
-      else m.reflected = Math.abs(peak);
+      m.reflected = shape === 'pulse' ? peak : Math.abs(peak);
     }
   };
 

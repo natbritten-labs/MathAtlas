@@ -55,6 +55,8 @@ export function TelescopeDemo() {
   const dip = useMemo(() => twoStarDip(sep, lambda, D), [sep, lambda, D]);
   const k = (Math.PI * D) / lambda;
   const view = 5 * sep; // the picture always spans five separations
+  // Stars far apart have discs much smaller than a pixel: draw those a pixel and a half in radius, so they can be seen.
+  const drawn = Math.min(k, (3.83 * SIZE) / (1.5 * view));
 
   const image = useMemo(() => {
     const f = new Float32Array(SIZE * SIZE);
@@ -63,27 +65,27 @@ export function TelescopeDemo() {
       for (let i = 0; i < SIZE; i++) {
         const x = ((i + 0.5) / SIZE - 0.5) * view;
         const y = ((j + 0.5) / SIZE - 0.5) * view;
-        const v = airyFast(k * Math.hypot(x - sep / 2, y)) + airyFast(k * Math.hypot(x + sep / 2, y));
+        const v = airyFast(drawn * Math.hypot(x - sep / 2, y)) + airyFast(drawn * Math.hypot(x + sep / 2, y));
         f[j * SIZE + i] = v;
         top = Math.max(top, v);
       }
     for (let q = 0; q < f.length; q++) f[q] = Math.sqrt(f[q] / (top || 1)); // square root, so faint rings show
     return f;
-  }, [k, sep, view]);
+  }, [drawn, sep, view]);
   const profile = useMemo(() => {
     const one: [number, number][] = [];
     const two: [number, number][] = [];
     const sum: [number, number][] = [];
     for (let j = 0; j <= 500; j++) {
       const x = (j / 500 - 0.5) * view;
-      const a = airyFast(k * (x + sep / 2));
-      const b = airyFast(k * (x - sep / 2));
+      const a = airyFast(drawn * (x + sep / 2));
+      const b = airyFast(drawn * (x - sep / 2));
       one.push([x / sep, a]);
       two.push([x / sep, b]);
       sum.push([x / sep, a + b]);
     }
     return { one, two, sum };
-  }, [k, sep, view]);
+  }, [drawn, sep, view]);
 
   const ref = useCanvas(
     (ctx, width, height) => {
@@ -150,7 +152,7 @@ export function TelescopeDemo() {
           <Key colour={INK.measured}>both together</Key>
         </Legend>
         <DemoNote>
-          Two equal, independent point sources through a perfect circular opening; the picture always spans five separations and shows the square root of brightness so faint rings are visible. Telescopes on the ground are
+          Two equal, independent point sources through a perfect circular opening; the picture always spans five separations and shows the square root of brightness so faint rings are visible. Discs too small to draw are shown a pixel or two across. Telescopes on the ground are
           usually limited by the air at about half an arcsecond to one arcsecond, unless adaptive optics corrects for it. The eye’s own flaws limit it to about one arcminute. 1″ = 1/3600 of a degree; 1 mas = 0.001″.
         </DemoNote>
       </DemoControls>

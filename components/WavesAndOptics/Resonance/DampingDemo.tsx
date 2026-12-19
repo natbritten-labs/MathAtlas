@@ -13,6 +13,7 @@ import { CanvasBox, INK, Key, Legend, PlayButtons, disc, drawAxes, drawCurve, fm
 const OMEGA0 = 2 * Math.PI; // one swing a second
 const H = 1 / 600;
 const SPAN = 6;
+const REGIME = { none: 'undamped', under: 'underdamped', critical: 'critically damped', over: 'overdamped' } as const;
 
 export function DampingDemo() {
   const [gamma, setGamma] = useState(0.6);
@@ -97,7 +98,7 @@ export function DampingDemo() {
       drawCurve(ctx, plot, exact, INK.exact, 1.5, [6, 4]);
       drawCurve(ctx, plot, sim.current.trace, INK.wave, 2);
       disc(ctx, plot.x(Math.min(SPAN, sim.current.t)), plot.y(x), 4, INK.wave);
-      label(ctx, regime === 'under' ? 'underdamped' : regime === 'critical' ? 'critically damped' : regime === 'over' ? 'overdamped' : 'undamped', plot.left + plot.width - 6, plot.top + 10, INK.text, 'right');
+      label(ctx, REGIME[regime], plot.left + plot.width - 6, plot.top + 10, INK.text, 'right');
     },
     [tick, gamma],
   );
@@ -107,7 +108,7 @@ export function DampingDemo() {
     <DemoFrame>
       <div ref={box}>
         <CanvasBox>
-          <canvas ref={ref} className="h-[260px] w-full" role="img" aria-label={`A mass on a spring with damping rate ${fmt(gamma, 2)} per second, ${regime}ly damped, and its displacement against time`} />
+          <canvas ref={ref} className="h-[260px] w-full" role="img" aria-label={`A mass on a spring with damping rate ${fmt(gamma, 2)} per second, ${REGIME[regime]}, and its displacement against time`} />
         </CanvasBox>
       </div>
       <DemoControls>
@@ -132,15 +133,22 @@ export function DampingDemo() {
           <DemoStat value={Number.isFinite(Q) ? fmt(Q, 1) : '∞'} label="quality factor Q = ω_0/γ" tone="teal" />
           <DemoStat value={fmt(measured, 3)} label="γ measured from the peaks" tone="amber" />
           <DemoStat value={fmt(critical, 2)} label="critical damping 2ω_0" />
-          <DemoStat value={regime === 'under' ? `${fmt((2 * Math.PI) / Math.sqrt(OMEGA0 * OMEGA0 - (gamma * gamma) / 4), 3)} s` : '—'} label="time between swings" />
+          <DemoStat value={regime === 'under' || regime === 'none' ? `${fmt((2 * Math.PI) / Math.sqrt(OMEGA0 * OMEGA0 - (gamma * gamma) / 4), 3)} s` : '—'} label="time between swings" />
         </div>
         <DemoCallout>
           {regime === 'none' ? (
             <>No friction: the swing never dies. Every real oscillator loses something, to air, to heat in the spring, to sound.</>
           ) : regime === 'under' ? (
             <>
-              Underdamped. The swings shrink by e<sup>−γt/2</sup>, the dotted envelope, and the peaks of the simulation give γ = {fmt(measured, 3)}. With Q = {fmt(Q, 1)} it rings
-              for about {fmt(Q / Math.PI, 0)} swings before its amplitude falls to e<sup>−1</sup>. Damping also slows the swing a little: the period is longer than 1 s.
+              Underdamped. The swings shrink by e<sup>−γt/2</sup>, the dotted envelope{Number.isFinite(measured) ? <>, and the peaks of the simulation give γ = {fmt(measured, 3)}</> : null}.{' '}
+              {Q / Math.PI >= 1.5 ? (
+                <>
+                  With Q = {fmt(Q, 1)} it rings for about {fmt(Q / Math.PI, 0)} swings before its amplitude falls to e<sup>−1</sup>. Damping also slows the swing a little: the
+                  period is longer than 1 s.
+                </>
+              ) : (
+                <>With Q = {fmt(Q, 1)} the swing has mostly died away before it can repeat, and it is slower too: one swing would take longer than 1 s.</>
+              )}
             </>
           ) : regime === 'critical' ? (
             <>

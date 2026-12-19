@@ -55,7 +55,7 @@ export function PulseDemo() {
         carry.current -= w.dt;
         w.step();
       }
-      if (start !== 'hand' && w.t > 3) reset();
+      if (start !== 'hand' && w.t > (end === 'open' ? 1.2 : 2.1)) reset();
       redraw();
     },
     running,

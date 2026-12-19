@@ -112,11 +112,11 @@ export function FizeauDemo() {
               Dark. In the {fmt(trip * 1e6, 1)} millionths of a second that the light was away, a tooth moved exactly into the place of the gap. So the light travelled 2 × {DISTANCE.toLocaleString('en-US')} m while the wheel turned by 1/{2 * TEETH} of a turn: {Math.round(guess / 1000).toLocaleString('en-US')} km/s.
             </>
           ) : dark ? (
-            <>Dark again. The wheel has moved by one and a half teeth or more during the trip. Seeing this second eclipse at three times the speed of the first is a check on the method.</>
+            <>Dark again. A tooth is in the way again: during the trip the wheel has moved {fmt(order / 2, 1)} times the distance from one tooth to the next. An eclipse at {order} times the speed of the first is a check on the method.</>
           ) : revs > 18 && T > 0.97 ? (
             <>Bright again: the next gap has arrived just in time.</>
           ) : Math.abs(revs - 12.6) < 0.05 ? (
-            <>Fizeau judged the light to vanish at 12.6 turns a second, which gives {Math.round(guess / 1000).toLocaleString('en-US')} km/s, about 5% too high. The true first eclipse is at {fmt(SPEED_OF_LIGHT / (4 * TEETH * DISTANCE), 2)}. Judging the exact moment of darkness by eye was hard.</>
+            <>Fizeau judged the light to vanish at 12.6 turns a second, which gives {Math.round(guess / 1000).toLocaleString('en-US')} km/s, about 4.5% too high. The true first eclipse is at {fmt(SPEED_OF_LIGHT / (4 * TEETH * DISTANCE), 2)}. Judging the exact moment of darkness by eye was hard. The average of his 28 observations came out at about 315,000.</>
           ) : (
             <>Speed the wheel up slowly until the light goes out, and read off the speed of light.</>
           )}

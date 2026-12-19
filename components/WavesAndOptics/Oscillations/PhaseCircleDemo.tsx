@@ -35,6 +35,13 @@ export function PhaseCircleDemo() {
     redraw();
   };
 
+  /** Where to let go after k or m changes: the same width of swing, not wherever the mass is now. */
+  const releaseAgain = () => {
+    const { x0, v0 } = sim.current;
+    const a = Math.hypot(x0, v0 / omega);
+    return a > 0.1 ? Math.min(a, XMAX) : 0.8;
+  };
+
   useSimLoop(
     (dt) => {
       if (dragging.current) return;
@@ -196,8 +203,8 @@ export function PhaseCircleDemo() {
           <ActionButton onClick={() => restart(0, 0.8 * omega)}>kick from rest</ActionButton>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
-          <LabeledSlider label="Spring stiffness k" value={k} displayValue={`${fmt(k, 1)} N/m`} min={1} max={16} step={0.5} onValueChange={(value) => { setK(value); restart(sim.current.s[0]); }} />
-          <LabeledSlider label="Mass m" value={m} displayValue={`${fmt(m, 2)} kg`} min={0.25} max={4} step={0.25} onValueChange={(value) => { setM(value); restart(sim.current.s[0]); }} />
+          <LabeledSlider label="Spring stiffness k" value={k} displayValue={`${fmt(k, 1)} N/m`} min={1} max={16} step={0.5} onValueChange={(value) => { setK(value); restart(releaseAgain()); }} />
+          <LabeledSlider label="Mass m" value={m} displayValue={`${fmt(m, 2)} kg`} min={0.25} max={4} step={0.25} onValueChange={(value) => { setM(value); restart(releaseAgain()); }} />
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <DemoStat value={`${fmt(s.period, 3)} s`} label="period, timed" tone="amber" />

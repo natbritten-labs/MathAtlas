@@ -147,7 +147,7 @@ export function PhotoelectricDemo() {
           <ActionButton onClick={() => take([nm])} disabled={K <= 0.05}>
             Measure the stopping voltage
           </ActionButton>
-          <ActionButton onClick={() => take([210, 225, 240, 270, 300, 340, 400, 450, 500])}>Measure at many colours</ActionButton>
+          <ActionButton onClick={() => take([200, 205, 212, 220, 230, 240, 270, 300, 340, 400, 450, 500])}>Measure at many colours</ActionButton>
         </PlayButtons>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <DemoStat value={`${fmt(E, 2)} eV`} label="energy of each photon" />

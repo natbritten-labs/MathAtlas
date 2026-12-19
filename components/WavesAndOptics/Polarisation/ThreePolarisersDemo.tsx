@@ -115,7 +115,14 @@ export function ThreePolarisersDemo() {
           <DemoStat value={mode === 'three' ? (inserted === 'in' ? `${fmt(12.5 * Math.sin(2 * middle * DEG) ** 2, 2)}%` : '0%') : `${fmt(equalStepsTransmission(count) * 100, 2)}%`} label={mode === 'three' ? '⅛ sin² 2θ' : '½ cos^{2(N−1)}(90°/(N − 1))'} tone="teal" />
         </div>
         <DemoCallout>
-          {mode === 'many' ? (
+          {mode === 'many' && count === 2 ? (
+            <>With only two polarisers, the single step is the full 90°, and nothing gets through. Add more and the steps get smaller.</>
+          ) : mode === 'many' && count <= 4 ? (
+            <>
+              The steps are still big, {fmt(90 / (count - 1), 0)}° each, and each one loses a good share of the light: {fmt(final * 100, 1)}% gets through, out of the 50% that passes the first. Add more polarisers and the steps get
+              smaller.
+            </>
+          ) : mode === 'many' ? (
             <>
               Each small turn loses only a little, about the square of the step, and with more steps the total loss shrinks. With {count} polarisers {fmt(final * 100, 1)}% gets through, out of the 50% that passes the first. A stack
               of filters, each of which can only remove light, has turned its direction by 90°.

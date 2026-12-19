@@ -72,7 +72,7 @@ export function WaveSpeedDemo() {
   let lambda = NaN;
   if (mode === 'sine') {
     const ups: number[] = [];
-    const filled = Math.min(w.n - 1, Math.floor((w.t * w.c[0] - 2 / freq) / w.dx) * 1);
+    const filled = Math.min(w.n - 1, Math.floor((w.t * w.c[0]) / w.dx));
     for (let i = 1; i < Math.max(0, filled); i++) if (w.u[i - 1] < 0 && w.u[i] >= 0) ups.push(w.x(i - 1) + (w.dx * -w.u[i - 1]) / (w.u[i] - w.u[i - 1]));
     if (ups.length >= 2) lambda = (ups[ups.length - 1] - ups[0]) / (ups.length - 1);
   }
