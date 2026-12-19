@@ -65,7 +65,7 @@ export function normalTwin(returns: readonly number[], seed: number): number[] {
   return returns.map(() => m + s * randn(rng));
 }
 
-export interface MarginPoint {
+interface MarginPoint {
   /** The investor's own money. */
   equity: number;
   /** Assets over equity. */

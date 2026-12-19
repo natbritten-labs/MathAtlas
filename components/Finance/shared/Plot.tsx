@@ -20,14 +20,14 @@ export interface PlotLine {
   opacity?: number;
 }
 
-export interface PlotArea {
+interface PlotArea {
   pts: readonly (readonly [number, number])[];
   /** Lower edge, matching pts by index; the bottom of the chart (or zero) by default. */
   base?: readonly (readonly [number, number])[];
   color: string;
 }
 
-export interface PlotPoint {
+interface PlotPoint {
   x: number;
   y: number;
   color: string;
@@ -38,7 +38,7 @@ export interface PlotPoint {
   hollow?: boolean;
 }
 
-export interface PlotBar {
+interface PlotBar {
   /** Left and right edges. */
   x0: number;
   x1: number;
@@ -47,13 +47,13 @@ export interface PlotBar {
   color: string;
 }
 
-export interface Rule {
+interface Rule {
   at: number;
   color: string;
   label?: string;
 }
 
-export interface Frame {
+interface Frame {
   sx: (x: number) => number;
   sy: (y: number) => number;
   left: number;

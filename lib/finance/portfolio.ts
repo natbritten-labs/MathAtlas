@@ -145,11 +145,6 @@ export function marketRegression(asset: readonly number[], market: readonly numb
   return { beta: b, alpha: average(a) - b * average(m), r2: correlation(a, m) ** 2 };
 }
 
-/** The return the CAPM asks of an asset. */
-export function capmReturn(b: number, riskFree: number, premium: number): number {
-  return riskFree + b * premium;
-}
-
 /** Monthly returns of the five real funds, June 2003 to March 2023. */
 export const FUND_RETURNS = Object.fromEntries(
   (Object.keys(FUND_PRICES) as FundKey[]).map((k) => [k, simpleReturns(FUND_PRICES[k])])

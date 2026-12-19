@@ -125,7 +125,7 @@ export interface TreeNode {
 }
 
 /** Most steps a tree may have. */
-export const MAX_STEPS = 1000;
+const MAX_STEPS = 1000;
 
 /**
  * The Cox–Ross–Rubinstein tree: u = e^(σ√Δt), d = 1/u. Returns every node, layer by layer, when

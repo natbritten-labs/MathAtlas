@@ -111,7 +111,7 @@ export interface LoanMonth {
 }
 
 /** Longest loan the schedule will run to, in months. */
-export const MAX_MONTHS = 600;
+const MAX_MONTHS = 600;
 
 /**
  * Month by month: interest on what is owed, the rest of the payment off the balance. `extra` is

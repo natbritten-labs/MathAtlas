@@ -2,6 +2,7 @@
 
 import { OptimizationPageLayout } from '@/components/Optimization/OptimizationPageLayout';
 import { DeepDive } from '@/components/shared/DeepDive';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { LinearRegressionDemo } from '@/components/Optimization/LinearRegressionDemo';
 import { PortfolioOptimizationDemo } from '@/components/Optimization/PortfolioOptimizationDemo';
 import { OptimalTransportDemo } from '@/components/Optimization/OptimalTransportDemo';
@@ -29,7 +30,7 @@ export default function ApplicationsPage() {
         <PortfolioOptimizationDemo />
         <DeepDive title="Portfolio Optimization" accentColor="indigo">
           <p>Markowitz <strong>mean-variance optimization</strong> finds portfolios that maximize expected return for a given level of risk. The <strong>efficient frontier</strong> traces the best possible risk-return tradeoffs.</p>
-          <p><strong>Key insight:</strong> Diversification is not just intuition — it is an optimization result. The minimum variance portfolio typically assigns non-zero weight to many assets, reducing risk below any individual asset.</p>
+          <p><strong>Key insight:</strong> Diversification is not just intuition — it is an optimization result. The minimum variance portfolio typically assigns non-zero weight to many assets, reducing risk below any individual asset. <ModuleLink href="/finance/diversification">Diversification</ModuleLink> draws the frontier for four real funds.</p>
         </DeepDive>
       </section>
       <section className="mb-12">
