@@ -1736,6 +1736,16 @@ const PRONUNCIATIONS = [
   ['\\bGabai\\b', 'gah-BYE'],
   ['\\bRiley\\b', 'RY-lee'],
   ['\\bWhitten\\b', 'WIT-en'],
+  // Waves and Optics: names
+  ['\\bHuygens\\b', 'HY-genz'],
+  ['\\bChristiaan\\b', 'KRIS-tee-ahn'],
+  ['\\bd\'Alembert(?= showed)', 'dah-lahm-BAIR'],
+  ['\\bHippolyte Fizeau\\b', 'ee-poh-LEET fee-ZOH'],
+  ['\\bFizeau\\b', 'fee-ZOH'],
+  ['\\bMalus\\b', 'mah-LOOS'],
+  ['\\bde Broglie\\b', 'duh BROY'],
+  ['\\bMach two\\b', 'Mock two'],
+
   // The Collatz Conjecture
   ['\\bLothar\\b', 'LOH-tar'],
   ['\\bThwaites\\b', 'THWAITS'],

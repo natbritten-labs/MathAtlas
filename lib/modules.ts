@@ -93,6 +93,7 @@ import { COLLATZ_CONJECTURE_PAGES } from './collatz-conjecture-config';
 import { FUNCTIONS_PAGES } from './functions-config';
 import { THEORY_OF_COMPUTATION_PAGES } from './theory-of-computation-config';
 import { HOW_COMPUTERS_WORK_PAGES } from './how-computers-work-config';
+import { WAVES_AND_OPTICS_PAGES } from './waves-and-optics-config';
 
 /**
  * The math module registry: the single source of truth for which modules
@@ -1622,6 +1623,26 @@ export const MATH_MODULES = [
       'Boiling, freezing, magnets at their critical point, and the light of hot things',
     ],
     pages: THERMO_PAGES,
+  },
+  {
+    id: 'waves-and-optics',
+    title: 'Waves and Optics',
+    description: 'Sound, light, ripples and strings all obey the same mathematics \u2014 oscillations and resonance, travelling and standing waves, sound and the Doppler effect, interference, diffraction, lenses, rainbows, the blue sky, polarisation, the speed of light and the quantum',
+    longDescription:
+      'Every wave here is computed live. Swing a pendulum at any angle against its exact period, build a resonance curve by driving an oscillator, and watch two coupled pendulums trade their energy. '
+      + 'Shake a string solved by finite differences, pluck it and compare with its Fourier series, hear beats and a Doppler siren, and draw walls in a ripple tank. '
+      + 'Measure fringe spacing behind two slits, light a soap film, resolve two stars with an Airy disc, trace rays through lenses and raindrops to the rainbow\u2019s 42\u00b0, '
+      + 'compute the sky\u2019s blue from Rayleigh scattering, stack polarisers, step Maxwell\u2019s equations on a grid, and build a double-slit pattern one particle at a time.',
+    accentColor: 'fuchsia',
+    features: [
+      'Strings and ripple tanks solved by finite differences, with the Courant condition enforced and energy checked',
+      'Resonance curves, Q factors and normal modes measured from simulations and checked against exact solutions',
+      'Interference and diffraction added up from Huygens\u2019 wavelets and checked against sinc\u00b2 and the Airy pattern',
+      'Rays traced exactly through lenses, mirrors, prisms, fibres and raindrops, using measured refractive indices of water and glass',
+      'The colour of the sky and the setting Sun computed from Rayleigh scattering',
+      'From Hooke and Huygens through Young, Fresnel and Maxwell to single photons, electrons and atoms',
+    ],
+    pages: WAVES_AND_OPTICS_PAGES,
   },
   {
     id: 'geometry',
