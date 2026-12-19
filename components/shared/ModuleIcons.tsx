@@ -2892,6 +2892,23 @@ export function KakeyaIcon({ className = '', size = 32 }: IconProps) {
   );
 }
 
+export function YangMillsIcon({ className = '', size = 32 }: IconProps) {
+  // A plaquette: four links walked round a square, with the flux through it.
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <rect x="6" y="6" width="20" height="20" className="stroke-orange-500 dark:stroke-orange-300" strokeWidth="2" />
+      <g className="fill-orange-500 dark:fill-orange-300">
+        <path d="M19 26 L14 22.8 L14 29.2 Z" />
+        <path d="M26 13 L22.8 18 L29.2 18 Z" />
+        <path d="M13 6 L18 2.8 L18 9.2 Z" />
+        <path d="M6 19 L2.8 14 L9.2 14 Z" />
+      </g>
+      <circle cx="16" cy="16" r="4.2" className="stroke-sky-500 dark:stroke-sky-300" strokeWidth="1.6" />
+      <circle cx="16" cy="16" r="1.5" className="fill-sky-500 dark:fill-sky-300" />
+    </svg>
+  );
+}
+
 export function CollatzConjectureIcon({ className = '', size = 32 }: IconProps) {
   // The hailstone flight of 7: up to 52 and back down to 1, on a square-root scale.
   return (
@@ -3224,6 +3241,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'thermodynamics': ThermoIcon,
   'waves-and-optics': WavesAndOpticsIcon,
   'geometry': GeometryIcon,
+  'yang-mills': YangMillsIcon,
   'hodge-conjecture': HodgeIcon,
   'birch-swinnerton-dyer': BsdIcon,
   'cryptography': CryptographyIcon,

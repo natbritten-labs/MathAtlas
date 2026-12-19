@@ -1,0 +1,9 @@
+In nineteen seventy-four, Kenneth Wilson did something drastic to spacetime. He replaced it with a grid.
+
+On every link of the grid, put a rotation. That is the field. Walk round any small square, multiply the four rotations together, and see how far you are from where you started. That is the energy. Now there are no infinities, and nobody has to choose a gauge. The impossible sum over histories is an ordinary integral, and a computer can sample it.
+
+Your own browser is doing that in the first demo. Each small tile is one square of the lattice, dark where the field is smooth and bright where it is twisted. Two copies are running. The orange line started from pure chaos, and the blue line from perfect order. Watch them meet. Once they have, the starting point is forgotten. Now pause, and press scramble the frames. Every single rotation on every link has just changed, and the picture does not move.
+
+How does it work? One link at a time. The second demo holds everything else still, and redraws a single link again and again. The lime bars pile up, and they should fill the green curve. With the Metropolis method, you propose a change, and then accept it or refuse it. Make the step tiny, and everything is accepted, but nothing happens. Make it huge, and almost everything is refused. Somewhere between, it works well.
+
+The last demo scans across all the couplings. On the left, strong coupling, where the green formula works. On the right, weak coupling, where the violet one does. In the middle, neither can be trusted, and only the measurement tells you what happens. In four dimensions, it goes smoothly from one side to the other. The hollow amber points are published values from far bigger computers, and your little lattice should be landing right beside them.

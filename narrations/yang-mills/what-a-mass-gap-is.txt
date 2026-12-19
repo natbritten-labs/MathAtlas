@@ -1,0 +1,13 @@
+Ring a bell softly and you get a soft note. Ring it more softly still, and the note is fainter. But some systems will not do that. Below a certain energy, nothing happens at all. That threshold is called a gap.
+
+The first demo is a ring of tiny quantum magnets. The orange and blue curves are the two cheapest ways to disturb it, and the dashed green line is the answer for an endless chain. Turn the field up past one, add more and more magnets, and the orange dot settles on the green line. It does not sink to zero. That is a gap. At a field of exactly one, the gap closes.
+
+Below one, something subtler happens. The orange curve does drop to zero, but only because there are two ground states, all up and all down. So we have to ask for one vacuum, as well as a gap.
+
+The second demo shows the same thing as a distance. Forty thousand spins sit in a row. How alike are two of them? The green line is the exact answer, and the lime dots are measured. On this scale a straight line means exponential decay, and its slope is the gap. This is the trick that physicists use. You don't need to find the energies. You just watch how quickly the system forgets.
+
+Notice the dashed red line as well. That is noise. When the gap is large, the signal sinks into it within a few steps.
+
+In the last demo, you shake one end of a row of pendulums. Shake fast enough, and a blue wave runs away down the row. Shake slowly, below the gap, and only the first few move. The row simply refuses.
+
+In the pendulums, the gap comes from each one's own weight. We put it in by hand. In Yang and Mills's theory, that is forbidden, because a mass term would break the symmetry. If there is a gap, the field has to make it for itself.

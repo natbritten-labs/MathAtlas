@@ -1307,6 +1307,15 @@ const PRONUNCIATIONS = [
   ['\\bquasicrystals\\b', 'KWAY-zy-crystals'],
   ['\\bEin Stein\\b', 'Ine Shtine'],
 
+  // Yang–Mills and the Mass Gap
+  ['\\bYakir\\b', 'yah-KEER'],
+  ['\\bEhrenberg\\b', 'AIR-en-berg'],
+  ['\\bSiday\\b', 'SY-day'],
+  ['\\bOsterwalder\\b', 'OH-ster-vahl-der'],
+  ['\\bSchrader\\b', 'SHRAH-der'],
+  ['\\bJaffe\\b', 'JAFF-ee'],
+  ['\\bfemtometres\\b', 'FEM-toh-mee-terz'],
+
   // Loop quantum gravity — names
   ['\\bAshtekar\\b', 'ASH-teh-kar'],
   ['\\bBarbero\\b', 'Bar-BEH-roh'],

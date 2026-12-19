@@ -1,0 +1,13 @@
+Light can be as faint as you like. Make a wave longer and longer, and its energy falls towards zero. There is no smallest amount.
+
+The field behind the strong nuclear force is built by the same recipe as light, with a bigger group of symmetries. But it seems to behave quite differently. In computer simulations, the gentlest thing you can do to empty space costs a definite amount of energy. That least cost is called the mass gap.
+
+The Clay Mathematics Institute offers a million dollars for a proof. The statement, by Arthur Jaffe and Edward Witten, has two halves. First, show that the quantum theory exists, as proper mathematics, in four dimensions. Then show that it has a mass gap. And do it for every compact simple gauge group.
+
+Start with the groups. Each orange dot in the picture is a kind of gluon that carries charge. For S U three, the group of the strong force, there are six of them, and two more at the centre with no charge, which makes eight. Now pick U one, the group of electromagnetism. The dots vanish. The photon carries no charge, free light has no gap, and the problem leaves it out.
+
+Next, put a particle in a box. The blue curve is the least energy with no mass, and the orange line is the least energy with one. In a small box, both have a gap, simply because a wave has to fit. As the box grows, the blue curve sinks towards zero while the orange line stays put. So a gap in a finite box proves nothing. The question is about infinite space.
+
+The last demo is the theory itself, running on a tiny lattice in four dimensions. Each square is a loop of four links. Dark squares are smooth, and bright ones are twisted. Raise beta, which weakens the coupling, and watch the field calm down.
+
+Simulations like this one have pointed to a mass gap for more than forty years. Nobody has proved it.

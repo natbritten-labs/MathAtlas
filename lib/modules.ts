@@ -88,6 +88,7 @@ import { TWIN_PRIMES_PAGES } from './twin-primes-config';
 import { DIOPHANTINE_PAGES } from './diophantine-approximation-config';
 import { SKOLEM_PAGES } from './skolem-problem-config';
 import { KNOT_THEORY_PAGES } from './knot-theory-config';
+import { YANG_MILLS_PAGES } from './yang-mills-config';
 import { KAKEYA_CONJECTURE_PAGES } from './kakeya-conjecture-config';
 import { COLLATZ_CONJECTURE_PAGES } from './collatz-conjecture-config';
 import { FUNCTIONS_PAGES } from './functions-config';
@@ -1681,6 +1682,25 @@ export const MATH_MODULES = [
       'What is proved, what 2026 preprints claim, and what is still open',
     ],
     pages: HODGE_PAGES,
+  },
+  {
+    id: 'yang-mills',
+    title: 'Yang\u2013Mills and the Mass Gap',
+    description: 'The Millennium problem about the quantum fields behind the nuclear forces \u2014 gauge symmetry, connections and curvature, Aharonov\u2013Bohm, non-abelian fields, instantons, mass gaps, axioms, lattice gauge theory, confinement, asymptotic freedom, exact two-dimensional theory, glueballs and where it stands',
+    longDescription:
+      'One of the seven Millennium Prize problems: does quantum Yang\u2013Mills theory exist as rigorous mathematics in four dimensions, and is there a least energy above the vacuum? Turn phases one site at a time, draw loops and measure their curvature, '
+      + 'send an electron wave past a hidden solenoid, collide waves that scatter each other, cool a random field until instantons appear, solve chains with and without a gap, and run a real SU(2) lattice gauge theory Monte Carlo in the browser. '
+      + 'Check it against exact formulas, expansions and published tables, measure a glueball mass yourself, and read a dated status board that separates what is proved, what is claimed and what is open.',
+    accentColor: 'orange',
+    features: [
+      'A live SU(2) lattice gauge theory in two, three and four dimensions',
+      'The Aharonov\u2013Bohm effect from a wave that never touches the magnetic field',
+      'Instantons integrated numerically, and found by cooling a random field',
+      'Wilson loops, the area law and the force between charges, against expansions',
+      'A glueball mass measured in the browser and compared with published values',
+      'A status board for December 2026, with every claim sourced and labelled',
+    ],
+    pages: YANG_MILLS_PAGES,
   },
   {
     id: 'birch-swinnerton-dyer',

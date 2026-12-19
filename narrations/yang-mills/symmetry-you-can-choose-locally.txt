@@ -1,0 +1,13 @@
+Some facts about the world are only conventions. Which way is zero degrees? How much is one unit of money? If everyone switches at once, nothing really changes.
+
+Now let every place choose for itself. That is the idea of a gauge symmetry, and it forces something new into the picture.
+
+In the first demo, four made-up countries trade with each other. The blue circles are the stops on your route, and the orange lines are the exchange rates you use. Let a country issue new money, worth ten of the old. Every rate touching that country jumps by a factor of ten. But follow your money all the way round and back home, and the profit has not moved at all. The rates are partly convention. The round trip is not.
+
+The second demo is closer to physics. Twelve points sit on a ring. At each one, a blue arrow shows the phase of a charged particle's wave. Between neighbours, a small orange dial says how to compare one arrow with the next. Turn one arrow, and the dials on either side turn to compensate. The red number ignores the dials, so it jumps about and measures nothing but your choices. The green numbers use the dials, and they stay exactly still.
+
+The dials are the gauge field. For ordinary electric charge, they are electromagnetism.
+
+In the last demo, a grid of links starts with random angles. Press a link to turn it to zero, by choosing phases cleverly. It goes green, and others shift to make room. Sooner or later a link refuses, and turns red. Its two ends are already joined by green links, so it closes a loop. The number in each square never changes, whatever you do.
+
+So most of a gauge field is bookkeeping. What remains, once every choice has been used up, is one number for each loop. That number is the physics.
