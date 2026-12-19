@@ -107,3 +107,23 @@ describe('the problem', () => {
     expect(container.textContent).toContain('G₂ is on the list');
   });
 });
+
+describe('a state hidden from the probe', () => {
+  it('is missed at first and found with enough data, as the narration says', () => {
+    const { container } = render(<HiddenState />);
+    expect(container.textContent).toContain('and be wrong');
+    const fields = container.querySelectorAll<HTMLInputElement>('input[type="range"]')[2];
+    fireEvent.change(fields, { target: { value: '10' } });
+    expect(container.textContent).toContain('The data give it away');
+  });
+});
+
+describe('imaginary time in a double well', () => {
+  it('says that the slow tunnelling state is still there', () => {
+    vi.useFakeTimers();
+    const { container, getByText } = render(<TurnTime />);
+    fireEvent.click(getByText('Double well'));
+    act(() => { vi.advanceTimersByTime(20_000); });
+    expect(container.textContent).toContain('Two states are left, not one');
+  });
+});

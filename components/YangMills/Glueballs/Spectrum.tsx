@@ -2,13 +2,14 @@
 
 import { useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
+import { MathText } from '@/components/shared/MathText';
 import { SPECTRA } from '@/lib/yang-mills/data';
 import { Chart } from '../shared/Chart';
 import { C } from '../shared/palette';
 
 const FAMILIES = ['++', '-+', '+-', '--'] as const;
 const COLORS = [C.gauge, C.matter, C.sampled, C.open];
-const sup = (j: number, pc: string) => `${j}${pc.replace('+', '⁺').replace('+', '⁺').replace('-', '⁻').replace('-', '⁻')}`;
+const sup = (j: number, pc: string) => `${j}^(${pc.replaceAll('-', '−')})`;
 
 /** SU(3) glueball masses from three lattice calculations, by spin, parity and charge conjugation. */
 export function Spectrum() {
@@ -63,7 +64,7 @@ export function Spectrum() {
         <OptionGroup aria-label="Units" options={[{ value: 'mev', label: 'GeV' }, { value: 'ratio', label: 'Ratio to the lightest' }] as const} value={units} onValueChange={setUnits} />
         <div>
           <p className="mb-2 text-sm text-muted-foreground">Pick a state</p>
-          <OptionGroup aria-label="State" options={states.map((state, i) => ({ value: String(i), label: `${sup(state.j, state.pc)}${state.excited ? ' excited' : ''}` }))} value={String(index)} onValueChange={(v) => setPicked(Number(v))} />
+          <OptionGroup aria-label="State" options={states.map((state, i) => ({ value: String(i), label: `${sup(state.j, state.pc)}${state.excited ? ' excited' : ''}` }))} value={String(index)} onValueChange={(v) => setPicked(Number(v))} itemClassName="text-base" />
         </div>
         <div className="grid grid-cols-3 gap-4">
           <DemoStat value={`${s.mev}`} label={`mass in MeV, ± ${s.error}${s.scale ? `, scale ± ${s.scale}` : ''}`} />
@@ -72,11 +73,11 @@ export function Spectrum() {
         </div>
         <DemoCallout>
           {index === 0 ? (
-            <><strong>The lightest is a scalar, {sup(0, '++')}.</strong> Its mass, about {(ground.mev / 1000).toFixed(2)} GeV, is the mass gap of SU(3) Yang–Mills theory in this calculation. It weighs more than a proton and is made of fields with no mass.</>
+            <><strong>The lightest is a scalar, <MathText>{sup(0, '++')}</MathText>.</strong> Its mass, about {(ground.mev / 1000).toFixed(2)} GeV, is the mass gap of SU(3) Yang–Mills theory in this calculation. It weighs more than a proton and is made of fields with no mass.</>
           ) : units === 'mev' && s.scale ? (
-            <><strong>{sup(s.j, s.pc)} at {s.mev} MeV.</strong> The second error, {s.scale} MeV, comes from converting lattice units to MeV. It moves every state together, so switch to ratios to compare calculations fairly.</>
+            <><strong><MathText>{sup(s.j, s.pc)}</MathText> at {s.mev} MeV.</strong> The second error, {s.scale} MeV, comes from converting lattice units to MeV. It moves every state together, so switch to ratios to compare calculations fairly.</>
           ) : (
-            <><strong>{sup(s.j, s.pc)} at {(s.mev / ground.mev).toFixed(2)} times the gap.</strong> {s.mev < 2 * ground.mev ? 'It is too light to fall apart into two of the lightest glueballs, so in the pure theory it is stable against that.' : 'It is heavier than two of the lightest glueballs, so it may be able to decay into them, which makes its mass harder to define.'}</>
+            <><strong><MathText>{sup(s.j, s.pc)}</MathText> at {(s.mev / ground.mev).toFixed(2)} times the gap.</strong> {s.mev < 2 * ground.mev ? 'It is too light to fall apart into two of the lightest glueballs, so in the pure theory it is stable against that.' : 'It is heavier than two of the lightest glueballs, so it may be able to decay into them, which makes its mass harder to define.'}</>
           )}
           <span className="mt-2 block text-xs text-muted-foreground">Numbers show the spin J; * marks an excited state. Source: {data.label}, {data.cite}.</span>
         </DemoCallout>

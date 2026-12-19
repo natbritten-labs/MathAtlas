@@ -13,7 +13,7 @@ const TIMES = 14;
 /** A made-up spectrum with a light state that the probe barely touches: would the data show it? */
 export function HiddenState() {
   const [light, setLight] = useState(0.15);
-  const [overlap, setOverlap] = useState(-4);
+  const [overlap, setOverlap] = useState(-3);
   const [fields, setFields] = useState(4);
   const [seed, setSeed] = useState(1);
   const eps = 10 ** overlap;

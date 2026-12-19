@@ -7,12 +7,12 @@ import { Chart } from '../shared/Chart';
 import { C } from '../shared/palette';
 
 const CHANNELS: { value: Channel; label: string; color: string }[] = [
-  { value: '0++', label: '0⁺⁺', color: C.gauge },
-  { value: '2++', label: '2⁺⁺', color: C.data },
-  { value: '0-+', label: '0⁻⁺', color: C.matter },
-  { value: '0++*', label: '0⁺⁺ excited', color: C.alert },
-  { value: '2-+', label: '2⁻⁺', color: C.sampled },
-  { value: '1+-', label: '1⁺⁻', color: C.open },
+  { value: '0++', label: '0^(++)', color: C.gauge },
+  { value: '2++', label: '2^(++)', color: C.data },
+  { value: '0-+', label: '0^(−+)', color: C.matter },
+  { value: '0++*', label: '0^(++) excited', color: C.alert },
+  { value: '2-+', label: '2^(−+)', color: C.sampled },
+  { value: '1+-', label: '1^(+−)', color: C.open },
 ];
 
 /** Glueball masses for eight gauge groups against 1/N², with a live extrapolation to infinitely many colours. */
@@ -45,7 +45,7 @@ export function ManyColours() {
         ]}
       />
       <DemoControls>
-        <OptionGroup aria-label="Glueball" options={CHANNELS.map(({ value, label }) => ({ value, label }))} value={channel} onValueChange={setChannel} />
+        <OptionGroup aria-label="Glueball" options={CHANNELS.map(({ value, label }) => ({ value, label }))} value={channel} onValueChange={setChannel} itemClassName="text-base" />
         <LabeledSlider label="Fit the groups from SU(N) upwards, N =" value={from} displayValue={`${from}`} min={2} max={6} step={1} onValueChange={setFrom} />
         <div className="grid grid-cols-3 gap-4">
           <DemoStat value={fit.intercept[0].toFixed(3)} label={`your limit, ± ${fit.intercept[1].toFixed(3)}`} tone="emerald" />
