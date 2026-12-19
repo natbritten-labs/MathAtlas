@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { DIFFERENTIAL_CALCULUS_PAGES, getTotalDifferentialCalculusDemos } from '@/lib/differential-calculus-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
@@ -53,6 +54,8 @@ export default function DifferentialCalculusOverview() {
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}
+        <ModuleLink href="/functions">Functions and Their Graphs</ModuleLink>
+        {' '}for the curves whose slopes are measured here,{' '}
         <Link href="/integral-calculus" className="text-indigo-600 dark:text-indigo-400 hover:underline">
           Integral Calculus
         </Link>

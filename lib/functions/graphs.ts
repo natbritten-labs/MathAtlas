@@ -95,21 +95,17 @@ export function lieFactor(first: number, last: number, axisStart: number): numbe
   return drawn / real;
 }
 
-/** The greatest number of times any vertical line meets a drawn path, and one place it happens. */
+/** The greatest number of times any vertical line meets a drawn path, and a typical place it happens. */
 export function verticalLineTest(path: readonly Point[], samples = 400): { most: number; at: number } {
   const xs = path.map((p) => p[0]);
   const [lo, hi] = [Math.min(...xs), Math.max(...xs)];
-  let most = 0;
-  let at = lo;
-  for (let i = 0; i < samples; i++) {
+  const tries = Array.from({ length: samples }, (_, i) => {
     const x = lo + ((hi - lo) * (i + 0.5)) / samples;
-    const n = crossings(path, x).length;
-    if (n > most) {
-      most = n;
-      at = x;
-    }
-  }
-  return { most, at };
+    return { x, n: crossings(path, x).length };
+  });
+  const most = Math.max(...tries.map((t) => t.n));
+  const worst = tries.filter((t) => t.n === most);
+  return { most, at: worst[worst.length >> 1].x };
 }
 
 /** Heights at which a path meets the vertical line through x. */

@@ -2948,6 +2948,18 @@ export function TheoryOfComputationIcon({ className = '', size = 32 }: IconProps
   );
 }
 
+export function FunctionsIcon({ className = '', size = 32 }: IconProps) {
+  // A graph on its axes, with one input read off as one output.
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <path d="M5 3v24h24" className="stroke-orange-700/50 dark:stroke-orange-300/50" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M20 27V12.5H5" className="stroke-emerald-500 dark:stroke-emerald-400" strokeWidth="1.5" strokeDasharray="2.5 2.2" />
+      <path d="M6.5 24C13 24 17.5 20 20 12.5S25 5 28 4.5" className="stroke-orange-500 dark:stroke-orange-400" strokeWidth="2.4" strokeLinecap="round" />
+      <circle cx="20" cy="12.5" r="2.6" className="fill-orange-600 dark:fill-orange-300" />
+    </svg>
+  );
+}
+
 /** Each math module's icon, keyed by registry id (see lib/modules.ts). */
 /** A 32 × 32 frame for the economics module icons */
 function Frame({ size, className, children }: IconProps & { children: React.ReactNode }) {
@@ -3204,6 +3216,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'knot-theory': KnotTheoryIcon,
   'kakeya-conjecture': KakeyaIcon,
   'collatz-conjecture': CollatzConjectureIcon,
+  functions: FunctionsIcon,
   'how-computers-work': HowComputersWorkIcon,
   'theory-of-computation': TheoryOfComputationIcon,
   'supply-and-demand': SupplyAndDemandIcon,
