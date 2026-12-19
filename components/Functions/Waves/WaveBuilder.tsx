@@ -21,7 +21,7 @@ export function WaveBuilder() {
   return (
     <DemoFrame>
       <Stage>
-        <Plot x={[-6, 12]} y={[-5, 5]} label="A sine wave with its middle line, crest and trough">
+        <Plot x={[-6, 12]} y={[-6.5, 6.5]} label="A sine wave with its middle line, crest and trough">
           {(s) => (
             <>
               <Curve f={plain} s={s} colour={INK.ghost} dash="5 5" width={1.5} />

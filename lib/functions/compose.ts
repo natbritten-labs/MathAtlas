@@ -30,6 +30,8 @@ export type Fate =
   | { kind: 'cycles'; points: number[]; steps: number }
   | { kind: 'escapes'; steps: number }
   | { kind: 'stuck'; steps: number }
+  /** Still moving steadily one way (or closing in from both sides) when the steps ran out. */
+  | { kind: 'drifts'; at: number }
   | { kind: 'wanders' };
 
 /** x, f(x), f(f(x)), …: at most n + 1 values, stopping when one is undefined or astronomically large. */
@@ -65,6 +67,13 @@ export function fateOf(f: Fn, x0: number, n = 5000): Fate {
       }
     }
     return p === 1 ? { kind: 'settles', at: last, steps } : { kind: 'cycles', points: points.sort((a, b) => a - b), steps };
+  }
+  // Compare each value with the one p steps before, over the last stretch: a slow approach or a slow
+  // climb moves the same way every time, which a truly wandering orbit does not.
+  for (const p of [1, 2]) {
+    let steady = true;
+    for (let k = 0; k < 200 && steady; k++) steady = Math.sign(xs[n - k] - xs[n - k - p]) === Math.sign(xs[n - k - p] - xs[n - k - 2 * p]);
+    if (steady) return { kind: 'drifts', at: last };
   }
   return { kind: 'wanders' };
 }

@@ -258,6 +258,7 @@ export function Handle({
   xRange = s.xd,
   yRange = s.yd,
   r = 8,
+  onStep,
 }: {
   s: Scales;
   x: number;
@@ -271,6 +272,8 @@ export function Handle({
   xRange?: readonly [number, number];
   yRange?: readonly [number, number];
   r?: number;
+  /** Take over the arrow keys where one `step` is not a useful move, as on a log axis. */
+  onStep?: (by: number) => void;
 }) {
   const latest = useRef(s);
   latest.current = s;
@@ -293,7 +296,8 @@ export function Handle({
     // A handle that only slides one way answers to either pair of arrows.
     const along = dir[0] + dir[1];
     const size = e.shiftKey ? 5 : 1;
-    if (lock === 'x') move(x + along * step * size, y);
+    if (onStep) onStep(along * size);
+    else if (lock === 'x') move(x + along * step * size, y);
     else if (lock === 'y') move(x, y + along * stepY * size);
     else move(x + dir[0] * step * size, y + dir[1] * stepY * size);
   };

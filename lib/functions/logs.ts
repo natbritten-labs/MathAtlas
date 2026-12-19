@@ -69,7 +69,11 @@ export function multiplyByTable(a: number, b: number, places: number): TableProd
   const logA = round(Math.log10(a));
   const logB = round(Math.log10(b));
   const sum = round(logA + logB);
-  const whole = Math.floor(sum);
-  const mantissa = Number((10 ** (sum - whole)).toPrecision(places));
+  let whole = Math.floor(sum);
+  let mantissa = Number((10 ** (sum - whole)).toPrecision(places));
+  if (mantissa >= 10) {
+    mantissa /= 10;
+    whole += 1;
+  }
   return { logA, logB, sum, product: mantissa * 10 ** whole, exact: a * b, text: `${mantissa} × 10${superscript(whole)}` };
 }

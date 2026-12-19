@@ -1,8 +1,8 @@
 import { transformed, type Transform } from './transforms';
 import type { Fn } from './formula';
 
-/** The lopsided test shape the Moving Graphs demos push around: a ramp up, a flat top and a drop. */
-export const FLAG: Fn = (x) => (x < -1 || x > 2 ? 0 : x < 0 ? 2 * (x + 1) : x <= 1 ? 2 : 2 * (2 - x));
+/** The lopsided test shape the Moving Graphs demos push around: a steep ramp up, a flat top and a gentler slope down. */
+export const FLAG: Fn = (x) => (x < -1 || x > 2 ? 0 : x < 0 ? 2 * (x + 1) : x <= 0.5 ? 2 : (4 / 3) * (2 - x));
 
 /** Curves to match by choosing moves. Each can be reached in a few steps. */
 export const TARGETS: readonly Transform[] = [

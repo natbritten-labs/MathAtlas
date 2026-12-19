@@ -17,6 +17,7 @@ const MAX_FORMULA = 80;
 /** Read a formula in `variable`. Here log means log₁₀, as on a calculator; ln is the natural log. */
 export function readFormula(src: string, variable = 'x'): Formula {
   if (src.length > MAX_FORMULA) return { f: null, text: '', error: `Keep the formula under ${MAX_FORMULA} characters` };
+  if (/log_?2\s*\(/i.test(src)) return { f: null, text: '', error: 'Only log (base 10) and ln are known here; for base 2 write ln(x)/ln(2)' };
   const parsed = tryParse(src.replace(/log(?!10)/g, 'log10'), [variable]);
   if (parsed.expr === null) return { f: null, text: '', error: parsed.error };
   const raw = compile1(parsed.expr, variable);
@@ -110,7 +111,14 @@ export function sampleCurve(f: Fn, x0: number, x1: number, span = 10, n = 400): 
     const y = f(x);
     const here = Number.isFinite(y);
     if (here && gapFrom === null) {
-      const brk = Math.abs(y - prevY) > tolerance ? findBreak(f, prevX, x, tolerance) : null;
+      let brk = Math.abs(y - prevY) > tolerance ? findBreak(f, prevX, x, tolerance) : null;
+      if (!brk && Math.min(Math.abs(y), Math.abs(prevY)) > 4 * tolerance) {
+        // An even pole half-way between two samples gives them equal heights, so look in the middle too.
+        const mid = (prevX + x) / 2;
+        const ym = f(mid);
+        if (!Number.isFinite(ym)) brk = { left: edgeOfDomain(f, prevX, mid), right: edgeOfDomain(f, x, mid), kind: 'gap' };
+        else if (Math.abs(ym - y) > tolerance) brk = findBreak(f, prevX, mid, tolerance) ?? findBreak(f, mid, x, tolerance);
+      }
       if (brk) {
         current.push([brk.left, f(brk.left)]);
         close();
@@ -159,8 +167,21 @@ export function domainIntervals(curve: SampledCurve): [number, number][] {
   return out;
 }
 
-/** The heights a sampled curve takes, as intervals; 'up' or 'down' flags a pole on that side. */
-export function rangeOf(curve: SampledCurve): { intervals: [number, number][]; unboundedAbove: boolean; unboundedBelow: boolean } | null {
+/**
+ * Whether f runs off to infinity at `edge`, seen from `side`. Looking a thousand times closer each time,
+ * a logarithm keeps changing by the same amount, however slowly; a curve that settles changes by less and less.
+ */
+function runsOff(f: Fn, edge: number, side: 1 | -1): 1 | -1 | 0 {
+  const y = [1e-3, 1e-6, 1e-9, 1e-12].map((d) => f(edge + side * d));
+  if (!y.every(Number.isFinite)) return 0;
+  const steps = [y[1] - y[0], y[2] - y[1], y[3] - y[2]];
+  const sign = Math.sign(steps[2]);
+  const steady = sign !== 0 && steps.every((s) => Math.sign(s) === sign) && Math.abs(steps[2]) > 0.7 * Math.abs(steps[1]) && Math.abs(steps[1]) > 0.7 * Math.abs(steps[0]);
+  return steady ? (sign > 0 ? 1 : -1) : 0;
+}
+
+/** The heights a sampled curve takes, as intervals, and whether it runs off to infinity either way. */
+export function rangeOf(curve: SampledCurve, f: Fn): { intervals: [number, number][]; unboundedAbove: boolean; unboundedBelow: boolean } | null {
   const spans: [number, number][] = curve.segments.map((seg) => {
     let lo = Infinity;
     let hi = -Infinity;
@@ -178,5 +199,10 @@ export function rangeOf(curve: SampledCurve): { intervals: [number, number][]; u
     if (last && lo <= last[1] + 1e-9 * Math.max(1, Math.abs(last[1]))) last[1] = Math.max(last[1], hi);
     else intervals.push([lo, hi]);
   }
-  return { intervals, unboundedAbove: intervals[intervals.length - 1][1] > 1e6, unboundedBelow: intervals[0][0] < -1e6 };
+  const off = curve.breaks.flatMap((b) => [runsOff(f, b.from, -1), runsOff(f, b.to, 1)]);
+  return {
+    intervals,
+    unboundedAbove: intervals[intervals.length - 1][1] > 1e6 || off.includes(1),
+    unboundedBelow: intervals[0][0] < -1e6 || off.includes(-1),
+  };
 }

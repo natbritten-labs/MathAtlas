@@ -20,7 +20,7 @@ export function ExponentLadder() {
     const num = FROM * q + i;
     return { num, e: num / q, v: base ** (num / q) };
   });
-  const chosen = bars[Math.min(bars.length - 1, Math.max(0, (at - FROM) * q))];
+  const chosen = bars[Math.min(bars.length - 1, Math.max(0, Math.round((at - FROM) * q)))];
   const name = (num: number) => (num % q === 0 ? show(num / q) : `${show(num)}/${q}`);
   const before = bars[bars.indexOf(chosen) - 1];
   return (

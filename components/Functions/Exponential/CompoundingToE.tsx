@@ -51,7 +51,7 @@ export function CompoundingToE() {
             {OFTEN.map((o, i) => (
               <tr key={o.n} style={{ color: i === pick ? INK.f : undefined, opacity: i <= pick ? 1 : 0.35 }}>
                 <td className="py-0.5 pl-1">{o.name}</td>
-                <td className="py-0.5 pr-1 text-right">{i <= pick ? `$${fixed(compounded(r, o.n), 6)}` : '·'}</td>
+                <td className="py-0.5 pr-1 text-right">{i <= pick ? `$${fixed(compounded(r, o.n), 8)}` : '·'}</td>
               </tr>
             ))}
           </tbody>
@@ -61,10 +61,10 @@ export function CompoundingToE() {
         <LabeledSlider label="How often interest is added" value={pick} min={0} max={OFTEN.length - 1} displayValue={name} onValueChange={setPick} />
         <LabeledSlider label="Interest for the year" value={rate} min={1} max={100} displayValue={`${rate}%`} onValueChange={setRate} />
         <DemoCallout>
-          {n === 1 ? `One payment of ${rate}% turns $1 into $${fixed(total, 2)}.` : `${n.toLocaleString('en-US')} payments of ${show(rate / n, 3)}% each turn $1 into $${fixed(total, 6)}.`}{' '}
+          {n === 1 ? `One payment of ${rate}% turns $1 into $${fixed(total, 2)}.` : `${n.toLocaleString('en-US')} payments of ${show(rate / n, 3)}% each turn $1 into $${fixed(total, 8)}.`}{' '}
           {rate === 100
             ? `However often you pay, the total never passes 2.718281828…, the number called e.`
-            : `However often you pay, the total never passes ${fixed(limit, 6)}, which is e to the power ${show(r)}.`}{' '}
+            : `However often you pay, the total never passes ${fixed(limit, 8)}, which is e to the power ${show(r)}.`}{' '}
           At {rate}% added once a year, money doubles in {rate === 100 ? 'one year' : `${show(doublingTime(r), 3)} years`}.
         </DemoCallout>
         <DemoNote>The steps are drawn one by one up to daily payments; beyond that they are too fine to see.</DemoNote>

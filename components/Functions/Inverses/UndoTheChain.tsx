@@ -57,14 +57,16 @@ export function UndoTheChain() {
   const end = there[there.length - 1];
   const back = Number.isFinite(end) ? undoChain(ops, end) : [];
   const home = back[back.length - 1];
-  const safe = Math.abs(end) < 1e12 && (end === 0 || Math.abs(end) > 1e-12);
+  const jammed = ops.some((op, i) => op.kind === 'reciprocal' && there[i] === 0);
   const returned = Number.isFinite(home) && Math.abs(home - x) < 1e-6 * Math.max(1, Math.abs(x));
   const lost = ops.findIndex((op, i) => op.kind === 'square' && there[i] < 0);
+  // With no sign lost, only rounding or overflow along the way can spoil the trip back.
+  const safe = Number.isFinite(end) && (returned || (lost >= 0 && there.every((v) => Math.abs(v) < 1e12 && (v === 0 || Math.abs(v) > 1e-12))));
   return (
     <DemoFrame>
       <Stage className="space-y-4">
         <Row values={there} names={ops.map(DO)} colour={INK.f} label="There" />
-        {Number.isFinite(end) && safe ? <Row values={back} names={[...ops].reverse().map(UNDO)} colour={INK.g} label="And back" /> : <p className="text-sm opacity-70">{Number.isFinite(end) ? 'The number has become too large or too small for a computer to bring back exactly.' : 'One of the steps has no value here, so there is nothing to bring back.'}</p>}
+        {safe ? <Row values={back} names={[...ops].reverse().map(UNDO)} colour={INK.g} label="And back" /> : <p className="text-sm opacity-70">{jammed ? 'One of the steps has no value here, so there is nothing to bring back.' : 'The numbers have become too large or too small for a computer to bring back exactly.'}</p>}
       </Stage>
       <DemoControls>
         <LabeledSlider label="Start with" value={x} min={-10} max={40} displayValue={show(x)} onValueChange={setX} tone="amber" />
@@ -97,7 +99,7 @@ export function UndoTheChain() {
         <DemoCallout tone={lost >= 0 ? 'rose' : undefined}>
           {ops.length === 0
             ? 'With no steps there is nothing to undo.'
-            : !Number.isFinite(end)
+            : jammed
               ? 'Dividing by zero has no answer, so this start does not survive the chain.'
               : !safe
                 ? 'Take a step or two away, or start nearer to 1, to see the way back.'

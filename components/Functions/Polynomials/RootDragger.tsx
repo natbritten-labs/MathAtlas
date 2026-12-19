@@ -72,7 +72,7 @@ export function RootDragger() {
         <LabeledSlider label="Leading coefficient" value={lead} min={-3} max={3} step={0.5} displayValue={show(lead)} onValueChange={(v) => setLead(v === 0 ? (lead > 0 ? -0.5 : 0.5) : v)} />
         <DemoCallout>
           {repeated.length === 0
-            ? `Each of the ${roots.length === 1 ? 'roots' : `${roots.length} roots`} appears once, so the graph goes straight through the axis at ${roots.length === 1 ? 'it' : 'every one'}. Slide two green dots together to see what changes.`
+            ? `${roots.length === 1 ? 'The one root appears once, so the graph goes straight through the axis there. Add another' : `Each of the ${roots.length} roots appears once, so the graph goes straight through the axis at every one. Slide two green dots together`} to see what changes.`
             : repeated
                 .map((g) =>
                   g.times % 2 === 0

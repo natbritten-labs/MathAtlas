@@ -56,7 +56,7 @@ export function SquareWithSquares() {
                 {down(0, x, 'x')}
                 {stage === 'strip' ? (
                   <>
-                    {piece(x, 0, b, x, INK.g, `${b}x`)}
+                    {piece(x, 0, b, x, INK.g, b === 1 ? 'x' : `${b}x`)}
                     {along(x, b, String(b))}
                   </>
                 ) : (

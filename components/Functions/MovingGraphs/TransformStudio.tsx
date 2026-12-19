@@ -33,9 +33,9 @@ export function TransformStudio() {
                 <>
                   <line clipPath={s.clip} x1={s.x(u)} y1={s.y(v)} x2={s.x(moved[0])} y2={s.y(moved[1])} stroke={INK.output} strokeDasharray="3 4" strokeWidth={1.4} />
                   <Dots points={[moved]} s={s} colour={INK.output} r={6} />
-                  <Handle s={s} x={u} y={v} lock="x" step={0.25} r={6} onMove={(x) => setU(x)} label="Point on the original graph" />
                 </>
               )}
+              <Handle s={s} x={u} y={onChart ? v : 0} lock="x" step={0.25} r={6} onMove={(x) => setU(x)} label="Point on the original graph" />
               <Handle s={s} x={origin.x} y={origin.y} step={0.5} r={6} colour={INK.g} onMove={(h, k) => setT({ ...t, h, k })} label="Where the old origin lands" />
               <Label x={s.box.right - 4} y={s.box.top + 12} anchor="end" colour={INK.f} size={13}>
                 y = {transformText(t)}
@@ -62,6 +62,7 @@ export function TransformStudio() {
         <ActionButton onClick={() => setT(IDENTITY)}>Put it back</ActionButton>
         <DemoCallout>
           {words.length === 0 ? 'Nothing has been done to the graph yet: the copy sits exactly on the original.' : `To get the orange graph from the grey one: ${words.join(', then ')}.`}
+          {!onChart && ` The yellow point is waiting on the axis at ${show(u)}, where the original ${Number.isFinite(v) ? 'is off this chart' : 'has no value'}.`}
           {onChart && words.length > 0 && ` The point (${show(u)}, ${show(v, 3)}) goes to (${show(moved[0], 3)}, ${show(moved[1], 3)}).`}
         </DemoCallout>
         <DemoNote>Drag the cyan dot to slide the whole graph, or the yellow dot to follow a different point.</DemoNote>

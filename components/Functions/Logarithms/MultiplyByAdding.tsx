@@ -7,7 +7,7 @@ import { multiplyByTable } from '@/lib/functions/logs';
 import { INK } from '../shared/palette';
 import { NumberBox, Stage } from '../shared/ui';
 
-const full = (v: number) => (v < 1e15 ? v.toLocaleString('en-US', { maximumFractionDigits: 4 }) : show(v, 12));
+const full = (v: number) => (v >= 1 && v < 1e15 ? v.toLocaleString('en-US', { maximumFractionDigits: 4 }) : show(v, 12));
 
 /** Multiply two numbers by looking up logarithms, adding, and looking back. */
 export function MultiplyByAdding() {

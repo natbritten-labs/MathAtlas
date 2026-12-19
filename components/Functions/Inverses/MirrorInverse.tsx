@@ -55,7 +55,7 @@ export function MirrorInverse() {
                   {!way && sources.length > 1 && <Rule s={s} x={y} colour={INK.bad} />}
                   <line clipPath={s.clip} x1={s.x(at)} y1={s.y(y)} x2={s.x(y)} y2={s.y(at)} stroke={INK.ghost} strokeWidth={1.2} />
                   <Dots points={[[at, y]]} s={s} colour={INK.output} r={5} />
-                  <Dots points={(way ? [at] : sources).map((t) => [y, t] as const)} s={s} colour={way ? INK.g : INK.bad} r={5} />
+                  <Dots points={(way ? [at] : sources.slice(0, 50)).map((t) => [y, t] as const)} s={s} colour={way ? INK.g : INK.bad} r={5} />
                 </>
               )}
               <Handle s={s} x={lo} y={-4.6} lock="x" step={0.25} r={6} colour={INK.f} onMove={setLo} label="Left end of the domain" />
@@ -84,7 +84,7 @@ export function MirrorInverse() {
             : !Number.isFinite(y)
               ? `The formula has no value at ${show(at)}, so this domain has a gap in it. Move the orange ends to avoid the gap.`
               : sources.length > 1
-                ? `The output ${show(y)} comes from ${sources.length} inputs here: ${sources.slice(0, 5).map((t) => show(t, 3)).join(', ')}${sources.length > 5 ? ' and more' : ''}. Going backwards there is no telling which, so there is no inverse. Move the orange ends closer until the graph only rises or only falls.`
+                ? `The output ${show(y)} comes from ${sources.length > 50 ? 'a whole stretch of' : sources.length} inputs here: ${sources.slice(0, 5).map((t) => show(t, 3)).join(', ')}${sources.length > 5 ? ' and more' : ''}. Going backwards there is no telling which, so there is no inverse. Move the orange ends closer until the graph only rises or only falls.`
                 : `The graph does not simply rise or fall all the way from ${show(lo)} to ${show(hi)}, so some outputs come from more than one input or the domain has a gap in it. Try other values of x, or bring the orange ends closer.`}
         </DemoCallout>
         <DemoNote>The yellow dot chooses an input; the two orange dots at the bottom set where the domain starts and ends. Whether the graph rises or falls throughout is checked at six hundred points.</DemoNote>

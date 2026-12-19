@@ -52,7 +52,9 @@ export function BriggsRoots() {
         <LabeledSlider label="Square roots taken" value={k} min={0} max={MOST} displayValue={k} onValueChange={setK} tone="amber" />
         <LabeledSlider label="Find the logarithm of" value={x} min={2} max={99} displayValue={x} onValueChange={setX} />
         <DemoCallout>
-          {k === 0
+          {x === 10
+            ? 'The logarithm of 10 is 1 by definition, so the two numbers stay equal all the way down and their ratio is always 1. Try another number.'
+            : k === 0
             ? `Before any roots, the ratio is just ${x - 1} ÷ 9, a poor guess at the logarithm.`
             : `The logarithm of a square root is half the logarithm. After ${k} ${k === 1 ? 'halving' : 'halvings'} both numbers are ${k < 6 ? 'nearer to 1' : 'very close to 1'}, where logarithms are in proportion to the distance from 1. Comparing the two distances gives ${fixed(now.estimate, 6)}, right to about ${Math.floor(places(now.estimate))} decimal ${Math.floor(places(now.estimate)) === 1 ? 'place' : 'places'}.`}
         </DemoCallout>

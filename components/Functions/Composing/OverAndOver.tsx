@@ -83,6 +83,8 @@ export function OverAndOver() {
               ? `The values end up going round ${fate.points.length} numbers for ever: ${fate.points.map((v) => show(v, 4)).join(', ')}.`
               : fate.kind === 'escapes'
                 ? 'The values run away and never come back.'
+                : fate.kind === 'drifts'
+                  ? `After five thousand steps the values are still creeping steadily, and have reached ${show(fate.at, 4)}. They may settle very slowly or never stop: a table of numbers cannot say which.`
                 : fate.kind === 'stuck'
                   ? `After ${fate.steps === 0 ? 'no steps at all' : `${fate.steps} ${fate.steps === 1 ? 'step' : 'steps'}`} the next value is undefined, so the chain stops.`
                   : 'After five thousand steps the values have neither settled nor started to repeat. Nudge the starting value and the path soon changes completely.'}

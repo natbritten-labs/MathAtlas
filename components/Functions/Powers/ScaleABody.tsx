@@ -35,7 +35,7 @@ export function ScaleABody() {
               <Dots points={[[k, now.area]]} s={s} colour={INK.g} r={5} />
               <Dots points={[[k, now.volume]]} s={s} colour={INK.f} r={5} />
               <line x1={s.x(k)} x2={s.x(k)} y1={s.box.top} y2={s.box.bottom} stroke={INK.input} strokeDasharray="4 4" />
-              <Handle s={s} x={k} y={1} lock="x" step={1e-4} onMove={setK} xRange={[0.01, 100]} label="Scale" />
+              <Handle s={s} x={k} y={1} lock="x" step={1e-4} onMove={setK} onStep={(by) => setPower(Math.min(2, Math.max(-2, Math.round(power * 20 + by) / 20)))} xRange={[0.01, 100]} label="Scale" />
               <Label x={s.x(30)} y={s.y(30 ** 3) - 8} anchor="end" colour={INK.f}>
                 slope 3
               </Label>

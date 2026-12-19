@@ -30,7 +30,7 @@ describe('Moving Graphs Around demos', () => {
     const { container } = render(<InsideOut />);
     expect(container.textContent).toMatch(/at x = 3\. Taking away inside makes everything happen later/);
     fireEvent.click(screen.getByRole('radio', { name: 'Multiply inside: f(bx)' }));
-    expect(container.textContent).toMatch(/f reaches 2 when 2x = 2, at x = 1/);
+    expect(container.textContent).toMatch(/f is handed 2 when 2x = 2, at x = 1/);
   });
 
   it('match: the first target takes four moves, and every target can be reached', () => {

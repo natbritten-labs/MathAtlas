@@ -16,10 +16,15 @@ export function DomainAndRange() {
   const formula = useFormula('sqrt(9 - x^2)');
   const { domain, range, breaks } = useMemo(() => {
     const curve = sampleCurve(formula.f, LO, HI, 12, 1600);
-    return { domain: domainIntervals(curve), range: rangeOf(curve), breaks: curve.breaks };
+    return { domain: domainIntervals(curve), range: rangeOf(curve, formula.f), breaks: curve.breaks };
   }, [formula.f]);
   const points = breaks.filter((b) => b.kind === 'pole' || b.kind === 'hole');
-  const edge = (v: number) => (v <= LO ? 'the left edge of the chart' : v >= HI ? 'the right edge' : round(v));
+  const edge = (v: number) => {
+    if (v <= LO) return 'the left edge of the chart';
+    if (v >= HI) return 'the right edge';
+    const tidy = Number(v.toFixed(3));
+    return `${round(v)}${Math.abs(tidy - v) < 1e-9 && !Number.isFinite(formula.f(tidy)) ? ' (but not itself)' : ''}`;
+  };
   const pieces = domain.filter(([a, b]) => b - a > 1e-6);
   const inputs =
     pieces.length === 0

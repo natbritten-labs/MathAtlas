@@ -92,7 +92,7 @@ export function InsideOut() {
               : `Whatever f does at 0 now happens when ${name} = 0, at x = ${show(h)}. ${h > 0 ? 'Taking away inside makes everything happen later, so the graph moves right.' : 'Adding inside makes everything happen sooner, so the graph moves left.'}`
             : b === 1
               ? 'With b = 1 nothing changes.'
-              : `f reaches 2 when ${name} = 2, at x = ${show(2 / b, 3)}. ${b > 1 ? `Multiplying by ${show(b)} gets there ${show(b)} times as fast, so the graph is squashed, not stretched.` : 'The inside value crawls along, so the graph is stretched out.'}`}
+              : `f is handed 2 when ${name} = 2, at x = ${show(2 / b, 3)}. ${b > 1 ? `Multiplying by ${show(b)} gets to every inside value ${show(b)} times as fast, so the graph is squashed, not stretched.` : 'The inside value crawls along, so the graph is stretched out.'}`}
         </DemoCallout>
         <DemoNote>The green line joins 0 on the lower ruler to the x that produces it.</DemoNote>
       </DemoControls>

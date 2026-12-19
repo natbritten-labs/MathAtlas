@@ -35,7 +35,8 @@ export function MatchTheGraph() {
   const gap = largestGap(FLAG, now, target);
   const done = gap < 1e-9;
   const swapped = steps.length >= 2 ? applySteps([...steps.slice(0, -2), steps[steps.length - 1], steps[steps.length - 2]]) : null;
-  const matters = swapped && largestGap(FLAG, now, swapped) > 1e-9;
+  // Compare the moves themselves: far off the chart two different graphs would look alike.
+  const matters = swapped && (['a', 'b', 'h', 'k'] as const).some((key) => swapped[key] !== now[key]);
   return (
     <DemoFrame>
       <Stage>

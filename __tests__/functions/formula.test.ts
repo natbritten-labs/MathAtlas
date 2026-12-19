@@ -72,8 +72,8 @@ describe('curve sampling', () => {
     const [[a, b]] = domainIntervals(c);
     expect(a).toBeCloseTo(-2, 9);
     expect(b).toBeCloseTo(2, 9);
-    expect(rangeOf(c)!.intervals[0][0]).toBeCloseTo(0, 4);
-    expect(rangeOf(c)!.intervals[0][1]).toBeCloseTo(2, 4);
+    expect(rangeOf(c, read('sqrt(4 - x^2)'))!.intervals[0][0]).toBeCloseTo(0, 4);
+    expect(rangeOf(c, read('sqrt(4 - x^2)'))!.intervals[0][1]).toBeCloseTo(2, 4);
   });
 
   it('finds a hole that lands on a sample', () => {
@@ -84,14 +84,14 @@ describe('curve sampling', () => {
 
   it('survives functions with no values, huge values and empty windows', () => {
     expect(sampleCurve(() => NaN, -1, 1).segments).toEqual([]);
-    expect(rangeOf(sampleCurve(() => NaN, -1, 1))).toBeNull();
+    expect(rangeOf(sampleCurve(() => NaN, -1, 1), () => NaN)).toBeNull();
     expect(sampleCurve((x) => x, 1, 1).segments).toEqual([]);
     expect(sampleCurve(read('x^99'), -100, 100, 10).segments).toHaveLength(1);
     expect(sampleCurve(() => 3, -1, 1).segments).toHaveLength(1);
   });
 
   it('reports the two-part range of 1/x + x', () => {
-    const r = rangeOf(sampleCurve(read('x + 1/x'), -5, 5, 10, 2000))!;
+    const r = rangeOf(sampleCurve(read('x + 1/x'), -5, 5, 10, 2000), read('x + 1/x'))!;
     expect(r.intervals).toHaveLength(2);
     expect(r.intervals[0][1]).toBeCloseTo(-2, 4);
     expect(r.intervals[1][0]).toBeCloseTo(2, 4);

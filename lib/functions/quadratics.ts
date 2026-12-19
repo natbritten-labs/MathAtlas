@@ -40,6 +40,15 @@ export function solveQuadratic(q: Quadratic): QuadraticRoots {
   return { kind: 'two', roots: r1 < r2 ? [r1, r2] : [r2, r1] };
 }
 
+/**
+ * The same equation for numbers typed to three decimals, worked in whole thousandths so that
+ * b² − 4ac is exact: 0.3x² + 0.6x + 0.3 = 0 has one solution, not two that differ by rounding.
+ */
+export function solveTyped({ a, b, c }: Quadratic): { discriminant: number; solution: QuadraticRoots } {
+  const whole = { a: Math.round(a * 1000), b: Math.round(b * 1000), c: Math.round(c * 1000) };
+  return { discriminant: discriminant(whole) / 1e6, solution: solveQuadratic(whole) };
+}
+
 /** Standard gravity on Earth and surface gravity elsewhere, m/s² (NASA Planetary Fact Sheet). */
 export const GRAVITY = { Earth: 9.8, Moon: 1.6, Mars: 3.7 } as const;
 

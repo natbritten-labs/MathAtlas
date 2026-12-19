@@ -41,7 +41,7 @@ export function BoylesAir() {
               <Dots points={BOYLE_1662.map(([vol, pr]) => [byVolume ? vol : 1 / vol, pr] as const)} s={s} r={4} />
               <Rule s={s} x={x} colour={INK.input} />
               <Dots points={[[x, p]]} s={s} colour={INK.output} r={6} />
-              <Handle s={s} x={x} y={0} lock="x" step={byVolume ? 1 : 0.002} r={7} onMove={pick} label="Choose a reading" />
+              <Handle s={s} x={x} y={0} lock="x" step={byVolume ? 1 : 0.002} r={7} onMove={pick} onStep={(by) => setAt(Math.min(BOYLE_1662.length - 1, Math.max(0, at + (byVolume ? -by : by))))} label="Choose a reading" />
             </>
           )}
         </Plot>

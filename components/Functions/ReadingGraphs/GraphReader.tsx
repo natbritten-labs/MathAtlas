@@ -34,8 +34,8 @@ export function GraphReader() {
               <Dots points={found.zeros.map((z) => [z, 0] as const)} s={s} colour={INK.g} r={5} />
               <Dots points={found.peaks} s={s} colour={INK.output} r={5} />
               <Dots points={found.troughs} s={s} colour={INK.bad} r={5} />
-              {Number.isFinite(ya) && <Handle s={s} x={a} y={Math.max(-8, Math.min(8, ya))} lock="x" step={0.25} r={6} onMove={(x) => setA(x)} label="First point" />}
-              {Number.isFinite(yb) && <Handle s={s} x={b} y={Math.max(-8, Math.min(8, yb))} lock="x" step={0.25} r={6} onMove={(x) => setB(x)} label="Second point" />}
+              <Handle s={s} x={a} y={Number.isFinite(ya) ? Math.max(-8, Math.min(8, ya)) : 0} lock="x" step={0.25} r={6} onMove={(x) => setA(x)} label="First point" />
+              <Handle s={s} x={b} y={Number.isFinite(yb) ? Math.max(-8, Math.min(8, yb)) : 0} lock="x" step={0.25} r={6} onMove={(x) => setB(x)} label="Second point" />
             </>
           )}
         </Plot>
@@ -55,7 +55,7 @@ export function GraphReader() {
           presets={['x^3/4 - 3x', '3 sin(2x)', 'x^2 - 4', '5 - |x|', '8/(x^2 + 1) - 2', '1/x', '2^x - 4']}
         />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <DemoStat value={found.zeros.length} label={`Zeros: ${list(found.zeros, 'none here')}`} tone="cyan" />
+          <DemoStat value={found.flatZero ? 'endless' : found.zeros.length} label={found.flatZero ? 'Zeros: a whole stretch of the axis' : `Zeros: ${list(found.zeros, 'none here')}`} tone="cyan" />
           <DemoStat value={found.peaks.length} label={`Peaks at x = ${list(found.peaks.map((p) => p[0]), 'none')}`} tone="emerald" />
           <DemoStat value={found.troughs.length} label={`Troughs at x = ${list(found.troughs.map((p) => p[0]), 'none')}`} tone="rose" />
           <DemoStat value={show(rate, 3)} label="Average rate between your points" tone="amber" />

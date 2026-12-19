@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote } from '@/components/shared/DemoControls';
 import { polyText, show } from '@/lib/functions/format';
-import { completeSquare, discriminant, solveQuadratic } from '@/lib/functions/quadratics';
+import { completeSquare, solveTyped } from '@/lib/functions/quadratics';
 import { INK } from '../shared/palette';
 import { Curve, Dots, Plot } from '../shared/Plot';
 import { NumberBox, Stage } from '../shared/ui';
@@ -24,11 +24,10 @@ const EXAMPLES = [
 export function QuadraticSolver() {
   const [q, setQ] = useState(EXAMPLES[0].q);
   const { a, b, c } = q;
-  const d = discriminant(q);
-  const got = solveQuadratic(q);
+  const { discriminant: d, solution: got } = solveTyped(q);
   const f = useMemo(() => (x: number) => (a * x + b) * x + c, [a, b, c]);
   const view = useMemo(() => {
-    const r = solveQuadratic(q);
+    const r = solveTyped(q).solution;
     if (q.a === 0) {
       const mid = r.roots[0] ?? 0;
       const half = Math.max(5, Math.abs(mid) * 1.3);

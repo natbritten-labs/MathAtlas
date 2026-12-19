@@ -10,7 +10,8 @@ export interface Line {
 export function lineThrough([x1, y1]: Point, [x2, y2]: Point): Line | null {
   if (x1 === x2) return null;
   const m = (y2 - y1) / (x2 - x1);
-  return { m, c: y1 - m * x1 };
+  // In this order the intercept of a line through the origin comes out as exactly 0.
+  return { m, c: (y1 * x2 - y2 * x1) / (x2 - x1) + 0 };
 }
 
 export type Meeting = { kind: 'point'; x: number; y: number } | { kind: 'parallel' } | { kind: 'same' };

@@ -4,6 +4,8 @@ import { solveBetween } from './inverse';
 /** Reading a graph: zeros, peaks, troughs, where it rises and falls, and how fast. */
 export interface Features {
   zeros: number[];
+  /** Whether f is zero all along some stretch; only the ends of it are listed in `zeros`. */
+  flatZero: boolean;
   peaks: Point[];
   troughs: Point[];
   /** Stretches of steady rise or fall, left to right. */
@@ -33,6 +35,7 @@ export function findFeatures(f: Fn, x0: number, x1: number, n = 600): Features {
   const peaks: Point[] = [];
   const troughs: Point[] = [];
   const trends: Features['trends'] = [];
+  let flatZero = false;
   const addZero = (x: number) => {
     if (!zeros.some((z) => Math.abs(z - x) < 1e-6 * (x1 - x0))) zeros.push(x);
   };
@@ -42,7 +45,11 @@ export function findFeatures(f: Fn, x0: number, x1: number, n = 600): Features {
     let start = seg[0][0];
     for (let i = 0; i < seg.length; i++) {
       const [x, y] = seg[i];
-      if (y === 0) addZero(x);
+      if (y === 0) {
+        const inside = seg[i - 1]?.[1] === 0 && seg[i + 1]?.[1] === 0;
+        if (inside) flatZero = true;
+        else addZero(x);
+      }
       if (i === 0) continue;
       const [px, py] = seg[i - 1];
       if (py * y < 0) addZero(solveBetween(f, 0, px, x));
@@ -64,7 +71,7 @@ export function findFeatures(f: Fn, x0: number, x1: number, n = 600): Features {
       trends.push({ from: start, to: seg[seg.length - 1][0], direction: before > 0 ? 'rises' : before < 0 ? 'falls' : 'level' });
     }
   }
-  return { zeros: zeros.sort((a, b) => a - b), peaks, troughs, trends };
+  return { zeros: zeros.sort((a, b) => a - b), flatZero, peaks, troughs, trends };
 }
 
 /** A walk is a distance at each whole minute; the story describes each stretch. */
@@ -95,8 +102,13 @@ export function lieFactor(first: number, last: number, axisStart: number): numbe
   return drawn / real;
 }
 
-/** The greatest number of times any vertical line meets a drawn path, and a typical place it happens. */
+/**
+ * The greatest number of times any vertical line meets a drawn path, and a typical place it happens.
+ * A stretch drawn straight up or down is met at endlessly many heights.
+ */
 export function verticalLineTest(path: readonly Point[], samples = 400): { most: number; at: number } {
+  const upright = path.find((p, i) => i > 0 && p[0] === path[i - 1][0] && p[1] !== path[i - 1][1]);
+  if (upright) return { most: Infinity, at: upright[0] };
   const xs = path.map((p) => p[0]);
   const [lo, hi] = [Math.min(...xs), Math.max(...xs)];
   const tries = Array.from({ length: samples }, (_, i) => {
@@ -116,5 +128,7 @@ export function crossings(path: readonly Point[], x: number): number[] {
     // Half-open, so a vertex shared by two pieces counts once.
     if ((ax <= x && x < bx) || (bx <= x && x < ax)) out.push(ay + ((by - ay) * (x - ax)) / (bx - ax));
   }
+  // A line through the rightmost or leftmost point touches the path there without passing through it.
+  if (!out.length) for (const [px, py] of path) if (px === x && !out.some((y) => Math.abs(y - py) < 1e-9)) out.push(py);
   return out;
 }

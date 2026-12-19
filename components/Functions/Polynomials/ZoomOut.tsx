@@ -25,12 +25,12 @@ export function ZoomOut() {
   const f = useMemo(() => (x: number) => evalPoly(coefs, x), [coefs]);
   const alone = useMemo(() => (x: number) => lead * x ** n, [lead, n]);
   const tall = useMemo(() => {
-    let top = 1e-9;
+    let top = 0;
     for (let i = 0; i <= 120; i++) {
       const x = reach * (i / 60 - 1);
       top = Math.max(top, Math.abs(evalPoly(coefs, x)), Math.abs(lead * x ** n));
     }
-    return top * 1.1;
+    return (top || 1) * 1.1;
   }, [coefs, lead, n, reach]);
   let miss = 0;
   for (let i = 0; i <= 120; i++) miss = Math.max(miss, Math.abs(f(reach * (i / 60 - 1)) - alone(reach * (i / 60 - 1))));

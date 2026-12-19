@@ -30,7 +30,7 @@ export function HiddenRule() {
   };
   const feed = () => {
     if (!fed.includes(next)) setFed([...fed, next].slice(-10));
-    setNext(next >= 20 ? -20 : next + 1);
+    setNext(next > 19 ? -20 : next + 1);
   };
   const message = solved
     ? `${guess.text} agrees with the machine everywhere, not only on the inputs you tried. The machine was set to ${readFormula(HIDDEN_RULES[which].src).text}.`

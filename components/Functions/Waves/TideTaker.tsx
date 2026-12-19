@@ -30,7 +30,8 @@ export function TideTaker() {
   const scan = useMemo(() => scanPeriods(TIDE, 4, 28, 240), []);
   const lone = useMemo(() => fitWaves(TIDE, [guess]).rms, [guess]);
   const from = day * 24;
-  const last = used[used.length - 1];
+  /** The wave switched on most recently. */
+  const last = used.find((p) => p.id === on[on.length - 1]);
   return (
     <DemoFrame>
       <Stage>

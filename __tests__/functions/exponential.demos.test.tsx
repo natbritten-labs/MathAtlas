@@ -29,7 +29,7 @@ describe('Exponential Growth demos', () => {
     const { container } = render(<CompoundingToE />);
     expect(container.textContent).toMatch(/2 payments of 50% each turn \$1 into \$2\.250000/);
     slide('How often interest is added', 7);
-    expect(container.textContent).toMatch(/into \$2\.718282/);
+    expect(container.textContent).toMatch(/into \$2\.71828179/);
     // The claim in the lesson: ten or so terms give seven correct figures.
     expect(Math.abs(eBySeries(10) - Math.E)).toBeLessThan(5e-7);
   });

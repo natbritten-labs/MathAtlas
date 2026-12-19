@@ -78,7 +78,7 @@ export function TwoPointLine() {
               : line.m === 0
                 ? `No rise at all, so the slope is 0. Every input gives ${show(line.c, 3)}.`
                 : `Each step of 1 to the right ${line.m > 0 ? 'adds' : 'takes away'} ${show(Math.abs(line.m), 3)}, wherever on the line you start. ${
-                    line.c === 0 ? 'The line goes through (0, 0), so y is proportional to x: double one and you double the other.' : `At x = 0 it stands at ${show(line.c, 3)}, marked in cyan, so doubling x does not double y.`
+                    line.c === 0 ? 'The line goes through (0, 0), so y is proportional to x: double one and you double the other.' : `At x = 0 it stands at ${show(line.c, 3)}, ${Math.abs(line.c) <= 5 ? 'marked in cyan' : 'off this chart'}, so doubling x does not double y.`
                   }`}
         </DemoCallout>
         <DemoNote>Both axes have the same scale, so a slope of 1 is a true 45° climb.</DemoNote>

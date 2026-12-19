@@ -89,7 +89,7 @@ export function ThroughThePoints() {
             <ActionButton onClick={() => setOwn(START)}>Reset</ActionButton>
           </div>
         ) : (
-          <LabeledSlider label="Number of points" value={n} min={3} max={25} displayValue={n} onValueChange={setN} />
+          <LabeledSlider label="Number of points" value={n} min={5} max={25} step={2} displayValue={n} onValueChange={setN} />
         )}
         <DemoCallout>
           {mode === 'own'
