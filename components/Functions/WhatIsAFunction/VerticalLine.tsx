@@ -7,7 +7,7 @@ import type { Point } from '@/lib/functions/formula';
 import { show } from '@/lib/functions/format';
 import { crossings, verticalLineTest } from '@/lib/functions/graphs';
 import { INK } from '../shared/palette';
-import { chartPoint, Dots, Handle, Plot, Polyline, Rule, type Scales } from '../shared/Plot';
+import { chartPoint, Dots, Handle, Plot, Polyline, Rule, type Scales, holdStill } from '../shared/Plot';
 import { Stage } from '../shared/ui';
 
 const path = (f: (t: number) => Point, n = 240): Point[] => Array.from({ length: n + 1 }, (_, i) => f(i / n));
@@ -84,5 +84,5 @@ function Pad({ s, onDraw }: { s: Scales; onDraw: (points: Point[]) => void }) {
       onDraw(state.points);
     },
   });
-  return <rect {...drag} x={s.box.left} y={s.box.top} width={s.box.right - s.box.left} height={s.box.bottom - s.box.top} fill="transparent" style={{ touchAction: 'pinch-zoom', cursor: 'crosshair' }} />;
+  return <rect ref={holdStill} {...drag} x={s.box.left} y={s.box.top} width={s.box.right - s.box.left} height={s.box.bottom - s.box.top} fill="transparent" style={{ cursor: 'crosshair' }} />;
 }

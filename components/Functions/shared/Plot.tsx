@@ -301,6 +301,7 @@ export function Handle({
   if (!Number.isFinite(cx) || !Number.isFinite(cy)) return null;
   return (
     <g
+      ref={holdStill}
       {...drag}
       onKeyDown={onKeyDown}
       tabIndex={0}
@@ -310,13 +311,26 @@ export function Handle({
       aria-valuetext={lock === 'x' ? show(x) : lock === 'y' ? show(y) : `${show(x)}, ${show(y)}`}
       data-handle={label}
       className="group cursor-grab outline-none active:cursor-grabbing"
-      style={{ touchAction: 'pinch-zoom' }}
     >
-      <circle cx={cx} cy={cy} r={22} fill="transparent" />
       <circle cx={cx} cy={cy} r={r + 5} fill={colour} opacity={0.25} className="group-focus-visible:opacity-70" />
       <circle cx={cx} cy={cy} r={r} fill={colour} stroke={INK.background} strokeWidth={1.5} />
+      <circle cx={cx} cy={cy} r={22} fill="transparent" />
     </g>
   );
+}
+
+/**
+ * A ref for anything dragged inside an SVG: one finger drags it instead of scrolling the page, and two
+ * still zoom. Chrome honours `touch-action` on an <svg> but not on the shapes inside it, so without
+ * this it takes the touch over after a few pixels and cancels the drag.
+ */
+export function holdStill(el: SVGElement | null) {
+  if (!el) return;
+  const stop = (e: TouchEvent) => {
+    if (e.touches.length === 1 && e.cancelable) e.preventDefault();
+  };
+  el.addEventListener('touchmove', stop, { passive: false });
+  return () => el.removeEventListener('touchmove', stop);
 }
 
 /** A pointer's position in chart pixels. */

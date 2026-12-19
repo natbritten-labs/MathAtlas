@@ -6,6 +6,7 @@ import { useWidth } from '@/components/CollatzConjecture/shared/chart';
 import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
 import { fixed, show } from '@/lib/functions/format';
 import { read, readingError, settingToDivide, settingToMultiply, ticksFor, type ScaleName } from '@/lib/functions/sliderule';
+import { holdStill } from '../shared/Plot';
 import { Stage } from '../shared/ui';
 
 type Job = 'multiply' | 'divide' | 'root' | 'free';
@@ -129,6 +130,7 @@ export function SlideRule() {
           <svg width="100%" height={h} viewBox={`0 0 ${width} ${h}`} role="group" aria-label="A slide rule" style={{ display: 'block' }}>
             <Scales from={0} to={1} width={width} slide={slide} cursor={cursor} fine={width > 560} marks={marks} />
             <rect
+              ref={holdStill}
               {...slideDrag}
               onKeyDown={keys('slide')}
               x={0}
@@ -143,9 +145,9 @@ export function SlideRule() {
               data-handle="slide"
               className="cursor-grab outline-none focus-visible:stroke-orange-500"
               strokeWidth={2}
-              style={{ touchAction: 'pan-y pinch-zoom' }}
             />
             <g
+              ref={holdStill}
               {...cursorDrag}
               onKeyDown={keys('cursor')}
               role="slider"
@@ -154,7 +156,6 @@ export function SlideRule() {
               aria-valuenow={Number(cursor.toFixed(3))}
               data-handle="cursor"
               className="group cursor-grab outline-none"
-              style={{ touchAction: 'pan-y pinch-zoom' }}
             >
               <rect x={22 + cursor * scale - 13} width={26} y={2} height={h - 4} rx={4} fill="rgba(34, 211, 238, 0.18)" stroke="#0e7490" className="group-focus-visible:stroke-orange-500" />
             </g>
