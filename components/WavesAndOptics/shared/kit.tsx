@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useState, type RefObject } from 'react';
 import { ActionButton } from '@/components/shared/DemoControls';
 import { useAnimationLoop } from '@/components/Complexity/shared/canvas';
+import { useSound } from '@/components/Fourier/shared/audio';
 
 export { useCanvas, makePlot, drawAxes, drawCurve, disc } from '@/components/Complexity/shared/canvas';
 export { label } from '@/components/Mechanics/shared/canvas';
@@ -68,6 +69,20 @@ function useOnScreen<T extends Element>(ref: RefObject<T | null>): boolean {
 export function useSimLoop(frame: (dt: number) => void, running: boolean, ref: RefObject<Element | null>) {
   const visible = useOnScreen(ref);
   useAnimationLoop(frame, running && visible);
+}
+
+/** A demo's sound (see useSound), which also stops when the reader switches to another tab. */
+export function useDemoSound(ref: RefObject<Element | null>) {
+  const sound = useSound(ref);
+  const { stop } = sound;
+  useEffect(() => {
+    const onChange = () => {
+      if (document.hidden) stop();
+    };
+    document.addEventListener('visibilitychange', onChange);
+    return () => document.removeEventListener('visibilitychange', onChange);
+  }, [stop]);
+  return sound;
 }
 
 /** A counter that changes on `redraw()`, for readouts of a simulation held in refs. */

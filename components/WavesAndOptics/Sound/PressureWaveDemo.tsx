@@ -2,11 +2,11 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
-import { playPartials, useSound } from '@/components/Fourier/shared/audio';
+import { playPartials } from '@/components/Fourier/shared/audio';
 import { SoundControls } from '@/components/Fourier/shared/SoundControls';
 import { seededRandom } from '@/lib/fourier/random';
 import { noteName, pressureFromDecibels, speedOfSoundAir } from '@/lib/waves/sound';
-import { CanvasBox, INK, Key, Legend, PlayButtons, clamp, disc, fmt, label, line, polyline, useCanvas, useRedraw, useSimLoop } from '../shared/kit';
+import { CanvasBox, INK, Key, Legend, PlayButtons, clamp, disc, fmt, label, line, polyline, useCanvas, useDemoSound, useRedraw, useSimLoop } from '../shared/kit';
 
 /**
  * A sound wave in a two-metre tube of air. The dots are parcels of air, each shaking back and
@@ -29,7 +29,7 @@ export function PressureWaveDemo() {
   const [tick, redraw] = useRedraw();
   const box = useRef<HTMLDivElement>(null);
   const phase = useRef(0);
-  const sound = useSound(box);
+  const sound = useDemoSound(box);
   const dots = useMemo(() => {
     const r = seededRandom(5);
     return Array.from({ length: DOTS }, () => [r() * (LENGTH + 0.4) - 0.2, r()] as [number, number]);
@@ -59,9 +59,13 @@ export function PressureWaveDemo() {
   const play = () => sound.play((ctx, out) => playPartials(ctx, out, [{ freq: f, amp: playAmplitude(db) }]));
   const playRef = useRef(play);
   playRef.current = play;
+  const playingRef = useRef(playing);
+  playingRef.current = playing;
   useEffect(() => {
     if (!playing) return;
-    const id = setTimeout(() => playRef.current(), 60);
+    const id = setTimeout(() => {
+      if (playingRef.current) playRef.current();
+    }, 60);
     return () => clearTimeout(id);
     // Only a change of tone should restart it, not `playing` itself.
     // eslint-disable-next-line react-hooks/exhaustive-deps

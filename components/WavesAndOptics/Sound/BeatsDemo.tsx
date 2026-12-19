@@ -2,10 +2,10 @@
 
 import React, { useMemo, useRef, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
-import { playPartials, useSound } from '@/components/Fourier/shared/audio';
+import { playPartials } from '@/components/Fourier/shared/audio';
 import { SoundControls } from '@/components/Fourier/shared/SoundControls';
 import { beatFrequency, beatSignal } from '@/lib/waves/sound';
-import { CanvasBox, INK, Key, Legend, fmt, label, line, polyline, useCanvas } from '../shared/kit';
+import { CanvasBox, INK, Key, Legend, fmt, label, line, polyline, useCanvas, useDemoSound } from '../shared/kit';
 
 /**
  * Two pure tones a few hertz apart, and their sum over one second. The envelope swells and fades
@@ -39,7 +39,7 @@ function countFades(f2: number, seconds: number): number {
 export function BeatsDemo() {
   const [f2, setF2] = useState(444);
   const box = useRef<HTMLDivElement>(null);
-  const sound = useSound(box);
+  const sound = useDemoSound(box);
   const beat = beatFrequency(F1, f2);
   const fades = useMemo(() => countFades(f2, 4), [f2]);
 

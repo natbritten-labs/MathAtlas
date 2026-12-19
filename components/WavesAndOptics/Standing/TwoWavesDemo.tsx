@@ -112,7 +112,7 @@ export function TwoWavesDemo() {
             </>
           ) : (
             <>
-              <DemoStat value={fmt(groupLength, 2)} label="group length 1/|1/λ_1 − 1/λ_2|" tone="teal" />
+              <DemoStat value={Number.isFinite(groupLength) ? fmt(groupLength, 2) : '∞'} label="group length 1/|1/λ_1 − 1/λ_2|" tone="teal" />
               <DemoStat value={fmt(1 + ratio, 2)} label="tallest point of the sum" />
             </>
           )}
@@ -132,6 +132,8 @@ export function TwoWavesDemo() {
                 Engineers measure this ratio to find how much of a wave a cable or antenna reflects.
               </>
             )
+          ) : !Number.isFinite(groupLength) ? (
+            <>With the same wavelength the two waves stay in step everywhere, and the sum is one wave {fmt(1 + ratio, 2)} high. Change wave 2’s wavelength a little.</>
           ) : (
             <>
               Going the same way with slightly different wavelengths, the waves drift in and out of step, so the sum comes in groups {fmt(groupLength, 1)} long. Heard in time

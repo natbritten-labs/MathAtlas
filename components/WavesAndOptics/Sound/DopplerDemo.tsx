@@ -2,11 +2,11 @@
 
 import React, { useRef, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
-import { playSamples, useSound } from '@/components/Fourier/shared/audio';
+import { playSamples } from '@/components/Fourier/shared/audio';
 import { SoundControls } from '@/components/Fourier/shared/SoundControls';
 import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
 import { dopplerShift, emissionTimes, heardRatio, machAngle, wavefronts } from '@/lib/waves/sound';
-import { CanvasBox, DEG, INK, Key, Legend, PlayButtons, clamp, cssPoint, disc, fmt, label, line, useCanvas, useRedraw, useSimLoop } from '../shared/kit';
+import { CanvasBox, DEG, INK, Key, Legend, PlayButtons, clamp, cssPoint, disc, fmt, label, line, useCanvas, useDemoSound, useRedraw, useSimLoop } from '../shared/kit';
 
 /**
  * A siren driving past a listener. Each crest is a circle growing at the speed of sound from where
@@ -19,7 +19,8 @@ const SIREN = 700; // Hz, for the numbers and the sound
 // Picture units: one wavelength at rest is 1 unit, sound runs at 2 units a second.
 const PC = 2;
 const PF = 2;
-const HISTORY = 14; // seconds of emission before the pass starts
+const HISTORY = 14; // seconds of emission before the siren passes the middle
+const LOUDEST_MACH = 0.9; // above this the pitch coming in is too high for the played recording
 
 export function DopplerDemo() {
   const [mach, setMach] = useState(0.6);
@@ -29,10 +30,14 @@ export function DopplerDemo() {
   const box = useRef<HTMLDivElement>(null);
   const time = useRef(-2);
   const halfWidth = useRef(6);
-  const sound = useSound(box);
+  const sound = useDemoSound(box);
 
   const v = mach * PC;
-  const limit = () => (v > 0.3 ? (halfWidth.current + 1.5) / v : 5);
+  const changeMach = (m: number) => {
+    sound.stop(); // what is playing was made for the old speed
+    setMach(m);
+  };
+  const limit = () => (v > 0.3 ? Math.min(8, (halfWidth.current + 1.5) / v) : 5);
   useSimLoop(
     (dt) => {
       time.current += dt;
@@ -119,7 +124,17 @@ export function DopplerDemo() {
         // The siren's phase is that of the moment the sound left.
         data[i] = 0.9 * Math.min(1, (side * 1.5) / r) * Math.sin(2 * Math.PI * SIREN * tau);
       }
-      return playSamples(ctx, out, data, rate, { onEnded: sound.ended });
+      // Through a gain of its own, so that stopping half way fades out instead of clicking.
+      const gain = ctx.createGain();
+      gain.connect(out);
+      const stop = playSamples(ctx, gain, data, rate, { onEnded: sound.ended });
+      return () => {
+        gain.gain.setTargetAtTime(0, ctx.currentTime, 0.008);
+        setTimeout(() => {
+          stop();
+          gain.disconnect();
+        }, 50);
+      };
     });
 
   const heardText = heard.length === 0 ? 'silence' : heard.map((r) => (r > 20 ? 'boom' : `${fmt(SIREN * r, 0)} Hz`)).join(' and ');
@@ -146,12 +161,12 @@ export function DopplerDemo() {
           }}
           resetLabel="Drive past again"
         />
-        <LabeledSlider label="Siren’s Mach number" value={mach} displayValue={`${fmt(mach, 2)} (${fmt(speed, 0)} m/s)`} min={0} max={2.5} step={0.01} onValueChange={setMach} />
+        <LabeledSlider label="Siren’s Mach number" value={mach} displayValue={`${fmt(mach, 2)} (${fmt(speed, 0)} m/s)`} min={0} max={2.5} step={0.01} onValueChange={changeMach} />
         <div className="flex flex-wrap gap-2">
-          <ActionButton onClick={() => setMach(0)}>Parked</ActionButton>
-          <ActionButton onClick={() => setMach(0.09)}>Ambulance, 31 m/s</ActionButton>
-          <ActionButton onClick={() => setMach(1)}>Speed of sound</ActionButton>
-          <ActionButton onClick={() => setMach(2)}>Mach 2</ActionButton>
+          <ActionButton onClick={() => changeMach(0)}>Parked</ActionButton>
+          <ActionButton onClick={() => changeMach(0.09)}>Ambulance, 31 m/s</ActionButton>
+          <ActionButton onClick={() => changeMach(1)}>Speed of sound</ActionButton>
+          <ActionButton onClick={() => changeMach(2)}>Mach 2</ActionButton>
         </div>
         <LabeledSlider
           label="Listener’s position along the road"
@@ -162,7 +177,11 @@ export function DopplerDemo() {
           step={0.1}
           onValueChange={(x) => setListener(([, y]) => [x, y])}
         />
-        <SoundControls playing={sound.playing} supported={sound.supported && mach < 0.95} onPlay={playPass} onStop={sound.stop} playLabel="Hear it go past" />
+        {mach <= LOUDEST_MACH ? (
+          <SoundControls playing={sound.playing} supported={sound.supported} onPlay={playPass} onStop={sound.stop} playLabel="Hear it go past" />
+        ) : (
+          <p className="text-xs text-muted-foreground">Set the siren to Mach {LOUDEST_MACH} or slower to hear it go past.</p>
+        )}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <DemoStat value={mach < 1 ? `${fmt(ahead, 0)} Hz` : 'none'} label="heard straight ahead" tone="teal" />
           <DemoStat value={`${fmt(behind, 0)} Hz`} label="heard straight behind" tone="teal" />

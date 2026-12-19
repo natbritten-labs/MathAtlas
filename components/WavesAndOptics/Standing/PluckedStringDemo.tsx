@@ -2,11 +2,11 @@
 
 import React, { useMemo, useRef, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, ToggleButton } from '@/components/shared/DemoControls';
-import { playPartials, useSound } from '@/components/Fourier/shared/audio';
+import { playPartials } from '@/components/Fourier/shared/audio';
 import { SoundControls } from '@/components/Fourier/shared/SoundControls';
 import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
 import { WaveString, modeSum, pluckCoefficient, pluckShape } from '@/lib/waves/string';
-import { CanvasBox, INK, Key, Legend, PlayButtons, clamp, cssPoint, disc, fmt, label, line, polyline, useCanvas, useRedraw, useSimLoop } from '../shared/kit';
+import { CanvasBox, INK, Key, Legend, PlayButtons, clamp, cssPoint, disc, fmt, label, line, polyline, useCanvas, useDemoSound, useRedraw, useSimLoop } from '../shared/kit';
 
 /**
  * A string fixed at both ends, plucked at a point the reader drags. The finite-difference solver
@@ -27,7 +27,7 @@ export function PluckedStringDemo() {
   const box = useRef<HTMLDivElement>(null);
   const str = useRef<WaveString | null>(null);
   const carry = useRef(0);
-  const sound = useSound(box);
+  const sound = useDemoSound(box);
   const coeffs = useMemo(() => Array.from({ length: MODES }, (_, k) => pluckCoefficient(k + 1, p, 1)), [p]);
 
   const build = (pos: number) => {
@@ -67,7 +67,7 @@ export function PluckedStringDemo() {
       for (let i = 0; i < w.n; i++) pts.push([X(w.x(i)), g.mid - w.u[i] * g.amp]);
       polyline(ctx, pts, INK.wave, 2.5);
       disc(ctx, X(p), g.mid - g.amp - 14, 6, INK.drive);
-      label(ctx, 'pluck here (drag)', X(p), g.mid - g.amp - 28, INK.drive, 'center');
+      label(ctx, 'pluck here (drag)', clamp(X(p), 58, width - 58), g.mid - g.amp - 28, INK.drive, 'center');
       // The first few harmonics, drawn small, under the string.
       if (showModes) {
         const top = 206;
@@ -176,7 +176,7 @@ export function PluckedStringDemo() {
           ) : (
             <>
               The triangle you pluck is a sum of sines with sizes 2 sin(nπp)/(n²π²p(1 − p)). Each harmonic then vibrates at n times the lowest frequency, and the solver and the
-              sum agree. Drag the pluck point to the middle, or to a third of the way along.
+              sum agree. Drag the pluck point to the middle, or to a quarter of the way along.
             </>
           )}
         </DemoCallout>
