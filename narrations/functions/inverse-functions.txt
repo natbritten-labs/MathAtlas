@@ -1,0 +1,9 @@
+A thermometer reads sixty-eight degrees Fahrenheit. What is that in Celsius? You know the output, and you want the input. Answering means running a function backwards.
+
+Start with a chain of steps. To turn Celsius into Fahrenheit, multiply by one point eight, then add thirty-two. To get back, undo each step, starting with the last. Subtract thirty-two, then divide by one point eight. You take off your shoes before your socks, for just the same reason.
+
+Now try the example with a square in it. Start with eight, and it comes back safely. Start with three, and it doesn't. You come home to seven instead. Along the way three became minus two, and squaring made it four. But plus two would have given four as well. Squaring forgets the sign, and once something is forgotten, no amount of cleverness will bring it back.
+
+The second demo shows the same thing on a graph. Running a function backwards swaps inputs with outputs, so the picture flips over the diagonal line. The dashed red curve is the mirror image of a parabola, and it is not a function, because one input would need two answers. Drag the orange dots to keep just the right-hand half. The graph now only rises, and the mirror image turns into a solid cyan curve. It is the square root.
+
+Some functions can be undone in principle, but there is no neat formula for it. The last demo shows what to do then. Say you want the number whose cube is two. Guess the middle. Too small? Then the answer lies in the right half. Guess the middle of that. Each guess halves the gap. Ten guesses shrink it about a thousand times, and thirty guesses, about a billion. All the method needs is a curve with no breaks in it.

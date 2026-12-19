@@ -1,0 +1,9 @@
+Ten times ten times ten is a thousand. Turn that around, and ask how many tens you have to multiply to make a thousand. The answer is three, and three is the logarithm of a thousand. That is really all a logarithm is.
+
+In the first demo, move x and change the base. The cyan dots mark whole numbers of multiplications. In between, the answer is a fraction. To make five hundred you need more than two tens, but fewer than three. Notice how flat the orange curve becomes. Multiply x by ten, and it goes up by just one.
+
+Here is why people cared. A thousand times a hundred is a hundred thousand. Three noughts and two noughts make five. Logarithms do the same for every number. Look up two logarithms, add them, look up the answer, and you have done a long multiplication with one small addition. John Napier published the idea in sixteen fourteen, to help astronomers with their sums.
+
+The slide rule does the adding for you. Its scales are marked so that distance stands for the logarithm. Put the end of one scale over the two. Move the cursor along to the three. Underneath, read six. You have added two lengths, and multiplied two numbers. Drag the pale slide, or the blue cursor, and try sums of your own.
+
+But who worked out the tables? Henry Briggs did, with a great deal of patience. The last demo shows his method. Take the square root of a number, and its logarithm halves. Do it again and again, and the number creeps down towards one. Very close to one, logarithms are simply in proportion to the distance from one. So compare with the same roots of ten, and there is your answer. Briggs took fifty-four square roots of ten by hand.

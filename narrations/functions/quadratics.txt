@@ -1,0 +1,9 @@
+Multiply a quantity by itself, and straight lines turn into curves. The area of a square and the height of a thrown ball both have an x squared in them, and they share a shape, the parabola.
+
+Start by dragging the yellow vertex in the first demo. Underneath, the same curve is written three ways. The expanded form tells you where it crosses the vertical axis. The vertex form tells you where it turns. The factored form tells you where it is zero, because a product is zero only when one of its factors is.
+
+The second demo solves an equation with shapes. Take x squared plus ten x equals thirty-nine. Draw x squared as an orange square. Draw ten x as a cyan strip, ten wide. Together their area is thirty-nine. Now cut the strip in half, and put one half along each side of the square. You almost have a bigger square. All that is missing is the corner, five by five. Fill it in with twenty-five, and the big square has area sixty-four. So its side is eight, and x must be three. This example comes from al-Khwarizmi, who wrote it down in Baghdad about twelve hundred years ago.
+
+Do the same thing with letters instead of numbers, and you get the quadratic formula. Inside its square root is b squared minus four a c. If that is positive, there are two solutions. If it is zero, there is one. If it is negative, the curve never reaches the axis, and no real number will do.
+
+Last, throw a ball. Every second, gravity takes away the same amount of upward speed, and that is all it takes to make the height a quadratic. The vertex is the top of the flight. The zero is the landing. Switch from the Earth to the Moon, where gravity is about a sixth as strong, and the same throw goes far off the chart, along a curve of the same family.

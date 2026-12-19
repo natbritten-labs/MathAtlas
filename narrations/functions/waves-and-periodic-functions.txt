@@ -1,0 +1,9 @@
+Some things come round again. The seasons, the tides, a heartbeat. A function that repeats itself after a fixed interval is called periodic, and the smoothest of them is the sine wave.
+
+In the first demo, you have four numbers to play with. The amplitude, shown in yellow, says how far the wave swings. The period, shown in cyan, says how long it takes to repeat. The middle is the level it swings around, and the shift says when it starts. Move the wave along by exactly one period, and nothing changes. That is what periodic means.
+
+Now for some real measurements. Each white dot is the length of a day, from sunrise to sunset, at some point in the year. Adjust the purple wave until the misses, shown in red, are as short as you can make them. In Boston, one wave gets within a few minutes all year long. In Quito, almost on the equator, there is hardly a wave at all. In Anchorage the swing is enormous. And in Punta Arenas, in the far south of Chile, the wave is upside down, because the long days come in December.
+
+The last demo is the sea. It shows the water level at Boston every hour for a month. Look at the lower chart, and try single waves of different periods. Nearly all of them are useless. Then, close to twelve hours and twenty-five minutes, the miss drops sharply. That is half the time the Moon takes to come round again. So from a list of water levels, you have just found the Moon.
+
+One wave still leaves errors of about thirty centimetres. Switch on the others, for the Moon's changing distance, for its swing north and south, and for the Sun. With five waves, the error falls to about ten. Some of what is left is simply weather.
