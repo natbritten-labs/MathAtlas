@@ -212,7 +212,7 @@ export function ScrubBifurcation() {
         <canvas
           ref={canvasRef}
           tabIndex={0}
-          className="block h-[620px] w-full touch-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring min-[640px]:h-[380px]"
+          className="block h-[620px] w-full touch-pan-y touch-pinch-zoom focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring min-[640px]:h-[380px]"
           role="img"
           aria-label={`Bifurcation diagram of the cobweb market with the cursor at λ ${lambda.toFixed(2)}: ${period === 1 ? 'a steady price' : period ? `a cycle of period ${period}` : 'chaos'}, Lyapunov exponent ${show(lyap.toFixed(2))}. Left and right arrow keys move the cursor.`}
           onPointerDown={(e) => {

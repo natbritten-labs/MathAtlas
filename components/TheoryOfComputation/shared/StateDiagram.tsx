@@ -4,6 +4,7 @@ import React, { useRef } from 'react';
 import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
 import { useWidth } from '@/components/CollatzConjecture/shared/chart';
 import { INK } from './palette';
+import { useHoldTouch } from '@/hooks/useTouchDrag';
 
 /**
  * A state diagram drawn in real pixels at its container's width, so labels stay at 12–13px on a
@@ -153,11 +154,16 @@ export function StateDiagram({
     return best;
   };
 
+  // Whether the last press landed on a state that moves, so dragging it up or down does not scroll.
+  const holding = useRef(false);
+  useHoldTouch(svgRef, () => holding.current);
   const drag = useSinglePointerDrag<DragState, SVGSVGElement>({
     onStart: (e) => {
       if (!editable) return null;
       const { X, Y } = local(e);
-      return { state: hit(X, Y), x0: X, y0: Y, moved: false };
+      const state = hit(X, Y);
+      holding.current = state !== null && !!onMoveState;
+      return { state, x0: X, y0: Y, moved: false };
     },
     onMove: (e, d) => {
       const { X, Y } = local(e);
@@ -289,7 +295,7 @@ export function StateDiagram({
           while (size > FONT.min && textWidth(s.label, size) - 6 > room) size--;
           const fits = textWidth(s.label, size) - 6 <= room + 2;
           return (
-            <g key={q} style={onMoveState ? { touchAction: 'pinch-zoom' } : undefined}>
+            <g key={q}>
               <circle cx={cx} cy={cy} r={r} fill={on ? 'rgba(253, 224, 71, 0.22)' : s.colour ? `${s.colour}33` : INK.panel} stroke={stroke} strokeWidth={on ? 2.6 : 1.8} />
               {s.accepting && <circle cx={cx} cy={cy} r={r - 4} fill="none" stroke={stroke} strokeWidth={1.4} />}
               {selected === q && <circle cx={cx} cy={cy} r={r + 5} fill="none" stroke={INK.current} strokeWidth={1.5} strokeDasharray="4 3" />}

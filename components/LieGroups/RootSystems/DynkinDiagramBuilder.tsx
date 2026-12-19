@@ -2,6 +2,7 @@
 
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { ActionButton } from '@/components/shared/DemoControls';
+import { useTouchAsMouse } from '@/hooks/useTouchDrag';
 
 /**
  * Dynkin Diagram Builder. Add nodes, drag edges between them,
@@ -224,6 +225,13 @@ export function DynkinDiagramBuilder() {
     },
     [draggingNode]
   );
+
+  useTouchAsMouse(canvasRef, {
+    grabs: (at) => {
+      const rect = canvasRef.current!.getBoundingClientRect();
+      return findNodeAt(((at.clientX - rect.left) * WIDTH) / rect.width, ((at.clientY - rect.top) * HEIGHT) / rect.height) !== null;
+    },
+  });
 
   const handleMouseUp = useCallback(
     (e: React.MouseEvent<HTMLCanvasElement>) => {
@@ -460,6 +468,10 @@ export function DynkinDiagramBuilder() {
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
+        onMouseLeave={() => {
+          setDraggingNode(null);
+          setEdgeStart(null);
+        }}
         onContextMenu={handleContextMenu}
       />
       <div className="p-3 space-y-2">
