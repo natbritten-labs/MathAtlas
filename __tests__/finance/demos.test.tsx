@@ -41,6 +41,12 @@ import { OneStepDemo } from '@/components/Finance/Pricing/OneStepDemo';
 import { TreeDemo } from '@/components/Finance/Pricing/TreeDemo';
 import { BlackScholesDemo } from '@/components/Finance/Pricing/BlackScholesDemo';
 import { HedgeDemo } from '@/components/Finance/Pricing/HedgeDemo';
+import { TailHistogramDemo } from '@/components/Finance/Tails/TailHistogramDemo';
+import { LeverageDemo } from '@/components/Finance/Tails/LeverageDemo';
+import { LtcmDemo } from '@/components/Finance/Tails/LtcmDemo';
+import { KellyCurveDemo } from '@/components/Finance/Kelly/KellyCurveDemo';
+import { BetRaceDemo } from '@/components/Finance/Kelly/BetRaceDemo';
+import { GuessDemo } from '@/components/Finance/Kelly/GuessDemo';
 
 globalThis.ResizeObserver ??= class {
   observe() {}
@@ -62,6 +68,8 @@ const DEMOS: Record<string, React.ComponentType[]> = {
   'efficient-markets': [RandomWalkDemo, PredictDemo, LuckDemo, ForesightDemo],
   options: [PayoffDemo, ParityDemo, BuilderDemo],
   'pricing-options': [OneStepDemo, TreeDemo, BlackScholesDemo, HedgeDemo],
+  'fat-tails-and-leverage': [TailHistogramDemo, LeverageDemo, LtcmDemo],
+  'how-much-to-bet': [KellyCurveDemo, BetRaceDemo, GuessDemo],
 };
 
 describe.each(Object.entries(DEMOS))('%s demos', (_, demos) => {

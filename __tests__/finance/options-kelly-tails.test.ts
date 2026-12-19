@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { binomialTree, blackScholes, hedgeCall, hedgeErrors, impliedVolatility, legPayoff, oneStep, parityGap, payoff } from '@/lib/finance/options';
 import {
-  betOutcomes, betSpread, binomialLogs, breakEvenFraction, continuousGrowth, continuousKelly, edge, expectedGuessGrowth, growthRate, kellyFraction, kellyWithGuesses, logWealth,
+  betOutcomes, betSpread, binomialLogs, breakEvenFraction, continuousGrowth, continuousKelly, edge, bestGuessShare, expectedGuessGrowth, growthRate, kellyFraction, kellyWithGuesses, logWealth,
   utilityFraction, wealthAfter,
 } from '@/lib/finance/kelly';
 import { LTCM, dailyLeverage, equityAfter, marginAccount, normalTail, normalTwin, rescueResidual, sigmaHistogram, tailTable } from '@/lib/finance/tails';
@@ -122,6 +122,9 @@ describe('Kelly', () => {
     expect(continuousGrowth(0.05, 0.2, 2 * k)).toBeCloseTo(0, 12);
     const g = average(kellyWithGuesses(0.1, 0.2, 400, 0.5, 20000, 1).map((x) => x.growth));
     expect(g).toBeCloseTo(expectedGuessGrowth(0.1, 0.2, 400, 0.5), 3);
+    const best = bestGuessShare(0.05, 0.17, 20);
+    expect(best).toBeCloseTo(0.6337, 4);
+    for (const other of [best - 0.05, best + 0.05]) expect(expectedGuessGrowth(0.05, 0.17, 20, best)).toBeGreaterThan(expectedGuessGrowth(0.05, 0.17, 20, other));
   });
 });
 

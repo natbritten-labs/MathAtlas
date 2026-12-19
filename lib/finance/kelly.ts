@@ -141,3 +141,9 @@ export function kellyWithGuesses(mu: number, sigma: number, years: number, share
 export function expectedGuessGrowth(mu: number, sigma: number, years: number, share: number): number {
   return share * (1 - share / 2) * (mu * mu) / (sigma * sigma) - (share * share) / (2 * years);
 }
+
+/** The share of the estimated Kelly amount that maximises expectedGuessGrowth: S²/(S² + 1/T), S = mu/sigma. */
+export function bestGuessShare(mu: number, sigma: number, years: number): number {
+  const s2 = (mu / sigma) ** 2;
+  return s2 / (s2 + 1 / years);
+}
