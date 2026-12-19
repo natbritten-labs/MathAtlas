@@ -80,6 +80,14 @@ describe('US equities since 1946', () => {
     expect(p.buyback.price).toBeCloseTo(p.before, 12);
     expect(p.buyback.shares * p.buyback.price).toBeCloseTo(900, 10);
   });
+  it('a buyback above fair value moves wealth from those who stay to those who sell', () => {
+    const p = payoutChoice(1000, 100, 50, 0.25);
+    expect(p.buyback.paid).toBeCloseTo(p.before * 1.25, 12);
+    expect(p.buyback.price).toBeLessThan(p.before);
+    // what sellers gain is what the rest lose
+    expect(p.buyback.bought * (p.buyback.paid - p.before)).toBeCloseTo(p.buyback.shares * (p.before - p.buyback.price), 10);
+    expect(payoutChoice(1000, 100, 50, -0.2).buyback.price).toBeGreaterThan(p.before);
+  });
   it('foresight equals price when discounting at each stretch’s own return', () => {
     expect(perfectForesight([100, 100, 100], [0, 5, 5], 0.05)).toEqual([100, 100, 100].map((x) => expect.closeTo(x, 10)));
     const r = breakEvenRate();

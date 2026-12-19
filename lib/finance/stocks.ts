@@ -76,15 +76,16 @@ export function shareHistory(): ShareYear[] {
 
 /**
  * A company worth `value` in total with `cash` to spare and `shares` outstanding returns the cash
- * either as a dividend or by buying back its own shares at the market price.
+ * either as a dividend or by buying back its own shares, at what they are worth or at a premium.
  */
-export function payoutChoice(value: number, cash: number, shares: number) {
+export function payoutChoice(value: number, cash: number, shares: number, premium = 0) {
   const before = value / shares;
-  const bought = cash / before;
+  const paid = before * (1 + premium);
+  const bought = cash / paid;
   return {
     before,
     dividend: { perShare: cash / shares, price: (value - cash) / shares, shares },
-    buyback: { bought, price: (value - cash) / (shares - bought), shares: shares - bought },
+    buyback: { bought, paid, price: (value - cash) / (shares - bought), shares: shares - bought },
   };
 }
 
