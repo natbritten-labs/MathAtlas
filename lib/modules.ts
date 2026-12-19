@@ -320,16 +320,18 @@ export const MATH_MODULES = [
   {
     id: 'algorithms',
     title: 'Algorithms',
-    description: 'Mathematical foundations: monoids, combinatorics, and analysis',
+    description: 'Correctness, speed, and the algorithms everyone uses',
     longDescription:
-      'Discover the deep mathematics behind algorithms. Learn why segment trees work with any monoid, how Catalan numbers count tree structures, why comparison sorting needs Ω(n log n), and how probabilistic structures trade exactness for speed.',
+      'What is an algorithm, how do we know it is correct, and how do we measure how fast it is? Run every algorithm step by step on input you control, '
+      + 'with its operations counted live and plotted against the predicted growth: searching and sorting, recurrences and the n log n lower bound, graph search, '
+      + 'shortest paths, spanning trees, greedy choices, dynamic programming, string matching, the FFT and the travelling salesman.',
     accentColor: 'indigo',
     features: [
-      'Monoids, segment trees, and parallel reduction',
-      'Catalan numbers and generating functions',
-      'Information-theoretic lower bounds',
-      'Bloom filters and skip lists with probability analysis',
-      'FFT and polynomial multiplication',
+      'Big-O read off operation counts measured live',
+      'Sorts stepped and counted on arrays you shape',
+      'Dijkstra and A* on a terrain map you paint',
+      'Dynamic programming tables that fill cell by cell',
+      'Exact and heuristic tours for the travelling salesman',
     ],
     pages: ALGORITHMS_PAGES,
   },

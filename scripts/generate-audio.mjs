@@ -998,6 +998,12 @@ const PRONUNCIATIONS = [
   ['\\bInnoDB\\b', 'Inno-D-B'],
   ['\\bArrayList\\b', 'Array List'],
 
+  // Algorithms (names that appear in no other module's narration)
+  ['\\bal-Khwarizmi\\b', 'al-KHWAH-riz-mee'],
+  ['\\bLamé\\b', 'lah-MAY'],
+  ['\\bKnuth\\b', 'kuh-NOOTH'],
+  ['\\bChristofides\\b', 'kris-TOFF-ih-deez'],
+
   // TDA terms
   ['\\bVietoris\\b', 'Vee-toh-ris'],
   ['\\bVietoris-Rips\\b', 'Vee-toh-ris Rips'],

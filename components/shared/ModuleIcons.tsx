@@ -447,57 +447,18 @@ export function FourierIcon({ className = '', size = 32 }: IconProps) {
  */
 export function AlgorithmsIcon({ className = '', size = 32 }: IconProps) {
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 32 32"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-    >
-      {/* Binary tree structure (segment tree) */}
-      {/* Root */}
-      <circle cx="16" cy="6" r="3" className="fill-indigo-500" />
-
-      {/* Level 1 */}
-      <circle cx="10" cy="14" r="2.5" className="fill-indigo-400" />
-      <circle cx="22" cy="14" r="2.5" className="fill-indigo-400" />
-
-      {/* Level 2 (leaves) */}
-      <circle cx="7" cy="22" r="2" className="fill-indigo-300" />
-      <circle cx="13" cy="22" r="2" className="fill-indigo-300" />
-      <circle cx="19" cy="22" r="2" className="fill-indigo-300" />
-      <circle cx="25" cy="22" r="2" className="fill-indigo-300" />
-
-      {/* Edges */}
-      <line x1="16" y1="9" x2="10" y2="11.5" stroke="currentColor" strokeWidth="1" opacity="0.4" />
-      <line x1="16" y1="9" x2="22" y2="11.5" stroke="currentColor" strokeWidth="1" opacity="0.4" />
-      <line x1="10" y1="16.5" x2="7" y2="20" stroke="currentColor" strokeWidth="1" opacity="0.3" />
-      <line x1="10" y1="16.5" x2="13" y2="20" stroke="currentColor" strokeWidth="1" opacity="0.3" />
-      <line x1="22" y1="16.5" x2="19" y2="20" stroke="currentColor" strokeWidth="1" opacity="0.3" />
-      <line x1="22" y1="16.5" x2="25" y2="20" stroke="currentColor" strokeWidth="1" opacity="0.3" />
-
-      {/* Monoid symbol (⊕) in root */}
-      <text
-        x="16"
-        y="7"
-        textAnchor="middle"
-        fontSize="5"
-        className="fill-white"
-        fontWeight="bold"
-      >
-        ⊕
-      </text>
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      {/* Bars being sorted: a rising staircase with the last two about to swap */}
+      <rect x="4" y="19" width="4" height="9" rx="1" className="fill-indigo-300" />
+      <rect x="10" y="15" width="4" height="13" rx="1" className="fill-indigo-400" />
+      <rect x="16" y="11" width="4" height="17" rx="1" className="fill-indigo-400" />
+      <rect x="22" y="17" width="4" height="11" rx="1" className="fill-indigo-500" />
+      <path d="M18 8 C19 3, 25 3, 24 13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" opacity="0.6" />
+      <path d="M22 11.5 L24 14 L26 11.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" opacity="0.6" />
     </svg>
   );
 }
 
-/**
- * Fractals & Chaos - Mandelbrot set with spiral detail
- */
-/**
- * Quantum Mechanics - Atom/orbital with qubit hint
- */
 export function QuantumIcon({ className = '', size = 32 }: IconProps) {
   return (
     <svg
