@@ -3,6 +3,7 @@
 import React, { useState, useCallback, useRef } from 'react';
 import { RotateCcw } from 'lucide-react';
 import { ActionButton, ToggleButton } from '@/components/shared/DemoControls';
+import { useTouchAsMouse } from '@/hooks/useTouchDrag';
 
 const PRIMES = [2, 3, 5] as const;
 type Prime = (typeof PRIMES)[number];
@@ -171,6 +172,8 @@ function DraggablePanel({
     },
     [dragState, balls, isPAdic, onBallsChange]
   );
+
+  useTouchAsMouse(svgRef, { held: () => dragState !== null });
 
   const handleMouseUp = useCallback(() => {
     setDragState(null);

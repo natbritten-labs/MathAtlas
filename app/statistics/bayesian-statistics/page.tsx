@@ -77,12 +77,12 @@ export default function BayesianStatisticsPage() {
             much data it hardly matters. See also the Probability module’s lesson on{' '}
             <Link href="/probability/bayes-theorem" className={LINK}>
               Bayes’ theorem
-            </Link>{' '}
-            and the Machine Learning module’s lesson on{' '}
-            <Link href="/machine-learning/bayesian-inference" className={LINK}>
-              Bayesian inference
             </Link>
-            , which introduce the theorem and conjugate updating.
+            , which introduces the theorem, and the Machine Learning module’s lesson on{' '}
+            <Link href="/machine-learning/overfitting-and-generalisation" className={LINK}>
+              overfitting and generalisation
+            </Link>
+            , which reads ridge regression as a Gaussian prior.
           </p>
         </DeepDive>
       </section>

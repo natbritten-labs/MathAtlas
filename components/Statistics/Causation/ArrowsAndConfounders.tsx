@@ -28,6 +28,7 @@ import { mean, quantile } from '@/lib/statistics/describe';
 import { mulberry32 } from '@/lib/statistics/random';
 import { INK, disc, drawAxes, drawCurve, label, makePlot, useCanvas } from '../shared/canvas';
 import { clamp, count, fixed, mix, withAlpha } from './shared';
+import { useHoldTouch } from '@/hooks/useTouchDrag';
 
 /**
  * A causal diagram on X, Y and a third variable Z that the reader rewires,
@@ -142,6 +143,7 @@ export function ArrowsAndConfounders() {
   const [cycleNote, setCycleNote] = useState(false);
   const svgRef = useRef<SVGSVGElement>(null);
   const dragging = useRef<NodeId | null>(null);
+  useHoldTouch(svgRef, () => dragging.current !== null);
 
   const diagram = useMemo(() => toDiagram(wiring, preset === 'twin' ? TWIN.noise : undefined), [wiring, preset]);
   const names = preset === 'custom' ? GENERIC : PRESETS[preset].names;
@@ -409,7 +411,7 @@ export function ArrowsAndConfounders() {
             return (
               <g
                 key={id}
-                className="cursor-grab touch-none active:cursor-grabbing"
+                className="cursor-grab active:cursor-grabbing"
                 onPointerDown={(e) => {
                   dragging.current = id;
                   e.currentTarget.setPointerCapture(e.pointerId);

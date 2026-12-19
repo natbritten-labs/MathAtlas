@@ -3,6 +3,7 @@
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import type { UpperHalfPlanePoint } from '@/lib/hyperbolic-geometry';
 import { RangeInput, ToggleButton } from '@/components/shared/DemoControls';
+import { useTouchAsMouse } from '@/hooks/useTouchDrag';
 
 const WIDTH = 700;
 const HEIGHT = 450;
@@ -265,6 +266,8 @@ export function HorocycleVisualizer() {
     },
     [isDragging],
   );
+
+  useTouchAsMouse(canvasRef, { held: () => isDragging });
 
   const handleMouseUp = useCallback(() => {
     setIsDragging(false);

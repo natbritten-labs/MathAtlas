@@ -56,6 +56,16 @@ const MODEL_ID = 'eleven_multilingual_v2';
 // files stay clean — only the TTS input is modified. Add new entries as you
 // discover mispronunciations.
 const PRONUNCIATIONS = [
+  // Probability names (checked against every narration: none of these words occurs in another module)
+  ['\\bBortkiewicz\\b', 'bort-KYEH-vitch'],
+  ['\\bLadislaus\\b', 'LAD-iss-lows'],
+  ['\\bBuffon\\b', 'boo-FOHN'],
+  ['\\bLazzarini\\b', 'lahts-ah-REE-nee'],
+  ['\\bde Moivre\\b', 'duh MWAH-vruh'],
+  ['\\bOnegin\\b', 'on-YEH-gin'],
+  ['\\bPushkin\\b', 'POOSH-kin'],
+  ['\\bLucien Le Cam\\b', 'loo-SYAN luh KAM'],
+  ['\\bSanjurjo\\b', 'san-HOOR-ho'],
   // Proof Techniques names and terms
   ['\\bPólya\\b', 'Poy-ah'],
   ['\\bMaurolico\\b', 'mow-ROH-lee-ko'],
@@ -1719,6 +1729,16 @@ const PRONUNCIATIONS = [
   ['\\bGabai\\b', 'gah-BYE'],
   ['\\bRiley\\b', 'RY-lee'],
   ['\\bWhitten\\b', 'WIT-en'],
+  // Waves and Optics: names
+  ['\\bHuygens\\b', 'HY-genz'],
+  ['\\bChristiaan\\b', 'KRIS-tee-ahn'],
+  ['\\bd\'Alembert(?= showed)', 'dah-lahm-BAIR'],
+  ['\\bHippolyte Fizeau\\b', 'ee-poh-LEET fee-ZOH'],
+  ['\\bFizeau\\b', 'fee-ZOH'],
+  ['\\bMalus\\b', 'mah-LOOS'],
+  ['\\bde Broglie\\b', 'duh BROY'],
+  ['\\bMach two\\b', 'Mock two'],
+
   // The Collatz Conjecture
   ['\\bLothar\\b', 'LOH-tar'],
   ['\\bThwaites\\b', 'THWAITS'],
@@ -1813,15 +1833,12 @@ const PRONUNCIATIONS = [
   ['\\b4004\\b', 'forty oh four'],
   ['\\bPeirce\\b', 'purse'],
 
-  // Waves and Optics: names
-  ['\\bHuygens\\b', 'HY-genz'],
-  ['\\bChristiaan\\b', 'KRIS-tee-ahn'],
-  ['\\bd\'Alembert(?= showed)', 'dah-lahm-BAIR'],
-  ['\\bHippolyte Fizeau\\b', 'ee-poh-LEET fee-ZOH'],
-  ['\\bFizeau\\b', 'fee-ZOH'],
-  ['\\bMalus\\b', 'mah-LOOS'],
-  ['\\bde Broglie\\b', 'duh BROY'],
-  ['\\bMach two\\b', 'Mock two'],
+  // Machine Learning names and terms
+  ['\\bHuber\\b', 'HYOO-ber'],
+  ['\\bYoav\\b', 'YO-av'],
+  ['\\bOmer Levy\\b', 'OH-mer LEH-vee'],
+  ['\\bReLU\\b', 'RAY-loo'],
+  ['\\bPPMI\\b', 'P P M I'],
 ];
 
 // JavaScript's \b only knows ASCII letters, so '\\bPoincaré\\b' never matched ("é" counts as a

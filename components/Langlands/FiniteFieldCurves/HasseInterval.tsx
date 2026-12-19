@@ -274,7 +274,7 @@ export function HasseInterval() {
     <DemoFrame>
       <canvas
         ref={scatterRef}
-        className="block w-full cursor-crosshair"
+        className="block w-full cursor-crosshair touch-pan-y touch-pinch-zoom"
         style={{ height: SCATTER_HEIGHT, background: INK.background }}
         aria-label={`The number a sub p for the curve ${curveLabel} at each prime up to ${limit}, plotted between the curves plus and minus two root p. ${records.length} primes plotted; none lies outside.`}
         onPointerDown={pick}

@@ -7,6 +7,7 @@ import { ECON } from '@/components/shared/economicsPalette';
 import { TINY, panel, refLine, series, yTicks, type Box } from '@/components/EmergentEconomies/shared/sim';
 import { CLASSIC_CONFIG, STAGES, STERMAN_POLICY, runBeerGame, stepDemand, totalCost } from '@/lib/cycles-and-chaos/beer-game';
 import { FUCHSIA, STAGE_COLORS } from '../shared/colors';
+import { useHoldTouch } from '@/hooks/useTouchDrag';
 
 /**
  * Where does the bullwhip come from? Two numbers in the ordering rule: how
@@ -111,6 +112,8 @@ export function SupplyLineBlindness() {
     [alphaS, beta, game, costs]
   );
 
+  useHoldTouch(canvasRef, () => dragging.current);
+
   const setFromPointer = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const [px, py] = pointerPos(e);
     const b = mapBox.current;
@@ -128,7 +131,7 @@ export function SupplyLineBlindness() {
       <canvas
         ref={canvasRef}
         tabIndex={0}
-        className="block h-[600px] w-full touch-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring min-[620px]:h-[340px]"
+        className="block h-[600px] w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring min-[620px]:h-[340px]"
         role="img"
         aria-label={`Ordering rule with αS ${alphaS.toFixed(2)} and β ${beta.toFixed(2)}; total chain cost $${Math.round(cost)}. Arrow keys move the point.`}
         onPointerDown={(e) => {

@@ -11,6 +11,7 @@ import {
   poincareDiskMetricFactor,
 } from '@/lib/hyperbolic-geometry';
 import type { PoincareDiskPoint } from '@/lib/hyperbolic-geometry';
+import { useTouchAsMouse } from '@/hooks/useTouchDrag';
 
 const WIDTH = 700;
 const HEIGHT = 550;
@@ -302,6 +303,8 @@ export function HyperbolicDistanceExplorer() {
     },
     [dragging, getCanvasPoint]
   );
+
+  useTouchAsMouse(canvasRef, { held: () => dragging !== null });
 
   const handleMouseUp = useCallback(() => {
     setDragging(null);

@@ -316,7 +316,7 @@ export function CouplingConstantExplorer() {
         ref={canvasRef}
         width={WIDTH}
         height={HEIGHT}
-        className="w-full cursor-ew-resize"
+        className="w-full cursor-ew-resize touch-pan-y touch-pinch-zoom"
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}

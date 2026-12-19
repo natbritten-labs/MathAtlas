@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { RotateCcw, Plus, Trash2 } from 'lucide-react';
 import { ToggleButton } from '@/components/shared/DemoControls';
+import { useTouchAsMouse, type ClientPoint } from '@/hooks/useTouchDrag';
 
 interface Vertex {
   id: string;
@@ -140,7 +141,7 @@ export function InteractiveGraphBuilder() {
   }, [vertices, edges, selectedVertex, edgeStart, mousePos]);
 
   // Get canvas coordinates from mouse event
-  const getCanvasCoords = (e: React.MouseEvent<HTMLCanvasElement>) => {
+  const getCanvasCoords = (e: ClientPoint) => {
     const canvas = canvasRef.current;
     if (!canvas) return { x: 0, y: 0 };
     const rect = canvas.getBoundingClientRect();
@@ -205,6 +206,13 @@ export function InteractiveGraphBuilder() {
   };
 
   // Handle mouse up
+  useTouchAsMouse(canvasRef, {
+    grabs: (at) => {
+      const { x, y } = getCanvasCoords(at);
+      return mode !== 'delete' && !!findVertexAt(x, y);
+    },
+  });
+
   const handleMouseUp = (e: React.MouseEvent<HTMLCanvasElement>) => {
     const { x, y } = getCanvasCoords(e);
 
