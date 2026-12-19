@@ -93,7 +93,7 @@ export function WaveSpeedDemo() {
       if (mode === 'pulse') {
         for (const x of [0.3, 0.8]) {
           line(ctx, X(x), 22, X(x), height - 30, INK.measured, 1, [4, 4]);
-          label(ctx, x === 0.3 ? 'start timing' : 'stop', X(x), 14, INK.measured, 'center');
+          label(ctx, x === 0.3 ? 'start' : 'stop', X(x), 14, INK.measured, 'center');
         }
       }
       const pts: [number, number][] = [];
@@ -133,7 +133,7 @@ export function WaveSpeedDemo() {
         <div className="grid grid-cols-3 gap-3">
           {mode === 'pulse' ? (
             <>
-              <DemoStat value={`${fmt(measuredSpeed, 1)} m/s`} label="measured: 0.5 m ÷ time between marks" tone="amber" />
+              <DemoStat value={Number.isFinite(measuredSpeed) ? `${fmt(measuredSpeed, 1)} m/s` : '–'} label="measured: 0.5 m ÷ time between marks" tone="amber" />
               <DemoStat value={`${fmt(c, 1)} m/s`} label="√(T/μ)" tone="teal" />
               <DemoStat value={`${fmt((timing.current.t2 - timing.current.t1) * 1000, 3)} ms`} label="time between the marks" />
             </>

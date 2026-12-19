@@ -207,7 +207,7 @@ export function PhaseCircleDemo() {
           <LabeledSlider label="Mass m" value={m} displayValue={`${fmt(m, 2)} kg`} min={0.25} max={4} step={0.25} onValueChange={(value) => { setM(value); restart(releaseAgain()); }} />
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <DemoStat value={`${fmt(s.period, 3)} s`} label="period, timed" tone="amber" />
+          <DemoStat value={Number.isFinite(s.period) ? `${fmt(s.period, 3)} s` : '–'} label="period, timed" tone="amber" />
           <DemoStat value={`${fmt(formula, 3)} s`} label="2π√(m/k)" tone="teal" />
           <DemoStat value={fmt(amplitude, 3)} label="amplitude: radius of the circle" />
           <DemoStat value={error < 1e-9 ? '< 10⁻⁹' : error.toExponential(1)} label="RK4 minus the exact solution" tone="emerald" />

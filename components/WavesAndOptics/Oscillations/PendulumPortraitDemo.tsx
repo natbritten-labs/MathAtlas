@@ -82,8 +82,8 @@ export function PendulumPortraitDemo() {
       label(ctx, `θ = ${fmt(theta / DEG, 1)}°`, 10, sh - 14, INK.wave);
       // The phase portrait: θ across (−π to π), ω up (−2.4 to 2.4).
       const plot = wide
-        ? makePlot(width, height, [-Math.PI, Math.PI], [-2.4, 2.4], { left: sw + 40, right: 12, top: 12, bottom: 42 })
-        : makePlot(width, height, [-Math.PI, Math.PI], [-2.4, 2.4], { left: 40, right: 12, top: sh + 8, bottom: 42 });
+        ? makePlot(width, height, [-Math.PI, Math.PI], [-2.4, 2.4], { left: sw + 40, right: 20, top: 12, bottom: 42 })
+        : makePlot(width, height, [-Math.PI, Math.PI], [-2.4, 2.4], { left: 40, right: 20, top: sh + 8, bottom: 42 });
       drawAxes(ctx, plot, [-Math.PI, -Math.PI / 2, 0, Math.PI / 2, Math.PI], [-2, -1, 0, 1, 2], {
         xLabel: 'angle θ',
         fmtX: (v) => `${Math.round(v / DEG)}°`,
@@ -93,10 +93,11 @@ export function PendulumPortraitDemo() {
       for (const E of [0.1, 0.4, 0.8, 1.3, 1.7, 2, 2.4, 3]) {
         const upper: [number, number][] = [];
         const lower: [number, number][] = [];
+        // Below the separatrix the orbit turns back where cos θ = 1 − E, so the curves run exactly that far and close up.
+        const turn = E < 2 ? Math.acos(1 - E) : Math.PI;
         for (let j = 0; j <= 200; j++) {
-          const th = -Math.PI + (2 * Math.PI * j) / 200;
-          const w2 = 2 * (E - 1 + Math.cos(th));
-          const w = w2 >= 0 ? Math.sqrt(w2) : NaN;
+          const th = -turn * Math.cos((Math.PI * j) / 200);
+          const w = Math.sqrt(Math.max(0, 2 * (E - 1 + Math.cos(th))));
           upper.push([th, w]);
           lower.push([th, -w]);
         }
@@ -117,7 +118,7 @@ export function PendulumPortraitDemo() {
 
   const chartRef = useCanvas(
     (ctx, width, height) => {
-      const plot = makePlot(width, height, [0, 180], [0.9, 3.2], { left: 44, right: 12, top: 10, bottom: 42 });
+      const plot = makePlot(width, height, [0, 180], [0.9, 3.2], { left: 44, right: 20, top: 10, bottom: 42 });
       drawAxes(ctx, plot, [0, 30, 60, 90, 120, 150, 180], [1, 1.5, 2, 2.5, 3], {
         xLabel: 'release angle',
         fmtX: (v) => `${v}°`,

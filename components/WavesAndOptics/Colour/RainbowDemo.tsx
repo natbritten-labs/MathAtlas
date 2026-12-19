@@ -71,15 +71,18 @@ export function RainbowDemo() {
       // Sunlight enters the top half for the first bow. For the second it enters below, so that the light comes down to the viewer.
       const flip = (pts: [number, number][]) => (k === 2 ? pts.map(([x, y]) => [x, -y] as [number, number]) : pts);
       const colour = wavelengthColour(nm);
+      const edge = -g.cx / g.r; // sunlight comes in from the edge of the picture
       for (let j = 1; j < 24; j++) {
         const path = flip(dropPath(j / 24, n, k));
         path[path.length - 1] = [path[path.length - 2][0] + (path[path.length - 1][0] - path[path.length - 2][0]) * 3, path[path.length - 2][1] + (path[path.length - 1][1] - path[path.length - 2][1]) * 3];
+        path[0] = [edge, path[0][1]];
         ctx.globalAlpha = 0.28;
         polyline(ctx, path.map(P), colour, 1);
       }
       ctx.globalAlpha = 1;
       const path = flip(dropPath(b, n, k));
       path[path.length - 1] = [path[path.length - 2][0] + (path[path.length - 1][0] - path[path.length - 2][0]) * 3, path[path.length - 2][1] + (path[path.length - 1][1] - path[path.length - 2][1]) * 3];
+      path[0] = [edge, path[0][1]];
       polyline(ctx, path.map(P), colour, 3);
       const [hx, hy] = P(path[1]);
       disc(ctx, hx, hy, 6, INK.measured);

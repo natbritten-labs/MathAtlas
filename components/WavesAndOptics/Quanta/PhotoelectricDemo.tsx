@@ -178,7 +178,7 @@ export function PhotoelectricDemo() {
           </Key>
         </Legend>
         <DemoNote>
-          Work functions from the CRC Handbook (2008) as listed in Wikipedia, “Work function” (CC BY-SA 4.0); real surfaces vary. The readings are simulated: Einstein’s equation with random errors of about {NOISE} V. The photons and electrons drawn stand for very many, and in
+          Work functions from the CRC Handbook (2008) as listed in Wikipedia, “Work function” (CC BY-SA 4.0), and for sodium in HyperPhysics; real surfaces vary. The readings are simulated: Einstein’s equation with random errors of about {NOISE} V. The photons and electrons drawn stand for very many, and in
           reality only a small share of photons free an electron.
         </DemoNote>
       </DemoControls>

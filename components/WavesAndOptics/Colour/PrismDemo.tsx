@@ -96,9 +96,13 @@ export function PrismDemo() {
         ctx.globalAlpha = 0.5;
         polyline(ctx, pts.slice(1), wavelengthColour(nm), 1.8);
       }
-      ctx.restore();
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 1;
+      // The incoming ray, carried back to the edge of the picture.
       const p0 = rays[0].r.points;
-      polyline(ctx, [[X(p0[0][0]), Y(p0[0][1])], [X(p0[1][0]), Y(p0[1][1])]], '#ffffff', 4);
+      const back = X(p0[0][0]) / (X(p0[1][0]) - X(p0[0][0]));
+      polyline(ctx, [[0, Y(p0[0][1]) - back * (Y(p0[1][1]) - Y(p0[0][1]))], [X(p0[1][0]), Y(p0[1][1])]], '#ffffff', 4);
+      ctx.restore();
       label(ctx, 'white light', Math.max(8, X(p0[0][0]) + 4), Y(p0[0][1]) + 16, '#ffffff');
       const plot = makePlot(width, height, [20, 90], [20, 75], { left: 44, right: 14, top: ph + 26, bottom: 40 });
       drawAxes(ctx, plot, [20, 40, 60, 80], [30, 50, 70], { xLabel: 'angle of incidence', fmtX: (v) => `${v}°`, fmtY: (v) => `${v}°` });

@@ -117,9 +117,16 @@ export function AberrationDemo() {
       ctx.fill();
       polyline(ctx, [...outline, outline[0]], INK.other, 1.2);
       ctx.globalAlpha = light === 'green' ? 0.8 : 0.65;
+      // Carry the rays on to the edge of the picture, however wide it is.
+      const xEnd = (width - 8) / s - 40 + 1;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, width, topH);
+      ctx.clip();
       for (const r of data.rays) {
-        polyline(ctx, [...r.points.map(([x, y]) => [X(x), Y(y)] as [number, number]), [X(125), Y(data.heightAt(r, 125))]], colour(r.nm), 1);
+        polyline(ctx, [...r.points.map(([x, y]) => [X(x), Y(y)] as [number, number]), [X(xEnd), Y(data.heightAt(r, xEnd))]], colour(r.nm), 1);
       }
+      ctx.restore();
       ctx.globalAlpha = 1;
       disc(ctx, X(data.paraxial), cy, 4, INK.exact);
       // Inset: the region round the focus, stretched.

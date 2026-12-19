@@ -53,9 +53,9 @@ export function CurvedMirrorDemo() {
       line(ctx, 0, cy, width, cy, INK.grid, 1, [4, 4]);
       for (const r of rays) {
         ctx.globalAlpha = 0.75;
-        line(ctx, X(r.from[0]), Y(r.from[1]), X(r.hit[0]), Y(r.hit[1]), 'rgba(251, 191, 36, 0.35)', 1);
+        line(ctx, parallel ? 0 : X(r.from[0]), Y(r.from[1]), X(r.hit[0]), Y(r.hit[1]), 'rgba(251, 191, 36, 0.35)', 1);
         // A ray leaving forwards from the far rim of a deep bowl would hit the mirror again: stop it there.
-        line(ctx, X(r.hit[0]), Y(r.hit[1]), X(r.hit[0] + r.dir[0] * 40), Y(r.hit[1] + r.dir[1] * 40), INK.measured, 1.3);
+        line(ctx, X(r.hit[0]), Y(r.hit[1]), X(r.hit[0] + r.dir[0] * 150), Y(r.hit[1] + r.dir[1] * 150), INK.measured, 1.3);
         ctx.globalAlpha = 1;
       }
       const m: [number, number][] = [];

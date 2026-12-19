@@ -65,7 +65,7 @@ export function HuygensDemo() {
 
   const ref = useCanvas(
     (ctx, width, height) => {
-      const u = Math.min(width / 9.4, height / 6.2);
+      const u = Math.min(width / 9.4, height / (scene === 'bend' ? 6.2 : 10)); // room for the curls at the ends
       const cx = width / 2;
       const X = (x: number) => cx + x * u;
       if (scene !== 'bend') {

@@ -140,7 +140,7 @@ export function TelescopeDemo() {
             </>
           ) : ratio < 1.25 ? (
             <>
-              Right at the limit: the centre of one disc falls near the first dark ring of the other. Midway the brightness drops to {fmt(100 * dip, 0)}% of the peak, just enough to say there are two.
+              Right at the limit: the centre of one disc falls near the first dark ring of the other. Midway the brightness drops to {fmt(100 * dip, 0)}% of the peak, {ratio < 1.1 ? 'just enough' : 'enough'} to say there are two.
             </>
           ) : (
             <>Clearly two. The rings round each star are not flaws in the glass: they are the diffraction pattern of the round opening itself.</>

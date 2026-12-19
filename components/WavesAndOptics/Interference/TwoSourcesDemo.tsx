@@ -80,11 +80,8 @@ export function TwoSourcesDemo() {
       }
       paintField(ctx, field, NX, NY, { x: 0, y: 0, w, h: height }, view === 'waves' ? 2.2 : 4.2, undefined, view === 'waves' ? 'signed' : 'magnitude');
       ctx.fillStyle = INK.background;
-      ctx.globalAlpha = 0.65;
-      ctx.fillRect(X(L), 0, w - X(L), height);
-      ctx.globalAlpha = 1;
-      ctx.fillRect(w, 0, gutter, height);
-      for (const s of [1, -1]) disc(ctx, 4, Y((s * d) / 2), 5, INK.drive);
+      ctx.fillRect(X(L), 0, width - X(L), height); // nothing gets past the screen
+      for (const s of [1, -1]) disc(ctx, 6, Y((s * d) / 2), 5, INK.drive);
       line(ctx, X(L), 0, X(L), height, INK.matter, 3);
       // Brightness on the screen, drawn sideways.
       const top = (4 / L) * 1.02;

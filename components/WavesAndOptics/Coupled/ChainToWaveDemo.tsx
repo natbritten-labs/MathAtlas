@@ -96,7 +96,7 @@ export function ChainToWaveDemo() {
       ctx.fillStyle = INK.waveSoft;
       ctx.fillRect(dp.x(Math.max(0, kc - spread)), dp.top, dp.x(Math.min(Math.PI, kc + spread)) - dp.x(Math.max(0, kc - spread)), dp.height);
       label(ctx, 'ω', dp.left - 30, dp.top + 6, INK.dim);
-      label(ctx, 'string: ω = k', dp.x(1.9), dp.y(2.0), INK.exact, 'right');
+      label(ctx, 'string: ω = k', dp.x(1.75), dp.y(2.0), INK.exact, 'right');
     },
     [tick, kind, width, carrier],
   );
