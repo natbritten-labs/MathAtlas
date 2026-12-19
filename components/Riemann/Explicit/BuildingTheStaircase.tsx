@@ -245,7 +245,7 @@ export function BuildingTheStaircase() {
       <div style={{ background: INK.background }}>
         <canvas
           ref={mainRef}
-          className="h-[320px] w-full cursor-crosshair sm:h-[400px]"
+          className="h-[320px] w-full cursor-crosshair touch-pan-y touch-pinch-zoom sm:h-[400px]"
           role="img"
           aria-label={`Chebyshev’s staircase from ${from} to ${to} and the explicit formula using ${K} pairs of zeros; the largest error between jumps is ${sig(error.max, 2)}`}
           onPointerMove={moveCursor}

@@ -2,6 +2,7 @@
 
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { ActionButton, RangeInput } from '@/components/shared/DemoControls';
+import { useTouchAsMouse } from '@/hooks/useTouchDrag';
 
 interface StrokePoint {
   x: number;
@@ -160,6 +161,8 @@ export function KaleidoscopeDrawDemo() {
     const pos = getCanvasPos(e);
     currentStrokeRef.current.push(pos);
   }, [getCanvasPos]);
+
+  useTouchAsMouse(canvasRef, { held: () => isDrawingRef.current });
 
   const handleMouseUp = useCallback(() => {
     if (!isDrawingRef.current) return;

@@ -1,143 +1,133 @@
-'use client';
-
+import React from 'react';
+import Link from 'next/link';
 import { ProbabilityPageLayout } from '@/components/Probability/ProbabilityPageLayout';
+import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
-import { RandomWalk1DDemo } from '@/components/Probability/RandomWalks/RandomWalk1DDemo';
-import { RandomWalk2DDemo } from '@/components/Probability/RandomWalks/RandomWalk2DDemo';
-import { BrownianMotionDemo } from '@/components/Probability/RandomWalks/BrownianMotionDemo';
+import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
+import { Formula, Theorem } from '@/components/ProofTechniques/shared/Proof';
+import { GamblersRuinDemo } from '@/components/Probability/RandomWalks/GamblersRuinDemo';
+import { PolyaDemo } from '@/components/Probability/RandomWalks/PolyaDemo';
+import { ArcsineDemo } from '@/components/Probability/RandomWalks/ArcsineDemo';
+
+const LINK = 'text-module hover:underline';
 
 export default function RandomWalksPage() {
   return (
     <ProbabilityPageLayout slug="random-walks">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Random Walks
-        </h2>
-        <p className="text-foreground/80">
-          Take a step left or right by coin flip, again and again. The path that results has
-          surprising structure, and in the limit it becomes Brownian motion.
+      <PageHeader title="Random Walks" theme="amber">
+        <p>
+          Take a step left or right, at random, again and again. That is a random walk, the simplest model of anything that drifts by chance: a gambler&rsquo;s
+          fortune, a molecule in a gas, a share price. Three questions about it have surprising answers. Will the gambler go broke? Will the walker ever come home? And
+          in a fair game, how often does the lead change hands?
         </p>
-      </section>
+      </PageHeader>
 
-      {/* Demo 1: 1D Random Walk */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          One-Dimensional Random Walk
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Run many walkers stepping +1 or -1 and watch the histogram of final positions. It centers
-          on zero but spreads out like √n, forming a bell curve.
-        </p>
-        <RandomWalk1DDemo />
-        <DeepDive title="One-Dimensional Random Walk" accentColor="amber">
+      <section className="space-y-4">
+        <SectionHeader
+          title="Gambler’s Ruin"
+          theme="amber"
+          description={
+            <p>
+              Start with some chips and bet one at a time until you reach a target or go broke. Choose the game and watch a dozen gamblers try, then compare the exact
+              odds with two thousand of them.
+            </p>
+          }
+        />
+        <ClientOnly minHeight={600}>
+          <GamblersRuinDemo />
+        </ClientOnly>
+        <Formula>P(reach N from k) = (1 − rᵏ) / (1 − rᴺ), &nbsp; r = (1 − p)/p</Formula>
+        <DeepDive title="An old problem, and why casinos win" accentColor="amber">
           <p>
-            A <strong>random walk</strong> is a path formed by successive random steps. Despite
-            being built from pure randomness, random walks exhibit deep mathematical structure --
-            from the square-root scaling of displacement to their convergence to Brownian motion
-            in the continuous limit. They appear throughout physics (diffusion, polymer chains),
-            finance (stock price models), and computer science (randomized algorithms).
+            Pascal posed a version of the problem to Fermat in 1656, and Christiaan Huygens included it in his 1657 book on games of chance, the first printed text on
+            probability. The formula shows how decisive a small edge is. On European roulette a bet on red wins with probability 18/37, a disadvantage of under 3%. Yet
+            a gambler with 100 chips trying to double them by betting one at a time succeeds with probability under half a percent. Each bet is nearly fair; a long sequence of
+            them is not.
           </p>
           <p>
-            In this section, you will explore 1D and 2D random walks, observe how the distribution
-            of positions evolves over time, and see how discrete random walks give rise to
-            continuous Brownian motion as the step size shrinks to zero.
-          </p>
-          <p>
-            The simplest random walk: at each time step, a particle moves +1 or -1 with equal
-            probability. Run multiple walkers simultaneously and watch the histogram of final
-            positions take shape. After n steps, the expected displacement is zero but the
-            typical distance from the origin grows as <strong>√n</strong>.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Although the expected position E[X<sub>n</sub>] = 0 at every step,
-            the variance grows linearly: Var(X<sub>n</sub>) = n. This means the standard deviation is
-            √n, so walkers drift further from the origin over time despite having no bias.
-            The histogram of final positions approaches a normal distribution by the Central
-            Limit Theorem.
+            In a fair game the answer is k/N, your share of the money on the table. Against a casino with effectively unlimited money, that share is 0: a gambler who
+            keeps playing a fair game against an infinitely rich opponent is ruined with probability 1.
           </p>
         </DeepDive>
       </section>
 
-      {/* Demo 2: 2D Random Walk */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Two-Dimensional Random Walk
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Watch walkers step up, down, left, or right and trace their trails. The dashed circle
-          grows like √n, and the trails keep doubling back over old ground.
-        </p>
-        <RandomWalk2DDemo />
-        <DeepDive title="Two-Dimensional Random Walk" accentColor="amber">
+      <section className="space-y-4">
+        <SectionHeader
+          title="Will the Walker Come Home?"
+          theme="amber"
+          description={
+            <p>
+              A walker on a line, on a grid of streets, or in three-dimensional space, steps one unit in a random direction each time. What is the chance it ever comes
+              back to where it started?
+            </p>
+          }
+        />
+        <ClientOnly minHeight={640}>
+          <PolyaDemo />
+        </ClientOnly>
+        <Theorem kind="Theorem" name="Pólya, 1921" accent="amber">
+          The simple random walk on the integer lattice in one or two dimensions returns to its starting point with probability 1. In three or more dimensions it
+          returns with probability less than 1; in three dimensions the probability is about 0.3405.
+        </Theorem>
+        <DeepDive title="Why dimension matters" accentColor="amber">
           <p>
-            Extend the walk to two dimensions: at each step the particle moves up, down, left, or
-            right with equal probability. The trails create intricate fractal-like patterns. A
-            remarkable result by George Polya (1921) states that a 2D random walker will return
-            to the origin with probability 1 -- but in 3D and higher, this is no longer true.
+            After 2n steps, a walker is back at the start with probability roughly proportional to 1/n<sup>d/2</sup>. The expected number of returns is the sum of
+            these, and it is infinite when d/2 ≤ 1 but finite when d = 3. An infinite expected number of visits forces a return with certainty; a finite one leaves a
+            positive chance of escaping. George Pólya proved this in 1921, reportedly after repeatedly running into the same couple on walks in a park.
           </p>
           <p>
-            <strong>Key insight:</strong> The expected distance from the origin after n steps
-            scales as √n, shown by the dashed circle. The 2D walk is recurrent (returns to
-            the origin infinitely often), which is why the trails appear to revisit areas
-            repeatedly. This property makes 2D random walks fundamentally different from their
-            higher-dimensional counterparts.
-          </p>
-        </DeepDive>
-      </section>
-
-      {/* Demo 3: Brownian Motion */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          From Random Walk to Brownian Motion
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Drag the step size slider from large to tiny. Big steps make a jagged staircase; tiny ones
-          make a path that looks smooth but is rough at every scale.
-        </p>
-        <BrownianMotionDemo />
-        <DeepDive title="From Random Walk to Brownian Motion" accentColor="amber">
-          <p>
-            Brownian motion (the Wiener process) is the continuous-time limit of a random walk.
-            As the step size shrinks and the number of steps grows, the discrete path converges
-            to a continuous but nowhere-differentiable curve. Adjust the step size slider to see
-            this transition: large steps produce a jagged staircase, while tiny steps yield a
-            smooth-looking path that is actually infinitely rough at every scale.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The Donsker invariance principle (functional CLT) states
-            that a properly scaled random walk converges in distribution to Brownian motion.
-            The key scaling: if each step has size delta and takes time delta squared, then in the
-            limit as delta approaches 0, we get a Wiener process with variance equal to t at time t.
-            The dashed envelope shows the ± √t standard deviation boundary.
+            Shizuo Kakutani is often quoted as putting it this way: a drunk man will find his way home, but a drunk bird may get lost for ever.
           </p>
         </DeepDive>
       </section>
 
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-amber-50 to-yellow-50 dark:from-amber-900/20 dark:to-yellow-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>
-            <strong>Square-root scaling</strong> -- after n steps the typical distance is about
-            √n, not n.
-          </li>
-          <li>
-            <strong>A bell curve emerges</strong> -- final positions become Gaussian by the Central
-            Limit Theorem.
-          </li>
-          <li>
-            <strong>Recurrence in 1D and 2D</strong> -- walks return to the origin with probability
-            1; in 3D+ they escape.
-          </li>
-          <li>
-            <strong>Brownian motion as a limit</strong> -- shrinking the steps gives the foundation
-            of stochastic calculus.
-          </li>
+      <section className="space-y-4">
+        <SectionHeader
+          title="The Arcsine Law"
+          theme="amber"
+          description={
+            <p>
+              Two players toss a fair coin, a point each time. Track who is ahead. The intuitive answer is that each should lead about half the time. It is the least
+              likely outcome.
+            </p>
+          }
+        />
+        <ClientOnly minHeight={640}>
+          <ArcsineDemo />
+        </ClientOnly>
+        <Theorem kind="Theorem" name="arcsine law" accent="amber">
+          Let T be the share of time that a fair ±1 walk of length 2n spends above zero. As n → ∞, P(T ≤ x) → (2/π) arcsin √x for every x in [0, 1].
+        </Theorem>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          The density of this limit is highest at 0 and 1 and lowest at ½. Once one player gets ahead, returning to a tie takes a long time, so leads are long-lived.
+          Paul Lévy found the law for Brownian motion in 1939; Kai Lai Chung and William Feller gave the exact version for coin tossing in 1949. It is a warning
+          against reading skill into a long winning streak in a fair game, and the reason a fair game is not a game that evens out, as{' '}
+          <Link href="/probability/independence" className={LINK}>
+            Independence
+          </Link>{' '}
+          discusses.
+        </p>
+      </section>
+
+      <SummaryCard title="Key Takeaways" theme="amber">
+        <ul className="space-y-2 text-sm">
+          <li>In a fair game you reach N before 0 with probability k/N; with even a small edge against you, the chance falls off sharply with the number of bets.</li>
+          <li>Walks in one and two dimensions return home with probability 1; in three dimensions only about 34% of the time.</li>
+          <li>In a fair coin-tossing game the share of time one player leads is usually close to 0 or 1, not ½: the arcsine law.</li>
+          <li>Each answer is computed exactly here and matched by simulation.</li>
         </ul>
-      </section>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also:{' '}
+          <Link href="/probability/markov-chains" className={LINK}>
+            Markov Chains
+          </Link>
+          , where a random walk is one example of a chain, and{' '}
+          <Link href="/probability/law-of-large-numbers" className={LINK}>
+            The Law of Large Numbers
+          </Link>{' '}
+          for what averaging does to the steps.
+        </p>
+      </SummaryCard>
     </ProbabilityPageLayout>
   );
 }

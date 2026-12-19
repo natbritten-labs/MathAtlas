@@ -15,6 +15,7 @@ import { isIsomorphism, type Graph } from '@/lib/pnp/graphs';
 import { colourHistogram, graphPair, searchIsomorphism, type PairKind, type SearchNode } from '@/lib/pnp/zoo';
 import { INK, useAnimationLoop } from '../shared/canvas';
 import { CLASS_COLOURS, GRAPH_SIZE, count, pairLayout } from './shared';
+import { useHoldTouch } from '@/hooks/useTouchDrag';
 
 /**
  * Two graphs side by side, recoloured in lock-step by colour refinement. If
@@ -125,6 +126,8 @@ function Pair({
   const [morphing, setMorphing] = useState(false);
   const [morphed, setMorphed] = useState(false);
   const drag = useRef<{ side: 'left' | 'right'; v: number } | null>(null);
+  const graphsRef = useRef<HTMLDivElement>(null);
+  useHoldTouch(graphsRef, () => drag.current !== null);
 
   const limit = searching ? frames.length : rootFrames;
   const current = frames[frame];
@@ -243,7 +246,6 @@ function Pair({
               <g
                 key={v}
                 className="cursor-grab active:cursor-grabbing"
-                style={{ touchAction: 'none' }}
                 onPointerDown={(e) => {
                   if (morphing) return;
                   drag.current = { side, v };
@@ -293,7 +295,7 @@ function Pair({
   return (
     <>
       <div style={{ background: INK.background }} className="space-y-3 p-3 sm:p-4">
-        <div className="grid grid-cols-2 gap-2 sm:gap-4">
+        <div ref={graphsRef} className="grid grid-cols-2 gap-2 sm:gap-4">
           {drawGraph(g, 'left', left, 'Left graph: vertices 1, 2, 3, …')}
           {drawGraph(h, 'right', right, 'Right graph: vertices A, B, C, …')}
         </div>

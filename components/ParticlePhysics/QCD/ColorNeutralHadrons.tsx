@@ -5,6 +5,7 @@ import { isColorNeutral, HADRONS } from '@/lib/particle-physics/qcd';
 import { COLOR_CHARGE_COLORS } from '@/lib/particle-physics/constants';
 import { ColorCharge } from '@/lib/particle-physics/types';
 import { ActionButton } from '@/components/shared/DemoControls';
+import { useTouchAsMouse } from '@/hooks/useTouchDrag';
 
 const WIDTH = 700;
 const HEIGHT = 560;
@@ -119,6 +120,8 @@ export function ColorNeutralHadrons() {
     const { x, y } = getCanvasCoords(e);
     dragPosRef.current = { x, y };
   }, [getCanvasCoords]);
+
+  useTouchAsMouse(canvasRef, { held: () => dragRef.current !== null });
 
   const handleMouseUp = useCallback(() => {
     const d = dragRef.current;

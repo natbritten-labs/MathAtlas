@@ -1,130 +1,132 @@
-'use client';
-
+import React from 'react';
+import Link from 'next/link';
 import { ProbabilityPageLayout } from '@/components/Probability/ProbabilityPageLayout';
+import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
-import { BayesVisualizerDemo } from '@/components/Probability/BayesTheorem/BayesVisualizerDemo';
-import { BayesUpdatingDemo } from '@/components/Probability/BayesTheorem/BayesUpdatingDemo';
-import { MedicalTestDemo } from '@/components/Probability/BayesTheorem/MedicalTestDemo';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
+import { Formula, Theorem } from '@/components/ProofTechniques/shared/Proof';
+import { NaturalFrequencyDemo } from '@/components/Probability/Bayes/NaturalFrequencyDemo';
+import { TwoDeathsDemo } from '@/components/Probability/Bayes/TwoDeathsDemo';
+import { CoinUpdatingDemo } from '@/components/Probability/Bayes/CoinUpdatingDemo';
+
+const LINK = 'text-module hover:underline';
 
 export default function BayesTheoremPage() {
   return (
     <ProbabilityPageLayout slug="bayes-theorem">
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Bayesian Inference
-        </h2>
-        <p className="text-foreground/80">
-          Bayes&apos; theorem is the rule for changing your mind. Start with a belief, add evidence,
-          and get an updated belief &mdash; sometimes a surprising one.
+      <PageHeader title="Bayes’ Theorem" theme="amber">
+        <p>
+          The probability of a positive test given a disease is not the probability of the disease given a positive test. Mixing the two up is one of the most
+          common and most costly mistakes in reasoning about chance. Bayes’ theorem turns one into the other, and the base rate, how common the thing is to begin with,
+          is the ingredient people leave out.
         </p>
-      </section>
+      </PageHeader>
 
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Visual Bayes&apos; Theorem
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Drag the sliders for the prior and the two likelihoods. When the likelihoods differ a lot,
-          the posterior swings; when they are close, the prior barely moves.
-        </p>
-        <BayesVisualizerDemo />
-        <DeepDive title="Visual Bayes' Theorem" accentColor="amber">
+      <section className="space-y-4">
+        <SectionHeader
+          title="Base Rates and Natural Frequencies"
+          theme="amber"
+          description={
+            <p>
+              A condition affects 1% of people. A test catches 90% of cases and wrongly flags 9% of healthy people. You test positive. How worried should you be?
+              Count people instead of probabilities and the answer is easy to see.
+            </p>
+          }
+        />
+        <ClientOnly minHeight={640}>
+          <NaturalFrequencyDemo />
+        </ClientOnly>
+        <Theorem kind="Theorem" name="Bayes" accent="amber">
+          P(A | B) = P(B | A) · P(A) / P(B), where P(B) = P(B | A) P(A) + P(B | not A) P(not A).
+        </Theorem>
+        <Formula>P(ill | positive) = (0.9 × 0.01) / (0.9 × 0.01 + 0.09 × 0.99) = 0.009 / 0.0981 ≈ 9%</Formula>
+        <DeepDive title="Why counting people helps" accentColor="amber">
           <p>
-            Bayes&apos; theorem is the mathematical engine of rational belief updating. Given
-            a <strong>prior</strong> belief about a hypothesis and new <strong>evidence</strong>,
-            it produces an updated <strong>posterior</strong> belief. The formula is deceptively
-            simple: P(H|E) = P(E|H) &middot; P(H) / P(E). But its implications are profound --
-            it tells us exactly how to change our minds when we learn new things.
+            In a 2007 report, Gerd Gigerenzer and colleagues described giving 160 gynaecologists exactly this problem for mammography screening. The most common answer
+            was 90%; the right one is about 9%. Stated as natural frequencies (of 1,000 women, 10 have cancer and 9 of them test positive; of the other 990, about 89
+            also test positive), most people find the answer quickly: 9 of the 98 positives. The frequencies make the base rate visible instead of leaving it buried in a
+            formula.
           </p>
           <p>
-            See the three components of Bayes&apos; theorem side by side: the{' '}
-            <strong>prior</strong> (what you believed before), the <strong>likelihood</strong>{' '}
-            (how well each hypothesis explains the evidence), and the <strong>posterior</strong>{' '}
-            (what you should believe after). Drag the sliders to see how prior and evidence compete.
-          </p>
-          <p>
-            <strong>Key insight:</strong> When the evidence strongly favors one hypothesis
-            (likelihoods are very different), the posterior shifts dramatically regardless
-            of the prior. But when evidence is ambiguous (likelihoods are similar), the
-            prior dominates -- your initial belief barely changes.
+            In odds form the theorem is shorter still: posterior odds = prior odds × likelihood ratio. The likelihood ratio of a positive here is 0.9/0.09 = 10, so prior
+            odds of 1 to 99 become 10 to 99. A second independent positive multiplies by 10 again.
           </p>
         </DeepDive>
       </section>
 
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Bayesian Updating
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Set a wrong prior (try &alpha;=1, &beta;=10), then add observations with p=0.7. Watch the
-          data pull the posterior toward the true value.
-        </p>
-        <BayesUpdatingDemo />
-        <DeepDive title="Bayesian Updating" accentColor="amber">
+      <section className="space-y-4">
+        <SectionHeader
+          title="The Prosecutor’s Fallacy"
+          theme="amber"
+          description={
+            <p>
+              In 1999 Sally Clark, a solicitor, was convicted of murdering her two baby sons. A figure given at her trial, 1 in 73 million, was taken by many to be the
+              chance that she was innocent. It was nothing of the kind. Explore what the right comparison looks like.
+            </p>
+          }
+        />
+        <ClientOnly minHeight={560}>
+          <TwoDeathsDemo />
+        </ClientOnly>
+        <Formula>P(evidence | innocent) is not P(innocent | evidence)</Formula>
+        <DeepDive title="The Sally Clark case" accentColor="amber">
           <p>
-            Bayesian updating is Bayes&apos; theorem applied repeatedly. Start with a{' '}
-            <strong>Beta prior</strong> over the unknown probability &theta;, then observe
-            successes and failures one at a time. Each observation sharpens and shifts the
-            posterior. With enough data, the posterior concentrates around the true value,
-            regardless of the starting prior.
+            Christopher Clark died in December 1996, aged eleven weeks, and his brother Harry in January 1998, aged eight weeks. In November 1999 their mother was
+            convicted of murdering both. The paediatrician Roy Meadow told the court that the chance of two sudden infant deaths in a family like hers was about 1 in 73
+            million, obtained by squaring a figure of 1 in 8,543 for one such death. An appeal in October 2000 failed.
           </p>
           <p>
-            <strong>Key insight:</strong> Try starting with a very wrong prior (e.g.,
-            &alpha;=1, &beta;=10, which concentrates near 0) and then add observations
-            with p=0.7. Watch how the data gradually overwhelms the prior -- with enough
-            evidence, Bayesians and frequentists agree.
-          </p>
-        </DeepDive>
-      </section>
-
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          The Medical Test Paradox
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Set a rare disease and an accurate test, then see what a positive result really means.
-          Lower the prevalence and watch false positives outnumber true ones.
-        </p>
-        <MedicalTestDemo />
-        <DeepDive title="The Medical Test Paradox" accentColor="amber">
-          <p>
-            Perhaps the most counterintuitive application of Bayes&apos; theorem: if a disease
-            affects 1% of the population and a test is 95% accurate, what&apos;s the probability
-            that a positive test actually means you&apos;re sick? Most people guess 95%, but the
-            answer is much lower -- around 16%. This is the <strong>base rate fallacy</strong>.
+            In October 2001 the Royal Statistical Society issued a statement criticising the figure, and it later wrote to the Lord Chancellor. There were two errors.
+            Squaring assumes the deaths are independent, but genetic and environmental factors shared by siblings make a second death more likely after a first. And
+            even a correct figure for two natural deaths is the probability of the evidence given innocence, not of innocence given the evidence. Two murders by one
+            parent are also very rare, and the evidence has to be weighed by comparing the two explanations: the prosecutor’s fallacy is to skip that comparison.
           </p>
           <p>
-            <strong>Key insight:</strong> When a disease is rare, there are far more healthy
-            people than sick people. Even with a small false positive rate, the sheer number
-            of healthy people tested generates more false positives than true positives.
-            That&apos;s why screening tests often require confirmation.
+            Sally Clark’s convictions were quashed at a second appeal in January 2003, after it emerged that test results suggesting Harry had died of an infection had
+            not been disclosed. Roy Meadow was struck off by the General Medical Council in 2005 and reinstated on appeal in 2006. Sally Clark died in March 2007. The
+            case is a standard warning about statistics in court.
           </p>
         </DeepDive>
       </section>
 
-      <section className="bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>
-            <strong>Prior &times; likelihood</strong> -- the posterior is proportional to the
-            product.
-          </li>
-          <li>
-            <strong>Data overwhelms priors</strong> -- with enough evidence, any starting belief
-            ends near the truth.
-          </li>
-          <li>
-            <strong>Base rates matter</strong> -- ignoring them misleads you most when the event is
-            rare.
-          </li>
-          <li>
-            <strong>Sequential updating</strong> -- yesterday&apos;s posterior becomes today&apos;s
-            prior.
-          </li>
+      <section className="space-y-4">
+        <SectionHeader
+          title="Updating a Belief"
+          theme="amber"
+          description={
+            <p>
+              Bayes’ theorem also describes learning from a stream of evidence. Treat every possible bias of a coin as a hypothesis, start from a prior, and update after
+              each flip. Today’s posterior is tomorrow’s prior.
+            </p>
+          }
+        />
+        <ClientOnly minHeight={600}>
+          <CoinUpdatingDemo />
+        </ClientOnly>
+        <Formula>posterior(p) ∝ prior(p) × pʰ (1 − p)ᵗ &nbsp; after h heads and t tails</Formula>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          Thomas Bayes’s essay on the problem was published in 1763, two years after his death, by Richard Price. Pierre-Simon Laplace developed the method
+          independently and much further. For using it with real data, see <ModuleLink href="/statistics">Statistics</ModuleLink>.
+        </p>
+      </section>
+
+      <SummaryCard title="Key Takeaways" theme="amber">
+        <ul className="space-y-2 text-sm">
+          <li>P(positive | ill) and P(ill | positive) are different numbers. Bayes’ theorem converts one into the other using the base rate.</li>
+          <li>With a rare condition, most positives can be false even for a good test.</li>
+          <li>Natural frequencies (counts of people) make the base rate visible.</li>
+          <li>The prosecutor’s fallacy confuses the chance of the evidence given innocence with the chance of innocence given the evidence.</li>
+          <li>Repeated updating narrows a belief, and with enough evidence different priors agree.</li>
         </ul>
-      </section>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also:{' '}
+          <Link href="/probability/conditional-probability" className={LINK}>
+            Conditional Probability
+          </Link>{' '}
+          for the rule underneath, and <ModuleLink href="/machine-learning">Machine Learning</ModuleLink> for Bayesian reasoning at scale.
+        </p>
+      </SummaryCard>
     </ProbabilityPageLayout>
   );
 }

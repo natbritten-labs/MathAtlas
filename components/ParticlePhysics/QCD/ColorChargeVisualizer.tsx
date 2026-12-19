@@ -5,6 +5,7 @@ import { isColorNeutral, GLUON_TYPES } from '@/lib/particle-physics/qcd';
 import { COLOR_CHARGE_COLORS } from '@/lib/particle-physics/constants';
 import { ColorCharge } from '@/lib/particle-physics/types';
 import { ToggleButton } from '@/components/shared/DemoControls';
+import { useTouchAsMouse } from '@/hooks/useTouchDrag';
 
 const WIDTH = 700;
 const HEIGHT = 500;
@@ -104,6 +105,8 @@ export function ColorChargeVisualizer() {
     const q = quarksRef.current[dragRef.current];
     if (q) { q.x = x; q.y = y; }
   }, [getCanvasCoords]);
+
+  useTouchAsMouse(canvasRef, { held: () => dragRef.current !== null });
 
   const handleMouseUp = useCallback(() => { dragRef.current = null; }, []);
 

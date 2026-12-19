@@ -12,6 +12,7 @@ import {
 import type {
   PoincareDiskPoint,
 } from '@/lib/hyperbolic-geometry';
+import { useTouchAsMouse } from '@/hooks/useTouchDrag';
 
 // ---------------------------------------------------------------------------
 // Layout constants
@@ -359,6 +360,8 @@ export function ModelConversionCalculator() {
       setPoincarePoint(pt);
     }
   }, [isDragging, getCanvasCoords]);
+
+  useTouchAsMouse(canvasRef, { held: () => isDragging });
 
   const handleMouseUp = useCallback(() => {
     setIsDragging(false);

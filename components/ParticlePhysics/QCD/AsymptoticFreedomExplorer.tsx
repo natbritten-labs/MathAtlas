@@ -3,6 +3,7 @@
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { alphaS } from '@/lib/particle-physics/forces';
 import { PARTICLE_COLORS, COLOR_CHARGE_COLORS } from '@/lib/particle-physics/constants';
+import { useTouchAsMouse } from '@/hooks/useTouchDrag';
 
 const WIDTH = 700;
 const HEIGHT = 560;
@@ -79,6 +80,8 @@ export function AsymptoticFreedomExplorer() {
     const { x } = getCanvasCoords(e);
     setCursorQ(Math.max(MIN_Q, Math.min(MAX_Q, plotXToQ(x))));
   }, [getCanvasCoords]);
+
+  useTouchAsMouse(canvasRef, { sideways: true });
 
   const handleMouseUp = useCallback(() => { dragRef.current = false; }, []);
 

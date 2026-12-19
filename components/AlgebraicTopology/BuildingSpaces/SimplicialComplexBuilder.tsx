@@ -3,6 +3,7 @@
 import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { RotateCcw } from 'lucide-react';
 import { ActionButton, ToggleButton } from '@/components/shared/DemoControls';
+import { useTouchAsMouse } from '@/hooks/useTouchDrag';
 
 interface Vertex {
   id: number;
@@ -279,6 +280,8 @@ export function SimplicialComplexBuilder() {
     },
     [dragging]
   );
+
+  useTouchAsMouse(canvasRef, { held: () => dragging !== null });
 
   const handleMouseUp = useCallback(() => {
     setDragging(null);

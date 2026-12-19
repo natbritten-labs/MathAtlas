@@ -8,6 +8,7 @@ import { RULE_NAMES, type RuleId } from '@/lib/social-choice/rules';
 import type { Point } from '@/lib/social-choice/spatial';
 import { SMALL_FONT, letter, useDragPoints } from '../shared/palette';
 import { LAYOUTS, clearMap, drawCandidates, drawYee, useYeeMaps } from './yee';
+import { useHoldTouch } from '@/hooks/useTouchDrag';
 
 /**
  * Six rules, one set of candidates. The same candidates sit on six maps
@@ -63,6 +64,8 @@ export function YeeGallery() {
     [candidates, drag.selected, diff]
   );
 
+  useHoldTouch(canvasRef, () => drag.dragging >= 0);
+
   const add = () => {
     if (candidates.length >= 5) return;
     const spots: Point[] = [[0.6, 0.6], [-0.6, -0.6], [0.6, -0.6], [-0.6, 0.6]];
@@ -74,7 +77,7 @@ export function YeeGallery() {
       <canvas
         ref={canvasRef}
         tabIndex={0}
-        className="block aspect-[4/7] w-full cursor-grab touch-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:aspect-[3/2]"
+        className="block aspect-[4/7] w-full cursor-grab focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:aspect-[3/2]"
         role="img"
         aria-label={`Six Yee diagrams for plurality, two-round runoff, instant runoff, Borda, approval and Condorcet, sharing candidates ${candidates.map((_, i) => letter(i)).join(', ')}. Number keys pick a candidate, arrow keys move it.`}
         {...drag.handlers}
