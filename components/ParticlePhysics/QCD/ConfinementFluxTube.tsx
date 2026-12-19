@@ -12,11 +12,13 @@ const HEIGHT = 500;
 const QUARK_R = 22;
 const SIGMA = 1;          // string tension (GeV/fm)
 const ALPHA_S = 0.3;
-const QUARK_MASS = 0.3;   // GeV
+const QUARK_MASS = 0.6;   // GeV per new meson, which puts the break near lattice QCD's 1.2 fm
 const BREAK_DIST = stringBreakingDistance(QUARK_MASS, SIGMA);
 
-// Normalise to pixel space: 1 fm ~ 100 px
-const FM_TO_PX = 100;
+const FM_TO_PX = 260;
+/** Starting separation: well short of the break, so there is a string to stretch. */
+const START_FM = 0.5;
+const START_PX = (START_FM * FM_TO_PX) / 2;
 
 interface QuarkState {
   x: number;
@@ -40,16 +42,16 @@ export function ConfinementFluxTube() {
   const [broken, setBroken] = useState(false);
 
   const quarksRef = useRef<QuarkState[]>([
-    { x: WIDTH / 2 - 60, y: HEIGHT / 2 - 30, vx: 0, color: COLOR_CHARGE_COLORS.red, label: 'q' },
-    { x: WIDTH / 2 + 60, y: HEIGHT / 2 - 30, vx: 0, color: COLOR_CHARGE_COLORS['anti-red'], label: 'q\u0304' },
+    { x: WIDTH / 2 - START_PX, y: HEIGHT / 2 - 30, vx: 0, color: COLOR_CHARGE_COLORS.red, label: 'q' },
+    { x: WIDTH / 2 + START_PX, y: HEIGHT / 2 - 30, vx: 0, color: COLOR_CHARGE_COLORS['anti-red'], label: 'q\u0304' },
   ]);
   const brokenRef = useRef(false);
   const timeRef = useRef(0);
 
   const resetSim = useCallback(() => {
     quarksRef.current = [
-      { x: WIDTH / 2 - 60, y: HEIGHT / 2 - 30, vx: 0, color: COLOR_CHARGE_COLORS.red, label: 'q' },
-      { x: WIDTH / 2 + 60, y: HEIGHT / 2 - 30, vx: 0, color: COLOR_CHARGE_COLORS['anti-red'], label: 'q\u0304' },
+      { x: WIDTH / 2 - START_PX, y: HEIGHT / 2 - 30, vx: 0, color: COLOR_CHARGE_COLORS.red, label: 'q' },
+      { x: WIDTH / 2 + START_PX, y: HEIGHT / 2 - 30, vx: 0, color: COLOR_CHARGE_COLORS['anti-red'], label: 'q\u0304' },
     ];
     brokenRef.current = false;
     setBroken(false);
@@ -123,6 +125,7 @@ export function ConfinementFluxTube() {
       // Check string breaking
       if (!brokenRef.current && sepFm > BREAK_DIST) {
         brokenRef.current = true;
+        dragRef.current = null;
         setBroken(true);
         // Spawn new pair at midpoint
         const midX = (left.x + right.x) / 2;
@@ -277,23 +280,23 @@ export function ConfinementFluxTube() {
       for (let px = 0; px <= plotW; px++) {
         const r = (px / plotW) * (BREAK_DIST * 1.3);
         const v = fluxTubeEnergy(r, SIGMA, ALPHA_S);
-        const vy = plotY + plotH - (v / maxEnergy) * plotH * 0.9;
+        const vy = plotY + plotH - (Math.max(0, v) / maxEnergy) * plotH * 0.9;
         if (px === 0) ctx.moveTo(plotX + px, vy);
         else ctx.lineTo(plotX + px, vy);
       }
       ctx.stroke();
 
       // Current position indicator
-      const curPx = (sepFm / (BREAK_DIST * 1.3)) * plotW;
+      const curPx = Math.min(1, sepFm / (BREAK_DIST * 1.3)) * plotW;
       ctx.fillStyle = brokenRef.current ? '#ef4444' : '#22c55e';
       ctx.beginPath();
-      ctx.arc(plotX + curPx, plotY + plotH - (energy / maxEnergy) * plotH * 0.9, 4, 0, Math.PI * 2);
+      ctx.arc(plotX + curPx, plotY + plotH - energyFrac * plotH * 0.9, 4, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.fillStyle = 'rgba(255,255,255,0.3)';
       ctx.font = '9px sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillText('V(r) = \u03C3r \u2212 \u03B1\u209B/r', plotX + 4, plotY + 10);
+      ctx.fillText('V(r) = \u03C3r \u2212 4\u03B1\u209B\u0127c/3r', plotX + 4, plotY + 10);
       ctx.textAlign = 'right';
       ctx.fillText(`r = ${sepFm.toFixed(2)} fm`, plotX + plotW - 4, plotY + 10);
 
