@@ -235,7 +235,7 @@ export function RiemannsFormulaForPi() {
       <div style={{ background: INK.background }}>
         <canvas
           ref={mainRef}
-          className="h-[320px] w-full cursor-crosshair sm:h-[400px]"
+          className="h-[320px] w-full cursor-crosshair touch-pan-y touch-pinch-zoom sm:h-[400px]"
           role="img"
           aria-label={`The prime-counting staircase from ${from} to ${to} and Riemann’s formula using ${K} pairs of zeros; the largest error between steps is ${sig(error.max, 2)}`}
           onPointerMove={moveCursor}
