@@ -1,0 +1,9 @@
+Imagine dropping a tiny paddle wheel into a river. As it drifts along it also turns. How fast it turns, and about which axis, is called the vorticity. If you want to know why fluids in three dimensions are so much harder than fluids in two, this is the quantity to watch.
+
+In the first demo, two smooth vortices wind round each other. Orange marks anticlockwise spin. Three drops of fluid are marked, in yellow, green and pink, and the chart records the vorticity at each. With no viscosity, the three lines stay flat. Each drop keeps its own spin, wherever the flow takes it. Put a drop down somewhere else and it picks up a new value and keeps that one too. So the largest spin anywhere can never increase. Add viscosity and neighbouring drops share their spin, which can only bring the largest value down.
+
+Now go to three dimensions. The second demo shows a column of spinning fluid being pulled out along its axis and squeezed from the sides. Think of a skater drawing in their arms. The column gets thinner, and it turns faster. Without viscosity, following the dashed pink line, the spin grows exponentially. With viscosity, the orange line bends over and settles on the green one. That balance is called Burgers' vortex, after Jan Burgers, who described it in nineteen forty-eight.
+
+But exponential growth never reaches infinity in a finite time. For a real breakdown, the stretching itself would have to get stronger as the spin gets stronger. The last demo follows a simplified equation with exactly that feedback. Choose two dimensions and nothing happens at all, whatever you set the sliders to. Choose three, and the violet curve climbs, then shoots straight up at a definite moment.
+
+That equation leaves out the far-reaching push of the pressure, which might save a real fluid. Whether it always does is, in essence, the open question.

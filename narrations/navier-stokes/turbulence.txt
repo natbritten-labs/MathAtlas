@@ -1,0 +1,11 @@
+Big whirls have little whirls that feed on their velocity, and little whirls have lesser whirls, and so on to viscosity. The meteorologist Lewis Fry Richardson wrote that in nineteen twenty-two, and it is still the best one-line description of turbulence. Energy goes in at the large scale, and is handed down from eddy to eddy until it is small enough for friction to turn it into heat.
+
+In nineteen forty-one Andrei Kolmogorov put a number on it. If the only things that matter are the size of the eddy and the rate at which energy is being passed down, then the energy at each size must follow a power law, with a power of minus five thirds.
+
+The first demo tests that with a simplified model that has one number for each size of eddy. Only the largest is stirred. Give it a minute, and the green dots settle along the dashed pink line. The red curve underneath shows the same amount of energy passing every scale, flat all the way along, until viscosity cuts it off. The measured slope comes out slightly steeper than Kolmogorov's. That is a real effect, because turbulence comes in bursts.
+
+Now try two dimensions, with the real solver. The fluid is stirred in stripes, and the energy goes the wrong way. Small eddies merge into larger ones, and the spectrum fills up to the left of the red line. Robert Kraichnan predicted this backwards cascade in nineteen sixty-seven. A flat fluid has no way to push its energy into ever smaller places.
+
+In the last demo, choose an everyday flow. In a stirred cup of coffee, the smallest eddies are about as wide as a human hair. Over the wing of an airliner they are finer still, and to follow them all you would need more grid points than any computer can hold.
+
+In an ordinary fluid, then, the cascade stops. The Millennium problem asks whether it must.

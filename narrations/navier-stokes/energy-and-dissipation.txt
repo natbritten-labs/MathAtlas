@@ -1,0 +1,9 @@
+Stir a drink, take out the spoon, and wait. Within a minute the swirl is gone, and the drink is a tiny bit warmer than it was. The energy of the motion has turned into heat. The Navier Stokes equations say exactly how fast that happens.
+
+The first demo keeps the accounts. Drag across the fluid to push it. The dashed pink line is all the energy you have supplied. The green line is what is still moving, and the red line is what has become heat. Green and red always add up to pink, to many decimal places, even though the computer works out each of them separately. How fast energy turns to heat depends on one thing, called the enstrophy, which measures the total amount of spin. Fluid that swirls in fine detail runs down quickest.
+
+The second demo is a rare treat: a solution you can write down. It is a chequerboard of eddies, orange and blue, named after G. I. Taylor and Albert Green. It fades without changing its shape, and the solver's green line lies on top of the formula's pink one. Give it a small nudge, though, and the pattern breaks up and leaves the formula behind.
+
+Now for the catch. In the third demo you have exactly one unit of energy, and five sliders that share it between large eddies and small ones. Put it all into the large ones, and the fluid moves gently. Put it all into the smallest, and the enstrophy is two hundred and fifty-six times greater. The energy has not changed at all. With eddies smaller still, there would be no limit.
+
+That is the heart of the difficulty. We know for certain that the energy of a fluid stays bounded. But a singularity would be a place where a modest amount of energy is squeezed into almost no space. Energy cannot see that coming. To rule it out, we would need to control something else.
