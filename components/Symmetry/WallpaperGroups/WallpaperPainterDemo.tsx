@@ -3,6 +3,7 @@
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { RotateCcw } from 'lucide-react';
 import { ActionButton, RangeInput, ToggleButton } from '@/components/shared/DemoControls';
+import { useTouchAsMouse } from '@/hooks/useTouchDrag';
 
 type PainterGroup = 'p1' | 'p4m' | 'p6m' | 'p3m1' | 'cmm';
 
@@ -285,6 +286,8 @@ export function WallpaperPainterDemo() {
 
     strokesRef.current = saved;
   }, [brushColor, brushSize, drawScene, getCanvasPos]);
+
+  useTouchAsMouse(canvasRef, { held: () => isDrawingRef.current });
 
   const handleMouseUp = useCallback(() => {
     if (!isDrawingRef.current) return;

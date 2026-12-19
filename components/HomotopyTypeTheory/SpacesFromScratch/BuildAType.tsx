@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { ActionButton, ToggleButton } from '@/components/shared/DemoControls';
+import { useTouchAsMouse, type ClientPoint } from '@/hooks/useTouchDrag';
 
 interface SandboxPoint {
   id: number;
@@ -377,7 +378,7 @@ export function BuildAType({ className = '' }: { className?: string }) {
     }
   }, [points, paths, cells, selected, drag, width]);
 
-  const canvasPos = (e: React.MouseEvent) => {
+  const canvasPos = (e: ClientPoint) => {
     const rect = canvasRef.current!.getBoundingClientRect();
     return { x: e.clientX - rect.left, y: e.clientY - rect.top };
   };
@@ -410,6 +411,13 @@ export function BuildAType({ className = '' }: { className?: string }) {
     const { x, y } = canvasPos(e);
     setDrag({ ...drag, x, y });
   };
+
+  useTouchAsMouse(canvasRef, {
+    grabs: (at) => {
+      const { x, y } = canvasPos(at);
+      return tool === 'path' && !!hitPoint(x, y);
+    },
+  });
 
   const handleMouseUp = (e: React.MouseEvent) => {
     const { x, y } = canvasPos(e);
@@ -551,7 +559,7 @@ export function BuildAType({ className = '' }: { className?: string }) {
           <canvas
             ref={canvasRef}
             style={{ width: '100%', height: CANVAS_H, cursor: tool === 'point' ? 'crosshair' : 'pointer' }}
-            className="rounded-lg border border-border touch-none"
+            className="rounded-lg border border-border"
             onMouseDown={handleMouseDown}
             onMouseMove={handleMouseMove}
             onMouseUp={handleMouseUp}

@@ -410,7 +410,7 @@ export function MirrorSymmetry() {
       />
       <canvas
         ref={zRef}
-        className="block w-full cursor-crosshair border-t"
+        className="block w-full cursor-crosshair touch-pan-y touch-pinch-zoom border-t"
         style={{ height: Z_HEIGHT }}
         aria-label={`The real function Z of t on the critical line for the curve ${curveLabel}, for t from zero to ${T_MAX}, with its zeros marked`}
         onPointerMove={hover}

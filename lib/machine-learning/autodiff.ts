@@ -1,166 +1,147 @@
 /**
- * Tiny scalar reverse-mode automatic differentiation — the "micrograd" pattern.
- *
- * Every Value is a node in a computational DAG. Operations build the graph by
- * creating new Values whose `prev` references their parents and whose
- * `_backward` closure knows how to push gradients backward through that op.
- *
- * Forward pass: just compute and store `data`.
- * Backward pass: topologically sort, set the seed grad on the output to 1, then
- * call `_backward` in reverse order. Each call multiplies the local derivative
- * by the upstream grad and accumulates onto the parents — the chain rule, one
- * edge at a time.
- *
- * This is the entire mathematical core of every neural-network training loop.
+ * Reverse-mode automatic differentiation on scalars. Each Value remembers the operation that made
+ * it and its inputs; backward() visits the graph from the output back to the inputs, multiplying
+ * each upstream gradient by a local derivative and adding the products where paths meet. That is
+ * the chain rule, organised so one backward pass gives the derivative with respect to every input
+ * at once (Linnainmaa, 1970; for neural networks, Rumelhart, Hinton and Williams, 1986).
  */
 
-type Op = 'leaf' | 'add' | 'mul' | 'sub' | 'square' | 'tanh' | 'sigmoid';
+export type Op = 'input' | '+' | '−' | '×' | '÷' | 'square' | 'exp' | 'log' | 'tanh' | 'σ' | 'relu';
+
+let nextId = 0;
 
 export class Value {
-  data: number;
-  grad: number;
-  prev: Value[];
-  op: Op;
-  /** Push grad onto each parent using this node's local derivative. */
-  _backward: () => void;
+  readonly id = nextId++;
+  grad = 0;
+  constructor(
+    public data: number,
+    public readonly parents: Value[] = [],
+    public readonly op: Op = 'input',
+    public label = '',
+    /** ∂(this)/∂(parent k), filled in by the operation. */
+    public readonly local: number[] = [],
+  ) {}
 
-  constructor(data: number, prev: Value[] = [], op: Op = 'leaf') {
-    this.data = data;
-    this.grad = 0;
-    this.prev = prev;
-    this.op = op;
-    this._backward = () => {};
+  add(o: Value | number) {
+    const b = wrap(o);
+    return new Value(this.data + b.data, [this, b], '+', '', [1, 1]);
   }
-
-  add(other: Value | number): Value {
-    const b = other instanceof Value ? other : new Value(other);
-    const out = new Value(this.data + b.data, [this, b], 'add');
-    out._backward = () => {
-      // d(a+b)/da = 1, d(a+b)/db = 1
-      this.grad += out.grad;
-      b.grad += out.grad;
-    };
-    return out;
+  sub(o: Value | number) {
+    const b = wrap(o);
+    return new Value(this.data - b.data, [this, b], '−', '', [1, -1]);
   }
-
-  mul(other: Value | number): Value {
-    const b = other instanceof Value ? other : new Value(other);
-    const out = new Value(this.data * b.data, [this, b], 'mul');
-    out._backward = () => {
-      // d(a*b)/da = b, d(a*b)/db = a
-      this.grad += b.data * out.grad;
-      b.grad += this.data * out.grad;
-    };
-    return out;
+  mul(o: Value | number) {
+    const b = wrap(o);
+    return new Value(this.data * b.data, [this, b], '×', '', [b.data, this.data]);
   }
-
-  sub(other: Value | number): Value {
-    const b = other instanceof Value ? other : new Value(other);
-    const out = new Value(this.data - b.data, [this, b], 'sub');
-    out._backward = () => {
-      this.grad += out.grad;
-      b.grad += -out.grad;
-    };
-    return out;
+  div(o: Value | number) {
+    const b = wrap(o);
+    return new Value(this.data / b.data, [this, b], '÷', '', [1 / b.data, -this.data / (b.data * b.data)]);
   }
-
-  square(): Value {
-    const out = new Value(this.data * this.data, [this], 'square');
-    out._backward = () => {
-      // d(x^2)/dx = 2x
-      this.grad += 2 * this.data * out.grad;
-    };
-    return out;
+  square() {
+    return new Value(this.data * this.data, [this], 'square', '', [2 * this.data]);
   }
-
-  tanh(): Value {
+  exp() {
+    const e = Math.exp(this.data);
+    return new Value(e, [this], 'exp', '', [e]);
+  }
+  log() {
+    return new Value(Math.log(this.data), [this], 'log', '', [1 / this.data]);
+  }
+  tanh() {
     const t = Math.tanh(this.data);
-    const out = new Value(t, [this], 'tanh');
-    out._backward = () => {
-      // d(tanh x)/dx = 1 - tanh^2(x)
-      this.grad += (1 - t * t) * out.grad;
-    };
-    return out;
+    return new Value(t, [this], 'tanh', '', [1 - t * t]);
   }
-
-  sigmoid(): Value {
+  sigmoid() {
     const s = 1 / (1 + Math.exp(-this.data));
-    const out = new Value(s, [this], 'sigmoid');
-    out._backward = () => {
-      // d(sigmoid x)/dx = sigmoid(x) * (1 - sigmoid(x))
-      this.grad += s * (1 - s) * out.grad;
-    };
-    return out;
+    return new Value(s, [this], 'σ', '', [s * (1 - s)]);
   }
-
-  /**
-   * Run the backward pass starting from this node.
-   * Topologically sorts the DAG (parents before children), seeds this.grad = 1,
-   * then walks the reversed order calling each node's _backward. After this
-   * runs, every Value reachable from `this` has its .grad populated.
-   */
-  backward(): void {
-    const topo: Value[] = [];
-    const visited = new Set<Value>();
-    const build = (v: Value) => {
-      if (visited.has(v)) return;
-      visited.add(v);
-      for (const p of v.prev) build(p);
-      topo.push(v);
-    };
-    build(this);
-
-    // Zero grads on every node we reached
-    for (const v of topo) v.grad = 0;
-    this.grad = 1;
-    // Reverse topo order: child grads ready before parent grads computed
-    for (let i = topo.length - 1; i >= 0; i--) topo[i]._backward();
+  relu() {
+    return new Value(Math.max(0, this.data), [this], 'relu', '', [this.data > 0 ? 1 : 0]);
+  }
+  named(label: string) {
+    this.label = label;
+    return this;
   }
 }
 
-/** Convenience constructor — `v(3.0)` reads better than `new Value(...)`. */
-export function v(data: number): Value {
-  return new Value(data, [], 'leaf');
+const wrap = (o: Value | number) => (o instanceof Value ? o : new Value(o, [], 'input', String(o)));
+
+export function input(data: number, label: string): Value {
+  return new Value(data, [], 'input', label);
+}
+
+/** Every node reachable from root, parents before children. */
+export function topologicalOrder(root: Value): Value[] {
+  const order: Value[] = [];
+  const seen = new Set<Value>();
+  const visit = (v: Value) => {
+    if (seen.has(v)) return;
+    seen.add(v);
+    for (const p of v.parents) visit(p);
+    order.push(v);
+  };
+  visit(root);
+  return order;
 }
 
 /**
- * The single-edge local derivative for one operation, evaluated at the
- * parent values. Used by ComputationGraphDemo to label the edges that flow
- * backward through the graph.
+ * Fill in .grad on every node: ∂root/∂node. Returns the order in which nodes were finished, from
+ * the root back to the inputs, so a demo can replay the backward pass one node at a time.
  */
-export function localDerivative(node: Value, parentIndex: number): number {
-  const p = node.prev[parentIndex];
-  if (!p) return 0;
-  switch (node.op) {
-    case 'add':
-      return 1;
-    case 'sub':
-      return parentIndex === 0 ? 1 : -1;
-    case 'mul': {
-      const other = node.prev[1 - parentIndex];
-      return other ? other.data : 0;
-    }
-    case 'square':
-      return 2 * p.data;
-    case 'tanh':
-      return 1 - node.data * node.data;
-    case 'sigmoid':
-      return node.data * (1 - node.data);
-    default:
-      return 0;
-  }
+export function backward(root: Value): Value[] {
+  const order = topologicalOrder(root);
+  for (const v of order) v.grad = 0;
+  root.grad = 1;
+  const reversed = order.slice().reverse();
+  for (const v of reversed) v.parents.forEach((p, k) => (p.grad += v.local[k] * v.grad));
+  return reversed;
 }
 
-/** Topological sort of the DAG rooted at `root` (parents before children). */
-export function topoSort(root: Value): Value[] {
-  const topo: Value[] = [];
-  const visited = new Set<Value>();
-  const build = (v: Value) => {
-    if (visited.has(v)) return;
-    visited.add(v);
-    for (const p of v.prev) build(p);
-    topo.push(v);
-  };
-  build(root);
-  return topo;
+/** Central finite difference (f(x + h) − f(x − h)) / 2h for each coordinate. */
+export function numericalGradient(f: (x: number[]) => number, x: readonly number[], h = 1e-5): number[] {
+  return x.map((_, i) => {
+    const up = x.slice();
+    const down = x.slice();
+    up[i] += h;
+    down[i] -= h;
+    return (f(up) - f(down)) / (2 * h);
+  });
+}
+
+export interface NeuronInputs {
+  x1: number;
+  x2: number;
+  w1: number;
+  w2: number;
+  b: number;
+  target: number;
+}
+
+/**
+ * One neuron and its loss as a computation graph: z = w₁x₁ + w₂x₂ + b, a = σ(z), L = (a − t)².
+ * Returns the loss node and the named nodes for drawing.
+ */
+export function neuronGraph(v: NeuronInputs): { loss: Value; nodes: Record<string, Value> } {
+  const x1 = input(v.x1, 'x₁');
+  const w1 = input(v.w1, 'w₁');
+  const x2 = input(v.x2, 'x₂');
+  const w2 = input(v.w2, 'w₂');
+  const b = input(v.b, 'b');
+  const t = input(v.target, 't');
+  const p1 = w1.mul(x1).named('w₁x₁');
+  const p2 = w2.mul(x2).named('w₂x₂');
+  const s = p1.add(p2).named('sum');
+  const z = s.add(b).named('z');
+  const a = z.sigmoid().named('a');
+  const d = a.sub(t).named('a − t');
+  const loss = d.square().named('L');
+  return { loss, nodes: { x1, w1, x2, w2, b, t, p1, p2, s, z, a, d, loss } };
+}
+
+/** The neuron's loss as a plain function of its parameters, for finite differences. */
+export function neuronLoss(v: NeuronInputs): number {
+  const z = v.w1 * v.x1 + v.w2 * v.x2 + v.b;
+  const a = 1 / (1 + Math.exp(-z));
+  return (a - v.target) ** 2;
 }

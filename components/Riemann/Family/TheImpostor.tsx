@@ -275,7 +275,7 @@ export function TheImpostor() {
       <div style={{ background: INK.background }}>
         <canvas
           ref={canvasRef}
-          className="h-[460px] w-full cursor-crosshair sm:h-[520px]"
+          className="h-[460px] w-full cursor-crosshair touch-pan-y touch-pinch-zoom sm:h-[520px]"
           onPointerDown={probeAt}
           onPointerMove={probeAt}
           role="img"

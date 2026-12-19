@@ -245,7 +245,7 @@ export function PrimePolynomials() {
       <div style={{ background: INK.background }}>
         <canvas
           ref={sieveRef}
-          className="w-full cursor-crosshair"
+          className="w-full cursor-crosshair touch-pan-y touch-pinch-zoom"
           style={{ height: 46 + degree * 38 }}
           onPointerDown={probeAt}
           onPointerMove={probeAt}

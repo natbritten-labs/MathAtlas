@@ -1,139 +1,149 @@
-'use client';
-
+import React from 'react';
+import Link from 'next/link';
 import { ProbabilityPageLayout } from '@/components/Probability/ProbabilityPageLayout';
+import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
-import { MarkovChainDemo } from '@/components/Probability/MarkovChains/MarkovChainDemo';
-import { StationaryDistributionDemo } from '@/components/Probability/MarkovChains/StationaryDistributionDemo';
-import { RandomWalkGraphDemo } from '@/components/Probability/MarkovChains/RandomWalkGraphDemo';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
+import { Formula, Theorem } from '@/components/ProofTechniques/shared/Proof';
+import { WeatherDemo } from '@/components/Probability/MarkovChains/WeatherDemo';
+import { OneginDemo } from '@/components/Probability/MarkovChains/OneginDemo';
+import { BoardGameDemo } from '@/components/Probability/MarkovChains/BoardGameDemo';
+import { PageRankDemo } from '@/components/Probability/MarkovChains/PageRankDemo';
+
+const LINK = 'text-module hover:underline';
 
 export default function MarkovChainsPage() {
   return (
     <ProbabilityPageLayout slug="markov-chains">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Markov Chains
-        </h2>
-        <p className="text-foreground/80">
-          A Markov chain hops from state to state, and only the current state decides where it goes
-          next. Watch one wander, settle into a long-run balance, and walk a graph.
+      <PageHeader title="Markov Chains" theme="amber">
+        <p>
+          Independence is too strong for most of the world: tomorrow&rsquo;s weather depends on today&rsquo;s, and the next letter of a word depends on the last. A
+          Markov chain allows exactly one step of memory. The next state depends on the current one and on nothing earlier. That small relaxation is enough to model
+          weather, text, board games and the web, and a single table of numbers, the transition matrix, answers every question about the long run.
         </p>
-      </section>
+      </PageHeader>
 
-      {/* Demo 1: Markov Chain Visualizer */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Interactive Markov Chain
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Choose a preset chain and watch the particle hop along the labeled arrows. The histogram
-          shows where it spends its time; in Gambler&apos;s Ruin, see the end states trap it.
-        </p>
-        <MarkovChainDemo />
-        <DeepDive title="Interactive Markov Chain" accentColor="amber">
+      <section className="space-y-4">
+        <SectionHeader
+          title="The Weather Machine"
+          theme="amber"
+          description={
+            <p>
+              Each row of the table gives tomorrow&rsquo;s chances given today&rsquo;s weather. Change the numbers and the starting day, and watch the forecast lose its
+              memory of where it began.
+            </p>
+          }
+        />
+        <ClientOnly minHeight={700}>
+          <WeatherDemo />
+        </ClientOnly>
+        <Formula>forecast after t days = π₀ Pᵗ, &nbsp; stationary distribution: π P = π</Formula>
+        <Theorem kind="Theorem" name="convergence to equilibrium" accent="amber">
+          If a finite chain can get from every state to every other (irreducible) and does not move in a fixed cycle (aperiodic), it has exactly one stationary
+          distribution π, and π₀ Pᵗ → π from every starting distribution π₀. The long-run share of time in each state is also π.
+        </Theorem>
+        <DeepDive title="Stationary distributions are eigenvectors" accentColor="amber">
           <p>
-            A <strong>Markov chain</strong> is a stochastic process that hops between a finite
-            set of states, where the probability of the next state depends only on the current
-            state -- not on the history of how we got here. This is the <strong>memoryless
-            property</strong> (or Markov property): the future is conditionally independent of
-            the past given the present.
-          </p>
-          <p>
-            Markov chains model everything from weather patterns and web page navigation to
-            genetic drift and financial markets. In this lesson, you will visualize state
-            transitions, watch distributions converge to their stationary limits, and explore
-            random walks on graphs.
-          </p>
-          <p>
-            Choose a preset Markov chain and watch a particle hop between states according to
-            the transition probabilities. Each arrow is labeled with its probability, and the
-            histogram below tracks how often each state has been visited. Over time, the visit
-            frequencies reveal the chain&apos;s long-run behavior.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The transition matrix P fully determines the
-            chain&apos;s behavior. Entry P(i, j) is the probability of moving from state i to
-            state j. Notice how absorbing states (like $0 and $4 in the Gambler&apos;s Ruin)
-            trap the particle forever once entered.
+            The equation πP = π says that π is a left eigenvector of P with eigenvalue 1. Every row of P sums to 1, so 1 is always an eigenvalue, and the
+            Perron–Frobenius theorem guarantees a positive eigenvector when the chain is irreducible. How fast the forecast forgets its start depends on the next
+            largest eigenvalue in size: the closer it is to 1, the longer the memory. The strict cycle has eigenvalues on the unit circle, which is why it never
+            settles. See <ModuleLink href="/linear-algebra">Linear Algebra</ModuleLink> for eigenvectors.
           </p>
         </DeepDive>
       </section>
 
-      {/* Demo 2: Stationary Distribution */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Convergence to the Stationary Distribution
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick a starting distribution and step all the particles at once. However they start, the
-          fractions settle onto the dashed stationary values.
-        </p>
-        <StationaryDistributionDemo />
-        <DeepDive title="Convergence to the Stationary Distribution" accentColor="amber">
+      <section className="space-y-4">
+        <SectionHeader
+          title="Markov Reads Pushkin"
+          theme="amber"
+          description={
+            <p>
+              The first application of a Markov chain to data. Andrey Markov counted vowels and consonants in the first 20,000 letters of <em>Eugene Onegin</em>, to show
+              that letters are not independent. Compare his counts with two simulated texts.
+            </p>
+          }
+        />
+        <ClientOnly minHeight={560}>
+          <OneginDemo />
+        </ClientOnly>
+        <DeepDive title="Why Markov counted letters" accentColor="amber">
           <p>
-            Start with many particles distributed across states and transition them all
-            simultaneously. Regardless of where the particles begin, the population fractions
-            converge to a unique <strong>stationary distribution</strong> -- a vector that
-            satisfies pi = pi · P. The dashed lines show the theoretical target.
+            Markov introduced his chains in 1906, partly to answer the Moscow mathematician Pavel Nekrasov, who had argued that the law of large numbers required
+            independence, and drew theological conclusions about free will from that. Markov showed that averages still converge for dependent sequences. In January
+            1913 he presented the Onegin count to the Imperial Academy of Sciences in St Petersburg as a real example: a vowel is followed by a vowel far less often
+            than independence predicts, yet the share of vowels in long stretches of text is stable.
           </p>
           <p>
-            <strong>Key insight:</strong> For an irreducible, aperiodic Markov chain, there
-            exists a unique stationary distribution pi such that pi · P = pi. No matter the
-            initial distribution, the chain converges to pi. This is the Fundamental Theorem
-            of Markov Chains.
-          </p>
-        </DeepDive>
-      </section>
-
-      {/* Demo 3: Random Walk on Graph */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Random Walk on a Graph
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Choose a graph shape and let the walker roam. Nodes heat from blue to amber as they are
-          visited; see which nodes it favors.
-        </p>
-        <RandomWalkGraphDemo />
-        <DeepDive title="Random Walk on a Graph" accentColor="amber">
-          <p>
-            A random walk on a graph is a Markov chain where each step moves to a uniformly
-            random neighbor. The nodes are colored by visit frequency (cold blue to hot amber)
-            and edges thicken with each traversal. Try different graph topologies and see how
-            the structure determines where the walker spends its time.
-          </p>
-          <p>
-            <strong>Key insight:</strong> For a random walk on an undirected graph, the
-            stationary distribution is proportional to each node&apos;s degree: pi(i) =
-            deg(i) / (2|E|). Nodes with more connections are visited more often. This is the
-            foundation of the PageRank algorithm.
+            The same idea, predicting the next symbol from the previous ones, runs from Claude Shannon&rsquo;s 1948 letter and word chains in{' '}
+            <ModuleLink href="/information-theory">Information Theory</ModuleLink> to the language models of <ModuleLink href="/machine-learning">Machine Learning</ModuleLink>.
           </p>
         </DeepDive>
       </section>
 
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>
-            <strong>Memoryless</strong> -- the next state depends only on the current one.
-          </li>
-          <li>
-            <strong>Transition matrix</strong> -- P&apos;s rows sum to 1 and fully determine the
-            chain.
-          </li>
-          <li>
-            <strong>Stationary distribution</strong> -- irreducible aperiodic chains settle on a
-            unique &pi; = &pi;P.
-          </li>
-          <li>
-            <strong>Random walks on graphs</strong> -- the walker visits nodes in proportion to
-            their degree.
-          </li>
+      <section className="space-y-4">
+        <SectionHeader
+          title="A Board Game"
+          theme="amber"
+          description={
+            <p>
+              Roll a die and move, climbing shortcuts and sliding back down slips. Your square after each turn depends only on the square before and the roll, so the game
+              is a Markov chain with an absorbing state at the finish.
+            </p>
+          }
+        />
+        <ClientOnly minHeight={700}>
+          <BoardGameDemo />
+        </ClientOnly>
+        <Formula>expected turns to finish = (I − Q)⁻¹ 1</Formula>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          Here Q is the part of the transition matrix between unfinished squares. The entry of (I − Q)⁻¹ in row i and column j is the expected number of visits to
+          square j starting from square i, so its row sums are expected game lengths. The finish distribution comes from multiplying by P one turn at a time.
+        </p>
+      </section>
+
+      <section className="space-y-4">
+        <SectionHeader
+          title="PageRank"
+          theme="amber"
+          description={
+            <p>
+              A surfer clicks a random link on each page and, now and then, jumps to a random page instead. Where does the surfer spend their time? Edit the links and
+              find out.
+            </p>
+          }
+        />
+        <ClientOnly minHeight={640}>
+          <PageRankDemo />
+        </ClientOnly>
+        <DeepDive title="Ranking the web" accentColor="amber">
+          <p>
+            Sergey Brin and Larry Page described PageRank in 1998: a page is important if important pages link to it. That definition is circular, and the random surfer
+            resolves it. The rank of a page is the stationary probability of the surfer&rsquo;s chain. The random jump, with probability 1 − d, makes the chain
+            irreducible and aperiodic, so the stationary distribution exists, is unique, and power iteration finds it however large the web is.
+          </p>
+        </DeepDive>
+      </section>
+
+      <SummaryCard title="Key Takeaways" theme="amber">
+        <ul className="space-y-2 text-sm">
+          <li>A Markov chain remembers only its current state. A transition matrix P, with rows summing to 1, describes it completely.</li>
+          <li>The distribution after t steps is π₀ Pᵗ; for an irreducible, aperiodic chain it converges to the unique stationary π with πP = π.</li>
+          <li>Absorbing chains answer questions like how long a game lasts, through (I − Q)⁻¹.</li>
+          <li>Markov&rsquo;s count of Pushkin and Google&rsquo;s PageRank are the same mathematics a century apart.</li>
         </ul>
-      </section>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also:{' '}
+          <Link href="/probability/random-walks" className={LINK}>
+            Random Walks
+          </Link>
+          , a Markov chain on the integers, and{' '}
+          <Link href="/probability/monte-carlo" className={LINK}>
+            Monte Carlo Methods
+          </Link>
+          , where chains are used to sample.
+        </p>
+      </SummaryCard>
     </ProbabilityPageLayout>
   );
 }

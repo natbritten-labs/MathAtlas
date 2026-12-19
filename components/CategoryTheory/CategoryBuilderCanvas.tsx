@@ -3,6 +3,7 @@
 import React, { useState, useRef, useCallback } from 'react';
 import { RotateCcw, Plus, MousePointer } from 'lucide-react';
 import { ActionButton, ToggleButton } from '@/components/shared/DemoControls';
+import { useTouchAsMouse, type ClientPoint } from '@/hooks/useTouchDrag';
 
 interface CTObject {
   id: string;
@@ -40,7 +41,7 @@ export function CategoryBuilderCanvas() {
   const nextLabel = useRef(0);
   const nextMorphLabel = useRef(0);
 
-  const getMousePos = useCallback((e: React.MouseEvent) => {
+  const getMousePos = useCallback((e: ClientPoint) => {
     if (!svgRef.current) return { x: 0, y: 0 };
     const rect = svgRef.current.getBoundingClientRect();
     return {
@@ -85,6 +86,14 @@ export function CategoryBuilderCanvas() {
     const pos = getMousePos(e);
     setObjects(prev => prev.map(o => (o.id === dragging ? { ...o, x: pos.x, y: pos.y } : o)));
   };
+
+  useTouchAsMouse(svgRef, {
+    grabs: (at) => {
+      if (mode !== 'select') return false;
+      const pos = getMousePos(at);
+      return objects.some(o => Math.hypot(o.x - pos.x, o.y - pos.y) < 25);
+    },
+  });
 
   const handleMouseUp = () => setDragging(null);
 

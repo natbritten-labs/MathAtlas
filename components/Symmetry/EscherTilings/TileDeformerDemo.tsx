@@ -2,6 +2,7 @@
 
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { ActionButton } from '@/components/shared/DemoControls';
+import { useTouchAsMouse } from '@/hooks/useTouchDrag';
 
 const WIDTH = 700;
 const HEIGHT = 500;
@@ -284,6 +285,8 @@ export function TileDeformerDemo() {
       return next;
     });
   }, [dragging, getCanvasPos]);
+
+  useTouchAsMouse(canvasRef, { held: () => dragging !== null });
 
   const handleMouseUp = useCallback(() => {
     setDragging(null);

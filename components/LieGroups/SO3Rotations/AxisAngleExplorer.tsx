@@ -2,6 +2,7 @@
 
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { RangeInput } from '@/components/shared/DemoControls';
+import { useTouchAsMouse } from '@/hooks/useTouchDrag';
 
 /**
  * Axis-Angle Explorer -- projected 3D view of a unit sphere with
@@ -78,6 +79,8 @@ export function AxisAngleExplorer() {
     setAxisPhi(phi);
     setAxisTheta(Math.max(0.1, Math.min(Math.PI - 0.1, Math.PI / 2 - theta + Math.PI / 4)));
   }, [dragging]);
+
+  useTouchAsMouse(canvasRef, { held: () => dragging });
 
   const handleMouseUp = useCallback(() => setDragging(false), []);
 
