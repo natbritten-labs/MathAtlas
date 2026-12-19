@@ -1,0 +1,11 @@
+So where does the problem stand? This page is dated the eighteenth of December, twenty twenty-six, and it will need updating.
+
+The short answer is that no solution has been refereed, and no prize has been awarded. But two claims from the autumn say that smooth flows can break down.
+
+The first demo is the record. Each card gives a date, a name, and a label. Green means proved and published. Blue means computed. Teal means that part of the proof has been refereed. Amber means claimed: the authors have shown a full proof, but we found no refereed version. Filter the list, and you'll see that everything touching the prize itself is still amber.
+
+The two claims are different, and the second demo shows how. In September, OpenAI announced a fluid that breaks down when it's pushed by a smooth force. The official rules allow that. If it's right, it settles the two breakdown statements, but a fluid left to itself could still be safe. In November, Levent Alpöge and Tristan Buckmaster announced a breakdown with no force at all. That would settle the same two statements, and it would also prove the two hopeful ones false. Try changing one choice at a time. Make the start rough, or add a wall, or take away the viscosity, and the result no longer counts.
+
+The last demo explains why the force is such a delicate matter. The orange vortex is told to shrink to a point. The red curve is the push you'd have to give it. Move closer to the final moment, and the push grows without limit. Anyone can break a fluid with an infinite force. The hard part is doing it with a gentle one.
+
+Computers have checked parts of both proofs, line by line. That's strong evidence, but somebody still has to make sure that the lines say what we think they say. That work is slow, and it's going on now. Until it's done, the question that Jean Leray raised in nineteen thirty-four is still open.

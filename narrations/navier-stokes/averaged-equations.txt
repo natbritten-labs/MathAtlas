@@ -1,0 +1,9 @@
+In twenty fourteen, Terence Tao did something clever. Instead of attacking the Navier Stokes equations, he changed them slightly. He kept the energy law, and he kept all the standard estimates. Then he proved that his altered equations blow up. That means nobody can prove that real fluids stay smooth using only energy and estimates. Something finer has to be used.
+
+The engine behind his proof is a cascade, and the first demo runs a simple one. Think of a ladder of scales. Each rung is made of eddies half the size of the rung above, and small eddies act faster. The green dots show the energy on each rung. Watch it travel to the right. The violet dots show when each rung was reached, and they bunch up under the red dashed line. Infinitely many rungs, crossed in a finite time.
+
+The second demo puts two ladders side by side. The red one and the green one are wired differently, but both balance their energy perfectly. You can see that on the left, where the two lines lie on top of each other. On the right is the activity at small scales. The red ladder shoots up and collapses. The green one wobbles and carries on. If all you knew was the energy account, you could not tell them apart. Slide the mix to find out how much of the green wiring it takes to prevent the collapse.
+
+The last demo adds friction, and asks how strong it must be. To the left of the red line, there's a proof that the cascade can win. The pink line marks the setting that matches three dimensional fluids, and there friction wins.
+
+So was Tao's blow-up a trick? Not quite. He added tiny circuits at each scale that hold the energy back and then release it all at once, like a machine that builds a smaller copy of itself. Whether real water could ever be arranged to do the same was the question he left behind.

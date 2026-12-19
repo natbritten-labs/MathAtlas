@@ -1,0 +1,9 @@
+X cubed means x multiplied by itself, three times over. So what could x to the power one half mean? There is only one sensible answer, and the first demo finds it.
+
+Each orange bar is a whole power of four. One step to the right multiplies by four. One step to the left divides by four. So going left from four you reach one, and then a quarter. That is what the powers zero and minus one have to be. Now fill in the halves, the cyan bars. Two equal steps must multiply by four altogether, so each one multiplies by two. Four to the power one half is two, the square root of four. Thirds give cube roots, and so on.
+
+The second demo draws the graph for any of these powers. They all pass through the white dot at one, one. To the right of it, bigger powers are higher. Between zero and one, they are lower, because half of a half is only a quarter.
+
+Now make a person ten times as tall. Their skin has a hundred times the area, and so does a slice through their bones. But their weight goes up a thousand times. So each bit of bone has to carry ten times its normal load, and that is about where a thigh bone breaks. Galileo saw this in sixteen thirty-eight. Giants cannot be large people, and elephants cannot be large mice.
+
+The last demo has real measurements. In nineteen thirty-two, Max Kleiber gathered figures for the heat given off by animals from doves to cattle. The white dots are his, and the purple line is yours to tilt. If heat kept step with weight, the exponent would be one, and that misses badly. If it kept step with skin, it would be two thirds. The best fit for his table is a bit higher, close to three quarters. Leave out the cattle and sheep, and it shifts. Biologists are still arguing about what the true number is, and whether there is just one.

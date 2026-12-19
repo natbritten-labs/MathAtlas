@@ -1,0 +1,9 @@
+Nobody has ever seen a quark alone. Pull two of them apart, and the pull does not fade. It stays the same, however far you go. Why?
+
+Here is a way to ask the question on a lattice. Take a quark on a trip round a big loop, and measure the average effect. If the answer shrinks with the area of the loop, quarks are confined.
+
+In the first demo, the blue outline is the loop, and you can fill it with orange tiles. At strong coupling, each tile costs the same factor, a small one. So the loop is exponentially small in its area. Press a tile to raise it, and the surface gets bigger, and its weight gets smaller. Adding up every possible surface is called the strong coupling expansion, and it can be made into a proof. On a coarse lattice, confinement is a theorem.
+
+So are we finished? No, and the second demo shows why. Start with electromagnetism, in blue. At strong coupling, on the left, it confines as well. Then, as the coupling weakens, the force suddenly lets go, near one. Beyond that is ordinary light, and ordinary electric charges. Now switch to S U two, in orange. The force bends, and it falls, but there is no sudden drop. It looks as though confinement goes all the way. That is what the computer says. Nobody has proved it.
+
+In the last demo, take hold of the charges and pull. With electric charges, the field spreads out and weakens. With quarks, it stays squeezed in an orange tube, and pulls with the weight of about sixteen tonnes. If there are light quarks about, the tube snaps at about one and a quarter femtometres, and two new quarks, in amber, seal the ends. You pulled hard enough to break it, and you still do not have a quark on its own.

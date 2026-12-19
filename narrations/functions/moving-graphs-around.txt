@@ -1,0 +1,11 @@
+Once you know one parabola, you know them all, because every other one is the same curve moved, stretched or flipped. The same is true of waves and of most other families of graphs. Four numbers control everything.
+
+In the first demo the dashed grey curve is the original and the orange curve is the moved copy. Two of the numbers sit outside the function. They act on the answer after it comes out, so they change the height. Add three, and the graph goes up by three. Multiply by two, and it becomes twice as tall. Multiply by minus one, and it turns upside down. No surprises there.
+
+The other two numbers sit inside the brackets, and they seem to go the wrong way. Write x minus three, and the graph moves right, not left. Write two x, and it gets narrower, not wider.
+
+The second demo shows why. There are two rulers. The yellow one is x, the place where you are standing. The orange one is the number that actually gets handed to the function. If the function is handed x minus three, then standing at three hands it zero. Everything the shape used to do at zero now happens at three, so it has moved right. It is like a train running three hours late. At eight o'clock, you are watching what should have happened at five.
+
+Multiplying inside works in the same spirit. If the function is handed two x, the inside number runs along twice as fast as you do. The shape is over in half the distance, so it looks squashed.
+
+In the last demo you carry the orange graph onto a cyan target, one move at a time. Pay attention to the order. A move up and a move right can be done either way round. But shift right and then double the width, and the shift is doubled as well. Double first, then shift, and you land somewhere else.

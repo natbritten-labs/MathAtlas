@@ -1,0 +1,13 @@
+In 1954, Chen Ning Yang and Robert Mills shared an office at Brookhaven. They took the idea behind electromagnetism, that a phase can be chosen freely at every point, and asked what would happen if the phase were a matrix.
+
+The first demo shows why that matters. A quark starts at the lower left, coloured red. Two fields, A and B, turn its colour as it travels. One copy takes the orange route, through A and then B. The other takes the violet route, through B and then A. The pies at the top right show what arrives, and they are usually different. Matrices do not commute, so the order counts. Pick two generators that do commute, such as three and eight, and the difference disappears.
+
+In the second demo, two pulses of field run into each other, one orange and one blue. The dashed grey curves show what light would do: pass straight through. If both pulses have the same colour, that is what happens. Give them different colours, and they scatter. Part of each one is thrown back. Nothing else is there. The field did it to itself.
+
+That is the great difference from electromagnetism. Two beams of light cross without noticing each other. Two beams of this field collide.
+
+The last demo is a map of who interacts with whom. Choose a gluon, shown in yellow, and orange triangles join it to its partners. In electromagnetism the map is empty. In S U two it is a single triangle. In S U three there are nine.
+
+There is a story about the first talk. Yang was explaining the idea in Princeton, and Wolfgang Pauli asked: what is the mass of this field? Yang said they did not know. Pauli asked again. A massless particle carrying a nuclear force ought to have been noticed.
+
+It was the right question. More than seventy years later, showing that the quantum theory has no massless particle is the part of the problem that nobody has managed to prove.

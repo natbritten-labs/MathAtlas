@@ -77,6 +77,7 @@ export default function FourierOverview() {
         <ModuleLink href="/classical-mechanics">Classical Mechanics</ModuleLink> for oscillators and normal modes,{' '}
         <ModuleLink href="/quantum">Quantum</ModuleLink> for position and momentum as a Fourier pair,{' '}
         <ModuleLink href="/electromagnetism">Electromagnetism</ModuleLink> for light as waves,{' '}
+        <ModuleLink href="/waves-and-optics">Waves and Optics</ModuleLink> for strings, sound and diffraction,{' '}
         <ModuleLink href="/thermodynamics">Thermodynamics</ModuleLink> for heat and diffusion,{' '}
         <ModuleLink href="/statistics">Statistics</ModuleLink> for characteristic functions and the central limit theorem,{' '}
         <ModuleLink href="/riemann-hypothesis">Riemann Hypothesis</ModuleLink> for primes rebuilt from waves, and{' '}

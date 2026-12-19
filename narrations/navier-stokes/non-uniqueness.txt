@@ -1,0 +1,9 @@
+If you know exactly how a fluid is moving now, the equations should tell you how it moves next. For smooth flows, they do. But the weak solutions that Jean Leray introduced are another matter, and in the last few years mathematicians have shown that some kinds are not unique at all.
+
+Start with a simple equation, Burgers without friction, and a step that rises from left to right. The green line is the natural solution, a fan that spreads out. The violet line is yours. Pick any middle value, and you get two jumps instead. It starts from the same step, and it passes the same tests. So there are endless solutions. What gives yours away is the energy. The jumps create it from nothing.
+
+The second demo shows how to build wild solutions on purpose. The violet wave wiggles so fast that its average is zero. But square it, and look through a blur, and you see the yellow curve sitting right on the pink target. Fast ripples push on a flow, even when you can't see them. So if your flow doesn't quite solve the equations, add ripples to cancel the error, then smaller ripples to cancel what's left, and never stop. Tristan Buckmaster and Vlad Vicol used this idea to find fluids that start at rest, with nothing pushing them, and begin to move. They have finite energy, but they are far too rough for real water.
+
+The third demo is about leaving. Every curve starts at zero. One stays there. The others go, each at its own moment. Switch to the second equation and look at the logarithmic clock, on the right. All the branches are one curve, shifted sideways, peeling away from an unstable state. In twenty twenty-two, Dallas Albritton, Elia Brué and Maria Colombo found the same thing in the Navier Stokes equations, with a force holding an unstable vortex ring in place. Two futures, from one start.
+
+A flow that stays smooth has only one future. The trouble begins if it ever stops being smooth.

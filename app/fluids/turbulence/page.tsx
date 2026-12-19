@@ -2,6 +2,7 @@
 
 import { FluidsPageLayout } from '@/components/Fluids/FluidsPageLayout';
 import { DeepDive } from '@/components/shared/DeepDive';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { LaminarToTurbulent } from '@/components/Fluids/Turbulence/LaminarToTurbulent';
 import { EnergyCascade } from '@/components/Fluids/Turbulence/EnergyCascade';
 import { MillenniumProblem } from '@/components/Fluids/Turbulence/MillenniumProblem';
@@ -108,6 +109,10 @@ export default function TurbulencePage() {
           stays smooth forever, while in 3D vortex stretching might drive a blow-up.
         </p>
         <MillenniumProblem />
+        <p className="text-foreground/80 mt-4 mb-4">
+          The mathematics of this question, with a dated record of the 2026 claims, has a module of its own:{' '}
+          <ModuleLink href="/navier-stokes">The Navier–Stokes Problem</ModuleLink>.
+        </p>
         <DeepDive title="The Navier-Stokes Millennium Prize Problem" accentColor="blue">
           <p>
             The Navier-Stokes equations have been used successfully for over 150 years to
@@ -117,7 +122,7 @@ export default function TurbulencePage() {
             infinite vorticity) in finite time.
           </p>
           <p>
-            In 2D the question is settled: Olga Ladyzhenskaya proved in 1969 that smooth
+            In 2D the question is settled: Olga Ladyzhenskaya proved in 1959 that smooth
             solutions exist for all time. The key difference is that in 2D there is no{' '}
             <strong>vortex stretching</strong> &mdash; the mechanism by which vortex tubes in 3D
             can intensify without bound. In 3D, vortex stretching is present, and nobody has
@@ -143,8 +148,9 @@ export default function TurbulencePage() {
             Perelman&apos;s proof of the Poincar&eacute; Conjecture is the only Millennium
             Problem for which the Clay Institute has awarded the prize. The Riemann Hypothesis
             was proved by a machine-checked proof in November 2026. For Navier-Stokes, OpenAI
-            claimed in September 2026 a Lean-checked proof of blowup in finite time; that claim
-            is disputed, and the problem is not settled.
+            claimed in September 2026 a Lean-checked proof of blowup in finite time with an outside
+            force, and Alp&ouml;ge and Buckmaster claimed blowup without one in November. As of
+            December 2026 neither has been refereed, and the problem is not settled.
           </p>
         </DeepDive>
       </section>

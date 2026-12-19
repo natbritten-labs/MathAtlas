@@ -2870,6 +2870,23 @@ export function KakeyaIcon({ className = '', size = 32 }: IconProps) {
   );
 }
 
+export function YangMillsIcon({ className = '', size = 32 }: IconProps) {
+  // A plaquette: four links walked round a square, with the flux through it.
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <rect x="6" y="6" width="20" height="20" className="stroke-orange-500 dark:stroke-orange-300" strokeWidth="2" />
+      <g className="fill-orange-500 dark:fill-orange-300">
+        <path d="M19 26 L14 22.8 L14 29.2 Z" />
+        <path d="M26 13 L22.8 18 L29.2 18 Z" />
+        <path d="M13 6 L18 2.8 L18 9.2 Z" />
+        <path d="M6 19 L2.8 14 L9.2 14 Z" />
+      </g>
+      <circle cx="16" cy="16" r="4.2" className="stroke-sky-500 dark:stroke-sky-300" strokeWidth="1.6" />
+      <circle cx="16" cy="16" r="1.5" className="fill-sky-500 dark:fill-sky-300" />
+    </svg>
+  );
+}
+
 export function CollatzConjectureIcon({ className = '', size = 32 }: IconProps) {
   // The hailstone flight of 7: up to 52 and back down to 1, on a square-root scale.
   return (
@@ -2884,6 +2901,20 @@ export function CollatzConjectureIcon({ className = '', size = 32 }: IconProps) 
       />
       <circle cx="11.5" cy="5" r="1.8" className="fill-orange-400" />
       <circle cx="28" cy="27" r="1.8" className="fill-emerald-400" />
+    </svg>
+  );
+}
+
+export function NavierStokesIcon({ className = '', size = 32 }: IconProps) {
+  // A vortex: a spiral wound by the flow, fed by streamlines, with its core (where a singularity would sit) lit.
+  const spiral =
+    '17.4,16.0 17.5,15.6 17.6,15.2 17.5,14.8 17.3,14.4 16.9,14.0 16.5,13.6 15.9,13.4 15.3,13.3 14.7,13.4 14.0,13.6 13.4,14.0 12.9,14.6 12.5,15.3 12.2,16.2 12.2,17.0 12.4,18.0 12.8,18.8 13.4,19.6 14.2,20.3 15.2,20.7 16.3,21.0 17.5,20.9 18.6,20.6 19.7,20.0 20.7,19.2 21.4,18.1 21.9,16.9 22.1,15.5 22.0,14.1 21.6,12.7 20.8,11.4 19.8,10.3 18.4,9.4 16.9,8.9 15.3,8.7 13.6,8.9 11.9,9.5 10.5,10.4 9.2,11.7 8.3,13.3 7.7,15.1 7.5,17.0 7.8,19.0 8.5,20.8 9.7,22.5 11.2,23.9 13.1,24.9';
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <path d="M 2 5.5 C 9 5.5, 12 3.5, 18 4.5 C 24 5.5, 26 8, 29 9" className="stroke-violet-600/50 dark:stroke-violet-400/50" strokeWidth="1.3" strokeLinecap="round" />
+      <path d="M 3 26.5 C 8 28, 14 29, 20 27.5" className="stroke-violet-600/50 dark:stroke-violet-400/50" strokeWidth="1.3" strokeLinecap="round" />
+      <polyline points={spiral} className="stroke-violet-500 dark:stroke-violet-300" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="16" cy="16" r="1.8" className="fill-amber-400" />
     </svg>
   );
 }
@@ -2926,6 +2957,18 @@ export function TheoryOfComputationIcon({ className = '', size = 32 }: IconProps
   );
 }
 
+export function FunctionsIcon({ className = '', size = 32 }: IconProps) {
+  // A graph on its axes, with one input read off as one output.
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <path d="M5 3v24h24" className="stroke-orange-700/50 dark:stroke-orange-300/50" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M20 27V12.5H5" className="stroke-emerald-500 dark:stroke-emerald-400" strokeWidth="1.5" strokeDasharray="2.5 2.2" />
+      <path d="M6.5 24C13 24 17.5 20 20 12.5S25 5 28 4.5" className="stroke-orange-500 dark:stroke-orange-400" strokeWidth="2.4" strokeLinecap="round" />
+      <circle cx="20" cy="12.5" r="2.6" className="fill-orange-600 dark:fill-orange-300" />
+    </svg>
+  );
+}
+
 /** Each math module's icon, keyed by registry id (see lib/modules.ts). */
 /** A 32 × 32 frame for the economics module icons */
 function Frame({ size, className, children }: IconProps & { children: React.ReactNode }) {
@@ -2945,6 +2988,18 @@ export function SupplyAndDemandIcon({ className = '', size = 32 }: IconProps) {
       <path d="M 8 24 Q 18 17 26 6" className="stroke-orange-500" strokeWidth="2" strokeLinecap="round" />
       <path d="M 5 17 L 16.5 17 L 16.5 27" className="stroke-amber-500" strokeWidth="1" strokeDasharray="1.6 1.4" />
       <circle cx="16.5" cy="17" r="2.2" className="fill-amber-400" />
+    </Frame>
+  );
+}
+
+/** Finance: a coin, and the compounding curve it grows along */
+export function FinanceIcon({ className = '', size = 32 }: IconProps) {
+  return (
+    <Frame size={size} className={className}>
+      <path d="M 4 4 L 4 28 L 28 28" className="stroke-purple-700 dark:stroke-purple-200" strokeWidth="1.4" strokeLinecap="round" opacity="0.7" />
+      <path d="M 6.5 25.5 Q 21 24 27 5" className="stroke-purple-500 dark:stroke-purple-400" strokeWidth="2.4" strokeLinecap="round" />
+      <circle cx="12.5" cy="11.5" r="6" className="fill-amber-400/25 stroke-amber-400" strokeWidth="1.8" />
+      <path d="M 14.7 9.4 Q 12.5 7.9 10.9 9.2 Q 9.6 10.8 12.5 11.5 Q 15.4 12.2 14.1 13.9 Q 12.5 15.1 10.3 13.6 M 12.5 7.4 V 15.6" className="stroke-amber-400" strokeWidth="1.2" strokeLinecap="round" />
     </Frame>
   );
 }
@@ -3102,6 +3157,24 @@ export function MacroeconomicsIcon({ className = '', size = 32 }: IconProps) {
   );
 }
 
+export function WavesAndOpticsIcon({ className = '', size = 32 }: IconProps) {
+  // A wave arriving at a convex lens, which bends it into rays that meet at a focus.
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <path
+        d="M 2 16 Q 3.75 9 5.5 16 T 9 16 T 12.5 16"
+        className="stroke-fuchsia-500 dark:stroke-fuchsia-300"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <ellipse cx="16" cy="16" rx="2.6" ry="11" className="fill-fuchsia-500/20 stroke-fuchsia-600/80 dark:stroke-fuchsia-400/80" strokeWidth="1.5" />
+      <path d="M 18.5 9 L 29 16 M 18.5 23 L 29 16 M 18.6 16 H 29" className="stroke-amber-400" strokeWidth="1.5" strokeLinecap="round" />
+      <circle cx="29" cy="16" r="1.4" className="fill-amber-300" />
+    </svg>
+  );
+}
+
 export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Element> = {
   'group-theory': GroupTheoryIcon,
   'galois-theory': GaloisTheoryIcon,
@@ -3171,9 +3244,12 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'riemann-hypothesis': RiemannIcon,
   'classical-mechanics': MechanicsIcon,
   'thermodynamics': ThermoIcon,
+  'waves-and-optics': WavesAndOpticsIcon,
   'geometry': GeometryIcon,
+  'yang-mills': YangMillsIcon,
   'hodge-conjecture': HodgeIcon,
   'birch-swinnerton-dyer': BsdIcon,
+  'navier-stokes': NavierStokesIcon,
   'cryptography': CryptographyIcon,
   'poincare-conjecture': PoincareIcon,
   'abc-conjecture': AbcIcon,
@@ -3183,10 +3259,12 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'knot-theory': KnotTheoryIcon,
   'kakeya-conjecture': KakeyaIcon,
   'collatz-conjecture': CollatzConjectureIcon,
+  functions: FunctionsIcon,
   'how-computers-work': HowComputersWorkIcon,
   'theory-of-computation': TheoryOfComputationIcon,
   'supply-and-demand': SupplyAndDemandIcon,
   'consumer-choice': ConsumerChoiceIcon,
+  finance: FinanceIcon,
   'firms-and-markets': FirmsAndMarketsIcon,
   'emergent-economies': EmergentEconomiesIcon,
   'social-choice': SocialChoiceIcon,

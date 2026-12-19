@@ -1,0 +1,9 @@
+Before asking whether a difficult equation can break down, it helps to watch a simple one that does. Take the Navier Stokes equations, throw away the pressure, and keep only one dimension of space. What is left is called Burgers' equation, and almost everything about it can be worked out exactly.
+
+Start without viscosity. In the first demo, each point of the violet wave moves at a speed given by its own height. High points move fast, low points move slowly, and points below the line move backwards. So the crest catches up with the trough in front of it, and the wave gets steeper. The second picture shows the path of each point. The paths are straight lines, and where they first cross, at the red dot, the slope becomes infinite. You can predict the moment in advance: look at the steepest downhill part of the starting wave, and take one over its slope.
+
+Now add friction. The yellow curve shows the steepest slope. Instead of shooting up to infinity, it rises, peaks and falls again. The pink dots come from an exact formula, found by Eberhard Hopf and Julian Cole, and they sit right on the solver's curve. However small the viscosity, the wave never breaks.
+
+Why can't we do the same for real fluids? Because in this equation the largest velocity can only go down. In a real fluid the pressure can push the fastest part faster still.
+
+The last demo weakens the friction on small scales. At one half, the theorem says waves are still safe. Below one half, they can break again. But try a setting just above one half with very little friction. The run stops, because the wave has become sharper than the grid can show. It looks exactly like a breakdown, and it isn't one. Remember that whenever you hear that a computer has found a singularity. Running out of resolution and running out to infinity look the same on a screen.

@@ -170,7 +170,7 @@ export default function NavierStokesPage() {
           </blockquote>
           <p>
             In other words: given smooth initial conditions, can the velocity field develop
-            a singularity (blow up to infinity) in finite time? Nobody knows. This is one
+            a singularity (blow up to infinity) in finite time? There is no accepted answer yet. This is one
             of the seven <strong>Millennium Prize Problems</strong> posed by the Clay
             Mathematics Institute in 2000, with a prize of{' '}
             <strong className="text-module">$1,000,000</strong> for

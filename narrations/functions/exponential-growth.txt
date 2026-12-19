@@ -1,0 +1,9 @@
+A straight line adds the same amount at every step. An exponential multiplies by the same amount. That is what happens whenever growth depends on how much there already is, as with money earning interest, or cells dividing.
+
+The first demo is a race. The orange curve doubles at every step. The cyan one is x to the fifth power, and it shoots ahead at the start. Then look further out. By the time x reaches twenty-three, the doubling has caught up, and it is never behind again. Change the numbers as much as you like. The exponential always wins, though it may take its time.
+
+Next, a generous bank. It pays one hundred percent a year, so one dollar becomes two. If it pays half now and half later, the second payment earns interest on the first, and you end up with two dollars twenty-five. Paying every month is better still, and every day a little better. But the gains shrink, and there is a ceiling. You never get past about two dollars seventy-two. That number is called e.
+
+Then there are four hundred radioactive atoms. Nobody can say when a particular one will go. Press run, and they wink out at random. Yet the total falls along a smooth curve, losing half in each half-life. So if you know what fraction is left, you can work out how long it has been. That is how archaeologists date old wood and bone.
+
+The last demo has real measurements of yeast growing in a laboratory. At first it doubles about every hour and a half, and the orange curve fits well. Let that curve run on, and it predicts far more yeast than the culture ever held. The purple curve has a limit built in. But try it with only the first few hours, and see how poorly even that curve guesses where the limit is.

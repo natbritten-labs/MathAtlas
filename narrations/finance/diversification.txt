@@ -1,0 +1,9 @@
+Don't put all your eggs in one basket. That is old advice. In nineteen fifty-two, Harry Markowitz turned it into arithmetic. Mix two investments, and your return is simply the average of the two. But your risk is usually less than the average, because their bad years don't all arrive together.
+
+Try it in the first demo. The orange dot is one asset, the blue dot is the other, and the purple curve is every possible mix. The number that shapes the curve is the correlation. At one, the two move in step, and the curve is a straight line. Slide it down, and the curve bows to the left, towards less risk, while the returns stay the same. Some mixes are now safer than either asset on its own.
+
+So could you spread your money so thinly that risk disappears? The second demo says no. The green part of the risk belongs to each company alone, such as a failed product or a bad manager. Ten or twenty companies get rid of most of it. The rose part is shared, because recessions and interest rates hit nearly everyone. Add a thousand companies and it is still there.
+
+The third demo uses four real funds. The pale curve is called the efficient frontier. It shows the best return for each level of risk, looking back. Move the green dot, your own mix, towards it. Then change what you expect just one fund to earn, by a point or two. The best mix jumps. That is the weak spot of the whole method. The formula is exact, but the numbers you feed it are guesses.
+
+And those numbers move. In the last demo, the line follows the correlation between stocks and bonds. For years it was low or negative, so bonds cushioned the falls. In two thousand and eight, bonds gained while stocks collapsed. Then in twenty twenty-two, both fell together. Diversification is real and valuable. But a correlation describes the past, and it can change just when you are counting on it.

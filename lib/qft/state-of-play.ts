@@ -1263,11 +1263,12 @@ export const RIGOUR_GRID: RigourCell[] = [
     status: 'open',
     headline: 'Open: a Millennium Problem',
     year: 2000,
-    text: 'To prove that Yang–Mills theory exists in four dimensions and that its lightest particle has positive mass is one of the seven Clay Millennium Problems, set in 2000 and unsolved. Balaban proved in the 1980s that the lattice theory stays under control as the spacing shrinks (ultraviolet stability), which is expected to be the core of an existence proof, but the series stopped before correlation functions were constructed. Lattice simulations show a mass gap numerically; that is evidence, not proof.',
+    text: 'To prove that Yang–Mills theory exists in four dimensions and that its lightest particle has positive mass is one of the seven Clay Millennium Problems, set in 2000 and unsolved. Balaban proved in the 1980s that the lattice theory stays under control as the spacing shrinks (ultraviolet stability), which is expected to be the core of an existence proof, but the series stopped before correlation functions were constructed. In October 2026 OpenAI announced a machine-checked construction of a continuum limit; a group of experts judged on 10 November that it yields theories satisfying the Wightman axioms, but not that the infinite-volume limit is unique or that there is a mass gap, and it has not been refereed by a journal (checked 18 December 2026). Lattice simulations show a mass gap numerically; that is evidence, not proof.',
     lesson: 'confinement',
     sources: [
       JAFFE_WITTEN,
       { citation: 'Clay Mathematics Institute, “Yang–Mills and the Mass Gap” (status: unsolved)', url: 'https://www.claymath.org/millennium/yang-mills-the-maths-gap/' },
+      { citation: 'Yang–Mills group, “Validation of the OpenAI Yang–Mills construction” (10 November 2026)', url: 'https://github.com/yang-mills-group/YM' },
       SUMMERS,
     ],
   },

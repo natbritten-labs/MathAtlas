@@ -1,0 +1,9 @@
+A function is a rule that takes an input and gives back exactly one output. Put a parcel on the scales and its weight settles the price. Choose a number, and the rule settles the answer. The important word is one. Give a function the same input twice and you get the same output twice.
+
+The first demo shows one rule in four ways. There is the formula you type, a machine with a number going in and a number coming out, a table, and a graph. Slide the yellow input along the axis and watch the green output. Each point on the orange curve is a pair: how far across is the input, and how high up is the output. A graph is every one of those pairs, drawn at once.
+
+The second demo is a sealed machine. You feed numbers in, see what comes out, and type the rule you think is inside. Be careful here. A wrong rule can match every number you have tried and still fail on the next one. The only way to find out is to try more inputs, and it helps to try awkward ones, such as zero, negatives and fractions.
+
+In the third demo you slide a vertical line across a curve. Every point the line touches has the same input. If the line ever touches the curve twice, that input has two outputs, and the curve is not the graph of a function. A circle fails this test. You can also draw a curve of your own and see whether it passes.
+
+The last demo asks which inputs a formula will accept. You cannot divide by zero, and no real number squared gives a negative. The yellow bar along the bottom shows the inputs that work, which is called the domain. The green bar up the side shows the outputs that can come out, which is called the range. Try the square root of nine minus x squared. Its graph is half a circle, so it only accepts inputs from minus three to three.

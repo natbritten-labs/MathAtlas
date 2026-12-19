@@ -70,6 +70,7 @@ import { THERMO_PAGES } from './thermodynamics-config';
 import { GEOMETRY_PAGES } from './geometry-config';
 import { HODGE_PAGES } from './hodge-conjecture-config';
 import { BSD_PAGES } from './birch-swinnerton-dyer-config';
+import { NAVIER_STOKES_PAGES } from './navier-stokes-config';
 import { CRYPTOGRAPHY_PAGES } from './cryptography-config';
 import { POINCARE_PAGES } from './poincare-config';
 import { SUPPLY_AND_DEMAND_PAGES } from './supply-and-demand-config';
@@ -83,16 +84,20 @@ import { ECONOMIC_GROWTH_PAGES } from './economic-growth-config';
 import { BUBBLES_AND_PANICS_PAGES } from './bubbles-and-panics-config';
 import { LEMONS_AND_SIGNALS_PAGES } from './lemons-and-signals-config';
 import { CYCLES_AND_CHAOS_PAGES } from './cycles-and-chaos-config';
+import { FINANCE_PAGES } from './finance-config';
 import { MACROECONOMICS_PAGES } from './macroeconomics-config';
 import { ABC_PAGES } from './abc-conjecture-config';
 import { TWIN_PRIMES_PAGES } from './twin-primes-config';
 import { DIOPHANTINE_PAGES } from './diophantine-approximation-config';
 import { SKOLEM_PAGES } from './skolem-problem-config';
 import { KNOT_THEORY_PAGES } from './knot-theory-config';
+import { YANG_MILLS_PAGES } from './yang-mills-config';
 import { KAKEYA_CONJECTURE_PAGES } from './kakeya-conjecture-config';
 import { COLLATZ_CONJECTURE_PAGES } from './collatz-conjecture-config';
+import { FUNCTIONS_PAGES } from './functions-config';
 import { THEORY_OF_COMPUTATION_PAGES } from './theory-of-computation-config';
 import { HOW_COMPUTERS_WORK_PAGES } from './how-computers-work-config';
+import { WAVES_AND_OPTICS_PAGES } from './waves-and-optics-config';
 
 /**
  * The math module registry: the single source of truth for which modules
@@ -690,6 +695,26 @@ export const MATH_MODULES = [
       'Interest parity, the carry trade and the impossible trinity',
     ],
     pages: MACROECONOMICS_PAGES,
+  },
+  {
+    id: 'finance',
+    title: 'Finance',
+    description: 'What is money tomorrow worth today, and what is risk worth? Compound interest, loans, real returns, bonds and the yield curve, stocks, diversification and beta, efficient markets, options and Black–Scholes, leverage and the Kelly criterion',
+    longDescription:
+      'Compound money until e appears, take a mortgage apart payment by payment, and follow a dollar through a century of inflation. Price a bond and balance it on its duration, play the US yield curve since 1990, '
+      + 'and see how much of a share’s value rests on growth decades away. Mix assets against the efficient frontier, test beta on real funds, rerun Shiller’s test of market prices, '
+      + 'copy an option with shares and a loan, hedge it day by day, borrow your way through 2008, and find the stake that grows money fastest.',
+    accentColor: 'purple',
+    features: [
+      'Loans and mortgages taken apart month by month, with overpayments and fees',
+      'The US Treasury yield curve month by month since 1990',
+      'Bond duration as a balance point, and a holding period that cancels a rate rise',
+      'Efficient frontiers built from real fund returns, with beta and the CAPM put to the test',
+      'Options copied on a binomial tree, priced by Black–Scholes and hedged in simulation',
+      'Real daily returns against a bell curve, and a margin account through 2008',
+      'The Kelly criterion, overbetting and the case against it',
+    ],
+    pages: FINANCE_PAGES,
   },
   {
     id: 'probability',
@@ -1356,6 +1381,25 @@ export const MATH_MODULES = [
     pages: BILLIARDS_PAGES,
   },
   {
+    id: 'functions',
+    title: 'Functions and Their Graphs',
+    description: 'How one quantity depends on another, and how to recognise the shape of that dependence \u2014 graphs, lines, parabolas, powers, exponentials, logarithms, waves, and fitting formulas to real data',
+    longDescription:
+      'Functions as things you move. Type any formula and see its graph, drag points, roots and poles and watch the formula follow, complete the square with real squares, '
+      + 'multiply on a working slide rule, compute logarithms the way Henry Briggs did in 1624, '
+      + 'and fit curves to measurements by Robert Boyle, Max Kleiber and the US census, finding out which ones can be trusted to predict.',
+    accentColor: 'orange',
+    features: [
+      'Any formula you type, graphed with its gaps, jumps and poles left honest',
+      'Shifts, stretches and flips as four numbers you can drag',
+      'Parabolas, polynomials and rational functions built from roots you place',
+      'A working slide rule, and logarithms computed from square roots',
+      'Boyle\u2019s air, Kleiber\u2019s animals, real tides and real daylight, fitted live',
+      'Two famous forecasts rerun, with what happened next',
+    ],
+    pages: FUNCTIONS_PAGES,
+  },
+  {
     id: 'differential-calculus',
     title: 'Differential Calculus',
     description: 'Limits and derivatives \u2014 secants become tangents, the \u03b5\u2013\u03b4 game, related rates, optimization, and Newton\'s method',
@@ -1625,6 +1669,26 @@ export const MATH_MODULES = [
     pages: THERMO_PAGES,
   },
   {
+    id: 'waves-and-optics',
+    title: 'Waves and Optics',
+    description: 'Sound, light, ripples and strings all obey the same mathematics \u2014 oscillations and resonance, travelling and standing waves, sound and the Doppler effect, interference, diffraction, lenses, rainbows, the blue sky, polarisation, the speed of light and the quantum',
+    longDescription:
+      'Every wave here is computed live. Swing a pendulum at any angle against its exact period, build a resonance curve by driving an oscillator, and watch two coupled pendulums trade their energy. '
+      + 'Shake a string solved by finite differences, pluck it and compare with its Fourier series, hear beats and a Doppler siren, and draw walls in a ripple tank. '
+      + 'Measure fringe spacing behind two slits, light a soap film, resolve two stars with an Airy disc, trace rays through lenses and raindrops to the rainbow\u2019s 42\u00b0, '
+      + 'compute the sky\u2019s blue from Rayleigh scattering, stack polarisers, step Maxwell\u2019s equations on a grid, and build a double-slit pattern one particle at a time.',
+    accentColor: 'fuchsia',
+    features: [
+      'Strings and ripple tanks solved by finite differences, with the Courant condition enforced and energy checked',
+      'Resonance curves, Q factors and normal modes measured from simulations and checked against exact solutions',
+      'Interference and diffraction added up from Huygens\u2019 wavelets and checked against sinc\u00b2 and the Airy pattern',
+      'Rays traced exactly through lenses, mirrors, prisms, fibres and raindrops, using measured refractive indices of water and glass',
+      'The colour of the sky and the setting Sun computed from Rayleigh scattering',
+      'From Hooke and Huygens through Young, Fresnel and Maxwell to single photons, electrons and atoms',
+    ],
+    pages: WAVES_AND_OPTICS_PAGES,
+  },
+  {
     id: 'geometry',
     title: 'Geometry and Trigonometry',
     description: 'The plane geometry of Euclid and the trigonometry built on it \u2014 constructions, similarity, Pythagoras, circles, area, sine and cosine, triangles, conic sections and the parallel postulate',
@@ -1663,6 +1727,25 @@ export const MATH_MODULES = [
     pages: HODGE_PAGES,
   },
   {
+    id: 'yang-mills',
+    title: 'Yang\u2013Mills and the Mass Gap',
+    description: 'The Millennium problem about the quantum fields behind the nuclear forces \u2014 gauge symmetry, connections and curvature, Aharonov\u2013Bohm, non-abelian fields, instantons, mass gaps, axioms, lattice gauge theory, confinement, asymptotic freedom, exact two-dimensional theory, glueballs and where it stands',
+    longDescription:
+      'One of the seven Millennium Prize problems: does quantum Yang\u2013Mills theory exist as rigorous mathematics in four dimensions, and is there a least energy above the vacuum? Turn phases one site at a time, draw loops and measure their curvature, '
+      + 'send an electron wave past a hidden solenoid, collide waves that scatter each other, cool a random field until instantons appear, solve chains with and without a gap, and run a real SU(2) lattice gauge theory Monte Carlo in the browser. '
+      + 'Check it against exact formulas, expansions and published tables, measure a glueball mass yourself, and read a dated status board that separates what is proved, what is claimed and what is open.',
+    accentColor: 'orange',
+    features: [
+      'A live SU(2) lattice gauge theory in two, three and four dimensions',
+      'The Aharonov\u2013Bohm effect from a wave that never touches the magnetic field',
+      'Instantons integrated numerically, and found by cooling a random field',
+      'Wilson loops, the area law and the force between charges, against expansions',
+      'A glueball mass measured in the browser and compared with published values',
+      'A status board for December 2026, with every claim sourced and labelled',
+    ],
+    pages: YANG_MILLS_PAGES,
+  },
+  {
     id: 'birch-swinnerton-dyer',
     title: 'Birch and Swinnerton-Dyer',
     description: 'The Millennium problem about the rational points on elliptic curves and the function that counts them modulo primes \u2014 congruent numbers, chords and tangents, generators and torsion, point counts and the L-function, heights, periods, the full formula, Sha, Heegner points and where it stands',
@@ -1680,6 +1763,25 @@ export const MATH_MODULES = [
       'A rational point built from a modular form, as Gross and Zagier did',
     ],
     pages: BSD_PAGES,
+  },
+  {
+    id: 'navier-stokes',
+    title: 'Navier\u2013Stokes Problem',
+    description: 'The Millennium problem about whether smooth fluid flows stay smooth for ever \u2014 the equations term by term, vorticity and stretching, energy, scaling and criticality, the 2D theorem, weak solutions, partial regularity, turbulence, Burgers, Euler singularities, Tao\u2019s averaged equations, non-uniqueness and where it stands',
+    longDescription:
+      'One of the seven Millennium Prize problems: can a smooth flow of an incompressible fluid in three dimensions develop a singularity in finite time? Stir a real Navier\u2013Stokes solver and switch its terms on and off, shed vortices behind a cylinder, '
+      + 'stretch a vortex tube, check the energy identity and the scaling symmetry on live flows, measure Ladyzhenskaya\u2019s inequality, build Leray\u2019s weak solutions from truncated flows, count the parabolic dimension of candidate singular sets, '
+      + 'measure the \u22125/3 law in a shell model, steepen Burgers waves into shocks, blow up one-dimensional Euler models, empty energy into infinitely many scales in finite time, and read a dated board of the 2026 blow-up claims.',
+    accentColor: 'violet',
+    features: [
+      'A pseudo-spectral Navier\u2013Stokes solver you stir, with each term switched on and off',
+      'Vortex shedding behind a cylinder, with the Strouhal number measured live',
+      'Energy, enstrophy and scaling checked to many digits on running flows',
+      'Shocks in Burgers\u2019 equation and blow-up in one-dimensional Euler models, against exact solutions',
+      'Kolmogorov\u2019s \u22125/3 law and a dyadic cascade that reaches infinitely small scales in finite time',
+      'From Leray (1934) through Caffarelli\u2013Kohn\u2013Nirenberg and Tao to the 2026 blow-up claims, with a dated status board',
+    ],
+    pages: NAVIER_STOKES_PAGES,
   },
   {
     id: 'cryptography',

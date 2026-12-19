@@ -1,0 +1,9 @@
+Share a cake among more and more people, and each slice gets smaller. Dividing by a changing quantity makes a new kind of graph, one with gaps in it and long flat tails.
+
+The first demo uses real measurements. In sixteen sixty-two, Robert Boyle trapped some air in a glass tube and squeezed it with mercury. The white dots are his readings. Press the air into half the space, and it pushes back twice as hard. Multiply the space by the pressure, and you get nearly the same number every time. So the purple curve is a constant divided by the space. Switch the axis to one over the space, and the curve turns into a straight line.
+
+In the second demo, you divide one polynomial by another. The green dots are where the top is zero, so the graph meets the axis. The red dots are where the bottom is zero. Nothing can be divided by zero, so the graph has no value there, and on either side it shoots up or down. Such a place is called a pole. Now drag a green dot so that it lines up with a red one. The two factors cancel, the wild behaviour disappears, and all that is left is a tiny hole, a single missing point.
+
+The dashed grey line shows where the graph is heading far away from the middle. Sometimes it is level, and sometimes it slopes.
+
+The last demo looks closely at what happens near a forbidden point. Step ten times closer, then ten times closer again. Near a pole, the outputs grow ten times bigger with every step, or even a hundred times. Near a hole, they settle calmly on one number, the number that would fill the gap. Try sine of x, divided by x, at zero. Top and bottom are both zero, and yet the table has a very definite answer.

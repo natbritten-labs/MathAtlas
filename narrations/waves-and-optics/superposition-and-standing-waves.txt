@@ -1,0 +1,9 @@
+When two waves meet they pass straight through each other, and where they overlap their heights simply add. That one rule explains why a guitar string has a note.
+
+The first demo shows two waves, one pink and one blue, and their sum in yellow. With equal heights and opposite directions, the sum stops travelling. It becomes a standing wave: a fixed shape that swings up and down, with still points called nodes, marked in teal, half a wavelength apart. Lower the second wave and the sum starts to creep along again. Then choose Same direction, with slightly different wavelengths, and the waves drift in and out of step, so the sum comes in groups.
+
+On a string held at both ends, the ends must be nodes, so only certain waves fit: one loop, two loops, three loops, and so on. Their frequencies are whole-number multiples of the lowest one. Those are the harmonics.
+
+In the second demo, drag the red dot to choose where to pluck. The pink string is run by a solver that knows nothing about harmonics. The dashed teal curve is a sum of eighty of them, and the two agree. The yellow bars show how much of each harmonic the pluck puts in. Pluck exactly in the middle, and every even harmonic disappears, because each of them has a node there. Press Play the note to hear the mixture.
+
+The third demo is a square sheet, sprinkled with sand and shaken at its centre. Press one of the sheet's own frequencies. The shaking builds up, the sand is thrown off the parts that move, and it settles on the lines that stay still. Each frequency draws a different figure. Between those frequencies the sheet responds more weakly and the figure blurs. Ernst Chladni published drawings of figures like these in 1787, made with a metal plate and a violin bow, and instrument makers still use his method today.

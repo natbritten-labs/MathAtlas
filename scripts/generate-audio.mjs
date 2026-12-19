@@ -1313,6 +1313,15 @@ const PRONUNCIATIONS = [
   ['\\bquasicrystals\\b', 'KWAY-zy-crystals'],
   ['\\bEin Stein\\b', 'Ine Shtine'],
 
+  // Yang–Mills and the Mass Gap
+  ['\\bYakir\\b', 'yah-KEER'],
+  ['\\bEhrenberg\\b', 'AIR-en-berg'],
+  ['\\bSiday\\b', 'SY-day'],
+  ['\\bOsterwalder\\b', 'OH-ster-vahl-der'],
+  ['\\bSchrader\\b', 'SHRAH-der'],
+  ['\\bJaffe\\b', 'JAFF-ee'],
+  ['\\bfemtometres\\b', 'FEM-toh-mee-terz'],
+
   // Loop quantum gravity — names
   ['\\bAshtekar\\b', 'ASH-teh-kar'],
   ['\\bBarbero\\b', 'Bar-BEH-roh'],
@@ -1462,6 +1471,13 @@ const PRONUNCIATIONS = [
   ['\\bcycloid', 'SY-kloyd'],
   ['\\bcardioid', 'KAR-dee-oyd'],
   ['\\bAmsler\\b', 'AHM-sler'],
+  // ── Functions and Their Graphs ──
+  ['\\bal-Khwarizmi\\b', 'al-KHWAH-riz-mee'],
+  ['\\bKleiber\\b', 'KLY-ber'],
+  ['\\bNapier\\b', 'NAY-pee-er'],
+  ['\\bQuito\\b', 'KEE-toh'],
+  ['\\bPunta Arenas\\b', 'POON-tah ah-RAY-nahss'],
+
   // Linear Algebra
   ['\\bCholesky\\b', 'sho-LESS-kee'],
   ['\\bMauna Loa\\b', 'MOW-nuh LOH-uh'],
@@ -1513,6 +1529,12 @@ const PRONUNCIATIONS = [
   ['\\bTian\\b', 'Tyen'],
   ['\\bCao\\b', 'Tsao'],
   ['\\bZhu\\b', 'Joo'],
+  // Finance names
+  ['\\bPacioli\\b', 'pah-CHOH-lee'],
+  ['\\bBachelier\\b', 'bash-uh-LYAY'],
+  ['\\bScholes\\b', 'shohlz'],
+  ['\\bFama\\b', 'FAH-muh'],
+
   // Macroeconomics
   ['\\bVolcker', 'VOHL-ker'],
   ['\\bOkun', 'OH-kun'],
@@ -1572,6 +1594,22 @@ const PRONUNCIATIONS = [
   ['\\bMirimanoff\\b', 'mee-ree-MAH-noff'],
   ['\\bAbderrahmane\\b', 'ab-der-rah-MAHN'],
   ['\\bde Smit\\b', 'duh SMIT'],
+  // Navier–Stokes names and terms
+  ['\\bClaude-Louis Navier\\b', 'klohd loo-EE nav-YAY'],
+  ['\\bNavier Stokes\\b', 'nav-YAY Stokes'],
+  ['\\bLeray\\b', 'luh-RAY'],
+  ['\\bLadyzhenskaya\\b', 'lah-dih-ZHEN-skah-yah'],
+  ['\\bStrouhal\\b', 'STROO-hahl'],
+  ['\\bKármán\\b', 'KAR-mahn'],
+  ['\\bKraichnan\\b', 'KRAYK-nan'],
+  ['\\bMajda\\b', 'MY-dah'],
+  ['\\bCaffarelli\\b', 'kah-fah-RELL-ee'],
+  ['\\bNirenberg\\b', 'NEER-en-berg'],
+  ['\\bBrué\\b', 'broo-AY'],
+  ['\\bVicol\\b', 'VEE-kol'],
+  ['\\bLuo\\b', 'loo-oh'],
+  ['\\benstrophy\\b', 'EN-struh-fee'],
+
   // Twin Primes
   ['\\bPolignac\\b', 'poh-lee-NYAK'],
   ['\\bBrun\\b', 'Broon'],
@@ -1735,6 +1773,16 @@ const PRONUNCIATIONS = [
   ['\\bGabai\\b', 'gah-BYE'],
   ['\\bRiley\\b', 'RY-lee'],
   ['\\bWhitten\\b', 'WIT-en'],
+  // Waves and Optics: names
+  ['\\bHuygens\\b', 'HY-genz'],
+  ['\\bChristiaan\\b', 'KRIS-tee-ahn'],
+  ['\\bd\'Alembert(?= showed)', 'dah-lahm-BAIR'],
+  ['\\bHippolyte Fizeau\\b', 'ee-poh-LEET fee-ZOH'],
+  ['\\bFizeau\\b', 'fee-ZOH'],
+  ['\\bMalus\\b', 'mah-LOOS'],
+  ['\\bde Broglie\\b', 'duh BROY'],
+  ['\\bMach two\\b', 'Mock two'],
+
   // The Collatz Conjecture
   ['\\bLothar\\b', 'LOH-tar'],
   ['\\bThwaites\\b', 'THWAITS'],

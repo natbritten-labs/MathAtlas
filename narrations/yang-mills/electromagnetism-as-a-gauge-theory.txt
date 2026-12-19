@@ -1,0 +1,15 @@
+The simplest gauge theory of all uses nothing but angles. Its group is the circle, called U one, and the theory it gives is electromagnetism.
+
+The first demo is a strange experiment. A blue wave of electrons comes in from the left and meets a wall with two slits. Between the slits, sealed inside the wall, is an orange dot. That is a coil with a magnetic field inside it and none outside. The electrons never touch the field.
+
+Yet when you change the flux in the coil, the bright and dark bands on the screen slide sideways. At half a unit of flux, the centre goes dark. At exactly one unit, the pattern is back where it began.
+
+Yakir Aharonov and David Bohm explained this in 1959, and Werner Ehrenberg and Raymond Siday had noticed it ten years before. The two halves of the wave pass on opposite sides of the coil, and the connection turns their phases by different amounts. What matters is the total angle round the loop.
+
+In the second demo, every edge of a cube carries an angle. The bars show the flux out of each face. Push the edges about as much as you like. The total out of the box is zero, because each edge is shared by two faces that walk along it in opposite directions. That is why magnetic field lines never end. Two of Maxwell's four equations come free in this way.
+
+But an angle is only known up to a full turn. Choose wild angles, and the box can hold a magnetic charge. It is always a whole number.
+
+Paul Dirac found the reason in 1931. In the last demo, the phase round the yellow circle can be worked out from the orange cap above, or from the blue cap below. If the charge is a fraction, the two dials disagree, and the electron would need two phases at once. If the charge is whole, they point the same way.
+
+No magnetic charge has ever been seen. But if there is one, that would explain why electric charge comes in equal units.
