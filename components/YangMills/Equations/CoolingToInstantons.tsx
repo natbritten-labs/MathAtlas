@@ -8,7 +8,8 @@ import { C, diverging } from '../shared/palette';
 import { useSimulation } from '../shared/useSimulation';
 
 const SIZE = 8;
-const SWEEPS = 100;
+// Long enough for the noise to drain, and short enough that about half the runs still hold a lump.
+const SWEEPS = 60;
 
 function step(run: CoolingRun): boolean {
   advanceCooling(run, 256);
