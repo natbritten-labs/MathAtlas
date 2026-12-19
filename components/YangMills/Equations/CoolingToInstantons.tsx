@@ -39,7 +39,8 @@ export function CoolingToInstantons() {
   const action = run.action[run.action.length - 1] ?? NaN;
   const charge = run.charge[run.charge.length - 1] ?? NaN;
   const offset = bestSlice(run.density);
-  let peak = 1e-9;
+  // An instanton peaks at a density near 0.01 or more here, so that a field with nothing left is drawn dark.
+  let peak = 0.004;
   for (const q of run.density) peak = Math.max(peak, Math.abs(q));
 
   return (
@@ -81,7 +82,7 @@ export function CoolingToInstantons() {
         <div className="grid grid-cols-3 gap-4">
           <DemoStat value={run.sweeps} label="cooling sweeps" tone="blue" />
           <DemoStat value={Number.isFinite(action) ? action.toFixed(2) : '…'} label="action, in instantons" />
-          <DemoStat value={Number.isFinite(charge) ? charge.toFixed(2) : '…'} label="charge" tone="blue" />
+          <DemoStat value={Number.isFinite(charge) ? (Math.abs(charge) < 0.005 ? 0 : charge).toFixed(2) : '…'} label="charge" tone="blue" />
         </div>
         <DemoCallout>
           {warming || run.sweeps < 3 ? (

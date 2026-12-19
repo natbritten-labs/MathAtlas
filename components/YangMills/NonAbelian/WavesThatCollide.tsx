@@ -79,7 +79,7 @@ export function WavesThatCollide() {
         <div className="grid grid-cols-3 gap-4">
           <DemoStat value={`${((100 * sim.peak) / sim.energy).toFixed(1)}%`} label="most energy held in the interaction" />
           <DemoStat value={left < 0.0005 ? '0%' : `${(100 * left).toFixed(0)}%`} label="largest difference from passing through" tone={left < 0.0005 ? 'emerald' : 'rose'} />
-          <DemoStat value={`${drift >= 0 ? '+' : '−'}${Math.abs(100 * drift).toFixed(2)}%`} label="change in total energy (should be 0)" tone="emerald" />
+          <DemoStat value={Math.abs(drift) < 5e-5 ? '0.00%' : `${drift >= 0 ? '+' : '−'}${Math.abs(100 * drift).toFixed(2)}%`} label="change in total energy (should be 0)" tone="emerald" />
         </div>
         <DemoCallout>
           {colours === 'same' || g === 0 ? (

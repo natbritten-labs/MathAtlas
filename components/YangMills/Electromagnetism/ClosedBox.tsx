@@ -63,7 +63,7 @@ export function ClosedBox() {
                     <g key={f.name}>
                       <rect x={Math.min(mid, mid + s * v)} y={y} width={Math.abs(s * v)} height={20} fill={v < 0 ? C.matter : C.gauge} />
                       <text x={10} y={y + 14} fontSize={12} fill={C.text}>{f.name}</text>
-                      <text x={v < 0 ? mid + 6 : mid - 6} y={y + 14} fontSize={11} textAnchor={v < 0 ? 'start' : 'end'} fill={C.text}>{v.toFixed(2)}</text>
+                      <text x={v < 0 ? mid + 6 : mid - 6} y={y + 14} fontSize={11} textAnchor={v < 0 ? 'start' : 'end'} fill={C.text}>{(Math.abs(v) < 0.005 ? 0 : v).toFixed(2)}</text>
                     </g>
                   );
                 })}
@@ -105,7 +105,7 @@ export function ClosedBox() {
           {report.monopole !== 0 ? (
             <><strong>A magnetic monopole, of charge {report.monopole}.</strong> Flux is an angle, so it is only known up to whole turns. With angles this wild the turns need not cancel, and the box holds exactly {Math.abs(report.monopole)} {Math.abs(report.monopole) === 1 ? 'unit' : 'units'}, never a fraction.</>
           ) : spread < 1 ? (
-            <><strong>The total is zero, whatever you do.</strong> Each edge borders two faces and is walked once in each direction, so it cancels. This is the law that magnetic field lines never end.</>
+            <><strong>The total is zero, whichever edge you change.</strong> Each edge borders two faces and is walked once in each direction, so it cancels. This is the law that magnetic field lines never end.</>
           ) : (
             <><strong>Still zero.</strong> Keep pushing edges towards ±3 and sooner or later one face will wrap round past a half turn.</>
           )}
