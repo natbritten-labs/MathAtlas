@@ -1822,6 +1822,13 @@ const PRONUNCIATIONS = [
   ['\\bAriane\\b', 'ah-ree-AHN'],
   ['\\b4004\\b', 'forty oh four'],
   ['\\bPeirce\\b', 'purse'],
+
+  // Machine Learning names and terms
+  ['\\bHuber\\b', 'HYOO-ber'],
+  ['\\bYoav\\b', 'YO-av'],
+  ['\\bOmer Levy\\b', 'OH-mer LEH-vee'],
+  ['\\bReLU\\b', 'RAY-loo'],
+  ['\\bPPMI\\b', 'P P M I'],
 ];
 
 // JavaScript's \b only knows ASCII letters, so '\\bPoincaré\\b' never matched ("é" counts as a

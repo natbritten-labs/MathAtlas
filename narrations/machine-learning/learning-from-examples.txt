@@ -1,0 +1,9 @@
+Nobody wrote down the rules a spam filter follows, or a speech recogniser, or a chatbot. Someone collected examples, chose a model with lots of adjustable numbers, and let a computer adjust the numbers until the model agreed with the examples. That's what learning means in machine learning, and the smallest case shows every piece of it.
+
+In the first demo there are some blue points and a green line. Drag the line's two big dots. Each rose square is one error, squared, and the loss is the average size of those squares. Try to make it as small as you can. Then press the button and let gradient descent do it. It nudges the slope and the intercept a little at a time, always in the direction that lowers the loss fastest, and it walks straight to the best line.
+
+So there are three ingredients. A model, which here is every possible line. A loss, which measures how wrong a particular line is. And an optimiser, which searches for a line with a small loss.
+
+But fitting the examples isn't really the goal. The goal is to predict new ones. In the second demo, raise the degree of the polynomial. The curve gets more flexible, and the training error, on the blue points, keeps falling. Now look at the hollow rose rings. Those are examples the model never saw. Past a certain degree the curve starts chasing the noise, and its error on the new points shoots up. That's overfitting. Too simple a model has the opposite problem, and misses the pattern entirely.
+
+The last demo shows what more data buys. With only a few examples, the training error and the test error are far apart. As the examples pile up, the two curves come together, down towards the amber line, which is the noise that no model can predict. A more flexible model needs more data to pin it down, but given enough, it can learn more.
