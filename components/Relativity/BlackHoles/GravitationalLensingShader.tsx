@@ -4,6 +4,7 @@ import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { FULLSCREEN_QUAD_VERTEX } from '@/lib/relativity/shaders/vertex';
 import { GRAVITATIONAL_LENSING_FRAGMENT } from '@/lib/relativity/shaders/gravitational-lensing';
 import { ActionButton, RangeInput } from '@/components/shared/DemoControls';
+import { useTouchAsMouse } from '@/hooks/useTouchDrag';
 
 export function GravitationalLensingShader() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -147,36 +148,9 @@ export function GravitationalLensingShader() {
     }
   };
 
+  useTouchAsMouse(canvasRef, { held: () => isDragging });
+
   const handleMouseUp = () => {
-    setIsDragging(false);
-  };
-
-  // Touch handlers
-  const updateBHPositionTouch = (touch: React.Touch) => {
-    const rect = canvasRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    const x = (touch.clientX - rect.left) / rect.width;
-    const y = 1 - (touch.clientY - rect.top) / rect.height;
-    setBhPos([
-      Math.max(0.05, Math.min(0.95, x)),
-      Math.max(0.05, Math.min(0.95, y)),
-    ]);
-  };
-
-  const handleTouchStart = (e: React.TouchEvent) => {
-    e.preventDefault();
-    setIsDragging(true);
-    updateBHPositionTouch(e.touches[0]);
-  };
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    e.preventDefault();
-    if (isDragging) {
-      updateBHPositionTouch(e.touches[0]);
-    }
-  };
-
-  const handleTouchEnd = () => {
     setIsDragging(false);
   };
 
@@ -190,9 +164,6 @@ export function GravitationalLensingShader() {
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
         onMouseLeave={handleMouseUp}
-        onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
         className="w-full cursor-grab active:cursor-grabbing"
         style={{ maxWidth: width }}
       />

@@ -14,6 +14,7 @@ import {
   drawDiskBoundary,
 } from '@/lib/hyperbolic-geometry/visualization';
 import { ActionButton, RangeInput } from '@/components/shared/DemoControls';
+import { useTouchAsMouse } from '@/hooks/useTouchDrag';
 
 const WIDTH = 600;
 const HEIGHT = 600;
@@ -319,6 +320,8 @@ export function CrossRatioInvariant() {
     },
     [dragIndex, getMouseDiskPoint, rotationAngle],
   );
+
+  useTouchAsMouse(canvasRef, { held: () => dragIndex !== null });
 
   const handleMouseUp = useCallback(() => {
     setDragIndex(null);

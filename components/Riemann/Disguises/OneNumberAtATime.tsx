@@ -420,7 +420,7 @@ export function OneNumberAtATime() {
       <div style={{ background: INK.background }} className="border-t">
         <canvas
           ref={plotRef}
-          className="h-[300px] w-full cursor-crosshair sm:h-[340px]"
+          className="h-[300px] w-full cursor-crosshair touch-pan-y touch-pinch-zoom sm:h-[340px]"
           role="img"
           aria-label={`The ratio of σ(n) to Robin’s bound against ln ln n, for the record-holders found by a scan up to ${grouped(scanned)} and for the first ${caCount} colossally abundant numbers`}
           onPointerDown={pickNearest}

@@ -3,6 +3,7 @@
 import React, { useState, useRef, useCallback } from 'react';
 import { RotateCcw } from 'lucide-react';
 import { ActionButton, ToggleButton } from '@/components/shared/DemoControls';
+import { useTouchAsMouse } from '@/hooks/useTouchDrag';
 
 interface StringNode {
   id: string;
@@ -124,6 +125,8 @@ export function StringDiagramBuilder() {
       n.id === dragging ? { ...n, x: pos.x, y: pos.y } : n
     ));
   };
+
+  useTouchAsMouse(svgRef, { held: () => dragging !== null });
 
   const handleMouseUp = () => setDragging(null);
 

@@ -15,6 +15,7 @@ import {
   drawGeodesicOnCanvas,
 } from '@/lib/hyperbolic-geometry/visualization';
 import type { PoincareDiskPoint } from '@/lib/hyperbolic-geometry/types';
+import { useTouchAsMouse } from '@/hooks/useTouchDrag';
 
 /**
  * TriangleAngleSumDemo -- Poincare disk demo where users drag 3 vertices
@@ -367,68 +368,9 @@ export function TriangleAngleSumDemo() {
     [dragging, getMouseDiskPoint, clampToDisk]
   );
 
+  useTouchAsMouse(canvasRef, { held: () => dragging !== null });
+
   const handleMouseUp = useCallback(() => {
-    setDragging(null);
-  }, []);
-
-  // Touch interaction
-  const getTouchDiskPoint = useCallback(
-    (touch: React.Touch): PoincareDiskPoint | null => {
-      const canvas = canvasRef.current;
-      if (!canvas) return null;
-      const rect = canvas.getBoundingClientRect();
-      const scaleX = WIDTH / rect.width;
-      const scaleY = HEIGHT / rect.height;
-      const mx = (touch.clientX - rect.left) * scaleX;
-      const my = (touch.clientY - rect.top) * scaleY;
-      return canvasToDisk(mx, my, DISK_CX, DISK_CY, DISK_R);
-    },
-    []
-  );
-
-  const handleTouchStart = useCallback(
-    (e: React.TouchEvent) => {
-      e.preventDefault();
-      const p = getTouchDiskPoint(e.touches[0]);
-      if (!p) return;
-
-      let closest = -1;
-      let minDist = Infinity;
-      vertices.forEach((v, i) => {
-        const dx = p.x - v.x;
-        const dy = p.y - v.y;
-        const d = Math.sqrt(dx * dx + dy * dy);
-        if (d < minDist && d < 0.2) {
-          minDist = d;
-          closest = i;
-        }
-      });
-
-      if (closest >= 0) {
-        setDragging(closest);
-      }
-    },
-    [vertices, getTouchDiskPoint]
-  );
-
-  const handleTouchMove = useCallback(
-    (e: React.TouchEvent) => {
-      e.preventDefault();
-      if (dragging === null) return;
-      const p = getTouchDiskPoint(e.touches[0]);
-      if (!p) return;
-
-      const clamped = clampToDisk(p);
-      setVertices((prev) => {
-        const next = [...prev] as [PoincareDiskPoint, PoincareDiskPoint, PoincareDiskPoint];
-        next[dragging] = clamped;
-        return next;
-      });
-    },
-    [dragging, getTouchDiskPoint, clampToDisk]
-  );
-
-  const handleTouchEnd = useCallback(() => {
     setDragging(null);
   }, []);
 
@@ -444,9 +386,6 @@ export function TriangleAngleSumDemo() {
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
         onMouseLeave={handleMouseUp}
-        onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
       />
 
       <div className="p-4 border-t border-gray-700 space-y-3">

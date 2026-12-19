@@ -14,6 +14,7 @@ import {
 } from '@/lib/hyperbolic-geometry';
 import type { PoincareDiskPoint, PoincareDiskGeodesic } from '@/lib/hyperbolic-geometry';
 import { ActionButton } from '@/components/shared/DemoControls';
+import { useTouchAsMouse, type ClientPoint } from '@/hooks/useTouchDrag';
 
 type OperationType = 'geodesic' | 'circle' | 'midpoint' | 'perpendicular-bisector';
 
@@ -265,7 +266,7 @@ export function HyperbolicCompassAndRuler() {
   }, [draw]);
 
   const getCanvasPoint = useCallback(
-    (e: React.MouseEvent<HTMLCanvasElement>): PoincareDiskPoint | null => {
+    (e: ClientPoint): PoincareDiskPoint | null => {
       const canvas = canvasRef.current;
       if (!canvas) return null;
       const rect = canvas.getBoundingClientRect();
@@ -370,6 +371,8 @@ export function HyperbolicCompassAndRuler() {
     },
     [isDraggingCircle, pendingPoints, getCanvasPoint]
   );
+
+  useTouchAsMouse(canvasRef, { grabs: (at) => operation === 'circle' && getCanvasPoint(at) !== null });
 
   const handleMouseUp = useCallback(() => {
     if (isDraggingCircle && pendingPoints.length === 1 && circlePreviewRadius !== null) {

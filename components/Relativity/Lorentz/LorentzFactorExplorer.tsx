@@ -3,6 +3,7 @@
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { gamma } from '@/lib/relativity/constants';
 import { ActionButton } from '@/components/shared/DemoControls';
+import { useTouchAsMouse } from '@/hooks/useTouchDrag';
 
 const WIDTH = 700;
 const HEIGHT = 450;
@@ -315,6 +316,8 @@ export function LorentzFactorExplorer() {
     },
     [getCanvasBeta],
   );
+
+  useTouchAsMouse(canvasRef, { sideways: true });
 
   const handleMouseUp = useCallback(() => {
     isDragging.current = false;

@@ -294,7 +294,7 @@ export function TheZeroCountingFormula() {
       <div style={{ background: INK.background }}>
         <canvas
           ref={stairRef}
-          className="h-[270px] w-full cursor-crosshair"
+          className="h-[270px] w-full cursor-crosshair touch-pan-y touch-pinch-zoom"
           role="img"
           aria-label={`The staircase of zeros found between heights ${start} and ${end} against the smooth count. At height ${fixed(T, 2)} the smooth count is ${fixed(reading.smooth, 3)}.`}
           onPointerDown={pick}
@@ -302,7 +302,7 @@ export function TheZeroCountingFormula() {
         />
         <canvas
           ref={sRef}
-          className="h-[230px] w-full cursor-crosshair"
+          className="h-[230px] w-full cursor-crosshair touch-pan-y touch-pinch-zoom"
           role="img"
           aria-label={`S of T between heights ${start} and ${end}: a sawtooth from the count of zeros, with dots computed directly from the argument of zeta lying on it.`}
           onPointerDown={pick}

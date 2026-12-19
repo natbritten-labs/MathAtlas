@@ -465,7 +465,7 @@ export function LeastSquares() {
         />
         <canvas
           ref={bowlRef}
-          className="block w-full cursor-crosshair border-t border-white/5 lg:w-[340px] lg:border-l lg:border-t-0"
+          className="block w-full cursor-crosshair touch-pinch-zoom border-t border-white/5 lg:w-[340px] lg:border-l lg:border-t-0"
           style={{ height: BOWL_HEIGHT }}
           aria-label="A map of the total for every possible line, by slope and intercept, with a dot for the current line. The map is a single valley with one lowest point"
           onPointerDown={onBowl}

@@ -2,6 +2,7 @@
 
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { fillMathText } from '@/lib/math-text';
+import { useTouchAsMouse } from '@/hooks/useTouchDrag';
 
 /**
  * Tangent Space at Identity — show SO(3) as a 2D-projected ball with a
@@ -69,6 +70,8 @@ export function TangentSpaceAtIdentity() {
       i === dragging ? { ...v, angle, mag: Math.max(0.05, mag) } : v
     ));
   }, [dragging, getCanvasPos]);
+
+  useTouchAsMouse(canvasRef, { held: () => dragging !== null });
 
   const handleMouseUp = useCallback(() => setDragging(null), []);
 
