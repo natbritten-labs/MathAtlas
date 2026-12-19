@@ -139,7 +139,7 @@ export default function YardSalePage() {
           <p>
             See also: <ModuleLink href="/probability/random-walks">Random Walks</ModuleLink> and the{' '}
             <ModuleLink href="/probability/law-of-large-numbers">Law of Large Numbers</ModuleLink> in
-            the Probability module.
+            the Probability module, and <ModuleLink href="/finance/how-much-to-bet">How Much to Bet</ModuleLink> for the Kelly criterion.
           </p>
         </DeepDive>
       </section>

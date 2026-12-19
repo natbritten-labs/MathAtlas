@@ -70,7 +70,11 @@ export default function MacroeconomicsOverview() {
         <ModuleLink href="/statistics">
           Statistics
         </ModuleLink>{' '}
-        for the regression behind Okun’s law and the Phillips curve, and{' '}
+        for the regression behind Okun’s law and the Phillips curve,{' '}
+        <ModuleLink href="/finance">
+          Finance
+        </ModuleLink>{' '}
+        for what interest rates and inflation do to loans, bonds and savings, and{' '}
         <ModuleLink href="/supply-and-demand">
           Supply and Demand
         </ModuleLink>{' '}

@@ -3014,6 +3014,18 @@ export function SupplyAndDemandIcon({ className = '', size = 32 }: IconProps) {
   );
 }
 
+/** Finance: a coin, and the compounding curve it grows along */
+export function FinanceIcon({ className = '', size = 32 }: IconProps) {
+  return (
+    <Frame size={size} className={className}>
+      <path d="M 4 4 L 4 28 L 28 28" className="stroke-purple-700 dark:stroke-purple-200" strokeWidth="1.4" strokeLinecap="round" opacity="0.7" />
+      <path d="M 6.5 25.5 Q 21 24 27 5" className="stroke-purple-500 dark:stroke-purple-400" strokeWidth="2.4" strokeLinecap="round" />
+      <circle cx="12.5" cy="11.5" r="6" className="fill-amber-400/25 stroke-amber-400" strokeWidth="1.8" />
+      <path d="M 14.7 9.4 Q 12.5 7.9 10.9 9.2 Q 9.6 10.8 12.5 11.5 Q 15.4 12.2 14.1 13.9 Q 12.5 15.1 10.3 13.6 M 12.5 7.4 V 15.6" className="stroke-amber-400" strokeWidth="1.2" strokeLinecap="round" />
+    </Frame>
+  );
+}
+
 /** Consumer choice: a budget line touching the highest indifference curve */
 export function ConsumerChoiceIcon({ className = '', size = 32 }: IconProps) {
   return (
@@ -3273,6 +3285,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'theory-of-computation': TheoryOfComputationIcon,
   'supply-and-demand': SupplyAndDemandIcon,
   'consumer-choice': ConsumerChoiceIcon,
+  finance: FinanceIcon,
   'firms-and-markets': FirmsAndMarketsIcon,
   'emergent-economies': EmergentEconomiesIcon,
   'social-choice': SocialChoiceIcon,

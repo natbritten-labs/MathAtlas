@@ -111,6 +111,7 @@ const SISTER_MODULES: Partial<Record<ModuleId, Exclude<AtlasId, 'math'>>> = {
   'economic-geography': 'economics',
   'economic-growth': 'economics',
   'emergent-economies': 'economics',
+  finance: 'economics',
   'firms-and-markets': 'economics',
   'lemons-and-signals': 'economics',
   macroeconomics: 'economics',

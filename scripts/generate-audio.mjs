@@ -1523,6 +1523,12 @@ const PRONUNCIATIONS = [
   ['\\bTian\\b', 'Tyen'],
   ['\\bCao\\b', 'Tsao'],
   ['\\bZhu\\b', 'Joo'],
+  // Finance names
+  ['\\bPacioli\\b', 'pah-CHOH-lee'],
+  ['\\bBachelier\\b', 'bash-uh-LYAY'],
+  ['\\bScholes\\b', 'shohlz'],
+  ['\\bFama\\b', 'FAH-muh'],
+
   // Macroeconomics
   ['\\bVolcker', 'VOHL-ker'],
   ['\\bOkun', 'OH-kun'],

@@ -83,6 +83,7 @@ import { ECONOMIC_GROWTH_PAGES } from './economic-growth-config';
 import { BUBBLES_AND_PANICS_PAGES } from './bubbles-and-panics-config';
 import { LEMONS_AND_SIGNALS_PAGES } from './lemons-and-signals-config';
 import { CYCLES_AND_CHAOS_PAGES } from './cycles-and-chaos-config';
+import { FINANCE_PAGES } from './finance-config';
 import { MACROECONOMICS_PAGES } from './macroeconomics-config';
 import { ABC_PAGES } from './abc-conjecture-config';
 import { TWIN_PRIMES_PAGES } from './twin-primes-config';
@@ -673,6 +674,26 @@ export const MATH_MODULES = [
       'Interest parity, the carry trade and the impossible trinity',
     ],
     pages: MACROECONOMICS_PAGES,
+  },
+  {
+    id: 'finance',
+    title: 'Finance',
+    description: 'What is money tomorrow worth today, and what is risk worth? Compound interest, loans, real returns, bonds and the yield curve, stocks, diversification and beta, efficient markets, options and Black–Scholes, leverage and the Kelly criterion',
+    longDescription:
+      'Compound money until e appears, take a mortgage apart payment by payment, and follow a dollar through a century of inflation. Price a bond and balance it on its duration, play the US yield curve since 1990, '
+      + 'and see how much of a share’s value rests on growth decades away. Mix assets against the efficient frontier, test beta on real funds, rerun Shiller’s test of market prices, '
+      + 'copy an option with shares and a loan, hedge it day by day, borrow your way through 2008, and find the stake that grows money fastest.',
+    accentColor: 'purple',
+    features: [
+      'Loans and mortgages taken apart month by month, with overpayments and fees',
+      'The US Treasury yield curve month by month since 1990',
+      'Bond duration as a balance point, and a holding period that cancels a rate rise',
+      'Efficient frontiers built from real fund returns, with beta and the CAPM put to the test',
+      'Options copied on a binomial tree, priced by Black–Scholes and hedged in simulation',
+      'Real daily returns against a bell curve, and a margin account through 2008',
+      'The Kelly criterion, overbetting and the case against it',
+    ],
+    pages: FINANCE_PAGES,
   },
   {
     id: 'probability',

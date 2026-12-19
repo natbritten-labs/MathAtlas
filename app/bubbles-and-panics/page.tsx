@@ -31,7 +31,11 @@ export default function BubblesAndPanicsOverview() {
         <ModuleLink href="/game-theory">
           Game Theory
         </ModuleLink>{' '}
-        for the coordination games behind bank runs, and{' '}
+        for the coordination games behind bank runs,{' '}
+        <ModuleLink href="/finance">
+          Finance
+        </ModuleLink>{' '}
+        for how stocks are valued and how borrowing multiplies losses, and{' '}
         <ModuleLink href="/graph-theory">
           Graph Theory
         </ModuleLink>{' '}
