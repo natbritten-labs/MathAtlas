@@ -69,6 +69,7 @@ import { THERMO_PAGES } from './thermodynamics-config';
 import { GEOMETRY_PAGES } from './geometry-config';
 import { HODGE_PAGES } from './hodge-conjecture-config';
 import { BSD_PAGES } from './birch-swinnerton-dyer-config';
+import { NAVIER_STOKES_PAGES } from './navier-stokes-config';
 import { CRYPTOGRAPHY_PAGES } from './cryptography-config';
 import { POINCARE_PAGES } from './poincare-config';
 import { SUPPLY_AND_DEMAND_PAGES } from './supply-and-demand-config';
@@ -1652,6 +1653,25 @@ export const MATH_MODULES = [
       'A rational point built from a modular form, as Gross and Zagier did',
     ],
     pages: BSD_PAGES,
+  },
+  {
+    id: 'navier-stokes',
+    title: 'Navier\u2013Stokes Problem',
+    description: 'The Millennium problem about whether smooth fluid flows stay smooth for ever \u2014 the equations term by term, vorticity and stretching, energy, scaling and criticality, the 2D theorem, weak solutions, partial regularity, turbulence, Burgers, Euler singularities, Tao\u2019s averaged equations, non-uniqueness and where it stands',
+    longDescription:
+      'One of the seven Millennium Prize problems: can a smooth flow of an incompressible fluid in three dimensions develop a singularity in finite time? Stir a real Navier\u2013Stokes solver and switch its terms on and off, shed vortices behind a cylinder, '
+      + 'stretch a vortex tube, check the energy identity and the scaling symmetry on live flows, measure Ladyzhenskaya\u2019s inequality, build Leray\u2019s weak solutions from truncated flows, count the parabolic dimension of candidate singular sets, '
+      + 'measure the \u22125/3 law in a shell model, steepen Burgers waves into shocks, blow up one-dimensional Euler models, empty energy into infinitely many scales in finite time, and read a dated board of the 2026 blow-up claims.',
+    accentColor: 'violet',
+    features: [
+      'A pseudo-spectral Navier\u2013Stokes solver you stir, with each term switched on and off',
+      'Vortex shedding behind a cylinder, with the Strouhal number measured live',
+      'Energy, enstrophy and scaling checked to many digits on running flows',
+      'Shocks in Burgers\u2019 equation and blow-up in one-dimensional Euler models, against exact solutions',
+      'Kolmogorov\u2019s \u22125/3 law and a dyadic cascade that reaches infinitely small scales in finite time',
+      'From Leray (1934) through Caffarelli\u2013Kohn\u2013Nirenberg and Tao to the 2026 blow-up claims, with a dated status board',
+    ],
+    pages: NAVIER_STOKES_PAGES,
   },
   {
     id: 'cryptography',

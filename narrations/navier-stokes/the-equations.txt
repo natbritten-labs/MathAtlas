@@ -1,0 +1,9 @@
+The Navier Stokes equations are Newton's second law, force equals mass times acceleration, applied to a small parcel of fluid. Each term in them has a job. A good way to learn the job is to take the term away and see what goes wrong.
+
+In the first demo there are four switches. Advection says that the fluid carries its own motion along with it. Switch it off, and every swirl stays where it is and quietly fades. Viscosity is internal friction. Switch that off, and the energy stops draining away, while the pattern gets finer and finer. The outside force is your hand, or the wind.
+
+Pressure is the subtle one. With it on, the fluid never piles up anywhere, and the number measuring that sits at zero, to about sixteen decimal places. Turn the pressure off and look at the divergence view. Orange shows where fluid is spreading out, and blue shows where it is crowding together. Real water refuses to do that.
+
+The second demo takes the pressure's job apart. On the left is a motion that both spins and spreads. In the middle is what remains after the pressure has acted, which is only the spinning. On the right is the part that was removed. The energies of the two parts add up exactly, like the sides of a right-angled triangle.
+
+Finally, put a cylinder in a stream. One number decides what happens: the Reynolds number, which is speed times size divided by viscosity. At twenty, the wake behind the cylinder is calm and symmetric. At one hundred, it peels off vortices on alternate sides, orange, blue, orange, blue, in a pattern called a Kármán vortex street. The yellow dot is a probe, and the chart below it records the beat. The demo turns that beat into a single number, the Strouhal number, and you can compare it with a formula fitted to wind tunnel measurements in nineteen fifty-four.

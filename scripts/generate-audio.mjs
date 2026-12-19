@@ -1812,6 +1812,21 @@ const PRONUNCIATIONS = [
   ['\\bAriane\\b', 'ah-ree-AHN'],
   ['\\b4004\\b', 'forty oh four'],
   ['\\bPeirce\\b', 'purse'],
+  // Navier–Stokes names and terms
+  ['\\bClaude-Louis Navier\\b', 'klohd loo-EE nav-YAY'],
+  ['\\bNavier Stokes\\b', 'nav-YAY Stokes'],
+  ['\\bLeray\\b', 'luh-RAY'],
+  ['\\bLadyzhenskaya\\b', 'lah-dih-ZHEN-skah-yah'],
+  ['\\bStrouhal\\b', 'STROO-hahl'],
+  ['\\bKármán\\b', 'KAR-mahn'],
+  ['\\bKraichnan\\b', 'KRAYK-nan'],
+  ['\\bMajda\\b', 'MY-dah'],
+  ['\\bCaffarelli\\b', 'kah-fah-RELL-ee'],
+  ['\\bNirenberg\\b', 'NEER-en-berg'],
+  ['\\bBrué\\b', 'broo-AY'],
+  ['\\bVicol\\b', 'VEE-kol'],
+  ['\\bLuo\\b', 'loo-oh'],
+  ['\\benstrophy\\b', 'EN-struh-fee'],
 ];
 
 // JavaScript's \b only knows ASCII letters, so '\\bPoincaré\\b' never matched ("é" counts as a

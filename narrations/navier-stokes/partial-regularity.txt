@@ -1,0 +1,9 @@
+Suppose singularities in three-dimensional fluids do exist. How many could there be? Nobody can prove the answer is none. But in nineteen eighty-two, Luis Caffarelli, Robert Kohn and Louis Nirenberg proved that the answer is very few.
+
+To count them fairly, you need the right kind of box. When you shrink a flow to half its size, its clock runs four times as fast. So the boxes in the first demo are also a quarter as long in time each time their width is halved. Choose a shape for the singular set and count the boxes needed to cover it. A single point always needs one box, and it is allowed, shown in green. A point that lasts for a while needs four times as many boxes at every step. That makes it two-dimensional, and it is ruled out, shown in red. The theorem draws the line just below dimension one. A singularity can flash, but it cannot persist.
+
+The second demo is a warning light. Keep a running total of the largest vorticity anywhere in the flow. Beale, Kato and Majda proved that a smooth flow can only break down if that total becomes infinite. Choose a slow growth rate and the violet curve stops at the dashed line, so the breakdown was an illusion. Choose a faster one and the light stays on. You can also test a real flow, and a simple model that really does break down at time two.
+
+The last demo zooms in on one point. Take a small cylinder of space and time, add up the friction inside it, and divide by its radius. If the answer falls below a certain threshold as you zoom in, the flow is smooth there, with no need to check anything else.
+
+Every singular point has to fail that test at every size, and each failure uses up a little of the fluid's limited energy. There just isn't enough energy for many of them.

@@ -1,0 +1,11 @@
+Stir a cup of coffee and watch the swirl. The motion looks complicated, but the rules behind it fit on one line. Claude-Louis Navier wrote them down in eighteen twenty-two, and George Gabriel Stokes put them on a firm footing in eighteen forty-five. Engineers use them every day for weather, wings and blood flow. And yet a basic question about them is worth a million dollars.
+
+Suppose a fluid in three dimensions starts off moving smoothly. Does it stay smooth for ever? Or could it, after some finite time, develop a point where the velocity changes infinitely fast? Nobody has an accepted answer.
+
+The first demo is a real solver of the equations, running in your browser, for a flat, two-dimensional fluid. Drag across it and you push the fluid. Orange marks fluid spinning anticlockwise, and blue marks fluid spinning clockwise. Switch to dye and you can watch it fold and mix.
+
+The second demo shows what trouble would look like. The violet curve is measured on a running flow. The dashed pink curve is a very simple equation that does break down: the bigger it gets, the faster it grows, and it reaches infinity at a definite moment. In two dimensions, mathematicians have proved that the fluid never does this. In three dimensions, a spinning tube of fluid can be stretched and made to spin faster, and that changes everything.
+
+The last demo lets you read the official question. Charles Fefferman wrote it for the Clay Mathematics Institute in the year two thousand, and it has four versions. You can prove that smooth flows always last, or that some flow breaks down, and you can work in all of space or in a box that wraps round on itself. One detail matters a great deal. The breakdown versions let you push the fluid with a smooth outside force.
+
+In twenty twenty-six two separate groups announced that they had found a breakdown, one with a force and one without. As of December twenty twenty-six, neither proof had been accepted by referees. So for now, treat the question as open.
