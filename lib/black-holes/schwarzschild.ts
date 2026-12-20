@@ -282,8 +282,8 @@ export function closestApproach(b: number): number | null {
   return u0 === null ? null : 1 / u0;
 }
 
-// 64-point Gauss–Legendre on [0, 1], built once.
-const GL = gaussLegendre(64);
+/** 64-point Gauss–Legendre nodes and weights on [0, 1], built once. */
+export const GL = gaussLegendre(64);
 
 function gaussLegendre(n: number): { x: number[]; w: number[] } {
   const x: number[] = [];

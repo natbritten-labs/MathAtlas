@@ -63,7 +63,7 @@ export function DisruptionDemo() {
         <OptionGroup aria-label="Star" options={STARS.map((s) => ({ value: s.value, label: s.label }))} value={starId} onValueChange={setStarId} />
         <LabeledSlider label="Mass of the hole" value={logM} displayValue={`${sci(10 ** logM)} M☉`} min={2} max={10} step={0.01} onValueChange={setLogM} />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <DemoStat value={formatLength(rt)} label="tidal radius R*(M/m*)^{1/3}" tone="amber" />
+          <DemoStat value={formatLength(rt)} label="tidal radius R*(M/m*)¹ᐟ³" tone="amber" />
           <DemoStat value={formatLength(rs)} label="horizon 2GM/c²" />
           <DemoStat value={trim(rt / rs)} label="tidal radius ÷ horizon" tone="teal" />
           <DemoStat value={`${sci(MH / M_SUN)} M☉`} label="Hills mass for this star" tone="fuchsia" />

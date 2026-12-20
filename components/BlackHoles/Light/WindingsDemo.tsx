@@ -62,7 +62,7 @@ export function WindingsDemo() {
         <canvas ref={ref} className="h-[320px] w-full" role="img" aria-label={`A ray with b = √27 M times 1 plus 10 to the minus ${fmt(k, 1)} is bent by ${fmt(defl, 2)} radians, about ${fmt(loops, 2)} turns round the hole`} />
       </CanvasBox>
       <DemoControls>
-        <LabeledSlider label="How close to √27 M: k in b = √27 M (1 + 10^{−k})" aria-label="How close to the critical impact parameter" value={k} displayValue={fmt(k, 2)} min={0.3} max={K_MAX} step={0.01} onValueChange={setK} />
+        <LabeledSlider label="How close to √27 M: k in b = √27 M (1 + 10⁻ᵏ)" aria-label="How close to the critical impact parameter" value={k} displayValue={fmt(k, 2)} min={0.3} max={K_MAX} step={0.01} onValueChange={setK} />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <DemoStat value={`${fmt(defl, 3)} rad`} label="bending, exact" tone="amber" />
           <DemoStat value={`${fmt(strong, 3)} rad`} label="−ln(b/b_c − 1) − 0.400" tone="fuchsia" />

@@ -27,6 +27,9 @@ import { DisruptionDemo } from '@/components/BlackHoles/Tides/DisruptionDemo';
 import { ClockRatesDemo } from '@/components/BlackHoles/Time/ClockRatesDemo';
 import { TripDemo } from '@/components/BlackHoles/Time/TripDemo';
 import { MillerDemo } from '@/components/BlackHoles/Time/MillerDemo';
+import { LightConesDemo } from '@/components/BlackHoles/Inside/LightConesDemo';
+import { KruskalDemo } from '@/components/BlackHoles/Inside/KruskalDemo';
+import { LastMomentsDemo } from '@/components/BlackHoles/Inside/LastMomentsDemo';
 // @demo-imports
 
 /**
@@ -105,6 +108,7 @@ const DEMOS = {
   DiskViewDemo, RedshiftMapDemo, EfficiencyDemo,
   HorizonTideDemo, CloudFallDemo, DisruptionDemo,
   ClockRatesDemo, TripDemo, MillerDemo,
+  LightConesDemo, KruskalDemo, LastMomentsDemo,
   // @demo-list
 };
 

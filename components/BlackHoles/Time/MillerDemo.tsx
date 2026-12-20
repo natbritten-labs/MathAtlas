@@ -86,7 +86,7 @@ export function MillerDemo() {
           </Key>
         </Legend>
         <DemoNote>
-          dt/dτ = (r^{3/2} + a)/(r^{3/4} √(r^{3/2} − 3r^{1/2} + 2a)) for a prograde circular orbit, with the ISCO radius of Bardeen, Press and Teukolsky (1972). Near a = 1 the answer is limited by
+          dt/dτ = (r³ᐟ² + a)/(r³ᐟ⁴ √(r³ᐟ² − 3r¹ᐟ² + 2a)) for a prograde circular orbit, with the ISCO radius of Bardeen, Press and Teukolsky (1972). Near a = 1 the answer is limited by
           the precision of 64-bit numbers, which hold 1 − a only to a few digits at 10⁻¹⁴.
         </DemoNote>
       </DemoControls>
