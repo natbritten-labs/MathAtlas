@@ -18,6 +18,9 @@ import { WindingsDemo } from '@/components/BlackHoles/Light/WindingsDemo';
 import { ViewDemo } from '@/components/BlackHoles/View/ViewDemo';
 import { RingAnglesDemo } from '@/components/BlackHoles/View/RingAnglesDemo';
 import { GpuCpuDemo } from '@/components/BlackHoles/View/GpuCpuDemo';
+import { DiskViewDemo } from '@/components/BlackHoles/Disk/DiskViewDemo';
+import { RedshiftMapDemo } from '@/components/BlackHoles/Disk/RedshiftMapDemo';
+import { EfficiencyDemo } from '@/components/BlackHoles/Disk/EfficiencyDemo';
 // @demo-imports
 
 /**
@@ -93,6 +96,7 @@ const DEMOS = {
   PotentialDemo, PrecessionDemo, IscoDemo,
   RayFanDemo, DeflectionDemo, WindingsDemo,
   ViewDemo, RingAnglesDemo, GpuCpuDemo,
+  DiskViewDemo, RedshiftMapDemo, EfficiencyDemo,
   // @demo-list
 };
 

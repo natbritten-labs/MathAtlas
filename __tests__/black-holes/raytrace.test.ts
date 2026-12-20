@@ -15,6 +15,7 @@ import {
 import {
   DEFAULT_SHADE,
   compareImages,
+  redshiftMap,
   RAY_MAX_STEPS,
   RAY_STEP,
   cameraFrame,
@@ -247,5 +248,48 @@ describe('comparing two traced images', () => {
     expect(c.meanDiff).toBeCloseTo(42 / 6, 12);
     expect(c.visible).toBe(0.5);
     expect(compareImages(a, a)).toEqual({ maxDiff: 0, meanDiff: 0, visible: 0 });
+  });
+});
+
+describe('the redshift map of a disk', () => {
+  const view = (incDeg: number) => ({ r: 100, inclination: (incDeg * Math.PI) / 180, azimuth: 0, yaw: 0, pitch: 0, fov: (18 * Math.PI) / 180 });
+  const disk = { on: true, rIn: 6, rOut: 20 };
+
+  it('is blue on the left (approaching) and red on the right when seen nearly edge on', () => {
+    const W = 64;
+    const H = 40;
+    const { g } = redshiftMap(view(75), disk, W, H);
+    let left = 0;
+    let right = 0;
+    let nl = 0;
+    let nr = 0;
+    for (let y = 0; y < H; y++)
+      for (let x = 0; x < W; x++) {
+        const v = g[y * W + x];
+        if (!Number.isFinite(v)) continue;
+        if (x < W / 2) {
+          left += v;
+          nl++;
+        } else {
+          right += v;
+          nr++;
+        }
+      }
+    expect(nl).toBeGreaterThan(100);
+    expect(left / nl).toBeGreaterThan(1);
+    expect(right / nr).toBeLessThan(0.85);
+  });
+
+  it('seen face on, matches the pure gravitational and time-dilation shift √(1 − 3M/r) / √(1 − 2M/r_obs)', () => {
+    const W = 41;
+    const H = 41;
+    const { g, r } = redshiftMap({ ...view(0.5), fov: (30 * Math.PI) / 180 }, disk, W, H);
+    let checked = 0;
+    for (let k = 0; k < W * H; k++) {
+      if (!Number.isFinite(g[k])) continue;
+      expect(g[k]).toBeCloseTo(Math.sqrt(1 - 3 / r[k]) / Math.sqrt(1 - 2 / 100), 1);
+      checked++;
+    }
+    expect(checked).toBeGreaterThan(200);
   });
 });

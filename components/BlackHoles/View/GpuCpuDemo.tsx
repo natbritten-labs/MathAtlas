@@ -18,7 +18,7 @@ const H = 100;
 const BUDGET_MS = 10;
 
 export function GpuCpuDemo() {
-  const [state, setState] = useState<ViewerState>({ r: 30, inclinationDeg: 80, yawDeg: 0, pitchDeg: 0, fovDeg: 45, disk: true, beaming: true, sky: 'grid' });
+  const [state, setState] = useState<ViewerState>({ r: 30, inclinationDeg: 80, yawDeg: 0, pitchDeg: 0, fovDeg: 45, disk: true, beaming: true, sky: 'grid', peakT: 4500 });
   const [gpuOk, setGpuOk] = useState<boolean | null>(null);
   const [result, setResult] = useState<Comparison | null>(null);
   const [tick, redraw] = useRedraw();

@@ -43,9 +43,13 @@ export interface ViewerState {
   disk: boolean;
   beaming: boolean;
   sky: SkyMode;
+  /** Temperature of the disk's hottest ring, kelvin. */
+  peakT: number;
 }
 
 export const MIN_DISTANCE = 2.5;
+/** Exposure for the viewer: low enough that the beamed side of the disk does not saturate. */
+const VIEW_EXPOSURE = 0.5;
 export const MAX_DISTANCE = 200;
 
 const DEFAULT_STATE: ViewerState = {
@@ -382,6 +386,17 @@ export function BlackHoleViewer({
             max={90}
             step={1}
             onValueChange={(v) => update({ inclinationDeg: v })}
+          />
+        )}
+        {state.disk && diskControls && (
+          <LabeledSlider
+            label="Temperature of the hottest ring"
+            value={state.peakT}
+            displayValue={`${fmt(state.peakT, 0)} K`}
+            min={2500}
+            max={20000}
+            step={100}
+            onValueChange={(v) => update({ peakT: v })}
           />
         )}
         <div className="flex flex-wrap items-center gap-2">

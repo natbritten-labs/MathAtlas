@@ -57,7 +57,7 @@ export const BLACK_HOLES_PAGES: LessonInfo[] = [
     title: 'Accretion Disks',
     shortTitle: 'Accretion Disks',
     description:
-      'Glowing gas down to the innermost stable orbit, seen through the ray tracer with its redshift and beaming computed from the gas’s motion, and why accretion releases ten times more energy than fusion',
+      'Glowing gas down to the innermost stable orbit, seen through the ray tracer with its redshift and beaming computed from the gas’s motion, and why accretion releases far more energy than fusion',
     demoCount: 3,
   },
   {

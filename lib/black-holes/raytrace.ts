@@ -322,3 +322,22 @@ export function compareImages(a: ArrayLike<number>, b: ArrayLike<number>): Compa
   }
   return { maxDiff: max, meanDiff: sum / (3 * n || 1), visible: visible / (n || 1) };
 }
+
+/**
+ * For each pixel of a w × h view, the redshift factor g of the disk gas seen there (NaN where the
+ * ray misses the disk) and the radius it left from. Row 0 is the top.
+ */
+export function redshiftMap(cam: CameraSettings, disk: DiskSettings, w: number, h: number): { g: Float32Array; r: Float32Array } {
+  const frame = cameraFrame(cam);
+  const g = new Float32Array(w * h).fill(NaN);
+  const r = new Float32Array(w * h).fill(NaN);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const o = traceRay(frame.pos, pixelDirection(frame, x, y, w, h), disk);
+      if (o.kind !== 'disk') continue;
+      g[y * w + x] = diskRedshift(o.r, o.lambda, cam.r);
+      r[y * w + x] = o.r;
+    }
+  }
+  return { g, r };
+}
