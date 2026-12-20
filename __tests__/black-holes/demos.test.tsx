@@ -39,6 +39,9 @@ import { CollapseDemo } from '@/components/BlackHoles/Form/CollapseDemo';
 import { S2FitDemo } from '@/components/BlackHoles/Finding/S2FitDemo';
 import { KeplerLawDemo } from '@/components/BlackHoles/Finding/KeplerLawDemo';
 import { WobbleDemo } from '@/components/BlackHoles/Finding/WobbleDemo';
+import { CoverageDemo } from '@/components/BlackHoles/EHT/CoverageDemo';
+import { ReconstructDemo } from '@/components/BlackHoles/EHT/ReconstructDemo';
+import { RingSizeDemo } from '@/components/BlackHoles/EHT/RingSizeDemo';
 // @demo-imports
 
 /**
@@ -121,6 +124,7 @@ const DEMOS = {
   SpinRadiiDemo, PenroseProcessDemo, KerrShadowDemo,
   WhiteDwarfDemo, NeutronStarDemo, CollapseDemo,
   S2FitDemo, KeplerLawDemo, WobbleDemo,
+  CoverageDemo, ReconstructDemo, RingSizeDemo,
   // @demo-list
 };
 

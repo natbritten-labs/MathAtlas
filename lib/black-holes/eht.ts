@@ -14,6 +14,8 @@
  *   v = (−sin δ cos H Bx + sin δ sin H By + cos δ Bz)/λ.
  */
 
+import { redshiftMap } from './raytrace';
+
 export interface Station {
   id: string;
   name: string;
@@ -387,4 +389,20 @@ export function ringDiameter(img: SkyImage): number {
 /** Angular size GM/(c²D) of one mass unit, radians, for a mass in M☉ at distance D in parsecs. */
 export function massAngle(massSolar: number, distancePc: number): number {
   return (massSolar * 1476.6250385) / (distancePc * 3.0856775814913673e16);
+}
+
+/**
+ * A test image for reconstruction, made by the ray tracer: a thin sheet of glowing gas on circular
+ * orbits reaching in to the photon orbit at 3M of a non-spinning hole (a simple model; real gas
+ * inside 6M spirals in), seen at `inclinationDeg` from its axis, emitting as r⁻³ and observed with
+ * brightness g⁴ times that. Like the gas round M87*, it is brightest near the shadow's edge. The image spans `widthM` mass units on n × n pixels; its field
+ * of view in radians is widthM times the angle of one mass unit, `unitAngle`.
+ */
+export function raytracedTruth(n: number, widthM: number, unitAngle: number, inclinationDeg: number): SkyImage {
+  const camR = 200;
+  const cam = { r: camR, inclination: inclinationDeg * DEG, azimuth: 0, yaw: 0, pitch: 0, fov: 2 * Math.atan(widthM / (2 * camR)) };
+  const { g, r } = redshiftMap(cam, { on: true, rIn: 3.02, rOut: 30 }, n, n);
+  const img: SkyImage = { n, fov: widthM * unitAngle, pixels: new Float64Array(n * n) };
+  for (let q = 0; q < n * n; q++) img.pixels[q] = Number.isFinite(g[q]) && Number.isFinite(r[q]) ? g[q] ** 4 / r[q] ** 3 : 0;
+  return normalise(img);
 }

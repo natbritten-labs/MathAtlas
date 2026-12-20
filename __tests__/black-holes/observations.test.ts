@@ -11,6 +11,7 @@ import {
   makeImage,
   makeKernel,
   massAngle,
+  raytracedTruth,
   normalise,
   reconstructStep,
   ringDiameter,
@@ -20,6 +21,7 @@ import {
   uvCoverage,
   visibilities,
 } from '@/lib/black-holes/eht';
+import { EHT_RINGS } from '@/lib/black-holes/data/eht-rings';
 import { S2_ASTROMETRY, S2_PUBLISHED, S2_RADIAL_VELOCITY } from '@/lib/black-holes/data/s2';
 import { KNOWN_BLACK_HOLES, GW_CATALOGUES } from '@/lib/black-holes/data/catalogue';
 import { chiSquared, eccentricAnomaly, fitOrbit, keplerMass, keplerPeriod, pericentre, skyPosition, type OrbitElements } from '@/lib/black-holes/kepler';
@@ -29,6 +31,26 @@ import { entanglementEntropy, hawkingCurve, hermitianEigenvalues, pageCurve, pag
 import { M_SUN } from '@/lib/black-holes/units';
 
 describe('Event Horizon Telescope', () => {
+  it('a ray-traced disk has a dark centre and a ring a little larger than the shadow', () => {
+    const unit = massAngle(6.5e9, 16.8e6);
+    const img = raytracedTruth(32, 32, unit, 17);
+    expect(img.pixels.reduce((a, b) => a + b, 0)).toBeCloseTo(1, 10);
+    // Centre dark, ring bright.
+    const c = img.pixels[16 * 32 + 16];
+    expect(c).toBe(0);
+    const dM = ringDiameter(img) / unit;
+    expect(dM).toBeGreaterThan(2 * Math.sqrt(27));
+    expect(dM).toBeLessThan(14);
+  });
+
+  it('Sgr A*’s measured ring matches its mass from stellar orbits; M87*’s ring implies its EHT mass', () => {
+    const [m87, sgr] = EHT_RINGS;
+    const shadow = (b: (typeof EHT_RINGS)[number]) => (2 * Math.sqrt(27) * massAngle(b.mass, b.distancePc)) / MICROARCSEC;
+    // The bright ring sits close to the shadow edge: within about 10%.
+    expect(Math.abs(sgr.diameterMicroarcsec / shadow(sgr) - 1)).toBeLessThan(0.1);
+    expect(Math.abs(m87.diameterMicroarcsec / shadow(m87) - 1)).toBeLessThan(0.1);
+  });
+
   it('J₀ series is accurate and its first zero is at 2.4048', () => {
     expect(besselJ0(0)).toBe(1);
     expect(besselJ0(1)).toBeCloseTo(0.7651976865579666, 14);
