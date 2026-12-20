@@ -9,6 +9,9 @@ import { HorizonDensityDemo } from '@/components/BlackHoles/WhatIs/HorizonDensit
 import { TwoClocksDemo } from '@/components/BlackHoles/Falling/TwoClocksDemo';
 import { FrozenStarDemo } from '@/components/BlackHoles/Falling/FrozenStarDemo';
 import { SignalsDemo } from '@/components/BlackHoles/Falling/SignalsDemo';
+import { PotentialDemo } from '@/components/BlackHoles/Orbits/PotentialDemo';
+import { PrecessionDemo } from '@/components/BlackHoles/Orbits/PrecessionDemo';
+import { IscoDemo } from '@/components/BlackHoles/Orbits/IscoDemo';
 // @demo-imports
 
 /**
@@ -81,6 +84,7 @@ const frames = () => act(async () => void (await new Promise((r) => setTimeout(r
 const DEMOS = {
   DarkStarDemo, HorizonSizeDemo, HorizonDensityDemo,
   TwoClocksDemo, FrozenStarDemo, SignalsDemo,
+  PotentialDemo, PrecessionDemo, IscoDemo,
   // @demo-list
 };
 
