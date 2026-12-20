@@ -138,24 +138,91 @@ function solve(A: number[][], b: number[]): number[] | null {
   return x;
 }
 
+/**
+ * The stages of a fit. A plain fit is one Levenberg–Marquardt run on all eight elements ('all').
+ * Started far from the answer, that can settle in a false minimum (an orbit that lines up with the
+ * data one lap out of step, say), so a searching fit first scans a grid of periods and
+ * eccentricities ('scan'), then fits the timing ('timing'), scans the distance ('distance'), fits
+ * the shape ('shape') and finally everything ('all').
+ */
+type FitStage = 'scan' | 'timing' | 'distance' | 'shape' | 'all';
+
+const STAGE_FREE: Record<'timing' | 'shape' | 'all', readonly (keyof OrbitElements)[]> = {
+  timing: ['P', 'T'],
+  shape: ['P', 'T', 'e', 'a'],
+  all: KEYS,
+};
+const NEXT_STAGE: Record<FitStage, FitStage> = { scan: 'timing', timing: 'distance', distance: 'shape', shape: 'all', all: 'all' };
+
+/** The grid of the first stage, matching the ranges a reader can set. */
+export const SCAN = { P: [10, 22], e: [0.5, 0.97], R0: [5, 11] } as const;
+const SCAN_P_STEP = 0.1;
+const SCAN_E_STEP = 0.02;
+const SCAN_R0_STEP = 0.1;
+/** Periods scanned per call, so a demo can spread the scan over several frames. */
+const SCAN_ROWS_PER_STEP = 10;
+/** At most this many iterations in each least-squares stage before moving on. */
+const STAGE_ITERATIONS = 80;
+
 export interface FitState {
   el: OrbitElements;
   chi2: number;
   lambda: number;
   iterations: number;
   converged: boolean;
+  stage: FitStage;
+  /** Iterations, or scan rows, done in the current stage. */
+  stageSteps: number;
 }
 
-export function startFit(el: OrbitElements, obs: Observations): FitState {
-  return { el: { ...el }, chi2: chiSquared(el, obs), lambda: 1e-2, iterations: 0, converged: false };
+export function startFit(el: OrbitElements, obs: Observations, search = false): FitState {
+  return { el: { ...el }, chi2: chiSquared(el, obs), lambda: 1e-2, iterations: 0, converged: false, stage: search ? 'scan' : 'all', stageSteps: 0 };
+}
+
+function nextStage(state: FitState): FitState {
+  return { ...state, stage: NEXT_STAGE[state.stage], stageSteps: 0, lambda: 1e-2, converged: false };
+}
+
+/** Keep the best of `candidates` and the current elements. */
+function bestOf(state: FitState, candidates: OrbitElements[], obs: Observations): FitState {
+  let { el, chi2 } = state;
+  for (const c of candidates) {
+    const x = chiSquared(c, obs);
+    if (Number.isFinite(x) && x < chi2) {
+      chi2 = x;
+      el = c;
+    }
+  }
+  return { ...state, el, chi2 };
 }
 
 /**
- * One Levenberg–Marquardt iteration (numerical Jacobian). Call repeatedly; the state says when it
- * has converged. Split this way so a demo can fit a few iterations per animation frame.
+ * One step of the fit: a slice of a scan, or one Levenberg–Marquardt iteration (numerical
+ * Jacobian). Call repeatedly; the state says when it has converged. Split this way so a demo can
+ * fit a few steps per animation frame. `free` overrides the elements a least-squares stage varies.
  */
-export function fitStep(state: FitState, obs: Observations, free: readonly (keyof OrbitElements)[] = KEYS): FitState {
+export function fitStep(state: FitState, obs: Observations, free?: readonly (keyof OrbitElements)[]): FitState {
   if (state.converged) return state;
+  if (state.stage === 'scan') {
+    const candidates: OrbitElements[] = [];
+    const rows = Math.round((SCAN.P[1] - SCAN.P[0]) / SCAN_P_STEP) + 1;
+    for (let k = state.stageSteps; k < Math.min(rows, state.stageSteps + SCAN_ROWS_PER_STEP); k++) {
+      for (let e = SCAN.e[0]; e <= SCAN.e[1] + 1e-9; e += SCAN_E_STEP) candidates.push({ ...state.el, P: SCAN.P[0] + k * SCAN_P_STEP, e });
+    }
+    const next = bestOf({ ...state, stageSteps: state.stageSteps + SCAN_ROWS_PER_STEP, iterations: state.iterations + 1 }, candidates, obs);
+    return next.stageSteps >= rows ? nextStage(next) : next;
+  }
+  if (state.stage === 'distance') {
+    const candidates: OrbitElements[] = [];
+    for (let R0 = SCAN.R0[0]; R0 <= SCAN.R0[1] + 1e-9; R0 += SCAN_R0_STEP) candidates.push({ ...state.el, R0 });
+    return nextStage(bestOf({ ...state, iterations: state.iterations + 1 }, candidates, obs));
+  }
+  const next = lmStep(state, obs, free ?? STAGE_FREE[state.stage]);
+  if (state.stage !== 'all' && (next.converged || next.stageSteps >= STAGE_ITERATIONS)) return nextStage(next);
+  return next;
+}
+
+function lmStep(state: FitState, obs: Observations, free: readonly (keyof OrbitElements)[]): FitState {
   const el = state.el;
   const r0 = residuals(el, obs);
   const steps: Record<keyof OrbitElements, number> = { P: 1e-3, T: 1e-4, e: 1e-5, a: 1e-6, i: 1e-3, node: 1e-3, peri: 1e-3, R0: 1e-4 };
@@ -168,6 +235,7 @@ export function fitStep(state: FitState, obs: Observations, free: readonly (keyo
   const JTJ = Array.from({ length: n }, (_, a) => Array.from({ length: n }, (_, b) => J[a].reduce((s, v, j) => s + v * J[b][j], 0)));
   const JTr = J.map((row) => -row.reduce((s, v, j) => s + v * r0[j], 0));
   let lambda = state.lambda;
+  const stepped = { iterations: state.iterations + 1, stageSteps: state.stageSteps + 1 };
   for (let attempt = 0; attempt < 12; attempt++) {
     const A = JTJ.map((row, a) => row.map((v, b) => (a === b ? v * (1 + lambda) : v)));
     const delta = solve(A, JTr);
@@ -178,18 +246,18 @@ export function fitStep(state: FitState, obs: Observations, free: readonly (keyo
         const chi2 = chiSquared(next, obs);
         if (Number.isFinite(chi2) && chi2 < state.chi2) {
           const converged = state.chi2 - chi2 < 1e-6 * state.chi2;
-          return { el: next, chi2, lambda: Math.max(1e-9, lambda / 5), iterations: state.iterations + 1, converged };
+          return { ...state, ...stepped, el: next, chi2, lambda: Math.max(1e-9, lambda / 5), converged };
         }
       }
     }
     lambda *= 8;
   }
-  return { ...state, lambda, iterations: state.iterations + 1, converged: true };
+  return { ...state, ...stepped, lambda, converged: true };
 }
 
 /** Run the fit to convergence (or maxIterations). */
-export function fitOrbit(el: OrbitElements, obs: Observations, maxIterations = 200, free?: readonly (keyof OrbitElements)[]): FitState {
-  let s = startFit(el, obs);
+export function fitOrbit(el: OrbitElements, obs: Observations, maxIterations = 200, free?: readonly (keyof OrbitElements)[], search = false): FitState {
+  let s = startFit(el, obs, search);
   for (let k = 0; k < maxIterations && !s.converged; k++) s = fitStep(s, obs, free);
   return s;
 }

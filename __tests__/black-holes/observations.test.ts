@@ -24,7 +24,7 @@ import {
 import { EHT_RINGS } from '@/lib/black-holes/data/eht-rings';
 import { S2_ASTROMETRY, S2_PUBLISHED, S2_RADIAL_VELOCITY } from '@/lib/black-holes/data/s2';
 import { KNOWN_BLACK_HOLES, GW_CATALOGUES } from '@/lib/black-holes/data/catalogue';
-import { chiSquared, eccentricAnomaly, fitOrbit, keplerMass, keplerPeriod, pericentre, skyPosition, type OrbitElements } from '@/lib/black-holes/kepler';
+import { SCAN, chiSquared, eccentricAnomaly, fitOrbit, keplerMass, keplerPeriod, pericentre, skyPosition, type OrbitElements } from '@/lib/black-holes/kepler';
 import { chandrasekharMass, electronPressure, laneEmden, massRadiusCurve, neutronStar, osCollapse, whiteDwarf } from '@/lib/black-holes/collapse';
 import { WHITE_DWARFS } from '@/lib/black-holes/data/compact-stars';
 import { entanglementEntropy, hawkingCurve, hermitianEigenvalues, pageCurve, pageEntropy, randomState, rng } from '@/lib/black-holes/information';
@@ -179,6 +179,26 @@ describe('weighing Sgr A* with S2', () => {
     expect(fit.chi2).toBeLessThan(1e-3);
     expect(keplerMass(fit.el) / keplerMass(truth)).toBeCloseTo(1, 3);
     expect(fit.el.R0).toBeCloseTo(8, 2);
+  });
+
+  it('a searching fit reaches the S2 orbit from any slider setting', () => {
+    const dof = 2 * S2_ASTROMETRY.length + S2_RADIAL_VELOCITY.length - 8;
+    // The corners of the demo's sliders, and the false minima a plain fit fell into from them.
+    for (const P of [SCAN.P[0], 16, SCAN.P[1]]) {
+      for (const a of [0.08, 0.1, 0.16]) {
+        for (const e of [SCAN.e[0], 0.7, SCAN.e[1]]) {
+          for (const R0 of [SCAN.R0[0], SCAN.R0[1]]) {
+            const fit = fitOrbit({ ...published, P, a, e, R0 }, obs, 600, undefined, true);
+            expect(fit.chi2 / dof).toBeLessThan(1.5);
+            expect(keplerMass(fit.el) / 1e6).toBeGreaterThan(4.1);
+            expect(keplerMass(fit.el) / 1e6).toBeLessThan(4.45);
+          }
+        }
+      }
+    }
+    // A plain fit from the worst corner does not get there, which is why the search exists.
+    const plain = fitOrbit({ ...published, P: 10, a: 0.08, e: 0.5, R0: 8 }, obs, 600);
+    expect(plain.chi2 / dof).toBeGreaterThan(10);
   });
 
   it('the real S2 data give about 4.3 million solar masses at about 8.3 kpc', () => {

@@ -17,6 +17,8 @@ import { CanvasBox, INK, Key, Legend, disc, drawAxes, drawCurve, fmt, line, make
 const OBS = { astrometry: S2_ASTROMETRY, velocity: S2_RADIAL_VELOCITY };
 const SPAN_YEARS = Math.round(Math.max(S2_ASTROMETRY.at(-1)![0], S2_RADIAL_VELOCITY.at(-1)![0]) - S2_ASTROMETRY[0][0]);
 const DOF = 2 * S2_ASTROMETRY.length + S2_RADIAL_VELOCITY.length - 8;
+/** A searching fit needs about 150 steps from anywhere on the sliders; this is a safety cap. */
+const MAX_ITERATIONS = 600;
 const START: OrbitElements = {
   P: 14,
   T: S2_PUBLISHED.tPeri,
@@ -31,6 +33,7 @@ const START: OrbitElements = {
 export function S2FitDemo() {
   const [el, setEl] = useState<OrbitElements>(START);
   const [fitting, setFitting] = useState(false);
+  const [stalled, setStalled] = useState(false);
   const state = useRef<FitState | null>(null);
   const [tick, redraw] = useRedraw();
   const box = useRef<HTMLDivElement>(null);
@@ -40,11 +43,12 @@ export function S2FitDemo() {
 
   useSimLoop(
     () => {
-      if (!state.current) state.current = startFit(el, OBS);
+      if (!state.current) state.current = startFit(el, OBS, true);
       for (let k = 0; k < 2 && !state.current.converged; k++) state.current = fitStep(state.current, OBS);
       setEl(state.current.el);
-      if (state.current.converged || state.current.iterations > 300) {
+      if (state.current.converged || state.current.iterations > MAX_ITERATIONS) {
         setFitting(false);
+        setStalled(state.current.chi2 / DOF > 1.5);
         state.current = null;
       }
       redraw();
@@ -94,6 +98,7 @@ export function S2FitDemo() {
 
   const set = (k: keyof OrbitElements) => (v: number) => {
     setFitting(false);
+    setStalled(false);
     state.current = null;
     setEl((prev) => ({ ...prev, [k]: v }));
   };
@@ -111,12 +116,19 @@ export function S2FitDemo() {
       </div>
       <DemoControls>
         <div className="flex flex-wrap gap-2">
-          <ActionButton primary onClick={() => setFitting(!fitting)}>
+          <ActionButton
+            primary
+            onClick={() => {
+              setStalled(false);
+              setFitting(!fitting);
+            }}
+          >
             {fitting ? 'Stop' : 'Fit the orbit'}
           </ActionButton>
           <ActionButton
             onClick={() => {
               setFitting(false);
+              setStalled(false);
               state.current = null;
               setEl(START);
             }}
@@ -135,13 +147,23 @@ export function S2FitDemo() {
           <DemoStat value={`${trim(peri.speedKmS)} km/s`} label="speed there" />
         </div>
         <DemoCallout>
-          {reduced > 20 ? (
+          {stalled ? (
+            <>
+              The fit stopped short of a good orbit (χ² per point {fmt(reduced, 1)}): from this start it settled in a false minimum. Press “Start again”, or move the sliders closer to the
+              points, and fit again.
+            </>
+          ) : fitting && reduced > 1.5 ? (
+            <>
+              Fitting: first a quick search over periods and eccentricities, then the timing, the distance and the shape, then all eight elements together. The mass so far is {fmt(mass / 1e6, 2)}{' '}
+              million suns.
+            </>
+          ) : reduced > 20 ? (
             <>
               The teal orbit misses the rose points: χ² per point is {fmt(reduced, 0)}. Try shaping it by hand, then press “Fit the orbit” and watch the fit adjust all eight elements at once, including
               the distance, which the radial velocities pin down.
             </>
           ) : reduced > 1.5 ? (
-            <>Close. The fit is still improving the timing and orientation; the mass is {fmt(mass / 1e6, 2)} million suns so far.</>
+            <>Close, but the orbit still misses some points; press “Fit the orbit” to finish. The mass is {fmt(mass / 1e6, 2)} million suns so far.</>
           ) : (
             <>
               The orbit fits {SPAN_YEARS} years of observations. S2 circles a dark mass of {fmt(mass / 1e6, 2)} million suns at {fmt(el.R0, 2)} kpc, passing within {trim(peri.au)} au of it at{' '}
@@ -160,7 +182,7 @@ export function S2FitDemo() {
         </Legend>
         <DemoNote>
           Data: {S2_ASTROMETRY.length} positions and {S2_RADIAL_VELOCITY.length} radial velocities of S2 from ESO’s NTT and VLT and from Keck, Gillessen et al., ApJ 837, 30 (2017), via VizieR J/ApJ/837/30, with error floors of 0.5 mas and 10
-          km/s. The fit varies all eight elements by Levenberg–Marquardt, two steps per frame. Newtonian orbits only; S2’s tiny relativistic effects were measured later by GRAVITY in 2018 and 2020.
+          km/s. The fit scans a grid of periods and eccentricities, then varies the elements by Levenberg–Marquardt, two steps per frame. Newtonian orbits only; S2’s tiny relativistic effects were measured later by GRAVITY in 2018 and 2020.
         </DemoNote>
       </DemoControls>
     </DemoFrame>
