@@ -153,3 +153,158 @@ export function pageCurve(qubits: number, seed: number): number[] {
 export function hawkingCurve(qubits: number): number[] {
   return Array.from({ length: qubits + 1 }, (_, k) => k * Math.LN2);
 }
+
+/**
+ * Entanglement entropy (nats) of any set of qubits, for a pure state on `qubits` qubits. Qubit 0 is
+ * the most significant bit of the basis index, as in entanglementEntropy. The smaller of the set
+ * and its complement is diagonalised: for a pure state they have the same entropy.
+ */
+export function subsetEntropy(state: { re: Float64Array; im: Float64Array }, qubits: number, subset: readonly number[]): number {
+  const inSet = new Set(subset.filter((q) => q >= 0 && q < qubits));
+  if (inSet.size === 0 || inSet.size === qubits) return 0;
+  const keep = inSet.size <= qubits - inSet.size ? [...inSet].sort((a, b) => a - b) : Array.from({ length: qubits }, (_, q) => q).filter((q) => !inSet.has(q));
+  const rest = Array.from({ length: qubits }, (_, q) => q).filter((q) => !keep.includes(q));
+  const bit = (q: number) => 1 << (qubits - 1 - q);
+  const index = (a: number, b: number) => {
+    let x = 0;
+    keep.forEach((q, i) => {
+      if ((a >> (keep.length - 1 - i)) & 1) x |= bit(q);
+    });
+    rest.forEach((q, i) => {
+      if ((b >> (rest.length - 1 - i)) & 1) x |= bit(q);
+    });
+    return x;
+  };
+  const dK = 2 ** keep.length;
+  const dR = 2 ** rest.length;
+  const idx: number[][] = Array.from({ length: dK }, (_, a) => Array.from({ length: dR }, (_, b) => index(a, b)));
+  const A = Array.from({ length: dK }, () => new Array(dK).fill(0));
+  const B = Array.from({ length: dK }, () => new Array(dK).fill(0));
+  for (let i = 0; i < dK; i++) {
+    for (let j = i; j < dK; j++) {
+      let re = 0;
+      let im = 0;
+      for (let l = 0; l < dR; l++) {
+        const x = idx[i][l];
+        const y = idx[j][l];
+        re += state.re[x] * state.re[y] + state.im[x] * state.im[y];
+        im += state.im[x] * state.re[y] - state.re[x] * state.im[y];
+      }
+      A[i][j] = A[j][i] = re;
+      B[i][j] = im;
+      B[j][i] = -im;
+    }
+  }
+  let s = 0;
+  for (const p of hermitianEigenvalues(A, B)) if (p > 1e-15) s -= p * Math.log(p);
+  return s;
+}
+
+/** A Haar-random d × d unitary: Gram–Schmidt on the columns of a complex Gaussian matrix. Rows of [re, im]. */
+export function haarUnitary(d: number, rand: () => number): { re: number[][]; im: number[][] } {
+  const re = Array.from({ length: d }, () => Array.from({ length: d }, () => gaussian(rand)));
+  const im = Array.from({ length: d }, () => Array.from({ length: d }, () => gaussian(rand)));
+  for (let c = 0; c < d; c++) {
+    for (let p = 0; p < c; p++) {
+      // ⟨u_p, u_c⟩ = Σ conj(u_p) u_c
+      let dr = 0;
+      let di = 0;
+      for (let r = 0; r < d; r++) {
+        dr += re[r][p] * re[r][c] + im[r][p] * im[r][c];
+        di += re[r][p] * im[r][c] - im[r][p] * re[r][c];
+      }
+      for (let r = 0; r < d; r++) {
+        re[r][c] -= dr * re[r][p] - di * im[r][p];
+        im[r][c] -= dr * im[r][p] + di * re[r][p];
+      }
+    }
+    let n = 0;
+    for (let r = 0; r < d; r++) n += re[r][c] ** 2 + im[r][c] ** 2;
+    const s = 1 / Math.sqrt(n);
+    for (let r = 0; r < d; r++) {
+      re[r][c] *= s;
+      im[r][c] *= s;
+    }
+  }
+  return { re, im };
+}
+
+/**
+ * The Hayden–Preskill diary (Hayden and Preskill, JHEP 0709:120, 2007), as a computation on qubits.
+ *
+ * Qubit order: R (a reference that keeps a copy of the diary's information), E (the early
+ * radiation, `holeQubits` qubits), then the black hole H (`holeQubits` qubits) and the diary D
+ * (1 qubit). R and D start as a Bell pair. For an old hole, past its Page time, each qubit of H
+ * starts in a Bell pair with a qubit of E; a young hole starts unentangled, all zeros. A Haar-random
+ * unitary then scrambles H ∪ D, and its first k qubits are radiated.
+ *
+ * Returns, for k = 0 … holeQubits + 1, the mutual information I(R : E ∪ first k), in units of its
+ * maximum 2 ln 2: 1 means the diary can be read from the radiation alone.
+ */
+export function haydenPreskill(holeQubits: number, old: boolean, seed: number): number[] {
+  const nE = holeQubits;
+  const nB = holeQubits + 1;
+  const n = 1 + nE + nB;
+  const dim = 2 ** n;
+  const dB = 2 ** nB;
+  const dE = 2 ** nE;
+  // Initial state ψ0[r][e][b], with b = (h, d): D is the last qubit of the block.
+  const re0 = new Float64Array(dim);
+  for (let r = 0; r < 2; r++) {
+    for (let e = 0; e < dE; e++) {
+      const h = old ? e : 0;
+      if (!old && e !== 0) continue;
+      const b = (h << 1) | r;
+      re0[(r * dE + e) * dB + b] = old ? 1 / Math.sqrt(2 * dE) : 1 / Math.SQRT2;
+    }
+  }
+  const U = haarUnitary(dB, rng(seed));
+  const state = { re: new Float64Array(dim), im: new Float64Array(dim) };
+  for (let re = 0; re < 2 * dE; re++) {
+    const base = re * dB;
+    for (let b = 0; b < dB; b++) {
+      let sr = 0;
+      let si = 0;
+      for (let c = 0; c < dB; c++) {
+        const a = re0[base + c];
+        if (a === 0) continue;
+        sr += U.re[b][c] * a;
+        si += U.im[b][c] * a;
+      }
+      state.re[base + b] = sr;
+      state.im[base + b] = si;
+    }
+  }
+  const R = [0];
+  const E = Array.from({ length: nE }, (_, i) => 1 + i);
+  const out: number[] = [];
+  for (let k = 0; k <= nB; k++) {
+    const emitted = Array.from({ length: k }, (_, i) => 1 + nE + i);
+    const radiation = [...E, ...emitted];
+    const sR = subsetEntropy(state, n, R);
+    const sRad = subsetEntropy(state, n, radiation);
+    const sBoth = subsetEntropy(state, n, [...R, ...radiation]);
+    out.push((sR + sRad - sBoth) / (2 * Math.LN2));
+  }
+  return out;
+}
+
+/**
+ * A model of the island rule for an evaporating Schwarzschild hole, with entropies in units of
+ * the hole's initial entropy S₀ and time t in units of its lifetime τ.
+ *
+ * The hole's entropy is S₀(1 − t/τ)^(2/3), since S ∝ M² and M ∝ (1 − t/τ)^(1/3). Blackbody
+ * radiation carries entropy 4/3 of its energy over its temperature, so radiation emitted into
+ * empty space has (4/3)(S₀ − S_hole) of entropy: Hawking's answer, which grows to 4/3 of S₀. The
+ * island rule takes the smaller of this and the saddle with an island, whose entropy is very nearly
+ * the hole's own: S_rad = min(Hawking, S_hole). Greybody factors, which change the 4/3, are ignored.
+ */
+export function islandModel(t: number): { hawking: number; hole: number; radiation: number } {
+  const u = Math.min(1, Math.max(0, t));
+  const hole = (1 - u) ** (2 / 3);
+  const hawking = (4 / 3) * (1 - hole);
+  return { hawking, hole, radiation: Math.min(hawking, hole) };
+}
+
+/** Page time of islandModel, as a fraction of the lifetime: (4/3)(1 − h) = h at h = 4/7. */
+export const PAGE_TIME_FRACTION = 1 - (4 / 7) ** 1.5;

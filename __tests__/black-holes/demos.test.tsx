@@ -49,6 +49,9 @@ import { CatalogueChart } from '@/components/BlackHoles/Merge/CatalogueChart';
 import { TemperatureDemo } from '@/components/BlackHoles/Hawking/TemperatureDemo';
 import { EvaporationDemo } from '@/components/BlackHoles/Hawking/EvaporationDemo';
 import { FirstLawDemo } from '@/components/BlackHoles/Hawking/FirstLawDemo';
+import { PageCurveDemo } from '@/components/BlackHoles/Information/PageCurveDemo';
+import { DiaryDemo } from '@/components/BlackHoles/Information/DiaryDemo';
+import { IslandDemo } from '@/components/BlackHoles/Information/IslandDemo';
 // @demo-imports
 
 /**
@@ -134,6 +137,7 @@ const DEMOS = {
   CoverageDemo, ReconstructDemo, RingSizeDemo,
   ChirpDemo, GW150914Demo, RingdownDemo, CatalogueChart,
   TemperatureDemo, EvaporationDemo, FirstLawDemo,
+  PageCurveDemo, DiaryDemo, IslandDemo,
   // @demo-list
 };
 
