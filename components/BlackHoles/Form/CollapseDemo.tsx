@@ -22,7 +22,7 @@ export function CollapseDemo() {
   const [tick, redraw] = useRedraw();
   const box = useRef<HTMLDivElement>(null);
   const model = useMemo(() => osCollapse(R0, SAMPLES), [R0]);
-  const s = model.samples[Math.min(SAMPLES, Math.round(k.current))];
+  const s = model.samples[Math.max(0, Math.min(SAMPLES, Math.round(k.current)))];
   const total = model.samples[SAMPLES].tau;
   const tauAt = (eta: number) => Math.sqrt(R0 ** 3 / 8) * (eta + Math.sin(eta));
   const tauBirth = tauAt(model.etaBirth);

@@ -1,6 +1,7 @@
 'use client';
 
-import { disc, line } from '@/components/WavesAndOptics/shared/kit';
+import type { RefObject } from 'react';
+import { disc, line, useSimLoop as useSharedSimLoop } from '@/components/WavesAndOptics/shared/kit';
 
 export {
   CanvasBox,
@@ -21,7 +22,6 @@ export {
   useCanvas,
   useDemoSound,
   useRedraw,
-  useSimLoop,
 } from '@/components/WavesAndOptics/shared/kit';
 
 /**
@@ -58,6 +58,15 @@ export const INK = {
   horizon: '#000000',
   horizonEdge: '#94a3b8',
 };
+
+/**
+ * An animation loop that runs only while `ref` is on screen. The first frame's timestamp can come
+ * before the loop's start time, so the step is clamped at zero: a negative step once ran a
+ * simulation backwards past its first sample.
+ */
+export function useSimLoop(frame: (dt: number) => void, running: boolean, ref: RefObject<Element | null>) {
+  useSharedSimLoop((dt) => frame(Math.max(0, dt)), running, ref);
+}
 
 /** The hole drawn to scale at (x, y): a black disc of radius `r` pixels with a slate edge. */
 export function drawHole(ctx: CanvasRenderingContext2D, x: number, y: number, r: number) {
