@@ -4,7 +4,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { MASS_EVAPORATING_NOW, evaporationHistory, evaporationTime, hawkingPower, hawkingTemperature, massEvaporatingIn } from '@/lib/black-holes/hawking';
 import { AGE_OF_UNIVERSE_YEARS, C, YEAR, formatDuration, sci, trim } from '@/lib/black-holes/units';
-import { CanvasBox, INK, Key, Legend, PlayButtons, clamp, decades, disc, drawAxes, drawCurve, label, makePlot, pow10, useCanvas, useSimLoop, vmark } from '../shared/kit';
+import { CanvasBox, INK, Key, Legend, PlayButtons, decades, disc, drawAxes, drawCurve, label, makePlot, pow10, useCanvas, useSimLoop, vmark } from '../shared/kit';
 
 /**
  * A primordial black hole evaporating from its birth, early in the Big Bang, to its end. The mass
