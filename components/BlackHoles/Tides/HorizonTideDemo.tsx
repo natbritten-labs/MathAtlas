@@ -27,8 +27,8 @@ export function HorizonTideDemo() {
 
   const ref = useCanvas(
     (ctx, width, height) => {
-      const plot = makePlot(width, height, [LO, HI], [-9, 10], { left: 56, right: 14, top: 14, bottom: 40 });
-      drawAxes(ctx, plot, [0, 2, 4, 6, 8, 10], [-9, -6, -3, 0, 3, 6, 9], { xLabel: 'mass of the hole (M☉)', yLabel: 'stretch at the horizon (g)', fmtX: pow10, fmtY: pow10 });
+      const plot = makePlot(width, height, [LO, HI], [-12, 10], { left: 56, right: 14, top: 14, bottom: 40 });
+      drawAxes(ctx, plot, [0, 2, 4, 6, 8, 10], [-12, -9, -6, -3, 0, 3, 6, 9], { xLabel: 'mass of the hole (M☉)', yLabel: 'stretch at the horizon (g)', fmtX: pow10, fmtY: pow10 });
       drawCurve(ctx, plot, [[LO, 1], [HI, 1]], INK.data, 1.2, [6, 4]);
       label(ctx, '10 g', plot.left + plot.width - 4, plot.y(1) - 9, INK.data, 'right');
       drawCurve(ctx, plot, [[LO, 0], [HI, 0]], INK.muted, 1, [3, 4]);
@@ -40,7 +40,9 @@ export function HorizonTideDemo() {
         const x = Math.log10(b.mass);
         const y = Math.log10(tidalAtHorizon(b.mass * M_SUN, BODY) / G0);
         disc(ctx, plot.x(x), plot.y(y), 4, INK.data);
-        label(ctx, b.name, plot.x(x) + 6, plot.y(y) - 10, INK.data);
+        // Labels near the right edge go on the left of their point so they are not clipped.
+        const nearEdge = x > HI - 1.5;
+        label(ctx, b.name, plot.x(x) + (nearEdge ? -6 : 6), plot.y(y) - 10, INK.data, nearEdge ? 'right' : 'left');
       }
       disc(ctx, plot.x(logM), plot.y(Math.log10(tide)), 6, INK.gr);
     },
