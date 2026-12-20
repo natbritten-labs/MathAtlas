@@ -90,7 +90,7 @@ export function IslandDemo() {
           <DemoStat value={sci(rad * s0, 3)} label={<>radiation entropy, k<sub>B</sub></>} tone={rule === 'island' ? 'teal' : 'amber'} />
           <DemoStat value={sci(m.hole * s0, 3)} label={<>hole entropy, k<sub>B</sub></>} />
           <DemoStat className="col-span-2 sm:col-span-1" value={formatDuration(pageTime)} label={`Page time, ${hole.who}`} tone="fuchsia" />
-          <DemoStat className="col-span-2 sm:col-span-1" value={fmt(PAGE_TIME_FRACTION, 3)} label="Page time, fraction of the lifetime" />
+          <DemoStat className="col-span-2 sm:col-span-1" value={fmt(PAGE_TIME_FRACTION, 3)} label="Page time in this model, fraction of the lifetime" />
         </div>
         <DemoCallout>
           {rule === 'hawking' ? (
@@ -122,7 +122,8 @@ export function IslandDemo() {
         </Legend>
         <DemoNote>
           A model, not the island computation itself. It takes blackbody radiation into empty space, which carries 4/3 of the entropy the hole loses, and ignores greybody factors and the small
-          corrections the island saddle adds to the hole’s entropy. The real calculations were done in simplified models of gravity.
+          corrections the island saddle adds to the hole’s entropy. Counting the photons, gravitons and neutrinos a real hole emits, with greybody factors, Don Page found the
+          Page time at about 54% of the lifetime (2013). The island calculations themselves were done in simplified models of gravity.
         </DemoNote>
       </DemoControls>
     </DemoFrame>
