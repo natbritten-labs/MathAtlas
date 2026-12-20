@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic';
 import { RelativityPageLayout } from '@/components/Relativity/RelativityPageLayout';
 import { DeepDive } from '@/components/shared/DeepDive';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { GravitationalLensingShader } from '@/components/Relativity/BlackHoles/GravitationalLensingShader';
 const EventHorizonVisualizer = dynamic(() => import('@/components/Relativity/BlackHoles/EventHorizonVisualizer').then(m => m.EventHorizonVisualizer), { ssr: false });
 import { PenroseDiagramBH } from '@/components/Relativity/BlackHoles/PenroseDiagramBH';
@@ -161,6 +162,9 @@ export default function BlackHolesPage() {
             to slowly evaporate
           </li>
         </ul>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also: <ModuleLink href="/black-holes">Black Holes</ModuleLink> for orbits, ray-traced images, the Event Horizon Telescope, merging black holes and Hawking radiation in depth.
+        </p>
       </section>
     </RelativityPageLayout>
   );
