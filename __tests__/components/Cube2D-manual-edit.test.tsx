@@ -1,10 +1,10 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, type Mock } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { Cube2D } from '@/components/CubeVisualization/Cube2D';
 import { CubeState, RubiksCube } from '@/lib/solver';
 
 describe('Cube2D - Manual Editing', () => {
-  let mockOnStateChange: ReturnType<typeof vi.fn>;
+  let mockOnStateChange: Mock<(state: CubeState) => void>;
   let solvedState: CubeState;
 
   beforeEach(() => {

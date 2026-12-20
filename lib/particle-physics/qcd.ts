@@ -48,20 +48,20 @@ export const GLUON_TYPES = [
 ];
 
 /**
- * Flux tube energy as a function of separation
- * Linear potential: V(r) = sigma * r - alpha_s / r
+ * Energy in GeV of a quark and antiquark r femtometres apart (the Cornell potential):
+ * V(r) = sigma * r - (4/3) * alpha_s * hbar c / r
  * sigma ~ 1 GeV/fm (string tension)
  */
 export function fluxTubeEnergy(r: number, sigma: number = 1, alphaS: number = 0.3): number {
-  if (r <= 0.01) return -alphaS / 0.01;
-  return sigma * r - alphaS / r;
+  const hbarC = 0.19733; // GeV fm
+  return sigma * r - ((4 / 3) * alphaS * hbarC) / Math.max(r, 0.01);
 }
 
 /**
- * String breaking threshold: when V(r) >= 2 * m_q
- * New quark pair is created
+ * String breaking threshold: the stretch sigma * r pays for a new quark-antiquark pair, at
+ * quarkMass GeV for each of the two mesons it leaves. Lattice QCD finds about 1.2 fm.
  */
-export function stringBreakingDistance(quarkMass: number = 0.3, sigma: number = 1): number {
+export function stringBreakingDistance(quarkMass: number = 0.6, sigma: number = 1): number {
   return 2 * quarkMass / sigma;
 }
 

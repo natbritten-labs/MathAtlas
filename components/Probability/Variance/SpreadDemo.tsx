@@ -1,11 +1,12 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { FONT, PixelSvg, linear } from '@/components/CollatzConjecture/shared/chart';
 import { normalise } from '@/lib/probability/chance';
 import { pick, mulberry32 } from '@/lib/probability/random';
 import { moments } from '@/lib/probability/variance';
+import { useHoldTouch } from '@/hooks/useTouchDrag';
 import { INK } from '../shared/palette';
 import { fix } from '../shared/format';
 
@@ -28,6 +29,9 @@ export function SpreadDemo() {
   const [preset, setPreset] = useState('middle');
   const [selected, setSelected] = useState(5);
   const [seed, setSeed] = useState(1);
+  const plotRef = useRef<HTMLDivElement>(null);
+  const dragging = useRef(false);
+  useHoldTouch(plotRef, () => dragging.current);
   const probs = normalise(weights);
   const m = moments(VALUES, probs);
   const maxP = Math.max(0.2, ...probs) * 1.15;
@@ -56,7 +60,7 @@ export function SpreadDemo() {
 
   return (
     <DemoFrame>
-      <div className="p-3" style={{ background: INK.background, color: INK.text }}>
+      <div ref={plotRef} className="p-3" style={{ background: INK.background, color: INK.text }}>
         <PixelSvg
           height={(w) => Math.min(260, Math.max(200, w * 0.45))}
           label={`A distribution on 0 to 10 with mean ${fix(m.mean, 2)} and standard deviation ${fix(m.sd, 2)}. Drag the bars to change it.`}
@@ -105,10 +109,17 @@ export function SpreadDemo() {
                   width={b.right - b.left}
                   height={b.bottom - b.top}
                   fill="transparent"
-                  style={{ cursor: 'ns-resize', touchAction: 'none' }}
+                  style={{ cursor: 'ns-resize' }}
                   onPointerDown={(e) => {
+                    dragging.current = true;
                     e.currentTarget.setPointerCapture(e.pointerId);
                     drag(e);
+                  }}
+                  onPointerUp={() => {
+                    dragging.current = false;
+                  }}
+                  onPointerCancel={() => {
+                    dragging.current = false;
                   }}
                   onPointerMove={drag}
                 />

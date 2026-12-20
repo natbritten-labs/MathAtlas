@@ -1471,8 +1471,8 @@ const PRONUNCIATIONS = [
   ['\\bcycloid', 'SY-kloyd'],
   ['\\bcardioid', 'KAR-dee-oyd'],
   ['\\bAmsler\\b', 'AHM-sler'],
-  // ── Functions and Their Graphs ──
-  ['\\bal-Khwarizmi\\b', 'al-KHWAH-riz-mee'],
+
+  // Functions and Their Graphs (al-Khwarizmi is under Algorithms)
   ['\\bKleiber\\b', 'KLY-ber'],
   ['\\bNapier\\b', 'NAY-pee-er'],
   ['\\bQuito\\b', 'KEE-toh'],
