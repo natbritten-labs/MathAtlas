@@ -91,13 +91,15 @@ export function knownBlackHole(id: string): KnownBlackHole {
  *   GWTC-1 (O1 and O2, 2015–2017): 11 events, arXiv:1811.12907;
  *   GWTC-2 (adds O3a, 2019): 50 in total, arXiv:2010.14527;
  *   GWTC-3 (adds O3b, to March 2020): 90 in total, arXiv:2111.03606;
- *   GWTC-4.0 (adds O4a, to 31 January 2024): 218 in total, arXiv:2508.18082 (2025).
- * The fourth observing run continued after O4a, with many more candidates issued as public
- * alerts that are not yet in a catalogue.
+ *   GWTC-4.0 (adds O4a, to 31 January 2024): 218 in total, arXiv:2508.18082 (2025);
+ *   GWTC-5.0 (adds O4b, April 2024 to January 2025, and 11 more O4a events): 390 in total,
+ *   arXiv:2605.27225, released 26 May 2026 (https://ligo.org/detections/o4b-catalog/, checked
+ *   2026-12-20). Later O4 candidates have been issued as public alerts but are not yet catalogued.
  */
 export const GW_CATALOGUES: readonly { name: string; end: string; total: number }[] = [
   { name: 'GWTC-1', end: 'Aug 2017', total: 11 },
   { name: 'GWTC-2', end: 'Oct 2019', total: 50 },
   { name: 'GWTC-3', end: 'Mar 2020', total: 90 },
   { name: 'GWTC-4.0', end: 'Jan 2024', total: 218 },
+  { name: 'GWTC-5.0', end: 'Jan 2025', total: 390 },
 ];

@@ -58,7 +58,9 @@ export default function HowBlackHolesFormPage() {
           <p>
             For relativistic electrons P = Kρ<sup>4/3</sup> with K = (ħc/4)(3π²)<sup>1/3</sup>/(μ<sub>e</sub>m<sub>u</sub>)<sup>4/3</sup>. Hydrostatic equilibrium with this pressure is the
             Lane–Emden equation of index n = 3, whose solution has mass M = 4π ω₃ (K/πG)<sup>3/2</sup>, independent of the central density. Substituting K gives the formula. Any extra mass therefore
-            has no equilibrium: the star shrinks, the electrons get more relativistic, and nothing stops the collapse.
+            has no equilibrium: the star shrinks, the electrons get more relativistic, and nothing stops the collapse. With μ<sub>e</sub> = 2 the formula gives 1.46 M☉, the value the demo
+            computes. Small corrections, chiefly the electrons’ electrostatic attraction to the nuclei, soften the pressure by a few per cent and bring the limit for real white dwarfs down to
+            about 1.4 M☉, which is why slightly lower figures such as 1.44 M☉ are usually quoted.
           </p>
         </TheoremProof>
       </section>
@@ -108,7 +110,7 @@ export default function HowBlackHolesFormPage() {
           </p>
           <p className="mt-2">
             At the other end, giant black holes existed surprisingly early. Bogdán and colleagues reported in 2023 X-rays from UHZ1, a galaxy seen about 470 million years after the Big Bang, and argued
-            that its black hole of tens of millions of solar masses must have started heavy, perhaps by the direct collapse of a gas cloud. A 2026 reanalysis questions how strong the X-ray signal is.
+            that its black hole of tens of millions of solar masses must have started heavy, perhaps by the direct collapse of a gas cloud. A 2026 reanalysis of the same Chandra data by Fan Zou and colleagues (arXiv:2603.24893), with new infrared limits from JWST, finds that the X-ray signal is not statistically robust, so this case for a heavy seed is now in doubt.
             The James Webb Space Telescope has found many other compact, early sources, and how the first giant black holes grew so fast remains open.
           </p>
         </DeepDive>

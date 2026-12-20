@@ -4,6 +4,6 @@ In the first demo, slide the mass and follow the amber dot along the amber line.
 
 A hot, small hole loses mass, and losing mass makes it hotter still. In the second demo, pick a mass at birth, early in the Big Bang, and press play. The teal curve is the mass, worked out step by step, and it sits right on the dashed fuchsia formula. For most of its life almost nothing happens. Then it goes all at once. A hole born with a few hundred billion kilograms would be finishing about now, in a burst of gamma rays. Telescopes have looked for those bursts, and found none so far.
 
-The third demo checks a law. Add a tiny amount of mass to a hole, and its horizon area grows. Multiply the change in entropy by the temperature, and you get back exactly the energy you added. That is the first law of thermodynamics, for a black hole. Jacob Bekenstein guessed in 1972 that black holes had entropy, and Hawking's radiation proved him right.
+The third demo checks a law. Add a tiny amount of mass to a hole, and its horizon area grows. Multiply the change in entropy by the temperature, and you get back exactly the energy you added. That is the first law of thermodynamics, for a black hole. Jacob Bekenstein argued in 1972 that black holes must have entropy, and Hawking's calculation backed him and fixed the exact amount.
 
 Now put a hole in the microwave background. The rose dot is the balance point, where it takes in exactly what it gives out. Nudge it either way, and it runs off. A black hole has negative heat capacity.

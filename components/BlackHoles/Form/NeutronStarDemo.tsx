@@ -86,7 +86,7 @@ export function NeutronStarDemo() {
           <Key colour={INK.newton} dashed>
             Newton
           </Key>
-          <Key colour={INK.data}>heaviest measured neutron star, 2.08 ± 0.07 M☉</Key>
+          <Key colour={INK.data}>heaviest precisely weighed neutron star, 2.08 ± 0.07 M☉</Key>
         </Legend>
         <DemoNote>
           Both curves use the same toy equation of state, P = Kρ² with K = 100 in units G = c = M☉ = 1, a standard test case whose maximum is about 1.64 M☉. Real neutron-star matter is stiffer: PSR

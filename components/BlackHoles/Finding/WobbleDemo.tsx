@@ -67,7 +67,7 @@ export function WobbleDemo() {
         <DemoCallout>
           {mMin > ns ? (
             <>
-              From the period and the velocity amplitude alone, the companion must have at least {fmt(mMin, 2)} M☉, more than the heaviest neutron star known ({ns} M☉). A normal star that heavy would
+              From the period and the velocity amplitude alone, the companion must have at least {fmt(mMin, 2)} M☉, more than the heaviest precisely weighed neutron star ({ns} M☉). A normal star that heavy would
               outshine its partner, but nothing is seen. It is a black hole.
             </>
           ) : mMin > 1.4 ? (

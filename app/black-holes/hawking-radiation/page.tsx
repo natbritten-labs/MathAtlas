@@ -84,8 +84,8 @@ export default function HawkingRadiationPage() {
           <Link href="/black-holes/how-black-holes-form" className={LINK}>
             How Black Holes Form
           </Link>{' '}
-          shows. Holes of a billion tonnes could only have formed in the first moments of the Big Bang, from regions dense enough to collapse on their own. Stephen Hawking suggested such
-          primordial black holes in 1971. None has been found. Searches for the final bursts of gamma rays from holes ending now, such as the HAWC observatory’s in 2020, have set upper limits only, and whether primordial black
+          shows. Holes of a billion tonnes could only have formed in the first moments of the Big Bang, from regions dense enough to collapse on their own. Yakov Zel’dovich and Igor Novikov
+          raised the idea in the 1960s, and Stephen Hawking developed it in 1971: primordial black holes. None has been found. Searches for the final bursts of gamma rays from holes ending now, such as the HAWC observatory’s in 2020, have set upper limits only, and whether primordial black
           holes exist at all, at any mass, is an open question.
         </p>
       </section>

@@ -1,4 +1,4 @@
-Clocks deep in gravity run slow compared with clocks far away. On Earth the difference is a few parts in a billion. Near a black hole it can be as large as you like.
+Clocks deep in gravity run slow compared with clocks far away. On Earth the difference is less than one part in a billion. Near a black hole it can be as large as you like.
 
 The first demo compares two kinds of clock with one far away. The amber curve is a clock hovering at a fixed radius, held up by a rocket. It runs at the square root of one minus two M over r of the far rate, and that falls to zero at the horizon. The teal curve is a clock on a circular orbit, which runs slower still: the square root of one minus three M over r. Inside the innermost stable orbit, marked I S C O, the teal line turns dashed, because orbits there are unstable. Slide the radius in and watch the two clocks drift apart.
 

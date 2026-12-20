@@ -25,7 +25,7 @@ export default function TimeNearABlackHolePage() {
     <BlackHolesPageLayout slug="time-near-a-black-hole">
       <PageHeader title="Time Near a Black Hole" theme="teal">
         <p>
-          Clocks deep in a gravitational field run slow compared with clocks far away. On Earth the effect is a few parts in a billion, enough that satellite navigation has to correct for it.
+          Clocks deep in a gravitational field run slow compared with clocks far away. On Earth the effect is less than one part in a billion, still enough that satellite navigation has to correct for it.
           Near a black hole it can be as large as you like. This lesson computes how large, for clocks that hover, clocks that orbit, and a planet circling a black hole spinning almost as fast as
           it can.
         </p>

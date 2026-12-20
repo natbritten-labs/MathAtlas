@@ -31,8 +31,8 @@ export function CatalogueChart() {
       <div className="p-4">
         <DemoNote>
           Cumulative candidates with a probability of astrophysical origin of at least one half, by catalogue release; {last.name} covers observations to {last.end}. Sources: LIGO–Virgo–KAGRA
-          catalogue papers GWTC-1 (arXiv:1811.12907), GWTC-2 (arXiv:2010.14527), GWTC-3 (arXiv:2111.03606) and GWTC-4.0 (arXiv:2508.18082). Detections since then have been issued as public alerts and
-          are not yet catalogued.
+          catalogue papers GWTC-1 (arXiv:1811.12907), GWTC-2 (arXiv:2010.14527), GWTC-3 (arXiv:2111.03606), GWTC-4.0 (arXiv:2508.18082) and GWTC-5.0 (arXiv:2605.27225, May 2026). Later detections have been issued as public
+          alerts and are not yet catalogued.
         </DemoNote>
       </div>
     </DemoFrame>

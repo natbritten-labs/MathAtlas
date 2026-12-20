@@ -56,7 +56,7 @@ export default function TidalForcesPage() {
         </TheoremProof>
         <p className={PROSE}>
           For a black hole of ten solar masses the stretch across a person at the horizon is tens of millions of times the pull of the Earth, and it passes 10 g thousands of kilometres
-          further out. For the black hole at the centre of the Milky Way it is about a thousandth of a g. A traveller could cross that horizon without noticing, which is the point made in{' '}
+          further out. For the black hole at the centre of the Milky Way it is about a ten-thousandth of a g. A traveller could cross that horizon without noticing, which is the point made in{' '}
           <Link href="/black-holes/falling-in" className={LINK}>
             Falling In
           </Link>
