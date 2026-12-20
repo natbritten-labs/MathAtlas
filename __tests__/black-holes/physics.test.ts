@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   PENROSE_MAX_GAIN,
+  areaChange,
+  bestPenroseSplit,
   circularEnergy,
   efficiency,
   ergosphere,
@@ -160,6 +162,32 @@ describe('Kerr', () => {
     expect(range[1]).toBeGreaterThan(2);
     expect(penroseSplit(0.99, 1.4, range[0]).ok).toBe(true);
     expect(penroseRange(0.9, 1.2)).toBeNull();
+  });
+
+  it('the area theorem: swallowing the negative-energy piece never shrinks the horizon', () => {
+    // dA ∝ E − Ω_H L, checked against a finite difference of A(M, J) = 8π(M² + √(M⁴ − J²)).
+    const area = (M: number, J: number) => 8 * Math.PI * (M * M + Math.sqrt(M ** 4 - J * J));
+    const h = 1e-7;
+    for (const [a, E, L] of [
+      [0.5, 0.3, 1],
+      [0.9, -0.2, -1.5],
+    ]) {
+      const fd = (area(1 + h * E, a + h * L) - area(1, a)) / h;
+      expect(areaChange(a, E, L)).toBeCloseTo(fd, 3);
+    }
+    for (const a of [0.7, 0.9, 0.99]) {
+      for (const r of [1.6, 1.8, 1.95]) {
+        const best = bestPenroseSplit(a, r);
+        if (!best) continue;
+        expect(best.result.E1).toBeLessThan(0);
+        // The captured photon carries negative energy and negative angular momentum, and the area still grows.
+        expect(best.L1).toBeLessThan(0);
+        expect(areaChange(a, best.result.E1, best.L1)).toBeGreaterThanOrEqual(-1e-9);
+        expect(best.result.E1 - horizonOmega(a) * best.L1).toBeGreaterThanOrEqual(-1e-9);
+      }
+    }
+    // Outside the ergosphere a split is possible but cannot give the captured piece negative energy.
+    expect(bestPenroseSplit(0.5, 2.5)!.result.E1).toBeGreaterThan(0);
   });
 });
 

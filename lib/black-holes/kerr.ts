@@ -237,3 +237,28 @@ export function spinDeficitForSlowdown(factor: number): number {
   }
   return 10 ** ((lo + hi) / 2);
 }
+
+/**
+ * Change in horizon area when the hole (M = 1, J = a) swallows a small piece of rest mass m with
+ * energy E and angular momentum L per unit mass, per unit m: from A = 8π(M² + √(M⁴ − J²)),
+ *   dA/m = 8π[(2 + 2/s)E − (a/s)L] = (16π(1 + s)/s)(E − Ω_H L),   s = √(1 − a²).
+ * Anything that can cross the horizon has E ≥ Ω_H L, so the area never shrinks.
+ */
+export function areaChange(a: number, E: number, L: number): number {
+  const s = Math.sqrt(Math.max(1e-12, 1 - a * a));
+  return 8 * Math.PI * ((2 + 2 / s) * E - (a / s) * L);
+}
+
+/** The split angular momentum L₁ in the allowed range that gives the captured piece the least energy. */
+export function bestPenroseSplit(a: number, r: number, mu1 = 0): { L1: number; result: PenroseResult } | null {
+  const range = penroseRange(a, r, mu1);
+  if (!range) return null;
+  let best: { L1: number; result: PenroseResult } | null = null;
+  const n = 400;
+  for (let i = 0; i <= n; i++) {
+    const L1 = range[0] + ((range[1] - range[0]) * i) / n;
+    const result = penroseSplit(a, r, L1, mu1);
+    if (result.ok && (!best || result.E1 < best.result.E1)) best = { L1, result };
+  }
+  return best;
+}

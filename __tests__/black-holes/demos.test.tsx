@@ -30,6 +30,9 @@ import { MillerDemo } from '@/components/BlackHoles/Time/MillerDemo';
 import { LightConesDemo } from '@/components/BlackHoles/Inside/LightConesDemo';
 import { KruskalDemo } from '@/components/BlackHoles/Inside/KruskalDemo';
 import { LastMomentsDemo } from '@/components/BlackHoles/Inside/LastMomentsDemo';
+import { SpinRadiiDemo } from '@/components/BlackHoles/Spin/SpinRadiiDemo';
+import { PenroseProcessDemo } from '@/components/BlackHoles/Spin/PenroseProcessDemo';
+import { KerrShadowDemo } from '@/components/BlackHoles/Spin/KerrShadowDemo';
 // @demo-imports
 
 /**
@@ -109,6 +112,7 @@ const DEMOS = {
   HorizonTideDemo, CloudFallDemo, DisruptionDemo,
   ClockRatesDemo, TripDemo, MillerDemo,
   LightConesDemo, KruskalDemo, LastMomentsDemo,
+  SpinRadiiDemo, PenroseProcessDemo, KerrShadowDemo,
   // @demo-list
 };
 
