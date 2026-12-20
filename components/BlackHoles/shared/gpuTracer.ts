@@ -20,6 +20,7 @@ function compile(gl: WebGL2RenderingContext, type: number, source: string): WebG
   gl.shaderSource(shader, source);
   gl.compileShader(shader);
   if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+    if (process.env.NODE_ENV === 'development') console.warn('Black hole shader did not compile:', gl.getShaderInfoLog(shader));
     gl.deleteShader(shader);
     return null;
   }
@@ -111,13 +112,13 @@ export function createGpuTracer(canvas: HTMLCanvasElement): GpuTracer | null {
       for (let y = 0; y < height; y++) out.set(raw.subarray((height - 1 - y) * row, (height - y) * row), y * row);
       return out;
     },
+    // The context itself is kept: a canvas has only one, and React may mount the same canvas again.
     dispose() {
       if (!gl) return;
       gl.deleteBuffer(buffer);
       gl.deleteProgram(program);
       gl.deleteShader(vs);
       gl.deleteShader(fs);
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
       gl = null;
     },
   };

@@ -15,6 +15,9 @@ import { IscoDemo } from '@/components/BlackHoles/Orbits/IscoDemo';
 import { RayFanDemo } from '@/components/BlackHoles/Light/RayFanDemo';
 import { DeflectionDemo } from '@/components/BlackHoles/Light/DeflectionDemo';
 import { WindingsDemo } from '@/components/BlackHoles/Light/WindingsDemo';
+import { ViewDemo } from '@/components/BlackHoles/View/ViewDemo';
+import { RingAnglesDemo } from '@/components/BlackHoles/View/RingAnglesDemo';
+import { GpuCpuDemo } from '@/components/BlackHoles/View/GpuCpuDemo';
 // @demo-imports
 
 /**
@@ -89,6 +92,7 @@ const DEMOS = {
   TwoClocksDemo, FrozenStarDemo, SignalsDemo,
   PotentialDemo, PrecessionDemo, IscoDemo,
   RayFanDemo, DeflectionDemo, WindingsDemo,
+  ViewDemo, RingAnglesDemo, GpuCpuDemo,
   // @demo-list
 };
 

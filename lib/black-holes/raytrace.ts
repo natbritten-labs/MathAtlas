@@ -296,3 +296,29 @@ export function renderRows(cam: CameraSettings, s: ShadeSettings, w: number, h: 
     }
   }
 }
+
+/** How far apart two RGBA images are. */
+export interface Comparison {
+  maxDiff: number;
+  meanDiff: number;
+  /** Fraction of pixels whose colour differs by more than 8 levels out of 255 in some channel. */
+  visible: number;
+}
+
+export function compareImages(a: ArrayLike<number>, b: ArrayLike<number>): Comparison {
+  let max = 0;
+  let sum = 0;
+  let visible = 0;
+  const n = Math.min(a.length, b.length) / 4;
+  for (let p = 0; p < n; p++) {
+    let worst = 0;
+    for (let c = 0; c < 3; c++) {
+      const d = Math.abs(a[4 * p + c] - b[4 * p + c]);
+      worst = Math.max(worst, d);
+      sum += d;
+    }
+    max = Math.max(max, worst);
+    if (worst > 8) visible++;
+  }
+  return { maxDiff: max, meanDiff: sum / (3 * n || 1), visible: visible / (n || 1) };
+}

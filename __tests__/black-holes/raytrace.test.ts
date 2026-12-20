@@ -14,6 +14,7 @@ import {
 } from '@/lib/black-holes/disk';
 import {
   DEFAULT_SHADE,
+  compareImages,
   RAY_MAX_STEPS,
   RAY_STEP,
   cameraFrame,
@@ -234,5 +235,17 @@ describe('shader shares its constants with the CPU tracer', () => {
     expect(FRAGMENT_SHADER).toContain('float k1v = -u + 3.0 * u * u;');
     expect(FRAGMENT_SHADER).toContain('g = 1.0 / (sqrt(fc) * ut * (1.0 - omega * lambda));');
     expect(FRAGMENT_SHADER).toContain('float du = -u * sqrt(fc) * c / s;');
+  });
+});
+
+describe('comparing two traced images', () => {
+  it('reports the largest, mean and visible differences', () => {
+    const a = new Uint8ClampedArray([10, 20, 30, 255, 0, 0, 0, 255]);
+    const b = new Uint8ClampedArray([10, 22, 30, 255, 0, 0, 40, 255]);
+    const c = compareImages(a, b);
+    expect(c.maxDiff).toBe(40);
+    expect(c.meanDiff).toBeCloseTo(42 / 6, 12);
+    expect(c.visible).toBe(0.5);
+    expect(compareImages(a, a)).toEqual({ maxDiff: 0, meanDiff: 0, visible: 0 });
   });
 });
