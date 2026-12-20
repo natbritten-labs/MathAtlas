@@ -42,6 +42,10 @@ import { WobbleDemo } from '@/components/BlackHoles/Finding/WobbleDemo';
 import { CoverageDemo } from '@/components/BlackHoles/EHT/CoverageDemo';
 import { ReconstructDemo } from '@/components/BlackHoles/EHT/ReconstructDemo';
 import { RingSizeDemo } from '@/components/BlackHoles/EHT/RingSizeDemo';
+import { ChirpDemo } from '@/components/BlackHoles/Merge/ChirpDemo';
+import { GW150914Demo } from '@/components/BlackHoles/Merge/GW150914Demo';
+import { RingdownDemo } from '@/components/BlackHoles/Merge/RingdownDemo';
+import { CatalogueChart } from '@/components/BlackHoles/Merge/CatalogueChart';
 // @demo-imports
 
 /**
@@ -125,6 +129,7 @@ const DEMOS = {
   WhiteDwarfDemo, NeutronStarDemo, CollapseDemo,
   S2FitDemo, KeplerLawDemo, WobbleDemo,
   CoverageDemo, ReconstructDemo, RingSizeDemo,
+  ChirpDemo, GW150914Demo, RingdownDemo, CatalogueChart,
   // @demo-list
 };
 

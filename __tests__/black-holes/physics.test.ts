@@ -38,6 +38,8 @@ import {
   integrateChirp,
   iscoFrequency,
   ringdown,
+  horizonAreaKm2,
+  finalSpinEstimate,
   timeToMerger,
   zeroCrossingFrequencies,
 } from '@/lib/black-holes/inspiral';
@@ -254,6 +256,21 @@ describe('inspiral', () => {
     const fit = fitChirpMass(track)!;
     expect(fit.mc).toBeCloseTo(30, 0);
     expect(Math.abs(fit.tc)).toBeLessThan(0.01);
+  });
+
+  it('final spin and the area theorem for GW150914 and GW250114', () => {
+    // Equal masses: about 0.69; GW150914 (36 + 29) was measured at 0.67 (+0.05 −0.07).
+    expect(finalSpinEstimate(30, 30)).toBeCloseTo(0.69, 1);
+    expect(Math.abs(finalSpinEstimate(36, 29) - 0.67)).toBeLessThan(0.05);
+    // A test particle: no spin.
+    expect(finalSpinEstimate(1e6, 1)).toBeLessThan(1e-5);
+    // Schwarzschild area 16π(GM/c²)².
+    expect(horizonAreaKm2(1, 0)).toBeCloseTo(16 * Math.PI * 1.4766250385 ** 2, 9);
+    // GW250114's parents, 33.6 and 32.2 M☉ with little spin: about 240,000 km² together, as reported.
+    const before = horizonAreaKm2(33.6, 0) + horizonAreaKm2(32.2, 0);
+    expect(before / 240_000).toBeCloseTo(1, 1);
+    // GW150914: 36 + 29 → 62 with χ = 0.67 grows the area.
+    expect(horizonAreaKm2(62, 0.67)).toBeGreaterThan(horizonAreaKm2(36, 0) + horizonAreaKm2(29, 0));
   });
 
   it('ISCO and ringdown frequencies for GW150914’s numbers', () => {

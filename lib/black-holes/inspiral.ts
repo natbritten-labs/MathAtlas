@@ -169,3 +169,33 @@ export function fitChirpMass(track: readonly { t: number; f: number }[]): { mc: 
   for (let i = 0; i < n; i++) rms += (ys[i] - (intercept + slope * pts[i].t)) ** 2;
   return { mc: (tm * C ** 3) / (G * M_SUN), tc: -intercept / slope, rms: Math.sqrt(rms / n) };
 }
+
+/** Horizon area of a Kerr hole, 8π(GM/c²)²(1 + √(1 − χ²)), in km², for a mass in M☉. */
+export function horizonAreaKm2(massSolar: number, chi: number): number {
+  const rg = massSolar * 1.4766250385; // GM☉/c² in km
+  return 8 * Math.PI * rg * rg * (1 + Math.sqrt(Math.max(0, 1 - chi * chi)));
+}
+
+/**
+ * Spin of the hole left by merging two non-spinning holes, estimated as in A. Buonanno,
+ * L. E. Kidder and L. Lehner, Phys. Rev. D 77, 026004 (2008): the final hole keeps the orbital
+ * angular momentum of a particle of the reduced mass at the innermost stable orbit of the final
+ * hole itself, χ = η L̃_ISCO(χ) with η = m₁m₂/(m₁ + m₂)², solved by iteration. Gives about 0.69 for
+ * equal masses, close to numerical relativity's 0.686.
+ */
+export function finalSpinEstimate(m1: number, m2: number): number {
+  const eta = (m1 * m2) / (m1 + m2) ** 2;
+  let chi = 0.5;
+  for (let k = 0; k < 200; k++) {
+    // Prograde ISCO of spin χ (Bardeen–Press–Teukolsky) and the specific angular momentum there.
+    const z1 = 1 + Math.cbrt(1 - chi * chi) * (Math.cbrt(1 + chi) + Math.cbrt(1 - chi));
+    const z2 = Math.sqrt(3 * chi * chi + z1 * z1);
+    const r = 3 + z2 - Math.sqrt((3 - z1) * (3 + z1 + 2 * z2));
+    const sq = Math.sqrt(r);
+    const L = (r * r - 2 * chi * sq + chi * chi) / (r ** 0.75 * Math.sqrt(r ** 1.5 - 3 * sq + 2 * chi));
+    const next = Math.min(0.998, eta * L);
+    if (Math.abs(next - chi) < 1e-12) return next;
+    chi = next;
+  }
+  return chi;
+}
