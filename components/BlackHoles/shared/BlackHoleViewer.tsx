@@ -393,7 +393,7 @@ export function BlackHoleViewer({ initial, diskControls = false, height = 420, c
         </div>
         {children?.(state, renderer)}
         <DemoNote>
-          Drag the picture (or use the arrow keys after clicking it) to look around; scroll, pinch or press + and − to change the distance. Each pixel is one light ray traced backwards from a camera
+          Drag the picture to look around, or focus it and use the arrow keys. Change the distance with the slider, by scrolling or pinching on a trackpad, or with + and −. Each pixel is one light ray traced backwards from a camera
           held at rest, with the Binet equation u″ = −u + 3u² in steps of {RAY_STEP} radians round the hole.
           {renderer === 'cpu' && ' This browser has no WebGL 2, so the picture is traced on the CPU at low resolution and the disk does not turn.'}
         </DemoNote>

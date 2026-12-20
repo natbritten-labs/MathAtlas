@@ -19,7 +19,7 @@ import { ISCO, f } from './schwarzschild';
 
 /** Step in φ, radians. */
 export const RAY_STEP = 0.05;
-/** Most steps per ray, about 4.5 turns: rays still circling after this are very near the photon sphere. */
+/** Most steps per ray: 14 radians, over two turns. Rays still circling after this are very near the photon sphere. */
 export const RAY_MAX_STEPS = 280;
 
 export interface CameraSettings {
