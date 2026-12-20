@@ -45,6 +45,11 @@ export function siteShareMetadata() {
   return shareFields({ title: SITE_NAME, description: SITE_DESCRIPTION, path: '/', image: shareImagePath() });
 }
 
+/** For a page outside the module registry, with the site's own preview card. */
+export function pageShareMetadata(page: { title: string; description: string; path: string }) {
+  return shareFields({ ...page, image: shareImagePath() });
+}
+
 /** Everything a sister atlas's homepage needs: Physics, Computer Science or Economics. */
 export function atlasMetadata(id: Exclude<AtlasId, 'math'>): Metadata {
   const atlas = getAtlas(id);
