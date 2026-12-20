@@ -4,6 +4,8 @@ import {
   ISCO,
   arrivalTime,
   frozenStarTrack,
+  deflectionStrong,
+  lightPathFromTurning,
   redshiftEfoldTime,
   circularOrbit,
   circularRadii,
@@ -279,5 +281,39 @@ describe('the frozen star', () => {
       }
       expect(redshiftEfoldTime(track)).toBeCloseTo(4, 3);
     }
+  });
+});
+
+describe('light near the photon sphere', () => {
+  it('matches the strong-deflection limit as b approaches √27 M', () => {
+    for (const k of [4, 6, 8, 10]) {
+      const b = B_CRIT * (1 + 10 ** -k);
+      expect(deflectionExact(b)).toBeCloseTo(deflectionStrong(b), 2);
+    }
+    // One more loop needs b closer to b_c by e^(2π).
+    const b1 = B_CRIT * (1 + 1e-4);
+    const b2 = B_CRIT * (1 + 1e-4 * Math.exp(-2 * Math.PI));
+    expect(deflectionExact(b2) - deflectionExact(b1)).toBeCloseTo(2 * Math.PI, 3);
+  });
+
+  it('draws a ray from its closest approach that comes in along y = b and leaves deflected', () => {
+    for (const b of [6, 10, B_CRIT * (1 + 1e-6)]) {
+      const path = lightPathFromTurning(b, { rMax: 200 })!;
+      const [x0, y0] = path.points[0];
+      expect(x0).toBeLessThan(-150);
+      expect(y0).toBeGreaterThan(0);
+      const [x1, y1] = path.points[50];
+      expect(Math.abs(Math.atan2(y1 - y0, x1 - x0))).toBeLessThan(0.08);
+      const rMin = Math.min(...path.points.map(([x, y]) => Math.hypot(x, y)));
+      expect(rMin).toBeCloseTo(closestApproach(b)!, 3);
+      const last = path.points[path.points.length - 1];
+      const prev = path.points[path.points.length - 50];
+      const out = Math.atan2(last[1] - prev[1], last[0] - prev[0]);
+      // Outgoing direction differs from +x by the deflection (mod 2π), within the finite-radius error.
+      const want = -deflectionExact(b);
+      const diff = Math.atan2(Math.sin(out - want), Math.cos(out - want));
+      expect(Math.abs(diff)).toBeLessThan(0.08);
+    }
+    expect(lightPathFromTurning(5)).toBeNull();
   });
 });

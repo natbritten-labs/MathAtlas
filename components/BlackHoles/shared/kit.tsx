@@ -34,6 +34,7 @@ export {
  *  - an exact formula or closed form:        INK.exact (fuchsia), usually dashed
  *  - real measurements:                      INK.data (rose)
  *  - energy and anything conserved:          INK.energy (lime)
+ *  - light or matter that is captured:       INK.captured (orange)
  *  - the horizon is black with a slate edge; the photon sphere is dashed amber; the ISCO dashed teal.
  */
 export const INK = {
@@ -53,6 +54,7 @@ export const INK = {
   data: '#fb7185',
   dataSoft: 'rgba(251, 113, 133, 0.3)',
   energy: '#a3e635',
+  captured: '#f97316',
   horizon: '#000000',
   horizonEdge: '#94a3b8',
 };

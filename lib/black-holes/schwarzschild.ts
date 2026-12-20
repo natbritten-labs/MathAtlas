@@ -601,3 +601,56 @@ export function redshiftEfoldTime(track: readonly FrozenStarSample[]): number {
   const b = track[track.length - 1];
   return (b.u - a.u) / Math.log(a.g / b.g);
 }
+
+/**
+ * Strong-deflection limit for light passing just outside the photon sphere (Bozza 2002, for
+ * Schwarzschild): deflection ≈ −ln(b/b_c − 1) + ln(216(7 − 4√3)) − π. Each extra loop needs b
+ * closer to b_c by a factor e^(2π) ≈ 535.
+ */
+export function deflectionStrong(b: number): number {
+  return -Math.log(b / B_CRIT - 1) + Math.log(216 * (7 - 4 * Math.sqrt(3))) - Math.PI;
+}
+
+/**
+ * The path of a light ray with impact parameter b > b_c that comes in from the left (from x → −∞
+ * along y = b), integrated outwards from its closest approach in both directions, which avoids the
+ * growth of errors near the unstable photon orbit. Points in units of M, up to radius rMax.
+ */
+export function lightPathFromTurning(b: number, { h = 0.005, rMax = 40 } = {}): { points: [number, number][]; swept: number } | null {
+  const u0 = turningU(b);
+  if (u0 === null) return null;
+  const uEnd = 1 / rMax;
+  // Integrate u'' = −u + 3u² from u = u0, u' = 0, while u decreases to uEnd.
+  const half: { psi: number; u: number }[] = [{ psi: 0, u: u0 }];
+  let u = u0;
+  let du = 0;
+  let psi = 0;
+  const acc = (x: number) => -x + 3 * x * x;
+  for (let i = 0; i < 400_000 && u > uEnd; i++) {
+    const k1u = du;
+    const k1v = acc(u);
+    const k2u = du + (h / 2) * k1v;
+    const k2v = acc(u + (h / 2) * k1u);
+    const k3u = du + (h / 2) * k2v;
+    const k3v = acc(u + (h / 2) * k2u);
+    const k4u = du + h * k3v;
+    const k4v = acc(u + h * k3u);
+    u += (h / 6) * (k1u + 2 * k2u + 2 * k3u + k4u);
+    du += (h / 6) * (k1v + 2 * k2v + 2 * k3v + k4v);
+    psi += h;
+    half.push({ psi, u: Math.max(u, uEnd) });
+  }
+  // Total angle swept between the two asymptotes, from the exact integral.
+  const swept = deflectionExact(b) + Math.PI;
+  const phiT = Math.PI - swept / 2;
+  const points: [number, number][] = [];
+  for (let i = half.length - 1; i >= 0; i--) {
+    const p = phiT + half[i].psi;
+    points.push([Math.cos(p) / half[i].u, Math.sin(p) / half[i].u]);
+  }
+  for (let i = 1; i < half.length; i++) {
+    const p = phiT - half[i].psi;
+    points.push([Math.cos(p) / half[i].u, Math.sin(p) / half[i].u]);
+  }
+  return { points, swept };
+}

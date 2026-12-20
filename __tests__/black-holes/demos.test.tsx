@@ -12,6 +12,9 @@ import { SignalsDemo } from '@/components/BlackHoles/Falling/SignalsDemo';
 import { PotentialDemo } from '@/components/BlackHoles/Orbits/PotentialDemo';
 import { PrecessionDemo } from '@/components/BlackHoles/Orbits/PrecessionDemo';
 import { IscoDemo } from '@/components/BlackHoles/Orbits/IscoDemo';
+import { RayFanDemo } from '@/components/BlackHoles/Light/RayFanDemo';
+import { DeflectionDemo } from '@/components/BlackHoles/Light/DeflectionDemo';
+import { WindingsDemo } from '@/components/BlackHoles/Light/WindingsDemo';
 // @demo-imports
 
 /**
@@ -85,6 +88,7 @@ const DEMOS = {
   DarkStarDemo, HorizonSizeDemo, HorizonDensityDemo,
   TwoClocksDemo, FrozenStarDemo, SignalsDemo,
   PotentialDemo, PrecessionDemo, IscoDemo,
+  RayFanDemo, DeflectionDemo, WindingsDemo,
   // @demo-list
 };
 
