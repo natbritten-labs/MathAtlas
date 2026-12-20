@@ -26,7 +26,7 @@ export default function AboutPage() {
           </p>
           <p>
             I&apos;m{' '}
-            <a href="https://github.com/natbritten" className="text-foreground underline underline-offset-4">
+            <a href="https://github.com/nbritten" className="text-foreground underline underline-offset-4">
               Nat Britten
             </a>
             , and I made it. Some of the topics, like physics and algebra, I know deeply. Others I don&apos;t, and I built
