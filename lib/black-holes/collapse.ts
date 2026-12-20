@@ -190,3 +190,40 @@ export function freeFallTime(R0: number): number {
 export function freeFallTimeSI(density: number): number {
   return Math.sqrt((3 * Math.PI) / (32 * G * density));
 }
+
+export interface CollapseSample {
+  /** Cycloid angle η, shared by every shell of the dust ball. */
+  eta: number;
+  /** Proper time of the dust (the same on every shell), in units of M. */
+  tau: number;
+  /** Areal radius of the surface. */
+  surface: number;
+  /** Areal radius of the event horizon, or NaN before it forms. */
+  horizon: number;
+}
+
+/**
+ * Oppenheimer–Snyder collapse of a dust ball of mass M = 1 released from rest at surface radius R₀.
+ * Inside is a closed dust universe with scale factor a(η) = (a_m/2)(1 + cos η), where the surface
+ * sits at comoving angle χ₀ with sin²χ₀ = 2/R₀ and a_m = R₀/sin χ₀; areal radius is a(η) sin χ.
+ * The event horizon is the outgoing light ray (dχ/dη = 1) that reaches the surface just as the
+ * surface crosses r = 2: it starts at the centre at η_h − χ₀ and grows to 2.
+ */
+export function osCollapse(R0: number, samples = 400): { samples: CollapseSample[]; etaHorizon: number; etaBirth: number; chi0: number } {
+  const chi0 = Math.asin(Math.sqrt(2 / R0));
+  const am = R0 / Math.sin(chi0);
+  const etaHorizon = Math.acos(4 / R0 - 1);
+  const etaBirth = etaHorizon - chi0;
+  const k = Math.sqrt(R0 ** 3 / 8);
+  const out: CollapseSample[] = [];
+  for (let i = 0; i <= samples; i++) {
+    const eta = (Math.PI * i) / samples;
+    const scale = (am / 2) * (1 + Math.cos(eta));
+    const chi = chi0 - (etaHorizon - eta);
+    let horizon = NaN;
+    if (eta >= etaHorizon) horizon = 2;
+    else if (chi >= 0) horizon = scale * Math.sin(chi);
+    out.push({ eta, tau: k * (eta + Math.sin(eta)), surface: scale * Math.sin(chi0), horizon });
+  }
+  return { samples: out, etaHorizon, etaBirth, chi0 };
+}

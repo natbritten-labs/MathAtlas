@@ -23,7 +23,8 @@ import {
 import { S2_ASTROMETRY, S2_PUBLISHED, S2_RADIAL_VELOCITY } from '@/lib/black-holes/data/s2';
 import { KNOWN_BLACK_HOLES, GW_CATALOGUES } from '@/lib/black-holes/data/catalogue';
 import { chiSquared, eccentricAnomaly, fitOrbit, keplerMass, keplerPeriod, pericentre, skyPosition, type OrbitElements } from '@/lib/black-holes/kepler';
-import { chandrasekharMass, electronPressure, laneEmden, massRadiusCurve, neutronStar, whiteDwarf } from '@/lib/black-holes/collapse';
+import { chandrasekharMass, electronPressure, laneEmden, massRadiusCurve, neutronStar, osCollapse, whiteDwarf } from '@/lib/black-holes/collapse';
+import { WHITE_DWARFS } from '@/lib/black-holes/data/compact-stars';
 import { entanglementEntropy, hawkingCurve, hermitianEigenvalues, pageCurve, pageEntropy, randomState, rng } from '@/lib/black-holes/information';
 import { M_SUN } from '@/lib/black-holes/units';
 
@@ -212,6 +213,42 @@ describe('collapse', () => {
     expect(b.mass / a.mass).toBeCloseTo(2, 2);
     expect(a.radiusKm).toBeCloseTo(Math.PI * Math.sqrt(100 / (2 * Math.PI)) * 1.4766, 0);
     expect(best.compactness).toBeLessThan(1);
+  });
+
+  it('the measured white dwarfs lie near the zero-temperature curve', () => {
+    // For each star, find the model of the same mass and compare radii: within about 15%
+    // (real white dwarfs are warm and have thin envelopes the model leaves out).
+    for (const star of WHITE_DWARFS) {
+      let lo = 0.05;
+      let hi = 50;
+      for (let i = 0; i < 50; i++) {
+        const mid = Math.sqrt(lo * hi);
+        if (whiteDwarf(mid).mass < star.mass) lo = mid;
+        else hi = mid;
+      }
+      const model = whiteDwarf(Math.sqrt(lo * hi));
+      expect(Math.abs(model.radiusKm / star.radiusKm - 1)).toBeLessThan(0.15);
+    }
+  });
+
+  it('Oppenheimer–Snyder: the horizon is born at the centre and reaches 2M as the surface does', () => {
+    for (const R0 of [3, 5, 10, 40]) {
+      const { samples, etaHorizon, etaBirth, chi0 } = osCollapse(R0, 2000);
+      expect(Math.sin(chi0) ** 2).toBeCloseTo(2 / R0, 12);
+      expect(samples[0].surface).toBeCloseTo(R0, 10);
+      expect(etaBirth).toBeGreaterThan(0);
+      // The surface follows the cycloid of a particle falling from rest at R₀.
+      for (const s of samples) expect(s.surface).toBeCloseTo((R0 / 2) * (1 + Math.cos(s.eta)), 9);
+      // The horizon grows monotonically from 0 to 2, never outside the surface.
+      const h = samples.filter((s) => Number.isFinite(s.horizon));
+      expect(h[0].eta).toBeGreaterThanOrEqual(etaBirth);
+      for (let i = 1; i < h.length; i++) {
+        if (h[i].eta <= etaHorizon) expect(h[i].horizon).toBeGreaterThanOrEqual(h[i - 1].horizon - 1e-12);
+        if (h[i].eta <= etaHorizon) expect(h[i].horizon).toBeLessThanOrEqual(h[i].surface + 1e-9);
+      }
+      const surfaceAtH = (R0 / 2) * (1 + Math.cos(etaHorizon));
+      expect(surfaceAtH).toBeCloseTo(2, 12);
+    }
   });
 });
 
