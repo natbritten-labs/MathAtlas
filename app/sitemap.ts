@@ -42,6 +42,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.8,
     },
+    {
+      url: `${baseUrl}/about`,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
   ];
 
   for (const { route, slugs } of sitemapSections()) {

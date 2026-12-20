@@ -111,6 +111,12 @@ export function AtlasHero({ dots }: { dots: readonly GlobeDot[] }) {
       style={{ '--atlas': getAtlas(atlas).color } as React.CSSProperties}
     >
       <ParticleBackgroundWrapper atlas={atlas} />
+      <Link
+        href="/about"
+        className="absolute left-4 top-4 z-20 rounded-md p-2 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        What is MathAtlas?
+      </Link>
       <a
         href={SOURCE_URL}
         aria-label="MathAtlas source on GitHub"

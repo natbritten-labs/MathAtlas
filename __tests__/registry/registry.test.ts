@@ -21,7 +21,7 @@ const read = (file: string) => fs.readFileSync(path.join(root, file), 'utf8');
 const ids = MATH_MODULES.map((m) => m.id) as ModuleId[];
 
 /** Top-level app folders that are not math modules. */
-const NOT_MODULES = new Set(['(atlases)', 'api', 'atlas', 'narrations', 'og', 'search', 'solve', 'the-cube']);
+const NOT_MODULES = new Set(['about', '(atlases)', 'api', 'atlas', 'narrations', 'og', 'search', 'solve', 'the-cube']);
 
 /** The atlas homepages live in a route group, which adds no URL segment. */
 const ATLAS_GROUP = '(atlases)';
@@ -161,6 +161,7 @@ describe('sitemap', () => {
   it('covers the atlas homepages, every registered module and lesson, the atlas graph, the cube, and nothing else', () => {
     const expected = [
       ...ATLASES.map((atlas) => atlas.route),
+      '/about',
       '/atlas',
       ...MATH_MODULES.flatMap((m) => sectionPaths(`/${m.id}`, m.pages.map((p) => p.slug))),
       ...sectionPaths('/the-cube', THE_CUBE_PAGES.map((p) => p.slug)),
