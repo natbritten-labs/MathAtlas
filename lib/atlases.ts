@@ -81,6 +81,7 @@ export function atlasTitle(id: AtlasId): string {
 
 /** Modules outside MathAtlas. Every other module is a math module. */
 const SISTER_MODULES: Partial<Record<ModuleId, Exclude<AtlasId, 'math'>>> = {
+  'black-holes': 'physics',
   'classical-mechanics': 'physics',
   electromagnetism: 'physics',
   fluids: 'physics',

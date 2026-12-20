@@ -52,11 +52,15 @@ export default function RelativityOverview() {
         <Link href="/lie-groups" className="text-rose-600 dark:text-rose-400 hover:underline">
           Lie Groups
         </Link>
-        {' '}for the Lorentz group of spacetime symmetries, and{' '}
+        {' '}for the Lorentz group of spacetime symmetries,{' '}
         <Link href="/electromagnetism" className="text-purple-600 dark:text-purple-400 hover:underline">
           Electromagnetism
         </Link>
-        {' '}for the prototype field theory that motivated special relativity.
+        {' '}for the prototype field theory that motivated special relativity, and{' '}
+        <Link href="/black-holes" className="text-teal-600 dark:text-teal-400 hover:underline">
+          Black Holes
+        </Link>
+        {' '}for horizons, orbits, ray-traced views and the first images in depth.
       </p>
     </ModuleOverviewLayout>
   );

@@ -3175,6 +3175,18 @@ export function WavesAndOpticsIcon({ className = '', size = 32 }: IconProps) {
   );
 }
 
+export function BlackHolesIcon({ className = '', size = 32 }: IconProps) {
+  // A black hole's shadow ringed by light, with a tilted accretion disk passing in front of it.
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <circle cx="16" cy="15" r="9" className="fill-teal-500/15 stroke-teal-500 dark:stroke-teal-300" strokeWidth="1.6" />
+      <circle cx="16" cy="15" r="6.2" className="fill-slate-950 dark:fill-black" />
+      <ellipse cx="16" cy="16.5" rx="14" ry="3.6" className="stroke-amber-400" strokeWidth="1.8" />
+      <path d="M 9.8 18.2 Q 16 20.6 22.2 18.2" className="stroke-orange-500 dark:stroke-orange-300" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Element> = {
   'group-theory': GroupTheoryIcon,
   'galois-theory': GaloisTheoryIcon,
@@ -3245,6 +3257,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'classical-mechanics': MechanicsIcon,
   'thermodynamics': ThermoIcon,
   'waves-and-optics': WavesAndOpticsIcon,
+  'black-holes': BlackHolesIcon,
   'geometry': GeometryIcon,
   'yang-mills': YangMillsIcon,
   'hodge-conjecture': HodgeIcon,

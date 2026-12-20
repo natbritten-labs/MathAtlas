@@ -98,6 +98,7 @@ import { FUNCTIONS_PAGES } from './functions-config';
 import { THEORY_OF_COMPUTATION_PAGES } from './theory-of-computation-config';
 import { HOW_COMPUTERS_WORK_PAGES } from './how-computers-work-config';
 import { WAVES_AND_OPTICS_PAGES } from './waves-and-optics-config';
+import { BLACK_HOLES_PAGES } from './black-holes-config';
 
 /**
  * The math module registry: the single source of truth for which modules
@@ -1687,6 +1688,26 @@ export const MATH_MODULES = [
       'From Hooke and Huygens through Young, Fresnel and Maxwell to single photons, electrons and atoms',
     ],
     pages: WAVES_AND_OPTICS_PAGES,
+  },
+  {
+    id: 'black-holes',
+    title: 'Black Holes',
+    description: 'What a black hole is, how one would look up close, and how we know they exist \u2014 horizons, orbits, bent light, a live ray tracer, spin, formation, the first photographs, colliding holes, Hawking radiation and the information paradox',
+    longDescription:
+      'Every effect here is computed from the geometry. Drop a probe towards the horizon and compare its clock with yours, throw orbits that precess and plunge, and steer light round the photon sphere. '
+      + 'Fly towards a black hole in a ray tracer that integrates the path of light for every pixel, with a glowing disk whose redshift and beaming come from the gas\u2019s motion. '
+      + 'Weigh the Milky Way\u2019s black hole from the real orbit of the star S2, rebuild an Event Horizon Telescope image from sparse samples, fit the chirp of the first gravitational waves, '
+      + 'and follow Hawking radiation to the information paradox and the Page curve.',
+    accentColor: 'teal',
+    features: [
+      'A WebGL ray tracer integrating null geodesics per pixel, checked against the same integrator on the CPU',
+      'An accretion disk with Page\u2013Thorne temperatures, gravitational redshift and Doppler beaming',
+      'Orbits, precession, the ISCO and the photon sphere integrated live and checked against exact results',
+      'The real orbit of S2 fitted to weigh Sagittarius A*, and the real GW150914 strain fitted for its chirp mass',
+      'Event Horizon Telescope coverage and image reconstruction, Kerr shadows from Bardeen\u2019s formula',
+      'Hawking evaporation, black-hole entropy and Page curves measured on random quantum states',
+    ],
+    pages: BLACK_HOLES_PAGES,
   },
   {
     id: 'geometry',
