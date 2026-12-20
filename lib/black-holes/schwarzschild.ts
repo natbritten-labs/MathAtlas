@@ -535,7 +535,8 @@ export function infallRedshift(R: number, r: number): number {
   const E = Math.sqrt(f(R));
   const fr = f(r);
   if (fr <= 0) return 0;
-  return E - Math.sqrt(Math.max(0, E * E - fr));
+  // E − √(E² − f), written to avoid cancellation near the horizon.
+  return fr / (E + Math.sqrt(Math.max(0, E * E - fr)));
 }
 
 /**
@@ -566,4 +567,37 @@ export function orbitClockRate(r: number): number {
 /** Tidal stretching per unit length along the radius, 2M/r³ (in units of 1/M²). */
 export function tidalStretch(r: number): number {
   return 2 / r ** 3;
+}
+
+export interface FrozenStarSample {
+  /** Arrival time far away, measured from the arrival of the first signal, in M. */
+  u: number;
+  r: number;
+  /** Received over emitted frequency. */
+  g: number;
+}
+
+/**
+ * What a distant observer receives from a probe dropped from rest at R: for emission radii
+ * approaching the horizon geometrically, the arrival time and the frequency ratio. Late on, g falls
+ * as e^(−u/4M), the hole's surface gravity κ = 1/4M setting the rate.
+ */
+export function frozenStarTrack(R: number, samples = 400, closest = 1e-12): FrozenStarSample[] {
+  const out: FrozenStarSample[] = [];
+  const u0 = arrivalTime(R, R * (1 - 1e-9));
+  for (let i = 0; i <= samples; i++) {
+    // From r = R down to 2(1 + closest), geometric in r − 2.
+    const s = (R - 2) * (closest * 2 / (R - 2)) ** (i / samples);
+    const r = 2 + s;
+    const rr = Math.min(r, R * (1 - 1e-9));
+    out.push({ u: arrivalTime(R, rr) - u0, r: rr, g: infallRedshift(R, rr) });
+  }
+  return out;
+}
+
+/** The e-folding time of g over the last part of a frozen-star track (should approach 4M). */
+export function redshiftEfoldTime(track: readonly FrozenStarSample[]): number {
+  const a = track[Math.floor(track.length * 0.8)];
+  const b = track[track.length - 1];
+  return (b.u - a.u) / Math.log(a.g / b.g);
 }

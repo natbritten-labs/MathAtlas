@@ -3,6 +3,8 @@ import {
   B_CRIT,
   ISCO,
   arrivalTime,
+  frozenStarTrack,
+  redshiftEfoldTime,
   circularOrbit,
   circularRadii,
   closestApproach,
@@ -262,5 +264,20 @@ describe('falling in', () => {
     const near = arrivalTime(R, 2.001);
     const nearer = arrivalTime(R, 2.00001);
     expect(nearer - near).toBeGreaterThan(15);
+  });
+});
+
+describe('the frozen star', () => {
+  it('fades with the e-folding time 4M set by the surface gravity, for any starting radius', () => {
+    for (const R of [4, 10, 30]) {
+      const track = frozenStarTrack(R, 600);
+      expect(track[0].u).toBeCloseTo(0, 9);
+      expect(track[0].g).toBeCloseTo(Math.sqrt(1 - 2 / R), 4);
+      for (let i = 1; i < track.length; i++) {
+        expect(track[i].u).toBeGreaterThan(track[i - 1].u);
+        expect(track[i].g).toBeLessThan(track[i - 1].g);
+      }
+      expect(redshiftEfoldTime(track)).toBeCloseTo(4, 3);
+    }
   });
 });

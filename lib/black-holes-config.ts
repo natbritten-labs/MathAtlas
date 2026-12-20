@@ -17,7 +17,7 @@ export const BLACK_HOLES_PAGES: LessonInfo[] = [
     title: 'What Is a Black Hole?',
     shortTitle: 'What Is One?',
     description:
-      'Michell’s dark stars of 1783, the escape velocity that reaches the speed of light, the Schwarzschild radius of anything you type, and why the biggest black holes are less dense than water',
+      'Michell’s dark stars of 1783, the escape velocity that reaches the speed of light, the size of the horizon for any mass, and why the biggest black holes are thinner than air',
     demoCount: 3,
   },
   {
