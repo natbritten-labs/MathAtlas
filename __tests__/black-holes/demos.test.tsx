@@ -24,6 +24,9 @@ import { EfficiencyDemo } from '@/components/BlackHoles/Disk/EfficiencyDemo';
 import { HorizonTideDemo } from '@/components/BlackHoles/Tides/HorizonTideDemo';
 import { CloudFallDemo } from '@/components/BlackHoles/Tides/CloudFallDemo';
 import { DisruptionDemo } from '@/components/BlackHoles/Tides/DisruptionDemo';
+import { ClockRatesDemo } from '@/components/BlackHoles/Time/ClockRatesDemo';
+import { TripDemo } from '@/components/BlackHoles/Time/TripDemo';
+import { MillerDemo } from '@/components/BlackHoles/Time/MillerDemo';
 // @demo-imports
 
 /**
@@ -101,6 +104,7 @@ const DEMOS = {
   ViewDemo, RingAnglesDemo, GpuCpuDemo,
   DiskViewDemo, RedshiftMapDemo, EfficiencyDemo,
   HorizonTideDemo, CloudFallDemo, DisruptionDemo,
+  ClockRatesDemo, TripDemo, MillerDemo,
   // @demo-list
 };
 

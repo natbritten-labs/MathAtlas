@@ -99,7 +99,7 @@ export function formatDuration(s: number): string {
 }
 
 function years(y: number): string {
-  if (y < 1e4) return `${trim(y)} years`;
+  if (y < 1e6) return `${trim(y)} years`;
   if (y < 1e9) return `${trim(y / 1e6)} million years`;
   if (y < 1e12) return `${trim(y / 1e9)} billion years`;
   return `${sci(y)} years`;

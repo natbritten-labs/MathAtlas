@@ -254,3 +254,21 @@ describe('inspiral', () => {
     expect(fitH.mc).toBeLessThan(45);
   });
 });
+
+describe('clocks on Kerr orbits', () => {
+  it('reduce to √(1 − 3M/r) without spin and slow without limit as the spin nears 1', async () => {
+    const { orbitClockRateKerr, spinDeficitForSlowdown, iscoRadius } = await import('@/lib/black-holes/kerr');
+    for (const r of [6, 10, 40]) expect(orbitClockRateKerr(0, r)).toBeCloseTo(Math.sqrt(1 - 3 / r), 12);
+    let prev = Infinity;
+    for (const k of [2, 4, 6, 8, 10]) {
+      const a = 1 - 10 ** -k;
+      const rate = orbitClockRateKerr(a, iscoRadius(a, true));
+      expect(rate).toBeLessThan(prev);
+      prev = rate;
+    }
+    // One hour for seven years needs the spin within about one part in 10¹⁴ of the maximum.
+    const deficit = spinDeficitForSlowdown(7 * 365.25 * 24);
+    expect(deficit).toBeGreaterThan(1e-14);
+    expect(deficit).toBeLessThan(2e-14);
+  });
+});

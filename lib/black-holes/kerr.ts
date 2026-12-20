@@ -206,3 +206,34 @@ export function penroseRange(a: number, r: number, mu1 = 0): [number, number] | 
   };
   return [edge(lo, lo - 0.02), edge(hi, hi + 0.02)];
 }
+
+/**
+ * Clock rate dτ/dt of a prograde circular equatorial orbit at Boyer–Lindquist radius r around a
+ * Kerr hole of spin a, compared with a clock far away (G = c = M = 1):
+ *   dt/dτ = (r^(3/2) + a) / (r^(3/4) √(r^(3/2) − 3r^(1/2) + 2a)).
+ */
+export function orbitClockRateKerr(a: number, r: number): number {
+  const s = r ** 1.5 - 3 * Math.sqrt(r) + 2 * a;
+  if (!(s > 0)) return 0;
+  return (r ** 0.75 * Math.sqrt(s)) / (r ** 1.5 + a);
+}
+
+/**
+ * The spin at which a planet on the innermost stable prograde orbit ages `factor` times more slowly
+ * than a clock far away, found by bisection on log(1 − a). Returns 1 − a, which is tiny.
+ */
+export function spinDeficitForSlowdown(factor: number): number {
+  let lo = -20; // log10(1 − a)
+  let hi = -0.01;
+  const slow = (k: number) => {
+    const a = 1 - 10 ** k;
+    return 1 / orbitClockRateKerr(a, iscoRadius(a, true));
+  };
+  if (slow(hi) >= factor) return 10 ** hi;
+  for (let i = 0; i < 200; i++) {
+    const mid = (lo + hi) / 2;
+    if (slow(mid) > factor) lo = mid;
+    else hi = mid;
+  }
+  return 10 ** ((lo + hi) / 2);
+}
