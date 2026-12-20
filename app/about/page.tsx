@@ -25,12 +25,12 @@ export default function AboutPage() {
             visuals to play with and audio to guide you.
           </p>
           <p>
-            It is created by{' '}
+            I&apos;m{' '}
             <a href="https://github.com/natbritten" className="text-foreground underline underline-offset-4">
               Nat Britten
             </a>
-            . Some of the topics, like physics and algebra, he knows deeply. Others he doesn&apos;t, and those are built
-            in the way he would have found useful for learning them.
+            , and I made it. Some of the topics, like physics and algebra, I know deeply. Others I don&apos;t, and I built
+            those the way I would have found useful for learning them.
           </p>
           <p>The demos are created with the help of Claude Opus 5.5, and the audio with ElevenLabs.</p>
         </div>
