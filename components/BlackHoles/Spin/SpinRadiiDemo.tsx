@@ -136,7 +136,7 @@ export function SpinRadiiDemo() {
         </Legend>
         <DemoNote>
           Radii are Boyer–Lindquist r in the equatorial plane: r<sub>+</sub> = M + √(M² − a²), ISCOs from Bardeen, Press and Teukolsky (1972), photon orbits 2M{'{'}1 + cos[⅔ arccos(∓a/M)]{'}'}. The markers are
-          zero-angular-momentum observers, turning at ω = −g_tφ/g_φφ, animated at 40M of far-away time per second. Near a = M, Boyer–Lindquist r squeezes several distinct places close to r = M.
+          zero-angular-momentum observers, turning at ω = −g<sub>tφ</sub>/g<sub>φφ</sub>, animated at 40M of far-away time per second. Near a = M, Boyer–Lindquist r squeezes several distinct places close to r = M.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

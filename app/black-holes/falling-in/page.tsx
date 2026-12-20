@@ -89,7 +89,7 @@ export default function FallingInPage() {
         <p className={PROSE}>
           Light that arrives late left from just above the horizon and climbs out with almost all its energy gone. The redshift factor falls exponentially, at a rate fixed by the hole alone:
         </p>
-        <Formula>g ≈ C e^(−u/4M), where u is the arrival time far away.</Formula>
+        <Formula>g ≈ C e<sup>−u/4M</sup>, where u is the arrival time far away.</Formula>
         <p className={PROSE}>
           The 4M is 1/κ, where κ = 1/4M is the hole’s surface gravity. The same κ sets the temperature of the Hawking radiation in{' '}
           <Link href="/black-holes/hawking-radiation" className={LINK}>
@@ -130,7 +130,7 @@ export default function FallingInPage() {
         <ul className="space-y-2 text-sm">
           <li>A probe falling from rest at R reaches the centre after proper time π√(R³/8) M; the horizon is crossed without any local drama.</li>
           <li>The far observer’s Schwarzschild time t runs to infinity at the horizon, so the crossing is never seen from outside.</li>
-          <li>Light from the probe is redshifted by a factor that falls as e^(−u/4M), and only finitely many signals ever get out.</li>
+          <li>Light from the probe is redshifted by a factor that falls as e<sup>−u/4M</sup>, and only finitely many signals ever get out.</li>
           <li>Signals sent from inside the horizon never reach the outside.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">

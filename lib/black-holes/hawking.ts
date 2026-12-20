@@ -27,11 +27,6 @@ export function entropyInKB(massKg: number): number {
   return (C ** 3 * horizonAreaSI(massKg)) / (4 * G * HBAR);
 }
 
-/** Planck length √(ħG/c³), m. */
-export const PLANCK_LENGTH = Math.sqrt((HBAR * G) / C ** 3);
-/** Planck mass √(ħc/G), kg. */
-export const PLANCK_MASS = Math.sqrt((HBAR * C) / G);
-
 /** Photon-only blackbody power σT⁴A, W. */
 export function hawkingPower(massKg: number): number {
   return SIGMA_SB * hawkingTemperature(massKg) ** 4 * horizonAreaSI(massKg);

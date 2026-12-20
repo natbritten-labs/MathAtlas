@@ -87,8 +87,8 @@ export function WhiteDwarfDemo() {
           </Key>
         </Legend>
         <DemoNote>
-          Each point solves dP/dr = −Gmρ/r², dm/dr = 4πr²ρ with the exact pressure of a cold electron gas and two nucleons per electron, as for carbon and oxygen. The limit is (√(3π)/2) ω₃ (ħc/G)^(3/2)
-          / (2m_u)² with ω₃ = 2.018 from the Lane–Emden equation, solved here too. Measurements: Bond et al. 2017 (Sirius B; 40 Eridani B), Mason et al. 2017.
+          Each point solves dP/dr = −Gmρ/r², dm/dr = 4πr²ρ with the exact pressure of a cold electron gas and two nucleons per electron, as for carbon and oxygen. The limit is (√(3π)/2) ω₃ (ħc/G)<sup>3/2</sup>{' '}
+          / (2m<sub>u</sub>)² with ω₃ = 2.018 from the Lane–Emden equation, solved here too. Measurements: Bond et al. 2017 (Sirius B; 40 Eridani B), Mason et al. 2017.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

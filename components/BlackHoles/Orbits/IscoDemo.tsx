@@ -88,7 +88,7 @@ export function IscoDemo() {
           </Key>
         </Legend>
         <DemoNote>
-          Circular orbits: L² = r²/(r − 3), E = (1 − 2/r)/√(1 − 3/r), Ω = r^(−3/2) in units of M. The energy given up is 1 − E, about 5.7% at 6M.
+          Circular orbits: L² = r²/(r − 3), E = (1 − 2/r)/√(1 − 3/r), Ω = r<sup>−3/2</sup> in units of M. The energy given up is 1 − E, about 5.7% at 6M.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

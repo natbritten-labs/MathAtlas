@@ -122,7 +122,7 @@ export function ChirpDemo() {
           <Key colour={INK.gr}>strain, normalised to the peak of the inspiral</Key>
         </Legend>
         <DemoNote>
-          Leading order: f(τ) = (1/π)(5/(256τ))^(3/8)(G𝓜/c³)^(−5/8), with 𝓜 = (m₁m₂)^(3/5)/(m₁ + m₂)^(1/5), cut at the ISCO frequency of the total mass. The ringdown uses the Berti–Cardoso–Will fit for
+          Leading order: f(τ) = (1/π)(5/(256τ))<sup>3/8</sup>(G𝓜/c³)<sup>−5/8</sup>, with 𝓜 = (m₁m₂)<sup>3/5</sup>/(m₁ + m₂)<sup>1/5</sup>, cut at the ISCO frequency of the total mass. The ringdown uses the Berti–Cardoso–Will fit for
           a final hole of 95% of the total mass with the estimated spin. Real waveforms come from numerical relativity and differ near merger. Sound is limited in volume and stops when you scroll
           away.
         </DemoNote>

@@ -191,7 +191,7 @@ function table(): Float32Array {
 }
 
 /** The disk's texture: spiral streaks that wind up as the inner gas laps the outer. */
-export function diskTexture(r: number, angle: number, time: number, rOut: number): number {
+function diskTexture(r: number, angle: number, time: number, rOut: number): number {
   const a = angle + time * r ** -1.5;
   const lr = Math.log(r);
   const s1 = Math.sin(7 * a + 9 * lr) * Math.sin(13 * a - 5 * lr + 1.3);
@@ -206,7 +206,7 @@ function smoothstep(a: number, b: number, x: number): number {
 }
 
 /** Linear-light colour of the sky in direction d. */
-export function skyColour(d: Vec3, mode: SkyMode, galaxy: Vec3): Vec3 {
+function skyColour(d: Vec3, mode: SkyMode, galaxy: Vec3): Vec3 {
   if (mode === 'grid') {
     const lat = Math.asin(Math.max(-1, Math.min(1, d[1])));
     const lon = Math.atan2(d[2], d[0]);
@@ -257,7 +257,7 @@ export function skyColour(d: Vec3, mode: SkyMode, galaxy: Vec3): Vec3 {
 }
 
 /** Linear-light colour along one ray, before tone mapping. */
-export function shadeOutcome(o: RayOutcome, cameraR: number, s: ShadeSettings): Vec3 {
+function shadeOutcome(o: RayOutcome, cameraR: number, s: ShadeSettings): Vec3 {
   if (o.kind === 'captured') return [0, 0, 0];
   if (o.kind === 'sky') return skyColour(o.dir, s.sky, s.galaxy);
   const g = s.beaming ? diskRedshift(o.r, o.lambda, cameraR) : 1;
@@ -268,7 +268,7 @@ export function shadeOutcome(o: RayOutcome, cameraR: number, s: ShadeSettings): 
 }
 
 /** Tone map and gamma: 1 − e^(−exposure·c), then sRGB. Returns 0–255. */
-export function toDisplay(c: Vec3, exposure: number): Vec3 {
+function toDisplay(c: Vec3, exposure: number): Vec3 {
   return c.map((v) => {
     const x = 1 - Math.exp(-exposure * Math.max(0, v));
     const srgb = x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055;

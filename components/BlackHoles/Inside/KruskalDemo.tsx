@@ -184,7 +184,7 @@ export function KruskalDemo() {
           </Key>
         </Legend>
         <DemoNote>
-          Kruskal coordinates U = T − X and V = T + X satisfy UV = (1 − r/2M) e^(r/2M), so radial light runs along lines of constant U or V. The fall uses the exact cycloid solution, written so it
+          Kruskal coordinates U = T − X and V = T + X satisfy UV = (1 − r/2M) e<sup>r/2M</sup>, so radial light runs along lines of constant U or V. The fall uses the exact cycloid solution, written so it
           passes smoothly through U = 0. The Penrose view plots arctan V − arctan U across and arctan V + arctan U up. The faint parts are the rest of the eternal black hole’s extension, a white hole
           and a second exterior, which a black hole formed by collapse does not have.
         </DemoNote>

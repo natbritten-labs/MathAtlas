@@ -105,11 +105,11 @@ export default function BendingLightPage() {
         </p>
         <DeepDive title="Where the factor 535 comes from" accentColor="teal">
           <p>
-            Near the top of the potential, write u = 1/3 + δ. The orbit equation becomes δ″ ≈ δ to first order: small departures from the photon sphere grow like e^φ. A ray that starts its
+            Near the top of the potential, write u = 1/3 + δ. The orbit equation becomes δ″ ≈ δ to first order: small departures from the photon sphere grow like e<sup>φ</sup>. A ray that starts its
             approach a distance ε from the critical one therefore stays near 3M for an angle of about ln(1/ε) before it peels off. Doing the bookkeeping exactly gives
           </p>
-          <Formula>bending ≈ −ln(b/b_c − 1) + ln(216(7 − 4√3)) − π,</Formula>
-          <p>so each extra 2π of bending needs b/b_c − 1 smaller by e^(2π) ≈ 535.</p>
+          <Formula>bending ≈ −ln(b/b<sub>c</sub> − 1) + ln(216(7 − 4√3)) − π,</Formula>
+          <p>so each extra 2π of bending needs b/b<sub>c</sub> − 1 smaller by e<sup>2π</sup> ≈ 535.</p>
         </DeepDive>
       </section>
 
@@ -118,7 +118,7 @@ export default function BendingLightPage() {
           <li>Light obeys u″ = −u + 3u² with u = M/r; the 3u² term is general relativity.</li>
           <li>Rays with impact parameter below √27 M ≈ 5.196 M are captured. The photon sphere at 3M is an unstable circular orbit for light.</li>
           <li>Far away the bending is 4M/b, twice the Newtonian value; for light grazing the Sun it is 1.75 arcseconds.</li>
-          <li>Near b = √27 M the bending grows like −ln(b/b_c − 1): one more loop for every factor of 535.</li>
+          <li>Near b = √27 M the bending grows like −ln(b/b<sub>c</sub> − 1): one more loop for every factor of 535.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also: <ModuleLink href="/relativity">Relativity</ModuleLink> for gravitational lensing by galaxies and stars,{' '}

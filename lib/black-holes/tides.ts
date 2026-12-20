@@ -10,7 +10,7 @@ import { C, G } from './units';
  */
 
 /** Difference in acceleration between head and feet, m/s², across length L metres at radius r metres. */
-export function tidalAcceleration(massKg: number, r: number, L: number): number {
+function tidalAcceleration(massKg: number, r: number, L: number): number {
   return (2 * G * massKg * L) / r ** 3;
 }
 

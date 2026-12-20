@@ -150,7 +150,7 @@ export default function WhatIsABlackHolePage() {
         </DeepDive>
         <DeepDive title="Why the density falls as 1/M²" accentColor="teal">
           <p>The horizon’s radius grows like M, so the volume inside it grows like M³. Dividing,</p>
-          <Formula>ρ = M / ((4/3)π r_s³) = 3c⁶ / (32π G³ M²).</Formula>
+          <Formula>ρ = M / ((4/3)π r<sub>s</sub>³) = 3c⁶ / (32π G³ M²).</Formula>
           <p>
             Set ρ equal to the density of water, 1,000 kg/m³, and solve for M: about 1.4 × 10⁸ solar masses. Heavier black holes are, on average, less dense than water. This is the
             flat-space volume; inside the horizon the radial direction is timelike, so “the volume inside” has no single meaning, and the number is best read as a measure of how compact the hole is.

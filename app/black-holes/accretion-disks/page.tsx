@@ -55,7 +55,7 @@ export default function AccretionDisksPage() {
             F(r) = (3Ṁ / 8πM²) · [x − x₀ − (√3/2) ln((x − √3)/(x₀ − √3)) + (√3/2) ln((x + √3)/(x₀ + √3))] / (x⁴(x³ − 3x)),
           </Formula>
           <p>
-            with x = √(r/M) and x₀ = √6. It is zero at the inner edge, peaks at r = {peak.toFixed(2)}M, and falls as r⁻³ far out, like Newton’s disk. The temperature is (F/σ)^(1/4). Because the
+            with x = √(r/M) and x₀ = √6. It is zero at the inner edge, peaks at r = {peak.toFixed(2)}M, and falls as r⁻³ far out, like Newton’s disk. The temperature is (F/σ)<sup>1/4</sup>. Because the
             specific intensity divided by the cube of frequency is the same for every observer, the light received is brighter by g⁴ and its temperature is shifted by g.
           </p>
         </DeepDive>

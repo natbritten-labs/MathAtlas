@@ -101,7 +101,7 @@ export function LastMomentsDemo() {
         </Legend>
         <DemoNote>
           Inside the horizon a radial geodesic of energy E has (dr/dτ)² = E² − 1 + 2M/r, and every E is allowed. The proper time to r = 0 is ∫ dr/√(E² − 1 + 2M/r), largest for E = 0, where it is πM
-          from the horizon. The burn is taken as instantaneous; its speed change is the relative speed of the two geodesics at r_b. Times for Sagittarius A* use the mass from GRAVITY (2022).
+          from the horizon. The burn is taken as instantaneous; its speed change is the relative speed of the two geodesics at r<sub>b</sub>. Times for Sagittarius A* use the mass from GRAVITY (2022).
         </DemoNote>
       </DemoControls>
     </DemoFrame>

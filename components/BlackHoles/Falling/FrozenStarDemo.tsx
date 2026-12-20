@@ -125,7 +125,7 @@ export function FrozenStarDemo() {
         <Legend>
           <Key colour={INK.light}>g along the lamp’s fall</Key>
           <Key colour={INK.exact} dashed>
-            e^(−u/4M)
+            e<sup>−u/4M</sup>
           </Key>
         </Legend>
         <DemoNote>

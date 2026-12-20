@@ -170,7 +170,7 @@ export function CollapseDemo() {
           </Key>
         </Legend>
         <DemoNote>
-          Inside, the dust is a closed universe in miniature with scale factor a(η) = (a_m/2)(1 + cos η); its surface follows the same cycloid as a particle falling from rest at R₀. The event horizon is
+          Inside, the dust is a closed universe in miniature with scale factor a(η) = (a<sub>m</sub>/2)(1 + cos η); its surface follows the same cycloid as a particle falling from rest at R₀. The event horizon is
           the outgoing light ray that reaches the surface exactly as it crosses 2M, traced back to the centre. Real stars have pressure and spin, and collapse in a supernova rather than from rest; the
           geometry of the result is the same.
         </DemoNote>

@@ -97,7 +97,7 @@ export interface Observations {
 const KEYS: (keyof OrbitElements)[] = ['P', 'T', 'e', 'a', 'i', 'node', 'peri', 'R0'];
 
 /** Weighted residuals (data − model)/σ, with `floor` mas and `vFloor` km/s added in quadrature. */
-export function residuals(el: OrbitElements, obs: Observations, floor = 0.5, vFloor = 10): number[] {
+function residuals(el: OrbitElements, obs: Observations, floor = 0.5, vFloor = 10): number[] {
   const out: number[] = [];
   for (const [t, x, sx, y, sy] of obs.astrometry) {
     const p = skyPosition(el, t);

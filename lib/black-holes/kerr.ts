@@ -37,12 +37,6 @@ export function circularEnergy(a: number, r: number, prograde = true): number {
   return (r ** 1.5 - 2 * sq + s * a) / (r ** 0.75 * Math.sqrt(r ** 1.5 - 3 * sq + 2 * s * a));
 }
 
-/** Angular velocity dφ/dt of the equatorial circular orbit at r. */
-export function circularOmega(a: number, r: number, prograde = true): number {
-  const s = prograde ? 1 : -1;
-  return s / (r ** 1.5 + s * a);
-}
-
 /** Radiative efficiency of a thin disk ending at the ISCO: 1 − E_ISCO. 5.7% at a = 0, 42% as a → 1. */
 export function efficiency(a: number, prograde = true): number {
   return 1 - circularEnergy(a, iscoRadius(a, prograde), prograde);

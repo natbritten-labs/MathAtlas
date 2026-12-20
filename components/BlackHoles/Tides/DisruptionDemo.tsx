@@ -88,7 +88,7 @@ export function DisruptionDemo() {
           </Key>
         </Legend>
         <DemoNote>
-          r_t = R*(M/m*)^(1/3) is the usual order-of-magnitude estimate, where the hole’s tide across the star matches the star’s own gravity; detailed simulations shift it by factors of order one.
+          r<sub>t</sub> = R<sub>*</sub>(M/m<sub>*</sub>)<sup>1/3</sup> is the usual order-of-magnitude estimate, where the hole’s tide across the star matches the star’s own gravity; detailed simulations shift it by factors of order one.
           Stars: a Sun-like star; a red giant of 1.2 solar masses and 30 solar radii; a white dwarf of 0.6 solar masses and 8,800 km.
         </DemoNote>
       </DemoControls>

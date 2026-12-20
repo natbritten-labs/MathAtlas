@@ -114,7 +114,7 @@ export function RedshiftMapDemo() {
           )}
         </DemoCallout>
         <DemoNote>
-          g = 1/(√(1 − 2M/r_obs) · uᵗ · (1 − Ωλ)), with uᵗ = 1/√(1 − 3M/r), Ω = √(M/r³) and λ the photon’s angular momentum per unit energy about the disk’s axis, read off each traced ray.
+          g = 1/(√(1 − 2M/r<sub>obs</sub>) · uᵗ · (1 − Ωλ)), with uᵗ = 1/√(1 − 3M/r), Ω = √(M/r³) and λ the photon’s angular momentum per unit energy about the disk’s axis, read off each traced ray.
           Camera at 100M, disk from 6M to 20M, {W} × {H} rays.
         </DemoNote>
       </DemoControls>

@@ -74,7 +74,7 @@ export function WindingsDemo() {
             <>The ray swings round the hole by less than a full turn. Push k up: the closer b gets to √27 M, the longer the ray lingers near the photon sphere at 3M.</>
           ) : (
             <>
-              The ray goes round {Math.floor(loops)} full {Math.floor(loops) === 1 ? 'time' : 'times'} before escaping. Each extra loop takes another factor of e^(2π) ≈ 535 in closeness, so the
+              The ray goes round {Math.floor(loops)} full {Math.floor(loops) === 1 ? 'time' : 'times'} before escaping. Each extra loop takes another factor of e<sup>2π</sup> ≈ 535 in closeness, so the
               bending grows by 2π every 2.73 steps of k. These rays make the thin rings of light around a black hole’s shadow.
             </>
           )}

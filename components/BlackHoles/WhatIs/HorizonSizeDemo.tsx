@@ -111,7 +111,7 @@ export function HorizonSizeDemo() {
           )}
         </DemoCallout>
         <DemoNote>
-          r_s = 2GM/c² with G = 6.674 3 × 10⁻¹¹ m³ kg⁻¹ s⁻² and c = 299,792,458 m/s. For the Sun it is 2.95 km. Reference sizes are rough diameters. Presets are measured masses: Gaia BH3,
+          r<sub>s</sub> = 2GM/c² with G = 6.674 3 × 10⁻¹¹ m³ kg⁻¹ s⁻² and c = 299,792,458 m/s. For the Sun it is 2.95 km. Reference sizes are rough diameters. Presets are measured masses: Gaia BH3,
           Sagittarius A* and M87*, with sources in the table below.
         </DemoNote>
       </DemoControls>

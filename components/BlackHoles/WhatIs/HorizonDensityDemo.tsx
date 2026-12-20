@@ -84,7 +84,7 @@ export function HorizonDensityDemo() {
           </Key>
         </Legend>
         <DemoNote>
-          The “volume” here is the flat-space (4/3)πr_s³; inside a horizon space and time trade roles, so this is a bookkeeping density, not something an observer could measure. Nuclear
+          The “volume” here is the flat-space (4/3)πr<sub>s</sub>³; inside a horizon space and time trade roles, so this is a bookkeeping density, not something an observer could measure. Nuclear
           density 2.3 × 10¹⁷ kg/m³ is a typical value.
         </DemoNote>
       </DemoControls>

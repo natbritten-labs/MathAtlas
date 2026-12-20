@@ -34,7 +34,7 @@ export function rng(seed: number): () => number {
 }
 
 /** Standard normal sample by Box–Muller. */
-export function gaussian(rand: () => number): number {
+function gaussian(rand: () => number): number {
   const u = Math.max(1e-300, rand());
   return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rand());
 }

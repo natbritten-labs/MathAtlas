@@ -123,8 +123,8 @@ export interface StarModel {
   compactness: number;
 }
 
-export const NS_K = 100;
-export const NS_GAMMA = 2;
+const NS_K = 100;
+const NS_GAMMA = 2;
 const KM_PER_UNIT = 1.4766250385;
 
 export function neutronStar(rhoC: number, relativistic = true, K = NS_K, gamma = NS_GAMMA): StarModel {
@@ -174,22 +174,6 @@ export function massRadiusCurve(relativistic: boolean, rhoMin = 2e-4, rhoMax = 1
 }
 
 /* ---------------- Oppenheimer–Snyder collapse ---------------- */
-
-/**
- * A ball of pressureless dust released from rest at radius R₀ (units of its mass M) collapses with
- * its surface following exactly the radial geodesic of a falling particle (see infallAt in
- * ./schwarzschild): r = (R₀/2)(1 + cos η), τ = √(R₀³/8)(η + sin η). J. R. Oppenheimer and
- * H. Snyder, "On continued gravitational contraction", Phys. Rev. 56, 455 (1939).
- * Inside, every shell reaches r = 0 at the same proper time π√(R₀³/8), the free-fall time.
- */
-export function freeFallTime(R0: number): number {
-  return Math.PI * Math.sqrt(R0 ** 3 / 8);
-}
-
-/** Free-fall time in seconds for a uniform ball of mean density ρ (kg/m³): π/2 · √(3/(8πGρ)) · … = √(3π/(32Gρ)). */
-export function freeFallTimeSI(density: number): number {
-  return Math.sqrt((3 * Math.PI) / (32 * G * density));
-}
 
 export interface CollapseSample {
   /** Cycloid angle η, shared by every shell of the dust ball. */

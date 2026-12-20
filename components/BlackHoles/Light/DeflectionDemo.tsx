@@ -104,7 +104,7 @@ export function DeflectionDemo() {
           </Key>
         </Legend>
         <DemoNote>
-          Exact bending: 2∫₀^u₀ du/√(1/b² − u²(1 − 2u)) − π, with the closest approach at u₀ = M/r_min, evaluated by Gauss–Legendre quadrature after a substitution that removes the square-root
+          Exact bending: 2∫₀<sup>u₀</sup> du/√(1/b² − u²(1 − 2u)) − π, with the closest approach at u₀ = M/r<sub>min</sub>, evaluated by Gauss–Legendre quadrature after a substitution that removes the square-root
           singularity. The Sun’s edge uses its nominal radius 695,700 km.
         </DemoNote>
       </DemoControls>

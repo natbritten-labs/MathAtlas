@@ -46,7 +46,7 @@ export const STATIONS: readonly Station[] = [
   { id: 'KP', name: 'Kitt Peak 12 m, Arizona', lat: 31.957, lon: -111.612, since: 2021 },
 ];
 
-export const EARTH_RADIUS = 6.371e6;
+const EARTH_RADIUS = 6.371e6;
 /** The EHT observes at 230 GHz: λ ≈ 1.3 mm. */
 export const WAVELENGTH = 299_792_458 / 230e9;
 /** One microarcsecond in radians. */
@@ -129,7 +129,7 @@ export interface SkyImage {
 }
 
 /** Sky angles (l east, m north) of pixel (i, j), radians. East is to the left, as astronomers draw it. */
-export function pixelAngle(img: SkyImage, i: number, j: number): [number, number] {
+function pixelAngle(img: SkyImage, i: number, j: number): [number, number] {
   const d = img.fov / img.n;
   return [-(i - (img.n - 1) / 2) * d, -(j - (img.n - 1) / 2) * d];
 }

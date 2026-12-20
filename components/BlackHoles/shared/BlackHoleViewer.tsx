@@ -31,10 +31,10 @@ export interface ViewerState {
   peakT: number;
 }
 
-export const MIN_DISTANCE = 2.5;
+const MIN_DISTANCE = 2.5;
 /** Exposure for the viewer: low enough that the beamed side of the disk does not saturate. */
 const VIEW_EXPOSURE = 0.5;
-export const MAX_DISTANCE = 200;
+const MAX_DISTANCE = 200;
 
 const DEFAULT_STATE: ViewerState = { r: 30, inclinationDeg: 80, yawDeg: 0, pitchDeg: 0, fovDeg: 60, disk: false, beaming: true, sky: 'stars', peakT: 4500 };
 

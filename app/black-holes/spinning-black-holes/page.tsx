@@ -51,8 +51,8 @@ export default function SpinningBlackHolesPage() {
           }
         >
           <p>
-            The Kerr metric has g_rr = Σ/Δ with Δ = r² − 2Mr + a². The horizon is where Δ = 0, which has largest root r<sub>+</sub>. A static observer has four-velocity along ∂_t, which is timelike only where
-            g_tt = −(1 − 2Mr/Σ) &lt; 0, with Σ = r² + a² cos²θ. That fails once r² − 2Mr + a² cos²θ &lt; 0, that is inside r = M + √(M² − a² cos²θ). There every observer must move round with the
+            The Kerr metric has g<sub>rr</sub> = Σ/Δ with Δ = r² − 2Mr + a². The horizon is where Δ = 0, which has largest root r<sub>+</sub>. A static observer has four-velocity along ∂<sub>t</sub>, which is timelike only where
+            g<sub>tt</sub> = −(1 − 2Mr/Σ) &lt; 0, with Σ = r² + a² cos²θ. That fails once r² − 2Mr + a² cos²θ &lt; 0, that is inside r = M + √(M² − a² cos²θ). There every observer must move round with the
             hole.
           </p>
         </TheoremProof>

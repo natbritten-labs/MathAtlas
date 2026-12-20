@@ -76,7 +76,7 @@ export function iscoFrequency(totalSolar: number): number {
  * Strain amplitude of the leading-order wave from a face-on binary at distance D (megaparsecs):
  *   h = (4/D) (G𝓜/c²)^(5/3) (πf/c)^(2/3).
  */
-export function strainAmplitude(f: number, mcSolar: number, distanceMpc: number): number {
+function strainAmplitude(f: number, mcSolar: number, distanceMpc: number): number {
   const D = distanceMpc * 1e6 * PARSEC;
   const gm = (G * mcSolar * M_SUN) / (C * C);
   return (4 / D) * gm ** (5 / 3) * ((Math.PI * f) / C) ** (2 / 3);

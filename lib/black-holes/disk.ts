@@ -117,7 +117,7 @@ const lobe = (l: number, mu: number, s1: number, s2: number) => {
  * and P. Shirley, "Simple analytic approximations to the CIE XYZ color matching functions",
  * Journal of Computer Graphics Techniques 2(2), 2013.
  */
-export function cie(l: number): [number, number, number] {
+function cie(l: number): [number, number, number] {
   return [
     1.056 * lobe(l, 599.8, 37.9, 31.0) + 0.362 * lobe(l, 442.0, 16.0, 26.7) - 0.065 * lobe(l, 501.1, 20.4, 26.2),
     0.821 * lobe(l, 568.8, 46.9, 40.5) + 0.286 * lobe(l, 530.9, 16.3, 31.1),

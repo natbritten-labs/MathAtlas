@@ -15,10 +15,7 @@
  */
 
 export const HORIZON = 2;
-export const PHOTON_SPHERE = 3;
 export const ISCO = 6;
-/** The innermost bound circular orbit, where a circular orbit has E = 1. */
-export const MARGINALLY_BOUND = 4;
 /** Critical impact parameter √27: light aimed closer than this falls in. */
 export const B_CRIT = Math.sqrt(27);
 
@@ -339,7 +336,7 @@ export function deflectionWeak(b: number, secondOrder = false): number {
 }
 
 /** Angle φ swept by light from radius rObs, inward past its turning point, out to infinity. */
-export function sweptFrom(rObs: number, b: number): number {
+function sweptFrom(rObs: number, b: number): number {
   const u0 = turningU(b);
   if (u0 === null) return Infinity;
   const uObs = 1 / rObs;
@@ -550,7 +547,7 @@ export function arrivalTime(R: number, r: number): number {
 }
 
 /** Tortoise coordinate r* = r + 2 ln(r/2 − 1) (r > 2). */
-export function tortoise(r: number): number {
+function tortoise(r: number): number {
   return r + 2 * Math.log(r / 2 - 1);
 }
 
@@ -562,11 +559,6 @@ export function staticClockRate(r: number): number {
 /** Clock rate dτ/dt of a circular orbit at r, relative to far away: √(1 − 3/r). */
 export function orbitClockRate(r: number): number {
   return Math.sqrt(Math.max(0, 1 - 3 / r));
-}
-
-/** Tidal stretching per unit length along the radius, 2M/r³ (in units of 1/M²). */
-export function tidalStretch(r: number): number {
-  return 2 / r ** 3;
 }
 
 export interface FrozenStarSample {

@@ -74,14 +74,14 @@ export function PrecessionDemo() {
         </div>
         <DemoCallout>
           {!orbit ? (
-            <>These turning points do not make a bound orbit: the potential’s hump is too low, and a particle that came in to {fmt(rp, 1)} M would not turn back. Move r_p outwards.</>
+            <>These turning points do not make a bound orbit: the potential’s hump is too low, and a particle that came in to {fmt(rp, 1)} M would not turn back. Move r<sub>p</sub> outwards.</>
           ) : ratio > 1.15 ? (
             <>
               The closest point moves {fmt(measured, 1)}° each lap, {fmt(ratio, 2)} times Einstein’s weak-field estimate. This close in, the higher-order terms matter, and the orbit traces a rosette.
             </>
           ) : (
             <>
-              The closest point moves {fmt(measured, 2)}° each lap, within {fmt(Math.abs(ratio - 1) * 100, 0)}% of 6πM/(a(1 − e²)). Newton’s dashed ellipse closes on itself exactly. Move r_p inwards to
+              The closest point moves {fmt(measured, 2)}° each lap, within {fmt(Math.abs(ratio - 1) * 100, 0)}% of 6πM/(a(1 − e²)). Newton’s dashed ellipse closes on itself exactly. Move r<sub>p</sub> inwards to
               see the gap grow.
             </>
           )}
