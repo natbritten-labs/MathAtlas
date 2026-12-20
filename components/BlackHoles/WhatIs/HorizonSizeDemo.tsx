@@ -106,12 +106,12 @@ export function HorizonSizeDemo() {
           ) : (
             <>
               The horizon is {formatLength(diameter)} across: {ratio >= 1 ? `about ${trim(ratio)} times the size of ${near.name}` : `about ${trim(1 / ratio)} times smaller than ${near.name}`}. Double the mass
-              and the radius doubles. Every other length and time near the hole scales the same way, which is why the rest of this module measures them in units of GM/c² and GM/c³.
+              and the radius doubles. Every other length and time near the hole scales the same way, which is why this module measures them in units of GM/c² and GM/c³.
             </>
           )}
         </DemoCallout>
         <DemoNote>
-          r<sub>s</sub> = 2GM/c² with G = 6.674 3 × 10⁻¹¹ m³ kg⁻¹ s⁻² and c = 299,792,458 m/s. For the Sun it is 2.95 km. Reference sizes are rough diameters. Presets are measured masses: Gaia BH3,
+          r<sub>s</sub> = 2GM/c² with G = 6.6743 × 10⁻¹¹ m³ kg⁻¹ s⁻² and c = 299,792,458 m/s. For the Sun it is 2.95 km. Reference sizes are rough diameters. Presets are measured masses: Gaia BH3,
           Sagittarius A* and M87*, with sources in the table below.
         </DemoNote>
       </DemoControls>

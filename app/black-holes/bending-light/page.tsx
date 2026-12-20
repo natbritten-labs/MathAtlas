@@ -26,7 +26,11 @@ export default function BendingLightPage() {
       <PageHeader title="Bending Light" theme="teal">
         <p>
           Everything you could see near a black hole arrives along a bent path. The path of light depends on a single number, its impact parameter b: how far from the hole it would pass if it
-          went straight. This lesson follows rays one at a time; the next puts millions of them together into a picture.
+          went straight. This lesson follows rays one at a time;{' '}
+          <Link href="/black-holes/the-view-up-close" className={LINK}>
+            The View Up Close
+          </Link>{' '}
+          puts millions of them together into a picture.
         </p>
       </PageHeader>
 
