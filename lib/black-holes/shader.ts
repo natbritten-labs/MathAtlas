@@ -1,5 +1,5 @@
 import { COLOUR_TABLE_MAX_T, COLOUR_TABLE_MIN_T, COLOUR_TABLE_SIZE, fluxExact, peakFluxRadius } from './disk';
-import { RAY_MAX_STEPS, RAY_STEP, SKY_MODES } from './raytrace';
+import { DISK_TEXTURE_PERIOD, MIN_TRANSMISSION, RAY_MAX_STEPS, RAY_STEP, SKY_MODES } from './raytrace';
 
 /**
  * The GLSL (WebGL 2) version of the ray tracer in ./raytrace.ts, line for line: the same camera,
@@ -50,6 +50,8 @@ const float T_MIN = ${num(COLOUR_TABLE_MIN_T)};
 const float T_MAX = ${num(COLOUR_TABLE_MAX_T)};
 const int SKY_GRID = ${SKY_MODES.indexOf('grid')};
 const int SKY_GALAXY = ${SKY_MODES.indexOf('galaxy')};
+const float MIN_TRANSMISSION = ${num(MIN_TRANSMISSION)};
+const float TEXTURE_PERIOD = ${num(DISK_TEXTURE_PERIOD)};
 
 vec3 tableColour(float T) {
   float x = log(clamp(T, T_MIN, T_MAX) / T_MIN) / log(T_MAX / T_MIN);
@@ -74,13 +76,37 @@ float hash13(vec3 p) {
   return fract((q.x + q.y) * q.z);
 }
 
-float diskTexture(float r, float angle) {
-  float a = angle + u_time * pow(r, -1.5);
+float diskStreaks(float r, float angle, float t) {
+  float a = angle + t * pow(r, -1.5);
   float lr = log(r);
   float s1 = sin(7.0 * a + 9.0 * lr) * sin(13.0 * a - 5.0 * lr + 1.3);
-  float s2 = sin(29.0 * a + 21.0 * lr + 0.7);
-  float edge = 1.0 - smoothstep(u_rOut * 0.8, u_rOut, r);
-  return (0.8 + 0.13 * s1 + 0.07 * s2) * edge;
+  float s2 = sin(17.0 * a + 13.0 * lr + 0.7);
+  return 0.14 * s1 + 0.06 * s2;
+}
+
+float diskTexture(float r, float angle) {
+  float ph = fract(u_time / TEXTURE_PERIOD);
+  float ph2 = fract(ph + 0.5);
+  float w = 1.0 - abs(2.0 * ph - 1.0);
+  return 0.8 + w * diskStreaks(r, angle, ph * TEXTURE_PERIOD) + (1.0 - w) * diskStreaks(r, angle, ph2 * TEXTURE_PERIOD);
+}
+
+float diskOpacity(float r) {
+  return 1.0 - smoothstep(u_rOut * 0.45, u_rOut, r);
+}
+
+vec3 diskColour(float r, float angle, float lambda, float fc) {
+  float g = 1.0;
+  if (u_beam == 1) {
+    float ut = 1.0 / sqrt(1.0 - 3.0 / r);
+    float omega = pow(r, -1.5);
+    g = 1.0 / (sqrt(fc) * ut * (1.0 - omega * lambda));
+  }
+  float rel = pow(max(0.0, flux(r) / PEAK_FLUX), 0.25);
+  float T = u_peakT * rel * g;
+  float rg = rel * g;
+  float I = rg * rg * rg * rg * diskTexture(r, angle);
+  return tableColour(T) * max(0.0, I) * 1.4;
 }
 
 vec3 sky(vec3 d) {
@@ -158,10 +184,9 @@ void main() {
   float prevY = u_pos.y;
   float lambda = (u_pos.x * dir.z - u_pos.z * dir.x) / sqrt(fc);
   float h = STEP;
-  int kind = 0; // 0 captured, 1 sky, 2 disk
+  int kind = 0; // 0 captured, 1 sky, 2 stopped in the disk
   vec3 outDir = vec3(0.0);
-  float hitR = 0.0;
-  float hitAngle = 0.0;
+  float trans = 1.0;
   for (int i = 0; i < MAX_STEPS; i++) {
     float k1u = du;
     float k1v = -u + 3.0 * u * u;
@@ -190,10 +215,13 @@ void main() {
       if (rh >= u_rIn && rh <= u_rOut) {
         float ph = phi + t * h;
         vec3 p = (cos(ph) * e1 + sin(ph) * e2) * rh;
-        hitR = rh;
-        hitAngle = atan(p.z, p.x);
-        kind = 2;
-        break;
+        float alpha = diskOpacity(rh);
+        col += trans * alpha * diskColour(rh, atan(p.z, p.x), lambda, fc);
+        trans *= 1.0 - alpha;
+        if (trans < MIN_TRANSMISSION) {
+          kind = 2;
+          break;
+        }
       }
     }
     if (nu >= 0.5) break;
@@ -202,21 +230,7 @@ void main() {
     phi = nphi;
     prevY = yy;
   }
-  if (kind == 1) {
-    col = sky(outDir);
-  } else if (kind == 2) {
-    float g = 1.0;
-    if (u_beam == 1) {
-      float ut = 1.0 / sqrt(1.0 - 3.0 / hitR);
-      float omega = pow(hitR, -1.5);
-      g = 1.0 / (sqrt(fc) * ut * (1.0 - omega * lambda));
-    }
-    float rel = pow(max(0.0, flux(hitR) / PEAK_FLUX), 0.25);
-    float T = u_peakT * rel * g;
-    float rg = rel * g;
-    float I = rg * rg * rg * rg * diskTexture(hitR, hitAngle);
-    col = tableColour(T) * max(0.0, I) * 1.4;
-  }
+  if (kind == 1) col += trans * sky(outDir);
   outColour = vec4(toDisplay(col), 1.0);
 }
 `;

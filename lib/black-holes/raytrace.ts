@@ -86,8 +86,23 @@ export type RayOutcome =
   | { kind: 'sky'; dir: Vec3; steps: number; swept: number }
   | { kind: 'disk'; r: number; angle: number; steps: number; lambda: number };
 
-/** Trace one ray from a static camera at `pos` in local direction `dir`. */
-export function traceRay(pos: Vec3, dir: Vec3, disk: DiskSettings = { on: false, rIn: ISCO, rOut: 20 }): RayOutcome {
+export interface DiskHit {
+  r: number;
+  angle: number;
+  lambda: number;
+}
+
+/**
+ * Trace one ray from a static camera at `pos` in local direction `dir`. The ray stops at the first
+ * disk crossing unless `throughDisk` returns true for it, in which case it carries on (the renderer
+ * uses this to see through the disk's faint outer edge) and the outcome is where it finally ends.
+ */
+export function traceRay(
+  pos: Vec3,
+  dir: Vec3,
+  disk: DiskSettings = { on: false, rIn: ISCO, rOut: 20 },
+  throughDisk?: (hit: DiskHit) => boolean,
+): RayOutcome {
   const r0 = Math.hypot(pos[0], pos[1], pos[2]);
   const e1 = scale(pos, 1 / r0);
   const c = dot(dir, e1);
@@ -129,7 +144,8 @@ export function traceRay(pos: Vec3, dir: Vec3, disk: DiskSettings = { on: false,
         const ph = phi + t * h;
         const px = (Math.cos(ph) * e1[0] + Math.sin(ph) * e2[0]) * rh;
         const pz = (Math.cos(ph) * e1[2] + Math.sin(ph) * e2[2]) * rh;
-        return { kind: 'disk', r: rh, angle: Math.atan2(pz, px), steps: i + 1, lambda };
+        const hit = { r: rh, angle: Math.atan2(pz, px), lambda };
+        if (!throughDisk?.(hit)) return { kind: 'disk', ...hit, steps: i + 1 };
       }
     }
     if (nu >= 0.5) return { kind: 'captured', steps: i + 1 };
@@ -190,15 +206,40 @@ function table(): Float32Array {
   return TABLE;
 }
 
-/** The disk's texture: spiral streaks that wind up as the inner gas laps the outer. */
-function diskTexture(r: number, angle: number, time: number, rOut: number): number {
-  const a = angle + time * r ** -1.5;
+/** Spiral streaks carried round at the gas's own angular speed Ω = r^(−3/2) for a time t. */
+function diskStreaks(r: number, angle: number, t: number): number {
+  const a = angle + t * r ** -1.5;
   const lr = Math.log(r);
   const s1 = Math.sin(7 * a + 9 * lr) * Math.sin(13 * a - 5 * lr + 1.3);
-  const s2 = Math.sin(29 * a + 21 * lr + 0.7);
-  const edge = 1 - smoothstep(rOut * 0.8, rOut, r);
-  return (0.8 + 0.13 * s1 + 0.07 * s2) * edge;
+  const s2 = Math.sin(17 * a + 13 * lr + 0.7);
+  return 0.14 * s1 + 0.06 * s2;
 }
+
+/**
+ * How long, in M, one set of streaks is carried round before it fades out. The inner gas laps the
+ * outer, so streaks wind tighter for ever; two sets half a period apart, cross-faded, keep the
+ * winding bounded (and free of aliasing) however long the disk turns.
+ */
+export const DISK_TEXTURE_PERIOD = 150;
+
+/** The disk's texture: brightness about 0.8 with the streaks on top. */
+export function diskTexture(r: number, angle: number, time: number): number {
+  const ph = fract(time / DISK_TEXTURE_PERIOD);
+  const ph2 = fract(ph + 0.5);
+  const w = 1 - Math.abs(2 * ph - 1);
+  return 0.8 + w * diskStreaks(r, angle, ph * DISK_TEXTURE_PERIOD) + (1 - w) * diskStreaks(r, angle, ph2 * DISK_TEXTURE_PERIOD);
+}
+
+/**
+ * How opaque the disk is at radius r: fully opaque inside, thinning to nothing over its outer
+ * half, so its edge fades into the sky behind instead of ending in a hard rim.
+ */
+export function diskOpacity(r: number, rOut: number): number {
+  return 1 - smoothstep(rOut * 0.45, rOut, r);
+}
+
+/** Below this fraction of light still getting through, a ray stops at the disk. */
+export const MIN_TRANSMISSION = 0.02;
 
 function smoothstep(a: number, b: number, x: number): number {
   const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
@@ -256,15 +297,30 @@ function skyColour(d: Vec3, mode: SkyMode, galaxy: Vec3): Vec3 {
   return col;
 }
 
-/** Linear-light colour along one ray, before tone mapping. */
-function shadeOutcome(o: RayOutcome, cameraR: number, s: ShadeSettings): Vec3 {
-  if (o.kind === 'captured') return [0, 0, 0];
-  if (o.kind === 'sky') return skyColour(o.dir, s.sky, s.galaxy);
-  const g = s.beaming ? diskRedshift(o.r, o.lambda, cameraR) : 1;
-  const rel = relativeTemperature(o.r);
+/** Linear-light colour of the disk gas at a hit, fully opaque, before tone mapping. */
+function diskColour(hit: DiskHit, cameraR: number, s: ShadeSettings): Vec3 {
+  const g = s.beaming ? diskRedshift(hit.r, hit.lambda, cameraR) : 1;
+  const rel = relativeTemperature(hit.r);
   const T = s.peakTemperature * rel * g;
-  const I = (rel * g) ** 4 * diskTexture(o.r, o.angle, s.time, s.disk.rOut);
+  const I = (rel * g) ** 4 * diskTexture(hit.r, hit.angle, s.time);
   return scale(tableColour(table(), T), Math.max(0, I) * 1.4);
+}
+
+/**
+ * Linear-light colour along one ray, before tone mapping: each disk crossing adds its glow,
+ * weighted by its opacity, and dims whatever lies behind it.
+ */
+function shadeRay(pos: Vec3, dir: Vec3, cameraR: number, s: ShadeSettings): Vec3 {
+  let col: Vec3 = [0, 0, 0];
+  let trans = 1;
+  const o = traceRay(pos, dir, s.disk, (hit) => {
+    const alpha = diskOpacity(hit.r, s.disk.rOut);
+    col = add(col, scale(diskColour(hit, cameraR, s), trans * alpha));
+    trans *= 1 - alpha;
+    return trans >= MIN_TRANSMISSION;
+  });
+  if (o.kind === 'sky') col = add(col, scale(skyColour(o.dir, s.sky, s.galaxy), trans));
+  return col;
 }
 
 /** Tone map and gamma: 1 − e^(−exposure·c), then sRGB. Returns 0–255. */
@@ -279,7 +335,7 @@ function toDisplay(c: Vec3, exposure: number): Vec3 {
 /** The colour of one pixel, 0–255, exactly as the shader computes it (in double precision). */
 export function renderPixel(cam: CameraSettings, s: ShadeSettings, px: number, py: number, w: number, h: number, frame = cameraFrame(cam)): Vec3 {
   const d = pixelDirection(frame, px, py, w, h);
-  return toDisplay(shadeOutcome(traceRay(frame.pos, d, s.disk), cam.r, s), s.exposure);
+  return toDisplay(shadeRay(frame.pos, d, cam.r, s), s.exposure);
 }
 
 /** Render rows [y0, y1) of a w × h RGBA image into `out`. Used in chunks by the fallback. */

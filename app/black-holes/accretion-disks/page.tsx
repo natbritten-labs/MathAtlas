@@ -36,7 +36,7 @@ export default function AccretionDisksPage() {
         <SectionHeader
           title="A Disk Through Bent Light"
           theme="teal"
-          description={<p>The ray tracer from The View Up Close, now with a thin disk from 6M to 20M. Tilt it, fly in, and switch redshift and beaming on and off.</p>}
+          description={<p>The ray tracer from The View Up Close, now with a thin disk from 6M to 20M (its outer half thins out so the edge fades into the sky). Tilt it, fly in, and switch redshift and beaming on and off.</p>}
         />
         <ClientOnly minHeight={820}>
           <DiskViewDemo />

@@ -18,6 +18,10 @@ import {
   redshiftMap,
   RAY_MAX_STEPS,
   RAY_STEP,
+  MIN_TRANSMISSION,
+  DISK_TEXTURE_PERIOD,
+  diskTexture,
+  diskOpacity,
   cameraFrame,
   hash13,
   pixelDirection,
@@ -216,6 +220,24 @@ describe('ray tracer', () => {
     expect(near.every((v) => v >= 0 && v <= 255)).toBe(true);
   });
 
+  it('the disk texture stays the same coarseness however long the disk turns', () => {
+    // Count the streaks met along a line out through the disk, from 6M to 20M.
+    const crossings = (time: number, angle: number) => {
+      let n = 0;
+      let prev = diskTexture(6, angle, time) - 0.8;
+      for (let k = 1; k <= 1400; k++) {
+        const v = diskTexture(6 + k / 100, angle, time) - 0.8;
+        if (v * prev < 0) n++;
+        prev = v;
+      }
+      return n;
+    };
+    // A day of animation at 30 M per second would wind an unbounded texture beyond any resolution.
+    for (const t of [0, 10, 1e3, 1e5, 2.6e6]) {
+      for (const angle of [0, 1, 2.5]) expect(crossings(t, angle)).toBeLessThan(60);
+    }
+  });
+
   it('the hash is deterministic and spread over [0, 1)', () => {
     const hs = Array.from({ length: 1000 }, (_, i) => hash13(i, i * 3 - 7, -i));
     expect(Math.min(...hs)).toBeGreaterThanOrEqual(0);
@@ -226,10 +248,42 @@ describe('ray tracer', () => {
   });
 });
 
+describe('the disk fades out at its outer edge', () => {
+  it('is opaque inside, clear at the rim, and lets a ray carry on through its edge', () => {
+    expect(diskOpacity(6, 20)).toBe(1);
+    expect(diskOpacity(9, 20)).toBe(1);
+    expect(diskOpacity(15, 20)).toBeGreaterThan(0);
+    expect(diskOpacity(15, 20)).toBeLessThan(1);
+    expect(diskOpacity(20, 20)).toBe(0);
+    // Find a ray whose first crossing is in the translucent band: it must still be able to go on.
+    const cam = camera({ inclination: 80 * DEG });
+    const frame = cameraFrame(cam);
+    const disk = { on: true, rIn: 6, rOut: 20 };
+    let found = 0;
+    for (let y = 0; y < 60 && !found; y++) {
+      for (let x = 0; x < 60; x++) {
+        const dir = pixelDirection(frame, x, y, 60, 60);
+        const first = traceRay(frame.pos, dir, disk);
+        if (first.kind !== 'disk' || diskOpacity(first.r, 20) > 0.5) continue;
+        const hits: number[] = [];
+        const end = traceRay(frame.pos, dir, disk, (hit) => (hits.push(hit.r), true));
+        expect(hits[0]).toBeCloseTo(first.r, 12);
+        expect(end.kind).not.toBe('disk');
+        found++;
+        break;
+      }
+    }
+    expect(found).toBe(1);
+  });
+});
+
 describe('shader shares its constants with the CPU tracer', () => {
   it('step, step count, colour table and disk flux constants match', () => {
     expect(FRAGMENT_SHADER).toContain(`const float STEP = ${RAY_STEP};`);
     expect(FRAGMENT_SHADER).toContain(`const int MAX_STEPS = ${RAY_MAX_STEPS};`);
+    expect(FRAGMENT_SHADER).toContain(`const float MIN_TRANSMISSION = ${MIN_TRANSMISSION};`);
+    expect(FRAGMENT_SHADER).toContain(`const float TEXTURE_PERIOD = ${DISK_TEXTURE_PERIOD}.0;`);
+    expect(FRAGMENT_SHADER).toContain('return 1.0 - smoothstep(u_rOut * 0.45, u_rOut, r);');
     expect(FRAGMENT_SHADER).toContain(`const float PEAK_FLUX = ${PEAK_FLUX};`);
     expect(FRAGMENT_SHADER).toContain('uniform vec3 u_colours[48];');
     // The same RK4 right-hand side and the same redshift factor.
