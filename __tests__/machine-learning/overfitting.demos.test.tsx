@@ -8,6 +8,10 @@ import { exerciseDemo, installStubs } from './demoHelpers';
 
 beforeAll(installStubs);
 
+// Exercising every control re-renders the whole demo many times; on a busy CI runner that
+// has taken more than 25 s.
+const HEAVY_DEMO_TIMEOUT = 90_000;
+
 describe('Overfitting and Generalisation demos', () => {
   it('BiasVarianceDemo splits the error', () => {
     const { container, unmount } = render(<BiasVarianceDemo />);
@@ -30,5 +34,5 @@ describe('Overfitting and Generalisation demos', () => {
     expect(container.textContent).toMatch(/Around p = n = 20/);
     exerciseDemo(container);
     unmount();
-  });
+  }, HEAVY_DEMO_TIMEOUT);
 });
