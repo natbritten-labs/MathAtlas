@@ -1,0 +1,9 @@
+Everything you could see near a black hole reaches you along a bent path. The path of a light ray depends on one number, its impact parameter, called b. That is how far from the hole the ray would pass if it went straight.
+
+In the first demo, a fan of parallel rays comes in from the left. Yellow rays escape. Orange rays are captured. The white ray is the one you choose with the top slider. Rays that pass far from the hole are nudged slightly. Rays that come closer are bent more, some right round, back towards where they came from. The dividing line is the dashed pink circle, at b equal to the square root of twenty-seven M, about five point two M. Any ray aimed inside it falls in, so the hole blocks a disc much bigger than its horizon. The dashed yellow circle is the photon sphere at three M, where light can circle the hole.
+
+All of this comes from one equation. Write u for M over r. Then a light ray obeys u double prime equals minus u plus three u squared. Without the three u squared term, the rays would be straight lines.
+
+The second demo plots the bending against b, over six powers of ten. The dashed blue line is the simple formula, four M over b. Far out, it is almost perfect. Pick Grazing the Sun: the bending is one point seven five arcseconds, twice what a Newtonian particle of light would get. Eddington's eclipse expedition of 1919 measured it. Now pick Just outside root twenty-seven M. There the simple formula fails badly, and the true bending grows without limit.
+
+The third demo moves b closer and closer to the critical value, by powers of ten. Watch the white ray wind round the hole before it escapes. On the right, the bending grows in a straight line. Every time b gets five hundred and thirty-five times closer, the ray makes one more loop. Those looping rays make thin rings of light around the shadow of a black hole.

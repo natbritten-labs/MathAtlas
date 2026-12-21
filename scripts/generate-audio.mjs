@@ -1886,6 +1886,12 @@ const PRONUNCIATIONS = [
   ['\\bOmer Levy\\b', 'OH-mer LEH-vee'],
   ['\\bReLU\\b', 'RAY-loo'],
   ['\\bPPMI\\b', 'P P M I'],
+  // Black Holes names (checked against every narration: none of these words occurs in another module)
+  ['\\bChandrasekhar\\b', 'chun-druh-SAY-kar'],
+  ['\\bMichell\\b', 'MITCH-ul'],
+  ['\\bVolkoff\\b', 'VOLL-koff'],
+  ['\\bEridani\\b', 'eh-RID-uh-nye'],
+  ['\\bGaia\\b', 'GUY-uh'],
 ];
 
 // JavaScript's \b only knows ASCII letters, so '\\bPoincaré\\b' never matched ("é" counts as a

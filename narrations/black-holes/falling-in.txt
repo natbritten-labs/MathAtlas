@@ -1,0 +1,9 @@
+Drop a probe towards a black hole, and you get two stories. The probe's own clock says it reaches the horizon, and then the centre, in a short time. Someone watching from far away never sees it cross. Both stories are right.
+
+In the first demo, press Play. The picture on the left shows the probe falling to scale, with the hole in black. On the right, the teal curve is the probe's distance from the hole against its own clock, called proper time. The blue curve is the same fall against a clock far away. Far from the hole the two curves agree. Near the dashed horizon line they part: the teal curve goes straight through, but the blue one bends over and runs along the line forever. Pick Sagittarius A star as the mass, and the readouts turn into seconds. Dropped from ten units out, the probe reaches the centre in about twelve minutes of its own time.
+
+So the horizon is not a wall. The far clock's time is just a bad label for events there, the way longitude is a bad label at the North Pole.
+
+In the second demo the probe carries a lamp. Slide the time far away and watch the lamp on the right. The yellow curve is how much of each photon's frequency survives the climb out. Light arriving later left from closer and closer to the horizon, so the lamp turns red, then dim, then disappears. The dashed pink line shows the rule: every four units of waiting, the frequency drops by another factor of e. That number four is set by the hole alone, and it also sets the temperature in the Hawking Radiation lesson.
+
+In the third demo the probe sends a pulse at every tick of its own clock. The teal dots are pulses sent, and the yellow lines carry them to the clock far away. Evenly spaced on the way down, they arrive further and further apart. Any pulses sent after the probe crossed the horizon are drawn in red. They never arrive anywhere outside.

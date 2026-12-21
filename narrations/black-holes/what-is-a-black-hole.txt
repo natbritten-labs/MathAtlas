@@ -1,0 +1,9 @@
+A black hole is a region of space that nothing can leave, not even light. Its edge is called the event horizon. For a black hole that does not spin, the horizon is a sphere, and its radius is two G M over c squared, where M is the mass inside.
+
+That radius was first found more than two hundred years ago. In 1783 John Michell asked what would happen if a star were so compact that light could not climb away from it. The first demo lets you try his idea. Pick the Sun, then drag the squeeze slider. The mass stays the same while the radius shrinks. The blue line is the escape speed from the surface, and the dashed yellow line is the speed of light. They meet at the dashed pink line, two G M over c squared. For the Sun that is under three kilometres. Keep squeezing, and the small picture in the corner shows the whole Sun inside its own horizon.
+
+Michell's reasoning used Newton's gravity, and light is not really a ball thrown upwards. Karl Schwarzschild found the exact answer in Einstein's theory in 1916, and the same radius came out. Inside it, every path into the future leads inwards.
+
+The second demo is a ruler of sizes, from a proton to the orbit of Neptune. Slide the mass, or pick one of the measured black holes, and the teal marker shows how wide its horizon would be. Double the mass and the size doubles. Because of that, this module measures lengths in units of G M over c squared, and times in G M over c cubed, so the pictures work for any mass.
+
+The third demo plots the average density inside the horizon. The teal line falls steeply: ten times the mass gives a hundred times thinner. The rose dots are real black holes. The lightest are about as dense as an atomic nucleus, but the giant in the galaxy M87 is thinner than air. A black hole needs enough mass inside a small enough radius, not some fixed extreme density.

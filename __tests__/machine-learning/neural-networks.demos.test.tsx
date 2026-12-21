@@ -8,6 +8,10 @@ import { exerciseDemo, installStubs, settle } from './demoHelpers';
 
 beforeAll(installStubs);
 
+// Exercising every control re-renders the whole demo many times; on a busy CI runner that
+// has taken more than 25 s.
+const HEAVY_DEMO_TIMEOUT = 90_000;
+
 const sliders = (c: HTMLElement) => [...c.querySelectorAll('input[type="range"]')] as HTMLInputElement[];
 
 describe('Neural Networks demos', () => {
@@ -30,7 +34,7 @@ describe('Neural Networks demos', () => {
     expect(container.textContent).toMatch(/logistic regression/);
     exerciseDemo(container);
     unmount();
-  });
+  }, HEAVY_DEMO_TIMEOUT);
 
   it('DepthDemo doubles the pieces with every layer', () => {
     const { container, unmount } = render(<DepthDemo />);
