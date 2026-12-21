@@ -98,7 +98,7 @@ export default function WhatIsABlackHolePage() {
           measure everything in these units, writing M for GM/c² so that the horizon sits at r = 2M.
         </p>
         <div className="overflow-x-auto rounded-xl border bg-card p-4">
-          <table className="w-full text-sm">
+          <table className="w-full min-w-[36rem] text-sm">
             <caption className="mb-2 text-left text-xs text-muted-foreground">
               Measured black holes used as examples in this module, with their Schwarzschild radii computed from the published masses. Sources retrieved 20 December 2026.
             </caption>

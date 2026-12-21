@@ -141,7 +141,7 @@ export function S2FitDemo() {
         <LabeledSlider label="Eccentricity e" value={el.e} displayValue={fmt(el.e, 3)} min={0.5} max={0.97} step={0.001} onValueChange={set('e')} />
         <LabeledSlider label="Distance to the Galactic Centre R₀" value={el.R0} displayValue={`${fmt(el.R0, 2)} kpc`} min={5} max={11} step={0.01} onValueChange={set('R0')} />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <DemoStat value={`${fmt(mass / 1e6, 3)} million M☉`} label="mass, a³R₀³/P²" tone="teal" />
+          <DemoStat value={fmt(mass / 1e6, 3)} label="mass in millions of M☉, a³R₀³/P²" tone="teal" />
           <DemoStat value={fmt(reduced, 2)} label="χ² per degree of freedom" alarming={reduced > 20} />
           <DemoStat value={`${trim(peri.au)} au`} label="closest approach" />
           <DemoStat value={`${trim(peri.speedKmS)} km/s`} label="speed there" />

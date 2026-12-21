@@ -69,7 +69,7 @@ export function HorizonDensityDemo() {
       <DemoControls>
         <LabeledSlider label="Mass" value={logM} displayValue={`${sci(Msun)} M☉`} min={LOG_MIN} max={LOG_MAX} step={0.01} onValueChange={setLogM} />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          <DemoStat value={`${sci(rho)} kg/m³`} label="mass ÷ volume inside r_s" tone="teal" />
+          <DemoStat value={sci(rho)} label="density in kg/m³, mass ÷ volume inside r_s" tone="teal" />
           <DemoStat value={`${sci(waterMass)} M☉`} label="as dense as water" />
           <DemoStat value={`${sci(airMass)} M☉`} label="as dense as air" />
         </div>
