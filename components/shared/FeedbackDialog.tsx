@@ -34,7 +34,24 @@ const COPY: Record<FeedbackKind, { title: string; description: string; placehold
 
 type Status = { state: 'idle' | 'sending' | 'sent' } | { state: 'error'; message: string };
 
-/** Feedback form in a dialog. Opened from FeedbackLinks. */
+export function SuggestionButton() {
+  const [kind, setKind] = useState<FeedbackKind | null>(null);
+
+  return (
+    <>
+      <button
+        type="button"
+        className="cursor-pointer text-foreground underline underline-offset-4"
+        onClick={() => setKind('suggestion')}
+      >
+        suggest a module or topic
+      </button>
+      {kind && (
+        <FeedbackDialog open kind={kind} onKindChange={setKind} onOpenChange={(open) => !open && setKind(null)} />
+      )}
+    </>
+  );
+}
 function FeedbackDialog({
   open,
   onOpenChange,
