@@ -19,7 +19,7 @@ export function DiskViewDemo() {
             </>
           ) : s.inclinationDeg < 25 ? (
             <>
-              Seen from above, the gas moves across your line of sight, so there is no Doppler boost on either side. The whole disk is dimmed and reddened a little, by gravity and by the time
+              Seen from nearly above, the gas moves almost across your line of sight, so the Doppler boost is small on both sides. The whole disk is dimmed and reddened a little, by gravity and by the time
               dilation of fast-moving gas.
             </>
           ) : (
