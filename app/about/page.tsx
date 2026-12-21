@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { FeedbackLinks } from '@/components/shared/FeedbackDialog';
+import { SOURCE_URL } from '@/lib/site-url';
+import { FeedbackLinks, SuggestionButton } from '@/components/shared/FeedbackDialog';
 import { pageShareMetadata, SITE_DESCRIPTION } from '@/lib/share/metadata';
 
 const TITLE = 'What is MathAtlas?';
@@ -33,6 +34,13 @@ export default function AboutPage() {
             those the way I would have found useful for learning them.
           </p>
           <p>The demos are created with the help of Claude Opus 5.5, and the audio with ElevenLabs.</p>
+          <p>
+            If you&apos;d like to contribute, <SuggestionButton /> or read{' '}
+            <a href={`${SOURCE_URL}/blob/main/CONTRIBUTING.md`} className="text-foreground underline underline-offset-4">
+              CONTRIBUTING.md
+            </a>{' '}
+            on GitHub.
+          </p>
         </div>
       </div>
       <FeedbackLinks className="pb-32 pt-16 sm:pb-20" />

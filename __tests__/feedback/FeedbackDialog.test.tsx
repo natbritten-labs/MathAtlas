@@ -1,6 +1,7 @@
 import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import AboutPage from '@/app/about/page';
 import { FeedbackLinks } from '@/components/shared/FeedbackDialog';
 
 vi.mock('next/navigation', () => ({ usePathname: () => '/random-matrix/repulsion' }));
@@ -10,6 +11,15 @@ describe('FeedbackLinks', () => {
   afterEach(() => {
     cleanup();
     global.fetch = originalFetch;
+  });
+
+  it('opens suggestions and links to the contribution guide from the About page', () => {
+    render(<AboutPage />);
+    expect(screen.getByRole('link', { name: 'CONTRIBUTING.md' }).getAttribute('href')).toBe(
+      'https://github.com/natbritten-labs/MathAtlas/blob/main/CONTRIBUTING.md',
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'suggest a module or topic' }));
+    expect(screen.getByRole('dialog', { name: 'Suggest a module or topic' })).toBeTruthy();
   });
 
   it('links to the source repository', () => {
