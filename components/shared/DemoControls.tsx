@@ -6,6 +6,8 @@ import { Button } from '@/components/ui/button';
 import { Toggle } from '@/components/ui/toggle';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import type { AccentColor } from '@/components/shared/ModulePageLayout';
+import { DemoFields, useDemoField } from './DemoShare';
+import { choice, numeric } from '@/lib/share/demo';
 import { withMath } from './MathText';
 
 /*
@@ -27,7 +29,7 @@ export function DemoFrame({ className, children }: { className?: string; childre
         className,
       )}
     >
-      {children}
+      <DemoFields>{children}</DemoFields>
     </div>
   );
 }
@@ -66,6 +68,9 @@ export function OptionGroup<T extends string | number>({
   itemClassName?: string;
   'aria-label'?: string;
 }) {
+  const values = options.map(o => o.value);
+  const field = choice(JSON.stringify(['option', ariaLabel, values]), value, values, onValueChange);
+  useDemoField({ ...field, accepts: n => field.accepts(n) && (!options[n].disabled || n === field.value) });
   return (
     <ToggleGroup
       type="single"
@@ -117,6 +122,8 @@ export function ToggleButton({
   children: ReactNode;
   'aria-label'?: string;
 }) {
+  const field = choice('toggle:' + (ariaLabel ?? title ?? ''), pressed, [false, true], onPressedChange);
+  useDemoField({ ...field, accepts: n => field.accepts(n) && (!disabled || n === field.value) });
   return (
     <Toggle
       title={title}
@@ -229,6 +236,16 @@ export function LabeledSlider({
   /** Needed when `label` is not plain text. */
   'aria-label'?: string;
 }) {
+  const key = 'slider:' + (ariaLabel ?? (typeof label === 'string' ? label : ''));
+  const field = numeric(key, value, min, max, onValueChange);
+  useDemoField({
+    ...field,
+    accepts: n => {
+      if (n === value) return Number.isFinite(n);
+      const ticks = (n - min) / step;
+      return !disabled && field.accepts(n) && Math.abs(ticks - Math.round(ticks)) < 1e-7;
+    },
+  });
   return (
     <label data-accent={tone} className={cn('block', className)}>
       <span className="mb-1 flex justify-between gap-3 text-xs text-muted-foreground">

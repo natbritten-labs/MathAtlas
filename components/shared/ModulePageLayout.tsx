@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useDemoTarget } from './DemoShare';
 import { RelatedLessons } from './RelatedLessons';
 import { AudioPlayer } from './AudioPlayer';
 import { NarrationTranscript } from './NarrationTranscript';
@@ -90,6 +91,7 @@ export function ModulePageLayout({
 
   const showPlayer = audioEnabled && hasAudio;
 
+  const demoTarget = useDemoTarget();
   const lessonRef: LessonRef = { module: moduleConfig.route.replace(/^\//, ''), lesson: slug };
   const onDemoInteraction = useDemoInteractionTracking(lessonRef);
 
@@ -165,6 +167,8 @@ export function ModulePageLayout({
 
         <div
           className="space-y-12"
+          data-lesson-content
+          ref={demoTarget}
           onPointerDownCapture={onDemoInteraction}
           onKeyDownCapture={onDemoInteraction}
         >
