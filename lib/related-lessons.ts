@@ -1,0 +1,100 @@
+import { ATLAS_EDGES } from './atlas-graph';
+import { isModuleEnabled } from './feature-flags';
+import { MATH_MODULES, moduleRoute, plainTitle, type ModuleId } from './modules';
+import { plainText } from './share/plain-text';
+
+// Each group links both ways, including connections that use different vocabulary.
+const groups: readonly (readonly `/${ModuleId}/${string}`[])[] = [
+  ['/quantum-field-theory/the-renormalisation-group', '/thermodynamics/the-ising-model'],
+  ['/poincare-conjecture/the-eight-geometries', '/hyperbolic-geometry/hyperbolic-surfaces'],
+  ['/poincare-conjecture/ricci-flow', '/geometric-flows/ricci-flow'],
+  ['/poincare-conjecture/the-fundamental-group', '/topology/fundamental-group'],
+  ['/homotopy-type-theory/the-winding-number', '/topology/winding-numbers', '/algebraic-topology/covering-spaces'],
+  ['/set-theory/orders', '/category-theory/examples'],
+  ['/algebraic-geometry/affine-varieties', '/rings-and-fields/polynomial-rings', '/galois-theory/splitting-fields'],
+  ['/algebraic-geometry/elliptic-curves', '/birch-swinnerton-dyer/chords-and-tangents'],
+  ['/birch-swinnerton-dyer/local-pieces', '/rings-and-fields/finite-fields'],
+  ['/diophantine-approximation/continued-fractions', '/number-theory/continued-fractions'],
+  ['/economic-growth/miracles-and-disasters', '/macroeconomics/business-cycles'],
+  ['/economic-growth/compound-growth', '/functions/exponential-growth'],
+  ['/game-theory/auctions', '/auctions-and-market-design/vickrey-auction'],
+  ['/game-theory/matching', '/auctions-and-market-design/stable-matching'],
+  ['/integral-calculus/numerical-integration', '/probability/monte-carlo'],
+  ['/integral-calculus/taylor-series', '/differential-calculus/approximation'],
+  ['/differential-calculus/optimization', '/optimization/nonlinear-optimization'],
+  ['/linear-algebra/markov-and-pagerank', '/probability/markov-chains'],
+  ['/linear-algebra/eigenvectors', '/graph-theory/spectral'],
+  ['/lie-groups/what-is-a-lie-group', '/group-theory/symmetry-and-shape'],
+  ['/lie-groups/matrix-lie-groups', '/linear-algebra/composition-inverses'],
+  ['/fourier/the-dft-and-fft', '/algorithms/fft'],
+  ['/fourier/heat-equation', '/geometric-flows/heat-equation'],
+  ['/fourier/audio-visualization', '/waves-and-optics/sound'],
+  ['/fourier/waves', '/waves-and-optics/travelling-waves', '/functions/waves-and-periodic-functions'],
+  ['/fractals/lorenz', '/diff-equations/lorenz'],
+  ['/fractals/bifurcation', '/diff-equations/bifurcations'],
+  ['/combinatorics/catalan-numbers', '/data-structures/counting-trees'],
+  ['/graph-theory/trees', '/algorithms/minimum-spanning-trees', '/data-structures/union-find'],
+  ['/graph-theory/paths-cycles', '/algorithms/graph-search', '/data-structures/graphs-as-data'],
+  ['/information-theory/shannon-entropy', '/algorithms/information-theory'],
+];
+
+function words(text: string) {
+  return plainText(text).toLowerCase().match(/[\p{L}\p{N}]+/gu)?.join(' ') ?? '';
+}
+
+// These headings recur across unrelated topics or need a subject qualifier.
+const generic = new Set(['where it stands', 'what is proved', 'what remains', 'fundamental theorem', 'machine age', 'frontier']);
+
+function matches(phrase: string, copy: string) {
+  return phrase.includes(' ') && !generic.has(phrase) && copy.includes(` ${phrase} `);
+}
+
+const lessons = MATH_MODULES.flatMap(mod => mod.pages.map(page => ({
+  id: mod.id,
+  href: `${moduleRoute(mod.id)}/${page.slug}`,
+  moduleTitle: plainTitle(mod),
+  title: page.title,
+  description: page.description,
+  phrase: words(page.title).replace(/^the /, ''),
+  copy: ` ${words(page.title)} ${words(page.description)} `,
+})));
+
+const byPath = new Map(lessons.map(lesson => [lesson.href, lesson]));
+const links = new Map<string, Set<string>>();
+function connect(a: string, b: string) {
+  if (!links.has(a)) links.set(a, new Set());
+  links.get(a)!.add(b);
+}
+
+for (const group of groups) {
+  for (const a of group) {
+    if (!byPath.has(a)) throw new Error(`Unknown related lesson: ${a}`);
+    for (const b of group) if (a !== b) connect(a, b);
+  }
+}
+
+// Require a complete multi-word lesson title in a neighboring module's copy.
+for (const { source, target } of ATLAS_EDGES) {
+  const targets = lessons.filter(l => l.id === target);
+  for (const a of lessons.filter(l => l.id === source)) {
+    for (const b of targets) {
+      if (matches(a.phrase, b.copy) || matches(b.phrase, a.copy)) {
+        connect(a.href, b.href);
+        connect(b.href, a.href);
+      }
+    }
+  }
+}
+
+export type RelatedLesson = Pick<(typeof lessons)[number], 'href' | 'moduleTitle' | 'title' | 'description'>;
+
+export function relatedLessons(id: ModuleId, slug: string) {
+  const results: RelatedLesson[] = [];
+  for (const path of links.get(`${moduleRoute(id)}/${slug}`) ?? []) {
+    const { id: target, href, moduleTitle, title, description } = byPath.get(path)!;
+    if (target === id || !isModuleEnabled(target)) continue;
+    results.push({ href, moduleTitle, title, description });
+    if (results.length === 2) break;
+  }
+  return results;
+}
