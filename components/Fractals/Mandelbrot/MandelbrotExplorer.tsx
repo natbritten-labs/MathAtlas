@@ -1,5 +1,7 @@
 'use client';
 
+import { DemoShare } from '@/components/shared/DemoShare';
+import { choice, numeric } from '@/lib/share/demo';
 import React, { useRef, useEffect, useState, useCallback, useId } from 'react';
 import { FRACTAL_PALETTES, ColorPalette } from '@/lib/fractals/coloring';
 import { ActionButton, RangeInput } from '@/components/shared/DemoControls';
@@ -390,6 +392,13 @@ export function MandelbrotExplorer() {
           GPU-accelerated rendering allows smooth exploration of infinite fractal detail.
         </p>
       </div>
+      <DemoShare name="mandelbrot" fields={() => [
+        numeric('x', center[0], -1e6, 1e6, x => setCenter(([, y]) => [x, y])),
+        numeric('y', center[1], -1e6, 1e6, y => setCenter(([x]) => [x, y])),
+        numeric('zoom', zoom, MIN_ZOOM, MAX_ZOOM, z => { zoomRef.current = z; setZoom(z); }),
+        numeric('iterations', maxIterations, 50, 2000, n => setMaxIterations(Math.round(n))),
+        choice('palette', palette, FRACTAL_PALETTES, setPalette),
+      ]} />
     </div>
   );
 }

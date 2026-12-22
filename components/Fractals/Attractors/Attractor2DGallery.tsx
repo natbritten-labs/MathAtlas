@@ -1,5 +1,7 @@
 'use client';
 
+import { DemoShare } from '@/components/shared/DemoShare';
+import { choice, numeric } from '@/lib/share/demo';
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { ATTRACTORS_2D, Map2DParams } from '@/lib/fractals/attractors';
 import { ActionButton, RangeInput, ToggleButton } from '@/components/shared/DemoControls';
@@ -189,6 +191,12 @@ export function Attractor2DGallery({ initialAttractor = 'Clifford' }: Attractor2
           to explore an infinite variety of forms.
         </p>
       </div>
+      <DemoShare name="attractors-2d" fields={() => [
+        choice('system', selectedAttractor, ATTRACTORS_2D, setSelectedAttractor),
+        choice('iterations', iterations, [10000, 50000, 100000, 500000, 1000000], setIterations),
+        ...['a', 'b', 'c', 'd'].map(key => numeric(key, params[key] ?? 0, -3, 3, value =>
+          setParams(prev => key in prev ? { ...prev, [key]: value } : prev))),
+      ]} />
     </div>
   );
 }

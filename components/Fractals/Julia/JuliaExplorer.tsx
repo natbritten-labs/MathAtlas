@@ -1,5 +1,7 @@
 'use client';
 
+import { DemoShare } from '@/components/shared/DemoShare';
+import { choice, numeric } from '@/lib/share/demo';
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { FRACTAL_PALETTES, ColorPalette } from '@/lib/fractals/coloring';
 import { ActionButton } from '@/components/shared/DemoControls';
@@ -356,6 +358,11 @@ export function JuliaExplorer() {
           Click on the mini Mandelbrot to explore, or try the famous presets!
         </p>
       </div>
+      <DemoShare name="julia" fields={() => [
+        numeric('real', c[0], -4, 4, x => setC(([, y]) => [x, y])),
+        numeric('imaginary', c[1], -4, 4, y => setC(([x]) => [x, y])),
+        choice('palette', palette, FRACTAL_PALETTES, setPalette),
+      ]} />
     </div>
   );
 }

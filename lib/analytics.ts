@@ -44,7 +44,7 @@ const DEMO_CONTROL_SELECTOR = [
  */
 export function isDemoInteraction(target: EventTarget | null): boolean {
   if (!(target instanceof Element)) return false;
-  if (target.closest('a, summary')) return false;
+  if (target.closest('a, summary, [data-demo-share]')) return false;
   // Lucide icons are decoration, not demo SVGs: they count only inside a control.
   const icon = target.closest('svg.lucide');
   const from = icon ? icon.parentElement : target;

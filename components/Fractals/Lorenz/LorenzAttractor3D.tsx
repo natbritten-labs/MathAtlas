@@ -1,5 +1,7 @@
 'use client';
 
+import { DemoShare } from '@/components/shared/DemoShare';
+import { choice, numeric } from '@/lib/share/demo';
 import React, { useRef, useEffect, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -343,6 +345,12 @@ export function LorenzAttractor3D() {
           different trajectories - the butterfly effect!
         </p>
       </div>
+      <DemoShare name="lorenz" fields={() => [
+        numeric('sigma', sigma, 1, 20, setSigma),
+        numeric('rho', rho, 0, 50, setRho),
+        numeric('beta', beta, 0.5, 5, setBeta),
+        choice('second', showSecondParticle, [false, true], setShowSecondParticle),
+      ]} />
     </div>
   );
 }

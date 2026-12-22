@@ -1,5 +1,7 @@
 'use client';
 
+import { DemoShare } from '@/components/shared/DemoShare';
+import { choice, numeric } from '@/lib/share/demo';
 import React, { useRef, useEffect, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -326,6 +328,11 @@ export function AttractorGallery({ initialAttractor = 'Lorenz' }: AttractorGalle
           within a fractal shape.
         </p>
       </div>
+      <DemoShare name="attractors-3d" fields={() => [
+        choice('system', selectedAttractor, ATTRACTORS_3D, setSelectedAttractor),
+        numeric('trail', trailLength, 1000, MAX_TRAIL_LENGTH, n => setTrailLength(Math.round(n))),
+        choice('color', colorScheme, ['speed', 'position', 'time'] as const, setColorScheme),
+      ]} />
     </div>
   );
 }
