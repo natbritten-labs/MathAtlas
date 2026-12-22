@@ -6,12 +6,12 @@ import {
 } from '@/lib/fluids-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { FluidDynamicsIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Fluid Dynamics & Navier-Stokes | MathAtlas',
+  title: moduleSearchTitle('fluids'),
   description:
-    'Interactive fluid dynamics: velocity fields, vorticity, potential flow, boundary layers, turbulence and the Navier-Stokes equations.',
+    'Trace a particle through a velocity field and watch a vortex form. Explore boundary layers, turbulence and the Navier–Stokes equations.',
   ...moduleShareMetadata('fluids'),
 };
 
@@ -27,10 +27,8 @@ export default function FluidsOverview() {
       pages={FLUIDS_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        Explore the physics of flowing fluids through{' '}
-        <strong>{totalDemos} interactive demonstrations</strong>. Inject dye
-        into a GPU-accelerated fluid solver, build potential flows, and discover
-        why turbulence remains one of the great unsolved problems.
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

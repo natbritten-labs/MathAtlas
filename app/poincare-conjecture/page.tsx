@@ -4,12 +4,12 @@ import type { Metadata } from 'next';
 import { POINCARE_PAGES, getTotalPoincareDemos } from '@/lib/poincare-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { PoincareIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Poincaré Conjecture | MathAtlas',
+  title: moduleSearchTitle('poincare-conjecture'),
   description:
-    'The Poincaré conjecture, from the question to the proof: manifolds, the classification of surfaces, the fundamental group, the 3-sphere, Poincaré’s homology sphere, building 3-manifolds, higher dimensions, Thurston’s eight geometries, Hamilton’s Ricci flow, singularities and surgery, Perelman’s proof, and what remains open.',
+    'Compare loops on a sphere and a torus, build three-dimensional spaces and see how Ricci flow helped prove the Poincaré conjecture.',
   keywords: [
     'Poincaré conjecture',
     'Perelman',

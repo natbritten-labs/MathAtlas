@@ -6,12 +6,12 @@ import {
 } from '@/lib/schemes-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { SchemesIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Schemes & Modern Algebraic Geometry | MathAtlas',
+  title: moduleSearchTitle('schemes'),
   description:
-    "Interactive exploration of schemes, sheaves, and modern algebraic geometry — Spec, Zariski topology, structure sheaves, affine and projective schemes, and sheaf cohomology.",
+    'Explore the prime spectrum of a ring, glue affine schemes together and see how a sheaf connects local information to a global space.',
   keywords: [
     'schemes',
     'algebraic geometry',
@@ -41,10 +41,8 @@ export default function SchemesOverview() {
       pages={SCHEMES_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        Beyond varieties — discover how Grothendieck&apos;s schemes reveal geometric
-        structure invisible to classical algebraic geometry through{' '}
-        <strong>{totalDemos} interactive demonstrations</strong> covering Spec, sheaves,
-        gluing, fiber products, and sheaf cohomology.
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

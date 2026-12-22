@@ -7,12 +7,12 @@ import {
 } from '@/lib/loop-quantum-gravity-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { LoopQuantumGravityIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Loop Quantum Gravity | MathAtlas',
+  title: moduleSearchTitle('loop-quantum-gravity'),
   description:
-    'Space as a quantum object — holonomies, spin networks, the discrete spectra of area and volume, spin foam dynamics, the big bounce, black hole entropy, and what the data already rules out.',
+    'Explore how spin networks represent quantum geometry. Follow a loop through a gravitational field and see how area is modeled in discrete units.',
   keywords: [
     'loop quantum gravity',
     'spin networks',

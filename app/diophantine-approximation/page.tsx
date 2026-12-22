@@ -4,12 +4,12 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { DiophantineIcon } from '@/components/shared/ModuleIcons';
 import { DIOPHANTINE_PAGES } from '@/lib/diophantine-approximation-config';
 import { demoCount, getModule } from '@/lib/modules';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Diophantine Approximation and Continued Fractions | MathAtlas',
+  title: moduleSearchTitle('diophantine-approximation'),
   description:
-    'Why is 355/113 such a good approximation to π? Build continued fractions and explore Ford circles to see which fractions come closest to irrational numbers.',
+    'Why is 355/113 so close to π? Expand π as a continued fraction and use Ford circles to compare rational approximations to irrational numbers.',
   keywords: [
     'Diophantine approximation',
     'Dirichlet’s approximation theorem',

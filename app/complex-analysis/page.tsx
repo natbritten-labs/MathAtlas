@@ -1,18 +1,17 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { moduleCountsText } from '@/lib/modules';
 import {
   COMPLEX_ANALYSIS_PAGES,
   getTotalComplexDemos,
 } from '@/lib/complex-analysis-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { ComplexAnalysisIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Complex Analysis | MathAtlas',
+  title: moduleSearchTitle('complex-analysis'),
   description:
-    'Interactive exploration of Complex Analysis - from complex numbers to conformal mappings. Learn through stunning domain coloring visualizations and hands-on demos.',
+    'See how a complex function bends a grid and colors the plane. Trace a contour around a pole and connect its integral to the residue inside.',
   keywords: [
     'complex analysis',
     'complex numbers',
@@ -37,8 +36,8 @@ export default function ComplexAnalysisOverview() {
       pages={COMPLEX_ANALYSIS_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        Journey into the beautiful world of complex functions through{' '}
-        <strong>{totalDemos} interactive demonstrations</strong>.
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

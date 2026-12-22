@@ -4,12 +4,12 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { SkolemIcon } from '@/components/shared/ModuleIcons';
 import { SKOLEM_PAGES } from '@/lib/skolem-problem-config';
 import { demoCount, getModule } from '@/lib/modules';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'The Skolem Problem | MathAtlas',
+  title: moduleSearchTitle('skolem-problem'),
   description:
-    'Does an integer linear recurrence ever hit zero? Computed live in exact arithmetic: zero searches, characteristic roots and closed forms, the Skolem–Mahler–Lech theorem and its p-adic proof, Strassmann’s theorem, dominant roots, Baker’s theorem and orders up to four, the order-five wall, counting zeros, positivity, matrix orbits, loop termination, certificates and where the problem stands.',
+    'Choose a linear recurrence and search its terms for a zero. Explore how the roots of its characteristic polynomial shape the sequence.',
   keywords: [
     'Skolem problem',
     'linear recurrence sequences',

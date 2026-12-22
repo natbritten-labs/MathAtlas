@@ -7,12 +7,12 @@ import {
 } from '@/lib/string-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { StringTheoryIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'String Theory | MathAtlas',
+  title: moduleSearchTitle('string-theory'),
   description:
-    'Interactive exploration of String Theory — vibrating strings, worldsheets, extra dimensions, Calabi–Yau manifolds, dualities, D-branes, and holography.',
+    'Change the vibration of a string and explore how extra dimensions can curl up. See how branes and dualities fit into string theory.',
   keywords: [
     'string theory',
     'superstrings',
@@ -40,11 +40,8 @@ export default function StringTheoryOverview() {
       pages={STRING_THEORY_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        From a single vibrating string to the eleven-dimensional M-theory web
-        through <strong>{totalDemos} interactive demonstrations</strong>.
-        Watch vibration modes become particles, curl six dimensions into
-        Calabi–Yau shapes, end open strings on D-branes, and project a
-        universe onto its boundary — all in your browser.
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

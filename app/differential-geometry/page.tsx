@@ -1,18 +1,17 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { moduleCountsText } from '@/lib/modules';
 import {
   DIFFERENTIAL_GEOMETRY_PAGES,
   getTotalDifferentialGeometryDemos,
 } from '@/lib/differential-geometry-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { DifferentialGeometryIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Differential Geometry | MathAtlas',
+  title: moduleSearchTitle('differential-geometry'),
   description:
-    'Interactive exploration of Differential Geometry - curvature-colored surfaces, geodesics, parallel transport, and minimal surfaces. Learn through stunning 3D visualizations.',
+    'Follow a geodesic across a curved surface and transport a vector around a loop. See how the result reveals the surface’s curvature.',
   keywords: [
     'differential geometry',
     'curvature',
@@ -38,10 +37,8 @@ export default function DifferentialGeometryOverview() {
       pages={DIFFERENTIAL_GEOMETRY_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        Explore the geometry of curves and surfaces through{' '}
-        <strong>{totalDemos} interactive demonstrations</strong> featuring
-        curvature-colored surfaces, animated geodesics, and parallel transport
-        visualizations.
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

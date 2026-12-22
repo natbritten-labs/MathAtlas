@@ -6,12 +6,12 @@ import {
 } from '@/lib/rings-and-fields-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { RingsAndFieldsIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Rings & Fields | MathAtlas',
+  title: moduleSearchTitle('rings-and-fields'),
   description:
-    'Interactive exploration of Rings and Fields - ring axioms, ideals, quotient rings, polynomial rings, finite fields, unique factorization, and applications.',
+    'Do arithmetic in a finite field, factor polynomials and build quotient rings. See what changes when you identify elements modulo an ideal.',
   keywords: [
     'ring theory',
     'fields',
@@ -38,10 +38,8 @@ export default function RingsAndFieldsOverview() {
       pages={RINGS_AND_FIELDS_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        Explore the algebra of rings and fields through{' '}
-        <strong>{totalDemos} interactive demonstrations</strong>. From ring axioms
-        and ideals to finite field construction, unique factorization, and
-        real-world applications in cryptography and coding theory.
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

@@ -6,12 +6,12 @@ import {
 } from '@/lib/diff-equations-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { DiffEquationsIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Differential Equations | MathAtlas',
+  title: moduleSearchTitle('diff-equations'),
   description:
-    'Interactive exploration of Differential Equations - direction fields, phase portraits, bifurcations, chaos, and the Lorenz attractor. Learn through stunning visualizations.',
+    'Follow solutions through a slope field and compare numerical approximations. Change parameters to see how equilibria shift and chaos emerges.',
   keywords: [
     'differential equations',
     'ODE',
@@ -38,10 +38,8 @@ export default function DiffEquationsOverview() {
       pages={DIFF_EQUATIONS_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        Master the mathematics of change through{' '}
-        <strong>{totalDemos} interactive demonstrations</strong>. Watch direction
-        fields guide solution curves, explore phase portraits, and discover chaos
-        in the Lorenz attractor.
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

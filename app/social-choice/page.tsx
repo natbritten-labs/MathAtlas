@@ -4,12 +4,12 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { SocialChoiceIcon } from '@/components/shared/ModuleIcons';
 import { SOCIAL_CHOICE_PAGES } from '@/lib/social-choice-config';
 import { demoCount, getModule } from '@/lib/modules';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Voting and Social Choice | MathAtlas',
+  title: moduleSearchTitle('social-choice'),
   description:
-    'Interactive social choice theory: Condorcet cycles, voting rules as maps, Arrow’s theorem, the median voter, strategic voting, apportionment and gerrymandering.',
+    'Run one election under different voting rules and see who wins. Explore strategic voting, Condorcet cycles and the effects of district boundaries.',
   ...moduleShareMetadata('social-choice'),
 };
 

@@ -4,12 +4,12 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { TwinPrimesIcon } from '@/components/shared/ModuleIcons';
 import { TWIN_PRIMES_PAGES } from '@/lib/twin-primes-config';
 import { demoCount, getModule } from '@/lib/modules';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Twin Primes | MathAtlas',
+  title: moduleSearchTitle('twin-primes'),
   description:
-    'The twin prime conjecture computed live: twin pairs and 6n ± 1, π₂(x) against the Hardy–Littlewood prediction, the twin prime constant, Brun’s constant and the Pentium bug, sieves and the parity problem, Chen’s theorem, admissible tuples, Zhang’s 70 million, Maynard–Tao and Polymath’s 246, prime gaps, record twin primes, twin polynomials over finite fields, and the 2026 claims.',
+    'Find prime pairs two apart, measure the gaps between consecutive primes and compare the number of twin primes with a prediction.',
   keywords: [
     'twin primes',
     'twin prime conjecture',

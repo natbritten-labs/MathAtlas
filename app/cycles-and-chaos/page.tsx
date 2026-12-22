@@ -4,12 +4,12 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { CyclesAndChaosIcon } from '@/components/shared/ModuleIcons';
 import { CYCLES_AND_CHAOS_PAGES } from '@/lib/cycles-and-chaos-config';
 import { demoCount, getModule } from '@/lib/modules';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Cycles and Chaos | MathAtlas',
+  title: moduleSearchTitle('cycles-and-chaos'),
   description:
-    'Interactive economic dynamics: the beer game and the bullwhip effect, the multiplier–accelerator, the Goodwin cycle, chaotic markets, the babysitting co-op and the Phillips machine.',
+    'Run a supply chain and see a small change in orders grow upstream. Explore how delays and feedback can turn a steady market into a cycle.',
   ...moduleShareMetadata('cycles-and-chaos'),
 };
 

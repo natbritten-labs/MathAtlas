@@ -4,12 +4,12 @@ import type { Metadata } from 'next';
 import { LINEAR_ALGEBRA_PAGES, getTotalLinearAlgebraDemos } from '@/lib/linear-algebra-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { LinearAlgebraIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Linear Algebra | MathAtlas',
+  title: moduleSearchTitle('linear-algebra'),
   description:
-    'Linear algebra with every computation run live: vectors and span, matrices as transformations, Gaussian elimination in exact fractions, rank and the four fundamental subspaces, determinants, eigenvectors and diagonalisation, orthogonality and QR, least squares on real data, symmetric matrices, the singular value decomposition and PCA, Markov chains and PageRank, and vector spaces of functions.',
+    'Transform a grid with a matrix and find the directions that stay on their original lines. Explore eigenvectors, determinants and changes of basis.',
   keywords: [
     'linear algebra',
     'vectors',

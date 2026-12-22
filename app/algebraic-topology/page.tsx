@@ -1,18 +1,17 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { moduleCountsText } from '@/lib/modules';
 import {
   ALGEBRAIC_TOPOLOGY_PAGES,
   getTotalAlgebraicTopologyDemos,
 } from '@/lib/algebraic-topology-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { AlgebraicTopologyIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Algebraic Topology | MathAtlas',
+  title: moduleSearchTitle('algebraic-topology'),
   description:
-    'Interactive exploration of Algebraic Topology — from simplicial complexes to homology, cohomology, covering spaces, and the Hopf fibration. Learn through stunning visualizations and hands-on demos.',
+    'Build a space from simple pieces and use homology to count its holes. Follow paths through covering spaces and explore chain complexes.',
   keywords: [
     'algebraic topology',
     'homology',
@@ -39,8 +38,8 @@ export default function AlgebraicTopologyOverview() {
       pages={ALGEBRAIC_TOPOLOGY_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        Turn geometric questions into algebraic ones through{' '}
-        <strong>{totalDemos} interactive demonstrations</strong>.
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

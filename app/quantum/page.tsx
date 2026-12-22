@@ -7,12 +7,12 @@ import {
 } from '@/lib/quantum-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { QuantumIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Quantum Mechanics & Computing | MathAtlas',
+  title: moduleSearchTitle('quantum'),
   description:
-    'Interactive exploration of Quantum Mechanics and Computing - Bloch sphere, circuit builder, entanglement, Grover\'s search, Shor\'s algorithm, and more.',
+    'Rotate a qubit on the Bloch sphere, build a quantum circuit and compare measurement outcomes. Explore superposition, gates and entanglement.',
   keywords: [
     'quantum mechanics',
     'quantum computing',
@@ -39,10 +39,8 @@ export default function QuantumOverview() {
       pages={QUANTUM_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        From wave-particle duality to Shor&apos;s algorithm through{' '}
-        <strong>{totalDemos} interactive demonstrations</strong>. Build quantum
-        circuits, explore entanglement, and run real quantum algorithms — all
-        in your browser.
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

@@ -4,12 +4,12 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { SupplyAndDemandIcon } from '@/components/shared/ModuleIcons';
 import { SUPPLY_AND_DEMAND_PAGES } from '@/lib/supply-and-demand-config';
 import { demoCount, getModule } from '@/lib/modules';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Supply and Demand | MathAtlas',
+  title: moduleSearchTitle('supply-and-demand'),
   description:
-    'Interactive supply and demand: demand and supply curves, market equilibrium, elasticity, surplus, price controls and tax incidence.',
+    'Shift supply and demand curves to find a new equilibrium. Add a tax or price ceiling and see how prices, quantities and surplus change.',
   ...moduleShareMetadata('supply-and-demand'),
 };
 

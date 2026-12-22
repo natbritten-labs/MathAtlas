@@ -4,12 +4,12 @@ import type { Metadata } from 'next';
 import { APERIODIC_PAGES, getTotalAperiodicDemos } from '@/lib/aperiodic-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { AperiodicIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Aperiodic Tilings | MathAtlas',
+  title: moduleSearchTitle('aperiodic'),
   description:
-    'Interactive exploration of aperiodic tilings — substitution systems, matching rules, Penrose tilings, cut-and-project quasicrystals, and the hat and spectre monotiles discovered in 2022 and 2023.',
+    'Build a Penrose tiling and try to find a repeating unit. Explore how matching rules and the shape of the hat tile force nonrepeating patterns.',
   keywords: [
     'aperiodic tiling',
     'hat monotile',

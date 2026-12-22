@@ -4,12 +4,12 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { HowComputersWorkIcon } from '@/components/shared/ModuleIcons';
 import { HOW_COMPUTERS_WORK_PAGES } from '@/lib/how-computers-work-config';
 import { demoCount, getModule } from '@/lib/modules';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'How Computers Work | MathAtlas',
+  title: moduleSearchTitle('how-computers-work'),
   description:
-    'How does a lump of silicon run a program? Build a computer from the bottom up: binary and two’s complement, transistors and logic gates, adders with real gate delays, memory from feedback, a working RISC-V processor, assembly, the stack, a tiny compiler, IEEE 754 floating point, caches, pipelines and branch prediction.',
+    'Build an adder from logic gates, trace instructions through a working CPU and see how a cache changes the time it takes to access memory.',
   keywords: [
     'how computers work',
     'computer architecture',

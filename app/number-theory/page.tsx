@@ -1,19 +1,18 @@
 import Link from 'next/link';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
-import { moduleCountsText } from '@/lib/modules';
 import {
   NUMBER_THEORY_PAGES,
   getTotalNumberTheoryDemos,
 } from '@/lib/number-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { NumberTheoryIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Number Theory | MathAtlas',
+  title: moduleSearchTitle('number-theory'),
   description:
-    'Interactive exploration of Number Theory - from prime numbers and modular arithmetic to the Riemann Zeta Function. Learn through hands-on visualizations and demos.',
+    'Run the Euclidean algorithm, calculate with remainders and plot the distribution of primes. See how continued fractions approximate irrational numbers.',
   keywords: [
     'number theory',
     'prime numbers',
@@ -38,9 +37,8 @@ export default function NumberTheoryOverview() {
       pages={NUMBER_THEORY_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        The queen of mathematics. Explore primes, congruences, and deep
-        patterns through{' '}
-        <strong>{totalDemos} interactive demonstrations</strong>.
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

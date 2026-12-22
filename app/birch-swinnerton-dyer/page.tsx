@@ -4,12 +4,12 @@ import type { Metadata } from 'next';
 import { BSD_PAGES, getTotalBsdDemos } from '@/lib/birch-swinnerton-dyer-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { BsdIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Birch and Swinnerton-Dyer Conjecture (BSD) | MathAtlas',
+  title: moduleSearchTitle('birch-swinnerton-dyer'),
   description:
-    'What does the BSD conjecture say about rational points on elliptic curves? Count points modulo primes, explore the L-function and see what remains open.',
+    'Explore the BSD conjecture by counting points on elliptic curves modulo primes and comparing rational points with the behavior of an L-function.',
   keywords: [
     'Birch and Swinnerton-Dyer conjecture',
     'Millennium Prize problems',

@@ -7,12 +7,12 @@ import {
 } from '@/lib/sphere-packing-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { SpherePackingIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Sphere Packing | MathAtlas',
+  title: moduleSearchTitle('sphere-packing'),
   description:
-    'Interactive exploration of sphere packing — Kepler’s conjecture, kissing numbers, lattices, E8 and the Leech lattice, error-correcting codes, and the 2025–2026 breakthroughs that moved bounds untouched for decades.',
+    'Pack circles and spheres, compare packing densities and count how many neighbors can touch one sphere. Explore the geometry of the E8 lattice.',
   keywords: [
     'sphere packing',
     'Kepler conjecture',

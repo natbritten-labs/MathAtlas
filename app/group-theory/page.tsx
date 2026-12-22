@@ -1,17 +1,17 @@
 import Link from 'next/link';
-import type { Metadata } from 'next';
 import { moduleCountsText } from '@/lib/modules';
+import type { Metadata } from 'next';
 import {
   GROUP_THEORY_PAGES,
 } from '@/lib/group-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { GroupTheoryIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Group Theory | MathAtlas',
+  title: moduleSearchTitle('group-theory'),
   description:
-    `Interactive exploration of group theory through symmetry, Cayley diagrams, color-coded multiplication tables, and animated quotient collapses. ${moduleCountsText('group-theory')}.`,
+    'Rotate and reflect a polygon, then follow those moves on a Cayley diagram. See how a multiplication table records the same symmetries.',
   keywords: [
     'group theory',
     'visual group theory',
@@ -33,6 +33,10 @@ export default function GroupTheoryOverview() {
       icon={<GroupTheoryIcon size={64} />}
       pages={GROUP_THEORY_PAGES}
     >
+      <p className="text-lg text-foreground/80">
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{moduleCountsText('group-theory')}</strong>
+      </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}
         <Link href="/symmetry" className="text-cyan-600 dark:text-cyan-400 hover:underline">

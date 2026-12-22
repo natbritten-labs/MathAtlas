@@ -7,12 +7,12 @@ import {
 } from '@/lib/ramsey-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { RamseyTheoryIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Ramsey Theory | MathAtlas',
+  title: moduleSearchTitle('ramsey-theory'),
   description:
-    'Interactive exploration of Ramsey theory — the party problem, Ramsey numbers, the probabilistic method, the Clebsch graph, Schur and van der Waerden numbers, and the 2023–2026 results that moved bounds untouched since 1935.',
+    'Color the edges between six points and try to avoid a single-color triangle. See how this party puzzle leads to Ramsey numbers.',
   keywords: [
     'Ramsey theory',
     'Ramsey number',

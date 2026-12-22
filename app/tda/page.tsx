@@ -4,12 +4,12 @@ import type { Metadata } from 'next';
 import { TDA_PAGES, getTotalTDADemos } from '@/lib/tda-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { TDAIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Topological Data Analysis | MathAtlas',
+  title: moduleSearchTitle('tda'),
   description:
-    'Apply algebraic topology to discover the shape of data. Learn persistent homology, simplicial complexes, and barcodes through interactive visualizations.',
+    'Grow circles around a cloud of points and watch loops appear and disappear. Read the resulting barcode to find persistent features in noisy data.',
   keywords: [
     'topological data analysis',
     'TDA',
@@ -37,8 +37,8 @@ export default function TDAOverview() {
       pages={TDA_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        Discover the <strong>shape of data</strong> using algebraic topology
-        through <strong>{totalDemos} interactive demonstrations</strong>.
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

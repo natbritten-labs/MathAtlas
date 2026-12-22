@@ -4,12 +4,12 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { EmergentEconomiesIcon } from '@/components/shared/ModuleIcons';
 import { EMERGENT_ECONOMIES_PAGES } from '@/lib/emergent-economies-config';
 import { demoCount, getModule } from '@/lib/modules';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Emergent Economies | MathAtlas',
+  title: moduleSearchTitle('emergent-economies'),
   description:
-    'Agent-based economics: Schelling segregation, the yard-sale model of wealth, Sugarscape, and the El Farol bar problem.',
+    'Give simulated households simple preferences and watch neighborhoods change. Explore how individual decisions can produce segregation and inequality.',
   ...moduleShareMetadata('emergent-economies'),
 };
 

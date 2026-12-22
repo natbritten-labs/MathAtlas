@@ -1,16 +1,15 @@
 import Link from 'next/link';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
-import { moduleCountsText } from '@/lib/modules';
 import { PARTICLE_PHYSICS_PAGES } from '@/lib/particle-physics-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { ParticlePhysicsIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Particle Physics & Standard Model | MathAtlas',
+  title: moduleSearchTitle('particle-physics'),
   description:
-    'Interactive exploration of the Standard Model of particle physics — quarks, leptons, forces, Feynman diagrams, the Higgs mechanism, and collider physics.',
+    'Trace particle interactions in Feynman diagrams and check which quantities are conserved. Explore the particles and forces of the Standard Model.',
   keywords: [
     'particle physics',
     'standard model',
@@ -38,11 +37,8 @@ export default function ParticlePhysicsOverview() {
       pages={PARTICLE_PHYSICS_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        Journey into the subatomic world through{' '}
-        <strong>{totalDemos} interactive demonstrations</strong>. Meet the 17 fundamental
-        particles, build Feynman diagrams, watch symmetry break on a 3D Mexican hat
-        potential, trace color charge flux tubes, and hunt for the Higgs boson in
-        simulated collider events.
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

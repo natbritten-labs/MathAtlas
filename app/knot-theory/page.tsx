@@ -4,12 +4,12 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { KnotTheoryIcon } from '@/components/shared/ModuleIcons';
 import { KNOT_THEORY_PAGES } from '@/lib/knot-theory-config';
 import { demoCount, getModule } from '@/lib/modules';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Knot Theory | MathAtlas',
+  title: moduleSearchTitle('knot-theory'),
   description:
-    'Knots you can grab and pull in 3D, with every invariant computed live from the knot on screen: diagrams and PD codes, Reidemeister moves, the KnotInfo table to 12 crossings, colourings, linking numbers, Seifert surfaces, the Alexander, Jones and HOMFLY-PT polynomials, braids, knot groups, unknotting, slice knots, hyperbolic knots, knots in nature and where the subject stands.',
+    'Rotate a knot in 3D, change its diagram with Reidemeister moves and test colorings. See how invariants help distinguish knots that look alike.',
   keywords: [
     'knot theory',
     'knot invariants',

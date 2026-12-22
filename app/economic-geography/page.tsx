@@ -4,12 +4,12 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { EconomicGeographyIcon } from '@/components/shared/ModuleIcons';
 import { ECONOMIC_GEOGRAPHY_PAGES } from '@/lib/economic-geography-config';
 import { demoCount, getModule } from '@/lib/modules';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Economic Geography | MathAtlas',
+  title: moduleSearchTitle('economic-geography'),
   description:
-    'Interactive economic geography: von Thünen rings, Hotelling competition, Christaller central places, Krugman core–periphery, Zipf’s law and the gravity model of trade.',
+    'Where should two competing shops set up? Move them along a street, then explore how distance shapes land prices, city size and trade.',
   ...moduleShareMetadata('economic-geography'),
 };
 

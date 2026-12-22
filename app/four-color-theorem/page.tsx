@@ -7,12 +7,12 @@ import {
 } from '@/lib/four-color-theorem-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { FourColorTheoremIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Four Color Theorem | MathAtlas',
+  title: moduleSearchTitle('four-color-theorem'),
   description:
-    'Explore the four color theorem through interactive demonstrations. From map coloring to the computer-assisted proof.',
+    'Color a map, turn neighboring regions into a planar graph and try a Kempe chain swap. See how computers helped prove the four color theorem.',
   keywords: [
     'four color theorem',
     'map coloring',
@@ -38,8 +38,8 @@ export default function FourColorTheoremOverview() {
       pages={FOUR_COLOR_THEOREM_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        Explore one of mathematics&apos; most celebrated theorems through{' '}
-        <strong>{totalDemos} interactive demonstrations</strong>.
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

@@ -3,12 +3,12 @@ import type { Metadata } from 'next';
 import { GAME_THEORY_PAGES, getTotalGameTheoryDemos } from '@/lib/game-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { GameTheoryIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Game Theory | MathAtlas',
+  title: moduleSearchTitle('game-theory'),
   description:
-    'Interactive exploration of Game Theory — from payoff matrices and Nash equilibria to evolutionary dynamics, auctions, and combinatorial games.',
+    'Change the payoffs in a game and find a Nash equilibrium. Compare bidding strategies, repeated games and the rules behind stable matching.',
   keywords: [
     'game theory',
     'nash equilibrium',
@@ -34,9 +34,8 @@ export default function GameTheoryOverview() {
       pages={GAME_THEORY_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        Explore strategic interaction through{' '}
-        <strong>{totalDemos} interactive demonstrations</strong>. From classic
-        dilemmas to evolutionary dynamics and auction design.
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

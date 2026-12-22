@@ -6,12 +6,12 @@ import {
 } from '@/lib/symmetry-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { SymmetryIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Symmetry & Tilings | MathAtlas',
+  title: moduleSearchTitle('symmetry'),
   description:
-    'Interactive exploration of symmetry groups, tessellations, Penrose tilings, wallpaper groups, Islamic geometric art, and quasicrystals. Learn through stunning visualizations.',
+    'Build a pattern from reflections and rotations. Compare frieze patterns, kaleidoscopes and tilings to see which moves leave a design unchanged.',
   keywords: [
     'symmetry',
     'tilings',
@@ -39,11 +39,8 @@ export default function SymmetryOverview() {
       pages={SYMMETRY_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        Discover the mathematics of pattern and repetition through{' '}
-        <strong>{totalDemos} interactive demonstrations</strong>. Draw inside
-        kaleidoscopes, paint wallpaper groups, grow Penrose tilings, and
-        construct Islamic geometric art -- all powered by the deep structure
-        of symmetry groups.
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

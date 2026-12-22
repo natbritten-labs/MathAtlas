@@ -6,12 +6,12 @@ import {
 } from '@/lib/combinatorics-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { CombinatoricsIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Combinatorics & Counting | MathAtlas',
+  title: moduleSearchTitle('combinatorics'),
   description:
-    'Interactive exploration of Combinatorics - permutations, combinations, Catalan numbers, integer partitions, generating functions, and combinatorial identities.',
+    'Arrange objects, count subsets and trace the Catalan numbers through different puzzles. Explore permutations, combinations and generating functions.',
   keywords: [
     'combinatorics',
     'counting',
@@ -38,10 +38,8 @@ export default function CombinatoricsOverview() {
       pages={COMBINATORICS_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        Master the art of counting through{' '}
-        <strong>{totalDemos} interactive demonstrations</strong>. From basic
-        counting principles and permutations to Catalan numbers, integer
-        partitions, and generating functions.
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

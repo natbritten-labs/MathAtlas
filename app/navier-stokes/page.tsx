@@ -4,12 +4,12 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { NavierStokesIcon } from '@/components/shared/ModuleIcons';
 import { NAVIER_STOKES_PAGES } from '@/lib/navier-stokes-config';
 import { demoCount, getModule } from '@/lib/modules';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'The Navier–Stokes Problem | MathAtlas',
+  title: moduleSearchTitle('navier-stokes'),
   description:
-    'Can a smooth flow of an incompressible fluid break down in finite time? Stir a real Navier–Stokes solver, switch its terms on and off, stretch a vortex, check the energy identity and the scaling symmetry, see why two dimensions is solved, build Leray’s weak solutions, measure Kolmogorov’s −5/3 law, blow up Burgers’ equation and one-dimensional Euler models, and read a dated status board of the 2026 claims.',
+    'Track energy in a flowing fluid and compare viscosity with nonlinear steepening. Explore why smoothness is hard to establish in three dimensions.',
   keywords: [
     'Navier–Stokes equations',
     'Navier–Stokes existence and smoothness',

@@ -6,12 +6,12 @@ import {
 } from '@/lib/algebraic-geometry-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { AlgebraicGeometryIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Algebraic Geometry | MathAtlas',
+  title: moduleSearchTitle('algebraic-geometry'),
   description:
-    'Interactive exploration of Algebraic Geometry — affine varieties, projective space, algebraic surfaces, elliptic curves, the Nullstellensatz, blow-ups, and the 27 lines on a cubic surface.',
+    'Plot the points where a polynomial vanishes and watch curves intersect. Explore singularities, elliptic curves and the 27 lines on a cubic surface.',
   keywords: [
     'algebraic geometry',
     'algebraic varieties',
@@ -40,10 +40,8 @@ export default function AlgebraicGeometryOverview() {
       pages={ALGEBRAIC_GEOMETRY_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        Where algebra meets geometry — explore varieties, curves, and surfaces
-        through <strong>{totalDemos} interactive demonstrations</strong> spanning
-        affine varieties, projective space, elliptic curves, the Nullstellensatz,
-        blow-ups, and the 27 lines on a cubic surface.
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

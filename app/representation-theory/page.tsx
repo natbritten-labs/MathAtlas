@@ -7,12 +7,12 @@ import {
 } from '@/lib/representation-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { RepresentationTheoryIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Representation Theory | MathAtlas',
+  title: moduleSearchTitle('representation-theory'),
   description:
-    'Interactive exploration of Representation Theory - character tables, irreducible representations, Young tableaux, and Schur\'s lemma. Learn through stunning visualizations.',
+    'Turn group elements into matrices, inspect character tables and break a representation into irreducible pieces. See symmetry through linear algebra.',
   keywords: [
     'representation theory',
     'character table',
@@ -38,10 +38,8 @@ export default function RepresentationTheoryOverview() {
       pages={REPRESENTATION_THEORY_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        See abstract groups come alive through{' '}
-        <strong>{totalDemos} interactive demonstrations</strong>. Build character
-        tables, watch symmetries act on vector spaces, construct Young tableaux,
-        and decompose representations into irreducible building blocks.
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

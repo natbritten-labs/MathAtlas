@@ -4,12 +4,12 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { ProbabilityIcon } from '@/components/shared/ModuleIcons';
 import { PROBABILITY_PAGES } from '@/lib/probability-config';
 import { demoCount, getModule } from '@/lib/modules';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Probability | MathAtlas',
+  title: moduleSearchTitle('probability'),
   description:
-    'What a probability is, counting and the birthday problem, conditional probability and Monty Hall, independence and the gambler’s fallacy, Bayes’ theorem and base rates, expectation, variance, the laws of large numbers and the central limit theorem, Poisson processes, random walks, Markov chains, Monte Carlo and the classic paradoxes. Every answer computed exactly and simulated live.',
+    'Simulate random walks, update probabilities with Bayes’ rule and watch the distribution of sample averages approach a bell curve.',
   keywords: [
     'probability',
     'sample space',

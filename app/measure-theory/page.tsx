@@ -3,12 +3,12 @@ import type { Metadata } from 'next';
 import { MEASURE_THEORY_PAGES, getTotalMeasureTheoryDemos } from '@/lib/measure-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { MeasureTheoryIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Measure Theory & Lebesgue Integration | MathAtlas',
+  title: moduleSearchTitle('measure-theory'),
   description:
-    'Interactive exploration of Measure Theory — sigma-algebras, Lebesgue measure, the Cantor set, convergence theorems, and Lp spaces.',
+    'Construct the Cantor set, measure its length and compare ways to integrate a function. See how Lebesgue integration groups points by value.',
   keywords: [
     'measure theory',
     'lebesgue integration',
@@ -33,9 +33,8 @@ export default function MeasureTheoryOverview() {
       pages={MEASURE_THEORY_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        The rigorous foundation of modern analysis through{' '}
-        <strong>{totalDemos} interactive demonstrations</strong>. From sigma-algebras
-        to Lp spaces, with the Cantor set and convergence theorems along the way.
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

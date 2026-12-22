@@ -4,12 +4,12 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { FinanceIcon } from '@/components/shared/ModuleIcons';
 import { FINANCE_PAGES } from '@/lib/finance-config';
 import { demoCount, getModule } from '@/lib/modules';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Finance | MathAtlas',
+  title: moduleSearchTitle('finance'),
   description:
-    'Interactive lessons on the mathematics of money and risk: compound interest, mortgages, real returns, bonds and the yield curve, stocks, diversification, the CAPM, efficient markets, options and Black–Scholes, leverage and the Kelly criterion.',
+    'Change a mortgage rate, price a bond and combine stocks in a portfolio. Explore how compounding, diversification and leverage affect risk.',
   ...moduleShareMetadata('finance'),
 };
 

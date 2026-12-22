@@ -4,12 +4,12 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { BlackHolesIcon } from '@/components/shared/ModuleIcons';
 import { BLACK_HOLES_PAGES } from '@/lib/black-holes-config';
 import { demoCount, getModule } from '@/lib/modules';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Black Holes | MathAtlas',
+  title: moduleSearchTitle('black-holes'),
   description:
-    'What a black hole is, how one would look up close, and how we know they exist. Fall towards a horizon, throw orbits that precess and plunge, fly into a live ray-traced black hole with a glowing disk, weigh the Milky Way’s black hole from the real orbit of S2, rebuild an Event Horizon Telescope image, fit the chirp of the first gravitational waves, and follow Hawking radiation to the information paradox.',
+    'Follow a probe toward an event horizon, trace light around a black hole and see how gravity changes the appearance of an accretion disk.',
   keywords: [
     'black holes',
     'event horizon',

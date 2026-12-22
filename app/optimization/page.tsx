@@ -7,12 +7,12 @@ import {
 } from '@/lib/optimization-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { OptimizationIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Optimization & Convexity | MathAtlas',
+  title: moduleSearchTitle('optimization'),
   description:
-    'Interactive exploration of Optimization - convexity, linear programming, gradient descent, constrained optimization, and applications in ML and finance.',
+    'Follow gradient descent across a surface and change the constraints on a linear program. See why convexity matters when searching for a minimum.',
   keywords: [
     'optimization',
     'convexity',
@@ -38,9 +38,8 @@ export default function OptimizationOverview() {
       pages={OPTIMIZATION_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        Master the mathematics of finding the best through{' '}
-        <strong>{totalDemos} interactive demonstrations</strong>. From convex sets
-        and gradient descent to LP duality, simulated annealing, and portfolio optimization.
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

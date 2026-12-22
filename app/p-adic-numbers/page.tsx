@@ -7,12 +7,12 @@ import {
 } from '@/lib/p-adic-numbers-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { PAdicNumbersIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'p-adic Numbers | MathAtlas',
+  title: moduleSearchTitle('p-adic-numbers'),
   description:
-    'Explore p-adic numbers through interactive demonstrations. From p-adic expansions and ultrametric spaces to Hensel\'s lemma and Ostrowski\'s theorem.',
+    'Pick a prime and see which numbers become neighbors in the p-adic metric. Explore convergent series and lift roots with Hensel’s lemma.',
   keywords: [
     'p-adic numbers',
     'ultrametric',
@@ -37,8 +37,8 @@ export default function PAdicNumbersOverview() {
       pages={P_ADIC_NUMBERS_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        Explore the hidden universe of p-adic numbers through{' '}
-        <strong>{totalDemos} interactive demonstrations</strong>.
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

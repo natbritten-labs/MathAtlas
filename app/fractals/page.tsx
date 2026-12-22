@@ -6,12 +6,12 @@ import {
 } from '@/lib/fractals-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { FractalsIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Fractals & Chaos Theory | MathAtlas',
+  title: moduleSearchTitle('fractals'),
   description:
-    'Interactive exploration of Fractals and Chaos Theory - GPU-accelerated Mandelbrot zoom, Julia sets, Lorenz attractor, cellular automata, and bifurcation diagrams.',
+    'Zoom into the Mandelbrot set, change the parameter of a Julia set and follow two nearby paths as they diverge in the Lorenz attractor.',
   keywords: [
     'fractals',
     'chaos theory',
@@ -38,10 +38,8 @@ export default function FractalsOverview() {
       pages={FRACTALS_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        Discover infinite complexity arising from simple equations through{' '}
-        <strong>{totalDemos} interactive demonstrations</strong>. Zoom into the
-        Mandelbrot set, watch strange attractors evolve, and explore emergent
-        behavior in cellular automata.
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

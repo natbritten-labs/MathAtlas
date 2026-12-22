@@ -4,12 +4,12 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { LemonsAndSignalsIcon } from '@/components/shared/ModuleIcons';
 import { LEMONS_AND_SIGNALS_PAGES } from '@/lib/lemons-and-signals-config';
 import { demoCount, getModule } from '@/lib/modules';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Lemons and Signals | MathAtlas',
+  title: moduleSearchTitle('lemons-and-signals'),
   description:
-    'Interactive information economics: Akerlof’s market for lemons, Spence signaling, screening, moral hazard and cheap talk.',
+    'Change what buyers know about used cars and see which sellers stay in the market. Explore adverse selection, signaling and moral hazard.',
   ...moduleShareMetadata('lemons-and-signals'),
 };
 

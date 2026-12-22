@@ -1,18 +1,17 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { moduleCountsText } from '@/lib/modules';
 import {
   CATEGORY_THEORY_PAGES,
   getTotalCategoryTheoryDemos,
 } from '@/lib/category-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { CategoryTheoryIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Category Theory (Visual Intro) | MathAtlas',
+  title: moduleSearchTitle('category-theory'),
   description:
-    'Interactive exploration of Category Theory — from objects and morphisms to the Yoneda Lemma and monads. Learn through drag-and-drop diagrams and animated compositions.',
+    'Compose arrows, map one category into another and test whether a diagram commutes. Build intuition for functors, natural transformations and limits.',
   keywords: [
     'category theory',
     'functors',
@@ -38,8 +37,8 @@ export default function CategoryTheoryOverview() {
       pages={CATEGORY_THEORY_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        The mathematics of mathematics — made visual through{' '}
-        <strong>{totalDemos} interactive demonstrations</strong>.
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

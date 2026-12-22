@@ -1,18 +1,17 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { moduleCountsText } from '@/lib/modules';
 import {
   GALOIS_THEORY_PAGES,
   getTotalGaloisTheoryDemos,
 } from '@/lib/galois-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { GaloisTheoryIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Galois Theory | MathAtlas',
+  title: moduleSearchTitle('galois-theory'),
   description:
-    `Interactive exploration of Galois Theory — from the quest for polynomial formulas to the unsolvable quintic. ${moduleCountsText('galois-theory')}.`,
+    'Shuffle the roots of a polynomial and see which permutations preserve their arithmetic. Explore splitting fields and why some equations resist radicals.',
   keywords: [
     'galois theory',
     'field extensions',

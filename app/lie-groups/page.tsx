@@ -7,12 +7,12 @@ import {
 } from '@/lib/lie-groups-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { LieGroupsIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Lie Groups & Lie Algebras | MathAtlas',
+  title: moduleSearchTitle('lie-groups'),
   description:
-    'Interactive exploration of Lie Groups and Lie Algebras — continuous symmetry, rotations, the exponential map, root systems, and Dynkin diagrams.',
+    'Rotate a 3D object and compose rotations in different orders. Connect continuous symmetries to matrices, Lie algebras and the exponential map.',
   keywords: [
     'Lie groups',
     'Lie algebras',
@@ -40,10 +40,8 @@ export default function LieGroupsOverview() {
       pages={LIE_GROUPS_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        From rotation matrices to the classification of simple Lie algebras through{' '}
-        <strong>{totalDemos} interactive demonstrations</strong>. Fly through SO(3),
-        twist quaternion belts, build Dynkin diagrams, and see how continuous symmetry
-        underpins all of modern physics.
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

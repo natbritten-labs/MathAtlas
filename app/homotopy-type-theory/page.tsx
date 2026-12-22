@@ -7,12 +7,12 @@ import {
 } from '@/lib/homotopy-type-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { HomotopyTypeTheoryIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Homotopy Type Theory | MathAtlas',
+  title: moduleSearchTitle('homotopy-type-theory'),
   description:
-    'The foundations of mathematics rebuilt out of paths — equality as a space, univalence, higher inductive types, the winding number as transport, and the homotopy groups of spheres.',
+    'Treat a proof of equality as a path and compare different paths between the same points. Explore type theory through circles, loops and spaces.',
   keywords: [
     'homotopy type theory',
     'univalent foundations',

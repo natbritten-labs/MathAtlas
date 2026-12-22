@@ -4,12 +4,12 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { FourierIcon } from '@/components/shared/ModuleIcons';
 import { FOURIER_PAGES } from '@/lib/fourier-config';
 import { demoCount, getModule } from '@/lib/modules';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Fourier | MathAtlas',
+  title: moduleSearchTitle('fourier'),
   description:
-    'Fourier analysis with every idea computed live: sine waves and superposition, complex exponentials, Fourier series of waves you draw, the Gibbs phenomenon and Fejér means, epicycles, the DFT and the FFT, sampling and aliasing, transform pairs, the uncertainty principle, convolution, filters, spectrograms, images in frequency space, the heat equation, vibrating strings and drums, and Fourier analysis at work in MRI, Wi-Fi and tide prediction.',
+    'Build a wave from sine curves, inspect the frequencies in a sound and filter a signal. Explore Fourier series, transforms and the FFT.',
   keywords: [
     'Fourier analysis',
     'Fourier series',
