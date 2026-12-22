@@ -135,5 +135,5 @@ it('can restore a different link on the same lesson without reloading', async ()
 
 it('never shares an action-only demo or a field outside a lesson', () => {
   render(<><div data-lesson-content><DemoFrame><button>Reset</button></DemoFrame></div><Demo /></>);
-  expect(screen.queryByRole('button', { name: 'Share settings' })).toBeNull();
+  expect(screen.queryByText('Share settings')).toBeNull();
 });

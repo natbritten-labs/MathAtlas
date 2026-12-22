@@ -132,8 +132,11 @@ export function DemoShare({ name, fields }: { name?: string; fields: () => DemoF
     notify(result === 'copied' ? 'Link copied' : 'Couldn’t share settings');
   };
 
+  // Keep a mount point for lesson detection without rendering controls in standalone demos.
+  if (!visible) return <div ref={ref} hidden data-demo-share />;
+
   return (
-    <div ref={ref} hidden={!visible} data-demo-share className="flex items-center justify-end gap-3 border-t px-4 py-1 text-xs text-muted-foreground">
+    <div ref={ref} data-demo-share className="flex items-center justify-end gap-3 border-t px-4 py-1 text-xs text-muted-foreground">
       <span role="status">{message}</span>
       <button type="button" onClick={share} className="inline-flex shrink-0 min-h-10 items-center gap-2 rounded-md px-2 font-medium hover:bg-muted hover:text-module focus-visible:outline-module">
         {message === 'Link copied' ? <Check size={15} /> : <Share2 size={15} />}
