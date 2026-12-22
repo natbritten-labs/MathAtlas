@@ -11,7 +11,7 @@ import { getModule, moduleRoute, plainTitle, type ModuleId } from '@/lib/modules
 
 export const SITE_NAME = 'MathAtlas';
 export const SITE_DESCRIPTION =
-  'Learn mathematics by playing with it. Interactive demos and narrated lessons, from calculus and group theory to the Riemann hypothesis.';
+  'Explore mathematics with interactive demos and narrated lessons. Zoom into fractals, graph functions and see how changing an equation changes its shape.';
 
 export const SHARE_IMAGE_SIZE = { width: 1200, height: 630 } as const;
 
