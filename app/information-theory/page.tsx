@@ -6,12 +6,12 @@ import {
 } from '@/lib/information-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { InformationTheoryIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Information Theory | MathAtlas',
+  title: moduleSearchTitle('information-theory'),
   description:
-    'Shannon\'s mathematical theory of communication — entropy, mutual information, source coding, channel capacity, error-correcting codes, and rate-distortion.',
+    'Compress a message, send it through a noisy channel and measure how much information survives. Explore Shannon entropy and error correction.',
   keywords: [
     'information theory',
     'shannon entropy',
@@ -41,11 +41,8 @@ export default function InformationTheoryOverview() {
       pages={INFORMATION_THEORY_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        Shannon&apos;s mathematical theory of communication. Through{' '}
-        <strong>{totalDemos} interactive demonstrations</strong> covering
-        entropy, mutual information, source coding, channel capacity, error
-        correction, and the rate-distortion frontier, see the math that
-        makes every modem, codec, and compressor possible.
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

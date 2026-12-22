@@ -4,12 +4,12 @@ import type { Metadata } from 'next';
 import { PNP_PAGES, getTotalPnpDemos } from '@/lib/p-versus-np-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { PvsNPIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'P versus NP | MathAtlas',
+  title: moduleSearchTitle('p-versus-np'),
   description:
-    'The P versus NP problem in depth. Turing machines and time, NP and certificates, the Cook–Levin theorem, NP-completeness and reductions, circuit lower bounds, the relativisation and natural proofs barriers, randomness, interactive proofs and zero knowledge, the PCP theorem, one-way functions and cryptography, quantum computing, and the state of the problem today.',
+    'Compare finding a solution with checking one. Explore satisfiability, reductions and the question of whether every problem in NP is also in P.',
   keywords: [
     'P versus NP',
     'P vs NP',

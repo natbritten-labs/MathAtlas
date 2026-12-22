@@ -4,12 +4,12 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { AlgorithmsIcon } from '@/components/shared/ModuleIcons';
 import { ALGORITHMS_PAGES } from '@/lib/algorithms-config';
 import { demoCount, getModule } from '@/lib/modules';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Algorithms | MathAtlas',
+  title: moduleSearchTitle('algorithms'),
   description:
-    'What is an algorithm, how do we know it is correct, and how fast is it? Run Euclid’s algorithm, binary search, sorting, graph search, Dijkstra, A*, Kruskal, Huffman coding, dynamic programming, KMP and the FFT step by step on input you control, with every operation counted live.',
+    'Step through a sort, trace a graph search and find a shortest path. Compare how much work each algorithm does as the input grows.',
   keywords: [
     'algorithms',
     'big O notation',

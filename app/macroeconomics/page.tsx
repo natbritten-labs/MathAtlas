@@ -4,12 +4,12 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { MacroeconomicsIcon } from '@/components/shared/ModuleIcons';
 import { MACROECONOMICS_PAGES } from '@/lib/macroeconomics-config';
 import { demoCount, getModule } from '@/lib/modules';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Macroeconomics | MathAtlas',
+  title: moduleSearchTitle('macroeconomics'),
   description:
-    'Interactive macroeconomics on real US data: GDP three ways, CPI baskets, unemployment flows, recessions, how banks create money, the Taylor rule, inflation and hyperinflation, the Phillips curve, AD–AS, fiscal policy, credibility, debt dynamics, three crises and the open economy.',
+    'Track output, inflation and unemployment through a business cycle. Test how interest rates and government spending affect a model economy.',
   keywords: [
     'macroeconomics',
     'GDP',

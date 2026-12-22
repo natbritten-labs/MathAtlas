@@ -4,12 +4,12 @@ import type { Metadata } from 'next';
 import { QFT_PAGES, getTotalQftDemos } from '@/lib/quantum-field-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { QFTIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Quantum Field Theory | MathAtlas',
+  title: moduleSearchTitle('quantum-field-theory'),
   description:
-    'Quantum field theory built from things you can run. Fields as lattices of oscillators, the vacuum and the Casimir effect, antiparticles, the path integral by Monte Carlo, Feynman diagrams and divergent series, renormalisation and the renormalisation group, gauge symmetry, lattice gauge theory and confinement, anomalies, the Unruh effect and Hawking radiation.',
+    'Sample a quantum field, explore the path integral and zoom out on a spin model to see how the renormalization group changes its parameters.',
   keywords: [
     'quantum field theory',
     'path integral',

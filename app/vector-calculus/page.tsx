@@ -4,12 +4,12 @@ import type { Metadata } from 'next';
 import { VECTOR_CALCULUS_PAGES, getTotalVectorCalculusDemos } from '@/lib/vector-calculus-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { VectorCalculusIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Vector Calculus | MathAtlas',
+  title: moduleSearchTitle('vector-calculus'),
   description:
-    'Interactive vector calculus: vectors, curves in space, parametric and polar curves, functions of several variables, partial derivatives, gradients and Lagrange multipliers, multiple integrals, change of variables, line integrals, and the theorems of Green, Stokes and Gauss.',
+    'Trace a path through a vector field, follow a gradient and measure flux through a surface. Explore how Stokes’ theorem connects integrals.',
   keywords: [
     'calculus',
     'multivariable calculus',

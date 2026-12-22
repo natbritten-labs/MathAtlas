@@ -7,12 +7,12 @@ import {
 } from '@/lib/geometric-flows-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { GeometricFlowsIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Geometric Flows | MathAtlas',
+  title: moduleSearchTitle('geometric-flows'),
   description:
-    'Interactive exploration of Geometric Flows - curve shortening flow, mean curvature flow, Ricci flow, and the Poincare conjecture. Learn through stunning visualizations.',
+    'Watch a curve shrink and heat spread across a surface. Explore how curvature drives geometric flows and where singularities can form.',
   keywords: [
     'geometric flows',
     'heat equation',
@@ -38,10 +38,8 @@ export default function GeometricFlowsOverview() {
       pages={GEOMETRIC_FLOWS_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        Explore how curves and surfaces evolve through{' '}
-        <strong>{totalDemos} interactive demonstrations</strong> featuring
-        curve shortening flow, mean curvature flow, Ricci flow, and the
-        story of the Poincare conjecture.
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

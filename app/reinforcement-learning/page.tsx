@@ -4,12 +4,12 @@ import type { Metadata } from 'next';
 import { RL_PAGES, getTotalRLDemos } from '@/lib/reinforcement-learning-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { ReinforcementLearningIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Reinforcement Learning | MathAtlas',
+  title: moduleSearchTitle('reinforcement-learning'),
   description:
-    'How agents learn from reward. Multi-armed bandits, Markov decision processes, the Bellman equations, temporal-difference learning, function approximation, policy gradients, deep Q-learning, planning with Monte Carlo tree search, and learning rewards from human preferences, with agents that train live in the browser.',
+    'Train an agent to choose actions from rewards. Compare exploration strategies and watch Q-learning update the value of each move.',
   keywords: [
     'reinforcement learning',
     'multi-armed bandit',

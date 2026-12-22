@@ -5,12 +5,12 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { DataStructuresIcon } from '@/components/shared/ModuleIcons';
 import { DATA_STRUCTURES_PAGES } from '@/lib/data-structures-config';
 import { demoCount, getModule } from '@/lib/modules';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Data Structures | MathAtlas',
+  title: moduleSearchTitle('data-structures'),
   description:
-    'How do you organise data so the operations you need are fast? Arrays and caches, dynamic arrays and amortised cost, linked lists, stacks and queues, hash tables, binary search trees, AVL and red–black trees, B-trees, heaps, tries, suffix arrays, union–find, Bloom filters and HyperLogLog, each built live as you insert, delete and search, with its costs counted.',
+    'Insert keys into a tree, follow a hash table lookup and watch an array resize. Compare the costs of searching, storing and updating data.',
   keywords: [
     'data structures',
     'arrays',

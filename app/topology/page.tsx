@@ -4,12 +4,12 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { TopologyIcon } from '@/components/shared/ModuleIcons';
 import { TOPOLOGY_PAGES } from '@/lib/topology-config';
 import { demoCount, getModule } from '@/lib/modules';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Topology | MathAtlas',
+  title: moduleSearchTitle('topology'),
   description:
-    'The fundamentals of topology, with every idea computed live: homeomorphisms, open sets and all the topologies on a small set, continuity, metric spaces, connectedness, compactness, gluing and the classification of surfaces, manifolds, homotopy and the fundamental group, winding numbers, the Jordan curve theorem, fixed-point theorems, strange spaces and topology at work.',
+    'Stretch a loop around a hole and try to shrink it to a point. Explore continuity, winding numbers and the shapes you can build by gluing edges together.',
   keywords: [
     'topology',
     'point-set topology',

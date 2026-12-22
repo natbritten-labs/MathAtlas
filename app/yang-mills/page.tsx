@@ -4,12 +4,12 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { YangMillsIcon } from '@/components/shared/ModuleIcons';
 import { YANG_MILLS_PAGES } from '@/lib/yang-mills-config';
 import { demoCount, getModule } from '@/lib/modules';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Yang–Mills and the Mass Gap | MathAtlas',
+  title: moduleSearchTitle('yang-mills'),
   description:
-    'The Millennium problem about the quantum fields behind the nuclear forces. Explore gauge symmetry, curvature, the Aharonov–Bohm effect, instantons, mass gaps, confinement and asymptotic freedom, run a live SU(2) lattice gauge theory in the browser, measure a glueball mass, and read a dated status board.',
+    'Transport a vector around a loop to reveal curvature. Explore gauge fields, confinement and what a mass gap would mean in Yang–Mills theory.',
   keywords: [
     'Yang–Mills',
     'mass gap',

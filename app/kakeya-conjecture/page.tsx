@@ -4,12 +4,12 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { KakeyaIcon } from '@/components/shared/ModuleIcons';
 import { KAKEYA_CONJECTURE_PAGES } from '@/lib/kakeya-conjecture-config';
 import { demoCount, getModule } from '@/lib/modules';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'The Kakeya Conjecture | MathAtlas',
+  title: moduleSearchTitle('kakeya-conjecture'),
   description:
-    'How small can a set be that contains a unit needle pointing in every direction? Turn a needle, build Perron trees whose exact area shrinks to nothing, measure dimension, overlap δ-tubes, search finite fields and run Dvir’s polynomial proof, defeat the ball multiplier, and follow the 2025 Wang–Zahl proof in three dimensions.',
+    'Rotate a needle through every direction and measure the area it sweeps. Explore how a set can contain a segment in every direction yet have zero area.',
   keywords: [
     'Kakeya conjecture',
     'Kakeya needle problem',

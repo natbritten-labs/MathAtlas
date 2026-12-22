@@ -4,12 +4,12 @@ import type { Metadata } from 'next';
 import { BILLIARDS_PAGES, getTotalBilliardsDemos } from '@/lib/billiards-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { BilliardsIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Mathematical Billiards | MathAtlas',
+  title: moduleSearchTitle('billiards'),
   description:
-    'A ball bouncing in a box — orderly in ellipses, chaotic in the Bunimovich stadium, still mysterious in obtuse triangles. Unfolding to translation surfaces, rooms you cannot light, and outer billiards orbits that escape to infinity.',
+    'Aim a ball across a circular, elliptical or stadium table. Compare paths from nearly identical shots to see when motion becomes chaotic.',
   keywords: [
     'mathematical billiards',
     'Bunimovich stadium',

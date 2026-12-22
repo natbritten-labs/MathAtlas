@@ -7,12 +7,12 @@ import {
 } from '@/lib/electromagnetism-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { ElectromagnetismIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Electromagnetism | MathAtlas',
+  title: moduleSearchTitle('electromagnetism'),
   description:
-    "Interactive exploration of Electromagnetism - electric and magnetic fields, Gauss's law, Faraday's law, Maxwell's equations, and electromagnetic waves.",
+    'Explore the electric field around charges and see how changing magnetic flux induces a voltage. Connect field diagrams to Maxwell’s equations.',
   keywords: [
     'electromagnetism',
     'Maxwell equations',
@@ -38,9 +38,8 @@ export default function ElectromagnetismOverview() {
       pages={ELECTROMAGNETISM_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        Explore the beautiful interplay of electric and magnetic fields through{' '}
-        <strong>{totalDemos} interactive demonstrations</strong>. From Coulomb&apos;s
-        law to Maxwell&apos;s equations and electromagnetic wave propagation.
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

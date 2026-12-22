@@ -4,12 +4,12 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { FunctionsIcon } from '@/components/shared/ModuleIcons';
 import { FUNCTIONS_PAGES } from '@/lib/functions-config';
 import { demoCount, getModule } from '@/lib/modules';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Functions and Their Graphs | MathAtlas',
+  title: moduleSearchTitle('functions'),
   description:
-    'Learn functions by moving them. Type any formula and see its graph, drag lines, parabolas, roots and poles, shift and stretch curves, work a slide rule, meet e and logarithms, and fit formulas to real data from Boyle, Kleiber, the tides and the US census.',
+    'Enter a formula and see its graph. Shift a parabola, compose two functions and explore how an inverse exchanges inputs and outputs.',
   keywords: [
     'functions and graphs',
     'domain and range',

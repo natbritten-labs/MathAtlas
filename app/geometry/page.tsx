@@ -5,12 +5,12 @@ import type { Metadata } from 'next';
 import { GEOMETRY_PAGES, getTotalGeometryDemos } from '@/lib/geometry-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { GeometryIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Geometry and Trigonometry | MathAtlas',
+  title: moduleSearchTitle('geometry'),
   description:
-    'Euclid’s plane geometry and the trigonometry built on it, as figures you drag. Straightedge-and-compass constructions, congruence and similarity, Pythagoras’ theorem, circles and π, area, the unit circle, sine waves, identities, solving triangles, measuring the Earth, coordinates and vectors, conic sections, transformations and the parallel postulate.',
+    'Drag the vertices of a triangle and see which relationships stay fixed. Explore Euclidean constructions, circles, trigonometry and conic sections.',
   keywords: [
     'geometry',
     'trigonometry',

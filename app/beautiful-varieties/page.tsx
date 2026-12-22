@@ -7,12 +7,12 @@ import {
 } from '@/lib/beautiful-varieties-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { BeautifulVarietiesIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Beautiful Varieties | MathAtlas',
+  title: moduleSearchTitle('beautiful-varieties'),
   description:
-    'A gallery of the most beautiful objects in algebraic geometry — world-record singular surfaces, tropical curves, the 3264 conics, the Hesse configuration, ADE singularities, and toric varieties.',
+    'Explore algebraic curves as surfaces with handles, watch singularities form and see how a complex curve casts a shadow called an amoeba.',
   keywords: [
     'algebraic geometry',
     'beautiful mathematics',

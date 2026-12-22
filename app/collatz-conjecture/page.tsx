@@ -4,12 +4,12 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { CollatzConjectureIcon } from '@/components/shared/ModuleIcons';
 import { COLLATZ_CONJECTURE_PAGES } from '@/lib/collatz-conjecture-config';
 import { demoCount, getModule } from '@/lib/modules';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'The Collatz Conjecture | MathAtlas',
+  title: moduleSearchTitle('collatz-conjecture'),
   description:
-    'Halve an even number, triple an odd one and add one: does every start reach 1? Fly hailstone orbits in BigInt, recompute the records, grow the tree of all numbers, test the 3/4 heuristic, check Terras’s parity vectors, hunt for cycles, run a live verifier, try 5n + 1 and FRACTRAN, extend the map to the 2-adic integers and the complex plane, and follow Tao’s almost-all theorem to the busy beaver cryptids.',
+    'Pick a starting number and follow its hailstone sequence. Compare stopping times, trace the Collatz tree and see how high an orbit climbs.',
   keywords: [
     'Collatz conjecture',
     '3n + 1 problem',

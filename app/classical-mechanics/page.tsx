@@ -5,12 +5,12 @@ import type { Metadata } from 'next';
 import { MECHANICS_PAGES, getTotalMechanicsDemos } from '@/lib/classical-mechanics-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { MechanicsIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Classical Mechanics | MathAtlas',
+  title: moduleSearchTitle('classical-mechanics'),
   description:
-    'Classical mechanics from the ground up, as simulations you run. Position, velocity and acceleration, Newton’s laws, work and energy, momentum and collisions, rotation, oscillations and resonance, gravity and orbits, rotating frames, rigid bodies, the principle of least action, Noether’s theorem, phase space and chaos.',
+    'Launch a projectile, change an orbit and compare collisions. See how Newton’s laws, energy and momentum predict the motion of a system.',
   keywords: [
     'classical mechanics',
     'Newton’s laws',

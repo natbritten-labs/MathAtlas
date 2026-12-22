@@ -6,12 +6,12 @@ import {
 } from '@/lib/model-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { ModelTheoryIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Model Theory | MathAtlas',
+  title: moduleSearchTitle('model-theory'),
   description:
-    "Explore model theory through interactive demonstrations. From structures and languages to ultraproducts and Łoś's theorem.",
+    'Change the structure behind a logical sentence and see when its truth changes. Explore interpretations, quantifiers and elementary equivalence.',
   keywords: [
     'model theory',
     'first-order logic',
@@ -37,8 +37,8 @@ export default function ModelTheoryOverview() {
       pages={MODEL_THEORY_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        Explore the bridge between syntax and semantics through{' '}
-        <strong>{totalDemos} interactive demonstrations</strong>.
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

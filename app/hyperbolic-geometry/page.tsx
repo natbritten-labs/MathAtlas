@@ -7,12 +7,12 @@ import {
 } from '@/lib/hyperbolic-geometry-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { HyperbolicGeometryIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Hyperbolic Geometry | MathAtlas',
+  title: moduleSearchTitle('hyperbolic-geometry'),
   description:
-    'Interactive exploration of Hyperbolic Geometry — Poincare disk, tilings, Mobius transformations, geodesics, and non-Euclidean worlds.',
+    'Draw geodesics in the Poincaré disk and compare models of the hyperbolic plane. See why tiles look smaller near the boundary.',
   keywords: [
     'hyperbolic geometry',
     'non-Euclidean geometry',
@@ -38,10 +38,8 @@ export default function HyperbolicGeometryOverview() {
       pages={HYPERBOLIC_GEOMETRY_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        Explore the spectacular world of non-Euclidean geometry through{' '}
-        <strong>{totalDemos} interactive demonstrations</strong>. Navigate
-        infinite tilings, trace geodesics that curve through the Poincare
-        disk, and fly through hyperbolic 3-space — all in your browser.
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

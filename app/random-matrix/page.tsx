@@ -7,12 +7,12 @@ import {
 } from '@/lib/random-matrix-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { RandomMatrixIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Random Matrix Theory | MathAtlas',
+  title: moduleSearchTitle('random-matrix'),
   description:
-    'Interactive exploration of random matrix theory — the Wigner semicircle law, eigenvalue repulsion, the Tracy–Widom distribution, universality, and the unexplained agreement between the Riemann zeta zeros and the eigenvalues of random Hermitian matrices.',
+    'Generate random matrices and plot their eigenvalues. Watch the semicircle law emerge and compare the gaps between neighboring eigenvalues.',
   keywords: [
     'random matrix theory',
     'Wigner semicircle law',

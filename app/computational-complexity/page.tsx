@@ -5,12 +5,12 @@ import { COMPLEXITY_PAGES, getTotalComplexityDemos } from '@/lib/computational-c
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { ComputationalComplexityIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Computational Complexity | MathAtlas',
+  title: moduleSearchTitle('computational-complexity'),
   description:
-    'Why some problems seem to need exponential time. Satisfiability, backtracking and random walks, reductions, P versus NP, the Exponential Time Hypothesis and its strong form, fine-grained lower bounds, and the claimed refutations of ETH posted in October 2026.',
+    'Flip switches to satisfy a Boolean formula, compare search strategies and follow a reduction between problems. Explore what makes a problem hard.',
   keywords: [
     'computational complexity',
     'Boolean satisfiability',

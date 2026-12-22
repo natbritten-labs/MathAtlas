@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { GET, generateStaticParams } from '@/app/og/[[...path]]/route';
 import { MATH_MODULES } from '@/lib/modules';
-import { lessonMetadata, moduleShareMetadata, shareImagePath } from '@/lib/share/metadata';
+import { lessonMetadata, moduleSearchTitle, moduleShareMetadata, shareImagePath } from '@/lib/share/metadata';
 import { plainText } from '@/lib/share/plain-text';
 
 const root = path.resolve(__dirname, '../..');
@@ -38,6 +38,17 @@ describe('share metadata', () => {
 
   it('rejects a lesson the registry does not have', () => {
     expect(() => lessonMetadata('fractals', 'no-such-lesson')).toThrow(/no-such-lesson/);
+  });
+
+  it('uses each module’s live demo count and a unique, readable title', () => {
+    const titles = MATH_MODULES.map(mod => {
+      const title = moduleSearchTitle(mod.id);
+      const count = mod.pages.reduce((sum, lesson) => sum + lesson.demoCount, 0);
+      expect(title).toContain(` in ${count} Interactive Demos | MathAtlas`);
+      expect(title).not.toContain('\u00ad');
+      return title;
+    });
+    expect(new Set(titles).size).toBe(titles.length);
   });
 
   it('gives a module overview its own canonical URL and card', () => {

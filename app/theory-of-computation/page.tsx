@@ -4,12 +4,12 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { TheoryOfComputationIcon } from '@/components/shared/ModuleIcons';
 import { THEORY_OF_COMPUTATION_PAGES } from '@/lib/theory-of-computation-config';
 import { demoCount, getModule } from '@/lib/modules';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Theory of Computation | MathAtlas',
+  title: moduleSearchTitle('theory-of-computation'),
   description:
-    'What can a machine compute at all? Build finite automata and pushdown automata, step Turing machines, reduce lambda terms, run a universal machine, build the machine that defeats any halting checker, search undecidable puzzles, enumerate busy beavers, browse all 256 elementary cellular automata and bound Kolmogorov complexity by compression.',
+    'Build a finite automaton and test which strings it accepts. Step through a Turing machine and explore the limits of computation.',
   keywords: [
     'theory of computation',
     'computability',

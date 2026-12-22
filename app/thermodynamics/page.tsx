@@ -4,12 +4,12 @@ import type { Metadata } from 'next';
 import { THERMO_PAGES, getTotalThermoDemos } from '@/lib/thermodynamics-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { ThermoIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Thermodynamics | MathAtlas',
+  title: moduleSearchTitle('thermodynamics'),
   description:
-    'Thermodynamics and statistical mechanics from the particles up, as simulations you run. Gases, pressure and temperature, heat and work, Carnot engines, entropy and the second law, the arrow of time, Maxwell’s demon, the Boltzmann distribution, Brownian motion, free energy, phase changes, the Ising model, universality and quantum gases.',
+    'Simulate gas particles in a box, count microscopic arrangements and run a heat engine. Explore how temperature, entropy and work are related.',
   keywords: [
     'thermodynamics',
     'statistical mechanics',

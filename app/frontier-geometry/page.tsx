@@ -7,12 +7,12 @@ import {
 } from '@/lib/frontier-geometry-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { FrontierGeometryIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Frontier Geometry | MathAtlas',
+  title: moduleSearchTitle('frontier-geometry'),
   description:
-    'Shapes from the last few years of research — the unit distance conjecture an AI model disproved, the Noperthedron, the moving sofa, the Kakeya needle problem in three dimensions, and a chair-shaped tile claimed to fill space without repeating.',
+    'Move a sofa around a corner, turn a needle in a small area and test whether a solid fits through itself. Explore the geometry behind these puzzles.',
   keywords: [
     'unit distance problem',
     'Erdős',

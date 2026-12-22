@@ -1,15 +1,14 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { moduleCountsText } from '@/lib/modules';
 import { SIMPLE_GROUPS_PAGES, getTotalSimpleGroupsDemos } from '@/lib/simple-groups-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { SimpleGroupsIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Classification of Finite Simple Groups | MathAtlas',
+  title: moduleSearchTitle('simple-groups'),
   description:
-    `Interactive exploration of the Classification of Finite Simple Groups — the enormous theorem. Cyclic groups, alternating groups, groups of Lie type, sporadic groups, and Monstrous Moonshine in ${moduleCountsText('simple-groups')}.`,
+    'Explore the building blocks of finite groups, from cyclic groups of prime order to the Monster. See how the families fit into the classification.',
   keywords: [
     'finite simple groups',
     'classification theorem',

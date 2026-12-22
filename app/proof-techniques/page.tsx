@@ -4,12 +4,12 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { ProofTechniquesIcon } from '@/components/shared/ModuleIcons';
 import { PROOF_TECHNIQUES_PAGES } from '@/lib/proof-techniques-config';
 import { demoCount, getModule } from '@/lib/modules';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Proof Techniques | MathAtlas',
+  title: moduleSearchTitle('proof-techniques'),
   description:
-    'How to prove things, practised by hand: patterns that lie, statements and quantifiers, direct proof, contrapositive, contradiction, cases, induction, well-ordering and descent, pigeonhole, counting two ways, invariants, existence proofs, diagonal arguments, broken proofs, and proofs checked by computer.',
+    'Build a proof by induction, count the same set two ways and follow a diagonal argument. Learn how to choose a strategy for a mathematical proof.',
   keywords: [
     'proof techniques',
     'how to write a proof',

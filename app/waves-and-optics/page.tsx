@@ -4,12 +4,12 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { WavesAndOpticsIcon } from '@/components/shared/ModuleIcons';
 import { WAVES_AND_OPTICS_PAGES } from '@/lib/waves-and-optics-config';
 import { demoCount, getModule } from '@/lib/modules';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Waves and Optics | MathAtlas',
+  title: moduleSearchTitle('waves-and-optics'),
   description:
-    'Sound, light, water ripples, guitar strings and quantum particles obey the same mathematics. Simulate oscillators and resonance, strings and ripple tanks, sound and the Doppler effect, interference and diffraction, lenses, rainbows, the blue sky, polarisation and the speed of light, with every wave computed live.',
+    'Combine two waves to make a standing wave, explore diffraction patterns and trace light through lenses. See how wavelength affects what you observe.',
   keywords: [
     'waves',
     'optics',

@@ -4,12 +4,12 @@ import type { Metadata } from 'next';
 import { INTEGRAL_CALCULUS_PAGES, getTotalIntegralCalculusDemos } from '@/lib/integral-calculus-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { IntegralCalculusIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Integral Calculus | MathAtlas',
+  title: moduleSearchTitle('integral-calculus'),
   description:
-    'Interactive integral calculus: area and the Fundamental Theorem, techniques of integration, numerical integration, improper integrals, volumes of revolution, arc length and work, sequences and series, and Taylor series.',
+    'Approximate the area under a curve with rectangles and compare numerical integration methods. Rotate a region to see how its volume builds up.',
   keywords: [
     'calculus',
     'integral calculus',

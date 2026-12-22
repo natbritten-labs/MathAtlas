@@ -7,12 +7,12 @@ import {
 } from '@/lib/logic-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { LogicIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Mathematical Logic | MathAtlas',
+  title: moduleSearchTitle('logic'),
   description:
-    'Interactive exploration of Mathematical Logic - propositional and predicate logic, natural deduction, semantic tableaux, soundness, completeness, and incompleteness.',
+    'Build truth tables, change the scope of a quantifier and follow a proof by natural deduction. Explore the limits of formal reasoning.',
   keywords: [
     'mathematical logic',
     'propositional logic',
@@ -39,9 +39,8 @@ export default function LogicOverview() {
       pages={LOGIC_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        Explore the foundations of reasoning through{' '}
-        <strong>{totalDemos} interactive demonstrations</strong>. From truth tables
-        and proof trees to Godel&apos;s incompleteness theorem and SAT solving.
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { plainText } from './plain-text';
 import { atlasTitle, getAtlas, type AtlasId } from '@/lib/atlases';
-import { getModule, moduleRoute, plainTitle, type ModuleId } from '@/lib/modules';
+import { demoCount, getModule, moduleRoute, plainTitle, type ModuleId } from '@/lib/modules';
 
 /**
  * Link-preview and search metadata, built from the module registry so every
@@ -59,6 +59,27 @@ export function atlasMetadata(id: Exclude<AtlasId, 'math'>): Metadata {
     description: atlas.description,
     ...shareFields({ title, description: atlas.description, path: atlas.route, image: shareImagePath() }),
   };
+}
+
+// Spell out short catalog labels that need more context in a search result.
+const searchTopics: Partial<Record<ModuleId, string>> = {
+  fourier: 'Fourier Analysis',
+  quantum: 'Quantum Mechanics and Computing',
+  fractals: 'Fractals and Chaos Theory',
+  relativity: 'General Relativity',
+  'random-matrix': 'Random Matrix Theory',
+  'lie-groups': 'Lie Groups and Lie Algebras',
+  schemes: 'Schemes in Algebraic Geometry',
+  'simple-groups': 'Finite Simple Groups',
+  'birch-swinnerton-dyer': 'Birch and Swinnerton-Dyer Conjecture (BSD)',
+  'navier-stokes': 'Navier–Stokes Equations',
+  'p-versus-np': 'P vs NP',
+};
+
+export function moduleSearchTitle(id: ModuleId): string {
+  const mod = getModule(id);
+  const topic = searchTopics[id] ?? plainTitle(mod);
+  return `${topic} in ${demoCount(mod)} Interactive Demos | ${SITE_NAME}`;
 }
 
 /** For a module's overview page, beside its own title and description. */

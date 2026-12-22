@@ -4,12 +4,12 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { FirmsAndMarketsIcon } from '@/components/shared/ModuleIcons';
 import { FIRMS_AND_MARKETS_PAGES } from '@/lib/firms-and-markets-config';
 import { demoCount, getModule } from '@/lib/modules';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Firms and Markets | MathAtlas',
+  title: moduleSearchTitle('firms-and-markets'),
   description:
-    'Interactive theory of the firm: production, cost curves, perfect competition, monopoly, oligopoly and monopolistic competition.',
+    'Change production costs and compare how competitive firms and monopolies choose output. Explore how market structure shapes prices and profits.',
   ...moduleShareMetadata('firms-and-markets'),
 };
 

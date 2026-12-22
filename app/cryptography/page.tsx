@@ -4,12 +4,12 @@ import type { Metadata } from 'next';
 import { CRYPTOGRAPHY_PAGES, getTotalCryptographyDemos } from '@/lib/cryptography-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { CryptographyIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Cryptography | MathAtlas',
+  title: moduleSearchTitle('cryptography'),
   description:
-    'Cryptography by making and breaking codes: substitution and Vigenère ciphers and the statistics that break them, the one-time pad, AES round by round, modes of operation and padding oracles, SHA-256 and birthday collisions, Diffie–Hellman and discrete logarithms, RSA and its textbook breaks, factoring algorithms, elliptic-curve cryptography, zero-knowledge proofs, the quantum threat, lattices and the post-quantum standards.',
+    'Explore how encryption protects messages, how digital fingerprints identify data and how two people can agree on a key over a public channel.',
   keywords: [
     'cryptography',
     'substitution cipher',

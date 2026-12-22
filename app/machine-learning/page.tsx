@@ -4,12 +4,12 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { MachineLearningIcon } from '@/components/shared/ModuleIcons';
 import { MACHINE_LEARNING_PAGES } from '@/lib/machine-learning-config';
 import { demoCount, getModule } from '@/lib/modules';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Machine Learning | MathAtlas',
+  title: moduleSearchTitle('machine-learning'),
   description:
-    'How does a machine learn from examples? Train models live in the browser: least squares, gradient descent, logistic regression, overfitting and double descent, nearest neighbours, decision trees and random forests, kernels and SVMs, PCA on handwritten digits, neural networks, backpropagation, convolutional networks, word embeddings, attention, transformers, BPE tokenisers and character-level language models.',
+    'Fit a curve to noisy data and watch it overfit. Train a classifier, trace backpropagation and see how attention works in a transformer.',
   keywords: [
     'machine learning',
     'neural networks',

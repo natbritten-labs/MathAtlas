@@ -4,12 +4,12 @@ import type { Metadata } from 'next';
 import { STATISTICS_PAGES, getTotalStatisticsDemos } from '@/lib/statistics-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { StatisticsIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Statistics | MathAtlas',
+  title: moduleSearchTitle('statistics'),
   description:
-    'Statistics by simulation. Histograms and outliers, sampling distributions, estimators and maximum likelihood, confidence intervals and the bootstrap, hypothesis tests and p-values, power and p-hacking, chi-squared tests, regression, overfitting and cross-validation, Simpson’s paradox and causation, experimental design, and Bayesian inference.',
+    'Draw repeated samples and see how often confidence intervals capture the true mean. Explore hypothesis tests, regression and Bayesian inference.',
   keywords: [
     'statistics',
     'sampling distribution',

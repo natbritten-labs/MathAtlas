@@ -4,12 +4,12 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { BubblesAndPanicsIcon } from '@/components/shared/ModuleIcons';
 import { BUBBLES_AND_PANICS_PAGES } from '@/lib/bubbles-and-panics-config';
 import { demoCount, getModule } from '@/lib/modules';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Bubbles and Panics | MathAtlas',
+  title: moduleSearchTitle('bubbles-and-panics'),
   description:
-    'Interactive financial instability: Keynes’s beauty contest, information cascades, bank runs, speculative bubbles and contagion in financial networks.',
+    'Simulate a bank run and watch financial trouble spread between banks. See how people following one another can set off a speculative bubble.',
   ...moduleShareMetadata('bubbles-and-panics'),
 };
 

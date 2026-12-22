@@ -1,18 +1,17 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { moduleCountsText } from '@/lib/modules';
 import {
   GRAPH_THEORY_PAGES,
   getTotalGraphTheoryDemos,
 } from '@/lib/graph-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { GraphTheoryIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Graph Theory | MathAtlas',
+  title: moduleSearchTitle('graph-theory'),
   description:
-    'Interactive exploration of Graph Theory - from vertices and edges to network flow and spectral methods. Learn through stunning visualizations and hands-on graph manipulation.',
+    'Find a route through a network, color a map and send flow across a graph. See how paths, cycles and trees shape the solutions.',
   keywords: [
     'graph theory',
     'networks',
@@ -38,8 +37,8 @@ export default function GraphTheoryOverview() {
       pages={GRAPH_THEORY_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        Discover the mathematics of connections and networks through{' '}
-        <strong>{totalDemos} interactive demonstrations</strong>.
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

@@ -3,12 +3,12 @@ import type { Metadata } from 'next';
 import { REAL_ANALYSIS_PAGES, getTotalRealAnalysisDemos } from '@/lib/real-analysis-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { RealAnalysisIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Real Analysis | MathAtlas',
+  title: moduleSearchTitle('real-analysis'),
   description:
-    'Master the rigorous foundations of calculus through interactive visualizations. Learn epsilon-delta proofs, sequences, series, continuity, and integration.',
+    'Move an epsilon band around a sequence and test when its terms stay inside. Explore limits, continuity, convergence and integration.',
   keywords: [
     'real analysis',
     'calculus foundations',
@@ -32,8 +32,8 @@ export default function RealAnalysisOverview() {
       pages={REAL_ANALYSIS_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        Master the rigorous foundations of calculus through{' '}
-        <strong>{getTotalRealAnalysisDemos()} interactive visualizations</strong>.
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{getTotalRealAnalysisDemos()} interactive demos</strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

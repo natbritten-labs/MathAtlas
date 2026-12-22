@@ -5,12 +5,12 @@ import type { Metadata } from 'next';
 import { SET_THEORY_PAGES, getTotalSetTheoryDemos } from '@/lib/set-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { SetTheoryIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Set Theory | MathAtlas',
+  title: moduleSearchTitle('set-theory'),
   description:
-    'Set theory with every example computed live: sets and Venn regions, relations, injective, surjective and bijective functions, composition and inverses, equivalence relations and orders, counting by bijection, countable and uncountable sets, Schröder–Bernstein, the ZFC axioms, ordinals and Goodstein sequences, and the axiom of choice.',
+    'Match elements of two sets, compare different sizes of infinity and explore partial orders with Hasse diagrams. Follow Cantor’s diagonal argument.',
   keywords: [
     'set theory',
     'sets',

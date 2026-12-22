@@ -6,12 +6,12 @@ import {
 } from '@/lib/minimal-surfaces-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { MinimalSurfacesIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Minimal Surfaces & Soap Films | MathAtlas',
+  title: moduleSearchTitle('minimal-surfaces'),
   description:
-    'Interactive exploration of Minimal Surfaces and Soap Films — soap film physics, Plateau\'s problem, soap bubbles, triply periodic surfaces, the Weierstrass representation, and variational calculus.',
+    'Stretch a soap film across a boundary and see which shapes remain stable. Explore minimal surfaces, mean curvature and Plateau’s problem.',
   keywords: [
     'minimal surfaces',
     'soap films',
@@ -40,10 +40,8 @@ export default function MinimalSurfacesOverview() {
       pages={MINIMAL_SURFACES_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        Discover why soap films find the shapes they do through{' '}
-        <strong>{totalDemos} interactive demonstrations</strong> covering
-        soap film physics, Plateau&apos;s problem, bubble mechanics, triply
-        periodic surfaces, and the Weierstrass representation.
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

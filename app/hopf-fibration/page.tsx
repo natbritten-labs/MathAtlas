@@ -7,12 +7,12 @@ import {
 } from '@/lib/hopf-fibration-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { HopfFibrationIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Hopf Fibration Explorer | MathAtlas',
+  title: moduleSearchTitle('hopf-fibration'),
   description:
-    'Interactive exploration of the Hopf fibration — one of the most beautiful objects in mathematics. See how S³ fibers over S² through stunning 3D visualizations.',
+    'Choose points on a sphere and see their corresponding circles link in 3D. Explore the Hopf fibration through stereographic projection.',
   keywords: [
     'hopf fibration',
     'fiber bundle',
@@ -38,10 +38,8 @@ export default function HopfFibrationOverview() {
       pages={HOPF_FIBRATION_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        Discover one of the most beautiful objects in mathematics through{' '}
-        <strong>{totalDemos} interactive demonstrations</strong>. See how every
-        point on a sphere corresponds to a circle in 3-space, and why every pair
-        of these circles is linked.
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

@@ -6,12 +6,12 @@ import {
 } from '@/lib/relativity-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { RelativityIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'General Relativity & Spacetime | MathAtlas',
+  title: moduleSearchTitle('relativity'),
   description:
-    'Interactive exploration of General Relativity and Spacetime — gravitational lensing, curved spacetime, black holes, gravitational waves, and cosmology.',
+    'Follow light through curved spacetime and compare clocks in different gravitational fields. Explore geodesics, black holes and cosmic expansion.',
   keywords: [
     'general relativity',
     'spacetime',
@@ -38,10 +38,8 @@ export default function RelativityOverview() {
       pages={RELATIVITY_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        From the speed of light to the fate of the universe through{' '}
-        <strong>{totalDemos} interactive demonstrations</strong>. Bend light
-        around black holes, watch spacetime curve under mass, and ride
-        gravitational waves — all in your browser.
+        {metadata.description}
+        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

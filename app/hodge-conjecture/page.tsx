@@ -4,12 +4,12 @@ import type { Metadata } from 'next';
 import { HODGE_PAGES, getTotalHodgeDemos } from '@/lib/hodge-conjecture-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { HodgeIcon } from '@/components/shared/ModuleIcons';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Hodge Conjecture | MathAtlas',
+  title: moduleSearchTitle('hodge-conjecture'),
   description:
-    'The Hodge conjecture, one of the seven Millennium Prize problems, built from the ground up and computed live: holes and loops on surfaces, integrals that see holes, harmonic forms and heat flow, the Hodge decomposition, complex structure, the Hodge diamond, algebraic cycles, the Lefschetz (1,1) theorem, why the integer version fails, and where the problem stands.',
+    'Count holes in a space and explore how integrals detect them. See why the Hodge conjecture asks which classes come from algebraic cycles.',
   keywords: [
     'Hodge conjecture',
     'Millennium Prize problems',

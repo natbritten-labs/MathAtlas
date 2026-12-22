@@ -4,12 +4,12 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { AbcIcon } from '@/components/shared/ModuleIcons';
 import { ABC_PAGES } from '@/lib/abc-conjecture-config';
 import { demoCount, getModule } from '@/lib/modules';
-import { moduleShareMetadata } from '@/lib/share/metadata';
+import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'abc Conjecture | MathAtlas',
+  title: moduleSearchTitle('abc-conjecture'),
   description:
-    'The abc conjecture computed live: the radical, quality and hits, every hit up to two million, the record triples recomputed, Mason–Stothers for polynomials, Fermat’s Last Theorem and Fermat–Catalan, perfect powers, the Frey curve and Szpiro’s conjecture, Wieferich primes, the proved bounds, the search, the exceptional set, inter-universal Teichmüller theory and where the problem stands.',
+    'Choose two coprime numbers, add them and factor all three numbers. Search for abc triples whose sum is large compared with the product of their distinct prime factors.',
   keywords: [
     'abc conjecture',
     'radical of an integer',
