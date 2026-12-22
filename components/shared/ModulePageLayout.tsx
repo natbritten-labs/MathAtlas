@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { RelatedLessons } from './RelatedLessons';
 import { AudioPlayer } from './AudioPlayer';
 import { NarrationTranscript } from './NarrationTranscript';
 import { FeedbackLinks } from './FeedbackDialog';
@@ -169,6 +170,8 @@ export function ModulePageLayout({
         >
           {children}
         </div>
+
+        <RelatedLessons />
 
         <FeedbackLinks
           className="mt-16 border-t pt-6"
