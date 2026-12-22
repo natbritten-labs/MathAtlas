@@ -7,9 +7,9 @@ import { demoCount, getModule } from '@/lib/modules';
 import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Diophantine Approximation | MathAtlas',
+  title: 'Diophantine Approximation and Continued Fractions | MathAtlas',
   description:
-    'How closely can fractions approach an irrational number? Computed live in exact arithmetic: Dirichlet’s theorem, continued fractions and best approximations, Farey sequences, Ford circles and the Stern–Brocot tree, Hurwitz and the Markov numbers, Liouville numbers, Thue–Siegel–Roth, ineffectivity, Thue equations, Baker’s linear forms in logarithms, the subspace theorem, irrationality measures, the metric theory, Littlewood’s conjecture and where the subject stands.',
+    'Why is 355/113 such a good approximation to π? Build continued fractions and explore Ford circles to see which fractions come closest to irrational numbers.',
   keywords: [
     'Diophantine approximation',
     'Dirichlet’s approximation theorem',

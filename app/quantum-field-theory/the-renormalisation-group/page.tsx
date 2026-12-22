@@ -8,9 +8,9 @@ import { FlowsAndFixedPoints } from '@/components/QFT/RG/FlowsAndFixedPoints';
 import { RunningCouplings } from '@/components/QFT/RG/RunningCouplings';
 
 export const metadata: Metadata = {
-  title: 'The Renormalisation Group | Quantum Field Theory | MathAtlas',
+  title: 'Renormalization Group Explained with Spin Models | MathAtlas',
   description:
-    'Zoom out and a theory turns into another theory of the same kind with different constants. Block the spins of a simulated magnet and watch it look the same at every scale at its critical point, iterate renormalisation maps to their fixed points, follow the Wilson–Fisher flow that makes different materials behave identically, and run the three gauge couplings of the Standard Model up to the Planck scale.',
+    'Zoom out on a simulated magnet at its critical point to see what stays the same. Iterate a renormalization map and watch the flow toward a fixed point.',
 };
 
 export default function TheRenormalisationGroupPage() {

@@ -9,9 +9,9 @@ import { TrianglesAndCircles } from '@/components/Poincare/Geometries/TrianglesA
 import { WhichGeometry } from '@/components/Poincare/Geometries/WhichGeometry';
 
 export const metadata: Metadata = {
-  title: 'The Eight Geometries | Poincaré Conjecture | MathAtlas',
+  title: 'Geometrization Conjecture and the Eight Geometries | MathAtlas',
   description:
-    'Fly through a flat 3-torus, the Poincaré dodecahedral space and a honeycomb of right-angled dodecahedra in hyperbolic space, traced live in your browser; measure triangles and circles to tell curvature from inside; and type a matrix to build a torus bundle and find which of Thurston’s eight geometries it carries.',
+    'What are the eight geometries in Thurston’s geometrization conjecture? Fly through three model spaces and measure triangles to discover their curvature.',
 };
 
 const LINK = 'text-primary underline underline-offset-2';

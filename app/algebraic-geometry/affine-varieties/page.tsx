@@ -5,9 +5,9 @@ import { DeepDive } from '@/components/shared/DeepDive';
 import { AlgebraicCurveGallery } from '@/components/AlgebraicGeometry/AffineVarieties/AlgebraicCurveGallery';
 
 export const metadata: Metadata = {
-  title: 'Affine Varieties & Coordinate Rings | Algebraic Geometry | MathAtlas',
+  title: 'What Is an Affine Variety? Explore Plane Curves | MathAtlas',
   description:
-    'Explore affine varieties as zero sets of polynomials, coordinate rings as quotient rings, and the Zariski topology.',
+    'Pick a polynomial and plot the points where it vanishes. Compare a circle, a crossing and a loop, then see how coordinate rings describe affine varieties.',
 };
 
 export default function AffineVarietiesPage() {
