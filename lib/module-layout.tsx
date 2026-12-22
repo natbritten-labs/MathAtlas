@@ -1,5 +1,7 @@
 import { redirect } from 'next/navigation';
 import type { ReactNode } from 'react';
+import { RelatedLessonsProvider } from '@/components/shared/RelatedLessons';
+import { relatedLessons } from './related-lessons';
 import { JsonLd } from '@/components/shared/JsonLd';
 import { isModuleEnabled, type FlaggedSection } from '@/lib/feature-flags';
 import type { ModuleId } from '@/lib/modules';
@@ -30,7 +32,9 @@ export function lessonLayout(moduleId: ModuleId, slug: string) {
     return (
       <>
         <JsonLd data={data} />
-        {children}
+        <RelatedLessonsProvider value={relatedLessons(moduleId, slug)}>
+          {children}
+        </RelatedLessonsProvider>
       </>
     );
   };
