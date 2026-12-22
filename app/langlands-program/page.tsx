@@ -6,10 +6,12 @@ import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { LanglandsProgramIcon } from '@/components/shared/ModuleIcons';
 import { moduleShareMetadata } from '@/lib/share/metadata';
 
+const totalDemos = getTotalLanglandsDemos();
+
 export const metadata: Metadata = {
-  title: 'The Langlands Program | MathAtlas',
+  title: `The Langlands Program in ${totalDemos} Interactive Demos | MathAtlas`,
   description:
-    'A web of conjectures linking number theory to symmetry. Reciprocity laws, modular forms and Hecke operators, elliptic curves and the modularity theorem, L-functions, the Sato–Tate law, Galois representations, adeles, the dual group and functoriality, Weil’s Rosetta stone, and the geometric Langlands proof.',
+    'Count points on elliptic curves and compare them with the coefficients of modular forms. Explore the Langlands program one prime at a time.',
   keywords: [
     'Langlands program',
     'reciprocity law',
@@ -36,8 +38,6 @@ export const metadata: Metadata = {
 };
 
 export default function LanglandsProgramOverview() {
-  const totalDemos = getTotalLanglandsDemos();
-
   return (
     <ModuleOverviewLayout
       name="The Langlands Program"
@@ -47,16 +47,16 @@ export default function LanglandsProgramOverview() {
       pages={LANGLANDS_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        In 1967 Robert Langlands wrote a seventeen-page letter to André Weil, proposing that two
-        distant parts of mathematics are secretly one. On one side are equations and their symmetries:
-        how many solutions a polynomial has modulo each prime. On the other are functions with an
-        almost impossible amount of symmetry: modular forms and their relatives. The Langlands program
-        says the two sides produce the same numbers. This module&rsquo;s{' '}
-        <strong>{totalDemos} interactive demonstrations</strong> compute both sides in your browser
-        and let you watch them agree. Find the law that governs the roots of a cubic inside an
-        infinite product. Check the theorem behind Fermat&rsquo;s Last Theorem one prime at a time.
-        Locate the zeros of an L-function, fill in the Sato&ndash;Tate semicircle, and turn a root
-        system into its dual. Then see what is proved, what is not, and what fell in the last few years.
+        Explore the Langlands program through <strong>{totalDemos} interactive demos</strong>.
+        Count points on an elliptic curve, then see how those counts predict the coefficients
+        of a modular form, one prime at a time.
+      </p>
+      <p className="mt-3 text-foreground/80">
+        In 1967, Robert Langlands wrote to André Weil proposing a connection between the
+        symmetries of equations and a class of highly symmetric functions. Start with the
+        roots of a cubic and find their pattern in an infinite product. Then explore the
+        modularity theorem behind Fermat&rsquo;s Last Theorem, locate the zeros of an L-function,
+        and discover which parts of the program remain open.
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

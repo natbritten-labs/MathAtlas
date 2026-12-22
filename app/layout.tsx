@@ -23,6 +23,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  applicationName: SITE_NAME,
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://mathatlas.app'),
   title: "MathAtlas - Interactive Math Learning",
   description: SITE_DESCRIPTION,
@@ -41,7 +42,6 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: '/icon.svg', type: 'image/svg+xml' },
-      { url: '/favicon.ico', sizes: '32x32' },
       { url: '/icon-48.png', sizes: '48x48', type: 'image/png' },
       { url: '/icon-72.png', sizes: '72x72', type: 'image/png' },
       { url: '/icon-96.png', sizes: '96x96', type: 'image/png' },
@@ -100,9 +100,6 @@ export default function RootLayout({
       lang="en"
       className={`dark ${geistSans.variable} ${geistMono.variable}`}
     >
-      <head>
-        <link rel="apple-touch-icon" href="/icon-192.png" />
-      </head>
       <body className="antialiased">
         <TooltipProvider>{children}</TooltipProvider>
         <Analytics />
