@@ -10,9 +10,9 @@ import { MaximalNotGreatest } from '@/components/SetTheory/Orders/MaximalNotGrea
 import { SortIntoLine } from '@/components/SetTheory/Orders/SortIntoLine';
 
 export const metadata: Metadata = {
-  title: 'Orders | Set Theory | MathAtlas',
+  title: 'Order Theory, Partial Orders and Hasse Diagrams | MathAtlas',
   description:
-    'Fade the implied pairs out of a partial order to reveal its Hasse diagram, find meets and joins, see why maximal is not greatest, cover a poset with Dilworth’s chains, and sort a set of dependencies into a line with Kahn’s algorithm.',
+    'Draw a Hasse diagram for a partial order, find meets and joins, and see how a set can have several maximal elements but no greatest element.',
 };
 
 const LINK = 'text-primary underline underline-offset-2';

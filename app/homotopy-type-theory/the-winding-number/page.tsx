@@ -10,9 +10,9 @@ import { EncodeDecodeGrid } from '@/components/HomotopyTypeTheory/WindingNumber/
 import { MathText } from '@/components/shared/MathText';
 
 export const metadata: Metadata = {
-  title: 'The Winding Number | Homotopy Type Theory | MathAtlas',
+  title: 'Winding Number on a Circle and a Helix | MathAtlas',
   description:
-    'The fundamental group of the circle is the integers — proved by defining the universal cover in two lines and transporting the number zero around a loop.',
+    'Drag a bead around a circle and watch it climb a helix. Count turns in either direction to see why every loop on the circle corresponds to an integer.',
 };
 
 export default function TheWindingNumberPage() {

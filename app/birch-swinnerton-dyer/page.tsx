@@ -7,9 +7,9 @@ import { BsdIcon } from '@/components/shared/ModuleIcons';
 import { moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
-  title: 'Birch and Swinnerton-Dyer | MathAtlas',
+  title: 'Birch and Swinnerton-Dyer Conjecture (BSD) | MathAtlas',
   description:
-    'The Birch and Swinnerton-Dyer conjecture, one of the seven Millennium Prize problems, built from the ground up and computed live: congruent numbers, the chord-and-tangent group law, generators and torsion, point counts modulo primes, the L-function of an elliptic curve, heights and the regulator, the real period and Tamagawa numbers, the full formula, the Tate–Shafarevich group, Heegner points, rank statistics and where the problem stands.',
+    'What does the BSD conjecture say about rational points on elliptic curves? Count points modulo primes, explore the L-function and see what remains open.',
   keywords: [
     'Birch and Swinnerton-Dyer conjecture',
     'Millennium Prize problems',

@@ -8,9 +8,9 @@ import { ErrorRace } from '@/components/Calculus/Integral/Numerical/ErrorRace';
 import { MonteCarloArea } from '@/components/Calculus/Integral/Numerical/MonteCarloArea';
 
 export const metadata: Metadata = {
-  title: 'Numerical Integration | Integral Calculus | MathAtlas',
+  title: 'Numerical Integration with Interactive Graphs | MathAtlas',
   description:
-    'Rectangles, trapezoids and Simpson’s parabolas drawn as the shapes they integrate; a log–log race between the rules that shows their orders of accuracy and where they break down; and Monte Carlo integration by throwing darts.',
+    'Compare rectangles, trapezoids and Simpson’s rule on the same curve. Change the number of intervals and watch how quickly each estimate approaches the integral.',
 };
 
 export default function NumericalIntegrationPage() {

@@ -8,9 +8,9 @@ import { Persistence } from '@/components/EconomicGrowth/Miracles/Persistence';
 import { TigerAccounting } from '@/components/EconomicGrowth/Miracles/TigerAccounting';
 
 export const metadata: Metadata = {
-  title: 'Miracles and Disasters | Economic Growth | MathAtlas',
+  title: 'Economic Miracles and Growth Collapses | MathAtlas',
   description:
-    'The East Asian miracles, China, Botswana and Ireland against Argentina, Venezuela and DR Congo; how little growth persists from decade to decade; and Alwyn Young’s accounting of the Asian tigers, all on real data.',
+    'What makes an economic miracle last? Compare decades of growth in East Asia, Botswana and Argentina, and see how much investment explains.',
 };
 
 export default function MiraclesPage() {
