@@ -140,7 +140,7 @@ describe('site structured data', () => {
 });
 
 describe('sister atlases', () => {
-  const data = atlasStructuredData('physics', ['quantum', 'relativity']);
+  const data = atlasStructuredData('physics', ['thermodynamics', 'relativity']);
 
   it('describes the atlas homepage as a collection of its modules, inside the site', () => {
     expect(ofType(data, 'CollectionPage')).toMatchObject({
@@ -149,7 +149,7 @@ describe('sister atlases', () => {
       isPartOf: { '@id': `${site}/#website` },
       mainEntity: {
         itemListElement: [
-          { '@type': 'ListItem', position: 1, url: `${site}/quantum` },
+          { '@type': 'ListItem', position: 1, url: `${site}/thermodynamics` },
           { '@type': 'ListItem', position: 2, url: `${site}/relativity` },
         ],
       },
@@ -159,7 +159,7 @@ describe('sister atlases', () => {
 
   it('puts the atlas in the breadcrumb trail of its modules and lessons, but not MathAtlas', () => {
     const names = (d: Node) => (ofType(d, 'BreadcrumbList').itemListElement as Node[]).map((item) => item.name);
-    expect(names(moduleStructuredData('quantum'))).toEqual(['MathAtlas', 'Physics Atlas', 'Quantum Computing']);
+    expect(names(moduleStructuredData('quantum'))).toEqual(['MathAtlas', 'Computer Science Atlas', 'Quantum Computing']);
     expect(names(lessonStructuredData('quantum', MATH_MODULES.find((m) => m.id === 'quantum')!.pages[0].slug))).toHaveLength(4);
     expect(names(moduleStructuredData('fractals'))).toEqual(['MathAtlas', 'Fractals']);
   });

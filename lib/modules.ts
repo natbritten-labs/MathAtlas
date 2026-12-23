@@ -405,22 +405,6 @@ export const MATH_MODULES = [
     pages: FRACTALS_PAGES,
   },
   {
-    id: 'quantum',
-    title: 'Quantum Computing',
-    description: 'Qubits, gates and entanglement, up to the algorithms of Grover and Shor',
-    longDescription:
-      'What a computer made of qubits can do. Turn a qubit on the Bloch sphere in 3D, build quantum circuits by drag and drop, test entangled pairs against Bell\'s inequality, watch Grover\'s search amplify the right answer, and factor a number with Shor\'s algorithm.',
-    accentColor: 'cyan',
-    features: [
-      'Double-slit experiment simulation',
-      'Interactive 3D Bloch sphere',
-      'Drag-and-drop quantum circuit builder',
-      'Grover\'s search amplitude visualization',
-      'Shor\'s algorithm period finding',
-    ],
-    pages: QUANTUM_PAGES,
-  },
-  {
     id: 'fluids',
     title: 'Fluid Dynamics',
     description: 'GPU-accelerated real-time fluid simulation',
@@ -1592,6 +1576,22 @@ export const MATH_MODULES = [
       'Shor and Grover simulated amplitude by amplitude',
     ],
     pages: PNP_PAGES,
+  },
+  {
+    id: 'quantum',
+    title: 'Quantum Computing',
+    description: 'Qubits, gates and entanglement, up to the algorithms of Grover and Shor',
+    longDescription:
+      'What a computer made of qubits can do. Turn a qubit on the Bloch sphere in 3D, build quantum circuits by drag and drop, test entangled pairs against Bell\'s inequality, watch Grover\'s search amplify the right answer, and factor a number with Shor\'s algorithm.',
+    accentColor: 'cyan',
+    features: [
+      'Double-slit experiment simulation',
+      'Interactive 3D Bloch sphere',
+      'Drag-and-drop quantum circuit builder',
+      'Grover\'s search amplitude visualization',
+      'Shor\'s algorithm period finding',
+    ],
+    pages: QUANTUM_PAGES,
   },
   {
     id: 'quantum-field-theory',
