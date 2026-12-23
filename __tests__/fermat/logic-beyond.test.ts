@@ -44,7 +44,7 @@ describe('beyond Fermat', () => {
 
   it('sorts exponents exactly', () => {
     expect(shapeOf(2, 3, 5)).toMatchObject({ shape: 'spherical', num: 31, den: 30 });
-    for (const t of [[3, 3, 3], [2, 4, 4], [2, 3, 6]] as const) expect(shapeOf(...t).shape).toBe('flat');
+    for (const t of [[3, 3, 3], [2, 4, 4], [2, 3, 6]] as [number, number, number][]) expect(shapeOf(...t).shape).toBe('flat');
     expect(shapeOf(2, 3, 7)).toMatchObject({ shape: 'hyperbolic', num: 41, den: 42 });
   });
 

@@ -1,0 +1,11 @@
+Three squared plus four squared is five squared. Nine plus sixteen is twenty-five. Children meet this sum with a ruler and a right-angled triangle, and it never seems strange. But it raises a question that took more than three hundred and fifty years to answer.
+
+Begin with the tiles. The big square has c rows of c tiles. Take out the blue square, with side a, and an orange L is left over. Straighten the L into a strip, cut the strip into blocks, and restack the blocks. They make a perfect square of side b. It works for every choice of the two sliders, m and n, so there are infinitely many of these triples, and we have a recipe for all of them.
+
+Now change the two to a three. Do two cubes ever add to a cube? In the second demo, every cell is a pair of numbers, and it glows amber when their sum comes close to a perfect power. Nine cubed plus ten cubed is one thousand seven hundred and twenty-nine. Twelve cubed is one thousand seven hundred and twenty-eight. It misses by one. Look for a green cell. With squares there are plenty. With cubes there are none.
+
+Around sixteen thirty-seven, Pierre de Fermat wrote in the margin of a book that there never would be, for cubes or for any higher power. He added that he had a marvellous proof, and that the margin was too narrow to hold it. The book is lost. We know the note because his son printed it after his death.
+
+Be careful with evidence here. An empty table, however large, says nothing about the next pair. And calculators can lie. The last demo shows a sum of two twelfth powers that appeared in The Simpsons. On a ten digit calculator it looks perfect. In exact arithmetic, the green digits agree, and then the red ones give it away.
+
+So the evidence says no, and evidence is not enough. What would a proof look like?

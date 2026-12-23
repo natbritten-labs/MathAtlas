@@ -87,6 +87,7 @@ import { CYCLES_AND_CHAOS_PAGES } from './cycles-and-chaos-config';
 import { FINANCE_PAGES } from './finance-config';
 import { MACROECONOMICS_PAGES } from './macroeconomics-config';
 import { ABC_PAGES } from './abc-conjecture-config';
+import { FERMAT_PAGES } from './fermats-last-theorem-config';
 import { TWIN_PRIMES_PAGES } from './twin-primes-config';
 import { DIOPHANTINE_PAGES } from './diophantine-approximation-config';
 import { SKOLEM_PAGES } from './skolem-problem-config';
@@ -1858,6 +1859,24 @@ export const MATH_MODULES = [
       'Wieferich prime search, proved bounds on a log scale, and the exceptional set counted against recent preprint bounds',
     ],
     pages: ABC_PAGES,
+  },
+  {
+    id: 'fermats-last-theorem',
+    title: 'Fermat\u2019s Last Theorem',
+    description: 'Why two cubes never add to a cube \u2014 near misses, infinite descent, Eisenstein integers, Sophie Germain, congruences, Lam\u00e9 and Kummer, regular primes, rational points, elliptic curves and modular forms, the Frey curve, Wiles, Beal and the proofs checked by computer',
+    longDescription:
+      'Scan powers for near misses and expose a sum that fools a calculator, step down Fermat\u2019s own descent, factor in the Eisenstein integers, run Sophie Germain\u2019s test on auxiliary primes, '
+      + 'watch congruences fail, compute Bernoulli numbers and the class number of 23, match elliptic curves with modular forms, build a Frey curve and strip its level down to 2, take a link out of the 1995 proof, '
+      + 'and feed steps to a small proof checker.',
+    accentColor: 'emerald',
+    features: [
+      'Fermat\u2019s descent for fourth powers, run on exact numbers of any size',
+      'Sophie Germain\u2019s two conditions tested live for any odd prime below 200',
+      'Bernoulli numbers in exact arithmetic, regular primes and relative class numbers',
+      'Point counts on elliptic curves matched against eta products, computed separately',
+      'Frey curves, level lowering and the holes of X\u2080(N), from solution to contradiction',
+    ],
+    pages: FERMAT_PAGES,
   },
   {
     id: 'twin-primes',
