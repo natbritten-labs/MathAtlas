@@ -85,6 +85,10 @@ describe('what the demos say', () => {
     expect(stat('value carried to the last centre')).toBe('1.140i');
     fireEvent.click(screen.getByRole('radio', { name: 'underneath' }));
     await waitFor(() => expect(stat('value carried to the last centre')).toBe('−1.140i'));
+    fireEvent.click(screen.getByRole('radio', { name: 'once round' }));
+    await waitFor(() => expect(text()).toContain('arrived on another branch'));
+    fireEvent.click(screen.getByRole('radio', { name: 'twice round' }));
+    await waitFor(() => expect(text()).toContain('has come back to it'));
     fireEvent.click(screen.getByRole('radio', { name: 'straight at 0' }));
     await waitFor(() => expect(text()).toContain('cannot get past it'));
   });

@@ -45,7 +45,12 @@ export function ChainOfDiscs() {
   const at = last?.centre ?? path[0];
   const plain = f.at(at.re, at.im);
   const value = last?.coefficients[0];
-  const same = value && abs(sub(plain, value)) < 1e-6 * (1 + abs(value));
+  const agrees = (d: (typeof discs)[number]) => {
+    const carried = d.coefficients[0];
+    return carried !== undefined && abs(sub(f.at(d.centre.re, d.centre.im), carried)) < 1e-6 * (1 + abs(carried));
+  };
+  const same = last !== undefined && agrees(last);
+  const wandered = !discs.every(agrees);
   const done = count === chain.discs.length;
   return (
     <DemoFrame>
@@ -91,6 +96,8 @@ export function ChainOfDiscs() {
             ? 'The function has no power series at the start of this path. Choose another function or another path.'
             : chain.stuck && done
             ? 'The discs shrink as the path nears a singularity, and the chain cannot get past it. Go round.'
+            : same && wandered
+              ? 'The value left the formula’s branch on the way and has come back to it. The rest of the path undid the change.'
             : same
               ? 'The value carried along the path is the one the formula gives. Try a path that goes round a branch point.'
               : 'The chain has arrived on another branch. Each neighbour agrees with the next, and still the last value is not the formula’s. The picture underneath jumps where the path crossed the cut. The chain did not.'}
