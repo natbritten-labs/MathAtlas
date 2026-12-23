@@ -1,0 +1,11 @@
+Squares factor nicely. The difference of two squares splits into a sum times a difference, and that one fact gives you every right-angled triangle. Cubes are more stubborn. X cubed plus y cubed has x plus y as a factor, and with ordinary numbers it stops there.
+
+So change the numbers. Imagine a point a third of the way round a circle. Multiply it by itself three times and you are back at one. Call it omega, and allow every whole number combination of one and omega. Those are the dots in the first demo, laid out in triangles. They can be added and multiplied, and they can be factored. The green dots are the primes. Tap seven, which is prime for you and me, and watch it fall into two pieces.
+
+With omega on hand, x cubed plus y cubed splits into three factors. The second demo shows them as three points around x, like the blades of a propeller. One special number, one minus omega, decides everything. It is drawn in violet. Either it divides all three factors or it divides none. Slide x and y until x plus y is a multiple of three, and you will see it appear three times over.
+
+Now suppose the three factors multiplied to a cube. Apart from that violet number they share nothing, so each one would have to be a cube. Put those cubes back together, and you get a new equation of the same sort, with fewer powers of one minus omega. That is Fermat's descent, among numbers Fermat never saw.
+
+Leonhard Euler had a proof before any of this, in seventeen seventy, and it has a famous gap. He assumed that numbers built from the square root of minus three behave like whole numbers when you multiply them. In the last demo you can replace the three by eleven, and his step fails at once. For three it happens to be true, and he could have proved it. He just did not say so.
+
+The lesson is worth keeping. When you invent new numbers, you have to check that they still factor the way you expect.

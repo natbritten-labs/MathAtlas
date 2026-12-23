@@ -16,6 +16,7 @@ export function CellGrid({
   onPick,
   label,
   max = 420,
+  axes = ['x', 'y'],
 }: {
   /** Value of the first row and column. */
   from?: number;
@@ -25,6 +26,7 @@ export function CellGrid({
   onPick?: (x: number, y: number) => void;
   label: string;
   max?: number;
+  axes?: readonly [string, string];
 }) {
   const [ref, width] = useWidth<HTMLDivElement>(360);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -74,8 +76,10 @@ export function CellGrid({
         }}
       />
       <div className="mx-auto mt-1 flex justify-between text-[11px]" style={{ width: side, color: INK.dim }}>
-        <span>x = {from}</span>
-        <span>x →, y ↑</span>
+        <span>{axes[0]} = {from}</span>
+        <span>
+          {axes[0]} →, {axes[1]} ↑
+        </span>
         <span>{from + count - 1}</span>
       </div>
     </div>

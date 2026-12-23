@@ -1,0 +1,11 @@
+Fermat made a claim about every exponent from three upwards. That sounds like infinitely many separate problems. It is, but far fewer than it looks.
+
+Think about sixth powers. A sixth power is the cube of a square. So if two sixth powers added to a sixth power, three particular cubes would do the same. Prove that cubes never work, and sixth powers come free. So do ninth powers, and twelfth powers, and every other multiple of three.
+
+Try it in the first demo. Slide the exponent and choose a divisor. The powers regroup, and the equation collapses to a smaller one. Whatever exponent you pick, you will always find an odd prime, or a four. So those are the only cases that need a proof of their own.
+
+The second demo is a history in tiles. Slide the year. Fermat himself lights up four, and with it every multiple of four. Euler adds three. Then it slows down. Five takes until eighteen twenty-five, and two mathematicians to share it. Seven takes until eighteen thirty-nine. And then, in one stroke, amber tiles appear all over the board. That is Ernst Kummer, who stopped treating primes one at a time.
+
+You might feel that this is nearly done. The last demo lets you measure it. With just three and four settled, half of all exponents are covered. Add more primes and the green line climbs, but look how the amber curve flattens. Settle every prime below one hundred thousand, and you still have not reached ninety-five percent.
+
+And a percentage is the wrong thing to want. In nineteen eighty-five, two mathematicians showed that the theorem holds for almost every exponent, in a precise sense. It was a real advance, and it still did not name one new prime. One stubborn exponent would be enough to prove Fermat wrong. To prove Fermat right, somebody had to deal with all of them.
