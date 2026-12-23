@@ -45,6 +45,11 @@ export function crossRatio(z: Complex, p: Complex, q: Complex, r: Complex): Poin
   return applyMobius(toStandard(p, q, r), z);
 }
 
+/** The point whose cross-ratio with p, q, r is x: real x runs round their circle. */
+export function withCrossRatio(x: Complex, p: Complex, q: Complex, r: Complex): Point {
+  return applyMobius(inverseMobius(toStandard(p, q, r)), x);
+}
+
 export type MobiusKind = 'identity' | 'parabolic' | 'elliptic' | 'hyperbolic' | 'loxodromic';
 
 /** Fixed points and the multiplier λ: around the fixed points the map is w ↦ λw. */
