@@ -11,8 +11,14 @@ import { phaseCss, type View } from '@/lib/complex/portrait';
 import { INK } from './palette';
 import { setPalette, usePalette } from './usePalette';
 
-export { DemoFrame, DemoControls, DemoCallout, DemoStat, DemoNote, LabeledSlider, OptionGroup, ToggleButton, ActionButton } from '@/components/shared/DemoControls';
+import { DemoStat as PlainStat } from '@/components/shared/DemoControls';
+export { DemoFrame, DemoControls, DemoCallout, DemoNote, LabeledSlider, OptionGroup, ToggleButton, ActionButton } from '@/components/shared/DemoControls';
 export { useLoop } from '@/components/Fourier/shared/kit';
+
+/** A figure with its caption. Complex numbers are long, so on a phone they wrap instead of being cut short. */
+export function DemoStat({ className = '', ...rest }: React.ComponentProps<typeof PlainStat>) {
+  return <PlainStat className={`min-w-0 [overflow-wrap:anywhere] [&>div:first-child]:whitespace-normal [&>div:first-child]:text-base sm:[&>div:first-child]:text-lg ${className}`} {...rest} />;
+}
 
 export interface Preset {
   label: string;

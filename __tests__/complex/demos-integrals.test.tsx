@@ -22,8 +22,6 @@ beforeAll(() => {
 });
 afterEach(cleanup);
 
-const text = () => document.body.textContent ?? '';
-const slide = (label: string, value: number) => fireEvent.change(screen.getByLabelText(label), { target: { value: String(value) } });
 /** The figure shown above a caption. */
 const stat = (label: string) => screen.getByText(label).previousElementSibling?.textContent ?? '';
 

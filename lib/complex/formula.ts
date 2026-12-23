@@ -9,7 +9,9 @@ import { diff, parse, toText, type Expr, type FnName } from '@/lib/calculus/expr
 import * as C from './arithmetic';
 import { digamma, gamma } from './special';
 
-export { toText, type Expr };
+export type { Expr };
+
+
 type Complex = C.Complex;
 
 /** Functions that are not complex-differentiable. */
@@ -37,8 +39,8 @@ export interface Program {
 }
 
 /** Longest program we run: far more than a formula box can hold by hand, small enough to compile as a shader. */
-export const MAX_STEPS = 240;
-export const MAX_SOURCE = 400;
+const MAX_STEPS = 240;
+const MAX_SOURCE = 400;
 
 export interface Formula {
   /** What the reader typed. */
@@ -60,7 +62,7 @@ function mentions(e: Expr, name: string): boolean {
   return mentions(e.a, name) || mentions(e.b, name);
 }
 
-export function isAnalytic(e: Expr): boolean {
+function isAnalytic(e: Expr): boolean {
   if (e.k === 'num' || e.k === 'const' || e.k === 'var') return true;
   if (e.k === 'fn') return (!NOT_ANALYTIC.has(e.f) || !mentions(e.a, 'z')) && isAnalytic(e.a);
   if (e.k === 'neg') return isAnalytic(e.a);
@@ -242,7 +244,7 @@ export function runProgram(p: Program): Formula['at'] {
 }
 
 /** Build a Formula from a tree (a derivative, say). */
-export function formulaOf(expr: Expr, params: readonly string[] = [], source = toText(expr)): Formula {
+function formulaOf(expr: Expr, params: readonly string[] = [], source = toText(expr)): Formula {
   const program = compileProgram(expr, params);
   return { source, expr, program, text: toText(expr), analytic: isAnalytic(expr), at: runProgram(program) };
 }

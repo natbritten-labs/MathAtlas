@@ -211,7 +211,7 @@ export function radiusFromCoefficients(a: readonly Complex[]): number {
   return tail > 1.25 * r && r > 3 ? Infinity : r;
 }
 
-export type SingularKind = 'pole' | 'branch' | 'essential' | 'removable';
+type SingularKind = 'pole' | 'branch' | 'essential' | 'removable';
 export interface Singularity {
   z: Complex;
   kind: SingularKind;
@@ -281,7 +281,7 @@ export function singularities(f: Formula, box: { left: number; right: number; bo
 }
 
 /** What sort of singularity f has at z, judged on circles of radius up to r. Null when f is analytic there after all. */
-export function classify(f: At, z: Complex, r: number): Singularity | null {
+function classify(f: At, z: Complex, r: number): Singularity | null {
   // Walk once round: a function that does not return to its value has a branch point.
   const steps = 720;
   let largest = 0;

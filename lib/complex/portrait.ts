@@ -47,7 +47,7 @@ function oklab(L: number, a: number, b: number, out: Uint8ClampedArray | number[
 }
 
 /** Paint the value w into out[o..o+3] as RGBA. Undefined values are grey. */
-export function paintValue(w: Complex, shading: Shading, out: Uint8ClampedArray | number[], o: number): void {
+function paintValue(w: Complex, shading: Shading, out: Uint8ClampedArray | number[], o: number): void {
   out[o + 3] = 255;
   const m = Math.hypot(w.re, w.im);
   if (Number.isNaN(m)) {

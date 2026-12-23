@@ -103,7 +103,7 @@ export function PaintTheEdge() {
           backdrop={backdrop}
           label="A plate whose edge is held at painted temperatures"
           handles={[
-            { id: 'brush', label: 'The brush on the edge', z: middle(region.edge, brush), onMove: moveBrush, colour: heatCss(heat / DEGREES) },
+            { id: 'brush', label: 'The brush on the edge', z: middle(region.edge, brush), onMove: moveBrush, colour: heatCss(heat / DEGREES), keyStep: 0.09 },
             { id: 'z', label: 'The point z inside the plate', z, tag: 'z', colour: INK.exact, onMove: (to) => {
               if (insidePolygon(region.edge, scale(to, 1.01))) {
                 setZ(to);

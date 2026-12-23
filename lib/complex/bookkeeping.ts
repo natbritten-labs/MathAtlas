@@ -16,7 +16,7 @@ export function hasCuts(f: Formula): boolean {
   });
 }
 
-export interface Entry extends Singularity {
+interface Entry extends Singularity {
   winding: number;
 }
 export interface Books {
@@ -28,7 +28,7 @@ export interface Books {
   touches: boolean;
 }
 
-export const windowFor = (half: number) => ({ left: -half, right: half, bottom: -half, top: half });
+const windowFor = (half: number) => ({ left: -half, right: half, bottom: -half, top: half });
 
 export function balance(list: readonly Singularity[], loop: readonly Complex[], closeness = 2e-3): Books {
   let touches = false;

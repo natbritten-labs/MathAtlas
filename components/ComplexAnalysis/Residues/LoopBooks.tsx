@@ -60,22 +60,22 @@ export function LoopBooks() {
         <PortraitKey />
         {inside.length > 0 && (
           <div className="overflow-x-auto rounded-lg" style={{ background: INK.background }}>
-            <table className="w-full min-w-[20rem] text-left text-xs tabular-nums text-slate-200">
+            <table className="w-full min-w-[18rem] text-left text-xs tabular-nums text-slate-200">
               <thead className="text-slate-400">
                 <tr>
-                  <th className="px-3 py-2 font-medium">point</th>
+                  <th className="px-2 py-2 font-medium">point</th>
                   <th className="px-2 py-2 font-medium">residue</th>
                   <th className="px-2 py-2 font-medium">turns</th>
-                  <th className="px-3 py-2 font-medium">turns × residue</th>
+                  <th className="px-2 py-2 font-medium">turns × residue</th>
                 </tr>
               </thead>
               <tbody className="font-mono">
                 {inside.slice(0, 10).map((e, k) => (
                   <tr key={k} className="border-t border-white/10">
-                    <td className="px-3 py-1.5">{formatComplex(tidyZero(e.z, 1e-6))}</td>
+                    <td className="px-2 py-1.5">{formatComplex(tidyZero(e.z, 1e-6))}</td>
                     <td className="px-2 py-1.5" style={{ color: INK.exact }}>{formatComplex(tidyZero(e.residue, 1e-6), 4)}</td>
                     <td className="px-2 py-1.5">{String(e.winding).replace('-', '−')}</td>
-                    <td className="px-3 py-1.5">{formatComplex(tidyZero(scale(e.residue, e.winding), 1e-6), 4)}</td>
+                    <td className="px-2 py-1.5">{formatComplex(tidyZero(scale(e.residue, e.winding), 1e-6), 4)}</td>
                   </tr>
                 ))}
               </tbody>

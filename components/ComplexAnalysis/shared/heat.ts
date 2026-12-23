@@ -1,7 +1,7 @@
 import type { View } from '@/lib/complex/portrait';
 
 /** Cold blue through grey to hot orange, for a temperature t in [−1, 1]. */
-export function heatRgb(t: number): [number, number, number] {
+function heatRgb(t: number): [number, number, number] {
   const c = Math.max(-1, Math.min(1, Number.isFinite(t) ? t : 0));
   const cold = [37, 99, 235];
   const mid = [51, 56, 74];

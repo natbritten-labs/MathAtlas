@@ -110,7 +110,7 @@ export function distanceToPath(p: Complex, path: readonly Complex[], closed = tr
 }
 
 /** Total length of a path. */
-export function pathLength(path: readonly Complex[], closed = false): number {
+function pathLength(path: readonly Complex[], closed = false): number {
   let s = 0;
   for (let k = 0; k < path.length - (closed ? 0 : 1); k++) s += abs(sub(path[(k + 1) % path.length], path[k]));
   return s;

@@ -79,22 +79,22 @@ export function EveryDerivative() {
         <LabeledSlider label="radius of the circle" value={r} min={0.1} max={2} step={0.05} onValueChange={setR} />
         <Legend items={[[INK.path, 'the only place where f is evaluated'], [INK.input, 'a, where the derivatives are wanted']]} />
         <div className="overflow-x-auto rounded-lg" style={{ background: INK.background }}>
-          <table className="w-full min-w-[21rem] text-left text-xs tabular-nums text-slate-200">
+          <table className="w-full min-w-[18rem] text-left text-xs tabular-nums text-slate-200">
             <thead className="text-slate-400">
               <tr>
-                <th className="px-3 py-2 font-medium">order</th>
+                <th className="px-2 py-2 font-medium">order</th>
                 <th className="px-2 py-2 font-medium">from the circle</th>
                 <th className="px-2 py-2 font-medium">by the rules</th>
-                <th className="px-3 py-2 text-right font-medium">n!M/rⁿ</th>
+                <th className="px-2 py-2 text-right font-medium">n!M/rⁿ</th>
               </tr>
             </thead>
             <tbody className="font-mono">
               {rows.map((x) => (
                 <tr key={x.n} className="border-t border-white/10">
-                  <td className="px-3 py-1.5">{x.n}</td>
+                  <td className="px-2 py-1.5">{x.n}</td>
                   <td className="px-2 py-1.5" style={{ color: INK.measured }}>{fine ? formatComplex(tidyZero(x.loop, 1e-6), big(x.loop)) : '–'}</td>
                   <td className="px-2 py-1.5" style={{ color: x.same ? INK.exact : INK.bad }}>{x.direct ? formatComplex(tidyZero(x.direct, 1e-6), big(x.direct)) : '–'}</td>
-                  <td className="px-3 py-1.5 text-right">{fine ? formatReal(x.bound, x.bound < 100 ? 2 : 0) : '–'}</td>
+                  <td className="px-2 py-1.5 text-right">{fine ? formatReal(x.bound, x.bound < 100 ? 2 : 0) : '–'}</td>
                 </tr>
               ))}
             </tbody>

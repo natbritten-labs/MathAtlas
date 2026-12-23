@@ -63,7 +63,7 @@ export function CubicsForcedThem() {
           <div>√ of that = {formatComplex(tidy(s.root), 3)}</div>
           <div>u³, v³ = {formatComplex(tidy(s.u3), 3)} and {formatComplex(tidy(s.v3), 3)}</div>
           {s.pairs.map((r, k) => (
-            <div key={k} className="whitespace-nowrap">
+            <div key={k} className="sm:whitespace-nowrap">
               x = ({formatComplex(tidy(r.u), 3)}) + ({formatComplex(tidy(r.v), 3)}) = <strong>{formatComplex(tidy(r.x), 3)}</strong>
             </div>
           ))}

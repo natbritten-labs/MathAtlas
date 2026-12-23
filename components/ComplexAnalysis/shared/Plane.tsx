@@ -34,6 +34,8 @@ export interface Handle {
   colour?: string;
   /** A letter shown beside the handle. */
   tag?: string;
+  /** Smallest step for the arrow keys, for a handle that snaps to places a small step cannot leave. */
+  keyStep?: number;
 }
 
 const HIT = 44;
@@ -427,7 +429,7 @@ export function Plane({
   const halfY = view.half / aspect;
   const bounded = (z: Complex): Complex => cx(Math.max(view.re - 0.98 * view.half, Math.min(view.re + 0.98 * view.half, z.re)), Math.max(view.im - 0.97 * halfY, Math.min(view.im + 0.97 * halfY, z.im)));
   const nudge = (h: Handle, e: React.KeyboardEvent) => {
-    const step = view.half * (e.shiftKey ? 0.1 : 0.02);
+    const step = Math.max(h.keyStep ?? 0, view.half * (e.shiftKey ? 0.1 : 0.02));
     const by = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] }[e.key];
     if (!by || e.altKey || e.ctrlKey || e.metaKey) return;
     e.preventDefault();

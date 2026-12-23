@@ -10,7 +10,7 @@ import type { Handle, Pen } from './Plane';
 
 type LoopState = ReturnType<typeof useLoopPath>;
 
-export const middleOf = (loop: readonly Complex[]) => loop.reduce((s, z) => add(s, scale(z, 1 / loop.length)), cx(0));
+const middleOf = (loop: readonly Complex[]) => loop.reduce((s, z) => add(s, scale(z, 1 / loop.length)), cx(0));
 
 /** A handle that carries the whole loop. */
 export function loopHandle({ loop, setLoop }: LoopState): Handle {
@@ -21,13 +21,13 @@ export function loopHandle({ loop, setLoop }: LoopState): Handle {
   } };
 }
 
-export const figureEight = (c: Complex, size: number, n = 160): Complex[] =>
+const figureEight = (c: Complex, size: number, n = 160): Complex[] =>
   Array.from({ length: n }, (_, k) => {
     const t = (2 * Math.PI * k) / n + 0.3;
     return add(c, cx(size * Math.sin(t), size * 0.55 * Math.sin(2 * t)));
   });
 /** Twice round, with a wobble so that the two laps can be told apart. */
-export const twiceRound = (c: Complex, r: number, n = 200): Complex[] =>
+const twiceRound = (c: Complex, r: number, n = 200): Complex[] =>
   Array.from({ length: n }, (_, k) => {
     const t = (4 * Math.PI * k) / n;
     const s = r * (1 + 0.22 * Math.cos(t / 2));

@@ -22,7 +22,7 @@ export const PLANTS: readonly Plant[] = [
 
 const real = (p: readonly number[]) => p.map((v) => cx(v));
 
-export const loopValue = (plant: Plant, k: number, s: Complex): Complex => scale(div(evalPoly(real(plant.num), s), evalPoly(real(plant.den), s)), k);
+const loopValue = (plant: Plant, k: number, s: Complex): Complex => scale(div(evalPoly(real(plant.num), s), evalPoly(real(plant.den), s)), k);
 
 /** Poles of the open loop, and of the closed loop kN/(D + kN). */
 export const openPoles = (p: Plant) => polyRoots(real(p.den));

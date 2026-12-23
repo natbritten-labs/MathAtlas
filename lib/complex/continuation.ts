@@ -71,7 +71,7 @@ export function followPath(f: Formula, path: readonly Complex[]): Complex[] {
   return path.map((z) => follower.moveTo(z));
 }
 
-export interface Disc {
+interface Disc {
   centre: Complex;
   radius: number;
   coefficients: Complex[];
