@@ -22,7 +22,7 @@ export const COMPLEX_ANALYSIS_PAGES: LessonInfo[] = [
     title: 'Reading a Phase Portrait',
     shortTitle: 'Portraits',
     description: 'Type any complex function and see it in colour, learn to spot zeros and poles and count their orders, and drag the roots of a polynomial or a fraction while its picture follows',
-    demoCount: 3,
+    demoCount: 4,
   },
   {
     slug: 'many-valued-functions',

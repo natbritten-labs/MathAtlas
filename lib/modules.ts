@@ -172,15 +172,15 @@ export const MATH_MODULES = [
   {
     id: 'complex-analysis',
     title: 'Complex Analysis',
-    description: 'Stunning visualizations of complex functions',
+    description: 'Calculus with numbers that turn: phase portraits, contour integrals, residues and conformal maps',
     longDescription:
-      'Explore the beautiful world of complex functions through domain coloring visualizations. Master contour integration, the Residue Theorem, and conformal mappings. See applications in fluid dynamics, electrostatics, and signal processing.',
+      'Type any complex function and read it in colour, with its zeros and poles found as you watch. Walk round branch points, integrate along loops you draw and check the residue theorem on them, rebuild a function from its values on a circle, map a shape you draw to the disc, turn a cylinder into a wing, test a feedback loop, and carry a function past the edge of its power series.',
     accentColor: 'orange',
     features: [
-      'Domain coloring function visualizations',
-      'Interactive contour integration tool',
-      'Residue Theorem calculator',
-      'Conformal mappings and Joukowsky airfoil',
+      'Phase portraits of any formula you type, with zeros and poles found live',
+      'Contour integrals and residues for loops you draw, compared as numbers',
+      'A numerical Riemann map for any shape you draw',
+      'Wings, capacitors and feedback loops worked out with the same functions',
     ],
     pages: COMPLEX_ANALYSIS_PAGES,
   },

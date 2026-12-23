@@ -152,7 +152,7 @@ function ticks(lo: number, hi: number, count: number): { at: number[]; digits: n
 function drawAxes(pen: Pen, view: View, onPortrait: boolean) {
   const { ctx, width, height, x, y } = pen;
   const halfY = (view.half * height) / width;
-  const xs = ticks(view.re - view.half, view.re + view.half, Math.max(3, width / 85));
+  const xs = ticks(view.re - view.half, view.re + view.half, Math.max(3, width / 62));
   const ys = ticks(view.im - halfY, view.im + halfY, Math.max(3, height / 70));
   ctx.save();
   ctx.lineWidth = 1;
@@ -219,6 +219,7 @@ export function Plane({
   paint,
   params,
   contours = false,
+  backdrop,
   overlay,
   handles = [],
   onTap,
@@ -237,6 +238,8 @@ export function Plane({
   paint?: Paintable | null;
   params?: readonly Complex[];
   contours?: boolean;
+  /** A picture covering the view, instead of a portrait. */
+  backdrop?: HTMLCanvasElement | null;
   overlay?: (pen: Pen) => void;
   handles?: readonly Handle[];
   /** A click or tap that was not a drag. */
@@ -289,10 +292,11 @@ export function Plane({
     if (ctx) {
       ctx.fillStyle = INK.background;
       ctx.fillRect(0, 0, w, h);
+      if (backdrop) ctx.drawImage(backdrop, 0, 0, w, h);
     }
     // params are compared by value through paramKey
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [paint, paramKey, view.re, view.im, view.half, palette, contours, size]);
+  }, [paint, paramKey, view.re, view.im, view.half, palette, contours, size, backdrop]);
 
   const stroke = useRef<Complex[] | null>(null);
   const drawTop = useCallback(() => {
@@ -306,10 +310,10 @@ export function Plane({
     ctx.setTransform(size.dpr, 0, 0, size.dpr, 0, 0);
     ctx.clearRect(0, 0, size.w, size.h);
     const pen = makePen(ctx, size.w, size.h, view);
-    if (axes) drawAxes(pen, view, !!paint);
+    if (axes) drawAxes(pen, view, !!paint || !!backdrop);
     overlay?.(pen);
     if (stroke.current) pen.line(stroke.current, INK.path, { width: 3, halo: true });
-  }, [size, view, axes, paint, overlay]);
+  }, [size, view, axes, paint, backdrop, overlay]);
   useEffect(drawTop);
 
   const toPlane = (e: { clientX: number; clientY: number }): Complex => {

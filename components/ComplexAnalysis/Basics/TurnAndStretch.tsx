@@ -13,8 +13,8 @@ const VIEW = { re: 0, im: 0, half: 3.2 };
 const FLAG = [cx(0, -0.35), cx(0, 0.45), cx(0.55, 0.25), cx(0, 0.05)];
 
 export function TurnAndStretch() {
-  const [w, setW] = useState(cx(0.9, 0.7));
-  const [p, setP] = useState(cx(1.1, 0));
+  const [w, setW] = useState(cx(0.5, 1.2));
+  const [p, setP] = useState(cx(1.5, -0.6));
   const [times, setTimes] = useState(1);
   const flag = FLAG.map((d) => add(p, d));
   const image = (k: number): Complex[] => {
