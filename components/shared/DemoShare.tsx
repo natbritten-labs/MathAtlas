@@ -5,6 +5,7 @@ import { flushSync } from 'react-dom';
 import { Check, Share2 } from 'lucide-react';
 import { demoLink, readDemo, signature, type DemoField } from '@/lib/share/demo';
 import { getSiteUrl, problemReportUrl } from '@/lib/site-url';
+import { DemoIdentity } from './DemoSlot';
 import { EmbedDialog } from './EmbedDialog';
 import type { EmbedId } from '@/lib/share/embeds';
 import { shareUrl } from '@/lib/share/share-url';
@@ -73,8 +74,9 @@ function embedSignature(fields: DemoField[]) {
   return signature(fields.map(field => field.key));
 }
 
-export function DemoShare({ name, fields, embedId }: { embedId?: EmbedId; name?: string; fields: () => DemoField[] }) {
+export function DemoShare({ name, fields, embedId: legacyId }: { embedId?: EmbedId; name?: string; fields: () => DemoField[] }) {
   const ref = useRef<HTMLDivElement>(null);
+  const embedId = useContext(DemoIdentity) ?? legacyId;
   const latest = useRef(fields);
   useLayoutEffect(() => { latest.current = fields; });
   const [message, setMessage] = useState('');

@@ -3,20 +3,21 @@
 import { useRef, useState } from 'react';
 import { CodeXml, Copy, X } from 'lucide-react';
 import { getSiteUrl } from '@/lib/site-url';
-import { embeds, embedCode, embedPath, type EmbedId } from '@/lib/share/embeds';
+import { embedInfo, embedCode, embedPath } from '@/lib/share/embeds';
 
-export function EmbedDialog({ id, snapshot }: { id: EmbedId; snapshot: () => string }) {
+export function EmbedDialog({ id, snapshot }: { id: string; snapshot: () => string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const output = useRef<HTMLTextAreaElement>(null);
   const [theme, setTheme] = useState('auto');
+  const [hasPanel, setHasPanel] = useState(true);
   const [controls, setControls] = useState(true);
   const [current, setCurrent] = useState(true);
   const [hash, setHash] = useState<string | null>(null);
   const [status, setStatus] = useState('');
-  const path = embedPath(id, theme, controls, current && hash ? hash : '');
-  const code = embedCode(id, getSiteUrl() + path, controls);
+  const path = embedPath(id, theme, !hasPanel || controls, current && hash ? hash : '');
+  const code = embedCode(id, getSiteUrl() + path, !hasPanel || controls);
   const preview = path.replace('?', '?preview=1&');
-  const title = embeds[id].title;
+  const title = embedInfo(id).title;
   async function copy() {
     try {
       await navigator.clipboard.writeText(code);
@@ -32,6 +33,8 @@ export function EmbedDialog({ id, snapshot }: { id: EmbedId; snapshot: () => str
         type="button"
         className="inline-flex min-h-10 items-center gap-2 rounded-md px-2 font-medium hover:bg-muted hover:text-module"
         onClick={() => {
+          const root = dialog.current?.closest('[data-demo-slot]');
+          setHasPanel(!root || !!root.querySelector('[data-demo-controls]'));
           setHash(snapshot());
           setStatus('');
           dialog.current?.showModal();
@@ -77,22 +80,24 @@ export function EmbedDialog({ id, snapshot }: { id: EmbedId; snapshot: () => str
                   <option value="dark">Dark</option>
                 </select>
               </label>
-              <label>
-                <input type="checkbox" checked={controls} onChange={(e) => setControls(e.target.checked)} /> Show
-                controls
-              </label>
-              <label>
-                <input
-                  type="checkbox"
-                  disabled={!hash}
-                  checked={!!hash && current}
-                  onChange={(e) => setCurrent(e.target.checked)}
-                />{' '}
-                Use current settings
-              </label>
+              {hasPanel && (
+                <label>
+                  <input type="checkbox" checked={controls} onChange={(e) => setControls(e.target.checked)} /> Show
+                  controls
+                </label>
+              )}
+              {hash && (
+                <label>
+                  <input type="checkbox" checked={current} onChange={(e) => setCurrent(e.target.checked)} /> Use
+                  current settings
+                </label>
+              )}
             </div>
             <p className="text-xs text-muted-foreground">
-              Settings are captured when you open this dialog. Changes in the preview are temporary.
+              {hash
+                ? 'Only shareable settings are captured when you open this dialog.'
+                : 'This demo starts with its default settings.'}{' '}
+              Changes in the preview are temporary.
             </p>
             <textarea
               ref={output}

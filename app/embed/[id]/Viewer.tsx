@@ -1,15 +1,24 @@
 'use client';
 
-import { Suspense, useEffect, useState } from 'react';
+import { lazy, type ReactNode, Suspense, useEffect, useState } from 'react';
 import { track } from '@vercel/analytics';
 import { ArrowUpRight } from 'lucide-react';
-import { embeds, type EmbedId } from '@/lib/share/embeds';
+import { DemoIdentity } from '@/components/shared/DemoSlot';
+import { loaders } from '@/lib/generated-embeds/loaders';
+import { embedInfo, isEmbedId } from '@/lib/share/embeds';
 import { models } from './models';
 
-export function Viewer({ id }: { id: EmbedId }) {
+export function Viewer({ id, children }: { id: string; children?: ReactNode }) {
   const [controls, setControls] = useState<boolean | null>(null);
-  const { title, module: subject, lesson } = embeds[id];
-  const Model = models[id];
+  const { title, module: subject, lesson } = embedInfo(id);
+  const [Model] = useState(() =>
+    isEmbedId(id)
+      ? models[id]
+      : lazy(async () => {
+          const catalogue = await loaders[subject]();
+          return catalogue.models[id]();
+        }),
+  );
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const theme = params.get('theme');
@@ -42,7 +51,9 @@ export function Viewer({ id }: { id: EmbedId }) {
           'min-h-0 flex-1 overflow-auto overscroll-contain ' + (controls ? '' : '[&_[data-demo-controls]]:hidden')
         }
       >
-        <Suspense fallback={<p className="p-4">Loading {title}…</p>}>{controls !== null && <Model />}</Suspense>
+        <Suspense fallback={<p className="p-4">Loading {title}…</p>}>
+          {controls !== null && <DemoIdentity value={id}>{children ?? <Model />}</DemoIdentity>}
+        </Suspense>
       </div>
       <footer className="flex shrink-0 items-center justify-between gap-2 border-t px-4 py-3 text-xs">
         <span className="font-semibold tracking-tight">MathAtlas</span>
