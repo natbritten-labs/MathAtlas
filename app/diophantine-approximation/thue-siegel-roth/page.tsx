@@ -120,7 +120,7 @@ export default function ThueSiegelRothPage() {
             <ModuleLink href="/diophantine-approximation/ineffectivity">
               Ineffectivity
             </ModuleLink>
-            , and of the unverified December 2026 claims in{' '}
+            ; the effective version proved in Lean in December 2026, not yet refereed, is in{' '}
             <ModuleLink href="/diophantine-approximation/where-it-stands">
               Where It Stands
             </ModuleLink>
@@ -134,7 +134,7 @@ export default function ThueSiegelRothPage() {
           <li>The exponent for algebraic numbers of degree d fell from d (Liouville, 1844) to d/2 + 1 (Thue, 1909), about 2√d (Siegel, 1921), √(2d) (Dyson and Gelfond, 1947) and 2 + ε (Roth, 1955).</li>
           <li>Each step used auxiliary polynomials and two or more hypothetical very good approximations.</li>
           <li>For each μ &gt; 2 an algebraic number has finitely many p/q within q<sup>−μ</sup>, and an exhaustive search to 10¹⁰⁰ finds only a handful.</li>
-          <li>Roth bounds how many exceptions there are, not how large: only Liouville’s bound is effective.</li>
+          <li>Roth bounds how many exceptions there are, not how large: of these published theorems, only Liouville’s is effective.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}

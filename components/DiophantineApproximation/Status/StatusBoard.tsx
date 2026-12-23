@@ -16,13 +16,13 @@ const KIND_STYLE: Record<StatusKind, { colour: string; label: string }> = {
   ineffective: { colour: INK.ineffective, label: 'Ineffective' },
   proved: { colour: INK.convergent, label: 'Proved' },
   open: { colour: INK.bound, label: 'Open' },
-  claimed: { colour: INK.claim, label: 'Unverified claim' },
+  checked: { colour: INK.claim, label: 'Lean proof, not yet refereed' },
 };
 
 const KINDS = Object.keys(KIND_STYLE) as StatusKind[];
 
 export function StatusBoard() {
-  const [shown, setShown] = useState<Record<StatusKind, boolean>>({ effective: true, ineffective: true, proved: true, open: true, claimed: true });
+  const [shown, setShown] = useState<Record<StatusKind, boolean>>({ effective: true, ineffective: true, proved: true, open: true, checked: true });
   const [open, setOpen] = useState<string>('roth');
   const items = STATUS_BOARD.filter((s) => shown[s.kind]);
   const current = STATUS_BOARD.find((s) => s.id === open);
@@ -80,7 +80,7 @@ export function StatusBoard() {
         </div>
       )}
       <DemoControls>
-        <BoardCallout kind={current && shown[current.kind] ? current.kind : null} refereed={current?.id !== 'pi-measure'} />
+        <BoardCallout kind={current && shown[current.kind] ? current.kind : null} />
         <DemoNote>
           This board is dated. Claims about recent work will age: check the sources for anything after {formatDate(STATUS_DATE)}.
         </DemoNote>
@@ -89,7 +89,7 @@ export function StatusBoard() {
   );
 }
 
-function BoardCallout({ kind, refereed }: { kind: StatusKind | null; refereed: boolean }) {
+function BoardCallout({ kind }: { kind: StatusKind | null }) {
   switch (kind) {
     case 'effective':
       return (
@@ -100,26 +100,19 @@ function BoardCallout({ kind, refereed }: { kind: StatusKind | null; refereed: b
     case 'ineffective':
       return (
         <DemoCallout tone="violet">
-          Ineffective: the theorem says the exceptions are finite, and even how many there can be, but not how large they are. No search can ever be
-          declared finished.
+          Ineffective: the published proof says the exceptions are finite, and even how many there can be, but not how large they are. From that proof alone,
+          no search can ever be declared finished.
         </DemoCallout>
       );
     case 'proved':
-      return refereed ? (
-        <DemoCallout tone="teal">Settled, and refereed. The metric theory is in better shape than the theory of any single number.</DemoCallout>
-      ) : (
-        <DemoCallout tone="teal">
-          Proved with a complete, machine-checked Lean proof, but not yet refereed. Until it is, the best bound in a refereed journal stays
-          Zeilberger and Zudilin’s 7.103.
-        </DemoCallout>
-      );
+      return <DemoCallout tone="teal">Settled, and refereed. The metric theory is in better shape than the theory of any single number.</DemoCallout>;
     case 'open':
       return <DemoCallout tone="rose">Open: neither proved nor refuted, despite strong computational evidence.</DemoCallout>;
-    case 'claimed':
+    case 'checked':
       return (
         <DemoCallout tone="cyan">
-          Statements without proofs cannot be checked. Until proofs are released and verified, Roth’s, Ridout’s and the subspace theorem remain
-          ineffective in the published literature.
+          A computer has checked every step of the proof, and an independent check agreed. Mathematicians have not yet refereed it, or confirmed that the
+          formal statement says what it should.
         </DemoCallout>
       );
     default:

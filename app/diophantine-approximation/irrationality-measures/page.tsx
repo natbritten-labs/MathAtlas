@@ -76,7 +76,7 @@ export default function IrrationalityMeasuresPage() {
         <ClientOnly minHeight={520}>
           <RecordsChart />
         </ClientOnly>
-        <DeepDive title="How a measure is proved, and the 2026 claims" accentColor="teal">
+        <DeepDive title="How a measure is proved, and the 2026 results" accentColor="teal">
           <p>
             Almost every irrationality measure is proved the same way. Construct integers bₙ and aₙ (or a sequence of linear forms bₙα − aₙ) that are
             not zero but are very small, with |bₙα − aₙ| ≈ e<sup>−λn</sup>, while bₙ ≈ e<sup>κn</sup> after clearing denominators. If this works, then μ(α) ≤ 1 + κ/λ.
@@ -89,10 +89,18 @@ export default function IrrationalityMeasuresPage() {
             manuscript dated 24 September and released with github.com/openai/math (entry 017) in October: for every ε &gt; 0 and all sufficiently large q,
             |π − p/q| ≥ q<sup>−2−ε</sup>. It comes with a complete Lean proof, with no <code>sorry</code>, which MathVet rebuilt and checked on 8 October, and a
             separate check by Toledo, with Lean’s kernel and the independent checker nanoda, passed on 10 October. So the theorem is machine-checked, although no human referee has yet
-            published on it, and 7.103 is now only the best bound in a refereed journal. Jingwen Liu, Kai Jiang and Pingwen Zhang claimed μ(log r) = 2 for
-            every positive rational r ≠ 1 (arXiv:2610.10192, version 3 of 5 November), a preprint without a formal proof. Preprints by David Niedbala
+            published on it, and 7.103 is now only the best bound in a refereed journal.
+          </p>
+          <p>
+            On 12 December OpenAI released a second Lean theorem that reaches much further: every irrational real number built from a wide family of integrals has exponent 2. The
+            family contains π and the logarithm of every positive rational, so π², log 2 and log 3 are covered as well.{' '}
+            <a href="https://math.mit.edu/~drew/leopoldt/" target="_blank" rel="noreferrer" className={LINK}>
+              Andrew Sutherland’s independent checks
+            </a>{' '}
+            all passed. A preprint by Jingwen Liu, Kai Jiang and Pingwen Zhang (arXiv:2610.10192, version 3 of 5 November) had already given μ(log r) = 2 for
+            every positive rational r ≠ 1, without a formal proof. For ζ(3) the results are bounds. Preprints by David Niedbala
             Giraudin lowered the bounds for ζ(3) to 5.51388 and for ζ(2) = π²/6 to 5.0193784, and smaller bounds have been announced since: 4.612 for ζ(3)
-            by Morley Davidson and Aravind Raja (arXiv:2612.04171, 2 December). As of 8 December 2026 none of these had appeared in a refereed journal. The status board in{' '}
+            by Morley Davidson and Aravind Raja (arXiv:2612.04171, 2 December). As of 23 December 2026 none of these had appeared in a refereed journal. The status board in{' '}
             <Link href="/diophantine-approximation/where-it-stands" className={LINK}>
               Where It Stands
             </Link>{' '}
@@ -126,9 +134,10 @@ export default function IrrationalityMeasuresPage() {
           <p>
             By the prime number theorem dₙ = e<sup>n + o(n)</sup>, so the integer combination 2dₙ³(bₙζ(3) − aₙ) has size about e<sup>3n</sup>·(1 + √2)<sup>−4n</sup> = (e³ / 33.97)<sup>n</sup>,
             which tends to 0 since e³ ≈ 20.09. It is never zero. If ζ(3) = P/Q, each combination would be an integer divided by Q, nonzero, hence at least
-            1/Q in size, which a sequence tending to 0 cannot stay above. So ζ(3) is irrational. Whether ζ(5), ζ(7), … are irrational is still unknown;
-            Tanguy Rivoal (2000) showed that infinitely many of the odd zeta values are, and Wadim Zudilin (2001) that at least one of ζ(5), ζ(7), ζ(9),
-            ζ(11) is.
+            1/Q in size, which a sequence tending to 0 cannot stay above. So ζ(3) is irrational. For ζ(5), ζ(7), … the
+            published results stop short: Tanguy Rivoal (2000) showed that infinitely many of the odd zeta values are irrational, and Wadim Zudilin (2001) that at
+            least one of ζ(5), ζ(7), ζ(9), ζ(11) is. In December 2026 OpenAI released a Lean proof that every one of them is irrational. It passed Sutherland’s
+            checks and is not yet refereed.
           </p>
         </DeepDive>
       </section>
@@ -137,7 +146,7 @@ export default function IrrationalityMeasuresPage() {
         <ul className="space-y-2 text-sm">
           <li>μ(α) ≥ 2 for every irrational, = 2 for algebraic irrationals (Roth) and almost every number (Khintchine), and = ∞ for Liouville numbers.</li>
           <li>Finite data never determine μ: e is settled by a proved pattern in its continued fraction, π by no pattern at all.</li>
-          <li>Bounds in refereed journals as of 8 December 2026: π 7.103, π² 5.095, log 2 3.575, log 3 5.116, ζ(3) 5.514. The 2026 work goes much lower: μ(π) = 2 has a machine-checked proof, and the rest are preprints.</li>
+          <li>Bounds in refereed journals as of 23 December 2026: π 7.103, π² 5.095, log 2 3.575, log 3 5.116, ζ(3) 5.514. The 2026 work goes much lower: exponent 2 for π, π², log 2 and log 3 has a machine-checked proof, not yet refereed.</li>
           <li>Apéry (1978): an integer combination of 1 and ζ(3) that tends to 0 without vanishing proves ζ(3) irrational, with μ(ζ(3)) ≤ 13.42.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">

@@ -97,7 +97,7 @@ export const DIOPHANTINE_PAGES: LessonInfo[] = [
     title: 'Irrationality Measures',
     shortTitle: 'Irrationality Measures',
     description:
-      'The exponent μ(α) for e, π, log 2 and ζ(3): the records, the 2026 claims, and Apéry’s sequences showing live why ζ(3) is irrational',
+      'The exponent μ(α) for e, π, log 2 and ζ(3): the records, the 2026 results, and Apéry’s sequences showing live why ζ(3) is irrational',
     demoCount: 3,
   },
   {
@@ -121,7 +121,7 @@ export const DIOPHANTINE_PAGES: LessonInfo[] = [
     title: 'Where It Stands',
     shortTitle: 'Where It Stands',
     description:
-      'A dated status board: what is effective and what is not, the best irrationality measures, and the unverified December 2026 announcement of effective Roth, Ridout and subspace theorems',
+      'A dated status board: what is effective and what is not, the best irrationality measures, and the December 2026 Lean proofs of effective Roth, Ridout and subspace theorems, not yet refereed',
     demoCount: 3,
   },
 ];

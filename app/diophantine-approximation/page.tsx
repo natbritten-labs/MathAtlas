@@ -59,13 +59,13 @@ export default function DiophantineApproximationOverview() {
         continued fraction stay bounded. Diophantine approximation asks how close p/q can come to a given α for the size of
         q, and finds that the answer tells you what kind of number α is. It produced the first transcendental numbers,
         the proof that x³ − 2y³ = m has only finitely many solutions, and two Fields Medals, and its central theorem,
-        Roth’s, has a famous flaw: it says the exceptions are finite in number but gives no way to find the last one.
+        Roth’s, was proved with a famous flaw: the proof says the exceptions are finite in number but gives no way to find the last one.
         This module computes it all through{' '}
         <strong>{demoCount(getModule('diophantine-approximation'))} interactive demonstrations</strong>, in exact
         arithmetic with constants to hundreds of certain digits: continued fractions and best approximations, Ford
         circles and the Stern–Brocot tree, the Markov numbers, the exponent race from Liouville to Roth, Thue
         equations solved completely, Baker’s method, lattice reduction, Apéry’s proof for ζ(3), random numbers against
-        the metric theory, Littlewood’s conjecture, and the unverified claims of December 2026.
+        the metric theory, Littlewood’s conjecture, and the Lean proofs of December 2026, checked by computer and not yet refereed.
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}
