@@ -27,7 +27,7 @@ export function primitiveTriples(limit: number): Triple[] {
   return out.sort((s, t) => s.c - t.c || s.a - t.a);
 }
 
-export interface NearMiss {
+interface NearMiss {
   x: number;
   y: number;
   z: number;

@@ -58,7 +58,7 @@ export function CalculatorTrap() {
       <Board className="space-y-4">
         <div className="mx-auto max-w-sm rounded-xl border border-slate-600 bg-slate-800 p-4">
           <p className="text-right text-xs" style={{ color: INK.dim }}>
-            ({text.x || '?'}{e} + {text.y || '?'}{e})^(1/{n})
+            ({text.x || '?'}{e} + {text.y || '?'}{e})<sup>1/{n}</sup>
           </p>
           <p className="mt-1 overflow-hidden rounded bg-emerald-950 px-3 py-2 text-right font-mono text-2xl tabular-nums" style={{ color: r?.fooled ? INK.data : INK.text }}>
             {r ? r.display : '—'}

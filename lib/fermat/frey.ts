@@ -24,7 +24,7 @@ export interface FreyReport {
   normalised: boolean;
 }
 
-export const isNormalised = (A: bigint, B: bigint): boolean => ((A % BigInt(4)) + BigInt(4)) % BigInt(4) === BigInt(3) && B % BigInt(32) === ZERO;
+const isNormalised = (A: bigint, B: bigint): boolean => ((A % BigInt(4)) + BigInt(4)) % BigInt(4) === BigInt(3) && B % BigInt(32) === ZERO;
 
 /** Null when a term is zero, the pair has a common factor, or a term cannot be factored quickly. */
 export function freyReport(A: bigint, B: bigint): FreyReport | null {
@@ -68,7 +68,7 @@ export function normalise(A: bigint, B: bigint): { A: bigint; B: bigint } {
   return { A: flip * a, B: flip * b };
 }
 
-export interface LevelPrime {
+interface LevelPrime {
   prime: bigint;
   /** Exponent of the prime in the minimal discriminant. */
   exponent: number;

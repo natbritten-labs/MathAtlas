@@ -41,7 +41,7 @@ export function curveData(A: Weierstrass): GlobalData | null {
     : null;
 }
 
-export interface FormMatch {
+interface FormMatch {
   form: BankForm;
   /** Good primes compared before the first disagreement, and the prime where it came. */
   agreed: number;

@@ -5,7 +5,7 @@
  */
 export type Formula = { op: 'atom'; name: string } | { op: 'false' } | { op: 'and' | 'imp'; left: Formula; right: Formula };
 
-export const same = (a: Formula, b: Formula): boolean => format(a) === format(b);
+const same = (a: Formula, b: Formula): boolean => format(a) === format(b);
 
 export function format(f: Formula, outer = true): string {
   if (f.op === 'atom') return f.name;
@@ -52,7 +52,7 @@ export function parseFormula(text: string): Formula {
   return f;
 }
 
-export interface CheckedLine {
+interface CheckedLine {
   number: number;
   text: string;
   ok: boolean;

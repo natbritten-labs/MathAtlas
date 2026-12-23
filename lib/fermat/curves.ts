@@ -50,7 +50,7 @@ export function searchPoints(n: number, D: number, H: number): RationalPoint[] {
 }
 
 /** The tangent to x³ + y³ = D at (x, y) meets the curve again here. Null when it only meets it at infinity (x = y). */
-export function tangentPoint({ u, v, w }: RationalPoint): RationalPoint | null {
+function tangentPoint({ u, v, w }: RationalPoint): RationalPoint | null {
   const [a, b] = [u ** BigInt(3), v ** BigInt(3)];
   if (a === b) return null;
   return reduced(u * (a + TWO * b), -v * (TWO * a + b), w * (a - b));

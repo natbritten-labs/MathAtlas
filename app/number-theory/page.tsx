@@ -49,7 +49,11 @@ export default function NumberTheoryOverview() {
         <ModuleLink href="/p-adic-numbers">
           p-adic Numbers
         </ModuleLink>
-        {' '}for the alternative completions of the rationals, and{' '}
+        {' '}for the alternative completions of the rationals,{' '}
+        <ModuleLink href="/fermats-last-theorem">
+          Fermat’s Last Theorem
+        </ModuleLink>
+        {' '}for the most famous equation in the subject, and{' '}
         <Link href="/galois-theory" className="text-purple-600 dark:text-purple-400 hover:underline">
           Galois Theory
         </Link>

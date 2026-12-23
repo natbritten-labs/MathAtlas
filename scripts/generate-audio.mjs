@@ -56,6 +56,15 @@ const MODEL_ID = 'eleven_multilingual_v2';
 // files stay clean — only the TTS input is modified. Add new entries as you
 // discover mispronunciations.
 const PRONUNCIATIONS = [
+  // Fermat's Last Theorem names (checked against every narration: none of these words occurs in another module)
+  ['\\bGermain\\b', 'zhair-MAN'],
+  ['\\bMonsieur Le Blanc\\b', 'muh-SYUH luh BLAHN'],
+  ['\\bFaltings\\b', 'FAHL-tings'],
+  ['\\bTaniyama\\b', 'tah-nee-YAH-mah'],
+  ['\\bShimura\\b', 'shee-MOO-rah'],
+  ['\\bWolfskehl\\b', 'VOLFS-kail'],
+  ['\\bBeal\\b', 'Beel'],
+  ['\\bDarmon\\b', 'dar-MOHN'],
   // Probability names (checked against every narration: none of these words occurs in another module)
   ['\\bBortkiewicz\\b', 'bort-KYEH-vitch'],
   ['\\bLadislaus\\b', 'LAD-iss-lows'],

@@ -22,7 +22,7 @@ function quadDivide(u: Quad, v: Quad, D: number): Quad | null {
 const tidy = (u: Quad): Quad => (u.a < 0 || (u.a === 0 && u.b < 0) ? { a: -u.a || 0, b: -u.b || 0 } : u);
 
 /** Divisors of u up to sign, units and associates of u left out, in order of norm. */
-export function properDivisors(u: Quad, D: number): Quad[] {
+function properDivisors(u: Quad, D: number): Quad[] {
   const n = quadNorm(u, D);
   const out: Quad[] = [];
   for (let b = 0; D * b * b <= n; b++)

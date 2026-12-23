@@ -28,7 +28,7 @@ export function cycMul(u: Cyclotomic, v: Cyclotomic, p: number): Cyclotomic {
 }
 
 /** Replace ζ by ζᵏ. */
-export function conjugate(u: Cyclotomic, k: number, p: number): Cyclotomic {
+function conjugate(u: Cyclotomic, k: number, p: number): Cyclotomic {
   const full: bigint[] = Array.from({ length: p }, () => ZERO);
   u.forEach((c, i) => {
     full[(i * k) % p] += c;

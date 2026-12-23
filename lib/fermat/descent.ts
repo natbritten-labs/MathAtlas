@@ -90,7 +90,7 @@ export interface TriangleFactors {
   squares: number;
 }
 
-export function isSquare(n: number): boolean {
+function isSquare(n: number): boolean {
   const r = Math.round(Math.sqrt(n));
   return n >= 0 && r * r === n;
 }

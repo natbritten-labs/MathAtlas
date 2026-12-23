@@ -63,7 +63,7 @@ export function FermatCurves() {
         </div>
         <DemoCallout tone={n === 2 ? 'amber' : 'emerald'}>
           {n === 2
-            ? `The circle collects ${inner.length} points with denominator up to ${H}, and the gaps between them fill as H grows. Move n to 3.`
+            ? `The circle collects ${inner.length} points with denominator up to ${H}, and the gaps between them fill as the denominators grow. Move n to 3.`
             : `Move one step from the circle and the points are gone. The curve with n = ${n} passes between all the fractions you tried. Fermat’s Last Theorem says that it misses every fraction there is, apart from its two ends.`}
         </DemoCallout>
         <DemoNote>Dividing xⁿ + yⁿ = zⁿ by zⁿ turns a solution in whole numbers into a point with rational coordinates. The search is exact, but it stops at denominator {H}.</DemoNote>

@@ -102,7 +102,7 @@ export function EtaExpander() {
               ? 'Nothing is settled at a prime yet. Multiply in more factors.'
               : `The first ${settledPrimes === 1 ? 'prime is' : `${settledPrimes} primes are`} settled, and there the product already gives the curve’s aₚ. The rest keep changing until enough factors are in.`}
         </DemoCallout>
-        <DemoNote>With q = e^(2πiz), this product is a modular form: moving z by the maps of a certain symmetry group changes it in a simple, prescribed way. The level says which group.</DemoNote>
+        <DemoNote>With q = e<sup>2πiz</sup>, this product is a modular form: moving z by the maps of a certain symmetry group changes it in a simple, prescribed way. The level says which group.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

@@ -23,7 +23,7 @@ export interface CongruenceCount {
   smooth: boolean;
 }
 
-export const genus = (n: number): number => ((n - 1) * (n - 2)) / 2;
+const genus = (n: number): number => ((n - 1) * (n - 2)) / 2;
 
 /** Exact count, by tallying how many x give each n-th power. */
 export function countSolutions(n: number, p: number): CongruenceCount {

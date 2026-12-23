@@ -4,7 +4,7 @@ A computer can do that part, if the proof leaves nothing out. The first demo is 
 
 A checker has a blind spot, though. It knows that the proof proves the statement. It doesn't know whether the statement is what you meant. In the second demo, change positive whole numbers to all integers. Now zero is allowed, and the theorem is false.
 
-Andrew Wiles's proof was published in nineteen ninety-five, and mathematicians have trusted it since. At Imperial College London, Kevin Buzzard has been leading a project to write a proof for the computer, in a language called Lean. In September of twenty twenty-six, the company Anthropic released a complete one, written by its A I system. In December, a proof from Open A I arrived by a different road, through Beal's conjecture. Andrew Sutherland, at M I T, checked both independently. Every check passed.
+Andrew Wiles's proof was published in nineteen ninety-five, and mathematicians have trusted it since. At Imperial College London, Kevin Buzzard has been leading a project to write a proof for the computer, in a language called Lean. In September of twenty twenty-six, the company Anthropic released a complete one, written by its AI system. In December, a proof from OpenAI arrived by a different road, through Beal's conjecture. Andrew Sutherland, at M I T, checked both independently. Every check passed.
 
 The last demo shows what each of these routes depends on. Doubt something, and see what is left.
 

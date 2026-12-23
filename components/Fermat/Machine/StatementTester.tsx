@@ -20,9 +20,9 @@ export function StatementTester() {
     <DemoFrame>
       <Board>
         <p className="py-2 text-center font-serif text-lg leading-relaxed">
-          For all <Ink c={INK.picked}>{label}</Ink> x, y, z and every n ≥ <Ink c={INK.picked}>{minN}</Ink>,
+          If x, y, z are <Ink c={INK.picked}>{label}</Ink> and n ≥ <Ink c={INK.picked}>{minN}</Ink>,
           <br />
-          xⁿ + yⁿ ≠ zⁿ.
+          then x<sup>n</sup> + y<sup>n</sup> ≠ z<sup>n</sup>.
         </p>
         <p className="text-center font-mono text-base" style={{ color: c ? INK.fails : INK.z }}>
           {c ? `${signed(c.x)}${superscript(c.n)} + ${signed(c.y)}${superscript(c.n)} = ${signed(c.z)}${superscript(c.n)}` : 'no counterexample in the search'}

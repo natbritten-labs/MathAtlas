@@ -77,7 +77,7 @@ export function hasRationalThreeLine(A: Weierstrass): boolean {
   return integerRoots([B(1), b2, B(9) * b4, B(27) * b6, B(27) * b8]).length > 0;
 }
 
-export type Route = 'three' | 'switch' | 'outside';
+type Route = 'three' | 'switch' | 'outside';
 
 export interface SwitchReport {
   conductor: bigint;

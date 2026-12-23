@@ -15,8 +15,7 @@ export const UNITS: readonly Eis[] = [eis(1, 0), eis(1, 1), eis(0, 1), eis(-1, 0
 
 export const norm = ({ a, b }: Eis): number => a * a - a * b + b * b;
 export const mul = (u: Eis, v: Eis): Eis => ({ a: u.a * v.a - u.b * v.b, b: u.a * v.b + u.b * v.a - u.b * v.b });
-export const add = (u: Eis, v: Eis): Eis => ({ a: u.a + v.a, b: u.b + v.b });
-export const conj = ({ a, b }: Eis): Eis => ({ a: a - b, b: -b || 0 });
+const conj = ({ a, b }: Eis): Eis => ({ a: a - b, b: -b || 0 });
 export const same = (u: Eis, v: Eis): boolean => u.a === v.a && u.b === v.b;
 
 /** Position in the plane. */
@@ -44,7 +43,7 @@ export function divideExact(u: Eis, v: Eis): Eis | null {
 }
 
 /** How many times λ divides u (u ≠ 0). */
-export function lambdaValuation(u: Eis): number {
+function lambdaValuation(u: Eis): number {
   let k = 0;
   let w = u;
   for (;;) {

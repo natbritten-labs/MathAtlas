@@ -5,7 +5,7 @@ import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider
 import { CURVES, countPoints, discriminant, listPoints, traceOfFrobenius } from '@/lib/langlands/elliptic';
 import { primesUpTo } from '@/lib/langlands/arith';
 import { CellGrid } from '../shared/CellGrid';
-import { Board, Ink, Key } from '../shared/Kit';
+import { Board, Key } from '../shared/Kit';
 import { INK } from '../shared/palette';
 
 const SHOWN = CURVES.filter((c) => ['11a', '14a', '15a', '20a', '32a'].includes(c.label));

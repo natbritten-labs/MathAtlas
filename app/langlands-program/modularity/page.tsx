@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { LanglandsPageLayout } from '@/components/Langlands/LanglandsPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { TwoMachines } from '@/components/Langlands/Modularity/TwoMachines';
 import { FreyCurve } from '@/components/Langlands/Modularity/FreyCurve';
 import { CurveFromForm } from '@/components/Langlands/Modularity/CurveFromForm';
@@ -102,7 +103,8 @@ export default function ModularityPage() {
             2 form whose level has lost every odd prime p for which the power of p in the discriminant is a multiple
             of n. For a Fermat solution with n ≥ 5 prime that is every odd prime, leaving level 2. There are no cusp
             forms of weight 2 and level 2. So modularity of semistable curves implies Fermat’s Last Theorem, and that
-            is what Wiles proved.
+            is what Wiles proved. The whole story, from the margin note on, is in{' '}
+            <ModuleLink href="/fermats-last-theorem">Fermat’s Last Theorem</ModuleLink>.
           </p>
           <p>
             The demo uses Ribet’s theorem as a black box, and it leaves the prime 2 out. For a Fermat solution one can
