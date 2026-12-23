@@ -22,7 +22,7 @@ export default function SingularitiesPage() {
 
       <Part
         title="Three Ways to Fail"
-        intro="Walk round the point on a circle and record the largest and smallest |f| you meet. Then shrink the circle. The two lines on the right tell you which kind of point it is."
+        intro="Walk round the point on a circle and record the largest and smallest |f| you meet. Then shrink the circle. The two lines on the chart tell you which kind of point it is."
         demo={<ThreeKinds />}
         minHeight={920}
       >
@@ -55,7 +55,7 @@ export default function SingularitiesPage() {
 
       <Part
         title="Ask for Any Value"
-        intro="Close to every number is one thing. Picard proved much more: f takes every value exactly, over and over, with at most one exception. Choose a value w on the left and see where it is taken on the right."
+        intro="Close to every number is one thing. Picard proved much more: f takes every value exactly, over and over, with at most one exception. Choose a value w in the first picture and see where it is taken in the second."
         demo={<FindAnyValue />}
         minHeight={1000}
       >

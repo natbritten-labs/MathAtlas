@@ -23,7 +23,7 @@ export default function SeriesPage() {
 
       <Part
         title="A Disc That Grows Until It Meets Trouble"
-        intro="On the left is a function, on the right a Taylor polynomial about c. Raise the degree and the right picture turns into the left one, inside the yellow circle and nowhere else. Then move c."
+        intro="The first picture is a function, the second a Taylor polynomial about c. Raise the degree and the second picture turns into the first, inside the yellow circle and nowhere else. Then move c."
         demo={<GrowTheDisc />}
         minHeight={940}
       >

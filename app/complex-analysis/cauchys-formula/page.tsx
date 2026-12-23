@@ -23,7 +23,7 @@ export default function CauchysFormulaPage() {
 
       <Part
         title="The Edge Determines the Inside"
-        intro="The left picture is the function. The right one is computed only from its values at the white dots. Inside the circle the two agree. Outside, the formula returns 0. Reduce the samples and see how few are enough."
+        intro="The first picture is the function. The second is computed only from its values at the white dots. Inside the circle the two agree. Outside, the formula returns 0. Reduce the samples and see how few are enough."
         demo={<RebuildTheInside />}
         minHeight={940}
       >

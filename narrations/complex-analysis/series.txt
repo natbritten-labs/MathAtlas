@@ -1,6 +1,6 @@
 Near any point, an analytic function behaves like an endless polynomial. How far away can you trust that polynomial? The answer is simple, but you have to look at the plane to see it.
 
-In the first demo, a function is on the left, and a polynomial that imitates it is on the right. Raise the degree. The right picture turns into the left one, but only inside the yellow circle. That circle runs through the nearest place where the function goes wrong. Drag the orange centre, and the circle changes size to keep touching it.
+In the first demo, the first picture is a function, and the second is a polynomial that imitates it. Raise the degree. The second picture turns into the first, but only inside the yellow circle. That circle runs through the nearest place where the function goes wrong. Drag the orange centre, and the circle changes size to keep touching it.
 
 The second demo shows why this matters even on the real line. The blue curve is one over one plus x squared. It is smooth everywhere. Nothing on the graph looks like trouble. And yet its series fails as soon as x is larger than one. Look at the plane beside it. There are poles at i and at minus i, each at a distance of one from the origin. The series cannot get past them, even along a line that never meets them.
 

@@ -23,7 +23,7 @@ export default function ResiduesPage() {
 
       <Part
         title="Keep the Books on a Loop"
-        intro="Draw a loop, as tangled as you like. The left-hand number is the integral, added up along your loop. The right-hand one never looks at the loop’s shape: it counts turns round each singularity and adds residues."
+        intro="Draw a loop, as tangled as you like. The first number is the integral, added up along your loop. The second never looks at the loop’s shape: it counts turns round each singularity and adds residues."
         demo={<LoopBooks />}
         minHeight={1160}
       >

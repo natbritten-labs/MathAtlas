@@ -77,7 +77,7 @@ export function ThreeKinds() {
         }} presets={PRESETS} check={(g) => (g.analytic ? null : 'This demo looks at analytic functions, so no conj, Re, Im, arg or |z|')} />
         {list.length > 1 && <OptionGroup aria-label="Singularity" className="flex-wrap" options={list.map((p, k) => ({ value: k, label: formatComplex(tidyZero(p.z, 1e-6)) }))} value={Math.min(which, list.length - 1)} onValueChange={setWhich} />}
         <LabeledSlider label="zoom in" value={depth} min={0} max={40} displayValue={`window ${formatReal(2 * half, half < 0.05 ? 3 : 2)} wide`} onValueChange={setDepth} />
-        <Legend items={[[INK.bad, 'largest |f| on the circle'], [INK.output, 'smallest'], [INK.white, 'the circle drawn on the left']]} />
+        <Legend items={[[INK.bad, 'largest |f| on the circle'], [INK.output, 'smallest'], [INK.white, 'the circle drawn on the portrait']]} />
         <PortraitKey />
         <DemoCallout>
           {!s

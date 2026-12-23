@@ -24,7 +24,7 @@ export default function FunctionsPage() {
 
       <Part
         title="One Point, One Arrow, One Colour"
-        intro="On the left is the function, on the right the plane its values live in, with a colour for each direction. Drag z and watch the arrow f(z). The colour under z is always the colour the arrow points to."
+        intro="The first picture is the function, the second the plane its values live in, with a colour for each direction. Drag z and watch the arrow f(z). The colour under z is always the colour the arrow points to."
         demo={<ReadAPortrait />}
         minHeight={860}
       >

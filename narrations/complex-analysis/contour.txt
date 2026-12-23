@@ -1,6 +1,6 @@
 On the real line, there is one way to get from a to b. In the plane there are endless ways. So an integral in the plane needs a path.
 
-The first demo shows what it adds up. The path is cut into small steps. Each step is an arrow, and f turns it and stretches it. The blue arrows on the right are the results, laid head to tail. Where they end is the sum, and as the steps get smaller, the sum closes in on the integral, which is the green point.
+The first demo shows what it adds up. The path is cut into small steps. Each step is an arrow, and f turns it and stretches it. The blue arrows in the second picture are the results, laid head to tail. Where they end is the sum, and as the steps get smaller, the sum closes in on the integral, which is the green point.
 
 Now take one particular function, one over z minus p, and go round a closed loop. The second demo works out the answer, and divides it by two pi i. You always get a whole number. It is the number of times your loop goes round p. Move p outside the loop, and the number drops to zero. Draw a loop that goes round twice, and you get two. An integral has turned into a way of counting.
 

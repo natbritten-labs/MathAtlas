@@ -6,4 +6,4 @@ The second demo lets you zoom in. A pole looks the same at every scale. The colo
 
 Casorati and Weierstrass showed how wild this is. However close you stay to the point, the values of the function come as near as you like to any number you name. Then, in eighteen seventy-nine, Émile Picard went much further. The function actually takes every value, infinitely often, with one possible exception.
 
-The last demo lets you test that. Choose a value on the left. On the right, the white dots mark places where the function takes it, inside the yellow disc. Shrink the disc, and there are still more. For e to the power one over z, the one exception is zero, because the exponential is never zero.
+The last demo lets you test that. Choose a value in the first picture. In the second, the white dots mark places where the function takes it, inside the yellow disc. Shrink the disc, and there are still more. For e to the power one over z, the one exception is zero, because the exponential is never zero.

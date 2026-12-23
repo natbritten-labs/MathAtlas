@@ -64,8 +64,8 @@ export function ReadAPortrait() {
             : size < 0.12
               ? 'The arrow has shrunk almost to nothing: you are standing next to a zero. Go round it, and the arrow swings through every direction, which is why all the colours meet there.'
               : size > 40
-                ? `The arrow is ${formatReal(size, 0)} long. Near a pole the picture on the left fades to white.`
-                : `f(z) points ${way}. Find that direction in the right-hand picture and you have the colour of the point under your finger on the left.`}
+                ? `The arrow is ${formatReal(size, 0)} long. Near a pole the first picture fades to white.`
+                : `f(z) points ${way}. Find that direction in the second picture and you have the colour of the point under your finger in the first.`}
         </DemoCallout>
       </DemoControls>
     </DemoFrame>

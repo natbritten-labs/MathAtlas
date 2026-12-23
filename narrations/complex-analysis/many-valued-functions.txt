@@ -1,6 +1,6 @@
 Every number except zero has two square roots. You might hope to choose one of them at each point, and be done with it. It cannot be done without a jump, and the reason is a walk round zero.
 
-In the first demo, start at the white dot, with one square root in hand. That is the blue point on the right. Walk, and let the root change smoothly, never jumping. Go once round zero, and come home. You are back where you began, but the root has changed sign. Go round again, and it comes right. With the logarithm it never does. Each lap adds two pi i. A point like zero, which changes the answer when you go round it, is called a branch point.
+In the first demo, start at the white dot, with one square root in hand. That is the blue point in the second picture. Walk, and let the root change smoothly, never jumping. Go once round zero, and come home. You are back where you began, but the root has changed sign. Go round again, and it comes right. With the logarithm it never does. Each lap adds two pi i. A point like zero, which changes the answer when you go round it, is called a branch point.
 
 One way out is to forbid the walk. Cut the plane along a line from zero, and agree never to cross it. In the second demo, the colours break along that cut. Swing it round. The tear goes wherever you put it, so it says nothing about the square root itself. It was our choice.
 

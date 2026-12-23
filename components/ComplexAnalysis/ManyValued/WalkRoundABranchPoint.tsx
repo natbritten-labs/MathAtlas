@@ -126,7 +126,7 @@ export function WalkRoundABranchPoint() {
           {changed
             ? `${back ? 'You are back where you began, with a different value' : 'You have crossed the line where the colours jump, and the value you carry did not jump with them'}. It differs from the principal one by ${formatComplex(tidyZero(sub(value, principal), 1e-6), 3)}. Both are true values of ${f.text}.`
             : path.length < 40
-              ? 'Take z for a walk. The value on the right moves smoothly, never jumping, whatever the colours underfoot do.'
+              ? 'Take z for a walk. The value in the second picture moves smoothly, never jumping, whatever the colours underfoot do.'
               : 'The value you carry agrees with the principal one here. Now go right round a point where all the colours crowd together.'}
         </DemoCallout>
       </DemoControls>

@@ -99,7 +99,7 @@ export function TurnsOfTheImage() {
               ? `${minus(zeros)} − ${poles < 0 ? `(${minus(poles)})` : poles} = ${minus(turns)}. ${zeros === 0 && poles === 0 ? 'Nothing inside, and the image never gets round 0.' : 'The count needs only the values on the loop: from there you can tell how many zeros are inside without finding one.'}`
               : crowded
                 ? 'The loop goes round a singularity that is not a pole, and the count of zeros minus poles needs every singularity inside to be a pole.'
-                : 'Not every zero and pole inside was found: the search covers |Re z|, |Im z| < 4 and stops at 60 points. The counts on the right are incomplete.'}
+                : 'Not every zero and pole inside was found: the search covers |Re z|, |Im z| < 4 and stops at 60 points. The counts of zeros and poles are incomplete.'}
         </DemoCallout>
         <PortraitKey />
       </DemoControls>
