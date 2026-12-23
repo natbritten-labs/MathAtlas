@@ -1,11 +1,12 @@
 /**
  * What is known about the Riemann hypothesis, as sourced data and as formulas.
  *
- * Everything here was checked against the sources named in each entry on
- * 23 November 2026, three days after the hypothesis was proved by a
- * machine-checked proof. The data records what older methods had reached
- * before the proof, the proof and its certification, and the dated items
- * that come next (a written proof, refereeing, the Clay Institute’s decision).
+ * The data records what older methods had reached before the hypothesis was
+ * proved by a machine-checked proof on 20 November 2026, the proof and its
+ * certification, which other families of L-functions are covered, and the dated
+ * items that come next (refereeing, the Clay Institute’s decision). The older
+ * results were checked against their sources on 23 November 2026; the status
+ * board, the families and the record of claims were read again on AS_OF.
  *
  * Heights are passed as ln t wherever a formula has to work far beyond the
  * range of a double (the two families of zero-free region only change places
@@ -14,8 +15,8 @@
 import { findRoot } from './numerics';
 import { hardyZ, meanZeroSpacing, zeroCountSmooth } from './zeta';
 
-/** The date the facts in this file were checked. */
-export const AS_OF = '23 November 2026';
+/** The date the status board, the families and the record of claims were last checked. */
+export const AS_OF = '23 December 2026';
 
 /** How a statement is known. Every entry in this file carries exactly one of these. */
 export const STATUSES = [
@@ -68,14 +69,31 @@ const SRC = {
   leanStatement: 'https://leanprover-community.github.io/blog/posts/riemann-hypothesis/',
   remark: 'https://alpo.ge/remark.pdf',
   sutherland: 'https://math.mit.edu/~drew/grh/',
+  sutherlandShort: 'https://math.mit.edu/~drew/shortgrh/',
+  sutherlandErh: 'https://math.mit.edu/~drew/erh/',
+  sutherlandAlpoge: 'https://math.mit.edu/~drew/alpoge-anon-claude/',
+  sutherlandBsd: 'https://math.mit.edu/~drew/openai-bsd/',
+  sutherlandTalk: 'https://math.mit.edu/~drew/RHextended.pdf',
   rubinstein: 'https://mrubinst.github.io/grh-lean-verification/',
+  rubinsteinErh: 'https://mrubinst.github.io/openai-erh-lean-check/',
+  rubinsteinGuides: 'https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/',
+  sernau: 'https://github.com/lsernau/grh-lean',
+  liuDirichlet: 'https://arxiv.org/abs/2611.38136',
+  liuFields: 'https://arxiv.org/abs/2612.00545',
+  banks: 'https://arxiv.org/abs/2612.09198',
+  axiom: 'https://github.com/AxiomMath/erh-totally-real',
+  openaiHistory: 'https://github.com/openai/math/blob/main/history.md',
+  openaiErhScope: 'https://github.com/openai/math/blob/main/lean/docs/384.md',
+  openaiErhPaper: 'https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf',
   tao: 'https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/',
   quantaNovember: 'https://www.quantamagazine.org/update/169569/',
+  quantaDecember: 'https://www.quantamagazine.org/the-year-mathematics-changed-forever-20261223/',
   quantaOctober: 'https://www.quantamagazine.org/ai-proved-the-quasi-riemann-hypothesis-what-happens-now-20261019/',
   sciAm: 'https://www.scientificamerican.com/article/anthropic-mathematician-claims-to-prove-riemann-hypothesis-most-famous-problem-in-all-of-math/',
   clayProblems: 'https://www.claymath.org/millennium-problems/',
   clayRules: 'https://www.claymath.org/wp-content/uploads/2022/03/millennium_prize_rules_0.pdf',
-  clayNews: 'https://www.claymath.org/news/',
+  clayProblem: 'https://www.claymath.org/millennium/riemann-hypothesis/',
+  clayUpdate: 'https://www.claymath.org/news/millennium-prize-problems-update-2/',
   bombieri: 'https://www.claymath.org/wp-content/uploads/2022/05/riemann.pdf',
   conrey: 'https://www.ams.org/notices/200303/fea-conrey-web.pdf',
   wikipedia: 'https://en.wikipedia.org/wiki/Riemann_hypothesis',
@@ -620,7 +638,7 @@ export const PROPORTION_TIMELINE: ProportionResult[] = [
     proportion: 0.6725,
     headline: 'more than two thirds (67.25%), all of them simple',
     method: 'No mollifier. Montgomery’s 1973 argument from the pair correlation of zeros, which had assumed the hypothesis, made unconditional by an inequality for a finite piece of Weil’s Hermitian form.',
-    text: 'More than 67.25% of the zeros are simple and on the critical line. Announced by Anthropic on 10 August 2026 as found by an unreleased version of Claude; written up by Alpöge and Furman (arXiv, 13 August), formalised in Lean 4, and reproved by Lamzouri in September. Both papers were preprints on 23 November 2026.',
+    text: 'More than 67.25% of the zeros are simple and on the critical line. Announced by Anthropic on 10 August 2026 as found by an unreleased version of Claude; written up by Alpöge and Furman (arXiv, 13 August), formalised in Lean 4, and reproved by Lamzouri in September. Both papers were preprints on 23 December 2026.',
     sources: [SRC.alpogeFurman, SRC.lamzouri, SRC.anthropicZeta],
   },
 ];
@@ -828,10 +846,10 @@ export const PROOF_BOARD: BoardRow[] = [
     question: 'What checked it?',
     answer: 'yes',
     verdict: 'Lean’s kernel and several independent checkers',
-    date: '2026-11-23',
+    date: '2026-11-27',
     basis: 'primary',
-    text: 'The Lean FRO and the Mathlib Initiative reported on 21 November that the exported proof passes Lean’s kernel, the checkers con-leche and con-ron, and several independent checkers written in other languages, and that dozens of people had rebuilt the library with identical results. Independent re-runs by Andrew Sutherland and by Michael Rubinstein add the checkers nanoda and lean4lean, and find that the theorems use only Lean’s three standard axioms. One comparator run with a newer Lean version was still in progress on Sutherland’s page on 23 November.',
-    sources: [SRC.leanStatement, SRC.sutherland, SRC.rubinstein],
+    text: 'The Lean FRO and the Mathlib Initiative reported on 21 November that the exported proof passes Lean’s kernel, the checkers con-leche and con-ron, and several independent checkers written in other languages, and that dozens of people had rebuilt the library with identical results. Independent re-runs by Andrew Sutherland and by Michael Rubinstein add the checkers nanoda and lean4lean, and find that the theorems use only Lean’s three standard axioms. Every check on Sutherland’s page had finished by 27 November. A shorter Lean proof of the same theorems, released on 25 November by Luke Sernau with colleagues at Anthropic and Claude, passed the same kinds of check. A machine check is not a referee’s report: see the rows below.',
+    sources: [SRC.leanStatement, SRC.sutherland, SRC.rubinstein, SRC.sutherlandShort],
   },
   {
     id: 'statement',
@@ -848,45 +866,45 @@ export const PROOF_BOARD: BoardRow[] = [
     id: 'human-readable',
     group: 'next',
     question: 'Has a human-readable proof been published?',
-    answer: 'not-yet',
-    verdict: 'A four-page note so far; the full account is to be written',
-    date: '2026-11-20',
+    answer: 'partly',
+    verdict: 'Written accounts by others, none of them refereed; Alpöge’s own is still to come',
+    date: '2026-12-11',
     basis: 'primary',
-    text: 'Alpöge chose to “only present Lean”. The accompanying note sketches a timeline of ideas, calls the argument “incredibly long at the moment”, expects it to be greatly simplified, and says they intend “to write it properly”.',
-    sources: [SRC.remark, SRC.tao],
+    text: 'Alpöge released Lean code and a four-page note that says they intend “to write it properly”. Others have written the argument out. Baiying Liu’s 698-page preprint of 27 November offers “a complete written account” for Dirichlet L-functions that does not refer to the Lean code. William Banks’s preprint explains how the proof is organised. Michael Rubinstein keeps an outline and a longer guide, both works in progress that state which steps they leave to the Lean proof. OpenAI’s 145-page paper of 12 December proves the hypothesis for ζ again by a different method, as one case of a wider theorem.',
+    sources: [SRC.remark, SRC.liuDirichlet, SRC.banks, SRC.rubinsteinGuides, SRC.openaiErhPaper],
   },
   {
     id: 'refereed',
     group: 'next',
     question: 'Has it been refereed?',
     answer: 'not-yet',
-    verdict: 'No submission to a journal reported',
-    date: '2026-11-23',
+    verdict: 'No refereed paper found',
+    date: '2026-12-23',
     basis: 'secondary',
-    text: 'On 23 November 2026 the release was three days old. No source reports a paper submitted to a journal: refereeing needs a text written for readers, and that comes first. The correctness of the proof does not wait on it, since the check was made by Lean’s kernel.',
-    sources: [SRC.quantaNovember, SRC.sciAm],
+    text: 'On 23 December 2026 a search found no refereed paper on the proof, and no report of one submitted to a journal. The readme of the shorter Lean version says that it has passed machine checks only and that “no mathematician has read it through”. The kernel’s verdict that the formal statement is proved does not wait on a referee; the community’s understanding of the argument does.',
+    sources: [SRC.sernau, SRC.sutherlandTalk, SRC.quantaDecember],
   },
   {
     id: 'clay',
     group: 'next',
     question: 'Has the Clay Mathematics Institute ruled on the prize?',
     answer: 'not-yet',
-    verdict: 'No ruling; its rules set a wait of at least two years',
-    date: '2026-11-23',
+    verdict: 'A statement but no ruling; its rules set a wait of at least two years',
+    date: '2026-12-23',
     basis: 'primary',
-    text: 'On 23 November 2026 the Institute listed the Riemann hypothesis among its active problems and had published no statement about the proof. Its rules require publication in a refereed outlet, at least two years after that, and general acceptance by mathematicians; the Institute takes no direct submissions and no requests to recognise a solution.',
-    sources: [SRC.clayProblems, SRC.clayRules, SRC.clayNews],
+    text: 'In a statement dated 23 December 2026 the Institute calls the announcement “a moment of enormous historic significance” and says the journey to “the required state of rigorous human understanding will undoubtedly be arduous”. It does not rule on the prize, and still lists the problem as active. Its rules require publication in a qualifying outlet, at least two years after that, and general acceptance by mathematicians; the statement says that the principles behind the rules “remain valid”.',
+    sources: [SRC.clayUpdate, SRC.clayProblem, SRC.clayRules],
   },
   {
     id: 'generalised',
     group: 'next',
-    question: 'Does it cover the generalised hypothesis?',
+    question: 'Is the generalised hypothesis proved too?',
     answer: 'partly',
-    verdict: 'Dirichlet L-functions are in the library; the certificate names only ζ',
-    date: '2026-11-23',
+    verdict: 'For Dirichlet, Dedekind, finite-order Hecke and Artin L-functions, and elliptic curves over ℚ; open in general',
+    date: '2026-12-20',
     basis: 'primary',
-    text: 'The joint statement certifies the Riemann hypothesis for ζ. The same library also contains theorems placing every zero in the strip on the line for every Dirichlet L-function, which Sutherland’s and Rubinstein’s independent checks report as passing the same kernels. Alpöge’s note claims the “Generalized Riemann Hypothesis” and expects the extended one to follow. Nothing released covers Dedekind zeta functions or automorphic L-functions in general.',
-    sources: [SRC.sutherland, SRC.rubinstein, SRC.remark, SRC.leanStatement],
+    text: 'It depends on the family. The library of 20 November also proves the hypothesis for every Dirichlet L-function, and Sutherland’s and Rubinstein’s checks cover those theorems together with the one for ζ; the joint statement of the Lean FRO and the Mathlib Initiative names only ζ. On 12 December OpenAI released a Lean proof for the Dedekind zeta function of every number field and for finite-order Hecke and Artin L-functions. A Lean proof of the Dedekind case by Alpöge and an unnamed colleague, working with Claude, followed a separate route and has passed the same kinds of check. On 19 December OpenAI added elliptic curves over ℚ. None of this has been refereed. For automorphic L-functions in general the hypothesis is open.',
+    sources: [SRC.sutherland, SRC.rubinstein, SRC.leanStatement, SRC.sutherlandErh, SRC.rubinsteinErh, SRC.sutherlandAlpoge, SRC.sutherlandBsd],
   },
   {
     id: 'ai-role',
@@ -896,19 +914,94 @@ export const PROOF_BOARD: BoardRow[] = [
     verdict: 'Known only from Alpöge’s own account',
     date: '2026-11-20',
     basis: 'primary',
-    text: 'Alpöge writes that they guided the work to the right setting and that Claude then “far outpaced” them, and that the two formalised the argument together. Which model, how it was used and how much was autonomous have not been documented; Quanta reported on 20 November that Anthropic had made no official announcement.',
+    text: 'Alpöge writes that they guided the work to the right setting and that Claude then “far outpaced” them, and that the two formalised the argument together. Which model, how it was used and how much was autonomous have not been documented; Quanta reported on 20 November that Anthropic had made no official announcement, and a search on 23 December found no fuller account.',
     sources: [SRC.remark, SRC.quantaNovember],
   },
   {
     id: 'idea',
     group: 'next',
     question: 'Is the key idea understood?',
-    answer: 'not-yet',
-    verdict: 'A sketch exists; experts say digesting it will take time',
-    date: '2026-11-20',
-    basis: 'primary',
-    text: 'The note calls the argument “a descendant of Stepanov’s” proof for function fields, with chains of theta lifts playing the part that multiplicity plays there. Terence Tao’s first impression was that it “appears to use the full power of modern developments on the Langlands program and arithmetic geometry”. Nobody outside has yet explained why it works.',
-    sources: [SRC.remark, SRC.tao],
+    answer: 'partly',
+    verdict: 'Its organisation has been described; mathematicians are still working through it',
+    date: '2026-12-23',
+    basis: 'secondary',
+    text: 'The note calls the argument “a descendant of Stepanov’s” proof for function fields, with chains of theta lifts playing the part that multiplicity plays there. Terence Tao’s first impression was that it “appears to use the full power of modern developments on the Langlands program and arithmetic geometry”. Since then Banks and Rubinstein have described how the argument is organised and where the primes enter. On 23 December Quanta called it “a proof that mathematicians are still struggling to understand”.',
+    sources: [SRC.remark, SRC.tao, SRC.banks, SRC.rubinsteinGuides, SRC.quantaDecember],
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Which families of L-functions are covered                           */
+/* ------------------------------------------------------------------ */
+
+/** One family of L-functions and how the hypothesis stands for it on AS_OF. */
+export interface FamilyStatus {
+  id: string;
+  name: string;
+  status: Extract<Status, 'formally-verified' | 'claimed' | 'conjectured'>;
+  /** The day the proof or claim was released (ISO), or null where there is none. */
+  released: string | null;
+  /** Exactly what has been proved, by whom, and who re-checked it. */
+  text: string;
+  sources: string[];
+}
+
+export const FAMILIES: FamilyStatus[] = [
+  {
+    id: 'zeta',
+    name: 'The Riemann zeta function',
+    status: 'formally-verified',
+    released: '2026-11-20',
+    text: 'Levent Alpöge, working with Claude. Certified by the Lean FRO and the Mathlib Initiative on 21 November, and re-checked by Andrew Sutherland and Michael Rubinstein.',
+    sources: [SRC.leanStatement, SRC.sutherland, SRC.rubinstein],
+  },
+  {
+    id: 'dirichlet',
+    name: 'Dirichlet L-functions, for every modulus and every character',
+    status: 'formally-verified',
+    released: '2026-11-20',
+    text: 'In the same library as the proof for ζ, and covered by the same checks of Sutherland and Rubinstein. The joint statement of 21 November does not mention them. OpenAI’s proof of 12 December covers the primitive characters by a different method.',
+    sources: [SRC.sutherland, SRC.rubinstein, SRC.sutherlandErh],
+  },
+  {
+    id: 'dedekind',
+    name: 'Dedekind zeta functions of all number fields',
+    status: 'formally-verified',
+    released: '2026-12-12',
+    text: 'OpenAI, with a paper and a Lean proof that Sutherland and Rubinstein re-checked. Alpöge and an unnamed colleague, working with Claude, have a separate Lean proof, announced on 7 December and re-checked by Sutherland. Totally real and CM fields came first, at the end of November, in a Lean proof by Axiom that takes three published theorems as axioms and in a preprint by Baiying Liu.',
+    sources: [SRC.sutherlandErh, SRC.rubinsteinErh, SRC.sutherlandAlpoge, SRC.axiom, SRC.liuFields],
+  },
+  {
+    id: 'hecke-artin',
+    name: 'Finite-order Hecke L-functions and Artin L-functions',
+    status: 'formally-verified',
+    released: '2026-12-12',
+    text: 'In the same OpenAI release and the same checks. All zeros in the open strip are on the line, and so are any poles of an Artin L-function. That Artin L-functions of non-trivial irreducible representations have no poles at all is Artin’s conjecture, which has a Lean proof by Alpöge and the same colleague.',
+    sources: [SRC.openaiErhScope, SRC.sutherlandErh, SRC.sutherlandAlpoge],
+  },
+  {
+    id: 'elliptic',
+    name: 'L-functions of elliptic curves over ℚ',
+    status: 'formally-verified',
+    released: '2026-12-19',
+    text: 'Proved in Lean by OpenAI inside its proof of the rank part of the Birch and Swinnerton-Dyer conjecture, and re-checked by Sutherland. In the usual normalisation the critical line for these is real part 1.',
+    sources: [SRC.sutherlandBsd, SRC.openaiHistory],
+  },
+  {
+    id: 'symmetric-powers',
+    name: 'Symmetric powers of elliptic curves over ℚ',
+    status: 'claimed',
+    released: '2026-12-19',
+    text: 'Claimed in a paper by OpenAI. This part has no Lean proof.',
+    sources: [SRC.openaiHistory, SRC.sutherlandBsd],
+  },
+  {
+    id: 'automorphic',
+    name: 'Automorphic L-functions in general',
+    status: 'conjectured',
+    released: null,
+    text: 'The grand Riemann hypothesis. It is open: the proofs above reach only the families they name.',
+    sources: ['https://en.wikipedia.org/wiki/Grand_Riemann_hypothesis', SRC.sutherland],
   },
 ];
 
@@ -1021,12 +1114,12 @@ export const NOT_PROVIDED: { id: string; title: string; text: string }[] = [
   {
     id: 'economy',
     title: 'The right proof',
-    text: 'Nothing says seventeen million lines are needed. Alpöge expects the argument to be “massively simplified”.',
+    text: 'A check does not say whether there is a simpler way. The first version had about seventeen million lines; five days later Sernau and colleagues at Anthropic, with Claude, had proved the same theorems in about 76,000.',
   },
   {
     id: 'recognition',
     title: 'Acceptance',
-    text: 'Refereeing, publication and the Clay Institute’s rules are about a text people can read. They follow the written proof.',
+    text: 'Refereeing, publication and the Clay Institute’s rules are about a text people can read. They follow a written proof, and human understanding of it.',
   },
 ];
 
@@ -1227,8 +1320,8 @@ export const CLAIMS: Entry[] = [
     year: 2026,
     people: 'Alessandro Masullo',
     status: 'claimed',
-    text: 'On 20 November, the day of the Lean release, Ravi Vakil made public a 940-page manuscript by Masullo proposing a proof of the generalised hypothesis written entirely by hand. Quanta reported that it had not been assessed and that an earlier attempt by the same author had not held up.',
-    sources: [SRC.quantaNovember],
+    text: 'On 20 November, the day of the Lean release, Ravi Vakil made public a 940-page manuscript by Masullo proposing a proof of the generalised hypothesis written entirely by hand. Quanta reported that it had not been assessed and that an earlier attempt by the same author had not held up. A volunteer project putting it into Lean keeps a public list of errors and gaps, with corrections, and Masullo posted a revised draft on 14 December.',
+    sources: [SRC.quantaNovember, 'https://sites.google.com/view/tmotp/papers', 'https://github.com/mccorvie/riemann-masullo/blob/main/ERRATA.md'],
   },
   {
     id: 'alpoge-2026',
@@ -1237,6 +1330,14 @@ export const CLAIMS: Entry[] = [
     status: 'formally-verified',
     text: 'The proof. Released in Lean on 20 November and certified by the Lean FRO and the Mathlib Initiative the next day. It is the first entry in this record whose correctness does not rest on a referee reading it.',
     sources: [SRC.leanStatement, SRC.remark, SRC.sutherland],
+  },
+  {
+    id: 'openai-extended-2026',
+    year: 2026,
+    people: 'OpenAI',
+    status: 'formally-verified',
+    text: 'A second proof, by a different method, modelled on Stepanov’s proof for curves and built on a tensor, an array of numbers with several indices. Released on 12 December as a 145-page paper with a Lean proof, it covers the Dedekind zeta function of every number field, and ζ is the case of the rational numbers. Sutherland and Rubinstein each re-checked the Lean proof.',
+    sources: [SRC.openaiErhPaper, SRC.sutherlandErh, SRC.rubinsteinErh],
   },
 ];
 

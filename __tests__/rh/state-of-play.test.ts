@@ -9,6 +9,7 @@ import {
   CLAIMS,
   DENSITY_HYPOTHESIS,
   DENSITY_RESULTS,
+  FAMILIES,
   FLAVOURS,
   LINDELOF_EXPONENTS,
   NEWMAN_BOUNDS,
@@ -123,6 +124,13 @@ describe('data integrity', () => {
   });
 });
 
+/** An ISO date from the release week up to the day the facts were last checked. */
+function expectDatedByAsOf(iso: string, id: string) {
+  expect(iso, id).toMatch(/^2026-1[12]-\d\d$/);
+  const asOf = new Date(`${AS_OF} UTC`).toISOString().slice(0, 10);
+  expect(iso >= '2026-11-16' && iso <= asOf, `${id}: ${iso}`).toBe(true);
+}
+
 describe('the 2026 proof: status board', () => {
   it('every row has a question, a dated answer from the fixed set and an https source', () => {
     expect(PROOF_BOARD.length).toBeGreaterThanOrEqual(8);
@@ -130,7 +138,7 @@ describe('the 2026 proof: status board', () => {
     for (const row of PROOF_BOARD) {
       expect(row.question.endsWith('?'), row.id).toBe(true);
       expect(BOARD_ANSWERS, row.id).toContain(row.answer);
-      expect(row.date, row.id).toMatch(/^2026-11-(1[6-9]|2[0-3])$/);
+      expectDatedByAsOf(row.date, row.id);
       expect(['primary', 'secondary']).toContain(row.basis);
       expect(row.text.length, row.id).toBeGreaterThan(40);
       expect(row.verdict.length, row.id).toBeGreaterThan(5);
@@ -141,27 +149,55 @@ describe('the 2026 proof: status board', () => {
 
   it('records what has and has not happened as of the stated date', () => {
     const answer = (id: string) => PROOF_BOARD.find((r) => r.id === id)?.answer;
-    expect(AS_OF).toBe('23 November 2026');
+    expect(AS_OF).toBe('23 December 2026');
     expect(answer('formal-proof')).toBe('yes');
     expect(answer('machine-checked')).toBe('yes');
     expect(answer('statement')).toBe('yes');
     // What happens next: dated, and no doubt about the theorem.
-    expect(answer('human-readable')).toBe('not-yet');
+    expect(answer('human-readable')).toBe('partly');
     expect(answer('refereed')).toBe('not-yet');
     expect(answer('clay')).toBe('not-yet');
     expect(PROOF_BOARD.filter((r) => r.group === 'settled').map((r) => r.id)).toEqual(['formal-proof', 'machine-checked', 'statement']);
     expect(PROOF_BOARD.filter((r) => r.group === 'settled').every((r) => r.answer === 'yes')).toBe(true);
     expect(PROOF_BOARD[0].question).toBe('Is the Riemann hypothesis proved?');
     expect(answer('generalised')).toBe('partly');
-    expect(answer('idea')).toBe('not-yet');
+    expect(answer('idea')).toBe('partly');
   });
 
-  it('the claims record ends with the proof and keeps the earlier claims', () => {
+  it('lists each family of L-functions with a dated, sourced status', () => {
+    expect(new Set(FAMILIES.map((f) => f.id)).size).toBe(FAMILIES.length);
+    for (const family of FAMILIES) {
+      expect(family.text.length, family.id).toBeGreaterThan(30);
+      expect(family.sources.length, family.id).toBeGreaterThan(0);
+      for (const source of family.sources) expect(source, family.id).toMatch(/^https:\/\//);
+      // A proof or a claim has a release date; an open statement has none.
+      if (family.status === 'conjectured') expect(family.released, family.id).toBeNull();
+      else expectDatedByAsOf(family.released ?? '', family.id);
+    }
+    const status = Object.fromEntries(FAMILIES.map((f) => [f.id, f.status]));
+    expect(status).toEqual({
+      zeta: 'formally-verified',
+      dirichlet: 'formally-verified',
+      dedekind: 'formally-verified',
+      'hecke-artin': 'formally-verified',
+      elliptic: 'formally-verified',
+      'symmetric-powers': 'claimed',
+      automorphic: 'conjectured',
+    });
+  });
+
+  it('says that the generalised proofs are not refereed and that the general case is open', () => {
+    const row = PROOF_BOARD.find((r) => r.id === 'generalised');
+    expect(row?.text).toContain('None of this has been refereed');
+    expect(row?.text).toContain('names only ζ');
+    expect(row?.verdict).toContain('open in general');
+  });
+
+  it('the claims record ends with the 2026 proofs and keeps the earlier claims', () => {
     const ids = CLAIMS.map((c) => c.id);
     for (const id of ['stieltjes-1885', 'rademacher-1945', 'de-branges', 'atiyah-2018']) expect(ids).toContain(id);
-    const last = CLAIMS[CLAIMS.length - 1];
-    expect(last.status).toBe('formally-verified');
-    expect(STATUS_LABEL[last.status]).toBe('proved (machine-checked)');
+    expect(CLAIMS.slice(-2).map((c) => c.id)).toEqual(['alpoge-2026', 'openai-extended-2026']);
+    for (const claim of CLAIMS.slice(-2)) expect(STATUS_LABEL[claim.status]).toBe('proved (machine-checked)');
     // The two other 2026 entries keep the status their sources support.
     expect(CLAIMS.filter((c) => c.status === 'claimed').map((c) => c.id)).toEqual(['openai-quasi-2026', 'masullo-2026']);
   });
