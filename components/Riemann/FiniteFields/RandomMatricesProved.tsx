@@ -371,8 +371,8 @@ export function RandomMatricesProved() {
           <table className="w-full min-w-[640px] text-left text-xs">
             <caption className="mb-1 text-left text-muted-foreground">
               What the proof uses, and what was missing for a century over the integers. The right-hand column is the
-              picture as it stood until the hypothesis for ζ was proved in November 2026; how that proof supplies these
-              ingredients has not yet been set out for human readers (See also:{' '}
+              picture as it stood until the hypothesis for ζ was proved in November 2026; this table
+              does not try to say how that proof supplies these ingredients (See also:{' '}
               <Link href="/riemann-hypothesis/the-state-of-play" className={LINK}>
                 What Is Actually Known
               </Link>

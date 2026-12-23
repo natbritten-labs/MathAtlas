@@ -1628,7 +1628,7 @@ export const MATH_MODULES = [
       'Turing\u2019s method: how the hypothesis was checked up to a chosen height before the proof',
       'Equivalent forms tested on Möbius sums, Farey fractions and divisor sums',
       'Curves over finite fields, where the hypothesis was proved first',
-      'What the 2026 machine-checked proof settles, and what it leaves',
+      'What the machine-checked proofs of 2026 settle, for zeta and its relatives, and what they leave open',
     ],
     pages: RIEMANN_PAGES,
   },

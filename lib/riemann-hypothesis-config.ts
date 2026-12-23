@@ -111,7 +111,7 @@ export const RIEMANN_PAGES: RiemannPageInfo[] = [
     title: 'A Family of Zeta Functions',
     shortTitle: 'L-Functions',
     description:
-      'Zeta has relatives, each with its own zeros and its own hypothesis, which the certified proof for zeta does not cover. Race primes against one another, find the zeros that referee the race, and meet an impostor whose zeros wander off the line',
+      'Zeta has relatives, each with its own zeros and its own hypothesis, proved for some of them and open in general. Race primes against one another, find the zeros that referee the race, and meet an impostor whose zeros wander off the line',
     demoCount: 3,
   },
   {

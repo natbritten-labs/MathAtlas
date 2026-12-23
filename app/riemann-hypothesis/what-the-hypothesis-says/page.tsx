@@ -167,15 +167,16 @@ export default function WhatTheHypothesisSaysPage() {
           <p>
             Hundreds of published theorems were written conditional on the Riemann hypothesis or on its
             generalisation. Those that need only the hypothesis for ζ, such as Schoenfeld’s bounds and Cramér’s
-            bound on gaps, became theorems in November 2026. Those that need the generalisation did not. The
-            generalised Riemann hypothesis makes the same claim, real part ½ for every zero in the critical strip,
+            bound on gaps, became theorems in November 2026. For the others it depends on which
+            generalisation they need. The generalised Riemann hypothesis makes the same claim, real part ½ for every zero in the critical strip,
             about each Dirichlet L-function: the relatives of ζ that sort the primes by their remainders on division
             by a fixed number. Miller’s and Bach’s results on primality testing need it because the question “does a
             small witness exist?” is a question about how evenly residues are spread, and that is governed by the
-            zeros of those L-functions. The proof certified in November 2026 is of the hypothesis for ζ. Independent
-            checkers report that the same Lean library also contains the generalised hypothesis for Dirichlet
-            L-functions, but that was not part of the certification, so this page keeps Miller’s and Bach’s results
-            conditional. See also:{' '}
+            zeros of those L-functions. The Lean library of November 2026 proves the hypothesis for every Dirichlet
+            L-function too, so these results are now theorems as well. (The joint statement of the Lean FRO and the
+            Mathlib Initiative names only ζ; the independent re-checks cover both.) Results that need the hypothesis for
+            Dedekind zeta functions, such as Hooley’s on primitive roots, rest on Lean proofs of December 2026. Those
+            that need it for automorphic L-functions in general are still conditional. See also:{' '}
             <Link href="/riemann-hypothesis/the-family" className={LINK}>
               A Family of Zeta Functions
             </Link>
@@ -186,8 +187,9 @@ export default function WhatTheHypothesisSaysPage() {
             about primes are, underneath, facts about zeros. It also marks out a target. The ternary Goldbach problem
             was first reached conditionally, by Hardy and Littlewood in 1923, for all large odd numbers; Vinogradov
             removed the hypothesis in 1937, and Harald Helfgott completed the proof for every odd number above 5 in
-            2013. Primality testing went the same way: Miller’s deterministic test of 1976 depends on the generalised
-            hypothesis, and Agrawal, Kayal and Saxena found an unconditional one in 2002 by a different route.
+            2013. Primality testing went the same way: Miller’s deterministic test of 1976 depended on the generalised
+            hypothesis, and Agrawal, Kayal and Saxena found an unconditional one in 2002 by a different route, 24 years
+            before Miller’s assumption was proved.
           </p>
           <p>
             The gaps tell a more sobering story. The hypothesis gives gaps of size at most about √p ln p, which is
@@ -218,9 +220,9 @@ export default function WhatTheHypothesisSaysPage() {
             computing primes could never have decided the matter.
           </li>
           <li>
-            Theorems that were conditional on it, such as Cramér’s bound on prime gaps, are now theorems outright;
-            those that need the generalised hypothesis, such as Miller’s deterministic primality test, remain
-            conditional.
+            Theorems that were conditional on it, such as Cramér’s bound on prime gaps, are now theorems outright.
+            So are those that needed it for Dirichlet L-functions, such as Miller’s deterministic primality test. Those
+            that need it for every automorphic L-function remain conditional.
           </li>
         </ul>
       </SummaryCard>
