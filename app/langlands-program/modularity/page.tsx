@@ -115,7 +115,8 @@ export default function ModularityPage() {
           <p>
             The ratio in the gauge is a version of <em>Szpiro’s ratio</em>, log |Δ| divided by the log of the
             conductor. Szpiro’s conjecture says this ratio is bounded over all elliptic curves over the rationals. It
-            is closely related to the abc conjecture, and it is open. Fermat’s Last Theorem did not need it: the
+            is closely related to the abc conjecture. Both have had Lean proofs since December 2026, checked by computer and not
+            yet refereed. Fermat’s Last Theorem did not need it: the
             argument above rules the Frey curve out by other means.
           </p>
         </DeepDive>

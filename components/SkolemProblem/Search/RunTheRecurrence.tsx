@@ -130,7 +130,7 @@ function RunCallout({ allZero, zeros, computed, truncated }: { allZero: boolean;
     return (
       <DemoCallout tone="violet">
         {plural(zeros.length, 'zero')}, the last at n = {lastZero}, and then nothing for {quiet} terms.{cut} It looks finished. Proving that it is finished is
-        the Skolem problem, and for a recurrence of order 5 or more nobody knows how to do it in general.
+        the Skolem problem, and no published method does it for every recurrence of order 5 or more.
       </DemoCallout>
     );
   }

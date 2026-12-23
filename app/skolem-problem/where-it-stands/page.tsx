@@ -13,7 +13,7 @@ import { SKOLEM_POSITIVITY_PARTS } from '@/lib/skolem/status';
 export const metadata: Metadata = {
   title: 'Where It Stands | The Skolem Problem | MathAtlas',
   description:
-    'A status board dated 9 December 2026: what is decidable, what is proved, what holds under a conjecture and what is open, the unverified Lean statements of 7 December claiming decidability at every order, read with numbers in them, and a timeline from 1934.',
+    'A status board dated 23 December 2026: what is decidable, what is proved, what holds under a conjecture and what is open, the Lean proof of decidability at every order, checked independently and not yet refereed, read with numbers in it, and a timeline from 1934.',
 };
 
 const LINK = 'text-module hover:underline';
@@ -23,12 +23,12 @@ export default function WhereItStandsPage() {
     <SkolemProblemPageLayout slug="where-it-stands">
       <PageHeader title="Where It Stands" theme="amber">
         <p>
-          The Skolem problem is decidable up to order 4 and open from order 5. Around that line sit theorems that count zeros without locating them, decision
-          procedures for positivity and for matrix orbits, and algorithms that work if one conjecture or another is true. On 7 December 2026 a set of Lean
-          statements claimed much more: decidability at every order, with an explicit bound. This lesson sets out what was known, what was claimed, and what the
-          claim would mean.
+          The published theorems decide the Skolem problem up to order 4 and no further. In December 2026 a proof written in Lean, where a computer checks every
+          step, covered every order, with an explicit bound. An independent check confirmed that Lean accepts it; mathematicians have not yet refereed it. Around that line sit theorems that count zeros without locating them, decision
+          procedures for positivity and for matrix orbits, and algorithms that work if one conjecture or another is true. This
+          lesson sets out what was known, what is new, and what the new bound does and does not give you.
         </p>
-        <p className="mt-2 text-sm font-medium">Everything here is dated 9 December 2026 and sourced.</p>
+        <p className="mt-2 text-sm font-medium">Everything here is dated 23 December 2026 and sourced.</p>
       </PageHeader>
 
       <section className="space-y-4">
@@ -37,7 +37,7 @@ export default function WhereItStandsPage() {
           theme="amber"
           description={
             <p>
-              The main results about the Skolem problem and its relatives, each marked decidable, proved, conditional, open or claimed. Open a card for the detail
+              The main results about the Skolem problem and its relatives, each marked decidable, proved, conditional, open or proved in Lean and not yet refereed. Open a card for the detail
               and the lesson that covers it.
             </p>
           }
@@ -53,7 +53,7 @@ export default function WhereItStandsPage() {
             <Link href="/skolem-problem/orders-up-to-four" className={LINK}>
               Orders Up to Four
             </Link>
-            . The Skolem–Mahler–Lech theorem, by contrast, is ineffective: it proves the zeros off the progressions are finite without bounding them, the same
+            . The Skolem–Mahler–Lech theorem, by contrast, has an ineffective classical proof: it shows the zeros off the progressions are finite without bounding them, the same
             defect that afflicts Roth’s theorem; see{' '}
             <Link href="/diophantine-approximation/ineffectivity" className={LINK}>
               Ineffectivity
@@ -74,11 +74,11 @@ export default function WhereItStandsPage() {
 
       <section className="mt-12 space-y-4">
         <SectionHeader
-          title="Reading the Claim"
+          title="Reading the Statement"
           theme="amber"
           description={
             <p>
-              The statement of 7 December, with numbers in it. Choose a recurrence; its order N and size M go into the claimed bound, which is set beside a live
+              The new theorem, with numbers in it. Choose a recurrence; its order N and size M go into the bound, which is set beside a live
               search on a scale where each step is one more exponential.
             </p>
           }
@@ -88,10 +88,14 @@ export default function WhereItStandsPage() {
         </ClientOnly>
         <DeepDive title="The two files, in plain words" accentColor="amber">
           <p>
-            On 7 December 2026 Levent Alpöge (Anthropic) announced results made with Claude. The public material is an archive of Lean files at alpo.ge,{' '}
+            On 7 December 2026 Levent Alpöge (Anthropic) announced results proved with a colleague, not yet named, and with Claude. The first release was an archive of Lean files at alpo.ge,{' '}
             <code>statements_only.tar.gz</code> (SHA-256 8320c39d…636796, read 9 December 2026). Two files concern the Skolem problem: SkolemProblem.lean (183
-            lines) and SkolemPositivity.lean (215 lines). Each ends <code>theorem statement : Statement := sorry</code>. In Lean, <code>sorry</code> stands in for
-            a proof that has been left out, so these are precise statements and nothing more. No proofs are public and none of the claims can be checked.
+            lines) and SkolemPositivity.lean (215 lines). Each ended <code>theorem statement : Statement := sorry</code>. In Lean, <code>sorry</code> stands in for
+            a proof that has been left out. The proofs followed on 12 December, and Andrew Sutherland of MIT{' '}
+            <a href="https://math.mit.edu/~drew/alpoge-anon-claude/" target="_blank" rel="noreferrer" className={LINK}>
+              checked them independently
+            </a>
+            : all of them pass. On 18 December Luke Sernau released a much shorter rewriting, which passed too.
           </p>
           <p>
             <strong>SkolemProblem.lean</strong> states seven things at once, listed in the demo. The heart is skolemBound_explicit: for every order N and every
@@ -99,12 +103,12 @@ export default function WhereItStandsPage() {
             function is written out in full. With F = N! and P = ((2F)<sup>F+1</sup>)!, it multiplies a few large but ordinary factors, including (M + 1)<sup>P</sup>, by
             2<sup>2<sup>tower(4, 2N + F + 440)</sup></sup>, where tower(0, x) = x and tower(h + 1, x) = 2<sup>tower(h, x)</sup>. The file also defines its sequences with care: in
             recSeq the first coefficient multiplies the most recent term, as in this module, while listRecurrence, used for positivity, multiplies the oldest
-            term first. If the statement is true, the Skolem problem is decidable at every order: search to the bound. No search could get there; the point
-            would be that the problem is solved in principle.
+            term first. So the Skolem problem is decidable at every order: search to the bound. No search could get there; the point
+            is that the problem is solved in principle.
           </p>
           <p>
             <strong>SkolemPositivity.lean</strong> states positivity results. On each residue class modulo skolemPeriod(k) the sequence is an exponential
-            polynomial, and the file claims positivity and ultimate positivity are decidable whenever every class is “tame”. Its parts:
+            polynomial, and the file states that positivity and ultimate positivity are decidable whenever every class is “tame”. Its parts:
           </p>
           <ul className="list-disc space-y-1 pl-5">
             {SKOLEM_POSITIVITY_PARTS.map((part) => (
@@ -116,7 +120,7 @@ export default function WhereItStandsPage() {
           <p>
             Two features stand out. Order 5 positivity is Ouaknine and Worrell’s theorem of 2014, so that part is not new. And the one class left out at order 6,
             “critical”, has a dominant part of the form ρᵐ((Am + C)(1 − cos) + B·sin): exactly the shape of the sequences r·sin(nθ) − n(1 − cos nθ) with which
-            Ouaknine and Worrell showed that deciding positivity at order 6 would compute unknown Diophantine constants. The claim stops where that known
+            Ouaknine and Worrell showed that deciding positivity at order 6 would compute unknown Diophantine constants. The theorem stops where that known
             obstruction begins; see{' '}
             <Link href="/skolem-problem/positivity" className={LINK}>
               Positivity
@@ -124,13 +128,12 @@ export default function WhereItStandsPage() {
             .
           </p>
           <p>
-            Compare the Riemann hypothesis. On 20 November 2026 Alpöge released a proof of it as complete Lean code, and the Lean FRO and the Mathlib Initiative
-            certified it jointly the next day; see{' '}
+            What is left is for people to do. Sutherland notes that whether the formal statements say what is intended is a separate question from whether the proofs
+            compile, and the arguments still have to be read and refereed. The Riemann hypothesis took the same route in November 2026; see{' '}
             <Link href="/riemann-hypothesis/the-state-of-play" className={LINK}>
               The State of Play
             </Link>
-            . A formal proof that compiles is checked by the machine. A formal statement with <code>sorry</code> in place of the proof is a claim. The other
-            statements in the same archive are discussed in{' '}
+            . The other results from the same announcement are discussed in{' '}
             <Link href="/abc-conjecture/where-it-stands" className={LINK}>
               the abc Conjecture module
             </Link>{' '}
@@ -149,7 +152,7 @@ export default function WhereItStandsPage() {
           theme="amber"
           description={
             <p>
-              From Skolem’s theorem of 1934 to the claim of 2026, dated and sourced. Filter by kind and step through.
+              From Skolem’s theorem of 1934 to the Lean proof of 2026, dated and sourced. Filter by kind and step through.
             </p>
           }
         />
@@ -163,7 +166,7 @@ export default function WhereItStandsPage() {
             ineffective bound. Richard Lipton and Kenneth Regan called the problem a “mathematical embarrassment” (People, Problems, and Proofs, 2013).
           </p>
           <p>
-            The obstruction is concrete. At order 5 the hard sequences have two pairs of complex roots on one circle and a smaller real root. The dominant part
+            For the published methods the obstruction is concrete. At order 5 the hard sequences have two pairs of complex roots on one circle and a smaller real root. The dominant part
             is a sum of two cosines that can come arbitrarily close to zero, and deciding whether the small term ever cancels it exactly needs bounds on how close
             that sum can get, which linear forms in logarithms do not give; see{' '}
             <Link href="/skolem-problem/the-order-five-wall" className={LINK}>
@@ -184,12 +187,12 @@ export default function WhereItStandsPage() {
 
       <SummaryCard title="Key Takeaways" theme="amber">
         <ul className="space-y-2 text-sm">
-          <li>Decidable up to order 4 (1984–85; all algebraic sequences, Bacik 2025), in coRP there (SODA 2026), and open from order 5 in the published literature.</li>
+          <li>Decidable up to order 4 (1984–85; all algebraic sequences, Bacik 2025), in coRP there (SODA 2026). No published method covers order 5.</li>
           <li>Positivity is decidable up to order 5 and for simple sequences up to order 9; at order 6 it is tied to unsolved questions about Diophantine constants.</li>
           <li>Under conjectures the problem is decidable for simple sequences (2022) and for all sequences (July 2026), with very different guarantees.</li>
           <li>
-            On 7 December 2026 decidability at every order was claimed, with an explicit bound, in Lean statements with no proofs: unverified as of 9 December
-            2026. The bound is a tower of six 2s, so it would settle the problem in principle and never in practice.
+            In December 2026 decidability at every order was proved in Lean, with an explicit bound, and re-checked independently. As of 23 December it had not been
+            refereed. The bound is a tower of six 2s, so it settles the problem in principle and never in practice.
           </li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
@@ -205,7 +208,7 @@ export default function WhereItStandsPage() {
           <Link href="/diophantine-approximation/where-it-stands" className={LINK}>
             Where It Stands
           </Link>{' '}
-          in Diophantine Approximation for the effective Roth claims from the same archive.
+          in Diophantine Approximation for the effective Roth theorem from the same announcement.
         </p>
       </SummaryCard>
     </SkolemProblemPageLayout>

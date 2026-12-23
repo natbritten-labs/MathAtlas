@@ -193,16 +193,17 @@ describe('Littlewood', () => {
 });
 
 describe('status', () => {
-  it('links only to lessons that exist and dates the claims', () => {
+  it('links only to lessons that exist and marks the Lean proofs as checked, not refereed', () => {
     const slugs = new Set(DIOPHANTINE_PAGES.map((p) => p.slug));
     for (const s of STATUS_BOARD) if (s.lesson) expect(slugs.has(s.lesson), s.id).toBe(true);
-    expect(STATUS_BOARD.find((s) => s.id === 'alpoge')!.kind).toBe('claimed');
+    expect(STATUS_BOARD.find((s) => s.id === 'alpoge')!.kind).toBe('checked');
+    expect(STATUS_BOARD.find((s) => s.id === 'pi-measure')!.kind).toBe('checked');
     expect(STATUS_BOARD.find((s) => s.id === 'roth')!.kind).toBe('ineffective');
     expect(DIOPHANTINE_STATEMENT_FILES.every((f) => f[2] === 1)).toBe(true);
     expect(TIMELINE[TIMELINE.length - 1].year).toBe(2026);
   });
 
-  it('sizes the claimed thresholds', () => {
+  it('sizes the thresholds in the Lean statements', () => {
     const r = rothThreshold(3, 0, 3);
     expect(r.log2T).toBe(2 ** 64 * 243);
     expect(r.log10Digits).toBeGreaterThan(21);
@@ -212,7 +213,7 @@ describe('status', () => {
   });
 });
 
-describe('reading the claimed thresholds', () => {
+describe('reading the thresholds in the Lean statements', () => {
   it('computes the Roth exponent exactly, as Lean’s Nat.log does', async () => {
     const { rothLog2TExact, coefficientNorm, tripleLog10, rothThreshold } = await import('@/lib/diophantine/status');
     // d = 3, n = 0: ⌊log₂ 3⌋ = 1, so 2⁶⁴·1·3⁵.

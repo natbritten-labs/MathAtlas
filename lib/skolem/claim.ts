@@ -13,7 +13,7 @@
  *   skolemPeriod(N) = P,
  *   signsExplicit(k, H) = 2^2^2^2^2^2^2^(k! + H + 490)   (x ↦ 2^x applied seven times),
  *
- * and claims (with `sorry` for the proof) that a recurrence with a zero has one at index at most
+ * and states (proved in Lean since 12 December 2026; see status.ts) that a recurrence with a zero has one at index at most
  * skolemExplicit(N, M), that beyond that index the zeros repeat with period skolemPeriod(N), and that
  * a simple recurrence of order k with entries at most H has settled its sign by index
  * signsExplicit(k, H).

@@ -52,14 +52,15 @@ export default function SkolemProblemOverview() {
       <p className="text-lg text-foreground/80">
         Start with a few whole numbers and a rule like “each new term is twice the last, minus four times the one before, plus
         four times the one before that”. The terms swing up and down, growing all the while. Does one of them ever equal zero?
-        This is the Skolem problem, and for all its simplicity nobody knows an algorithm that always answers it. In 1934 Thoralf
+        This is the Skolem problem, and for all its simplicity it resisted every attempt at an algorithm for ninety years. In 1934 Thoralf
         Skolem proved that the zeros form a finite set together with finitely many arithmetic progressions, but his proof gives
-        no way to find the last isolated zero. The question is settled for rules that look back at most four terms, and open
-        from five. Terence Tao called it “faintly outrageous” that it is still open. This module computes it all through{' '}
+        no way to find the last isolated zero. Published methods settle the question for rules that look back at most
+        four terms. In 2007 Terence Tao called it “faintly outrageous” that the general problem was still open. In December 2026 a proof written in Lean, where a
+        computer checks every step, covered every order; it has passed an independent check and is not yet refereed. This module computes it all through{' '}
         <strong>{demoCount(getModule('skolem-problem'))} interactive demonstrations</strong>, in exact arithmetic: zero searches
         that prove there is nothing up to n, characteristic roots and closed forms, an exact test for degeneracy, the p-adic proof
         with Strassmann’s theorem, dominant roots, Baker’s bounds, the order-five wall, Berstel’s six zeros, positivity, matrix
-        orbits, loop termination, certificates that a list of zeros is complete, and the unverified claim of December 2026.
+        orbits, loop termination, certificates that a list of zeros is complete, and the bound in the December 2026 proof.
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

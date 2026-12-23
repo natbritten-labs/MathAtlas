@@ -23,8 +23,8 @@ export default function DoesItEverHitZeroPage() {
           Take three whole numbers, 0, 0 and 1, and keep adding new ones by a fixed rule: each new term is twice the last, minus four times the one before, plus four
           times the one before that. In symbols, u(n + 3) = 2u(n + 2) − 4u(n + 1) + 4u(n). The terms are 0, 0, 1, 2, 0, −4, 0, 16, 16, −32, … and they swing
           between positive and negative, growing as they go. Does a term ever equal zero again? For this sequence, Berstel’s, the answer is known: the last zero
-          is u(52). For the general question, asked of any such rule with integer coefficients and starting values, nobody knows an algorithm that always gives the
-          answer. That question is the <strong>Skolem problem</strong>.
+          is u(52). For the general question, asked of any such rule with integer coefficients and starting values, the published methods give the answer only
+          when the rule looks back at most four terms. That question is the <strong>Skolem problem</strong>.
         </p>
       </PageHeader>
 
@@ -60,7 +60,12 @@ export default function DoesItEverHitZeroPage() {
             <ModuleLink href="/skolem-problem/orders-up-to-four">
               Orders Up to Four
             </ModuleLink>
-            . From order 5 it is open, even for integer sequences.
+            . No published method reaches order 5, even for integer sequences. In December 2026 a Lean proof covered every order, and an independent check confirmed
+            that Lean accepts it; it is not yet refereed. See{' '}
+            <ModuleLink href="/skolem-problem/where-it-stands">
+              Where It Stands
+            </ModuleLink>
+            .
           </p>
           <p>
             Terence Tao, writing about it on his blog on 25 May 2007, put it this way: “It is faintly outrageous that this problem is still open; it is saying that we
@@ -96,8 +101,8 @@ export default function DoesItEverHitZeroPage() {
             Either way the search answers questions about the terms it has reached. If the sequence has a zero, a search finds it eventually; if it has none, the
             search runs forever. In the language of computability the set of recurrences with a zero is <em>semi-decidable</em>, and the Skolem problem asks whether
             it is decidable: whether there is also a procedure that halts and says “no zero” when that is the truth. For that the search would need to know when to
-            stop, a bound B with the property that if there is a zero at all, there is one below B. For orders up to 4 such a bound is known. From order 5 nobody has
-            one.
+            stop, a bound B with the property that if there is a zero at all, there is one below B. For orders up to 4 such a bound is known. From order 5 the only one
+            comes from the Lean proof of December 2026, not yet refereed, and it is far too large for any search to reach.
           </p>
         </DeepDive>
       </section>

@@ -65,7 +65,7 @@ describe('status map data', () => {
       if (n.status === 'open') expect(n.year, n.id).toBeNull();
       else expect(n.year, n.id).not.toBeNull();
     }
-    expect(FRONTIER_NODES.filter((n) => n.status === 'open').length).toBeGreaterThanOrEqual(6);
+    expect(FRONTIER_NODES.filter((n) => n.status === 'open').length).toBeGreaterThanOrEqual(5);
   });
 
   it('gives every node its own cell of the map', () => {

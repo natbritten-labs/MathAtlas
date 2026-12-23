@@ -128,7 +128,7 @@ export default function CountingZerosPage() {
               The Subspace Theorem
             </ModuleLink>
             . That is why the bounds are about how many zeros, never where. Turning a count into a location would need effective lower bounds for sums of several
-            exponentials, which Baker’s theorem supplies only in the simplest cases, and that is where the Skolem problem stalls; see{' '}
+            exponentials, which Baker’s theorem supplies only in the simplest cases, and that is where the published methods for the Skolem problem stop; see{' '}
             <ModuleLink href="/skolem-problem/the-order-five-wall">
               The Order-Five Wall
             </ModuleLink>
@@ -143,7 +143,7 @@ export default function CountingZerosPage() {
           <li>The best general bounds are double exponential in the order; the best examples have 6, 9 and 14 zeros at orders 3, 4 and 5.</li>
           <li>At order 3 six is the exact maximum, and Berstel’s sequence is the only one to reach it, up to trivial transformations (Beukers, 1991).</li>
           <li>A census of small recurrences finds the same: every sequence with six zeros is Berstel’s, shifted or reversed.</li>
-          <li>Counting zeros is not locating them: the bounds come from the subspace theorem, which is ineffective about where.</li>
+          <li>Counting zeros is not locating them: the bounds come from the subspace theorem, whose published proof says nothing about where.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}

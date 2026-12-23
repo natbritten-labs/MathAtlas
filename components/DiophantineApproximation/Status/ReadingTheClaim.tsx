@@ -9,7 +9,7 @@ import { Frac, NumberPicker } from '../shared/NumberPicker';
 import { INK, superscript } from '../shared/canvas';
 
 /**
- * EffectiveRoth.lean, read with numbers in it. Pick an algebraic number and ε = 1/(n+1); the claimed
+ * EffectiveRoth.lean, read with numbers in it. Pick an algebraic number and ε = 1/(n+1); the proved
  * threshold beyond which |α − x/y| > y^(−2−ε) always holds is computed from the Lean definition, and
  * a live search finds the actual exceptions out to 10^L. The two are set side by side on a scale of
  * log₁₀ log₁₀ log₁₀, the only scale on which both fit.
@@ -59,7 +59,7 @@ export function ReadingTheClaim() {
     { label: 'how far the search went', value: `q up to 10${superscript(Math.round(L))}`, x: tripleLog10(L), colour: INK.target },
     { label: 'atoms in the observable universe', value: 'about 10⁸⁰', x: tripleLog10(80), colour: INK.muted },
     {
-      label: 'the claimed Roth threshold',
+      label: 'the Roth threshold in the statement',
       value: `log₁₀ log₁₀ y ≥ ${sci(roth.log10Digits)}`,
       x: Math.log10(roth.log10Digits),
       colour: INK.claim,
@@ -119,10 +119,10 @@ export function ReadingTheClaim() {
         <LabeledSlider label="search out to q = 10^L" min={10} max={400} step={10} value={L} displayValue={`L = ${L}`} onValueChange={setL} />
         <ClaimCallout found={search.solutions.length} largestDigits={largest ? Math.floor(largest.log10q) + 1 : 0} L={L} complete={search.complete} eps={eps} />
         <DemoNote>
-          The other statements in the archive are larger still: EffectiveRidout.lean’s constant C(d, t) has log₂ log₂ log₂ C ≈ {ridout.log2log2log2C.toFixed(1)} for
+          The bounds in the other two statements are larger still: EffectiveRidout.lean’s constant C(d, t) has log₂ log₂ log₂ C ≈ {ridout.log2log2log2C.toFixed(1)} for
           this d and t = n, and EffectiveSubspace.lean’s bound for two variables and two forms has log₁₀ log₂ ≈ {subspace.log10log2.toFixed(1)}. The
           search finds every exception with q ≤ 10<sup>L</sup>: below 2<sup>1/ε</sup> every q is tried, and above it only convergents can qualify (Legendre). The
-          formula is transcribed from the statement archive, read on 8 December 2026; its proof is not public.
+          formula is transcribed from the statements published on 7 December 2026. The Lean proof followed on 12 December and passed independent checks; it is not yet refereed.
         </DemoNote>
       </DemoControls>
     </DemoFrame>
@@ -137,15 +137,15 @@ function ClaimCallout({ found, largestDigits, L, complete, eps }: { found: numbe
     return (
       <DemoCallout tone="teal">
         No fraction beats q<sup>−2−{eps === 1 ? '1' : eps.toFixed(2)}</sup> at all out to 10{superscript(L)}. Roth already said there are only finitely many; an effective
-        version would say where to stop looking, so that a search like this one could be declared complete forever.
+        version says where to stop looking, so that in principle a search could be declared complete for ever.
       </DemoCallout>
     );
   }
   return (
     <DemoCallout tone="cyan">
-      {found} exception{found === 1 ? '' : 's'}, the largest with {largestDigits} digit{largestDigits === 1 ? '' : 's'}, and nothing more out to 10{superscript(L)}. Roth’s theorem cannot say there
-      is nothing beyond. If the claimed theorem is true, there is nothing beyond its threshold either, but that threshold is a number whose digit count
-      itself has more than a billion trillion digits: a proof of principle, not a search a computer could finish.
+      {found} exception{found === 1 ? '' : 's'}, the largest with {largestDigits} digit{largestDigits === 1 ? '' : 's'}, and nothing more out to 10{superscript(L)}. Roth’s proof cannot say there
+      is nothing beyond. The effective version says there is nothing beyond its threshold, but that threshold is a number whose digit count
+      itself has more than a billion trillion digits: it settles the question in principle, and no computer could finish the search.
     </DemoCallout>
   );
 }

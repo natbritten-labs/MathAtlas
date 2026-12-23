@@ -122,7 +122,7 @@ function GridCallout({ z }: { z: ZeroStructure }) {
         : '';
     return (
       <DemoCallout tone="emerald">
-        {cols} for good: those zeros are the progressions the theorem allows, and they are found exactly.{transient} {rest}, but nobody knows in general how to tell
+        {cols} for good: those zeros are the progressions the theorem allows, and they are found exactly.{transient} {rest}, but the theorem does not say how to tell
         when the last one has appeared.
       </DemoCallout>
     );

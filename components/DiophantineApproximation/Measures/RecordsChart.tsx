@@ -8,7 +8,7 @@ import { INK, disc, drawAxes, drawCurve, label, makePlot, useCanvas } from '../s
 
 /**
  * The best known upper bounds on irrationality exponents. One view puts the constants side by side
- * (refereed bound as an orange bar from 2, 2026 claims as sky marks); the other follows the bound for
+ * (refereed bound as an orange bar from 2, 2026 results as sky marks); the other follows the bound for
  * π since Mahler (1953), on a logarithmic axis.
  */
 
@@ -113,7 +113,7 @@ export function RecordsChart() {
         )}
         <Legend>
           <Key colour={INK.data}>refereed upper bound</Key>
-          <Key colour={INK.claim}>2026 result or claim, not refereed</Key>
+          <Key colour={INK.claim}>2026 result, not yet refereed</Key>
           {view === 'pi' && (
             <Key colour={INK.bound} dashed>
               μ = 2, the least possible
@@ -139,8 +139,8 @@ export function RecordsChart() {
           </DemoCallout>
         )}
         <DemoNote>
-          Sources, read 8 December 2026: Zeilberger and Zudilin (2020), Zudilin (2014), Marcovecchio (2009), Bondareva, Luchin and Salikhov (2018), Rhin and
-          Viola (2001); π’s history as listed by MathWorld; the 2026 work from OpenAI’s github.com/openai/math (entry 017, with the MathVet and Toledo checks) and arXiv:2610.10192,
+          Sources, read 8 and 23 December 2026: Zeilberger and Zudilin (2020), Zudilin (2014), Marcovecchio (2009), Bondareva, Luchin and Salikhov (2018), Rhin and
+          Viola (2001); π’s history as listed by MathWorld; the 2026 work from OpenAI’s github.com/openai/math (entry 017, with the MathVet and Toledo checks, and entry 382, with Sutherland’s) and arXiv:2610.10192,
           2609.26980 and 2610.02912.
         </DemoNote>
       </DemoControls>

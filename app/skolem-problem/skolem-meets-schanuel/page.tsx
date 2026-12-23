@@ -93,7 +93,7 @@ export default function SkolemMeetsSchanuelPage() {
             recurrences it says: if a simple integer recurrence, run in both directions, never takes the value 0, then there is a modulus m, coprime to a<sub>k</sub>, with
             u(n) ≢ 0 (mod m) for every integer n. Bartolomé, Bilu and Luca (Acta Arithmetica, 2013), who studied it as the exponential local–global principle, proved
             it when the roots generate a multiplicative group of rank one, which includes every simple recurrence of order 2. Bertók and Hajdu showed it holds
-            for “almost all” instances in a density sense. In general it is wide open.
+            for “almost all” instances in a density sense. In general it is open.
           </p>
           <p>
             Simplicity cannot be dropped: (2n + 1)·2ⁿ has a repeated root and no zeros, but every admissible modulus sees a zero. Nor can the negative
@@ -127,7 +127,12 @@ export default function SkolemMeetsSchanuelPage() {
             Schanuel’s conjecture says that if t₁, …, t<sub>s</sub> are linearly independent over the rationals, then among t₁, …, t<sub>s</sub>, e<sup>t₁</sup>, …, e<sup>t<sub>s</sub></sup> at least s are
             algebraically independent. It contains most of what is known and conjectured about the transcendence of e, π and logarithms. The p-adic version
             replaces e by the p-adic exponential. The 2022 algorithm needs only a weak form: that p-adic logarithms of algebraic numbers, if linearly independent,
-            satisfy no polynomial relation. The linear case is Brumer’s theorem, the p-adic analogue of Baker’s theorem; see{' '}
+            satisfy no polynomial relation. In December 2026 OpenAI released Lean proofs of Schanuel’s conjecture and of its p-adic form, including that statement about
+            logarithms. They passed{' '}
+            <a href="https://math.mit.edu/~drew/leopoldt/" target="_blank" rel="noreferrer" className={LINK}>
+              independent checks
+            </a>{' '}
+            and are not yet refereed. The Skolem conjecture, the algorithm’s other assumption, is still open. The linear case is Brumer’s theorem, the p-adic analogue of Baker’s theorem; see{' '}
             <Link href="/diophantine-approximation/linear-forms-in-logarithms" className={LINK}>
               Linear Forms in Logarithms
             </Link>
@@ -135,7 +140,7 @@ export default function SkolemMeetsSchanuelPage() {
           </p>
           <p>
             In the sweep, a prime with excess bound has p-adic zeros that are not integers. Some are rational: for 4ⁿ + 2 and p = 3, n = ½ is a 3-adic zero,
-            reflecting 4<sup>1/2</sup> = −2. Nobody knows how to certify in general that a p-adic zero is not an integer, and that gap is why the p-adic Skolem problem, which
+            reflecting 4<sup>1/2</sup> = −2. There is no general way known to certify that a p-adic zero is not an integer, and that gap is why the p-adic Skolem problem, which
             Bacik, Ouaknine, Purser and Worrell decide assuming the p-adic Schanuel conjecture (STACS 2026, arXiv:2504.14413), does not settle the Skolem problem
             itself. For more on p-adic numbers, see{' '}
             <Link href="/p-adic-numbers/hensels-lemma" className={LINK}>
@@ -146,7 +151,9 @@ export default function SkolemMeetsSchanuelPage() {
           <p>
             Other conditional routes have appeared since. Luca, Ouaknine and Worrell (arXiv:2607.15510, 16 July 2026) proved the Skolem problem decidable for all
             recurrences, simple or not, if a strengthened Cramér conjecture on gaps between primes holds; unconditionally, they found a set of indices of density
-            one on which the zeros of every recurrence can be found. The status of all of these is collected in{' '}
+            one on which the zeros of every recurrence can be found. In December 2026 a Lean proof gave
+            decidability at every order with no conjecture assumed; it is not yet refereed, and its bound is far beyond any search, so certificates remain the way to
+            settle an actual sequence. The status of all of these is collected in{' '}
             <Link href="/skolem-problem/where-it-stands" className={LINK}>
               Where It Stands
             </Link>

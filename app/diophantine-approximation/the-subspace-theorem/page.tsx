@@ -132,7 +132,7 @@ export default function TheSubspaceTheoremPage() {
             <Link href="/diophantine-approximation/ineffectivity" className={LINK}>
               Ineffectivity
             </Link>
-            , and an unverified December 2026 claim of an effective version is described in{' '}
+            , and an effective version, proved in Lean in December 2026 and not yet refereed, is described in{' '}
             <Link href="/diophantine-approximation/where-it-stands" className={LINK}>
               Where It Stands
             </Link>
@@ -161,7 +161,7 @@ export default function TheSubspaceTheoremPage() {
           <li>Dirichlet: any n numbers have infinitely many q with every ‖qαᵢ‖ &lt; q<sup>−1/n</sup>. Schmidt (1970): for independent algebraic numbers, 1/n is best possible.</li>
           <li>The subspace theorem (1972): integer points making a product of linear forms small lie in finitely many subspaces. Roth is the case n = 2.</li>
           <li>LLL lattice reduction finds simultaneous approximations without searching, and turns Baker’s bounds into complete solutions.</li>
-          <li>Consequences include finiteness for S-unit equations, Ridout’s theorem and Siegel’s theorem on integer points, all ineffective in general.</li>
+          <li>Consequences include finiteness for S-unit equations, Ridout’s theorem and Siegel’s theorem on integer points, all ineffective in general by the published proofs.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}

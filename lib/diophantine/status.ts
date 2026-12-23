@@ -1,9 +1,17 @@
 /**
- * Where Diophantine approximation stands, as of 8 December 2026.
+ * Where Diophantine approximation stands, as of 23 December 2026.
  *
  * The board records which of the classical theorems are effective (they come with a computable
  * bound on the exceptions) and which are not, the best irrationality measures (see measures.ts),
- * and the announcement of 7 December 2026.
+ * and the Lean proofs of December 2026, which were re-checked independently and are not yet refereed.
+ *
+ * Alpöge’s proofs. https://math.mit.edu/~drew/alpoge-anon-claude/ (updated 16 December, read 23
+ * December): the 41 statements announced on the 7th all have Lean proofs, received on 12 December,
+ * and Andrew Sutherland’s 448 checks all pass. The table in github.com/AndrewVSutherland/alpoge-anon-claude
+ * lists EffectiveRoth, EffectiveRidout and EffectiveSubspace each as proved whole. Luke Sernau’s
+ * shorter rewriting (github.com/lsernau/abc-lean, 18 December) states roth_effective and
+ * ridout_effective with explicit thresholds of its own. Whether the formal statements say what is
+ * intended is a separate question the checks do not settle.
  *
  * The December 2026 announcement. On 7 December 2026 Levent Alpöge (Anthropic) announced on X that
  * he and a colleague, working with Claude, had proofs of a list of results including the abc
@@ -12,8 +20,8 @@
  * is an archive of Lean files holding theorem statements only, downloaded from
  * https://alpo.ge/statements_only.tar.gz (SHA-256 8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796,
  * the same archive the abc Conjecture module records in lib/abc/status.ts) and read on
- * 8 December 2026. Each file ends `theorem statement : Statement := sorry`: the proofs are not
- * public, so nothing can be checked. Besides Roth, the archive states effective versions of Ridout’s
+ * 8 December 2026. Each file ended `theorem statement : Statement := sorry`, so that release proved
+ * nothing by itself; the proofs came five days later. Besides Roth, the archive states effective versions of Ridout’s
  * theorem and Schmidt’s subspace theorem. The three files used here are EffectiveRoth.lean (29 lines),
  * EffectiveRidout.lean (55 lines) and EffectiveSubspace.lean (77 lines); the explicit thresholds
  * below are transcribed from them. Contrast: on 20 November 2026 Alpöge released a proof of the
@@ -21,9 +29,10 @@
  * certified on 21 November (see the Riemann Hypothesis module, lib/rh/state-of-play.ts).
  */
 
-export const STATUS_DATE = '2026-12-08';
+export const STATUS_DATE = '2026-12-23';
 
-export type StatusKind = 'effective' | 'ineffective' | 'proved' | 'open' | 'claimed';
+/** `checked`: a Lean proof that has been re-checked independently and not yet refereed. */
+export type StatusKind = 'effective' | 'ineffective' | 'proved' | 'open' | 'checked';
 
 export interface StatusItem {
   id: string;
@@ -50,8 +59,8 @@ export const STATUS_BOARD: readonly StatusItem[] = [
     id: 'roth',
     title: 'Roth’s theorem',
     kind: 'ineffective',
-    summary: 'Exponent 2 + ε for every algebraic α (1955), with no bound on the exceptions.',
-    detail: 'The number of exceptions is bounded (Davenport and Roth, 1955; Evertse’s 2²⁵·δ⁻³·log(2d)·log(δ⁻¹·log(2d)) for the large ones), but not their size. No effective version had been proved by 8 December 2026; the announcement below claims one.',
+    summary: 'Exponent 2 + ε for every algebraic α (1955), with no bound on the exceptions in the published proof.',
+    detail: 'The number of exceptions is bounded (Davenport and Roth, 1955; Evertse’s 2²⁵·δ⁻³·log(2d)·log(δ⁻¹·log(2d)) for the large ones), but not their size. The published proof gives no bound at all. An effective version has been checked in Lean since December 2026; see its own card.',
     source: 'Roth, Mathematika 2 (1955); Evertse, arXiv:1008.2268',
     lesson: 'ineffectivity',
   },
@@ -59,7 +68,7 @@ export const STATUS_BOARD: readonly StatusItem[] = [
     id: 'ridout',
     title: 'Ridout’s theorem',
     kind: 'ineffective',
-    summary: 'Roth with p-adic distances allowed (1957–58), still ineffective.',
+    summary: 'Roth with p-adic distances allowed (1957–58), ineffective in the same way.',
     detail: 'Fractions whose denominators are built from a fixed set of primes, such as decimals p/10ᵏ, approximate an algebraic number to exponent 1 + ε only finitely often; Roth’s 2 + ε is the case with no primes. Same method, same ineffectivity.',
     source: 'Ridout, Mathematika 4 (1957) and 5 (1958)',
     lesson: 'the-subspace-theorem',
@@ -68,7 +77,7 @@ export const STATUS_BOARD: readonly StatusItem[] = [
     id: 'subspace',
     title: 'Schmidt’s subspace theorem',
     kind: 'ineffective',
-    summary: 'The solutions lie in finitely many subspaces (1972); which ones is not computable.',
+    summary: 'The solutions lie in finitely many subspaces (1972); the proof does not say which.',
     detail: 'The number of exceptional subspaces is bounded explicitly (Schmidt 1989, Evertse 1996, Evertse–Schlickewei 2002), but not their heights. Applications such as Corvaja–Zannier’s proof of Siegel’s theorem inherit the ineffectivity.',
     source: 'Schmidt, Annals of Mathematics 96 (1972); Schmidt (1989); Evertse and Schlickewei (2002)',
     lesson: 'the-subspace-theorem',
@@ -103,10 +112,10 @@ export const STATUS_BOARD: readonly StatusItem[] = [
   {
     id: 'pi-measure',
     title: 'The irrationality exponent of π',
-    kind: 'proved',
+    kind: 'checked',
     summary: 'μ(π) = 2: OpenAI, 2026, with a machine-checked Lean proof; not yet refereed.',
-    detail: 'The best bound in a refereed journal is 7.103 (Zeilberger and Zudilin, 2020). OpenAI’s manuscript dated 24 September 2026 proves |π − p/q| ≥ q^(−2−ε) for all large q, and its complete Lean proof was rebuilt and checked independently by MathVet (8 October) and Toledo (10 October). Similar claims for log 2 and log 3 (arXiv:2610.10192) are preprints without formal proofs.',
-    source: 'github.com/openai/math, entry 017; MathWorld, Irrationality Measure; Zeilberger and Zudilin, Moscow J. Combin. Number Theory 9 (2020)',
+    detail: 'The best bound in a refereed journal is 7.103 (Zeilberger and Zudilin, 2020). OpenAI’s manuscript dated 24 September 2026 proves |π − p/q| ≥ q^(−2−ε) for all large q, and its complete Lean proof was rebuilt and checked independently by MathVet (8 October) and Toledo (10 October). A second Lean proof, released on 12 December and checked by Andrew Sutherland, gives exponent 2 for every irrational real number built from a wide family of integrals that contains π and the logarithms of rational numbers, so log 2 and log 3 are covered too.',
+    source: 'github.com/openai/math, entries 017 and 382; Sutherland, math.mit.edu/~drew/leopoldt; MathWorld, Irrationality Measure; Zeilberger and Zudilin, Moscow J. Combin. Number Theory 9 (2020)',
     lesson: 'irrationality-measures',
   },
   {
@@ -129,15 +138,16 @@ export const STATUS_BOARD: readonly StatusItem[] = [
   },
   {
     id: 'alpoge',
-    title: 'Announced: effective Roth, Ridout and subspace, with Claude',
-    kind: 'claimed',
-    summary: 'Announced 7 December 2026; Lean statements only, every proof is sorry. Unverified.',
-    detail: 'Levent Alpöge (Anthropic) announced proofs, made with Claude, of a list of results including an effective Roth’s theorem. The released archive of Lean statements also contains effective versions of Ridout’s theorem and the subspace theorem, with explicit (enormous) bounds, and no proofs, so nothing can be checked yet. His Riemann hypothesis proof of November 2026 came as complete Lean code and was certified the next day; this one has not been.',
-    source: 'Announcement on X, 7 December 2026; statements archive at alpo.ge, read 8 December 2026',
+    title: 'Effective Roth, Ridout and subspace, with Claude',
+    kind: 'checked',
+    summary: 'Announced 7 December 2026 as statements; Lean proofs followed on the 12th, and every check passes.',
+    detail: 'Levent Alpöge (Anthropic) announced that he and a colleague, working with Claude, had proofs of a list of results including effective versions of Roth’s theorem, Ridout’s theorem and the subspace theorem, with explicit (enormous) bounds. The first release held statements only. The Lean proofs followed on 12 December, and Andrew Sutherland (MIT) checked them independently: Lean accepts all of them. Mathematicians have not yet refereed the arguments, or confirmed that every formal statement says what it should.',
+    source: 'Announcement on X, 7 December 2026; Sutherland, math.mit.edu/~drew/alpoge-anon-claude (updated 16 December 2026)',
+    lesson: 'ineffectivity',
   },
 ];
 
-/** The statement files used in Where It Stands: [name, lines, sorry count], read from the archive on 8 December 2026. */
+/** The statement files used in Where It Stands: [name, lines, sorry count], read from the first archive on 8 December 2026. The proofs came later. */
 export const DIOPHANTINE_STATEMENT_FILES: readonly (readonly [string, number, number])[] = [
   ['EffectiveRoth', 29, 1],
   ['EffectiveRidout', 55, 1],
@@ -148,7 +158,7 @@ export const DIOPHANTINE_STATEMENT_FILES: readonly (readonly [string, number, nu
  * EffectiveRoth.lean: for f ∈ ℤ[x] irreducible of degree d ≥ 2 with root α, every n ≥ 0 and every
  * x/y with y > 0 and
  *   log y ≥ T(d, n)·(1 + log ‖f‖₁),   T(d, n) = 2^(2⁶⁴·(n+1)⁶·(⌊log₂(d(n+1))⌋ + 2)⁵),
- * the claim is |α − x/y| > y^(−2 − 1/(n+1)). So every exception has log y below the threshold.
+ * the theorem is |α − x/y| > y^(−2 − 1/(n+1)). So every exception has log y below the threshold.
  * Returns log₁₀ log₁₀ of the bound on y (log₁₀ of its digit count), since the bound itself is far
  * beyond writing down.
  */
@@ -199,7 +209,7 @@ export interface TimelineEvent {
   year: number;
   who: string;
   what: string;
-  kind: 'effective' | 'ineffective' | 'metric' | 'claimed';
+  kind: 'effective' | 'ineffective' | 'metric' | 'checked';
 }
 
 export const TIMELINE: readonly TimelineEvent[] = [
@@ -220,7 +230,7 @@ export const TIMELINE: readonly TimelineEvent[] = [
   { year: 2006, who: 'Einsiedler, Katok, Lindenstrauss', what: 'Littlewood exceptions have dimension zero', kind: 'metric' },
   { year: 2019, who: 'Koukoulopoulos, Maynard', what: 'The Duffin–Schaeffer conjecture', kind: 'metric' },
   { year: 2020, who: 'Zeilberger, Zudilin', what: 'μ(π) ≤ 7.1032', kind: 'effective' },
-  { year: 2026, who: 'Alpöge, with Claude', what: 'Announced: effective Roth, Ridout and subspace (statements only)', kind: 'claimed' },
+  { year: 2026, who: 'Alpöge, with Claude', what: 'Effective Roth, Ridout and subspace, proved in Lean; not yet refereed', kind: 'checked' },
 ];
 
 /** log₂ T(d, n) = 2⁶⁴·(n+1)⁶·(⌊log₂(d(n+1))⌋ + 2)⁵ exactly, the exponent in EffectiveRoth.lean’s threshold. */

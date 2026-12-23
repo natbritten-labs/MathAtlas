@@ -415,7 +415,7 @@ export function StatusMap() {
 
         <div className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4">
           <DemoStat tone="emerald" value={tally('proved')} label="proved and published" />
-          <DemoStat tone="emerald" value={tally('preprint')} label="proved in preprints, not yet through review" />
+          <DemoStat tone="emerald" value={tally('preprint')} label="proved, in preprints or in Lean, not yet refereed" />
           <DemoStat value={tally('partial')} label="partial: special cases, one direction, or conditional" />
           <div>
             <div className="truncate font-mono text-lg font-bold tabular-nums text-slate-400">{tally('open')}</div>
@@ -425,12 +425,12 @@ export function StatusMap() {
 
         <DemoNote>
           Solid emerald: proved, with the proof published or accepted. Dashed emerald outline: a complete proof has
-          been posted but, as far as its listing shows, is not yet through peer review. Violet: partial. Dotted grey:
+          been posted, as papers or as Lean code, but is not yet through peer review as far as its sources show. Violet: partial. Dotted grey:
           open. Rounded boxes are famous problems outside the program that lean on it. A solid line means one
           statement feeds into the proof of another, a dashed line means “is a case of”, and a dotted line marks an
           analogue; the lines of the selected statement are bright. Years are when a statement reached its present
           status, so a filter by decade hides the open problems. The map is a selection of {FRONTIER_NODES.length}{' '}
-          statements, not a census, and every status was checked against its source in November 2026.
+          statements, not a census, and every status was checked against its source in November 2026, with the Lean proofs of December added on the 23rd.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

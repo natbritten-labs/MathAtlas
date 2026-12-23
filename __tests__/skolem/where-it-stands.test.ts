@@ -114,7 +114,7 @@ describe('the bounds in SkolemProblem.lean', () => {
 
 describe('the status board', () => {
   it('is dated and well formed', () => {
-    expect(STATUS_DATE).toBe('2026-12-09');
+    expect(STATUS_DATE).toBe('2026-12-23');
     expect(STATEMENTS_ARCHIVE.sha256).toMatch(/^[0-9a-f]{64}$/);
     const ids = STATUS_BOARD.map((s) => s.id);
     expect(new Set(ids).size).toBe(ids.length);
@@ -124,7 +124,7 @@ describe('the status board', () => {
       expect(s.source.length).toBeGreaterThan(5);
       if (s.lesson) expect(slugs.has(s.lesson), s.id).toBe(true);
     }
-    for (const k of ['decidable', 'proved', 'conditional', 'open', 'claimed']) expect(STATUS_BOARD.some((s) => s.kind === k), k).toBe(true);
+    for (const k of ['decidable', 'proved', 'conditional', 'open', 'checked']) expect(STATUS_BOARD.some((s) => s.kind === k), k).toBe(true);
   });
 
   it('lists the seven conjuncts of SkolemProblem.lean in order', () => {

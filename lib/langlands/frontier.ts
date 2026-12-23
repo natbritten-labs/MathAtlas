@@ -3,9 +3,12 @@
  * arithmetic of the next case after elliptic curves.
  *
  *  - FRONTIER_NODES / FRONTIER_EDGES: a map of statements, each with a status
- *    (proved and published, proved in preprints, partial, open), a year, the
+ *    (proved and published, proved but not yet refereed, partial, open), a year, the
  *    people, a plain and a precise statement, and a source that was read when
- *    the lesson was written (November 2026).
+ *    the lesson was written (November 2026). The Lean proofs of December 2026
+ *    (BSD, the Artin conjecture, generalised Riemann hypotheses) were added on
+ *    23 December 2026 from Andrew Sutherland’s verification pages,
+ *    https://math.mit.edu/~drew/openai-bsd/, /alpoge-anon-claude/ and /erh/.
  *  - TIMELINE: dated entries from Gauss to the present, on four tracks.
  *  - Genus 2: point counts of y² = (a quintic) over F_p and F_(p²), the 4 × 4
  *    Euler factor, its two angles, and the laws the normalised traces are
@@ -24,8 +27,9 @@ import { seededRandom } from './sato-tate-sampling';
 
 /**
  * proved:   proved, and the proof is published or accepted for publication.
- * preprint: a complete proof has been posted by its authors but, as far as
- *           the sources show, is not yet through peer review.
+ * preprint: a complete proof has been posted by its authors, as papers or as
+ *           Lean code, but, as far as the sources show, is not yet through
+ *           peer review.
  * partial:  proved in special cases, in one direction only, or subject to a
  *           stated input that is not yet available.
  * open:     a conjecture.
@@ -35,7 +39,7 @@ export const STATUSES: readonly Status[] = ['proved', 'preprint', 'partial', 'op
 
 export const STATUS_LABEL: Record<Status, string> = {
   proved: 'Proved and published',
-  preprint: 'Proved in preprints',
+  preprint: 'Proved, not yet refereed',
   partial: 'Partial or conditional',
   open: 'Open',
 };
@@ -233,18 +237,19 @@ export const FRONTIER_NODES: readonly FrontierNode[] = [
     id: 'artin-general',
     title: 'The Artin conjecture in general',
     short: 'Artin conjecture, all dimensions',
-    status: 'open',
+    status: 'preprint',
     setting: 'number',
-    year: null,
-    people: 'Emil Artin (1920s)',
+    year: 2026,
+    people: 'Stated by Emil Artin (1920s); proved by Levent Alpöge and a colleague, working with Claude (2026)',
     plain: 'The L-function built from any finite group of symmetries of a polynomial should have no poles.',
     precise:
-      'The Artin L-function of a non-trivial irreducible complex representation of a Galois group of number fields is entire. It would follow if every such representation of dimension n were automorphic on GLₙ.',
+      'The Artin L-function of a non-trivial irreducible complex representation of a Galois group of number fields is entire. It would follow if every such representation of dimension n were automorphic on GLₙ, and that stronger statement is still open.',
     restsOn:
-      'Known in dimension 1 (class field theory), in the two-dimensional cases on this map, and in scattered higher cases. Brauer proved in 1947 that these functions are at least meromorphic.',
+      'Earlier results cover dimension 1 (class field theory), in the two-dimensional cases on this map, and in scattered higher cases. Brauer proved in 1947 that these functions are at least meromorphic.',
+    note: 'The proof is Lean code released on 12 December 2026. Andrew Sutherland (MIT) checked it independently, and it is not yet refereed. The Lean statement is about the L-function only: it does not produce the automorphic form that the program predicts.',
     lessons: ['l-functions'],
-    source: 'https://en.wikipedia.org/wiki/Artin_L-function',
-    sourceLabel: 'Wikipedia: Artin L-function',
+    source: 'https://math.mit.edu/~drew/alpoge-anon-claude/',
+    sourceLabel: 'Andrew Sutherland’s verification page',
     col: 1,
     row: 7,
   },
@@ -252,20 +257,20 @@ export const FRONTIER_NODES: readonly FrontierNode[] = [
     id: 'bsd',
     title: 'The Birch and Swinnerton-Dyer conjecture',
     short: 'Birch and Swinnerton-Dyer',
-    status: 'open',
+    status: 'preprint',
     setting: 'number',
     context: true,
-    year: null,
-    people: 'Bryan Birch and Peter Swinnerton-Dyer (1960s)',
+    year: 2026,
+    people: 'Stated by Bryan Birch and Peter Swinnerton-Dyer (1960s); proved by OpenAI (2026)',
     plain:
       'The number of independent rational points of infinite order on an elliptic curve equals the order to which its L-function vanishes at the centre.',
     precise:
-      'For an elliptic curve E over Q, the rank of E(Q) equals the order of vanishing of L(E, s) at s = 1. It is proved when that order is 0 or 1 (Gross and Zagier 1986, Kolyvagin 1989), and open beyond.',
+      'For an elliptic curve E over Q, the rank of E(Q) equals the order of vanishing of L(E, s) at s = 1. When that order is 0 or 1 this is a published theorem (Gross and Zagier 1986, Kolyvagin 1989). For every order it has a Lean proof. The full formula for the leading coefficient is open in general.',
     restsOn: 'Even to state it, the L-function must make sense at s = 1, which is what modularity provides.',
-    note: 'A Clay Millennium Problem. Outside the program, but stated in its language.',
+    note: 'A Clay Millennium Problem. Outside the program, but stated in its language. OpenAI’s Lean proof of December 2026 passed Andrew Sutherland’s independent checks and is not yet refereed. See the Birch and Swinnerton-Dyer module.',
     lessons: ['l-functions'],
-    source: 'https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/',
-    sourceLabel: 'Clay Mathematics Institute',
+    source: 'https://math.mit.edu/~drew/openai-bsd/',
+    sourceLabel: 'Andrew Sutherland’s verification page',
     col: 1,
     row: 8,
   },
@@ -381,7 +386,7 @@ export const FRONTIER_NODES: readonly FrontierNode[] = [
     precise:
       'If F is an imaginary quadratic field over which the modular curve X₀(15), an elliptic curve of rank 0 over Q, still has rank 0, then every elliptic curve over F is modular.',
     restsOn: 'The ten-author paper on CM fields, and a new local–global compatibility theorem for the Galois representations it uses.',
-    note: 'Marked partial because the theorem covers the fields satisfying the rank condition, not every imaginary quadratic field.',
+    note: 'Marked partial because the theorem covers the fields satisfying the rank condition, not every imaginary quadratic field. A paper released by OpenAI and dated October 2026 claims the result for all of them; it has no Lean proof and is not refereed.',
     lessons: ['modularity'],
     source: 'https://arxiv.org/abs/2301.10509',
     sourceLabel: 'Caraiani and Newton, arXiv 2301.10509',
@@ -572,7 +577,7 @@ export const FRONTIER_NODES: readonly FrontierNode[] = [
     people: 'Stated by Bernhard Riemann (1859); proved by Levent Alpöge, working with Claude (2026)',
     plain: 'Every non-trivial zero of the zeta function lies on one vertical line.',
     precise:
-      'The non-trivial zeros of the Riemann zeta function have real part 1/2. The same is expected of every automorphic L-function, and that generalised hypothesis is open. The analogue for curves over finite fields is a theorem.',
+      'The non-trivial zeros of the Riemann zeta function have real part 1/2. The same is expected of every automorphic L-function. That generalised hypothesis is open in general; since December 2026 it has Lean proofs, not yet refereed, for Dirichlet, finite-order Hecke and Artin L-functions and for elliptic curves over Q. The analogue for curves over finite fields is a theorem.',
     restsOn: 'Nothing on this map proves it. The proof, released on 20 November 2026, is a Lean library that depends only on Mathlib. The program supplies the L-functions the generalised hypothesis is about.',
     note: 'A Clay Millennium Problem, outside the program. The Lean FRO and the Mathlib Initiative certified the proof on 21 November 2026; no paper has been refereed. See the Riemann Hypothesis module.',
     lessons: ['l-functions', 'the-rosetta-stone'],
@@ -1316,6 +1321,34 @@ export const TIMELINE: readonly TimelineEntry[] = [
     source: 'https://arxiv.org/abs/2606.00983',
     sourceLabel: 'Hansen and Mann, arXiv 2606.00983',
     node: 'fargues-scholze',
+  },
+  {
+    id: 'artin-lean',
+    year: 2026,
+    track: 'number',
+    kind: 'theorem',
+    status: 'preprint',
+    title: 'The Artin conjecture in Lean',
+    people: 'Levent Alpöge and a colleague, working with Claude',
+    statement: 'Lean code released on 12 December 2026 proves that the L-function of every non-trivial irreducible Artin representation has no poles.',
+    context: 'A computer has checked every step and an independent check agreed; it is not yet refereed. It does not supply the matching automorphic forms.',
+    source: 'https://math.mit.edu/~drew/alpoge-anon-claude/',
+    sourceLabel: 'Andrew Sutherland’s verification page',
+    node: 'artin-general',
+  },
+  {
+    id: 'bsd-lean',
+    year: 2026,
+    track: 'number',
+    kind: 'theorem',
+    status: 'preprint',
+    title: 'Birch and Swinnerton-Dyer in Lean',
+    people: 'OpenAI',
+    statement: 'A Lean proof of December 2026 shows that the rank of every elliptic curve over Q equals the order of vanishing of its L-function.',
+    context: 'It also proves the Riemann hypothesis for the L-functions of these curves. It passed independent checks and is not yet refereed.',
+    source: 'https://math.mit.edu/~drew/openai-bsd/',
+    sourceLabel: 'Andrew Sutherland’s verification page',
+    node: 'bsd',
   },
 ];
 

@@ -13,7 +13,7 @@ import { grouped, num } from '../shared/format';
 
 /**
  * SkolemProblem.lean read with numbers in it. Pick a recurrence: N is its order and M the largest
- * coefficient or starting value. The claimed bound skolemExplicit(N, M), the period skolemPeriod(N)
+ * coefficient or starting value. The bound skolemExplicit(N, M), the period skolemPeriod(N)
  * and, for simple recurrences, the positivity threshold signsExplicit(N, M) are measured on the
  * super-logarithmic scale (each step right is one more exponential), next to a live search.
  */
@@ -25,7 +25,7 @@ const LOG2_10 = Math.log2(10);
 const LOG10_2 = Math.log10(2);
 
 const STANDING: Record<ClaimPart['standing'], { label: string; colour: string }> = {
-  new: { label: 'beyond known results', colour: INK.claim },
+  new: { label: 'beyond published results', colour: INK.claim },
   'partly-known': { label: 'known in part', colour: INK.dominant },
   known: { label: 'already a theorem', colour: INK.proved },
   routine: { label: 'routine', colour: INK.muted },
@@ -84,12 +84,12 @@ export function ReadingTheClaim() {
     { label: 'atoms in the observable universe', value: 'about 10⁸⁰', x: slog2FromLog2(80 * LOG2_10), colour: INK.muted },
     { label: 'a googolplex, 10^(10¹⁰⁰)', value: 'a 1 with a googol zeros', x: slog2FromLog2(1e100 * LOG2_10), colour: INK.muted },
     {
-      label: `the claimed period skolemPeriod(${N})`,
+      label: `the period skolemPeriod(${N})`,
       value: period.exact !== null ? formatBig(period.exact) : digitsText(period.log2P, period.log2log2P),
       x: periodSlog,
       colour: INK.claim,
     },
-    { label: `the claimed bound skolemExplicit(${N}, ${M})`, value: `a tower of six 2s on ${grouped(size.x)}`, x: slog2Tower(6, size.x), colour: INK.claim },
+    { label: `the bound skolemExplicit(${N}, ${M})`, value: `a tower of six 2s on ${grouped(size.x)}`, x: slog2Tower(6, size.x), colour: INK.claim },
   ];
   if (simple) rows.push({ label: `the positivity threshold signsExplicit(${N}, ${M})`, value: `a tower of seven 2s on ${grouped(signs.x)}`, x: slog2Tower(7, signs.x), colour: INK.claim });
 
@@ -132,13 +132,13 @@ export function ReadingTheClaim() {
 
         <div className="space-y-1 rounded-lg border bg-muted/30 p-3 text-xs leading-relaxed text-foreground/85">
           <p>
-            <strong>In words.</strong> If this recurrence has a zero, the file claims it has one at index at most B = skolemExplicit({N}, {M}). B is at least
+            <strong>In words.</strong> If this recurrence has a zero, the theorem says it has one at index at most B = skolemExplicit({N}, {M}). B is at least
             a tower of six 2s topped by {size.x} and less than the same tower on {size.x + 1}. Write B in decimal, count its digits, count the digits of that, and so on: after six
             rounds about {num(size.iteratedLog10, 4)} is left. Every other factor in the formula only adds δ to log₂ B = tower(5, {size.x}) + δ, where δ is {delta}:
             nothing, next to tower(5, {size.x}).
           </p>
           <p>
-            Beyond B, the file claims, whether u(k) = 0 depends only on k modulo skolemPeriod({N}) = ((2·{N}!)<sup>{N}!+1</sup>)!
+            Beyond B, the theorem says, whether u(k) = 0 depends only on k modulo skolemPeriod({N}) = ((2·{N}!)<sup>{N}!+1</sup>)!
             {simple ? `, and this recurrence is simple, so its sign settles by index signsExplicit(${N}, ${M}), a tower of seven 2s on ${N}! + ${M} + 490.` : '. It is not simple, so the positivity parts do not apply to it.'}
           </p>
         </div>
@@ -183,8 +183,8 @@ export function ReadingTheClaim() {
         <RecurrenceEditor value={spec} onChange={setSpec} presets={PRESETS} />
         <ClaimCallout allZero={allZero} zeros={search.zeros} checked={search.s.checked} running={running} N={N} />
         <DemoNote>
-          Transcribed from SkolemProblem.lean in the statements archive released on 7 December 2026 (read 9 December 2026). The file’s last line is{' '}
-          <code>theorem statement : Statement := sorry</code>: no proof is public, and nothing here has been checked. The search tracks u(n) modulo four primes
+          Transcribed from SkolemProblem.lean in the statements archive released on 7 December 2026 (read 9 December 2026). The Lean proof
+          followed on 12 December and passed independent checks; it is not yet refereed. The search tracks u(n) modulo four primes
           near 2²⁶, so “no zero up to n” is proved; zeros past 20,000 are confirmed only modulo those primes.
         </DemoNote>
       </DemoControls>
@@ -198,7 +198,7 @@ function ClaimCallout({ allZero, zeros, checked, running, N }: { allZero: boolea
     return (
       <DemoCallout>
         The search found a zero at n = {zeros[0]}, so this case is settled without any bound: a search always finds a zero when there is one. The hard case is a
-        recurrence with no zeros, where a search never ends. That is what the claimed bound would end.
+        recurrence with no zeros, where a search never ends. A bound gives it a place to stop.
       </DemoCallout>
     );
   }
@@ -207,9 +207,9 @@ function ClaimCallout({ allZero, zeros, checked, running, N }: { allZero: boolea
       No zero up to n = {grouped(checked)}{running ? ' so far' : ''}.{' '}
       {N <= 4
         ? 'At order 4 or less this is already decidable, by Baker’s theorem, with a bound you could search. '
-        : 'From order 5 no algorithm is known in the published literature. '}
-      If the claimed statement is true, a search to the tower above would settle every case, which would solve the Skolem problem in principle. No computer could
-      run that search: the claim is a proof of decidability, not a practical method. And it is unverified: every proof in the file is <code>sorry</code>.
+        : 'From order 5 no published method gives an algorithm. '}
+      The December theorem says that a search to the tower above settles every case, which solves the Skolem problem in principle. No computer could run that
+      search: it is a proof of decidability, not a practical method. Lean has checked it, and mathematicians have not yet refereed it.
     </DemoCallout>
   );
 }

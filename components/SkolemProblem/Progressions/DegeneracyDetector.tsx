@@ -112,7 +112,7 @@ function DegeneracyCallout({ report }: { report: DegeneracyReport }) {
     return (
       <DemoCallout tone="emerald">
         No ratio of two distinct roots is a root of unity: the recurrence is non-degenerate. By the Skolem–Mahler–Lech theorem it then has only finitely many zeros,
-        possibly none. Which ones, nobody can compute in general.
+        possibly none. The theorem does not say how to find them.
       </DemoCallout>
     );
   }

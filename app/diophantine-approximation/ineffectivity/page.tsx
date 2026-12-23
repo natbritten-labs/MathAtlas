@@ -130,12 +130,13 @@ export default function IneffectivityPage() {
             .
           </p>
           <p>
-            No effective version of Roth’s exponent 2 + δ was known for any algebraic number of degree 3 or more for seventy years. In December 2026 one was announced
-            with Lean statements but no public proofs; see{' '}
+            No effective version of Roth’s exponent 2 + δ was known for any algebraic number of degree 3 or more for seventy years. In December 2026 one was proved
+            in Lean, for every algebraic number, and an independent check confirmed that Lean accepts it. It is not yet refereed, and its threshold is far too large to
+            search; see{' '}
             <ModuleLink href="/diophantine-approximation/where-it-stands">
               Where It Stands
             </ModuleLink>
-            . An effective form of the abc conjecture would also make several of these results effective; see{' '}
+            . An effective form of the abc conjecture also makes several of these results effective; see{' '}
             <ModuleLink href="/abc-conjecture/what-is-proved">
               What Is Proved
             </ModuleLink>{' '}
@@ -146,7 +147,7 @@ export default function IneffectivityPage() {
 
       <SummaryCard title="Key Takeaways" theme="teal">
         <ul className="space-y-2 text-sm">
-          <li>A result is effective when its bounds can be computed. Roth’s theorem is not: it bounds the number of exceptions, not their size.</li>
+          <li>A result is effective when its bounds can be computed. Roth’s proof is not: it bounds the number of exceptions, not their size. An effective version was proved in Lean in December 2026 and is not yet refereed.</li>
           <li>The proof assumes one very large solution and rules out a much larger second one, so its bound depends on a solution nobody can locate.</li>
           <li>The gap principle spaces solutions out geometrically in log q, which is why they can be counted.</li>
           <li>Explicit measures such as Bennett’s and Voutier’s for ∛2 have worse exponents than Roth’s but hold for every q, and that is what solving equations needs.</li>

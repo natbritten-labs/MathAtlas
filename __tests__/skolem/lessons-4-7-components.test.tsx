@@ -134,7 +134,7 @@ describe('Orders Up to Four', () => {
     for (const name of ['Fibonacci', 'Ratio i', '2ⁿ + (−2)ⁿ', 'Two pairs on one circle', 'Order 4, nine zeros']) fireEvent.click(screen.getByRole('button', { name }));
     expect(screen.getByText(/decidable/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Two pairs on one circle' }));
-    expect(screen.getByText(/open: no known method/)).toBeInTheDocument();
+    expect(screen.getByText(/the wall: no published method/)).toBeInTheDocument();
   });
 });
 

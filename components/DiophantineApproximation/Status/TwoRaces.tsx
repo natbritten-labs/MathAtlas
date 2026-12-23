@@ -11,8 +11,8 @@ import { INK, disc, drawAxes, drawCurve, label, makePlot, useCanvas } from '../s
  * Two races for ∛2, drawn over time. Violet: the best exponent μ for which |∛2 − p/q| < q^(−μ) is
  * known to have only finitely many solutions, by any proof. Emerald: the best exponent with an
  * explicit constant valid for every q, so that the exceptions can actually be listed. The violet
- * curve reached 2 in 1955; the emerald one has been stuck above 2.43 since 2007. The sky point is
- * the claim of December 2026.
+ * curve reached 2 in 1955; the emerald one, the published record, has stood above 2.43 since 2007.
+ * The sky point is the effective Roth theorem proved in Lean in December 2026, not yet refereed.
  */
 
 const Y0 = 1840;
@@ -68,7 +68,7 @@ export function TwoRaces() {
       drawCurve(ctx, plot, [...EFFECTIVE.filter(([x]) => x <= year), [year, eff.mu]], INK.effective, 2.5);
       if (year >= 2026) {
         disc(ctx, plot.x(2026), plot.y(2), 5, INK.claim);
-        label(ctx, 'claimed 2026', plot.x(2026) - 8, plot.y(2) + 14, INK.claim, 'right');
+        label(ctx, 'Lean proof, 2026', plot.x(2026) - 8, plot.y(2) + 14, INK.claim, 'right');
       }
       // labels on the steps that have happened
       for (const m of CBRT2_MEASURES.slice(1)) {
@@ -107,7 +107,7 @@ export function TwoRaces() {
         <Legend>
           <Key colour={INK.ineffective}>best exponent by any proof</Key>
           <Key colour={INK.effective}>best exponent with an explicit constant</Key>
-          <Key colour={INK.claim}>claimed effective 2 + ε (unverified)</Key>
+          <Key colour={INK.claim}>effective 2 + ε: Lean proof, not yet refereed</Key>
         </Legend>
         <RaceCallout year={year} any={any.mu} eff={eff.mu} />
         <DemoNote>
@@ -147,8 +147,9 @@ function RaceCallout({ year, any, eff }: { year: number; any: number; eff: numbe
   }
   return (
     <DemoCallout tone="cyan">
-      The sky point is the December 2026 announcement: an effective 2 + ε for every algebraic number, which would close the gap at once. It is a statement
-      in Lean whose proof has not been released, so the emerald curve, the published record, still stands at {eff}.
+      The sky point is the effective Roth theorem of December 2026: exponent 2 + ε with an explicit threshold, for every algebraic number. If it stands, it
+      closes the gap. Lean has checked the proof and mathematicians have not yet refereed it, so the emerald curve, the published record, stays at {eff}. The
+      threshold is far too large to search, so for solving x³ − 2y³ = m the older bounds are still the ones to use.
     </DemoCallout>
   );
 }
