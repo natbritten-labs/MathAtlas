@@ -21,6 +21,7 @@ import {
   sub,
   type Expr,
   type FnName,
+  type RealFnName,
 } from './expr';
 
 type DiffRule =
@@ -60,7 +61,7 @@ const ONE = num(1);
 const TWO = num(2);
 
 /** The table entry for each built-in function, as (f(u))′ = f′(u)·u′ or with x. */
-const TABLE: Record<FnName, [string, string]> = {
+const TABLE: Record<RealFnName, [string, string]> = {
   sin: ['(sin x)′ = cos x', '(sin u)′ = cos u · u′'],
   cos: ['(cos x)′ = −sin x', '(cos u)′ = −sin u · u′'],
   tan: ['(tan x)′ = sec² x', '(tan u)′ = sec² u · u′'],
@@ -182,7 +183,7 @@ export function diffSteps(e: Expr, v = 'x'): DiffStep {
       const outer = fnDerivative(e.f, u);
       const chain = !isV(u);
       const label = FN_NAMES[e.f] ?? e.f;
-      const [plain, chained] = TABLE[e.f];
+      const [plain, chained] = TABLE[e.f as RealFnName];
       const s = step(
         'function', chain ? `Chain rule with ${label}` : `Table: ${label}`, chain ? chained : plain,
         mul(outer, inner.output), chain ? [inner] : [], chain

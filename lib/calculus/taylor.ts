@@ -13,6 +13,7 @@
 
 import { diff, div, equal, evaluate, mul, num, pow, type Expr } from './expr';
 import * as C from '../complex/arithmetic';
+import { runStep } from '../complex/formula';
 
 // ---------------------------------------------------------- jet arithmetic
 
@@ -155,7 +156,7 @@ export function jet(e: Expr, a: number, N: number, v = 'x'): Float64Array {
       case 'num':
         return constJet(e.v, N);
       case 'const':
-        return constJet(e.n === 'π' ? Math.PI : Math.E, N);
+        return constJet(e.n === 'π' ? Math.PI : e.n === 'e' ? Math.E : NaN, N);
       case 'var': {
         if (e.n !== v) return new Float64Array(N + 1).fill(NaN);
         const out = constJet(a, N);
@@ -229,6 +230,8 @@ export function jet(e: Expr, a: number, N: number, v = 'x'): Float64Array {
             return A[0] > 0 ? A : A[0] < 0 ? A.map((x) => -x) : new Float64Array(N + 1).fill(NaN);
           case 'sign':
             return A[0] !== 0 ? constJet(Math.sign(A[0]), N) : new Float64Array(N + 1).fill(NaN);
+          default: // the complex dialect's functions, which never reach here
+            return new Float64Array(N + 1).fill(NaN);
         }
       }
     }
@@ -388,7 +391,7 @@ export const RADIUS_PRESETS: RadiusPreset[] = [
     id: 'runge',
     label: '1/(1 + x²)',
     src: '1/(1 + x^2)',
-    complex: (z) => C.divide(ONE, C.add(ONE, C.multiply(z, z))),
+    complex: (z) => C.div(ONE, C.add(ONE, C.mul(z, z))),
     singularities: () => [{ re: 0, im: 1 }, { re: 0, im: -1 }],
     aRange: [-2.5, 2.5],
     yRange: [-0.6, 1.6],
@@ -398,7 +401,7 @@ export const RADIUS_PRESETS: RadiusPreset[] = [
     id: 'geometric',
     label: '1/(1 − x)',
     src: '1/(1 - x)',
-    complex: (z) => C.divide(ONE, C.subtract(ONE, z)),
+    complex: (z) => C.div(ONE, C.sub(ONE, z)),
     singularities: () => [{ re: 1, im: 0 }],
     aRange: [-2.5, 0.8],
     yRange: [-3, 5],
@@ -418,7 +421,7 @@ export const RADIUS_PRESETS: RadiusPreset[] = [
     id: 'tan',
     label: 'tan x',
     src: 'tan(x)',
-    complex: (z) => C.tan(z),
+    complex: (z) => runStep('tan', z),
     singularities: (a) => {
       const k = Math.round(a / Math.PI);
       return [-2, -1, 0, 1].map((j) => ({ re: (k + j) * Math.PI + Math.PI / 2, im: 0 }));
