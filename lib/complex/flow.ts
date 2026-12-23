@@ -164,3 +164,30 @@ export function streamline(body: Body, start: Complex, alpha: number, gamma: num
 export function fringePoint(w: Complex, gap = 1): Complex {
   return scale(add(add(cx(1), w), exp(w)), gap / TAU);
 }
+
+/** The w with |Im w| ≤ π that `fringePoint` sends to z, by a coarse search and Newton's method. */
+export function fringeInverse(z: Complex, gap = 1): Complex {
+  const t = scale(z, TAU / gap);
+  const [low, high] = [Math.min(-3, t.re - 2), Math.log(abs(t) + 3)];
+  let best = cx(0);
+  let miss = Infinity;
+  for (let i = 0; i <= 30; i++)
+    for (let j = 0; j <= 16; j++) {
+      const w = cx(low + ((high - low) * i) / 30, Math.PI * (j / 8 - 1) * 0.98);
+      const d = abs(sub(add(add(cx(1), w), exp(w)), t));
+      if (d < miss) [best, miss] = [w, d];
+    }
+  for (let k = 0; k < 40; k++) {
+    const e = exp(best);
+    const step = div(sub(add(add(cx(1), best), e), t), add(cx(1), e));
+    if (!(abs(step) < 1e6)) break;
+    // a full step can jump out of the strip near the plates' edges
+    const s = Math.min(1, 0.5 / (abs(step) || 1));
+    best = cx(best.re - s * step.re, Math.max(-Math.PI, Math.min(Math.PI, best.im - s * step.im)));
+    if (abs(step) < 1e-13) break;
+  }
+  return best;
+}
+
+/** Field strength at the point with potential coordinate w, as a multiple of the field deep between the plates. */
+export const fringeField = (w: Complex): number => 1 / abs(add(cx(1), exp(w)));
