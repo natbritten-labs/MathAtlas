@@ -1,5 +1,5 @@
 export type Point = [number, number, number, number];
-export type Edge = [number, number];
+type Edge = [number, number];
 export interface Shape {
   points: Point[];
   edges: Edge[];
@@ -95,7 +95,6 @@ function dual({ points, edges }: Shape) {
   });
   return regular(centers);
 }
-export const solids = ['5-cell', 'Tesseract', '16-cell', '24-cell', '120-cell', '600-cell'];
 const cache = new Map<number, Shape>();
 export function solid(i: number): Shape {
   if (!cache.has(i)) {

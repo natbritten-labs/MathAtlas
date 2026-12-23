@@ -1,6 +1,6 @@
 import { cube, solid, rotate, slice, combine, loop, sphere, project, type Shape, type Point } from './geometry';
 
-export const diagonal = [0, 0, 0, 45, (Math.atan(1 / Math.sqrt(2)) * 180) / Math.PI, 30];
+const diagonal = [0, 0, 0, 45, (Math.atan(1 / Math.sqrt(2)) * 180) / Math.PI, 30];
 export const mazeKinds = ['open', 'maze', 'path'];
 export function initial(kind: string) {
   const angles = ['tip', 'middle', 'truncated'].includes(kind) ? [...diagonal] : [0, 0, 0, 0, 0, 0];
