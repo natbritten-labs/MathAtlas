@@ -11,7 +11,7 @@ import { WhereEachVersionStands } from '@/components/Poincare/Remains/WhereEachV
 export const metadata: Metadata = {
   title: 'What Remains | Poincaré Conjecture | MathAtlas',
   description:
-    'Count the smooth spheres in every dimension up to 20, find all 28 smooth 7-spheres as solutions of polynomial equations, and see which versions of the Poincaré conjecture are settled and which, in dimension 4, are still open.',
+    'Count the smooth spheres in every dimension up to 20, find all 28 smooth 7-spheres as solutions of polynomial equations, and see where each version of the Poincaré conjecture stands, including the December 2026 Lean proofs that exotic 4-spheres exist.',
 };
 
 const LINK = 'text-primary underline underline-offset-2';
@@ -22,8 +22,8 @@ export default function WhatRemainsPage() {
       <PageHeader title="What Remains" theme="rose">
         <p>
           As a statement about shape, the Poincaré conjecture is now proved in every dimension. Ask instead for smoothness, a sphere you can do calculus on, and the
-          answer changes: some dimensions carry exotic spheres, shaped like the sphere but not smoothly the same, and in dimension 4 nobody knows. Below, the counts are
-          computed live.
+          answer changes: some dimensions carry exotic spheres, shaped like the sphere but not smoothly the same. Dimension 4 held out longest: in December 2026 two Lean proofs, checked by computer and not yet refereed, showed that exotic 4-spheres exist.
+          Below, the counts are computed live.
         </p>
       </PageHeader>
 
@@ -34,7 +34,7 @@ export default function WhatRemainsPage() {
           theme="rose"
           description={
             <p>
-              Tap a bar to see how many smooth n-spheres there are and where the count comes from; dimension 4 is the question mark. Then drag the slider to watch the
+              Tap a bar to see how many smooth n-spheres there are and where the count comes from; dimension 4 is a question mark, because its count is unknown. Then drag the slider to watch the
               count of one family of exotic spheres explode.
             </p>
           }
@@ -128,7 +128,7 @@ export default function WhatRemainsPage() {
           theme="rose"
           description={
             <p>
-              Tap any cell to see who settled that version in that dimension, and when. The amber cells in dimension 4 are what remains; below the grid, open what Ricci
+              Tap any cell to see who settled that version in that dimension, and when. The violet cells in dimension 4 are the newest, from December 2026; below the grid, open what Ricci
               flow did next.
             </p>
           }
@@ -143,19 +143,35 @@ export default function WhatRemainsPage() {
           </p>
           <p>
             <strong>Exotic ℝ⁴.</strong> Every ℝⁿ with n ≠ 4 has exactly one smooth structure. ℝ⁴ has exotic ones, which came out of the work of Freedman and Donaldson,
-            and Clifford Taubes showed in 1987 that there are uncountably many. Whether S⁴ has even one exotic twin is the smooth 4-dimensional Poincaré conjecture, one
-            of the central open problems of topology as of 2026. Candidates have come and gone: Selman Akbulut showed in 2010 that an infinite family of Cappell–Shaneson
-            homotopy 4-spheres are standard. See also{' '}
+            and Clifford Taubes showed in 1987 that there are uncountably many. Whether S⁴ has even one exotic twin is the question of the smooth 4-dimensional
+            Poincaré conjecture, for decades one of the central open problems of topology. Candidates came and went: Selman Akbulut showed in 2010 that an infinite family of
+            Cappell–Shaneson homotopy 4-spheres are standard. See also{' '}
             <Link href="/poincare-conjecture/higher-dimensions-first" className={LINK}>
               Higher Dimensions First
             </Link>{' '}
             for why dimensions 5 and up were easier.
           </p>
           <p>
+            <strong>December 2026: exotic 4-spheres.</strong> On 4 December 2026 OpenAI posted a{' '}
+            <a href="https://github.com/openai/math/blob/main/history.md#december-4-2026" target="_blank" rel="noreferrer" className={LINK}>
+              proof written in Lean
+            </a>{' '}
+            that some smooth 4-manifold is homeomorphic to S⁴ but not diffeomorphic to it, so the smooth conjecture is false. Three days later Ciprian Manolescu posted a{' '}
+            <a href="https://github.com/manolesc/ExoticFourSphere" target="_blank" rel="noreferrer" className={LINK}>
+              second Lean proof
+            </a>
+            , produced by Levent Alpöge at Anthropic, which shares no code with the first. Andrew Sutherland of MIT{' '}
+            <a href="https://math.mit.edu/~drew/exotic4sphere/" target="_blank" rel="noreferrer" className={LINK}>
+              checked both independently
+            </a>{' '}
+            and every check passed. OpenAI’s six accompanying papers claim more, including infinitely many exotic 4-spheres; the Lean proofs do not cover that, and the papers are
+            not yet refereed.
+          </p>
+          <p>
             <strong>What the proof taught.</strong> Perelman’s proof made geometric flows a working tool: Ricci flow has since proved the differentiable sphere theorem
             (Brendle and Schoen, 2009), and geometrisation, proved along the way, frames work such as Agol’s 2012 proof of the virtual Haken conjecture. Perelman was
             awarded the Fields Medal in 2006 and declined it; in 2010 the Clay Mathematics Institute awarded him the Millennium Prize for the Poincaré conjecture, and he
-            declined that too. The status facts on this page are as of 2026. See also{' '}
+            declined that too. The status facts on this page are as of 23 December 2026. See also{' '}
             <Link href="/geometric-flows/ricci-flow" className={LINK}>
               Ricci flow in Geometric Flows
             </Link>
@@ -181,7 +197,7 @@ export default function WhatRemainsPage() {
           <li>The topological Poincaré conjecture is true in every dimension: Smale for 5 and up, Freedman for 4, Perelman for 3.</li>
           <li>The smooth version fails in many dimensions: S⁷ carries 28 smooth structures, first found by Milnor in 1956.</li>
           <li>Brieskorn found all 28 smooth 7-spheres as solutions of simple polynomial equations, told apart by a signature mod 28.</li>
-          <li>In dimension 4 the smooth Poincaré conjecture is still open: no exotic 4-sphere is known, and none is ruled out.</li>
+          <li>In dimension 4 the smooth Poincaré conjecture is false, by two independent Lean proofs of December 2026: exotic 4-spheres exist. The papers are not yet refereed, and the count is unknown.</li>
         </ul>
       </SummaryCard>
     </PoincarePageLayout>
