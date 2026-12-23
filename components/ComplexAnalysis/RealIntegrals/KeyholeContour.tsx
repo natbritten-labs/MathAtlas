@@ -44,7 +44,7 @@ export function KeyholeContour() {
           pen.line([cx(inner, -gap), cx(outer, -gap)], INK.other, { width: 3, halo: true });
           pen.line(arc(outer), INK.path, { width: 3, halo: true });
           pen.line(arc(inner, true), INK.bad, { width: 3, halo: true });
-          pen.dot(cx(-1), INK.exact, 6);
+          pen.cross(cx(-1), INK.exact);
           pen.text(cx(-1), 'pole', INK.exact);
         }} />
       </div>

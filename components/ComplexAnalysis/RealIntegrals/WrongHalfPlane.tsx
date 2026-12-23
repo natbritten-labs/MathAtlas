@@ -60,7 +60,7 @@ export function WrongHalfPlane() {
         <Plane view={{ re: 0, im: 0, half: 1.15 * Math.max(R, 3) }} paint={f} label="Phase portrait of the integrand with a half-circle contour" overlay={(pen) => {
           pen.line([cx(-R), cx(R)], INK.output, { width: 3.5, halo: true });
           pen.line(arcPath, INK.path, { width: 3, halo: true });
-          for (const s of [cx(0, 1), cx(0, -1)]) pen.dot(s, s.im * sign > 0 ? INK.exact : INK.background, 5);
+          for (const s of [cx(0, 1), cx(0, -1)]) pen.cross(s, s.im * sign > 0 ? INK.exact : INK.white);
         }} />
         <LineChart
           label="Size of the integral along each arc against R"

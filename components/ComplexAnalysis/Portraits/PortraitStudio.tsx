@@ -52,11 +52,8 @@ export function PortraitStudio() {
             if (settledF !== f) return;
             for (const p of points) {
               const n = Math.abs(p.order);
-              if (p.order > 0) pen.dot(p.z, INK.white, 4.5);
-              else {
-                pen.dot(p.z, INK.background, 5.5);
-                pen.dot(p.z, INK.background, 2);
-              }
+              if (p.order > 0) pen.ring(p.z);
+              else pen.cross(p.z);
               if (n > 1) pen.text(p.z, `×${n}`, INK.white, { dx: 9, dy: -6 });
             }
           }}
@@ -66,8 +63,8 @@ export function PortraitStudio() {
         <FormulaInput formula={f} onChange={setF} presets={PRESETS} />
         <PortraitKey contours={contours} onContours={setContours} />
         <div className="space-y-1 text-sm">
-          <p><strong>Zeros in view</strong> (white dots): <span className="font-mono text-xs">{f.analytic ? list(zeros) || 'none' : 'not searched for'}</span></p>
-          <p><strong>Poles in view</strong> (dark dots): <span className="font-mono text-xs">{f.analytic ? list(poles) || 'none' : 'not searched for'}</span></p>
+          <p><strong>Zeros in view</strong> (ringed): <span className="font-mono text-xs">{f.analytic ? list(zeros) || 'none' : 'not searched for'}</span></p>
+          <p><strong>Poles in view</strong> (crossed): <span className="font-mono text-xs">{f.analytic ? list(poles) || 'none' : 'not searched for'}</span></p>
         </div>
         <DemoCallout>
           {!f.analytic
@@ -81,7 +78,7 @@ export function PortraitStudio() {
                 : 'No zeros or poles in this window. Zoom out, or try another formula.'}
         </DemoCallout>
         <DemoNote>
-          Write * or nothing for multiplication, ^ for powers, and any of i, π, e, exp, log, sqrt, sin, cos, tan, sinh, cosh, gamma, conj, Re, Im and |z|. The dots are not looked up. The window is cut into cells, the turns of f(z) round each are counted, and the cells that turn are refined.
+          Write * or nothing for multiplication, ^ for powers, and any of i, π, e, exp, log, sqrt, sin, cos, tan, sinh, cosh, gamma, conj, Re, Im and |z|. The marks are not looked up. The window is cut into cells, the turns of f(z) round each are counted, and the cells that turn are refined.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

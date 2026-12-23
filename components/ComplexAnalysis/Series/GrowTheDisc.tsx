@@ -48,7 +48,7 @@ export function GrowTheDisc() {
           handles={[{ id: 'c', label: 'The centre c of the series', z: c, onMove: setC, tag: 'c' }]}
           overlay={(pen) => {
             if (R < 9) pen.line(circle(c, R, 160), INK.path, { closed: true, halo: true });
-            for (const s of list) pen.dot(s.z, INK.background, 5);
+            for (const s of list) pen.cross(s.z);
           }}
         />
         <Plane

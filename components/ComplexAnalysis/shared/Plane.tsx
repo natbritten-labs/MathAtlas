@@ -21,6 +21,9 @@ export interface Pen {
   y: (im: number) => number;
   line: (points: readonly Complex[], colour: string, options?: { width?: number; dash?: number[]; closed?: boolean; halo?: boolean; fill?: string }) => void;
   dot: (z: Complex, colour: string, radius?: number) => void;
+  /** Zeros are ringed and poles crossed, as engineers mark them, so that neither depends on colour. */
+  ring: (z: Complex, colour?: string, radius?: number) => void;
+  cross: (z: Complex, colour?: string, radius?: number) => void;
   arrow: (from: Complex, to: Complex, colour: string, width?: number) => void;
   text: (z: Complex, s: string, colour?: string, options?: { dx?: number; dy?: number; align?: CanvasTextAlign; size?: number }) => void;
 }
@@ -59,8 +62,29 @@ function makePen(ctx: CanvasRenderingContext2D, width: number, height: number, v
     }
     if (closed) ctx.closePath();
   };
+  /** Stroke a small mark in a colour over a dark outline. */
+  const mark = (z: Complex, colour: string, shape: (px: number, py: number) => void) => {
+    if (!Number.isFinite(z.re) || !Number.isFinite(z.im)) return;
+    ctx.save();
+    ctx.lineCap = 'round';
+    for (const [c, w] of [['rgba(0, 0, 0, 0.8)', 5.5], [colour, 2.5]] as const) {
+      ctx.strokeStyle = c;
+      ctx.lineWidth = w;
+      ctx.beginPath();
+      shape(x(z.re), y(z.im));
+      ctx.stroke();
+    }
+    ctx.restore();
+  };
   return {
     ctx, width, height, unit, x, y,
+    ring: (z, colour = INK.white, r = 5.5) => mark(z, colour, (px, py) => ctx.arc(px, py, r, 0, 2 * Math.PI)),
+    cross: (z, colour = INK.white, r = 4.5) => mark(z, colour, (px, py) => {
+      for (const s of [-1, 1]) {
+        ctx.moveTo(px - r, py - s * r);
+        ctx.lineTo(px + r, py + s * r);
+      }
+    }),
     line: (points, colour, { width: w = 2, dash = [], closed, halo, fill } = {}) => {
       if (points.length < 2) return;
       ctx.save();

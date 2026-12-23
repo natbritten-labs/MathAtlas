@@ -66,7 +66,7 @@ export function DeformThePath() {
             pen.line([...path, ...reference.slice().reverse()], 'transparent', { closed: true, fill: 'rgba(10, 10, 26, 0.28)' });
             drawPath(pen, reference, INK.white, { closed: false, arrows: 2 });
             drawPath(pen, path, INK.path, { closed: false });
-            for (const p of poles) pen.dot(p.z, INK.background, 5);
+            for (const p of poles) pen.cross(p.z);
             pen.dot(A, INK.white, 4);
             pen.dot(B, INK.white, 4);
           }}

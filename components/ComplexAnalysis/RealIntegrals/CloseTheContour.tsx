@@ -55,7 +55,7 @@ export function CloseTheContour() {
           pen.line(arcPath, INK.path, { width: 3, halo: true });
           pen.arrow(cx(-0.1 * R), cx(0.1 * R), INK.output, 2);
           pen.arrow(arcPath[45], arcPath[50], INK.path, 2);
-          for (const s of list) pen.dot(s.z, within.includes(s) ? INK.exact : INK.background, 5);
+          for (const s of list) pen.cross(s.z, within.includes(s) ? INK.exact : INK.white);
         }} />
         <LineChart
           label="Size of the arc’s share against R"

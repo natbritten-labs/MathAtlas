@@ -50,7 +50,7 @@ export function DragTheRoots() {
             label: `${isPole(k) ? 'Pole' : 'Zero'} ${NAMES[k]}`,
             z,
             tag: NAMES[k],
-            colour: isPole(k) ? INK.background : INK.white,
+            colour: isPole(k) ? INK.white : INK.background,
             onMove: (to) => setP((all) => all.map((v, j) => (j === k ? to : v))),
           }))}
         />
@@ -58,7 +58,7 @@ export function DragTheRoots() {
       <DemoControls>
         <OptionGroup aria-label="Function" options={[{ value: 'polynomial', label: '(z − a)(z − b)(z − c)(z − d)' }, { value: 'fraction', label: '(z − a)(z − b)/((z − c)(z − d))' }]} value={kind} onValueChange={setKind} className="flex-wrap" />
         <PortraitKey contours={contours} onContours={setContours} />
-        <Legend items={kind === 'fraction' ? [[INK.white, 'zeros a and b'], ['#475569', 'poles c and d']] : [[INK.white, 'the four zeros']]} />
+        <Legend items={kind === 'fraction' ? [['#475569', 'zeros a and b, dark'], [INK.white, 'poles c and d, white']] : [['#475569', 'the four zeros']]} />
         <DemoCallout>{message}</DemoCallout>
         {coefficients && (
           <p className="break-words font-mono text-xs leading-relaxed text-muted-foreground">

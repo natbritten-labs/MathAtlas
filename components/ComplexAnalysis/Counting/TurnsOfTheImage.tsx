@@ -63,7 +63,7 @@ export function TurnsOfTheImage() {
           handles={[loopHandle(state)]}
           overlay={(pen) => {
             drawPath(pen, loop);
-            for (const p of inside) pen.dot(p.z, p.order > 0 ? INK.white : INK.background, 5);
+            for (const p of inside) (p.order > 0 ? pen.ring : pen.cross)(p.z);
             pen.dot(here, INK.input, 7);
           }}
         />
@@ -86,7 +86,7 @@ export function TurnsOfTheImage() {
         <FormulaInput formula={f} onChange={setF} presets={PRESETS} check={onlyAnalytic} />
         <LoopTools state={state} />
         <LabeledSlider label="walk the loop" value={walked} min={0} max={100} displayValue={`${walked}%`} onValueChange={setWalked} />
-        <Legend items={[[INK.input, 'z, and f(z)'], [INK.white, 'zeros of f'], ['#475569', 'poles of f']]} />
+        <Legend items={[[INK.input, 'z, and f(z)'], ['○', 'zeros of f'], ['×', 'poles of f']]} />
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={ok ? minus(turns) : '–'} label="turns of f(z) round 0" />
           <DemoStat value={ok ? minus(zeros) : '–'} label="zeros inside, with order" />

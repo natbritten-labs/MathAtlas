@@ -64,7 +64,7 @@ export function LaurentRings() {
       <div className="grid gap-3 p-3 sm:grid-cols-2 sm:p-4">
         <Plane view={VIEW} paint={f} label={`Phase portrait of ${f.text}, with a ring`} caption={f.text} handles={[{ id: 'c', label: 'The centre c', z: c, onMove: (z) => setC(abs(z) < 0.12 ? cx(0) : z), tag: 'c', keyStep: 0.13 }]} overlay={(pen) => {
           ring(pen);
-          for (const s of list) pen.dot(s.z, INK.background, 5);
+          for (const s of list) pen.cross(s.z);
         }} />
         <Plane view={VIEW} paint={sum} label="Phase portrait of the Laurent series" caption={`Its series in this ring, powers −${n} to ${n}`} overlay={ring} />
       </div>

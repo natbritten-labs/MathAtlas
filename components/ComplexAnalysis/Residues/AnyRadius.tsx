@@ -46,8 +46,7 @@ export function AnyRadius() {
       <div className="grid items-center gap-3 p-3 sm:p-4 md:grid-cols-2">
         <Plane view={{ re: a.re, im: a.im, half: 3.2 }} paint={f} label={`Phase portrait of ${f.text} with a circle round a singularity`} overlay={(pen) => {
           pen.line(circle(a, r, 160), INK.path, { closed: true, halo: true });
-          for (const p of list) pen.dot(p.z, INK.background, 5);
-          if (s) pen.dot(a, INK.exact, 5.5);
+          for (const p of list) pen.cross(p.z, p === s ? INK.exact : INK.white);
         }} />
         <LineChart
           label="The integral over the circle, divided by 2πi, for every radius"

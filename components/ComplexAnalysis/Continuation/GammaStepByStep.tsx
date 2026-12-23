@@ -44,7 +44,7 @@ export function GammaStepByStep() {
             pen.ctx.fillStyle = 'rgba(10,10,26,0.86)';
             pen.ctx.fillRect(0, 0, x, pen.height);
             pen.line([cx(edge, -9), cx(edge, 9)], INK.path, { width: 2 });
-            for (let k = 0; k < strips + 1 && k < 5; k++) pen.dot(cx(-k), INK.bad, 5);
+            for (let k = 0; k < strips + 1 && k < 5; k++) pen.cross(cx(-k), INK.bad);
             if (used > 0) {
               for (let k = 0; k <= used; k++) pen.dot(cx(z.re + k, z.im), INK.output, 4);
               pen.arrow(z, from, INK.output, 2);

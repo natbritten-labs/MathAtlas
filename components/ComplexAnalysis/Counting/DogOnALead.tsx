@@ -61,7 +61,7 @@ export function DogOnALead() {
       <div ref={box} className="grid gap-3 p-3 sm:grid-cols-2 sm:p-4">
         <Plane view={VIEW} paint={both} label={`Phase portrait of ${both.text} with a circle`} caption="f + g, with its zeros" overlay={(pen) => {
           pen.line(loop, INK.path, { closed: true, halo: true });
-          for (const p of zeros) pen.dot(p.z, INK.white, 5);
+          for (const p of zeros) pen.ring(p.z);
           pen.dot(polar(r, (TAU * t) / 100), INK.input, 7);
         }} />
         <Plane view={{ re: 0, im: 0, half: 2.2 }} axes={false} label="You and the dog walking round 0" caption="You at f(z), the dog at f(z) + g(z), the lamp post at 0" overlay={(pen) => {

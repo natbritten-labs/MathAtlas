@@ -61,7 +61,7 @@ export function WhyItStops() {
               for (const p of s) pen.line([cx(c), p.z], INK.white, { width: 1.5, dash: [5, 4] });
             }
             pen.line([cx(-X), cx(X)], INK.output, { width: 2.5 });
-            for (const s of list) pen.dot(s.z, INK.background, 5);
+            for (const s of list) pen.cross(s.z);
             pen.dot(cx(c), INK.input, 6);
           }}
         />
@@ -82,7 +82,7 @@ export function WhyItStops() {
             : id === 'tanh'
               ? `Smooth, level and bounded on the line. But tanh z has poles at ±πi/2, and from ${formatReal(c, 1)} they are ${formatReal(R)} away.`
               : inside
-                ? `On the line nothing happens at the yellow marks. In the plane the circle has met the points i and −i, at distance √(1 + ${formatReal(c, 1)}²) = ${formatReal(R)}. A test point between the marks gets better as the degree rises.`
+                ? `On the line nothing happens at the yellow marks. In the plane the circle has met the points i and −i, at distance ${c === 0 ? '1' : `√(1 + ${formatReal(Math.abs(c), 1)}²) = ${formatReal(R)}`}. A test point between the marks gets better as the degree rises.`
                 : 'The test point is outside the disc. Raising the degree makes the error grow, not shrink.'}
         </DemoCallout>
       </DemoControls>

@@ -51,8 +51,8 @@ export function OntoTheCircle() {
         <Plane view={{ re: 0, im: 0, half: 3.2 }} paint={F[n]} params={params} label="The matching function of z, with the unit circle" overlay={(pen) => {
           pen.line(circle(cx(0), 1, 160), INK.path, { closed: true, halo: true });
           if (!fails) {
-            pen.dot(cx(p), INK.exact, 5.5);
-            if (!flat) pen.dot(cx(1 / p), INK.background, 5);
+            pen.cross(cx(p), INK.exact);
+            if (!flat) pen.cross(cx(1 / p));
           }
         }} />
       </div>
@@ -60,7 +60,7 @@ export function OntoTheCircle() {
         <LabeledSlider label="a" value={a} min={1.05} max={3} step={0.05} displayValue={formatReal(a)} onValueChange={setA} />
         <LabeledSlider label="b" value={b} min={-2} max={2} step={0.05} displayValue={formatReal(b)} onValueChange={setB} />
         <LabeledSlider label="n" value={n} min={0} max={4} onValueChange={setN} />
-        <Legend items={[[INK.path, 'the unit circle, z = e^(iθ)'], [INK.exact, 'the pole inside'], ['#475569', 'its partner outside, at 1/p']]} />
+        <Legend items={[[INK.path, 'the unit circle, z = e^(iθ)'], [INK.exact, 'the pole inside'], ['×', 'its partner outside, at 1/p']]} />
         <PortraitKey />
         <TwoSides left={direct === null ? null : cx(direct)} right={right} leftLabel="the integral, from 4096 values of the graph" rightLabel="2πi × the one residue inside" digits={8} tolerance={1e-8} />
         <DemoCallout tone={fails ? 'rose' : undefined}>

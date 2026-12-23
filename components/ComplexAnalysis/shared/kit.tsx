@@ -135,7 +135,11 @@ export function PortraitKey({ contours, onContours }: { contours?: boolean; onCo
           <text x={30} y={59}>−i</text>
         </g>
       </svg>
-      <span className="min-w-32 flex-1">Colour is the direction of f(z). Zeros are dark, poles are white.</span>
+      <span className="min-w-32 flex-1">
+        {palette === 'wheel'
+          ? 'Colour is the direction of f(z). Zeros are dark, poles are white.'
+          : 'Colour is the direction of f(z): positive numbers pale, negative ones dark. All the colours meet at a zero or a pole.'}
+      </span>
       <button type="button" className="min-h-8 rounded-full border px-3 hover:bg-muted" onClick={() => setPalette(palette === 'wheel' ? 'blue-yellow' : 'wheel')}>
         {palette === 'wheel' ? 'Use blue–yellow colours' : 'Use rainbow colours'}
       </button>
@@ -149,12 +153,15 @@ export function PortraitKey({ contours, onContours }: { contours?: boolean; onCo
 }
 
 /** A legend of colours for drawings on the dark background. */
+/** Each entry is a colour, or the mark ○ or × that zeros and poles carry in the pictures. */
 export function Legend({ items }: { items: readonly (readonly [colour: string, meaning: React.ReactNode])[] }) {
   return (
     <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
       {items.map(([colour, meaning], k) => (
         <span key={k} className="inline-flex items-center gap-1.5">
-          <span aria-hidden className="inline-block h-2.5 w-2.5 shrink-0 rounded-sm" style={{ background: colour }} />
+          {colour === '○' || colour === '×'
+            ? <span aria-hidden className="w-2.5 shrink-0 text-center text-sm font-bold leading-none text-foreground">{colour}</span>
+            : <span aria-hidden className="inline-block h-2.5 w-2.5 shrink-0 rounded-sm" style={{ background: colour }} />}
           <span>{meaning}</span>
         </span>
       ))}

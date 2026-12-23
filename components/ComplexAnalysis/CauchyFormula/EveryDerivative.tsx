@@ -70,7 +70,7 @@ export function EveryDerivative() {
           handles={[{ id: 'a', label: 'The point a', z: a, onMove: setA, tag: 'a' }]}
           overlay={(pen) => {
             pen.line(circle(a, r, 120), INK.path, { closed: true, halo: true });
-            for (const p of poles) pen.dot(p.z, INK.background, 5);
+            for (const p of poles) pen.cross(p.z);
           }}
         />
       </div>
@@ -104,7 +104,7 @@ export function EveryDerivative() {
           {!fine
             ? 'The circle runs through a singularity. Change its radius.'
             : inside.length
-              ? 'There is a singularity inside the circle, and the first column has stopped being about f at a. Shrink the circle until the dark dot is outside.'
+              ? 'There is a singularity inside the circle, and the first column has stopped being about f at a. Shrink the circle until the cross is outside.'
               : 'One set of values on one circle gives every derivative at a. The circle can be any size that keeps singularities out, and the numbers do not change.'}
         </DemoCallout>
         <DemoNote>M is the largest |f| on the circle. The last column is Cauchy’s bound: no derivative can exceed it in size.</DemoNote>

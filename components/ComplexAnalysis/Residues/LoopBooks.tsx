@@ -48,7 +48,7 @@ export function LoopBooks() {
           overlay={(pen) => {
             drawPath(pen, loop);
             for (const e of real) {
-              pen.dot(e.z, e.winding ? INK.exact : INK.background, 5.5);
+              pen.cross(e.z, e.winding ? INK.exact : INK.white);
               if (e.winding) pen.text(e.z, formatComplex(tidyZero(e.residue, 1e-6)), INK.exact, { dx: 9, dy: -9 });
             }
           }}
@@ -57,7 +57,7 @@ export function LoopBooks() {
       <DemoControls>
         <FormulaInput formula={f} onChange={setF} presets={PRESETS} check={onlyAnalytic} />
         <LoopTools state={state} />
-        <Legend items={[[INK.path, 'your loop'], [INK.exact, 'singularities it goes round, with their residues'], ['#475569', 'singularities it misses']]} />
+        <Legend items={[[INK.path, 'your loop'], [INK.exact, 'singularities it goes round, with their residues'], ['×', 'singularities it misses']]} />
         <PortraitKey />
         {inside.length > 0 && (
           <div className="overflow-x-auto rounded-lg" style={{ background: INK.background }}>
