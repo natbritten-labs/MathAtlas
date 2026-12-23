@@ -72,7 +72,7 @@ export default function ApplicationsPage() {
 
       <Part
         title="Where the Plates End"
-        intro="Between two large charged plates the field is uniform. At the edge it bulges out. One function, found by Maxwell, gives the whole pattern. Move the probe, then bend the plates back and watch the field at the edge."
+        intro="Between two large charged plates the field is uniform. At the edge it bulges out. One function, which Maxwell used in 1873, gives the whole pattern. Move the probe, then bend the plates back and watch the field at the edge."
         demo={<CapacitorEdge />}
         minHeight={900}
       >
