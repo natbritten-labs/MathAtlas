@@ -24,6 +24,11 @@ export const GLSL_LIBRARY = `
 const float PI = 3.14159265358979;
 const float LN2 = 0.69314718055995;
 const float BAD = 1.0e9;
+// atan(y, x) itself may return 0 for a point exactly on the negative axis: the standard leaves room, and some drivers use it
+float angle(float y, float x) {
+  if (y == 0.0) { return x < 0.0 ? PI : 0.0; }
+  return atan(y, x);
+}
 vec3 nrm(float x, float y, float k) {
   float m = max(abs(x), abs(y));
   if (m == 0.0) { return vec3(0.0, 0.0, 0.0); }
@@ -76,7 +81,7 @@ vec3 c_exp(vec3 a) {
 vec3 c_log(vec3 a) {
   if (abs(a.z) > 1.0e8) { return vec3(1.0, 0.0, BAD); }
   if (isZero(a) > 0.5) { return vec3(-1.0, 0.0, 20.0); }
-  float w = atan(a.y, a.x);
+  float w = angle(a.y, a.x);
   if (abs(a.z) < 1.5) {
     float x = up(a.x, a.z);
     float y = up(a.y, a.z);
@@ -135,7 +140,7 @@ vec3 c_atan(vec3 a) {
 vec3 c_Re(vec3 a) { return nrm(a.x, 0.0, a.z); }
 vec3 c_Im(vec3 a) { return nrm(a.y, 0.0, a.z); }
 vec3 c_abs(vec3 a) { return nrm(sqrt(a.x * a.x + a.y * a.y), 0.0, a.z); }
-vec3 c_arg(vec3 a) { return nrm(atan(a.y, a.x), 0.0, 0.0); }
+vec3 c_arg(vec3 a) { return nrm(angle(a.y, a.x), 0.0, 0.0); }
 vec3 c_sinPi(vec3 a) {
   float x = up(a.x, a.z);
   float n = floor(x + 0.5);

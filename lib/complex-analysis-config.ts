@@ -84,7 +84,7 @@ export const COMPLEX_ANALYSIS_PAGES: LessonInfo[] = [
     slug: 'real-integrals',
     title: 'Real Integrals by Contour',
     shortTitle: 'Real Integrals',
-    description: 'Close the contour and watch the arc die, or choose the wrong half-plane and watch it explode, turn trigonometric integrals into circles, and slip round a branch cut with a keyhole',
+    description: 'Close the contour and watch the arc die, or choose the wrong half-plane and see why its answer is wrong, turn trigonometric integrals into circles, and slip round a branch cut with a keyhole',
     demoCount: 4,
   },
   {

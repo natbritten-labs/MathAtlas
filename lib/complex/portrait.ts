@@ -152,7 +152,7 @@ void main() {
   vec3 w = f_eval(nrm(q.x, q.y, 0.0));
   if (abs(w.z) > 1.0e8) { outColor = vec4(vec3(70.0 / 255.0), 1.0); return; }
   bool zero = w.x == 0.0 && w.y == 0.0;
-  float phase = zero ? 0.0 : atan(w.y, w.x);
+  float phase = zero ? 0.0 : angle(w.y, w.x);
   float lm = zero ? -1.0e6 : 0.5 * log2(w.x * w.x + w.y * w.y) + w.z;
   vec3 lab = u_palette == 0 ? vec3(0.72, 0.135 * cos(phase + 0.5), 0.135 * sin(phase + 0.5)) : vec3(0.62 + 0.26 * cos(phase), 0.0, 0.15 * sin(phase));
   if (u_contours == 1) lab.x *= (0.82 + 0.18 * fract(lm)) * (0.9 + 0.1 * fract(phase * 6.0 / PI));
