@@ -1,0 +1,11 @@
+Ernst Kummer had a problem and half a solution. His new numbers, built from the p-th roots of one, do not always break into primes in a single way. But he noticed that he did not need so much. He needed only that p itself should not divide a certain count, the class number, which measures how badly factoring fails. Primes with that property he called regular. And for every regular prime, he proved Fermat's Last Theorem, all in one go.
+
+That would be of little use if you could not tell which primes are regular. Kummer found a test, and it is a strange one. It uses the Bernoulli numbers, a list of fractions that had been known for over a century from formulas for adding up powers.
+
+In the first demo you can slide through them. They start small, one sixth, minus one thirtieth, and then they explode. Stop at number thirty-two. The numerator turns red, because thirty-seven divides it. That makes thirty-seven irregular, the first prime that escapes Kummer's proof.
+
+Now test any prime you like. Each green cell is one Bernoulli number that causes no trouble. If they are all green, the theorem is proved for that exponent, there and then. A red cell means more work. Below one hundred there are only three bad primes: thirty-seven, fifty-nine and sixty-seven.
+
+How common are they? The last demo runs the test on hundreds of primes. The red line wobbles, and then settles close to the dashed line, just under forty percent. That dashed line comes from pretending that divisibility is a matter of chance.
+
+And here is an embarrassment that has lasted for more than a century. We can prove that there are infinitely many irregular primes. We cannot prove that there are infinitely many regular ones, although they seem to be the majority. So nobody can say that Kummer's wonderful theorem covers infinitely many prime exponents.
