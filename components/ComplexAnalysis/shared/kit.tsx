@@ -158,7 +158,9 @@ export function Legend({ items }: { items: readonly (readonly [colour: string, m
 
 /** Two numbers that a theorem says are equal, computed separately, and whether they are. */
 export function TwoSides({ left, right, leftLabel, rightLabel, digits = 6, tolerance = 1e-6 }: { left: Complex | null; right: Complex | null; leftLabel: React.ReactNode; rightLabel: React.ReactNode; digits?: number; tolerance?: number }) {
-  const agree = left && right && abs(sub(left, right)) <= tolerance * Math.max(1, abs(left));
+  const gap = left && right ? abs(sub(left, right)) / Math.max(1, abs(left)) : Infinity;
+  const agree = gap <= tolerance;
+  const close = gap <= 0.05;
   const cell = (z: Complex | null, label: React.ReactNode, colour: string) => (
     <div className="min-w-0">
       <div className="text-xs text-muted-foreground">{label}</div>
@@ -171,8 +173,8 @@ export function TwoSides({ left, right, leftLabel, rightLabel, digits = 6, toler
     <div className="grid items-center gap-2 rounded-lg p-3 sm:grid-cols-[1fr_auto_1fr] sm:gap-4" style={{ background: INK.background }}>
       <div className="contents [&_.text-muted-foreground]:text-slate-300">
         {cell(left, leftLabel, INK.measured)}
-        <div className="text-lg font-bold" style={{ color: agree ? INK.exact : INK.bad }} aria-label={agree ? 'equal' : 'not equal'}>
-          {agree ? '=' : left && right ? '≠' : '?'}
+        <div className="text-lg font-bold" style={{ color: agree ? INK.exact : close ? INK.measured : INK.bad }} aria-label={agree ? 'equal' : close ? 'nearly equal' : 'not equal'}>
+          {agree ? '=' : close ? '≈' : left && right ? '≠' : '?'}
         </div>
         {cell(right, rightLabel, INK.exact)}
       </div>
