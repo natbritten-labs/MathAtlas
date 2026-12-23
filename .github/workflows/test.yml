@@ -7,35 +7,64 @@ on:
     branches: [main]
 
 jobs:
-  test:
-    name: Run Tests
+  vitest:
+    name: Vitest (${{ matrix.shard }})
     runs-on: ubuntu-latest
-
     strategy:
+      fail-fast: false
       matrix:
-        node-version: [20.x]
+        shard: ['1/2', '2/2']
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup Node.js ${{ matrix.node-version }}
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node-version }}
+          node-version: 20.x
           cache: 'npm'
 
       - name: Install dependencies
         run: npm ci
 
       - name: Run tests
-        run: npm run test:run
+        run: npm run test:run -- --shard=${{ matrix.shard }}
+
+  build:
+    name: Production build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20.x
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
 
       - name: Run build
         run: npm run build
         env:
           # Type-checking nearly 3,000 source files outgrew Node 20's default 2 GB heap
           NODE_OPTIONS: --max-old-space-size=6144
+
+  # Branch protection requires this exact check for both tests and build.
+  test:
+    name: Run Tests (20.x)
+    needs: [vitest, build]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require all shards and the production build to pass
+        run: |
+          test "${{ needs.vitest.result }}" = success
+          test "${{ needs.build.result }}" = success
 
   lint:
     name: Lint Code
