@@ -71,7 +71,7 @@ export default function RsaPage() {
             </Link>
             ; a quantum computer running Shor&rsquo;s algorithm would factor efficiently (see also{' '}
             <Link href="/quantum/shors" className={LINK}>
-              Quantum: Shor&rsquo;s algorithm
+              Quantum Computing: Shor&rsquo;s algorithm
             </Link>
             ).
           </p>

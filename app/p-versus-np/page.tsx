@@ -72,7 +72,7 @@ export default function PVersusNPOverview() {
         </Link>
         {' '}for proofs and Gödel, and{' '}
         <Link href="/quantum" className="text-purple-600 dark:text-purple-400 hover:underline">
-          Quantum
+          Quantum Computing
         </Link>
         {' '}for qubits and amplitudes.
       </p>

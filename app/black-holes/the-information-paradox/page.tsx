@@ -138,7 +138,7 @@ export default function InformationParadoxPage() {
           <li>Islands and replica wormholes reproduce the Page curve from gravity itself; how the information comes out in detail, and whether the models carry over fully, are still open.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
-          See also: <ModuleLink href="/quantum">Quantum</ModuleLink> for entanglement and density matrices, <ModuleLink href="/thermodynamics">Thermodynamics</ModuleLink> for entropy, and{' '}
+          See also: <ModuleLink href="/quantum">Quantum Computing</ModuleLink> for entanglement and density matrices, <ModuleLink href="/thermodynamics">Thermodynamics</ModuleLink> for entropy, and{' '}
           <Link href="/black-holes/inside-the-horizon" className={LINK}>
             Inside the Horizon
           </Link>{' '}

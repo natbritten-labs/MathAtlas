@@ -95,7 +95,7 @@ export default function EigenvectorsPage() {
             becomes |λ| times a rotation by the angle of λ, the matrix with rows (a, −b) and (b, a). Rotation by θ itself has eigenvalues cos θ ± i sin θ, of
             size 1. This is the bridge to the third demo, and to the complex eigenvectors met in{' '}
             <Link href="/quantum" className={LINK}>
-              Quantum Mechanics and Computing
+              Quantum Computing
             </Link>
             .
           </p>

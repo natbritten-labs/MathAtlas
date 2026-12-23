@@ -14,8 +14,8 @@ export const metadata: Metadata = {
   description:
     'Rotate a qubit on the Bloch sphere, build a quantum circuit and compare measurement outcomes. Explore superposition, gates and entanglement.',
   keywords: [
-    'quantum mechanics',
     'quantum computing',
+    'quantum computer',
     'Bloch sphere',
     'quantum gates',
     'quantum entanglement',
@@ -32,7 +32,7 @@ export default function QuantumOverview() {
 
   return (
     <ModuleOverviewLayout
-      name="Quantum Mechanics & Computing"
+      name="Quantum Computing"
       route="/quantum"
       accentColor="cyan"
       icon={<QuantumIcon size={64} />}

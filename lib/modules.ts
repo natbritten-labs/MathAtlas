@@ -406,10 +406,10 @@ export const MATH_MODULES = [
   },
   {
     id: 'quantum',
-    title: 'Quantum',
-    description: 'From wave functions to quantum algorithms',
+    title: 'Quantum Computing',
+    description: 'Qubits, gates and entanglement, up to the algorithms of Grover and Shor',
     longDescription:
-      'Journey from wave-particle duality to running Shor\'s algorithm. Build quantum circuits with drag-and-drop, explore the Bloch sphere in 3D, visualize entanglement, and watch Grover\'s search amplify the right answer.',
+      'What a computer made of qubits can do. Turn a qubit on the Bloch sphere in 3D, build quantum circuits by drag and drop, test entangled pairs against Bell\'s inequality, watch Grover\'s search amplify the right answer, and factor a number with Shor\'s algorithm.',
     accentColor: 'cyan',
     features: [
       'Double-slit experiment simulation',

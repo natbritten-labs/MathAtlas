@@ -66,11 +66,11 @@ export default function TheQuantumThreatPage() {
             the r residue classes. With Q ≥ N², the fraction y/Q lies within 1/(2Q) of k/r, and a classical theorem then guarantees that k/r is a convergent of its
             continued fraction; when gcd(k, r) = 1 the denominator is r. See also{' '}
             <Link href="/quantum/qft" className={LINK}>
-              Quantum: the quantum Fourier transform
+              Quantum Computing: the quantum Fourier transform
             </Link>
             ,{' '}
             <Link href="/quantum/shors" className={LINK}>
-              Quantum: Shor’s algorithm
+              Quantum Computing: Shor’s algorithm
             </Link>{' '}
             and{' '}
             <Link href="/number-theory/continued-fractions" className={LINK}>
@@ -112,7 +112,7 @@ export default function TheQuantumThreatPage() {
             Charles Bennett, Ethan Bernstein, Gilles Brassard and Umesh Vazirani proved in 1997 that no quantum algorithm can do better for unstructured search, so
             a 256-bit key keeps 128 bits of security against any quantum key search. See also{' '}
             <Link href="/quantum/grovers" className={LINK}>
-              Quantum: Grover’s algorithm
+              Quantum Computing: Grover’s algorithm
             </Link>
             .
           </p>

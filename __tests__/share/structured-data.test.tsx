@@ -159,7 +159,7 @@ describe('sister atlases', () => {
 
   it('puts the atlas in the breadcrumb trail of its modules and lessons, but not MathAtlas', () => {
     const names = (d: Node) => (ofType(d, 'BreadcrumbList').itemListElement as Node[]).map((item) => item.name);
-    expect(names(moduleStructuredData('quantum'))).toEqual(['MathAtlas', 'Physics Atlas', 'Quantum']);
+    expect(names(moduleStructuredData('quantum'))).toEqual(['MathAtlas', 'Physics Atlas', 'Quantum Computing']);
     expect(names(lessonStructuredData('quantum', MATH_MODULES.find((m) => m.id === 'quantum')!.pages[0].slug))).toHaveLength(4);
     expect(names(moduleStructuredData('fractals'))).toEqual(['MathAtlas', 'Fractals']);
   });

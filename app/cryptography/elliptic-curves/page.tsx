@@ -118,7 +118,7 @@ export default function EllipticCurvesPage() {
             equally strong. Doubling the security level doubles the curve size but multiplies the RSA size by five. A large quantum computer
             would break curves as well as RSA, by Shor’s algorithm (see also{' '}
             <Link href="/quantum/shors" className={LINK}>
-              Quantum: Shor’s algorithm
+              Quantum Computing: Shor’s algorithm
             </Link>
             ), which is why{' '}
             <Link href="/cryptography/the-quantum-threat" className={LINK}>
