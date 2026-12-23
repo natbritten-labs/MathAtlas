@@ -1,0 +1,13 @@
+In the summer of nineteen eighty-six, Andrew Wiles learned that Fermat's Last Theorem now hung on a single question. Are elliptic curves modular? Wiles went to work on it, in secret, for seven years.
+
+Matching a curve with a modular form means matching infinitely many numbers. The idea is to begin with much less. Match them modulo three. That is, compare only the remainders when you divide by three. For many curves, theorems by Langlands and Tunnell already gave that first match.
+
+Some curves refuse. Their three-torsion breaks up, and the method has nothing to hold on to. For those, Wiles switched from three to five, by way of a second curve that shares the same five-torsion. In the first demo, choose a curve and see which way it goes.
+
+Then comes the climb. In the second demo, green strips mark curves that look the same as your target. Modulo three, the curve of conductor thirty-three has several doubles. Modulo nine, only one is left. Modulo twenty-seven, it stands alone. Wiles had to show that anything climbing this ladder, by the rules, comes from a modular form.
+
+In June of nineteen ninety-three, at the end of three lectures in Cambridge, Wiles announced the result. It was on front pages around the world. A few months later there was a hole in it. One estimate, deep in the argument, could not be justified. Richard Taylor joined the effort. For most of a year, nothing worked. Then, on the nineteenth of September, nineteen ninety-four, Wiles was looking at why the method failed, and saw that the reason for the failure was exactly what an older, abandoned approach had been missing.
+
+Two papers appeared in nineteen ninety-five. Together they prove that every semistable elliptic curve is modular. That is not every curve. But the curve that comes from a solution to Fermat's equation would be semistable, and so it is enough.
+
+The last demo shows the finished argument. Take away any link, and watch what falls.

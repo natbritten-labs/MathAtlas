@@ -43,7 +43,7 @@ export interface Link {
 /** The argument for prime p ≥ 5, by contradiction. */
 export const CHAIN: readonly Link[] = [
   { id: 'solution', kind: 'assumption', title: 'Suppose there is a solution', who: 'for contradiction', statement: 'aᵖ + bᵖ = cᵖ with p ≥ 5 prime, no common factor, abc ≠ 0.' },
-  { id: 'frey', kind: 'input', title: 'Frey’s curve', who: 'Hellegouarch, Frey, Serre', statement: 'Built from aᵖ and bᵖ in normal form, y² = x(x − aᵖ)(x + bᵖ) is semistable, with minimal discriminant 2⁻⁸(abc)²ᵖ.' },
+  { id: 'frey', kind: 'input', title: 'Frey’s curve', who: 'Hellegouarch, Frey, Serre', statement: 'Built from aᵖ and bᵖ in normal form, y² = x(x − aᵖ)(x + bᵖ) is semistable, with minimal discriminant (abc)²ᵖ/2⁸.' },
   { id: 'mazur', kind: 'input', title: 'Irreducibility', who: 'Mazur, 1978; Serre', statement: 'The p-torsion of the Frey curve has no line carried to itself by the Galois group.' },
   { id: 'wiles', kind: 'input', title: 'Semistable curves are modular', who: 'Wiles; Taylor and Wiles, 1995', statement: 'Every semistable elliptic curve over ℚ comes from a modular form.' },
   { id: 'ribet', kind: 'input', title: 'Level lowering', who: 'Ribet, 1986 (published 1990)', statement: 'If that form exists, the p-torsion also comes from a form whose level has lost every prime with exponent divisible by p.' },
