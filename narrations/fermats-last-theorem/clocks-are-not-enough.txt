@@ -4,7 +4,7 @@ Let us try it on Fermat. The first demo is a clock with a prime number of hours.
 
 Now move to larger clocks. Green appears, and it does not go away. Is that bad luck, or is it a law?
 
-It is a law, and its proof is a game. Take the numbers from one to five and two colours. Try to colour them so that you never have two numbers and their sum all in the same colour. You can manage four numbers. The fifth always spoils it. With three colours you can get to thirteen, and fourteen is impossible. However many colours you have, there is a point where you must lose.
+It is a law, and its proof is a game. It is the second demo. Take the numbers from one to five and two colours. Try to colour them so that you never have two numbers and their sum all in the same colour. You can manage four numbers. The fifth always spoils it. With three colours you can get to thirteen, and fourteen is impossible. However many colours you have, there is a point where you must lose.
 
 Issai Schur saw what this means for Fermat. In the same demo, let the powers do the colouring. On a big enough clock they run out of room, and a sum appears in one colour. Divide it through, and it becomes a solution of Fermat's equation on that clock. So for every exponent, all large clocks have solutions.
 

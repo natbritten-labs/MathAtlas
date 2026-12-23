@@ -8,4 +8,4 @@ Try other exponents. When a clock fails, a red arc joins the two neighbours. A f
 
 She wanted more. Every clock without neighbours gives a prime that must divide x, y or z. Find infinitely many such clocks for one exponent, and there can be no solution. In the last demo, green squares are the primes that must divide. Look along the row. They come quickly at first, and then they stop. For cubes there are only two, seven and thirteen.
 
-The plan could not work, for a reason found a century later. But her theorem was the first general result on Fermat's problem, and for a long time the world knew it only from a footnote in someone else's paper.
+The plan could not work. For every exponent, the clocks without neighbours run out. But her theorem was the first general result on Fermat's problem, and for a long time the world knew it only from a footnote in someone else's paper.

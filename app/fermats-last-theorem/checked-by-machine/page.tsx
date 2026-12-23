@@ -25,7 +25,7 @@ export default function CheckedByMachinePage() {
     <FermatPageLayout slug="checked-by-machine">
       <PageHeader title="Checked by Machine" theme="emerald">
         <p>
-          Fermat’s Last Theorem has attracted more wrong proofs than any other statement in mathematics. The proof of 1995 was read by referees and has been studied ever since, so nobody was waiting for a computer to settle the matter. Since 2026 a computer has checked it as well, every step, down to the axioms.
+          Fermat’s Last Theorem has probably attracted more wrong proofs than any other statement in mathematics. The proof of 1995 was read by referees and has been studied ever since, so nobody was waiting for a computer to settle the matter. Since 2026 a computer has checked a version of it as well, every step, down to the axioms.
         </p>
       </PageHeader>
 
@@ -33,7 +33,7 @@ export default function CheckedByMachinePage() {
         title="A Checker You Can Argue With"
         intro="A proof checker does not judge whether a proof is interesting. It looks at one line at a time and asks whether a fixed rule allows it. Here is a small one. Edit the proof, break it, or prove the last example yourself."
         demo={<ProofChecker />}
-        minHeight={1180}
+        minHeight={1080}
       >
         <Prose>
           Finding a proof can take centuries. Checking one, if every step is spelled out, is mechanical. So the search can be left to anybody or anything, and only the checker needs to be trusted. In <strong>Lean</strong>, the system used for the proofs below, that part is called the kernel. Several independent
@@ -85,6 +85,9 @@ export default function CheckedByMachinePage() {
             <a href="https://andrewvsutherland2.github.io/FLTspeedrun/" {...OUT}>a contest for the shortest Lean proof</a>. Its tables change from day to day.
           </p>
           <p>
+            Sutherland’s pages say that both checks were run with Claude Code, and Claude also helped to write this module. The files are public, so anyone can repeat the checks with other tools.
+          </p>
+          <p>
             For Beal’s conjecture the situation is different, because the Lean proof came first. It has been re-checked independently and is not yet refereed. The checks do not settle whether the formal statements match everything the papers claim. For the December proofs see{' '}
             <ModuleLink href="/abc-conjecture/where-it-stands">abc Conjecture: Where It Stands</ModuleLink>. All of this was read on {AS_OF}.
           </p>
@@ -105,7 +108,7 @@ export default function CheckedByMachinePage() {
           <li>It confirms the proof of a statement. People must confirm that the statement is the intended one.</li>
           <li>Fermat’s Last Theorem has been a published, refereed theorem since 1995.</li>
           <li>Lean proofs followed in September and December 2026, and an independent check confirmed both.</li>
-          <li>Fermat probably had a proof for fourth powers and not for the general case.</li>
+          <li>Fermat had a proof for fourth powers, and almost certainly none for the general case.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also: <ModuleLink href="/proof-techniques">Proof Techniques</ModuleLink> for the rules of argument that a checker applies, and{' '}

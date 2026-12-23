@@ -28,7 +28,7 @@ export default function FreyCurvePage() {
 
       <Part
         title="From a Sum to a Curve"
-        intro="Type A and B. The curve y² = x(x − A)(x + B) meets the axis at 0, A and −B, and its bad primes are the primes that divide A, B or A + B. Look at what the conductor keeps and what it forgets."
+        intro="Type A and B. The curve y² = x(x − A)(x + B) meets the axis at 0, A and −B, and every bad prime divides A, B or A + B. Look at what the conductor keeps and what it forgets."
         demo={<FreyBuilder />}
         minHeight={980}
       >

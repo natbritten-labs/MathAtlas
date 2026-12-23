@@ -40,7 +40,7 @@ export default function TwoWorldsPage() {
 
       <Part
         title="The Second World: A Product of Powers"
-        intro="Now forget curves. Multiply out an infinite product in a variable q, one factor at a time. Amber bars are the coefficients at prime powers of q. Compare them with the curve below."
+        intro="Now forget curves. Multiply out an infinite product in a variable q, one factor at a time. Amber bars are the coefficients of q², q³, q⁵ and so on, where the exponent is prime. Compare them with the curve below."
         demo={<EtaExpander />}
         minHeight={880}
       >

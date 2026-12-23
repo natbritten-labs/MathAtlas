@@ -101,7 +101,7 @@ export function BealTester() {
             : r.verdict === 'not equal'
               ? 'Not a solution, so it says nothing about the conjecture. Exact arithmetic settles near misses that a calculator might not.'
               : r.verdict === 'exponent too small'
-                ? 'A true equation, but with an exponent below 3. The conjecture allows these, and with an exponent of 2 there can be no common factor.'
+                ? 'A true equation, but with an exponent below 3. The conjecture says nothing about these. With an exponent of 2 the bases need not share a factor, as 3² + 4² = 5² shows.'
                 : r.verdict === 'shares a factor'
                   ? `A true equation with all exponents 3 or more, and the three bases share the factor ${shortBig(r.common, 12)}. This is what the conjecture predicts.`
                   : 'A true equation, exponents 3 or more, and no common factor. That would be a counterexample to Beal’s conjecture.'}

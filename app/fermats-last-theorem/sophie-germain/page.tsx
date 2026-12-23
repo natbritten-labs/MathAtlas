@@ -81,7 +81,7 @@ export default function SophieGermainPage() {
       >
         <Prose>
           Germain described this plan to Gauss in a letter of 12 May 1819. She already knew that the primes she had found forced any solution to consist of enormously large numbers. She also saw that the plan
-          fails for exponent 3, and she never managed to make it work for another. It cannot be made to work: for every exponent the good primes run out, for a reason explained in{' '}
+          fails for exponent 3. It cannot be made to work for any other: for every exponent the good primes run out, for a reason explained in{' '}
           <Link href="/fermats-last-theorem/clocks-are-not-enough" className={LINK}>
             Clocks Are Not Enough
           </Link>

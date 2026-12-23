@@ -1,6 +1,6 @@
 /**
  * Neighbours of Fermat's equation: Euler's sum-of-powers conjecture and its counterexamples, the
- * generalised equation xᵖ + yᵠ = zʳ sorted by 1/p + 1/q + 1/r, and Beal's conjecture with its
+ * generalised equation x^p + y^q = z^r sorted by 1/p + 1/q + 1/r, and Beal's conjecture with its
  * common-factor condition.
  */
 import { ONE, ZERO, gcd, gcdNumber } from '@/lib/abc/bigint';
@@ -75,7 +75,7 @@ export interface GeneralSolution {
   value: number;
 }
 
-/** Coprime positive solutions of xᵖ + yᵠ = zʳ with zʳ ≤ limit (at most 10¹²), in order of size. */
+/** Coprime positive solutions of x^p + y^q = z^r with z^r ≤ limit (at most 10¹²), in order of size. */
 export function solveGeneral(p: number, q: number, r: number, limit: number, cap = 400): GeneralSolution[] {
   const out: GeneralSolution[] = [];
   for (let z = 2; z ** r <= limit && out.length < cap; z++) {

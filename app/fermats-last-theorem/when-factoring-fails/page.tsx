@@ -22,7 +22,7 @@ export default function WhenFactoringFailsPage() {
       <PageHeader title="When Factoring Fails" theme="emerald">
         <p>
           On 1 March 1847 Gabriel Lamé told the Paris Academy of Sciences that he had proved Fermat’s Last Theorem. His idea was sound: use p-th roots of 1 to split xᵖ + yᵖ into p factors. Joseph Liouville
-          stood up after him and asked whether numbers of that kind factor into primes in only one way. Within weeks it was clear that they do not.
+          stood up after him and asked whether numbers of that kind factor into primes in only one way. Within three months the Academy had the answer: they do not.
         </p>
       </PageHeader>
 
@@ -52,7 +52,7 @@ export default function WhenFactoringFailsPage() {
           <Link href="/fermats-last-theorem/cubes" className={LINK}>
             cubes
           </Link>
-          , and it works there because factoring is unique. Lamé took it for granted in general. Augustin-Louis Cauchy pursued the idea too, and for some weeks both deposited sealed notes with the Academy. On 24 May Liouville read out a letter
+          , and it works there because factoring is unique. Lamé took it for granted in general. Augustin-Louis Cauchy was pursuing a similar idea. On 24 May Liouville read out a letter
           from Ernst Kummer in Breslau, who enclosed a paper he had published three years earlier. It showed that unique factorisation fails.
         </Prose>
       </Part>

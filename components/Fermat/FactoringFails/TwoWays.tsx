@@ -63,7 +63,7 @@ export function TwoWays() {
         </div>
         <DemoCallout tone={ways.length > 1 ? 'rose' : 'emerald'}>
           {ways.length > 1
-            ? `${formatQuad(u, D)} breaks into unsplittable pieces in ${ways.length} ways. None of the pieces in one row is a piece of another in disguise. ${D === 5 && a === 6 && b === 0 ? 'A factor of 2 would need norm 2, and a² + 5b² is never 2. The same goes for 3. So all four pieces are final.' : 'Norms multiply, and no element has a norm that would split them further.'}`
+            ? `${formatQuad(u, D)} breaks into unsplittable pieces in ${ways.length} ways. None of the pieces in one row is a piece of another in disguise. ${D === 5 && a === 6 && b === 0 ? 'A factor of 2 would need norm 2, and a² + 5b² is never 2. The same goes for 3. So all four pieces are final.' : 'Norms multiply, so any factor of a piece would have a smaller norm. The demo tried every element of smaller norm, and none splits a piece further.'}`
             : D === 2
               ? 'With √−2 there is only ever one way. This system behaves like the whole numbers.'
               : ways.length === 1

@@ -74,11 +74,11 @@ export default function ClocksPage() {
         <DeepDive title="What a local obstruction would have to be" accentColor="emerald">
           <p>
             Schur’s theorem rules out using large primes. Small primes and their powers do not help either. For any prime p, take x = 1 and let y be a high power of p. Then 1 + yⁿ is so close to 1, in the sense of divisibility by
-            p, that it is an exact n-th power among the <ModuleLink href="/p-adic-numbers">p-adic numbers</ModuleLink>. So the equation has solutions with no zeros modulo every power of p, for every p at once.
+            p, that it is an exact n-th power among the <ModuleLink href="/p-adic-numbers">p-adic numbers</ModuleLink>. So for every p the equation has solutions in p-adic numbers, none of them zero.
             No choice of modulus can ever rule it out.
           </p>
           <p>
-            An equation can thus have solutions in every local sense and none in whole numbers. For equations of degree 2 this cannot happen, by a theorem of Hermann Minkowski and Helmut Hasse. From degree 3 on it can. A proof of Fermat’s
+            An equation can thus have solutions in every local sense and none in whole numbers. For homogeneous equations of degree 2 and solutions other than all zeros this cannot happen, by a theorem of Hermann Minkowski and Helmut Hasse. From degree 3 on it can. A proof of Fermat’s
             Last Theorem therefore has to use something beyond remainders, and the counts in the last demo are a hint of what: the exact numbers of solutions modulo p, taken together for all p, carry
             much more information than whether each one is zero.
           </p>

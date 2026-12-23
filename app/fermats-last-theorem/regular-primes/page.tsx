@@ -21,7 +21,7 @@ export default function RegularPrimesPage() {
     <FermatPageLayout slug="regular-primes">
       <PageHeader title="Regular Primes" theme="emerald">
         <p>
-          Ernst Kummer knew that unique factorisation fails for most primes p. He also saw that it does not have to hold. It is enough that p does not divide the class number. He called such primes regular, proved
+          Ernst Kummer knew that unique factorisation can fail. He also saw that the proof can do without it. It is enough that p does not divide the class number. He called such primes regular, proved
           Fermat’s Last Theorem for all of them, and found a test that needs nothing but a famous sequence of fractions.
         </p>
       </PageHeader>

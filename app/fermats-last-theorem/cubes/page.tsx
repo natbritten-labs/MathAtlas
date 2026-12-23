@@ -96,7 +96,7 @@ export default function CubesPage() {
         <ul className="space-y-2 text-sm">
           <li>With ω, a cube root of 1, a sum of cubes factors completely: x³ + y³ = (x + y)(x + ωy)(x + ω²y).</li>
           <li>The Eisenstein integers a + bω factor uniquely into primes, up to six units.</li>
-          <li>The prime λ = 1 − ω, a square root of 3 up to a unit, divides all three factors or none.</li>
+          <li>The prime λ = 1 − ω, whose square is 3 up to a unit, divides all three factors or none.</li>
           <li>Counting powers of λ gives an infinite descent, and that proves the case n = 3.</li>
           <li>Euler’s printed proof assumed a step that is true for √−3 but false for similar numbers such as √−11.</li>
         </ul>

@@ -68,7 +68,8 @@ export default function InfiniteDescentPage() {
           <p>
             Fermat wrote this out beside the last problems of Diophantus, and it was printed in the 1670 edition with the marginal notes. It also shows that a difference of two fourth powers is never a square,
             which gives exponent 4 as well. A right triangle with rational sides can have area 5, 6 or 7, but not 1, and which numbers are possible is the{' '}
-            <ModuleLink href="/birch-swinnerton-dyer/the-question">congruent number problem</ModuleLink>, still tied to an open conjecture.
+            <ModuleLink href="/birch-swinnerton-dyer/the-question">congruent number problem</ModuleLink>. The full answer rests on the Birch and Swinnerton-Dyer conjecture, whose status is in{' '}
+            <ModuleLink href="/birch-swinnerton-dyer/where-it-stands">Where It Stands</ModuleLink>.
           </p>
         </DeepDive>
       </Part>

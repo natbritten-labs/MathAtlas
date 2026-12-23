@@ -6,6 +6,6 @@ Now, said Lamé, the factors have nothing in common, and together they make a pe
 
 The first demo shows what can go wrong. Take whole numbers together with the square root of minus five. In that world, six is two times three. It is also one plus the root, times one minus the root. All four of those pieces are final. Nothing splits them further. The green line and the orange line are two honest factorisations of the same number.
 
-A few weeks later a letter arrived from Ernst Kummer. He had already published the answer, three years before. In the last demo, green marks the primes where Lamé's idea is safe, and it reaches as far as nineteen. At twenty-three the bars turn red, and they never turn green again.
+That May, a letter from Ernst Kummer was read out. He had already published the answer, three years before. In the last demo, green marks the primes where Lamé's idea is safe, and it reaches as far as nineteen. At twenty-three the bars turn red, and they never turn green again.
 
 But Kummer had done more than find the flaw. When the factors he needed were missing, he invented them. He called them ideal numbers. They put unique factorisation back in order, they grew into one of the central ideas of modern algebra, and they gave him a way to save part of Lamé's proof.

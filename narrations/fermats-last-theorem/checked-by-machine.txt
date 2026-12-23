@@ -1,4 +1,4 @@
-How do you know that a proof is right? Usually, because people have read it. For Fermat's Last Theorem, that was a problem from the start. In nineteen hundred and eight a German doctor, Paul Wolfskehl, left a fortune for a proof. In the first year, six hundred and twenty-one attempts arrived. Every one was wrong, and somebody had to find out where.
+How do you know that a proof is right? Usually, because people have read it. For Fermat's Last Theorem, that was a problem from the start. A German doctor, Paul Wolfskehl, left a fortune for a proof, and the prize was announced in nineteen hundred and eight. In the first year, six hundred and twenty-one attempts arrived. Every one was wrong, and somebody had to find out where.
 
 A computer can do that part, if the proof leaves nothing out. The first demo is a small proof checker. It reads one line at a time. If a rule allows the line, you see what it establishes, in green. If not, it stops, in red, and says why. Load the example with a skipped step, and look at the line it objects to. Then look at the one with a gap. There is a word for a step that you promise to prove later. The word is sorry.
 

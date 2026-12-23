@@ -51,7 +51,7 @@ export function GrandPlan() {
                 last && limit > 3 * last ? `But the green squares have dried up: none between ${num(last)} and ${num(limit)}.` : 'Look further along the list and see whether green squares keep coming.'
               }`}
         </DemoCallout>
-        <DemoNote>The list always stops, whatever the exponent. That follows from a theorem of Leonard Dickson from 1909 and, more simply, from Schur’s of 1916. The demo looks only as far as 6,000.</DemoNote>
+        <DemoNote>The list always stops, whatever the exponent. Guglielmo Libri claimed this in 1829 and worked out exponents 3 and 4. Leonard Dickson gave explicit bounds in 1909, and Schur’s theorem of 1916 makes it easy. The demo looks only as far as 6,000.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

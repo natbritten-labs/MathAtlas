@@ -14,7 +14,7 @@ import { AS_OF } from '@/lib/fermat/history';
 
 export const metadata: Metadata = {
   title: 'Beyond Fermat | Fermat’s Last Theorem | MathAtlas',
-  description: 'Search for four fifth powers that add to a fifth power, sort the equations xᵖ + yᵠ = zʳ by one number, and test Beal’s conjecture on numbers of your own.',
+  description: 'Search for four fifth powers that add to a fifth power, sort equations with three different exponents by one number, and test Beal’s conjecture on numbers of your own.',
 };
 
 export default function BeyondFermatPage() {
@@ -54,7 +54,7 @@ export default function BeyondFermatPage() {
 
       <Part
         title="Three Different Exponents"
-        intro="Now let the exponents differ: xᵖ + yᵠ = zʳ. Add up 1/p, 1/q and 1/r and compare the total with 1. Try each side of the mark and watch the list of solutions."
+        intro={<>Now let the exponents differ: x<sup>p</sup> + y<sup>q</sup> = z<sup>r</sup>. Add up 1/p, 1/q and 1/r and compare the total with 1. Try each side of the mark and watch the list of solutions.</>}
         demo={<ExponentSorter />}
         minHeight={980}
       >
@@ -106,7 +106,7 @@ export default function BeyondFermatPage() {
         <ul className="space-y-2 text-sm">
           <li>Euler guessed that n-th powers need at least n terms to add to an n-th power. For fifth and fourth powers this is false.</li>
           <li>The first counterexample came from a direct computer search, and the first for fourth powers from elliptic curves.</li>
-          <li>For xᵖ + yᵠ = zʳ the sum 1/p + 1/q + 1/r separates endless families from finite lists.</li>
+          <li>For x<sup>p</sup> + y<sup>q</sup> = z<sup>r</sup> the sum 1/p + 1/q + 1/r separates endless families from finite lists.</li>
           <li>Beal’s conjecture says that with all exponents 3 or more the bases share a prime. Fermat’s Last Theorem is a special case.</li>
           <li>Beal’s conjecture has a Lean proof, re-checked independently and not yet refereed ({AS_OF}).</li>
         </ul>

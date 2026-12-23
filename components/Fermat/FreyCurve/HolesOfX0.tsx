@@ -95,7 +95,7 @@ export function HolesOfX0() {
                 ? `Level ${N} is another sphere, with no forms.`
                 : `At level ${N} the surface has ${g.genus} hole${g.genus > 1 ? 's' : ''}, so there ${g.genus > 1 ? `are ${g.genus} independent forms` : 'is one form'}. Some of them may come from a smaller level that divides ${N}.`}
         </DemoCallout>
-        <DemoNote>Each wheel is one cusp with the pieces that meet there; wider cusps have more. The gluing rules are the actions of two matrices on the pieces, and holes follow from Euler’s formula. A holomorphic form of weight 2 corresponds to a hole.</DemoNote>
+        <DemoNote>Each wheel is one cusp with the pieces that meet there; wider cusps have more. The gluing rules are the actions of two matrices on the pieces, and holes follow from Euler’s formula. There are as many independent cusp forms of weight 2 as there are holes.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

@@ -66,7 +66,7 @@ export default function CurvesPage() {
         <Formula>genus of xⁿ + yⁿ = 1 &nbsp;=&nbsp; (n − 1)(n − 2)/2</Formula>
         <DeepDive title="Why finite was not enough" accentColor="emerald">
           <p>
-            The genus is 3 for n = 4 and grows from there, so for each exponent n ≥ 4 there are at most finitely many solutions without a common factor. It was the first result to say anything about every exponent at once, and Gerd Faltings
+            The genus is 3 for n = 4 and grows from there, so for each exponent n ≥ 4 there are at most finitely many solutions without a common factor. This one theorem covered every exponent from 4 on, and Gerd Faltings
             received a Fields Medal for the work in 1986.
           </p>
           <p>

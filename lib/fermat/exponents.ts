@@ -33,7 +33,7 @@ export const MILESTONES: readonly Milestone[] = [
   { year: 1839, who: 'Gabriel Lamé', what: 'n = 7.', settles: (d) => d === 7, source: 'Ribenboim (1979)' },
   { year: 1850, who: 'Ernst Kummer', what: 'Every regular prime, announced in 1847 and printed in 1850: all the odd primes below 100 except 37, 59 and 67.', settles: (d) => isRegularBelow1000(d), source: 'Journal für die reine und angewandte Mathematik 40' },
   { year: 1857, who: 'Ernst Kummer', what: 'New criteria that cover 37, 59 and 67, so every exponent up to 100. The paper had gaps, repaired by Vandiver in the 1920s.', settles: (d) => d < 100, source: 'Ribenboim (1979)' },
-  { year: 1937, who: 'Harry Vandiver', what: 'Every prime below 620, by hand and desk calculator with assistants.', settles: (d) => d < 620, source: 'Corry (2008)' },
+  { year: 1937, who: 'Harry Vandiver', what: 'Every prime below 619, by hand and desk calculator with assistants; 587 and 617 needed extra work.', settles: (d) => d < 619, source: 'Corry (2008)' },
   { year: 1954, who: 'D. H. and Emma Lehmer, Vandiver', what: 'Every prime below 2,000, on the SWAC computer; Vandiver reached 2,521 the same year.', settles: (d) => d <= 2521, source: 'Proceedings of the National Academy of Sciences 40' },
   { year: 1978, who: 'Samuel Wagstaff', what: 'Every prime below 125,000.', settles: (d) => d < 125_000, source: 'Mathematics of Computation 32' },
   { year: 1993, who: 'Buhler, Crandall, Ernvall and Metsänkylä', what: 'Every prime below four million.', settles: (d) => d < 4_000_000, source: 'Mathematics of Computation 61' },
