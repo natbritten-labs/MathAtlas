@@ -54,6 +54,17 @@ async function copyAndReopen(index = 0) {
   return url;
 }
 
+it('prepares a public report with the selected demo settings and no private inputs', () => {
+  render(<Lesson />);
+  fireEvent.change(screen.getAllByRole('slider')[1], { target: { value: '7' } });
+  const link = screen.getAllByRole<HTMLAnchorElement>('link', { name: 'Report on GitHub' })[1];
+  link.addEventListener('click', event => event.preventDefault());
+  fireEvent.click(link);
+  const body = new URL(link.href).searchParams.get('body');
+  expect(body).toMatch(/mandelbrot#demo=1\.1\.[a-z0-9]+:7,0,0/);
+  expect(body).not.toMatch(/utm_source|private/);
+});
+
 it('restores only the selected frame, including controls sharing one state object', async () => {
   const lesson = <StrictMode><Lesson /></StrictMode>;
   render(lesson);

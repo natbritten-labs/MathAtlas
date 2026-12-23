@@ -113,7 +113,8 @@ Write a script for every lesson, as described in [Narration](#narration). The re
 - Fork the repository and branch off `main` with a short kebab-case name.
 - Write commit messages in the imperative mood ("Add the Ramsey lesson"), grouped into logical commits.
 - In the description, give a short summary and a test plan: what you ran and which pages you checked. Include a screenshot or clip for visual changes, because preview deployments aren't public.
-- CI runs the tests, build, lint and knip once a maintainer approves the run.
+- PR checks lint changed code and run module suites or Vitest related tests for shared code. Documentation-only edits skip tests. Narration changes run the audio and registry checks.
+- The full suite, production build, lint and Knip run nightly at 05:23 UTC. Use Actions → Tests → Run workflow to run them on a branch before merging. PR checks alone do not guarantee a successful build.
 
 ## License
 

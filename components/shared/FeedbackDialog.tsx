@@ -17,7 +17,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { OptionGroup } from '@/components/shared/DemoControls';
 import { MESSAGE_MAX, MESSAGE_MIN, type FeedbackKind } from '@/lib/feedback';
-import { SOURCE_URL } from '@/lib/site-url';
+import { getSiteUrl, problemReportUrl, SOURCE_URL } from '@/lib/site-url';
 
 const COPY: Record<FeedbackKind, { title: string; description: string; placeholder: string }> = {
   correction: {
@@ -136,6 +136,13 @@ function FeedbackDialog({
               <DialogTitle>{copy.title}</DialogTitle>
               <DialogDescription>{copy.description}</DialogDescription>
             </DialogHeader>
+
+            {kind === 'correction' && (
+              <a className="text-xs underline underline-offset-4" target="_blank" rel="noreferrer"
+                href={problemReportUrl(getSiteUrl() + page)}>
+                Report publicly on GitHub
+              </a>
+            )}
 
             <OptionGroup
               aria-label="Kind of feedback"
