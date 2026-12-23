@@ -50,7 +50,7 @@ export default function ResiduesPage() {
           <Formula>
             Res(f, a) = lim<sub>z→a</sub> (1/(n − 1)!) · dⁿ⁻¹/dzⁿ⁻¹ [(z − a)ⁿ f(z)]
           </Formula>
-          <p>At an essential singularity there is no such rule, and one reads the coefficient from the series. For e^(1/z) = 1 + 1/z + 1/(2z²) + … it is 1. Cauchy introduced the word <em>résidu</em> in 1826.</p>
+          <p>At an essential singularity there is no such rule, and one reads the coefficient from the series. For e<sup>1/z</sup> = 1 + 1/z + 1/(2z²) + … it is 1. Cauchy introduced the word <em>résidu</em> in 1826.</p>
         </DeepDive>
       </Part>
 

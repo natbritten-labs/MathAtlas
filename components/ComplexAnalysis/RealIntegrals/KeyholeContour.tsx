@@ -64,7 +64,7 @@ export function KeyholeContour() {
             ? 'The four pieces already add up to the residue. Open the keyhole wider and the two circles fade away.'
             : `Only the two edges are left. The lower one is −e^(2πia) times the upper, because the angle of z has grown by 2π. Solve for the upper edge and the integral is π/sin(πa) = ${formatReal(closed, 6)}. Adding up the real integral directly gives ${formatReal(direct, 6)}.`}
         </DemoCallout>
-        <DemoNote>The integral is ∫ x^(a−1)/(1 + x) dx from 0 to ∞, which converges for a between 0 and 1. Near either end the circles fade slowly, so R has to be very large.</DemoNote>
+        <DemoNote>The integral is ∫ x<sup>a−1</sup>/(1 + x) dx from 0 to ∞, which converges for a between 0 and 1. Near either end the circles fade slowly, so R has to be very large.</DemoNote>
         <Legend items={[[INK.exact, 'the only pole']]} />
       </DemoControls>
     </DemoFrame>

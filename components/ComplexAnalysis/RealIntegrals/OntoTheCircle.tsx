@@ -70,7 +70,7 @@ export function OntoTheCircle() {
               ? 'With b = 0 the denominator is constant, and only n = 0 gives anything.'
               : `The poles are at ${formatReal(p, 3)} and ${formatReal(1 / p, 3)}, always one inside and one outside, because their product is 1. ${n === 0 ? `The answer is 2π/√(a² − b²) = ${formatReal((2 * Math.PI) / Math.sqrt(a * a - b * b), 5)}.` : `The answer is 2πpⁿ/√(a² − b²), with p the inner pole. Raising n multiplies it by p.`}`}
         </DemoCallout>
-        <DemoNote>With z = e^(iθ), cos θ = (z + 1/z)/2 and dθ = dz/(iz). For n above 0, cos nθ is the real part of zⁿ, and the imaginary part integrates to 0 by symmetry.</DemoNote>
+        <DemoNote>With z = e<sup>iθ</sup>, cos θ = (z + 1/z)/2 and dθ = dz/(iz). For n above 0, cos nθ is the real part of zⁿ, and the imaginary part integrates to 0 by symmetry.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );
