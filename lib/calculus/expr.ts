@@ -7,17 +7,20 @@
  * reader's own function has, not a numerical approximation of it.
  */
 
-export type FnName =
+export type RealFnName =
   | 'sin' | 'cos' | 'tan' | 'sec' | 'csc' | 'cot'
   | 'asin' | 'acos' | 'atan'
   | 'sinh' | 'cosh' | 'tanh'
   | 'exp' | 'ln' | 'log10' | 'sqrt' | 'cbrt' | 'abs' | 'sign';
 
+/** The last six are only parsed in the complex dialect, which lib/complex evaluates. */
+export type FnName = RealFnName | 'conj' | 'Re' | 'Im' | 'arg' | 'gamma' | 'psi';
+
 type BinOp = 'add' | 'sub' | 'mul' | 'div' | 'pow';
 
 export type Expr =
   | { k: 'num'; v: number }
-  | { k: 'const'; n: 'π' | 'e' }
+  | { k: 'const'; n: 'π' | 'e' | 'i' }
   | { k: 'var'; n: string }
   | { k: 'neg'; a: Expr }
   | { k: BinOp; a: Expr; b: Expr }
@@ -29,6 +32,7 @@ export const num = (v: number): Expr => ({ k: 'num', v });
 const variable = (n: string): Expr => ({ k: 'var', n });
 const PI: Expr = { k: 'const', n: 'π' };
 const E: Expr = { k: 'const', n: 'e' };
+const IMAGINARY: Expr = { k: 'const', n: 'i' };
 const ZERO = num(0);
 const ONE = num(1);
 const TWO = num(2);
@@ -393,6 +397,12 @@ const FUNCTIONS: Record<string, FnName> = {
   sqrt: 'sqrt', cbrt: 'cbrt', abs: 'abs', sign: 'sign', sgn: 'sign',
 };
 
+/** Extra names of the complex dialect, where i is also the imaginary unit. */
+const COMPLEX_FUNCTIONS: Record<string, FnName> = {
+  conj: 'conj', Re: 'Re', re: 'Re', Im: 'Im', im: 'Im', arg: 'arg', gamma: 'gamma', Gamma: 'gamma', 'Γ': 'gamma', psi: 'psi',
+  Log: 'ln',
+};
+
 const GREEK: Record<string, string> = { theta: 'θ', phi: 'φ', rho: 'ρ', alpha: 'α', beta: 'β', tau: 'τ' };
 
 type Token =
@@ -400,12 +410,13 @@ type Token =
   | { t: 'id'; v: string; at: number }
   | { t: 'op'; v: string; at: number };
 
-function tokenize(src: string, vars: readonly string[]): Token[] {
+function tokenize(src: string, vars: readonly string[], functions: Record<string, FnName>, complex: boolean): Token[] {
   const out: Token[] = [];
   const names = [
-    ...Object.keys(FUNCTIONS),
+    ...Object.keys(functions),
     ...Object.keys(GREEK),
     'pi', 'π', 'e',
+    ...(complex ? ['i'] : []),
     ...vars,
   ].sort((a, b) => b.length - a.length);
   let i = 0;
@@ -422,14 +433,14 @@ function tokenize(src: string, vars: readonly string[]): Token[] {
       i += m[0].length;
       continue;
     }
-    if (/[A-Za-zθφρπατβα]/.test(c)) {
+    if (/[A-Za-zθφρπατβα]/.test(c) || (complex && c === 'Γ')) {
       // A run of letters is split greedily into known names: "xsinx" → x sin x.
-      const m = /^[A-Za-z0-9θφρπατβα]+/.exec(src.slice(i))!;
+      const m = (complex ? /^[A-Za-z0-9θφρπατβαΓ]+/ : /^[A-Za-z0-9θφρπατβα]+/).exec(src.slice(i))!;
       let run = m[0];
       let at = i;
       while (run.length) {
         const name = names.find((n) => run.startsWith(n));
-        if (!name) throw new ParseError(`Unknown name “${run.match(/^[A-Za-zθφρπατβα]+/)?.[0] ?? run}”`, at);
+        if (!name) throw new ParseError(`Unknown name “${run.match(/^[A-Za-zθφρπατβαΓ]+/)?.[0] ?? run}”`, at);
         out.push({ t: 'id', v: name, at });
         run = run.slice(name.length);
         at += name.length;
@@ -468,10 +479,12 @@ function tokenize(src: string, vars: readonly string[]): Token[] {
 
 /**
  * Parse a formula. `vars` lists the variable names allowed (default just x);
- * anything else is reported as an error with its position.
+ * anything else is reported as an error with its position. `complex` adds the
+ * imaginary unit i and conj, Re, Im, arg and gamma.
  */
-export function parse(src: string, vars: readonly string[] = ['x']): Expr {
-  const toks = tokenize(src, vars);
+export function parse(src: string, vars: readonly string[] = ['x'], { complex = false }: { complex?: boolean } = {}): Expr {
+  const functions = complex ? { ...FUNCTIONS, ...COMPLEX_FUNCTIONS } : FUNCTIONS;
+  const toks = tokenize(src, vars, functions, complex);
   let p = 0;
   let absDepth = 0;
   const peek = () => toks[p];
@@ -559,8 +572,8 @@ export function parse(src: string, vars: readonly string[] = ['x']): Expr {
     if (t.t === 'id') {
       p++;
       if (t.v === 'pi' || t.v === 'π') return PI;
-      if (t.v in FUNCTIONS) {
-        const f = FUNCTIONS[t.v];
+      if (Object.hasOwn(functions, t.v)) {
+        const f = functions[t.v];
         // sin^2(x) means (sin x)^2
         if (isOp('^')) {
           p++;
@@ -577,6 +590,7 @@ export function parse(src: string, vars: readonly string[] = ['x']): Expr {
       }
       if (vars.includes(t.v)) return variable(t.v);
       if (t.v === 'e') return E;
+      if (complex && t.v === 'i') return IMAGINARY;
       throw new ParseError(`Unknown name “${t.v}”`, t.at);
     }
     throw new ParseError(`Unexpected “${t.v}”`, t.at);
@@ -592,7 +606,7 @@ export function parse(src: string, vars: readonly string[] = ['x']): Expr {
     }
     if (!startsAtom()) throw new ParseError('Expected an argument', peek()?.at ?? src.length);
     let e = power();
-    while (peek() && (peek()!.t === 'num' || (peek()!.t === 'id' && !(peek()!.v in FUNCTIONS)))) {
+    while (peek() && (peek()!.t === 'num' || (peek()!.t === 'id' && !Object.hasOwn(functions, peek()!.v as string)))) {
       e = { k: 'mul', a: e, b: power() };
     }
     return e;
@@ -638,6 +652,13 @@ const FN_IMPL: Record<FnName, (x: number) => number> = {
   cbrt: Math.cbrt,
   abs: Math.abs,
   sign: Math.sign,
+  conj: (x) => x,
+  Re: (x) => x,
+  Im: () => 0,
+  arg: (x) => (x < 0 ? Math.PI : 0),
+  // evaluated by lib/complex; the calculus parser never produces them
+  gamma: () => NaN,
+  psi: () => NaN,
 };
 
 /** Odd roots of negatives are real: (−8)^(1/3) = −2. */
@@ -664,7 +685,7 @@ function compileNode(e: Expr, slots: Record<string, number>): Compiled {
       return () => v;
     }
     case 'const': {
-      const v = e.n === 'π' ? Math.PI : Math.E;
+      const v = e.n === 'π' ? Math.PI : e.n === 'e' ? Math.E : NaN;
       return () => v;
     }
     case 'var': {
@@ -843,7 +864,16 @@ export function fnDerivative(f: FnName, u: Expr): Expr {
     case 'abs':
       return fn('sign', u);
     case 'sign':
+    case 'arg':
+    case 'Im':
       return ZERO;
+    case 'conj':
+    case 'Re':
+      return ONE;
+    case 'gamma':
+      return mul(fn('gamma', u), fn('psi', u));
+    case 'psi':
+      throw new Error('The derivative of the digamma function is not supported');
   }
 }
 
@@ -940,7 +970,7 @@ export function toText(e: Expr): string {
       return `${base}^${e.b.k === 'var' || e.b.k === 'num' || e.b.k === 'const' ? ex : `(${ex})`}`;
     }
     case 'fn': {
-      const name = e.f === 'sqrt' ? '√' : e.f === 'cbrt' ? '∛' : e.f === 'log10' ? 'log₁₀' : e.f;
+      const name = e.f === 'gamma' ? 'Γ' : e.f === 'psi' ? 'ψ' : e.f === 'sqrt' ? '√' : e.f === 'cbrt' ? '∛' : e.f === 'log10' ? 'log₁₀' : e.f;
       if (e.f === 'abs') return `|${toText(e.a)}|`;
       if (e.f === 'exp') return `e^${e.a.k === 'var' ? toText(e.a) : `(${toText(e.a)})`}`;
       return `${name}(${toText(e.a)})`;

@@ -1,13 +1,13 @@
-Welcome to Complex Functions — where we learn to see the invisible.
+The graph of an ordinary function is a curve on paper. A complex function takes a point of one plane to a point of another, and a graph of that would need four dimensions. So we paint it instead.
 
-Here's the challenge: a complex function takes a complex number as input and produces a complex number as output. That's a mapping from a two-dimensional plane to another two-dimensional plane — four dimensions total. So how do we visualize something we can't directly see?
+Every direction gets a colour. Red points to the right, towards the positive numbers. Go round anticlockwise and the colours change, all the way back to red. Now take a point z, find the value of the function there, and see which way that value points. Paint z in that colour. In the first demo, drag z, and watch the white arrow. The colour under z is always the colour the arrow points to.
 
-The answer is domain coloring. Instead of plotting a graph, we color each point of the input plane based on what the function does to it. The hue — red, green, blue — represents the phase, or argument, of the output. The brightness represents the magnitude. Zeros of the function appear as black spots where all colors swirl together, and poles — where the function blows up — appear as bright white points.
+The dark points are zeros, where the arrow shrinks to nothing. The white points are poles, where it grows without limit. At both of them, all the colours meet.
 
-Let's look at some elementary complex functions. The exponential function, e to the z, is periodic in the imaginary direction — something its real counterpart never does. Trigonometric functions like sine and cosine become unbounded in the complex plane, growing exponentially in the imaginary direction. The complex logarithm introduces something entirely new: it's multi-valued. Going around the origin, the argument increases by two pi, so log z doesn't return to its starting value.
+The second demo paints any formula you type. Its zeros and poles are found for you, and marked. Try zooming in on one.
 
-This is where branch cuts come in. A branch cut is a deliberate slit in the plane — usually along the negative real axis — that makes a multi-valued function single-valued. It's a trade-off: we sacrifice continuity along the cut to gain a well-defined function everywhere else.
+In the third demo, walk round a point on a small circle, and count the colours as you go. If you meet each colour once, in the order of the wheel, there is a simple zero inside. If you meet each one twice, the zero is double. And if the colours run backwards, you are walking round a pole. So a glance at the picture tells you what is there, and how strong it is.
 
-One of the most satisfying results you'll encounter here is the Fundamental Theorem of Algebra: every polynomial of degree n has exactly n complex roots, counted with multiplicity. The real numbers alone can't make that promise, but the complex numbers can.
+In the last demo, you can move the zeros and poles yourself. Let two zeros collide, and the colours go round twice. Drop a zero on a pole, and both vanish.
 
-Explore the domain coloring demos on this page. Watch how zeros and poles create their distinctive patterns, and see how branch cuts resolve the ambiguity of multi-valued functions. These visualizations will become your primary tool for understanding complex functions throughout the rest of this course.
+If the picture is hard to read, switch to the blue and yellow colours. They carry the same information.

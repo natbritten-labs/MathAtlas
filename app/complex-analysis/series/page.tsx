@@ -1,182 +1,78 @@
+import React from 'react';
+import type { Metadata } from 'next';
 import { ComplexPageLayout } from '@/components/ComplexAnalysis/ComplexPageLayout';
-import { TaylorSeriesAnimator } from '@/components/ComplexAnalysis/TaylorSeriesAnimator';
-import { LaurentSeriesExplorer } from '@/components/ComplexAnalysis/LaurentSeriesExplorer';
-import { SingularityClassifier } from '@/components/ComplexAnalysis/SingularityClassifier';
-import { AnalyticContinuationDemo } from '@/components/ComplexAnalysis/AnalyticContinuationDemo';
-import {
-  PageHeader,
-  SummaryCard,
-  InfoCard,
-  FormulaBox,
-  GridCard,
-} from '@/components/ComplexAnalysis/ui/Cards';
+import { Intro, LessonLink, Part, Prose, Takeaways } from '@/components/ComplexAnalysis/shared/Part';
 import { DeepDive } from '@/components/shared/DeepDive';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Formula, Theorem } from '@/components/ProofTechniques/shared/Proof';
+import { GrowTheDisc } from '@/components/ComplexAnalysis/Series/GrowTheDisc';
+import { WhyItStops } from '@/components/ComplexAnalysis/Series/WhyItStops';
+import { LaurentRings } from '@/components/ComplexAnalysis/Series/LaurentRings';
 
-export default function SeriesSingularitiesPage() {
+export const metadata: Metadata = {
+  title: 'Taylor and Laurent Series | Complex Analysis | MathAtlas',
+  description: 'Taylor discs that grow until they touch a singularity, the reason 1/(1 + x²) has a series that stops at 1, and Laurent series in the rings between singularities.',
+};
+
+export default function SeriesPage() {
   return (
     <ComplexPageLayout slug="series">
-      {/* Introduction */}
-      <PageHeader title="Series & Singularities" theme="purple">
-        <p>
-          Zoom in on an analytic function and it becomes a power series. Zoom in on a point where
-          it breaks and the series grows negative powers, which tell you what kind of break it is.
-        </p>
-      </PageHeader>
+      <Intro title="Taylor and Laurent Series">
+        Every analytic function is, near each point, an endless polynomial. How far that polynomial can be trusted has a simple answer, and the answer is visible only in the plane.
+      </Intro>
 
-      {/* Demo 1: Taylor Series Animator */}
-      <section className="mb-16">
-        <div className="mb-6">
-          <h2 className="text-3xl font-bold text-foreground mb-3">
-            1. Taylor Series Animator
-          </h2>
-          <p className="text-foreground/80 text-lg leading-relaxed">
-            Choose a function and raise N to add terms, toggling between the partial sum and the
-            actual function. The match holds inside the <strong>radius of convergence</strong>,
-            which ends at the nearest singularity.
-          </p>
-        </div>
-        <TaylorSeriesAnimator />
-        <DeepDive title="Taylor Series" accentColor="orange">
-          <p>
-            One of the most powerful features of complex analysis is that <strong>every analytic
-            function can be represented as a power series</strong> (Taylor series). Near
-            singularities, we need <strong>Laurent series</strong> which include negative powers.
-          </p>
-          <p>
-            Understanding singularities - points where functions &quot;break&quot; - is crucial for
-            the Residue Theorem, the crown jewel of complex analysis that allows us to evaluate
-            difficult real integrals using complex methods.
-          </p>
-          <p>
-            Every analytic function can be represented as a Taylor series around any point z₀ where
-            it&apos;s analytic:
-          </p>
-          <FormulaBox>
-            f(z) = Σ<sub>n=0</sub>
-            <sup>∞</sup> aₙ(z-z₀)ⁿ &nbsp;&nbsp; where &nbsp;&nbsp; aₙ = f<sup>(n)</sup>(z₀) / n!
-          </FormulaBox>
-          <p>
-            Watch as partial sums converge to the actual function. The series converges within a
-            circle (the <strong>radius of convergence</strong>) until it hits the nearest
-            singularity.
-          </p>
+      <Part
+        title="A Disc That Grows Until It Meets Trouble"
+        intro="The first picture is a function, the second a Taylor polynomial about c. Raise the degree and the second picture turns into the first, inside the yellow circle and nowhere else. Then move c."
+        demo={<GrowTheDisc />}
+        minHeight={940}
+      >
+        <Theorem accent="orange" name="Taylor’s theorem, in the plane">
+          If f is analytic in the disc |z − c| &lt; R, then f(z) = Σ f⁽ⁿ⁾(c)(z − c)ⁿ/n! throughout that disc. The largest such R is the distance from c to the nearest point to which f cannot be extended analytically.
+        </Theorem>
+        <DeepDive title="From Cauchy’s formula to a power series" accentColor="orange">
+          <p>In Cauchy’s formula for f(z), taken over a circle about c, write w for the point on the circle. Since |z − c| &lt; |w − c|, there is a geometric series:</p>
+          <Formula>1/(w − z) = 1/((w − c) − (z − c)) = Σ (z − c)ⁿ/(w − c)ⁿ⁺¹</Formula>
+          <p>It converges uniformly for w on the circle, so it can be integrated term by term. The coefficient of (z − c)ⁿ is (1/2πi)∮ f(w)/(w − c)ⁿ⁺¹ dw, which is f⁽ⁿ⁾(c)/n!. Any circle will do that stays clear of singularities, so the series reaches as far as the first of them.</p>
+          <p>Compare the real line. The function e<sup>−1/x²</sup>, set to 0 at 0, has derivatives of every order there, all of them 0. Its Taylor series is 0 and never equals the function away from 0. That cannot happen to an analytic function.</p>
         </DeepDive>
-      </section>
+      </Part>
 
-      {/* Demo 2: Laurent Series Explorer */}
-      <section className="mb-16">
-        <div className="mb-6">
-          <h2 className="text-3xl font-bold text-foreground mb-3">
-            2. Laurent Series Explorer
-          </h2>
-          <p className="text-foreground/80 text-lg leading-relaxed">
-            Choose a function with a singularity and read its series split in two: negative powers
-            (the principal part) and ordinary ones. The a₋₁ coefficient is the{' '}
-            <strong>residue</strong>.
-          </p>
-        </div>
-        <LaurentSeriesExplorer />
-        <DeepDive title="Laurent Series" accentColor="orange">
-          <p>
-            Near singularities, we need Laurent series which include <strong>negative powers</strong>:
-          </p>
-          <InfoCard theme="purple" variant="strong">
-            <div className="text-center font-mono mb-2">
-              f(z) = Σ<sub>n=-∞</sub>
-              <sup>∞</sup> aₙ(z-z₀)ⁿ = ... + a₋₂/(z-z₀)² + a₋₁/(z-z₀) + a₀ + a₁(z-z₀) + a₂(z-z₀)² + ...
-            </div>
-            <div className="text-center text-sm text-purple-900 dark:text-purple-100 mt-2">
-              The <strong>principal part</strong> (negative powers) captures the singular behavior
-            </div>
-          </InfoCard>
-          <p>
-            The coefficient a₋₁ is called the <strong>residue</strong> - it&apos;s the key to
-            evaluating contour integrals via the Residue Theorem.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="What the Real Line Cannot Show"
+        intro="The curve 1/(1 + x²) is smooth everywhere, yet its series about 0 fails past x = 1. Nothing on the graph explains why. Look at the plane beside it."
+        demo={<WhyItStops />}
+        minHeight={900}
+      >
+        <Prose>
+          Slide the centre to 1 and the radius becomes √2, which is the distance from 1 to i. <ModuleLink href="/integral-calculus/taylor-series">Integral Calculus: Taylor Series</ModuleLink> treats these series on the line.
+        </Prose>
+      </Part>
 
-      {/* Demo 3: Singularity Classifier */}
-      <section className="mb-16">
-        <div className="mb-6">
-          <h2 className="text-3xl font-bold text-foreground mb-3">
-            3. Singularity Classifier
-          </h2>
-          <p className="text-foreground/80 text-lg leading-relaxed">
-            Choose a function and see its singularity classified as removable, a pole, or essential.
-            Compare the calm colors around sin(z)/z with the storm around e<sup>1/z</sup>.
-          </p>
-        </div>
-        <SingularityClassifier />
-        <DeepDive title="Three Types of Singularities" accentColor="orange">
-          <p>Singularities come in three types, each with distinct behavior:</p>
-          <div className="grid md:grid-cols-3 gap-4 mt-4">
-            <GridCard title="Removable Singularity" theme="green">
-              Laurent series has no negative powers. Can be &quot;fixed&quot; by defining f(z₀)
-              appropriately.
-              <div className="font-mono text-xs mt-2 text-green-800 dark:text-green-200">
-                Example: sin(z)/z at z=0
-              </div>
-            </GridCard>
-            <GridCard title="Pole (Order n)" theme="orange">
-              Laurent series has finitely many negative powers. The highest is the pole order.
-              <div className="font-mono text-xs mt-2 text-orange-800 dark:text-orange-200">
-                Example: 1/z² has pole of order 2
-              </div>
-            </GridCard>
-            <GridCard title="Essential Singularity" theme="rose">
-              Laurent series has infinitely many negative powers. Wildly oscillating behavior.
-              <div className="font-mono text-xs mt-2 text-rose-800 dark:text-rose-200">
-                Example: e<sup>1/z</sup> at z=0
-              </div>
-            </GridCard>
-          </div>
-        </DeepDive>
-      </section>
+      <Part
+        title="Series in a Ring"
+        intro="Past a singularity a power series cannot go. Allow negative powers too, and there is a new series on the other side. Move the white circle from ring to ring and watch the coefficients change."
+        demo={<LaurentRings />}
+        minHeight={1080}
+      >
+        <Theorem accent="orange" name="Laurent’s theorem">
+          If f is analytic in the ring r &lt; |z − c| &lt; R, then f(z) = Σ aₙ(z − c)ⁿ there, with n running over all integers, and the coefficients are unique: aₙ = (1/2πi)∮ f(z)/(z − c)ⁿ⁺¹ dz over any circle in the ring about c.
+        </Theorem>
+        <Prose>
+          Pierre Alphonse Laurent submitted this to the Paris Academy in 1843. Weierstrass had it in 1841 and left it unpublished. On the unit circle z = e<sup>iθ</sup> a Laurent series is a Fourier series: compare <ModuleLink href="/fourier/fourier-series">Fourier: Fourier Series</ModuleLink>.
+        </Prose>
+      </Part>
 
-      {/* Demo 4: Analytic Continuation */}
-      <section className="mb-16">
-        <div className="mb-6">
-          <h2 className="text-3xl font-bold text-foreground mb-3">
-            4. Analytic Continuation
-          </h2>
-          <p className="text-foreground/80 text-lg leading-relaxed">
-            Switch between the series and its continuation. The series 1 + z + z² + ... only
-            converges for |z| &lt; 1, but 1/(1-z) lives everywhere except z = 1.
-          </p>
-        </div>
-        <AnalyticContinuationDemo />
-        <DeepDive title="Analytic Continuation" accentColor="orange">
-          <p>
-            Sometimes a function defined on a small domain can be <strong>extended</strong> to a
-            larger domain while preserving analyticity:
-          </p>
-          <div className="bg-secondary rounded-lg p-4 mt-3">
-            <div className="text-foreground">
-              For example, the geometric series 1 + z + z² + z³ + ... = 1/(1-z) converges only for
-              |z| &lt; 1, but the function 1/(1-z) is defined everywhere except z = 1.
-            </div>
-          </div>
-          <p>
-            This process of extending functions is called <strong>analytic continuation</strong> and
-            reveals deep connections between seemingly different functions.
-          </p>
-          <p>
-            <strong>Analytic Continuation:</strong> Functions can often be extended beyond their
-            original domain. This leads to concepts like Riemann surfaces and multi-valued functions.
-          </p>
-        </DeepDive>
-      </section>
-
-      {/* Summary */}
-      <SummaryCard title="Key Takeaways" theme="rose">
-        <ul className="space-y-1 list-disc list-inside">
-          <li>Inside its radius of convergence, an analytic function equals its Taylor series</li>
-          <li>Laurent series add negative powers to describe a function near a singularity</li>
-          <li>Singularities are removable, poles, or essential</li>
-          <li>The a₋₁ coefficient, the residue, drives the Residue Theorem</li>
-        </ul>
-      </SummaryCard>
+      <Takeaways
+        points={[
+          'An analytic function equals its Taylor series in the largest disc about c that it can fill.',
+          'The radius of convergence is the distance to the nearest singularity, even when that lies off the real line.',
+          'In a ring round singularities the series needs negative powers as well.',
+          'Each ring has its own series for the same function.',
+        ]}
+      >
+        <LessonLink to="singularities">Singularities</LessonLink>, <LessonLink to="analytic-continuation">Analytic Continuation</LessonLink> for getting past the edge of the disc, and <ModuleLink href="/real-analysis/function-sequences">Real Analysis: Function Sequences</ModuleLink>.
+      </Takeaways>
     </ComplexPageLayout>
   );
 }

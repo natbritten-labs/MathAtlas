@@ -1,40 +1,24 @@
 'use client';
 
 import React from 'react';
-import { ModulePageLayout, ModuleConfig } from '@/components/shared/ModulePageLayout';
+import { ModulePageLayout, type ModuleConfig } from '@/components/shared/ModulePageLayout';
 import { ComplexAnalysisIcon } from '@/components/shared/ModuleIcons';
-import {
-  getComplexPageInfo,
-  getPreviousComplexPage,
-  getNextComplexPage,
-} from '@/lib/complex-analysis-config';
+import { COMPLEX_ANALYSIS_PAGES } from '@/lib/complex-analysis-config';
+import { lessonNavigation } from '@/lib/lesson-navigation';
 
-const COMPLEX_ANALYSIS_CONFIG: ModuleConfig = {
+const CONFIG: ModuleConfig = {
   name: 'Complex Analysis',
   route: '/complex-analysis',
   accentColor: 'orange',
   icon: <ComplexAnalysisIcon />,
 };
 
-interface ComplexPageLayoutProps {
-  slug: string;
-  children: React.ReactNode;
-}
+const navigation = lessonNavigation(COMPLEX_ANALYSIS_PAGES);
 
-/**
- * Layout wrapper for Complex Analysis learning pages
- * Provides consistent structure, navigation, and progress tracking
- */
-export function ComplexPageLayout({ slug, children }: ComplexPageLayoutProps) {
+export function ComplexPageLayout({ slug, children }: { slug: string; children: React.ReactNode }) {
   return (
-    <ModulePageLayout
-      slug={slug}
-      moduleConfig={COMPLEX_ANALYSIS_CONFIG}
-      getPageInfo={getComplexPageInfo}
-      getPreviousPage={getPreviousComplexPage}
-      getNextPage={getNextComplexPage}
-    >
-      {children}
+    <ModulePageLayout slug={slug} moduleConfig={CONFIG} {...navigation}>
+      <div className="space-y-12">{children}</div>
     </ModulePageLayout>
   );
 }

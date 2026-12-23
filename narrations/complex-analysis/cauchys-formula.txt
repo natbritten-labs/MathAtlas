@@ -1,0 +1,9 @@
+Suppose you know a smooth real function at two points. You know nothing about what it does in between. Now suppose you know an analytic function on a circle. Then you know it at every point inside, exactly.
+
+The first demo shows this happening. On the left is the function. On the right is a picture computed only from its values at the white dots on the circle. Inside the circle, the two pictures agree. Outside, the formula gives zero. Take away some of the dots, and see how few you can manage with. Then drag the orange point a, and compare the two values there.
+
+The formula is Cauchy's. Take each value on the circle, divide by z minus a, integrate, and divide by two pi i. The point a appears in only one place, so you can differentiate the formula as often as you like. In the second demo, a table lists the derivatives at a, found by integrals round the yellow circle. The function itself is never differentiated. So a function with one complex derivative has all of them. Nothing like that is true on the real line.
+
+The last demo turns this into a proof. Suppose a polynomial had no zeros. Then one over the polynomial would be analytic everywhere, and its average round any circle about the origin would equal its value at the origin. That value is the green line. But make the circle very large. The polynomial is enormous out there, so the average must be close to zero. That is a contradiction.
+
+Widen the yellow circle, and see how a real polynomial avoids it. Each time the circle passes a zero, the average jumps. It is the zeros that let it die away. So every polynomial has one.

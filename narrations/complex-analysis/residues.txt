@@ -1,15 +1,9 @@
-Welcome to the Residue Theorem, the crown jewel of complex analysis and one of the most powerful computational tools in all of mathematics.
+Going round a loop, an integral adds up endless small contributions. For an analytic function, nearly all of that cancels. What is left can be read off from a few points inside the loop, and one number at each of them. That number is called the residue.
 
-The statement is short. The contour integral of f of z around a closed curve equals two pi i times the sum of the residues of f at the poles inside the curve. Find one number at each pole, and you know the whole integral.
+In the first demo, draw a loop, as tangled as you like. One number below is the integral, added up along your loop, step by step. The other never looks at the shape of the loop. It takes each singularity, counts how many times you went round it, multiplies by the residue, and adds up. The two agree. Points that you went round are green. Points that you missed are grey, and they count for nothing.
 
-The first demo is a workspace where you build the function yourself. The rings are zeros and the crosses are poles. Drag them around, add new ones, and raise their order. The colors show the argument of f: red where f is a positive real number, then yellow, green, and blue as the angle turns. Around a zero the colors circle one way, and around a pole they circle the other way.
+Where does the residue come from? Expand the function in powers of z minus a, negative powers included. Every power integrates to nothing round a loop, except one. The power minus one survives, and its coefficient is the residue.
 
-Now draw a closed curve, or drag out a circle or a rectangle. A yellow dot travels along your curve, and in the small panel beside it a matching dot traces the image curve, f of the curve, around the origin. Count its turns. The argument principle says the number of turns equals the number of zeros inside minus the number of poles inside, and the two readouts always agree. Drag a zero across your curve and watch both counts jump by one.
+The second demo integrates round one point, on circles of every size. The blue and violet lines are the real and imaginary parts of the answer. They are flat. The radius makes no difference at all, until the circle swallows another singularity. Then the lines step to a new height.
 
-Underneath, the workspace lists the residue at each pole inside, and compares two numbers: the contour integral, computed numerically along your curve, and two pi i times the sum of the residues. They match to many decimal places, even for double and triple poles.
-
-The second demo works out residues for some classic functions. For a simple pole at z naught, the residue is the limit of z minus z naught, times f of z. For p over q, where q has a simple zero, it's p of z naught over q prime of z naught.
-
-The third demo turns residues on real integrals. Extend the integrand to the complex plane, close the path with a large semicircle in the upper half-plane, and add up the residues inside. The integral of one over one plus x squared, from minus infinity to infinity, comes out to pi.
-
-These ideas run through physics and engineering, from Feynman diagrams to control theory and signal processing.
+In the last demo, the plane is wrapped into a sphere, with infinity at the top. Now the white circle has something on both sides. Slide it up and down, and compare the residues below with the residues above. They are always opposite. So if you count infinity too, all the residues add up to zero. An integral round twenty poles can sometimes be done by looking at one point, on the far side of the sphere.

@@ -72,7 +72,7 @@ export default function IntegralsThatSeeHolesPage() {
             </Link>{' '}
             in Algebraic Topology, which builds the same space from cochains, and{' '}
             <Link href="/complex-analysis/contour" className={LINK}>
-              Contour Integrals
+              Contour Integration
             </Link>{' '}
             in Complex Analysis, where the whirl is the residue of 1/z.
           </p>

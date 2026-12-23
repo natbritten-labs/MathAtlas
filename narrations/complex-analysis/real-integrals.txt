@@ -1,0 +1,9 @@
+Some real integrals resist everything you learn in calculus. Then someone points out that the real line is part of a plane, and they fall over.
+
+The idea is to make the line one side of a loop. In the first demo, go along the real line, in blue, from minus R to R, and come back along the yellow half circle. The total depends only on the green poles inside. Now let R grow. The arc gets longer, but the function on it gets smaller faster, and its share dies away. What remains is the integral along the whole line.
+
+You do have to choose the right half. In the second demo, the function carries an oscillating factor, e to the i a z. On one side of the line it shrinks. On the other, it explodes. The pink curve shows the largest size of the function on the arc you have chosen. Close the loop on the wrong side, and the theorem is still true, but the arc keeps a share of the answer, and tells you nothing by itself.
+
+An integral over an angle, from zero to two pi, is a loop already. The third demo carries it on to the unit circle. One green pole lies inside, and its grey partner lies outside. That is the whole calculation.
+
+The last demo is the cleverest. The function is x to a fractional power, divided by one plus x, and it has a cut along the positive line. So use the cut. Run out just above it, go round a large circle, and run back just below. The function has been multiplied by a constant on the way round, so the two trips do not cancel. There is one pole, and the answer is pi, divided by the sine of pi a.

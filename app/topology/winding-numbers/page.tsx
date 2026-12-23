@@ -147,7 +147,7 @@ export default function WindingNumbersPage() {
             The demo does not assume the roots: it computes the winding number from the image curve alone, then locates the radii where it jumps by
             bisection. They land on the distances of the roots from 0, one jump per root. This is the counting half of the argument principle from complex
             analysis: the winding number of f along a closed curve counts the zeros of f inside it (minus the poles, for functions that have them). See{' '}
-            <ModuleLink href="/complex-analysis/residues">Residues</ModuleLink>.
+            <ModuleLink href="/complex-analysis/counting-zeros">Counting Zeros</ModuleLink>.
           </p>
           <p>
             Carl Friedrich Gauss gave a proof of the fundamental theorem of algebra in his doctoral thesis of 1799, criticising earlier attempts by

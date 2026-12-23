@@ -1,201 +1,100 @@
+import React from 'react';
+import type { Metadata } from 'next';
 import { ComplexPageLayout } from '@/components/ComplexAnalysis/ComplexPageLayout';
-import { FluidFlowDemo } from '@/components/ComplexAnalysis/FluidFlowDemo';
-import { PotentialFieldDemo } from '@/components/ComplexAnalysis/PotentialFieldDemo';
-import { ApplicationsShowcase } from '@/components/ComplexAnalysis/ApplicationsShowcase';
-import {
-  PageHeader,
-  SummaryCard,
-  InfoCard,
-  GridCard,
-  HighlightBox,
-  FormulaBox,
-} from '@/components/ComplexAnalysis/ui/Cards';
+import { Intro, LessonLink, Part, Prose, Takeaways } from '@/components/ComplexAnalysis/shared/Part';
 import { DeepDive } from '@/components/shared/DeepDive';
-import { MATH } from '@/lib/complex/math-symbols';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Formula, Theorem } from '@/components/ProofTechniques/shared/Proof';
+import { CylinderToWing } from '@/components/ComplexAnalysis/Wings/CylinderToWing';
+import { WindTunnel } from '@/components/ComplexAnalysis/Wings/WindTunnel';
+import { FlowPastYourShape } from '@/components/ComplexAnalysis/Wings/FlowPastYourShape';
+import { CapacitorEdge } from '@/components/ComplexAnalysis/Wings/CapacitorEdge';
+
+export const metadata: Metadata = {
+  title: 'Wings and Electric Fields | Complex Analysis | MathAtlas',
+  description: 'Turn a circle into a wing with z + 1/z, compare its lift with wind-tunnel measurements, draw a shape and see ideal flow round it, and find the field at the edge of a capacitor.',
+};
 
 export default function ApplicationsPage() {
   return (
     <ComplexPageLayout slug="applications">
-      {/* Introduction */}
-      <PageHeader title="Real-World Applications" theme="green">
-        <p>
-          Analytic functions solve Laplace&apos;s equation for free, so they describe steady
-          flows, electric fields, and heat. Here they draw streamlines and field lines for you.
-        </p>
-      </PageHeader>
+      <Intro title="Wings and Electric Fields">
+        Air flowing past a cylinder has a simple formula. A conformal map carries the whole flow, streamlines and all, to the air round a wing. The same idea gives the electric field where a pair of plates ends. This page also shows where the theory of wings stops matching the wind tunnel.
+      </Intro>
 
-      {/* Demo 1: Fluid Flow */}
-      <section className="mb-16">
-        <div className="mb-6">
-          <h2 className="text-3xl font-bold text-foreground mb-3">
-            1. Fluid Flow Around Obstacles
-          </h2>
-          <p className="text-foreground/80 text-lg leading-relaxed">
-            Choose a flow pattern and toggle the streamlines (blue) and equipotential lines (pink).
-            Wherever they meet, they cross at right angles.
-          </p>
-        </div>
-        <FluidFlowDemo />
-        <DeepDive title="Why Complex Analysis Works So Well" accentColor="orange">
+      <Part
+        title="From a Cylinder to a Wing"
+        intro="The function z + 1/z, used by Nikolai Joukowsky, turns a circle through the point 1 into a wing with a sharp trailing edge. Drag the circle’s centre to shape the wing. Then change how much the air circulates round it."
+        demo={<CylinderToWing />}
+        minHeight={1000}
+      >
+        <Formula>velocity = conjugate of F′(z), F(ζ) = R(ζe<sup>−iα</sup> + e<sup>iα</sup>/ζ) + (iΓ/2π) log ζ</Formula>
+        <Theorem accent="orange" name="Kutta and Joukowsky">
+          In steady ideal flow in the plane, a body in a stream of speed U and density ρ feels a lift ρUΓ at right angles to the stream, where Γ is the circulation round it, and no drag.
+        </Theorem>
+        <Prose>
+          The real part of F is the velocity potential and its imaginary part is constant along streamlines. The mathematics allows any Γ. To choose one you need a fact about real air: friction, however slight, will not let it turn the sharp trailing edge, so the flow leaves there smoothly. This is Kutta’s condition. It is a physical assumption added to the theory, and it is the source of the lift.
+        </Prose>
+      </Part>
+
+      <Part
+        title="Against the Wind Tunnel"
+        intro="The yellow points are measurements on a real wing section at NASA’s Langley Research Center. The blue line is ideal flow with Kutta’s condition, computed for the same section. Step through the measurements."
+        demo={<WindTunnel />}
+        minHeight={880}
+      >
+        <Prose>
+          The lift coefficient is the lift on each metre of wing divided by ½ρU² times the chord, the distance from front edge to back. Up to about 10° the theory follows the measurements but runs roughly a tenth too high, mostly because it leaves out the thin layer of air that friction slows down. It gives no drag at all, and it knows nothing of the stall.
+        </Prose>
+        <DeepDive title="What ideal flow leaves out" accentColor="orange">
           <p>
-            Complex analysis isn&apos;t just beautiful mathematics - it&apos;s an essential tool
-            across physics, engineering, and applied sciences. From designing aircraft wings to
-            analyzing electrical circuits, complex methods solve problems that would be intractable
-            with real analysis alone.
+            Ideal flow has no friction. In real air a thin layer next to the wing is slowed by it. At small angles the layer stays thin, and the flow outside it is nearly ideal, which is why the lift comes out so well. Friction in the layer supplies the small measured drag.
           </p>
-          <HighlightBox theme="green" variant="strong">
-            <div className="text-center text-foreground mb-2">
-              <strong>Why Complex Analysis Works So Well:</strong>
-            </div>
-            <ul className="list-disc list-inside space-y-2">
-              <li>
-                Analytic functions automatically satisfy Laplace&apos;s equation ({MATH.LAPLACIAN}
-                {MATH.PHI} = 0)
-              </li>
-              <li>Conformal mappings preserve angles and solve PDEs in complex domains</li>
-              <li>Residue theorem evaluates real integrals that resist other methods</li>
-              <li>Complex potentials elegantly encode both scalar and vector fields</li>
-            </ul>
-          </HighlightBox>
           <p>
-            In this section, we explore three major application areas: fluid dynamics,
-            electrostatics, and a showcase of diverse real-world uses across multiple fields.
+            At steeper angles the air on the upper side has to climb from very low pressure near the nose to higher pressure at the back. The slowed layer cannot make the climb. It comes away from the surface, and behind it lies a broad wake. This is the stall.
+          </p>
+          <p>
+            The flow here is also two-dimensional. A real wing has ends, where air spills round the tips, which reduces the lift and adds more drag.
           </p>
         </DeepDive>
-        <DeepDive title="The Complex Potential" accentColor="orange">
-          <p>
-            In 2D incompressible, irrotational fluid flow, the <strong>complex potential</strong>{' '}
-            {MATH.OMEGA_UPPER}(z) = {MATH.PHI}(x,y) + i{MATH.PSI}(x,y) elegantly combines:
-          </p>
-          <div className="grid md:grid-cols-2 gap-4 mt-4">
-            <GridCard title={`Velocity Potential ${MATH.PHI}`} theme="blue">
-              Real part of {MATH.OMEGA_UPPER}. Gradient gives velocity:{' '}
-              <strong>
-                v{MATH.VECTOR_ARROW} = {MATH.NABLA}
-                {MATH.PHI}
-              </strong>
-              <br />
-              Level curves {MATH.PHI} = constant are equipotential lines.
-            </GridCard>
-            <GridCard title={`Stream Function ${MATH.PSI}`} theme="teal">
-              Imaginary part of {MATH.OMEGA_UPPER}. Level curves {MATH.PSI} = constant are
-              streamlines (flow paths).
-              <br />
-              Orthogonal to equipotential lines!
-            </GridCard>
-          </div>
-          <p>
-            Because {MATH.OMEGA_UPPER} is analytic, {MATH.PHI} and {MATH.PSI} automatically satisfy
-            Laplace&apos;s equation and the Cauchy-Riemann equations ensure the level curves are
-            orthogonal.
-          </p>
-        </DeepDive>
-      </section>
+      </Part>
 
-      {/* Demo 2: Electrostatic Potential Fields */}
-      <section className="mb-16">
-        <div className="mb-6">
-          <h2 className="text-3xl font-bold text-foreground mb-3">
-            2. Electrostatic Potential Fields
-          </h2>
-          <p className="text-foreground/80 text-lg leading-relaxed">
-            Drag the charges, add your own, and change their size and sign. Field lines and
-            equipotentials redraw as you move, and always cross at right angles.
-          </p>
-        </div>
-        <PotentialFieldDemo />
-        <DeepDive title="The Complex Potential of Line Charges" accentColor="orange">
-          <p>
-            In two dimensions a &quot;point charge&quot; is really a long straight wire seen end-on.
-            Its potential grows like log r rather than 1/r, which is exactly what a complex
-            logarithm provides:
-          </p>
-          <InfoCard title="Complex potential:" theme="purple" variant="strong">
-            <FormulaBox className="my-2">
-              {MATH.OMEGA_UPPER}(z) = {MATH.SUM} q<sub>k</sub> log(z − z<sub>k</sub>) = {MATH.PHI} + i
-              {MATH.PSI}
-            </FormulaBox>
-            <div className="text-sm mt-3 space-y-2">
-              <p>
-                <strong>Real part</strong>: {MATH.PHI} = {MATH.SUM} q<sub>k</sub> log|z − z<sub>k</sub>|.
-                In units where 1/(2{MATH.PI}ε₀) = 1, the electric potential is V = −{MATH.PHI}, so
-                the equipotentials are the level curves of {MATH.PHI}.
-              </p>
-              <p>
-                <strong>Imaginary part</strong>: {MATH.PSI} = {MATH.SUM} q<sub>k</sub> arg(z − z
-                <sub>k</sub>). Its level curves are the field lines.
-              </p>
-            </div>
-          </InfoCard>
-          <p>
-            The field is E = conj({MATH.OMEGA_UPPER}′(z)) = {MATH.SUM} q<sub>k</sub>(z − z<sub>k</sub>)/|z − z
-            <sub>k</sub>|², pointing away from positive charges. Because {MATH.OMEGA_UPPER} is
-            analytic, the Cauchy–Riemann equations make the two families of curves cross at right
-            angles, and superposition is just addition of potentials.
-          </p>
-          <p>
-            <strong>Why the lines never jump:</strong> arg(z − z<sub>k</sub>) is only defined up to
-            multiples of 2{MATH.PI}, so {MATH.PSI} jumps by 2{MATH.PI}q<sub>k</sub> across any branch
-            cut. The demo unwraps the angles inside each grid cell before tracing, and keeps the
-            charges whole numbers so that a charge q sends out exactly 12|q| field lines. Gauss&apos;s
-            law is then visible by counting: the net number of lines leaving a closed curve is
-            12 times the charge inside, and when the total charge Q is not zero, 12|Q| lines run off to
-            infinity.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="Flow Round Anything"
+        intro="By Riemann’s theorem a circle can be mapped to any shape you like, and the flow goes with it. Draw a shape and set the wind."
+        demo={<FlowPastYourShape />}
+        minHeight={1020}
+      >
+        <Prose>
+          The map used here takes the outside of your shape to the outside of a circle. <LessonLink to="conformal">Conformal Maps</LessonLink> explains how it is found. Your shape’s force is added up from the computed flow on a loop round it, and the drag comes out as 0 every time. For viscosity, wakes and turbulence see <ModuleLink href="/fluids/boundary-layers">Fluids: Boundary Layers</ModuleLink>.
+        </Prose>
+      </Part>
 
-      {/* Demo 3: Real-World Applications Showcase */}
-      <section className="mb-16">
-        <div className="mb-6">
-          <h2 className="text-3xl font-bold text-foreground mb-3">
-            3. Applications Across Science & Engineering
-          </h2>
-          <p className="text-foreground/80 text-lg leading-relaxed">
-            Choose a field, from signal processing to number theory, and see how it uses complex
-            analysis, with key formulas and real examples.
-          </p>
-        </div>
-        <ApplicationsShowcase />
-        <DeepDive title="The Power of Complex Methods" accentColor="orange">
-          <p>
-            Complex analysis appears in surprising places across mathematics, physics, and
-            engineering. Here are just a few of the many fields that rely on complex methods:
-          </p>
-          <p>
-            <strong>Unified Framework:</strong> Complex analysis provides a single elegant
-            framework for problems in fluid dynamics, electromagnetism, heat flow, and more.
-          </p>
-          <p>
-            <strong>Conformal Mapping Magic:</strong> Transform complicated domains into simple
-            ones, solve there, then transform back. This solves PDEs that would be impossible
-            otherwise!
-          </p>
-          <p>
-            <strong>Residue Calculus:</strong> The residue theorem evaluates integrals in physics
-            (Feynman diagrams), signal processing (Fourier transforms), and probability theory.
-          </p>
-          <p>
-            <strong>Control Theory:</strong> Transfer functions H(s) in the complex s-plane
-            determine system stability. Poles in right half-plane = unstable system!
-          </p>
-          <p>
-            <strong>Quantum Mechanics:</strong> Wave functions {MATH.PSI}(x,t) are
-            complex-valued. Probability = |{MATH.PSI}|². Complex analysis is fundamental to quantum
-            theory.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="Where the Plates End"
+        intro="Between two large charged plates the field is uniform. At the edge it bulges out. One function, which Maxwell used in 1873, gives the whole pattern. Move the probe, then bend the plates back and watch the field at the edge."
+        demo={<CapacitorEdge />}
+        minHeight={900}
+      >
+        <Formula>z = (d/2π)(1 + w + e<sup>w</sup>), −π ≤ Im w ≤ π</Formula>
+        <Prose>
+          The strip in the w-plane is a capacitor without edges, with voltage Im w. The map folds its two sides back on themselves to make plates that end, a distance d apart. Voltage is harmonic, an analytic change of variable keeps it harmonic, and so the pattern in the strip becomes the pattern round the plates. The field strength is 1/|1 + e<sup>w</sup>| times the field deep inside. See <LessonLink to="harmonic-functions">Harmonic Functions</LessonLink>.
+        </Prose>
+        <Prose>
+          Plates shaped along the 50% curve are called Rogowski electrodes, after Walter Rogowski, who described them in 1923. High-voltage laboratories use them when a spark must jump across the gap and not at the rim.
+        </Prose>
+      </Part>
 
-      {/* Summary */}
-      <SummaryCard title="The Power of Complex Methods" theme="rose">
-        <ul className="space-y-1 list-disc list-inside">
-          <li>Analytic functions satisfy Laplace&apos;s equation automatically</li>
-          <li>One complex potential gives both streamlines and equipotential lines</li>
-          <li>Conformal maps carry solutions from simple domains to hard ones</li>
-          <li>Control theory, signal processing, and quantum mechanics all run on complex numbers</li>
-        </ul>
-      </SummaryCard>
+      <Takeaways
+        points={[
+          'A conformal map carries ideal flow round one shape to ideal flow round another, and does the same for electric fields.',
+          'Lift is density times wind speed times circulation, and the circulation is fixed by the sharp trailing edge.',
+          'Ideal flow predicts the lift of a real wing well at small angles. It gives no drag and no stall.',
+          'The electric field crowds at a sharp edge, and a plate shaped along a curve of equal voltage can avoid that.',
+        ]}
+      >
+        <ModuleLink href="/fluids/potential-flow">Fluids: Potential Flow</ModuleLink>, <ModuleLink href="/fluids/vorticity">Fluids: Vorticity</ModuleLink> and <LessonLink to="conformal">Conformal Maps</LessonLink>.
+      </Takeaways>
     </ComplexPageLayout>
   );
 }
