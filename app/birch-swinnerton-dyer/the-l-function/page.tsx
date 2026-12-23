@@ -101,7 +101,8 @@ export default function TheLFunctionPage() {
             <strong>The root number decides the parity.</strong> Put s = 1 + h. The functional equation says Λ(1 + h) = wΛ(1 − h), so Λ is even about s = 1 when w =
             +1 and odd when w = −1. An odd function vanishes at its centre: if w = −1 then Λ(1) = −Λ(1), so L(E, 1) = 0 for every such curve, whatever its
             coefficients. More generally, the order of vanishing at s = 1 is even when w = +1 and odd when w = −1. The conjecture therefore predicts that the root
-            number gives the parity of the rank, a statement known as the parity conjecture, which is still open.
+            number gives the parity of the rank, a statement known as the parity conjecture. No published theorem proves it in general; the Lean proof of December 2026, not yet
+            refereed, includes it.
           </p>
           <p>
             <strong>The conductor is the size of the problem.</strong> The terms shrink like e<sup>−2πn/√N</sup>, so each extra digit costs about √N/(2π · log₁₀ e)

@@ -52,8 +52,8 @@ export default function HowRanksBehavePage() {
           <p>
             <strong>Parity.</strong> The root number is the sign of the functional equation, so when w = −1 the L-function is forced to vanish
             at s = 1, to odd order, and when w = +1 the order is even: w = (−1)<sup>analytic rank</sup> always. The parity conjecture says the
-            same for the rank itself, w = (−1)<sup>rank</sup>; it follows from the Birch and Swinnerton-Dyer conjecture and is not known in
-            general. As d varies, χ<sub>d</sub>(−N) is +1 and −1 about equally often, so half the twists have odd analytic rank.
+            same for the rank itself, w = (−1)<sup>rank</sup>; it follows from the rank part of the Birch and Swinnerton-Dyer conjecture, so the
+            Lean proof of December 2026 covers it, but no published theorem does in general. As d varies, χ<sub>d</sub>(−N) is +1 and −1 about equally often, so half the twists have odd analytic rank.
           </p>
           <p>
             <strong>Goldfeld’s conjecture.</strong> In 1979 Dorian Goldfeld conjectured that in a family of quadratic twists the average
@@ -65,8 +65,8 @@ export default function HowRanksBehavePage() {
               Random Matrix Theory
             </Link>{' '}
             module). The rank-2 twists in the demo are real, but their share should shrink as the family grows. Ranks 0 and 1 shown here are
-            proved (Gross–Zagier and Kolyvagin); the rank-2 entries are orders of vanishing seen numerically, and nothing is proved about their
-            ranks.
+            proved (Gross–Zagier and Kolyvagin); the rank-2 entries are orders of vanishing seen numerically, and no published theorem gives
+            their ranks.
           </p>
         </DeepDive>
       </section>
@@ -114,7 +114,12 @@ export default function HowRanksBehavePage() {
             gives 1.05 from Sel<sub>5</sub>, and their sharper argument gives at most 0.885, so the average rank is finite. Combining such
             counts with Skinner–Urban’s work on the main conjecture of Iwasawa theory and with Gross–Zagier–Kolyvagin, positive proportions of
             curves were shown to have rank 0 and rank 1, with analytic rank equal to rank; Bhargava, Skinner and Zhang (2014) pushed the share
-            known to satisfy the rank part of the conjecture to at least 66.48%. The rest, up to a third of all curves, remains unproved.
+            known to satisfy the rank part of the conjecture to at least 66.48%. The rest, up to a third of all curves, has only the Lean proof of December 2026,
+            which is not yet refereed (see{' '}
+            <Link href="/birch-swinnerton-dyer/where-it-stands" className={LINK}>
+              Where It Stands
+            </Link>
+            ).
           </p>
         </DeepDive>
       </section>

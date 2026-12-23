@@ -12,9 +12,9 @@ import { num, useAfterMount } from '../LFunction/shared';
 import { ProvedMark } from './shared';
 
 /**
- * Ranks and Sha, today and after a proof, for every catalogue curve: the independent points found
+ * Ranks and Sha, before and after the December 2026 Lean proof, for every catalogue curve: the independent points found
  * (checked by the height determinant), the order of vanishing and the order of Sha computed from the
- * formula, what is proved for the curve now, and what a proof would add.
+ * formula, what published theorems prove, and what the Lean proof adds.
  */
 
 interface Row {
@@ -68,8 +68,8 @@ export function RanksAndShaPanel() {
               <th className="px-2 py-1 text-right font-normal" style={{ color: INK.sha }}>
                 Sha from the formula
               </th>
-              <th className="px-2 py-1 font-normal">Sha finite today</th>
-              <th className="px-2 py-1 font-normal">formula today</th>
+              <th className="px-2 py-1 font-normal">Sha finite</th>
+              <th className="px-2 py-1 font-normal">formula</th>
             </tr>
           </thead>
           <tbody className="font-mono">
@@ -82,13 +82,13 @@ export function RanksAndShaPanel() {
                   key={e.label}
                   onClick={() => setSelected(e.label)}
                   aria-selected={isSel}
-                  className={cn('cursor-pointer border-t border-slate-800', isSel && 'outline outline-1 outline-amber-400', k && !k.proved.sha && 'bg-amber-400/10')}
+                  className={cn('cursor-pointer border-t border-slate-800', isSel && 'outline outline-1 outline-amber-400', k && !k.proved.sha && 'bg-violet-400/10')}
                 >
                   <td className="px-2 py-1">{e.label}</td>
                   <td className="px-2 py-1 text-center">{r ? `${r.points}${r.independent ? '' : ' (dependent?)'}` : '·'}</td>
                   <td className="px-2 py-1 text-center">{r ? r.analyticRank : '·'}</td>
                   <td className="px-2 py-1 text-right">{r ? num(r.sha, 8) : '·'}</td>
-                  <td className="px-2 py-1 font-sans">{k ? <ProvedMark proved={k.proved.sha} /> : '—'}</td>
+                  <td className="px-2 py-1 font-sans">{k ? <ProvedMark proved={k.proved.sha} lean={k.lean?.sha} /> : '—'}</td>
                   <td className="px-2 py-1 font-sans">{k ? <ProvedMark proved={k.proved.formula} numerical={!k.proved.formula} /> : '—'}</td>
                 </tr>
               );
@@ -100,7 +100,7 @@ export function RanksAndShaPanel() {
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <DemoStat value={rows ? rows.filter((r) => r.points === r.analyticRank).length + ' / ' + rows.length : '—'} label="curves where points found = order of vanishing" tone="emerald" />
-        <DemoStat value={gainers.length} label="curves whose Sha is not known to be finite" tone="amber" />
+        <DemoStat value={gainers.length} label="curves whose Sha is finite only by the Lean proof" tone="violet" />
         <DemoStat value={rows ? num(Math.max(...rows.map((r) => r.squareDistance)), 2) : '—'} label="largest distance of Sha from a square" tone="rose" />
         <DemoStat value={row ? num(row.normalised, 4) : '—'} label={`${selected}: normalised height determinant (0 would mean dependent)`} />
       </div>
@@ -108,20 +108,21 @@ export function RanksAndShaPanel() {
       {known && (
         <div className="grid gap-3 md:grid-cols-2">
           <DemoCallout>
-            <strong>{selected} today.</strong> {known.rank} Sha: {known.sha} Formula: {known.formula}
+            <strong>{selected}, what is known.</strong> {known.rank} Sha: {known.sha} Formula: {known.formula}
           </DemoCallout>
           <DemoCallout tone="amber">
-            <strong>With a proof.</strong>{' '}
+            <strong>What the Lean proof adds.</strong>{' '}
             {known.proved.sha
-              ? `Nothing new for ${selected}: its rank, the finiteness of its Sha and its formula are already theorems. A proof would extend the same certainty to every curve.`
-              : `Sha of ${selected} would be finite, of order ${row ? Math.round(row.sha) : entry.sha}${row ? ` (the formula gives ${num(row.sha, 10)})` : ''}, and the order of vanishing would be its rank, ${entry.rank}, by theorem rather than by computation.`}
+              ? `Nothing new for ${selected}: its rank, the finiteness of its Sha and its formula were already theorems. The Lean proof extends the first two to every curve, and leaves the formula open in general.`
+              : `Sha of ${selected} is finite, and the order of vanishing is its rank, ${entry.rank}, by a general proof rather than by computation. What it does not give is the order of Sha: that it is ${row ? Math.round(row.sha) : entry.sha}${row ? ` (the formula gives ${num(row.sha, 10)})` : ''} still rests on the full formula, which is open.`}
           </DemoCallout>
         </div>
       )}
       <DemoCallout tone="amber">
-        <strong>The rank would become computable.</strong> Searching for points gives a lower bound for the rank and descents give upper bounds, and the elements of Sha are
+        <strong>The rank becomes computable.</strong> Searching for points gives a lower bound for the rank and descents give upper bounds, and the elements of Sha are
         exactly what keeps the two apart. If Sha is finite, descents of higher and higher order eventually meet the points found, so the procedure stops with the rank for
-        every curve. Today it is guaranteed to stop only when L vanishes at most once at s = 1; for the curves of rank 2, 3 and 4 here the bounds happened to meet.
+        every curve. Published theorems guarantee that only when L vanishes at most once at s = 1; the Lean proof of December 2026 guarantees it always. For the curves of rank 2,
+        3 and 4 here the bounds happened to meet early.
       </DemoCallout>
     </div>
   );

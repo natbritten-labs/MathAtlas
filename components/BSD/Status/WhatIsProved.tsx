@@ -40,7 +40,7 @@ const FIRST_YEAR = 1963;
 const LAST_YEAR = 2026;
 const SECONDS_PER_YEAR = 0.35;
 const RANK_HEAD: Record<RankColumn, string> = { 0: '0', 1: '1', 2: '2', 3: '3', 4: '≥ 4' };
-const SHORT: Record<Level, string> = { all: 'all curves', many: 'many', some: 'particular', open: 'open' };
+const SHORT: Record<Level, string> = { all: 'all curves', lean: 'all (Lean)', many: 'many', some: 'particular', open: 'open' };
 const ROW_LABEL: Record<Statement, React.ReactNode> = {
   rank: <>rank = analytic rank</>,
   sha: <>Sha is finite</>,
@@ -67,7 +67,7 @@ function CellCard({ rank, statement, date }: { rank: RankColumn; statement: Stat
           className="rounded-full border px-2 py-0.5 text-[10px]"
           style={{ borderColor: LEVEL_COLOUR[level], color: LEVEL_COLOUR[level], borderStyle: level === 'open' ? 'dashed' : 'solid' }}
         >
-          {LEVEL_LABEL[level]} {isNow ? '(as of November 2026)' : `(on ${formatDate(date)})`}
+          {LEVEL_LABEL[level]} {isNow ? '(as of December 2026)' : `(on ${formatDate(date)})`}
         </span>
       </div>
       {isNow && <p>{c.now}</p>}
@@ -130,10 +130,10 @@ function CurveCard({ label }: { label: string }) {
       {known && (
         <ul className="space-y-1">
           <li>
-            <ProvedMark proved={known.proved.rank} numerical={!known.proved.rank} /> · {known.rank}
+            <ProvedMark proved={known.proved.rank} lean={known.lean?.rank} numerical={!known.proved.rank} /> · {known.rank}
           </li>
           <li>
-            <ProvedMark proved={known.proved.sha} /> · {known.sha}
+            <ProvedMark proved={known.proved.sha} lean={known.lean?.sha} /> · {known.sha}
           </li>
           <li>
             <ProvedMark proved={known.proved.formula} numerical={!known.proved.formula} /> · {known.formula}
@@ -262,7 +262,7 @@ export function WhatIsProved() {
           value={year}
           min={FIRST_YEAR}
           max={LAST_YEAR}
-          displayValue={year >= LAST_YEAR ? 'November 2026' : `1 January ${year}`}
+          displayValue={year >= LAST_YEAR ? 'December 2026' : `1 January ${year}`}
           onValueChange={(v) => {
             setPlaying(false);
             setYear(v);
@@ -278,14 +278,16 @@ export function WhatIsProved() {
           }}
           resetLabel="Today"
         />
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
           <DemoStat value={tally.all} label="cells proved for all curves" tone="emerald" />
+          <DemoStat value={tally.lean} label="cells with a Lean proof, not yet refereed" tone="violet" />
           <DemoStat value={tally.many} label="cells proved for many curves" tone="cyan" />
           <DemoStat value={tally.some} label="cells known for particular curves" tone="amber" />
           <DemoStat value={tally.open} label="cells open" />
         </div>
         <Legend>
           <Key colour={LEVEL_COLOUR.all}>proved for every curve</Key>
+          <Key colour={LEVEL_COLOUR.lean}>Lean proof for every curve, not yet refereed</Key>
           <Key colour={LEVEL_COLOUR.many}>proved for many curves (infinitely many, or a large range)</Key>
           <Key colour={LEVEL_COLOUR.some}>known for particular curves</Key>
           <Key colour={LEVEL_COLOUR.open} dashed>
@@ -293,7 +295,7 @@ export function WhatIsProved() {
           </Key>
         </Legend>
         <DemoNote>
-          The grid shows the state on 1 January of the chosen year, and on 29 November 2026 at the right end. The curve readouts are computed live from point
+          The grid shows the state on 1 January of the chosen year, and on 23 December 2026 at the right end. The curve readouts are computed live from point
           counts; an order of vanishing found this way is numerical (the lower Taylor coefficients come out at the size of rounding), and the order of Sha is the one
           the formula predicts. What each curve has proved is stated beside it.
         </DemoNote>

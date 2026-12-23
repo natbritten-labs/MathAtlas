@@ -131,11 +131,14 @@ export default function AFewPointsMakeAllPage() {
         <TheRank />
         <DeepDive title="What is known about ranks" accentColor="amber">
           <p>
-            <strong>Not known to be computable.</strong> No algorithm is known that provably computes the rank of every elliptic curve
-            over ℚ. A search gives a lower bound; a descent gives an upper bound, the rank of a Selmer group; and when the two meet, the rank
+            <strong>Is the rank computable?</strong> A search gives a lower bound; a descent gives an upper bound, the rank of a Selmer group; and when the two meet, the rank
             is known. They fail to meet exactly when the Tate–Shafarevich group (Sha) has elements of the order the descent uses, and
-            nothing proved rules that out for every curve. If Sha is always finite, as the conjecture includes, descents of higher and
-            higher order would eventually meet the search, so the rank would be computable.
+            no published theorem rules that out for every curve. If Sha is always finite, descents of higher and higher order eventually
+            meet the search, so the rank is computable. A Lean proof posted in December 2026 and not yet refereed says that it is; see{' '}
+            <Link href="/birch-swinnerton-dyer/where-it-stands" className={LINK}>
+              Where It Stands
+            </Link>
+            .
           </p>
           <p>
             <strong>Small ranks, large records.</strong> For most curves the rank found is 0 or 1, and the curves of smallest conductor

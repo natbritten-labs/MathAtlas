@@ -37,8 +37,8 @@ const validDate = (d: string) => ISO.test(d) && new Date(d).toISOString().slice(
 const scholarly = (url: string) => url.startsWith('https://doi.org/') || url.startsWith('https://arxiv.org/abs/');
 
 describe('the status records are well formed', () => {
-  it('every event has an id, a valid date no later than 29 November 2026, a kind, a status and an https source', () => {
-    expect(AS_OF).toBe('2026-11-29');
+  it('every event has an id, a valid date no later than 23 December 2026, a kind, a status and an https source', () => {
+    expect(AS_OF).toBe('2026-12-23');
     expect(new Set(EVENTS.map((e) => e.id)).size).toBe(EVENTS.length);
     for (const e of EVENTS) {
       expect(validDate(e.date)).toBe(true);
@@ -67,7 +67,14 @@ describe('the status records are well formed', () => {
     for (const e of EVENTS.filter((x) => x.kind === 'claim')) expect(e.status === 'proved').toBe(false);
   });
 
-  it('the conjecture is listed as unsolved: no event claims a proof that was accepted', () => {
+  it('the Lean proof is marked checked, not published, and cites an independent check', () => {
+    const checked = EVENTS.filter((e) => e.status === 'checked');
+    expect(checked.map((e) => e.id)).toEqual(['openai-lean']);
+    expect(checked[0].sources).toContain(SOURCES.sutherlandCheck);
+    expect(checked[0].what).toContain('does not prove the formula');
+  });
+
+  it('no claim is marked proved, and the retracted one stays retracted', () => {
     const claim = getEvent('open-engage');
     expect(claim.status).toBe('retracted');
     expect(EVENTS.filter((e) => e.kind === 'claim').every((e) => e.status !== 'proved')).toBe(true);
@@ -96,8 +103,8 @@ describe('the status records are well formed', () => {
     expect(formatDate('2006-10-01', 'month')).toBe('October 2006');
     expect(formatDate('1977-01-01', 'year')).toBe('1977');
     expect(yearFraction('2000-01-01')).toBe(2000);
-    expect(yearFraction('2026-11-29')).toBeGreaterThan(2026.9);
-    expect(yearFraction('2026-11-29')).toBeLessThan(2027);
+    expect(yearFraction(AS_OF)).toBeGreaterThan(2026.9);
+    expect(yearFraction(AS_OF)).toBeLessThan(2027);
     expect(yearStart(1985)).toBe('1985-01-01');
     for (const e of EVENTS) expect(dateFromYearFraction(yearFraction(e.date))).toBe(e.date);
     expect(dateFromYearFraction(1900)).toBe(START);
@@ -127,18 +134,27 @@ describe('the map of what is proved', () => {
     }
   });
 
-  it('as of November 2026: ranks 0 and 1 proved for all curves; Sha open from rank 2; nothing at rank 4 or more', () => {
+  it('before December 2026: ranks 0 and 1 proved for all curves; Sha open from rank 2; nothing at rank 4 or more', () => {
+    const before = '2026-12-18';
     for (const r of [0, 1] as const) {
-      expect(levelAt(getCell(r, 'rank'), AS_OF)).toBe('all');
-      expect(levelAt(getCell(r, 'sha'), AS_OF)).toBe('all');
-      expect(levelAt(getCell(r, 'full'), AS_OF)).not.toBe('all');
+      expect(levelAt(getCell(r, 'rank'), before)).toBe('all');
+      expect(levelAt(getCell(r, 'sha'), before)).toBe('all');
+      expect(levelAt(getCell(r, 'full'), before)).not.toBe('all');
     }
     for (const r of [2, 3, 4] as const) {
-      expect(levelAt(getCell(r, 'sha'), AS_OF)).toBe('open');
-      expect(levelAt(getCell(r, 'full'), AS_OF)).toBe('open');
+      expect(levelAt(getCell(r, 'sha'), before)).toBe('open');
+      expect(levelAt(getCell(r, 'full'), before)).toBe('open');
     }
-    for (const s of STATEMENTS) expect(levelAt(getCell(4, s), AS_OF)).toBe('open');
-    // The full formula is not proved for all curves of any rank: the conjecture is open.
+    for (const s of STATEMENTS) expect(levelAt(getCell(4, s), before)).toBe('open');
+  });
+
+  it('the Lean proof changes the rank and Sha rows from rank 2 up, and nothing else', () => {
+    for (const c of CELLS) {
+      const reached = c.rank >= 2 && (c.statement === 'rank' || c.statement === 'sha');
+      if (reached) expect(levelAt(c, AS_OF)).toBe('lean');
+      else expect(levelAt(c, AS_OF)).toBe(levelAt(c, '2026-12-18'));
+    }
+    // The full formula is not proved for all curves of any rank.
     expect(CELLS.filter((c) => c.statement === 'full').every((c) => levelAt(c, AS_OF) !== 'all')).toBe(true);
   });
 
@@ -146,8 +162,9 @@ describe('the map of what is proved', () => {
     const t = levelTally('1976-12-31');
     expect(t.open).toBe(CELLS.length);
     const now = levelTally(AS_OF);
-    expect(now.all + now.many + now.some + now.open).toBe(CELLS.length);
+    expect(now.all + now.lean + now.many + now.some + now.open).toBe(CELLS.length);
     expect(now.all).toBe(4);
+    expect(now.lean).toBe(6);
   });
 
   it('modularity (2001) is what turns ranks 0 and 1 from many curves into all', () => {
@@ -176,14 +193,16 @@ describe('what is known for the catalogue curves', () => {
     expect(curveKnowledge({ label: 'none', rank: 2, conductor: 1, sha: 1 })).toBeNull();
   });
 
-  it('rank 0 and 1 curves are below 5000, so the formula is proved; rank 2 and more have Sha unproved', () => {
+  it('rank 0 and 1 curves are below 5000, so the formula is proved; rank 2 and more have Sha only by the Lean proof', () => {
     for (const e of CATALOGUE) {
       const k = curveKnowledge(e)!;
       if (e.rank <= 1) {
         expect(e.conductor).toBeLessThan(FULL_FORMULA_CONDUCTOR_BOUND);
         expect(k.proved).toEqual({ rank: true, sha: true, formula: true });
+        expect(k.lean).toBeUndefined();
       } else {
         expect(k.proved.sha).toBe(false);
+        expect(k.lean).toEqual({ rank: true, sha: true });
         expect(k.proved.formula).toBe(false);
       }
     }
@@ -268,6 +287,8 @@ describe('what a disproof would look like', () => {
         else if ((r - a) % 2 !== 0) expect(v.verdict).toBe('excluded-if-sha-finite');
         else expect(['excluded-if-sha-finite', 'open']).toContain(v.verdict);
         for (const id of v.eventIds) expect(getEvent(id).date <= AS_OF).toBe(true);
+        // The Lean proof adds exactly the squares published theorems leave.
+        expect(v.leanExcludes).toBe(r !== a && v.verdict !== 'excluded');
       }
     }
     expect(hypotheticalCurve(2, 4)!.verdict).toBe('open');

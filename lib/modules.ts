@@ -1771,7 +1771,7 @@ export const MATH_MODULES = [
     title: 'Birch and Swinnerton-Dyer',
     description: 'The Millennium problem about the rational points on elliptic curves and the function that counts them modulo primes \u2014 congruent numbers, chords and tangents, generators and torsion, point counts and the L-function, heights, periods, the full formula, Sha, Heegner points and where it stands',
     longDescription:
-      'One of the seven Millennium Prize problems, and still open. Turn right triangles into points on a curve, add points by chords and tangents in exact fractions, find generators and points of finite order, '
+      'One of the seven Millennium Prize problems, with a computer-checked proof of its first part posted in December 2026 and the full formula still open. Turn right triangles into points on a curve, add points by chords and tangents in exact fractions, find generators and points of finite order, '
       + 'count points modulo primes and rerun the 1960s experiment, build the L-function and watch it vanish at the centre, measure points by their heights, compute the real period by Gauss\u2019s mean, '
       + 'put every term of the formula together and see the order of Sha come out a perfect square, build a rational point from a modular form, and see what is proved, what is claimed and what is open.',
     accentColor: 'amber',
