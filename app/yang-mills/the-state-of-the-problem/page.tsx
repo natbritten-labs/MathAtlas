@@ -89,7 +89,7 @@ export default function StatePage() {
           </p>
         </DeepDive>
         <Prose>
-          For two other Millennium problems, one settled and one open, see <ModuleLink href="/poincare-conjecture">The Poincaré Conjecture</ModuleLink> and <ModuleLink href="/birch-swinnerton-dyer">Birch and Swinnerton-Dyer</ModuleLink>.
+          For two other Millennium problems, one settled and one with a computer-checked proof waiting to be refereed, see <ModuleLink href="/poincare-conjecture">The Poincaré Conjecture</ModuleLink> and <ModuleLink href="/birch-swinnerton-dyer">Birch and Swinnerton-Dyer</ModuleLink>.
         </Prose>
       </Section>
 
