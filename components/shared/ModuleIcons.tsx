@@ -2764,7 +2764,6 @@ export function AbcIcon({ className = '', size = 32 }: IconProps) {
   );
 }
 
-/** Twin Primes: two purple dots side by side on a number line of grey ticks */
 /** A page with a margin too small for the proof. */
 export function FermatIcon({ className = '', size = 32 }: IconProps) {
   return (
@@ -2779,6 +2778,7 @@ export function FermatIcon({ className = '', size = 32 }: IconProps) {
   );
 }
 
+/** Twin Primes: two purple dots side by side on a number line of grey ticks */
 export function TwinPrimesIcon({ className = '', size = 32 }: IconProps) {
   return (
     <svg

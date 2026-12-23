@@ -33,7 +33,7 @@ export function ProofChecker() {
     <DemoFrame>
       <Board>
         <p className="text-center font-mono text-base">to prove: {goal ? format(goal) : '…'}</p>
-        <ol className="space-y-1 font-mono text-xs" aria-label="Checked lines">
+        <ol className="space-y-0.5 font-mono text-[0.8125rem] leading-snug" aria-label="Checked lines">
           {result?.lines.map((l) => (
             <li key={l.number} className="grid grid-cols-[1.4rem_1fr] gap-x-2 rounded px-1 py-0.5" style={{ background: l.ok ? undefined : 'rgba(251, 113, 133, 0.12)' }}>
               <span className="text-right" style={{ color: INK.dim }}>{l.number}</span>
@@ -53,7 +53,7 @@ export function ProofChecker() {
           Proof, one step a line
           <textarea
             className="mt-1 w-full rounded-md border bg-background px-2 py-1 font-mono text-base text-foreground sm:text-sm"
-            rows={10}
+            rows={Math.min(10, Math.max(4, proof.split('\n').length))}
             value={proof}
             spellCheck={false}
             autoComplete="off"
@@ -66,9 +66,9 @@ export function ProofChecker() {
             ? `${result.verdict}${result.accepted ? (result.cited.length ? ` It relies on ${result.cited.length} cited theorem${result.cited.length === 1 ? '' : 's'}: ${result.cited.join(', ')}.` : ' It cites nothing.') : ''}`
             : 'The goal is not a formula yet.'}
         </DemoCallout>
-        <div className="text-xs text-muted-foreground">
-          <p className="mb-1 font-medium text-foreground">Steps</p>
-          <ul className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
+        <details className="text-xs text-muted-foreground">
+          <summary className="cursor-pointer py-1 font-medium text-foreground">The steps you can use</summary>
+          <ul className="mt-1 grid gap-x-4 gap-y-1 sm:grid-cols-2">
             {[
               ['assume F', 'suppose F'],
               ['mp i j', 'from “A → B” on line i and “A” on line j, get B'],
@@ -84,8 +84,8 @@ export function ProofChecker() {
               </li>
             ))}
           </ul>
-        </div>
-        <DemoNote>This checker handles the logic of “and”, “if” and “false”. Here the four theorems are cited and taken on trust. In the Lean proofs they are proved too, down to the axioms.</DemoNote>
+        </details>
+        <DemoNote>This checker handles the logic of “and”, “if” and “false”. Here the four theorems are cited and taken on trust, and the conditions they need, such as p ≥ 5, are left out. A Lean proof has to include all of that, down to the axioms.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

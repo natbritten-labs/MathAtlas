@@ -19,7 +19,7 @@ const PRESETS = [
 function Digits({ value, shared, name }: { value: bigint; shared: number; name: string }) {
   const s = value.toString();
   return (
-    <p className="font-mono text-xs leading-relaxed [overflow-wrap:anywhere] sm:text-sm">
+    <p className="font-mono text-sm leading-relaxed [overflow-wrap:anywhere]">
       <span style={{ color: INK.dim }}>{name} = </span>
       <Ink c={INK.z}>{s.slice(0, shared)}</Ink>
       <span className="font-bold" style={{ color: shared === s.length ? INK.z : INK.fails }}>
@@ -57,7 +57,7 @@ export function CalculatorTrap() {
     <DemoFrame>
       <Board className="space-y-4">
         <div className="mx-auto max-w-sm rounded-xl border border-slate-600 bg-slate-800 p-4">
-          <p className="text-right text-xs" style={{ color: INK.dim }}>
+          <p className="text-right text-sm" style={{ color: INK.dim }}>
             ({text.x || '?'}{e} + {text.y || '?'}{e})<sup>1/{n}</sup>
           </p>
           <p className="mt-1 overflow-hidden rounded bg-emerald-950 px-3 py-2 text-right font-mono text-2xl tabular-nums" style={{ color: r?.fooled ? INK.data : INK.text }}>
