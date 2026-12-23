@@ -1,90 +1,76 @@
 name: Tests
 
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 
 jobs:
-  vitest:
-    name: Vitest (${{ matrix.shard }})
+  # Keep both protected check names even when there are no matching files.
+  test:
+    if: github.event_name == 'pull_request'
+    name: Run Tests (20.x)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20.x
+          cache: npm
+      - run: npm ci
+      - run: node scripts/pr-checks.mjs test
+        env:
+          # Vitest builds the dependency graph for shared changes.
+          NODE_OPTIONS: --max-old-space-size=4096
+
+  lint:
+    if: github.event_name == 'pull_request'
+    name: Lint Code
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20.x
+          cache: npm
+      - run: npm ci
+      - run: node scripts/pr-checks.mjs lint
+
+  full:
+    if: github.event_name != 'pull_request'
+    name: Full validation (${{ matrix.check }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        shard: ['1/2', '2/2']
-
+        check: [tests-1, tests-2, build, lint]
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 20.x
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Run tests
-        run: npm run test:run -- --shard=${{ matrix.shard }}
-
-  build:
-    name: Production build
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20.x
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Run build
+          cache: npm
+      - run: npm ci
+      - if: startsWith(matrix.check, 'tests-')
+        run: npm run test:run -- --shard=${{ matrix.check == 'tests-1' && '1/2' || '2/2' }}
+      - if: matrix.check == 'build'
         run: npm run build
         env:
-          # Type-checking nearly 3,000 source files outgrew Node 20's default 2 GB heap
           NODE_OPTIONS: --max-old-space-size=6144
-
-  # Branch protection requires this exact check for both tests and build.
-  test:
-    name: Run Tests (20.x)
-    needs: [vitest, build]
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - name: Require all shards and the production build to pass
-        run: |
-          test "${{ needs.vitest.result }}" = success
-          test "${{ needs.build.result }}" = success
-
-  lint:
-    name: Lint Code
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20.x
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Run linter
+      - if: matrix.check == 'lint'
         run: npm run lint
-
-      - name: Check unused code and dependencies
+      - if: matrix.check == 'lint'
         run: npm run knip

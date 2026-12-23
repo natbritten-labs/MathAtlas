@@ -29,6 +29,15 @@ describe('FeedbackLinks', () => {
     );
   });
 
+  it('offers a public report with only the lesson URL prefilled', () => {
+    render(<FeedbackLinks />);
+    fireEvent.click(screen.getByRole('button', { name: 'Report a mistake' }));
+    const link = screen.getByRole<HTMLAnchorElement>('link', { name: 'Report publicly on GitHub' });
+    const url = new URL(link.href);
+    expect(url.pathname).toBe('/natbritten-labs/MathAtlas/issues/new');
+    expect(url.searchParams.get('body')).toContain('https://mathatlas.app/random-matrix/repulsion');
+  });
+
   it('sends a mistake report with the page and context, then thanks the visitor', async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response('{"ok":true}', { status: 201 }));
     global.fetch = fetchMock;

@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useLayoutEffect, use
 import { flushSync } from 'react-dom';
 import { Check, Share2 } from 'lucide-react';
 import { demoLink, readDemo, signature, type DemoField } from '@/lib/share/demo';
+import { getSiteUrl, problemReportUrl } from '@/lib/site-url';
 import { shareUrl } from '@/lib/share/share-url';
 
 type Register = (field: { current: DemoField }) => () => void;
@@ -121,12 +122,15 @@ export function DemoShare({ name, fields }: { name?: string; fields: () => DemoF
     };
   }, [name, notify]);
 
-  const share = async () => {
-    if (!ref.current) return;
+  const currentLink = () => {
+    if (!ref.current) return null;
     const list = fields();
     const here = address(ref.current, list, name);
-    if (!here) return;
-    const url = demoLink(here.section, here.id, list);
+    return here ? demoLink(here.section, here.id, list) : null;
+  };
+
+  const share = async () => {
+    const url = currentLink();
     const result = url ? await shareUrl(document.title, url) : 'failed';
     if (result === 'cancelled' || result === 'shared') return;
     notify(result === 'copied' ? 'Link copied' : 'Couldn’t share settings');
@@ -136,7 +140,15 @@ export function DemoShare({ name, fields }: { name?: string; fields: () => DemoF
   if (!visible) return <div ref={ref} hidden data-demo-share />;
 
   return (
-    <div ref={ref} data-demo-share className="flex items-center justify-end gap-3 border-t px-4 py-1 text-xs text-muted-foreground">
+    <div ref={ref} data-demo-share className="flex flex-wrap items-center justify-end gap-x-3 border-t px-4 py-1 text-xs text-muted-foreground">
+      <a className="mr-auto inline-flex min-h-10 items-center hover:underline" target="_blank" rel="noreferrer"
+        href={problemReportUrl(getSiteUrl() + window.location.pathname)}
+        onClick={event => {
+          const link = currentLink();
+          event.currentTarget.href = problemReportUrl(link ?? getSiteUrl() + window.location.pathname);
+        }}>
+        Report on GitHub
+      </a>
       <span role="status">{message}</span>
       <button type="button" onClick={share} className="inline-flex shrink-0 min-h-10 items-center gap-2 rounded-md px-2 font-medium hover:bg-muted hover:text-module focus-visible:outline-module">
         {message === 'Link copied' ? <Check size={15} /> : <Share2 size={15} />}
