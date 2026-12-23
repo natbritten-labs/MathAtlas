@@ -26,6 +26,8 @@ export function FreyBuilder() {
   else if (a.value === BigInt(0) || b.value === BigInt(0) || a.value + b.value === BigInt(0)) problem = 'A, B and A + B must all be different from 0.';
   else if (coprime) problem = 'A and B share a factor. Divide it out first.';
   else if (!report) problem = 'One of these numbers is too hard to factor here. Try smaller ones.';
+  // The even term is second and A leaves 3 when divided by 4: rearranging cannot do any more.
+  const arranged = !!report && report.B % BigInt(2) === BigInt(0) && (report.A % BigInt(4) + BigInt(4)) % BigInt(4) === BigInt(3);
   const additive = report?.local.filter((L) => L.f > 1) ?? [];
 
   return (
@@ -77,7 +79,7 @@ export function FreyBuilder() {
                     <th className="font-normal">in the minimal discriminant</th>
                   </tr>
                 </thead>
-                <tbody className="font-mono">
+                <tbody className="font-mono text-sm">
                   {report.local.map((L) => (
                     <tr key={L.p.toString()} className="border-t border-slate-800">
                       <td className="py-1.5 pr-3">{L.p.toString()}</td>
@@ -109,7 +111,7 @@ export function FreyBuilder() {
         </div>
         <ActionButton
           primary
-          disabled={!report || (report.normalised)}
+          disabled={!report || arranged}
           onClick={() => {
             if (!report) return;
             const m = normalise(report.A, report.B);
@@ -128,7 +130,7 @@ export function FreyBuilder() {
             ? problem
             : report.semistable
               ? `Every bad prime divides the conductor exactly once, so the curve is semistable. The conductor is as small as it can be: ${report.local.map((L) => L.p).join(' × ')}. High powers in A, B and C show up only in the discriminant.${report.normalised ? ' A leaves 3 when divided by 4 and 32 divides B, which is the normal form that Fermat’s equation always allows for p ≥ 5.' : ''}`
-              : `The curve is not semistable, because of the prime ${additive.map((L) => L.p).join(', ')}. ${report.normalised ? '' : 'The order and signs of the terms matter at 2. Press the button and see whether that cures it.'}${additive.some((L) => L.p === BigInt(2)) && report.B % BigInt(16) !== BigInt(0) && report.B % BigInt(2) === BigInt(0) ? ' It cannot be cured here unless 16 divides the even term.' : ''}`}
+              : `The curve is not semistable, because of the prime ${additive.map((L) => L.p).join(', ')}. ${arranged ? '' : 'The order and signs of the terms matter at 2. Press the button and see whether that cures it.'}${additive.some((L) => L.p === BigInt(2)) && report.B % BigInt(16) !== BigInt(0) && report.B % BigInt(2) === BigInt(0) ? ' It cannot be cured here unless 16 divides the even term.' : ''}`}
         </DemoCallout>
         <DemoNote>Conductor and minimal discriminant come from Tate’s algorithm. For the equation as written the discriminant is 16(ABC)².</DemoNote>
       </DemoControls>

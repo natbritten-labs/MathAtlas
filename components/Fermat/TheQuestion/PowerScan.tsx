@@ -3,7 +3,7 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { exactDiff, scanPowers } from '@/lib/fermat/triples';
-import { num } from '@/lib/fermat/text';
+import { num, powerName } from '@/lib/fermat/text';
 import { CellGrid } from '../shared/CellGrid';
 import { Board, Ink, Key, WRAP_STAT, superscript } from '../shared/Kit';
 import { INK } from '../shared/palette';
@@ -39,7 +39,7 @@ export function PowerScan() {
   const callout =
     n === 2
       ? `With squares the grid is dotted with ${scan.hits.length} exact hits among ${num(scan.pairs)} pairs, such as 3² + 4² = 5². They line up on rays, because doubling or tripling a triple gives another.`
-      : `No exact hit among ${num(scan.pairs)} pairs of ${n === 3 ? 'cubes' : `${n}th powers`}. ${
+      : `No exact hit among ${num(scan.pairs)} pairs of ${powerName(n)}s. ${
           best ? `The closest miss here is ${best.x}${e} + ${best.y}${e}, which differs from ${best.z}${e} by ${num(best.diff)}.` : ''
         } The search could go on for ever and still say nothing about the next pair. An empty table is a reason to look for a proof. It is not one.`;
 

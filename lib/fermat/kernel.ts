@@ -78,6 +78,9 @@ interface Entry {
   sorry: boolean;
 }
 
+/** The longest proof the demo reads. A longer one is rejected, never cut short and judged on its first lines. */
+export const MAX_PROOF_LINES = 60;
+
 /**
  * Check a proof, one command a line:
  *   assume F · cite name · mp i j · discharge a i · pair i j · left i · right i · absurd i F · sorry F
@@ -86,7 +89,9 @@ interface Entry {
 export function checkProof(source: string, goal: Formula, library: ReadonlyMap<string, Formula>): CheckResult {
   const entries = new Map<number, Entry>();
   const lines: CheckedLine[] = [];
-  const texts = source.split('\n').map((s) => s.trim()).filter(Boolean).slice(0, 60);
+  const texts = source.split('\n').map((s) => s.trim()).filter(Boolean);
+  if (texts.length > MAX_PROOF_LINES)
+    return { lines: [], accepted: false, verdict: `Rejected: this checker reads at most ${MAX_PROOF_LINES} lines, and there are ${texts.length}.`, cited: [], sorry: false };
   texts.forEach((text, index) => {
     const number = index + 1;
     const [command, ...rest] = text.split(/\s+/);

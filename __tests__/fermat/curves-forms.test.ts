@@ -129,4 +129,16 @@ describe('the 3–5 switch', () => {
     expect(fifty).toMatchObject({ semistable: false, route: 'outside' });
     expect(curveData(toWeierstrass([0, 0, 0, 0, 0]))).toBeNull();
   });
+
+  it('no curve behind the four non-cusp points of X₀(15) is semistable', () => {
+    // Cremona's 50a1–a4 and 50b1–b4: each of the four j-invariants occurs twice.
+    const curves: [number, number, number, number, number][] = [
+      [1, 0, 1, -1, -2], [1, 0, 1, -126, -552], [1, 0, 1, -76, 298], [1, 0, 1, 549, -2202],
+      [1, 1, 1, -3, 1], [1, 1, 1, -13, -219], [1, 1, 1, -3138, -68969], [1, 1, 1, 22, -9],
+    ];
+    for (const c of curves) {
+      const r = switchReport(toWeierstrass(c))!;
+      expect(r, c.join()).toMatchObject({ conductor: B(50), semistable: false, threeReducible: true, route: 'outside' });
+    }
+  });
 });

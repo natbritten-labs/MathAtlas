@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, LabeledSlider } from '@/components/shared/DemoControls';
 import { MILESTONES, reduceExponent } from '@/lib/fermat/exponents';
-import { num } from '@/lib/fermat/text';
+import { num, powerName } from '@/lib/fermat/text';
 import { Board, Ink } from '../shared/Kit';
 import { INK } from '../shared/palette';
 
@@ -80,7 +80,7 @@ export function ExponentReducer() {
         <DemoCallout>
           {m === 1
             ? `${n} is ${n === 4 ? 'the smallest power of 2 that matters' : 'an odd prime'}, so it cannot be reduced. It needs a proof of its own.`
-            : `If x, y, z solved the equation for ${n}, then their ${num(m)}${m === 2 ? 'nd' : m === 3 ? 'rd' : 'th'} powers would solve it for ${d}. So a proof for ${d} settles ${n} with no more work.`}{' '}
+            : `If x, y, z solved the equation for ${n}, then their ${powerName(m)}s would solve it for ${d}. So a proof for ${d} settles ${n} with no more work.`}{' '}
           {first && `Exponent ${n} was settled ${first.milestone.year === 1640 ? 'by Fermat himself' : `in ${first.milestone.year}`}, through ${first.divisor}${first.milestone === MILESTONES[MILESTONES.length - 1] ? ', by Wiles and Taylor' : first.milestone.year === 1640 ? '' : `, by ${first.milestone.who}`}.`}
         </DemoCallout>
         <DemoNote>Green primes are odd. The prime 2 on its own is no help, because the equation has solutions for exponent 2. Its square, 4, is.</DemoNote>

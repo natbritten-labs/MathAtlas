@@ -60,6 +60,17 @@ describe('Frey Curve demos', () => {
     expect(text()).toContain('share a factor');
   });
 
+  it('the rearranging button switches off once it can do no more', () => {
+    render(<FreyBuilder />);
+    const button = () => screen.getByText('Put the even term second and fix the signs').closest('button')!;
+    for (const preset of ['3 + 125', '1 + 80', '7 + 243', '1 + 4374']) {
+      fireEvent.click(screen.getByText(preset));
+      if (!button().disabled) fireEvent.click(button());
+      expect(button().disabled, preset).toBe(true);
+      expect(text()).not.toContain('Press the button');
+    }
+  });
+
   it('a supposed solution always strips to level 2, a real sum does not', () => {
     render(<LevelStripper />);
     for (const q of [3, 13, 19]) {

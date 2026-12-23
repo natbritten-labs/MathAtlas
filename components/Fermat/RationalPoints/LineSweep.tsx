@@ -67,7 +67,9 @@ export function LineSweep() {
         <DemoCallout>
           {s === 0
             ? 'A flat line gives the point (1, 0), and the triple 1² + 0² = 1². Tilt the line.'
-            : `A fraction for the slope gives fractions for the point, and every rational point has a rational slope. So the rational points on the circle are matched one to one with the fractions, plus the starting point itself. Slope ${s < 0 ? '−' : ''}${Math.abs(s)}/${t} gives a Pythagorean triple with hypotenuse ${point.w}.`}
+            : Math.abs(s) === t
+              ? `A slope of ${s < 0 ? '−1' : '1'} gives the point (0, ${s < 0 ? '−1' : '1'}), and only the flat triple 0² + 1² = 1². Tilt the line a little.`
+              : `A fraction for the slope gives fractions for the point, and every rational point has a rational slope. So the rational points on the circle are matched one to one with the fractions, plus the starting point itself. Slope ${s < 0 ? '−' : ''}${Math.abs(s)}/${t} gives a Pythagorean triple with hypotenuse ${point.w}.`}
         </DemoCallout>
         <DemoNote>The line and the circle meet where a quadratic equation is 0. One root, at x = −1, is rational, so the other one must be too. For a curve of degree 3 or more the line meets it in more points and the trick is lost.</DemoNote>
       </DemoControls>

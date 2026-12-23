@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CHAIN, CHAIN_FACTS, CHAIN_RULES, derive } from '@/lib/fermat/chain';
 import { EULER_COUNTEREXAMPLES, advanceFifthSearch, buildBeal, checkBeal, powerSumDifference, shapeOf, solveGeneral, startFifthSearch } from '@/lib/fermat/beyond';
-import { CHECKER_EXAMPLES, FERMAT_LIBRARY, checkProof, format, parseFormula } from '@/lib/fermat/kernel';
+import { CHECKER_EXAMPLES, FERMAT_LIBRARY, MAX_PROOF_LINES, checkProof, format, parseFormula } from '@/lib/fermat/kernel';
 import { NUMBER_KINDS, isFermat, testStatement } from '@/lib/fermat/statements';
 import { ROUTES, TRUST_ITEMS, TRUST_RULES } from '@/lib/fermat/history';
 import { parseWhole } from '@/lib/fermat/input';
@@ -129,5 +129,17 @@ describe('statements and input', () => {
     expect(parseWhole('3^5', { min: 1, max: 1000 })).toEqual({ ok: true, value: B(243) });
     expect(parseWhole('−1 200', { min: -5000, max: 5000 })).toEqual({ ok: true, value: B(-1200) });
     for (const bad of ['', 'x', '1.5', '9^999', '0', '1/2']) expect(parseWhole(bad, { min: 1, max: 1e6 }).ok).toBe(false);
+  });
+});
+
+describe('long proofs', () => {
+  it('are rejected as a whole, not judged on their first lines', () => {
+    const goal = parseFormula('A -> A');
+    const steps = ['assume A', 'discharge 1 1'];
+    while (steps.length < MAX_PROOF_LINES) steps.push('discharge 1 1');
+    expect(checkProof(steps.join('\n'), goal, FERMAT_LIBRARY).accepted).toBe(true);
+    const long = checkProof([...steps, 'nonsense'].join('\n'), goal, FERMAT_LIBRARY);
+    expect(long.accepted).toBe(false);
+    expect(long.verdict).toContain('at most');
   });
 });

@@ -4,6 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { SCHUR_NUMBERS, monochromeSums, schurColouring } from '@/lib/fermat/congruence';
 import { primesUpTo } from '@/lib/langlands/arith';
+import { powerName } from '@/lib/fermat/text';
 import { Board, Key, superscript } from '../shared/Kit';
 import { INK, SERIES } from '../shared/palette';
 
@@ -38,7 +39,7 @@ export function SchurColouring() {
   } else if (schur.sum && schur.solution) {
     const { a, b, c } = schur.sum;
     const s = schur.solution;
-    callout = `${a} + ${b} = ${c} in one colour. Numbers of one colour differ by a factor that is a ${n === 3 ? 'cube' : `${n}th power`}. Divide the sum by ${a} modulo ${p} and all three terms become ${n === 3 ? 'cubes' : `${n}th powers`}: ${s.x}${e} + ${s.y}${e} ≡ ${s.z}${e} (mod ${p}). None of them is 0.`;
+    callout = `${a} + ${b} = ${c} in one colour. Numbers of one colour differ by a factor that is a ${powerName(n)}. Divide the sum by ${a} modulo ${p} and all three terms become ${powerName(n)}s: ${s.x}${e} + ${s.y}${e} ≡ ${s.z}${e} (mod ${p}). None of them is 0.`;
   } else
     callout = `With ${schur.colours} colours on ${p - 1} numbers, there is no a + b = c in one colour. ${schur.colours <= 5 ? `That is only possible while p − 1 is at most ${SCHUR_NUMBERS[schur.colours - 1]}, the limit for ${schur.colours} colours.` : ''} Move to a larger prime and a sum has to appear.`;
 

@@ -102,6 +102,15 @@ describe('Rational Points demos', () => {
     ['GenusAndPoints', GenusAndPoints],
   ])('%s survives every control', (_, Demo) => exerciseComponent(Demo), 60_000);
 
+  it('slopes 0 and ±1 are called flat, not Pythagorean', () => {
+    render(<LineSweep />);
+    expect(text()).toContain('gives a Pythagorean triple with hypotenuse 5');
+    fireEvent.change(screen.getByLabelText('Slope: rise s'), { target: { value: '2' } });
+    expect(text()).toContain('only the flat triple');
+    fireEvent.change(screen.getByLabelText('Slope: rise s'), { target: { value: '-2' } });
+    expect(text()).toContain('the point (0, −1)');
+  });
+
   it('the points vanish after n = 2', () => {
     render(<FermatCurves />);
     expect(text()).toContain('The circle collects');

@@ -4,7 +4,7 @@ import React, { useCallback, useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { countSolutions, powerTable } from '@/lib/fermat/congruence';
 import { primesUpTo } from '@/lib/langlands/arith';
-import { num } from '@/lib/fermat/text';
+import { num, powerName } from '@/lib/fermat/text';
 import { CellGrid } from '../shared/CellGrid';
 import { Board, Ink, Key, superscript } from '../shared/Kit';
 import { INK } from '../shared/palette';
@@ -52,7 +52,7 @@ export function CongruenceGrid() {
         <CellGrid from={0} count={p} colour={colour} picked={{ x, y }} onPick={(a, b) => setPick({ x: a, y: b })} label={`Pairs x, y modulo ${p}; green where x to the ${n} plus y to the ${n} is a non-zero ${n}-th power.`} max={380} />
         <Key items={[[INK.z, 'a real solution: none of x, y, z is 0'], ['rgba(148,163,184,0.5)', 'only with a 0'], ['rgba(148,163,184,0.22)', 'no solution'], [INK.picked, 'your pair']]} />
         <p className="text-center font-serif text-base sm:text-lg">
-          <Ink c={INK.x}>{x}{e}</Ink> + <Ink c={INK.y}>{y}{e}</Ink> ≡ {s} {z === undefined ? <Ink c={INK.fails}>not {[8, 11].includes(n) ? 'an' : 'a'} {n}{n === 3 ? 'rd' : n === 2 ? 'nd' : 'th'} power</Ink> : <>≡ <Ink c={INK.z}>{z}{e}</Ink></>} (mod {p})
+          <Ink c={INK.x}>{x}{e}</Ink> + <Ink c={INK.y}>{y}{e}</Ink> ≡ {s} {z === undefined ? <Ink c={INK.fails}>not {[8, 11].includes(n) ? 'an' : 'a'} {powerName(n)}</Ink> : <>≡ <Ink c={INK.z}>{z}{e}</Ink></>} (mod {p})
         </p>
       </Board>
       <DemoControls>

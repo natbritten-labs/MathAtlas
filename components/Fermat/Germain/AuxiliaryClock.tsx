@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { firstAuxiliary, testAuxiliary } from '@/lib/fermat/germain';
 import { primesUpTo } from '@/lib/langlands/arith';
-import { num } from '@/lib/fermat/text';
+import { num, powerName } from '@/lib/fermat/text';
 import { Board, Ink, Key, PixelSvg } from '../shared/Kit';
 import { INK } from '../shared/palette';
 
@@ -22,15 +22,15 @@ export function AuxiliaryClock() {
   let callout: string;
   if (!t) callout = `q = 2 × ${k} × ${p} + 1 = ${num(q)} is not prime, so it cannot be used. Move k.`;
   else if (t.works)
-    callout = `Both conditions hold. No two ${p}th powers are neighbours on this clock, and ${p} is not one of them. So by Germain’s theorem, any solution with exponent ${p} has x, y or z divisible by ${p}². One small clock has ruled out every solution in which ${p} divides none of them.`;
+    callout = `Both conditions hold. No two ${powerName(p)}s are neighbours on this clock, and ${p} is not one of them. So by Germain’s theorem, any solution with exponent ${p} has x, y or z divisible by ${p}². One small clock has ruled out every solution in which ${p} divides none of them.`;
   else if (t.consecutive.length)
-    callout = `Condition 1 fails: ${t.consecutive[0]} and ${t.consecutive[0] + 1} are both ${p === 3 ? 'cubes' : `${p}th powers`} mod ${num(q)}. That does not mean Fermat is wrong for ${p}. It only means that this clock says nothing. Try another k.`;
-  else callout = `Condition 1 holds, but ${p} is itself a ${p === 3 ? 'cube' : `${p}th power`} mod ${num(q)}, so condition 2 fails. Try another k.`;
+    callout = `Condition 1 fails: ${t.consecutive[0]} and ${t.consecutive[0] + 1} are both ${powerName(p)}s mod ${num(q)}. That does not mean Fermat is wrong for ${p}. It only means that this clock says nothing. Try another k.`;
+  else callout = `Condition 1 holds, but ${p} is itself a ${powerName(p)} mod ${num(q)}, so condition 2 fails. Try another k.`;
 
   return (
     <DemoFrame>
       <Board>
-        <PixelSvg height={(w) => Math.min(380, w * 0.92)} label={`Residues mod ${q}, with the ${p}-th powers marked.`}>
+        <PixelSvg height={(w) => Math.min(380, w * 0.92)} label={`Residues mod ${q}, with the ${powerName(p)}s marked.`}>
           {(w, h) => {
             const r = Math.min(w, h) / 2 - 26;
             const at = (v: number, rr = r): [number, number] => [w / 2 + rr * Math.sin((2 * Math.PI * v) / q), h / 2 - rr * Math.cos((2 * Math.PI * v) / q)];
