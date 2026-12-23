@@ -65,7 +65,7 @@ export default function ConformalPage() {
           Stretching a rubber ring is easy, so topology sees no difference between the two. A conformal map does. The ratio of the radii is a number that no such map can change, and every region with one hole has such a number. More holes need more numbers.
         </Prose>
         <Prose>
-          For the whole plane the obstacle is Liouville’s theorem: a function analytic on the whole plane whose values stay in a disc is constant. See <LessonLink to="cauchys-formula">Cauchy’s Formula</LessonLink>.
+          For the whole plane the obstacle is Liouville’s theorem: a function analytic on the whole plane whose values stay in a disc is constant. See <LessonLink to="cauchys-formula">Cauchy’s Integral Formula</LessonLink>.
         </Prose>
       </Part>
 

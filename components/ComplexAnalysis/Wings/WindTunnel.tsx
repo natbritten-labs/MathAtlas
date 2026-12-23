@@ -19,7 +19,7 @@ export function WindTunnel() {
   const [degrees, lift, drag] = LADSON[k];
   const alpha = (degrees * Math.PI) / 180;
   const gamma = body ? (idealLift(body, CHORD, alpha) * CHORD) / 2 : 0;
-  const air = useMemo(() => body && { streams: airStreams(body, alpha, gamma, VIEW.half, 15, 0.08), backdrop: pressureImage(body, alpha, gamma, VIEW, 56) }, [body, alpha, gamma]);
+  const air = useMemo(() => body && { streams: airStreams(body, alpha, gamma, VIEW.half, 15, 0.08), backdrop: pressureImage(body, alpha, gamma, VIEW, 80) }, [body, alpha, gamma]);
   const line = useMemo(() => (body ? Array.from({ length: 51 }, (_, j) => {
     const a = -5 + j / 2;
     return [a, idealLift(body, CHORD, (a * Math.PI) / 180)] as const;

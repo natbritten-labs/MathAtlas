@@ -1,5 +1,6 @@
 import { abs, add, cx, polar, type Complex } from '@/lib/complex/arithmetic';
 import { streamline, velocity, type Body } from '@/lib/complex/flow';
+import { insidePolygon } from '@/lib/complex/zipper';
 import type { View } from '@/lib/complex/portrait';
 import { heatImage } from '../shared/heat';
 
@@ -12,6 +13,7 @@ export function airStreams(body: Body, alpha: number, gamma: number, half: numbe
 /** Pressure compared with still upstream air: 1 − speed², from −3 (cold blue) to 1 (hot orange). */
 export function pressureImage(body: Body, alpha: number, gamma: number, view: View, n = 90): HTMLCanvasElement | null {
   return heatImage((x, y) => {
+    if (insidePolygon(body.outline, cx(x, y))) return 0;
     const zeta = body.toCircle(cx(x, y));
     if (!(abs(zeta) >= 1)) return 0;
     const v = velocity(body, zeta, alpha, gamma);

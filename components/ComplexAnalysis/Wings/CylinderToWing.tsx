@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { abs, add, cx, formatReal, polar, scale, TAU, type Complex } from '@/lib/complex/arithmetic';
+import { abs, add, cx, formatReal, polar, scale, type Complex } from '@/lib/complex/arithmetic';
 import { blasiusForce, joukowsky, kuttaCirculation, velocity } from '@/lib/complex/flow';
 import { circlePath, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, Legend, OptionGroup } from '../shared/kit';
 import { INK } from '../shared/palette';
@@ -67,7 +67,7 @@ export function CylinderToWing() {
                 ? 'You have found it: at this circulation the air leaves the sharp edge smoothly.'
                 : 'Every circulation gives a flow that satisfies the equations, each with its own lift. Find the one where the air leaves the sharp edge smoothly.'}
         </DemoCallout>
-        <DemoNote>A circle through 1 becomes a wing with a sharp edge at 2. Its thickness comes from how far left the centre is, its curve from how far up. The circulation is {formatReal(Math.abs(gamma) / TAU, 2)} × 2π.</DemoNote>
+        <DemoNote>A circle through 1 becomes a wing with a sharp edge at 2. Its thickness comes from how far left the centre is, its curve from how far up.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

@@ -42,8 +42,8 @@ export function CapacitorEdge() {
         <Plane view={VIEW} axes={false} backdrop={backdrop} label="The field at the edge of two charged plates" caption="The plates’ edge, seen end on. Drag the probe" handles={[{ id: 'probe', label: 'the probe', z: probe, onMove: (z) => setProbe(within(z, 1.4)), colour: INK.white }]} overlay={(pen) => {
           for (const c of lines) pen.line(c, 'rgba(226,232,240,0.55)', { width: 1 });
           for (const c of LEVELS) if (Math.abs(c) < v) pen.line(levelLine(c), INK.exact, { width: 1 });
-          pen.line(top, '#fb923c', { width: 4, fill: flat ? undefined : '#3b2a20' });
-          pen.line(bottom, '#60a5fa', { width: 4, fill: flat ? undefined : '#1e2f4d' });
+          pen.line(top, '#fed7aa', { width: 5, halo: true, fill: flat ? undefined : '#3b2a20' });
+          pen.line(bottom, '#bfdbfe', { width: 5, halo: true, fill: flat ? undefined : '#1e2f4d' });
         }} />
         <LineChart
           label="Field strength along the middle and along the plate"
@@ -63,7 +63,7 @@ export function CapacitorEdge() {
       </div>
       <DemoControls>
         <LabeledSlider label="shape of the plates" value={share} min={40} max={100} step={5} displayValue={flat ? 'flat and thin' : `along the ${share}% curve`} onValueChange={setShare} />
-        <Legend items={[['#fb923c', 'positive plate'], ['#60a5fa', 'negative plate'], [INK.exact, 'equal voltage'], ['#cbd5e1', 'field lines'], [INK.bad, 'field on the plate’s inner face (chart)'], [INK.white, 'field midway (chart), and the probe']]} />
+        <Legend items={[['#fed7aa', 'positive plate'], ['#bfdbfe', 'negative plate'], [INK.exact, 'equal voltage'], ['#cbd5e1', 'field lines'], [INK.bad, 'field on the plate’s inner face (chart)'], [INK.white, 'field midway (chart), and the probe']]} />
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={inPlate ? '–' : `${formatReal((100 * w.im) / v, 0)}%`} label="voltage at the probe, as a share of the plate’s" />
           <DemoStat value={inPlate ? '0' : field > 50 ? 'huge' : formatReal(field, 2)} label="field at the probe, as a multiple of the field deep inside" />
