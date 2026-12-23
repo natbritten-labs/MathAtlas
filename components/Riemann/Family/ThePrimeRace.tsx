@@ -73,7 +73,7 @@ const RACES: RaceChoice[] = [
   { id: 'mod5', q: 5, runners: [2, 3, 4], height: 200, name: 'Modulo 5: 2, 3 and 4 against 1' },
 ];
 
-/** Rubinstein and Sarnak's logarithmic densities (1994), under the generalised hypothesis and linear independence. */
+/** Rubinstein and Sarnak's logarithmic densities (1994), given the generalised hypothesis (proved for these characters in 2026) and linear independence (a conjecture). */
 const PUBLISHED: Record<string, string> = { '4:3': '0.9959…', '3:2': '0.9990…' };
 
 const races = new Map<number, PrimeRace>();
@@ -541,8 +541,8 @@ export function ThePrimeRace() {
           the range of the prediction within each pixel, and rose marks where it dips below zero. The share of all time is
           sampled from the limiting formula with the zeros up to height {SAMPLER_HEIGHT}, the higher ones treated as
           Gaussian noise of the right size; like Rubinstein and Sarnak’s figure it assumes the generalised Riemann
-          hypothesis and that the zeros’ heights are linearly independent. Both are still assumptions: the first is
-          outside what was certified in 2026, and the second is a conjecture.
+          hypothesis and that the zeros’ heights are linearly independent. The first was proved for these L-functions in November 2026; the second is still a
+          conjecture.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

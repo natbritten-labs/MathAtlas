@@ -577,7 +577,7 @@ export const FRONTIER_NODES: readonly FrontierNode[] = [
     people: 'Stated by Bernhard Riemann (1859); proved by Levent Alpöge, working with Claude (2026)',
     plain: 'Every non-trivial zero of the zeta function lies on one vertical line.',
     precise:
-      'The non-trivial zeros of the Riemann zeta function have real part 1/2. The same is expected of every automorphic L-function. That generalised hypothesis is open in general; since December 2026 it has Lean proofs, not yet refereed, for Dirichlet, finite-order Hecke and Artin L-functions and for elliptic curves over Q. The analogue for curves over finite fields is a theorem.',
+      'The non-trivial zeros of the Riemann zeta function have real part 1/2. The same is expected of every automorphic L-function. That generalised hypothesis is open in general; it has Lean proofs, not yet refereed, for Dirichlet L-functions (November 2026) and for finite-order Hecke and Artin L-functions and elliptic curves over Q (December 2026). The analogue for curves over finite fields is a theorem.',
     restsOn: 'Nothing on this map proves it. The proof, released on 20 November 2026, is a Lean library that depends only on Mathlib. The program supplies the L-functions the generalised hypothesis is about.',
     note: 'A Clay Millennium Problem, outside the program. The Lean FRO and the Mathlib Initiative certified the proof on 21 November 2026; no paper has been refereed. See the Riemann Hypothesis module.',
     lessons: ['l-functions', 'the-rosetta-stone'],

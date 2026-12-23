@@ -66,8 +66,9 @@ export default function GapsLargeAndSmallPage() {
         <MaximalGaps />
         <DeepDive title="How large can gaps get?" accentColor="purple">
           <p>
-            Upper bounds are weak. The best unconditional result, Baker, Harman and Pintz (2001), puts a prime in every interval [x, x + x<sup>0.525</sup>] for large
-            x, so gaps are at most p<sup>0.525</sup>. Even the Riemann hypothesis only gives about √p·log p. Cramér conjectured (log p)², and computation agrees: the
+            Upper bounds are weak. Until 2026 the best unconditional result was that of Baker, Harman and Pintz (2001), which puts a prime in every interval
+            [x, x + x<sup>0.525</sup>] for large x, so gaps are at most p<sup>0.525</sup>. Even the Riemann hypothesis, proved in November 2026, only gives
+            about √p·log p. Cramér conjectured (log p)², and computation agrees: the
             largest ratio gap/(log p)² seen past p = 7 is 0.9206, for the gap of 1132 after 1,693,182,318,746,371.
           </p>
           <p>

@@ -7,6 +7,7 @@ import {
   APPROACHES,
   AS_OF,
   CLAIMS,
+  FAMILIES,
   FLAVOURS,
   NOT_PROVIDED,
   PROOF_BOARD,
@@ -23,7 +24,8 @@ import { PanelTitle, Prose, SourceLinks, StatusChip, yearText } from './shared';
 
 /**
  * “The Proof Nobody Has Read Yet”. Four parts: a status board for the proof
- * of November 2026, what is settled and what happens next; the chain of trust behind a kernel check, with
+ * of November 2026, with what is settled, what happens next and which families
+ * of L-functions are covered; the chain of trust behind a kernel check, with
  * links the reader can suppose broken; the older lines of attack and the
  * record of claims; and a scoreboard of how far the older methods had come.
  */
@@ -130,15 +132,31 @@ export function LinesOfAttack() {
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <DemoStat value="Proved" label="the Riemann hypothesis, on 20 November 2026" tone="emerald" />
           <DemoStat value={String(count('yes'))} label="questions answered yes: the proof, the check, the statement" tone="emerald" />
-          <DemoStat value={String(count('partly'))} label="answered partly: the generalised hypothesis, the record of the AI system’s part" tone="amber" />
-          <DemoStat value={String(count('not-yet'))} label="still to come: a readable proof, a referee’s report, the Clay Institute’s ruling, an explanation" />
+          <DemoStat value={String(count('partly'))} label="answered partly: a readable proof, the generalised hypothesis, the AI system’s part, the idea" tone="amber" />
+          <DemoStat value={String(count('not-yet'))} label="still to come: a referee’s report and the Clay Institute’s ruling" />
         </div>
         <DemoNote>
           Open a row for the answer and its sources. The first group is settled. The second lists what happens
-          next, and none of it is a doubt about the theorem; those answers are dated {AS_OF}, three days after the
-          release, and will go out of date.
+          next, and none of it is a doubt about the theorem; they were last
+          checked on {AS_OF} and will go out of date.
         </DemoNote>
       </DemoControls>
+
+      {/* The families covered */}
+      <PanelTitle>Which L-functions the proofs cover, on {AS_OF}</PanelTitle>
+      <ul className="space-y-2 px-4 pb-4 pt-3">
+        {FAMILIES.map((family) => (
+          <li key={family.id} className="rounded-lg border p-3 text-sm">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span className="font-medium">{family.name}</span>
+              <StatusChip status={family.status} />
+              {family.released && <span className="text-xs text-muted-foreground">{longDate(family.released)}</span>}
+            </div>
+            <p className="mt-1 text-muted-foreground">{family.text}</p>
+            <SourceLinks sources={family.sources} />
+          </li>
+        ))}
+      </ul>
 
       {/* Part 2: the chain of trust */}
       <PanelTitle>What a kernel check does and does not establish</PanelTitle>

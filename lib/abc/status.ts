@@ -250,7 +250,7 @@ export const CONSEQUENCES: readonly Consequence[] = [
     id: 'siegel',
     title: 'Siegel zeros',
     fromAbc: 'A uniform abc over number fields rules out Siegel zeros for the L-functions of imaginary quadratic fields (Granville and Stark, 2000).',
-    known: 'Open; closely tied to the generalised Riemann hypothesis.',
+    known: 'No published proof. The Lean proof of the generalised Riemann hypothesis for Dirichlet L-functions (November 2026), which is not yet refereed, excludes them.',
     status: 'open',
     who: 'Granville–Stark (2000)',
   },

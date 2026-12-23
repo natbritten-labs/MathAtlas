@@ -25,9 +25,9 @@ import { powerOfTen } from './shared';
 
 /**
  * Two consequences that can be computed: a bound on the gaps between primes,
- * a theorem since the hypothesis was proved in 2026, and (from the generalised
- * hypothesis, so still conditional) a bound on the least witness in the
- * Miller–Rabin primality test.
+ * from the hypothesis for ζ, and a bound on the least witness in the
+ * Miller–Rabin primality test, from the hypothesis for Dirichlet L-functions.
+ * Both have been theorems since November 2026.
  */
 
 type Tab = 'gaps' | 'witnesses';
@@ -50,8 +50,8 @@ const MARGIN = { left: 50, right: 14, top: 22, bottom: 36 };
 const ONCE_CONDITIONAL = [
   'The sharp prime number theorem: π(x) = li(x) + O(√x ln x), which is equivalent to the hypothesis (von Koch, 1901). A theorem since November 2026.',
   'Primes in short intervals: a prime between x and x + C√x ln x for every large x (Cramér, 1920, from the hypothesis). A theorem since November 2026.',
-  'The size of class numbers: sharp upper and lower bounds for imaginary quadratic fields (Littlewood, 1928, under the generalised hypothesis). Still conditional.',
-  'Artin’s conjecture: 2, or any whole number that is not −1 or a perfect square, is a primitive root for infinitely many primes (Hooley, 1967, under the generalised hypothesis). Still conditional.',
+  'The size of class numbers: sharp upper and lower bounds for imaginary quadratic fields (Littlewood, 1928, under the generalised hypothesis for Dirichlet L-functions). A theorem since November 2026.',
+  'Artin’s conjecture: 2, or any whole number that is not −1 or a perfect square, is a primitive root for infinitely many primes (Hooley, 1967, under the hypothesis for Dedekind zeta functions). That hypothesis has had Lean proofs, not yet refereed, since December 2026.',
   'Every large odd number is a sum of three primes (Hardy and Littlewood, 1923, under the generalised hypothesis). Vinogradov removed the assumption in 1937, and Helfgott settled every odd number above 5 in 2013: a theorem with no hypothesis.',
 ];
 
@@ -156,7 +156,7 @@ export function WhatWouldFollow() {
         edge.push([u, Math.log10(bachBound(10 ** u))]);
       }
       drawCurve(ctx, plot, edge, INK.open, 1.6, [6, 4]);
-      label(ctx, '2 ln² n, under the generalised hypothesis', plot.left + plot.width - 6, plot.y(Math.log10(bachBound(witnessLimit))) + 16, INK.open, 'right');
+      label(ctx, 'Bach’s bound, 2 ln² n', plot.left + plot.width - 6, plot.y(Math.log10(bachBound(witnessLimit))) + 30, INK.open, 'right');
       if (witnesses) {
         const steps: [number, number][] = [];
         let best = NaN;
@@ -296,7 +296,7 @@ export function WhatWouldFollow() {
               ref={witnessRef}
               className="h-[320px] w-full sm:h-[380px]"
               role="img"
-              aria-label={`The largest least Miller–Rabin witness among odd composites up to ${grouped(witnessReached)}, against Bach’s bound, conditional on the generalised Riemann hypothesis, of two times the square of the natural logarithm of n`}
+              aria-label={`The largest least Miller–Rabin witness among odd composites up to ${grouped(witnessReached)}, against Bach’s bound of two times the square of the natural logarithm of n`}
             />
           </div>
           <DemoControls>
@@ -331,11 +331,11 @@ export function WhatWouldFollow() {
             <DemoCallout>
               The Miller–Rabin test picks a base a and checks a condition that every prime n passes. An odd composite
               passes for at most a quarter of the bases; a base it fails for is a witness that n is composite. Chosen
-              at random, bases make a fast test that is very probably right. Miller (1976) showed that if the
-              generalised Riemann hypothesis holds, every odd composite has a witness below a constant times ln² n,
-              and Bach (1990) that 2 ln² n will do. Trying every base up to there would then be a proof. This one is
-              still conditional: the proof certified in November 2026 is of the hypothesis for ζ, and the generalised
-              hypothesis is a statement about other functions.{' '}
+              at random, bases make a fast test that is very probably right. Miller (1976) showed that,
+              given the generalised Riemann hypothesis, every odd composite has a witness below a constant times ln² n,
+              and Bach (1990) that 2 ln² n will do. So trying every base up to there is a proof. This needs the
+              hypothesis for Dirichlet L-functions, not only for ζ, and the Lean library of November 2026 proves it for
+              them too.{' '}
               {witnesses && witnesses.fooledByTwo.length > 0 && (
                 <>
                   In this scan the first composites to fool base 2 are {witnesses.fooledByTwo.slice(0, 6).map(grouped).join(', ')}
@@ -349,14 +349,14 @@ export function WhatWouldFollow() {
             <Legend>
               <Key colour={INK.prime}>the largest least witness so far, computed here</Key>
               <Key colour={INK.open} dashed>
-                Bach’s bound, still conditional on the generalised Riemann hypothesis
+                Bach’s bound, from the generalised Riemann hypothesis
               </Key>
             </Legend>
             <DemoNote>
               For each odd composite n the scan tries a = 2, 3, 4, … until one exposes it, in exact whole-number
               arithmetic. The vertical axis is logarithmic: the witnesses needed are tiny beside the bound. The
-              statement about zeros of L-functions would turn a randomised algorithm into a proved deterministic one.
-              In 2002 Agrawal, Kayal and Saxena found a deterministic polynomial-time primality test by quite
+              statement about zeros of L-functions turns a randomised algorithm into a proved deterministic one.
+              Long before it was proved, in 2002, Agrawal, Kayal and Saxena found a deterministic polynomial-time primality test by quite
               different means, with no hypothesis at all.
             </DemoNote>
           </DemoControls>

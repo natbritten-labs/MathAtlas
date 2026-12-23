@@ -1,7 +1,7 @@
 /**
  * What the Riemann hypothesis says about primes, and what follows from it. The
- * hypothesis was proved in November 2026, so its consequences for ζ here are
- * theorems; what needs the generalised hypothesis is still conditional.
+ * hypothesis was proved in November 2026, for ζ and for Dirichlet L-functions, so
+ * its consequences here are theorems.
  *
  *  - The explicit formula with one pair of zeros moved off the critical line
  *    (a what-if: the theorem says there is no such zero), and how fast the
@@ -533,8 +533,8 @@ export function leastWitness(n: number): number {
 
 /**
  * Bach (1990): under the generalised Riemann hypothesis, every odd composite n
- * has a witness below 2 ln² n. Still conditional: the proof certified in 2026
- * is of the hypothesis for ζ, not for Dirichlet L-functions.
+ * has a witness below 2 ln² n. It needs the hypothesis for Dirichlet
+ * L-functions, which the Lean library of November 2026 proves.
  */
 export function bachBound(n: number): number {
   return 2 * Math.log(n) ** 2;

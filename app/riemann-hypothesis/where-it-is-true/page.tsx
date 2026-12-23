@@ -214,9 +214,9 @@ export default function WhereItIsTruePage() {
             space, and the “arithmetic site” of Connes and Caterina Consani each proposed a candidate for the missing
             space or the missing surface. The hypothesis for ζ was proved in November 2026 by a machine-checked proof.
             Its author, Levent Alpöge, describes the argument as a descendant of Stepanov’s elementary proof for
-            curves, with chains of theta lifts playing the part that multiplicity plays there. How it supplies what
-            the table in the demo lists as missing has not yet been set out for human readers, and this lesson does
-            not guess. See also:{' '}
+            curves, with chains of theta lifts playing the part that multiplicity plays there. Written accounts by other mathematicians have appeared since, none of them
+            refereed, and this lesson does not try to say how the argument supplies what the table in the demo lists as
+            missing. See also:{' '}
             <Link href="/riemann-hypothesis/the-state-of-play" className={LINK}>
               What Is Actually Known
             </Link>

@@ -94,7 +94,7 @@ export default function RandomnessPage() {
           </p>
           <p>
             Gary Miller gave a deterministic polynomial-time test in 1976, correct if the generalised Riemann hypothesis
-            is true. Robert Solovay and Volker Strassen (1977) and Michael Rabin (1980) removed the hypothesis by
+            is true (it was proved, for the L-functions the test needs, in November 2026). Robert Solovay and Volker Strassen (1977) and Michael Rabin (1980) removed the hypothesis by
             choosing bases at random; Rabin proved that for every odd composite N at least three quarters of the bases
             are witnesses, so k random bases all miss with probability at most 4<sup>−k</sup>. These fast tests made
             the RSA cryptosystem practical, since it needs large primes on demand.

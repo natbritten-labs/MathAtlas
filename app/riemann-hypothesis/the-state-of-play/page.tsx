@@ -26,7 +26,7 @@ export default function TheStateOfPlayPage() {
           far that was from the theorem, and sets out what the proof settles and what happens next.
         </p>
         <p className="mt-2 text-sm font-medium">
-          The statements about what happens next are dated 23 November 2026 and sourced.
+          The statements about what happens next are dated 23 December 2026 and sourced.
         </p>
       </PageHeader>
 
@@ -178,7 +178,7 @@ export default function TheStateOfPlayPage() {
           description={
             <p>
               The hypothesis is proved. Open the rows of the status board to see what that rests on and what
-              happens next. Then suppose a link in the chain of trust had failed and read what would follow, and
+              happens next, and read down the list of L-functions the proofs cover. Then suppose a link in the chain of trust had failed and read what would follow, and
               compare the older lines of attack with the scoreboard.
             </p>
           }
@@ -192,34 +192,46 @@ export default function TheStateOfPlayPage() {
             system made by Anthropic, where Alpöge works. The next day the Lean FRO and the Mathlib Initiative
             stated jointly that the theorem proved is Mathlib’s own statement of the hypothesis and that the proof
             passes Lean’s kernel and several independent checkers. Independent re-runs by Andrew Sutherland and by
-            Michael Rubinstein report the same. That settles it: the Riemann hypothesis is a theorem. The re-runs
-            also report that the library proves the corresponding statement for every Dirichlet L-function; the
-            joint statement itself names only ζ. See also:{' '}
+            Michael Rubinstein report the same. That settles it: the Riemann hypothesis is a theorem. The library
+            also proves the corresponding statement for every Dirichlet L-function, and the re-runs cover that too;
+            the joint statement itself names only ζ. This proof, and those of December described below, are
+            machine-checked and independently re-checked, and not yet refereed. See also:{' '}
             <Link href="/riemann-hypothesis/the-family" className={LINK}>
               A Family of Zeta Functions
             </Link>
             .
           </p>
           <p>
-            Three things come next, and none of them is a doubt about the theorem. On 23 November 2026 a proof
-            written for human readers had not yet been published: Alpöge’s four-page note is a sketch and a
-            timeline, and says they intend to write the argument properly. Refereeing waits on that text. And the
-            Clay Mathematics Institute, which named the hypothesis one of its seven Millennium Prize Problems in
-            2000, had not yet ruled on the prize. Its rules ask for publication in a refereed outlet, a wait of at least two years and
-            general acceptance by mathematicians, and the Institute neither takes submissions nor responds to
-            requests to recognise a solution. The rules also say that a counterexample would not have won
-            automatically: it would have been judged the same way, with only a small prize foreseen if the
-            problem survived in a corrected form.
+            What comes next is not a doubt about the theorem. Alpöge’s four-page note is a sketch and a timeline, and
+            says they intend to write the argument properly. Others have begun to: by 23 December 2026 there was a
+            complete written account for Dirichlet L-functions by Baiying Liu, an exposition by William Banks and a
+            guide in progress by Michael Rubinstein. None had been refereed. The Clay Mathematics Institute, which
+            named the hypothesis one of its seven Millennium Prize Problems in 2000, had not ruled on the prize. Its
+            statement of 23 December calls the announcement “a moment of enormous historic significance” and expects
+            the journey to human understanding to be “arduous”. Its rules ask for publication in a refereed outlet, a
+            wait of at least two years and general acceptance by mathematicians, and the Institute neither takes
+            submissions nor responds to requests to recognise a solution. The rules also say that a counterexample
+            would not have won automatically: it would have been judged the same way, with only a small prize
+            foreseen if the problem survived in a corrected form.
           </p>
           <p>
-            What is known about the idea is so far thin. The note describes the argument as a descendant of Stepanov’s
+            The larger families followed in December. On 12 December OpenAI released a paper and a Lean proof, by a
+            different method, for the Dedekind zeta function of every number field and for finite-order Hecke and
+            Artin L-functions. As one case it proves the hypothesis for ζ again. Alpöge and a colleague who has not
+            been named, working with Claude, have a separate Lean proof for Dedekind zeta functions, announced on 7
+            December. On 19 December OpenAI added the L-functions of elliptic curves over ℚ. For the L-functions of
+            automorphic forms in general, the grand Riemann hypothesis, the question is open.
+          </p>
+          <p>
+            The idea is known in outline. The note describes the argument as a descendant of Stepanov’s
             elementary proof of the hypothesis for curves over finite fields, with chains of theta lifts supplying
             what multiplicity supplies there, and Terence Tao’s first impression was that it appears to use the
             full power of modern work on the Langlands programme and arithmetic geometry. That places it on the
             geometric road, and it fits the one thing everyone agreed a proof had to do: use the Euler product in
             an essential way, since functions with the same functional equation and no product have zeros off
-            the line. Beyond that, nobody outside had explained the proof by 23 November 2026, and this lesson
-            does not guess. See also:{' '}
+            the line. The written accounts now describe how the parts fit together, but on 23 December
+            2026 Quanta still called it a proof that mathematicians are “struggling to understand”, and this lesson
+            does not try to explain it. See also:{' '}
             <Link href="/riemann-hypothesis/where-it-is-true" className={LINK}>
               Where the Hypothesis Is a Theorem
             </Link>
@@ -229,9 +241,11 @@ export default function TheStateOfPlayPage() {
             Why does it matter beyond primes? Hundreds of theorems had been proved on the assumption of the
             hypothesis or of its generalisations, from the size of gaps between primes to the running time of
             primality tests and the class numbers of number fields. Those that needed only the hypothesis for ζ
-            are now unconditional. Those that need a generalised hypothesis are not: every L-function of the
-            Langlands programme carries a hypothesis of the same form, the certificate covers ζ, the library is
-            reported to contain Dirichlet L-functions as well, and the general case is untouched. The earlier
+            are now unconditional. Those that need a generalised hypothesis depend on which one. Miller’s
+            primality test and Littlewood’s bounds on class numbers need it for Dirichlet L-functions, which the
+            November library covers. Hooley’s theorem on primitive roots needs it for Dedekind zeta functions, which
+            have had Lean proofs since December. Every L-function of the Langlands programme carries a hypothesis of
+            the same form, and a theorem that needs it in general is still conditional. The earlier
             claims in the demo are there for one reason. Each depended on specialists reading an argument, and
             none survived that. The proof of 2026 passed a different check, by Lean’s kernel: it relies on that
             kernel and on Mathlib’s definitions meaning what they should, and it supplies nothing a reading
@@ -265,9 +279,13 @@ export default function TheStateOfPlayPage() {
             explanation of why.
           </li>
           <li>
-            What comes next, as of 23 November 2026: a proof written for human readers, the Clay Mathematics
-            Institute’s decision on the prize, and the generalised hypothesis, which the certificate does not
-            cover.
+            The hypothesis is also proved for Dirichlet L-functions, in the same library, and since December 2026 it
+            has Lean proofs for Dedekind zeta functions, for finite-order Hecke and Artin L-functions and for
+            elliptic curves over ℚ. For automorphic L-functions in general it is open.
+          </li>
+          <li>
+            What comes next, as of 23 December 2026: refereeing, a shared understanding of the argument, and the Clay
+            Mathematics Institute’s decision on the prize.
           </li>
         </ul>
       </SummaryCard>
