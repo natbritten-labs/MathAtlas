@@ -95,7 +95,7 @@ export function PolynomialWinding() {
   else message = `The image goes round 0 ${winding} time${winding === 1 ? '' : 's'}. On the left, ${inside} of the ${d} roots lie inside the circle: the count jumps by one each time the circle sweeps over a root.`;
 
   return (
-    <DemoFrame>
+    <DemoFrame embedId="polynomial-winding">
       <div className="grid gap-3 p-4 md:grid-cols-2">
         <svg
           viewBox={`0 0 ${SIZE} ${SIZE}`}

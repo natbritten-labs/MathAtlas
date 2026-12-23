@@ -237,7 +237,7 @@ export function IntegrationByParts() {
   const gap = (pair.tMax - pair.tMin) * 0.03;
 
   return (
-    <DemoFrame>
+    <DemoFrame embedId="integration-by-parts">
       <div className="grid md:grid-cols-[minmax(0,1fr)_17rem]">
         <canvas
           ref={canvasRef}

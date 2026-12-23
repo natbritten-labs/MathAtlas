@@ -282,7 +282,7 @@ export function PolarIntegration() {
   const ratio = extremes.minA > 0 ? extremes.maxA / extremes.minA : Infinity;
 
   return (
-    <DemoFrame>
+    <DemoFrame embedId="polar-integration">
       <div className="grid md:grid-cols-5">
         <canvas
           ref={canvasRef}

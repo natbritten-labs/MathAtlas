@@ -232,7 +232,7 @@ export function RunningCouplings() {
       : `${scientificFromLog10(logLambda, 2)} GeV`;
 
   return (
-    <DemoFrame>
+    <DemoFrame embedId="running-couplings">
       <div style={{ background: INK.background }}>
         <canvas
           ref={mainRef}

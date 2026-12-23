@@ -248,7 +248,7 @@ export function RiemannSums() {
   const pole = pieces.some((p) => !Number.isFinite(p.y0) || !Number.isFinite(p.y1)) || !Number.isFinite(exact);
 
   return (
-    <DemoFrame>
+    <DemoFrame embedId="riemann-sums">
       <div className="grid grid-cols-1 md:grid-cols-[2fr_1fr]">
         <canvas
           ref={canvasRef}

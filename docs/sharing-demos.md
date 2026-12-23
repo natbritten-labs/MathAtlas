@@ -25,3 +25,15 @@ import { choice, numeric } from '@/lib/share/demo';
 Use lowercase letters, digits and hyphens in the name. Change the name if the field order or meanings change. For an existing DemoFrame, a descendant can call useDemoField with a numeric or choice field to include a custom setting.
 
 Treat fragments as public, untrusted input. Share only public demo parameters. Bound computational costs and validate integer counts. Never use callbacks that submit data or trigger external actions. Free text, uploaded data, animation time, camera positions and random seeds are excluded unless a demo explicitly models a safe numeric setting. Test a round trip from a fresh page with nondefault values.
+
+## Embedding a visualization
+
+Choose **Embed** beside **Share settings** on a supported demo. Set the theme and whether to show the control panel. The preview is interactive, but the starting values come from the lesson when you open the dialog. Uncheck **Use current settings** for the demo defaults. Copy the iframe into a site that allows HTML embeds. Its width follows the container. Adjust the height in the snippet if needed.
+
+### Adding another demo
+
+1. Choose a self-contained component that renders a single `DemoFrame` with shareable fields. Keep the controls inside `DemoControls` so they can be hidden without unmounting the fields.
+2. Add a stable ID, title, module and lesson in `lib/share/embeds.ts`, then map the ID to a lazy import in `app/embed/[id]/models.ts`. Use the same ID as the frame's `embedId`. Keep published IDs stable so other sites' snippets keep working.
+3. Check the copied snippet at phone and desktop widths on a different origin. Verify the initial settings, both themes, hidden controls and lesson link. Only the embed routes should allow framing.
+
+Embedded views report the demo ID and referring hostname to Vercel Analytics. Missing referrers appear as unknown. The dialog preview skips the custom view event.

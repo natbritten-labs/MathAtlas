@@ -137,7 +137,7 @@ export function PendulumPortraitDemo() {
 
   const percent = (exact - 1) * 100;
   return (
-    <DemoFrame>
+    <DemoFrame embedId="pendulum-phase-portrait">
       <div ref={box}>
         <CanvasBox>
           <canvas
