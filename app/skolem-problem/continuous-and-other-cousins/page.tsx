@@ -25,7 +25,7 @@ export default function ContinuousAndOtherCousinsPage() {
           The Skolem problem has relatives wherever something evolves linearly. A system of linear differential equations with integer coefficients evolves in
           continuous time, and asking whether one coordinate ever vanishes is the continuous Skolem problem. A Markov chain evolves by a fixed matrix of
           probabilities, and asking whether the chance of being in a state ever equals a given number is a Skolem problem in disguise. Some of these cousins
-          are better understood than the original, and some are just as stuck.
+          are better understood than the original, and some are exactly as hard.
         </p>
       </PageHeader>
 
@@ -59,7 +59,8 @@ export default function ContinuousAndOtherCousinsPage() {
             touches requires knowing that a certain combination of exponentials and logarithms is not exactly zero. In “On the zeros of exponential
             polynomials” (J. ACM, 2023) they decided the zero problem for order at most 8, again assuming Schanuel’s conjecture, and at those orders decided
             unconditionally whether there are infinitely many zeros. At order 9, deciding even that would compute the Lagrange constants of real algebraic
-            numbers, which nobody knows how to do. In unbounded time the general problem is open. The function 2 − cos t − cos √2t in the demo shows why: its near misses come
+            numbers, which nobody knows how to do. Schanuel’s conjecture has had a Lean proof since December 2026, checked by computer and not yet refereed; if it stands,
+            the results that assume it become unconditional. In unbounded time the general problem is open. The function 2 − cos t − cos √2t in the demo shows why: its near misses come
             from how well √2 is approximated by fractions, the subject of{' '}
             <Link href="/diophantine-approximation" className={LINK}>
               Diophantine Approximation
@@ -126,8 +127,8 @@ export default function ContinuousAndOtherCousinsPage() {
             Akshay, Antonopoulos, Ouaknine and Worrell (Information Processing Letters, 2015) proved the reverse: given any integer recurrence they build a
             Markov chain, a state and a rational value such that the probability hits the value exactly when the recurrence has a zero. So Markov chain
             reachability of this kind is exactly as hard as Skolem, and the inequality version (does the probability ever drop below a value?) is as hard as
-            positivity. Questions of this shape come up when Markov chains are model-checked as transformers of probability distributions, and for them no complete
-            algorithm is known.
+            positivity. Questions of this shape come up when Markov chains are model-checked as transformers of probability distributions, and for them the
+            only complete algorithm is the one that follows from the Lean proof of the Skolem problem of December 2026, not yet refereed and far too slow to run.
           </p>
           <p>
             The cousins go further back than computers. Pólya proved in 1921 (J. reine angew. Math. 151) that if every coefficient of a rational power series has
@@ -140,7 +141,7 @@ export default function ContinuousAndOtherCousinsPage() {
       <SummaryCard title="Key Takeaways" theme="amber">
         <ul className="space-y-2 text-sm">
           <li>Solutions of linear ODEs with integer coefficients are exponential polynomials. Whether one vanishes is the continuous Skolem problem.</li>
-          <li>A sign change proves a zero; a touch looks like a near miss. Bounded time is decidable assuming Schanuel’s conjecture (2016); unbounded time is open.</li>
+          <li>A sign change proves a zero; a touch looks like a near miss. Bounded time is decidable assuming Schanuel’s conjecture (2016), which has a Lean proof not yet refereed; unbounded time is open.</li>
           <li>Sampling at times nh gives a recurrence with roots e<sup>λh</sup>, but with transcendental coefficients, so the problems do not reduce to each other directly.</li>
           <li>
             Whether a Markov chain’s probability ever equals a given value is a Skolem instance, and every Skolem instance arises this way (Akshay, Antonopoulos,

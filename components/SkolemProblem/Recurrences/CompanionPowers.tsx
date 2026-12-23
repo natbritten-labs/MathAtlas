@@ -91,8 +91,8 @@ function PowersCallout({ n, products, digits }: { n: number; products: number; d
   return (
     <DemoCallout tone="emerald">
       u({grouped(n)}) came from {products} matrix products, by squaring M again and again and multiplying together the squares that n’s binary digits select. The
-      answer has {grouped(digits)} digits. So computing any one term is cheap; what nobody can do is check all of them, which is what deciding the Skolem
-      problem would need.
+      answer has {grouped(digits)} digits. So computing any one term is cheap; no computer can check all of them, and deciding the Skolem
+      problem means knowing when to stop.
     </DemoCallout>
   );
 }

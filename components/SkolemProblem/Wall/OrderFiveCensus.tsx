@@ -114,9 +114,9 @@ export function OrderFiveCensus() {
           </ActionButton>
         </div>
         <Legend>
-          <Key colour={INK.proved}>decided by a known method</Key>
+          <Key colour={INK.proved}>decided by a published method</Key>
           <Key colour={INK.padic}>the wall shape, but some prime has at most two dominant roots</Key>
-          <Key colour={INK.open}>the wall: outside every known method</Key>
+          <Key colour={INK.open}>the wall: outside every published method</Key>
         </Legend>
         <CensusCallout done={c.done} total={c.total} hard={hard} rescued={rescued} box={box} />
         <DemoNote>
@@ -138,7 +138,7 @@ function CensusCallout({ done, total, hard, rescued, box }: { done: number; tota
   if (hard === 0) {
     return (
       <DemoCallout tone="emerald">
-        With coefficients up to {box}, every one of the {grouped(total)} polynomials is decided by a known method{rescued ? `, ${rescued} of them only thanks to a prime` : ''}.
+        With coefficients up to {box}, every one of the {grouped(total)} polynomials is decided by a published method{rescued ? `, ${rescued} of them only thanks to a prime` : ''}.
         Four roots of exactly equal modulus need a coincidence that small coefficients rarely allow. Try a larger box.
       </DemoCallout>
     );
@@ -146,13 +146,13 @@ function CensusCallout({ done, total, hard, rescued, box }: { done: number; tota
   return (
     <DemoCallout tone="violet">
       {grouped(hard)} of the {grouped(total)} polynomials ({num((100 * hard) / total, 2)}%) have the wall shape with no prime to help: two conjugate pairs on one
-      circle and a smaller real root. A tiny fraction, but for sequences built on these polynomials, with generic starting values, no known method applies. What is known: Lipton, Luca, Nieuwveld,
+      circle and a smaller real root. A tiny fraction, but for sequences built on these polynomials, with generic starting values, no published method applies. What is known: Lipton, Luca, Nieuwveld,
       Ouaknine, Purser and Worrell (LICS 2022) showed order 5 is decidable if the Skolem conjecture (an exponential local–global principle) holds, and decidable
       unconditionally for reversible sequences up to order 7. Individual sequences can often be settled by certificates, as in{' '}
       <ModuleLink href="/skolem-problem/skolem-meets-schanuel">
         Skolem Meets Schanuel
       </ModuleLink>
-      ; a method guaranteed to work is what is missing.
+      . A Lean proof of December 2026, not yet refereed, covers all of them in principle, with a bound no search could reach.
     </DemoCallout>
   );
 }

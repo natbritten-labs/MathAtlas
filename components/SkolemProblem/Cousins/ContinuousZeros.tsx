@@ -104,7 +104,7 @@ export function ContinuousZeros() {
         <DemoNote>
           Sampled at up to 40,000 points; each sign change is narrowed by bisection, and each minimum of |f| that comes within 0.2% of the largest value drawn,
           without a sign change, is flagged. Floating-point arithmetic cannot tell a double zero from a miss by 10⁻¹⁶. Chonev, Ouaknine and Worrell (ICALP 2016)
-          decide the bounded problem exactly, assuming Schanuel’s conjecture.
+          decide the bounded problem exactly, assuming Schanuel’s conjecture, which has had a Lean proof since December 2026 (not yet refereed).
         </DemoNote>
       </DemoControls>
     </DemoFrame>

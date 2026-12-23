@@ -165,7 +165,7 @@ export const EXAMPLES: readonly Example[] = [
     label: 'Two pairs on one circle',
     coeffs: [6, -21, 41, -50, 25],
     init: [0, 1, 3, -2, 1],
-    note: 'Four roots of modulus √5 (two conjugate pairs) and one smaller root, 1: the shape nobody can decide at order 5.',
+    note: 'Four roots of modulus √5 (two conjugate pairs) and one smaller root, 1: the shape no published method decides at order 5.',
     source: 'Constructed for this module: characteristic polynomial (x² − 2x + 5)(x² − 3x + 5)(x − 1)',
   },
 ];

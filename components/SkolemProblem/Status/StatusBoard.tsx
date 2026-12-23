@@ -16,13 +16,13 @@ export const KIND_STYLE: Record<StatusKind, { colour: string; label: string }> =
   proved: { colour: INK.dominant, label: 'Proved' },
   conditional: { colour: INK.padic, label: 'Conditional' },
   open: { colour: INK.open, label: 'Open' },
-  claimed: { colour: INK.claim, label: 'Unverified claim' },
+  checked: { colour: INK.claim, label: 'Lean proof, not yet refereed' },
 };
 
 const KINDS = Object.keys(KIND_STYLE) as StatusKind[];
 
 export function StatusBoard() {
-  const [shown, setShown] = useState<Record<StatusKind, boolean>>({ decidable: true, proved: true, conditional: true, open: true, claimed: true });
+  const [shown, setShown] = useState<Record<StatusKind, boolean>>({ decidable: true, proved: true, conditional: true, open: true, checked: true });
   const [open, setOpen] = useState<string>('order-five');
   const items = STATUS_BOARD.filter((s) => shown[s.kind]);
   const current = STATUS_BOARD.find((s) => s.id === open);
@@ -104,17 +104,17 @@ function BoardCallout({ kind }: { kind: StatusKind | null }) {
     case 'conditional':
       return (
         <DemoCallout tone="teal">
-          Conditional: decidable if a conjecture holds. In the best of these the conjecture is needed only to know the algorithm stops; when it stops, the answer
+          Conditional: proved decidable by assuming a conjecture. In the best of these the conjecture is needed only to know the algorithm stops; when it stops, the answer
           is correct and comes with a certificate anyone can check.
         </DemoCallout>
       );
     case 'open':
       return <DemoCallout tone="violet">Open: no algorithm is known, and no proof that there is none.</DemoCallout>;
-    case 'claimed':
+    case 'checked':
       return (
         <DemoCallout tone="fuchsia">
-          Statements without proofs cannot be checked. Until proofs are released and verified, the Skolem problem stays open from order 5 in the published
-          literature.
+          A computer has checked every step of the proof, and an independent check agreed. Mathematicians have not yet refereed it, or confirmed that the
+          formal statement says what it should. In the published literature the problem is decided only up to order 4.
         </DemoCallout>
       );
     default:

@@ -6,4 +6,4 @@ The second demo is the local side. For a sequence with no zeros, look for a modu
 
 The last demo tries every small prime on one sequence. Green bars are zeros found, violet is the extra room in Strassmann's bound. Some primes fit exactly. Others leave stray p-adic zeros that need splitting and moduli to clear, and sometimes they never clear.
 
-The full algorithm keeps going, and if the Skolem conjecture and a p-adic form of Schanuel's conjecture are true, it always finishes. Its answers are correct either way.
+The full algorithm keeps going, and if the Skolem conjecture and a p-adic form of Schanuel's conjecture are true, it always finishes. Its answers are correct either way. The Schanuel part has had a computer-checked proof since December 2026, not yet refereed. The Skolem conjecture is still open.

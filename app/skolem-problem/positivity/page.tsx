@@ -96,7 +96,8 @@ export default function PositivityPage() {
           </p>
           <p>
             For simple recurrences, with no repeated roots, the picture is better: Ultimate Positivity is decidable at every order, and Positivity up to order 9
-            (Ouaknine and Worrell, two papers at ICALP 2014, arXiv:1309.1914 and arXiv:1309.1550). The repeated roots are what make order 6 hard.
+            (Ouaknine and Worrell, two papers at ICALP 2014, arXiv:1309.1914 and arXiv:1309.1550). A Lean proof of December 2026, checked by computer and not yet
+            refereed, extends Positivity to every order for simple recurrences. It leaves out the shape above, so order 6 in general stays open. The repeated roots are what make order 6 hard.
           </p>
         </DeepDive>
       </section>
@@ -136,7 +137,7 @@ export default function PositivityPage() {
           <li>
             At order 6, deciding Positivity would compute Lagrange-type constants of transcendental numbers such as atan(1/2)/π, which nobody can do.
           </li>
-          <li>For simple recurrences Ultimate Positivity is decidable at every order and Positivity up to order 9.</li>
+          <li>For simple recurrences Ultimate Positivity is decidable at every order and Positivity up to order 9, or at every order if the Lean proof of December 2026 stands.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}

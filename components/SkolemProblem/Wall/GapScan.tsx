@@ -191,9 +191,9 @@ function GapCallout({ n, best, w }: { n: number; best: { n: number; log10F: numb
     <DemoCallout tone="violet">
       Up to n = {grouped(n)} the orbit came within 10<sup>{num(best.log10F, 3)}</sup> of the curve (at n = {grouped(best.n)}), while a zero there would have needed
       10<sup>{expText(log10Band(w, best.n))}</sup>. The records fall like a power of n and the target like an exponential, so the race looks hopeless for any
-      later zero. Turning that into a proof needs a lower bound for |F(nθ₁, nθ₂)| of the form n<sup>−C</sup>, and nobody knows how to prove one. A single cosine
+      later zero. Turning that into a proof needs a lower bound for |F(nθ₁, nθ₂)| of the form n<sup>−C</sup>, and none has been published. A single cosine
       vanishes only at isolated angles, and closeness to those is a linear form in logarithms, which Baker’s theorem bounds; a sum of two cosines vanishes along a
-      whole curve, and no such reduction is known.
+      whole curve, and no such reduction is known. The Lean proof of December 2026 bounds the zeros in this case too, far beyond any scan; it is not yet refereed.
     </DemoCallout>
   );
 }

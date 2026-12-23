@@ -1884,7 +1884,7 @@ export const MATH_MODULES = [
     longDescription:
       'Sweep the denominators and watch |\u03b1 \u2212 p/q| against 1/q\u00b2, expand \u03c0, e and \u221b2 into continued fractions in exact BigInt arithmetic, walk the Stern\u2013Brocot tree and the Ford circles, climb the tree of Markov triples to the Lagrange spectrum, build Liouville numbers, '
       + 'count the solutions of |\u03b1 \u2212 p/q| < q^(\u2212\u03bc) for \u221b2 out to 10\u00b9\u2070\u2070, see why Roth\u2019s theorem cannot find its last exception, solve Thue equations completely, cut Baker\u2019s bounds down by continued fractions, reduce lattices for simultaneous approximation, '
-      + 'run Ap\u00e9ry\u2019s sequences for \u03b6(3), sample random reals against Khintchine and Gauss\u2013Kuzmin, chase Littlewood\u2019s product, and read the December 2026 claims of effective Roth, Ridout and subspace theorems.',
+      + 'run Ap\u00e9ry\u2019s sequences for \u03b6(3), sample random reals against Khintchine and Gauss\u2013Kuzmin, chase Littlewood\u2019s product, and read the December 2026 Lean proofs of effective Roth, Ridout and subspace theorems, checked by computer and not yet refereed.',
     accentColor: 'teal',
     features: [
       'Constants to hundreds of certified digits in BigInt, with continued fractions checked against the OEIS',
@@ -1898,11 +1898,11 @@ export const MATH_MODULES = [
   {
     id: 'skolem-problem',
     title: 'The Skolem Problem',
-    description: 'Does an integer linear recurrence ever hit zero? Nobody knows an algorithm that always answers \u2014 zero searches, characteristic roots, the Skolem\u2013Mahler\u2013Lech theorem and its p-adic proof, dominant roots, Baker\u2019s theorem and orders up to four, the order-five wall, counting zeros, positivity, matrix orbits, loop termination, certificates and where it stands',
+    description: 'Does an integer linear recurrence ever hit zero? Published methods stop at order 4, and a Lean proof of December 2026 covers every order \u2014 zero searches, characteristic roots, the Skolem\u2013Mahler\u2013Lech theorem and its p-adic proof, dominant roots, Baker\u2019s theorem and orders up to four, the order-five wall, counting zeros, positivity, matrix orbits, loop termination, certificates and where it stands',
     longDescription:
       'Build a recurrence and search millions of terms for a zero, find its characteristic roots and closed form, detect root-of-unity ratios exactly and split the zeros into arithmetic progressions, turn each residue class into a p-adic analytic function and count its zeros with Strassmann\u2019s theorem, '
       + 'compute when a dominant root makes a sequence nonzero for good, see why Baker\u2019s theorem settles orders 3 and 4 and what stops it at order 5, recompute Berstel\u2019s six zeros and search every small order-3 recurrence, test positivity and the order-6 obstruction, '
-      + 'iterate matrices towards hyperplanes, points and zero products, map which starting points make a linear loop terminate, build certificates that a list of zeros is complete, and read the unverified December 2026 claim of decidability at every order.',
+      + 'iterate matrices towards hyperplanes, points and zero products, map which starting points make a linear loop terminate, build certificates that a list of zeros is complete, and read the December 2026 Lean proof of decidability at every order, checked by computer and not yet refereed.',
     accentColor: 'amber',
     features: [
       'Exact BigInt recurrences, with a modular search that proves the absence of zeros far beyond exact arithmetic',

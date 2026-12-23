@@ -118,7 +118,7 @@ export default function ZerosInProgressionsPage() {
           </p>
           <p>
             Harm Derksen showed in 2007 that in characteristic p the zero set is still structured: a finite union of arithmetic progressions and sets built from
-            powers of p, and it can be computed. So the characteristic-p version of the problem is decidable, while over the rationals it remains open.
+            powers of p, and it can be computed. So the characteristic-p version of the problem has been decidable since 2007, while over the rationals the published results stop at order 4.
           </p>
         </DeepDive>
       </section>
@@ -127,7 +127,7 @@ export default function ZerosInProgressionsPage() {
         <ul className="space-y-2 text-sm">
           <li>The zeros of a linear recurrence over the rationals are a finite set plus finitely many arithmetic progressions (Skolem, Mahler, Lech).</li>
           <li>Progressions come from degenerate recurrences, where two roots have a root of unity as ratio. That can be tested exactly, and the progressions found.</li>
-          <li>A non-degenerate recurrence has finitely many zeros, and nobody knows in general how to find the last one. That is the open part.</li>
+          <li>A non-degenerate recurrence has finitely many zeros, and the theorem gives no way to find the last one. That is the Skolem problem.</li>
           <li>In characteristic p the theorem fails: Lech’s example vanishes at every power of p.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">

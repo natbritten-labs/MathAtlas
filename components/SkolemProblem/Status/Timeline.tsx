@@ -7,8 +7,8 @@ import { INK, disc, label, pointerPos, useCanvas } from '../shared/canvas';
 import { KIND_STYLE } from './StatusBoard';
 
 /**
- * Ninety-two years of the Skolem problem on one axis, from Skolem’s theorem of 1934 to the claim of
- * December 2026. Each dot is a dated, sourced event, coloured by what kind of result it is.
+ * Ninety-two years of the Skolem problem on one axis, from Skolem’s theorem of 1934 to the Lean
+ * proof of December 2026. Each dot is a dated, sourced event, coloured by what kind of result it is.
  */
 
 const Y0 = 1930;
@@ -16,7 +16,7 @@ const Y1 = 2028;
 const KINDS = Object.keys(KIND_STYLE) as StatusKind[];
 
 export function Timeline() {
-  const [shown, setShown] = useState<Record<StatusKind, boolean>>({ decidable: true, proved: true, conditional: true, open: true, claimed: true });
+  const [shown, setShown] = useState<Record<StatusKind, boolean>>({ decidable: true, proved: true, conditional: true, open: true, checked: true });
   const [index, setIndex] = useState(TIMELINE.length - 1);
   const events = TIMELINE.map((e, i) => ({ ...e, i })).filter((e) => shown[e.kind]);
   const current = TIMELINE[index];
@@ -142,11 +142,11 @@ export function Timeline() {
 
 function TimelineCallout({ kind, year }: { kind: StatusKind | null; year: number }) {
   if (!kind) return <DemoCallout>Switch a kind back on to see its events.</DemoCallout>;
-  if (kind === 'claimed') {
+  if (kind === 'checked') {
     return (
       <DemoCallout tone="fuchsia">
-        The most recent event is a claim, not a result: precise Lean statements whose proofs are all <code>sorry</code>. Everything before it on this axis was
-        published and refereed, or posted with proofs.
+        The most recent event is a proof written in Lean, where a computer checks every step. An independent check confirmed that Lean accepts it. It has not
+        been refereed yet, and the arguments still have to be read and understood by people.
       </DemoCallout>
     );
   }
@@ -161,14 +161,14 @@ function TimelineCallout({ kind, year }: { kind: StatusKind | null; year: number
   if (year < 2010) {
     return (
       <DemoCallout tone="emerald">
-        Baker’s theorem on linear forms in logarithms (1966 on) made orders 3 and 4 decidable in the 1980s. Order 5 has been open ever since.
+        Baker’s theorem on linear forms in logarithms (1966 on) made orders 3 and 4 decidable in the 1980s. The published methods still stop there.
       </DemoCallout>
     );
   }
   return (
     <DemoCallout tone="teal">
-      Since 2014 the advances have come from new angles: positivity, certificates, conjectures that make the problem decidable, complexity at low orders. Order 5
-      itself is still open in the published literature.
+      Since 2014 the advances have come from new angles: positivity, certificates, conjectures that make the problem decidable, complexity at low orders. No published
+      method reaches order 5; the Lean proof of December 2026 does, if it stands.
     </DemoCallout>
   );
 }

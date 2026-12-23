@@ -126,7 +126,7 @@ export default function ThePadicProofPage() {
           <p>
             Terence Tao, in a 2007 post on his blog, called Skolem–Mahler–Lech “one of the simplest (non-artificial) results I know of” whose bounds are ineffective,
             and wrote: “It is faintly outrageous that this problem is still open; it is saying that we do not know how to decide the halting problem even for ‘linear’
-            automata”. The unconditional algorithms that exist avoid the p-adic method altogether and use Baker’s theorem instead, which is why they reach only low
+            automata”. The published unconditional algorithms avoid the p-adic method altogether and use Baker’s theorem instead, which is why they reach only low
             orders: see{' '}
             <Link href="/skolem-problem/orders-up-to-four" className={LINK}>
               Orders Up to Four

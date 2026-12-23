@@ -1,7 +1,8 @@
 /**
  * The Skolem Problem Module Configuration
  *
- * Does an integer linear recurrence ever hit zero? Nobody has an algorithm that always answers. The
+ * Does an integer linear recurrence ever hit zero? Published methods
+ * answer up to order 4; a Lean proof of December 2026, not yet refereed, covers every order. The
  * module computes everything live, in exact BigInt arithmetic: running recurrences and searching for
  * zeros, characteristic roots and closed forms, the Skolem–Mahler–Lech theorem and degenerate
  * sequences, the p-adic proof with Strassmann’s theorem, dominant roots, Baker’s theorem and the
@@ -121,7 +122,7 @@ export const SKOLEM_PAGES: LessonInfo[] = [
     title: 'Where It Stands',
     shortTitle: 'Where It Stands',
     description:
-      'A dated status board for December 2026: what is decidable, what is open, and the unverified Lean statements of 7 December claiming decidability at every order',
+      'A dated status board for December 2026: what is decidable, what is open, and the Lean proof of decidability at every order, checked independently and not yet refereed',
     demoCount: 3,
   },
 ];

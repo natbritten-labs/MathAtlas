@@ -40,7 +40,7 @@ const METHOD_TEXT: Record<Method, string> = {
   'padic-place': 'Baker at a p-adic place',
   split: 'split into subsequences',
   special: 'decided by a special argument',
-  open: 'no known method',
+  open: 'no published method',
 };
 
 export function OrderClassifier() {
@@ -99,7 +99,7 @@ export function OrderClassifier() {
                   : 'border-violet-500/70 bg-violet-500/20 text-violet-700 dark:text-violet-300'
               )}
             >
-              {c.decided ? 'decidable' : 'open'}: {METHOD_TEXT[c.method]}
+              {c.decided ? 'decidable' : 'the wall'}: {METHOD_TEXT[c.method]}
             </span>
             <span className="text-muted-foreground">{SHAPE_TEXT[c.shape] ?? c.shape}</span>
           </div>
@@ -227,7 +227,7 @@ function ClassifierCallout({ c }: { c: Classification }) {
     default:
       return (
         <DemoCallout tone="violet">
-          This is the configuration no known method handles: two conjugate pairs on one circle, a smaller root, and no prime where two or fewer roots dominate. The
+          This is the configuration no published method handles: two conjugate pairs on one circle, a smaller root, and no prime where two or fewer roots dominate. The
           dominant part is a sum of two cosines and can vanish along a whole curve, not at isolated angles, so Baker’s theorem has nothing to bound. Its zeros can
           often still be certified one sequence at a time; what is missing is a method that always works. See{' '}
           <ModuleLink href="/skolem-problem/the-order-five-wall">

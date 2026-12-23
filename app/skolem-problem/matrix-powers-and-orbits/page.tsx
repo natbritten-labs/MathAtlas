@@ -53,7 +53,7 @@ export default function MatrixPowersAndOrbitsPage() {
             .
           </p>
           <p>
-            So deciding whether an orbit meets a hyperplane is exactly the Skolem problem, open in general and decidable for integer matrices up to 4 × 4 (Mignotte,
+            So deciding whether an orbit meets a hyperplane is exactly the Skolem problem, which published methods decide for integer matrices up to 4 × 4 (Mignotte,
             Shorey and Tijdeman, and independently Vereshchagin, 1984–85). The eigenvalues of M are the characteristic roots of the sequence, which is why the
             pictures here look like the ones in{' '}
             <ModuleLink href="/linear-algebra/eigenvectors">
@@ -91,7 +91,7 @@ export default function MatrixPowersAndOrbitsPage() {
             algebraic numbers has at most one solution n unless λ is a root of unity, and that solution can be bounded and found. A hyperplane gives only one
             equation, a sum of several such powers set to zero, and no argument like that is known for it. Kannan and Lipton already noted
             that the hyperplane version is the Skolem problem. Chonev, Ouaknine and Worrell extended the method to targets that are subspaces of dimension at most
-            3 (J. ACM 63(3), 2016). Dimension 4 is where the open cases begin: a hyperplane in five dimensions is a four-dimensional target, and hitting it is
+            3 (J. ACM 63(3), 2016). Dimension 4 is where the published methods stop: a hyperplane in five dimensions is a four-dimensional target, and hitting it is
             Skolem at order 5.
           </p>
         </DeepDive>
@@ -139,7 +139,7 @@ export default function MatrixPowersAndOrbitsPage() {
           <li>
             Reaching a point instead is decidable in polynomial time (Kannan and Lipton, 1980), because eigenvectors turn it into equations λⁿ = constant.
           </li>
-          <li>Targets of dimension up to 3 are decidable (Chonev, Ouaknine and Worrell, 2016); dimension 4 already contains Skolem at order 5, which is open.</li>
+          <li>Targets of dimension up to 3 are decidable (Chonev, Ouaknine and Worrell, 2016); dimension 4 already contains Skolem at order 5, which no published method settles.</li>
           <li>With several matrices, asking whether a product is zero is undecidable (Paterson, 1970); a November 2026 preprint claims the same for 2 × 2 matrices.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
