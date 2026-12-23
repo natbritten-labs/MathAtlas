@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { formatComplex } from '@/lib/complex/arithmetic';
+import { singularities } from '@/lib/complex/series';
 import { findSpecialPoints } from '@/lib/complex/find';
 import type { View } from '@/lib/complex/portrait';
 import { boxOf, DemoCallout, DemoControls, DemoFrame, DemoNote, FormulaInput, PortraitKey, tidyZero, useFormula, useSettled } from '../shared/kit';
@@ -31,6 +32,7 @@ export function PortraitStudio() {
     () => (settledF.analytic ? findSpecialPoints(settledF, boxOf(settled)) : []),
     [settledF, settled],
   );
+  const wild = useMemo(() => singularities(settledF, boxOf(settled)).find((s) => s.kind === 'essential' || s.kind === 'crowded'), [settledF, settled]);
   const zeros = points.filter((p) => p.order > 0);
   const poles = points.filter((p) => p.order < 0);
   const list = (ps: typeof points) => ps.slice(0, 8).map((p) => `${formatComplex(tidyZero(p.z, 1e-6), 3)}${Math.abs(p.order) > 1 ? ` (order ${Math.abs(p.order)})` : ''}`).join(',  ') + (ps.length > 8 ? `, and ${ps.length - 8} more` : '');
@@ -70,6 +72,8 @@ export function PortraitStudio() {
         <DemoCallout>
           {!f.analytic
             ? 'This formula uses conj, Re, Im, arg or |z|, so it is not analytic. Its picture can do things no analytic function’s can: whole curves of zeros, or colours that stop dead without a point where they meet.'
+            : wild
+              ? `At ${formatComplex(tidyZero(wild.z, 1e-6), 2)} there is a singularity that is neither a zero nor a pole. ${wild.kind === 'essential' ? 'Every colour crowds into it again and again, however far you zoom in.' : 'Others crowd towards it without end.'}`
             : high
               ? `The ${high.order > 0 ? 'zero' : 'pole'} at ${formatComplex(tidyZero(high.z, 1e-6), 2)} has order ${Math.abs(high.order)}: go round it once and every colour passes ${Math.abs(high.order)} times.`
               : points.length

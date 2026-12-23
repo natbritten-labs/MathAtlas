@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { cx, isFinite2, type Complex } from '@/lib/complex/arithmetic';
 import { distanceToPath, windingNumber } from '@/lib/complex/contour';
+import { singularitiesOf } from '@/lib/complex/bookkeeping';
 import { findSpecialPoints, turnsAlong } from '@/lib/complex/find';
 import { formula } from '@/lib/complex/formula';
 import { circlePath, DemoCallout, DemoControls, DemoFrame, DemoStat, FormulaInput, LabeledSlider, Legend, PortraitKey, useFormula, useLoopPath } from '../shared/kit';
@@ -31,6 +32,7 @@ export function TurnsOfTheImage() {
   const points = useMemo(() => findSpecialPoints(f, { left: -4, right: 4, bottom: -4, top: 4 }), [f]);
   const inside = points.map((p) => ({ ...p, w: windingNumber(loop, p.z) ?? 0 }));
   const touching = points.some((p) => distanceToPath(p.z, loop) < 0.01);
+  const crowded = singularitiesOf(f, 4).some((s) => (s.kind === 'essential' || s.kind === 'crowded') && windingNumber(loop, s.z));
   const zeros = inside.filter((p) => p.order > 0).reduce((s, p) => s + p.w * p.order, 0);
   const poles = inside.filter((p) => p.order < 0).reduce((s, p) => s - p.w * p.order, 0);
   const turns = useMemo(() => turnsAlong(f.at, [...loop, loop[0]]), [f, loop]);
@@ -95,7 +97,9 @@ export function TurnsOfTheImage() {
             ? 'The loop passes through a zero or a pole, and the turns cannot be counted. Move it.'
             : turns === zeros - poles
               ? `${minus(zeros)} − ${poles < 0 ? `(${minus(poles)})` : poles} = ${minus(turns)}. ${zeros === 0 && poles === 0 ? 'Nothing inside, and the image never gets round 0.' : 'The count needs only the values on the loop: from there you can tell how many zeros are inside without finding one.'}`
-              : 'The loop reaches outside the region searched for zeros and poles, so the counts on the right are incomplete.'}
+              : crowded
+                ? 'The loop goes round a singularity that is not a pole, and the count of zeros minus poles needs every singularity inside to be a pole.'
+                : 'Not every zero and pole inside was found: the search covers |Re z|, |Im z| < 4 and stops at 60 points. The counts on the right are incomplete.'}
         </DemoCallout>
         <PortraitKey />
       </DemoControls>

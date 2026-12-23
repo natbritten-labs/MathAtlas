@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { abs, add, cx, formatComplex, scale, sub, type Complex } from '@/lib/complex/arithmetic';
+import { abs, add, cx, formatComplex, isFinite2, scale, sub, type Complex } from '@/lib/complex/arithmetic';
 import { balance, singularitiesOf } from '@/lib/complex/bookkeeping';
 import { integratePath } from '@/lib/complex/contour';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoStat, FormulaInput, Legend, PortraitKey, tidyZero, TwoSides, useFormula } from '../shared/kit';
@@ -50,7 +50,7 @@ export function DeformThePath() {
   const loop = [...reference, ...path.slice(1, -1).reverse()];
   const list = f.analytic ? singularitiesOf(f, 3.2) : [];
   const books = balance(list, loop);
-  const ok = mine.ok && fixed.ok && !books.touches;
+  const ok = mine.ok && fixed.ok && !books.touches && isFinite2(books.total);
   const gap = sub(fixed.value, mine.value);
   const poles = books.entries.filter((e) => e.kind !== 'removable');
   const between = poles.filter((e) => e.winding !== 0);
@@ -82,14 +82,16 @@ export function DeformThePath() {
         {f.analytic && <TwoSides left={ok ? gap : null} right={ok ? books.total : null} leftLabel="white integral minus yellow" rightLabel="2πi × residues between the paths" />}
         <DemoCallout tone={ok && f.analytic ? undefined : 'rose'}>
           {!ok
-            ? 'One of the paths runs into a pole. Move it aside.'
+            ? 'One of the paths runs into a singularity, or too close to one to add up. Move it aside.'
             : !f.analytic
               ? 'This function is not analytic, and every change of path changes the integral. For conj(z) the difference is 2i times the area between the two paths.'
               : between.length === 0
-                ? 'No pole lies between the paths, and the two integrals agree. Bend yours as far as you like: nothing changes until you push it across a pole.'
+                ? 'No singularity lies between the paths, and the two integrals agree. Bend yours as far as you like: nothing changes until you push it across one.'
                 : abs(books.total) < 1e-9
-                  ? 'There is a pole between the paths and the integrals still agree, because its residue is 0. A pole can be harmless in this way.'
-                  : 'Your path has crossed a pole, and the integral jumped by a fixed amount. It will not change again until you cross another, or go back.'}
+                  ? between.length === 1
+                    ? 'There is a singularity between the paths and the integrals still agree, because its residue is 0. It can be harmless in this way.'
+                    : `There are ${between.length} singularities between the paths and the integrals still agree: what they contribute cancels.`
+                  : 'Your path has crossed a singularity, and the integral jumped by a fixed amount. It will not change again until you cross another, or go back.'}
         </DemoCallout>
         <PortraitKey />
         <div className="flex flex-wrap gap-2">

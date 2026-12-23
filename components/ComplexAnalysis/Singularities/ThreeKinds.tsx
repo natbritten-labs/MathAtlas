@@ -19,7 +19,7 @@ const PRESETS = [
   { label: '1/sin z', value: '1/sin(z)' },
   { label: '(eᶻ − 1)/(z(z − 1)³)', value: '(exp(z)-1)/(z*(z-1)^3)' },
 ];
-const NAMES = { removable: 'removable', pole: 'a pole', essential: 'essential', branch: 'a branch point' };
+const NAMES = { removable: 'removable', pole: 'a pole', essential: 'essential', branch: 'a branch point', crowded: 'not isolated' };
 
 /** log₁₀ of the largest and smallest |f| on the circle of radius r about z. */
 function extremes(f: Formula, z: Complex, r: number) {
@@ -90,7 +90,9 @@ export function ThreeKinds() {
                   ? `Both lines climb together, by ${s.order === 1 ? 'one power' : `${['', '', 'two', 'three', 'four', 'five'][s.order] ?? s.order} powers`} of ten for each tenfold shrinking. Every colour meets the point ${s.order === 1 ? 'once' : s.order === 2 ? 'twice' : `${s.order} times`}.`
                   : kind === 'essential'
                     ? 'One line climbs and the other falls or stays down. However small the circle, f takes huge and tiny values on it, and no order of pole describes that.'
-                    : 'Go round it and f does not return to its value, so it is not an isolated singularity, and none of the three words applies.'}
+                    : kind === 'crowded'
+                      ? 'Other singularities crowd towards it without end, so no circle round it is small enough to have it alone inside. It has no Laurent series and none of the three words applies.'
+                      : 'Go round it and f does not return to its value, so it is not an isolated singularity, and none of the three words applies.'}
             </>}
         </DemoCallout>
         <DemoNote>The kind is worked out from the function’s values on two small circles: which negative powers appear in its Laurent series, and whether more of them turn up as the circle shrinks.</DemoNote>

@@ -16,7 +16,7 @@ export function CubicsForcedThem() {
   const [q, setQ] = useState(4);
   const s = cardano(p, q);
   const casus = s.radicand < 0;
-  const real = s.pairs.map((r) => tidy(r.x)).filter((x) => Math.abs(x.im) < 1e-7);
+  const real = s.pairs.map((r) => tidy(r.x)).filter((x, k, all) => Math.abs(x.im) < 1e-7 && all.findIndex((y) => Math.abs(y.re - x.re) + Math.abs(y.im - x.im) < 1e-6) === k);
   const reach = Math.max(2.5, ...s.pairs.flatMap((r) => [Math.hypot(r.u.re, r.u.im), Math.hypot(r.x.re, r.x.im)])) * 1.25;
   const span = Math.max(3, Math.ceil(reach));
   const cubic = Array.from({ length: 161 }, (_, k) => {
@@ -71,9 +71,11 @@ export function CubicsForcedThem() {
         <DemoCallout tone={casus ? 'rose' : undefined}>
           {casus
             ? `The graph crosses zero three times, so there are three real solutions. Yet the rule asks for the square root of ${formatReal(s.radicand, 0)}. The two halves are mirror images, and their imaginary parts cancel. No rearrangement avoids this: the road to these real answers runs through the plane.`
-            : real.length === 1
+            : s.radicand > 0
               ? 'Here the number under the root is positive, and the first solution is reached with real numbers alone. The other two solutions are a mirror pair off the real line, which the graph cannot show.'
-              : 'The number under the root is exactly zero: two of the solutions have run together.'}
+              : p === 0 && q === 0
+                ? 'x³ = 0: all three solutions have run together at 0.'
+                : 'The number under the root is exactly zero: two of the solutions have run together.'}
         </DemoCallout>
         <LabeledSlider label="p" value={p} min={-12} max={20} onValueChange={setP} />
         <LabeledSlider label="q" value={q} min={-30} max={30} onValueChange={setQ} />

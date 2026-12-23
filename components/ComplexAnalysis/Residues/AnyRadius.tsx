@@ -74,7 +74,7 @@ export function AnyRadius() {
         <PortraitKey />
         <div className="grid grid-cols-2 gap-3">
           <DemoStat value={onOne || !isFinite2(here) ? '–' : formatComplex(tidyZero(here, 1e-6), 5)} label="integral ÷ 2πi on this circle" />
-          <DemoStat value={s ? formatComplex(tidyZero(s.residue, 1e-6), 5) : 'none'} label={s ? `residue at ${formatComplex(tidyZero(a, 1e-6))}${s.kind === 'pole' ? `, a ${word(s.order)} pole` : ', essential'}` : 'no singularity found'} />
+          <DemoStat value={s ? formatComplex(tidyZero(s.residue, 1e-6), 5) : 'none'} label={s ? `residue at ${formatComplex(tidyZero(a, 1e-6))}${s.kind === 'pole' ? `, a ${word(s.order)} pole` : s.kind === 'crowded' ? ', where others crowd in' : s.kind === 'branch' ? ', a branch point' : ', essential'}` : 'no singularity found'} />
         </div>
         <DemoCallout tone={onOne ? 'rose' : undefined}>
           {!s

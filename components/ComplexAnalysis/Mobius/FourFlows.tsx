@@ -25,7 +25,21 @@ export function FourFlows() {
   const [t, setT] = useState(0);
   const [running, setRunning] = useState(false);
   const box = useRef<HTMLDivElement>(null);
-  useLoop(box, running, (dt) => setT((v) => (v + 0.5 * dt) % 1000));
+  // “Apply it once” flows to the next whole number of applications and stops there.
+  const until = useRef(Infinity);
+  // By then all but the neighbourhood of p has arrived at q, and the picture is one flat colour.
+  const spent = mode === 'elliptic' || mode === 'parabolic' || stretch === 0 ? Infinity : 7 / stretch;
+  useLoop(box, running, (dt) => {
+    const next = Math.min(t + 0.5 * dt, until.current, Math.max(t, spent));
+    setT(next);
+    if (next >= Math.min(until.current, spent)) setRunning(false);
+  });
+  const go = (to: number) => {
+    const from = t >= spent ? 0 : t;
+    setT(from);
+    until.current = to === Infinity ? to : Math.floor(from + 1e-9) + to;
+    setRunning(true);
+  };
 
   const theta = (turn * Math.PI) / 180;
   const together = Math.hypot(p.re - q.re, p.im - q.im) < 0.02;
@@ -89,11 +103,8 @@ export function FourFlows() {
         <LabeledSlider label={single ? 'size of the push' : 'stretch, log |λ|'} value={stretch} min={0} max={1.2} step={0.05} displayValue={formatReal(stretch)} onValueChange={setStretch} />
         <LabeledSlider label={single ? 'direction of the push' : 'turn, arg λ'} value={turn} min={-180} max={180} step={5} displayValue={`${turn}°`} onValueChange={setTurn} />
         <div className="flex flex-wrap gap-2">
-          <ActionButton primary onClick={() => setRunning(!running)}>{running ? 'Stop' : 'Let it flow'}</ActionButton>
-          <ActionButton onClick={() => {
-            setRunning(false);
-            setT(Math.floor(t + 1e-9) + 1);
-          }}>Apply it once</ActionButton>
+          <ActionButton primary onClick={() => (running ? setRunning(false) : go(Infinity))}>{running ? 'Stop' : 'Let it flow'}</ActionButton>
+          <ActionButton onClick={() => go(1)}>Apply it once</ActionButton>
         </div>
         <Legend items={[[INK.white, 'points one application apart'], ['#475569', 'the curves they move along']]} />
         <div className="grid grid-cols-3 gap-3">

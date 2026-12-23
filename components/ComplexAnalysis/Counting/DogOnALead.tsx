@@ -2,7 +2,7 @@
 
 import React, { useMemo, useRef, useState } from 'react';
 import { abs, add, cx, formatReal, isFinite2, polar, TAU } from '@/lib/complex/arithmetic';
-import { hasCuts } from '@/lib/complex/bookkeeping';
+import { hasCuts, singularitiesOf } from '@/lib/complex/bookkeeping';
 import { circle, findSpecialPoints, turnsAlong } from '@/lib/complex/find';
 import { tryFormula, type Formula } from '@/lib/complex/formula';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoStat, FormulaInput, LabeledSlider, Legend, PortraitKey, useFormula, useLoop } from '../shared/kit';
@@ -27,8 +27,7 @@ const G_PRESETS = [
 const entire = (f: Formula) => {
   if (!f.analytic) return 'Both functions have to be analytic, so no conj, Re, Im, arg or |z|';
   if (hasCuts(f)) return 'This formula has a branch cut. Use one without log, roots or inverse functions';
-  const box = { left: -3, right: 3, bottom: -3, top: 3 };
-  if (findSpecialPoints(f, box, { cells: 20 }).some((p) => p.order < 0)) return 'This formula has a pole in the picture. The theorem here is for functions without poles inside the circle';
+  if (singularitiesOf(f, 3).some((s) => s.kind !== 'removable')) return 'This formula has a singularity in the picture. The theorem here is for functions analytic on and inside the circle';
   return null;
 };
 

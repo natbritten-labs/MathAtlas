@@ -23,10 +23,15 @@ const KEEP = 1500;
 
 interface Walk {
   z: Complex;
+  /** Where it began: `path` forgets its oldest points on a long walk. */
+  start: { z: Complex; value: Complex };
   path: Complex[];
   values: Complex[];
 }
-const begin = (follower: Follower, z: Complex): Walk => ({ z, path: [z], values: [follower.moveTo(z)] });
+const begin = (follower: Follower, z: Complex): Walk => {
+  const value = follower.moveTo(z);
+  return { z, start: { z, value }, path: [z], values: [value] };
+};
 
 export function WalkRoundABranchPoint() {
   const [f, setF] = useFormula('sqrt(z)');
@@ -49,7 +54,7 @@ export function WalkRoundABranchPoint() {
     const values = steps.map((z) => g.moveTo(z));
     here.current = to;
     if (!isFinite2(values[values.length - 1] ?? cx(0))) return restart(f, abs(to) < 1e-6 ? START : to);
-    setWalk((w) => ({ z: to, path: [...w.path, ...steps].slice(-KEEP), values: [...w.values, ...values].slice(-KEEP) }));
+    setWalk((w) => ({ ...w, z: to, path: [...w.path, ...steps].slice(-KEEP), values: [...w.values, ...values].slice(-KEEP) }));
   };
 
   const left = useRef(0);
@@ -61,13 +66,13 @@ export function WalkRoundABranchPoint() {
     if (left.current <= 0) setRunning(false);
   });
 
-  const { z, path, values } = walk;
+  const { z, start, path, values } = walk;
   const value = values[values.length - 1];
   const principal = f.at(z.re, z.im);
   const gap = isFinite2(value) && isFinite2(principal) ? abs(sub(value, principal)) : 0;
   const changed = gap > 1e-6;
   const reach = Math.max(1.6, Math.min(40, 1.15 * Math.max(...values.map((v) => (isFinite2(v) ? abs(v) : 0)))));
-  const back = path.length > 60 && abs(sub(z, path[0])) < 0.12;
+  const back = path.length > 60 && abs(sub(z, start.z)) < 0.12;
 
   return (
     <DemoFrame>
@@ -83,7 +88,7 @@ export function WalkRoundABranchPoint() {
           } }]}
           overlay={(pen) => {
             pen.line(path, INK.white, { width: 2.5, halo: true });
-            pen.dot(path[0], INK.white, 4);
+            pen.dot(start.z, INK.white, 4);
           }}
         />
         <Plane
@@ -92,7 +97,7 @@ export function WalkRoundABranchPoint() {
           caption="The value you carry, w"
           overlay={(pen) => {
             pen.line(values, INK.output, { width: 2 });
-            pen.dot(values[0], INK.white, 4);
+            pen.dot(start.value, INK.white, 4);
             if (changed) pen.dot(principal, INK.other, 5);
             pen.arrow(cx(0), value, INK.output, 2.5);
             pen.text(value, 'w', INK.output);

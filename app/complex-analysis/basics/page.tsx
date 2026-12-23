@@ -67,7 +67,7 @@ export default function BasicsPage() {
           </p>
           <Formula>u³, v³ = q/2 ± √((q/2)² − (p/3)³)</Formula>
           <p>
-            For x³ = 15x + 4 the root is √−121. Rafael Bombelli saw what to do with it in his <em>Algebra</em> of 1572. He laid down rules for calculating with √−1, guessed that the cube root of 2 + 11i has the form 2 + bi, and found b = 1. The two halves are 2 + i and 2 − i, and their sum is 4.
+            For x³ = 15x + 4 the root is √−121. Rafael Bombelli saw what to do with it in his <em>Algebra</em> of 1572. He laid down rules for calculating with √−1, looked for a cube root of 2 + 11i that is itself of the form a + bi, and found 2 + i. The two halves are 2 + i and 2 − i, and their sum is 4.
           </p>
           <p>
             When a cubic with rational coefficients has three real irrational solutions and none rational, no formula built from real roots alone can express them. That was proved in the nineteenth century, and the case is still called the <em>casus irreducibilis</em>.

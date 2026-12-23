@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo } from 'react';
-import { cx, formatComplex, scale } from '@/lib/complex/arithmetic';
+import { cx, formatComplex, isFinite2, scale } from '@/lib/complex/arithmetic';
 import { balance, singularitiesOf } from '@/lib/complex/bookkeeping';
 import { integratePath } from '@/lib/complex/contour';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, ellipsePath, FormulaInput, Legend, PortraitKey, tidyZero, TwoSides, useFormula, useLoopPath } from '../shared/kit';
@@ -31,7 +31,8 @@ export function LoopBooks() {
   const integral = useMemo(() => integratePath(f.at, loop, { closed: true }), [f, loop]);
   const real = books.entries.filter((e) => e.kind !== 'removable');
   const inside = real.filter((e) => e.winding !== 0);
-  const ok = !books.touches && integral.ok;
+  const unknown = inside.find((e) => !isFinite2(e.residue));
+  const ok = !books.touches && integral.ok && !unknown;
   const strange = inside.find((e) => Math.abs(e.winding) > 1 || e.winding < 0);
   const silent = inside.length > 0 && inside.every((e) => Math.hypot(e.residue.re, e.residue.im) < 1e-9);
   return (
@@ -84,7 +85,9 @@ export function LoopBooks() {
         )}
         <TwoSides left={ok ? integral.value : null} right={ok ? books.total : null} leftLabel="∮ f(z) dz, added up along the loop" rightLabel="2πi × the sum in the last column" />
         <DemoCallout tone={ok ? undefined : 'rose'}>
-          {!ok
+          {unknown && !books.touches
+            ? `The residue at ${formatComplex(tidyZero(unknown.z, 1e-6))} could not be measured: other singularities crowd round that point. Go round something else.`
+            : !ok
             ? 'The loop runs into a singularity, so the integral has no value. Move it a little.'
             : !inside.length
               ? 'Nothing inside, and the integral is 0. That is Cauchy’s theorem.'

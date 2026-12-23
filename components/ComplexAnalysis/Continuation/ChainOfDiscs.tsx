@@ -85,6 +85,7 @@ export function ChainOfDiscs() {
         </div>
         <LabeledSlider label="how far along" value={shown} min={1} max={100} displayValue={`${count} of ${chain.discs.length}`} onValueChange={setShown} />
         <Legend items={[[INK.path, 'the path'], [INK.white, 'discs where each series converges'], ['#94a3b8', 'centres, in the colour of the value carried there']]} />
+        <DemoNote>What is drawn: each disc’s series is computed from the formula at its centre, on the branch reached by continuity, and then compared with its neighbour where the two overlap. In theory the first series determines all the others. In practice a computer keeps finitely many terms of it, and if each series is made only from the one before, those terms are used up within three or four discs.</DemoNote>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <DemoStat value={first?.coefficients[0] ? formatComplex(tidyZero(first.coefficients[0], 1e-6), 3) : '–'} label="value at the start" />
           <DemoStat value={value ? formatComplex(tidyZero(value, 1e-6), 3) : '–'} label="value carried to the last centre" />
@@ -102,7 +103,6 @@ export function ChainOfDiscs() {
               ? 'The value carried along the path is the one the formula gives. Try a path that goes round a branch point.'
               : 'The chain has arrived on another branch. Each neighbour agrees with the next, and still the last value is not the formula’s. The picture underneath jumps where the path crossed the cut. The chain did not.'}
         </DemoCallout>
-        <DemoNote>In principle each series is worked out from the one before it. Doing that in ordinary arithmetic loses digits at every step, so here each is computed afresh from the formula, on the branch reached by continuity, and compared with its neighbour where the two discs overlap.</DemoNote>
         <PortraitKey />
       </DemoControls>
     </DemoFrame>

@@ -44,7 +44,7 @@ export default function ApplicationsPage() {
         minHeight={880}
       >
         <Prose>
-          The lift coefficient is the lift on each metre of wing divided by ½ρU² times the chord, the distance from front edge to back. Up to about 10° the theory is close, though always a little high. It gives no drag at all, and it knows nothing of the stall.
+          The lift coefficient is the lift on each metre of wing divided by ½ρU² times the chord, the distance from front edge to back. Up to about 10° the theory follows the measurements but runs roughly a tenth too high, mostly because it leaves out the thin layer of air that friction slows down. It gives no drag at all, and it knows nothing of the stall.
         </Prose>
         <DeepDive title="What ideal flow leaves out" accentColor="orange">
           <p>
