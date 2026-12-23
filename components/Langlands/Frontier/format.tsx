@@ -40,7 +40,7 @@ export function PolynomialInT({ coefficients }: { coefficients: readonly number[
 
 /**
  * How a status is drawn, the same in the map and on the timeline: proved is
- * solid emerald, a proof in preprints is an emerald outline, partial is
+ * solid emerald, a proof not yet refereed is an emerald outline, partial is
  * violet, open is a dashed slate outline.
  */
 export const STATUS_INK: Record<TimelineStatus, { stroke: string; fill: string; dash?: string; text: string }> = {
@@ -53,7 +53,7 @@ export const STATUS_INK: Record<TimelineStatus, { stroke: string; fill: string; 
 
 export const STATUS_SHORT: Record<Status, string> = {
   proved: 'Proved',
-  preprint: 'Preprint',
+  preprint: 'Not yet refereed',
   partial: 'Partial',
   open: 'Open',
 };

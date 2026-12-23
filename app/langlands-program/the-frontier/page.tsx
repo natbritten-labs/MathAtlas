@@ -21,7 +21,7 @@ export default function TheFrontierPage() {
         <p>
           The Langlands program is not a theorem waiting for a proof. It is a map: some regions surveyed in detail,
           some reached only in the last few years, and large parts still blank. This lesson is the map as it stood in
-          November 2026, with a source for every claim, and one computation at its edge.
+          late 2026, with a source for every claim, and one computation at its edge.
         </p>
       </PageHeader>
 
@@ -51,10 +51,13 @@ export default function TheFrontierPage() {
           </p>
           <p>
             The map uses four grades of status, and the difference between them matters. Proved means the proof is
-            published or accepted. A proof in preprints is complete according to its authors and widely believed, but
-            its listing shows no journal yet: here that is the five-paper proof of geometric Langlands by Gaitsgory,
+            published or accepted. A proof not yet refereed is complete according to its authors, but no journal has
+            accepted it yet. Among papers that is the five-paper proof of geometric Langlands by Gaitsgory,
             Raskin and seven co-authors (2024), and the modularity theorem for abelian surfaces of Boxer, Calegari, Gee
-            and Pilloni (2025). Partial covers special cases, one direction of a correspondence, or a result that still
+            and Pilloni (2025). Three more boxes rest on proofs written in Lean, where a computer checks every step: the
+            Riemann hypothesis, the Artin conjecture and the Birch and Swinnerton-Dyer conjecture, all from November and
+            December 2026. Independent checks agree that Lean accepts them, and people have still to read and referee the
+            arguments. Partial covers special cases, one direction of a correspondence, or a result that still
             waits on an input. Arthur’s classification for symplectic and orthogonal groups is in that last position:
             a 2024 paper by Atobe, Gan, Ichino, Kaletha, Mínguez and Shin supplied the local arguments the 2013 book
             had deferred, and states that the classification is now conditional only on the twisted weighted
@@ -191,9 +194,9 @@ export default function TheFrontierPage() {
           <p>
             The timeline’s prizes are those most directly tied to the program: Fields Medals to Drinfeld (1990),
             Laurent Lafforgue (2002), Ngô (2010) and Scholze (2018), and Abel Prizes to Wiles (2016) and Langlands
-            (2018). The most recent entries are a 2025 Breakthrough Prize for the geometric proof and a 2026 preprint
+            (2018). The most recent entries are a 2025 Breakthrough Prize for the geometric proof, a 2026 preprint
             of Hansen and Mann that sets out a programme, not yet a proof, for the categorical form of the local
-            correspondence.
+            correspondence, and the Lean proofs of December 2026.
           </p>
         </DeepDive>
       </section>
@@ -203,6 +206,7 @@ export default function TheFrontierPage() {
           <li>The Langlands program is a family of conjectures, sorted by group, field and setting, not one statement.</li>
           <li>Over function fields and Riemann surfaces much is proved; over number fields the proved region is narrow.</li>
           <li>Genus 2 curves have 4 × 4 Euler factors, and their modularity was claimed for a positive proportion in a 2025 preprint by Boxer, Calegari, Gee and Pilloni.</li>
+          <li>The Artin conjecture and Birch and Swinnerton-Dyer have Lean proofs from December 2026, checked by computer and not yet refereed.</li>
           <li>Functoriality and reciprocity in general, and the Ramanujan and Selberg conjectures, remain open.</li>
         </ul>
       </SummaryCard>

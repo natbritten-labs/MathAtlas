@@ -500,7 +500,7 @@ export function SixtyYears() {
           Lanes are settings: number fields, local fields at a single prime, function fields of curves over finite
           fields, and geometry on Riemann surfaces. Circles are theorems, diamonds conjectures, squares ideas and
           letters, triangles programmes, and amber stars prizes. Colour is today’s status of the statement, as on the
-          map: solid emerald proved, hollow emerald proved in preprints, violet partial. The violet line is the year
+          map: solid emerald proved, hollow emerald proved, not yet refereed, violet partial. The violet line is the year
           in hand, and the small grid is the map above with a cell lit once its statement reached its present status.
           In the view from 1800 the years before 1940 are squeezed into the strip left of the zigzag. Each entry
           sits at the year its text names, which for recent work is often the year a preprint was posted, not

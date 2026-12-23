@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { LanglandsPageLayout } from '@/components/Langlands/LanglandsPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
@@ -111,8 +112,9 @@ export default function LFunctionsPage() {
           </p>
           <p>
             The generalised Riemann hypothesis predicts that every non-trivial zero of every such L-function lies on
-            its critical line. For the Riemann zeta function it was proved in November 2026; for these L-functions,
-            and in general, it is open. What the demo
+            its critical line. For the Riemann zeta function it was proved in November 2026. For elliptic curves over Q it
+            has a Lean proof, released by OpenAI in December 2026 along with one for the Birch and Swinnerton-Dyer conjecture: a
+            computer has checked every step, and mathematicians have not yet refereed it. In general it is open. What the demo
             shows is numerical: a sign change of the real function Z(t) locates a zero <em>on</em> the line, up to
             height 18 for six curves. It does not prove that there are no zeros off the line.
           </p>
@@ -149,10 +151,16 @@ export default function LFunctionsPage() {
             expected modulo each prime. The convergence is slow, which is why the fitted slopes only hover near whole numbers.
           </p>
           <p>
-            The conjecture is one of the seven Clay Millennium Prize Problems, announced in 2000. What is proved: if
+            The conjecture is one of the seven Clay Millennium Prize Problems, announced in 2000. What is proved in the published literature: if
             L(E, 1) ≠ 0 then the rank is 0, and if L(E, s) has a simple zero at s = 1 then the rank is 1. This is the
-            work of Gross and Zagier (1986) together with Kolyvagin (1989), and both rely on modularity. When the
-            order of vanishing is 2 or more, nothing general is known.
+            work of Gross and Zagier (1986) together with Kolyvagin (1989), and both rely on modularity. For higher orders
+            of vanishing no general result has been published. In December 2026 OpenAI released a Lean proof that the rank
+            equals the order of vanishing for every elliptic curve over Q. It passed an independent check and is not yet refereed;
+            see{' '}
+            <Link href="/birch-swinnerton-dyer/where-it-stands" className="underline underline-offset-2">
+              Where It Stands
+            </Link>
+            .
           </p>
           <p>
             The curve 5077a has a place in history. Gross and Zagier’s proof that its L-function vanishes to order 3
@@ -168,8 +176,8 @@ export default function LFunctionsPage() {
         <ul className="space-y-2 text-sm">
           <li>An L-function is a sum over whole numbers and a product over primes at once; the factor at p is built from Frobenius.</li>
           <li>Completed with a gamma factor, it has a mirror symmetry: s ↔ 2 − s for an elliptic curve, where it is known only through modularity.</li>
-          <li>Its zeros are predicted to lie on the critical line: checked numerically here, proved for no L-function.</li>
-          <li>Birch and Swinnerton-Dyer: the order of vanishing at the centre should equal the rank; proved for orders 0 and 1.</li>
+          <li>Its zeros are predicted to lie on the critical line: checked numerically here, and for elliptic curves over Q proved in Lean in December 2026, not yet refereed.</li>
+          <li>Birch and Swinnerton-Dyer: the order of vanishing at the centre should equal the rank. Orders 0 and 1 are published theorems; the rest has a Lean proof, not yet refereed.</li>
         </ul>
       </SummaryCard>
     </LanglandsPageLayout>
