@@ -160,7 +160,7 @@ function WieferichCallout({ base, view }: { base: number; view: View }) {
     return (
       <DemoCallout tone={has(1093) ? 'emerald' : undefined}>
         {has(3511)
-          ? 'Both known base-2 Wieferich primes, 1093 (Meissner, 1913) and 3511 (Beeger, 1922), have turned up. Distributed searches far beyond this range have found no third one, yet nobody can prove that infinitely many primes are not Wieferich primes.'
+          ? 'Both known base-2 Wieferich primes, 1093 (Meissner, 1913) and 3511 (Beeger, 1922), have turned up. Distributed searches far beyond this range have found no third one, yet without abc nobody can prove that infinitely many primes are not Wieferich primes.'
           : has(1093)
             ? '1093 found: 2^1092 leaves remainder 1 on division by 1093², not just by 1093. Waldemar Meissner found it in 1913. Keep going for the second one.'
             : `No Wieferich prime below ${view.reachedP} yet. The first is 1093.`}{' '}

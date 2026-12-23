@@ -22,8 +22,8 @@ export default function WieferichPage() {
       <PageHeader title="Wieferich and Other Consequences" theme="violet">
         <p>
           Fermat’s little theorem says 2<sup>p−1</sup> leaves remainder 1 on division by any odd prime p. Sometimes it leaves remainder 1 on division by p² as well.
-          Arthur Wieferich showed in 1909 that such primes are tied to Fermat’s Last Theorem, and only two are known: 1093 and 3511. Nobody can prove that the rest,
-          the primes that are not Wieferich primes, are infinite in number. Joseph Silverman proved in 1988 that the abc conjecture would settle it, and this lesson
+          Arthur Wieferich showed in 1909 that such primes are tied to Fermat’s Last Theorem, and only two are known: 1093 and 3511. Without abc, nobody can prove that the rest,
+          the primes that are not Wieferich primes, are infinite in number. Joseph Silverman proved in 1988 that the abc conjecture settles it, and this lesson
           follows his argument along with two other consequences: squarefree values of polynomials and, in a deep dive, Mordell’s conjecture.
         </p>
       </PageHeader>
@@ -116,7 +116,7 @@ export default function WieferichPage() {
         <ul className="space-y-2 text-sm">
           <li>Only two base-2 Wieferich primes are known, 1093 and 3511; a random-model heuristic predicts infinitely many, growing like log log N.</li>
           <li>Every prime dividing 2ⁿ − 1 exactly once is not a Wieferich prime, and abc forces such primes to make up almost all of 2ⁿ − 1.</li>
-          <li>So abc implies infinitely many non-Wieferich primes in every base (Silverman, 1988), which is still unproved.</li>
+          <li>So abc implies infinitely many non-Wieferich primes in every base (Silverman, 1988), which has no other proof.</li>
           <li>abc also gives squarefree values of polynomials in every degree (Granville, 1998), Erdős–Woods with finitely many exceptions (Langevin, 1993), and Mordell’s conjecture, effectively if abc is effective (Elkies, 1991).</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">

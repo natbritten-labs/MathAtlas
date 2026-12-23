@@ -4,7 +4,7 @@
  * - Catalan (1844): 8 and 9 are the only consecutive perfect powers. Proved by Preda Mihăilescu
  *   (2002, published 2004).
  * - Pillai (1931): for each k ≥ 1, x^p − y^q = k has only finitely many solutions (p, q ≥ 2).
- *   Open for every k ≥ 2; it follows from abc.
+ *   No proof is known without abc for any k ≥ 2; it follows from abc.
  * - Hall (1971): x³ − y² ≠ 0 forces |x³ − y²| ≫ x^(1/2 − ε) (the weak form, as now stated). It
  *   follows from abc; Hall's original version without the ε is believed false.
  * - Erdős (1976): no three consecutive powerful numbers. abc implies there are only finitely many.
