@@ -1,0 +1,11 @@
+Fermat had a favourite weapon, and he gave it a name: infinite descent. It works like this. Suppose every solution to a puzzle, in positive whole numbers, led you to a smaller solution. Then that one would lead to a smaller one still, and so on, for ever. But you cannot keep going down in the positive whole numbers. You hit one. So there was never a solution at all.
+
+He used it on fourth powers. In the first demo you stand at the top of a tower, with three enormous numbers that almost solve the equation. Press step down. The demo takes a few square roots, and out comes a smaller triple of exactly the same shape. Watch the green bar shrink. The number of digits falls by a factor of about four each time.
+
+At the bottom, the bar turns red. Everything about those last numbers is right except one thing: the sum of the two fourth powers is not a perfect square. That single flaw spoiled every rung above it. If it had been a square, there would be another step, and another, without end.
+
+The second demo is closer to what Fermat actually wrote. Take a right-angled triangle with whole number sides. Can its area be a perfect square? The area is always a product of four numbers that share no factors, so all four would have to be squares. Amber cells get three out of four. Nobody will ever find a fourth, because such a triangle would contain a smaller one with the same property.
+
+This is the only complete proof in number theory that Fermat left us. His son printed it with the margin notes.
+
+And descent is not only good for saying no. In the last demo, type a prime that is one more than a multiple of four. The descent shrinks and shrinks, and it lands somewhere useful, on two squares that add up to your prime.

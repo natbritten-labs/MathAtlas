@@ -1,0 +1,11 @@
+Let us turn Fermat's equation into a picture. Divide everything by z to the n, and it says that two fractions, each raised to the power n, add up to one. That is a curve. A solution in whole numbers is a point on the curve where both coordinates are fractions. We call that a rational point.
+
+For squares the curve is a circle, and there is a beautiful way to find every rational point on it. Stand at the far left. Draw a line with any fraction for its slope. It hits the circle at one other place, marked in yellow, and that place always has rational coordinates. Every point gives you a right-angled triangle with whole number sides. Turn on the amber dots and watch them fill the circle.
+
+In the second demo, move the exponent from two to three. The curve hardly changes shape. But the amber dots are gone, all of them, except the two ends. The curve slips between every fraction you try. Fermat's Last Theorem says that it slips between all of them.
+
+What makes the difference? The answer is a number called the genus. It counts the holes in a surface that belongs to the curve. The circle has none. The cubic has one, and then things are delicate. In the third demo, start on the curve where two cubes add to nine. Follow the yellow tangent, and it leads to a new rational point, and from there to another, with numbers that grow at a frightening rate. That curve has infinitely many.
+
+With two holes or more, Gerd Faltings proved in nineteen eighty-three that there can only be finitely many. Every exponent from four upwards has at least three holes.
+
+So for each exponent there are finitely many solutions at most. It was a magnificent theorem, and it stopped just short. Finitely many might still be five. To get from finite to none, somebody had to find an entirely different road.

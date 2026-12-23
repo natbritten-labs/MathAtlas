@@ -86,6 +86,7 @@ export default function FermatFromAbcPage() {
           <p>
             All ten known solutions use the exponent 2. Beal’s conjecture says there are none with p, q, r all at least 3 and coprime x, y, z;
             Andrew Beal’s prize for a proof or counterexample, held by the American Mathematical Society, stands at one million dollars.
+            In December 2026 OpenAI released a Lean proof of Beal’s conjecture; it passed an independent check and is not yet refereed.
             Catalan’s equation x<sup>p</sup> − y<sup>q</sup> = 1 is the case with 1 on one side, and Mihăilescu’s theorem says its only solution
             is 3² − 2³ = 1; see{' '}
             <ModuleLink href="/abc-conjecture/powers-side-by-side">
@@ -141,7 +142,7 @@ export default function FermatFromAbcPage() {
           <ModuleLink href="/langlands-program/modularity">
             Langlands Program
           </ModuleLink>{' '}
-          module for how Fermat’s Last Theorem was actually proved.
+          and <ModuleLink href="/fermats-last-theorem">Fermat’s Last Theorem</ModuleLink> modules for how the theorem was actually proved.
         </p>
       </SummaryCard>
     </AbcConjecturePageLayout>

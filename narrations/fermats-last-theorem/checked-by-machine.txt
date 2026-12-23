@@ -1,0 +1,11 @@
+How do you know that a proof is right? Usually, because people have read it. For Fermat's Last Theorem, that was a problem from the start. A German doctor, Paul Wolfskehl, left a fortune for a proof, and the prize was announced in nineteen hundred and eight. In the first year, six hundred and twenty-one attempts arrived. Every one was wrong, and somebody had to find out where.
+
+A computer can do that part, if the proof leaves nothing out. The first demo is a small proof checker. It reads one line at a time. If a rule allows the line, you see what it establishes, in green. If not, it stops, in red, and says why. Load the example with a skipped step, and look at the line it objects to. Then look at the one with a gap. There is a word for a step that you promise to prove later. The word is sorry.
+
+A checker has a blind spot, though. It knows that the proof proves the statement. It doesn't know whether the statement is what you meant. In the second demo, change positive whole numbers to all integers. Now zero is allowed, and the theorem is false.
+
+Andrew Wiles's proof was published in nineteen ninety-five, and mathematicians have trusted it since. At Imperial College London, Kevin Buzzard has been leading a project to write a proof for the computer, in a language called Lean. In September of twenty twenty-six, the company Anthropic released a complete one, written by its AI system. In December, a proof from OpenAI arrived by a different road, through Beal's conjecture. Andrew Sutherland, at M I T, checked both independently. Every check passed.
+
+The last demo shows what each of these routes depends on. Doubt something, and see what is left.
+
+And Fermat? He proved the case of fourth powers, and that proof is lovely. For the rest, he left one sentence in a margin. Almost certainly, there was no proof behind it. It took three hundred and fifty years to find one.

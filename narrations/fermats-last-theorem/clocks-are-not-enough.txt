@@ -1,0 +1,13 @@
+Here is a trick that settles many equations. Forget the numbers themselves, and keep only their remainders. If an equation cannot work with remainders, it cannot work at all.
+
+Let us try it on Fermat. The first demo is a clock with a prime number of hours. Pick x along the bottom and y up the side. A cell turns green when the sum of the two powers is another power, with no zeros involved. Set the exponent to three and the clock to seven hours. No green anywhere. So in any true solution with cubes, seven would have to divide one of the three numbers. That is real information, and it cost us almost nothing.
+
+Now move to larger clocks. Green appears, and it does not go away. Is that bad luck, or is it a law?
+
+It is a law, and its proof is a game. It is the second demo. Take the numbers from one to five and two colours. Try to colour them so that you never have two numbers and their sum all in the same colour. You can manage four numbers. The fifth always spoils it. With three colours you can get to thirteen, and fourteen is impossible. However many colours you have, there is a point where you must lose.
+
+Issai Schur saw what this means for Fermat. In the same demo, let the powers do the colouring. On a big enough clock they run out of room, and a sum appears in one colour. Divide it through, and it becomes a solution of Fermat's equation on that clock. So for every exponent, all large clocks have solutions.
+
+The last demo counts them. The green dots hug the dashed amber line, and the red dots, the clocks with nothing, stop early.
+
+So remainders will never prove Fermat right. Every clock, taken one at a time, says the equation looks fine. Whatever stops it must be hidden in how all the clocks fit together.

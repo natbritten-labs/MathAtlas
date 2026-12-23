@@ -2764,6 +2764,20 @@ export function AbcIcon({ className = '', size = 32 }: IconProps) {
   );
 }
 
+/** A page with a margin too small for the proof. */
+export function FermatIcon({ className = '', size = 32 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <rect x="4" y="3" width="24" height="26" rx="2" className="stroke-slate-400" strokeWidth="1.5" />
+      <path d="M 19 3 L 19 29" className="stroke-emerald-500" strokeWidth="1.2" opacity="0.7" />
+      <path d="M 7.5 8 L 15.5 8 M 7.5 12 L 15.5 12 M 7.5 16 L 15.5 16 M 7.5 20 L 15.5 20 M 7.5 24 L 13 24" className="stroke-slate-400" strokeWidth="1.3" strokeLinecap="round" opacity="0.55" />
+      <path d="M 21.5 9 L 25.5 14 M 25.5 9 L 21.5 14" className="stroke-emerald-400" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M 24.5 7 L 24.5 5.6 Q 25.7 4.8 26.4 5.8 L 26.4 7" className="stroke-emerald-300" strokeWidth="1" strokeLinecap="round" />
+      <path d="M 21.5 18.5 Q 23.5 17 25.5 18.5 M 21.5 21.5 Q 23.5 20 25.5 21.5 M 21.5 24.5 L 23.5 24" className="stroke-emerald-500" strokeWidth="1.2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 /** Twin Primes: two purple dots side by side on a number line of grey ticks */
 export function TwinPrimesIcon({ className = '', size = 32 }: IconProps) {
   return (
@@ -3266,6 +3280,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'cryptography': CryptographyIcon,
   'poincare-conjecture': PoincareIcon,
   'abc-conjecture': AbcIcon,
+  'fermats-last-theorem': FermatIcon,
   'twin-primes': TwinPrimesIcon,
   'diophantine-approximation': DiophantineIcon,
   'skolem-problem': SkolemIcon,

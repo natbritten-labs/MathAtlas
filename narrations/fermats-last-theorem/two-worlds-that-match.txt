@@ -1,0 +1,11 @@
+There are two things on this page, and they seem to have nothing to do with each other.
+
+The first is a cubic equation, an elliptic curve. Put it on a clock with a prime number of hours, and count the points that solve it. The green cells in the first demo are those points. You would expect about as many as the clock has hours, give or take a few. Write down the difference, prime after prime. That amber row is a kind of fingerprint of the curve. Look at it for a while. There is no pattern that anyone could guess.
+
+The second thing is a product. Take one minus q, squared. Multiply by one minus q squared, squared, and go on like that for ever, with every eleventh factor thrown in again. No curve, no counting, only multiplication. Press the button in the second demo and watch the coefficients settle from left to right. Then compare the amber coefficients, at the primes, with the row underneath. They are the point counts. All of them.
+
+Neither calculation knew about the other. This is what we mean when we say that the curve is modular. The product is a modular form, a function of a complex variable with so many symmetries that there are only a few of its kind at each level.
+
+You can try it blind. Type a cubic into the third demo. It counts points, and holds the numbers against eight different forms. Seven of them fail within a few primes, in red. One keeps agreeing, in green. And its level is exactly the conductor of your curve.
+
+In nineteen fifty-five, a young mathematician in Japan, Yutaka Taniyama, asked whether something like this might always happen. Goro Shimura made it precise, and André Weil made it testable. For decades it looked true and out of reach. It is a theorem now. And hidden inside it, though nobody suspected this at the time, was Fermat's Last Theorem.

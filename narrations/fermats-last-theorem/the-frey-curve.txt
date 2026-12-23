@@ -1,0 +1,11 @@
+How do you connect a question about powers with the world of elliptic curves? You suppose that the answer is yes, and you build something from it.
+
+Take any two numbers and their sum. Write down a cubic curve that crosses the axis at zero, at the first number, and at minus the second. That is a Frey curve, named after Gerhard Frey. In the first demo you can type the numbers yourself. Underneath, you see the primes where the curve goes bad. Each of them divides one of your two numbers, or their sum.
+
+Two quantities describe the damage. The conductor multiplies the bad primes once each, when things go well. The discriminant remembers how often they occur. Now imagine numbers that are fifth powers, or eleventh powers. The conductor does not notice. The discriminant becomes monstrous, and every exponent in it is a multiple of that power.
+
+That is what Kenneth Ribet used. If the curve is modular, it has a form with level equal to the conductor. Ribet proved that you may cross a prime off the level whenever its exponent is a multiple of p. In the second demo, start with a supposed solution of Fermat's equation. Choose whatever primes you like. They are all crossed out, every time. Only one prime survives, and it is two. With real sums, some amber primes stay.
+
+So there would have to be a modular form of level two. Is there one? The last demo answers that by gluing. The number of forms equals the number of holes in a surface. For level two there are just three pieces, and they close up into a sphere. No holes. No forms. The first hole appears at level eleven.
+
+That is the contradiction. A solution to Fermat's equation gives a curve, the curve gives a form, the form shrinks to level two, and there is nothing there. The argument was complete in nineteen eighty-six, apart from one word. If. If the curve is modular.

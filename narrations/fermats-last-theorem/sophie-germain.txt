@@ -1,0 +1,11 @@
+In eighteen nineteen, a mathematician in Paris wrote to Carl Friedrich Gauss with a plan to prove Fermat's Last Theorem. Her name was Sophie Germain. Fifteen years earlier she had written to him as Monsieur Le Blanc, because she doubted that a woman would be taken seriously.
+
+Her idea starts with a clock. Pick an exponent, say five. Then find a prime that is one more than a multiple of ten. Eleven will do. On a clock with eleven hours, raise every number to the fifth power. You land on only two hours apart from zero: one and ten. They are the green dots. She asks two questions. Are any two green dots next to each other? And is the number five, circled in yellow, one of them?
+
+If the answer to both is no, something remarkable follows. In any solution of Fermat's equation with that exponent, one of the three numbers must be divisible by twenty-five. So every solution in which five divides none of them is ruled out, by one small clock.
+
+Try other exponents. When a clock fails, a red arc joins the two neighbours. A failure says nothing against Fermat. You just move on to the next clock. The table in the second demo finds one that works for every prime shown, and nobody has ever found a prime for which it cannot be done. Nobody has proved that it always can, either.
+
+She wanted more. Every clock without neighbours gives a prime that must divide x, y or z. Find infinitely many such clocks for one exponent, and there can be no solution. In the last demo, green squares are the primes that must divide. Look along the row. They come quickly at first, and then they stop. For cubes there are only two, seven and thirteen.
+
+The plan could not work. For every exponent, the clocks without neighbours run out. But her theorem was the first general result on Fermat's problem, and for a long time the world knew it only from a footnote in someone else's paper.

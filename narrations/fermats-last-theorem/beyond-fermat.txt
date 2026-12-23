@@ -1,0 +1,11 @@
+Two cubes never add up to a cube. But three of them can. Three cubed, plus four cubed, plus five cubed, equals six cubed. Leonhard Euler saw a pattern here. Perhaps you always need at least as many terms as the exponent. Three cubes, four fourth powers, five fifth powers.
+
+It stood for almost two hundred years. In the first demo, a search looks for four fifth powers that add up to a fifth power. Up to one hundred, it finds nothing, and the bar stays red. Go a little further. At one hundred and forty-four, the bar turns green. Leon Lander and Thomas Parkin found this example with a computer, in nineteen sixty-six, and Euler's guess was finished. A pattern that holds for a long time is still only a pattern.
+
+There is another way to change Fermat's equation. Let the three exponents be different. Take one over p, one over q, one over r, and add them. The yellow mark in the second demo stands at one. If the total is above it, solutions come in endless families. If it is below, there are only finitely many, as long as the three numbers have no common factor. Henri Darmon and Andrew Granville proved that in nineteen ninety-five.
+
+That condition about common factors matters. In the last demo, you can build as many solutions as you like, with large exponents. Look at the three bases. They always share a factor. Andrew Beal asked whether that must be so, and put up a prize. If the answer is yes, then Fermat's Last Theorem follows in two lines, because in Fermat's equation you can always divide the common factors away.
+
+In December of twenty twenty-six, a proof of Beal's conjecture was released, written in a form that a computer can check. It has been checked again, independently. At the time of this recording, it has not been refereed.
+
+So try to break it. Type six numbers. The arithmetic is exact, and a near miss does not count.
