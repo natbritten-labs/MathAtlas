@@ -1,0 +1,11 @@
+Paris, the first of March, eighteen forty-seven. Gabriel Lamé tells the Academy of Sciences that Fermat's Last Theorem is proved. He has a lovely idea. Take a point on a circle, one p-th of the way round, and call it zeta. With zeta, the sum of two p-th powers splits into p separate factors.
+
+You can check that in the second demo. Multiply the factors one at a time. In between, the product is a messy combination of powers of zeta, shown as green and orange bars. Then the last factor goes in, all the bars but one vanish, and you are left with a whole number.
+
+Now, said Lamé, the factors have nothing in common, and together they make a perfect power. So each one must be a perfect power. Joseph Liouville asked the awkward question. That argument works for whole numbers because they break into primes in only one way. How do we know that these new numbers do the same?
+
+The first demo shows what can go wrong. Take whole numbers together with the square root of minus five. In that world, six is two times three. It is also one plus the root, times one minus the root. All four of those pieces are final. Nothing splits them further. The green line and the orange line are two honest factorisations of the same number.
+
+A few weeks later a letter arrived from Ernst Kummer. He had already published the answer, three years before. In the last demo, green marks the primes where Lamé's idea is safe, and it reaches as far as nineteen. At twenty-three the bars turn red, and they never turn green again.
+
+But Kummer had done more than find the flaw. When the factors he needed were missing, he invented them. He called them ideal numbers. They put unique factorisation back in order, they grew into one of the central ideas of modern algebra, and they gave him a way to save part of Lamé's proof.
