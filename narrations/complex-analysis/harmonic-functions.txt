@@ -1,0 +1,9 @@
+Hold the edge of a metal plate at fixed temperatures, and wait. The heat settles into a pattern. That pattern is the real part of an analytic function.
+
+The first demo draws two families of curves. On each blue line, the real part has one value. On each yellow line, the imaginary part does. Drag z, and read the angle where they cross. It is a right angle, wherever the derivative is not zero. If the blue lines are voltage, the yellow ones are the lines of the electric field.
+
+Functions like these are called harmonic, and they have a remarkable property. In the second demo, orange is hot, and blue is cold. Put a circle anywhere, and take the average temperature round it. It equals the temperature at the centre. So no point inside the plate can be hotter than everything around it, because it is the average of what is around it. The hottest place is always on the edge, and so is the coldest.
+
+In the last demo, you paint the edge. Choose a temperature, and slide the brush round. The colours inside are worked out from the edge alone. Then release the walkers. Each one starts at z, and wanders at random until it reaches the edge, and takes the temperature it finds there. Average over all of them, and you get the temperature at z. Send more walkers, and the average settles closer.
+
+The connection between heat and random walks was made by Shizuo Kakutani in nineteen forty-four. A walker has no idea what the plate looks like, and neither does the heat. Each point only ever looks at its neighbours.

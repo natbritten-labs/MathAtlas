@@ -101,7 +101,7 @@ export default function ComplexExponentialsPage() {
           <p>
             The real sine needs both a +ω and a −ω arrow. That is why the spectrum of a real signal, computed with complex exponentials, is symmetric, with
             a mirror image at negative frequencies; the two halves carry the same information. See{' '}
-            <ModuleLink href="/complex-analysis/basics">Complex Numbers Basics</ModuleLink> for the arithmetic of the plane.
+            <ModuleLink href="/complex-analysis/basics">Complex Analysis: Numbers That Turn</ModuleLink> for the arithmetic of the plane.
           </p>
         </DeepDive>
       </section>

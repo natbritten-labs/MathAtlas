@@ -1,0 +1,9 @@
+If you know an analytic function on a tiny disc, you know it, in principle, everywhere it can be followed.
+
+The first demo shows how. A power series describes the function inside one white disc. Step towards the edge, expand again, and a new disc reaches further. Go on like that along the yellow path. Take the square root, and go from right to left over the top. Then go underneath. Both chains end at the same point, and they arrive with opposite values. There is a branch point between the two paths, and that is the reason.
+
+Now a famous puzzle. What is the factorial of minus one half? Euler wrote the factorial as an integral, which works for any z to the right of the yellow line in the second demo. That is the gamma function. To go further left, use a simple rule. Gamma of z is gamma of z plus one, divided by z. Each use of the rule uncovers another strip. At zero, and at every negative whole number, you divide by zero, and there is a pole. There is no other analytic way to fill in the rest.
+
+The zeta function begins as a series that only works to the right of the blue line, in the third demo. Change every second sign, correct by a simple factor, and the new series works as far as the green line. The Riemann hypothesis, proved in November twenty twenty-six, is about the zeros in between, where the first series means nothing.
+
+And sometimes there is no way on. In the last demo, each power is double the one before. The pink points mark places where the function blows up. Cut the circle finer, and there are more. They are everywhere on it. No path gets out.

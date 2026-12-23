@@ -130,7 +130,7 @@ export default function EpicyclesPage() {
         <p className="mt-3 text-sm text-muted-foreground">
           See also: <Link href="/fourier/fourier-series" className={LINK}>Fourier Series</Link> for the real version with sines and cosines,{' '}
           <Link href="/fourier/the-dft-and-fft" className={LINK}>The DFT and the FFT</Link> for computing the circles quickly,{' '}
-          <ModuleLink href="/geometry/the-unit-circle">The Unit Circle</ModuleLink> and <ModuleLink href="/complex-analysis/basics">Complex Numbers Basics</ModuleLink>.
+          <ModuleLink href="/geometry/the-unit-circle">The Unit Circle</ModuleLink> and <ModuleLink href="/complex-analysis/basics">Complex Analysis: Numbers That Turn</ModuleLink>.
         </p>
       </SummaryCard>
     </FourierPageLayout>

@@ -1,0 +1,9 @@
+Finding the zeros of a function can be very hard. Counting them is easy.
+
+In the first demo, an orange point goes round the yellow loop on the left. On the right, a second orange point shows the value of the function. Watch it go round zero, and count its turns. That number is the number of zeros inside your loop, minus the number of poles. You have counted them without finding a single one, and without ever looking inside.
+
+The second demo is about a walk with a dog. You are the orange point, and you walk round a yellow lamp post. The dog is blue, and it is on a lead. If the lead is always shorter than your distance from the post, the dog cannot get round the other side. So it goes round exactly as many times as you do. Now read that as mathematics. You are the function f, the dog is f plus g, and the two have the same number of zeros inside the circle. This is Rouché's theorem. Change the radius until the lead is too long, and the promise lapses.
+
+The last demo comes from engineering. A controller watches the output of a machine, and corrects it. If it corrects too hard, too late, the machine shakes itself to pieces. In nineteen thirty-two, Harry Nyquist, at Bell Laboratories, showed how to tell in advance. Draw the blue curve, which you can measure, and see how often it goes round the point minus one. Raise the gain. As the curve swallows the pink point, the simulated output beside it starts to swing, and the swings grow.
+
+Then try the last of the four systems. It starts out unstable. Turn the gain up, and it settles. But turn the gain a long way down instead, and it settles as well.

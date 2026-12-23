@@ -1,0 +1,9 @@
+Suppose a function is analytic all round a point, but not at the point itself. How badly can things go wrong there? There are exactly three possibilities.
+
+In the first demo, walk round the point on the white circle, and note the largest and the smallest size of the function that you meet. The chart draws them as you shrink the circle, the largest in pink, and the smallest in blue. If both lines settle at the same height, the point is only a missing value. Fill it in, and it is gone. If both lines climb, the point is a pole, and the function goes to infinity from every side. In the third case the pink line shoots up, and the blue line plunges. That is an essential singularity.
+
+The second demo lets you zoom in. A pole looks the same at every scale. The colours simply go round. But now choose e to the power one over z. Zoom in, and there is more. Zoom again, and there is more still. The picture never settles down.
+
+Casorati and Weierstrass showed how wild this is. However close you stay to the point, the values of the function come as near as you like to any number you name. Then, in eighteen seventy-nine, Émile Picard went much further. The function actually takes every value, infinitely often, with one possible exception.
+
+The last demo lets you test that. Choose a value on the left. On the right, the white dots mark places where the function takes it, inside the yellow disc. Shrink the disc, and there are still more. For e to the power one over z, the one exception is zero, because the exponential is never zero.

@@ -1,15 +1,9 @@
-Welcome to Real-World Applications, where complex analysis solves problems that real analysis alone cannot touch.
+Air flowing past a round cylinder has a simple formula. Air flowing past a wing does not. But a conformal map can turn one into the other, and it carries the flow along.
 
-It all starts with one key fact: the real and imaginary parts of any analytic function automatically satisfy Laplace's equation. This means analytic functions are nature's language for any steady-state phenomenon — heat flow, fluid dynamics, electrostatics — anywhere Laplace's equation appears.
+In the first demo, the circle on the left becomes the wing on the right. Drag its centre, and shape the wing. Orange marks high pressure, and blue marks low pressure. The mathematics leaves one thing open, which is how much the air circulates round the wing. Choose no circulation, and there is no lift, and the air whips round the sharp edge at a speed without limit. Real air will not do that. It leaves the edge smoothly. That is an extra fact from physics, called Kutta's condition, and it fixes the circulation. Lift is the density of the air, times the wind speed, times the circulation.
 
-Let's start with fluid flow. For two-dimensional, incompressible, irrotational flow, we define a complex potential: Omega of z equals phi plus i psi. The real part phi is the velocity potential — its gradient gives the fluid velocity at each point. The imaginary part psi is the stream function — its level curves are the streamlines, the paths that fluid particles actually follow. Because Omega is analytic, the equipotential lines and streamlines are always perpendicular to each other.
+Is it true? The second demo has measurements from a wind tunnel, made at NASA and published in nineteen eighty-eight. The yellow points are the measured lift, and the blue line is the theory. At small angles, they are close. Past seventeen degrees, the yellow points fall. The wing has stalled, and the theory has no idea. It also says that the drag is zero.
 
-Electrostatics works the same way. In two dimensions, a charge is really a long straight wire seen end on, and its complex potential is q times the log of z minus the charge's position. The real part, with a minus sign, is the electric potential, and its level curves are the equipotentials. The imaginary part is constant along each electric field line. For several charges, you simply add their complex potentials.
+You can see that in the third demo. Draw any shape, and set the wind. The drag is always zero. This is d'Alembert's paradox. Ideal flow has no friction, and so it has no wake.
 
-In the electrostatics demo, drag the charges, add new ones, and change their size and sign. The green field lines leave positive charges and end on negative ones, twelve lines for every unit of charge, and the violet equipotentials cross them at right angles everywhere. Small yellow test charges drift along the field. If the total charge isn't zero, the leftover lines escape to infinity, and the readout counts them.
-
-This is why conformal mappings are so useful in practice. Need to solve Laplace's equation on a complicated region? Map it conformally to a simpler region, solve the problem there, and map back. The solution transforms correctly because analytic functions preserve the harmonic structure.
-
-Complex analysis reaches far beyond classical physics. In control theory, pole locations in the complex s-plane decide whether a system is stable, and signal processing leans on the residue theorem through the z-transform.
-
-Choose a flow pattern in the fluid demo, then rearrange the charges in the electrostatics demo, and watch the field lines and equipotentials respond in real time. You're seeing Laplace's equation solved through the machinery of complex analysis.
+The last demo moves to electricity. Two charged plates come to an end, and the field bulges out between them. At a thin edge it has no limit, which is where sparks begin. Bend the plates back along a line of equal voltage, and the danger goes. One function describes all of it.

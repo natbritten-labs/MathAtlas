@@ -56,6 +56,14 @@ const MODEL_ID = 'eleven_multilingual_v2';
 // files stay clean — only the TTS input is modified. Add new entries as you
 // discover mispronunciations.
 const PRONUNCIATIONS = [
+  // Complex Analysis names (checked against every narration: none of these patterns occurs in another module)
+  ['\\bRouché\\b', 'roo-SHAY'],
+  ['\\bCasorati\\b', 'kah-zoh-RAH-tee'],
+  ['\\bBombelli\\b', 'bom-BEL-ee'],
+  ['\\bÉmile Picard\\b', 'ay-MEEL pee-KAR'],
+  ['\\bPierre Alphonse Laurent\\b', 'pee-AIR al-FONSS loh-RAHN'],
+  ['\\bloxodromic\\b', 'lok-soh-DROM-ik'],
+  ['\\bd\'Alembert(?=\'s paradox\\. Ideal)', 'dah-lahm-BAIR'],
   // Fermat's Last Theorem names (checked against every narration: none of these words occurs in another module)
   ['\\bGermain\\b', 'zhair-MAN'],
   ['\\bMonsieur Le Blanc\\b', 'muh-SYUH luh BLAHN'],
