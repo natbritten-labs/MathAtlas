@@ -20,8 +20,10 @@ export function cardano(p: number, q: number): CubicSteps {
   // start from the larger one, so that p/(3u) never divides by nearly nothing
   if (abs(v3) > abs(u3)) [u3, v3] = [v3, u3];
   if (abs(u3) === 0) return { radicand, root, u3, v3, pairs: [{ u: ZERO, v: ZERO, x: ZERO }] };
+  // when u³ is real, begin with its real cube root, as Cardano did
+  const first = u3.im === 0 && u3.re < 0 ? Math.PI : arg(u3) / 3;
   const pairs = [0, 1, 2].map((k) => {
-    const u = polar(Math.cbrt(abs(u3)), (arg(u3) + TAU * k) / 3);
+    const u = polar(Math.cbrt(abs(u3)), first + (TAU * k) / 3);
     const v = div(cx(p / 3), u);
     return { u, v, x: add(u, v) };
   });

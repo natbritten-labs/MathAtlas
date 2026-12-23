@@ -81,7 +81,8 @@ export function integratePath(f: At, path: readonly Complex[], { closed = false,
     ok = ok && part.ok;
     if (evaluations > 200_000) return { value, error: Infinity, ok: false, evaluations };
   }
-  return { value, error, ok: ok && isFinite2(value), evaluations };
+  // Huge pieces that cancel can each look accurate while their sum is not.
+  return { value, error, ok: ok && isFinite2(value) && error <= 1e-4 * Math.max(1, abs(value)), evaluations };
 }
 
 /** How many times a closed polygon goes round p, anticlockwise positive; null when p is on it. */

@@ -75,6 +75,23 @@ describe('singularities', () => {
   ])('%s', (s, want) => expect(kinds(s)).toEqual(want));
 });
 
+describe('singularities that crowd or hide', () => {
+  const box = { left: -3, right: 3, bottom: -3, top: 3 };
+  const kinds = (s: string) => singularities(formula(s), box).sort((p, q) => abs(p.z) - abs(q.z)).map((p) => p.kind);
+
+  it('sees a pole right beside an essential singularity', () => {
+    expect(kinds('exp(1/z)/(z-0.01)')).toEqual(['essential', 'pole']);
+  });
+
+  it.each(['1/sin(1/z)', 'tan(1/z)', 'gamma(1/z)'])('%s: 0 is a limit of poles, so not isolated', (s) => expect(kinds(s)[0]).toBe('crowded'));
+
+  it('is not misled by a pole just outside the box', () => {
+    const [p] = singularities(formula('1/((z-2.3-2.3i)(z-3.1-0.9i))'), box);
+    expect([p.kind, p.order]).toEqual(['pole', 1]);
+    expect(abs(sub(mul(p.residue, cx(-0.8, 1.4)), cx(1)))).toBeLessThan(1e-9);
+  });
+});
+
 describe('contour integration', () => {
   it('integrates known functions along known paths', () => {
     close(integratePath(formula('z^2').at, [cx(0), cx(1, 1)]).value, scale(mul(cx(1, 1), mul(cx(1, 1), cx(1, 1))), 1 / 3), 1e-12);
@@ -89,6 +106,12 @@ describe('contour integration', () => {
     expect(integratePath(formula('1/z').at, [cx(-1), cx(1)]).ok).toBe(false);
     expect(integratePath(formula('1/z^2').at, [cx(-1, -1), cx(1, 1)]).ok).toBe(false);
     expect(integratePath(formula('1/(z-0.3)').at, [cx(0), cx(1)]).ok).toBe(false);
+  });
+
+  it('does not vouch for a sum of huge pieces that cancel', () => {
+    const near = [cx(-1, -0.02), cx(1, -0.02), cx(1, 1), cx(-1, 1)];
+    const r = integratePath(formula('exp(1/z)').at, near, { closed: true });
+    expect(r.ok && abs(sub(r.value, cx(0, TAU))) > 1e-3).toBe(false);
   });
 
   it('the residue theorem: both sides, computed apart, for random loops', () => {

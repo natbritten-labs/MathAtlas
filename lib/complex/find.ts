@@ -19,18 +19,21 @@ export interface SpecialPoint {
 }
 
 /** How far the phase of f turns, in radians, along a straight segment; NaN if f jumps or is undefined on it. */
-function phaseAlong(f: At, a: Complex, b: Complex, pa: number, pb: number, depth: number, split = 1): number {
+function phaseAlong(f: At, a: Complex, b: Complex, pa: number, pb: number, depth: number, split = 1, before = NaN, wasCalm = false): number {
   const m = cx((a.re + b.re) / 2, (a.im + b.im) / 2);
   const w = f(m.re, m.im);
   if (!isFinite2(w) || (w.re === 0 && w.im === 0)) return NaN;
   const pm = arg(w);
   const d1 = angleStep(pa, pm);
   const d2 = angleStep(pm, pb);
-  // `split` forces the first halvings, so that a whole turn between two samples cannot pass for none.
-  if (split === 0 && Math.abs(d1) < 0.9 && Math.abs(d2) < 0.9) return d1 + d2;
+  // Whole turns between two samples can pass for none. `split` forces the first halving; then two halvings
+  // in a row must look calm, in phase and in size, which near a zero of high order changes as violently.
+  const size = Math.log(abs(w));
+  const calm = Math.abs(d1) < 0.9 && Math.abs(d2) < 0.9;
+  if (split === 0 && calm && (wasCalm || Math.abs(d1) + Math.abs(d2) < 0.3) && !(Math.abs(size - before) > 0.5)) return d1 + d2;
   if (depth === 0) return NaN;
   const next = Math.max(0, split - 1);
-  return phaseAlong(f, a, m, pa, pm, depth - 1, next) + phaseAlong(f, m, b, pm, pb, depth - 1, next);
+  return phaseAlong(f, a, m, pa, pm, depth - 1, next, size, calm) + phaseAlong(f, m, b, pm, pb, depth - 1, next, size, calm);
 }
 
 /** The number of times f winds round 0 along a closed polygon, or null if it jumps or hits 0 or ∞ on the way. */
@@ -63,14 +66,18 @@ export interface Box {
 /** Zeros and poles of f in a box, nearest to its centre first, at most `limit` of them. */
 export function findSpecialPoints(f: Formula, box: Box, { cells = 40, limit = 60, at = f.at as At }: { cells?: number; limit?: number; at?: At } = {}): SpecialPoint[] {
   const d = derivative(f);
-  const w = box.right - box.left;
-  const h = box.top - box.bottom;
+  // Search a little beyond the box, so that a zero exactly on its edge is still inside some cell.
+  const beyond = 0.013 * Math.max(box.right - box.left, box.top - box.bottom);
+  const left = box.left - beyond;
+  const bottom = box.bottom - beyond;
+  const w = box.right + beyond - left;
+  const h = box.top + beyond - bottom;
   if (!(w > 0) || !(h > 0)) return [];
   const nx = w >= h ? cells : Math.max(4, Math.round((cells * w) / h));
   const ny = w >= h ? Math.max(4, Math.round((cells * h) / w)) : cells;
   // Grid lines at irrational offsets: zeros of typed formulas love round numbers, and a zero on an edge is invisible.
-  const xs = Array.from({ length: nx + 1 }, (_, i) => box.left + (w * (i + 0.0618 * Math.sin(3.7 * i + 1))) / nx);
-  const ys = Array.from({ length: ny + 1 }, (_, j) => box.bottom + (h * (j + 0.0618 * Math.cos(2.9 * j + 2))) / ny);
+  const xs = Array.from({ length: nx + 1 }, (_, i) => left + (w * (i + 0.0618 * Math.sin(3.7 * i + 1))) / nx);
+  const ys = Array.from({ length: ny + 1 }, (_, j) => bottom + (h * (j + 0.0618 * Math.cos(2.9 * j + 2))) / ny);
   const phase = new Float64Array((nx + 1) * (ny + 1));
   for (let j = 0; j <= ny; j++)
     for (let i = 0; i <= nx; i++) {
@@ -98,7 +105,8 @@ export function findSpecialPoints(f: Formula, box: Box, { cells = 40, limit = 60
   candidates.sort((p, q) => abs(sub(p.c, centre)) - abs(sub(q.c, centre)));
   for (const { c, n } of candidates.slice(0, 4 * limit)) {
     for (const p of refine(at, d, c, 1.2 * cell, n, 0)) {
-      if (p.z.re < box.left || p.z.re > box.right || p.z.im < box.bottom || p.z.im > box.top) continue;
+      const slack = 1e-6 * (w + h);
+      if (p.z.re < box.left - slack || p.z.re > box.right + slack || p.z.im < box.bottom - slack || p.z.im > box.top + slack) continue;
       if (found.length < 4 * limit && !found.some((q) => abs(sub(q.z, p.z)) < 1e-6 * (cell + abs(p.z)))) found.push(p);
     }
     if (found.length >= limit) break;
@@ -127,11 +135,12 @@ function refine(at: At, d: Formula | null, c: Complex, size: number, n: number, 
     }
     // Newton can settle on one member of a cluster: the turning round a small circle says how much it accounts for.
     if (ok && abs(sub(z, c)) < 1.2 * size) {
-      const own = turnsAlong(at, circle(z, size * 0.002, 24));
-      if (own === n) return [{ z: snap(at, z, size), order: n }];
+      // A high power is too small to have a phase on the smallest circle, hence the wider ones.
+      for (const r of [0.002, 0.02, 0.1])
+        if (turnsAlong(at, circle(z, size * r, 24)) === n) return [{ z: snap(at, z, size), order: n }];
     }
   }
-  if (depth > 18) return [{ z: c, order: n }];
+  if (depth > 18) return turnsAlong(at, circle(c, 1.5 * size, 24)) === n ? [{ z: c, order: n }] : [];
   // Quarter the cell and look again.
   const out: SpecialPoint[] = [];
   const q = size / 4;

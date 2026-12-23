@@ -19,7 +19,7 @@ describe('finding zeros and poles', () => {
     ['sin(z)/z', ['1@3.1416,0.0000', '1@-3.1416,0.0000']],
     ['e^z', []],
     ['e^z - 1', ['1@0.0000,0.0000']],
-    ['gamma(z)', ['-1@0.0000,0.0000', '-1@-1.0000,0.0000', '-1@-2.0000,0.0000', '-1@-3.0000,0.0000']],
+    ['gamma(z)', ['-1@0.0000,0.0000', '-1@-1.0000,0.0000', '-1@-2.0000,0.0000', '-1@-3.0000,0.0000', '-1@-4.0000,0.0000']],
     ['log(z)', ['1@1.0000,0.0000']],
     ['(z-1)(z-1.01)', ['1@1.0000,0.0000', '1@1.0100,0.0000']],
     ['e^(1/z)', []],
@@ -28,6 +28,35 @@ describe('finding zeros and poles', () => {
 
   it('sees zeros on a cut or not at all, never a false one', () => {
     for (const s of ['sqrt(z)', 'sqrt(z^2-1)', 'z^(1/3)', 'log(z)^2+40']) expect(find(s)).toEqual([]);
+  });
+
+  it.each([['z^40', 40], ['z^64', 64], ['1/z^40', -40], ['z^20-1', 20]])('counts high orders: %s', (s, order) => {
+    const points = findSpecialPoints(formula(s), box);
+    expect(points.reduce((n, p) => n + p.order, 0)).toBe(order);
+    if (s !== 'z^20-1') expect(points).toEqual([{ z: cx(0), order }]);
+  });
+
+  it('finds zeros on the edge of the view and just inside it', () => {
+    expect(find('(z-4)(z+4)(z-4i)')).toHaveLength(3);
+    expect(find('z-3.999')).toHaveLength(1);
+    expect(find('z-4.02')).toHaveLength(0);
+  });
+
+  it('finds exactly the zeros and poles of random rational functions', () => {
+    let seed = 3;
+    const next = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+    for (let k = 0; k < 200; k++) {
+      const orders = new Map<string, number>();
+      let source = '1';
+      for (let j = 0; j < 6; j++) {
+        const [x, y] = [0, 1].map(() => (next() * 8 - 4).toFixed(1).replace('-0.0', '0.0'));
+        const n = (1 + Math.floor(next() * 3)) * (next() < 0.5 ? -1 : 1);
+        orders.set(`${x},${y}`, (orders.get(`${x},${y}`) ?? 0) + n);
+        source += `*(z-(${x})-(${y})i)^(${n})`;
+      }
+      const want = [...orders].filter(([, n]) => n).map(([at, n]) => `${n}@${at.split(',').map((v) => Number(v).toFixed(4))}`);
+      expect(find(source), source).toEqual(want.sort());
+    }
   });
 
   it('works at any zoom', () => {

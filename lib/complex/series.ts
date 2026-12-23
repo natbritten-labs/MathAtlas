@@ -211,15 +211,18 @@ export function radiusFromCoefficients(a: readonly Complex[]): number {
   return tail > 1.25 * r && r > 3 ? Infinity : r;
 }
 
-type SingularKind = 'pole' | 'branch' | 'essential' | 'removable';
+type SingularKind = 'pole' | 'branch' | 'essential' | 'removable' | 'crowded';
 export interface Singularity {
   z: Complex;
+  /** 'crowded' is a limit of other singularities, so not isolated, and it has no Laurent series. */
   kind: SingularKind;
   /** For a pole, its order. */
   order: number;
-  /** The coefficient a₋₁ (0 for a branch point, which has none). */
+  /** The coefficient a₋₁ (0 for a branch point, which has none; NaN when it could not be measured). */
   residue: Complex;
 }
+
+const UNKNOWN = cx(NaN, NaN);
 
 const boxAround = (c: Complex, half: number) => ({ left: c.re - half, right: c.re + half, bottom: c.im - half, top: c.im + half });
 
@@ -273,7 +276,7 @@ export function singularities(f: Formula, box: { left: number; right: number; bo
   const out: Singularity[] = [];
   for (const z of candidates) {
     const gap = Math.min(...candidates.filter((q) => q !== z).map((q) => abs(sub(q, z))), box.right - box.left);
-    const s = classify(f.at, z, 0.3 * gap);
+    const s = classify(f, z, 0.3 * gap);
     if (s) out.push(s);
     if (out.length >= limit) break;
   }
@@ -281,7 +284,8 @@ export function singularities(f: Formula, box: { left: number; right: number; bo
 }
 
 /** What sort of singularity f has at z, judged on circles of radius up to r. Null when f is analytic there after all. */
-function classify(f: At, z: Complex, r: number): Singularity | null {
+function classify(g: Formula, z: Complex, r: number): Singularity | null {
+  const f: At = g.at;
   // Walk once round: a function that does not return to its value has a branch point.
   const steps = 720;
   let largest = 0;
@@ -290,7 +294,7 @@ function classify(f: At, z: Complex, r: number): Singularity | null {
   for (const v of ring) scaleOf = Math.max(scaleOf, abs(v));
   const typical = ring.reduce((s, v, k) => s + abs(sub(v, ring[(k + 1) % steps])), 0) / steps;
   for (let k = 0; k < steps; k++) largest = Math.max(largest, abs(sub(ring[k], ring[(k + 1) % steps])));
-  if (!Number.isFinite(scaleOf)) return null;
+  if (!Number.isFinite(scaleOf)) return { z, kind: 'essential', order: 0, residue: UNKNOWN };
   if (largest > 25 * typical && largest > 1e-6 * scaleOf) {
     // a single large jump that survives a finer circle is a cut; a steep pole is not
     const at = ring.findIndex((v, k) => abs(sub(v, ring[(k + 1) % steps])) === largest);
@@ -306,24 +310,39 @@ function classify(f: At, z: Complex, r: number): Singularity | null {
     }
     if (abs(sub(value(a), value(b))) > 0.3 * largest) return { z, kind: 'branch', order: 0, residue: ZERO };
   }
-  // Size of the principal part on this circle, against rounding noise.
-  const a = laurent(f, z, r, -40, -1, 512).map((c, k) => mul(c, cx(r ** (k - 40))));
-  const noise = 1e-10 * scaleOf;
-  const residue = scale(a[39], r);
-  let order = 0;
-  for (let n = 1; n <= 40; n++) if (abs(a[40 - n]) > noise) order = n;
-  if (order === 0) return { z, kind: 'removable', order: 0, residue: ZERO };
+  // Size of the principal part on a circle, against rounding noise.
+  const principal = (radius: number) => {
+    const largestThere = Math.max(...circle(z, radius, 512).map((p) => abs(f(p.re, p.im))));
+    if (!Number.isFinite(largestThere)) return { radius, largest: Infinity, order: Infinity, residue: UNKNOWN };
+    const a = laurent(f, z, radius, -40, -1, 512).map((c, k) => mul(c, cx(radius ** (k - 40))));
+    let order = 0;
+    for (let n = 1; n <= 40; n++) if (abs(a[40 - n]) > 1e-10 * largestThere) order = n;
+    return { radius, largest: largestThere, order, residue: scale(a[39], radius) };
+  };
+  let here = principal(r);
+  // When f varies wildly round the circle (another singularity is close), the noise can hide a pole: look closer in.
+  const middle = ring.map(abs).sort((p, q) => p - q)[steps / 2];
+  for (let k = 0; k < 3 && here.order === 0 && scaleOf > 1e4 * middle; k++) here = principal(here.radius / 8);
+  if (here.order === 0) return { z, kind: 'removable', order: 0, residue: ZERO };
+  // Laurent coefficients do not depend on the circle, unless there are singularities between the two circles:
+  // some that lie outside the box, which a smaller circle escapes, or endlessly many crowding towards z.
+  const drifts = (big: typeof here, small: typeof here) => {
+    const drift = abs(sub(small.residue, big.residue));
+    return drift > 1e-6 * (abs(big.residue) + big.radius * big.largest) && drift > 1e-9 * small.radius * small.largest;
+  };
+  let half = principal(here.radius / 2);
+  let k = 0;
+  for (; k < 6 && (drifts(here, half) || (here.order > 30 && half.order > 0 && half.order <= 30)); k++) [here, half] = [half, principal(half.radius / 2)];
+  const crowded: Singularity = { z, kind: 'crowded', order: 0, residue: UNKNOWN };
+  if (drifts(here, half)) return crowded;
+  if (here.order === 0) return { z, kind: 'removable', order: 0, residue: ZERO };
   // The terms of an essential singularity shrink on a circle this wide; shrink the circle and more of them appear.
-  const small = r / 8;
-  const v = circle(z, small, 512).map((p) => abs(f(p.re, p.im)));
-  const s2 = Math.max(...v);
-  const finer = Number.isFinite(s2) ? laurent(f, z, small, -40, -1, 512).map((c, k) => abs(c) * small ** (k - 40)) : [Infinity];
-  let order2 = 0;
-  finer.forEach((c, k) => {
-    if (c > 1e-10 * s2 || c === Infinity) order2 = Math.max(order2, 40 - k);
-  });
-  if (order2 > order || order > 30) return { z, kind: 'essential', order: 0, residue };
-  return { z, kind: 'pole', order, residue };
+  if (principal(here.radius / 8).order > here.order || here.order > 30) {
+    const others = findSpecialPoints(g, boxAround(z, here.radius), { cells: 24, limit: 10 });
+    if (others.some((p) => p.order < 0 && abs(sub(p.z, z)) > 1e-3 * here.radius)) return crowded;
+    return { z, kind: 'essential', order: 0, residue: here.residue };
+  }
+  return { z, kind: 'pole', order: here.order, residue: here.residue };
 }
 
 /** Distance from c to the nearest singularity that is not removable. */

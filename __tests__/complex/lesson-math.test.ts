@@ -22,6 +22,14 @@ describe('Cardano’s rule', () => {
     near(add(four.u, four.v), cx(4));
   });
 
+  it('begins with real cube roots whenever the square root is real', () => {
+    for (let p = -12; p <= 20; p++)
+      for (let q = -30; q <= 30; q++) {
+        const { radicand, pairs } = cardano(p, q);
+        if (radicand >= 0) expect(Math.abs(pairs[0].u.im) + Math.abs(pairs[0].v.im) + Math.abs(pairs[0].x.im), `${p},${q}`).toBeLessThan(1e-12);
+      }
+  });
+
   it('solves x³ = px + q for a spread of p and q', () => {
     for (let p = -12; p <= 20; p += 2) for (let q = -30; q <= 30; q += 3) for (const { x } of cardano(p, q).pairs) expect(abs(sub(mul(x, mul(x, x)), add(scale(x, p), cx(q))))).toBeLessThan(1e-7);
   });
