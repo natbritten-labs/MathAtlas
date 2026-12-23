@@ -71,12 +71,24 @@ export function isEmbedId(id: string): id is EmbedId {
   return Object.hasOwn(embeds, id);
 }
 
-export function embedPath(id: EmbedId, theme: string, controls: boolean, hash: string) {
+// Generated IDs come from the lesson source. The server separately checks
+// membership in the generated catalogue before allowing any model to load.
+export function embedInfo(id: string) {
+  if (isEmbedId(id)) return embeds[id];
+  const [subject, lesson, slug] = id.split('--');
+  const title = slug
+    .replaceAll('-', ' ')
+    .replace(/^./, (c) => c.toUpperCase())
+    .replace(/ demo$/, '');
+  return { module: subject, lesson, title };
+}
+
+export function embedPath(id: string, theme: string, controls: boolean, hash: string) {
   const params = new URLSearchParams({ theme, controls: controls ? '1' : '0' });
   return '/embed/' + id + '?' + params + hash;
 }
 
-export function embedCode(id: EmbedId, url: string, controls: boolean) {
+export function embedCode(id: string, url: string, controls: boolean) {
   const src = url.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
-  return `<iframe title="MathAtlas · ${embeds[id].title}" src="${src}" width="100%" height="${controls ? 640 : 460}" style="border:0;display:block" loading="lazy" referrerpolicy="origin" allowfullscreen></iframe>`;
+  return `<iframe title="MathAtlas · ${embedInfo(id).title}" src="${src}" width="100%" height="${controls ? 640 : 460}" style="border:0;display:block" loading="lazy" referrerpolicy="origin" allowfullscreen></iframe>`;
 }

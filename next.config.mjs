@@ -1,6 +1,21 @@
+import { fileURLToPath } from 'node:url';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  turbopack: {
+    rules: {
+      'page.tsx': { loaders: ['./scripts/embed-loader.cjs'] },
+    },
+  },
+  webpack(config) {
+    config.module.rules.push({
+      test: /[\\/]app[\\/][^\\/]+[\\/][^\\/]+[\\/]page\.tsx$/,
+      enforce: 'pre',
+      loader: fileURLToPath(new URL('./scripts/embed-loader.cjs', import.meta.url)),
+    });
+    return config;
+  },
 
   experimental: {
     optimizePackageImports: ['d3', 'lucide-react', 'three', '@react-three/drei'],

@@ -28,12 +28,15 @@ Treat fragments as public, untrusted input. Share only public demo parameters. B
 
 ## Embedding a visualization
 
-Choose **Embed** beside **Share settings** on a supported demo. Set the theme and whether to show the control panel. The preview is interactive, but the starting values come from the lesson when you open the dialog. Uncheck **Use current settings** for the demo defaults. Copy the iframe into a site that allows HTML embeds. Its width follows the container. Adjust the height in the snippet if needed.
+Choose **Embed** beneath a lesson demo. The preview is interactive. If the demo supports **Share settings**, the dialog captures those fields when it opens. Uncheck **Use current settings** to start from the defaults. Other demos start from their lesson defaults. **Show controls** is available for the shared control panel. Custom controls stay with the visualization.
 
-### Adding another demo
+Paste the iframe into a site that allows HTML embeds. Its width follows the container. Adjust the height in the snippet if needed. Embedded views report the demo ID and referring hostname to Vercel Analytics. Missing referrers appear as unknown. The dialog preview skips the custom view event.
 
-1. Choose a self-contained component that renders a single `DemoFrame` with shareable fields. Keep the controls inside `DemoControls` so they can be hidden without unmounting the fields.
-2. Add a stable ID, title, module and lesson in `lib/share/embeds.ts`, then map the ID to a lazy import in `app/embed/[id]/models.ts`. Use the same ID as the frame's `embedId`. Keep published IDs stable so other sites' snippets keep working.
-3. Check the copied snippet at phone and desktop widths on a different origin. Verify the initial settings, both themes, hidden controls and lesson link. Only the embed routes should allow framing.
+### How discovery works
 
-Embedded views report the demo ID and referring hostname to Vercel Analytics. Missing referrers appear as unknown. The dialog preview skips the custom view event.
+The build reads self-closing demo components in `app/<module>/<lesson>/page.tsx`. The Next loader adds a `DemoSlot` around each placement. The catalogue generator uses the same parser to create lazy imports under `lib/generated-embeds/`. Restart the dev server after adding or renaming a demo, or run `node scripts/generate-embeds.mjs`. Generated files stay out of git.
+
+- Import demos from `@/components/` and render them as self-closing JSX with self-contained props. This works inside a lazy wrapper or a section's demo prop. For server data, follow the PageRank example in the embed route.
+- Use a distinct local component name for each demo in a lesson. The module, lesson and local name determine its public URL. Keep them stable. The original curated URLs remain supported.
+- Add self-closing prose helpers to the exclusion list in `scripts/lesson-demos.cjs`. A static illustration or a lesson link should never become an embed.
+- Check the lesson button, preview, standalone route and lesson link. Only embed routes should allow framing.
