@@ -1,0 +1,7 @@
+Every drawing of a four dimensional object leaves information out. Even the image on this screen involves two choices. First we send points from four dimensions into three. Then we look at that three dimensional model from a particular direction. Changing one choice at a time helps separate their effects.
+
+Look straight along the fourth direction. Count the visible corners, then turn the XW control slightly. Orthographic projection simply forgets the last coordinate. Vertices that differ only in that coordinate land on top of one another. A small rotation separates them. Neither the original vertices nor their connections disappeared.
+
+Compare the front and back cubes. Move the XW angle through half a turn and watch their sizes exchange. A viewpoint at fourth coordinate two sends rays through the vertices toward the central space. Points closer to that viewpoint look larger. The scale factor is two divided by two minus the fourth coordinate.
+
+Choose the spherical view and move a vertex toward the projection pole. Compare the relative lengths of its edges. The vertices lie on a unit hypersphere. Rays now start at its north pole. The scale involves one minus the fourth coordinate, so nearby points can fly far away. The display fits the picture and joins projected vertices with straight chords.

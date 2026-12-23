@@ -1,0 +1,7 @@
+Imagine living on a sheet of paper with no way to look above or below it. A ball passes through the sheet. The only part of its surface that you could touch would be a circle. Its changing size is a clue to a direction outside your world.
+
+Sweep the cutting plane from the bottom of the sphere to the top. Stop at the widest circle. The plane passes through the center halfway along its journey. A right triangle connects the radius of the ball, the distance to the plane and the radius of the visible circle. This is why the circle does not grow at a constant speed.
+
+Move the plane through two displaced spheres. Watch for the instant that a second circle appears. A flat observer might describe a new object arriving from nowhere. From outside the plane the explanation is ordinary. The second sphere has just reached the sheet. Its center is at a different height from the first.
+
+Now imagine our space as the sheet. Sweep a three-dimensional slice through a four-dimensional sphere. The visible surface is an ordinary sphere. Once again it grows from a point, reaches its greatest size and contracts. The same right triangle works because the extra coordinate is perpendicular to all the directions inside our space.

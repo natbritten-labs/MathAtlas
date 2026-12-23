@@ -1,3 +1,4 @@
+import { FOURTH_DIMENSION_PAGES } from './fourth-dimension-config';
 import type { AccentColor } from '@/components/shared/ModulePageLayout';
 import { GROUP_THEORY_PAGES } from './group-theory-config';
 import { GALOIS_THEORY_PAGES } from './galois-theory-config';
@@ -1967,6 +1968,15 @@ export const MATH_MODULES = [
       'From Collatz (1937) through Terras, Conway, Lagarias and Tao to the busy beaver cryptids, with a dated status board',
     ],
     pages: COLLATZ_CONJECTURE_PAGES,
+  },
+  {
+    id: 'fourth-dimension',
+    title: 'The Fourth Dimension',
+    description: 'Rotate a tesseract, slice a hypersphere and navigate a four-dimensional maze.',
+    longDescription: 'Explore four-dimensional geometry with an interactive 4D simulator. Compare projections, rotate all six regular polytopes and cut a hypercube into tetrahedra and octahedra.',
+    accentColor: 'cyan',
+    features: ['Tesseract explorer', '4D rotation and slicing', 'The six regular polytopes', 'Quaternions and knots', 'A four-dimensional maze'],
+    pages: FOURTH_DIMENSION_PAGES,
   },
 ] as const satisfies readonly MathModule[];
 

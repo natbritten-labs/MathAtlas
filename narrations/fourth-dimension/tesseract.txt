@@ -1,0 +1,9 @@
+A square bounds a piece of a plane. A cube is bounded by six squares. The next step is a solid bounded by eight ordinary cubes. You can find all eight without imagining a new direction at once. The trick is to hold one coordinate fixed and let the other three vary.
+
+Start with the two nested cubes. Drag to orbit the model, then turn the fourth axis sliders to move the cubes through each other. At each corner four edges meet, one for every coordinate that can change sign. Sixteen corners times four counts each edge twice. That leaves thirty two edges, no matter how many seem to cross on screen.
+
+Select a coordinate and a sign to isolate one cubic cell. Compare opposite signs, then change the coordinate. Each of four coordinates offers two choices of fixed sign, giving eight cells. Two cells on different axes share a square because two coordinates stay free. Opposite cells on the same axis never meet.
+
+Remove the edges inside both cubes. Turn the model to follow the eight remaining connectors. Each connector joins two corners that agree in their first three coordinates. Pick any edge of the original cube and its matching partner. Together with two connectors they bound one of the twelve squares that bridge the copies.
+
+Highlight the edges incident to one vertex. Try to make all four point in visibly different directions. Those four directions are mutually perpendicular before projection. Three dimensional space has room for at most three such directions. The drawing must sacrifice some angles, even though the original tesseract is perfectly regular.

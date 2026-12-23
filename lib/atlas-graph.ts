@@ -38,6 +38,9 @@ export function getAtlasNodes(): AtlasNode[] {
 }
 
 export const ATLAS_EDGES: readonly AtlasEdge[] = [
+  { source: 'fourth-dimension', target: 'linear-algebra' },
+  { source: 'fourth-dimension', target: 'lie-groups' },
+  { source: 'fourth-dimension', target: 'knot-theory' },
   { source: 'algebraic-geometry', target: 'rings-and-fields' },
   { source: 'algebraic-geometry', target: 'differential-geometry' },
   { source: 'algebraic-geometry', target: 'category-theory' },

@@ -5,6 +5,9 @@ import { plainText } from './share/plain-text';
 
 // Each group links both ways, including connections that use different vocabulary.
 const groups: readonly (readonly `/${ModuleId}/${string}`[])[] = [
+  ['/fourth-dimension/quaternions', '/lie-groups/su2-quaternions'],
+  ['/fourth-dimension/knots', '/knot-theory/slice-knots-and-four-dimensions'],
+  ['/fourth-dimension/4d-rotation', '/linear-algebra/transformations'],
   ['/quantum-field-theory/the-renormalisation-group', '/thermodynamics/the-ising-model'],
   ['/poincare-conjecture/the-eight-geometries', '/hyperbolic-geometry/hyperbolic-surfaces'],
   ['/poincare-conjecture/ricci-flow', '/geometric-flows/ricci-flow'],

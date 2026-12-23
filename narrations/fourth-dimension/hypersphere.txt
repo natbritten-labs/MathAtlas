@@ -1,0 +1,7 @@
+A circle is the set of points one unit from the origin in a plane. Write down the same distance rule with four coordinates. You have defined the three sphere. The name counts the independent directions along its surface. One equation ties together the four coordinates of the surrounding space.
+
+Choose a fourth coordinate of six tenths. Predict the radius of the visible sphere before reading the measurement. The squares of all four coordinates sum to one. The last coordinate contributes thirty six hundredths. That leaves sixty four hundredths for the other three, so the visible radius is eight tenths. The same calculation works at every height.
+
+Follow two circles in perpendicular coordinate planes. Turn the model until their projected crossings move apart. Each circle lies on the same unit hypersphere. Their planes meet only at the origin, and the origin lies on neither circle. A crossing in a flat picture does not imply that the original curves intersect.
+
+Vary how much of the squared radius goes into the first pair of coordinates. Watch the two families of circles change. The remaining share goes into the second pair. Each angle is free to turn independently. Together they describe a torus inside the hypersphere. At equal shares the two families of circles have exactly the same radius.

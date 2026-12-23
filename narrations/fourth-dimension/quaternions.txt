@@ -1,0 +1,7 @@
+Think of a quaternion as four real numbers, the first a scalar and the other three the components of a vector. Use the coordinate order X, Y, Z, W for those four numbers. Multiplying by a unit quaternion preserves length, so it can move the corners of a tesseract without stretching its edges.
+
+Turn the angle for left multiplication by cosine plus i times sine. Compare the two plane angles. The scalar and first imaginary coordinate rotate together. The other pair rotates by the same angle, because i times j equals k. Every unit vector moves through the same angular distance. This is an isoclinic rotation.
+
+Switch to multiplication on the right and repeat the same angle. Which plane changes direction? The first pair moves as before. The second pair turns the other way because j times i equals negative k. The difference gives a geometric picture of why multiplication order matters for quaternions.
+
+Multiply on the left and then on the right by the inverse. Set the angle to forty five degrees. The two turns cancel in the first plane and add in the second. The scalar stays fixed and the vector part rotates through ninety degrees about its first axis. This doubling explains the half angle in quaternion rotations.

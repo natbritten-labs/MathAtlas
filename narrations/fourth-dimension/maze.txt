@@ -1,0 +1,7 @@
+Each room has an address of four binary digits. A move flips exactly one digit. The first three moves stay inside an ordinary cube. The fourth takes you to the corresponding room in the other cube. You can navigate by comparing addresses even when several passages overlap in the picture.
+
+Reach the gold room from the origin. Try to do it in four moves without touching the same direction twice. The target differs from the start in every coordinate. A move can correct only one difference. Four moves are therefore necessary and sufficient when all passages are open. Any order works.
+
+Try the same route with some doors sealed. Find the bridge into the other cube and work backward from the goal. A line on the map is an available passage. A geometric neighbor need not be accessible. Sometimes you must undo a correct digit in order to reach the only room with an open door in the direction you need.
+
+Follow a single corridor through all sixteen rooms. Watch the address change by one bit at every step. The corridor follows a reflected binary Gray code. Copy a shorter list, reverse the copy and change its leading bit. The join changes only that bit. This produces a route that visits every room exactly once.

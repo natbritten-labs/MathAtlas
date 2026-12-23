@@ -1,0 +1,13 @@
+Regular solids in three dimensions have identical regular polygon faces arranged in the same way at every corner. Lift that idea one dimension. Now the boundary pieces are regular solids called cells. The name of each object below counts its cells. It does not tell you how many corners it has.
+
+Choose a corner and follow its four edges. Can you find any two vertices that are not connected? Every pair is connected. Five points therefore give ten edges. Leaving out any one point produces a tetrahedral cell, so there are five such cells.
+
+Compare this view with the familiar nested cubes. Try to recognize a square face as you turn it. This is the tesseract again. Each of its eight cells is a cube. Three cubes meet along an edge, a fact hidden by the crossings in the projection.
+
+Find four opposite pairs of points. Check how many neighbors a single vertex has. Each point connects to every other point except its opposite. The eight corners represent the centers of the eight cubic cells of a tesseract. This reversal of corners and cells is called duality.
+
+Count the vertices and compare that number with the number of octahedral cells. Both numbers are twenty four. Taking the dual gives another copy of the same shape. There is no counterpart with this particular arrangement of cells in any other dimension.
+
+Turn the model slowly and look for pentagonal circuits among the six hundred vertices. One hundred and twenty dodecahedra form the boundary. Each vertex has only four immediate neighbors despite the density of the image. Counting each edge twice gives twelve hundred edges.
+
+Compare this object with the previous one. Which has fewer vertices, and which has more edges? The two are dual. The six hundred tetrahedral cells here correspond to the six hundred corners of the other shape. Twelve edges meet at each of the one hundred and twenty vertices.

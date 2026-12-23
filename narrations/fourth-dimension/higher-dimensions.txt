@@ -1,0 +1,7 @@
+An extra coordinate doubles the corners of a cube. A fifth doubles them again. The pictures become hard to read long before the arithmetic becomes difficult. We can keep track of the construction with binary addresses. Each digit tells us which of the two copies contains a particular corner.
+
+Count the corners of a five dimensional cube and compare its edge count with twice that of a tesseract. The two copies already contribute sixty four edges. Sixteen new connectors bring the total to eighty. Here the extra directions are folded into four display coordinates before projection, so distances in the drawing are distorted.
+
+Increase the dimension to eight and count the neighbors of a single vertex using the binary address rule. Each of eight digits can flip independently. Two hundred and fifty six vertices each have eight neighbors. Dividing by two avoids counting both directions and gives one thousand and twenty four edges.
+
+Remove a layer five percent of the side length from every face. Compare the volume left inside in two and eight dimensions. The inner cube retains ninety percent of each side. Multiply that factor once per dimension. The square keeps eighty one percent of its area, but the eight dimensional cube keeps less than half its volume.

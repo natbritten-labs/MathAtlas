@@ -3187,7 +3187,17 @@ export function BlackHolesIcon({ className = '', size = 32 }: IconProps) {
   );
 }
 
+export function FourthDimensionIcon({ className = '', size = 32 }: IconProps) {
+  return (
+    <svg aria-hidden width={size} height={size} viewBox="0 0 32 32" fill="none" strokeWidth="1.5" strokeLinejoin="round" className={className}>
+      <path stroke="#a78bfa" d="M16 2 29 9v14l-13 7L3 23V9zM3 9l13 7 13-7M16 16v14" />
+      <path stroke="#22d3ee" d="M16 9l7 4v7l-7 4-7-4v-7zM9 13l7 4 7-4M16 17v7M16 2v7M3 9l6 4M29 9l-6 4M3 23l6-3M29 23l-6-3" />
+    </svg>
+  );
+}
+
 export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Element> = {
+  'fourth-dimension': FourthDimensionIcon,
   'group-theory': GroupTheoryIcon,
   'galois-theory': GaloisTheoryIcon,
   'complex-analysis': ComplexAnalysisIcon,

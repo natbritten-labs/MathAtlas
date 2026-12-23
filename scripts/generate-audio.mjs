@@ -56,6 +56,9 @@ const MODEL_ID = 'eleven_multilingual_v2';
 // files stay clean — only the TTS input is modified. Add new entries as you
 // discover mispronunciations.
 const PRONUNCIATIONS = [
+  ['\\btesseract', 'tess-er-act'],
+  ['\\bXW\\b', 'X W'],
+  ['\\bZW\\b', 'Z W'],
   // Probability names (checked against every narration: none of these words occurs in another module)
   ['\\bBortkiewicz\\b', 'bort-KYEH-vitch'],
   ['\\bLadislaus\\b', 'LAD-iss-lows'],

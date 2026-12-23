@@ -1,0 +1,7 @@
+Imagine giving directions to a friend on a straight road. One signed distance tells them where to stop. Add a second road at right angles and suddenly one number leaves a whole line of possible destinations. Dimension counts how many independent coordinates you need to remove that ambiguity.
+
+Start with a line segment. Move a copy sideways and join corresponding ends. How many corners did you gain? You now have two choices for each of two coordinates. Their four combinations give four corners. The new direction was independent because no amount of travel along the original line could reach the copy.
+
+Turn the square into a cube. Drag the image to find two parallel squares and the four edges between them. Each old edge appears twice, and every old corner contributes a connecting edge. That gives twice four plus four, or twelve edges. Tilting your view changes their apparent lengths but preserves their connections.
+
+Repeat the construction with two cubes. Follow the connectors from the corners of one cube to the other. The fourth coordinate distinguishes the copies. It has two possible values at a corner, so eight old corners become sixteen. The small cube only looks smaller because of the projection. Both copies have identical side lengths.

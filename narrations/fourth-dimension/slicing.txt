@@ -1,0 +1,9 @@
+A projection keeps every vertex and moves it into a smaller space. A slice keeps only points already in the cutting space. Here we set the fourth coordinate to a chosen height and find where the edges intersect that level. Each square face can contribute a line segment to the result.
+
+Slide through an untilted tesseract. Watch the vertex count as the plane passes the two outer faces. Between the two boundary levels the same three coordinates can vary freely. The result is a cube of constant size. Once the cut passes beyond the outermost face, the section is empty.
+
+Begin near the top corner and move slowly toward the center. Count how many edges first meet the cutting space. Four edges leave a corner of the tesseract. The cut meets each of them once. The four intersection points form a tetrahedron. With the chosen symmetric tilt its triangular faces are equilateral.
+
+Cut exactly through the center with a long diagonal vertical. Count the vertices and compare the result with the previous section. A central vertex of this slice has two positive and two negative coordinates in the original frame. There are six ways to choose the positive pair. These six points are the vertices of a regular octahedron.
+
+Move halfway between the center and the first change in shape. Can you identify the small triangular faces? The cut now meets twelve edges. Four triangular faces and four hexagonal faces bound the section. As you approach the center, pairs of vertices merge and the hexagons lose three of their sides.

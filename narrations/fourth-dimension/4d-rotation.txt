@@ -1,0 +1,7 @@
+A door turns around a hinge. In three dimensions that makes an axis a convenient description of rotation. Instead look at the plane swept out by the handle. Choosing two directions for that plane works in any dimension, including spaces where a single axis can no longer describe the motion.
+
+Turn XW through a quarter turn while leaving the other angles at zero. Watch one cube become a side cell. The first and fourth coordinates trade places up to a sign. The other two coordinates remain unchanged. In fact an entire plane through the origin stays fixed, where both moving coordinates are zero.
+
+Start the paired motion and watch one plane turn twice as fast as the other. Pause at a quarter cycle. The two turns act on disjoint pairs of coordinates. They commute because neither one changes the numbers used by the other. When both angles are nonzero modulo a full turn, only the origin stays fixed.
+
+Set two overlapping rotations and reverse their order. Compare where the highlighted corner lands. Both planes include the same coordinate. The second turn therefore acts on a number that the first turn has changed. This is why swapping their order can change the result, even though both individual angles remain identical.

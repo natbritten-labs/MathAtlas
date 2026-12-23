@@ -1,0 +1,7 @@
+Imagine two people walking along lines that cross on a map. A bridge lets one pass over the other. Now imagine two strands that would collide in ordinary space. Giving them different fourth coordinates plays the role of the bridge. We can make that idea precise with a continuously changing closed curve.
+
+Rotate the trefoil and look for apparent crossings. Compare what you see from above and from the side. The familiar three lobes come from a curve winding twice around a torus while turning three times around its tube. Different points can have the same screen position while remaining separated in depth.
+
+Increase the deformation parameter. Turn the XW angle to reveal the new coordinate and inspect the middle of the motion. The horizontal coordinates still wind twice around the center. Only points half a turn apart could possibly coincide. Their fourth coordinates have opposite signs, except at two positions where their distances from the center are different. That keeps the strands apart throughout the motion.
+
+Finish the deformation. Turn the XW angle down to zero to see the final circle flatten into a line, then turn it back. The last two coordinates now carry a simple circle. During the transition the fourth coordinate was available to separate strands. This experiment concerns knotted curves. Knotted surfaces in four dimensions pose a different problem.
