@@ -5,6 +5,8 @@ import { flushSync } from 'react-dom';
 import { Check, Share2 } from 'lucide-react';
 import { demoLink, readDemo, signature, type DemoField } from '@/lib/share/demo';
 import { getSiteUrl, problemReportUrl } from '@/lib/site-url';
+import { EmbedDialog } from './EmbedDialog';
+import type { EmbedId } from '@/lib/share/embeds';
 import { shareUrl } from '@/lib/share/share-url';
 
 type Register = (field: { current: DemoField }) => () => void;
@@ -19,7 +21,7 @@ export function useDemoField(field: DemoField) {
   useEffect(() => register?.(current), [register]);
 }
 
-export function DemoFields({ children }: { children: ReactNode }) {
+export function DemoFields({ children, embedId }: { embedId?: EmbedId; children: ReactNode }) {
   const [fields] = useState(() => new Set<{ current: DemoField }>());
   const [count, setCount] = useState(0);
   const register = useCallback<Register>(field => {
@@ -33,7 +35,7 @@ export function DemoFields({ children }: { children: ReactNode }) {
   return (
     <Registry value={register}>
       {children}
-      {count > 0 && <DemoShare fields={() => Array.from(fields, f => f.current)} />}
+      {count > 0 && <DemoShare embedId={embedId} fields={() => Array.from(fields, f => f.current)} />}
     </Registry>
   );
 }
@@ -66,7 +68,12 @@ function address(button: HTMLElement, fields: DemoField[], name?: string) {
   return { section, id, frame };
 }
 
-export function DemoShare({ name, fields }: { name?: string; fields: () => DemoField[] }) {
+// Embed identities survive changes to section headings and lesson order.
+function embedSignature(fields: DemoField[]) {
+  return signature(fields.map(field => field.key));
+}
+
+export function DemoShare({ name, fields, embedId }: { embedId?: EmbedId; name?: string; fields: () => DemoField[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const latest = useRef(fields);
   useLayoutEffect(() => { latest.current = fields; });
@@ -80,15 +87,18 @@ export function DemoShare({ name, fields }: { name?: string; fields: () => DemoF
   }, []);
 
   useEffect(() => {
-    if (!ref.current?.closest('[data-lesson-content]')) return;
-    setVisible(true);
+    const embedded = embedId && ref.current?.closest('[data-embed-view]')?.getAttribute('data-embed-view') === embedId;
+    if (!embedded && !ref.current?.closest('[data-lesson-content]')) return;
+    setVisible(!embedded);
     let job = 0;
     const restore = () => {
       clearTimeout(job);
       const target = readDemo(location.hash);
       if (!target || !ref.current) return;
       const list = latest.current();
-      const here = address(ref.current, list, name);
+      const here = embedded
+        ? { section: 0, id: embedSignature(list), frame: ref.current }
+        : address(ref.current, list, name);
       if (!here || here.section !== target.section || here.id !== target.id) return;
       const { values } = target;
       if (values.length !== list.length || !list.every((f, i) => f.accepts(values[i]))) {
@@ -109,6 +119,7 @@ export function DemoShare({ name, fields }: { name?: string; fields: () => DemoF
         const restored = latest.current();
         notify(restored.length === values.length && restored.every((f, i) => f.value === values[i])
           ? 'Shared settings loaded' : 'Some settings couldn’t be restored');
+        if (embedded) return;
         here.frame.style.scrollMarginTop = '4rem';
         here.frame.scrollIntoView?.({ block: 'start' });
       }, 0);
@@ -120,7 +131,7 @@ export function DemoShare({ name, fields }: { name?: string; fields: () => DemoF
       clearTimeout(timer.current);
       window.removeEventListener('hashchange', restore);
     };
-  }, [name, notify]);
+  }, [name, notify, embedId]);
 
   const currentLink = () => {
     if (!ref.current) return null;
@@ -150,6 +161,11 @@ export function DemoShare({ name, fields }: { name?: string; fields: () => DemoF
         Report on GitHub
       </a>
       <span role="status">{message}</span>
+      {embedId && <EmbedDialog id={embedId} snapshot={() => {
+        const list = fields();
+        const url = demoLink(0, embedSignature(list), list);
+        return url ? new URL(url).hash : '';
+      }} />}
       <button type="button" onClick={share} className="inline-flex shrink-0 min-h-10 items-center gap-2 rounded-md px-2 font-medium hover:bg-muted hover:text-module focus-visible:outline-module">
         {message === 'Link copied' ? <Check size={15} /> : <Share2 size={15} />}
         Share settings

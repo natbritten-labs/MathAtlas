@@ -478,7 +478,7 @@ export function WindingNumber() {
   }
 
   return (
-    <DemoFrame>
+    <DemoFrame embedId="winding-number-and-zeros">
       <div className="grid md:grid-cols-2" style={{ background: INK.background }}>
         <canvas
           ref={sRef}

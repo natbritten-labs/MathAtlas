@@ -156,7 +156,7 @@ export function CollatzFractal() {
     : `Drawing row ${progress.rows} of ${progress.of}.`;
 
   return (
-    <DemoFrame>
+    <DemoFrame embedId="collatz-fractal">
       <div ref={wrap} style={{ background: INK.background, width: '100%' }}>
         <canvas
           ref={canvas}

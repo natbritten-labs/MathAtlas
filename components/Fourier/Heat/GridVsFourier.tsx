@@ -106,7 +106,7 @@ export function GridVsFourier() {
   }
 
   return (
-    <DemoFrame>
+    <DemoFrame embedId="heat-equation-simulation">
       <div ref={ref} className="p-3 sm:p-4">
         <svg viewBox={`0 0 ${W} ${H}`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="Fourier's exact temperature in emerald and the finite-difference grid as amber dots, with the error times ten in rose along the bottom">
           <Axes frame={frame} xTicks={[0, Math.PI / 2, Math.PI]} formatX={(v) => (v === 0 ? '0' : v < 2 ? 'π/2' : 'π')} yTicks={[0, 0.5, 1]} />

@@ -155,7 +155,7 @@ export function CountTheWindings() {
   const anyDeformable = (both ? [both] : [first, second]).some((a) => a?.at);
 
   return (
-    <DemoFrame>
+    <DemoFrame embedId="count-the-windings">
       <canvas ref={ref} {...bind} className="h-[360px] w-full touch-none" aria-label="A plane with one puncture. Press and drag to draw a loop from the base point." />
       <DemoControls>
         <div className="flex flex-wrap items-center gap-3">
