@@ -152,3 +152,9 @@ describe('toText after a bare exponent', () => {
     expect(toText(simplify(diff(xy, 'x')))).toBe('x^y·y + x^y');
   });
 });
+
+describe('the complex dialect stays out of the calculus parser', () => {
+  it.each(['Γ', 'x + Γ(x)', 'i', 'conj(x)', 'gamma(x)', 'arg(x)'])('rejects %s', (s) => {
+    expect(() => parse(s)).toThrow(s.includes('Γ') ? /Unexpected “Γ”/ : /Unknown name/);
+  });
+});

@@ -433,9 +433,9 @@ function tokenize(src: string, vars: readonly string[], functions: Record<string
       i += m[0].length;
       continue;
     }
-    if (/[A-Za-zθφρπατβαΓ]/.test(c)) {
+    if (/[A-Za-zθφρπατβα]/.test(c) || (complex && c === 'Γ')) {
       // A run of letters is split greedily into known names: "xsinx" → x sin x.
-      const m = /^[A-Za-z0-9θφρπατβαΓ]+/.exec(src.slice(i))!;
+      const m = (complex ? /^[A-Za-z0-9θφρπατβαΓ]+/ : /^[A-Za-z0-9θφρπατβα]+/).exec(src.slice(i))!;
       let run = m[0];
       let at = i;
       while (run.length) {
