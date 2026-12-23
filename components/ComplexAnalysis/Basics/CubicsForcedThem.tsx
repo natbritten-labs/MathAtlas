@@ -70,7 +70,7 @@ export function CubicsForcedThem() {
         </div>
         <DemoCallout tone={casus ? 'rose' : undefined}>
           {casus
-            ? `The graph crosses zero three times, so there are three real solutions. Yet the rule asks for the square root of ${formatReal(s.radicand, 0)}. The two halves are mirror images, and their imaginary parts cancel. No rearrangement avoids this: the road to these real answers runs through the plane.`
+            ? `The graph crosses zero three times, so there are three real solutions. Yet the rule asks for the square root of ${formatReal(s.radicand, 0)}. The two halves are mirror images, and their imaginary parts cancel. This happens whenever a cubic has three different real solutions: the rule reaches them by a road through the plane.`
             : s.radicand > 0
               ? 'Here the number under the root is positive, and the first solution is reached with real numbers alone. The other two solutions are a mirror pair off the real line, which the graph cannot show.'
               : p === 0 && q === 0

@@ -18,7 +18,7 @@ export default function ContourPage() {
   return (
     <ComplexPageLayout slug="contour">
       <Intro title="Contour Integration">
-        On the real line there is one way to get from a to b. In the plane there are endless ways, so an integral needs a path. What makes the subject work is that, for analytic functions, the path hardly matters.
+        On the real line there is one way to get from a to b. In the plane there are endless ways, so an integral needs a path. What makes this workable is that, for analytic functions, the path hardly matters.
       </Intro>
 
       <Part

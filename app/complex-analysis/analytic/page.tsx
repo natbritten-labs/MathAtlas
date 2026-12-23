@@ -18,7 +18,7 @@ export default function AnalyticPage() {
   return (
     <ComplexPageLayout slug="analytic">
       <Intro title="The Complex Derivative">
-        The definition is the one from ordinary calculus: divide the change in f by the change in z and let the step shrink. But now the step can come from any direction, and all of them must agree. That small demand is what sets this subject apart.
+        The definition is the one from ordinary calculus: divide the change in f by the change in z and let the step shrink. But now the step can come from any direction, and all of them must agree. That small demand is what sets complex analysis apart.
       </Intro>
 
       <Part

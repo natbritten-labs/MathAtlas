@@ -18,7 +18,7 @@ export default function CauchysFormulaPage() {
   return (
     <ComplexPageLayout slug="cauchys-formula">
       <Intro title="Cauchy’s Integral Formula">
-        Know a smooth real function at two points and you know nothing about what it does between them. Know an analytic function on a circle and you know it at every point inside, exactly. This is the most surprising fact in the subject, and most of the others follow from it.
+        Know a smooth real function at two points and you know nothing about what it does between them. Know an analytic function on a circle and you know it at every point inside, exactly. This is the most surprising fact in complex analysis, and most of the others follow from it.
       </Intro>
 
       <Part
