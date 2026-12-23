@@ -8,10 +8,10 @@ import { INK, label, pointerPos, useCanvas, useChunkedLoop } from '../shared/can
 import { Key, Legend, SimButtons } from '../shared/ui';
 
 /**
- * The congruent number problem, today and after a proof. For the reader’s n: Tunnell’s counts A and B,
- * what is proved now, and what the conjecture would add. Below, every squarefree n up to a bound fills
+ * The congruent number problem, with and without the rank part of the conjecture. For the reader’s n: Tunnell’s counts A and B,
+ * what published theorems and the search prove, and what the conjecture adds. Below, every squarefree n up to a bound fills
  * a board as it is computed: proved not congruent (A ≠ 2B), proved congruent (a triangle found by the
- * search here), or A = 2B with no triangle found here, which a proof of the conjecture would settle.
+ * search here), or A = 2B with no triangle found here, which the rank part of the conjecture settles.
  */
 
 const STATUS_COLOUR: Record<CongruentStatus, string> = {
@@ -26,7 +26,7 @@ type Bound = 200 | 500 | 1000;
 function statusText(v: CongruentVerdict): string {
   if (v.today === 'not-congruent') return 'proved not congruent: A ≠ 2B (Tunnell, with Coates–Wiles).';
   if (v.today === 'congruent') return 'proved congruent: the search found a right triangle with rational sides and this area.';
-  return 'not settled here: A = 2B, but this search found no triangle.';
+  return 'A = 2B, but this search found no triangle, so nothing here proves it congruent on its own.';
 }
 
 export function CongruentPanel() {
@@ -137,13 +137,13 @@ export function CongruentPanel() {
             </div>
             <div className="space-y-2">
               <DemoCallout tone={v.today === 'pending' ? 'amber' : v.today === 'congruent' ? 'emerald' : undefined}>
-                <strong>Today:</strong> {statusText(v)}
+                <strong>By counting and searching:</strong> {statusText(v)}
               </DemoCallout>
               <DemoCallout tone="amber">
-                <strong>With a proof of the conjecture:</strong>{' '}
+                <strong>With the rank part of the conjecture:</strong>{' '}
                 {v.ifConjecture === 'congruent'
-                  ? `${v.n} is congruent, because A = 2B forces L(E, 1) = 0 and the conjecture turns that into a point of infinite order.`
-                  : `${v.n} is not congruent, as it already is today: nothing changes.`}
+                  ? `${v.n} is congruent, because A = 2B forces L(E, 1) = 0 and the rank part turns that into a point of infinite order. The Lean proof of December 2026 covers this step.`
+                  : `${v.n} is not congruent, which was already a theorem: nothing changes.`}
               </DemoCallout>
             </div>
           </div>
@@ -194,14 +194,14 @@ export function CongruentPanel() {
         {complete && (
           <DemoCallout tone="amber">
             Of the {squarefree.length} squarefree n up to {bound}, {tally.notCongruent} are proved not congruent and {tally.congruent} have a triangle small enough for
-            this search. The other {tally.pending} have A = 2B: a proof of the conjecture would make every one of them congruent, and Tunnell’s two counts would then
-            decide the whole question. (Many of them are known to be congruent by larger searches or other methods; the conjecture would settle all of them at once.)
+            this search. The other {tally.pending} have A = 2B: the rank part of the conjecture makes every one of them congruent, so Tunnell’s two counts
+            decide the whole question. (Many were already known to be congruent by larger searches or other methods; the Lean proof of December 2026 settles all of them at once.)
           </DemoCallout>
         )}
         <Legend>
           <Key colour={STATUS_COLOUR['not-congruent']}>proved not congruent</Key>
           <Key colour={STATUS_COLOUR.congruent}>proved congruent (triangle found)</Key>
-          <Key colour={STATUS_COLOUR.pending}>A = 2B, awaiting the conjecture or a bigger search</Key>
+          <Key colour={STATUS_COLOUR.pending}>A = 2B, no triangle found: congruent by the Lean proof</Key>
         </Legend>
       </div>
     </div>

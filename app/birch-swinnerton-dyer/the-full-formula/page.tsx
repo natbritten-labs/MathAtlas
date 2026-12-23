@@ -66,7 +66,11 @@ export default function TheFullFormulaPage() {
             <strong>The analytic order of Sha.</strong> Every term but Sha can be computed, so the quotient L<sup>(r)</sup>(E, 1)/r! · #E(ℚ)<sub>tors</sub>² / (Ω · R ·
             ∏ c<sub>p</sub>) is called the analytic order of Sha: what the formula says #Sha must be. What is proved: when the analytic rank is 0 or 1, the rank
             equals it and Sha is finite (Gross and Zagier 1986, Kolyvagin 1988–89, using modularity), and for many such curves the full formula, Sha included, has
-            been proved prime by prime. In general, and for every curve of analytic rank 2 or more, the formula is a prediction.
+            been proved prime by prime. In general, and for every curve of analytic rank 2 or more, the formula is a prediction. The Lean proof of December 2026 (see{' '}
+            <Link href="/birch-swinnerton-dyer/where-it-stands" className={LINK}>
+              Where It Stands
+            </Link>
+            ) covers the rank and the finiteness of Sha for every curve, but not this formula over ℚ.
           </p>
         </DeepDive>
       </section>

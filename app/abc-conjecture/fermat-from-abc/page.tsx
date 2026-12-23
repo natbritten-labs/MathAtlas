@@ -20,9 +20,9 @@ export default function FermatFromAbcPage() {
       <PageHeader title="Fermat from abc" theme="violet">
         <p>
           Andrew Wiles’s proof of Fermat’s Last Theorem (1995, completed with Richard Taylor) runs through elliptic curves, modular forms
-          and Galois representations. If the abc conjecture were known in an explicit form, the theorem for all large exponents would take
+          and Galois representations. Given the abc conjecture in an explicit form, the theorem for all large exponents takes
           three lines. The same three lines say that x<sup>p</sup> + y<sup>q</sup> = z<sup>r</sup> has only finitely many coprime
-          solutions whenever 1/p + 1/q + 1/r &lt; 1, a statement nobody has proved, and for which exactly ten solutions are known.
+          solutions whenever 1/p + 1/q + 1/r &lt; 1, a statement with no other proof, and for which exactly ten solutions are known.
         </p>
       </PageHeader>
 

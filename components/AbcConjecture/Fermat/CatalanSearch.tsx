@@ -156,7 +156,7 @@ function SearchCallout({ found, done, exp }: { found: number; done: boolean; exp
       {exp >= 5
         ? 'These are the five small ones. The other five known solutions are enormous: the next, 15613³ = 33⁸ + 1549034², is about 3.8 × 10¹², and the largest has 15 digits in its z^r.'
         : 'Raise N to 10⁵ and the search finds 243 + 14641 = 14884, that is 3⁵ + 11⁴ = 122².'}{' '}
-      Nobody has found an eleventh, and abc would mean there are finitely many.
+      Nobody has found an eleventh, and abc means there are finitely many.
     </DemoCallout>
   );
 }

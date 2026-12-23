@@ -109,8 +109,8 @@ export default function TheMissingPointsPage() {
           </p>
           <p>
             <strong>Higher descents.</strong> When the bounds disagree, a 4-descent, 8-descent or 3-descent refines the upper bound. If Sha is finite, which is part
-            of the conjecture, then going far enough the upper bound meets the points found and the rank is determined; nobody can prove in general that this
-            happens. Cremona’s program mwrank does 2-descent this way, and it computed the ranks in his tables of elliptic curves.
+            of the conjecture, then going far enough the upper bound meets the points found and the rank is determined. No published theorem says that this
+            always happens. Cremona’s program mwrank does 2-descent this way, and it computed the ranks in his tables of elliptic curves.
           </p>
         </DeepDive>
       </section>
@@ -139,7 +139,12 @@ export default function TheMissingPointsPage() {
             <Link href="/birch-swinnerton-dyer/heegner-points" className={LINK}>
               Heegner Points
             </Link>
-            ). For analytic rank 2 or more, Sha is not known to be finite for even one curve.
+            ). For analytic rank 2 or more no published theorem shows Sha finite for even one curve. A Lean proof posted in December 2026, independently checked but not yet
+            refereed, shows it for all of them; see{' '}
+            <Link href="/birch-swinnerton-dyer/where-it-stands" className={LINK}>
+              Where It Stands
+            </Link>
+            .
           </p>
           <p>
             <strong>A square.</strong> Cassels constructed an alternating pairing on Sha in 1962, non-degenerate when Sha is finite. A finite abelian group with such
@@ -160,7 +165,7 @@ export default function TheMissingPointsPage() {
           <li>Selmer’s 3x³ + 4y³ + 5z³ = 0 has solutions over ℝ and modulo every prime power but none in fractions.</li>
           <li>A descent tests curves locally: the Selmer groups bound the rank from above, the points found from below.</li>
           <li>When the bounds disagree the surplus comes from Sha, curves with points everywhere locally but not globally.</li>
-          <li>Sha is proved finite only for analytic rank 0 or 1; elsewhere its finiteness, and its predicted order, are conjecture.</li>
+          <li>Published theorems prove Sha finite for analytic rank 0 or 1; a Lean proof of December 2026, not yet refereed, covers every curve. Its predicted order is still conjecture in general.</li>
         </ul>
       </SummaryCard>
     </BsdPageLayout>

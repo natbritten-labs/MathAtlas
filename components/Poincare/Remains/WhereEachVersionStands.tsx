@@ -7,12 +7,15 @@ import { INK } from '../shared/canvas';
 import { Key, Legend } from '../shared/ui';
 
 /**
- * Where each version of the Poincaré conjecture stands (as of 2026): rows are dimensions, columns the
+ * Where each version of the Poincaré conjecture stands (as of 23 December 2026): rows are dimensions, columns the
  * topological, piecewise-linear and smooth versions. Tap a cell for who settled it and when. The
- * smooth counts in dimensions 5, 6 and 7 come from the same Θₙ computation as the first demo.
+ * smooth counts in dimensions 5, 6 and 7 come from the same Θₙ computation as the first demo. The two
+ * dimension 4 cells changed in December 2026: two Lean proofs, sharing no code and both re-checked by
+ * Andrew Sutherland (math.mit.edu/~drew/exotic4sphere), show that exotic 4-spheres exist. The
+ * accompanying papers are not yet refereed, so the cells carry their own status, `lean`.
  */
 
-type Status = 'true' | 'false' | 'open' | 'mixed';
+type Status = 'true' | 'false' | 'lean' | 'mixed';
 type Version = 'top' | 'pl' | 'smooth';
 
 interface Cell {
@@ -81,15 +84,15 @@ const ROWS: { dim: string; cells: Record<Version, Cell> }[] = [
           'Michael Freedman, 1982: a closed 4-manifold homotopy equivalent to S⁴ is homeomorphic to it. Part of his classification of simply connected closed topological 4-manifolds, for which he received the Fields Medal in 1986.',
       },
       pl: {
-        status: 'open',
-        short: 'open',
-        detail: 'Open. In dimension 4 the PL and smooth categories match (every PL 4-manifold has exactly one smooth structure), so this is the same question as the smooth one.',
+        status: 'lean',
+        short: 'Lean, Dec 2026',
+        detail: 'False, by the same Lean proofs as the smooth version. In dimension 4 the PL and smooth categories match (every PL 4-manifold has exactly one smooth structure), so this is the same question as the smooth one.',
       },
       smooth: {
-        status: 'open',
-        short: 'open',
+        status: 'lean',
+        short: 'Lean, Dec 2026',
         detail:
-          'Open as of 2026: the smooth 4-dimensional Poincaré conjecture. No exotic 4-sphere is known, and none has been ruled out. Several candidates, such as some of the Cappell–Shaneson spheres, have been shown to be standard after all.',
+          'False, by computer-checked proof: exotic 4-spheres exist. Two Lean proofs that share no code, one posted by OpenAI on 4 December 2026 and one produced by Levent Alpöge at Anthropic and posted by Ciprian Manolescu on 7 December, were both re-checked independently by Andrew Sutherland. The accompanying papers are not yet refereed, and how many smooth 4-spheres there are is not settled by the Lean proofs. Before that, several candidates, such as some of the Cappell–Shaneson spheres, had turned out to be standard.',
       },
     },
   },
@@ -148,7 +151,7 @@ const ROWS: { dim: string; cells: Record<Version, Cell> }[] = [
 const STATUS_STYLE: Record<Status, { colour: string; soft: string; word: string }> = {
   true: { colour: INK.good, soft: INK.goodSoft, word: 'true' },
   false: { colour: INK.bad, soft: INK.badSoft, word: 'false' },
-  open: { colour: INK.loop, soft: INK.loopSoft, word: 'open' },
+  lean: { colour: INK.flow, soft: 'rgba(167, 139, 250, 0.14)', word: 'false (Lean)' },
   mixed: { colour: INK.bad, soft: 'rgba(248, 113, 113, 0.12)', word: 'depends on n' },
 };
 
@@ -216,7 +219,7 @@ export function WhereEachVersionStands() {
                           }}
                         >
                           <span className="block text-[11px] font-semibold" style={{ color: st.colour }}>
-                            {c.status === 'open' ? 'open' : st.word}
+                            {st.word}
                           </span>
                           <span className="block text-[10px] text-muted-foreground">{c.short}</span>
                         </button>
@@ -245,7 +248,7 @@ export function WhereEachVersionStands() {
         <Legend>
           <Key colour={INK.good}>true</Key>
           <Key colour={INK.bad}>false</Key>
-          <Key colour={INK.loop}>open</Key>
+          <Key colour={INK.flow}>false, by a Lean proof not yet refereed</Key>
         </Legend>
 
         <div className="space-y-2">
@@ -269,7 +272,7 @@ export function WhereEachVersionStands() {
 
         <DemoNote>
           Tap any cell for who settled it and when. A homotopy sphere is a closed manifold with the same homotopy groups as a sphere; the three versions differ in what
-          “the same as the sphere” means. Status as of 2026.
+          “the same as the sphere” means. Status as of 23 December 2026.
         </DemoNote>
       </div>
     </DemoFrame>

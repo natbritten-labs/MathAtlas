@@ -6,4 +6,4 @@ In the second demo, every point the search found on a curve of rank two or three
 
 The third demo is a gallery of the curves with the smallest conductors of rank zero, one, two, three and four. For each you see its generators and the table of heights between them, whose determinant is called the regulator. Then switch to the second view and tick points on the rank two curve. Two of them can be independent, but tick a third and the determinant collapses to almost exactly zero.
 
-No one knows a method that is proved always to find the rank. The conjecture predicts it from a completely different source, the number of solutions of the equation modulo primes.
+Finding the rank of a curve can be very hard, because a search never knows when to stop. The conjecture predicts it from a completely different source, the number of solutions of the equation modulo primes.

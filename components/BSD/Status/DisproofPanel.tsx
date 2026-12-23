@@ -13,7 +13,8 @@ import { useAfterMount } from '../LFunction/shared';
  * What a disproof would look like: a board of (rank, order of vanishing) from 0 to 5. The catalogue
  * curves, their order of vanishing computed live, all sit on the diagonal. Every square off it is
  * shaded by what theorems already say about a curve there; the reader drags a hypothetical curve
- * (hollow, clearly not a real one) around and reads why that square is excluded or still open.
+ * (hollow, clearly not a real one) around and reads why published theorems exclude that square or not. Squares that only the
+ * December 2026 Lean proof excludes are outlined in violet.
  */
 
 const MAX = 5;
@@ -25,9 +26,9 @@ const VERDICT_FILL: Record<DisproofVerdict, string> = {
 };
 const VERDICT_TEXT: Record<DisproofVerdict, string> = {
   agrees: 'no contradiction',
-  excluded: 'ruled out by a theorem',
+  excluded: 'ruled out by a published theorem',
   'excluded-if-sha-finite': 'possible only with an infinite Sha',
-  open: 'not ruled out: a counterexample could sit here',
+  open: 'not ruled out by any published theorem',
 };
 
 interface Geometry {
@@ -61,9 +62,14 @@ export function DisproofPanel() {
       const cy = (a: number) => g.top + (MAX - a + 0.5) * g.size;
       for (let r = 0; r <= MAX; r++) {
         for (let a = 0; a <= MAX; a++) {
-          const v = hypotheticalCurve(r, a)!.verdict;
+          const { verdict: v, leanExcludes } = hypotheticalCurve(r, a)!;
           ctx.fillStyle = VERDICT_FILL[v];
           ctx.fillRect(g.left + r * g.size + 1, g.top + (MAX - a) * g.size + 1, g.size - 2, g.size - 2);
+          if (leanExcludes) {
+            ctx.strokeStyle = INK.torsion;
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(g.left + r * g.size + 2.5, g.top + (MAX - a) * g.size + 2.5, g.size - 5, g.size - 5);
+          }
         }
       }
       ctx.strokeStyle = INK.generator;
@@ -168,13 +174,14 @@ export function DisproofPanel() {
         <DemoStat value={computed ? `${computed.length - (offDiagonal ?? 0)} / ${computed.length}` : '—'} label="catalogue curves on the diagonal" tone="emerald" />
         <DemoStat value={offDiagonal ?? '—'} label="curves off it (a counterexample)" tone="rose" />
         <DemoStat value={`(${ghost.rank}, ${ghost.analytic})`} label="hypothetical curve: (rank, order)" />
-        <DemoStat value={openSquares} label="squares on this board no theorem rules out" tone="rose" />
+        <DemoStat value={openSquares} label="squares on this board no published theorem rules out" tone="rose" />
       </div>
       <DemoCallout tone={verdict.verdict === 'open' ? 'rose' : verdict.verdict === 'agrees' ? 'emerald' : undefined}>
         <strong>
           A curve of rank {ghost.rank} whose L-function vanishes to order {ghost.analytic}: {VERDICT_TEXT[verdict.verdict]}.
         </strong>{' '}
         {verdict.why}
+        {verdict.leanExcludes && ' The Lean proof of December 2026 rules it out, with every other square off the diagonal.'}
         {verdict.eventIds.length > 0 && (
           <span className="mt-1 block text-xs text-muted-foreground">
             {verdict.eventIds
@@ -186,11 +193,12 @@ export function DisproofPanel() {
       </DemoCallout>
       <Legend>
         <Key colour={INK.point}>catalogue curves (order computed live)</Key>
-        <Key colour="#94a3b8">ruled out by a theorem</Key>
+        <Key colour="#94a3b8">ruled out by a published theorem</Key>
         <Key colour={INK.sha} dashed>
           would also need an infinite Sha
         </Key>
-        <Key colour={INK.sha}>not ruled out</Key>
+        <Key colour={INK.sha}>no published theorem rules it out</Key>
+        <Key colour={INK.torsion}>outlined: ruled out by the Lean proof</Key>
       </Legend>
     </div>
   );

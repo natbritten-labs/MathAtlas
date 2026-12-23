@@ -53,13 +53,14 @@ export default function BsdOverview() {
       <p className="text-lg text-foreground/80">
         An elliptic curve is the set of solutions of an equation like y² = x³ − x + 1, and its rational
         points, the solutions in fractions, form a group: a line through two of them meets the curve in a
-        third. Some curves have finitely many rational points and some have infinitely many, and nobody
-        knows an algorithm that always tells which. In the early 1960s Bryan Birch and Peter
+        third. Some curves have finitely many rational points and some have infinitely many, and
+        it is hard to tell which. In the early 1960s Bryan Birch and Peter
         Swinnerton-Dyer counted points modulo primes on an early computer and saw that curves with many
         rational points have slightly more points modulo primes. Their conjecture, one of the seven
         Millennium Prize problems, says a function built from those counts vanishes at one point to
         exactly the number of independent rational points, and predicts its leading value term by term.
-        It is still open. This module computes both sides through{' '}
+        In December 2026 a computer-checked proof of the first part was posted; it is not yet refereed, and
+        the full formula is still open. This module computes both sides through{' '}
         <strong>{totalDemos} interactive demonstrations</strong>: turn right triangles into points, add
         points in exact fractions, find generators and torsion, count points modulo primes and rerun the
         original experiment, build the L-function and watch it vanish, measure points by their heights,

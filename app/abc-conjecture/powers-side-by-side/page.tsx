@@ -119,7 +119,7 @@ export default function PowersSideBySidePage() {
       <SummaryCard title="Key Takeaways" theme="violet">
         <ul className="space-y-2 text-sm">
           <li>Close perfect powers make abc triples of high quality, so abc predicts powers keep their distance.</li>
-          <li>Catalan: 8 and 9 are the only consecutive perfect powers (Mihăilescu, 2002). Pillai’s finitely-many-per-gap is open, and follows from abc.</li>
+          <li>Catalan: 8 and 9 are the only consecutive perfect powers (Mihăilescu, 2002). Pillai’s finitely-many-per-gap has no published proof, and follows from abc.</li>
           <li>Hall’s conjecture, |x³ − y²| ≫ x<sup>1/2 − ε</sup>, follows from abc; Elkies’s record has √x / |x³ − y²| ≈ 46.6.</li>
           <li>Consecutive powerful pairs are infinite and are hits of quality near 1; three in a row would have quality above 4/3.</li>
         </ul>

@@ -6,11 +6,12 @@ import { INK } from '../shared/canvas';
 
 /**
  * Colours shared by the three "Where It Stands" demos. Levels of the map: proved for all curves
- * emerald, for many curves sky, for particular curves amber, open slate (dashed). Event kinds:
+ * emerald, by a Lean proof not yet refereed violet, for many curves sky, for particular curves amber, open slate (dashed). Event kinds:
  * theorem emerald, computation teal (the point counts), statistics violet, claim red, milestone amber.
  */
 export const LEVEL_COLOUR: Record<Level, string> = {
   all: INK.generator,
+  lean: INK.torsion,
   many: INK.point,
   some: INK.accent,
   open: '#64748b',
@@ -18,6 +19,7 @@ export const LEVEL_COLOUR: Record<Level, string> = {
 
 export const LEVEL_FILL: Record<Level, string> = {
   all: 'rgba(52, 211, 153, 0.55)',
+  lean: 'rgba(167, 139, 250, 0.42)',
   many: 'rgba(56, 189, 248, 0.40)',
   some: 'rgba(251, 191, 36, 0.30)',
   open: 'rgba(100, 116, 139, 0.10)',
@@ -33,6 +35,7 @@ export const KIND_COLOUR: Record<EventKind, string> = {
 
 const STATUS_COLOUR: Record<EventStatus, string> = {
   proved: INK.generator,
+  checked: INK.torsion,
   preprint: INK.point,
   retracted: '#94a3b8',
   record: INK.measured,
@@ -67,11 +70,17 @@ export function SourceLink({ source }: { source: Source }) {
 }
 
 /** A small yes / no mark for what is proved, with the word for screen readers. */
-export function ProvedMark({ proved, numerical = false }: { proved: boolean; numerical?: boolean }) {
+export function ProvedMark({ proved, lean = false, numerical = false }: { proved: boolean; lean?: boolean; numerical?: boolean }) {
   if (proved)
     return (
       <span className="font-semibold" style={{ color: INK.generator }}>
         proved
+      </span>
+    );
+  if (lean)
+    return (
+      <span className="font-semibold" style={{ color: INK.torsion }}>
+        Lean proof
       </span>
     );
   return <span style={{ color: numerical ? INK.accent : '#94a3b8' }}>{numerical ? 'numerical only' : 'not known'}</span>;

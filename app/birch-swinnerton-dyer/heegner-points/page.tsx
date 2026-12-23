@@ -143,7 +143,11 @@ export default function HeegnerPointsPage() {
             known to be modular; since 2001 that is every elliptic curve over ℚ. They prove the rank part of the conjecture in analytic rank 0 and 1, not the full formula.
             Later work, including Skinner and Urban’s on the Iwasawa main conjecture, proved the part of the formula for Sha at individual primes p for many such curves,
             and for some curves the whole formula has been checked prime by prime. When L vanishes to order 2 or more, L′(E/K, 1) = 0, the Heegner point has finite
-            order, and nothing in this method applies: that case is open. See also{' '}
+            order, and nothing in this method applies. A Lean proof posted in December 2026, not yet refereed, covers the rank in that case too (see{' '}
+            <Link href="/birch-swinnerton-dyer/where-it-stands" className={LINK}>
+              Where It Stands
+            </Link>
+            ). See also{' '}
             <Link href="/birch-swinnerton-dyer/the-full-formula" className={LINK}>
               the Full Formula
             </Link>{' '}
@@ -161,7 +165,7 @@ export default function HeegnerPointsPage() {
           <li>Modularity gives a map from the upper half plane to the curve: τ ↦ Σ (a<sub>n</sub>/n)q<sup>n</sup> in ℂ/Λ, unchanged by Γ<sub>0</sub>(N).</li>
           <li>At Heegner points, roots of quadratics of discriminant D, the values sum to a rational point, recognised exactly from a float.</li>
           <li>Gross–Zagier: the height of that point is L′(E, 1)·L(E<sub>D</sub>, 1) times explicit factors, so it is non-zero exactly when L′(E, 1) ≠ 0.</li>
-          <li>With Kolyvagin this proves rank = analytic rank and Sha finite when the analytic rank is 0 or 1; rank 2 and beyond is open.</li>
+          <li>With Kolyvagin this proves rank = analytic rank and Sha finite when the analytic rank is 0 or 1; rank 2 and beyond is out of this method’s reach.</li>
         </ul>
       </SummaryCard>
     </BsdPageLayout>

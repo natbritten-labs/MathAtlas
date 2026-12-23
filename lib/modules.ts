@@ -1771,7 +1771,7 @@ export const MATH_MODULES = [
     title: 'Birch and Swinnerton-Dyer',
     description: 'The Millennium problem about the rational points on elliptic curves and the function that counts them modulo primes \u2014 congruent numbers, chords and tangents, generators and torsion, point counts and the L-function, heights, periods, the full formula, Sha, Heegner points and where it stands',
     longDescription:
-      'One of the seven Millennium Prize problems, and still open. Turn right triangles into points on a curve, add points by chords and tangents in exact fractions, find generators and points of finite order, '
+      'One of the seven Millennium Prize problems, with a computer-checked proof of its first part posted in December 2026 and the full formula still open. Turn right triangles into points on a curve, add points by chords and tangents in exact fractions, find generators and points of finite order, '
       + 'count points modulo primes and rerun the 1960s experiment, build the L-function and watch it vanish at the centre, measure points by their heights, compute the real period by Gauss\u2019s mean, '
       + 'put every term of the formula together and see the order of Sha come out a perfect square, build a rational point from a modular form, and see what is proved, what is claimed and what is open.',
     accentColor: 'amber',
@@ -1847,8 +1847,8 @@ export const MATH_MODULES = [
     description: 'a + b = c and the primes that divide them \u2014 the radical, quality and hits, every hit up to a million, Mason\u2013Stothers for polynomials, Fermat, perfect powers, the Frey curve and Szpiro, Wieferich primes, the proved bounds, the search, the exceptional set, Mochizuki\u2019s claim and where it stands',
     longDescription:
       'Add two numbers and factor all three, find every abc hit up to a million in the browser and recompute the table of record triples, double an exponent to make hits forever, '
-      + 'prove the polynomial version and get Fermat for polynomials free, see why abc would settle Fermat for large exponents, compute the Frey curve\u2019s discriminant and conductor by Tate\u2019s algorithm, '
-      + 'hunt Wieferich primes, set the proved bounds against the data, count the exceptional triples against the 2024\u20132026 theorems, and follow the inter-universal Teichm\u00fcller dispute to the end of 2026.',
+      + 'prove the polynomial version and get Fermat for polynomials free, see why abc settles Fermat for large exponents, compute the Frey curve\u2019s discriminant and conductor by Tate\u2019s algorithm, '
+      + 'hunt Wieferich primes, set the proved bounds against the data, count the exceptional triples against the 2024\u20132026 theorems, follow the inter-universal Teichm\u00fcller dispute, and see where the two Lean proofs of December 2026 stand.',
     accentColor: 'violet',
     features: [
       'Every abc hit up to two million found live, and the published counts matched up to a million',

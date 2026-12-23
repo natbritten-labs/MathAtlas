@@ -11,7 +11,7 @@ import { WhatTheConjectureWouldSettle } from '@/components/BSD/Question/WhatTheC
 export const metadata: Metadata = {
   title: 'Triangles, Curves and a Prize | Birch and Swinnerton-Dyer | MathAtlas',
   description:
-    'Which whole numbers are the area of a right triangle with rational sides? Search for the triangles, turn each into a rational point on y² = x³ − n²x, and compute the L-function whose value at 1 the Birch and Swinnerton-Dyer conjecture says would decide every case.',
+    'Which whole numbers are the area of a right triangle with rational sides? Search for the triangles, turn each into a rational point on y² = x³ − n²x, and compute the L-function whose value at 1 the Birch and Swinnerton-Dyer conjecture says decides every case.',
 };
 
 const LINK = 'text-primary underline underline-offset-2';
@@ -22,8 +22,8 @@ export default function TheQuestionPage() {
       <PageHeader title="Triangles, Curves and a Prize" theme="amber">
         <p>
           A whole number n is called congruent if it is the area of a right triangle whose sides are all fractions. 6 is (the 3–4–5
-          triangle), 5 is, and 1 is not, but no one has a method that is proved to decide every n. The question turns into counting the
-          rational points on the curve y² = x³ − n²x, and the Birch and Swinnerton-Dyer conjecture would settle it.
+          triangle), 5 is, and 1 is not, but telling whether a given n works is hard. The question turns into counting the
+          rational points on the curve y² = x³ − n²x, and the Birch and Swinnerton-Dyer conjecture settles it.
         </p>
       </PageHeader>
 
@@ -44,7 +44,7 @@ export default function TheQuestionPage() {
         <DeepDive title="A thousand-year-old problem, Fermat’s descent and Tunnell’s test" accentColor="amber">
           <p>
             <strong>An old question.</strong> Which whole numbers are areas of right triangles with rational sides is one of the oldest
-            unsolved problems in mathematics: it appears in Arab manuscripts of the 10th century. An equivalent form: n is congruent exactly
+            problems in mathematics: it appears in Arab manuscripts of the 10th century. An equivalent form: n is congruent exactly
             when there are three squares of fractions in arithmetic progression with common difference n (for 6: 1/4, 25/4, 49/4). Scaling a triangle by k multiplies its area by k², so only the squarefree part of n matters: 24 is
             congruent because 24 = 6 × 2² and the 3–4–5 triangle doubled has area 24.
           </p>
@@ -60,7 +60,7 @@ export default function TheQuestionPage() {
             and B those of 2x² + y² + 32z² = n; for even n use 4x² + y² + 8z² and 4x² + y² + 32z² equal to n/2. Jerrold Tunnell proved that
             if n is congruent then A = 2B. Read the other way, A ≠ 2B proves n is not congruent, and that is a finite computation. The
             converse, that A = 2B makes n congruent, follows from the Birch and Swinnerton-Dyer conjecture for the curve
-            y² = x³ − n²x, and is not proved in general.
+            y² = x³ − n²x. No published theorem proves it in general; the Lean proof described at the end of this page covers it.
           </p>
           <p>
             <strong>How the search works, and what it cannot do.</strong> A triangle of area n gives a rational point with x = u/v², and
@@ -115,7 +115,7 @@ export default function TheQuestionPage() {
       {/* Demo 3 */}
       <section className="mt-12 space-y-4">
         <SectionHeader
-          title="What the Conjecture Would Settle"
+          title="What the Conjecture Settles"
           theme="amber"
           description={
             <p>
@@ -144,9 +144,17 @@ export default function TheQuestionPage() {
             <strong>What is proved.</strong> These curves have complex multiplication, and for such curves John Coates and Andrew Wiles
             proved in 1977 that L(E, 1) ≠ 0 implies only finitely many rational points. Through Waldspurger’s work, Tunnell showed that A
             = 2B exactly when L(E<sub>n</sub>, 1) = 0, which is why the two columns always agree. When L vanishes to order exactly 1, the
-            theorems of Gross–Zagier (1986) and Kolyvagin (1988–89) give rank 1, so n is congruent. What remains is the case of a zero of
-            order 2 or more, as for 34 and 41, where no theorem connects the zero to points. A proof of the conjecture would close that
-            gap, and turn Tunnell’s finite count into a complete test for congruent numbers. See also{' '}
+            theorems of Gross–Zagier (1986) and Kolyvagin (1988–89) give rank 1, so n is congruent. That leaves a zero of order 2 or
+            more, as for 34 and 41, where no published theorem connects the zero to points. The conjecture closes that gap, and turns
+            Tunnell’s finite count into a complete test for congruent numbers.
+          </p>
+          <p>
+            <strong>December 2026.</strong> On 19 December 2026 OpenAI posted a proof, written in the proof assistant Lean, that the rank
+            equals the order of vanishing for every elliptic curve over ℚ. An independent check confirmed that the computer accepts it. It
+            has not been refereed, and no prize has been awarded; see{' '}
+            <Link href="/birch-swinnerton-dyer/where-it-stands" className={LINK}>
+              Where It Stands
+            </Link>. See also{' '}
             <Link href="/langlands-program/l-functions" className={LINK}>
               L-functions
             </Link>{' '}
@@ -163,7 +171,7 @@ export default function TheQuestionPage() {
         <ul className="space-y-2 text-sm">
           <li>A congruent number is the area of a right triangle with rational sides, such as 5, 6 and 7, but not 1, 2 or 3.</li>
           <li>Triangles of area n are the rational points with y ≠ 0 on y² = x³ − n²x, so n is congruent exactly when the rank is at least 1.</li>
-          <li>Tunnell’s counts prove many n are not congruent; the conjecture would make A = 2B prove the rest are.</li>
+          <li>Tunnell’s counts prove many n are not congruent; with the conjecture, A = 2B proves the rest are.</li>
           <li>For n ≡ 5, 6, 7 mod 8 the root number forces L(E<sub>n</sub>, 1) = 0, and the conjecture predicts a triangle every time.</li>
         </ul>
       </SummaryCard>

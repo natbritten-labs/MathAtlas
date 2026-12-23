@@ -1,26 +1,44 @@
 /**
- * Where the abc conjecture stands, as of 8 December 2026.
+ * Where the abc conjecture stands, as of 23 December 2026.
  *
- * The abc conjecture is open. This file holds the dated status board, the map of what abc would
- * imply against what is known without it, and the public material of the claim announced on
- * 7 December 2026.
+ * Two Lean proofs of abc were released in December 2026, by OpenAI and by Levent Alpöge with a
+ * colleague and Claude. Both have been re-checked independently by Andrew Sutherland (MIT); neither
+ * has been refereed. This file holds the dated status board, the map of what abc implies against
+ * what is known without it, and the statement files of the announcement of 7 December 2026.
  *
- * The December 2026 claim. On 7 December 2026 Levent Alpöge (Anthropic) announced on X that he and
+ * OpenAI’s proof (openai/math family 383, 12 December 2026). Sutherland’s page
+ * https://math.mit.edu/~drew/abc/ (updated 15 December, read 23 December): all four challenges pass,
+ * ClassicalABC (which matches the Formal Conjectures statement), EffectiveABC, SharpHigherABC and
+ * MinimalFourTermException; 1,189 modules, 248,201 lines. The scope document (lean/docs/383.md) adds
+ * abc over number fields, Vojta’s truncated height inequality and Zilber–Pink, checked on separate pages.
+ *
+ * Alpöge’s proofs. https://math.mit.edu/~drew/alpoge-anon-claude/ (updated 16 December, read 23
+ * December): 14 archives received on 12 December prove all 41 statements announced on the 7th; all
+ * 448 checks pass; 14,579,190 lines, counted project by project. Both pages add that whether the
+ * formal statements say what is intended is a separate question the checks do not settle. Luke Sernau
+ * released a shorter rewriting on 18 December (github.com/lsernau/abc-lean, 558,981 lines), also checked.
+ *
+ * Beal’s conjecture. https://math.mit.edu/~drew/beal/ (updated 15 December): OpenAI’s Lean proof passes
+ * every check; 925 modules, 176,218 lines. The Erdős–Mollin–Walsh paper has no Lean proof in the scope
+ * document (lean/docs/385.md).
+ *
+ * The announcement. On 7 December 2026 Levent Alpöge (Anthropic) announced on X that he and
  * a colleague, not yet named, working with Claude, had proofs of abc over number fields and of
  * related results (Vojta’s conjecture, effective Roth and Mordell, effective Zilber–Pink and others).
  * The public material is an archive of Lean files containing theorem statements only. It was
  * downloaded from https://alpo.ge/statements_only.tar.gz on 8 December 2026 (SHA-256
  * 8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796) and read directly: 41 files,
- * 7,424 lines, each with one theorem, `theorem statement : Statement := sorry`, so none of the
- * theorems is proved. The announcement itself is cited in Wikipedia’s “abc conjecture” article (X post of
+ * 7,424 lines, each with one theorem, `theorem statement : Statement := sorry`, so that release
+ * proved none of the theorems. The announcement itself is cited in Wikipedia’s “abc conjecture” article (X post of
  * 7 December 2026) and was reported within a day. Contrast: on 20 November 2026 Alpöge released a
  * proof of the Riemann hypothesis as complete Lean code, which the Lean FRO and the Mathlib
  * Initiative jointly certified on 21 November (see the Riemann Hypothesis module, The State of Play).
  */
 
-export const STATUS_DATE = '2026-12-08';
+export const STATUS_DATE = '2026-12-23';
 
-export type StatusKind = 'open' | 'proved' | 'claimed' | 'disputed' | 'computed';
+/** `checked`: a Lean proof that has been re-checked independently and not yet refereed. */
+export type StatusKind = 'checked' | 'proved' | 'computed' | 'disputed' | 'claimed';
 
 export interface StatusItem {
   id: string;
@@ -37,10 +55,10 @@ export const STATUS_BOARD: readonly StatusItem[] = [
   {
     id: 'abc',
     title: 'The abc conjecture over the rationals',
-    kind: 'open',
-    summary: 'Open since Oesterlé and Masser stated it in 1985.',
-    detail: 'No proof is accepted by the mathematical community at large. The Clay Mathematics Institute does not list it among the Millennium problems, and no major prize is offered for a proof. The two claims below are a published but disputed theory and an unverified announcement.',
-    source: 'Oesterlé (1988), Masser (1985); Wikipedia, “abc conjecture” (retrieved 8 December 2026)',
+    kind: 'checked',
+    summary: 'Stated by Oesterlé and Masser in 1985; two Lean proofs since 12 December 2026, not yet refereed.',
+    detail: 'In Lean a computer checks every step of a proof. Two were released in December 2026, by different groups, and an independent check confirmed that Lean accepts both. What remains is for mathematicians to confirm that the formal statements say what they should, and to read and referee the arguments.',
+    source: 'Oesterlé (1988), Masser (1985); Andrew Sutherland, verification pages at math.mit.edu/~drew (read 23 December 2026)',
   },
   {
     id: 'polynomials',
@@ -88,12 +106,38 @@ export const STATUS_BOARD: readonly StatusItem[] = [
     lesson: 'mochizuki-and-iut',
   },
   {
+    id: 'openai',
+    title: 'OpenAI’s Lean proof',
+    kind: 'checked',
+    summary: 'Released 12 December 2026: abc over the integers, with explicit constants, and more. Every check passes.',
+    detail: 'The Lean proof runs to 248,201 lines and covers the classical conjecture, an effective form, a sharp form for more than three terms and an exceptional four-term case. The classical statement matches the one in Formal Conjectures, a public collection of statements that others wrote. Further Lean files cover abc over number fields and Vojta’s height inequality. The three papers released with it are not yet refereed.',
+    source: 'openai/math, 12 December 2026; Sutherland, math.mit.edu/~drew/abc (updated 15 December 2026)',
+  },
+  {
     id: 'alpoge',
-    title: 'Announced: abc over number fields, with Claude',
+    title: 'Alpöge’s Lean proofs, with Claude',
+    kind: 'checked',
+    summary: 'Announced 7 December 2026 as 41 statements; all 41 now have Lean proofs, and every check passes.',
+    detail: 'Levent Alpöge (Anthropic) announced that he and a colleague, not yet named, working with Claude, had proofs of abc over number fields and related results, including Vojta’s conjecture and effective Roth, Mordell and Zilber–Pink. The first release held statements only. The proofs followed within a week, about 14.6 million lines of Lean, and all 448 independent checks passed. On 18 December Luke Sernau released a much shorter rewriting, about 559,000 lines. None of it is refereed yet.',
+    source: 'Announcement on X, 7 December 2026; Sutherland, math.mit.edu/~drew/alpoge-anon-claude (updated 16 December 2026)',
+  },
+  {
+    id: 'beal',
+    title: 'Beal’s conjecture',
+    kind: 'checked',
+    summary: 'OpenAI’s Lean proof of 14 December 2026: xⁱ + yʲ = zᵏ with exponents of 3 or more needs a shared prime factor.',
+    detail: 'abc alone gives only that there are finitely many exceptions; this says there are none. Fermat’s Last Theorem follows as the case of equal exponents. The proof runs to 176,218 lines of Lean and passed every independent check. The papers released with it are not yet refereed.',
+    source: 'openai/math, 14 December 2026; Sutherland, math.mit.edu/~drew/beal (updated 15 December 2026)',
+    lesson: 'fermat-from-abc',
+  },
+  {
+    id: 'powerful',
+    title: 'Three powerful numbers in a row',
     kind: 'claimed',
-    summary: 'Announced 7 December 2026; statements only, no proofs public. Unverified.',
-    detail: 'Levent Alpöge (Anthropic) announced that he and a colleague, working with Claude, have proofs of abc over number fields and related results, including Vojta’s conjecture and effective Roth, Mordell and Zilber–Pink. The released Lean files state the theorems; each theorem’s proof is `sorry`, Lean’s placeholder for a missing proof, so nothing can be checked yet. His Riemann hypothesis proof of November 2026 was released as complete Lean code and certified the next day; this one has not been.',
-    source: 'Announcement on X, 7 December 2026 (cited by Wikipedia); statements archive at alpo.ge, read 8 December 2026',
+    summary: 'An OpenAI paper of 14 December 2026 claims it never happens. Not refereed, and not covered by the Lean proof.',
+    detail: 'A whole number is powerful if every prime dividing it divides it at least twice, like 8 and 9. Erdős, Mollin and Walsh conjectured that three consecutive numbers are never all powerful. abc gives only finitely many such triples.',
+    source: 'openai/math, 14 December 2026, paper and lean/docs/385.md (read 23 December 2026)',
+    lesson: 'powers-side-by-side',
   },
 ];
 
@@ -111,7 +155,7 @@ export interface Consequence {
   lesson?: string;
 }
 
-/** What abc would imply, and what is known unconditionally. */
+/** What abc implies, and what is known without it from published theorems. */
 export const CONSEQUENCES: readonly Consequence[] = [
   {
     id: 'flt',
@@ -220,7 +264,10 @@ export const CONSEQUENCES: readonly Consequence[] = [
   },
 ];
 
-/** The Lean statement files of the 7 December 2026 announcement: [name, lines, sorry count]. Read from the archive on 8 December 2026. */
+/**
+ * The Lean statement files of the 7 December 2026 announcement: [name, lines, sorry count]. Read from
+ * the archive on 8 December 2026. Lean proofs of all 41 were released by 12 December.
+ */
 export const STATEMENT_FILES: readonly (readonly [string, number, number])[] = [
   ['AbcInequalityFields', 89, 1],
   ['AbcInequalityRationals', 51, 1],

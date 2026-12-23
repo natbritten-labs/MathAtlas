@@ -22,7 +22,7 @@ import { KIND_COLOUR, KindBadge, SourceLink, StatusBadge } from './shared';
 
 /**
  * Sixty years of evidence as a timeline from Birch and Swinnerton-Dyer’s EDSAC 2 computations (1963)
- * to November 2026. The reader drags a date along it (on the picture or the slider): events up to that
+ * to December 2026. The reader drags a date along it (on the picture or the slider): events up to that
  * date light up, the latest one opens as a card with its sources, and a readout gives the number of
  * curves for which the full formula had been proved by then, counted only where a source states it.
  */
@@ -266,12 +266,12 @@ export function SixtyYearsOfEvidence() {
           label="Date"
           value={Math.round(t * 4) / 4}
           min={Math.ceil(T0 * 4) / 4}
-          max={Math.floor(T1 * 4) / 4}
+          max={Math.ceil(T1 * 4) / 4}
           step={0.25}
           displayValue={formatDate(date, 'month')}
           onValueChange={(v) => {
             setPlaying(false);
-            setT(v);
+            setT(Math.min(v, T1));
           }}
         />
         <SimButtons
@@ -318,7 +318,7 @@ export function SixtyYearsOfEvidence() {
         </DemoCallout>
         <DemoNote>
           Dots are coloured by kind (theorem emerald, computation teal, statistics violet, claim red, milestone amber); a hollow dashed dot is a claim later retracted.
-          Papers are dated by their first public appearance, and the status badge says whether they are published. Where only the year is known the dot sits at its
+          Papers are dated by their first public appearance, and the status badge says whether they are published; the Lean proof of December 2026 has been checked by computer but not refereed. Where only the year is known the dot sits at its
           start. {EVENTS.length} events; every source checked on {formatDate(AS_OF)}.
         </DemoNote>
       </DemoControls>

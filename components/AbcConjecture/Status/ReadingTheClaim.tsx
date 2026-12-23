@@ -8,9 +8,17 @@ import { grouped, ln } from '@/lib/abc/bigint';
 import { INK } from '../shared/canvas';
 
 /**
- * What was released on 7 December 2026, read file by file, and what its explicit abc statement
- * says about real triples. Every file's one theorem is proved by `sorry`: the statements are there, the proofs are not.
+ * The 41 statements released on 7 December 2026, read file by file, and what the explicit abc among
+ * them says about real triples. A switch goes from the first release, where every theorem ends in
+ * `sorry`, to the proofs released by 12 December and re-checked by 16 December.
  */
+
+type Release = 'statements' | 'proofs';
+
+const RELEASES = [
+  { value: 'statements' as const, label: '7 December: statements' },
+  { value: 'proofs' as const, label: '16 December: proofs checked' },
+];
 
 type Theme = 'all' | 'abc' | 'mordell' | 'vojta' | 'approximation' | 'other';
 
@@ -38,7 +46,9 @@ function spaced(name: string): string {
 
 export function ReadingTheClaim() {
   const [theme, setTheme] = useState<Theme>('abc');
+  const [release, setRelease] = useState<Release>('proofs');
   const [n, setN] = useState(0);
+  const proved = release === 'proofs';
   const [selected, setSelected] = useState('AbcInequalityRationals');
   const files = STATEMENT_FILES.filter(([name]) => theme === 'all' || themeOf(name) === theme);
   const maxLines = Math.max(...STATEMENT_FILES.map((f) => f[1]));
@@ -62,12 +72,13 @@ export function ReadingTheClaim() {
   return (
     <DemoFrame>
       <DemoControls className="border-b border-t-0">
+        <OptionGroup aria-label="Release" options={RELEASES} value={release} onValueChange={setRelease} />
         <OptionGroup aria-label="Theme" options={THEMES} value={theme} onValueChange={setTheme} />
       </DemoControls>
       <div className="grid gap-4 p-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div>
           <div className="mb-2 text-xs text-muted-foreground">
-            {files.length} of {STATEMENT_FILES.length} statement files, bar length = lines of Lean
+            {files.length} of {STATEMENT_FILES.length} statement files, bar length = lines of Lean in the statement
           </div>
           <ul className="max-h-[320px] space-y-1 overflow-y-auto pr-1">
             {files.map(([name, lines, sorry]) => (
@@ -83,24 +94,34 @@ export function ReadingTheClaim() {
                   </span>
                   <span className="h-2 rounded" style={{ width: `${Math.max(2, (lines / maxLines) * 100)}%`, maxWidth: '40%', backgroundColor: INK.c }} />
                   <span className="ml-auto shrink-0 font-mono text-muted-foreground">{lines}</span>
-                  <span className="shrink-0 rounded px-1 font-mono text-[10px] text-slate-950" style={{ backgroundColor: INK.rad }}>
-                    sorry ×{sorry}
+                  <span className="shrink-0 rounded px-1 font-mono text-[10px] text-slate-950" style={{ backgroundColor: proved ? '#34d399' : INK.rad }}>
+                    {proved ? 'proof checked' : `sorry ×${sorry}`}
                   </span>
                 </button>
               </li>
             ))}
           </ul>
           <p className="mt-2 text-xs text-muted-foreground">
-            Selected: <span className="font-mono text-foreground">{spaced(selected)}</span>. Each file ends{' '}
-            <code className="rounded bg-muted px-1">theorem statement : Statement := sorry</code>.
+            Selected: <span className="font-mono text-foreground">{spaced(selected)}</span>.{' '}
+            {proved ? (
+              'A Lean proof of this statement has been released, and passed every independent check.'
+            ) : (
+              <>
+                Each file ends <code className="rounded bg-muted px-1">theorem statement : Statement := sorry</code>, where sorry stands in for a missing proof.
+              </>
+            )}
           </p>
         </div>
         <div className="space-y-3">
           <div className="grid grid-cols-2 gap-3">
-            <DemoStat value={STATEMENT_FILES.length} label="Lean files released" />
-            <DemoStat value={grouped(totalLines)} label="lines, statements and definitions only" />
-            <DemoStat value={`${totalSorry} of ${STATEMENT_FILES.length}`} label="theorems whose proof is sorry" tone="rose" />
-            <DemoStat value="0" label="proofs that can be checked" tone="rose" />
+            <DemoStat value={STATEMENT_FILES.length} label="statements announced" />
+            <DemoStat value={grouped(totalLines)} label="lines of statements and definitions" />
+            <DemoStat
+              value={`${proved ? STATEMENT_FILES.length : STATEMENT_FILES.length - totalSorry} of ${STATEMENT_FILES.length}`}
+              label="statements with a checked proof"
+              tone={proved ? 'emerald' : 'rose'}
+            />
+            <DemoStat value={proved ? '14.6 million' : '0'} label="lines of proof released" tone={proved ? 'emerald' : 'rose'} />
           </div>
           <div className="rounded-lg border p-3 text-sm">
             <div className="font-semibold text-foreground">The explicit abc in AbcInequalityRationals</div>
@@ -117,12 +138,12 @@ export function ReadingTheClaim() {
       </div>
       <DemoControls>
         <DemoCallout tone="violet">
-          {`If proved, this would be an effective abc: a computer could in principle list every triple of quality above 1 + ε. But K is so large that the bound rules out ${recordCheck} of the 241 known good triples, and no triple that could ever be written down. ${slack >= 0 ? `For Reyssat’s triple rad(abc)^(1 + ε) is already larger than c, by ${slack.toFixed(1)} powers of 2, before K is even used.` : `For Reyssat’s triple rad(abc)^(1 + ε) falls short of c by ${(-slack).toFixed(1)} powers of 2, and K makes that up with an unimaginable margin.`} The statement is only a claim until proofs are released and checked.`}
+          {`This is an effective abc: a computer could in principle list every triple of quality above 1 + ε. But K is so large that the bound rules out ${recordCheck} of the 241 known good triples, and no triple that could ever be written down. ${slack >= 0 ? `For Reyssat’s triple rad(abc)^(1 + ε) is already larger than c, by ${slack.toFixed(1)} powers of 2, before K is even used.` : `For Reyssat’s triple rad(abc)^(1 + ε) falls short of c by ${(-slack).toFixed(1)} powers of 2, and K makes that up with an unimaginable margin.`} ${proved ? 'Lean accepts its proof; mathematicians have not yet refereed it.' : 'On 7 December this was a statement without a proof.'}`}
         </DemoCallout>
         <DemoNote>
-          Read from the archive statements_only.tar.gz downloaded from alpo.ge on 8 December 2026: 41 files, 7,424 lines, one sorry each. For comparison, the
-          Riemann hypothesis library released on 20 November 2026 contained complete proofs and was certified by the Lean FRO and the Mathlib Initiative on 21
-          November (see the Riemann Hypothesis module).
+          Read from the archive statements_only.tar.gz downloaded from alpo.ge on 8 December 2026: 41 files, 7,424 lines, one sorry each. The proofs
+          were received on 12 December, and Andrew Sutherland’s checks of all 41 finished by 16 December: 448 checks, all passed. The proof line count adds up separate
+          projects, and files used in several are counted each time. Whether the formal statements say what is intended is a question the checks do not settle.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

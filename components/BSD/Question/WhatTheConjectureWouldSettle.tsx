@@ -13,7 +13,7 @@ import { DEFAULT_LIMIT, cachedLData, cachedSearch, shortNumber } from './data';
 /**
  * For every squarefree n up to 60: L(E_n, 1) computed from point counts, the root number, Tunnell's
  * counts and whether the search found a triangle. Two routes to the same yes-or-no, A = 2B and
- * L(E_n, 1) = 0, are compared row by row; the conjecture would turn either into a proof.
+ * L(E_n, 1) = 0, are compared row by row; the conjecture turns either into a proof.
  */
 
 const NS = Array.from({ length: 60 }, (_, i) => i + 1).filter(isSquarefree);
@@ -154,7 +154,7 @@ function SelectedReadout({ row, n }: { row: Row | null; n: number }) {
       story += ` Here L′(E_n, 1) ≈ ${extra.leading.toFixed(6)} is numerically non-zero, and for order of vanishing 1 Gross–Zagier and Kolyvagin prove the rank is 1: ${row.n} is congruent even without a triangle in hand.`;
     }
   } else if (vanishes(row)) {
-    story = `The root number is +1, yet L(E_n, 1) vanishes numerically, to order ${extra.rank} (with root number +1 the order is even). No theorem turns a zero of order 2 or more into points; the conjecture predicts rank ${extra.rank}, and so a triangle.`;
+    story = `The root number is +1, yet L(E_n, 1) vanishes numerically, to order ${extra.rank} (with root number +1 the order is even). No published theorem turns a zero of order 2 or more into points; the conjecture says the rank is ${extra.rank}, so there is a triangle. The Lean proof of December 2026 covers this case.`;
   } else {
     story = `L(E_n, 1) ≠ 0, so by Coates and Wiles E_n has only finitely many rational points: ${row.n} is not congruent, unconditionally.`;
   }

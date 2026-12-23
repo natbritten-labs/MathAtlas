@@ -141,7 +141,7 @@ export default function MochizukiAndIutPage() {
           <li>Mochizuki claimed a proof of abc in 2012 through inter-universal Teichmüller theory; it was published in PRIMS in 2021.</li>
           <li>Scholze and Stix (2018) argue that the step from Theorem 3.11 to Corollary 3.12 fails: identifying copies of the real line loses a factor of order ℓ².</li>
           <li>Mochizuki replies that the copies must not be identified and that Corollary 3.12 does not compare the two sides directly.</li>
-          <li>Project LANA (July 2026) narrowed the question to one compatibility it cannot yet prove, and gave no verdict. Most number theorists regard abc as open.</li>
+          <li>Project LANA (July 2026) narrowed the question to one compatibility it cannot yet prove, and gave no verdict. The Lean proofs of abc released in December 2026 are separate work and do not settle whether IUT is correct.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
@@ -152,7 +152,7 @@ export default function MochizukiAndIutPage() {
           <Link href="/abc-conjecture/where-it-stands" className={LINK}>
             Where It Stands
           </Link>{' '}
-          for the other claims of 2026, and the{' '}
+          for the Lean proofs of December 2026, and the{' '}
           <Link href="/p-adic-numbers" className={LINK}>
             p-adic Numbers
           </Link>{' '}

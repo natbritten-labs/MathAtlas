@@ -2,7 +2,8 @@
  * Birch and Swinnerton-Dyer Module Configuration
  * Defines the structure and navigation for the Birch and Swinnerton-Dyer pages
  *
- * One of the seven Millennium Prize problems, and still open: how many rational points does an
+ * One of the seven Millennium Prize problems (a Lean proof of the rank part was posted in December
+ * 2026; the full formula is open): how many rational points does an
  * elliptic curve have, and can a function built from counting its points modulo primes tell? The
  * module computes both sides live: rational points by chords and tangents, their heights and the
  * lattice they form, point counts modulo primes and the L-function they build, every term of the
@@ -120,7 +121,7 @@ export const BSD_PAGES: BsdPageInfo[] = [
     title: 'Where It Stands',
     shortTitle: 'Where It Stands',
     description:
-      'The rank is known to match when the L-function vanishes at most once, the rank statement holds for most curves, the formula has been checked numerically for hundreds of thousands, and the conjecture is open in general. What is known, what is claimed, and what a proof would bring',
+      'Published theorems cover curves whose L-function vanishes at most once. In December 2026 a Lean proof extended the rank statement to every curve; it is checked by computer and not yet refereed, and the full formula is open. What is known, what is claimed, and what a proof brings',
     demoCount: 3,
   },
 ];

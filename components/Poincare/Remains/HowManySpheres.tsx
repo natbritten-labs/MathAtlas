@@ -65,7 +65,7 @@ function ThetaChart({ selected, onSelect }: { selected: number; onSelect: (n: nu
             key={e.n}
             role="button"
             tabIndex={0}
-            aria-label={`Dimension ${e.n}: ${unknown ? 'unknown' : `${e.order} smooth structure${e.order === BigInt(1) ? '' : 's'}`}`}
+            aria-label={`Dimension ${e.n}: ${unknown ? 'more than one by the Lean proofs of December 2026, exact count unknown' : `${e.order} smooth structure${e.order === BigInt(1) ? '' : 's'}`}`}
             aria-pressed={isSel}
             onClick={() => onSelect(e.n)}
             onKeyDown={(ev) => {
@@ -126,8 +126,8 @@ function describe(e: ThetaEntry): React.ReactNode {
   if (e.status === 'unknown')
     return (
       <>
-        <strong>Dimension 4: unknown.</strong> Freedman proved in 1982 that a homotopy 4-sphere is a topological sphere, but nobody knows whether S⁴ has an exotic
-        smooth twin. This is the smooth 4-dimensional Poincaré conjecture, still open as of 2026.
+        <strong>Dimension 4: more than one.</strong> Freedman proved in 1982 that a homotopy 4-sphere is a topological sphere. In December 2026 two computer-checked Lean proofs,
+        not yet refereed, showed that S⁴ has an exotic smooth twin. How many it has is not something those proofs settle, so the bar keeps its question mark.
       </>
     );
   const order = e.order as bigint;
@@ -224,7 +224,7 @@ export function HowManySpheres() {
           <Key colour={INK.good}>one smooth sphere</Key>
           <Key colour={INK.bad}>exotic spheres exist</Key>
           <Key colour={INK.loop} dashed>
-            unknown
+            count unknown
           </Key>
         </Legend>
         <DemoCallout>{describe(entry)}</DemoCallout>
@@ -232,7 +232,7 @@ export function HowManySpheres() {
           <DemoStat value={entry.order === null ? '?' : groupDigits(entry.order)} label={`|Θ_${selected}|, smooth ${selected}-spheres`} />
           <DemoStat value={entry.bP === null ? '—' : groupDigits(entry.bP)} label={`|bP_${selected + 1}|`} />
           <DemoStat value={entry.cokerJ === null ? '—' : entry.cokerJ} label={`|coker J_${selected}|`} />
-          <DemoStat value={`${exoticDims} of 19`} label="known dimensions ≤ 20 with exotic spheres" />
+          <DemoStat value={`${exoticDims} of 19`} label="dimensions ≤ 20 with exotic spheres, among those counted" />
         </div>
         <DemoControls>
           <div className="w-full">

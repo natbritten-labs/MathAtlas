@@ -21,7 +21,7 @@ export default function AlmostAlwaysTruePage() {
     <AbcConjecturePageLayout slug="almost-always-true">
       <PageHeader title="Almost Always True" theme="violet">
         <p>
-          The abc conjecture says that for each ε &gt; 0 only finitely many triples have rad(abc) &lt; c<sup>1−ε</sup>. Nobody can prove finitely many. What can
+          The abc conjecture says that for each ε &gt; 0 only finitely many triples have rad(abc) &lt; c<sup>1−ε</sup>. Without using abc itself, nobody can prove finitely many. What can
           be proved is that there are few: among the roughly X² coprime triples with c ≤ X, the exceptions number at most about X<sup>2/3</sup>, a classical
           count, and since 2024 a run of papers has pushed that exponent down to 0.6. In that sense the conjecture is true almost always. These are preprints
           from 2024 to 2026, cited by arXiv number and date.

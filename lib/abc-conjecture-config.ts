@@ -121,7 +121,7 @@ export const ABC_PAGES: LessonInfo[] = [
     title: 'Where It Stands',
     shortTitle: 'Where It Stands',
     description:
-      'A dated status board: what is proved, what abc would imply and what is known without it, and the unverified December 2026 announcement',
+      'A dated status board: what is proved, what abc implies and what is known without it, and the two Lean proofs of December 2026, checked by computer and not yet refereed',
     demoCount: 3,
   },
 ];

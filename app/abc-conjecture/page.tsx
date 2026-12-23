@@ -54,8 +54,9 @@ export default function AbcConjectureOverview() {
         Yet the second number is 3¹⁰ · 109 and the sum is 23⁵, so the three numbers between them use only the primes
         2, 3, 23 and 109, whose product is far smaller than the sum. The abc conjecture, stated by Joseph Oesterlé and
         David Masser in 1985, says this can only happen to a limited degree: for every ε &gt; 0, c is less than
-        rad(abc)<sup>1+ε</sup> for all but finitely many triples. It would give short proofs of Fermat’s Last Theorem for
-        large exponents, of Mordell’s conjecture and of dozens of other results, and it is still open. This module
+        rad(abc)<sup>1+ε</sup> for all but finitely many triples. It gives short proofs of Fermat’s Last Theorem for
+        large exponents, of Mordell’s conjecture and of dozens of other results, and two
+        computer-checked proofs of it were released in December 2026, neither refereed yet. This module
         computes it through <strong>{demoCount(getModule('abc-conjecture'))} interactive demonstrations</strong>: factor
         sums with every prime in colour, find every hit up to two million and recompute the records, prove the
         polynomial version, build the Frey curve of a triple, search for Wieferich primes, set the proved bounds against

@@ -109,8 +109,8 @@ export default function HigherDimensionsFirstPage() {
             <strong>Dimension four, 1982.</strong> In dimension 4 the Whitney trick fails, and the topological version of the conjecture held out for another twenty years.
             Michael Freedman proved it in 1982 by building the missing discs from an infinite construction, Casson handles, named after Andrew Casson, who introduced them:
             a tower of kinked discs, each stage patching the problems of the last, which Freedman showed is, topologically, an ordinary open handle. The result is topological
-            only, and Freedman received the Fields Medal in 1986. Whether every smooth homotopy 4-sphere is the standard smooth S⁴ is still unknown; it is the smooth
-            4-dimensional Poincaré conjecture, discussed in{' '}
+            only, and Freedman received the Fields Medal in 1986. Whether every smooth homotopy 4-sphere is the standard smooth S⁴ is the smooth
+            4-dimensional Poincaré conjecture. Lean proofs posted in December 2026, not yet refereed, say that it is false; see{' '}
             <Link href="/poincare-conjecture/what-remains" className={LINK}>
               What Remains
             </Link>

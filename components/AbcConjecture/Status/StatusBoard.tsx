@@ -10,7 +10,7 @@ import { ABC_PAGES } from '@/lib/abc-conjecture-config';
 /** The state of the abc conjecture on one board, dated. Filter by kind and open a card for detail. */
 
 const KIND_STYLE: Record<StatusKind, { colour: string; label: string }> = {
-  open: { colour: '#fb7185', label: 'Open' },
+  checked: { colour: '#22d3ee', label: 'Lean proof, not yet refereed' },
   proved: { colour: '#34d399', label: 'Proved' },
   computed: { colour: '#fb923c', label: 'Computed' },
   disputed: { colour: '#fbbf24', label: 'Disputed claim' },
@@ -20,7 +20,7 @@ const KIND_STYLE: Record<StatusKind, { colour: string; label: string }> = {
 const KINDS = Object.keys(KIND_STYLE) as StatusKind[];
 
 export function StatusBoard() {
-  const [shown, setShown] = useState<Record<StatusKind, boolean>>({ open: true, proved: true, computed: true, disputed: true, claimed: true });
+  const [shown, setShown] = useState<Record<StatusKind, boolean>>({ checked: true, proved: true, computed: true, disputed: true, claimed: true });
   const [open, setOpen] = useState<string>('abc');
   const items = STATUS_BOARD.filter((s) => shown[s.kind]);
   const current = STATUS_BOARD.find((s) => s.id === open);
@@ -74,16 +74,16 @@ export function StatusBoard() {
         </div>
       )}
       <DemoControls>
-        <DemoCallout tone="rose">
+        <DemoCallout tone="violet">
           {current?.kind === 'claimed'
-            ? 'An announcement with statements but no proofs cannot be checked by anyone yet. Until proofs are released and checked, the conjecture stays open.'
+            ? 'Papers on their own have to be read and checked by people, and that has not happened yet.'
             : current?.kind === 'disputed'
               ? 'Published in a refereed journal, and not accepted by most of the experts who have studied the disputed step. Both facts are true at once.'
               : current?.kind === 'proved'
                 ? 'This much is settled, and it is either weaker than abc or a different setting from it.'
                 : current?.kind === 'computed'
                   ? 'Data of this kind can refute the conjecture in a strong form but never prove it.'
-                  : `The bottom line, on ${formatDate(STATUS_DATE)}: the abc conjecture is open.`}
+                  : `The bottom line, on ${formatDate(STATUS_DATE)}: a computer has checked two separate proofs of abc, and mathematicians have not yet refereed either.`}
         </DemoCallout>
         <DemoNote>
           This board is dated. Claims about recent work will age: check the sources for anything after {formatDate(STATUS_DATE)}.

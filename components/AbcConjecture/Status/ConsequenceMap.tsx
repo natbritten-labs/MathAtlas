@@ -9,8 +9,8 @@ import { ABC_PAGES } from '@/lib/abc-conjecture-config';
 import { INK } from '../shared/canvas';
 
 /**
- * What abc would imply, around a circle. “Known today” colours each consequence by what is proved
- * without abc; “If abc is true” lights them all. Select one to compare.
+ * What abc implies, around a circle. “Known without abc” colours each consequence by what published
+ * theorems prove without it; “With abc” lights them all. Select one to compare.
  */
 
 const STATUS_COLOUR: Record<KnownStatus, string> = { proved: '#34d399', partly: '#fbbf24', open: '#fb7185' };
@@ -53,8 +53,8 @@ export function ConsequenceMap() {
         <OptionGroup
           aria-label="View"
           options={[
-            { value: 'today' as const, label: 'Known today' },
-            { value: 'abc' as const, label: 'If abc is true' },
+            { value: 'today' as const, label: 'Known without abc' },
+            { value: 'abc' as const, label: 'With abc' },
           ]}
           value={view}
           onValueChange={setView}
@@ -118,18 +118,19 @@ export function ConsequenceMap() {
       <DemoControls>
         <DemoCallout tone={view === 'abc' ? 'violet' : 'emerald'}>
           {view === 'abc'
-            ? `If abc is true, all ${n} follow, most in a few lines; several need abc over number fields, or an effective version with explicit constants. That is why one conjecture is worth so much attention.`
+            ? `With abc, all ${n} follow, most in a few lines; several need abc over number fields, or an effective version with explicit constants. The Lean proofs of December 2026 cover those forms too, though they are not yet refereed.`
             : `Without abc, ${counts.proved} of these ${n} are proved, ${counts.partly} partly, and ${counts.open} are open. ${
                 c.status === 'proved'
                   ? `${c.title} was proved another way, at great length; abc would give a short proof.`
                   : c.status === 'partly'
                     ? `For ${c.title}, abc would add what is still missing, typically effectiveness or uniformity.`
-                    : `${c.title} is open, and abc is the most direct route anyone knows.`
+                    : `No published theorem settles ${c.title}; abc does.`
               }`}
         </DemoCallout>
         <DemoNote>
           Implications as cited: Silverman (1988), Elkies (1991), Bombieri (1994), Granville (1998), Granville and Stark (2000), Nitaj (1996), Oesterlé (1988),
-          Dąbrowski (1996). “Partly” means a weaker or ineffective form is proved.
+          Dąbrowski (1996). “Partly” means a weaker or ineffective form is proved. The colours count published theorems only: Szpiro’s conjecture and effective forms of Mordell and Roth are also among
+          the statements with Lean proofs of December 2026.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

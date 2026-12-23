@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { claimedBoundExcludes, claimedConstantLogs, CONSEQUENCES, STATEMENT_FILES, STATUS_BOARD } from '@/lib/abc/status';
+import { claimedBoundExcludes, claimedConstantLogs, CONSEQUENCES, STATEMENT_FILES, STATUS_BOARD, STATUS_DATE } from '@/lib/abc/status';
 import { ellStar, isOddPrime, IUT_EVENTS, PROOF_CHAIN, thetaScaleFactor, thetaScaleFactorBySum } from '@/lib/abc/iut';
 import { ABC_PAGES } from '@/lib/abc-conjecture-config';
 import { RECORD_TRIPLES } from '@/lib/abc/records';
@@ -7,9 +7,13 @@ import { RECORD_TRIPLES } from '@/lib/abc/records';
 const slugs = new Set(ABC_PAGES.map((p) => p.slug));
 
 describe('the status board', () => {
-  it('says the conjecture is open', () => {
-    expect(STATUS_BOARD.find((s) => s.id === 'abc')!.kind).toBe('open');
-    expect(STATUS_BOARD.find((s) => s.id === 'alpoge')!.kind).toBe('claimed');
+  it('marks the December 2026 Lean proofs as checked, not as refereed theorems', () => {
+    expect(STATUS_DATE).toBe('2026-12-23');
+    const checked = STATUS_BOARD.filter((s) => s.kind === 'checked');
+    expect(checked.map((s) => s.id)).toEqual(['abc', 'openai', 'alpoge', 'beal']);
+    for (const s of checked) expect(s.detail).toMatch(/refereed?/);
+    expect(STATUS_BOARD.find((s) => s.id === 'powerful')!.kind).toBe('claimed');
+    expect(STATUS_BOARD.find((s) => s.id === 'iut')!.kind).toBe('disputed');
   });
 
   it('links only to lessons that exist', () => {

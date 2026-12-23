@@ -1,4 +1,4 @@
-Here is something surprising. The abc conjecture is one of the hardest open problems about whole numbers, but if you swap whole numbers for polynomials, the same statement is a theorem, and its proof fits on a single page.
+Here is something surprising. The abc conjecture is one of the hardest problems about whole numbers, but if you swap whole numbers for polynomials, the same statement is a theorem, and its proof fits on a single page.
 
 For polynomials, the size of a number becomes the degree, and the radical becomes the number of distinct roots. So the theorem says this. If a plus b equals c, with no common factor, and not all three constant, then the largest of their degrees is at most the number of distinct roots of a times b times c, minus one. Walter Stothers proved it in 1981, and R. C. Mason found it again two years later.
 

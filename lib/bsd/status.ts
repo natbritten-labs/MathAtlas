@@ -1,14 +1,22 @@
 /**
  * Where the Birch and Swinnerton-Dyer conjecture stands, as data: the theorems, computations,
- * statistics and claims from 1963 to November 2026 with their dates and sources; the map of what is
+ * statistics and claims from 1963 to December 2026 with their dates and sources; the map of what is
  * proved for each analytic rank, with the date each cell changed; what is known for each curve in the
  * catalogue; the number of curves for which the full formula has been proved, by date; and the small
  * computations the "what a proof would bring" demo runs (Tunnell's verdicts over a range of n).
  *
- * Statuses: `proved` (refereed and published), `preprint` (posted, not yet published), `retracted`
- * (withdrawn by the platform or the authors), `record` (a statement, a prize, a workshop, a data set).
- * Every source was checked on 29 November 2026 (`AS_OF`): Clay Mathematics Institute pages, arXiv
- * abstracts and journal records (Crossref DOIs). Nothing is dated after that day.
+ * Statuses: `proved` (refereed and published), `checked` (a Lean proof, re-checked independently, not
+ * yet refereed), `preprint` (posted, not yet published), `retracted` (withdrawn by the platform or the
+ * authors), `record` (a statement, a prize, a workshop, a data set). Every source was checked on 29
+ * November 2026 (Clay Mathematics Institute pages, arXiv abstracts, Crossref DOIs), and the December
+ * entries on 23 December 2026 (`AS_OF`). Nothing is dated after that day.
+ *
+ * The December 2026 proof. On 19 December 2026 OpenAI posted four manuscripts and a Lean proof (the
+ * openai/math repository, family 386). What the Lean proof covers, as listed by Andrew Sutherland’s
+ * independent check (all 48 checks passed; page updated 20 December): for every elliptic curve over ℚ
+ * the rank equals the order of vanishing at s = 1, and Sha is finite; Sha is finite for every abelian
+ * variety over a number field; and the full formula over global function fields. It does not cover the
+ * leading coefficient over ℚ, so the `ppart` and `full` rows below are unchanged.
  *
  * Dates are ISO strings (YYYY-MM-DD) and compare as strings; when only the year or month is known the
  * date is the first of that year or month and `precision` says so. A paper is dated by its first
@@ -18,12 +26,12 @@ import type { CatalogueEntry } from './catalogue';
 import { searchTriangle, squarefreePart, tunnellCounts, rootNumberOfCongruentCurve } from './congruent';
 
 export type EventKind = 'theorem' | 'computation' | 'statistics' | 'claim' | 'milestone';
-export type EventStatus = 'proved' | 'preprint' | 'retracted' | 'record';
+export type EventStatus = 'proved' | 'checked' | 'preprint' | 'retracted' | 'record';
 export type Precision = 'day' | 'month' | 'year';
-type SourceKind = 'journal' | 'arxiv' | 'clay' | 'data' | 'preprint-server';
+type SourceKind = 'journal' | 'arxiv' | 'clay' | 'data' | 'preprint-server' | 'lean';
 
 export const EVENT_KINDS: EventKind[] = ['theorem', 'computation', 'statistics', 'claim', 'milestone'];
-export const EVENT_STATUSES: EventStatus[] = ['proved', 'preprint', 'retracted', 'record'];
+export const EVENT_STATUSES: EventStatus[] = ['proved', 'checked', 'preprint', 'retracted', 'record'];
 
 export const KIND_LABEL: Record<EventKind, string> = {
   theorem: 'theorem',
@@ -35,13 +43,14 @@ export const KIND_LABEL: Record<EventKind, string> = {
 
 export const STATUS_LABEL: Record<EventStatus, string> = {
   proved: 'proved, published',
+  checked: 'Lean proof, re-checked, not yet refereed',
   preprint: 'preprint, not yet published',
   retracted: 'retracted',
   record: 'on record',
 };
 
 /** The date of record: every source was checked on this day, and nothing is dated after it. */
-export const AS_OF = '2026-11-29';
+export const AS_OF = '2026-12-23';
 /** The first date the demos show: Birch and Swinnerton-Dyer’s first paper of computations. */
 export const START = '1963-01-01';
 
@@ -66,7 +75,7 @@ export const SOURCES = {
   wiles: doi('10.2307/2118559', 'Wiles, Modular elliptic curves and Fermat’s Last Theorem, Ann. of Math. 141 (1995)'),
   taylorWiles: doi('10.2307/2118560', 'Taylor and Wiles, Ring-theoretic properties of certain Hecke algebras, Ann. of Math. 141 (1995)'),
   bcdt: doi('10.1090/s0894-0347-01-00370-8', 'Breuil, Conrad, Diamond and Taylor, On the modularity of elliptic curves over ℚ, J. Amer. Math. Soc. 14 (2001)'),
-  clay: { label: 'Clay Mathematics Institute: the Birch and Swinnerton-Dyer conjecture (listed as unsolved)', url: 'https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/', kind: 'clay' } as Source,
+  clay: { label: 'Clay Mathematics Institute: the Birch and Swinnerton-Dyer conjecture (marked “Active” on 23 December 2026)', url: 'https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/', kind: 'clay' } as Source,
   clayPrizes: { label: 'Clay Mathematics Institute: the Millennium Prize Problems (announced 24 May 2000)', url: 'https://www.claymath.org/millennium-problems/', kind: 'clay' } as Source,
   wilesDescription: { label: 'Wiles, The Birch and Swinnerton-Dyer conjecture (the official problem description)', url: 'https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf', kind: 'clay' } as Source,
   dokchitser: doi('10.4007/annals.2010.172.567', 'T. and V. Dokchitser, On the Birch–Swinnerton-Dyer quotients modulo squares, Ann. of Math. 172 (2010)'),
@@ -92,6 +101,10 @@ export const SOURCES = {
     url: 'https://www.claymath.org/events/the-birch-and-swinnerton-dyer-conjecture-and-related-problems-recent-results/',
     kind: 'clay',
   } as Source,
+  openaiLean: { label: 'OpenAI, openai/math: history entry of 19 December 2026 (manuscripts and Lean proof)', url: 'https://github.com/openai/math/blob/main/history.md#december-19-2026', kind: 'lean' } as Source,
+  sutherlandCheck: { label: 'Andrew Sutherland (MIT): independent check of the Lean proof (updated 20 December 2026)', url: 'https://math.mit.edu/~drew/openai-bsd/', kind: 'lean' } as Source,
+  clayUpdate: { label: 'Clay Mathematics Institute: Millennium Prize Problems Update (23 December 2026)', url: 'https://www.claymath.org/news/millennium-prize-problems-update-2/', kind: 'clay' } as Source,
+  clayRules: { label: 'Clay Mathematics Institute: rules for the Millennium Prizes', url: 'https://www.claymath.org/millennium-problems/rules/', kind: 'clay' } as Source,
   cremona: { label: 'Cremona, Elliptic curve data (conductors up to 500,000)', url: 'https://johncremona.github.io/ecdata/', kind: 'data' } as Source,
 } satisfies Record<string, Source>;
 
@@ -220,7 +233,7 @@ const RAW_EVENTS: TimelineEvent[] = [
     status: 'record',
     title: 'A Millennium Prize problem',
     who: 'Clay Mathematics Institute; problem description by Andrew Wiles',
-    what: 'Announced in Paris as one of seven Millennium Prize problems, with US $1 million for a solution. It is still listed as unsolved.',
+    what: 'Announced in Paris as one of seven Millennium Prize problems, with US $1 million for a solution. No prize has been awarded for it.',
     sources: [SOURCES.clayPrizes, SOURCES.clay, SOURCES.wilesDescription],
   },
   {
@@ -399,6 +412,28 @@ const RAW_EVENTS: TimelineEvent[] = [
     what: '“The Birch and Swinnerton-Dyer Conjecture and Related Problems: Recent Results”, 21–25 September 2026, at the Mathematical Institute in Oxford, during the Clay Research Conference week.',
     sources: [SOURCES.clayWorkshop],
   },
+  {
+    id: 'openai-lean',
+    date: '2026-12-19',
+    precision: 'day',
+    kind: 'theorem',
+    status: 'checked',
+    title: 'A Lean proof of the rank part',
+    who: 'OpenAI; checked independently by Andrew Sutherland (MIT)',
+    what: 'A computer-checked proof, nearly three million lines of Lean, that the rank equals the order of vanishing and Sha is finite for every elliptic curve over ℚ. It does not prove the formula for the leading coefficient over ℚ. The accompanying manuscripts are not yet refereed.',
+    sources: [SOURCES.openaiLean, SOURCES.sutherlandCheck],
+  },
+  {
+    id: 'clay-update',
+    date: '2026-12-23',
+    precision: 'day',
+    kind: 'milestone',
+    status: 'record',
+    title: 'The Clay Institute responds',
+    who: 'Clay Mathematics Institute',
+    what: 'Called the 19 December release “an event of comparable importance” to the Lean proof of the Riemann hypothesis a month earlier, said the path to “the required state of rigorous human understanding will undoubtedly be arduous”, and marked the problem “Active”. The prize rules ask for publication, two years, and general acceptance.',
+    sources: [SOURCES.clayUpdate, SOURCES.clay, SOURCES.clayRules],
+  },
 ];
 
 /** Every event, in date order. */
@@ -501,16 +536,20 @@ export const STATEMENT_LABEL: Record<Statement, string> = {
   full: 'the full formula',
 };
 
-/** How much is proved: for every curve, for infinitely many or a large range, for particular curves, or nothing. */
-export type Level = 'all' | 'many' | 'some' | 'open';
-export const LEVELS: Level[] = ['all', 'many', 'some', 'open'];
+/**
+ * How much is proved: for every curve by published theorems, for every curve by a Lean proof not yet
+ * refereed, for infinitely many or a large range, for particular curves, or nothing.
+ */
+export type Level = 'all' | 'lean' | 'many' | 'some' | 'open';
+export const LEVELS: Level[] = ['all', 'lean', 'many', 'some', 'open'];
 export const LEVEL_LABEL: Record<Level, string> = {
   all: 'proved for all curves',
+  lean: 'Lean proof for all curves, not yet refereed',
   many: 'proved for many curves',
   some: 'known for particular curves',
   open: 'open',
 };
-const LEVEL_RANK: Record<Level, number> = { open: 0, some: 1, many: 2, all: 3 };
+const LEVEL_RANK: Record<Level, number> = { open: 0, some: 1, many: 2, lean: 3, all: 4 };
 
 interface CellChange {
   date: string;
@@ -524,11 +563,14 @@ export interface Cell {
   statement: Statement;
   /** Changes in date order; before the first the cell is open. */
   history: CellChange[];
-  /** What is known as of November 2026, precisely. */
+  /** What is known as of December 2026, precisely. */
   now: string;
 }
 
 const cell = (rank: RankColumn, statement: Statement, now: string, history: CellChange[]): Cell => ({ rank, statement, now, history });
+
+/** The change the December 2026 Lean proof made to the rank and Sha cells it reaches. */
+const LEAN_CHANGE: CellChange = { date: '2026-12-19', level: 'lean', eventIds: ['openai-lean'], note: 'Every curve, by a computer-checked proof.' };
 
 export const CELLS: Cell[] = [
   cell(0, 'rank', 'If L(E, 1) ≠ 0 then E has rank 0, for every curve over ℚ.', [
@@ -562,18 +604,19 @@ export const CELLS: Cell[] = [
   cell(1, 'full', 'Proved for every curve of rank 1 and conductor below 5000; not in general.', [
     { date: '2010-10-12', level: 'some', eventIds: ['miller'], note: 'Curves of conductor below 5000 (finished by Creutz and Miller in 2011).' },
   ]),
-  cell(2, 'rank', 'No theorem. For particular curves such as 389a1 the rank (from points and a descent) and the order of vanishing (an exact zero of L and a second derivative that is not zero) are each established by computation, and agree; this map leaves the cell open because no theorem links the two.', []),
-  cell(2, 'sha', 'Open: Sha is not known to be finite for a single curve of analytic rank 2 or more.', []),
-  cell(2, 'ppart', 'Open: descents can bound the p-part of Sha for particular curves, but the analytic side is known only numerically.', []),
-  cell(2, 'full', 'Open: the formula is checked numerically, never proved.', []),
-  cell(3, 'rank', 'No theorem. For 5077a1, Buhler, Gross and Zagier proved the order of vanishing is exactly 3, and its rank is 3.', [
+  cell(2, 'rank', 'A Lean proof covers every curve; no published theorem does. For particular curves such as 389a1 the rank (from points and a descent) and the order of vanishing (an exact zero of L and a second derivative that is not zero) had each been established by computation, and agree.', [LEAN_CHANGE]),
+  cell(2, 'sha', 'A Lean proof covers every curve. Before it, Sha was not known to be finite for a single curve of analytic rank 2 or more, and no published theorem says so yet.', [LEAN_CHANGE]),
+  cell(2, 'ppart', 'Open: the Lean proof does not cover it. Descents can bound the p-part of Sha for particular curves, but the analytic side is known only numerically.', []),
+  cell(2, 'full', 'Open: the formula is checked numerically, never proved, and the Lean proof does not cover it.', []),
+  cell(3, 'rank', 'A Lean proof covers every curve; no published theorem does. For 5077a1, Buhler, Gross and Zagier proved in 1985 that the order of vanishing is exactly 3, and its rank is 3.', [
     { date: '1985-01-01', level: 'some', eventIds: ['bgz'], note: '5077a1.' },
+    LEAN_CHANGE,
   ]),
-  cell(3, 'sha', 'Open.', []),
+  cell(3, 'sha', 'A Lean proof covers every curve; no published theorem covers any.', [LEAN_CHANGE]),
   cell(3, 'ppart', 'Open.', []),
   cell(3, 'full', 'Open: checked numerically only.', []),
-  cell(4, 'rank', 'Open: no curve has been proved to have analytic rank 4 or more. Curves with rank 4 and more are known, and their L-functions look numerically like they vanish to that order.', []),
-  cell(4, 'sha', 'Open.', []),
+  cell(4, 'rank', 'A Lean proof covers every curve, so curves with proved rank 4 and more also have analytic rank 4 and more. Before it no curve had been proved to have analytic rank that high: their L-functions only looked, numerically, as if they vanished to that order.', [LEAN_CHANGE]),
+  cell(4, 'sha', 'A Lean proof covers every curve; no published theorem covers any.', [LEAN_CHANGE]),
   cell(4, 'ppart', 'Open.', []),
   cell(4, 'full', 'Open.', []),
 ];
@@ -602,7 +645,7 @@ export function isMonotone(c: Cell): boolean {
 
 /** How many cells are at each level on a date. */
 export function levelTally(date: string): Record<Level, number> {
-  const tally: Record<Level, number> = { all: 0, many: 0, some: 0, open: 0 };
+  const tally: Record<Level, number> = { all: 0, lean: 0, many: 0, some: 0, open: 0 };
   for (const c of CELLS) tally[levelAt(c, date)]++;
   return tally;
 }
@@ -618,8 +661,10 @@ export interface CurveKnowledge {
   sha: string;
   /** The full formula for this curve. */
   formula: string;
-  /** Whether rank = analytic rank, finite Sha and the formula are each proved for this curve. */
+  /** Whether published theorems and computations prove rank = analytic rank, finite Sha and the formula for this curve. */
   proved: { rank: boolean; sha: boolean; formula: boolean };
+  /** What the Lean proof of December 2026 covers for this curve, when it goes beyond the published theorems. */
+  lean?: { rank: boolean; sha: boolean };
   eventIds: string[];
 }
 
@@ -629,24 +674,27 @@ export const FULL_FORMULA_CONDUCTOR_BOUND = 5000;
 const HIGH_RANK: Record<string, CurveKnowledge> = {
   '389a1': {
     rank: 'Rank 2 from two independent points and a descent; L(E, 1) = 0 exactly and L″(E, 1) ≠ 0, so the two agree for this curve.',
-    sha: 'Not known to be finite. The formula predicts order 1.',
+    sha: 'Finite, by the Lean proof of December 2026; no published theorem says so. The formula predicts order 1.',
     formula: 'Checked numerically, not proved.',
     proved: { rank: true, sha: false, formula: false },
-    eventIds: [],
+    lean: { rank: true, sha: true },
+    eventIds: ['openai-lean'],
   },
   '5077a1': {
     rank: 'Rank 3 from three independent points and a descent; Buhler, Gross and Zagier proved L vanishes to order exactly 3.',
-    sha: 'Not known to be finite. The formula predicts order 1.',
+    sha: 'Finite, by the Lean proof of December 2026; no published theorem says so. The formula predicts order 1.',
     formula: 'Checked numerically, not proved.',
     proved: { rank: true, sha: false, formula: false },
-    eventIds: ['bgz'],
+    lean: { rank: true, sha: true },
+    eventIds: ['bgz', 'openai-lean'],
   },
   '234446a1': {
-    rank: 'Rank 4 from four independent points and a descent. L(E, 1) = 0 exactly and the odd derivatives vanish by symmetry, but L″(E, 1) = 0 is seen only numerically, so order 4 is not proved.',
-    sha: 'Not known to be finite. The formula predicts order 1.',
+    rank: 'Rank 4 from four independent points and a descent. L(E, 1) = 0 exactly and the odd derivatives vanish by symmetry, but L″(E, 1) = 0 is seen only numerically. That the order is exactly 4 follows from the Lean proof of December 2026.',
+    sha: 'Finite, by the Lean proof of December 2026; no published theorem says so. The formula predicts order 1.',
     formula: 'Checked numerically, not proved.',
     proved: { rank: false, sha: false, formula: false },
-    eventIds: [],
+    lean: { rank: true, sha: true },
+    eventIds: ['openai-lean'],
   },
 };
 
@@ -676,7 +724,8 @@ export function curveKnowledge(entry: Pick<CatalogueEntry, 'label' | 'rank' | 'c
 /**
  * The status of n as a congruent number today: `not-congruent` (A ≠ 2B: proved, by Tunnell with
  * Coates–Wiles), `congruent` (a triangle was found: proved), or `pending` (A = 2B and no triangle
- * found in the search: congruent if the conjecture holds for y² = x³ − n²x).
+ * found in the search: congruent by the rank part of the conjecture for y² = x³ − n²x, which the Lean
+ * proof of December 2026 covers).
  */
 export type CongruentStatus = 'not-congruent' | 'congruent' | 'pending';
 
@@ -688,7 +737,7 @@ export interface CongruentVerdict {
   /** The sign of the functional equation of E for the squarefree part. */
   rootNumber: 1 | -1;
   today: CongruentStatus;
-  /** What the conjecture would make of n: congruent exactly when A = 2B. */
+  /** What the rank part of the conjecture makes of n: congruent exactly when A = 2B. */
   ifConjecture: 'congruent' | 'not-congruent';
   /** The sides of a triangle found, as fractions written out, when one was found for the squarefree part. */
   triangle: [string, string, string] | null;
@@ -749,7 +798,9 @@ export function tallyVerdicts(verdicts: readonly CongruentVerdict[]): CongruentT
  * What theorems say about a hypothetical curve with a given rank and order of vanishing:
  * `agrees` (the two are equal: no contradiction), `excluded` (a theorem rules it out for every
  * curve), `excluded-if-sha-finite` (ruled out whenever Sha, or its p-part, is finite, so such a curve
- * would also need an infinite Sha), or `open` (nothing known rules it out).
+ * would also need an infinite Sha), or `open` (no published theorem rules it out). These are verdicts of
+ * published theorems; `leanExcludes` says whether the Lean proof of December 2026 rules the curve out,
+ * which it does whenever the two numbers differ.
  */
 export type DisproofVerdict = 'agrees' | 'excluded' | 'excluded-if-sha-finite' | 'open';
 
@@ -757,6 +808,8 @@ export interface HypotheticalCurve {
   rank: number;
   analyticRank: number;
   verdict: DisproofVerdict;
+  /** Whether the Lean proof of the rank part rules this curve out where published theorems do not. */
+  leanExcludes: boolean;
   /** Why, in a sentence. */
   why: string;
   eventIds: string[];
@@ -772,7 +825,14 @@ export interface HypotheticalCurve {
  */
 export function hypotheticalCurve(rank: number, analyticRank: number): HypotheticalCurve | null {
   if (!Number.isInteger(rank) || !Number.isInteger(analyticRank) || rank < 0 || analyticRank < 0) return null;
-  const out = (verdict: DisproofVerdict, why: string, eventIds: string[]): HypotheticalCurve => ({ rank, analyticRank, verdict, why, eventIds });
+  const out = (verdict: DisproofVerdict, why: string, eventIds: string[]): HypotheticalCurve => ({
+    rank,
+    analyticRank,
+    verdict,
+    leanExcludes: verdict === 'open' || verdict === 'excluded-if-sha-finite',
+    why,
+    eventIds,
+  });
   if (rank === analyticRank) return out('agrees', 'The rank equals the order of vanishing, as the conjecture predicts: every curve computed so far sits here.', []);
   if (analyticRank <= 1)
     return out('excluded', `If L vanishes to order ${analyticRank}, the rank is ${analyticRank}: Gross–Zagier and Kolyvagin, for every curve once modularity was proved.`, [
@@ -785,14 +845,14 @@ export function hypotheticalCurve(rank: number, analyticRank: number): Hypotheti
   if (rank === 1)
     return out(
       'open',
-      'Not ruled out in general. For curves meeting conditions at the bad primes, rank 1 with a finite Sha forces the order of vanishing to be 1 (the converse theorems of Skinner and Zhang), so such a curve would need to fail those conditions or have infinite Sha.',
+      'There are partial results: for curves meeting conditions at the bad primes, rank 1 with a finite Sha forces the order of vanishing to be 1 (the converse theorems of Skinner and Zhang), so such a curve would need to fail those conditions or have infinite Sha.',
       ['skinner', 'zhang'],
     );
   if (rank === 0)
     return out(
       'open',
-      'Not ruled out in general. For curves with complex multiplication, rank 0 with a finite p-part of Sha forces L(E, 1) ≠ 0 (Burungale and Tian), so such a curve would need to lack complex multiplication or have infinite Sha.',
+      'There are partial results: for curves with complex multiplication, rank 0 with a finite p-part of Sha forces L(E, 1) ≠ 0 (Burungale and Tian), so such a curve would need to lack complex multiplication or have infinite Sha.',
       ['burungale-tian'],
     );
-  return out('open', 'Nothing known rules this out. Such a curve would disprove the conjecture; none is known, and none has turned up in any table.', []);
+  return out('open', 'No published theorem rules this out. Such a curve would disprove the conjecture; none is known, and none has turned up in any table.', []);
 }
