@@ -29,8 +29,10 @@ export function ZerosMustExist() {
   const start = inv(p[0]);
   const curve = useMemo(() => Array.from({ length: 121 }, (_, k) => {
     const x = (FAR * k) / 120;
-    return [x, abs(averageOver(p, x, 360))] as const;
-  }), [p]);
+    // on a zero's own circle 1/p is infinite and there is no average
+    const blocked = roots.some((z) => Math.abs(abs(z) - x) < 0.04);
+    return [x, blocked ? NaN : abs(averageOver(p, x, 360))] as const;
+  }), [p, roots]);
   const mean = averageOver(p, R);
   const sizes = roots.map(abs);
   const inside = sizes.filter((s) => s < R).length;

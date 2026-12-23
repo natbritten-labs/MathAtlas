@@ -183,6 +183,7 @@ function drawAxes(pen: Pen, view: View, onPortrait: boolean) {
   ctx.fillStyle = 'rgba(241, 245, 249, 0.92)';
   const put = (s: string, px: number, py: number) => (ctx.strokeText(s, px, py), ctx.fillText(s, px, py));
   const show = (v: number, digits: number) => {
+    if (Math.abs(v) < 1e-14) return '0';
     const far = Math.max(Math.abs(view.re), Math.abs(view.im));
     if (digits > 5 && far > 0) return (v < 0 ? '−' : '') + Math.abs(v).toFixed(Math.min(12, digits));
     return v.toFixed(digits).replace('-', '−');
