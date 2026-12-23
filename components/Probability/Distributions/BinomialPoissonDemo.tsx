@@ -40,7 +40,7 @@ export function BinomialPoissonDemo() {
       : ' Increase n to make each chance rarer while keeping the average fixed.';
 
   return (
-    <DemoFrame>
+    <DemoFrame embedId="binomial-and-poisson-distributions">
       <ChartPanel>
         <BarChart
           labels={ks.map(String)}

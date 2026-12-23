@@ -88,7 +88,7 @@ export function WindingMachine() {
     message = `Near a frequency in the signal the balance is imperfect, and the centre drifts out to ${fmt(size, 3)}. Over a longer stretch of signal the peaks in the sky-blue spectrum get narrower: each is about 1/T = ${fmt(1 / duration, 2)} Hz wide.`;
 
   return (
-    <DemoFrame>
+    <DemoFrame embedId="complex-exponentials">
       <div className="grid gap-3 p-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <svg viewBox={`0 0 ${PLANE} ${PLANE}`} width="100%" className="block rounded" style={{ background: INK.background }} role="img" aria-label="The signal wound round the origin, with its centre of mass">
           <line x1={0} x2={PLANE} y1={PLANE / 2} y2={PLANE / 2} stroke={INK.axis} />

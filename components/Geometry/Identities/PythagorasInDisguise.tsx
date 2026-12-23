@@ -72,7 +72,7 @@ export function PythagorasInDisguise() {
   const q = quadrant(degrees);
 
   return (
-    <DemoFrame>
+    <DemoFrame embedId="pythagorean-identities">
       <DemoControls className="border-b border-t-0">
         <OptionGroup options={MODES} value={mode} onValueChange={setMode} aria-label="Which identity" />
       </DemoControls>

@@ -302,7 +302,7 @@ export function FourierProjection() {
   const name = kind === 'cos' ? `a_${k}` : `b_${k}`;
 
   return (
-    <DemoFrame>
+    <DemoFrame embedId="fourier-projection">
       <MainPlot target={target} f={f} s={s} N={N} gibbs={gibbs} onPaint={onPaint} />
       <DemoControls>
         <div className="flex flex-wrap items-center gap-3">

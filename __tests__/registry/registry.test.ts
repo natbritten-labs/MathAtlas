@@ -21,7 +21,7 @@ const read = (file: string) => fs.readFileSync(path.join(root, file), 'utf8');
 const ids = MATH_MODULES.map((m) => m.id) as ModuleId[];
 
 /** Top-level app folders that are not math modules. */
-const NOT_MODULES = new Set(['about', '(atlases)', 'api', 'atlas', 'narrations', 'og', 'search', 'solve', 'the-cube']);
+const NOT_MODULES = new Set(['about', '(atlases)', 'api', 'atlas', 'embed', 'narrations', 'og', 'search', 'solve', 'the-cube']);
 
 /** The atlas homepages live in a route group, which adds no URL segment. */
 const ATLAS_GROUP = '(atlases)';

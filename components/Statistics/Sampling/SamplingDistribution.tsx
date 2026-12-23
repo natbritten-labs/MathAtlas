@@ -442,7 +442,7 @@ export function SamplingDistribution() {
   const enough = total >= 100;
 
   return (
-    <DemoFrame>
+    <DemoFrame embedId="sampling-distributions">
       <div className="relative">
         <canvas
           ref={canvasRef}

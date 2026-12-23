@@ -66,3 +66,4 @@ next-env.d.ts
 
 # Search corpus is regenerated from current content before dev, build, and tests
 /lib/search/generated-index.json
+/lib/generated-embeds/

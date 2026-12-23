@@ -293,7 +293,7 @@ export function DirectionalDerivative() {
   })();
 
   return (
-    <DemoFrame>
+    <DemoFrame embedId="directional-derivative">
       <div className="grid md:grid-cols-5">
         <div
           ref={containerRef}

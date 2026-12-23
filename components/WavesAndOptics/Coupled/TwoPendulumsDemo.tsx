@@ -102,7 +102,7 @@ export function TwoPendulumsDemo() {
   );
 
   return (
-    <DemoFrame>
+    <DemoFrame embedId="coupled-pendulums">
       <div ref={box}>
         <CanvasBox>
           <canvas ref={ref} className="h-[330px] w-full" role="img" aria-label="Two pendulums joined by a spring, and the share of the energy each holds over time" />

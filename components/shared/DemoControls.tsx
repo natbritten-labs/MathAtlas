@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Toggle } from '@/components/ui/toggle';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import type { AccentColor } from '@/components/shared/ModulePageLayout';
+import type { EmbedId } from '@/lib/share/embeds';
 import { DemoFields, useDemoField } from './DemoShare';
 import { choice, numeric } from '@/lib/share/demo';
 import { withMath } from './MathText';
@@ -21,7 +22,7 @@ const ON_STATE =
   'data-[state=on]:border-primary data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:hover:bg-primary/90';
 
 /** The card a demo lives in: the visual on top, DemoControls underneath. */
-export function DemoFrame({ className, children }: { className?: string; children: ReactNode }) {
+export function DemoFrame({ className, children, embedId }: { embedId?: EmbedId; className?: string; children: ReactNode }) {
   return (
     <div
       className={cn(
@@ -29,14 +30,14 @@ export function DemoFrame({ className, children }: { className?: string; childre
         className,
       )}
     >
-      <DemoFields>{children}</DemoFields>
+      <DemoFields embedId={embedId}>{children}</DemoFields>
     </div>
   );
 }
 
 /** The control panel beneath a demo's visual. */
 export function DemoControls({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={cn('space-y-4 border-t p-4', className)}>{children}</div>;
+  return <div data-demo-controls className={cn('space-y-4 border-t p-4', className)}>{children}</div>;
 }
 
 /** Small print under a demo: method notes, measured numbers, caveats. */

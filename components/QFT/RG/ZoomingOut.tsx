@@ -257,7 +257,7 @@ export function ZoomingOut() {
   const ready = count >= 20;
 
   return (
-    <DemoFrame>
+    <DemoFrame embedId="renormalization-group">
       <div className="grid gap-px sm:grid-cols-3" style={{ background: INK.background }}>
         {panelRefs.map((ref, k) => (
           <figure key={k} className="m-0">

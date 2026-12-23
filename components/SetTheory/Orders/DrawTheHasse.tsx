@@ -159,7 +159,7 @@ export function DrawTheHasse() {
   const description = `Covering pairs: ${layout.edges.map(([a, b]) => `${poset.names[a]} below ${poset.names[b]}`).join(', ') || 'none'}.`;
 
   return (
-    <DemoFrame>
+    <DemoFrame embedId="hasse-diagrams">
       <div className="grid gap-4 p-3 md:grid-cols-2 md:p-4">
         <div className="space-y-1.5">
           <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Every pair of ≤</div>
