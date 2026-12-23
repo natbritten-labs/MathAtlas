@@ -7,6 +7,7 @@
  * passes through every given point and follows hyperbolic geodesics between them.
  */
 import { abs, add, conj, cx, div, isFinite2, mul, polar, scale, sqrt, sub, TAU, type Complex } from './arithmetic';
+import { distanceToSegment } from './contour';
 
 export interface RiemannMap {
   /** Region → unit disc, base point to 0. */
@@ -189,11 +190,26 @@ export function insidePolygon(p: readonly Complex[], z: Complex): boolean {
   return inside;
 }
 
+/** A curve sampled at `n` steps, and more finely wherever it bends or runs fast, so that it draws smooth. */
+function smoothCurve(at: (t: number) => Complex, a: number, b: number, n: number): Complex[] {
+  const out = [at(a)];
+  const add = (t0: number, z0: Complex, t1: number, z1: Complex, depth: number) => {
+    const t = (t0 + t1) / 2;
+    const m = at(t);
+    if (depth > 0 && distanceToSegment(m, z0, z1) > 0.003) {
+      add(t0, z0, t, m, depth - 1);
+      add(t, m, t1, z1, depth - 1);
+    } else out.push(m, z1);
+  };
+  for (let k = 0; k < n; k++) add(a + ((b - a) * k) / n, out[out.length - 1], a + ((b - a) * (k + 1)) / n, at(a + ((b - a) * (k + 1)) / n), 5);
+  return out;
+}
+
 /** Points along the images of circles |w| = r and rays of the disc, ready to draw. */
-export function polarGrid(map: RiemannMap, rings: number, rays: number, detail = 96): { rings: Complex[][]; rays: Complex[][] } {
+export function polarGrid(map: RiemannMap, rings: number, rays: number): { rings: Complex[][]; rays: Complex[][] } {
   const at = (r: number, t: number) => map.fromDisc(polar(r, t));
   return {
-    rings: Array.from({ length: rings }, (_, k) => Array.from({ length: detail + 1 }, (_, j) => at((k + 1) / (rings + 1), (TAU * j) / detail))),
-    rays: Array.from({ length: rays }, (_, k) => Array.from({ length: 25 }, (_, j) => at(0.999 * Math.sin((Math.PI * j) / 48), (TAU * k) / rays))),
+    rings: Array.from({ length: rings }, (_, k) => smoothCurve((t) => at((k + 1) / (rings + 1), t), 0, TAU, 48)),
+    rays: Array.from({ length: rays }, (_, k) => smoothCurve((s) => at(0.999 * Math.sin(s), (TAU * k) / rays), 0, Math.PI / 2, 12)),
   };
 }
