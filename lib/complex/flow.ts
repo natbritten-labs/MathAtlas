@@ -165,26 +165,32 @@ export function fringePoint(w: Complex, gap = 1): Complex {
   return scale(add(add(cx(1), w), exp(w)), gap / TAU);
 }
 
-/** The w with |Im w| ≤ π that `fringePoint` sends to z, by a coarse search and Newton's method. */
+/** The w with |Im w| ≤ π that `fringePoint` sends to z, by Newton's method from up to three starts. */
 export function fringeInverse(z: Complex, gap = 1): Complex {
   const t = scale(z, TAU / gap);
-  const [low, high] = [Math.min(-3, t.re - 2), Math.log(abs(t) + 3)];
-  let best = cx(0);
-  let miss = Infinity;
-  for (let i = 0; i <= 30; i++)
-    for (let j = 0; j <= 16; j++) {
-      const w = cx(low + ((high - low) * i) / 30, Math.PI * (j / 8 - 1) * 0.98);
-      const d = abs(sub(add(add(cx(1), w), exp(w)), t));
-      if (d < miss) [best, miss] = [w, d];
+  const miss = (w: Complex) => abs(sub(add(add(cx(1), w), exp(w)), t));
+  // far outside the plates w ≈ log t, deep between them w ≈ t − 1, and near the edge neither
+  const starts = [log(sub(t, log(add(t, cx(0, 1e-9))))), cx(t.re - 1, Math.max(-Math.PI, Math.min(Math.PI, t.im)))];
+  let near = cx(0);
+  for (let i = 0; i <= 16; i++) for (let j = 0; j <= 16; j++) {
+    const w = cx(-3 + i / 4, Math.PI * (j / 8 - 1) * 0.98);
+    if (miss(w) < miss(near)) near = w;
+  }
+  starts.push(near);
+  let best = near;
+  for (const start of starts) {
+    let w = start;
+    for (let k = 0; k < 40; k++) {
+      const e = exp(w);
+      const step = div(sub(add(add(cx(1), w), e), t), add(cx(1), e));
+      if (!(abs(step) < 1e6)) break;
+      // a full step can jump out of the strip near the plates' edges
+      const s = Math.min(1, 0.5 / (abs(step) || 1));
+      w = cx(w.re - s * step.re, Math.max(-Math.PI, Math.min(Math.PI, w.im - s * step.im)));
+      if (abs(step) < 1e-13) break;
     }
-  for (let k = 0; k < 40; k++) {
-    const e = exp(best);
-    const step = div(sub(add(add(cx(1), best), e), t), add(cx(1), e));
-    if (!(abs(step) < 1e6)) break;
-    // a full step can jump out of the strip near the plates' edges
-    const s = Math.min(1, 0.5 / (abs(step) || 1));
-    best = cx(best.re - s * step.re, Math.max(-Math.PI, Math.min(Math.PI, best.im - s * step.im)));
-    if (abs(step) < 1e-13) break;
+    if (miss(w) < miss(best)) best = w;
+    if (miss(best) < 1e-10) break;
   }
   return best;
 }

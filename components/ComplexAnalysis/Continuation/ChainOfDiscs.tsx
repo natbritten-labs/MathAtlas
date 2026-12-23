@@ -39,12 +39,12 @@ export function ChainOfDiscs() {
   const chain = useMemo(() => chainOfDiscs(f, settled), [f, settled]);
   const count = Math.max(1, Math.ceil((shown / 100) * chain.discs.length));
   const discs = chain.discs.slice(0, count);
-  const first = chain.discs[0];
-  const last = discs[discs.length - 1];
+  const first = chain.discs.at(0);
+  const last = discs.at(-1);
   const worst = Math.max(0, ...discs.map((d) => d.mismatch));
-  const at = last.centre;
+  const at = last?.centre ?? path[0];
   const plain = f.at(at.re, at.im);
-  const value = last.coefficients[0];
+  const value = last?.coefficients[0];
   const same = value && abs(sub(plain, value)) < 1e-6 * (1 + abs(value));
   const done = count === chain.discs.length;
   return (
@@ -81,13 +81,15 @@ export function ChainOfDiscs() {
         <LabeledSlider label="how far along" value={shown} min={1} max={100} displayValue={`${count} of ${chain.discs.length}`} onValueChange={setShown} />
         <Legend items={[[INK.path, 'the path'], [INK.white, 'discs where each series converges'], ['#94a3b8', 'centres, in the colour of the value carried there']]} />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <DemoStat value={first.coefficients[0] ? formatComplex(tidyZero(first.coefficients[0], 1e-6), 3) : '–'} label="value at the start" />
+          <DemoStat value={first?.coefficients[0] ? formatComplex(tidyZero(first.coefficients[0], 1e-6), 3) : '–'} label="value at the start" />
           <DemoStat value={value ? formatComplex(tidyZero(value, 1e-6), 3) : '–'} label="value carried to the last centre" />
           <DemoStat value={formatComplex(tidyZero(plain, 1e-6), 3)} label="what the formula’s own branch gives there" alarming={!same} />
           <DemoStat value={formatTiny(worst)} label="largest disagreement between neighbouring series" />
         </div>
         <DemoCallout tone={chain.stuck && done ? 'rose' : undefined}>
-          {chain.stuck && done
+          {!first
+            ? 'The function has no power series at the start of this path. Choose another function or another path.'
+            : chain.stuck && done
             ? 'The discs shrink as the path nears a singularity, and the chain cannot get past it. Go round.'
             : same
               ? 'The value carried along the path is the one the formula gives. Try a path that goes round a branch point.'

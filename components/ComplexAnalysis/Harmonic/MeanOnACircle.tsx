@@ -57,7 +57,7 @@ export function MeanOnACircle() {
   const known = finite && !touching && Number.isFinite(mean);
   const agree = known && Number.isFinite(centre) && Math.abs(mean - centre) < 1e-6 * Math.max(1, Math.abs(centre), hi.v - lo.v);
   const [a, b] = finite ? [Math.min(...round, Number.isFinite(centre) ? centre : Infinity), Math.max(...round, Number.isFinite(centre) ? centre : -Infinity)] : [0, 1];
-  const pad = Math.max(1e-3, 0.1 * (b - a));
+  const pad = Math.max(1e-3, 0.1 * (b - a), 1e-6 * Math.abs(b));
   return (
     <DemoFrame>
       <div className="grid items-center gap-3 p-3 sm:p-4 md:grid-cols-2">
@@ -80,7 +80,7 @@ export function MeanOnACircle() {
           x={[0, 360]}
           y={[a - pad, b + pad]}
           xTicks={[0, 90, 180, 270, 360]}
-          yTicks={[a, (a + b) / 2, b]}
+          yTicks={b - a > 1e-9 * Math.abs(b) ? [a, (a + b) / 2, b] : [a]}
           formatX={(v) => `${v}°`}
           formatY={(v) => (Math.abs(v) >= 1000 ? formatReal(v, 0) : formatReal(v))}
           marks={[...(finite ? [{ y: mean, colour: INK.measured, dash: false }] : []), ...(Number.isFinite(centre) ? [{ y: centre, colour: INK.exact }] : [])]}

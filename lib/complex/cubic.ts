@@ -1,5 +1,5 @@
 /** Cardano's rule for x³ = px + q, with every intermediate number kept. */
-import { add, cx, div, mul, polar, powInt, scale, sqrt, arg, abs, TAU, ZERO, type Complex } from './arithmetic';
+import { add, cx, div, polar, scale, sqrt, arg, abs, TAU, ZERO, type Complex } from './arithmetic';
 
 export interface CubicSteps {
   /** (q/2)² − (p/3)³: under the square root. */
@@ -27,5 +27,3 @@ export function cardano(p: number, q: number): CubicSteps {
   });
   return { radicand, root, u3, v3, pairs };
 }
-
-export const cubicAt = (p: number, q: number, x: Complex): Complex => add(powInt(x, 3), add(mul(cx(-p), x), cx(-q)));
