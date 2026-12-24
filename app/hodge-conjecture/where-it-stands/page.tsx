@@ -23,9 +23,8 @@ export default function WhereItStandsPage() {
       <PageHeader title="Where It Stands" theme="cyan">
         <p>
           Three quarters of a century after Hodge stated it, the conjecture is proved for divisors, for curves, for every variety of
-          dimension three or less, and for some important families, and it is open in general. In 2026
-          an AI system proved it for abelian varieties with complex multiplication, in work that others have confirmed but no journal has yet
-          refereed, and several further claims are still being checked. This lesson sorts what is proved from what is claimed, and shows what a proof would
+          dimension three or less, and for some important families, and it is open in general. The claims
+          of 2026, the largest of them a proof from an AI system for abelian varieties with complex multiplication, are still being checked. This lesson sorts what is proved from what is claimed, and shows what a proof would
           bring.
         </p>
       </PageHeader>
@@ -52,10 +51,9 @@ export default function WhereItStandsPage() {
             dimension is covered in that codimension; a family, however large, earns a dot, not the cell.
           </p>
           <p>
-            <strong>Five kinds of status.</strong> A refereed proof has been checked by experts for a journal and has stood up. A preprint
+            <strong>Four kinds of status.</strong> A refereed proof has been checked by experts for a journal and has stood up. A preprint
             is posted openly, usually on arXiv, and is read and discussed, but not yet refereed; many become theorems, some acquire
-            corrections. “Checked independently” means that people or programs with no part in the work have confirmed the proof, though no
-            journal has refereed it. A claim that has not been independently verified is a preprint no outside expert has publicly confirmed. A withdrawn
+            corrections. A claim that has not been independently verified is one that no identified outsider has reported checking in full, even if a Lean proof comes with it. A withdrawn
             claim is one its authors have taken back; withdrawal says the argument is broken, not that the statement is false, and the
             notice for the K3 claim says exactly that.
           </p>
@@ -64,8 +62,10 @@ export default function WhereItStandsPage() {
             computer against the formal statement written down. That is a strong guarantee about the argument, but it is only as good as
             the statement: if the definitions in the formal statement differ from the mathematicians’ ones, the check proves something
             else. Experts still have to compare the formal statement with the intended theorem. For CM abelian varieties only the main
-            statement is formalised, not its consequences. That result counts as checked here because Pol van Hoften and Jack Sempliner
-            wrote out their own version of the proof, and James Milne’s survey of December 2026 states it as a theorem.
+            statement is formalised, not its consequences. MathVet, an independent reviewer, found that the formal
+            statement matches the claim, but did not re-run the proof, and we found no completed re-run by an identified outsider. So it stays
+            a claim here, with a Lean proof. Two things speak for it: Pol van Hoften and Jack Sempliner
+            wrote out their own version of the proof, and James Milne’s survey of December 2026 states the result as a theorem.
           </p>
           <p>
             <strong>Why dates.</strong> Status changes: preprints are revised, refereed, corrected or withdrawn, and claims are confirmed or
@@ -126,8 +126,8 @@ export default function WhereItStandsPage() {
             <strong>2025–2026.</strong> Markman’s proof that Weil classes are algebraic on all Weil-type abelian fourfolds (February 2025)
             settled every abelian fourfold, and Floccari and Fu gave a second route for discriminant 1 through hyper-Kähler varieties.
             Voisin’s survey of September 2026 calls Markman’s result major progress and explains why the two classical approaches have
-            stalled. In October OpenAI released a proof for CM abelian varieties in every codimension, which van Hoften and Sempliner then
-            rewrote in their own way. The same week it withdrew three other papers, on products of K3 surfaces, Weil classes on split
+            stalled. In October OpenAI claimed a proof for CM abelian varieties in every codimension, and van Hoften and Sempliner then
+            wrote their own version of it. The same week it withdrew three other papers, on products of K3 surfaces, Weil classes on split
             abelian eightfolds and Kuga–Satake correspondences, because of a sign error in an argument they rely on. By December preprints by Floccari and
             Fu and by Wen and Wen together covered every hyper-Kähler variety of generalised Kummer type.
           </p>
@@ -148,7 +148,7 @@ export default function WhereItStandsPage() {
           theme="cyan"
           description={
             <p>
-              Click the boxes to see what the conjecture would imply and which relatives are proved, open or awaiting a referee. Then switch to the
+              Click the boxes to see what the conjecture would imply and which relatives are proved, open or claimed. Then switch to the
               second view to see how a counterexample might look, beside a Hodge locus you can compute.
             </p>
           }
@@ -173,7 +173,7 @@ export default function WhereItStandsPage() {
             ℓ-adic cohomology. Tate’s conjecture says the classes fixed by Galois (suitably twisted) are spanned by algebraic cycles: the
             same shape of statement, with symmetry under Galois in place of type (p, p). It is open too. Milne had
             shown that the Hodge conjecture for CM abelian varieties would imply the Tate conjecture for abelian varieties over finite
-            fields, so the CM proof of October 2026 gives that case as well. The consequence is not part of the Lean formalisation.
+            fields, so the CM claim of October 2026 would give that case as well. The consequence is not part of the Lean formalisation.
           </p>
           <p>
             <strong>What would settle it.</strong> The Clay prize rules ask, in general terms, for a solution published in a refereed
@@ -196,7 +196,7 @@ export default function WhereItStandsPage() {
         <ul className="space-y-2 text-sm">
           <li>The Hodge conjecture is open: the Clay prize is unclaimed and the problem is listed as unsolved.</li>
           <li>It is proved for divisors, for curves, in every dimension up to three, and for families such as all abelian fourfolds.</li>
-          <li>In October 2026 OpenAI released a proof for abelian varieties with complex multiplication. Others have confirmed it; it is not yet refereed.</li>
+          <li>In October 2026 OpenAI claimed a proof for abelian varieties with complex multiplication, with a Lean version. It is not refereed, and no outside re-run was found.</li>
           <li>Other 2026 preprints cover generalised Kummer varieties, and three OpenAI papers were withdrawn after a sign error.</li>
           <li>A proof would give the Lefschetz and Künneth standard conjectures over ℂ, and Hodge loci defined over number fields.</li>
         </ul>

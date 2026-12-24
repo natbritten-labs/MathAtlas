@@ -6,13 +6,13 @@ import { INK } from '../shared/canvas';
 
 /**
  * The status colours for this lesson, the same in all three demos: proved fuchsia (an algebraic
- * cycle has been found), checked independently green, preprint cyan, claimed orange, withdrawn grey, open gold.
+ * cycle has been found), preprint cyan, claimed orange, withdrawn grey, open gold.
  */
 export const STATUS_COLOUR: Record<EventStatus | NodeStatus, string> = {
   proved: INK.algebraic,
-  checked: INK.harmonic,
   preprint: INK.accent,
   'claimed-unverified': INK.antiholomorphic,
+  claimed: INK.antiholomorphic,
   withdrawn: '#94a3b8',
   record: INK.measured,
   open: INK.hodge,
@@ -29,7 +29,7 @@ export const KIND_COLOUR: Record<EventKind, string> = {
 
 export function StatusBadge({ status, label }: { status: EventStatus | NodeStatus; label?: string }) {
   const colour = STATUS_COLOUR[status];
-  const text = label ?? (status === 'open' ? 'open' : STATUS_LABEL[status]);
+  const text = label ?? (status === 'open' ? 'open' : status === 'claimed' ? 'claimed, not refereed' : STATUS_LABEL[status]);
   return (
     <span
       className="inline-block whitespace-nowrap rounded-full border px-2 py-0.5 text-[10px] font-medium"

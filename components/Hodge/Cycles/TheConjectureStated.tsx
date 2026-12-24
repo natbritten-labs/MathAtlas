@@ -42,17 +42,17 @@ const REASONS: Record<CellReason, { short: string; body: string }> = {
   },
 };
 
-type Status = 'proved' | 'checked' | 'preprint' | 'withdrawn';
+type Status = 'proved' | 'preprint' | 'claimed' | 'withdrawn';
 const STATUS_LABEL: Record<Status, string> = {
   proved: 'proved',
-  checked: 'checked independently, not yet refereed',
   preprint: 'preprint, not yet refereed',
+  claimed: 'claimed, with a Lean proof',
   withdrawn: 'withdrawn',
 };
 const STATUS_COLOUR: Record<Status, string> = {
   proved: INK.algebraic,
-  checked: INK.harmonic,
   preprint: INK.accent,
+  claimed: INK.hodge,
   withdrawn: INK.muted,
 };
 
@@ -105,9 +105,9 @@ const FAMILIES: Family[] = [
   {
     name: 'Abelian varieties with complex multiplication, every codimension',
     who: 'OpenAI, October 2026',
-    status: 'checked',
+    status: 'claimed',
     cells: (n, p) => n >= 4 && p >= 2 && p <= n - 2,
-    detail: 'A preprint released in October 2026, with a Lean formalisation of the main statement. Van Hoften and Sempliner have written their own version of the proof; none of it is refereed yet.',
+    detail: 'A preprint released in October 2026, with a Lean formalisation of the main statement. Van Hoften and Sempliner have written their own version of the proof. None of it is refereed yet, and we found no completed outside re-run of the Lean proof.',
   },
   {
     name: 'Products of K3 surfaces',

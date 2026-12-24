@@ -4,9 +4,8 @@
  * relatives, and a few helpers (which cells (dimension n, codimension p) are known for every variety,
  * the state of knowledge on a given date, filtering events by date and status).
  *
- * Statuses: `proved` (accepted as a proof), `checked` (the proof has been confirmed by mathematicians or
- * programs independent of its authors, but not refereed), `preprint` (posted, not yet refereed),
- * `claimed-unverified` (claimed, not independently verified), `withdrawn`. Every fact about 2025–2026 was
+ * Statuses: `proved` (accepted as a proof), `preprint` (posted, not yet refereed),
+ * `claimed-unverified` (claimed, not independently verified; a Lean proof that no identified outsider has re-run counts as this), `withdrawn`. Every fact about 2025–2026 was
  * checked against the primary sources on 24 December 2026 (`AS_OF`); nothing is dated after that day.
  *
  * Dates are ISO strings (YYYY-MM-DD) and compare as strings. When only the year or month is known the
@@ -14,17 +13,17 @@
  */
 import type { Quadratic } from './lattice';
 
-export type CaseStatus = 'proved' | 'checked' | 'preprint' | 'claimed-unverified' | 'withdrawn';
+export type CaseStatus = 'proved' | 'preprint' | 'claimed-unverified' | 'withdrawn';
 /** An event's status: the status of what it is about, or `record` for a statement, a prize or a survey. */
 export type EventStatus = CaseStatus | 'record';
 export type Precision = 'day' | 'month' | 'year';
 
-export const CASE_STATUSES: CaseStatus[] = ['proved', 'checked', 'preprint', 'claimed-unverified', 'withdrawn'];
+export const CASE_STATUSES: CaseStatus[] = ['proved', 'preprint', 'claimed-unverified', 'withdrawn'];
 export const EVENT_STATUSES: EventStatus[] = [...CASE_STATUSES, 'record'];
 
 export const STATUS_LABEL: Record<EventStatus, string> = {
   proved: 'proved',
-  checked: 'checked independently, not yet refereed',
+  
   preprint: 'preprint, not yet refereed',
   'claimed-unverified': 'claimed, not independently verified',
   withdrawn: 'withdrawn',
@@ -221,12 +220,12 @@ export const KNOWN_CASES: KnownCase[] = [
     touches: middle,
     history: [
       { date: '2026-10-06', precision: 'day', status: 'claimed-unverified', note: 'released publicly in the GitHub repository openai/math; first version dated 30 September 2026; author listed only as “OpenAI”' },
-      { date: '2026-10-15', precision: 'day', status: 'checked', note: 'Pol van Hoften and Jack Sempliner post version 2 of their own proof, which follows OpenAI’s with a modified argument' },
-      { date: '2026-10-26', precision: 'day', status: 'checked', note: 'OpenAI adds a Lean formalisation of the main statement, revised on 29 October; the consequences for the Tate and standard conjectures are not formalised' },
-      { date: '2026-12-19', precision: 'day', status: 'checked', note: 'James Milne’s survey, arXiv 2612.32557, states the result as a theorem and works out its consequences' },
+      { date: '2026-10-15', precision: 'day', status: 'claimed-unverified', note: 'Pol van Hoften and Jack Sempliner post version 2 of their own unrefereed proof, which follows OpenAI’s with a modified argument' },
+      { date: '2026-10-26', precision: 'day', status: 'claimed-unverified', note: 'OpenAI adds a Lean formalisation of the main statement, revised on 29 October; MathVet, an independent reviewer, finds that the statement matches the claim but has not re-run the proof; the consequences for the Tate and standard conjectures are not formalised' },
+      { date: '2026-12-19', precision: 'day', status: 'claimed-unverified', note: 'James Milne’s survey, arXiv 2612.32557, states the result as a theorem and works out its consequences' },
     ],
     sources: [OPENAI_CM, VHS, MILNE],
-    remark: 'None of these papers has been refereed yet.',
+    remark: 'Claimed, with a Lean proof. We found no completed re-run of that proof by an identified outside party, and none of these papers has been refereed.',
   },
   {
     id: 'openai-abelian-powers',
@@ -237,7 +236,7 @@ export const KNOWN_CASES: KnownCase[] = [
     touches: middle,
     history: [{ date: '2026-10-06', precision: 'day', status: 'claimed-unverified', note: 'two papers in the repository openai/math' }],
     sources: [OPENAI_WEIL, OPENAI_COVERS],
-    remark: 'The first paper uses the CM theorem. Neither has a Lean formalisation, and no independent check has been found.',
+    remark: 'The first paper uses the CM result. Neither has a Lean formalisation, and no independent check has been found.',
   },
   {
     id: 'k3-locus',
@@ -286,7 +285,7 @@ export function casesAt(date: string, statuses: readonly CaseStatus[] = CASE_STA
   return out;
 }
 
-const RANK: Record<CaseStatus, number> = { proved: 0, checked: 1, preprint: 2, 'claimed-unverified': 3, withdrawn: 4 };
+const RANK: Record<CaseStatus, number> = { proved: 0, preprint: 1, 'claimed-unverified': 2, withdrawn: 3 };
 
 /**
  * The strongest live status among the families reaching an open cell on a date (withdrawn claims do
@@ -544,10 +543,10 @@ export const EVENTS: TimelineEvent[] = [
     date: '2026-10-06',
     precision: 'day',
     kind: 'claim',
-    status: 'checked',
-    title: 'CM abelian varieties',
-    what: 'OpenAI releases a preprint (first version dated 30 September 2026) proving the rational Hodge conjecture in every codimension for abelian varieties with complex multiplication, and their products and powers.',
-    why: 'A whole class of varieties, in every dimension. Others have since rewritten and confirmed the proof, but it is not yet refereed.',
+    status: 'claimed-unverified',
+    title: 'Claim: CM abelian varieties',
+    what: 'OpenAI releases a preprint (first version dated 30 September 2026) claiming the rational Hodge conjecture in every codimension for abelian varieties with complex multiplication, and their products and powers.',
+    why: 'If correct, it covers a whole class of varieties, in every dimension. A Lean proof followed; it is not refereed, and we found no completed outside re-run of it.',
     source: OPENAI_CM,
   },
   {
@@ -565,11 +564,11 @@ export const EVENTS: TimelineEvent[] = [
     id: 'cm-rewritten',
     date: '2026-10-15',
     precision: 'day',
-    kind: 'theorem',
-    status: 'checked',
+    kind: 'claim',
+    status: 'preprint',
     title: 'A second write-up of the CM proof',
     what: 'Pol van Hoften and Jack Sempliner post version 2 of their own proof for CM abelian varieties, following OpenAI’s with a modified argument. They say the text is entirely human-written, and that they made extensive use of ChatGPT in preparing it.',
-    why: 'Two mathematicians outside OpenAI understood the argument well enough to give their own version of it.',
+    why: 'Two mathematicians outside OpenAI followed the argument closely enough to give their own version of it. That version is not refereed either.',
     source: VHS,
   },
   {
@@ -587,9 +586,9 @@ export const EVENTS: TimelineEvent[] = [
     id: 'cm-lean',
     date: '2026-10-26',
     precision: 'day',
-    kind: 'theorem',
-    status: 'checked',
-    title: 'Lean formalisation of the CM case',
+    kind: 'claim',
+    status: 'claimed-unverified',
+    title: 'Lean formalisation of the CM claim',
     what: 'OpenAI adds a Lean formalisation of the main statement for CM abelian varieties; the consequences for the Tate and standard conjectures are not formalised.',
     why: 'A formal check of the argument against the formal statement used, which is only as good as that statement.',
     source: OPENAI_CM,
@@ -644,7 +643,7 @@ export const EVENTS: TimelineEvent[] = [
     precision: 'day',
     kind: 'statement',
     status: 'record',
-    title: 'Milne on the CM theorem',
+    title: 'Milne on the CM case',
     what: 'James Milne posts an account of the CM result, stated as a theorem, and explains what it gives for the Tate and standard conjectures on abelian varieties over finite fields.',
     why: 'Milne had shown years earlier that the CM case would imply the Tate conjecture for abelian varieties over finite fields.',
     source: MILNE,
@@ -711,7 +710,7 @@ export function dateStops(): string[] {
 // The map of consequences and relatives
 // ---------------------------------------------------------------------------------------------
 
-export type NodeStatus = 'proved' | 'open' | 'checked';
+export type NodeStatus = 'proved' | 'open' | 'claimed';
 
 export interface MapNode {
   id: string;
@@ -811,16 +810,16 @@ export const MAP_NODES: MapNode[] = [
     status: 'open',
     x: 330,
     y: 430,
-    text: 'The analogue for varieties over finite and number fields, with ℓ-adic cohomology and the Galois action in place of Hodge types. Open in general. The CM case of the Hodge conjecture implies it for abelian varieties over finite fields, by theorems of Milne. A December 2026 preprint claims it for divisors in positive characteristic.',
+    text: 'The analogue for varieties over finite and number fields, with ℓ-adic cohomology and the Galois action in place of Hodge types. Open in general. The CM case of the Hodge conjecture, claimed in 2026, would imply it for abelian varieties over finite fields, by theorems of Milne. A December 2026 preprint claims it for divisors in positive characteristic.',
   },
   {
     id: 'cm',
     label: 'CM abelian varieties',
-    sub: 'October 2026, not yet refereed',
-    status: 'checked',
+    sub: 'claimed, with a Lean proof',
+    status: 'claimed',
     x: 470,
     y: 360,
-    text: 'OpenAI’s preprint proves the rational Hodge conjecture for every abelian variety with complex multiplication. The main statement is formalised in Lean, van Hoften and Sempliner have written out their own version of the proof, and Milne has explained its consequences for the Tate and standard conjectures. None of these papers is refereed yet.',
+    text: 'OpenAI’s preprint claims the rational Hodge conjecture for every abelian variety with complex multiplication. The main statement is formalised in Lean, van Hoften and Sempliner have written out their own version of the proof, and Milne has explained its consequences for the Tate and standard conjectures. None of these papers is refereed yet, and we found no completed outside re-run of the Lean proof.',
   },
 ];
 

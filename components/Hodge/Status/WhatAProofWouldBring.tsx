@@ -40,7 +40,7 @@ const EDGE_COLOUR: Record<string, string> = {
   'implies (on X × X)': INK.measured,
   'special case of': INK.algebraic,
   'analogue of': INK.loopB,
-  'implies (Milne)': INK.harmonic,
+  'implies (Milne)': INK.antiholomorphic,
 };
 
 function ConsequenceMap() {
@@ -80,7 +80,7 @@ function ConsequenceMap() {
                   y2={y2}
                   stroke={colour}
                   strokeWidth={lit ? 2 : 1.3}
-                  strokeDasharray={e.label === 'analogue of' ? '5 4' : undefined}
+                  strokeDasharray={e.label === 'implies (Milne)' || e.label === 'analogue of' ? '5 4' : undefined}
                   markerEnd={`url(#hodge-arrow-${marker})`}
                 />
                 <rect x={mx - w / 2} y={my - 8} width={w} height={15} rx={4} fill={INK.background} opacity={0.9} />
@@ -139,12 +139,12 @@ function ConsequenceMap() {
           <Key colour={STATUS_COLOUR.open} dashed>
             open
           </Key>
-          <Key colour={STATUS_COLOUR.checked}>checked independently, not yet refereed</Key>
+          <Key colour={STATUS_COLOUR.claimed}>claimed, not refereed</Key>
           <Key colour={INK.loopB} dashed>
             analogue
           </Key>
         </Legend>
-        <DemoCallout tone={node.status === 'proved' ? 'fuchsia' : node.status === 'checked' ? 'emerald' : 'amber'}>
+        <DemoCallout tone={node.status === 'proved' ? 'fuchsia' : node.status === 'claimed' ? 'orange' : 'amber'}>
           <div className="mb-1 flex flex-wrap items-center gap-2">
             <strong>{node.label}</strong>
             <StatusBadge status={node.status} />

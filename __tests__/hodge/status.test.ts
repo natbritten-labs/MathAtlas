@@ -75,7 +75,7 @@ describe('data integrity', () => {
     }
     for (const n of MAP_NODES) expect(MAP_EDGES.some((e) => e.from === n.id || e.to === n.id)).toBe(true);
     expect(MAP_NODES.find((n) => n.id === 'hodge')!.status).toBe('open');
-    expect(MAP_NODES.find((n) => n.id === 'cm')!.status).toBe('checked');
+    expect(MAP_NODES.find((n) => n.id === 'cm')!.status).toBe('claimed');
   });
 });
 
@@ -133,9 +133,9 @@ describe('the state of knowledge on a date', () => {
     expect(today['weil-discriminant-one']).toBe('proved');
     expect(today['generalised-kummer']).toBe('preprint');
     expect(today['generalised-kummer-rest']).toBe('preprint');
-    expect(today['cm-abelian']).toBe('checked');
+    expect(today['cm-abelian']).toBe('claimed-unverified');
     expect(today['openai-abelian-powers']).toBe('claimed-unverified');
-    expect(cellFamilyStatusAt(5, 2, AS_OF)).toBe('checked');
+    expect(cellFamilyStatusAt(5, 2, AS_OF)).toBe('claimed-unverified');
     expect(today['k3-products']).toBe('withdrawn');
     expect(casesAt('1960-01-01')).toHaveLength(0);
   });

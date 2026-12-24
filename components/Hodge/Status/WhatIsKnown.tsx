@@ -50,7 +50,7 @@ function stopLabel(date: string): string {
 
 const SHORT: Record<CaseStatus, string> = {
   proved: 'proved',
-  checked: 'checked',
+  
   preprint: 'preprint',
   'claimed-unverified': 'claimed',
   withdrawn: 'withdrawn',
@@ -90,7 +90,7 @@ function GridCell({
       onClick={onSelect}
       aria-pressed={selected}
       aria-label={`Dimension ${n}, codimension ${p}: ${known ? 'known for all varieties' : 'open in general'}${family ? `, a special family ${SHORT[family]}` : ''}`}
-      className="relative h-9 rounded-md border text-xs font-medium transition-colors"
+      className="relative h-9 rounded-md border text-[10px] font-medium transition-colors sm:text-xs"
       style={{
         background: known ? 'rgba(232, 121, 249, 0.28)' : 'rgba(250, 204, 21, 0.06)',
         borderColor: selected ? INK.accent : known ? 'rgba(232, 121, 249, 0.6)' : 'rgba(250, 204, 21, 0.45)',
@@ -155,7 +155,7 @@ export function WhatIsKnown() {
   const all = useMemo(() => casesAt(date), [date]);
   const shown = useMemo(() => casesAt(date, statuses), [date, statuses]);
   const counts = useMemo(() => {
-    const c: Record<CaseStatus, number> = { proved: 0, checked: 0, preprint: 0, 'claimed-unverified': 0, withdrawn: 0 };
+    const c: Record<CaseStatus, number> = { proved: 0, preprint: 0, 'claimed-unverified': 0, withdrawn: 0 };
     for (const x of all) c[x.status]++;
     return c;
   }, [all]);
@@ -176,7 +176,7 @@ export function WhatIsKnown() {
 
   return (
     <DemoFrame>
-      <div className="grid gap-px bg-border lg:grid-cols-[3fr_2fr]">
+      <div className="grid grid-cols-1 gap-px bg-border lg:grid-cols-[3fr_2fr]">
         <div className="space-y-2 bg-card p-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div className="font-mono text-lg text-foreground">{stopLabel(date)}</div>
@@ -186,7 +186,7 @@ export function WhatIsKnown() {
           </div>
           <div className="text-xs text-muted-foreground">codimension p of the subvarieties (classes in H<sup>2p</sup>) →</div>
           <div className="relative overflow-x-auto">
-            <div className="grid min-w-[340px] gap-1" style={{ gridTemplateColumns: 'auto repeat(7, minmax(0, 1fr))' }}>
+            <div className="grid min-w-[310px] gap-1" style={{ gridTemplateColumns: 'auto repeat(7, minmax(0, 1fr))' }}>
               <div className="pr-2 text-right text-[10px] leading-tight text-muted-foreground">n ↓ p →</div>
               {CODIMS.map((q) => (
                 <div key={q} className="text-center font-mono text-xs text-muted-foreground">
@@ -310,7 +310,7 @@ export function WhatIsKnown() {
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <DemoStat value={stated ? 'open in general' : 'not yet stated'} label="the Hodge conjecture on this date" tone="amber" />
           <DemoStat value={String(counts.proved)} label="special families proved" tone="fuchsia" />
-          <DemoStat value={String(counts.checked)} label="checked independently, not yet refereed" tone="emerald" />
+          
           <DemoStat value={String(counts.preprint)} label="preprints, not yet refereed" tone="cyan" />
           <DemoStat value={String(counts['claimed-unverified'])} label="claimed, not independently verified" tone="orange" />
           <DemoStat value={String(counts.withdrawn)} label="withdrawn" />
