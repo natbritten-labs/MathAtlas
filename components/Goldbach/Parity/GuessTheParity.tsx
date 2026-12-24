@@ -55,7 +55,7 @@ export function GuessTheParity() {
               ? `Knowing every factor up to ${z} is barely better than a coin. The part you cannot see could have one more prime factor or one fewer, and that flips the answer.`
               : `At ${z} you beat the coin, because for ${(100 * s.settled).toFixed(0)}% of these numbers the unseen part is too small to split. For the rest you are still tossing a coin.`}
         </DemoCallout>
-        <DemoNote>The {whole(COUNT)} numbers from {whole(FROM)} on. For each combination of what you can see, the score uses whichever guess turned out better, so no rule built on that information can beat it here.</DemoNote>
+        <DemoNote>The {whole(COUNT)} numbers from {whole(FROM)} on. The score sorts them by the parity of the factors you see and by how many more could be hidden, and in each group uses whichever guess turned out better. No rule built on those two facts can beat it here.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

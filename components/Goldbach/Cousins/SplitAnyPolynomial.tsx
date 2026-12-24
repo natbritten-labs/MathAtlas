@@ -42,7 +42,7 @@ export function SplitAnyPolynomial() {
       <DemoControls>
         <LabeledSlider label="Degree" value={top} min={1} max={6} onValueChange={degree} />
         <div className="grid gap-3 sm:grid-cols-2">
-          {f.map((c, i) => <LabeledSlider key={i} label={i === 0 ? 'Number on its own' : i === 1 ? 'Coefficient of x' : `Coefficient of x^${i}`} value={c} min={-12} max={12} onValueChange={(v) => set(i, i === top && v === 0 ? 1 : v)} />).reverse()}
+          {f.map((c, i) => <LabeledSlider key={i} label={i === 0 ? 'Number on its own' : i === 1 ? 'Coefficient of x' : `Coefficient of x^${i}`} value={c} min={-12} max={12} onValueChange={(v) => set(i, i === top && v === 0 ? (c > 0 ? -1 : 1) : v)} />).reverse()}
         </div>
         <div className="flex flex-wrap gap-2">
           <ActionButton onClick={() => setF([0, 0, 1])}>x squared</ActionButton>

@@ -44,7 +44,7 @@ export function StillHiding() {
             </>
           )}
         </Plot>
-        <Key items={[[INK.model, 'random model'], [INK.good, 'really checked: 4 × 10¹⁸'], [INK.picked, 'your choice']]} />
+        <Key items={[[INK.model, 'random model'], [INK.good, <span key="checked">really checked: 4 × 10<sup>18</sup></span>], [INK.picked, 'your choice']]} />
       </Board>
       <DemoControls>
         <LabeledSlider label="Suppose we had checked every even number up to" value={e10} displayValue={e < 6 ? whole(Math.round(N)) : N.toExponential(1).replace('e+', ' × 10^')} min={LO * 10} max={HI * 10} onValueChange={setE} />
@@ -53,7 +53,7 @@ export function StillHiding() {
         <DemoCallout>
           {near
             ? 'With 4 × 10^18 checked, the expected number of exceptions beyond is a decimal point followed by hundreds of trillions of zeros. That explains why people believe the conjecture. It proves nothing, because primes are not random.'
-            : e < 3
+            : log > -2.5
               ? 'After checking so few numbers, a random world could still have an exception ahead. Move the slider and watch how quickly that chance goes away.'
               : 'Raise the limit a little and the number of zeros multiplies. A larger even number has more chances to split, and it needs every one of them to fail.'}
         </DemoCallout>

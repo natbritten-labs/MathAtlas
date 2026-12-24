@@ -58,7 +58,7 @@ export function SieveThePairs() {
         </div>
         <DemoCallout>
           {done
-            ? `The sieve is finished: every number left is prime, apart from 1. The formula is now off by a factor of ${end.left ? (end.predicted / end.left).toFixed(2) : 'more than it can say'}. For large n that factor settles near 1.26, and the formula can no longer be trusted.`
+            ? `The sieve is finished: every number left is prime, apart from 1. The formula gives ${end.left ? `${(end.predicted / end.left).toFixed(2)} times` : 'more than'} the true count. That may look fine at this size, but as n grows the ratio creeps up towards 1.26. The primes near √n do not strike independently, so the formula is wrong in the long run.`
             : i === 0
               ? 'Every way to write n as a sum of two whole numbers is still here. Start sieving.'
               : s.z ** 3 < n

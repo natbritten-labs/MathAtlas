@@ -91,7 +91,7 @@ export function MajorArcsLab() {
             : covered > 0.5
               ? `Your arcs cover ${(100 * covered).toFixed(0)}% of the circle, so of course they give nearly everything. A proof needs arcs that stay a small part of the circle as N grows.`
               : Q === 1
-                ? `The peak at 0 alone gives ${(100 * share).toFixed(0)}%. It knows how common primes are and nothing about remainders${k === 3 ? ', not even that primes are odd' : ''}. Allow denominator 2 and see the jump.`
+                ? `The peak at 0 alone gives ${(100 * share).toFixed(0)}%. It knows how common primes are and nothing about remainders, not even that primes are odd. Allow denominator 2 and see the jump.`
                 : `${plural(arcs, 'arc')}, ${(100 * covered).toFixed(1)}% of the circle, come within ${err < 0.05 ? '0.1' : err.toFixed(1)}% of the true count for ${whole(n)}. ${Q < 8 ? 'Allow more denominators and the match usually improves.' : k === 2 ? 'Try three primes with the same arcs: the match is usually closer.' : 'Try two primes with the same arcs: the match is usually looser.'}`}
         </DemoCallout>
         <DemoNote>Each prime p counts with weight log p, the custom in this method. The circle is sampled at {whole(c.M)} equally spaced points, which gives the integrals exactly. Spike heights are drawn on a square-root scale.</DemoNote>

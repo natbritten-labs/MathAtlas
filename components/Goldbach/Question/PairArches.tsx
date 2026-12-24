@@ -61,8 +61,8 @@ export function PairArches() {
             ? `${n} has a single split, ${p} + ${q}. Only 4, 6, 8 and 12 are this short of choices.`
             : n === 98
               ? 'With 98 you must skip 3, 5, 7, 11, 13 and 17 before a prime works: 19 + 79. No smaller even number makes you wait that long.'
-              : n % 6 === 0
-                ? `${n} has ${pairs.length} splits. Multiples of 6 tend to do well: compare ${n === MAX - 4 ? n - 2 : n + 2}, a neighbour with ${pairsOf(n + 2, TABLE).length || pairsOf(n - 2, TABLE).length}.`
+              : n % 6 === 0 && pairsOf(n + 2, TABLE).length < pairs.length
+                ? `${n} has ${pairs.length} splits. Multiples of 6 tend to do well: compare its neighbour ${n + 2}, which has ${pairsOf(n + 2, TABLE).length}.`
                 : `${n} has ${pairs.length} splits. All the arches share one centre, ${n / 2}, because the two primes in a pair are equally far from the middle.`}
         </DemoCallout>
       </DemoControls>

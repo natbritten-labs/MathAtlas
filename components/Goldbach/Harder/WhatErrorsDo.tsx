@@ -53,7 +53,7 @@ export function WhatErrorsDo() {
             </>
           )}
         </Plot>
-        <Key items={[[INK.sum, 'one even number'], [INK.bad, 'the most that size alone allows'], [INK.slate, '−100%: nothing left, an exception'], [INK.picked, 'largest effect']]} />
+        <Key items={[[INK.sum, 'one even number'], [INK.bad, `the most that size alone allows at n = ${whole(N)}`], [INK.slate, '−100%: nothing left, an exception'], [INK.picked, 'largest effect']]} />
       </Board>
       <DemoControls>
         <LabeledSlider label="Even numbers up to" value={e} displayValue={whole(N)} min={9} max={15} onValueChange={setE} />
@@ -61,7 +61,7 @@ export function WhatErrorsDo() {
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={`${(100 * typical).toFixed(1)}%`} label="typical effect" />
           <DemoStat value={`${(100 * Math.abs(worst.v)).toFixed(1)}%`} label={`largest, at ${whole(worst.n)}`} />
-          <DemoStat value={`${(100 * bound).toFixed(0)}%`} label="allowed by the size bound" tone="rose" />
+          <DemoStat value={`${(100 * bound).toFixed(0)}%`} label="allowed by size at the largest n" tone="rose" />
         </div>
         <DemoCallout>
           {`To be an exception, a number would need the minor arcs to cancel its whole main term. The largest effect here is ${(100 * Math.abs(worst.v)).toFixed(0)}%. ${bound > 1 ? 'The size bound cannot rule out the full 100%, because it ignores the way the terms cancel. Proving that cancellation for every n is the missing step.' : 'At this small size the arcs cover much of the circle, so even the crude bound works. Raise the range and it stops working.'}`}

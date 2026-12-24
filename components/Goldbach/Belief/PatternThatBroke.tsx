@@ -11,7 +11,7 @@ const VIEWS: Record<View, { label: string; from: number; size: number }> = {
   hundred: { label: 'First 100', from: 0, size: 101 },
   thousands: { label: 'First 10,000', from: 0, size: 10_001 },
   million: { label: 'First 2 million', from: 0, size: 2_000_001 },
-  close: { label: 'Near 906.15 million', from: 906_149_000, size: 2000 },
+  close: { label: 'Just before 906.15 million', from: 906_149_000, size: 1200 },
   break: { label: 'A little further', from: 906_150_000, size: 31_000 },
 };
 

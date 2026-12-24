@@ -85,7 +85,7 @@ export function FoldTheComet() {
             ? 'With every prime accounted for, the bands are gone. What is left is a thin line with a little noise, and it thins further as you go up.'
             : on.length === 0
               ? 'With its growth divided out, the comet is a stack of bands. Multiples of 3 sit twice as high as they would otherwise. Press the first button to bring them down.'
-              : `${on.includes(3) ? 'Halving the multiples of 3 merges the two biggest bands.' : 'The biggest split, between multiples of 3 and the rest, is still there.'} You have dealt with ${[...on].sort((a, b) => a - b).join(', ')}. Each further prime closes a smaller gap.`}
+              : `${on.includes(3) ? 'Halving the multiples of 3 merges the two biggest bands.' : 'The biggest split, between multiples of 3 and the rest, is still there.'} You have dealt with ${[...on].sort((a, b) => a - b).join(', ')}. ${on.length === PRIMES.length ? 'The gaps that remain belong to larger primes and are smaller still.' : on.includes(3) ? 'Each larger prime closes a smaller gap.' : 'Press the button for 3 to see the largest change.'}`}
         </DemoCallout>
         <DemoNote>“What a plain number expects” is the Hardy–Littlewood prediction for a number with no odd prime factor, such as a power of 2.</DemoNote>
       </DemoControls>

@@ -60,7 +60,7 @@ export function AdditionTable() {
         </div>
         <DemoCallout>
           {gaps.length
-            ? `With primes up to ${top}, the first even number missing is ${gaps[0]}. ${hits === 0 ? `${mine} is missing too, but only because the table is too small. ` : ''}Add more primes and the green run grows. Goldbach’s conjecture says it never gets stuck.`
+            ? `With primes up to ${top}, the first even number missing is ${gaps[0]}. ${hits === 0 && mine !== gaps[0] ? `${mine} is missing too, but only because the table is too small. ` : ''}Add more primes and the green run grows. Goldbach’s conjecture says it never gets stuck.`
             : `The primes 3 to ${top} reach every even number from 6 to ${2 * top}, with nothing missing.`}
         </DemoCallout>
       </DemoControls>

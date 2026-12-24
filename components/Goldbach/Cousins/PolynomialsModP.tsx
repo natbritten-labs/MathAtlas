@@ -67,9 +67,11 @@ export function PolynomialsModP() {
         <DemoCallout>
           {q === 2
             ? twoEven
-              ? 'Mod 2 there is a rule like “even”: the target must be 0 at T = 0 and at T = 1. This one passes, and so it can hope for a split.'
+              ? `Mod 2 there is a rule like “even”: the target must be 0 at T = 0 and at T = 1. ${splits.length ? 'This one passes, and it splits.' : 'This one passes, and still it has no split at this small degree.'}`
               : `Mod 2 this target is ${target[0] ? 'not 0 at T = 0' : 'not 0 at T = 1'}. Irreducible polynomials of degree 2 or more are never 0 at either place, so two of them always add to something that is. This target is “odd”, and it has no split.`
-            : zeros === 0
+            : zeros === 0 && splits.length === 0
+              ? 'Every bar shown has a split, but your target has none. Exceptions like this are found only at small degrees here.'
+              : zeros === 0
               ? `Every target shown splits. ${splits.length ? `Yours does so in ${whole(splits.length)} ${splits.length === 1 ? 'way' : 'ways'}.` : ''} No rule like “even” is needed once there are more than two coefficients to choose from.`
               : 'At this small degree some targets have no split. Raise the degree and the red marks go away.'}
         </DemoCallout>

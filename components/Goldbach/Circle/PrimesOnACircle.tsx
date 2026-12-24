@@ -90,8 +90,12 @@ export function PrimesOnACircle() {
         <DemoCallout>
           {nudge !== 0
             ? share > 0.1
-              ? 'Close to a simple fraction the steps still mostly agree, so the walk curves but gets somewhere. Use more primes and the same nudge does more damage.'
-              : 'A nudge this size is enough to spread the steps round the circle, and most of them cancel.'
+              ? promised === 0
+                ? 'With so few primes a walk can drift a little by chance. Use more primes and its share of the longest possible falls.'
+                : 'Close to a simple fraction the steps still mostly agree, so the walk curves but gets somewhere. Use more primes and the same nudge does more damage.'
+              : promised === 0
+                ? 'The steps cancelled before the nudge, and they still do. Only turns close to the right fractions make the primes agree.'
+                : 'A nudge this size is enough to spread the steps round the circle, and most of them cancel.'
             : id === '0'
               ? 'With no turn, every step points the same way. This is the highest peak there is.'
               : id === 'golden'

@@ -122,7 +122,7 @@ export function CometExplorer() {
             ? `${whole(n)} is a power of 2, with no odd prime factor to help it. Numbers like this sit at the bottom of the comet.`
             : n % 3 === 0
               ? `${whole(n)} is a multiple of 3, which puts it in the upper part of the comet${n % 5 === 0 ? ', and being a multiple of 5 lifts it further' : ''}. ${odd.length === 1 ? 'It has no other odd prime factor' : `Its odd prime factors are ${odd.join(', ')}`}.`
-              : `${whole(n)} is not a multiple of 3, so it falls in the lower part. ${odd[0] <= 7 ? `Its factor ${odd[0]} lifts it a little.` : `Its smallest odd prime factor is ${whole(odd[0])}, too large to help much.`}`}
+              : `${whole(n)} is not a multiple of 3, so it falls in the lower part. ${odd[0] <= 7 ? odd.length === 1 ? `Its factor ${odd[0]} lifts it a little.` : `Its odd prime factors ${odd.join(', ')} lift it within that part.` : `Its smallest odd prime factor is ${whole(odd[0])}, too large to help much.`}`}
           {points.stride > 1 ? ` At this width the picture shows one even number in ${points.stride}.` : ''}
         </DemoCallout>
       </DemoControls>

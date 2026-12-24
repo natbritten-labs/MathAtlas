@@ -63,8 +63,8 @@ export function ExceptionsYouCanSee() {
             : rule === 'prime-square'
               ? X >= 21_679 ? `This rule misses ${list.length} numbers up to here, and the last is ${whole(last)}. Nobody has proved that the list stops there.` : `This rule has missed ${list.length} numbers up to here, and there are more to come. Look further and the list seems to stop.`
               : rule === 'prime-twice-square'
-                ? `Goldbach also suggested this one, in 1752. ${X >= 5993 ? 'It fails at 5777 and 5993, and no other exception is known.' : 'It looks perfect up to here. Look past 5,777.'}`
-                : 'This list never stops. Exceptions make up a fixed share of all odd numbers, as Erdős and van der Corput showed in 1950. A rule can have plenty of chances and still miss forever.'}
+                ? `Goldbach also suggested this one, in 1752. ${X >= 5993 ? 'It fails at 5777 and 5993, and no other exception is known.' : X >= 5777 ? 'It fails at 5777. Look a little further for the second exception.' : 'It looks perfect up to here. Look past 5,777.'}`
+                : 'This list never stops. Exceptions make up at least a fixed share of all odd numbers, as Erdős and van der Corput showed in 1950. A rule can have plenty of chances and still miss forever.'}
         </DemoCallout>
         {rule !== 'two-primes' && <DemoNote>Asked about: {RULES[rule].asks}. {rule === 'prime-twice-square' ? 'Zero counts as a square, so primes pass.' : rule === 'prime-square' ? 'Zero counts as a square.' : 'Powers start at 1.'}</DemoNote>}
       </DemoControls>

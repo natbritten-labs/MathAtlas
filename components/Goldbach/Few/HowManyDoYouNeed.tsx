@@ -32,7 +32,7 @@ export function HowManyDoYouNeed() {
       <Board>
         <p>
           <Chip c={INK.picked} solid>{whole(n)}</Chip>{' '}
-          {!sum ? 'could not be split within this search' : sum.length === 1 ? 'is itself a prime' : <>= {sum.map((p, i) => <React.Fragment key={i}>{i > 0 && ' + '}<Chip>{whole(p)}</Chip></React.Fragment>)}</>}
+          {!sum ? 'could not be split within this search' : sum.length === 1 ? (n >= PROVEN_LIMIT ? 'is itself a probable prime' : 'is itself a prime') : <>= {sum.map((p, i) => <React.Fragment key={i}>{i > 0 && ' + '}<Chip>{whole(p)}</Chip></React.Fragment>)}</>}
         </p>
         <Caption>Numbers 1 to {CELLS}, coloured by the fewest primes that add to them</Caption>
         <div className="grid gap-[2px]" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(14px, 1fr))' }} role="img" aria-label={`Up to ${CELLS}: ${tally[0]} need one prime, ${tally[1]} need two and ${tally[2]} need three.`}>
@@ -55,7 +55,7 @@ export function HowManyDoYouNeed() {
               ? `${whole(n)} needs three. It is odd, so two primes would have to include 2, and ${whole(n - BigInt(2))} is not prime.`
               : sum.length === 2
                 ? `Two primes are enough for ${whole(n)}. ${n % BigInt(2) === BigInt(0) ? 'Goldbach’s conjecture says that every even number from 4 on is like this.' : 'That is lucky for an odd number: it is 2 more than a prime.'}`
-                : `${whole(n)} is prime, so one is enough.`}
+                : n >= PROVEN_LIMIT ? `${whole(n)} passes the test for primes. At this size that makes it a probable prime, and if it is one, one is enough.` : `${whole(n)} is prime, so one is enough.`}
         </DemoCallout>
         <DemoNote>No number anyone has tried needs more than three. The best theorem allows four.{n >= PROVEN_LIMIT ? ' At this size the primes shown are probable primes.' : ''}</DemoNote>
       </DemoControls>

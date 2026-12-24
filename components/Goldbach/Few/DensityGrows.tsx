@@ -79,7 +79,9 @@ export function DensityGrows() {
             ? `${copies === 1 ? 'This set' : `${copies} copies of ${BASES[base].name}`} already reach every number up to ${whole(N)}.${base === 'squares' ? ' Four squares are enough for every number, as Lagrange proved in 1770.' : base === 'triangles' ? ' Three are enough for every number, as Gauss proved in 1796.' : ''}`
             : base === 'primes' && copies === 1
               ? `The density of the primes looks like ${me.value.toFixed(3)} here, but it sinks to 0 as you look further, so the promise starts from nothing. Schnirelmann’s trick was to begin with sums of two primes, and prove that their density is above 0.`
-              : `Density ${me.value.toFixed(3)} means that from 1 up to any n, at least ${(100 * me.value).toFixed(1)}% of the numbers are reached. Add another copy: the density can only grow, and once it passes one half, one more doubling reaches everything.`}
+              : (base === 'squares' && copies <= 2) || (base === 'triangles' && copies <= 2)
+                ? `The lowest share is ${me.value.toFixed(3)} up to ${whole(N)}, and it sinks to 0 as you look further. ${copies === 1 ? 'One copy' : 'Even two copies'} of ${BASES[base].name} have density 0. Sums of three have positive density, and the argument could start there.`
+                : `Density ${me.value.toFixed(3)} means that from 1 up to any n in this range, at least ${(100 * me.value).toFixed(1)}% of the numbers are reached. Add another copy: the density can only grow, and once it passes one half, one more doubling reaches everything.`}
         </DemoCallout>
         <DemoNote>0 belongs to every set here, so adding several copies includes sums of fewer. Densities are the lowest share seen up to {whole(N)}. The true value looks at all numbers and may be smaller.</DemoNote>
       </DemoControls>

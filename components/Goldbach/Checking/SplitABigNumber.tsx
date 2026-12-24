@@ -7,6 +7,7 @@ import { Board, Caption, Key, PixelSvg, TextField, whole } from '../shared/Plot'
 import { INK } from '../shared/palette';
 
 const ROWS = 16;
+const CHECKED = BigInt(4) * BigInt(10) ** BigInt(18);
 
 /** Split a large even number and the ones after it, each with its smallest possible prime. */
 export function SplitABigNumber() {
@@ -64,8 +65,10 @@ export function SplitABigNumber() {
           {missed
             ? `The search gave up on ${missed} of these numbers after trying every first prime below 100,000. That is a limit of the search and not an exception to the conjecture.`
             : proven
-              ? n <= BigInt(4) * BigInt(10) ** BigInt(18)
+              ? n + BigInt(2 * (ROWS - 1)) <= CHECKED
                 ? 'These numbers are inside the range that has been checked completely. Notice how small the first prime is: usually well under a thousand.'
+                : n <= CHECKED
+                ? 'The complete check stops at 4 × 10^18, in the middle of this list. The numbers just past it split as easily as the ones before.'
                 : 'These numbers are beyond the complete check, yet each one splits in a moment. One number at a time is easy. All of them at once is the problem.'
               : 'Beyond about 3.3 × 10^24 the quick test used here is no longer a proof, so the larger numbers in these sums are probable primes.'}
         </DemoCallout>

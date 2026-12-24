@@ -11,6 +11,10 @@ import { PolynomialsModP } from '@/components/Goldbach/Cousins/PolynomialsModP';
 import { HowManyDoYouNeed } from '@/components/Goldbach/Few/HowManyDoYouNeed';
 import { BoundTheRest } from '@/components/Goldbach/Harder/BoundTheRest';
 import { PairArches } from '@/components/Goldbach/Question/PairArches';
+import { SplitABigNumber } from '@/components/Goldbach/Checking/SplitABigNumber';
+import { AskAboutANumber } from '@/components/Goldbach/Status/AskAboutANumber';
+import { StatusBoard } from '@/components/Goldbach/Status/StatusBoard';
+import { STATUS } from '@/lib/goldbach/status';
 import { TwoOrThree } from '@/components/Goldbach/Question/TwoOrThree';
 import { MultiplyTheFactors } from '@/components/Goldbach/Series/MultiplyTheFactors';
 import { SlideTheRow } from '@/components/Goldbach/Splitting/SlideTheRow';
@@ -82,8 +86,38 @@ describe('what the demos tell the reader', () => {
   it('shows Pólya’s pattern holding, and then failing at Tanaka’s number', () => {
     render(<PatternThatBroke />);
     expect(page()).toContain('never rises above zero in this view');
+    pick('Just before 906.15 million');
+    expect(page()).toContain('Still at or below zero');
+    expect(page()).toContain('x = 906,150,');
     pick('A little further');
     expect(page()).toContain('At x = 906,150,257 the balance is +1');
+  });
+
+  it('never calls a big number prime when it only passed a test', () => {
+    render(<HowManyDoYouNeed />);
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: '2^89 - 1' } });
+    if (!page().includes('probable prime')) {
+      fireEvent.change(screen.getByRole('textbox'), { target: { value: '618970019642690137449562111' } });
+    }
+    expect(page()).toContain('is itself a probable prime');
+    expect(page()).not.toContain('is itself a prime');
+  });
+
+  it('knows where the complete check stops', () => {
+    render(<SplitABigNumber />);
+    const box = screen.getByRole('textbox');
+    fireEvent.change(box, { target: { value: '4*10^18' } });
+    expect(page()).toContain('in the middle of this list');
+    fireEvent.change(box, { target: { value: '4*10^18 - 30' } });
+    expect(page()).toContain('inside the range that has been checked completely');
+    fireEvent.change(box, { target: { value: '4*10^18 + 2' } });
+    expect(page()).not.toContain('checked completely');
+  });
+
+  it('marks claims that come with a Lean proof', () => {
+    render(<StatusBoard />);
+    pick('Claimed');
+    expect(page().split('Claimed, with a Lean proof')).toHaveLength(1 + STATUS.filter((s) => s.leanFile).length);
   });
 
   it('admits when the ladder is stuck', () => {
@@ -104,5 +138,17 @@ describe('what the demos tell the reader', () => {
     expect(page()).not.toContain('probable primes');
     press(/10.*30.*1/);
     expect(page()).toContain('probable primes');
+  });
+
+  it('survives anything typed or pasted, and never shows a broken number', () => {
+    const entries = ['', ' ', '2', '7', '-8', '0', '1e999', '10^', '10^60', '10^999999999', '9'.repeat(60), '9'.repeat(5000), 'abc', '4.5', '٤', '10^20 + 1', '4*10^18 - 10^18'];
+    for (const Demo of [SplitABigNumber, HowManyDoYouNeed, MultiplyTheFactors, AskAboutANumber]) {
+      render(<Demo />);
+      for (const value of entries) {
+        fireEvent.change(screen.getByRole('textbox'), { target: { value } });
+        expect(page(), `${Demo.name}: ${value.slice(0, 20)}`).not.toMatch(/NaN|Infinity|undefined|null/);
+      }
+      cleanup();
+    }
   });
 });
