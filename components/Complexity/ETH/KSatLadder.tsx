@@ -199,7 +199,7 @@ export function KSatLadder() {
     neither: (
       <>
         <strong>No hypothesis.</strong> The coloured upper bounds are proved, and nothing holds the exponents off the floor. The Lean proofs
-        of October 2026 give s<sub>k</sub> = 0 for every k: a 2<sup>o(n)</sup> algorithm for k-SAT, which does not contradict P ≠ NP.
+        of October 2026, re-checked independently and not yet refereed, put every s<sub>k</sub> at 0: a 2<sup>o(n)</sup> algorithm for k-SAT, which would not contradict P ≠ NP.
       </>
     ),
   };

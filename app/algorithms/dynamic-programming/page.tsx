@@ -69,8 +69,8 @@ export default function DynamicProgrammingPage() {
             <p>
               The table takes O(mn) time for words of lengths m and n, and for long DNA sequences that is a lot. In 2015 Arturs Backurs and Piotr Indyk showed that an algorithm
               taking O(n<sup>2−ε</sup>) time for any fixed ε &gt; 0 would refute the Strong Exponential Time Hypothesis, a conjecture about how hard satisfiability
-              is. Computer-checked proofs refuted that hypothesis in October 2026, but no such algorithm came with them. The bound also follows from a weaker assumption, the
-              Orthogonal Vectors hypothesis, which still stands. If that one is true, the simple table is essentially the best possible, up to factors smaller than any power of n. This style of conditional lower
+              is. Lean proofs of October 2026, re-checked independently but not yet refereed, say that hypothesis is false, though no such algorithm came with them. The bound also follows from a weaker
+              assumption, the Orthogonal Vectors hypothesis, which those proofs do not refute. If that one is true, the simple table is essentially the best possible, up to factors smaller than any power of n. This style of conditional lower
               bound is a large part of modern <ModuleLink href="/computational-complexity">Computational Complexity</ModuleLink>.
             </p>
           </DeepDive>

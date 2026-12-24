@@ -7,7 +7,7 @@ import { INK } from '../shared/canvas';
 import { MathText, SvgMathText } from '@/components/shared/MathText';
 
 /**
- * What the October 2026 refutation of ETH changed. Each card is a
+ * What changes if the October 2026 claims are right? Each card is a
  * statement from the module. Switch scenarios and the cards regroup by what
  * happens to them: refuted, left without a foundation, still standing, or
  * newly proved.
@@ -27,7 +27,7 @@ interface Node {
 
 const COLUMNS: Record<Scenario, string[]> = {
   today: ['Hypotheses', 'Open problems', 'Conditional results', 'Theorems and practice'],
-  claims: ['Refuted', 'Lose their foundation', 'Still standing', 'Newly follow'],
+  claims: ['Refuted', 'Lose their foundation', 'Still standing', 'Would follow'],
 };
 
 const NODES: Node[] = [
@@ -37,9 +37,9 @@ const NODES: Node[] = [
     today: { col: 0, status: '3-SAT needs 2^(δn)' },
     claims: { col: 0, status: 's₃ = 0', tone: 'no' },
     detailToday:
-      'The Exponential Time Hypothesis (Impagliazzo and Paturi, 1999): for some δ > 0, no algorithm solves 3-SAT in time 2^(δn). Widely believed until then, never proved.',
+      'The Exponential Time Hypothesis (Impagliazzo and Paturi, 1999): for some δ > 0, no algorithm solves 3-SAT in time 2^(δn). Widely believed, never proved.',
     detailClaims:
-      'An algorithm running in 2^(O(n log log n / √log n)) beats 2^(δn) for every δ > 0 once n is large enough, so s₃ = 0 and ETH is false. This is the result itself.',
+      'An algorithm running in 2^(O(n log log n / √log n)) beats 2^(δn) for every δ > 0 once n is large enough, so s₃ = 0 and ETH is false. This is the claim itself.',
   },
   {
     id: 'seth',
@@ -49,7 +49,7 @@ const NODES: Node[] = [
     detailToday:
       'The Strong Exponential Time Hypothesis: as k grows, the best exponent for k-SAT tends to 1, so no algorithm runs in 2^((1−ε)n) for every k.',
     detailClaims:
-      'SETH implies ETH, so it falls with it. The new algorithms also work directly for every fixed k, giving sₖ = 0 for all k: about as false as SETH could be.',
+      'SETH implies ETH, so it falls with it. The claimed algorithms also work directly for every fixed k, giving sₖ = 0 for all k: about as false as SETH could be.',
   },
   {
     id: 'ovh',
@@ -68,13 +68,13 @@ const NODES: Node[] = [
     claims: { col: 2, status: 'still open', tone: 'muted' },
     detailToday: 'The central open problem: can every problem whose answers are quick to check also be solved quickly?',
     detailClaims:
-      'Untouched. 2^(n / √log n) is still far from polynomial, so the result says nothing about P = NP. ETH implied P ≠ NP; its failure does not imply the opposite.',
+      'Untouched. 2^(n / √log n) is still far from polynomial, so the claims say nothing about P = NP. ETH implied P ≠ NP; its failure does not imply the opposite.',
   },
   {
     id: 'circuits',
     title: 'Circuit lower bounds',
     today: { col: 1, status: 'few known' },
-    claims: { col: 3, status: 'new ones', tone: 'yes' },
+    claims: { col: 3, status: 'new ones (claimed)', tone: 'yes' },
     detailToday:
       'Proving that explicit functions need large Boolean circuits is notoriously hard. Ryan Williams showed in 2010–11 that faster-than-brute-force SAT algorithms can be turned into circuit lower bounds.',
     detailClaims:
@@ -88,7 +88,7 @@ const NODES: Node[] = [
     detailToday:
       'No 2^(o(N)) algorithm for 3-Colouring, Independent Set or Hamiltonian Cycle; no 2^(o(√N)) for their planar versions; no n^(o(k)) for k-Clique. All conditional on ETH.',
     detailClaims:
-      'These lose their foundation. Some become false: 3-Colouring turns into a 3-CNF with 3N variables, so it gets a subexponential algorithm too. Others are simply open again.',
+      'These lose their foundation. Some become false: 3-Colouring turns into a 3-CNF with 3N variables, so it would get a subexponential algorithm too. Others are simply open again.',
   },
   {
     id: 'sethbounds',
@@ -126,7 +126,7 @@ const NODES: Node[] = [
     detailToday:
       'Encryption rests on specific problems such as factoring, discrete logarithms and lattices, not on ETH. Writing a code-breaking task as SAT needs far more variables than key bits.',
     detailClaims:
-      'No effect is known. Ryan Williams said OpenAI checked and was reasonably confident the result implies no breaks. A bound this close to 2ⁿ is far too slow to threaten real keys.',
+      'No effect is known. Ryan Williams said OpenAI checked and was reasonably confident the result implies no breaks; a bound this close to 2ⁿ is far too slow to threaten real keys.',
   },
 ];
 
@@ -166,7 +166,7 @@ export function WhatWouldFall() {
           viewBox={`0 0 ${W} ${height}`}
           className="block w-full min-w-[640px]"
           role="group"
-          aria-label="Statements of complexity theory grouped by what the 2026 refutation of ETH did to them"
+          aria-label="Statements of complexity theory grouped by what happens to them if the 2026 claims hold"
         >
           {COLUMNS[scenario].map((title, c) => (
             <g key={c}>
@@ -240,7 +240,7 @@ export function WhatWouldFall() {
           aria-label="Scenario"
           options={[
             { value: 'today' as const, label: 'Before October 2026' },
-            { value: 'claims' as const, label: 'After the refutation' },
+            { value: 'claims' as const, label: 'If the claims are correct' },
           ]}
           value={scenario}
           onValueChange={setScenario}
@@ -249,10 +249,10 @@ export function WhatWouldFall() {
           <strong><MathText>{node.title}</MathText>.</strong> <MathText>{scenario === 'today' ? node.detailToday : node.detailClaims}</MathText>
         </DemoCallout>
         <DemoNote>
-          Click any card for details, then switch scenarios and click it again. Under “After the refutation”,
-          red cards are refuted, amber cards have lost the hypothesis they were proved from, grey cards are unaffected and
-          green cards are new results. As of {VERIFIED_ON} the Lean proofs have been re-checked independently, and none of the
-          papers has been refereed.
+          Click any card for details, then switch scenarios and click it again. Under “If the claims are correct”,
+          red cards are refuted, amber cards lose the hypothesis they were proved from, grey cards are unaffected and
+          green cards would become theorems. As of {VERIFIED_ON} the Lean proofs behind both claims have been re-checked independently, and neither paper
+          has been refereed.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

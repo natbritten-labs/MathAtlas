@@ -50,8 +50,7 @@ export default function ComputationalComplexityOverview() {
         <strong>{totalDemos} interactive demonstrations</strong>. Watch random formulas fall off a
         cliff from easy to impossible. Race brute force against backtracking and a random walk. Turn a
         formula into a graph. Map P, NP and their neighbours. Follow the Exponential Time Hypothesis
-        and its strong form down to lower bounds for edit distance. And read how two computer-checked
-        proofs of October 2026 refuted it.
+        and its strong form down to lower bounds for edit distance. And read what two computer-checked proofs of October 2026, not yet refereed, say against it.
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

@@ -5,7 +5,7 @@
  * One puzzle — can these true/false switches be set so that every clause is
  * happy? — and the whole theory of hardness grows out of it: smarter search,
  * reductions, P versus NP, the Exponential Time Hypothesis, fine-grained
- * lower bounds, and the 2026 proofs that ETH is false.
+ * lower bounds, and the 2026 case against ETH.
  */
 
 interface ComplexityPageInfo {
@@ -67,10 +67,10 @@ export const COMPLEXITY_PAGES: ComplexityPageInfo[] = [
   },
   {
     slug: 'a-claimed-refutation',
-    title: 'The Refutation of ETH',
-    shortTitle: 'ETH Refuted',
+    title: 'The Case Against ETH',
+    shortTitle: 'Against ETH',
     description:
-      'In October 2026 OpenAI and Anthropic each posted a Lean-checked algorithm that breaks ETH. What they prove, what Lean checks, and why SAT is not suddenly easy',
+      'In October 2026 OpenAI and Anthropic each posted a Lean-checked algorithm that would break ETH. What they say, what Lean checks, and why SAT is not suddenly easy',
     demoCount: 3,
   },
 ];

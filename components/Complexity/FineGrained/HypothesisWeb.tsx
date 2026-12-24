@@ -253,12 +253,12 @@ export function HypothesisWeb() {
             );
           })}
 
-          {/* the 2026 refutation */}
+          {/* the 2026 proofs against SETH */}
           <text x={322} y={56} fill={INK.claim} fontSize={12}>
-            ◆ refuted, Oct 2026
+            ◆ Lean proof against it
           </text>
           <text x={322} y={72} fill={INK.claim} fontSize={12}>
-            Lean proof, not refereed
+            Oct 2026, not yet refereed
           </text>
         </svg>
       </div>

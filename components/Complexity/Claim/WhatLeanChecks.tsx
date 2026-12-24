@@ -20,7 +20,7 @@ const STATUS: Record<Status, { label: string; className: string }> = {
   machine: { label: 'checked by machine', className: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40' },
   readable: { label: 'checked by reading', className: 'bg-sky-500/15 text-sky-300 border-sky-500/40' },
   prose: { label: 'argued in prose', className: 'bg-amber-500/15 text-amber-300 border-amber-500/40' },
-  people: { label: 'checked by others', className: 'bg-teal-500/15 text-teal-300 border-teal-500/40' },
+  people: { label: 'examined, not refereed', className: 'bg-teal-500/15 text-teal-300 border-teal-500/40' },
   pending: { label: 'not yet refereed', className: 'bg-rose-500/15 text-rose-300 border-rose-500/40' },
 };
 
@@ -144,11 +144,11 @@ const LAYERS: Layer[] = [
     claims: {
       openai: {
         status: 'machine',
-        text: 'Formalized in Lean, with a Comparator challenge: the statement file ends in “sorry”, and Comparator checks that the separate proof proves exactly that statement. Anyone can re-run the check, and outside readers have done so.',
+        text: 'Formalized in Lean, with a Comparator challenge: the statement file ends in “sorry”, and Comparator checks that the separate proof proves exactly that statement. Anyone can re-run the check, and Totó Busnello and Carlos Toledo, both outside OpenAI, have done so.',
       },
       anthropic: {
         status: 'machine',
-        text: 'Both theorems depend only on Lean’s three standard axioms (propext, Classical.choice, Quot.sound). The repository’s check also uses Comparator, and re-checks the proof with a second, independently written kernel, nanoda. The build takes about 8 minutes on 24 cores, and outside readers have repeated it.',
+        text: 'Both theorems depend only on Lean’s three standard axioms (propext, Classical.choice, Quot.sound). The repository’s check also uses Comparator, and re-checks the proof with a second, independently written kernel, nanoda. The build takes about 8 minutes on 24 cores, and Totó Busnello and Carlos Toledo, both outside Anthropic, have repeated it.',
       },
     },
   },
@@ -176,11 +176,11 @@ const LAYERS: Layer[] = [
     claims: {
       openai: {
         status: 'people',
-        text: `An independent working group led by Russell Impagliazzo and Ramamohan Paturi (UC San Diego), who proposed ETH, and Ryan Williams (MIT) has worked through it, unpaid and without non-disclosure agreements. Its blog published independent runs of the Lean check, and Williams’s lecture notes give a self-contained proof that the strong hypothesis fails. The group has issued no formal verdict, and as of ${VERIFIED_ON} the paper is not refereed.`,
+        text: `An independent working group led by Russell Impagliazzo and Ramamohan Paturi (UC San Diego), who proposed ETH, and Ryan Williams (MIT) has worked through it, unpaid and without non-disclosure agreements. Its blog published independent runs of the Lean check. Carlos Toledo proved in Lean that the formal statement contradicts the textbook ETH in the paper’s machine model, and Williams’s lecture notes give a self-contained proof that the strong hypothesis fails. The group has issued no formal verdict, and as of ${VERIFIED_ON} the paper is not refereed.`,
       },
       anthropic: {
         status: 'people',
-        text: `The working group’s review covers this paper too, and outside readers have re-run its Lean check. On 27 November Noam Mazor and Rafael Pass posted an elementary refutation of ETH by a different route, which supports the conclusion without relying on either laboratory’s proof. As of ${VERIFIED_ON} neither paper is refereed.`,
+        text: `The working group’s review covers this paper too, and outside readers have re-run its Lean check. In November Noam Mazor and Rafael Pass posted their own refutation of ETH by a different route, which, if right, supports the conclusion without relying on either laboratory’s proof. As of ${VERIFIED_ON} neither paper is refereed.`,
       },
     },
   },

@@ -21,8 +21,8 @@ export default function ExponentialTimeHypothesisPage() {
         <p>
           P ≠ NP says 3-SAT has no polynomial-time algorithm. Russell Impagliazzo and Ramamohan Paturi made a sharper
           bet in 1999: no algorithm for 3-SAT runs in subexponential time — not 2<sup>√n</sup>, not 2<sup>n/log n</sup>. Some 2<sup>δn</sup>{' '}
-          with δ &gt; 0 is unavoidable. The hypothesis was never proved, but it shaped the field for 25 years, until computer-checked
-          proofs refuted it in October 2026. This lesson explains what it said and what was built on it.
+          with δ &gt; 0 is unavoidable. It was never proved, but it shaped the field for 25 years. Lean proofs of October 2026,
+          re-checked independently and not yet refereed, say that it is false. This lesson explains the hypothesis and what was built on it.
         </p>
       </PageHeader>
 
@@ -141,13 +141,12 @@ export default function ExponentialTimeHypothesisPage() {
             In October 2026 two AI labs posted refutations of ETH: OpenAI (“The Exponential Time Hypothesis is
             False”) and Anthropic (“A 2<sup>o(n)</sup> Time Algorithm for 3-SAT”, written by Claude). Both describe
             deterministic algorithms that count the satisfying assignments of k-CNF formulas in time roughly
-            2<sup>O(n·log log n/√log n)</sup>, and both come with Lean proofs that outside readers have re-checked. Noam
-            Mazor and Rafael Pass followed in November with an elementary refutation of their own. None of these papers is
-            refereed yet, but researchers now treat ETH and SETH as false. Every derived lower bound above has lost its
-            foundation, though not one of the algorithms has changed. The definitions and reductions in this lesson stand; what
-            has gone is the reason to believe the starting point. See also:{' '}
+            2<sup>O(n·log log n/√log n)</sup>, and both come with Lean proofs, which Totó Busnello and Carlos Toledo have each re-run and compared with the hypothesis. Noam
+            Mazor and Rafael Pass followed in November with a refutation of their own. None of these papers is
+            refereed yet. If they stand, ETH and SETH are both false and every derived lower bound above loses its
+            foundation, though not one of the algorithms changes. The definitions and reductions in this lesson hold either way. See also:{' '}
             <ModuleLink href="/computational-complexity/a-claimed-refutation" className="text-module underline">
-              The Refutation of ETH
+              The Case Against ETH
             </ModuleLink>
             .
           </p>
@@ -157,7 +156,7 @@ export default function ExponentialTimeHypothesisPage() {
       <SummaryCard title="Key Takeaways" theme="fuchsia">
         <ul className="space-y-2 text-sm">
           <li>ETH says 3-SAT needs time 2<sup>δn</sup> for some δ &gt; 0; SETH says k-SAT’s exponent tends to 1 as k grows.</li>
-          <li>Both were hypotheses, never theorems, and Lean proofs of October 2026, re-checked but not yet refereed, show that both are false.</li>
+          <li>Both are hypotheses, never proved. Lean proofs of October 2026, re-checked independently but not yet refereed, say that both are false.</li>
           <li>Sparsification lets ETH count clauses instead of variables, so linear-size reductions transfer it.</li>
           <li>If ETH held, many classic exponential algorithms would be optimal up to the base; planar problems would sit at 2<sup>Θ(√N)</sup>.</li>
         </ul>
