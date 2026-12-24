@@ -7,14 +7,14 @@ import { inTortoise } from './density';
  */
 export const SOIFER = { spacing: 2 / Math.sqrt(5), square: 1 / Math.sqrt(5) };
 /** Corners of an octagon about the origin: a square cell with its corners cut off. */
-export function octagon(): [number, number][] {
-  const a = SOIFER.spacing / 2;
-  const b = a - SOIFER.square / 2;
+export function octagon(spacing = SOIFER.spacing, square = SOIFER.square): [number, number][] {
+  const a = spacing / 2;
+  const b = a - square / 2;
   return [[a, -b], [a, b], [b, a], [-b, a], [-a, b], [-a, -b], [-b, -a], [b, -a]];
 }
 /** Corners of a small square, a diamond at the corner of four cells. */
-export const diamond = (): [number, number][] => {
-  const h = SOIFER.square / 2;
+export const diamond = (square = SOIFER.square): [number, number][] => {
+  const h = square / 2;
   return [[h, 0], [0, h], [-h, 0], [0, -h]];
 };
 export const octagonColor = (i: number, j: number): number => (((i + 2 * j) % 5) + 5) % 5;

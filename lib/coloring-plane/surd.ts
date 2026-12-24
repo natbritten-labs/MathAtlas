@@ -12,9 +12,12 @@ const radicand = (mask: number): number => ROOTS.reduce((p, r, i) => (mask & (1 
 const RADICAND = Array.from({ length: TERMS }, (_, m) => radicand(m));
 const FLOAT = RADICAND.map(Math.sqrt);
 
+const NIL = BigInt(0);
+const UNIT = BigInt(1);
+
 const gcd = (a: bigint, b: bigint): bigint => {
-  let x = a < 0n ? -a : a;
-  let y = b < 0n ? -b : b;
+  let x = a < NIL ? -a : a;
+  let y = b < NIL ? -b : b;
   while (y) [x, y] = [y, x % y];
   return x;
 };
@@ -29,9 +32,9 @@ export class Surd {
   private static make(coefficients: Map<number, bigint>, den: bigint): Surd {
     let g = den;
     for (const c of coefficients.values()) g = gcd(g, c);
-    if (g === 0n) g = 1n;
+    if (g === NIL) g = UNIT;
     const terms = [...coefficients]
-      .filter(([, c]) => c !== 0n)
+      .filter(([, c]) => c !== NIL)
       .sort((a, b) => a[0] - b[0])
       .map(([m, c]) => [m, c / g] as const);
     return new Surd(terms, den / g);
@@ -51,7 +54,7 @@ export class Surd {
   plus(o: Surd): Surd {
     const sum = new Map<number, bigint>();
     for (const [m, c] of this.terms) sum.set(m, c * o.den);
-    for (const [m, c] of o.terms) sum.set(m, (sum.get(m) ?? 0n) + c * this.den);
+    for (const [m, c] of o.terms) sum.set(m, (sum.get(m) ?? NIL) + c * this.den);
     return Surd.make(sum, this.den * o.den);
   }
 
@@ -69,7 +72,7 @@ export class Surd {
       for (const [n, b] of o.terms) {
         // √p · √q is √(pq) with every shared root pulled out as a whole number.
         const key = m ^ n;
-        product.set(key, (product.get(key) ?? 0n) + a * b * BigInt(RADICAND[m & n]));
+        product.set(key, (product.get(key) ?? NIL) + a * b * BigInt(RADICAND[m & n]));
       }
     return Surd.make(product, this.den * o.den);
   }
@@ -93,12 +96,12 @@ export class Surd {
   toString(): string {
     if (!this.terms.length) return '0';
     const parts = this.terms.map(([m, c], i) => {
-      const size = c < 0n ? -c : c;
-      const body = m === 0 ? `${size}` : `${size === 1n ? '' : size}√${RADICAND[m]}`;
-      return i === 0 ? `${c < 0n ? '−' : ''}${body}` : ` ${c < 0n ? '−' : '+'} ${body}`;
+      const size = c < NIL ? -c : c;
+      const body = m === 0 ? `${size}` : `${size === UNIT ? '' : size}√${RADICAND[m]}`;
+      return i === 0 ? `${c < NIL ? '−' : ''}${body}` : ` ${c < NIL ? '−' : '+'} ${body}`;
     });
     const top = parts.join('');
-    return this.den === 1n ? top : `${parts.length > 1 ? `(${top})` : top}/${this.den}`;
+    return this.den === UNIT ? top : `${parts.length > 1 ? `(${top})` : top}/${this.den}`;
   }
 }
 
