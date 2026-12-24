@@ -174,14 +174,14 @@ export function WhereTheBoundBites() {
         ref={canvasRef}
         className="block w-full cursor-crosshair touch-none"
         style={{ height: HEIGHT }}
-        aria-label="Exponent per variable of 3-SAT bounds against log n, with the claimed subexponential bounds crossing brute force and the best known algorithm"
+        aria-label="Exponent per variable of 3-SAT bounds against log n, with the 2026 subexponential bounds crossing brute force and the best known algorithm"
         onPointerMove={onMove}
         onPointerDown={onMove}
         onPointerLeave={() => setHoverX(null)}
       />
       <DemoControls>
         <OptionGroup
-          aria-label="Claimed bound"
+          aria-label="Which 2026 bound"
           options={BOUNDS.map((b) => ({ value: b.value, label: b.label }))}
           value={bound}
           onValueChange={setBound}
@@ -206,7 +206,7 @@ export function WhereTheBoundBites() {
               At log₂ n = <MathText>{tickLabelPrecise(hoverL)}</MathText> (n has about <MathText>{decimalDigits(hoverL)}</MathText> decimal digits), the selected
               bound costs 2<sup>{hoverRate.toFixed(3)}·n</sup>, against 2<sup>0.386·n</sup> for the best known algorithm.{' '}
               {hoverRate < PPSZ
-                ? 'Here the claimed algorithm would be faster.'
+                ? 'Here the new algorithm would be faster.'
                 : hoverRate < 1
                   ? 'Here it beats brute force but still loses to PPSZ.'
                   : 'Here it is slower than simply trying every assignment.'}
@@ -228,7 +228,7 @@ export function WhereTheBoundBites() {
         </DemoCallout>
         <DemoNote>
           Each bound is drawn as its exponent per variable r, meaning a running time of 2<sup>r·n</sup> up to polynomial
-          factors. Brute force has r = 1 and PPSZ has r = 2 ln 2 − 1 ≈ 0.386. The claimed bounds have r tending to 0.
+          factors. Brute force has r = 1 and PPSZ has r = 2 ln 2 − 1 ≈ 0.386. The 2026 bounds have r tending to 0.
           The horizontal axis is log₂ n on a log scale, so it reaches n = 2<sup>2²⁶</sup>. The constants are not stated
           explicitly in the papers, so c is yours to choose; with every constant equal to 1, OpenAI’s Lean bound
           beats 2ⁿ only from n = 2<sup>65,536</sup>. Move the pointer over the chart to read off values.

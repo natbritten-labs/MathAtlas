@@ -6,4 +6,4 @@ The second demo runs the sparsification lemma on a real formula. Press Step. The
 
 In the third demo, click a problem to follow the chain of reductions from 3 SAT. Linear reductions carry the full exponential lower bound, and it matches the best algorithms up to the base. Planar problems go through a quadratic blowup, so their bound becomes two to the square root of N, and that turns out to be exactly right. Finally press If ETH were false. The lower bounds lose their foundation. Some, like three colouring, stand or fall with the hypothesis itself, so they would become false. The rest become open questions again, and every algorithm still stands.
 
-In October 2026, two AI labs claimed to have refuted ETH. Those claims are unverified and under review, and the last lesson looks at them.
+In October 2026, two AI labs refuted ETH with proofs checked by computer, and others have since re-checked them and found proofs of their own. So the bet was lost. The last lesson looks at how, and at what still stands.

@@ -3,23 +3,25 @@
 import React, { useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/components/shared/DemoControls';
 import { cn } from '@/lib/utils';
+import { VERIFIED_ON } from '@/lib/pnp/state-of-play';
 import { MathText } from '@/components/shared/MathText';
 
 /**
  * A machine-checked proof is a chain, and Lean checks one link of it. This
- * demo walks the chain for each of the two October 2026 claims — paper,
+ * demo walks the chain for each of the two October 2026 papers — paper,
  * formal statement, proof check, bridge to the usual ETH, human review — and
  * lets the reader read the actual Lean statements line by line.
  */
 
 type Claim = 'openai' | 'anthropic';
-type Status = 'machine' | 'readable' | 'prose' | 'pending';
+type Status = 'machine' | 'readable' | 'prose' | 'people' | 'pending';
 
 const STATUS: Record<Status, { label: string; className: string }> = {
   machine: { label: 'checked by machine', className: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40' },
   readable: { label: 'checked by reading', className: 'bg-sky-500/15 text-sky-300 border-sky-500/40' },
   prose: { label: 'argued in prose', className: 'bg-amber-500/15 text-amber-300 border-amber-500/40' },
-  pending: { label: 'under way', className: 'bg-rose-500/15 text-rose-300 border-rose-500/40' },
+  people: { label: 'checked by others', className: 'bg-teal-500/15 text-teal-300 border-teal-500/40' },
+  pending: { label: 'not yet refereed', className: 'bg-rose-500/15 text-rose-300 border-rose-500/40' },
 };
 
 interface CodeLine {
@@ -142,11 +144,11 @@ const LAYERS: Layer[] = [
     claims: {
       openai: {
         status: 'machine',
-        text: 'Formalized in Lean, with a Comparator challenge: the statement file ends in “sorry”, and Comparator checks that the separate proof proves exactly that statement. Anyone can re-run the check.',
+        text: 'Formalized in Lean, with a Comparator challenge: the statement file ends in “sorry”, and Comparator checks that the separate proof proves exactly that statement. Anyone can re-run the check, and outside readers have done so.',
       },
       anthropic: {
         status: 'machine',
-        text: 'Both theorems depend only on Lean’s three standard axioms (propext, Classical.choice, Quot.sound). The repository’s check also uses Comparator, and re-checks the proof with a second, independently written kernel, nanoda. The build takes about 8 minutes on 24 cores.',
+        text: 'Both theorems depend only on Lean’s three standard axioms (propext, Classical.choice, Quot.sound). The repository’s check also uses Comparator, and re-checks the proof with a second, independently written kernel, nanoda. The build takes about 8 minutes on 24 cores, and outside readers have repeated it.',
       },
     },
   },
@@ -170,15 +172,15 @@ const LAYERS: Layer[] = [
     title: '5. Independent review',
     question: 'Do experts who did not write it accept it?',
     risk:
-      'Even a correct proof needs people to understand it, to check that the statement matters, and to settle what is new. Ryan Williams said the proof has “two or three alien-looking parts” that the community needs to work through together.',
+      'Even a correct proof needs people to understand it, to check that the statement matters, and to settle what is new. When it came out, Ryan Williams said the proof had “two or three alien-looking parts” that the community needed to work through together.',
     claims: {
       openai: {
-        status: 'pending',
-        text: 'An independent working group led by Russell Impagliazzo and Ramamohan Paturi (UC San Diego), who proposed ETH, and Ryan Williams (MIT) is examining it, unpaid and without non-disclosure agreements; by 19 November its review covered both claims. They write: “Our involvement should not be taken as certification of the claim.” OpenAI agreed to release its raw data and fund a conference.',
+        status: 'people',
+        text: `An independent working group led by Russell Impagliazzo and Ramamohan Paturi (UC San Diego), who proposed ETH, and Ryan Williams (MIT) has worked through it, unpaid and without non-disclosure agreements. Its blog published independent runs of the Lean check, and Williams’s lecture notes give a self-contained proof that the strong hypothesis fails. The group has issued no formal verdict, and as of ${VERIFIED_ON} the paper is not refereed.`,
       },
       anthropic: {
-        status: 'pending',
-        text: 'Released with the paper and full Lean formalization for anyone to examine; the README says a link on Hexagon, a platform for mathematical discussion, is to appear. UC San Diego reported on 19 November that the independent working group’s review now covers this claim too. No independent verdict had been reported as of 21 November 2026.',
+        status: 'people',
+        text: `The working group’s review covers this paper too, and outside readers have re-run its Lean check. On 27 November Noam Mazor and Rafael Pass posted an elementary refutation of ETH by a different route, which supports the conclusion without relying on either laboratory’s proof. As of ${VERIFIED_ON} neither paper is refereed.`,
       },
     },
   },
@@ -276,9 +278,9 @@ export function WhatLeanChecks() {
           <strong>What could go wrong here:</strong> <MathText>{layer.risk}</MathText>
         </DemoCallout>
         <DemoNote>
-          Click the links of the chain on the left, and switch between the two claims. Only link 3 is guaranteed by
-          a computer. Links 2 and 4 are short enough for experts to check by reading, and links 1 and 5 are where the
-          review is happening. Statuses as of 21 November 2026, from the two public repositories and press reports.
+          Click the links of the chain on the left, and switch between the two papers. Only link 3 is guaranteed by
+          a computer. Links 2 and 4 are short enough for experts to check by reading, and links 1 and 5
+          depend on people working through the argument. Statuses as of {VERIFIED_ON}, from the two public repositories and press reports.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

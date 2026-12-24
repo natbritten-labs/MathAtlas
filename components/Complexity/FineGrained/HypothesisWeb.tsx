@@ -253,12 +253,12 @@ export function HypothesisWeb() {
             );
           })}
 
-          {/* the 2026 claim */}
+          {/* the 2026 refutation */}
           <text x={322} y={56} fill={INK.claim} fontSize={12}>
-            ◆ claimed refuted, Oct 2026
+            ◆ refuted, Oct 2026
           </text>
           <text x={322} y={72} fill={INK.claim} fontSize={12}>
-            unverified, under review
+            Lean proof, not refereed
           </text>
         </svg>
       </div>

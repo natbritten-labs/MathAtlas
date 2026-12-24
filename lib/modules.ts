@@ -1522,12 +1522,12 @@ export const MATH_MODULES = [
   {
     id: 'computational-complexity',
     title: 'Computational Complexity',
-    description: 'Why some problems seem to need exponential time \u2014 SAT, smarter search, reductions, P vs NP, the Exponential Time Hypothesis, and the 2026 claims that it is false',
+    description: 'Why some problems seem to need exponential time \u2014 SAT, smarter search, reductions, P vs NP, the Exponential Time Hypothesis, and the 2026 proofs that it is false',
     longDescription:
       'One puzzle \u2014 set the switches so every clause is happy \u2014 and the theory of hardness grows out of it. '
       + 'Watch random 3-SAT fall off a cliff near 4.27 clauses per variable, race backtracking against Schöning\u2019s random walk, '
       + 'turn formulas into graphs, map P, NP and their neighbours, follow ETH and SETH down to edit distance, '
-      + 'and weigh the two Lean-checked claims, from October 2026, that ETH is false.',
+      + 'and read how two Lean-checked proofs of October 2026 showed that ETH is false.',
     accentColor: 'fuchsia',
     features: [
       'A switchboard of clauses that light up as you satisfy them',
@@ -1535,7 +1535,7 @@ export const MATH_MODULES = [
       'A DPLL search tree pruned by unit propagation',
       'Formulas turned into graphs, solutions into vertex sets',
       'Split-and-list: from SAT to orthogonal vectors',
-      'Where the 2026 claimed bound finally beats 2\u207f',
+      'Where the 2026 bound finally beats 2\u207f',
     ],
     pages: COMPLEXITY_PAGES,
   },
