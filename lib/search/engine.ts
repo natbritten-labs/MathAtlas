@@ -107,7 +107,7 @@ export function searchDocuments(
       score = Math.max(score, 10 +
         (matches(title, q) ? 80 : 0) + (title === q ? 160 : 0) +
         (matches(description, q) ? 30 : 0) + (matches(body, q) ? 20 : 0) +
-        (title.includes(q) ? 20 : 0) + (title.startsWith(`${q} `) ? 10 : 0) + (body.includes(q) ? 10 : 0) +
+        (title.includes(q) ? 20 : 0) + (title.startsWith(`${q} `) ? (document.kind === 'module' ? 60 : 10) : 0) + (body.includes(q) ? 10 : 0) +
         (matches(moduleTitle, q) ? 15 : 0));
     }
     if (score) results.push({ document, score, excerpt: excerpt(document, queries) });

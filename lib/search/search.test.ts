@@ -24,6 +24,12 @@ describe('atlas search', () => {
     expect(searchAtlas('hydrogen atom')[0].document.href).toBe('/quantum-mechanics/the-hydrogen-atom');
   });
 
+  it('puts modules named after the query ahead of lessons', () => {
+    expect(searchAtlas('quantum').slice(0, 3).map(r => r.document.href)).toEqual(expect.arrayContaining(['/quantum', '/quantum-mechanics']));
+    expect(searchAtlas('set')[0].document.href).toBe('/set-theory');
+    expect(searchAtlas('knot')[0].document.href).toBe('/knot-theory');
+  });
+
   it('finds body-only content with a useful passage', () => {
     const result = searchDocuments([document({ text: 'An introduction. The Riemann zeta function encodes prime numbers. More detail.' })], 'zeta')[0];
     expect(result.excerpt).toContain('Riemann zeta');
