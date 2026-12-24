@@ -1,96 +1,82 @@
-'use client';
-
-import { FractalsPageLayout } from '@/components/Fractals/FractalsPageLayout';
+import React from 'react';
+import { PageHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { TheoremProof } from '@/components/ProofTechniques/shared/Proof';
+import { FractalsPageLayout } from '@/components/Fractals/FractalsPageLayout';
+import { DemoSection, LessonLink, Prose } from '@/components/Fractals/shared/DemoSection';
 import { GameOfLife } from '@/components/Fractals/CellularAutomata/GameOfLife';
+import { PascalAndRules } from '@/components/Fractals/CellularAutomata/PascalAndRules';
+import { DamageSpreading } from '@/components/Fractals/CellularAutomata/DamageSpreading';
 
 export default function CellularAutomataPage() {
   return (
     <FractalsPageLayout slug="cellular-automata">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Complexity from Simple Rules
-        </h2>
-        <p className="text-foreground/80">
-          A grid of cells, each alive or dead, and a few rules about neighbors. From that comes a
-          whole universe of gliders, oscillators, and machines.
+      <PageHeader title="Cellular Automata" theme="teal">
+        <p>
+          Fill a sheet of squared paper with live and dead cells. Every cell looks at its neighbours and all of them change at once. Nobody is in charge, and the rule fits on a postcard. Out of it come gliders, guns, fractals and chaos.
         </p>
-      </section>
+      </PageHeader>
 
-      {/* Game of Life Demo */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Conway&apos;s Game of Life
-        </h2>
-        <p className="text-foreground/80 mb-6">
-          Click and drag to draw your own cells and watch them evolve. Load the &quot;Glider
-          Gun&quot; to see a machine that fires an endless stream of gliders.
+      <DemoSection title="The Game of Life" try="Run the gun, try the other patterns, then draw your own." demo={<GameOfLife />} minHeight={950}>
+        <Prose>
+          John Conway chose the rule in 1970 after long trial with counters on a board. A live cell with two or three live neighbours lives on. A dead cell with exactly three comes to life. All others are dead in the next generation. He wanted it to be hard to foresee, and he offered 50 dollars for a pattern that grows for ever or a proof that there is
+          none. Bill Gosper’s gun won the prize that year.
+        </Prose>
+        <DeepDive title="What is known by now" accentColor="teal">
+          <p>
+            Life can be made to compute anything that a computer can. How that works is shown in <ModuleLink href="/theory-of-computation/tiny-universal-systems">Tiny Universal Systems</ModuleLink>. One consequence is that no method can decide for every pattern whether it will die out.
+          </p>
+          <p>
+            A question open since the 1970s was closed in 2023. For every whole number n there is a pattern that repeats after exactly n generations and no sooner. The last two periods missing were 19 and 41, found by a group of seven people working on ideas shared across the community.
+          </p>
+        </DeepDive>
+      </DemoSection>
+
+      <DemoSection title="A Fractal in Pascal’s Triangle" try="Divide by 3, then 5, then 6. Then choose another rule." demo={<PascalAndRules />} minHeight={900}>
+        <Prose>
+          Each entry of Pascal’s triangle is the sum of the two above it. Colour the ones that are not divisible by some number. In the second picture there is one row of cells at a time, and each row is made from the row above. A cell and its two neighbours can look eight ways, so a rule is a list of eight answers, and there are 256 rules. In Rule 90 a
+          cell is live when exactly one of its two neighbours was.
+        </Prose>
+        <TheoremProof
+          kind="Theorem"
+          name="Rule 90 draws Pascal’s triangle"
+          statement={<>Started from one live cell, Rule 90 is live exactly at the odd entries of Pascal’s triangle. The first 2<sup>k</sup> rows of the triangle hold 3<sup>k</sup> odd entries.</>}
+        >
+          <p>
+            “Exactly one of two is odd” is the same as “their sum is odd”. So Rule 90 adds the two neighbours and keeps the remainder after dividing by 2, which is how Pascal’s triangle grows when only odd and even are recorded. Both start from a single 1.
+          </p>
+          <p>
+            For the count, work with remainders by 2. Row n lists the coefficients of (1 + x)<sup>n</sup>. Now (1 + x)² = 1 + 2x + x², which leaves 1 + x². Squaring again and again, (1 + x)<sup>N</sup> leaves 1 + x<sup>N</sup> when N = 2<sup>k</sup>. So row N is a 1 at each end with zeros
+            between, and from there two separate copies of the first N rows grow side by side and do not meet before row 2N. The first 2N rows therefore hold three copies of the first N rows: the top one and these two. One row holds one odd entry, so 2<sup>k</sup> rows hold 3<sup>k</sup>.
+          </p>
+        </TheoremProof>
+        <Prose>
+          Three copies at half the size is Sierpiński’s recipe, with <LessonLink slug="measuring-roughness">dimension</LessonLink> log 3 / log 2, about 1.585. Since (3/4)<sup>k</sup> goes to 0, almost all entries of Pascal’s triangle are even.
+        </Prose>
+      </DemoSection>
+
+      <DemoSection title="How Far Does One Cell Reach?" try="Compare the six examples, then drag through the rules." demo={<DamageSpreading />} minHeight={860}>
+        <Prose>
+          Two rows that differ in one cell are run side by side, and the differences are marked. In the 1980s Stephen Wolfram sorted these rules by what they do from random starts: some settle, some repeat, some look random, and a few, such as Rule 110, do something in between, with moving structures on a regular ground.
+        </Prose>
+        <Prose>
+          The spreading of a small change is the same test as for the <LessonLink slug="lorenz">Lorenz attractor</LessonLink>. Here there are no tiny differences, since a cell is on or off. What grows is the number of cells affected, and it can grow by at most one on each side per step.
+        </Prose>
+      </DemoSection>
+
+      <SummaryCard title="Key Takeaways" theme="teal">
+        <ul className="space-y-2 text-sm">
+          <li>A cellular automaton changes all cells at once by one local rule.</li>
+          <li>Life holds still patterns, oscillators, moving ones and guns, and it can carry out any computation.</li>
+          <li>Rule 90 from one cell is Pascal’s triangle with only odd and even recorded, and that is Sierpiński’s triangle.</li>
+          <li>Rules differ in what happens to one changed cell: it is forgotten, it stays put, or it spreads.</li>
+        </ul>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also: <LessonLink slug="fractal-geometry">Fractal Geometry</LessonLink> for the same triangle cut out by hand, <ModuleLink href="/emergent-economies/segregation">Segregation</ModuleLink> for neighbours that move house, and <ModuleLink href="/combinatorics">Combinatorics</ModuleLink> for Pascal’s
+          triangle itself.
         </p>
-        <GameOfLife initialPattern="gliderGun" />
-        <DeepDive title="Complexity from Simple Rules" accentColor="teal">
-          <p>
-            <strong>Cellular automata</strong> are computational systems where a grid
-            of cells evolves according to simple local rules. Despite their simplicity,
-            they can produce incredibly complex, lifelike behavior - including patterns
-            that are Turing complete (capable of universal computation).
-          </p>
-          <p>
-            The most famous example is <strong>Conway&apos;s Game of Life</strong>,
-            invented by mathematician John Conway in 1970. With just a handful of rules, it
-            creates a universe of gliders, spaceships, and self-replicating machines.
-          </p>
-        </DeepDive>
-        <DeepDive title="The Rules" accentColor="teal">
-          <p>
-            Each cell is either alive or dead. Every step, each cell counts its 8
-            neighbors and applies these rules:
-          </p>
-          <p>
-            <strong>Birth:</strong> A dead cell with <strong>exactly 3</strong> live neighbors
-            becomes alive.
-          </p>
-          <p>
-            <strong>Survival:</strong> A live cell with <strong>2 or 3</strong> neighbors stays
-            alive.
-          </p>
-          <p>
-            <strong>Underpopulation:</strong> A live cell with <strong>fewer than 2</strong>{' '}
-            neighbors dies (loneliness).
-          </p>
-          <p>
-            <strong>Overpopulation:</strong> A live cell with <strong>more than 3</strong>{' '}
-            neighbors dies (overcrowding).
-          </p>
-        </DeepDive>
-        <DeepDive title="Famous Patterns" accentColor="teal">
-          <p>
-            <strong>Glider:</strong> The simplest spaceship - it moves diagonally across the grid
-            forever.
-          </p>
-          <p>
-            <strong>Glider Gun:</strong> Discovered by Bill Gosper in 1970. It shoots out new
-            gliders indefinitely.
-          </p>
-          <p>
-            <strong>Pulsar:</strong> A period-3 oscillator that pulses in a symmetric pattern.
-          </p>
-        </DeepDive>
-        <DeepDive title="Why Is This Significant?" accentColor="teal">
-          <p>
-            The Game of Life is <strong>Turing complete</strong> - it can compute
-            anything a computer can compute. People have built working computers,
-            digital clocks, and even a Game of Life simulation running inside Game
-            of Life!
-          </p>
-          <p>
-            This demonstrates a profound idea: immense complexity and even
-            intelligence can emerge from incredibly simple rules. It suggests that
-            the complexity of life itself might arise from simple physical laws
-            iterated over billions of years.
-          </p>
-        </DeepDive>
-      </section>
+      </SummaryCard>
     </FractalsPageLayout>
   );
 }

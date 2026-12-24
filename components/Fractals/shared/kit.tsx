@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { blankImage } from './image';
 
 export { CanvasBox, Key, Legend, PlayButtons, clamp, cssPoint, disc, drawAxes, drawCurve, fmt, label, line, makePlot, polyline, useCanvas, useRedraw } from '@/components/WavesAndOptics/shared/kit';
 export { DemoCallout, drawArea, percent, sci, tick, ticks, useSimLoop, type Plot } from '@/components/QuantumMechanics/shared/kit';
@@ -84,7 +85,8 @@ export function pixels(width: number, height: number, paint: (i: number, j: numb
   canvas.height = height;
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
-  const img = new ImageData(width, height);
+  const img = blankImage(width, height);
+  if (!img) return null;
   for (let j = 0, at = 0; j < height; j++) for (let i = 0; i < width; i++, at += 4) paint(i, j, img.data, at);
   ctx.putImageData(img, 0, 0);
   return canvas;

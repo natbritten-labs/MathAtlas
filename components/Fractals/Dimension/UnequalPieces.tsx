@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { attractorPoints, moranDimension, type Affine } from '@/lib/fractals/ifs';
+import { blankImage } from '../shared/image';
 import { CanvasBox, DemoCallout, INK, PIECES, disc, drawAxes, drawCurve, fitBox, line, makePlot, rgb, useCanvas } from '../shared/kit';
 
 const T = Math.sqrt(3) / 2;
@@ -28,7 +29,8 @@ export function UnequalPieces() {
     const W = ctx.canvas.width;
     const H = ctx.canvas.height;
     const k = W / w;
-    const img = new ImageData(W, H);
+    const img = blankImage(W, H);
+    if (!img) return;
     const colours = PIECES.slice(0, 3).map(rgb);
     const { points, first } = cloud;
     for (let i = 0; i < first.length; i++) {

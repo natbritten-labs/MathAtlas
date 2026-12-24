@@ -1,3 +1,4 @@
+import { blankImage } from './image';
 import { rgb } from './kit';
 
 /** A canvas-sized picture of many points, each a dot of `size` device pixels in the colour of its group. Later points cover earlier ones. */
@@ -7,7 +8,8 @@ export function cloudPicture(width: number, height: number, points: ArrayLike<nu
   canvas.height = Math.max(1, height);
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
-  const img = new ImageData(canvas.width, canvas.height);
+  const img = blankImage(canvas.width, canvas.height);
+  if (!img) return null;
   const table = colours.map(rgb);
   for (let k = 0; k < group.length; k++) {
     const [px, py] = [Math.floor(x(points[2 * k])), Math.floor(y(points[2 * k + 1]))];

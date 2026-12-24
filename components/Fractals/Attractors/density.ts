@@ -1,4 +1,5 @@
 import type { PlaneMap } from '@/lib/fractals/attractors';
+import { blankImage } from '../shared/image';
 
 export interface Frame {
   x0: number;
@@ -58,7 +59,8 @@ export class Density {
     canvas.height = this.height;
     const ctx = canvas.getContext('2d');
     if (!ctx) return null;
-    const img = new ImageData(this.width, this.height);
+    const img = blankImage(this.width, this.height);
+    if (!img) return null;
     const top = Math.log1p(this.most) || 1;
     for (let k = 0; k < this.counts.length; k++) {
       const n = this.counts[k];

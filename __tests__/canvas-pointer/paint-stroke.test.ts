@@ -1,13 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { cancelStroke, paintCell, startStroke, type Grid } from '@/lib/fractals/paint-stroke';
+import { cancelStroke, paintCell, startStroke } from '@/lib/fractals/paint-stroke';
+import { emptySheet, type Sheet } from '@/lib/fractals/automata';
 
-const empty = (w = 6, h = 4): Grid => Array.from({ length: h }, () => Array.from({ length: w }, () => false));
-const alive = (g: Grid) => g.flatMap((row, y) => row.flatMap((v, x) => (v ? [`${x},${y}`] : []))).sort();
+const empty = (): Sheet => emptySheet(6, 4);
+const alive = (g: Sheet) => [...g.cells].flatMap((v, k) => (v ? [`${k % g.width},${Math.floor(k / g.width)}`] : [])).sort();
+/** A new sheet with one more live cell, as something other than the stroke would make. */
+const withCell = (g: Sheet, x: number, y: number): Sheet => {
+  const cells = g.cells.slice();
+  cells[y * g.width + x] = 1;
+  return { ...g, cells };
+};
 
 describe('paint strokes', () => {
   it('cancelling takes back only the cells the stroke painted', () => {
     let g = empty();
-    g[0][0] = true; // alive before the stroke
+    g = withCell(g, 0, 0); // alive before the stroke
     const stroke = startStroke();
     g = paintCell(g, 1, 1, stroke);
     g = paintCell(g, 2, 1, stroke);
@@ -22,8 +29,7 @@ describe('paint strokes', () => {
     const stroke = startStroke();
     for (const x of [1, 2, 3]) g = paintCell(g, x, 1, stroke);
     // An independent change, as a tick, Step or preset makes: a new grid.
-    const changed = g.map((row) => [...row]);
-    changed[3][5] = true;
+    const changed = withCell(g, 5, 3);
     expect(cancelStroke(changed, stroke)).toBe(changed);
   });
 
@@ -31,8 +37,7 @@ describe('paint strokes', () => {
     let g = empty();
     const stroke = startStroke();
     g = paintCell(g, 1, 1, stroke);
-    g = g.map((row) => [...row]); // a tick that happens to keep the cell
-    g[3][5] = true;
+    g = withCell(g, 5, 3); // a tick that happens to keep the cell
     g = paintCell(g, 4, 2, stroke);
     expect(alive(cancelStroke(g, stroke))).toEqual(['1,1', '5,3']);
   });

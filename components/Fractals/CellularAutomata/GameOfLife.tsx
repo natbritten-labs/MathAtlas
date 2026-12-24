@@ -1,290 +1,168 @@
 'use client';
 
-import React, { useRef, useEffect, useState, useCallback } from 'react';
-import { ActionButton, RangeInput } from '@/components/shared/DemoControls';
-import { getCanvasPoint } from '@/lib/canvas-pointer';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { ActionButton, DemoControls, DemoFrame, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
+import { getCanvasPoint } from '@/lib/canvas-pointer';
+import { LIFE_PATTERNS, emptySheet, lifeStep, place, population, soup, type Sheet } from '@/lib/fractals/automata';
 import { cancelStroke, paintCell, startStroke, type PaintStroke } from '@/lib/fractals/paint-stroke';
+import { DemoCallout, INK } from '../shared/kit';
 
-interface GameOfLifeProps {
-  initialPattern?: 'random' | 'glider' | 'gliderGun' | 'pulsar' | 'clear';
+/** The whole sheet; the view shows its middle, or all of it. */
+const SHEET = { width: 360, height: 240 };
+const CANVAS = { width: 720, height: 480 };
+const VIEWS = [6, 3, 2];
+const SPEEDS = [2, 5, 10, 30, 100];
+/** Pictures change at most ten times a second; faster speeds take several generations each time. */
+const TICK = 100;
+
+function load(name: string, seed: number): Sheet {
+  const sheet = emptySheet(SHEET.width, SHEET.height);
+  if (name === 'random') return soup(SHEET.width, SHEET.height, 0.3, seed, 0.34);
+  const pattern = LIFE_PATTERNS.find((p) => p.id === name);
+  return pattern ? place(sheet, pattern.rle, SHEET.width / 2, SHEET.height / 2) : sheet;
 }
 
-// Famous patterns
-const PATTERNS = {
-  glider: [
-    [0, 1, 0],
-    [0, 0, 1],
-    [1, 1, 1],
-  ],
-  gliderGun: [
-    // Gosper's Glider Gun - produces gliders infinitely
-    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0],
-    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0],
-    [0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1],
-    [0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1],
-    [1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-    [1,1,0,0,0,0,0,0,0,0,1,0,0,0,1,0,1,1,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0],
-    [0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0],
-    [0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-    [0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-  ],
-  pulsar: [
-    [0,0,1,1,1,0,0,0,1,1,1,0,0],
-    [0,0,0,0,0,0,0,0,0,0,0,0,0],
-    [1,0,0,0,0,1,0,1,0,0,0,0,1],
-    [1,0,0,0,0,1,0,1,0,0,0,0,1],
-    [1,0,0,0,0,1,0,1,0,0,0,0,1],
-    [0,0,1,1,1,0,0,0,1,1,1,0,0],
-    [0,0,0,0,0,0,0,0,0,0,0,0,0],
-    [0,0,1,1,1,0,0,0,1,1,1,0,0],
-    [1,0,0,0,0,1,0,1,0,0,0,0,1],
-    [1,0,0,0,0,1,0,1,0,0,0,0,1],
-    [1,0,0,0,0,1,0,1,0,0,0,0,1],
-    [0,0,0,0,0,0,0,0,0,0,0,0,0],
-    [0,0,1,1,1,0,0,0,1,1,1,0,0],
-  ],
-};
-
-export function GameOfLife({ initialPattern = 'random' }: GameOfLifeProps) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  const gridWidth = 120;
-  const gridHeight = 80;
-  const cellSize = 6;
-
-  const [grid, setGrid] = useState<boolean[][]>(() => {
-    const g = Array.from({ length: gridHeight }, () =>
-      Array.from({ length: gridWidth }, () => false)
-    );
-    return g;
-  });
-
-  const [isRunning, setIsRunning] = useState(false);
+/** Conway's Life on a large sheet, with patterns to load and cells to draw. */
+export function GameOfLife({ initialPattern = 'gun' }: { initialPattern?: string }) {
+  const [name, setName] = useState(initialPattern);
+  const [sheet, setSheet] = useState(() => load(initialPattern, 1));
   const [generation, setGeneration] = useState(0);
-  const [speed, setSpeed] = useState(100);
+  const [running, setRunning] = useState(false);
+  const [speed, setSpeed] = useState(2);
+  const [cell, setCell] = useState(VIEWS[0]);
+  const [cursor, setCursor] = useState<[number, number] | null>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const visible = useRef(true);
+  const seed = useRef(1);
 
-  const width = gridWidth * cellSize;
-  const height = gridHeight * cellSize;
+  const [across, down] = [CANVAS.width / cell, CANVAS.height / cell];
+  const [left, top] = [(SHEET.width - across) / 2, (SHEET.height - down) / 2];
 
-  // Initialize with pattern
-  const loadPattern = useCallback((patternName: string) => {
-    const newGrid = Array.from({ length: gridHeight }, () =>
-      Array.from({ length: gridWidth }, () => false)
-    );
-
-    if (patternName === 'random') {
-      for (let y = 0; y < gridHeight; y++) {
-        for (let x = 0; x < gridWidth; x++) {
-          newGrid[y][x] = Math.random() < 0.3;
-        }
-      }
-    } else if (patternName === 'clear') {
-      // Already all false
-    } else {
-      const pattern = PATTERNS[patternName as keyof typeof PATTERNS];
-      if (pattern) {
-        const offsetY = Math.floor((gridHeight - pattern.length) / 2);
-        const offsetX = Math.floor((gridWidth - pattern[0].length) / 2);
-        for (let y = 0; y < pattern.length; y++) {
-          for (let x = 0; x < pattern[y].length; x++) {
-            if (offsetY + y >= 0 && offsetY + y < gridHeight &&
-                offsetX + x >= 0 && offsetX + x < gridWidth) {
-              newGrid[offsetY + y][offsetX + x] = pattern[y][x] === 1;
-            }
-          }
-        }
-      }
-    }
-
-    setGrid(newGrid);
-    setGeneration(0);
-  }, []);
-
-  useEffect(() => {
-    loadPattern(initialPattern);
-  }, [initialPattern, loadPattern]);
-
-  // Count neighbors
-  const countNeighbors = useCallback((g: boolean[][], x: number, y: number): number => {
-    let count = 0;
-    for (let dy = -1; dy <= 1; dy++) {
-      for (let dx = -1; dx <= 1; dx++) {
-        if (dx === 0 && dy === 0) continue;
-        const ny = (y + dy + gridHeight) % gridHeight;
-        const nx = (x + dx + gridWidth) % gridWidth;
-        if (g[ny][nx]) count++;
-      }
-    }
-    return count;
-  }, []);
-
-  // Step simulation
-  const step = useCallback(() => {
-    setGrid((prevGrid) => {
-      const newGrid = prevGrid.map((row) => [...row]);
-      for (let y = 0; y < gridHeight; y++) {
-        for (let x = 0; x < gridWidth; x++) {
-          const neighbors = countNeighbors(prevGrid, x, y);
-          const alive = prevGrid[y][x];
-
-          if (alive) {
-            // Rule: Live cell dies with < 2 or > 3 neighbors
-            newGrid[y][x] = neighbors === 2 || neighbors === 3;
-          } else {
-            // Rule: Dead cell becomes alive with exactly 3 neighbors
-            newGrid[y][x] = neighbors === 3;
-          }
-        }
-      }
-      return newGrid;
+  const advance = useCallback((times: number) => {
+    setSheet((s) => {
+      for (let k = 0; k < times; k++) s = lifeStep(s);
+      return s;
     });
-    setGeneration((g) => g + 1);
-  }, [countNeighbors]);
+    setGeneration((g) => g + times);
+  }, []);
 
-  // Animation loop
   useEffect(() => {
-    if (!isRunning) return;
-
-    const interval = setInterval(step, speed);
-    return () => clearInterval(interval);
-  }, [isRunning, speed, step]);
-
-  // Render
+    const el = canvas.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver((es) => es.forEach((e) => (visible.current = e.isIntersecting)));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   useEffect(() => {
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext('2d');
+    if (!running) return;
+    const rate = SPEEDS[speed];
+    const timer = setInterval(() => visible.current && advance(Math.max(1, (rate * TICK) / 1000)), Math.max(TICK, 1000 / rate));
+    return () => clearInterval(timer);
+  }, [running, speed, advance]);
+
+  useEffect(() => {
+    const ctx = canvas.current?.getContext('2d');
     if (!ctx) return;
-
-    // Background
-    ctx.fillStyle = '#0a0a1a';
-    ctx.fillRect(0, 0, width, height);
-
-    // Grid lines (very subtle)
-    ctx.strokeStyle = '#1a1a2a';
-    ctx.lineWidth = 0.5;
-    for (let x = 0; x <= width; x += cellSize) {
-      ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, height);
-      ctx.stroke();
+    ctx.fillStyle = INK.background;
+    ctx.fillRect(0, 0, CANVAS.width, CANVAS.height);
+    if (cell >= 6) {
+      ctx.fillStyle = '#17172a';
+      for (let i = 1; i < across; i++) ctx.fillRect(i * cell, 0, 0.5, CANVAS.height);
+      for (let j = 1; j < down; j++) ctx.fillRect(0, j * cell, CANVAS.width, 0.5);
     }
-    for (let y = 0; y <= height; y += cellSize) {
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(width, y);
-      ctx.stroke();
-    }
-
-    // Cells
-    for (let y = 0; y < gridHeight; y++) {
-      for (let x = 0; x < gridWidth; x++) {
-        if (grid[y][x]) {
-          ctx.fillStyle = '#10b981';
-          ctx.fillRect(x * cellSize + 1, y * cellSize + 1, cellSize - 2, cellSize - 2);
-        }
+    ctx.fillStyle = INK.shape;
+    const gap = cell > 3 ? 1 : 0;
+    for (let j = 0; j < down; j++) {
+      for (let i = 0; i < across; i++) {
+        if (sheet.cells[(top + j) * SHEET.width + left + i]) ctx.fillRect(i * cell + gap, j * cell + gap, cell - gap, cell - gap);
       }
     }
-  }, [grid, width, height]);
-
-  // Drawing: one pointer paints cells to life. A pinch (second finger, or the
-  // browser cancelling the pointer) takes back only what the stroke painted,
-  // and only if no tick or button has changed the grid since.
-  const paintAt = (e: React.PointerEvent<HTMLCanvasElement>, stroke: PaintStroke) => {
-    const point = getCanvasPoint(e, e.currentTarget);
-    const x = Math.floor(point.x / cellSize);
-    const y = Math.floor(point.y / cellSize);
-    if (x >= 0 && x < gridWidth && y >= 0 && y < gridHeight) {
-      setGrid((prev) => paintCell(prev, x, y, stroke));
+    if (cursor) {
+      ctx.strokeStyle = INK.point;
+      ctx.lineWidth = 2;
+      ctx.strokeRect((cursor[0] - left) * cell - 1, (cursor[1] - top) * cell - 1, cell + 2, cell + 2);
     }
-  };
+  }, [sheet, cell, across, down, left, top, cursor]);
 
-  const paint = useSinglePointerDrag({
+  // One pointer paints cells to life. A pinch (a second finger, or the browser cancelling the pointer)
+  // takes back only what the stroke painted, and only if nothing else has changed the sheet since.
+  const paintAt = (e: React.PointerEvent<HTMLCanvasElement>, stroke: PaintStroke) => {
+    const p = getCanvasPoint(e, e.currentTarget);
+    const [i, j] = [Math.floor(p.x / cell), Math.floor(p.y / cell)];
+    if (i >= 0 && j >= 0 && i < across && j < down) setSheet((s) => paintCell(s, left + i, top + j, stroke));
+  };
+  const paint = useSinglePointerDrag<PaintStroke, HTMLCanvasElement>({
     onStart: (e) => {
       const stroke = startStroke();
+      setCursor(null);
       paintAt(e, stroke);
       return stroke;
     },
     onMove: paintAt,
-    onCancel: (stroke) => setGrid((prev) => cancelStroke(prev, stroke)),
+    onCancel: (stroke) => setSheet((s) => cancelStroke(s, stroke)),
   });
+  const key = (e: React.KeyboardEvent) => {
+    const move = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    const at = cursor ?? [SHEET.width / 2, SHEET.height / 2];
+    if (move) setCursor([Math.min(left + across - 1, Math.max(left, at[0] + move[0])), Math.min(top + down - 1, Math.max(top, at[1] + move[1]))]);
+    else if (e.key === ' ' || e.key === 'Enter') {
+      const k = at[1] * SHEET.width + at[0];
+      setCursor([at[0], at[1]]);
+      setSheet((s) => {
+        const cells = s.cells.slice();
+        cells[k] = cells[k] ? 0 : 1;
+        return { ...s, cells };
+      });
+    } else return;
+    e.preventDefault();
+  };
+  const choose = (next: string) => {
+    setRunning(false);
+    setName(next);
+    setSheet(load(next, ++seed.current));
+    setGeneration(0);
+  };
 
+  const pattern = LIFE_PATTERNS.find((p) => p.id === name);
+  const alive = population(sheet);
   return (
-    <div className="bg-card rounded-lg border border-border overflow-hidden">
+    <DemoFrame>
       <canvas
-        ref={canvasRef}
-        width={width}
-        height={height}
-        className="w-full cursor-crosshair"
+        ref={canvas}
+        width={CANVAS.width}
+        height={CANVAS.height}
+        className="block w-full cursor-crosshair outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
         // One finger draws instead of scrolling; two fingers still pinch-zoom the page.
-        style={{ maxWidth: width, touchAction: 'pinch-zoom' }}
+        style={{ touchAction: 'pinch-zoom' }}
+        tabIndex={0}
+        data-keyboard-scope
+        role="application"
+        aria-label="Sheet of cells. Arrow keys move a cursor, space turns a cell on or off."
+        onKeyDown={key}
         {...paint}
       />
-
-      <div className="p-4 border-t border-border space-y-4">
-        {/* Stats */}
-        <div className="flex gap-4 text-sm font-mono">
-          <span className="text-muted-foreground">
-            Generation: {generation}
-          </span>
-          <span className="text-muted-foreground">
-            Population: {grid.flat().filter(Boolean).length}
-          </span>
+      <DemoControls>
+        <div className="flex gap-4 font-mono text-sm text-muted-foreground">
+          <span>Generation: {generation}</span>
+          <span>Population: {alive}</span>
         </div>
-
-        {/* Controls */}
-        <div className="flex flex-wrap items-center gap-3">
-          <ActionButton
-            primary
-            tone={isRunning ? 'rose' : 'emerald'}
-            size="default"
-            onClick={() => setIsRunning(!isRunning)}
-          >
-            {isRunning ? 'Pause' : 'Play'}
-          </ActionButton>
-
-          <ActionButton onClick={step} size="default" disabled={isRunning}>
-            Step
-          </ActionButton>
-
-          <div className="flex items-center gap-2">
-            <label className="text-sm text-muted-foreground">Speed:</label>
-            <RangeInput
-              min={20}
-              max={500}
-              value={500 - speed + 20}
-              onChange={(e) => setSpeed(500 - Number(e.target.value) + 20)}
-              className="w-24"
-            />
-          </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <ActionButton primary={!running} onClick={() => setRunning(!running)}>{running ? 'Pause' : 'Play'}</ActionButton>
+          <ActionButton onClick={() => advance(1)} disabled={running}>Step</ActionButton>
+          <OptionGroup aria-label="Cells shown across" value={cell} onValueChange={(v) => (setCell(v), setCursor(null))} options={VIEWS.map((v) => ({ value: v, label: `${CANVAS.width / v} cells across` }))} />
         </div>
-
-        {/* Pattern selector */}
-        <div>
-          <label className="block text-sm font-medium text-foreground/80 mb-2">
-            Load Pattern
-          </label>
-          <div className="flex flex-wrap gap-2">
-            {['random', 'glider', 'gliderGun', 'pulsar', 'clear'].map((p) => (
-              <ActionButton
-                onClick={() => {
-                  setIsRunning(false);
-                  loadPattern(p);
-                }}
-                size="default"
-                key={p}
-              >
-                {p === 'gliderGun' ? 'Glider Gun' : p}
-              </ActionButton>
-            ))}
-          </div>
+        <LabeledSlider label="Generations a second" displayValue={String(SPEEDS[speed])} value={speed} min={0} max={SPEEDS.length - 1} onValueChange={setSpeed} />
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Patterns">
+          {LIFE_PATTERNS.map((p) => <ActionButton key={p.id} primary={name === p.id} onClick={() => choose(p.id)}>{p.name}</ActionButton>)}
+          <ActionButton primary={name === 'random'} onClick={() => choose('random')}>random</ActionButton>
+          <ActionButton primary={name === 'clear'} onClick={() => choose('clear')}>clear</ActionButton>
         </div>
-
-        <p className="text-sm text-muted-foreground">
-          <strong>Click and drag</strong> to draw cells. The Glider Gun produces
-          a stream of gliders forever - one of the most famous patterns!
-        </p>
-      </div>
-    </div>
+        <DemoCallout>
+          {pattern ? pattern.note : name === 'random' ? 'A random patch boils away to ash: blocks, blinkers and the odd glider. Which survive depends on every cell of the start.' : 'An empty sheet. Draw with one finger or the mouse, or use the arrow keys and the space bar.'}{' '}
+          {generation > 0 && alive === 0 ? 'Nothing is left alive.' : 'The sheet is 360 cells wide and 240 high. What reaches its edge disappears, so a pattern that grows outwards is followed only so far.'}
+        </DemoCallout>
+      </DemoControls>
+    </DemoFrame>
   );
 }

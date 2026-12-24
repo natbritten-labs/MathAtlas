@@ -6,6 +6,7 @@ import type { Family } from '@/lib/fractals/escape';
 import { fixedPoint } from '@/lib/fractals/fixed';
 import { makeView } from '@/lib/fractals/scene';
 import { paintDeep } from './deepPainter';
+import { blankImage } from './image';
 
 export interface PlaneView {
   re: number;
@@ -35,7 +36,8 @@ export function useRaster(paint: PixelPainter, view: PlaneView, { aspect = 1, wi
       canvas.height = h;
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
-      const img = new ImageData(w, h);
+      const img = blankImage(w, h);
+      if (!img) return;
       const step = (2 * half) / w;
       let k = 0;
       const slice = () => {

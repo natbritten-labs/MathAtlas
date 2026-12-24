@@ -9,6 +9,7 @@ import { ESCAPE2, referenceOrbit, type Orbit } from '@/lib/fractals/escape';
 import { fromFixed } from '@/lib/fractals/fixed';
 import { gpuCanHold, pixelFollower, sampleView, type Arithmetic, type Scene } from '@/lib/fractals/scene';
 import type { FromWorker, ToWorker } from './escape.worker';
+import { blankImage } from './image';
 
 export interface Look {
   palette: ColorPalette;
@@ -234,7 +235,8 @@ function sheet(w: number, h: number) {
   canvas.width = w;
   canvas.height = h;
   const ctx = canvas.getContext('2d');
-  return ctx ? { canvas, ctx, img: ctx.createImageData(w, h) } : null;
+  const img = blankImage(w, h);
+  return ctx && img ? { canvas, ctx, img } : null;
 }
 
 /**
