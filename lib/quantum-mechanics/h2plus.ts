@@ -159,10 +159,13 @@ export function simpleOrbital(R: number, sym: Symmetry): MolecularOrbital {
 /**
  * The vibrations of the two protons on the bonding curve: levels in eV measured from a separated
  * atom and proton. The curve is worked out at about 90 distances and splined.
+ * Far out it is the pull of a proton on the atom it polarises, −9/4R⁴ hartree. The last level is so
+ * loosely held that the line has to reach 60 Bohr radii to have room for it.
  */
 export function vibrations(count: number, nucleus = PROTON): { levels: { E: number; psi: Float64Array }[]; x: Float64Array; V: Float64Array } {
   const spline = bondingCurve();
-  const line = makeLine(0.4 * BOHR, 14 * BOHR, 1500, (x) => spline(x / BOHR), nucleus / 2);
+  const V = (R: number) => (R < 16 ? spline(R) : (-2.25 / R ** 4) * HARTREE);
+  const line = makeLine(0.4 * BOHR, 60 * BOHR, 6400, (x) => V(x / BOHR), nucleus / 2);
   return { levels: levels(line, count, 0), x: line.x, V: line.V };
 }
 

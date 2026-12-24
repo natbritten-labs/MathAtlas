@@ -35,12 +35,14 @@ export function ShakeDemo() {
 
   const ref = useCanvas(
     (ctx, w, h) => {
-      const hi = k > 13 ? 0.62 : 0.45;
+      // The loosest levels reach far out, so the chart widens for them.
+      const hi = mean > 0.45 ? 2.6 * mean : k > 13 ? 0.62 : 0.45;
+      const every = hi > 2 ? 1 : hi > 1 ? 0.5 : 0.1;
       const p = makePlot(w, h, [0.04, hi], [-3, 0.45], { left: 48, right: 14, top: 14, bottom: 42 });
-      drawAxes(ctx, p, [0.1, 0.2, 0.3, 0.4, 0.5, 0.6].filter((t) => t <= hi), [-3, -2, -1, 0], { xLabel: 'distance between the nuclei (nm)', yLabel: 'energy (eV)', fmtY: tick });
+      drawAxes(ctx, p, Array.from({ length: Math.floor(hi / every + 1e-9) }, (_, i) => Math.round((i + 1) * every * 10) / 10), [-3, -2, -1, 0], { xLabel: 'distance between the nuclei (nm)', yLabel: 'energy (eV)', fmtY: tick });
       const pts = Array.from({ length: 260 }, (_, i): [number, number] => {
         const r = 0.04 + ((hi - 0.04) * i) / 259;
-        return [r, Math.min(1, V(r / BOHR))];
+        return [r, Math.min(1, r < 15 * BOHR ? V(r / BOHR) : 0)];
       });
       for (const [i, l] of levels.entries()) {
         const inside = pts.filter(([, u]) => u < l.E);
@@ -56,7 +58,7 @@ export function ShakeDemo() {
       drawCurve(ctx, p, cloud, INK.prob, 1.8);
       label(ctx, `v = ${k}`, p.left + p.width - 6, p.y(-2.8), INK.energy, 'right');
     },
-    [levels, k, x, E, V],
+    [levels, k, x, E, V, mean],
   );
 
   return (
@@ -77,7 +79,7 @@ export function ShakeDemo() {
         <LabeledSlider label="Vibration level v" value={k} min={0} max={levels.length - 1} onValueChange={setV} />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <DemoStat value={levels.length} label="levels before it breaks" />
-          <DemoStat value={`${fmt(-E, 3)} eV`} label="needed to break it from here" />
+          <DemoStat value={E > -0.01 ? `${fmt(-1000 * E, 2)} meV` : `${fmt(-E, 3)} eV`} label="needed to break it from here" />
           <DemoStat value={`${fmt(mean, 3)} nm`} label="average length" />
           <DemoStat value={`${fmt(first, 1)} cm⁻¹`} label={`first step, computed${atom === 'H' ? `; measured ${fmt(H2_PLUS.fundamental, 1)}` : ''}`} />
         </div>

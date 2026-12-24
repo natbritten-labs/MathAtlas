@@ -54,6 +54,8 @@ describe('the hydrogen molecular ion', () => {
     // Measured: 2191.1266 cm⁻¹ between the first two levels, 21,379.35 cm⁻¹ to break it.
     expect(Math.abs(inWavenumbers(v.levels[1].E - v.levels[0].E) - 2191.1266)).toBeLessThan(3);
     expect(Math.abs(inWavenumbers(-v.levels[0].E) - 21379.35)).toBeLessThan(12);
-    expect(v.levels.length).toBeGreaterThanOrEqual(19);
+    // Twenty levels without rotation, the last held by less than a wavenumber.
+    expect(v.levels.length).toBe(20);
+    expect(inWavenumbers(-v.levels[19].E)).toBeLessThan(1);
   });
 });
