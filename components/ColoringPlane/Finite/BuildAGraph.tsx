@@ -75,7 +75,7 @@ export function BuildAGraph() {
             : answer.k <= 3
               ? <>{answer.k === 1 ? 'One color does' : `${answer.k} colors do`} for this one, and that proves nothing about the plane. Press a point to ring it, add neighbors, then copy and turn the whole picture about the ringed point.</>
               : answer.k === 4
-                ? <>Your graph needs four colors, so the plane does too: that is a proof. To beat four you would need a graph that defeats every four-coloring. Nobody knows one with fewer than 440 points.</>
+                ? <>Your graph needs four colors, so the plane does too: that is a proof. To beat four you would need a graph that defeats every four-coloring. The smallest reported by December 2026 has 440 points.</>
                 : <>Your graph needs {answer.k} colors.</>}
         </DemoCallout>
         <DemoNote>Coordinates are kept as exact square roots, so an edge means a distance of exactly one. Up to {CAP} points.</DemoNote>

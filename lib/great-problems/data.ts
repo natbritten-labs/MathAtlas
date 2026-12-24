@@ -535,6 +535,7 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     posed: { year: 1950, note: 'Edward Nelson, 1950' },
     lastChange: { date: '2026-10-06', what: 'Lean proof that five colours are not enough released' },
     lastChecked: '2026-12-24',
+    read: { moduleId: 'coloring-the-plane', slug: 'where-it-stands' },
     sources: [
       { label: 'de Grey, at least five', url: 'https://arxiv.org/abs/1804.02385' },
       { label: 'OpenAI, what the Lean proof covers', url: 'https://github.com/openai/math/blob/main/lean/docs/158.md' },

@@ -2814,6 +2814,19 @@ export function TwinPrimesIcon({ className = '', size = 32 }: IconProps) {
   );
 }
 
+/** Coloring the Plane: the Moser spindle, seven points that need a fourth color */
+export function ColoringPlaneIcon({ className = '', size = 32 }: IconProps) {
+  const points = [[16, 4.5], [7.6, 13.4], [14.6, 14.3], [6.2, 23.2], [24.4, 13.4], [17.4, 14.3], [25.8, 23.2]];
+  const edges = [[0, 1], [0, 2], [1, 2], [1, 3], [2, 3], [0, 4], [0, 5], [4, 5], [4, 6], [5, 6], [3, 6]];
+  const fills = ['fill-emerald-500', 'fill-amber-400', 'fill-sky-400', 'fill-emerald-500', 'fill-amber-400', 'fill-sky-400', 'fill-rose-500'];
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      {edges.map(([a, b]) => <path key={`${a}-${b}`} d={`M ${points[a][0]} ${points[a][1]} L ${points[b][0]} ${points[b][1]}`} className="stroke-slate-400" strokeWidth="1.2" opacity="0.8" />)}
+      {points.map(([x, y], i) => <circle key={i} cx={x} cy={y} r="2.7" className={fills[i]} />)}
+    </svg>
+  );
+}
+
 /** Goldbach's conjecture: two primes on a balance, adding up to one even number */
 export function GoldbachIcon({ className = '', size = 32 }: IconProps) {
   return (
@@ -3322,6 +3335,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'fermats-last-theorem': FermatIcon,
   'twin-primes': TwinPrimesIcon,
   'goldbach-conjecture': GoldbachIcon,
+  'coloring-the-plane': ColoringPlaneIcon,
   'diophantine-approximation': DiophantineIcon,
   'skolem-problem': SkolemIcon,
   'knot-theory': KnotTheoryIcon,
