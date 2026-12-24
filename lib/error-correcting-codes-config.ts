@@ -98,7 +98,7 @@ export const ERROR_CORRECTING_CODES_PAGES: LessonInfo[] = [
     title: 'Codes That Listen to Each Other',
     shortTitle: 'Iterative Codes',
     description: 'Bits and checks pass opinions around a graph until they agree. Step through the message passing, pit two turbo decoders against noise, and split a channel in two',
-    demoCount: 3,
+    demoCount: 4,
   },
   {
     slug: 'storing-the-worlds-data',

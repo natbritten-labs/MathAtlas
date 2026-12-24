@@ -179,3 +179,53 @@ export function peel(k: number, drops: readonly Drop[]): number[] {
   }
   return order;
 }
+
+/**
+ * Chance that data is lost when each disk is down independently with probability p. Exact: copies by formula,
+ * the others by listing every loss of up to n − k disks (more than that is always fatal).
+ */
+export function lossChance(scheme: StorageScheme, p: number): number {
+  const n = scheme.rows.length;
+  const { k } = scheme;
+  // log1p and expm1 keep the digits of very small chances.
+  if (scheme.id.startsWith('copy')) return -Math.expm1(k * Math.log1p(-(p ** (n / k))));
+  let loss = 0;
+  let ways = 1;
+  for (let c = 1; c <= n; c++) {
+    ways = (ways * (n - c + 1)) / c;
+    const fatal = c > n - k ? ways : ways - survivors(scheme, c);
+    loss += fatal * p ** c * (1 - p) ** (n - c);
+  }
+  return loss;
+}
+
+const counted = new Map<string, number>();
+/** survivalCount remembered, since the lists do not depend on p. */
+function survivors(scheme: StorageScheme, count: number): number {
+  const key = `${scheme.id}/${scheme.k}/${count}`;
+  let v = counted.get(key);
+  if (v === undefined) counted.set(key, (v = survivalCount(scheme, count).survived));
+  return v;
+}
+
+/** Fill a bucket: each drop arrives as the XOR of its blocks, and peeling recovers their values. Null where nothing is known yet. */
+export function fillBucket(values: readonly number[], drops: readonly Drop[]): (number | null)[] {
+  const known: (number | null)[] = values.map(() => null);
+  const left = drops.map((d) => ({ blocks: new Set(d.blocks), sum: d.blocks.reduce((s, b) => s ^ values[b], 0) }));
+  const holding: number[][] = values.map(() => []);
+  drops.forEach((d, i) => d.blocks.forEach((b) => holding[b].push(i)));
+  const ready = left.flatMap((d, i) => (d.blocks.size === 1 ? [i] : []));
+  while (ready.length) {
+    const d = left[ready.pop()!];
+    if (d.blocks.size !== 1) continue;
+    const [b] = d.blocks;
+    const value = d.sum;
+    known[b] = value;
+    for (const i of holding[b]) {
+      if (!left[i].blocks.delete(b)) continue;
+      left[i].sum ^= value;
+      if (left[i].blocks.size === 1) ready.push(i);
+    }
+  }
+  return known;
+}
