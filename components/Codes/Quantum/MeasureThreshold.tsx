@@ -88,7 +88,7 @@ export function MeasureThreshold() {
               ? tally.cells.every((c) => c.trials >= STEADY) ? 'These curves do not cross clearly yet. The counting continues.' : 'Counting. The bars shrink as more patches are decoded.'
               : `The curves for ${small} × ${small} and ${large} × ${large} cross near ${crossing.toFixed(1)}%. ${p < crossing - 0.5 ? `At ${p}% noise a bigger patch is safer.` : p > crossing + 0.5 ? `At ${p}% noise a bigger patch is worse: it has more qubits to go wrong, and the decoder cannot keep up.` : `At ${p}% you are close to the crossing, and size hardly matters.`}`}
         </DemoCallout>
-        <DemoNote>Bars are 95% intervals from up to {MOST.toLocaleString('en-US')} trials a point, and a hollow triangle means no failure was seen. Published studies of much larger patches put this decoder’s threshold at about 10.3%. Here only bit flips occur and the checks never make mistakes. In a real machine the checks fail too, and the threshold falls to about 1%.</DemoNote>
+        <DemoNote>Bars are 95% intervals from up to {MOST.toLocaleString('en-US')} trials a point, and a hollow triangle means no failure was seen. Published studies of much larger patches put this decoder’s threshold at about 10.3%, and patches as small as these cross a little lower. Here only bit flips occur and the checks never make mistakes. In a real machine the checks fail too, and the threshold falls to about 1%.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );
