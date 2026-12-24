@@ -1,4 +1,4 @@
-/** Colors of the module's drawings. The seven paints are Okabe and Ito's color-blind-safe set, and each also has a number and a shape. */
+/** Colors of the module's drawings. The seven paints follow Okabe and Ito's color-blind-safe set, adjusted for a dark background, and each also has a number and a shape. */
 export const INK = {
   background: '#0a0a1a',
   panel: 'rgba(148, 163, 184, 0.12)',

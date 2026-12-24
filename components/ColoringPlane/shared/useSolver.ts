@@ -1,8 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { isProper } from '@/lib/coloring-plane/graph';
-import { ColoringSolver, type ColoringProblem, type SolverReport } from '@/lib/coloring-plane/solver';
+import { answers, ColoringSolver, type ColoringProblem, type SolverReport } from '@/lib/coloring-plane/solver';
 
 export interface SolverRun {
   /** What was asked, so that a page can tell an old answer from a new question. */
@@ -34,32 +33,32 @@ export function useSolver() {
     };
     const show = (report: SolverReport, where: SolverRun['where']) => {
       if (!live) return;
-      const wrong = report.status === 'colorable' && !(report.colors && isProper(problem, report.colors, problem.k));
+      const wrong = report.status === 'colorable' && !(report.colors && answers(problem, report.colors));
       setRun({ key, report: wrong ? null : report, where, stopped: false, failed: wrong });
       if (report.status !== 'running') worker?.terminate();
     };
     const here = () => {
       if (!live) return;
       setRun({ key, report: null, where: 'page', stopped: false, failed: false });
-      timer = setTimeout(() => {
+      let solver: ColoringSolver | null = null;
+      const slice = () => {
         try {
-          const solver = new ColoringSolver(problem, { maxConflicts });
-          const slice = () => {
-            const report = solver.run(60);
-            show(report, 'page');
-            if (report.status === 'running') timer = setTimeout(slice, 0);
-          };
-          slice();
+          solver ??= new ColoringSolver(problem, { maxConflicts });
+          const report = solver.run(60);
+          show(report, 'page');
+          if (report.status === 'running') timer = setTimeout(slice, 0);
         } catch {
           setRun({ key, report: null, where: 'page', stopped: false, failed: true });
         }
-      }, 0);
+      };
+      timer = setTimeout(slice, 0);
     };
     if (typeof Worker === 'undefined') return here();
     try {
       worker = new Worker(new URL('./coloring.worker.ts', import.meta.url), { type: 'module' });
       worker.onmessage = (e: MessageEvent<SolverReport>) => show(e.data, 'worker');
-      worker.onerror = () => {
+      // The worker could not start, broke down or sent something unreadable: ask again on the page.
+      worker.onerror = worker.onmessageerror = () => {
         worker?.terminate();
         here();
       };

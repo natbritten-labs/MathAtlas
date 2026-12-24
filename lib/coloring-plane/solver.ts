@@ -1,3 +1,5 @@
+import { isProper } from './graph';
+
 /**
  * A clause-learning SAT solver for graph coloring, after GRASP and Chaff: two watched literals, first-UIP
  * learning, activity-based branching with phase saving, and Luby restarts.
@@ -41,9 +43,20 @@ export function clausesOf(p: ColoringProblem): number[][] {
   for (let v = 0; v < n; v++) out.push(Array.from({ length: k }, (_, c) => literal(v, c, k, true)));
   for (const [a, b] of p.edges) for (let c = 0; c < k; c++) out.push([literal(a, c, k, false), literal(b, c, k, false)]);
   for (const set of p.notAllEqual ?? []) for (let c = 0; c < k; c++) out.push(set.map((v) => literal(v, c, k, false)));
-  for (const [v, c] of p.fixed ?? []) out.push([literal(v, c, k, true)]);
+  const given = new Map<number, number>();
+  for (const [v, c] of p.fixed ?? []) {
+    // A color that does not exist, or a second color for the same vertex, can never be met: the empty clause says so.
+    out.push(c < 0 || c >= k || (given.get(v) ?? c) !== c ? [] : [literal(v, c, k, true)]);
+    given.set(v, c);
+  }
   return out;
 }
+
+/** Does this coloring meet every demand of the question? Checked without the clauses. */
+export const answers = (p: ColoringProblem, colors: readonly number[]): boolean =>
+  isProper(p, colors, p.k) &&
+  (p.fixed ?? []).every(([v, c]) => colors[v] === c) &&
+  (p.notAllEqual ?? []).every((set) => set.some((v) => colors[v] !== colors[set[0]]));
 
 /**
  * Colors are interchangeable, so the corners of one triangle (or the ends of an edge) may be given colors 0, 1, 2
@@ -168,23 +181,20 @@ export class ColoringSolver {
   }
 
   private refuted() {
+    if (this.status === 'impossible') return;
     this.status = 'impossible';
     if (this.options.logProof) this.proof.push([]);
   }
 
   /** Read off a coloring and check it against the problem before believing it. */
   private finish() {
-    const { n, k, edges, fixed, notAllEqual } = this.problem;
+    const { n, k, fixed } = this.problem;
     const colors = Array.from({ length: n }, (_, v) => {
       for (const [w, c] of fixed ?? []) if (w === v) return c;
       for (let c = 0; c < k; c++) if (this.value[2 * (v * k + c)] === 1) return c;
       return -1;
     });
-    const good =
-      colors.every((c) => c >= 0) &&
-      edges.every(([a, b]) => colors[a] !== colors[b]) &&
-      (notAllEqual ?? []).every((set) => set.some((v) => colors[v] !== colors[set[0]]));
-    if (!good) throw new Error('the solver produced a coloring that breaks the rule');
+    if (!answers(this.problem, colors)) throw new Error('the solver produced a coloring that breaks the rule');
     this.colors = colors;
     this.status = 'colorable';
   }
