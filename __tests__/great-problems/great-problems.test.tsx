@@ -174,7 +174,7 @@ describe('page', () => {
     for (const p of GREAT_PROBLEMS) {
       expect(html).toContain(`<article id="${p.id}"`);
       expect(html).toContain(p.verdict);
-      for (const { url } of p.sources) expect(html).toContain(`href="${url}"`);
+      for (const { url } of p.sources) expect(html).toContain(`href="${url.replaceAll('&', '&amp;')}"`);
     }
     for (const event of TIMELINE) expect(html).toContain(`dateTime="${event.date}"`);
     expect(html).not.toContain('hidden=""');
