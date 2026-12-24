@@ -1,7 +1,7 @@
 'use client';
 
-import { lazy, type ReactNode, Suspense, useEffect, useState } from 'react';
-import { track } from '@vercel/analytics';
+import { lazy, type ReactNode, Suspense, useEffect, useRef, useState } from 'react';
+import { trackEmbedFrame } from '@/lib/analytics';
 import { ArrowUpRight } from 'lucide-react';
 import { DemoIdentity } from '@/components/shared/DemoSlot';
 import { loaders } from '@/lib/generated-embeds/loaders';
@@ -19,6 +19,7 @@ export function Viewer({ id, children }: { id: string; children?: ReactNode }) {
           return catalogue.models[id]();
         }),
   );
+  const viewed = useRef(false);
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const theme = params.get('theme');
@@ -29,14 +30,9 @@ export function Viewer({ id, children }: { id: string; children?: ReactNode }) {
     sync();
     media.addEventListener('change', sync);
     setControls(params.get('controls') !== '0');
-    if (window.parent !== window && !params.has('preview')) {
-      let host = 'unknown';
-      try {
-        host = new URL(document.referrer).hostname || host;
-      } catch {
-        /* omitted by host */
-      }
-      track('Embed View', { demo: id, host });
+    if (!viewed.current) {
+      viewed.current = true;
+      trackEmbedFrame('Embed View', id);
     }
     return () => {
       media.removeEventListener('change', sync);
@@ -60,6 +56,10 @@ export function Viewer({ id, children }: { id: string; children?: ReactNode }) {
         <a
           className="inline-flex items-center gap-1 hover:underline"
           href={'/' + subject + '/' + lesson}
+          onClick={() => trackEmbedFrame('Embed Lesson Clicked', id)}
+          onAuxClick={(event) => {
+            if (event.button === 1) trackEmbedFrame('Embed Lesson Clicked', id);
+          }}
           target="_blank"
           rel="noopener noreferrer"
         >

@@ -30,7 +30,18 @@ Treat fragments as public, untrusted input. Share only public demo parameters. B
 
 Choose **Embed** beneath a lesson demo. The preview is interactive. If the demo supports **Share settings**, the dialog captures those fields when it opens. Uncheck **Use current settings** to start from the defaults. Other demos start from their lesson defaults. **Show controls** is available for the shared control panel. Custom controls stay with the visualization.
 
-Paste the iframe into a site that allows HTML embeds. Its width follows the container. Adjust the height in the snippet if needed. Embedded views report the demo ID and referring hostname to Vercel Analytics. Missing referrers appear as unknown. The dialog preview skips the custom view event.
+Paste the iframe into a site that allows HTML embeds. Its width follows the container. Adjust the height in the snippet if needed.
+
+### Measuring adoption in Vercel Web Analytics
+
+| Custom event | Counted when | Properties |
+| --- | --- | --- |
+| Embed Dialog Opened | A reader opens the dialog | demo |
+| Embed Code Copied | The clipboard confirms a successful write | demo |
+| Embed View | An embedded viewer mounts outside the preview | demo, host |
+| Embed Lesson Clicked | Someone follows the full lesson link in that viewer | demo, host |
+
+Compare copies per open by demo, and lesson clicks per view by demo or referring hostname. Both are event ratios. Repeat actions count, and a copy does not prove a site published an embed. Manual copies from the text box are unmeasured. Preview and standalone visits are excluded from the two iframe events. Missing referrers appear as `unknown`. These events omit the referrer path, query, demo settings and copied HTML.
 
 ### How discovery works
 

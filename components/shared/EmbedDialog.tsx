@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { CodeXml, Copy, X } from 'lucide-react';
+import { trackEmbedAction } from '@/lib/analytics';
 import { getSiteUrl } from '@/lib/site-url';
 import { embedInfo, embedCode, embedPath } from '@/lib/share/embeds';
 
@@ -21,15 +22,18 @@ export function EmbedDialog({ id, snapshot }: { id: string; snapshot: () => stri
   async function copy() {
     try {
       await navigator.clipboard.writeText(code);
-      setStatus('Code copied');
     } catch {
       output.current?.select();
       setStatus('Select and copy the code above');
+      return;
     }
+    setStatus('Code copied');
+    trackEmbedAction('Embed Code Copied', id);
   }
   return (
     <>
       <button
+        data-embed-action
         type="button"
         className="inline-flex min-h-10 items-center gap-2 rounded-md px-2 font-medium hover:bg-muted hover:text-module"
         onClick={() => {
@@ -37,12 +41,16 @@ export function EmbedDialog({ id, snapshot }: { id: string; snapshot: () => stri
           setHasPanel(!root || !!root.querySelector('[data-demo-controls]'));
           setHash(snapshot());
           setStatus('');
-          dialog.current?.showModal();
+          if (dialog.current) {
+            dialog.current.showModal();
+            trackEmbedAction('Embed Dialog Opened', id);
+          }
         }}
       >
         <CodeXml size={16} /> Embed
       </button>
       <dialog
+        data-embed-action
         ref={dialog}
         aria-label={'Embed ' + title}
         onClose={() => setHash(null)}
