@@ -108,6 +108,23 @@ Write a script for every lesson, as described in [Narration](#narration). The re
 - `npm run typecheck` and `npx vitest run __tests__/registry`
 - `npm run build`, and check that every lesson route appears in the output
 
+## Updating the Great Problems page
+
+`/great-problems` says where famous problems stand. All its facts are in `lib/great-problems/data.ts`. When there is news:
+
+1. Edit the problem's entry in `GREAT_PROBLEMS`: `status`, `verdict`, `detail` and `parts` as needed, then `lastChange`, `lastChecked` and `sources`. Once a question is answered, set `settled` to the year. Don't change an `id`, because shared links use it.
+2. Add one line to `TIMELINE`, in date order with the newest first.
+3. Run `npx vitest run __tests__/great-problems __tests__/share`.
+
+Choose the status by the evidence, not by how convincing a claim looks:
+
+- `proved` or `disproved`: refereed, or otherwise accepted by mathematicians.
+- `lean`: a Lean proof that someone other than its authors has re-checked, but that hasn't been refereed. Cite the check.
+- `claimed`: a released proof with no outside check of all of it.
+- `open`: everything else. If only part of a problem is settled, leave it open and use `parts` for the rest.
+
+Link primary sources (the paper, the Lean files, the outside check), and look again at the module's own status lesson, so that the two agree. If you re-read an entry and nothing has changed, update only `lastChecked`.
+
 ## Pull requests
 
 - Fork the repository and branch off `main` with a short kebab-case name.
