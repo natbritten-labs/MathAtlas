@@ -36,7 +36,7 @@ export function ClosingTheGap() {
                 {list.map((m, i) => (
                   <g key={m.name} onClick={() => setPick(i)} style={{ cursor: 'pointer' }}>
                     <circle cx={x(m.db)} cy={y(m.eta)} r={i === pick ? 8 : 6} fill={m.computed ? SERIES[1] : SERIES[2]} stroke={i === pick ? INK.picked : 'none'} strokeWidth={2.5} />
-                    <text x={x(m.db)} y={y(m.eta) - 12} textAnchor="middle" fontSize={11} fill={INK.text}>{i + 1}</text>
+                    <text x={x(m.db)} y={y(m.eta) + (i === list.length - 1 ? 21 : -12)} textAnchor="middle" fontSize={11} fill={INK.text}>{i + 1}</text>
                   </g>
                 ))}
               </>

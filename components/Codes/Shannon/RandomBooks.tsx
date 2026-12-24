@@ -41,7 +41,7 @@ export function RandomBooks() {
   return (
     <DemoFrame>
       <Board boardRef={board}>
-        <PixelSvg height={280} label={`Chance of losing a word for random codebooks of growing length. At length 24 it is ${percent(last.rate)}.`}>
+        <PixelSvg height={280} label={`Chance of losing a word for random codebooks of growing length. At length 24 it is ${last.errors ? percent(last.rate) : `under ${percent(last.high)}`}.`}>
           {(w, h) => {
             const box = { left: 44, right: w - 12, top: 12, bottom: h - 36 };
             const x = linear(2, 26, box.left, box.right);
@@ -53,7 +53,7 @@ export function RandomBooks() {
                   <g key={i}>
                     <rect x={x(LENGTHS[i]) - 14} width={28} y={y(r.rate)} height={box.bottom - y(r.rate)} fill={below ? INK.fixed : INK.hit} opacity={0.75} />
                     <line x1={x(LENGTHS[i])} x2={x(LENGTHS[i])} y1={y(r.low)} y2={y(r.high)} stroke={INK.text} strokeWidth={2} />
-                    <text x={x(LENGTHS[i])} y={y(r.high) - 6} fontSize={11} textAnchor="middle" fill={INK.text}>{percent(r.rate)}</text>
+                    <text x={x(LENGTHS[i])} y={y(r.high) - 6} fontSize={11} textAnchor="middle" fill={INK.text}>{r.errors ? percent(r.rate) : `under ${percent(r.high)}`}</text>
                   </g>
                 ))}
               </>
