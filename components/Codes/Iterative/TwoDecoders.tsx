@@ -87,6 +87,8 @@ export function TwoDecoders() {
         <DemoCallout tone={wrong === 0 ? 'emerald' : turn === TURNS ? 'rose' : undefined}>
           {turn === 0
             ? 'These are raw opinions from the noisy signal. Let the first decoder speak.'
+            : wrong === 0 && turn === 1
+              ? 'The first decoder has managed it alone. There is plenty of energy here; lower it to see why two are better than one.'
             : wrong === 0
               ? 'All 600 bits are right. Each decoder used a code far too weak to do this by itself. What helped was hearing a second opinion, formed from different neighbours.'
               : turn === TURNS

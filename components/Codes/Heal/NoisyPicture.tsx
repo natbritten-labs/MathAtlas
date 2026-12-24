@@ -33,10 +33,10 @@ export function NoisyPicture() {
   };
   const callout =
     how === 'none'
-      ? `The line flipped ${plural(got.flips, 'bit')}, and every flip is a wrong square. The receiver has no way to tell a good square from a bad one.`
+      ? got.flips === 0 ? 'The line flipped nothing this time, so the picture is intact.' : `The line flipped ${plural(got.flips, 'bit')}, and every flip is a wrong square. The receiver has no way to tell a good square from a bad one.`
       : wrong === 0
         ? `The line flipped ${plural(got.flips, 'bit')} and the picture still arrived perfect. The price was sending ${got.sent} bits for a picture of ${picture.length}.`
-        : `${plural(wrong, 'square')} came out wrong, against ${bare} with no protection. ${how === 'hamming' ? 'Two flips landed in the same group of seven, and the decoder then repaired the wrong bit.' : `In ${wrong === 1 ? 'that square' : 'those squares'} most of the copies were flipped, so the vote went the wrong way.`}`;
+        : `${plural(wrong, 'square')} came out wrong, against ${bare} with no protection. ${how === 'hamming' ? 'Two or more flips landed in the same group of seven, and the decoder was misled.' : `In ${wrong === 1 ? 'that square' : 'those squares'} most of the copies were flipped, so the vote went the wrong way.`}`;
 
   return (
     <DemoFrame>

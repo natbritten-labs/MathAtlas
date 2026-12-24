@@ -29,7 +29,7 @@ export type Protection = 'none' | 'three' | 'five' | 'hamming';
 /** Bits sent for each bit of picture. */
 export const COST: Record<Protection, number> = { none: 1, three: 3, five: 5, hamming: 7 / 4 };
 
-/** Send the picture and decode what arrives. The first copy of each bit gets the same noise in every scheme. */
+/** Send the picture and decode what arrives. */
 export function sendPicture(picture: readonly number[], p: number, protection: Protection, seed: number): { picture: number[]; flips: number; sent: number } {
   const rng = makeRng(seed);
   let flips = 0;

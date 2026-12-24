@@ -39,7 +39,7 @@ export function ThreeQubits() {
   const [first, setFirst] = useState(40);
   const [second, setSecond] = useState(0);
   const [stage, setStage] = useState<'drift' | 'ask' | 'repair'>('drift');
-  const [asked, setAsked] = useState({ outcome: 0, tries: 0 });
+  const [asked, setAsked] = useState({ outcome: 0, tries: 0, fresh: false });
   const sent = useMemo(() => threeQubitState(Math.cos(rad(angle)), Math.sin(rad(angle))), [angle]);
   const drifted = useMemo(() => partialFlip(partialFlip(sent, 0, rad(first)), 1, rad(second)), [first, second, sent]);
   const branches = useMemo(() => measureSyndrome(drifted), [drifted]);
@@ -50,11 +50,13 @@ export function ThreeQubits() {
     let u = makeRng(asked.tries * 7919 + 3)();
     let outcome = branches.findIndex((b) => (u -= b.chance) < 0);
     if (outcome < 0) outcome = branches.reduce((best, b, i) => (b.chance > branches[best].chance ? i : best), 0);
-    setAsked({ outcome, tries: asked.tries + 1 });
+    setAsked({ outcome, tries: asked.tries + 1, fresh: true });
     setStage('ask');
   };
   const change = (set: (v: number) => void) => (v: number) => {
     set(v);
+    // The old answer belongs to a different state.
+    setAsked((a) => ({ ...a, fresh: false }));
     setStage('drift');
   };
   const shown = stage === 'drift' ? drifted : stage === 'ask' ? branch.state : branch.repaired;
@@ -94,7 +96,7 @@ export function ThreeQubits() {
           <ActionButton primary onClick={ask}>Ask whether neighbours agree</ActionButton>
           <ActionButton disabled={stage !== 'ask'} onClick={() => setStage('repair')}>Make the repair</ActionButton>
         </div>
-        <OptionGroup aria-label="Moment shown" value={stage} onValueChange={setStage} options={[{ value: 'drift', label: 'After the drift' }, { value: 'ask', label: 'After asking', disabled: asked.tries === 0 }, { value: 'repair', label: 'After the repair', disabled: asked.tries === 0 }]} />
+        <OptionGroup aria-label="Moment shown" value={stage} onValueChange={setStage} options={[{ value: 'drift', label: 'After the drift' }, { value: 'ask', label: 'After asking', disabled: !asked.fresh }, { value: 'repair', label: 'After the repair', disabled: !asked.fresh }]} />
         <div className="grid grid-cols-2 gap-3">
           <DemoStat value={percent(fidelity(shown, sent))} label="match with the stored state now" />
           <DemoStat value={percent(average)} label="average match after repair, over all outcomes" tone="emerald" />

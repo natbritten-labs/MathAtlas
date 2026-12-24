@@ -78,11 +78,13 @@ export function MemoryWord() {
           {hits.size === 0
             ? 'All checks pass. Press any bit, as a stray particle might.'
             : out.verdict.startsWith('two')
-              ? `The checks fail, yet the overall count is even. One flip cannot do that, so the memory reports an error it cannot repair, and the computer stops rather than use bad data.`
+              ? odd
+                ? `The failed checks spell ${address}, and there is no such place. The memory reports an error it cannot repair, and the computer stops rather than use bad data.`
+                : 'The checks fail, yet the overall count is even. One flip cannot do that, so the memory reports an error it cannot repair, and the computer stops rather than use bad data.'
               : out.verdict === 'repaired' && correct
                 ? `Read the failed checks as a binary number and you get ${address || '0: the overall check itself'}${address ? `, the address of the flipped bit` : ''}. The memory flips it back and the program never knows.`
                 : out.verdict === 'repaired'
-                  ? `${hits.size} flips add up to an odd count and point at place ${address || 'zero'}, an innocent bit. The memory “repairs” it, and now more bits are wrong. This is the limit of the code.`
+                  ? `${hits.size} flips add up to an odd count and point at place ${address || 'zero'}, ${out.flipped !== null && hits.has(out.flipped) ? 'which was only one of them. The memory repairs that one, passes on the rest, and believes all is well.' : 'an innocent bit. The memory “repairs” it, and now more bits are wrong.'} This is the limit of the code.`
                   : `${hits.size} flips have turned the word into another valid one. Every check passes and nobody is warned.`}
         </DemoCallout>
         <DemoNote>

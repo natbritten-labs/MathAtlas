@@ -77,7 +77,7 @@ export function ViterbiPaths() {
           {finished
             ? right
               ? `The path that fits best, with ${plural(best.cost, 'mismatch', 'mismatches')}, spells ${decoded.join('')}: the message, exactly.`
-              : `The best-fitting path has ${plural(best.cost, 'mismatch', 'mismatches')}, fewer than the true one, and spells ${decoded.join('')} instead of ${message.join('')}. Flips close together are this code’s weakness.`
+              : `The best-fitting path has ${plural(best.cost, 'mismatch', 'mismatches')}, ${best.cost < hits.size ? 'fewer than' : 'no more than'} the true one, and spells ${decoded.join('')} instead of ${message.join('')}. Flips close together are this code’s weakness.`
             : `The number in each circle counts mismatches on the best way to get there. Any worse way to the same state can be forgotten, because whatever comes next would cost both the same. ${agreed ? `All survivors already agree on the first ${plural(agreed, 'step')}.` : ''}`}
         </DemoCallout>
         <DemoNote>The sender turns each message bit into two pulses that also depend on the two bits before it. Two zeros at the end bring it back to 00. Voyager’s version remembered six bits, so its chart has 64 rows.</DemoNote>

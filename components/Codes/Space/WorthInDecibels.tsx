@@ -123,7 +123,7 @@ export function WorthInDecibels() {
             ? `To get one bit in a thousand wrong, no code needs ${needPlain.toFixed(1)} dB. ${top.name} needs ${(needPlain - top.gain!).toFixed(1)} dB. Saving ${top.gain!.toFixed(1)} dB means sending with ${(100 / 10 ** (top.gain! / 10)).toFixed(0)}% of the power, or being heard from ${(10 ** (top.gain! / 20)).toFixed(1)} times as far away.`
             : 'Switch on a code and wait for its dots to appear.'}
         </DemoCallout>
-        <DemoNote>Each point stops at {ENOUGH_ERRORS} wrong bits or {ENOUGH_BITS.toLocaleString('en-US')} bits sent. The dashed line for the 64-state code is an upper bound that hugs the truth once errors are rare. Every scheme is given the same energy for each message bit, so a longer code must use weaker pulses. Decoding mistakes come in clumps, so the intervals count wrong blocks of {BITS} bits.</DemoNote>
+        <DemoNote>Each point stops at {ENOUGH_ERRORS} wrong bits or {ENOUGH_BITS.toLocaleString('en-US')} bits sent. The dashed line for the 64-state code is an upper bound that hugs the truth once errors are rare. Every scheme is given the same energy for each message bit, so a longer code must use weaker pulses. The few pulses that bring a Viterbi block to its end are not counted, which flatters those codes by up to 0.2 dB. Decoding mistakes come in clumps, so the intervals count wrong blocks of {BITS} bits.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

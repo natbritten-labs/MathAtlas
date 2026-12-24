@@ -65,7 +65,7 @@ export function DivisionTable() {
         <DemoCallout tone={one < 0 ? 'rose' : 'emerald'}>
           {one < 0
             ? `Multiples of ${a} hit some numbers twice and miss others, so “which number times ${a} gives 1?” has no answer. You cannot divide by ${a}. ${way === 'clock' ? 'Switch to the new rule.' : ''}`
-            : `Row ${a} contains every number exactly once, so dividing by ${a} always has one answer: multiply by ${one}.${lost ? ` But ${lost} other rows are broken.` : ' The same is true of every row.'}`}
+            : `Row ${a} contains every number exactly once, so dividing by ${a} always has one answer: multiply by ${one}.${lost ? ` But ${lost === 1 ? 'one other row is' : `${lost} other rows are`} broken.` : ' The same is true of every row.'}`}
         </DemoCallout>
         <DemoNote>The new rule multiplies the binary digits without carrying, then reduces by a fixed polynomial. Its addition is also new: digits are added with no carry, so 5 + 3 is 6 and every number is its own opposite.</DemoNote>
       </DemoControls>

@@ -51,10 +51,10 @@ export function PriceOfRepeating() {
                 <Axes box={box} x={x} y={y} xTicks={[0, 0.25, 0.5, 0.75, 1]} yTicks={[0, -2, -4, -6, -8]} xLabel="share of the line that carries data" yLabel="bits still wrong" formatX={(v) => `${100 * v}%`} formatY={(v) => (v ? `10${superscript(v)}` : '1')} />
                 <path d={theory.map((t, i) => `${i ? 'L' : 'M'}${x(1 / t.n)},${y(clamp(t.error))}`).join('')} fill="none" stroke={INK.data} strokeWidth={1.5} opacity={0.6} />
                 {theory.map((t) => (
-                  <circle key={t.n} cx={x(1 / t.n)} cy={y(clamp(t.error))} r={t.n === copies ? 7 : 4} fill={INK.data} stroke={t.n === copies ? INK.picked : 'none'} strokeWidth={2} />
+                  <circle key={t.n} cx={x(1 / t.n)} cy={y(clamp(t.error))} r={t.n === copies ? 7 : 4} fill={t.error < 10 ** -DECADES ? INK.background : INK.data} stroke={t.n === copies ? INK.picked : t.error < 10 ** -DECADES ? INK.data : 'none'} strokeWidth={2} />
                 ))}
                 <rect x={x(4 / 7) - 5} y={y(clamp(hamming)) - 5} width={10} height={10} fill={INK.check} />
-                <text x={x(4 / 7) + 10} y={y(clamp(hamming)) + 4} fontSize={12} fill={INK.check}>Hamming</text>
+                <text x={x(4 / 7)} y={y(clamp(hamming)) - 12} textAnchor="middle" fontSize={12} fill={INK.check}>Hamming</text>
                 <text x={x(1) - 4} y={y(clamp(theory[0].error)) + 18} fontSize={12} fill={INK.data} textAnchor="end">no code</text>
               </>
             );
@@ -78,7 +78,7 @@ export function PriceOfRepeating() {
             ? `With no repetition ${percent(p)} of the bits are wrong. Raise the number of copies and the point moves down, and also towards the edge where nothing is left for data.`
             : `${copies} copies cut the errors from ${percent(p)} to ${percent(mine)}, but only ${percent(1 / copies)} of the line now carries data. To push the errors towards zero this way you must slow the message towards a stop. ${hamming < binomialTail(3, p, 1) * 4 ? `Hamming’s code leaves ${percent(hamming)} wrong while keeping 57% of the line for data.` : `Hamming’s code keeps 57% of the line, though at this much noise it leaves ${percent(hamming)} wrong.`}`}
         </DemoCallout>
-        <DemoNote>The dots are exact binomial sums, and the simulation tosses the coins to check them. Hamming’s point comes from listing all 128 patterns of flips.</DemoNote>
+        <DemoNote>The dots are exact binomial sums; a hollow one lies below the bottom of the chart. The simulation tosses the coins to check them. Hamming’s point comes from listing all 128 patterns of flips.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

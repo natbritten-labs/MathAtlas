@@ -65,7 +65,7 @@ export function DesignWeights() {
               : modulus < 10
                 ? `Dividing by ${modulus} can never catch everything: two digits that differ by ${modulus} look the same to it.`
                 : score.badPairs.length
-                  ? 'A swap is invisible when neighbours have the same multiplier. Give every place a different neighbour.'
+                  ? `Swaps are missed when neighbours have the same multiplier${modulus === 11 ? ', or two that differ by 11,' : ''} because order then makes no difference. Change one of each weak pair.`
                   : `A multiplier of 0${modulus === 11 ? ' or 11' : ''} ignores its place completely.`}
         </DemoCallout>
         <DemoNote>All 90 ways of writing one digit for another are counted at each place, and all 90 ordered pairs of different digits at each swap. No sampling is involved.</DemoNote>

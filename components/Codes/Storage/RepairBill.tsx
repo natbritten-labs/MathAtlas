@@ -54,7 +54,7 @@ export function RepairBill() {
         </div>
         <div className="grid grid-cols-3 gap-3">
           <DemoStat className={WRAP_STAT} value={`${mine.space.toFixed(2)} ×`} label="the space of the data" />
-          <DemoStat className={WRAP_STAT} value={`${mine.reads * size} TB`} label="read to rebuild one lost disk" tone="amber" />
+          <DemoStat className={WRAP_STAT} value={`${mine.reads * size} TB`} label="read to rebuild one lost data disk" tone="amber" />
           <DemoStat className={WRAP_STAT} value={chance(mine.loss)} label="chance that data is lost" tone="rose" />
         </div>
         <DemoCallout>
@@ -66,9 +66,9 @@ export function RepairBill() {
                 ? `Hardly any extra space and it survives any two losses. With disks this unreliable a third loss has a real chance: ${chance(mine.loss)}.`
                 : id === 'rs-12-4'
                   ? `Any four losses can be repaired. The price is traffic: to rebuild one disk, twelve must be read in full, ${12 * size} TB for a single failure.`
-                  : `The same space as Reed–Solomon with four checks, but a lost disk is rebuilt from its own group of seven, so only ${mine.reads} disks are read and not ${rs.reads}. In exchange the chance of losing data is ${mine.loss / rs.loss >= 1.05 ? `${(mine.loss / rs.loss).toFixed(mine.loss / rs.loss >= 10 ? 0 : 1)} times as high` : 'about the same'}, because some losses of four disks are fatal.`}
+                  : `The same space as Reed–Solomon with four checks, but a lost data disk is rebuilt from its own group of seven, so only ${mine.reads} disks are read and not ${rs.reads}. In exchange the chance of losing data is ${mine.loss / rs.loss >= 1.05 ? `${(mine.loss / rs.loss).toFixed(mine.loss / rs.loss >= 10 ? 0 : 1)} times as high` : 'about the same'}, because some losses of four disks are fatal.`}
         </DemoCallout>
-        <DemoNote>Chances are exact if disks are out of action independently, which real ones are not: they share power, buildings and faulty batches. That is why the pieces are placed far apart.</DemoNote>
+        <DemoNote>In the scheme with local groups, only the two checks that cover everything need twelve reads. Chances are exact if disks are out of action independently, which real ones are not: they share power, buildings and faulty batches. That is why the pieces are placed far apart.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

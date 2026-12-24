@@ -97,7 +97,7 @@ export function SyndromeTable() {
                 : `Your table blames ${word(known)}, undoes it, and recovers ${word(sent)}. Try the same damage on another message: the syndrome does not change.`
               : damage === 0
                 ? `The word is undamaged, but your table blames ${word(known)}. Replace that entry.`
-                : `Your table blames ${word(known)}, but the real damage was ${word(damage)}. Both give syndrome ${show(syndrome)}, so no decoder could tell them apart. ${popcount(damage) < popcount(known) ? 'Yours is the lighter, so it is the better entry: write it down.' : 'The lighter one is the better bet.'}`}
+                : `Your table blames ${word(known)}, but the real damage was ${word(damage)}. Both give syndrome ${show(syndrome)}, so no decoder could tell them apart. ${popcount(damage) < popcount(known) ? 'Yours is the lighter, so it is the better entry: write it down.' : popcount(damage) === popcount(known) ? 'They are equally light, so either is as good a bet.' : 'The lighter one is the better bet.'}`}
         </DemoCallout>
         <DemoNote>There are 64 kinds of damage and only 8 syndromes, so each syndrome has 8 explanations. When flips are rare the one with fewest flips is the most likely.</DemoNote>
       </DemoControls>

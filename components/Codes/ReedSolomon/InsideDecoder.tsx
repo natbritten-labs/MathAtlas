@@ -24,6 +24,13 @@ export function InsideDecoder() {
   const got = SENT.map((v, i) => v ^ (delta[i] ?? 0));
   const result = rsDecode(F, got, CHECKS);
   const verdict = judge(result, SENT);
+  const degree = result.locator.length - 1;
+  const zeros = result.positions.length;
+  const stopped = degree !== zeros
+    ? `the polynomial has degree ${degree} but only ${plural(zeros, 'zero')} among the fifteen places. The two should match.`
+    : 2 * degree > CHECKS
+      ? `the polynomial blames ${zeros} places, and six tests can settle at most ${CHECKS / 2}.`
+      : 'the polynomial does not account for all six tests.';
   const hits = Object.values(delta).filter(Boolean).length;
   const at = (i: number) => polyEval(F, result.locator, F.pow(-(N - 1 - i)));
   const bump = (i: number) => setDelta((d) => {
@@ -66,7 +73,7 @@ export function InsideDecoder() {
             {result.ok ? (
               <Cells label="Repaired symbols" size={32} columns={15} cells={result.word.map((v, i) => { const change = v ^ got[i]; return { text: h(v), colour: i < N - CHECKS ? INK.data : INK.check, fill: v !== SENT[i] ? INK.fooled : change ? INK.fixed : undefined, below: change ? h(change) : ' ', label: `Symbol ${i + 1}: ${h(v)}${change ? `, changed by ${h(change)}` : ''}` }; })} />
             ) : (
-              <p className="text-base"><Ink c={INK.hit}>Stopped: the polynomial has degree {result.locator.length - 1} but only {plural(result.positions.length, 'zero')} among the fifteen places. The two should match.</Ink></p>
+              <p className="text-base"><Ink c={INK.hit}>Stopped: {stopped}</Ink></p>
             )}
           </div>
         )}
@@ -88,7 +95,7 @@ export function InsideDecoder() {
                 ? `${plural(hits, 'symbol')} damaged. The six tests mix the damage together: each one adds up all the errors, weighted differently. ${stage === 1 ? 'Go on to untangle them.' : `The polynomial has degree ${result.locator.length - 1}, so the decoder already knows how many errors there are, though not yet where.`}`
                 : `The zeros fall exactly on the damaged places, although the decoder was never told where they are.${stage === 4 ? ' Knowing the places, it solves for the amounts and undoes them.' : ''}`
               : verdict === 'gave up'
-                ? `${plural(hits, 'error')} is more than six tests can untangle. The steps still produce a polynomial, but its zeros do not add up, and the decoder reports failure.`
+                ? `${plural(hits, 'error')} is more than six tests can untangle. The steps still produce a polynomial, but it does not hold together, and the decoder reports failure.`
                 : `${plural(hits, 'error')}, and yet all the steps fit together. The decoder has found a different codeword within reach and accepts it.`}
         </DemoCallout>
         <DemoNote>Symbols are the sixteen numbers 0 to F, multiplied in a field of sixteen. Step 2 is the algorithm of Elwyn Berlekamp and James Massey, step 3 a search named after Robert Chien, step 4 David Forney’s formula.</DemoNote>
