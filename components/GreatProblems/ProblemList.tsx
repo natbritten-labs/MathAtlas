@@ -78,13 +78,14 @@ export function ProblemList({ problems }: { problems: readonly (FilterableProble
 
   const inField = problems.filter((p) => isShown(p, { ...filters, status: null }));
   const shown = problems.filter((p) => isShown(p, filters)).length;
+  const used = STATUS_ORDER.filter((status) => filters.status === status || problems.some((p) => p.status === status));
   const filtered = filters.status !== null || filters.field !== null;
 
   return (
     <>
       <div className="mt-6 space-y-4">
         <div role="group" aria-label="Filter by status" className="flex flex-wrap gap-2">
-          {STATUS_ORDER.map((status) => {
+          {used.map((status) => {
             const pressed = filters.status === status;
             return (
               <button
@@ -149,7 +150,7 @@ export function ProblemList({ problems }: { problems: readonly (FilterableProble
           )}
         </div>
       </div>
-      <ul className="mt-4 grid gap-5 lg:grid-cols-2">
+      <ul className="mt-4 space-y-5">
         {sortProblems(problems, filters.sort).map((problem) => (
           <li key={problem.id} hidden={!isShown(problem, filters)} className="min-w-0">
             {problem.card}

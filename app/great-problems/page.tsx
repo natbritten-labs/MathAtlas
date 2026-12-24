@@ -13,7 +13,7 @@ import { GREAT_PROBLEMS_PAGE, greatProblemsShareMetadata } from '@/lib/share/met
 import { greatProblemsStructuredData } from '@/lib/share/structured-data';
 
 export const metadata: Metadata = {
-  title: 'Which Famous Maths Problems Have Been Solved? | MathAtlas',
+  title: 'Which Famous Math Problems Have Been Solved? | MathAtlas',
   description:
     'The Riemann hypothesis, P versus NP, Goldbach, abc and other famous problems: what is proved, what is claimed and what is still open, with dates and sources.',
   ...greatProblemsShareMetadata(),
@@ -85,7 +85,7 @@ export default function GreatProblemsPage() {
               field: problem.field,
               changed: problem.lastChange.date,
               posed: problem.posed.year,
-              card: <ProblemCard problem={problem} />,
+              card: <ProblemCard problem={problem} pageChecked={checked} />,
             }))}
           />
         </section>
@@ -116,18 +116,17 @@ export default function GreatProblemsPage() {
             <p>
               Lean is a programming language in which a proof can be written so that a computer checks every step. If the
               check passes, the final statement follows from the definitions and the basic axioms. That rules out the gaps
-              and slips that sink many announced proofs.
+              that sink many announced proofs.
             </p>
             <p>
-              A Lean check doesn’t show that the statement says what people think it says. Someone still has to read the
-              definitions and compare them with the original problem. It also doesn’t show that a paper written alongside
-              it makes the same argument, or explain why the result is true. The checking program can have bugs of its own,
-              which is why outsiders repeat the check with several independent programs.
+              It doesn’t show that the statement says what people think it says: someone still has to compare it with the
+              original problem. It doesn’t show that a paper released alongside makes the same argument, or explain why
+              the result is true. Checking programs can also have bugs, so outsiders repeat the check with several
+              independent ones.
             </p>
             <p>
-              Refereeing is a different test. Other mathematicians read the argument, usually for a journal, and say whether
-              it is right and whether they can follow it. It can take years, and it is how a result becomes something others
-              understand and build on.
+              Refereeing is a different test. Other mathematicians read the argument, usually for a journal, and say
+              whether it is right and whether they can follow it. It can take years.
             </p>
             <p>
               The Clay Mathematics Institute goes further for the Millennium Prize Problems, which carry $1 million each.

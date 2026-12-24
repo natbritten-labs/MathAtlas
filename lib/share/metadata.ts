@@ -54,7 +54,7 @@ export function pageShareMetadata(page: { title: string; description: string; pa
 export const GREAT_PROBLEMS_PAGE = {
   id: 'great-problems',
   path: '/great-problems',
-  title: 'Which famous maths problems have been solved?',
+  title: 'Which famous math problems have been solved?',
   description:
     'The Riemann hypothesis, P versus NP, Goldbach, abc and other famous problems: what is proved, what is claimed and what is still open, with dates and sources.',
 } as const;

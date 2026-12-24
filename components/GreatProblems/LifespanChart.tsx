@@ -33,7 +33,7 @@ export function LifespanChart({ problems, now }: { problems: readonly GreatProbl
   return (
     <figure className="mt-6">
       <ul className="mb-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
-        {STATUS_ORDER.map((status) => (
+        {STATUS_ORDER.filter((status) => problems.some((p) => p.status === status)).map((status) => (
           <li key={status} className="flex items-center gap-2">
             <span aria-hidden="true" className={`h-3 w-7 rounded-xs border ${BARS[status]}`} />
             {STATUS_INFO[status].label}
