@@ -12,10 +12,10 @@ const rad = (d: number) => (d * Math.PI) / 180;
 
 function Amplitudes({ state, sent, label }: { state: readonly number[]; sent: readonly number[]; label: string }) {
   return (
-    <PixelSvg height={170} label={`${label} ${state.map((v, i) => `${NAMES[i]} ${v.toFixed(2)}`).join(', ')}.`}>
+    <PixelSvg height={140} label={`${label} ${state.map((v, i) => `${NAMES[i]} ${v.toFixed(2)}`).join(', ')}.`}>
       {(w, h) => {
         const cell = w / 8;
-        const mid = (h - 18) / 2;
+        const mid = h - 18;
         return (
           <>
             <line x1={0} x2={w} y1={mid} y2={mid} stroke={INK.axis} />

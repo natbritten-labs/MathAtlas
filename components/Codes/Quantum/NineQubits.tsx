@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat } from '@/components/shared/DemoControls';
 import { shorReading, type Pauli } from '@/lib/codes/qubits';
 import { makeRng, sample } from '@/lib/codes/random';
-import { Board, Caption, Key, plural } from '../shared/Kit';
+import { Board, Caption, Key, WRAP_STAT, plural } from '../shared/Kit';
 import { INK } from '../shared/palette';
 
 const NEXT: Record<Pauli, Pauli> = { I: 'X', X: 'Z', Z: 'Y', Y: 'I' };
@@ -95,8 +95,8 @@ export function NineQubits() {
         </div>
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={`${objections} of 8`} label="checks objecting" tone={objections ? 'rose' : 'emerald'} />
-          <DemoStat value={`${TALLY.one.good} of ${TALLY.one.all}`} label="single errors repaired" tone="emerald" />
-          <DemoStat value={`${TALLY.two.good} of ${TALLY.two.all}`} label="double errors repaired" tone="amber" />
+          <DemoStat className={WRAP_STAT} value={`${TALLY.one.good} of ${TALLY.one.all}`} label="single errors repaired" tone="emerald" />
+          <DemoStat className={WRAP_STAT} value={`${TALLY.two.good} of ${TALLY.two.all}`} label="double errors repaired" tone="amber" />
         </div>
         <DemoCallout tone={left === 'I' ? (count ? 'emerald' : undefined) : 'rose'}>
           {count === 0

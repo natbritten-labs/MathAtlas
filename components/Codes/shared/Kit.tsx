@@ -121,7 +121,9 @@ export function TextField({ label, value, onChange, error, maxLength, className 
 export function percent(x: number): string {
   const p = 100 * x;
   if (p === 0) return '0%';
-  if (p >= 99.95 && p < 100) return `${p.toFixed(3)}%`;
+  // Within rounding error of one.
+  if (p > 100 - 1e-7) return '100%';
+  if (p >= 99.95) return `${p.toFixed(3)}%`;
   if (p >= 10) return `${p.toFixed(1)}%`;
   if (p >= 0.1) return `${p.toFixed(2)}%`;
   if (p >= 0.001) return `${p.toFixed(4)}%`;

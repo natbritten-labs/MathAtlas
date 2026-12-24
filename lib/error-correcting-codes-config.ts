@@ -119,6 +119,6 @@ export const ERROR_CORRECTING_CODES_PAGES: LessonInfo[] = [
     title: 'Codes in Disguise',
     shortTitle: 'Codes in Disguise',
     description: 'The same codes win a guessing game about hats, find one bad sample with a handful of tests, and explain when a sudoku has only one answer',
-    demoCount: 3,
+    demoCount: 4,
   },
 ];

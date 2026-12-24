@@ -22,6 +22,7 @@ export function SurfacePatch() {
   const decoded = useMemo(() => decodeSurface(code, alarmed), [alarmed, code]);
   const failed = logicalFlip(code, flips, decoded.correction);
   const exact = flips.size === decoded.correction.size && [...flips].every((q) => decoded.correction.has(q));
+  const [pick, setPick] = useState(12);
   const toggle = (q: number) => setFlips((s) => { const n = new Set(s); if (!n.delete(q)) n.add(q); return n; });
   const random = () => {
     const rng = makeRng(seed * 31 + d);
@@ -66,9 +67,10 @@ export function SurfacePatch() {
                 {Array.from({ length: d * d }, (_, q) => {
                   const [x, y] = at(q);
                   return (
-                    <g key={q} onClick={() => toggle(q)} style={{ cursor: 'pointer' }}>
+                    <g key={q} onClick={() => { setPick(q); toggle(q); }} style={{ cursor: 'pointer' }}>
                       <circle cx={x} cy={y} r={pitch * 0.45} fill="transparent" />
                       <circle cx={x} cy={y} r={r} fill={reveal && flips.has(q) ? NOISE_COLOUR : INK.data} />
+                      {q === Math.min(pick, d * d - 1) && <circle cx={x} cy={y} r={3} fill={INK.picked} />}
                       {repair && decoded.correction.has(q) && <circle cx={x} cy={y} r={r + 4} fill="none" stroke={INK.fixed} strokeWidth={3} />}
                     </g>
                   );
@@ -77,12 +79,14 @@ export function SurfacePatch() {
             );
           }}
         </PixelSvg>
-        <Key items={[[INK.data, 'data qubit'], ...(reveal ? [[INK.hit, 'flipped, which no one can see'] as const] : []), [INK.check, 'bright with “!”: a check that found odd parity'], [INK.fixed, 'ring: qubit the decoder flips back']]} />
+        <Key items={[[INK.data, 'data qubit'], ...(reveal ? [[INK.hit, 'flipped, which no one can see'] as const] : []), [INK.check, 'bright with “!”: a check that found odd parity'], [INK.fixed, 'ring: qubit the decoder flips back'], [INK.picked, 'dot: the qubit you last chose']]} />
       </Board>
       <DemoControls>
         <OptionGroup aria-label="Size of the patch" value={d} onValueChange={(v) => { setD(v); setFlips(new Set()); }} options={[3, 5, 7, 9].map((v) => ({ value: v, label: `${v} × ${v}` }))} />
         <LabeledSlider label="Chance that each qubit flips" value={rate} displayValue={`${rate}%`} min={1} max={25} onValueChange={setRate} />
+        <LabeledSlider label="Qubit to flip, counting along the rows" value={Math.min(pick, d * d - 1) + 1} min={1} max={d * d} onValueChange={(v) => setPick(v - 1)} />
         <div className="flex flex-wrap gap-2">
+          <ActionButton onClick={() => toggle(Math.min(pick, d * d - 1))}>Flip this qubit</ActionButton>
           <ActionButton primary onClick={random}>Random errors</ActionButton>
           <ActionButton onClick={chain}>A line from top to bottom</ActionButton>
           <ActionButton onClick={() => setFlips(new Set())}>Clear</ActionButton>
@@ -109,7 +113,7 @@ export function SurfacePatch() {
                   ? 'The decoder saw only the alarms, which mark the ends of chains of flips. It found exactly the right qubits.'
                   : 'The repair is not the same as the errors, and it does not need to be. Together they form closed loops or join an edge to itself, which has no effect on the protected qubit.'}
         </DemoCallout>
-        <DemoNote>The pale tiles are the checks for sign flips, which work in the same way from side to side. The decoder pairs up alarms with each other or with an edge using as few flips as possible (minimum-weight matching). {plural(d * d, 'data qubit')} and {d * d - 1} helpers that do the measuring protect one qubit.</DemoNote>
+        <DemoNote>The grey tiles are the checks for sign flips, which work in the same way from side to side. The decoder pairs up alarms with each other or with an edge using as few flips as possible (minimum-weight matching). {plural(d * d, 'data qubit')} and {d * d - 1} helpers that do the measuring protect one qubit.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );
