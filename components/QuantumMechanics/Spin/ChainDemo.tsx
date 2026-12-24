@@ -64,7 +64,7 @@ export function ChainDemo() {
           line(ctx, a, mid, turn, y, colour, width(share));
           if (i < 2 && open) line(ctx, turn, y, b, mid, colour, width(share));
           if (i < 2 && !open) line(ctx, turn + 3, y - 11, turn + 3, y + 11, INK.wall, 4);
-          if (!joined) label(ctx, percent(share, share < 0.1 ? 1 : 0), i === 2 ? w - 4 : turn, y + (dir === 'up' ? -17 : 18), open ? INK.text : INK.dim, i === 2 ? 'right' : 'center');
+          if (!joined) label(ctx, percent(share, Math.abs(share * 100 - Math.round(share * 100)) > 0.05 ? 1 : 0), i === 2 ? w - 4 : turn, y + (dir === 'up' ? -17 : 18), open ? INK.text : INK.dim, i === 2 ? 'right' : 'center');
           else if (dir === 'up') label(ctx, 'joined', turn, y - 17, INK.dim, 'center');
         }
         ctx.beginPath();

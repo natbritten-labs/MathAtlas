@@ -40,4 +40,4 @@ export const CO_LINES = [115.2712018, 230.538, 345.7959899, 461.0407682, 576.267
 export const H2_PLUS = { fundamental: 2191.126614, re: 0.1052 };
 
 /** Atomic masses in daltons, 2020 Atomic Mass Evaluation (M. Wang et al., Chinese Physics C 45, 030003, 2021). */
-export const ATOM_MASS = { H: 1.007825032, D: 2.014101778, Cl35: 34.968852694 };
+export const ATOM_MASS = { H: 1.007825032, D: 2.014101778, C12: 12, O16: 15.994914619, Cl35: 34.968852694 };
