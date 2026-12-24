@@ -1,0 +1,11 @@
+The plane has infinitely many points. How could you ever prove that some number of colors is not enough for all of them?
+
+You never need all of them. In 1951 Nicolaas de Bruijn and Paul Erdős proved this: if every finite set of points can be colored with a certain number of colors, then so can the whole plane. Turn that around. If the plane cannot be colored, some finite set of points already shows it.
+
+The first demo lets you watch it happen. The points of the Moser spindle are added one by one. Below, every coloring is a dot in a tree. Each new point makes some branches split, and others die. After the seventh point, with three colors, nothing is left. The tree has died out, and it always does so at some finite moment.
+
+But suppose the tree never dies. Every finite piece has a coloring, and those colorings disagree with each other. How do you get a single one for everything? The second demo shows the trick. There are sixty rows, and each is a coloring of its own piece. Look at the first point. One of the colors must be used by many rows. Keep those rows, and settle the first point on that color. Now look at the second point, and do the same again. If you started with infinitely many rows, you would never run out.
+
+For a list of points, that is the whole proof. The points of the plane cannot be put in a list, and there the argument needs a form of the axiom of choice.
+
+In the last demo you can build graphs of your own. Press a point to ring it, aim the white line, and add a neighbor exactly one unit away. Then copy the whole picture and turn it. If your graph ever needs four colors, then so does the plane. If it needs only three, you have learned something about your graph, and nothing about the plane.

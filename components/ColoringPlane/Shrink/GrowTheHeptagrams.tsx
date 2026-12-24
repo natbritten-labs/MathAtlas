@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { graphOfCyc, HeptagramGrowth } from '@/lib/coloring-plane/heptagrams';
-import { Board, GraphView, Key, whole } from '../shared/Kit';
+import { Board, GraphView, Key, plural, whole } from '../shared/Kit';
 import { PAINTS } from '../shared/palette';
 
 const LAST = 27;
@@ -41,7 +41,7 @@ export function GrowTheHeptagrams() {
         <DemoCallout>
           {step === 0
             ? <>Two seven-pointed stars with sides of one unit, from a graph of Jan Kristian Haugland. No lattice, no spindle, and three colors are plenty for each star.</>
-            : <>Step {step} added {added} points at once. Each touches {stage.joined} points of the picture before it, more than any other candidate would. {step >= LAST ? 'Heule and Przybocki went on from a graph of this kind and trimmed it with a SAT solver to 449 points. The refutation took their solver 73 million dead ends, so it is not repeated here.' : 'A point with many neighbors has few colors left.'}</>}
+            : <>Step {step} added {plural(added, 'point')}{added > 1 ? ' at once. Each' : '. It'} touches {stage.joined} points of the picture before it, more than any other candidate would. {step >= LAST ? 'Heule and Przybocki went on from a graph of this kind and trimmed it with a SAT solver to 449 points. The refutation took their solver 73 million dead ends, so it is not repeated here.' : 'A point with many neighbors has few colors left.'}</>}
         </DemoCallout>
         <DemoNote>Grown here in exact arithmetic from the rule in arXiv 2611.28518. The point and edge counts agree with their Table 1. No data of theirs is used.</DemoNote>
       </DemoControls>

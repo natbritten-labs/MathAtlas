@@ -48,7 +48,7 @@ export const COLORING_THE_PLANE_PAGES: LessonInfo[] = [
     slug: 'lines-strips-and-circles',
     title: 'Lines, Strips and Circles',
     shortTitle: 'Thin Places',
-    description: 'Color a line with two colors, raise it into a strip and lose the second one at once, and walk round circles in unit steps',
+    description: 'Color a line with two colors, raise it into a strip and need a third at once, and walk round circles in unit steps',
     demoCount: 3,
   },
   {

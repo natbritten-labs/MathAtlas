@@ -25,7 +25,7 @@ export function WhoGotTheCredit() {
             </thead>
             <tbody>
               {CREDITS.map((c, i) => (
-                <tr key={c.source} onClick={() => setRow(i)} style={{ background: i === row ? INK.panel : undefined, cursor: 'pointer' }}>
+                <tr key={`${c.year} ${c.source}`} onClick={() => setRow(i)} style={{ background: i === row ? INK.panel : undefined, cursor: 'pointer' }}>
                   <th scope="row" className="whitespace-nowrap py-1.5 pr-1 text-left font-normal"><button type="button" className="text-left underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-yellow-300" aria-pressed={i === row} onClick={() => setRow(i)}><span className="tabular-nums" style={{ color: INK.dim }}>{c.year}</span> {c.source}</button></th>
                   {names.map((n) => <td key={n}>{c.names.includes(n) ? <span className="mx-auto block h-3.5 w-3.5 rounded-full" style={{ background: person && person !== n ? INK.slate : PAINTS[n === 'Nelson' ? 1 : 0] }} title={`${c.source} names ${n}`} /> : null}</td>)}
                 </tr>

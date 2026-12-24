@@ -27,7 +27,7 @@ export default function OneRulePage() {
         minHeight={820}
       >
         <Fact kind="Definition">
-          The <strong>chromatic number of the plane</strong>, written χ(ℝ<sup>2</sup>), is the smallest number of colors that can be given to all the points of the plane so that any two points at distance exactly 1 have different colors.
+          The <strong>chromatic number of the plane</strong>, written <span className="whitespace-nowrap not-italic">χ(ℝ<sup>2</sup>)</span>, is the smallest number of colors that can be given to all the points of the plane so that any two points at distance exactly 1 have different colors.
         </Fact>
         <Prose>Only the distance 1 matters. Points nearer than that may match, and so may points further away, which is why a patch of one color is allowed as long as it is small enough.</Prose>
       </Part>
@@ -46,7 +46,7 @@ export default function OneRulePage() {
 
       <Part
         title="Your Own Painting"
-        intro={<>Paint tiles. The patch inside the dashed frame repeats for ever, and the page looks for two points of one color exactly one unit apart.</>}
+        intro={<>Paint tiles. The patch inside the dashed frame repeats forever, and the page looks for two points of one color exactly one unit apart.</>}
         demo={<PaintYourOwn />}
         minHeight={1080}
       >

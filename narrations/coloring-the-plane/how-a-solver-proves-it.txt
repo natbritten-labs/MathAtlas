@@ -1,0 +1,11 @@
+If I tell you that a graph can be colored, I can prove it by showing you the coloring. But what if I tell you that it cannot? You would have to trust me. Or I would have to give you a proof that you can check.
+
+Let us see how a computer does it. The first demo turns a graph into a list of demands. Press a point. For each color there is a switch, on or off, that says whether the point has that color. One demand says that the point has some color. The others say that it never matches a neighbor. That is all the computer sees. It knows nothing about distances, or about the plane.
+
+In the second demo you can follow a whole proof. The computer guesses a color for one point and follows the consequences. Sometimes a point has no color left. Then the last guess was wrong, and the computer takes it back and tries another. When every guess has been taken back, nothing is left to try. That is a proof that three colors are not enough. Then turn on the switch that colors one triangle for free. Colors can be renamed, so we lose nothing, and the proof becomes much shorter.
+
+Real solvers do something more. Whenever they get stuck, they write down a new demand that stops them from making the same mistake twice. The list of these demands is called a certificate.
+
+The third demo shows one. A second program goes through it, line by line, and checks that every line follows from the ones above. That program is short and simple. Try to fool it. Change a line, or cut off the end. It does not have to trust the solver, and neither do you.
+
+This is how the big results are checked. The solver may be complicated and full of tricks. What counts is the certificate it leaves behind.

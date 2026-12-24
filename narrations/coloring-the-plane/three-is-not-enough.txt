@@ -1,0 +1,13 @@
+Could you manage with only two colors? No, and you can see it at once. Take a triangle whose sides are all one unit long. Its three corners must all be different.
+
+Three colors take a little more thought. Glue two of these triangles together along a side, and you get a diamond. Suppose you only have three colors. Say the bottom tip is sky blue. The two points in the middle must be amber and yellow, one of each. And the top tip touches both of them, so it has to be sky blue again. The two far tips of a diamond always match.
+
+Now for the trick. In the first demo two diamonds are hinged at the bottom. Swing them apart. Both upper tips are copies of the hinge, so both are sky blue. At an angle of about thirty-three and a half degrees, those two tips are exactly one unit apart. Two sky blue points, one unit apart. The rule is broken, and three colors are not enough for the plane.
+
+That is a complete proof, and it needs only seven points. Edward Nelson knew in 1950 that three colors fail. The figure itself is named after the brothers William and Leo Moser, who published it in 1961. It is called the Moser spindle.
+
+In the second demo, try to color the spindle yourself. With three colors you will always be stuck. The page has checked every possibility, and there are not many. With a fourth color it is easy.
+
+The third demo shows another graph that needs four colors, found by Solomon Golomb. Turn the white triangle inside the hexagon until its dashed links are exactly one unit long. Then the triangle has nowhere to get its third color from.
+
+Notice what has happened here. A question about infinitely many points has been answered, in part, by seven of them.

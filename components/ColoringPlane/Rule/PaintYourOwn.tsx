@@ -16,7 +16,7 @@ const PRESETS: { name: string; shape: Shape; size: number; patch: () => number[]
   { name: 'Blank', shape: 'hexagons', size: 90, patch: () => cells(() => -1) },
 ];
 
-/** Paint a patch of tiles that repeats for ever, and let the page look for two matching points one unit apart. */
+/** Paint a patch of tiles that repeats forever, and let the page look for two matching points one unit apart. */
 export function PaintYourOwn() {
   const [shape, setShape] = useState<Shape>('squares');
   const [size, setSize] = useState(80);

@@ -15,7 +15,7 @@ export default function WhereItStandsPage() {
   return (
     <ColoringThePlanePageLayout slug="where-it-stands">
       <Opening title="Where It Stands">
-        Seven colors are enough and four are not: that much is refereed. A Lean proof of October 2026 says that five are not enough either. Whether the answer is six or seven, nobody knows.
+        Seven colors are enough and four are not: that much is refereed. A Lean proof of October 2026, re-checked independently and not yet refereed, says that five are not enough either. Whether the answer is six or seven, nobody knows.
       </Opening>
 
       <Part
@@ -25,7 +25,7 @@ export default function WhereItStandsPage() {
         minHeight={1100}
       >
         <Fact kind="Status">
-          5 ≤ χ(ℝ<sup>2</sup>) ≤ 7 from refereed work. 6 ≤ χ(ℝ<sup>2</sup>) ≤ 7 if the Lean proof of 2026 holds up. It has been re-checked independently and is not yet refereed.
+          5 ≤ <span className="whitespace-nowrap not-italic">χ(ℝ<sup>2</sup>)</span> ≤ 7 from refereed work. 6 ≤ <span className="whitespace-nowrap not-italic">χ(ℝ<sup>2</sup>)</span> ≤ 7 if the Lean proof of 2026 holds up. It has been re-checked independently and is not yet refereed.
         </Fact>
         <Drawer title="Why keep the two apart?">
           <p>A Lean proof that an outsider has re-run is strong evidence. A computer has followed every step from the axioms, and someone with no part in the work has compared the formal statement with the claim. What is still missing is the judgment of specialists who have read the argument.</p>

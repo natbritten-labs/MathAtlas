@@ -6,7 +6,7 @@ import { CROFT, DENSITY_LIMITS } from '@/lib/coloring-plane/status';
 import { Board, Key, Plot } from '../shared/Kit';
 import { INK, PAINTS } from '../shared/palette';
 
-/** Sixty years of upper limits for one color, coming down towards Croft's example. */
+/** Sixty years of upper limits for one color, coming down toward Croft's example. */
 export function SqueezeTheLimit() {
   const [at, setAt] = useState(DENSITY_LIMITS.length - 1);
   const now = DENSITY_LIMITS[at];

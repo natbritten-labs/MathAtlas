@@ -115,7 +115,7 @@ export function contact(r: { min: number; max: number }): Contact {
 export function witness(poly: readonly Vec[], shift: Vec): [Vec, Vec] {
   const r = reach(poly, shift);
   const pull = (p: Vec, c: Vec, f: number): Vec => [p[0] + (c[0] - p[0]) * f, p[1] + (c[1] - p[1]) * f];
-  // Move the extreme pairs a little way towards the centers, less if that would lose the crossing.
+  // Move the extreme pairs a little way toward the centers, less if that would lose the crossing.
   for (let f = 0.25; ; f /= 2) {
     const near: [Vec, Vec] = [pull(r.near[0], [0, 0], f), pull(r.near[1], shift, f)];
     const far: [Vec, Vec] = [pull(r.far[0], [0, 0], f), pull(r.far[1], shift, f)];
@@ -137,7 +137,7 @@ export function witness(poly: readonly Vec[], shift: Vec): [Vec, Vec] {
 
 /* ---------------------------------------------------------- repeating patches */
 
-/** The painter's patch is this many tiles each way, and repeats for ever. */
+/** The painter's patch is this many tiles each way, and repeats forever. */
 export const PATCH = 7;
 /** Color of tile (i, j), row by row; −1 for not painted. */
 export type Patch = readonly number[];

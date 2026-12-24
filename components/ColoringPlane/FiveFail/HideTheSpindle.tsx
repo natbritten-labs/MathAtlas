@@ -24,7 +24,7 @@ export function HideTheSpindle() {
   const both = inside(probe);
   const paint = (ctx: CanvasRenderingContext2D, v: View) => {
     ctx.fillStyle = 'rgba(52,211,153,0.28)';
-    for (let py = 0; py < v.h; py += 2) for (let px = 0; px < v.w; px += 2) if (inside([(px + 1 - v.x(0)) / v.unit, (v.y(0) - py - 1) / v.unit])) ctx.fillRect(px, py, 2, 2);
+    for (let py = 0; py < v.h; py++) for (let px = 0; px < v.w; px++) if (inside([(px + 0.5 - v.x(0)) / v.unit, (v.y(0) - py - 0.5) / v.unit])) ctx.fillRect(px, py, 1, 1);
   };
   return (
     <DemoFrame>

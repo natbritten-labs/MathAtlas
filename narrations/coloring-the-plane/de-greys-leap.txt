@@ -1,0 +1,11 @@
+For sixty-eight years, nobody could rule out four colors. Then, in April 2018, Aubrey de Grey did it. He is best known for his work on aging, and mathematics was his hobby.
+
+His proof is a trap with two halves, and it starts with a hexagon and its center. With four colors, there are only four different ways to color it. In two of them, three alternate corners have the same color. Let us call that a triple. In the first demo, the ringed corners show one.
+
+The first half of the trap says that a triple must appear. In the second demo there are three graphs, called J, K and L. Each bigger one is made from copies of the one before. Ask the solver to color them with four colors so that no hexagon has a triple. For J and K it finds a way. For L, which has one hundred and twenty-one points, it says there is none. It has not just failed to find one. It has excluded every possibility.
+
+The second half says that a triple cannot appear. The third demo has a graph called M, with one thousand three hundred and forty-five points around a single hexagon. Give that hexagon a triple, and ask the solver to color the rest. Impossible. Give it a coloring without a triple, and compare.
+
+Now close the trap. Suppose somebody colors the whole plane with four colors. Lay a copy of L anywhere, and one of its hexagons must have a triple. Put M around that hexagon, and it cannot be colored. So there was no such coloring in the first place. The plane needs at least five colors.
+
+Everything here is computed on your own device. In 2018 this was a breakthrough. Today it takes your browser a moment.

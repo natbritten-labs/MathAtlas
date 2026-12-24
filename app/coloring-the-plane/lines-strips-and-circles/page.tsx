@@ -17,7 +17,7 @@ export default function LinesStripsAndCirclesPage() {
   return (
     <ColoringThePlanePageLayout slug="lines-strips-and-circles">
       <Opening title="Lines, Strips and Circles">
-        The whole plane is hard. Thin parts of it are not, and here the exact answers are known. They also show what goes wrong as a set gets fatter.
+        The whole plane is hard. Thin parts of it are easier, and for the thinnest the exact answers are known. They also show what goes wrong as a set gets fatter.
       </Opening>
 
       <Part
@@ -49,7 +49,7 @@ export default function LinesStripsAndCirclesPage() {
         demo={<WalkTheCircle />}
         minHeight={820}
       >
-        <Prose>If the walk never comes home, there is no loop, and two colors can alternate along it for ever. Yet painting such a circle in two colors takes the axiom of choice, as <Link href="/coloring-the-plane/rules-of-the-game" className={LINK}>Rules of the Game</Link> explains.</Prose>
+        <Prose>If the walk never comes home, there is no loop, and two colors can alternate along it forever. Yet painting such a circle in two colors takes the axiom of choice, as <Link href="/coloring-the-plane/rules-of-the-game" className={LINK}>Rules of the Game</Link> explains.</Prose>
       </Part>
 
       <Closing

@@ -15,7 +15,7 @@ export default function WhoAskedPage() {
   return (
     <ColoringThePlanePageLayout slug="who-asked">
       <Opening title="Who Asked?">
-        The problem is named after Hugo Hadwiger and Edward Nelson. One of them said it was not his. For forty years most people who wrote about it named someone else altogether.
+        The problem is named after Hugo Hadwiger and Edward Nelson. One of them said it was not his. For thirty years most people who wrote about it named someone else altogether.
       </Opening>
 
       <Part

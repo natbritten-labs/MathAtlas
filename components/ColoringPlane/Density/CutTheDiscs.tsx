@@ -42,7 +42,7 @@ export function CutTheDiscs() {
             </g>
           )}
         </Plane>
-        <Plot height={210} label="Share of the plane covered, against the height of the pieces" x={[0.8, 1]} y={[0.2, 0.24]} yLabel="share of the plane covered" xLabel="height of a piece" yTicks={[0.2, 0.21, 0.22, 0.23, 0.24]} formatY={(v) => `${Math.round(100 * v)}%`} formatX={(v) => v.toFixed(2)} onPoint={(t) => setX(Math.round(t * 1000) / 1000)}>
+        <Plot height={210} label="Share of the plane covered, against the height of the pieces" x={[0.8, 1]} y={[0.19, 0.24]} yLabel="share of the plane covered" xLabel="height of a piece" yTicks={[0.19, 0.2, 0.21, 0.22, 0.23, 0.24]} formatY={(v) => `${Math.round(100 * v)}%`} formatX={(v) => v.toFixed(2)} onPoint={(t) => setX(Math.round(t * 1000) / 1000)}>
           {(s) => (
             <g>
               <path d={pathThrough(curve.map(([a, b]) => [s.x(a), s.y(b)]))} fill="none" stroke={PAINTS[1]} strokeWidth={2.5} />

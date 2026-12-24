@@ -2,14 +2,16 @@
 
 import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
+import { cellOf } from '@/lib/coloring-plane/tiles';
 import { findPair, seeded, type Coloring } from '@/lib/coloring-plane/near';
 import { Board, Caption, fillBy, Plane, PixelSvg, Stick, whole } from '../shared/Kit';
 import { INK, paintName } from '../shared/palette';
-import { colorIn, sevenPatch, tiling } from '../shared/pictures';
+import { colorIn, drawTiles, sevenPatch, tiling } from '../shared/pictures';
 
 const mod = (a: number, n: number) => ((a % n) + n) % n;
+const HEXAGONS = tiling('hexagons', 0.9);
 const PICTURES: Record<string, { label: string; count: number; color: Coloring }> = {
-  hexagons: { label: 'Seven hexagons', count: 7, color: colorIn(tiling('hexagons', 0.9), sevenPatch()) },
+  hexagons: { label: 'Seven hexagons', count: 7, color: colorIn(HEXAGONS, sevenPatch()) },
   stripes: { label: 'Stripes one unit wide', count: 2, color: (x) => mod(Math.floor(x), 2) },
   squares: { label: 'Seven squares', count: 7, color: (x, y) => mod(Math.floor(x / 0.6) + 3 * Math.floor(y / 0.6), 7) },
 };
@@ -33,7 +35,7 @@ export function HuntOddDistances() {
   return (
     <DemoFrame>
       <Board>
-        <Plane height={320} span={[d + 1.6, d + 1.6]} center={mid} label={hit ? `Two points of one color, ${d} units apart` : `No matching pair ${d} units apart was seen`} paint={(ctx, v) => fillBy(ctx, v, color, { alpha: 0.8 })}>
+        <Plane height={320} span={[d + 1.6, d + 1.6]} center={mid} label={hit ? `Two points of one color, ${d} units apart` : `No matching pair ${d} units apart was seen`} paint={(ctx, v) => (name === 'hexagons' ? drawTiles(ctx, v, HEXAGONS, (i, j) => sevenPatch()[cellOf(i, j)], { numbers: false, alpha: 0.8 }) : fillBy(ctx, v, color, { alpha: 0.8 }))}>
           {(v) => hit && <Stick v={v} a={hit.a} b={hit.b} clash />}
         </Plane>
         <Caption>Throws of a stick needed before both ends matched</Caption>

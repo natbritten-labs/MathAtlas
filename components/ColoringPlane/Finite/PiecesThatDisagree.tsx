@@ -74,7 +74,7 @@ export function PiecesThatDisagree() {
             ? <>Every row is a fine coloring of its own piece, and they contradict each other. Settle the first point: take its most common color and keep only the rows that use it.</>
             : steps < SHOWN
               ? <>{plural(keep.size, 'row')} left. Neighboring choices always differ, because {keep.size === 1 ? 'a real row has' : 'real rows have'} them side by side.</>
-              : <>The bottom row is one coloring that agrees with {plural(keep.size, 'row')} at every point drawn. With infinitely many rows the kept pile would never run out, so the choices could go on for ever.</>}
+              : <>The bottom row is one coloring that agrees with {plural(keep.size, 'row')} at every point drawn. With infinitely many rows the kept pile would never run out, so the choices could go on forever.</>}
         </DemoCallout>
       </DemoControls>
     </DemoFrame>

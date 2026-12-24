@@ -1,0 +1,13 @@
+Imagine that you have to paint a flat plane that goes on forever. Every single point gets a color, and there is just one rule. Two points that are exactly one unit apart may never have the same color. How many colors do you need?
+
+This is the Hadwiger–Nelson problem. The answer is called the chromatic number of the plane, and nobody knows it.
+
+In the first demo, a white stick one unit long lies on a painted plane. Turn it and move it around. With three stripes, in sky blue, amber and yellow, the two ends often land on the same color, and then the painting has failed. Press the button to be shown a match. Now try the seven hexagons. Throw as many sticks as you like, and you will not see one.
+
+Here is another way to look at the rule. Put a point down, and draw the circle of all points one unit away. That whole circle has to do without the color of its center. In the second demo, make the hexagons bigger and watch rose arcs appear on the circle. Those are the places where the color comes back.
+
+One thing often causes confusion. There is a famous theorem that four colors are enough for any map. That is a different question. On a map, countries differ when they touch. Here, touching does not matter at all. The rule reaches out one full unit and links every point to an entire circle of others. Four colors are not enough for that, as it turns out.
+
+In the last demo you are the painter. Choose a color, paint the tiles, and change their size. The patch inside the dashed frame repeats forever, and the page hunts for a rose stick whose ends match. If it finds none, you have colored the whole plane.
+
+It is quite hard with fewer than seven colors. In fact, nobody has ever done it.

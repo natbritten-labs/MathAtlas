@@ -57,7 +57,7 @@ export default function OtherSpacesPage() {
         points={[
           <>Points with rational coordinates need two colors.</>,
           <>The sphere of radius 1/√2 needs exactly four.</>,
-          <>Space needs between 6 and 15. The higher bounds of October 2026 are not yet refereed.</>,
+          <>Space needs between 6 and 15. The higher bounds of late 2026 are not yet refereed.</>,
         ]}
       >
         <ModuleLink href="/number-theory">Number Theory</ModuleLink> for whole-number right triangles, <ModuleLink href="/sphere-packing">Sphere Packing</ModuleLink> for other questions that change with the dimension, and <Link href="/coloring-the-plane/lines-strips-and-circles" className={LINK}>Lines, Strips and Circles</Link>.

@@ -1952,6 +1952,14 @@ const PRONUNCIATIONS = [
   ['\\bVolkoff\\b', 'VOLL-koff'],
   ['\\bEridani\\b', 'eh-RID-uh-nye'],
   ['\\bGaia\\b', 'GUY-uh'],
+  // Coloring the Plane names (checked against every narration: none of these words occurs in another module)
+  ['\\bHadwiger\\b', 'HAHD-vig-er'],
+  ['\\bIsbell\\b', 'IZZ-bell'],
+  ['\\bSoifer\\b', 'SOY-fer'],
+  ['\\bMarijn\\b', 'mah-RINE'],
+  ['\\bJaan Parts\\b', 'Yahn Parts'],
+  ['\\bTejpal\\b', 'TAYJ-pahl'],
+  ['\\bMathVet\\b', 'Math Vet'],
 ];
 
 // JavaScript's \b only knows ASCII letters, so '\\bPoincaré\\b' never matched ("é" counts as a

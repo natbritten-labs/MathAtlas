@@ -17,7 +17,7 @@ export default function DeGreysLeapPage() {
   return (
     <ColoringThePlanePageLayout slug="de-greys-leap">
       <Opening title="De Grey’s Leap">
-        In April 2018 Aubrey de Grey, known for his work on ageing, posted a finite set of points that cannot be colored with four colors. The lower bound had not moved since 1950. The proof has two steps, and your browser can run both.
+        In April 2018 Aubrey de Grey, known for his work on aging, posted a finite set of points that cannot be colored with four colors. The lower bound had not moved since 1950. The proof has two steps, and your browser can run both.
       </Opening>
 
       <Part

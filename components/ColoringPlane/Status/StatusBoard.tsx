@@ -50,7 +50,7 @@ export function StatusBoard() {
         })}
       </Board>
       <DemoControls>
-        <OptionGroup aria-label="Show" value={filter} onValueChange={setFilter} options={[{ value: 'all', label: 'Everything' }, ...(Object.keys(LOOK) as Standing[]).map((k) => ({ value: k, label: LOOK[k].label }))]} />
+        <OptionGroup aria-label="Show" value={filter} onValueChange={setFilter} options={[{ value: 'all', label: 'Everything' }, ...(Object.keys(LOOK) as Standing[]).map((k) => ({ value: k, label: k === 'lean' ? 'Lean proof, not yet refereed' : LOOK[k].label }))]} />
         <DemoCallout>{MEANING[filter]}</DemoCallout>
         <DemoNote>{plural(list.length, 'entry', 'entries')} shown, as of {AS_OF_TEXT}.</DemoNote>
       </DemoControls>

@@ -89,6 +89,7 @@ export const ATLAS_EDGES: readonly AtlasEdge[] = [
   { source: 'four-color-theorem', target: 'graph-theory' },
   { source: 'four-color-theorem', target: 'topology' },
   { source: 'four-color-theorem', target: 'proof-techniques' },
+  { source: 'four-color-theorem', target: 'coloring-the-plane' },
   { source: 'fourier', target: 'geometry' },
   { source: 'fourier', target: 'complex-analysis' },
   { source: 'fourier', target: 'real-analysis' },

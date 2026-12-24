@@ -142,8 +142,8 @@ export function Plane({ height = 340, span, center = [0, 0], label, paint, onPoi
   );
 }
 
-/** Fill the view from a color function, a few pixels at a time. −1 stays dark. */
-export function fillBy(ctx: CanvasRenderingContext2D, v: View, color: (x: number, y: number) => number, { step = 2, alpha = 1 }: { step?: number; alpha?: number } = {}): void {
+/** Fill the view from a color function, pixel by pixel. −1 stays dark. */
+export function fillBy(ctx: CanvasRenderingContext2D, v: View, color: (x: number, y: number) => number, { step = 1, alpha = 1 }: { step?: number; alpha?: number } = {}): void {
   ctx.globalAlpha = alpha;
   const [ox, oy] = [v.x(0), v.y(0)];
   for (let py = 0; py < v.h; py += step) {

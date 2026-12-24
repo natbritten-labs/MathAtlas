@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { octantColor, type Vec3 } from '@/lib/coloring-plane/sphere';
-import { Board, PaintKey, Plane, type View } from '../shared/Kit';
+import { Board, fillBy, PaintKey, Plane, type View } from '../shared/Kit';
 import { INK, PAINTS, paintName } from '../shared/palette';
 
 const rad = Math.PI / 180;
@@ -26,7 +26,7 @@ export function PaintASphere() {
   const [a, b] = [octantColor(clean(p)), octantColor(clean(q))];
   const met = useMemo(() => [...new Set(Array.from({ length: 360 }, (_, i) => octantColor(clean(on(i + 0.37)))))].sort(), [lon, lat]); // eslint-disable-line react-hooks/exhaustive-deps
   const [cs, sn, ct, st] = [Math.cos(spin * rad), Math.sin(spin * rad), Math.cos(TILT), Math.sin(TILT)];
-  // World to screen: spin about the vertical axis, then tilt towards the reader. The third number is depth.
+  // World to screen: spin about the vertical axis, then tilt toward the reader. The third number is depth.
   const seen = ([x, y, z]: Vec3): Vec3 => {
     const [u, w] = [x * cs - y * sn, x * sn + y * cs];
     return [u, z * ct + w * st, z * st - w * ct];
@@ -36,17 +36,18 @@ export function PaintASphere() {
     return [u * cs + w * sn, -u * sn + w * cs, z];
   };
   const paint = (ctx: CanvasRenderingContext2D, v: View) => {
-    for (let py = 0; py < v.h; py += 2)
-      for (let px = 0; px < v.w; px += 2) {
-        const [u, h] = [(px + 1 - v.x(0)) / v.unit, (v.y(0) - py - 1) / v.unit];
-        const d2 = 1 - u * u - h * h;
-        if (d2 <= 0) continue;
-        const d = Math.sqrt(d2);
-        ctx.globalAlpha = 0.45 + 0.55 * d;
-        ctx.fillStyle = PAINTS[octantColor(back(u, h, d))];
-        ctx.fillRect(px, py, 2, 2);
-      }
-    ctx.globalAlpha = 1;
+    const [cx, cy] = [v.x(0), v.y(0)];
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, v.unit, 0, 2 * Math.PI);
+    ctx.clip();
+    fillBy(ctx, v, (u, h) => (u * u + h * h > 1.03 ? -1 : octantColor(back(u, h, Math.sqrt(Math.max(0, 1 - u * u - h * h))))));
+    // Darker where the surface turns away.
+    const shade = ctx.createRadialGradient(cx, cy, 0, cx, cy, v.unit);
+    for (let i = 0; i <= 10; i++) shade.addColorStop(i / 10, `rgba(10, 10, 26, ${(0.55 * (1 - Math.sqrt(1 - (i / 10) ** 2))).toFixed(3)})`);
+    ctx.fillStyle = shade;
+    ctx.fillRect(cx - v.unit, cy - v.unit, 2 * v.unit, 2 * v.unit);
+    ctx.restore();
   };
   return (
     <DemoFrame>

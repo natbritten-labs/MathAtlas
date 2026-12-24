@@ -1,0 +1,11 @@
+Forget about seven colors for a moment, and take just one. How much of the plane can you paint with it, if no two painted points are one unit apart?
+
+A simple idea is to use discs. Make each one a unit across, and leave a gap of one unit between neighbors. That covers about twenty-two point seven percent of the plane.
+
+In the first demo you can improve on it. Shave six flat sides off every disc. Each piece gets smaller, but now the neighbors can move closer. If you shave just the right amount, you reach twenty-two point nine percent. Hallard Croft found these shapes in 1967, and called them tortoises. Nobody has found anything better.
+
+Is there a limit? The second demo gives a very neat argument. Croft's set is painted amber. Throw a Moser spindle on it, and count how many of its seven points land on amber. It can never be three. Among any three points of the spindle, two are one unit apart. So on average, at most two out of seven points can land on the paint. And in the long run that average is exactly the share of the plane that is painted. So no color can cover more than two sevenths, or about twenty-eight and a half percent.
+
+Now comes the reason why people care. If one color always covers less than a quarter, four colors together cannot cover everything. The third demo shows the upper limit falling over the years. The green dashed line is one quarter. In 2023 a team of five mathematicians finally got below it.
+
+There is a catch, though. All of this works only for sets that have an area. Strange as it may seem, not every set of points does. For the original question, where a color can be any set whatsoever, another argument was needed.
