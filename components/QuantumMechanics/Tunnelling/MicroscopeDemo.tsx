@@ -153,7 +153,7 @@ export function MicroscopeDemo() {
           <Key colour={INK.prob}>what the microscope records</Key>
         </Legend>
         <DemoNote>
-          A model: the density of each atom fades as e^(−2κr), and the current follows the density at the middle of the tip’s last atom, as in the theory of J. Tersoff and D. R. Hamann (1983). Atoms are {SPACING} nm apart, one is missing and one
+          A model: the density of each atom fades as e<sup>−2κr</sup>, and the current follows the density at the middle of the tip’s last atom, as in the theory of J. Tersoff and D. R. Hamann (1983). Atoms are {SPACING} nm apart, one is missing and one
           sits on top. The vertical and horizontal scales of the first picture may differ on a wide screen.
         </DemoNote>
       </DemoControls>

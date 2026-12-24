@@ -123,7 +123,7 @@ export function BeatsDemo() {
         <Legend>
           <PhaseKey>phase, on the dials and in the wave below</PhaseKey>
         </Legend>
-        <DemoNote>The hands show each level’s share (the length is its square root) and phase. They turn clockwise, by the convention e^(−iEt/ħ). The dashed line is the average position. The box is 1 nm wide with hard walls.</DemoNote>
+        <DemoNote>The hands show each level’s share (the length is its square root) and phase. They turn clockwise, by the convention e<sup>−iEt/ħ</sup>. The dashed line is the average position. The box is 1 nm wide with hard walls.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

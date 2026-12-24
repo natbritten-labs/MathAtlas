@@ -23,7 +23,6 @@ export {
   label,
   line,
   makePlot,
-  polyline,
   useCanvas,
   useRedraw,
 } from '@/components/WavesAndOptics/shared/kit';

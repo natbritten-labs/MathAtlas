@@ -4,7 +4,7 @@
  * barriers are cut into many thin steps. This is the independent check on the grid solver, and the
  * source of the transmission curves.
  */
-import { H2M, HBAR } from './units';
+import { H2M } from './units';
 
 export interface Step {
   /** Width, nm. */
@@ -285,5 +285,3 @@ export function bandEnergy(cell: readonly Step[], band: readonly [number, number
   return 0.5 * (lo + hi);
 }
 
-/** Time to cross back and forth, 2w/v, in fs: how often a trapped particle meets the wall. */
-export const roundTrip = (w: number, E: number, mass = 1) => (w * HBAR) / (H2M / mass) / Math.sqrt((E * mass) / H2M);

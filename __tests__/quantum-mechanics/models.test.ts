@@ -5,7 +5,7 @@ import { absorptionEdge, fermiLevel, gapFactor, occupation } from '@/lib/quantum
 import { ALPHA_EMITTERS } from '@/lib/quantum-mechanics/data/alpha-emitters';
 import { CO_LINES, DIATOMICS } from '@/lib/quantum-mechanics/data/molecules';
 import { LOCALISATION, catContrast, catMatrix, catMomentum, catWigner, decoherenceTime, overlapFromState, recordOverlap } from '@/lib/quantum-mechanics/decoherence';
-import { beamAngles, gratingPattern, NICKEL_ROWS } from '@/lib/quantum-mechanics/diffraction';
+import { beamAngles, beamCount, gratingPattern, NICKEL_ROWS } from '@/lib/quantum-mechanics/diffraction';
 import { brusEnergy, DOT_RANGE, measuredDiameter, measuredWavelength } from '@/lib/quantum-mechanics/dots';
 import { levels, makeLine } from '@/lib/quantum-mechanics/line';
 import { current, currentRatio, heightFor, rowSurface } from '@/lib/quantum-mechanics/microscope';
@@ -331,5 +331,9 @@ describe('crystals and gratings', () => {
     expect((phi * 180) / Math.PI).toBeLessThan(51.5);
     expect(gratingPattern(phi, NICKEL_ROWS, deBroglie(54), 8)).toBeCloseTo(1, 9);
     expect(beamAngles(NICKEL_ROWS, 0.3)).toEqual([]);
+    expect(beamAngles(NICKEL_ROWS, 0.1)).toHaveLength(2);
+    // A speck of dust would have thousands of millions; only the first few are listed.
+    expect(beamCount(NICKEL_ROWS, 1e-11)).toBeGreaterThan(1e9);
+    expect(beamAngles(NICKEL_ROWS, 1e-11)).toHaveLength(4);
   });
 });

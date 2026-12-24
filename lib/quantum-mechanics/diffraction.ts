@@ -15,9 +15,10 @@ export function gratingPattern(phi: number, d: number, wavelength: number, rows:
   return (Math.sin(rows * half) / (rows * s)) ** 2;
 }
 
-/** Angles (radians) of the beams other than the one straight back, or none if the wave is too long. */
-export function beamAngles(d: number, wavelength: number): number[] {
-  const out: number[] = [];
-  for (let n = 1; n * wavelength <= d; n++) out.push(Math.asin((n * wavelength) / d));
-  return out;
+/** How many beams leave on each side of the one straight back: none if the wave is too long. */
+export const beamCount = (d: number, wavelength: number) => Math.floor(d / wavelength);
+
+/** Angles (radians) of the first few of them. A speck of dust has far too many to list. */
+export function beamAngles(d: number, wavelength: number, first = 4): number[] {
+  return Array.from({ length: Math.min(first, beamCount(d, wavelength)) }, (_, i) => Math.asin(((i + 1) * wavelength) / d));
 }

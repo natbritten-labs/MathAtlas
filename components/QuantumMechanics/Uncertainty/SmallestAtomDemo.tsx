@@ -97,7 +97,7 @@ export function SmallestAtomDemo() {
           <Key colour={INK.energy}>total</Key>
         </Legend>
         <DemoNote>
-          For {name}. These are the exact averages for a wave shaped like e^(−r/a), which at the best radius is the true lowest state. The mass is the reduced mass of the pair. The second picture shows the cloud,
+          For {name}. These are the exact averages for a wave shaped like e<sup>−r/a</sup>, which at the best radius is the true lowest state. The mass is the reduced mass of the pair. The second picture shows the cloud,
           with a dashed circle at a.
         </DemoNote>
       </DemoControls>

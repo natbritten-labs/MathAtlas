@@ -20,8 +20,6 @@ export const orbitFrequency = (r: number) => Math.sqrt((COULOMB * 2 * H2M) / HBA
 /** Wavelength (nm) of the light it gives out, at the frequency of the orbit. */
 export const orbitWavelength = (r: number) => LIGHT / orbitFrequency(r);
 
-/** Speed on the orbit as a fraction of light's. */
-export const orbitSpeed = (r: number) => (2 * Math.PI * r * orbitFrequency(r)) / LIGHT;
 
 /** Number of turns made on the way from r₀ to r: ∫ f dt. */
 export function turnsMade(r0: number, r: number): number {

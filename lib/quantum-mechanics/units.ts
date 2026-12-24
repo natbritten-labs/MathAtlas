@@ -35,7 +35,6 @@ export const BOHR_MAGNETON = 5.7883817982e-5;
 /** Masses in electron masses. */
 export const PROTON = 1836.152673426;
 export const DALTON = 1 / 5.485799090441e-4;
-export const ALPHA_PARTICLE = 4.001506179129 * DALTON;
 export const NEUTRON_DALTON = 1.00866491606;
 /** One electronvolt as a wavenumber, cm⁻¹. */
 export const WAVENUMBERS = 1e7 / HC;

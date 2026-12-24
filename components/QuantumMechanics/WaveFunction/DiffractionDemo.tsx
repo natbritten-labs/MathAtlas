@@ -75,7 +75,7 @@ export function DiffractionDemo() {
   return (
     <DemoFrame>
       <CanvasBox>
-        <canvas ref={ref} className="h-[330px] w-full" role="img" aria-label={`Beams of wavelength ${sci(wave)} nanometres scattered from nickel${angles.length && !merged ? `, strongest at ${angles.slice(0, 4).map((a) => fmt(a * DEG, 0)).join(', ')} degrees` : ''}`} />
+        <canvas ref={ref} className="h-[330px] w-full" role="img" aria-label={`Beams of wavelength ${sci(wave)} nanometres scattered from nickel${angles.length && !merged ? `, strongest at ${angles.map((a) => fmt(a * DEG, 0)).join(', ')} degrees` : ''}`} />
       </CanvasBox>
       <DemoControls>
         <OptionGroup
