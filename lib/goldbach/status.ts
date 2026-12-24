@@ -4,8 +4,9 @@
  *
  * Wording used across the site:
  *  - proved: refereed, or otherwise accepted by the field;
- *  - lean: a Lean proof re-checked by someone other than its authors, not yet refereed;
- *  - claimed: a manuscript or formal proof with no independent check found;
+ *  - lean: a Lean proof that a named outsider has re-run and whose statement they compared, not yet refereed;
+ *  - claimed: a manuscript or formal proof with no such check found. `leanFile` marks those with a Lean
+ *    proof. Re-runs by anonymous accounts do not count as a check;
  *  - open.
  */
 export const AS_OF = '2026-12-24';
@@ -17,6 +18,8 @@ export interface StatusEntry {
   id: string;
   title: string;
   standing: Standing;
+  /** A claim that comes with a Lean proof. */
+  leanFile?: boolean;
   /** One or two sentences: exactly what is known. */
   summary: string;
   /** What it rests on, and what it leaves out. */
@@ -53,8 +56,8 @@ export const STATUS: readonly StatusEntry[] = [
     standing: 'proved',
     summary: 'Proved by Harald Helfgott in 2013, building on Vinogradov’s theorem of 1937, and accepted by the field.',
     detail:
-      'The papers are preprints. A book version was accepted for the Annals of Mathematics Studies in 2015 subject to revision. The author chose to rewrite it, and it is still listed as “to appear”. In November 2026 a Lean version by Charlie Reams was re-checked by another person. It takes two computations as inputs: Platt’s check of zeros of L-functions, and the check of even numbers to 4 × 10^18.',
-    source: 'Helfgott, arXiv 1305.2897, 1312.7748 and 1501.05438; calr3/ternary-goldbach on GitHub; Quanta, 11 November 2026',
+      'The papers are preprints. The first version of a book was accepted for the Annals of Mathematics Studies in 2015, with major revisions optional. Helfgott chose to rewrite it and asked for another round of review, and it is still listed as “to appear”. In November 2026 Charlie Reams released a Lean version, and Steve Hubbard re-ran the check. It takes two computations as inputs: Platt’s check of zeros of L-functions, and the check of even numbers to 4 × 10^18.',
+    source: 'Helfgott, arXiv 1305.2897, 1312.7748 and 1501.05438; calr3/ternary-goldbach on GitHub (check reported 21 November 2026)',
     url: 'https://arxiv.org/abs/1312.7748',
     checked: AS_OF,
   },
@@ -90,8 +93,9 @@ export const STATUS: readonly StatusEntry[] = [
     id: 'chen-all',
     title: 'Chen’s theorem for every even number from 4 on',
     standing: 'claimed',
-    summary: 'Two preprints of late 2026 claim it, by Li and Shen and by the “Our Goldbach” project, each with a Lean file.',
-    detail: 'Both use GRH and the computer check to 4 × 10^18 as inputs. We found no independent check of either.',
+    leanFile: true,
+    summary: 'Two preprints of December 2026 claim it, by Li and Shen and by the “Our Goldbach” project, each with a Lean proof.',
+    detail: 'Both use GRH, and a computer check for the smaller numbers. Li and Shen’s paper cites the check to 4 × 10^18, while their Lean file gets by with a shorter one. We found no check of either by a named outsider.',
     source: 'arXiv 2612.02559 (v2, 14 December 2026) and 2612.38135 (23 December 2026)',
     url: 'https://arxiv.org/abs/2612.02559',
     checked: AS_OF,
@@ -110,9 +114,10 @@ export const STATUS: readonly StatusEntry[] = [
     id: 'droll',
     title: 'At most X^0.129 exceptions up to X',
     standing: 'claimed',
-    summary: 'A preprint of 1 December 2026 claims every exponent above 29/225, about 0.1289.',
+    leanFile: true,
+    summary: 'A preprint posted on 1 December 2026 claims every exponent above 29/225, about 0.1289.',
     detail:
-      'It comes with a Lean formalisation that takes the Lean GRH theorem as an input. Its page is labelled “Primarily AI-generated text”. It is not refereed, and we found no independent check. Any positive exponent still leaves room for infinitely many exceptions.',
+      'It comes with a Lean proof that builds on the Lean proof of GRH. Its page is labelled “Primarily AI-generated text”. It is not refereed. The only re-runs we found are by anonymous accounts. Any positive exponent still leaves room for infinitely many exceptions.',
     source: 'Droll, Hexagon 2611.01394 (v1, posted 1 December 2026)',
     url: 'https://hexagonmath.org/2611.01394',
     checked: AS_OF,
@@ -134,6 +139,17 @@ export const STATUS: readonly StatusEntry[] = [
     detail: 'The condition is q > 685,090 p². Their method gets round the parity barrier using geometry that ordinary whole numbers do not have.',
     source: 'Sawin and Shusterman, Annals of Mathematics 196 (2022), Remark 1.2; arXiv 1808.04001',
     url: 'https://arxiv.org/abs/1808.04001',
+    checked: AS_OF,
+  },
+  {
+    id: 'polynomials-mod-2',
+    title: 'Goldbach for polynomials mod 2 of large degree',
+    standing: 'claimed',
+    leanFile: true,
+    summary: 'The “Our Goldbach” preprint also claims that every polynomial mod 2 of large enough degree that is divisible by T(T + 1) is a sum of two irreducible ones.',
+    detail: 'Its Lean proof of this part takes no unproved hypothesis. Divisibility by T(T + 1) is the counterpart of being even. We found no check by a named outsider.',
+    source: 'arXiv 2612.38135 (23 December 2026)',
+    url: 'https://arxiv.org/abs/2612.38135',
     checked: AS_OF,
   },
 ];
@@ -166,7 +182,8 @@ export const EXPONENTS: readonly ExponentEntry[] = [
   { year: 2018, who: 'Pintz', theta: 0.72, standing: 'proved', needs: 'nothing', note: 'A big step, using explicit formulas for the major arcs. It is a preprint that later papers build on.' },
   { year: 2026.06, who: 'Zhao', theta: 0.7, standing: 'claimed', needs: 'nothing', note: 'A preprint (arXiv 2511.05631, v2 of January 2026). The bound is ineffective: it gives no way to say how large X must be.' },
   { year: 2026.78, who: 'Pintz and Althöfer', theta: 7 / 12, standing: 'claimed', needs: 'zero-free', note: 'A preprint (arXiv 2610.15559, October 2026) giving 7/12. It uses a uniform strip free of zeros of L-functions, a weaker statement than GRH.' },
-  { year: 2026.92, who: 'Droll', theta: 29 / 225, standing: 'claimed', needs: 'GRH', note: 'A preprint (Hexagon 2611.01394, December 2026) labelled mainly AI-generated, with a Lean file that takes the Lean proof of GRH as an input. We found no independent check.' },
+  { year: 2026.8, who: 'Li and Liu', theta: 0.5, standing: 'claimed', needs: 'zero-free', note: 'A preprint (arXiv 2610.26756, October 2026). It gets the exponent that GRH gives from less: no zero may have real part above some fixed number below 11/12.' },
+  { year: 2026.92, who: 'Droll', theta: 29 / 225, standing: 'claimed', needs: 'GRH', note: 'A preprint (Hexagon 2611.01394, December 2026) labelled mainly AI-generated, with a Lean proof that builds on the Lean proof of GRH. We found no check by a named outsider.' },
 ];
 
 /* ------------------------------------------------- what each assumption buys */
@@ -211,7 +228,7 @@ export const CONSEQUENCES: readonly Consequence[] = [
     question: 'Exceptions to Goldbach’s conjecture are rare',
     answers: {
       nothing: { verdict: 'most', why: 'At most X^0.72 of them up to a large X.' },
-      'zero-free': { verdict: 'most', why: 'A preprint of October 2026 claims X^(7/12), about X^0.583.' },
+      'zero-free': { verdict: 'most', why: 'Preprints of October 2026 claim X^(7/12) from any fixed strip, and about X^0.5 if the zeros stay below 11/12.' },
       grh: { verdict: 'most', why: 'About X^0.5 since 1924. A preprint of December 2026 claims X^0.129.' },
       goldbach: { verdict: 'yes', why: 'There are none at all.' },
     },
@@ -264,6 +281,7 @@ export const SHAPES: readonly { year: number; who: string; a: number; b: number 
   { year: 1956, who: 'A. I. Vinogradov', a: 3, b: 3 },
   { year: 1957, who: 'Wang Yuan', a: 2, b: 3 },
   { year: 1962, who: 'Pan Chengdong, and Barban', a: 1, b: 5 },
+  { year: 1962, who: 'Barban, Pan Chengdong and Wang Yuan', a: 1, b: 4 },
   { year: 1965, who: 'Buchstab, A. I. Vinogradov and Bombieri', a: 1, b: 3 },
   { year: 1973, who: 'Chen Jingrun', a: 1, b: 2 },
 ];

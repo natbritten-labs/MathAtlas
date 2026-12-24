@@ -6,4 +6,4 @@ The proof came in stages. In 1937 Ivan Vinogradov proved that every large enough
 
 That blue strip needs a trick, because ten to the twenty-seven is far too many numbers to check one at a time. The trick is in the third demo. Start with the even numbers that you have already checked. Pick a prime and add all of them to it. That covers a whole stretch of odd numbers. Then pick a bigger prime, and cover the next stretch. As long as the primes never jump too far, your ladder keeps climbing. If you check only a few even numbers, the ladder gets stuck at a gap between primes. Check more, and it gets past.
 
-Helfgott's proof is accepted, though the final book is still to appear. In November 2026 a version of it was checked line by line by computer.
+Helfgott's proof is accepted, though the final book is still to appear. In November 2026 a version of it was checked line by line by computer, taking two large calculations as given.

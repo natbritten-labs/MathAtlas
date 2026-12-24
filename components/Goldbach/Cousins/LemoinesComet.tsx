@@ -73,7 +73,7 @@ export function LemoinesComet() {
             ? 'The list starts at 7 = 3 + 2 · 2. Below that there is no room for a prime and twice a prime.'
             : `The same bands as in Goldbach’s comet, and for the same reason: ${n % 3 === 0 ? `${whole(n)} is a multiple of 3, which doubles its chances.` : `${whole(n)} is not a multiple of 3, so it sits in the lower band.`}`}
         </DemoCallout>
-        <DemoNote>Émile Lemoine asked this in 1894. It has been checked to 10<sup>9</sup> and, like Goldbach’s conjecture, it is open. Proving it would give the three-primes theorem at once, because 2q is q + q.</DemoNote>
+        <DemoNote>Émile Lemoine asked this in 1894. It has been checked to 10<sup>13</sup> (Juhász, Bartalos, Magyar and Farkas, 2024) and, like Goldbach’s conjecture, it is open. Proving it would give the three-primes theorem at once, because 2q is q + q.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

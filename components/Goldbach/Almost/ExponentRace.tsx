@@ -44,7 +44,7 @@ export function ExponentRace() {
           })}
         </Plot>
         <Key items={[[INK.good, 'no assumption'], [INK.model, 'assumes something about L-functions'], [INK.picked, 'your choice']]} />
-        <p className="text-xs" style={{ color: INK.dim }}>Filled: accepted. Hollow: claimed, not independently checked.</p>
+        <p className="text-xs" style={{ color: INK.dim }}>Filled: accepted. Hollow: claimed. We found no independent check by a named outsider.</p>
       </Board>
       <DemoControls>
         <LabeledSlider label="Result" value={i + 1} displayValue={`${it.who}, ${year}`} min={1} max={EXPONENTS.length} onValueChange={(v) => setI(v - 1)} />

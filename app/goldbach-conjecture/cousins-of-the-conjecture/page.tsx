@@ -58,7 +58,7 @@ export default function CousinsOfTheConjecturePage() {
         minHeight={800}
       >
         <Prose>
-          For three irreducible polynomials, Gove Effinger and David Hayes settled every case in 1991, over every finite field, with a short list of exceptions. For two, Will Sawin and Mark Shusterman’s work of 2022 covers all large degrees when the number of coefficients is a large enough power of an odd prime. They were after twin primes, and note that the same proof handles Goldbach. <ModuleLink href="/twin-primes/twins-in-other-worlds">Twins in Other Worlds</ModuleLink> tells that story.
+          For three irreducible polynomials, Gove Effinger and David Hayes settled every case in 1991, over every finite field, with a short list of exceptions. For two, Will Sawin and Mark Shusterman’s work of 2022 covers all large degrees when the number of coefficients is a large enough power of an odd prime. They were after twin primes, and note that the same proof handles Goldbach. <ModuleLink href="/twin-primes/twins-in-other-worlds">Twins in Other Worlds</ModuleLink> tells that story. For coefficients mod 2, a preprint of December 2026 by the “Our Goldbach” project claims every large degree, for targets that pass the test in the demo. We have not found a check of it by a named outsider.
         </Prose>
       </Part>
 

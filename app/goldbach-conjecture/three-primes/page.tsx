@@ -41,8 +41,8 @@ export default function ThreePrimesPage() {
           Hardy and Littlewood had found the outline in 1923, assuming a form of the generalised Riemann hypothesis. In 1997 Deshouillers, Effinger, te Riele and Zinoviev used that hypothesis to settle every odd number above 5. Vinogradov had removed it for large numbers in 1937. Helfgott removed it for all of them.
         </Prose>
         <Drawer title="What is the status of Helfgott’s proof?">
-          <p>Harald Helfgott posted the main papers in 2012 and 2013. The field accepts the result. It has still not appeared in a journal: a book version was accepted for the Annals of Mathematics Studies in 2015, subject to revision, and he chose to rewrite it. As of December 2026 his page lists it as “to appear”.</p>
-          <p>In November 2026 Charlie Reams completed a version in the proof language Lean, and another person re-ran the check. It takes two large computations as inputs: a check of zeros of L-functions by David Platt, and the check of even numbers up to 4 × 10<sup>18</sup>. <Link href="/goldbach-conjecture/where-it-stands" className={LINK}>Where It Stands</Link> has the sources.</p>
+          <p>Harald Helfgott posted the main papers in 2012 and 2013. The field accepts the result. It has still not appeared in a journal: the first version of a book was accepted for the Annals of Mathematics Studies in 2015, with major revisions optional. He chose to rewrite it and asked for another round of review. As of December 2026 his page lists it as “to appear”, and parts of the new version are still being written.</p>
+          <p>In November 2026 Charlie Reams completed a version in the proof language Lean, and Steve Hubbard re-ran the check and compared the statements. It takes two large computations as inputs: a check of zeros of L-functions by David Platt, and the check of even numbers up to 4 × 10<sup>18</sup>. <Link href="/goldbach-conjecture/where-it-stands" className={LINK}>Where It Stands</Link> has the sources.</p>
         </Drawer>
       </Part>
 

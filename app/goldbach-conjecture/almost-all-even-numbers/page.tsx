@@ -49,8 +49,9 @@ export default function AlmostAllEvenNumbersPage() {
         minHeight={760}
       >
         <Drawer title="What happened in late 2026">
-          <p>In 1924 Hardy and Littlewood had shown that the generalised Riemann hypothesis, GRH, would give an exponent of ½, up to a factor that grows more slowly than any power. In November 2026 a Lean proof of GRH was released and independently re-checked, though it is not yet refereed. If it stands, ½ no longer needs an assumption.</p>
-          <p>Other work went below ½. A preprint by Droll dated 29 November claims every exponent above 29 ⁄ 225, about 0.129. It is labelled as mainly AI-generated. Its Lean file takes the Lean theorem on GRH as an input. We found no independent check of it.</p>
+          <p>In 1924 Hardy and Littlewood had shown that the generalised Riemann hypothesis, GRH, would give an exponent of ½, up to a factor that grows more slowly than any power. In November 2026 a Lean proof of GRH was released and re-checked by Andrew Sutherland of MIT, who had no part in it. It is not yet refereed. If it stands, ½ no longer needs an assumption.</p>
+          <p>Weaker assumptions were also found to do. A preprint of October 2026 by Huixi Li and Zhixin Liu claims about ½ if no zero of these L-functions has real part above some fixed number below 11 ⁄ 12.</p>
+          <p>Other work went below ½. A preprint by Andrew Droll, posted on 1 December, claims every exponent above 29 ⁄ 225, about 0.129. It is labelled as mainly AI-generated text. It comes with a Lean proof that builds on the Lean proof of GRH. We found no check of it by a named outsider.</p>
           <p>A lower exponent would still not prove the conjecture for large numbers. Even X<sup>0.001</sup> grows without limit.</p>
         </Drawer>
         <Prose>

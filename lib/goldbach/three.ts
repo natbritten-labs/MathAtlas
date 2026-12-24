@@ -58,7 +58,7 @@ export interface Threshold {
 
 /** How large is “sufficiently large”? Published thresholds for three primes. */
 export const THRESHOLDS: readonly Threshold[] = [
-  { year: 1956, who: 'Borozdkin', log10: Math.exp(16.038) / Math.LN10, text: 'e^(e^16.038)', source: 'K. G. Borozdkin, Proc. Third All-Union Math. Congress, Moscow, 1956, as cited by Liu and Wang' },
+  { year: 1956, who: 'Borozdkin', log10: Math.exp(16.038) / Math.LN10, text: 'e^(e^16.038)', source: 'K. G. Borozdkin, Proc. Third All-Union Math. Congress, Moscow, 1956, as described by Helfgott, arXiv 1501.05438, and by Liu and Wang' },
   { year: 2002, who: 'Liu and Wang', log10: 3100 / Math.LN10, text: 'e^3100', source: 'M.-C. Liu and T. Wang, Acta Arithmetica 105 (2002), 133–175' },
   { year: 2013, who: 'Helfgott', log10: 27, text: '10^27', source: 'H. A. Helfgott, arXiv 1305.2897 and 1312.7748' },
 ];

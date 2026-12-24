@@ -7,7 +7,7 @@ import { Board, Key, Plot, whole } from '../shared/Plot';
 import { INK } from '../shared/palette';
 
 const NOTES = [
-  'Vinogradov had proved the theorem for “sufficiently large” numbers in 1937. Borozdkin put a figure on it. Written out, that number would have over four million digits.',
+  'Vinogradov had proved the theorem for “sufficiently large” numbers in 1937. Borozdkin put a figure on it, though he does not seem to have published the proof. Written out, that number would have over four million digits.',
   'Down to 1,347 digits: a great improvement, and still far out of reach of any computer.',
   'Now the proof starts at 28 digits, below the point that the computer had already passed. The two halves meet, and every odd number above 5 is covered.',
 ];

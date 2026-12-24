@@ -56,7 +56,7 @@ export default function SumsOfFewPrimesPage() {
           In 2012 Terence Tao brought odd numbers down to five primes. A year later Helfgott’s three-primes theorem made that three, and so four for every number: take 3 away from an even number, and split the odd rest into three.
         </Prose>
         <Drawer title="Primes and powers of two">
-          <p>Yuri Linnik proved in 1951 that every large even number is a sum of two primes and a fixed number of powers of 2. It sounds close to Goldbach’s conjecture, and there are few powers of 2 to help. János Pintz and Imre Ruzsa showed in 2020 that eight powers are enough. In 2002 Roger Heath-Brown and Jan-Christoph Puchta had shown that seven are enough under GRH.</p>
+          <p>Yuri Linnik proved in 1953 that every large even number is a sum of two primes and at most a fixed number of powers of 2. (In 1951 he had needed GRH.) It sounds close to Goldbach’s conjecture, and there are few powers of 2 to help. János Pintz and Imre Ruzsa showed in 2020 that eight powers are enough. In 2002 Roger Heath-Brown and Jan-Christoph Puchta had shown that seven are enough under GRH. Preprints of late 2026 claim smaller numbers.</p>
         </Drawer>
       </Part>
 
