@@ -1,0 +1,11 @@
+There is another way to look at Goldbach's question. Forget the even numbers for a moment. Start with the primes, add them together in pairs, and see which numbers you hit.
+
+The first demo is an addition table. Odd primes run along the top and down the side in blue, and every other square is a sum. Underneath, each even number is green if it appears somewhere in the table and red if it is missing. Add more primes, and the green run gets longer. Goldbach's conjecture says that it never gets stuck.
+
+Now suppose you want every pair for one particular number, say sixty. Write the primes in a row. Underneath, write them again, backwards. Then slide the second row along. When a prime sits exactly above a prime, the two of them add up to your shift, and the demo paints the match orange. Press Slide and watch the matches come and go. The bars underneath record how many there were at each shift. This is called a convolution. It is the same operation that adds an echo to a sound.
+
+And that gives a second way to count. There is a mathematical tool, the Fourier transform, that turns a convolution into ordinary multiplication. So you can take the row of primes, transform it, square it, and transform back. Out come the counts for every number at once.
+
+The third demo does both. It adds the primes two at a time, and it also uses the transform. The two methods have almost nothing in common, so when they agree on every single number, you can trust them. The chart compares the work. For small ranges, plain adding wins. For large ones, the green line of the transform falls far below the blue one.
+
+Remember that squaring trick. Hardy and Littlewood built a whole method of proof on it.

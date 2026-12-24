@@ -1,0 +1,11 @@
+Thirty thousand and thirty can be written as a sum of two primes in nine hundred and five ways. Add two, and the number drops to two hundred and twenty-five. Why would neighbours be so different?
+
+The answer is remainders. Take one small prime, say five, and look at the first demo. The rows and columns are the remainders of your two primes when you divide by five. A large prime never has remainder zero, so those lines are ruled out. The orange squares are the combinations that add up correctly and are still allowed. The red ones add up correctly, but one of the two numbers would be a multiple of five.
+
+Now watch what happens when five divides your number. If the first number avoids multiples of five, the second one does too, for free. You lose one combination instead of two. That is an advantage, and every small prime that divides your number gives you one.
+
+The second demo multiplies these advantages together. A green bar means that the prime divides your number and pushes the product up. A violet bar means that it does not, and the product slips down a little. The bars soon settle at the yellow line. That final value is called the singular series, and with it you can forecast how many ways there are.
+
+How good is the forecast? In the third demo, every orange dot is one even number: its true count divided by the predicted count. A perfect forecast would put every dot on the violet line at one. The average is remarkably close, and the scatter shrinks as the numbers grow. Try the simple formula as well. It comes out too low, because it forgets that small primes are more common than large ones.
+
+Hardy and Littlewood wrote this down in 1923. It fits everything we can count. Proving it, even roughly, would prove Goldbach's conjecture for all large numbers.

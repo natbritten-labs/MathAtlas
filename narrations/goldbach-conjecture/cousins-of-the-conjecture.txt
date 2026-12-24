@@ -1,0 +1,11 @@
+Goldbach's question makes sense in other worlds too, and the answer depends on where you ask it.
+
+Start close to home. In 1894 Émile Lemoine suggested that every odd number above five is a prime plus twice a prime. The first demo plots the number of ways. It is another comet, with the same stripes. This conjecture is open as well, and it is harder than the theorem about three primes, because two of the three would have to be equal.
+
+Next, the plane. The Gaussian integers are the numbers a plus b i, where a and b are whole. They have primes of their own, shown here as blue dots. Pick an even target, the orange diamond, and the demo finds two primes that add up to it. Together they make a yellow parallelogram. As far as anyone can tell it always works. Nobody can prove that either.
+
+Now try polynomials. A polynomial counts as prime when it can't be factored. In the third demo, choose any whole-number coefficients you like. The page writes your polynomial as a sum of two that cannot be factored, and shows you why. David Hayes proved in 1965 that this works every time. It is the same question as Goldbach's, and here it has a proof that fits on a page.
+
+So why is it so easy? Because there are infinitely many polynomials to choose from. In the last demo we take that freedom away. The coefficients now go round in a cycle, like hours on a clock, so there are only finitely many polynomials of each size. Each orange bar counts the ways for one target. Now the primes are scarce again, and the problem is hard again.
+
+But not hopeless. In 2022 Will Sawin and Mark Shusterman published a proof that also answers this version for certain systems of coefficients. They found a way round the parity barrier, using geometry that ordinary whole numbers don't have.

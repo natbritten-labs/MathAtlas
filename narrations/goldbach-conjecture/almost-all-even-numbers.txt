@@ -1,0 +1,9 @@
+Maybe Goldbach's conjecture is false. If so, how badly could it fail? The answer is: hardly ever. That is a theorem.
+
+First, look at some rules that really do have exceptions. In the first demo, ask for a prime plus a square. Some numbers can't be done. The red curve counts them, and it goes flat after twenty-one thousand, six hundred and seventy-nine. Next, try a prime plus twice a square. Goldbach believed in this one too. It fails twice, at five thousand, seven hundred and seventy-seven, and at five thousand, nine hundred and ninety-three. Then try a prime plus a power of two. That red curve never stops climbing. And for two primes, the list is empty, as far as anyone has looked.
+
+For one number at a time, the circle method cannot control its errors. The second demo shows the way out. Take thousands of even numbers together, square all the errors, and add them up. That total can be controlled. If the total is small, then only a few numbers can have a large error. The red curve shows how many exceptions are still possible by this argument, and the orange curve shows how many are possible if you know the true errors. In 1937 and 1938, van der Corput, Chudakov and Estermann used this idea to prove that almost all even numbers are sums of two primes.
+
+The third demo follows the race since then. Each dot is an exponent, and smaller is better. Filled dots are accepted results. Hollow ones are claims that nobody has independently confirmed. Green dots assume nothing, and violet ones lean on an assumption about the zeros of L-functions. In late 2026 the claims fell quickly, down to about zero point one three.
+
+But even the smallest exponent leaves room for exceptions that go on forever. Almost all is not the same as all.

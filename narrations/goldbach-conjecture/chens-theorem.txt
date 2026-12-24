@@ -1,0 +1,9 @@
+If you can't have two primes, how close can you get? In 1966 a young mathematician in Beijing, Chen Jingrun, announced the best answer so far. Every large even number is a prime, plus a number with at most two prime factors.
+
+In the first demo, choose an even number and take away each prime in turn. Every square is one prime, coloured by what is left over. Orange means that the partner is a prime too, which is what Goldbach wants. Green means a product of two primes. Chen accepts both. Grey ones have three or more factors. There are plenty of orange squares. But Chen's theorem cannot promise you even one of them. It only promises orange or green.
+
+How do you prove that a good partner exists without finding it? Chen kept score, and the second demo shows how. Each partner starts with one point. It loses half a point for every middle-sized prime factor, shown in red, and another half if it has one middle factor and two large ones. The scores are arranged so that a partner above zero can't have three prime factors. Then Chen showed that the total of all the scores is above zero. If the total is positive, somebody must be positive.
+
+The third demo traces the road that led there. In 1920 Viggo Brun proved that every large even number is a sum of two numbers with at most nine prime factors each. People call that nine plus nine. Then came seven plus seven, six plus six, and so on. The green dots move towards the corner. The dashed red circle in the corner is one plus one, Goldbach's conjecture. Chen's dot is right beside it.
+
+It has been right beside it since 1973. The last step looks tiny, but sieve methods on their own cannot take it.

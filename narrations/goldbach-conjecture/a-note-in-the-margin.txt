@@ -1,0 +1,11 @@
+Pick an even number bigger than two, and try to write it as a sum of two primes. Ten is three plus seven. One hundred is forty-seven plus fifty-three. It always seems to work. Goldbach's conjecture says that it always does, and nobody has been able to prove it.
+
+In the first demo, each orange arch joins two primes that add up to your number, and the yellow arch is the pair you are looking at. Slide through some even numbers. Ninety-eight is a stubborn one: you have to go all the way to nineteen before a prime works.
+
+The story starts with a letter. On the seventh of June, 1742, Christian Goldbach wrote to Leonhard Euler, and in the margin he added a thought. It seems at least, he said, that every number greater than two is a sum of three primes. He was counting one as a prime, which was common then. Three weeks later Euler wrote back. He recalled an earlier remark of Goldbach's, that every even number is a sum of two primes. He called that a completely certain theorem, and said that he could not prove it.
+
+The second demo tests those sentences number by number. Green means that the statement works, and red means that it fails. Switch off the button that counts one as a prime, and a few small numbers turn red. That is why modern versions start a little higher up.
+
+So is it two primes or three? The third demo shows that the two versions are really one. If you can split every even number into two primes, then take two or three away from any larger number, split what is left, and you have three primes. Going the other way, if three primes add to an even number, one of them must be two. Take it away and two are left.
+
+One number is easy to split. The conjecture is about all of them, and that is where the trouble begins.

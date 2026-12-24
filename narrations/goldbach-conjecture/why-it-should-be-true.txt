@@ -1,0 +1,11 @@
+Ask a number theorist whether Goldbach's conjecture is true and they will almost certainly say yes. Ask for a proof and they will shake their head. So where does the confidence come from?
+
+It comes from chance. In the first demo we throw the real primes away. Every odd number buys a lottery ticket instead, and it wins about as often as numbers of that size are prime. Then we ask whether every even number is a sum of two winners. Each row is one random world, and each red dot is an even number that failed. Even when we allow far fewer winners than there are primes, the failures crowd together among the small numbers, and then they stop.
+
+The reason is simple. A big even number has thousands of possible pairs, and it fails only if every one of them fails. The second demo puts a number on that. Suppose we have checked everything up to some limit. How many failures should we still expect beyond it? The violet curve shows how many zeros come after the decimal point. At the limit that has really been reached, marked in green, there are hundreds of trillions of zeros.
+
+But primes are not lottery numbers. They follow strict rules, and nobody can rule out a rule we have not noticed.
+
+The third demo is a warning. In 1919 George Pólya asked about a pattern in the prime factors of whole numbers. The orange curve has to stay below the red line. It does so for the first hundred numbers, the first ten thousand, the first two million. It goes on doing so for more than nine hundred and six million numbers. And then, at nine hundred and six million, one hundred and fifty thousand, two hundred and fifty-seven, it crosses.
+
+Goldbach's conjecture has much stronger support than that. Still, evidence and proof are different things.
