@@ -257,7 +257,7 @@ export const KNOWN_CASES: KnownCase[] = [
     touches: (n, p) => (n === 4 || n === 6) && p >= 2 && p <= n - 2,
     history: [
       { date: '2026-10-04', precision: 'day', status: 'claimed-unverified', note: 'preprint dated 4 October 2026' },
-      { date: '2026-10-06', precision: 'day', status: 'withdrawn', note: 'withdrawn with two companion papers after a sign error in a supporting argument (OpenAI’s change log records it on 7 October)' },
+      { date: '2026-10-06', precision: 'day', status: 'withdrawn', note: 'withdrawn with two companion papers after a sign error in a supporting argument (the notice is dated 6 October, the change log 7 October)' },
     ],
     sources: [OPENAI_K3],
     remark: 'The companions were on Weil classes on split abelian eightfolds and on Kuga–Satake correspondences for K3 surfaces. A count the argument needed to be 0 is really −2m, so a cancellation step fails. The notice says the withdrawal “does not assert that the mathematical statement is false”.',
@@ -557,7 +557,7 @@ export const EVENTS: TimelineEvent[] = [
     kind: 'withdrawal',
     status: 'withdrawn',
     title: 'Three papers withdrawn',
-    what: 'The K3 paper and two companions, on Weil classes on split abelian eightfolds and on Kuga–Satake correspondences, are withdrawn after a sign error in a supporting argument.',
+    what: 'The K3 paper and two companions, on Weil classes on split abelian eightfolds and on Kuga–Satake correspondences, are withdrawn after a sign error in a supporting argument. OpenAI’s notice is dated 6 October; its change log says 7 October.',
     why: 'The notice says the withdrawal “does not assert that the mathematical statement is false”.',
     source: OPENAI_K3,
   },
