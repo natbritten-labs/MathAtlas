@@ -1,13 +1,11 @@
-Welcome to Fractal Geometry — the classic fractals that challenged our understanding of dimension itself.
+Here are five famous shapes, each made by doing one simple thing again and again. All of them were built to be awkward: lines with no length, edges with no end, solids with no volume.
 
-These fractals are constructed by simple geometric rules applied recursively. Each iteration adds more detail, and in the limit, they possess paradoxical properties: infinite length in finite space, or infinite surface with zero volume. They were once called mathematical monsters, before Mandelbrot showed they were everywhere in nature.
+Start with Cantor's dust. Take a line, remove the middle third, and do the same to every piece that is left. The total length shrinks to nothing. You might expect only the ends of the pieces to survive, but one quarter survives too, and it is not the end of anything. In fact, as many points are left as there were in the whole line.
 
-The Sierpinski triangle starts with a triangle, removes the middle, and repeats for each remaining triangle forever. The result has zero area but infinite boundary length. Its fractal dimension is log 3 over log 2, approximately 1.585 — more than a line but less than a plane. You can also create it with the chaos game: pick a random vertex, jump halfway toward it, plot the point, and repeat.
+Koch's snowflake goes the other way. Each round puts a small triangle on every edge, and the edge gets longer by a third, for ever. The area hardly notices. It settles at exactly eight fifths of the triangle you started with. So an endless edge fits round a small and very definite area.
 
-The Koch snowflake replaces each side of a triangle with a bump, then bumps every new segment, forever. The perimeter grows without bound while the area converges to a finite value. Its dimension is log 4 over log 3, approximately 1.262.
+Then come Sierpinski's triangle and carpet, where the middle is cut out of every piece, and Menger's sponge, which does the same to a cube. In the limit the sponge has no volume and an infinite surface. Turn it round, and then slice it across the diagonal. The cut is full of six-pointed stars, which few people expect.
 
-The dragon curve comes from folding a strip of paper in half repeatedly, then unfolding at right angles. It never crosses itself and eventually fills a region of the plane completely — dimension exactly 2.
+The last one you can make with paper. Fold a strip in half, always the same way, several times. Open it so that every fold is a right angle, and look at it from the side. A dragon appears. It touches itself at many corners and never crosses itself. Four of them fit together round a point without a gap.
 
-The Menger sponge is the three-dimensional analog. Divide a cube into 27 smaller cubes, remove the center and face centers, and repeat. The limiting object has infinite surface area but zero volume. Its dimension is approximately 2.727.
-
-These objects turn out to be practical, not just beautiful. Fractal antennas receive multiple frequencies due to their self-similarity. The bronchial tree in your lungs has fractal branching to maximize surface area. And fractal algorithms generate the realistic mountains, clouds, and plants you see in computer graphics.
+Notice what these shapes have in common. Their length, area or volume runs off to zero or to infinity, while the shape itself settles down to something perfectly definite. So length and area are the wrong questions to ask. The right question is about dimension, and the answer need not be a whole number.

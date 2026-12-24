@@ -1,0 +1,11 @@
+The colours outside the Mandelbrot set get all the attention. The black part inside is just as orderly.
+
+Every bulb on the big heart-shaped body carries a fraction. Choose a bulb, and step the path round. In the bulb called two fifths, the path visits five places in turn, and moves on by two places at every step. The sizes follow the fractions as well. Between the bulbs one half and one third, the largest is two fifths. Add the tops, and add the bottoms.
+
+The set can also be numbered from outside. Imagine it as a charged piece of metal, and follow the lines of force coming in from far away. Each line has an angle. At the point where a bulb meets the body, exactly two of them land, and their angles tell you which bulb it is. Doubling an angle does the same as taking one step along the path.
+
+Now keep c on the real line. As you slide it to the left, through bulb after bulb, the path settles on two values, then four, then eight. That is the famous period-doubling diagram, hanging straight below the set.
+
+And how large is the set? Nobody knows a formula. You can estimate it by throwing random points and counting the ones that stay. Careful counts give an area of about one point five zero six six. That is a measurement, and not a proof.
+
+The edge holds deeper questions. Mitsuhiro Shishikura proved in nineteen ninety-one that it is as rough as a curve in the plane can be: its dimension is two. The biggest open question asks whether the set is locally connected. Roughly, can you always reach nearby points of the set without wandering far away? It has been settled for more and more kinds of points. As of December twenty twenty-six, the full question is still open.

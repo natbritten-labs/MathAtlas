@@ -1,0 +1,9 @@
+In nineteen sixty-eight the biologist Aristid Lindenmayer wanted to describe how a thread of algae grows. He wrote the thread as a word, one letter for each cell. Growth was a rule that rewrites every letter at once. In his first example, an old cell turns into an old one and a young one, and a young cell grows up. The words get longer in steps you may recognise: one, two, three, five, eight. They are the Fibonacci numbers.
+
+To turn a word into a drawing, let an imaginary turtle read it. One letter means a step forward. A plus or a minus means a turn. A pair of brackets means a side trip: go off, draw something, and come back to where you left. Brackets are what make branches.
+
+In the editor you can pick an example and change a single letter of its rule. Often the whole plant changes. The words grow quickly, so the editor will refuse a request that would not fit in memory.
+
+A perfect copy at every fork is what makes a computer drawing look wrong. So the second demonstration grows a garden, and lets you add chance. With no chance at all, every plant is identical. Add a little to each turn, and you get a crowd of individuals from one rule. This describes how plants look. It does not explain how they grow.
+
+The last demonstration uses the same kind of rule for something stranger: a line that fills a square. Giuseppe Peano found the first such curve in eighteen ninety, and David Hilbert drew a simpler one a year later. Each round cuts every small square into four and leads the line through them. At every round you see an ordinary line that misses most of the square. Only the limit passes through every point, and it is still one continuous curve.

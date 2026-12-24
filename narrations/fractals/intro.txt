@@ -1,9 +1,11 @@
-Welcome to Fractals and Chaos Theory — where simple rules create infinite complexity.
+Look closely at a circle and it turns into a straight line. Do the same with almost any curve from a textbook, and it goes smooth. Calculus rests on that. This module is about the shapes that refuse.
 
-Fractals are mathematical objects with a peculiar property: they look similar at every scale. Zoom in on a fractal and you see patterns that resemble the whole — a property called self-similarity. Unlike smooth shapes like circles and squares, fractals have infinitely complex boundaries. The closer you look, the more detail you see, and it never stops.
+In the first demonstration you can zoom into four shapes at once and see which ones go straight. A star keeps its corners however far you go in, but away from those few points it is as smooth as a ruler. The Koch curve never gives up. A real coastline stays rough for a while, and then goes straight for a dull reason: the map has run out of points.
 
-Nature is full of fractals. A coastline has bays within bays within bays — and its measured length actually depends on the size of your ruler. A branch looks like a small tree. A fern leaflet looks like a tiny fern. Clouds have bumps on bumps on bumps. Fractal geometry captures the rough complexity that classical geometry cannot.
+In nineteen seventy-five Benoit Mandelbrot made up a word for shapes that stay rough. He called them fractals, from the Latin for broken. There is no single agreed definition. Usually the word means detail at every scale, often with parts that resemble the whole.
 
-This leads to fractal dimension — a way to measure how a shape fills space that goes beyond whole numbers. The coast of Britain has a fractal dimension of about 1.25 — more than a line but less than a plane. The concept seems strange at first, but it precisely quantifies the complexity of shapes that exist between the classical dimensions.
+The second demonstration shows how little it takes to make one. Drag the three amber points, and one line is bent into a shape. Then every straight piece is bent in the same way, and every piece of that. After seven rounds there are more than sixteen thousand pieces, and the description has not grown at all. It is still three points and the word repeat.
 
-Fractals and chaos are deeply connected. Chaotic systems produce fractal structures. Strange attractors have fractal dimension. The boundary between different behaviors is often fractal, which is why tiny changes can lead to completely different outcomes. In this module, you will explore the Mandelbrot set, Julia sets, the Lorenz attractor, bifurcation diagrams, cellular automata, and the classic geometric fractals.
+That is the difference between a picture and a rule. A photograph holds only the detail that was stored. Magnify it, and you get blocks. A fractal is a recipe, and when you want a closer look you run the recipe again.
+
+Everything in this module is drawn that way, live, while you watch. It also means that every picture here is finite. Sometimes a picture stops because the computer has run out of digits or patience, and when that happens, the page says so.

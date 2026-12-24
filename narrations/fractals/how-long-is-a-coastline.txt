@@ -1,0 +1,11 @@
+How long is a coastline? It sounds like a question for an atlas. But the answer depends on the length of your ruler, and it keeps growing as the ruler shrinks.
+
+You can try it here on real coasts. Open a pair of dividers to a fixed width and walk them along the shore, counting the steps. Then close them a little and walk again. On a circle, finer dividers give better and better values for the same length. On a coast, every closer look uncovers new inlets, and the total goes on climbing.
+
+Lewis Fry Richardson came across this while studying war. He was a Quaker and a pacifist, and he wondered whether countries with longer borders fight more often. When he looked up the lengths, the books disagreed. So he measured for himself. Plotted on logarithmic scales, his results fell on straight lines, and each coast had its own slope.
+
+Benoit Mandelbrot saw what the slope meant. In nineteen sixty-seven he published a two-page paper called How Long Is the Coast of Britain. The slope, he pointed out, tells you a dimension. A smooth coast has a value close to one. A ragged coast has more. In the second demonstration you can compare several of them. Norway, with its fjords, stands well above Britain, and South Africa is almost smooth.
+
+In the third, two surveyors measure the same border with different dividers. Both are careful, both are honest, and their answers can differ by a fifth.
+
+Does this mean that a coast is infinitely long? No. The growth holds between the size of the country and the smallest detail on the map. Down at the scale of pebbles, the waterline moves with every wave, and the question loses its meaning. What you can take away is practical. A coastline has no length until someone tells you the scale.
