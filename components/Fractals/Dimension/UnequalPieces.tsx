@@ -90,8 +90,8 @@ export function UnequalPieces() {
           {overlap
             ? `Two of the pieces overlap, so counting them separately counts some of the shape twice. The equation still gives ${D.toFixed(2)}, but now it only says that the dimension is no more than that${D > 2 ? ', and no flat shape can go above 2 in any case' : ''}.`
             : r[0] === r[1] && r[1] === r[2]
-              ? 'With three equal pieces the equation is 3 · r^{s} = 1, and its solution is log 3 / log(1/r), as before.'
-              : `No single scale fits three different sizes, but one power does. At s = ${D.toFixed(3)} the terms add up to exactly 1. Think of each term as that piece’s share of the whole.`}
+              ? 'With three equal pieces the equation is 3 · r^{s} = 1, and its solution is log 3 / log(1/r).'
+              : `The pieces are not all the same size, so counting them is not enough, but one power does. At s = ${D.toFixed(3)} the terms add up to exactly 1. Think of each term as that piece’s share of the whole.`}
         </DemoCallout>
       </DemoControls>
     </DemoFrame>

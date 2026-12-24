@@ -58,7 +58,9 @@ export function NewtonBasins() {
         </div>
         <DemoCallout>
           {roots.length === 2
-            ? 'With two roots there is no fractal. At full step the border is the straight line half-way between them, and every start goes to the nearer root.'
+            ? Math.hypot(roots[0].re - roots[1].re, roots[0].im - roots[1].im) < 1e-6
+              ? 'The two roots have become one double root, and every start goes to it, by smaller and smaller steps.'
+              : 'With two roots there is no fractal. The border is the straight line half-way between them, and every start goes to the nearer root.'
             : step < 0.35
               ? 'Small steps make the method cautious. The regions become smoother, close to what you would get by flowing downhill, and each start needs many more steps.'
               : step > 1.4

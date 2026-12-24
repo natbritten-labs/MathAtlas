@@ -11,7 +11,7 @@ const MIDDLE = (N - 1) / 2;
 const WARN = rgb(INK.warn);
 const TEAL = rgb(INK.shape);
 const RULES = [
-  { rule: 36, name: 'Dies out' },
+  { rule: 168, name: 'Dies out' },
   { rule: 108, name: 'Stays local' },
   { rule: 184, name: 'Drifts' },
   { rule: 110, name: 'In between' },
@@ -41,6 +41,11 @@ export function DamageSpreading() {
 
   const end = run.width[STEPS];
   const speed = end / STEPS;
+  // How far the middle of the change has moved from where it began.
+  const moved = useMemo(() => {
+    const hits = Array.from(run.a[STEPS].keys()).filter((i) => run.a[STEPS][i] !== run.b[STEPS][i]);
+    return hits.length ? Math.round((hits[0] + hits[hits.length - 1]) / 2 - MIDDLE) : 0;
+  }, [run]);
   return (
     <DemoFrame>
       <CanvasBox>
@@ -63,9 +68,11 @@ export function DamageSpreading() {
         </div>
         <DemoCallout>
           {end === 0
-            ? 'The change has died out. Both rows end up the same, so this rule forgets.'
+            ? 'The change has died out, and both rows end up the same. Try other random rows to see whether this rule always forgets.'
             : speed < 0.1
-              ? 'The change stays where it was made. The rule remembers it and does not pass it on.'
+              ? Math.abs(moved) > 5
+                ? `The change does not grow, and it does not stay where it was made either. It has moved ${Math.abs(moved)} cells to the ${moved < 0 ? 'left' : 'right'}: the rule hands it on.`
+                : 'The change stays where it was made. The rule remembers it and does not pass it on.'
               : speed > 1.9
                 ? 'The change travels at the greatest speed there is, one cell a step on both sides. After a while you would need to know the whole row to say what a single cell does.'
                 : `The change spreads, and more slowly than it could. ${rule === 30 ? 'On one side it runs at full speed and on the other it straggles, at a pace that nobody has a formula for.' : 'Try another random row: for some rules the reach depends on the background.'}`}

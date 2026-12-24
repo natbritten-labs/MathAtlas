@@ -27,7 +27,8 @@ export function BendALine() {
   const stretch = ratios.reduce((a, b) => a + b, 0);
   const wild = Math.max(...ratios) >= 0.97;
   const curve = useMemo(() => growCurve(pattern, [0, 0, 1, 0], wild ? 1 : rounds, 20000), [pattern, rounds, wild]);
-  const dimension = wild ? null : moranDimension(ratios);
+  // Two bends on the same spot leave a piece of no length, which adds nothing to the curve.
+  const dimension = wild ? null : moranDimension(ratios.filter((q) => q > 1e-9));
 
   const ref = useCanvas((ctx, w, h) => {
     const p = curve.points;
@@ -75,7 +76,7 @@ export function BendALine() {
         </div>
         <DemoCallout>
           {wild
-            ? 'One piece of your rule is as long as the line it replaces, so the curve would never settle down. Only one round is drawn. Bring the bends closer together.'
+            ? 'One piece of your rule is as long as the line it replaces, or nearly, so the curve would never settle down. Only one round is drawn. Bring the bends closer together.'
             : stretch < 1.0005
               ? 'A rule with no bend changes nothing: the line stays a line, of length 1 and dimension 1.'
               : `Each round multiplies the length by ${stretch.toFixed(3)}, so there is no longest version, although the curve never leaves this small region. ${dimension !== null && dimension > 2 ? 'The number for its dimension has passed 2, which a flat shape cannot have. It is a sign that the pieces lie on top of one another.' : dimension !== null && dimension > 1.6 ? 'It is so crumpled that it is on the way to filling an area.' : 'Every corner you see was put there by your three bends.'}`}

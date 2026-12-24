@@ -200,10 +200,10 @@ export interface IfsPreset {
 const s = similarity;
 const T = Math.sqrt(3) / 2;
 const TAU = 2 * Math.PI;
-/** Coefficients in the unit square, y upwards. */
 /** The same map with the picture it acts on moved up by b. */
 const raise = (m: Affine, b: number): Affine => ({ ...m, e: m.e - m.b * b, f: m.f + b - m.d * b });
 
+/** Coefficients in the unit square, y upwards. */
 export const IFS_PRESETS: readonly IfsPreset[] = [
   { id: 'gasket', name: 'Sierpiński triangle', maps: [s(0.5, 0, 0, 0), s(0.5, 0, 0.5, 0), s(0.5, 0, 0.25, T / 2)] },
   { id: 'carpet', name: 'Sierpiński carpet', maps: [0, 1, 2, 3, 5, 6, 7, 8].map((k) => s(1 / 3, 0, (k % 3) / 3, Math.floor(k / 3) / 3)) },

@@ -64,7 +64,7 @@ describe('flows', () => {
   it.each(ATTRACTORS_3D.map((a) => [a.name, a] as const))('%s stays bounded and is chaotic', (_n, a) => {
     const s = lyapunovSpectrum(fieldOf(a), a.start, 250, a.step * 1.5, 60)!;
     expect(s).not.toBeNull();
-    expect(s[0]).toBeGreaterThan(0.01);
+    expect(s[0]).toBeGreaterThan(0.02);
     expect(Math.abs(s[1])).toBeLessThan(0.06);
     expect(s[2]).toBeLessThan(0);
   });

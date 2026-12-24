@@ -96,7 +96,7 @@ export function AnyStart() {
         <LabeledSlider label="Rounds" value={rounds} min={0} max={7} onValueChange={setRounds} />
         <div className="grid grid-cols-2 gap-3">
           <DemoStat value={empty ? '—' : now.toFixed(3)} label="distance to the limit, with the frame 1 wide" tone="amber" />
-          <DemoStat value={ratio.toFixed(3)} label="each round must multiply it by this or less" />
+          <DemoStat value={ratio.toFixed(3)} label="each round multiplies it by this or less, give or take one cell" />
         </div>
         <DemoCallout>
           {empty

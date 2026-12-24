@@ -77,7 +77,8 @@ const aizawaAttractor: Flow = {
 const thomasAttractor: Flow = {
   name: 'Thomas',
   description: 'René Thomas, 1999: the same rule for all three variables, taken in turn.',
-  params: { b: 0.208186 },
+  // The value 0.208186 often quoted is where chaos sets in, and its exponent is barely above zero.
+  params: { b: 0.18 },
   derivative: (x, y, z, { b }) => [
     Math.sin(y) - b * x,
     Math.sin(z) - b * y,
@@ -199,10 +200,10 @@ export const ATTRACTORS_3D = [
   sprottAttractor,
 ];
 
-/** One step of the Ikeda map, light going round a ring of glass (Kensuke Ikeda 1979, in a real form). */
+/** One step of the Ikeda map, light going round a ring of mirrors with a nonlinear material in its path (Kensuke Ikeda 1979, in a real form). */
 const ikedaMap: PlaneMap = {
   name: 'Ikeda',
-  description: 'Light going round a ring of glass: Kensuke Ikeda, 1979.',
+  description: 'Laser light going round a ring of mirrors, through a material whose effect depends on how bright it is: Kensuke Ikeda, 1979.',
   params: { a: 0.9 },
   iterate: (x, y, { a }) => {
     const t = 0.4 - 6 / (1 + x * x + y * y);

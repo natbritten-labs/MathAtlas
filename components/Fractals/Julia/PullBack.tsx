@@ -9,6 +9,8 @@ import { useRaster, type PixelPainter } from '../shared/useRaster';
 
 const VIEW = { re: 0, im: 0, half: 2.6 };
 const R = 2.2;
+/** Within this distance c keeps every region inside the one before: R² − |c| is at least R. */
+const FAR = 2.6;
 const [KEPT, OUTER] = [rgb(INK.shape), rgb(INK.other)];
 
 /** The disc of radius R pulled back n times by z² + c: the starts that are still inside after n steps. */
@@ -41,9 +43,14 @@ export function PullBack() {
   }, [c]);
   const pieces = split === null || n < split ? 1 : 2 ** (n - split + 1);
 
+  const moveC = (z: Complex) => {
+    const far = Math.max(1, Math.hypot(z.re, z.im) / FAR);
+    setC(cx(z.re / far, z.im / far));
+  };
+
   return (
     <DemoFrame>
-      <Plane view={VIEW} backdrop={picture} aspect={1.25} label="A disc pulled back by squaring and adding c" handles={[{ id: 'c', label: 'the number c', z: c, onMove: setC, colour: INK.point, tag: 'c' }]} />
+      <Plane view={VIEW} backdrop={picture} aspect={1.25} label="A disc pulled back by squaring and adding c" handles={[{ id: 'c', label: 'the number c', z: c, onMove: moveC, colour: INK.point, tag: 'c' }]} />
       <DemoControls>
         <Legend>
           <Key colour={INK.shape}>still in the disc after {n} steps</Key>

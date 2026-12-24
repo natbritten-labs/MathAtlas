@@ -42,7 +42,8 @@ export function OneBorder() {
     ctx.fillText('south', w - 8, h - 10);
   }, [map, a, b]);
 
-  const gap = b.length / a.length - 1;
+  const gap = Math.max(a.length, b.length) / Math.min(a.length, b.length) - 1;
+  const alike = Math.abs(wide - narrow) <= 0.15 * Math.max(wide, narrow);
   return (
     <DemoFrame>
       <CanvasBox>
@@ -61,12 +62,14 @@ export function OneBorder() {
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={`${count(Math.round(a.length))} km`} label="first surveyor’s border" />
           <DemoStat value={`${count(Math.round(b.length))} km`} label="second surveyor’s border" tone="blue" />
-          <DemoStat value={`${(100 * Math.abs(gap)).toFixed(0)}%`} label="disagreement" tone="amber" />
+          <DemoStat value={`${(100 * gap).toFixed(0)}%`} label="disagreement" tone="amber" />
         </div>
         <DemoCallout>
-          {Math.abs(gap) < 0.03
-            ? 'With nearly the same opening they nearly agree. Give one of them a finer pair of dividers.'
-            : `Neither has made a mistake. The one with the finer dividers gets ${(100 * Math.abs(gap)).toFixed(0)}% more border. Reference books that Richardson consulted differed by ${Math.round(100 * (REPORTED[1] / REPORTED[0] - 1))}% about this border: ${count(REPORTED[0])} km in one country’s account and ${count(REPORTED[1])} km in the other’s.`}
+          {gap < 0.03
+            ? alike
+              ? 'With nearly the same opening they nearly agree. Give one of them a finer pair of dividers.'
+              : 'By luck these two openings give nearly the same length. Change either of them a little.'
+            : `Neither has made a mistake. ${(b.length > a.length) === (narrow < wide) ? 'The finer dividers give' : 'This time the wider dividers happen to give'} ${(100 * gap).toFixed(0)}% more border. Reference books that Richardson consulted differed by ${Math.round(100 * (REPORTED[1] / REPORTED[0] - 1))}% about this border: ${count(REPORTED[0])} km in one country’s account and ${count(REPORTED[1])} km in the other’s.`}
         </DemoCallout>
         <DemoNote>Border: Natural Earth, 1:10 million scale, public domain, along the line in practical use. This map is too coarse to reach the longer of the two published figures at any opening.</DemoNote>
       </DemoControls>
