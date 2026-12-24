@@ -9,7 +9,7 @@ import { STATUS_DATE, STATUS_ENTRIES, type Standing } from '@/lib/navier-stokes/
 const STANDING: Record<Standing, { label: string; className: string; means: string }> = {
   theorem: { label: 'Proved and refereed', className: 'border-emerald-500/50 text-emerald-500', means: 'Published in a refereed journal.' },
   partial: { label: 'Proof partly refereed', className: 'border-teal-500/50 text-teal-500', means: 'Part of the proof has been published in a refereed journal. For the rest we found only a preprint.' },
-  checked: { label: 'Lean proof, not refereed', className: 'border-violet-500/50 text-violet-500', means: 'A full proof is public with a Lean version, and people outside the authors have re-run that check. We found no refereed version.' },
+  checked: { label: 'Lean proof, re-checked independently, not yet refereed', className: 'border-violet-500/50 text-violet-500', means: 'A full proof is public with a Lean version, and a named person outside the authors has re-run that check and compared the statement. We found no refereed version.' },
   claimed: { label: 'Claimed, not refereed', className: 'border-amber-500/50 text-amber-500', means: 'The authors have made a full proof public. We found no refereed version and no independent check of the whole proof.' },
   numerical: { label: 'Computed', className: 'border-sky-500/50 text-sky-500', means: 'A computation, with no claim to be a proof.' },
 };
@@ -63,6 +63,7 @@ export function StatusBoard() {
           options={[{ value: 'all' as StandingFilter, label: 'Any standing' }, ...(Object.keys(STANDING) as Standing[]).map((s) => ({ value: s as StandingFilter, label: STANDING[s].label }))]}
           value={standing}
           onValueChange={setStanding}
+          itemClassName="h-auto min-h-7 max-w-full whitespace-normal py-1 text-left"
         />
         <DemoCallout>{callout}</DemoCallout>
         <DemoNote>{standing === 'all' ? `Checked on ${STATUS_DATE}. Recent entries will date quickly.` : STANDING[standing].means}</DemoNote>

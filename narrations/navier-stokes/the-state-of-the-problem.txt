@@ -1,6 +1,6 @@
-So where does the problem stand? This page is dated the twenty-fourth of December, twenty twenty-six, and it will need updating.
+So where does the problem stand? This page carries a date, and it will need updating.
 
-The short answer is that no solution has been refereed, and no prize has been awarded. But two results announced in the autumn say that smooth flows can break down.
+The short answer is that no solution has been refereed, and no prize has been awarded. But two results announced in the autumn of twenty twenty-six say that smooth flows can break down.
 
 The first demo is the record. Each card gives a date, a name, and a label. Green means proved and published. Blue means computed. Teal means that part of the proof has been refereed. Violet means a proof checked in Lean, and checked again by outsiders, that no journal has refereed. Amber means claimed: the authors have shown a full proof, but nobody outside has confirmed it. Filter the list, and you'll see that nothing touching the prize itself is green.
 
@@ -8,4 +8,4 @@ The two results are different, and the second demo shows how. In September, Open
 
 The last demo explains why the force is such a delicate matter. The orange vortex is told to shrink to a point. The red curve is the push you'd have to give it. Move closer to the final moment, and the push grows without limit. Anyone can break a fluid with an infinite force. The hard part is doing it with a gentle one.
 
-Computers have checked the first proof line by line, and outsiders have repeated that check. For the second, part of the calculation has not been released. A computer check is strong evidence, but somebody still has to make sure that the lines say what we think they say. That work is slow, and it's going on now. Until it's done, the question that Jean Leray raised in nineteen thirty-four is still open.
+Computers have checked the first proof line by line, and outsiders have repeated that check. For the second, when this was recorded, part of the calculation had not been released. A computer check is strong evidence, but somebody still has to make sure that the lines say what we think they say. That work is slow, and it's going on now. Until it's done, the question that Jean Leray raised in nineteen thirty-four is still open.

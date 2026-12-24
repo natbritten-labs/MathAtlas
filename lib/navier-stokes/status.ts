@@ -7,7 +7,7 @@
 
 /**
  * 'theorem': published in a refereed journal. 'partial': part of the proof is. 'checked': a full
- * proof is public with a Lean version that outsiders have re-run, but no refereed version.
+ * proof is public with a Lean version that a named outsider has re-run, but no refereed version.
  * 'claimed': a full proof is public, but we found neither a refereed version nor an independent check. 'numerical': a computation, not a proof.
  */
 export type Standing = 'theorem' | 'partial' | 'checked' | 'claimed' | 'numerical';
@@ -188,24 +188,24 @@ export const STATUS_ENTRIES: readonly StatusEntry[] = [
     id: 'openai-ns',
     date: '2026-09-08',
     who: 'OpenAI (an internal model running about 10,000 agents)',
-    what: 'A fluid at rest, driven by a smooth force, develops a singularity in finite time with finite energy; a periodic version is proved too. Proof of 166 pages with a Lean formalisation, which outsiders have rebuilt and re-checked; OpenAI says it will not claim the prize.',
+    what: 'A fluid at rest, driven by a smooth force, develops a singularity in finite time with finite energy; a periodic version is included. Proof of 166 pages with a Lean formalisation, which Carlos Toledo and Deep Bhattacharjee, both outside OpenAI, have each rebuilt and compared with formal versions of Clay’s statements; OpenAI says it will not claim the prize.',
     equation: 'Navier–Stokes',
     forced: 'forced',
     clay: 'C and D',
     standing: 'checked',
     source:
-      'OpenAI, “Finite Time Blowup for Navier–Stokes”, 8 September 2026; Lean proof re-run by outsiders (github.com/mrfentmen/ns-audit-public and github.com/sunnyspot114514/NavierStokesAndEuler-audit); rewritten by Zhen Lei and Xiao Ren, arXiv:2609.35406 and 2611.06869, with a simplified proof in arXiv:2611.41379; the match between its written and Lean proofs questioned by Bastounis, Circelli and Hansen, arXiv:2610.08144',
+      'OpenAI, “Finite Time Blowup for Navier–Stokes”, 8 September 2026; Lean proof re-run by Deep Bhattacharjee (Zenodo 23286556) and Carlos Toledo (carlostoledo.co/reports/navier-stokes.html); C and D listed as solved in Google DeepMind’s Formal Conjectures; rewritten by Zhen Lei and Xiao Ren, arXiv:2609.35406 and 2611.06869, with a simplified proof in arXiv:2611.41379; the match between its written and Lean proofs questioned by Bastounis, Circelli and Hansen, arXiv:2610.08144',
   },
   {
     id: 'openai-euler',
     date: '2026-09-08',
     who: 'OpenAI',
-    what: 'Finite-time blow-up for unforced Euler on ℝ³ from smooth, compactly supported data, with a Lean proof that outsiders have re-run.',
+    what: 'Finite-time blow-up for unforced Euler on ℝ³ from smooth, compactly supported data, with a Lean proof that Carlos Toledo has re-run.',
     equation: 'Euler',
     forced: 'unforced',
     clay: 'none',
     standing: 'checked',
-    source: 'OpenAI, “Finite Time Blowup for the Euler Equation”, September 2026; Lean proof re-run by the same two audits',
+    source: 'OpenAI, “Finite Time Blowup for the Euler Equation”, September 2026; Lean proof re-run by Carlos Toledo (carlostoledo.co/reports/navier-stokes.html)',
   },
   {
     id: 'abc-euler',

@@ -22,7 +22,7 @@ export default function StateOfTheProblemPage() {
       <PageHeader title="The State of the Problem" theme="violet">
         <p>
           As of 24 December 2026 there is no refereed solution of the Navier–Stokes problem, and no prize has been awarded. But two results announced in the autumn of 2026 say that
-          smooth flows can break down. The first uses a smooth outside force, and outsiders have re-run its computer-checked proof. The second needs no force, and has not been checked
+          smooth flows can break down. The first uses a smooth outside force, and its Lean proof has been re-checked independently. The second needs no force, and has not been checked
           independently. Neither has been refereed. This page records what each says, what others
           have found so far, and what would follow if it holds up.
         </p>
@@ -35,7 +35,7 @@ export default function StateOfTheProblemPage() {
         minHeight={900}
       >
         <Theorem kind="Status" name="24 December 2026" accent="violet">
-          Open in the sense that matters for the prize: no refereed proof of any of the four statements. Proved in Lean and re-checked independently, but not yet
+          Open in the sense that matters for the prize: no refereed proof of any of the four statements. Lean proof, re-checked independently, not yet
           refereed: breakdown with a smooth force. Claimed, with no independent check: breakdown with no force.
         </Theorem>
         <Prose>
@@ -58,9 +58,16 @@ export default function StateOfTheProblemPage() {
         </Prose>
         <DeepDive title="What has been checked" accentColor="violet">
           <p>
-            <strong>With a force.</strong> OpenAI published a 166-page proof on 8 September 2026 together with a version in the Lean proof assistant. At least two
-            outside audits have since rebuilt the Lean proof and passed it through Comparator, the tool that checks a proof against a separate statement, and both found that the formal
-            statement matches (C) and (D) in the official description. Diego
+            <strong>With a force.</strong> OpenAI published a 166-page proof on 8 September 2026 together with a version in the Lean proof assistant. {' '}
+            <a href="https://carlostoledo.co/reports/navier-stokes.html" target="_blank" rel="noreferrer" className="text-module underline underline-offset-2">
+              Carlos Toledo
+            </a>
+            , who has no part in the work, rebuilt the Lean proof, passed it through two independent kernels with Comparator, the tool that checks a proof against a separate statement, and
+            compared that statement with (C) and (D) in the official description, one hypothesis at a time. Toledo&rsquo;s report finds it faithful, and covers a re-run of the Lean proof for Euler&rsquo;s equations too.{' '}
+            <a href="https://zenodo.org/records/23286556" target="_blank" rel="noreferrer" className="text-module underline underline-offset-2">
+              Deep Bhattacharjee
+            </a>{' '}
+            has also rebuilt the Navier–Stokes proof, and Google DeepMind&rsquo;s Formal Conjectures library lists (C) and (D) as solved by it. Diego
             Córdoba and Luis Martínez-Zoroa had earlier made Euler flows break down under a force, and the paper acknowledges their priority there while describing its own
             construction as different. Zhen Lei and Xiao Ren have since rewritten the proof in two parts, claiming no original mathematics (arXiv:2609.35406, 2611.06869), and then
             given a simplified proof of their own (arXiv:2611.41379). These are preprints too. Peter Constantin, Mihaela Ignatova and Vlad Vicol argue in a preprint that a construction with
@@ -111,7 +118,7 @@ export default function StateOfTheProblemPage() {
         points={[
           'On 24 December 2026 the problem had no refereed solution and the prize had not been awarded.',
           'In two dimensions smoothness is a theorem. In three, weak solutions exist, singularities would be rare, and energy methods alone cannot finish the job.',
-          'A Lean proof of September 2026, re-run by outsiders but not refereed, says that three-dimensional flows can break down under a smooth force. A second result, claimed in November, needs no force; if correct, it shows that smoothness is false in general.',
+          'A Lean proof of September 2026, re-checked independently but not yet refereed, says that three-dimensional flows can break down under a smooth force. A second result, claimed in November, needs no force; if correct, it shows that smoothness is false in general.',
           'A check by computer is only as good as the match between the formal statement and the one that people care about.',
         ]}
         seeAlso={
