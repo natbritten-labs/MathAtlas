@@ -90,7 +90,7 @@ export function TrustOrPlaySafe() {
           <DemoStat value={percent(end)} label={`hunt stag after ${ROUNDS} rounds`} />
         </div>
         <DemoCallout tone={ups ? 'orange' : 'blue'}>
-          A stag shared by everyone is worth {STAG} to each, and a hare only {hare}, so all-stag is best for all. {Math.abs(begin / 100 - edge) < 0.03 ? 'This town starts right at the tipping point, where chance decides.' : ups ? 'This town started above the tipping point and climbed to it.' : 'This town started below the tipping point, and trust drained away.'}{' '}
+          A stag shared by everyone is worth {STAG} to each, and a hare only {hare}, so all-stag is best for all. {Math.abs(begin / 100 - edge) < 0.03 ? 'This town starts right at the tipping point, where chance decides.' : ups ? 'This town started above the tipping point, and hunting stag took over.' : 'This town started below the tipping point, and trust drained away.'}{' '}
           {size === 2
             ? edge > 0.5 ? 'If you had no idea what your partner would do, hare would be the better bet: it is the risk-dominant choice.' : edge < 0.5 ? 'Even if you gave your partner only an even chance of hunting stag, stag would be the better bet.' : 'At an even chance the two choices pay the same.'
             : `With ${plural(size, 'hunter')}, each must believe that all ${size - 1} others will turn up.`}

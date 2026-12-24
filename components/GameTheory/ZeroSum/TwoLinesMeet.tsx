@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { solveZeroSum } from '@/lib/game-theory/bimatrix';
-import { show, toNumber } from '@/lib/game-theory/exact';
+import { showShort, toNumber } from '@/lib/game-theory/exact';
 import { Board, DragSvg, Key, Panels, PayoffTable, linear, list, percent, plain, signed, useTypedGame } from '../shared/Kit';
 import { INK } from '../shared/palette';
 
@@ -89,13 +89,13 @@ export function TwoLinesMeet() {
         <ActionButton onClick={() => put(100 * x0)}>Go to the peak</ActionButton>
         <div className="grid grid-cols-2 gap-3">
           <DemoStat value={signed(floor(t))} label="you are sure of at least this" tone="blue" />
-          <DemoStat value={show(solved.value).replace('-', '−')} label="the value: no mix guarantees more" tone="amber" />
+          <DemoStat value={showShort(solved.value)} label="the value: no mix guarantees more" tone="amber" />
         </div>
         <DemoCallout tone={value - floor(t) < 0.005 * span ? 'amber' : undefined}>
           {value - floor(t) < 0.005 * span
             ? `This is ${value - floor(t) < 1e-9 ? '' : 'practically '}the best you can guarantee.${Math.abs(floor(t) - value) < 1e-9 || worst.length > 1 ? '' : ' Whole percentages miss the exact peak by a hair.'}`
             : `At ${p}% they hurt you most with ${list(worst.map((j) => COLS[j]), 'or')}. Moving the slider towards ${percent(x0)} raises your worst case.`}{' '}
-          Their side of it: playing {list(used.map((j) => (used.length === 1 ? COLS[j] : `${COLS[j]} ${percent(y0[j])} of the time`)))} keeps you down to {show(solved.value).replace('-', '−')} at most, whatever you do.
+          Their side of it: playing {list(used.map((j) => (used.length === 1 ? COLS[j] : `${COLS[j]} ${percent(y0[j])} of the time`)))} keeps you down to {showShort(solved.value)} at most, whatever you do.
         </DemoCallout>
         <DemoNote>The peak of the blue roof and the highest point of the violet line are always level. That is the minimax theorem. Both sides here are computed with exact fractions.</DemoNote>
       </DemoControls>

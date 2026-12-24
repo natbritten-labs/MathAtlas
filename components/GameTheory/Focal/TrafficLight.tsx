@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { allEquilibria, bestCorrelated, temptation } from '@/lib/game-theory/bimatrix';
 import { toNumber } from '@/lib/game-theory/exact';
-import { correlatedRegion, hull, type Point } from '@/lib/game-theory/regions';
+import { correlatedRegion, hull, inHull, type Point } from '@/lib/game-theory/regions';
 import { Axes, Board, Caption, Key, Panels, PayoffTable, PixelSvg, linear, percent, plain, useTypedGame } from '../shared/Kit';
 import { INK } from '../shared/palette';
 
@@ -42,9 +42,9 @@ export function TrafficLight() {
     const e = bestCorrelated(typed.game);
     const q = CELLS.map(([i, j]) => toNumber(e.p[i][j]));
     const least = Math.min(...q.filter((v) => v > 1e-9));
-    // Whole weights when they come out whole, and a fine scale otherwise.
+    // Whole weights when they come out whole. Otherwise unrounded ones, since rounding can break the light.
     const neat = q.map((v) => v / least);
-    setWeights(neat.every((v) => Math.abs(v - Math.round(v)) < 1e-9 && v <= 20) ? neat.map(Math.round) : q.map((v) => Math.round(20 * v)));
+    setWeights(neat.every((v) => Math.abs(v - Math.round(v)) < 1e-9 && v <= 20) ? neat.map(Math.round) : q.map((v) => 20 * v));
   };
 
   return (
@@ -81,7 +81,7 @@ export function TrafficLight() {
       </Board>
       <DemoControls>
         <div className="grid gap-4 sm:grid-cols-2">
-          {NAMES.map((n, k) => <LabeledSlider key={n} label={`Weight: ${n}`} value={weights[k]} min={0} max={20} onValueChange={(v) => setWeights(weights.map((u, i) => (i === k ? v : u)))} />)}
+          {NAMES.map((n, k) => <LabeledSlider key={n} label={`Weight: ${n}`} value={weights[k]} displayValue={plain(weights[k], 1)} min={0} max={20} onValueChange={(v) => setWeights(weights.map((u, i) => (i === k ? v : u)))} />)}
         </div>
         <div className="flex flex-wrap gap-2">
           <ActionButton primary onClick={solve}>Best light that both obey</ActionButton>
@@ -99,7 +99,7 @@ export function TrafficLight() {
               ? 'Somebody would rather ignore this light. Told what to do, they can work out what the other was probably told, and do better by breaking the rule. So this is not a correlated equilibrium.'
               : now[0] + now[1] > bestNash + 1e-6
                 ? `Both obey, although nobody forces them to, and together they get ${plain(now[0] + now[1])}. No Nash equilibrium, and no public coin toss between Nash equilibria, gives more than ${plain(bestNash)}. The trick is that each hears only their own instruction.`
-                : 'Both obey this light: given what each is told, and what that says about the other’s instruction, doing it is best. A coin tossed in public could do just as well.'}
+                : `Both obey this light: given what each is told, and what that says about the other’s instruction, doing it is best. ${inHull(now, nashHull) ? 'A coin tossed in public between Nash equilibria could give the same averages.' : 'Together, though, they get no more than the best Nash equilibrium gives them.'}`}
         </DemoCallout>
         <DemoNote>Robert Aumann introduced correlated equilibrium in 1974. The green region is found by linear programming, with fractions. It always contains the Nash equilibria.</DemoNote>
       </DemoControls>

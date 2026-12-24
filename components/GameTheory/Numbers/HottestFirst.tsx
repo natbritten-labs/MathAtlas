@@ -24,7 +24,7 @@ export function HottestFirst() {
     const next = [...taken];
     next[i] = 'you';
     let sum = score + list[i].blue;
-    let text = `You settled a switch at ${signed(list[i].blue)}.`;
+    let text = `You settled a card at ${signed(list[i].blue)}.`;
     const rest = list.flatMap((_, k) => (next[k] === null ? [k] : []));
     if (rest.length) {
       const hot = rest.reduce((a, b) => (temperature(list[b]) > temperature(list[a]) ? b : a));
@@ -48,7 +48,7 @@ export function HottestFirst() {
         <Caption>Each card is settled once. If you move there, the score becomes the blue number; if red does, the red one. High totals are good for you. Press a card.</Caption>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {list.map((s, i) => (
-            <button key={i} type="button" disabled={taken[i] !== null} aria-label={`Switch ${i + 1}: ${s.blue} for you, ${s.red} for red`} onClick={() => pick(i)} className="rounded p-2 text-center focus-visible:outline-2 focus-visible:outline-yellow-300" style={{ background: INK.panel, border: `2px solid ${taken[i] === 'you' ? INK.you : taken[i] === 'red' ? INK.bad : INK.faint}` }}>
+            <button key={i} type="button" disabled={taken[i] !== null} aria-label={`Card ${i + 1}: ${s.blue} for you, ${s.red} for red`} onClick={() => pick(i)} className="rounded p-2 text-center focus-visible:outline-2 focus-visible:outline-yellow-300" style={{ background: INK.panel, border: `2px solid ${taken[i] === 'you' ? INK.you : taken[i] === 'red' ? INK.bad : INK.faint}` }}>
               <span className="block font-mono text-lg font-bold"><span style={{ color: taken[i] === 'red' ? INK.faint : INK.you }}>{signed(s.blue)}</span><span style={{ color: INK.dim }}> | </span><span style={{ color: taken[i] === 'you' ? INK.faint : INK.bad }}>{signed(s.red)}</span></span>
               <span className="mt-1 block h-1.5 rounded" style={{ background: INK.other, width: `${Math.min(100, 10 * temperature(s))}%`, opacity: taken[i] ? 0.25 : 1 }} />
               <span className="block text-[11px]" style={{ color: INK.dim }}>temperature {plain(temperature(s))}</span>

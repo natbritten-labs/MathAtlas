@@ -31,7 +31,11 @@ export function SetTheBluffs() {
     return { value: policyValue(KUHN, p), second: exploit(KUHN, p, 1).value + KUHN_VALUE, first: exploit(KUHN, p, 0).value - KUHN_VALUE };
   }, [r]);
   const calm = first < 0.004 && second < 0.004;
-  const why = r.bluff === 0 && r.value > 0
+  const why = r.bluff === 0 && r.value === 0
+    ? 'The first player never opens with a bet, so the second player’s queen is never asked to call.'
+    : calm
+    ? 'The first player bluffs about a third as often as they bet the king, so the queen gains nothing by calling or by folding.'
+    : r.bluff === 0
     ? 'The first player bets only with the king and never bluffs, so a bet gives the hand away and the queen never needs to pay to see it.'
     : r.bluff > r.value / 3 + 3
       ? 'The first player bluffs with the jack more than a third as often as they bet the king, so calling with the queen pays.'

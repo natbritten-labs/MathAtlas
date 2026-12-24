@@ -76,7 +76,7 @@ export function TournamentArena() {
         </div>
         <DemoCallout tone="amber">
           {level.length > 1 ? `${level.length === entrants.length ? 'Everybody here' : level.slice(0, 3).map((s) => byId(s.id).name).join(', ') + (level.length > 3 ? ' and others' : '')} finished level or within a hair.` : `${byId(winner.id).name} wins this field of ${entrants.length}. ${byId(winner.id).rule}`}{' '}
-          {field.includes('alld') && winner.id !== 'alld' ? 'Always Defect never loses a single match, yet it does not win: nobody goes on cooperating with it. ' : ''}
+          {noise === 0 && field.includes('alld') && level.every((s) => s.id !== 'alld') ? 'Always Defect never loses a single match, yet it does not win the tournament: whoever answers back gives it almost nothing. ' : ''}
           {noise > 0 && (pair[0] === 'tft' && pair[1] === 'tft') ? 'Two copies of Tit for Tat turn one slip into a long feud.' : noise === 0 ? 'Add a few slips and see who suffers.' : 'With slips, forgiving strategies recover and strict ones feud.'}
         </DemoCallout>
         <DemoNote>Points: 3 each for cooperating together, 1 each for defecting together, 5 and 0 when one defects on the other. Matches last {ROUNDS} rounds{repeats > 1 ? `, and each pairing is played ${repeats} times because chance is involved` : ''}. Which strategies are entered decides a lot, so no table here shows a best strategy.</DemoNote>

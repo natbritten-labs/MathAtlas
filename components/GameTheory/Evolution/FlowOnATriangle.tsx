@@ -106,7 +106,7 @@ export function FlowOnATriangle() {
         </div>
         <DemoCallout tone={name === 'lizards' ? 'orange' : win > 10 ? 'emerald' : win < 10 ? 'rose' : 'violet'}>
           {name === 'lizards'
-            ? `Male side-blotched lizards come in three throat colours, each with its own way of holding ground or stealing matings. In this measured table every colour does worst when it is common, so the population ${gap < 0.03 ? 'winds in to a balance' : 'is winding in to a balance'}. In the wild the colours still rise and fall in turn over a few years.`
+            ? `Male side-blotched lizards come in three throat colours, each with its own way of holding ground or stealing matings. In this measured table every colour does worse than both of the others when it is common, so the population ${gap < 0.03 ? 'winds in to a balance' : 'is winding in to a balance'}. In the wild the colours still rise and fall in turn over a few years.`
             : win > 10
               ? 'Wins are worth more than losses cost, so mixed populations do well and the path winds in to a third each.'
               : win < 10

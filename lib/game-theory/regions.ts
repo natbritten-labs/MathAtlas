@@ -37,6 +37,20 @@ export function hull(points: readonly Point[]): Point[] {
   return [...half(sorted), ...half([...sorted].reverse())];
 }
 
+/** Whether a point lies in an outline made by `hull`, which may be a single point or a segment. */
+export function inHull(p: Point, shape: readonly Point[], slack = 1e-6): boolean {
+  if (shape.length === 1) return Math.hypot(p[0] - shape[0][0], p[1] - shape[0][1]) <= slack;
+  if (shape.length === 2) {
+    const [a, b] = shape;
+    const long = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    return Math.hypot(p[0] - a[0], p[1] - a[1]) + Math.hypot(p[0] - b[0], p[1] - b[1]) - long <= slack;
+  }
+  return shape.every((a, i) => {
+    const b = shape[(i + 1) % shape.length];
+    return ((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])) / Math.hypot(b[0] - a[0], b[1] - a[1]) >= -slack;
+  });
+}
+
 /** Every pair of average payoffs that some correlated equilibrium gives, as an outline: ask for the best one in ever finer directions. */
 export function correlatedRegion(g: Bimatrix): Point[] {
   const best = (u: number, v: number): Point => {

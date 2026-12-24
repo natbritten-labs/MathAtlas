@@ -81,7 +81,7 @@ export function FindEveryEquilibrium() {
         <DemoCallout tone="amber">
           {families > 0
             ? `Some payoffs tie in a way that lets equilibria slide: there ${families === 1 ? 'is a connected family' : `are ${families} connected families`} of them${singles ? ` and ${plural(singles, 'separate one')}` : ''}. Between joined corners every point is an equilibrium too, so counting them makes no sense.`
-            : `${singles === 1 ? 'Exactly one equilibrium' : `Exactly ${singles} equilibria`}. ${sets.some((s) => s.corners[0].x.filter((v) => !isZero(v)).length > 1) ? 'In a mixed one every strategy in use pays the same against the other player’s mix, which is where the fractions come from.' : 'It needs no mixing.'}`}
+            : `${singles === 1 ? 'Exactly one equilibrium' : `Exactly ${singles} equilibria`}. ${sets.some((s) => [s.corners[0].x, s.corners[0].y].some((mix) => mix.filter((v) => !isZero(v)).length > 1)) ? 'In a mixed one every strategy in use pays the same against the other player’s mix, which is where the fractions come from.' : 'It needs no mixing.'}`}
         </DemoCallout>
         <DemoNote>
           Two methods in exact fractions. The list comes from checking every corner of the two sets of best replies. As a check, the path-following method of Lemke and Howson (1964) was run from all {typed.a.length + typed.a[0].length} of its starting points:{' '}

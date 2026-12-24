@@ -86,7 +86,7 @@ export function PayIntoThePot() {
           <DemoStat value={rounds.length ? plain(total / rounds.length, 1) : '–'} label="your average income a round" />
         </div>
         <DemoCallout tone={punish ? 'violet' : undefined}>
-          Each token you give returns {plain(back)} to you and {plain(m)} to the four of you together, so giving nothing earns you most and giving everything is best for the group.{' '}
+          Each token you give returns {plain(back)} to you and {plain(m)} to the four of you together, so {punish ? 'fines aside, ' : ''}giving nothing earns you most and giving everything is best for the group.{' '}
           {rounds.length < 3
             ? 'Play a few rounds.'
             : average(last) < average(rounds[0]) - 1

@@ -29,7 +29,7 @@ export function ChaseTheBestReply() {
   const resting = a.flatMap((r, x) => r.flatMap((_, y) => (stable(x, y) ? [[x, y]] : [])));
   const seen = trail.slice(0, -1).some(([r, c]) => r === i && c === j);
   const restart = (at: [number, number] = [0, 0]) => setTrail([at]);
-  const go = (to: [number, number]) => setTrail((t) => [...t.slice(-40), to]);
+  const go = (to: [number, number]) => setTrail((t) => [...t, to]);
 
   return (
     <DemoFrame>

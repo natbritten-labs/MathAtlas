@@ -44,7 +44,7 @@ export const STRATEGIES: readonly Strategy[] = [
   remember('wsls', 'Win–Stay, Lose–Shift', 'Repeats its move after a good round and switches after a bad one.', 1, [1, 0, 0, 1]),
   remember('allc', 'Always Cooperate', 'Cooperates whatever happens.', 1, [1, 1, 1, 1]),
   remember('alld', 'Always Defect', 'Defects whatever happens.', 0, [0, 0, 0, 0]),
-  remember('grim', 'Grim Trigger', 'Cooperates until the first defection by either side, then never again.', 1, [1, 0, 0, 0]),
+  remember('grim', 'Grim Trigger', 'Stops cooperating after the first defection by either side. Only slips can start it again.', 1, [1, 0, 0, 0]),
   { id: 'tf2t', name: 'Tit for Two Tats', rule: 'Defects only after two defections in a row.', play: (_, t) => (t.length >= 2 && !last(t) && !last(t, 2) ? 0 : 1) },
   { id: 'ttft', name: 'Two Tits for Tat', rule: 'Answers each defection with two of its own.', play: (_, t) => (last(t) && last(t, 2) ? 1 : 0) },
   remember('stft', 'Suspicious Tit for Tat', 'Copies, but opens with a defection.', 0, [1, 0, 1, 0]),

@@ -81,9 +81,9 @@ export function DesignAStrategy() {
             : flat
               ? 'The dots stand on an upright line: your own score barely depends on them.'
               : straight
-                ? `The dots fall on a line. Your strategy ties the two scores together, and the other player can only slide along it. For each extra point they earn, you gain ${plain(cx / cy)}.`
+                ? `The dots fall on a line. Your strategy ties the two scores together, and the other player can only slide along it. For each extra point they earn, you ${cx * cy > 0 ? 'gain' : 'lose'} ${plain(Math.abs(cx / cy))}.`
                 : 'The dots spread over an area. The result depends on who you meet, and you have not pinned anything down.'}{' '}
-          {straight && !fixesThem && cx / cy > 1.2 && Math.abs(my - 1) > 0.02 && ahead > n * 0.95 ? `That is extortion: the way for them to do better is to let you do better still. But look at your average, ${plain(mx)}. Beating each opponent is not the same as earning a lot.` : ''}
+          {straight && !fixesThem && cx / cy > 1.2 && Math.abs(my - 1) > 0.02 && ahead > n * 0.95 ? `That is extortion: the way for them to do better is to let you do better still. But look at your average, ${plain(mx)}. Finishing ahead of an opponent is not the same as earning a lot.` : ''}
         </DemoCallout>
         <DemoNote>Sliders give your chance of cooperating next. Each dot is an exact average over an endless match, from a four-state Markov chain, not a simulation. William Press and Freeman Dyson described strategies that force a straight line in 2012. Whole percentages make the line very slightly thick.</DemoNote>
       </DemoControls>

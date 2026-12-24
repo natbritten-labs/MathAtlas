@@ -14,7 +14,7 @@ const GAMES = {
 } as const;
 type Name = keyof typeof GAMES;
 const RUNS = 4000;
-interface Tally { runs: number; won: number; unfinished: number; shown: number[][] }
+interface Tally { runs: number; won: number; unfinished: number; shown: { path: number[]; won: boolean }[] }
 
 /** One newcomer in a small population: the exact chance of taking over, beside simulated histories. */
 export function LuckInSmallGroups() {
@@ -33,9 +33,9 @@ export function LuckInSmallGroups() {
     if (r.won) t.won++;
     if (r.won === null) t.unfinished++;
     // Keep a few losers and every early winner for the picture.
-    if (t.shown.length < 24 || (r.won && t.shown.filter((s) => s[s.length - 1] === n).length < 4 && t.shown.length < 40)) t.shown.push(r.path.slice(0, 400));
+    if (t.shown.length < 24 || (r.won && t.shown.filter((s) => s.won).length < 4 && t.shown.length < 40)) t.shown.push({ path: r.path.slice(0, 400), won: r.won === true });
   }, (t) => t.runs >= RUNS);
-  const longest = Math.max(12, ...tally.shown.map((s) => s.length));
+  const longest = Math.max(12, ...tally.shown.map((s) => s.path.length));
   const spread = Math.sqrt(Math.max(exact * (1 - exact), 1e-9) / Math.max(1, tally.runs));
 
   return (
@@ -49,7 +49,7 @@ export function LuckInSmallGroups() {
             return (
               <>
                 <Axes box={box} x={x} y={y} xTicks={[0, Math.round((longest - 1) / 2), longest - 1]} yTicks={[0, n / 2, n]} xLabel="changes in the population" yLabel="how many are of the new kind" formatY={(v) => plain(v, 1)} />
-                {tally.shown.map((s, i) => { const won = s[s.length - 1] === n; return <path key={i} d={pathThrough(s.map((v, k) => [x(k), y(v)]))} fill="none" stroke={won ? INK.good : INK.bad} strokeWidth={won ? 2.5 : 1.2} opacity={won ? 0.95 : 0.55} />; })}
+                {tally.shown.map(({ path, won }, i) => <path key={i} d={pathThrough(path.map((v, k) => [x(k), y(v)]))} fill="none" stroke={won ? INK.good : INK.bad} strokeWidth={won ? 2.5 : 1.2} opacity={won ? 0.95 : 0.55} />)}
               </>
             );
           }}
@@ -68,7 +68,7 @@ export function LuckInSmallGroups() {
           <DemoStat value={percent(1 / n)} label="if payoffs did not matter at all" />
         </div>
         <DemoCallout tone={exact > 1 / n + 1e-9 ? 'emerald' : exact < 1 / n - 1e-9 ? 'rose' : undefined}>
-          One newcomer: {who}. {strength === 0 ? `Payoffs do not matter here, so everybody alive now has the same chance, 1 in ${n}, of being the ancestor of all.` : exact > 1 / n ? `Selection helps it, since ${percent(exact)} beats 1 in ${n}. It still usually dies out, because luck rules while it is rare.` : `Selection works against it, since ${percent(exact)} is below 1 in ${n}. ${name === 'stag' ? 'Yet it can happen, and if it does the new custom holds itself up. In an endless population a single stag hunter would have no chance.' : 'Yet in a small population even a worse kind can win by luck.'}`}
+          One newcomer: {who}. {strength === 0 ? `Payoffs do not matter here, so everybody alive now has the same chance, 1 in ${n}, of being the ancestor of all.` : exact > 1 / n ? `Selection helps it, since ${percent(exact)} beats 1 in ${n}.${exact < 0.5 ? ' It still usually dies out, because luck rules while it is rare.' : ''}` : `Selection works against it, since ${percent(exact)} is below 1 in ${n}. ${name === 'stag' ? 'Yet it can happen, and if it does the new custom holds itself up. In an endless population a single stag hunter would have no chance.' : 'Yet in a small population even a worse kind can win by luck.'}`}
         </DemoCallout>
         <DemoNote>The Moran process: one member breeds, in proportion to e to the power of strength times payoff, and its offspring replaces a random member. Steps in which nothing changes are not drawn. With {tally.runs.toLocaleString('en-US')} histories the simulated share should be within about {percent(2 * spread)} of the exact one.{tally.unfinished > 0 ? ` ${plural(tally.unfinished, 'history', 'histories')} had not ended after 20,000 changes and count as not taking over.` : ''}</DemoNote>
       </DemoControls>

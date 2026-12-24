@@ -21,7 +21,9 @@ export function ThreeWayMix() {
   const pays = a.map((row) => row.reduce((t, v, j) => t + v * mix[j], 0));
   const top = Math.max(...pays);
   const best = pays.flatMap((v, i) => (v > top - 0.02 ? [i] : []));
-  const near = Math.max(...mix.map((v, i) => Math.abs(v - even[i]))) < 0.012;
+  const spread = Math.max(...pays.map(Math.abs));
+  const near = spread < 0.02;
+  const exact = spread < 1e-9;
   const most = even.indexOf(Math.max(...even));
   const richest = wins.indexOf(Math.max(...wins));
   const oneRichest = wins.filter((v) => v === Math.max(...wins)).length === 1;
@@ -75,11 +77,11 @@ export function ThreeWayMix() {
         </div>
         <ActionButton onClick={() => setMix(even)}>Move the ring to the yellow dot</ActionButton>
         <div className="grid grid-cols-2 gap-3">
-          <DemoStat value={near ? '0' : signed(top)} label="the most you can win against this mix" tone={near ? 'amber' : 'emerald'} />
+          <DemoStat value={signed(top)} label="the most you can win against this mix" tone={near ? 'amber' : 'emerald'} />
           <DemoStat value={near ? 'any' : list(best.map((i) => NAMES[i]), 'or')} label="your best reply" />
         </div>
         <DemoCallout tone={near ? 'amber' : undefined}>
-          {near ? 'All three colours meet here. Every reply earns the same, so there is nothing for you to exploit. ' : `Away from the yellow dot somebody can profit: here ${list(best.map((i) => NAMES[i]), 'or')} wins ${signed(top)} a round on average. `}
+          {exact ? 'All three colours meet here. Every reply earns the same, so there is nothing for you to exploit. ' : near ? 'Practically at the yellow dot: the three replies earn almost the same, so there is next to nothing for you to exploit. ' : `Away from the yellow dot somebody can profit: here ${list(best.map((i) => NAMES[i]), 'or')} wins ${signed(top)} a round on average. `}
           {oneRichest
             ? `Winning with ${NAMES[richest]} pays most, yet the safe mix leans on ${NAMES[most]}, which beats ${NAMES[(most + 2) % 3]}. Everyone is tempted by ${NAMES[richest]}, so the mix has to guard against it.`
             : 'Give one winning move more points than the others and watch which part of the safe mix grows.'}

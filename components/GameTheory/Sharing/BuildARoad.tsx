@@ -47,7 +47,7 @@ export function BuildARoad() {
                   const mid = [p[0] + (q[0] - p[0]) * 0.5, p[1] + (q[1] - p[1]) * 0.5];
                   // Labels sit outside the diamond, and beside the shortcut.
                   const up = k === 0 || k === 1 ? -1 : 1;
-                  const place = k === 4 ? [mid[0] + 10, mid[1] - 4] : [mid[0] + (k % 2 === 0 ? -8 : 8), mid[1] + up * (Math.abs(q[0] - p[0]) > 200 ? 28 : 14) + (up > 0 ? 8 : -8)];
+                  const place = k === 4 ? [mid[0] + 18, mid[1] - 4] : [mid[0] + (k % 2 === 0 ? -8 : 8), mid[1] + up * (Math.abs(q[0] - p[0]) > 200 ? 28 : 14) + (up > 0 ? 8 : -8)];
                   const anchor = k === 4 ? 'start' : k % 2 === 0 ? 'end' : 'start';
                   const formula = `${r.fixed || !r.slope ? plain(r.fixed) : ''}${r.slope ? `${r.fixed ? ' + ' : ''}${plain(r.slope)} × share` : ''}`;
                   return (
@@ -92,7 +92,7 @@ export function BuildARoad() {
             : harm < -0.05
               ? `Here the shortcut does what roads are supposed to do and saves ${plain(-harm, 1)} minutes.`
               : 'With these roads the shortcut makes no difference to the average trip when drivers choose.'}{' '}
-          {aim === 'best' ? 'The planner’s picture is the lowest possible average. Some drivers in it could save time by switching, so it would not last without a toll or a rule.' : ''}
+          {aim !== 'best' ? '' : selfish.average - best.average > 0.05 ? 'The planner’s picture is the lowest possible average. Some drivers in it could save time by switching, so it would not last without a toll or a rule.' : 'Here the planner can do no better than the drivers do by themselves.'}
         </DemoCallout>
         <DemoNote>Dietrich Braess described the paradox in 1968. Drivers are treated as a smooth flow, and the page moves traffic between routes until none in use is slower than another. With travel times that are straight lines like these, the price of anarchy can never exceed 4/3 on any network (Roughgarden and Tardos, 2002).</DemoNote>
       </DemoControls>
