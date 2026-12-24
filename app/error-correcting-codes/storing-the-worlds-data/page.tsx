@@ -79,7 +79,7 @@ export default function StoringTheWorldsDataPage() {
         ]}
       >
         <Link href="/error-correcting-codes/reed-solomon" className={LINK}>Reed–Solomon Codes</Link> for the algebra, and <ModuleLink href="/how-computers-work">How Computers Work</ModuleLink> for what is written on the disks.
-        {' '}Drive figures: <a href="https://www.backblaze.com/blog/backblaze-drive-stats-for-q3-2026/" className={LINK}>Backblaze Drive Stats for Q3 2026</a>.
+        {' '}Drive figures: <a href="https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data" className={LINK}>Backblaze Hard Drive Test Data</a>, Q3 2026.
       </Closing>
     </CodesPageLayout>
   );

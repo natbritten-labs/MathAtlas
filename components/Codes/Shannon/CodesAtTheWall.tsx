@@ -25,7 +25,7 @@ export function CodesAtTheWall() {
       <Board>
         <PixelSvg height={340} label={`Data share against noise. ${mine.name} carries ${percent(mine.rate)} data and bears ${percent(mine.p)} flips; the limit for that rate is ${percent(limit)}.`}>
           {(w, h) => {
-            const box = { left: 44, right: w - 12, top: 12, bottom: h - 36 };
+            const box = { left: 44, right: w - 12, top: 26, bottom: h - 36 };
             const x = linear(0, WIDEST, box.left, box.right);
             const y = linear(0, 1, box.bottom, box.top);
             const wall = Array.from({ length: 121 }, (_, i) => (WIDEST * (i / 120) ** 2)).map((p) => [x(p), y(bscCapacity(p))] as const);

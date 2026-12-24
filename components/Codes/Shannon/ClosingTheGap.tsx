@@ -21,7 +21,7 @@ export function ClosingTheGap() {
       <Board>
         <PixelSvg height={340} label={`Bandwidth efficiency against energy. ${mine.name} needs ${mine.db.toFixed(1)} dB and is ${gap.toFixed(1)} dB from the limit.`}>
           {(w, h) => {
-            const box = { left: 40, right: w - 12, top: 12, bottom: h - 36 };
+            const box = { left: 40, right: w - 12, top: 26, bottom: h - 36 };
             const x = linear(-2, 11, box.left, box.right);
             const y = linear(0, 2.4, box.bottom, box.top);
             const wall = Array.from({ length: 81 }, (_, i) => (2.4 * i) / 80).map((e) => [x(shannonEbN0(e)), y(e)] as const);

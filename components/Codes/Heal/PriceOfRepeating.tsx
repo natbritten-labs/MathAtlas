@@ -43,7 +43,7 @@ export function PriceOfRepeating() {
       <Board boardRef={board}>
         <PixelSvg height={300} label={`Error left after decoding against the share of the line that carries data. ${copies} copies leave ${percent(mine)}.`}>
           {(w, h) => {
-            const box = { left: 44, right: w - 14, top: 14, bottom: h - 36 };
+            const box = { left: 44, right: w - 14, top: 26, bottom: h - 36 };
             const x = linear(0, 1, box.left, box.right);
             const y = linear(-DECADES, 0, box.bottom, box.top);
             return (

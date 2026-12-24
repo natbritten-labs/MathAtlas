@@ -33,7 +33,7 @@ export function RepairBill() {
         <Caption>Each dot is a way to store twelve disks’ worth of data. Lower and nearer the start is cheaper.</Caption>
         <PixelSvg height={270} label={all.map((s) => `${s.short}: ${s.space.toFixed(2)} times the space, reads ${s.reads}`).join('. ')}>
           {(w, h) => {
-            const box = { left: 34, right: w - 14, top: 12, bottom: h - 36 };
+            const box = { left: 34, right: w - 14, top: 26, bottom: h - 36 };
             const x = linear(1, 3.2, box.left, box.right);
             const y = linear(0, 14, box.bottom, box.top);
             return (

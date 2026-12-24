@@ -33,7 +33,7 @@ export function RateChart({ series, x: [x0, x1], xTicks, xLabel, yLabel, decades
   return (
     <PixelSvg height={height} label={label}>
       {(w, h) => {
-        const box = { left: 44, right: w - 12, top: 12, bottom: h - 36 };
+        const box = { left: 44, right: w - 12, top: 26, bottom: h - 36 };
         const x = linear(x0, x1, box.left, box.right);
         const ly = linear(-decades, 0, box.bottom, box.top);
         const y = (v: number) => ly(Math.max(-decades, Math.log10(Math.max(v, 1e-300))));

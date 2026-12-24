@@ -43,7 +43,7 @@ export function RandomBooks() {
       <Board boardRef={board}>
         <PixelSvg height={280} label={`Chance of losing a word for random codebooks of growing length. At length 24 it is ${last.errors ? percent(last.rate) : `under ${percent(last.high)}`}.`}>
           {(w, h) => {
-            const box = { left: 44, right: w - 12, top: 12, bottom: h - 36 };
+            const box = { left: 44, right: w - 12, top: 26, bottom: h - 36 };
             const x = linear(2, 26, box.left, box.right);
             const y = linear(0, 1, box.bottom, box.top);
             return (

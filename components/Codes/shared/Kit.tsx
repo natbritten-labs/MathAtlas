@@ -1,9 +1,20 @@
 'use client';
 
 import React from 'react';
+import { Axes as PlainAxes } from '@/components/CollatzConjecture/shared/chart';
 import { INK } from './palette';
 
-export { Axes, PixelSvg, WRAP_STAT, linear, pathThrough, superscript, useLoop, useWidth } from '@/components/CollatzConjecture/shared/chart';
+export { PixelSvg, WRAP_STAT, linear, pathThrough, superscript, useLoop, useWidth } from '@/components/CollatzConjecture/shared/chart';
+
+/** The shared axes, with the name of the vertical axis above the plot, where no curve can cross it. Leave 26 pixels at the top. */
+export function Axes({ yLabel, ...rest }: React.ComponentProps<typeof PlainAxes>) {
+  return (
+    <>
+      <PlainAxes {...rest} />
+      {yLabel && <text x={rest.box.left} y={rest.box.top - 10} fontSize={12} fill={INK.text}>{yLabel}</text>}
+    </>
+  );
+}
 
 /** The dark drawing surface at the top of a demo. */
 export function Board({ children, className = '', boardRef }: { children: React.ReactNode; className?: string; boardRef?: React.Ref<HTMLDivElement> }) {
