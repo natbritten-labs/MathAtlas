@@ -27,7 +27,7 @@ import { LANE_INK, LessonLink, PANEL_STYLE, SourceLink, StatusGlyph, StatusTag, 
 
 const AXIS_START = 1954;
 const AXIS_END = 2028;
-const ROW = 30;
+const ROW = 40;
 const TOP = 10;
 const AXIS_HEIGHT = 24;
 const STRIP_HEIGHT = TOP + LANES.length * ROW + AXIS_HEIGHT;
@@ -112,7 +112,7 @@ export function FiftyYears() {
       return { entry, lane, nth, key };
     }).map(({ entry, lane, nth, key }) => {
       const n = seen.get(key)!;
-      return { entry, lane, offset: n === 1 ? 0 : (nth - (n - 1) / 2) * (n === 2 ? 16 : 20 / (n - 1)) };
+      return { entry, lane, offset: n === 1 ? 0 : (nth - (n - 1) / 2) * (n === 2 ? 16 : 26 / (n - 1)) };
     });
   }, [entries, lanes]);
 
@@ -367,7 +367,7 @@ export function FiftyYears() {
           {STATUSES.filter((s) => TIMELINE.some((e) => e.status === s)).map((s, i) => (
             <span key={s} className="whitespace-nowrap">
               {i > 0 && ' · '}
-              <StatusGlyph status={s} size={12} /> {STATUS_LABEL[s].toLowerCase()}
+              <StatusGlyph status={s} size={12} /> {STATUS_LABEL[s].replace(/^(?!Lean)./, (c) => c.toLowerCase())}
             </span>
           ))}
           . A result is placed at the year it was announced. This is a selection of {TIMELINE.length} entries from thousands of papers,

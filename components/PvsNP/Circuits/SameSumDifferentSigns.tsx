@@ -126,7 +126,7 @@ export function SameSumDifferentSigns() {
 
   const chartRef = useCanvas(
     (ctx, width, height) => {
-      const plot = makePlot(width, height, [2, MAX_N], [0, top], { left: 46, right: 14, top: 26, bottom: 32 });
+      const plot = makePlot(width, height, [2, MAX_N], [0, top], { left: 46, right: 14, top: 26, bottom: 38 });
       drawAxes(ctx, plot, [5, 10, 15, 20, 25, 30, 35, 40], [0, 10, 20, 30, 40], { fmtY: (v) => powerOfTen(v), xLabel: 'n' });
       label(ctx, 'operations', 6, 12, INK.dim);
       const curve = (f: (k: number) => number, colour: string) => {
@@ -148,7 +148,7 @@ export function SameSumDifferentSigns() {
       curve(eliminationOperations, INK.easy);
       label(ctx, 'all n! products', plot.x(27), plot.y(Math.log10(expansionOperations(27))) - 14, INK.dim, 'right');
       label(ctx, 'permanent, Ryser', plot.x(39), plot.y(Math.log10(ryserOperations(39))) - 14, INK.hard, 'right');
-      label(ctx, 'determinant, elimination', plot.x(39), plot.y(Math.log10(eliminationOperations(39))) - 12, INK.easy, 'right');
+      label(ctx, plot.x(39) < 420 ? 'determinant' : 'determinant, elimination', plot.x(39), plot.y(Math.log10(eliminationOperations(39))) - 12, INK.easy, 'right');
     },
     [n]
   );

@@ -34,9 +34,9 @@ export const WEB_NODES: WebNode[] = [
     lines: ['SETH'],
     name: 'Strong Exponential Time Hypothesis',
     statement:
-      'For every ε > 0 there is a k such that k-SAT on n variables cannot be solved in time O(2^{(1−ε)n}). The savings of the best k-SAT algorithms shrink to nothing as k grows.',
-    best: 'k-SAT in about 2^{(1−c/k)n} (PPSZ and relatives)',
-    lower: 'conjectured: no 2^{(1−ε)n} algorithm for all k',
+      'For every ε > 0 there is a k such that k-SAT on n variables cannot be solved in time O(2^{(1−ε)n}). The savings of the older k-SAT algorithms shrink to nothing as k grows, which made it plausible.',
+    best: '2^{o(n)} for every fixed k, by Lean proofs of October 2026, not yet refereed; before that, about 2^{(1−c/k)n} (PPSZ and relatives)',
+    lower: 'refuted: it said that no 2^{(1−ε)n} algorithm works for all k',
     reference: 'Impagliazzo & Paturi (1999); Impagliazzo, Paturi & Zane (sparsification)',
     x: 250,
     y: 60,
