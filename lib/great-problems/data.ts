@@ -521,19 +521,19 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     id: 'chromatic-number-of-the-plane',
     name: 'Chromatic number of the plane',
     field: 'computing',
-    question: 'How many colours do you need to paint the plane so that no two points one unit apart match?',
+    question: 'How many colors do you need to paint the plane so that no two points one unit apart match?',
     status: 'open',
     verdict: 'Not settled: six or seven, if a Lean proof holds up',
     detail:
-      'Seven colours are enough, and Aubrey de Grey showed in 2018 that four are not. OpenAI’s Lean proof says that five are not enough either. MathVet, an independent reviewer, has re-run it and judged that it proves what is claimed.',
+      'Seven colors are enough, and Aubrey de Grey showed in 2018 that four are not. OpenAI’s Lean proof says that five are not enough either. MathVet, an independent reviewer, has re-run it and judged that it proves what is claimed.',
     parts: [
-      { label: 'Seven colours are enough', status: 'proved' },
-      { label: 'Four colours are not enough', status: 'proved' },
-      { label: 'Five colours are not enough', status: 'lean' },
+      { label: 'Seven colors are enough', status: 'proved' },
+      { label: 'Four colors are not enough', status: 'proved' },
+      { label: 'Five colors are not enough', status: 'lean' },
       { label: 'Six or seven', status: 'open' },
     ],
     posed: { year: 1950, note: 'Edward Nelson, 1950' },
-    lastChange: { date: '2026-10-06', what: 'Lean proof that five colours are not enough released' },
+    lastChange: { date: '2026-10-06', what: 'Lean proof that five colors are not enough released' },
     lastChecked: '2026-12-24',
     read: { moduleId: 'coloring-the-plane', slug: 'where-it-stands' },
     sources: [
@@ -740,7 +740,7 @@ export const TIMELINE: readonly TimelineEvent[] = [
   {
     date: '2026-10-06',
     problems: ['unique-games-conjecture', 'chromatic-number-of-the-plane'],
-    text: 'OpenAI releases Lean proofs of the unique games conjecture and that five colours are not enough for the plane.',
+    text: 'OpenAI releases Lean proofs of the unique games conjecture and that five colors are not enough for the plane.',
     source: OPENAI_HISTORY,
   },
   {
@@ -785,7 +785,7 @@ export const TIMELINE: readonly TimelineEvent[] = [
   {
     date: '2018-04',
     problems: ['chromatic-number-of-the-plane'],
-    text: 'Aubrey de Grey shows that four colours are not enough for the plane.',
+    text: 'Aubrey de Grey shows that four colors are not enough for the plane.',
     source: { label: 'Paper', url: 'https://arxiv.org/abs/1804.02385' },
   },
   {
