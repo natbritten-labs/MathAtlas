@@ -77,8 +77,8 @@ void main() {
   float phase = atan(im, w.r) / 6.28318530718;
   vec3 hue = u_mode == 0 ? texture(u_wheel, vec2(fract(phase + 1.0), 0.5)).rgb : vec3(0.95, 0.97, 1.0);
   vec3 ground = vec3(0.039, 0.039, 0.102);
-  if (s.r > 0.0) ground += vec3(0.42, 0.26, 0.10) * min(1.0, 0.25 + s.r);
-  if (s.r < 0.0) ground += vec3(0.06, 0.24, 0.40) * min(1.0, 0.25 - s.r);
+  if (s.r > 0.0) ground += vec3(0.42, 0.26, 0.10) * min(1.0, 0.45 + 1.2 * s.r);
+  if (s.r < 0.0) ground += vec3(0.06, 0.24, 0.40) * min(1.0, 0.45 - 1.2 * s.r);
   vec3 c = mix(ground, hue, b);
   if (s.g > 0.5) c = vec3(0.58, 0.64, 0.72);
   o = vec4(c, 1.0);

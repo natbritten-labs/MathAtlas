@@ -88,6 +88,7 @@ const SISTER_MODULES: Partial<Record<ModuleId, Exclude<AtlasId, 'math'>>> = {
   'loop-quantum-gravity': 'physics',
   'particle-physics': 'physics',
   'quantum-field-theory': 'physics',
+  'quantum-mechanics': 'physics',
   relativity: 'physics',
   'string-theory': 'physics',
   thermodynamics: 'physics',

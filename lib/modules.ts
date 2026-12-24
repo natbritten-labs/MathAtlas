@@ -100,6 +100,7 @@ import { THEORY_OF_COMPUTATION_PAGES } from './theory-of-computation-config';
 import { HOW_COMPUTERS_WORK_PAGES } from './how-computers-work-config';
 import { WAVES_AND_OPTICS_PAGES } from './waves-and-optics-config';
 import { BLACK_HOLES_PAGES } from './black-holes-config';
+import { QUANTUM_MECHANICS_PAGES } from './quantum-mechanics-config';
 
 /**
  * The math module registry: the single source of truth for which modules
@@ -403,6 +404,25 @@ export const MATH_MODULES = [
       'Bifurcation diagram explorer',
     ],
     pages: FRACTALS_PAGES,
+  },
+  {
+    id: 'quantum-mechanics',
+    title: 'Quantum Mechanics',
+    description: 'What an electron does between one look and the next, and how that builds atoms, colours, the periodic table and solids \u2014 waves, uncertainty, tunnelling, measurement, spin, hydrogen, bonds, bands and the classical world',
+    longDescription:
+      'Everything on screen is computed from the Schr\u00f6dinger equation as you watch. Paint walls and wells and send an electron through them, draw a well and find its energy levels, turn hydrogen\u2019s orbitals in your hand and slice them open. '
+      + 'Solve every atom up to krypton and compare it with measurements, bind two protons with one electron, and line up wells until their levels become the bands of a solid. '
+      + 'Real spectra, half-lives and ionisation energies sit beside the calculations.',
+    accentColor: 'emerald',
+    features: [
+      'A live two-dimensional Schr\u00f6dinger solver you paint on, running on the graphics card where there is one',
+      'Energy levels and time evolution for any potential you draw',
+      'Exact hydrogen orbitals as clouds you can turn, slice and set in motion, with wavelengths checked against NIST',
+      'Self-consistent atoms from hydrogen to krypton, compared with measured ionisation energies',
+      'Alpha decay, molecular vibrations, tunnelling microscopes and neutron interferometers with real data',
+      'Decoherence computed for small systems, and the interpretations described side by side',
+    ],
+    pages: QUANTUM_MECHANICS_PAGES,
   },
   {
     id: 'fluids',

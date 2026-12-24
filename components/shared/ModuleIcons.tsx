@@ -3201,6 +3201,18 @@ export function BlackHolesIcon({ className = '', size = 32 }: IconProps) {
   );
 }
 
+export function QuantumMechanicsIcon({ className = '', size = 32 }: IconProps) {
+  // A wave held in a well: the second level, with its cloud of probability.
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <path d="M 5 17 C 8 5 13 5 16 17 C 19 29 24 29 27 17 Z" className="fill-emerald-500/25" />
+      <path d="M 2.5 5 H 5 V 28 H 27 V 5 H 29.5" className="stroke-amber-500 dark:stroke-amber-300" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M 5 17 C 8 5 13 5 16 17 C 19 29 24 29 27 17" className="stroke-emerald-600 dark:stroke-emerald-300" strokeWidth="2.2" strokeLinecap="round" />
+      <line x1="7" y1="17" x2="25" y2="17" className="stroke-emerald-500/50" strokeWidth="1" strokeDasharray="1.5 2" />
+    </svg>
+  );
+}
+
 export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Element> = {
   'group-theory': GroupTheoryIcon,
   'galois-theory': GaloisTheoryIcon,
@@ -3272,6 +3284,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'thermodynamics': ThermoIcon,
   'waves-and-optics': WavesAndOpticsIcon,
   'black-holes': BlackHolesIcon,
+  'quantum-mechanics': QuantumMechanicsIcon,
   'geometry': GeometryIcon,
   'yang-mills': YangMillsIcon,
   'hodge-conjecture': HodgeIcon,
