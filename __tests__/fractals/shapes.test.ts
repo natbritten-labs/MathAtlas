@@ -58,6 +58,15 @@ describe('iterated function systems', () => {
       last = now;
     }
   });
+  it.each(['gasket', 'carpet', 'koch', 'pentagon'])('carries a single speck to the whole of %s', (id) => {
+    const maps = preset(id);
+    const n = 243;
+    let cells = new Uint8Array(n * n);
+    cells[150 * n + 170] = 1;
+    for (let k = 0; k < 8; k++) cells = hutchinsonStep(cells, n, maps) as Uint8Array<ArrayBuffer>;
+    const got = [...cells].flatMap((v, k) => (v ? [((k % n) + 0.5) / n, (Math.floor(k / n) + 0.5) / n] : []));
+    expect(hausdorffDistance(got, attractorPoints(maps, 0.012, 6000).points)).toBeLessThan(0.03);
+  });
   it('joins the four pieces of the Koch curve end to end', () => {
     const maps = preset('koch');
     const ends = maps.map((m) => [applyMap(m, [0, 0.35]), applyMap(m, [1, 0.35])]);

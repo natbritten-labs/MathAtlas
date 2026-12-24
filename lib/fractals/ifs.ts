@@ -125,20 +125,20 @@ export function attractorPoints(maps: readonly Affine[], size: number, limit = 6
   }
 }
 
-/** Hutchinson's step on a picture of n × n cells over the unit square: the union of its images. */
+/**
+ * Hutchinson's step on a picture of n × n cells over the unit square: the union of its images. Every
+ * occupied cell is sent forwards, so that a speck smaller than a cell is kept and never lost. For
+ * maps that shrink to 0.7 or less this leaves no gaps in a solid patch.
+ */
 export function hutchinsonStep(cells: Uint8Array, n: number, maps: readonly Affine[]): Uint8Array {
   const out = new Uint8Array(n * n);
-  for (const m of maps) {
-    // Run the map backwards from each cell, so that no gaps appear.
-    const det = m.a * m.d - m.b * m.c;
-    if (Math.abs(det) < 1e-12) continue;
-    for (let j = 0; j < n; j++) {
-      for (let i = 0; i < n; i++) {
-        const x = (i + 0.5) / n - m.e;
-        const y = (j + 0.5) / n - m.f;
-        const u = Math.floor(((m.d * x - m.b * y) / det) * n);
-        const v = Math.floor(((-m.c * x + m.a * y) / det) * n);
-        if (u >= 0 && v >= 0 && u < n && v < n && cells[v * n + u]) out[j * n + i] = 1;
+  for (let j = 0; j < n; j++) {
+    for (let i = 0; i < n; i++) {
+      if (!cells[j * n + i]) continue;
+      for (const m of maps) {
+        const [x, y] = applyMap(m, [(i + 0.5) / n, (j + 0.5) / n]);
+        const [u, v] = [Math.floor(x * n), Math.floor(y * n)];
+        if (u >= 0 && v >= 0 && u < n && v < n) out[v * n + u] = 1;
       }
     }
   }
