@@ -23,7 +23,7 @@ import { Key, Legend } from '../shared/ui';
 import { SourceLink, STATUS_COLOUR, StatusBadge } from './shared';
 
 /**
- * The (dimension n, codimension p) grid with a date slider from 1924 to 28 November 2026: cells turn
+ * The (dimension n, codimension p) grid with a date slider from 1924 to `AS_OF`: cells turn
  * known as Lefschetz and hard Lefschetz arrive, dots mark special families as they are proved or
  * claimed (and vanish when a claim is withdrawn), and the list beneath gives each family’s status with
  * a card of the precise claim, dates and sources. All of it is read from `lib/hodge/status.ts`.
@@ -50,6 +50,7 @@ function stopLabel(date: string): string {
 
 const SHORT: Record<CaseStatus, string> = {
   proved: 'proved',
+  checked: 'checked',
   preprint: 'preprint',
   'claimed-unverified': 'claimed',
   withdrawn: 'withdrawn',
@@ -154,7 +155,7 @@ export function WhatIsKnown() {
   const all = useMemo(() => casesAt(date), [date]);
   const shown = useMemo(() => casesAt(date, statuses), [date, statuses]);
   const counts = useMemo(() => {
-    const c: Record<CaseStatus, number> = { proved: 0, preprint: 0, 'claimed-unverified': 0, withdrawn: 0 };
+    const c: Record<CaseStatus, number> = { proved: 0, checked: 0, preprint: 0, 'claimed-unverified': 0, withdrawn: 0 };
     for (const x of all) c[x.status]++;
     return c;
   }, [all]);
@@ -263,7 +264,7 @@ export function WhatIsKnown() {
             setIndex(Math.round(v));
           }}
           displayValue={stopLabel(date)}
-          aria-label="Date, from 1924 to 28 November 2026"
+          aria-label={`Date, from 1924 to ${formatDate(AS_OF)}`}
         />
         <div className="flex flex-wrap items-center gap-2">
           <ActionButton primary size="sm" onClick={play}>
@@ -306,9 +307,10 @@ export function WhatIsKnown() {
                 ? `On this date, special families reach it: ${reaching.map((x) => `${x.case.name.toLowerCase()} (${SHORT[x.status]})`).join('; ')}.`
                 : 'On this date no family in the list reaches it.'}
         </DemoCallout>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <DemoStat value={stated ? 'open in general' : 'not yet stated'} label="the Hodge conjecture on this date" tone="amber" />
           <DemoStat value={String(counts.proved)} label="special families proved" tone="fuchsia" />
+          <DemoStat value={String(counts.checked)} label="checked independently, not yet refereed" tone="emerald" />
           <DemoStat value={String(counts.preprint)} label="preprints, not yet refereed" tone="cyan" />
           <DemoStat value={String(counts['claimed-unverified'])} label="claimed, not independently verified" tone="orange" />
           <DemoStat value={String(counts.withdrawn)} label="withdrawn" />

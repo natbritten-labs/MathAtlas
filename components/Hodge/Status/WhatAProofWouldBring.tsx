@@ -4,14 +4,14 @@ import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
 import { jInvariant } from '@/lib/beautiful-varieties/weierstrass';
 import { cmDiscriminant, exactHomRank, neronSeveriRank, quadraticToComplex } from '@/lib/hodge/lattice';
-import { CLASS_NUMBER_ONE, MAP_EDGES, MAP_NODES, relativeError, type MapNode } from '@/lib/hodge/status';
+import { AS_OF, CLASS_NUMBER_ONE, MAP_EDGES, MAP_NODES, formatDate, relativeError, type MapNode } from '@/lib/hodge/status';
 import { INK } from '../shared/canvas';
 import { Key, Legend } from '../shared/ui';
 import { STATUS_COLOUR, StatusBadge } from './shared';
 
 /**
  * Two views. The map: the Hodge conjecture with its consequences and relatives (the standard
- * conjectures, motives, absolute Hodge classes, Hodge loci, the Tate conjecture, the CM claim), each
+ * conjectures, motives, absolute Hodge classes, Hodge loci, the Tate conjecture, the CM case), each
  * node with its status, each edge saying how the two are related. The counterexample view: Voisin’s
  * suggested route, a Hodge locus not defined over a number field, beside a Hodge locus one can compute,
  * the nine class-number-one CM points on the j-line of the family E × E, where j comes out an integer
@@ -40,7 +40,7 @@ const EDGE_COLOUR: Record<string, string> = {
   'implies (on X × X)': INK.measured,
   'special case of': INK.algebraic,
   'analogue of': INK.loopB,
-  'implies (claimed)': INK.antiholomorphic,
+  'implies (Milne)': INK.harmonic,
 };
 
 function ConsequenceMap() {
@@ -80,7 +80,7 @@ function ConsequenceMap() {
                   y2={y2}
                   stroke={colour}
                   strokeWidth={lit ? 2 : 1.3}
-                  strokeDasharray={e.label === 'implies (claimed)' || e.label === 'analogue of' ? '5 4' : undefined}
+                  strokeDasharray={e.label === 'analogue of' ? '5 4' : undefined}
                   markerEnd={`url(#hodge-arrow-${marker})`}
                 />
                 <rect x={mx - w / 2} y={my - 8} width={w} height={15} rx={4} fill={INK.background} opacity={0.9} />
@@ -139,12 +139,12 @@ function ConsequenceMap() {
           <Key colour={STATUS_COLOUR.open} dashed>
             open
           </Key>
-          <Key colour={STATUS_COLOUR.claimed}>claimed, not independently verified</Key>
+          <Key colour={STATUS_COLOUR.checked}>checked independently, not yet refereed</Key>
           <Key colour={INK.loopB} dashed>
             analogue
           </Key>
         </Legend>
-        <DemoCallout tone={node.status === 'proved' ? 'fuchsia' : node.status === 'claimed' ? 'orange' : 'amber'}>
+        <DemoCallout tone={node.status === 'proved' ? 'fuchsia' : node.status === 'checked' ? 'emerald' : 'amber'}>
           <div className="mb-1 flex flex-wrap items-center gap-2">
             <strong>{node.label}</strong>
             <StatusBadge status={node.status} />
@@ -166,7 +166,7 @@ function ConsequenceMap() {
         </ul>
         <DemoNote>
           Click a box. Arrows read from the tail: “Hodge conjecture implies Künneth standard” means a proof of the first gives the second.
-          Status is as of 28 November 2026; “open” here means open in general, even where special cases are known. The map is a
+          Status is as of {formatDate(AS_OF)}; “open” here means open in general, even where special cases are known. The map is a
           selection of relatives, not a complete list.
         </DemoNote>
       </DemoControls>

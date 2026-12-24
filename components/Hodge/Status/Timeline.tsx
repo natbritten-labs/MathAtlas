@@ -7,7 +7,7 @@ import { INK, useAnimationLoop } from '../shared/canvas';
 import { KIND_COLOUR, SourceLink, StatusBadge } from './shared';
 
 /**
- * The history of the problem from 1924 to November 2026 as a timeline: horizontal on a wide screen
+ * The history of the problem from 1924 to December 2026 as a timeline: horizontal on a wide screen
  * (with the crowded 2025–2026 stretch expandable), a vertical list on a phone. Events are coloured by
  * kind; clicking one opens a card with what happened, why it matters and the source, and Play walks
  * through them in order.

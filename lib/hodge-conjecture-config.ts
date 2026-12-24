@@ -111,7 +111,7 @@ export const HODGE_PAGES: HodgePageInfo[] = [
     title: 'Where It Stands',
     shortTitle: 'Where It Stands',
     description:
-      'Proved for divisors, curves and every threefold, and for all abelian fourfolds since 2025. New cases claimed in 2026 preprints, one of them by an AI system, are still being checked, and the conjecture is open in general. What is known, what is claimed, and what a proof would bring',
+      'Proved for divisors, curves and every threefold, and for all abelian fourfolds since 2025. A 2026 proof by an AI system for abelian varieties with complex multiplication has been confirmed by others but not refereed, and the conjecture is open in general. What is known, what is claimed, and what a proof would bring',
     demoCount: 3,
   },
 ];

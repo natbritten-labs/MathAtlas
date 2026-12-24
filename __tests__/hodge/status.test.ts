@@ -59,10 +59,10 @@ describe('data integrity', () => {
     }
   });
 
-  it('no date anywhere is after 28 November 2026', () => {
-    expect(AS_OF).toBe('2026-11-28');
+  it('no date anywhere is after 24 December 2026', () => {
+    expect(AS_OF).toBe('2026-12-24');
     const all = [...EVENTS.map((e) => e.date), ...KNOWN_CASES.flatMap((c) => c.history.map((h) => h.date))];
-    expect(all.every((d) => d <= '2026-11-28')).toBe(true);
+    expect(all.every((d) => d <= AS_OF)).toBe(true);
   });
 
   it('the map’s edges join existing nodes, and every node is joined', () => {
@@ -75,7 +75,7 @@ describe('data integrity', () => {
     }
     for (const n of MAP_NODES) expect(MAP_EDGES.some((e) => e.from === n.id || e.to === n.id)).toBe(true);
     expect(MAP_NODES.find((n) => n.id === 'hodge')!.status).toBe('open');
-    expect(MAP_NODES.find((n) => n.id === 'cm')!.status).toBe('claimed');
+    expect(MAP_NODES.find((n) => n.id === 'cm')!.status).toBe('checked');
   });
 });
 
@@ -132,7 +132,10 @@ describe('the state of knowledge on a date', () => {
     expect(today['abelian-fourfolds']).toBe('proved');
     expect(today['weil-discriminant-one']).toBe('proved');
     expect(today['generalised-kummer']).toBe('preprint');
-    expect(today['cm-abelian']).toBe('claimed-unverified');
+    expect(today['generalised-kummer-rest']).toBe('preprint');
+    expect(today['cm-abelian']).toBe('checked');
+    expect(today['openai-abelian-powers']).toBe('claimed-unverified');
+    expect(cellFamilyStatusAt(5, 2, AS_OF)).toBe('checked');
     expect(today['k3-products']).toBe('withdrawn');
     expect(casesAt('1960-01-01')).toHaveLength(0);
   });
@@ -166,7 +169,7 @@ describe('dates', () => {
     expect(formatDate('2026-13-01')).toBe('—');
   });
 
-  it('steps from 1924 to 28 November 2026 through every date in the data', () => {
+  it('steps from 1924 to the day the facts were checked through every date in the data', () => {
     const stops = dateStops();
     expect(stops[0]).toBe(START);
     expect(stops[stops.length - 1]).toBe(AS_OF);
