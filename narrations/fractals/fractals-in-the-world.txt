@@ -1,0 +1,9 @@
+Clouds, lungs, rivers, markets. Fractals are said to be everywhere. But nothing made of atoms has detail without end. So the claim can only mean that something looks alike over some range of sizes. It is worth asking how wide that range is, and whether anybody measured it.
+
+The first demonstration is a warning. The discs were thrown down at random, and there is nothing fractal about them. Yet if you count boxes over a short range of sizes, you get a beautiful straight line, and a dimension that is not a whole number. Now use all the sizes, and the dots bend away from the line. A real power law keeps its shape as you add more sizes. A false one does not.
+
+The lung is a better case. The windpipe splits in two, each branch splits again, and so on, about twenty-three times. There is an old argument that each airway should be narrower than its parent by the cube root of two. Follow the measured widths. For the first fifteen splittings or so, the rule gets the overall narrowing about right, though not every single step. Then the widths level off, because in the last airways air no longer flows. It spreads by itself. The tree has an end, and there is a reason for it.
+
+The third demonstration shows twenty years of real share prices, the same days in shuffled order, and simple coin tosses. As charts of prices, they are hard to tell apart. Switch to the daily moves, and the real ones give themselves away. Their largest jumps are far too big for coin tosses, and the wild days come in clusters.
+
+At the end of the page a few famous claims are checked. The nautilus shell is not a golden spiral. Whether a fractal dimension can expose a forged painting is disputed. When you hear that something is a fractal, ask one question. Over which sizes?

@@ -1,293 +1,106 @@
 'use client';
 
-import React, { useRef, useEffect, useState, useCallback } from 'react';
-import { generateCobwebData, generateParabolaPoints } from '@/lib/fractals/bifurcation';
-import { ActionButton, RangeInput } from '@/components/shared/DemoControls';
+import React, { useMemo, useRef, useState } from 'react';
+import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider, ToggleButton } from '@/components/shared/DemoControls';
+import { LOGISTIC, cobweb, cycleLength, orbit1D } from '@/lib/fractals/maps1d';
+import { CanvasBox, DemoCallout, INK, PlayButtons, disc, drawAxes, drawCurve, line, makePlot, polyline, tick, useCanvas, useSimLoop } from '../shared/kit';
 
+const MOST = 60;
+const NUDGE = 0.001;
+const EXAMPLES = [
+  { r: 2.8, name: 'Steady' },
+  { r: 3.2, name: 'Two values' },
+  { r: 3.5, name: 'Four values' },
+  { r: 3.84, name: 'Three values' },
+  { r: 4, name: 'Chaos' },
+];
+
+/** The logistic map followed by hand: up to the curve, across to the diagonal, again. */
 export function CobwebPlot() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const animationRef = useRef<number>(0);
+  const [r, setR] = useState(3.5);
+  const [x0, setX0] = useState(0.12);
+  const [steps, setSteps] = useState(24);
+  const [twin, setTwin] = useState(false);
+  const [running, setRunning] = useState(false);
+  const wait = useRef(0);
+  const box = useRef<HTMLDivElement>(null);
+  useSimLoop((dt) => {
+    wait.current += dt;
+    if (wait.current < 0.28) return;
+    wait.current = 0;
+    if (steps >= MOST) setRunning(false);
+    else setSteps(steps + 1);
+  }, running, box);
 
-  const [r, setR] = useState(3.2);
-  const [x0, setX0] = useState(0.1);
-  const [iterations, setIterations] = useState(50);
-  const [isAnimating, setIsAnimating] = useState(false);
-  const [animationStep, setAnimationStep] = useState(0);
+  const web = useMemo(() => cobweb(LOGISTIC, r, x0, steps), [r, x0, steps]);
+  const orbit = useMemo(() => orbit1D(LOGISTIC, r, x0, MOST), [r, x0]);
+  const other = useMemo(() => orbit1D(LOGISTIC, r, Math.min(1, x0 + NUDGE), MOST), [r, x0]);
+  const period = useMemo(() => cycleLength(LOGISTIC, r, 64), [r]);
 
-  const size = 500;
+  const ref = useCanvas((ctx, w, h) => {
+    const narrow = w < 560;
+    const size = narrow ? { w, h: h * 0.62 } : { w: Math.min(w * 0.46, h), h };
+    const left = makePlot(size.w, size.h, [0, 1], [0, 1], { left: 36, right: 10, top: 24, bottom: 24 });
+    drawAxes(ctx, left, [0, 0.5, 1], [0, 0.5, 1], { fmtX: tick, fmtY: tick });
+    ctx.fillStyle = INK.dim;
+    ctx.font = '11px ui-sans-serif, system-ui, sans-serif';
+    ctx.fillText('next value', 8, 15);
+    line(ctx, left.x(0), left.y(0), left.x(1), left.y(1), INK.muted, 1.5, [5, 4]);
+    drawCurve(ctx, left, Array.from({ length: 101 }, (_, k) => [k / 100, LOGISTIC.f(k / 100, r)]), INK.shape, 2.5);
+    polyline(ctx, web.map(([x, y]) => [left.x(x), left.y(y)]), INK.point, 1.4);
+    const end = web[web.length - 1];
+    disc(ctx, left.x(end[0]), left.y(end[1]), 4, INK.point);
 
-  const render = useCallback(() => {
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext('2d');
-    if (!ctx) return;
+    ctx.save();
+    ctx.translate(narrow ? 0 : size.w, narrow ? size.h : 0);
+    const right = makePlot(narrow ? w : w - size.w, narrow ? h - size.h : h, [0, MOST], [0, 1], { left: 36, right: 14, top: 24, bottom: 24 });
+    drawAxes(ctx, right, [0, 20, 40, 60], [0, 0.5, 1], { fmtX: tick, fmtY: tick });
+    ctx.fillStyle = INK.dim;
+    ctx.fillText('value after each step', 8, 15);
+    const dots = (values: number[], colour: string) => {
+      const pts = values.slice(0, steps + 1).map((v, k): [number, number] => [right.x(k), right.y(v)]);
+      polyline(ctx, pts, colour, 1.4);
+      pts.forEach(([x, y]) => disc(ctx, x, y, 2.2, colour));
+    };
+    if (twin) dots(other, INK.other);
+    dots(orbit, INK.point);
+    ctx.restore();
+  }, [web, orbit, other, twin, steps, r]);
 
-    const padding = 40;
-    const plotSize = size - 2 * padding;
-
-    // Background
-    ctx.fillStyle = '#0a0a1a';
-    ctx.fillRect(0, 0, size, size);
-
-    // Helper to convert coordinates
-    const toPixel = (x: number, y: number): [number, number] => [
-      padding + x * plotSize,
-      size - padding - y * plotSize,
-    ];
-
-    // Draw grid
-    ctx.strokeStyle = '#1a1a2e';
-    ctx.lineWidth = 1;
-    for (let i = 0; i <= 10; i++) {
-      const [x1, y1] = toPixel(i / 10, 0);
-      const [x2, y2] = toPixel(i / 10, 1);
-      ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      ctx.lineTo(x2, y2);
-      ctx.stroke();
-
-      const [x3, y3] = toPixel(0, i / 10);
-      const [x4, y4] = toPixel(1, i / 10);
-      ctx.beginPath();
-      ctx.moveTo(x3, y3);
-      ctx.lineTo(x4, y4);
-      ctx.stroke();
-    }
-
-    // Draw axes
-    ctx.strokeStyle = '#4b5563';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    const [ax1, ay1] = toPixel(0, 0);
-    const [ax2, ay2] = toPixel(1, 0);
-    ctx.moveTo(ax1, ay1);
-    ctx.lineTo(ax2, ay2);
-    ctx.stroke();
-
-    ctx.beginPath();
-    const [bx1, by1] = toPixel(0, 0);
-    const [bx2, by2] = toPixel(0, 1);
-    ctx.moveTo(bx1, by1);
-    ctx.lineTo(bx2, by2);
-    ctx.stroke();
-
-    // Draw diagonal y = x
-    ctx.strokeStyle = '#6366f1';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    const [d1x, d1y] = toPixel(0, 0);
-    const [d2x, d2y] = toPixel(1, 1);
-    ctx.moveTo(d1x, d1y);
-    ctx.lineTo(d2x, d2y);
-    ctx.stroke();
-
-    // Draw parabola f(x) = rx(1-x)
-    const parabola = generateParabolaPoints(r, 100);
-    ctx.strokeStyle = '#10b981';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    for (let i = 0; i < parabola.length; i++) {
-      const [px, py] = toPixel(parabola[i][0], Math.min(1, parabola[i][1]));
-      if (i === 0) {
-        ctx.moveTo(px, py);
-      } else {
-        ctx.lineTo(px, py);
-      }
-    }
-    ctx.stroke();
-
-    // Draw cobweb
-    const maxSteps = isAnimating ? animationStep : iterations * 2 + 1;
-    const cobweb = generateCobwebData(r, x0, iterations);
-
-    ctx.strokeStyle = '#f59e0b';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-
-    for (let i = 0; i < Math.min(cobweb.length, maxSteps); i++) {
-      const [px, py] = toPixel(
-        Math.max(0, Math.min(1, cobweb[i][0])),
-        Math.max(0, Math.min(1, cobweb[i][1]))
-      );
-
-      if (i === 0) {
-        ctx.moveTo(px, py);
-      } else {
-        ctx.lineTo(px, py);
-      }
-    }
-    ctx.stroke();
-
-    // Draw current point
-    if (cobweb.length > 0) {
-      const currentIdx = Math.min(maxSteps - 1, cobweb.length - 1);
-      if (currentIdx >= 0) {
-        const [cx, cy] = toPixel(
-          Math.max(0, Math.min(1, cobweb[currentIdx][0])),
-          Math.max(0, Math.min(1, cobweb[currentIdx][1]))
-        );
-
-        ctx.fillStyle = '#ef4444';
-        ctx.beginPath();
-        ctx.arc(cx, cy, 5, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    // Draw starting point
-    const [sx, sy] = toPixel(x0, 0);
-    ctx.fillStyle = '#3b82f6';
-    ctx.beginPath();
-    ctx.arc(sx, sy, 5, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Labels
-    ctx.fillStyle = '#9ca3af';
-    ctx.font = '12px monospace';
-    ctx.textAlign = 'center';
-
-    // X axis labels
-    for (let i = 0; i <= 10; i += 2) {
-      const [lx, ly] = toPixel(i / 10, 0);
-      ctx.fillText((i / 10).toFixed(1), lx, ly + 15);
-    }
-
-    // Y axis labels
-    ctx.textAlign = 'right';
-    for (let i = 2; i <= 10; i += 2) {
-      const [lx, ly] = toPixel(0, i / 10);
-      ctx.fillText((i / 10).toFixed(1), lx - 5, ly + 4);
-    }
-
-    // Legend
-    ctx.textAlign = 'left';
-    ctx.fillStyle = '#10b981';
-    ctx.fillText('f(x) = rx(1-x)', padding + 10, padding + 20);
-    ctx.fillStyle = '#6366f1';
-    ctx.fillText('y = x', padding + 10, padding + 35);
-    ctx.fillStyle = '#f59e0b';
-    ctx.fillText('Cobweb', padding + 10, padding + 50);
-  }, [r, x0, iterations, isAnimating, animationStep]);
-
-  useEffect(() => {
-    render();
-  }, [render]);
-
-  useEffect(() => {
-    if (!isAnimating) return;
-
-    const maxSteps = iterations * 2 + 1;
-
-    if (animationStep >= maxSteps) {
-      setIsAnimating(false);
-      return;
-    }
-
-    animationRef.current = requestAnimationFrame(() => {
-      setTimeout(() => {
-        setAnimationStep((s) => s + 1);
-      }, 100);
-    });
-
-    return () => cancelAnimationFrame(animationRef.current);
-  }, [isAnimating, animationStep, iterations]);
-
-  const startAnimation = () => {
-    setAnimationStep(0);
-    setIsAnimating(true);
-  };
-
-  const resetAnimation = () => {
-    setIsAnimating(false);
-    setAnimationStep(0);
-  };
-
+  const parted = other.findIndex((v, k) => Math.abs(v - orbit[k]) > 0.1);
   return (
-    <div className="bg-card rounded-lg border border-border overflow-hidden">
-      <canvas
-        ref={canvasRef}
-        width={size}
-        height={size}
-        className="w-full"
-        style={{ maxWidth: size }}
-      />
-
-      <div className="p-4 border-t border-border space-y-4">
-        {/* Parameters */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div>
-            <label className="block text-sm font-medium text-foreground/80 mb-1">
-              r = {r.toFixed(2)}
-            </label>
-            <RangeInput
-              min={0.5}
-              max={4}
-              step={0.01}
-              value={r}
-              onChange={(e) => {
-                setR(Number(e.target.value));
-                resetAnimation();
-              }}
-              className="w-full"
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-foreground/80 mb-1">
-              x₀ = {x0.toFixed(2)}
-            </label>
-            <RangeInput
-              min={0.01}
-              max={0.99}
-              step={0.01}
-              value={x0}
-              onChange={(e) => {
-                setX0(Number(e.target.value));
-                resetAnimation();
-              }}
-              className="w-full"
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-foreground/80 mb-1">
-              Iterations: {iterations}
-            </label>
-            <RangeInput
-              min={5}
-              max={100}
-              step={5}
-              value={iterations}
-              onChange={(e) => {
-                setIterations(Number(e.target.value));
-                resetAnimation();
-              }}
-              className="w-full"
-            />
-          </div>
-        </div>
-
-        {/* Controls */}
-        <div className="flex flex-wrap gap-3">
-          <button
-            onClick={isAnimating ? resetAnimation : startAnimation}
-            className={`px-4 py-2 rounded-md font-medium transition-colors ${
-              isAnimating
-                ? 'bg-red-500 hover:bg-red-600 text-white'
-                : 'bg-emerald-500 hover:bg-emerald-600 text-white'
-            }`}
-          >
-            {isAnimating ? 'Stop' : 'Animate'}
-          </button>
-
-          <ActionButton onClick={resetAnimation} size="default">
-            Reset
-          </ActionButton>
-        </div>
-
-        <p className="text-sm text-muted-foreground">
-          The <strong>cobweb plot</strong> shows how iteration works: go up to
-          the parabola, then across to the diagonal, then up again. Try r = 3.2
-          for a stable period-2 orbit, or r = 3.8 for chaos.
-        </p>
+    <DemoFrame>
+      <div ref={box}>
+        <CanvasBox>
+          <canvas ref={ref} className="block h-[34rem] w-full sm:h-96" role="img" aria-label={`Cobweb and values of the logistic map for r = ${r.toFixed(2)}`} />
+        </CanvasBox>
       </div>
-    </div>
+      <DemoControls>
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Examples">
+          {EXAMPLES.map((e) => <ActionButton key={e.r} primary={r === e.r} onClick={() => setR(e.r)}>{e.name}</ActionButton>)}
+        </div>
+        <LabeledSlider label="r, the growth rate" displayValue={r.toFixed(2)} value={r} min={1} max={4} step={0.01} onValueChange={setR} />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <LabeledSlider label="Starting value" displayValue={x0.toFixed(3)} value={x0} min={0.01} max={0.99} step={0.001} onValueChange={setX0} />
+          <LabeledSlider label="Steps" value={steps} min={1} max={MOST} onValueChange={(v) => (setRunning(false), setSteps(v))} />
+        </div>
+        <PlayButtons running={running} onToggle={() => (steps >= MOST && setSteps(1), setRunning(!running))}>
+          <ToggleButton pressed={twin} onPressedChange={setTwin}>Second start, {NUDGE} higher (sky)</ToggleButton>
+        </PlayButtons>
+        <div className="grid grid-cols-2 gap-3">
+          <DemoStat value={period ?? 'none up to 64'} label="length of the cycle it settles to" tone="amber" />
+          <DemoStat value={parted < 0 ? `not in ${MOST}` : `step ${parted}`} label="when the two starts are 0.1 apart" />
+        </div>
+        <DemoCallout>
+          {period === 1
+            ? 'The path spirals or climbs to the point where the curve meets the diagonal. There the next value equals this one.'
+            : period
+              ? `After a while the path runs round one closed loop and the values repeat every ${period} steps. Nearly every other starting value ends in the same loop.`
+              : twin && parted > 0
+                ? `Two starts that differ by ${NUDGE} are far apart after ${parted} steps. Nothing here is random. Each value fixes the next one exactly, and small differences grow.`
+                : 'No repeating pattern shows up. Turn on a second start, a thousandth higher, and see how long the two agree.'}
+        </DemoCallout>
+      </DemoControls>
+    </DemoFrame>
   );
 }

@@ -1,191 +1,94 @@
 'use client';
 
-import React, { useRef, useEffect, useState, useCallback } from 'react';
-import { RangeInput, ToggleButton } from '@/components/shared/DemoControls';
+import React, { useMemo, useRef, useState } from 'react';
+import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider, ToggleButton } from '@/components/shared/DemoControls';
+import { dragonPoints } from '@/lib/fractals/curves';
+import { CanvasBox, DemoCallout, PIECES, count, fitBox, polyline, useCanvas, useSimLoop } from '../shared/kit';
 
+/** A strip of paper folded in half again and again, then opened so that every crease has the same angle. */
 export function DragonCurve() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [iterations, setIterations] = useState(12);
-  const [colorMode, setColorMode] = useState<'gradient' | 'direction'>('gradient');
+  const [folds, setFolds] = useState(10);
+  const [angle, setAngle] = useState(90);
+  const [four, setFour] = useState(false);
+  const [running, setRunning] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  useSimLoop((dt) => {
+    setAngle((a) => Math.max(90, a - 22 * dt));
+    if (angle <= 90) setRunning(false);
+  }, running, box);
+  const copies = four && angle === 90;
+  const points = useMemo(() => dragonPoints(folds, (angle * Math.PI) / 180), [folds, angle]);
 
-  const size = 600;
+  const ref = useCanvas((ctx, w, h) => {
+    const n = points.length;
+    const turn = (q: number, x: number, y: number): [number, number] => (q === 0 ? [x, y] : q === 1 ? [-y, x] : q === 2 ? [-x, -y] : [y, -x]);
+    const all = (copies ? [0, 1, 2, 3] : [0]).map((q) => Array.from({ length: n / 2 }, (_, k) => turn(q, points[2 * k], points[2 * k + 1])));
+    let [x0, x1, y0, y1] = [Infinity, -Infinity, Infinity, -Infinity];
+    for (const run of all) for (const [x, y] of run) [x0, x1, y0, y1] = [Math.min(x0, x), Math.max(x1, x), Math.min(y0, y), Math.max(y1, y)];
+    const f = fitBox({ x0, x1, y0, y1 }, w, h, 14);
+    all.forEach((run, q) => {
+      // Rounded corners at right angles, or the strip seems to touch itself where it only turns.
+      const pts: [number, number][] = [];
+      run.forEach(([x, y], k) => {
+        if (angle < 120 && f.unit > 5 && k && k < run.length - 1) {
+          const [a, b] = [run[k - 1], run[k + 1]];
+          pts.push([f.x(x + 0.25 * (a[0] - x)), f.y(y + 0.25 * (a[1] - y))], [f.x(x + 0.25 * (b[0] - x)), f.y(y + 0.25 * (b[1] - y))]);
+        } else pts.push([f.x(x), f.y(y)]);
+      });
+      polyline(ctx, pts, PIECES[q], f.unit > 8 ? 2 : 1.2);
+    });
+  }, [points, copies, angle]);
 
-  const render = useCallback(() => {
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext('2d');
-    if (!ctx) return;
-
-    // Background
-    ctx.fillStyle = '#0a0a1a';
-    ctx.fillRect(0, 0, size, size);
-
-    // Generate dragon curve sequence using L-system
-    // Rules: F -> F+G, G -> F-G
-    // + = turn right, - = turn left
-    let sequence = 'F';
-    for (let i = 0; i < iterations; i++) {
-      let newSequence = '';
-      for (const char of sequence) {
-        if (char === 'F') {
-          newSequence += 'F+G';
-        } else if (char === 'G') {
-          newSequence += 'F-G';
-        } else {
-          newSequence += char;
-        }
-      }
-      sequence = newSequence;
-    }
-
-    // Calculate bounds first
-    let x = 0;
-    let y = 0;
-    let angle = 0;
-    let minX = 0, maxX = 0, minY = 0, maxY = 0;
-
-    for (const char of sequence) {
-      if (char === 'F' || char === 'G') {
-        x += Math.cos(angle);
-        y += Math.sin(angle);
-        minX = Math.min(minX, x);
-        maxX = Math.max(maxX, x);
-        minY = Math.min(minY, y);
-        maxY = Math.max(maxY, y);
-      } else if (char === '+') {
-        angle += Math.PI / 2;
-      } else if (char === '-') {
-        angle -= Math.PI / 2;
-      }
-    }
-
-    // Calculate scaling
-    const padding = 40;
-    const curveWidth = maxX - minX;
-    const curveHeight = maxY - minY;
-    const scaleX = (size - 2 * padding) / curveWidth;
-    const scaleY = (size - 2 * padding) / curveHeight;
-    const scale = Math.min(scaleX, scaleY);
-
-    const offsetX = padding - minX * scale + (size - 2 * padding - curveWidth * scale) / 2;
-    const offsetY = padding - minY * scale + (size - 2 * padding - curveHeight * scale) / 2;
-
-    // Draw the curve
-    x = 0;
-    y = 0;
-    angle = 0;
-    let step = 0;
-    const totalSteps = sequence.replace(/[+-]/g, '').length;
-
-    ctx.lineWidth = 1;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-
-    let prevX = offsetX + x * scale;
-    let prevY = offsetY + y * scale;
-
-    for (const char of sequence) {
-      if (char === 'F' || char === 'G') {
-        x += Math.cos(angle);
-        y += Math.sin(angle);
-
-        const currX = offsetX + x * scale;
-        const currY = offsetY + y * scale;
-
-        // Color based on mode
-        let hue;
-        if (colorMode === 'gradient') {
-          hue = 160 + (step / totalSteps) * 60;
-        } else {
-          // Color by direction
-          const dir = ((angle % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
-          hue = (dir / (2 * Math.PI)) * 360;
-        }
-
-        ctx.strokeStyle = `hsl(${hue}, 70%, 50%)`;
-        ctx.beginPath();
-        ctx.moveTo(prevX, prevY);
-        ctx.lineTo(currX, currY);
-        ctx.stroke();
-
-        prevX = currX;
-        prevY = currY;
-        step++;
-      } else if (char === '+') {
-        angle += Math.PI / 2;
-      } else if (char === '-') {
-        angle -= Math.PI / 2;
-      }
-    }
-
-    // Info
-    ctx.fillStyle = '#9ca3af';
-    ctx.font = '11px monospace';
-    ctx.textAlign = 'left';
-    ctx.fillText(`Iteration: ${iterations}`, 10, 20);
-    ctx.fillText(`Segments: ${totalSteps.toLocaleString()}`, 10, 35);
-    ctx.fillText(`Dimension: 2 (space-filling!)`, 10, 50);
-  }, [iterations, colorMode]);
-
-  useEffect(() => {
-    render();
-  }, [render]);
-
+  const ends = Math.hypot(points[points.length - 2], points[points.length - 1]);
   return (
-    <div className="bg-card rounded-lg border border-border overflow-hidden">
-      <canvas
-        ref={canvasRef}
-        width={size}
-        height={size}
-        className="w-full"
-        style={{ maxWidth: size }}
-      />
-
-      <div className="p-4 border-t border-border space-y-4">
-        {/* Iteration control */}
-        <div>
-          <label className="block text-sm font-medium text-foreground/80 mb-1">
-            Iterations: {iterations}
-          </label>
-          <RangeInput
-            min={1}
-            max={16}
-            value={iterations}
-            onChange={(e) => setIterations(Number(e.target.value))}
-            className="w-full"
-          />
-        </div>
-
-        {/* Color mode */}
-        <div>
-          <label className="block text-sm font-medium text-foreground/80 mb-2">
-            Color Mode
-          </label>
-          <div className="flex gap-2">
-            <ToggleButton
-              pressed={colorMode === 'gradient'}
-              onPressedChange={() => setColorMode('gradient')}
-              tone="emerald"
-              size="default"
-            >
-              Gradient
-            </ToggleButton>
-            <ToggleButton
-              pressed={colorMode === 'direction'}
-              onPressedChange={() => setColorMode('direction')}
-              tone="emerald"
-              size="default"
-            >
-              Direction
-            </ToggleButton>
-          </div>
-        </div>
-
-        <p className="text-sm text-muted-foreground">
-          The <strong>Dragon Curve</strong> can be made by folding a strip of
-          paper in half repeatedly, then unfolding at 90° angles. It tiles the
-          plane and has fractal dimension 2!
-        </p>
+    <DemoFrame>
+      <div ref={box}>
+        <CanvasBox>
+          <canvas ref={ref} className="block h-80 w-full sm:h-96" role="img" aria-label={`Dragon curve of ${folds} folds opened to ${Math.round(angle)} degrees`} />
+        </CanvasBox>
       </div>
-    </div>
+      <DemoControls>
+        <LabeledSlider label="Folds" value={folds} min={1} max={14} onValueChange={setFolds} />
+        <LabeledSlider
+          label="Angle at every crease"
+          displayValue={`${Math.round(angle)}°`}
+          value={Math.round(angle)}
+          min={90}
+          max={180}
+          onValueChange={(v) => {
+            setRunning(false);
+            setAngle(v);
+          }}
+        />
+        <div className="flex flex-wrap gap-2">
+          <ActionButton
+            primary={!running}
+            onClick={() => {
+              if (!running) setAngle(180);
+              setRunning(!running);
+            }}
+          >
+            {running ? 'Pause' : 'Bend it from flat'}
+          </ActionButton>
+          <ToggleButton pressed={four} onPressedChange={setFour} disabled={angle !== 90}>
+            Four dragons round a point
+          </ToggleButton>
+        </div>
+        <div className="grid grid-cols-3 gap-3">
+          <DemoStat value={count(2 ** folds)} label="layers when folded" />
+          <DemoStat value={count(2 ** folds - 1)} label="creases" />
+          <DemoStat value={ends.toFixed(2)} label="between its ends, in panels" />
+        </div>
+        <DemoCallout>
+          {copies
+            ? `Four copies turned about one end never use the same panel twice${folds > 11 ? ', and near the middle they have already covered every line of the grid' : ''}. In the limit dragons like these tile the whole plane.`
+            : angle > 90
+              ? 'The order of the creases never changes, only how far each is opened. At exactly 90° the strip stops short of crossing itself.'
+              : folds < 5
+                ? `A strip folded ${folds} ${folds === 1 ? 'time' : 'times'}. An ordinary sheet gives up at about seven.`
+                : 'The strip touches itself at corners but never crosses itself and never runs along itself. Its limit is not really a curve with a width of nothing: it fills a region with an area.'}
+        </DemoCallout>
+      </DemoControls>
+    </DemoFrame>
   );
 }

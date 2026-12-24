@@ -1,0 +1,11 @@
+Mark three corners of a triangle. Start anywhere. Pick a corner at random, jump half-way towards it, and make a dot. Then do it again, a few thousand times.
+
+Random jumps ought to leave a random smudge. Instead, they draw Sierpinski's triangle, holes and all.
+
+Here is why. Jumping half-way to a corner is the same as shrinking the whole picture by half towards that corner. If a dot lies on the triangle, it lands on the triangle again, inside one of its three smaller copies. If a dot starts somewhere else, its distance from the triangle is halved by every jump. After a few jumps, your eye cannot tell the difference. The dice decide the order in which the picture is visited. They have no say in what the picture is.
+
+The second demonstration does away with the dice. Take any picture at all, make three half-size copies, and put them together. Do the same to the result. Draw your own starting picture and watch it dissolve into the same triangle as every other. John Hutchinson proved in nineteen eighty-one that this always happens. A set of shrinking maps has exactly one shape that it leaves unchanged, and every start leads to it.
+
+In the studio you can choose the maps yourself. Each frame shows where one map sends the whole picture. Drag a frame by its corner, turn it, add another, and the shape follows your hand.
+
+The most famous example needs just four maps. Michael Barnsley published it in nineteen eighty-eight. One map draws the stem, two draw the lowest leaves, and the last draws everything else, by shrinking the fern a little and moving it up its own stem. The whole plant is held in a couple of dozen numbers. Change one of them slightly, and it curls.

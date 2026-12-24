@@ -142,18 +142,18 @@ describe('MandelbrotExplorer keyboard and wheel', () => {
 
   it('zooms with + and - and pans with the arrow keys', () => {
     const canvas = setup();
-    expect(screen.getByText('Zoom: 200x')).toBeInTheDocument();
+    expect(screen.getByText('Magnified 1×')).toBeInTheDocument();
 
     expect(fireEvent.keyDown(canvas, { key: '+' })).toBe(false);
-    expect(screen.getByText('Zoom: 250x')).toBeInTheDocument();
+    expect(screen.getByText('Magnified 1.25×')).toBeInTheDocument();
     fireEvent.keyDown(canvas, { key: '-' });
-    expect(screen.getByText('Zoom: 200x')).toBeInTheDocument();
+    expect(screen.getByText('Magnified 1×')).toBeInTheDocument();
 
-    // 10% of the 700px-wide view at 200 px/unit is 0.35 units.
+    // A tenth of the view, which is 3.5 units wide.
     expect(fireEvent.keyDown(canvas, { key: 'ArrowRight' })).toBe(false);
-    expect(screen.getByText('Center: (-0.150000, 0.000000)')).toBeInTheDocument();
+    expect(screen.getByText(/^Centre: \(−0\.150*, 0\.0+\)$/)).toBeInTheDocument();
     fireEvent.keyDown(canvas, { key: 'ArrowUp' });
-    expect(screen.getByText('Center: (-0.150000, 0.250000)')).toBeInTheDocument();
+    expect(screen.getByText(/^Centre: \(−0\.150*, 0\.250*\)$/)).toBeInTheDocument();
 
     // Other keys are left alone.
     expect(fireEvent.keyDown(canvas, { key: 'Tab' })).toBe(true);
@@ -170,8 +170,8 @@ describe('MandelbrotExplorer keyboard and wheel', () => {
       fireEvent.keyDown(canvas, { key: 'ArrowRight' });
       fireEvent.keyDown(canvas, { key: '+' });
       expect(onWindowKey).not.toHaveBeenCalled();
-      expect(screen.getByText('Zoom: 250x')).toBeInTheDocument();
-      expect(screen.getByText('Center: (-0.150000, 0.000000)')).toBeInTheDocument();
+      expect(screen.getByText('Magnified 1.25×')).toBeInTheDocument();
+      expect(screen.getByText(/^Centre: \(−0\.150*, 0\.0+\)$/)).toBeInTheDocument();
 
       // Unhandled keys and browser shortcuts still bubble.
       fireEvent.keyDown(canvas, { key: 'Tab' });
@@ -208,13 +208,13 @@ describe('MandelbrotExplorer keyboard and wheel', () => {
       event = wheel(canvas, { deltaY: -100 });
     });
     expect(event.defaultPrevented).toBe(true);
-    expect(screen.queryByText('Zoom: 200x')).toBeNull();
+    expect(screen.queryByText('Magnified 1×')).toBeNull();
 
-    // Zoom out to the 10x floor, then one more scroll down reaches the page.
+    // Zoom out to the widest view, then one more scroll down reaches the page.
     act(() => {
       for (let i = 0; i < 40; i++) wheel(canvas, { deltaY: 100 });
     });
-    expect(screen.getByText('Zoom: 10x')).toBeInTheDocument();
+    expect(screen.getByText('Magnified 0.438×')).toBeInTheDocument();
     act(() => {
       event = wheel(canvas, { deltaY: 100 });
     });

@@ -1,270 +1,107 @@
 'use client';
 
-import React, { useRef, useEffect, useState, useCallback } from 'react';
-import {
-  logisticMap,
-  lyapunovExponent,
-  findPeriod,
-  PERIOD_DOUBLING_POINTS,
-} from '@/lib/fractals/bifurcation';
-import { ActionButton } from '@/components/shared/DemoControls';
-import { getCanvasPoint } from '@/lib/canvas-pointer';
+import React, { useMemo, useState } from 'react';
+import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
+import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
+import { LOGISTIC, cycleLength, lyapunov1D } from '@/lib/fractals/maps1d';
+import { CanvasBox, DemoCallout, INK, Key, Legend, clamp, cssPoint, line, tick, ticks, useCanvas } from '../shared/kit';
+import { paintDiagram, type Window2 } from './diagram';
 
+const PLACES: { name: string; at: Window2; r?: number }[] = [
+  { name: 'Whole diagram', at: { r0: 2.5, r1: 4, x0: 0, x1: 1 } },
+  { name: 'Doublings', at: { r0: 3.4, r1: 3.6, x0: 0.3, x1: 0.92 } },
+  { name: 'Period-3 window', at: { r0: 3.82, r1: 3.87, x0: 0, x1: 1 } },
+  { name: 'Inside that window', at: { r0: 3.84, r1: 3.857, x0: 0.44, x1: 0.56 } },
+];
+const SMALLEST = 1e-9;
+
+/** For every r, where the orbit settles; and below it the rate at which nearby orbits part. */
 export function BifurcationDiagram() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [rMin, setRMin] = useState(2.5);
-  const [rMax, setRMax] = useState(4.0);
-  const [hoveredR, setHoveredR] = useState<number | null>(null);
-  const [selectedR, setSelectedR] = useState<number | null>(3.7);
-  const [showLyapunov, setShowLyapunov] = useState(false);
+  const [view, setView] = useState(PLACES[0].at);
+  const [r, setR] = useState(3.7);
+  const picture = useMemo(() => paintDiagram(LOGISTIC, view, 800, 420), [view]);
+  const rates = useMemo(() => Array.from({ length: 400 }, (_, k) => lyapunov1D(LOGISTIC, view.r0 + ((k + 0.5) / 400) * (view.r1 - view.r0), 600, 300)), [view]);
+  const rate = useMemo(() => lyapunov1D(LOGISTIC, r, 20000), [r]);
+  const period = useMemo(() => cycleLength(LOGISTIC, r), [r]);
+  const outside = r < view.r0 || r > view.r1;
 
-  const width = 800;
-  const height = 500;
-
-  const renderBifurcation = useCallback(() => {
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext('2d');
-    if (!ctx) return;
-
-    // Background
-    ctx.fillStyle = '#0a0a1a';
-    ctx.fillRect(0, 0, width, height);
-
-    const transient = 500;
-    const iterations = 200;
-
-    // Create density map for better visualization
-    const density = new Uint32Array(width * height);
-
-    // For each pixel column (r value)
-    for (let px = 0; px < width; px++) {
-      const r = rMin + (px / width) * (rMax - rMin);
-
-      let x = 0.5;
-
-      // Skip transient
-      for (let i = 0; i < transient; i++) {
-        x = logisticMap(x, r);
-      }
-
-      // Plot attractor points
-      for (let i = 0; i < iterations; i++) {
-        x = logisticMap(x, r);
-
-        // Map x to pixel y (inverted)
-        const py = Math.floor((1 - x) * height);
-
-        if (py >= 0 && py < height) {
-          density[py * width + px]++;
-        }
-      }
-    }
-
-    // Find max density for normalization
-    let maxDensity = 0;
-    for (let i = 0; i < density.length; i++) {
-      if (density[i] > maxDensity) maxDensity = density[i];
-    }
-
-    // Render with color based on density
-    const imageData = ctx.createImageData(width, height);
-    for (let i = 0; i < density.length; i++) {
-      const d = density[i];
-      if (d > 0) {
-        // Logarithmic scaling for better visibility
-        const intensity = Math.pow(d / maxDensity, 0.3);
-
-        // Emerald/cyan color scheme
-        const r = Math.floor(16 + 200 * intensity * 0.3);
-        const g = Math.floor(185 + 70 * intensity);
-        const b = Math.floor(129 + 100 * intensity);
-
-        imageData.data[i * 4] = r;
-        imageData.data[i * 4 + 1] = g;
-        imageData.data[i * 4 + 2] = b;
-        imageData.data[i * 4 + 3] = 255;
-      }
-    }
-
-    ctx.putImageData(imageData, 0, 0);
-
-    // Draw Lyapunov exponent if enabled
-    if (showLyapunov) {
-      ctx.beginPath();
-      ctx.strokeStyle = 'rgba(245, 158, 11, 0.8)';
-      ctx.lineWidth = 1;
-
-      for (let px = 0; px < width; px += 2) {
-        const r = rMin + (px / width) * (rMax - rMin);
-        const lambda = lyapunovExponent(r, 500);
-
-        // Map Lyapunov exponent to y position
-        // lambda in [-3, 1] roughly
-        const normalizedLambda = (lambda + 2) / 3;
-        const py = height - normalizedLambda * height;
-
-        if (px === 0) {
-          ctx.moveTo(px, py);
-        } else {
-          ctx.lineTo(px, py);
-        }
-      }
-
-      ctx.stroke();
-
-      // Draw zero line (chaos threshold)
-      const zeroY = height - (2 / 3) * height;
-      ctx.strokeStyle = 'rgba(245, 158, 11, 0.3)';
-      ctx.setLineDash([5, 5]);
-      ctx.beginPath();
-      ctx.moveTo(0, zeroY);
-      ctx.lineTo(width, zeroY);
-      ctx.stroke();
-      ctx.setLineDash([]);
-    }
-
-    // Draw selected r vertical line
-    if (selectedR !== null && selectedR >= rMin && selectedR <= rMax) {
-      const px = ((selectedR - rMin) / (rMax - rMin)) * width;
-      ctx.strokeStyle = 'rgba(239, 68, 68, 0.8)';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(px, 0);
-      ctx.lineTo(px, height);
-      ctx.stroke();
-    }
-
-    // Draw axes labels
-    ctx.fillStyle = '#9ca3af';
-    ctx.font = '12px monospace';
+  const ref = useCanvas((ctx, w, h) => {
+    const top = 0.72 * h;
+    const base = h - 22;
+    const X = (v: number) => ((v - view.r0) / (view.r1 - view.r0)) * w;
+    if (picture) ctx.drawImage(picture, 0, 0, w, top);
+    // The rate: zero line, amber above it and teal below.
+    const Y = (v: number) => clamp(top + 22 + ((0.75 - v) / 2.25) * (base - top - 22), top + 22, base);
+    line(ctx, 0, top, w, top, INK.axis);
+    rates.forEach((v, k) => {
+      if (!Number.isFinite(v)) return;
+      const x = ((k + 0.5) / rates.length) * w;
+      line(ctx, x, Y(0), x, Y(v), v > 0 ? INK.warn : INK.other, Math.max(1, w / rates.length + 0.3));
+    });
+    line(ctx, 0, Y(0), w, Y(0), INK.axis);
+    ctx.font = '11px ui-sans-serif, system-ui, sans-serif';
+    ctx.fillStyle = INK.dim;
     ctx.textAlign = 'left';
-    ctx.fillText(`r = ${rMin.toFixed(2)}`, 5, height - 5);
-    ctx.textAlign = 'right';
-    ctx.fillText(`r = ${rMax.toFixed(2)}`, width - 5, height - 5);
-    ctx.textAlign = 'left';
-    ctx.fillText('x = 1', 5, 15);
-    ctx.fillText('x = 0', 5, height - 20);
-  }, [rMin, rMax, selectedR, showLyapunov]);
+    ctx.fillText('values of x the orbit settles to', 8, 15);
+    ctx.fillText('rate at which nearby orbits part', 8, top + 15);
+    ctx.textAlign = 'center';
+    for (const t of ticks(view.r0, view.r1, w < 500 ? 3 : 6)) if (X(t) > 24 && X(t) < w - 24) ctx.fillText(tick(t), X(t), h - 7);
+    if (!outside) line(ctx, X(r), 0, X(r), base, INK.point, 1.5);
+  }, [picture, rates, view, r, outside]);
 
-  useEffect(() => {
-    renderBifurcation();
-  }, [renderBifurcation]);
-
-  // r at the pointer, read along the axis as drawn (the canvas shrinks on narrow screens).
-  const rAtPointer = (e: React.MouseEvent<HTMLCanvasElement>) => {
-    const { x } = getCanvasPoint(e, e.currentTarget);
-    const t = Math.min(1, Math.max(0, x / width));
-    return rMin + t * (rMax - rMin);
+  const pick = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    const width = e.currentTarget.getBoundingClientRect().width || 1;
+    setR(clamp(view.r0 + (cssPoint(e)[0] / width) * (view.r1 - view.r0), 2.5, 4));
   };
-
-  const handleClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
-    setSelectedR(rAtPointer(e));
+  const drag = useSinglePointerDrag<number, HTMLCanvasElement>({ onStart: (e) => (pick(e), 0), onMove: pick });
+  const zoom = (factor: number) => {
+    // Towards the chosen r, and up or down towards the value nearest the middle of the view.
+    const span = clamp((view.r1 - view.r0) * factor, SMALLEST, 1.5);
+    const centre = outside ? (view.r0 + view.r1) / 2 : r;
+    const r0 = clamp(centre - span / 2, 2.5, 4 - span);
+    let x = 0.5;
+    let near = 0.5;
+    for (let k = 0; k < 3000; k++) {
+      x = LOGISTIC.f(x, centre);
+      if (k > 2000 && Math.abs(x - (view.x0 + view.x1) / 2) < Math.abs(near - (view.x0 + view.x1) / 2)) near = x;
+    }
+    const tall = clamp((view.x1 - view.x0) * Math.sqrt(factor), 1e-5, 1);
+    const x0 = clamp(near - tall / 2, 0, 1 - tall);
+    setView({ r0, r1: r0 + span, x0, x1: x0 + tall });
   };
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    setHoveredR(rAtPointer(e));
-  };
-
-  const zoomToRegion = (newMin: number, newMax: number) => {
-    setRMin(newMin);
-    setRMax(newMax);
-  };
-
-  const period = selectedR !== null ? findPeriod(selectedR) : null;
-  const lambda = selectedR !== null ? lyapunovExponent(selectedR) : null;
-  // Zooming changes the view, not the selection, so a selected r can sit outside
-  // the range on screen. Say so rather than show a readout with no line to match.
-  const selectedOutOfView = selectedR !== null && (selectedR < rMin || selectedR > rMax);
+  const digits = Math.min(10, Math.max(4, 3 - Math.floor(Math.log10(view.r1 - view.r0))));
 
   return (
-    <div className="bg-card rounded-lg border border-border overflow-hidden">
-      <canvas
-        ref={canvasRef}
-        width={width}
-        height={height}
-        className="w-full cursor-crosshair"
-        style={{ maxWidth: width }}
-        onClick={handleClick}
-        onPointerMove={handlePointerMove}
-        onPointerLeave={() => setHoveredR(null)}
-        aria-label="Bifurcation diagram of the logistic map"
-      />
-
-      <div className="p-4 border-t border-border space-y-4">
-        {/* Info display */}
-        <div className="flex flex-wrap gap-4 text-sm font-mono">
-          {hoveredR !== null && (
-            <span className="text-muted-foreground">
-              Hover: r = {hoveredR.toFixed(4)}
-            </span>
-          )}
-          {selectedR !== null && (
-            <>
-              <span className="text-red-500">
-                Selected: r = {selectedR.toFixed(4)}
-                {selectedOutOfView && <span>, outside this view</span>}
-              </span>
-              <span className="text-muted-foreground">
-                Period: {period === -1 ? 'Chaotic' : period}
-              </span>
-              <span className="text-muted-foreground">
-                λ = {lambda?.toFixed(3)} {lambda !== null && lambda > 0 ? '(chaos)' : '(stable)'}
-              </span>
-            </>
-          )}
+    <DemoFrame>
+      <CanvasBox>
+        <canvas ref={ref} className="block h-[26rem] w-full cursor-ew-resize sm:h-[32rem]" style={{ touchAction: 'pan-y pinch-zoom' }} role="img" aria-label="Bifurcation diagram of the logistic map" {...drag} />
+      </CanvasBox>
+      <DemoControls>
+        <Legend>
+          <Key colour={INK.shape}>values visited</Key>
+          <Key colour={INK.warn}>orbits part: chaos</Key>
+          <Key colour={INK.other}>orbits close up: calm</Key>
+        </Legend>
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Places in the diagram">
+          {PLACES.map((p) => <ActionButton key={p.name} primary={view === p.at} onClick={() => setView(p.at)}>{p.name}</ActionButton>)}
+          <ActionButton onClick={() => zoom(1 / 3)} disabled={view.r1 - view.r0 <= SMALLEST * 1.01}>Zoom in on the line</ActionButton>
+          <ActionButton onClick={() => zoom(3)} disabled={view.r1 - view.r0 >= 1.5}>Zoom out</ActionButton>
         </div>
-
-        {/* Zoom presets */}
-        <div>
-          <label className="block text-sm font-medium text-foreground/80 mb-2">
-            Zoom to Region
-          </label>
-          <div className="flex flex-wrap gap-2">
-            <ActionButton onClick={() => zoomToRegion(2.5, 4.0)} size="default">
-              Full View
-            </ActionButton>
-            <ActionButton onClick={() => zoomToRegion(3.4, 3.7)} size="default">
-              Period Doubling
-            </ActionButton>
-            <ActionButton onClick={() => zoomToRegion(3.56, 3.58)} size="default">
-              Feigenbaum Point
-            </ActionButton>
-            <ActionButton onClick={() => zoomToRegion(3.82, 3.86)} size="default">
-              Period-3 Window
-            </ActionButton>
-            <ActionButton onClick={() => zoomToRegion(3.84, 3.857)} size="default">
-              Self-Similarity
-            </ActionButton>
-          </div>
+        <LabeledSlider label="r" displayValue={r.toFixed(digits)} value={clamp(r, view.r0, view.r1)} min={view.r0} max={view.r1} step={(view.r1 - view.r0) / 1500} onValueChange={setR} />
+        <p className="text-sm">Selected: r = {r.toFixed(digits)}{outside ? ', outside this view' : ''}</p>
+        <div className="grid grid-cols-2 gap-3">
+          <DemoStat value={period ?? 'none found'} label="length of the cycle it settles to" tone="amber" />
+          <DemoStat value={rate.toFixed(3).replace('-', '−')} label="Lyapunov exponent, per step" />
         </div>
-
-        {/* Controls */}
-        <div className="flex flex-wrap items-center gap-4">
-          <label className="flex items-center gap-2 text-sm text-foreground/80">
-            <input
-              type="checkbox"
-              checked={showLyapunov}
-              onChange={(e) => setShowLyapunov(e.target.checked)}
-              className="rounded"
-            />
-            Show Lyapunov Exponent (λ)
-          </label>
-        </div>
-
-        {/* Key r values */}
-        <div className="text-sm text-muted-foreground">
-          <strong>Key values:</strong>{' '}
-          r = {PERIOD_DOUBLING_POINTS.r1} (period-2),{' '}
-          r ≈ {PERIOD_DOUBLING_POINTS.rInfinity.toFixed(4)} (chaos onset),{' '}
-          r ≈ {PERIOD_DOUBLING_POINTS.r3Window} (period-3)
-        </div>
-
-        <p className="text-sm text-muted-foreground">
-          <strong>Click</strong> to select an r value. The diagram shows stable
-          values of x for each r in the logistic map x → rx(1-x). Watch order
-          become chaos through <strong>period doubling</strong>.
-        </p>
-      </div>
-    </div>
+        <DemoCallout>
+          {period
+            ? `At this r the orbit settles to a cycle of ${period}, and the exponent is ${rate < -0.0005 ? 'negative' : 'close to zero'}: neighbouring orbits close up.`
+            : rate > 0.005
+              ? `Here the gap between neighbouring orbits grows on average by a factor of ${Math.exp(rate).toFixed(2)} at every step. An error of a millionth fills the picture after about ${Math.ceil(Math.log(1e6) / rate)} steps.`
+              : 'The exponent is close to zero, so this r sits near a change. The orbit settles too slowly for this demo to call it.'}
+          {view.r1 - view.r0 < 0.06 ? ' The picture is computed afresh at every zoom, so the detail comes from the rule and not from enlarging.' : ''}
+        </DemoCallout>
+      </DemoControls>
+    </DemoFrame>
   );
 }

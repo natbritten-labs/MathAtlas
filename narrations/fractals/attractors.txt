@@ -1,11 +1,11 @@
-Welcome to Strange Attractors — the fingerprints of chaos.
+A marble in a bowl comes to rest. A clock settles into its tick. Some systems do neither. They are drawn towards a shape and stay on it for ever, and they never pass the same place twice. Such shapes are called strange attractors.
 
-A strange attractor is the geometric shape that a chaotic system traces out over time. Despite being unpredictable moment to moment, the system is drawn irresistibly to this fractal structure — never repeating, but never escaping. Each attractor arises from just a few simple equations, yet the resulting shapes are infinitely complex.
+The first demonstration has eight of them, all flows in space. Each is described by three numbers. The first is positive, and says how fast neighbours part. The middle one is close to zero, because nothing is gained or lost along the path. The last is negative, and says how fast everything is squeezed flat.
 
-What makes an attractor "strange"? Three properties. First, fractal dimension — strange attractors have non-integer dimensions, existing between the classical dimensions. Second, sensitive dependence — nearby trajectories diverge exponentially, the butterfly effect. Third, dense orbits — a typical trajectory eventually comes arbitrarily close to every point on the attractor.
+How can a shape stretch for ever and still fit in a box? It folds. The French astronomer Michel Hénon found a simple map that does just that. Watch it in the second demonstration. A patch of colour is bent, squeezed and turned over, and then the same again. Its area shrinks to three tenths at every round. After twenty rounds it is a thread, folded so many times that you cannot count the layers. A baker treats dough in much the same way.
 
-The Lorenz attractor, discovered in 1963, started it all — two butterfly wings traced by a weather model. The Rossler attractor, designed in 1976 by Otto Rossler as a deliberately simple three-dimensional chaotic system, traces a single spiral that occasionally jumps to a higher loop. The Clifford attractors use sine and cosine functions to create flowing, organic patterns where every choice of parameters yields a unique artwork.
+In the third, change four numbers in a formula and get a new portrait each time. Ask for a random one. The search throws away those that run off to infinity or settle to a few dots, and keeps the ones that stretch.
 
-Strange attractors appear throughout the natural world. Weather dynamics exhibit them, explaining why long-term forecasting is fundamentally limited. The healthy heart shows chaotic variability — too much regularity can actually indicate disease. Financial markets display chaotic behavior. And brain dynamics may operate at the edge of chaos, balancing stability with the flexibility needed for thought.
+What is the dimension of such a thing? Cut across Hénon's attractor and you meet dust. Go along it and you meet lines. So the answer is one and a bit. You can work it out from the rates of stretching and squeezing, or by counting boxes, and both come to about one and a quarter.
 
-Explore the three-dimensional attractor gallery and the two-dimensional iterated map attractors to see chaos rendered as art.
+One warning. For Hénon's own choice of numbers, nobody has proved that the attractor is strange. A cycle far too long to notice has not been ruled out.

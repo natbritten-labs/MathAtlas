@@ -56,6 +56,14 @@ const MODEL_ID = 'eleven_multilingual_v2';
 // files stay clean — only the TTS input is modified. Add new entries as you
 // discover mispronunciations.
 const PRONUNCIATIONS = [
+  // Fractals names (checked against every narration: none of these patterns occurs in another module)
+  ['\\bHénon\\b', 'ay-NOHN'],
+  ['\\bAristid Lindenmayer\\b', 'AH-ris-tid LIN-den-my-er'],
+  ['\\bGaston Julia\\b', 'gas-TOHN zhoo-lee-AH'],
+  ['\\bGiuseppe\\b', 'joo-ZEP-peh'],
+  ['\\bMitsuhiro Shishikura\\b', 'mit-soo-HEE-roh shee-shee-KOO-rah'],
+  ['\\bOleksandr Sharkovskii\\b', 'oh-lek-SAHN-dr shar-KOFF-skee'],
+  ['\\bBenoit\\b', 'ben-WAH'],
   // Quantum Mechanics names (checked against every narration: none of these words occurs in another module)
   ['\\bSchrödinger\\b', 'SHRUR-ding-er'],
   ['\\bMendeleev\\b', 'men-duh-LAY-ef'],

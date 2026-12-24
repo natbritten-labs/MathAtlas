@@ -1,11 +1,6 @@
-/**
- * Strange attractor definitions and utilities
- *
- * Each attractor is defined by a system of differential equations
- * that produce beautiful, chaotic trajectories.
- */
+/** The flows and plane maps shown in the lessons on attractors. Their order is part of shared links, so add new ones at the end. */
 
-export interface AttractorParams {
+export interface Flow {
   name: string;
   description: string;
   params: Record<string, number>;
@@ -15,144 +10,129 @@ export interface AttractorParams {
     z: number,
     params: Record<string, number>
   ) => [number, number, number];
-  defaultScale: number;
-  defaultCenter: [number, number, number];
+  /** A start from which the orbit settles onto the attractor. */
+  start: [number, number, number];
+  /** A time step small enough for rk4. */
+  step: number;
+  /** The equations, one line each. */
+  equations: string[];
 }
 
-/**
- * Lorenz Attractor - The butterfly that started chaos theory
- */
-const lorenzAttractor: AttractorParams = {
+const lorenzAttractor: Flow = {
   name: 'Lorenz',
-  description: 'The butterfly that started chaos theory (1963)',
+  description: 'Edward Lorenz, 1963: three equations left over from a model of convection.',
   params: { sigma: 10, rho: 28, beta: 8 / 3 },
   derivative: (x, y, z, { sigma, rho, beta }) => [
     sigma * (y - x),
     x * (rho - z) - y,
     x * y - beta * z,
   ],
-  defaultScale: 0.5,
-  defaultCenter: [0, 0, 25],
+  start: [1, 1, 20],
+  step: 0.005,
+  equations: ['x′ = σ(y − x)', 'y′ = x(ρ − z) − y', 'z′ = xy − βz'],
 };
 
-/**
- * Rössler Attractor - Simpler cousin of Lorenz
- */
-const rosslerAttractor: AttractorParams = {
+const rosslerAttractor: Flow = {
   name: 'Rössler',
-  description: 'A simpler chaotic attractor discovered in 1976',
+  description: 'Otto Rössler, 1976: one fold and a single product of variables.',
   params: { a: 0.2, b: 0.2, c: 5.7 },
   derivative: (x, y, z, { a, b, c }) => [
     -y - z,
     x + a * y,
     b + z * (x - c),
   ],
-  defaultScale: 0.15,
-  defaultCenter: [0, 0, 0],
+  start: [1, 1, 0],
+  step: 0.01,
+  equations: ['x′ = −y − z', 'y′ = x + ay', 'z′ = b + z(x − c)'],
 };
 
-/**
- * Chen Attractor - Double-scroll attractor
- */
-const chenAttractor: AttractorParams = {
+const chenAttractor: Flow = {
   name: 'Chen',
-  description: 'A double-scroll attractor (1999)',
+  description: 'Guanrong Chen and Tetsushi Ueta, 1999: a relative of Lorenz’s system.',
   params: { a: 40, b: 3, c: 28 },
   derivative: (x, y, z, { a, b, c }) => [
     a * (y - x),
     (c - a) * x - x * z + c * y,
     x * y - b * z,
   ],
-  defaultScale: 0.3,
-  defaultCenter: [0, 0, 20],
+  start: [1, 1, 20],
+  step: 0.002,
+  equations: ['x′ = a(y − x)', 'y′ = (c − a)x − xz + cy', 'z′ = xy − bz'],
 };
 
-/**
- * Aizawa Attractor - Beautiful torus-like structure
- */
-const aizawaAttractor: AttractorParams = {
+const aizawaAttractor: Flow = {
   name: 'Aizawa',
-  description: 'A torus-like attractor with intricate structure',
+  description: 'A sphere with a tube through its axis, usually credited to Yoji Aizawa.',
   params: { a: 0.95, b: 0.7, c: 0.6, d: 3.5, e: 0.25, f: 0.1 },
   derivative: (x, y, z, { a, b, c, d, e, f }) => [
     (z - b) * x - d * y,
     d * x + (z - b) * y,
     c + a * z - (z * z * z) / 3 - (x * x + y * y) * (1 + e * z) + f * z * x * x * x,
   ],
-  defaultScale: 2,
-  defaultCenter: [0, 0, 0],
+  start: [0.1, 0, 0],
+  step: 0.01,
+  equations: ['x′ = (z − b)x − dy', 'y′ = dx + (z − b)y', 'z′ = c + az − z³/3 − (x² + y²)(1 + ez) + fzx³'],
 };
 
-/**
- * Thomas Attractor - Cyclically symmetric
- */
-const thomasAttractor: AttractorParams = {
+const thomasAttractor: Flow = {
   name: 'Thomas',
-  description: 'A cyclically symmetric attractor',
-  params: { b: 0.208186 },
+  description: 'René Thomas, 1999: the same rule for all three variables, taken in turn.',
+  // The value 0.208186 often quoted is where chaos sets in, and its exponent is barely above zero.
+  params: { b: 0.18 },
   derivative: (x, y, z, { b }) => [
     Math.sin(y) - b * x,
     Math.sin(z) - b * y,
     Math.sin(x) - b * z,
   ],
-  defaultScale: 1.5,
-  defaultCenter: [0, 0, 0],
+  start: [1, 0, 0.5],
+  step: 0.03,
+  equations: ['x′ = sin y − bx', 'y′ = sin z − by', 'z′ = sin x − bz'],
 };
 
-/**
- * Halvorsen Attractor - Twisted structure
- */
-const halvorsenAttractor: AttractorParams = {
+const halvorsenAttractor: Flow = {
   name: 'Halvorsen',
-  description: 'A twisted, looping attractor',
-  params: { a: 1.89 },
+  description: 'Three identical arms: turning x, y and z about changes nothing.',
+  // The value 1.89 often quoted settles to a closed loop (largest exponent zero); at 1.4 the motion is chaotic.
+  params: { a: 1.4 },
   derivative: (x, y, z, { a }) => [
     -a * x - 4 * y - 4 * z - y * y,
     -a * y - 4 * z - 4 * x - z * z,
     -a * z - 4 * x - 4 * y - x * x,
   ],
-  defaultScale: 0.4,
-  defaultCenter: [0, 0, 0],
+  start: [-1.5, -1.5, 0.5],
+  step: 0.004,
+  equations: ['x′ = −ax − 4y − 4z − y²', 'y′ = −ay − 4z − 4x − z²', 'z′ = −az − 4x − 4y − x²'],
 };
 
-/**
- * Dadras Attractor
- */
-const dadrasAttractor: AttractorParams = {
+const dadrasAttractor: Flow = {
   name: 'Dadras',
-  description: 'A flowing, ribbon-like attractor',
+  description: 'Sara Dadras and Hamid Reza Momeni, 2009.',
   params: { a: 3, b: 2.7, c: 1.7, d: 2, e: 9 },
   derivative: (x, y, z, { a, b, c, d, e }) => [
     y - a * x + b * y * z,
     c * y - x * z + z,
     d * x * y - e * z,
   ],
-  defaultScale: 0.3,
-  defaultCenter: [0, 0, 0],
+  start: [1, 1, 0],
+  step: 0.005,
+  equations: ['x′ = y − ax + byz', 'y′ = cy − xz + z', 'z′ = dxy − ez'],
 };
 
-/**
- * Sprott Attractor (variant B)
- */
-const sprottAttractor: AttractorParams = {
+const sprottAttractor: Flow = {
   name: 'Sprott',
-  description: 'One of many minimal chaotic flows by J.C. Sprott',
+  description: 'After case B of Julien Clinton Sprott’s 1994 search for the simplest chaotic flows, with a friction term added.',
   params: { a: 0.4, b: 1.0 },
   derivative: (x, y, z, { a, b }) => [
     y * z,
     x - y,
     b - x * y - a * z,
   ],
-  defaultScale: 1.5,
-  defaultCenter: [0, 0, 0],
+  start: [0.1, 0.1, 0.1],
+  step: 0.01,
+  equations: ['x′ = yz', 'y′ = x − y', 'z′ = b − xy − az'],
 };
 
-// 2D Attractors (Map iterations, not ODEs)
-
-/**
- * Hénon Map - Classic 2D strange attractor
- */
-export interface Map2DParams {
+export interface PlaneMap {
   name: string;
   description: string;
   params: Record<string, number>;
@@ -161,65 +141,51 @@ export interface Map2DParams {
     y: number,
     params: Record<string, number>
   ) => [number, number];
-  defaultScale: number;
-  defaultCenter: [number, number];
+  equations: string[];
 }
 
-const henonMap: Map2DParams = {
+const henonMap: PlaneMap = {
   name: 'Hénon',
-  description: 'Classic 2D strange attractor (1976)',
+  description: 'Michel Hénon, 1976: one fold and one squeeze, the simplest map with a strange attractor in the plane.',
   params: { a: 1.4, b: 0.3 },
   iterate: (x, y, { a, b }) => [
     1 - a * x * x + y,
     b * x,
   ],
-  defaultScale: 3,
-  defaultCenter: [0, 0],
+  equations: ['x → 1 − ax² + y', 'y → bx'],
 };
 
-/**
- * Clifford Attractor - Beautiful 2D patterns
- */
-const cliffordMap: Map2DParams = {
+const cliffordMap: PlaneMap = {
   name: 'Clifford',
-  description: 'Elegant curves with sine/cosine (Clifford Pickover)',
+  description: 'A formula made for its looks, named after Clifford Pickover.',
   params: { a: -1.4, b: 1.6, c: 1.0, d: 0.7 },
   iterate: (x, y, { a, b, c, d }) => [
     Math.sin(a * y) + c * Math.cos(a * x),
     Math.sin(b * x) + d * Math.cos(b * y),
   ],
-  defaultScale: 3,
-  defaultCenter: [0, 0],
+  equations: ['x → sin(ay) + c cos(ax)', 'y → sin(bx) + d cos(by)'],
 };
 
-/**
- * De Jong Attractor
- */
-const deJongMap: Map2DParams = {
+const deJongMap: PlaneMap = {
   name: 'De Jong',
-  description: 'Swirling patterns with sine functions',
+  description: 'Peter de Jong’s formula, printed in Scientific American in 1987.',
   params: { a: 1.641, b: 1.902, c: 0.316, d: 1.525 },
   iterate: (x, y, { a, b, c, d }) => [
     Math.sin(a * y) - Math.cos(b * x),
     Math.sin(c * x) - Math.cos(d * y),
   ],
-  defaultScale: 3,
-  defaultCenter: [0, 0],
+  equations: ['x → sin(ay) − cos(bx)', 'y → sin(cx) − cos(dy)'],
 };
 
-/**
- * Tinkerbell Map
- */
-const tinkerbellMap: Map2DParams = {
+const tinkerbellMap: PlaneMap = {
   name: 'Tinkerbell',
-  description: 'A chaotic map with complex boundary',
+  description: 'A quadratic map of the plane: z² with a tilt.',
   params: { a: 0.9, b: -0.6013, c: 2.0, d: 0.5 },
   iterate: (x, y, { a, b, c, d }) => [
     x * x - y * y + a * x + b * y,
     2 * x * y + c * x + d * y,
   ],
-  defaultScale: 10,
-  defaultCenter: [-0.5, -0.5],
+  equations: ['x → x² − y² + ax + by', 'y → 2xy + cx + dy'],
 };
 
 // Collection exports
@@ -234,47 +200,24 @@ export const ATTRACTORS_3D = [
   sprottAttractor,
 ];
 
+/** One step of the Ikeda map, light going round a ring of mirrors with a nonlinear material in its path (Kensuke Ikeda 1979, in a real form). */
+const ikedaMap: PlaneMap = {
+  name: 'Ikeda',
+  description: 'Laser light going round a ring of mirrors, through a material whose effect depends on how bright it is: Kensuke Ikeda, 1979.',
+  params: { a: 0.9 },
+  iterate: (x, y, { a }) => {
+    const t = 0.4 - 6 / (1 + x * x + y * y);
+    const [c, s] = [Math.cos(t), Math.sin(t)];
+    return [1 + a * (x * c - y * s), a * (x * s + y * c)];
+  },
+  equations: ['t = 0.4 − 6/(1 + x² + y²)', 'x → 1 + a(x cos t − y sin t)', 'y → a(x sin t + y cos t)'],
+};
+
 export const ATTRACTORS_2D = [
   henonMap,
   cliffordMap,
   deJongMap,
   tinkerbellMap,
+  ikedaMap,
 ];
 
-/**
- * RK4 integration step for 3D ODE attractors
- */
-export function rk4Step3D(
-  x: number,
-  y: number,
-  z: number,
-  dt: number,
-  derivative: (x: number, y: number, z: number, params: Record<string, number>) => [number, number, number],
-  params: Record<string, number>
-): [number, number, number] {
-  const [k1x, k1y, k1z] = derivative(x, y, z, params);
-  const [k2x, k2y, k2z] = derivative(
-    x + (k1x * dt) / 2,
-    y + (k1y * dt) / 2,
-    z + (k1z * dt) / 2,
-    params
-  );
-  const [k3x, k3y, k3z] = derivative(
-    x + (k2x * dt) / 2,
-    y + (k2y * dt) / 2,
-    z + (k2z * dt) / 2,
-    params
-  );
-  const [k4x, k4y, k4z] = derivative(
-    x + k3x * dt,
-    y + k3y * dt,
-    z + k3z * dt,
-    params
-  );
-
-  return [
-    x + (dt * (k1x + 2 * k2x + 2 * k3x + k4x)) / 6,
-    y + (dt * (k1y + 2 * k2y + 2 * k3y + k4y)) / 6,
-    z + (dt * (k1z + 2 * k2z + 2 * k3z + k4z)) / 6,
-  ];
-}

@@ -1,143 +1,74 @@
-'use client';
-
-import { FractalsPageLayout } from '@/components/Fractals/FractalsPageLayout';
+import React from 'react';
+import { PageHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Theorem } from '@/components/ProofTechniques/shared/Proof';
+import { FractalsPageLayout } from '@/components/Fractals/FractalsPageLayout';
+import { DemoSection, LessonLink, Prose } from '@/components/Fractals/shared/DemoSection';
+import { ZoomFourShapes } from '@/components/Fractals/Intro/ZoomFourShapes';
+import { BendALine } from '@/components/Fractals/Intro/BendALine';
+import { PictureOrRule } from '@/components/Fractals/Intro/PictureOrRule';
 
 export default function IntroPage() {
   return (
     <FractalsPageLayout slug="intro">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          What Are Fractals?
-        </h2>
-        <p className="text-foreground/80">
-          Fractals look similar at every scale: zoom in and you find copies of the whole, with
-          detail that never runs out. Coastlines, ferns, and clouds are full of them.
+      <PageHeader title="What Is a Fractal?" theme="teal">
+        <p>
+          Look closely at a circle and it turns into a straight line. Calculus rests on that: magnify almost any curve from a textbook and it goes smooth. This module is about the shapes that refuse.
         </p>
-        <DeepDive title="What Are Fractals?" accentColor="teal">
-          <p>
-            <strong>Fractals</strong> are mathematical objects with a peculiar property:
-            they look similar at every scale. Zoom in on a fractal, and you&apos;ll see
-            patterns that resemble the whole - a property called <strong>self-similarity</strong>.
-          </p>
-          <p>
-            Unlike smooth geometric shapes like circles and squares, fractals have
-            infinitely complex boundaries. The closer you look, the more detail you
-            see - detail that never stops, no matter how far you zoom.
-          </p>
-        </DeepDive>
-        <DeepDive title="Self-Similarity in Nature" accentColor="teal">
-          <p>
-            <strong>Coastlines:</strong> Zoom into a coastline and you see smaller bays within bays
-            within bays. The total length depends on your ruler size!
-          </p>
-          <p>
-            <strong>Trees &amp; Ferns:</strong> A branch looks like a small tree. A fern
-            frond&apos;s leaflet looks like a tiny fern. Nature uses fractal branching for
-            efficiency.
-          </p>
-          <p>
-            <strong>Clouds &amp; Mountains:</strong> Clouds have bumps on bumps on bumps. Mountain
-            ranges contain smaller ranges. Fractal geometry captures their rough complexity.
-          </p>
-        </DeepDive>
-        <DeepDive title="Fractal Dimension: Between the Lines" accentColor="teal">
-          <p>
-            A line is 1-dimensional. A plane is 2-dimensional. But what about the
-            coastline of Britain? It&apos;s more than a line (it winds and curves) but
-            less than a plane (it doesn&apos;t fill area). Its dimension is about 1.25.
-          </p>
-          <p>
-            <strong>The Coastline Paradox.</strong> How long is the coast of Britain? It depends
-            on your ruler:
-          </p>
-          <ul className="list-disc list-inside space-y-1 text-sm">
-            <li>With a 100km ruler: ~2,800 km</li>
-            <li>With a 50km ruler: ~3,400 km</li>
-            <li>With a 1m ruler: tens of thousands of km</li>
-            <li>As ruler → 0: length → infinity!</li>
-          </ul>
-          <p>
-            This is why we need <strong>fractal dimension</strong> - it measures how
-            the &quot;amount&quot; of a shape scales with zoom level. It can be any number,
-            not just integers!
-          </p>
-        </DeepDive>
-        <DeepDive title="The Connection to Chaos" accentColor="teal">
-          <p>
-            Fractals and chaos are deeply connected. Chaotic systems often produce
-            fractal structures:
-          </p>
-          <p>
-            <strong>Strange Attractors:</strong> The Lorenz attractor has fractal dimension ~2.06.
-            Chaotic systems are drawn to these fractal shapes in their phase space.
-          </p>
-          <p>
-            <strong>Fractal Basin Boundaries:</strong> The boundary between different behaviors
-            is often fractal. This is why tiny changes can lead to completely different outcomes.
-          </p>
-        </DeepDive>
-        <DeepDive title="What You'll Explore" accentColor="teal">
-          <ul className="space-y-2">
-            <li>
-              <strong>Mandelbrot & Julia Sets</strong> - GPU-accelerated infinite zoom
-              into mathematical beauty
-            </li>
-            <li>
-              <strong>Lorenz Attractor</strong> - 3D visualization of the butterfly
-              that started chaos theory
-            </li>
-            <li>
-              <strong>Bifurcation Diagrams</strong> - Watch order descend into chaos
-              as parameters change
-            </li>
-            <li>
-              <strong>Cellular Automata</strong> - Simple rules creating lifelike
-              complexity
-            </li>
-            <li>
-              <strong>Classic Fractals</strong> - Sierpinski, Koch, and friends
-            </li>
-          </ul>
-        </DeepDive>
-      </section>
+      </PageHeader>
 
-      {/* Key Concepts */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Key Concepts in This Module
-        </h2>
-        <div className="space-y-3">
-          <div className="flex gap-3">
-            <span className="text-emerald-500 font-bold">1.</span>
-            <p className="text-foreground/80">
-              <strong>Iteration</strong> - Simple rules applied repeatedly create
-              infinite complexity
-            </p>
-          </div>
-          <div className="flex gap-3">
-            <span className="text-emerald-500 font-bold">2.</span>
-            <p className="text-foreground/80">
-              <strong>Self-similarity</strong> - Parts resemble the whole at
-              different scales
-            </p>
-          </div>
-          <div className="flex gap-3">
-            <span className="text-emerald-500 font-bold">3.</span>
-            <p className="text-foreground/80">
-              <strong>Sensitive dependence</strong> - Tiny changes lead to vastly
-              different outcomes
-            </p>
-          </div>
-          <div className="flex gap-3">
-            <span className="text-emerald-500 font-bold">4.</span>
-            <p className="text-foreground/80">
-              <strong>Emergence</strong> - Complex behavior arises from simple rules
-            </p>
-          </div>
-        </div>
-      </section>
+      <DemoSection title="Which Shapes Go Smooth?" try="Zoom in steadily, and guess which of the four will go straight first." demo={<ZoomFourShapes />} minHeight={620}>
+        <Prose>
+          Benoit Mandelbrot made up the word <em>fractal</em> in 1975, from the Latin <em>fractus</em>, broken. He wanted one name for shapes that stay rough however far you go in: coastlines, clouds, the paths of drifting particles, and a gallery of
+          strange curves that mathematicians had built since the 1870s, mostly to prove that intuition can fail.
+        </Prose>
+        <Prose>
+          There is no single agreed definition. Usually the word means detail at every scale, often with parts that resemble the whole, and a <LessonLink slug="measuring-roughness">dimension</LessonLink> larger than the shape’s plain appearance suggests.
+          In nature the detail always stops somewhere, at the size of a pebble or an atom at the latest.
+        </Prose>
+      </DemoSection>
+
+      <DemoSection title="A Rule That Never Stops" try="Drag the three amber points. Every straight piece of the curve is bent in the same way." demo={<BendALine />} minHeight={820}>
+        <Prose>
+          Three points are all it takes. The first round bends the line. The second bends every piece of the bent line, and so on. After seven rounds there are more than sixteen thousand pieces, but nothing was added to the description: it is still three
+          points and the word <em>repeat</em>.
+        </Prose>
+        <Theorem name="Hutchinson, 1981">
+          If every piece of the rule is shorter than the line it replaces, the curves of successive rounds close in on one definite limit, and no other shape that is closed, bounded and not empty is left unchanged by the rule.
+        </Theorem>
+        <Prose>
+          That limit is the fractal. What the screen shows is an early round, stopped when the pieces are about as small as its dots. <LessonLink slug="the-chaos-game">The Chaos Game</LessonLink> shows why the limit exists.
+        </Prose>
+      </DemoSection>
+
+      <DemoSection title="A Picture or a Rule?" try="Magnify until the first picture breaks into squares." demo={<PictureOrRule />} minHeight={680}>
+        <Prose>
+          A photograph has only the detail that was stored. A fractal is a recipe, and asking for a closer look means running the recipe again. That is why this module draws everything live. It also means that every picture here is finite: when detail comes from
+          the rule the text says so, and when a picture stops because the arithmetic or the patience of the computer has run out, it says that too.
+        </Prose>
+        <DeepDive title="Older monsters" accentColor="teal">
+          <p>
+            In 1872 Karl Weierstrass showed the Berlin Academy a continuous curve that has no slope at any point. Georg Cantor published his dust in 1883, Helge von Koch his snowflake curve in 1904, and Wacław Sierpiński his triangle in 1915. Each was
+            offered as a warning about careless reasoning. Mandelbrot’s point was that nature had been drawing such shapes all along.
+          </p>
+          <p>
+            The four shapes above also show that endless roughness needs more than a corner. A star keeps its corners at any magnification, but away from a few points it is as smooth as a line. A fractal is rough nearly everywhere.
+          </p>
+        </DeepDive>
+      </DemoSection>
+
+      <SummaryCard title="Key Takeaways" theme="teal">
+        <ul className="space-y-2 text-sm">
+          <li>Most familiar curves become straight under magnification. Fractals stay rough at every scale.</li>
+          <li>A short rule, repeated, can hold unlimited detail. A stored picture cannot.</li>
+          <li>Measured things such as coastlines are rough only over a range of scales, and maps of them run out sooner than the things do.</li>
+          <li>Mandelbrot named fractals in 1975. The first examples are a century older.</li>
+        </ul>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also: <ModuleLink href="/topology/strange-spaces">Strange Spaces</ModuleLink> for more shapes that broke the rules, and <ModuleLink href="/differential-calculus">Differential Calculus</ModuleLink> for the smooth world this one leaves behind.
+        </p>
+      </SummaryCard>
     </FractalsPageLayout>
   );
 }

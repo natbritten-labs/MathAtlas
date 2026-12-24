@@ -1,11 +1,11 @@
-Welcome to Bifurcation and Chaos — where order gives way to unpredictability through a beautiful cascade.
+Take a number between zero and one. Multiply it by one minus itself, multiply by a number called r, and repeat. That is all. Yet for some values of r the results settle down, for others they alternate, and for others they never repeat at all.
 
-The logistic map is perhaps the simplest equation that produces chaos: x sub n plus one equals r times x sub n times the quantity one minus x sub n. What happens depends entirely on the parameter r.
+Think of the numbers as an insect population. With few insects, the next generation is larger. With many, food runs short. In the first demonstration, a path climbs up to the curve and across to the diagonal, once for every generation. In the chaotic example, switch on the second start. The two begin almost together, and before long they have nothing in common.
 
-For r less than 3, the system settles to a single stable value. Increase r past 3, and something remarkable happens — the system begins oscillating between two values. A bifurcation has occurred. Increase r further, and the period doubles again to 4, then 8, then 16. The gaps between doublings get smaller and smaller, converging at r approximately 3.57, where the system plunges into chaos.
+Then look at every value of r at once. A single line means a steady state. It splits into two, then four, then eight, and the splits come faster and faster until chaos sets in. But look for the gaps. In the largest one, order returns for a while, with a cycle of just three.
 
-Mitchell Feigenbaum discovered that the ratio of the gaps between successive bifurcation points approaches a universal constant: 4.669 and so on. This Feigenbaum constant appears in a vast class of systems with period-doubling routes to chaos — not just the logistic map. Every map with a quadratic maximum shares the same constant, no matter its other details.
+In nineteen seventy-five Mitchell Feigenbaum measured the distances between the splits with a pocket calculator. Each is about four point six six nine times as long as the next. Then he tried a different formula, and found the same number. In the third demonstration you can repeat his discovery on more than one map. Any smooth map with a single rounded hump will do.
 
-Even in the chaotic regime, order is not entirely gone. Look carefully at the bifurcation diagram near r equals 3.83 — a window of period 3 suddenly appears in the midst of chaos. Tien-Yien Li and James Yorke proved that period 3 implies chaos: if a system has a period-3 orbit, it must also have orbits of every other period.
+The last demonstration is about cycles you cannot see. If a continuous map has a cycle of length three, it has cycles of every other length as well. Li and Yorke proved it in nineteen seventy-five, and gave chaos its name. A Ukrainian mathematician, Oleksandr Sharkovskii, had proved even more eleven years earlier.
 
-The Lyapunov exponent quantifies chaos. When it is negative, the system is stable. When positive, nearby trajectories diverge exponentially — the hallmark of chaos. Explore the cobweb plot to see iteration in action: starting at a point on the x-axis, go up to the parabola, across to the diagonal, and repeat.
+Remember that nothing here is random. Each value fixes the next one completely. What is lost is only our power to look ahead, because every small error grows.

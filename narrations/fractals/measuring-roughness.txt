@@ -1,0 +1,9 @@
+A Koch curve is infinitely long, and it has no area. Ask for its length or its area and you get nowhere. So ask something else: as you look closer, how fast does the number of pieces grow?
+
+Take a line and halve the scale. It splits into two copies of itself. A square splits into four, and a cube into eight. Two, four, eight: the power of two is the dimension. Now do the same with the Koch curve. It is made of four copies of itself, each a third of the size. The power of three that gives four is about one point two six. The curve takes up more room than a line, and less than a patch of the plane.
+
+Most rough things are not made of exact copies. For those there is the dimension meter. Lay a grid over the shape and count the boxes it touches. Make the boxes smaller and count again. On logarithmic scales the counts fall near a straight line, and its slope is an estimate of the dimension. Try it on a coastline, and then draw something yourself and measure that.
+
+It is only an estimate. A true dimension is defined by boxes that shrink to nothing, and no computer can go that far. With the coarsest grids a few boxes cover everything. With the finest, the drawing runs out of detail. That is why the range of sizes is shown beside the answer.
+
+The last demonstration builds a shape from pieces of different sizes. No single scale fits all of them, but one equation does. Raise each size to the same power, and choose the power that makes the total exactly one. That power is the dimension, as long as the pieces do not overlap. When they do overlap, the equation gives only an upper limit, and finding the true value can be a research problem.

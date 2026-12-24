@@ -1,106 +1,82 @@
-'use client';
-
-import { FractalsPageLayout } from '@/components/Fractals/FractalsPageLayout';
+import React from 'react';
+import { PageHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Formula, TheoremProof } from '@/components/ProofTechniques/shared/Proof';
+import { FractalsPageLayout } from '@/components/Fractals/FractalsPageLayout';
+import { DemoSection, LessonLink, Prose } from '@/components/Fractals/shared/DemoSection';
+import { EscapeRadius } from '@/components/Fractals/Mandelbrot/EscapeRadius';
+import { JuliaAtlas } from '@/components/Fractals/Mandelbrot/JuliaAtlas';
 import { MandelbrotExplorer } from '@/components/Fractals/Mandelbrot/MandelbrotExplorer';
 
 export default function MandelbrotPage() {
   return (
     <FractalsPageLayout slug="mandelbrot">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Infinite Complexity from z² + c
-        </h2>
-        <p className="text-foreground/80">
-          Square a number, add a constant, repeat. That one rule draws the Mandelbrot set, and its
-          edge never runs out of detail, however far you zoom.
+      <PageHeader title="The Mandelbrot Set" theme="teal">
+        <p>
+          Start at 0. Square, add a fixed number c, and repeat. For some c the results run off to infinity and for others they never do. Colour the plane by which happens, and the shape that appears has no smooth edge anywhere you look.
         </p>
-      </section>
+      </PageHeader>
 
-      {/* Main Demo */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Explore the Mandelbrot Set
-        </h2>
-        <p className="text-foreground/80 mb-6">
-          Drag to pan and scroll to zoom into the boundary, or use the &quot;Famous Locations&quot;
-          buttons to jump to the best spots. Look for tiny copies of the whole set.
+      <DemoSection title="The Explorer" try="Pick a place, or drag and zoom on your own. The small picture shows the Julia set of the point under your pointer." demo={<MandelbrotExplorer />} minHeight={1100}>
+        <Prose>
+          The picture is recomputed at every step, so detail comes from the rule and not from a stored image. Ordinary computer numbers carry about sixteen digits, which run out at a magnification of some ten million million. Beyond that one point, the
+          centre, is followed with about 120 digits, and every other pixel by its tiny difference from the centre. The mathematics has no last level; this explorer stops at a magnification of about 10<sup>80</sup>, the depth its arithmetic has
+          been tested for.
+        </Prose>
+        <DeepDive title="How the deep zoom works" accentColor="teal">
+          <p>
+            Let Z<sub>n</sub> be the orbit of the centre C, worked out in long arithmetic, and let a nearby pixel be C + e with orbit Z<sub>n</sub> + d<sub>n</sub>. Subtracting one rule from the other gives
+          </p>
+          <Formula>
+            d<sub>n+1</sub> = 2 Z<sub>n</sub> d<sub>n</sub> + d<sub>n</sub>² + e.
+          </Formula>
+          <p>
+            Every quantity here is small or of ordinary size, so ordinary numbers will do, and only one orbit needs the long ones. K. I. Martin described the method in 2013. It can fail when a pixel’s orbit passes closer to 0 than its own
+            difference from the centre. The cure used here is to notice when that happens and measure the pixel from the start of the reference orbit instead.
+          </p>
+          <p>The results have been compared with direct 400-bit iteration, pixel by pixel, in views down to 10<sup>−100</sup> across.</p>
+        </DeepDive>
+      </DemoSection>
+
+      <DemoSection title="Two Is Far Enough" try="Raise the number of steps and watch the shape close in. Then try a smaller circle." demo={<EscapeRadius />} minHeight={820}>
+        <Prose>No computer can wait for ever to see whether an orbit escapes. It does not have to: once an orbit is further than 2 from 0, its fate is sealed.</Prose>
+        <TheoremProof kind="Theorem" name="The escape radius" statement={<>If some point of the orbit of 0 under z² + c lies further than 2 from 0, the orbit goes to infinity.</>}>
+          <p>
+            Suppose first that |c| ≤ 2 and |z| = 2 + ε with ε &gt; 0. Then |z² + c| ≥ |z|² − |c| ≥ (2 + ε)² − 2 &gt; 2 + 4ε. The excess over 2 at least quadruples at each step, so it grows without limit.
+          </p>
+          <p>
+            Now suppose |c| &gt; 2. The orbit starts 0, c. Whenever |z| ≥ |c| we have |z² + c| ≥ |z|² − |c| ≥ |z|² − |z| = |z|(|z| − 1) ≥ |z|(|c| − 1). Since |c| − 1 &gt; 1, the distances grow at least as fast as a geometric progression.
+          </p>
+        </TheoremProof>
+        <Prose>
+          So the Mandelbrot set lies inside the disc of radius 2, and it is what remains after infinitely many trims. A point that escapes is certainly outside. A point that has not escaped yet is only a suspect, and every picture of the set has to say
+          how long it waited.
+        </Prose>
+      </DemoSection>
+
+      <DemoSection title="A Map of Julia Sets" try="Drag c, and raise the number of Julia sets on the map." demo={<JuliaAtlas />} minHeight={820}>
+        <Prose>
+          Each c has a <LessonLink slug="julia">Julia set</LessonLink> of its own, drawn in a different plane: there c is fixed and the starting point varies. Pierre Fatou and Gaston Julia proved around 1918 that it is in one piece when the orbit of 0 stays
+          bounded, and dust when that orbit escapes. The Mandelbrot set is the record of which is which.
+        </Prose>
+        <Prose>
+          Robert Brooks and Peter Matelski printed a rough picture of the set, made of asterisks, in a paper written for a conference of 1978 and published in 1981. Benoit Mandelbrot saw it in detail at IBM in March 1980. Adrien Douady and John Hubbard, who
+          named it after Mandelbrot, proved two years later that it too is in one piece, though pictures of the time seemed to show loose specks.
+        </Prose>
+      </DemoSection>
+
+      <SummaryCard title="Key Takeaways" theme="teal">
+        <ul className="space-y-2 text-sm">
+          <li>A number c belongs to the Mandelbrot set when the orbit of 0 under z² + c stays bounded.</li>
+          <li>An orbit that passes distance 2 never comes back, so escape can be proved in a finite number of steps. Membership usually cannot be read off a picture.</li>
+          <li>The set is a map: inside it, Julia sets are connected; outside it, they are dust.</li>
+          <li>Small copies of the whole set appear at every depth, each joined to the rest by threads too thin to see.</li>
+        </ul>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also: <LessonLink slug="inside-the-mandelbrot-set">Inside the Mandelbrot Set</LessonLink> for its bulbs, rays and open questions, and <ModuleLink href="/complex-analysis">Complex Analysis</ModuleLink> for the arithmetic of the plane.
         </p>
-        <MandelbrotExplorer />
-        <DeepDive title="Infinite Complexity from z² + c" accentColor="teal">
-          <p>
-            The <strong>Mandelbrot set</strong> is perhaps the most famous mathematical
-            object in the world. Despite being defined by the simplest possible iteration
-            - just squaring and adding - it contains infinite complexity at every scale.
-          </p>
-          <p>
-            Zoom in anywhere on the boundary, and you&apos;ll discover new patterns,
-            spirals, and even tiny copies of the whole set nested infinitely deep.
-          </p>
-          <p>
-            This GPU-accelerated explorer renders the Mandelbrot set in real-time.
-          </p>
-        </DeepDive>
-        <DeepDive title="The Mathematics" accentColor="teal">
-          <p>
-            For each point <code>c</code> in the complex plane, we iterate:
-          </p>
-          <div className="bg-gray-100 dark:bg-gray-900 rounded p-4 font-mono text-lg text-center">
-            z<sub>n+1</sub> = z<sub>n</sub>² + c
-          </div>
-          <p>
-            Starting with z<sub>0</sub> = 0. The Mandelbrot set is all points c
-            where this sequence <strong>stays bounded</strong> (doesn&apos;t escape
-            to infinity).
-          </p>
-          <p>
-            <strong>Inside the Set (Black):</strong> Points where the iteration never escapes. The
-            sequence stays bounded forever, oscillating or converging.
-          </p>
-          <p>
-            <strong>Outside the Set (Colored):</strong> Points where the iteration escapes to
-            infinity. Color indicates how quickly it escapes - smooth coloring creates the
-            beautiful gradients.
-          </p>
-        </DeepDive>
-        <DeepDive title="Self-Similarity and Mini Mandelbrots" accentColor="teal">
-          <p>
-            One of the most remarkable features is <strong>self-similarity</strong>.
-            Zoom into the boundary and you&apos;ll find:
-          </p>
-          <ul className="list-disc list-inside space-y-2">
-            <li>
-              <strong>Mini Mandelbrots:</strong> Tiny copies of the entire set,
-              connected by intricate filaments
-            </li>
-            <li>
-              <strong>Spirals:</strong> Logarithmic spirals appearing everywhere
-            </li>
-            <li>
-              <strong>Seahorses and Elephants:</strong> Named regions with
-              distinctive patterns
-            </li>
-            <li>
-              <strong>Infinite detail:</strong> No matter how deep you zoom, there&apos;s
-              always more structure
-            </li>
-          </ul>
-        </DeepDive>
-        <DeepDive title="Why Is Such a Simple Formula So Complex?" accentColor="teal">
-          <p>
-            The Mandelbrot set lies at the boundary between order and chaos. Points
-            just inside behave very differently from points just outside - this
-            sensitive dependence creates the intricate boundary.
-          </p>
-          <p>
-            The boundary has <strong>infinite length</strong> but encloses
-            <strong> finite area</strong>. Its fractal dimension is exactly 2,
-            meaning it&apos;s &quot;as complicated as possible&quot; while still being
-            a 1D curve. This makes it a truly remarkable mathematical object.
-          </p>
-        </DeepDive>
-      </section>
+      </SummaryCard>
     </FractalsPageLayout>
   );
 }

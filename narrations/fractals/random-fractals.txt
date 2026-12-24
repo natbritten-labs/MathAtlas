@@ -1,0 +1,9 @@
+No two clouds are copies of each other, and no cloud contains an exact copy of itself. Yet a small piece of cloud looks much like a large one. Its details differ, but its statistics are the same. Chance is good at making such things.
+
+The simplest is the path of a drifting particle. The botanist Robert Brown saw grains jitter in water in eighteen twenty-seven. In the first demonstration, magnify the amber stretch of such a path. It looks just like the whole. There is a catch, though. Doubling the size of the picture means four times as many steps, so distance grows like the square root of time. That is why the path has no speed at any moment.
+
+Next, mountains. Start with four corners. Set the middle to their average, plus a random shift. Do the same for each smaller square, with smaller shifts. A single dial says how quickly the shifts shrink. Turn it down and the ground is all spikes. Turn it up and you get rolling hills. The method was used in films, and it knows nothing about rivers.
+
+The third demonstration grows like frost. One particle sits still. Others wander in from far away, one at a time, and stop where they touch. The tips catch them before they can reach the gaps, so tips grow and gaps stay empty. The rule could hardly be simpler, and very little about it has been proved.
+
+In the last one, open the cells of a sheet at random, and pour in water from the top. With half of them open, it soaks in a little way and stops. Open a few more, and near fifty-nine in a hundred, it suddenly gets through. Right at that point the wet region is a fractal. Many fractals turn up in this way, at the edge between one kind of behaviour and another.

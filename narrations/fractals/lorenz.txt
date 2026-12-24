@@ -1,9 +1,11 @@
-Welcome to the Lorenz Attractor — the butterfly that started chaos theory.
+In the winter of nineteen sixty-one, Edward Lorenz wanted a second look at a weather simulation. He typed in numbers from a printout and started the computer again half-way through. The printout gave three decimals. The machine had been using six. Within two months of simulated weather, the new run had nothing in common with the old one.
 
-In 1963, meteorologist Edward Lorenz made a startling discovery. While running a weather simulation, he rounded one number from 0.506127 to 0.506 — a tiny change in the fourth decimal place. The entire simulation diverged completely, producing a totally different weather pattern. This was the first clear demonstration that some systems are inherently unpredictable, not because we lack information, but because tiny errors grow exponentially fast.
+Lorenz boiled the effect down to three short equations, and published them in nineteen sixty-three. Their path traces the butterfly in the first demonstration. Turn it round. Then add a second start very close to the first, and press play. They travel together for a while, and then they part, one on each wing.
 
-This sensitive dependence on initial conditions became known as the butterfly effect: the idea that a butterfly flapping its wings in Brazil could set off a tornado in Texas. The Lorenz attractor is the visual shape this chaotic system traces in three-dimensional space — the iconic butterfly wings.
+The sums were done by Ellen Fetter, on a computer the size of a desk, and Margaret Hamilton had done the job before her. Hamilton went on to lead the team that wrote the flight software for Apollo.
 
-The system is defined by three coupled differential equations with parameters sigma, rho, and beta. At the classic values sigma equals 10, rho equals 28, and beta equals 8 over 3, the system is chaotic. The trajectory spirals around one wing for a while, then unpredictably switches to the other. When it switches and how long it stays on each side is impossible to predict long-term.
+How long does a forecast last? In the second demonstration, make the starting error ten times smaller. You gain about two and a half units of time. Make it ten times smaller again, and you gain the same amount, and no more. Each extra digit of accuracy costs more effort and buys the same short extension. That does not mean that everything is unknowable. Both runs draw the same butterfly. The weather is lost, but the climate is not.
 
-The Lorenz attractor is a strange attractor — a fractal shape with dimension approximately 2.06. It is more than a surface but less than a solid. The trajectory fills space in a peculiar fractal way, never repeating but never escaping. Enable the diverging paths mode in the demo to watch two particles starting just 0.001 apart eventually end up in completely different places — chaos made visible.
+Lorenz also found order in it. Write down the height of every peak, and plot each one against the next. The points line up along a sharp tent. So a flow in three dimensions behaves almost like a rule for a single number.
+
+One worry remained. Could the butterfly be a trick of the computer? Warwick Tucker settled that with a proof announced in nineteen ninety-nine. The attractor is real, it is strange, and it survives small changes in the equations.

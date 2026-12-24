@@ -1,9 +1,11 @@
-Welcome to Julia Sets — an infinite family of fractals, one for every point in the complex plane.
+Take a point in the plane. Square it as a complex number, add a fixed number called c, and do it again. And again. Some starting points fly off to infinity. Others stay near home for ever. The border between them is called the Julia set of c, and it is almost never a smooth curve.
 
-While the Mandelbrot set is a single object, Julia sets are parametrized by a complex number c. The formula is the same — z squared plus c — but now c is held constant while we vary the starting point z. Each choice of c produces a different Julia set with its own character and beauty.
+In the first demonstration, drag the blue starting point and watch its path. Then drag the amber point, which is c. When c is zero, there is no mystery. Points inside the circle of radius one fall to the centre, and points outside it fly away. Move c a little, and the circle buckles.
 
-Named after French mathematician Gaston Julia, who studied them in 1918 — decades before computers — these sets reveal a deep connection to the Mandelbrot set. The Mandelbrot set is essentially a map of all possible Julia sets. When c is inside the Mandelbrot set, the corresponding Julia set is connected — a single piece. When c is outside, the Julia set shatters into a totally disconnected Cantor dust of infinitely many separate points. Points on the boundary of the Mandelbrot set produce the most intricate Julia sets.
+Now colour every starting point by its fate. That is the explorer. Drag c about on the small map and the picture changes shape, from a wrinkled disc to a rabbit, to lightning, to dust. The dark region holds the points that had not escaped when the counting stopped. The page is careful about those words, because some of them might have escaped later.
 
-Some Julia sets have earned names. The Douady Rabbit, at c approximately negative 0.123 plus 0.745 i, has three ears meeting at points. The Dendrite, at c equals i, is a tree-like branching structure with no interior. Siegel disks contain smooth regions where iteration acts as pure rotation.
+The theory is older than the pictures. Gaston Julia and Pierre Fatou worked it out around nineteen eighteen, with pencil and paper. Neither of them ever saw an image like these.
 
-Click on the mini Mandelbrot set in the explorer to choose a parameter c and watch the corresponding Julia set appear. Try the animate button to see Julia sets morph continuously as c traces a path through the complex plane. The visual connection between the Mandelbrot map and its Julia set family is one of the most beautiful relationships in all of mathematics.
+They also proved something remarkable. A Julia set is either all in one piece, or it is a dust in which no two points are connected. There is nothing in between. And a single path decides which it is: the one that starts at zero. If it stays bounded, the set is in one piece. If it escapes, the set is dust.
+
+The last demonstration shows why. Start with a large disc and run the rule backwards. As long as c lies inside the region, the next region is in one piece. At the first round where c is left outside, the region splits in two. From then on, every piece splits again.

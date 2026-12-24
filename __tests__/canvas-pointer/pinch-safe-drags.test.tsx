@@ -107,11 +107,21 @@ describe('drag canvases keep pinch-zoom', () => {
     ['Kuratowski', () => render(<KuratowskiTheorem />)],
     ['Planarity', () => render(<PlanarityTester />)],
     ['Game of Life', () => render(<GameOfLife initialPattern="clear" />)],
-    ['Mandelbrot', () => render(<MandelbrotExplorer />)],
   ])('%s', (_name, mount) => {
     const { container } = mount();
     const canvas = container.querySelector('canvas')!;
     expect(canvas.style.touchAction).toBe('pinch-zoom');
+  });
+
+  // The Mandelbrot explorer handles pinches itself. One finger scrolls the page until a button gives it the picture.
+  it('Mandelbrot', () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('coarse'), media: query, addEventListener() {}, removeEventListener() {} }));
+    const { container } = render(<MandelbrotExplorer />);
+    const canvas = container.querySelector('canvas')!;
+    expect(canvas.style.touchAction).toBe('pan-y');
+    fireEvent.click(screen.getByRole('button', { name: 'Move the picture with one finger' }));
+    expect(canvas.style.touchAction).toBe('none');
+    vi.unstubAllGlobals();
   });
 });
 
