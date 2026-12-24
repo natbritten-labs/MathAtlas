@@ -140,7 +140,7 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     status: 'lean',
     verdict: 'Yes with a smooth force, according to a Lean proof; without one, only claimed',
     detail:
-      'The prize goes for proving any one of four statements: A and B say that a flow left alone stays smooth, C and D that a flow under a smooth force can break down. OpenAI’s Lean proof is of C and D. Deep Bhattacharjee, an outside researcher, rebuilt it and matched its statements to Google DeepMind’s version of the problem. A preprint finds that OpenAI’s written argument differs from the Lean one in places. Alpöge and Buckmaster claim breakdown with no force, but part of their computation hasn’t been released.',
+      'The prize goes for proving any one of four statements: A and B say that a flow left alone stays smooth, C and D that a flow under a smooth force can break down. OpenAI’s Lean proof is of C and D. Google DeepMind’s collection of formal problems lists both as solved by it, an outside researcher, Deep Bhattacharjee, has re-run it, and Zhen Lei and Xiao Ren have posted a simpler proof of their own. OpenAI’s written argument differs from the Lean one in places, another preprint finds. Alpöge and Buckmaster claim breakdown with no force, but part of their computation hasn’t been released.',
     parts: [
       { label: 'Flow stays smooth in two dimensions', status: 'proved' },
       { label: 'Breakdown with a smooth force (C and D)', status: 'lean' },
@@ -455,7 +455,7 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
   },
   {
     id: 'four-colour-theorem',
-    name: 'Four colour theorem',
+    name: 'Four color theorem',
     field: 'computing',
     question: 'Can every flat map be coloured with four colours so that neighbouring regions always differ?',
     status: 'proved',
