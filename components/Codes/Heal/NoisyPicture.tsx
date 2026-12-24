@@ -62,7 +62,7 @@ export function NoisyPicture() {
             <ActionButton key={k} onClick={() => setPicture([...PICTURES[k]])}>{{ heart: 'Heart', rocket: 'Rocket', message: 'HI' }[k]}</ActionButton>
           ))}
           <ActionButton onClick={() => setPicture(new Array<number>(PICTURE_SIZE ** 2).fill(0))}>Clear</ActionButton>
-          <ToggleButton pressed={drawing} onPressedChange={setDrawing} className="sm:hidden">Draw with a finger</ToggleButton>
+          <ToggleButton pressed={drawing} onPressedChange={setDrawing} className="pointer-fine:hidden">Draw with a finger</ToggleButton>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <DemoStat value={`${COST[how]}×`} label="bits sent for each bit of picture" />

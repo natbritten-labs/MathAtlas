@@ -77,6 +77,7 @@ export default function ErrorCorrectingCodesOverview() {
         <ModuleLink href="/how-computers-work">How Computers Work</ModuleLink> for bits, memory and networks, and{' '}
         <ModuleLink href="/quantum">Quantum Computing</ModuleLink> for the qubits that quantum codes protect.
       </p>
+      <p className="text-xs text-muted-foreground mt-3">QR Code is a registered trademark of DENSO WAVE INCORPORATED in Japan and in other countries.</p>
     </ModuleOverviewLayout>
   );
 }

@@ -39,7 +39,7 @@ export function PaintGrid({
 }) {
   const [ref, measured] = useWidth<HTMLDivElement>(320);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const width = Math.max(120, Math.min(max, measured));
+  const width = Math.max(40, Math.min(max, measured));
   const cell = width / cols;
   const height = cell * rows;
   const [cursor, setCursor] = useState<number | null>(null);
@@ -55,10 +55,14 @@ export function PaintGrid({
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = background;
     ctx.fillRect(0, 0, width, height);
-    const gap = smooth || cell < 7 ? -0.35 : 1;
+    // Edges are rounded to whole device pixels so that neighbouring cells meet exactly.
+    const gap = smooth || cell < 7 ? 0 : 1;
+    const edge = (k: number) => Math.round(k * cell * dpr) / dpr;
     for (let i = 0; i < cols * rows; i++) {
+      const c = i % cols;
+      const r = Math.floor(i / cols);
       ctx.fillStyle = colour(i);
-      ctx.fillRect((i % cols) * cell, Math.floor(i / cols) * cell, cell - gap, cell - gap);
+      ctx.fillRect(edge(c), edge(r), edge(c + 1) - edge(c) - gap, edge(r + 1) - edge(r) - gap);
     }
     const box = (i: number, c: string, w: number) => {
       ctx.strokeStyle = c;

@@ -134,3 +134,19 @@ export function judge(result: RsResult, sent: readonly number[]): Verdict {
   if (result.word.some((v, i) => v !== sent[i])) return 'fooled';
   return result.changed.length === 0 ? 'clean' : 'repaired';
 }
+
+/**
+ * Share of all words that lie within reach of some codeword, for a decoder repairing t = ⌊checks/2⌋
+ * errors. Damage beyond the limit lands more or less at random, so this estimates how often it fools
+ * the decoder.
+ */
+export function coveredShare(f: Field, n: number, checks: number): number {
+  const t = Math.floor(checks / 2);
+  let term = 1;
+  let ball = 1;
+  for (let j = 1; j <= t; j++) {
+    term *= ((n - j + 1) / j) * (f.size - 1);
+    ball += term;
+  }
+  return ball / f.size ** checks;
+}
