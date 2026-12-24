@@ -3,7 +3,7 @@
 import React from 'react';
 import { INK } from './palette';
 
-export { Axes, PixelSvg, WRAP_STAT, linear, niceTicks, pathThrough, superscript, useLoop, useWidth } from '@/components/CollatzConjecture/shared/chart';
+export { Axes, PixelSvg, WRAP_STAT, linear, pathThrough, superscript, useLoop, useWidth } from '@/components/CollatzConjecture/shared/chart';
 
 /** The dark drawing surface at the top of a demo. */
 export function Board({ children, className = '', boardRef }: { children: React.ReactNode; className?: string; boardRef?: React.Ref<HTMLDivElement> }) {

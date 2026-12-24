@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { SpherePackingPageLayout } from '@/components/SpherePacking/SpherePackingPageLayout';
 import { DeepDive } from '@/components/shared/DeepDive';
 import { HammingSpheres } from '@/components/SpherePacking/CodesAndSpheres/HammingSpheres';
@@ -232,7 +233,9 @@ export default function CodesAndSpheresPage() {
           >
             Error-Correcting Codes
           </Link>{' '}
-          for Hamming, syndromes and Reed&ndash;Solomon.
+          for Hamming, syndromes and Reed&ndash;Solomon.{' '}
+          <ModuleLink href="/error-correcting-codes/distance">Keeping Words Apart</ModuleLink> asks which
+          codes are perfect.
         </p>
       </section>
 

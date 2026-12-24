@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/components/shared/DemoControls';
 import { lookAlikes } from '@/lib/codes/hamming';
-import { Board, Ink, Key, PixelSvg } from '../shared/Kit';
+import { Board, Key, PixelSvg } from '../shared/Kit';
 import { INK } from '../shared/palette';
 
 // Bits of a region: 1 = first circle P, 2 = second circle Q, 4 = third circle R.

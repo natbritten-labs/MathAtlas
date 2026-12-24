@@ -1,5 +1,6 @@
 'use client';
 
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { RingsAndFieldsPageLayout } from '@/components/RingsAndFields/RingsAndFieldsPageLayout';
 import { DeepDive } from '@/components/shared/DeepDive';
 import { ReedSolomonDemo } from '@/components/RingsAndFields/ReedSolomonDemo';
@@ -109,6 +110,11 @@ export default function ApplicationsPage() {
           <li>Algebraic curves connect polynomial rings to geometry, with deep applications.</li>
           <li>Abstract algebra is not abstract -- it powers the technology around us.</li>
         </ul>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also: <ModuleLink href="/error-correcting-codes/clock-arithmetic-for-bytes">Clock Arithmetic for Bytes</ModuleLink>{' '}
+          and <ModuleLink href="/error-correcting-codes/reed-solomon">Reed&ndash;Solomon Codes</ModuleLink> for
+          the field of 256 elements at work.
+        </p>
       </section>
     </RingsAndFieldsPageLayout>
   );

@@ -1,0 +1,11 @@
+Scratch a QR code and it still scans. Drill a small hole in a compact disc and it still plays. Photographs cross the solar system on a signal that is almost lost in noise. In each case part of the message is destroyed, and all of it comes back. The trick is to send more than the message, arranged so that a damaged version still points to only one original.
+
+In the first demo you can draw a small picture and send it down a noisy line. The line flips each bit with a chance you choose, and squares that are wrong after decoding show in red. Send it with no protection first. Then say every bit three times and let the copies vote. Then try Hamming's code, which adds only three bits to every four and still survives one flip in each group.
+
+The second demo draws up the bill for repetition. Each blue dot is a number of copies. As you add copies the errors fall, but so does the share of the line that carries your message. If this were the only way, perfect accuracy would be infinitely slow. In 1948 Claude Shannon proved that it need not be.
+
+The third demo is the heart of the subject. Two senders have four bits of message, in blue, and eight bits to spend. One says the message twice. The other adds four sums, in amber. Now flip any single bit. The repeater can see that its two copies disagree, but has no idea which to believe. The clever sender can tell exactly which bit was hit, because each place takes part in a different set of sums. Eight accidents leave eight different kinds of evidence.
+
+The price is the same. The only difference is how the words were chosen.
+
+Every code also has a limit. Turn up the noise and watch what happens beyond it. A decoder either gives up or, which is worse, gives you a wrong answer with complete confidence.

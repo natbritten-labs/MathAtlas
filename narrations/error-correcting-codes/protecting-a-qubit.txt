@@ -1,0 +1,9 @@
+Quantum computers are fragile, and every trick for protecting messages seems to be forbidden to them. An unknown quantum state cannot be copied, so there is no repetition. Looking at it destroys it, so there is no checking. And it can go wrong by any amount, not just flip. In 1995 Peter Shor found a way round all three.
+
+The first demo spreads one qubit over three. This is not three copies, because none of the three knows the state by itself. Let one of them drift part of the way towards a flip. Red bars appear, showing patterns that do not belong to the code. Now ask one question: do neighbours agree? The answer says nothing about the stored state. But asking forces the drift to become either a complete flip or none at all, and a complete flip can be put right.
+
+Qubits have a second weakness, a flip of sign, which ordinary bits do not have. The second demo is Shor's code with nine qubits. Press one to damage it, and see which of the eight checks turn red. Every single error can be repaired. Two errors sometimes can, and sometimes cannot.
+
+The third demo is the surface code, a grid where every check looks only at its neighbours. Flip some qubits, in red. Checks that find something odd light up in amber, and these alarms are all the decoder sees. It pairs them up and flips back the qubits ringed in green. They need not be the same ones. It fails only when the errors and the repair together make a line from the top edge to the bottom.
+
+Is a bigger patch safer? The last demo decodes thousands to find out. Below about ten per cent noise the bigger patches win. Above it they are worse. In real machines the checks fail too, and the threshold is nearer one per cent. Google reported getting below it in 2024, and several groups have followed. Useful quantum computers still need far better protection than that.

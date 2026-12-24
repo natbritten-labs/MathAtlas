@@ -1,0 +1,11 @@
+In 1994 Masahiro Hara and a small team at the Japanese company DENSO designed a square code for tracking car parts. It had to be read fast, from any direction, and with oil on it. That last demand is a job for error correction. The codes on this page are made and read by the page itself, and your phone should be able to read them too.
+
+In the first demo, type something and pick out the parts. Three big finder squares let a camera locate the symbol. Dotted timing lines let it count the squares. A few squares hold settings. Everything else is message, in blue, and checks, in amber. Eight squares make one byte.
+
+Now ruin it. In the second demo you can scribble with a dark pen or a light one. On a phone, turn on drawing with a finger first, so that the page can still scroll. The symbol is split into blocks, each protected by a Reed Solomon code, and a bar for each block shows how much of its strength is used up. The message survives until one block is overwhelmed. Then all of it is lost at once. Try spreading the damage thinly, and then concentrating it.
+
+The third demo cuts a hole in the middle, as shops do for a logo. The logo is simply damage that the code is asked to tolerate. Make the hole larger, and see which levels of protection can bear it. A symbol with a big logo has little strength left for real accidents.
+
+The last demo explains why every QR code looks speckled. A large plain area would confuse a camera. So the encoder flips squares by one of eight fixed patterns, scores the results, and keeps the best. The reader is told which pattern was used, and undoes it.
+
+So the next time you scan a scratched label, remember the order of events. Find it, read the settings, remove the mask, repair the bytes. And only then read the words.
