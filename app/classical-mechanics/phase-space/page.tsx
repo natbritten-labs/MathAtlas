@@ -138,8 +138,8 @@ export default function PhaseSpacePage() {
             must eventually repeat. Quantum mechanics adds a last twist. Phase space is not infinitely divisible: the
             smallest meaningful cell for one coordinate has an area of about Planck’s constant, 6.6 × 10<sup>−34</sup>{' '}
             J·s, and the uncertainty principle says that no state can be squeezed into much less. See also:{' '}
-            <Link href="/quantum/wave-particle" className={LINK}>
-              Wave-Particle Duality
+            <Link href="/quantum-mechanics/position-and-momentum" className={LINK}>
+              Position and Momentum
             </Link>
             .
           </p>

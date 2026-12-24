@@ -72,7 +72,7 @@ export default function InterferencePage() {
         <p className={PROSE}>
           A wave cos(ωt − φ) is the shadow of an arrow turning at rate ω, set back by the angle φ. Waves of equal frequency turn together, so to add them it is enough to add their arrows once. Two arrows
           of length 1 at angle φ have a sum of length 2 |cos(φ/2)|, so the brightness goes as cos²(φ/2). These arrows are complex numbers e<sup>iφ</sup>, and the same bookkeeping runs through{' '}
-          <ModuleLink href="/quantum">Quantum Mechanics</ModuleLink>, where the arrows stand for amplitudes and their squares for probabilities.
+          <ModuleLink href="/quantum-mechanics">Quantum Mechanics</ModuleLink>, where the arrows stand for amplitudes and their squares for probabilities.
         </p>
       </section>
 

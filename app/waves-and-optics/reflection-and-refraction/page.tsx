@@ -60,8 +60,8 @@ export default function RefractionPage() {
         </TheoremProof>
         <p className={PROSE}>
           How does light know which way is quickest? It does not need to. A wave goes everywhere. Near the quickest path, neighbouring paths take almost the same time, so their waves arrive in step and add up. Around any other path
-          the times change quickly from one path to the next, and the waves cancel. The straight ray is what survives. The same reasoning with particles and action instead of time leads to the path integral of{' '}
-          <ModuleLink href="/quantum">Quantum Mechanics</ModuleLink>.
+          the times change quickly from one path to the next, and the waves cancel. The straight ray is what survives. The same reasoning with particles and action instead of time leads to{' '}
+          <ModuleLink href="/quantum-field-theory/the-path-integral">the path integral</ModuleLink> of quantum mechanics.
         </p>
       </section>
 

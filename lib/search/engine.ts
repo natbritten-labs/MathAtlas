@@ -20,6 +20,7 @@ export interface SearchResult {
 const aliases = [
   ['random matrix', 'random matrices', 'random matrix theory'],
   ['fluid dynamics', 'fluid mechanics'],
+  ['quantum mechanics', 'quantum physics', 'quantum theory'],
   ['quantum computing', 'quantum computer', 'quantum computers', 'quantum computation'],
   ['rings and fields', 'rings fields'],
   ['p adic', 'p adic numbers'],

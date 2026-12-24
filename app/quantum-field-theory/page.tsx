@@ -67,8 +67,8 @@ export default function QuantumFieldTheoryOverview() {
           Particle Physics
         </Link>
         {' '}for the particles and forces themselves,{' '}
-        <Link href="/quantum" className="text-cyan-600 dark:text-cyan-400 hover:underline">
-          Quantum
+        <Link href="/quantum-mechanics" className="text-emerald-600 dark:text-emerald-400 hover:underline">
+          Quantum Mechanics
         </Link>
         {' '}for amplitudes and measurement,{' '}
         <Link href="/relativity" className="text-amber-600 dark:text-amber-400 hover:underline">

@@ -124,7 +124,7 @@ export default function HowBlackHolesFormPage() {
           <li>The mass gap and the origin of the first giant black holes are open questions.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
-          See also: <ModuleLink href="/thermodynamics">Thermodynamics</ModuleLink> for pressure and equilibrium, <ModuleLink href="/quantum">Quantum</ModuleLink> for the exclusion
+          See also: <ModuleLink href="/thermodynamics">Thermodynamics</ModuleLink> for pressure and equilibrium, <ModuleLink href="/quantum-mechanics/identical-particles">Identical Particles</ModuleLink> for the exclusion
           principle, and{' '}
           <Link href="/black-holes/finding-black-holes" className={LINK}>
             Finding Black Holes

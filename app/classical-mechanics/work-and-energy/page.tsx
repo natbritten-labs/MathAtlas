@@ -196,8 +196,8 @@ export default function WorkAndEnergyPage() {
             . The same picture is drawn in quantum mechanics, with one famous difference: a quantum particle has some
             chance of appearing on the far side of a barrier that its energy does not let it climb, which is called
             tunnelling. See also:{' '}
-            <Link href="/quantum" className={LINK}>
-              Quantum
+            <Link href="/quantum-mechanics/tunnelling" className={LINK}>
+              Tunnelling
             </Link>
             .
           </p>

@@ -252,8 +252,8 @@ export function PacketPanel() {
           A trap in which small swings have a frequency of {TRAP.frequency / 1000} kHz, with the atom released at rest 1 µm from the middle. One dimension, no friction
           and nothing disturbing it. The wave obeys Schrödinger’s equation, stepped by the split-step Fourier method on 1024 points, which
           conserves probability to rounding error and is second order in time. In these units ħ is {sig(packet.hbar, 3)}. See also:{' '}
-          <Link href="/quantum" className={LINK}>
-            Quantum
+          <Link href="/quantum-mechanics/the-harmonic-oscillator" className={LINK}>
+            The Harmonic Oscillator
           </Link>
           .
         </DemoNote>

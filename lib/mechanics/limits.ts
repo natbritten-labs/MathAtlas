@@ -1130,7 +1130,7 @@ export const GAVE_WAY: Idea[] = [
     idea: 'A particle has a definite path',
     fate: 'It has a wave that takes every path; one path stands out when the action is large.',
     lesson: 'describing-motion',
-    elsewhere: { name: 'Quantum', route: '/quantum/wave-particle' },
+    elsewhere: { name: 'Quantum Mechanics', route: '/quantum-mechanics/the-wave-function' },
   },
   {
     idea: 'Mass is fixed, and separate from energy',
@@ -1163,7 +1163,7 @@ export const SURVIVED: Idea[] = [
     idea: 'Phase space',
     fate: 'Its cells have the size of Planck’s constant, which is how quantum states are counted.',
     lesson: 'phase-space',
-    elsewhere: { name: 'Quantum', route: '/quantum/wave-particle' },
+    elsewhere: { name: 'Quantum Mechanics', route: '/quantum-mechanics/position-and-momentum' },
   },
   {
     idea: 'The Hamiltonian',

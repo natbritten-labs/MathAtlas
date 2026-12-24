@@ -198,8 +198,8 @@ export default function QuantumGasesPage() {
               Counting Arrangements
             </Link>
             ,{' '}
-            <Link href="/quantum/wave-particle" className={LINK}>
-              Wave-Particle Duality
+            <Link href="/quantum-mechanics/identical-particles" className={LINK}>
+              Identical Particles
             </Link>
             ,{' '}
             <Link href="/quantum-field-theory/particles-depend-on-the-observer" className={LINK}>

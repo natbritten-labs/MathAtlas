@@ -44,6 +44,7 @@ export default function QuantumOverview() {
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}
+        <ModuleLink href="/quantum-mechanics">Quantum Mechanics</ModuleLink> for atoms, tunnelling and the equation behind it all,{' '}
         <Link href="/linear-algebra" className="text-indigo-600 dark:text-indigo-400 hover:underline">
           Linear Algebra
         </Link>
