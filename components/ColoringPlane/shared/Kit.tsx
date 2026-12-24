@@ -6,8 +6,7 @@ import { useWidth } from '@/components/CollatzConjecture/shared/chart';
 import type { PlaneGraph } from '@/lib/coloring-plane/graph';
 import { INK, PAINTS, paintName } from './palette';
 
-export { Board, Caption, Key, Panels, PixelSvg, Plot, TextField, pathThrough, plural, useLoop, whole } from '@/components/Goldbach/shared/Plot';
-export { useWidth } from '@/components/CollatzConjecture/shared/chart';
+export { Board, Caption, Key, Panels, PixelSvg, Plot, pathThrough, plural, whole } from '@/components/Goldbach/shared/Plot';
 
 /* ------------------------------------------------------------ marks */
 
@@ -26,7 +25,7 @@ const OUTLINES: readonly (readonly (readonly [number, number])[] | null)[] = [
   [[-0.4, -1.1], [0.4, -1.1], [0.4, -0.4], [1.1, -0.4], [1.1, 0.4], [0.4, 0.4], [0.4, 1.1], [-0.4, 1.1], [-0.4, 0.4], [-1.1, 0.4], [-1.1, -0.4], [-0.4, -0.4]],
   [[0, 1.25], [1.15, -0.8], [-1.15, -0.8]],
 ];
-export function drawMark(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, color: number): void {
+function drawMark(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, color: number): void {
   ctx.fillStyle = color < 0 ? INK.slate : PAINTS[color];
   ctx.beginPath();
   const o = color < 0 ? null : OUTLINES[color];

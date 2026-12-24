@@ -12,6 +12,6 @@ export const INK = {
   claim: '#c4b5fd',
 };
 export const PAINTS = ['#56b4e9', '#e69f00', '#f0e442', '#00b383', '#e8590c', '#e08bb9', '#5b7cf0'] as const;
-export const PAINT_NAMES = ['sky', 'amber', 'yellow', 'green', 'red', 'pink', 'blue'] as const;
+const PAINT_NAMES = ['sky', 'amber', 'yellow', 'green', 'red', 'pink', 'blue'] as const;
 /** "1 (sky)" */
 export const paintName = (c: number): string => `${c + 1} (${PAINT_NAMES[c]})`;

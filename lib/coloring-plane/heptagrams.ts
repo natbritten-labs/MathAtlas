@@ -43,8 +43,8 @@ const times = (a: Cyc, b: Cyc): number[] => {
 };
 const COS = Array.from({ length: DEGREE }, (_, i) => Math.cos((Math.PI * i) / 21));
 const SIN = Array.from({ length: DEGREE }, (_, i) => Math.sin((Math.PI * i) / 21));
-export const realPart = (a: Cyc): number => a.reduce((s, c, i) => s + c * COS[i], 0) / 7;
-export const imagPart = (a: Cyc): number => a.reduce((s, c, i) => s + c * SIN[i], 0) / 7;
+const realPart = (a: Cyc): number => a.reduce((s, c, i) => s + c * COS[i], 0) / 7;
+const imagPart = (a: Cyc): number => a.reduce((s, c, i) => s + c * SIN[i], 0) / 7;
 
 /** Is the difference of two points exactly one long? */
 export function exactlyUnit(a: Cyc, b: Cyc): boolean {
@@ -69,15 +69,15 @@ function star(m: number, a: number): number[][] {
 }
 
 /** Haugland's 21-point graph (arXiv:2608.04542): a unit heptagon and two unit heptagrams joined by seven triangles. */
-export const heptagon = (): number[][] => star(1, 10.5);
-export const heptagram2 = (): number[][] => star(2, 3.5);
-export const heptagram3 = (): number[][] => star(3, 17.5);
+const heptagon = (): number[][] => star(1, 10.5);
+const heptagram2 = (): number[][] => star(2, 3.5);
+const heptagram3 = (): number[][] => star(3, 17.5);
 export const haugland = (): number[][] => [...heptagon(), ...heptagram2(), ...heptagram3()];
 
 const key = (a: Cyc): string => a.join(',');
 
 /** The 84 directions of the edges of Haugland's graph, and their mirror images. */
-export function directions(): number[][] {
+function directions(): number[][] {
   const H = haugland();
   const out = new Map<string, number[]>();
   for (const a of H)

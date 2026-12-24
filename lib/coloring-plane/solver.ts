@@ -29,8 +29,7 @@ export interface SolverReport {
 }
 
 /** Literals are 2v for "v is true" and 2v + 1 for "v is false". Variable vertex·k + color says the vertex has the color. */
-export const literal = (vertex: number, color: number, k: number, positive: boolean): number => 2 * (vertex * k + color) + (positive ? 0 : 1);
-export const opposite = (lit: number): number => lit ^ 1;
+const literal = (vertex: number, color: number, k: number, positive: boolean): number => 2 * (vertex * k + color) + (positive ? 0 : 1);
 
 /**
  * The question as clauses: each vertex has some color, the ends of an edge do not share one. A vertex given two

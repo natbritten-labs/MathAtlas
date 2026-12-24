@@ -7,7 +7,7 @@ const EAST = point(ONE, ZERO);
 export const HEX_STEPS: readonly Point[] = Array.from({ length: 6 }, (_, i) => rotate(EAST, power(SIXTH, i)));
 
 /** Two unit triangles sharing an edge: tip, two shared corners, far tip. */
-export const DIAMOND: readonly Point[] = [ORIGIN, rotate(EAST, point(Surd.root(3, 1, 2), Surd.of(-1, 2))), rotate(EAST, point(Surd.root(3, 1, 2), Surd.of(1, 2))), point(Surd.root(3), ZERO)];
+const DIAMOND: readonly Point[] = [ORIGIN, rotate(EAST, point(Surd.root(3, 1, 2), Surd.of(-1, 2))), rotate(EAST, point(Surd.root(3, 1, 2), Surd.of(1, 2))), point(Surd.root(3), ZERO)];
 
 /** William and Leo Moser's spindle, 1961: seven points, eleven edges. The tip is 0; the far tips are 3 and 6. */
 export const spindlePoints = (): Point[] => merge(DIAMOND, DIAMOND.map((p) => rotate(p, SPINDLE_TURN)));
@@ -35,7 +35,7 @@ export function pointsJ(): Point[] {
 export const pointsK = (): Point[] => merge(pointsJ(), pointsJ().map((p) => rotate(p, QUARTER_TURN)));
 
 /** The corner of K that both halves of L share. */
-export const HINGE: Point = point(Surd.of(-2), ZERO);
+const HINGE: Point = point(Surd.of(-2), ZERO);
 
 /** de Grey's L: two copies of K, turned about a point two from the center so that the opposite points are one apart. */
 export const pointsL = (): Point[] => merge(pointsK(), pointsK().map((p) => rotateAbout(p, HINGE, EIGHTH_TURN)));

@@ -55,7 +55,7 @@ export function seesBoth(x: number, y: number): boolean {
 }
 
 /** Where the paper puts a Moser spindle, corner by corner, all inside the squeezed region: z = turn · (corner + shift). */
-export const PLACEMENT = { turn: [35 / 37, 12 / 37] as const, shift: [-290 / 250, 149 / 250] as const };
+const PLACEMENT = { turn: [35 / 37, 12 / 37] as const, shift: [-290 / 250, 149 / 250] as const };
 const BASE: readonly (readonly [number, number])[] = spindlePoints().map((p) => [p.x.value, p.y.value] as const);
 export const spindleAt = (dx: number, dy: number, angle: number): [number, number][] => {
   const [c, s] = [Math.cos(angle), Math.sin(angle)];

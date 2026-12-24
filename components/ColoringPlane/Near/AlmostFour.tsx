@@ -34,7 +34,7 @@ export function AlmostFour() {
   return (
     <DemoFrame>
       <Board>
-        <Plane height={340} span={name === 'J' ? [5.2, 4.8] : [4, 3]} center={mid} label={`Four colors covering all but ${(100 * BARE).toFixed(1)} percent of the plane, with a graph of ${g.n} points thrown on it, ${bare} of them on bare ground`} paint={(ctx, v) => fillBy(ctx, v, (x, y) => fourTortoises(x, y, X), { alpha: 0.6 })}>
+        <Plane height={340} span={name === 'J' ? [5.8, 5.8] : [4, 3]} center={mid} label={`Four colors covering all but ${(100 * BARE).toFixed(1)} percent of the plane, with a graph of ${g.n} points thrown on it, ${bare} of them on bare ground`} paint={(ctx, v) => fillBy(ctx, v, (x, y) => fourTortoises(x, y, X), { alpha: 0.6 })}>
           {(v) => (
             <g>
               {g.edges.map(([a, b], i) => <line key={i} x1={v.x(spots[a][0])} y1={v.y(spots[a][1])} x2={v.x(spots[b][0])} y2={v.y(spots[b][1])} stroke={INK.background} strokeWidth={2.5} />)}

@@ -2,7 +2,7 @@
 import { spindlePoints } from './constructions';
 
 /** Croft's tortoises: a disc of diameter 1 cut by a hexagon of height x, repeated on a triangular lattice of spacing 1 + x. */
-export function tortoiseArea(x: number): number {
+function tortoiseArea(x: number): number {
   const a = x / 2;
   // Below this height the hexagon lies inside the disc.
   if (a <= Math.sqrt(3) / 4) return (Math.sqrt(3) / 2) * x * x;

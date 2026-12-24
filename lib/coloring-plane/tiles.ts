@@ -17,7 +17,7 @@ export interface Tiling {
 }
 
 /** How long a brick is compared with its height. */
-export const BRICK_RATIO = 1.5;
+const BRICK_RATIO = 1.5;
 
 export function tiling(shape: Shape, diameter: number): Tiling {
   if (shape === 'hexagons') {
@@ -154,7 +154,7 @@ export interface Clash {
 }
 
 /** Steps between tiles that can hold points one apart, with the kind of contact. One of each pair ±t is kept. */
-export function dangerousSteps(t: Tiling): { step: [number, number]; kind: Exclude<Contact, 'none'> }[] {
+function dangerousSteps(t: Tiling): { step: [number, number]; kind: Exclude<Contact, 'none'> }[] {
   const out: { step: [number, number]; kind: Exclude<Contact, 'none'> }[] = [];
   const area = Math.abs(t.u[0] * t.v[1] - t.u[1] * t.v[0]);
   const limit = Math.ceil(((1 + 2 * t.diameter) * Math.max(Math.hypot(...(t.u as [number, number])), Math.hypot(...(t.v as [number, number])))) / area) + 1;
