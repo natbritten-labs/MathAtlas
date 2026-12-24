@@ -82,7 +82,7 @@ export default function CryptographyOverview() {
           P versus NP
         </Link>
         {' '}for why hard problems make security possible,{' '}
-        <Link href="/quantum" className="text-purple-600 dark:text-purple-400 hover:underline">
+        <Link href="/quantum" className="text-cyan-600 dark:text-cyan-400 hover:underline">
           Quantum Computing
         </Link>
         {' '}for Shor’s and Grover’s algorithms, and{' '}
