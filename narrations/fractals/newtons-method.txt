@@ -2,7 +2,7 @@ Here is a very old way to solve an equation. Make a guess. Follow the tangent li
 
 But suppose there are several solutions. Which one will you end up at? Colour every starting point by the solution it reaches, and you get the picture in the first demonstration. Drag the solutions about, and tap a starting point to follow its path. Near a border, two starts that you can hardly tell apart may finish in different places.
 
-With two solutions, there is no puzzle. Arthur Cayley proved in eighteen seventy-nine that every start goes to the nearer one, so the border is a straight line. He hoped to do the same for three, and reported that it appears to present considerable difficulty. Looking at the picture, you can see what he was up against.
+With two solutions, there is no puzzle. Arthur Cayley proved in eighteen seventy-nine that every start goes to the nearer one, so the border is a straight line. He hoped to do the same for three, and reported that the division is anything but obvious. Looking at the picture, you can see what he was up against.
 
 The second demonstration shows how strange these borders are. Think of a map with three countries. Usually, only a few points touch all three. Here, every single border point touches all three. Shrink the disc as far as it will go. As long as it sits on a border, it contains every colour.
 

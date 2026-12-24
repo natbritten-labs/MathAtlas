@@ -10,7 +10,7 @@ it('combines routes, components, configs and library names without duplicate sui
 });
 
 it('uses dependency tracing for shared code and modules without their own suite', () => {
-  const files = ['components/shared/DemoShare.tsx', 'hooks/useTimer.ts', 'lib/fractals/example.ts'];
+  const files = ['components/shared/DemoShare.tsx', 'hooks/useTimer.ts', 'lib/hopf-fibration/example.ts'];
   expect(select([...files, 'lib/linear-algebra/math.ts'])).toEqual({
     folders: new Set(['linear-algebra']), related: files,
   });

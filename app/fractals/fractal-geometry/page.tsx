@@ -64,8 +64,8 @@ export default function FractalGeometryPage() {
 
       <DemoSection title="The Paper Dragon" try="Bend the strip from flat, then set four of them round a point." demo={<DragonCurve />} minHeight={820}>
         <Prose>
-          Fold a strip of paper in half, always the same way, ten times. Open it so that every crease is a right angle and look at it from the side. John Heighway, a physicist at NASA, noticed in 1966 what appears, and Martin Gardner made it famous the year
-          after. The order of left and right turns for n + 1 folds is the order for n folds, then a left turn, then the same order reversed with left and right exchanged.
+          Fold a strip of paper in half, always the same way, ten times. Open it so that every crease is a right angle and look at it from the side. John Heighway, a physicist at NASA, and his colleagues Bruce Banks and William Harter studied what appears in 1966, and Martin Gardner made it famous
+          the year after. The order of left and right turns for n + 1 folds is the order for n folds, then a left turn, then the same order reversed with left and right exchanged.
         </Prose>
         <DeepDive title="Why it never crosses itself" accentColor="teal">
           <p>

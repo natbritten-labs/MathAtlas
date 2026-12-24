@@ -61,7 +61,7 @@ export default function FractalsInTheWorldPage() {
         </Prose>
         <DeepDive title="Some famous claims, checked" accentColor="teal">
           <p>
-            <strong>The nautilus shell is a golden spiral.</strong> No. It is close to a logarithmic spiral, which does look the same when magnified. But Clement Falbo measured shells in a museum collection and in 2005 reported growth ratios averaging about 1.33, well away from 1.618.
+            <strong>The nautilus shell is a golden spiral.</strong> No. It is close to a logarithmic spiral, which does look the same when magnified. But Clement Falbo measured shells in a museum collection and reported in 2005 that their proportions were nearer 4 to 3 than the golden ratio, 1.618.
           </p>
           <p>
             <strong>A fractal dimension can tell a real Jackson Pollock from a fake.</strong> Disputed. The method was proposed by Richard Taylor and others in 1999. In 2006 Katherine Jones-Smith and Harsh Mathur replied in Nature that the paintings cover too small a range of sizes to be called fractal, and that simple

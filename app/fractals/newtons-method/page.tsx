@@ -38,7 +38,7 @@ export default function NewtonsMethodPage() {
             between.
           </p>
         </TheoremProof>
-        <Prose>Arthur Cayley hoped to do the same for cubics and reported that the case “appears to present considerable difficulty”. The first picture shows why.</Prose>
+        <Prose>Arthur Cayley hoped to do the same for cubics and reported that there it is “anything but obvious what the division is”. The first picture shows why.</Prose>
       </DemoSection>
 
       <DemoSection title="Where Two Colours Meet, All Meet" try="Shrink the disc as far as it goes." demo={<EveryColourMeets />} minHeight={860}>

@@ -36,6 +36,7 @@ export function OneBorder() {
     }
     ctx.fillStyle = INK.dim;
     ctx.font = '12px ui-sans-serif, system-ui, sans-serif';
+    ctx.textAlign = 'left';
     ctx.fillText('north', 8, h - 10);
     ctx.textAlign = 'right';
     ctx.fillText('south', w - 8, h - 10);

@@ -61,7 +61,7 @@ export default function MandelbrotPage() {
           bounded, and dust when that orbit escapes. The Mandelbrot set is the record of which is which.
         </Prose>
         <Prose>
-          Robert Brooks and Peter Matelski printed a rough picture of the set, made of asterisks, in a paper given in 1978 and published in 1981. Benoit Mandelbrot saw it in detail at IBM in March 1980. Adrien Douady and John Hubbard, who
+          Robert Brooks and Peter Matelski printed a rough picture of the set, made of asterisks, in a paper written for a conference of 1978 and published in 1981. Benoit Mandelbrot saw it in detail at IBM in March 1980. Adrien Douady and John Hubbard, who
           named it after Mandelbrot, proved two years later that it too is in one piece, though pictures of the time seemed to show loose specks.
         </Prose>
       </DemoSection>
