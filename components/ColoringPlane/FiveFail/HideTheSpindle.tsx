@@ -8,7 +8,8 @@ import { Board, Key, Plane, type View } from '../shared/Kit';
 import { INK, PAINTS } from '../shared/palette';
 
 const EDGES = namedGraph('spindle').edges;
-const inside = ([x, y]: readonly [number, number]) => Math.hypot(x, y) < 2 && squeezed(x, y) > 0;
+/** The exact center is one unit from the whole circle, so it is closed to both colors too. */
+const inside = ([x, y]: readonly [number, number]) => (x === 0 && y === 0) || (Math.hypot(x, y) < 2 && squeezed(x, y) > 0);
 
 /** Two outside colors share the unit circle in six equal arcs. The shaded region is closed to both, and a spindle fits in it. */
 export function HideTheSpindle() {
@@ -17,9 +18,10 @@ export function HideTheSpindle() {
   const caught = corners.filter(inside).length;
   const [probe, setProbe] = useState<[number, number]>([0.95, 0.62]);
   const r = Math.hypot(...probe);
-  const open = r > 0 && r < 2 ? Math.acos(r / 2) : 0;
+  const open = Math.acos(r / 2);
   const mid = Math.atan2(probe[1], probe[0]);
-  const seen: [number, number][] = [mid + open, mid - open].map((a) => [Math.cos(a), Math.sin(a)]);
+  // From the center any two points of the circle will do: show one of each color.
+  const seen: [number, number][] = (r ? [mid + open, mid - open] : [Math.PI / 6, Math.PI / 2]).map((a) => [Math.cos(a), Math.sin(a)]);
   const outsider = ([x, y]: readonly [number, number]) => (Math.sin(3 * Math.atan2(y, x)) > 0 ? 3 : 4);
   const both = inside(probe);
   const paint = (ctx: CanvasRenderingContext2D, v: View) => {
@@ -65,7 +67,7 @@ export function HideTheSpindle() {
             ? <>All seven are in. In this region only colors 1, 2 and 3 are left, and a spindle needs four. So this arrangement of arcs cannot be part of any five-coloring.</>
             : both
               ? <>Your test point is one unit from a point of color 4 and one unit from a point of color 5, so it can be neither. That is what the shading means. Can you slide the whole spindle into the shaded part?</>
-              : <>Your test point sees {r > 0 && r < 2 ? `color ${outsider(seen[0]) + 1} twice` : 'no single pair of points'}, so it is not closed to both. Move it into the shaded part and compare.</>}
+              : <>The two points of the circle one unit from your test point both have color {outsider(seen[0]) + 1}, so it is not closed to both. Move it into the shaded part and compare.</>}
         </DemoCallout>
         <DemoNote>The placement is the one certified in section 8 of the manuscript, checked here point by point. Some of the points clear the edge of the region by very little.</DemoNote>
       </DemoControls>

@@ -60,7 +60,7 @@ export function TurnByRootTwo() {
             </>
           : <>
               <LabeledSlider label="Stops of the walk" value={stops} min={1} max={900} onValueChange={setStops} />
-              <DemoStat value="none" label={`of these ${whole(stops)} stops match the next one`} />
+              <DemoStat value="none" label={stops === 1 ? 'The first stop does not match the next one' : `of these ${whole(stops)} stops match the next one`} />
             </>}
         <DemoCallout tone={way === 'arcs' ? 'rose' : undefined}>
           {way === 'arcs'

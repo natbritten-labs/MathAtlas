@@ -16,7 +16,7 @@ const LOOK: Record<Standing, { c: string; label: string }> = {
 const MEANING: Record<Standing | 'all', string> = {
   all: 'Press an entry to see what it rests on. The first one is the question itself.',
   proved: 'Refereed, or accepted by the people who work in the field. Where a paper is still formally a preprint, the entry says so.',
-  lean: 'A computer has checked every step of the argument, and a named person outside the team has re-run the check and compared the statement. Referees have not reported yet. Lean guarantees the statement written in the file, so people still have to read that statement.',
+  lean: 'A computer has checked every step of the argument, and a named reviewer outside the team has re-run the check and compared the statement with the claim. Referees have not reported yet. Lean guarantees the statement written in the file, so people still have to read that statement.',
   claimed: 'A manuscript that no referee has reported on, and that no named outsider is known to have checked in full. Some of these build on the Lean proof, so they can be no more certain than it is.',
   open: 'No accepted proof either way.',
 };

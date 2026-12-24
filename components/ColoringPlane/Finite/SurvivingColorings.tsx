@@ -82,7 +82,7 @@ export function SurvivingColorings() {
             ? at === order.length
               ? <>The tree reaches the last point with {plural(rows[at].length, 'coloring')} alive. A tree that never dies out, row after row forever, has a path that goes on forever: that path is a coloring of all the points.</>
               : <>{plural(rows[at].length, 'coloring')} so far. Each new point must avoid the colors of its neighbors, so some branches stop and others split.</>
-            : <>Every branch has ended after {plural(at, 'point')}. A tree with finite rows can only fail this way, at some definite row. So if a color count fails, a finite piece shows it.</>}
+            : <>Every branch has ended after {plural(last, 'point')}. A tree with finite rows can only fail this way, at some definite row. So if a color count fails, a finite piece shows it.</>}
         </DemoCallout>
       </DemoControls>
     </DemoFrame>

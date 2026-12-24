@@ -102,7 +102,7 @@ export function PaintYourOwn() {
                 : <>The stick is exactly one unit long and both ends are on color {paintName(patch[shown.cell])}. Repaint one of the two tiles, or change the size.</>
               : painted < PATCH * PATCH
                 ? <>No clash so far, with {plural(PATCH * PATCH - painted, 'tile')} of the patch still blank. The blanks are where it gets hard.</>
-                : <>Every tile is painted and no two points of one color inside the tiles are one apart. {edge ? 'Some border points are exactly one apart, so each border has to be handed to the right tile.' : 'The borders are safe as well, whichever tile they go to.'} The patch repeats, so this colors the whole plane with {plural(used, 'color')}.</>}
+                : <>Every tile is painted and no two points of one color inside the tiles are one apart. {edge ? 'Some border points are exactly one apart, so the borders need one rule for all of them. Pick a direction that runs along no border, and give each border point to the tile just beyond it that way.' : 'The borders are safe as well, whichever tile they go to.'} The patch repeats, so this colors the whole plane with {plural(used, 'color')}.</>}
         </DemoCallout>
         <DemoNote>The dashed frame is the patch of {PATCH} by {PATCH} tiles that repeats in every direction. Clashes are decided from the nearest and farthest points of each pair of tiles, with a tolerance of one part in a billion.</DemoNote>
       </DemoControls>

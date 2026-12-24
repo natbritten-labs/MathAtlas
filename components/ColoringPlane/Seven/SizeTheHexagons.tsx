@@ -16,7 +16,8 @@ export function SizeTheHexagons() {
   const t = useMemo(() => tiling('hexagons', size), [size]);
   const gap = (size * Math.sqrt(7)) / 2;
   const inside = size > 1;
-  const between = gap < 1;
+  // At the smallest size the gap is exactly 1, which rounding must not turn into “too small”.
+  const between = gap < 1 - 1e-12;
   const fine = !inside && !between;
   return (
     <DemoFrame>
@@ -50,12 +51,12 @@ export function SizeTheHexagons() {
         </div>
         <div className="grid grid-cols-2 gap-3">
           <DemoStat value={size.toFixed(4)} label="longest distance inside one hexagon" alarming={inside} />
-          <DemoStat value={gap.toFixed(4)} label="shortest between two hexagons of one color" alarming={between && gap < 1 - 1e-12} />
+          <DemoStat value={gap.toFixed(4)} label="shortest between two hexagons of one color" alarming={between} />
         </div>
-        <DemoCallout tone={fine || Math.abs(gap - 1) < 1e-12 ? undefined : 'rose'}>
+        <DemoCallout tone={fine ? undefined : 'rose'}>
           {inside
             ? <>Too big. One hexagon now holds two points one unit apart.</>
-            : gap < 1 - 1e-12
+            : between
               ? <>Too small. Two hexagons of color {only + 1} come within {gap.toFixed(3)} of each other, closer than one unit, and points a little further apart hit one exactly.</>
               : size === 1 || gap <= 1 + 1e-12
                 ? <>Right at the limit. Inside the hexagons nothing is one unit apart, but some points on the borders are. Each border point has to be given to one hexagon with care.</>

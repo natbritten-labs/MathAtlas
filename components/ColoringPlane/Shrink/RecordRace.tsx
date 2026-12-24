@@ -31,7 +31,7 @@ export function RecordRace() {
         <LabeledSlider label="Record" value={at + 1} min={1} max={GRAPH_RECORDS.length} displayValue={now.date} onValueChange={(i) => setAt(i - 1)} />
         <div className="grid grid-cols-2 gap-3">
           <DemoStat value={whole(now.points)} label={now.edges ? `points, joined by ${whole(now.edges)} edges` : 'points'} />
-          <DemoStat value={before ? `−${whole(before.points - now.points)}` : 'first'} label="points fewer than the record shown before it" />
+          <DemoStat value={before ? whole(before.points - now.points) : '—'} label={before ? 'points fewer than the record shown before it' : 'no earlier graph to compare with'} />
         </div>
         <DemoCallout><strong>{now.who}, {now.date}.</strong> {now.note}</DemoCallout>
         <DemoNote>The vertical scale is logarithmic. A few records that lasted only days are named in the text instead of drawn. Sources: Wolfram MathWorld’s table and the papers, as of {AS_OF_TEXT}.</DemoNote>

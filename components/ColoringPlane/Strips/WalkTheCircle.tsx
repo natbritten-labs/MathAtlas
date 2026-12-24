@@ -61,7 +61,7 @@ export function WalkTheCircle() {
             ? <>Every step is one unit long, so the colors have to change each time. Keep going until the walk comes home.</>
             : odd
               ? <>Home after {stops} steps, an odd number. Taking 1 and 2 in turn, the last stop would match the first, so it gets a 3. Every point of the circle lies on such a loop, and three colors do for them all.</>
-              : <>Home after {stops} steps, an even number, so two colors are enough{stops === 2 ? '. This is the smallest circle with a unit distance on it: opposite points' : ''}. A slightly bigger or smaller circle can need three.</>}
+              : <>Home after {stops} steps, an even number, so two colors are enough. {stops === 2 ? 'This is the smallest circle with a unit distance on it: opposite points. A slightly bigger one can need three.' : 'A slightly bigger or smaller circle can need three.'}</>}
         </DemoCallout>
       </DemoControls>
     </DemoFrame>

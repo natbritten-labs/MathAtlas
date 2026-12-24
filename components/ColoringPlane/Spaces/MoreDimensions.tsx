@@ -9,7 +9,7 @@ import { INK, PAINTS } from '../shared/palette';
 const BASIS: Record<number, string> = {
   1: 'A line takes exactly two colors, and nothing about it is in doubt.',
   2: 'De Grey’s bound of five is refereed. Six rests on OpenAI’s Lean proof, re-checked independently, not yet refereed.',
-  3: 'Oren Nechushtan’s bound of six is refereed. Seven is a preprint of October 2026 that relies on a theorem from the OpenAI manuscript. Fifteen colors are enough.',
+  3: 'Oren Nechushtan’s bound of six is refereed. Seven is a preprint of October 2026 that relies on a theorem from the OpenAI manuscript. If that holds, a second preprint, by King Tat Wong (December 2026), would make it eight. Fifteen colors are enough.',
 };
 
 /** How many colors each dimension is known to need, before and after the autumn of 2026. */
@@ -19,7 +19,7 @@ export function MoreDimensions() {
   return (
     <DemoFrame>
       <Board>
-        <Plot height={320} label={`Lower bounds by dimension. In dimension ${d}: ${now.before} refereed, ${now.after} claimed`} x={[0.5, 10.5]} y={[0, 3]} xLabel="dimension of the space" yLabel="colors needed, at least" xTicks={DIMENSIONS.map((e) => e.d)} yTicks={[0, 1, 2, 3]} formatX={String} formatY={(v) => String(10 ** v)} onPoint={(x) => setD(Math.max(1, Math.min(10, Math.round(x))))}>
+        <Plot height={320} label={`Lower bounds by dimension. In dimension ${d}: ${now.before} known before October 2026${now.after > now.before ? `, ${now.after} claimed since` : ''}`} x={[0.5, 10.5]} y={[0, 3]} xLabel="dimension of the space" yLabel="colors needed, at least" xTicks={DIMENSIONS.map((e) => e.d)} yTicks={[0, 1, 2, 3]} formatX={String} formatY={(v) => String(10 ** v)} onPoint={(x) => setD(Math.max(1, Math.min(10, Math.round(x))))}>
           {(s) => {
             const half = Math.min(13, (s.box.right - s.box.left) / 28);
             const y = (n: number) => s.y(Math.log10(n));

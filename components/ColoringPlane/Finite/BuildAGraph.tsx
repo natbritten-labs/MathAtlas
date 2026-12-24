@@ -35,7 +35,8 @@ export function BuildAGraph() {
         return { k: k + 1, colors: more.colors ?? Array<number>(g.n).fill(-1), sure: false };
       }
     }
-    return { k: 6, colors: Array<number>(g.n).fill(-1), sure: false };
+    // Five colors were ruled out, not given up on.
+    return { k: 6, colors: Array<number>(g.n).fill(-1), sure: true };
   }, [g]);
   const here = Math.min(at, points.length - 1);
   const target = add(points[here], COMPASS[aim]);
@@ -67,7 +68,7 @@ export function BuildAGraph() {
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={g.n} label="points" />
           <DemoStat value={g.edges.length} label="pairs exactly one apart" />
-          <DemoStat value={answer.sure ? answer.k : '?'} label="colors needed" />
+          <DemoStat value={!answer.sure ? '?' : answer.k > 5 ? '6 or more' : answer.k} label="colors needed" />
         </div>
         <DemoCallout>
           {!answer.sure
@@ -76,7 +77,7 @@ export function BuildAGraph() {
               ? <>{answer.k === 1 ? 'One color does' : `${answer.k} colors do`} for this one, and that proves nothing about the plane. Press a point to ring it, add neighbors, then copy and turn the whole picture about the ringed point.</>
               : answer.k === 4
                 ? <>Your graph needs four colors, so the plane does too: that is a proof. To beat four you would need a graph that defeats every four-coloring. The smallest reported by December 2026 has 440 points.</>
-                : <>Your graph needs {answer.k} colors.</>}
+                : <>The solver finds no way with {answer.k - 1} colors, so this graph needs {answer.k === 5 ? 'five' : 'at least six'}, with fewer points than any graph on record. Check it with a second program before you believe it.</>}
         </DemoCallout>
         <DemoNote>Coordinates are kept as exact square roots, so an edge means a distance of exactly one. Up to {CAP} points.</DemoNote>
       </DemoControls>

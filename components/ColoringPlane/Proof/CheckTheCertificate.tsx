@@ -69,7 +69,7 @@ export function CheckTheCertificate() {
               ? <>Every line is true, but no contradiction is ever reached. True statements about the graph are not yet a proof that it cannot be colored.</>
               : <>Line {verdict.line + 1} does not follow by forced moves from what is above it, so the checker stops there. It may even be true. It has not been shown.</>}
         </DemoCallout>
-        <DemoNote>“4 is 2” means that point 4 has color 2. The solver and the checker share no code. Marijn Heule’s 5-chromatic graphs come with certificates of this kind, checked in the same way.</DemoNote>
+        <DemoNote>“4 is 2” means that point 4 has color 2. The checker gets the list of demands and the certificate, and uses nothing else from the solver. Marijn Heule’s 5-chromatic graphs come with certificates of this kind, checked in the same way.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

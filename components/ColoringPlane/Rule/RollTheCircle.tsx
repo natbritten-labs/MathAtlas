@@ -50,7 +50,7 @@ export function RollTheCircle() {
         <DemoCallout tone={same ? 'rose' : undefined}>
           {same
             ? size > 100
-              ? <>These hexagons are more than one unit across, and the circle meets color {paintName(own)} again, in the center’s own hexagon or in another. The rose arcs break the rule.</>
+              ? <>These hexagons are more than one unit across, and from here the circle meets the center’s own hexagon again. The rose arcs break the rule.</>
               : <>The circle runs into another hexagon of color {paintName(own)}. Make the hexagons bigger, so that hexagons of one color move apart.</>
             : size >= 76 && size <= 100
               ? <>Color {paintName(own)} is nowhere on this circle. At this size the same is true wherever you put the center.</>

@@ -49,7 +49,7 @@ export function AroundTheTriple() {
                 : status === 'colorable'
                   ? <>Finished, and every edge checked. With no triple in the middle, M is no obstacle.</>
                   : status === 'impossible'
-                    ? <>Impossible. A hexagon with this triple cannot sit in the middle of M. {at === 0 ? 'Now try the other kind, with one triple.' : 'If the kind with two triples fails as well, no triple can ever appear in a four-coloring of the plane.'}</>
+                    ? <>Impossible. A hexagon colored like this cannot sit in the middle of M. {!middle.triple ? '' : at === 0 ? 'Now try the other kind, with one triple.' : 'If the kind with two triples fails as well, no triple can ever appear in a four-coloring of the plane.'}</>
                     : <>Working on 1,345 points.</>}
         </DemoCallout>
         <DemoNote>The graph is built here from de Grey’s description, in exact coordinates, and has the 1,345 points he reports. The solver stops after {LIMIT.toLocaleString('en-US')} dead ends.</DemoNote>

@@ -60,11 +60,11 @@ export function TrimTheGraph() {
         </div>
         <DemoCallout tone={four ? undefined : 'rose'}>
           {!four
-            ? <>One too many. The graph can be colored with three colors now. Undo.</>
+            ? <>Too many are gone. Three colors are enough for what is left. Press Undo until four are needed again.</>
             : spare.length
               ? <>Four colors are still needed. Press a point to remove it, or let the page try the points in a random order.</>
               : g.n === 7
-                ? <>Down to the spindle. Seven is the smallest number of points that needs four colors.</>
+                ? <>Down to the spindle. No unit-distance graph with fewer than seven points needs four colors.</>
                 : <>Stuck at {g.n}. Every point left is needed, and yet seven points can do the job. The order you trim in decides where you end up, so start again and try another. The hunt for small five-color graphs has the same trouble, with hundreds of points.</>}
         </DemoCallout>
       </DemoControls>
