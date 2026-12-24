@@ -72,6 +72,60 @@ export function transmission(E: number, steps: readonly Step[], mass = 1, VL = 0
   return { T: Math.min(1, Math.exp(logT)), logT, R: b2 / a2 };
 }
 
+/**
+ * The steady wave of a beam of energy E, of amplitude 1, that meets the steps from x = 0 on, with level
+ * ground at zero on both sides. ψ is given at each x as [re, im]; the reflected and transmitted
+ * waves are part of it.
+ */
+export function steadyWave(E: number, steps: readonly Step[], xs: ArrayLike<number>, mass = 1): { re: Float64Array; im: Float64Array } {
+  const k = Math.sqrt((E * mass) / H2M);
+  // (ψ, ψ′) at the near edge of each step, worked back from an outgoing wave of amplitude 1.
+  const edge: { x: number; v: [number, number, number, number]; log: number }[] = [];
+  let x = steps.reduce((s, c) => s + c.w, 0);
+  const end = x;
+  let v: [number, number, number, number] = [1, 0, 0, k];
+  let log = 0;
+  for (let j = steps.length - 1; j >= 0; j--) {
+    const { m, log: l } = cross(E, steps[j], mass);
+    v = [m[3] * v[0] - m[1] * v[2], m[3] * v[1] - m[1] * v[3], m[0] * v[2] - m[2] * v[0], m[0] * v[3] - m[2] * v[1]];
+    const s = Math.hypot(...v);
+    v = [v[0] / s, v[1] / s, v[2] / s, v[3] / s];
+    log += l + Math.log(s);
+    x -= steps[j].w;
+    edge[j] = { x, v, log };
+  }
+  const first = edge[0] ?? { x: 0, v, log: 0 };
+  // Incident and reflected amplitudes at x = 0.
+  const a: [number, number] = [(first.v[0] + first.v[3] / k) / 2, (first.v[1] - first.v[2] / k) / 2];
+  const b: [number, number] = [(first.v[0] - first.v[3] / k) / 2, (first.v[1] + first.v[2] / k) / 2];
+  const a2 = a[0] * a[0] + a[1] * a[1];
+  const re = new Float64Array(xs.length);
+  const im = new Float64Array(xs.length);
+  let j = 0;
+  for (let i = 0; i < xs.length; i++) {
+    const at = xs[i];
+    let p: [number, number];
+    let scale = 0;
+    const c = Math.cos(k * at);
+    const s = Math.sin(k * at);
+    if (at <= 0 || steps.length === 0) p = [a[0] * c - a[1] * s + b[0] * c + b[1] * s, a[0] * s + a[1] * c - b[0] * s + b[1] * c];
+    else if (at >= end) {
+      p = [Math.cos(k * (at - end)), Math.sin(k * (at - end))];
+      scale = -first.log;
+    } else {
+      while (j + 1 < steps.length && edge[j + 1].x <= at) j++;
+      const e = edge[j];
+      const { m, log: l } = cross(E, { w: at - e.x, V: steps[j].V }, mass);
+      p = [m[0] * e.v[0] + m[1] * e.v[2], m[0] * e.v[1] + m[1] * e.v[3]];
+      scale = l + e.log - first.log;
+    }
+    const f = Math.exp(scale) / a2;
+    re[i] = f * (p[0] * a[0] + p[1] * a[1]);
+    im[i] = f * (p[1] * a[0] - p[0] * a[1]);
+  }
+  return { re, im };
+}
+
 /** The textbook formula for one flat barrier of height V and width w, for checking and display. */
 export function flatBarrier(E: number, V: number, w: number, mass = 1): number {
   const k2 = ((E - V) * mass) / H2M;

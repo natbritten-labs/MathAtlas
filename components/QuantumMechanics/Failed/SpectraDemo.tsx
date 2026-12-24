@@ -1,11 +1,11 @@
 'use client';
 
 import React, { useState } from 'react';
-import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
 import { wavelengthColour } from '@/lib/waves/colour';
 import { HYDROGEN_LINES } from '@/lib/quantum-mechanics/data/hydrogen-lines';
 import { LAMP_LINES, type Lamp } from '@/lib/quantum-mechanics/data/spectra';
-import { CanvasBox, INK, Key, Legend, fmt, label, line, useCanvas } from '../shared/kit';
+import { CanvasBox, DemoCallout, INK, Key, Legend, fmt, label, line, useCanvas } from '../shared/kit';
 
 /** Measured lines of five elements, and Balmer's one-number rule for hydrogen's. */
 

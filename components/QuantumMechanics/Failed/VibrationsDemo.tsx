@@ -1,11 +1,11 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { meanEnergy } from '@/lib/quantum-mechanics/classical-atom';
 import { makeRandom } from '@/lib/quantum-mechanics/random';
 import { BOLTZMANN, PLANCK } from '@/lib/quantum-mechanics/units';
-import { CanvasBox, INK, Key, Legend, PlayButtons, disc, drawAxes, drawCurve, fmt, line, makePlot, useCanvas, useRedraw, useSimLoop } from '../shared/kit';
+import { CanvasBox, DemoCallout, INK, Key, Legend, PlayButtons, disc, drawAxes, drawCurve, fmt, line, makePlot, useCanvas, useRedraw, useSimLoop } from '../shared/kit';
 
 /** A row of vibrations sharing heat, each able to hold only whole quanta of its own size. */
 

@@ -1,12 +1,12 @@
 'use client';
 
 import React, { useCallback, useMemo, useRef, useState } from 'react';
-import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
+import { ActionButton, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
 import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
 import { fillScene, paint, type Brush, type Launch, type Scene } from '@/lib/quantum-mechanics/plane';
 import { cumulative, draw, makeRandom } from '@/lib/quantum-mechanics/random';
 import { waveNumber } from '@/lib/quantum-mechanics/units';
-import { INK, Key, Legend, PhaseKey, PlayButtons, clamp, fmt, percent } from '../shared/kit';
+import { DemoCallout, INK, Key, Legend, PhaseKey, PlayButtons, clamp, fmt, percent } from '../shared/kit';
 import { BOX, PlaneView, type PlaneHandle } from '../shared/PlaneView';
 import type { Coarse, Look } from '../shared/planeEngine';
 

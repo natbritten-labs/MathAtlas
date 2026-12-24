@@ -1,9 +1,9 @@
 'use client';
 
 import React, { useMemo, useRef, useState } from 'react';
-import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
+import { ActionButton, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { chiSquare, cumulative, draw, makeRandom } from '@/lib/quantum-mechanics/random';
-import { CanvasBox, INK, Key, Legend, PlayButtons, drawArea, drawAxes, drawCurve, fmt, line, makePlot, tick, useCanvas, useRedraw, useSimLoop } from '../shared/kit';
+import { CanvasBox, DemoCallout, INK, Key, Legend, PlayButtons, drawArea, drawAxes, drawCurve, fmt, line, makePlot, tick, useCanvas, useRedraw, useSimLoop } from '../shared/kit';
 import { Handles, through, useOverlay } from '../shared/Handles';
 
 /** Shape ψ with nine grips, then let detections land one at a time. */

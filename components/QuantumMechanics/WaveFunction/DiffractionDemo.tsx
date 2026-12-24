@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
-import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { beamAngles, DAVISSON_GERMER, gratingPattern, NICKEL_ROWS } from '@/lib/quantum-mechanics/diffraction';
 import { DALTON, deBroglie, NEUTRON_DALTON, PROTON } from '@/lib/quantum-mechanics/units';
-import { CanvasBox, INK, Key, Legend, disc, fmt, label, line, sci, useCanvas } from '../shared/kit';
+import { CanvasBox, DemoCallout, INK, Key, Legend, disc, fmt, label, line, sci, useCanvas } from '../shared/kit';
 
 /** Particles of any kind sent straight at a nickel crystal, whose rows of atoms act as a grating. */
 

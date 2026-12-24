@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useCallback, useRef, useState } from 'react';
-import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { fillScene, type Launch } from '@/lib/quantum-mechanics/plane';
 import { deBroglie, waveNumber } from '@/lib/quantum-mechanics/units';
-import { INK, Key, Legend, PhaseKey, PlayButtons, fmt, percent } from '../shared/kit';
+import { DemoCallout, INK, Key, Legend, PhaseKey, PlayButtons, fmt, percent } from '../shared/kit';
 import { BOX, PlaneView, type PlaneHandle } from '../shared/PlaneView';
 import type { Coarse } from '../shared/planeEngine';
 

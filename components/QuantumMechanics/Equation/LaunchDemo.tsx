@@ -1,11 +1,11 @@
 'use client';
 
 import React, { useMemo, useRef, useState } from 'react';
-import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, ToggleButton } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, ToggleButton } from '@/components/shared/DemoControls';
 import { usePalette } from '@/components/ComplexAnalysis/shared/usePalette';
 import { averages, freeSpread, makeLine, makeStepper, packet } from '@/lib/quantum-mechanics/line';
 import { speedOf, waveNumber } from '@/lib/quantum-mechanics/units';
-import { CanvasBox, INK, Key, Legend, PhaseKey, PlayButtons, curve, drawAxes, drawCurve, drawPhaseArea, fmt, label, line, makePlot, tick, useCanvas, useRedraw, useSimLoop } from '../shared/kit';
+import { CanvasBox, DemoCallout, INK, Key, Legend, PhaseKey, PlayButtons, curve, drawAxes, drawCurve, drawPhaseArea, fmt, label, line, makePlot, tick, useCanvas, useRedraw, useSimLoop } from '../shared/kit';
 
 /** One electron on an empty line: how fast the packet goes and how fast it spreads. */
 

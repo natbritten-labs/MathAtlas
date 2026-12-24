@@ -1,13 +1,13 @@
 'use client';
 
 import React, { useMemo, useRef, useState } from 'react';
-import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { usePalette } from '@/components/ComplexAnalysis/shared/usePalette';
 import { boxLevel } from '@/lib/quantum-mechanics/barriers';
 import { zeroWave } from '@/lib/quantum-mechanics/line';
 import { HBAR, PLANCK } from '@/lib/quantum-mechanics/units';
 import { phaseCss } from '@/lib/complex/portrait';
-import { CanvasBox, INK, Legend, PhaseKey, PlayButtons, disc, drawAxes, drawPhaseArea, fmt, label, line, makePlot, useCanvas, useRedraw, useSimLoop } from '../shared/kit';
+import { CanvasBox, DemoCallout, INK, Legend, PhaseKey, PlayButtons, disc, drawAxes, drawPhaseArea, fmt, label, line, makePlot, useCanvas, useRedraw, useSimLoop } from '../shared/kit';
 
 /** Two levels of a box, each turning its phase at a rate set by its energy, and their sum. */
 

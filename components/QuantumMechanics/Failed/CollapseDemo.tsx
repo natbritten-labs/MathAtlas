@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { collapseTime, collapsingRadius, orbitWavelength, turnsMade } from '@/lib/quantum-mechanics/classical-atom';
 import { BOHR } from '@/lib/quantum-mechanics/units';
-import { CanvasBox, INK, Key, Legend, PlayButtons, disc, drawAxes, drawCurve, fmt, label, makePlot, sci, useCanvas, useRedraw, useSimLoop } from '../shared/kit';
+import { CanvasBox, DemoCallout, INK, Key, Legend, PlayButtons, disc, drawAxes, drawCurve, fmt, label, makePlot, sci, useCanvas, useRedraw, useSimLoop } from '../shared/kit';
 
 /** A classical electron spiralling into a proton as it radiates its energy away. */
 

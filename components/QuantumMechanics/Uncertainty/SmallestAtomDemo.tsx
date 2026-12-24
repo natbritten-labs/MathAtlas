@@ -1,9 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
+import { ActionButton, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { BOHR, COULOMB, H2M, PROTON } from '@/lib/quantum-mechanics/units';
-import { CanvasBox, INK, Key, Legend, disc, drawAxes, drawCurve, fmt, label, line, makePlot, sci, useCanvas } from '../shared/kit';
+import { CanvasBox, DemoCallout, INK, Key, Legend, disc, drawAxes, drawCurve, fmt, label, line, makePlot, sci, useCanvas } from '../shared/kit';
 
 /** The size of an atom as a bargain between confinement and attraction. */
 

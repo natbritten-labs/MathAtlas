@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useMemo, type RefObject } from 'react';
-import { ToggleButton } from '@/components/shared/DemoControls';
+import React, { useMemo, type ComponentProps, type RefObject } from 'react';
+import { DemoCallout as SharedCallout, ToggleButton } from '@/components/shared/DemoControls';
+import { withMath } from '@/components/shared/MathText';
 import { setPalette, usePalette } from '@/components/ComplexAnalysis/shared/usePalette';
 import { useSimLoop as useSharedSimLoop } from '@/components/WavesAndOptics/shared/kit';
 import type { Plot } from '@/components/Complexity/shared/canvas';
@@ -64,6 +65,18 @@ export const INK = {
   exact: '#e2e8f0',
   wall: '#94a3b8',
 };
+
+/** Scripts such as 10^{−7} typeset inside fragments too, which is where the callouts' sentences live. */
+function mathInside(node: React.ReactNode): React.ReactNode {
+  if (Array.isArray(node)) return node.map((c, i) => <React.Fragment key={i}>{mathInside(c)}</React.Fragment>);
+  if (React.isValidElement<{ children?: React.ReactNode }>(node) && node.type === React.Fragment) return mathInside(node.props.children);
+  return withMath(node);
+}
+
+/** The shared callout, for sentences with computed numbers in them. */
+export function DemoCallout({ children, ...props }: ComponentProps<typeof SharedCallout>) {
+  return <SharedCallout {...props}>{mathInside(children)}</SharedCallout>;
+}
 
 /** An animation loop that runs only while `ref` is on screen; the step is never negative. */
 export function useSimLoop(frame: (dt: number) => void, running: boolean, ref: RefObject<Element | null>) {

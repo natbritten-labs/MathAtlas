@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { usePalette } from '@/components/ComplexAnalysis/shared/usePalette';
 import { averages, makeLine, momentumDensity, normalise, zeroWave } from '@/lib/quantum-mechanics/line';
-import { CanvasBox, INK, Legend, Key, PhaseKey, drawAxes, drawCurve, drawArea, drawPhaseArea, fmt, label, line, makePlot, tick, useCanvas } from '../shared/kit';
+import { CanvasBox, DemoCallout, INK, Key, Legend, PhaseKey, drawArea, drawAxes, drawCurve, drawPhaseArea, fmt, label, line, makePlot, tick, useCanvas } from '../shared/kit';
 
 /** One state in position and in momentum, with the spreads of both. */
 

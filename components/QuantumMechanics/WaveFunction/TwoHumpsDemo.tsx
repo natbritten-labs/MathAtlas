@@ -1,11 +1,11 @@
 'use client';
 
 import React, { useMemo, useRef, useState } from 'react';
-import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { usePalette } from '@/components/ComplexAnalysis/shared/usePalette';
 import { normalise, zeroWave } from '@/lib/quantum-mechanics/line';
 import { freePacket } from '@/lib/quantum-mechanics/pairs';
-import { CanvasBox, INK, Key, Legend, PhaseKey, PlayButtons, curve, drawAxes, drawCurve, drawPhaseArea, fmt, label, makePlot, percent, tick, useCanvas, useRedraw, useSimLoop } from '../shared/kit';
+import { CanvasBox, DemoCallout, INK, Key, Legend, PhaseKey, PlayButtons, curve, drawAxes, drawCurve, drawPhaseArea, fmt, label, makePlot, percent, tick, useCanvas, useRedraw, useSimLoop } from '../shared/kit';
 
 /** One electron whose wave has two humps, with a phase between them that a look now cannot show. */
 
