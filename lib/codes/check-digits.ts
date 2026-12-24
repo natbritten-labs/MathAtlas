@@ -62,7 +62,7 @@ export function ibanRemainder(s: string): number {
 export const SCHEMES: readonly Scheme[] = [
   {
     id: 'isbn10', name: 'ISBN-10', where: 'books published before 2007',
-    // The International ISBN Agency's own example for its hyphenation and check digit rules.
+    // The number used in most worked examples of the check.
     sample: '0306406152',
     alphabet: (i, n) => (i === n - 1 ? `${DIGITS}X` : DIGITS),
     rule: 'Multiply the digits by 10, 9, 8, … 1. The total must divide by 11. An X in last place counts ten.',
@@ -180,4 +180,12 @@ export function rateWeights(weights: readonly number[], modulus: number): { chan
     if (pair < 90) badPairs.push(i - 1);
   });
   return { changes: caught / (90 * weights.length), swaps: caughtSwaps / (90 * (weights.length - 1)), badPlaces, badPairs };
+}
+
+/** A made-up valid number. IBANs copy the British shape: country, checks, four letters, fourteen digits. */
+export function randomValid(scheme: Scheme, rng: () => number): string {
+  const pick = (from: string) => from[Math.floor(rng() * from.length)];
+  const many = (n: number, from: string) => Array.from({ length: n }, () => pick(from)).join('');
+  const raw = scheme.id === 'iban' ? `GB00${many(4, LETTERS)}${many(14, DIGITS)}` : scheme.id === 'isbn13' ? `978${many(10, DIGITS)}` : many(scheme.id === 'isbn10' ? 10 : scheme.id === 'damm' ? 6 : 8, DIGITS);
+  return repairCheck(scheme, raw)!;
 }
