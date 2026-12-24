@@ -1,201 +1,98 @@
 'use client';
 
+import React, { useEffect, useMemo, useState } from 'react';
+import { ActionButton, DemoControls, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { DemoShare } from '@/components/shared/DemoShare';
 import { choice, numeric } from '@/lib/share/demo';
-import React, { useRef, useEffect, useState, useCallback } from 'react';
-import { ATTRACTORS_2D, Map2DParams } from '@/lib/fractals/attractors';
-import { ActionButton, RangeInput, ToggleButton } from '@/components/shared/DemoControls';
+import { ATTRACTORS_2D, type PlaneMap } from '@/lib/fractals/attractors';
+import { planeExponents } from '@/lib/fractals/flows';
+import { CanvasBox, DemoCallout, count, useCanvas } from '../shared/kit';
+import { Density, boundsOf } from './density';
 
-interface Attractor2DGalleryProps {
-  initialAttractor?: string;
-}
+const TOTALS = [10000, 50000, 100000, 500000, 1000000];
+const SLICE = 40000;
 
-export function Attractor2DGallery({ initialAttractor = 'Clifford' }: Attractor2DGalleryProps) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [selectedAttractor, setSelectedAttractor] = useState<Map2DParams>(
-    ATTRACTORS_2D.find((a) => a.name === initialAttractor) || ATTRACTORS_2D[0]
-  );
-  const [iterations, setIterations] = useState(100000);
-  const [params, setParams] = useState(selectedAttractor.params);
+/** Maps of the plane whose orbits, a point at a time, build up a picture. */
+export function Attractor2DGallery() {
+  const [map, setMap] = useState<PlaneMap>(ATTRACTORS_2D[1]);
+  const [params, setParams] = useState<Record<string, number>>(ATTRACTORS_2D[1].params);
+  const [total, setTotal] = useState(500000);
+  const [picture, setPicture] = useState<HTMLCanvasElement | null>(null);
+  const pick = (m: PlaneMap) => (setMap(m), setParams(m.params));
 
-  const width = 700;
-  const height = 700;
-
-  const render = useCallback(() => {
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext('2d');
-    if (!ctx) return;
-
-    // Background
-    ctx.fillStyle = '#0a0a1a';
-    ctx.fillRect(0, 0, width, height);
-
-    // Create density map
-    const density = new Uint32Array(width * height);
-    const scale = selectedAttractor.defaultScale;
-    const center = selectedAttractor.defaultCenter;
-
-    let x = 0.1;
-    let y = 0.1;
-
-    // Iterate and accumulate density
-    for (let i = 0; i < iterations; i++) {
-      [x, y] = selectedAttractor.iterate(x, y, params);
-
-      // Skip transient
-      if (i < 100) continue;
-
-      // Map to pixel coordinates
-      const px = Math.floor((x - center[0] + scale) / (2 * scale) * width);
-      const py = Math.floor((y - center[1] + scale) / (2 * scale) * height);
-
-      if (px >= 0 && px < width && py >= 0 && py < height) {
-        density[py * width + px]++;
-      }
-    }
-
-    // Find max density
-    let maxDensity = 0;
-    for (let i = 0; i < density.length; i++) {
-      if (density[i] > maxDensity) maxDensity = density[i];
-    }
-
-    // Render with color based on density
-    const imageData = ctx.createImageData(width, height);
-    for (let i = 0; i < density.length; i++) {
-      const d = density[i];
-      if (d > 0) {
-        // Logarithmic scaling
-        const intensity = Math.pow(Math.log(d + 1) / Math.log(maxDensity + 1), 0.7);
-
-        // Gradient from dark teal to bright cyan
-        const r = Math.floor(16 + 100 * intensity);
-        const g = Math.floor(185 + 70 * intensity);
-        const b = Math.floor(200 + 55 * intensity);
-
-        imageData.data[i * 4] = r;
-        imageData.data[i * 4 + 1] = g;
-        imageData.data[i * 4 + 2] = b;
-        imageData.data[i * 4 + 3] = Math.floor(255 * Math.min(1, intensity + 0.3));
-      }
-    }
-
-    ctx.putImageData(imageData, 0, 0);
-  }, [selectedAttractor, iterations, params]);
-
+  const frame = useMemo(() => boundsOf(map, params), [map, params]);
+  const rates = useMemo(() => (frame ? planeExponents((x, y) => map.iterate(x, y, params), [0.1, 0.1], 6000) : null), [map, params, frame]);
   useEffect(() => {
-    render();
-  }, [render]);
+    if (!frame) return setPicture(null);
+    const density = new Density(map, params, frame, 900, 640);
+    let timer: ReturnType<typeof setTimeout>;
+    const slice = () => {
+      density.run(Math.min(SLICE, total - density.done));
+      if (density.done >= total) setPicture(density.picture());
+      else {
+        // A first look after the first slice; after that only the finished picture.
+        if (density.done === SLICE) setPicture(density.picture());
+        timer = setTimeout(slice, 0);
+      }
+    };
+    slice();
+    return () => clearTimeout(timer);
+  }, [map, params, total, frame]);
 
-  useEffect(() => {
-    setParams(selectedAttractor.params);
-  }, [selectedAttractor]);
+  const ref = useCanvas((ctx, w, h) => {
+    if (!picture) return;
+    const s = Math.min(w / picture.width, h / picture.height);
+    ctx.drawImage(picture, (w - s * picture.width) / 2, (h - s * picture.height) / 2, s * picture.width, s * picture.height);
+  }, [picture]);
 
-  const randomizeParams = () => {
-    const newParams: Record<string, number> = {};
-    for (const key of Object.keys(params)) {
-      // Randomize within reasonable bounds
-      newParams[key] = (Math.random() - 0.5) * 4;
+  const another = () => {
+    // Random numbers until an orbit neither runs away nor settles. A few dozen tries are plenty for these two formulas.
+    for (let k = 0; k < 200; k++) {
+      const next = Object.fromEntries(Object.keys(map.params).map((key) => [key, Math.round((Math.random() * 5 - 2.5) * 100) / 100]));
+      if (!boundsOf(map, next, 500)) continue;
+      const r = planeExponents((x, y) => map.iterate(x, y, next), [0.1, 0.1], 2000);
+      if (r && r[0] > 0.1) return setParams(next);
     }
-    setParams(newParams);
   };
-
+  const chaotic = !!rates && rates[0] > 0.01;
+  const free = map.name === 'Clifford' || map.name === 'De Jong';
   return (
-    <div className="bg-card rounded-lg border border-border overflow-hidden">
-      <canvas
-        ref={canvasRef}
-        width={width}
-        height={height}
-        className="w-full"
-        style={{ maxWidth: width }}
-      />
-
-      <div className="p-4 border-t border-border space-y-4">
-        {/* Attractor selector */}
-        <div>
-          <label className="block text-sm font-medium text-foreground/80 mb-2">
-            Select 2D Attractor
-          </label>
-          <div className="flex flex-wrap gap-2">
-            {ATTRACTORS_2D.map((attractor) => (
-              <ToggleButton
-                pressed={selectedAttractor.name === attractor.name}
-                onPressedChange={() => setSelectedAttractor(attractor)}
-                tone="emerald"
-                size="default"
-                key={attractor.name}
-              >
-                {attractor.name}
-              </ToggleButton>
-            ))}
-          </div>
+    <div className="overflow-hidden rounded-xl border bg-card text-card-foreground shadow-sm">
+      <CanvasBox>
+        <canvas ref={ref} className="block h-72 w-full sm:h-[30rem]" role="img" aria-label={`Attractor of the ${map.name} map`} />
+      </CanvasBox>
+      <DemoControls>
+        <OptionGroup aria-label="Map" value={map.name} onValueChange={(name) => pick(ATTRACTORS_2D.find((m) => m.name === name)!)} options={ATTRACTORS_2D.map((m) => ({ value: m.name, label: m.name }))} />
+        <div className="space-y-1 text-sm">
+          <p>{map.description}</p>
+          <p className="font-serif text-muted-foreground">{map.equations.map((e) => <span key={e} className="mr-5 inline-block">{e}</span>)}</p>
         </div>
-
-        {/* Description */}
-        <p className="text-sm text-muted-foreground italic">
-          {selectedAttractor.description}
-        </p>
-
-        {/* Parameter sliders */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {Object.entries(params).map(([key, value]) => (
-            <div key={key}>
-              <label className="block text-sm font-medium text-foreground/80 mb-1">
-                {key} = {value.toFixed(2)}
-              </label>
-              <RangeInput
-                min={-3}
-                max={3}
-                step={0.01}
-                value={value}
-                onChange={(e) =>
-                  setParams({ ...params, [key]: Number(e.target.value) })
-                }
-                className="w-full"
-              />
-            </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {Object.keys(map.params).map((key) => (
+            <LabeledSlider key={`${map.name} ${key}`} label={key} displayValue={params[key].toFixed(2).replace('-', '−')} value={params[key]} min={-3} max={3} step={0.01} onValueChange={(v) => setParams((p) => ({ ...p, [key]: v }))} />
           ))}
         </div>
-
-        {/* Controls */}
-        <div className="flex flex-wrap items-center gap-4">
-          <ActionButton primary tone="emerald" size="default" onClick={randomizeParams}>
-            Randomize
-          </ActionButton>
-
-          <ActionButton onClick={() => setParams(selectedAttractor.params)} size="default">
-            Reset Params
-          </ActionButton>
-
-          <div className="flex items-center gap-2">
-            <label className="text-sm text-muted-foreground">
-              Iterations:
-            </label>
-            <select
-              value={iterations}
-              onChange={(e) => setIterations(Number(e.target.value))}
-              className="px-2 py-1 rounded-md bg-secondary text-sm"
-            >
-              <option value={10000}>10K</option>
-              <option value={50000}>50K</option>
-              <option value={100000}>100K</option>
-              <option value={500000}>500K</option>
-              <option value={1000000}>1M</option>
-            </select>
-          </div>
+        <div className="flex flex-wrap gap-2">
+          <ActionButton onClick={() => setParams(map.params)}>Original numbers</ActionButton>
+          {free && <ActionButton primary onClick={another}>Find another at random</ActionButton>}
         </div>
-
-        <p className="text-sm text-muted-foreground">
-          These <strong>iterated maps</strong> create intricate patterns
-          by applying simple transformations millions of times. Adjust the parameters
-          to explore an infinite variety of forms.
-        </p>
-      </div>
+        <OptionGroup aria-label="Points" value={total} onValueChange={setTotal} options={TOTALS.map((n) => ({ value: n, label: `${count(n)} points` }))} />
+        <div className="grid grid-cols-2 gap-3">
+          <DemoStat value={rates ? rates[0].toFixed(3).replace('-', '−') : '—'} label="largest Lyapunov exponent, per step" tone="amber" />
+          <DemoStat value={rates ? rates[1].toFixed(3).replace('-', '−') : '—'} label="the other one" />
+        </div>
+        <DemoCallout>
+          {!frame
+            ? 'With these numbers the orbit runs off to infinity, and there is no picture. Change them a little, or go back to the original ones.'
+            : !chaotic
+              ? 'The exponent is not clearly positive, so this orbit settles to a few points or a closed curve. That is an attractor too, but not a strange one.'
+              : 'One orbit, one point per step, brighter where it comes back more often. Successive points jump about the picture and yet always land on it. A small change to one number bends the whole shape, and now and then destroys it.'}
+        </DemoCallout>
+      </DemoControls>
       <DemoShare name="attractors-2d" fields={() => [
-        choice('system', selectedAttractor, ATTRACTORS_2D, setSelectedAttractor),
-        choice('iterations', iterations, [10000, 50000, 100000, 500000, 1000000], setIterations),
-        ...['a', 'b', 'c', 'd'].map(key => numeric(key, params[key] ?? 0, -3, 3, value =>
-          setParams(prev => key in prev ? { ...prev, [key]: value } : prev))),
+        choice('system', map, ATTRACTORS_2D, (m) => pick(m)),
+        choice('iterations', total, TOTALS, setTotal),
+        ...['a', 'b', 'c', 'd'].map((key) => numeric(key, params[key] ?? 0, -3, 3, (v) => setParams((p) => (key in p ? { ...p, [key]: v } : p)))),
       ]} />
     </div>
   );

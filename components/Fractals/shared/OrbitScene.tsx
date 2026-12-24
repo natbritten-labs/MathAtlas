@@ -27,7 +27,7 @@ export function OrbitScene({ orbits, id, shown, label, height = 400 }: { orbits:
       hi[k % 3] = Math.max(hi[k % 3], points[k]);
     }
     const size = Math.max(...lo.map((v, i) => hi[i] - v));
-    return { middle: lo.map((v, i) => (v + hi[i]) / 2), scale: size > 1e-9 ? 3.4 / size : 1 };
+    return { middle: lo.map((v, i) => (v + hi[i]) / 2), scale: size > 1e-9 ? 3.1 / size : 1 };
   }, [orbits]);
 
   const build = () => {

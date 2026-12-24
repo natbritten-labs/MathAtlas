@@ -1,120 +1,87 @@
-'use client';
-
-import dynamic from 'next/dynamic';
-import { FractalsPageLayout } from '@/components/Fractals/FractalsPageLayout';
+import React from 'react';
+import { PageHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
-const AttractorGallery = dynamic(() => import('@/components/Fractals/Attractors/AttractorGallery').then(m => m.AttractorGallery), { ssr: false });
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Formula, TheoremProof } from '@/components/ProofTechniques/shared/Proof';
+import { FractalsPageLayout } from '@/components/Fractals/FractalsPageLayout';
+import { DemoSection, LessonLink, Prose } from '@/components/Fractals/shared/DemoSection';
+import { AttractorGallery } from '@/components/Fractals/Attractors/AttractorGallery';
+import { StretchAndFold } from '@/components/Fractals/Attractors/StretchAndFold';
 import { Attractor2DGallery } from '@/components/Fractals/Attractors/Attractor2DGallery';
+import { AttractorDimension } from '@/components/Fractals/Attractors/AttractorDimension';
 
 export default function AttractorsPage() {
   return (
     <FractalsPageLayout slug="attractors">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Strange Attractors: Order in Chaos
-        </h2>
-        <p className="text-foreground/80">
-          A chaotic system never repeats itself, yet it keeps returning to the same shape. These
-          shapes are strange attractors, and each one comes from a few simple equations.
+      <PageHeader title="Strange Attractors" theme="teal">
+        <p>
+          A marble in a bowl comes to rest. A clock settles into its tick. Some systems do neither. They are drawn to a shape and stay on it for ever, yet never pass the same place twice. In 1971 David Ruelle and Floris Takens called such shapes strange.
         </p>
-      </section>
+      </PageHeader>
 
-      {/* 3D Attractor Gallery */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          3D Strange Attractors
-        </h2>
-        <p className="text-foreground/80 mb-6">
-          Pick an attractor and watch a particle trace its path. Drag to rotate and scroll to
-          zoom: the path loops forever without repeating or escaping.
-        </p>
-        <AttractorGallery />
-        <DeepDive title="Strange Attractors: Order in Chaos" accentColor="teal">
+      <DemoSection title="Eight Flows" try="Go through the systems, and compare the three exponents of each." demo={<AttractorGallery />} minHeight={1000}>
+        <Prose>
+          In a flow with friction, volumes shrink, so the orbits must end up on something thin. In chaos, neighbours part, so they cannot end up at a point or on a simple loop. A <strong>strange attractor</strong> meets both demands: stretched in one direction, pressed flat in another, and folded
+          so that it stays in a bounded space.
+        </Prose>
+        <DeepDive title="Can this happen in a plane?" accentColor="teal">
           <p>
-            A <strong>strange attractor</strong> is the geometric shape that a chaotic
-            system traces out over time. Despite being unpredictable moment-to-moment,
-            the system is drawn irresistibly to this fractal structure - never
-            repeating, but never escaping.
-          </p>
-          <p>
-            Each attractor shown here arises from just 3 simple equations. From these
-            minimal rules emerge infinitely complex, beautiful structures - the
-            fingerprints of chaos itself.
-          </p>
-          <p>
-            These attractors arise from systems of three coupled differential equations.
-            A particle following these equations traces out endlessly complex paths.
+            Not for a flow. In two dimensions an orbit cannot cross itself, and that hems it in. The theorem of Poincaré and Bendixson says that a bounded orbit of a smooth flow in the plane must approach a resting point, a closed loop, or a chain of resting points joined by orbits. Three
+            dimensions are the fewest in which a flow can be chaotic. A map that jumps from point to point is not held back in this way, and one dimension is enough for it.
           </p>
         </DeepDive>
-        <DeepDive title="What Makes Them Strange?" accentColor="teal">
-          <p>
-            <strong>Fractal Dimension:</strong> Strange attractors have non-integer dimensions.
-            The Lorenz attractor has dimension ~2.06 - more than a surface but less than a solid.
-          </p>
-          <p>
-            <strong>Sensitive Dependence:</strong> Nearby trajectories diverge exponentially.
-            This is the butterfly effect - tiny differences lead to completely different paths.
-          </p>
-          <p>
-            <strong>Dense Orbits:</strong> A typical trajectory comes arbitrarily close to every
-            point on the attractor. The whole structure is that orbit&apos;s closure.
-          </p>
-        </DeepDive>
-      </section>
+      </DemoSection>
 
-      {/* 2D Attractor Gallery */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          2D Iterated Map Attractors
-        </h2>
-        <p className="text-foreground/80 mb-6">
-          Choose a map, then nudge its parameters or randomize them. Each point jumps to a new
-          position, and millions of jumps build up the density pattern.
+      <DemoSection title="Stretch and Fold" try="Step through the first round, then play on." demo={<StretchAndFold />} minHeight={820}>
+        <Prose>Michel Hénon, an astronomer, looked for the simplest map that would do what Lorenz’s flow does. He published it in 1976:</Prose>
+        <Formula>x → 1 − 1.4 x² + y,  y → 0.3 x</Formula>
+        <TheoremProof
+          kind="Theorem"
+          name="a constant squeeze"
+          statement="Hénon’s map multiplies the area of every region by exactly 0.3, and no two points are sent to the same place."
+        >
+          <p>
+            The map is three moves in a row. The bend (x, y) → (x, y + 1 − 1.4x²) slides each upright line along itself, which keeps areas. The squeeze (x, y) → (0.3x, y) multiplies them by 0.3. The turn (x, y) → (y, x) is a reflection, which keeps them.
+          </p>
+          <p>Each move can be undone, so the whole map can be undone, and two different points can never land on the same one.</p>
+        </TheoremProof>
+        <Prose>
+          After 20 rounds a patch has less than a ten-thousand-millionth of its area, without any part of it being lost. It can only have become very long and very thin. A baker does the same with dough: stretch, fold, repeat. Two specks of flour side by side end up far apart.
+        </Prose>
+      </DemoSection>
+
+      <DemoSection title="Portraits of Maps" try="Choose Clifford or De Jong and look for new ones at random." demo={<Attractor2DGallery />} minHeight={1100}>
+        <Prose>
+          Give almost any formula of this kind four numbers and you get a different picture. Some orbits run off to infinity, others settle to a few dots, and a good share fill out a shape. The sign of the largest exponent tells them apart, and the random search here uses it.
+        </Prose>
+      </DemoSection>
+
+      <DemoSection title="The Dimension of an Attractor" try="Magnify Hénon’s attractor four times over." demo={<AttractorDimension />} minHeight={860}>
+        <Prose>
+          Cut across Hénon’s attractor and you meet a dust like Cantor’s. Along it you meet lines. The dimension is therefore 1 plus a fraction. James Kaplan and James Yorke proposed in 1979 that the fraction can be read off from the exponents: the rate of stretching divided by the rate of squeezing.
+        </Prose>
+        <Formula>D = 1 + λ₁ / |λ₂|</Formula>
+        <Prose>
+          For Hénon’s map that gives about 1.26, and <LessonLink slug="measuring-roughness">counting boxes</LessonLink> gives nearly the same. Strictly, the formula is about a dimension that weights places by how often the orbit visits them. For maps of the plane Lai-Sang Young proved it in
+          1982, for orbits distributed in the natural way. In higher dimensions it is a conjecture.
+        </Prose>
+        <Prose>
+          Even for this map the central fact took time. Michael Benedicks and Lennart Carleson proved in 1991 that Hénon’s formula has a strange attractor for many values of its two numbers, all with a much stronger squeeze than 0.3. For the famous pair, 1.4 and 0.3, all the evidence comes from computation. A cycle far too long to notice
+          has not been ruled out.
+        </Prose>
+      </DemoSection>
+
+      <SummaryCard title="Key Takeaways" theme="teal">
+        <ul className="space-y-2 text-sm">
+          <li>A strange attractor draws orbits in, keeps them, and still pulls neighbours apart.</li>
+          <li>Stretching makes the chaos, squeezing makes it thin, and folding keeps it in one place.</li>
+          <li>The Lyapunov exponents measure the stretching and squeezing, and their ratio gives an estimate of the dimension.</li>
+          <li>For many famous examples the evidence is a computer’s, and a proof is still missing.</li>
+        </ul>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also: <LessonLink slug="lorenz">The Lorenz Attractor</LessonLink> for the first and best understood, <ModuleLink href="/diff-equations/phase-portraits">Phase Portraits</ModuleLink> for flows in the plane, and <ModuleLink href="/classical-mechanics/chaos">Chaos</ModuleLink> without friction in mechanics.
         </p>
-        <Attractor2DGallery />
-        <DeepDive title="2D Iterated Map Attractors" accentColor="teal">
-          <p>
-            These attractors come from discrete maps rather than differential equations.
-            Each point maps to a new position, creating intricate density patterns
-            over millions of iterations.
-          </p>
-        </DeepDive>
-        <DeepDive title="Notable Attractors" accentColor="teal">
-          <p>
-            <strong>Lorenz (1963):</strong> The butterfly that started chaos theory. Edward Lorenz
-            discovered it while modeling weather convection. Its two wings represent two
-            weather modes.
-          </p>
-          <p>
-            <strong>Rössler (1976):</strong> Otto Rössler designed this as the simplest possible
-            3D chaotic system. It has a single spiral that occasionally jumps to a higher loop.
-          </p>
-          <p>
-            <strong>Clifford and De Jong Attractors:</strong> These 2D attractors use sine and
-            cosine functions to create flowing, organic patterns. Every choice of parameters
-            yields a unique artwork.
-          </p>
-        </DeepDive>
-        <DeepDive title="Where Strange Attractors Appear" accentColor="teal">
-          <p>
-            <strong>Weather:</strong> Atmospheric dynamics exhibit strange attractors, explaining
-            why long-term weather prediction is fundamentally limited.
-          </p>
-          <p>
-            <strong>Heart Rhythms:</strong> The healthy heart shows chaotic variability. Too much
-            regularity can actually indicate heart disease.
-          </p>
-          <p>
-            <strong>Economics:</strong> Financial markets display chaotic behavior, with small
-            events potentially triggering large market movements.
-          </p>
-          <p>
-            <strong>Neural Activity:</strong> Brain dynamics may operate at the edge of chaos,
-            balancing stability with the flexibility needed for thought.
-          </p>
-        </DeepDive>
-      </section>
+      </SummaryCard>
     </FractalsPageLayout>
   );
 }
