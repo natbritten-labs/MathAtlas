@@ -20,7 +20,7 @@ export default function FractalsInTheWorldPage() {
 
       <DemoSection title="A Fractal That Is Not There" try="Look at the tempting range first, then use all sizes." demo={<NarrowRange />} minHeight={950}>
         <Prose>
-          A straight line on logarithmic scales is easy to get over a short range. In 1998 Ofer Malcai, Daniel Lidar, Ofer Biham and David Avnir looked through fractal dimensions reported from experiments in physics journals. Typically the data covered between half a power of ten and two. They also showed that scattered shapes with
+          A straight line on logarithmic scales is easy to get over a short range. In 1997 Ofer Malcai, Daniel Lidar, Ofer Biham and David Avnir surveyed the fractal dimensions reported from experiments in the Physical Review journals. Typically the data covered between half a power of ten and two. Work by the same group showed that scattered shapes with
           no fractal structure, such as these discs, give good straight lines over a range that wide.
         </Prose>
         <Prose>

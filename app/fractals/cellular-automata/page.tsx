@@ -70,7 +70,7 @@ export default function CellularAutomataPage() {
           <li>A cellular automaton changes all cells at once by one local rule.</li>
           <li>Life holds still patterns, oscillators, moving ones and guns, and it can carry out any computation.</li>
           <li>Rule 90 from one cell is Pascal’s triangle with only odd and even recorded, and that is Sierpiński’s triangle.</li>
-          <li>Rules differ in what happens to one changed cell: it is forgotten, it stays put, or it spreads.</li>
+          <li>Rules differ in what happens to one changed cell: it is forgotten, it stays put, it moves along, or it spreads.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also: <LessonLink slug="fractal-geometry">Fractal Geometry</LessonLink> for the same triangle cut out by hand, <ModuleLink href="/emergent-economies/segregation">Segregation</ModuleLink> for neighbours that move house, and <ModuleLink href="/combinatorics">Combinatorics</ModuleLink> for Pascal’s

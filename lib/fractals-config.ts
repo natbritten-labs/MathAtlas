@@ -94,7 +94,7 @@ export const FRACTALS_PAGES: LessonInfo[] = [
     title: 'Bifurcation and Chaos',
     shortTitle: 'Bifurcation',
     description:
-      'One line of arithmetic goes from steady to doubling to chaos. Trace its orbits, zoom its diagram, measure Feigenbaum’s constant on two different maps, and see what period three forces',
+      'One line of arithmetic goes from steady to doubling to chaos. Trace its orbits, zoom its diagram, measure Feigenbaum’s constant on different maps, and see what period three forces',
     demoCount: 4,
   },
   {

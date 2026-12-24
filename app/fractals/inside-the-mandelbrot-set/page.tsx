@@ -61,7 +61,8 @@ export default function InsideTheMandelbrotSetPage() {
       <DemoSection title="How Large Is It?" try="Add points until the ± is small. Then change the number of steps." demo={<AreaEstimate />} minHeight={860}>
         <Prose>
           Nobody knows a formula for the area. Exact values are known for the pieces that have equations: the body covers 3π/8 and the disc to its left π/16, together about 1.374. For the rest there are counts. Thorsten Förstemann’s in 2012 gave 1.5065918849,
-          with an estimated error of about 3 in the last digit but one. That is a careful measurement and not a proof. The best proved upper limit we know of, from 2014, is 1.68288.
+          with an error of about 0.000000003 judged from the scatter of the counts. That is a careful measurement and not a proof. Firm limits are much wider apart. Yuval Fisher and Jay Hill in the 1990s, and Förstemann in 2017, covered the plane with squares that a theorem places
+          wholly inside or wholly outside the set. That puts the area between 1.5064 and 1.5312, if the rounding in the computer’s arithmetic did no harm.
         </Prose>
         <DeepDive title="The edge, and an open question" accentColor="teal">
           <p>

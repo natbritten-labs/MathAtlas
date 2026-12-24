@@ -26,7 +26,7 @@ export default function LorenzPage() {
           equations can do, they changed the subject.
         </Prose>
         <Prose>
-          The paper thanks “Miss Ellen Fetter for handling the many numerical computations”. Fetter ran and programmed the Royal McBee LGP-30, a computer the size of a desk, and drew the plots. Margaret Hamilton had done the job before that, from 1959. She went on to
+          The paper thanks “Miss Ellen Fetter for handling the many numerical computations”. Fetter ran and programmed the Royal McBee LGP-30, a computer the size of a desk, and plotted the results with Lorenz. Margaret Hamilton had done the job before that, from 1959. She went on to
           lead the team that wrote the flight software for Apollo.
         </Prose>
         <TheoremProof

@@ -4,7 +4,7 @@ Think of the numbers as an insect population. With few insects, the next generat
 
 Then look at every value of r at once. A single line means a steady state. It splits into two, then four, then eight, and the splits come faster and faster until chaos sets in. But look for the gaps. In the largest one, order returns for a while, with a cycle of just three.
 
-In nineteen seventy-five Mitchell Feigenbaum measured the distances between the splits with a pocket calculator. Each is about four point six six nine times as long as the next. Then he tried a different formula, and found the same number. In the third demonstration you can repeat his discovery on two maps. Any smooth map with a single rounded hump will do.
+In nineteen seventy-five Mitchell Feigenbaum measured the distances between the splits with a pocket calculator. Each is about four point six six nine times as long as the next. Then he tried a different formula, and found the same number. In the third demonstration you can repeat his discovery on more than one map. Any smooth map with a single rounded hump will do.
 
 The last demonstration is about cycles you cannot see. If a continuous map has a cycle of length three, it has cycles of every other length as well. Li and Yorke proved it in nineteen seventy-five, and gave chaos its name. A Ukrainian mathematician, Oleksandr Sharkovskii, had proved even more eleven years earlier.
 

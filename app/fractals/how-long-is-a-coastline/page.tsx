@@ -31,7 +31,7 @@ export default function CoastlinePage() {
           logarithmic scales his results fell on straight lines, each with its own slope. They were published in 1961, eight years after his death.
         </Prose>
         <Prose>
-          Benoit Mandelbrot saw what the slope was. In a two-page paper in Science in 1967, <em>How Long Is the Coast of Britain?</em>, he pointed out that a curve made of N(s) steps of size s, with N(s) proportional to s<sup>−D</sup>, behaves as if it had dimension D.
+          Benoit Mandelbrot saw what the slope was. In a short paper in Science in 1967, <em>How Long Is the Coast of Britain?</em>, he pointed out that a curve made of N(s) steps of size s, with N(s) proportional to s<sup>−D</sup>, behaves as if it had dimension D.
           Its measured length is
         </Prose>
         <Formula>

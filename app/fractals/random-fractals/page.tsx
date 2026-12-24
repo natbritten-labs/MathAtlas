@@ -36,7 +36,7 @@ export default function RandomFractalsPage() {
           Carpenter published the method in 1982, and Carpenter’s mountains had already flown past in a short film of 1980.
         </Prose>
         <Prose>
-          The surface has dimension 3 − H in the limit, and its shorelines have dimension 2 − H. The method is quick and not quite right. It leaves faint creases along the lines of the grid, and on a grid this small the measured H falls short when the dial is set high. Real mountains are also shaped by water, which carves valleys that join and lead
+          The surface has dimension 3 − H in the limit, and its shorelines have dimension 2 − H. The method is quick and not quite right. It leaves faint creases along the lines of the grid, and over the shortest distances the ground comes out a little rougher than the dial says. Real mountains are also shaped by water, which carves valleys that join and lead
           downhill. These do not.
         </Prose>
       </DemoSection>
