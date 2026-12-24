@@ -101,6 +101,7 @@ import { ERROR_CORRECTING_CODES_PAGES } from './error-correcting-codes-config';
 import { HOW_COMPUTERS_WORK_PAGES } from './how-computers-work-config';
 import { WAVES_AND_OPTICS_PAGES } from './waves-and-optics-config';
 import { BLACK_HOLES_PAGES } from './black-holes-config';
+import { QUANTUM_MECHANICS_PAGES } from './quantum-mechanics-config';
 
 /**
  * The math module registry: the single source of truth for which modules
@@ -406,20 +407,23 @@ export const MATH_MODULES = [
     pages: FRACTALS_PAGES,
   },
   {
-    id: 'quantum',
-    title: 'Quantum',
-    description: 'From wave functions to quantum algorithms',
+    id: 'quantum-mechanics',
+    title: 'Quantum Mechanics',
+    description: 'What an electron does between one look and the next, and how that builds atoms, colours, the periodic table and solids \u2014 waves, uncertainty, tunnelling, measurement, spin, hydrogen, bonds, bands and the classical world',
     longDescription:
-      'Journey from wave-particle duality to running Shor\'s algorithm. Build quantum circuits with drag-and-drop, explore the Bloch sphere in 3D, visualize entanglement, and watch Grover\'s search amplify the right answer.',
-    accentColor: 'cyan',
+      'Everything on screen is computed from the Schr\u00f6dinger equation as you watch. Paint walls and wells and send an electron through them, draw a well and find its energy levels, turn hydrogen\u2019s orbitals in your hand and slice them open. '
+      + 'Solve every atom up to krypton and compare it with measurements, bind two protons with one electron, and line up wells until their levels become the bands of a solid. '
+      + 'Real spectra, half-lives and ionisation energies sit beside the calculations.',
+    accentColor: 'emerald',
     features: [
-      'Double-slit experiment simulation',
-      'Interactive 3D Bloch sphere',
-      'Drag-and-drop quantum circuit builder',
-      'Grover\'s search amplitude visualization',
-      'Shor\'s algorithm period finding',
+      'A live two-dimensional Schr\u00f6dinger solver you paint on, running on the graphics card where there is one',
+      'Energy levels and time evolution for any potential you draw',
+      'Exact hydrogen orbitals as clouds you can turn, slice and set in motion, with wavelengths checked against NIST',
+      'Self-consistent atoms from hydrogen to krypton, compared with measured ionisation energies',
+      'Alpha decay, molecular vibrations, tunnelling microscopes and neutron interferometers with real data',
+      'Decoherence computed for small systems, and the interpretations described side by side',
     ],
-    pages: QUANTUM_PAGES,
+    pages: QUANTUM_MECHANICS_PAGES,
   },
   {
     id: 'fluids',
@@ -1611,6 +1615,22 @@ export const MATH_MODULES = [
       'Shor and Grover simulated amplitude by amplitude',
     ],
     pages: PNP_PAGES,
+  },
+  {
+    id: 'quantum',
+    title: 'Quantum Computing',
+    description: 'Qubits, gates and entanglement, up to the algorithms of Grover and Shor',
+    longDescription:
+      'What a computer made of qubits can do. Turn a qubit on the Bloch sphere in 3D, build quantum circuits by drag and drop, test entangled pairs against Bell\'s inequality, watch Grover\'s search amplify the right answer, and factor a number with Shor\'s algorithm.',
+    accentColor: 'cyan',
+    features: [
+      'Double-slit experiment simulation',
+      'Interactive 3D Bloch sphere',
+      'Drag-and-drop quantum circuit builder',
+      'Grover\'s search amplitude visualization',
+      'Shor\'s algorithm period finding',
+    ],
+    pages: QUANTUM_PAGES,
   },
   {
     id: 'quantum-field-theory',

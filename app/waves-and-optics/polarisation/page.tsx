@@ -60,7 +60,7 @@ export default function PolarisationPage() {
         <p className={PROSE}>
           The surprise comes from thinking of a polariser as a sieve that only removes. It does more: it replaces the light’s direction with its own. That is why the order of the filters matters. With a single photon the question
           becomes sharper. Each filter then either passes it or does not, with probability cos² θ, and the photon leaves with a new direction. This is a quantum measurement, and the same rule appears in{' '}
-          <ModuleLink href="/quantum">Quantum Mechanics</ModuleLink> for every two-state system.
+          <ModuleLink href="/quantum-mechanics/spin">Spin</ModuleLink> for every two-state system.
         </p>
         <DeepDive title="Light that turns: circular polarisation" accentColor="fuchsia">
           <p>

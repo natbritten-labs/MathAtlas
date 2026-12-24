@@ -132,7 +132,7 @@ export default function AgreeingInPublicPage() {
             . On a well-chosen elliptic curve no such structure is known, so 256-bit curves suffice. A quantum computer would break both, by
             Shor&rsquo;s algorithm: see also{' '}
             <Link href="/quantum/shors" className={LINK}>
-              Quantum: Shor&rsquo;s algorithm
+              Quantum Computing: Shor&rsquo;s algorithm
             </Link>
             .
           </p>

@@ -103,7 +103,7 @@ export default function QuantaPage() {
           <li>Everything has a wavelength h/p; for large objects it is far too small to notice.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
-          See also: <ModuleLink href="/quantum">Quantum</ModuleLink> for the equation these waves obey,{' '}
+          See also: <ModuleLink href="/quantum-mechanics/the-schrodinger-equation">The Schrödinger Equation</ModuleLink> these waves obey,{' '}
           <Link href="/waves-and-optics/interference" className={LINK}>
             Interference
           </Link>{' '}

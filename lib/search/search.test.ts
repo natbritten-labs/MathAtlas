@@ -17,6 +17,19 @@ describe('atlas search', () => {
     expect(results.some(r => r.document.moduleId !== 'fourier' && r.document.kind === 'lesson')).toBe(true);
   });
 
+  it('tells quantum mechanics from quantum computing', () => {
+    for (const query of ['quantum mechanics', 'quantum physics', 'quantum theory']) expect(searchAtlas(query)[0].document.href, query).toBe('/quantum-mechanics');
+    for (const query of ['quantum computing', 'quantum computer', 'quantum']) expect(searchAtlas(query)[0].document.href, query).toMatch(/^\/quantum/);
+    expect(searchAtlas('quantum computing')[0].document.href).toBe('/quantum');
+    expect(searchAtlas('hydrogen atom')[0].document.href).toBe('/quantum-mechanics/the-hydrogen-atom');
+  });
+
+  it('puts modules named after the query ahead of lessons', () => {
+    expect(searchAtlas('quantum').slice(0, 3).map(r => r.document.href)).toEqual(expect.arrayContaining(['/quantum', '/quantum-mechanics']));
+    expect(searchAtlas('set')[0].document.href).toBe('/set-theory');
+    expect(searchAtlas('knot')[0].document.href).toBe('/knot-theory');
+  });
+
   it('finds body-only content with a useful passage', () => {
     const result = searchDocuments([document({ text: 'An introduction. The Riemann zeta function encodes prime numbers. More detail.' })], 'zeta')[0];
     expect(result.excerpt).toContain('Riemann zeta');

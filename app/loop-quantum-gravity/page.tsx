@@ -64,7 +64,7 @@ export default function LoopQuantumGravityOverview() {
         </Link>
         {' '}for the classical theory whose background independence starts all
         of this,{' '}
-        <Link href="/quantum" className="text-cyan-600 dark:text-cyan-400 hover:underline">
+        <Link href="/quantum-mechanics" className="text-emerald-600 dark:text-emerald-400 hover:underline">
           Quantum Mechanics
         </Link>
         {' '}for the operators, spectra, and states being applied here,{' '}

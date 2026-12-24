@@ -160,8 +160,8 @@ export default function SymmetricMatricesPage() {
             <strong>Quantum observables.</strong> In quantum mechanics, measurable quantities are represented by Hermitian matrices (the complex version of
             symmetric, A = A<sup>H</sup>). The spectral theorem is what guarantees that measurement outcomes, the eigenvalues, are real numbers, and that the states
             with definite outcomes are perpendicular. See also{' '}
-            <Link href="/quantum" className={LINK}>
-              Quantum Mechanics and Computing
+            <Link href="/quantum-mechanics/measurement" className={LINK}>
+              Measurement
             </Link>
             .
           </p>

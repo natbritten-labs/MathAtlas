@@ -77,8 +77,8 @@ export default function LinearAlgebraOverview() {
           Differential Equations
         </Link>
         {' '}for matrix exponentials solving linear systems,{' '}
-        <Link href="/quantum" className="text-purple-600 dark:text-purple-400 hover:underline">
-          Quantum
+        <Link href="/quantum-mechanics" className="text-emerald-600 dark:text-emerald-400 hover:underline">
+          Quantum Mechanics
         </Link>
         {' '}for states as vectors and observables as symmetric matrices,{' '}
         <Link href="/cryptography" className="text-teal-600 dark:text-teal-400 hover:underline">

@@ -10,7 +10,7 @@ import {
 } from '@/lib/quantum-config';
 
 const QUANTUM_CONFIG: ModuleConfig = {
-  name: 'Quantum',
+  name: 'Quantum Computing',
   route: '/quantum',
   accentColor: 'cyan',
   icon: <QuantumIcon />,
@@ -22,7 +22,7 @@ interface QuantumPageLayoutProps {
 }
 
 /**
- * Layout wrapper for Quantum Mechanics & Computing learning pages
+ * Layout wrapper for Quantum Computing learning pages
  * Provides consistent structure, navigation, and progress tracking
  */
 export function QuantumPageLayout({

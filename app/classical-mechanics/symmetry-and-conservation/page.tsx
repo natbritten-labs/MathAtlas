@@ -170,8 +170,8 @@ export default function SymmetryAndConservationPage() {
             The hidden symmetry outlived classical mechanics. The energy of an electron in hydrogen depends, to a good approximation, on
             only one quantum number, although nothing in the rotational symmetry requires it. In 1926 Wolfgang Pauli
             worked out those energies from the Runge–Lenz vector, with no wave equation at all. See also:{' '}
-            <Link href="/quantum" className={LINK}>
-              Quantum
+            <Link href="/quantum-mechanics/the-hydrogen-atom" className={LINK}>
+              The Hydrogen Atom
             </Link>
             . The other way round, a small departure from the inverse square shows up as a turning ellipse: Mercury’s missing 43 seconds of arc per century. See
             also:{' '}

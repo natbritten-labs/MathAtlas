@@ -5,6 +5,11 @@ import { plainText } from './share/plain-text';
 
 // Each group links both ways, including connections that use different vocabulary.
 const groups: readonly (readonly `/${ModuleId}/${string}`[])[] = [
+  ['/quantum-mechanics/spin', '/quantum/bloch-sphere'],
+  ['/quantum-mechanics/position-and-momentum', '/fourier/uncertainty-principle'],
+  ['/quantum-mechanics/identical-particles', '/thermodynamics/quantum-gases'],
+  ['/quantum-mechanics/the-classical-world', '/classical-mechanics/where-it-ends'],
+  ['/quantum-mechanics/angular-momentum', '/lie-groups/so3-rotations'],
   ['/quantum-field-theory/the-renormalisation-group', '/thermodynamics/the-ising-model'],
   ['/poincare-conjecture/the-eight-geometries', '/hyperbolic-geometry/hyperbolic-surfaces'],
   ['/poincare-conjecture/ricci-flow', '/geometric-flows/ricci-flow'],

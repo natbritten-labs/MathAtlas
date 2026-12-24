@@ -77,8 +77,8 @@ export default function ClassicalMechanicsOverview() {
           Relativity
         </Link>
         {' '}for what happens near the speed of light,{' '}
-        <Link href="/quantum" className="text-cyan-600 dark:text-cyan-400 hover:underline">
-          Quantum
+        <Link href="/quantum-mechanics" className="text-emerald-600 dark:text-emerald-400 hover:underline">
+          Quantum Mechanics
         </Link>
         {' '}for what happens at the scale of atoms,{' '}
         <ModuleLink href="/waves-and-optics">Waves and Optics</ModuleLink> for oscillators, sound and light,{' '}

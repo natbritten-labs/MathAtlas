@@ -50,7 +50,7 @@ export default function ParticlePhysicsOverview() {
           Lie Groups
         </ModuleLink>
         {' '}for the SU(3) × SU(2) × U(1) gauge symmetries, and{' '}
-        <Link href="/quantum" className="text-cyan-600 dark:text-cyan-400 hover:underline">
+        <Link href="/quantum-mechanics" className="text-emerald-600 dark:text-emerald-400 hover:underline">
           Quantum Mechanics
         </Link>
         {' '}for the quantum field theory foundations.

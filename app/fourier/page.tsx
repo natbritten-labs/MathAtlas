@@ -75,7 +75,7 @@ export default function FourierOverview() {
         <ModuleLink href="/diff-equations">Differential Equations</ModuleLink> for separation of variables,{' '}
         <ModuleLink href="/algorithms">Algorithms</ModuleLink> for the FFT as divide and conquer,{' '}
         <ModuleLink href="/classical-mechanics">Classical Mechanics</ModuleLink> for oscillators and normal modes,{' '}
-        <ModuleLink href="/quantum">Quantum</ModuleLink> for position and momentum as a Fourier pair,{' '}
+        <ModuleLink href="/quantum-mechanics">Quantum Mechanics</ModuleLink> for position and momentum as a Fourier pair,{' '}
         <ModuleLink href="/electromagnetism">Electromagnetism</ModuleLink> for light as waves,{' '}
         <ModuleLink href="/waves-and-optics">Waves and Optics</ModuleLink> for strings, sound and diffraction,{' '}
         <ModuleLink href="/thermodynamics">Thermodynamics</ModuleLink> for heat and diffusion,{' '}

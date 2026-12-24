@@ -1,5 +1,5 @@
 /**
- * Configuration for Quantum Mechanics & Computing module pages
+ * Configuration for Quantum Computing module pages
  */
 
 interface QuantumPageInfo {

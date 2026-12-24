@@ -90,7 +90,7 @@ export default function WavesAndOpticsOverview() {
         <ModuleLink href="/electromagnetism">Electromagnetism</ModuleLink> for the fields that light is made of,{' '}
         <ModuleLink href="/relativity">Relativity</ModuleLink> for what the constant speed of light led to,{' '}
         <ModuleLink href="/fluids">Fluid Dynamics</ModuleLink> for the water that ripples travel on, and{' '}
-        <ModuleLink href="/quantum">Quantum</ModuleLink> for waves of probability and what they can compute.
+        <ModuleLink href="/quantum-mechanics">Quantum Mechanics</ModuleLink> for waves of probability.
       </p>
     </ModuleOverviewLayout>
   );

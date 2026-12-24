@@ -60,7 +60,7 @@ export default function YangMillsOverview() {
         <ModuleLink href="/electromagnetism">Electromagnetism</ModuleLink> for Maxwell’s equations,{' '}
         <ModuleLink href="/lie-groups">Lie Groups</ModuleLink> for SU(2), rotations and root systems,{' '}
         <ModuleLink href="/differential-geometry">Differential Geometry</ModuleLink> for parallel transport and curvature,{' '}
-        <ModuleLink href="/quantum">Quantum</ModuleLink> for states and phases, and{' '}
+        <ModuleLink href="/quantum-mechanics">Quantum Mechanics</ModuleLink> for states and phases, and{' '}
         <ModuleLink href="/poincare-conjecture">Poincaré Conjecture</ModuleLink> for the one Millennium problem the Clay Institute lists as solved.
       </p>
     </ModuleOverviewLayout>

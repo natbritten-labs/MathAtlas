@@ -152,7 +152,7 @@ export default function FactoringPage() {
             </Link>{' '}
             and{' '}
             <Link href="/quantum/shors" className={LINK}>
-              Quantum: Shor&rsquo;s algorithm
+              Quantum Computing: Shor&rsquo;s algorithm
             </Link>
             . Why hard problems like factoring are needed at all is in{' '}
             <Link href="/p-versus-np/cryptography" className={LINK}>

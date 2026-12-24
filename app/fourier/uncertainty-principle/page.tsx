@@ -147,7 +147,7 @@ export default function UncertaintyPrinciplePage() {
           <Link href="/fourier/sampling-and-aliasing" className={LINK}>
             Sampling and Aliasing
           </Link>{' '}
-          for resolution and recording length, and <ModuleLink href="/quantum/wave-particle">Wave-Particle Duality</ModuleLink> in Quantum for the
+          for resolution and recording length, and <ModuleLink href="/quantum-mechanics/position-and-momentum">Position and Momentum</ModuleLink> for the
           physics.
         </p>
       </SummaryCard>

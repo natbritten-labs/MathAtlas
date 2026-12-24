@@ -52,7 +52,7 @@ export const ATLASES: readonly Atlas[] = [
     color: '#34d399',
     hue: 155,
     description:
-      'Computer science you can run. Interactive demos and narrated lessons on algorithms, complexity, cryptography and machine learning.',
+      'Computer science you can run. Interactive demos and narrated lessons on algorithms, complexity, cryptography, quantum computing and machine learning.',
   },
   {
     id: 'economics',
@@ -87,8 +87,8 @@ const SISTER_MODULES: Partial<Record<ModuleId, Exclude<AtlasId, 'math'>>> = {
   fluids: 'physics',
   'loop-quantum-gravity': 'physics',
   'particle-physics': 'physics',
-  quantum: 'physics',
   'quantum-field-theory': 'physics',
+  'quantum-mechanics': 'physics',
   relativity: 'physics',
   'string-theory': 'physics',
   thermodynamics: 'physics',
@@ -104,6 +104,7 @@ const SISTER_MODULES: Partial<Record<ModuleId, Exclude<AtlasId, 'math'>>> = {
   'machine-learning': 'computer-science',
   optimization: 'computer-science',
   'p-versus-np': 'computer-science',
+  quantum: 'computer-science',
   'reinforcement-learning': 'computer-science',
   'theory-of-computation': 'computer-science',
 

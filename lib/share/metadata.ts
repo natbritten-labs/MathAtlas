@@ -64,7 +64,6 @@ export function atlasMetadata(id: Exclude<AtlasId, 'math'>): Metadata {
 // Spell out short catalog labels that need more context in a search result.
 const searchTopics: Partial<Record<ModuleId, string>> = {
   fourier: 'Fourier Analysis',
-  quantum: 'Quantum Mechanics and Computing',
   fractals: 'Fractals and Chaos Theory',
   relativity: 'General Relativity',
   'random-matrix': 'Random Matrix Theory',

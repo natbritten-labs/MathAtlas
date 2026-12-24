@@ -53,7 +53,7 @@ export default function StringTheoryOverview() {
           Particle Physics
         </Link>
         {' '}for the Standard Model that compactifications must reproduce, and{' '}
-        <Link href="/quantum" className="text-cyan-600 dark:text-cyan-400 hover:underline">
+        <Link href="/quantum-mechanics" className="text-emerald-600 dark:text-emerald-400 hover:underline">
           Quantum Mechanics
         </Link>
         {' '}for the harmonic oscillators inside every string mode.

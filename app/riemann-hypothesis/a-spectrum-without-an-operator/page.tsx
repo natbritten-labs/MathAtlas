@@ -119,7 +119,7 @@ export default function ASpectrumWithoutAnOperatorPage() {
             ln p. Alain Connes (1999) gave a related spectral interpretation of the zeros on a noncommutative space. No
             operator with the zeros as its spectrum has been constructed: the hypothesis was proved in 2026 by
             another route, and the spectral explanation is still missing. See also:{' '}
-            <Link href="/quantum" className={LINK}>
+            <Link href="/quantum-mechanics" className={LINK}>
               Quantum Mechanics
             </Link>
             , for operators and their spectra, and{' '}

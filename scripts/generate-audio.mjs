@@ -56,6 +56,16 @@ const MODEL_ID = 'eleven_multilingual_v2';
 // files stay clean — only the TTS input is modified. Add new entries as you
 // discover mispronunciations.
 const PRONUNCIATIONS = [
+  // Quantum Mechanics names (checked against every narration: none of these words occurs in another module)
+  ['\\bSchrödinger\\b', 'SHRUR-ding-er'],
+  ['\\bMendeleev\\b', 'men-duh-LAY-ef'],
+  ['\\bJohann Balmer\\b', 'YOH-hahn BAHL-mer'],
+  ['\\bWalther Gerlach\\b', 'VAHL-ter GAIR-lahkh'],
+  ['\\bGermer\\b', 'GUR-mer'],
+  ['\\bGeorge Gamow\\b', 'George GAM-off'],
+  ['\\bChung Ki Hong\\b', 'chung kee HONG'],
+  ['\\bZhe-Yu Ou\\b', 'juh-yoo OH'],
+  ['\\bMandel\\b', 'man-DELL'],
   // Error-Correcting Codes names (checked against every narration: none of these patterns occurs in another module)
   ['\\bGallager\\b', 'GAL-uh-ger'],
   ['\\bErdal Arıkan\\b', 'air-DAHL ah-ruh-KAHN'],

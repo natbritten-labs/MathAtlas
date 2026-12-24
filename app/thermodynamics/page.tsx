@@ -78,8 +78,8 @@ export default function ThermodynamicsOverview() {
           Information Theory
         </Link>
         {' '}for entropy as a measure of surprise,{' '}
-        <Link href="/quantum" className="text-cyan-600 dark:text-cyan-400 hover:underline">
-          Quantum
+        <Link href="/quantum-mechanics" className="text-emerald-600 dark:text-emerald-400 hover:underline">
+          Quantum Mechanics
         </Link>
         {' '}for the particles behind quantum gases,{' '}
         <Link href="/quantum-field-theory" className="text-violet-600 dark:text-violet-400 hover:underline">

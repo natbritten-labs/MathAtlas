@@ -115,8 +115,8 @@ export default function WhereItEndsPage() {
             <sub>60</sub> molecules. As of January 2026 the heaviest objects shown to interfere are sodium clusters of more than
             7,000 atoms, over 170,000 atomic mass units, again in Vienna. There is no known size at which quantum mechanics
             stops. See also:{' '}
-            <Link href="/quantum/wave-particle" className={LINK}>
-              Wave-Particle Duality
+            <Link href="/quantum-mechanics/the-classical-world" className={LINK}>
+              The Classical World
             </Link>
             .
           </p>
@@ -192,8 +192,8 @@ export default function WhereItEndsPage() {
               Relativity
             </Link>
             ,{' '}
-            <Link href="/quantum" className={LINK}>
-              Quantum
+            <Link href="/quantum-mechanics" className={LINK}>
+              Quantum Mechanics
             </Link>
             ,{' '}
             <Link href="/electromagnetism" className={LINK}>
