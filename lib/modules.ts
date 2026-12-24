@@ -393,16 +393,17 @@ export const MATH_MODULES = [
   {
     id: 'fractals',
     title: 'Fractals',
-    description: 'Infinite complexity from simple equations',
+    description: 'Shapes with detail at every scale, the short rules that make them, and how to measure them \u2014 snowflakes, coastlines, ferns, the Mandelbrot set, chaos, the Lorenz attractor, the Game of Life and random growth',
     longDescription:
-      'Explore the stunning visual world of fractals and chaos theory. Zoom infinitely into the Mandelbrot set, watch the Lorenz attractor trace its butterfly, and discover how simple rules create emergent complexity in cellular automata.',
+      'Everything is computed as you watch. Magnify the Mandelbrot set by more than a one with eighty zeros, walk dividers round real coastlines, drag the maps that make a fern, and rewrite the rule of a plant. '
+      + 'Measure Feigenbaum\u2019s constant yourself, find out how long a forecast lasts, and see which famous claims about fractals in nature hold up.',
     accentColor: 'teal',
     features: [
-      'GPU-accelerated Mandelbrot zoom',
-      'Interactive Julia set morphing',
-      'Lorenz attractor 3D visualization',
-      "Conway's Game of Life patterns",
-      'Bifurcation diagram explorer',
+      'Deep zoom into the Mandelbrot set',
+      'Dimension meter for coastlines and your own drawings',
+      'Iterated function system studio',
+      'Lorenz attractor and forecast horizon',
+      'Game of Life pattern library',
     ],
     pages: FRACTALS_PAGES,
   },
