@@ -7,7 +7,7 @@ const aliases = {
   abcconjecture: 'abc', auctionsandmarketdesign: 'auctions', birchswinnertondyer: 'bsd',
   classicalmechanics: 'mechanics', collatzconjecture: 'collatz', complexanalysis: 'complex',
   computationalcomplexity: 'complexity', cryptography: 'crypto', differentialcalculus: 'calculus',
-  fermatslasttheorem: 'fermat',
+  errorcorrectingcodes: 'codes', fermatslasttheorem: 'fermat',
   integralcalculus: 'calculus', vectorcalculus: 'calculus', diophantineapproximation: 'diophantine',
   hodgeconjecture: 'hodge', howcomputerswork: 'computers', kakeyaconjecture: 'kakeya',
   knottheory: 'knots', langlandsprogram: 'langlands', pversusnp: 'pnp', pvsnp: 'pnp',

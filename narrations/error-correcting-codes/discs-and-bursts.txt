@@ -1,0 +1,9 @@
+Codes like their errors rare and scattered. Real damage is neither. A scratch or a thumbprint ruins thousands of bits in a row and leaves the rest alone. The remedy is almost embarrassingly simple. Shuffle the data before recording it, and unshuffle it afterwards, so that one great wound becomes many small ones.
+
+In the first demo six short codewords are recorded on a track, and a stretch of it is damaged, in red. Recorded in order, a clump destroys whole words. Now shuffle: record the first letter of every word, then the second of every word, and so on. The same clump takes one letter from each, and every word heals, in green. Nothing extra was added.
+
+The compact disc, designed by Philips and Sony around 1980, does this with great care. It uses two Reed Solomon codes with a shuffle between them. The second demo runs the whole scheme on a tune. Make the scratch longer. At first the bars stay blue, which means that every number was restored exactly. That holds for nearly three millimetres of track, some four thousand bits. Beyond that the player begins to guess, in amber, by averaging the notes on both sides of a gap. You are unlikely to hear it. Only when neighbouring samples are lost as well does the sound fall silent, in red.
+
+In the third demo you drill a hole through the disc. It cuts thousands of turns of the track. But each turn only loses the short stretch that crosses the hole, and by the time the hole comes round again the code has long recovered. Choose the turn that runs through the middle of the hole, and listen.
+
+There is a difference worth keeping in mind. Repairing gives back exactly what was there. Hiding a gap only gives back something that sounds right. Music forgives that. A computer program does not, which is why discs for data carry another layer of checks.

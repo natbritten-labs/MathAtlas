@@ -97,6 +97,7 @@ import { KAKEYA_CONJECTURE_PAGES } from './kakeya-conjecture-config';
 import { COLLATZ_CONJECTURE_PAGES } from './collatz-conjecture-config';
 import { FUNCTIONS_PAGES } from './functions-config';
 import { THEORY_OF_COMPUTATION_PAGES } from './theory-of-computation-config';
+import { ERROR_CORRECTING_CODES_PAGES } from './error-correcting-codes-config';
 import { HOW_COMPUTERS_WORK_PAGES } from './how-computers-work-config';
 import { WAVES_AND_OPTICS_PAGES } from './waves-and-optics-config';
 import { BLACK_HOLES_PAGES } from './black-holes-config';
@@ -1476,6 +1477,24 @@ export const MATH_MODULES = [
       'From Boole (1854) and Shannon (1937) to RISC-V (2010) and Spectre (2018)',
     ],
     pages: HOW_COMPUTERS_WORK_PAGES,
+  },
+  {
+    id: 'error-correcting-codes',
+    title: 'Error-Correcting Codes',
+    description: 'How a message arrives perfectly when part of it has been destroyed — check digits, Hamming codes, distance, checksums, finite fields, Reed–Solomon, a working QR code to scribble on, scratched discs, pictures from Mars, the Shannon limit, LDPC, turbo and polar codes, storage and quantum codes',
+    longDescription:
+      'Send a picture through noise and heal it, catch slips in book and bank numbers, find a flipped bit from the checks it fails, pack codewords apart, divide without carrying, build a field where every byte has an inverse, '
+      + 'scribble on a QR code while a real decoder repairs it block by block, scratch a compact disc, receive a Mariner 9 photograph through simulated noise, follow a Viterbi decoder, measure codes against the Shannon limit, '
+      + 'step belief propagation around a graph, lose disks and rebuild them, and decode a surface code that protects a qubit.',
+    accentColor: 'blue',
+    features: [
+      'A complete QR code encoder and decoder, versions 1 to 10, that you can draw on until it fails',
+      'Reed–Solomon decoding with errors and erasures, which owns up when it has been fooled',
+      'Hamming, CRC, Hadamard, Viterbi, LDPC, turbo and polar decoders, all run on data you choose',
+      'Error rates measured live with confidence bars, beside theory and the Shannon limit',
+      'A surface code with an exact matching decoder, and its threshold measured on the page',
+    ],
+    pages: ERROR_CORRECTING_CODES_PAGES,
   },
   {
     id: 'theory-of-computation',

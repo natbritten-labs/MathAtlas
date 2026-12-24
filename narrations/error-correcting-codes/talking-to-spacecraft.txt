@@ -1,0 +1,9 @@
+A probe at another planet transmits with about the power of a light bulb. What reaches a dish on Earth is far weaker than the hiss of the receiver itself. You could build a bigger dish or a bigger transmitter. Or you could use better mathematics, which weighs nothing and needs no launch.
+
+In 1971 Mariner 9 became the first spacecraft to orbit another planet. The picture in the first demo is one of its photographs, showing the summit of the great volcano Ascraeus Mons. Each dot was six bits, and each six bits travelled as a word of thirty-two pulses. Lower the energy, and compare the picture sent plainly with the picture sent in code. Then notice the third choice. If the receiver keeps the voltages it measured, instead of rounding each one to a zero or a one, the picture gets better still, for free.
+
+The second demo decodes a single dot. The first picture shows thirty-two noisy voltages, with the misleading ones in red. Five rounds of adding and subtracting pairs turn them into thirty-two totals, one for each pattern. The tallest bar wins, and it is green when the answer is right.
+
+Later spacecraft used codes with no separate words. Each pair of pulses depends on the newest bit and on a few before it, so a message is a path through a chart. In the third demo, step along it. There are countless paths, but whenever two of them meet, the worse one can be forgotten. That is Andrew Viterbi's algorithm, from 1967. It has since found its way into mobile phones and speech recognition.
+
+What is a code worth? The last demo sends bits through simulated noise and measures the saving in decibels. Three decibels means half the energy. The code used by the two Voyager craft saves more than that by itself. How much further could one go? There is an exact answer, and it was known before the first satellite flew.

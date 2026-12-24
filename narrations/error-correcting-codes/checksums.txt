@@ -1,0 +1,9 @@
+Often there is no need to repair anything. If a packet arrives damaged, your computer can ask for it again. All it needs is a way to notice, and the most popular way is long division. The sender divides the message by an agreed number and attaches the remainder. The receiver does the division again.
+
+It is an odd sort of division, though, in which nothing is ever carried. In the first demo, slide through it one step at a time. The message is in blue. Wherever the leading bit is one, take the divisor away, by comparing bits. What is left at the end, in amber, is the checksum, known as a cyclic redundancy check. Flip a bit in transit and the receiver's remainder no longer comes to zero.
+
+Real damage arrives in clumps: a click on the line, a moment of interference. The second demo throws such bursts at three checksums. Flips that were noticed are red, and flips that slipped through are orange. A checksum of sixteen bits catches every burst that is sixteen long or shorter, without exception. For anything much longer, about one in sixty-five thousand gets past. The rule behind this is simple. Damage goes unnoticed only when its pattern is itself a multiple of the divisor.
+
+All of that concerns accidents. The third demo is about malice. You have a message and its checksum. Change the message to say whatever you like, and the page will find four extra bytes that make the checksum come out exactly as before. The altered message is accepted. It takes no skill and almost no time, because the checksum was never a secret, and because it is linear. The early security scheme for Wi-Fi made the mistake of relying on one.
+
+So a checksum answers one question: did something go wrong by accident? If you need to know whether somebody has interfered, you need the tools of cryptography.

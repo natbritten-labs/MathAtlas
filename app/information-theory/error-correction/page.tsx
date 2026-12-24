@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { InformationTheoryPageLayout } from '@/components/InformationTheory/InformationTheoryPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
@@ -121,6 +122,10 @@ export default function ErrorCorrectionPage() {
           <li>Hamming(7,4) corrects any single-bit error; the syndrome names the bit to flip.</li>
           <li>Reed-Solomon codes meet the Singleton bound k + d ≤ n + 1.</li>
         </ul>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also: <ModuleLink href="/error-correcting-codes">Error-Correcting Codes</ModuleLink>, where
+          these ideas repair scratched QR codes, compact discs and pictures from space.
+        </p>
       </SummaryCard>
     </InformationTheoryPageLayout>
   );

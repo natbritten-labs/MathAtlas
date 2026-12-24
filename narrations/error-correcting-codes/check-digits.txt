@@ -1,0 +1,9 @@
+People copy numbers badly. They mistype a digit, or swap two neighbours. So the long numbers of daily life carry a passenger: a last digit, or a pair of them, worked out from all the others. It cannot repair a mistake, but it can notice one before your payment goes to a stranger.
+
+In the first demo, pick a scheme. There are book numbers, payment cards, bank accounts and a few more. Your number is in blue and its check digit in amber, and below each place you see what it adds to the running total. Change a digit and watch the total go wrong. The numbers on the page are published samples or made up. Please do not type in a real card number. Nothing you type leaves the page, but it is a good habit.
+
+How good is each rule? The second demo tries every possible slip on one number. Green squares are slips that were caught, and red ones got through. The rule for payment cards, patented in 1960 by Hans Peter Luhn of IBM, catches every wrong digit. Among swaps of neighbours it misses just one kind: zero nine written as nine zero. Older book numbers miss nothing at all.
+
+In the third demo you design a rule yourself. Give each place a multiplier, and choose the number that the total must divide by. With ten, you will find that you can catch every wrong digit or every swap, but never both. With eleven you can have everything. Eleven works because it is prime and larger than any digit, so no product of two smaller numbers can divide by it. The price is an eleventh check value, which is why some old book numbers end in the letter X.
+
+Remember what these digits are for. They guard against accidents. The rules are public, so anybody can work out a check digit that fits. And they only say that something is wrong, not where. To find the place takes several checks that overlap.

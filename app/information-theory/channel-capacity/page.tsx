@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { InformationTheoryPageLayout } from '@/components/InformationTheory/InformationTheoryPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
@@ -127,6 +128,10 @@ export default function ChannelCapacityPage() {
           <li>BSC capacity 1 − H(p) hits zero only at p = 1/2: half-noise is the worst noise.</li>
           <li>BEC capacity 1 − ε falls in a straight line, because the receiver knows where the gaps are.</li>
         </ul>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also: <ModuleLink href="/error-correcting-codes/the-shannon-limit">The Shannon Limit</ModuleLink>{' '}
+          for how close real codes have come to capacity.
+        </p>
       </SummaryCard>
     </InformationTheoryPageLayout>
   );
