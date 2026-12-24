@@ -134,8 +134,8 @@ export default function OligopolyPage() {
             quota, and cheating is harder to detect.
           </p>
           <p>
-            See also: <ModuleLink href="/game-theory/repeated-games">Repeated Games</ModuleLink> and{' '}
-            <ModuleLink href="/game-theory/payoff-matrices">Payoff Matrices</ModuleLink> in the Game
+            See also: <ModuleLink href="/game-theory/repeated-games">Playing Again Tomorrow</ModuleLink> and{' '}
+            <ModuleLink href="/game-theory/payoff-matrices">Payoffs and Dominance</ModuleLink> in the Game
             Theory module.
           </p>
         </DeepDive>

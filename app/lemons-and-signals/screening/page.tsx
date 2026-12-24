@@ -119,7 +119,7 @@ export default function ScreeningPage() {
             the citation.
           </p>
           <p>
-            See also: <ModuleLink href="/game-theory/payoff-matrices">Payoff Matrices</ModuleLink> in
+            See also: <ModuleLink href="/game-theory/payoff-matrices">Payoffs and Dominance</ModuleLink> in
             the Game Theory module, and{' '}
             <ModuleLink href="/consumer-choice/optimal-choice">
               Optimal Choice

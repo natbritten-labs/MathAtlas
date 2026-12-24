@@ -139,7 +139,7 @@ export default function BankRunsPage() {
             The mechanism was the one Diamond and Dybvig described, running at the speed of a phone.
           </p>
           <p>
-            See also: <ModuleLink href="/game-theory/payoff-matrices">Payoff Matrices</ModuleLink> in
+            See also: <ModuleLink href="/game-theory/payoff-matrices">Payoffs and Dominance</ModuleLink> in
             the Game Theory module, for coordination games with more than one equilibrium.
           </p>
         </DeepDive>
