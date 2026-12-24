@@ -1,201 +1,73 @@
 'use client';
 
-import React, { useRef, useEffect, useState, useCallback } from 'react';
-import { RangeInput } from '@/components/shared/DemoControls';
+import React, { useMemo, useState } from 'react';
+import { DemoControls, DemoFrame, DemoStat, LabeledSlider, ToggleButton } from '@/components/shared/DemoControls';
+import { KOCH, growCurve } from '@/lib/fractals/curves';
+import { CanvasBox, DemoCallout, INK, count, fitBox, useCanvas } from '../shared/kit';
 
-interface Point {
-  x: number;
-  y: number;
-}
+const T = Math.sqrt(3) / 2;
+const TRIANGLE = [0, 0, 0.5, T, 1, 0, 0, 0];
+const SHOWN = 7;
 
+/** Koch's snowflake: a length that grows for ever round an area that does not. */
 export function KochSnowflake() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [iterations, setIterations] = useState(4);
-  const [showMeasurements, setShowMeasurements] = useState(true);
+  const [rounds, setRounds] = useState(2);
+  const [added, setAdded] = useState(true);
+  const outline = useMemo(() => growCurve(KOCH, TRIANGLE, Math.min(rounds, SHOWN), 60000).points, [rounds]);
+  const before = useMemo(() => growCurve(KOCH, TRIANGLE, Math.max(0, Math.min(rounds, SHOWN) - 1), 60000).points, [rounds]);
+  const length = 3 * (4 / 3) ** rounds;
+  /** In units of the first triangle: 1 + (1/3)(1 + 4/9 + … ), which tends to 8/5. */
+  const area = 1.6 - 0.6 * (4 / 9) ** rounds;
 
-  const size = 600;
-  const padding = 50;
-
-  const render = useCallback(() => {
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext('2d');
-    if (!ctx) return;
-
-    // Background
-    ctx.fillStyle = '#0a0a1a';
-    ctx.fillRect(0, 0, size, size);
-
-    // Generate Koch curve between two points
-    const kochCurve = (p1: Point, p2: Point, depth: number): Point[] => {
-      if (depth === 0) {
-        return [p1, p2];
-      }
-
-      const dx = p2.x - p1.x;
-      const dy = p2.y - p1.y;
-
-      // Divide into thirds
-      const a: Point = p1;
-      const b: Point = { x: p1.x + dx / 3, y: p1.y + dy / 3 };
-      const d: Point = { x: p1.x + (2 * dx) / 3, y: p1.y + (2 * dy) / 3 };
-      const e: Point = p2;
-
-      // Create peak (rotate 60 degrees)
-      const angle = Math.PI / 3;
-      const midDx = d.x - b.x;
-      const midDy = d.y - b.y;
-      const c: Point = {
-        x: b.x + midDx * Math.cos(angle) - midDy * Math.sin(angle),
-        y: b.y + midDx * Math.sin(angle) + midDy * Math.cos(angle),
-      };
-
-      // Recursively subdivide
-      const segment1 = kochCurve(a, b, depth - 1);
-      const segment2 = kochCurve(b, c, depth - 1);
-      const segment3 = kochCurve(c, d, depth - 1);
-      const segment4 = kochCurve(d, e, depth - 1);
-
-      // Combine (removing duplicate points)
-      return [
-        ...segment1.slice(0, -1),
-        ...segment2.slice(0, -1),
-        ...segment3.slice(0, -1),
-        ...segment4,
-      ];
+  const ref = useCanvas((ctx, w, h) => {
+    const box = fitBox({ x0: 0, x1: 1, y0: -T / 3, y1: T }, w, h, 14);
+    const trace = (p: Float64Array) => {
+      ctx.beginPath();
+      for (let k = 0; k < p.length; k += 2) ctx.lineTo(box.x(p[k]), box.y(p[k + 1]));
+      ctx.closePath();
     };
-
-    // Initial triangle vertices
-    const centerX = size / 2;
-    const centerY = size / 2;
-    const radius = (size - 2 * padding) / 2;
-
-    const v1: Point = {
-      x: centerX,
-      y: centerY - radius,
-    };
-    const v2: Point = {
-      x: centerX - radius * Math.sin((2 * Math.PI) / 3),
-      y: centerY - radius * Math.cos((2 * Math.PI) / 3),
-    };
-    const v3: Point = {
-      x: centerX + radius * Math.sin((2 * Math.PI) / 3),
-      y: centerY - radius * Math.cos((2 * Math.PI) / 3),
-    };
-
-    // Generate snowflake
-    const side1 = kochCurve(v1, v2, iterations);
-    const side2 = kochCurve(v2, v3, iterations);
-    const side3 = kochCurve(v3, v1, iterations);
-
-    const snowflake = [
-      ...side1.slice(0, -1),
-      ...side2.slice(0, -1),
-      ...side3.slice(0, -1),
-    ];
-
-    // Draw snowflake
-    ctx.beginPath();
-    ctx.moveTo(snowflake[0].x, snowflake[0].y);
-    for (let i = 1; i < snowflake.length; i++) {
-      ctx.lineTo(snowflake[i].x, snowflake[i].y);
-    }
-    ctx.closePath();
-
-    // Fill with gradient
-    const gradient = ctx.createRadialGradient(
-      centerX,
-      centerY,
-      0,
-      centerX,
-      centerY,
-      radius
-    );
-    gradient.addColorStop(0, 'rgba(16, 185, 129, 0.3)');
-    gradient.addColorStop(1, 'rgba(6, 182, 212, 0.1)');
-    ctx.fillStyle = gradient;
+    trace(outline);
+    ctx.fillStyle = added && rounds > 0 ? 'rgba(251, 191, 36, 0.75)' : INK.shapeSoft;
     ctx.fill();
-
-    // Stroke
-    ctx.strokeStyle = '#10b981';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-
-    // Measurements
-    if (showMeasurements) {
-      const initialSideLength = radius * Math.sqrt(3);
-      const numSegments = Math.pow(4, iterations) * 3;
-      const segmentLength = initialSideLength / Math.pow(3, iterations);
-      const totalPerimeter = numSegments * segmentLength;
-
-      // Calculate area (Koch snowflake area formula)
-      const initialArea = (Math.sqrt(3) / 4) * initialSideLength * initialSideLength;
-      const areaMultiplier = 8 / 5; // Limit as iterations → ∞
-      const currentArea = initialArea * (1 + (areaMultiplier - 1) * (1 - Math.pow(4 / 9, iterations)));
-
-      ctx.fillStyle = '#9ca3af';
-      ctx.font = '11px monospace';
-      ctx.textAlign = 'left';
-
-      const lines = [
-        `Iteration: ${iterations}`,
-        `Segments: ${numSegments.toLocaleString()}`,
-        `Perimeter: ${totalPerimeter.toFixed(1)} (→ ∞)`,
-        `Area: ${currentArea.toFixed(1)} (→ finite)`,
-        `Dimension: log(4)/log(3) ≈ 1.262`,
-      ];
-
-      lines.forEach((line, i) => {
-        ctx.fillText(line, 10, 20 + i * 15);
-      });
+    if (added && rounds > 0) {
+      trace(before);
+      ctx.fillStyle = INK.background;
+      ctx.fill();
+      ctx.fillStyle = INK.shapeSoft;
+      ctx.fill();
     }
-  }, [iterations, showMeasurements]);
+    trace(outline);
+    ctx.strokeStyle = INK.shape;
+    ctx.lineWidth = rounds > 4 ? 1 : 1.75;
+    ctx.stroke();
+  }, [outline, before, added, rounds]);
 
-  useEffect(() => {
-    render();
-  }, [render]);
-
+  const metres = length * 0.1;
   return (
-    <div className="bg-card rounded-lg border border-border overflow-hidden">
-      <canvas
-        ref={canvasRef}
-        width={size}
-        height={size}
-        className="w-full"
-        style={{ maxWidth: size }}
-      />
-
-      <div className="p-4 border-t border-border space-y-4">
-        {/* Iteration control */}
-        <div>
-          <label className="block text-sm font-medium text-foreground/80 mb-1">
-            Iterations: {iterations}
-          </label>
-          <RangeInput
-            min={0}
-            max={6}
-            value={iterations}
-            onChange={(e) => setIterations(Number(e.target.value))}
-            className="w-full"
-          />
+    <DemoFrame>
+      <CanvasBox>
+        <canvas ref={ref} className="block h-80 w-full sm:h-96" role="img" aria-label={`Koch snowflake after ${rounds} rounds`} />
+      </CanvasBox>
+      <DemoControls>
+        <LabeledSlider label="Rounds" value={rounds} min={0} max={100} onValueChange={setRounds} />
+        <ToggleButton pressed={added} onPressedChange={setAdded} tone="amber">
+          Mark what the last round added
+        </ToggleButton>
+        <div className="grid grid-cols-3 gap-3">
+          <DemoStat value={count(Number(length.toPrecision(6)))} label="length round the edge, in sides of the first triangle" />
+          <DemoStat value={area.toFixed(6)} label="area, in first triangles" />
+          <DemoStat value={Math.min(rounds, SHOWN)} label="rounds drawn; the numbers beside it are for all of them" />
         </div>
-
-        {/* Show measurements toggle */}
-        <label className="flex items-center gap-2 text-sm text-foreground/80">
-          <input
-            type="checkbox"
-            checked={showMeasurements}
-            onChange={(e) => setShowMeasurements(e.target.checked)}
-            className="rounded"
-          />
-          Show Measurements
-        </label>
-
-        <p className="text-sm text-muted-foreground">
-          The Koch snowflake has <strong>infinite perimeter</strong> but{' '}
-          <strong>finite area</strong>. Each iteration replaces every segment
-          with 4 segments 1/3 the length - the perimeter grows by 4/3 each time!
-        </p>
-      </div>
-    </div>
+        <DemoCallout>
+          {rounds === 0
+            ? 'A plain triangle. Give it a round.'
+            : rounds < 8
+              ? `Round ${rounds} put ${count(3 * 4 ** (rounds - 1))} new triangles on the edge. The length went up by a third, and the area by ${((0.6 * (5 / 9) * (4 / 9) ** (rounds - 1) * 100) / (1.6 - 0.6 * (4 / 9) ** (rounds - 1))).toFixed(rounds > 4 ? 2 : 1)}%.`
+              : `If the first triangle had sides of ten centimetres, the edge would now be ${metres > 3.84e8 ? 'longer than the way to the Moon' : metres > 1000 ? `${count(Number((metres / 1000).toPrecision(3)))} kilometres long` : `${metres.toFixed(1)} metres long`}. The snowflake would still fit in your hand, and its area is within ${tiny(0.6 * (4 / 9) ** rounds)} of 8/5.`}
+        </DemoCallout>
+      </DemoControls>
+    </DemoFrame>
   );
 }
+
+const tiny = (v: number) => (v > 1e-4 ? v.toFixed(4) : `one part in 10^{${Math.floor(-Math.log10(v))}}`);

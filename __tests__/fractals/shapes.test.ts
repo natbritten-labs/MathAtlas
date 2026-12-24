@@ -58,6 +58,13 @@ describe('iterated function systems', () => {
       last = now;
     }
   });
+  it('joins the four pieces of the Koch curve end to end', () => {
+    const maps = preset('koch');
+    const ends = maps.map((m) => [applyMap(m, [0, 0.35]), applyMap(m, [1, 0.35])]);
+    expect(ends[0][0][1]).toBeCloseTo(0.35, 12);
+    for (let k = 1; k < 4; k++) for (const i of [0, 1]) expect(ends[k][0][i]).toBeCloseTo(ends[k - 1][1][i], 12);
+    expect(ends[3][1][0]).toBeCloseTo(1, 12);
+  });
   it('tells touching pieces from overlapping ones', () => {
     const share = (maps: ReturnType<typeof preset>) => {
       const { points, first } = attractorPoints(maps, 0.004);

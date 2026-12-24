@@ -10,7 +10,7 @@ import { useEscapePicture } from '../shared/useRaster';
 const VIEW = { re: 0, im: 0, half: 1.75 };
 const PRESETS: readonly { name: string; c: Complex; z: Complex }[] = [
   { name: 'Spiral in', c: cx(-0.5, 0.5), z: cx(1, -0.2) },
-  { name: 'Three in turn', c: cx(-0.1226, 0.7449), z: cx(0.5, 0.1) },
+  { name: 'Three in turn', c: cx(-0.1226, 0.7449), z: cx(0.1, 0.3) },
   { name: 'Only squaring', c: cx(0, 0), z: cx(0.98, 0.15) },
   { name: 'Slow escape', c: cx(0.27, 0), z: cx(0, 0) },
 ];

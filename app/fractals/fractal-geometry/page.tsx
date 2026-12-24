@@ -1,196 +1,98 @@
-'use client';
-
-import dynamic from 'next/dynamic';
-import { FractalsPageLayout } from '@/components/Fractals/FractalsPageLayout';
+import React from 'react';
+import { PageHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
-import { SierpinskiTriangle } from '@/components/Fractals/Geometry/SierpinskiTriangle';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Formula, TheoremProof } from '@/components/ProofTechniques/shared/Proof';
+import { FractalsPageLayout } from '@/components/Fractals/FractalsPageLayout';
+import { DemoSection, LessonLink, Prose } from '@/components/Fractals/shared/DemoSection';
+import { CantorSet } from '@/components/Fractals/Geometry/CantorSet';
 import { KochSnowflake } from '@/components/Fractals/Geometry/KochSnowflake';
+import { SierpinskiTriangle } from '@/components/Fractals/Geometry/SierpinskiTriangle';
+import { MengerSponge } from '@/components/Fractals/Geometry/MengerSponge';
 import { DragonCurve } from '@/components/Fractals/Geometry/DragonCurve';
-const MengerSponge = dynamic(() => import('@/components/Fractals/Geometry/MengerSponge').then(m => m.MengerSponge), { ssr: false });
 
 export default function FractalGeometryPage() {
   return (
     <FractalsPageLayout slug="fractal-geometry">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Classic Fractals: Simple Rules, Infinite Detail
-        </h2>
-        <p className="text-foreground/80">
-          Take a shape, apply one rule, and repeat forever. You get objects with infinite
-          length in a finite space, or infinite surface and no volume at all.
+      <PageHeader title="Fractal Geometry" theme="teal">
+        <p>
+          Five famous shapes, each made by doing one simple thing again and again. All of them were built to be awkward: lines with no length, edges with no end, solids with no volume. The numbers beside each picture are exact.
         </p>
-      </section>
+      </PageHeader>
 
-      {/* Sierpinski Triangle */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Sierpiński Triangle
-        </h2>
-        <p className="text-foreground/80 mb-6">
-          Raise the recursion depth to keep cutting out middle triangles. Then switch to
-          &quot;Chaos Game&quot;: random jumps halfway toward a corner build the same triangle.
-        </p>
-        <SierpinskiTriangle />
-        <DeepDive title="Classic Fractals: Simple Rules, Infinite Detail" accentColor="teal">
+      <DemoSection title="Cantor’s Dust" try="Add rounds, then pick a fraction and see whether it is ever cut out." demo={<CantorSet />} minHeight={680}>
+        <Prose>
+          Take a line of length 1, remove the middle third, and do the same to every piece that is left. After n rounds the total length is (2/3)<sup>n</sup>, which goes to 0. You might expect only the ends of the pieces to survive. But 1/4 survives too, and it is
+          not the end of anything.
+        </Prose>
+        <TheoremProof kind="Theorem" name="Cantor, 1883" statement={<>The Cantor set has length 0, and as many points as the whole line it was cut from.</>}>
+          <p>The length is less than (2/3)<sup>n</sup> for every n, so it is 0.</p>
           <p>
-            The fractals on this page are constructed by simple geometric rules
-            applied recursively. Each iteration adds more detail, and in the limit,
-            they possess properties that seem paradoxical: infinite length in finite
-            space, or infinite surface with zero volume.
+            Write numbers between 0 and 1 in base three. The first round removes those whose first digit has to be 1, the second those whose second digit has to be 1, and so on. What stays is every number that can be written with the digits 0 and 2
+            alone. Replace each 2 by a 1 and read the result in base two: every number between 0 and 1 appears. So the set has at least as many points as the line, and since it is part of the line, no more.
           </p>
-          <p>
-            These objects challenged mathematicians&apos; understanding of dimension,
-            measurement, and continuity - they were once called &quot;mathematical
-            monsters&quot; before Mandelbrot showed they were everywhere in nature.
-          </p>
-        </DeepDive>
-        <DeepDive title="Sierpiński Triangle" accentColor="teal">
-          <p>
-            Start with a triangle. Remove the middle. Repeat for each remaining
-            triangle, forever. The result has zero area but infinite boundary.
-            Remarkably, you can also create it with the &quot;Chaos Game&quot;.
-          </p>
-        </DeepDive>
-      </section>
+        </TheoremProof>
+      </DemoSection>
 
-      {/* Koch Snowflake */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Koch Snowflake
-        </h2>
-        <p className="text-foreground/80 mb-6">
-          Slide the iterations up and watch every edge sprout a bump. Notice the perimeter keeps
-          growing while the area barely changes.
-        </p>
-        <KochSnowflake />
-        <DeepDive title="Koch Snowflake" accentColor="teal">
-          <p>
-            Each side of a triangle is replaced with a bump, then each new segment
-            gets a bump, forever. The perimeter grows without bound while the area
-            converges to a finite value.
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="Koch’s Snowflake" try="Raise the rounds. The edge gets longer for ever, and the area stops almost at once." demo={<KochSnowflake />} minHeight={760}>
+        <Prose>
+          Helge von Koch published this curve in 1904 as an example, open to anyone with a ruler, of a continuous curve with no tangent at any point. Each round replaces every straight piece by four pieces a third as long, so the length is multiplied by
+          4/3. The added triangles are a different matter. There are four times as many each time, each with a ninth of the area, so together they add
+        </Prose>
+        <Formula>
+          1/3 · (1 + 4/9 + (4/9)² + …) = 1/3 · 9/5 = 3/5
+        </Formula>
+        <Prose>
+          of the first triangle, and the whole snowflake has an area of 8/5. Any stretch of the edge, however short, is infinitely long.
+        </Prose>
+      </DemoSection>
 
-      {/* Dragon Curve */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Dragon Curve
-        </h2>
-        <p className="text-foreground/80 mb-6">
-          Raise the iterations to fold the paper strip again and again. The curve never crosses
-          itself, yet it fills in a solid region.
-        </p>
-        <DragonCurve />
-        <DeepDive title="Dragon Curve" accentColor="teal">
-          <p>
-            Fold a strip of paper in half repeatedly, then unfold at right angles.
-            The resulting curve never crosses itself and eventually fills a region
-            of the plane completely (dimension 2).
-          </p>
-        </DeepDive>
-        <DeepDive title="Fractal Dimension" accentColor="teal">
-          <p>
-            The <strong>fractal dimension</strong> measures how a shape fills
-            space. For self-similar fractals, we can calculate it:
-          </p>
-          <div className="bg-gray-100 dark:bg-gray-900 rounded p-4 font-mono text-sm">
-            D = log(N) / log(S)
-          </div>
-          <p>
-            Where N = number of copies and S = scale factor.
-          </p>
-          <ul className="list-disc list-inside space-y-1 text-sm">
-            <li>Sierpiński: D = log(3)/log(2) ≈ 1.585</li>
-            <li>Koch: D = log(4)/log(3) ≈ 1.262</li>
-            <li>Dragon: D = 2 (space-filling)</li>
-            <li>Menger: D = log(20)/log(3) ≈ 2.727</li>
-          </ul>
-        </DeepDive>
-      </section>
+      <DemoSection title="Sierpiński’s Triangle and Carpet" try="Remove the middle of every piece, and compare how fast the two shapes thin out." demo={<SierpinskiTriangle />} minHeight={760}>
+        <Prose>
+          Wacław Sierpiński described the triangle in 1915 and the carpet a year later. Patterns like the triangle are much older: craftsmen of the Cosmati family laid them in the floors of Italian churches in the Middle Ages. The triangle also turns up
+          uninvited, in <LessonLink slug="cellular-automata">Pascal’s triangle</LessonLink>, in{' '}
+          <LessonLink slug="the-chaos-game">random jumps</LessonLink>, and in the moves of the Tower of Hanoi puzzle.
+        </Prose>
+      </DemoSection>
 
-      {/* Menger Sponge */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Menger Sponge
-        </h2>
-        <p className="text-foreground/80 mb-6">
-          Drag to rotate and scroll to zoom, then raise the iterations to punch out more cubes.
-          Each step removes 7 of every 27 cubes.
+      <DemoSection title="Menger’s Sponge" try="Turn the sponge, then slice it across the diagonal." demo={<MengerSponge />} minHeight={760}>
+        <Prose>
+          Karl Menger built this cousin of the carpet in 1926, while working out what the word <em>dimension</em> ought to mean. Of the 27 small cubes in each cube, the one at the centre and the six in the middles of the faces are taken out, and twenty
+          stay. In the limit it has no volume and an infinite surface. Menger showed that every curve, even one tangled through many dimensions, has a bent copy somewhere inside it.
+        </Prose>
+      </DemoSection>
+
+      <DemoSection title="The Paper Dragon" try="Bend the strip from flat, then set four of them round a point." demo={<DragonCurve />} minHeight={820}>
+        <Prose>
+          Fold a strip of paper in half, always the same way, ten times. Open it so that every crease is a right angle and look at it from the side. John Heighway, a physicist at NASA, noticed in 1966 what appears, and Martin Gardner made it famous the year
+          after. The order of left and right turns for n + 1 folds is the order for n folds, then a left turn, then the same order reversed with left and right exchanged.
+        </Prose>
+        <DeepDive title="Why it never crosses itself" accentColor="teal">
+          <p>
+            Work backwards. Undoing one fold replaces each pair of neighbouring panels by the diagonal of a square, so a dragon of n + 1 folds is a dragon of n folds with every panel bent into a right angle, alternately to one side and to the other.
+          </p>
+          <p>
+            Colour the points of the grid like a chessboard. The panels of the smaller dragon run between the two colours, and the bending rule sends each grid line into its own two half-squares, never shared with a neighbour. So if the smaller dragon uses
+            no line twice, neither does the larger. One panel uses no line twice, and the claim follows by induction.
+          </p>
+          <p>
+            Since each round has twice as many panels, each shorter by √2, the dimension of the limit is log 2 / log √2 = 2. It is a region with an area, and its edge is a fractal of dimension about 1.52.
+          </p>
+        </DeepDive>
+      </DemoSection>
+
+      <SummaryCard title="Key Takeaways" theme="teal">
+        <ul className="space-y-2 text-sm">
+          <li>Length, area and volume can all go to zero, or to infinity, while the shape itself settles down to something definite.</li>
+          <li>The Cantor set has length 0 and still has as many points as a full line.</li>
+          <li>Koch’s snowflake has infinite length round an area of exactly 8/5 of its first triangle.</li>
+          <li>Length and area are the wrong questions for such shapes. The right one is their dimension.</li>
+        </ul>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also: <LessonLink slug="measuring-roughness">Measuring Roughness</LessonLink> for their dimensions, <ModuleLink href="/set-theory">Set Theory</ModuleLink> for sizes of infinite sets, <ModuleLink href="/topology/strange-spaces">Strange Spaces</ModuleLink>{' '}
+          for the Cantor set as a space, and <ModuleLink href="/kakeya-conjecture/measuring-the-unmeasurable">Measuring the Unmeasurable</ModuleLink> for shapes of area zero that hold a line in every direction.
         </p>
-        <MengerSponge />
-        <DeepDive title="Menger Sponge" accentColor="teal">
-          <p>
-            The 3D analog of the Sierpiński carpet. Divide a cube into 27 smaller
-            cubes, remove the center and face centers (7 cubes), repeat. The
-            limiting object has infinite surface area but zero volume.
-          </p>
-        </DeepDive>
-        <DeepDive title="Comparing Classic Fractals" accentColor="teal">
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-border">
-                  <th className="text-left py-2 px-3 text-foreground/80">Fractal</th>
-                  <th className="text-left py-2 px-3 text-foreground/80">Dimension</th>
-                  <th className="text-left py-2 px-3 text-foreground/80">Area/Volume</th>
-                  <th className="text-left py-2 px-3 text-foreground/80">Perimeter/Surface</th>
-                </tr>
-              </thead>
-              <tbody className="text-muted-foreground">
-                <tr className="border-b border-gray-100 dark:border-gray-800">
-                  <td className="py-2 px-3">Sierpiński</td>
-                  <td className="py-2 px-3">~1.585</td>
-                  <td className="py-2 px-3">0</td>
-                  <td className="py-2 px-3">∞</td>
-                </tr>
-                <tr className="border-b border-gray-100 dark:border-gray-800">
-                  <td className="py-2 px-3">Koch</td>
-                  <td className="py-2 px-3">~1.262</td>
-                  <td className="py-2 px-3">Finite</td>
-                  <td className="py-2 px-3">∞</td>
-                </tr>
-                <tr className="border-b border-gray-100 dark:border-gray-800">
-                  <td className="py-2 px-3">Dragon</td>
-                  <td className="py-2 px-3">2</td>
-                  <td className="py-2 px-3">Finite (fills)</td>
-                  <td className="py-2 px-3">∞</td>
-                </tr>
-                <tr>
-                  <td className="py-2 px-3">Menger</td>
-                  <td className="py-2 px-3">~2.727</td>
-                  <td className="py-2 px-3">0</td>
-                  <td className="py-2 px-3">∞</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </DeepDive>
-        <DeepDive title="Beyond Mathematical Curiosity" accentColor="teal">
-          <p>
-            These &quot;monsters&quot; turn out to be everywhere:
-          </p>
-          <ul className="space-y-2">
-            <li>
-              <strong>Antennas</strong>: Fractal antennas (like the Sierpiński) can
-              receive multiple frequencies due to their self-similarity.
-            </li>
-            <li>
-              <strong>Lungs</strong>: The bronchial tree has fractal branching,
-              maximizing surface area for gas exchange.
-            </li>
-            <li>
-              <strong>Computer Graphics</strong>: Fractal algorithms generate
-              realistic mountains, clouds, and plants.
-            </li>
-            <li>
-              <strong>Data Compression</strong>: Fractal image compression exploits
-              self-similarity in photographs.
-            </li>
-          </ul>
-        </DeepDive>
-      </section>
+      </SummaryCard>
     </FractalsPageLayout>
   );
 }

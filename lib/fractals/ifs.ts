@@ -201,10 +201,13 @@ const s = similarity;
 const T = Math.sqrt(3) / 2;
 const TAU = 2 * Math.PI;
 /** Coefficients in the unit square, y upwards. */
+/** The same map with the picture it acts on moved up by b. */
+const raise = (m: Affine, b: number): Affine => ({ ...m, e: m.e - m.b * b, f: m.f + b - m.d * b });
+
 export const IFS_PRESETS: readonly IfsPreset[] = [
   { id: 'gasket', name: 'Sierpiński triangle', maps: [s(0.5, 0, 0, 0), s(0.5, 0, 0.5, 0), s(0.5, 0, 0.25, T / 2)] },
   { id: 'carpet', name: 'Sierpiński carpet', maps: [0, 1, 2, 3, 5, 6, 7, 8].map((k) => s(1 / 3, 0, (k % 3) / 3, Math.floor(k / 3) / 3)) },
-  { id: 'koch', name: 'Koch curve', maps: [s(1 / 3, 0, 0, 0.3), s(1 / 3, Math.PI / 3, 1 / 3, 0.3), s(1 / 3, -Math.PI / 3, 0.5, 0.3 + T / 3), s(1 / 3, 0, 2 / 3, 0.3)] },
+  { id: 'koch', name: 'Koch curve', maps: [s(1 / 3, 0, 0, 0), s(1 / 3, Math.PI / 3, 1 / 3, 0), s(1 / 3, -Math.PI / 3, 0.5, T / 3), s(1 / 3, 0, 2 / 3, 0)].map((m) => raise(m, 0.35)) },
   { id: 'dragon', name: 'Dragon', maps: [s(Math.SQRT1_2, Math.PI / 4, 0.22, 0.35), s(Math.SQRT1_2, (3 * Math.PI) / 4, 0.85, 0.35)] },
   { id: 'pentagon', name: 'Five pentagons', maps: Array.from({ length: 5 }, (_, k) => s(0.382, 0, 0.309 + 0.31 * Math.cos(TAU * (k / 5 + 0.25)), 0.309 + 0.31 * Math.sin(TAU * (k / 5 + 0.25)))) },
   { id: 'dust', name: 'Four corners', maps: [s(0.3, 0, 0, 0), s(0.3, 0, 0.7, 0), s(0.3, 0, 0, 0.7), s(0.3, 0, 0.7, 0.7)] },

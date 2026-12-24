@@ -1,230 +1,63 @@
 'use client';
 
-import React, { useRef, useEffect, useState, useCallback } from 'react';
-import { ActionButton, RangeInput, ToggleButton } from '@/components/shared/DemoControls';
+import React, { useMemo, useState } from 'react';
+import { DemoControls, DemoFrame, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
+import { IFS_PRESETS, applyMap, piecesAt } from '@/lib/fractals/ifs';
+import { CanvasBox, DemoCallout, INK, count, fitBox, useCanvas } from '../shared/kit';
 
+const T = Math.sqrt(3) / 2;
+const SHAPES = {
+  gasket: { name: 'Triangle', corners: [[0, 0], [1, 0], [0.5, T]], keep: 3, of: 4, small: 1 / 2, max: 9 },
+  carpet: { name: 'Carpet', corners: [[0, 0], [1, 0], [1, 1], [0, 1]], keep: 8, of: 9, small: 1 / 3, max: 5 },
+} as const;
+
+/** Sierpiński's triangle and carpet: remove the middle of every piece. */
 export function SierpinskiTriangle() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [depth, setDepth] = useState(6);
-  const [method, setMethod] = useState<'recursive' | 'chaos'>('recursive');
-  const [isAnimating, setIsAnimating] = useState(false);
-  const [chaosPoints, setChaosPoints] = useState(0);
-  const animationRef = useRef<number>(0);
-  const chaosStateRef = useRef({ x: 0.5, y: 0.5, count: 0 });
+  const [kind, setKind] = useState<keyof typeof SHAPES>('gasket');
+  const [rounds, setRounds] = useState(4);
+  const s = SHAPES[kind];
+  const n = Math.min(rounds, s.max);
+  const pieces = useMemo(() => piecesAt(IFS_PRESETS.find((p) => p.id === kind)!.maps, n, 40000).pieces, [kind, n]);
 
-  const size = 600;
-  const padding = 20;
-
-  const drawRecursive = useCallback((ctx: CanvasRenderingContext2D) => {
-    ctx.fillStyle = '#0a0a1a';
-    ctx.fillRect(0, 0, size, size);
-
-    const triangleSize = size - 2 * padding;
-    const h = (triangleSize * Math.sqrt(3)) / 2;
-
-    const drawTriangle = (
-      x: number,
-      y: number,
-      size: number,
-      currentDepth: number
-    ) => {
-      if (currentDepth === 0) {
-        const h = (size * Math.sqrt(3)) / 2;
-        ctx.beginPath();
-        ctx.moveTo(x, y);
-        ctx.lineTo(x + size, y);
-        ctx.lineTo(x + size / 2, y - h);
-        ctx.closePath();
-
-        // Color based on position
-        const hue = 160 + (x / size) * 40;
-        ctx.fillStyle = `hsl(${hue}, 70%, 50%)`;
-        ctx.fill();
-        return;
-      }
-
-      const newSize = size / 2;
-      const h = (newSize * Math.sqrt(3)) / 2;
-
-      // Bottom left
-      drawTriangle(x, y, newSize, currentDepth - 1);
-      // Bottom right
-      drawTriangle(x + newSize, y, newSize, currentDepth - 1);
-      // Top
-      drawTriangle(x + newSize / 2, y - h, newSize, currentDepth - 1);
-    };
-
-    const startX = padding;
-    const startY = padding + h;
-    drawTriangle(startX, startY, triangleSize, depth);
-
-    // Label
-    ctx.fillStyle = '#9ca3af';
-    ctx.font = '12px monospace';
-    ctx.textAlign = 'left';
-    ctx.fillText(`Depth: ${depth} (${Math.pow(3, depth)} triangles)`, 10, size - 10);
-  }, [depth]);
-
-  const drawChaos = useCallback((ctx: CanvasRenderingContext2D) => {
-    // Don't clear - accumulate points
-    if (chaosStateRef.current.count === 0) {
-      ctx.fillStyle = '#0a0a1a';
-      ctx.fillRect(0, 0, size, size);
+  const ref = useCanvas((ctx, w, h) => {
+    const box = fitBox({ x0: 0, x1: 1, y0: 0, y1: kind === 'gasket' ? T : 1 }, w, h, 12);
+    ctx.fillStyle = INK.shape;
+    ctx.beginPath();
+    for (const m of pieces) {
+      s.corners.forEach((c, i) => {
+        const [x, y] = applyMap(m, c);
+        if (i) ctx.lineTo(box.x(x), box.y(y));
+        else ctx.moveTo(box.x(x), box.y(y));
+      });
+      ctx.closePath();
     }
+    ctx.fill();
+  }, [pieces, kind]);
 
-    const triangleSize = size - 2 * padding;
-    const h = (triangleSize * Math.sqrt(3)) / 2;
-
-    // Triangle vertices
-    const vertices = [
-      { x: padding + triangleSize / 2, y: padding },
-      { x: padding, y: padding + h },
-      { x: padding + triangleSize, y: padding + h },
-    ];
-
-    // Draw new points
-    const pointsPerFrame = 500;
-    for (let i = 0; i < pointsPerFrame; i++) {
-      // Pick random vertex
-      const vertex = vertices[Math.floor(Math.random() * 3)];
-
-      // Move halfway to vertex
-      chaosStateRef.current.x = (chaosStateRef.current.x + vertex.x) / 2;
-      chaosStateRef.current.y = (chaosStateRef.current.y + vertex.y) / 2;
-
-      // Draw point
-      if (chaosStateRef.current.count > 10) {
-        const hue = 160 + (chaosStateRef.current.x / size) * 40;
-        ctx.fillStyle = `hsla(${hue}, 70%, 50%, 0.8)`;
-        ctx.fillRect(chaosStateRef.current.x, chaosStateRef.current.y, 1, 1);
-      }
-
-      chaosStateRef.current.count++;
-    }
-
-    setChaosPoints(chaosStateRef.current.count);
-  }, []);
-
-  const render = useCallback(() => {
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext('2d');
-    if (!ctx) return;
-
-    if (method === 'recursive') {
-      drawRecursive(ctx);
-    } else {
-      drawChaos(ctx);
-    }
-  }, [method, drawRecursive, drawChaos]);
-
-  useEffect(() => {
-    if (method === 'recursive') {
-      render();
-    }
-  }, [render, method]);
-
-  useEffect(() => {
-    if (method !== 'chaos' || !isAnimating) return;
-
-    const animate = () => {
-      render();
-      if (chaosStateRef.current.count < 100000) {
-        animationRef.current = requestAnimationFrame(animate);
-      } else {
-        setIsAnimating(false);
-      }
-    };
-
-    animate();
-
-    return () => cancelAnimationFrame(animationRef.current);
-  }, [isAnimating, method, render]);
-
-  const resetChaos = () => {
-    chaosStateRef.current = { x: Math.random() * size, y: Math.random() * size, count: 0 };
-    setChaosPoints(0);
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext('2d');
-    if (ctx) {
-      ctx.fillStyle = '#0a0a1a';
-      ctx.fillRect(0, 0, size, size);
-    }
-    setIsAnimating(true);
-  };
-
+  const area = (s.keep / s.of) ** n;
   return (
-    <div className="bg-card rounded-lg border border-border overflow-hidden">
-      <canvas
-        ref={canvasRef}
-        width={size}
-        height={size}
-        className="w-full"
-        style={{ maxWidth: size }}
-      />
-
-      <div className="p-4 border-t border-border space-y-4">
-        {/* Method selector */}
-        <div>
-          <label className="block text-sm font-medium text-foreground/80 mb-2">
-            Construction Method
-          </label>
-          <div className="flex gap-2">
-            <ToggleButton
-              pressed={method === 'recursive'}
-              onPressedChange={() => {
-                setMethod('recursive');
-                setIsAnimating(false);
-              }}
-              tone="emerald"
-              size="default"
-            >
-              Recursive
-            </ToggleButton>
-            <ToggleButton
-              pressed={method === 'chaos'}
-              onPressedChange={() => {
-                setMethod('chaos');
-                resetChaos();
-              }}
-              tone="emerald"
-              size="default"
-            >
-              Chaos Game
-            </ToggleButton>
-          </div>
+    <DemoFrame>
+      <CanvasBox>
+        <canvas ref={ref} className="block h-80 w-full sm:h-96" role="img" aria-label={`Sierpiński ${s.name.toLowerCase()} after ${n} rounds`} />
+      </CanvasBox>
+      <DemoControls>
+        <OptionGroup aria-label="Shape" value={kind} onValueChange={setKind} options={[{ value: 'gasket', label: 'Triangle' }, { value: 'carpet', label: 'Carpet' }]} />
+        <LabeledSlider label="Rounds" value={n} min={0} max={s.max} onValueChange={setRounds} />
+        <div className="grid grid-cols-3 gap-3">
+          <DemoStat value={count(pieces.length)} label="pieces" />
+          <DemoStat value={`${(100 * area).toFixed(1)}%`} label="of the area left" />
+          <DemoStat value={kind === 'gasket' ? '1.585' : '1.893'} label="dimension of the limit" />
         </div>
-
-        {/* Controls */}
-        {method === 'recursive' ? (
-          <div>
-            <label className="block text-sm font-medium text-foreground/80 mb-1">
-              Recursion Depth: {depth}
-            </label>
-            <RangeInput
-              min={0}
-              max={8}
-              value={depth}
-              onChange={(e) => setDepth(Number(e.target.value))}
-              className="w-full"
-            />
-          </div>
-        ) : (
-          <div className="flex items-center gap-4">
-            <ActionButton primary tone="emerald" size="default" onClick={resetChaos}>
-              Restart
-            </ActionButton>
-            <span className="text-sm font-mono text-muted-foreground">
-              Points: {chaosPoints.toLocaleString()}
-            </span>
-          </div>
-        )}
-
-        <p className="text-sm text-muted-foreground">
-          {method === 'recursive'
-            ? 'Each triangle is divided into 3 smaller triangles. The fractal dimension is log(3)/log(2) ≈ 1.585.'
-            : 'The Chaos Game: start anywhere, pick a random vertex, move halfway there, repeat. The Sierpinski triangle emerges!'}
-        </p>
-      </div>
-    </div>
+        <DemoCallout>
+          {n === 0
+            ? 'One solid piece. The first round takes out its middle.'
+            : kind === 'gasket'
+              ? `Each triangle keeps three quarters of its area, so ${n} rounds leave (3/4)${sup(n)}. In the limit the area is 0, yet the edges of every triangle ever drawn are still there.`
+              : `Each square keeps eight ninths, so the carpet thins out more slowly: (8/9)${sup(n)} is left. Its limit also has no area, and in 1916 Sierpiński proved that it holds a bent copy of every plane curve that fills no region.`}
+        </DemoCallout>
+      </DemoControls>
+    </DemoFrame>
   );
 }
+
+const sup = (n: number) => `^{${n}}`;
