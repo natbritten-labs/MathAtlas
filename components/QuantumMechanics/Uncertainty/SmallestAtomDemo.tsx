@@ -88,7 +88,7 @@ export function SmallestAtomDemo() {
           ) : size < 1 ? (
             <>Too small. Attraction has gained, but confinement costs more: halving the radius doubles the first and quadruples the second. That is why an atom does not collapse.</>
           ) : (
-            <>Too large. The cloud can lower its energy by drawing in closer to the nucleus. Slide the radius down to where the green curve is lowest.</>
+            <>Too large. The cloud can lower its energy by drawing in closer to the nucleus. Slide the radius down to where the lime curve is lowest.</>
           )}
         </DemoCallout>
         <Legend>

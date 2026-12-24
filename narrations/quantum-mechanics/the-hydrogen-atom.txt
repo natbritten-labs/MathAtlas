@@ -6,4 +6,4 @@ The second demo shows the electron's distance from the nucleus. The amber curve 
 
 A single state of definite energy sits still. Only its phase turns. In the third demo, mix two of them, and the cloud sways. The white dot is the average position of the electron. When it swings, the atom behaves like a tiny aerial, and it gives out light at the frequency of the swing. Now choose one s and two s. The cloud breathes in and out, but the white dot stays put, and there is almost no light. This is why some jumps are bright, and others are nearly missing.
 
-The last demo is the test. The levels predict ten wavelengths, using nothing adjusted to fit. The largest miss is about fourteen parts in a million.
+The last demo is the test. The levels predict ten wavelengths, with nothing adjusted to fit, and miss by about five parts in ten thousand. Then allow for the nucleus moving, and for the air the light was measured in. The largest miss falls to about fourteen parts in a million.
