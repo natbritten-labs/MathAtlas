@@ -7,7 +7,7 @@ import { parsePayoff, q, type Q } from '@/lib/game-theory/exact';
 import type { Bimatrix } from '@/lib/game-theory/bimatrix';
 import { INK } from './palette';
 
-export { Axes, Board, Caption, Ink, Key, Panels, PixelSvg, linear, pathThrough, percent, plural, useLoop } from '@/components/Codes/shared/Kit';
+export { Axes, Board, Caption, Key, Panels, PixelSvg, linear, pathThrough, percent, plural, useLoop } from '@/components/Codes/shared/Kit';
 export { useSimulation } from '@/components/Codes/shared/simulation';
 
 /** "+1.25", "−0.5", "0": a number that says which way it goes. */
@@ -51,7 +51,7 @@ export function useTypedGame(a0: readonly (readonly (number | string)[])[], b0: 
   };
 }
 
-export function PayoffInput({ value, onChange, colour, label }: { value: string; onChange: (text: string) => void; colour: string; label: string }) {
+function PayoffInput({ value, onChange, colour, label }: { value: string; onChange: (text: string) => void; colour: string; label: string }) {
   const bad = parsePayoff(value) === null;
   return (
     <input

@@ -1,15 +1,9 @@
-What if players don't choose strategies rationally — what if strategies choose themselves, through evolution?
+A lizard has never heard of game theory. It inherits a way of behaving, and if that works it leaves more young. Replace choosing with breeding, and payoffs with offspring, and the theory works for creatures that never think about it.
 
-Evolutionary game theory replaces rational deliberation with natural selection. A population of agents plays a game repeatedly. Agents with higher-scoring strategies reproduce faster, and their strategies spread. Agents with lower-scoring strategies decline. Over time, the population evolves.
+In the first demo two animals want the same prize. Hawks, in red, fight until one is hurt. Doves, in blue, give way. A few hawks among doves do very well, so their share grows. But as hawks become common they mostly meet one another, and injuries cost more than the prize is worth. The population settles at the yellow balance, where both do equally well. Nobody chose that point, and everybody would do better if all were doves. John Maynard Smith and George Price published this in 1973.
 
-The replicator equation captures this mathematically. It says: the growth rate of a strategy equals the difference between its fitness and the average fitness of the population. Strategies that do better than average expand. Strategies that do worse than average contract.
+Some populations never settle. In the second demo three kinds beat one another like rock, paper and scissors. The green path runs round the triangle and comes back to where it began. A real example lives in California. Male side-blotched lizards have orange, blue or yellow throats, with a different way of finding mates for each. Each colour does well against one of the others, and over the years they take turns at being common.
 
-Watch the dynamics unfold in the simulator. In the Hawk-Dove game, the population converges to a stable mix of hawks and doves. Too many hawks and the constant fighting makes dovish behavior advantageous. Too many doves and being a hawk is extremely profitable. The equilibrium balances these forces.
+So far everybody meets everybody. In the third demo, players sit on a grid and meet only their neighbours, and then copy whoever did best nearby. Blue cells cooperate and dark red ones defect. The defectors spread, but clusters of cooperators hold together and grow back. The perfect carpet patterns depend on everybody updating at the same moment. Switch that off and see what survives.
 
-In the Prisoner's Dilemma, the dynamics are stark: cooperators always go extinct. Defectors earn more in every encounter, so they grow relentlessly. This mirrors the one-shot game — without repetition or spatial structure, cooperation can't survive.
-
-But now look at the spatial game. When agents only play their immediate neighbors on a grid, something remarkable happens. Cooperators form clusters. Interior cooperators interact mainly with other cooperators, earning high payoffs. Defectors can only exploit the cooperators at the edges of these clusters. The geometry of interaction protects cooperation.
-
-This is one of the deepest insights from evolutionary game theory: the structure of a population can be just as important as the payoffs of the game. Well-mixed populations follow one set of rules. Spatial populations, network populations, and structured populations can follow entirely different dynamics.
-
-From the evolution of altruism in biology to the spread of social norms in human societies, these models reveal how cooperation can emerge without any conscious planning — just through the blind mechanics of differential reproduction.
+The last demo is about luck. In a small population, one newcomer may vanish by accident even if it is better, or take over even if it is worse. The page compares many histories with the exact chance. Evolution favours what works, but in small groups it also gambles.

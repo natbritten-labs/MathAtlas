@@ -6,7 +6,7 @@ export type HexCell = 0 | 1 | 2;
 
 const STEPS = [[-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0]] as const;
 
-export function hexNeighbours(n: number, at: number): number[] {
+function hexNeighbours(n: number, at: number): number[] {
   const r = Math.floor(at / n);
   const c = at % n;
   return STEPS.flatMap(([dr, dc]) => (r + dr >= 0 && r + dr < n && c + dc >= 0 && c + dc < n ? [(r + dr) * n + c + dc] : []));

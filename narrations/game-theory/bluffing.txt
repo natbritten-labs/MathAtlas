@@ -1,0 +1,11 @@
+Bluffing seems to be about nerve, and about reading faces. In a small enough game it is about fractions.
+
+Take three cards: a jack, a queen and a king. Two players put in one chip and get one card each. There is one round of betting, for one more chip. Harold Kuhn solved this game in 1950.
+
+In the first demo you set both players' habits. The first player starts off honest and never bets with the jack. That looks safe, but it gives everything away. A bet now means a king, so nobody with a queen will ever pay to see it. The red bars show how much each plan leaves on the table for a clever opponent. Add some bluffs and watch the bar shrink. Bluff too often and it grows again. The yellow marks show the balance. If the first player bets the jack some of the time, they must bet the king three times as often. Even then the first player loses one eighteenth of a chip a hand. Going first is a slight handicap, and no amount of cunning can remove it.
+
+Now play it yourself. The solver knows only its own card, and it does not learn your habits. After each hand you see what your choice cost on average, which is a better teacher than whether you won.
+
+The third demo asks about size. You have either a certain winner or nothing. The orange line is what you earn if the other player always calls, and the violet line if they always fold. They cross at the yellow dot, the bluffing rate that cannot be punished. If you bet the whole pot, a third of your bets should be bluffs. Bigger bets can carry more.
+
+So a bluff is not a lie that hopes to be believed. It is there so that your honest bets get paid. The chips here are only counters, and in a casino the house takes its share whoever plays well.

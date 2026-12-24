@@ -37,7 +37,7 @@ export function fines(gifts: readonly number[], tempers: readonly (Temper | 'you
  * `cost` is the cost of effort as a share of the value of fishing in an untouched sea.
  */
 export const steadyStock = (effort: number): number => Math.max(0, 1 - effort);
-export const steadyCatch = (effort: number): number => effort * steadyStock(effort);
+const steadyCatch = (effort: number): number => effort * steadyStock(effort);
 /** Total profit, in units of what the fish are worth. */
 export const rent = (effort: number, cost: number): number => steadyCatch(effort) - cost * effort;
 export const bestEffort = (cost: number): number => (1 - cost) / 2;

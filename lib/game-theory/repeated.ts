@@ -10,7 +10,7 @@ export interface Stakes { T: number; R: number; P: number; S: number }
 export const USUAL: Stakes = { T: 5, R: 3, P: 1, S: 0 };
 
 /** 1 for cooperate, 0 for defect. */
-export type Move = 0 | 1;
+type Move = 0 | 1;
 
 /** Chances of cooperating after CC, CD, DC and DD, where the player's own move comes first; and in the first round. */
 export interface Memory { first: number; after: readonly [number, number, number, number] }
@@ -25,7 +25,7 @@ export interface Strategy {
 
 const remember = (id: string, name: string, rule: string, first: number, after: Memory['after']): Strategy => ({ id, name, rule, memory: { first, after }, play: playMemory({ first, after }) });
 
-export function playMemory({ first, after }: Memory): Strategy['play'] {
+function playMemory({ first, after }: Memory): Strategy['play'] {
   return (mine, theirs, rng) => {
     const n = mine.length;
     const p = n === 0 ? first : after[(mine[n - 1] ? 0 : 2) + (theirs[n - 1] ? 0 : 1)];
@@ -76,7 +76,7 @@ export const STRATEGIES: readonly Strategy[] = [
   },
 ];
 
-export const payoff = (s: Stakes, me: Move, other: Move): number => (me ? (other ? s.R : s.S) : other ? s.T : s.P);
+const payoff = (s: Stakes, me: Move, other: Move): number => (me ? (other ? s.R : s.S) : other ? s.T : s.P);
 
 export interface Match { mine: Move[]; theirs: Move[]; score: [number, number] }
 

@@ -7,7 +7,6 @@ import type { Rng } from '@/lib/codes/random';
 export type Payoffs = readonly (readonly number[])[];
 
 export const fitness = (a: Payoffs, x: readonly number[]): number[] => a.map((r) => r.reduce((s, v, j) => s + v * x[j], 0));
-export const average = (a: Payoffs, x: readonly number[]): number => fitness(a, x).reduce((s, f, i) => s + f * x[i], 0);
 
 function change(a: Payoffs, x: readonly number[]): number[] {
   const f = fitness(a, x);
@@ -16,7 +15,7 @@ function change(a: Payoffs, x: readonly number[]): number[] {
 }
 
 /** One Runge–Kutta step of the replicator equation, kept on the simplex. A strategy that is absent stays absent. */
-export function replicatorStep(a: Payoffs, x: readonly number[], dt: number): number[] {
+function replicatorStep(a: Payoffs, x: readonly number[], dt: number): number[] {
   const at = (k: readonly number[], h: number) => x.map((v, i) => Math.max(0, v + h * k[i]));
   const k1 = change(a, x);
   const k2 = change(a, at(k1, dt / 2));
@@ -70,8 +69,6 @@ export function interior(a: Payoffs): number[] | null {
 }
 
 export interface Grid { size: number; cells: Uint8Array }
-
-export const COOPERATE = 1;
 
 export function randomGrid(size: number, cooperators: number, rng: Rng): Grid {
   return { size, cells: Uint8Array.from({ length: size * size }, () => (rng() < cooperators ? 1 : 0)) };

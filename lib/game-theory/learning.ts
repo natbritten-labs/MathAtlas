@@ -29,8 +29,6 @@ const pays = (m: Table, mix: readonly number[]) => m.map((r) => r.reduce((s, v, 
 const flip = (m: Table): number[][] => m[0].map((_, j) => m.map((r) => r[j]));
 const share = (counts: readonly number[]) => { const s = counts.reduce((a, b) => a + b, 0); return counts.map((c) => (s > 0 ? c / s : 1 / counts.length)); };
 
-export interface Learners { rounds: number; x: number[]; y: number[]; last: [number, number] }
-
 /** Fictitious play (Brown, 1951): each answers the other's record so far. `a` pays the row player and `b` the column player. */
 export class FictitiousPlay {
   rounds = 0;

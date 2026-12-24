@@ -27,8 +27,6 @@ export function showShort(a: Q, longest = 7): string {
   return text.length <= longest ? text : `≈${toNumber(a).toFixed(3).replace('-', '−')}`;
 }
 
-export const LARGEST_PAYOFF = 999;
-
 /** Read a payoff such as 3, -2, 1.5 or 2/3. Null when it is not one, or is too large to lay out. */
 export function parsePayoff(text: string): Q | null {
   const t = text.trim().replace(/[−–]/g, '-');

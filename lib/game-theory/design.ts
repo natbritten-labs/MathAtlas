@@ -62,7 +62,7 @@ export function worthOf(t: Taste, piece: Piece): number {
 }
 
 /** The first point where the piece, read from its beginning, is worth this much; and the piece split there. */
-export function split(t: Taste, piece: Piece, worth: number): [Piece, Piece] {
+function split(t: Taste, piece: Piece, worth: number): [Piece, Piece] {
   let left = worth;
   const first: [number, number][] = [];
   const rest: [number, number][] = [];

@@ -2,10 +2,10 @@ import { KUHN, LEDUC, RegretSolver, exploitability, policyValue, type Method, ty
 
 /** A request to train a poker strategy, and what comes back while it runs. Shared by the page and its worker. */
 export interface TrainingJob { game: 'kuhn' | 'leduc'; method: Method; passes: number }
-export interface Checkpoint { passes: number; average: number; latest: number; value: number }
+interface Checkpoint { passes: number; average: number; latest: number; value: number }
 export interface Progress { points: Checkpoint[]; policy: Policy; done: boolean }
 
-export const MOST_PASSES = 20_000;
+const MOST_PASSES = 20_000;
 
 /** Yields at evenly spaced points on a logarithmic scale, so that whoever runs it can report, pause or stop. */
 export function* train({ game, method, passes }: TrainingJob): Generator<Progress> {

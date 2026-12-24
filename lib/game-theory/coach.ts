@@ -42,22 +42,22 @@ export function worths(rules: PokerRules, policy: Policy, node: ActNode, rank: n
   }
 }
 
-export interface Seat { mine: number; theirs: number; board: number }
+interface Seat { mine: number; theirs: number; board: number }
 
 /** Shuffle and deal. The shared card is drawn at the same time but stays face down until its round. */
-export function deal(rules: PokerRules, rng: Rng): Seat {
+function deal(rules: PokerRules, rng: Rng): Seat {
   const deck = rules.ranks.flatMap((_, k) => Array.from({ length: rules.copies }, () => k));
   const draw = () => deck.splice(Math.floor(rng() * deck.length), 1)[0];
   return { mine: draw(), theirs: draw(), board: rules.bets.length > 1 ? draw() : -1 };
 }
 
-export function pickAction(chances: readonly number[], rng: Rng): number {
+function pickAction(chances: readonly number[], rng: Rng): number {
   let u = rng();
   for (let a = 0; a < chances.length; a++) { u -= chances[a]; if (u < 0) return a; }
   return chances.lastIndexOf(Math.max(...chances));
 }
 
-export interface Step { who: 'you' | 'solver' | 'board'; text: string }
+interface Step { who: 'you' | 'solver' | 'board'; text: string }
 export interface Hand {
   seat: 0 | 1;
   cards: Seat;

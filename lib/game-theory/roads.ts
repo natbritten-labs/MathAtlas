@@ -11,7 +11,7 @@ const burden = (r: Road, share: number): number => r.fixed + (1 + (r.power ?? 1)
 const potential = (r: Road, share: number): number => r.fixed * share + (r.slope * share ** ((r.power ?? 1) + 1)) / ((r.power ?? 1) + 1);
 
 /** Every route from 0 to `goal` that visits no place twice, as lists of road numbers. */
-export function routes(roads: readonly Road[], goal: number): number[][] {
+function routes(roads: readonly Road[], goal: number): number[][] {
   const found: number[][] = [];
   const go = (at: number, seen: number[], used: number[]) => {
     if (at === goal) { found.push(used); return; }

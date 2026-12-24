@@ -1,13 +1,9 @@
-Welcome to Game Theory — the mathematics of strategic interaction.
+You choose a row. Somebody else chooses a column at the same moment. Where the two cross, a cell tells you what each of you gets. That little table is the basic object of game theory, and it can hold a price war, an arms race or two friends trying to meet.
 
-We start with the simplest possible model: a two-player game in which each player simultaneously chooses one of two strategies. The outcomes are recorded in a payoff matrix, a little two-by-two table where each cell shows what both players receive for that combination of choices.
+The first demo opens with the most famous table of all. Your payoffs are blue and the other player's are orange. Suppose they cooperate. You get three for cooperating and five for defecting. Suppose they defect. You get nothing for cooperating and one for defecting. So whatever they do, defecting pays you more, and the same is true for them. You both end in the yellow cell with one each, looking at a green cell where you could have had three. Merrill Flood and Melvin Dresher devised this game in 1950, and Albert Tucker added the story of the two prisoners.
 
-The most famous example is the Prisoner's Dilemma. Two suspects are interrogated separately. Each can cooperate by staying silent or defect by betraying the other. If both cooperate, they both get a light sentence. If both defect, they both get a heavy sentence. But if one defects while the other cooperates, the defector goes free while the cooperator gets the worst sentence.
+A strategy that is always worse than another is called dominated. In the second demo you strike out such strategies one at a time. Once a row has gone, a column that looked useful may turn out to be hopeless, and so the table shrinks. Notice how much you have to assume. The second step works only if you know that the other player saw the first.
 
-Here's the paradox. No matter what your partner does, you're better off defecting — it's a dominant strategy. But when both players follow this logic, they end up at mutual defection, which is worse for both than mutual cooperation. Individual rationality leads to a collectively irrational outcome.
+The third demo is a map. Fix the payoff for cooperating together at one, and for defecting together at zero. Only two numbers remain, so every game of this kind is a point on a square. Drag the yellow dot over a border and the prisoner's dilemma becomes a stag hunt, or a game of chicken. The stories sound quite different, but the borders are plain arithmetic.
 
-Try editing the payoffs in the interactive matrix. Watch how the Nash equilibria — the highlighted cells — shift as you change the numbers. Load different classic games and notice how small changes in the payoff structure create fundamentally different strategic situations.
-
-Chicken has two asymmetric equilibria. The Stag Hunt has two symmetric equilibria with different risk profiles. Matching Pennies has no pure equilibrium at all, only a mixed one. Each game tells a different story about conflict, coordination, and compromise.
-
-These simple two-by-two games are the building blocks. Everything else in game theory — repeated games, evolutionary dynamics, mechanism design — rests on understanding what happens in a single strategic encounter.
+One warning. Nothing here says that people will defect, or that they ought to. The table says only what each choice pays. When people meet again tomorrow, or care about each other, they are playing with a different table.
