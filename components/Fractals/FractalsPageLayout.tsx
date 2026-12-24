@@ -3,41 +3,22 @@
 import React from 'react';
 import { ModulePageLayout, ModuleConfig } from '@/components/shared/ModulePageLayout';
 import { FractalsIcon } from '@/components/shared/ModuleIcons';
-import {
-  getFractalsPageInfo,
-  getPreviousFractalsPage,
-  getNextFractalsPage,
-} from '@/lib/fractals-config';
+import { FRACTALS_PAGES } from '@/lib/fractals-config';
+import { lessonNavigation } from '@/lib/lesson-navigation';
 
-const FRACTALS_CONFIG: ModuleConfig = {
-  name: 'Fractals & Chaos',
+const CONFIG: ModuleConfig = {
+  name: 'Fractals',
   route: '/fractals',
   accentColor: 'teal',
   icon: <FractalsIcon />,
 };
 
-interface FractalsPageLayoutProps {
-  slug: string;
-  children: React.ReactNode;
-}
+const navigation = lessonNavigation(FRACTALS_PAGES);
 
-/**
- * Layout wrapper for Fractals & Chaos Theory learning pages
- * Provides consistent structure, navigation, and progress tracking
- */
-export function FractalsPageLayout({
-  slug,
-  children,
-}: FractalsPageLayoutProps) {
+export function FractalsPageLayout({ slug, children }: { slug: string; children: React.ReactNode }) {
   return (
-    <ModulePageLayout
-      slug={slug}
-      moduleConfig={FRACTALS_CONFIG}
-      getPageInfo={getFractalsPageInfo}
-      getPreviousPage={getPreviousFractalsPage}
-      getNextPage={getNextFractalsPage}
-    >
-      {children}
+    <ModulePageLayout slug={slug} moduleConfig={CONFIG} {...navigation}>
+      <div className="space-y-12">{children}</div>
     </ModulePageLayout>
   );
 }

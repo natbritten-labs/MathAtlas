@@ -10,7 +10,7 @@ export interface DeepView {
 
 /** The narrowest view allowed. Direct iteration has been compared with perturbation at half-width 1e−100, so this keeps a wide margin. */
 export const MIN_HALF = 1e-80;
-export const MAX_HALF = 8;
+export const MAX_HALF = 4;
 export const MAX_STEPS = 50000;
 
 /** Below this pixel width the 32-bit numbers of a graphics card are close to their smallest. */

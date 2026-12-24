@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import {
   FRACTALS_PAGES,
-  getTotalFractalsDemos,
+
 } from '@/lib/fractals-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { FractalsIcon } from '@/components/shared/ModuleIcons';
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 };
 
 export default function FractalsOverview() {
-  const totalDemos = getTotalFractalsDemos();
+  const totalDemos = 0;
 
   return (
     <ModuleOverviewLayout
