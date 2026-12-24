@@ -15,12 +15,12 @@
 
 export const AS_OF = '2026-12-24';
 
-/** 'lean': a Lean proof that someone outside its authors has re-run, not yet refereed. */
+/** 'lean': a Lean proof that an identified outside party has re-run and compared with the claim, not yet refereed. */
 export type Status = 'proved' | 'lean' | 'checked' | 'open' | 'invalid';
 
 export const STATUS_LABELS: Record<Status, string> = {
   proved: 'Proved',
-  lean: 'Lean proof, not yet refereed',
+  lean: 'Lean proof, re-checked independently, not yet refereed',
   checked: 'Checked by computer',
   open: 'Open',
   invalid: 'Shown invalid',
@@ -210,7 +210,7 @@ export const STATUS_CARDS: readonly StatusCard[] = [
     date: '2026-10-14',
     source: 'K. Lau (Axiom Math), “Explicit positive lower density for the Collatz Conjecture”, Hexagon (hexagonmath.org, an unrefereed repository) 2610.00249 (v1 14 October 2026, v2 21 October); L. Mazur, manuscript of 6 September 2026 (proofatlas.ai); Lean code at github.com/AxiomMath/CollatzPositiveDensity, re-checked by the Palomar registry (PALOMAR-2026-10-15-000013); R. Banthia, PALOMAR-2026-12-11-000043',
     summary:
-      'A fixed proportion of starts, at least 1/2^(2^(2^163)), reach 1 within about 10.46 ln n steps. It makes explicit the constants of Lech Mazur’s manuscript of September 2026, and Rahil Banthia raised the proportion to 1/2^(2^(2^116)) in December. Both have Lean proofs re-checked by an independent registry. The papers are unrefereed, and none of this proves the conjecture.',
+      'A fixed proportion of starts, at least 1/2^(2^(2^163)), reach 1 within about 10.46 ln n steps. It makes explicit the constants of Lech Mazur’s manuscript of September 2026, and Rahil Banthia raised the proportion to 1/2^(2^(2^116)) in December. Both have Lean proofs re-checked by Palomar, a registry run by the Lean Focused Research Organization and ICARM. The papers are unrefereed, and none of this proves the conjecture.',
   },
 ];
 

@@ -1,4 +1,4 @@
-This is a status board for the Collatz conjecture, dated the twenty-fourth of December 2026. The conjecture is open.
+This is a status board for the Collatz conjecture. The conjecture is open.
 
 Each card in the first demo gives a result, its source and its date. Emerald cards are proved: Riho Terras's theorem that almost every number falls below itself, Terence Tao's 2019 theorem that almost every orbit gets almost as low as you like, and Christian Hercher's proof that any other cycle would need at least ninety-two separate climbs and falls. Amber cards are computer checks: David Barina's verification of every starting number below two to the seventy-one, completed in January 2025. A cyan card marks a Lean proof that has been re-checked but not refereed. Violet cards are open, and the rose card has been shown invalid.
 
@@ -8,4 +8,4 @@ Two more demos take natural proof strategies and run them until they break. The 
 
 The second tries the probabilistic argument: if steps behave like coin flips, every orbit should fall. Run it on three n minus one instead. The statistics are the same, yet three separate cycles appear, starting from one, five and seventeen. An argument that cannot tell these maps apart cannot prove the conjecture.
 
-Finally, the news of 2026. In July 2026 a computer-checked "disproof" turned out to exploit a bug in the Lean proof checker. Later in 2026, a manuscript by Lech Mazur and a paper from the company Axiom Math showed that a tiny but fixed share of numbers reach one. An independent registry has re-checked the Lean proof, though no journal had refereed it when this was recorded. No credible full proof has appeared.
+Finally, the news of 2026. In July 2026 a computer-checked "disproof" turned out to exploit a bug in the Lean proof checker. Later in 2026, a manuscript by Lech Mazur and a paper from the company Axiom Math argued that a tiny but fixed share of numbers reach one. An independent registry called Palomar has re-checked the Lean proof, though no journal had refereed it when this was recorded. No credible full proof has appeared.

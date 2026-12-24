@@ -94,7 +94,7 @@ export function StatusBoard() {
       <DemoControls>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Status">
           {STATUSES.map((s) => (
-            <ToggleButton key={s} pressed={statuses.has(s)} onPressedChange={() => toggle(statuses, s, setStatuses)}>
+            <ToggleButton key={s} pressed={statuses.has(s)} onPressedChange={() => toggle(statuses, s, setStatuses)} className="h-auto min-h-7 max-w-full whitespace-normal py-1 text-left">
               {STATUS_LABELS[s]}
             </ToggleButton>
           ))}

@@ -27,7 +27,7 @@ describe('Where It Stands demos', () => {
     expect(container.textContent).toContain('2,361,183,241,434,822,606,848');
     expect(container.querySelectorAll('li').length).toBe(STATUS_CARDS.length);
     expect(container.textContent).toMatch(/leaves the conjecture itself open/);
-    fireEvent.click(screen.getByRole('button', { name: 'Lean proof, not yet refereed' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Lean proof, re-checked independently, not yet refereed' }));
     fireEvent.click(screen.getByRole('button', { name: 'Shown invalid' }));
     expect(container.textContent).not.toMatch(/leaves the conjecture itself open/);
     for (const label of ['Proved', 'Checked by computer', 'Open']) fireEvent.click(screen.getByRole('button', { name: label }));
