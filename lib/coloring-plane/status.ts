@@ -59,8 +59,8 @@ export const STATUS: readonly StatusEntry[] = [
     title: 'Five colors are not enough',
     standing: 'lean',
     summary: 'OpenAI released a manuscript and a Lean proof on 6 October 2026. MathVet, an independent reviewer run by Tejpal Virk, re-ran the proof and judged that it proves the full statement. It is not yet refereed.',
-    detail: 'The formal statement covers every way of assigning five colors to the points of the plane, however wild. The proof does not produce a finite graph that a reader could look at. MathVet checks that a formal proof runs and says what is claimed; that is not review by a specialist.',
-    source: 'OpenAI, “The Euclidean plane is not five-colorable”, family 158; MathVet’s report, 8 October 2026',
+    detail: 'The formal statement covers every way of assigning five colors to the points of the plane, however wild. The proof does not produce a finite graph that a reader could look at. MathVet checks that a formal proof runs and says what is claimed. AI agents made its comparison, and it says that there is no second human reader yet. Carlos Toledo has also run the finished proof through a second checking program. None of this is review by a specialist.',
+    source: 'OpenAI, “The Euclidean plane is not five-colorable”, family 158; MathVet’s report on family 158; Toledo, “OpenAI Math Kernel Certificates”, 10 October 2026',
     url: 'https://github.com/openai/math/blob/main/lean/docs/158.md',
     checked: AS_OF,
   },
@@ -78,7 +78,7 @@ export const STATUS: readonly StatusEntry[] = [
     title: 'Six colors at least, if the coloring is a map',
     standing: 'proved',
     summary: 'For regions with ordinary borders, five colors are never enough. Douglas Woodall gave a proof in 1973 that had a gap; Stephen Townsend’s, announced in 1981, was published in full in 2005.',
-    detail: 'In a preprint of February 2025, Georgy Sokolov and Vsevolod Voronov argue that regions with straight sides need seven, so for polygons the answer would be exactly seven.',
+    detail: 'In a preprint of February 2025, Georgy Sokolov and Vsevolod Voronov argue that regions with straight sides need seven, so for them the answer would be exactly seven.',
     source: 'Woodall, J. Combin. Theory A 14 (1973); Townsend, Geombinatorics 14 (2005); arXiv 2502.01958',
     url: 'https://arxiv.org/abs/2502.01958',
     checked: AS_OF,
@@ -98,7 +98,7 @@ export const STATUS: readonly StatusEntry[] = [
     title: 'A graph that needs five colors, with 449 points',
     standing: 'claimed',
     summary: 'Marijn Heule and Jan Przybocki posted it on 21 November 2026, beating a record of 509 that had stood since 2020.',
-    detail: 'The paper is a preprint. It gives the construction and a checkable refutation. Within days others reported smaller ones: Erik deNeve’s has 440 points, posted on GitHub on 27 November and listed by MathWorld.',
+    detail: 'The paper is a preprint. It gives the construction and a checkable refutation. Within weeks others reported smaller ones. The smallest, Erik deNeve’s, has 440 points, posted on GitHub on 27 November and listed by MathWorld.',
     source: 'arXiv 2611.28518; Wolfram MathWorld, “deNeve Graphs”',
     url: 'https://arxiv.org/abs/2611.28518',
     checked: AS_OF,
@@ -118,8 +118,8 @@ export const STATUS: readonly StatusEntry[] = [
     title: 'Three dimensions: between 6 and 15',
     standing: 'proved',
     summary: 'Oren Nechushtan proved in 2002 that five colors are not enough for space, and David Coulson that fifteen are.',
-    detail: 'A preprint of October 2026 by Koshelev, Kupavskii and Voronov raises 6 to 7. It relies on a theorem from the OpenAI manuscript, so it stands or falls with it.',
-    source: 'Discrete Math. 256 (2002), 499–507 and 83–90; arXiv 2610.18907',
+    detail: 'A preprint of October 2026 by Koshelev, Kupavskii and Voronov raises 6 to 7. It relies on a theorem from the OpenAI manuscript, so it can be no more certain than that. King Tat Wong claims at least eight for measurable colorings (December 2026, with a Lean proof that nobody else is known to have re-checked). Taken together the two would give eight for all colorings.',
+    source: 'Discrete Math. 256 (2002), 499–507 and 83–90; arXiv 2610.18907 and 2612.19123',
     url: 'https://arxiv.org/abs/2610.18907',
     checked: AS_OF,
   },
@@ -204,7 +204,7 @@ export const DENSITY_LIMITS: readonly { year: number; who: string; limit: number
 
 /**
  * Lower bounds by dimension. `before` was known before October 2026. `after` rests on Davies, arXiv 2610.12301
- * (Table 1), and in dimension 3 on arXiv 2610.18907; in dimension 2 on the OpenAI manuscript.
+ * (Table 1), and in dimension 3 on arXiv 2610.18907 (arXiv 2612.19123 would make it 8); in dimension 2 on the OpenAI manuscript.
  */
 export const DIMENSIONS: readonly { d: number; before: number; after: number; upper?: number }[] = [
   { d: 1, before: 2, after: 2, upper: 2 },

@@ -49,7 +49,7 @@ export default function HowASolverProvesItPage() {
         demo={<CheckTheCertificate />}
         minHeight={900}
       >
-        <Prose>A solver is a complicated program and may have bugs. A checker is short enough to read, and some have been proved correct themselves. For the graph with 510 points, the refutation of four colors has also been checked in Lean.</Prose>
+        <Prose>A solver is a complicated program and may have bugs. A checker is short enough to read, and some have been proved correct themselves. A. K. Malek reports in a preprint of 2026 that the refutation of four colors for the 510-point graph has also been checked in Lean.</Prose>
       </Part>
 
       <Closing

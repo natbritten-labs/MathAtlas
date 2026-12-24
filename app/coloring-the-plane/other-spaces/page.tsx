@@ -41,7 +41,7 @@ export default function OtherSpacesPage() {
         demo={<PaintASphere />}
         minHeight={960}
       >
-        <Prose>Every sphere of radius above one half needs at least four colors, according to a preprint by Danila Cherkashin and Vsevolod Voronov (November 2026). A sphere with radius exactly one half has a single unit distance at each point, to the point opposite, and needs two. On a very large sphere, seven are known to be enough.</Prose>
+        <Prose>Every sphere of radius above one half needs at least four colors. Gustavus Simmons conjectured it in 1976, and Danila Cherkashin and Vsevolod Voronov proved it in 2022. A sphere with radius exactly one half has a single unit distance at each point, to the point opposite, and needs two. For a radius above 12.44, Tomas Sirgedas gave a coloring with seven (preprint, 2021).</Prose>
       </Part>
 
       <Part

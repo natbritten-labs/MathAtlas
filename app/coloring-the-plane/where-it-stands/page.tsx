@@ -28,7 +28,7 @@ export default function WhereItStandsPage() {
           5 ≤ <span className="whitespace-nowrap not-italic">χ(ℝ<sup>2</sup>)</span> ≤ 7 from refereed work. 6 ≤ <span className="whitespace-nowrap not-italic">χ(ℝ<sup>2</sup>)</span> ≤ 7 if the Lean proof of 2026 holds up. It has been re-checked independently and is not yet refereed.
         </Fact>
         <Drawer title="Why keep the two apart?">
-          <p>A Lean proof that an outsider has re-run is strong evidence. A computer has followed every step from the axioms, and someone with no part in the work has compared the formal statement with the claim. What is still missing is the judgment of specialists who have read the argument.</p>
+          <p>A Lean proof that an outsider has re-run is strong evidence. A computer has followed every step from the axioms, and a reviewer with no part in the work has compared the formal statement with the claim. What is still missing is the judgment of specialists who have read the argument.</p>
           <p>Several later results use a theorem from the same manuscript. They inherit its status, whatever else has been checked about them.</p>
         </Drawer>
       </Part>

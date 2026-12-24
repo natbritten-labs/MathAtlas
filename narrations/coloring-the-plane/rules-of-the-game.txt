@@ -6,4 +6,4 @@ But a color could be much wilder than that. In the second demo, every point on a
 
 Now press follow the walks. Start at one point, and step from partner to partner. The walk never comes back. So you can simply alternate, sky blue, amber, sky blue, amber. There are infinitely many separate walks, and on each one you must choose where to begin. That takes the axiom of choice, and the colors that come out are so scattered that you cannot say how long they are.
 
-So the answer can depend on what you allow. In the third demo, choose what may count as a color, and see which numbers are left. If each color must have an area, five was known to be the minimum in 1981, thirty-seven years before anyone could prove it in general.
+So the answer can depend on what you allow. In the third demo, choose what may count as a color, and see which numbers are left. If each color must have an area, it has been known since 1981 that at least five are needed. That is thirty-seven years before anyone could prove it in general.

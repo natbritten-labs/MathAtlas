@@ -40,6 +40,7 @@ export default function HowMuchOneColorCanCoverPage() {
         </Fact>
         <Drawer title="Why the average decides it">
           <p>Place the graph at random. Each of its points is equally likely to be anywhere, so each lands in the set with probability equal to the share of the plane the set covers. On average the set catches that share of the <em>n</em> points. But it never catches more than <em>a</em>, so the share is at most <em>a</em>/<em>n</em>.</p>
+          <p>How far can this go? Ákos Dúcz and Dániel Varga argue in a preprint of June 2026 that some finite graph has <em>a</em>/<em>n</em> below a quarter. It would have an enormous number of points.</p>
           <p>The same count works in reverse. If four colors cover all but a small part of the plane, a graph with few points can be thrown so that it misses the bare part entirely, as in <Link href="/coloring-the-plane/near-misses" className={LINK}>Near Misses</Link>.</p>
         </Drawer>
       </Part>

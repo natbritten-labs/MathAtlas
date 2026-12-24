@@ -1956,7 +1956,7 @@ const PRONUNCIATIONS = [
   ['\\bHadwiger\\b', 'HAHD-vig-er'],
   ['\\bIsbell\\b', 'IZZ-bell'],
   ['\\bSoifer\\b', 'SOY-fer'],
-  ['\\bMarijn\\b', 'mah-RINE'],
+  ['\\bMarijn\\b', 'mah-RAYN'],
   ['\\bJaan Parts\\b', 'Yahn Parts'],
   ['\\bTejpal\\b', 'TAYJ-pahl'],
   ['\\bMathVet\\b', 'Math Vet'],

@@ -50,9 +50,9 @@ export default function IsFiveEnoughPage() {
         demo={<HideTheSpindle />}
         minHeight={1000}
       >
-        <Prose>The region is where the curve of the two arcs forces a point to see both outside colors at once. The ring of four colors is ruled out by a parity argument that we do not show.</Prose>
+        <Prose>Every point in the region is one unit from two spots on the circle, one in each outside color, so it can have neither. The ring of four colors is ruled out by a parity argument that we do not show.</Prose>
         <Drawer title="What was checked, and what was not">
-          <p>Lean confirmed that every step follows from the axioms, for the statement that no function from the plane to five colors gives different values to all pairs at distance one. MathVet re-ran that check and compared the statement with the claim. That is not the same as review by a specialist, who would also read the manuscript.</p>
+          <p>Lean confirmed that every step follows from the axioms, for the statement that no function from the plane to five colors gives different values to all pairs at distance one. MathVet re-ran that check and compared the statement with the claim. Its report says that the comparison was made by AI agents and that there is no second human reader yet. Carlos Toledo has separately run the finished proof through a second checking program. None of this is the same as review by a specialist, who would also read the manuscript.</p>
           <p>The two demos here check small finite steps only. The hard part, passing from wild colorings to measurable ones, is not something a page can test.</p>
         </Drawer>
       </Part>

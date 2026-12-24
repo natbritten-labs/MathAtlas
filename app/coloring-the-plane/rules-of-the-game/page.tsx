@@ -40,7 +40,7 @@ export default function RulesOfTheGamePage() {
       >
         <Drawer title="The example of Shelah and Soifer">
           <p>Take the real numbers, and join two of them when their difference is a fraction plus or minus √2. In 2003 Saharon Shelah and Alexander Soifer showed that with the axiom of choice this graph needs two colors. If instead every set of real numbers is measurable, which is also a consistent way to do mathematics, no finite or even countable number of colors is enough.</p>
-          <p>So the number of colors of a simple graph on a line can depend on the axioms. They asked whether the same might be true of the plane. The 2026 manuscript, if it holds up, answers part of this: arbitrary colorings gain nothing over measurable ones.</p>
+          <p>So the number of colors of a simple graph on a line can depend on the axioms. They asked whether the same might be true of the plane. The 2026 manuscript, if it holds up, answers part of this: if arbitrary sets do it in some number of colors, so do measurable ones, provided a set of area zero may be left out.</p>
         </Drawer>
       </Part>
 

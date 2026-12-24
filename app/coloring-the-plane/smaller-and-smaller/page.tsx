@@ -36,7 +36,7 @@ export default function SmallerAndSmallerPage() {
         minHeight={900}
       >
         <Drawer title="Why look away from the spindle?">
-          <p>Every earlier record was packed with Moser spindles, and people wondered whether they were essential. They are not. These points have coordinates in a number system built from the forty-second roots of unity, and no spindle can be drawn in it.</p>
+          <p>Every earlier record holder was packed with Moser spindles, and people wondered whether they were essential. They are not. Vsevolod Voronov and colleagues had a graph without any in 2021, with 64,513 points, and others got that down to a few hundred, but none of those was a record. The new graphs are. These points have coordinates in a number system built from the forty-second roots of unity, and no spindle can be drawn in it.</p>
           <p>Heule and Przybocki published the rule for growing the graph and a certificate for the final one. The certificate is what others check. Finding it took a leading solver more than two hours, against a few seconds for the 509-point graph.</p>
         </Drawer>
       </Part>
