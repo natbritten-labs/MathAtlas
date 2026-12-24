@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { BOUND_STEPS, CLAIM_ANATOMY, PARITY_BARRIER, STATUS_BOARD, STATUS_DATE, bestBound } from '@/lib/twin-primes/status';
+import { BOUND_STEPS, CLAIMED_BOUNDS, CLAIM_ANATOMY, LOWEST_CLAIM, PARITY_BARRIER, STATUS_BOARD, STATUS_DATE, STATUS_DATE_TEXT, bestBound } from '@/lib/twin-primes/status';
 import { NAMED_TUPLES, narrowestWidth } from '@/lib/twin-primes/admissible-data';
 import { isAdmissible } from '@/lib/twin-primes/admissible';
 import { TWIN_PRIMES_PAGES } from '@/lib/twin-primes-config';
 
 describe('where it stands', () => {
-  it('is dated 8 December 2026 and calls the conjecture open', () => {
-    expect(STATUS_DATE).toBe('2026-12-08');
+  it('is dated 24 December 2026 and calls the conjecture open', () => {
+    expect(STATUS_DATE).toBe('2026-12-24');
+    expect(STATUS_DATE_TEXT).toBe('24 December 2026');
     expect(STATUS_BOARD.find((s) => s.id === 'conjecture')?.kind).toBe('open');
     expect(STATUS_BOARD.filter((s) => s.kind === 'claimed').map((s) => s.id)).toEqual(['axiom-212', 'openai-186', 'later-claims']);
     expect(STATUS_BOARD.find((s) => s.id === 'stadlmann')?.kind).toBe('preprint');
@@ -25,9 +26,24 @@ describe('where it stands', () => {
     expect(BOUND_STEPS[0]).toMatchObject({ bound: 70_000_000, k: 3_500_000 });
   });
 
+  it('lists every claim in date order, each matching the narrowest tuple of its size', () => {
+    const dates = CLAIMED_BOUNDS.map((c) => c.date);
+    expect([...dates].sort()).toEqual(dates);
+    for (const c of CLAIMED_BOUNDS) {
+      expect(c.date <= STATUS_DATE, c.who).toBe(true);
+      expect(c.bound, c.who).toBeLessThan(246);
+      expect(narrowestWidth(c.k), c.who).toBe(c.bound + (c.spanMinusTwo ? 2 : 0));
+    }
+    // Every 2026 step on the ladder is in the list.
+    for (const s of BOUND_STEPS.filter((b) => b.kind === 'claimed' || b.kind === 'preprint')) {
+      expect(CLAIMED_BOUNDS.some((c) => c.bound === s.bound && c.k === s.k), s.who).toBe(true);
+    }
+  });
+
   it('gives the best bound under each assumption', () => {
     expect(bestBound('none').bound).toBe(246);
-    expect(bestBound('claims').bound).toBe(176);
+    expect(bestBound('claims').bound).toBe(LOWEST_CLAIM.bound);
+    expect(LOWEST_CLAIM).toMatchObject({ bound: 156, k: 34 });
     expect(bestBound('eh').bound).toBe(12);
     expect(bestBound('geh').bound).toBe(PARITY_BARRIER);
   });

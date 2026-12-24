@@ -20,6 +20,10 @@ const COLOUR: Record<BoundKind, string> = {
   target: '#f87171',
 };
 
+const CLAIM_STEPS = BOUND_STEPS.filter((s) => s.kind === 'preprint' || s.kind === 'claimed')
+  .map((s) => `${s.k} for ${s.bound}`)
+  .join(', ');
+
 const LOG_MIN = Math.log10(1.5);
 const LOG_MAX = 8;
 
@@ -106,7 +110,7 @@ export function BoundLadder() {
           {assume === 'none' &&
             `Proved and refereed: some gap of at most 246 occurs infinitely often. Every bound here is H(k) for the smallest k the method handles: Maynard–Tao sieves show that any admissible k-tuple contains two primes infinitely often, and H(50) = 246.`}
           {assume === 'claims' &&
-            `If the 2026 claims hold up, the bound is ${best.bound}, from ${best.who}. Each comes from proving the sieve works for a smaller k: 49 for 240, 45 for 212, 40 for 186, 38 for 176. None has been independently verified.`}
+            `If the 2026 claims hold up, the bound is ${best.bound}, from ${best.who}. Each comes from proving the sieve works for a smaller k: ${CLAIM_STEPS}. None has been independently verified.`}
           {assume === 'eh' &&
             'Assuming Elliott–Halberstam, Maynard showed that k = 5 suffices, and H(5) = 12: some gap of at most 12 repeats forever.'}
           {assume === 'geh' &&

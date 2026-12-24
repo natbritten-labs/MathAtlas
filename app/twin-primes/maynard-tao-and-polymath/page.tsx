@@ -7,6 +7,7 @@ import { DeepDive } from '@/components/shared/DeepDive';
 import { MkOptimiser } from '@/components/TwinPrimes/Maynard/MkOptimiser';
 import { BoundRace } from '@/components/TwinPrimes/Maynard/BoundRace';
 import { TupleTranslates } from '@/components/TwinPrimes/Maynard/TupleTranslates';
+import { LOWEST_CLAIM, STATUS_DATE_TEXT } from '@/lib/twin-primes/status';
 
 export const metadata: Metadata = {
   title: 'Maynard, Tao and Polymath | Twin Primes | MathAtlas',
@@ -92,8 +93,8 @@ export default function MaynardTaoPage() {
           <p>
             Then, after twelve years, the number moved: Julia Stadlmann’s preprint of 31 August 2026 gives 240 with an admissible 49-tuple, and within days
             came the claims of 212 by Charton and colleagues at Axiom Math and 186 by OpenAI, each with a Lean deduction that takes analytic estimates and
-            numerical certificates as hypotheses. Later preprints claim lower still, down to 176 (Zhao Song and Song Yue, 2 December 2026). On 8 December
-            2026 none of these was refereed; see{' '}
+            numerical certificates as hypotheses. Later manuscripts claim lower still, down to {LOWEST_CLAIM.bound}. As of {STATUS_DATE_TEXT} none of
+            these has been refereed or independently verified; for the dated list see{' '}
             <ModuleLink href="/twin-primes/where-it-stands">
               Where It Stands
             </ModuleLink>
@@ -138,7 +139,7 @@ export default function MaynardTaoPage() {
           <li>Maynard and Tao (2013) let the sieve weight depend on each shift separately; the whole method then hangs on one number, M<sub>k</sub>.</li>
           <li>M<sub>k</sub> &gt; 4 gives two primes in every admissible k-tuple infinitely often; M₁₀₅ &gt; 4 gave 600, and Polymath8b’s refinements gave 246 (2014).</li>
           <li>Under Elliott–Halberstam the bound is 12, and under its generalised form 6; sieves alone cannot go below 6.</li>
-          <li>In 2026 Stadlmann posted 240, Axiom Math and OpenAI claimed 212 and 186, and Song and Yue claimed 176; none was refereed by 8 December 2026.</li>
+          <li>In 2026 Stadlmann posted 240, Axiom Math and OpenAI claimed 212 and 186, and later manuscripts claim as little as {LOWEST_CLAIM.bound}. None is refereed, so 246 remains the accepted bound.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}

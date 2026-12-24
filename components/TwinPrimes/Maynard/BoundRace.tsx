@@ -5,6 +5,7 @@ import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat 
 import { Key, Legend } from '@/components/Mechanics/Rotation/shared';
 import { grouped } from '@/lib/abc/bigint';
 import { narrowestWidth } from '@/lib/twin-primes/admissible-data';
+import { STATUS_DATE_TEXT } from '@/lib/twin-primes/status';
 import { CONDITIONAL, MILESTONES, RACE_X_DOMAIN, createZhangTuple, racePlotX, runZhangTupleFor, type MilestoneStatus, type ZhangTuple } from '@/lib/twin-primes/race';
 import { INK, disc, drawAxes, label, makePlot, pointerPos, useCanvas, useChunkedLoop } from '../shared/canvas';
 
@@ -47,7 +48,7 @@ export function BoundRace() {
       const plot = makePlot(width, height, RACE_X_DOMAIN, [0, 8.2], { left: 56, right: 14, top: 16, bottom: 34 });
       drawAxes(ctx, plot, [], [0, 1, 2, 3, 4, 5, 6, 7, 8], { fmtY: (v) => `10${'⁰¹²³⁴⁵⁶⁷⁸'[v]}`, yLabel: 'bound on the gap' });
       label(ctx, '2013–2014', plot.x(1.6), plot.y(0) + 14, INK.dim, 'center');
-      label(ctx, '2026', plot.x(6.2), plot.y(0) + 14, INK.dim, 'center');
+      label(ctx, '2026', plot.x(6.1), plot.y(0) + 14, INK.dim, 'center');
       const y2 = plot.y(Math.log10(2));
       ctx.save();
       ctx.setLineDash([3, 4]);
@@ -82,7 +83,7 @@ export function BoundRace() {
           ctx.arc(px, py, 8, 0, Math.PI * 2);
           ctx.stroke();
         }
-        if (width > 420 || x.id === picked) label(ctx, grouped(x.bound), px + 9, py - 8, COLOUR[x.status]);
+        if (width > 520 || x.id === picked) label(ctx, grouped(x.bound), px + 9, py - 8, COLOUR[x.status]);
       }
     },
     [picked]
@@ -118,7 +119,7 @@ export function BoundRace() {
           <DemoStat value={grouped(m.bound)} label={`${m.who}, ${m.when}`} />
           <DemoStat value={grouped(m.k)} label="k, the tuple size" tone="cyan" />
           <DemoStat value={H !== undefined ? grouped(H) : '—'} label="narrowest admissible k-tuple (table)" tone="orange" />
-          <DemoStat value={status} label="status on 8 December 2026" tone={m.status === 'proved' ? 'teal' : m.status === 'claim' ? 'rose' : 'amber'} />
+          <DemoStat value={status} label={`status on ${STATUS_DATE_TEXT}`} tone={m.status === 'proved' ? 'teal' : m.status === 'claim' ? 'rose' : 'amber'} />
         </div>
         <Legend>
           <Key colour={INK.proved}>proved</Key>
@@ -162,7 +163,7 @@ export function BoundRace() {
         )}
         <DemoNote>
           Sources: Zhang (Annals 2014), Polymath8a (Algebra &amp; Number Theory 2014), Maynard (Annals 2015), Polymath8b (Research in the Mathematical
-          Sciences 2014), Stadlmann (arXiv 2608.31126), Charton et al. (draft of 3 September 2026), OpenAI (paper dated 30 August 2026), Song and Yue (arXiv 2612.03693, 2 December 2026). The narrowest
+          Sciences 2014), Stadlmann (arXiv 2608.31126), Charton et al. (draft of 3 September 2026), OpenAI (paper dated 30 August 2026), Song and Yue (arXiv 2612.03693, 2 December 2026), Liu (jihaoliu.org/abs/2612.0029, version 6, 15 December 2026). The narrowest
           widths H(k) are Engelsma’s, via OEIS A008407. OEIS data © The OEIS Foundation, CC BY-SA 4.0.
         </DemoNote>
       </DemoControls>

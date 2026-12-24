@@ -10,7 +10,7 @@ import { primeTable } from '@/lib/twin-primes/sieve';
 import { INK, drawAxes, label, makePlot, useCanvas } from '../shared/canvas';
 
 /**
- * The width-246 tuple of Polymath8b (and the tuples of the 2026 claims), checked prime by prime
+ * The width-246 tuple of Polymath8b (and the tuples printed in two 2026 papers), checked prime by prime
  * for admissibility, and slid along the integers: how many of n + h₁, …, n + h_k are prime?
  */
 
