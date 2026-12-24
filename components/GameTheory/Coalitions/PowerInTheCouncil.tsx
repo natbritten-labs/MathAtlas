@@ -43,7 +43,15 @@ export function PowerInTheCouncil() {
                 <Axes box={box} x={x} y={y} xTicks={[0, 0.05, 0.1, 0.15, 0.2]} yTicks={[0, 0.05, 0.1, 0.15, 0.2]} xLabel="share of the population" yLabel="share of the voting power" formatX={(v) => `${Math.round(v * 100)}%`} formatY={(v) => `${Math.round(v * 100)}%`} />
                 <line x1={x(0)} y1={y(0)} x2={x(0.2)} y2={y(0.2)} stroke={INK.dim} strokeDasharray="4 5" />
                 {share.map((s, i) => <circle key={i} cx={x(s)} cy={y(Math.min(0.2, of(i)))} r={i === who ? 8 : 4.5} fill={i === who ? INK.solved : of(i) > s ? INK.good : INK.other} onClick={() => setWho(i)} style={{ cursor: 'pointer' }} />)}
-                {named.map((i) => (i === who ? null : <text key={i} x={x(share[i]) + (i === N - 1 ? -2 : 0)} y={y(Math.min(0.2, of(i))) + (i === N - 1 ? -10 : of(i) > share[i] ? -9 : 17)} textAnchor={i === N - 1 ? 'start' : 'middle'} fontSize={11} fill={INK.dim}>{COUNCIL[i][0]}</text>))}
+                {named.map((i) => {
+                  if (i === who) return null;
+                  const px = x(share[i]);
+                  const py = y(Math.min(0.2, of(i)));
+                  // The smallest countries crowd the diagonal, so Malta's name goes above them and Romania's on the open side.
+                  if (i === N - 1) return <text key={i} x={px} y={py - 22} fontSize={11} fill={INK.dim}>{COUNCIL[i][0]}</text>;
+                  if (i === 5) return <text key={i} x={px - 4} y={py - 10} textAnchor="end" fontSize={11} fill={INK.dim}>{COUNCIL[i][0]}</text>;
+                  return <text key={i} x={px} y={py + (of(i) > share[i] ? -9 : 17)} textAnchor="middle" fontSize={11} fill={INK.dim}>{COUNCIL[i][0]}</text>;
+                })}
                 <text x={x(share[who]) + (who > 5 ? 11 : 0)} y={y(Math.min(0.2, of(who))) + (who > 5 ? -9 : -12)} textAnchor={who > 5 ? 'start' : share[who] > 0.15 ? 'end' : 'middle'} fontSize={13} fontWeight={700} fill={INK.solved}>{name}</text>
               </>
             );
