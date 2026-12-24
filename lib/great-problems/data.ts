@@ -71,7 +71,7 @@ const OPENAI_HISTORY: Source = {
   url: 'https://github.com/openai/math/blob/main/history.md',
 };
 const MATHVET: Source = {
-  label: 'MathVet, independent re-runs of the Lean proofs',
+  label: 'MathVet, outside re-runs of OpenAI’s Lean proofs',
   url: 'https://github.com/mathvet/mathvet',
 };
 const SUTHERLAND_ALPOGE: Source = {
@@ -88,15 +88,17 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     status: 'proved',
     verdict: 'Yes, proved in November 2026',
     detail:
-      'Levent Alpöge, working with Claude, released a Lean proof that several outside teams have re-checked. No refereed paper has appeared yet. A later Lean proof from OpenAI covers the zeta functions of all number fields; the “grand” version, for every automorphic L-function, is open.',
+      'Levent Alpöge, working with Claude, released a proof written in Lean. The two groups that maintain Lean and its mathematics library certified the next day that the statement and the proof are correct, and Andrew Sutherland’s fuller checks have all passed. No refereed paper has appeared yet. A later Lean proof from OpenAI covers the zeta functions of all number fields. The “grand” version, for every automorphic L-function, is open.',
     posed: { year: 1859, note: 'Bernhard Riemann, 1859' },
     settled: 2026,
     lastChange: { date: '2026-11-20', what: 'Lean proof released' },
     lastChecked: '2026-12-24',
-    clay: 'No solution recognised yet. The Institute lists the problem as active and has called the proof “a moment of enormous historic significance”.',
+    clay:
+      'No prize yet. The Institute lists the problem as active and called the announcement “a moment of enormous historic significance”.',
     read: { moduleId: 'riemann-hypothesis', slug: 'the-state-of-play' },
     sources: [
       { label: 'Levent Alpöge, announcement', url: 'https://alpo.ge/remark.pdf' },
+      { label: 'Lean FRO and Mathlib Initiative, joint statement', url: 'https://leanprover-community.github.io/blog/posts/riemann-hypothesis/' },
       { label: 'Andrew Sutherland (MIT), checks of the proof', url: 'https://math.mit.edu/~drew/grh/' },
       { label: 'Andrew Sutherland (MIT), checks for number fields', url: 'https://math.mit.edu/~drew/erh/' },
       CLAY_STATEMENT,
@@ -108,9 +110,9 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     field: 'numbers',
     question: 'Can you tell how many rational points an elliptic curve has from the behaviour of its L-function at a single point?',
     status: 'lean',
-    verdict: 'The rank part has a Lean proof; the full formula is open',
+    verdict: 'The main claim, about rank, has a Lean proof; the full formula is open',
     detail:
-      'OpenAI’s Lean proof shows that the rank of every elliptic curve over the rational numbers equals the order of vanishing of its L-function, and that the Tate–Shafarevich group is finite. The refereed theorems cover curves of analytic rank 0 and 1. The exact formula for the leading coefficient is still open in general.',
+      'The prize problem asks whether the rank of an elliptic curve, which measures how many rational points it has, equals the order of vanishing of its L-function. OpenAI’s Lean proof says yes for every curve over the rational numbers, and Andrew Sutherland has re-checked it. A stronger form of the conjecture also predicts the leading coefficient exactly.',
     parts: [
       { label: 'Rank equals order of vanishing, analytic rank 0 or 1', status: 'proved' },
       { label: 'Rank equals order of vanishing, every curve over the rationals', status: 'lean' },
@@ -120,12 +122,12 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     settled: 2026,
     lastChange: { date: '2026-12-19', what: 'Lean proof of the rank statement released' },
     lastChecked: '2026-12-24',
-    clay: 'No solution recognised yet. The Institute lists the problem as active.',
+    clay: 'No prize yet. The Institute lists the problem as active.',
     read: { moduleId: 'birch-swinnerton-dyer', slug: 'where-it-stands' },
     sources: [
       { label: 'Andrew Sutherland (MIT), checks of the proof', url: 'https://math.mit.edu/~drew/openai-bsd/' },
       OPENAI_HISTORY,
-      { label: 'Clay Mathematics Institute, problem page', url: 'https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/' },
+      { label: 'Andrew Wiles, the official problem', url: 'https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf' },
       CLAY_STATEMENT,
     ],
   },
@@ -133,27 +135,31 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     id: 'navier-stokes',
     name: 'Navier–Stokes problem',
     field: 'analysis',
-    question: 'Can a smoothly flowing fluid in three dimensions, obeying the standard equations, develop a point of infinite speed?',
-    status: 'claimed',
-    verdict: 'Claimed: yes, it can',
+    question:
+      'Can a smooth three-dimensional flow, with a smooth force acting on it or none at all, develop a point of infinite speed?',
+    status: 'lean',
+    verdict: 'Yes with a smooth force, according to a Lean proof; without one, only claimed',
     detail:
-      'Two separate claims say that smooth flows can break down. OpenAI’s, from September 2026, pushes the fluid with a smooth force, which the prize rules allow; its Lean proof has been rebuilt by an outside reader, and a preprint reports that the written argument and the Lean one differ at a step. Alpöge and Buckmaster’s, from November, needs no force. In two dimensions, smooth flow never breaks down, and that is a theorem.',
+      'The prize goes for proving any one of four statements: A and B say that a flow left alone stays smooth, C and D that a flow under a smooth force can break down. OpenAI’s Lean proof is of C and D, and outsiders have rebuilt it. A preprint finds that OpenAI’s written argument differs from the Lean one at a step. Alpöge and Buckmaster claim breakdown with no force, but part of their computation hasn’t been released.',
     parts: [
       { label: 'Flow stays smooth in two dimensions', status: 'proved' },
-      { label: 'Breakdown in three dimensions, with a smooth force', status: 'lean' },
-      { label: 'Breakdown in three dimensions, with no force', status: 'claimed' },
+      { label: 'Breakdown with a smooth force (C and D)', status: 'lean' },
+      { label: 'Breakdown with no force (A and B are false)', status: 'claimed' },
     ],
     posed: { year: 1934, note: 'Jean Leray, 1934' },
+    settled: 2026,
     lastChange: { date: '2026-11-20', what: 'Breakdown without a force claimed' },
     lastChecked: '2026-12-24',
-    clay: 'No solution recognised yet. The Institute lists the problem as active.',
+    clay: 'No prize yet. The Institute lists the problem as active.',
     read: { moduleId: 'navier-stokes', slug: 'the-state-of-the-problem' },
     sources: [
       { label: 'OpenAI, announcement of 8 September 2026', url: 'https://openai.com/index/navier-stokes-solution/' },
-      { label: 'Outside rebuild of OpenAI’s Lean proof', url: 'https://zenodo.org/records/23286556' },
-      { label: 'Preprint comparing the written and Lean proofs', url: 'https://arxiv.org/abs/2610.08144' },
+      { label: 'Google DeepMind, Formal Conjectures, listing C and D as solved', url: 'https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millennium/NavierStokes.lean' },
+      { label: 'Deep Bhattacharjee, outside rebuild of OpenAI’s Lean proof', url: 'https://zenodo.org/records/23286556' },
+      { label: 'Lei and Ren, a simplified proof', url: 'https://arxiv.org/abs/2611.41379' },
+      { label: 'Bastounis, Circelli and Hansen, the written and Lean proofs compared', url: 'https://arxiv.org/abs/2610.08144' },
       { label: 'Alpöge and Buckmaster, paper and Lean files', url: 'https://github.com/tristanbuckmaster/navier-stokes' },
-      { label: 'Clay Mathematics Institute, problem page', url: 'https://www.claymath.org/millennium/navier-stokes-equation/' },
+      { label: 'Charles Fefferman, the official problem', url: 'https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf' },
     ],
   },
   {
@@ -164,15 +170,15 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     status: 'open',
     verdict: 'Still open',
     detail:
-      'In October 2026 OpenAI and Anthropic each released Lean proofs that a standard hard problem, 3-SAT, can be solved faster than the exponential time hypothesis allows. An independent review is under way. Even if the proofs stand, the new methods are far slower than “quick” in the sense of P, so they don’t settle this question.',
+      'Two nearby results made news in 2026, both from OpenAI and Anthropic with Lean proofs. One says that a standard hard problem, 3-SAT, can be solved faster than the exponential time hypothesis allows, though still far too slowly to count as “quick”. The other separates VP from VNP, an algebraic cousin of P versus NP. Neither settles this question.',
     posed: { year: 1971, note: 'Stephen Cook, 1971' },
-    lastChange: { date: '2026-10-26', what: 'Faster 3-SAT algorithms claimed; P versus NP itself is unchanged' },
+    lastChange: { date: '2026-11-23', what: 'Proofs that VP and VNP differ released; P versus NP itself is unchanged' },
     lastChecked: '2026-12-24',
     clay: 'Unsolved.',
     read: { moduleId: 'p-versus-np', slug: 'the-state-of-play' },
     sources: [
-      { label: 'Review group’s site on the 3-SAT claims', url: 'https://ethdiscussion.blog/' },
-      { label: 'Anthropic, 3-SAT paper and Lean files', url: 'https://github.com/anthropics/formal-math/tree/main/eth' },
+      { label: 'Community review of the 3-SAT proofs', url: 'https://ethdiscussion.blog/' },
+      { label: 'Anthropic, papers and Lean files', url: 'https://github.com/anthropics/formal-math' },
       OPENAI_HISTORY,
       { label: 'Clay Mathematics Institute, problem page', url: 'https://www.claymath.org/millennium/p-vs-np/' },
     ],
@@ -185,14 +191,14 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     status: 'open',
     verdict: 'Open in general',
     detail:
-      'It is known in dimension three and below, and Eyal Markman’s preprint proves it for abelian varieties of dimension four. OpenAI claims it for abelian varieties with complex multiplication, with a Lean proof that we haven’t found an outside check of. OpenAI withdrew a second claim, about products of K3 surfaces, in October 2026.',
+      'Eyal Markman’s preprint proves it for abelian varieties of dimension four. OpenAI has a Lean proof for abelian varieties with complex multiplication, but we haven’t found an outside check of it. In October 2026 OpenAI withdrew a separate claim about products of K3 surfaces.',
     parts: [
       { label: 'Dimension at most three', status: 'proved' },
       { label: 'Abelian varieties with complex multiplication', status: 'claimed' },
       { label: 'The general conjecture', status: 'open' },
     ],
     posed: { year: 1950, note: 'William Hodge, 1950' },
-    lastChange: { date: '2026-11-23', what: 'New preprint on further special cases; the general conjecture is unchanged' },
+    lastChange: { date: '2026-11-23', what: 'Preprint on further special cases revised; the general conjecture is unchanged' },
     lastChecked: '2026-12-24',
     clay: 'Unsolved.',
     read: { moduleId: 'hodge-conjecture', slug: 'where-it-stands' },
@@ -209,15 +215,16 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     field: 'analysis',
     question: 'Can the quantum theory behind the nuclear forces be built rigorously in four dimensions, and does it give its lightest particle a mass above zero?',
     status: 'open',
-    verdict: 'Half: existence has a Lean proof, the mass gap is open',
+    verdict: 'Open: one version of the theory has been built, but the mass gap is untouched',
     detail:
-      'OpenAI’s Lean construction gives a four-dimensional quantum Yang–Mills theory for every compact simple gauge group. A group of physicists and mathematicians chaired by David Gross judged it to be a proof, and said that earlier work deserved more credit. It doesn’t show that the theory is unique, and says nothing about the mass gap. The prize needs both halves.',
+      'OpenAI’s Lean proof constructs a four-dimensional theory for every compact simple gauge group. A group chaired by the physicist David Gross re-checked it and judged that the theory meets the standard axioms. It isn’t shown to be the only one: experts told Quanta that the construction is strong at short distances and says much less at long ones. The prize also needs the mass gap.',
     parts: [
-      { label: 'Existence of the theory', status: 'lean' },
+      { label: 'A theory that meets the axioms', status: 'lean' },
+      { label: 'That the theory is unique at long distances', status: 'open' },
       { label: 'The mass gap', status: 'open' },
     ],
     posed: { year: 2000, note: 'Stated as a prize problem in 2000; the theory dates from 1954' },
-    lastChange: { date: '2026-11-10', what: 'Outside group judged the existence construction to be a proof' },
+    lastChange: { date: '2026-11-10', what: 'Outside group re-checked and accepted OpenAI’s construction' },
     lastChecked: '2026-12-24',
     clay: 'Unsolved.',
     read: { moduleId: 'yang-mills', slug: 'the-state-of-the-problem' },
@@ -227,7 +234,10 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
         label: 'Yang–Mills working group, statements',
         url: 'https://www.kitp.ucsb.edu/statement-by-the-yangmills-working-group',
       },
-      OPENAI_HISTORY,
+      {
+        label: 'Quanta Magazine, 9 December 2026',
+        url: 'https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209',
+      },
       { label: 'Clay Mathematics Institute, problem page', url: 'https://www.claymath.org/millennium/yang-mills-the-maths-gap/' },
     ],
   },
@@ -239,12 +249,13 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     status: 'proved',
     verdict: 'Yes, proved in 2002–03',
     detail:
-      'Grigori Perelman proved it with Ricci flow, building on Richard Hamilton’s work. Stephen Smale had settled dimensions five and up in the early 1960s and Michael Freedman dimension four in 1982, in both cases up to continuous deformation. The smooth version in dimension four is a separate question, listed below.',
+      'Grigori Perelman proved it with Ricci flow, building on Richard Hamilton’s work. Stephen Smale had settled dimensions five and up in the early 1960s, and Michael Freedman dimension four in 1982, for shape alone. Asking for smoothness as well makes dimension four a separate question, listed below.',
     posed: { year: 1904, note: 'Henri Poincaré, 1904' },
     settled: 2003,
     lastChange: { date: '2010-03-18', what: 'Clay Millennium Prize awarded' },
     lastChecked: '2026-12-24',
-    clay: 'Solved. The prize was awarded to Perelman on 18 March 2010, and he declined it. It is the only one of the seven awarded so far.',
+    clay:
+      'Solved. Awarded to Perelman on 18 March 2010, who declined it. It is the only one of the seven awarded so far.',
     read: { moduleId: 'poincare-conjecture' },
     sources: [
       { label: 'Perelman, first of three preprints', url: 'https://arxiv.org/abs/math/0211159' },
@@ -262,7 +273,7 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     status: 'lean',
     verdict: 'No, according to two Lean proofs',
     detail:
-      'Both proofs give an exotic four-dimensional sphere: the same shape as the ordinary one, but with no smooth match between them. One is from OpenAI; the other was produced by Levent Alpöge at Anthropic and posted by Ciprian Manolescu. They share no code, and Andrew Sutherland has re-checked both. How many exotic spheres there are is not known.',
+      'Each proof gives an exotic sphere: it can be matched to the ordinary one, but never smoothly. One is from OpenAI. The other was produced by Levent Alpöge at Anthropic and posted by Ciprian Manolescu. They share no code, and Andrew Sutherland has re-checked both. An OpenAI paper also claims infinitely many exotic spheres, which the Lean proofs don’t cover.',
     posed: { year: 1956, note: 'A separate question since John Milnor found exotic spheres in dimension seven, 1956' },
     settled: 2026,
     lastChange: { date: '2026-12-07', what: 'Second, independent Lean proof posted' },
@@ -282,7 +293,7 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     status: 'proved',
     verdict: 'No, proved in 1995',
     detail:
-      'Andrew Wiles proved that they can’t, with a key step written jointly with Richard Taylor. In September 2026 Anthropic released a complete Lean version of the proof, which has been re-checked by others.',
+      'Andrew Wiles proved that they can’t, with a key step written jointly with Richard Taylor. In September 2026 Anthropic released a complete Lean version, which Kevin Buzzard and Andrew Sutherland have re-checked.',
     posed: { year: 1637, note: 'Pierre de Fermat, about 1637' },
     settled: 1995,
     lastChange: { date: '2026-09-04', what: 'Complete Lean proof announced' },
@@ -305,7 +316,7 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     status: 'lean',
     verdict: 'Yes, according to two Lean proofs',
     detail:
-      'OpenAI and a group of Alpöge, an unnamed colleague and Claude released separate Lean proofs on the same day, and Andrew Sutherland has re-checked both. Shinichi Mochizuki’s proof, announced in 2012 and published in 2021, remains disputed; the December proofs don’t settle whether his argument works.',
+      'One is from OpenAI; the other is from Levent Alpöge, an unnamed colleague and Claude. Both came out on the same day, and Andrew Sutherland has re-checked both. They don’t settle the long dispute over Shinichi Mochizuki’s proof, announced in 2012 and published in 2021.',
     posed: { year: 1985, note: 'Joseph Oesterlé and David Masser, 1985' },
     settled: 2026,
     lastChange: { date: '2026-12-12', what: 'Two Lean proofs released' },
@@ -324,13 +335,13 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     status: 'lean',
     verdict: 'Yes, according to a Lean proof',
     detail:
-      'OpenAI’s Lean proof has been re-checked by Andrew Sutherland. Fermat’s Last Theorem follows from the result as a special case, which gives it a second Lean proof.',
+      'The proof is OpenAI’s, and Andrew Sutherland has re-checked it. Fermat’s Last Theorem follows as a special case.',
     posed: { year: 1993, note: 'Andrew Beal, 1993' },
     settled: 2026,
     lastChange: { date: '2026-12-14', what: 'Lean proof released' },
     lastChecked: '2026-12-24',
     prize:
-      'The Beal Prize is $1,000,000, held by the American Mathematical Society, for a proof or a counterexample published in a refereed and respected mathematics publication. We found no announcement of an award.',
+      '$1,000,000, held by the American Mathematical Society, for a proof or counterexample published in a refereed and respected mathematics publication. We found no announcement of an award.',
     read: { moduleId: 'abc-conjecture', slug: 'where-it-stands' },
     sources: [
       { label: 'Andrew Sutherland (MIT), checks of the proof', url: 'https://math.mit.edu/~drew/beal/' },
@@ -346,19 +357,20 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     status: 'open',
     verdict: 'Still open',
     detail:
-      'It is proved that infinitely many pairs of primes differ by at most 246, after Yitang Zhang’s breakthrough of 2013. Several claims from the second half of 2026 lower the figure, the lowest to 176, and none of them has been refereed. None reaches two.',
+      'Yitang Zhang proved in 2013 that some gap between primes occurs infinitely often, and by 2014 the gap was down to 246 or less. Since August 2026 a run of manuscripts, many of them written with AI, has claimed smaller gaps, below 170 by mid-December. We haven’t found a full outside check of any of them, and none reaches two.',
     parts: [
       { label: 'Infinitely many gaps of at most 246', status: 'proved' },
-      { label: 'Infinitely many gaps of at most 176', status: 'claimed' },
+      { label: 'Smaller gaps, in several 2026 manuscripts', status: 'claimed' },
       { label: 'Infinitely many gaps of 2', status: 'open' },
     ],
     posed: { year: 1849, note: 'Alphonse de Polignac, 1849, as part of a wider conjecture' },
-    lastChange: { date: '2026-12-02', what: 'Gap of 176 claimed; the conjecture itself is unchanged' },
+    lastChange: { date: '2026-08-31', what: 'First of a run of claims below 246; the conjecture itself is unchanged' },
     lastChecked: '2026-12-24',
     read: { moduleId: 'twin-primes', slug: 'where-it-stands' },
     sources: [
       { label: 'Polymath, the bound 246', url: 'https://arxiv.org/abs/1407.4897' },
-      { label: 'Song and Yue, the claimed bound 176', url: 'https://arxiv.org/abs/2612.03693' },
+      { label: 'Stadlmann, the first claim below 246', url: 'https://arxiv.org/abs/2608.31126' },
+      { label: 'MathWorld, running list of the claims', url: 'https://mathworld.wolfram.com/BoundedGapsBetweenPrimes.html' },
       { label: 'Zhang, Annals of Mathematics, 2014', url: 'https://doi.org/10.4007/annals.2014.179.3.7' },
     ],
   },
@@ -370,20 +382,20 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     status: 'open',
     verdict: 'Still open',
     detail:
-      'It has been checked by computer for every even number up to 4×10^18. The weaker statement, that every odd number above five is the sum of three primes, was proved by Harald Helfgott in 2013 and has since been formally verified. A December 2026 preprint claims that every even number from four up is a prime plus a number with at most two prime factors.',
+      'It has been checked by computer for every even number up to 4×10^18. Harald Helfgott’s 2013 proof that every odd number above five is a sum of three primes was corrected and expanded over the years, and has been formally verified. A December 2026 preprint claims that every even number from four up is a prime plus a number with at most two prime factors.',
     parts: [
       { label: 'Odd numbers as sums of three primes', status: 'proved' },
-      { label: 'Even numbers as a prime plus a product of at most two primes, without exception', status: 'claimed' },
+      { label: 'Even numbers as a prime plus at most two primes multiplied', status: 'claimed' },
       { label: 'Even numbers as sums of two primes', status: 'open' },
     ],
     posed: { year: 1742, note: 'Christian Goldbach, in a letter to Leonhard Euler, 1742' },
-    lastChange: { date: '2026-12-01', what: 'Preprint on a prime plus a product of at most two primes; the conjecture is unchanged' },
+    lastChange: { date: '2026-12-01', what: 'Preprint on a nearby statement; the conjecture itself is unchanged' },
     lastChecked: '2026-12-24',
     read: { moduleId: 'goldbach-conjecture' },
     sources: [
       { label: 'Oliveira e Silva, computer verification', url: 'https://sweet.ua.pt/tos/goldbach.html' },
       { label: 'Helfgott, three primes', url: 'https://arxiv.org/abs/1312.7748' },
-      { label: 'December 2026 preprint', url: 'https://arxiv.org/abs/2612.02559' },
+      { label: 'Li and Shen, a prime plus at most two primes multiplied', url: 'https://arxiv.org/abs/2612.02559' },
       {
         label: 'Quanta Magazine on the formal check of Helfgott’s proof',
         url: 'https://www.quantamagazine.org/updates/transformation/ais-ability-to-autoformalize-proofs-is-changing-math/',
@@ -398,14 +410,14 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     status: 'open',
     verdict: 'Still open',
     detail:
-      'Every starting number below 2^71 has been checked. Terence Tao proved in 2019 that almost all starting numbers, in a precise sense, reach values almost as low as you like. An October 2026 claim says that a positive share of all numbers reach 1. A Lean “disproof” that circulated in July 2026 was invalid: it relied on a bug in Lean.',
+      'Every starting number below 2^71 has been checked. Terence Tao proved in 2019 that almost all starting numbers, in a precise sense, reach values almost as low as you like. Two manuscripts from autumn 2026 claim that a positive share of all numbers reach 1. A Lean “disproof” from July 2026 was invalid: it relied on a bug in Lean, since fixed.',
     posed: { year: 1937, note: 'Lothar Collatz, 1937' },
-    lastChange: { date: '2026-10-14', what: 'Claim that a positive share of numbers reach 1; the conjecture is unchanged' },
+    lastChange: { date: '2026-10-14', what: 'Explicit share of numbers that reach 1 claimed; the conjecture itself is unchanged' },
     lastChecked: '2026-12-24',
     read: { moduleId: 'collatz-conjecture', slug: 'where-it-stands' },
     sources: [
       { label: 'Tao, almost all orbits', url: 'https://arxiv.org/abs/1909.03562' },
-      { label: 'Lau and Axiom, the positive share claim', url: 'https://github.com/AxiomMath/CollatzPositiveDensity' },
+      { label: 'Axiom Math, the positive share claim, after Lech Mazur', url: 'https://github.com/AxiomMath/CollatzPositiveDensity' },
       { label: 'Barina, computer verification, 2025', url: 'https://doi.org/10.1007/s11227-025-07337-0' },
     ],
   },
@@ -417,7 +429,7 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     status: 'lean',
     verdict: 'Yes in two and three dimensions; a Lean proof covers the rest',
     detail:
-      'Roy Davies proved it in the plane in 1971. Hong Wang and Joshua Zahl’s proof in three dimensions, from February 2025, is widely accepted. OpenAI’s Lean proof of October 2026 covers every dimension, and MathVet, an independent project, has re-run it.',
+      'Roy Davies proved it in the plane in 1971. Hong Wang and Joshua Zahl’s proof in three dimensions, from February 2025, is widely accepted. OpenAI’s Lean proof covers every dimension. It has been re-run by MathVet, a one-person project independent of the AI companies.',
     parts: [
       { label: 'Dimensions two and three', status: 'proved' },
       { label: 'Dimension four and up', status: 'lean' },
@@ -460,7 +472,7 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     status: 'lean',
     verdict: 'Yes, according to a Lean proof',
     detail:
-      'The published theorems cover sequences in which each term depends on at most four before it. The Lean proof by Alpöge, an unnamed colleague and Claude covers every length, with an explicit limit on how far you need to look, and Andrew Sutherland has re-checked it.',
+      'The proof is by Levent Alpöge, an unnamed colleague and Claude, and Andrew Sutherland has re-checked it. It gives an explicit limit on how far along the sequence you need to look.',
     parts: [
       { label: 'Each term depends on at most four before it', status: 'proved' },
       { label: 'Any number of earlier terms', status: 'lean' },
@@ -480,7 +492,7 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     status: 'disproved',
     verdict: 'No in three or more variables; open in two',
     detail:
-      'Levent Alpöge posted a counterexample in three variables on 19 July 2026, found by Claude. It can be checked by direct calculation, and has been formally verified in Isabelle. Counterexamples in every higher dimension follow. The case of two variables is still open.',
+      'Levent Alpöge, working with Claude, posted a counterexample in three variables. It can be checked by direct calculation, and has been formally verified in Isabelle. It gives counterexamples in every higher dimension too.',
     parts: [
       { label: 'Three or more variables', status: 'disproved' },
       { label: 'Two variables', status: 'open' },
@@ -500,9 +512,9 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     field: 'computing',
     question: 'How many colours do you need to paint the plane so that no two points one unit apart match?',
     status: 'open',
-    verdict: 'Not yet: six or seven',
+    verdict: 'Not settled: six or seven, if a Lean proof holds up',
     detail:
-      'Seven colours are enough. Aubrey de Grey showed in 2018 that four are not, and OpenAI’s Lean proof, re-run by MathVet, says that five are not either. Whether the answer is six or seven is open.',
+      'Seven colours are enough, and Aubrey de Grey showed in 2018 that four are not. OpenAI’s Lean proof says that five are not enough either. It has been re-run by MathVet, a one-person project independent of the AI companies.',
     parts: [
       { label: 'Seven colours are enough', status: 'proved' },
       { label: 'Four colours are not enough', status: 'proved' },
@@ -543,7 +555,7 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     status: 'lean',
     verdict: 'Yes, according to a Lean proof',
     detail:
-      'OpenAI’s Lean proof has been re-checked by Andrew Sutherland. One consequence is that no polynomial equation with whole-number coefficients links e and π, so e + π and eπ are both irrational.',
+      'The proof is OpenAI’s, and Andrew Sutherland has re-checked it. One consequence is that no polynomial equation with whole-number coefficients links e and π, so e + π and eπ are both irrational.',
     posed: { year: 1966, note: 'Stephen Schanuel; published by Serge Lang in 1966' },
     settled: 2026,
     lastChange: { date: '2026-12-12', what: 'Lean proof released' },
@@ -559,7 +571,7 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     status: 'lean',
     verdict: 'Yes, according to a Lean proof',
     detail:
-      'If it holds, the best known approximation methods for several standard problems, such as splitting a network in two, can’t be improved unless P = NP. OpenAI’s Lean proof has been re-run by MathVet.',
+      'It follows that the best known approximation methods for several standard problems, such as splitting a network in two, can’t be improved unless P = NP. The proof is OpenAI’s. It has been re-run by MathVet, a one-person project independent of the AI companies.',
     posed: { year: 2002, note: 'Subhash Khot, 2002' },
     settled: 2026,
     lastChange: { date: '2026-10-06', what: 'Lean proof released' },
@@ -579,7 +591,7 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     status: 'proved',
     verdict: 'Yes, proved in 1998',
     detail:
-      'Thomas Hales’s proof relied on long computer calculations, and a formal proof was completed in 2014. The best packings are also known in dimensions 8 and 24, through work begun by Maryna Viazovska in 2016. In most other dimensions the question is open.',
+      'Thomas Hales’s proof relied on long computer calculations, and a formal proof was completed in 2014. Maryna Viazovska solved dimension 8 in 2016, and dimension 24 with colleagues days later.',
     parts: [
       { label: 'Three dimensions', status: 'proved' },
       { label: 'Dimensions 8 and 24', status: 'proved' },
@@ -587,13 +599,14 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     ],
     posed: { year: 1611, note: 'Johannes Kepler, 1611' },
     settled: 1998,
-    lastChange: { date: '2017', what: 'Formal proof published' },
+    lastChange: { date: '2026-03', what: 'Proofs in dimensions 8 and 24 fully checked in Lean' },
     lastChecked: '2026-12-24',
     read: { moduleId: 'sphere-packing', slug: 'keplers-conjecture' },
     sources: [
       { label: 'Hales, Annals of Mathematics, 2005', url: 'https://annals.math.princeton.edu/2005/162-3/p01' },
       { label: 'Hales and others, the formal proof', url: 'https://doi.org/10.1017/fmp.2017.1' },
       { label: 'Viazovska, dimension 8', url: 'https://annals.math.princeton.edu/2017/185-3/p07' },
+      { label: 'EPFL, the Lean check of dimensions 8 and 24', url: 'https://actu.epfl.ch/news/prof-viazovska-s-proofs-of-sphere-packing-formaliz/' },
       { label: 'Cohn and others, dimension 24', url: 'https://annals.math.princeton.edu/2017/185-3/p08' },
     ],
   },
@@ -644,40 +657,61 @@ export const TIMELINE: readonly TimelineEvent[] = [
     source: { label: 'Independent checks', url: 'https://math.mit.edu/~drew/exotic4sphere/' },
   },
   {
-    date: '2026-12-02',
-    problems: ['twin-primes'],
-    text: 'A preprint claims that infinitely many pairs of primes differ by at most 176. The refereed figure is 246.',
-    source: { label: 'Preprint', url: 'https://arxiv.org/abs/2612.03693' },
+    date: '2026-12-01',
+    problems: ['goldbach-conjecture'],
+    text: 'Nero Ziyu Li and Zihao Shen claim that every even number from four up is a prime plus a number with at most two prime factors.',
+    source: { label: 'Preprint', url: 'https://arxiv.org/abs/2612.02559' },
+  },
+  {
+    date: '2026-11-23',
+    problems: ['p-versus-np'],
+    text: 'Anthropic and OpenAI each release a proof that VP and VNP, algebraic cousins of P and NP, are different. P versus NP stays open.',
+    source: { label: 'OpenAI’s record', url: 'https://github.com/openai/math/blob/main/history.md' },
+  },
+  {
+    date: '2026-11-23',
+    problems: ['hodge-conjecture'],
+    text: 'Salvatore Floccari and Lie Fu complete a preprint proving the Hodge conjecture for one more family of spaces, the generalized Kummer varieties of dimension divisible by four.',
+    source: { label: 'Preprint', url: 'https://arxiv.org/abs/2610.31740' },
   },
   {
     date: '2026-11-20',
     problems: ['riemann-hypothesis'],
-    text: 'Levent Alpöge, working with Claude, releases a Lean proof of the Riemann hypothesis. Outside checks finish over the following days.',
+    text: 'Levent Alpöge, working with Claude, releases a Lean proof of the Riemann hypothesis. The groups that maintain Lean and its mathematics library certify it the next day.',
     source: { label: 'Independent checks', url: 'https://math.mit.edu/~drew/grh/' },
   },
   {
     date: '2026-11-20',
     problems: ['navier-stokes'],
-    text: 'Alpöge and Tristan Buckmaster claim that a smooth fluid can break down with no force acting on it.',
+    text: 'Alpöge and Tristan Buckmaster claim that a smooth flow can break down with no force acting on it.',
     source: { label: 'Paper and files', url: 'https://github.com/tristanbuckmaster/navier-stokes' },
   },
   {
     date: '2026-11-10',
     problems: ['yang-mills'],
-    text: 'A group chaired by David Gross judges OpenAI’s construction of quantum Yang–Mills theory to be a proof. The mass gap is untouched.',
+    text: 'A group chaired by David Gross accepts OpenAI’s construction of a quantum Yang–Mills theory. It isn’t shown to be unique, and the mass gap is untouched.',
     source: { label: 'Assessment', url: 'https://github.com/yang-mills-group/YM' },
   },
   {
     date: '2026-10-26',
     problems: ['yang-mills', 'kakeya-conjecture'],
-    text: 'OpenAI releases Lean proofs of the existence half of the Yang–Mills problem and of the Kakeya conjecture in every dimension.',
-    source: OPENAI_HISTORY,
+    text: 'OpenAI announces Lean proofs that a quantum Yang–Mills theory exists and that the Kakeya conjecture holds in every dimension.',
+    source: {
+      label: 'Announcement',
+      url: 'https://openai.com/index/building-scientific-understanding-with-academic-communities/',
+    },
   },
   {
     date: '2026-10-26',
     problems: ['p-versus-np'],
-    text: 'OpenAI and Anthropic claim faster algorithms for 3-SAT than the exponential time hypothesis allows. P versus NP stays open.',
+    text: 'OpenAI and Anthropic each release a proof that 3-SAT can be solved faster than the exponential time hypothesis allows. P versus NP stays open.',
     source: { label: 'Review group', url: 'https://ethdiscussion.blog/' },
+  },
+  {
+    date: '2026-10-14',
+    problems: ['collatz-conjecture'],
+    text: 'Axiom Math claims an explicit share of all numbers that reach 1 under the Collatz rule, building on a September manuscript by Lech Mazur.',
+    source: { label: 'Lean files', url: 'https://github.com/AxiomMath/CollatzPositiveDensity' },
   },
   {
     date: '2026-10-06',
@@ -688,7 +722,7 @@ export const TIMELINE: readonly TimelineEvent[] = [
   {
     date: '2026-09-08',
     problems: ['navier-stokes'],
-    text: 'OpenAI claims that a fluid pushed by a smooth force can break down.',
+    text: 'OpenAI releases a Lean proof that a fluid pushed by a smooth force can break down.',
     source: { label: 'Announcement', url: 'https://openai.com/index/navier-stokes-solution/' },
   },
   {
@@ -701,10 +735,16 @@ export const TIMELINE: readonly TimelineEvent[] = [
     },
   },
   {
+    date: '2026-08-31',
+    problems: ['twin-primes'],
+    text: 'Julia Stadlmann posts a preprint lowering the known gap between primes from 246 to 240. Others soon claim smaller figures, below 170 by mid-December.',
+    source: { label: 'Preprint', url: 'https://arxiv.org/abs/2608.31126' },
+  },
+  {
     date: '2026-07-19',
     problems: ['jacobian-conjecture'],
-    text: 'Levent Alpöge posts a counterexample to the Jacobian conjecture in three variables, found by Claude.',
-    source: { label: 'Formal check', url: 'https://isa-afp.org/entries/Jacobian_Counterexample.html' },
+    text: 'Levent Alpöge, working with Claude, posts a counterexample to the Jacobian conjecture in three variables.',
+    source: { label: 'Account by Shuhong Gao', url: 'https://arxiv.org/abs/2608.00222' },
   },
   {
     date: '2026-03',
@@ -737,6 +777,12 @@ export const TIMELINE: readonly TimelineEvent[] = [
     source: { label: 'Zhang’s paper', url: 'https://doi.org/10.4007/annals.2014.179.3.7' },
   },
   {
+    date: '2012',
+    problems: ['odd-perfect-numbers'],
+    text: 'Pascal Ochem and Michaël Rao prove that an odd perfect number must be larger than 10^1500.',
+    source: { label: 'Paper', url: 'https://doi.org/10.1090/S0025-5718-2012-02563-4' },
+  },
+  {
     date: '2010-03-18',
     problems: ['poincare-conjecture'],
     text: 'The Clay Mathematics Institute awards its first Millennium Prize, to Grigori Perelman. He declines it.',
@@ -744,6 +790,12 @@ export const TIMELINE: readonly TimelineEvent[] = [
       label: 'Announcement',
       url: 'https://www.claymath.org/wp-content/uploads/2022/06/Poincare-press-release.pdf',
     },
+  },
+  {
+    date: '2005',
+    problems: ['four-colour-theorem'],
+    text: 'Georges Gonthier has the whole proof of the four colour theorem checked by the Coq proof assistant.',
+    source: { label: 'Paper', url: 'https://doi.org/10.1007/978-3-540-87827-8_28' },
   },
   {
     date: '2002-11',

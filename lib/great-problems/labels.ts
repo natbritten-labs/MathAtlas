@@ -14,11 +14,11 @@ export const STATUS_INFO: Record<ProblemStatus, { label: string; meaning: string
   },
   lean: {
     label: 'Lean proof, not yet refereed',
-    meaning: 'A computer-checked proof that someone other than its authors has re-checked, but that hasn’t been refereed.',
+    meaning: 'People other than its authors have re-run the computer check. It hasn’t been refereed, and mathematicians may still be working out how it goes.',
   },
   claimed: {
     label: 'Claimed',
-    meaning: 'The authors have released a proof. We haven’t found an outside check of all of it.',
+    meaning: 'The authors have released a proof. We haven’t found an outside check of the whole of it.',
   },
   open: {
     label: 'Open',
