@@ -61,7 +61,17 @@ export function AtlasHomePage({ atlas }: { atlas: AtlasId }) {
             );
           })}
         </div>
-        <FeedbackLinks className="mt-12" />
+        {atlas === 'math' && (
+          <p className="mt-12 text-center text-sm">
+            <Link
+              href="/great-problems"
+              className="inline-block py-3 text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+            >
+              Which famous problems have been solved?
+            </Link>
+          </p>
+        )}
+        <FeedbackLinks className={atlas === 'math' ? 'mt-4' : 'mt-12'} />
       </section>
     </>
   );
