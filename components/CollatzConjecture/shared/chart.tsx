@@ -154,8 +154,8 @@ export function Axes({
   yTicks: number[];
   xLabel?: string;
   yLabel?: string;
-  formatX?: (v: number) => string;
-  formatY?: (v: number) => string;
+  formatX?: (v: number) => React.ReactNode;
+  formatY?: (v: number) => React.ReactNode;
 }) {
   return (
     <g fontSize={FONT.tick} fill={INK.dim}>

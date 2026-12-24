@@ -18,6 +18,15 @@ export interface PlotScale {
   h: number;
 }
 
+const RAISED = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+/** The font's own superscript digits are too small to read on an axis, so an exponent is set as raised text. */
+const tick = (text: string): React.ReactNode => {
+  const at = text.search(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]/);
+  if (at < 0) return text;
+  const exponent = [...text.slice(at)].map((c) => (c === '⁻' ? '−' : RAISED.indexOf(c))).join('');
+  return <>{text.slice(0, at)}<tspan dy={-4} fontSize={9.5}>{exponent}</tspan></>;
+};
+
 /**
  * A chart in real pixels: axes, an optional canvas layer for large scatters, and SVG children on top.
  * `paint` draws the canvas layer; it runs after every render, so memoise what it reads.
@@ -111,8 +120,8 @@ export function Plot({
           yTicks={yTicks ?? niceTicks(ys[0], ys[1], 5)}
           xLabel={xLabel}
           yLabel={yLabel}
-          formatX={formatX}
-          formatY={formatY}
+          formatX={(v) => tick(formatX(v))}
+          formatY={(v) => tick(formatY(v))}
         />
         {children?.(scale)}
       </svg>

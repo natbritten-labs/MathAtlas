@@ -49,6 +49,7 @@ export function PeaksAtFractions() {
         >
           {({ x, y, box }) => (
             <>
+              <line x1={x(alpha)} x2={x(alpha)} y1={box.top} y2={box.bottom} stroke={INK.picked} strokeDasharray="4 3" />
               <path d={`${pathThrough(points.map(([a, s]) => [x(a), y(s)] as const))}`} fill="none" stroke={INK.prime} strokeWidth={1.4} />
               {FRACTIONS.filter((f) => f.q <= 7 && peakHeight(f.q) !== 0).map((f) => {
                 const v = Math.abs(peakHeight(f.q));
@@ -56,11 +57,10 @@ export function PeaksAtFractions() {
                 return (
                   <g key={`${f.a}/${f.q}`}>
                     <line x1={px - 9} x2={px + 9} y1={y(v)} y2={y(v)} stroke={INK.model} strokeWidth={2} />
-                    {f.q <= 6 && <text x={Math.max(box.left + 10, Math.min(box.right - 12, px))} y={y(v) - 7} fontSize={12} textAnchor="middle" fill={INK.text}>{f.a}/{f.q}</text>}
+                    {f.q <= 6 && <text x={Math.max(box.left + 10, Math.min(box.right - 12, px))} y={y(v) - 7} fontSize={12} textAnchor="middle" fill={INK.text} stroke={INK.background} strokeWidth={5} paintOrder="stroke">{f.a}/{f.q}</text>}
                   </g>
                 );
               })}
-              <line x1={x(alpha)} x2={x(alpha)} y1={box.top} y2={box.bottom} stroke={INK.picked} strokeDasharray="4 3" />
               <circle cx={x(alpha)} cy={y(here)} r={5} fill={INK.picked} />
             </>
           )}
