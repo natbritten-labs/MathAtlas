@@ -58,7 +58,7 @@ export function LargeEnough() {
         <OptionGroup aria-label="Threshold" value={i} onValueChange={setI} options={THRESHOLDS.map((s, j) => ({ value: j, label: `${s.who}, ${s.year}` }))} />
         <div className="grid grid-cols-2 gap-3">
           <DemoStat value={t.text} label="the proof covers every odd number above this" tone="emerald" />
-          <DemoStat value={gap > 0 ? `${whole(Math.round(gap))} digits` : 'none'} label="gap left for a computer" tone={gap > 0 ? 'rose' : 'emerald'} />
+          <DemoStat value={gap > 0 ? whole(Math.round(gap)) : 'none'} label="digits left between the proof and the computer check" tone={gap > 0 ? 'rose' : 'emerald'} />
         </div>
         <DemoCallout>{NOTES[i]}</DemoCallout>
         <DemoNote>Source: {t.source}. The computer check to 8.875 × 10<sup>30</sup> is by Helfgott and Platt (2013).</DemoNote>

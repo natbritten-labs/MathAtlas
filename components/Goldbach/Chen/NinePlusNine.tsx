@@ -45,7 +45,7 @@ export function NinePlusNine() {
               {SHAPES.map((t, j) => (
                 <g key={t.year} onClick={() => setI(j)} style={{ cursor: 'pointer' }}>
                   <circle cx={x(t.a)} cy={y(t.b)} r={j === i ? 9 : 6} fill={j === i ? INK.picked : INK.good} />
-                  {(j === i || t.a > 3) && <text x={x(t.a) + 12} y={y(t.b) + 5} fontSize={12} fill={INK.text}>{t.year}</text>}
+                  {(j === i || t.a > 3) && <text x={x(t.a) + 10} y={y(t.b) + 21} textAnchor="middle" fontSize={12} fill={INK.text}>{t.year}</text>}
                 </g>
               ))}
               <circle cx={x(1)} cy={y(1)} r={8} fill="none" stroke={INK.bad} strokeWidth={2.5} strokeDasharray="3 3" />

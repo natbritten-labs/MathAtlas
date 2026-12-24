@@ -3,6 +3,7 @@ import { averageErrors } from '@/lib/goldbach/circle';
 import { checkWindow, waysDirect, primeTable } from '@/lib/goldbach/partitions';
 import { shortestSum } from '@/lib/goldbach/window';
 import { isProbablePrime } from '@/lib/abc/factor';
+import { fairStride } from '@/components/Goldbach/shared/counts';
 
 describe('checking a window', () => {
   it('finds the same hardest number as trying every prime', () => {
@@ -42,5 +43,16 @@ describe('the shortest sum', () => {
       expect(parts.every((p) => isProbablePrime(p))).toBe(true);
     }
     expect(shortestSum(BigInt(1))).toBeNull();
+  });
+});
+
+describe('thinning a scatter', () => {
+  it('keeps the bands of the comet in proportion', () => {
+    for (const count of [500, 20_000, 50_000, 70_000, 100_000]) {
+      const step = 2 * fairStride(count, 8000);
+      const shown = Array.from({ length: Math.floor((2 * count) / step) }, (_, i) => 200 + i * step);
+      expect(shown.length).toBeLessThanOrEqual(8000);
+      for (const p of [3, 5, 7, 11]) expect(shown.filter((n) => n % p === 0).length / shown.length).toBeCloseTo(1 / p, 1);
+    }
   });
 });

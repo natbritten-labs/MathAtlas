@@ -33,7 +33,7 @@ export function StillHiding() {
           formatX={(v) => `10${superscript(v)}`}
           formatY={(v) => (v === 0 ? '1' : `10${superscript(v)}`)}
           xLabel="every even number checked up to here"
-          yLabel="zeros after the point in the expected number of exceptions"
+          yLabel="zeros after the point, expected exceptions"
           label={`If primes were random, checking up to ${N.toExponential(1)} would leave an expected number of exceptions with about ${Math.round(-log)} zeros after the decimal point.`}
         >
           {({ x, y, box }) => (
@@ -55,7 +55,7 @@ export function StillHiding() {
             ? 'With 4 × 10^18 checked, the expected number of exceptions beyond is a decimal point followed by hundreds of trillions of zeros. That explains why people believe the conjecture. It proves nothing, because primes are not random.'
             : e < 3
               ? 'After checking so few numbers, a random world could still have an exception ahead. Move the slider and watch how quickly that chance goes away.'
-              : 'Each step to the right multiplies the number of zeros. A larger even number has more chances to split, and it needs every one of them to fail.'}
+              : 'Raise the limit a little and the number of zeros multiplies. A larger even number has more chances to split, and it needs every one of them to fail.'}
         </DemoCallout>
         <DemoNote>In the model an even number n has about n/(log n)² chances to split, so it fails with probability about e to the power −n/(log n)². The curve adds these up over every even number past your limit.</DemoNote>
       </DemoControls>

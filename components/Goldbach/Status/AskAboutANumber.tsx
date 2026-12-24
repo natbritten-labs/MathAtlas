@@ -54,8 +54,8 @@ export function AskAboutANumber() {
         <div className="flex flex-wrap gap-2">
           <ActionButton onClick={() => set('1742')}>1742</ActionButton>
           <ActionButton onClick={() => set('4*10^18 + 2')}>Just past the check</ActionButton>
-          <ActionButton onClick={() => set('10^30')}>10<sup>30</sup></ActionButton>
-          <ActionButton onClick={() => set('10^50')}>10<sup>50</sup></ActionButton>
+          <ActionButton onClick={() => set('10^30')}><span>10<sup>30</sup></span></ActionButton>
+          <ActionButton onClick={() => set('10^50')}><span>10<sup>50</sup></span></ActionButton>
         </div>
         <DemoCallout>
           {split.p

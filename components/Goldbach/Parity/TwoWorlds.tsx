@@ -53,7 +53,7 @@ export function TwoWorlds() {
         <LabeledSlider label="Even number n" value={half} displayValue={whole(n)} min={1000} max={MAX / 2} step={500} onValueChange={setHalf} />
         <ToggleButton pressed={open} onPressedChange={setOpen} aria-label="Look inside the two worlds">Look inside</ToggleButton>
         <div className="grid grid-cols-2 gap-3">
-          <DemoStat value={`${whole(first)} and ${whole(second)}`} label="numbers in the two worlds" />
+          <DemoStat value={whole(first + second)} label="numbers, shared between the two worlds" />
           <DemoStat value={`${(100 * worst).toFixed(1)} points`} label="largest difference in any share of multiples" />
         </div>
         <DemoCallout>

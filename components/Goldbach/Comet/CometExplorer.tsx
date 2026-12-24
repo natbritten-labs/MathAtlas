@@ -5,7 +5,7 @@ import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoStat, LabeledSl
 import { useWheelZoom } from '@/hooks/useWheelZoom';
 import { factorNumber } from '@/lib/abc/factor';
 import { TWIN_PRIME_CONSTANT, pairIntegralTable } from '@/lib/goldbach/series';
-import { COMET_MAX, cometBoost, cometWays } from '../shared/counts';
+import { COMET_MAX, cometBoost, cometWays, fairStride } from '../shared/counts';
 import { Board, Key, Plot, dot, whole } from '../shared/Plot';
 import { CLASSES, INK } from '../shared/palette';
 
@@ -46,9 +46,7 @@ export function CometExplorer() {
   }, [ways, from, to]);
   const points = useMemo(() => {
     const out: number[] = [];
-    // At most about 12,000 dots; when there are more numbers than that, an odd stride keeps every remainder class.
-    let stride = Math.max(1, Math.ceil(span / 2 / 12_000));
-    while (stride > 1 && (stride % 2 === 0 || stride % 3 === 0 || stride % 5 === 0 || stride % 7 === 0)) stride++;
+    const stride = fairStride(span / 2, 12_000);
     for (let m = Math.max(4, from + (from % 2)); m <= to; m += 2 * stride) out.push(m);
     return { list: out, stride };
   }, [from, to, span]);

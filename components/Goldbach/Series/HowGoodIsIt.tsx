@@ -34,7 +34,7 @@ export function HowGoodIsIt() {
           y={[0, top]}
           yTicks={[0, 0.5, 1, 1.5, 2]}
           formatX={(v) => whole(Math.round(v))}
-          xTicks={[0.08, 0.5, 0.92].map((f) => Math.round(rows[0].n + f * 798))}
+          xTicks={[0, 1, 2, 3, 4].map((i) => 200 * (Math.ceil(rows[0].n / 200) + i)).filter((t) => t > rows[0].n + 40 && t < rows[0].n + 740)}
           xLabel="even number n"
           yLabel="counted ways divided by predicted ways"
           label={`Ratios for 400 even numbers near ${mid}. They average ${mean.toFixed(3)} with a spread of ${spread.toFixed(3)}.`}

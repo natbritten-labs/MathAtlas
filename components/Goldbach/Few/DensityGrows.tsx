@@ -45,7 +45,7 @@ export function DensityGrows() {
   return (
     <DemoFrame>
       <Board>
-        <Caption>Whole numbers 1 to {CELLS}: which are sums of {copies === 1 ? 'one member' : `at most ${copies} members`}?</Caption>
+        <Caption>Whole numbers 1 to {CELLS}: which are {copies === 1 ? 'in the set' : `sums of at most ${copies} members`}?</Caption>
         <div className="grid gap-[2px]" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(11px, 1fr))' }} role="img" aria-label={me.missing ? `The first number missing is ${me.missing}.` : `Every number up to ${N} is reached.`}>
           {Array.from({ length: CELLS }, (_, i) => i + 1).map((n) => <div key={n} title={String(n)} className="aspect-square rounded-[2px]" style={{ background: me.set[n] ? INK.sum : INK.faint, boxShadow: n === me.missing ? `0 0 0 2px ${INK.picked}` : undefined }} />)}
         </div>

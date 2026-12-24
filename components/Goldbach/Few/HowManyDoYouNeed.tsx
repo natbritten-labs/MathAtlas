@@ -43,7 +43,7 @@ export function HowManyDoYouNeed() {
       <DemoControls>
         <TextField label="Any whole number from 2 on" value={text} onChange={set} error={parsed.error} maxLength={60} />
         <div className="flex flex-wrap gap-2">
-          {['27', '95', '1000', '2027', '10^30 + 1'].map((t) => <ActionButton key={t} onClick={() => set(t)}>{t.startsWith('10^') ? <>10<sup>30</sup> + 1</> : t}</ActionButton>)}
+          {['27', '95', '1000', '2027', '10^30 + 1'].map((t) => <ActionButton key={t} onClick={() => set(t)}>{t.startsWith('10^') ? <span>10<sup>30</sup> + 1</span> : t}</ActionButton>)}
         </div>
         <div className="grid grid-cols-3 gap-3">
           {[1, 2, 3].map((k) => <DemoStat key={k} value={tally[k - 1]} label={`numbers up to ${CELLS} need ${['one prime', 'two', 'three'][k - 1]}`} />)}

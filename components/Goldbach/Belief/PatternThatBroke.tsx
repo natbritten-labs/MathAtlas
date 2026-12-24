@@ -51,7 +51,7 @@ export function PatternThatBroke() {
           left={58}
           x={[v.from, v.from + v.size - 1]}
           y={[bottom * 1.08, ceiling]}
-          xTicks={[0, 0.5, 1].map((f) => v.from + Math.round(f * (v.size - 1)))}
+          xTicks={(v.from ? [0.1, 0.5, 0.9] : [0, 0.4, 0.8]).map((f) => v.from + Math.round(f * (v.size - 1)))}
           formatX={(t) => (v.from ? `${(t / 1e6).toFixed(id === 'close' ? 3 : 2)}M` : whole(t))}
           formatY={(t) => whole(Math.round(t))}
           xLabel="whole number x"

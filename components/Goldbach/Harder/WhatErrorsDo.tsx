@@ -53,7 +53,7 @@ export function WhatErrorsDo() {
             </>
           )}
         </Plot>
-        <Key items={[[INK.sum, 'one even number'], [INK.bad, 'the most that size alone rules out'], [INK.slate, '−100%: nothing left, an exception'], [INK.picked, 'largest effect']]} />
+        <Key items={[[INK.sum, 'one even number'], [INK.bad, 'the most that size alone allows'], [INK.slate, '−100%: nothing left, an exception'], [INK.picked, 'largest effect']]} />
       </Board>
       <DemoControls>
         <LabeledSlider label="Even numbers up to" value={e} displayValue={whole(N)} min={9} max={15} onValueChange={setE} />

@@ -11,7 +11,7 @@ const SIZES = [9, 10, 11, 12, 13, 14, 15];
 /** How many exceptions an average can hide: a small total error leaves room for few large ones. */
 export function AverageTheErrors() {
   const [e, setE] = useState(14);
-  const [Q, setQ] = useState(12);
+  const [Q, setQ] = useState(20);
   const rows = useMemo(() => SIZES.map((s) => averageErrors(2 ** s, Q)), [Q]);
   const r = rows[SIZES.indexOf(e)];
   const share = (v: number) => (100 * v) / r.numbers;
@@ -44,7 +44,7 @@ export function AverageTheErrors() {
       </Board>
       <DemoControls>
         <LabeledSlider label="X" value={e} displayValue={whole(r.N)} min={9} max={15} onValueChange={setE} />
-        <LabeledSlider label="Major arcs: denominators up to" value={Q} min={2} max={30} onValueChange={setQ} />
+        <LabeledSlider label="Major arcs: denominators up to" value={Q} min={2} max={40} onValueChange={setQ} />
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={whole(r.numbers)} label="even numbers looked at" />
           <DemoStat value={`${share(r.provable).toFixed(share(r.provable) < 10 ? 1 : 0)}%`} label="could be exceptions, by size alone" tone="rose" />

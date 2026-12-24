@@ -38,8 +38,8 @@ export function ExceptionsYouCanSee() {
           {({ x, y, box }) => (
             <>
               {[1, 0.5].map((t) => <path key={t} d={`M${x(0.6)},${y(0.6 * t)}L${x(5.31)},${y(5.31 * t)}`} stroke={INK.model} strokeDasharray="5 4" />)}
-              <text x={x(4.55)} y={y(4.55) - 10} fontSize={12} textAnchor="end" fill={INK.model}>X</text>
-              <text x={x(4.55)} y={y(2.27) - 8} fontSize={12} textAnchor="end" fill={INK.model}>√X</text>
+              <text x={x(2.6)} y={y(2.6) - 10} fontSize={12} textAnchor="end" fill={INK.model}>X</text>
+              <text x={x(2.6)} y={y(1.3) - 8} fontSize={12} textAnchor="end" fill={INK.model}>√X</text>
               {steps.length > 0 && <path d={pathThrough([...steps, [Math.log10(MAX), Math.log10(all.length)] as const].map(([a, b]) => [x(a), y(b)] as const))} fill="none" stroke={INK.bad} strokeWidth={3} />}
               <line x1={x(Math.log10(X))} x2={x(Math.log10(X))} y1={box.top} y2={box.bottom} stroke={INK.picked} strokeDasharray="4 3" />
               {all.length === 0 && <text x={(box.left + box.right) / 2} y={box.bottom - 10} fontSize={13} textAnchor="middle" fill={INK.good}>none at all up to {whole(MAX)}</text>}

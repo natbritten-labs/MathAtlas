@@ -27,7 +27,7 @@ export default function GoldbachsCometPage() {
         minHeight={980}
       >
         <Prose>
-          The violet dots are a prediction that Hardy and Littlewood published in 1923. It uses nothing but the size of the number and its prime factors. <Link href="/goldbach-conjecture/the-singular-series" className={LINK}>The Singular Series</Link> takes the formula apart.
+          Press “With prediction” and violet dots appear. They are a prediction that Hardy and Littlewood published in 1923. It uses nothing but the size of the number and its prime factors. <Link href="/goldbach-conjecture/the-singular-series" className={LINK}>The Singular Series</Link> takes the formula apart.
         </Prose>
       </Part>
 

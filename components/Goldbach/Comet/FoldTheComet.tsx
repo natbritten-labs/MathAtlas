@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, ToggleButton } from '@/components/shared/DemoControls';
 import { TWIN_PRIME_CONSTANT, pairIntegralTable } from '@/lib/goldbach/series';
-import { COMET_MAX, cometBoost, cometWays } from '../shared/counts';
+import { COMET_MAX, cometBoost, cometWays, fairStride } from '../shared/counts';
 import { Board, Key, Plot, dot, whole } from '../shared/Plot';
 import { CLASSES, INK } from '../shared/palette';
 
@@ -28,7 +28,7 @@ export function FoldTheComet() {
     let count = 0;
     let lo = Infinity;
     let hi = 0;
-    const stride = 2 * Math.max(1, 2 * Math.floor(to / 40_000) + 1);
+    const stride = 2 * fairStride(to / 2, 8000);
     for (let n = 200; n <= to; n += 2) {
       let v = ways[n] / base[n];
       if (all) v /= boost[n];

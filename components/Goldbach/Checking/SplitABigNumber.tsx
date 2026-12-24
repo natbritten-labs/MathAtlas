@@ -54,7 +54,7 @@ export function SplitABigNumber() {
       <DemoControls>
         <TextField label="Even number, or a form such as 10^18 + 2" value={text} onChange={set} error={parsed.error} maxLength={90} />
         <div className="flex flex-wrap gap-2">
-          {['1000000', '4*10^18', '3325581707333960528', '10^24', '10^40'].map((t) => <ActionButton key={t} onClick={() => set(t)}>{t === '3325581707333960528' ? 'The hardest one checked' : t === '1000000' ? '1,000,000' : <>{t.startsWith('4') ? '4 × ' : ''}10<sup>{t.split('^')[1]}</sup></>}</ActionButton>)}
+          {['1000000', '4*10^18', '3325581707333960528', '10^24', '10^40'].map((t) => <ActionButton key={t} onClick={() => set(t)}>{t === '3325581707333960528' ? 'The hardest one checked' : t === '1000000' ? '1,000,000' : <span>{t.startsWith('4') ? '4 × ' : ''}10<sup>{t.split('^')[1]}</sup></span>}</ActionButton>)}
         </div>
         <div className="grid grid-cols-2 gap-3">
           <DemoStat value={whole(hardest.p)} label={`largest first prime among these ${ROWS}`} />

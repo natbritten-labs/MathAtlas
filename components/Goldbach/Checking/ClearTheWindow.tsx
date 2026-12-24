@@ -58,7 +58,7 @@ export function ClearTheWindow() {
         <DemoCallout>
           {open === 0
             ? `${plural(used, 'prime')}, and the whole window is done. A computer check works like this, one window after another.`
-            : `${top === 3 ? 'The prime 3 alone leaves' : `The primes up to ${top} leave`} ${open} of ${CELLS} numbers waiting. Early primes clear most of the window and the last few numbers take the longest.`}
+            : `${top === 3 ? 'The prime 3 alone leaves' : `The primes up to ${top} leave`} ${open} of ${CELLS} numbers waiting. Each further prime clears fewer of them, and the last few numbers take the longest.`}
         </DemoCallout>
         <DemoNote>The real computation used far better code and collected prime gaps on the way. It reached 4 × 10<sup>18</sup> in April 2012.</DemoNote>
       </DemoControls>

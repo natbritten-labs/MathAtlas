@@ -46,8 +46,9 @@ export function MajorArcsLab() {
         <PixelSvg height={(w) => Math.min(380, w)} label={`The circle with ${arcs} major arcs covering ${(100 * covered).toFixed(1)} percent of it. They give ${(100 * share).toFixed(1)} percent of the true count for ${n}.`}>
           {(w, h) => {
             const size = Math.min(w, h);
-            const R = size * 0.27;
-            const tall = size * 0.2;
+            const outer = size / 2 - 28;
+            const R = outer * 0.58;
+            const tall = outer * 0.42;
             return (
               <g transform={`translate(${w / 2},${h / 2})`}>
                 {spikes.map((s, i) => {
@@ -60,7 +61,7 @@ export function MajorArcsLab() {
                 <text y={28} textAnchor="middle" fontSize={12} fill={INK.text}>from the major arcs</text>
                 {[[0, '0'], [0.25, '1/4'], [0.5, '1/2'], [0.75, '3/4']].map(([a, t]) => {
                   const f = 2 * Math.PI * Number(a);
-                  const r = R + tall + 14;
+                  const r = R + tall + 15;
                   return <text key={t} x={r * Math.cos(f)} y={-r * Math.sin(f) + 4} fontSize={12} fill={INK.dim} textAnchor="middle">{t}</text>;
                 })}
               </g>

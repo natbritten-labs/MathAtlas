@@ -70,7 +70,7 @@ export function ThreeWays() {
         </div>
         <div className="grid grid-cols-2 gap-3">
           <DemoStat value={whole(list[n])} label={`ordered ways for ${whole(n)}`} />
-          <DemoStat value={`${whole(lo)} to ${whole(hi)}`} label={`range among the last 500 numbers below ${whole(MAX)}`} />
+          <DemoStat value={`${(hi / lo).toFixed(2)}×`} label={`most ways against fewest, among the last 500 numbers below ${whole(MAX)}`} />
         </div>
         <DemoCallout>
           {k === 3
