@@ -14,7 +14,7 @@ export function carrylessMultiply(a: number, b: number): number {
 export const degree = (p: number): number => (p === 0 ? -1 : 31 - Math.clz32(p));
 
 /** Remainder of a on division by the polynomial m, over GF(2). */
-export function reduce(a: number, m: number): number {
+function reduce(a: number, m: number): number {
   const d = degree(m);
   let r = a;
   while (degree(r) >= d) r ^= m << (degree(r) - d);

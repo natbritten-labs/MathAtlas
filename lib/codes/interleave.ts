@@ -32,7 +32,7 @@ export function burstLoad(rows: number, cols: number, on: boolean, from: number,
  * tested here: the standard inverts the parity bytes and delays alternate bytes by one more frame.
  */
 export const FRAME = 24;
-export const DELAY = 4;
+const DELAY = 4;
 /** Frames between the first and last byte of one C2 codeword on the disc. */
 export const SPAN = 27 * DELAY;
 

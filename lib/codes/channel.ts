@@ -18,7 +18,7 @@ export function noisyVoltages(bits: readonly number[], sigma: number, rng: Rng):
 export const hard = (v: number): number => (v < 0 ? 1 : 0);
 
 export const fromDb = (db: number): number => 10 ** (db / 10);
-export const toDb = (x: number): number => 10 * Math.log10(x);
+const toDb = (x: number): number => 10 * Math.log10(x);
 
 /**
  * Noise level for a given Eb/N0 (in dB) at code rate R. The energy of each transmitted ±1 symbol is 1,

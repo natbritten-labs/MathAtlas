@@ -12,7 +12,7 @@ import { rsChecks, rsDecode, type RsResult } from './reed-solomon';
 
 export const LEVELS = ['L', 'M', 'Q', 'H'] as const;
 export type Level = (typeof LEVELS)[number];
-export type Mode = 'numeric' | 'alphanumeric' | 'byte';
+type Mode = 'numeric' | 'alphanumeric' | 'byte';
 export const MAX_VERSION = 10;
 
 const TOTAL = [26, 44, 70, 100, 134, 172, 196, 242, 292, 346];
@@ -63,7 +63,7 @@ export function blockPlan(version: number, level: Level): BlockPlan {
   };
 }
 
-export function modeFor(text: string): Mode {
+function modeFor(text: string): Mode {
   if (/^\d+$/.test(text)) return 'numeric';
   return text !== '' && [...text].every((c) => ALPHANUMERIC.includes(c)) ? 'alphanumeric' : 'byte';
 }
@@ -149,7 +149,7 @@ function versionWord(version: number): number {
 }
 
 /** What each module is for. */
-export type Part = 'finder' | 'timing' | 'alignment' | 'format' | 'version' | 'data';
+type Part = 'finder' | 'timing' | 'alignment' | 'format' | 'version' | 'data';
 
 export interface Layout {
   version: number;
@@ -251,7 +251,7 @@ export function maskBit(mask: number, r: number, c: number): boolean {
   }
 }
 
-export interface Penalty {
+interface Penalty {
   runs: number;
   squares: number;
   lookalikes: number;
@@ -260,7 +260,7 @@ export interface Penalty {
 }
 
 /** The standard's four penalty rules, used to choose the mask that is easiest to scan. */
-export function penalty(modules: readonly number[], size: number): Penalty {
+function penalty(modules: readonly number[], size: number): Penalty {
   let runs = 0;
   let squares = 0;
   let lookalikes = 0;
@@ -351,7 +351,7 @@ export function encodeQr(text: string, { level, mask, minVersion = 1 }: EncodeOp
   return { text, mode: modeFor(text), version, level, mask: chosen, size: sizeOf(version), modules: drawn[chosen], codewords, penalties };
 }
 
-export interface BlockReport {
+interface BlockReport {
   result: RsResult;
   /** Codewords in the block, and how many of them are data. */
   length: number;

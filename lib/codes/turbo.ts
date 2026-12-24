@@ -40,7 +40,7 @@ export const turboEncode = (bits: readonly number[], order: readonly number[]): 
  * the best path instead of summing over all of them). Returns what the code alone adds to our opinion of
  * each bit: the "extrinsic" part, with the inputs subtracted.
  */
-export function halfDecode(system: readonly number[], parity: readonly number[], prior: readonly number[]): number[] {
+function halfDecode(system: readonly number[], parity: readonly number[], prior: readonly number[]): number[] {
   const n = system.length;
   const lean = (llr: number, bit: number) => (bit ? -llr : llr) / 2;
   const alpha: number[][] = [[0, -Infinity, -Infinity, -Infinity]];

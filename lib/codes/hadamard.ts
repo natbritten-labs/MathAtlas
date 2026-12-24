@@ -9,7 +9,7 @@ import { gaussian, type Rng } from './random';
 export const encodePixel = (v: number): number[] => Array.from({ length: 32 }, (_, j) => parity(v & 31 & j) ^ ((v >> 5) & 1));
 
 /** One stage of the fast Hadamard transform: butterflies between entries `half` apart. */
-export function butterfly(v: readonly number[], half: number): number[] {
+function butterfly(v: readonly number[], half: number): number[] {
   return v.map((x, i) => (i & half ? v[i - half] - x : x + v[i + half]));
 }
 

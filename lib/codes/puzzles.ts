@@ -79,7 +79,7 @@ const UNITS: readonly (readonly number[])[] = [
   ...[0, 2, 8, 10].map((o) => [o, o + 1, o + 4, o + 5]),
 ];
 
-export const sudokuPeers: readonly number[][] = Array.from({ length: 16 }, (_, i) => [...new Set(UNITS.filter((u) => u.includes(i)).flat())].filter((j) => j !== i));
+const sudokuPeers: readonly number[][] = Array.from({ length: 16 }, (_, i) => [...new Set(UNITS.filter((u) => u.includes(i)).flat())].filter((j) => j !== i));
 
 /** Digits that a cell could still hold given the filled cells it shares a row, column or box with. */
 export const candidates = (grid: readonly number[], i: number): number[] =>

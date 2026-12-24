@@ -12,7 +12,7 @@ import { polyEval, polyMul, type Field } from './gf';
  * lands on a different codeword, and it cannot tell which: only someone who knows the original can.
  */
 
-export function generatorPolynomial(f: Field, checks: number, b = 0): number[] {
+function generatorPolynomial(f: Field, checks: number, b = 0): number[] {
   let g = [1];
   for (let i = 0; i < checks; i++) g = polyMul(f, g, [f.pow(b + i), 1]);
   return g;
@@ -45,7 +45,7 @@ export function syndromes(f: Field, word: readonly number[], checks: number, b =
   });
 }
 
-export type RsReason = 'clean' | 'corrected' | 'too many erasures' | 'no consistent locations' | 'check failed';
+type RsReason = 'clean' | 'corrected' | 'too many erasures' | 'no consistent locations' | 'check failed';
 
 export interface RsResult {
   ok: boolean;
