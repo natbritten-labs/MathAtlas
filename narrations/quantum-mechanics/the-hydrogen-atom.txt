@@ -1,0 +1,9 @@
+One electron, one proton, and the electric pull between them. For this atom the Schrödinger equation can be solved exactly. The answer gives the size of hydrogen, and its colours, and it shows why the atom does not collapse.
+
+The first demo draws the states as clouds. Turn one with your finger, and slice it open to look inside. The cloud is thick where the electron is likely to be found, and the colours show the phase of its wave. Three whole numbers name each state. The first, n, sets the energy. The second, l, sets the angular momentum, and the third, m, its share along the axis. Try a state with a high n and a low l, cut it, and you will find shells nested inside one another, with empty surfaces between them.
+
+The second demo shows the electron's distance from the nucleus. The amber curve is the pull of the nucleus, together with the effect of turning. The lime lines are the levels, which crowd together towards the top. The green curve is the chance of each distance. Keep n fixed and lower l, and a small bump appears close to the nucleus. An s electron spends a little of its time deep inside. That matters a great deal in larger atoms.
+
+A single state of definite energy sits still. Only its phase turns. In the third demo, mix two of them, and the cloud sways. The white dot is the average position of the electron. When it swings, the atom behaves like a tiny aerial, and it gives out light at the frequency of the swing. Now choose one s and two s. The cloud breathes in and out, but the white dot stays put, and there is almost no light. This is why some jumps are bright, and others are nearly missing.
+
+The last demo is the test. The levels predict ten wavelengths, using nothing adjusted to fit. The largest miss is about fourteen parts in a million.

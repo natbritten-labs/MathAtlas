@@ -1,0 +1,9 @@
+Left alone, a wave changes smoothly and predictably. A measurement is different. It gives one result, picked by chance, and afterwards you need a different wave to predict what comes next. And a measurement here does not mean a person watching. It means any instrument that leaves a record.
+
+In the first demo, take a look at the wave. A rose dot marks where the electron was found, and the wave becomes a narrow one around that place. Look again straight away, and you find it close by. Wait a little first, and the wave has spread, so the next result can be far off. Make the looks sharper, and the wave spreads faster in between. That is because a narrower wave holds a wider range of momentum. The green record below runs downwards in time.
+
+The second demo is about the chances. Any measurement has its own list of possible results, and the wave gives the chance of each. The green bars are those chances, and the rose ones are results drawn one after another. A single result can land almost anywhere on the list. The average of many settles on the value the wave predicts. Switch between measuring energy and measuring position, and the same state gives a different list, with different chances.
+
+In the third demo, looking stops things from happening. Radio waves carry an atom from level one to level two. Leave it alone, and it arrives. Check on the way, and each check sets it back to one level or the other. Check often enough, and it hardly ever gets there. This is called the quantum Zeno effect, after the Greek philosopher. The rose dots were measured in 1990, on about five thousand trapped ions. The check was a flash of laser light. No one had to watch, because the light alone was enough.
+
+Does the wave really change when a record is made, or only our description of it? The predictions are the same either way, and people still disagree.

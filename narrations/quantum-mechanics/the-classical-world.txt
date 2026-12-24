@@ -1,0 +1,11 @@
+Atoms obey the Schrödinger equation, and a cricket ball is made of atoms. Yet nobody has ever seen a cricket ball interfere. Why not?
+
+The first demo puts a wave and an orange ball in the same trough. The green line is the average position of the wave. At first the two go together. Then the wave spreads, different parts of it feel different forces, and its average leaves the ball behind. Now make the particle heavier. Its wave can be narrower, and it keeps to Newton's law for more swings. Paul Ehrenfest showed in 1927 why this works.
+
+But a heavy thing could still be in a sum of two places at once, as far as the equation is concerned. In 1935 Erwin Schrödinger pressed the point with a cat, shut in a steel chamber with a flask of poison and a trace of something radioactive. The second demo shows what marks out such a sum. Between the two green humps are stripes of green and pink. Let the surroundings learn a little about where the thing is, and the stripes fade. The humps stay.
+
+The third demo shows where the interference goes. One spin is surrounded by others, and each keeps a record of it. The blue and pink hands show what the record would say in the two cases. With three spins, the green curve comes back again and again. With twenty, it drops, and stays down for as long as the picture runs.
+
+The fourth demo puts numbers on it. For a dust grain in air, the green bar is unimaginably short. For a large molecule in a good vacuum, it is much longer, and molecules like that have been seen to interfere.
+
+This is called decoherence. It explains why the interference disappears. It does not say why you find one result and not the other. People who agree on every number here still disagree about that.

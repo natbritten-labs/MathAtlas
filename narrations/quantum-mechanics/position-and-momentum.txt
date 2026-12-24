@@ -1,0 +1,9 @@
+Ask a wave function where the particle is, and it gives you a spread of places. Ask it about momentum, and it gives you another spread, because momentum depends on wavelength, and a wave can be built from many wavelengths at once. These two answers are tied together.
+
+In the first demo, one picture shows the wave over position, coloured by its phase. The other, in green, shows the chance of each momentum. Make the wave narrower, and the momentum curve gets wider. Make it wider, and the momentum curve closes up. The white bars mark one spread to either side of the average. Multiply the two spreads, and the answer never falls below a fixed amount, half of h bar. The bell curve reaches that limit exactly. Every other shape sits above it. Try bending the phase: the places do not change, but the spread of momentum grows.
+
+This is Heisenberg's uncertainty principle, from 1927. It is not about clumsy instruments. Nobody has to disturb anything. A state that is narrow in both position and momentum does not exist.
+
+In the second demo, a wave meets a gap in a wall. What comes through is as narrow as the gap, so it must contain a wide range of sideways momentum, and it fans out. Close the gap further, and the beam opens wider. The dashed white lines mark the first direction in which the wave cancels.
+
+The third demo uses the same idea to explain why atoms have a size. Squeeze an electron's cloud around a proton. The amber curve, the electric attraction, pulls it in. The blue curve, the energy of motion, climbs even faster as the cloud shrinks, because a smaller cloud holds larger momenta. Their sum, the lime curve, has a lowest point. For hydrogen it lies at about a twentieth of a nanometre. That is the size of the atom. It does not collapse, because there is no cheaper state to fall into.

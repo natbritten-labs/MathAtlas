@@ -1,0 +1,9 @@
+In 1911 Ernest Rutherford showed that an atom is a tiny, heavy nucleus with electrons somewhere around it. By the best physics of the day, such a thing could not last.
+
+The first demo shows why. An electron going round a proton is changing direction all the time, and a charge that changes direction gives out light. The energy for that light has to come from the orbit. So slide along the fall and watch the orange path wind inwards towards the rose proton. From the normal size of a hydrogen atom, the whole collapse takes about sixteen trillionths of a second. On the way down the electron would give out light of every colour in turn.
+
+Real atoms do nothing of the kind. In the second demo, put hydrogen in the lamp. The light is a few thin, sharp lines, and each element has its own set. Turn on the dashed marks to see Johann Balmer's rule, which fits the hydrogen lines with a single number. In 1913 Niels Bohr explained that number by allowing only certain orbits. It worked, and he could not say why only those orbits were allowed.
+
+The third demo goes back to where the trouble began, with a glowing oven. Classical physics gives every vibration the same share of heat. That is the orange level. It sounds fair, but there is no limit to how fast light can vibrate, so the oven would hold endless energy. In December 1900 Max Planck found a way out. A vibration of a given frequency can take up energy only in whole lumps, and the lumps are bigger for faster vibrations. Watch the green dots, the running averages. Slow vibrations take nearly their full share. Fast ones stay almost still, because heat rarely supplies a lump that large. Raise the temperature and more of them join in.
+
+A collapse that does not happen, colours that do not smear, and heat that does not spread. All three point to the same thing. In an atom, energy changes by definite steps.
