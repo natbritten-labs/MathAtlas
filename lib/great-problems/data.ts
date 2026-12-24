@@ -386,7 +386,7 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     status: 'open',
     verdict: 'Still open',
     detail:
-      'It has been checked by computer for every even number up to 4×10^18. Harald Helfgott’s 2013 proof that every odd number above five is a sum of three primes was corrected and expanded over the years, and has been formally verified. A December 2026 preprint claims that every even number from four up is a prime plus a number with at most two prime factors.',
+      'It has been checked by computer for every even number up to 4×10^18. Harald Helfgott’s 2013 proof that every odd number above five is a sum of three primes was corrected and expanded over the years, and has been checked in Lean, taking two large computations as given. Two preprints of December 2026 claim that every even number from four up is a prime plus a number with at most two prime factors.',
     parts: [
       { label: 'Odd numbers as sums of three primes', status: 'proved' },
       { label: 'Even numbers as a prime plus at most two primes multiplied', status: 'claimed' },
@@ -395,11 +395,12 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     posed: { year: 1742, note: 'Christian Goldbach, in a letter to Leonhard Euler, 1742' },
     lastChange: { date: '2026-12-01', what: 'Preprint on a nearby statement; the conjecture itself is unchanged' },
     lastChecked: '2026-12-24',
-    read: { moduleId: 'goldbach-conjecture' },
+    read: { moduleId: 'goldbach-conjecture', slug: 'where-it-stands' },
     sources: [
       { label: 'Oliveira e Silva, computer verification', url: 'https://sweet.ua.pt/tos/goldbach.html' },
       { label: 'Helfgott, three primes', url: 'https://arxiv.org/abs/1312.7748' },
       { label: 'Li and Shen, a prime plus at most two primes multiplied', url: 'https://arxiv.org/abs/2612.02559' },
+      { label: 'The “Our Goldbach” project, the same claim', url: 'https://arxiv.org/abs/2612.38135' },
       {
         label: 'Quanta Magazine on the formal check of Helfgott’s proof',
         url: 'https://www.quantamagazine.org/updates/transformation/ais-ability-to-autoformalize-proofs-is-changing-math/',
