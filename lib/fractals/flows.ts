@@ -153,3 +153,43 @@ export function peaks(f: Field, start: Vec3, count: number, h = 0.005, settle = 
   }
   return out;
 }
+
+/** `n` points of an orbit, x, y, z in turn, after `settle` steps thrown away. Shorter if the orbit runs away. */
+export function trajectory(f: Field, start: Vec3, h: number, n: number, settle = 0): Float32Array {
+  let p = start;
+  for (let k = 0; k < settle; k++) p = rk4(f, p, h);
+  const out = new Float32Array(3 * n);
+  for (let k = 0; k < n; k++) {
+    if (!(Math.hypot(...p) < 1e6)) return out.slice(0, 3 * k);
+    out.set(p, 3 * k);
+    p = rk4(f, p, h);
+  }
+  return out;
+}
+
+/** The two Lyapunov exponents, per step, of a map of the plane. Null if the orbit runs away. */
+export function planeExponents(map: (x: number, y: number) => readonly [number, number], start: readonly [number, number] = [0.1, 0.1], steps = 20000): [number, number] | null {
+  let [x, y] = start;
+  let [ux, uy, vx, vy] = [1, 0, 0, 1];
+  let [s, t] = [0, 0];
+  for (let k = -500; k < steps; k++) {
+    const h = 1e-6;
+    const [a, b] = [map(x + h, y), map(x - h, y)];
+    const [c, d] = [map(x, y + h), map(x, y - h)];
+    const J = [(a[0] - b[0]) / (2 * h), (c[0] - d[0]) / (2 * h), (a[1] - b[1]) / (2 * h), (c[1] - d[1]) / (2 * h)];
+    [ux, uy, vx, vy] = [J[0] * ux + J[1] * uy, J[2] * ux + J[3] * uy, J[0] * vx + J[1] * vy, J[2] * vx + J[3] * vy];
+    const p = Math.hypot(ux, uy);
+    [ux, uy] = [ux / p, uy / p];
+    const dot = ux * vx + uy * vy;
+    [vx, vy] = [vx - dot * ux, vy - dot * uy];
+    const q = Math.hypot(vx, vy);
+    [vx, vy] = [vx / q, vy / q];
+    if (k >= 0) {
+      s += Math.log(p);
+      t += Math.log(q);
+    }
+    [x, y] = map(x, y);
+    if (!(Math.hypot(x, y) < 1e6)) return null;
+  }
+  return Number.isFinite(s + t) ? [s / steps, t / steps] : null;
+}
