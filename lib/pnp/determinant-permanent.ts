@@ -42,7 +42,7 @@ export function frac(p: bigint | number, q: bigint | number = B1): Frac {
   return { p: a / g, q: b / g };
 }
 
-export const ZERO = frac(0);
+const ZERO = frac(0);
 const ONE = frac(1);
 
 const add = (a: Frac, b: Frac) => frac(a.p * b.q + b.p * a.q, a.q * b.q);

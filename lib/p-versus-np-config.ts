@@ -121,7 +121,7 @@ export const PNP_PAGES: PvsNPPageInfo[] = [
     shortTitle: 'If P = NP',
     description:
       'Suppose it were true. Finding a proof would be as easy as checking one, and every optimisation problem would yield. Or would it — at n to the hundredth power?',
-    demoCount: 3,
+    demoCount: 4,
   },
   {
     slug: 'the-state-of-play',
