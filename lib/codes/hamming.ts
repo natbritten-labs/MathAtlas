@@ -46,3 +46,24 @@ export const secDedEncode = (data: readonly number[]): number[] => {
   const inner = encodeByPosition(data);
   return [...inner, inner.reduce((a, b) => a ^ b, 0)];
 };
+
+/** Every way to flip three bits of a SECDED word with n bits: how many are misrepaired as a single flip, and how many are reported. */
+export function tripleFates(n: number): { misrepaired: number; reported: number } {
+  let misrepaired = 0;
+  let reported = 0;
+  // The overall parity bit has address 0; the other n − 1 places have addresses 1 … n − 1.
+  for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) for (let c = b + 1; c < n; c++) {
+    if ((a ^ b ^ c) < n) misrepaired++;
+    else reported++;
+  }
+  return { misrepaired, reported };
+}
+
+/** What each circle check says after one flip, when item i of a word sits in the circles given by the bits of regions[i]. */
+export function lookAlikes(regions: readonly number[]): { silent: number[]; clashes: [number, number][] } {
+  const clashes: [number, number][] = [];
+  regions.forEach((r, i) => {
+    for (let j = i + 1; j < regions.length; j++) if (r !== 0 && regions[j] === r) clashes.push([i, j]);
+  });
+  return { silent: regions.flatMap((r, i) => (r === 0 ? [i] : [])), clashes };
+}
