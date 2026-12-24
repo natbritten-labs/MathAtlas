@@ -1,4 +1,4 @@
-A chess program looks ahead. A poker player cannot, because the cards that matter are face down. So how did computers learn to play better than almost everybody? They learned from regret.
+A chess program looks ahead. In poker that alone is not enough, because the cards that matter are face down. So how did computers learn to play better than almost everybody? They learned from regret.
 
 The idea is simple enough for rock, paper, scissors. After every round, ask what each move would have earned you, and add up the differences. Then play each move in proportion to how much you regret not having played it. In the first demo the thin lines swing wildly, but the thick lines, which are averages, settle towards a third each.
 

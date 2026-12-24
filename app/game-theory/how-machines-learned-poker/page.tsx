@@ -18,7 +18,7 @@ export default function HowMachinesLearnedPokerPage() {
   return (
     <GameTheoryPageLayout slug="how-machines-learned-poker">
       <Opening title="How Machines Learned Poker">
-        Chess programs look ahead. A poker program cannot, because it does not know which cards it is looking ahead from. The breakthrough was a different kind of learning. Play yourself again and again, keep a note of what you wish you had done, and lean towards it next time.
+        Chess programs look ahead. In poker that alone is not enough, because a program does not know which cards it is looking ahead from. The breakthrough was a different kind of learning. Play yourself again and again, keep a note of what you wish you had done, and lean towards it next time.
       </Opening>
 
       <Part

@@ -52,7 +52,7 @@ export default function SharingAResourcePage() {
         minHeight={1000}
       >
         <Prose>
-          There are stories of cities where traffic improved after a road was closed, such as Seoul and Stuttgart. Few were measured carefully enough to rule out other causes, and Gregory Valiant and Tim Roughgarden have pointed out how little is known about how common the paradox is on real roads. The effect itself is easy to show in models and with networks of springs or pipes.
+          There are stories of cities where traffic improved after a road was closed, such as Seoul and Stuttgart. Few were measured carefully enough to rule out other causes. Gregory Valiant and Tim Roughgarden proved in 2010 that the paradox is likely in large networks built at random, but how common it is on real roads is much less clear. The effect itself is easy to show in models and with networks of springs or pipes.
         </Prose>
       </Part>
 

@@ -6,4 +6,4 @@ Now change the rules. Perhaps you may take only one, three or four counters. Or 
 
 Roland Sprague and Patrick Grundy, working separately in the nineteen thirties, saw what these numbers mean. A game with number three behaves exactly like a Nim heap of three. So in the last demo you can put quite different games on the same table, and move in whichever you like. Read off their numbers, combine them as in Nim, and leave zero. You never need to study the games together.
 
-That is the surprise of this subject. There are endless rules for taking turns, but as long as both players have the same moves, they are all Nim in disguise.
+That is the surprise here. There are endless rules for taking turns, but as long as both players have the same moves, they are all Nim in disguise.
