@@ -119,8 +119,8 @@ Write a script for every lesson, as described in [Narration](#narration). The re
 Choose the status by the evidence, not by how convincing a claim looks:
 
 - `proved` or `disproved`: refereed, or otherwise accepted by mathematicians.
-- `lean`: a Lean proof that someone other than its authors has re-checked, but that hasn't been refereed. Cite the check.
-- `claimed`: a released proof with no outside check of all of it.
+- `lean`: a Lean proof that hasn't been refereed, but that an identified person or group with no part in the work has re-run, comparing the formal statement with the claim. Name the checker in `detail` and cite the check. Anonymous checks don't count.
+- `claimed`: a released proof with no such check, even if it comes with Lean files.
 - `open`: everything else. If only part of a problem is settled, leave it open and use `parts` for the rest.
 
 Link primary sources (the paper, the Lean files, the outside check), and look again at the module's own status lesson, so that the two agree. If you re-read an entry and nothing has changed, update only `lastChecked`.

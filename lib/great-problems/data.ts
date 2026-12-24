@@ -140,7 +140,7 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     status: 'lean',
     verdict: 'Yes with a smooth force, according to a Lean proof; without one, only claimed',
     detail:
-      'The prize goes for proving any one of four statements: A and B say that a flow left alone stays smooth, C and D that a flow under a smooth force can break down. OpenAI’s Lean proof is of C and D, and outsiders have rebuilt it. A preprint finds that OpenAI’s written argument differs from the Lean one at a step. Alpöge and Buckmaster claim breakdown with no force, but part of their computation hasn’t been released.',
+      'The prize goes for proving any one of four statements: A and B say that a flow left alone stays smooth, C and D that a flow under a smooth force can break down. OpenAI’s Lean proof is of C and D. Deep Bhattacharjee, an outside researcher, rebuilt it and matched its statements to Google DeepMind’s version of the problem. A preprint finds that OpenAI’s written argument differs from the Lean one in places. Alpöge and Buckmaster claim breakdown with no force, but part of their computation hasn’t been released.',
     parts: [
       { label: 'Flow stays smooth in two dimensions', status: 'proved' },
       { label: 'Breakdown with a smooth force (C and D)', status: 'lean' },
@@ -170,14 +170,14 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     status: 'open',
     verdict: 'Still open',
     detail:
-      'Two nearby results made news in 2026, both from OpenAI and Anthropic with Lean proofs. One says that a standard hard problem, 3-SAT, can be solved faster than the exponential time hypothesis allows, though still far too slowly to count as “quick”. The other separates VP from VNP, an algebraic cousin of P versus NP. Neither settles this question.',
+      'Two nearby results made news in 2026, both from OpenAI and Anthropic with Lean proofs. One says that a standard hard problem, 3-SAT, can be solved faster than the exponential time hypothesis allows, though still far too slowly to count as “quick”; an outside reader, Totó Busnello, has re-run both proofs. The other says that VP and VNP, algebraic cousins of P and NP, are different. None of this is refereed yet, and it doesn’t settle this question.',
     posed: { year: 1971, note: 'Stephen Cook, 1971' },
     lastChange: { date: '2026-11-23', what: 'Proofs that VP and VNP differ released; P versus NP itself is unchanged' },
     lastChecked: '2026-12-24',
     clay: 'Unsolved.',
     read: { moduleId: 'p-versus-np', slug: 'the-state-of-play' },
     sources: [
-      { label: 'Community review of the 3-SAT proofs', url: 'https://ethdiscussion.blog/' },
+      { label: 'Outside re-runs of the 3-SAT proofs', url: 'https://ethdiscussion.blog/2026/10/30/lean-replications/' },
       { label: 'Anthropic, papers and Lean files', url: 'https://github.com/anthropics/formal-math' },
       OPENAI_HISTORY,
       { label: 'Clay Mathematics Institute, problem page', url: 'https://www.claymath.org/millennium/p-vs-np/' },
@@ -191,7 +191,7 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     status: 'open',
     verdict: 'Open in general',
     detail:
-      'Eyal Markman’s preprint proves it for abelian varieties of dimension four. OpenAI has a Lean proof for abelian varieties with complex multiplication, but we haven’t found an outside check of it. In October 2026 OpenAI withdrew a separate claim about products of K3 surfaces.',
+      'Eyal Markman’s preprint proves it for abelian varieties of dimension four. OpenAI has a Lean proof for abelian varieties with complex multiplication. We haven’t found an outside re-run of it, but Pol van Hoften and Jack Sempliner have since written their own proof, following OpenAI’s. In October 2026 OpenAI withdrew a separate claim about products of K3 surfaces.',
     parts: [
       { label: 'Dimension at most three', status: 'proved' },
       { label: 'Abelian varieties with complex multiplication', status: 'claimed' },
@@ -204,6 +204,7 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     read: { moduleId: 'hodge-conjecture', slug: 'where-it-stands' },
     sources: [
       { label: 'Markman, abelian fourfolds', url: 'https://arxiv.org/abs/2502.03415' },
+      { label: 'van Hoften and Sempliner, complex multiplication', url: 'https://hexagonmath.org/2610.00259v2' },
       { label: 'Floccari and Fu, generalized Kummer varieties', url: 'https://arxiv.org/abs/2610.31740' },
       OPENAI_HISTORY,
       { label: 'Clay Mathematics Institute, problem page', url: 'https://www.claymath.org/millennium/hodge-conjecture/' },
@@ -357,7 +358,7 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     status: 'open',
     verdict: 'Still open',
     detail:
-      'Yitang Zhang proved in 2013 that some gap between primes occurs infinitely often, and by 2014 the gap was down to 246 or less. Since August 2026 a run of manuscripts, many of them written with AI, has claimed smaller gaps, below 170 by mid-December. We haven’t found a full outside check of any of them, and none reaches two.',
+      'Yitang Zhang proved in 2013 that some gap between primes occurs infinitely often, and by 2014 the gap was down to 246 or less. Since August 2026 a run of manuscripts, many of them written with AI, has claimed smaller gaps, down to 156 by 15 December. We haven’t found a full outside check of any of them, and none reaches two.',
     parts: [
       { label: 'Infinitely many gaps of at most 246', status: 'proved' },
       { label: 'Smaller gaps, in several 2026 manuscripts', status: 'claimed' },
@@ -370,6 +371,7 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     sources: [
       { label: 'Polymath, the bound 246', url: 'https://arxiv.org/abs/1407.4897' },
       { label: 'Stadlmann, the first claim below 246', url: 'https://arxiv.org/abs/2608.31126' },
+      { label: 'Jihao Liu, the claim of 156', url: 'https://jihaoliu.org/abs/2612.0029/' },
       { label: 'MathWorld, running list of the claims', url: 'https://mathworld.wolfram.com/BoundedGapsBetweenPrimes.html' },
       { label: 'Zhang, Annals of Mathematics, 2014', url: 'https://doi.org/10.4007/annals.2014.179.3.7' },
     ],
@@ -410,14 +412,20 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     status: 'open',
     verdict: 'Still open',
     detail:
-      'Every starting number below 2^71 has been checked. Terence Tao proved in 2019 that almost all starting numbers, in a precise sense, reach values almost as low as you like. Two manuscripts from autumn 2026 claim that a positive share of all numbers reach 1. A Lean “disproof” from July 2026 was invalid: it relied on a bug in Lean, since fixed.',
+      'Every starting number below 2^71 has been checked. Terence Tao proved in 2019 that almost all starting numbers, in a precise sense, reach values almost as low as you like. In 2026 Lech Mazur claimed that a fixed share of all numbers reach 1. Kenny Lau of Axiom Math and then Rahil Banthia gave Lean proofs with explicit, extremely small shares, and the Palomar registry has re-run both. A Lean “disproof” from July 2026 was invalid: it relied on a bug in Lean, since fixed.',
+    parts: [
+      { label: 'A fixed, extremely small share of numbers reach 1', status: 'lean' },
+      { label: 'Every number reaches 1', status: 'open' },
+    ],
     posed: { year: 1937, note: 'Lothar Collatz, 1937' },
-    lastChange: { date: '2026-10-14', what: 'Explicit share of numbers that reach 1 claimed; the conjecture itself is unchanged' },
+    lastChange: { date: '2026-12-11', what: 'Larger share of numbers that reach 1 registered; the conjecture itself is unchanged' },
     lastChecked: '2026-12-24',
     read: { moduleId: 'collatz-conjecture', slug: 'where-it-stands' },
     sources: [
       { label: 'Tao, almost all orbits', url: 'https://arxiv.org/abs/1909.03562' },
-      { label: 'Axiom Math, the positive share claim, after Lech Mazur', url: 'https://github.com/AxiomMath/CollatzPositiveDensity' },
+      { label: 'Lau, an explicit share, after Mazur', url: 'https://hexagonmath.org/2610.00249v2' },
+      { label: 'Palomar registry, check of Lau’s proof', url: 'https://palomar-registry.org/entry?id=PALOMAR-2026-10-15-000013&version=1' },
+      { label: 'Palomar registry, check of Banthia’s proof', url: 'https://palomar-registry.org/entry?id=PALOMAR-2026-12-11-000043&version=1' },
       { label: 'Barina, computer verification, 2025', url: 'https://doi.org/10.1007/s11227-025-07337-0' },
     ],
   },
@@ -429,7 +437,7 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     status: 'lean',
     verdict: 'Yes in two and three dimensions; a Lean proof covers the rest',
     detail:
-      'Roy Davies proved it in the plane in 1971. Hong Wang and Joshua Zahl’s proof in three dimensions, from February 2025, is widely accepted. OpenAI’s Lean proof covers every dimension. It has been re-run by MathVet, a one-person project independent of the AI companies.',
+      'Roy Davies proved it in the plane in 1971. Hong Wang and Joshua Zahl’s proof in three dimensions, from February 2025, is widely accepted. OpenAI’s Lean proof covers every dimension. MathVet, an independent reviewer, has re-run it and judged that it proves what is claimed.',
     parts: [
       { label: 'Dimensions two and three', status: 'proved' },
       { label: 'Dimension four and up', status: 'lean' },
@@ -514,7 +522,7 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     status: 'open',
     verdict: 'Not settled: six or seven, if a Lean proof holds up',
     detail:
-      'Seven colours are enough, and Aubrey de Grey showed in 2018 that four are not. OpenAI’s Lean proof says that five are not enough either. It has been re-run by MathVet, a one-person project independent of the AI companies.',
+      'Seven colours are enough, and Aubrey de Grey showed in 2018 that four are not. OpenAI’s Lean proof says that five are not enough either. MathVet, an independent reviewer, has re-run it and judged that it proves what is claimed.',
     parts: [
       { label: 'Seven colours are enough', status: 'proved' },
       { label: 'Four colours are not enough', status: 'proved' },
@@ -555,7 +563,7 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     status: 'lean',
     verdict: 'Yes, according to a Lean proof',
     detail:
-      'The proof is OpenAI’s, and Andrew Sutherland has re-checked it. One consequence is that no polynomial equation with whole-number coefficients links e and π, so e + π and eπ are both irrational.',
+      'The proof is OpenAI’s, and Andrew Sutherland has re-checked it. If it holds up, no polynomial equation with whole-number coefficients links e and π, so e + π and eπ are both irrational.',
     posed: { year: 1966, note: 'Stephen Schanuel; published by Serge Lang in 1966' },
     settled: 2026,
     lastChange: { date: '2026-12-12', what: 'Lean proof released' },
@@ -571,7 +579,7 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     status: 'lean',
     verdict: 'Yes, according to a Lean proof',
     detail:
-      'It follows that the best known approximation methods for several standard problems, such as splitting a network in two, can’t be improved unless P = NP. The proof is OpenAI’s. It has been re-run by MathVet, a one-person project independent of the AI companies.',
+      'If so, the best known approximation methods for several standard problems, such as splitting a network in two, can’t be improved unless P = NP. The proof is OpenAI’s. MathVet, an independent reviewer, has re-run it and judged that it proves what is claimed.',
     posed: { year: 2002, note: 'Subhash Khot, 2002' },
     settled: 2026,
     lastChange: { date: '2026-10-06', what: 'Lean proof released' },
@@ -645,6 +653,12 @@ export const TIMELINE: readonly TimelineEvent[] = [
     source: SUTHERLAND_ALPOGE,
   },
   {
+    date: '2026-12-11',
+    problems: ['collatz-conjecture'],
+    text: 'The Palomar registry accepts Rahil Banthia’s Lean proof that a larger, still extremely small, share of numbers reach 1 under the Collatz rule.',
+    source: { label: 'Registry entry', url: 'https://palomar-registry.org/entry?id=PALOMAR-2026-12-11-000043&version=1' },
+  },
+  {
     date: '2026-12-07',
     problems: ['smooth-poincare-dimension-four'],
     text: 'A second Lean proof that exotic four-dimensional spheres exist is posted. It shares no code with the first.',
@@ -710,7 +724,7 @@ export const TIMELINE: readonly TimelineEvent[] = [
   {
     date: '2026-10-14',
     problems: ['collatz-conjecture'],
-    text: 'Axiom Math claims an explicit share of all numbers that reach 1 under the Collatz rule, building on a September manuscript by Lech Mazur.',
+    text: 'Kenny Lau of Axiom Math posts a Lean proof that an explicit share of all numbers reach 1 under the Collatz rule, building on a September manuscript by Lech Mazur.',
     source: { label: 'Lean files', url: 'https://github.com/AxiomMath/CollatzPositiveDensity' },
   },
   {
@@ -737,7 +751,7 @@ export const TIMELINE: readonly TimelineEvent[] = [
   {
     date: '2026-08-31',
     problems: ['twin-primes'],
-    text: 'Julia Stadlmann posts a preprint lowering the known gap between primes from 246 to 240. Others soon claim smaller figures, below 170 by mid-December.',
+    text: 'Julia Stadlmann posts a preprint lowering the known gap between primes from 246 to 240. Others soon claim smaller figures, down to 156 by 15 December.',
     source: { label: 'Preprint', url: 'https://arxiv.org/abs/2608.31126' },
   },
   {
