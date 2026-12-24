@@ -61,9 +61,11 @@ export function RecordHolders() {
         <DemoCallout>
           {i === EVEN_RECORDS.length - 1
             ? 'This is the hardest even number up to 4 × 10^18. Every prime below 9781 fails for it, and there are 1,205 of those.'
-            : `${whole(big)} is the first even number that no prime below ${whole(p)} can split. ${L > 12 ? `Even so, ${whole(p)} is tiny beside a number with ${n.length} digits.` : 'Records come quickly among small numbers and then get rarer.'}`}
+            : i === 0
+              ? 'The list starts at 4 = 2 + 2, the only even number that needs the prime 2.'
+              : `${whole(big)} is the first even number that no prime below ${whole(p)} can split. ${L > 12 ? `Even so, ${whole(p)} is tiny beside a number with ${n.length} digits.` : 'Records come quickly among small numbers and then get rarer.'}`}
         </DemoCallout>
-        <DemoNote>Records: OEIS <a className="underline" href="https://oeis.org/A025018">A025018</a> and <a className="underline" href="https://oeis.org/A025019">A025019</a> (CC BY-SA 4.0), and Oliveira e Silva, Herzog and Pardi (2014).</DemoNote>
+        <DemoNote>Records: OEIS <a className="underline" href="https://oeis.org/A025018">A025018</a> and <a className="underline" href="https://oeis.org/A025019">A025019</a>, and Oliveira e Silva, Herzog and Pardi (2014). OEIS data © The OEIS Foundation, CC BY-SA 4.0.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

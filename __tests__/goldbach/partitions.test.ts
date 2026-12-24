@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { isProbablePrime } from '@/lib/abc/factor';
 import { orderedByConvolution, pairsOf, partRecords, primeTable, smallestPart, waysByConvolution, waysDirect, waysOf } from '@/lib/goldbach/partitions';
-import { EVEN_RECORDS, LEMOINE_RECORDS } from '@/lib/goldbach/records';
+import { EVEN_RECORDS } from '@/lib/goldbach/records';
 import { PROVEN_LIMIT, parseEven, parseWhole, splitLarge, splitWindow } from '@/lib/goldbach/window';
 
 // OEIS A045917: unordered ways to write 2n, n = 1, 2, 3, …
@@ -44,16 +44,6 @@ describe('records', () => {
 
   it('every published record splits as stated, and no smaller prime works', () => {
     for (const [n, p] of EVEN_RECORDS) expect(splitLarge(BigInt(n)).p, n).toBe(p);
-  });
-
-  it('every Lemoine record works, with no smaller p', () => {
-    for (const [n, p] of LEMOINE_RECORDS) {
-      const N = BigInt(n);
-      const ok = (k: number) => isProbablePrime((N - BigInt(k)) / BigInt(2));
-      expect(ok(p), n).toBe(true);
-      const table = primeTable(p);
-      for (let k = 3; k < p; k += 2) if (table[k] && Number(N) > 2 * k) expect(ok(k) && (N - BigInt(k)) % BigInt(2) === BigInt(0), `${n} ${k}`).toBe(false);
-    }
   });
 });
 

@@ -1,5 +1,5 @@
 /**
- * Record holders among even and odd numbers, from published searches.
+ * Record holders among even numbers, from published searches.
  *
  * EVEN_RECORDS: even numbers whose smallest Goldbach prime beats that of every smaller even number.
  * OEIS A025018 and A025019 (contributed by T. Oliveira e Silva and others; retrieved 24 December 2026;
@@ -7,10 +7,7 @@
  * and Pardi, “Empirical verification of the even Goldbach conjecture and computation of prime gaps up
  * to 4·10¹⁸”, Mathematics of Computation 83 (2014), 2033–2060. The list is complete up to 4 × 10¹⁸.
  *
- * LEMOINE_RECORDS: odd numbers n = p + 2q whose smallest possible p is a record. OEIS A194828 and
- * A194829, retrieved the same day under the same licence.
- *
- * The tests recompute the records below ten million and check that every listed pair works and that
+ * The tests recompute the records below four million and check that every listed pair works and that
  * no smaller prime does.
  */
 export type RecordRow = readonly [n: string, p: number];
@@ -34,22 +31,6 @@ export const EVEN_RECORDS: readonly RecordRow[] = [
   ['31284177910528922', 7753], ['121005022304007026', 8443], ['255329126688555994', 8501], ['258549426916149682', 8933],
   ['555274351556750822', 8941], ['887123803077837868', 9161], ['906030579562279642', 9341], ['2795935116574469638', 9629],
   ['3325581707333960528', 9781],
-];
-
-export const LEMOINE_RECORDS: readonly RecordRow[] = [
-  ['7', 3], ['11', 5], ['21', 7], ['23', 13],
-  ['55', 17], ['83', 37], ['167', 61], ['611', 73],
-  ['887', 109], ['1487', 181], ['1571', 277], ['10771', 317],
-  ['12227', 349], ['13523', 397], ['16321', 419], ['44881', 503],
-  ['54863', 577], ['57887', 601], ['93167', 709], ['189947', 829],
-  ['404939', 877], ['442307', 1129], ['1746551', 1237], ['3383593', 1367],
-  ['3544391', 1429], ['5056787', 1669], ['6811307', 1993], ['25619213', 2467],
-  ['87170987', 2833], ['404940757', 2879], ['526805663', 3001], ['707095391', 3037],
-  ['1009465507', 3329], ['1048720723', 3821], ['5315914139', 4861], ['25354866961', 5003],
-  ['64190408687', 5281], ['65399862023', 5821], ['220607894851', 5897], ['248391483203', 6301],
-  ['304929017803', 6329], ['332468180567', 6421], ['470243683103', 7129], ['1683745467851', 7309],
-  ['2504885389271', 7873], ['2695682504171', 8017], ['5947609572643', 8597], ['8567125268699', 8821],
-  ['12279230664247', 8969], ['14480831322263', 9157],
 ];
 
 /** Every even number from 4 to this one has been checked. */

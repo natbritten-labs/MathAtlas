@@ -71,4 +71,4 @@ The site uses [Vercel Web Analytics](https://vercel.com/docs/analytics/privacy-p
 
 ## License
 
-Code: [MIT](LICENSE). Narration scripts and audio: [CC BY-NC 4.0](LICENSE-CONTENT). The knot tables in `lib/knots/data/` are KnotInfo's data (C. Livingston and A. H. Moore, *KnotInfo: Table of Knot Invariants*, knotinfo.org); cite KnotInfo if you reuse them.
+Code: [MIT](LICENSE). Narration scripts and audio: [CC BY-NC 4.0](LICENSE-CONTENT). The knot tables in `lib/knots/data/` are KnotInfo's data (C. Livingston and A. H. Moore, *KnotInfo: Table of Knot Invariants*, knotinfo.org); cite KnotInfo if you reuse them. The record table in `lib/goldbach/records.ts` comes from the [OEIS](https://oeis.org) (sequences A025018 and A025019), licensed under CC BY-SA 4.0.
