@@ -1,7 +1,7 @@
 /**
- * Where the Collatz conjecture stands, as of 13 December 2026: a dated status board.
+ * Where the Collatz conjecture stands, as of 24 December 2026: a dated status board.
  *
- * Sources, checked 13 December 2026: J. C. Lagarias, "The 3x + 1 problem and its generalizations",
+ * Sources, checked 13 December 2026, and for the positive-proportion result 24 December 2026: J. C. Lagarias, "The 3x + 1 problem and its generalizations",
  * Amer. Math. Monthly 92 (1985) 3–23, and "The 3x + 1 problem: an overview" (in The Ultimate
  * Challenge: The 3x + 1 Problem, AMS 2010; arXiv:2111.02635); T. Tao, Forum Math. Pi 10 (2022) e12
  * (arXiv:1909.03562, whose introduction states the Allouche, Korec and Krasikov–Lagarias results);
@@ -9,18 +9,20 @@
  * article 23.3.5; the bbchallenge wiki and arXiv:2509.12337; K. Lau, "Explicit positive lower density for the
  * Collatz Conjecture", Hexagon (hexagonmath.org) 2610.00249 (v1 14 October 2026), and its Lean formalisation
  * at github.com/AxiomMath/CollatzPositiveDensity; L. de Moura, "Postmortem for kernel soundness bug #14576"
- * (1 August 2026). Each card carries its own date because statuses age.
+ * (1 August 2026); the Palomar registry, which re-checks submitted Lean proofs (palomar-registry.org, entries
+ * PALOMAR-2026-10-15-000013 and PALOMAR-2026-12-11-000043), cited by google-deepmind/formal-conjectures. Each card carries its own date because statuses age.
  */
 
-export const AS_OF = '2026-12-13';
+export const AS_OF = '2026-12-24';
 
-export type Status = 'proved' | 'checked' | 'open' | 'claim' | 'invalid';
+/** 'lean': a Lean proof that someone outside its authors has re-run, not yet refereed. */
+export type Status = 'proved' | 'lean' | 'checked' | 'open' | 'invalid';
 
 export const STATUS_LABELS: Record<Status, string> = {
   proved: 'Proved',
+  lean: 'Lean proof, not yet refereed',
   checked: 'Checked by computer',
   open: 'Open',
-  claim: 'Unrefereed claim',
   invalid: 'Shown invalid',
 };
 
@@ -203,12 +205,12 @@ export const STATUS_CARDS: readonly StatusCard[] = [
   {
     id: 'positive-density',
     title: 'A positive proportion reach 1 in logarithmic time',
-    status: 'claim',
+    status: 'lean',
     topic: 'almost-all',
     date: '2026-10-14',
-    source: 'K. Lau (Axiom Math), “Explicit positive lower density for the Collatz Conjecture”, Hexagon (hexagonmath.org, an unrefereed repository) 2610.00249 (v1 14 October 2026, v2 21 October); L. Mazur, manuscript of 6 September 2026 (proofatlas.ai); Lean code at github.com/AxiomMath/CollatzPositiveDensity',
+    source: 'K. Lau (Axiom Math), “Explicit positive lower density for the Collatz Conjecture”, Hexagon (hexagonmath.org, an unrefereed repository) 2610.00249 (v1 14 October 2026, v2 21 October); L. Mazur, manuscript of 6 September 2026 (proofatlas.ai); Lean code at github.com/AxiomMath/CollatzPositiveDensity, re-checked by the Palomar registry (PALOMAR-2026-10-15-000013); R. Banthia, PALOMAR-2026-12-11-000043',
     summary:
-      'Claims, with a Lean formalisation produced by Axiom’s AxiomProver system, that a fixed (astronomically small: at least 1/2^(2^(2^163))) proportion of starts reach 1 within about 10.46 ln n steps, making explicit the constants of Lech Mazur’s manuscript of September 2026. Unrefereed, and it does not prove the conjecture.',
+      'A fixed proportion of starts, at least 1/2^(2^(2^163)), reach 1 within about 10.46 ln n steps. It makes explicit the constants of Lech Mazur’s manuscript of September 2026, and Rahil Banthia raised the proportion to 1/2^(2^(2^116)) in December. Both have Lean proofs re-checked by an independent registry. The papers are unrefereed, and none of this proves the conjecture.',
   },
 ];
 

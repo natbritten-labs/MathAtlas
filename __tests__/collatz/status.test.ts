@@ -26,14 +26,14 @@ describe('the status board', () => {
     }
   });
 
-  it('records the conjecture as open, the 2⁷¹ check, Tao’s theorem, and claims as unrefereed', () => {
+  it('records the conjecture as open, the 2⁷¹ check, Tao’s theorem, and the positive proportion as an unrefereed Lean proof', () => {
     expect(STATUS_CARDS.find((c) => c.id === 'conjecture')!.status).toBe('open');
     expect(STATUS_CARDS.find((c) => c.id === 'verification')!.source).toContain('81 (2025) art. 810');
     expect(STATUS_CARDS.find((c) => c.id === 'tao')!.source).toContain('1909.03562');
-    for (const c of STATUS_CARDS.filter((c) => c.status === 'claim')) {
-      expect(c.summary).toMatch(/Unrefereed/);
-      expect(c.date.startsWith('2026')).toBe(true);
-    }
+    const lean = STATUS_CARDS.filter((c) => c.status === 'lean');
+    expect(lean.map((c) => c.id)).toEqual(['positive-density']);
+    expect(lean[0].summary).toMatch(/unrefereed/);
+    expect(lean[0].source).toContain('PALOMAR-2026-10-15-000013');
   });
 
   it('filters and sorts newest first; formats dates', () => {
