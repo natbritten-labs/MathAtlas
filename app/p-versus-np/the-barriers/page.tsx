@@ -150,7 +150,10 @@ export default function TheBarriersPage() {
           <p>
             Geometric complexity theory, begun by Ketan Mulmuley and Milind Sohoni in 2001, recasts lower bounds as
             questions in algebraic geometry and representation theory, in the hope of avoiding the barriers. It has
-            produced deep mathematics and no separation of complexity classes so far. Ryan Williams’s 2011 theorem
+            produced deep mathematics but no separation of complexity classes. Its first target, showing that the
+            permanent is harder than the determinant for circuits that add and multiply, has Lean proofs of November 2026 by other
+            means (VP ≠ VNP; re-checked independently, not yet refereed). That result is about
+            arithmetic circuits, where these three barriers do not apply as stated, and it leaves P versus NP open. Ryan Williams’s 2011 theorem
             that NEXP is not contained in ACC⁰ takes another route: it turns a slightly faster satisfiability
             algorithm for ACC⁰ circuits into a lower bound, combines that with diagonalisation, and evades all three
             barriers. ACC⁰ is still a very weak class.

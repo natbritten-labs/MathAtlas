@@ -24,10 +24,10 @@ export default function WhereItStandsPage() {
     <CollatzConjecturePageLayout slug="where-it-stands">
       <PageHeader title="Where It Stands" theme="blue">
         <p>
-          As of <strong>13 December 2026</strong> the Collatz conjecture is open. Every start below 2⁷¹ has been checked, almost every orbit is known to get almost as low as
+          As of <strong>24 December 2026</strong> the Collatz conjecture is open. Every start below 2⁷¹ has been checked, almost every orbit is known to get almost as low as
           you like, and no proof covers every number. Paul Erdős said of it, “Mathematics is not yet ready for such problems.” This board records what is proved, checked,
           open and claimed, each with its source and date. Two demos then take natural proof strategies and run them until they break. Emerald marks what is proved,
-          amber computer checks, violet what is open or unverified, and rose what has failed.
+          cyan a Lean proof that awaits referees, amber computer checks, violet what is open, and rose what has failed.
         </p>
       </PageHeader>
 
@@ -135,10 +135,11 @@ export default function WhereItStandsPage() {
           </p>
           <p>
             <em>September and October 2026.</em> A manuscript of 6 September 2026 by Lech Mazur (posted on proofatlas.ai, a site for AI-produced mathematics), and a paper from the company Axiom Math making its constants explicit (Kenny Lau, “Explicit
-            positive lower density for the Collatz Conjecture”, posted on 14 October 2026 to Hexagon, hexagonmath.org, an unrefereed repository that accepts AI-generated mathematics, as 2610.00249), claim that a fixed positive proportion of
+            positive lower density for the Collatz Conjecture”, posted on 14 October 2026 to Hexagon, hexagonmath.org, an unrefereed repository that accepts AI-generated mathematics, as 2610.00249), argue that a fixed positive proportion of
             starts reach 1 within about 10.46 ln n steps. The proportion is astronomically small, at least 1/2<sup>2<sup>2<sup>163</sup></sup></sup> in Axiom’s version. The paper says Axiom’s
-            AxiomProver system produced the mathematics and a Lean formalisation; even if correct, it does not prove the conjecture. As of 13 December 2026 neither has appeared in a refereed journal, so the board lists
-            them as claims. If they hold, they would realise a possibility Tao noted in 2019: a set of starts of positive density that provably reaches 1.
+            AxiomProver system produced the mathematics and a Lean formalisation. The Palomar registry, run by the Lean Focused Research Organization and ICARM, re-runs submitted Lean proofs and has a language model compare each formal statement with its description. It accepted this one on 15 October, and in December it accepted Rahil Banthia’s Lean proof
+            of a larger constant, 1/2<sup>2<sup>2<sup>116</sup></sup></sup>. Google DeepMind’s Formal Conjectures library cites both entries for this statement, and still marks the conjecture itself as open. As of 24 December 2026 none of the papers
+            has appeared in a refereed journal. If it stands, the result realises a possibility Tao noted in 2019: a set of starts of positive density that provably reaches 1.
           </p>
           <p>
             No credible claim of a full proof or disproof from a research group or AI laboratory appeared in 2025 or 2026.
@@ -148,11 +149,11 @@ export default function WhereItStandsPage() {
 
       <SummaryCard title="Key Takeaways" theme="blue">
         <ul className="space-y-2 text-sm">
-          <li>Open as of 13 December 2026: no proof, no counterexample, and no credible full claim from any research group or AI laboratory.</li>
+          <li>Open as of 24 December 2026: no proof, no counterexample, and no credible full claim from any research group or AI laboratory.</li>
           <li>Checked: every start below 2⁷¹ (Barina, 2025). Proved: almost every orbit falls below any f(N) → ∞ (Tao, 2019), and no m-cycles for m ≤ 91 (Hercher, 2023).</li>
           <li>Prizes: $50 (Coxeter), $500 (Erdős), £1,000 (Thwaites). Erdős: “Mathematics is not yet ready for such problems.”</li>
           <li>Induction on classes mod 2ᵏ always leaves the class of 2ᵏ − 1 open; the probabilistic argument applies equally to 3n − 1, which has three cycles.</li>
-          <li>2026 claims of a positive proportion reaching 1 are unrefereed; a Lean “disproof” in July 2026 exploited a kernel bug.</li>
+          <li>A tiny positive proportion of starts reaches 1, by Lean proofs of 2026 that were re-checked independently and are not yet refereed. A Lean “disproof” in July 2026 exploited a kernel bug.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}

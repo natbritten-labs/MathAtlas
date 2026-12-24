@@ -14,7 +14,7 @@ const PRESETS: { id: string; label: string; shape: ResultShape; note: string }[]
     id: 'openai',
     label: 'OpenAI, September 2026',
     shape: { equation: 'navier-stokes', where: 'space', start: 'smooth', force: 'smooth', outcome: 'one flow breaks down' },
-    note: 'A claim, not refereed. The periodic version is claimed too.',
+    note: 'A Lean proof, re-checked independently, not yet refereed. It covers the periodic version too.',
   },
   {
     id: 'ab',

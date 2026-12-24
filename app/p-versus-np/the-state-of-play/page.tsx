@@ -13,7 +13,7 @@ import { CLAIMED_REFUTATION_PATH, ETH_CLAIM_STATUS, VERIFIED_ON } from '@/lib/pn
 export const metadata: Metadata = {
   title: 'The State of Play | P versus NP | MathAtlas',
   description:
-    'Where P versus NP stands: a timeline of what has been proved, a map of which statements follow from which, the status of the 2026 sub-exponential 3-SAT claims, and an inspector that shows why a claimed proof fails.',
+    'Where P versus NP stands: a timeline of what has been proved, a map of which statements follow from which, what the 2026 Lean proofs about 3-SAT, unique games and arithmetic circuits do and do not say, and an inspector that shows why a claimed proof fails.',
 };
 
 function External({ href, children }: { href: string; children: React.ReactNode }) {
@@ -30,7 +30,7 @@ export default function TheStateOfPlayPage() {
       <PageHeader title="The State of Play" theme="indigo">
         <p>
           More than fifty years after it was first asked, the question is open. Here is where it stands: what has
-          actually been proved, which lines of attack are alive, what the most recent claims do and do not say, and how
+          actually been proved, which lines of attack are alive, what the Lean proofs of 2026 do and do not say, and how
           to tell a serious attempt from the many that arrive every year.
         </p>
       </PageHeader>
@@ -66,8 +66,9 @@ export default function TheStateOfPlayPage() {
           <p>
             Since then progress has been indirect. Williams turned faster algorithms into lower bounds; meta-complexity
             studies the hardness of deciding how hard a function is; and the strongest lower bounds proved are for
-            classes far above NP. The lanes of the timeline fill at very different rates: “unexpected power” has grown
-            steadily, while the best lower bound for general circuits is still a small multiple of n.
+            classes far above NP. In November 2026 a neighbouring question received Lean proofs, re-checked independently and not yet refereed: arithmetic
+            circuits, which only add and multiply, need more than polynomial size for the permanent (VP ≠ VNP). The lanes of the timeline fill at very different rates: “unexpected power” has grown
+            steadily, while the best lower bound for general Boolean circuits is still a small multiple of n.
           </p>
           <p>
             The Clay Mathematics Institute’s rules ask that a solution be published in a qualifying outlet, that at
@@ -92,7 +93,7 @@ export default function TheStateOfPlayPage() {
           }
         />
         <WhatFollowsFromWhat />
-        <DeepDive title="The 2026 Claims, and What They Would and Would Not Change" accentColor="indigo">
+        <DeepDive title="The Case Against ETH, and What It Would Not Change" accentColor="indigo">
           <p>
             <strong>Status on {VERIFIED_ON}.</strong>{' '}
             {ETH_CLAIM_STATUS.map((fact) => (
@@ -100,14 +101,14 @@ export default function TheStateOfPlayPage() {
                 <em>{fact.date}:</em> {fact.text} (<External href={fact.source}>{fact.sourceLabel}</External>){' '}
               </React.Fragment>
             ))}
-            The claims are neither confirmed nor refuted. The details are in{' '}
+            So the status is: Lean proofs, re-checked independently, not yet refereed. The details are in{' '}
             <Link href={CLAIMED_REFUTATION_PATH} className="text-module underline">
-              A Claimed Refutation
+              The Case Against ETH
             </Link>
             .
           </p>
           <p>
-            Suppose both claims are right. Then ETH and SETH are false, and lower bounds that were proved by assuming
+            If the proofs stand, ETH and SETH are false, and lower bounds that were proved by assuming
             them lose their support and must be re-examined one at a time; some researchers have already proposed
             weaker hypotheses to rebuild on (
             <External href="https://arxiv.org/abs/2611.02650">Brunner, Demaine and others, November 2026</External>). A
@@ -121,17 +122,17 @@ export default function TheStateOfPlayPage() {
             they are. P versus NP is untouched, because ETH implies P ≠ NP and not the other way round; the map above
             leaves both P = NP and P ≠ NP open when ETH is assumed false. Cryptography rests on the hardness of
             different problems, on average rather than in the worst case, and at key sizes where a saving that shows
-            only for astronomically large n means nothing. If the claims hold, the episode will show that a hardness belief
+            only for astronomically large n means nothing. If the proofs stand, the episode will show that a hardness belief
             widely held for more than twenty-five years can be wrong, which is a reason for care about every other
             such belief, in both directions.
           </p>
           <p>
-            The proved frontier, for comparison. The fastest proved algorithms for 3-SAT run in about 1.307<sup>n</sup>{' '}
+            The published frontier, for comparison. The fastest refereed algorithms for 3-SAT run in about 1.307<sup>n</sup>{' '}
             steps with random choices (PPSZ and its refinements, most recently by Scheder in 2021) and about 1.328
             <sup>n</sup> without (Liu, 2018). The largest published lower bound on the circuit size of an explicit
             function is 3.1n − o(n) gates (Li and Yang, 2022); a preprint by Mishra and Santhanam, revised in November
-            2026 and not yet peer reviewed, claims 4n − O(log n). Between a linear lower bound and an exponential
-            upper bound lies everything nobody knows.
+            2026 and not yet peer reviewed, claims 4n − O(log n). Between a linear lower bound and an upper bound far beyond every
+            polynomial lies everything nobody knows.
           </p>
         </DeepDive>
       </section>
@@ -172,8 +173,12 @@ export default function TheStateOfPlayPage() {
             published in 2018, Bürgisser, Ikenmeyer and Panova proved that the simplest kind of obstruction the
             programme had hoped for does not exist for the permanent against the determinant (
             <External href="https://doi.org/10.1090/jams/908">No occurrence obstructions in geometric complexity theory</External>
-            ). The programme continues with subtler obstructions; it has not yet produced a superpolynomial lower
-            bound.
+            ). The programme continues with subtler obstructions. The separation it was first aimed at, permanent against
+            determinant, has had Lean proofs by a different route since November 2026, not yet refereed (see{' '}
+            <ModuleLink href="/p-versus-np/circuits" className="text-module underline">
+              Circuits and Lower Bounds
+            </ModuleLink>
+            ).
           </p>
           <p>
             <strong>Meta-complexity.</strong> Hirahara’s 2018 reduction, Liu and Pass’s 2020 characterisation of
@@ -187,8 +192,8 @@ export default function TheStateOfPlayPage() {
 
       <SummaryCard title="Key Takeaways" theme="indigo">
         <ul className="space-y-2 text-sm">
-          <li>P versus NP is open; the best proved circuit lower bound is linear and the best 3-SAT algorithm is exponential.</li>
-          <li>Implications run one way: refuting ETH would refute SETH and leave both P = NP and P ≠ NP open.</li>
+          <li>P versus NP is open; the best lower bound for general Boolean circuits is linear, and no known 3-SAT algorithm is close to polynomial.</li>
+          <li>Implications run one way: refuting ETH, as Lean proofs of October 2026 do if they stand, also refutes SETH and leaves both P = NP and P ≠ NP open.</li>
           <li>Three barrier theorems rule out whole families of proofs, and cheap checks such as 2-SAT rule out many more.</li>
           <li>A machine-checked proof certifies its formal statement; what that statement means is still settled by people.</li>
         </ul>

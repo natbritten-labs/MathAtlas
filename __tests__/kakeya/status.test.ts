@@ -26,7 +26,7 @@ describe('the status board', () => {
       expect(c.summary.trim().length).toBeGreaterThan(10);
       expect(Number.isFinite(dateValue(c.date))).toBe(true);
       expect(dateValue(c.date)).toBeLessThanOrEqual(dateValue(AS_OF));
-      expect(['proved', 'open', 'unverified', 'data']).toContain(c.status);
+      expect(['proved', 'checked', 'unverified', 'data']).toContain(c.status);
       expect(Object.keys(AREA_LABELS)).toContain(c.area);
     }
   });
@@ -40,11 +40,12 @@ describe('the status board', () => {
     }
   });
 
-  it('records the 2025 proof in ℝ³ and the open maximal problem there', () => {
+  it('records the 2025 proof in ℝ³, and the re-checked Lean proof behind the maximal problem', () => {
     const set = STATUS_CARDS.find((c) => c.id === 'three-set')!;
     expect(set.status).toBe('proved');
     expect(set.source).toContain('2502.17655');
-    expect(STATUS_CARDS.find((c) => c.id === 'three-maximal')!.status).toBe('open');
+    for (const id of ['three-maximal', 'all-claim', 'restriction', 'bochner-riesz']) expect(STATUS_CARDS.find((c) => c.id === id)!.status).toBe('checked');
+    expect(STATUS_CARDS.find((c) => c.id === 'all-claim')!.source).toContain('MathVet');
   });
 
   it('parses dates and rejects nonsense', () => {
@@ -55,7 +56,7 @@ describe('the status board', () => {
   });
 
   it('filters and sorts newest first', () => {
-    const all = filterCards(STATUS_CARDS, new Set<Status>(['proved', 'open', 'unverified', 'data']), new Set(Object.keys(AREA_LABELS) as Area[]));
+    const all = filterCards(STATUS_CARDS, new Set<Status>(['proved', 'checked', 'unverified', 'data']), new Set(Object.keys(AREA_LABELS) as Area[]));
     expect(all.length).toBe(STATUS_CARDS.length);
     for (let i = 1; i < all.length; i++) expect(dateValue(all[i - 1].date)).toBeGreaterThanOrEqual(dateValue(all[i].date));
     expect(filterCards(STATUS_CARDS, new Set(), new Set(['plane']))).toEqual([]);

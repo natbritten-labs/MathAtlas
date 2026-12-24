@@ -1,10 +1,13 @@
 /**
- * Where the twin prime conjecture stands, as of 8 December 2026.
+ * Where the twin prime conjecture stands, as of 24 December 2026.
+ *
+ * This file holds the module’s dated facts. A new claim goes in CLAIMED_BOUNDS, and in BOUND_STEPS if
+ * it is the lowest: the list, the ladder and the race chart all read from here.
  *
  * The twin prime conjecture is open. H₁ = lim inf (p_{n+1} − p_n) is the smallest gap between
  * consecutive primes that occurs infinitely often; the conjecture says H₁ = 2.
  *
- * Sources, all read on 8 December 2026:
+ * Sources, read on 8 December 2026 unless marked otherwise:
  *  - Zhang, “Bounded gaps between primes”, Annals of Mathematics 179 (2014): H₁ < 7 × 10⁷.
  *  - Polymath, “New equidistribution estimates of Zhang type”, Algebra & Number Theory 8 (2014): 4680.
  *  - Maynard, “Small gaps between primes”, Annals of Mathematics 181 (2015), arXiv November 2013:
@@ -33,16 +36,40 @@
  *    numerical integral bounds checked by a separate Python/FLINT certificate.
  *  - Science News, Dana Mackenzie, 11 September 2026, for the order of events; MathWorld, “Bounded
  *    Gaps Between Primes”, for the other September claims (Kintali 236, 1 September; H. Zhang 240,
- *    2 September; Allahyar and Yianni 180, conditional on four analytic hypotheses).
+ *    2 September). Its table, read on 24 December, runs to 15 December and says that independent
+ *    verification of the complete proofs of the smaller bounds has not been reported.
  *  - Z. Song and S. Yue, “Bounded gaps between primes: an upper bound of 236”, IACR ePrint 2026/1893
  *    (received 4 September 2026), and “… an upper bound of 176”, arXiv 2612.03693 (2 December 2026,
  *    v1 only): 176 with an admissible 38-tuple, no formal verification reported.
  *  - R. Sharifi, “A fixed-profile proof for prime gaps of at most 182”, credited to GPT-6 Astra
  *    prompted by Sharifi (math.ucla.edu/~sharifi, September 2026): 182 with k = 39, Lean checking
  *    only the analytic-to-prime-gap implication under numerical and finite-field premises.
+ *
+ * Added on 24 December 2026, each read at its source:
+ *  - Allahyar and Yianni, Hexagon 2612.00427v2 (4 December 2026): 180 from an admissible 39-tuple of
+ *    width 182, conditional on four analytic hypotheses and fourteen numerical inequalities. Lean
+ *    checks the deduction only.
+ *  - Z. Song and S. Yue, Hexagon 2612.01611v1 (13 December, 168) and 2612.02215v1 (15 December, 162).
+ *  - X. Li, Hexagon 2612.01881v3 (14 December 2026): 168. The Lean statement takes seven analytic
+ *    inputs and sixty integral inequalities as hypotheses.
+ *  - GPT-6.3 Astra, directed by Elliot Glazer, github.com/elliotglazer/astra-6-3-math (prime-gaps
+ *    v2.0.0): 158. Its README says “Human expert review and formal verification remain open”.
+ *  - J. Liu (Peking University), jihaoliu.org/abs/2612.0029: v1 (12 December) 168, v2 (12 December) 160
+ *    from a 36-tuple of width 162, v6 (15 December 2026, 253 pages) 156. The page marks the
+ *    computations as machine-verified and the paper as not verified by a human. v6 was still the
+ *    latest version on 24 December.
  */
 
-export const STATUS_DATE = '2026-12-08';
+export const STATUS_DATE = '2026-12-24';
+/** STATUS_DATE as it is written on the page. */
+export const STATUS_DATE_TEXT = formatDate(STATUS_DATE);
+
+/** 2026-12-08 → 8 December 2026, written out so it cannot be misread as 12 August. */
+export function formatDate(iso: string): string {
+  const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const [y, m, d] = iso.split('-').map(Number);
+  return `${d} ${months[m - 1]} ${y}`;
+}
 
 export type StatusKind = 'open' | 'proved' | 'preprint' | 'claimed' | 'conditional' | 'computed';
 
@@ -107,12 +134,12 @@ export const STATUS_BOARD: readonly StatusItem[] = [
   },
   {
     id: 'later-claims',
-    title: 'H₁ ≤ 176, and the claims in between',
+    title: 'H₁ ≤ 156, and the claims in between',
     kind: 'claimed',
-    summary: 'Zhao Song and Song Yue, arXiv, 2 December 2026: the lowest claim so far. Unverified.',
+    summary: 'Jihao Liu, sixth version, 15 December 2026: the lowest claim found so far. Unverified.',
     detail:
-      'A 324-page preprint using an admissible 38-tuple of width 176, with no formal verification reported. Between September and December there were more: 236 from Shiva Kintali (1 September), a second 240 from H. Zhang (2 September), 236 from Song and Yue (IACR ePrint, 4 September), 182 in a manuscript credited to GPT-6 Astra prompted by Romyar Sharifi, and 180 from Allahyar and Yianni conditional on four analytic hypotheses. None has been refereed or independently verified.',
-    source: 'arXiv 2612.03693 (2 December 2026); IACR ePrint 2026/1893; MathWorld, “Bounded Gaps Between Primes”; math.ucla.edu/~sharifi',
+      'A 253-page manuscript claiming that the sieve works for k = 34. Its web page says the computations were verified by machine and that no human has verified the paper. It is the lowest of a run of manuscripts since September, from 240 down through 176, 168, 162, 160 and 158, several of them written largely by AI models. All are listed with their dates below the board. MathWorld, which keeps a table of them, reports no independent verification of any complete proof.',
+    source: 'jihaoliu.org/abs/2612.0029 (version 6, 15 December 2026); MathWorld, “Bounded Gaps Between Primes”',
   },
   {
     id: 'conditional',
@@ -153,6 +180,42 @@ export const STATUS_BOARD: readonly StatusItem[] = [
   },
 ];
 
+export interface ClaimedBound {
+  /** Release date of the version that gives this bound. */
+  date: string;
+  bound: number;
+  /** The tuple size k. The bound is H(k), or two less for the claims marked spanMinusTwo. */
+  k: number;
+  /** The argument saves 2 on the width of the tuple by excluding its two end points as a pair. */
+  spanMinusTwo?: boolean;
+  who: string;
+  /** What the authors say it rests on, or what has been checked. */
+  basis: string;
+  source: string;
+}
+
+/** Every bound below 246 posted since August 2026. None is refereed or independently verified in full. */
+export const CLAIMED_BOUNDS: readonly ClaimedBound[] = [
+  { date: '2026-08-31', bound: 240, k: 49, who: 'Julia Stadlmann', basis: 'Preprint with a full written argument', source: 'arXiv 2608.31126' },
+  { date: '2026-09-01', bound: 236, k: 48, who: 'Shiva Kintali', basis: 'Developed with several AI models', source: 'MathWorld' },
+  { date: '2026-09-02', bound: 240, k: 49, who: 'H. Zhang', basis: 'Exact arithmetic for the numerical part', source: 'MathWorld' },
+  { date: '2026-09-03', bound: 212, k: 45, who: 'Charton et al. (Axiom Math)', basis: 'Lean deduction, with the analytic estimates as hypotheses', source: 'primegaps.axiommath.ai/bgp212.pdf' },
+  { date: '2026-09-03', bound: 186, k: 40, who: 'OpenAI (GPT-6 Astra)', basis: 'Lean deduction from three axioms', source: 'github.com/openai/PrimeGaps186' },
+  { date: '2026-09-04', bound: 236, k: 48, who: 'Zhao Song and Song Yue', basis: 'Finite numerical certificate', source: 'IACR ePrint 2026/1893' },
+  { date: '2026-09-18', bound: 182, k: 39, who: 'GPT-6 Astra, prompted by Romyar Sharifi', basis: 'Lean checks only the final implication', source: 'math.ucla.edu/~sharifi' },
+  { date: '2026-12-02', bound: 176, k: 38, who: 'Zhao Song and Song Yue', basis: 'No formal verification reported', source: 'arXiv 2612.03693' },
+  { date: '2026-12-04', bound: 180, k: 39, spanMinusTwo: true, who: 'Allahyar and Yianni', basis: 'Conditional on four analytic hypotheses', source: 'Hexagon 2612.00427v2' },
+  { date: '2026-12-12', bound: 160, k: 36, spanMinusTwo: true, who: 'Jihao Liu, version 2', basis: 'Superseded by version 6', source: 'jihaoliu.org/abs/2612.0029' },
+  { date: '2026-12-13', bound: 168, k: 37, who: 'Zhao Song and Song Yue', basis: 'No formal verification reported', source: 'Hexagon 2612.01611' },
+  { date: '2026-12-14', bound: 168, k: 37, who: 'Xinrui Li', basis: 'Lean deduction from seven analytic inputs and sixty inequalities', source: 'Hexagon 2612.01881v3' },
+  { date: '2026-12-15', bound: 162, k: 36, who: 'Zhao Song and Song Yue', basis: 'No formal verification reported', source: 'Hexagon 2612.02215' },
+  { date: '2026-12-15', bound: 158, k: 35, who: 'GPT-6.3 Astra, directed by Elliot Glazer', basis: 'Authors say expert review remains open', source: 'github.com/elliotglazer/astra-6-3-math' },
+  { date: '2026-12-15', bound: 156, k: 34, who: 'Jihao Liu, version 6', basis: 'Computations checked by machine, the paper by nobody yet', source: 'jihaoliu.org/abs/2612.0029' },
+];
+
+/** The lowest bound claimed so far. */
+export const LOWEST_CLAIM: ClaimedBound = CLAIMED_BOUNDS.reduce((best, c) => (c.bound < best.bound ? c : best));
+
 export type BoundKind = 'proved' | 'preprint' | 'claimed' | 'conditional' | 'target';
 
 export interface BoundStep {
@@ -176,6 +239,7 @@ export const BOUND_STEPS: readonly BoundStep[] = [
   { bound: 212, k: 45, who: 'Charton et al. (Axiom Math)', date: '2026-09-03', kind: 'claimed' },
   { bound: 186, k: 40, who: 'OpenAI (GPT-6 Astra)', date: '2026-08-30', kind: 'claimed' },
   { bound: 176, k: 38, who: 'Song and Yue', date: '2026-12-02', kind: 'claimed' },
+  { bound: 156, k: 34, who: 'Jihao Liu', date: '2026-12-15', kind: 'claimed' },
   { bound: 12, k: 5, who: 'James Maynard', date: '2013-11', kind: 'conditional', assumes: 'Elliott–Halberstam' },
   { bound: 6, k: 3, who: 'Polymath8b', date: '2014-04', kind: 'conditional', assumes: 'generalised Elliott–Halberstam' },
   { bound: 2, k: 2, who: 'the twin prime conjecture', date: '1849', kind: 'target' },

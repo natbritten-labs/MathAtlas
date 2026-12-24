@@ -1,12 +1,12 @@
 /**
  * Where the Hodge conjecture stands, as data: the cases known (or claimed) with their status history
- * and sources, the timeline of events from 1924 to November 2026, the map of consequences and
+ * and sources, the timeline of events from 1924 to December 2026, the map of consequences and
  * relatives, and a few helpers (which cells (dimension n, codimension p) are known for every variety,
  * the state of knowledge on a given date, filtering events by date and status).
  *
- * Statuses: `proved` (accepted as a proof), `preprint` (posted, not yet refereed), `claimed-unverified`
- * (claimed, not independently verified), `withdrawn`. Every fact about 2025–2026 was checked against
- * the primary sources on 28 November 2026 (`AS_OF`); nothing is dated after that day.
+ * Statuses: `proved` (accepted as a proof), `preprint` (posted, not yet refereed),
+ * `claimed-unverified` (claimed, not independently verified; a Lean proof that no identified outsider has re-run counts as this), `withdrawn`. Every fact about 2025–2026 was
+ * checked against the primary sources on 24 December 2026 (`AS_OF`); nothing is dated after that day.
  *
  * Dates are ISO strings (YYYY-MM-DD) and compare as strings. When only the year or month is known the
  * date is the first of that year or month and `precision` says so.
@@ -23,6 +23,7 @@ export const EVENT_STATUSES: EventStatus[] = [...CASE_STATUSES, 'record'];
 
 export const STATUS_LABEL: Record<EventStatus, string> = {
   proved: 'proved',
+  
   preprint: 'preprint, not yet refereed',
   'claimed-unverified': 'claimed, not independently verified',
   withdrawn: 'withdrawn',
@@ -30,7 +31,7 @@ export const STATUS_LABEL: Record<EventStatus, string> = {
 };
 
 /** The day the recent facts were checked; the last date anything can show. */
-export const AS_OF = '2026-11-28';
+export const AS_OF = '2026-12-24';
 /** The first date the demos show: Lefschetz's (1,1) theorem. */
 export const START = '1924-01-01';
 /** Hodge stated the conjecture at the 1950 International Congress. */
@@ -55,6 +56,25 @@ const FOSTER: Source = { label: 'Foster, arXiv 2512.04114', url: 'https://arxiv.
 const OPENAI_CM: Source = {
   label: 'OpenAI, “The rational Hodge conjecture for CM abelian varieties” (openai/math on GitHub)',
   url: 'https://github.com/openai/math/blob/main/preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026/paper.pdf',
+};
+const VHS: Source = { label: 'van Hoften and Sempliner, “The Hodge Conjecture for CM abelian varieties”, Hexagon 2610.00259', url: 'https://hexagonmath.org/2610.00259v2' };
+const MILNE: Source = { label: 'Milne, arXiv 2612.32557', url: 'https://arxiv.org/abs/2612.32557' };
+const WEN: Source = { label: 'Wen and Wen, arXiv 2612.01140', url: 'https://arxiv.org/abs/2612.01140' };
+const FF_KUMMER_REST: Source = { label: 'Floccari and Fu, arXiv 2612.14964', url: 'https://arxiv.org/abs/2612.14964' };
+const OPENAI_TREE = 'https://github.com/openai/math/tree/main/preprints/';
+const OPENAI_WEIL: Source = { label: 'OpenAI, “Weil classes and Hodge classes on abelian powers” (openai/math on GitHub)', url: `${OPENAI_TREE}Weil-classes-and-Hodge-classes-on-abelian-powers-October-6-2026` };
+const OPENAI_COVERS: Source = {
+  label: 'OpenAI, “Abelian covers, Gale correspondences, and the Hodge conjecture for powers” (openai/math on GitHub)',
+  url: `${OPENAI_TREE}Abelian-covers-Gale-correspondences-and-the-Hodge-conjecture-for-powers-October-6-2026`,
+};
+const OPENAI_K3_LOCUS: Source = {
+  label: 'OpenAI, “Algebraic Kuga–Satake correspondences and Hodge conjectures on a K3 quadratic locus” (openai/math on GitHub)',
+  url: `${OPENAI_TREE}Algebraic-Kuga-Satake-correspondences-and-Hodge-conjectures-on-a-K3-quadratic-locus-September-30-2026`,
+};
+const OPENAI_MT: Source = { label: 'OpenAI, “The Mumford–Tate conjecture for abelian varieties” (openai/math on GitHub)', url: `${OPENAI_TREE}The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026` };
+const OPENAI_TATE: Source = {
+  label: 'OpenAI, “The Tate conjecture for divisors in positive characteristic” (openai/math on GitHub)',
+  url: `${OPENAI_TREE}The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026`,
 };
 const OPENAI_K3: Source = {
   label: 'OpenAI, “The rational Hodge conjecture for products of K3 surfaces” and its withdrawal notice (openai/math on GitHub)',
@@ -178,6 +198,20 @@ export const KNOWN_CASES: KnownCase[] = [
     remark: 'Foster’s arXiv 2512.04114 (version 2 of 27 October 2026) is itself a preprint.',
   },
   {
+    id: 'generalised-kummer-rest',
+    name: 'Generalised Kummer type, every other dimension',
+    who: 'Wen and Wen; Floccari and Fu, 2026',
+    claim:
+      'The Hodge conjecture for hyper-Kähler varieties of generalised Kummer type in the dimensions not divisible by 4 (6, 10, 14, …), and for all their powers. With the case above, every dimension is covered.',
+    touches: (n, p) => n === 6 && p >= 2 && p <= 4,
+    history: [
+      { date: '2026-12-01', precision: 'day', status: 'preprint', note: 'Xueqing Wen and Yaoxiong Wen, arXiv 2612.01140 (version 2 on 8 December)' },
+      { date: '2026-12-09', precision: 'day', status: 'preprint', note: 'a second, shorter proof by Salvatore Floccari and Lie Fu, arXiv 2612.14964' },
+    ],
+    sources: [WEN, FF_KUMMER_REST],
+    remark: 'Both build on Floccari and Fu’s preprint for dimensions divisible by 4.',
+  },
+  {
     id: 'cm-abelian',
     name: 'Abelian varieties with complex multiplication, every codimension',
     who: 'OpenAI, 2026',
@@ -186,10 +220,33 @@ export const KNOWN_CASES: KnownCase[] = [
     touches: middle,
     history: [
       { date: '2026-10-06', precision: 'day', status: 'claimed-unverified', note: 'released publicly in the GitHub repository openai/math; first version dated 30 September 2026; author listed only as “OpenAI”' },
-      { date: '2026-10-26', precision: 'day', status: 'claimed-unverified', note: 'a Lean formalisation of the main statement added; the claimed consequences for the Tate and standard conjectures are not formalised' },
+      { date: '2026-10-15', precision: 'day', status: 'claimed-unverified', note: 'Pol van Hoften and Jack Sempliner post version 2 of their own unrefereed proof, which follows OpenAI’s with a modified argument' },
+      { date: '2026-10-26', precision: 'day', status: 'claimed-unverified', note: 'OpenAI adds a Lean formalisation of the main statement, revised on 29 October; MathVet, an independent reviewer, finds that the statement matches the claim but has not re-run the proof; the consequences for the Tate and standard conjectures are not formalised' },
+      { date: '2026-12-19', precision: 'day', status: 'claimed-unverified', note: 'James Milne’s survey, arXiv 2612.32557, states the result as a theorem and works out its consequences' },
     ],
-    sources: [OPENAI_CM],
-    remark: 'No independent expert verification, and no reported error, as of 28 November 2026.',
+    sources: [OPENAI_CM, VHS, MILNE],
+    remark: 'Claimed, with a Lean proof. We found no completed re-run of that proof by an identified outside party, and none of these papers has been refereed.',
+  },
+  {
+    id: 'openai-abelian-powers',
+    name: 'More abelian varieties and Jacobians, and their powers',
+    who: 'OpenAI, 2026',
+    claim:
+      'Powers of abelian varieties of dimension at most five with an imaginary-quadratic action, and of certain sixfolds with one. A companion paper covers powers of Jacobians of abelian covers of curves at Hodge-generic points, and of very general diagonal complete intersections of at most two equations.',
+    touches: middle,
+    history: [{ date: '2026-10-06', precision: 'day', status: 'claimed-unverified', note: 'two papers in the repository openai/math' }],
+    sources: [OPENAI_WEIL, OPENAI_COVERS],
+    remark: 'The first paper uses the CM result. Neither has a Lean formalisation, and no independent check has been found.',
+  },
+  {
+    id: 'k3-locus',
+    name: 'Powers of some special K3 surfaces',
+    who: 'OpenAI, 2026',
+    claim: 'All powers of projective K3 surfaces whose transcendental lattice embeds, over ℚ, in one particular six-parameter quadratic form.',
+    touches: (n, p) => (n === 4 || n === 6) && p >= 2 && p <= n - 2,
+    history: [{ date: '2026-09-30', precision: 'day', status: 'claimed-unverified', note: 'dated 30 September 2026, in the repository openai/math' }],
+    sources: [OPENAI_K3_LOCUS],
+    remark: 'Separate from the withdrawn papers on K3 surfaces, and not covered by the Lean formalisation. No independent check has been found.',
   },
   {
     id: 'k3-products',
@@ -199,10 +256,10 @@ export const KNOWN_CASES: KnownCase[] = [
     touches: (n, p) => (n === 4 || n === 6) && p >= 2 && p <= n - 2,
     history: [
       { date: '2026-10-04', precision: 'day', status: 'claimed-unverified', note: 'preprint dated 4 October 2026' },
-      { date: '2026-10-06', precision: 'day', status: 'withdrawn', note: 'withdrawn with two companion papers after a sign error in a supporting argument' },
+      { date: '2026-10-06', precision: 'day', status: 'withdrawn', note: 'withdrawn with two companion papers after a sign error in a supporting argument (the notice is dated 6 October, the change log 7 October)' },
     ],
     sources: [OPENAI_K3],
-    remark: 'The notice says the withdrawal “does not assert that the mathematical statement is false”.',
+    remark: 'The companions were on Weil classes on split abelian eightfolds and on Kuga–Satake correspondences for K3 surfaces. A count the argument needed to be 0 is really −2m, so a cancellation step fails. The notice says the withdrawal “does not assert that the mathematical statement is false”.',
   },
 ];
 
@@ -489,7 +546,7 @@ export const EVENTS: TimelineEvent[] = [
     status: 'claimed-unverified',
     title: 'Claim: CM abelian varieties',
     what: 'OpenAI releases a preprint (first version dated 30 September 2026) claiming the rational Hodge conjecture in every codimension for abelian varieties with complex multiplication, and their products and powers.',
-    why: 'If correct, a whole class of varieties in every dimension. Not independently verified as of 28 November 2026.',
+    why: 'If correct, it covers a whole class of varieties, in every dimension. A Lean proof followed; it is not refereed, and we found no completed outside re-run of it.',
     source: OPENAI_CM,
   },
   {
@@ -498,10 +555,21 @@ export const EVENTS: TimelineEvent[] = [
     precision: 'day',
     kind: 'withdrawal',
     status: 'withdrawn',
-    title: 'K3 claim withdrawn',
-    what: 'The K3 paper and two companion papers are withdrawn after a sign error in a supporting argument.',
+    title: 'Three papers withdrawn',
+    what: 'The K3 paper and two companions, on Weil classes on split abelian eightfolds and on Kuga–Satake correspondences, are withdrawn after a sign error in a supporting argument. OpenAI’s notice is dated 6 October; its change log says 7 October.',
     why: 'The notice says the withdrawal “does not assert that the mathematical statement is false”.',
     source: OPENAI_K3,
+  },
+  {
+    id: 'cm-rewritten',
+    date: '2026-10-15',
+    precision: 'day',
+    kind: 'claim',
+    status: 'preprint',
+    title: 'A second write-up of the CM proof',
+    what: 'Pol van Hoften and Jack Sempliner post version 2 of their own proof for CM abelian varieties, following OpenAI’s with a modified argument. They say the text is entirely human-written, and that they made extensive use of ChatGPT in preparing it.',
+    why: 'Two mathematicians outside OpenAI followed the argument closely enough to give their own version of it. That version is not refereed either.',
+    source: VHS,
   },
   {
     id: 'kummer-v1',
@@ -521,7 +589,7 @@ export const EVENTS: TimelineEvent[] = [
     kind: 'claim',
     status: 'claimed-unverified',
     title: 'Lean formalisation of the CM claim',
-    what: 'A Lean formalisation of the main statement of the CM claim is added; the claimed consequences for the Tate and standard conjectures are not formalised.',
+    what: 'OpenAI adds a Lean formalisation of the main statement for CM abelian varieties; the consequences for the Tate and standard conjectures are not formalised.',
     why: 'A formal check of the argument against the formal statement used, which is only as good as that statement.',
     source: OPENAI_CM,
   },
@@ -546,6 +614,50 @@ export const EVENTS: TimelineEvent[] = [
     what: 'Version 2 of the Floccari–Fu preprint establishes the main result unconditionally in all dimensions divisible by 4, using Foster’s result.',
     why: 'Still a preprint, not yet refereed.',
     source: FF_KUMMER,
+  },
+  {
+    id: 'kummer-rest',
+    date: '2026-12-01',
+    precision: 'day',
+    kind: 'theorem',
+    status: 'preprint',
+    title: 'Kummer type, the remaining dimensions',
+    what: 'Xueqing Wen and Yaoxiong Wen prove the conjecture for generalised Kummer type in the dimensions not divisible by 4. Floccari and Fu post a shorter proof on 9 December.',
+    why: 'Together these preprints cover every hyper-Kähler variety of generalised Kummer type.',
+    source: WEN,
+  },
+  {
+    id: 'mumford-tate',
+    date: '2026-12-11',
+    precision: 'day',
+    kind: 'claim',
+    status: 'claimed-unverified',
+    title: 'Claim: Mumford–Tate for abelian varieties',
+    what: 'An OpenAI preprint claims the Mumford–Tate conjecture for abelian varieties over number fields: the Galois action on their cohomology is as large as their Hodge classes allow.',
+    why: 'It ties the Hodge conjecture for abelian varieties to the Tate conjecture for them, but produces no subvarieties itself. OpenAI’s published Lean statements do not include it.',
+    source: OPENAI_MT,
+  },
+  {
+    id: 'milne',
+    date: '2026-12-19',
+    precision: 'day',
+    kind: 'statement',
+    status: 'record',
+    title: 'Milne on the CM case',
+    what: 'James Milne posts an account of the CM result, stated as a theorem, and explains what it gives for the Tate and standard conjectures on abelian varieties over finite fields.',
+    why: 'Milne had shown years earlier that the CM case would imply the Tate conjecture for abelian varieties over finite fields.',
+    source: MILNE,
+  },
+  {
+    id: 'tate-divisors',
+    date: '2026-12-19',
+    precision: 'day',
+    kind: 'claim',
+    status: 'claimed-unverified',
+    title: 'Claim: Tate conjecture for divisors',
+    what: 'An OpenAI preprint claims the Tate conjecture for divisors in positive characteristic. Its Lean proof covers varieties of dimension at most two over finite fields, and Andrew Sutherland re-ran the checks on that part.',
+    why: 'The finite-field counterpart of Lefschetz’s (1,1) theorem. The higher-dimensional statement has not been checked independently.',
+    source: OPENAI_TATE,
   },
 ];
 
@@ -615,7 +727,7 @@ export interface MapNode {
 export interface MapEdge {
   from: string;
   to: string;
-  label: 'implies' | 'implies (on X × X)' | 'special case of' | 'analogue of' | 'implies (claimed)';
+  label: 'implies' | 'implies (on X × X)' | 'special case of' | 'analogue of' | 'implies (Milne)';
 }
 
 export const MAP_NODES: MapNode[] = [
@@ -644,7 +756,7 @@ export const MAP_NODES: MapNode[] = [
     status: 'open',
     x: 100,
     y: 150,
-    text: 'One of Grothendieck’s standard conjectures: the inverse of the hard Lefschetz isomorphism is given by an algebraic cycle. It is a Hodge class on X × X, so the Hodge conjecture implies it (Voisin). Open in general; Foster’s preprint, not yet refereed, proves it for generalised Kummer varieties.',
+    text: 'One of Grothendieck’s standard conjectures: the inverse of the hard Lefschetz isomorphism is given by an algebraic cycle. It is a Hodge class on X × X, so the Hodge conjecture implies it (Voisin). Open in general; preprints of 2026, not yet refereed, prove it for hyper-Kähler varieties of generalised Kummer type.',
   },
   {
     id: 'kunneth',
@@ -698,16 +810,16 @@ export const MAP_NODES: MapNode[] = [
     status: 'open',
     x: 330,
     y: 430,
-    text: 'The analogue for varieties over finite and number fields, with ℓ-adic cohomology and the Galois action in place of Hodge types. Open, and like the Hodge conjecture known only in special cases.',
+    text: 'The analogue for varieties over finite and number fields, with ℓ-adic cohomology and the Galois action in place of Hodge types. Open in general. The CM case of the Hodge conjecture, claimed in 2026, would imply it for abelian varieties over finite fields, by theorems of Milne. A December 2026 preprint claims it for divisors in positive characteristic.',
   },
   {
     id: 'cm',
     label: 'CM abelian varieties',
-    sub: 'claimed, October 2026',
+    sub: 'claimed, with a Lean proof',
     status: 'claimed',
     x: 470,
     y: 360,
-    text: 'OpenAI’s preprint claims the rational Hodge conjecture for every abelian variety with complex multiplication, and states consequences for the Tate and standard conjectures. The main statement is formalised in Lean; the consequences are not. Not independently verified as of 28 November 2026.',
+    text: 'OpenAI’s preprint claims the rational Hodge conjecture for every abelian variety with complex multiplication. The main statement is formalised in Lean, van Hoften and Sempliner have written out their own version of the proof, and Milne has explained its consequences for the Tate and standard conjectures. None of these papers is refereed yet, and we found no completed outside re-run of the Lean proof.',
   },
 ];
 
@@ -721,7 +833,7 @@ export const MAP_EDGES: MapEdge[] = [
   { from: 'hodge', to: 'cdk', label: 'implies' },
   { from: 'hodge', to: 'number-fields', label: 'implies' },
   { from: 'cm', to: 'hodge', label: 'special case of' },
-  { from: 'cm', to: 'tate', label: 'implies (claimed)' },
+  { from: 'cm', to: 'tate', label: 'implies (Milne)' },
   { from: 'tate', to: 'hodge', label: 'analogue of' },
 ];
 

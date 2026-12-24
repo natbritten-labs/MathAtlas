@@ -6,11 +6,13 @@ import { DeepDive } from '@/components/shared/DeepDive';
 import { MostFunctionsAreHard } from '@/components/PvsNP/Circuits/MostFunctionsAreHard';
 import { CircuitGolf } from '@/components/PvsNP/Circuits/CircuitGolf';
 import { ParityAgainstShallow } from '@/components/PvsNP/Circuits/ParityAgainstShallow';
+import { SameSumDifferentSigns } from '@/components/PvsNP/Circuits/SameSumDifferentSigns';
+import { VERIFIED_ON } from '@/lib/pnp/state-of-play';
 
 export const metadata: Metadata = {
   title: 'Circuits and Lower Bounds | P versus NP | MathAtlas',
   description:
-    'How many gates does a function need? Count circuits against functions, find the smallest formula for all 65,536 functions of four inputs, play circuit golf against a proven par, and watch random restrictions flatten a shallow circuit while parity survives.',
+    'How many gates does a function need? Count circuits against functions, find the smallest formula for all 65,536 functions of four inputs, play circuit golf against a proven par, watch random restrictions flatten a shallow circuit while parity survives, and see why the determinant is easy and the permanent is hard.',
 };
 
 export default function CircuitsPage() {
@@ -154,6 +156,49 @@ export default function CircuitsPage() {
         </DeepDive>
       </section>
 
+      {/* Demo 4 */}
+      <section className="mt-12 space-y-4">
+        <SectionHeader
+          title="Same Sum, Different Signs"
+          theme="indigo"
+          description={
+            <p>
+              The determinant and the permanent add up the same products, and only the signs differ. Tap entries to build a matrix, run
+              the row operations, and see which of the two survives the shortcut.
+            </p>
+          }
+        />
+        <SameSumDifferentSigns />
+        <DeepDive title="VP ≠ VNP: The Question with Plus and Times" accentColor="indigo">
+          <p>
+            In 1979 Leslie Valiant asked a version of P versus NP about polynomials. An <strong>arithmetic circuit</strong> starts
+            from variables and constants, and each gate adds or multiplies two earlier results. <strong>VP</strong> is the class of
+            polynomial families (of polynomially bounded degree) with circuits of polynomial size, and the determinant is in it.{' '}
+            <strong>VNP</strong> allows a sum of exponentially many terms, each easy to compute. The permanent is in VNP, and Valiant
+            proved that it is complete there over every field where 1 + 1 ≠ 0: if the permanent had small arithmetic circuits, so
+            would everything in VNP. Where 1 + 1 = 0 a minus sign changes nothing, and the permanent is the determinant.
+          </p>
+          <p>
+            <strong>The proofs of 2026.</strong> In November 2026 two AI laboratories released proofs that VP ≠ VNP over every field.
+            Anthropic’s paper, by its model Claude, shows that the permanent of an m × m matrix needs more than m to the power
+            c·(log m)<sup>1/3</sup> gates, which eventually passes every polynomial. OpenAI’s papers reach the same separation by their
+            own argument. Both come with Lean proofs. Carlos Toledo, who has no part in either laboratory, rebuilt
+            Anthropic’s, ran it through three checkers and derived the textbook statement from it in Lean. We found no outside re-run of
+            OpenAI’s. Anthropic’s own notes say that no human mathematician has checked the argument. As of{' '}
+            {VERIFIED_ON} neither paper has been refereed. The best method known for the permanent still takes about 2<sup>n</sup>{' '}
+            steps, so a wide gap remains between the bound and the algorithm.
+          </p>
+          <p>
+            <strong>Why it is not P ≠ NP.</strong> An arithmetic circuit has to compute the polynomial itself, correct for all values
+            in the field, using only plus and times. A Boolean circuit reads bits, may use any trick on them, and only has to be right
+            on the inputs it is given. So a lower bound for the first says nothing about the second. The known implication runs the
+            other way. Peter Bürgisser showed that if VP = VNP, then every problem in NP would have small Boolean circuits (over ℂ the
+            argument uses the Riemann hypothesis for Dedekind zeta functions). So VP ≠ VNP was the weaker statement of the two, the one
+            expected to fall first, and P versus NP is as open as it was.
+          </p>
+        </DeepDive>
+      </section>
+
       <SummaryCard title="Key Takeaways" theme="indigo">
         <ul className="space-y-2 text-sm">
           <li>
@@ -170,6 +215,10 @@ export default function CircuitsPage() {
           <li>
             Restricted circuits can be beaten: parity is not in AC⁰, because random restrictions flatten shallow
             circuits and leave parity intact.
+          </li>
+          <li>
+            For circuits that only add and multiply, Lean proofs of November 2026 say that the permanent needs more than polynomial
+            size (VP ≠ VNP). Anthropic’s has been re-checked independently, neither is refereed yet, and they do not settle P versus NP.
           </li>
         </ul>
       </SummaryCard>

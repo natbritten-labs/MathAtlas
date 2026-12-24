@@ -13,7 +13,7 @@
  *    elimination) to show two SAT-like problems that are easy.
  *
  * Every entry was checked against the source it links to. The facts were last
- * verified on 21 November 2026 (VERIFIED_ON); anything dated after that is not
+ * verified on 24 December 2026 (VERIFIED_ON); anything dated after that is not
  * known to this file.
  */
 import { mulberry32, randomKCnf, type Assignment, type Formula } from '@/lib/complexity/cnf';
@@ -21,7 +21,7 @@ import { dpll } from '@/lib/complexity/dpll';
 import { PNP_PAGES } from '@/lib/p-versus-np-config';
 
 /** The day the facts in this file were last checked against their sources. */
-export const VERIFIED_ON = '21 November 2026';
+export const VERIFIED_ON = '24 December 2026';
 
 // ---------------------------------------------------------------------------
 // Statuses
@@ -30,36 +30,36 @@ export const VERIFIED_ON = '21 November 2026';
 /**
  *  - proved:       a theorem, published after peer review
  *  - preprint:     a proof posted publicly, not yet through peer review
- *  - claimed:      a claim under examination; not accepted, not refuted
+ *  - lean-checked: a Lean proof that people outside the authors have re-checked; not yet refereed
  *  - not-accepted: a claimed proof that the research community rejected
  *  - conjecture:   a precise statement that nobody has proved
  *  - belief:       what most researchers expect, measured by a poll
  *  - milestone:    a question posed, a definition made, a prize announced
  */
-export type Status = 'proved' | 'preprint' | 'claimed' | 'not-accepted' | 'conjecture' | 'belief' | 'milestone';
+export type Status = 'proved' | 'lean-checked' | 'preprint' | 'not-accepted' | 'conjecture' | 'belief' | 'milestone';
 
-export const STATUSES: readonly Status[] = ['proved', 'preprint', 'claimed', 'not-accepted', 'conjecture', 'belief', 'milestone'];
+export const STATUSES: readonly Status[] = ['proved', 'lean-checked', 'preprint', 'not-accepted', 'conjecture', 'belief', 'milestone'];
 
 export const STATUS_LABEL: Record<Status, string> = {
   proved: 'Proved and published',
+  'lean-checked': 'Lean proof, re-checked independently, not yet refereed',
   preprint: 'Proved in a preprint, not yet peer reviewed',
-  claimed: 'Claimed, under review',
   'not-accepted': 'Claimed, not accepted',
   conjecture: 'Conjecture',
   belief: 'Belief',
   milestone: 'Milestone',
 };
 
-/** The lesson of the Computational Complexity module about the October 2026 claims. */
+/** The lesson of the Computational Complexity module about the October 2026 proofs against ETH. */
 export const CLAIMED_REFUTATION_PATH = '/computational-complexity/a-claimed-refutation';
 
-/** Where a `lesson` field points: a lesson of this module by slug, or the Claimed Refutation lesson by path. */
+/** Where a `lesson` field points: a lesson of this module by slug, or the ETH lesson by path. */
 export function lessonHref(lesson: string): string {
   return lesson.startsWith('/') ? lesson : `/p-versus-np/${lesson}`;
 }
 
 export function lessonTitle(lesson: string): string {
-  if (lesson === CLAIMED_REFUTATION_PATH) return 'A Claimed Refutation';
+  if (lesson === CLAIMED_REFUTATION_PATH) return 'The Case Against ETH';
   return PNP_PAGES.find((p) => p.slug === lesson)?.title ?? lesson;
 }
 
@@ -302,6 +302,19 @@ export const TIMELINE: TimelineEntry[] = [
     lesson: 'circuits',
   },
   {
+    id: 'vp-vnp',
+    lane: 'lower-bounds',
+    year: 2026,
+    title: 'VP ≠ VNP: an algebraic cousin',
+    people: 'Claude (Anthropic); an OpenAI model, separately',
+    statement:
+      'Over every field, circuits that only add and multiply need more than polynomially many gates for some easily described polynomials, and for the permanent wherever it differs from the determinant; Carlos Toledo re-ran Anthropic’s Lean proof, and neither paper is refereed yet. Leslie Valiant asked the question in 1979, and it concerns arithmetic circuits: a yes does not imply P ≠ NP.',
+    status: 'lean-checked',
+    source: 'https://github.com/anthropics/formal-math/tree/main/vp-vnp',
+    sourceLabel: 'anthropics/formal-math, vp-vnp (November 2026)',
+    lesson: 'circuits',
+  },
+  {
     id: 'primality-tests',
     lane: 'power',
     year: 1976,
@@ -409,13 +422,39 @@ export const TIMELINE: TimelineEntry[] = [
     id: 'three-sum',
     lane: 'power',
     year: 2026,
-    title: 'Two fine-grained hypotheses fall',
+    title: 'Two fine-grained hypotheses challenged',
     people: 'Josh Alman, Virginia Vassilevska Williams',
     statement:
-      'A preprint gives algorithms for 3SUM in time about n to the power 1.9992 and for all-pairs shortest paths in about n to the power 2.9995, refuting two hypotheses that a large part of fine-grained complexity was built on. Both problems were already in P, so this says nothing direct about P versus NP.',
+      'A preprint gives algorithms for 3SUM in time about n to the power 1.9992 and for all-pairs shortest paths in about n to the power 2.9995, which would refute two hypotheses that a large part of fine-grained complexity was built on; it has a Lean formalisation, and we found no independent check of it. Both problems were already in P, so this says nothing direct about P versus NP.',
     status: 'preprint',
     source: 'https://arxiv.org/abs/2610.06783',
     sourceLabel: 'Alman and Vassilevska Williams, arXiv:2610.06783 (October 2026)',
+  },
+  {
+    id: 'unique-games',
+    lane: 'power',
+    year: 2026,
+    title: 'Unique Games: a Lean proof',
+    people: 'An OpenAI model',
+    statement:
+      'A proof of Subhash Khot’s 2002 conjecture, and with it that the simple factor-2 algorithm for vertex cover and the Goemans–Williamson algorithm for Max Cut cannot be improved unless P = NP. MathVet, an independent reviewer, re-ran the Lean check, Ariel Elboim wrote a short version of the proof, and none of it is refereed yet.',
+    status: 'lean-checked',
+    source: 'https://github.com/openai/math/blob/main/lean/docs/102.md',
+    sourceLabel: 'openai/math, family 102 (October 2026)',
+    lesson: 'hardness-of-approximation',
+  },
+  {
+    id: 'eth-lean',
+    lane: 'power',
+    year: 2026,
+    title: 'Two Lean proofs against ETH',
+    people: 'An unnamed OpenAI model; Claude (Anthropic)',
+    statement:
+      'In late October 2026, hours apart, two AI laboratories each release a machine-written paper with a Lean proof that 3-SAT can be solved in sub-exponential time, which would make the Exponential Time Hypothesis false; Totó Busnello and Carlos Toledo each re-ran both, and neither is refereed yet. A sub-exponential algorithm is not a polynomial one, so P versus NP is exactly as open as before.',
+    status: 'lean-checked',
+    source: 'https://ethdiscussion.blog/2026/10/30/lean-replications/',
+    sourceLabel: 'ETH: Community Examination and Discussion, Lean replications (30 October 2026)',
+    lesson: CLAIMED_REFUTATION_PATH,
   },
   {
     id: 'hirahara-2018',
@@ -478,19 +517,6 @@ export const TIMELINE: TimelineEntry[] = [
     source: 'https://blog.computationalcomplexity.org/2025/08/some-thoughts-on-journals-refereeing.html',
     sourceLabel: 'Allender, guest post on the Computational Complexity blog (4 August 2025)',
   },
-  {
-    id: 'eth-claims',
-    lane: 'claims',
-    year: 2026,
-    title: 'Sub-exponential 3-SAT, claimed twice',
-    people: 'An unnamed OpenAI model; Claude (Anthropic)',
-    statement:
-      'In late October 2026, hours apart, two AI laboratories each release a machine-written paper with a Lean proof, claiming 3-SAT can be solved in sub-exponential time, which would refute the Exponential Time Hypothesis. A sub-exponential algorithm is not a polynomial one: even if both claims are right, P versus NP is exactly as open as before.',
-    status: 'claimed',
-    source: 'https://ethdiscussion.blog/2026/10/26/eth-refutation-examination-and-discussion/',
-    sourceLabel: 'Impagliazzo, Paturi and Williams, ETH refutation: examination and discussion (26 October 2026)',
-    lesson: CLAIMED_REFUTATION_PATH,
-  },
 ];
 
 /** The entries known by the end of `year`. */
@@ -509,7 +535,7 @@ export const FIRST_YEAR = TIMELINE.reduce((min, e) => Math.min(min, e.year), Inf
 export const LAST_YEAR = TIMELINE.reduce((max, e) => Math.max(max, e.endYear ?? e.year), -Infinity);
 
 // ---------------------------------------------------------------------------
-// The October 2026 claims: status as verified
+// The October 2026 proofs against ETH: status as verified
 // ---------------------------------------------------------------------------
 
 export interface DatedFact {
@@ -521,9 +547,9 @@ export interface DatedFact {
 }
 
 /**
- * What the primary sources said about the two sub-exponential 3-SAT claims on
- * VERIFIED_ON, oldest first. No source reported an independent human verdict
- * in either direction, and none reported an error.
+ * What the sources said about the two sub-exponential 3-SAT algorithms, oldest
+ * first, up to VERIFIED_ON. No source reported an error, and neither paper has
+ * been through peer review.
  */
 export const ETH_CLAIM_STATUS: DatedFact[] = [
   {
@@ -558,9 +584,33 @@ export const ETH_CLAIM_STATUS: DatedFact[] = [
   },
   {
     date: '21 November 2026',
-    text: 'Neither repository has withdrawn or amended its claim, the working group has published no verdict, and we found no public report of an error. Follow-up preprints already build on the algorithms; that is not verification either.',
+    text: 'Neither repository has withdrawn or amended its paper, and we found no public report of an error.',
     source: 'https://ethdiscussion.blog/',
     sourceLabel: 'ETH: Community Examination and Discussion (checked with both repositories)',
+  },
+  {
+    date: '27 November 2026',
+    text: 'Noam Mazor and Rafael Pass post “Counting from Geographic Information Retrieval: An Elementary Refutation of ETH”, a different proof, not yet refereed.',
+    source: 'https://eccc.weizmann.ac.il/report/2026/347/',
+    sourceLabel: 'ECCC report TR26-347',
+  },
+  {
+    date: '21 December 2026',
+    text: 'Quanta Magazine treats the hypothesis as disproved, after interviews with Impagliazzo, Williams and others in the field.',
+    source: 'https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/',
+    sourceLabel: 'Klarreich, Quanta Magazine',
+  },
+  {
+    date: '24 December 2026',
+    text: 'Carlos Toledo’s audit reports running both Lean proofs through two independent kernels, and a proof in Lean that each formal statement contradicts the textbook hypothesis in that paper’s own machine model.',
+    source: 'https://carlostoledo.co/eth',
+    sourceLabel: 'Carlos Toledo, ETH check',
+  },
+  {
+    date: '24 December 2026',
+    text: 'Ryan Williams’s lecture notes give a self-contained proof that the strong hypothesis fails and say of ETH and SETH that “both hypotheses are now false”. The working group has published no formal verdict, and no paper has been refereed yet.',
+    source: 'https://people.csail.mit.edu/rrw/ai-findings/eth-notes.pdf',
+    sourceLabel: 'Williams, notes on the refutation of ETH',
   },
 ];
 
@@ -589,7 +639,7 @@ export const FRONTIER: FrontierResult[] = [
     id: '3sat-randomised',
     side: 'algorithms',
     year: 2021,
-    title: 'Fastest proved 3-SAT algorithm',
+    title: 'Fastest published 3-SAT algorithm',
     bound: 'about 1.307ⁿ',
     people: 'Paturi, Pudlák, Saks, Zane; Hertli; Hansen, Kaplan, Zamir, Zwick; Scheder',
     statement:
@@ -602,7 +652,7 @@ export const FRONTIER: FrontierResult[] = [
     id: '3sat-deterministic',
     side: 'algorithms',
     year: 2018,
-    title: 'Fastest proved 3-SAT algorithm without coin flips',
+    title: 'Fastest published 3-SAT algorithm without coin flips',
     bound: 'about 1.328ⁿ',
     people: 'Sixue Liu',
     statement: 'The best deterministic bound, from derandomised local search combined with branching.',
@@ -611,15 +661,15 @@ export const FRONTIER: FrontierResult[] = [
     sourceLabel: 'Liu, Chain, generalization of covering code, and deterministic algorithm for k-SAT (ICALP 2018)',
   },
   {
-    id: '3sat-claimed',
+    id: '3sat-subexponential',
     side: 'algorithms',
     year: 2026,
     title: 'Sub-exponential 3-SAT',
     bound: '2 to a power that is a vanishing fraction of n',
     people: 'An unnamed OpenAI model; Claude (Anthropic)',
     statement:
-      'Two machine-written papers claim that 3-SAT can be solved in time 2 to the power n·(log log n)/√(log n), up to a constant in the exponent. Under review; not polynomial time.',
-    status: 'claimed',
+      'Two machine-written papers with Lean proofs, re-checked independently but not yet refereed, say that 3-SAT can be solved in time 2 to the power n·(log log n)/√(log n), up to a constant in the exponent. It overtakes the algorithms above only for astronomically large n, and it is not polynomial time.',
+    status: 'lean-checked',
     source: 'https://github.com/anthropics/formal-math/tree/main/eth',
     sourceLabel: 'anthropics/formal-math, eth (see also openai/math)',
   },
@@ -662,13 +712,26 @@ export const FRONTIER: FrontierResult[] = [
     sourceLabel: 'Li, Symmetric exponential time requires near-maximum circuit size: simplified, truly uniform (2023)',
   },
   {
+    id: 'arithmetic-circuits',
+    side: 'lower-bounds',
+    year: 2026,
+    title: 'Arithmetic circuits for the permanent',
+    bound: 'm to the power c·(log m)^(1/3) gates',
+    people: 'Claude (Anthropic); an OpenAI model',
+    statement:
+      'For the m × m permanent over any field where 1 + 1 ≠ 0, using only additions and multiplications. This grows faster than every polynomial, but arithmetic circuits are a different model from the Boolean ones above, and the bound does not carry over.',
+    status: 'lean-checked',
+    source: 'https://github.com/anthropics/formal-math/tree/main/vp-vnp',
+    sourceLabel: 'anthropics/formal-math, vp-vnp',
+  },
+  {
     id: 'acc-frontier',
     side: 'lower-bounds',
     year: 2018,
     title: 'Strongest circuit class with a superpolynomial bound',
     bound: 'ACC⁰, against nondeterministic quasi-polynomial time',
     people: 'Murray, Williams',
-    statement: 'Constant depth with counting gates is as far as superpolynomial lower bounds reach.',
+    statement: 'For Boolean circuits, constant depth with counting gates is as far as superpolynomial lower bounds reach.',
     status: 'proved',
     source: 'https://eccc.weizmann.ac.il/report/2017/188/',
     sourceLabel: 'Murray and Williams, ECCC report TR17-188',
@@ -680,10 +743,10 @@ export const FRONTIER: FrontierResult[] = [
     title: 'The Exponential Time Hypothesis',
     bound: 'for some δ > 0, 3-SAT needs 2 to the δn steps',
     people: 'Russell Impagliazzo, Ramamohan Paturi',
-    statement: 'Stronger than P ≠ NP, and the basis of many conditional lower bounds. Now the subject of two claimed refutations.',
-    status: 'conjecture',
-    source: 'https://doi.org/10.1006/jcss.2000.1727',
-    sourceLabel: 'Impagliazzo and Paturi, On the complexity of k-SAT (1999; journal version 2001)',
+    statement: 'Stronger than P ≠ NP, and the basis of many conditional lower bounds. Lean proofs of October 2026 say that it is false: the status shown is that of its negation.',
+    status: 'lean-checked',
+    source: 'https://ethdiscussion.blog/2026/10/30/lean-replications/',
+    sourceLabel: 'ETH: Community Examination and Discussion; the hypothesis is from Impagliazzo and Paturi, On the complexity of k-SAT (1999)',
   },
   {
     id: 'belief',
@@ -1118,7 +1181,7 @@ export const PRESETS: Preset[] = [
     id: 'eth-false',
     name: 'ETH is false',
     assumptions: [F('eth')],
-    watch: 'Only SETH falls with it. P = NP, P ≠ NP, cryptography and everything else stay open: this is what the 2026 claims would settle, if they are right.',
+    watch: 'Only SETH falls with it. P = NP, P ≠ NP, cryptography and everything else stay open. This is what the Lean proofs of October 2026, not yet refereed, would settle.',
   },
   {
     id: 'owf',

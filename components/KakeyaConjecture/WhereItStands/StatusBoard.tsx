@@ -7,9 +7,9 @@ import { INK } from '../shared/canvas';
 
 /** The dated status board, filterable by status and by area. */
 
-const STATUS_COLOUR: Record<Status, string> = { proved: INK.proved, open: INK.open, unverified: INK.open, data: INK.data };
-const STATUS_TONE = { proved: 'emerald', open: 'violet', unverified: 'violet', data: 'orange' } as const;
-const STATUSES: Status[] = ['proved', 'open', 'unverified', 'data'];
+const STATUS_COLOUR: Record<Status, string> = { proved: INK.proved, checked: INK.field, unverified: INK.open, data: INK.data };
+const STATUS_TONE = { proved: 'emerald', checked: 'teal', unverified: 'violet', data: 'orange' } as const;
+const STATUSES = (Object.keys(STATUS_LABELS) as Status[]).filter((s) => STATUS_CARDS.some((c) => c.status === s));
 const AREAS = Object.keys(AREA_LABELS) as Area[];
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -31,7 +31,6 @@ export function StatusBoard() {
     else next.add(v);
     apply(next);
   };
-  const counts = STATUSES.map((s) => cards.filter((c) => c.status === s).length);
 
   return (
     <DemoFrame>
@@ -40,7 +39,7 @@ export function StatusBoard() {
           <article key={c.id} className="rounded-lg border bg-background/40 p-3" style={{ borderLeft: `4px solid ${STATUS_COLOUR[c.status]}` }}>
             <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-wide text-muted-foreground">
               <span style={{ color: STATUS_COLOUR[c.status] }}>
-                {c.status === 'open' ? '○ ' : c.status === 'unverified' ? '◐ ' : '● '}
+                {c.status === 'unverified' ? '◐ ' : '● '}
                 {STATUS_LABELS[c.status]}
               </span>
               <span>
@@ -58,7 +57,7 @@ export function StatusBoard() {
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs text-muted-foreground">Status:</span>
           {STATUSES.map((s) => (
-            <ToggleButton key={s} tone={STATUS_TONE[s]} pressed={statuses.has(s)} onPressedChange={() => toggle(statuses, s, setStatuses)}>
+            <ToggleButton key={s} tone={STATUS_TONE[s]} pressed={statuses.has(s)} onPressedChange={() => toggle(statuses, s, setStatuses)} className="h-auto min-h-7 max-w-full whitespace-normal py-1 text-left">
               {STATUS_LABELS[s]}
             </ToggleButton>
           ))}
@@ -71,9 +70,9 @@ export function StatusBoard() {
             </ToggleButton>
           ))}
         </div>
-        <BoardCallout shown={cards.length} counts={counts} newest={cards[0]?.date} />
+        <BoardCallout shown={cards.length} counts={(s) => cards.filter((c) => c.status === s).length} newest={cards[0]?.date} />
         <DemoNote>
-          Emerald cards are proved results, violet cards are open problems (hollow) or unverified claims (half-filled), and orange cards record published facts such
+          Emerald cards are proved results, teal cards rest on a Lean proof that has been re-checked independently but not refereed, violet cards are unverified claims, and orange cards record published facts such
           as prizes. Cards are sorted newest first; each has its own date, and the board as a whole is dated {formatDate(AS_OF)}.
         </DemoNote>
       </DemoControls>
@@ -81,14 +80,18 @@ export function StatusBoard() {
   );
 }
 
-function BoardCallout({ shown, counts, newest }: { shown: number; counts: number[]; newest?: string }) {
+function BoardCallout({ shown, counts, newest }: { shown: number; counts: (s: Status) => number; newest?: string }) {
   if (!shown) return <DemoCallout>Turn on at least one status and one area.</DemoCallout>;
-  const [proved, open, unverified] = counts;
+  const proved = counts('proved');
+  const checked = counts('checked');
+  const unverified = counts('unverified');
   const age = newest ? Math.round((dateValue(AS_OF) - dateValue(newest)) / 30.4) : 0;
   return (
-    <DemoCallout tone={unverified ? 'violet' : 'emerald'}>
-      {shown} card{shown === 1 ? '' : 's'}: {proved} proved, {open} open, {unverified} unverified. {unverified ? `The unverified claim${unverified === 1 ? ' is one of' : 's are'} the OpenAI announcements of autumn 2026; ${unverified === 1 ? 'it has not' : unverified === 2 ? 'neither has' : 'none has'} been refereed or independently checked, so ${unverified === 1 ? 'it does' : 'they do'} not change the status of the problems they address. ` : ''}
-      {age < 1 ? 'The newest card shown was checked this month' : `The newest card shown is about ${age} month${age === 1 ? '' : 's'} old`}; statuses like these date quickly.
+    <DemoCallout tone={unverified ? 'violet' : checked ? 'teal' : 'emerald'}>
+      {shown} card{shown === 1 ? '' : 's'}: {proved} proved, {checked} with a re-checked Lean proof, {unverified} unverified.{' '}
+      {unverified ? `The unverified card${unverified === 1 ? ' is a manuscript' : 's are manuscripts'} of September 2026 that nobody outside OpenAI has reported checking. ` : ''}
+      {checked ? 'The re-checked proof is the one of October 2026 for local smoothing, which no journal has refereed. ' : ''}
+      {age < 1 ? 'The newest card shown is from this month' : `The newest card shown is about ${age} month${age === 1 ? '' : 's'} old`}; statuses like these date quickly.
     </DemoCallout>
   );
 }

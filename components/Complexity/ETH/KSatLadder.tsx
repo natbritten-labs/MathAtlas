@@ -185,21 +185,21 @@ export function KSatLadder() {
   const worldText: Record<World, React.ReactNode> = {
     eth: (
       <>
-        <strong>ETH world.</strong> The true exponent s₃ is some positive number — nobody knows which. It is at most
-        PPSZ’s 0.386 (an algorithm exists) and, if ETH holds, at least something above 0. Since s<sub>k</sub> never decreases
+        <strong>ETH world.</strong> Here the true exponent s₃ is some positive number, at most
+        PPSZ’s 0.386 because that algorithm exists. Since s<sub>k</sub> never decreases
         with k, the whole ladder from k = 3 up stays off the floor.
       </>
     ),
     seth: (
       <>
-        <strong>SETH world.</strong> The true s<sub>k</sub> climbs all the way to 1: for every ε &gt; 0 some k-SAT needs
+        <strong>SETH world.</strong> Here the true s<sub>k</sub> climbs all the way to 1: for every ε &gt; 0 some k-SAT needs
         2<sup>(1−ε)n</sup>. The dashed curve is a schematic shape, not data; SETH says only where it ends up.
       </>
     ),
     neither: (
       <>
-        <strong>No hypothesis.</strong> What is proved is only the coloured upper bounds. Nothing rules out
-        s₃ = 0 — a 2<sup>o(n)</sup> algorithm for 3-SAT — and that would not even contradict P ≠ NP.
+        <strong>No hypothesis.</strong> The coloured upper bounds are proved, and nothing holds the exponents off the floor. The Lean proofs
+        of October 2026, re-checked independently and not yet refereed, put every s<sub>k</sub> at 0: a 2<sup>o(n)</sup> algorithm for k-SAT, which would not contradict P ≠ NP.
       </>
     ),
   };

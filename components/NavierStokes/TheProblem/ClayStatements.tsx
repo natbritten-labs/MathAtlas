@@ -56,7 +56,7 @@ export function ClayStatements() {
               {bearing.map((e) => (
                 <li key={e.id}>
                   <span className="font-medium">{e.who}</span> ({e.date.slice(0, 10)}): {e.what}{' '}
-                  <span className={e.standing === 'theorem' ? 'text-emerald-500' : 'text-amber-500'}>[{e.standing === 'claimed' ? 'claimed, not refereed' : e.standing}]</span>
+                  <span className={e.standing === 'theorem' ? 'text-emerald-500' : 'text-amber-500'}>[{e.standing === 'claimed' ? 'claimed, not refereed' : e.standing === 'checked' ? 'Lean proof, re-checked independently, not yet refereed' : e.standing}]</span>
                 </li>
               ))}
             </ul>

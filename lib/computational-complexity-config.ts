@@ -5,7 +5,7 @@
  * One puzzle — can these true/false switches be set so that every clause is
  * happy? — and the whole theory of hardness grows out of it: smarter search,
  * reductions, P versus NP, the Exponential Time Hypothesis, fine-grained
- * lower bounds, and the 2026 claims that ETH is false.
+ * lower bounds, and the 2026 case against ETH.
  */
 
 interface ComplexityPageInfo {
@@ -62,15 +62,15 @@ export const COMPLEXITY_PAGES: ComplexityPageInfo[] = [
     title: 'Fine-Grained Complexity',
     shortTitle: 'Fine-Grained',
     description:
-      'If SETH holds, edit distance can’t beat n². Split-and-list, orthogonal vectors, and lower bounds for problems already in P',
+      'How a hypothesis about SAT says edit distance can’t beat n². Split-and-list, orthogonal vectors, and lower bounds for problems already in P',
     demoCount: 3,
   },
   {
     slug: 'a-claimed-refutation',
-    title: 'A Claimed Refutation',
-    shortTitle: 'The 2026 Claims',
+    title: 'The Case Against ETH',
+    shortTitle: 'Against ETH',
     description:
-      'In October 2026 OpenAI and Anthropic each posted a Lean-checked algorithm said to break ETH. What they claim, what Lean checks, and why SAT is not suddenly easy',
+      'In October 2026 OpenAI and Anthropic each posted a Lean-checked algorithm that would break ETH. What they say, what Lean checks, and why SAT is not suddenly easy',
     demoCount: 3,
   },
 ];

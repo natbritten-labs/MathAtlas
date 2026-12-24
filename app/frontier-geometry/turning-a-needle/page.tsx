@@ -137,9 +137,9 @@ export default function TurningANeedlePage() {
           <p>
             In February 2025 Hong Wang and Joshua Zahl posted a proof that every Kakeya set in ℝ³ has
             Hausdorff dimension 3 (arXiv:2502.17655), building on their earlier work on “sticky”
-            Kakeya sets, where tubes pointing in nearby directions stay close together. The
-            conjecture is still open in four
-            dimensions and higher.
+            Kakeya sets, where tubes pointing in nearby directions stay close together. From four dimensions
+            up no refereed proof exists. A Lean proof released by OpenAI in October 2026 covers every dimension; it has been
+            re-checked independently, by the outside reviewer MathVet, and is not yet refereed.
           </p>
         </DeepDive>
       </section>

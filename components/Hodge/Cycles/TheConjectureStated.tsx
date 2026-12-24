@@ -46,7 +46,7 @@ type Status = 'proved' | 'preprint' | 'claimed' | 'withdrawn';
 const STATUS_LABEL: Record<Status, string> = {
   proved: 'proved',
   preprint: 'preprint, not yet refereed',
-  claimed: 'claimed, not independently verified',
+  claimed: 'claimed, with a Lean proof',
   withdrawn: 'withdrawn',
 };
 const STATUS_COLOUR: Record<Status, string> = {
@@ -96,18 +96,18 @@ const FAMILIES: Family[] = [
     detail: 'A second, independent proof for these fourfolds, through hyper-Kähler varieties.',
   },
   {
-    name: 'Hyper-Kähler varieties of generalised Kummer type, dimension divisible by 4',
-    who: 'Floccari and Fu, 2026',
+    name: 'Hyper-Kähler varieties of generalised Kummer type',
+    who: 'Floccari and Fu; Wen and Wen, 2026',
     status: 'preprint',
-    cells: (n, p) => n === 4 && p === 2,
-    detail: 'A preprint of October 2026, revised in November 2026.',
+    cells: (n, p) => (n === 4 || n === 6) && p >= 2 && p <= n - 2,
+    detail: 'Dimensions divisible by 4 in a preprint of October 2026, the remaining dimensions in two preprints of December 2026.',
   },
   {
     name: 'Abelian varieties with complex multiplication, every codimension',
     who: 'OpenAI, October 2026',
     status: 'claimed',
     cells: (n, p) => n >= 4 && p >= 2 && p <= n - 2,
-    detail: 'A preprint released in October 2026, with a Lean formalisation of the main statement; no independent expert verification yet.',
+    detail: 'A preprint released in October 2026, with a Lean formalisation of the main statement. Van Hoften and Sempliner have written their own version of the proof. None of it is refereed yet, and we found no completed outside re-run of the Lean proof.',
   },
   {
     name: 'Products of K3 surfaces',

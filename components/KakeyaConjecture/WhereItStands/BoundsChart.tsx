@@ -132,7 +132,7 @@ export function BoundsChart() {
         <DemoNote>
           Each curve is the formula from its paper, evaluated at every n; the ringed point is the largest at each n. Hausdorff bounds also bound Minkowski dimension,
           which is never smaller, so the Minkowski view includes them. Later improvements in particular dimensions (Katz and Tao 2002, Hickman, Rogers and Zhang
-          2019, Zahl 2021) are not plotted, so for n ≥ 5 the true records are somewhat higher than shown. The unverified 2026 claims are not plotted either.
+          2019, Zahl 2021) are not plotted, so for n ≥ 5 the true records are somewhat higher than shown. The Lean proof of October 2026, not yet refereed, gives n in every dimension; it is not plotted, because the chart keeps to published papers.
         </DemoNote>
       </DemoControls>
     </DemoFrame>
@@ -151,15 +151,15 @@ function BoundsCallout({ n, kind }: { n: number; kind: BoundKind }) {
   if (n === 4)
     return (
       <DemoCallout tone="violet">
-        In ℝ⁴ the best proved bound is 3.059 (Katz and Zahl), against the conjectured 4. A claim posted by OpenAI on 24 September 2026 says the answer is 4; it is
-        unverified, with no Lean proof released and no independent check reported.
+        In ℝ⁴ the best refereed bound is 3.059 (Katz and Zahl), against the conjectured 4. OpenAI’s Lean proof of October 2026, re-run independently but not yet
+        refereed, gives 4.
       </DemoCallout>
     );
   return (
     <DemoCallout tone="violet">
       In ℝ{superscript(n)} the best plotted {kind} bound is {fixed(b.value, 3)}, from {b.family.who}’s {b.family.formulaText}: {Math.round((100 * b.value) / n)}% of the way to {n}.
       The formulas grow like a constant times n with a constant below 1 (from 1/2 for Wolff to 4/7 for Katz–Tao’s Minkowski bound), so the gap widens as n grows.
-      The October 2026 local smoothing claim would close it in every dimension; it is unverified.
+      The Lean proof of October 2026, re-run independently but not yet refereed, closes it in every dimension.
     </DemoCallout>
   );
 }

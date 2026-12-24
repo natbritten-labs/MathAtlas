@@ -8,7 +8,7 @@ import { CLAIM_ANATOMY, type ClaimAnatomy as Anatomy, type InputStatus } from '@
 import { INK, useAnimationLoop } from '../shared/canvas';
 
 /**
- * What each bound rests on. Pick 246, 212 or 186: the tuple is rechecked here prime by prime,
+ * What each bound rests on. Pick 246, 212 or 186, the claims whose inputs are listed in public Lean code: the tuple is rechecked here prime by prime,
  * and every other input is marked as machine-checked in Lean, assumed, or checked separately.
  */
 
@@ -124,7 +124,7 @@ export function ClaimAnatomy() {
               : `Not admissible: every class mod ${report.blocker} is covered.`}
         </DemoCallout>
         <DemoNote>
-          Read from OpenAI’s README for PrimeGaps186, Appendix A of the draft by Charton et al., and the PrimeGapsLib README, all on 8 December 2026. “Checked in Lean” means the Lean kernel accepted the deduction; the statement still has to say what the paper says, and the inputs listed as assumed are not proved in Lean.
+          Read from OpenAI’s README for PrimeGaps186, Appendix A of the draft by Charton et al., and the PrimeGapsLib README, all in December 2026. “Checked in Lean” means the Lean kernel accepted the deduction; the statement still has to say what the paper says, and the inputs listed as assumed are not proved in Lean.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

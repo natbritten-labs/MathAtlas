@@ -13,7 +13,7 @@ import { ImplicationWeb } from '@/components/KakeyaConjecture/WhereItStands/Impl
 export const metadata: Metadata = {
   title: 'Where It Stands | The Kakeya Conjecture | MathAtlas',
   description:
-    'A dated status board for the Kakeya problem in December 2026: proved in ℝ² and ℝ³, the best proved bounds in higher dimensions, unverified 2026 claims, finite fields, and the Fourier-analytic conjectures that imply Kakeya.',
+    'A dated status board for the Kakeya problem in December 2026: proved in ℝ² and ℝ³, a re-checked Lean proof for every dimension that awaits referees, the best published bounds, finite fields, and the Fourier-analytic conjectures that imply Kakeya.',
 };
 
 const LINK = 'text-module hover:underline';
@@ -23,10 +23,10 @@ export default function WhereItStandsPage() {
     <KakeyaConjecturePageLayout slug="where-it-stands">
       <PageHeader title="Where It Stands" theme="fuchsia">
         <p>
-          The Kakeya set conjecture is proved in the plane (Davies, 1971) and in three dimensions (Wang and Zahl, 2025). From dimension four on it is open, and so is
-          the stronger maximal function conjecture from dimension three on. In the autumn of 2026 three manuscripts from OpenAI claimed much more; none has been
-          refereed or independently checked. This board records where each question stands <strong>as of December 2026</strong>, with its source and date. Emerald
-          marks what is proved, <strong>violet</strong> what is open or unverified, and orange published records.
+          The Kakeya set conjecture is proved in the plane (Davies, 1971) and in three dimensions (Wang and Zahl, 2025). In October 2026 OpenAI released a Lean proof of
+          a stronger conjecture, local smoothing, which would give the Kakeya set and maximal conjectures in every dimension. MathVet, an outside reviewer, has re-run the proof, and it has not yet been
+          refereed. This board records where each question stands <strong>as of 24 December 2026</strong>, with its source and date. Emerald
+          marks what is proved, teal what rests on that Lean proof, <strong>violet</strong> what is unverified, and orange published records.
         </p>
       </PageHeader>
 
@@ -34,12 +34,12 @@ export default function WhereItStandsPage() {
         <SectionHeader
           title="The Board"
           theme="fuchsia"
-          description={<p>Filter by status or by area. Hollow violet marks open problems; half-filled violet marks claims awaiting verification.</p>}
+          description={<p>Filter by status or by area. Teal marks a Lean proof that has been re-checked but not refereed; violet marks claims that nobody outside has checked.</p>}
         />
         <ClientOnly minHeight={1100}>
           <StatusBoard />
         </ClientOnly>
-        <DeepDive title="The 2026 claims" accentColor="fuchsia">
+        <DeepDive title="The 2026 proofs and claims" accentColor="fuchsia">
           <p>
             OpenAI&rsquo;s public openai/math repository, opened on 6 October 2026, holds two Kakeya manuscripts dated September 2026: &ldquo;The Kakeya
             maximal conjecture in three dimensions&rdquo; (23 September, 97 pages) and &ldquo;Every Four-Dimensional Kakeya Set Has Full Hausdorff
@@ -48,10 +48,15 @@ export default function WhereItStandsPage() {
           </p>
           <p>
             On 26 October 2026 OpenAI announced a 59-page manuscript dated 25 October 2026, &ldquo;Local smoothing for the Euclidean wave equation&rdquo;,
-            claiming Sogge&rsquo;s local smoothing conjecture in every spatial dimension n ≥ 2. Its abstract also claims the Bochner–Riesz conjecture, the
-            Kakeya and Nikodym maximal conjectures, and so full dimension for Kakeya sets in every ℝⁿ. A Lean formalisation targeting these statements was released
-            with it. As of December 2026 neither the paper nor the formalisation has been refereed or independently checked, so all three claims are recorded as
-            unverified, and the status of the problems they address is unchanged here.
+            on Sogge&rsquo;s local smoothing conjecture in every spatial dimension n ≥ 2. Its abstract also claims the Bochner–Riesz conjecture, the
+            Kakeya and Nikodym maximal conjectures, and so full dimension for Kakeya sets in every ℝⁿ. The Lean proof released with it covers local smoothing,
+            Bochner–Riesz, restriction to the sphere, the Kakeya maximal estimate and the Kakeya set conjecture; the Nikodym maximal conjecture is not among its statements.
+          </p>
+          <p>
+            MathVet, a reviewer with no ties to the laboratories, rebuilt that proof, and Lean&rsquo;s Comparator tool accepted it on 31 October 2026. MathVet also compared the
+            formal statement with the paper and judged that it says what the paper&rsquo;s main theorem says; that reading was done by AI agents, so it is not an expert review. That is an independent check of the Lean proof, and no
+            substitute for referees: as of 24 December 2026 no journal has accepted the paper. The two September manuscripts are separate arguments and remain unchecked, although
+            the October proof reaches their conclusions.
           </p>
           <p>
             Hong Wang received the Fields Medal at the International Congress of Mathematicians in Philadelphia in July 2026, cited for work including the Kakeya
@@ -62,12 +67,12 @@ export default function WhereItStandsPage() {
 
       <section className="mt-12 space-y-4">
         <SectionHeader
-          title="The Best Proved Bounds in ℝⁿ"
+          title="The Best Published Bounds in ℝⁿ"
           theme="fuchsia"
           description={
             <p>
-              The best proved lower bounds for the dimension of Kakeya sets in dimensions 2 to 12, computed from the formulas in the papers, against the conjectured
-              value n.
+              The best lower bounds in published papers for the dimension of Kakeya sets in dimensions 2 to 12, computed from their formulas, against the conjectured
+              value n. The Lean proof of October 2026 gives n itself, and awaits referees.
             </p>
           }
         />
@@ -124,7 +129,7 @@ export default function WhereItStandsPage() {
           </p>
           <p>
             No arrow back from Kakeya to restriction is known, so a proof of Kakeya in all dimensions would not by itself settle restriction. That is why the
-            October 2026 local smoothing claim, if it survives checking, would matter well beyond Kakeya.
+            October 2026 proof of local smoothing matters well beyond Kakeya.
           </p>
         </DeepDive>
       </section>
@@ -132,10 +137,10 @@ export default function WhereItStandsPage() {
       <SummaryCard title="Key Takeaways" theme="fuchsia">
         <ul className="space-y-2 text-sm">
           <li>Proved: Kakeya sets have full dimension in ℝ² (Davies 1971) and ℝ³ (Wang and Zahl 2025); the maximal function is controlled in ℝ² (Córdoba 1977).</li>
-          <li>Open: the maximal function conjecture in ℝ³, and both conjectures from ℝ⁴ on, where the best proved set bound is 3.059 (Katz and Zahl).</li>
-          <li>Unverified: OpenAI’s claims of the maximal conjecture in ℝ³ and full dimension in ℝ⁴ (September 2026), and of local smoothing in all dimensions (October 2026).</li>
+          <li>Lean proof, re-checked independently, not yet refereed: local smoothing in all dimensions (OpenAI, October 2026), and with it the Kakeya set and maximal conjectures in every ℝⁿ.</li>
+          <li>The best refereed bound in ℝ⁴ is 3.059 (Katz and Zahl). OpenAI’s separate manuscripts of September 2026 on ℝ³ and ℝ⁴ remain unverified.</li>
           <li>Settled over finite fields: Dvir (2008), with the sharp constant from Bukh and Chao (2021).</li>
-          <li>Restriction, Bochner–Riesz and local smoothing each imply the Kakeya set conjecture, and all are open for n ≥ 3.</li>
+          <li>Restriction, Bochner–Riesz and local smoothing each imply the Kakeya set conjecture. For n ≥ 3 all three rest on the same Lean proof, which covers restriction for the sphere.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}

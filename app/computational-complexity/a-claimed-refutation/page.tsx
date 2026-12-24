@@ -7,22 +7,24 @@ import { DeepDive } from '@/components/shared/DeepDive';
 import { WhereTheBoundBites } from '@/components/Complexity/Claim/WhereTheBoundBites';
 import { WhatWouldFall } from '@/components/Complexity/Claim/WhatWouldFall';
 import { WhatLeanChecks } from '@/components/Complexity/Claim/WhatLeanChecks';
+import { VERIFIED_ON } from '@/lib/pnp/state-of-play';
 
 export const metadata: Metadata = {
-  title: 'A Claimed Refutation | Computational Complexity | MathAtlas',
+  title: 'The Case Against ETH | Computational Complexity | MathAtlas',
   description:
-    'In October 2026 OpenAI and Anthropic each posted a Lean-formalized algorithm said to count 3-SAT solutions in subexponential time, refuting the Exponential Time Hypothesis. What the bounds say, where they beat 1.307ⁿ, what would follow, and what Lean does and does not check.',
+    'In October 2026 OpenAI and Anthropic each posted a Lean-checked algorithm that counts 3-SAT solutions in subexponential time, which would refute the Exponential Time Hypothesis. What the bounds say, where they beat 1.307ⁿ, what would follow, and what Lean does and does not check.',
 };
 
 export default function AClaimedRefutationPage() {
   return (
     <ComplexityPageLayout slug="a-claimed-refutation">
-      <PageHeader title="A Claimed Refutation" theme="fuchsia">
+      <PageHeader title="The Case Against ETH" theme="fuchsia">
         <p>
           On 26 October 2026, OpenAI and Anthropic posted papers hours apart, each written by an AI model, each
-          claiming that 3-SAT can be solved in 2<sup>o(n)</sup> time, which would make the Exponential Time Hypothesis
-          false. Both came with Lean proofs. As of 21 November 2026, neither has been independently verified. This
-          lesson is about what is claimed, what it would mean, and how to tell.
+          giving an algorithm that solves 3-SAT in 2<sup>o(n)</sup> time. If they are right, the Exponential Time Hypothesis is
+          false. Both came with Lean proofs, which Totó Busnello and Carlos Toledo, who have no part in either laboratory,
+          have each re-run and compared with the hypothesis. As of {VERIFIED_ON} none of the papers has been refereed. This lesson is about what they
+          say, what would follow, and how to tell.
         </p>
       </PageHeader>
 
@@ -39,7 +41,7 @@ export default function AClaimedRefutationPage() {
           }
         />
         <WhereTheBoundBites />
-        <DeepDive title="What Exactly Is Claimed" accentColor="fuchsia">
+        <DeepDive title="What the Two Papers Say" accentColor="fuchsia">
           <p>
             Both papers give a <strong>deterministic</strong> algorithm that <strong>counts</strong> the satisfying
             assignments of a k-CNF formula, for every fixed clause width k. Counting is at least as hard as deciding
@@ -111,7 +113,7 @@ export default function AClaimedRefutationPage() {
           theme="fuchsia"
           description={
             <p>
-              A machine-checked proof is a chain of five links. Walk along it for each claim, and read the actual
+              A machine-checked proof is a chain of five links. Walk along it for each paper, and read the actual
               Lean statements line by line.
             </p>
           }
@@ -127,26 +129,33 @@ export default function AClaimedRefutationPage() {
             definition files, and the meaning of the result is settled by the research community.
           </p>
           <p>
-            Russell Impagliazzo and Ramamohan Paturi, who proposed ETH in 1999, and Ryan Williams are leading an
-            independent working group, set up for OpenAI’s claim; by 19 November its review covered both. They stress that their involvement is not an endorsement.
-            Williams has said that some parts of the proof look routine but “two or three” look alien, and that if the
-            claims hold, a decade of conditional results will need revisiting. Anthropic’s condensed account of its
+            Russell Impagliazzo and Ramamohan Paturi, who proposed ETH in 1999, and Ryan Williams have led an
+            independent working group on both papers. The group stresses that its involvement is not an endorsement. Within a week of the release, outside readers reported on its blog
+            that they had rebuilt both Lean proofs and that the checks passed; one of them, Totó Busnello, re-ran both and read both statements.{' '}
+            <a href="https://carlostoledo.co/eth" target="_blank" rel="noopener noreferrer" className="text-module underline">
+              Carlos Toledo
+            </a>{' '}
+            ran both through two independent kernels and proved in Lean that each formal statement contradicts the textbook ETH in that paper’s own machine model.
+            Williams’s own lecture notes now contain a
+            self-contained proof that the strong hypothesis fails, and state that both hypotheses are false. In November Noam
+            Mazor and Rafael Pass posted what they call an elementary refutation of ETH, by a different route. Anthropic’s condensed account of its
             key idea concerns contracting tensor networks on complete graphs, recursively shrinking the exponent of
             the contraction cost. Whether the two algorithms are related is not yet known.
           </p>
           <p>
-            Two independent claims of the same bound, within hours, both with machine-checked proofs, is unusual
-            evidence. It is still not peer review. This page will be updated as the review reports.
+            Two machine-checked proofs of nearly the same bound, re-run by others and followed by new proofs by other
+            researchers, are strong evidence that ETH is false. What is still missing is a refereed publication, and the working group has
+            not issued a formal verdict. So the status as of {VERIFIED_ON} is: Lean proofs, re-checked independently, not yet refereed.
           </p>
         </DeepDive>
       </section>
 
       <SummaryCard title="Key Takeaways" theme="fuchsia">
         <ul className="space-y-2 text-sm">
-          <li>Two AI-written papers claim a deterministic 2<sup>O(n log log n / √log n)</sup> algorithm counting k-SAT solutions.</li>
-          <li>If correct, ETH and SETH are false; P versus NP and practical SAT solving are unchanged.</li>
+          <li>Two AI-written papers of October 2026 give, with Lean proofs, a deterministic 2<sup>O(n log log n / √log n)</sup> algorithm counting k-SAT solutions. The Lean proofs have been re-checked independently; neither paper is refereed yet.</li>
+          <li>If they stand, ETH and SETH are false; P versus NP and practical SAT solving are unchanged.</li>
           <li>The bounds beat the best known 1.307ⁿ only for astronomically large n: the result is about limits.</li>
-          <li>Lean certifies proof against statement; the statement’s meaning and the result’s significance are under human review.</li>
+          <li>Lean certifies proof against statement; the statement’s meaning and the result’s significance are for people to judge.</li>
         </ul>
       </SummaryCard>
     </ComplexityPageLayout>

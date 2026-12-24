@@ -12,8 +12,8 @@
  * k = 5 and 3 under the Elliott–Halberstam conjecture and its generalisation; Stadlmann, arXiv
  * 2608.31126 (31 August 2026), k = 49; Charton et al., preliminary draft of 3 September 2026, k = 45;
  * OpenAI, paper dated 30 August 2026, k = 40; Song and Yue, arXiv 2612.03693 (2 December 2026),
- * k = 38. The 2026 papers were unrefereed on 8 December 2026,
- * and the last two rest on hypotheses their Lean deductions take as inputs.
+ * k = 38; Liu, jihaoliu.org/abs/2612.0029v6 (15 December 2026), k = 34. The 2026 papers were unrefereed on
+ * 24 December 2026. Only the notable steps are drawn; CLAIMED_BOUNDS in status.ts lists every claim.
  */
 import { createPrimeStream, primeTable, runPrimeStreamFor, type PrimeStream } from './sieve';
 
@@ -40,14 +40,15 @@ export const MILESTONES: readonly Milestone[] = [
   { id: 'charton', who: 'Charton et al. (Axiom Math)', when: '3 September 2026', year: 2026.67, k: 45, bound: 212, status: 'claim', note: 'Built on Stadlmann’s method; a Lean certificate of the deduction, with the analytic estimates as hypotheses.' },
   { id: 'openai', who: 'OpenAI', when: 'paper dated 30 August 2026', year: 2026.66, k: 40, bound: 186, status: 'claim', note: 'Attributed to the model GPT-6 Astra; Lean proof conditional on three input axioms.' },
   { id: 'song-yue', who: 'Zhao Song and Song Yue', when: '2 December 2026', year: 2026.92, k: 38, bound: 176, status: 'claim', note: 'A 324-page arXiv preprint building on the earlier 2026 papers; no formal verification reported.' },
+  { id: 'liu', who: 'Jihao Liu', when: '15 December 2026', year: 2026.96, k: 34, bound: 156, status: 'claim', note: 'The sixth version of a manuscript whose web page says no human has verified it. Several other December manuscripts claim bounds between 158 and 180.' },
 ];
 
 /** The horizontal plot domain of the race chart. */
-export const RACE_X_DOMAIN: [number, number] = [-0.4, 7.6];
+export const RACE_X_DOMAIN: [number, number] = [-0.4, 7.9];
 
 // The 2026 band, in order of release (OpenAI's paper is dated 30 August but appeared on 3 September,
 // with Axiom's draft).
-const SLOT_2026: Record<string, number> = { stadlmann: 5.2, charton: 5.85, openai: 6.5, 'song-yue': 7.15 };
+const SLOT_2026: Record<string, number> = { stadlmann: 4.9, charton: 5.5, openai: 6.1, 'song-yue': 6.7, liu: 7.3 };
 
 /** Where a milestone sits on the race chart: 2013–14 spread out by date, 2026 in its own band. */
 export function racePlotX(m: Milestone): number {

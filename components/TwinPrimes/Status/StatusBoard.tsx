@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/components/shared/DemoControls';
-import { STATUS_BOARD, STATUS_DATE, type StatusKind } from '@/lib/twin-primes/status';
+import { CLAIMED_BOUNDS, STATUS_BOARD, STATUS_DATE_TEXT, formatDate, type StatusKind } from '@/lib/twin-primes/status';
 import { INK } from '../shared/canvas';
 
 /**
@@ -20,14 +20,6 @@ const KIND_STYLE: Record<StatusKind, { colour: string; label: string }> = {
 };
 
 type Filter = 'all' | StatusKind;
-
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-
-/** 2026-12-08 → 8 December 2026, written out so it cannot be misread as 12 August. */
-function formatStatusDate(iso: string): string {
-  const [y, m, d] = iso.split('-').map(Number);
-  return `${d} ${MONTHS[m - 1]} ${y}`;
-}
 
 export function StatusBoard() {
   const [filter, setFilter] = useState<Filter>('all');
@@ -97,11 +89,32 @@ export function StatusBoard() {
           {current.kind === 'proved' && 'Proved and accepted: refereed, published, and checked by other mathematicians over years.'}
           {current.kind === 'preprint' && 'A preprint by a specialist, posted openly with full details. Refereeing takes months; until then it is a strong claim, not an accepted theorem.'}
           {current.kind === 'claimed' &&
-            'A claim made in public with a paper and conditional Lean code, but not checked by anyone independent. The Lean part proves that the bound follows from stated inputs; it does not prove the inputs.'}
+            'A claim made in public with a paper, but not refereed and not verified in full by anyone independent. Where there is Lean code, it proves that the bound follows from stated inputs; it does not prove the inputs.'}
           {current.kind === 'conditional' && 'Proved, but only assuming a conjecture about primes in arithmetic progressions that is itself open.'}
           {current.kind === 'computed' && 'Data, not proof: the counts agree with the prediction, but no computation can reach infinity.'}
         </DemoCallout>
-        <DemoNote>Status as of {formatStatusDate(STATUS_DATE)}, from the papers and repositories cited on each card. Recent claims date quickly.</DemoNote>
+        <details className="rounded-lg border p-3 text-sm">
+          <summary className="cursor-pointer font-medium">Every bound claimed below 246, by date ({CLAIMED_BOUNDS.length})</summary>
+          <ul className="mt-3 divide-y">
+            {CLAIMED_BOUNDS.map((c) => (
+              <li key={`${c.date}-${c.who}`} className="flex gap-3 py-2">
+                <span className="w-10 shrink-0 font-mono font-semibold" style={{ color: c.who === 'Julia Stadlmann' ? INK.prediction : INK.claim }}>
+                  {c.bound}
+                </span>
+                <span className="min-w-0">
+                  <span className="block">
+                    {c.who}, {formatDate(c.date)}
+                  </span>
+                  <span className="block break-words text-xs text-muted-foreground">
+                    k = {c.k}
+                    {c.spanMinusTwo ? `, tuple of width ${c.bound + 2}` : ''}. {c.basis}. Source: {c.source}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </details>
+        <DemoNote>Status as of {STATUS_DATE_TEXT}, from the papers and repositories cited on each card. Recent claims date quickly.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

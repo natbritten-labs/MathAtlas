@@ -1522,12 +1522,12 @@ export const MATH_MODULES = [
   {
     id: 'computational-complexity',
     title: 'Computational Complexity',
-    description: 'Why some problems seem to need exponential time \u2014 SAT, smarter search, reductions, P vs NP, the Exponential Time Hypothesis, and the 2026 claims that it is false',
+    description: 'Why some problems seem to need exponential time \u2014 SAT, smarter search, reductions, P vs NP, the Exponential Time Hypothesis, and the 2026 case against it',
     longDescription:
       'One puzzle \u2014 set the switches so every clause is happy \u2014 and the theory of hardness grows out of it. '
       + 'Watch random 3-SAT fall off a cliff near 4.27 clauses per variable, race backtracking against Schöning\u2019s random walk, '
       + 'turn formulas into graphs, map P, NP and their neighbours, follow ETH and SETH down to edit distance, '
-      + 'and weigh the two Lean-checked claims, from October 2026, that ETH is false.',
+      + 'and weigh two Lean-checked proofs of October 2026, not yet refereed, that ETH is false.',
     accentColor: 'fuchsia',
     features: [
       'A switchboard of clauses that light up as you satisfy them',
@@ -1535,7 +1535,7 @@ export const MATH_MODULES = [
       'A DPLL search tree pruned by unit propagation',
       'Formulas turned into graphs, solutions into vertex sets',
       'Split-and-list: from SAT to orthogonal vectors',
-      'Where the 2026 claimed bound finally beats 2\u207f',
+      'Where the claimed 2026 bound finally beats 2\u207f',
     ],
     pages: COMPLEXITY_PAGES,
   },
@@ -1925,7 +1925,7 @@ export const MATH_MODULES = [
     longDescription:
       'Light up the twin primes and see why they sit at 6n \u00b1 1, count them live to a hundred million against the Hardy\u2013Littlewood prediction and the published counts to 10\u00b9\u2079, build the twin prime constant from local factors, '
       + 'sum Brun\u2019s constant and meet the Pentium bug, run the sieves and watch the parity problem stop them, find Chen primes, check admissible tuples, follow Zhang\u2019s 70 million down to 246 with a live variational problem, '
-      + 'chart gaps and jumping champions, test record candidates in BigInt, count twin polynomials over finite fields, and see the 2026 claims from 240 down to 176.',
+      + 'chart gaps and jumping champions, test record candidates in BigInt, count twin polynomials over finite fields, and see which of the bounds claimed since 2026 have been checked.',
     accentColor: 'purple',
     features: [
       'Every twin pair up to 10\u2078 counted live, matching the published counts, against Hardy\u2013Littlewood to 10\u00b9\u2079',

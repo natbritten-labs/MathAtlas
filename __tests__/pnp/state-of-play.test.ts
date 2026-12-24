@@ -97,8 +97,9 @@ describe('timeline data', () => {
 
   it('never marks an unreviewed or disputed result as proved', () => {
     const byId = (id: string) => TIMELINE.find((e) => e.id === id)!;
-    expect(byId('eth-claims').status).toBe('claimed');
-    expect(byId('eth-claims').lesson).toBe(CLAIMED_REFUTATION_PATH);
+    expect(byId('eth-lean').status).toBe('lean-checked');
+    for (const id of ['vp-vnp', 'unique-games']) expect(byId(id).status, id).toBe('lean-checked');
+    expect(byId('eth-lean').lesson).toBe(CLAIMED_REFUTATION_PATH);
     expect(byId('deolalikar').status).toBe('not-accepted');
     expect(byId('xu-zhou').status).toBe('not-accepted');
     for (const id of ['ren-williams', 'four-n', 'three-sum']) expect(byId(id).status, id).toBe('preprint');
@@ -134,15 +135,15 @@ describe('frontier and claim status', () => {
       expect(isHttps(r.source), r.id).toBe(true);
     }
     for (const side of ['algorithms', 'lower-bounds', 'hypotheses'] as const) expect(FRONTIER.some((r) => r.side === side)).toBe(true);
-    expect(FRONTIER.find((r) => r.id === '3sat-claimed')!.status).toBe('claimed');
-    expect(FRONTIER.find((r) => r.id === 'eth')!.status).toBe('conjecture');
+    expect(FRONTIER.find((r) => r.id === '3sat-subexponential')!.status).toBe('lean-checked');
+    expect(FRONTIER.find((r) => r.id === 'eth')!.status).toBe('lean-checked');
     expect(FRONTIER.find((r) => r.id === 'belief')!.status).toBe('belief');
   });
 
-  it('dates and sources every statement about the 2026 claims', () => {
+  it('dates and sources every statement about the 2026 refutations of ETH', () => {
     expect(VERIFIED_ON).toMatch(/2026$/);
     for (const fact of ETH_CLAIM_STATUS) {
-      expect(fact.date).toMatch(/^\d{1,2} (October|November) 2026$/);
+      expect(fact.date).toMatch(/^\d{1,2} (October|November|December) 2026$/);
       expect(isHttps(fact.source)).toBe(true);
       expect(fact.text.length).toBeGreaterThan(40);
     }
@@ -254,7 +255,7 @@ describe('the implication graph', () => {
       expect(result.values.has(id), id).toBe(false);
       expect(result.open).toContain(id);
     }
-    // The same through the equivalent node, as the 2026 claims are phrased.
+    // The same through the equivalent node, as the 2026 papers phrase it.
     expect(closure([lit('subexp-3sat', true)]).open).toEqual(result.open);
   });
 

@@ -117,7 +117,7 @@ export default function KakeyaAndFourierAnalysisPage() {
         <DeepDive title="Restriction, Bochner–Riesz and local smoothing" accentColor="fuchsia">
           <p>
             Stein&rsquo;s <strong>restriction conjecture</strong> asks for which p the extension operator E is bounded from functions on a sphere (or a paraboloid)
-            to Lᵖ(ℝⁿ). In the plane it was proved by Fefferman (1970) and Zygmund (1974); in ℝ³ and above it is open. Bourgain showed in 1991 why it is a Kakeya
+            to Lᵖ(ℝⁿ). In the plane it was proved by Fefferman (1970) and Zygmund (1974); in ℝ³ and above no refereed proof exists. Bourgain showed in 1991 why it is a Kakeya
             problem: split the sphere into caps of radius R<sup>−1/2</sup>, and inside a ball of radius R each piece of Ef is a sum of wave packets living on tubes of
             width R<sup>1/2</sup> and length R, pointing in the directions normal to the caps. If the tubes from different caps could be packed into a small set,
             the packets could be made to pile up there, and Ef would be too large. So the restriction conjecture implies the Kakeya conjecture. The converse fails in
@@ -125,15 +125,15 @@ export default function KakeyaAndFourierAnalysisPage() {
           </p>
           <p>
             The <strong>Bochner–Riesz conjecture</strong> replaces the sharp disc cut-off, which Fefferman showed is hopeless, by the smoothed multiplier (1 − |ξ|²)
-            <sup>λ</sup> and asks for which λ and p it is bounded. In the plane Carleson and Sjölin proved it in 1972; in higher dimensions it is open,
+            <sup>λ</sup> and asks for which λ and p it is bounded. In the plane Carleson and Sjölin proved it in 1972; in higher dimensions no refereed proof exists,
             and it too implies the Kakeya conjecture, by Fefferman&rsquo;s argument above. Tao showed in 1999 that it implies the restriction conjecture as well.
           </p>
           <p>
             A third, Sogge&rsquo;s <strong>local smoothing</strong> conjecture for the wave equation, sits above all of these: it implies Bochner–Riesz, and
             so restriction and Kakeya. Guth, Wang and Zhang proved it in 2 + 1 dimensions (Annals, 2020). On 26 October 2026 OpenAI announced a manuscript,
-            &ldquo;Local smoothing for the Euclidean wave equation&rdquo;, claiming the conjecture in every dimension, which would give the Kakeya conjecture in
-            all dimensions. As of December 2026 the claim is <strong>unverified</strong>: neither the paper nor the Lean formalisation released with it has been
-            refereed or independently checked. The status of each conjecture is kept in{' '}
+            &ldquo;Local smoothing for the Euclidean wave equation&rdquo;, with a Lean proof of the conjecture in every dimension, which would give Bochner–Riesz, restriction for the sphere and the Kakeya conjecture in
+            all dimensions. As of 24 December 2026 the Lean proof has been <strong>re-checked independently</strong>, by the outside reviewer MathVet, and the paper has not been
+            refereed. The status of each conjecture is kept in{' '}
             <Link href="/kakeya-conjecture/where-it-stands" className={LINK}>
               Where It Stands
             </Link>
@@ -153,7 +153,7 @@ export default function KakeyaAndFourierAnalysisPage() {
           </li>
           <li>Waves from small caps of a circle travel along tubes, so Fourier restriction, Bochner–Riesz and local smoothing all imply the Kakeya conjecture.</li>
           <li>
-            Restriction and Bochner–Riesz are proved in the plane and open in higher dimensions. A 2026 claim of local smoothing in every dimension is unverified.
+            Restriction and Bochner–Riesz were proved in the plane in the 1970s. In higher dimensions they rest on a Lean proof of October 2026, re-checked independently and not yet refereed.
           </li>
         </ul>
         <p className="mt-3">

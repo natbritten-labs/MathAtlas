@@ -245,7 +245,7 @@ export function ReadingAClaimedProof() {
         {/* Machine-checked proofs */}
         <div className="rounded-lg border border-white/10 p-3" style={PANEL_STYLE}>
           <div className="text-xs font-semibold uppercase tracking-wide" style={{ color: INK.dim }}>
-            The new kind of claim: a proof checked by machine
+            The new kind of proof: checked by machine
           </div>
           <div className="mt-2 grid gap-3 sm:grid-cols-2">
             {[true, false].map((holds) => (
@@ -267,13 +267,13 @@ export function ReadingAClaimedProof() {
             ))}
           </div>
           <p className="mt-3 border-t border-white/10 pt-2 text-xs leading-5">
-            <StatusTag status="claimed" />{' '}
+            <StatusTag status="lean-checked" />{' '}
             <span style={{ color: INK.dim }}>
-              The two sub-exponential 3-SAT papers of October 2026 arrived with machine-checked proofs.
+              The two sub-exponential 3-SAT papers of October 2026 arrived with machine-checked proofs, and Totó Busnello and Carlos Toledo, both outside readers, have each re-run them.
               As of {LATEST_STATUS.date}: {LATEST_STATUS.text} <SourceLink href={LATEST_STATUS.source}>Source</SourceLink>. They concern the Exponential Time
               Hypothesis, not P versus NP. See{' '}
               <Link href={CLAIMED_REFUTATION_PATH} className="underline" style={{ color: INK.accent }}>
-                A Claimed Refutation
+                The Case Against ETH
               </Link>{' '}
               for the Lean statements read line by line.
             </span>
@@ -326,7 +326,7 @@ export function ReadingAClaimedProof() {
         <DemoNote>
           The inspector reports known reasons a kind of argument cannot work; it does not read proofs, and the proof attempt you describe is
           hypothetical. Rose marks an obstacle that is tripped, sky the polynomial-time side of a comparison. The live exhibits are small instances
-          computed in this page. Claim counts are of the tags on Woeginger’s page; statements about the 2026 claims were last checked on {VERIFIED_ON}.
+          computed in this page. Claim counts are of the tags on Woeginger’s page; statements about the 2026 results were last checked on {VERIFIED_ON}.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

@@ -93,8 +93,8 @@ export default function EulerSingularitiesPage() {
           </p>
           <p>
             Without a wall, Tarek Elgindi proved in 2021 that Euler flows on all of space can blow up if the starting velocity is slightly rough: it has a derivative, but the
-            derivative is only Hölder continuous with a small exponent. Since September 2026 there have been two claims of blow-up from perfectly smooth starts, with no force
-            and no wall: one from OpenAI on all of space, and one from Levent Alpöge, Tristan Buckmaster and Matei Coiculescu on the periodic torus. Neither has been refereed
+            derivative is only Hölder continuous with a small exponent. Since September 2026 there have been two announced proofs of blow-up from perfectly smooth starts, with no force
+            and no wall: one from OpenAI on all of space, and one from Levent Alpöge, Tristan Buckmaster and Matei Coiculescu on the periodic torus. Carlos Toledo, who has no part in the work, has re-run the Lean proof of the first. Neither has been refereed
             yet. <LessonLink slug="the-state-of-the-problem" /> keeps the dated list.
           </p>
         </DeepDive>
@@ -109,7 +109,7 @@ export default function EulerSingularitiesPage() {
           'In two dimensions Euler flows stay smooth for ever, though their gradients can grow as fast as a double exponential.',
           'Stretching on its own blows up, with an exact formula. Carrying the vorticity along can slow the blow-up or prevent it.',
           'Estimates of a singular time that agree on finer and finer grids are evidence. Turning them into a proof takes rigorous error bounds.',
-          'Blow-up for 3D Euler is a published theorem for slightly rough starts. For smooth ones there is a computer-assisted proof beside a wall, refereed in part, and without a wall two claims of 2026 that had not been refereed by December.',
+          'Blow-up for 3D Euler is a published theorem for slightly rough starts. For smooth ones there is a computer-assisted proof beside a wall, refereed in part, and without a wall two proofs announced in 2026 that had not been refereed by December, one of them with a Lean proof that has been re-checked independently.',
         ]}
         seeAlso={
           <>

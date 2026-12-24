@@ -1,20 +1,23 @@
 /**
- * Where the Kakeya problem and its relatives stand, as of December 2026: a dated status board, the
+ * Where the Kakeya problem and its relatives stand, as of 24 December 2026: a dated status board, the
  * best proved dimension bounds in ℝⁿ, and a small graph of implications between conjectures.
  *
  * Sources: J. Zahl, "A Survey of the Kakeya conjecture, 2000–2025", arXiv:2512.09397 (10 December
- * 2025, CC BY 4.0) and the papers it cites; the arXiv listings named on each card; for the unverified
- * claims, the manuscripts in the github.com/openai/math repository (dated 23 and 24 September and
+ * 2025, CC BY 4.0) and the papers it cites; the arXiv listings named on each card; for the 2026
+ * proofs and claims, the manuscripts in the github.com/openai/math repository (dated 23 and 24 September and
  * 25 October 2026), OpenAI's announcement of 26 October 2026 and google-deepmind/formal-conjectures
- * issue 6910 (7 October 2026); the ICM 2026 prize announcements. All retrieved or checked
- * 10 December 2026. Statuses date quickly: each card carries its own date.
+ * issue 6910 (7 October 2026); for the independent check of the local smoothing proof, MathVet's
+ * review of openai/math (github.com/mathvet/mathvet, family 079, challenge LocalSmoothing: Lean's
+ * Comparator accepted it on 31 October 2026, and the review reads the formal statement as the full
+ * headline); the ICM 2026 prize announcements. Checked 24 December 2026. Statuses date quickly: each card carries its own date.
  */
 
 import { formulaBound } from './bound-formulas';
 
-export const AS_OF = '2026-12-10';
+export const AS_OF = '2026-12-24';
 
-export type Status = 'proved' | 'open' | 'unverified' | 'data';
+/** 'checked': a Lean proof that an identified outside reviewer has re-run and compared with the claim, not yet refereed. */
+export type Status = 'proved' | 'checked' | 'unverified' | 'data';
 
 export type Area = 'plane' | 'three' | 'four' | 'all' | 'finite' | 'related';
 
@@ -29,7 +32,7 @@ export const AREA_LABELS: Record<Area, string> = {
 
 export const STATUS_LABELS: Record<Status, string> = {
   proved: 'Proved',
-  open: 'Open',
+  checked: 'Lean proof, re-checked independently, not yet refereed',
   unverified: 'Unverified claim',
   data: 'Record',
 };
@@ -78,19 +81,19 @@ export const STATUS_CARDS: readonly StatusCard[] = [
     id: 'three-maximal',
     title: 'The Kakeya maximal function in ℝ³',
     area: 'three',
-    status: 'open',
-    date: '2025-12-10',
-    source: 'J. Zahl, survey, arXiv:2512.09397 (10 December 2025)',
-    summary: 'Still open after the set conjecture was proved: the shading losses in the induction are the main obstacle.',
+    status: 'checked',
+    date: '2026-10-26',
+    source: 'OpenAI, “Local smoothing for the Euclidean wave equation”, Lean theorem kakeya_maximal; re-checked by MathVet (31 October 2026). Earlier status: J. Zahl, survey, arXiv:2512.09397 (10 December 2025)',
+    summary: 'The case n = 3 of the maximal estimate in the local smoothing proof. Zahl’s survey of December 2025 listed it as open, with the shading losses in the induction as the main obstacle.',
   },
   {
     id: 'three-maximal-claim',
-    title: 'The Kakeya maximal function in ℝ³: claimed',
+    title: 'The Kakeya maximal function in ℝ³: a separate manuscript',
     area: 'three',
     status: 'unverified',
     date: '2026-09-23',
     source: 'OpenAI, “The Kakeya maximal conjecture in three dimensions”, openai/math repository (manuscript dated 23 September 2026)',
-    summary: 'Unverified: a 97-page manuscript claiming the L³ maximal estimate with a δ^−ε loss. No refereeing or independent check has been reported.',
+    summary: 'Unverified: a 97-page manuscript claiming the L³ maximal estimate, losing only an arbitrarily small power of δ. No refereeing or independent check of this argument has been reported. The later local smoothing proof reaches the same estimate by another route.',
   },
   {
     id: 'four-bound',
@@ -103,12 +106,12 @@ export const STATUS_CARDS: readonly StatusCard[] = [
   },
   {
     id: 'four-claim',
-    title: 'ℝ⁴: full dimension, claimed',
+    title: 'ℝ⁴: full dimension, a separate manuscript',
     area: 'four',
     status: 'unverified',
     date: '2026-09-24',
     source: 'OpenAI, “Every Four-Dimensional Kakeya Set Has Full Hausdorff Dimension”, openai/math repository (manuscript dated 24 September 2026)',
-    summary: 'Unverified: a 175-page manuscript with no Lean proof (formal-conjectures issue 6910, 7 October 2026). No refereeing or independent check has been reported.',
+    summary: 'Unverified: a 175-page manuscript with no Lean proof (formal-conjectures issue 6910, 7 October 2026). No refereeing or independent check of this argument has been reported. The later local smoothing proof reaches the same conclusion by another route.',
   },
   {
     id: 'higher-bounds',
@@ -121,12 +124,12 @@ export const STATUS_CARDS: readonly StatusCard[] = [
   },
   {
     id: 'all-claim',
-    title: 'All dimensions, via local smoothing: claimed',
+    title: 'All dimensions, via local smoothing',
     area: 'all',
-    status: 'unverified',
+    status: 'checked',
     date: '2026-10-26',
-    source: 'OpenAI, “Local smoothing for the Euclidean wave equation”, openai/math repository (59-page manuscript dated 25 October 2026), announced 26 October 2026',
-    summary: 'Unverified: claims Sogge’s local smoothing conjecture for n ≥ 2, and with it Bochner–Riesz, the Kakeya and Nikodym maximal conjectures and full-dimensional Kakeya sets. A Lean formalisation targeting these statements was released; neither it nor the paper has been refereed or independently checked.',
+    source: 'OpenAI, “Local smoothing for the Euclidean wave equation”, openai/math repository (59-page manuscript dated 25 October 2026), announced 26 October 2026; Lean check repeated by MathVet, 31 October 2026 (github.com/mathvet/mathvet, family 079)',
+    summary: 'A proof of Sogge’s local smoothing conjecture for n ≥ 2, re-run in Lean by MathVet, an independent reviewer. The Lean proof also covers Bochner–Riesz, restriction to the sphere, the Kakeya maximal estimate and full dimension for Kakeya sets in every ℝⁿ. The paper claims the Nikodym maximal conjecture too, which is not among the Lean statements. No journal has refereed it.',
   },
   {
     id: 'finite-dvir',
@@ -159,19 +162,19 @@ export const STATUS_CARDS: readonly StatusCard[] = [
     id: 'restriction',
     title: 'Restriction conjecture',
     area: 'related',
-    status: 'open',
-    date: '2026-12-10',
-    source: 'Plane: Fefferman (1970), Zygmund (1974); Kakeya link: Bourgain (1991)',
-    summary: 'Proved in the plane, open for n ≥ 3. It implies the Kakeya set conjecture (Bourgain 1991).',
+    status: 'checked',
+    date: '2026-10-26',
+    source: 'Plane: Fefferman (1970), Zygmund (1974); Kakeya link: Bourgain (1991); all n: OpenAI’s local smoothing proof, Lean theorem spherical_restriction',
+    summary: 'Proved in the plane. For the sphere in dimension n ≥ 3 it rests on the Lean proof of October 2026, not yet refereed. It implies the Kakeya set conjecture (Bourgain 1991).',
   },
   {
     id: 'bochner-riesz',
     title: 'Bochner–Riesz conjecture',
     area: 'related',
-    status: 'open',
-    date: '2026-12-10',
-    source: 'Plane: Carleson and Sjölin (1972); implies restriction: Tao (1999)',
-    summary: 'Proved in the plane, open for n ≥ 3. It implies the restriction conjecture (Tao, 1999) and, by Fefferman’s argument, the Kakeya conjecture.',
+    status: 'checked',
+    date: '2026-10-26',
+    source: 'Plane: Carleson and Sjölin (1972); implies restriction: Tao (1999); all n: OpenAI’s local smoothing proof, Lean theorem bochner_riesz',
+    summary: 'Proved in the plane. For n ≥ 3 it rests on the Lean proof of October 2026, not yet refereed. It implies the restriction conjecture (Tao, 1999) and, by Fefferman’s argument, the Kakeya conjecture.',
   },
   {
     id: 'local-smoothing-2d',
@@ -279,19 +282,19 @@ export interface StatementNode {
 }
 
 export const NODES: readonly StatementNode[] = [
-  { id: 'local-smoothing', label: 'Local smoothing', status: 'unverified', note: 'Sogge’s conjecture for the wave equation. Proved for n = 2 (Guth–Wang–Zhang 2020); claimed for all n by OpenAI (October 2026), unverified.' },
-  { id: 'bochner-riesz', label: 'Bochner–Riesz', status: 'open', note: 'Proved in the plane (Carleson–Sjölin 1972); open for n ≥ 3.' },
-  { id: 'restriction', label: 'Restriction', status: 'open', note: 'Stein’s conjecture. Proved in the plane; open for n ≥ 3.' },
-  { id: 'kakeya-maximal', label: 'Kakeya maximal', status: 'open', note: 'Proved in the plane (Córdoba 1977); open from n = 3 on (OpenAI claims for n = 3 and for all n are unverified).' },
-  { id: 'kakeya-set', label: 'Kakeya set (Hausdorff)', status: 'open', note: 'Proved for n = 2 and n = 3; open for n ≥ 4 (claims for n = 4 and all n are unverified).' },
-  { id: 'kakeya-minkowski', label: 'Kakeya set (Minkowski)', status: 'open', note: 'The weaker box-counting version; proved for n ≤ 3.' },
-  { id: 'nikodym', label: 'Nikodym', status: 'open', note: 'Nikodym sets have full dimension; implied by the Kakeya conjecture.' },
+  { id: 'local-smoothing', label: 'Local smoothing', status: 'checked', note: 'Sogge’s conjecture for the wave equation. Proved for n = 2 (Guth–Wang–Zhang 2020); OpenAI’s Lean proof for all n (October 2026) has been re-run independently.' },
+  { id: 'bochner-riesz', label: 'Bochner–Riesz', status: 'checked', note: 'Proved in the plane (Carleson–Sjölin 1972); for n ≥ 3, part of the same Lean proof.' },
+  { id: 'restriction', label: 'Restriction', status: 'checked', note: 'Stein’s conjecture. Proved in the plane; for the sphere with n ≥ 3, part of the same Lean proof.' },
+  { id: 'kakeya-maximal', label: 'Kakeya maximal', status: 'checked', note: 'Proved in the plane (Córdoba 1977); from n = 3 on, part of the same Lean proof.' },
+  { id: 'kakeya-set', label: 'Kakeya set (Hausdorff)', status: 'checked', note: 'Proved for n = 2 and n = 3 by Davies and by Wang and Zahl; for n ≥ 4, part of the same Lean proof.' },
+  { id: 'kakeya-minkowski', label: 'Kakeya set (Minkowski)', status: 'checked', note: 'The weaker box-counting version; proved for n ≤ 3, and for larger n it follows from the Hausdorff version.' },
+  { id: 'nikodym', label: 'Nikodym', status: 'checked', note: 'Nikodym sets have full dimension; this follows from the Kakeya conjecture.' },
 ];
 
 export interface Implication {
   from: NodeId;
   to: NodeId;
-  /** 'standard': in the literature this module relies on; 'claimed': stated in the October 2026 manuscript. */
+  /** 'standard': in the literature this module relies on; 'claimed': found only in the October 2026 manuscript. */
   basis: 'standard' | 'claimed';
   source: string;
 }

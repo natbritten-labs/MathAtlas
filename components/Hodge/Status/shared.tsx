@@ -29,7 +29,7 @@ export const KIND_COLOUR: Record<EventKind, string> = {
 
 export function StatusBadge({ status, label }: { status: EventStatus | NodeStatus; label?: string }) {
   const colour = STATUS_COLOUR[status];
-  const text = label ?? (status === 'open' ? 'open' : status === 'claimed' ? 'claimed' : STATUS_LABEL[status]);
+  const text = label ?? (status === 'open' ? 'open' : status === 'claimed' ? 'claimed, not refereed' : STATUS_LABEL[status]);
   return (
     <span
       className="inline-block whitespace-nowrap rounded-full border px-2 py-0.5 text-[10px] font-medium"

@@ -14,9 +14,9 @@ import { INK } from '../shared/palette';
 
 const STATUS_COLOUR: Record<Status, string> = {
   proved: INK.holds,
+  lean: INK.even,
   checked: INK.data,
   open: INK.open,
-  claim: INK.open,
   invalid: INK.fails,
 };
 
@@ -29,11 +29,6 @@ function Marker({ status }: { status: Status }) {
     <svg width={12} height={12} viewBox="0 0 12 12" aria-hidden className="mt-1 shrink-0">
       {status === 'open' ? (
         <circle cx={6} cy={6} r={4.5} fill="none" stroke={c} strokeWidth={2} />
-      ) : status === 'claim' ? (
-        <>
-          <circle cx={6} cy={6} r={4.5} fill="none" stroke={c} strokeWidth={2} />
-          <path d="M6 1.5 A4.5 4.5 0 0 1 6 10.5 Z" fill={c} />
-        </>
       ) : status === 'invalid' ? (
         <path d="M2 2 L10 10 M10 2 L2 10" stroke={c} strokeWidth={2} />
       ) : (
@@ -60,9 +55,9 @@ export function StatusBoard() {
   const callout =
     cards.length === 0
       ? 'No cards match: switch on at least one status and one topic.'
-      : `${cards.length} of ${STATUS_CARDS.length} cards: ${counts.map((c) => `${c.n} ${STATUS_LABELS[c.s].toLowerCase()}`).join(', ')}. ${
-          statuses.has('claim') && cards.some((c) => c.status === 'claim')
-            ? 'Unrefereed claims are recorded with their dates and sources, and change nothing else on the board until they are checked.'
+      : `${cards.length} of ${STATUS_CARDS.length} cards: ${counts.map((c) => `${c.n} ${STATUS_LABELS[c.s].replace(/^(?!Lean)./, (c) => c.toLowerCase())}`).join(', ')}. ${
+          cards.some((c) => c.status === 'lean')
+            ? 'The Lean proof settles a positive proportion of starts, a tiny one, and leaves the conjecture itself open.'
             : topics.has('almost-all') && cards.some((c) => c.topic === 'almost-all')
               ? 'Every “almost all” result leaves room for exceptions: a set of density zero can still be infinite.'
               : 'Every card carries its own date; results this recent can change.'
@@ -99,7 +94,7 @@ export function StatusBoard() {
       <DemoControls>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Status">
           {STATUSES.map((s) => (
-            <ToggleButton key={s} pressed={statuses.has(s)} onPressedChange={() => toggle(statuses, s, setStatuses)}>
+            <ToggleButton key={s} pressed={statuses.has(s)} onPressedChange={() => toggle(statuses, s, setStatuses)} className="h-auto min-h-7 max-w-full whitespace-normal py-1 text-left">
               {STATUS_LABELS[s]}
             </ToggleButton>
           ))}
@@ -113,7 +108,7 @@ export function StatusBoard() {
         </div>
         <DemoCallout tone={cards.length === 0 ? 'rose' : 'blue'}>{callout}</DemoCallout>
         <DemoNote>
-          Filled green: proved. Amber: checked by computer. Hollow violet: open. Half-filled violet: an unrefereed claim. Rose cross: shown invalid. Sources are listed on each
+          Filled green: proved. Cyan: a Lean proof re-checked independently but not yet refereed. Amber: checked by computer. Hollow violet: open. Rose cross: shown invalid. Sources are listed on each
           card; the board was last checked on {formatDate(AS_OF)}.
         </DemoNote>
       </DemoControls>

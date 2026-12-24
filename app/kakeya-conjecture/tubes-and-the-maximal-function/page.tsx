@@ -31,8 +31,8 @@ export default function TubesAndTheMaximalFunctionPage() {
         <p>
           Writing χ<sub>T</sub> for the indicator of a tube, the <strong>Kakeya maximal function conjecture</strong> in ℝⁿ says ‖Σ χ<sub>T</sub>‖
           <sub>n/(n−1)</sub> ⪅ 1, where ⪅ allows a loss of δ<sup>−ε</sup> for every ε &gt; 0. In the plane n/(n − 1) = 2, and Antonio Córdoba proved it in 1977
-          with only a logarithmic loss. It implies that Kakeya sets have full dimension, and it is still open in ℝ³ even after the 2025 proof of the set
-          conjecture there.
+          with only a logarithmic loss. It implies that Kakeya sets have full dimension, and it did not follow in ℝ³ from the 2025 proof of the set
+          conjecture there. A Lean proof of October 2026, re-checked but not yet refereed, gives it in every dimension.
         </p>
       </PageHeader>
 
@@ -144,7 +144,7 @@ export default function TubesAndTheMaximalFunctionPage() {
             is small, so every bound must lose something as δ → 0.
           </li>
           <li>In the plane the loss is exactly a power of log(1/δ) (Córdoba, 1977), and the bush shows it cannot be removed.</li>
-          <li>The maximal function conjecture ‖Σ χ<sub>T</sub>‖<sub>n/(n−1)</sub> ⪅ 1 implies the set conjecture and remains open in ℝ³ and above.</li>
+          <li>The maximal function conjecture ‖Σ χ<sub>T</sub>‖<sub>n/(n−1)</sub> ⪅ 1 implies the set conjecture. In ℝ³ and above it rests on a Lean proof of October 2026, re-checked independently and not yet refereed.</li>
         </ul>
         <p className="mt-3">
           See also:{' '}

@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/components/shared/DemoControls';
+import { VERIFIED_ON } from '@/lib/pnp/state-of-play';
 import { INK } from '../shared/canvas';
 import { MathText, SvgMathText } from '@/components/shared/MathText';
 
@@ -250,8 +251,8 @@ export function WhatWouldFall() {
         <DemoNote>
           Click any card for details, then switch scenarios and click it again. Under “If the claims are correct”,
           red cards are refuted, amber cards lose the hypothesis they were proved from, grey cards are unaffected and
-          green cards would become theorems. Nothing here has been confirmed: as of 21 November 2026 both claims are
-          under review.
+          green cards would become theorems. As of {VERIFIED_ON} the Lean proofs behind both claims have been re-checked independently, and neither paper
+          has been refereed.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

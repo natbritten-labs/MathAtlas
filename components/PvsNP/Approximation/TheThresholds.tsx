@@ -27,10 +27,10 @@ const FAMILY: Record<Threshold['family'], string> = {
 
 type Panel = 'knapsack' | 'tsp';
 
-function Bar({ entry, showConditional }: { entry: Threshold; showConditional: boolean }) {
+function Bar({ entry, showLean }: { entry: Threshold; showLean: boolean }) {
   const easy = 100 * entry.algorithm.quality;
   const hard = 100 * entry.hardness.quality;
-  const conditional = showConditional && entry.conditional ? 100 * entry.conditional.quality : null;
+  const conditional = showLean && entry.leanChecked ? 100 * entry.leanChecked.quality : null;
   const hardFrom = conditional ?? hard;
   return (
     <div className="relative h-5 overflow-hidden rounded-sm" style={{ background: 'rgba(148, 163, 184, 0.1)' }}>
@@ -50,7 +50,7 @@ function Bar({ entry, showConditional }: { entry: Threshold; showConditional: bo
 
 export function TheThresholds() {
   const [selected, setSelected] = useState('metric-tsp');
-  const [showConditional, setShowConditional] = useState(false);
+  const [showLean, setShowLean] = useState(false);
   const [panel, setPanel] = useState<Panel>('knapsack');
   const entry = THRESHOLDS.find((candidate) => candidate.id === selected) ?? THRESHOLDS[0];
   const tight = entry.algorithm.quality === entry.hardness.quality;
@@ -87,7 +87,7 @@ export function TheThresholds() {
                   </span>
                 </span>
               </div>
-              <Bar entry={candidate} showConditional={showConditional} />
+              <Bar entry={candidate} showLean={showLean} />
             </button>
           );
         })}
@@ -118,13 +118,13 @@ export function TheThresholds() {
               <MathText>{entry.hardness.source}</MathText>
             </dd>
           </div>
-          {entry.conditional && (
+          {entry.leanChecked && (
             <div className="rounded-md border border-dashed p-2 sm:col-span-2" style={{ borderColor: INK.open }}>
               <dt className="font-semibold text-foreground">
-                Conditional, not a theorem: hard to beat <MathText>{entry.conditional.ratio}</MathText>
+                Lean proof, not yet refereed: NP-hard to beat <MathText>{entry.leanChecked.ratio}</MathText>
               </dt>
               <dd className="mt-1 text-muted-foreground">
-                {entry.conditional.source} The conjecture is open; if it is false this line says nothing.
+                {entry.leanChecked.source} MathVet, an independent reviewer, has re-run the Lean proof.
               </dd>
             </div>
           )}
@@ -132,20 +132,23 @@ export function TheThresholds() {
         <p className="text-xs text-muted-foreground">
           {tight
             ? 'Algorithm and hardness meet: the threshold is known exactly (unless P = NP, in which case every bar is sky to the end).'
-            : 'The hatched stretch is open: no polynomial-time algorithm is known there, and no proof that none exists.'}
+            : showLean && entry.leanChecked
+              ? 'If the 2026 proof stands, algorithm and hardness meet here: the threshold is exact, unless P = NP.'
+              : `The hatched stretch is open${entry.leanChecked ? ' in the refereed literature' : ''}: no polynomial-time algorithm is known there, and no ${entry.leanChecked ? 'refereed ' : ''}proof that none exists.`}
           {entry.growsWithSize ? ' The ratio grows with the size of the input, so this bar is drawn schematically, near the trivial end.' : ''}
         </p>
       </div>
 
       <DemoControls>
-        <ToggleButton pressed={showConditional} onPressedChange={setShowConditional}>
-          Assume the Unique Games Conjecture
+        <ToggleButton pressed={showLean} onPressedChange={setShowLean}>
+          Include the 2026 Unique Games proof
         </ToggleButton>
         <DemoNote>
           Tap a problem for its sources. Position along a bar is the guaranteed fraction of the optimum (for a
           minimisation problem, optimum ÷ guaranteed cost). Sky: reached by a known polynomial-time algorithm. Rose:
-          proved NP-hard to reach, so out of reach unless P = NP. Hatched: unknown. With the conjecture switched on,
-          the paler rose with a dashed edge shows what would also be hard; those stretches are conditional.
+          proved NP-hard to reach, so out of reach unless P = NP. Hatched: unknown in the refereed literature. With the 2026 proof
+          switched on, paler rose with a dashed edge shows what the Lean proof of the Unique Games Conjecture and its companions adds: it
+          has been re-checked independently and is not yet refereed.
         </DemoNote>
       </DemoControls>
 

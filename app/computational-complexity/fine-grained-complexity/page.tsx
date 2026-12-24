@@ -7,11 +7,12 @@ import { DeepDive } from '@/components/shared/DeepDive';
 import { SplitAndList } from '@/components/Complexity/FineGrained/SplitAndList';
 import { EditDistanceTable } from '@/components/Complexity/FineGrained/EditDistanceTable';
 import { HypothesisWeb } from '@/components/Complexity/FineGrained/HypothesisWeb';
+import { VERIFIED_ON } from '@/lib/pnp/state-of-play';
 
 export const metadata: Metadata = {
   title: 'Fine-Grained Complexity | Computational Complexity | MathAtlas',
   description:
-    'If SETH holds, edit distance cannot beat n². Williams’s split-and-list reduction from SAT to Orthogonal Vectors, the quadratic edit distance table, and the web of hypotheses — SETH, 3SUM and APSP — behind conditional lower bounds for problems already in P.',
+    'How a hypothesis about SAT says edit distance cannot beat n². Williams’s split-and-list reduction from SAT to Orthogonal Vectors, the quadratic edit distance table, and the web of hypotheses — SETH, 3SUM and APSP — behind conditional lower bounds for problems already in P.',
 };
 
 export default function FineGrainedComplexityPage() {
@@ -97,7 +98,8 @@ export default function FineGrainedComplexityPage() {
           <p>
             That is why practical tools such as BLAST use heuristics, approximations, or restrictions such as a
             bounded number of edits, rather than the exact quadratic table. The lower bound says which way to look:
-            exact edit distance on arbitrary long strings is not going to get dramatically faster unless SETH is false.
+            exact edit distance on arbitrary long strings cannot get dramatically faster unless the Orthogonal Vectors
+            hypothesis fails. SETH implies that hypothesis but is not needed for it, so the lower bound does not fall with SETH; we found no refutation of it as of {VERIFIED_ON}.
           </p>
         </DeepDive>
       </section>
@@ -126,7 +128,7 @@ export default function FineGrainedComplexityPage() {
             every c, yet not n<sup>3−ε</sup>. Vassilevska Williams and Williams (2010) showed that APSP, min-plus
             product, negative triangle and replacement paths are subcubically equivalent: a truly subcubic algorithm for
             one gives one for all. None of the three hypotheses is known to imply another. In October 2026 a preprint by
-            Alman and Vassilevska Williams (arXiv:2610.06783), not yet peer reviewed, claimed algorithms running in about
+            Alman and Vassilevska Williams (arXiv:2610.06783), not yet peer reviewed but accompanied by a Lean formalisation, claimed algorithms running in about
             n<sup>1.9992</sup> time for 3SUM and n<sup>2.9995</sup> for APSP, which would refute both hypotheses.
           </p>
           <p>
@@ -136,15 +138,15 @@ export default function FineGrainedComplexityPage() {
             it says nothing about the inputs that occur in practice, which may be far easier.
           </p>
           <p>
-            In October 2026 two AI labs, OpenAI and Anthropic, posted claimed algorithms, formalised in Lean but not yet
-            peer reviewed, that count the solutions of a k-CNF formula in about 2<sup>O(n log log n / √log n)</sup>{' '}
-            time. The claims are unverified and under review. If they hold, SETH is false, along with ETH, and the
-            SETH-based lower bounds lose that foundation. Most of them, though, are really proved from the OV hypothesis,
+            In October 2026 two AI labs, OpenAI and Anthropic, posted algorithms, with Lean proofs, that count the solutions
+            of a k-CNF formula in about 2<sup>O(n log log n / √log n)</sup>{' '}
+            time. Totó Busnello and Carlos Toledo each re-ran both Lean proofs; neither paper is refereed yet. If they stand, SETH is false, along
+            with ETH, and the SETH-based lower bounds lose that foundation. Most of them, though, are really proved from the OV hypothesis,
             which SETH implies but which is not known to fall with it — the toggle in the demo models this. No algorithm
-            in the web gets faster either way. The shape of the claimed saving resembles Williams’s n³ / 2
+            in the web gets faster either way. The shape of the saving resembles Williams’s n³ / 2
             <sup>Ω(√log n)</sup> for APSP, though that is a resemblance of form only. See also{' '}
             <ModuleLink href="/computational-complexity/a-claimed-refutation" className="text-module underline">
-              A Claimed Refutation
+              The Case Against ETH
             </ModuleLink>
             .
           </p>
@@ -155,7 +157,7 @@ export default function FineGrainedComplexityPage() {
         <ul className="space-y-2 text-sm">
           <li>Fine-grained complexity asks which polynomial a problem needs, not just whether it is polynomial.</li>
           <li>Split and list turns SAT into Orthogonal Vectors: an orthogonal pair is a satisfying assignment.</li>
-          <li>If SETH holds, edit distance and LCS have no truly subquadratic algorithm: the table method is essentially optimal.</li>
+          <li>If the OV hypothesis holds, edit distance and LCS have no truly subquadratic algorithm: the table method is essentially optimal. SETH, which implies it, is contradicted by Lean proofs of October 2026 that are re-checked but not yet refereed.</li>
           <li>SETH, 3SUM and APSP each hold down their own family of problems and are not known to imply one another.</li>
         </ul>
       </SummaryCard>
