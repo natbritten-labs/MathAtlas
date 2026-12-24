@@ -1,0 +1,11 @@
+A sieve is the oldest way to find primes. Cross out the multiples of two, then of three, then of five, and see what is left. It works for pairs as well. Take all the ways to write your number as a sum of two whole numbers, and cross out every pair where one side is a multiple of a small prime.
+
+In the first demo the orange staircase shows how many pairs are really left. The dashed violet staircase is what you would expect if every prime acted independently. At first the two agree almost perfectly. They look close at the end too, but for very large numbers the violet one finishes about a quarter too high. A proof can follow the staircase for the small primes, and it loses control long before the sieve is finished.
+
+That might sound like a technical nuisance. The second demo shows that it goes deeper. Here are the numbers that are left when you take primes away from your even number, divided into two worlds, blue and orange. For each world you can see how many multiples of three it contains, how many multiples of seven, and so on. The bars are nearly the same. Now press Look inside. One world has more than a thousand primes. The other has none at all. Its members all have an even number of prime factors, and a prime has just one.
+
+A sieve sees only those bars. Whatever it proves about one world must be true of the other. So it can never announce a prime.
+
+In the third demo you can try it yourself. You are shown the small prime factors of a number, and have to guess whether the total number of factors is odd or even. The dashed red line is a coin toss. With small primes only, the best possible guess is barely better.
+
+This is called the parity barrier, and it is why sieves stop at Chen's theorem. Getting past it takes another kind of information.

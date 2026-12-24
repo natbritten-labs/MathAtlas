@@ -1,0 +1,11 @@
+Forget two primes. Forget three. Can you prove that a hundred primes are always enough? Until 1930 nobody could, not for a hundred, and not for a billion. Then a twenty-five-year-old named Lev Schnirelmann found a way.
+
+His idea is in the first demo. Take a set of whole numbers. The orange squares show what it contains. Now add the set to itself, so that you also reach every sum of two members. Then three, then four. The gaps fill in. Schnirelmann measured a set by its density, which is the smallest share of the numbers up to any point that it contains. He proved that each time you add another copy, the density must grow by at least a certain amount. The violet lines show his guarantee, and the bars show what really happens, which is usually better.
+
+The primes themselves are too thin for this. Their density is zero. But Schnirelmann could show that sums of two primes have positive density, and after that the machine runs by itself. Some fixed number of primes is always enough.
+
+In the second demo, you can see how many you really need. Blue squares are primes. Orange numbers need two. Red ones need three. No number that anyone has tried has needed four. Type in a large number and see the shortest sum that works.
+
+What can be proved is catching up. Schnirelmann's own argument gave a number just under eight hundred thousand. The third demo follows the green steps downwards. A hundred and fifteen in 1972. Nineteen in 1983. Seven in 1995. In 2012 Terence Tao proved that five are enough for odd numbers. And since Helfgott's theorem about three primes, we know that four are enough for every number.
+
+The dashed red line is at three. To get there, you would have to prove Goldbach's conjecture.

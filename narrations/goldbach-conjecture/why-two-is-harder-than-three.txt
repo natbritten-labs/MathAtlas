@@ -1,0 +1,11 @@
+The circle method proves that odd numbers are sums of three primes. Point it at two primes and it fails. Not by a lot. It fails by a logarithm, every time. Let's see why.
+
+In the first demo, the green bar is what the major arcs give you. The red bar is the worst that the rest of the circle could take away, if you only know how large things are and assume that everything goes against you. If the red bar is shorter than the green one, a sum of primes must exist.
+
+Try two primes. The red bar is longer, and when you raise the number it gets longer still. Now try three. With enough denominators the red bar drops below the green one, and you have won. The yellow bar shows what the rest of the circle really does. It is tiny.
+
+Why does the third prime help so much? You have three copies of the same wave sum. Two of them have to be used up, to measure the energy of the minor arcs. The third is spare, and it is small there. That smallness pays the bill. With only two primes, there is no spare copy.
+
+The second demo pushes this to the limit. Imagine that you could prove fantastic bounds, far better than anyone has. Slide the saving to its maximum. The red bars for three, four and five primes shrink. The red bar for two primes does not move at all. This is also why the generalised Riemann hypothesis does not seem to be enough.
+
+In the third demo, each orange dot shows the real effect of the minor arcs on one even number. The dashed red lines are what the bound allows. The dots stay close to zero. The waves cancel, just as we would hope. What nobody can do is prove that they cancel for every number. That is the missing step.

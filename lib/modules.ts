@@ -89,6 +89,7 @@ import { MACROECONOMICS_PAGES } from './macroeconomics-config';
 import { ABC_PAGES } from './abc-conjecture-config';
 import { FERMAT_PAGES } from './fermats-last-theorem-config';
 import { TWIN_PRIMES_PAGES } from './twin-primes-config';
+import { GOLDBACH_CONJECTURE_PAGES } from './goldbach-conjecture-config';
 import { DIOPHANTINE_PAGES } from './diophantine-approximation-config';
 import { SKOLEM_PAGES } from './skolem-problem-config';
 import { KNOT_THEORY_PAGES } from './knot-theory-config';
@@ -1935,6 +1936,23 @@ export const MATH_MODULES = [
       'Proth and Lucas\u2013Lehmer\u2013Riesel tests in BigInt, and twin irreducible polynomials over finite fields',
     ],
     pages: TWIN_PRIMES_PAGES,
+  },
+  {
+    id: 'goldbach-conjecture',
+    title: 'Goldbach\u2019s Conjecture',
+    description: 'Is every even number above 2 a sum of two primes? Goldbach\u2019s comet, the Hardy\u2013Littlewood prediction, computer checks to 4 \u00d7 10\u00b9\u2078, the three-primes theorem, the circle method, Chen\u2019s theorem, rare exceptions, the parity barrier, sums of a few primes, polynomial cousins and where it stands',
+    longDescription:
+      'Split any even number and read what Goldbach and Euler wrote in 1742, count every pair of primes by adding and by Fourier transform, zoom into the comet and fold its bands onto one curve, replace the primes by coin flips, multiply up the singular series, split numbers with twenty digits, '
+      + 'send the primes round a circle and see why the arcs prove the theorem for three primes and not for two, run Chen\u2019s weights, meet two worlds that no sieve can tell apart, add sets the way Schnirelmann did, split Gaussian integers and polynomials, and read a dated status board for December 2026.',
+    accentColor: 'orange',
+    features: [
+      'Exact counts of prime pairs by two independent methods, and splits of numbers with up to 60 digits',
+      'Goldbach\u2019s comet, zoomable and coloured by remainders, with the Hardy\u2013Littlewood prediction computed over it',
+      'A circle method lab where you choose the major arcs and see what they prove for two and for three primes',
+      'Chen\u2019s weights, the parity barrier and exceptional sets, computed on real numbers',
+      'A dated status board covering Helfgott\u2019s theorem, GRH and the preprints of 2026',
+    ],
+    pages: GOLDBACH_CONJECTURE_PAGES,
   },
   {
     id: 'diophantine-approximation',

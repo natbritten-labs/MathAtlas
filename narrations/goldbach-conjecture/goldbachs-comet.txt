@@ -1,0 +1,11 @@
+Asking whether an even number splits into two primes always gets the same answer: yes. So ask a better question. In how many ways?
+
+The first demo plots the answer for every even number up to two hundred thousand. Each dot is one number, and its height is the number of ways. The picture is known as Goldbach's comet, and you can zoom in with the slider or the wheel. Right away you see that it has stripes.
+
+Colour the dots by three. The blue dots, the multiples of three, float above the orange ones. Colour by five or seven and you find finer stripes inside the big ones. A number with several small prime factors, like thirty thousand and thirty, rides at the very top. A power of two sits at the bottom. Turn on the violet dots and you see a prediction that Hardy and Littlewood made in 1923. It lands almost exactly on the comet.
+
+The second demo takes the stripes apart. First the overall growth is divided out, so that the comet lies flat. Then you press a button to divide the multiples of three by two, which is the advantage that three gives them. The two widest bands merge. Do the same for five, seven and eleven. When every prime has been dealt with, the whole comet folds onto one thin line.
+
+For the conjecture itself, only the bottom of the comet matters. If a dot ever touched the floor, that number would have no way at all, and Goldbach would be wrong. The third demo draws the lower edge in green. It climbs. The last even number with a single way is twelve. After that, everything we have counted has at least two.
+
+A rising edge is very good evidence. It is not a proof, because it only knows about the numbers we have counted.

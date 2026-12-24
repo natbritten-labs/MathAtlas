@@ -1,0 +1,9 @@
+Goldbach's conjecture has a little sister. Every odd number greater than five is a sum of three primes. It is called the weak conjecture, and unlike its big sister it has been proved.
+
+The first demo shows why three is easier. Plot the ways to write even numbers with two primes, and you get the familiar comet with its wide stripes. Switch to three primes. The counts shoot up into the millions, and the stripes squeeze together into a narrow band, far above zero.
+
+The proof came in stages. In 1937 Ivan Vinogradov proved that every large enough odd number works. But how large is large enough? The second demo tells that story. The green bars show what the proof covers, all the way up to infinity. The blue strip at the bottom is what computers can check. In 1956 the proof only started at a number with four million digits. By 2002 it started at a number with about thirteen hundred digits, which is still hopeless for a computer. Then, in 2013, Harald Helfgott brought it down to ten to the twenty-seven. The green bar reached the blue strip, and the gap was closed.
+
+That blue strip needs a trick, because ten to the twenty-seven is far too many numbers to check one at a time. The trick is in the third demo. Start with the even numbers that you have already checked. Pick a prime and add all of them to it. That covers a whole stretch of odd numbers. Then pick a bigger prime, and cover the next stretch. As long as the primes never jump too far, your ladder keeps climbing. If you check only a few even numbers, the ladder gets stuck at a gap between primes. Check more, and it gets past.
+
+Helfgott's proof is accepted, though the final book is still to appear. In November 2026 a version of it was checked line by line by computer, taking two large calculations as given.

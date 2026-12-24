@@ -1,0 +1,11 @@
+Suppose you want to check a really big even number. You don't need all the ways to split it. You need one. So try the smallest primes first. Is your number minus three a prime? Minus five? Minus seven?
+
+The first demo does this for numbers with up to sixty digits. The yellow bar shows the smallest prime that works for your number, and the blue bars show the next fifteen even numbers. Look at how short they are. For a number with nineteen digits, a prime with two or three digits is usually enough.
+
+That makes a huge search possible. In the second demo you have a block of four hundred even numbers. The prime three deals with some of them, five with some more, and so on. Green squares are done, the yellow ones have just been split, and red squares are still waiting. Most go quickly, and a few stubborn ones hold out. Then press the button to time your own device on three hundred thousand numbers. It will be fast. It will also tell you how many years it would need to match the world record.
+
+That record belongs to Tomás Oliveira e Silva, Siegfried Herzog and Silvio Pardi. In April 2012 their computers reached four times ten to the eighteen. That is four billion billion. Every even number up to there is a sum of two primes.
+
+The third demo shows the most stubborn numbers of all. Each dot is an even number that needed a larger first prime than anything before it. The green dots are recomputed as you watch, and the orange ones come from the published list. The champion has nineteen digits and needs the prime nine thousand, seven hundred and eighty-one.
+
+No search can finish the job, because there is always a next number. But this one turned out to be useful in a real proof, the one about three primes.

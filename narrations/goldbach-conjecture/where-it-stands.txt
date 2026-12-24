@@ -1,0 +1,11 @@
+So where are we? As of the twenty-fourth of December, 2026, Goldbach's conjecture is open. Nobody has proved it, and nobody has found a number that breaks it.
+
+A lot has been written lately, though, and it is easy to get confused. The first demo is a board of the main results. Green entries are proved. Blue means checked by computer. Violet marks a proof that a computer has verified line by line, and that someone outside the team has checked again, but that referees have not reported on. Orange entries are claims that we could not find any independent check for. And red means open. Press an entry to see what it rests on and where it comes from.
+
+One word of advice about computer-checked proofs. They are extremely reliable about the statement that is written in the file. It is still up to people to make sure that it is the statement they care about, and to see what it assumes.
+
+The assumption you will meet most often is the generalised Riemann hypothesis. In November 2026 a computer-checked proof of it was released. Does that settle Goldbach? No. In the second demo, pick an assumption and see what follows. The hypothesis gives the theorem about three primes. It also makes exceptions rarer. But the last line, two primes for every large even number, stays red until you assume the conjecture itself.
+
+Finally, bring a number of your own. Type any even number into the third demo. The page tells you which theorems cover it, and then it looks for two primes. It usually needs a fraction of a second.
+
+And that is the strange thing about this problem. Every number you ask about gives in at once. Two walls stand in front of the general proof. We cannot show that the errors in the circle method always cancel, and sieves cannot tell one prime factor from two. Someone will need a new idea.

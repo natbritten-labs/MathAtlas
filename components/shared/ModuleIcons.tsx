@@ -2814,6 +2814,20 @@ export function TwinPrimesIcon({ className = '', size = 32 }: IconProps) {
   );
 }
 
+/** Goldbach's conjecture: two primes on a balance, adding up to one even number */
+export function GoldbachIcon({ className = '', size = 32 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <path d="M 7 19 A 9 9 0 0 1 25 19" className="stroke-orange-400" strokeWidth="2" strokeLinecap="round" />
+      <path d="M 12 19 A 4 4 0 0 1 20 19" className="stroke-orange-300" strokeWidth="1.5" strokeLinecap="round" opacity="0.7" />
+      <path d="M 3 21 L 29 21" className="stroke-slate-400" strokeWidth="1.2" strokeLinecap="round" opacity="0.6" />
+      <circle cx="7" cy="21" r="3.2" className="fill-sky-400" />
+      <circle cx="25" cy="21" r="3.2" className="fill-sky-400" />
+      <circle cx="16" cy="8" r="3.4" className="fill-orange-500" />
+    </svg>
+  );
+}
+
 /** Diophantine approximation: Ford circles on the number line, with an irrational point between them */
 export function DiophantineIcon({ className = '', size = 32 }: IconProps) {
   return (
@@ -3307,6 +3321,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'abc-conjecture': AbcIcon,
   'fermats-last-theorem': FermatIcon,
   'twin-primes': TwinPrimesIcon,
+  'goldbach-conjecture': GoldbachIcon,
   'diophantine-approximation': DiophantineIcon,
   'skolem-problem': SkolemIcon,
   'knot-theory': KnotTheoryIcon,
