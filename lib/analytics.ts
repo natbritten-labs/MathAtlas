@@ -34,6 +34,12 @@ export function trackEmbedFrame(event: 'Embed View' | 'Embed Lesson Clicked', de
   } catch {
     // A host may omit the referrer. Never send the full URL.
   }
+  // Viewer can mount before <Analytics /> hydrates. The SDK's track()
+  // silently drops events until its queue exists. Use the same bootstrap
+  // as @vercel/analytics, leaving an existing queue or live handler intact.
+  window.va ??= (...args) => {
+    (window.vaq ??= []).push(args);
+  };
   track(event, { demo, host });
 }
 
