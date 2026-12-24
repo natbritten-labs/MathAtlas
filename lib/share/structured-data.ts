@@ -1,7 +1,7 @@
 import { atlasOf, atlasTitle, getAtlas, type AtlasId } from '@/lib/atlases';
 import { getModule, moduleRoute, plainTitle, type MathModule, type ModuleId } from '@/lib/modules';
 import { getSiteUrl, SOURCE_URL } from '@/lib/site-url';
-import { shareImagePath, SITE_DESCRIPTION, SITE_NAME } from '@/lib/share/metadata';
+import { GREAT_PROBLEMS_PAGE, shareImagePath, SITE_DESCRIPTION, SITE_NAME } from '@/lib/share/metadata';
 import { plainText } from '@/lib/share/plain-text';
 
 /**
@@ -137,6 +137,42 @@ export function atlasStructuredData(id: Exclude<AtlasId, 'math'>, moduleIds: rea
       breadcrumbs([
         { name: SITE_NAME, path: '/' },
         { name: title, path: atlas.route },
+      ]),
+    ],
+  };
+}
+
+/** For the famous problems page: a dated list whose items are the page's own anchors. */
+export function greatProblemsStructuredData(problems: readonly { id: string; name: string }[], checked: string): JsonLd {
+  const { path, title, description } = GREAT_PROBLEMS_PAGE;
+  const url = absolute(path);
+  return {
+    '@context': CONTEXT,
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${url}#page`,
+        name: title,
+        description,
+        url,
+        inLanguage: LANGUAGE,
+        dateModified: checked,
+        isPartOf: { '@id': absolute('/#website') },
+        publisher: organization(),
+        mainEntity: {
+          '@type': 'ItemList',
+          name: 'Famous mathematical problems and their status',
+          itemListElement: problems.map(({ id, name }, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name,
+            url: `${url}#${id}`,
+          })),
+        },
+      },
+      breadcrumbs([
+        { name: SITE_NAME, path: '/' },
+        { name: title, path },
       ]),
     ],
   };
