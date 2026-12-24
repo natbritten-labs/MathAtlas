@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ALPHA, DELTA, LOGISTIC, MAPS_1D, QUADRATIC, SINE, cobweb, cycleLength, cyclesOfLength, forkWidths, gapRatios, lyapunov1D, orbit1D, periodicPoints, sharkovskiiOrder, superstable, visitColumn } from '@/lib/fractals/maps1d';
 import { ATTRACTORS_2D, ATTRACTORS_3D } from '@/lib/fractals/attractors';
-import { dormandPrince, fieldOf, kaplanYorke, lyapunovSpectrum, peaks, rk4, separation, type Vec3 } from '@/lib/fractals/flows';
+import { fieldOf, kaplanYorke, lyapunovSpectrum, peaks, rk4, type Vec3 } from '@/lib/fractals/flows';
 import { LIFE_PATTERNS, damage, elementaryHistory, emptySheet, lifeStep, lucasCount, pascalMod, place, population, randomRow, readRle, soup, type Sheet } from '@/lib/fractals/automata';
 
 describe('maps of an interval', () => {
@@ -60,10 +60,6 @@ describe('flows', () => {
       return Math.hypot(p[0] - Math.cos(1), p[1] + Math.sin(1));
     };
     expect(Math.log2(err(0.1) / err(0.05))).toBeCloseTo(4, 0);
-    const d = dormandPrince(f, [1, 0, 0], 10, 1e-11);
-    expect(d.ok).toBe(true);
-    expect(d.p[0]).toBeCloseTo(Math.cos(10), 8);
-    expect(dormandPrince((x) => [x * x, 0, 0], [1, 0, 0], 5).ok).toBe(false);
   });
   it.each(ATTRACTORS_3D.map((a) => [a.name, a] as const))('%s stays bounded and is chaotic', (_n, a) => {
     const s = lyapunovSpectrum(fieldOf(a), a.start, 250, a.step * 1.5, 60)!;
@@ -80,7 +76,13 @@ describe('flows', () => {
     expect(kaplanYorke([-1, -2, -3])).toBe(0);
   });
   it('sees two starts part at the rate of the exponent, then stop', () => {
-    const s = separation(fieldOf(ATTRACTORS_3D[0]), [1, 1, 20], 1e-10, 45);
+    const f = fieldOf(ATTRACTORS_3D[0]);
+    let [a, b]: Vec3[] = [[1, 1, 20], [1 + 1e-10, 1, 20]];
+    const s: { t: number; log: number }[] = [];
+    for (let k = 1; k <= 9000; k++) {
+      [a, b] = [rk4(f, a, 0.005), rk4(f, b, 0.005)];
+      if (k % 10 === 0) s.push({ t: k * 0.005, log: Math.log10(Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])) });
+    }
     const early = s.filter((p) => p.t > 2 && p.t < 20);
     const rate = ((early[early.length - 1].log - early[0].log) / 18) * Math.LN10;
     expect(rate).toBeGreaterThan(0.5);

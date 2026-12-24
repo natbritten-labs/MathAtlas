@@ -10,6 +10,11 @@ import { LazyMount } from '@/components/shared/LazyMount';
 
 const copy = vi.fn();
 beforeEach(() => {
+  // The Fractals canvases watch their own size, which jsdom cannot report.
+  vi.stubGlobal('ResizeObserver', class {
+    observe() {}
+    disconnect() {}
+  });
   history.replaceState(null, '', '/fractals/mandelbrot?utm_source=test');
   vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText: copy } });
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
@@ -89,7 +94,8 @@ it('shares a precise Mandelbrot center, zoom, palette and iteration count', asyn
   const url = await copyAndReopen();
   expect(readDemo(url.hash)?.values).toEqual([-0.7436438870371587, 0.1318259043091895, 100000, 500, 1]);
   render(demo);
-  await waitFor(() => expect(screen.getByRole('slider')).toHaveValue('500'));
+  // The slider is logarithmic, so look at the number beside it.
+  await screen.findByText('500');
   expect(await copyAndReopen()).toEqual(url);
 });
 
