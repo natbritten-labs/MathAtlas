@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { makeRng } from '@/lib/codes/random';
 import { balance, cooperators, interior, moranRun, oneDefector, randomGrid, replicatorPath, resistsInvasion, stepInTurn, stepTogether, takeover } from '@/lib/game-theory/evolution';
 import { settle, totalPotential, worstRatio, type Road } from '@/lib/game-theory/roads';
-import { bestEffort, bestReplyEffort, fines, gift, nextStock, potIncome, rent, selfishEffort, steadyStock } from '@/lib/game-theory/commons';
+import { bestEffort, bestReplyEffort, fineNeeded, fines, gift, nextStock, policedEffort, potIncome, rent, selfishEffort, steadyStock } from '@/lib/game-theory/commons';
 import { acceptance, bestOffer, equalGains, finiteOffers, frontier, nashDeal, possible, proportionalDeal, rubinstein, smallestAccepted } from '@/lib/game-theory/bargaining';
 import { LIZARDS } from '@/lib/game-theory/data/experiments';
 
@@ -112,10 +112,17 @@ describe('roads', () => {
 });
 
 describe('commons', () => {
+  it('finds the smallest fine that holds an agreement together', () => {
+    for (const n of [2, 8, 30]) {
+      expect(policedEffort(n, 0.2, 0)).toBeCloseTo(selfishEffort(n, 0.2), 12);
+      expect(policedEffort(n, 0.2, fineNeeded(n, 0.2))).toBeCloseTo(bestEffort(0.2), 12);
+      expect(policedEffort(n, 0.2, 0.9 * fineNeeded(n, 0.2))).toBeGreaterThan(bestEffort(0.2));
+    }
+  });
   it('giving is dominated yet good for all', () => {
     expect(potIncome([0, 20, 20, 20], 20, 1.6)[0]).toBeGreaterThan(potIncome([20, 20, 20, 20], 20, 1.6)[0]);
     expect(potIncome([20, 20, 20, 20], 20, 1.6)[0]).toBeGreaterThan(potIncome([0, 0, 0, 0], 20, 1.6)[0]);
-    expect(fines([0, 20, 20, 20], ['you', 'matcher', 'matcher', 'giver'])).toEqual([6, 0, 0, 0]);
+    expect(fines([0, 20, 20, 20], ['you', 'matcher', 'matcher', 'giver'])).toEqual({ received: [6, 0, 0, 0], given: [0, 3, 3, 0] });
     const g = gift('matcher', 20, 100, 9, 20, makeRng(1));
     expect(g).toBeLessThanOrEqual(20);
   });

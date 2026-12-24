@@ -18,11 +18,17 @@ export function gift(temper: Temper, endowment: number, othersLast: number | nul
   return Math.max(0, Math.min(endowment, Math.round(raised + (rng() - 0.5) * 2)));
 }
 
-/** Punishment points each player receives from the matchers: one for every four tokens given below the average. */
-export function fines(gifts: readonly number[], tempers: readonly (Temper | 'you')[]): number[] {
+/**
+ * One round of fining. Each matcher who gave at least the average gives a point to anyone for every four tokens
+ * they fell short of it. Returns the points each player receives, and those they hand out.
+ */
+export function fines(gifts: readonly number[], tempers: readonly (Temper | 'you')[]): { received: number[]; given: number[] } {
   const mean = gifts.reduce((s, g) => s + g, 0) / gifts.length;
-  const fair = tempers.map((t, i) => t === 'matcher' && gifts[i] >= mean - 1e-9);
-  return gifts.map((g, i) => fair.reduce((s, f, k) => s + (f && k !== i ? Math.max(0, Math.floor((mean - g) / 4)) : 0), 0));
+  const short = gifts.map((g) => Math.max(0, Math.floor((mean - g) / 4)));
+  const judges = tempers.map((t, i) => t === 'matcher' && gifts[i] >= mean - 1e-9);
+  const count = judges.filter(Boolean).length;
+  // A judge is never short of the average, so none of these points is self-inflicted.
+  return { received: short.map((v) => v * count), given: judges.map((j) => (j ? short.reduce((s, v) => s + v, 0) : 0)) };
 }
 
 /**
@@ -39,6 +45,11 @@ export const bestEffort = (cost: number): number => (1 - cost) / 2;
 export const selfishEffort = (n: number, cost: number): number => ((1 - cost) * n) / (n + 1);
 /** The effort that is best for one boat, given what the others do in total. */
 export const bestReplyEffort = (others: number, cost: number): number => Math.max(0, (1 - cost - others) / 2);
+
+/** The fine for each unit of effort beyond an agreed equal share that is just enough to make everybody keep to it. */
+export const fineNeeded = (n: number, cost: number): number => ((1 - cost) / 2) * (1 - 1 / n);
+/** Where n boats settle when effort beyond an equal share of the best total is fined at this rate. */
+export const policedEffort = (n: number, cost: number, fine: number): number => Math.max(bestEffort(cost), ((1 - cost - fine) * n) / (n + 1));
 
 /** One year of the stock, in small steps: growth at rate r, catch at rate r × effort × stock. */
 export function nextStock(stock: number, effort: number, r = 0.6, steps = 20): number {
