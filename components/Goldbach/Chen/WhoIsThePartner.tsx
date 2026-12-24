@@ -59,9 +59,9 @@ export function WhoIsThePartner() {
           <DemoStat value={chenBound(n).toFixed(0)} label="what Chen’s formula promises" tone="violet" />
         </div>
         <DemoCallout>
-          {`${whole(c.prime + c.two)} of the ${whole(list.length)} primes leave a partner Chen would accept. ${c.two > c.prime ? `${whole(c.two)} of those are products of two primes, and his theorem cannot say that even one is a true prime.` : 'Among small numbers most of them are true primes.'}`}
+          {`${whole(c.prime + c.two)} of the ${whole(list.length)} primes leave a partner Chen would accept. ${c.two > c.prime ? `${whole(c.two)} of those are products of two primes, and his theorem cannot say that even one is a true prime.` : `Among numbers this small, ${c.two === c.prime ? 'half' : 'most'} of them are true primes.`}`}
         </DemoCallout>
-        <DemoNote>Odd primes p that divide n, and p = n − 1, are left out. Chen’s formula, 0.67 𝔖(n)n/(2 log² n), is proved only for very large n.</DemoNote>
+        <DemoNote>The prime 2, primes that divide n, and p = n − 1 are left out. Chen’s formula, 0.67 𝔖(n)n/(2 log² n), is proved only for very large n.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

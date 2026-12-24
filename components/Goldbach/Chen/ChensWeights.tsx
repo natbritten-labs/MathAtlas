@@ -60,7 +60,7 @@ export function ChensWeights() {
         <DemoCallout>
           {`${w.total > 0 ? `The total is above zero, so some partner of ${whole(n)} has a positive score.` : 'The total is not above zero, so this argument alone proves nothing here.'} A positive score leaves no room for three prime factors. Chen could not list the partners of a huge n, but he could prove that the total is positive.`}
         </DemoCallout>
-        <DemoNote>Factors below n<sup>1/10</sup> are sieved out first, and “middle” means from there up to n<sup>1/3</sup>. A repeated middle factor is charged once. Such squares can slip through, and they are few enough to ignore in the proof.</DemoNote>
+        <DemoNote>Factors below n<sup>1/10</sup> are sieved out first, and “middle” means from there up to n<sup>1/3</sup>. A repeated middle factor is charged each time. Chen charged it once and showed that repeats are too rare to matter for large n.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

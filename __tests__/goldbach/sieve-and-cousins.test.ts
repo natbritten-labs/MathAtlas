@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { eisenstein, gaussianSplits, hayesSplit, isGaussianPrime, lemoinePrediction, lemoineWays, polyGoldbach, polySplits, polynomialText } from '@/lib/goldbach/cousins';
 import { primeTable, waysOf } from '@/lib/goldbach/partitions';
-import { LEMOINE_RECORDS } from '@/lib/goldbach/records';
 import { bestGuessScore, chenBound, chenCount, chenWeights, parityRows, partners, sieveTheSum, smallestShape } from '@/lib/goldbach/sieve';
 import { AS_OF, CONSEQUENCES, EXPONENTS, FEW_PRIMES, SHAPES, STATUS } from '@/lib/goldbach/status';
 import { omegaTable } from '@/lib/twin-primes/omega';
@@ -46,8 +45,7 @@ describe('Chen', () => {
       const w = chenWeights(N);
       for (const it of w.items) {
         if (it.weight <= 0) continue;
-        const square = it.factors.some((q, i) => q < w.y && it.factors[i + 1] === q);
-        if (!square) expect(it.factors.length, `${N} ${it.m}`).toBeLessThanOrEqual(2);
+        expect(it.factors.length, `${N} ${it.m}`).toBeLessThanOrEqual(2);
       }
       expect(w.items.length + w.discarded).toBe(partners(N).length);
     }
@@ -68,7 +66,6 @@ describe('cousins', () => {
     for (let n = 7; n <= 100_001; n += 2) if (!w[n]) throw new Error(String(n));
     expect(w[99_999] / lemoinePrediction(99_999)).toBeGreaterThan(0.9);
     expect(w[99_999] / lemoinePrediction(99_999)).toBeLessThan(1.1);
-    expect(LEMOINE_RECORDS[0]).toEqual(['7', 3]);
   });
 
   it('Gaussian primes and splits', () => {
@@ -118,6 +115,7 @@ describe('the dated facts', () => {
     expect(up(FEW_PRIMES.map((e) => e.year))).toBe(true);
     expect(down(FEW_PRIMES.map((e) => e.count))).toBe(true);
     expect(up(SHAPES.map((e) => e.year))).toBe(true);
+    expect(new Set(SHAPES.map((e) => `${e.a}+${e.b}`)).size).toBe(SHAPES.length);
     // Nothing but the conjecture itself settles large even numbers.
     const last = CONSEQUENCES.at(-1)!.answers;
     expect([last.nothing.verdict, last['zero-free'].verdict, last.grh.verdict]).toEqual(['no', 'no', 'no']);

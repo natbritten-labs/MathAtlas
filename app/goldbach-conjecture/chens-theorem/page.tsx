@@ -17,7 +17,7 @@ export default function ChensTheoremPage() {
   return (
     <GoldbachConjecturePageLayout slug="chens-theorem">
       <Opening title="Chen’s Theorem">
-        Keep the first prime and relax the second. Chen Jingrun proved that every large even number is a prime plus a number with at most two prime factors. For more than fifty years it has been the closest anyone has come.
+        Keep the first prime and relax the second. Chen Jingrun proved that every large even number is a prime plus a number with at most two prime factors. Among accepted theorems of this shape, nothing has come closer in more than fifty years.
       </Opening>
 
       <Part
@@ -41,7 +41,7 @@ export default function ChensTheoremPage() {
         minHeight={820}
       >
         <Drawer title="The idea behind the scores">
-          <p>First throw away every partner with a prime factor below n<sup>1/10</sup>. The rest have few factors, all fairly large. Each starts with 1 point and loses ½ for every distinct prime factor below n<sup>1/3</sup>. At most two factors can be above n<sup>1/3</sup>, because three would multiply to more than n.</p>
+          <p>First throw away every partner with a prime factor below n<sup>1/10</sup>. The rest have few factors, all fairly large. Each starts with 1 point and loses ½ for every prime factor below n<sup>1/3</sup>. At most two factors can be above n<sup>1/3</sup>, because three would multiply to more than n.</p>
           <p>So a partner with a positive score has at most one middle factor and at most two large ones. The only bad case left is one middle and two large. Chen took off another ½ for that case, and found a way to bound how often it happens. That bound was his great step: he switched the roles of the numbers and sieved for the prime p instead.</p>
         </Drawer>
       </Part>
@@ -53,7 +53,7 @@ export default function ChensTheoremPage() {
         minHeight={760}
       >
         <Prose>
-          “Large” in Chen’s theorem has been made explicit: every even number above e to the power e<sup>32.7</sup> will do. Two preprints of late 2026 claim the result for every even number from 4 on, using GRH and the computer check. They have not been independently confirmed.
+          “Large” in Chen’s theorem has been made explicit: every even number above e to the power e<sup>32.7</sup> will do. Two preprints of late 2026 claim the result for every even number from 4 on, using GRH and a computer check of smaller numbers. Both come with Lean proofs. We have not found a check of either by a named outsider.
         </Prose>
       </Part>
 

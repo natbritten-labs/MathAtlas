@@ -129,7 +129,7 @@ export interface Weighted {
   p: number;
   m: number;
   factors: number[];
-  /** Penalties: ½ for each distinct prime factor in [z, y), and ½ if m is a product of three primes shaped p₁ < y ≤ p₂ ≤ p₃. */
+  /** Penalties: ½ for each prime factor in [z, y), counted with repeats, and ½ if m is a product of three primes shaped p₁ < y ≤ p₂ ≤ p₃. */
   middle: number;
   triple: boolean;
   weight: number;
@@ -138,8 +138,9 @@ export interface Weighted {
 /**
  * Chen's weights. Start from the partners with no prime factor below z = N^(1/10) and give each
  *     w = 1 − ½ #{prime factors in [N^(1/10), N^(1/3))} − ½ [m = p₁p₂p₃ with z ≤ p₁ < y ≤ p₂ ≤ p₃].
- * A positive weight forces m to have at most two prime factors (unless a square of a prime in the
- * middle range divides it, which is rare), so a positive total proves a representation exists.
+ * Chen counts distinct factors here and shows that repeated ones are rare. At the sizes of a demo
+ * they are not rare, so repeats are charged in full. The weight can only drop, and a positive one
+ * then forces m to have at most two prime factors, with no exceptions.
  */
 export function chenWeights(N: number, list = partners(N)): { z: number; y: number; items: Weighted[]; total: number; discarded: number } {
   const z = N ** 0.1;
@@ -154,7 +155,7 @@ export function chenWeights(N: number, list = partners(N)): { z: number; y: numb
       continue;
     }
     const factors = pairs.flatMap(([q, e]) => Array<number>(e).fill(q));
-    const middle = pairs.filter(([q]) => q < y).length;
+    const middle = factors.filter((q) => q < y).length;
     const triple = factors.length === 3 && factors[0] < y && factors[1] >= y;
     const weight = 1 - middle / 2 - (triple ? 0.5 : 0);
     total += weight;
