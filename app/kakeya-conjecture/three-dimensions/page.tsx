@@ -159,9 +159,10 @@ export default function ThreeDimensionsPage() {
             the coarse scale.
           </p>
           <p>
-            <strong>What remains open.</strong> The Kakeya maximal function conjecture in ℝ³ is still open (an OpenAI manuscript of September 2026 claims it, unverified): in the maximal problem each tube carries only a fraction λ of
+            <strong>What the proof leaves out.</strong> It does not give the Kakeya maximal function conjecture in ℝ³: in the maximal problem each tube carries only a fraction λ of
             its volume (a shading), and the Córdoba-type steps in the induction turn a λ-density shading into a λ²-density one, losses that compound over many scales.
-            Higher dimensions are open too; see{' '}
+            It does not reach higher dimensions either. OpenAI’s Lean proof of October 2026, by a different route, covers both; it has been re-checked independently and
+            not yet refereed. See{' '}
             <Link href="/kakeya-conjecture/where-it-stands" className={LINK}>
               Where It Stands
             </Link>
@@ -177,7 +178,7 @@ export default function ThreeDimensionsPage() {
           <li>Sticky families look the same at every scale; Wang and Zahl proved the sticky case first (2022), then removed stickiness by induction on scales.</li>
           <li>Overlaps multiply across two scales: μ<sub>T</sub> ≤ μ<sub>coarse</sub>·μ<sub>fine</sub>, an efficient count that the survey calls a key new ingredient.</li>
           <li>Heavily overlapping tubes are plany and grainy; the Heisenberg and SL₂ near misses show the proof must use the real numbers and handle non-sticky sets.</li>
-          <li>The Kakeya maximal function conjecture in ℝ³ remains open.</li>
+          <li>The proof does not give the Kakeya maximal function conjecture in ℝ³, which rests on a later Lean proof (October 2026) that has not been refereed.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}

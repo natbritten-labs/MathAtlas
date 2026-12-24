@@ -8,4 +8,4 @@ The third demo looks at the tubes through one point. When their directions lie c
 
 The fourth demo checks the Convex Wolff Axioms. They say no convex set may contain more than a constant times its volume over delta squared of the tubes. The page searches for the box holding the most tubes. Pack the tubes into a slab, and the slab breaks the rule, in rose. Spread the directions out, and every box stays within the limit, in emerald. The main theorem says that tubes obeying these axioms have a union about as large as the sum of their volumes, which is what full dimension needs.
 
-The proof runs by induction on scales, using these pieces. What it does not settle is the stronger maximal function conjecture in three dimensions. That is still open, apart from an unverified 2026 claim.
+The proof runs by induction on scales, using these pieces. What it does not settle is the stronger maximal function conjecture in three dimensions. That came later, in a computer checked proof of October 2026, which had not been refereed when this was recorded.

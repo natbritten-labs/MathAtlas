@@ -120,7 +120,7 @@ export const KAKEYA_CONJECTURE_PAGES: LessonInfo[] = [
     title: 'Where It Stands',
     shortTitle: 'Where It Stands',
     description:
-      'A dated status board for December 2026: proved in ℝ² and ℝ³, the best bounds in higher dimensions, unverified 2026 claims, finite fields, and the conjectures that imply Kakeya',
+      'A dated status board for December 2026: proved in ℝ² and ℝ³, the 2026 Lean proof for every dimension, the best published bounds, finite fields, and the conjectures that imply Kakeya',
     demoCount: 3,
   },
 ];

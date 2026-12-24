@@ -85,8 +85,8 @@ export function ImplicationWeb() {
             const p = POS[n.id];
             const isAssumed = assumed.has(n.id);
             const isReached = reached.has(n.id);
-            const stroke = isReached ? INK.proved : INK.open;
-            const fill = isAssumed ? 'rgba(52, 211, 153, 0.35)' : isReached ? 'rgba(52, 211, 153, 0.14)' : 'rgba(167, 139, 250, 0.08)';
+            const stroke = isReached ? INK.proved : INK.muted;
+            const fill = isAssumed ? 'rgba(52, 211, 153, 0.35)' : isReached ? 'rgba(52, 211, 153, 0.14)' : 'rgba(148, 163, 184, 0.08)';
             return (
               <g
                 key={n.id}
@@ -112,7 +112,6 @@ export function ImplicationWeb() {
                   fill={fill}
                   stroke={stroke}
                   strokeWidth={focus === n.id ? 2.5 : 1.5}
-                  strokeDasharray={n.status === 'unverified' && !isReached ? '4 3' : undefined}
                 />
                 {p.lines.map((t, i) => (
                   <text
@@ -135,10 +134,10 @@ export function ImplicationWeb() {
       <DemoControls>
         <div className="flex flex-wrap items-center gap-2">
           <ActionButton primary onClick={() => setAssumed(new Set(['local-smoothing']))}>
-            Assume the local smoothing claim
+            Assume local smoothing
           </ActionButton>
           <ToggleButton pressed={claimed} onPressedChange={setClaimed}>
-            Include the implication stated only in the manuscript
+            Include the implication found only in the 2026 proof
           </ToggleButton>
           <ActionButton onClick={() => setAssumed(new Set())} disabled={!assumed.size}>
             Clear
@@ -156,15 +155,15 @@ export function ImplicationWeb() {
         <Legend>
           <Key colour={INK.muted}>standard implication</Key>
           <Key colour={INK.open} dashed>
-            stated only in the October 2026 manuscript
+            found only in the October 2026 proof
           </Key>
           <Key colour={INK.proved}>assumed, or follows</Key>
         </Legend>
         <WebCallout assumed={assumed} reached={reached} claimed={claimed} />
         <DemoNote>
           Click a statement to assume it, or to drop it. Hover over an arrow for its source. Implications standard in the literature are drawn solid. The arrow
-          from local smoothing to the Kakeya maximal conjecture is dashed: the OpenAI manuscript of 25 October 2026 derives both, but this module knows no
-          standard reduction between them. Statuses are for general dimension n: several of these are proved for n = 2, and the Kakeya set conjecture also for
+          from local smoothing to the Kakeya maximal conjecture is dashed: the OpenAI proof of October 2026 derives both, but this module knows no
+          standard reduction between them. Statuses are for general dimension n: several of these were proved earlier for n = 2, and the Kakeya set conjecture also for
           n = 3.
         </DemoNote>
       </DemoControls>
@@ -177,17 +176,17 @@ function WebCallout({ assumed, reached, claimed }: { assumed: Set<NodeId>; reach
     return (
       <DemoCallout>
         The arrows run down from the Fourier-analytic conjectures to the Kakeya set conjecture, and on to weaker statements. Proving any statement above
-        Kakeya would prove it. Click one to assume it.
+        Kakeya proves it too. Click one to assume it.
       </DemoCallout>
     );
   const names = (ids: Iterable<NodeId>) => [...ids].map((id) => NODES.find((n) => n.id === id)!.label);
   const extra = [...reached].filter((id) => !assumed.has(id));
   const onlyLS = assumed.size === 1 && assumed.has('local-smoothing');
   return (
-    <DemoCallout tone={onlyLS ? 'violet' : 'emerald'}>
+    <DemoCallout tone={onlyLS ? 'teal' : 'emerald'}>
       Assuming {names(assumed).join(' and ')}, {extra.length ? `${extra.length} more follow: ${names(extra).join(', ')}.` : 'nothing else on this graph follows.'}{' '}
       {onlyLS
-        ? `This is what the October 2026 manuscript would give if it is correct${claimed ? '' : ' (without the dashed arrow, the Kakeya maximal conjecture is not reached)'}; it is unverified, so on the board these statements stay open.`
+        ? `OpenAI’s Lean proof of October 2026 establishes local smoothing, and an outside reviewer has re-run it, so all of these now rest on that proof until referees report${claimed ? '' : '. Without the dashed arrow, the Kakeya maximal conjecture is not reached'}.`
         : reached.has('kakeya-maximal')
           ? ''
           : 'Note that the Kakeya maximal conjecture is not reached: no solid arrow leads into it.'}
