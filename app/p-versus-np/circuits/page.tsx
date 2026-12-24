@@ -179,11 +179,12 @@ export default function CircuitsPage() {
             would everything in VNP. Where 1 + 1 = 0 a minus sign changes nothing, and the permanent is the determinant.
           </p>
           <p>
-            <strong>What is proved.</strong> In November 2026 two AI laboratories released proofs that VP ≠ VNP over every field.
+            <strong>The proofs of 2026.</strong> In November 2026 two AI laboratories released proofs that VP ≠ VNP over every field.
             Anthropic’s paper, by its model Claude, shows that the permanent of an m × m matrix needs more than m to the power
             c·(log m)<sup>1/3</sup> gates, which eventually passes every polynomial. OpenAI’s papers reach the same separation by their
-            own argument. Both come with Lean proofs. For Anthropic’s, two outside developers have rebuilt the proof
-            and passed it through independent checkers; its own notes say that no human mathematician has checked the argument. As of{' '}
+            own argument. Both come with Lean proofs. Carlos Toledo, who has no part in either laboratory, rebuilt
+            Anthropic’s, ran it through three checkers and derived the textbook statement from it in Lean. We found no outside re-run of
+            OpenAI’s. Anthropic’s own notes say that no human mathematician has checked the argument. As of{' '}
             {VERIFIED_ON} neither paper has been refereed. The best method known for the permanent still takes about 2<sup>n</sup>{' '}
             steps, so a wide gap remains between the bound and the algorithm.
           </p>
@@ -216,8 +217,8 @@ export default function CircuitsPage() {
             circuits and leave parity intact.
           </li>
           <li>
-            For circuits that only add and multiply, Lean proofs of November 2026 show that the permanent needs more than polynomial
-            size (VP ≠ VNP). They are not yet refereed, and they do not settle P versus NP.
+            For circuits that only add and multiply, Lean proofs of November 2026 say that the permanent needs more than polynomial
+            size (VP ≠ VNP). Anthropic’s has been re-checked independently, neither is refereed yet, and they do not settle P versus NP.
           </li>
         </ul>
       </SummaryCard>

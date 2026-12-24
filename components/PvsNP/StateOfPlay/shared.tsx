@@ -32,7 +32,7 @@ export const LANE_INK: Record<Lane, string> = {
 
 /**
  * The glyph for a status, as SVG shapes centred on (cx, cy):
- * proved a filled disc, Lean-checked a ring with a dot, preprint a ring, not
+ * proved a filled disc, Lean-checked a dashed ring, preprint a ring, not
  * accepted a cross, conjecture and belief a hollow diamond, milestone a filled square.
  */
 export function statusShape(status: Status, cx: number, cy: number, r: number, key?: string): React.ReactNode {
@@ -43,12 +43,7 @@ export function statusShape(status: Status, cx: number, cy: number, r: number, k
     case 'preprint':
       return <circle key={key} cx={cx} cy={cy} r={r - 1} fill={INK.background} stroke={color} strokeWidth={2} />;
     case 'lean-checked':
-      return (
-        <g key={key}>
-          <circle cx={cx} cy={cy} r={r - 0.5} fill={INK.background} stroke={color} strokeWidth={1.6} />
-          <circle cx={cx} cy={cy} r={r * 0.42} fill={color} />
-        </g>
-      );
+      return <circle key={key} cx={cx} cy={cy} r={r - 1} fill={INK.background} stroke={color} strokeWidth={2} strokeDasharray="2.5 2" />;
     case 'not-accepted':
       return (
         <g key={key} stroke={color} strokeWidth={2.2} strokeLinecap="round">

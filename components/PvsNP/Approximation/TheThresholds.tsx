@@ -50,7 +50,7 @@ function Bar({ entry, showLean }: { entry: Threshold; showLean: boolean }) {
 
 export function TheThresholds() {
   const [selected, setSelected] = useState('metric-tsp');
-  const [showLean, setShowLean] = useState(true);
+  const [showLean, setShowLean] = useState(false);
   const [panel, setPanel] = useState<Panel>('knapsack');
   const entry = THRESHOLDS.find((candidate) => candidate.id === selected) ?? THRESHOLDS[0];
   const tight = entry.algorithm.quality === entry.hardness.quality;
@@ -124,7 +124,7 @@ export function TheThresholds() {
                 Lean proof, not yet refereed: NP-hard to beat <MathText>{entry.leanChecked.ratio}</MathText>
               </dt>
               <dd className="mt-1 text-muted-foreground">
-                {entry.leanChecked.source} The Lean proof has been re-checked independently.
+                {entry.leanChecked.source} MathVet, an independent reviewer, has re-run the Lean proof.
               </dd>
             </div>
           )}
@@ -133,7 +133,7 @@ export function TheThresholds() {
           {tight
             ? 'Algorithm and hardness meet: the threshold is known exactly (unless P = NP, in which case every bar is sky to the end).'
             : showLean && entry.leanChecked
-              ? 'With the 2026 proof, algorithm and hardness meet here: the threshold is exact, unless P = NP.'
+              ? 'If the 2026 proof stands, algorithm and hardness meet here: the threshold is exact, unless P = NP.'
               : `The hatched stretch is open${entry.leanChecked ? ' in the refereed literature' : ''}: no polynomial-time algorithm is known there, and no ${entry.leanChecked ? 'refereed ' : ''}proof that none exists.`}
           {entry.growsWithSize ? ' The ratio grows with the size of the input, so this bar is drawn schematically, near the trivial end.' : ''}
         </p>
@@ -146,9 +146,9 @@ export function TheThresholds() {
         <DemoNote>
           Tap a problem for its sources. Position along a bar is the guaranteed fraction of the optimum (for a
           minimisation problem, optimum ÷ guaranteed cost). Sky: reached by a known polynomial-time algorithm. Rose:
-          proved NP-hard to reach, so out of reach unless P = NP. Hatched: unknown. The paler rose with a dashed edge
-          comes from the Lean proof of the Unique Games Conjecture and its companions, released in October 2026 and not yet refereed.
-          Switch it off to see where the refereed results stop.
+          proved NP-hard to reach, so out of reach unless P = NP. Hatched: unknown in the refereed literature. With the 2026 proof
+          switched on, paler rose with a dashed edge shows what the Lean proof of the Unique Games Conjecture and its companions adds: it
+          has been re-checked independently and is not yet refereed.
         </DemoNote>
       </DemoControls>
 

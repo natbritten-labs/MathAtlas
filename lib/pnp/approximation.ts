@@ -808,7 +808,7 @@ export const THRESHOLDS: Threshold[] = [
       ratio: '2 − ε',
       source: 'OpenAI, October 2026. Subhash Khot and Oded Regev derived it from the Unique Games Conjecture in 2008.',
     },
-    note: 'By the 2026 Lean proof the simple factor-2 algorithm is optimal, unless P = NP. The best refereed hardness result stops at √2.',
+    note: 'If the 2026 Lean proof stands, the simple factor-2 algorithm is optimal, unless P = NP. The best refereed hardness result stops at √2.',
   },
   {
     id: 'max-3sat',
@@ -839,7 +839,7 @@ export const THRESHOLDS: Threshold[] = [
       ratio: '0.878…',
       source: 'OpenAI, October 2026. Subhash Khot, Guy Kindler, Elchanan Mossel and Ryan O’Donnell derived it from the Unique Games Conjecture.',
     },
-    note: 'By the 2026 Lean proof the Goemans–Williamson constant is exactly right, unless P = NP. The best refereed hardness result stops at 16/17.',
+    note: 'If the 2026 Lean proof stands, the Goemans–Williamson constant is exactly right, unless P = NP. The best refereed hardness result stops at 16/17.',
   },
   {
     id: 'set-cover',

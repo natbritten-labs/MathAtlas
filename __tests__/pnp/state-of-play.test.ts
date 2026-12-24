@@ -97,9 +97,9 @@ describe('timeline data', () => {
 
   it('never marks an unreviewed or disputed result as proved', () => {
     const byId = (id: string) => TIMELINE.find((e) => e.id === id)!;
-    expect(byId('eth-refuted').status).toBe('lean-checked');
+    expect(byId('eth-lean').status).toBe('lean-checked');
     for (const id of ['vp-vnp', 'unique-games']) expect(byId(id).status, id).toBe('lean-checked');
-    expect(byId('eth-refuted').lesson).toBe(CLAIMED_REFUTATION_PATH);
+    expect(byId('eth-lean').lesson).toBe(CLAIMED_REFUTATION_PATH);
     expect(byId('deolalikar').status).toBe('not-accepted');
     expect(byId('xu-zhou').status).toBe('not-accepted');
     for (const id of ['ren-williams', 'four-n', 'three-sum']) expect(byId(id).status, id).toBe('preprint');

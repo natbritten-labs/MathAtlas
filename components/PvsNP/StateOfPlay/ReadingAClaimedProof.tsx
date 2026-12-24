@@ -269,11 +269,11 @@ export function ReadingAClaimedProof() {
           <p className="mt-3 border-t border-white/10 pt-2 text-xs leading-5">
             <StatusTag status="lean-checked" />{' '}
             <span style={{ color: INK.dim }}>
-              The two sub-exponential 3-SAT papers of October 2026 arrived with machine-checked proofs, and outside readers have re-run both checks.
+              The two sub-exponential 3-SAT papers of October 2026 arrived with machine-checked proofs, and Totó Busnello and Carlos Toledo, both outside readers, have each re-run them.
               As of {LATEST_STATUS.date}: {LATEST_STATUS.text} <SourceLink href={LATEST_STATUS.source}>Source</SourceLink>. They concern the Exponential Time
               Hypothesis, not P versus NP. See{' '}
               <Link href={CLAIMED_REFUTATION_PATH} className="underline" style={{ color: INK.accent }}>
-                The Refutation of ETH
+                The Case Against ETH
               </Link>{' '}
               for the Lean statements read line by line.
             </span>

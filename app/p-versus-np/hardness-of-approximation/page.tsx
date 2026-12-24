@@ -112,8 +112,8 @@ export default function HardnessOfApproximationPage() {
           </p>
           <p>
             In October 2026 OpenAI released a proof of the conjecture written by one of its models, with direct proofs
-            of both consequences. The Lean formalisation covers all three statements, Ariel Elboim re-ran the check
-            independently and wrote an 11-page version of the argument, and Dana Moshkovitz has lectured on it. As of{' '}
+            of both consequences. The Lean formalisation covers all three statements. MathVet, an independent
+            reviewer, re-ran it and compared the formal statements with the claims, a reading done by AI agents and not an expert review. Ariel Elboim wrote an 11-page version of the argument. As of{' '}
             {VERIFIED_ON} it has not been refereed, so the demo still marks these results separately from the older
             theorems. Like all hardness results here, they assume P ≠ NP.
           </p>

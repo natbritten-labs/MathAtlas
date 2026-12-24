@@ -57,7 +57,7 @@ const ERAS: { until: number; title: string; text: string }[] = [
   {
     until: Infinity,
     title: 'Indirect approaches',
-    text: 'Progress comes sideways: lower bounds made out of algorithms, the hardness of measuring hardness, bounds for classes far above NP. In 2026 three old questions beside this one were answered by Lean proofs, about the exponent of 3-SAT, unique games and arithmetic circuits. None of them settles P versus NP.',
+    text: 'Progress comes sideways: lower bounds made out of algorithms, the hardness of measuring hardness, bounds for classes far above NP. In 2026 three old questions beside this one received Lean proofs, not yet refereed: the exponent of 3-SAT, unique games and arithmetic circuits. None of them settles P versus NP.',
   },
 ];
 
@@ -365,10 +365,12 @@ export function FiftyYears() {
         <DemoNote>
           Drag across the strip or tap a mark. Shapes give the status:{' '}
           {STATUSES.filter((s) => TIMELINE.some((e) => e.status === s)).map((s, i) => (
-            <span key={s} className="whitespace-nowrap">
+            <React.Fragment key={s}>
               {i > 0 && ' · '}
-              <StatusGlyph status={s} size={12} /> {STATUS_LABEL[s].replace(/^(?!Lean)./, (c) => c.toLowerCase())}
-            </span>
+              <StatusGlyph status={s} size={12} />
+              {'\u00a0'}
+              {STATUS_LABEL[s].replace(/^(?!Lean)./, (c) => c.toLowerCase())}
+            </React.Fragment>
           ))}
           . A result is placed at the year it was announced. This is a selection of {TIMELINE.length} entries from thousands of papers,
           and other choices were possible; every entry links to its source, last checked on {VERIFIED_ON}.

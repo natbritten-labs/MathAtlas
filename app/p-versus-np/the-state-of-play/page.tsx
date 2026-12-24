@@ -66,7 +66,7 @@ export default function TheStateOfPlayPage() {
           <p>
             Since then progress has been indirect. Williams turned faster algorithms into lower bounds; meta-complexity
             studies the hardness of deciding how hard a function is; and the strongest lower bounds proved are for
-            classes far above NP. In November 2026 a neighbouring question was answered: Lean proofs showed that arithmetic
+            classes far above NP. In November 2026 a neighbouring question received Lean proofs, re-checked independently and not yet refereed: arithmetic
             circuits, which only add and multiply, need more than polynomial size for the permanent (VP ≠ VNP). The lanes of the timeline fill at very different rates: “unexpected power” has grown
             steadily, while the best lower bound for general Boolean circuits is still a small multiple of n.
           </p>
@@ -93,7 +93,7 @@ export default function TheStateOfPlayPage() {
           }
         />
         <WhatFollowsFromWhat />
-        <DeepDive title="The End of ETH, and What It Does Not Change" accentColor="indigo">
+        <DeepDive title="The Case Against ETH, and What It Would Not Change" accentColor="indigo">
           <p>
             <strong>Status on {VERIFIED_ON}.</strong>{' '}
             {ETH_CLAIM_STATUS.map((fact) => (
@@ -101,28 +101,28 @@ export default function TheStateOfPlayPage() {
                 <em>{fact.date}:</em> {fact.text} (<External href={fact.source}>{fact.sourceLabel}</External>){' '}
               </React.Fragment>
             ))}
-            The refutation is a Lean proof, re-checked independently and since proved in other ways, but not yet refereed. The details are in{' '}
+            So the status is: Lean proofs, re-checked independently, not yet refereed. The details are in{' '}
             <Link href={CLAIMED_REFUTATION_PATH} className="text-module underline">
-              The Refutation of ETH
+              The Case Against ETH
             </Link>
             .
           </p>
           <p>
-            With ETH and SETH false, lower bounds that were proved by assuming
+            If the proofs stand, ETH and SETH are false, and lower bounds that were proved by assuming
             them lose their support and must be re-examined one at a time; some researchers have already proposed
             weaker hypotheses to rebuild on (
             <External href="https://arxiv.org/abs/2611.02650">Brunner, Demaine and others, November 2026</External>). A
-            preprint works out that every nondeterministic computation of t steps can then be simulated
+            preprint works out that every nondeterministic computation of t steps could then be simulated
             deterministically in time 2 to a power that is a vanishing fraction of t (
             <External href="https://arxiv.org/abs/2611.11832">Strassle and Subercaseaux, November 2026</External>): faster
             than was known, and nowhere near polynomial.
           </p>
           <p>
-            What does not change: the Cook–Levin theorem and every NP-completeness proof are theorems and stand as
+            What would not change: the Cook–Levin theorem and every NP-completeness proof are theorems and stand as
             they are. P versus NP is untouched, because ETH implies P ≠ NP and not the other way round; the map above
             leaves both P = NP and P ≠ NP open when ETH is assumed false. Cryptography rests on the hardness of
             different problems, on average rather than in the worst case, and at key sizes where a saving that shows
-            only for astronomically large n means nothing. The episode shows that a hardness belief
+            only for astronomically large n means nothing. If the proofs stand, the episode will show that a hardness belief
             widely held for more than twenty-five years can be wrong, which is a reason for care about every other
             such belief, in both directions.
           </p>
@@ -174,7 +174,7 @@ export default function TheStateOfPlayPage() {
             programme had hoped for does not exist for the permanent against the determinant (
             <External href="https://doi.org/10.1090/jams/908">No occurrence obstructions in geometric complexity theory</External>
             ). The programme continues with subtler obstructions. The separation it was first aimed at, permanent against
-            determinant, was reached in November 2026 by a different route (see{' '}
+            determinant, has had Lean proofs by a different route since November 2026, not yet refereed (see{' '}
             <ModuleLink href="/p-versus-np/circuits" className="text-module underline">
               Circuits and Lower Bounds
             </ModuleLink>
@@ -193,7 +193,7 @@ export default function TheStateOfPlayPage() {
       <SummaryCard title="Key Takeaways" theme="indigo">
         <ul className="space-y-2 text-sm">
           <li>P versus NP is open; the best lower bound for general Boolean circuits is linear, and no known 3-SAT algorithm is close to polynomial.</li>
-          <li>Implications run one way: the refutation of ETH in October 2026 also refutes SETH, and leaves both P = NP and P ≠ NP open.</li>
+          <li>Implications run one way: refuting ETH, as Lean proofs of October 2026 do if they stand, also refutes SETH and leaves both P = NP and P ≠ NP open.</li>
           <li>Three barrier theorems rule out whole families of proofs, and cheap checks such as 2-SAT rule out many more.</li>
           <li>A machine-checked proof certifies its formal statement; what that statement means is still settled by people.</li>
         </ul>
