@@ -64,8 +64,8 @@ export const PNP_PAGES: PvsNPPageInfo[] = [
     title: 'Circuits and Lower Bounds',
     shortTitle: 'Circuits',
     description:
-      'Almost every function needs an enormous circuit, yet nobody can name one that does. Count gates, find the smallest circuit for every small function, and watch parity defeat shallow circuits',
-    demoCount: 3,
+      'Almost every function needs an enormous circuit, yet nobody can name one that does. Count gates, find the smallest circuit for every small function, watch parity defeat shallow circuits, and see why the determinant is easy and the permanent is not',
+    demoCount: 4,
   },
   {
     slug: 'the-barriers',

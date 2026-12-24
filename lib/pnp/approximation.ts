@@ -727,8 +727,8 @@ export interface Threshold {
   algorithm: Bound;
   /** Doing better than this is NP-hard (so impossible in polynomial time unless P = NP). */
   hardness: Bound;
-  /** A stronger hardness result that assumes the Unique Games Conjecture. */
-  conditional?: Bound;
+  /** A stronger hardness result from the 2026 Lean proof of the Unique Games Conjecture and its companions, not yet refereed. */
+  leanChecked?: Bound;
   /** The ratio grows with the input size, so its place on the bar is schematic. */
   growsWithSize?: boolean;
   note: string;
@@ -803,12 +803,12 @@ export const THRESHOLDS: Threshold[] = [
       ratio: '√2 ≈ 1.414',
       source: 'Irit Dinur and Shmuel Safra, 2005: about 1.36. Subhash Khot, Dor Minzer and Safra, 2018: √2.',
     },
-    conditional: {
+    leanChecked: {
       quality: 1 / 2,
       ratio: '2 − ε',
-      source: 'Subhash Khot and Oded Regev, 2008, assuming the Unique Games Conjecture.',
+      source: 'OpenAI, October 2026. Subhash Khot and Oded Regev derived it from the Unique Games Conjecture in 2008.',
     },
-    note: 'The simple factor-2 algorithm is optimal if the Unique Games Conjecture is true. Unconditionally the gap from √2 to 2 is open.',
+    note: 'By the 2026 Lean proof the simple factor-2 algorithm is optimal, unless P = NP. The best refereed hardness result stops at √2.',
   },
   {
     id: 'max-3sat',
@@ -834,12 +834,12 @@ export const THRESHOLDS: Threshold[] = [
       source: 'Michel Goemans and David Williamson, 1995, by semidefinite programming.',
     },
     hardness: { quality: 16 / 17, ratio: '16/17 ≈ 0.941', source: 'Johan Håstad, 2001.' },
-    conditional: {
+    leanChecked: {
       quality: 0.87856,
       ratio: '0.878…',
-      source: 'Subhash Khot, Guy Kindler, Elchanan Mossel and Ryan O’Donnell, assuming the Unique Games Conjecture.',
+      source: 'OpenAI, October 2026. Subhash Khot, Guy Kindler, Elchanan Mossel and Ryan O’Donnell derived it from the Unique Games Conjecture.',
     },
-    note: 'The Goemans–Williamson constant is exactly right if the Unique Games Conjecture is true.',
+    note: 'By the 2026 Lean proof the Goemans–Williamson constant is exactly right, unless P = NP. The best refereed hardness result stops at 16/17.',
   },
   {
     id: 'set-cover',

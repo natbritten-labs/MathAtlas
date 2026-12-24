@@ -57,7 +57,7 @@ const ERAS: { until: number; title: string; text: string }[] = [
   {
     until: Infinity,
     title: 'Indirect approaches',
-    text: 'Progress comes sideways: lower bounds made out of algorithms, the hardness of measuring hardness, bounds for classes far above NP. The latest claims concern the exponent of 3-SAT, not P versus NP.',
+    text: 'Progress comes sideways: lower bounds made out of algorithms, the hardness of measuring hardness, bounds for classes far above NP. In 2026 three old questions beside this one were answered by Lean proofs, about the exponent of 3-SAT, unique games and arithmetic circuits. None of them settles P versus NP.',
   },
 ];
 
@@ -67,7 +67,7 @@ function entryYears(entry: TimelineEntry): string {
 
 export function FiftyYears() {
   const [year, setYear] = useState(LAST_YEAR);
-  const [selectedId, setSelectedId] = useState('eth-claims');
+  const [selectedId, setSelectedId] = useState('vp-vnp');
   const [hidden, setHidden] = useState<ReadonlySet<Lane>>(new Set());
   const [playing, setPlaying] = useState(false);
   const [wrapRef, width] = useWidth<HTMLDivElement>(640);
@@ -109,11 +109,14 @@ export function FiftyYears() {
       const key = `${entry.lane}:${entry.year}`;
       const nth = seen.get(key) ?? 0;
       seen.set(key, nth + 1);
-      return { entry, lane, offset: nth === 0 ? 0 : nth % 2 === 1 ? -8 : 8 };
+      return { entry, lane, nth, key };
+    }).map(({ entry, lane, nth, key }) => {
+      const n = seen.get(key)!;
+      return { entry, lane, offset: n === 1 ? 0 : (nth - (n - 1) / 2) * (n === 2 ? 16 : 20 / (n - 1)) };
     });
   }, [entries, lanes]);
 
-  const markPos = (m: (typeof marks)[number]) => ({ x: xOf(m.entry.year), y: TOP + m.lane * ROW + ROW / 2 + m.offset + (m.offset === 0 && marks.some((o) => o !== m && o.entry.lane === m.entry.lane && o.entry.year === m.entry.year) ? 8 : 0) });
+  const markPos = (m: (typeof marks)[number]) => ({ x: xOf(m.entry.year), y: TOP + m.lane * ROW + ROW / 2 + m.offset });
 
   const pick = (event: React.PointerEvent<SVGSVGElement>, start: boolean) => {
     const box = event.currentTarget.getBoundingClientRect();
@@ -350,7 +353,7 @@ export function FiftyYears() {
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <DemoStat value={`${known.length} of ${entries.length}`} label={`entries that had happened by ${year}`} tone="indigo" />
           <DemoStat value={known.filter((e) => e.status === 'proved').length} label="of them proved and published" tone="emerald" />
-          <DemoStat value={known.filter((e) => e.status === 'preprint' || e.status === 'claimed').length} label="preprints and claims still under review" tone="amber" />
+          <DemoStat value={known.filter((e) => e.status === 'preprint' || e.status === 'lean-checked').length} label="preprints and Lean proofs, not yet refereed" tone="amber" />
           <DemoStat value={known.filter((e) => e.status === 'not-accepted').length} label="claimed proofs not accepted" tone="rose" />
         </div>
         <DemoCallout tone="indigo">

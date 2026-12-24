@@ -6,6 +6,7 @@ import { DeepDive } from '@/components/shared/DeepDive';
 import { GoodEnough } from '@/components/PvsNP/Approximation/GoodEnough';
 import { TheThresholds } from '@/components/PvsNP/Approximation/TheThresholds';
 import { ThreeQueries } from '@/components/PvsNP/Approximation/ThreeQueries';
+import { VERIFIED_ON } from '@/lib/pnp/state-of-play';
 
 export const metadata: Metadata = {
   title: 'Hardness of Approximation | P versus NP | MathAtlas',
@@ -83,7 +84,7 @@ export default function HardnessOfApproximationPage() {
           }
         />
         <TheThresholds />
-        <DeepDive title="Classes of Approximability and the Unique Games Conjecture" accentColor="indigo">
+        <DeepDive title="Classes of Approximability and Unique Games" accentColor="indigo">
           <p>
             NP-complete problems are all equally hard to solve exactly, in the sense that each reduces to every other.
             Those reductions do not preserve how good an approximate answer is, and the optimisation versions fall
@@ -103,12 +104,18 @@ export default function HardnessOfApproximationPage() {
             NP-hard, so the coin-flipping algorithm is the best possible unless P = NP.
           </p>
           <p>
-            Several bars still have a gap. The <strong>Unique Games Conjecture</strong>, proposed by Subhash Khot in
-            2002, asserts that a particular constraint-satisfaction problem is NP-hard to approximate. If it is true,
-            many gaps close exactly: factor 2 is optimal for vertex cover (Khot and Oded Regev, 2008), and the
-            Goemans–Williamson constant 0.878… is optimal for Max Cut (Khot, Guy Kindler, Elchanan Mossel and Ryan
-            O’Donnell). The conjecture is open, and researchers are divided about it. Every statement that depends on
-            it is conditional, and the demo marks those separately from the theorems.
+            Several bars still have a gap in the refereed literature. The <strong>Unique Games Conjecture</strong>,
+            proposed by Subhash Khot in 2002, asserts that a particular constraint-satisfaction problem is NP-hard to
+            approximate. Researchers were divided about it, but knew that it would close many gaps exactly: factor 2
+            would be optimal for vertex cover (Khot and Oded Regev, 2008), and the Goemans–Williamson constant 0.878…
+            optimal for Max Cut (Khot, Guy Kindler, Elchanan Mossel and Ryan O’Donnell).
+          </p>
+          <p>
+            In October 2026 OpenAI released a proof of the conjecture written by one of its models, with direct proofs
+            of both consequences. The Lean formalisation covers all three statements, Ariel Elboim re-ran the check
+            independently and wrote an 11-page version of the argument, and Dana Moshkovitz has lectured on it. As of{' '}
+            {VERIFIED_ON} it has not been refereed, so the demo still marks these results separately from the older
+            theorems. Like all hardness results here, they assume P ≠ NP.
           </p>
         </DeepDive>
       </section>

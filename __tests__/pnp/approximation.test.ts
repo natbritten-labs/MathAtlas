@@ -366,11 +366,11 @@ describe('the table of thresholds', () => {
       expect(entry.algorithm.quality).toBeGreaterThanOrEqual(0);
       expect(entry.hardness.quality).toBeLessThanOrEqual(1);
       expect(entry.algorithm.quality).toBeLessThanOrEqual(entry.hardness.quality);
-      if (entry.conditional) {
-        // A conditional result is stronger than the unconditional one, and still consistent with the algorithm.
-        expect(entry.conditional.quality).toBeLessThanOrEqual(entry.hardness.quality);
-        expect(entry.conditional.quality).toBeGreaterThanOrEqual(entry.algorithm.quality);
-        expect(entry.conditional.source).toContain('Unique Games');
+      if (entry.leanChecked) {
+        // The 2026 Lean result is stronger than the refereed one, and still consistent with the algorithm.
+        expect(entry.leanChecked.quality).toBeLessThanOrEqual(entry.hardness.quality);
+        expect(entry.leanChecked.quality).toBeGreaterThanOrEqual(entry.algorithm.quality);
+        expect(entry.leanChecked.source).toContain('Unique Games');
       }
     }
   });

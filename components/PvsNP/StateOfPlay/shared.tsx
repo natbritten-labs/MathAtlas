@@ -13,8 +13,8 @@ import { INK, SERIES } from '../shared/canvas';
 
 const STATUS_INK: Record<Status, string> = {
   proved: INK.yes,
+  'lean-checked': INK.yes,
   preprint: INK.yes,
-  claimed: INK.witness,
   'not-accepted': INK.hard,
   conjecture: INK.open,
   belief: INK.open,
@@ -32,8 +32,8 @@ export const LANE_INK: Record<Lane, string> = {
 
 /**
  * The glyph for a status, as SVG shapes centred on (cx, cy):
- * proved a filled disc, preprint a ring, claimed a dashed ring, not accepted
- * a cross, conjecture and belief a hollow diamond, milestone a filled square.
+ * proved a filled disc, Lean-checked a ring with a dot, preprint a ring, not
+ * accepted a cross, conjecture and belief a hollow diamond, milestone a filled square.
  */
 export function statusShape(status: Status, cx: number, cy: number, r: number, key?: string): React.ReactNode {
   const color = STATUS_INK[status];
@@ -42,8 +42,13 @@ export function statusShape(status: Status, cx: number, cy: number, r: number, k
       return <circle key={key} cx={cx} cy={cy} r={r} fill={color} />;
     case 'preprint':
       return <circle key={key} cx={cx} cy={cy} r={r - 1} fill={INK.background} stroke={color} strokeWidth={2} />;
-    case 'claimed':
-      return <circle key={key} cx={cx} cy={cy} r={r - 1} fill={INK.background} stroke={color} strokeWidth={2} strokeDasharray="2.5 2" />;
+    case 'lean-checked':
+      return (
+        <g key={key}>
+          <circle cx={cx} cy={cy} r={r - 0.5} fill={INK.background} stroke={color} strokeWidth={1.6} />
+          <circle cx={cx} cy={cy} r={r * 0.42} fill={color} />
+        </g>
+      );
     case 'not-accepted':
       return (
         <g key={key} stroke={color} strokeWidth={2.2} strokeLinecap="round">

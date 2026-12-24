@@ -410,7 +410,7 @@ export function WhatFollowsFromWhat() {
                 <strong>{preset.name}.</strong> {preset.watch}
               </>
             ) : assumed.size === 0 ? (
-              <>Nothing assumed, nothing forced. Not one statement on this map has been proved or refuted.</>
+              <>Nothing assumed, nothing forced. Apart from ETH and SETH, which the 2026 algorithms refute, not one statement on this map has been proved or refuted.</>
             ) : (
               <>
                 Truth travels forwards along an arrow (emerald) and falsehood travels backwards (rose). Nothing travels the other way: knowing
@@ -423,9 +423,9 @@ export function WhatFollowsFromWhat() {
           Every arrow is a theorem, with its source; dashed lines join two ways of saying the same thing, or a statement and its denial. A
           dashed box is open: no proved implication reaches it. The map shows only what has been proved to follow, so “open” means
           undetermined by these theorems, not unknowable. Status glyphs in the lower panel are the same as on the timeline. The sub-exponential
-          3-SAT claims of October 2026 are examined in{' '}
+          3-SAT algorithms of October 2026, which make ETH and SETH false, are examined in{' '}
           <Link href={CLAIMED_REFUTATION_PATH} className="underline">
-            A Claimed Refutation
+            The Refutation of ETH
           </Link>
           .
         </DemoNote>
