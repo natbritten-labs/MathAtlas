@@ -34,10 +34,10 @@ export default function ChaosGamePage() {
         <TheoremProof
           kind="Theorem"
           name="Hutchinson, 1981"
-          statement={<>Let f₁, …, f<sub>k</sub> be maps that each shrink every distance by a factor of r or less, with r below 1. There is exactly one non-empty, closed and bounded set A with A = f₁(A) ∪ … ∪ f<sub>k</sub>(A), and repeating the maps leads to it from any starting set.</>}
+          statement={<>Let f<sub>1</sub>, …, f<sub>k</sub> be maps that each shrink every distance by a factor of r or less, with r below 1. There is exactly one non-empty, closed and bounded set A with A = f<sub>1</sub>(A) ∪ … ∪ f<sub>k</sub>(A), and repeating the maps leads to it from any starting set.</>}
         >
           <p>
-            Say that two sets are within distance d if every point of each has a point of the other within d. The least such d is the <strong>Hausdorff distance</strong>. Write F(S) for f₁(S) ∪ … ∪ f<sub>k</sub>(S). If S and T are within d, then each f<sub>i</sub>(S) and
+            Say that two sets are within distance d if every point of each has a point of the other within d. The least such d is the <strong>Hausdorff distance</strong>. Write F(S) for f<sub>1</sub>(S) ∪ … ∪ f<sub>k</sub>(S). If S and T are within d, then each f<sub>i</sub>(S) and
             f<sub>i</sub>(T) are within r·d, and so
           </p>
           <Formula>distance(F(S), F(T)) ≤ r · distance(S, T).</Formula>

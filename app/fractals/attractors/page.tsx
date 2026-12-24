@@ -60,7 +60,7 @@ export default function AttractorsPage() {
         <Prose>
           Cut across Hénon’s attractor and you meet a dust like Cantor’s. Along it you meet lines. The dimension is therefore 1 plus a fraction. James Kaplan and James Yorke proposed in 1979 that the fraction can be read off from the exponents: the rate of stretching divided by the rate of squeezing.
         </Prose>
-        <Formula>D = 1 + λ₁ / |λ₂|</Formula>
+        <Formula>D = 1 + λ<sub>1</sub> / |λ<sub>2</sub>|</Formula>
         <Prose>
           For Hénon’s map that gives about 1.26, and <LessonLink slug="measuring-roughness">counting boxes</LessonLink> gives nearly the same. Strictly, the formula is about a dimension that weights places by how often the orbit visits them. For maps of the plane Lai-Sang Young proved it in
           1982, for orbits distributed in the natural way. In higher dimensions it is a conjecture.

@@ -49,21 +49,21 @@ export default function MeasuringRoughnessPage() {
       </DemoSection>
 
       <DemoSection title="Pieces of Different Sizes" try="Change the three sizes until two pieces overlap." demo={<UnequalPieces />} minHeight={780}>
-        <Prose>When the copies have different sizes r₁, r₂, …, no single scale will do. The right equation was found by Pat Moran in 1946:</Prose>
+        <Prose>When the copies have different sizes r<sub>1</sub>, r<sub>2</sub>, …, no single scale will do. The right equation was found by Pat Moran in 1946:</Prose>
         <TheoremProof
           kind="Theorem"
           name="Moran’s equation"
-          statement={<>If a shape is made of non-overlapping copies of itself with ratios r₁, …, r<sub>k</sub>, all less than 1, its dimension is the one number s with r₁<sup>s</sup> + … + r<sub>k</sub><sup>s</sup> = 1.</>}
+          statement={<>If a shape is made of non-overlapping copies of itself with ratios r<sub>1</sub>, …, r<sub>k</sub>, all less than 1, its dimension is the one number s with r<sub>1</sub><sup>s</sup> + … + r<sub>k</sub><sup>s</sup> = 1.</>}
         >
           <p>
             There is exactly one such s, because the sum falls steadily from k at s = 0 towards 0. For the box dimension, let N(δ) be the number of boxes of side δ that the shape needs. The i-th copy is the whole shape scaled by r<sub>i</sub>, so it needs
             as many boxes of side δ as the whole needs of side δ/r<sub>i</sub>. Up to boxes shared at the joins,
           </p>
           <Formula>
-            N(δ) = N(δ/r₁) + … + N(δ/r<sub>k</sub>).
+            N(δ) = N(δ/r<sub>1</sub>) + … + N(δ/r<sub>k</sub>).
           </Formula>
           <p>
-            A power law N(δ) = C δ<sup>−s</sup> satisfies this exactly when 1 = r₁<sup>s</sup> + … + r<sub>k</sub><sup>s</sup>. Bounding N above and below by two such laws, and carrying the bounds from large boxes to small, shows that the power must be s. The full
+            A power law N(δ) = C δ<sup>−s</sup> satisfies this exactly when 1 = r<sub>1</sub><sup>s</sup> + … + r<sub>k</sub><sup>s</sup>. Bounding N above and below by two such laws, and carrying the bounds from large boxes to small, shows that the power must be s. The full
             proof, which also covers the Hausdorff dimension, spreads a unit of mass so that the i-th copy receives r<sub>i</sub><sup>s</sup> of it.
           </p>
         </TheoremProof>

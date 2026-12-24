@@ -35,14 +35,14 @@ export default function FractalsInTheWorldPage() {
         <TheoremProof
           kind="Theorem"
           name="Murray’s law"
-          statement={<>Suppose a pipe of radius r costs effort to pump through and effort to keep filled. If its radius is chosen to make the total least, the flow is proportional to r³. So when a pipe splits in two, r³ = r₁³ + r₂³.</>}
+          statement={<>Suppose a pipe of radius r costs effort to pump through and effort to keep filled. If its radius is chosen to make the total least, the flow is proportional to r³. So when a pipe splits in two, r³ = r<sub>1</sub>³ + r<sub>2</sub>³.</>}
         >
           <p>
-            For smooth flow Q through a pipe of length L, the power needed for pumping is a constant times Q²L/r⁴ (Poiseuille’s law). The upkeep of what fills the pipe grows with its volume, a constant times r²L. Per unit of length the total is
+            For smooth flow Q through a pipe of length L, the power needed for pumping is a constant times Q²L/r<sup>4</sup> (Poiseuille’s law). The upkeep of what fills the pipe grows with its volume, a constant times r²L. Per unit of length the total is
           </p>
-          <Formula>P(r) = a Q² / r⁴ + b r².</Formula>
+          <Formula>P(r) = a Q² / r<sup>4</sup> + b r².</Formula>
           <p>
-            Setting the derivative −4aQ²/r⁵ + 2br to zero gives r⁶ = (2a/b) Q², so Q is proportional to r³. What flows in flows out, Q = Q₁ + Q₂, and the law follows. For two equal branches r₁ = r / ∛2.
+            Setting the derivative −4aQ²/r<sup>5</sup> + 2br to zero gives r<sup>6</sup> = (2a/b) Q², so Q is proportional to r³. What flows in flows out, Q = Q<sub>1</sub> + Q<sub>2</sub>, and the law follows. For two equal branches r<sub>1</sub> = r / 2<sup>1/3</sup>.
           </p>
         </TheoremProof>
         <Prose>
