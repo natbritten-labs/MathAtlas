@@ -5,7 +5,8 @@
  * Source: IAEA Nuclear Data Section, LiveChart of Nuclides data API (nds.iaea.org/relnsd/v1/data,
  * ground states), which serves evaluated half-lives from ENSDF and decay energies from the 2020
  * Atomic Mass Evaluation (M. Wang et al., Chinese Physics C 45, 030003, 2021). Retrieved 23 December
- * 2026. Evaluated nuclear data, free to use with this citation.
+ * 2026. The IAEA's terms of use could not be read automatically and have not been
+ * checked; the values quoted are measured facts, given with their citation.
  */
 export interface AlphaEmitter {
   symbol: string;

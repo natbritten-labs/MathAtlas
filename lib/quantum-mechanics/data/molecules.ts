@@ -3,10 +3,13 @@
  *
  * Vibration and rotation constants: K. P. Huber and G. Herzberg, "Constants of Diatomic Molecules",
  * in NIST Chemistry WebBook, NIST Standard Reference Database Number 69 (webbook.nist.gov, DOI
- * 10.18434/T4D303), retrieved 23 December 2026. Facts quoted with that citation.
+ * 10.18434/T4D303), retrieved 23 December 2026. NIST claims copyright in its Standard Reference Data compilations; the few measured
+ * values quoted here are facts, given with their citation.
  *
  * CO lines: H. S. P. Müller et al., Cologne Database for Molecular Spectroscopy (cdms.astro.uni-koeln.de),
- * J. Mol. Struct. 742, 215 (2005), retrieved 23 December 2026.
+ * J. Mol. Struct. 742, 215 (2005), retrieved 23 December 2026. The database asks users to cite it and
+ * the original measurements. Its documentation is CC BY-SA 4.0; no licence is stated for the catalogue
+ * itself. Eight line frequencies are quoted here.
  */
 export interface Diatomic {
   name: string;

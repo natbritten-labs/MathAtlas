@@ -2,8 +2,9 @@
  * Measured first ionisation energies of neutral atoms, hydrogen to krypton.
  *
  * Source: NIST Atomic Spectra Database, Ionization Energies Data (physics.nist.gov/asd, DOI
- * 10.18434/T4W30F), retrieved 23 December 2026. Data of the US National Institute of Standards and
- * Technology; not subject to copyright in the United States.
+ * 10.18434/T4W30F), NIST Standard Reference Database 78,
+ * retrieved 23 December 2026. NIST claims copyright in its Standard Reference Data compilations; the few measured
+ * values quoted here are facts, given with their citation.
  */
 export interface Element {
   symbol: string;
