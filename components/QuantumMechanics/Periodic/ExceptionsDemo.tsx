@@ -58,6 +58,7 @@ export function ExceptionsDemo() {
   const value = i < done ? found[i] : NaN;
   const single = SINGLE.includes(Z);
   const right = Number.isFinite(value) && value < 0 === single;
+  const missed = found.slice(0, done).flatMap((v, k) => (v < 0 === SINGLE.includes(FIRST + k) ? [] : [ELEMENTS[FIRST + k - 1].name.toLowerCase()]));
   const hits = found.slice(0, done).filter((v, k) => v < 0 === SINGLE.includes(FIRST + k)).length;
 
   const ref = useCanvas(
@@ -109,6 +110,9 @@ export function ExceptionsDemo() {
             <>Here the model is wrong. It says the move would lower the energy, and real {name.toLowerCase()} has not made it. The two arrangements differ by very little out of an energy of tens of thousands of electronvolts, and this approximation is known to favour d electrons.</>
           )}
         </DemoCallout>
+        {done === COUNT && missed.length > 0 && (
+          <p className="text-sm text-muted-foreground">The model gets these wrong: {missed.join(', ')}. The real atoms keep two electrons in 4s.</p>
+        )}
         <Legend>
           <Key colour={INK.prob}>computed; below zero, the move is favoured</Key>
           <Key colour={INK.data} dot>the real atom: at the top, two in 4s; at the foot, one</Key>

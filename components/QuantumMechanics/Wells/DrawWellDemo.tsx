@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
-import { levels, makeLine } from '@/lib/quantum-mechanics/line';
+import { isTunnelPair, levels, makeLine } from '@/lib/quantum-mechanics/line';
 import { CanvasBox, DemoCallout, INK, Key, Legend, clamp, curve, drawArea, drawAxes, drawCurve, fmt, line, makePlot, tick, useCanvas } from '../shared/kit';
 import { Handles, through, useOverlay } from '../shared/Handles';
 
@@ -35,7 +35,7 @@ export function DrawWellDemo() {
   const n = Math.min(picked, Math.max(1, found.length));
   const chosen = found[n - 1];
   const gaps = found.slice(1).map((l, i) => l.E - found[i].E);
-  const pair = gaps.length > 0 && gaps[0] < 0.15;
+  const pair = isTunnelPair(grid.V, found.map((l) => l.E));
 
   const ref = useCanvas(
     (ctx, w, h) => {

@@ -21,7 +21,7 @@ export function AlphaDemo() {
   const real = alphaHalfLife(e);
   const errors = EMITTERS.map((x) => decay(x.Z, x.A, x.Q, r0).log10 - Math.log10(alphaHalfLife(x)));
   const rms = Math.sqrt(errors.reduce((s, x) => s + x * x, 0) / errors.length);
-  const chart = (w: number, h: number) => makePlot(w, w < 560 ? h * 0.56 : h, [26, 48], [-8, 26], { left: 54, right: 14, top: 14, bottom: 42 });
+  const chart = (w: number, h: number) => makePlot(w, w < 560 ? h * 0.56 : h, [26, 48], [-11, 28], { left: 54, right: 14, top: 14, bottom: 42 });
   const split = (w: number) => (w < 560 ? w : w * 0.56);
 
   const ref = useCanvas(

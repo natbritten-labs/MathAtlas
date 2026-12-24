@@ -4,13 +4,13 @@ import React, { useState } from 'react';
 import { DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, ToggleButton } from '@/components/shared/DemoControls';
 import { HYDROGEN_LINES } from '@/lib/quantum-mechanics/data/hydrogen-lines';
 import { energy, lineWavelength } from '@/lib/quantum-mechanics/hydrogen';
-import { PROTON, airWavelength } from '@/lib/quantum-mechanics/units';
+import { PROTON, RED_END, airWavelength } from '@/lib/quantum-mechanics/units';
 import { wavelengthColour } from '@/lib/waves/colour';
 import { CanvasBox, DemoCallout, INK, Key, Legend, drawAxes, disc, fmt, label, line, makePlot, tick, useCanvas } from '../shared/kit';
 
 /** Ten measured lines against one formula, corrected step by step. */
 
-const colour = (nm: number) => (nm < 380 || nm > 750 ? INK.muted : wavelengthColour(Math.max(395, Math.min(700, nm))));
+const colour = (nm: number) => (nm < 380 || nm > 750 ? INK.muted : wavelengthColour(Math.max(410, Math.min(RED_END, nm))));
 
 export function LinesDemo() {
   const [pick, setPick] = useState(2);

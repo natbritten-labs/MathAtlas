@@ -90,7 +90,7 @@ export function DiffractionDemo() {
         <LabeledSlider label="Energy of each one" value={power} displayValue={energyText(E)} min={lo} max={hi} step={0.01} onValueChange={setPower} />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <DemoStat value={`${sci(wave, 2)} nm`} label="de Broglie wavelength" />
-          <DemoStat value={merged ? 'too close to tell apart' : angles.length ? angles.slice(0, 3).map((a) => `${fmt(a * DEG, 1)}°`).join(', ') + (angles.length > 3 ? ', …' : '') : 'none'} label="beams away from the straight-back one" />
+          <DemoStat value={merged ? thing === 'dust' ? 'too close to tell apart' : 'too close to draw' : angles.length ? angles.slice(0, 3).map((a) => `${fmt(a * DEG, 1)}°`).join(', ') + (angles.length > 3 ? ', …' : '') : 'none'} label="beams away from the straight-back one" />
           <DemoStat value={fmt(NICKEL_ROWS / wave, wave > 0.02 ? 1 : 0).replace(/\B(?=(\d{3})+(?!\d))/g, wave > 0.02 ? '' : ',')} label="wavelengths between rows" />
         </div>
         <DemoCallout>
@@ -101,7 +101,9 @@ export function DiffractionDemo() {
             </>
           ) : merged ? (
             <>
-              {name}: the wavelength is {sci(wave)} nm. Its beams would lie closer together than any instrument could separate, so it bounces like a ball. This is why nobody sees the wave of anything you can hold.
+              {thing === 'dust'
+                ? `The wavelength is ${sci(wave)} nm. The beams would lie closer together than any instrument could separate, so the speck bounces like a ball. This is why nobody sees the wave of anything you can hold.`
+                : `The wavelength is ${sci(wave)} nm, so short beside the gap between rows that the beams are too close together to draw here. ${thing === 'c60' ? 'A grating with far wider gaps and a distant detector can part them: a group in Vienna saw the interference of C₆₀ in 1999.' : 'Lower the energy and they separate.'}`}
             </>
           ) : angles.length === 0 ? (
             <>The wave is longer than the gap between rows, so no beam but the straight-back one can form. Raise the energy to shorten it.</>

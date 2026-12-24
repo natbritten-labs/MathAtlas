@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
+import { RED_END } from '@/lib/quantum-mechanics/units';
 import { wavelengthColour } from '@/lib/waves/colour';
 import { HYDROGEN_LINES } from '@/lib/quantum-mechanics/data/hydrogen-lines';
 import { LAMP_LINES, type Lamp } from '@/lib/quantum-mechanics/data/spectra';
@@ -19,8 +20,8 @@ const LAMPS: { value: Lamp; label: string }[] = [
   { value: 'Hg', label: 'Mercury' },
 ];
 const BALMER = HYDROGEN_LINES.filter((l) => l.lower === 2);
-/** The colour fit goes astray at the very ends of the eye's range, so stay inside them. */
-const colour = (nm: number) => wavelengthColour(Math.max(395, Math.min(700, nm)));
+/** The colours fade at the ends of the eye's range, where a dim red looks brown, so stay inside them. */
+const colour = (nm: number) => wavelengthColour(Math.max(410, Math.min(RED_END, nm)));
 const linesOf = (lamp: Lamp) => (lamp === 'H' ? BALMER.map((l) => l.nm) : LAMP_LINES[lamp]);
 /** Balmer's rule of 1885: B·n²/(n² − 4). */
 const balmer = (B: number, n: number) => (B * n * n) / (n * n - 4);

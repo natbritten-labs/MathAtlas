@@ -59,7 +59,7 @@ export function GapDemo() {
         setKept((old) => [...old.filter((r) => r.gap !== gap || r.energy !== energy), { gap, energy, angle }].slice(-6));
         best.current = { key: '', through: Infinity, angle: 0 };
         setRun((r) => r + 1);
-      }
+      } else if (time > 0 && c.total < 0.03) setRun((r) => r + 1); // Too little got through to read.
     },
     [gap, energy, key],
   );

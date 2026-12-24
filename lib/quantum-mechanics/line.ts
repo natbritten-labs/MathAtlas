@@ -408,3 +408,15 @@ export function shoot(line: Line, E: number): Float64Array {
   }
   return y;
 }
+
+/**
+ * Whether the two lowest levels are a pair split by tunnelling: two hollows with a hill between them
+ * that stands above both levels, and a gap far smaller than the next one.
+ */
+export function isTunnelPair(V: ArrayLike<number>, E: readonly number[]): boolean {
+  if (E.length < 2 || (E.length > 2 && E[1] - E[0] > 0.3 * (E[2] - E[1]))) return false;
+  // Count the separate stretches where the potential lies below the second level.
+  let hollows = 0;
+  for (let i = 0; i < V.length; i++) if (V[i] < E[1] && (i === 0 || V[i - 1] >= E[1])) hollows++;
+  return hollows > 1;
+}

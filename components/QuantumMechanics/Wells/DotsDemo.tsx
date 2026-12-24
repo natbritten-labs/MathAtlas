@@ -4,13 +4,13 @@ import React, { useState } from 'react';
 import { DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, ToggleButton } from '@/components/shared/DemoControls';
 import { wavelengthColour } from '@/lib/waves/colour';
 import { brusEnergy, CDSE, DOT_RANGE, measuredWavelength } from '@/lib/quantum-mechanics/dots';
-import { photonWavelength } from '@/lib/quantum-mechanics/units';
+import { RED_END, photonWavelength } from '@/lib/quantum-mechanics/units';
 import { CanvasBox, DemoCallout, INK, Key, Legend, disc, drawAxes, drawCurve, fmt, label, line, makePlot, useCanvas } from '../shared/kit';
 
 /** Cadmium selenide dots: colour from size, by a box model and by measurement. */
 
 const [LO, HI] = [Math.ceil(DOT_RANGE[0] * 10) / 10, 7.5];
-const colour = (nm: number) => wavelengthColour(Math.max(395, Math.min(700, nm)));
+const colour = (nm: number) => wavelengthColour(Math.max(410, Math.min(RED_END, nm)));
 const NAMES: [number, string][] = [[450, 'violet-blue'], [495, 'blue'], [570, 'green'], [590, 'yellow'], [620, 'orange'], [1000, 'red']];
 const nameOf = (nm: number) => NAMES.find(([top]) => nm < top)![1];
 
@@ -79,7 +79,7 @@ export function DotsDemo() {
           ) : d > 5.5 ? (
             <>Nearly the colour of a large crystal of the same stuff, {fmt(bulk, 0)} nm. With more room, confinement costs next to nothing, and the box model comes within about a tenth of the measurements.</>
           ) : (
-            <>Same crystal, same atoms, different size. Make the dot smaller and the light it needs moves towards the blue, because the electron is a wave in a tighter box.</>
+            <>Same crystal, same atoms, different size. Make the dot smaller and the light it needs moves towards the blue, because the electron is a wave in a tighter box. The simple box model has the trend right and the size of it wrong: it calls for {fmt(model(d), 0)} nm where {fmt(seen, 0)} nm is measured.</>
           )}
         </DemoCallout>
         <Legend>

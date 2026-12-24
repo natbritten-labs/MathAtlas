@@ -5,6 +5,9 @@
  */
 
 /** Planck's constant divided by 2π, eV·fs. */
+/** The longest wavelength drawn in its own colour, nm. Beyond it `wavelengthColour` dims red towards brown. */
+export const RED_END = 660;
+
 export const HBAR = 0.6582119569;
 /** Planck's constant, eV·fs. */
 export const PLANCK = 4.135667696;

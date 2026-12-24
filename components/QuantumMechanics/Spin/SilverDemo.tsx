@@ -101,7 +101,7 @@ export function SilverDemo() {
           ) : gradient < 4 ? (
             <>The push is too small to part the beams on the plate. Increase the unevenness.</>
           ) : (
-            <>The silver parts into two, with almost none in the middle where most of the little magnets would have landed. Each atom is pushed one way or the other. The lips meet at the ends, where this magnet is weaker.</>
+            <>The silver parts into two, with almost none in the middle where most of the little magnets would have landed. Each atom is pushed one way or the other. The lips meet at the ends because the magnet is made weaker there, by a rule guessed for this demo.</>
           )}
         </DemoCallout>
         <Legend>

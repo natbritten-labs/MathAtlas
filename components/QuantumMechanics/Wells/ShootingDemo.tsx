@@ -32,18 +32,26 @@ export function ShootingDemo() {
   const [E, setE] = useState(0.62);
   const [seen, setSeen] = useState<Record<string, true>>({});
   const { grid, found } = solve(well);
-  const y = useMemo(() => shoot(grid, E), [grid, E]);
+  const nearest = found.reduce((b, l, i) => (Math.abs(l.E - E) < Math.abs(found[b].E - E) ? i : b), 0);
+  const off = found[nearest].E - E;
+  const hit = Math.abs(off) < 0.004;
   // Scale by the size inside the well, so that the runaway end shows as running away.
   const { scaled, end } = useMemo(() => {
+    // On a level the wave is drawn at the level itself: a few meV to the side, it already runs away.
+    if (hit) {
+      const { psi } = found[nearest];
+      const top = psi.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
+      const sign = (psi.find((v) => Math.abs(v) > 0.05 * top) ?? 1) < 0 ? -1 : 1;
+      return { scaled: Float64Array.from(psi, (v) => (sign * v) / top), end: 0 };
+    }
+    const y = shoot(grid, E);
     let m = 0;
     for (let i = 0; i < y.length; i++) if (grid.V[i] < E) m = Math.max(m, Math.abs(y[i]));
     const s = y.map((v) => v / (m || 1));
     return { scaled: s, end: s[s.length - 1] };
-  }, [y, grid, E]);
-  const nearest = found.reduce((b, l, i) => (Math.abs(l.E - E) < Math.abs(found[b].E - E) ? i : b), 0);
-  const off = found[nearest].E - E;
-  const hit = Math.abs(off) < 0.004;
-  const nodes = countNodes(scaled.slice(0, scaled.length - 2), 1e-3);
+  }, [grid, E, hit, found, nearest]);
+  // Held to its size in the well, or the runaway end would hide the crossings before it.
+  const nodes = countNodes(scaled.slice(0, scaled.length - 2).map((v) => clamp(v, -1, 1)), 1e-3);
 
   const set = (v: number) => {
     const e = clamp(v, 0.02, TOP);
@@ -112,7 +120,7 @@ export function ShootingDemo() {
           <Key colour={INK.re}>ψ started at the first wall</Key>
           <Key colour={INK.energy}>levels you have found</Key>
         </Legend>
-        <DemoNote>The wave is built point by point by Numerov’s rule from the first wall. A level counts as found within 4 meV. Its height on the chart is scaled to its size inside the well.</DemoNote>
+        <DemoNote>The wave is built point by point by Numerov’s rule from the first wall. A level counts as found within 4 meV, and the wave is then drawn at the level itself. Its height on the chart is scaled to its size inside the well.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

@@ -59,10 +59,12 @@ export function PaintLabDemo() {
   const [touched, setTouched] = useState(false);
   const [cursor, setCursor] = useState<[number, number]>([26, MID]);
   const [stats, setStats] = useState({ total: 1, beyond: 0, time: 0 });
+  const [blocked, setBlocked] = useState(false);
   const [dots, setDots] = useState<[number, number][]>([]);
   const [kind, setKind] = useState<'gpu' | 'cpu' | null>(null);
   const handle = useRef<PlaneHandle | null>(null);
   const rand = useRef(makeRandom(23));
+  const launched = useRef(true);
 
   const launch: Launch = useMemo(() => {
     const k = waveNumber(energy);
@@ -74,8 +76,11 @@ export function PaintLabDemo() {
     let beyond = 0;
     for (let k = 0; k < c.p.length; k++) if (((k % c.nx) + 0.5) / c.nx > 0.5) beyond += c.p[k];
     setStats({ total: Math.min(1, c.total), beyond, time });
-    // Start over once nearly everything has left the box.
-    if (c.total < 0.03 && time > 0) setRun((r) => r + 1);
+    // Start over once nearly everything has left the box, unless walls fill the place it starts from.
+    if (time === 0) {
+      launched.current = c.total >= 0.03;
+      setBlocked(!launched.current);
+    } else if (c.total < 0.03 && launched.current) setRun((r) => r + 1);
   }, []);
 
   const restart = () => {
@@ -234,6 +239,8 @@ export function PaintLabDemo() {
             <>
               Each white dot is one electron from one separate run, looked for at this moment. {dots.length < 20 ? 'One dot says almost nothing. Look in a hundred runs.' : 'Together they trace out the bright parts of the wave. No single electron is spread over them: each is found at one dot.'}
             </>
+          ) : blocked ? (
+            <>There is wall all over the place where the wave starts, so there is nothing to launch. Erase some of it, or move the starting height, and launch again.</>
           ) : gone > 0.5 ? (
             <>More than half of the wave has gone through the edges of the picture, which soak it up. The total was 100% at launch and nothing else removes it, except painting a wall over it.</>
           ) : touched ? (
