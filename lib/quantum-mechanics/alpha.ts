@@ -16,7 +16,7 @@ const LIGHT = 2.99792458e23;
 /** One radius for every nucleus, r₀A^(1/3) summed over daughter and alpha particle. */
 export const RADIUS = 1.12;
 /** How deep the flat well is taken to be: it sets only how often the particle meets the wall. */
-export const WELL_DEPTH = 35;
+const WELL_DEPTH = 35;
 
 export interface Barrier {
   /** Charge of the daughter nucleus. */

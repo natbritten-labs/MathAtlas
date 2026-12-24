@@ -5,7 +5,7 @@ import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
 import { clamp, type Plot } from './kit';
 
 /** The size of an element in CSS pixels, kept up to date. */
-export function useSize(ref: RefObject<HTMLElement | null>): [number, number] {
+function useSize(ref: RefObject<HTMLElement | null>): [number, number] {
   const [size, setSize] = useState<[number, number]>([0, 0]);
   useEffect(() => {
     const el = ref.current;

@@ -6,7 +6,7 @@
 import { waveNumber } from './units';
 
 /** Rate of decay κ of a wave outside a metal of this work function (eV), 1/nm. */
-export const decayRate = (workFunction: number) => waveNumber(workFunction);
+const decayRate = (workFunction: number) => waveNumber(workFunction);
 
 /** Factor by which the current falls when the tip moves away by `d` nm. */
 export const currentRatio = (d: number, workFunction: number) => Math.exp(-2 * decayRate(workFunction) * d);

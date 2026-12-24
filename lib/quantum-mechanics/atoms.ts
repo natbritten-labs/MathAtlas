@@ -16,7 +16,7 @@ export interface Shell {
   down: number;
 }
 
-export interface Occupied extends Shell {
+interface Occupied extends Shell {
   /** Energies of the up and down orbitals, hartrees (NaN where there is no electron of that spin). */
   eUp: number;
   eDown: number;

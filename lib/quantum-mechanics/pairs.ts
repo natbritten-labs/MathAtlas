@@ -6,7 +6,7 @@
 import { HBAR_M } from './units';
 
 export type Kind = 'different' | 'bosons' | 'fermions';
-export const swapSign = (k: Kind) => (k === 'bosons' ? 1 : k === 'fermions' ? -1 : 0);
+const swapSign = (k: Kind) => (k === 'bosons' ? 1 : k === 'fermions' ? -1 : 0);
 
 /** A free Gaussian packet at time t: centre x₀ + vt, starting spread σ, wave number k. Exact, normalised. */
 export function freePacket(x: number, t: number, x0: number, sigma: number, k: number, mass = 1): [number, number] {

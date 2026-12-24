@@ -108,7 +108,7 @@ export function sameDirectionShare(alpha: number): number {
 }
 
 /** The neutron's magnetic moment, nuclear magnetons (CODATA 2022, magnitude), and one such magneton in eV/T. */
-export const NEUTRON_MOMENT = 1.91304276;
+const NEUTRON_MOMENT = 1.91304276;
 const NUCLEAR_MAGNETON = 3.15245125417e-8;
 
 /** Field times length (T·m) that turns the spin of a neutron of this wavelength (nm) by an angle: α = 2μBL/ħv. */

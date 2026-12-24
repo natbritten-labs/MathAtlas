@@ -56,7 +56,7 @@ export const deBroglie = (E: number, m = 1) => HC / Math.sqrt(E * E + 2 * E * m 
  * Refractive index of standard air at a vacuum wavelength in nm: E. R. Peck and K. Reeder, J. Opt.
  * Soc. Am. 62, 958 (1972), the formula the NIST Atomic Spectra Database uses for its air wavelengths.
  */
-export function airIndex(vacuumNm: number): number {
+function airIndex(vacuumNm: number): number {
   const s2 = (1000 / vacuumNm) ** 2;
   return 1 + 1e-8 * (8060.51 + 2_480_990 / (132.274 - s2) + 17_455.7 / (39.32957 - s2));
 }

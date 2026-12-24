@@ -79,7 +79,7 @@ const factorial = (n: number) => {
 };
 
 /** Wigner's d-matrix element d^j_{m′m}(β), from his sum. Good for the small j used here. */
-export function wignerD(j: number, mp: number, m: number, beta: number): number {
+function wignerD(j: number, mp: number, m: number, beta: number): number {
   const c = Math.cos(beta / 2);
   const s = Math.sin(beta / 2);
   const a = Math.round(j + mp);

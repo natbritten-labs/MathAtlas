@@ -30,7 +30,7 @@ export function makeLine(a: number, b: number, n: number, V: Potential | ArrayLi
 }
 
 /** How many eigenvalues of the tridiagonal matrix lie below E (Sturm's sequence of pivots). */
-export function countBelow(diag: ArrayLike<number>, off: ArrayLike<number> | number, E: number): number {
+function countBelow(diag: ArrayLike<number>, off: ArrayLike<number> | number, E: number): number {
   let count = 0;
   let d = 1;
   for (let i = 0; i < diag.length; i++) {

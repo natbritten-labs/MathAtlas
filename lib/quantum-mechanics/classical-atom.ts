@@ -6,7 +6,7 @@
 import { ALPHA, BOHR, COULOMB, H2M, HBAR, LIGHT } from './units';
 
 /** Classical electron radius e²/4πε₀mc², nm. */
-export const ELECTRON_RADIUS = ALPHA * ALPHA * BOHR;
+const ELECTRON_RADIUS = ALPHA * ALPHA * BOHR;
 
 /** Time (fs) for a circular orbit of radius r (nm) to shrink to nothing. */
 export const collapseTime = (r: number) => r ** 3 / (4 * LIGHT * ELECTRON_RADIUS ** 2);

@@ -13,7 +13,7 @@ const factorial = (n: number) => {
 };
 
 /** Reduced mass of an electron and a nucleus of this mass, in electron masses. */
-export const reducedMass = (nucleus: number) => nucleus / (1 + nucleus);
+const reducedMass = (nucleus: number) => nucleus / (1 + nucleus);
 
 /** Eₙ in eV for nuclear charge Z. */
 export const energy = (n: number, nucleus = PROTON, Z = 1) => (-RYDBERG * reducedMass(nucleus) * Z * Z) / (n * n);
