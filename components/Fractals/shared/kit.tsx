@@ -3,8 +3,8 @@
 import { useEffect, useState } from 'react';
 import { blankImage } from './image';
 
-export { CanvasBox, Key, Legend, PlayButtons, clamp, cssPoint, disc, drawAxes, drawCurve, fmt, label, line, makePlot, polyline, useCanvas, useRedraw } from '@/components/WavesAndOptics/shared/kit';
-export { DemoCallout, drawArea, percent, sci, tick, ticks, useSimLoop, type Plot } from '@/components/QuantumMechanics/shared/kit';
+export { CanvasBox, Key, Legend, PlayButtons, clamp, cssPoint, disc, drawAxes, drawCurve, label, line, makePlot, polyline, useCanvas } from '@/components/WavesAndOptics/shared/kit';
+export { DemoCallout, percent, sci, tick, ticks, useSimLoop } from '@/components/QuantumMechanics/shared/kit';
 
 /**
  * Shared pieces for the Fractals demos.

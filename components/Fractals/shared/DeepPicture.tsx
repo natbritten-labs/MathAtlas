@@ -100,7 +100,9 @@ export function DeepPicture({ family, view, onView, steps, look, plain = false, 
     if ((factor > 1 && v.half <= MIN_HALF) || (factor < 1 && v.half >= MAX_HALF)) return false;
     const w = el.clientWidth || 1;
     const unit = (2 * v.half) / w;
-    set(zoomView(v, factor, (px - w / 2) * unit, ((el.clientHeight || 1) / 2 - py) * unit));
+    // Several wheel events can arrive before the next render, so the next one starts from here.
+    latest.current.view = zoomView(v, factor, (px - w / 2) * unit, ((el.clientHeight || 1) / 2 - py) * unit);
+    set(latest.current.view);
     return true;
   }, []);
   useWheelZoom(box, (e) => zoomAt(e.x, e.y, e.factor));

@@ -3,7 +3,7 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { Plane, type Pen } from '@/components/ComplexAnalysis/shared/Plane';
-import { cx, type Complex } from '@/lib/complex/arithmetic';
+import { type Complex } from '@/lib/complex/arithmetic';
 import { bulbAngles, bulbRoot, externalRay, gcd } from '@/lib/fractals/bulbs';
 import { FRACTAL_PALETTES } from '@/lib/fractals/coloring';
 import { DemoCallout, INK, Key, Legend } from '../shared/kit';

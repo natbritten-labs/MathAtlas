@@ -5,7 +5,7 @@ import { DemoControls, DemoFrame, DemoStat, LabeledSlider, OptionGroup } from '@
 import { ATTRACTORS_2D } from '@/lib/fractals/attractors';
 import { boxDimension } from '@/lib/fractals/dimension';
 import { kaplanYorke, planeExponents } from '@/lib/fractals/flows';
-import { CanvasBox, DemoCallout, INK, disc, drawAxes, drawCurve, makePlot, tick, useCanvas } from '../shared/kit';
+import { CanvasBox, DemoCallout, INK, disc, drawAxes, drawCurve, makePlot, useCanvas } from '../shared/kit';
 
 const MAPS = [ATTRACTORS_2D[0], ATTRACTORS_2D[4]];
 const POINTS = 400000;

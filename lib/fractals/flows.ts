@@ -15,42 +15,6 @@ export function rk4(f: Field, [x, y, z]: Vec3, h: number): Vec3 {
   return [x + (h / 6) * (a[0] + 2 * b[0] + 2 * c[0] + d[0]), y + (h / 6) * (a[1] + 2 * b[1] + 2 * c[1] + d[1]), z + (h / 6) * (a[2] + 2 * b[2] + 2 * c[2] + d[2])];
 }
 
-const A = [
-  [1 / 5],
-  [3 / 40, 9 / 40],
-  [44 / 45, -56 / 15, 32 / 9],
-  [19372 / 6561, -25360 / 2187, 64448 / 6561, -212 / 729],
-  [9017 / 3168, -355 / 33, 46732 / 5247, 49 / 176, -5103 / 18656],
-  [35 / 384, 0, 500 / 1113, 125 / 192, -2187 / 6784, 11 / 84],
-];
-const E = [71 / 57600, 0, -71 / 16695, 71 / 1920, -17253 / 339200, 22 / 525, -1 / 40];
-
-/** Dormand and Prince's adaptive fifth-order method, carried from p for a time t. `steps` counts the steps taken; `ok` is false if it gave up. */
-export function dormandPrince(f: Field, p: Vec3, t: number, tolerance = 1e-9, maxSteps = 200000): { p: Vec3; steps: number; ok: boolean } {
-  let y = p;
-  let at = 0;
-  let h = Math.min(0.01, t);
-  let steps = 0;
-  while (at < t && steps < maxSteps) {
-    h = Math.min(h, t - at);
-    const k: (readonly [number, number, number])[] = [f(...y)];
-    let next = y;
-    for (const row of A) {
-      next = [0, 1, 2].map((i) => y[i] + h * row.reduce((s, a, j) => s + a * k[j][i], 0)) as Vec3;
-      k.push(f(...next));
-    }
-    const err = Math.max(...[0, 1, 2].map((i) => Math.abs(h * E.reduce((s, e, j) => s + e * k[j][i], 0)) / (1 + Math.abs(y[i]))));
-    steps++;
-    if (!Number.isFinite(err)) return { p: y, steps, ok: false };
-    if (err <= tolerance) {
-      at += h;
-      y = next;
-    }
-    h *= Math.min(4, Math.max(0.2, 0.9 * (tolerance / Math.max(err, 1e-300)) ** 0.2));
-  }
-  return { p: y, steps, ok: at >= t * (1 - 1e-12) };
-}
-
 /** Matrix of partial derivatives, by central differences. */
 function jacobian(f: Field, p: Vec3): number[][] {
   const columns = [0, 1, 2].map((j) => {
@@ -112,27 +76,6 @@ export function kaplanYorke(exponents: readonly number[]): number {
     sum += exponents[k];
   }
   return exponents.length;
-}
-
-/**
- * Two starts a distance `gap` apart, followed together: log₁₀ of the distance at every sample, until
- * `time`. Both use the same method, so the growth is the system's and not the arithmetic's.
- */
-export function separation(f: Field, start: Vec3, gap: number, time: number, h = 0.005, every = 10): { t: number; log: number }[] {
-  let p = start;
-  let q: Vec3 = [start[0] + gap, start[1], start[2]];
-  const out = [{ t: 0, log: Math.log10(gap) }];
-  const n = Math.round(time / h);
-  for (let k = 1; k <= n; k++) {
-    p = rk4(f, p, h);
-    q = rk4(f, q, h);
-    if (k % every === 0) {
-      const d = Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
-      if (!Number.isFinite(d)) break;
-      out.push({ t: k * h, log: Math.log10(Math.max(d, 1e-17)) });
-    }
-  }
-  return out;
 }
 
 /** Successive greatest heights z along the orbit, each refined by a parabola through three samples. */

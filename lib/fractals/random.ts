@@ -60,10 +60,10 @@ export function landscape(k: number, H: number, seed: number): { side: number; h
     for (let j = 0; j < side; j += half) {
       for (let i = (j / half) % 2 ? 0 : half; i < side; i += step) {
         let [s, n] = [0, 0];
-        if (i >= half) (s += at(i - half, j)), n++;
-        if (i + half < side) (s += at(i + half, j)), n++;
-        if (j >= half) (s += at(i, j - half)), n++;
-        if (j + half < side) (s += at(i, j + half)), n++;
+        if (i >= half) [s, n] = [s + at(i - half, j), n + 1];
+        if (i + half < side) [s, n] = [s + at(i + half, j), n + 1];
+        if (j >= half) [s, n] = [s + at(i, j - half), n + 1];
+        if (j + half < side) [s, n] = [s + at(i, j + half), n + 1];
         z[j * side + i] = s / n + size * gaussian(rand);
       }
     }

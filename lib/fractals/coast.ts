@@ -100,11 +100,18 @@ export function walkDividers(space: ArrayLike<number>, step: number, closed = fa
   return { steps: steps + rest / step, length: steps * step + rest, stops };
 }
 
-/** Mean length over a few starting points, for a closed coast; the start of an open one is fixed. */
+/**
+ * Mean length over a few starting points, for a closed coast; the start of an open one is fixed.
+ * NaN if the dividers are too wide to get round the island at all.
+ */
 export function meanLength(space: ArrayLike<number>, step: number, closed: boolean, starts = 5): number {
   if (!closed) return walkDividers(space, step).length;
   let s = 0;
-  for (let k = 0; k < starts; k++) s += walkDividers(space, step, true, k / starts).length / starts;
+  for (let k = 0; k < starts; k++) {
+    const { steps, length } = walkDividers(space, step, true, k / starts);
+    if (steps < 2) return NaN;
+    s += length / starts;
+  }
   return s;
 }
 

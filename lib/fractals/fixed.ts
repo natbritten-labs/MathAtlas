@@ -5,7 +5,7 @@
  */
 export type Fixed = bigint;
 
-export const FIXED_BITS = 400;
+const FIXED_BITS = 400;
 const BITS = BigInt(FIXED_BITS);
 const ZERO = BigInt(0);
 const TEN = BigInt(10);

@@ -3,7 +3,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider, ToggleButton } from '@/components/shared/DemoControls';
 import { dragonPoints } from '@/lib/fractals/curves';
-import { CanvasBox, DemoCallout, INK, PIECES, count, fitBox, polyline, useCanvas, useSimLoop } from '../shared/kit';
+import { CanvasBox, DemoCallout, PIECES, count, fitBox, polyline, useCanvas, useSimLoop } from '../shared/kit';
 
 /** A strip of paper folded in half again and again, then opened so that every crease has the same angle. */
 export function DragonCurve() {

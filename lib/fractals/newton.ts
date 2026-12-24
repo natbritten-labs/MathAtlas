@@ -18,7 +18,7 @@ export function fromRoots(roots: readonly Complex[]): Complex[] {
 }
 
 /** z − a p(z)/p′(z), written to out. A step from a point where p′ = 0 goes to infinity and gives NaN. */
-export function newtonStep(p: readonly Complex[], x: number, y: number, a: number, out: Float64Array) {
+function newtonStep(p: readonly Complex[], x: number, y: number, a: number, out: Float64Array) {
   let [fr, fi, dr, di] = [0, 0, 0, 0];
   for (let k = p.length - 1; k >= 0; k--) {
     [dr, di] = [dr * x - di * y + fr, dr * y + di * x + fi];

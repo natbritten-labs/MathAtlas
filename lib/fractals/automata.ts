@@ -82,7 +82,7 @@ export function soup(width: number, height: number, density: number, seed: numbe
   return s;
 }
 
-export type LifeKind = 'still' | 'oscillator' | 'spaceship' | 'gun' | 'long-lived';
+type LifeKind = 'still' | 'oscillator' | 'spaceship' | 'gun' | 'long-lived';
 
 export interface LifePattern {
   id: string;
@@ -111,7 +111,7 @@ export const LIFE_PATTERNS: readonly LifePattern[] = [
 ];
 
 /** One step of an elementary rule: bit 4l + 2c + r of `rule` is the new cell. The row is a loop. */
-export function elementaryStep(rule: number, row: Uint8Array): Uint8Array {
+function elementaryStep(rule: number, row: Uint8Array): Uint8Array {
   const n = row.length;
   const out = new Uint8Array(n);
   for (let i = 0; i < n; i++) out[i] = (rule >> (4 * row[(i + n - 1) % n] + 2 * row[i] + row[(i + 1) % n])) & 1;

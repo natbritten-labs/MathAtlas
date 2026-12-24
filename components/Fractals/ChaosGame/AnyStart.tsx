@@ -8,8 +8,7 @@ import { CanvasBox, DemoCallout, INK, pixels, rgb, useCanvas } from '../shared/k
 import { useDrawing } from '../shared/useDrawing';
 
 const N = 243;
-const STARTS = ['square', 'letter', 'dot', 'own'] as const;
-type Start = (typeof STARTS)[number];
+type Start = 'square' | 'letter' | 'dot' | 'own';
 const RULES = ['gasket', 'carpet', 'koch', 'pentagon'] as const;
 const SHAPE = rgb(INK.shape);
 

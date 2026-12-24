@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { FERN, applyMap, chaosGame, type Affine } from '@/lib/fractals/ifs';
 import { cloudPicture } from '../shared/cloud';
-import { CanvasBox, DemoCallout, INK, PIECES, count, fitBox, useCanvas } from '../shared/kit';
+import { CanvasBox, DemoCallout, PIECES, count, fitBox, useCanvas } from '../shared/kit';
 
 const FRAME = [[-2.7, 0], [2.7, 0], [2.7, 10], [-2.7, 10]] as const;
 const GREEN = ['#4ade80'];

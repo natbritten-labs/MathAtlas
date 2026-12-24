@@ -1,7 +1,7 @@
 /** Lindenmayer systems: rewrite every letter at once, then let a turtle draw the result. */
 import { makeRandom } from '@/lib/quantum-mechanics/random';
 
-export interface LSystem {
+interface LSystem {
   axiom: string;
   /** Rules as typed, one to a line or parted by commas: "F = F+F−−F+F". */
   rules: string;

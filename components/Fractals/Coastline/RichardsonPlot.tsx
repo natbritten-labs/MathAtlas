@@ -21,7 +21,7 @@ export function RichardsonPlot() {
     return { ...c, colour: PIECES[i], lengths: STEPS.map((s) => meanLength(space, s, closed)) };
   }), []);
   const fits = useMemo(() => rows.map((r) => {
-    const used = STEPS.map((s, k) => [s, r.lengths[k]]).filter(([s]) => s >= lo * 0.999 && s <= hi * 1.001);
+    const used = STEPS.map((s, k) => [s, r.lengths[k]]).filter(([s, l]) => l > 0 && s >= lo * 0.999 && s <= hi * 1.001);
     return dividerDimension(used.map((u) => u[0]), used.map((u) => u[1]));
   }), [rows, lo, hi]);
 
@@ -39,6 +39,7 @@ export function RichardsonPlot() {
         line(ctx, plot.x(Math.log10(lo)), y(lo), plot.x(Math.log10(hi)), y(hi), r.colour, 1.5, [6, 4]);
       }
       r.lengths.forEach((l, k) => {
+        if (!(l > 0)) return;
         const s = STEPS[k];
         ctx.globalAlpha = s >= lo * 0.999 && s <= hi * 1.001 ? 1 : 0.35;
         disc(ctx, plot.x(Math.log10(s)), plot.y(Math.log10(l)), 3.5, r.colour);
@@ -83,7 +84,7 @@ export function RichardsonPlot() {
                     {r.D.toFixed(2)} ± {Math.max(0.01, 2 * r.error).toFixed(2)}
                   </td>
                   <td className="py-1 font-mono">
-                    {count(Math.round(r.lengths[12]))} · {count(Math.round(r.lengths[0]))}
+                    {count(Math.round(r.lengths[12]))} · {r.lengths[0] > 0 ? count(Math.round(r.lengths[0])) : 'too small to walk'}
                   </td>
                 </tr>
               ))}

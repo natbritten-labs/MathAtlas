@@ -3,7 +3,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider, ToggleButton } from '@/components/shared/DemoControls';
 import { ATTRACTORS_2D } from '@/lib/fractals/attractors';
-import { CanvasBox, DemoCallout, INK, PIECES, PlayButtons, fitBox, rgb, useCanvas, useSimLoop } from '../shared/kit';
+import { CanvasBox, DemoCallout, PIECES, PlayButtons, fitBox, rgb, useCanvas, useSimLoop } from '../shared/kit';
 
 const HENON = ATTRACTORS_2D[0];
 const { a: A, b: B } = HENON.params;

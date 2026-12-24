@@ -6,7 +6,7 @@ import { AREA_ESTIMATE } from '@/lib/fractals/bulbs';
 import { escapeDouble } from '@/lib/fractals/escape';
 import { makeRandom } from '@/lib/quantum-mechanics/random';
 import { cloudPicture } from '../shared/cloud';
-import { CanvasBox, DemoCallout, INK, Key, Legend, PlayButtons, count, useCanvas, useSimLoop } from '../shared/kit';
+import { CanvasBox, DemoCallout, Key, Legend, PlayButtons, count, useCanvas, useSimLoop } from '../shared/kit';
 
 /** The upper half of a box round the set; the lower half is its mirror image. */
 const BOX = { x0: -2, x1: 0.5, y1: 1.2 };
