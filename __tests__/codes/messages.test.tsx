@@ -8,6 +8,7 @@ import { LoopOnACube } from '@/components/Codes/Iterative/LoopOnACube';
 import { TwoDecoders } from '@/components/Codes/Iterative/TwoDecoders';
 import { SurfacePatch } from '@/components/Codes/Quantum/SurfacePatch';
 import { ThreeQubits } from '@/components/Codes/Quantum/ThreeQubits';
+import { DamageMessage } from '@/components/Codes/ReedSolomon/DamageMessage';
 import { LoseSomeDisks } from '@/components/Codes/Storage/LoseSomeDisks';
 
 afterEach(cleanup);
@@ -54,6 +55,22 @@ describe('what the demos tell the reader', () => {
       press('Make the repair');
       expect(page()).toContain('The stored state is back, exactly');
     }
+  });
+
+  it('a changed qubit makes the old answer unavailable', () => {
+    render(<ThreeQubits />);
+    press('Ask whether neighbours agree');
+    expect(screen.getByText('After the repair')).toHaveProperty('disabled', false);
+    fireEvent.change(screen.getByLabelText('Drift of qubit 1'), { target: { value: '0' } });
+    expect(screen.getByText('After the repair')).toHaveProperty('disabled', true);
+  });
+
+  it('does not call a word with missing bytes undamaged', () => {
+    render(<DamageMessage />);
+    press('As many erased');
+    expect(page()).toContain('8 gaps filled. The budget is used up exactly.');
+    press('Undo all damage');
+    expect(page()).toContain('Nothing is damaged');
   });
 
   it('hats, samples and grids', () => {

@@ -51,17 +51,21 @@ export function ScribbleLab() {
     const wrong = new Set<number>();
     layout.codeword.forEach((c, m) => { if (c >= 0 && seen[m] !== code.modules[m]) wrong.add(c); });
     const order = interleaving(code.version, code.level);
+    // A damaged format can still decode, to the wrong level or mask; every byte is then read wrongly.
+    const format = !reading.format ? 'lost' : reading.format.level === code.level && reading.format.mask === code.mask ? 'read' : 'misread';
+    const intact = decodeQr(code.modules).blocks;
     const blocks = plan.data.map((_, b) => {
       const mine = [...wrong].filter((c) => order[c].block === b).length;
-      const report = reading.blocks[b];
+      const report = format === 'read' ? reading.blocks[b] : undefined;
       const gaps = report?.erased ?? 0;
+      const fate = format !== 'read' ? 'not reached' : !report?.result.ok ? 'lost' : report.result.word.some((v, i) => v !== intact[b].result.word[i]) ? 'fooled' : mine || gaps ? 'repaired' : 'intact';
       const budget = plan.checks - plan.heldBack;
       // Known damage costs one unit whether or not it changed the byte; unknown damage costs two.
       const cost = known ? gaps : 2 * mine;
-      return { mine, gaps, budget, cost, ok: report?.result.ok ?? false };
+      return { mine, gaps, budget, cost, fate };
     });
     const changed = seen.reduce((n, v, i) => n + (v !== code.modules[i] ? 1 : 0), 0);
-    return { seen, reading, plan, blocks, wrong: wrong.size, changed, finders: finderDamage(seen) };
+    return { seen, reading, format, plan, blocks, wrong: wrong.size, changed, finders: finderDamage(seen) };
   }, [code, known, marks]);
 
   const size = code?.size ?? 21;
@@ -84,6 +88,7 @@ export function ScribbleLab() {
 
   const fooled = !!(state?.reading.ok && state.reading.text !== (code!.text));
   const good = !!(state?.reading.ok && !fooled);
+  const misled = !!state?.blocks.some((b) => b.fate === 'fooled');
 
   return (
     <DemoFrame>
@@ -107,7 +112,7 @@ export function ScribbleLab() {
                     </div>
                     <p className="text-xs" style={{ color: INK.dim }}>
                       block {i + 1}: {known ? `${plural(b.gaps, 'gap')}` : `${plural(b.mine, 'wrong byte')}, cost ${b.cost}`} of {b.budget}{' '}
-                      <Ink c={!state.reading.format ? INK.hit : b.ok ? INK.fixed : INK.hit}>{!state.reading.format ? 'not reached' : b.ok ? (b.mine || b.gaps ? 'repaired' : 'intact') : 'lost'}</Ink>
+                      <Ink c={b.fate === 'fooled' ? INK.fooled : b.fate === 'repaired' || b.fate === 'intact' ? INK.fixed : INK.hit}>{b.fate === 'fooled' ? 'wrongly “repaired”' : b.fate}</Ink>
                     </p>
                   </div>
                 ))}
@@ -149,9 +154,13 @@ export function ScribbleLab() {
                   ? `${plural(state.changed, 'square')} ${state.changed === 1 ? 'is' : 'are'} wrong and ${plural(state.wrong, 'byte')} ${state.wrong === 1 ? 'is' : 'are'} ruined, yet the text is exactly right.${known ? '' : ' The decoder was not told where the marks are.'}`
                   : fooled
                     ? 'The decoder returned a text, and it is not yours. Too much damage has led it to a different valid word.'
-                    : !state.reading.format
+                    : state.format === 'misread'
+                      ? 'The format squares, beside the finders, are so badly damaged that they spell a different setting. The reader now uses the wrong mask or level, so every block looks like nonsense, however few of its bytes you have touched.'
+                    : state.format === 'lost'
                       ? 'Both copies of the format squares, beside the finders, are spoiled. Without them the reader does not know which mask or level to use, and the blocks are never tried.'
-                      : `${known ? 'The gaps outnumber the checks' : 'Too many bytes are wrong'} in at least one block. ${known ? '' : 'Try telling the decoder where the damage is: a known gap costs half as much. '}All the blocks must succeed, so one bad block loses the message.`}
+                      : misled && state.blocks.every((b) => b.fate !== 'lost')
+                        ? 'At least one block was “repaired” to the wrong bytes, and what came out is not a readable message.'
+                        : `${known ? 'The gaps outnumber the checks' : 'Too many bytes are wrong'} in at least one block. ${known ? '' : 'Try telling the decoder where the damage is: a known gap costs half as much. '}All the blocks must succeed, so one bad block loses the message.`}
               {state.finders > 6 ? ` A camera would also struggle here: ${state.finders} squares of the finder patterns are damaged, and it needs those to find the code at all.` : ''}
             </DemoCallout>
           </>

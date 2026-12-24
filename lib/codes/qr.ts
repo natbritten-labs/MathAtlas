@@ -455,8 +455,8 @@ export function decodeQr(modules: readonly number[], erasedModules?: ReadonlySet
   const reports: BlockReport[] = blocks.map((word, b) => {
     let result = rsDecode(GF256, word, plan.checks, erased[b]);
     // The small symbols stop short of the code's full strength.
-    const unknown = result.positions.length - erased[b].length;
-    if (result.ok && result.positions.length > 0 && 2 * unknown + erased[b].length > plan.checks - plan.heldBack)
+    const unknown = Math.max(0, result.positions.length - erased[b].length);
+    if (result.ok && 2 * unknown + erased[b].length > plan.checks - plan.heldBack)
       result = { ...result, ok: false, reason: 'no consistent locations', word, changed: [] };
     return { result, length: word.length, data: plan.data[b], erased: erased[b].length };
   });

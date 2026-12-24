@@ -54,6 +54,8 @@ export interface RsResult {
   word: number[];
   /** Indices the decoder changed, erasures included when their value changed. */
   changed: number[];
+  /** How many places the decoder was told are missing. */
+  erased: number;
   syndromes: number[];
   /** Error-and-erasure locator, lowest power first. */
   locator: number[];
@@ -70,11 +72,11 @@ export function rsDecode(f: Field, received: readonly number[], checks: number, 
   for (const i of erased) word[i] = 0;
   const S = syndromes(f, word, checks, b);
   const fail = (reason: RsReason, locator: number[] = [1], positions: number[] = []): RsResult => ({
-    ok: false, reason, word: [...received], changed: [], syndromes: S, locator, positions,
+    ok: false, reason, word: [...received], changed: [], erased: erased.length, syndromes: S, locator, positions,
   });
   if (erased.length > checks) return fail('too many erasures');
   if (S.every((s) => s === 0)) {
-    return { ok: true, reason: erased.some((i) => received[i] !== 0) ? 'corrected' : 'clean', word, changed: erased.filter((i) => received[i] !== 0), syndromes: S, locator: [1], positions: [] };
+    return { ok: true, reason: erased.some((i) => received[i] !== 0) ? 'corrected' : 'clean', word, changed: erased.filter((i) => received[i] !== 0), erased: erased.length, syndromes: S, locator: [1], positions: [] };
   }
 
   // Berlekamp–Massey, starting from the erasure locator Π(1 − X_i x), X_i = α^(power of symbol i).
@@ -123,7 +125,7 @@ export function rsDecode(f: Field, received: readonly number[], checks: number, 
     word[i] ^= f.mul(f.pow((1 - b) * (n - 1 - i)), f.div(top, bottom));
   }
   if (syndromes(f, word, checks, b).some((s) => s !== 0)) return fail('check failed', C, positions);
-  return { ok: true, reason: 'corrected', word, changed: word.flatMap((v, i) => (v !== received[i] ? [i] : [])), syndromes: S, locator: C, positions };
+  return { ok: true, reason: 'corrected', word, changed: word.flatMap((v, i) => (v !== received[i] ? [i] : [])), erased: erased.length, syndromes: S, locator: C, positions };
 }
 
 export type Verdict = 'clean' | 'repaired' | 'gave up' | 'fooled';
@@ -132,7 +134,8 @@ export type Verdict = 'clean' | 'repaired' | 'gave up' | 'fooled';
 export function judge(result: RsResult, sent: readonly number[]): Verdict {
   if (!result.ok) return 'gave up';
   if (result.word.some((v, i) => v !== sent[i])) return 'fooled';
-  return result.changed.length === 0 ? 'clean' : 'repaired';
+  // A gap filled with the value that happened to be there already is still a repair.
+  return result.changed.length === 0 && result.erased === 0 ? 'clean' : 'repaired';
 }
 
 /**

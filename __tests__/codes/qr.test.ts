@@ -112,6 +112,29 @@ describe('QR decoder', () => {
     expect(decodeQr(flip(4)).ok).toBe(false);
   });
 
+  it('stops short of the code’s full strength for known gaps too', () => {
+    const q = encodeQr('HEAL', { level: 'L' })!;
+    const plan = blockPlan(q.version, 'L');
+    expect(plan.heldBack).toBeGreaterThan(0);
+    const { codeword } = layoutOf(q.version);
+    const mark = (n: number) => new Set(codeword.flatMap((w, i) => (w >= 0 && w < n ? [i] : [])));
+    expect(decodeQr(q.modules, mark(plan.checks - plan.heldBack)).ok).toBe(true);
+    expect(decodeQr(q.modules, mark(plan.checks - plan.heldBack + 1)).ok).toBe(false);
+  });
+
+  it('can be led to the wrong settings by damaged format squares, with every byte intact', () => {
+    const q = encodeQr('HEAL', { level: 'H', mask: 3 })!;
+    const { formatA, formatB } = layoutOf(q.version);
+    const other = formatWord('L', 6);
+    const misled = q.modules.map((m, i) => {
+      const at = formatA.includes(i) ? formatA.indexOf(i) : formatB.indexOf(i);
+      return at < 0 ? m : (other >> (14 - at)) & 1;
+    });
+    const r = decodeQr(misled);
+    expect(r.format).toEqual({ level: 'L', mask: 6, distance: 0 });
+    expect(r.text).not.toBe('HEAL');
+  });
+
   it('never throws, whatever is drawn on it', () => {
     const rng = makeRng(5);
     for (let v = 1; v <= MAX_VERSION; v++) for (let t = 0; t < 12; t++) {

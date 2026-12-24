@@ -93,6 +93,15 @@ describe('Reed–Solomon', () => {
     expect(verdicts.fooled / 4000).toBeLessThan(0.6);
   });
 
+  it('calls a filled gap a repair, even when the byte that was there was right', () => {
+    const sent = rsEncode(GF256, [77, 101, 101, 116], 4);
+    expect(judge(rsDecode(GF256, sent, 4), sent)).toBe('clean');
+    expect(judge(rsDecode(GF256, sent, 4, [0, 2]), sent)).toBe('repaired');
+    // The same when the missing bytes are zeros, so that every test passes at once.
+    const zeros = rsEncode(GF256, [0, 0, 0], 4);
+    expect(judge(rsDecode(GF256, zeros, 4, [1]), zeros)).toBe('repaired');
+  });
+
   it('refuses more erasures than checks, and ignores nonsense positions', () => {
     const sent = rsEncode(GF16, [1, 2, 3], 4);
     expect(rsDecode(GF16, sent, 4, [0, 1, 2, 3, 4]).reason).toBe('too many erasures');
