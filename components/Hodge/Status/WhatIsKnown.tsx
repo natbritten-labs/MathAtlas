@@ -304,7 +304,7 @@ export function WhatIsKnown() {
             : since
               ? `Known for every variety from ${formatDate(since, 'year')}.`
               : reaching.length > 0
-                ? `On this date, special families reach it: ${reaching.map((x) => `${x.case.name.toLowerCase()} (${SHORT[x.status]})`).join('; ')}.`
+                ? `On this date, special families reach it: ${reaching.map((x) => `${x.case.name} (${SHORT[x.status]})`).join('; ')}.`
                 : 'On this date no family in the list reaches it.'}
         </DemoCallout>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">

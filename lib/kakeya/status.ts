@@ -93,7 +93,7 @@ export const STATUS_CARDS: readonly StatusCard[] = [
     status: 'unverified',
     date: '2026-09-23',
     source: 'OpenAI, “The Kakeya maximal conjecture in three dimensions”, openai/math repository (manuscript dated 23 September 2026)',
-    summary: 'Unverified: a 97-page manuscript claiming the L³ maximal estimate with a δ^−ε loss. No refereeing or independent check of this argument has been reported. The later local smoothing proof reaches the same estimate by another route.',
+    summary: 'Unverified: a 97-page manuscript claiming the L³ maximal estimate, losing only an arbitrarily small power of δ. No refereeing or independent check of this argument has been reported. The later local smoothing proof reaches the same estimate by another route.',
   },
   {
     id: 'four-bound',

@@ -55,7 +55,7 @@ export function StatusBoard() {
   const callout =
     cards.length === 0
       ? 'No cards match: switch on at least one status and one topic.'
-      : `${cards.length} of ${STATUS_CARDS.length} cards: ${counts.map((c) => `${c.n} ${STATUS_LABELS[c.s].toLowerCase()}`).join(', ')}. ${
+      : `${cards.length} of ${STATUS_CARDS.length} cards: ${counts.map((c) => `${c.n} ${STATUS_LABELS[c.s].replace(/^(?!Lean)./, (c) => c.toLowerCase())}`).join(', ')}. ${
           cards.some((c) => c.status === 'lean')
             ? 'The Lean proof settles a positive proportion of starts, a tiny one, and leaves the conjecture itself open.'
             : topics.has('almost-all') && cards.some((c) => c.topic === 'almost-all')

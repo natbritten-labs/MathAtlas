@@ -146,7 +146,7 @@ export function ImplicationWeb() {
         <div className="rounded-lg border p-3 text-sm">
           <div className="font-semibold">{node.label}</div>
           <div className="text-xs text-muted-foreground">
-            In general dimension: {STATUS_LABELS[node.status].toLowerCase()}. {node.note}
+            In general dimension: {STATUS_LABELS[node.status]}. {node.note}
           </div>
           <div className="mt-1 text-xs text-muted-foreground">
             Implied by: {implies.size ? [...implies].map((id) => NODES.find((x) => x.id === id)!.label).join(', ') : 'nothing on this graph'}.
