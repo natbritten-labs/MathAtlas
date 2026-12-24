@@ -16,7 +16,7 @@ export default function WhyTwoIsHarderPage() {
   return (
     <GoldbachConjecturePageLayout slug="why-two-is-harder-than-three">
       <Opening title="Why Two Is Harder Than Three">
-        The circle method proves that odd numbers are sums of three primes. Use it on two primes and it falls short by a whisker, for every number, no matter how you tune it. You can see exactly where.
+        The circle method proves that odd numbers are sums of three primes. Use it on two primes and it falls short by a logarithm, for every number, no matter how you tune it. You can see exactly where.
       </Opening>
 
       <Part
@@ -37,7 +37,7 @@ export default function WhyTwoIsHarderPage() {
         minHeight={600}
       >
         <Prose>
-          This is why the generalised Riemann hypothesis is not known to give Goldbach’s conjecture. It makes S(α) small on the minor arcs, close to the best possible. For two primes, small is not enough.
+          This is why the generalised Riemann hypothesis is not known to give Goldbach’s conjecture. It makes S(α) far smaller on the minor arcs than anything proved without it. For two primes, small is not enough.
         </Prose>
       </Part>
 

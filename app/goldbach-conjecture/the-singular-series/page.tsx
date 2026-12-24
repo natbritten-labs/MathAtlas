@@ -64,7 +64,7 @@ export default function TheSingularSeriesPage() {
         points={[
           'For each prime p, count the remainders that two primes can share. The count depends only on whether p divides n.',
           'Multiplying the factors gives the singular series, and multiplying that by an average density gives a forecast.',
-          'The forecast is right to within a percent or two on average for the numbers here.',
+          'On average the forecast is about 5 percent too high near 3,000, and within 1 percent near 100,000.',
           'It is a conjecture. If you could prove it, Goldbach’s conjecture for large numbers would follow at once.',
         ]}
       >

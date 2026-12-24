@@ -41,7 +41,7 @@ export default function WhyItShouldBeTruePage() {
           A large even number <em>n</em> has about <em>n</em> ⁄ (log <em>n</em>)<sup>2</sup> chances to split. If they were independent, it would fail with probability about <em>e</em> to the power −<em>n</em> ⁄ (log <em>n</em>)<sup>2</sup>. Added up over all large <em>n</em>, these probabilities come to almost nothing.
         </Fact>
         <Drawer title="Where the model is wrong">
-          <p>Primes are not random. They are all odd after 2, and at most one of p, p + 2 and p + 4 avoids being a multiple of 3 once p is above 3. A lottery that let even numbers win would predict many ways to write 99,999 as a sum of two primes. There can be at most one, using 2, and since 99,997 = 19 · 19 · 277 there is none.</p>
+          <p>Primes are not random. They are all odd after 2, and one of p, p + 2 and p + 4 is always a multiple of 3, so the three cannot all be prime once p is above 3. A lottery that let even numbers win would predict many ways to write 99,999 as a sum of two primes. There can be at most one, using 2, and since 99,997 = 19 · 19 · 277 there is none.</p>
           <p>You can repair the model by building in remainders for every small prime, and <Link href="/goldbach-conjecture/the-singular-series" className={LINK}>that repair</Link> is remarkably accurate. But no repair turns it into a proof. A hidden conspiracy among the primes, one that no small prime can see, is just what nobody can exclude.</p>
         </Drawer>
       </Part>

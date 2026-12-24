@@ -27,7 +27,7 @@ export default function TheParityBarrierPage() {
         minHeight={760}
       >
         <Prose>
-          The violet staircase assumes that different primes strike independently. It starts out nearly exact and ends up wrong by a fixed factor. If you could follow the orange staircase all the way with a proof, you would have Goldbach’s conjecture.
+          The violet staircase assumes that different primes strike independently. It starts out nearly exact. For numbers of this size it stays close to the end, but for very large n it finishes about 26 percent too high, so the assumption is false. If you could follow the orange staircase all the way with a proof, you would have Goldbach’s conjecture.
         </Prose>
       </Part>
 

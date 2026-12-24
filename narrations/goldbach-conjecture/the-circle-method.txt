@@ -8,6 +8,6 @@ The second demo tries every turn at once. Most of the curve is low, with sharp p
 
 What does that have to do with Goldbach? If you square this total and average it round the circle in the right way, you get exactly the number of ways to write your number as two primes. Use the cube, and you get three primes.
 
-The third demo is the laboratory. Mark some short arcs around the simple fractions. These are the major arcs, in green. Everything else is a minor arc, in red. The number in the middle is the share of the true count that your arcs provide. The peak at zero alone does badly. Add the peak at one half and things improve at once. With ten denominators you are within a few percent for two primes, and much closer for three.
+The third demo is the laboratory. Mark some short arcs around the simple fractions. These are the major arcs, in green. Everything else is a minor arc, in red. The number in the middle is the share of the true count that your arcs provide. The peak at zero alone does badly. Add the peak at one half and things improve at once. With denominators up to ten you are within about ten percent for two primes, and within one percent for three.
 
 So a few green arcs know nearly everything. The hard part is to prove that the red ones do no harm.

@@ -53,7 +53,7 @@ export default function TheCircleMethodPage() {
           <p>If p + q − n is not zero, the wave makes whole turns and averages to zero. If it is zero, the wave stands still and averages to 1. So the average counts the pairs with p + q = n, and nothing else. For three primes, use the cube.</p>
         </Drawer>
         <Prose>
-          With a handful of arcs you recover the count almost perfectly, for two primes as well as for three. So why is one a theorem and the other not? Because on this page you can see what the minor arcs do. A proof has to say what they do without looking. <Link href="/goldbach-conjecture/why-two-is-harder-than-three" className={LINK}>Why Two Is Harder Than Three</Link> measures the difference.
+          With a handful of arcs you recover the count to within about ten percent for two primes, and within one percent for three. More arcs bring the first one closer, slowly. So why is one a theorem and the other not? Because on this page you can see what the minor arcs do. A proof has to say what they do without looking. <Link href="/goldbach-conjecture/why-two-is-harder-than-three" className={LINK}>Why Two Is Harder Than Three</Link> measures the difference.
         </Prose>
       </Part>
 
