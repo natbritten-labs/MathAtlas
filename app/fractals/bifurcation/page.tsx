@@ -1,133 +1,104 @@
-'use client';
-
-import { FractalsPageLayout } from '@/components/Fractals/FractalsPageLayout';
+import React from 'react';
+import { PageHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
-import { BifurcationDiagram } from '@/components/Fractals/Bifurcation/BifurcationDiagram';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Formula, TheoremProof } from '@/components/ProofTechniques/shared/Proof';
+import { FractalsPageLayout } from '@/components/Fractals/FractalsPageLayout';
+import { DemoSection, LessonLink, Prose } from '@/components/Fractals/shared/DemoSection';
 import { CobwebPlot } from '@/components/Fractals/Bifurcation/CobwebPlot';
+import { BifurcationDiagram } from '@/components/Fractals/Bifurcation/BifurcationDiagram';
+import { FeigenbaumZoom } from '@/components/Fractals/Bifurcation/FeigenbaumZoom';
+import { ForcedCycles } from '@/components/Fractals/Bifurcation/ForcedCycles';
 
 export default function BifurcationPage() {
   return (
     <FractalsPageLayout slug="bifurcation">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          The Route to Chaos
-        </h2>
-        <p className="text-foreground/80">
-          One equation, x<sub>n+1</sub> = r·x<sub>n</sub>(1 - x<sub>n</sub>), and one dial,
-          r. Turn the dial up and a steady value splits in two, then four, then eight, until
-          chaos takes over.
+      <PageHeader title="Bifurcation and Chaos" theme="teal">
+        <p>
+          Take a number between 0 and 1, multiply it by one minus itself, multiply by r, repeat. For some r the numbers settle down. For others they alternate, or go round in fours or eights, or never repeat at all. One line of arithmetic holds the whole story.
         </p>
-      </section>
+      </PageHeader>
 
-      {/* Bifurcation Diagram */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          The Bifurcation Diagram
-        </h2>
-        <p className="text-foreground/80 mb-6">
-          Click anywhere to read off the period and Lyapunov exponent at that r. Use the zoom
-          buttons to see the doublings close up and find the period-3 window near r = 3.83.
-        </p>
-        <BifurcationDiagram />
-        <DeepDive title="The Route to Chaos" accentColor="teal">
+      <DemoSection title="Up to the Curve, Across to the Line" try="Go through the five examples, then turn on the second start in the chaotic one." demo={<CobwebPlot />} minHeight={950}>
+        <Formula>x → r x (1 − x)</Formula>
+        <Prose>
+          Read x as the size of an insect population, as a share of the most the land can carry. With few insects the next generation is about r times as large. With many, food runs short. In 1976 the ecologist Robert May asked in the journal Nature for this rule to be taught early,
+          so that people would learn that simple systems do not always behave simply.
+        </Prose>
+        <DeepDive title="What chaos means, and what it does not" accentColor="teal">
           <p>
-            The <strong>logistic map</strong> is perhaps the simplest equation that
-            produces chaos. Starting from a population model, it reveals how order
-            can give way to complete unpredictability through a process called
-            <strong> period doubling</strong>.
+            Chaos is not randomness. Each value fixes the next one completely. It is also not merely “small differences grow”: under x → 2x small differences grow, and nothing interesting happens. Chaos needs the growth <em>and</em> a bounded space, so that orbits are folded back over one another and in time come
+            close to every part of the region they live in.
           </p>
           <p>
-            The equation is deceptively simple: x<sub>n+1</sub> = r·x<sub>n</sub>(1 - x<sub>n</sub>).
-            Starting with any x between 0 and 1, we iterate. What happens depends entirely
-            on the parameter <strong>r</strong>.
-          </p>
-          <p>
-            This diagram shows all stable values of x for each value of r. Watch
-            how a single stable point splits into two, then four, then eight...
-            until chaos erupts.
+            At r = 4 it can be written out. Put x = sin²(πt). Then one step of the map doubles t. In binary, doubling shifts the digits of t one place to the left, so each step brings up the next digit of the starting value. A start known to 20 binary digits tells you
+            about 20 steps and nothing after that.
           </p>
         </DeepDive>
-        <DeepDive title="Period Doubling Cascade" accentColor="teal">
-          <p>
-            <strong>r &lt; 3: Stable Fixed Point.</strong> The system settles to a single value.
-            No matter where you start, you always end up at the same point.
-          </p>
-          <p>
-            <strong>3 &lt; r &lt; 3.45: Period 2.</strong> The system oscillates between two
-            values. It never settles, but it&apos;s still perfectly predictable.
-          </p>
-          <p>
-            <strong>r ≈ 3.54: Period 4, 8, 16...</strong> The period keeps doubling. The gaps
-            between doublings get smaller and smaller, following the Feigenbaum constant.
-          </p>
-          <p>
-            <strong>r &gt; 3.57: Chaos.</strong> After the infinite cascade of period doublings,
-            we enter chaos. The system never repeats - but windows of order still appear!
-          </p>
-        </DeepDive>
-        <DeepDive title="The Feigenbaum Constant" accentColor="teal">
-          <p>
-            Mitchell Feigenbaum discovered something remarkable: the ratio of the
-            gaps between successive period-doubling points approaches a universal
-            constant:
-          </p>
-          <div className="bg-gray-100 dark:bg-gray-900 rounded p-4 font-mono text-center text-xl">
-            δ = 4.669201609...
-          </div>
-          <p>
-            This constant appears in a vast class of systems with period-doubling
-            routes to chaos - not just the logistic map. Every map with a
-            quadratic maximum shares the same δ, no matter its other details.
-          </p>
-        </DeepDive>
-        <DeepDive title="The Lyapunov Exponent" accentColor="teal">
-          <p>
-            How do we measure chaos? The <strong>Lyapunov exponent</strong> (λ)
-            quantifies how fast nearby trajectories diverge:
-          </p>
-          <p>
-            <strong>λ &lt; 0: Stable.</strong> Nearby points converge. Small errors shrink. The
-            system is predictable.
-          </p>
-          <p>
-            <strong>λ &gt; 0: Chaotic.</strong> Nearby points diverge exponentially. Small errors
-            grow. Prediction becomes impossible over time.
-          </p>
-        </DeepDive>
-        <DeepDive title="Windows of Order in Chaos" accentColor="teal">
-          <p>
-            Look carefully at the bifurcation diagram around r = 3.83. You&apos;ll
-            see a window where order suddenly returns - a period-3 cycle appears
-            in the midst of chaos! These &quot;periodic windows&quot; are everywhere,
-            infinitely many of them, creating a fractal structure within the chaos.
-          </p>
-          <p>
-            The period-3 window is special: mathematicians Tien-Yien Li and James
-            Yorke proved that &quot;Period 3 implies chaos&quot; - if a system has a period-3 orbit,
-            it must also have orbits of every other period, and chaotic behavior.
-          </p>
-        </DeepDive>
-      </section>
+      </DemoSection>
 
-      {/* Cobweb Plot */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Cobweb Plot: Visualizing Iteration
-        </h2>
-        <p className="text-foreground/80 mb-6">
-          Set r and a starting point x₀, then press Animate. Each step goes up to the parabola, across to
-          the diagonal, and repeats: watch the web close in on a point, a cycle, or never settle.
-        </p>
-        <CobwebPlot />
-        <DeepDive title="Cobweb Plot: Visualizing Iteration" accentColor="teal">
+      <DemoSection title="Every r at Once" try="Drag across the diagram. Choose the period-3 window, then zoom in on the line." demo={<BifurcationDiagram />} minHeight={1050}>
+        <Prose>
+          For each r, skip the first several hundred steps and plot the values that come after. A single line means a steady state. Where it splits in two, the steady state has started to repel and a cycle of two has taken over. Then come four, eight, and at r ≈ 3.5699 the doublings have run out.
+        </Prose>
+        <Prose>
+          The lower strip shows the <strong>Lyapunov exponent</strong>, the average of the logarithm of the map’s slope along the orbit. Positive means that nearby orbits part. Beyond 3.57 it is mostly positive, but calm windows cut in everywhere.
+        </Prose>
+        <DeepDive title="How much of the diagram is chaotic?" accentColor="teal">
           <p>
-            The cobweb plot shows exactly how iteration works. Starting at x₀ on
-            the x-axis, go up to the parabola (apply f), then across to the
-            diagonal (copy the y-value to x), and repeat.
+            Two theorems pull in opposite directions. Between any two values of r there is a calm one, with an attracting cycle. Jacek Graczyk and Grzegorz Świątek, and independently Mikhail Lyubich, proved that in 1997. Yet if you pick r at random, the chance of hitting a chaotic value is above zero. Michael
+            Jakobson proved that in 1981. So “chaotic” r form a set with length but without any interval in it.
           </p>
         </DeepDive>
-      </section>
+      </DemoSection>
+
+      <DemoSection title="The Same Number Everywhere" try="Magnify step by step. Then change the formula." demo={<FeigenbaumZoom />} minHeight={950}>
+        <Prose>
+          The splits come faster and faster. In 1975 Mitchell Feigenbaum, working with a pocket calculator, noticed that each gap is about 4.669 times the next. Then he tried another map and found the same number. The table repeats his measurement, using the value of r in each stretch where the cycle
+          attracts most strongly.
+        </Prose>
+        <Prose>
+          It holds for every smooth map with a single rounded hump, and he explained why: doubling and rescaling the map brings it closer each time to one universal shape. Oscar Lanford proved the existence of that shape in 1982 with the help of a computer. The number also turns up in the laboratory. Liquid
+          metal and helium, heated from below, start to swirl in the same doubling pattern.
+        </Prose>
+      </DemoSection>
+
+      <DemoSection title="Period Three Implies Everything" try="Raise r slowly and watch the lengths light up from the end of the row." demo={<ForcedCycles />} minHeight={900}>
+        <TheoremProof
+          kind="Theorem"
+          name="Li and Yorke, 1975"
+          statement="If a continuous map of an interval has a cycle of length 3, it has a cycle of every length."
+        >
+          <p>
+            Let the cycle be a &lt; b &lt; c with a → b → c → a. (The other order is the mirror image.) Call I = [a, b] and J = [b, c]. The ends of I go to b and c, so by continuity the image of I covers J. The ends of J go to c and a, so the image of J covers both I and J.
+          </p>
+          <p>
+            <em>Length 1.</em> J covers itself, so its map crosses the diagonal there: a fixed point. <em>Length n, for n = 2 or n above 3.</em> Follow the itinerary I → J → J → … → J → I with n steps. Each interval covers the next, so inside I there is a smaller interval K whose
+            points follow the itinerary and whose image after n steps is all of I. That image contains K, so some x in K has x → … → x after n steps.
+          </p>
+          <p>
+            This x visits I once and J at the other n − 1 steps, so it cannot have come back sooner, unless it sits on the shared end b. But b has length 3 and goes I, J, then a, which lies outside J, so it does not follow the itinerary.
+          </p>
+        </TheoremProof>
+        <Prose>
+          Oleksandr Sharkovskii had proved more in 1964, in a paper in Russian that few people in the West had read. He put all whole numbers in one order: 3, 5, 7, and on through the odd numbers, then twice the odd numbers, then four times them, and so on, ending with 8, 4, 2, 1. If a length is
+          present, every length after it is present.
+        </Prose>
+        <Prose>The title of Li and Yorke’s paper, “Period three implies chaos”, gave the subject its name.</Prose>
+      </DemoSection>
+
+      <SummaryCard title="Key Takeaways" theme="teal">
+        <ul className="space-y-2 text-sm">
+          <li>The logistic map goes from a steady state through repeated doublings to chaos as r grows.</li>
+          <li>Chaos is exact and unpredictable at once: small errors grow at a steady rate inside a bounded space.</li>
+          <li>The gaps between doublings shrink by 4.669…, the same number for every map with one smooth hump.</li>
+          <li>A cycle of three forces cycles of every other length, most of them invisible because they repel.</li>
+        </ul>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also: <LessonLink slug="inside-the-mandelbrot-set">Inside the Mandelbrot Set</LessonLink> for the same diagram under a different picture, <ModuleLink href="/cycles-and-chaos/chaotic-markets">Chaotic Markets</ModuleLink> for doubling in a price model, and{' '}
+          <LessonLink slug="lorenz">The Lorenz Attractor</LessonLink> for chaos in continuous time.
+        </p>
+      </SummaryCard>
     </FractalsPageLayout>
   );
 }
