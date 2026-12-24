@@ -3,6 +3,7 @@
  * new bit produces two output bits, the parities picked out by two generator masks. The newest bit is
  * the mask's most significant.
  */
+import { fromDb, qFunction } from './channel';
 import { parity } from './linear';
 
 export interface ConvCode {
@@ -92,3 +93,41 @@ export function viterbi(code: ConvCode, values: readonly number[]): number[] {
 }
 
 export const hardValues = (values: readonly number[]): number[] => values.map((v) => (v < 0 ? -1 : 1));
+
+/**
+ * Detours from the all-zero path, by weight: how many message bits, summed over all detours of weight d
+ * that leave state 0 and first return to it, are ones.
+ */
+export function detourBits(code: ConvCode, most: number): number[] {
+  const states = 1 << (code.K - 1);
+  const total = new Array<number>(most + 1).fill(0);
+  // paths[s][d] = [number of detours now at s with weight d, their message ones]
+  let paths = Array.from({ length: states }, () => Array.from({ length: most + 1 }, () => [0, 0]));
+  const first = transition(code, 0, 1);
+  paths[first.next][first.out[0] + first.out[1]] = [1, 1];
+  for (let alive = true; alive;) {
+    alive = false;
+    const next = Array.from({ length: states }, () => Array.from({ length: most + 1 }, () => [0, 0]));
+    paths.forEach((row, s) => row.forEach(([n, ones], d) => {
+      if (n === 0) return;
+      for (const bit of [0, 1]) {
+        const { out, next: to } = transition(code, s, bit);
+        const w = d + out[0] + out[1];
+        if (w > most) continue;
+        if (to === 0) total[w] += ones;
+        else {
+          next[to][w][0] += n;
+          next[to][w][1] += ones + bit * n;
+          alive = true;
+        }
+      }
+    }));
+    paths = next;
+  }
+  return total;
+}
+
+/** Union bound on the bit error rate with soft decisions on the Gaussian channel: close to the truth once errors are rare. */
+export function convBound(bits: readonly number[], ebN0Db: number): number {
+  return bits.reduce((sum, b, d) => (b ? sum + b * qFunction(Math.sqrt(d * fromDb(ebN0Db))) : sum), 0);
+}

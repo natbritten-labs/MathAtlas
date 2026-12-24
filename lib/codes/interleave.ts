@@ -160,3 +160,30 @@ export function chordUnderHole(r: number, holeCentre: number, holeRadius: number
   const cos = (r * r + holeCentre * holeCentre - holeRadius * holeRadius) / (2 * r * holeCentre);
   return 2 * r * Math.acos(Math.max(-1, Math.min(1, cos)));
 }
+
+/** Room left around a scratch when only its neighbourhood is decoded. */
+const MARGIN = SPAN + 4;
+
+/**
+ * What a scratch of `length` disc frames does to the samples around it, found by encoding, spoiling and
+ * decoding real audio.
+ */
+export function playThroughScratch(samples: readonly number[], from: number, length: number, rng: Rng): Playback & { flagged: number } {
+  const disc = circEncode(samplesToFrames(samples));
+  const result = circDecode(scratchDisc(disc, from, length, rng));
+  return { ...framesToSamples(result, samples.length), flagged: result.flagged };
+}
+
+/** For a single burst of `length` frames: the state of every sample whose bytes it could reach, starting `lead` samples before the burst. */
+export function burstFate(length: number, rng: Rng): { lead: number; state: Playback['state'] } {
+  const lead = 6 * MARGIN;
+  const total = 6 * (2 * MARGIN + length);
+  const quiet = Array.from({ length: total }, (_, i) => ((i * 37) % 2001) - 1000);
+  return { lead, state: playThroughScratch(quiet, MARGIN, length, rng).state };
+}
+
+/** Radius (mm) of the recorded band on a compact disc. */
+export const BAND = { inner: 25, outer: 58 } as const;
+
+/** Disc frames in one turn at radius r (mm). */
+export const framesPerTurn = (r: number): number => (2 * Math.PI * r) / MM_PER_FRAME;
