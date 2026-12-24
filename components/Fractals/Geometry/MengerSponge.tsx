@@ -3,7 +3,7 @@
 import React, { useCallback, useState } from 'react';
 import * as THREE from 'three';
 import { DemoControls, DemoFrame, DemoStat, LabeledSlider, ToggleButton } from '@/components/shared/DemoControls';
-import { Scene3D } from '@/components/ComplexAnalysis/shared/Scene3D';
+import { SpaceScene } from '../shared/SpaceScene';
 import { CanvasBox, DemoCallout, INK, count, pixels, rgb, useCanvas } from '../shared/kit';
 
 type Cell = readonly [number, number, number];
@@ -81,7 +81,7 @@ export function MengerSponge() {
   return (
     <DemoFrame>
       <CanvasBox className={cut ? 'grid md:grid-cols-2' : ''}>
-        <Scene3D build={build} contentKey={`${rounds}-${cut}-${at}`} height={380} distance={7.8} label={`Menger sponge after ${rounds} rounds`} />
+        <SpaceScene build={build} contentKey={`${rounds}-${cut}-${at}`} height={380} distance={7.8} label={`Menger sponge after ${rounds} rounds`} />
         {cut && <canvas ref={slice} className="block h-80 w-full md:h-[380px]" role="img" aria-label="The cut face of the sponge" />}
       </CanvasBox>
       <DemoControls>

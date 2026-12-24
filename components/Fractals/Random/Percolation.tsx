@@ -71,7 +71,7 @@ export function Percolation() {
         </div>
         <DemoCallout>
           {Math.abs(p - own) < 0.004
-            ? 'One more open cell and the water is through. The cluster that carries it is full of holes of every size, and most of it is dead ends.'
+            ? `${spans ? 'The water has only just got through.' : 'A few more open cells and the water is through.'} The cluster that carries it is full of holes of every size, and most of it is dead ends.`
             : spans
               ? p < 0.65
                 ? 'Water gets through. The connecting cluster is still ragged. A few percent more and it covers nearly everything.'

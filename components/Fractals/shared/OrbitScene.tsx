@@ -2,7 +2,7 @@
 
 import React, { useMemo, useRef, type RefObject } from 'react';
 import * as THREE from 'three';
-import { Scene3D } from '@/components/ComplexAnalysis/shared/Scene3D';
+import { SpaceScene } from './SpaceScene';
 
 export interface Orbit {
   /** x, y, z in turn. */
@@ -57,5 +57,5 @@ export function OrbitScene({ orbits, id, shown, label, height = 400 }: { orbits:
     line.geometry.setDrawRange(0, n);
     if (at.count) heads.current[k].position.set(at.getX(n - 1), at.getY(n - 1), at.getZ(n - 1));
   });
-  return <Scene3D build={build} contentKey={id} onFrame={onFrame} height={height} distance={6.4} label={label} />;
+  return <SpaceScene build={build} contentKey={id} onFrame={onFrame} height={height} distance={6.4} label={label} />;
 }

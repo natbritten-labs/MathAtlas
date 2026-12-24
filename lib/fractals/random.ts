@@ -44,27 +44,42 @@ export function meanSquareMoves(path: Float64Array, lags: readonly number[]): nu
  * A square landscape of side 2ᵏ + 1 by the diamond–square method (Fournier, Fussell and Carpenter
  * 1982): midpoints are set to the average of their neighbours plus a random shift, whose size falls by
  * 2⁻ᴴ at each halving. The same seed gives the same mountains at every roughness.
+ *
+ * The sizes are those of fractional Brownian motion, where the mean square of the difference between
+ * two heights is (distance)²ᴴ. The error made by guessing a height there from the average of its
+ * neighbours fixes how large a shift must be beside the first tilt of the ground. With shifts that
+ * are too large for the corners the ground comes out rougher than H says. Towards H = 1 the shifts
+ * vanish and a tilted plane is left.
  */
 export function landscape(k: number, H: number, seed: number): { side: number; heights: Float64Array } {
   const side = 2 ** k + 1;
   const z = new Float64Array(side * side);
   const rand = makeRandom(seed);
   const at = (i: number, j: number) => z[j * side + i];
-  for (const [i, j] of [[0, 0], [side - 1, 0], [0, side - 1], [side - 1, side - 1]]) z[j * side + i] = 0.5 * gaussian(rand);
-  let size = 1;
+  const root = (v: number) => Math.sqrt(Math.max(0, v));
+  // Mean squares across a unit square: 1 along a side and 2ᴴ along a diagonal.
+  const diagonal = 2 ** H;
+  const [tiltX, tiltY, twist] = [root(diagonal / 2) * gaussian(rand), root(diagonal / 2) * gaussian(rand), root(1 - diagonal / 2) * gaussian(rand)];
+  for (const i of [0, 1]) for (const j of [0, 1]) {
+    const [u, v] = [2 * i - 1, 2 * j - 1];
+    z[(j * side + i) * (side - 1)] = (u * tiltX + v * tiltY + u * v * twist) / 2;
+  }
+  const middle = root(1 / diagonal - 1 / 4 - diagonal / 8);
+  const edge = root(1 - diagonal ** 2 / 4);
   for (let step = side - 1; step > 1; step /= 2) {
     const half = step / 2;
-    size *= 2 ** (-H / 2);
-    for (let j = half; j < side; j += step) for (let i = half; i < side; i += step) z[j * side + i] = (at(i - half, j - half) + at(i + half, j - half) + at(i - half, j + half) + at(i + half, j + half)) / 4 + size * gaussian(rand);
-    size *= 2 ** (-H / 2);
+    const square = middle * (step / (side - 1)) ** H;
+    for (let j = half; j < side; j += step) for (let i = half; i < side; i += step) z[j * side + i] = (at(i - half, j - half) + at(i + half, j - half) + at(i - half, j + half) + at(i + half, j + half)) / 4 + square * gaussian(rand);
+    // The midpoints left over have four neighbours in a square turned by 45°, its side shorter by √2.
+    const diamond = square / Math.SQRT2 ** H;
+    const rim = edge * (half / (side - 1)) ** H;
     for (let j = 0; j < side; j += half) {
       for (let i = (j / half) % 2 ? 0 : half; i < side; i += step) {
-        let [s, n] = [0, 0];
-        if (i >= half) [s, n] = [s + at(i - half, j), n + 1];
-        if (i + half < side) [s, n] = [s + at(i + half, j), n + 1];
-        if (j >= half) [s, n] = [s + at(i, j - half), n + 1];
-        if (j + half < side) [s, n] = [s + at(i, j + half), n + 1];
-        z[j * side + i] = s / n + size * gaussian(rand);
+        const shift = gaussian(rand);
+        // On the rim only the two neighbours along it are used: a third, on one side, would flatten the slope.
+        if (i === 0 || i === side - 1) z[j * side + i] = (at(i, j - half) + at(i, j + half)) / 2 + rim * shift;
+        else if (j === 0 || j === side - 1) z[j * side + i] = (at(i - half, j) + at(i + half, j)) / 2 + rim * shift;
+        else z[j * side + i] = (at(i - half, j) + at(i + half, j) + at(i, j - half) + at(i, j + half)) / 4 + diamond * shift;
       }
     }
   }

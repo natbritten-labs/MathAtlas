@@ -23,13 +23,15 @@ describe('Brownian motion', () => {
 });
 
 describe('landscapes', () => {
-  it.each([0.2, 0.5, 0.8])('has height differences growing roughly as distance to the power %s', (H) => {
-    const lags = [1, 2, 4, 8, 16];
-    const mean = [1, 2, 3, 4].map((seed) => {
-      const { side, heights } = landscape(8, H, seed);
-      return slope(lags, heightDifferences(heights, side, lags));
-    }).reduce((a, b) => a + b) / 4;
-    expect(Math.abs(mean - H)).toBeLessThan(0.12);
+  it.each([0.2, 0.5, 0.85])('has height differences growing as distance to the power %s', (H) => {
+    const lags = [2, 4, 8, 16, 32];
+    // Mean squares are averaged over many landscapes before the fit, or a few smooth ones would tip it.
+    const squares = lags.map(() => 0);
+    for (let seed = 1; seed <= 60; seed++) {
+      const { side, heights } = landscape(7, H, seed);
+      heightDifferences(heights, side, lags).forEach((d, i) => (squares[i] += d * d));
+    }
+    expect(Math.abs(slope(lags, squares) / 2 - H)).toBeLessThan(0.06);
   });
   it('is finite at every setting', () => {
     for (const H of [0, 0.5, 1]) expect(landscape(5, H, 9).heights.every(Number.isFinite)).toBe(true);
