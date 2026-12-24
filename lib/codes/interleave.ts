@@ -21,23 +21,31 @@ export function burstLoad(rows: number, cols: number, on: boolean, from: number,
  * stereo samples of two 16-bit channels). The outer code C2 adds 4 bytes, making 28; byte i of the 28 is
  * then delayed by 4i frames; the inner code C1 adds 4 more, making the 32 that go on the disc.
  *
- * Reading runs backwards. C1 repairs up to two wrong bytes in a frame, and flags the whole frame when it
- * cannot. After the delays are undone, those flags are scattered over 109 frames, where C2 treats them
+ * Reading runs backwards. C1 repairs up to two wrong bytes in a frame. It flags the whole frame when it
+ * cannot, and also when it needed two repairs: about 1 random frame in 130 lies within two bytes of some
+ * codeword, so such a repair is not to be trusted. After the delays are undone, those flags are scattered over 109 frames, where C2 treats them
  * as erasures and can fill in up to four per frame.
  *
- * Simplifications, none of which changes what is tested here: the real standard puts C2's checks in
- * the middle of the frame, inverts the parity bytes, delays alternate bytes by one more frame, and
- * reorders samples so that lost ones have good neighbours. We keep the last of these in effect by
- * placing even-numbered and odd-numbered samples in separate halves, two frames apart, as the disc does.
+ * As on a real disc, C2's checks sit in the middle of the 28 bytes, even-numbered samples before them and
+ * odd-numbered ones after, with the even ones delayed two frames more. That keeps neighbouring samples
+ * far apart on the track, so a lost one usually has good neighbours. Left out, because they change nothing
+ * tested here: the standard inverts the parity bytes and delays alternate bytes by one more frame.
  */
 export const FRAME = 24;
 export const DELAY = 4;
 /** Frames between the first and last byte of one C2 codeword on the disc. */
 export const SPAN = 27 * DELAY;
 
+/** Track place i holds byte PLACE[i] of the C2 codeword (24 data bytes, then 4 checks). */
+const PLACE = Array.from({ length: 28 }, (_, i) => (i < 12 ? i : i < 16 ? i + 12 : i - 4));
+
 export function circEncode(frames: readonly (readonly number[])[]): number[][] {
-  const c2 = frames.map((f) => rsEncode(GF256, f, 4));
-  const zero = rsEncode(GF256, new Array<number>(FRAME).fill(0), 4);
+  const outer = (f: readonly number[]) => {
+    const word = rsEncode(GF256, f, 4);
+    return PLACE.map((j) => word[j]);
+  };
+  const c2 = frames.map(outer);
+  const zero = outer(new Array<number>(FRAME).fill(0));
   return Array.from({ length: frames.length + SPAN }, (_, t) => {
     const row = Array.from({ length: 28 }, (_, i) => (c2[t - DELAY * i] ?? zero)[i]);
     return rsEncode(GF256, row, 4);
@@ -48,21 +56,25 @@ export interface CircResult {
   frames: number[][];
   /** Bytes still marked unreliable after both decoders, by frame. */
   lost: boolean[][];
-  /** Disc frames C1 gave up on. */
+  /** Disc frames C1 marked as suspect. */
   flagged: number;
 }
 
 export function circDecode(disc: readonly (readonly number[])[]): CircResult {
   const inner = disc.map((row) => {
     const r = rsDecode(GF256, row, 4);
-    return { bytes: r.word.slice(0, 28), bad: !r.ok };
+    return { bytes: r.word.slice(0, 28), bad: !r.ok || r.changed.length > 1 };
   });
   const count = disc.length - SPAN;
   const frames: number[][] = [];
   const lost: boolean[][] = [];
   for (let t = 0; t < count; t++) {
-    const word = Array.from({ length: 28 }, (_, i) => inner[t + DELAY * i].bytes[i]);
-    const flags = Array.from({ length: 28 }, (_, i) => inner[t + DELAY * i].bad);
+    const word = new Array<number>(28).fill(0);
+    const flags = new Array<boolean>(28).fill(false);
+    PLACE.forEach((j, i) => {
+      word[j] = inner[t + DELAY * i].bytes[i];
+      flags[j] = inner[t + DELAY * i].bad;
+    });
     const erased = flags.flatMap((f, i) => (f ? [i] : []));
     const r = rsDecode(GF256, word, 4, erased);
     frames.push((r.ok ? r.word : word).slice(0, FRAME));
@@ -83,32 +95,29 @@ export function scratchDisc(disc: readonly (readonly number[])[], from: number, 
 export const MM_PER_FRAME = 1300 / 7350;
 export const BITS_PER_FRAME = 8 * FRAME;
 
-/**
- * One channel of samples in and out of frames. Sample s of frame t is stored two frames later when s is
- * odd, so that a short loss takes out alternate samples and the gaps can be bridged from both sides.
- */
-const ODD_LAG = 2;
+/** Extra delay, in frames, of the even-numbered samples. */
+const EVEN_LAG = 2;
 
 /** Pack 16-bit samples (six per frame per channel; both channels carry the same tone here) into frames. */
 export function samplesToFrames(samples: readonly number[]): number[][] {
-  const count = Math.ceil(samples.length / 6) + ODD_LAG;
+  const count = Math.ceil(samples.length / 6) + EVEN_LAG;
   const frames = Array.from({ length: count }, () => new Array<number>(FRAME).fill(0));
   samples.forEach((v, i) => {
     const { frame, at } = slot(i);
     const u = v & 0xffff;
     for (const channel of [0, 1]) {
-      frames[frame][at + 2 * channel] = u >> 8;
-      frames[frame][at + 2 * channel + 1] = u & 255;
+      frames[frame][at + 6 * channel] = u >> 8;
+      frames[frame][at + 6 * channel + 1] = u & 255;
     }
   });
   return frames;
 }
 
-/** Even samples fill the first half of a frame, odd ones the second half of a later frame. */
+/** Even samples fill the first half of a later frame, odd ones the second half of their own. */
 function slot(i: number): { frame: number; at: number } {
   const s = i % 6;
   const odd = s % 2;
-  return { frame: Math.floor(i / 6) + (odd ? ODD_LAG : 0), at: 4 * (odd ? 3 + (s - 1) / 2 : s / 2) };
+  return { frame: Math.floor(i / 6) + (odd ? 0 : EVEN_LAG), at: odd ? 12 + (s - 1) : s };
 }
 
 export interface Playback {
