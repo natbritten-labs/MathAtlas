@@ -43,7 +43,12 @@ export default function AboutPage() {
           </p>
         </div>
       </div>
-      <FeedbackLinks className="pb-32 pt-16 sm:pb-20" />
+      <p className="pt-16 text-center text-xs text-muted-foreground">
+        <Link href="/great-problems" className="inline-block py-3 underline-offset-4 hover:text-foreground hover:underline">
+          Great Problems: what is solved and what is open
+        </Link>
+      </p>
+      <FeedbackLinks className="pb-32 pt-2 sm:pb-20" />
     </main>
   );
 }

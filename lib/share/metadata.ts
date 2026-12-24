@@ -50,6 +50,20 @@ export function pageShareMetadata(page: { title: string; description: string; pa
   return shareFields({ ...page, image: shareImagePath() });
 }
 
+/** The status page of famous problems, which has its own preview card. */
+export const GREAT_PROBLEMS_PAGE = {
+  id: 'great-problems',
+  path: '/great-problems',
+  title: 'Which famous math problems have been solved?',
+  description:
+    'The Riemann hypothesis, P versus NP, Goldbach, abc and other famous problems: what is proved, what is claimed and what is still open, with dates and sources.',
+} as const;
+
+export function greatProblemsShareMetadata() {
+  const { id, path, title, description } = GREAT_PROBLEMS_PAGE;
+  return shareFields({ title, description, path, image: `${shareImagePath()}/${id}` });
+}
+
 /** Everything a sister atlas's homepage needs: Physics, Computer Science or Economics. */
 export function atlasMetadata(id: Exclude<AtlasId, 'math'>): Metadata {
   const atlas = getAtlas(id);
