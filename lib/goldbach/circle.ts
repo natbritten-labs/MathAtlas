@@ -13,7 +13,7 @@ import { factorNumber, primesUpTo } from '@/lib/abc/factor';
 import { singularSeries } from './series';
 import { nextPowerOfTwo } from './partitions';
 
-export const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
+const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
 
 export interface Circle {
   N: number;
@@ -172,4 +172,37 @@ export function peakHeight(q: number): number {
     mu = e > 1 ? 0 : -mu;
   }
   return mu / Math.round(phi);
+}
+
+export interface AverageReport {
+  N: number;
+  /** Even numbers in (N/2, N]. */
+  numbers: number;
+  /** At most this many of them can be exceptions, from the true average squared error. */
+  actual: number;
+  /** The same from size alone: the average squared error is at most sup² · minorEnergy. */
+  provable: number;
+}
+
+/**
+ * The averaging argument for “almost all”. An exception n has a minor-arc error at least as large as
+ * its major-arc part. The sum of all squared errors is at most sup² · minorEnergy, so only so many
+ * numbers can have a large one.
+ */
+export function averageErrors(N: number, Q: number, width = 6): AverageReport {
+  const c = primeCircle(N);
+  const mask = majorMask(c, Q, width);
+  const all = arcCounts(c, 2);
+  const major = arcCounts(c, 2, mask);
+  const { sup, minorEnergy } = minorReport(c, mask);
+  let squares = 0;
+  let least = Infinity;
+  let numbers = 0;
+  for (let n = N; n > N / 2; n -= 2) {
+    squares += (all[n] - major[n]) ** 2;
+    least = Math.min(least, major[n]);
+    numbers++;
+  }
+  const safe = Math.max(1e-9, least);
+  return { N, numbers, actual: Math.min(numbers, squares / safe ** 2), provable: Math.min(numbers, (sup * sup * minorEnergy) / safe ** 2) };
 }

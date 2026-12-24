@@ -1,7 +1,7 @@
 /**
  * Goldbach's question asked elsewhere: Lemoine's n = p + 2q, Gaussian integers, and polynomials.
  */
-import { factorNumber, isProbablePrime, primesUpTo } from '@/lib/abc/factor';
+import { factorNumber, primesUpTo } from '@/lib/abc/factor';
 import { createPolySieve, digits, runPolySieveFor } from '@/lib/twin-primes/function-field';
 import { TWIN_PRIME_CONSTANT } from './series';
 
@@ -168,5 +168,3 @@ export function polynomialText(coefficients: readonly number[], x = 'x'): string
   }
   return parts.join('') || '0';
 }
-
-export { isProbablePrime };

@@ -65,7 +65,11 @@ export function parityRows(list: readonly Partner[], ds: readonly number[]): Par
   return ds.map((d) => {
     let even = 0;
     let odd = 0;
-    for (const { m, omega } of list) if (m % d === 0) omega % 2 ? odd++ : even++;
+    for (const { m, omega } of list) {
+      if (m % d) continue;
+      if (omega % 2) odd++;
+      else even++;
+    }
     return { d, even, odd };
   });
 }

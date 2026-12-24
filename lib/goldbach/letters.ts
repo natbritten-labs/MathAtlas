@@ -6,8 +6,6 @@
  */
 import { primeTable } from './partitions';
 
-export type Version = 'text' | 'margin' | 'euler' | 'modern-two' | 'modern-three';
-
 /** The fewest primes (with 1 allowed or not) adding to each n ≤ N; 0 if impossible. Index 0 is 0. */
 export function fewestPrimes(N: number, one: boolean): Uint8Array {
   const table = primeTable(N);

@@ -54,10 +54,3 @@ export const LEMOINE_RECORDS: readonly RecordRow[] = [
 
 /** Every even number from 4 to this one has been checked. */
 export const CHECKED_EVEN = '4000000000000000000';
-
-/** How far exhaustive checks had reached, as log₁₀ of the bound. Sources: the 2014 paper above, section 1, and its references. */
-export const CHECKS: readonly { year: number; who: string; log10: number }[] = [
-  { year: 1938, who: 'Pipping, by hand', log10: 5 },
-  { year: 2001, who: 'Richstein', log10: Math.log10(4e14) },
-  { year: 2012, who: 'Oliveira e Silva, Herzog and Pardi', log10: Math.log10(4e18) },
-];

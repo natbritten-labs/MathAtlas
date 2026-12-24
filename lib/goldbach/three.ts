@@ -1,5 +1,5 @@
 /** Sums of three primes, and how a finite check for even numbers settles odd ones. */
-import { isProbablePrime, primesUpTo } from '@/lib/abc/factor';
+import { primesUpTo } from '@/lib/abc/factor';
 import { fftInPlace } from '@/lib/fourier/fft';
 import { nextPowerOfTwo, primeTable } from './partitions';
 
@@ -45,12 +45,6 @@ export function primeLadder(checked: number, limit: number, primes = primesUpTo(
     rungs.push({ prime: best, reach: best + checked });
   }
   return { rungs, stuck: 0 };
-}
-
-/** n = p + q + r for a large odd n: subtract a small prime, then split what is left. */
-export function largestPrimeBelow(n: bigint): bigint {
-  for (let m = n; m > BigInt(1); m -= BigInt(1)) if (isProbablePrime(m)) return m;
-  return BigInt(0);
 }
 
 export interface Threshold {

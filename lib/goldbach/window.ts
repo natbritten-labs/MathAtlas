@@ -107,3 +107,18 @@ export function splitWindow(start: bigint, count: number): Split[] {
     return splitLarge(n);
   });
 }
+
+/** A shortest sum of primes for a whole number n ≥ 2, or null if the search gave up. One, two or three primes have always been enough. */
+export function shortestSum(n: bigint): bigint[] | null {
+  if (n < TWO) return null;
+  if (isProbablePrime(n)) return [n];
+  if (n % TWO === ZERO) {
+    const { p } = splitLarge(n);
+    return p ? [BigInt(p), n - BigInt(p)] : null;
+  }
+  // An odd number is a sum of two primes only if one of them is 2.
+  if (isProbablePrime(n - TWO)) return [TWO, n - TWO];
+  const rest = n - BigInt(3);
+  const { p } = splitLarge(rest);
+  return p ? [BigInt(3), BigInt(p), rest - BigInt(p)] : null;
+}

@@ -104,3 +104,43 @@ export function partRecords(N: number): PartRecord[] {
   }
   return out;
 }
+
+export interface WindowCheck {
+  /** Even numbers checked, all of them split. */
+  checked: number;
+  /** The largest smallest-prime needed. */
+  hardest: PartRecord;
+  /** Numbers no prime below the cap could split; none has ever been found. */
+  missed: number;
+}
+
+/** Split every even number from `start` on, `count` of them, with one sieve over the window. For start ≤ 10¹³. */
+export function checkWindow(start: number, count: number): WindowCheck {
+  const reach = Math.min(start - 2, 10_000);
+  const first = start - reach;
+  const size = reach + 2 * count;
+  const open = new Uint8Array(size).fill(1);
+  const last = first + size - 1;
+  for (const q of primesIn(primeTable(Math.floor(Math.sqrt(last))))) {
+    for (let m = Math.max(q * q, Math.ceil(first / q) * q); m <= last; m += q) open[m - first] = 0;
+  }
+  const primes = primesIn(primeTable(reach));
+  const hardest = { n: start, p: 0 };
+  let missed = 0;
+  for (let k = 0; k < count; k++) {
+    const at = reach + 2 * k;
+    let found = 0;
+    for (const p of primes) {
+      if (open[at - p]) {
+        found = p;
+        break;
+      }
+    }
+    if (!found) missed++;
+    if (found > hardest.p) {
+      hardest.n = start + 2 * k;
+      hardest.p = found;
+    }
+  }
+  return { checked: count, hardest, missed };
+}
