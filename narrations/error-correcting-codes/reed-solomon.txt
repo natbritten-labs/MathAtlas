@@ -1,0 +1,9 @@
+Two points fix a straight line, and three points fix a parabola. Suppose your message is a curve. If you send more points than are needed to draw it, the extra ones can expose a liar. In 1960 Irving Reed and Gustave Solomon published a code built on that thought. It went on to protect compact discs, spacecraft, digital television and QR codes.
+
+In the first demo a message of three numbers is sent as seven points on a parabola. Drag some of the points away. Moved ones turn red, and the decoder looks for the curve that most points agree on, in green. Move one or two and the truth still wins. Then move three, and place them so that they agree with each other. Now the wrong curve can win the vote.
+
+The second demo uses real text. Each letter is a byte, and the arithmetic is that of a finite field, so nothing is ever rounded. Add check bytes, in amber, and attack. A wrong byte, in red, costs two check bytes: one to find it and one to fix it. An erased byte, in violet, costs only one, because you already know where it is.
+
+Nobody tries every curve in practice. The third demo opens the decoder. It runs a few tests, which would all give zero for an undamaged word. From the results it finds the shortest rule that explains them, and the rule points to the damaged places. Elwyn Berlekamp found this method, and James Massey explained it.
+
+The last demo goes past the limit. Give the decoder more errors than it can bear, thousands of times over. Usually it gives up, and says so. But now and then it is fooled, in orange: it finds a different codeword nearby and hands it over with full confidence. With more check bytes this becomes extremely rare. It is never impossible. Any decoder that tells you it cannot be wrong is leaving something out.

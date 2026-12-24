@@ -66,6 +66,15 @@ const PRONUNCIATIONS = [
   ['\\bChung Ki Hong\\b', 'chung kee HONG'],
   ['\\bZhe-Yu Ou\\b', 'juh-yoo OH'],
   ['\\bMandel\\b', 'man-DELL'],
+  // Error-Correcting Codes names (checked against every narration: none of these patterns occurs in another module)
+  ['\\bGallager\\b', 'GAL-uh-ger'],
+  ['\\bErdal Arıkan\\b', 'air-DAHL ah-ruh-KAHN'],
+  ['\\bViterbi\\b', 'vih-TUR-bee'],
+  ['\\bLuhn\\b', 'loon'],
+  ['\\bLuby\\b', 'LOO-bee'],
+  ['\\bMasahiro Hara\\b', 'mah-sah-HEE-roh HAH-rah'],
+  ['\\bDENSO\\b', 'DEN-soh'],
+  ['\\bAscraeus Mons\\b', 'as-KREE-us MONZ'],
   // Complex Analysis names (checked against every narration: none of these patterns occurs in another module)
   ['\\bRouché\\b', 'roo-SHAY'],
   ['\\bCasorati\\b', 'kah-zoh-RAH-tee'],

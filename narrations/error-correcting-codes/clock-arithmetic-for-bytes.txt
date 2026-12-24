@@ -1,0 +1,11 @@
+Powerful codes need to solve equations, and that needs division. Decimals would do, but decimals round, and a computer stores bytes. There are two hundred and fifty-six values and nothing between them. Is there a way to add, subtract, multiply and divide bytes so that the answer is always a byte, and always exact?
+
+The obvious idea is a clock. In the first demo, choose how many hours it has and pick a row of its multiplication table. A green square is a product of one, which means that two numbers undo each other. A red square is the trouble: two numbers that are not zero, but whose product is. When the number of hours is prime, division always works. When it is eight or sixteen, or two hundred and fifty-six, half of the numbers cannot be divided by.
+
+So keep the numbers and give multiplication a new meaning. Switch the demo to the new rule, and the red squares disappear.
+
+The second demo shows where the rule comes from. Read a binary number as a polynomial, so that multiplying by x just moves every digit up one place. When a digit falls off the top, a fixed polynomial tells you what to take away. Keep multiplying by x and watch the path in blue. With a good polynomial it visits every number except zero before coming home. With a bad one it goes round a short loop and leaves the rest untouched.
+
+The third demo is a calculator for the field that QR codes use. Put in two bytes and see each line of the working. Adding is just comparing digits. Multiplying makes something too long, in amber, which is then brought back to size.
+
+These numbers no longer measure anything. It makes no sense to ask which of two is larger. But the algebra survives. Two points still fix a line, and equations can be solved the way you learned at school. Évariste Galois had the idea by 1830. He could hardly have guessed what it would be used for.

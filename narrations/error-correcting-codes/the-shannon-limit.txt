@@ -1,0 +1,9 @@
+In 1948, before anyone had a good code, Claude Shannon worked out how good a code could ever be. Every noisy line has a speed limit. Below it, messages can be made as reliable as you like without going any slower. Above it nothing helps. He proved that good codes exist, and gave no usable example. Finding one took forty-five years.
+
+In the first demo each dot is a real code. Its height is the share of the line it leaves for data, and its place along the bottom is how much noise it can bear. The red curve is Shannon's wall. Choose a code and a dashed yellow line shows how far it is from the wall. Ask for more reliability and every dot retreats to a quieter line, but the wall does not move. Longer codes stand closer to it, because over a long word the amount of damage is easier to predict.
+
+How did Shannon know that good codes exist? He did something astonishing. He designed nothing. He filled the codebook with random words and showed that, on average, it works. The second demo does this with thousands of random books. As the words get longer, failures become rarer, as long as you stay on the right side of the wall. So nearly every code is good. The catch is decoding. With no pattern to use, you must compare what arrived with every word in the book, and for useful lengths there are more words than atoms in the universe.
+
+The third demo is a map of half a century of progress in radio. Moving up means going faster, and moving towards the wall means using less energy. Uncoded transmission is far away. The Mariner code, the Voyager codes, and then the discoveries of the nineteen nineties step steadily closer, until only a sliver is left.
+
+The wall also has a foot. However slowly you are willing to talk, each bit must cost some energy. In the units of engineers it is minus one point five nine decibels, and no invention will ever get below it.

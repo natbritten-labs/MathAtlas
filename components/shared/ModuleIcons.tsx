@@ -2778,6 +2778,18 @@ export function FermatIcon({ className = '', size = 32 }: IconProps) {
   );
 }
 
+/** Error-Correcting Codes: a grid of modules with one hit, inside the circle that repairs it. */
+export function ErrorCorrectingCodesIcon({ className = '', size = 32 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <path d="M4 4h7v7H4z M4 21h7v7H4z M21 4h7v7h-7z" className="stroke-blue-500" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M6.7 6.7h1.6v1.6H6.7z M6.7 23.7h1.6v1.6H6.7z M23.7 6.7h1.6v1.6h-1.6z M14 4h3v3h-3z M14 10h3v3h-3z M4 14h3v3H4z M10 14h3v3h-3z M14 25h3v3h-3z" className="fill-blue-400" />
+      <circle cx="22" cy="22" r="7" className="stroke-emerald-500" strokeWidth="2" />
+      <path d="M18.8 22.2l2.3 2.3 4.2-4.7" className="stroke-emerald-400" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 /** Twin Primes: two purple dots side by side on a number line of grey ticks */
 export function TwinPrimesIcon({ className = '', size = 32 }: IconProps) {
   return (
@@ -3301,6 +3313,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'kakeya-conjecture': KakeyaIcon,
   'collatz-conjecture': CollatzConjectureIcon,
   functions: FunctionsIcon,
+  'error-correcting-codes': ErrorCorrectingCodesIcon,
   'how-computers-work': HowComputersWorkIcon,
   'theory-of-computation': TheoryOfComputationIcon,
   'supply-and-demand': SupplyAndDemandIcon,

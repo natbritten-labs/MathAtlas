@@ -1,0 +1,9 @@
+The codes that finally came close to Shannon's limit have no clever algebra in their decoders. They are built from a great many tiny checks, each too weak to be much use alone. Every check tells its neighbours what it suspects, they adjust their views, and after a few rounds of gossip the message falls into place.
+
+The first demo is small enough to follow. The bits are the edges of a cube, and a message is a closed loop, drawn in thick blue. At each corner an even number of loop edges must meet. Corners that object are red. Each edge carries a number: negative means in the loop, positive means out, and the size is how sure it is. Let them talk for a round. Choose any edge to read what it heard and what each corner told it.
+
+The second demo has twelve hundred bits, each watched by three checks. Red squares are wrong and green ones have been repaired. Damage seven bits in a hundred and they usually all heal. Push it to nine or ten, and they usually do not. The change is sudden, like a cliff. Robert Gallager invented these codes around 1960, but the computers of the day could not run them, and they were forgotten for more than thirty years.
+
+Meanwhile, in 1993, Claude Berrou and his colleagues in France announced turbo codes. The message is encoded twice, the second time shuffled, and two simple decoders take turns. In the third demo, watch the red squares thin out as each one passes on what it has learned. Alone, neither could finish the job.
+
+The last demo is Erdal Arıkan's idea from 2009. Combine two uses of a line so that one becomes better and the other worse, and repeat. The dots drift apart until nearly every one is perfect, in green, or useless, in red. Then send data only on the good ones. A fifth generation phone uses this for its control messages, and Gallager's codes for the data.

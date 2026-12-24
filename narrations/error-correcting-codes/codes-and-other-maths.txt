@@ -1,0 +1,9 @@
+A good code is a set of points spread out as evenly as possible. That turns out to be useful even when nothing is being sent and nothing is damaged.
+
+Here is a game. Seven players each get a blue or a gold hat at random. They see every hat but their own. At a signal each one names their own colour or passes. The team wins if somebody is right and nobody is wrong. If one person guesses and the rest pass, the team wins half of the time. Surely nothing can do better? In the first demo, switch to Hamming's plan, and they win seven times in eight. Every single guess is still right only half of the time. The trick is to pile up the wrong guesses, so that when the team loses, all seven are wrong together.
+
+The second demo has fifteen samples, and one of them is contaminated, in red. Four tests are enough to find it, if you mix the samples cleverly. Each test turns red or stays green, and the four results spell the number of the bad sample in binary. Contaminate two, and the answer is nonsense. Every code has its limit.
+
+If several people in a crowd may be infected, there is a simpler plan. Test a group together, and test its members one by one only if the group is positive. In the third demo, choose the size of the groups, and look for the green dot that marks the best. Robert Dorfman suggested this in 1943, and laboratories used it again in 2020.
+
+The last demo is a small sudoku. The rules allow only two hundred and eighty-eight complete grids, and those are the codewords. Empty cells are erasures, in violet. Erase any three, and the puzzle still has only one answer, because two different grids always differ in at least four cells. Solving a sudoku is decoding. You have been doing it all along.

@@ -1,0 +1,9 @@
+Pilots say alpha and bravo, because the letters A and B sound alike over a bad radio. A code does the same with strings of bits. It uses only a few of the possible words, chosen so that no small accident turns one into another. The number of places where two words differ is called the distance between them.
+
+In the first demo two codewords stand some distance apart, and a damaged word lands somewhere between. You decide how close it must be before you dare to repair it. Green means it was repaired correctly. Red means the receiver refused and asked again. Orange is the bad one: repaired to the wrong word. Move the threshold and you trade refusals for mistakes. A phone call would rather have a guess than silence. A bank would rather be asked again. The same code can serve both.
+
+There is a third case. If you already know where the damage is, a missing disk for example, then that place is erased rather than wrong. A code can fill in about twice as many known gaps as it can find unknown errors.
+
+In the second demo you see every word of a given length. Choose as many as you can, in blue, while keeping them far apart. Green words are still free. It soon becomes hard, and for longer words even a computer's search is hopeless. The way out is to pick words by a rule.
+
+Now draw a ball around each codeword, holding everything it could be repaired from. Could the balls fill the whole space with nothing left over? Such a code is called perfect. The third demo is a map of where the numbers allow it. Repetition codes are there in blue, Hamming's in amber, and a single green square for the code of length twenty-three that Marcel Golay found in 1949. One red square is a tease. The numbers fit perfectly at length ninety, and yet no such code exists. The reason is short enough to follow, and you can find it in the drawer on this page.

@@ -1,0 +1,9 @@
+A code with a trillion words cannot be stored as a list. Happily, it need not be. If adding any two codewords always gives another codeword, then a few rows of bits describe them all. Adding here means comparing bit by bit: the same gives zero, different gives one. Codes like this are called linear, and most codes in daily use are of this kind.
+
+The first demo gives you the rows. Each bit of the message switches one row on or off, and the codeword is the sum of the rows that are on. Your codeword is picked out in yellow. The words with the fewest ones are in red, and they decide everything, because in a linear code the smallest distance between two words equals the weight of the lightest word. So instead of comparing every pair, you weigh each word once. Edit the rows and try to make every word heavy.
+
+How does the receiver find the damage? It runs the checks and writes down which ones fail. The pattern is called the syndrome, as in medicine. In the second demo you damage a word, look at the symptoms, and build up a table of diagnoses. Notice something remarkable. The syndrome does not depend on the message at all, only on the damage. The decoder can diagnose the fault without knowing what was said. For each syndrome it assumes the lightest damage that fits, and you can see how often that guess is right.
+
+Some damage can never be noticed: damage that turns one codeword into another. The third demo counts the codewords of each weight, in blue, and works out exactly how often that happens at your level of noise. In amber are the counts for the checks. In the early nineteen sixties Jessie MacWilliams proved that either set of counts determines the other.
+
+The table of diagnoses doubles with every extra check. For long codes no table will do, and the decoder has to calculate instead.

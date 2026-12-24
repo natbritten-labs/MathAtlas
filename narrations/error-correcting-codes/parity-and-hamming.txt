@@ -1,0 +1,9 @@
+In 1947 Richard Hamming ran his calculations on a relay computer at Bell Labs over the weekend, when nobody was there to look after it. The machine could notice an error, and when it did, it simply dropped the job. After losing a second weekend he asked a question. If the machine can tell that something is wrong, why can it not find the mistake and put it right?
+
+Start with a grid of bits. Add one more bit to each row and column, in amber, so that each holds an even number of ones. Now flip any bit. One row and one column turn odd, and they cross at the culprit, outlined in yellow. Try flipping two, or four in a rectangle, and see how the scheme can be defeated.
+
+That grid is wasteful. Hamming wanted the fewest checks that could still tell every flip apart. The second demo gives you three overlapping circles, each with a check bit, and four message bits to place. Two bits that sit in the same circles turn red, because no one could tell them apart. When every bit lies in a different combination of circles, the circles that fail identify the bit that flipped. Three checks can guard seven bits this way. Four guard fifteen, and ten guard more than a thousand.
+
+There is a lovely way to arrange it. Number the places in binary, and let each check look after one binary digit. When something flips, the checks that fail spell out its address.
+
+The third demo is the version that protects the memory of servers. Sixty-four bits of data get eight checks. Any single flip is repaired, in green. Any two flips are reported. But flip three, and look for orange. The decoder has often flipped an innocent bit and declared that all is well. A code makes a promise, and the promise has an edge. It matters to know where it is.
