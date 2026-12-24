@@ -1662,6 +1662,14 @@ const PRONUNCIATIONS = [
   ['\\bLuo\\b', 'loo-oh'],
   ['\\benstrophy\\b', 'EN-struh-fee'],
 
+  // Goldbach's Conjecture (names found only in its narrations)
+  ['\\bSchnirelmann\\b', 'SHNEER-el-mahn'],
+  ['\\bHelfgott\\b', 'HELF-gott'],
+  ['\\bLemoine\\b', 'luh-MWAHN'],
+  ['\\bChudakov\\b', 'choo-dah-KOFF'],
+  ['\\bEstermann\\b', 'ESS-ter-mahn'],
+  ['\\bvan der Corput\\b', 'vahn der KOR-put'],
+
   // Twin Primes
   ['\\bPolignac\\b', 'poh-lee-NYAK'],
   ['\\bBrun\\b', 'Broon'],

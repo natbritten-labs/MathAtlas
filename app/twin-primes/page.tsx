@@ -78,7 +78,11 @@ export default function TwinPrimesOverview() {
         <ModuleLink href="/cryptography">
           Cryptography
         </ModuleLink>{' '}
-        for the primality tests behind record searches, and{' '}
+        for the primality tests behind record searches,{' '}
+        <ModuleLink href="/goldbach-conjecture">
+          Goldbach’s Conjecture
+        </ModuleLink>{' '}
+        for sums of two primes, where the same barrier stands, and{' '}
         <ModuleLink href="/p-adic-numbers">
           p-adic Numbers
         </ModuleLink>{' '}

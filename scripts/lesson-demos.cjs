@@ -9,6 +9,7 @@ const prose = new Set([
   'Lesson',
   'Knot',
   'Section',
+  'Part',
   'Takeaways',
   'DemoSection',
   'HemisphereDiagram',
