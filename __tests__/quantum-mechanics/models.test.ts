@@ -12,7 +12,7 @@ import { current, currentRatio, heightFor, rowSurface } from '@/lib/quantum-mech
 import { massFromRotation, morseCount, morseLevel, morseOf, morsePotential } from '@/lib/quantum-mechanics/morse';
 import { beamSplitter, chanceClose, fermiEnergy, fillLevels, freePacket, pairDensity, pulseOverlap } from '@/lib/quantum-mechanics/pairs';
 import { chiSquare, cumulative, draw, gaussian, makeRandom } from '@/lib/quantum-mechanics/random';
-import { beamSpeed, chain, deflection, direction, drawSpeed, overlap, pointing, SILVER_1922, turnAboutZ } from '@/lib/quantum-mechanics/spin';
+import { beamSpeed, chain, deflection, direction, drawSpeed, fieldForTurn, overlap, pointing, sameDirectionShare, SILVER_1922, turnAboutZ } from '@/lib/quantum-mechanics/spin';
 import { BOHR, DALTON, deBroglie, H2M, HARTREE } from '@/lib/quantum-mechanics/units';
 import { ZENO_1990, zenoChance, zenoSteps } from '@/lib/quantum-mechanics/zeno';
 
@@ -95,6 +95,12 @@ describe('quantum dots', () => {
 });
 
 describe('spin', () => {
+  it('cancels after one full turn and returns after two', () => {
+    for (const a of [0, 0.7, Math.PI, 2 * Math.PI, 5, 4 * Math.PI]) expect(sameDirectionShare(a)).toBeCloseTo((1 + Math.cos(a / 2)) / 2, 12);
+    // At 0.18 nm a neutron flies at 2,198 m/s and turns at 1.83 × 10⁸ radians a second in each tesla.
+    expect(fieldForTurn(2 * Math.PI, 0.18)).toBeCloseTo((2 * Math.PI * 2197.8) / 1.832472e8, 7);
+  });
+
   it('follows the cosine-squared rule between directions', () => {
     for (const a of [0, 0.4, 1.2, 2.8]) expect(overlap(pointing(0), pointing(a))).toBeCloseTo(Math.cos(a / 2) ** 2, 12);
     const [x, y, z] = direction(pointing(1.1, 0.7));

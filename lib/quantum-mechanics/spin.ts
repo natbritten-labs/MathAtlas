@@ -2,7 +2,7 @@
  * Spin one half: the state is two complex amplitudes, for up and down along z. A magnet turned by
  * θ in the plane across the beam measures the spin along that direction.
  */
-import { BOHR_MAGNETON, BOLTZMANN, DALTON, ELECTRON_REST, LIGHT } from './units';
+import { BOHR_MAGNETON, BOLTZMANN, DALTON, ELECTRON_REST, HBAR, LIGHT, NEUTRON_DALTON, PLANCK } from './units';
 
 export interface Spinor {
   /** Amplitude of up: re, im; then of down. */
@@ -95,4 +95,25 @@ export function drawSpeed(kelvin: number, dalton: number, rand: () => number): n
   // v² is a sum of two exponentials of mean 2kT/M.
   const e = -Math.log(1 - rand()) - Math.log(1 - rand());
   return Math.sqrt((e * 2 * BOLTZMANN * kelvin) / (dalton * DALTON * ELECTRON_REST)) * LIGHT * 1e6;
+}
+
+/**
+ * Two waves meet after one of them has had its spin turned by α: the share of neutrons that leave
+ * the way an unturned pair would, |½(1 + turned)|² averaged over the spin, which is ½(1 + cos(α/2)).
+ */
+export function sameDirectionShare(alpha: number): number {
+  const s = pointing(Math.PI / 2);
+  const t = turnAboutZ(s, alpha);
+  return ((s.a[0] + t.a[0]) ** 2 + (s.a[1] + t.a[1]) ** 2 + (s.b[0] + t.b[0]) ** 2 + (s.b[1] + t.b[1]) ** 2) / 4;
+}
+
+/** The neutron's magnetic moment, nuclear magnetons (CODATA 2022, magnitude), and one such magneton in eV/T. */
+export const NEUTRON_MOMENT = 1.91304276;
+const NUCLEAR_MAGNETON = 3.15245125417e-8;
+
+/** Field times length (T·m) that turns the spin of a neutron of this wavelength (nm) by an angle: α = 2μBL/ħv. */
+export function fieldForTurn(alpha: number, wavelength: number): number {
+  const massEv = (NEUTRON_DALTON * DALTON * ELECTRON_REST) / (LIGHT * 1e6) ** 2; // eV·s²/m²
+  const speed = (PLANCK * 1e-15) / (wavelength * 1e-9) / massEv; // m/s
+  return (alpha * HBAR * 1e-15 * speed) / (2 * NEUTRON_MOMENT * NUCLEAR_MAGNETON);
 }

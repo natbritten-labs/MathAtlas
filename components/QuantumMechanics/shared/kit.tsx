@@ -184,4 +184,4 @@ export function sci(v: number, digits = 1): string {
   }
   return `${minus(m.toFixed(digits))} × 10^{${minus(String(k))}}`;
 }
-export const percent = (p: number, digits = 1) => (p > 0 && p < 0.5 * 10 ** -(digits + 2) ? `less than ${(10 ** -digits).toFixed(digits)}%` : `${(100 * p).toFixed(digits)}%`);
+export const percent = (p: number, digits = 1) => (p > 1e-12 && p < 0.5 * 10 ** -(digits + 2) ? `less than ${(10 ** -digits).toFixed(digits)}%` : `${(100 * p).toFixed(digits)}%`);
