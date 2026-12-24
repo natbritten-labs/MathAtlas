@@ -132,7 +132,7 @@ export function BoundsChart() {
         <DemoNote>
           Each curve is the formula from its paper, evaluated at every n; the ringed point is the largest at each n. Hausdorff bounds also bound Minkowski dimension,
           which is never smaller, so the Minkowski view includes them. Later improvements in particular dimensions (Katz and Tao 2002, Hickman, Rogers and Zhang
-          2019, Zahl 2021) are not plotted, so for n ≥ 5 the true records are somewhat higher than shown. The Lean proof of October 2026, which gives n in every dimension, is not plotted: the chart keeps to published papers.
+          2019, Zahl 2021) are not plotted, so for n ≥ 5 the true records are somewhat higher than shown. The Lean proof of October 2026, not yet refereed, gives n in every dimension; it is not plotted, because the chart keeps to published papers.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

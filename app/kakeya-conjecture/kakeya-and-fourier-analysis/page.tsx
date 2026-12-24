@@ -131,8 +131,8 @@ export default function KakeyaAndFourierAnalysisPage() {
           <p>
             A third, Sogge&rsquo;s <strong>local smoothing</strong> conjecture for the wave equation, sits above all of these: it implies Bochner–Riesz, and
             so restriction and Kakeya. Guth, Wang and Zhang proved it in 2 + 1 dimensions (Annals, 2020). On 26 October 2026 OpenAI announced a manuscript,
-            &ldquo;Local smoothing for the Euclidean wave equation&rdquo;, with a Lean proof of the conjecture in every dimension, which gives Bochner–Riesz, restriction and the Kakeya conjecture in
-            all dimensions. As of 24 December 2026 the Lean proof has been <strong>re-checked independently</strong>, and the paper has not been
+            &ldquo;Local smoothing for the Euclidean wave equation&rdquo;, with a Lean proof of the conjecture in every dimension, which would give Bochner–Riesz, restriction for the sphere and the Kakeya conjecture in
+            all dimensions. As of 24 December 2026 the Lean proof has been <strong>re-checked independently</strong>, by the outside reviewer MathVet, and the paper has not been
             refereed. The status of each conjecture is kept in{' '}
             <Link href="/kakeya-conjecture/where-it-stands" className={LINK}>
               Where It Stands

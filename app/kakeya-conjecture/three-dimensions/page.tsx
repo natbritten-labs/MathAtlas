@@ -178,7 +178,7 @@ export default function ThreeDimensionsPage() {
           <li>Sticky families look the same at every scale; Wang and Zahl proved the sticky case first (2022), then removed stickiness by induction on scales.</li>
           <li>Overlaps multiply across two scales: μ<sub>T</sub> ≤ μ<sub>coarse</sub>·μ<sub>fine</sub>, an efficient count that the survey calls a key new ingredient.</li>
           <li>Heavily overlapping tubes are plany and grainy; the Heisenberg and SL₂ near misses show the proof must use the real numbers and handle non-sticky sets.</li>
-          <li>The proof does not give the Kakeya maximal function conjecture in ℝ³, which rests on a later Lean proof (October 2026) that has not been refereed.</li>
+          <li>The proof does not give the Kakeya maximal function conjecture in ℝ³, which rests on a later Lean proof (October 2026), re-checked independently and not yet refereed.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}

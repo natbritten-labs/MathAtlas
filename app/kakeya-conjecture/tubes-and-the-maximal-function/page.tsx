@@ -144,7 +144,7 @@ export default function TubesAndTheMaximalFunctionPage() {
             is small, so every bound must lose something as δ → 0.
           </li>
           <li>In the plane the loss is exactly a power of log(1/δ) (Córdoba, 1977), and the bush shows it cannot be removed.</li>
-          <li>The maximal function conjecture ‖Σ χ<sub>T</sub>‖<sub>n/(n−1)</sub> ⪅ 1 implies the set conjecture. In ℝ³ and above it rests on a Lean proof of October 2026, not yet refereed.</li>
+          <li>The maximal function conjecture ‖Σ χ<sub>T</sub>‖<sub>n/(n−1)</sub> ⪅ 1 implies the set conjecture. In ℝ³ and above it rests on a Lean proof of October 2026, re-checked independently and not yet refereed.</li>
         </ul>
         <p className="mt-3">
           See also:{' '}

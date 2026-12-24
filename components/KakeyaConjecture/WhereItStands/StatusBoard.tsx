@@ -57,7 +57,7 @@ export function StatusBoard() {
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs text-muted-foreground">Status:</span>
           {STATUSES.map((s) => (
-            <ToggleButton key={s} tone={STATUS_TONE[s]} pressed={statuses.has(s)} onPressedChange={() => toggle(statuses, s, setStatuses)}>
+            <ToggleButton key={s} tone={STATUS_TONE[s]} pressed={statuses.has(s)} onPressedChange={() => toggle(statuses, s, setStatuses)} className="h-auto min-h-7 max-w-full whitespace-normal py-1 text-left">
               {STATUS_LABELS[s]}
             </ToggleButton>
           ))}

@@ -16,7 +16,7 @@ import { formulaBound } from './bound-formulas';
 
 export const AS_OF = '2026-12-24';
 
-/** 'checked': a Lean proof that someone outside its authors has re-run, not yet refereed. */
+/** 'checked': a Lean proof that an identified outside reviewer has re-run and compared with the claim, not yet refereed. */
 export type Status = 'proved' | 'checked' | 'unverified' | 'data';
 
 export type Area = 'plane' | 'three' | 'four' | 'all' | 'finite' | 'related';
@@ -32,7 +32,7 @@ export const AREA_LABELS: Record<Area, string> = {
 
 export const STATUS_LABELS: Record<Status, string> = {
   proved: 'Proved',
-  checked: 'Lean proof, not yet refereed',
+  checked: 'Lean proof, re-checked independently, not yet refereed',
   unverified: 'Unverified claim',
   data: 'Record',
 };
@@ -129,7 +129,7 @@ export const STATUS_CARDS: readonly StatusCard[] = [
     status: 'checked',
     date: '2026-10-26',
     source: 'OpenAI, “Local smoothing for the Euclidean wave equation”, openai/math repository (59-page manuscript dated 25 October 2026), announced 26 October 2026; Lean check repeated by MathVet, 31 October 2026 (github.com/mathvet/mathvet, family 079)',
-    summary: 'Proves Sogge’s local smoothing conjecture for n ≥ 2. The Lean proof also states Bochner–Riesz, restriction to the sphere, the Kakeya maximal estimate and full dimension for Kakeya sets in every ℝⁿ. The paper claims the Nikodym maximal conjecture too, which is not among the Lean statements. No journal has refereed it.',
+    summary: 'A proof of Sogge’s local smoothing conjecture for n ≥ 2, re-run in Lean by MathVet, an independent reviewer. The Lean proof also covers Bochner–Riesz, restriction to the sphere, the Kakeya maximal estimate and full dimension for Kakeya sets in every ℝⁿ. The paper claims the Nikodym maximal conjecture too, which is not among the Lean statements. No journal has refereed it.',
   },
   {
     id: 'finite-dvir',
@@ -165,7 +165,7 @@ export const STATUS_CARDS: readonly StatusCard[] = [
     status: 'checked',
     date: '2026-10-26',
     source: 'Plane: Fefferman (1970), Zygmund (1974); Kakeya link: Bourgain (1991); all n: OpenAI’s local smoothing proof, Lean theorem spherical_restriction',
-    summary: 'Proved in the plane. For n ≥ 3 it rests on the Lean proof of October 2026. It implies the Kakeya set conjecture (Bourgain 1991).',
+    summary: 'Proved in the plane. For the sphere in dimension n ≥ 3 it rests on the Lean proof of October 2026, not yet refereed. It implies the Kakeya set conjecture (Bourgain 1991).',
   },
   {
     id: 'bochner-riesz',
@@ -174,7 +174,7 @@ export const STATUS_CARDS: readonly StatusCard[] = [
     status: 'checked',
     date: '2026-10-26',
     source: 'Plane: Carleson and Sjölin (1972); implies restriction: Tao (1999); all n: OpenAI’s local smoothing proof, Lean theorem bochner_riesz',
-    summary: 'Proved in the plane. For n ≥ 3 it rests on the Lean proof of October 2026. It implies the restriction conjecture (Tao, 1999) and, by Fefferman’s argument, the Kakeya conjecture.',
+    summary: 'Proved in the plane. For n ≥ 3 it rests on the Lean proof of October 2026, not yet refereed. It implies the restriction conjecture (Tao, 1999) and, by Fefferman’s argument, the Kakeya conjecture.',
   },
   {
     id: 'local-smoothing-2d',
@@ -284,7 +284,7 @@ export interface StatementNode {
 export const NODES: readonly StatementNode[] = [
   { id: 'local-smoothing', label: 'Local smoothing', status: 'checked', note: 'Sogge’s conjecture for the wave equation. Proved for n = 2 (Guth–Wang–Zhang 2020); OpenAI’s Lean proof for all n (October 2026) has been re-run independently.' },
   { id: 'bochner-riesz', label: 'Bochner–Riesz', status: 'checked', note: 'Proved in the plane (Carleson–Sjölin 1972); for n ≥ 3, part of the same Lean proof.' },
-  { id: 'restriction', label: 'Restriction', status: 'checked', note: 'Stein’s conjecture. Proved in the plane; for n ≥ 3, part of the same Lean proof.' },
+  { id: 'restriction', label: 'Restriction', status: 'checked', note: 'Stein’s conjecture. Proved in the plane; for the sphere with n ≥ 3, part of the same Lean proof.' },
   { id: 'kakeya-maximal', label: 'Kakeya maximal', status: 'checked', note: 'Proved in the plane (Córdoba 1977); from n = 3 on, part of the same Lean proof.' },
   { id: 'kakeya-set', label: 'Kakeya set (Hausdorff)', status: 'checked', note: 'Proved for n = 2 and n = 3 by Davies and by Wang and Zahl; for n ≥ 4, part of the same Lean proof.' },
   { id: 'kakeya-minkowski', label: 'Kakeya set (Minkowski)', status: 'checked', note: 'The weaker box-counting version; proved for n ≤ 3, and for larger n it follows from the Hausdorff version.' },
