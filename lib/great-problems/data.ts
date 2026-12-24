@@ -170,7 +170,7 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     status: 'open',
     verdict: 'Still open',
     detail:
-      'Two nearby results made news in 2026, both from OpenAI and Anthropic with Lean proofs. One says that a standard hard problem, 3-SAT, can be solved faster than the exponential time hypothesis allows, though still far too slowly to count as “quick”; an outside reader, Totó Busnello, has re-run both proofs. The other says that VP and VNP, algebraic cousins of P and NP, are different. None of this is refereed yet, and it doesn’t settle this question.',
+      'Two nearby results made news in 2026, both from OpenAI and Anthropic with Lean proofs. One says that a standard hard problem, 3-SAT, can be solved faster than the exponential time hypothesis allows, though still far too slowly to count as “quick”; an outside reader, Totó Busnello, has re-run both proofs. The other says that VP and VNP, algebraic cousins of P and NP, are different; Carlos Toledo, who audits AI-made proofs, has re-checked Anthropic’s version. None of this is refereed yet, and it doesn’t settle this question.',
     posed: { year: 1971, note: 'Stephen Cook, 1971' },
     lastChange: { date: '2026-11-23', what: 'Proofs that VP and VNP differ released; P versus NP itself is unchanged' },
     lastChecked: '2026-12-24',
@@ -178,6 +178,7 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     read: { moduleId: 'p-versus-np', slug: 'the-state-of-play' },
     sources: [
       { label: 'Outside re-runs of the 3-SAT proofs', url: 'https://ethdiscussion.blog/2026/10/30/lean-replications/' },
+      { label: 'Carlos Toledo, re-check of Anthropic’s VP and VNP proof', url: 'https://carlostoledo.co/vp-vnp' },
       { label: 'Anthropic, papers and Lean files', url: 'https://github.com/anthropics/formal-math' },
       OPENAI_HISTORY,
       { label: 'Clay Mathematics Institute, problem page', url: 'https://www.claymath.org/millennium/p-vs-np/' },
@@ -198,7 +199,7 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
       { label: 'The general conjecture', status: 'open' },
     ],
     posed: { year: 1950, note: 'William Hodge, 1950' },
-    lastChange: { date: '2026-11-23', what: 'Preprint on further special cases revised; the general conjecture is unchanged' },
+    lastChange: { date: '2026-12-09', what: 'Preprint covers more generalized Kummer varieties; the general conjecture is unchanged' },
     lastChecked: '2026-12-24',
     clay: 'Unsolved.',
     read: { moduleId: 'hodge-conjecture', slug: 'where-it-stands' },
@@ -206,6 +207,7 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
       { label: 'Markman, abelian fourfolds', url: 'https://arxiv.org/abs/2502.03415' },
       { label: 'van Hoften and Sempliner, complex multiplication', url: 'https://hexagonmath.org/2610.00259v2' },
       { label: 'Floccari and Fu, generalized Kummer varieties', url: 'https://arxiv.org/abs/2610.31740' },
+      { label: 'Floccari and Fu, the remaining dimensions', url: 'https://arxiv.org/abs/2612.14964' },
       OPENAI_HISTORY,
       { label: 'Clay Mathematics Institute, problem page', url: 'https://www.claymath.org/millennium/hodge-conjecture/' },
     ],
@@ -657,6 +659,12 @@ export const TIMELINE: readonly TimelineEvent[] = [
     problems: ['collatz-conjecture'],
     text: 'The Palomar registry accepts Rahil Banthia’s Lean proof that a larger, still extremely small, share of numbers reach 1 under the Collatz rule.',
     source: { label: 'Registry entry', url: 'https://palomar-registry.org/entry?id=PALOMAR-2026-12-11-000043&version=1' },
+  },
+  {
+    date: '2026-12-09',
+    problems: ['hodge-conjecture'],
+    text: 'Salvatore Floccari and Lie Fu post a preprint proving the Hodge conjecture for the generalized Kummer varieties their earlier one left out, those of dimension not divisible by four.',
+    source: { label: 'Preprint', url: 'https://arxiv.org/abs/2612.14964' },
   },
   {
     date: '2026-12-07',
