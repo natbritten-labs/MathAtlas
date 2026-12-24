@@ -52,11 +52,8 @@ export default function RevenueEquivalencePage() {
           </p>
           <p>
             Equal means do not mean equal risks. First-price revenue is the winner’s shaded bid, which varies much less than the second-highest
-            value, so a risk-averse seller would prefer it. The auctions lesson in{' '}
-            <ModuleLink href="/game-theory/auctions">
-              Game Theory
-            </ModuleLink>{' '}
-            shows the four averages on a single run; here each format draws its own bidders, and the next two demos break the theorem.
+            value, so a risk-averse seller would prefer it. In the demo above each format draws its own
+            bidders. The next two demos break the theorem.
           </p>
         </DeepDive>
       </section>

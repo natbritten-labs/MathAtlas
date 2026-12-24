@@ -61,6 +61,9 @@ const nextConfig = {
       { source: '/topology/basic-invariants', destination: '/knot-theory/colourings', permanent: true },
       { source: '/topology/polynomial-invariants', destination: '/knot-theory/the-jones-polynomial', permanent: true },
       { source: '/topology/advanced-topics', destination: '/knot-theory/seifert-surfaces', permanent: true },
+      // Game Theory's auction and matching lessons are covered in depth by Auctions and Market Design.
+      { source: '/game-theory/auctions', destination: '/game-theory/designing-the-rules', permanent: true },
+      { source: '/game-theory/matching', destination: '/auctions-and-market-design/stable-matching', permanent: true },
       // Machine Learning's Bayesian inference lesson was folded into its generalisation lesson.
       { source: '/machine-learning/bayesian-inference', destination: '/machine-learning/overfitting-and-generalisation', permanent: true },
     ];

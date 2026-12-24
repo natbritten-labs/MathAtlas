@@ -142,8 +142,8 @@ export default function ReservePricesPage() {
           <li>With unequal bidders the optimal auction handicaps the strong and sometimes sells to the lower value.</li>
           <li>
             One more bidder is worth more than any reserve (Bulow and Klemperer). See also{' '}
-            <ModuleLink href="/game-theory/auctions">
-              Auctions as Games
+            <ModuleLink href="/game-theory/designing-the-rules">
+              Designing the Rules
             </ModuleLink>{' '}
             in Game Theory.
           </li>
