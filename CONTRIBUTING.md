@@ -113,7 +113,7 @@ Write a script for every lesson, as described in [Narration](#narration). The re
 `/great-problems` says where famous problems stand. All its facts are in `lib/great-problems/data.ts`. When there is news:
 
 1. Edit the problem's entry in `GREAT_PROBLEMS`: `status`, `verdict`, `detail` and `parts` as needed, then `lastChange`, `lastChecked` and `sources`. Once a question is answered, set `settled` to the year. Don't change an `id`, because shared links use it.
-2. Add one line to `TIMELINE`, in date order with the newest first.
+2. Add one line to `TIMELINE`, in date order with the newest first. Give it the same date as `lastChange`.
 3. Run `npx vitest run __tests__/great-problems __tests__/share`.
 
 Choose the status by the evidence, not by how convincing a claim looks:

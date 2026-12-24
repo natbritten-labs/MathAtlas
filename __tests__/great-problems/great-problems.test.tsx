@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import GreatProblemsPage, { metadata } from '@/app/great-problems/page';
+import { ProblemCard } from '@/components/GreatProblems/ProblemCard';
 import { GREAT_PROBLEMS, TIMELINE, type GreatProblem } from '@/lib/great-problems/data';
 import { filterQuery, isShown, NO_FILTERS, parseFilters, sortProblems, type FilterableProblem } from '@/lib/great-problems/filters';
 import { byDateDescending, formatDate, latestCheck, STATUS_ORDER } from '@/lib/great-problems/labels';
@@ -112,6 +113,12 @@ describe('timeline', () => {
     }
   });
 
+  it('has a line for each problem’s last change', () => {
+    for (const p of GREAT_PROBLEMS) {
+      expect(TIMELINE.some((e) => e.problems.includes(p.id) && e.date === p.lastChange.date), `${p.id} ${p.lastChange.date}`).toBe(true);
+    }
+  });
+
   it('has a line for the change that settled each problem', () => {
     for (const p of GREAT_PROBLEMS.filter((q) => q.settled && q.settled >= 2026)) {
       expect(TIMELINE.some((e) => e.problems.includes(p.id) && e.date.startsWith(String(p.settled))), p.id).toBe(true);
@@ -171,6 +178,17 @@ describe('page', () => {
     }
     for (const event of TIMELINE) expect(html).toContain(`dateTime="${event.date}"`);
     expect(html).not.toContain('hidden=""');
+  });
+
+  it('dates a card itself only when it was checked on another day than the page', () => {
+    const [problem] = GREAT_PROBLEMS;
+    const card = (pageChecked: string) => renderToStaticMarkup(<ProblemCard problem={problem} pageChecked={pageChecked} />);
+    expect(card(problem.lastChecked)).not.toContain('Last checked');
+    expect(card('2099-01-01')).toContain('Last checked');
+  });
+
+  it('says “math”, like the rest of the site', () => {
+    expect(html.replace(/href="[^"]*"/g, '')).not.toMatch(/\bmaths\b/i);
   });
 
   it('shows no raw caret or underscore', () => {
