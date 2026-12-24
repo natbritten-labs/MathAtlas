@@ -64,7 +64,7 @@ export function BondDemo() {
       const f = psi[level];
       let peak = 0;
       for (let i = 0; i < f.length; i++) peak = Math.max(peak, f[i] ** 2);
-      const cloud = curve(x, (i) => E + ((f[i] * f[i]) / peak) * hi * 0.13).filter(([r]) => r < m.r0 + 2.1 / m.a);
+      const cloud = curve(x, (i) => E + ((f[i] * f[i]) / peak) * hi * 0.13).filter(([r, y]) => r < m.r0 + 2.1 / m.a && y > E + hi * 0.0005);
       drawArea(ctx, p, cloud, E, INK.probSoft);
       drawCurve(ctx, p, cloud, INK.prob, 1.8);
       label(ctx, `v = ${level}`, p.left + p.width - 8, p.y(E) - 10, INK.energy, 'right');
