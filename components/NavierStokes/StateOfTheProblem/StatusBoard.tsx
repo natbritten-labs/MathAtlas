@@ -9,7 +9,8 @@ import { STATUS_DATE, STATUS_ENTRIES, type Standing } from '@/lib/navier-stokes/
 const STANDING: Record<Standing, { label: string; className: string; means: string }> = {
   theorem: { label: 'Proved and refereed', className: 'border-emerald-500/50 text-emerald-500', means: 'Published in a refereed journal.' },
   partial: { label: 'Proof partly refereed', className: 'border-teal-500/50 text-teal-500', means: 'Part of the proof has been published in a refereed journal. For the rest we found only a preprint.' },
-  claimed: { label: 'Claimed, not refereed', className: 'border-amber-500/50 text-amber-500', means: 'The authors have made a full proof public. We found no refereed version.' },
+  checked: { label: 'Lean proof, not refereed', className: 'border-violet-500/50 text-violet-500', means: 'A full proof is public with a Lean version, and people outside the authors have re-run that check. We found no refereed version.' },
+  claimed: { label: 'Claimed, not refereed', className: 'border-amber-500/50 text-amber-500', means: 'The authors have made a full proof public. We found no refereed version and no independent check of the whole proof.' },
   numerical: { label: 'Computed', className: 'border-sky-500/50 text-sky-500', means: 'A computation, with no claim to be a proof.' },
 };
 type StandingFilter = Standing | 'all';
@@ -26,7 +27,7 @@ export function StatusBoard() {
   if (!shown.length) callout = 'Nothing on this board matches both choices.';
   else if (open.length === 0) callout = `${plural(shown.length, 'entry', 'entries')} shown. ${shown.length === 1 ? 'It settles' : 'Together they settle'} none of the four Clay statements.`;
   else
-    callout = `${plural(shown.length, 'entry', 'entries')} shown. ${open.length === 1 ? 'One of them, if correct, settles Clay statements' : `${open.length} of them, if correct, each settle Clay statements`}, and by ${STATUS_DATE} ${open.length === 1 ? 'it had not been refereed' : 'none of those had been refereed'}.`;
+    callout = `${plural(shown.length, 'entry', 'entries')} shown. ${open.length === 1 ? 'One of them, if it stands, settles Clay statements' : `${open.length} of them, if they stand, each settle Clay statements`}, and by ${STATUS_DATE} ${open.length === 1 ? 'it had not been refereed' : 'none of those had been refereed'}.`;
 
   return (
     <DemoFrame>

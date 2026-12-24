@@ -119,7 +119,7 @@ export const NAVIER_STOKES_PAGES: LessonInfo[] = [
     title: 'The State of the Problem',
     shortTitle: 'Where It Stands',
     description:
-      'A dated status board for December 2026: what is proved, what is computed, and the 2026 claims of blow-up with and without a force, each against the Clay statement it addresses',
+      'A dated status board for December 2026: what is proved, what is computed, and the 2026 results on blow-up with and without a force, each against the Clay statement it addresses',
     demoCount: 3,
   },
 ];

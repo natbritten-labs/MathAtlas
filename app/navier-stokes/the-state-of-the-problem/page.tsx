@@ -21,8 +21,9 @@ export default function StateOfTheProblemPage() {
     <NavierStokesPageLayout slug="the-state-of-the-problem">
       <PageHeader title="The State of the Problem" theme="violet">
         <p>
-          As of 18 December 2026 there is no refereed solution of the Navier–Stokes problem, and no prize has been awarded. But two claims from the autumn of 2026 say that
-          smooth flows can break down: one with a smooth outside force and one without any force. Neither has been refereed, and both are still being examined. This page records what each says, what others
+          As of 24 December 2026 there is no refereed solution of the Navier–Stokes problem, and no prize has been awarded. But two results announced in the autumn of 2026 say that
+          smooth flows can break down. The first uses a smooth outside force, and outsiders have re-run its computer-checked proof. The second needs no force, and has not been checked
+          independently. Neither has been refereed. This page records what each says, what others
           have found so far, and what would follow if it holds up.
         </p>
       </PageHeader>
@@ -33,13 +34,13 @@ export default function StateOfTheProblemPage() {
         demo={<StatusBoard />}
         minHeight={900}
       >
-        <Theorem kind="Status" name="18 December 2026" accent="violet">
-          Open in the sense that matters for the prize: no refereed proof of any of the four statements. Claimed, with computer-checked parts and public discussion, but not yet
-          accepted: breakdown with a smooth force, and breakdown with no force.
+        <Theorem kind="Status" name="24 December 2026" accent="violet">
+          Open in the sense that matters for the prize: no refereed proof of any of the four statements. Proved in Lean and re-checked independently, but not yet
+          refereed: breakdown with a smooth force. Claimed, with no independent check: breakdown with no force.
         </Theorem>
         <Prose>
-          The Clay Mathematics Institute still listed the problem as active on that date. On 11 September 2026 it responded to the announcement that the problem had “apparently
-          been settled” by saying that its process was deliberately unhurried, and on 4 December it repeated the point. Its rules ask for publication in a refereed
+          The Clay Mathematics Institute still listed the problem as active on that date. In a statement dated 11 September 2026 it welcomed the announcement that the problem had “apparently
+          been settled”, and said that its process was “deliberately unhurried”. A second statement, dated 23 December, called the unhurried process “valuable” and awarded nothing. Its rules ask for publication in a refereed
           outlet, at least two years since then, and general acceptance by mathematicians. OpenAI has said that it does not intend to claim the prize.
         </Prose>
       </DemoSection>
@@ -51,13 +52,15 @@ export default function StateOfTheProblemPage() {
         minHeight={900}
       >
         <Prose>
-          Both of the 2026 claims assert breakdown in all of space and in a periodic box. With a smooth force that gives (C) and (D), and leaves open whether a fluid left alone can
-          break down. Without a force it gives the same two statements and also makes (A) and (B) false. So the second claim is the stronger one, although either would meet the
+          Both of the 2026 results assert breakdown in all of space and in a periodic box. With a smooth force that gives (C) and (D), and leaves open whether a fluid left alone can
+          break down. Without a force it gives the same two statements and also makes (A) and (B) false. So the second is the stronger one, although either would meet the
           wording of the problem.
         </Prose>
         <DeepDive title="What has been checked" accentColor="violet">
           <p>
-            <strong>With a force.</strong> OpenAI published a 166-page proof on 8 September 2026 together with a version in the Lean proof assistant. Diego
+            <strong>With a force.</strong> OpenAI published a 166-page proof on 8 September 2026 together with a version in the Lean proof assistant. At least two
+            outside audits have since rebuilt the Lean proof and passed it through Comparator, the tool that checks a proof against a separate statement, and both found that the formal
+            statement matches (C) and (D) in the official description. Diego
             Córdoba and Luis Martínez-Zoroa had earlier made Euler flows break down under a force, and the paper acknowledges their priority there while describing its own
             construction as different. Zhen Lei and Xiao Ren have since rewritten the proof in two parts, claiming no original mathematics (arXiv:2609.35406, 2611.06869), and then
             given a simplified proof of their own (arXiv:2611.41379). These are preprints too. Peter Constantin, Mihaela Ignatova and Vlad Vicol argue in a preprint that a construction with
@@ -66,7 +69,7 @@ export default function StateOfTheProblemPage() {
           <p>
             <strong>Without a force.</strong> Alpöge and Buckmaster posted 79 pages on 20 November 2026, with about 600,000 lines of Lean. Part of the proof rests on a large
             computation. Its certificate is checked outside the Lean library, and the authors said that they would release it later. Terence Tao wrote that day that the strategy was
-            broadly clear and that a professionally written proof was still needed. We found neither a release of the certificate nor an independent confirmation by 18 December
+            broadly clear and that a professionally written proof was still needed. We found neither a release of the certificate nor an independent confirmation by 24 December
             2026.
           </p>
           <p>
@@ -106,9 +109,9 @@ export default function StateOfTheProblemPage() {
 
       <Takeaways
         points={[
-          'On 18 December 2026 the problem had no refereed solution and the prize had not been awarded.',
+          'On 24 December 2026 the problem had no refereed solution and the prize had not been awarded.',
           'In two dimensions smoothness is a theorem. In three, weak solutions exist, singularities would be rare, and energy methods alone cannot finish the job.',
-          'Two 2026 claims say that three-dimensional flows can break down, one with a smooth force and one with none. If correct, the second also shows that smoothness is false in general.',
+          'A Lean proof of September 2026, re-run by outsiders but not refereed, says that three-dimensional flows can break down under a smooth force. A second result, claimed in November, needs no force; if correct, it shows that smoothness is false in general.',
           'A check by computer is only as good as the match between the formal statement and the one that people care about.',
         ]}
         seeAlso={

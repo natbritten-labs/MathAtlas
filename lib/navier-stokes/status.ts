@@ -1,14 +1,16 @@
 /**
  * Dated facts for the status lessons: the four versions of the Clay problem, and the results and
  * claims since Leray, each with its standing. Checked against the papers, announcements and news
- * coverage cited in each entry; retrieved 18 December 2026. Recent entries will date quickly.
+ * coverage cited in each entry; retrieved 18 December 2026 and
+ * checked again on 24 December 2026. Recent entries will date quickly.
  */
 
 /**
- * 'theorem': published in a refereed journal. 'partial': part of the proof is. 'claimed': a full
- * proof is public, but we found no refereed version. 'numerical': a computation, not a proof.
+ * 'theorem': published in a refereed journal. 'partial': part of the proof is. 'checked': a full
+ * proof is public with a Lean version that outsiders have re-run, but no refereed version.
+ * 'claimed': a full proof is public, but we found neither a refereed version nor an independent check. 'numerical': a computation, not a proof.
  */
-export type Standing = 'theorem' | 'partial' | 'claimed' | 'numerical';
+export type Standing = 'theorem' | 'partial' | 'checked' | 'claimed' | 'numerical';
 
 export interface StatusEntry {
   id: string;
@@ -186,24 +188,24 @@ export const STATUS_ENTRIES: readonly StatusEntry[] = [
     id: 'openai-ns',
     date: '2026-09-08',
     who: 'OpenAI (an internal model running about 10,000 agents)',
-    what: 'A fluid at rest, driven by a smooth force, develops a singularity in finite time with finite energy; a periodic version is claimed too. Proof of 166 pages with a Lean formalisation; OpenAI says it will not claim the prize.',
+    what: 'A fluid at rest, driven by a smooth force, develops a singularity in finite time with finite energy; a periodic version is proved too. Proof of 166 pages with a Lean formalisation, which outsiders have rebuilt and re-checked; OpenAI says it will not claim the prize.',
     equation: 'Navier–Stokes',
     forced: 'forced',
     clay: 'C and D',
-    standing: 'claimed',
+    standing: 'checked',
     source:
-      'OpenAI, “Finite Time Blowup for Navier–Stokes”, 8 September 2026; rewritten by Zhen Lei and Xiao Ren, arXiv:2609.35406 and 2611.06869, with a simplified proof in arXiv:2611.41379; the match between its written and Lean proofs questioned by Bastounis, Circelli and Hansen, arXiv:2610.08144',
+      'OpenAI, “Finite Time Blowup for Navier–Stokes”, 8 September 2026; Lean proof re-run by outsiders (github.com/mrfentmen/ns-audit-public and github.com/sunnyspot114514/NavierStokesAndEuler-audit); rewritten by Zhen Lei and Xiao Ren, arXiv:2609.35406 and 2611.06869, with a simplified proof in arXiv:2611.41379; the match between its written and Lean proofs questioned by Bastounis, Circelli and Hansen, arXiv:2610.08144',
   },
   {
     id: 'openai-euler',
     date: '2026-09-08',
     who: 'OpenAI',
-    what: 'Finite-time blow-up for unforced Euler on ℝ³ from smooth, compactly supported data.',
+    what: 'Finite-time blow-up for unforced Euler on ℝ³ from smooth, compactly supported data, with a Lean proof that outsiders have re-run.',
     equation: 'Euler',
     forced: 'unforced',
     clay: 'none',
-    standing: 'claimed',
-    source: 'OpenAI, “Finite Time Blowup for the Euler Equation”, September 2026',
+    standing: 'checked',
+    source: 'OpenAI, “Finite Time Blowup for the Euler Equation”, September 2026; Lean proof re-run by the same two audits',
   },
   {
     id: 'abc-euler',
@@ -220,7 +222,7 @@ export const STATUS_ENTRIES: readonly StatusEntry[] = [
     id: 'ab-ns',
     date: '2026-11-20',
     who: 'Levent Alpöge and Tristan Buckmaster',
-    what: 'Finite-time blow-up for the unforced Navier–Stokes equations from smooth data, in all of space and in a periodic box: a 79-page paper with a Lean library of about 600,000 lines. The numerical certificate it relies on is checked outside that library, and we found no release of it by 18 December 2026.',
+    what: 'Finite-time blow-up for the unforced Navier–Stokes equations from smooth data, in all of space and in a periodic box: a 79-page paper with a Lean library of about 600,000 lines. The numerical certificate it relies on is checked outside that library, and we found no release of it by 24 December 2026.',
     equation: 'Navier–Stokes',
     forced: 'unforced',
     clay: 'C and D',
@@ -280,7 +282,7 @@ export const CLAY_STATEMENTS: readonly ClayStatement[] = [
 ];
 
 /** The date the status entries were last checked. */
-export const STATUS_DATE = '18 December 2026';
+export const STATUS_DATE = '24 December 2026';
 
 /** A hypothetical (or real) result, described by what the official statement cares about. */
 export interface ResultShape {

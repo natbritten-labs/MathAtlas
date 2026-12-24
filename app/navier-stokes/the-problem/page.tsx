@@ -112,7 +112,7 @@ export default function TheProblemPage() {
           </p>
           <p>
             Until 2026 this distinction was academic. In September 2026 OpenAI announced a proof of exactly this kind of forced breakdown, and in November 2026 Levent Alpöge
-            and Tristan Buckmaster announced a construction without any force. Neither had been refereed by 18 December 2026; both are described, with what has and has not
+            and Tristan Buckmaster announced a construction without any force. Outsiders have re-run the Lean version of the first. Neither had been refereed by 24 December 2026; both are described, with what has and has not
             been checked, in{' '}
             <Link href="/navier-stokes/the-state-of-the-problem" className={LINK}>
               The State of the Problem
