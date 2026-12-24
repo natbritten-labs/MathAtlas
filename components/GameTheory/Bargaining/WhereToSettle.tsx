@@ -48,8 +48,8 @@ export function WhereToSettle() {
                 {[0, units / 2, units].map((v) => <text key={v} x={29} y={y(v) + 4} textAnchor="end" fontSize={11} fill={INK.dim}>{plain(v, 1)}</text>)}
                 <text x={(34 + w - 14) / 2} y={h - 4} textAnchor="middle" fontSize={12} fill={INK.you}>worth to you</text>
                 <text x={34} y={15} fontSize={12} fill={INK.other}>worth to them</text>
-                {other.map((o) => <circle key={o.colour} cx={x(o.at[0])} cy={y(o.at[1])} r={5.5} fill={o.colour} />)}
-                <circle cx={x(nash[0])} cy={y(nash[1])} r={8} fill={INK.solved} />
+                {other.map((o) => <circle key={o.colour} cx={x(o.at[0])} cy={y(o.at[1])} r={o.colour === INK.third ? 10 : 5.5} fill={o.colour} />)}
+                <circle cx={x(nash[0])} cy={y(nash[1])} r={6} fill={INK.solved} />
                 <circle cx={x(real[0])} cy={y(real[1])} r={9} fill="none" stroke={INK.bad} strokeWidth={3.5} />
               </>
             );

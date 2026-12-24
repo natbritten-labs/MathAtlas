@@ -15,7 +15,7 @@ const inside = (x: number, y: number, s: Stakes) => {
 
 /** The folk theorem as a picture: which average payoffs the threat of ending cooperation can hold up. */
 export function WhatPatienceAllows() {
-  const [patience, setPatience] = useState(50);
+  const [patience, setPatience] = useState(60);
   const [temptation, setTemptation] = useState(5);
   const [at, setAt] = useState<[number, number]>([3, 3]);
   const s: Stakes = useMemo(() => ({ T: temptation, R: 3, P: 1, S: 0 }), [temptation]);
@@ -51,7 +51,7 @@ export function WhatPatienceAllows() {
                 {cells.map((c, i) => c.need !== null && c.need <= patience / 100 && <rect key={i} x={x(c.x) - size[0] / 2} y={y(c.y) - size[1] / 2} width={size[0] + 0.5} height={size[1] + 0.5} fill={INK.good} opacity={0.5} />)}
                 <path d={`M${x(1)},${y(top)}V${y(1)}H${x(top)}`} fill="none" stroke={INK.dim} strokeDasharray="4 5" />
                 {[0, 1, 2, 3, 4, 5, 6].map((v) => <g key={v} fontSize={11} fill={INK.dim}><text x={x(v)} y={h - 19} textAnchor="middle">{v}</text><text x={27} y={y(v) + 4} textAnchor="end">{v}</text></g>)}
-                {([['both cooperate', 3, 3, -8], ['both defect', 1, 1, 18]] as const).map(([t, u, v, d]) => <g key={t}><circle cx={x(u)} cy={y(v)} r={3.5} fill={INK.text} /><text x={x(u)} y={y(v) + d} fontSize={11} textAnchor="middle" fill={INK.text}>{t}</text></g>)}
+                {([['both cooperate', 3, 3, 14, 4, 'start'], ['both defect', 1, 1, 0, 18, 'middle']] as const).map(([t, u, v, right, down, anchor]) => <g key={t}><circle cx={x(u)} cy={y(v)} r={3.5} fill={INK.text} /><text x={x(u) + right} y={y(v) + down} fontSize={11} textAnchor={anchor} fill={INK.text}>{t}</text></g>)}
                 <text x={(32 + w - 14) / 2} y={h - 4} textAnchor="middle" fontSize={12} fill={INK.you}>your average points</text>
                 <text x={32} y={15} fontSize={12} fill={INK.other}>their average points</text>
                 <circle cx={x(at[0])} cy={y(at[1])} r={9} fill="none" stroke={works ? INK.solved : INK.bad} strokeWidth={3.5} />

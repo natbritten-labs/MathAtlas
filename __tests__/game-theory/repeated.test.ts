@@ -85,6 +85,26 @@ describe('the folk theorem region', () => {
     expect(patienceNeeded(0.8, 4, USUAL)).toBeNull();
     expect(patienceNeeded(4, 4, USUAL)).toBeNull();
   });
+  it('is never beaten by a lottery drawn at random, and moves without jumps inside a region', () => {
+    const rng = makeRng(8);
+    const { T, R, P, S } = USUAL;
+    for (let k = 0; k < 400; k++) {
+      const raw = [0, 1, 2, 3].map(() => (rng() < 0.3 ? 0 : rng()));
+      const sum = raw.reduce((a, b) => a + b, 0) || 1;
+      const [cc, cd, dd, dc] = raw.map((v) => v / sum);
+      if (cc + cd + dd + dc < 0.5) continue;
+      const x = cc * R + cd * S + dd * P + dc * T;
+      const y = cc * R + cd * T + dd * P + dc * S;
+      if (x <= P + 1e-6 || y <= P + 1e-6) continue;
+      const need = Math.max(...[[x, cd], [y, dc]].map(([mean, suckered]) => {
+        const gain = Math.max(cc > 0 ? T - R : 0, suckered > 0 ? P - S : 0);
+        return gain / (gain + mean - P);
+      }));
+      expect(patienceNeeded(x, y, USUAL)!).toBeLessThanOrEqual(need + 1e-9);
+    }
+    // Below the line of taking turns, no mutual cooperation is needed, so only the smaller gain matters.
+    for (const x of [1.71, 1.8, 1.93, 2.05]) expect(patienceNeeded(x, 2.1, USUAL)!).toBeCloseTo(1 / Math.min(x, 2.1), 9);
+  });
 });
 
 describe('tournaments', () => {

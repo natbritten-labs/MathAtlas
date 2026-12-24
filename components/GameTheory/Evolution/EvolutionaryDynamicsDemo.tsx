@@ -24,7 +24,7 @@ export function EvolutionaryDynamicsDemo() {
         <Panels>
           <PixelSvg height={240} label={`From ${begin}% hawks the population moves towards ${percent(rest)}.`}>
             {(w, h) => {
-              const box = { left: 42, right: w - 12, top: 26, bottom: h - 34 };
+              const box = { left: 42, right: w - 16, top: 26, bottom: h - 34 };
               const x = linear(0, 12, box.left, box.right);
               const y = linear(0, 1, box.bottom, box.top);
               return (
@@ -39,7 +39,7 @@ export function EvolutionaryDynamicsDemo() {
           </PixelSvg>
           <PixelSvg height={240} label={`At ${begin}% hawks a hawk earns ${plain(f[0])} and a dove ${plain(f[1])}.`}>
             {(w, h) => {
-              const box = { left: 36, right: w - 12, top: 26, bottom: h - 34 };
+              const box = { left: 36, right: w - 16, top: 26, bottom: h - 34 };
               const all = a.flat();
               const [lo, hi] = [Math.min(...all), Math.max(...all)];
               const x = linear(0, 1, box.left, box.right);

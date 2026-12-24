@@ -73,7 +73,7 @@ export function DesignAStrategy() {
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={plain(mx)} label="average for you" tone="blue" />
           <DemoStat value={plain(my)} label="average for them" />
-          <DemoStat value={`${ahead} of ${n}`} label="opponents you finish ahead of" />
+          <DemoStat value={ahead} label={`of ${n} opponents finish behind you`} />
         </div>
         <DemoCallout tone={straight ? 'amber' : undefined}>
           {fixesThem

@@ -42,7 +42,7 @@ export function WhatEachCanGuarantee() {
         <Key items={[['#34d399', 'you come out ahead'], ['#fb7185', 'you come out behind']]} />
         <Panels>
           <div className="space-y-1">
-            <Caption>Your mix {exact ? '(solved)' : ''}; yellow marks the solver’s</Caption>
+            <Caption>Your mix{exact ? ' (solved)' : ''}; yellow marks the solver’s</Caption>
             <Bars rows={game.moves.map((n, i) => ({ name: n, value: x[i], colour: INK.you, mark: toNumber(solved.x[i]), text: exact ? text(solved.x[i]) : plain(x[i]) }))} format={plain} />
           </div>
           <div className="space-y-1">

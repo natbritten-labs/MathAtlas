@@ -31,7 +31,7 @@ export function FishingGround() {
         <Panels>
           <PixelSvg height={240} label={`Total profit is ${percent(kept)} of the most possible.`}>
             {(w, h) => {
-              const box = { left: 40, right: w - 12, top: 26, bottom: h - 34 };
+              const box = { left: 40, right: w - 16, top: 26, bottom: h - 34 };
               const x = linear(0, 1, box.left, box.right);
               const low = Math.min(0, rent(1 - c + 0.1, c));
               const y = linear(low, 0.25, box.bottom, box.top);
@@ -49,7 +49,7 @@ export function FishingGround() {
           </PixelSvg>
           <PixelSvg height={240} label={`The stock settles at ${percent(steadyStock(now))} of an untouched sea.`}>
             {(w, h) => {
-              const box = { left: 42, right: w - 12, top: 26, bottom: h - 34 };
+              const box = { left: 42, right: w - 16, top: 26, bottom: h - 34 };
               const x = linear(0, YEARS, box.left, box.right);
               const y = linear(0, 1, box.bottom, box.top);
               return (

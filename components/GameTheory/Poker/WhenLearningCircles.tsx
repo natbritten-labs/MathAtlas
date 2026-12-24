@@ -73,7 +73,7 @@ export function WhenLearningCircles() {
         <OptionGroup aria-label="Game" value={name} onValueChange={setName} options={(Object.keys(GAMES) as Name[]).map((k) => ({ value: k, label: GAMES[k].name }))} />
         <LabeledSlider label="Rounds" value={stop} displayValue={rounds.toLocaleString('en-US')} min={0} max={STOPS.length - 1} onValueChange={setStop} />
         <div className="grid grid-cols-2 gap-3">
-          <DemoStat value={last.map((v) => `${Math.round(100 * v)}%`).join(' / ')} label="row player’s record: A / B / C" />
+          <DemoStat value={last.map((v) => Math.round(100 * v)).join(' / ')} label="row player’s record: percentages of A / B / C" />
           <DemoStat value={plain(100 * swing, 1)} label="points that A’s share swung over the last nine tenths of the rounds" />
         </div>
         <DemoCallout tone={name === 'shapley' ? 'rose' : 'amber'}>

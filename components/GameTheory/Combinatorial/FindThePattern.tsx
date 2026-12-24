@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
 import { TAKING_GAMES, grundyValues, leaves, nimSum, period, type TakingGame } from '@/lib/game-theory/impartial';
-import { Board, Caption, Key, list, plural } from '../shared/Kit';
+import { Board, Caption, Key, list } from '../shared/Kit';
 import { INK } from '../shared/palette';
 
 const MOST = 400;

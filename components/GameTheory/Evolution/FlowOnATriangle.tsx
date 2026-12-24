@@ -81,7 +81,7 @@ export function FlowOnATriangle() {
           <div className="space-y-2">
             <PixelSvg height={190} label="Share of each kind over time.">
               {(w, h) => {
-                const box = { left: 40, right: w - 10, top: 26, bottom: h - 22 };
+                const box = { left: 40, right: w - 16, top: 26, bottom: h - 22 };
                 const x = linear(0, path.length - 1, box.left, box.right);
                 const y = linear(0, 1, box.bottom, box.top);
                 return (
@@ -101,8 +101,8 @@ export function FlowOnATriangle() {
         <OptionGroup aria-label="Game" value={name} onValueChange={(n) => { setName(n); setStart(n === 'rps' ? [0.6, 0.25, 0.15] : [0.7, 0.2, 0.1]); }} options={(Object.keys(GAMES) as Name[]).map((k) => ({ value: k, label: GAMES[k].name }))} />
         <LabeledSlider label="Gain from a win, when a loss costs 1" value={win} displayValue={plain(win / 10)} min={5} max={20} disabled={name === 'lizards'} onValueChange={setWin} />
         <div className="grid grid-cols-2 gap-3">
-          <DemoStat value={mid ? mid.map((v) => `${Math.round(100 * v)}%`).join(' / ') : 'none'} label={`balance: ${names.join(' / ')}`} tone="amber" />
-          <DemoStat value={end.map((v) => `${Math.round(100 * v)}%`).join(' / ')} label="at the end of the path" tone="emerald" />
+          <DemoStat value={mid ? mid.map((v) => Math.round(100 * v)).join(' / ') : 'none'} label={`balance, in %: ${names.join(' / ')}`} tone="amber" />
+          <DemoStat value={end.map((v) => Math.round(100 * v)).join(' / ')} label="at the end of the path, in %" tone="emerald" />
         </div>
         <DemoCallout tone={name === 'lizards' ? 'orange' : win > 10 ? 'emerald' : win < 10 ? 'rose' : 'violet'}>
           {name === 'lizards'

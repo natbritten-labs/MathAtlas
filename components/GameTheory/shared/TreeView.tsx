@@ -50,7 +50,7 @@ export function TreeView({ tree, chosen, names, label }: { tree: Tree; chosen: (
                 return (
                   <g key={i}>
                     <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={on && onPath ? INK.solved : on ? colours[t.player] : INK.axis} strokeWidth={on ? 4 : 1.5} />
-                    <text x={x1 + (x2 - x1) * 0.6 + (x2 < x1 ? -7 : 7)} y={y1 + (y2 - y1) * 0.6} textAnchor={x2 < x1 ? 'end' : 'start'} fontSize={12} fill={on ? INK.text : INK.dim}>{t.moves[i].name}</text>
+                    <text x={x1 + (x2 - x1) * 0.6 + (x2 < x1 ? -7 : 7)} y={y1 + (y2 - y1) * 0.6 - Math.max(0, Math.abs(x2 - x1) - 90) * 0.12} textAnchor={x2 < x1 ? 'end' : 'start'} fontSize={12} fill={on ? INK.text : INK.dim}>{t.moves[i].name}</text>
                   </g>
                 );
               })}

@@ -64,7 +64,7 @@ export function HottestFirst() {
         </div>
         <div className="grid grid-cols-2 gap-3">
           <DemoStat value={signed(score)} label={over ? 'final total' : 'total so far'} tone="blue" />
-          <DemoStat value={over ? signed(best) : 'shown at the end'} label="the most you could get, moving first" tone="amber" />
+          <DemoStat value={over ? signed(best) : '?'} label={over ? 'the most you could get, moving first' : 'the most you could get, shown at the end'} tone="amber" />
         </div>
         <DemoCallout tone={over ? (score === best ? 'emerald' : 'rose') : undefined}>
           {said}{' '}

@@ -237,7 +237,6 @@ export const corners = (s: Stakes): [number, number][] => [[s.R, s.R], [s.S, s.T
 export function patienceNeeded(x: number, y: number, s: Stakes): number | null {
   const want = [x, y];
   const c = corners(s);
-  const steps = 60;
   let best: number | null = null;
   const tryMix = (w: number[]) => {
     // Gains from defecting now, against what is lost later.
@@ -254,11 +253,23 @@ export function patienceNeeded(x: number, y: number, s: Stakes): number | null {
     }
     if (best === null || need < best) best = need;
   };
-  // The chances of the four outcomes form a segment: fix the weight of mutual defection and solve for the rest.
-  for (let k = 0; k <= steps; k++) {
-    const w2 = k / steps;
-    const rest = solveThree([c[0], c[1], c[3]], [x - w2 * s.P, y - w2 * s.P], 1 - w2);
-    if (rest && rest.every((v) => v >= -1e-9)) tryMix([rest[0], rest[1], w2, rest[2]].map((v) => Math.max(0, v)));
+  // The chances that give these averages form a segment, along which the weight of mutual defection varies.
+  // What a cheat stands to gain depends only on which outcomes can occur, so the two ends and one point between settle it.
+  const none = solveThree([c[0], c[1], c[3]], [x, y], 1);
+  const all = solveThree([c[0], c[1], c[3]], [x - s.P, y - s.P], 0);
+  if (!none || !all) return null;
+  let from = 0;
+  let to = 1;
+  none.forEach((v, i) => {
+    const slope = all[i] - v;
+    if (Math.abs(slope) < 1e-12) { if (v < -1e-9) to = -1; }
+    else if (slope > 0) from = Math.max(from, -v / slope);
+    else to = Math.min(to, -v / slope);
+  });
+  if (from > to + 1e-9) return null;
+  for (const w2 of [from, (from + to) / 2, to]) {
+    const rest = none.map((v, i) => Math.max(0, v + w2 * (all[i] - v)));
+    tryMix([rest[0], rest[1], w2, rest[2]]);
   }
   return best;
 }

@@ -57,7 +57,7 @@ export function MapOfGames() {
                       <g key={k}>
                         <rect x={x(x0)} y={y(y1)} width={x(x1) - x(x0)} height={y(y0) - y(y1)} fill={REGIONS[k].colour} opacity={region === k ? 0.34 : 0.13} />
                         {REGIONS[k].name.split(' ').map((word, i, all) => (
-                          <text key={i} x={x((x0 + x1) / 2)} y={y((y0 + y1) / 2) + 14 * (i - (all.length - 1) / 2) + 4} textAnchor="middle" fontSize={12} fill={REGIONS[k].colour}>{word}</text>
+                          <text key={i} x={x((x0 + x1) / 2)} y={y0 === 10 ? y(y1) + 16 + 14 * i : y(y0) - 10 - 14 * (all.length - 1 - i)} textAnchor="middle" fontSize={12} fill={REGIONS[k].colour}>{word}</text>
                         ))}
                       </g>
                     ))}

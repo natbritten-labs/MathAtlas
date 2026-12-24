@@ -61,7 +61,7 @@ export function JoinYourSides() {
                 {edge(line, [5, 0, 1], INK.you)}
                 {edge(line.map((k) => n * (n - 1) + k), [4, 3, 2], INK.you)}
                 {edge(line.map((k) => k * n), [5, 4, 3], INK.other)}
-                {edge(line.map((k) => k * n + n - 1), [1, 2, 3], INK.other)}
+                {edge(line.map((k) => k * n + n - 1), [1, 2], INK.other)}
                 {board.map((c, i) => {
                   const p = centre(i);
                   const good = shown && mine && wins?.includes(i);

@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
 import { makeRng } from '@/lib/codes/random';
 import { afterMove, heapMoves, heapValue, nimSum, sumMoves, winningMoves, type Heap, type HeapMove } from '@/lib/game-theory/impartial';
-import { Board, Caption, Key, Tile, list, plural } from '../shared/Kit';
+import { Board, Caption, Key, Tile, list } from '../shared/Kit';
 import { INK } from '../shared/palette';
 
 const RULE: Record<Heap['game'], string> = {
@@ -92,7 +92,7 @@ export function AddGamesTogether() {
                 ? 'Move in any one game. When nothing can be moved anywhere, whoever has to move loses.'
                 : sum === 0
                   ? `The values cancel, so you are lost against perfect play.${start === 'twins' && heaps.length === 2 && heaps[0].size === heaps[1].size ? ' With twins it is easy to see why: whatever you do in one, the opponent copies in the other.' : ''}`
-                  : `The values leave ${sum}, so you can win. Look for one of ${plural(wins.length, 'move')} in ${list([...new Set(wins.map((w) => (heaps[w.heap].game === 'nim' ? 'Nim' : `“${heaps[w.heap].game}”`)))], 'or')}.`}
+                  : `The values leave ${sum}, so you can win. ${wins.length === 1 ? 'The only winning move is' : `There are ${wins.length} winning moves,`} in ${list([...new Set(wins.map((w) => (heaps[w.heap].game === 'nim' ? 'Nim' : `“${heaps[w.heap].game}”`)))], 'or')}.`}
         </DemoCallout>
         <DemoNote>Knowing who wins each game alone is not enough: two games that the first player wins can add up to one that they lose. The values carry just enough more to combine.</DemoNote>
       </DemoControls>

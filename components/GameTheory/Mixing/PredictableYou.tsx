@@ -34,7 +34,7 @@ export function PredictableYou() {
   const last = rounds[n - 1];
   // With chance moves each round adds +1, 0 or −1 equally often: a variance of 2/3.
   const spread = Math.sqrt((2 * n) / 3);
-  const reach = Math.max(6, 2 * spread, ...lead.map(Math.abs));
+  const reach = Math.max(6, 2 * Math.sqrt((2 * Math.max(20, n)) / 3), ...lead.map(Math.abs));
 
   return (
     <DemoFrame>
@@ -45,7 +45,7 @@ export function PredictableYou() {
         </div>
         <PixelSvg height={190} label={`Your lead after ${n} rounds is ${now}.`}>
           {(w, h) => {
-            const box = { left: 36, right: w - 12, top: 26, bottom: h - 34 };
+            const box = { left: 36, right: w - 16, top: 26, bottom: h - 34 };
             const x = linear(0, Math.max(20, n), box.left, box.right);
             const y = linear(-reach, reach, box.bottom, box.top);
             const cone = Array.from({ length: 31 }, (_, i) => (i / 30) * Math.max(20, n));

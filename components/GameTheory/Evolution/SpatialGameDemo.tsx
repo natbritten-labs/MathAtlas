@@ -10,6 +10,8 @@ import { INK } from '../shared/palette';
 const SIZE = 75;
 const MOST = 400;
 type Start = 'random' | 'one';
+/** The picture is already in full bloom when the page opens. */
+const FIRST_STEPS = 40;
 const begin = (s: Start): Grid => (s === 'one' ? oneDefector(SIZE) : randomGrid(SIZE, 0.9, makeRng(17)));
 
 /** Cooperators and defectors on a grid, each copying its best neighbour. */
@@ -19,7 +21,17 @@ export function SpatialGameDemo() {
   const [b, setB] = useState(185);
   const [together, setTogether] = useState(true);
   const [kind, setKind] = useState<Start>('one');
-  const [state, setState] = useState(() => { const g = begin('one'); return { grid: g, before: g, seen: [cooperators(g)] }; });
+  const [state, setState] = useState(() => {
+    let grid = begin('one');
+    let before = grid;
+    const seen = [cooperators(grid)];
+    for (let k = 0; k < FIRST_STEPS; k++) {
+      before = grid;
+      grid = stepTogether(grid, 1.85);
+      seen.push(cooperators(grid));
+    }
+    return { grid, before, seen };
+  });
   const [playing, setPlaying] = useState(false);
   const wait = useRef(0);
   const rng = useRef(makeRng(5));
@@ -60,7 +72,7 @@ export function SpatialGameDemo() {
           <canvas ref={canvas} width={SIZE} height={SIZE} role="img" aria-label={`Grid of ${SIZE} by ${SIZE} players, ${percent(share)} cooperating.`} className="mx-auto w-full max-w-80 rounded" style={{ imageRendering: 'pixelated', aspectRatio: '1' }} />
           <PixelSvg height={240} label={`Cooperators: ${percent(share)} after ${n} steps.`}>
             {(w, h) => {
-              const box = { left: 42, right: w - 12, top: 26, bottom: h - 34 };
+              const box = { left: 42, right: w - 16, top: 26, bottom: h - 34 };
               const last = Math.max(50, n);
               const x = linear(0, last, box.left, box.right);
               const y = linear(0, 1, box.bottom, box.top);

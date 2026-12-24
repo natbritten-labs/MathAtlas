@@ -47,7 +47,7 @@ export function BuildARoad() {
                   const mid = [p[0] + (q[0] - p[0]) * 0.5, p[1] + (q[1] - p[1]) * 0.5];
                   // Labels sit outside the diamond, and beside the shortcut.
                   const up = k === 0 || k === 1 ? -1 : 1;
-                  const place = k === 4 ? [mid[0] + 10, mid[1] - 4] : [mid[0] + (k % 2 === 0 ? -8 : 8), mid[1] + up * 14 + (up > 0 ? 8 : -8)];
+                  const place = k === 4 ? [mid[0] + 10, mid[1] - 4] : [mid[0] + (k % 2 === 0 ? -8 : 8), mid[1] + up * (Math.abs(q[0] - p[0]) > 200 ? 28 : 14) + (up > 0 ? 8 : -8)];
                   const anchor = k === 4 ? 'start' : k % 2 === 0 ? 'end' : 'start';
                   const formula = `${r.fixed || !r.slope ? plain(r.fixed) : ''}${r.slope ? `${r.fixed ? ' + ' : ''}${plain(r.slope)} × share` : ''}`;
                   return (

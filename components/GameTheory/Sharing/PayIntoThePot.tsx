@@ -14,26 +14,32 @@ const NAMES = ['you', 'first matcher', 'second matcher', 'free rider'];
 const COLOURS = [INK.you, INK.good, INK.third, INK.other];
 interface Round { gifts: number[]; points: number[]; income: number[] }
 
+/** One more round. The other three decide from finished rounds only, never from the reader's new gift. */
+function nextRound(rounds: Round[], give: number, m: number, punish: boolean, rng: () => number): Round[] {
+  const last = rounds[rounds.length - 1];
+  const others = (i: number) => (last ? last.gifts.reduce((s, g, k) => s + (k === i ? 0 : g), 0) / 3 : null);
+  const gifts = TEMPERS.map((t, i) => (t === 'you' ? give : gift(t, PURSE, others(i), punish && last ? last.points[i] : 0, last ? last.gifts[i] : null, rng)));
+  const { received: points, given } = punish ? fines(gifts, TEMPERS) : { received: gifts.map(() => 0), given: gifts.map(() => 0) };
+  // Each point costs its target three tokens and the person giving it one.
+  const income = potIncome(gifts, PURSE, m).map((v, i) => v - 3 * points[i] - given[i]);
+  return [...rounds, { gifts, points, income }];
+}
+
 /** A public pot for four: every token given helps the group and costs the giver. */
 export function PayIntoThePot() {
-  const [rounds, setRounds] = useState<Round[]>([]);
+  const [rounds, setRounds] = useState<Round[]>(() => {
+    // Three rounds are on the table when the page opens.
+    const chance = makeRng(6);
+    return [12, 12, 12].reduce<Round[]>((rs, g) => nextRound(rs, g, 1.6, false, chance), []);
+  });
   const [give, setGive] = useState(12);
   const [times, setTimes] = useState(16);
   const [punish, setPunish] = useState(false);
-  const rng = useRef(makeRng(6));
+  const rng = useRef(makeRng(7));
   const last = rounds[rounds.length - 1];
   const over = rounds.length >= ROUNDS;
   const m = times / 10;
-  const play = () => {
-    if (over) return;
-    const others = (i: number) => (last ? last.gifts.reduce((s, g, k) => s + (k === i ? 0 : g), 0) / 3 : null);
-    // The others decide from finished rounds only, before the reader's gift is known to them.
-    const gifts = TEMPERS.map((t, i) => (t === 'you' ? give : gift(t, PURSE, others(i), punish && last ? last.points[i] : 0, last ? last.gifts[i] : null, rng.current)));
-    const { received: points, given } = punish ? fines(gifts, TEMPERS) : { received: gifts.map(() => 0), given: gifts.map(() => 0) };
-    // Each point costs its target three tokens and the person giving it one.
-    const income = potIncome(gifts, PURSE, m).map((v, i) => v - 3 * points[i] - given[i]);
-    setRounds([...rounds, { gifts, points, income }]);
-  };
+  const play = () => { if (!over) setRounds(nextRound(rounds, give, m, punish, rng.current)); };
   const reset = () => { rng.current = makeRng(6); setRounds([]); };
   const total = rounds.reduce((s, r) => s + r.income[0], 0);
   const average = (r: Round) => r.gifts.reduce((s, g) => s + g, 0) / 4;

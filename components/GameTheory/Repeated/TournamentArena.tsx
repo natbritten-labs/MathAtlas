@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, ToggleButton } from '@/components/shared/DemoControls';
 import { makeRng } from '@/lib/codes/random';
 import { STRATEGIES, playMatch, tournament } from '@/lib/game-theory/repeated';
-import { Bars, Board, Caption, Key, Panels, plain, plural } from '../shared/Kit';
+import { Bars, Board, Caption, Key, Panels, plain } from '../shared/Kit';
 import { INK } from '../shared/palette';
 
 const ROUNDS = 200;
@@ -71,8 +71,8 @@ export function TournamentArena() {
           <ActionButton onClick={() => setSeed(seed + 1)}>Run it again</ActionButton>
         </div>
         <div className="grid grid-cols-2 gap-3">
-          <DemoStat value={level.length > 1 ? `${level.length} level` : byId(winner.id).name} label="at the top" tone="amber" />
-          <DemoStat value={plain(winner.perRound)} label="points a round; steady cooperation pays 3" />
+          <DemoStat value={plain(winner.perRound)} label={`points a round for ${level.length > 1 ? 'the leaders' : byId(winner.id).name}; steady cooperation pays 3`} tone="amber" />
+          <DemoStat value={level.length > 1 ? level.length : plain(winner.perRound - standings[1].perRound)} label={level.length > 1 ? 'strategies level at the top' : 'ahead of second place'} />
         </div>
         <DemoCallout tone="amber">
           {level.length > 1 ? `${level.length === entrants.length ? 'Everybody here' : level.slice(0, 3).map((s) => byId(s.id).name).join(', ') + (level.length > 3 ? ' and others' : '')} finished level or within a hair.` : `${byId(winner.id).name} wins this field of ${entrants.length}. ${byId(winner.id).rule}`}{' '}

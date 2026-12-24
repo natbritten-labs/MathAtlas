@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { allEquilibria } from '@/lib/game-theory/bimatrix';
 import { sign, sub, toNumber, add } from '@/lib/game-theory/exact';
-import { Board, DragSvg, Key, Panels, PayoffTable, linear, percent, plain, useTypedGame } from '../shared/Kit';
+import { Board, DragSvg, Key, Panels, PayoffTable, linear, plain, useTypedGame } from '../shared/Kit';
 import { INK } from '../shared/palette';
 
 const GAMES = {
@@ -71,8 +71,8 @@ export function NashEquilibriumVisualizer() {
                   <rect x={x(0)} y={y(1)} width={x(1) - x(0)} height={y(0) - y(1)} fill={always(mine) ? 'rgba(56,189,248,0.14)' : always(theirs) ? 'rgba(251,146,60,0.14)' : INK.panel} />
                   {[0, 0.5, 1].map((v) => (
                     <g key={v} fontSize={11} fill={INK.dim}>
-                      <text x={x(v)} y={h - 22} textAnchor="middle">{percent(v)}</text>
-                      <text x={36} y={y(v) + 4} textAnchor="end">{v * 100}%</text>
+                      <text x={x(v)} y={h - 22} textAnchor="middle">{v * 100}%</text>
+                      <text x={32} y={y(v) + 4} textAnchor="end">{v * 100}%</text>
                     </g>
                   ))}
                   <text x={(x(0) + x(1)) / 2} y={h - 6} textAnchor="middle" fontSize={12} fill={INK.you}>how often you play {moves[0]}</text>
