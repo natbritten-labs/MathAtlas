@@ -28,7 +28,7 @@ export default function AngularMomentumPage() {
 
       <DemoSection title="Waves on a Sphere" try="Change l and m, turn the shape, and paint the same wave on a ball." demo={<SphereDemo />} minHeight={900}>
         <Prose>
-          The waves that fit on a sphere are called spherical harmonics and written Y<sub>lm</sub>. The number l counts the circles where the wave is zero, and m counts how often the phase turns on the way round the axis. They are also the states of definite angular momentum:
+          The waves that fit on a sphere are called spherical harmonics and written Y<sub>lm</sub>. The number m counts how often the phase turns on the way round the axis. A wave that runs round has l − |m| circles where it is zero, and the standing wave made from m and −m has l of them. They are also the states of definite angular momentum:
         </Prose>
         <Formula>L² = l(l + 1) ħ²,&nbsp; L<sub>z</sub> = mħ,&nbsp; m = −l, …, l</Formula>
         <Prose>
@@ -73,7 +73,7 @@ export default function AngularMomentumPage() {
         <ul className="space-y-2 text-sm">
           <li>Waves on a sphere are labelled by l, the number of nodal circles, and m, the turns of phase around the axis.</li>
           <li>The length of the angular momentum and one component can be definite together. The other two components then have a spread.</li>
-          <li>The largest component, lħ, is always less than the length √(l(l + 1)) ħ.</li>
+          <li>The largest component, lħ, is less than the length √(l(l + 1)) ħ whenever l is not zero.</li>
           <li>A tumbling molecule has evenly spaced lines, and their spacing gives the length of its bond.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">

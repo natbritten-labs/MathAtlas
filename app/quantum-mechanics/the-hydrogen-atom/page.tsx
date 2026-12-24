@@ -84,7 +84,7 @@ export default function HydrogenAtomPage() {
       <SummaryCard title="Key Takeaways" theme="emerald">
         <ul className="space-y-2 text-sm">
           <li>Every bound state of hydrogen has energy −13.6 eV/n², with n² different clouds at each level, leaving spin aside.</li>
-          <li>A state with number n has n − 1 surfaces where the wave is zero, l of them through the nucleus.</li>
+          <li>Drawn as a standing wave, a state with number n has n − 1 surfaces where the wave is zero, l of them through the nucleus.</li>
           <li>A single level is still and does not shine. A mixture sways at the frequency of the light between its levels.</li>
           <li>With the motion of the nucleus and the refraction of air included, the computed wavelengths agree with measurement to about one part in 70,000.</li>
         </ul>

@@ -57,7 +57,7 @@ export default function TheWaveFunctionPage() {
         <Formula>λ = h/p</Formula>
         <Prose>
           Three years later Clinton Davisson and Lester Germer saw electrons leave a nickel crystal in beams, as X-rays do, and George Paget Thomson saw rings from thin films. Interference has since been seen with
-          atoms, with molecules of thousands of atoms and, in work published in January 2026 by a group in Vienna, with clusters of several thousand sodium atoms. The build-up of a two-slit pattern one particle at a time is in{' '}
+          atoms, with molecules of up to 2,000 atoms and, in work published in January 2026 by a group in Vienna, with clusters of more than 7,000 sodium atoms. The build-up of a two-slit pattern one particle at a time is in{' '}
           <ModuleLink href="/quantum/wave-particle">Wave-Particle Duality</ModuleLink> and <ModuleLink href="/waves-and-optics/waves-and-quanta">Waves and Quanta</ModuleLink>.
         </Prose>
       </DemoSection>

@@ -71,7 +71,7 @@ export default function MeasurementPage() {
       <SummaryCard title="Key Takeaways" theme="emerald">
         <ul className="space-y-2 text-sm">
           <li>The Born rule gives the chance of each result. The result of a single run cannot be predicted from ψ.</li>
-          <li>After a measurement the state is one that would give the same result again if measured at once.</li>
+          <li>After an ideal measurement the state is one that would give the same result again if measured at once. A measurement that absorbs the particle leaves nothing to ask.</li>
           <li>An average can fall where no single result ever does. The spread is a property of the state, and more careful instruments do not shrink it.</li>
           <li>Checking often enough on a system that is slowly changing can hold it still.</li>
         </ul>

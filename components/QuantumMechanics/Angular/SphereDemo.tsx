@@ -106,7 +106,7 @@ export function SphereDemo() {
       <div ref={box}>
         <CanvasBox>
           <Turntable view={view} onChange={setView} label={`The spherical harmonic with l ${l} and m ${m}`}>
-            <canvas ref={ref} className="h-[340px] w-full" role="img" aria-label={`A wave on a sphere with ${l} nodal circles, ${l - am} of them around the axis like parallels and ${am} through the poles`} />
+            <canvas ref={ref} className="h-[340px] w-full" role="img" aria-label={standing || m === 0 ? `A standing wave on a sphere with ${l} circles of zero, ${l - am} of them around the axis like parallels and ${am} through the poles` : `A wave running round a sphere, with ${l - am} circles of zero around the axis and a phase that turns ${am} times on the way round`} />
           </Turntable>
         </CanvasBox>
       </div>
