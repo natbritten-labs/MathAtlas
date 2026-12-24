@@ -30,7 +30,6 @@ uniform vec4 u_c;      // weights of the two states: re, im, re, im
 uniform vec4 u_view;   // cos and sin of turn, cos and sin of tilt
 uniform float u_gain;
 uniform float u_cut;
-uniform float u_jitter;
 vec4 wave(vec3 p) {
   vec3 q = p * 0.5 + 0.5;
   vec4 s = texture(u_cloud, q);
@@ -39,9 +38,9 @@ vec4 wave(vec3 p) {
   return vec4(re, im, re * re + im * im, 0.0);
 }
 vec3 place(vec2 xy, float depth) {
-  // Undo the tilt, then the turn.
+  // Undo the tilt, then the turn. At rest x points right, z up, and y away from the reader.
   float z = xy.y * u_view.z + depth * u_view.w;
-  float b = depth * u_view.z - xy.y * u_view.w;
+  float b = xy.y * u_view.w - depth * u_view.z;
   return vec3(xy.x * u_view.x + b * u_view.y, b * u_view.x - xy.x * u_view.y, z);
 }
 vec3 hue(vec4 w) { return texture(u_wheel, vec2(fract(atan(w.y, w.x) / 6.28318530718 + 1.0), 0.5)).rgb; }
@@ -177,7 +176,7 @@ function drawSlice(ctx: CanvasRenderingContext2D, side: number, c: Cloud, w: [nu
       const X = (2 * (i + 0.5)) / N - 1;
       const Y = 1 - (2 * (j + 0.5)) / N;
       if (X * X + Y * Y > 1) continue;
-      const b = -Y * st;
+      const b = Y * st;
       const at = [X * ca + b * sa, b * ca - X * sa, Y * ct].map((q) => Math.min(c.n - 1, Math.max(0, Math.floor(((q + 1) / 2) * c.n))));
       const k = 4 * (at[2] * c.n * c.n + at[1] * c.n + at[0]);
       const [p, q, r, s] = [c.data[k], c.data[k + 1], c.data[k + 2], c.data[k + 3]];
@@ -208,7 +207,7 @@ export function OrbitalView({ a, b = null, weights, view, onView, cut, exposure 
   name: string;
 }) {
   const palette = usePalette();
-  const gl = useRef<HTMLCanvasElement>(null);
+  const holder = useRef<HTMLDivElement>(null);
   const drawer = useRef<Drawer | null>(null);
   const [state, setState] = useState<'wait' | 'gpu' | 'flat'>('wait');
   const [loaded, setLoaded] = useState(0);
@@ -226,11 +225,16 @@ export function OrbitalView({ a, b = null, weights, view, onView, cut, exposure 
     }
     return 1 / Math.sqrt(s4 / s2 || 1);
   }, [cloud]);
-  const gain = 9 * exposure * (b ? 2 : 1);
+  const gain = 14 * exposure * (b ? 2 : 1);
 
   useEffect(() => {
-    const c = gl.current;
-    if (!c) return;
+    const box = holder.current;
+    if (!box) return;
+    // A fresh canvas each time: one whose context was given up can never have another.
+    const c = document.createElement('canvas');
+    c.width = c.height = 680;
+    c.className = 'h-full w-full';
+    box.appendChild(c);
     let d: Drawer | null = null;
     try {
       d = makeDrawer(c);
@@ -249,6 +253,7 @@ export function OrbitalView({ a, b = null, weights, view, onView, cut, exposure 
       c.removeEventListener('webglcontextlost', lost);
       drawer.current = null;
       d?.dispose();
+      c.remove();
     };
   }, []);
   useEffect(() => {
@@ -267,6 +272,7 @@ export function OrbitalView({ a, b = null, weights, view, onView, cut, exposure 
 
   const over = useCanvas(
     (ctx, w, h) => {
+      ctx.clearRect(0, 0, w, h);
       const side = Math.min(w, h);
       const [cx, cy] = [w / 2, h / 2];
       const R = side / 2;
@@ -284,7 +290,7 @@ export function OrbitalView({ a, b = null, weights, view, onView, cut, exposure 
       if (mark) {
         const [x, y, zz] = mark.map((v) => v / cloud.half);
         const [ca, sa] = [Math.cos(view.turn), Math.sin(view.turn)];
-        disc(ctx, cx + R * (x * ca - y * sa), cy - R * (zz * ct - (x * sa + y * ca) * st), 5, '#ffffff');
+        disc(ctx, cx + R * (x * ca - y * sa), cy - R * (zz * ct + (x * sa + y * ca) * st), 5, '#ffffff');
       }
       const total = cloud.half * 2 * BOHR;
       const bar = [0.1, 0.2, 0.5, 1, 2, 5].find((v) => v > total * 0.12) ?? 5;
@@ -297,7 +303,7 @@ export function OrbitalView({ a, b = null, weights, view, onView, cut, exposure 
 
   return (
     <Turntable view={view} onChange={onView} label={name} className="relative h-[340px] w-full overflow-hidden">
-      <canvas ref={gl} width={680} height={680} aria-hidden className={`absolute left-1/2 top-1/2 h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 ${state === 'flat' ? 'hidden' : ''}`} />
+      <div ref={holder} aria-hidden className={`absolute left-1/2 top-1/2 h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 ${state === 'flat' ? 'hidden' : ''}`} />
       <canvas ref={over} className="absolute inset-0 h-full w-full" role="img" aria-label={name} />
       {state === 'flat' && <p className="absolute right-3 top-3 text-xs text-slate-400">The slice through the middle: this browser cannot draw the cloud.</p>}
     </Turntable>

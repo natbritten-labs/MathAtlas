@@ -48,7 +48,7 @@ function fill(o: Orbital, n: number, half: number, data: Float32Array, offset: n
 }
 
 export function makeCloud(a: Orbital, b: Orbital | null, n: number): Cloud {
-  const half = Math.max(drawRadius(a.n), b ? drawRadius(b.n) : 0) * 0.92;
+  const half = Math.max(drawRadius(a.n), b ? drawRadius(b.n) : 0) * 0.76;
   const data = new Float32Array(4 * n * n * n);
   return { n, half, data, peak: [fill(a, n, half, data, 0), b ? fill(b, n, half, data, 2) : 0] };
 }

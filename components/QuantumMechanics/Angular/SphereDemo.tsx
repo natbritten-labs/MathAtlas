@@ -47,7 +47,8 @@ export function SphereDemo() {
       const [cx, cy] = [w / 2, h / 2];
       const [ca, sa, ct, st] = [Math.cos(view.turn), Math.sin(view.turn), Math.cos(view.tilt), Math.sin(view.tilt)];
       const project = ([x, y, z]: readonly number[], r: number): [number, number, number] => {
-        const [a, b] = [x * ca - y * sa, x * sa + y * ca];
+        // Right-handed: at rest x points right, z up, and y away from the reader.
+        const [a, b] = [x * ca - y * sa, -(x * sa + y * ca)];
         return [cx + R * r * a, cy - R * r * (z * ct - b * st), b * ct + z * st];
       };
       // The axis, behind; and in front once the solid is drawn.
