@@ -3,34 +3,22 @@
 import React from 'react';
 import { ModulePageLayout, ModuleConfig } from '@/components/shared/ModulePageLayout';
 import { GameTheoryIcon } from '@/components/shared/ModuleIcons';
-import {
-  getGameTheoryPageInfo,
-  getPreviousGameTheoryPage,
-  getNextGameTheoryPage,
-} from '@/lib/game-theory-config';
+import { lessonNavigation } from '@/lib/lesson-navigation';
+import { GAME_THEORY_PAGES } from '@/lib/game-theory-config';
 
-const MODULE_CONFIG: ModuleConfig = {
+const CONFIG: ModuleConfig = {
   name: 'Game Theory',
   route: '/game-theory',
   accentColor: 'emerald',
   icon: <GameTheoryIcon />,
 };
 
-interface GameTheoryPageLayoutProps {
-  slug: string;
-  children: React.ReactNode;
-}
+const navigation = lessonNavigation(GAME_THEORY_PAGES);
 
-export function GameTheoryPageLayout({ slug, children }: GameTheoryPageLayoutProps) {
+export function GameTheoryPageLayout({ slug, children }: { slug: string; children: React.ReactNode }) {
   return (
-    <ModulePageLayout
-      slug={slug}
-      moduleConfig={MODULE_CONFIG}
-      getPageInfo={getGameTheoryPageInfo}
-      getPreviousPage={getPreviousGameTheoryPage}
-      getNextPage={getNextGameTheoryPage}
-    >
-      {children}
+    <ModulePageLayout slug={slug} moduleConfig={CONFIG} {...navigation}>
+      <div className="space-y-12">{children}</div>
     </ModulePageLayout>
   );
 }

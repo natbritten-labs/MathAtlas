@@ -846,6 +846,14 @@ const PRONUNCIATIONS = [
   ['\\bnimbers\\b', 'nim-bers'],
   ['\\bGale-Shapley\\b', 'Gayl-Shapley'],
   ['\\bBouton\\b', 'Boo-ton'],
+  ['\\bDresher\\b', 'Dresh-er'],
+  ['\\bSchelling\\b', 'Shelling'],
+  ['\\bAumann\\b', 'Ow-mahn'],
+  ['\\bSelten\\b', 'Zel-ten'],
+  ['\\bKalai\\b', 'Kah-lye'],
+  ['\\bSmorodinsky\\b', 'Smoh-roh-din-skee'],
+  ['\\bOstrom\\b', 'Oss-trum'],
+  ['\\bBraess\\b', 'Brace'],
 
   // Measure theory terms
   ['\\bLebesgue\\b', 'Leh-beg'],

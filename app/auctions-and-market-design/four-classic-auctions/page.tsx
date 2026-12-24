@@ -128,9 +128,9 @@ export default function FourClassicAuctionsPage() {
             auctions, and frequently overbid in second-price auctions too, even though bidding one’s value is dominant there.
           </p>
           <p>
-            For the auction as a game in its own right, alongside other games, see the auctions lesson in{' '}
-            <ModuleLink href="/game-theory/auctions">
-              Game Theory
+            For the auction as a game in its own right, alongside other games, see{' '}
+            <ModuleLink href="/game-theory/designing-the-rules">
+              Designing the Rules
             </ModuleLink>
             .
           </p>

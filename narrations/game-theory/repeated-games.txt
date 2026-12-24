@@ -1,13 +1,9 @@
-In a one-shot Prisoner's Dilemma, defection is inevitable. But what happens when the same two players meet again and again? Everything changes.
+In a single prisoner's dilemma, defecting always pays. But most of the people we deal with we will meet again. When there is a tomorrow, what I do today can be rewarded or punished, and cooperation becomes possible even between the selfish.
 
-In a repeated game, today's choices affect tomorrow's outcomes. If I cooperate now, you might reward me with cooperation later. If I defect, you might punish me. The shadow of the future creates incentives that don't exist in a single encounter.
+Around 1980 Robert Axelrod invited experts to send in programs for a tournament of the repeated game. The shortest program won. It was called Tit for Tat. It cooperates first, and then does whatever the other player did last time. In the first demo you can hold your own tournament. In the coloured strips green means cooperate and red means defect. Now add a few slips, so that moves sometimes come out wrong. Two copies of Tit for Tat can fall into a long feud over a single mistake, and strategies that forgive do better.
 
-Around 1980, the political scientist Robert Axelrod ran a groundbreaking experiment. He invited game theorists, mathematicians, and computer scientists to submit strategies for an iterated Prisoner's Dilemma tournament. Each strategy would play every other strategy over two hundred rounds. The winner was the one with the highest total score.
+Was Tit for Tat the best strategy, then? The second demo tries every possible field of entrants. The winner changes with the field, and Tit for Tat, in yellow, wins only some of them. A tournament tells you about the company as much as about the strategy.
 
-The winning strategy was astonishingly simple: Tit-for-Tat. Cooperate on the first move, then do whatever your opponent did last round. That's it.
+In the third demo you build a strategy from four chances: how likely you are to cooperate after each kind of round. The first setting is an extortioner. Every opponent's result falls on one straight line. They can improve their own score only by improving yours three times as much. William Press and Freeman Dyson found this in 2012, more than sixty years after the game was invented, and it came as a surprise. But look at the average. The extortioner finishes ahead of its opponents and still does not earn much.
 
-Axelrod identified four properties that made it successful. First, it's nice — it starts with cooperation and never defects first. Second, it's retaliatory — it punishes defection immediately. Third, it's forgiving — it returns to cooperation as soon as the opponent does. Fourth, it's clear — opponents can easily understand and predict its behavior.
-
-Run the tournament in the simulator and see for yourself. Toggle different strategies in and out and notice how the results change. Tit-for-Tat doesn't win every individual match — it can never score higher than its opponent in any single match. But it accumulates high scores across many matches because it elicits cooperation from cooperative strategies while limiting losses against defectors.
-
-The lesson extends far beyond abstract games. From international diplomacy to biological evolution, the principle holds: when interactions are repeated and the future matters, cooperation can emerge and sustain itself through simple, reciprocal strategies.
+The last demo asks what patience can support. The green area shows the averages that two players could keep up by the threat of ending cooperation for good. More patience makes it grow. It includes fair deals and very unfair ones. So the future makes cooperation possible, but it does not choose the terms.

@@ -927,18 +927,18 @@ export const MATH_MODULES = [
   {
     id: 'game-theory',
     title: 'Game Theory',
-    description: 'Nash equilibria, tournaments, auctions, and evolutionary dynamics',
+    description: 'What to do when the best move depends on someone else — payoff tables, Nash equilibrium, mixed strategies, the minimax theorem, coordination, credible threats, poker and bluffing, the repeated prisoner’s dilemma, evolution, shared resources, bargaining, coalitions, mechanism design, Nim and Hackenbush',
     longDescription:
-      'Explore the mathematics of strategic interaction. Build payoff matrices, visualize Nash equilibria, '
-      + 'run Axelrod-style Prisoner\'s Dilemma tournaments, watch populations evolve via replicator dynamics, '
-      + 'compare auction formats, animate the Gale-Shapley matching algorithm, and play Nim against an AI.',
+      'Type any payoffs and find every equilibrium in exact fractions, play rock, paper, scissors against a program that hunts for habits, compare the minimax theorem with thousands of penalty kicks, burn a bridge to win a war, '
+      + 'play three-card poker against its exact solution and train a stronger player in your browser, run a prisoner’s dilemma tournament, let hawks and doves evolve, open a road that slows everybody down, '
+      + 'bargain over a shrinking pie, measure voting power in the European Union, divide a cake without envy, and play Nim, Chomp and Hex against a perfect opponent.',
     accentColor: 'emerald',
     features: [
-      'Interactive payoff matrix builder with Nash solver',
-      'Best response curve visualization',
-      'Axelrod-style iterated Prisoner\'s Dilemma tournament',
-      'Spatial evolutionary game with cooperator clusters',
-      'Play Nim against a Sprague-Grundy AI',
+      'An exact solver that lists every equilibrium of the game you type, whole families included',
+      'Kuhn and Leduc poker solved live, with the cost of each of your choices worked out',
+      'A repeated prisoner’s dilemma arena, and memory-one strategies you design with sliders',
+      'Traffic, fishing and voting power computed on networks and rules you can change',
+      'Perfect opponents for Nim, Kayles, Hackenbush, Chomp and small Hex boards',
     ],
     pages: GAME_THEORY_PAGES,
   },

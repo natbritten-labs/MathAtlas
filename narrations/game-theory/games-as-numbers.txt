@@ -1,0 +1,11 @@
+How far ahead are you? In some games the answer is a number, and it can be a fraction.
+
+In the first demo you cut the blue edges and the computer cuts the red ones. Whatever loses touch with the ground falls away. If you run out of edges, you lose. A single blue edge is worth one move to you. But put a red edge on top of it, and it is worth exactly half a move. You can check that. Two such stalks beside one red edge are perfectly balanced, and whoever starts will lose.
+
+John Conway saw that these games do arithmetic. The second demo builds the numbers from nothing, one day at a time. Zero is born first, then one and minus one, then a half. If your best move leads to one number and your opponent's to a larger one, the game is worth the oldest number strictly between them, marked in yellow. That is not always the one in the middle.
+
+In games worth a number, nobody is eager to move. The third demo is the opposite. On each card the blue figure is what you get by moving there first, and the red figure is what happens if your opponent does. The orange bar shows how hot the card is. The hottest is the one to take, even when another has a bigger number on it.
+
+The fourth demo is a bar of chocolate with one poisoned square. The first player can always win, and here is the proof. If the smallest bite, the far corner, were a mistake, your opponent would have a winning reply. But you could have made that very bite yourself, at the start. So a winning move exists, and the proof tells you nothing about where it is.
+
+The same trick works for Hex, in the last demo. Blue joins top to bottom, and orange joins side to side. On this small board the computer has tried everything. On the usual board of eleven by eleven we know that the first player can win, but nobody has proved how.

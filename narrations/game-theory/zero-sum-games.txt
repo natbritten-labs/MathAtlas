@@ -1,0 +1,9 @@
+Suppose that whatever you win, somebody else loses. That sounds like the harshest kind of game, but it is also the one we understand best. You do not need to guess what your opponent will do. You can choose the mix whose worst case is as good as possible.
+
+The first demo shows how. You mix two rows, and each orange line is one of your opponent's replies. For any mix, your worst case is the lowest line, drawn in blue. Together these make a roof. Slide until you stand at the peak. Now look at the violet line. It is the lowest level to which the other player can hold you, if they mix as well as they can. It touches the roof exactly at the peak. John von Neumann proved in 1928 that this always happens, and the common number is called the value of the game.
+
+With more choices there is no picture to draw, but the question is the same. In the second demo you share out weights by hand, and a rival who knows them picks the reply that hurts you most. Then ask the solver. It uses linear programming, and it returns two mixes at once, one for each side. Each proves that the other cannot be improved.
+
+Do people play like this? The third demo uses real penalty kicks, more than nine thousand of them. The bars show what kickers and goalkeepers did, and the yellow marks show the calculated mix. They are about one percentage point apart. That is an average over many players, and averages can hide a good deal, but it is still impressive.
+
+In the last demo neither player knows any theory. Each simply answers the other's record so far. The orange and blue lines close in on the value from both sides. The process is slow and it swings back and forth, but in games of pure opposition it always gets there.

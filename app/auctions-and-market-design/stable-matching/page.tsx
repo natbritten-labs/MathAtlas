@@ -25,9 +25,7 @@ export default function StableMatchingPage() {
           stable matching do you pick, and will people tell you the truth about what they want?
         </p>
         <p>
-          The <ModuleLink href="/game-theory/matching">Matching lesson in Game Theory</ModuleLink>{' '}
-          steps through the one-to-one algorithm. Here the hospitals have several posts, you can build matchings yourself, and
-          the question of honesty is computed rather than asserted.
+          Here the hospitals have several posts, you can build matchings yourself, and the question of honesty is computed rather than asserted.
         </p>
       </PageHeader>
 

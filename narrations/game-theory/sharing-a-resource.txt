@@ -1,0 +1,9 @@
+Fish, clean air and a quiet road have something in common. If I use a little more, I get all of the benefit, and the harm is shared by everybody. When all of us reason that way, we can end up where nobody wanted to be.
+
+In the first demo four players each have twenty tokens. Whatever goes into the pot grows and is shared equally. Each token you give brings the group more than a token, and brings you less than half of one. Your gifts are blue and the free rider is orange. The two matchers are not greedy, but they give a little less than the others did, and so the gifts slide. Let them pay to fine low givers, and see what changes.
+
+The second demo is a fishing ground. The green dot is the effort that would earn the boats most together. The red dot is where they end up when each decides alone. For many years people drew a gloomy lesson from this, that anything shared is doomed. Elinor Ostrom went to look. She found villages that had managed forests, meadows and water together for centuries, with rules they made themselves, and modest penalties. She shared a Nobel prize for it in 2009.
+
+The third demo is the strangest. Drivers travel from Home to Work, and everybody picks the quickest route. Open a shortcut that takes no time at all, and every journey becomes fifteen minutes longer. No driver has made a mistake. Dietrich Braess described this in 1968. Try editing the roads and see how special the case is.
+
+How bad can selfish driving be? In the last demo two roads are enough for the worst case. If delays grow in a straight line, choosing for yourself never costs more than a third extra on average, however large the network. If roads jam more suddenly, there is no such limit. The first result is quite cheerful. It says that a little selfishness does limited damage, at least on roads that jam gently.

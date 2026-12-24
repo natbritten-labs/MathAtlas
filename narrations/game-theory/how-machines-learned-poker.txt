@@ -1,0 +1,11 @@
+A chess program looks ahead. In poker that alone is not enough, because the cards that matter are face down. So how did computers learn to play better than almost everybody? They learned from regret.
+
+The idea is simple enough for rock, paper, scissors. After every round, ask what each move would have earned you, and add up the differences. Then play each move in proportion to how much you regret not having played it. In the first demo the thin lines swing wildly, but the thick lines, which are averages, settle towards a third each.
+
+The second demo does the same for a whole poker game. The program knows the rules and nothing else. At each decision it keeps a record of its regrets, and it plays against itself. The yellow line shows how much a perfect opponent could win from its average strategy. It falls and falls. The violet line, for its latest strategy, does not. It is the average that learns. Before long the program starts to bet with its worst card. Nobody taught it to bluff.
+
+You can then play against what it learned, or against the version that had only one pass at the game.
+
+This method was published in 2007. In 2015 a team in Alberta used a faster version to solve two-player limit hold'em, as nearly as anybody could notice in a lifetime of play. No-limit poker is far too large for that. Programs beat leading professionals at it in 2017, and at a table of six in 2019, but they play very well rather than perfectly.
+
+The last demo shows why care is needed. It is a game with three choices where both players can miss. The two learners chase one another round the triangle for ever, and even their averages never settle. The promise that self-play leads to an equilibrium belongs to two-player games in which one side's gain is the other's loss. Elsewhere, it may or may not.

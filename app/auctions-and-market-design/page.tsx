@@ -39,7 +39,7 @@ export default function AuctionsAndMarketDesignOverview() {
         <ModuleLink href="/game-theory">
           Game Theory
         </ModuleLink>{' '}
-        for equilibrium and a first look at auctions and the Gale–Shapley algorithm,{' '}
+        for equilibrium, bluffing and the rules that people try to cheat,{' '}
         <ModuleLink href="/social-choice">
           Voting and Social Choice
         </ModuleLink>{' '}

@@ -60,7 +60,7 @@ export default function SugarscapePage() {
             how a population of simple, autonomous agents could grow it. “If you didn’t grow it, you didn’t explain it.”
           </p>
           <p>
-            See also: <ModuleLink href="/game-theory/evolutionary">Evolutionary Game Theory</ModuleLink>,
+            See also: <ModuleLink href="/game-theory/evolutionary">Games Without Thinking</ModuleLink>,
             where strategies spread or die out according to how well they do.
           </p>
         </DeepDive>
