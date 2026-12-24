@@ -36,7 +36,7 @@ export function MarsPicture() {
         <Panels>
           <div className="space-y-1">
             <Caption>First picture: what the camera saw</Caption>
-            <PaintGrid cols={MARS_WIDTH} rows={MARS_HEIGHT} max={440} smooth colour={sent} label="Volcanic craters at the summit of Olympus Mons on Mars, photographed by Mariner 9." />
+            <PaintGrid cols={MARS_WIDTH} rows={MARS_HEIGHT} max={440} smooth colour={sent} label="Volcanic craters at the summit of Ascraeus Mons on Mars, photographed by Mariner 9." />
           </div>
           <div className="space-y-1">
             <Caption>Second picture: what the ground receives. {NAMES[how]}.</Caption>
@@ -53,16 +53,18 @@ export function MarsPicture() {
         </div>
         <DemoCallout tone={how === 'soft' ? 'emerald' : undefined}>
           {how === 'plain'
-            ? `Each dot is six bits, and one wrong bit can turn black into grey or white. ${percent(share('plain'))} of the dots are wrong. Now send the same picture, with the same total energy, using the code.`
+            ? `Each dot is six bits, and one wrong bit can turn black into grey or white. ${all.plain.wrong ? percent(share('plain')) : 'None'} of the dots are wrong. Now send the same picture, with the same total energy, using the code.`
             : how === 'hard'
-              ? `The code spreads six bits over 32 weak pulses. Rounding each pulse to 0 or 1 before decoding throws away how sure we were of it, and ${percent(share('hard'))} of the dots are still wrong.`
-              : share('soft') < share('plain')
-                ? `Each of the 32 pulses is so weak that many are read wrongly, yet the decoder weighs them all together. ${percent(share('soft'))} of the dots are wrong, against ${percent(share('plain'))} with no code and the same energy.`
+              ? `The code spreads six bits over 32 weak pulses. Rounding each pulse to 0 or 1 before decoding throws away how sure we were of it, ${all.hard.wrong ? `and ${percent(share('hard'))} of the dots are still wrong.` : 'though at this energy no dot is wrong.'}`
+              : all.soft.wrong + all.plain.wrong === 0
+                ? 'With this much energy the picture arrives whole even without a code. Lower the energy to see what the code is for.'
+                : share('soft') < share('plain')
+                ? `Each of the 32 pulses is so weak that many are read wrongly, yet the decoder weighs them all together. ${all.soft.wrong ? percent(share('soft')) : 'None'} of the dots are wrong, against ${percent(share('plain'))} with no code and the same energy.`
                 : `Below a certain energy the code does no better than nothing: here ${percent(share('soft'))} against ${percent(share('plain'))}. Every code has such a point.`}
         </DemoCallout>
         <DemoNote>
-          The comparison is fair on energy, not on bandwidth: the coded picture uses over five times as many pulses, each correspondingly weaker. A decibel scale: 3 dB more is twice the energy. Picture: the summit of Olympus Mons, Mariner 9,{' '}
-          <a href="https://images.nasa.gov/details/PIA02999" className="text-module hover:underline">NASA/JPL PIA02999</a>, cropped and reduced to {MARS_WIDTH} × {MARS_HEIGHT} dots of 64 greys.
+          The comparison is fair on energy, not on bandwidth: the coded picture uses over five times as many pulses, each correspondingly weaker. A decibel scale: 3 dB more is twice the energy. Picture: the summit of Ascraeus Mons, Mariner 9,{' '}
+          <a href="https://science.nasa.gov/photojournal/mariner-9-views-ascraeus-mons-standing-above-the-martian-dust-storm" className="text-module hover:underline">NASA/JPL PIA02999</a>, cropped and reduced to {MARS_WIDTH} × {MARS_HEIGHT} dots of 64 greys.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

@@ -45,7 +45,7 @@ export default function DiscsAndBurstsPage() {
           </p>
           <p>
             In playback the inner code goes first. It mends the odd wrong byte. When it meets a scratch it cannot mend anything, but it can tell, and it marks the whole row as unreliable. The shuffle is undone, and the marks scatter: each outer codeword receives a few bytes that are marked as bad.
-            Known gaps cost half as much as unknown errors, so 4 check bytes fill 4 of them. With a step of 4 frames that comes to 16 frames in a row, about 4,000 bits as recorded on the track.
+            Known gaps cost half as much as unknown errors, so 4 check bytes fill 4 of them. With a step of 4 frames that comes to 16 frames in a row: about 4,000 bits of music and checks, on 2.8 millimetres of track. The figure usually quoted, 2.5 millimetres, is a little more cautious.
           </p>
           <p>
             Beyond that the disc relies on the ear. Even-numbered and odd-numbered samples are recorded far apart, so a long scratch usually leaves every lost sample with two good neighbours.

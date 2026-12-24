@@ -1,6 +1,8 @@
 /**
- * The summit of Olympus Mons above the Martian dust storm, photographed by Mariner 9.
+ * The summit of Ascraeus Mons above the Martian dust storm, photographed by Mariner 9.
  * NASA/JPL image PIA02999, https://images.nasa.gov/details/PIA02999, retrieved 2026-12-23. Credit: NASA/JPL.
+ * That page still says Olympus Mons; NASA corrected the caption to Ascraeus Mons in 2017:
+ * https://science.nasa.gov/photojournal/mariner-9-views-ascraeus-mons-standing-above-the-martian-dust-storm
  * NASA media are generally free of copyright in the United States (https://www.nasa.gov/nasa-brand-center/images-and-media/).
  *
  * Cropped to the calderas, reduced to 96 × 72 pixels, contrast stretched, and quantised to 64 greys, the

@@ -78,7 +78,7 @@ export default function ProtectingAQubitPage() {
             qubit on the chip by a factor of 2.4.
           </p>
           <p>
-            Others followed. A Harvard and QuEra group reported a factor of 2.14 with neutral atoms (Nature, published online in 2025), and a team at the University of Science and Technology of China reported 1.40 on a superconducting chip (Physical Review Letters, December 2025). An IBM preprint of October 2026 (arXiv 2610.23840)
+            Others followed. A Harvard and QuEra group reported a factor of 2.14 with neutral atoms (Nature, published online in 2025), and a team at the University of Science and Technology of China reported 1.40 on a superconducting chip (Physical Review Letters, December 2025). A preprint of October 2026 by researchers using an IBM processor over the cloud (<a href="https://arxiv.org/abs/2610.23840" className={LINK}>arXiv:2610.23840</a>) reports factors of 1.68 and 1.85 and
             has not yet been refereed.
           </p>
           <p>

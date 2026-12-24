@@ -64,7 +64,7 @@ const PRONUNCIATIONS = [
   ['\\bLuby\\b', 'LOO-bee'],
   ['\\bMasahiro Hara\\b', 'mah-sah-HEE-roh HAH-rah'],
   ['\\bDENSO\\b', 'DEN-soh'],
-  ['\\bOlympus Mons\\b', 'oh-LIM-pus MONZ'],
+  ['\\bAscraeus Mons\\b', 'as-KREE-us MONZ'],
   // Complex Analysis names (checked against every narration: none of these patterns occurs in another module)
   ['\\bRouché\\b', 'roo-SHAY'],
   ['\\bCasorati\\b', 'kah-zoh-RAH-tee'],

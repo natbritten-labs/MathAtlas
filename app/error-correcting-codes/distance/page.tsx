@@ -53,7 +53,7 @@ export default function DistancePage() {
         demo={<PerfectMap />}
         minHeight={760}
       >
-        <Fact kind="Theorem" name="Tietäväinen, van Lint, 1973">
+        <Fact kind="Theorem" name="Tietäväinen; Zinoviev and Leontiev, 1973">
           Apart from codes with a single word or the whole space, the perfect binary codes are the repetition codes of odd length, codes with the lengths and sizes of Hamming’s, and Golay’s code of length 23.
         </Fact>
         <Drawer title="Why length 90 fails">

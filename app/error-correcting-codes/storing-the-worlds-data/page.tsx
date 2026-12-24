@@ -17,7 +17,7 @@ export default function StoringTheWorldsDataPage() {
   return (
     <CodesPageLayout slug="storing-the-worlds-data">
       <Opening title="Storing the World’s Data">
-        Disks die. The storage company Backblaze publishes its records: 1,170 of its hard drives failed between July and September 2026, about thirteen a day out of some 358,000. Nobody’s files went with them, because no file sits on one disk. This is error correction on its largest scale, and here the hard
+        Disks die. The storage company Backblaze publishes its records: 1,170 of its hard drives failed between July and September 2026, about thirteen a day in a fleet that ended the quarter at 369,682. A file kept on one disk would go with it, so each file is spread over many, with checks. This is error correction on its largest scale, and here the hard
         part is not surviving a failure but repairing it cheaply.
       </Opening>
 

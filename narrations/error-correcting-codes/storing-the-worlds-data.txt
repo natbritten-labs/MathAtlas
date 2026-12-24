@@ -1,4 +1,4 @@
-Disks die. The storage company Backblaze publishes its records, and between July and September of 2026 it lost one thousand one hundred and seventy hard drives, about thirteen a day. The files on them survived, because no file sits on one disk. At this scale the hard part is not surviving a failure. It is repairing it cheaply.
+Disks die. The storage company Backblaze publishes its records, and between July and September of 2026 it lost one thousand one hundred and seventy hard drives, about thirteen a day. A file kept on a single disk would go with it, so each file is spread over many, with checks. At this scale the hard part is not surviving a failure. It is repairing it cheaply.
 
 In the first demo your text is dealt out over six data disks, in blue, with a few check disks in amber. Destroy any you like. With a Reed Solomon code and three check disks, any three losses can be repaired, and the text comes back in green. Destroy a fourth and it is gone. Compare that with keeping two copies. Copies take more space, and two unlucky losses can defeat them.
 

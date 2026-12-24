@@ -116,7 +116,7 @@ export function FountainBucket() {
                   ? `${plural(caught.length, 'drop')} caught and only ${known} tiles known. Most drops mix several unknown tiles and must wait.`
                   : 'Each new tile unlocks drops that were waiting for it, and those reveal more tiles. The rest will come in a rush.'}
         </DemoCallout>
-        <DemoNote>These are Luby’s LT codes with a small number of blocks, so the overhead is large. With many thousands of blocks it falls to a few per cent. Photograph: Olympus Mons from Mariner 9, <a href="https://images.nasa.gov/details/PIA02999" className="text-module hover:underline">NASA/JPL PIA02999</a>.</DemoNote>
+        <DemoNote>These are Luby’s LT codes with a small number of blocks, so the overhead is large. With many thousands of blocks it falls to a few per cent. Photograph: Ascraeus Mons from Mariner 9, <a href="https://science.nasa.gov/photojournal/mariner-9-views-ascraeus-mons-standing-above-the-martian-dust-storm" className="text-module hover:underline">NASA/JPL PIA02999</a>.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );
