@@ -206,6 +206,8 @@ interface Pool {
   workers: Worker[];
   /** Who is waiting for each job's rows. */
   waiting: Map<number, (m: FromWorker, worker: Worker) => void>;
+  /** What each job does if the workers fail: it starts again without them. */
+  failed: Map<number, () => void>;
 }
 let pool: Pool | null | undefined;
 let jobs = 0;
@@ -215,12 +217,19 @@ function openPool(): Pool | null {
   pool = null;
   try {
     const count = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1));
-    const p: Pool = { workers: [], waiting: new Map() };
+    const p: Pool = { workers: [], waiting: new Map(), failed: new Map() };
     for (let i = 0; i < count; i++) {
       const w = new Worker(new URL('./escape.worker.ts', import.meta.url), { type: 'module' });
       w.onmessage = (e: MessageEvent<FromWorker>) => p.waiting.get(e.data.id)?.(e.data, w);
-      // A worker that cannot load leaves the main thread to do the work.
-      w.onerror = () => (pool = null);
+      // A worker that cannot load leaves the main thread to do the work, the pictures under way included.
+      w.onerror = () => {
+        if (pool === p) pool = null;
+        const jobs = [...p.failed.values()];
+        p.waiting.clear();
+        p.failed.clear();
+        for (const other of p.workers) other.terminate();
+        for (const again of jobs) again();
+      };
       p.workers.push(w);
     }
     pool = p;
@@ -253,6 +262,8 @@ export function paintDeep(canvas: HTMLCanvasElement, scene: Scene, look: Look, o
   let stopped = false;
   let timer: ReturnType<typeof setTimeout> | undefined;
   let frame = 0;
+  /** Stops the second attempt, if there had to be one. */
+  let restart = () => {};
   const report = (arithmetic: Arithmetic, done: boolean) => onReport?.({ arithmetic, done, stuck });
 
   const c = orbit && gpuCanHold(scene.view, W) ? openCard() : null;
@@ -265,6 +276,11 @@ export function paintDeep(canvas: HTMLCanvasElement, scene: Scene, look: Look, o
       let row = 0;
       const next = () => {
         if (stopped) return;
+        // The browser can take the graphics card away in the middle of a picture. Start again with whatever there is.
+        if (c.gl.isContextLost()) {
+          restart = paintDeep(canvas, scene, look, onReport);
+          return;
+        }
         load(c, scene, orbit, base, look);
         const to = Math.min(h, row + rows);
         strip(c, ctx, scene, w, h, row, to);
@@ -282,6 +298,7 @@ export function paintDeep(canvas: HTMLCanvasElement, scene: Scene, look: Look, o
     return () => {
       stopped = true;
       cancelAnimationFrame(frame);
+      restart();
     };
   }
 
@@ -297,13 +314,14 @@ export function paintDeep(canvas: HTMLCanvasElement, scene: Scene, look: Look, o
     const k = H / s.canvas.height;
     ctx.drawImage(s.canvas, 0, row, s.canvas.width, rows, 0, row * k, W, rows * k);
   };
-  const p = openPool();
   let release = (): unknown => undefined;
   /** Each pass is a picture `w` wide; the coarse one is there in a moment. */
   const pass = (w: number, then?: () => void) => {
     const h = Math.max(2, Math.round((w * H) / W));
     const s = sheet(w, h);
     if (!s || stopped) return;
+    // Asked for at every pass: the workers may have failed since the last one.
+    const p = openPool();
     let row = 0;
     let left = h;
     const finish = () => (then ? then() : report(kind, true));
@@ -316,19 +334,23 @@ export function paintDeep(canvas: HTMLCanvasElement, scene: Scene, look: Look, o
         worker.postMessage({ id, row, rows: count } satisfies ToWorker);
         row += count;
       };
-      release = () => p.waiting.delete(id);
-      p.waiting.set(id, (m, worker) => {
+      const { waiting, failed, workers } = p;
+      release = () => (waiting.delete(id), failed.delete(id));
+      failed.set(id, () => {
+        if (!stopped) pass(w, then);
+      });
+      waiting.set(id, (m, worker) => {
         if (stopped) return;
         colourRows(s, m.row, m.rows, m.values);
         show(s, m.row, m.rows);
         left -= m.rows;
         if (left <= 0) {
-          p.waiting.delete(id);
+          release();
           show(s); // in one piece, or the edges of the strips show faintly
           finish();
         } else ask(worker);
       });
-      for (const worker of p.workers) {
+      for (const worker of workers) {
         worker.postMessage({ id, scene, orbit, width: w, height: h } satisfies ToWorker);
         ask(worker);
         ask(worker);
