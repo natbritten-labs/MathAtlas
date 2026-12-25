@@ -2756,6 +2756,22 @@ export function ColoringPlaneIcon({ className = '', size = 32 }: IconProps) {
   );
 }
 
+/** Proof assistants: a proof tree, checked down to its root */
+export function ProofAssistantsIcon({ className = '', size = 32 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <path d="M 7 6 L 11.5 13 L 16 6 M 11.5 13 L 16 20.5 L 24.5 13 L 24.5 6" className="stroke-slate-400" strokeWidth="1.5" strokeLinejoin="round" opacity="0.8" />
+      <circle cx="7" cy="6" r="2.6" className="fill-sky-400" />
+      <circle cx="16" cy="6" r="2.6" className="fill-sky-400" />
+      <circle cx="24.5" cy="6" r="2.6" className="fill-sky-400" />
+      <circle cx="11.5" cy="13" r="2.6" className="fill-violet-400" />
+      <circle cx="24.5" cy="13" r="2.6" className="fill-violet-400" />
+      <circle cx="16" cy="22.5" r="6.5" className="fill-violet-500" />
+      <path d="M 12.9 22.6 L 15.2 25 L 19.3 20.2" className="stroke-white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 /** Goldbach's conjecture: two primes on a balance, adding up to one even number */
 export function GoldbachIcon({ className = '', size = 32 }: IconProps) {
   return (
@@ -3280,6 +3296,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'twin-primes': TwinPrimesIcon,
   'goldbach-conjecture': GoldbachIcon,
   'coloring-the-plane': ColoringPlaneIcon,
+  'proof-assistants': ProofAssistantsIcon,
   'diophantine-approximation': DiophantineIcon,
   'skolem-problem': SkolemIcon,
   'schanuels-conjecture': SchanuelIcon,

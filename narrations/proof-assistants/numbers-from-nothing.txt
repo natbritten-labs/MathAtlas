@@ -1,0 +1,9 @@
+Where do numbers come from? In a proof assistant that question has a short answer. You define them, in two lines. There's a number called zero. And for every number there's a next one. That's all, and nothing else is a number.
+
+This way of defining things turns out to be enormously useful. You say how the members of a type can be built, and you've defined the type. In the first demo you can choose the building steps yourself. It opens on trees. There's a blue dot, which needs nothing, and a violet joint, which goes on top of two smaller trees. Add more rounds, and watch how fast they multiply. Then press "Numbers", and you get plain stalks, one for each height. Now press "Nothing to start from". Every step needs something that's already there, and there isn't anything. The type stays empty for ever.
+
+The second demo builds arithmetic. A function on numbers needs two answers. What do you say at zero? And if you already have the answer for k, what do you say for the number after k? Choose one button from each row. Start with zero and keep adding m, and you've invented multiplication. Start with one and keep multiplying, and you get powers. The table fills in as you choose. See if you can find the factorials.
+
+In the third demo, the kernel reads your definition and writes down a rule for using it. Amber boxes are the things you'd have to show. The green box is what you'd get. For the numbers you'll recognise it. Show it for zero, show that it passes from each number to the next, and it holds for all of them. It's mathematical induction, and nobody had to put it in by hand. It came out of the definition.
+
+You can type a definition of your own in the box, and see what rule it gets.

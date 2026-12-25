@@ -5,6 +5,16 @@ import { plainText } from './share/plain-text';
 
 // Each group links both ways, including connections that use different vocabulary.
 const groups: readonly (readonly `/${ModuleId}/${string}`[])[] = [
+  ['/proof-assistants/propositions-as-types', '/logic/proofs-are-programs', '/homotopy-type-theory/rules-of-the-game'],
+  ['/proof-assistants/functions-that-prove', '/theory-of-computation/lambda-calculus'],
+  ['/proof-assistants/for-all-and-exists', '/logic/quantifier-games'],
+  ['/proof-assistants/equality', '/homotopy-type-theory/equality-is-a-space'],
+  ['/proof-assistants/induction-is-recursion', '/proof-techniques/mathematical-induction'],
+  ['/proof-assistants/tactics', '/logic/natural-deduction'],
+  ['/proof-assistants/trying-to-cheat', '/proof-techniques/when-proofs-go-wrong'],
+  ['/proof-assistants/machines-that-find-proofs', '/logic/machines-that-prove'],
+  ['/proof-assistants/a-million-lines', '/fermats-last-theorem/checked-by-machine', '/four-color-theorem/computer-assisted-proof'],
+  ['/proof-assistants/trusting-a-proof', '/logic/incompleteness'],
   ['/quantum-mechanics/spin', '/quantum/bloch-sphere'],
   ['/relativity/speed-of-light', '/waves-and-optics/interference'],
   ['/relativity/lorentz', '/hyperbolic-geometry/hyperboloid-and-klein'],

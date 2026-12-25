@@ -1,0 +1,11 @@
+This is a map of a library. It's called Mathlib, it belongs to the proof assistant Lean, and hundreds of people have written it together since twenty seventeen.
+
+Every point is one file, almost nine thousand of them. In the middle are the files that need nothing else. They say what a function is, or what "and" means. Every step outward is a file that needs one more layer underneath. The slices of the circle are areas: algebra, analysis, topology and so on.
+
+One file is marked in yellow. It proves that the square root of two is irrational. The blue points are everything it rests on, more than sixteen hundred files. That sounds absurd for a proof you could write on a napkin. The napkin proof needs far less. But the library proves things in great generality, and this file is about real numbers, so it stands on everything that was needed to build them. Switch to "what rests on it" and choose the file called Order. Nearly the whole sky turns amber.
+
+The second demo takes theorems from a famous list and shows how much is below each of them. Some of the oldest are the farthest out. The angles of a triangle rest on more files than the binomial theorem does. In Mathlib, a triangle lives in a space with any number of dimensions, and that takes some preparation.
+
+The third demo checks the library all over again. With one worker, that's more than two million lines, one after another. With two workers it takes half the time. Keep adding workers and the blue curve follows the dashed one for a while. Then it goes flat, at the orange line. There's a chain of files, each waiting for the one before, and no crowd of helpers can shorten it.
+
+But think about what's going on here at all. A whole library of mathematics can be checked again from the beginning, by anyone with a computer.

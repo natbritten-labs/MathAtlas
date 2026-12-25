@@ -1,0 +1,9 @@
+You read in the news that a famous problem has been solved, and that a computer checked the proof. Should you believe it?
+
+The first demo turns evidence into a label. Tell it what has been released, who has run the check again, and whether they compared the formal statement with the claim. The lit box is the label you'd find on this site. Look at how it starts. There are Lean files, and somebody without a name says they pass. That gives "claimed", and no more. Change it to a named person with no part in the work, who also compared the statement, and the label moves up. But "proved" waits until mathematicians have accepted it.
+
+The second demo lists what you believe when you believe a theorem. Amber means you're taking it on trust. Press the things you could do. Build the files yourself, print the axioms, run another kernel, read the statement. The amber lines turn green one by one. Two violet lines stay whatever you do. You believe that the rules don't contradict themselves, and that computers don't make the same slip twice in your favor. Now switch to a proof on paper. It has its own list, and its own line that never goes away.
+
+The last demo asks who checks the checker. There are two towers, and the violet one tries to prove that the blue one is free of contradictions. It works when the violet tower is taller. When they're the same height, it fails. Kurt Gödel showed why, in nineteen thirty-one: no consistent system of this kind can vouch for itself. And if the violet tower is cracked, it will prove anything you like, including that all is well.
+
+So trust doesn't go away. What a proof assistant does is make it smaller, and put it where everybody can look at it.

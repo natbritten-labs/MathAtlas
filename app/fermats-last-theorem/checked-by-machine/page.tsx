@@ -111,7 +111,8 @@ export default function CheckedByMachinePage() {
           <li>Fermat had a proof for fourth powers, and almost certainly none for the general case.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
-          See also: <ModuleLink href="/proof-techniques">Proof Techniques</ModuleLink> for the rules of argument that a checker applies, and{' '}
+          See also: <ModuleLink href="/proof-techniques">Proof Techniques</ModuleLink> for the rules of argument that a checker applies,{' '}
+          <ModuleLink href="/proof-assistants">Proof Assistants</ModuleLink> for how the checking works, and{' '}
           <Link href="/fermats-last-theorem/wiles" className={LINK}>
             Wiles and the Modularity of Semistable Curves
           </Link>{' '}

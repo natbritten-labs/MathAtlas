@@ -1,0 +1,9 @@
+Imagine you're handed a proof that is seventeen million lines long. Nobody is going to read it. A computer says it's correct. What do you do?
+
+You ask more exact questions. The first demo has four enormous proofs from twenty twenty-six, written in Lean by AI systems, and six questions about each. Do the files build on somebody else's machine? What do they assume? Does the kernel accept them again, and do other people's kernels agree? Is the final statement the one that was announced? Green marks mean yes. Orange dots mean that some run ended without a verdict. In one case the machine simply ran out of memory. That's a computer giving up, and not a rejection. The last column has no green marks at all. Whether a statement says what people think it says isn't something a program can decide.
+
+The second demo shows how you can judge an answer you haven't read. Somebody writes the question in a short file, and people study that file carefully. The answer can be any length. Then a program compares the two. Look at the answer on screen. The headline is word for word what was asked, and the proof is correct. But the word "double" has been given another meaning. Only one line of the comparison turns rose, and it's the one that matters.
+
+The third demo is about names. Here's a small piece of mathematics about even numbers, and next to it the same thing with every name replaced by a code. The kernel takes exactly as many steps for both. For a reader, one of them is a page of mathematics and the other is noise. In December twenty twenty-six there was a public argument about this. You can read what each side said.
+
+So is a proof a certificate, or is it an explanation? For a long time we didn't have to choose.

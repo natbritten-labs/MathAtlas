@@ -1,0 +1,11 @@
+Suppose you've proved that p implies q. What have you got? One answer is: a machine. Put evidence for p in at one end, and evidence for q comes out at the other. In a proof assistant that isn't a metaphor. The proof is a program, and you can press a button and run it.
+
+The first demo does that. The theorem says that if p and q both hold, then q and p both hold. We feed it two pieces of evidence, one that it's sunny and one that it's warm. Press "one step" and watch the yellow part. That's the piece about to be replaced by something simpler. After a few steps nothing is left to do, and there's your answer: a pair, the other way round. Now choose the proof by induction, that zero plus n is n. It's a loop, and it goes round n times.
+
+At every step, the amber box at the bottom stays the same. The proof changes, but the statement it proves doesn't.
+
+The second demo asks an awkward question. Here are two proofs that every number is either zero or not zero. The one in the blue box works by cases. Run it on three, and it tells you: three is not zero. The one in the orange box uses the axiom of excluded middle, which says that every statement either holds or doesn't. Run that, and it stops at once. The axiom promises that one of the two is true. It never says which.
+
+Nothing is wrong with the axiom. Most mathematicians use it without thinking, and Lean has it too. But a proof that avoids it tells you more.
+
+The third demo writes out all the programs of a type, and draws each one as a little tree. The type on screen takes a function and a starting point. You can leave the starting point alone, or use the function once, twice, three times. Those programs are the numbers. Then try "A to A". There's just one. For "A to A to A" there are two: keep the first, or keep the second.

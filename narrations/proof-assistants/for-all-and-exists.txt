@@ -1,0 +1,11 @@
+What would convince you that something is true of every number? You can't look at them all. But suppose somebody handed you a machine. You put in any number you like, and it gives you back a proof for that number. If the machine never fails, that's as good as a proof for all of them. In a proof assistant it is the proof for all of them.
+
+Try the machine in the first demo. The claim is that every number is either a double, or one more than a double. Slide the blue number, and a green one comes out, with evidence attached. Seven goes in. Three comes out, because seven is three plus three plus one. Notice what's happened. The theorem said only that such a number exists. Running its proof finds the number.
+
+So a proof that something exists is a pair. It holds the thing itself, called the witness, and evidence that it's the right thing.
+
+The second demo puts this to practical use. The blue list has length two, the amber list has length three, and their types say so. Join them, and the type says five. Now ask for the first entry of an empty list. In many languages that crashes while the program is running. Here it's refused before anything runs. The last example is refused as well, though it's perfectly true. It would need a proof that m plus n equals n plus m, and the checker won't assume it.
+
+The third demo is about word order. Everybody knows some song. Some song is known by everybody. Press the squares and make the first true and the second false. Each person has a song, but there's no song they all share. In the first sentence, the song may depend on the person. In the second it can't. If you find a full column, it turns green, and both are true.
+
+People mix these two up in everyday speech without any harm. In a formal statement, it's a different theorem.

@@ -1,5 +1,6 @@
 'use client';
 
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { FourColorTheoremPageLayout } from '@/components/FourColorTheorem/FourColorTheoremPageLayout';
 import { ProofStrategyOverview } from '@/components/FourColorTheorem/ComputerAssistedProof/ProofStrategyOverview';
 import { ConfigurationChecker } from '@/components/FourColorTheorem/ComputerAssistedProof/ConfigurationChecker';
@@ -127,6 +128,9 @@ export default function ComputerAssistedProofPage() {
             <strong>Verified three times</strong> -- 1976, 1997, and 2005
           </li>
         </ul>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also: <ModuleLink href="/proof-assistants">Proof Assistants</ModuleLink> for what a kernel is and how far to trust one.
+        </p>
       </section>
     </FourColorTheoremPageLayout>
   );

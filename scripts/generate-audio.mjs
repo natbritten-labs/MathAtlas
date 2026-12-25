@@ -66,6 +66,12 @@ const PRONUNCIATIONS = [
   ['\\bLaszlo Lovasz\\b', 'LAHSS-loh LOH-vahss'],
   ['\\bArjen\\b', 'AR-yen'],
   ['\\bTheodor Schneider\\b', 'TAY-oh-dor SHNY-der'],
+  // Proof Assistants (checked against every narration: none of these patterns occurs in another module)
+  ['\\bAutomath\\b', 'AW-toh-math'],
+  ['\\bMizar\\b', 'MEE-zar'],
+  ['\\bRocq\\b', 'Rock'],
+  ['\\bJean-Yves Girard\\b', 'zhahn EEV zhee-RAR'],
+  ['\\bAntonius Hurkens\\b', 'an-TOH-nee-us HUR-kens'],
   // Fractals names (checked against every narration: none of these patterns occurs in another module)
   ['\\bHénon\\b', 'ay-NOHN'],
   ['\\bAristid Lindenmayer\\b', 'AH-ris-tid LIN-den-my-er'],

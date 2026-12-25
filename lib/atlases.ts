@@ -106,6 +106,7 @@ const SISTER_MODULES: Partial<Record<ModuleId, Exclude<AtlasId, 'math'>>> = {
   'machine-learning': 'computer-science',
   optimization: 'computer-science',
   'p-versus-np': 'computer-science',
+  'proof-assistants': 'computer-science',
   quantum: 'computer-science',
   'reinforcement-learning': 'computer-science',
   'theory-of-computation': 'computer-science',

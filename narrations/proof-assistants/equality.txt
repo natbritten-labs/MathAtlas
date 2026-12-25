@@ -1,0 +1,9 @@
+Is n plus zero the same as n? Of course. Is zero plus n the same as n? You'd say of course again. A proof assistant says yes to the first one at once, and to the second one it says: prove it.
+
+Here's why. Addition was defined by its second number. Adding zero does nothing. Adding one more gives one more. So n plus zero is handled by the definition, and the computer simply works it out. But in zero plus n, the second number is n, and nobody has said what n is. The computation gets stuck.
+
+You can see this in the first demo. Pick a pair, and both sides are computed as far as they'll go. If they end up alike, a green box says that they're equal, and the whole proof is a single word. If they don't, the page tries some small numbers. Either it finds a case where they differ, or it tells you that they seem to be equal, but need an argument.
+
+The second demo is a small game of patience. You start from a plus b plus c, and you want c plus b plus a. The yellow part is where you're working. Choose a part, then a law. The counter tells you how many steps are left by the shortest way. On paper you'd write "rearranging", and nobody would ask. Here every step is a theorem, used in one place, and at the end the kernel checks the chain.
+
+The third demo turns the idea round. If two things are equal, then whatever is true of one is true of the other. So to show that they're different, find something that's true of one and false of the other. The row of numbers is a property you can design. Green means true. Make it true at zero and false at one, and you've proved that zero is not one. Now set both numbers to the same value, and try again. No property will help you, which is a relief.

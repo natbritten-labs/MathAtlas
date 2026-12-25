@@ -1,0 +1,11 @@
+When you read a proof in a book, you do some of the work. The author says "clearly", and you nod, and fill in a step or two yourself. A formal proof doesn't leave anything to fill in. Every step names the rule it uses. That makes it dull to read, and it means that a machine can check it.
+
+The first demo is a small proof checker. It really checks what you type. It opens with a proof that has gone slightly wrong. The claim is that from p and q you can conclude q and p. The author has put the two halves in the wrong order, and the red line says so. Swap the words left and right, and the line turns green. Then try the false claim, that two plus two is five, and see how it is refused.
+
+The second demo takes one line and unfolds it. The yellow words are the ones the computer added. Pull the slider back, and you see what a person would write. Push it forward, and every argument is spelled out. At the last step there are no names for variables at all, only numbers. The bars show how the text grows.
+
+Two different programs are at work here. One is called the elaborator. It guesses what you left out. It's big and clever, and it may have mistakes in it. The other is the kernel. It gets the complete proof and says yes or no. Only the kernel has to be right.
+
+The third demo is a timeline. It begins in 1967 with Automath, by Nicolaas de Bruijn in the Netherlands. Then come L C F, Mizar, Rocq, which used to be called Coq, Isabelle, and in 2013, Lean. Each one added an idea. The yellow lines mark some of the large proofs they were used for.
+
+One warning before you start. A checker answers a narrow question: is this a proof of this statement? It can't tell you whether the statement says what you meant.

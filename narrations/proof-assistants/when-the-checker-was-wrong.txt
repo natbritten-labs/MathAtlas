@@ -1,0 +1,11 @@
+A kernel is a small program, but it's still a program, and people wrote it. So it can be wrong. This has happened, several times, and it's better to talk about it openly.
+
+Here are two checkers of our own. We planted one mistake in each. Checker A skips some arguments it thinks don't matter. Checker B is careless about names. Look at the file called "both at once". It hides a false step where A doesn't look, and it dresses that step up in a name that B accepts. Both say yes, and "false" has been proved. Now repair either one. A single good checker is enough to stop it.
+
+That's a cartoon of something real. In July twenty twenty-six, one file got past two real kernels for Lean, by a different mistake in each.
+
+So how much does a second checker help? The second demo shows a thousand wrong files as little squares. The green ones were caught by somebody. The rose ones slipped past everybody, each checker making its own mistake. Add more checkers and the rose squares disappear quickly. The orange squares don't. Those are mistakes that all the checkers share, because they follow the same rule book, or one was copied from the other.
+
+The third demo is the public record. The developers of Rocq keep a list of every serious bug they've repaired, more than a hundred over the years. You might find that alarming. I'd say it's what honest engineering looks like.
+
+And the last one is a hunt. It takes good proofs, damages them at random, and asks two checkers about each. When a checker skips arguments, it's found out almost at once. When it has a deep mistake in its rules, thousands of random proofs reveal nothing. For that, somebody has to know what they're looking for.
