@@ -52,7 +52,7 @@ export function PrimeRace() {
             ));
           }}
         </PixelSvg>
-        <PixelSvg height={(w) => clamp(w * 0.38, 220, 300)} label="Each runner’s distance from the average">
+        <PixelSvg height={(w) => clamp(w * 0.38, 220, 300)} label="Each runner’s distance from the average. Drag along it to move through the race." onPointer={(p) => { if (!p?.down) return; const w = box.current?.querySelector('svg')?.clientWidth ?? 600; setRunning(false); setT(clamp((p.x - 44) / (w - 56), 0, 1)); }}>
           {(w, h) => {
             const b = { left: 44, right: w - 12, top: 28, bottom: h - 34 };
             const [x, y] = [linear(0, limit, b.left, b.right), linear(-spread, spread, b.bottom, b.top)];
@@ -60,12 +60,13 @@ export function PrimeRace() {
               <>
                 <Axes box={b} x={x} y={y} xTicks={niceTicks(0, limit, w < 480 ? 3 : 6)} yTicks={niceTicks(-spread, spread, 5)} xLabel="numbers so far" yLabel="ahead of the average" />
                 <line x1={b.left} x2={b.right} y1={y(0)} y2={y(0)} stroke={INK.axis} />
+                <line x1={x(race.at[i])} x2={x(race.at[i])} y1={b.top} y2={b.bottom} stroke={INK.white} strokeOpacity={0.6} />
                 {race.counts.map((c, k) => <polyline key={lanes[k]} points={c.slice(0, i + 1).map((v, j) => `${x(race.at[j]).toFixed(1)},${y(v - average[j]).toFixed(1)}`).join(' ')} fill="none" stroke={piece(k)} strokeWidth={1.7} strokeDasharray={squares.has(lanes[k]) ? '5 3' : undefined} />)}
               </>
             );
           }}
         </PixelSvg>
-        <Caption>Dashed, and marked □: remainders that are squares on this clock.</Caption>
+        <Caption>Drag along the graph to any moment of the race. Dashed, and marked □: remainders that are squares on this clock.</Caption>
         <Readings>
           <Reading name="Numbers so far">{count(race?.at[i] ?? 0)}</Reading>
           <Reading name="In front">{leaders.length === lanes.length ? 'all level' : list(leaders.slice(0, 4))}</Reading>

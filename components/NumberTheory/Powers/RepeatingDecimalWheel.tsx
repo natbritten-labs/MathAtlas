@@ -18,9 +18,11 @@ export function RepeatingDecimalWheel() {
   const { lead, cycle, remainders } = useMemo(() => expansionOfReciprocal(n, base), [n, base]);
   const size = cycle.length;
   const at = size ? ((turn % size) + size) % size : 0;
+  // While the ring is dragged it stands between two digits; the last one passed is the one that is read.
+  const read = Math.floor(at);
   // After the lead-in, the remainder at each place of the block is also the top of the fraction that starts there.
-  const top = size ? remainders[lead.length + at] : 1;
-  const digits = size ? [...cycle.slice(at), ...cycle.slice(0, at)] : lead;
+  const top = size ? remainders[lead.length + read] : 1;
+  const digits = size ? [...cycle.slice(read), ...cycle.slice(0, read)] : lead;
   const prime = isPrime(n);
   const full = prime && size === n - 1;
   const share = useMemo(() => {
@@ -68,7 +70,6 @@ export function RepeatingDecimalWheel() {
             if (n <= 130) for (let r = 0; r < n; r++) dot(ctx, ...spot(r), Math.min(3, (R * 2) / n), INK.faint);
             const chain = [...remainders, size ? remainders[lead.length] : 0];
             for (let k = 0; k + 1 < chain.length; k++) segment(ctx, ...spot(chain[k]), ...spot(chain[k + 1]), k < lead.length ? INK.dim : wheel((k - lead.length) / size), n > 150 ? 0.9 : 1.5);
-            const show = Math.floor(at);
             cycle.forEach((d, i) => {
               const a = ((i - at) / size) * 2 * Math.PI - Math.PI / 2;
               const [x, y] = [cx + out * Math.cos(a), cy + out * Math.sin(a)];
@@ -82,11 +83,11 @@ export function RepeatingDecimalWheel() {
               ctx.lineTo(cx + 7, cy - out - 19);
               ctx.fillStyle = INK.white;
               ctx.fill();
-              dot(ctx, ...spot(remainders[lead.length + show] ?? 1), 6, INK.white, INK.background);
+              dot(ctx, ...spot(remainders[lead.length + read] ?? 1), 6, INK.white, INK.background);
             } else text(ctx, 'the digits stop', cx, cy, { size: 16, halo: true });
           }}
         />
-        <p className="font-mono text-sm [overflow-wrap:anywhere]"><span style={{ color: INK.prime }}>{size ? top : 1}/{n}</span> = 0.{lead.length > 0 && at === 0 && <span style={{ color: INK.dim }}>{lead.map((d) => DIGITS[d]).join('')}</span>}{size ? shown : lead.map((d) => DIGITS[d]).join('')}{size > 60 ? `… (${size} digits, then again)` : size ? ` ${shown}…` : ''}</p>
+        <p className="font-mono text-sm [overflow-wrap:anywhere]"><span style={{ color: INK.prime }}>{size ? top : 1}/{n}</span> = 0.{lead.length > 0 && read === 0 && <span style={{ color: INK.dim }}>{lead.map((d) => DIGITS[d]).join('')}</span>}{size ? shown : lead.map((d) => DIGITS[d]).join('')}{size > 60 ? `… (${size} digits, then again)` : size ? ` ${shown}…` : ''}</p>
         <Readings>
           <Reading name="Digits before the repeat">{lead.length}</Reading>
           <Reading name="Digits in the block" colour={INK.prime}>{size}</Reading>

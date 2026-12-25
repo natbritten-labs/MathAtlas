@@ -99,15 +99,16 @@ export function parseQuadratic(text: string): Quadratic | { error: string } {
 
 export interface PolynomialRun { tried: number; primes: number; /** Primes a random set of numbers of the same sizes would hold. */ expected: number; firstRun: number }
 
-/** How many of the values up to `limit` are prime, against 1 ⁄ ln n for numbers of that size. */
+/** How many of the positive values up to `limit` are prime, against 1 ⁄ ln n for numbers of that size. */
 export function polynomialRun(q: Quadratic, isPrime: (n: number) => boolean, limit: number): PolynomialRun {
   const out: PolynomialRun = { tried: 0, primes: 0, expected: 0, firstRun: 0 };
   let unbroken = true;
-  for (let k = 0; k < 1_000_000; k++) {
+  for (let k = 0; ; k++) {
     const v = (q.a * k + q.b) * k + q.c;
     if (v > limit) break;
+    if (v < 1) { unbroken = false; continue; }
     out.tried++;
-    const hit = v > 1 && isPrime(v);
+    const hit = isPrime(v);
     if (hit) out.primes++;
     if (v > 2) out.expected += Math.min(1, 1 / Math.log(v));
     if (unbroken && hit) out.firstRun++;

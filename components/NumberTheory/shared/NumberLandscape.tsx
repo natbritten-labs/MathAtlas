@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/components/shared/DemoControls';
-import { LANDSCAPE_LIMIT, cellNumber, oddSieve, paintLandscape, parseQuadratic, polynomialRun, viewReach, type LandscapeView, type Layout, type Quadratic } from '@/lib/number-theory/landscape';
+import { LANDSCAPE_LIMIT, cellNumber, inSieve, oddSieve, paintLandscape, parseQuadratic, polynomialRun, viewReach, type LandscapeView, type Layout, type Quadratic } from '@/lib/number-theory/landscape';
 import { factorG, normG, showG, type G } from '@/lib/number-theory/gaussian';
 import { isPrime, primeFactorization } from '@/lib/number-theory/primes';
 import type { LandscapeJob, LandscapePicture } from './landscape.worker';
@@ -15,6 +15,10 @@ const POLYNOMIALS = [
   { value: 'n^2 + n', label: 'n² + n, never prime past 2' },
 ] as const;
 const START: Record<Layout, LandscapeView> = { ulam: { cx: 0, cy: 0, zoom: 3 }, sacks: { cx: 0, cy: 0, zoom: 6 }, gauss: { cx: 0, cy: 0, zoom: 6 } };
+
+let bits: Uint8Array | null = null;
+/** Primes up to two million, sieved when first asked for. */
+const small = (n: number) => inSieve((bits ??= oddSieve(2_000_000)), n);
 
 /** Asks a worker for pictures of the landscape; without one, paints a coarser picture here. */
 function usePainter() {
@@ -88,7 +92,7 @@ export function NumberLandscape({ layouts, start }: { layouts: readonly { value:
     if (size[0]) ask.current(layout, view, size[0], size[1], now.current);
   }, [layout, view, polyKey, size]);
 
-  const run = useMemo(() => (poly ? polynomialRun(poly, isPrime, 2_000_000) : null), [polyKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  const run = useMemo(() => (poly ? polynomialRun(poly, small, 2_000_000) : null), [polyKey]); // eslint-disable-line react-hooks/exhaustive-deps
   const zoomBy = (factor: number, x: number, y: number, w: number, h: number) => {
     const zoom = clamp(view.zoom * factor, 0.08, 60);
     if (zoom === view.zoom) return false;
@@ -182,8 +186,8 @@ export function NumberLandscape({ layouts, start }: { layouts: readonly { value:
             : !run || run.tried === 0
               ? 'Type a polynomial and its values light up along the spiral.'
               : run.primes === 0
-                ? `None of its ${plural(run.tried, 'value')} up to 2,000,000 is prime.`
-                : `Of its ${plural(run.tried, 'value')} up to 2,000,000, ${count(run.primes)} ${run.primes === 1 ? 'is' : 'are'} prime. Ordinary numbers of those sizes would give about ${count(Math.round(run.expected))}, so this polynomial finds primes ${ratio >= 10 ? ratio.toFixed(0) : ratio.toFixed(1)} times as often${ratio < 0.95 ? ', which is worse than chance' : ratio < 1.05 ? ', which is no better than chance' : ''}.${run.firstRun > 5 ? ` It starts with ${run.firstRun} primes in a row.` : ''}`}
+                ? `None of its ${plural(run.tried, 'positive value')} up to 2,000,000 is prime.`
+                : `Of its ${plural(run.tried, 'positive value')} up to 2,000,000, ${count(run.primes)} ${run.primes === 1 ? 'is' : 'are'} prime. Ordinary numbers of those sizes would give about ${count(Math.round(run.expected))}, so this polynomial finds primes ${ratio >= 10 ? ratio.toFixed(0) : ratio.toFixed(1)} times as often${ratio < 0.95 ? ', which is worse than chance' : ratio < 1.05 ? ', which is no better than chance' : ''}.${run.firstRun > 5 ? ` It starts with ${run.firstRun} primes in a row.` : ''}`}
         </DemoCallout>
         <DemoNote>
           {layout === 'sacks'

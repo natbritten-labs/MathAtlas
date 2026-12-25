@@ -10,6 +10,8 @@ import { INK, piece } from '../shared/palette';
 
 const LIMIT = 2000;
 const LEAST = leastFactors(LIMIT);
+/** Every prime power the plot needs, as [p, k]. */
+const POWERS = Array.from({ length: LIMIT - 1 }, (_, i) => primeFactorization(i + 2).factors).filter((f) => f.length === 1).map(([f]) => [f.prime, f.exponent] as const);
 const CHOICES: { value: Known | 'own'; label: string }[] = [
   { value: 'd', label: 'Number of divisors' }, { value: 'sigma', label: 'Sum of divisors' }, { value: 'phi', label: 'Euler’s φ' },
   { value: 'mu', label: 'Möbius μ' }, { value: 'lambda', label: 'Liouville λ' }, { value: 'circle', label: 'Sums of two squares ÷ 4' }, { value: 'own', label: 'Your own' },
@@ -26,7 +28,8 @@ export function MultiplicativeFunctionPlotter() {
     const e = parseExpression(typed, 'pk', true);
     if ('error' in e) return e;
     const f = (p: number, k: number) => valueOf(e.node, p, k);
-    if (![[2, 1], [2, 2], [2, 9], [3, 1], [5, 1], [1999, 1]].every(([p, k]) => Number.isFinite(f(p, k)) && Math.abs(f(p, k)) < 1e9)) return { error: 'that grows too large or divides by zero' };
+    const bad = POWERS.find(([p, k]) => !(Math.abs(f(p, k)) < 1e9));
+    if (bad) return { error: `at p = ${bad[0]}, k = ${bad[1]} that ${Number.isNaN(f(...bad)) || Math.abs(f(...bad)) === Infinity ? 'has no value' : 'is too large'}` };
     return { f };
   }, [typed]);
   const [own, setOwn] = useState<{ f: (p: number, k: number) => number }>(() => ({ f: (p, k) => p ** k + k }));

@@ -2,8 +2,8 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/components/shared/DemoControls';
-import { isSquareB, showBig } from '@/lib/number-theory/big';
-import { CATTLE, HERD, HERD_TOTAL, cattleMultiple, type Beast } from '@/lib/number-theory/pell';
+import { showBig } from '@/lib/number-theory/big';
+import { CATTLE, HERD, HERD_TOTAL, cattleMultiple, herdReport, type Beast, type HerdReport } from '@/lib/number-theory/pell';
 import { Board, Caption, Key, Reading, Readings, Stage, clamp, count, text } from '../shared/Kit';
 import { INK } from '../shared/palette';
 
@@ -17,7 +17,17 @@ const BEASTS = Object.keys(HERD) as Beast[];
 const coat = (b: Beast) => COAT[b.replace(/Bulls|Cows/, '')];
 /** Shades for the digits 0 to 9: dark blue through violet and rose to pale yellow. */
 const SHADES = ['#1e1b4b', '#312e81', '#4c1d95', '#6d28d9', '#a21caf', '#db2777', '#f43f5e', '#fb923c', '#fbbf24', '#fef9c3'];
-const EIGHT = BigInt(8);
+const CONDITIONS = [
+  'white bulls = 5⁄6 of black bulls + yellow bulls',
+  'black bulls = 9⁄20 of dappled bulls + yellow bulls',
+  'dappled bulls = 13⁄42 of white bulls + yellow bulls',
+  'white cows = 7⁄12 of the black herd',
+  'black cows = 9⁄20 of the dappled herd',
+  'dappled cows = 11⁄30 of the yellow herd',
+  'yellow cows = 13⁄42 of the white herd',
+  'white and black bulls fill a square',
+  'dappled and yellow bulls fill a triangle',
+];
 const ONE = BigInt(1);
 
 /** Archimedes' cattle: nine conditions, and an answer with 206,545 digits. */
@@ -25,39 +35,33 @@ export function CattleOfTheSun() {
   const [size, setSize] = useState<Size>('one');
   const [beast, setBeast] = useState<Beast | 'all'>('all');
   const [at, setAt] = useState(0);
-  const [full, setFull] = useState<bigint | null>(null);
+  const [full, setFull] = useState<HerdReport | null>(null);
   useEffect(() => {
-    if (size !== 'full' || full !== null) return;
-    // Let the button show that it was pressed before the arithmetic starts.
-    const id = setTimeout(() => setFull(cattleMultiple()), 30);
-    return () => clearTimeout(id);
+    if (size !== 'full' || full) return;
+    // The numbers are long enough to hold up a phone, so a worker does the sums. Without one, the page does them itself.
+    const here = () => setFull(herdReport(cattleMultiple()));
+    let id: ReturnType<typeof setTimeout> | undefined;
+    let worker: Worker | null = null;
+    try {
+      worker = new Worker(new URL('./cattle.worker.ts', import.meta.url), { type: 'module' });
+      worker.onmessage = (e: MessageEvent<HerdReport>) => setFull(e.data);
+      worker.onerror = () => { id = setTimeout(here, 30); };
+      worker.postMessage(null);
+    } catch {
+      id = setTimeout(here, 30);
+    }
+    return () => { clearTimeout(id); worker?.terminate(); };
   }, [size, full]);
-  const multiple = size === 'one' ? ONE : size === 'square' ? BigInt(CATTLE.squareFree) : full;
-  const share = beast === 'all' ? HERD_TOTAL : HERD[beast];
-  const digits = useMemo(() => (multiple === null ? '' : (multiple * BigInt(share)).toString()), [multiple, share]);
-  const checks = useMemo(() => {
-    if (multiple === null) return null;
-    const of = (b: Beast) => multiple * BigInt(HERD[b]);
-    const [W, X, D, Y, w, x, d, y] = BEASTS.map(of);
-    // First number, and the fraction top ⁄ bottom of the second, plus a third.
-    const part = (left: bigint, top: number, bottom: number, of1: bigint, plus = BigInt(0)) => left * BigInt(bottom) === BigInt(top) * of1 + plus * BigInt(bottom);
-    return [
-      { name: 'white bulls = 5⁄6 of black bulls + yellow bulls', ok: part(W, 5, 6, X, Y) },
-      { name: 'black bulls = 9⁄20 of dappled bulls + yellow bulls', ok: part(X, 9, 20, D, Y) },
-      { name: 'dappled bulls = 13⁄42 of white bulls + yellow bulls', ok: part(D, 13, 42, W, Y) },
-      { name: 'white cows = 7⁄12 of the black herd', ok: part(w, 7, 12, X + x) },
-      { name: 'black cows = 9⁄20 of the dappled herd', ok: part(x, 9, 20, D + d) },
-      { name: 'dappled cows = 11⁄30 of the yellow herd', ok: part(d, 11, 30, Y + y) },
-      { name: 'yellow cows = 13⁄42 of the white herd', ok: part(y, 13, 42, W + w) },
-      { name: 'white and black bulls fill a square', ok: isSquareB(W + X) },
-      { name: 'dappled and yellow bulls fill a triangle', ok: isSquareB(EIGHT * (D + Y) + ONE) },
-    ];
-  }, [multiple]);
+  const small = useMemo(() => herdReport(size === 'square' ? BigInt(CATTLE.squareFree) : ONE), [size]);
+  const report = size === 'full' ? full : small;
+  const digits = report?.digits[beast] ?? '';
+  const digitSum = useMemo(() => { let s = 0; for (let i = 0; i < digits.length; i++) s += digits.charCodeAt(i) - 48; return s; }, [digits]);
   const long = digits.length > 100;
   const grid = (w: number) => { const across = Math.max(1, Math.ceil(Math.sqrt(digits.length * 2))); return { across, s: w / across }; };
   const place = clamp(at, 0, Math.max(0, digits.length - 1));
   const from = clamp(place - 14, 0, Math.max(0, digits.length - 30));
-  const solved = checks?.every((c) => c.ok);
+  const met = report?.met.filter(Boolean).length ?? 0;
+  const solved = met === CONDITIONS.length;
   return (
     <DemoFrame>
       <Board>
@@ -78,7 +82,7 @@ export function CattleOfTheSun() {
           ))}
         </div>
         <ul className="grid gap-x-4 gap-y-1 text-xs sm:grid-cols-2" aria-label="The nine conditions">
-          {(checks ?? []).map((c) => <li key={c.name} style={{ color: c.ok ? INK.good : INK.bad }}>{c.ok ? '✓' : '✗'} {c.name}</li>)}
+          {CONDITIONS.map((name, i) => <li key={name} style={{ color: !report ? INK.dim : report.met[i] ? INK.good : INK.bad }}>{!report ? '…' : report.met[i] ? '✓' : '✗'} {name}</li>)}
         </ul>
         {digits === '' ? <Caption>Working…</Caption> : long ? (
           <div>
@@ -112,8 +116,8 @@ export function CattleOfTheSun() {
         <Readings>
           <Reading name="Counting">{beast === 'all' ? 'the whole herd' : NAMES[beast].toLowerCase()}</Reading>
           <Reading name="Digits" colour={INK.prime}>{digits ? count(digits.length) : '…'}</Reading>
-          <Reading name="Conditions met">{checks ? `${checks.filter((c) => c.ok).length} of 9` : '…'}</Reading>
-          <Reading name={long ? 'Looking at digit' : 'Smallest herd times'}>{long ? count(place + 1) : multiple === null ? '…' : count(Number(multiple))}</Reading>
+          <Reading name="Conditions met">{report ? `${met} of 9` : '…'}</Reading>
+          <Reading name={long ? 'Looking at digit' : 'Smallest herd times'}>{long ? count(place + 1) : !report ? '…' : count(size === 'square' ? CATTLE.squareFree : 1)}</Reading>
         </Readings>
       </Board>
       <DemoControls>
@@ -128,7 +132,7 @@ export function CattleOfTheSun() {
             : size === 'square'
               ? 'Multiply by 4,456,749 and the white and black bulls stand in a perfect square. The multiples that work are this number times any square. One condition is left.'
               : solved
-                ? `All nine conditions hold, and your device has just checked them exactly. This is the smallest herd, and its size has 206,545 digits. The sum of its digits is ${count(digits.split('').reduce((s, v) => s + Number(v), 0))} for the number shown.`
+                ? `All nine conditions hold, and your device has just checked them exactly. This is the smallest herd, and its size has 206,545 digits. The sum of its digits is ${count(digitSum)} for the number shown.`
                 : 'Working out the answer from Pell’s equation.'}
         </DemoCallout>
         <DemoNote>The last condition turns into u² − 4,729,494v² = 1, with v a multiple of 9,314. The 2,329th solution is the first that qualifies. August Amthor saw in 1880 how long the answer must be. Hugh Williams, Gus German and Bob Zarnke computed it in 1965 at the University of Waterloo.</DemoNote>

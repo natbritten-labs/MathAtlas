@@ -115,11 +115,37 @@ export function residueCounts({ node, usesY }: Expression, m: number): number[] 
   return out;
 }
 
+/** The three primes below 90 million, whose clocks tell small values from large ones that a double would round. */
+const CHECKS = [89_999_999, 89_999_983, 89_999_981];
+
+/** No step of the working is larger than this when x and y are at most `reach` in size. */
+function largest(node: Node, reach: number): number {
+  switch (node.kind) {
+    case 'n': return node.v;
+    case 'x':
+    case 'y': return reach;
+    case '*': return largest(node.a, reach) * largest(node.b, reach);
+    case '^': return largest(node.a, reach) ** node.e;
+    case '+':
+    case '-': return largest(node.a, reach) + largest(node.b, reach);
+    case '/':
+    case '**': return Infinity;
+  }
+}
+
+/** The value if it lies in 0..limit, otherwise −1, exact however large the steps on the way. */
+function smallValue(node: Node, x: number, y: number, limit: number): number {
+  // A value that small leaves itself as the remainder on every clock. A larger one would have to do so by chance, three times.
+  const r = valueMod(node, x, y, CHECKS[0]);
+  return r <= limit && CHECKS.every((m) => valueMod(node, x, y, m) === r) ? r : -1;
+}
+
 /** Which numbers 0..limit are values of the expression for whole x and y from −reach to reach. */
 export function valuesUpTo({ node, usesY }: Expression, limit: number, reach: number): Map<number, [number, number]> {
   const out = new Map<number, [number, number]>();
+  const exact = largest(node, reach) <= Number.MAX_SAFE_INTEGER;
   for (let x = 0; x <= reach; x++) for (const sx of x ? [x, -x] : [0]) for (let y = 0; y <= (usesY ? reach : 0); y++) for (const sy of y ? [y, -y] : [0]) {
-    const v = valueOf(node, sx, sy);
+    const v = exact ? valueOf(node, sx, sy) : smallValue(node, sx, sy, limit);
     if (v >= 0 && v <= limit && !out.has(v)) out.set(v || 0, [sx, sy]);
   }
   return out;

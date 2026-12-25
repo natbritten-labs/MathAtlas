@@ -98,7 +98,7 @@ export function AmicableMap() {
           <ActionButton primary disabled={!pairs.length} onClick={() => go(pairs[(at + 1) % pairs.length])}>Next amicable pair</ActionButton>
           <ZoomButtons onZoom={zoom} onReset={() => setView(HOME)} />
         </div>
-        <LabeledSlider label="n" value={n} min={2} max={20000} displayValue={count(n)} onValueChange={show} />
+        <LabeledSlider label="n" value={n} min={2} max={LIMIT} displayValue={count(n)} onValueChange={show} />
         <DemoCallout tone={kind === 'amicable' ? 'emerald' : undefined}>
           {kind === 'amicable'
             ? `${count(n)} and ${count(s)} are amicable. The points (${count(n)}, ${count(s)}) and (${count(s)}, ${count(n)}) face each other across the dashed line.`

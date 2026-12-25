@@ -13,8 +13,9 @@ const MOST = 1000;
 /** Erdős's proof, weighed: the middle binomial coefficient is too heavy without a prime between n and 2n. */
 export function BertrandsPostulateDemo() {
   const [n, setN] = useState(60);
+  const [near, setNear] = useState(7);
   const parts = useMemo(() => middleBinomial(n, PRIMES), [n]);
-  const zone = (p: number) => (p > n ? 'top' : p > (2 * n) / 3 ? 'none' : p > Math.sqrt(2 * n) ? 'once' : 'small');
+  const zone = (p: number) => (p > n ? 'top' : n > 2 && p > (2 * n) / 3 ? 'none' : p > Math.sqrt(2 * n) ? 'once' : 'small');
   const colour = { top: INK.prime, none: INK.bad, once: INK.other, small: INK.third };
   const weight = (z: string) => parts.filter((q) => zone(q.p) === z).reduce((s, q) => s + q.e * Math.log10(q.p), 0);
   const [top, once, small] = [weight('top'), weight('once'), weight('small')];
@@ -22,6 +23,11 @@ export function BertrandsPostulateDemo() {
   // C(2n, n) is at least 4^n / 2n; the primes up to 2n/3 can weigh no more than this.
   const least = n * Math.log10(4) - Math.log10(2 * n);
   const most = Math.sqrt(2 * n) * Math.log10(2 * n) + ((2 * n) / 3) * Math.log10(4);
+  // The prime being looked at, and how it cancels: how many of n! it fills, and of (2n)!.
+  const shown = PRIMES.filter((p) => p <= 2 * n);
+  const q = shown.reduce((a, b) => (Math.abs(b - near) < Math.abs(a - near) ? b : a), 2);
+  const times = (m: number) => { let s = 0; for (let v = q; v <= m; v *= q) s += Math.floor(m / v); return s; };
+  const [twice, single] = [times(2 * n), times(n)];
   const between = PRIMES.filter((p) => p > n && p <= 2 * n);
   const height = Math.log10(2 * n);
   const inverted = most < least;
@@ -32,8 +38,9 @@ export function BertrandsPostulateDemo() {
         <Stage
           height="clamp(230px, 40vw, 330px)"
           label={`Primes up to ${2 * n} in the middle binomial coefficient.`}
-          deps={[n, parts]}
-          onNudge={(r, u) => setN(clamp(n + r + 10 * u, 2, MOST))}
+          deps={[n, parts, q]}
+          onDrag={(p) => setNear(((p.x - 10) / (p.w - 20)) * 2 * n)}
+          onNudge={(r, u) => { if (r) setNear(shown[clamp(shown.indexOf(q) + r, 0, shown.length - 1)]); else setN(clamp(n + 10 * u, 2, MOST)); }}
           draw={(ctx, w, h) => {
             const [left, right, base] = [10, w - 10, h - 40];
             const X = (v: number) => left + (v / (2 * n)) * (right - left);
@@ -49,10 +56,15 @@ export function BertrandsPostulateDemo() {
               else { ctx.strokeStyle = c; ctx.lineWidth = 1.5; ctx.strokeRect(X(p) - bar / 2, base - 5, bar, 5); }
             }
             segment(ctx, left, base, right, base, INK.axis);
+            segment(ctx, X(q), 14, X(q), base, INK.white, 1.2, [4, 3]);
+            text(ctx, String(q), clamp(X(q), left + 14, right - 14), 7, { size: 12, colour: INK.white, mono: true });
             ([[0, '0'], [(2 * n) / 3, '2n⁄3'], [n, 'n'], [2 * n, '2n']] as const).forEach(([v, s]) => { segment(ctx, X(v), base, X(v), base + 6, INK.axis); text(ctx, s, X(v), base + 16, { size: 12, align: v === 0 ? 'left' : v === 2 * n ? 'right' : 'center' }); text(ctx, String(Math.round(v)), X(v), base + 31, { size: 11, colour: INK.dim, align: v === 0 ? 'left' : v === 2 * n ? 'right' : 'center' }); });
           }}
         />
         <Key items={[[INK.prime, 'between n and 2n: once each'], [INK.bad, 'from 2n⁄3 to n: never (hollow)'], [INK.other, 'below that: at most once'], [INK.third, 'up to √(2n): small powers']]} />
+        <p className="rounded-lg p-3 text-sm" style={{ background: INK.panel }}>
+          Touch a prime. <strong style={{ color: colour[zone(q)] }}>{q}</strong> goes into (2n)! {plural(twice, 'time')} and into n! {plural(single, 'time')}. C(2n, n) is (2n)! divided by n! twice, so {twice} − 2 × {single} = <strong>{twice - 2 * single}</strong> {twice - 2 * single === 1 ? 'is' : 'are'} left.
+        </p>
         <Caption>Weighed in digits</Caption>
         <PixelSvg height={96} label="Weights compared">
           {(w) => {
@@ -85,7 +97,7 @@ export function BertrandsPostulateDemo() {
             ? `The coefficient weighs at least ${least.toFixed(1)}, and primes up to 2n⁄3 can supply at most ${most.toFixed(1)}. Something between n and 2n has to carry the rest. The gap only widens from here, so this works for every larger n.`
             : `The two bounds do not settle n = ${n}. But ${plural(between.length, 'prime')} can be found by looking: ${between.slice(0, 5).join(', ')}${between.length > 5 ? ` … ${between[between.length - 1]}` : ''}. The chain 2, 3, 5, 7, 13, 23, 43, 83, 163, 317, 631, each less than twice the one before, covers all small cases.`}
         </DemoCallout>
-        <DemoNote>A prime p between 2n⁄3 and n divides (2n)! twice and n! once, and n! is divided out twice, so p cancels. The weighing starts to work at n = 468. Joseph Bertrand checked the claim up to three million in 1845, Chebyshev proved it, and Paul Erdős found this proof as a student in 1932.</DemoNote>
+        <DemoNote>For n above 2, a prime between 2n⁄3 and n goes into (2n)! twice and into n! once, so it always cancels. The weighing starts to work at n = 468. Joseph Bertrand checked the claim up to three million in 1845, Chebyshev proved it, and Paul Erdős found this proof as a student in 1932.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

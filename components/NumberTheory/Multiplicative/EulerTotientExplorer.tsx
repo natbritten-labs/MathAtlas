@@ -94,7 +94,7 @@ export function EulerTotientExplorer() {
         </Readings>
       </Board>
       <DemoControls>
-        <LabeledSlider label="n" value={n} min={1} max={400} displayValue={count(n)} onValueChange={set} />
+        <LabeledSlider label="n" value={n} min={1} max={LIMIT} displayValue={count(n)} onValueChange={set} />
         <div className="flex flex-wrap gap-2">{SOME.map((s) => <ActionButton key={s} onClick={() => set(s)}>{s}</ActionButton>)}</div>
         <DemoCallout>
           {n === 1

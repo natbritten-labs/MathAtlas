@@ -8,6 +8,7 @@ import { Axes, Board, Caption, Key, Reading, Readings, PixelSvg, clamp, count, l
 import { INK } from '../shared/palette';
 
 const LIMIT = 10_000_000;
+const BLOCK = 2000;
 const COLOURS = { ln: INK.bad, li: INK.other, r: INK.good };
 const guesses = (x: number) => ({ ln: x / Math.log(x), li: li(x), r: riemannR(x) });
 
@@ -17,6 +18,12 @@ export function PrimeCountingFunctionPlot() {
   useEffect(() => { const id = setTimeout(() => setBits(oddSieve(LIMIT)), 0); return () => clearTimeout(id); }, []);
   const [slide, setSlide] = useState(200);
   const x = Math.round(10 ** (slide / 100));
+  // The count at every multiple of BLOCK, so that moving x never means counting from the start again.
+  const marks = useMemo(() => {
+    const out = [0];
+    if (bits) for (let n = 1, c = 0; n <= LIMIT; n++) { if (inSieve(bits, n)) c++; if (n % BLOCK === 0) out.push(c); }
+    return out;
+  }, [bits]);
   // Count at 400 places from 0 to x, or at every whole number when x is small.
   const curve = useMemo(() => {
     const steps = Math.min(400, x);
@@ -26,12 +33,13 @@ export function PrimeCountingFunctionPlot() {
     let [n, c] = [0, 0];
     for (let i = 0; i <= steps; i++) {
       const to = Math.floor((x * i) / steps);
+      if (to - n > BLOCK) { n = Math.floor(to / BLOCK) * BLOCK; c = marks[n / BLOCK]; }
       while (n < to) if (inSieve(bits, ++n)) c++;
       at.push(to);
       pi.push(c);
     }
     return { at, pi };
-  }, [bits, x]);
+  }, [bits, marks, x]);
   const total = curve.pi[curve.pi.length - 1] ?? 0;
   const g = guesses(x);
   const lines = useMemo(() => curve.at.map((v) => (v >= 2 ? guesses(v) : { ln: 0, li: 0, r: 0 })), [curve]);

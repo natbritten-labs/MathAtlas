@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, LabeledSlider } from '@/components/shared/DemoControls';
-import { MERSENNE_EXPONENTS, lucasLehmer } from '@/lib/number-theory/aliquot';
+import { MERSENNE_EXPONENTS, foldSquare, lucasLehmer } from '@/lib/number-theory/aliquot';
 import { showBig } from '@/lib/number-theory/big';
 import { sieveOfEratosthenes } from '@/lib/number-theory/primes';
 import { Board, Caption, Key, PixelSvg, Reading, Readings, Stage, clamp, count } from '../shared/Kit';
@@ -12,9 +12,24 @@ const ONE = BigInt(1);
 const EXPONENTS = sieveOfEratosthenes(1300).slice(1);
 const KNOWN = new Set<number>(MERSENNE_EXPONENTS);
 
+/** A number in binary as a line of p cells. */
+function Strip({ p, value, name, colour }: { p: number; value: bigint; name: string; colour: string }) {
+  return (
+    <div>
+      <p className="text-[11px] leading-tight" style={{ color: INK.dim }}>{name}</p>
+      <Stage height={14} label={`${name} in binary`} deps={[p, value, colour]} draw={(ctx, w, h) => {
+        const bits = value.toString(2).padStart(p, '0');
+        const s = w / p;
+        for (let x = 0; x < p; x++) { ctx.fillStyle = bits[x] === '1' ? colour : alpha('#94a3b8', 0.14); ctx.fillRect(x * s, 1, Math.max(0.6, s - (s > 3 ? 1 : 0)), h - 2); }
+      }} />
+    </div>
+  );
+}
+
 /** Lucas and Lehmer's test as a picture in binary, and the perfect number each success builds. */
 export function PerfectNumberBuilder() {
   const [i, setI] = useState(EXPONENTS.indexOf(61));
+  const [row, setRow] = useState(5);
   const p = EXPONENTS[i];
   const chain = useMemo(() => lucasLehmer(p), [p]);
   const prime = chain[chain.length - 1] === BigInt(0);
@@ -40,25 +55,40 @@ export function PerfectNumberBuilder() {
     ctx.putImageData(image, 0, 0);
     return canvas;
   }, [chain, p]);
+  const at = clamp(row, 0, p - 2);
+  const fold = foldSquare(chain[at], p);
   const next = () => { const j = EXPONENTS.findIndex((q, k) => k > i && KNOWN.has(q)); setI(j < 0 ? EXPONENTS.indexOf(3) : j); };
   const digits = (q: number) => Math.floor(q * Math.log10(2)) + 1;
   return (
     <DemoFrame>
       <Board>
-        <Caption>Start with 4. Square, take away 2, keep the remainder on division by {`2^${p} − 1`}. Each row is one result in binary, and the last row decides.</Caption>
+        <Caption>Start with 4. Square, take away 2, keep the remainder on division by {`2^${p} − 1`}. Each row is one result in binary, and the last row decides. Drag down the picture to choose a row.</Caption>
         <Stage
           height="clamp(280px, 50vw, 420px)"
           label={`${p - 1} rows of ${p} binary digits. The last row is ${prime ? 'all zeros' : 'not zero'}.`}
-          deps={[picture]}
+          deps={[picture, at]}
+          onDrag={(e) => setRow(clamp(Math.floor((e.y / (e.h - 14)) * (p - 1)), 0, p - 2))}
+          onNudge={(r, u) => setRow(clamp(at + r - u, 0, p - 2))}
           draw={(ctx, w, h) => {
             if (!picture) return;
             ctx.imageSmoothingEnabled = p > w;
             ctx.drawImage(picture, 0, 0, w, h - 14);
             // The last row again, tall enough to see at any size.
             ctx.drawImage(picture, 0, p - 2, p, 1, 0, h - 10, w, 10);
+            const t = (h - 14) / (p - 1);
+            ctx.strokeStyle = INK.white;
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(0.75, at * t, w - 1.5, Math.max(3, t));
           }}
         />
         <Key items={[[INK.prime, 'binary digit 1'], ['#10463c', 'last row, digit 0'], [INK.bad, 'last row, digit 1']]} />
+        <Caption>How row {at + 1} becomes the next. On division by {`2^${p} − 1`} the number {`2^${p}`} leaves 1, so the square can be cut in two and folded.</Caption>
+        <div className="space-y-1.5 rounded-lg p-3" style={{ background: INK.panel }}>
+          <Strip p={p} value={chain[at]} name={`row ${at + 1}`} colour={INK.prime} />
+          <Strip p={p} value={fold.upper} name="its square, upper part" colour={INK.other} />
+          <Strip p={p} value={fold.lower} name="its square, lower part" colour={INK.other} />
+          {at < p - 2 ? <Strip p={p} value={fold.next} name={`the two added, less 2: row ${at + 2}`} colour={INK.good} /> : <p className="text-xs" style={{ color: INK.dim }}>This is the last row, so there is nothing more to work out.</p>}
+        </div>
         <Readings>
           <Reading name={`2^${p} − 1`} colour={prime ? INK.good : INK.bad}>{prime ? 'prime' : 'composite'}</Reading>
           <Reading name="Its digits">{digits(p)}</Reading>

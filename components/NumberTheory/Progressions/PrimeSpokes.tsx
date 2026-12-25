@@ -27,8 +27,9 @@ export function PrimeSpokes() {
   const primes = totals.reduce((a, b) => a + b, 0);
   const best = Math.max(1, ...totals);
   const zoom = (f: number) => { const next = Math.round(clamp(reach / f, 100, LIMIT)); if (next === reach) return false; setReach(next); return true; };
-  // How many arms the radian picture seems to have at this distance.
-  const arms = reach < 260 ? 6 : reach < 40_000 ? 44 : 710;
+  // The arms of the radian picture are the remainders modulo this number, and primes keep to those that share no factor with it.
+  const cycle = reach < 260 ? 6 : reach < 40_000 ? 44 : 710;
+  const arms = spokesOf(cycle).length;
   const range = lanes.map((a) => totals[a]);
   return (
     <DemoFrame>
@@ -86,7 +87,7 @@ export function PrimeSpokes() {
         )}
         <Readings>
           <Reading name="Numbers up to">{count(reach)}</Reading>
-          {radian ? <Reading name="Arms you can count here">about {arms}</Reading> : <Reading name="Open spokes, φ(m)" colour={INK.prime}>{lanes.length} of {m}</Reading>}
+          {radian ? <Reading name="Arms at this distance">{arms} of {cycle}</Reading> : <Reading name="Open spokes, φ(m)" colour={INK.prime}>{lanes.length} of {m}</Reading>}
           {radian ? <Reading name="Full turns made">{count(Math.floor(reach / (2 * Math.PI)))}</Reading> : <Reading name="Fewest on an open spoke">{count(Math.min(...range))}</Reading>}
           {radian ? <Reading name="One turn is">2π ≈ 6.283 steps</Reading> : <Reading name="Most on an open spoke">{count(Math.max(...range))}</Reading>}
         </Readings>
@@ -103,7 +104,7 @@ export function PrimeSpokes() {
         </div>
         <DemoCallout>
           {radian
-            ? `Six steps of one radian fall a little short of a turn, 44 steps are almost exactly 7 turns, and 710 steps are 113 turns to within six hundred-thousandths of a radian. So the arms you see come from remainders modulo 6, 44 and 710. Those numbers come from the fractions 22 ⁄ 7 and 355 ⁄ 113 for π.`
+            ? `Six steps of one radian fall a little short of a turn, 44 steps are almost exactly 7 turns, and 710 steps are 113 turns to within six hundred-thousandths of a radian. So the arms are remainders on division by 6, then 44, then 710. The primes light only those that share no factor with it, here ${arms} of ${cycle}. Those numbers come from the fractions 22 ⁄ 7 and 355 ⁄ 113 for π.`
             : `A spoke is closed when its number shares a factor with ${m}, and holds at most one prime. Dirichlet proved in 1837 that every open spoke has infinitely many. ${primes > 60 ? `Here they hold between ${count(Math.min(...range))} and ${count(Math.max(...range))}.` : 'Zoom out to see them even up.'}`}
         </DemoCallout>
         <DemoNote>Zoom out with the slider, the buttons or a mouse wheel. Distance from the middle is the number itself.</DemoNote>

@@ -1,15 +1,17 @@
 'use client';
 
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { factorB, isPrimeB, parseBig, showBig } from '@/lib/number-theory/big';
-import { rhoPath, rhoRun } from '@/lib/number-theory/factoring';
+import { rhoMeeting, rhoPath, rhoRun } from '@/lib/number-theory/factoring';
 import { Board, Caption, Key, PixelSvg, Reading, Readings, Stage, TextField, count, dot, text, useLoop, useStill } from '../shared/Kit';
 import { INK, alpha } from '../shared/palette';
 
 const PRESETS = [{ value: '8051', label: '8051' }, { value: '603089', label: '603,089' }, { value: '4294967297', label: '2^32 + 1' }, { value: '1000036000099', label: '13 digits' }, { value: '1000000016000000063', label: '19 digits' }];
 const CHOICES = Array.from({ length: 32 }, (_, i) => i + 1);
 const ONE = BigInt(1);
+/** The walk is given up after this many steps. */
+const STEPS = 60_000;
 
 /** The walk x → x² + c, seen on the hidden prime's own clock, where it draws the letter ρ. */
 export function PollardsRho() {
@@ -28,20 +30,35 @@ export function PollardsRho() {
     if (factorB(r.value).left !== ONE) return { why: 'that one is too hard for this page' };
     return { value: r.value };
   };
-  const read = useMemo(() => check(typed), [typed]);
-  const type = (s: string) => { setTyped(s); const r = check(s); if (r.value) { setN(r.value); setC(1); setT(0); setRunning(true); } };
-  const p = Number(factorB(n).factors[0].p);
+  const [why, setWhy] = useState<string | null>(null);
+  const type = (s: string) => { setTyped(s); const r = check(s); setWhy(r.why ?? null); if (r.value) { setN(r.value); setC(1); setT(0); setRunning(true); } };
+  const run = useMemo(() => rhoRun(n, c, 2, STEPS), [n, c]);
+  const primes = useMemo(() => factorB(n).factors.map((f) => Number(f.p)), [n]);
+  // Draw the clock on which the dots meet first. It is usually the smallest prime, but luck may favour another.
+  const p = primes.find((q) => run.factor !== null && run.factor % BigInt(q) === BigInt(0)) ?? primes[0];
   const path = useMemo(() => rhoPath(p, c), [p, c]);
-  const run = useMemo(() => rhoRun(n, c, 2, 60_000), [n, c]);
   const total = run.steps.length;
-  const tries = useMemo(() => CHOICES.map((k) => { const q = rhoPath(p, k); return Math.max(1, Math.ceil(q.tail / q.loop) * q.loop); }), [p]);
+  // The bars fill in one after another, a few milliseconds at a time, because long numbers take thousands of steps each.
+  const [tries, setTries] = useState<number[]>([]);
+  useEffect(() => {
+    let id: ReturnType<typeof setTimeout>;
+    const done: number[] = [];
+    const work = () => {
+      const until = performance.now() + 8;
+      do done.push(primes.reduce((most, q) => rhoMeeting(q, done.length + 1, most), STEPS)); while (done.length < CHOICES.length && performance.now() < until);
+      setTries([...done]);
+      if (done.length < CHOICES.length) id = setTimeout(work, 0);
+    };
+    id = setTimeout(work, 0);
+    return () => clearTimeout(id);
+  }, [primes]);
   const now = still && running ? total : Math.min(total, Math.floor(t));
   useLoop(box, running && !still && t < total, (dt) => setT((v) => Math.min(total, v + dt * Math.max(3, total / 7))));
   const { tail, loop } = path;
   // Where step k of the walk lies: the stem first, then round and round the loop.
   const place = (k: number) => (k < tail ? k : tail + ((k - tail) % loop));
   const step = now ? run.steps[now - 1] : null;
-  const root = Math.sqrt(p);
+  const root = Math.sqrt(primes[0]);
   return (
     <DemoFrame>
       <Board boardRef={box}>
@@ -98,7 +115,7 @@ export function PollardsRho() {
           <Reading name="Fast, mod n">{step ? showBig(step.fast) : '2'}</Reading>
           <Reading name="Common factor of the gap and n" colour={step && step.g !== ONE ? INK.good : INK.text}>{step ? showBig(step.g) : '—'}</Reading>
         </Readings>
-        <Caption>Steps needed for each choice of c. The dashed line is √{count(p)} ≈ {count(Math.round(root))}. Touch a bar.</Caption>
+        <Caption>Steps needed for each choice of c. The dashed line is √{count(primes[0])} ≈ {count(Math.round(root))}. Touch a bar.</Caption>
         <PixelSvg height={92} label="Steps to a meeting for c from 1 to 32" onPointer={(q) => { if (q?.down) { const i = Math.floor((q.x / (box.current?.querySelector('svg')?.clientWidth || 600)) * CHOICES.length); if (CHOICES[i]) { setC(CHOICES[i]); setT(0); setRunning(true); } } }}>
           {(w, h) => { const most = Math.max(...tries, root); return (
             <>
@@ -111,7 +128,7 @@ export function PollardsRho() {
       <DemoControls>
         <OptionGroup aria-label="Numbers to factor" value={typed} options={PRESETS} onValueChange={type} />
         <div className="grid gap-4 sm:grid-cols-2">
-          <TextField label="Or type an odd number, up to 19 digits" value={typed} onChange={type} error={read.why ?? null} />
+          <TextField label="Or type an odd number, up to 19 digits" value={typed} onChange={type} error={why} />
           <LabeledSlider label="The added number c" value={c} min={1} max={32} onValueChange={(v) => { setC(v); setT(0); setRunning(true); }} />
         </div>
         <div className="flex flex-wrap gap-2">
@@ -122,8 +139,8 @@ export function PollardsRho() {
           {now < total
             ? `The dots never see ${count(p)}. They are kept as remainders on division by ${showBig(n)}. When they coincide on the hidden clock, their gap is a multiple of ${count(p)}, and one greatest common divisor gives it away.`
             : run.factor
-              ? `They met after ${count(total)} steps, and ${showBig(n)} = ${showBig(run.factor)} × ${showBig(n / run.factor)}. Trying primes one by one up to ${count(p)} would have taken about ${count(Math.max(1, Math.round(p / Math.max(1, Math.log(p)))))} divisions.`
-              : run.capped ? `No meeting within ${count(total)} steps. Try another c.` : `Both prime factors closed their loops at the same step, so the gap is a multiple of all of ${showBig(n)} and nothing is learned. Choose another c.`}
+              ? `They met after ${count(total)} steps, and ${showBig(n)} = ${showBig(run.factor)} × ${showBig(n / run.factor)}. Trying primes one by one up to ${count(primes[0])} would have taken about ${count(Math.max(1, Math.round(primes[0] / Math.max(1, Math.log(primes[0])))))} divisions.`
+              : run.capped ? `No meeting within ${count(total)} steps. Try another c.` : `All its prime factors closed their loops at the same step, so the gap is a multiple of all of ${showBig(n)} and nothing is learned. Choose another c.`}
         </DemoCallout>
         <DemoNote>Remainders repeat after roughly √p steps, for the same reason that 23 people often share a birthday. John Pollard published the method in 1975. 2<sup>32</sup> + 1 is the number Fermat believed prime and Euler split in 1732.</DemoNote>
       </DemoControls>

@@ -20,6 +20,7 @@ const PLACES: { label: string; view: ZetaView }[] = [
 function usePicture(view: ZetaView, [w, h]: [number, number]) {
   const [picture, setPicture] = useState<{ canvas: HTMLCanvasElement; view: ZetaView } | null>(null);
   const worker = useRef<Worker | null>(null);
+  const [broken, setBroken] = useState(false);
   const id = useRef(0);
   useEffect(() => () => worker.current?.terminate(), []);
   useEffect(() => {
@@ -37,15 +38,17 @@ function usePicture(view: ZetaView, [w, h]: [number, number]) {
     };
     const job: ZetaJob = { id: ++id.current, w: Math.round(w), h: Math.round(h), view };
     try {
+      if (broken) throw new Error('the worker did not start');
       worker.current ??= new Worker(new URL('./zeta.worker.ts', import.meta.url), { type: 'module' });
       worker.current.onmessage = (e: MessageEvent<ZetaPicture>) => { if (e.data.id === id.current) show(new Uint8ClampedArray(e.data.pixels), e.data.view, e.data.w, e.data.h); };
+      worker.current.onerror = () => setBroken(true);
       worker.current.postMessage(job);
     } catch {
       const [pw, ph] = [Math.round(w / 4), Math.round(h / 4)];
       const t = setTimeout(() => { const p = new Uint8ClampedArray(4 * pw * ph); paintZeta(p, pw, ph, view, 1); show(p, view, pw, ph); }, 60);
       return () => clearTimeout(t);
     }
-  }, [view, w, h]);
+  }, [view, w, h, broken]);
   return picture;
 }
 

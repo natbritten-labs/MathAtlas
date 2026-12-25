@@ -1,5 +1,5 @@
 /** Continued fractions of square roots, Pell's equation, and Archimedes' cattle, all in whole numbers. */
-import { isqrtB } from './big';
+import { isSquareB, isqrtB } from './big';
 
 const ZERO = BigInt(0);
 const ONE = BigInt(1);
@@ -107,4 +107,29 @@ export function cattleMultiple(): bigint {
   const [, v] = power(CATTLE.d, pell(CATTLE.d)!, cattlePower());
   const y = v / CATTLE.scale;
   return BigInt(CATTLE.squareFree) * y * y;
+}
+
+export interface HerdReport {
+  /** Every digit of each herd, and of all of them together. */
+  digits: Record<Beast | 'all', string>;
+  /** Which of the nine conditions hold, in the order of the poem. */
+  met: boolean[];
+}
+
+/** The herds at `multiple` times the least size, written out and checked against the nine conditions. */
+export function herdReport(multiple: bigint): HerdReport {
+  const of = (b: Beast) => multiple * BigInt(HERD[b]);
+  const [W, X, D, Y, w, x, d, y] = [of('whiteBulls'), of('blackBulls'), of('dappledBulls'), of('yellowBulls'), of('whiteCows'), of('blackCows'), of('dappledCows'), of('yellowCows')];
+  // left = top ⁄ bottom of `whole`, plus some more.
+  const part = (left: bigint, top: number, bottom: number, whole: bigint, more = ZERO) => left * BigInt(bottom) === BigInt(top) * whole + more * BigInt(bottom);
+  const digits = { all: (multiple * BigInt(HERD_TOTAL)).toString() } as HerdReport['digits'];
+  for (const b of Object.keys(HERD) as Beast[]) digits[b] = of(b).toString();
+  return {
+    digits,
+    met: [
+      part(W, 5, 6, X, Y), part(X, 9, 20, D, Y), part(D, 13, 42, W, Y),
+      part(w, 7, 12, X + x), part(x, 9, 20, D + d), part(d, 11, 30, Y + y), part(y, 13, 42, W + w),
+      isSquareB(W + X), isSquareB(BigInt(8) * (D + Y) + ONE),
+    ],
+  };
 }

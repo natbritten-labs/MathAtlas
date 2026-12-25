@@ -14,7 +14,12 @@ const fewer = (v: number) => Math.max(1, Math.round((MOST ** (v / 100))));
 /** Add one wave for each zero of zeta and the primes stand up. */
 export function ExplicitFormulaDemo() {
   const [zeros, setZeros] = useState<number[]>([]);
-  useEffect(() => { const id = setTimeout(() => setZeros(zetaZeros(MOST)), 0); return () => clearTimeout(id); }, []);
+  // Found a hundred at a time, so that the page never waits long.
+  useEffect(() => {
+    if (zeros.length >= MOST) return;
+    const id = setTimeout(() => setZeros(zetaZeros(Math.min(MOST, zeros.length + 100))), 0);
+    return () => clearTimeout(id);
+  }, [zeros]);
   const [slide, setSlide] = useState(72);
   const [end, setEnd] = useState(32);
   const [at, setAt] = useState(17);

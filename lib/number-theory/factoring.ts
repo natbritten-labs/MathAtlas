@@ -11,6 +11,24 @@ export interface RhoPath {
   loop: number;
 }
 
+/** x² + c on the clock of p. Below 2³², cutting x in two keeps every product under 2⁵³, where numbers are exact. */
+function rhoNext(x: number, c: number, p: number): number {
+  if (p >= 2 ** 32) return Number(modB(BigInt(x) * BigInt(x) + BigInt(c), BigInt(p)));
+  const top = Math.floor(x / 65536);
+  return ((((top * x) % p) * 65536 + (x % 65536) * x) % p + c) % p;
+}
+
+/** How many steps the slow and the fast walker take to meet on the clock of p, or `most` if they have not met by then. */
+export function rhoMeeting(p: number, c: number, most: number, x0 = 2): number {
+  let [slow, fast] = [x0 % p, x0 % p];
+  for (let i = 1; i < most; i++) {
+    slow = rhoNext(slow, c, p);
+    fast = rhoNext(rhoNext(fast, c, p), c, p);
+    if (slow === fast) return i;
+  }
+  return most;
+}
+
 /** The path of x → x² + c modulo a prime p: what rho walks on without knowing p. */
 export function rhoPath(p: number, c: number, x0 = 2): RhoPath {
   const at = new Map<number, number>();
@@ -19,7 +37,7 @@ export function rhoPath(p: number, c: number, x0 = 2): RhoPath {
   while (!at.has(x)) {
     at.set(x, points.length);
     points.push(x);
-    x = p < 9e7 ? (x * x + c) % p : Number(modB(BigInt(x) * BigInt(x) + BigInt(c), BigInt(p)));
+    x = rhoNext(x, c, p);
   }
   const tail = at.get(x)!;
   return { points, tail, loop: points.length - tail };

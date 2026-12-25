@@ -4,24 +4,51 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { inSieve, oddSieve } from '@/lib/number-theory/landscape';
 import { AP27, ap27Term, primeSteps } from '@/lib/number-theory/progressions';
+import { primeFactorization } from '@/lib/number-theory/primes';
 import { showBig } from '@/lib/number-theory/big';
-import { Board, Caption, Key, Reading, Readings, Stage, count, list, text } from '../shared/Kit';
+import { Board, Caption, Key, Reading, Readings, Stage, clamp, count, list, plural, text } from '../shared/Kit';
 import { INK, alpha } from '../shared/palette';
 
 const LIMIT = 270_000;
+/** Own runs may start as far out as this; the sieve reaches past the end of any of them. */
+const FAR = 500_000;
+const SIEVED = 1_000_000;
 /** Terms of the record needing a primality test each; done one at a time so the page stays quick. */
 const RECORD = Array.from({ length: AP27.length + 1 }, (_, k) => k);
+
+/** The smallest prime that does not divide the step: every so many terms, one is a multiple of it. */
+const wall = (step: number) => [2, 3, 5, 7, 11, 13, 17, 19].find((p) => step % p)!;
+
+/** Rows as long as the step, or as many of its columns as fit with the progression near the middle. */
+function layout({ start, step }: { start: number; step: number }, run: number, w: number, h: number) {
+  const rows = Math.max(3, run) + 2;
+  const s = h / rows;
+  const cols = Math.min(step, Math.max(5, Math.floor(w / Math.min(s, 46))));
+  const first = step <= cols ? Math.floor(start / step) * step : start - Math.floor(cols / 2);
+  // The row above the start may hold numbers below 1.
+  return { rows, s, cols, cw: w / cols, number: (c: number, r: number) => first + c + (r - 1) * step };
+}
 
 /** Even steps through the primes: wrap the numbers at the step and the progression stands upright. */
 export function PrimesInStep() {
   const [bits, setBits] = useState<Uint8Array | null>(null);
-  useEffect(() => { const id = setTimeout(() => setBits(oddSieve(LIMIT)), 0); return () => clearTimeout(id); }, []);
+  useEffect(() => { const id = setTimeout(() => setBits(oddSieve(SIEVED)), 0); return () => clearTimeout(id); }, []);
   const [mode, setMode] = useState<'hunt' | 'record'>('hunt');
   const [length, setLength] = useState(6);
   const [which, setWhich] = useState(0);
   const found = useMemo(() => (bits ? primeSteps((n) => inSieve(bits, n), length, LIMIT) : []), [bits, length]);
   const at = found.length ? which % found.length : 0;
-  const ap = found[at];
+  const [own, setOwn] = useState<{ start: number; step: number } | null>(null);
+  // Follow the reader's own start and step until a number that is not prime.
+  const mine = useMemo(() => {
+    if (!own || !bits) return null;
+    let k = 0;
+    while (inSieve(bits, own.start + k * own.step)) k++;
+    const broke = own.start + k * own.step;
+    return { ...own, length: k, broke, by: broke > 1 ? primeFactorization(broke).factors[0].prime : 1 };
+  }, [own, bits]);
+  const ap = mine ?? found[at];
+  const run = mine ? mine.length : length;
   const [checked, setChecked] = useState<boolean[]>([]);
   useEffect(() => {
     if (mode !== 'record' || checked.length >= RECORD.length) return;
@@ -34,28 +61,29 @@ export function PrimesInStep() {
       <Board>
         {mode === 'hunt' ? (
           <>
-            <Caption>{ap ? `Numbers in rows of ${count(ap.step)}, so that going down adds ${count(ap.step)}. The column of ${ap.start} is the one to watch.` : 'Searching…'}</Caption>
+            <Caption>{ap ? `Numbers in rows of ${count(ap.step)}, so that going down adds ${count(ap.step)}. Touch any number to start from it.` : 'Searching…'}</Caption>
             <Stage
               height="clamp(300px, 48vw, 420px)"
-              label={ap ? `${length} primes from ${ap.start} in steps of ${ap.step}.` : 'Searching for primes in even steps.'}
-              deps={[ap, bits]}
+              label={ap ? `${run} primes from ${ap.start} in steps of ${ap.step}.` : 'Searching for primes in even steps.'}
+              deps={[ap, bits, run]}
+              cursor="pointer"
+              onDrag={(e, start) => {
+                if (!start || !ap) return;
+                const g = layout(ap, run, e.w, e.h);
+                const n = g.number(clamp(Math.floor(e.x / g.cw), 0, g.cols - 1), clamp(Math.floor(e.y / g.s), 0, g.rows - 1));
+                if (n > 0 && n <= FAR) setOwn({ start: n, step: ap.step });
+              }}
+              onNudge={(r, u) => { if (ap) setOwn({ start: clamp(ap.start + r - u * ap.step, 1, FAR), step: ap.step }); }}
               draw={(ctx, w, h) => {
                 if (!ap || !bits) return;
-                const rows = length + 2;
-                const s = h / rows;
-                // As many columns as fit, with the progression near the middle.
-                const cols = Math.min(ap.step, Math.max(5, Math.floor(w / Math.min(s, 46))));
-                const cw = w / cols;
-                const first = ap.step <= cols ? 0 : ap.start - Math.floor(cols / 2);
+                const { rows, s, cols, cw, number } = layout(ap, run, w, h);
                 for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-                  // The row above the start may hold numbers below 1.
-                  const base = ap.step <= cols ? Math.floor(ap.start / ap.step) * ap.step : 0;
-                  const n = base + first + c + (r - 1) * ap.step;
+                  const n = number(c, r);
                   if (n < 1) continue;
                   const prime = inSieve(bits, n);
                   const k = (n - ap.start) / ap.step;
-                  const on = Number.isInteger(k) && k >= 0 && k < length;
-                  const edge = k === -1 || k === length;
+                  const on = Number.isInteger(k) && k >= 0 && k < run;
+                  const edge = k === -1 || k === run;
                   const [x, y] = [c * cw, r * s];
                   ctx.fillStyle = on ? INK.prime : prime ? alpha(INK.other, 0.45) : INK.panel;
                   ctx.fillRect(x + 1, y + 1, cw - 2, s - 2);
@@ -70,8 +98,8 @@ export function PrimesInStep() {
             <Readings>
               <Reading name="First prime" colour={INK.prime}>{ap ? count(ap.start) : '—'}</Reading>
               <Reading name="Step">{ap ? count(ap.step) : '—'}</Reading>
-              <Reading name="Last prime">{ap ? count(ap.start + ap.step * (length - 1)) : '—'}</Reading>
-              <Reading name={`Found below ${count(LIMIT)}`}>{found.length === 40 ? 'first 40' : found.length}</Reading>
+              <Reading name="Last prime">{ap ? count(ap.start + ap.step * Math.max(0, run - 1)) : '—'}</Reading>
+              {mine ? <Reading name="Primes in a row" colour={mine.length > 2 ? INK.good : undefined}>{mine.length}</Reading> : <Reading name={`Found below ${count(LIMIT)}`}>{found.length === 40 ? 'first 40' : found.length}</Reading>}
             </Readings>
           </>
         ) : (
@@ -96,8 +124,11 @@ export function PrimesInStep() {
         <OptionGroup aria-label="What to show" value={mode} options={[{ value: 'hunt', label: 'Hunt for small ones' }, { value: 'record', label: 'Test the record' }]} onValueChange={setMode} />
         {mode === 'hunt' && (
           <>
-            <LabeledSlider label="How many primes in even steps" value={length} min={3} max={12} onValueChange={(v) => { setLength(v); setWhich(0); }} />
-            <ActionButton primary onClick={() => setWhich(at + 1)} disabled={found.length < 2}>Next one</ActionButton>
+            <LabeledSlider label="How many primes in even steps" value={length} min={3} max={12} onValueChange={(v) => { setLength(v); setWhich(0); setOwn(null); }} />
+            {ap && <LabeledSlider label="Or choose the step yourself" value={ap.step} min={1} max={Math.max(210, ap.step)} tone="blue" onValueChange={(v) => setOwn({ start: ap.start, step: v })} />}
+            <div className="flex flex-wrap gap-2">
+              <ActionButton primary onClick={() => { if (own) setOwn(null); else setWhich(at + 1); }} disabled={found.length < 2}>{own ? `Back to runs of ${length}` : 'Next one'}</ActionButton>
+            </div>
           </>
         )}
         <DemoCallout tone={mode === 'record' && checked.length === RECORD.length ? 'emerald' : undefined}>
@@ -105,6 +136,8 @@ export function PrimesInStep() {
             ? checked.length < RECORD.length
               ? `Testing. ${checked.length} of ${RECORD.length} done.`
               : 'All 27 passed, and the next number along is not prime. These numbers are small enough for the test to be a proof.'
+            : mine
+              ? `${mine.length ? `${plural(mine.length, 'prime')} from ${count(mine.start)} in steps of ${count(mine.step)}, and then` : 'No run starts here:'} ${mine.broke === 1 ? '1 is not a prime.' : `${count(mine.broke)} is a multiple of ${count(mine.by)}.`} ${mine.step % 6 ? `The step is not a multiple of 6, so one of every ${mine.step % 2 ? 'two terms is even' : 'three terms is a multiple of 3'}.` : `Among any ${wall(mine.step)} terms in this step, one is a multiple of ${wall(mine.step)}. So no run can be longer than ${wall(mine.step)}.`}`
             : ap
               ? `${length} primes in steps of ${count(ap.step)}: ${list([ap.start, ap.start + ap.step].map(count), 'then')} and so on. ${ap.start === length ? `Starting from ${length} itself is the one way to manage without a step that ${length} divides.` : `The step has to be a multiple of ${list(wheelOf)}. Otherwise some term would be a larger multiple of one of them.`}`
               : bits ? `There is none below ${count(LIMIT)}.` : 'Searching…'}

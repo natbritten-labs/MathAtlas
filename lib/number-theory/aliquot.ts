@@ -69,3 +69,15 @@ export const MERSENNE_EXPONENTS = [
   216091, 756839, 859433, 1257787, 1398269, 2976221, 3021377, 6972593, 13466917, 20996011, 24036583, 25964951, 30402457, 32582657, 37156667, 42643801, 43112609,
   57885161, 74207281, 77232917, 82589933, 136279841,
 ] as const;
+
+/**
+ * One step of the test by folding. Since 2^p leaves 1 on division by 2^p − 1, the binary digits of s² above
+ * the p-th can be cut off and added to the rest.
+ */
+export function foldSquare(s: bigint, p: number): { upper: bigint; lower: bigint; next: bigint } {
+  const width = BigInt(p);
+  const m = (BigInt(1) << width) - BigInt(1);
+  const square = s * s;
+  const [upper, lower] = [square >> width, square & m];
+  return { upper, lower, next: (upper + lower - BigInt(2) + m) % m };
+}

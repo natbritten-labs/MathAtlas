@@ -66,3 +66,24 @@ export function between(from: readonly number[], to: readonly number[]): number[
   from.forEach((cell, card) => (out[cell] = to[card]));
   return out;
 }
+
+export interface EvenColumns {
+  /** Points under the diagonal in the even columns of the whole p by q rectangle. */
+  under: number;
+  /** Those points in the first half, which stay where they are. */
+  staying: [number, number][];
+  /** Points over the diagonal in the even columns of the second half: as many as under it there, give or take an even number. */
+  turning: [number, number][];
+}
+
+/** Eisenstein's half turn: `turning`, sent from (x, y) to (p − x, q − y), fills the odd columns of the first half. */
+export function evenColumns(p: number, q: number): EvenColumns {
+  const out: EvenColumns = { under: 0, staying: [], turning: [] };
+  for (let x = 2; x < p; x += 2) {
+    const tall = Math.floor((q * x) / p);
+    out.under += tall;
+    if (x < p / 2) for (let y = 1; y <= tall; y++) out.staying.push([x, y]);
+    else for (let y = tall + 1; y < q; y++) out.turning.push([x, y]);
+  }
+  return out;
+}
