@@ -40,7 +40,7 @@ const inRadii = (x: V3) => scale(x, 1 / EARTH_RADIUS);
 export function TrappedParticleDemo() {
   const [kind, setKind] = useState<Kind>('proton');
   const [crowd, setCrowd] = useState<'one' | 'crowd'>('one');
-  const [logE, setLogE] = useState(Math.log10(50));
+  const [logE, setLogE] = useState(1.7);
   const [L, setL] = useState(2.5);
   const [pitch, setPitch] = useState(45);
   const [rate, setRate] = useState(0);

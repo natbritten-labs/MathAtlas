@@ -42,7 +42,7 @@ function arrival(random: () => number): { at: V3; dir: V3 } {
 }
 
 export function CosmicRayDemo() {
-  const [logR, setLogR] = useState(Math.log10(5));
+  const [logR, setLogR] = useState(0.7);
   const [running, setRunning] = useRunning();
   const [box, w, h] = useOverlay();
   const [now, redraw] = useRedraw();
