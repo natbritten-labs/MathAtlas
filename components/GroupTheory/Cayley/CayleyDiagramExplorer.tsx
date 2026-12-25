@@ -4,6 +4,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import { INFINITE, ball, type Ball } from '@/lib/group-theory/growing';
 import type { Mat3 } from '@/lib/group-theory/solids';
 import { UPRIGHT, combine, turn } from '@/lib/group-theory/solids';
+import { MathText } from '@/components/shared/MathText';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoStat, INK, LabeledSlider, OptionGroup, alpha, blend, count, label, line, several, useCanvas } from '../shared/kit';
 import { Space, TILTED } from '../shared/Space';
 import { drawBall, drawGround, project, ring, type Spot } from '../shared/perspective';
@@ -101,7 +102,7 @@ export function CayleyDiagramExplorer() {
     <DemoFrame>
       <Space
         height={470}
-        scale={G.disc ? 0.46 : 0.4}
+        scale={G.disc ? 0.415 : 0.42}
         spin={G.disc ? 0 : 0.15}
         turnRef={turnRef}
         label={`${G.name}: the ${count(n)} elements within ${radius} steps of the identity, joined by arrows.`}
@@ -209,7 +210,7 @@ export function CayleyDiagramExplorer() {
               <strong className="font-mono text-base">{word.map((s, i) => <span key={i}>{G.letters[G.inverse[s] < s ? G.inverse[s] : s]}{G.inverse[s] < s && <sup>−1</sup>} </span>)}</strong>, {several(word.length, 'step')} long.
             </>
           ) : (
-            <>{G.about}</>
+            <MathText>{G.about}</MathText>
           )}
         </DemoCallout>
       </DemoControls>

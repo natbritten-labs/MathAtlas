@@ -143,7 +143,7 @@ const modular: InfiniteGroup<string> = {
     const z = discApply([...w].reduce((m, s) => discCompose(m, modularMove(Number(s))), discTurn(0)), discApply(discSlide(0.27), [0, 0]));
     return [z[0], z[1], 0];
   },
-  about: 'Rules s² = e and u³ = e and no others: triangles strung together like a tree. Number theorists meet it as whole-number matrices of determinant one, up to sign.',
+  about: 'Rules s^2 = e and u^3 = e and no others: triangles strung together like a tree. Number theorists meet it as whole-number matrices of determinant one, up to sign.',
 };
 /** x ↦ 2^n x + m/2^k. Elements are kept as (n, numerator, k) with the fraction in lowest terms. */
 const solvable: InfiniteGroup<Z3> = {
@@ -165,7 +165,7 @@ const solvable: InfiniteGroup<Z3> = {
     const x = m / 2 ** k;
     return [Math.sign(x) * Math.log2(1 + Math.abs(x)) * 1.6, ((((m % 7) + 7) % 7) - 3) * 0.35, n * 1.2];
   },
-  about: 'Shift by one, and double. Doubling, then shifting, then halving comes to a shift by two, so b a b⁻¹ = a². The other way round it is a shift by a half, and by a quarter, and so on for ever.',
+  about: 'Shift by one, and double. Doubling, then shifting, then halving comes to a shift by two, so bab^{−1} = a^2. The other way round it is a shift by a half, and by a quarter, and so on for ever.',
 };
 
 type Complex = readonly [number, number];

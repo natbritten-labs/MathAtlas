@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { parseMathText } from '@/lib/math-text';
 
 export { DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup, ToggleButton, ActionButton, LabeledSlider } from '@/components/shared/DemoControls';
 export { DemoCallout, useSimLoop } from '@/components/QuantumMechanics/shared/kit';
@@ -91,13 +92,22 @@ export function TextBox({ label, value, onChange, error, placeholder }: { label:
   );
 }
 
-/** Dark lettering on a bright shape, which needs no halo. */
+/** Dark lettering on a bright shape, which needs no halo. Understands r^{2} and Z_{4}. */
 export function mark(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, size: number, colour = '#020617') {
+  const font = (px: number) => `700 ${px.toFixed(1)}px ui-sans-serif, system-ui, sans-serif`;
+  const parts = parseMathText(text).map((s) => {
+    ctx.font = font(s.script ? size * 0.72 : size);
+    return { ...s, width: ctx.measureText(s.text).width };
+  });
   ctx.fillStyle = colour;
-  ctx.font = `700 ${size.toFixed(1)}px ui-sans-serif, system-ui, sans-serif`;
-  ctx.textAlign = 'center';
+  ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  ctx.fillText(text, x, y);
+  let at = x - parts.reduce((s, p) => s + p.width, 0) / 2;
+  for (const p of parts) {
+    ctx.font = font(p.script ? size * 0.72 : size);
+    ctx.fillText(p.text, at, y + (p.script === 'sup' ? -0.32 * size : p.script === 'sub' ? 0.28 * size : 0));
+    at += p.width;
+  }
 }
 
 export const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
