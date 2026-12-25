@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { MathText } from '@/components/shared/MathText';
 import { colour, type Edge } from '@/lib/algebraic-geometry/colouring';
-import { count, DemoCallout, INK, label } from '../shared/kit';
+import { clamp, count, DemoCallout, INK, label } from '../shared/kit';
 import { Plane } from '../shared/Plane';
 
 const MAPS = {
@@ -23,6 +23,7 @@ export function MapColouring() {
   const edges: Edge[] = useMemo(() => M.edges.filter((e) => !gone.includes(e.join())), [M, gone]);
   const r = useMemo(() => colour(M.places.length, edges), [M, edges]);
   const used = new Set(r.paint).size;
+  const toggle = (k: string) => setGone((g) => (g.includes(k) ? g.filter((v) => v !== k) : [...g, k]));
   return (
     <DemoFrame>
       <Plane
@@ -51,19 +52,30 @@ export function MapColouring() {
             label(ctx, id === 'ring' ? M.places[i] : `${M.places[i]} (${M.tags[i]})`, f.x(x), f.y(y) + 39, INK.text, 'center');
           });
         }}
+        onTap={(x, y) => {
+          // the border nearest to the finger
+          const away = M.edges.map(([i, j]) => {
+            const [a, b] = [spots[i], spots[j]];
+            const [dx, dy] = [b[0] - a[0], b[1] - a[1]];
+            const t = clamp(((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1), 0, 1);
+            return Math.hypot(a[0] + t * dx - x, a[1] + t * dy - y);
+          });
+          const k = away.indexOf(Math.min(...away));
+          if (away[k] < 0.25) toggle(M.edges[k].join());
+        }}
         handles={spots.map(([x, y], i) => ({ id: String(i), x, y, label: `${M.places[i]}, ${PAINT[r.paint[i]].name}`, colour: '#0a0a1a' }))}
         onMove={(k, x, y) => setSpots((s) => s.map((v, i) => (i === Number(k) ? [x, y] : v)))}
       />
       <DemoControls>
         <OptionGroup aria-label="Map" options={(Object.keys(MAPS) as Id[]).map((k) => ({ value: k, label: MAPS[k].name }))} value={id} onValueChange={(k) => { setId(k); setGone([]); setSpots(MAPS[k].at.map(([x, y]) => [x, y])); }} />
         <fieldset>
-          <legend className="mb-1.5 text-xs text-muted-foreground">Borders. Press one to open it, so its two sides may share a colour.</legend>
+          <legend className="mb-1.5 text-xs text-muted-foreground">Borders. Press one, here or in the picture, to open it. Then its two sides may share a colour.</legend>
           <div className="flex flex-wrap gap-1.5">
             {M.edges.map((e) => {
               const k = e.join();
               const off = gone.includes(k);
               return (
-                <button key={k} type="button" aria-pressed={!off} aria-label={`Border of ${M.places[e[0]]} and ${M.places[e[1]]}`} onClick={() => setGone((g) => (off ? g.filter((v) => v !== k) : [...g, k]))} className={`rounded-full border px-2.5 py-1 font-mono text-xs ${off ? 'text-muted-foreground line-through opacity-70' : 'border-primary/60 bg-primary/15'}`}>
+                <button key={k} type="button" aria-pressed={!off} aria-label={`Border of ${M.places[e[0]]} and ${M.places[e[1]]}`} onClick={() => toggle(k)} className={`rounded-full border px-2.5 py-1 font-mono text-xs ${off ? 'text-muted-foreground line-through opacity-70' : 'border-primary/60 bg-primary/15'}`}>
                   {M.tags[e[0]]}–{M.tags[e[1]]}
                 </button>
               );

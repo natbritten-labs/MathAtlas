@@ -28,7 +28,7 @@ export default function DictionaryPage() {
         </p>
       </PageHeader>
 
-      <DemoSection title="Four Things to Do with Ideals" try="Choose two shapes and add, overlap, multiply and divide their equations." demo={<DictionaryExplorer />} minHeight={900}>
+      <DemoSection title="Four Things to Do with Ideals" try="Drag the two shapes about, and watch what adding their equations leaves. Then divide." demo={<DictionaryExplorer />} minHeight={900}>
         <Prose>
           The <strong>ideal</strong> of some equations is the set of everything that follows from them by multiplying with polynomials and adding. More equations mean fewer points. So adding ideals makes shapes smaller, and intersecting ideals makes them larger. The dictionary turns everything upside down.
         </Prose>
@@ -57,7 +57,7 @@ export default function DictionaryPage() {
         <Formula>g(u, v) ⟼ g(u(x, y), v(x, y))</Formula>
       </DemoSection>
 
-      <DemoSection title="Is It One Curve or Several?" try="Open the disguised curve and see its pieces come apart." demo={<IntoPieces />} minHeight={900}>
+      <DemoSection title="Is It One Curve or Several?" try="Open the disguised curve, then walk x round each special point." demo={<IntoPieces />} minHeight={900}>
         <Prose>
           A curve is <strong>irreducible</strong> when its equation has no factors. The real picture is no guide: a smooth cubic can have two real parts and still be one curve. Over the complex numbers there is a geometric test. Fix x and look at the values of y. Let x wander round and come back. If some walk takes any one value of y to any other, there is one piece.
         </Prose>

@@ -46,7 +46,7 @@ export function KnotAtThePoint() {
       <div ref={box}>
         <Space
           size={2.65}
-          start={{ yaw: 0.3, pitch: 1.0 }}
+          start={{ yaw: 0.3, pitch: 1.38 }}
           className="aspect-square sm:aspect-[8/5]"
           deps={[loops, turn]}
           label={link ? `${words(link.components.length, 'closed loop')} in space, the trace of the curve round its point.` : 'No picture for this curve.'}
