@@ -27,7 +27,7 @@ export interface Frame {
   unit: number;
   view: View;
 }
-export function frameFor({ cx, cy, span }: Window, width: number, height: number): Frame {
+function frameFor({ cx, cy, span }: Window, width: number, height: number): Frame {
   const unit = Math.min(width, height) / (2 * span);
   const x = (v: number) => width / 2 + (v - cx) * unit;
   const y = (v: number) => height / 2 - (v - cy) * unit;
