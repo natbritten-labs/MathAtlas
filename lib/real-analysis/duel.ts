@@ -222,7 +222,7 @@ export function atInfinity(e: Expr, n = 'n'): Expr {
   return go(e);
 }
 
-export type TailVerdict = { status: 'holds' } | { status: 'fails'; n: number; y: number } | { status: 'hole'; n: number } | { status: 'undecided'; checked: number };
+type TailVerdict = { status: 'holds' } | { status: 'fails'; n: number; y: number } | { status: 'hole'; n: number } | { status: 'undecided'; checked: number };
 
 export interface TailJudge {
   /** Is |aₙ − L| < ε for every whole n ≥ N? A term without a value counts as a hole, not as a success. */

@@ -18,7 +18,7 @@ export interface Enclosure {
   bits: number;
 }
 
-export function isqrt(n: bigint): bigint {
+function isqrt(n: bigint): bigint {
   if (n < TWO) return n;
   let x = shl(ONE, Math.ceil(bitLength(n) / 2));
   for (;;) {
@@ -54,7 +54,7 @@ function constant(name: 'pi' | 'ln2', bits: number): bigint {
   cache.set(key, r);
   return r;
 }
-export const piBits = (bits: number) => constant('pi', bits);
+const piBits = (bits: number) => constant('pi', bits);
 
 function artanhSeries(z: bigint, w: number): bigint {
   const z2 = (z * z) >> BigInt(w);
@@ -311,11 +311,6 @@ export function enclose(e: Expr, bits: number, x?: Enclosure): Enclosure {
   return { lo: lo >> BigInt(SPARE), hi: -(-hi >> BigInt(SPARE)), bits };
 }
 
-export const pointAt = (v: Q, bits: number): Enclosure => {
-  const lo = floorDiv(v.n << BigInt(bits), v.d);
-  return { lo, hi: lo * v.d === v.n << BigInt(bits) ? lo : lo + ONE, bits };
-};
-export const middle = (v: Enclosure): Q => ({ n: v.lo + v.hi, d: shl(ONE, v.bits + 1) });
 
 const TEN = BigInt(10);
 /** The digits on which both ends agree: they are digits of the number. Null if not even its sign is settled. */
@@ -351,7 +346,7 @@ export function sureContinued(v: Enclosure, limit = 100): bigint[] {
  * The parser keeps numerals as doubles, which hold about 16 digits. Longer ones are written out in
  * pieces first, so that no digit the reader typed is dropped.
  */
-export function longNumerals(source: string): string {
+function longNumerals(source: string): string {
   return source.replace(/\d+(?:\.\d*)?|\.\d+/g, (m) => {
     const [int, dec = ''] = m.split('.');
     const all = (int + dec).replace(/^0+/, '');

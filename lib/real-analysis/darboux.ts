@@ -11,7 +11,7 @@ export interface Cell {
   supLo: number;
   supHi: number;
 }
-export function cellOf(f: IntervalFn, a: number, b: number): Cell | null {
+function cellOf(f: IntervalFn, a: number, b: number): Cell | null {
   const r = rangeOf(f, a, b, 1e-5, 60);
   return r && { a, b, infLo: r.minLo, infHi: r.minHi, supLo: r.maxLo, supHi: r.maxHi };
 }

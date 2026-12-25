@@ -19,11 +19,12 @@ export default function ContractionsPage() {
         demo={<MapOnTheGround />}
         minHeight={900}
       >
-        <Proved kind="Theorem" name="Stefan Banach, 1922" statement={<>Let X be a complete metric space with at least one point, and let T map X into itself so that d(Tx, Ty) ≤ k · d(x, y) for all x and y, with one fixed k &lt; 1. Then T has exactly one fixed point, and x, Tx, TTx, … tends to it from every x.</>}>
+        <Proved kind="Theorem" name="Banach’s fixed-point theorem" statement={<>Let X be a complete metric space with at least one point, and let T map X into itself so that d(Tx, Ty) ≤ k · d(x, y) for all x and y, with one fixed k &lt; 1. Then T has exactly one fixed point, and x, Tx, TTx, … tends to it from every x.</>}>
           <p>Start anywhere and let D be the length of the first step. The next step is at most kD long, the one after it at most k<sup>2</sup>D, and so on. From step n on, all the steps together are no longer than k<sup>n</sup>D/(1 − k).</p>
           <p>That tends to 0, so the points form a Cauchy sequence. Because X is complete, they have a limit p. T is continuous, so Tp is the limit of the same sequence moved on by one step, and that is p again.</p>
           <p>If q were another fixed point, then d(p, q) = d(Tp, Tq) ≤ k · d(p, q). With k &lt; 1 this is only possible if the distance is 0.</p>
         </Proved>
+        <Prose>Stefan Banach published the idea in 1922, for spaces of functions, and used it to solve integral equations. The proof needs only distances and completeness, so it is usually stated in the general form above.</Prose>
       </Part>
 
       <Part

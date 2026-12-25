@@ -54,7 +54,7 @@ function divDown(a: number, b: number): number {
 }
 const divUp = (a: number, b: number) => -divDown(-a, b);
 
-export const hull = (a: MaybeIv, b: MaybeIv): MaybeIv => (!a ? b : !b ? a : { lo: Math.min(a.lo, b.lo), hi: Math.max(a.hi, b.hi), cont: a.cont && b.cont });
+const hull = (a: MaybeIv, b: MaybeIv): MaybeIv => (!a ? b : !b ? a : { lo: Math.min(a.lo, b.lo), hi: Math.max(a.hi, b.hi), cont: a.cont && b.cont });
 const negIv = (a: Iv): Iv => ({ lo: -a.hi, hi: -a.lo, cont: a.cont });
 const addIv = (a: Iv, b: Iv): Iv => ({ lo: addDown(a.lo, b.lo), hi: addUp(a.hi, b.hi), cont: a.cont && b.cont });
 export const subIv = (a: Iv, b: Iv): Iv => addIv(a, negIv(b));

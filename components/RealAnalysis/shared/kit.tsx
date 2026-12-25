@@ -11,7 +11,7 @@ import { fillMathText } from '@/lib/math-text';
 import { cn } from '@/lib/utils';
 
 export { Key, Legend, PlayButtons, clamp, disc, label, line, polyline } from '@/components/WavesAndOptics/shared/kit';
-export { DemoCallout, sci, tick, ticks, useSimLoop } from '@/components/QuantumMechanics/shared/kit';
+export { DemoCallout, sci, ticks, useSimLoop } from '@/components/QuantumMechanics/shared/kit';
 export { count, several, useStill } from '@/components/Fractals/shared/kit';
 
 /**
@@ -73,7 +73,7 @@ export interface Margin {
   bottom: number;
 }
 export const MARGIN: Margin = { left: 40, right: 14, top: 14, bottom: 26 };
-export const BARE: Margin = { left: 10, right: 10, top: 10, bottom: 10 };
+const BARE: Margin = { left: 10, right: 10, top: 10, bottom: 10 };
 
 export function makeFrame(w: number, h: number, [x0, x1]: readonly [number, number], [y0, y1]: readonly [number, number], m: Margin = MARGIN): Frame {
   const width = Math.max(1, w - m.left - m.right);

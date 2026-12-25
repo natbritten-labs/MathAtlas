@@ -5,12 +5,11 @@ export interface Q {
   d: bigint;
 }
 
-export const big = (v: number | string) => BigInt(v);
 const ZERO = BigInt(0);
 const ONE = BigInt(1);
 const TEN = BigInt(10);
 export const absBig = (a: bigint) => (a < ZERO ? -a : a);
-export const gcd = (a: bigint, b: bigint): bigint => {
+const gcd = (a: bigint, b: bigint): bigint => {
   let [x, y] = [absBig(a), absBig(b)];
   while (y !== ZERO) [x, y] = [y, x % y];
   return x;
@@ -41,7 +40,7 @@ export function q(n: bigint | number, d: bigint | number = 1): Q {
 export const addQ = (a: Q, b: Q) => q(a.n * b.d + b.n * a.d, a.d * b.d);
 export const subQ = (a: Q, b: Q) => q(a.n * b.d - b.n * a.d, a.d * b.d);
 export const mulQ = (a: Q, b: Q) => q(a.n * b.n, a.d * b.d);
-export const divQ = (a: Q, b: Q) => q(a.n * b.d, a.d * b.n);
+const divQ = (a: Q, b: Q) => q(a.n * b.d, a.d * b.n);
 export const cmpQ = (a: Q, b: Q) => {
   const t = a.n * b.d - b.n * a.d;
   return t > ZERO ? 1 : t < ZERO ? -1 : 0;
