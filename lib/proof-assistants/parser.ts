@@ -59,13 +59,13 @@ export const MAX_SOURCE = 12_000;
 const COMMANDS = new Set(['def', 'theorem', 'axiom', 'inductive']);
 const WORDS = new Set([...COMMANDS, 'fun', 'match', 'with', 'by', 'Prop', 'Type', 'sorry']);
 const MOVES = new Set<string>(['intro', 'exact', 'apply', 'cases', 'induction', 'rw', 'rfl', 'constructor', 'left', 'right', 'exists', 'assumption', 'have', 'sorry', 'compute']);
-const SAME: Record<string, string> = { '->': '→', '\\/': '∨', '/\\': '∧', '<->': '↔', '<=': '≤', '!=': '≠', λ: 'fun', '\\': 'fun', '↦': '=>', '×': '*', '·': '*', '<-': '←', forall: '∀', ℕ: 'Nat' };
-const LEVELS: Record<string, [number, 'left' | 'right' | 'none']> = { '↔': [20, 'none'], '→': [25, 'right'], '∨': [30, 'right'], '∧': [35, 'right'], '=': [50, 'none'], '≠': [50, 'none'], '≤': [50, 'none'], '+': [65, 'left'], '*': [70, 'left'] };
+const SAME: Record<string, string> = { '->': '→', '\\/': '∨', '/\\': '∧', '<->': '↔', '<=': '≤', '!=': '≠', '>=': '≥', λ: 'fun', '\\': 'fun', '↦': '=>', '×': '*', '·': '*', '<-': '←', forall: '∀', ℕ: 'Nat' };
+const LEVELS: Record<string, [number, 'left' | 'right' | 'none']> = { '↔': [20, 'none'], '→': [25, 'right'], '∨': [30, 'right'], '∧': [35, 'right'], '=': [50, 'none'], '≠': [50, 'none'], '≤': [50, 'none'], '<': [50, 'none'], '≥': [50, 'none'], '>': [50, 'none'], '∣': [50, 'none'], '-': [65, 'left'], '/': [70, 'left'], '%': [70, 'left'], '^': [75, 'right'], '+': [65, 'left'], '*': [70, 'left'] };
 
 function read(src: string): Token[] {
   if (src.length > MAX_SOURCE) throw new SyntaxProblem(`this reads at most ${MAX_SOURCE.toLocaleString('en-US')} characters`, 0, 0);
   const out: Token[] = [];
-  const re = /(\s+|--[^\n]*)|(\d+)|([A-Za-z_ℕα-κμ-ω][\w′'₀-₉]*(?:\.[A-Za-z_][\w′']*)*(?:\.\{\d\})?)|(<->|->|<-|=>|:=|\\\/|\/\\|<=|!=|[λ\\→↔∧∨¬∀∃↦←(){}:,|=≠≤+*×·;@[\]])/uy;
+  const re = /(\s+|--[^\n]*)|(\d+)|([A-Za-z_ℕα-κμ-ω][\w′'₀-₉]*(?:\.[A-Za-z_][\w′']*)*(?:\.\{\d\})?)|(<->|->|<-|=>|:=|\\\/|\/\\|<=|!=|>=|[λ\\→↔∧∨¬∀∃↦←(){}:,|=≠≤<≥>∣+*×·/%^;@[\]-])/uy;
   let nl = true;
   while (re.lastIndex < src.length) {
     const from = re.lastIndex;

@@ -235,6 +235,7 @@ export class Elaborator {
       case 'sort': return [sort(e.u), sort(e.u + 1)];
       case 'op': {
         if (e.op === '≠') return [pi('_', this.infer(ctx, { ...e, op: '=' })[0], cnst('False')), PROP];
+        if (!OPS[e.op]) return this.fail(`the library here does not define ${e.op}`, e);
         return this.call(ctx, { k: 'app', f: { k: 'app', f: { k: 'name', name: OPS[e.op], from: e.from, to: e.to }, a: e.a, from: e.from, to: e.a.to }, a: e.b, from: e.from, to: e.to }, want);
       }
       case 'not': return [pi('_', this.type(ctx, e.a), cnst('False')), PROP];

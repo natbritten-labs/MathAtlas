@@ -35,7 +35,10 @@ export function perform(el: Elaborator, goals: readonly Goal[], m: Move): Goal[]
     for (let i = 0; i < 24; i++) {
       if (!(i === 0 && found.k === 'pi' && type.k !== 'pi') && el.unify(found, type)) {
         fill(t);
-        return made.filter((x) => some(el.tidy(x.gap), (s) => s.k === 'meta')).map((x) => ({ ...x, type: el.tidy(x.type) }));
+        const left = made.filter((x) => spine(el.tidy(x.gap))[0].k === 'meta').map((x) => ({ ...x, type: el.tidy(x.type) }));
+        // A gap that another goal mentions, such as which number, is settled by proving that goal.
+        const id = (x: Goal) => (spine(el.tidy(x.gap))[0] as Extract<Term, { k: 'meta' }>).id;
+        return left.filter((x) => !left.some((y) => y !== x && some(y.type, (s) => s.k === 'meta' && s.id === id(x))));
       }
       const p = found.k === 'pi' ? found : el.whnf(found);
       if (p.k !== 'pi') break;
