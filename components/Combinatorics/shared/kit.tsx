@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useWidth } from '@/components/CollatzConjecture/shared/chart';
 import { SvgMathText } from '@/components/shared/MathText';
 import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
@@ -87,9 +87,24 @@ export function Stage<S>({ height, label, drag, children, className = '', pan = 
     onEnd: (s) => drag?.end?.(s.held),
     onCancel: (s) => drag?.end?.(s.held),
   });
+  // A key can take away the very shape that had the focus. Pass the focus to the shape now in its place,
+  // or the next arrow key would go to the page and turn it to another lesson.
+  const svg = useRef<SVGSVGElement>(null);
+  const pressed = useRef(-1);
+  const shapes = () => [...(svg.current?.querySelectorAll<SVGElement>('[tabindex="0"]') ?? [])];
+  useEffect(() => {
+    if (pressed.current < 0) return;
+    if (document.activeElement === document.body) {
+      const now = shapes();
+      now[Math.min(pressed.current, now.length - 1)]?.focus();
+    }
+    pressed.current = -1;
+  });
   return (
     <div ref={ref} className={`w-full ${className}`} style={{ background: INK.background }}>
       <svg
+        ref={svg}
+        onKeyDownCapture={(e) => { pressed.current = shapes().indexOf(e.target as SVGElement); }}
         width="100%"
         height={h}
         viewBox={`0 0 ${width} ${h}`}
