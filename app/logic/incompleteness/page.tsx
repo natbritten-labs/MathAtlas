@@ -17,7 +17,7 @@ export default function IncompletenessPage() {
   return (
     <LogicPageLayout slug="incompleteness">
       <Opening title="Gödel’s Incompleteness Theorems">
-        In the 1920s many hoped for a list of axioms that would settle every question about whole numbers. In 1931 Kurt Gödel, aged 25, showed that no such list exists.
+        In the 1920s many hoped for a list of axioms that would settle every question about whole numbers. In 1931 Kurt Gödel showed that no such list exists.
       </Opening>
 
       <Part
