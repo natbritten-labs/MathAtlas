@@ -29,6 +29,12 @@ export function toScheme({ m, n, p, rows }: BitScheme): Scheme {
   return { m, n, p, u: rows.map((r) => bitsOf(r[0], m * n)), v: rows.map((r) => bitsOf(r[1], n * p)), w: rows.map((r) => bitsOf(r[2], m * p)), mod2: true };
 }
 
+/** A scheme reduced modulo 2, as masks. */
+export function fromScheme(s: Scheme): BitScheme {
+  const mask = (row: readonly number[]) => row.reduce((t, x, i) => t | ((Math.abs(x) % 2) << i), 0);
+  return { m: s.m, n: s.n, p: s.p, rows: s.u.map((u, k): [number, number, number] => [mask(u), mask(s.v[k]), mask(s.w[k])]) };
+}
+
 /** An exact check modulo 2, by comparing the tensors entry by entry. */
 export function bitCorrect({ m, n, p, rows }: BitScheme): boolean {
   for (let a = 0; a < m * n; a++)

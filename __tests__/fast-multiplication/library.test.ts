@@ -139,4 +139,13 @@ describe('random 2 × 2 × 2 tensors', () => {
       expect(tendsTo(borderTensor(s), cwTarget(q))).toBe(true);
     }
   });
+
+  it('reduces whole-number schemes modulo 2 and keeps them correct', async () => {
+    const { bitCorrect, fromScheme } = await import('@/lib/fast-multiplication/flips');
+    const { STRASSEN, WINOGRAD, nest } = await import('@/lib/fast-multiplication/scheme');
+    expect(bitCorrect(fromScheme(STRASSEN))).toBe(true);
+    expect(bitCorrect(fromScheme(WINOGRAD))).toBe(true);
+    expect(fromScheme(nest(STRASSEN, STRASSEN)).rows).toHaveLength(49);
+    expect(bitCorrect(fromScheme(nest(STRASSEN, STRASSEN)))).toBe(true);
+  });
 });
