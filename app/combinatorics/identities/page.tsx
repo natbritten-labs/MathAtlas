@@ -1,118 +1,78 @@
-'use client';
-
+import React from 'react';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Formula } from '@/components/ProofTechniques/shared/Proof';
 import { CombinatoricsPageLayout } from '@/components/Combinatorics/CombinatoricsPageLayout';
-import { DeepDive } from '@/components/shared/DeepDive';
-import { VandermondeDemo } from '@/components/Combinatorics/VandermondeDemo';
-import { HockeyStickDemo } from '@/components/Combinatorics/HockeyStickDemo';
-import { StarsAndBarsDemo } from '@/components/Combinatorics/StarsAndBarsDemo';
+import { Closing, DemoSection, Drawer, LessonLink, Opening, Prose, Result } from '@/components/Combinatorics/shared/Lesson';
+import { CutTheGrid } from '@/components/Combinatorics/Identities/CutTheGrid';
+import { StarsAndBarsDemo } from '@/components/Combinatorics/Identities/StarsAndBarsDemo';
+import { SumDetective } from '@/components/Combinatorics/Identities/SumDetective';
 
 export default function IdentitiesPage() {
   return (
     <CombinatoricsPageLayout slug="identities">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Combinatorial Identities
-        </h2>
-        <p className="text-foreground/80">
-          Some of the neatest proofs in mathematics just count the same thing two different ways.
-        </p>
-      </section>
+      <Opening title="Identities and Why They Hold">
+        An identity says that two formulas always give the same number. Algebra can check it. A combinatorial proof does something better: it finds one collection that both formulas count, and then there is nothing left to check.
+      </Opening>
 
-      {/* Demo 1: Vandermonde's Identity */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Vandermonde&apos;s Identity
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Set m, n, and k, then slide j to split the committee into j from one group and k-j from the other. The splits add up to C(m+n, k).
-        </p>
-        <VandermondeDemo />
-        <DeepDive title="Vandermonde's Identity" accentColor="orange">
-          <p>
-            Binomial coefficients satisfy a rich web of identities. The most elegant proofs
-            are <strong>combinatorial proofs</strong>: rather than manipulating algebra, we
-            show that both sides count the same thing in different ways. This approach often
-            reveals the deeper structure behind the identity.
-          </p>
-          <p>
-            <strong>Vandermonde&apos;s identity</strong> states: C(m+n, k) = &Sigma; C(m, j) &middot;
-            C(n, k-j). The combinatorial proof: choosing k people from a room of m men and n
-            women can be broken down by how many men (j) versus women (k-j) are selected.
-            Each split contributes C(m, j) &middot; C(n, k-j) ways.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Vandermonde&apos;s identity is equivalent to the
-            convolution identity for generating functions: (1+x)&#x1D50; &middot; (1+x)&#x207F;
-            = (1+x)&#x1D50;&#x207A;&#x207F;. Each side&apos;s x&#x1D4F; coefficient gives one
-            side of the identity.
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="Cut the Grid" try="Drag the dashed fence into any shape. Every route crosses it once, so every shape proves an identity." demo={<CutTheGrid />} minHeight={1000}>
+        <Prose>
+          The routes from the first corner to the last do not care about your fence. Sort them by the place where they cross, and each place contributes the ways to reach it times the ways to go on. A slanting fence and an upright one give two famous results. The
+          crooked ones have no names, but they are just as true.
+        </Prose>
+        <Result
+          kind="Vandermonde’s identity"
+          proof={
+            <p>
+              Choose r people from a room with m women and n men. Either count directly, C(m + n, r). Or sort the choices by the number j of women in them: C(m, j) ways to choose the women, and for each of those C(n, r − j) ways to choose the men.
+            </p>
+          }
+        >
+          C(m + n, r) = Σ<sub>j</sub> C(m, j) C(n, r − j)
+        </Result>
+        <Prose>
+          The identity carries the name of Alexandre-Théophile Vandermonde, who wrote about it in 1772. It appears in Zhu Shijie’s <em>Jade Mirror of the Four Unknowns</em> of 1303, more than four centuries before.
+        </Prose>
+      </DemoSection>
 
-      {/* Demo 2: Hockey Stick */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          The Hockey Stick Identity
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Click cells to trace your own hockey stick: the shaft runs down a diagonal and its sum lands at the blade.
-        </p>
-        <HockeyStickDemo />
-        <DeepDive title="The Hockey Stick Identity" accentColor="orange">
-          <p>
-            The <strong>hockey stick identity</strong> says that the sum of entries along a
-            diagonal in Pascal&apos;s triangle equals the entry one step further along the
-            adjacent diagonal: C(r, r) + C(r+1, r) + ... + C(n, r) = C(n+1, r+1). In the
-            triangle, the summed entries form the &quot;shaft&quot; and the result is the
-            &quot;blade&quot; of a hockey stick. Click cells to trace your own hockey stick.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The hockey stick identity follows by telescoping
-            Pascal&apos;s rule: C(n+1, r+1) = C(n, r+1) + C(n, r), and then expanding
-            C(n, r+1) the same way, unwinding down the diagonal until reaching C(r, r) = 1.
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="Stars and Bars" try="Drag a bar to change who gets what, or sweep across the picture of all the ways at once. Then insist that nobody goes without." demo={<StarsAndBarsDemo />} minHeight={860}>
+        <Prose>
+          Nine sweets, all alike, for four children. The only thing that matters is how many each child gets, and a row of nine stars with three bars records exactly that. Every row is a sharing and every sharing is a row, so counting one counts the other.
+        </Prose>
+        <Formula>
+          x<sub>1</sub> + x<sub>2</sub> + … + x<sub>k</sub> = n has C(n + k − 1, k − 1) solutions in whole numbers ≥ 0
+        </Formula>
+        <Prose>
+          If the sweets are all different, each one chooses a child, and there are k<sup>n</sup> ways. If the children are alike as well, only the sizes of the heaps matter and the count is a number of <LessonLink slug="partitions">partitions</LessonLink>. The same
+          question has several answers, depending on what you agree not to tell apart.
+        </Prose>
+      </DemoSection>
 
-      {/* Demo 3: Stars and Bars */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Stars and Bars
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Choose how many stars and bins, then step through or autoplay every distribution and its star-and-bar string.
-        </p>
-        <StarsAndBarsDemo />
-        <DeepDive title="Stars and Bars" accentColor="orange">
+      <DemoSection title="The Sum Detective" try="Type a term in n and k. The machine adds it up exactly and looks for the rule behind the totals." demo={<SumDetective />} minHeight={980}>
+        <Prose>
+          Not every sum comes with a story. The detective works out 36 totals with exact fractions and asks which short rule connects each total with its neighbours. If the rule links only two of them, a closed form usually follows.
+        </Prose>
+        <Drawer title="A proof that fits in one fraction">
           <p>
-            How many ways can n identical objects be distributed among k distinct bins? The{' '}
-            <strong>stars and bars</strong> method encodes each distribution as a binary
-            string of n stars (objects) and k-1 bars (dividers). The number of such strings
-            is C(n+k-1, k-1). This elegant technique reduces distribution problems to
-            counting combinations.
+            Herbert Wilf and Doron Zeilberger found in 1990 that many identities of the form Σ<sub>k</sub> F(n, k) = 1 can be proved by naming a single rational function R(n, k). Put G(n, k) = R(n, k) F(n, k). If F(n + 1, k) − F(n, k) = G(n, k + 1) − G(n, k), which is
+            a finite check, then adding over all k makes the right-hand side collapse to 0. So the sum is the same for every n, and one small case finishes the proof.
           </p>
           <p>
-            <strong>Key insight:</strong> Stars and bars gives a bijection between
-            distributions and binary strings. The formula C(n+k-1, k-1) counts the
-            positions for the k-1 bars among n+k-1 total symbols. This also counts
-            multisets of size n from a k-element set.
+            For Σ C(n, k) = 2<sup>n</sup> take F = C(n, k) / 2<sup>n</sup>. The certificate is R = −k / (2(n + 1 − k)). A computer finds such certificates by solving linear equations, and anyone can check one by hand.
           </p>
-        </DeepDive>
-      </section>
+        </Drawer>
+      </DemoSection>
 
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-orange-50 to-amber-50 dark:from-orange-900/20 dark:to-amber-900/20 rounded-lg p-6">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>Combinatorial proofs show two expressions count the same set in different ways.</li>
-          <li>Vandermonde&apos;s identity decomposes committee selection by subgroups.</li>
-          <li>The hockey stick identity sums diagonals in Pascal&apos;s triangle.</li>
-          <li>Stars and bars converts distribution problems into combination counting.</li>
-        </ul>
-      </section>
+      <Closing
+        points={[
+          'To prove an identity, find one collection that both sides count.',
+          'Sorting a collection by any question with one answer for each member turns its size into a sum.',
+          'Sharing n equal things among k people is the same as placing k − 1 bars in a row.',
+          'Many sums of binomials obey a short rule that a machine can find and prove, even when no closed form exists.',
+        ]}
+      >
+        <ModuleLink href="/proof-techniques/counting-two-ways">Counting in Two Ways</ModuleLink> for more proofs of this kind, <LessonLink slug="combinations">Combinations and Pascal’s Triangle</LessonLink> for the numbers themselves, and{' '}
+        <LessonLink slug="generating-functions">Generating Functions</LessonLink> for identities proved with polynomials.
+      </Closing>
     </CombinatoricsPageLayout>
   );
 }

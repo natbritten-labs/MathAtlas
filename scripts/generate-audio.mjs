@@ -869,6 +869,8 @@ const PRONUNCIATIONS = [
   ['\\bsubfactorial\\b', 'sub-fak-tor-ee-ul'],
   ['\\bRamanujan\\b', 'Rah-mah-noo-jun'],
   ['\\bconvolution\\b', 'con-voh-loo-shun'],
+  ['\\bEdouard\\b', 'Ed-wahr'],
+  ['\\bPersi\\b', 'Per-see'],
 
   // Game theory terms
   ['\\bNash\\b', 'Nash'],

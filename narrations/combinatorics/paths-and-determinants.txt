@@ -1,0 +1,9 @@
+A determinant is a sum with plus and minus signs. Why should a thing with minus signs count anything? This lesson shows how the minus signs earn their place.
+
+Two walkers set out from two starts, stepping up or down. Where they first meet, there is a ring. Now press the button that swaps the tails. From the ring onwards, each walker takes the other one's path. The drawing has exactly the same steps as before. But the walkers have traded ends, and in the determinant a trade of ends means the opposite sign. Swap again, and you are back at the beginning. So every family with a meeting has a partner that cancels it. The only families without a partner are the ones that never meet. That is what the determinant counts.
+
+Drag the starts and ends to set up your own case. Turn the corners of a path over to make the walkers meet, or to pull them apart.
+
+The second demonstration has a network of roads with weights, and a small matrix. Each entry of the matrix adds up all the routes from one start to one end. Tap any of the nineteen little numbers. Each is the determinant of some part of the matrix, and each is a sum over routes that do not touch. A sum of positive things is positive. So all nineteen are positive, whatever weights you choose.
+
+In the last one, up to six walkers must never meet. If they walked carelessly, that would hardly ever happen. But the determinant knows, at each step, how many good ways are left. So the walkers can be guided without ever going wrong. Compare their gaps with those of careless walkers. They keep more distance than they have to, as if they pushed each other away.
