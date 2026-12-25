@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { bridges, USUAL } from '@/components/GraphTheory/RealNetworks/BusyBridges';
 import { airports } from '@/components/GraphTheory/RealNetworks/CloseTheAirports';
-import { isPharynx, worm } from '@/components/GraphTheory/RealNetworks/GroupsInABrain';
+import { isAmphid, worm } from '@/components/GraphTheory/RealNetworks/GroupsInABrain';
 import { venice } from '@/components/GraphTheory/shared/venice';
 import { components, degrees, makeGraph } from '@/lib/graph-theory/graph';
 import { attack, betweenness, byLinksLeft, communities, modularity, shuffled } from '@/lib/graph-theory/networks';
@@ -26,18 +26,23 @@ describe('airports', () => {
 
 describe('the worm', () => {
   const { names, kinds, edges, weights } = worm();
-  it('has twenty cells in the pharynx, and the first grouping finds exactly those', () => {
-    const eating = names.flatMap((s, v) => (isPharynx(s) ? [v] : []));
-    expect(eating).toHaveLength(20);
-    const group = communities(300, edges, makeRandom(1), weights);
-    expect(names.flatMap((_, v) => (group[v] === group[eating[0]] ? [v] : []))).toEqual(eating);
-    expect(new Set(kinds)).toEqual(new Set(['s', 'i', 'm']));
-    // Shuffling keeps every number of partners and destroys most of the grouping.
+  const nose = names.flatMap((s, v) => (isAmphid(s) ? [v] : []));
+  const together = (group: number[]) => Math.max(...group.map((g) => nose.filter((v) => group[v] === g).length));
+  it('has all 24 cells of the amphids, and usually groups most of them by the wiring alone', () => {
+    expect(nose).toHaveLength(24);
+    expect(weights).toHaveLength(edges.length);
+    expect(new Set(kinds)).toEqual(new Set(['a', 's', 'i', 'm']));
+    const runs = Array.from({ length: 12 }, (_, k) => together(communities(names.length, edges, makeRandom(k + 1))));
+    expect(runs.filter((k) => k >= 20).length).toBeGreaterThanOrEqual(8);
+  });
+  it('loses that and most of its modularity when shuffled', () => {
+    const n = names.length;
     const mixed = shuffled(edges, makeRandom(7));
-    expect(degrees({ n: 300, edges: mixed })).toEqual(degrees({ n: 300, edges }));
-    expect(makeGraph(300, mixed).edges).toHaveLength(edges.length);
-    const other = communities(300, mixed, makeRandom(1), weights);
-    expect(modularity(300, mixed, other, weights)).toBeLessThan(0.75 * modularity(300, edges, group, weights));
+    expect(degrees({ n, edges: mixed })).toEqual(degrees({ n, edges }));
+    expect(makeGraph(n, mixed).edges).toHaveLength(edges.length);
+    const [real, other] = [edges, mixed].map((e) => communities(n, e, makeRandom(1)));
+    expect(together(other)).toBeLessThan(12);
+    expect(modularity(n, mixed, other)).toBeLessThan(0.65 * modularity(n, edges, real));
   });
 });
 

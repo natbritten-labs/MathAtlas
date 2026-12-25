@@ -5,9 +5,7 @@ import { ModuleLink } from '@/components/shared/ModuleLink';
 import { Theorem, TheoremProof } from '@/components/ProofTechniques/shared/Proof';
 import { GraphTheoryPageLayout } from '@/components/GraphTheory/GraphTheoryPageLayout';
 import { DemoSection, LessonLink, Prose } from '@/components/GraphTheory/shared/DemoSection';
-import { CloseTheAirports } from '@/components/GraphTheory/RealNetworks/CloseTheAirports';
-import { GroupsInABrain } from '@/components/GraphTheory/RealNetworks/GroupsInABrain';
-import { BusyBridges } from '@/components/GraphTheory/RealNetworks/BusyBridges';
+import { CloseTheAirports, GroupsInABrain, BusyBridges } from '@/components/GraphTheory/lazyDemos';
 
 export default function RealNetworksPage() {
   return (
@@ -29,7 +27,7 @@ export default function RealNetworksPage() {
 
       <DemoSection title="Groups in a Brain" try="Tap a cell to see its partners. Then compare the groups with what the cells do, and shuffle the wiring." demo={<GroupsInABrain />} minHeight={1010}>
         <Prose>
-          The worm <em>Caenorhabditis elegans</em> is a millimetre long and the first animal whose nervous system was mapped completely. John White, Sydney Brenner and colleagues published the wiring in 1986 after more than a decade of work with an electron microscope. Can one read the parts of this nervous system from the list of connections?
+          The worm <em>Caenorhabditis elegans</em> is a millimetre long and the first animal whose nervous system was mapped completely. John White, Sydney Brenner and colleagues published the wiring in 1986 after more than a decade of work with an electron microscope. The network here is the nerve ring, the worm’s brain, from a map published in 2024. Can one read the parts of a brain from its list of connections?
         </Prose>
         <Theorem kind="Definition" name="modularity">
           For a grouping of the vertices, take the share of links that stay within a group. Subtract the share that would be expected if all links were joined at random, with everyone keeping their number of links. The difference is the modularity.

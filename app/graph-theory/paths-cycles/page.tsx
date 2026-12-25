@@ -6,7 +6,7 @@ import { GraphTheoryPageLayout } from '@/components/GraphTheory/GraphTheoryPageL
 import { DemoSection, LessonLink, Prose } from '@/components/GraphTheory/shared/DemoSection';
 import { EulerianPathFinder } from '@/components/GraphTheory/Paths/EulerianPathFinder';
 import { OneStroke } from '@/components/GraphTheory/Paths/OneStroke';
-import { DijkstraShortestPath } from '@/components/GraphTheory/Paths/DijkstraShortestPath';
+import { DijkstraShortestPath } from '@/components/GraphTheory/lazyDemos';
 
 export default function PathsCyclesPage() {
   return (

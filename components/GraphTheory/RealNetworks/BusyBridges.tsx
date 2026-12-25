@@ -157,7 +157,7 @@ export function BusyBridges() {
               : 'Take every pair of junctions and the shortest walk between them. The more of these walks pass along a street, the thicker it is drawn. Close a bridge and see where they go instead.'}
         </DemoCallout>
         <DemoNote>
-          Map data © <a className="text-module hover:underline" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, under the Open Database License, retrieved on 25 December 2026 and simplified. Distances are approximate. Counting walks between all pairs of junctions says nothing about how many people really walk there.
+          Map data © <a className="text-module hover:underline" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, under the <a className="text-module hover:underline" href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>, retrieved on 25 December 2026 and simplified. Distances are approximate. Counting walks between all pairs of junctions says nothing about how many people really walk there.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

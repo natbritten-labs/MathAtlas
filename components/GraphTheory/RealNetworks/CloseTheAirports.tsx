@@ -160,7 +160,7 @@ export function CloseTheAirports() {
           {last !== undefined && (order === 'links' ? rest.largest > 0.9 * (graph.n - k) ? 'Nearly all the open airports are still connected, by way of smaller ones.' : 'Without its hubs the network has broken into regions, shown in amber.' : order === 'chance' ? 'Most airports are small, so closing them at random hardly hurts the rest.' : 'Zoom in and see which closures leave others cut off, shown in amber.')}
         </DemoCallout>
         <DemoNote>
-          Data: <a className="text-module hover:underline" href="https://openflights.org/data">OpenFlights</a>, under the Open Database License. The route list was last updated in June 2014, so today’s routes differ. Shown are the 998 airports with the most direct connections.
+          Data: <a className="text-module hover:underline" href="https://openflights.org/data">OpenFlights</a>, under the <a className="text-module hover:underline" href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>. The route list was last updated in June 2014, so today’s routes differ. Shown are the 998 airports with the most direct connections.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

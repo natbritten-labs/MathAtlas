@@ -153,7 +153,7 @@ export function DijkstraShortestPath() {
           {names.length > 0 && names.length < 9 && ` Named bridges on the way: ${list([...new Set(names)])}.`}
         </DemoCallout>
         <DemoNote>
-          Map data © <a className="text-module hover:underline" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, under the Open Database License, retrieved on 25 December 2026 and simplified: distances are approximate, and passages closed at night or by high water are not marked.
+          Map data © <a className="text-module hover:underline" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, under the <a className="text-module hover:underline" href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>, retrieved on 25 December 2026 and simplified: distances are approximate, and passages closed at night or by high water are not marked.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

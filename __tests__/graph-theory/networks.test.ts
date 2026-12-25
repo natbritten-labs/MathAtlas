@@ -314,14 +314,14 @@ describe('races', () => {
 
 describe('the data', () => {
   it('has the sizes its notes state, in one piece each', () => {
-    for (const [text, n, m] of [[ROUTES, 998, null], [SYNAPSES, 300, 3465], [STREETS, 2260, 3262]] as const) {
+    for (const [text, n, m] of [[ROUTES, 998, null], [SYNAPSES, 179, 1628], [STREETS, 2260, 3262]] as const) {
       const g = unpackEdges(text);
       expect(g.n).toBe(n);
       if (m) expect(g.edges).toHaveLength(m);
       expect(components(makeGraph(g.n, g.edges)).count).toBe(1);
     }
     expect(AIRPORTS.split(';')).toHaveLength(998);
-    expect(NEURONS.split(' ')).toHaveLength(300);
+    expect(NEURONS.split(' ')).toHaveLength(179);
     expect(JUNCTIONS.split(' ')).toHaveLength(2260);
     const streets = unpackEdges(STREETS);
     const named = BRIDGE_NAMES.split(';').map((s) => s.split(':')[0].split('-').map((v) => parseInt(v, 36)));
