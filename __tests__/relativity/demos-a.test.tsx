@@ -5,6 +5,9 @@ import { SimultaneityBreakdown } from '@/components/Relativity/Frames/Simultanei
 import { BuildABoostDemo } from '@/components/Relativity/Frames/BuildABoostDemo';
 import { MinkowskiDiagramBuilder } from '@/components/Relativity/Frames/MinkowskiDiagramBuilder';
 import { LengthContractionDemo } from '@/components/Relativity/Frames/LengthContractionDemo';
+import { WorldlineComposer } from '@/components/Relativity/Diagrams/WorldlineComposer';
+import { LightConeExplorer } from '@/components/Relativity/Diagrams/LightConeExplorer';
+import { PenroseDiagramFlat } from '@/components/Relativity/Diagrams/PenroseDiagramFlat';
 import { testDemos } from '../quantum-mechanics/demoHarness';
 
 testDemos('Relativity demos: space and time', {
@@ -15,4 +18,7 @@ testDemos('Relativity demos: space and time', {
   BuildABoostDemo,
   MinkowskiDiagramBuilder,
   LengthContractionDemo,
+  WorldlineComposer,
+  LightConeExplorer,
+  PenroseDiagramFlat,
 });
