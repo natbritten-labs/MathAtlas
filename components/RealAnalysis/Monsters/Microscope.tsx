@@ -36,7 +36,7 @@ export function Microscope() {
   }, dive, ref);
   const strip = useMemo<Strip | null>(() => (it.strip ? it.strip(centre, half, 1100) : null), [it, centre, half]);
   const corn = useMemo(() => (id === 'thomae' ? popcorn(centre, half) : null), [id, centre, half]);
-  const line0 = useMemo(() => strip && straightness(strip), [strip]);
+  const line0 = useMemo(() => strip && straightness(strip, half), [strip, half]);
   const [low, high] = useMemo(() => {
     if (!strip) return [0, 1];
     let [a, b] = [0, 0];

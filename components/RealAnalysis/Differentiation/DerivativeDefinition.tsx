@@ -3,7 +3,8 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, LabeledSlider, ToggleButton } from '@/components/shared/DemoControls';
 import { derivativeOf, formula, tryFormula } from '@/lib/real-analysis/formula';
-import { doubleStrip, formulaStrip, spotOf, straightness } from '@/lib/real-analysis/microscope';
+import { doubleStrip, formulaStrip, spot, straightness } from '@/lib/real-analysis/microscope';
+import { q } from '@/lib/real-analysis/rational';
 import { INK, Key, Legend, MARGIN, Stage, Stat, TypeBox, DemoCallout, axes, caption, clamp, disc, line, makeFrame, plain, sci, trace, useSimLoop } from '../shared/kit';
 
 const START: Record<string, number> = { 'x^3 - x': 0.9, 'sin(x)': 0.7, 'abs(x)': 0, 'cbrt(x)': 0, 'x sin(1/x)': 0.05, 'e^x': 0 };
@@ -26,10 +27,15 @@ export function DerivativeDefinition() {
     if (there) setGoal(null);
   }, goal !== null, ref);
   const half = 10 ** -zoom;
-  const strip = useMemo(() => formulaStrip(f.expr, spotOf(a), half, COUNT), [f, a, half]);
+  const strip = useMemo(() => formulaStrip(f.expr, spot(q(Math.round(a * 100), 100)), half, COUNT), [f, a, half]);
   const rough = useMemo(() => doubleStrip(f.f, a, half, COUNT), [f, a, half]);
-  const { slope, bend } = useMemo(() => straightness(strip), [strip]);
-  const d = useMemo(() => derivativeOf(f)?.f(a) ?? NaN, [f, a]);
+  const { slope, bend } = useMemo(() => straightness(strip, half), [strip, half]);
+  // the rules of differentiation give |x| the slope 0 at 0, so believe them only where curve and slope are shown to be unbroken
+  const d = useMemo(() => {
+    const df = derivativeOf(f);
+    const near = df?.enclose.on(a - 1e-9, a + 1e-9);
+    return df && near?.cont && Number.isFinite(near.lo + near.hi) && f.enclose.on(a - 1e-9, a + 1e-9)?.cont ? df.f(a) : NaN;
+  }, [f, a]);
   const known = strip.value !== null;
   const steep = slope / half;
   const straight = known && bend < 0.01;
@@ -81,7 +87,7 @@ export function DerivativeDefinition() {
         </div>
         <div className="grid grid-cols-3 gap-3">
           <Stat value={known ? show(steep) : 'none'} label="slope of the best line in the window" />
-          <Stat value={known && Number.isFinite(bend) ? `${(100 * bend).toPrecision(2)}%` : 'none'} label="how far the curve strays from that line, as a share of its height" alarming={known && bend > 0.05} />
+          <Stat value={known && Number.isFinite(bend) ? `${(100 * bend).toPrecision(2)}%` : 'none'} label="how far the curve strays from that line, as a share of the window" alarming={known && bend > 0.05} />
           <Stat value={known ? `${show(low)}, ${show(high)}` : 'none'} label="slopes from a to the two edges of the window" tone="amber" />
         </div>
         <DemoCallout>

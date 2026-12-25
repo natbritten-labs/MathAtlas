@@ -124,8 +124,8 @@ export function doubleStrip(f: (x: number) => number, centre: number, half: numb
   return { t, y: Float64Array.from(t, (s) => f(centre + s * half) - base) };
 }
 
-/** The straight line that fits best, and how far the graph strays from it as a share of the graph's own height. */
-export function straightness({ t, y }: Strip): { slope: number; bend: number } {
+/** The straight line that fits best, and how far the graph strays from it, as a share of the graph's height or of the width of the window, whichever is larger. */
+export function straightness({ t, y }: Strip, half = 0): { slope: number; bend: number } {
   let [n, st, sy, stt, sty] = [0, 0, 0, 0, 0];
   for (let i = 0; i < t.length; i++) {
     if (!Number.isFinite(y[i])) continue;
@@ -146,7 +146,7 @@ export function straightness({ t, y }: Strip): { slope: number; bend: number } {
     hi = Math.max(hi, y[i]);
     off = Math.max(off, Math.abs(y[i] - mid - slope * t[i]));
   }
-  return { slope, bend: hi > lo ? off / (hi - lo) : 0 };
+  return { slope, bend: hi > lo ? off / Math.max(hi - lo, 2 * half) : 0 };
 }
 
 /**
