@@ -283,7 +283,7 @@ export function DrawOnTorus() {
   const rest = missing.map(([a, b]) => `${letter(a)}${letter(b)}`);
   return (
     <DemoFrame>
-      <div className="grid md:grid-cols-2">
+      <div className="grid grid-cols-1 md:grid-cols-2">
         <canvas
           ref={canvas}
           {...drag}

@@ -121,7 +121,7 @@ export function DijkstraShortestPath() {
           radius.current = Infinity;
           setRunning(false);
         }}
-        className="h-[380px] sm:h-[540px]"
+        className="h-[300px] sm:h-[540px]"
         label={`The streets of Venice as a graph of ${count(city.n)} junctions.`}
       />
       <DemoControls>

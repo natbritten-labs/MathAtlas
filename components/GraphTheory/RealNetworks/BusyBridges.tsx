@@ -128,7 +128,7 @@ export function BusyBridges() {
   return (
     <DemoFrame>
       <div ref={box}>
-        <NetworkView net={net} version={`${[...closed].join()} ${picked} ${work.done}`} over={over} onVertex={(v) => v >= city.n && setPicked(v - city.n)} label={`The streets of Venice with ${all.length} bridges.`} className="h-[320px] sm:h-[500px]" />
+        <NetworkView net={net} version={`${[...closed].join()} ${picked} ${work.done}`} over={over} onVertex={(v) => v >= city.n && setPicked(v - city.n)} label={`The streets of Venice with ${all.length} bridges.`} className="h-[290px] sm:h-[500px]" />
       </div>
       <DemoControls>
         <Legend>

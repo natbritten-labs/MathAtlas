@@ -91,7 +91,7 @@ export function CloseTheAirports() {
       const boxes: number[][] = [];
       // The largest airports still open, as far as their names don't collide.
       for (const v of big) {
-        if (boxes.length > 13) break;
+        if (boxes.length > (width < 500 ? 7 : 13)) break;
         if (gone.has(v)) continue;
         const [px, py] = [x(v) + 7, y(v)];
         if (px < 4 || px > width - 34 || py < 10 || py > height - 10 || boxes.some(([a, b]) => Math.abs(a - px) < 40 && Math.abs(b - py) < 16)) continue;
@@ -126,7 +126,7 @@ export function CloseTheAirports() {
             setOrder('own');
           }}
           label={`A map of ${count(graph.n)} airports and their direct routes. ${k} are closed.`}
-          className="h-[270px] sm:h-[460px]"
+          className="h-[230px] sm:h-[460px]"
         />
         <canvas ref={canvas} role="img" aria-label={`After ${k} closures the largest connected part has ${rest.largest} airports.`} className="block h-[210px] w-full border-t border-white/10" style={{ background: INK.background }} />
       </div>

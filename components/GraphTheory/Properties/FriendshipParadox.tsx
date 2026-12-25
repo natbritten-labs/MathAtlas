@@ -69,7 +69,7 @@ export function FriendshipParadox() {
   }, [theirs, d, who, most]);
   return (
     <DemoFrame>
-      <div className="grid md:grid-cols-[3fr_2fr]">
+      <div className="grid grid-cols-1 md:grid-cols-[3fr_2fr]">
         <GraphBoard
           graph={graph}
           at={at}

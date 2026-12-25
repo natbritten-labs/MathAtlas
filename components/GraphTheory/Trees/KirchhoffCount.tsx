@@ -71,7 +71,7 @@ export function KirchhoffCount() {
   }, [shown, at, graph, picked]);
   return (
     <DemoFrame>
-      <div className="grid md:grid-cols-2">
+      <div className="grid grid-cols-1 md:grid-cols-2">
         <GraphBoard
           graph={graph}
           at={at}

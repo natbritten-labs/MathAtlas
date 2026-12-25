@@ -139,7 +139,7 @@ export function AdjacencyMatrixDemo() {
   const band = Math.max(0, ...graph.edges.map(([a, b]) => Math.abs(order.indexOf(a) - order.indexOf(b))));
   return (
     <DemoFrame>
-      <div className="grid md:grid-cols-2">
+      <div className="grid grid-cols-1 md:grid-cols-2">
         <GraphBoard
           graph={graph}
           at={at}

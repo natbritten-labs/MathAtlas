@@ -105,11 +105,15 @@ export function OutOfTheRace() {
       label(ctx, short, x + wide / 2, h - 28, i === team ? INK.pick : INK.text, 'center', BOLD);
       label(ctx, String(total(i)), x + wide / 2, h - 11, total(i) > v.best ? INK.warn : INK.dim, 'center');
     });
+    // The line runs over the blocks and under their names.
     for (const b of blocks) {
       ctx.fillStyle = TINTS[b.j % TINTS.length];
       ctx.globalAlpha = 0.85;
       ctx.fillRect(b.x + 1, b.top + 1, b.wide - 2, Math.max(1, b.bottom - b.top - 2));
       ctx.globalAlpha = 1;
+    }
+    line(ctx, 40, y(v.best), w, y(v.best), INK.pick, 2.5);
+    for (const b of blocks) {
       if (b.bottom - b.top > 13) label(ctx, `${won[b.i][b.j]} v ${table.teams[b.j].split(' ').map((p) => p.slice(0, table.teams[b.j].includes(' ') ? 1 : 3)).join('')}`, b.x + b.wide / 2, (b.top + b.bottom) / 2, '#ffffff', 'center', '600 11px ui-sans-serif, system-ui, sans-serif');
       if (cursor && cursor[0] === b.i && cursor[1] === b.j) {
         ctx.strokeStyle = '#ffffff';
@@ -117,7 +121,6 @@ export function OutOfTheRace() {
         ctx.strokeRect(b.x, b.top, b.wide, b.bottom - b.top);
       }
     }
-    line(ctx, 40, y(v.best), w, y(v.best), INK.pick, 2.5);
     label(ctx, String(v.best), 34, y(v.best), INK.pick, 'right', BOLD);
     // Named above the columns, so that nothing is covered.
     line(ctx, 10, 34, 28, 34, INK.pick, 2.5);

@@ -106,7 +106,7 @@ export function DegreeCalculator() {
   const missing = want.reduce((s, d, v) => s + d - have[v], 0);
   return (
     <DemoFrame>
-      <div className="grid md:grid-cols-2">
+      <div className="grid grid-cols-1 md:grid-cols-2">
         <canvas
           ref={canvas}
           {...drag}
