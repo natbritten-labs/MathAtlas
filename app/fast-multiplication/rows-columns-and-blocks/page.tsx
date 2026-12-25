@@ -52,7 +52,7 @@ export default function BlocksPage() {
       >
         <Prose>
           This is the whole case for Strassen’s method in one picture. A rule for 2 × 2 matrices with r products, used on blocks all the way down, costs n<sup>log<sub>2</sub> r</sup> products. Eight gives the exponent 3, seven gives 2.807, and nobody can
-          do six, as a later lesson shows.
+          do six, as <Link href="/fast-multiplication/why-not-six" className={LINK}>Why Not Six?</Link> shows.
         </Prose>
       </Part>
 

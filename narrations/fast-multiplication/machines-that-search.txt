@@ -2,8 +2,8 @@ In 2022, DeepMind's AlphaTensor turned the hunt for multiplication schemes into 
 
 The first demo is the game, for two by two matrices. The violet squares are everything the product still has to compute: four slices, one for each entry of the answer. Each move takes away one product, a sum of entries of A times a sum of entries of B, added into some entries of C. Working modulo two, every square the product covers flips. Reach zero and you have a correct scheme. The ordinary method takes eight moves. Strassen's first product is already set up for you. Can you finish in seven?
 
-The second demo is a bigger search. It is the flip walk from earlier, now on four by four matrices, running in the background while you read. It drops from sixty-four products to around fifty quickly, and then it stalls. The green dashed line is the record, forty-seven, found by AlphaTensor. Getting there took far more computing time and cleverer moves.
+The second demo is a bigger search. It is a random walk through correct schemes for four by four matrices, changing two products at a time, running in the background while you read. It drops from sixty-four products to around fifty quickly, and then it stalls. The green dashed line is the record, forty-seven, found by AlphaTensor. Getting there took far more computing time and cleverer moves.
 
 And that forty-seven has a catch. It works only modulo two, where one plus one is zero. The last demo multiplies real matrices of small whole numbers with it. As whole numbers, almost every entry comes out wrong, shown in rose. Switch to modulo two, and every entry is right. The errors are all even numbers, which vanish when you only keep track of odd and even. For ordinary numbers, the best known for four by four is forty-eight, found in 2025.
 
-These small records matter, but they move omega only a little. The big drops came from a different direction, which the next lessons follow.
+These small records matter, but they move omega only a little. The big drops came from a different direction: huge constructions that are only approximately right.

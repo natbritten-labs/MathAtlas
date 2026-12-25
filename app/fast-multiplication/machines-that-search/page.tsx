@@ -16,7 +16,7 @@ export default function MachinesPage() {
   return (
     <FastMultiplicationPageLayout slug="machines-that-search">
       <Opening title="Machines That Search">
-        For fifty years, small schemes were found by hand or by modest computer searches. In 2022 DeepMind’s AlphaTensor turned the search into a game and found new records, and within months mathematicians with simpler searches had beaten
+        For fifty years, small schemes were found by hand or by modest computer searches. In 2022 DeepMind’s AlphaTensor turned the search into a game and found new records, and within weeks mathematicians with simpler searches had beaten
         some of them. By 2025 computers held many of the records for small sizes.
       </Opening>
 
@@ -33,7 +33,7 @@ export default function MachinesPage() {
 
       <Part
         title="A Bigger Search"
-        intro="The flip walk from earlier, on 4 × 4 and 3 × 4 × 5 products, running in the background. How close does it get to the records?"
+        intro="A random walk through correct schemes for 4 × 4 and 3 × 4 × 5 products, running in the background. How close does it get to the records?"
         demo={<BigSearch />}
         minHeight={760}
       >
@@ -66,7 +66,7 @@ export default function MachinesPage() {
           'Finding a scheme is the same as writing the multiplication tensor as a sum of few rank-one pieces; AlphaTensor treated it as a one-player game.',
           'Local searches through correct schemes, the flip graphs of Kauers and Moosbauer, improved several records with simpler means.',
           'Schemes found modulo 2 can fail for ordinary numbers: the famous 47 for 4 × 4 is one.',
-          'Small records improve the bound on ω only a little; the big drops came from the methods of the next lessons.',
+          'Small records improve the bound on ω only a little; the big drops came from approximate schemes and the laser method.',
         ]}
       >
         <Link href="/fast-multiplication/hunting-for-shortcuts" className={LINK}>Hunting for Shortcuts</Link> for flips by hand, and <Link href="/fast-multiplication/nine-quarters" className={LINK}>Nine Quarters</Link> for the 2026 bound.

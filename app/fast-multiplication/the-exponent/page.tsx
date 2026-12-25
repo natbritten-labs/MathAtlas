@@ -36,7 +36,7 @@ export default function ExponentPage() {
 
       <Part
         title="What a Small Scheme Would Need"
-        intro="Choose an exponent. How few products would a 3 × 3, 4 × 4 or 5 × 5 scheme need to reach it, and how close are the best known?"
+        intro="Propose a scheme for matrices from 2 × 2 to 6 × 6 by choosing how many products it uses. Is it known, open or impossible, and what exponent would it give?"
         demo={<Compounding />}
         minHeight={620}
       >

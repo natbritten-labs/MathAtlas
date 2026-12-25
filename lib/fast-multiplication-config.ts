@@ -48,8 +48,8 @@ export const FAST_MULTIPLICATION_PAGES: LessonInfo[] = [
     slug: 'hunting-for-shortcuts',
     title: 'Hunting for Shortcuts',
     shortTitle: 'Hunting',
-    description: 'Test any scheme exactly, walk from eight products down to seven by hand with flips, and watch a random search find Strassen’s count again',
-    demoCount: 3,
+    description: 'Build a 2 × 2 scheme from products you choose, test any published one exactly, walk from eight products down to seven by hand with flips, and watch a random search find Strassen’s count again',
+    demoCount: 4,
   },
   {
     slug: 'why-not-six',
@@ -76,7 +76,7 @@ export const FAST_MULTIPLICATION_PAGES: LessonInfo[] = [
     slug: 'the-exponent',
     title: 'The Exponent ω',
     shortTitle: 'The Exponent',
-    description: 'Feed real schemes into a machine that turns products into exponents, watch savings compound with each level, and see Schönhage’s bound come out of one equation',
+    description: 'Feed real schemes into a machine that turns products into exponents, propose schemes nobody has found yet, and see Schönhage’s bound come out of one equation',
     demoCount: 3,
   },
   {
@@ -90,7 +90,7 @@ export const FAST_MULTIPLICATION_PAGES: LessonInfo[] = [
     slug: 'machines-that-search',
     title: 'Machines That Search',
     shortTitle: 'Machines',
-    description: 'Check every scheme found by computer search, including one that works only modulo 2, and let a search run on larger products in your browser',
+    description: 'Play the tensor game that AlphaTensor learned, run a search on larger products in your browser, and see why one famous scheme works only modulo 2',
     demoCount: 3,
   },
   {
@@ -104,7 +104,7 @@ export const FAST_MULTIPLICATION_PAGES: LessonInfo[] = [
     slug: 'the-floor',
     title: 'The Floor',
     shortTitle: 'The Floor',
-    description: 'Why every method needs at least n² steps, how the 2026 lower bound compares with real schemes, and the list problem it rests on',
+    description: 'Why every method needs at least n² steps, how the 2026 lower bound compares with refereed ones, and what evidence stands behind each half of ω = 9/4',
     demoCount: 3,
   },
   {
@@ -118,14 +118,14 @@ export const FAST_MULTIPLICATION_PAGES: LessonInfo[] = [
     slug: 'what-it-buys-you',
     title: 'What It Buys You',
     shortTitle: 'What It Buys',
-    description: 'Count walks and triangles in a network by multiplying, check a product without redoing it, and see where the multiplications go in a neural network',
+    description: 'Count walks and triangles in a network you draw, check a product without redoing it, and have a small neural network name the shapes you sketch',
     demoCount: 3,
   },
   {
     slug: 'where-it-stands',
     title: 'Where It Stands',
     shortTitle: 'Where It Stands',
-    description: 'Zoom through every record for ω from 1969 to 2026 with its source, compare the smallest cases, and see how settled each half of ω = 9/4 is',
+    description: 'Zoom through every record for ω from 1969 to 2026 with its source and standing, add up the biggest jumps, and see how large matrices must be before a tiny exponent pays',
     demoCount: 3,
   },
 ];

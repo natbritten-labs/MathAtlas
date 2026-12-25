@@ -1513,18 +1513,20 @@ export const MATH_MODULES = [
   {
     id: 'fast-multiplication',
     title: 'Fast Multiplication',
-    description: 'How little work multiplying can take, with matrix multiplication at its heart — Karatsuba, transforms, Strassen’s seven products, searching for schemes, the multiplication tensor, approximate schemes, the exponent ω and the laser method, the 2026 results that put ω at 9/4, caches and what fast products buy',
+    description: 'How little work multiplying can take, from Karatsuba’s three products and Strassen’s seven to tensors, computer searches and the 2026 claim that the exponent of matrix multiplication is exactly 9/4',
     longDescription:
       'Count digit products and save one in four, multiply numbers through their values, drag two maps of the plane and turn the cube of products in 3D, check Strassen’s seven products on your own numbers and race them against the ordinary method in your browser, '
-      + 'test any scheme exactly and walk from eight products to seven by hand, watch a random search rediscover Strassen, turn the multiplication tensor, come as close as you like to impossible schemes, feed real schemes into an exponent machine, tune the laser method, '
-      + 'pack products with a vanishing ε towards 9/4, simulate a cache, and zoom through every record for ω from 1969 to 2026.',
+      + 'build a scheme of your own and have it solved exactly, walk from eight products to seven by hand, watch a random search rediscover Strassen, take the multiplication tensor apart in 3D, play the tensor game that AlphaTensor learned, come as close as you like to '
+      + 'impossible schemes, propose schemes nobody has found, tune the laser method, '
+      + 'pack products with a vanishing ε towards 9/4, weigh the evidence for each half of ω = 9/4 on a status board, simulate a cache, count triangles in a network you draw, and zoom through every record for ω from 1969 to 2026.',
     accentColor: 'rose',
     features: [
       'Every scheme checked exactly against the multiplication tensor, including published ones for sizes up to 5 × 5 × 5',
-      'A flip-graph search that runs in your browser and finds seven products for 2 × 2 and 23 for 3 × 3',
+      'A workbench where you choose the products and a solver finds whether they make a scheme',
+      'The tensor game AlphaTensor played, for 2 × 2 matrices, and a flip-graph search that finds 23 products for 3 × 3 in your browser',
       'A complete check that six products can never do a 2 × 2 product modulo 2',
-      'Real timings of Strassen against the ordinary method, measured on your machine in a worker',
-      'From Strassen (1969) to the 2026 claims that ω = 9/4, each record with its source and standing',
+      'Real timings of Strassen against the ordinary method, measured on your machine, with every answer checked',
+      'Every record for ω from Strassen (1969) to the 2026 claims of 9/4, with its source, and a status board for what is refereed and what is not',
     ],
     pages: FAST_MULTIPLICATION_PAGES,
   },

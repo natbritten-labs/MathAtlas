@@ -27,7 +27,7 @@ export default function PracticePage() {
         minHeight={760}
       >
         <Prose>
-          Blocking is the same idea as the block matrices of an earlier lesson, used for a different purpose: not to save multiplications, but to finish with a small piece of each matrix while it is still close at hand.
+          Blocking uses the block matrices of <Link href="/fast-multiplication/rows-columns-and-blocks" className={LINK}>Rows, Columns and Blocks</Link> for a different purpose: not to save multiplications, but to finish with a small piece of each matrix while it is still close at hand.
         </Prose>
       </Part>
 

@@ -43,7 +43,7 @@ export default function MatrixProductPage() {
           all.
         </Fact>
         <Prose>
-          The cube is worth keeping in mind. Later in the module the same cube, filled with ones where a product is needed and zeros elsewhere, becomes the multiplication tensor, and a fast method becomes a way of covering it with fewer blocks.
+          The cube is worth keeping in mind. The same cube, filled with ones where a product is needed and zeros elsewhere, becomes <Link href="/fast-multiplication/the-multiplication-tensor" className={LINK}>the multiplication tensor</Link>, and a fast method becomes a way of covering it with fewer blocks.
         </Prose>
       </Part>
 

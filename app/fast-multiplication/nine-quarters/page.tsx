@@ -17,8 +17,8 @@ export default function NineQuartersPage() {
   return (
     <FastMultiplicationPageLayout slug="nine-quarters">
       <Opening title="Nine Quarters">
-        On 2 October 2026 OpenAI posted a proof that ω ≤ 9/4 over the complex numbers, checked in the Lean proof assistant. After thirty-five years of tiny gains, from 2.3755 to 2.3713, the bound dropped by more than a tenth in a few weeks. Within
-        five weeks four independent groups had posted proofs of their own. None of them had been refereed by December 2026.
+        On 6 October 2026 OpenAI released a proof that ω ≤ 9/4 over the complex numbers, checked in the Lean proof assistant. After thirty-five years of tiny gains, from 2.3755 to 2.3713, the bound dropped by more than a tenth in one step.
+        Within weeks mathematicians elsewhere had written the argument out in their own ways, some for every field. None of these papers had been refereed by December 2026.
       </Opening>
 
       <Part
@@ -38,11 +38,11 @@ export default function NineQuartersPage() {
         demo={<PackingLimit />}
         minHeight={640}
       >
-        <Fact kind="Claim" name="OpenAI, 2 October 2026">
+        <Fact kind="Claim" name="OpenAI, released 6 October 2026">
           ω ≤ 9/4 over the complex numbers. Lean proof, re-checked independently, not yet refereed.{' '}
           <a href={NINE_QUARTERS_UPPER} className={LINK} target="_blank" rel="noreferrer">The paper</a>.
         </Fact>
-        <Drawer title="The independent proofs">
+        <Drawer title="The proof in other hands">
           <ul className="list-disc space-y-1 pl-5">
             {OUTSIDE_PROOFS.map((p) => (
               <li key={p.source}>
@@ -52,7 +52,8 @@ export default function NineQuartersPage() {
             ))}
           </ul>
           <p>
-            Amanov, van den Berg and Zuiddam also showed that 9/4 is as far as this kind of argument can go: getting lower would need a new idea, not a better packing.
+            All four start from OpenAI’s ideas, so they are fresh accounts of one proof rather than separate discoveries. Amanov, van den Berg and Zuiddam also showed that these ingredients cannot give a bound below 9/4: getting lower would need
+            a new idea, not a better packing.
           </p>
         </Drawer>
       </Part>
@@ -71,7 +72,7 @@ export default function NineQuartersPage() {
 
       <Closing
         points={[
-          'In 2026 OpenAI proved ω ≤ 9/4 over the complex numbers, with a Lean proof; four independent proofs followed within five weeks, none refereed yet.',
+          'In 2026 OpenAI proved ω ≤ 9/4 over the complex numbers, with a Lean proof that has been re-checked; four outside papers have written the argument out afresh, and none is refereed yet.',
           'The key is a packing: c products of slightly longer polynomials give c + 2 products, one of them in the part proportional to ε.',
           'The packing’s bound beats the laser method’s record from ten products on and tends to 9/4.',
           <>A claimed formula gives the exponent for every shape of product; up to n<sup>1/2</sup> columns would come almost free.</>,

@@ -18,17 +18,17 @@ export default function UsesPage() {
     <FastMultiplicationPageLayout slug="what-it-buys-you">
       <Opening title="What It Buys You">
         A faster way to multiply matrices is a faster way to do everything that reduces to it, and a surprising amount does: solving linear equations, inverting matrices, computing determinants, counting patterns in networks, and the
-        arithmetic of neural networks. Every one of these has cost exponent ω.
+        arithmetic of neural networks.
       </Opening>
 
       <Part
         title="Walks and Triangles"
-        intro="Square the adjacency matrix of a network and you count two-step walks; cube it and the diagonal counts triangles."
+        intro="Draw a network. The square of its table of links counts two-step walks, and the diagonal of the cube counts triangles."
         demo={<WalksAndTriangles />}
         minHeight={820}
       >
         <Fact kind="Fact">
-          Solving n linear equations, inverting an n × n matrix and computing its determinant each take about n<sup>ω</sup> operations: they are exactly as hard as multiplication, up to a constant factor.
+          Inverting an n × n matrix and computing its determinant have the same exponent as multiplying, so each takes about n<sup>ω</sup> operations. Solving n linear equations takes no more than that.
         </Fact>
         <Prose>
           For more on networks as matrices, see <ModuleLink href="/graph-theory">Graph Theory</ModuleLink>.
@@ -42,13 +42,13 @@ export default function UsesPage() {
         minHeight={720}
       >
         <Prose>
-          No method is known that checks a product with certainty in fewer than n<sup>ω</sup> steps without randomness. Freivalds’s check is one of the first and simplest examples of how much randomness can help.
+          Without randomness, no method is known that checks every product with certainty in about n<sup>2</sup> steps. Freivalds’s check is one of the first and simplest examples of how much randomness can help.
         </Prose>
       </Part>
 
       <Part
         title="Neural Networks"
-        intro="Every layer of a neural network is a matrix product. How much could a fast method save in one pass?"
+        intro="Every layer of a neural network is a matrix product. Draw a shape for a small one to name, then see how much a fast method could save on big ones."
         demo={<NetworkWork />}
         minHeight={760}
       >

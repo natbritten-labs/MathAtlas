@@ -42,7 +42,7 @@ export default function FloorPage() {
 
       <Part
         title="Two Halves, Kept Apart"
-        intro="“ω = 9/4” is two claims, made seven weeks apart, with different evidence. Choose what to accept and see where ω can be."
+        intro="“ω = 9/4” is two claims, released seven weeks apart, with different evidence. Choose what to accept and see where ω can be."
         demo={<StatusBoard />}
         minHeight={720}
       >
@@ -62,7 +62,7 @@ export default function FloorPage() {
         points={[
           <>Every method must read every entry, so ω ≥ 2; refereed bounds on the number of products grow only like a constant times n<sup>2</sup>.</>,
           <>OpenAI’s claim of 24 November 2026 gives at least n<sup>9/4</sup>/2 multiplication or division gates, which would make ω exactly 9/4.</>,
-          'The floor has a Lean proof and one outside check, with caveats; the upper bound has four independent proofs. Neither is refereed yet.',
+          'The floor has a Lean proof and one outside check, with caveats; the upper bound has been re-checked and written out afresh in four outside papers. Neither is refereed yet.',
         ]}
       >
         <Link href="/fast-multiplication/nine-quarters" className={LINK}>Nine Quarters</Link> for the upper bound, and <Link href="/fast-multiplication/where-it-stands" className={LINK}>Where It Stands</Link> for the whole story in one place.

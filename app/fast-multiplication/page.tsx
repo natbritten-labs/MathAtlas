@@ -46,8 +46,8 @@ export default function FastMultiplicationOverview() {
       <p className="text-lg text-foreground/80">
         How little work can multiplying take? For numbers, Karatsuba showed in 1960 that the school method is not the end. For matrices, Volker Strassen showed in 1969 that two 2 × 2 matrices can be multiplied with seven products instead of
         eight, and that changes the cost of every large product. Since then the question has been the value of one number, ω: the power of n that multiplying two n × n matrices needs. It was 3 before Strassen. In 2026 two papers from OpenAI,
-        with Lean proofs re-checked independently but not yet refereed, put it at exactly 9/4. Across <strong>{demoCount(getModule('fast-multiplication'))} interactive demonstrations</strong> you can check every scheme exactly, walk from eight products to seven by hand,
-        watch a search rediscover Strassen’s method, turn the multiplication tensor in 3D, come as close as you like to schemes that cannot exist, race methods on your own machine and follow every record with its source.
+        with Lean proofs that have been re-checked from outside but not yet refereed, put it at exactly 9/4. Across <strong>{demoCount(getModule('fast-multiplication'))} interactive demonstrations</strong> you can build a scheme of your own, check every published one exactly, walk from eight products to seven by hand,
+        watch a search rediscover Strassen’s method, play the tensor game that AlphaTensor learned, take the multiplication tensor apart in 3D, come as close as you like to schemes that cannot exist, race methods on your own machine and follow every record with its source.
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

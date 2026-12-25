@@ -3,13 +3,14 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { FastMultiplicationPageLayout } from '@/components/FastMultiplication/FastMultiplicationPageLayout';
 import { Closing, Drawer, Fact, LINK, Opening, Part, Prose } from '@/components/FastMultiplication/shared/Part';
+import { BuildScheme } from '@/components/FastMultiplication/Hunting/BuildScheme';
 import { SchemeBench } from '@/components/FastMultiplication/Hunting/SchemeBench';
 import { FlipByHand } from '@/components/FastMultiplication/Hunting/FlipByHand';
 import { FlipSearch } from '@/components/FastMultiplication/Hunting/FlipSearch';
 
 export const metadata: Metadata = {
   title: 'Hunting for Shortcuts: Checking and Finding Schemes | Fast Multiplication | MathAtlas',
-  description: 'Check any matrix multiplication scheme exactly and break it on purpose, walk from eight products to seven by flips, and watch a random search find Strassen’s seven and Laderman’s 23.',
+  description: 'Build a scheme for 2 × 2 matrices from products you choose, check any matrix multiplication scheme exactly and break it on purpose, walk from eight products to seven by flips, and watch a random search find Strassen’s seven and Laderman’s 23.',
 };
 
 export default function HuntingPage() {
@@ -21,6 +22,17 @@ export default function HuntingPage() {
       </Opening>
 
       <Part
+        title="Build Your Own"
+        intro="Choose the products yourself. A solver looks for a way to add them up to each entry of the answer, exactly. Five of Strassen’s are in place: can you find the last two, or start from nothing and do it your own way?"
+        demo={<BuildScheme />}
+        minHeight={900}
+      >
+        <Prose>
+          Choosing the products is the hard part. Once they are fixed, finding how to add them up is a set of linear equations, sixteen for each entry of the answer, and either they have a solution or they do not.
+        </Prose>
+      </Part>
+
+      <Part
         title="The Scheme Bench"
         intro="Choose a scheme, from Strassen’s to ones found by computer for 5 × 5 matrices, and check every pair of entries exactly. Then break it."
         demo={<SchemeBench />}
@@ -28,7 +40,7 @@ export default function HuntingPage() {
       >
         <Fact kind="Fact">
           A scheme multiplies all matrices correctly exactly when, for every entry a of A, every entry b of B and every entry c of C, the coefficient of a·b in the formula for c is 1 when the ordinary product uses a·b there and 0 otherwise.
-          These numbers form the multiplication tensor, the subject of a later lesson.
+          These numbers form <Link href="/fast-multiplication/the-multiplication-tensor" className={LINK}>the multiplication tensor</Link>.
         </Fact>
       </Part>
 
@@ -60,8 +72,7 @@ export default function HuntingPage() {
             make millions of flips a second. Kauers and Moosbauer found schemes this way that beat the records for several rectangular sizes, then lifted them to ordinary numbers by solving for signs.
           </p>
           <p>
-            Lifting can fail. A scheme can be right modulo 2 and wrong for ordinary numbers, because 1 + 1 = 0 hides terms that ordinary arithmetic keeps. The most famous example, 47 products for 4 × 4 found by AlphaTensor in 2022, is in the
-            lesson on machines that search.
+            Lifting can fail. A scheme can be right modulo 2 and wrong for ordinary numbers, because 1 + 1 = 0 hides terms that ordinary arithmetic keeps. The most famous example, 47 products for 4 × 4 found by AlphaTensor in 2022, is in <Link href="/fast-multiplication/machines-that-search" className={LINK}>Machines That Search</Link>.
           </p>
         </Drawer>
       </Part>

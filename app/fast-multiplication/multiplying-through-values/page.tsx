@@ -56,7 +56,8 @@ export default function ThroughValuesPage() {
       >
         <Prose>
           Harvey and van der Hoeven’s n log n method of 2019, published in 2021, was widely believed to be the end, because it matches a conjecture of Schönhage and Strassen. In September 2026 a manuscript from OpenAI claimed to go below it on
-          multitape Turing machines, and in November another claimed n times about the square root of log n, with a matching lower bound if a standard hypothesis holds. Both come with Lean proofs.
+          multitape Turing machines, by a factor far too small to matter in practice, and in October Cui, Liu and Woodruff gave a simpler algorithm of that kind with a Lean proof of their own. In November a second OpenAI manuscript claimed n times
+          about the square root of log n, again with a Lean proof, and a matching lower bound that assumes a weak form of the Exponential Time Hypothesis.
         </Prose>
         <Drawer title="What “steps” means here">
           <p>
@@ -75,12 +76,12 @@ export default function ThroughValuesPage() {
           'Multiplying polynomials is easy at a single point: take values, multiply them, and rebuild the coefficients.',
           'With the roots of unity as points, all values come from a fast Fourier transform in about n log n steps.',
           'Harvey and van der Hoeven reached n log n for whole numbers, refereed in 2021.',
-          '2026 manuscripts with Lean proofs claim to go lower on multitape machines; they had no independent check in December 2026.',
+          '2026 manuscripts with Lean proofs claim to go lower on multitape Turing machines, down to about n times the square root of log n. None was refereed by December 2026.',
         ]}
       >
         <ModuleLink href="/algorithms/fft">Fast Multiplication and the FFT</ModuleLink> for the butterfly diagram, <ModuleLink href="/fourier/the-dft-and-fft">The DFT and the FFT</ModuleLink> and{' '}
         <ModuleLink href="/fourier/convolution">Convolution</ModuleLink> for why products of values are convolutions of coefficients, and{' '}
-        <Link href="/fast-multiplication/what-a-matrix-product-does" className={LINK}>What a Matrix Product Does</Link> for the products that the rest of this module is about.
+        <Link href="/fast-multiplication/what-a-matrix-product-does" className={LINK}>What a Matrix Product Does</Link> for matrices instead of numbers.
       </Closing>
     </FastMultiplicationPageLayout>
   );

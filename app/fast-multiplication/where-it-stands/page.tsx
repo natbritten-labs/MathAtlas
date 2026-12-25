@@ -5,11 +5,11 @@ import { FastMultiplicationPageLayout } from '@/components/FastMultiplication/Fa
 import { Closing, Drawer, Fact, LINK, Opening, Part, Prose } from '@/components/FastMultiplication/shared/Part';
 import { RecordTimeline } from '@/components/FastMultiplication/Stands/RecordTimeline';
 import { BiggestJumps } from '@/components/FastMultiplication/Stands/BiggestJumps';
-import { SmallCases } from '@/components/FastMultiplication/Stands/SmallCases';
+import { WhenItPays } from '@/components/FastMultiplication/Stands/WhenItPays';
 
 export const metadata: Metadata = {
   title: 'Where It Stands | Fast Multiplication | MathAtlas',
-  description: 'Every record on the matrix multiplication exponent from 1969 to 2026 with its source and standing, the biggest jumps, and what is known for small matrices, as of December 2026.',
+  description: 'Every record on the matrix multiplication exponent from 1969 to 2026 with its source and standing, how much each stretch of the story gained, and how large matrices would have to be for the savings to show, as of December 2026.',
 };
 
 export default function StandsPage() {
@@ -27,13 +27,13 @@ export default function StandsPage() {
         minHeight={860}
       >
         <Fact kind="Status" name="December 2026">
-          Refereed: 2 ≤ ω ≤ 2.371339. Claimed with Lean proofs, not yet refereed: ω ≤ 9/4 (four independent proofs) and ω ≥ 9/4 (one outside check).
+          Refereed: 2 ≤ ω ≤ 2.371339. Claimed with Lean proofs, not yet refereed: ω ≤ 9/4 (re-checked, and written out afresh in four outside papers) and ω ≥ 9/4 (one outside check).
         </Fact>
       </Part>
 
       <Part
         title="The Biggest Jumps"
-        intro="Most records shaved off a few thousandths or less. A handful of ideas did nearly all the work."
+        intro="Most records shaved off a few thousandths or less. A handful of ideas did nearly all the work. Sweep across the staircase to add records up."
         demo={<BiggestJumps />}
         minHeight={640}
       >
@@ -44,15 +44,21 @@ export default function StandsPage() {
       </Part>
 
       <Part
-        title="Small Matrices"
-        intro="For matrices you could write on a page, the question is still open for every size but 2 × 2."
-        demo={<SmallCases />}
-        minHeight={560}
+        title="When Would It Pay?"
+        intro="An exponent of 9/4 says nothing about where the savings begin. That depends on a hidden constant. Choose one and see how large the matrices would have to be."
+        demo={<WhenItPays />}
+        minHeight={760}
       >
+        <Prose>
+          Small matrices are a separate question, and an open one: among square sizes only 2 × 2 is settled for every kind of number, at seven products. <Link href="/fast-multiplication/why-not-six" className={LINK}>Why Not Six?</Link> compares the best schemes and the best lower bounds for 3 × 3, 4 × 4 and 5 × 5.
+        </Prose>
         <Drawer title="What could still change">
           <p>
             Refereeing could find gaps in either 2026 claim; the floor depends on a formal model of computation and on a chain of results that had one outside check. If both stand, the open questions move elsewhere: the constants hidden in
             n<sup>9/4</sup>, practical methods that beat the ordinary one by more than Strassen’s, and exact counts for small sizes.
+          </p>
+          <p>
+            The arXiv also holds a claim that contradicts the floor: Zhi-Wei Sun argued in September 2026 that ω = 2 (<a href="https://arxiv.org/abs/2610.13971" className={LINK} target="_blank" rel="noreferrer">arXiv:2610.13971</a>), without a Lean proof. Both cannot be right.
           </p>
           <p>The status labels on this page were last checked on 25 December 2026.</p>
         </Drawer>
@@ -61,7 +67,7 @@ export default function StandsPage() {
       <Closing
         points={[
           'From 1969 to 2025 the refereed bound fell from 3 to 2.371339, most of it by 1990.',
-          'In 2026 OpenAI claimed ω ≤ 9/4, re-proved independently four times, and ω ≥ 9/4, checked once from outside; neither is refereed yet.',
+          'In 2026 OpenAI released Lean proofs of ω ≤ 9/4 and ω ≥ 9/4. Both have been re-checked from outside, the first more thoroughly; neither is refereed yet.',
           'The biggest single drops were Schönhage’s in 1981 and Strassen’s in 1969.',
           'Only 2 × 2 is settled among small sizes: seven products, no fewer.',
         ]}

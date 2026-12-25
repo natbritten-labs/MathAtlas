@@ -44,7 +44,7 @@ export default function TensorPage() {
       >
         <Prose>
           These symmetries of the tensor are why searches find so many schemes of the same size: most are the same scheme in different clothes. They also mean a scheme for m × n × p sizes gives schemes for all six orders of the three numbers,
-          which the next lessons use.
+          which is how a rectangular scheme becomes a bound on <Link href="/fast-multiplication/the-exponent" className={LINK}>the exponent</Link>.
         </Prose>
       </Part>
 
@@ -55,7 +55,7 @@ export default function TensorPage() {
         minHeight={560}
       >
         <Prose>
-          Tensor rank is a strange quantity. Over the real numbers it depends on more than the shape. Computing it is NP-hard in general, as Johan Håstad proved in 1990. And, as the next lesson shows, a tensor of rank 3 can be the limit of
+          Tensor rank is a strange quantity. Over the real numbers it depends on more than the shape. Computing it is NP-hard in general, as Johan Håstad proved in 1990. And, as <Link href="/fast-multiplication/almost-is-good-enough" className={LINK}>Almost Is Good Enough</Link> shows, a tensor of rank 3 can be the limit of
           tensors of rank 2, something that never happens for matrices.
         </Prose>
         <Drawer title="Matrices are the easy case">

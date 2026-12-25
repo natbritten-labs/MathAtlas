@@ -29,7 +29,7 @@ export default function StrassenPage() {
       >
         <Prose>
           Expand the seven products and most of what they contain is rubbish: terms such as a<sub>11</sub>b<sub>22</sub> that belong nowhere in C. The signs are chosen so that the rubbish cancels exactly. It is not obvious how anyone found
-          them; Strassen never said, and later lessons show several ways to rediscover them.
+          them; Strassen never said, and there are several ways to rediscover them, by hand or by machine, in <Link href="/fast-multiplication/hunting-for-shortcuts" className={LINK}>Hunting for Shortcuts</Link>.
         </Prose>
       </Part>
 
@@ -54,8 +54,8 @@ export default function StrassenPage() {
         minHeight={720}
       >
         <Prose>
-          Additions are why nobody uses the seven products on single numbers. Real programs recurse only while the blocks are large and then switch to the ordinary method, which is fast on modern processors for reasons the lesson on practice
-          explains.
+          Additions are why nobody uses the seven products on single numbers. Real programs recurse only while the blocks are large and then switch to the ordinary method, which is fast on modern processors for reasons
+          <Link href="/fast-multiplication/fast-in-practice" className={LINK}>Fast in Practice</Link> explains.
         </Prose>
         <Drawer title="The exponent from the recursion">
           <p>

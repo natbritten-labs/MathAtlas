@@ -6,4 +6,4 @@ The fewest blocks that build a tensor is called its rank. For the two by two mul
 
 The cube has symmetries. You can rewrite the matrices in different coordinates, or let A, B and C swap roles. The second demo applies these to Strassen's scheme, and each time a different list of seven products appears, still correct. In fact every seven-product scheme for two by two matrices is Strassen's in some disguise.
 
-Tensors are stranger than matrices, though. The last demo draws random two by two by two tensors with real numbers, and counts their ranks. About seventy-nine percent need two blocks and the rest need three. Both are common, which never happens for matrices. And the next lesson shows something stranger still.
+Tensors are stranger than matrices, though. The last demo draws random two by two by two tensors with real numbers, and counts their ranks. About seventy-nine percent need two blocks and the rest need three. Both are common, which never happens for matrices. Stranger still, a tensor that needs three blocks can sometimes be approached as closely as you like using only two.

@@ -100,7 +100,7 @@ export default function FftPage() {
               (1971) used a transform over integers modulo 2ᵏ + 1, where the roots of unity are powers of 2 and all arithmetic is exact, to multiply n-digit numbers in O(n log n log
               log n) steps, and conjectured that O(n log n) is possible. After improvements by Martin Fürer (2007) and others, David Harvey and Joris van der Hoeven reached O(n log n)
               in 2019 (published in the Annals of Mathematics in 2021). For years it was believed that no algorithm could do better; in 2026 manuscripts from OpenAI claimed, with Lean
-              proofs not yet refereed, to beat it on the same multitape Turing machines (see <ModuleLink href="/fast-multiplication/multiplying-through-values">Multiplying Through Values</ModuleLink>). Their method only wins for numbers far beyond
+              proofs not yet refereed, to beat it on the same multitape Turing machines (see <ModuleLink href="/fast-multiplication/multiplying-through-values">Multiplying Through Values</ModuleLink>). Harvey and van der Hoeven’s method only wins for numbers far beyond
               anything practical; libraries such as GMP use Karatsuba, its relatives and Schönhage–Strassen at different sizes.
             </p>
             <p className="mt-2">

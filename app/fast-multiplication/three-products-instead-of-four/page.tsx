@@ -65,7 +65,7 @@ export default function ThreeProductsPage() {
         minHeight={900}
       >
         <Prose>
-          This is the first appearance of an idea that runs through everything that follows: a product can be rebuilt from a few cleverly chosen products of sums. With more pieces the exponent creeps towards 1, and the next lesson takes the
+          This is the first appearance of an idea that runs through this whole module: a product can be rebuilt from a few cleverly chosen products of sums. With more pieces the exponent creeps towards 1, and <Link href="/fast-multiplication/multiplying-through-values" className={LINK}>Multiplying Through Values</Link> takes the
           idea to its end by using very many points at once.
         </Prose>
       </Part>
