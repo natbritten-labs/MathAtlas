@@ -5,9 +5,10 @@ import { cheapest, roadMap } from './routes';
 
 /**
  * How many shortest routes between other vertices pass through each vertex and each edge, with ties shared
- * out (Freeman, 1977, by Brandes's method of 2001). Each pair counts once. Give lengths for weighted edges.
+ * out (Freeman, 1977, by Brandes's method of 2001). Each pair counts once. Give lengths for weighted edges, and
+ * sources to count only half of each route that begins at one of them.
  */
-export function betweenness(g: Graph, lengths?: ArrayLike<number>): { vertex: Float64Array; edge: Float64Array } {
+export function betweenness(g: Graph, lengths?: ArrayLike<number>, sources?: readonly number[]): { vertex: Float64Array; edge: Float64Array } {
   const { n, edges } = g;
   const map = roadMap(n, edges);
   const vertex = new Float64Array(n);
@@ -15,7 +16,7 @@ export function betweenness(g: Graph, lengths?: ArrayLike<number>): { vertex: Fl
   const paths = new Float64Array(n);
   const share = new Float64Array(n);
   const ones = lengths ?? new Uint8Array(edges.length).fill(1);
-  for (let s = 0; s < n; s++) {
+  for (const s of sources ?? vertex.keys()) {
     let dist: ArrayLike<number>;
     let order: number[];
     if (lengths) {
@@ -204,4 +205,23 @@ export function communities(n: number, edges: readonly Edge[], rand: () => numbe
   for (const c of group) count.set(c, (count.get(c) ?? 0) + 1);
   const rank = new Map([...count].sort((a, b) => b[1] - a[1] || a[0] - b[0]).map(([c], i) => [c, i]));
   return group.map((c) => rank.get(c)!);
+}
+
+/** The same numbers of links for everyone, joined at random: pairs of edges swap ends many times over. */
+export function shuffled(edges: readonly Edge[], rand: () => number, rounds = 10): Edge[] {
+  const out = edges.map(([a, b]): [number, number] => [a, b]);
+  const key = (a: number, b: number) => (a < b ? `${a} ${b}` : `${b} ${a}`);
+  const has = new Set(out.map(([a, b]) => key(a, b)));
+  for (let k = 0; k < rounds * out.length; k++) {
+    const [i, j] = [Math.floor(rand() * out.length), Math.floor(rand() * out.length)];
+    const [a, b] = out[i];
+    const [c, d] = rand() < 0.5 ? out[j] : [out[j][1], out[j][0]];
+    if (a === d || c === b || a === c || b === d || has.has(key(a, d)) || has.has(key(c, b))) continue;
+    has.delete(key(a, b));
+    has.delete(key(c, d));
+    has.add(key(a, d));
+    has.add(key(c, b));
+    [out[i], out[j]] = [[a, d], [c, b]];
+  }
+  return out;
 }
