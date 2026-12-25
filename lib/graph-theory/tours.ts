@@ -256,7 +256,33 @@ export function completePath(adj: readonly (readonly number[])[], begun: readonl
   };
   if (!begun.length) return 'unknown';
   const r = go();
+  if (r === null && closed) {
+    const open = completePath(adj, begun, { skip, limit });
+    const round = typeof open === 'object' && bringHome(adj, open.path, begun.length);
+    if (round) return { path: round };
+  }
   return r ? { path } : r === null ? 'unknown' : 'none';
+}
+
+/**
+ * Turns a path through every vertex into a round trip, keeping its first `fixed` places (Pósa, 1976): the end has
+ * a neighbour somewhere along the path, and turning round the stretch after that neighbour gives a new end.
+ */
+function bringHome(adj: readonly (readonly number[])[], begun: readonly number[], fixed: number, turns = 40000): number[] | null {
+  const path = [...begun];
+  const place = new Int32Array(adj.length).fill(-1);
+  path.forEach((v, i) => (place[v] = i));
+  let seed = 1;
+  for (let k = 0; k < turns; k++) {
+    const end = path[path.length - 1];
+    if (adj[end].includes(path[0])) return path;
+    const ways = adj[end].filter((v) => place[v] >= fixed - 1 && place[v] < path.length - 2);
+    if (!ways.length) return null;
+    seed = (Math.imul(seed, 1103515245) + 12345) >>> 0;
+    const tail = path.splice(place[ways[(seed >>> 16) % ways.length]] + 1).reverse();
+    for (const v of tail) place[v] = path.push(v) - 1;
+  }
+  return null;
 }
 
 /** Hamilton's question: does the graph have a tour along its edges through every vertex once? */

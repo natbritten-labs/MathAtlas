@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { drawAxes, label, makePlot } from '@/components/WavesAndOptics/shared/kit';
 import { tick, ticks } from '@/components/QuantumMechanics/shared/kit';
 import type { Pt } from '@/lib/graph-theory/graph';
@@ -83,6 +83,24 @@ export function usePositions(initial: readonly Pt[] | (() => readonly Pt[])) {
     job.current = requestAnimationFrame(go);
   }, [set, stop]);
   return { at, set, move, glide };
+}
+
+/** How many times wider than high one unit is on a board in this box, so that lengths can be measured as the eye sees them. */
+export function useAspect(box: RefObject<HTMLElement | null>, start = 1.6) {
+  const [aspect, setAspect] = useState(start);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const read = () => {
+      const [w, h] = [el.clientWidth / 2 - 24, el.clientHeight / 2 - 24];
+      if (w > 0 && h > 0) setAspect(Math.round(100 * Math.min(1.75, w / h)) / 100);
+    };
+    read();
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [box]);
+  return aspect;
 }
 
 /** "a, b and c". */

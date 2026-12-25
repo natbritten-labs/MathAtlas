@@ -1,0 +1,114 @@
+import { describe, expect, it } from 'vitest';
+import { swapEnds } from '@/components/GraphTheory/Properties/DegreeCalculator';
+import { friendsOf } from '@/components/GraphTheory/Properties/FriendshipParadox';
+import { growMaze } from '@/components/GraphTheory/Trees/SpanningTreeFinder';
+import { roundTree } from '@/components/GraphTheory/Trees/PruferCode';
+import { scatter } from '@/components/GraphTheory/Tours/TourRace';
+import { solidGraph } from '@/components/GraphTheory/Tours/HamiltonianPathExplorer';
+import { near, venice } from '@/components/GraphTheory/shared/venice';
+import { degrees, distances, isConnected, makeGraph, neighbours } from '@/lib/graph-theory/graph';
+import { crossings } from '@/lib/graph-theory/planarity';
+import { newcomers } from '@/lib/graph-theory/random';
+import { cheapest, roadMap, routeTo } from '@/lib/graph-theory/routes';
+import { completePath, knightMoves } from '@/lib/graph-theory/tours';
+import { treeFromCode } from '@/lib/graph-theory/trees';
+import { makeRandom } from '@/lib/quantum-mechanics/random';
+
+describe('degrees and friends', () => {
+  it('keeps every degree when ends are swapped, and never doubles an edge', () => {
+    const edges = newcomers(30, 2, true, makeRandom(2));
+    const after = makeGraph(30, swapEnds(edges, makeRandom(5), 400));
+    expect(after.edges).toHaveLength(edges.length);
+    expect(degrees(after)).toEqual(degrees(makeGraph(30, edges)));
+  });
+  it('finds friends better connected on average, never worse', () => {
+    for (let seed = 1; seed < 20; seed++) {
+      const g = makeGraph(30, newcomers(30, 2, true, makeRandom(seed)));
+      const mean = (2 * g.edges.length) / 30;
+      const theirs = friendsOf(g).reduce((s: number, v) => s + (v ?? 0), 0) / 30;
+      expect(theirs).toBeGreaterThanOrEqual(mean);
+    }
+  });
+});
+
+describe('mazes and trees', () => {
+  it('grows a spanning tree in each of three ways', () => {
+    for (const how of ['fair', 'deep', 'broad'] as const) {
+      const g = makeGraph(20 * 13, growMaze(20, 13, how, 3));
+      expect(g.edges).toHaveLength(20 * 13 - 1);
+      expect(isConnected(g)).toBe(true);
+    }
+  });
+  it('has the share of dead ends that theory gives, when every maze is equally likely', () => {
+    const at = 8 / Math.PI ** 2 * (1 - 2 / Math.PI);
+    let ends = 0;
+    for (let seed = 1; seed <= 6; seed++) ends += degrees(makeGraph(10000, growMaze(100, 100, 'fair', seed))).filter((d) => d === 1).length / 60000;
+    expect(at).toBeCloseTo(0.2945, 4);
+    expect(ends).toBeCloseTo(at, 1.9);
+  });
+  it('draws trees without a crossing', () => {
+    const rand = makeRandom(8);
+    for (let k = 0; k < 40; k++) {
+      const t = treeFromCode(Array.from({ length: 12 }, () => Math.floor(rand() * 14)));
+      expect(crossings(t, roundTree(t))).toHaveLength(0);
+    }
+  });
+});
+
+describe('tours', () => {
+  it('rides a knight round boards of even area and home again', () => {
+    for (const [w, h] of [[8, 8], [6, 6], [5, 6], [3, 10], [12, 12]]) {
+      const adj = knightMoves(w, h);
+      const got = completePath(adj, [0, adj[0][0]], { closed: true, limit: 60000 });
+      if (typeof got !== 'object') throw new Error(`${w}×${h}: ${got}`);
+      expect(new Set(got.path).size).toBe(w * h);
+      expect(got.path.slice(0, 2)).toEqual([0, adj[0][0]]);
+      got.path.forEach((v, i) => expect(adj[v]).toContain(got.path[(i + 1) % got.path.length]));
+    }
+  });
+  it('knows that boards of odd area, and boards four wide, have no round trip', () => {
+    for (const [w, h] of [[5, 5], [3, 5], [4, 5], [4, 4]]) expect(completePath(knightMoves(w, h), [0], { closed: true })).toBe('none');
+  });
+  it('completes every beginning of five corners on the dodecahedron, as Hamilton promised', () => {
+    const adj = neighbours(solidGraph('dodeca'));
+    let begun = 0;
+    const walk = (p: number[]) => {
+      if (p.length === 5) {
+        begun++;
+        expect(typeof completePath(adj, p, { closed: true })).toBe('object');
+      } else for (const v of adj[p[p.length - 1]]) if (!p.includes(v)) walk([...p, v]);
+    };
+    walk([0]);
+    expect(begun).toBe(24);
+  });
+  it('knows the solids, and that the rhombic dodecahedron has no round trip', () => {
+    expect(['dodeca', 'cube', 'icosa', 'rhombic'].map((s) => [solidGraph(s).n, solidGraph(s).edges.length])).toEqual([[20, 30], [8, 12], [12, 30], [14, 24]]);
+    expect(completePath(neighbours(solidGraph('rhombic')), [0], { closed: true })).toBe('none');
+  });
+  it('scatters as many cities as asked for', () => {
+    for (let n = 5; n <= 60; n += 5) expect(scatter(n, n)).toHaveLength(n);
+  });
+});
+
+describe('Venice', () => {
+  const city = venice();
+  it('has bridges and streets of sensible length, all in one piece', () => {
+    expect(city.bridge.filter(Boolean).length).toBeGreaterThan(150);
+    expect([...distances(neighbours(makeGraph(city.n, city.edges)), [0])].every((d) => d >= 0)).toBe(true);
+  });
+  it('gives up metres to save bridges, and never the other way', () => {
+    const map = roadMap(city.n, city.edges);
+    const [a, b] = [near(city, 12.3208, 45.4407), near(city, 12.3386, 45.4339)];
+    let [metres, bridges] = [0, Infinity];
+    for (const toll of [0, 50, 150, 400, 1e6]) {
+      const links = routeTo(city.edges, cheapest(map, city.metres.map((m, k) => m + (city.bridge[k] ? toll : 0)), a), b)!;
+      const m = links.reduce((s, k) => s + city.metres[k], 0);
+      const n = links.filter((k) => city.bridge[k]).length;
+      expect(m).toBeGreaterThanOrEqual(metres);
+      expect(n).toBeLessThanOrEqual(bridges);
+      [metres, bridges] = [m, n];
+    }
+    // The Grand Canal lies between them, so no route does without a bridge.
+    expect(bridges).toBeGreaterThan(0);
+  });
+});
