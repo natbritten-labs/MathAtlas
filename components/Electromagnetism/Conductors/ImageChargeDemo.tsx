@@ -11,7 +11,7 @@ import { DemoCallout, Grips, INK, Key, Legend, arrow, clamp, disc, drawCharge, d
 const nC = 1e-9;
 /** The picture is 24 cm high. */
 const TALL = 0.24;
-const FLOOR = -0.03;
+const FLOOR = -0.05;
 const R = 0.045;
 type Metal = 'plane' | 'earthed' | 'alone';
 
@@ -19,7 +19,7 @@ export function ImageChargeDemo() {
   const [metal, setMetal] = useState<Metal>('plane');
   const [behind, setBehind] = useState(false);
   const [q, setQ] = useState(2);
-  const [at, setAt] = useState<[number, number]>([-0.03, 0.035]);
+  const [at, setAt] = useState<[number, number]>([-0.03, -0.005]);
   const [box, w, h] = useOverlay();
   const s = h > 0 ? h / TALL : 1;
   const half = w / 2 / s;
@@ -93,7 +93,7 @@ export function ImageChargeDemo() {
           const a = (2 * Math.PI * (i + 0.5)) / n;
           const x = -half + ((i + 0.5) / n) * 2 * half;
           const rho = plane ? planeDensity(charge, d, x - at[0]) : ballDensity(charge, d, R, a - Math.atan2(at[1], at[0]), metal === 'earthed');
-          const t = Math.min(30, 13 * Math.sqrt(Math.abs(rho) / top));
+          const t = Math.min(30, 20 * Math.sqrt(Math.abs(rho) / top));
           if (t < 0.6) continue;
           ctx.fillStyle = ctx.strokeStyle = rho > 0 ? INK.pos : INK.neg;
           if (plane) ctx.fillRect((i / n) * cw, Y(FLOOR) - 1, cw / n + 0.5, t);
@@ -120,7 +120,7 @@ export function ImageChargeDemo() {
       drawCharge(ctx, X(at[0]), Y(at[1]), 12, q);
       if (Math.abs(force) > 0) {
         const u: [number, number] = plane ? [0, -1] : [-at[0] / d, -at[1] / d];
-        const l = clamp(30 + 26 * Math.log10(force / 1e-5), 14, Math.max(16, (plane ? d : d - R) * s - 16));
+        const l = clamp(30 + 26 * Math.log10(force / 1e-6), 14, Math.max(16, (plane ? d : d - R) * s - 16));
         arrow(ctx, X(at[0]) + u[0] * 14, Y(at[1]) - u[1] * 14, X(at[0]) + u[0] * (14 + l), Y(at[1]) - u[1] * (14 + l), INK.force, 3.5);
       }
       if (!q) disc(ctx, X(at[0]), Y(at[1]), 3, INK.dim);
@@ -154,7 +154,7 @@ export function ImageChargeDemo() {
             value={metal}
             onValueChange={(m) => {
               setMetal(m);
-              setAt(m === 'plane' ? [-0.03, 0.035] : [-0.075, 0.03]);
+              setAt(m === 'plane' ? [-0.03, -0.005] : [-0.075, 0.03]);
             }}
           />
           <ToggleButton aria-label="Show the charges behind the surface" pressed={behind} onPressedChange={setBehind}>Look behind the surface</ToggleButton>
