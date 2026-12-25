@@ -131,7 +131,7 @@ export function MapOnTheGround() {
         </div>
         <LabeledSlider label="Maps within maps" value={steps} min={1} max={14} onValueChange={setSteps} />
         <div className="grid grid-cols-3 gap-3">
-          <Stat value={plain(Number(k.toFixed(3)))} label="k: no distance grows by more than this factor" tone="blue" alarming={k >= 1} />
+          <Stat value={k < 1 && k > 0.9995 ? 'just below 1' : plain(Number(k.toFixed(3)))} label="k: no distance grows by more than this factor" tone="blue" alarming={k >= 1} />
           <Stat value={fix ? `(${fix.map((t) => t.toFixed(3)).join(', ')})`.replaceAll('-', '−') : 'none'} label="fixed point" alarming />
           <Stat value={Number.isFinite(away) ? plain(Number(away.toPrecision(3))) : 'none'} label={`distance to it after ${steps} step${steps > 1 ? 's' : ''}`} tone="amber" />
         </div>

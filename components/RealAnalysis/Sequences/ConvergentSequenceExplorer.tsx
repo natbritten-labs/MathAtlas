@@ -23,13 +23,14 @@ export function ConvergentSequenceExplorer() {
     setZ(there ? goal : next);
     if (there) setGoal(null);
   }, goal !== null, box0);
-  // the terms from `first` on that can be told apart, then spread-out ones all the way to a billion
+  // the terms from `first` on that can be told apart, then groups of neighbours all the way to 10^12: single
+  // terms picked far apart might all be even, and then one of the two branches would seem to have holes
   const terms = useMemo(() => {
     const list: { n: number; v: number }[] = [];
     let n = first;
     for (let k = 0; k < 3000 && n < 1e12; k++) {
       list.push({ n, v: f(n) });
-      n = Math.max(n + 1, Math.floor(1 / (1 / n - 1 / (first * 2600))));
+      n = k % 4 < 3 ? n + 1 : Math.max(n + 1, Math.floor(1 / (1 / n - 1 / (first * 700))));
       if (!(n > 0)) break;
     }
     return list;

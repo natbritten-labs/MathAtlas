@@ -37,6 +37,8 @@ export function DerivativeDefinition() {
     return df && near?.cont && Number.isFinite(near.lo + near.hi) && f.enclose.on(a - 1e-9, a + 1e-9)?.cont ? df.f(a) : NaN;
   }, [f, a]);
   const known = strip.value !== null;
+  // ordinary numbers are as fine as can be next to 0, so the red curve does not always show steps
+  const stepped = doubles && zoom > 9 && strip.y.some((y, i) => Math.abs(y - rough.y[i]) > 0.05 * half);
   const steep = slope / half;
   const straight = known && bend < 0.01;
   // the slopes from the point to each side
@@ -87,7 +89,7 @@ export function DerivativeDefinition() {
         </div>
         <div className="grid grid-cols-3 gap-3">
           <Stat value={known ? show(steep) : 'none'} label="slope of the best line in the window" />
-          <Stat value={known && Number.isFinite(bend) ? `${(100 * bend).toPrecision(2)}%` : 'none'} label="how far the curve strays from that line, as a share of the window" alarming={known && bend > 0.05} />
+          <Stat value={known && Number.isFinite(bend) ? bend < 1e-4 ? sci(bend) : `${(100 * bend).toPrecision(2)}%` : 'none'} label="how far the curve strays from that line, as a share of the window" alarming={known && bend > 0.05} />
           <Stat value={known ? `${show(low)}, ${show(high)}` : 'none'} label="slopes from a to the two edges of the window" tone="amber" />
         </div>
         <DemoCallout>
@@ -98,7 +100,7 @@ export function DerivativeDefinition() {
               : zoom < 3
                 ? 'The curve still bends here. Zoom in. Where there is a derivative, the bend fades away.'
                 : 'After all this zooming the curve is still not a straight line that you could give a slope to. No sign of a derivative here.')
-              + (doubles && zoom > 14 ? ' The red steps are no property of the function. An ordinary computer number has about 16 digits, and at this depth it has run out of them.' : '')}
+              + (stepped ? ' The red steps are no property of the function. An ordinary computer number has about 16 digits, and at this depth it has run out of them.' : '')}
         </DemoCallout>
       </DemoControls>
     </DemoFrame>

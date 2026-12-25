@@ -32,7 +32,12 @@ export function PicardIteration() {
   const truth = useMemo(() => solution(f, 0, y0, reach), [f, y0, reach]);
   const moves = useMemo(() => run.curves.slice(1).map((c, i) => gap(c, run.curves[i]).sup), [run]);
   const whole = truth.every(Number.isFinite);
-  const split = source === SPLIT && y0 === 0;
+  // near the start, does f change with y at a rate that keeps growing? Then the theorem's condition fails
+  const split = useMemo(() => {
+    const at = f(0, y0);
+    const rate = (h: number) => Math.max(...[h, -h].map((d) => Math.abs(f(0, y0 + d) - at) / h).filter(Number.isFinite), 0);
+    return rate(1e-10) > 20 * rate(1e-6) && rate(1e-10) > 100;
+  }, [f, y0]);
   const span = useMemo(() => {
     const [lo, hi] = spanOf([...truth].filter(Number.isFinite), 0.35, 6);
     return [Math.min(lo, -1.5), Math.max(hi, 1.5)] as [number, number];
@@ -119,13 +124,15 @@ export function PicardIteration() {
         </div>
         <div className="grid grid-cols-2 gap-3">
           <Stat value={k ? sci(moves[k - 1]) : 'none'} label="largest move in the last round" tone="blue" />
-          <Stat value={split || broken ? 'none' : sci(d.sup)} label={split ? 'there is no single solution to compare with' : whole ? 'largest distance from the solution' : 'distance, where both could be computed'} />
+          <Stat value={split || broken ? 'none' : sci(d.sup)} label={split ? 'there may be no single solution to compare with' : whole ? 'largest distance from the solution' : 'distance, where both could be computed'} />
         </div>
         <DemoCallout>
           {broken
             ? 'The right-hand side has no value at the starting point.'
             : split
-              ? 'Near y = 0 this slope changes without any bound on its rate, and the theorem does not apply. There are many solutions. The constant guess stays at 0. A guess that leaves 0 climbs to another solution, which looks like t^2/4.'
+              ? source === SPLIT
+                ? 'Near y = 0 this slope changes without any bound on its rate, and the theorem does not apply. There are many solutions. The constant guess stays at 0. A guess that leaves 0 climbs to another solution, which looks like t^2/4.'
+                : 'Near the starting point the slope seems to change with y without any bound on its rate. Then the theorem does not apply, and there may be more than one solution. Try different first guesses.'
               : !whole
                 ? 'The solution runs off to infinity, or could not be followed, before the edge of the picture. Picard’s theorem promises a solution only on some short interval around 0.'
                 : missed

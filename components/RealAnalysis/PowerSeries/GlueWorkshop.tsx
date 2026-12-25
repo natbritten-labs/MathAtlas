@@ -39,7 +39,7 @@ export function GlueWorkshop() {
       <Stage
         height={(w) => clamp(w * 0.78, 440, 600)}
         label={`${one} up to ${plain(a)}, ${two} from ${plain(b)} on, and a smooth passage between them`}
-        frame={(w, h) => makeFrame(w, h, [LO, HI], spanA, { left: 50, right: 14, top: 26, bottom: h * 0.5 + 24 })}
+        frame={(w, h) => makeFrame(w, h, [LO, HI], spanA, { left: 70, right: 14, top: 26, bottom: h * 0.5 + 24 })}
         deps={[jets, k]}
         handles={[
           { id: 'a', label: 'end of the first function', axis: 'x', x: a, y: spanA[0], colour: INK.point, step: 0.02, set: (x) => setEnds([clamp(x, LO + 0.1, b - 0.1), b]) },
@@ -47,7 +47,7 @@ export function GlueWorkshop() {
         ]}
         draw={(ctx, q) => {
           axes(ctx, q, [-3, -2, -1, 0, 1, 2, 3], ticks(spanA[0], spanA[1], 4));
-          const l = makeFrame(q.w, q.h, [LO, HI], spanB, { left: 50, right: 14, top: q.h * 0.5 + 36, bottom: 26 });
+          const l = makeFrame(q.w, q.h, [LO, HI], spanB, { left: 70, right: 14, top: q.h * 0.5 + 36, bottom: 26 });
           for (const p of [q, l]) box(ctx, p.x(a), p.top, p.x(b) - p.x(a), p.height, 'rgba(251, 191, 36, 0.10)');
           trace(ctx, q, graphOf(f.f, q), 'rgba(226, 232, 240, 0.55)', 1.6, [6, 4]);
           trace(ctx, q, graphOf(g.f, q), 'rgba(226, 232, 240, 0.55)', 1.6, [2, 4]);

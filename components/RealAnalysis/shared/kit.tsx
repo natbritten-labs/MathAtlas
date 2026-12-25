@@ -111,13 +111,15 @@ export function axes(ctx: Ctx, f: Frame, xs: readonly number[], ys: readonly num
   ctx.save();
   for (const v of xs) line(ctx, f.x(v), f.top, f.x(v), f.top + f.height, v === 0 && f.x0 < 0 ? INK.axis : INK.grid);
   for (const v of ys) line(ctx, f.left, f.y(v), f.left + f.width, f.y(v), v === 0 ? INK.axis : INK.grid);
-  ctx.font = SMALL;
+  // exponents are drawn at three quarters of the size, so ticks that have one start larger
+  const font = (text: string) => (ctx.font = !text.includes('^') ? SMALL : text.includes('×') ? '12px ui-sans-serif, system-ui, sans-serif' : '13px ui-sans-serif, system-ui, sans-serif');
   ctx.fillStyle = INK.dim;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'top';
   let edge = -Infinity;
   for (const v of xs) {
     const text = fmtX(v);
+    font(text);
     const half = ctx.measureText(text).width / 2;
     const at = Math.max(half + 2, Math.min(f.w - half - 2, f.x(v)));
     if (at - half < edge + 6) continue;
@@ -126,7 +128,10 @@ export function axes(ctx: Ctx, f: Frame, xs: readonly number[], ys: readonly num
   }
   ctx.textAlign = 'right';
   ctx.textBaseline = 'middle';
-  for (const v of ys) fillMathText(ctx, fmtY(v), f.left - 6, f.y(v));
+  for (const v of ys) {
+    font(fmtY(v));
+    fillMathText(ctx, fmtY(v), f.left - 6, f.y(v));
+  }
   ctx.restore();
 }
 export const plain = (v: number) => String(Number(v.toPrecision(6))).replace('-', '−');
@@ -467,9 +472,11 @@ export function TypeBox({
   );
 }
 
-/** A figure with its label; long values wrap on a narrow screen instead of being cut off. */
-export function Stat({ className, ...rest }: React.ComponentProps<typeof DemoStat>) {
-  return <DemoStat {...rest} className={cn('[&>div:first-child]:whitespace-normal', className)} />;
+/** A figure with its label. On a phone long values are set smaller, and lists break between their items. */
+export function Stat({ className, value, ...rest }: React.ComponentProps<typeof DemoStat>) {
+  const long = typeof value === 'string' ? Math.max(value.length - (value.includes('^') ? 1 : 0), 0) : 0;
+  const size = long > 16 ? 'max-sm:[&>div:first-child]:text-sm' : long > 8 ? 'max-sm:[&>div:first-child]:text-base' : '';
+  return <DemoStat {...rest} value={typeof value === 'string' ? value.replaceAll(' × ', '\u00a0×\u00a0') : value} className={cn('[&>div:first-child]:whitespace-normal', size, className)} />;
 }
 
 /** Long digits that wrap instead of running off the page. */

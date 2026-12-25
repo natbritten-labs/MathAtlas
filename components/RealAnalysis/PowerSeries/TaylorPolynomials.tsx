@@ -57,6 +57,11 @@ export function TaylorPolynomials() {
     return out;
   }, [c, n, a, reach, good]);
   const span = useMemo(() => spanOf(Array.from({ length: 200 }, (_, i) => f.f(-reach + (2 * reach * i) / 199)).map((v) => (Math.abs(v) < 6 ? v : NaN)).filter(Number.isFinite), 0.5, 6), [f, reach]);
+  // |x| about 1 has the series 1 + (x − 1) and nothing more: it converges everywhere, but to another function
+  const strays = useMemo(() => zero && !known && Array.from({ length: 81 }, (_, i) => -reach + (reach * i) / 40).some((x) => {
+    const y = f.f(x);
+    return Number.isFinite(y) && Math.abs(polyAt(c, ORDER, x - a) - y) > 1e-6 * Math.max(1, Math.abs(y));
+  }), [zero, known, reach, f, c, a]);
   const move = (x: number) => setA(clamp(Math.round(x * 50) / 50, -reach * 0.95, reach * 0.95));
   const edge = Math.min(radius, reach) * 0.5;
   const err = Math.abs(polyAt(c, n, edge) - f.f(a + edge));
@@ -133,7 +138,9 @@ export function TaylorPolynomials() {
           {!good
             ? 'At this centre the function has no Taylor series: it, or one of its derivatives, has no value there. Move the centre.'
             : radius === Infinity
-              ? known || zero
+              ? strays
+                ? 'Near this centre the function is a polynomial, and its series is that polynomial. It converges everywhere, but further out the function goes another way. A series knows only what happens near its centre.'
+                : known || zero
                 ? 'Nothing stands in the way anywhere, on the line or off it. The polynomials close in on the function as far out as you like.'
                 : 'The coefficients shrink so fast that no wall is seen near by. This is an estimate, not a proof.'
               : known

@@ -25,7 +25,7 @@ function shiver(ctx: Ctx, f: Frame, g: (x: number) => number, envelope: (x: numb
       if (step / (near * near) > 5 || Math.abs(x) < step) {
         const [lo, hi] = envelope(Math.abs(x) + step / 2);
         const [t, b] = [clamp(f.y(hi), -9999, 9999), clamp(f.y(lo), -9999, 9999)];
-        ctx.globalAlpha = 0.55;
+        ctx.globalAlpha = 0.85;
         ctx.fillStyle = colour;
         ctx.fillRect(f.left + i - 0.5, t, 1, Math.max(1, b - t));
         ctx.globalAlpha = 1;
@@ -78,7 +78,7 @@ export function DifferentiabilityContinuity() {
       <Stage
         height={(w) => clamp(w * 0.72, 430, 560)}
         label={`x to the power ${p} times sin(1/x), and its derivative, for x up to ${sci(half)}`}
-        frame={(w, h) => makeFrame(w, h, [-half, half], [-tall * 1.15, tall * 1.15], { left: 58, right: 14, top: 26, bottom: h / 2 + 22 })}
+        frame={(w, h) => makeFrame(w, h, [-half, half], [-tall * 1.15, tall * 1.15], { left: 74, right: 14, top: 26, bottom: h / 2 + 22 })}
         deps={[p, zoom, goal]}
         draw={(ctx, f) => {
           axes(ctx, f, [-half, -half / 2, 0, half / 2, half], [-tall, 0, tall], (v) => sci(v), (v) => sci(v));
@@ -86,7 +86,7 @@ export function DifferentiabilityContinuity() {
           shiver(ctx, f, (x) => value(x, p), (x) => [-(x ** p), x ** p], INK.curve);
           disc(ctx, f.x(0), f.y(0), 4.5, INK.point);
           caption(ctx, 'f(x)', 8, 11);
-          const g = makeFrame(f.w, f.h, [-half, half], [-high * 1.1, high * 1.1], { left: 58, right: 14, top: f.h / 2 + 26, bottom: 26 });
+          const g = makeFrame(f.w, f.h, [-half, half], [-high * 1.1, high * 1.1], { left: 74, right: 14, top: f.h / 2 + 26, bottom: 26 });
           axes(ctx, g, [-half, -half / 2, 0, half / 2, half], [-high, 0, high], (v) => sci(v), (v) => sci(v));
           shiver(ctx, g, (x) => rate(x, p), (x) => {
             // near 0 the second part rules; with p < 2 it has no bound
