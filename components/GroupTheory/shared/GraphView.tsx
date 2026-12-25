@@ -28,7 +28,7 @@ export interface LinkLook {
  * pulled about. `id` names the diagram: a new one is laid out when it changes.
  */
 export function GraphView({
-  id, n, links, start, fixed = false, twoWay = [], colour, size, text, look, onTap, chosen, height = 400, label: aria, spin = 0.18, lively = false, over, letters = LETTERS, frame, ground, turnRef,
+  id, n, links, start, fixed = false, twoWay = [], colour, size, text, look, onTap, chosen, height = 400, label: aria, spin = 0.18, lively = false, over, letters = LETTERS, frame, ground, turnRef, gather,
 }: {
   id: string;
   n: number;
@@ -53,6 +53,8 @@ export function GraphView({
   frame?: (dt: number) => boolean | void;
   ground?: string;
   turnRef?: React.RefObject<Mat3>;
+  /** Draw the dots of each block pulled towards their common middle, by 0 (not at all) to 1 (all the way). */
+  gather?: { block: ArrayLike<number>; amount: () => number };
 }) {
   const springs = useMemo(() => {
     const s = new Springs(n, links, start ?? spectral(n, links));
@@ -101,7 +103,18 @@ export function GraphView({
         const k = 1 / radius.current;
         drawGround(ctx, view, ground);
         const at: Spot[] = [];
-        for (let i = 0; i < n; i++) at.push(project(view, [springs.pos[3 * i] * k, springs.pos[3 * i + 1] * k, springs.pos[3 * i + 2] * k]));
+        const t = gather ? gather.amount() : 0;
+        const middles: number[][] = [];
+        if (gather && t > 0) for (let i = 0; i < n; i++) {
+          const m = (middles[gather.block[i]] ??= [0, 0, 0, 0]);
+          for (let d = 0; d < 3; d++) m[d] += springs.pos[3 * i + d];
+          m[3]++;
+        }
+        for (let i = 0; i < n; i++) {
+          const m = middles[gather?.block[i] ?? -1];
+          const [x, y, z] = [0, 1, 2].map((d) => (springs.pos[3 * i + d] * (m ? 1 - t : 1) + (m ? (t * m[d]) / m[3] : 0)) * k);
+          at.push(project(view, [x, y, z]));
+        }
         spots.current = at;
         const fog = (z: number) => Math.max(0.16, Math.min(1, 0.62 + 0.4 * z));
         const items: { z: number; link: number; dot: number }[] = [];
