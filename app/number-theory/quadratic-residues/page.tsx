@@ -1,142 +1,92 @@
+import React from 'react';
 import type { Metadata } from 'next';
 import { NumberTheoryPageLayout } from '@/components/NumberTheory/NumberTheoryPageLayout';
-import { QuadraticResidueGrid } from '@/components/NumberTheory/QuadraticResidueGrid';
-import { LegendreSymbolCalculator } from '@/components/NumberTheory/LegendreSymbolCalculator';
-import { QuadraticReciprocityVisualizer } from '@/components/NumberTheory/QuadraticReciprocityVisualizer';
-import { GaussianIntegerPlotter } from '@/components/NumberTheory/GaussianIntegerPlotter';
-import { PageHeader, SectionHeader, SummaryCard } from '@/components/NumberTheory/ui/Cards';
-import { DeepDive } from '@/components/shared/DeepDive';
+import { Closing, Drawer, Fact, LessonLink, Opening, Part, Prose } from '@/components/NumberTheory/shared/Part';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { QuadraticResidueGrid } from '@/components/NumberTheory/Reciprocity/QuadraticResidueGrid';
+import { QuadraticReciprocityVisualizer } from '@/components/NumberTheory/Reciprocity/QuadraticReciprocityVisualizer';
+import { EisensteinsPoints } from '@/components/NumberTheory/Reciprocity/EisensteinsPoints';
+import { ThreeDeals } from '@/components/NumberTheory/Reciprocity/ThreeDeals';
 
 export const metadata: Metadata = {
-  title: 'Quadratic Residues & Reciprocity | Number Theory',
-  description:
-    'Discover which numbers are perfect squares modulo a prime, the Legendre symbol, and Gauss\'s "Golden Theorem" of quadratic reciprocity.',
+  title: 'Quadratic Residues and Quadratic Reciprocity | Number Theory | MathAtlas',
+  description: 'Find the squares on a clock, read quadratic reciprocity off a table of primes, and see two proofs: Eisenstein’s grid of points and Zolotarev’s three deals of cards.',
 };
 
 export default function QuadraticResiduesPage() {
   return (
     <NumberTheoryPageLayout slug="quadratic-residues">
-      {/* Introduction */}
-      <PageHeader title="Gauss's Golden Theorem" theme="amber">
-        <p>
-          Which numbers are perfect squares on a prime clock? The answer hides a symmetry
-          between pairs of primes that Gauss called his golden theorem.
-        </p>
-      </PageHeader>
+      <Opening title="Quadratic Reciprocity">
+        On a clock of 7 hours, 2 is a square, because 3 × 3 = 9 is 2 o’clock. The number 3 is not a square there. Now take two odd primes. Is the first a square on the clock of the second? Is the second a square on the clock of the first? The two clocks seem to have nothing to do with each other, yet one answer decides the other. Gauss found eight proofs, and called the result his golden theorem.
+      </Opening>
 
-      {/* Demo 1: QR Grid */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="Quadratic Residue Grid"
-          theme="amber"
-          description={
-            <p className="mb-0">
-              Choose a prime p and watch each number get squared mod p. Exactly half the nonzero
-              values light up, because a and p &minus; a give the same square.
-            </p>
-          }
-        />
-        <QuadraticResidueGrid />
-        <DeepDive title="Quadratic Residue Grid" accentColor="amber">
-          <p>
-            Which numbers are perfect squares modulo a prime? The answer reveals deep structure:
-            exactly half of the nonzero residues are <strong>quadratic residues</strong> (QRs),
-            and the <strong>Legendre symbol</strong> (a/p) encodes this information elegantly.
-          </p>
-          <p>
-            <strong>Quadratic reciprocity</strong>, which Gauss called the <em>theorema aureum</em>
-            (golden theorem), relates the solvability of x&sup2; &equiv; p (mod q) to that of
-            x&sup2; &equiv; q (mod p). It is one of the most beautiful results in all of
-            mathematics, connecting to <em>Galois Theory</em> through cyclotomic fields and
-            Artin reciprocity.
-          </p>
-          <p>
-            For a prime p, square each element 1, 2, ..., p-1 modulo p. The values that
-            appear are the quadratic residues; those that don&apos;t are the non-residues.
-            Notice: there are always exactly (p-1)/2 quadratic residues.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="Squares on a Clock"
+        intro={<>Join each hour to its square. Opposite hours land in the same place, so only half of the hours can be squares. Then keep one number fixed, such as −1, and ask on which clocks it is a square.</>}
+        demo={<QuadraticResidueGrid />}
+        minHeight={860}
+      >
+        <Fact kind="Theorem" name="Euler’s criterion">
+          For an odd prime <em>p</em> that does not divide <em>a</em>, the power <em>a</em><sup>(<em>p</em>−1)/2</sup> is 1 (mod <em>p</em>) if <em>a</em> is a square and −1 if it is not.
+        </Fact>
+        <Prose>
+          The Legendre symbol (<em>a</em> | <em>p</em>) stands for this 1 or −1. The symbol of a product is the product of the symbols. So it is enough to know the symbols of −1, of 2 and of the odd primes. −1 is a square when <em>p</em> leaves 1 on division by 4, and 2 is a square when <em>p</em> leaves 1 or 7 on division by 8.
+        </Prose>
+      </Part>
 
-      {/* Demo 2: Legendre Symbol */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="Legendre Symbol Calculator"
-          theme="amber"
-          description={
-            <p className="mb-0">
-              Enter a and p and step through Euler&apos;s criterion: (a/p) is +1 for a square,
-              &minus;1 for a non-square, and 0 if p divides a.
-            </p>
-          }
-        />
-        <LegendreSymbolCalculator />
-        <DeepDive title="Legendre Symbol Calculator" accentColor="amber">
-          <p>
-            The Legendre symbol (a/p) equals +1 if a is a QR, -1 if a is an NR, and 0 if
-            p divides a. <strong>Euler&apos;s criterion</strong> computes it efficiently:
-            (a/p) = a<sup>(p-1)/2</sup> mod p. This connects directly back to Fermat&apos;s
-            Little Theorem.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="A Table with a Hidden Mirror"
+        intro={<>Each row is a clock and each column a prime. The pattern looks random. Fold it along the diagonal, though, and it nearly matches itself. Sort the primes by remainder to see exactly where it fails.</>}
+        demo={<QuadraticReciprocityVisualizer />}
+        minHeight={1050}
+      >
+        <Fact kind="Theorem" name="Quadratic reciprocity, Gauss 1801">
+          Let <em>p</em> and <em>q</em> be different odd primes. If at least one of them is 1 (mod 4), then (<em>p</em> | <em>q</em>) = (<em>q</em> | <em>p</em>). If both are 3 (mod 4), then (<em>p</em> | <em>q</em>) = −(<em>q</em> | <em>p</em>).
+        </Fact>
+        <Prose>
+          Euler and Legendre had stated the law without a complete proof. Gauss found one in 1796, when he was 18. The lower part of the demo uses it to settle questions about large numbers. Swap the two numbers, take a remainder and repeat, much as in Euclid’s algorithm.
+        </Prose>
+      </Part>
 
-      {/* Demo 3: Quadratic Reciprocity */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="Quadratic Reciprocity"
-          theme="yellow"
-          description={
-            <p className="mb-0">
-              Pick two odd primes p and q and count the lattice points below (amber) and above
-              (blue) the diagonal. Those counts decide the sign linking (p/q) and (q/p).
-            </p>
-          }
-        />
-        <QuadraticReciprocityVisualizer />
-        <DeepDive title="Quadratic Reciprocity" accentColor="amber">
-          <p>
-            For odd primes p and q: (p/q)(q/p) = (-1)<sup>((p-1)/2)((q-1)/2)</sup>.
-            The Eisenstein proof counts lattice points in a rectangle split by a diagonal &mdash;
-            the points below (amber) and above (blue) determine the Legendre symbols.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="Counting Points Twice"
+        intro={<>Here is a proof you can see. Draw a <em>p</em> by <em>q</em> rectangle and its diagonal. The points under the diagonal settle one question, and the points over it settle the other. Drag the corner to change the primes, or give the points a half turn to see why it works.</>}
+        demo={<EisensteinsPoints />}
+        minHeight={800}
+      >
+        <Drawer title="Why the points know about squares">
+          <p>Take the even hours 2, 4, …, <em>p</em> − 1 on the clock of <em>p</em> and multiply each by <em>q</em>. For each one, write down how many whole times <em>p</em> goes into the product. Multiplying all the results together shows that (<em>q</em> | <em>p</em>) is 1 if those whole parts have an even sum and −1 if the sum is odd.</p>
+          <p>The whole part of <em>qx</em> / <em>p</em> is the number of points in column <em>x</em> under the diagonal. So the symbol depends only on whether the number of points under the diagonal, in the even columns, is even or odd. Each full column holds <em>q</em> − 1 points, an even number. This lets you turn the even columns in the second half round to become odd columns in the first half. What remains is the block of points in the corner.</p>
+          <p>That block has (<em>p</em> − 1) / 2 columns and (<em>q</em> − 1) / 2 rows. The product of the two numbers is odd only when both primes leave 3 on division by 4.</p>
+        </Drawer>
+      </Part>
 
-      {/* Demo 4: Gaussian Integers */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="Gaussian Integers"
-          theme="yellow"
-          description={
-            <p className="mb-0">
-              Explore the Gaussian primes in the complex plane. Notice which ordinary primes
-              split: those &equiv; 1 (mod 4) do, those &equiv; 3 (mod 4) stay prime.
-            </p>
-          }
-        />
-        <GaussianIntegerPlotter />
-        <DeepDive title="Gaussian Integers" accentColor="amber">
-          <p>
-            The ring Z[i] of <strong>Gaussian integers</strong> (a + bi with a, b integers)
-            extends number theory to the complex plane. Which Gaussian integers are prime?
-            The answer depends on ordinary primes: primes p &equiv; 1 (mod 4)
-            split in Z[i], primes p &equiv; 3 (mod 4) remain prime, and
-            p = 2 = &minus;i(1 + i)&sup2; ramifies.
-            This connects to <em>Galois Theory</em> via the number field Q(i).
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="Three Ways to Deal the Cards"
+        intro={<>Lay out <em>p</em> × <em>q</em> cards by rows, by columns or along the diagonal. Each change of layout is an even or an odd rearrangement. Choose a layout and watch the cards cross.</>}
+        demo={<ThreeDeals />}
+        minHeight={820}
+      >
+        <Drawer title="From shuffles to symbols">
+          <p>Multiplying every hour of a <em>p</em>-hour clock by <em>q</em> rearranges the hours. Zolotarev noticed that this rearrangement is even exactly when <em>q</em> is a square there. So a Legendre symbol is the sign of a shuffle.</p>
+          <p>Going from the deal by rows to the deal along the diagonal shuffles each column by itself. Every column undergoes a multiplication by <em>q</em> on the clock of <em>p</em>, followed by a turn, which is an even shuffle because <em>p</em> is odd. There are <em>q</em> columns, an odd number, so the overall sign is (<em>q</em> | <em>p</em>). In the same way the other deal gives (<em>p</em> | <em>q</em>).</p>
+          <p>Going from rows to columns reverses one pair of cards for each choice of two rows and two columns. That makes <em>p</em>(<em>p</em> − 1) / 2 × <em>q</em>(<em>q</em> − 1) / 2 reversals, which is odd only when both primes leave 3 on division by 4.</p>
+        </Drawer>
+        <Prose>
+          More than two hundred proofs of the law have been published. The search for laws of the same kind for cubes, fourth powers and beyond grew into class field theory, and then into the Langlands program.
+        </Prose>
+      </Part>
 
-      {/* Key takeaways */}
-      <SummaryCard title="Key Takeaways" theme="green">
-        <ul className="space-y-1 list-disc list-inside">
-          <li>Quadratic residues and their symmetric distribution mod p</li>
-          <li>The Legendre symbol and Euler&apos;s criterion</li>
-          <li>Gauss&apos;s Golden Theorem via lattice-point counting</li>
-          <li>Gaussian integers and the splitting of primes in Z[i]</li>
-        </ul>
-      </SummaryCard>
+      <Closing
+        points={[
+          'On the clock of an odd prime, half of the non-zero hours are squares.',
+          'Euler’s criterion tests for a square with one power.',
+          'Two odd primes give each other the same answer unless both leave 3 on division by 4.',
+          'Swapping and taking remainders settles the question for large numbers quickly.',
+        ]}
+      >
+        <LessonLink slug="powers-and-primitive-roots">Powers and Primitive Roots</LessonLink> for the powers behind Euler’s test, <LessonLink slug="sums-of-squares">Sums of Squares</LessonLink> for what −1 being a square leads to, <ModuleLink href="/langlands-program">The Langlands Program</ModuleLink> for reciprocity on a grand scale, and <ModuleLink href="/cryptography">Cryptography</ModuleLink> for clocks put to work.
+      </Closing>
     </NumberTheoryPageLayout>
   );
 }

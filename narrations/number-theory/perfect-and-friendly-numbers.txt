@@ -1,0 +1,9 @@
+Six can be divided by one, two and three, and one plus two plus three is six. The Greeks called such a number perfect. Twenty-eight is the next. For two hundred and twenty the smaller divisors add up to two hundred and eighty-four, and for two hundred and eighty-four they add up to two hundred and twenty. These two were called friendly, or amicable.
+
+What happens if you keep going? Replace a number by the sum of its smaller divisors, and do it again. The first demo draws the walk. From one hundred and thirty-eight it climbs for a hundred and seventeen steps, to almost a hundred and eighty billion, and then falls all the way back to one. Others end in a perfect number or go round in a circle. The walk from two hundred and seventy-six has been followed for more than two thousand steps, and nobody knows how it ends.
+
+The second demo makes perfect numbers. Euclid's recipe needs a prime that is one less than a power of two. The Lucas-Lehmer test finds out whether you have one. Start with four, square it, take away two, keep the remainder, and repeat. Each row of the picture is one result in binary. Drag to a row, and you see its square cut in two and folded to make the next. If the last row is empty, shown in green, the number is prime. This test has confirmed the largest known primes. The current record has more than forty-one million digits.
+
+The third demo is a map. Each number is plotted against the sum of its smaller divisors. Perfect numbers lie on the diagonal, in amber. A pair of friends shows up as two green points that mirror one another.
+
+Euler proved that every even perfect number comes from Euclid's recipe. Is there an odd one? If there is, it has more than fifteen hundred digits, and later computation has pushed that past two thousand. The question is more than two thousand years old, and it is still open.

@@ -313,16 +313,18 @@ export const MATH_MODULES = [
   {
     id: 'number-theory',
     title: 'Number Theory',
-    description: 'The queen of mathematics: primes, congruences, and the zeta function',
+    description: 'Whole numbers and their patterns — primes, unique factorisation, remainders, primitive roots, primality and factoring, perfect numbers, the prime number theorem, the zeta function, quadratic reciprocity, Gaussian integers, sums of squares, Pythagorean triples and Pell’s equation',
     longDescription:
-      'Explore the fascinating world of integers and prime numbers. From the Sieve of Eratosthenes to the Riemann Zeta Function, discover divisibility, modular arithmetic, quadratic reciprocity, and continued fractions through interactive visualizations.',
+      'Fly over forty million numbers on a spiral, tile rectangles to run Euclid’s algorithm, wind a thread round a doughnut to prove the Chinese remainder theorem and test numbers of sixty digits for primality. '
+      + 'Follow aliquot walks, rebuild the primes from the zeros of the zeta function, deal cards to prove quadratic reciprocity, walk on Gaussian primes until a moat stops you, '
+      + 'turn windmills into sums of two squares, climb the tree of Pythagorean triples and count the cattle of the Sun to the last of 206,545 digits.',
     accentColor: 'amber',
     features: [
-      'Animated Sieve of Eratosthenes and Ulam spiral',
-      'Euclidean algorithm geometric visualizations',
-      'Riemann Zeta function domain coloring',
-      'Quadratic reciprocity lattice-point proof',
-      'Continued fractions and Pell\'s equation solver',
+      'Prime spirals and Gaussian primes to drag and zoom, sieved as you go',
+      'Primality tests, factoring and prime certificates on numbers you type',
+      'The zeta function in colour, and the primes rebuilt from its zeros',
+      'Proofs you can handle: necklaces, windmills, lattice points and dealt cards',
+      'Pell’s equation by the Indian cyclic method, and Archimedes’ cattle problem solved live',
     ],
     pages: NUMBER_THEORY_PAGES,
   },

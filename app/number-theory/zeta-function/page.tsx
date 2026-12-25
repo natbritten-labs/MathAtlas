@@ -1,142 +1,79 @@
+import React from 'react';
 import type { Metadata } from 'next';
 import { NumberTheoryPageLayout } from '@/components/NumberTheory/NumberTheoryPageLayout';
-import { ZetaDomainColoring } from '@/components/NumberTheory/ZetaDomainColoring';
-import { EulerProductExplorer } from '@/components/NumberTheory/EulerProductExplorer';
-import { ZetaZeroExplorer } from '@/components/NumberTheory/ZetaZeroExplorer';
-import { ExplicitFormulaDemo } from '@/components/NumberTheory/ExplicitFormulaDemo';
-import { PageHeader, SectionHeader, SummaryCard } from '@/components/NumberTheory/ui/Cards';
-import { DeepDive } from '@/components/shared/DeepDive';
+import { Closing, Drawer, Fact, LessonLink, Opening, Part, Prose } from '@/components/NumberTheory/shared/Part';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { EulerProductExplorer } from '@/components/NumberTheory/Zeta/EulerProductExplorer';
+import { ZetaDomainColoring } from '@/components/NumberTheory/Zeta/ZetaDomainColoring';
+import { ZetaZeroExplorer } from '@/components/NumberTheory/Zeta/ZetaZeroExplorer';
+import { ExplicitFormulaDemo } from '@/components/NumberTheory/Zeta/ExplicitFormulaDemo';
 
 export const metadata: Metadata = {
-  title: 'The Riemann Zeta Function | Number Theory',
-  description:
-    'Explore the most important function in number theory: domain coloring, the Euler product, zeta zeros, and the explicit formula for primes.',
+  title: 'Riemann Zeta Function: Euler Product, Zeros and Primes | Number Theory | MathAtlas',
+  description: 'Build the zeta function from primes, explore it in colour over the complex plane, climb the critical line and add up its zeros until the primes appear.',
 };
 
 export default function ZetaFunctionPage() {
   return (
     <NumberTheoryPageLayout slug="zeta-function">
-      {/* Introduction */}
-      <PageHeader title="The Most Important Function" theme="amber">
-        <p>
-          One function, &zeta;(s), ties the whole numbers to the primes, and its zeros decide
-          where the primes fall. Where those zeros lie is the Riemann Hypothesis.
-        </p>
-      </PageHeader>
+      <Opening title="The Zeta Function">
+        Add up 1 + 1 / 4 + 1 / 9 + 1 / 16 and so on, and the total is π² / 6. Change the squares to another power and you get other totals. All of them together are one function. It knows every prime, and in 1859 Bernhard Riemann showed how to get them back out.
+      </Opening>
 
-      {/* Demo 1: Domain Coloring */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="Zeta Function Domain Coloring"
-          theme="amber"
-          description={
-            <p className="mb-0">
-              Colour shows the angle of &zeta;(s) and brightness its size. Find the zeros where
-              all colours meet, and check them against the dashed line Re(s) = 1/2.
-            </p>
-          }
-        />
-        <ZetaDomainColoring />
-        <DeepDive title="Zeta Function Domain Coloring" accentColor="amber">
-          <p>
-            The <strong>Riemann zeta function</strong> &zeta;(s) = &Sigma; n<sup>-s</sup> is
-            arguably the most important function in all of mathematics. Euler discovered that it
-            equals an infinite product over primes, revealing a profound connection between
-            the additive structure of integers and the multiplicative structure of primes.
-          </p>
-          <p>
-            Riemann&apos;s 1859 paper showed that the zeros of &zeta;(s) control the distribution of
-            primes. The <strong>Riemann Hypothesis</strong> &mdash; that all non-trivial zeros have
-            real part 1/2 &mdash; was the most famous unsolved problem in mathematics until its
-            machine-checked proof in November 2026. This page
-            connects directly to <em>Complex Analysis</em> (domain coloring, analytic continuation)
-            and <em>Real Analysis</em> (series convergence).
-          </p>
-          <p>
-            Visualize &zeta;(s) on the complex plane using <strong>domain coloring</strong>:
-            hue represents the argument and brightness represents the magnitude. Zeros appear
-            where all colors converge. The dashed line marks Re(s) = 1/2 &mdash; the critical
-            line where the Riemann Hypothesis places all non-trivial zeros.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="Every Number, Built from Primes"
+        intro={<>The tiles are the terms of the series, drawn to size. Switch on primes, and each tile whose number they can build lights up. Then slide <em>s</em> down to 1.</>}
+        demo={<EulerProductExplorer />}
+        minHeight={900}
+      >
+        <Fact kind="Theorem" name="Euler, 1737">
+          For <em>s</em> &gt; 1, ζ(<em>s</em>) = 1 + 1 / 2<sup><em>s</em></sup> + 1 / 3<sup><em>s</em></sup> + ⋯ is the product over all primes <em>p</em> of 1 / (1 − <em>p</em><sup>−<em>s</em></sup>).
+        </Fact>
+      </Part>
 
-      {/* Demo 2: Euler Product */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="The Euler Product"
-          theme="amber"
-          description={
-            <p className="mb-0">
-              Add primes to the product one at a time and watch it close in on &zeta;(s).
-            </p>
-          }
-        />
-        <EulerProductExplorer />
-        <DeepDive title="The Euler Product" accentColor="amber">
-          <p>
-            Euler&apos;s stunning discovery: &zeta;(s) = &Pi;<sub>p prime</sub> 1/(1 - p<sup>-s</sup>).
-            Adding one prime at a time to the product, watch it converge to &zeta;(s). This
-            formula is <em>the</em> bridge between the zeta function and prime numbers.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="A Function of Two Directions"
+        intro={<>Riemann let <em>s</em> be a complex number and extended the function to the whole plane. Colour shows which way the value points and brightness shows its size. Look for the black points.</>}
+        demo={<ZetaDomainColoring />}
+        minHeight={960}
+      >
+        <Drawer title="Reaching where the series fails">
+          <p>The series adds up only when the real part of <em>s</em> is more than 1. The function it defines is smooth enough to have just one natural extension, to every <em>s</em> except 1. A symmetry found by Riemann links the value at <em>s</em> with the value at 1 − <em>s</em>, so the calm half on one side decides the wild half on the other.</p>
+          <p>The extension gives ζ(−1) = −1 / 12. That is a true statement about the extended function. It does not say that 1 + 2 + 3 + ⋯ adds up to −1 / 12: that series has no sum.</p>
+        </Drawer>
+      </Part>
 
-      {/* Demo 3: Zeta Zeros */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="Zeros on the Critical Line"
-          theme="yellow"
-          description={
-            <p className="mb-0">
-              Follow the curve along the critical line: each sign change is a zero of &zeta;.
-              Click the red dots to inspect individual zeros.
-            </p>
-          }
-        />
-        <ZetaZeroExplorer />
-        <DeepDive title="Zeros on the Critical Line" accentColor="amber">
-          <p>
-            The Hardy Z-function tracks &zeta;(1/2 + it) along the critical line. Each sign
-            change corresponds to a zero of &zeta;. Click the red dots to explore individual
-            zeros. Over 10 trillion zeros have been computed &mdash; all on the critical line,
-            as the Riemann Hypothesis, proved in November 2026, requires.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="Climbing the Critical Line"
+        intro={<>Walk straight up the line where the real part is ½. The value traces loops, and each time it passes through 0 you have found a zero.</>}
+        demo={<ZetaZeroExplorer />}
+        minHeight={780}
+      >
+        <Fact kind="Theorem" name="The Riemann hypothesis, proved in November 2026">
+          Every zero of ζ(<em>s</em>) with real part between 0 and 1 has real part exactly ½.
+        </Fact>
+        <Prose>
+          Riemann thought it very likely in 1859 and set it aside. The Riemann Hypothesis module tells how it was settled, what has been checked and what it gives for the primes.
+        </Prose>
+      </Part>
 
-      {/* Demo 4: Explicit Formula */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="The Explicit Formula"
-          theme="yellow"
-          description={
-            <p className="mb-0">
-              Slide the zero count from 0 to 30 and watch the smooth Li(x) curve grow the jumps
-              and wiggles of &pi;(x).
-            </p>
-          }
-        />
-        <ExplicitFormulaDemo />
-        <DeepDive title="The Explicit Formula" accentColor="amber">
-          <p>
-            The deepest result in analytic number theory: each zeta zero contributes an
-            oscillatory correction to the prime counting function &pi;(x). Slide the zero
-            count from 0 to 30 and watch the smooth Li(x) curve develop the jumps and
-            wiggles of &pi;(x). <em>The zeros of zeta literally control where primes appear.</em>
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="Primes from Zeros"
+        intro={<>Give each zero its own wave and add them up. With a handful you see ripples. With hundreds, spikes stand exactly on the primes and their powers.</>}
+        demo={<ExplicitFormulaDemo />}
+        minHeight={780}
+      />
 
-      {/* Key takeaways */}
-      <SummaryCard title="Key Takeaways" theme="green">
-        <ul className="space-y-1 list-disc list-inside">
-          <li>Domain coloring reveals the analytic structure of &zeta;(s)</li>
-          <li>The Euler product connects &zeta; directly to prime numbers</li>
-          <li>Non-trivial zeros lie on the critical line (Riemann Hypothesis)</li>
-          <li>The explicit formula reconstructs &pi;(x) from zeta zeros</li>
-        </ul>
-      </SummaryCard>
+      <Closing
+        points={[
+          'The zeta function is a sum over all whole numbers and also a product over all primes.',
+          'It extends to every complex number except 1.',
+          'Its zeros between real parts 0 and 1 all lie on the critical line.',
+          'Each zero is a wave, and together the waves point to the primes.',
+        ]}
+      >
+        <LessonLink slug="prime-distribution">The Distribution of Primes</LessonLink> for the counts these waves correct, <ModuleLink href="/riemann-hypothesis">The Riemann Hypothesis</ModuleLink> for the full story, <ModuleLink href="/complex-analysis/analytic-continuation">Analytic Continuation</ModuleLink> for how a function can be extended, and <ModuleLink href="/random-matrix/riemannium">Random Matrices</ModuleLink> for the spacing of the zeros.
+      </Closing>
     </NumberTheoryPageLayout>
   );
 }
