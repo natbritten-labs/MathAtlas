@@ -1,126 +1,90 @@
-import type { Metadata } from 'next';
-import { GraphTheoryPageLayout } from '@/components/GraphTheory/GraphTheoryPageLayout';
+import React from 'react';
+import { PageHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
-import { TreePropertiesExplorer } from '@/components/GraphTheory/TreePropertiesExplorer';
-import { SpanningTreeFinder } from '@/components/GraphTheory/SpanningTreeFinder';
-import { TreeTraversalDemo } from '@/components/GraphTheory/TreeTraversalDemo';
-import { BinaryTreeExplorer } from '@/components/GraphTheory/BinaryTreeExplorer';
-
-export const metadata: Metadata = {
-  title: 'Trees & Forests | Graph Theory',
-  description:
-    'Explore trees and forests through interactive demos: tree properties, spanning trees, BFS/DFS traversals, and binary trees.',
-};
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Theorem, TheoremProof } from '@/components/ProofTechniques/shared/Proof';
+import { GraphTheoryPageLayout } from '@/components/GraphTheory/GraphTheoryPageLayout';
+import { DemoSection, LessonLink, Prose } from '@/components/GraphTheory/shared/DemoSection';
+import { PruferCode } from '@/components/GraphTheory/Trees/PruferCode';
+import { SpanningTreeFinder } from '@/components/GraphTheory/Trees/SpanningTreeFinder';
+import { KirchhoffCount } from '@/components/GraphTheory/Trees/KirchhoffCount';
 
 export default function TreesPage() {
   return (
     <GraphTheoryPageLayout slug="trees">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Acyclic Connected Graphs
-        </h2>
-        <p className="text-foreground/80">
-          A tree connects every vertex with no cycles and not one spare edge. Build one, grow the
-          cheapest one, and watch searches sweep through it.
+      <PageHeader title="Trees" theme="teal">
+        <p>
+          A <strong>tree</strong> is a graph that hangs together with nothing to spare. Take away any edge and it falls in two. Add one and it gains a loop. Family trees, river systems and the folders on a disk have this shape, and so does every maze with exactly one way through.
         </p>
-      </section>
+      </PageHeader>
 
-      {/* Demo 1: Tree Properties */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Tree Properties Explorer
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Click two vertices to toggle an edge and watch the three tree conditions update. Make all
-          three true at once, then add one more edge and see what breaks.
-        </p>
-        <TreePropertiesExplorer />
-        <DeepDive title="Tree Properties Explorer" accentColor="teal">
+      <DemoSection title="A Tree Is a List of Numbers" try="Tap the numbers under the tree, or drag from one vertex to another to move a branch." demo={<PruferCode />} minHeight={900}>
+        <Prose>
+          How many trees are there on ten numbered vertices? Arthur Cayley gave the answer in 1889: a hundred million, exactly 10<sup>8</sup>. Heinz Prüfer found the neatest reason in 1918. He gave every tree a code, a list of n − 2 numbers, in such a way that every list is the code of exactly one tree.
+        </Prose>
+        <TheoremProof kind="Theorem" name="Cayley’s formula" statement={<>There are n<sup>n−2</sup> trees on n numbered vertices.</>}>
           <p>
-            A <strong>tree</strong> is a connected graph with no cycles -- there is exactly one path
-            between any two vertices. Trees appear everywhere in computer science: file systems,
-            HTML documents, decision trees, and search indices.
+            To write the code, take off the leaf with the smallest number, write down its neighbour, and repeat until two vertices are left. A vertex is written down each time it loses a neighbour before its own turn comes, so it appears one time fewer than it has edges. In particular, the leaves are the vertices that do not
+            appear.
           </p>
           <p>
-            A tree with n vertices always has exactly n - 1 edges. Any two of the three properties
-            -- connected, acyclic, |E| = |V| - 1 -- imply the third. Adding any edge to a tree
-            creates exactly one cycle; removing any edge disconnects it.
+            That is enough to run the process backwards. Given a list, the smallest number missing from it must have been the first leaf, and the first entry says what it was joined to. Cross both off and look again at what remains: the next leaf is the smallest number not yet used that is missing from the rest of the list. Each step is
+            forced, and any list can be decoded this way. So trees and lists match one to one, and there are n choices for each of the n − 2 places.
           </p>
-        </DeepDive>
-      </section>
+        </TheoremProof>
+      </DemoSection>
 
-      {/* Demo 2: Spanning Tree */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Spanning Tree Finder
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Press Run Prim&apos;s Algorithm and watch the tree grow one edge at a time, always taking
-          the cheapest edge that reaches a new vertex.
-        </p>
-        <SpanningTreeFinder />
-        <DeepDive title="Spanning Tree Finder" accentColor="teal">
+      <DemoSection title="A Fair Maze" try="Watch the maze grow, then drag the white dot through it. Compare the three ways of growing one." demo={<SpanningTreeFinder />} minHeight={1000}>
+        <Prose>
+          Start with a grid of cells and open walls until every cell can be reached from every other by exactly one path. The openings then form a <strong>spanning tree</strong> of the grid. Most ways of choosing them at random have a taste of their own, for long corridors or for short stubs. It is not obvious how to be fair to all mazes when
+          there are more of them than atoms in the universe.
+        </Prose>
+        <Prose>
+          David Wilson found a beautiful way in 1996. Send out a blind walker from any cell, erase each loop as soon as it is made, and add the path when it hits the maze. He proved that every spanning tree comes out with exactly the same chance, no matter in which order the cells are taken.
+        </Prose>
+        <DeepDive title="Why erasing loops is fair" accentColor="teal">
           <p>
-            A spanning tree connects all vertices with exactly |V| - 1 edges. Prim&apos;s greedy
-            strategy -- always pick the minimum-weight crossing edge -- is guaranteed to produce an
-            optimal spanning tree. This is a cornerstone algorithm in network design.
+            Imagine a tall stack of cards on every cell except the one the maze starts from, each card holding an arrow to a random neighbour. The top cards always show one arrow for every cell. If those arrows make no loop, they form a tree. If they do make a loop, remove the cards of that loop, which uncovers the ones below. It can be
+            shown that the order in which you remove loops does not matter: the same cards go in the end, and the same tree is left.
+          </p>
+          <p>
+            The chance of ending with a particular tree T after removing a particular pile of loops is the chance of the cards in the pile times the chance of the cards in T. The pile can be any that is possible, whatever T is. And since each cell’s card is drawn evenly from its neighbours, every T, with one card for every cell but the root,
+            has the same chance. A walker who erases loops is just one way of turning over the cards.
           </p>
         </DeepDive>
-      </section>
+      </DemoSection>
 
-      {/* Demo 3: Tree Traversals */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Tree Traversal Visualizer
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick BFS or DFS and run the animation. Watch the queue or stack fill and empty, and
-          compare the two visit orders.
-        </p>
-        <TreeTraversalDemo />
-        <DeepDive title="Tree Traversal Visualizer" accentColor="teal">
+      <DemoSection title="Counting Trees With One Determinant" try="Tap a small tree, then an edge of the graph. Change the edges and compare the two counts." demo={<KirchhoffCount />} minHeight={1040}>
+        <Prose>
+          A graph can have a vast number of spanning trees, far too many to list. Gustav Kirchhoff, working on electric circuits in 1847, found relations that let you count them without listing one. Put the degrees on the diagonal of a table and −1 for every edge. This is the <strong>Laplacian</strong> of the graph.
+        </Prose>
+        <Theorem name="the matrix tree theorem, after Kirchhoff 1847">Cross out any one row of the Laplacian and the matching column. The determinant of what is left is the number of spanning trees.</Theorem>
+        <DeepDive title="Why a determinant counts trees" accentColor="teal">
           <p>
-            BFS (Breadth-First Search) visits nodes level by level using a queue, while DFS
-            (Depth-First Search) goes deep before backtracking using a stack. BFS finds shortest
-            paths in unweighted graphs, while DFS is better for exploring all paths or detecting
-            cycles. Both visit every node exactly once in O(V + E) time.
+            Give every edge a direction and write a table B with a row for each vertex and a column for each edge: +1 where the edge ends, −1 where it starts, 0 elsewhere. Multiply B by its own transpose. On the diagonal you get degrees, off it you get −1 for each edge, so L = BB<sup>T</sup>. Crossing out a row and column of L is the same
+            as crossing out one row of B.
+          </p>
+          <p>
+            The formula of Cauchy and Binet expands the determinant of such a product as a sum over all ways to choose n − 1 columns, which means n − 1 edges, of the square of a small determinant. If the chosen edges contain a loop, their columns cancel round it and the determinant is 0. If they do not, they form a spanning tree. Then you can peel off
+            leaves one at a time, each leaving a single ±1 in its row, and the determinant is ±1, with square 1. So the sum counts the spanning trees.
           </p>
         </DeepDive>
-      </section>
+        <Prose>
+          For the complete graph on n vertices the determinant is n<sup>n−2</sup>, Cayley’s number again. If instead each edge has a cost and you want the cheapest tree, a greedy choice is best, as shown in <ModuleLink href="/algorithms/minimum-spanning-trees">Minimum Spanning Trees</ModuleLink>.
+        </Prose>
+      </DemoSection>
 
-      {/* Demo 4: Binary Trees */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Binary Tree Explorer
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Click a node to select it, then use Add Left, Add Right, or Remove. Watch the height
-          change and whether the tree stays full.
-        </p>
-        <BinaryTreeExplorer />
-        <DeepDive title="Binary Tree Explorer" accentColor="teal">
-          <p>
-            A binary tree is a tree where each node has at most two children: a left child and a
-            right child. A full binary tree has every node with 0 or 2 children. The height
-            determines the worst-case search time, making balanced binary trees fundamental to
-            efficient data structures like BSTs and heaps.
-          </p>
-        </DeepDive>
-      </section>
-
-      {/* Summary */}
-      <section className="bg-gradient-to-r from-teal-50 to-cyan-50 dark:from-teal-900/20 dark:to-cyan-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>Connected, acyclic, n - 1 edges: any two imply the third.</li>
-          <li>Prim&apos;s algorithm builds a minimum spanning tree greedily.</li>
-          <li>BFS goes level by level with a queue; DFS goes deep with a stack.</li>
-          <li>A binary tree&apos;s height sets its worst-case search time.</li>
+      <SummaryCard title="Key Takeaways" theme="teal">
+        <ul className="space-y-2 text-sm">
+          <li>A tree on n vertices has n − 1 edges, and exactly one path between any two vertices.</li>
+          <li>Trees on n numbered vertices match lists of n − 2 numbers, so there are n<sup>n−2</sup> of them.</li>
+          <li>A random walk with its loops erased picks a spanning tree fairly.</li>
+          <li>One determinant counts all the spanning trees of a graph.</li>
         </ul>
-      </section>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also: <LessonLink slug="spectral">The Spectrum of a Graph</LessonLink> for resistance and the Laplacian, <ModuleLink href="/data-structures/binary-search-trees">Binary Search Trees</ModuleLink> for trees that keep things in order, and <ModuleLink href="/combinatorics">Combinatorics</ModuleLink> for more ways to count.
+        </p>
+      </SummaryCard>
     </GraphTheoryPageLayout>
   );
 }
