@@ -1,0 +1,11 @@
+Some numbers can be pinned down by an equation. The square root of two is the positive number whose square is two. The golden ratio is a number whose square is one more than itself. Whenever a polynomial with whole number coefficients has your number as a root, the number is called algebraic. If no such polynomial exists, it is called transcendental.
+
+How could you tell which kind you have? In the first demo you dive towards a number through windows that keep getting ten times narrower. The blue dots are algebraic numbers. If your target is algebraic, then at some depth a dot settles exactly on it and stays there. Try the square root of two plus the square root of three, and allow degree four. Then try e. There are always blue dots nearby, but none in the middle, and their polynomials get more and more complicated as you go down.
+
+Diving can show that a number is algebraic. It can never show that a number is transcendental, because there is always further to go. For that you need a proof.
+
+The second demo shows that transcendental numbers must exist. The algebraic numbers can be put in a list. Read down the diagonal, change every digit, and you get a number that differs from every entry somewhere. So it is not on the list, and it is not algebraic. Georg Cantor thought of this in the nineteenth century.
+
+In the third demo you add two algebraic numbers. The trick is to bring along the partners of each number, meaning the other roots of its polynomial. All the possible sums together are the roots of one new polynomial, and its coefficients are whole numbers again. So sums and products of algebraic numbers are algebraic.
+
+That small fact has a nice consequence. Of the two numbers e plus pi and e times pi, at least one must be transcendental. But this argument doesn't tell you which.

@@ -2740,6 +2740,20 @@ export function GoldbachIcon({ className = '', size = 32 }: IconProps) {
   );
 }
 
+/** Schanuel's conjecture: the curve of the exponential function threading between the stars of the algebraic points, meeting one */
+export function SchanuelIcon({ className = '', size = 32 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <path d="M 3 24 H 29 M 10 29 V 3" className="stroke-slate-400" strokeWidth="1.1" strokeLinecap="round" opacity="0.6" />
+      {[[5, 8], [15, 11], [21, 19], [26, 25.5], [15, 27.5], [5, 15], [27, 12]].map(([x, y]) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r="1.4" className="fill-sky-400" opacity="0.85" />
+      ))}
+      <path d="M 3 21.6 C 12 19.5 18 14.5 22.5 3.5" className="stroke-violet-500" strokeWidth="2.4" strokeLinecap="round" />
+      <circle cx="10" cy="18.9" r="2.9" className="fill-amber-400" />
+    </svg>
+  );
+}
+
 /** Diophantine approximation: Ford circles on the number line, with an irrational point between them */
 export function DiophantineIcon({ className = '', size = 32 }: IconProps) {
   return (
@@ -3237,6 +3251,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'coloring-the-plane': ColoringPlaneIcon,
   'diophantine-approximation': DiophantineIcon,
   'skolem-problem': SkolemIcon,
+  'schanuels-conjecture': SchanuelIcon,
   'knot-theory': KnotTheoryIcon,
   'kakeya-conjecture': KakeyaIcon,
   'collatz-conjecture': CollatzConjectureIcon,

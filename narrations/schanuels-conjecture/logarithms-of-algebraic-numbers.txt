@@ -1,0 +1,9 @@
+The logarithm undoes the exponential. The logarithm of two is the power you must raise e to in order to get two. It is a transcendental number, and so is the logarithm of three. But how are these logarithms related to each other?
+
+Some links are obvious. Six is two times three, so the logarithm of six is the logarithm of two plus the logarithm of three. In the first demo you can type in your own fractions. The page breaks them into primes and tells you which logarithms are new and which are built from the others. For whole numbers and fractions this is all a matter of factoring.
+
+But maybe there are links with stranger coefficients. Could the square root of two, times the logarithm of two, plus some other algebraic number times the logarithm of three, come to zero? In nineteen sixty-six Alan Baker proved that this can't happen, for any number of logarithms, unless there is a link of the ordinary kind already.
+
+The second demo draws all the links that could possibly exist. The logarithms of two, three and five give you a single amber point. Every linear link is a blue line. As you allow larger coefficients the lines crowd in, but they always miss. Then switch to quadratic links. Now you see curves, and these miss as well, as far as anyone can check. But Baker's theorem doesn't cover them. Before twenty twenty-six nobody could even show that the logarithm of two times the logarithm of three is irrational.
+
+In the third demo three dials turn at different speeds. Each speed is a logarithm. If the logarithms are independent, the path of the three dials fills a whole cube. If one is the sum of the other two, the path is stuck on a sheet. And if all of them are multiples of one, it closes up into a loop. So you can see the number of independent logarithms as the dimension of a shape.

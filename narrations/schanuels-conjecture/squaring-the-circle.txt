@@ -1,0 +1,11 @@
+Draw a circle. Now, with only a ruler and a compass, draw a square that has exactly the same area. People tried this for more than two thousand years. The reason it can't be done is that pi is transcendental, and the proof goes by way of e.
+
+It uses Euler's identity. Raise e to the power pi times i, and you get minus one. Suppose that pi were a root of some whole number polynomial. Then pi times i would be a root of one too, and it would come with partners, the other roots of the same polynomial. Take one plus e to the power of each partner, and multiply them all together. One of the factors is zero, so the whole product is zero. Multiply it out, and you get a long sum of powers of e that has to come to zero exactly. Hermite's method shows that such a sum can't do that.
+
+In the first demo you can try pretenders, such as the cube root of thirty-one. The sum turns into a walk made of arrows. For the real pi it would have to return to its starting point. For a pretender it comes very close and misses.
+
+Ruler and compass can only produce algebraic lengths. So no construction squares the circle exactly. But you can come wonderfully close. In the second demo, a square built from a recipe of sixteen eighty-five is tested on circles as large as the orbit of Neptune.
+
+The third demo puts two sets of points on one circle. The amber ones are steps of exactly one radian. The blue ones have fractions for coordinates. Add more and more of both. They crowd together everywhere, and some pairs come incredibly close. But an amber point never falls on a blue one. Simple angles have complicated points, and simple points have complicated angles.
+
+Ferdinand Lindemann proved all this in eighteen eighty-two.

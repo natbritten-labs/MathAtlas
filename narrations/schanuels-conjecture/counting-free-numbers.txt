@@ -1,0 +1,9 @@
+Suppose I tell you x and y. Then you can work out their sum, their product, and the sum of their squares. Three new numbers, but only two pieces of information went in. So these three numbers can't be free of each other. There must be an equation between them, and there is. The square of the sum, minus twice the product, is the sum of the squares.
+
+The first demo makes this visible. Three quantities give you a point in space. As x and y take all their values, the points spread out. If the three quantities are linked, the points lie on a surface. If only one of them is free, they lie on a curve. And if all three are free, they fill a solid cloud. So the number of free quantities is the dimension of a shape. Mathematicians call it the transcendence degree.
+
+For actual numbers it works the same way, although there is nothing to move. Pi, pi squared and pi cubed are three numbers, but once you know pi you know the rest. Only one of them is free.
+
+There is a second, weaker way of counting. It asks only about sums with fractions as weights. By that count, pi, pi squared and pi cubed are independent, because no such sum of them is zero. In the second demo you can watch the two meters drift apart as you add numbers to a list.
+
+The third demo is about e and pi. Imagine all the points that have the same sum as e and pi. They form a line. All the points with the same product form a curve. If the sum and the product were both algebraic, the line and the curve would cross only at algebraic points. But they cross at the point e comma pi, which isn't one. So the sum and the product can't both be algebraic. Which one is transcendental? This argument doesn't say. Almost certainly it's both.

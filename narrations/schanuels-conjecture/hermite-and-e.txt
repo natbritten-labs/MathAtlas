@@ -1,0 +1,11 @@
+Here is a trick that runs through this whole subject. Suppose you have a whole number, and you can show that its size is less than one. Then it must be zero. If you can also show that it is not zero, you have a contradiction, and whatever you assumed at the start was false.
+
+The first demo uses the trick to show that e is not a fraction. Write e as one, plus one, plus a half, plus a sixth, and so on. If e were a fraction with four as its denominator, then twenty-four times e would be a whole number. But twenty-four times the first few terms is whole already, and what remains is about a fifth. So it isn't.
+
+In eighteen seventy-three Charles Hermite went much further. He showed that e is not a root of any polynomial with whole number coefficients. In the second demo you can run his proof on a polynomial of your own. Your polynomial in e gets multiplied by a carefully chosen whole number. The result splits into two pieces. One piece is a whole number, and a prime number that you control doesn't divide it, so it can't be zero. The other piece is a leftover, and it shrinks very fast as the prime gets larger. Once the leftover is below one, the two pieces cannot cancel. So your polynomial is not zero at e.
+
+Notice that the proof never uses the decimal digits of e. It only needs to know that e is less than three.
+
+Where did the idea come from? Hermite was looking for fractions built from polynomials that follow the exponential function as closely as possible. The third demo shows them. With small whole numbers they come amazingly close, and put to work at x equals one they give fractions such as one hundred ninety-three over seventy-one.
+
+Hermite was asked whether he would try the same with pi. He said that he would leave that to others.

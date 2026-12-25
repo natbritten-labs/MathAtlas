@@ -571,8 +571,8 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     posed: { year: 1966, note: 'Stephen Schanuel; published by Serge Lang in 1966' },
     settled: 2026,
     lastChange: { date: '2026-12-12', what: 'Lean proof released' },
-    lastChecked: '2026-12-24',
-    read: { moduleId: 'skolem-problem', slug: 'skolem-meets-schanuel' },
+    lastChecked: '2026-12-25',
+    read: { moduleId: 'schanuels-conjecture', slug: 'where-it-stands' },
     sources: [{ label: 'Andrew Sutherland (MIT), checks of the proof', url: 'https://math.mit.edu/~drew/schanuel/' }, OPENAI_HISTORY],
   },
   {

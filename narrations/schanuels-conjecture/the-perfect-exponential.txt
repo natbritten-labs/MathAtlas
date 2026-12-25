@@ -1,0 +1,9 @@
+Is there a number that equals its own exponential? On the ordinary number line, no. The curve of e to the x always stays above the line. But among the complex numbers there are infinitely many. The closest to zero is about nought point three one eight, plus one point three three seven times i.
+
+The first demo finds them. Every point of the plane is colored by the angle of e to the z minus z. Where all the colors meet, there's a solution. The page walks around small cells and counts how often the color wheel turns, so it can't overlook any. And every one of these solutions is transcendental. If it were algebraic, its exponential would be the same algebraic number, and Lindemann's theorem doesn't allow that.
+
+In the second demo you take any curve, and count how often it meets the exponential. The count climbs along a straight line, forever. Only one thing can stop a curve from meeting the exponential at all. It would have to ask for the value zero, and an exponential is never zero.
+
+That suggests a dream. Imagine an exponential function where everything that can happen does happen, and nothing happens without a reason. In two thousand and five Boris Zilber published one, not by a formula but by logic, adding one number at a time. The rule that prevents coincidences is Schanuel's conjecture, turned into bookkeeping. The third demo lets you do it. Each new number arrives with its exponential. A pair may bring two free numbers, or one, or none. The balance must never fall below zero.
+
+Zilber proved that there's only one such world of each large size. And they conjectured that the one of the right size is simply the complex numbers, with the exponential we've always had. Schanuel's conjecture is one half of that. The other half, that every solution which should exist really does, is still open.

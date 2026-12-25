@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { SkolemProblemPageLayout } from '@/components/SkolemProblem/SkolemProblemPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
@@ -157,7 +158,9 @@ export default function ContinuousAndOtherCousinsPage() {
           <Link href="/skolem-problem/positivity" className={LINK}>
             Positivity
           </Link>{' '}
-          for the inequality version, and{' '}
+          for the inequality version,{' '}
+          <ModuleLink href="/schanuels-conjecture/deciding-real-exponentials">Deciding Real Exponentials</ModuleLink> for more that Schanuel’s conjecture would
+          decide, and{' '}
           <Link href="/linear-algebra/markov-and-pagerank" className={LINK}>
             Markov Chains and PageRank
           </Link>{' '}
