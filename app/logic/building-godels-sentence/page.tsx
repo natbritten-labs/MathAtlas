@@ -49,14 +49,19 @@ export default function BuildingGodelsSentencePage() {
         demo={<WhereConsistencyEnters />}
         minHeight={960}
       >
+        <Drawer title="Which theories, exactly?">
+          <p>The argument works for any theory T that meets three conditions. T proves the seven axioms of Raphael Robinson’s arithmetic Q, which you can open in the second demo. A program can list the axioms of T. And T is consistent.</p>
+          <p>Q is weak. It cannot even prove that <em>x</em> + <em>y</em> = <em>y</em> + <em>x</em> for all numbers. But for each relation that a program can decide, there is a formula that Q proves in every case where the relation holds, and refutes in every case where it does not. One says that the relation is <strong>representable</strong>. “<em>p</em> codes a proof in T of the formula with code <em>s</em>” is such a relation, because checking always ends. “There is a proof of <em>s</em>” is not one.</p>
+          <p>The sign D is a shorthand. Arithmetic has only 0, S, + and ·. Written out, “D(<em>m</em>) has the property φ” says: there is a <em>y</em> that is the value of D at <em>m</em>, and <em>y</em> has the property φ. For each single number <em>m</em>, the theory proves which <em>y</em> that is. The diagonal lemma needs no more.</p>
+        </Drawer>
         <Drawer title="The first theorem, in full">
           <p>Let G say “there is no proof of G”.</p>
           <p><strong>G has no proof.</strong> If some number <em>p</em> were a proof of G, the theory could check it and would prove “there is a proof of G”. That is the denial of G. So it would prove G and its denial.</p>
           <p><strong>G has no refutation.</strong> A refutation would prove “there is a proof of G”. We have just seen that there is none. So the theory would claim that a proof exists, although it refutes this for 0, for 1, for 2 and so on. A theory that does this is called ω-inconsistent. It need not contradict itself, and so Gödel had to rule it out separately in 1931.</p>
         </Drawer>
         <Drawer title="Rosser’s improvement, and the second theorem">
-          <p>In 1936 J. Barkley Rosser changed the sentence and removed the extra assumption. Rosser’s sentence says that every proof of it is beaten by a refutation with a smaller number. Suppose there is a refutation, number <em>q</em>. A consistent theory has no proof as well, so the theory can check all numbers up to <em>q</em> and find none. It then knows that any proof would come after <em>q</em>. But that is what the sentence says, so the theory proves it, and contradicts itself.</p>
-          <p>The second theorem comes from carrying out the first argument inside the theory. The theory can prove “if I am consistent, then G has no proof”. The second half is G itself. If the theory could also prove “I am consistent”, it would prove G. It cannot, if it is consistent.</p>
+          <p>In 1936 J. Barkley Rosser changed the sentence and removed the extra assumption. Rosser’s sentence says that every proof of it is beaten by a refutation with a smaller number. Suppose there is a proof, number <em>p</em>. A consistent theory has no refutation as well, so the theory can check all numbers below <em>p</em> and find none. Then it proves that this proof is not beaten, which is the denial of the sentence. Now suppose there is a refutation, number <em>q</em>. A consistent theory has no proof as well, so the theory can check all numbers up to <em>q</em> and find none. It then knows that any proof would come after <em>q</em>. But that is what the sentence says, so the theory proves it, and contradicts itself.</p>
+          <p>The second theorem comes from carrying out the first argument inside the theory. Q is too weak for that, but Peano arithmetic is strong enough. The theory can prove “if I am consistent, then G has no proof”. The second half is G itself. If the theory could also prove “I am consistent”, it would prove G. It cannot, if it is consistent.</p>
         </Drawer>
       </Part>
 

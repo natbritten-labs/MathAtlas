@@ -58,7 +58,7 @@ export function AddingIsDecided() {
   const graph: Drawn | null = S > 9 || !m.tracks.length ? null : {
     size: S,
     names: Array.from({ length: S }, (_, i) => String(i)),
-    labels: Array.from({ length: S }, (_, i) => (i === 0 ? 'start' : '')),
+    labels: Array.from({ length: S }, () => ''),
     marks: Array.from({ length: S }, (_, i) => m.accept[i] === 1),
     arrows: m.tracks.length === 1 ? [0, 1].map((b) => ({ name: String(b), pairs: Array.from({ length: S }, (_, i) => [i, m.next[i * w + b]] as const) })) : [{ name: 'any', pairs: Array.from({ length: S }, (_, i) => [...new Set(Array.from({ length: w }, (_x, a) => m.next[i * w + a]))].map((j) => [i, j] as const)).flat() }],
   };
@@ -122,7 +122,7 @@ export function AddingIsDecided() {
         {free.length > 0 && (
           <Panels>
             <div>
-              <Caption>The machine that knows the answer. It reads the number in binary, last digit first.</Caption>
+              <Caption>The machine that knows the answer. It reads the number in binary, last digit first, and starts in state 0. A tick marks the states that say yes.</Caption>
               {graph ? <WorldGraph world={graph} picked={run.states[run.states.length - 1]} height={270} label="The machine" /> : <p className="mt-2 rounded-lg p-3 text-sm" style={{ background: INK.panel }}>{m.tracks.length ? `It has ${S} states, too many to draw here.` : 'It has one state and nothing to read.'}</p>}
               {graph && m.tracks.length === 1 && <Key items={[[INK.yes, 'solid arrow: reads 0'], [INK.pink, 'dashed arrow: reads 1']]} />}
             </div>

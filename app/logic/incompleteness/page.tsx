@@ -31,7 +31,7 @@ export default function IncompletenessPage() {
 
       <Part
         title="A Machine That Cannot Print Every Truth"
-        intro={<>Here is the heart of the proof, with a printer in place of arithmetic. It prints sentences about what it prints. Can it print all the true ones and no false one?</>}
+        intro={<>Here is the heart of the proof, with a printer in place of arithmetic. The idea is Raymond Smullyan’s. It prints sentences about what it prints. Can it print all the true ones and no false one?</>}
         demo={<SelfReferenceMachineDemo />}
         minHeight={960}
       >
@@ -47,6 +47,7 @@ export default function IncompletenessPage() {
         <Fact name="First incompleteness theorem">
           If a theory is consistent, a program can list its axioms, and it contains enough arithmetic, then some sentence of its language is neither proved nor refuted by it.
         </Fact>
+        <Prose>Gödel’s proof of 1931 assumed slightly more than consistency. J. Barkley Rosser showed in 1936 that consistency is enough.</Prose>
         <Fact name="Second incompleteness theorem">
           If such a theory contains somewhat more arithmetic, for example all of Peano’s axioms, then it cannot prove the sentence that expresses its own consistency.
         </Fact>
@@ -65,7 +66,7 @@ export default function IncompletenessPage() {
         minHeight={940}
       >
         <Fact kind="Theorem" name="Kirby and Paris, 1982">
-          Whatever heads you cut, and however many copies grow, the hydra dies after finitely many cuts. Peano arithmetic cannot prove this.
+          Whatever heads you cut, and however many copies grow, the hydra dies after finitely many cuts. Peano arithmetic cannot prove this, not even for ways of fighting that a program could follow.
         </Fact>
         <Drawer title="Why you always win, and why the proof needs more than Peano’s axioms">
           <p>Give each hydra an infinite number, built from powers of ω. When you cut a head, one power is replaced by any finite number of smaller powers, so the total goes down. These numbers, the ordinals below ε<sub>0</sub>, have a remarkable property: no descending list of them goes on for ever.</p>

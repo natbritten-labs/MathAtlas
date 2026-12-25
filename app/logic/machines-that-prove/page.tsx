@@ -42,9 +42,9 @@ export default function MachinesThatProvePage() {
 
       <Part
         title="Seventy Years of Machine Proofs"
-        intro={<>Finding a proof, calculating cases and checking every line are three different jobs. Which one did the computer do?</>}
+        intro={<>Computers have found proofs, calculated cases and checked every line. How much of this may you believe? That depends on whom you trust.</>}
         demo={<MachineProofs />}
-        minHeight={820}
+        minHeight={1060}
       >
         <Drawer title="What do you still have to trust?">
           <p>A proof checker accepts a proof only if each step is an instance of a rule. The checker is short, and several people can write one independently. A proof may be found by a program that nobody understands. That does not matter, because the checker looks only at the result.</p>

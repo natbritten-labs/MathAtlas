@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { parse, pieces, show, type Formula, type Language, type Path } from '@/lib/logic/formula';
 import { INK, truthInk } from './palette';
 
@@ -115,9 +115,41 @@ export function Tf({ x }: { x: boolean }) {
 
 /** A row that scrolls sideways inside its own box, never the page. */
 export function Wide({ children, label }: { children: React.ReactNode; label: string }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [more, setMore] = useState({ before: false, after: false });
+  const look = useCallback(() => {
+    const el = box.current;
+    if (!el) return;
+    const before = el.scrollLeft > 4;
+    const after = el.scrollLeft + el.clientWidth < el.scrollWidth - 4;
+    setMore((m) => (m.before === before && m.after === after ? m : { before, after }));
+  }, []);
+  useEffect(() => {
+    look();
+    if (typeof ResizeObserver === 'undefined' || !box.current) return;
+    const o = new ResizeObserver(look);
+    o.observe(box.current);
+    for (const c of box.current.children) o.observe(c);
+    return () => o.disconnect();
+  }, [look]);
+  const fade = (end: boolean) => <span aria-hidden="true" className={`pointer-events-none absolute inset-y-0 w-10 ${end ? 'right-0' : 'left-0'}`} style={{ background: `linear-gradient(to ${end ? 'left' : 'right'}, ${INK.background}, transparent)` }} />;
+  const nudge = (d: number) => box.current?.scrollBy({ left: d * box.current.clientWidth * 0.7, behavior: reduced() ? 'auto' : 'smooth' });
   return (
-    <div className="max-w-full overflow-x-auto pb-1" tabIndex={0} role="region" aria-label={label}>
-      {children}
+    <div className="max-w-full">
+      <div className="relative">
+        <div ref={box} onScroll={look} className="max-w-full overflow-x-auto pb-1" tabIndex={0} role="region" aria-label={label}>
+          {children}
+        </div>
+        {more.before && fade(false)}
+        {more.after && fade(true)}
+      </div>
+      {(more.before || more.after) && (
+        <div className="mt-1 flex items-center justify-center gap-3 text-xs" style={{ color: INK.dim }}>
+          <button type="button" aria-label="Scroll back" disabled={!more.before} onClick={() => nudge(-1)} className="min-h-9 min-w-9 rounded border border-white/30 text-base text-white disabled:opacity-30">←</button>
+          Wider than the screen: swipe sideways
+          <button type="button" aria-label="Scroll on" disabled={!more.after} onClick={() => nudge(1)} className="min-h-9 min-w-9 rounded border border-white/30 text-base text-white disabled:opacity-30">→</button>
+        </div>
+      )}
     </div>
   );
 }

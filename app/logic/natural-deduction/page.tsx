@@ -9,7 +9,7 @@ import { StagesOfKnowledge } from '@/components/Logic/Deduction/StagesOfKnowledg
 
 export const metadata: Metadata = {
   title: 'What a Proof Is: A Proof Assistant You Can Use | Mathematical Logic | MathAtlas',
-  description: 'Build natural deduction proofs by dragging facts onto goals, break a proof and see where the checker stops, and find out why “p or not p” needs a special rule.',
+  description: 'Build natural deduction proofs by dragging facts and rules onto goals, break a proof and see where the checker stops, and find out why “p or not p” needs a special rule.',
 };
 
 export default function NaturalDeductionPage() {
@@ -21,7 +21,7 @@ export default function NaturalDeductionPage() {
 
       <Part
         title="Your Own Proof Assistant"
-        intro={<>Drag a fact onto the goal, or onto another fact, and see what they give together. Stuck? Ask the prover for one step.</>}
+        intro={<>It rains. If it rains, the roads are full. If the roads are full, the bus is late. Prove that the bus is late: drag one fact onto another, and see what they give together.</>}
         demo={<ProofTreeBuilderDemo />}
         minHeight={1000}
       >
