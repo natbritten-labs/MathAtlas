@@ -101,7 +101,8 @@ export function GraphBoard({ graph, at, node, edge, under, over, directed = fals
       const looks = Array.from({ length: Math.min(graph.n, at.length) }, (_, v) => ({ r: 11, fill: INK.node, ...node?.(v) }));
       graph.edges.forEach(([a, b], k) => {
         if (!at[a] || !at[b]) return;
-        const look = { colour: INK.edge, width: 2, ...edge?.(k) };
+        const given = edge?.(k) ?? {};
+        const look = { ...given, colour: given.colour ?? INK.edge, width: given.width ?? 2 };
         const [ax, ay, bx, by] = [f.x(at[a][0]), f.y(at[a][1]), f.x(at[b][0]), f.y(at[b][1])];
         const long = Math.hypot(bx - ax, by - ay) || 1;
         const [ux, uy] = [(bx - ax) / long, (by - ay) / long];
@@ -226,11 +227,12 @@ export function GraphBoard({ graph, at, node, edge, under, over, directed = fals
     });
     return best;
   };
-  const drag = useSinglePointerDrag<{ v: number; x: number; y: number; moved: boolean }>({
+  const drag = useSinglePointerDrag<{ v: number; x: number; y: number; moved: boolean; home?: Pt }>({
     onStart: (e) => {
       const [x, y] = cssPoint(e);
       setKeys(false);
-      return { v: vertexAt(e.currentTarget, x, y), x, y, moved: false };
+      const v = vertexAt(e.currentTarget, x, y);
+      return { v, x, y, moved: false, home: at[v] };
     },
     onMove: (e, s) => {
       const [x, y] = cssPoint(e);
@@ -259,7 +261,11 @@ export function GraphBoard({ graph, at, node, edge, under, over, directed = fals
       if (k >= 0) onEdge!(k);
       else onGround?.(inside(el, s.x, s.y));
     },
-    onCancel: () => setThread(null),
+    onCancel: (s) => {
+      setThread(null);
+      // A second finger began a pinch: the vertex goes back to where it was.
+      if (s.moved && s.home && !onLink) onMove?.(s.v, s.home);
+    },
   });
   const tap = (v: number) => {
     setCursor(v);
@@ -308,7 +314,9 @@ export function GraphBoard({ graph, at, node, edge, under, over, directed = fals
   };
 
   const active = onMove || onVertex || onEdge || onGround || onLink;
+  const said = keys && at[v0] ? `Vertex ${node?.(v0).label ?? v0 + 1}${node?.(v0).note ? `, ${node(v0).note}` : ''}${side >= 0 && graph.edges[side] ? `, edge to ${node?.(graph.edges[side].find((w) => w !== v0)!).label ?? graph.edges[side].find((w) => w !== v0)! + 1}` : ''}${picked >= 0 ? ', first end chosen' : ''}` : '';
   return (
+    <>
     <canvas
       ref={ref}
       {...(active ? { ...drag, tabIndex: 0, 'data-keyboard-scope': true, onKeyDown, onFocus: (e: React.FocusEvent<HTMLCanvasElement>) => setKeys(e.currentTarget.matches?.(':focus-visible') ?? false), onBlur: () => setKeys(false) } : {})}
@@ -324,5 +332,7 @@ export function GraphBoard({ graph, at, node, edge, under, over, directed = fals
       className={cn('block h-[340px] w-full outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/70 sm:h-[440px]', className)}
       style={{ background: INK.background, touchAction: active ? 'pinch-zoom' : undefined }}
     />
+    {active && <span className="sr-only" aria-live="polite">{said}</span>}
+    </>
   );
 }

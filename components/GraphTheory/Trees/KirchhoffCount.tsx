@@ -126,11 +126,11 @@ export function KirchhoffCount() {
           <DemoStat value={must >= 0 && all && trees.length ? percent(shown.length / trees.length, 1) : '—'} label="of the trees use the rose edge" />
         </div>
         <DemoCallout>
-          {total === 0n
+          {total === BigInt(0)
             ? 'The graph is in pieces, so no tree can span it, and the determinant is 0.'
             : `The table has the degrees on its diagonal and −1 wherever two vertices are joined. Cross out a row and its column, take the determinant, and out comes the number of spanning trees. Tap another vertex to cross out its row instead: the answer is still ${big(total)}.`}
-          {must >= 0 && all && total !== 0n && ` ${several(shown.length, 'tree uses', 'trees use')} the edge ${graph.edges[must].map(letter).join('')}. If every edge were a wire of one ohm, ${percent(shown.length / trees.length, 1)} of an ohm would also be the resistance between its ends.`}
-          {must < 0 && total !== 0n && ' Tap an edge to keep only the trees that use it.'}
+          {must >= 0 && all && total !== BigInt(0) && ` ${several(shown.length, 'tree uses', 'trees use')} the edge ${graph.edges[must].map(letter).join('')}. If every edge were a wire of one ohm, ${percent(shown.length / trees.length, 1)} of an ohm would also be the resistance between its ends.`}
+          {must < 0 && total !== BigInt(0) && ' Tap an edge to keep only the trees that use it.'}
         </DemoCallout>
       </DemoControls>
     </DemoFrame>

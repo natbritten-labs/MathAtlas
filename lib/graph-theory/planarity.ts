@@ -238,6 +238,25 @@ export function flatDrawing(g: Graph): Pt[] | null {
   return spread(g, good.slice(0, g.n));
 }
 
+/**
+ * The same drawing turned inside out, so that a chosen face goes round the outside. Null when that face
+ * meets a vertex twice, or when the edges would not all come out straight.
+ */
+export function faceOutside(g: Graph, walks: readonly (readonly number[])[], chosen: number): Pt[] | null {
+  const outer = walks[chosen];
+  if (outer.length < 3 || new Set(outer).size < outer.length) return null;
+  const pairs: number[][] = g.edges.map((e) => [...e]);
+  let n = g.n;
+  walks.forEach((f, i) => {
+    if (i === chosen) return;
+    for (const v of f) pairs.push([v, n]);
+    n++;
+  });
+  const pins = outer.map((_, i): Pt => [0.92 * Math.sin((2 * Math.PI * i) / outer.length), -0.92 * Math.cos((2 * Math.PI * i) / outer.length)]);
+  const at = springDrawing(makeGraph(n, pairs), outer, pins).slice(0, g.n);
+  return crossings(g, at).length ? null : spread(g, at);
+}
+
 const fromSegment = (p: Pt, a: Pt, b: Pt) => {
   const [dx, dy] = [b[0] - a[0], b[1] - a[1]];
   const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1)));
@@ -394,7 +413,7 @@ export function randomPlanar(n: number, edges: number, rand: () => number): Grap
  * edge. Works on a triangulation; other planar graphs get extra coins in their faces first. The outer three
  * coins have size one, and Thurston's iteration adjusts every other radius until the coins round it close up.
  */
-export function coins(g: Graph): { at: Pt[]; r: number[]; extra: number } | null {
+export function coins(g: Graph): { at: Pt[]; r: number[]; extra: number; outer: number[] } | null {
   if (g.n < 3) return null;
   const sturdy = sturdyFaces(g);
   if (!sturdy) return null;
@@ -477,5 +496,5 @@ export function coins(g: Graph): { at: Pt[]; r: number[]; extra: number } | null
     }
   }
   if (at.some((p) => !p)) return null;
-  return { at: at as Pt[], r, extra: n - shown };
+  return { at: at as Pt[], r, extra: n - shown, outer: triangles[outside] };
 }

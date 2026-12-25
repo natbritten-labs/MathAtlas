@@ -127,7 +127,7 @@ export function DijkstraShortestPath() {
       <DemoControls>
         <div className="flex flex-wrap gap-2">
           {(Object.keys(TRIPS) as Trip[]).map((k) => (
-            <ActionButton key={k} onClick={() => (setEnds([near(city, ...TRIPS[k][1]), near(city, ...TRIPS[k][2])]), start())}>{TRIPS[k][0]}</ActionButton>
+            <ActionButton key={k} onClick={() => (setEnds([near(city, TRIPS[k][1][0], TRIPS[k][1][1]), near(city, TRIPS[k][2][0], TRIPS[k][2][1])]), start())}>{TRIPS[k][0]}</ActionButton>
           ))}
           <OptionGroup aria-label="A tap on the map moves" value={first ? 'a' : 'b'} onValueChange={(v) => setFirst(v === 'a')} options={[{ value: 'b', label: 'Tap moves B' }, { value: 'a', label: 'Tap moves A' }]} />
         </div>
