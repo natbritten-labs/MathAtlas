@@ -122,7 +122,7 @@ export function TensorGame() {
         <DemoCallout>
           {left === 0
             ? moves.length <= 7
-              ? `Zero in ${moves.length} moves: a correct scheme with ${moves.length} products, modulo 2. Seven is the fewest possible, as the lesson on six shows.`
+              ? `Zero in ${moves.length} moves: a correct scheme with ${moves.length} products, modulo 2. Seven is the fewest possible.`
               : `Zero in ${moves.length} moves: a correct scheme, modulo 2. Strassen’s needs only seven.`
             : empty
               ? 'Each product needs at least one entry of A, one of B and one of C.'

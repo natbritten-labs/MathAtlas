@@ -35,7 +35,7 @@ export function TauTheorem() {
             const ts = Array.from({ length: 101 }, (_, i) => 2 / 3 + (i / 100) / 3);
             return (
               <>
-                <Axes box={b} x={x} y={y} xTicks={[2 / 3, 0.75, 5 / 6, 11 / 12, 1]} yTicks={[0, Math.round(R / 2), R, Math.round(f(1))]} formatX={(t) => `${(3 * t).toFixed(2)}`} xLabel="3τ, the bound on ω" yLabel="products" />
+                <Axes box={b} x={x} y={y} xTicks={[2 / 3, 0.75, 5 / 6, 11 / 12, 1]} yTicks={[...new Set([0, Math.round(R / 2), R, Math.round(f(1))])]} formatX={(t) => `${(3 * t).toFixed(2)}`} xLabel="3τ, the bound on ω" yLabel="products" />
                 <line x1={b.left} x2={b.right} y1={y(R)} y2={y(R)} stroke={INK.c} strokeDasharray="5 3" />
                 <path d={pathThrough(ts.map((t) => [x(t), y(f(t))] as const))} fill="none" stroke={INK.product} strokeWidth={2.5} />
                 {tau > 2 / 3 && <circle cx={x(tau)} cy={y(R)} r={6} fill={INK.picked} />}

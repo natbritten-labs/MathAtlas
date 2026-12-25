@@ -40,7 +40,7 @@ export function KaratsubaTree() {
                     const x = 10 + ((i + 0.5) / row.length) * (w - 20);
                     return <circle key={i} cx={x} cy={y} r={r} fill={k === levels.length - 1 && !row[i].children.length ? INK.product : INK.add} />;
                   })}
-                  <text x={w - 10} y={y - 8} fontSize={11} textAnchor="end" fill={INK.dim}>{whole(row.length)}</text>
+                  <text x={w - 10} y={Math.max(11, y - 8)} fontSize={11} textAnchor="end" fill={INK.dim}>{whole(row.length)}</text>
                 </g>
               );
             })

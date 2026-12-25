@@ -29,7 +29,7 @@ export function CacheOrders() {
         <PixelSvg height={240} label={`Cache misses for each loop order, n = ${n}`}>
           {(w, h) => {
             const b = { left: 48, right: w - 12, top: 16, bottom: h - 30 };
-            const x = linear(0, top * 1.05, b.left, b.right);
+            const x = linear(0, top, b.left, b.right - 50);
             const row = (b.bottom - b.top) / LOOP_ORDERS.length;
             return (
               <>
@@ -47,7 +47,7 @@ export function CacheOrders() {
                         start += wPart;
                         return rect;
                       })}
-                      <text x={Math.min(start + 4, b.right - 40)} y={y0 + row / 2} fontSize={11} fill={INK.dim}>{whole(run.misses)}</text>
+                      <text x={start + 4} y={y0 + row / 2} fontSize={11} fill={INK.dim}>{whole(run.misses)}</text>
                     </g>
                   );
                 })}

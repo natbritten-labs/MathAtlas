@@ -2,9 +2,9 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, LabeledSlider } from '@/components/shared/DemoControls';
-import { Axes, Board, Caption, Key, PixelSvg, linear, pathThrough, superscript, useInView, whole } from '../shared/Kit';
+import { Axes, Board, Caption, Key, PixelSvg, linear, pathThrough, superscript, useFirstSight, whole } from '../shared/Kit';
 import { INK } from '../shared/palette';
-import type { NumberMethod, Timing } from '../shared/timing';
+import { duration, patience, tooClose, type NumberMethod, type Timing } from '../shared/timing';
 import { useTimer } from '../shared/useTimer';
 
 const METHODS: { id: NumberMethod; name: string; colour: string; limit: number }[] = [
@@ -17,42 +17,55 @@ type Results = Partial<Record<NumberMethod, Record<number, Timing>>>;
 
 /** Real timings, measured now on this device, of four ways to multiply numbers of growing length. */
 export function NumberRace() {
-  const { time, where } = useTimer();
+  const { time, cancel, where } = useTimer();
   const [top, setTop] = useState(14);
   const [results, setResults] = useState<Results>({});
   const [busy, setBusy] = useState(false);
-  const stop = useRef(false);
+  const [note, setNote] = useState('');
+  const turn = useRef(0);
 
   const run = async (upTo = top) => {
+    const mine = ++turn.current;
+    cancel();
     setBusy(true);
-    stop.current = false;
+    setNote('');
     setResults({});
-    for (let k = 6; k <= upTo && !stop.current; k++) {
+    const before: Partial<Record<NumberMethod, number>> = {};
+    const dropped: string[] = [];
+    for (let k = 6; k <= upTo; k++) {
       for (const m of METHODS) {
-        if (2 ** k > m.limit || stop.current) continue;
+        if (2 ** k > m.limit || before[m.id] === Infinity) continue;
+        if (4 * (before[m.id] ?? 0) > patience(where) / 3) {
+          before[m.id] = Infinity;
+          dropped.push(`${m.name} stopped before ${whole(2 ** k)} digits, where one product would take too long on this device.`);
+          setNote(dropped.join(' '));
+          continue;
+        }
         const t = await time({ kind: 'numbers', method: m.id, digits: 2 ** k, seed: k, budget: upTo <= 11 ? 40 : 120 });
+        if (turn.current !== mine) return;
+        if (!t) continue;
+        before[m.id] = t.ms;
         setResults((r) => ({ ...r, [m.id]: { ...r[m.id], [k]: t } }));
       }
     }
     setBusy(false);
   };
+  const stopRace = () => {
+    turn.current++;
+    cancel();
+    setBusy(false);
+    setNote('Stopped. The points are the lengths that finished.');
+  };
 
   // A short race up to 2,048 digits the first time the demo comes into view, so the chart is never empty for long.
   const box = useRef<HTMLDivElement>(null);
-  const seen = useInView(box);
-  const started = useRef(false);
-  useEffect(() => {
-    if (seen && !started.current) {
-      started.current = true;
-      void run(11);
-    }
-    // run is recreated each render; the first sighting is what matters
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [seen]);
-  useEffect(() => () => void (stop.current = true), []);
+  useFirstSight(box, () => void run(11));
+  useEffect(() => () => void turn.current++, []);
 
   const at = (m: NumberMethod, k: number) => results[m]?.[k]?.ms;
-  const last = Math.max(6, ...Object.values(results).flatMap((r) => Object.keys(r ?? {}).map(Number)));
+  // The greatest length that both the school method and the transform have finished.
+  const last = Math.max(6, ...Object.keys(results.school ?? {}).map(Number).filter((k) => results.fft?.[k]));
+  const agreed = Object.values(results).every((r) => Object.values(r ?? {}).every((t) => t.agrees));
   const school = at('school', last);
   const fft = at('fft', last);
   const done = Object.keys(results).length > 0;
@@ -94,16 +107,20 @@ export function NumberRace() {
         <LabeledSlider label="Longest numbers" value={top} min={10} max={17} displayValue={`${whole(2 ** top)} digits`} onValueChange={setTop} disabled={busy} />
         <div className="flex flex-wrap gap-2">
           <ActionButton primary onClick={() => void run()} disabled={busy}>{busy ? 'Racing…' : 'Race'}</ActionButton>
-          {busy && <ActionButton onClick={() => (stop.current = true)}>Stop</ActionButton>}
+          {busy && <ActionButton onClick={stopRace}>Stop</ActionButton>}
         </div>
-        <DemoCallout>
+        <DemoCallout tone={agreed ? undefined : 'rose'}>
           {school !== undefined && fft !== undefined
-            ? school > fft
-              ? `At ${whole(2 ** last)} digits the school method took ${school.toFixed(1)} ms and the Fourier transform ${fft.toFixed(1)} ms. The school method’s line is steeper: double the length and its time goes up about four times, the transform’s only a little over two.`
-              : `At ${whole(2 ** last)} digits the school method is still ahead here (${school.toFixed(2)} ms against ${fft.toFixed(2)} ms). Its work grows faster, so race longer numbers to see the lines cross.`
+            ? tooClose(school, fft)
+              ? `At ${whole(2 ** last)} digits the school method (${duration(school)}) and the Fourier transform (${duration(fft)}) are too close to call. Longer numbers separate them.`
+            : school > fft
+              ? `At ${whole(2 ** last)} digits the school method took ${duration(school)} and the Fourier transform ${duration(fft)}. The school method’s line is steeper: double the length and its time goes up about four times, the transform’s only a little over two.`
+              : `At ${whole(2 ** last)} digits the school method is still ahead here (${duration(school)} against ${duration(fft)}). Its work grows faster, so race longer numbers to see the lines cross.`
             : busy
               ? 'Timing… each point is the best of several runs of one multiplication.'
               : 'Press Race. Each method is timed on numbers from 64 digits up; the school method stops at 16,384 digits, where it already takes a noticeable time.'}
+          {note && ` ${note}`}
+          {done && (agreed ? ' Every answer was checked and is right.' : ' One of the answers was wrong, so do not trust these times.')}
         </DemoCallout>
         <DemoNote>
           {where === 'worker' ? 'The timing runs in a background worker, so the page stays responsive.' : 'Background workers are unavailable here, so the timing runs on the page itself and the page may pause briefly.'} The three written

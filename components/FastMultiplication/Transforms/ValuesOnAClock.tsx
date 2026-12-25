@@ -34,7 +34,7 @@ export function ValuesOnAClock() {
   cc.forEach((c, i) => (carry += BigInt(c) * BigInt(10) ** BigInt(i)));
   const exact = BigInt(x) * BigInt(y);
   const cells = (values: number[], colour: string, name: string) =>
-    values.map((v, i) => ({ text: v, colour: i === picked ? INK.picked : colour, label: `${name} at point ${i}: ${v}. Press to choose this point.` }));
+    values.map((v, i) => ({ text: <span className="text-xs">{v}</span>, colour: i === picked ? INK.picked : colour, label: `${name} at point ${i}: ${v}. Press to choose this point.` }));
 
   return (
     <DemoFrame>

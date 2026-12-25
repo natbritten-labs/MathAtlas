@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, LabeledSlider } from '@/components/shared/DemoControls';
-import { Board, Caption, Key, MatrixView, Panels, PixelSvg } from '../shared/Kit';
+import { Board, Caption, DragArea, Key, MatrixView, Panels, PixelSvg } from '../shared/Kit';
 import { INK } from '../shared/palette';
 
 type M2 = [number, number, number, number];
@@ -18,7 +18,7 @@ const snap = (v: number) => Math.max(-2, Math.min(2, Math.round(v * 4) / 4));
 function Plane({ m, colour, before, after, onColumn, label }: { m: M2 | null; colour: string; before: M2; after: M2; onColumn?: (column: 0 | 1, p: [number, number]) => void; label: string }) {
   const dragging = useRef<0 | 1 | null>(null);
   return (
-    <div style={{ touchAction: onColumn ? 'none' : undefined }}>
+    <DragArea>
     <PixelSvg
       height={(w) => Math.min(230, w)}
       label={label}
@@ -50,6 +50,7 @@ function Plane({ m, colour, before, after, onColumn, label }: { m: M2 | null; co
               onColumn(dragging.current, [snap((px - cx) / s), snap((cy - py) / s)]);
             }}
             onPointerUp={() => (dragging.current = null)}
+            onPointerCancel={() => (dragging.current = null)}
           >
             <rect x={0} y={0} width={w} height={h} fill="transparent" />
             {[-2, -1, 0, 1, 2].map((t) => (
@@ -61,7 +62,8 @@ function Plane({ m, colour, before, after, onColumn, label }: { m: M2 | null; co
             <path d={path(before)} fill="none" stroke={INK.faint} strokeWidth={2} />
             <path d={path(after)} fill={`${colour}33`} stroke={colour} strokeWidth={2} />
             {cols.map(([x, y], k) => (
-              <g key={k}>
+              <g key={k} data-grab={onColumn ? '' : undefined}>
+                <circle cx={X(x)} cy={Y(y)} r={26} fill="transparent" />
                 <line x1={X(0)} y1={Y(0)} x2={X(x)} y2={Y(y)} stroke={colour} strokeWidth={2.5} />
                 <circle cx={X(x)} cy={Y(y)} r={11} fill={colour} stroke="#0a0a1a" strokeWidth={2} style={{ cursor: 'grab' }} />
                 <text x={X(x)} y={Y(y) + 4} fontSize={11} textAnchor="middle" fill="#0a0a1a">{k + 1}</text>
@@ -71,7 +73,7 @@ function Plane({ m, colour, before, after, onColumn, label }: { m: M2 | null; co
         );
       }}
     </PixelSvg>
-    </div>
+    </DragArea>
   );
 }
 

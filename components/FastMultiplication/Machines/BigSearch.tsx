@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
-import { Axes, Board, Caption, Key, PixelSvg, count, linear, pathThrough, superscript, useInView } from '../shared/Kit';
+import { Axes, Board, Caption, Key, PixelSvg, compact, linear, pathThrough, superscript, useInView } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import type { SearchStart } from '../shared/search';
 import { useSearch } from '../shared/useSearch';
@@ -75,7 +75,7 @@ export function BigSearch() {
         </div>
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={best} label="fewest found" tone="violet" />
-          <DemoStat value={count(steps)} label="flips tried" />
+          <DemoStat value={compact(steps)} label="flips tried" />
           <DemoStat value={`${Math.floor(spent)} s`} label={where === 'worker' ? 'in a background worker' : 'on this page (no worker)'} />
         </div>
         <DemoCallout>

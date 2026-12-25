@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat } from '@/components/shared/DemoControls';
-import { Axes, Board, Caption, Key, PixelSvg, linear, pathThrough, superscript, useInView } from '../shared/Kit';
+import { Axes, Board, Caption, Key, PixelSvg, linear, pathThrough, superscript, useFirstSight } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import type { MatrixMethod, Timing } from '../shared/timing';
 import { useTimer } from '../shared/useTimer';
@@ -19,33 +19,25 @@ export function RoundingError() {
   const { time } = useTimer();
   const [results, setResults] = useState<Record<string, Record<number, Timing>>>({});
   const [busy, setBusy] = useState(false);
-  const halt = useRef(false);
+  const turn = useRef(0);
   const box = useRef<HTMLDivElement>(null);
-  const seen = useInView(box);
-  const started = useRef(false);
   const [seed, setSeed] = useState(1);
 
   const run = async (s = seed) => {
+    const mine = ++turn.current;
     setBusy(true);
-    halt.current = false;
     setResults({});
     for (const k of KS)
       for (const r of RUNS) {
-        if (halt.current) break;
         const t = await time({ kind: 'matrices', method: r.method, n: 2 ** k, stop: Math.min(r.stop, 2 ** k), seed: s + k, budget: 1, check: true });
+        if (turn.current !== mine) return;
+        if (!t) continue;
         setResults((all) => ({ ...all, [r.id]: { ...all[r.id], [k]: t } }));
       }
     setBusy(false);
   };
-  useEffect(() => {
-    if (seen && !started.current) {
-      started.current = true;
-      void run();
-    }
-    // the first sighting starts the measurement
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [seen]);
-  useEffect(() => () => void (halt.current = true), []);
+  useFirstSight(box, () => void run());
+  useEffect(() => () => void turn.current++, []);
 
   const err = (id: string, k: number) => results[id]?.[k]?.error;
   const last = KS.filter((k) => err('s2', k) !== undefined).pop();

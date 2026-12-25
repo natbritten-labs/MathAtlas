@@ -1,10 +1,36 @@
 'use client';
 
 import React from 'react';
+import { Key as BaseKey, superscript } from '@/components/Codes/shared/Kit';
 import { INK } from './palette';
 
-export { Axes, Board, Caption, Cells, Key, Panels, PixelSvg, TextField, linear, pathThrough, superscript, useLoop, useWidth } from '@/components/Codes/shared/Kit';
+export { Axes, Board, Caption, Cells, Panels, PixelSvg, TextField, linear, pathThrough, superscript, useLoop, useWidth } from '@/components/Codes/shared/Kit';
 export { useInView } from '@/components/CollatzConjecture/shared/chart';
+
+/** The shared legend, with each meaning kept in one piece so that a superscript stays beside its letter. */
+export function Key({ items }: { items: readonly (readonly [colour: string, meaning: React.ReactNode])[] }) {
+  return <BaseKey items={items.map(([colour, meaning]) => [colour, <span key="meaning">{meaning}</span>] as const)} />;
+}
+
+/**
+ * Lets a finger drag things in a drawing without losing the page scroll. A browser ignores `touch-action`
+ * on shapes inside an SVG, so a touch that starts on something marked `data-grab` holds the page still
+ * here, and a touch anywhere else scrolls as usual. With `sideways` the whole drawing follows sideways
+ * drags while up-and-down ones still scroll.
+ */
+export function DragArea({ sideways = false, children }: { sideways?: boolean; children: React.ReactNode }) {
+  const ref = React.useRef<HTMLDivElement>(null);
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const hold = (e: TouchEvent) => {
+      if (e.cancelable && e.touches.length === 1 && (e.target as Element).closest?.('[data-grab]')) e.preventDefault();
+    };
+    el.addEventListener('touchmove', hold, { passive: false });
+    return () => el.removeEventListener('touchmove', hold);
+  }, []);
+  return <div ref={ref} style={{ touchAction: sideways ? 'pan-y' : undefined }}>{children}</div>;
+}
 
 /** A matrix drawn as a grid of numbers in brackets. `tint` colours each cell; `onPick` makes cells buttons. */
 export function MatrixView({
@@ -67,13 +93,13 @@ export function count(n: number): string {
   if (!Number.isFinite(n)) return '∞';
   if (n < 1e6) return Math.round(n).toLocaleString('en-US');
   const units: [number, string][] = [[1e15, 'quadrillion'], [1e12, 'trillion'], [1e9, 'billion'], [1e6, 'million']];
-  if (n >= 1e18) return `${(n / 10 ** Math.floor(Math.log10(n))).toFixed(1)} × 10^${Math.floor(Math.log10(n))}`;
+  if (n >= 1e18) return `${(n / 10 ** Math.floor(Math.log10(n))).toFixed(1)} × 10${superscript(Math.floor(Math.log10(n)))}`;
   const [u, name] = units.find(([u]) => n >= u)!;
   return `${(n / u).toFixed(n / u < 10 ? 2 : 1)} ${name}`;
 }
 
 /** Short counts for narrow stat boxes: 2,048, then 2.8M, 1.4T. */
-export const compact = (n: number): string => (n < 1e4 ? count(n) : new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 2 }).format(n));
+export const compact = (n: number): string => (n < 1e4 || !Number.isFinite(n) ? count(n) : n >= 1e15 ? `${(n / 10 ** Math.floor(Math.log10(n))).toFixed(1)}×10${superscript(Math.floor(Math.log10(n)))}` : new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 2 }).format(n));
 
 /** A bar of a given share, for comparing counts. */
 export function Bar({ share, colour, label, value }: { share: number; colour: string; label: React.ReactNode; value: React.ReactNode }) {
@@ -102,4 +128,27 @@ export function useReducedMotion(): boolean {
     return () => q.removeEventListener?.('change', on);
   }, []);
   return reduce;
+}
+
+/** Call `begin` once, the first time the element comes on screen, so a page of timing demos never measures them all at once. */
+export function useFirstSight(ref: React.RefObject<Element | null>, begin: () => void): void {
+  const latest = React.useRef(begin);
+  React.useEffect(() => {
+    latest.current = begin;
+  });
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      latest.current();
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      latest.current();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref]);
 }

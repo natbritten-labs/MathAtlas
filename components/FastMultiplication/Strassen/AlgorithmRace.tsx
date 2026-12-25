@@ -1,12 +1,13 @@
 'use client';
 
+import Link from 'next/link';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { STRASSEN, type Scheme } from '@/lib/fast-multiplication/scheme';
 import { ORDINARY, STRASSEN_METHOD, WINOGRAD_METHOD, countWork } from '@/lib/fast-multiplication/run';
-import { Axes, Board, Caption, Key, PixelSvg, count, linear, pathThrough, superscript, useInView, useWidth, whole } from '../shared/Kit';
+import { Axes, Board, Caption, Key, PixelSvg, compact, linear, pathThrough, superscript, useFirstSight, useWidth, whole } from '../shared/Kit';
 import { INK } from '../shared/palette';
-import type { MatrixMethod, Timing } from '../shared/timing';
+import { duration, patience, tooClose, type MatrixMethod, type Timing } from '../shared/timing';
 import { useTimer } from '../shared/useTimer';
 
 const METHODS: { id: MatrixMethod; name: string; colour: string }[] = [
@@ -68,49 +69,65 @@ type Results = Partial<Record<MatrixMethod, Record<number, Timing>>>;
 
 /** The ordinary method against Strassen's, by count and by real time on this device. */
 export function AlgorithmRace() {
-  const { time, where } = useTimer();
+  const { time, cancel, where } = useTimer();
   const [depth, setDepth] = useState(3);
   const [side, setSide] = useState<'u' | 'v' | 'w'>('u');
   const [stop, setStop] = useState(32);
   const [top, setTop] = useState(9);
   const [results, setResults] = useState<Results>({});
   const [busy, setBusy] = useState(false);
-  const halt = useRef(false);
+  const [note, setNote] = useState('');
+  const turn = useRef(0);
   const box = useRef<HTMLDivElement>(null);
-  const seen = useInView(box);
-  const started = useRef(false);
 
   const run = async (upTo = top) => {
+    const mine = ++turn.current;
+    cancel();
     setBusy(true);
-    halt.current = false;
+    setNote('');
     setResults({});
-    for (let k = 6; k <= upTo && !halt.current; k++)
+    let slowest = 0;
+    for (let k = 6; k <= upTo; k++) {
+      // Doubling n makes each product up to eight times the work, and more once it outgrows the cache.
+      if (8 * slowest > patience(where)) {
+        setNote(`Stopped before n = ${whole(2 ** k)}: on this device one product that size would take about ${duration(8 * slowest)}.`);
+        break;
+      }
+      slowest = 0;
       for (const m of METHODS) {
-        if (halt.current) break;
         const t = await time({ kind: 'matrices', method: m.id, n: 2 ** k, stop, seed: k, budget: upTo <= 8 ? 40 : 150 });
+        if (turn.current !== mine) return;
+        if (!t) continue;
+        slowest = Math.max(slowest, t.ms);
         setResults((r) => ({ ...r, [m.id]: { ...r[m.id], [k]: t } }));
       }
+    }
     setBusy(false);
   };
-  useEffect(() => {
-    if (seen && !started.current) {
-      started.current = true;
-      void run(8);
-    }
-    // the first sighting starts a short race
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [seen]);
-  useEffect(() => () => void (halt.current = true), []);
+  const stopRace = () => {
+    turn.current++;
+    cancel();
+    setBusy(false);
+    setNote('Stopped. The points are the sizes that finished.');
+  };
+  useFirstSight(box, () => void run(8));
+  useEffect(() => () => void turn.current++, []);
 
   const n = 2 ** top;
   const work = (m: typeof ORDINARY, upTo: number) => countWork(m.side, m.products, m.additions, n, m.scheme ? upTo : n);
   const plain = work(ORDINARY, n);
   const strassen = work(STRASSEN_METHOD, stop);
   const winograd = work(WINOGRAD_METHOD, stop);
-  const ks = Object.keys(results.ordinary ?? {}).map(Number);
-  const last = ks.length ? Math.max(...ks) : 0;
-  const ms = (m: MatrixMethod) => results[m]?.[last]?.ms;
-  const speedup = last && ms('ordinary') && ms('strassen') ? ms('ordinary')! / ms('strassen')! : null;
+  // The largest size that every method has finished.
+  const last = Math.max(0, ...Object.keys(results.ordinary ?? {}).map(Number).filter((k) => METHODS.every((m) => results[m.id]?.[k])));
+  const ms = (m: MatrixMethod) => results[m]?.[last]?.ms ?? 0;
+  const [tOrdinary, tStrassen] = [ms('ordinary'), ms('strassen')];
+  const saved = (k: number) => {
+    const [p, s] = [countWork(ORDINARY.side, ORDINARY.products, ORDINARY.additions, 2 ** k, 2 ** k), countWork(STRASSEN_METHOD.side, STRASSEN_METHOD.products, STRASSEN_METHOD.additions, 2 ** k, stop)];
+    return Math.round(100 * (1 - (s.mul + s.add) / (p.mul + p.add)));
+  };
+  const timings = METHODS.flatMap((m) => Object.values(results[m.id] ?? {}));
+  const agreed = timings.every((t) => t.agrees);
 
   return (
     <DemoFrame>
@@ -125,12 +142,12 @@ export function AlgorithmRace() {
           {(w, h) => {
             const b = { left: 52, right: w - 12, top: 26, bottom: h - 34 };
             const x = linear(6, 10, b.left, b.right);
-            const y = linear(-1, 4, b.bottom, b.top);
+            const y = linear(-2, 4, b.bottom, b.top);
             return (
               <>
-                <Axes box={b} x={x} y={y} xTicks={[6, 7, 8, 9, 10]} yTicks={[-1, 0, 1, 2, 3, 4]} formatX={(k) => String(2 ** k)} formatY={(v) => (v === 0 ? '1 ms' : `10${superscript(v)}`)} xLabel="n" yLabel="milliseconds" />
+                <Axes box={b} x={x} y={y} xTicks={[6, 7, 8, 9, 10]} yTicks={[-2, -1, 0, 1, 2, 3, 4]} formatX={(k) => String(2 ** k)} formatY={(v) => (v === 0 ? '1 ms' : `10${superscript(v)}`)} xLabel="n" yLabel="milliseconds" />
                 {METHODS.map((m) => {
-                  const pts = Object.entries(results[m.id] ?? {}).map(([k, t]) => [x(+k), y(Math.log10(Math.max(0.1, t.ms)))] as const);
+                  const pts = Object.entries(results[m.id] ?? {}).map(([k, t]) => [x(+k), y(Math.log10(Math.max(0.01, t.ms)))] as const);
                   return (
                     <g key={m.id}>
                       <path d={pathThrough(pts)} fill="none" stroke={m.colour} strokeWidth={2} />
@@ -158,23 +175,27 @@ export function AlgorithmRace() {
         </div>
         <div className="flex flex-wrap gap-2">
           <ActionButton primary onClick={() => void run()} disabled={busy}>{busy ? 'Racing…' : 'Race'}</ActionButton>
-          {busy && <ActionButton onClick={() => (halt.current = true)}>Stop</ActionButton>}
+          {busy && <ActionButton onClick={stopRace}>Stop</ActionButton>}
         </div>
         <div className="grid grid-cols-3 gap-3">
-          <DemoStat value={count(plain.mul + plain.add)} label={`operations, ordinary, n = ${whole(n)}`} />
-          <DemoStat value={count(strassen.mul + strassen.add)} label="operations, Strassen" tone="violet" />
-          <DemoStat value={count(winograd.mul + winograd.add)} label="operations, Winograd" tone="cyan" />
+          <DemoStat value={compact(plain.mul + plain.add)} label={`operations, ordinary, n = ${whole(n)}`} />
+          <DemoStat value={compact(strassen.mul + strassen.add)} label="operations, Strassen" tone="violet" />
+          <DemoStat value={compact(winograd.mul + winograd.add)} label="operations, Winograd" tone="cyan" />
         </div>
-        <DemoCallout>
-          {speedup === null
+        <DemoCallout tone={agreed ? undefined : 'rose'}>
+          {!last
             ? busy ? 'Timing… each point is the best of several runs.' : 'Press Race to time the three methods.'
-            : speedup > 1
-              ? `At n = ${whole(2 ** last)}, Strassen took ${ms('strassen')!.toFixed(1)} ms against ${ms('ordinary')!.toFixed(1)} ms: ${speedup.toFixed(2)} times faster here. By count it does ${(100 * (1 - (strassen.mul + strassen.add) / (plain.mul + plain.add))).toFixed(0)}% fewer operations at n = ${whole(n)}.`
-              : `At n = ${whole(2 ** last)} the ordinary method was still faster here (${ms('ordinary')!.toFixed(1)} ms against ${ms('strassen')!.toFixed(1)} ms). Strassen’s extra additions and memory traffic cost more than the products it saves at this size; try larger n or a larger switching size.`}
+            : tooClose(tOrdinary, tStrassen)
+              ? `At n = ${whole(2 ** last)} it is too close to call: ${duration(tStrassen)} for Strassen, ${duration(tOrdinary)} for the ordinary method, a gap no bigger than the noise from run to run.`
+              : tStrassen < tOrdinary
+                ? `At n = ${whole(2 ** last)} Strassen took ${duration(tStrassen)} against ${duration(tOrdinary)}: ${(tOrdinary / tStrassen).toFixed(2)} times as fast here. By count it does ${saved(last)}% fewer operations at that size. Any gain beyond that comes from memory: small blocks stay in the fast cache.`
+                : `At n = ${whole(2 ** last)} the ordinary method was faster here, ${duration(tOrdinary)} against ${duration(tStrassen)}. Strassen’s extra additions and copying cost more than the products it saves at this size; try a larger n or a larger switching size.`}
+          {note && ` ${note}`}
+          {timings.length > 0 && (agreed ? ' Every answer passed its check.' : ' One of the answers failed its check, so do not trust these times.')}
         </DemoCallout>
         <DemoNote>
-          {where === 'worker' ? 'Timing runs in a background worker.' : 'Background workers are unavailable here, so timing runs on the page and it may pause.'} Both methods are plain JavaScript on 64-bit numbers, written the same way; real libraries are
-          faster for both and use the ordinary method with careful blocking, as the lesson on practice explains. Operation counts are exact, from the recursion.
+          {where === 'worker' ? 'Timing runs in a background worker.' : 'Background workers are unavailable here, so timing runs on the page and it may pause.'} Each point is the fastest of several samples after a warm-up run, and each answer is checked with random vectors. All three methods are plain JavaScript on 64-bit numbers and share the same inner loop; real libraries are
+          faster for both and use the ordinary method with careful blocking, as <Link href="/fast-multiplication/fast-in-practice" className="underline">Fast in Practice</Link> explains. Operation counts are exact, from the recursion.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

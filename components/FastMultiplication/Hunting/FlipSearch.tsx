@@ -4,7 +4,7 @@ import React, { useRef, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
 import { FlipWalk, bitCorrect, bitSchoolbook } from '@/lib/fast-multiplication/flips';
 import { makeRandom } from '@/lib/quantum-mechanics/random';
-import { Axes, Board, Caption, Key, PixelSvg, count, linear, pathThrough, superscript, useLoop } from '../shared/Kit';
+import { Axes, Board, Caption, Key, PixelSvg, compact, count, linear, pathThrough, superscript, useLoop } from '../shared/Kit';
 import { MaskGrid } from '../shared/MaskGrid';
 import { INK } from '../shared/palette';
 
@@ -14,6 +14,9 @@ const SIZES = [
   { id: '233', dims: [2, 3, 3] as const, best: 15 },
   { id: '333', dims: [3, 3, 3] as const, best: 23 },
 ];
+
+/** The walk stops here: longer runs almost never help a walk this simple. */
+const GIVE_UP = 30_000_000;
 
 /** A random walk through correct schemes, modulo 2, that keeps any flip which makes a product vanish. */
 export function FlipSearch() {
@@ -35,7 +38,8 @@ export function FlipSearch() {
   }
   const w = walk.current!;
   const reached = w.best.rows.length <= spec.best;
-  useLoop(box, running && !reached, () => {
+  const gaveUp = !reached && w.steps >= GIVE_UP;
+  useLoop(box, running && !reached && !gaveUp, () => {
     w.run(4000);
     const last = trace.current[trace.current.length - 1];
     if (w.best.rows.length < last[1]) trace.current.push([w.steps, w.best.rows.length]);
@@ -52,7 +56,7 @@ export function FlipSearch() {
           <PixelSvg height={200} label={`Fewest products found: ${w.best.rows.length} after ${w.steps} flips`}>
             {(width, h) => {
               const b = { left: 44, right: width - 12, top: 26, bottom: h - 34 };
-              const x = linear(0, 7, b.left, b.right);
+              const x = linear(0, 8, b.left, b.right);
               const y = linear(spec.best - 1, top, b.bottom, b.top);
               const pts: [number, number][] = [];
               trace.current.forEach(([s, r], t) => {
@@ -62,7 +66,7 @@ export function FlipSearch() {
               pts.push([x(Math.log10(Math.max(1, w.steps))), y(w.best.rows.length)]);
               return (
                 <>
-                  <Axes box={b} x={x} y={y} xTicks={[0, 1, 2, 3, 4, 5, 6, 7]} yTicks={[spec.best, Math.round((spec.best + top) / 2), top]} formatX={(v) => (v ? `10${superscript(v)}` : '1')} xLabel="flips tried" yLabel="products" />
+                  <Axes box={b} x={x} y={y} xTicks={[0, 2, 4, 6, 8]} yTicks={[...new Set([spec.best, Math.round((spec.best + top) / 2), top])]} formatX={(v) => (v ? `10${superscript(v)}` : '1')} xLabel="flips tried" yLabel="products" />
                   <line x1={b.left} x2={b.right} y1={y(spec.best)} y2={y(spec.best)} stroke={INK.c} strokeDasharray="5 3" />
                   <path d={pathThrough(pts)} fill="none" stroke={INK.product} strokeWidth={2.5} />
                 </>
@@ -90,13 +94,15 @@ export function FlipSearch() {
         </div>
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={w.best.rows.length} label="fewest products found" tone="violet" />
-          <DemoStat value={count(w.steps)} label="flips tried" />
+          <DemoStat value={compact(w.steps)} label="flips tried" />
           <DemoStat value={bitCorrect(w.best) ? 'yes' : 'no'} label="checked correct, modulo 2" tone="emerald" />
         </div>
         <DemoCallout tone={reached ? 'emerald' : undefined}>
           {reached
             ? `${w.best.rows.length} products after ${count(w.steps)} flips, as few as anyone knows modulo 2.${size === '333' ? ' For 3 × 3 that is Laderman’s 23 from 1976; preprints from 2026 with Lean proofs claim that modulo 2 nothing smaller exists.' : size === '222' ? ' This is Strassen’s count, found by blind search in a fraction of a second.' : ''}`
-            : `Searching: ${w.best.rows.length} products so far, from ${top} at the start.`}
+            : gaveUp
+              ? `Stopped after ${count(w.steps)} flips at ${w.best.rows.length} products, ${w.best.rows.length - spec.best} above the fewest known. That proves nothing about smaller schemes: the walk just got stuck. Start again for new random choices.`
+              : `Searching: ${w.best.rows.length} products so far, from ${top} at the start.`}
         </DemoCallout>
         <DemoNote>
           This is the flip-graph search of Manuel Kauers and Jakob Moosbauer (2022), run here on this page. Schemes found modulo 2 are exact there, but not always over ordinary numbers: turning one into an ordinary scheme means finding

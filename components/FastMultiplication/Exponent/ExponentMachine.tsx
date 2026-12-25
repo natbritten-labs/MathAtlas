@@ -62,7 +62,7 @@ export function ExponentMachine() {
                     <g key={it.id} onClick={() => setFirst(it.id)} style={{ cursor: 'pointer' }}>
                       <text x={left - 6} y={i * 20 + 24} fontSize={11} textAnchor="end" fill={on ? INK.picked : INK.text}>{it.label}</text>
                       <rect x={left} y={i * 20 + 13} width={Math.max(2, x(e) - left)} height={14} rx={2} fill={colour} opacity={on ? 1 : 0.7} />
-                      <text x={x(e) + 4} y={i * 20 + 24} fontSize={10} fill={INK.dim}>{e.toFixed(4)}</text>
+                      <text x={x(e) + 4} y={i * 20 + 24} fontSize={10} fill={INK.text} stroke={INK.background} strokeWidth={4} paintOrder="stroke">{e.toFixed(4)}</text>
                     </g>
                   );
                 })}
