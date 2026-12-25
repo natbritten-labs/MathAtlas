@@ -1,4 +1,4 @@
-Add up one, plus a quarter, plus a ninth, plus a sixteenth, and so on, over all the square numbers. The total is pi squared over six. Euler found this in 1735. Put another power in place of the square, and you have the zeta function.
+Add up one, plus a quarter, plus a ninth, plus a sixteenth, and so on, over all the square numbers. The total is pi squared over six. Euler found this in 1734. Put another power in place of the square, and you have the zeta function.
 
 Why should this say anything about primes? In the first demo, every whole number has a tile, and the tiles together make up the sum. Switch on the prime two, and all the tiles you can build from twos light up in amber. Add three, and more light up in blue. With all the primes switched on, each tile is lit exactly once. So the sum over all whole numbers is equal to a product with one factor for each prime. It is unique factorisation, written as a formula.
 

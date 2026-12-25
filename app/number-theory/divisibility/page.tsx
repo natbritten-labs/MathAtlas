@@ -68,7 +68,7 @@ export default function DivisibilityPage() {
           'The divisors of a number form a grid with one direction for each prime.',
         ]}
       >
-        <LessonLink slug="unique-factorisation">Unique Factorisation</LessonLink> for why the primes in a number never vary, <LessonLink slug="prime-distribution">The Distribution of Primes</LessonLink> for how fast they thin out, <ModuleLink href="/algorithms">Algorithms</ModuleLink> for measuring how long a method takes, and <ModuleLink href="/twin-primes">Twin Primes</ModuleLink> for primes that differ by two.
+        <LessonLink slug="unique-factorisation">Unique Factorisation</LessonLink> for why the primes in a number never vary, <LessonLink slug="prime-distribution">The Distribution of Primes</LessonLink> for how fast they thin out, <ModuleLink href="/algorithms">Algorithms</ModuleLink> for measuring how long a method takes, <ModuleLink href="/twin-primes">Twin Primes</ModuleLink> for primes that differ by two, and <ModuleLink href="/goldbach-conjecture">Goldbach’s Conjecture</ModuleLink> for writing even numbers as two primes.
       </Closing>
     </NumberTheoryPageLayout>
   );

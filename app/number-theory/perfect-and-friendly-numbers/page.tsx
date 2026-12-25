@@ -29,13 +29,13 @@ export default function PerfectNumbersPage() {
           In 1888 Eugène Catalan suggested that every such walk ends or goes round in a loop, and Leonard Dickson later sharpened the claim. In 1975 Richard Guy and John Selfridge argued the opposite: that most walks from even numbers climb for ever. Nobody has proved either for a single walk that seems to keep growing.
         </Prose>
         <Drawer title="How far has 276 been followed?">
-          <p>276 is the smallest start whose fate is unknown. Paul Zimmermann’s table, last updated in 2017, lists 2,051 terms, the last of them so long that factoring it was the obstacle. Volunteers have carried on since then. The walk mostly climbs because its terms keep small factors such as 2 and 3, which make the sum of divisors larger than the number itself.</p>
+          <p>276 is the smallest start whose fate is unknown. The list in the On-Line Encyclopedia of Integer Sequences reached term 2,157, a number of 215 digits, when it was read on 25 December 2026. To take the next step you have to factor the last term, and at that length factoring is slow work. The walk mostly climbs because its terms keep small factors such as 2 and 3, which make the sum of divisors larger than the number itself.</p>
         </Drawer>
       </Part>
 
       <Part
         title="Building Perfect Numbers"
-        intro={<>Each row of the picture is a number in binary, made by squaring the row above and taking away 2. If the last row comes out empty, you have a prime and with it a perfect number.</>}
+        intro={<>Each row of the picture is a number in binary, made by squaring the row above and taking away 2. If the last row comes out empty, you have a prime and with it a perfect number. Drag down the picture to see one row become the next.</>}
         demo={<PerfectNumberBuilder />}
         minHeight={960}
       >
@@ -43,7 +43,7 @@ export default function PerfectNumbersPage() {
           An even number is perfect exactly when it has the form 2<sup><em>p</em>−1</sup>(2<sup><em>p</em></sup> − 1) with 2<sup><em>p</em></sup> − 1 prime.
         </Fact>
         <Prose>
-          Euclid proved one half and Euler the other, about two thousand years later. No odd perfect number is known. Pascal Ochem and Michaël Rao proved in 2012 that one would need more than 1,500 digits. Whether one exists, and whether there are infinitely many even ones, is unknown.
+          Euclid proved one half and Euler the other, about two thousand years later. No odd perfect number is known. Pascal Ochem and Michaël Rao proved in 2012 that one would need more than 1,500 digits. Ochem reports that their computation has since passed 2,200. Whether one exists, and whether there are infinitely many even ones, is unknown.
         </Prose>
       </Part>
 
@@ -67,7 +67,7 @@ export default function PerfectNumbersPage() {
           'Nobody knows whether an odd perfect number exists or how the walk from 276 ends.',
         ]}
       >
-        <LessonLink slug="multiplicative">Multiplicative Functions</LessonLink> for the sum of divisors, <LessonLink slug="testing-and-factoring">Primality and Factoring</LessonLink> for testing other numbers, <ModuleLink href="/collatz-conjecture">The Collatz Conjecture</ModuleLink> for another rule whose walks nobody can predict, and <ModuleLink href="/proof-techniques">Proof Techniques</ModuleLink> for how such questions are settled.
+        <LessonLink slug="multiplicative">Multiplicative Functions</LessonLink> for the sum of divisors, <LessonLink slug="testing-and-factoring">Primality and Factoring</LessonLink> for testing other numbers, <ModuleLink href="/collatz-conjecture">The Collatz Conjecture</ModuleLink> for another rule whose walks nobody can predict, and <ModuleLink href="/abc-conjecture">The abc Conjecture</ModuleLink> for another meeting of adding and multiplying.
       </Closing>
     </NumberTheoryPageLayout>
   );

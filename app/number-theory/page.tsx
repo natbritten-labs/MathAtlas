@@ -71,8 +71,13 @@ export default function NumberTheoryOverview() {
         <ModuleLink href="/riemann-hypothesis">The Riemann Hypothesis</ModuleLink> for the zeros of the zeta function,{' '}
         <ModuleLink href="/fermats-last-theorem">Fermat’s Last Theorem</ModuleLink> for the most famous equation of all,{' '}
         <ModuleLink href="/diophantine-approximation">Diophantine Approximation</ModuleLink> for how close fractions can come,{' '}
-        <ModuleLink href="/p-adic-numbers">p-adic Numbers</ModuleLink> for numbers measured by divisibility, and{' '}
-        <ModuleLink href="/galois-theory">Galois Theory</ModuleLink> for the symmetries of equations.
+        <ModuleLink href="/p-adic-numbers">p-adic Numbers</ModuleLink> for numbers measured by divisibility,{' '}
+        <ModuleLink href="/galois-theory">Galois Theory</ModuleLink> for the symmetries of equations. Simple questions with hard answers:{' '}
+        <ModuleLink href="/goldbach-conjecture">Goldbach’s Conjecture</ModuleLink> on sums of two primes,{' '}
+        <ModuleLink href="/twin-primes">Twin Primes</ModuleLink> on primes two apart,{' '}
+        <ModuleLink href="/collatz-conjecture">The Collatz Conjecture</ModuleLink> on halving and tripling,{' '}
+        <ModuleLink href="/abc-conjecture">The abc Conjecture</ModuleLink> on adding and multiplying, and{' '}
+        <ModuleLink href="/birch-swinnerton-dyer">The Birch and Swinnerton-Dyer Conjecture</ModuleLink> on fractions along a curve.
       </p>
     </ModuleOverviewLayout>
   );

@@ -50,7 +50,8 @@ export default function PowersPage() {
         <Drawer title="How often is the block as long as possible?">
           <p>In 1927 Emil Artin guessed that 10 is a primitive root for a fixed share of all primes, about 37.4%. The same share holds for most other bases. For some, such as 5 and 13, a correction found later is needed.</p>
           <p>In 1967 Christopher Hooley proved it on the assumption that a version of the Riemann hypothesis holds for certain number fields. Without assuming that, Roger Heath-Brown showed in 1986 that at least one of 2, 3 and 5 is a primitive root for infinitely many primes, though his proof does not say which.</p>
-          <p>A Lean proof of the hypothesis Hooley needed was released by OpenAI in 2026. Andrew Sutherland of MIT, who had no part in it, has re-checked it. It is not yet refereed, as of 25 December 2026. If it stands, Artin’s guess follows.</p>
+          <p>On 12 December 2026 OpenAI released a proof, written in Lean, of the Riemann hypothesis for the Dedekind zeta functions of all number fields. That includes the ones Hooley needed, so if the proof stands, Artin’s guess, with its correction, follows from his theorem.</p>
+          <p>Status on 25 December 2026: Lean proof, re-checked independently, not yet refereed. Andrew Sutherland of MIT, who had no part in the work, ran it again and compared its statement with the one in the public Formal Conjectures collection. He leaves open whether the accompanying papers say the same.</p>
         </Drawer>
       </Part>
 

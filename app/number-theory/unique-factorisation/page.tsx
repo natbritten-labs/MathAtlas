@@ -68,7 +68,7 @@ export default function UniqueFactorisationPage() {
           'When division always leaves a smaller remainder, factorisation is unique.',
         ]}
       >
-        <LessonLink slug="euclidean">The Euclidean Algorithm</LessonLink> for the division behind it, <LessonLink slug="gaussian-integers">Gaussian Integers</LessonLink> for a ring where it works, <ModuleLink href="/fermats-last-theorem/when-factoring-fails">When Factoring Fails</ModuleLink> for Kummer and Fermat, and <ModuleLink href="/rings-and-fields/unique-factorization">Rings and Fields</ModuleLink> for the general theory.
+        <LessonLink slug="euclidean">The Euclidean Algorithm</LessonLink> for the division behind it, <LessonLink slug="gaussian-integers">Gaussian Integers</LessonLink> for a ring where it works, <ModuleLink href="/fermats-last-theorem/when-factoring-fails">When Factoring Fails</ModuleLink> for Kummer and Fermat, <ModuleLink href="/abc-conjecture">The abc Conjecture</ModuleLink> for primes on both sides of a sum, and <ModuleLink href="/rings-and-fields/unique-factorization">Rings and Fields</ModuleLink> for the general theory.
       </Closing>
     </NumberTheoryPageLayout>
   );

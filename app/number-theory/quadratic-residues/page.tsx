@@ -50,7 +50,7 @@ export default function QuadraticResiduesPage() {
 
       <Part
         title="Counting Points Twice"
-        intro={<>Here is a proof you can see. Draw a <em>p</em> by <em>q</em> rectangle and its diagonal. The points under the diagonal settle one question, and the points over it settle the other.</>}
+        intro={<>Here is a proof you can see. Draw a <em>p</em> by <em>q</em> rectangle and its diagonal. The points under the diagonal settle one question, and the points over it settle the other. Drag the corner to change the primes, or give the points a half turn to see why it works.</>}
         demo={<EisensteinsPoints />}
         minHeight={800}
       >

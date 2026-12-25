@@ -56,7 +56,7 @@ export default function GaussianIntegersPage() {
         </Prose>
         <Drawer title="Where the question stands">
           <p>In a paper dated 26 September 2026 and released on 6 October 2026, OpenAI presented a proof that no limit is large enough: every such walk is shut in. The proof is written in Lean, a language in which a computer checks each step.</p>
-          <p>Status on 25 December 2026: Lean proof, re-checked independently, not yet refereed. The re-check was made by MathVet, a service run by Tejpal Virk, on 8 October 2026.</p>
+          <p>Status on 25 December 2026: Lean proof, re-checked independently, not yet refereed. MathVet, an outside review service run by Tejpal Virk, ran it again on 8 October 2026 and judged that the formal statement says what the paper claims, for every limit on the step. The proof gives no figure for how wide the moats must be.</p>
         </Drawer>
       </Part>
 

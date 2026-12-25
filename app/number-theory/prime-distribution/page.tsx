@@ -47,7 +47,7 @@ export default function PrimeDistributionPage() {
 
       <Part
         title="Always a Prime Between n and 2n"
-        intro={<>This proof works by weighing. The middle number in a row of Pascal’s triangle is huge, and its small primes are not heavy enough to account for it. Slide <em>n</em> up until the scales tip.</>}
+        intro={<>This proof works by weighing. The middle number in a row of Pascal’s triangle is huge, and its small primes are not heavy enough to account for it. Touch a prime to see how much of it is left, then slide <em>n</em> up until the scales tip.</>}
         demo={<BertrandsPostulateDemo />}
         minHeight={900}
       >
