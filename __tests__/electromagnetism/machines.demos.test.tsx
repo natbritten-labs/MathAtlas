@@ -10,7 +10,7 @@ import { PowerLineDemo } from '@/components/Electromagnetism/Work/PowerLineDemo'
 import { DisplacementCurrentDemo } from '@/components/Electromagnetism/Maxwell/DisplacementCurrentDemo';
 import { FourEquationsDemo } from '@/components/Electromagnetism/Maxwell/FourEquationsDemo';
 import { MaxwellSymmetryDemo } from '@/components/Electromagnetism/Maxwell/MaxwellSymmetryDemo';
-import { testDemos } from '../quantum-mechanics/demoHarness';
+import { testDemos } from './demoHarness';
 
 testDemos('Electromagnetism demos: machines', {
   AmperesLawDemo,

@@ -11,7 +11,7 @@ import { ParallelPlateDemo } from '@/components/Electromagnetism/Potential/Paral
 import { FieldPainterDemo } from '@/components/Electromagnetism/Conductors/FieldPainterDemo';
 import { ImageChargeDemo } from '@/components/Electromagnetism/Conductors/ImageChargeDemo';
 import { LightningDemo } from '@/components/Electromagnetism/Conductors/LightningDemo';
-import { testDemos } from '../quantum-mechanics/demoHarness';
+import { testDemos } from './demoHarness';
 
 testDemos('Electromagnetism demos: fields', {
   CoulombBalanceDemo,

@@ -10,7 +10,7 @@ import { TrappedParticleDemo } from '@/components/Electromagnetism/Particles/Tra
 import { CompassTableDemo } from '@/components/Electromagnetism/Magnets/CompassTableDemo';
 import { HalbachDemo } from '@/components/Electromagnetism/Magnets/HalbachDemo';
 import { HysteresisDemo } from '@/components/Electromagnetism/Magnets/HysteresisDemo';
-import { testDemos } from '../quantum-mechanics/demoHarness';
+import { testDemos } from './demoHarness';
 
 testDemos('Electromagnetism demos: currents', {
   AnyShapeDemo,

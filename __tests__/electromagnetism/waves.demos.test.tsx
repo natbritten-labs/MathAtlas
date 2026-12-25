@@ -10,7 +10,7 @@ import { StandingWavesDemo } from '@/components/Electromagnetism/Energy/Standing
 import { FieldMixerDemo } from '@/components/Electromagnetism/Frames/FieldMixerDemo';
 import { MagnetAndCoilDemo } from '@/components/Electromagnetism/Frames/MagnetAndCoilDemo';
 import { RideTheWireDemo } from '@/components/Electromagnetism/Frames/RideTheWireDemo';
-import { testDemos } from '../quantum-mechanics/demoHarness';
+import { testDemos } from './demoHarness';
 
 testDemos('Electromagnetism demos: waves', {
   EMSpectrumDemo,
