@@ -29,4 +29,11 @@ export const SCHANUEL_PAGES: LessonInfo[] = [
     description: 'Trap q!·e between two whole numbers, then run the 1873 proof on your own polynomial until a whole number and a tiny leftover cannot cancel',
     demoCount: 3,
   },
+  {
+    slug: 'squaring-the-circle',
+    title: 'Squaring the Circle',
+    shortTitle: 'The Circle',
+    description: 'Carry the proof from e to π by pretending that π is a root, build squares that fool the eye, and see two kinds of point share a circle without meeting',
+    demoCount: 3,
+  },
 ];

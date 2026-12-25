@@ -94,7 +94,7 @@ export function squeeze(a: readonly number[], p: number): Squeeze {
     if (c) whole += BigInt(c) * (againstDecay(shift(f, BigInt(k))) / scale);
   });
   const rest = Number(((whole % BigInt(p)) + BigInt(p)) % BigInt(p));
-  const R = Reals.forDigits(String(factor).length + 120);
+  const R = Reals.forDigits(String(factor).length + 220);
   const e = R.exp(R.int(1));
   let sum = R.int(0);
   for (let k = n; k >= 0; k--) sum = R.add(R.mul(sum, e), R.int(BigInt(a[k])));
