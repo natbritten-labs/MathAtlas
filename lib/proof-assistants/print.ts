@@ -32,7 +32,7 @@ export function print(t: Term, style: Style = {}): string {
       case 'free': return t.x;
       case 'meta': return '?';
       case 'sort': return t.u > 1 ? wrap(90, sortName(t.u)) : sortName(t.u);
-      case 'const': return t.u === undefined ? t.name : t.u === 0 ? t.name.replace(/\.rec$/, '.ind') : t.u === 1 ? t.name : `${t.name}.{${t.u}}`;
+      case 'const': return t.name === 'Nat.zero' && !style.full ? '0' : t.u === undefined ? t.name : t.u === 0 ? t.name.replace(/\.rec$/, '.ind') : t.u === 1 ? t.name : `${t.name}.{${t.u}}`;
       case 'pi':
       case 'lam': {
         const used = uses(t.b);
@@ -77,7 +77,7 @@ export function print(t: Term, style: Style = {}): string {
       }
     }
   };
-  return t.k === 'const' && t.name === 'Nat.zero' && !style.full ? '0' : go(t, 0);
+  return go(t, 0);
 }
 /** A name for a binder that does not clash with anything already visible in its body. */
 function pick(x: string, body: Term, taken: ReadonlySet<string>, also: readonly string[] = []): string {

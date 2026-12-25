@@ -50,13 +50,15 @@ function next(t: Term, k: Kernel): Next | null {
   }
   return null;
 }
-export function run(t: Term, kernel: Kernel, limit = 400): Trace {
+/** With `answer`, stop as soon as it is clear which constructor the result was made with. */
+export function run(t: Term, kernel: Kernel, limit = 400, answer = false): Trace {
   const k = kernel.fork();
   const out: Trace = { frames: [], steps: 0, finished: false, result: t };
   k.begin();
   let shown = '';
   while (out.steps < limit) {
-    const s = next(out.result, k);
+    const [h] = spine(out.result);
+    const s = answer && h.k === 'const' && k.env.get(h.name)?.kind === 'constructor' ? null : next(out.result, k);
     if (!s) {
       out.finished = true;
       break;
