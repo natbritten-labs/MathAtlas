@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/components/shared/DemoControls';
-import { FLOOR, NINE_QUARTERS_UPPER, OUTSIDE_PROOFS, STANDING_TEXT, TOLEDO_CHECK } from '@/lib/fast-multiplication/records';
+import { FLOOR, MATHVET_107, NINE_QUARTERS_UPPER, OUTSIDE_PROOFS, STANDING_TEXT, TOLEDO_CHECK } from '@/lib/fast-multiplication/records';
 import { Board, Caption, Key, PixelSvg, linear } from '../shared/Kit';
 import { INK } from '../shared/palette';
 
@@ -47,7 +47,9 @@ export function StatusBoard() {
           <section className="space-y-1 rounded p-2" style={{ background: INK.panel }}>
             <h4 className="font-semibold" style={{ color: INK.c }}>ω ≤ 9/4: the upper bound</h4>
             <p>OpenAI, 2 October 2026, over the complex numbers. <a className={LINK} href={NINE_QUARTERS_UPPER} target="_blank" rel="noreferrer">Paper</a></p>
-            <p>Lean proof: yes.</p>
+            <p>
+              Lean proof: yes, re-run in October 2026 by MathVet, an independent reviewer, which judged that it states the claim in full. <a className={LINK} href={MATHVET_107} target="_blank" rel="noreferrer">Review</a>
+            </p>
             <p>Independent proofs: {OUTSIDE_PROOFS.length}, from {OUTSIDE_PROOFS.map((p) => p.who).join('; ')}.</p>
             <p>Refereed: not yet.</p>
             <p style={{ color: INK.dim }}>{STANDING_TEXT['lean-rechecked']}.</p>

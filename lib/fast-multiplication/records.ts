@@ -37,6 +37,8 @@ export const NINE_QUARTERS_UPPER = `${OPENAI}preprints/Matrix-Multiplication-Nin
 export const NINE_QUARTERS_EXACT = `${OPENAI}preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf`;
 export const EVERY_FIELD = `${OPENAI}preprints/Staggered-extraction-for-exact-matrix-multiplication-over-every-field-September-24-2026/Staggered-extraction-for-exact-matrix-multiplication-over-every-field-September-24-2026.pdf`;
 export const TOLEDO_CHECK = 'https://carlostoledo.co/omega/';
+/** MathVet's independent re-run of OpenAI's Lean statements for the upper bound (family 107), October 2026. */
+export const MATHVET_107 = 'https://github.com/mathvet/mathvet/blob/main/reviews/openai-math/fidelity-table.csv';
 export const OUTSIDE_PROOFS = [
   { who: 'Amanov, van den Berg and Zuiddam', what: 'a new proof over every field, and that 9/4 is as far as this method goes', source: 'https://arxiv.org/abs/2610.30054', date: '21 October 2026' },
   { who: 'Rafael Pass', what: 'a short constructive proof with polynomial packings', source: 'https://arxiv.org/abs/2610.28627', date: '30 October 2026' },

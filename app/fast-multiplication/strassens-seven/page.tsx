@@ -17,7 +17,7 @@ export default function StrassenPage() {
   return (
     <FastMultiplicationPageLayout slug="strassens-seven">
       <Opening title="Strassen’s Seven">
-        In 1969 Volker Strassen published a paper of barely three pages called “Gaussian Elimination is not Optimal”. It showed that two 2 × 2 matrices can be multiplied with seven products instead of eight, and so that the n<sup>3</sup>
+        In 1969 Volker Strassen published a paper of barely three pages called “Gaussian Elimination is not Optimal”. It showed that two 2 × 2 matrices can be multiplied with seven products instead of eight, and so that the n<sup>3</sup>{' '}
         methods for multiplying matrices, inverting them and solving equations can all be beaten. It started a question that was still being answered in 2026.
       </Opening>
 
