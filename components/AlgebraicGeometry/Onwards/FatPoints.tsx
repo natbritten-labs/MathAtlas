@@ -17,6 +17,22 @@ const CASES = [
   { name: 'Ten triple points', d: 10, r: 10, m: 3 },
 ];
 
+/** The polynomial with terms c·(x/2)^i·(y/2)^j. The picture asks for one row of points at a time, so the sums over j are kept while y stays the same. */
+function rowwise(terms: number[][], d: number) {
+  const row = new Float64Array(d + 1);
+  let at = NaN;
+  return (x: number, y: number) => {
+    if (y !== at) {
+      at = y;
+      row.fill(0);
+      for (const [i, j, c] of terms) row[i] += c * (y / 2) ** j;
+    }
+    let s = 0;
+    for (let i = d; i >= 0; i--) s = (s * x) / 2 + row[i];
+    return s;
+  };
+}
+
 export function FatPoints() {
   const [d, setD] = useState(4);
   const [r, setR] = useState(5);
@@ -32,7 +48,7 @@ export function FatPoints() {
     const { basis } = nullspace(realConditions(used.map(([x, y]) => [x / 200, y / 200]), times, d), e.length);
     const v = basis[basis.length - 1];
     if (!v) return null;
-    const f = (x: number, y: number) => e.reduce((s, [i, j], k) => s + v[k] * (x / 2) ** i * (y / 2) ** j, 0);
+    const f = rowwise(e.map(([i, j], k) => [i, j, v[k]]), d);
     // a squared equation never changes sign, so its curve is drawn as the edge of a very thin strip
     let [up, down] = [0, 0];
     for (let i = 0; i < 400; i++) {
@@ -40,13 +56,10 @@ export function FatPoints() {
       else down++;
     }
     if (Math.min(up, down)) return f;
-    const [sign, h, wide] = [up ? 1 : -1, 0.01, 0.04];
+    const [sign, wide] = [up ? 1 : -1, 0.04];
     // for f = g² the sum of second derivatives is 2|∇g|² on the curve, so the strip has the same width everywhere
-    return (x: number, y: number) => {
-      const v = f(x, y);
-      const bend = (f(x + h, y) + f(x - h, y) + f(x, y + h) + f(x, y - h) - 4 * v) / (h * h);
-      return sign * v - (wide * wide * Math.abs(bend)) / 2;
-    };
+    const bend = rowwise(e.flatMap(([i, j], k) => [[i - 2, j, (v[k] * i * (i - 1)) / 4], [i, j - 2, (v[k] * j * (j - 1)) / 4]].filter(([a, b]) => a >= 0 && b >= 0)), d);
+    return (x: number, y: number) => sign * f(x, y) - (wide * wide * Math.abs(bend(x, y))) / 2;
   }, [report.actual, used, times, d]);
   const extra = report.actual - report.expected;
   const need = m * Math.sqrt(r);

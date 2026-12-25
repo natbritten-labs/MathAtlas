@@ -30,7 +30,8 @@ export function EightForceTheNinth() {
     const [f, g] = found.pencil;
     const size = (p: typeof f) => Math.max(...asNumbers(p).map(Math.abs));
     const [a, b] = [compile(f), compile(g)];
-    return { a: (x: number, y: number) => a(x, y) / size(f), b: (x: number, y: number) => b(x, y) / size(g) };
+    const [sa, sb] = [size(f), size(g)];
+    return { a: (x: number, y: number) => a(x, y) / sa, b: (x: number, y: number) => b(x, y) / sb };
   }, [found]);
   useSimLoop((dt) => setT((v) => (v + dt * 14) % 180), run, box);
   const { ninth } = found;
