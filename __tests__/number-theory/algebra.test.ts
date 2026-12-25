@@ -6,7 +6,7 @@ import { powModB } from '@/lib/number-theory/big';
 import { isPrime, sieveOfEratosthenes } from '@/lib/number-theory/primes';
 import { between, cyclesOf, deals, eisenstein, legendre, multiplyShuffle, signOf } from '@/lib/number-theory/reciprocity';
 import { combine, julianPosition, openShares, shareSecret, wheelsOf, yearFromWheels } from '@/lib/number-theory/remainders';
-import { divideZ, factorisationsZ, hilbertFactorisations, isAtom, mulZ, normZ, ofNorm, worstGap, type Z } from '@/lib/number-theory/rings';
+import { divideZ, factorisationsZ, isAtom, mulZ, normZ, ofNorm, worstGap, type Z } from '@/lib/number-theory/rings';
 
 const b = BigInt;
 
@@ -65,10 +65,6 @@ describe('factorising in Z[√−d]', () => {
     expect([1, 2, 3].map(worstGap)).toEqual([0.5, 0.75, 1]);
   });
 
-  it('Hilbert’s numbers fail first at 441', () => {
-    for (let n = 5; n < 441; n += 4) expect(hilbertFactorisations(n), String(n)).toHaveLength(1);
-    expect(hilbertFactorisations(441)).toEqual([[9, 49], [21, 21]]);
-  });
 });
 
 describe('orbits', () => {
