@@ -1,93 +1,66 @@
-import type { Metadata } from 'next';
-import { AlgebraicGeometryPageLayout } from '@/components/AlgebraicGeometry/AlgebraicGeometryPageLayout';
-import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
+import React from 'react';
+import { PageHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
-import { IntersectionCounter } from '@/components/AlgebraicGeometry/BezoutsTheorem/IntersectionCounter';
-
-export const metadata: Metadata = {
-  title: 'B\u00e9zout\u2019s Theorem & Intersection Theory | Algebraic Geometry | MathAtlas',
-  description:
-    'Explore B\u00e9zout\u2019s theorem: two projective curves of degrees d and e intersect in exactly d\u00b7e points, counted with multiplicity.',
-};
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Formula, TheoremProof } from '@/components/ProofTechniques/shared/Proof';
+import { AlgebraicGeometryPageLayout } from '@/components/AlgebraicGeometry/AlgebraicGeometryPageLayout';
+import { DemoSection, LessonLink, Prose } from '@/components/AlgebraicGeometry/shared/DemoSection';
+import { IntersectionCounter } from '@/components/AlgebraicGeometry/Bezout/IntersectionCounter';
+import { PushTogether } from '@/components/AlgebraicGeometry/Bezout/PushTogether';
+import { ComplexMeetings } from '@/components/AlgebraicGeometry/Bezout/ComplexMeetings';
 
 export default function BezoutsTheoremPage() {
   return (
     <AlgebraicGeometryPageLayout slug="bezouts-theorem">
-      <PageHeader title="B&eacute;zout&apos;s Theorem & Intersection Theory" theme="violet">
+      <PageHeader title="Bézout’s Theorem" theme="violet">
         <p>
-          A line meets a conic twice, two conics meet four times: curves of degrees d and e cross
-          in d &middot; e points. Making that true every time takes some careful counting.
+          Two ellipses can cross four times. They can also cross twice, or not at all. Yet there is a sense in which the answer is always four. To see it you have to count the meetings that the picture leaves out.
         </p>
       </PageHeader>
 
-      {/* Demo: Intersection Counter */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="Intersection Counter"
-          theme="violet"
-          description={
-            <p>
-              Pick two curves and compare the B&eacute;zout count d<sub>1</sub>&times;d<sub>2</sub> with the
-              points you can see. The missing ones are complex or lie at infinity.
-            </p>
-          }
-        />
-        <IntersectionCounter />
-        <DeepDive title="The Three Conditions for Exact Counts" accentColor="violet">
+      <DemoSection title="All the Meetings" try="Drag the gold ellipse away until nothing meets, and watch the row of boxes." demo={<IntersectionCounter />} minHeight={980}>
+        <TheoremProof kind="Theorem" name="Bézout" statement="In the projective plane over the complex numbers, two curves of degrees m and n with no common piece meet in exactly mn points, counted with multiplicity." accent="violet">
+          <p>Here is the main idea. Choose coordinates so that no two meetings have the same x and none is at infinity. Write both equations as polynomials in y whose coefficients are polynomials in x. They have a common root y exactly when one determinant, the <strong>resultant</strong>, is zero.</p>
+          <Formula>Res(x) = 0 ⟺ f(x, y) = g(x, y) = 0 for some y</Formula>
+          <p>Its entries are arranged so that every term has degree mn in x. If the curves have no common piece, the resultant is not zero as a polynomial. So it has exactly mn complex roots, counted with multiplicity, and each is the x of a meeting.</p>
+          <p>What takes more work is to show that the multiplicity of the root does not depend on the coordinates, and agrees with the local count in the next demo.</p>
+        </TheoremProof>
+        <Prose>
+          This demo computes just that way, with whole-number arithmetic after a change of view that keeps everything in sight. Étienne Bézout published the general count in 1779. Isaac Newton and Colin Maclaurin had used the rule for curves long before, and proofs complete by modern standards had to wait for a careful definition of multiplicity.
+        </Prose>
+      </DemoSection>
+
+      <DemoSection title="One Place, Several Meetings" try="Choose a pair, set the nudge to none, then move it both ways." demo={<PushTogether />} minHeight={920}>
+        <Prose>
+          Touching counts as meeting twice, because the smallest nudge gives two nearby meetings. How many times should an awkward meeting count? Algebra answers without moving anything. Take all power series in x and y, and treat two as equal when they differ by a combination of f and g. The number of independent ones left is the multiplicity.
+        </Prose>
+        <Formula>multiplicity at p = dim (power series at p) / (f, g)</Formula>
+        <Prose>
+          Each green tile is a monomial that cannot be rewritten in terms of smaller powers. For a parabola and its tangent, y = 0 and x<sup>2</sup> = 0 leave only 1 and x: two tiles, two meetings.
+        </Prose>
+      </DemoSection>
+
+      <DemoSection title="Where the Missing Ones Go" try="Slide the line up through the top of the circle and keep going." demo={<ComplexMeetings />} minHeight={860}>
+        <Prose>
+          A line has two real dimensions when x is complex, so it cannot be drawn on paper together with the curve. But each meeting is known by its x, and that is a point of the complex plane. The second picture shows all of them. When the line moves away from the circle, the two meetings collide and turn off into the complex plane.
+        </Prose>
+        <DeepDive title="Why pairs, and why right angles?" accentColor="violet">
+          <p>The curve and the line have real equations. Replacing i by −i throughout changes nothing in them, so it swaps solutions among themselves. Complex meetings come as mirror images.</p>
           <p>
-            <strong>B&eacute;zout&apos;s theorem</strong> is one of the most elegant results in
-            algebraic geometry: two projective plane curves C<sub>1</sub> and C<sub>2</sub> of
-            degrees d and e, with no common component, intersect in exactly d &middot; e points
-            — provided we count correctly. &quot;Counting correctly&quot; means working in
-            projective space CP<sup>2</sup>, over an algebraically closed field, and assigning
-            each intersection point its proper <strong>multiplicity</strong>.
-          </p>
-          <p>
-            B&eacute;zout&apos;s theorem requires three conditions to give exact counts.
-            First, <strong>work in projective space</strong>: in the affine plane, a line
-            and a parabola might meet in 0, 1, or 2 points, but in CP<sup>2</sup> the
-            &quot;missing&quot; intersections appear at infinity. Second, <strong>work over
-            an algebraically closed field</strong>: the real curves x&sup2; + y&sup2; = 1 and
-            x&sup2; + y&sup2; = -1 don&apos;t meet over R, but they do over C. Third,{' '}
-            <strong>count with multiplicity</strong>: a tangent line meets a conic in one
-            geometric point, but with intersection multiplicity 2.
-          </p>
-          <p>
-            The intersection multiplicity at a point p can be defined as the dimension of the
-            local ring O<sub>p</sub>/(f, g), where f and g define the two curves. For
-            transverse intersections this gives 1; for tangencies, cusps, or higher-order
-            contacts, it gives larger values. The sum of all multiplicities always equals
-            d &middot; e.
+            Near a tangency the equation for x looks like (x − a)<sup>2</sup> = k, where k is proportional to how far the line has moved. For k positive the solutions are a ± √k, on the real line. For k negative they are a ± i√|k|, at right angles to it. The square root also explains the sudden speed at the moment of collision.
           </p>
         </DeepDive>
-        <DeepDive title="From Curves to Higher Dimensions" accentColor="violet">
-          <p>
-            This theorem unifies many classical results. A line meets a conic in 2 points
-            (1 &middot; 2 = 2). Two conics meet in 4 points (2 &middot; 2 = 4). A line meets a
-            cubic in 3 points (1 &middot; 3 = 3) — the very fact that makes the group law on
-            elliptic curves possible. B&eacute;zout&apos;s theorem is the starting point of
-            intersection theory, which generalizes these counts to higher dimensions.
-          </p>
-          <p>
-            B&eacute;zout&apos;s theorem generalizes: n hypersurfaces of degrees d<sub>1</sub>,
-            &hellip;, d<sub>n</sub> in CP<sup>n</sup> meet in d<sub>1</sub> &middot; d<sub>2</sub>{' '}
-            &middot; &hellip; &middot; d<sub>n</sub> points (counted with multiplicity),
-            provided they intersect in finitely many points. Modern intersection theory,
-            developed by Fulton and MacPherson, extends these ideas to arbitrary subvarieties
-            using the <strong>Chow ring</strong> — a graded ring whose multiplication encodes
-            intersection products. The degree of the product class gives the intersection
-            number.
-          </p>
-        </DeepDive>
-      </section>
+      </DemoSection>
 
       <SummaryCard title="Key Takeaways" theme="violet">
         <ul className="space-y-2 text-sm">
-          <li>Curves of degrees d and e meet in exactly d &middot; e points, counted correctly.</li>
-          <li>Count in projective space, so no points escape to infinity.</li>
-          <li>Count complex points and multiplicities, so none hide or merge.</li>
-          <li>In CP<sup>n</sup>, n hypersurfaces meet in the product of their degrees.</li>
+          <li>Over the complex numbers, with points at infinity and multiplicities counted, curves of degrees m and n with no common piece meet mn times.</li>
+          <li>Over the real numbers, mn is only an upper bound for the number of meeting points.</li>
+          <li>The multiplicity is the dimension of a small algebra attached to the point, and the meeting splits into that many simple ones when nudged.</li>
         </ul>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also: <LessonLink slug="cubic-curves-and-nine-points">Cubic Curves and Nine Points</LessonLink>, where the nine meetings of two cubics hold a surprise, and <ModuleLink href="/beautiful-varieties/amoebas-and-tropical-curves">Amoebas &amp; Tropical Curves</ModuleLink>, where the same count can be done with straight segments.
+        </p>
       </SummaryCard>
     </AlgebraicGeometryPageLayout>
   );

@@ -1,53 +1,87 @@
-'use client';
+import React from 'react';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { PageHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Formula, TheoremProof } from '@/components/ProofTechniques/shared/Proof';
 import { ElectromagnetismPageLayout } from '@/components/Electromagnetism/ElectromagnetismPageLayout';
-import { AmperesLawDemo } from '@/components/Electromagnetism/AmperesLawDemo';
-import { FaradayInductionDemo } from '@/components/Electromagnetism/FaradayInductionDemo';
-import { LenzsLawDemo } from '@/components/Electromagnetism/LenzsLawDemo';
+import { DemoSection, LINK, Prose } from '@/components/Electromagnetism/shared/DemoSection';
+import { AmperesLawDemo } from '@/components/Electromagnetism/Induction/AmperesLawDemo';
+import { FaradayInductionDemo } from '@/components/Electromagnetism/Induction/FaradayInductionDemo';
+import { LenzsLawDemo } from '@/components/Electromagnetism/Induction/LenzsLawDemo';
+
+export const metadata: Metadata = {
+  title: 'Ampère’s and Faraday’s Laws | Electromagnetism | MathAtlas',
+  description:
+    'Draw a loop round some wires and count the current inside it, shake a magnet in a coil to light a lamp, and watch a magnet sink slowly down a copper pipe.',
+};
 
 export default function AmpereFaradayPage() {
   return (
     <ElectromagnetismPageLayout slug="ampere-faraday">
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">Ampere&apos;s and Faraday&apos;s Laws</h2>
-        <p className="text-foreground/80 mb-4">Currents make magnetic fields, and changing magnetic fields make electric ones. These two laws are how electricity and magnetism feed each other.</p>
-      </section>
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">Ampere&apos;s Law</h2>
-        <p className="text-foreground/80 mb-4">Pick a loop position to enclose different wires. Only the wires inside the loop count toward the line integral of B; the ones outside drop out.</p>
-        <AmperesLawDemo />
-        <DeepDive title="Ampere&apos;s Law" accentColor="purple">
-          <p><strong>Ampere&apos;s law</strong> says that the circulation of B around a closed loop equals &mu;&#x2080; times the enclosed current. <strong>Faraday&apos;s law</strong> says that a changing magnetic flux induces an electric field: EMF = -d&Phi;/dt. Together, they describe how electric and magnetic fields create each other.</p>
-          <p>Draw an Amperian loop around current-carrying wires. Only the enclosed current contributes to the line integral of B. Wires outside the loop are irrelevant.</p>
-          <p><strong>Key insight:</strong> Ampere&apos;s law is the magnetic analogue of Gauss&apos;s law. Just as enclosed charge determines electric flux, enclosed current determines magnetic circulation.</p>
+      <PageHeader title="Ampère’s and Faraday’s Laws" theme="purple">
+        <p>
+          Two laws about walking round a loop. Add up the magnetic field along the way and you learn how much current passes through. Add up the electric field and you learn how fast the magnetic field inside is changing. The second one runs nearly every power station on Earth.
+        </p>
+      </PageHeader>
+
+      <DemoSection title="Ampère’s Law" try="Draw your own loop round the wires, as crooked as you like, and compare the two numbers." demo={<AmperesLawDemo />} minHeight={1000}>
+        <Prose>
+          Walk once round a closed path. At every step multiply the length of the step by the part of the field that points along it, and keep a running sum. The total does not depend on the shape of the path. It counts the current that goes through it:
+        </Prose>
+        <Formula>
+          ∮ B · dl = μ<sub>0</sub> I<sub>enclosed</sub>
+        </Formula>
+        <DeepDive title="Why only the enclosed current counts" accentColor="purple">
+          <TheoremProof kind="Theorem" name="Ampère’s law for straight wires" accent="purple" statement={<>For any closed path in a plane crossed at right angles by long straight wires, ∮ B · dl is μ<sub>0</sub> times the sum of each current multiplied by the number of times the path goes round it.</>}>
+            <p>
+              Take one wire. At distance r its field is μ<sub>0</sub>I/2πr and points along the circle round the wire. A step dl of the path moves some way outwards, which does not count, and some way r dφ along the circle, where dφ is the angle it turns through as seen from the wire. So
+            </p>
+            <Formula>
+              B · dl = (μ<sub>0</sub>I/2πr) · r dφ = (μ<sub>0</sub>I/2π) dφ
+            </Formula>
+            <p>
+              The distance has cancelled. The sum round the path is μ<sub>0</sub>I/2π times the whole angle turned about the wire. A closed path comes back to where it began, so that angle is 2π for each time round, and zero if the wire is outside. Fields add, so several wires simply contribute their own terms.
+            </p>
+          </TheoremProof>
         </DeepDive>
-      </section>
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">Faraday&apos;s Induction</h2>
-        <p className="text-foreground/80 mb-4">Change the magnet speed and watch the induced current in the coil. Faster motion means a faster change in flux, and a larger EMF.</p>
-        <FaradayInductionDemo />
-        <DeepDive title="Faraday&apos;s Induction" accentColor="purple">
-          <p>A changing magnetic flux through a loop induces an EMF. Move a bar magnet toward a coil and watch the induced current flow. Faster motion means larger EMF.</p>
-          <p><strong>Key insight:</strong> Faraday&apos;s law is the basis of electric generators, transformers, and wireless charging. It converts mechanical motion into electrical energy.</p>
-        </DeepDive>
-      </section>
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">Lenz&apos;s Law</h2>
-        <p className="text-foreground/80 mb-4">Switch between Magnet Approaching and Magnet Retreating. The induced current always pushes back: it repels an approaching magnet and pulls on a retreating one.</p>
-        <LenzsLawDemo />
-        <DeepDive title="Lenz&apos;s Law" accentColor="purple">
-          <p><strong>Lenz&apos;s law</strong> determines the direction of the induced current: it always opposes the change in flux. An approaching magnet is repelled; a retreating magnet is attracted. Nature resists changes in magnetic flux.</p>
-          <p><strong>Key insight:</strong> Lenz&apos;s law is a consequence of energy conservation. If the induced current aided the change instead of opposing it, you could create energy from nothing.</p>
-        </DeepDive>
-      </section>
-      <section className="bg-gradient-to-r from-purple-50 to-fuchsia-50 dark:from-purple-900/20 dark:to-fuchsia-900/20 rounded-lg p-6">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">Key Takeaways</h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>Ampere: ∮ B &middot; dl = &mu;&#x2080; I<sub>enclosed</sub> — currents create circulating B.</li>
-          <li>Faraday: EMF = -d&Phi;/dt — changing flux induces an electric field.</li>
-          <li>Lenz: induced currents oppose the change — a consequence of energy conservation.</li>
+      </DemoSection>
+
+      <DemoSection title="Faraday’s Discovery" try="Take the magnet in your hand and shake it through the coil until both lamps flash." demo={<FaradayInductionDemo />} minHeight={1080}>
+        <Prose>
+          If a current makes magnetism, should magnetism not make a current? Michael Faraday looked for years for a steady one and found nothing. In the autumn of 1831 he noticed that his needle kicked only at the moment a current was switched on or off. A magnetic field does nothing by being there. It has to change.
+        </Prose>
+        <Formula>
+          voltage round a loop = −dΦ/dt, &nbsp; Φ = flux of B through it
+        </Formula>
+        <Prose>With N turns, the loop is gone round N times and the voltage is N times as large.</Prose>
+      </DemoSection>
+
+      <DemoSection title="Why It Falls So Slowly" try="Drop the magnet, then change the metal. Then slit the pipe." demo={<LenzsLawDemo />} minHeight={1080}>
+        <Prose>
+          The minus sign in Faraday’s law is named after Heinrich Lenz, who gave the rule in 1834: the current that a change stirs up always acts against the change. It could not be otherwise. If the currents in the pipe helped the magnet along, it would go faster, stir up more current, and give away energy without end.
+        </Prose>
+        <Prose>
+          Falling steadily, the magnet gains no speed, and all the energy that gravity gives it goes into warming the pipe.
+        </Prose>
+      </DemoSection>
+
+      <SummaryCard title="Key Takeaways" theme="purple">
+        <ul className="space-y-2 text-sm">
+          <li>The magnetic field added up round a closed path equals μ<sub>0</sub> times the steady current through it.</li>
+          <li>A changing magnetic flux makes a voltage round its edge. The faster the change and the more turns, the more volts.</li>
+          <li>The current it drives opposes the change. That is conservation of energy at work.</li>
         </ul>
-      </section>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also:{' '}
+          <Link href="/electromagnetism/maxwell-equations" className={LINK}>
+            Maxwell’s Equations
+          </Link>{' '}
+          for the term that Ampère’s law lacks when currents are not steady, <Link href="/electromagnetism/motors-and-generators" className={LINK}>Motors and Generators</Link> for what engineers made of Faraday’s law, and{' '}
+          <ModuleLink href="/vector-calculus/stokes-and-divergence">Stokes and the Divergence Theorem</ModuleLink> for the step from loops to points.
+        </p>
+      </SummaryCard>
     </ElectromagnetismPageLayout>
   );
 }

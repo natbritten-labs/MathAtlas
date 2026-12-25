@@ -1,342 +1,130 @@
 'use client';
 
-import React, { useRef, useEffect, useState } from 'react';
-import { RangeInput, ToggleButton } from '@/components/shared/DemoControls';
+import { useRef, useState } from 'react';
+import { ActionButton, DemoControls, DemoFrame, DemoStat } from '@/components/shared/DemoControls';
+import { ringMove } from '@/lib/relativity/waves';
+import { Callout, clamp, disc, fmt, Grip, INK, Keep, Key, label, LabeledSlider, Legend, line, Pair, Panel, PlayButtons, polyline, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
 
-// ---------------------------------------------------------------------------
-// Gravitational Wave Polarization Modes
-// ---------------------------------------------------------------------------
-// Visualizes h+ and hx polarization by deforming a ring of test particles.
-//   h+: stretches along x, compresses along y (and vice versa)
-//   hx: same pattern rotated 45 degrees
-// ---------------------------------------------------------------------------
-
-type PolarizationMode = 'plus' | 'cross';
-
-function drawPolarization(
-  ctx: CanvasRenderingContext2D,
-  W: number,
-  H: number,
-  mode: PolarizationMode,
-  phase: number,
-  amplitude: number,
-) {
-  ctx.clearRect(0, 0, W, H);
-  ctx.fillStyle = '#0a0a1a';
-  ctx.fillRect(0, 0, W, H);
-
-  const cx = W / 2;
-  const cy = H * 0.45;
-  const baseRadius = Math.min(W, H) * 0.28;
-  const nParticles = 32;
-
-  // Draw reference circle (undeformed ring)
-  ctx.strokeStyle = 'rgba(107, 114, 128, 0.25)';
-  ctx.lineWidth = 1;
-  ctx.setLineDash([4, 4]);
-  ctx.beginPath();
-  ctx.arc(cx, cy, baseRadius, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.setLineDash([]);
-
-  // Draw coordinate axes
-  ctx.strokeStyle = 'rgba(107, 114, 128, 0.15)';
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(cx - baseRadius * 1.4, cy);
-  ctx.lineTo(cx + baseRadius * 1.4, cy);
-  ctx.moveTo(cx, cy - baseRadius * 1.4);
-  ctx.lineTo(cx, cy + baseRadius * 1.4);
-  ctx.stroke();
-
-  // Axis labels
-  ctx.fillStyle = '#6b7280';
-  ctx.font = '11px serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('x', cx + baseRadius * 1.45, cy + 4);
-  ctx.fillText('y', cx + 4, cy - baseRadius * 1.4);
-
-  // Compute deformed ring positions
-  const h = amplitude * Math.cos(phase);
-
-  const particles: { x: number; y: number }[] = [];
-
-  for (let i = 0; i < nParticles; i++) {
-    const theta = (2 * Math.PI * i) / nParticles;
-    const cosT = Math.cos(theta);
-    const sinT = Math.sin(theta);
-
-    let dx: number, dy: number;
-
-    if (mode === 'plus') {
-      // h+ polarization: stretch along x while compressing along y
-      dx = baseRadius * cosT * (1 + h / 2);
-      dy = baseRadius * sinT * (1 - h / 2);
-    } else {
-      // hx polarization: same pattern rotated 45 degrees (dx ~ y0, dy ~ x0)
-      dx = baseRadius * cosT + (h / 2) * baseRadius * sinT;
-      dy = baseRadius * sinT + (h / 2) * baseRadius * cosT;
-    }
-
-    particles.push({ x: cx + dx, y: cy + dy });
-  }
-
-  // Draw connections between adjacent particles (ring outline)
-  ctx.strokeStyle = 'rgba(245, 158, 11, 0.3)';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  for (let i = 0; i <= nParticles; i++) {
-    const p = particles[i % nParticles];
-    if (i === 0) ctx.moveTo(p.x, p.y);
-    else ctx.lineTo(p.x, p.y);
-  }
-  ctx.stroke();
-
-  // Draw particles
-  for (let i = 0; i < nParticles; i++) {
-    const p = particles[i];
-
-    // Larger dots every 4th particle
-    const isKey = i % 4 === 0;
-    const radius = isKey ? 4 : 2.5;
-
-    // Color: amber with brightness modulated by deformation
-    const theta = (2 * Math.PI * i) / nParticles;
-    let strain: number;
-    if (mode === 'plus') {
-      strain = Math.abs(h * Math.cos(2 * theta));
-    } else {
-      strain = Math.abs(h * Math.sin(2 * theta));
-    }
-
-    const r = Math.floor(245 - strain * 40);
-    const g = Math.floor(158 + strain * 50);
-    const b = Math.floor(11 + strain * 80);
-    const alpha = 0.8 + strain * 0.2;
-
-    ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Glow for key particles
-    if (isKey) {
-      ctx.fillStyle = `rgba(245, 158, 11, ${0.15 + strain * 0.2})`;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, radius * 2.5, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
-  // Draw arrows showing stretch/compression directions
-  const arrowLen = baseRadius * 0.25 * Math.abs(h);
-  ctx.strokeStyle = h > 0 ? 'rgba(34, 211, 238, 0.6)' : 'rgba(239, 68, 68, 0.6)';
-  ctx.lineWidth = 1.5;
-
-  if (mode === 'plus') {
-    // Horizontal arrows (stretch or compress)
-    if (Math.abs(h) > 0.02) {
-      const sign = h > 0 ? 1 : -1;
-      // Right arrow
-      drawArrow(ctx, cx + baseRadius * 1.15, cy, cx + baseRadius * 1.15 + sign * arrowLen, cy);
-      // Left arrow
-      drawArrow(ctx, cx - baseRadius * 1.15, cy, cx - baseRadius * 1.15 - sign * arrowLen, cy);
-      // Top arrow (opposite sign)
-      drawArrow(ctx, cx, cy - baseRadius * 1.15, cx, cy - baseRadius * 1.15 + sign * arrowLen);
-      // Bottom arrow (opposite sign)
-      drawArrow(ctx, cx, cy + baseRadius * 1.15, cx, cy + baseRadius * 1.15 - sign * arrowLen);
-    }
-  } else {
-    // Diagonal arrows for cross polarization
-    if (Math.abs(h) > 0.02) {
-      const sign = h > 0 ? 1 : -1;
-      const d = baseRadius * 1.15 / Math.sqrt(2);
-      const a = arrowLen / Math.sqrt(2);
-      drawArrow(ctx, cx + d, cy - d, cx + d + sign * a, cy - d - sign * a);
-      drawArrow(ctx, cx - d, cy + d, cx - d - sign * a, cy + d + sign * a);
-      drawArrow(ctx, cx - d, cy - d, cx - d + sign * a, cy - d + sign * a);
-      drawArrow(ctx, cx + d, cy + d, cx + d - sign * a, cy + d - sign * a);
-    }
-  }
-
-  // Mode label
-  ctx.fillStyle = '#f59e0b';
-  ctx.font = 'bold 16px serif';
-  ctx.textAlign = 'center';
-  ctx.fillText(mode === 'plus' ? 'h+ (plus)' : 'h\u00D7 (cross)', cx, H * 0.86);
-
-  // Strain readout
-  ctx.fillStyle = '#9ca3af';
-  ctx.font = '11px monospace';
-  ctx.fillText(`h = ${h.toFixed(3)}`, cx, H * 0.92);
-
-  // Waveform at bottom
-  const waveY = H * 0.96;
-  const waveW = W * 0.6;
-  const waveH2 = 15;
-  const waveX0 = (W - waveW) / 2;
-
-  ctx.strokeStyle = 'rgba(245, 158, 11, 0.3)';
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(waveX0, waveY);
-  ctx.lineTo(waveX0 + waveW, waveY);
-  ctx.stroke();
-
-  ctx.strokeStyle = '#f59e0b';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  for (let i = 0; i <= 200; i++) {
-    const t = i / 200;
-    const px = waveX0 + t * waveW;
-    const wavePhase = t * Math.PI * 4;
-    const py = waveY - amplitude * Math.cos(wavePhase) * waveH2 / amplitude;
-    if (i === 0) ctx.moveTo(px, py);
-    else ctx.lineTo(px, py);
-  }
-  ctx.stroke();
-
-  // Current phase marker
-  const markerT = ((phase % (Math.PI * 4)) / (Math.PI * 4) + 1) % 1;
-  const markerX = waveX0 + markerT * waveW;
-  ctx.fillStyle = '#ffffff';
-  ctx.beginPath();
-  ctx.arc(markerX, waveY - h * waveH2 / amplitude, 3, 0, Math.PI * 2);
-  ctx.fill();
-}
-
-function drawArrow(
-  ctx: CanvasRenderingContext2D,
-  x1: number, y1: number, x2: number, y2: number,
-) {
-  const headLen = 6;
-  const dx = x2 - x1;
-  const dy = y2 - y1;
-  const angle = Math.atan2(dy, dx);
-
-  ctx.beginPath();
-  ctx.moveTo(x1, y1);
-  ctx.lineTo(x2, y2);
-  ctx.lineTo(x2 - headLen * Math.cos(angle - 0.5), y2 - headLen * Math.sin(angle - 0.5));
-  ctx.moveTo(x2, y2);
-  ctx.lineTo(x2 - headLen * Math.cos(angle + 0.5), y2 - headLen * Math.sin(angle + 0.5));
-  ctx.stroke();
-}
-
+const TAU = 2 * Math.PI;
+/** A ring of floating masses, seen face on, as a wave comes straight at you. */
 export function PolarizationModes() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const animRef = useRef<number>(0);
-  const phaseRef = useRef(0);
-
-  const [mode, setMode] = useState<PolarizationMode>('plus');
-  const [amplitude, setAmplitude] = useState(0.3);
-  const [frequency, setFrequency] = useState(1);
-  const [isRunning, setIsRunning] = useState(true);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const parent = canvas.parentElement;
-    if (!parent) return;
-
-    const dpr = Math.min(window.devicePixelRatio, 2);
-    const w = parent.clientWidth;
-    const h = 440;
-    canvas.width = Math.floor(w * dpr);
-    canvas.height = Math.floor(h * dpr);
-    canvas.style.width = `${w}px`;
-    canvas.style.height = `${h}px`;
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    ctx.scale(dpr, dpr);
-
-    function draw() {
-      animRef.current = requestAnimationFrame(draw);
-
-      if (isRunning) {
-        phaseRef.current += 0.03 * frequency;
-      }
-
-      drawPolarization(ctx!, w, h, mode, phaseRef.current, amplitude);
-    }
-
-    draw();
-
-    return () => {
-      cancelAnimationFrame(animRef.current);
-    };
-  }, [mode, amplitude, frequency, isRunning]);
+  const box = useRef<HTMLDivElement>(null);
+  const [plus, setPlus] = useState(0.5);
+  const [cross, setCross] = useState(0);
+  const [lag, setLag] = useState(0);
+  const [arm, setArm] = useState(0);
+  const [t, setT] = useState(0.1);
+  const [running, setRunning] = useRunning();
+  useSimLoop((dt) => setT((v) => v + 0.42 * dt), running, box);
+  const wave = (time: number): [number, number] => [plus * Math.cos(TAU * time), cross * Math.cos(TAU * time - lag)];
+  const [hp, hc] = wave(t);
+  /** Difference between the two arms of an L turned by `arm`. */
+  const signal = (time: number) => {
+    const [p, c] = wave(time);
+    return p * Math.cos(2 * arm) + c * Math.sin(2 * arm);
+  };
+  const loud = Math.hypot(plus * Math.cos(2 * arm) + cross * Math.sin(2 * arm) * Math.cos(lag), cross * Math.sin(2 * arm) * Math.sin(lag));
+  const most = Math.sqrt((plus ** 2 + cross ** 2 + Math.sqrt((plus ** 2 - cross ** 2) ** 2 + (2 * plus * cross * Math.cos(lag)) ** 2)) / 2);
+  const round = plus > 0.05 && Math.abs(plus - cross) < 0.03 && Math.abs(Math.sin(lag)) > 0.98;
+  const geo = (w: number, h: number) => ({ u: Math.min(w, h) / 3.4, cx: w / 2, cy: h / 2 });
 
   return (
-    <div className="bg-card rounded-lg border border-border overflow-hidden">
-      <div className="w-full bg-[#0a0a1a]">
-        <canvas ref={canvasRef} className="w-full" style={{ height: 440 }} />
+    <DemoFrame>
+      <div ref={box}>
+        <Pair>
+          <Panel title="Floating masses, the wave coming towards you">
+            <Stage
+              label="A ring of masses stretched and squeezed by a passing wave, with a detector's two arms"
+              height={(w) => clamp(w * 0.9, 300, 400)}
+              draw={(ctx, w, h) => {
+                const { u, cx, cy } = geo(w, h);
+                const at = (x: number, y: number): [number, number] => {
+                  const [a, b] = ringMove(x, y, hp, hc);
+                  return [cx + a * u, cy - b * u];
+                };
+                for (let k = -6; k <= 6; k++) {
+                  const v = k * 0.28;
+                  polyline(ctx, [at(v, -1.68), at(v, 1.68)], INK.grid, 1);
+                  polyline(ctx, [at(-1.68, v), at(1.68, v)], INK.grid, 1);
+                }
+                ctx.setLineDash([4, 4]);
+                ctx.strokeStyle = INK.old;
+                ctx.beginPath();
+                ctx.arc(cx, cy, u, 0, TAU);
+                ctx.stroke();
+                ctx.setLineDash([]);
+                for (const r of [0.5, 1]) for (let i = 0; i < (r === 1 ? 24 : 12); i++) {
+                  const a = (i * TAU) / (r === 1 ? 24 : 12);
+                  disc(ctx, ...at(r * Math.cos(a), r * Math.sin(a)), r === 1 ? 5 : 3.5, INK.mass);
+                }
+                for (const s of [0, 1]) {
+                  const a = arm + (s * Math.PI) / 2;
+                  const end = at(1.25 * Math.cos(a), 1.25 * Math.sin(a));
+                  line(ctx, cx, cy, ...end, s ? INK.exact : INK.data, 3.4);
+                  disc(ctx, ...end, 4.5, s ? INK.exact : INK.data);
+                }
+              }}
+              overlay={(w, h) => {
+                const { u, cx, cy } = geo(w, h);
+                const turn = (a: number) => setArm(((a % Math.PI) + Math.PI) % Math.PI);
+                return <Grip x={cx + 1.45 * u * Math.cos(arm)} y={cy - 1.45 * u * Math.sin(arm)} colour={INK.event} name="Turn the detector" value={`${fmt((arm * 180) / Math.PI, 0)} degrees`} onMove={(x, y) => turn(Math.atan2(cy - y, x - cx))} onNudge={(d, e) => turn(arm + 0.05 * (d + e))} />;
+              }}
+            />
+          </Panel>
+          <Panel title="One arm’s length minus the other’s" tone={INK.light}>
+            <Stage
+              label="Signal of the detector against time"
+              height={(w) => clamp(w * 0.9, 240, 400)}
+              draw={(ctx, w, h) => {
+                const mid = h / 2;
+                const k = (h / 2 - 30) / 0.9;
+                line(ctx, 0, mid, w, mid, INK.axis);
+                label(ctx, 'now', w - 8, 13, INK.dim, 'right', SMALL);
+                label(ctx, 'time →', 8, h - 12, INK.dim, 'left', SMALL);
+                polyline(ctx, Array.from({ length: 200 }, (_, i) => [(i / 199) * w, mid - k * clamp(signal(t - 3 * (1 - i / 199)), -1, 1)]), INK.light, 2.6);
+                disc(ctx, w - 5, mid - k * signal(t), 5, INK.light);
+              }}
+            />
+          </Panel>
+        </Pair>
       </div>
-
-      <div className="p-4 border-t border-border bg-muted/50 space-y-4">
-        {/* Mode toggle */}
-        <div>
-          <span className="text-sm font-medium text-foreground/80 block mb-2">
-            Polarization Mode
-          </span>
-          <div className="flex gap-2">
-            <ToggleButton
-              pressed={mode === 'plus'}
-              onPressedChange={() => setMode('plus')}
-              size="default"
-            >
-              h+ (plus)
-            </ToggleButton>
-            <ToggleButton
-              pressed={mode === 'cross'}
-              onPressedChange={() => setMode('cross')}
-              size="default"
-            >
-              h&#x00D7; (cross)
-            </ToggleButton>
-          </div>
+      <DemoControls>
+        <Legend>
+          <Key colour={INK.mass} dot>free masses</Key>
+          <Key colour={INK.data}>first arm</Key>
+          <Key colour={INK.exact}>second arm</Key>
+          <Key colour={INK.light}>signal</Key>
+        </Legend>
+        <div className="grid gap-4 sm:grid-cols-3">
+          <LabeledSlider label="Plus: along the axes" value={plus} min={0} max={0.6} step={0.01} displayValue={fmt(plus, 2)} onValueChange={setPlus} />
+          <LabeledSlider label="Cross: along the diagonals" value={cross} min={0} max={0.6} step={0.01} displayValue={fmt(cross, 2)} onValueChange={setCross} />
+          <LabeledSlider label="Cross comes later by" value={lag} min={0} max={Math.PI} step={0.01} displayValue={`${fmt((lag / TAU) * 100, 0)}% of a wave`} onValueChange={setLag} />
         </div>
-
-        {/* Amplitude slider */}
-        <div>
-          <label className="block text-sm font-medium text-foreground/80 mb-1">
-            Amplitude: {amplitude.toFixed(2)}
-          </label>
-          <RangeInput
-            min={0.05}
-            max={0.5}
-            step={0.01}
-            value={amplitude}
-            onChange={(e) => setAmplitude(Number(e.target.value))}
-            className="w-full"
-          />
+        <div className="flex flex-wrap gap-2">
+          <PlayButtons running={running} onToggle={() => setRunning(!running)} />
+          <ActionButton onClick={() => { setPlus(0.5); setCross(0); }}>Plus only</ActionButton>
+          <ActionButton onClick={() => { setPlus(0); setCross(0.5); }}>Cross only</ActionButton>
+          <ActionButton onClick={() => { setPlus(0.45); setCross(0.45); setLag(Math.PI / 2); }}>From above an orbit</ActionButton>
         </div>
-
-        {/* Frequency slider */}
-        <div>
-          <label className="block text-sm font-medium text-foreground/80 mb-1">
-            Frequency: {frequency.toFixed(1)}x
-          </label>
-          <RangeInput
-            min={0.2}
-            max={3}
-            step={0.1}
-            value={frequency}
-            onChange={(e) => setFrequency(Number(e.target.value))}
-            className="w-full"
-          />
+        <div className="grid grid-cols-2 gap-3">
+          <DemoStat value={most ? `${fmt((100 * loud) / most, 0)}%` : '—'} label="of the best signal, at this angle" />
+          <DemoStat value={`${fmt((arm * 180) / Math.PI, 0)}°`} label="detector turned by" />
         </div>
-
-        {/* Play/Pause */}
-        <ToggleButton
-          pressed={isRunning}
-          onPressedChange={() => setIsRunning((r) => !r)}
-          size="default"
-        >
-          {isRunning ? 'Pause' : 'Play'}
-        </ToggleButton>
-      </div>
-    </div>
+        <Callout>
+          {most < 0.02 ? (
+            <>No wave. Turn up plus or cross.</>
+          ) : round ? (
+            <>The ellipse keeps its shape and simply turns, half as fast as the wave repeats. This is the wave you receive when you look straight down on an orbiting pair. Every detector angle hears it equally well.</>
+          ) : loud / most < 0.12 ? (
+            <>Deaf. Both arms stretch and shrink together, so their difference is nothing. Turn the detector by 45° and it hears best.</>
+          ) : loud / most > 0.97 ? (
+            <>Best angle: one arm grows just as the other shrinks. Now turn the detector to where it hears nothing.</>
+          ) : (
+            <>No mass moves towards you or away; all the motion is across the wave’s path. As one direction stretches, the other shrinks, and the area of the ring hardly changes. A quarter turn brings the pattern back with its sign reversed.</>
+          )}
+        </Callout>
+      </DemoControls>
+      <Keep name="arm" value={arm} min={-7} max={7} onRestore={setArm} />
+    </DemoFrame>
   );
 }

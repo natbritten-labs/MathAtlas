@@ -1,150 +1,76 @@
-'use client';
-
-import { MeasureTheoryPageLayout } from '@/components/MeasureTheory/MeasureTheoryPageLayout';
+import React from 'react';
+import { PageHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Formula, Theorem, TheoremProof } from '@/components/ProofTechniques/shared/Proof';
+import { MeasureTheoryPageLayout } from '@/components/MeasureTheory/MeasureTheoryPageLayout';
+import { DemoSection, LessonLink, Prose } from '@/components/MeasureTheory/shared/DemoSection';
+import { BandOfHeights } from '@/components/MeasureTheory/Functions/BandOfHeights';
+import { StepsFromBelow } from '@/components/MeasureTheory/Functions/StepsFromBelow';
+import { BuyUniformity } from '@/components/MeasureTheory/Functions/BuyUniformity';
 
 export default function MeasurableFunctionsPage() {
   return (
     <MeasureTheoryPageLayout slug="measurable-functions">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Measurable Functions: The Right Class of Maps
-        </h2>
-        <p className="text-foreground/80">
-          To integrate a function, you need to measure the set where it takes each range of values.
-          Functions that allow this are called measurable, and they include every function you are
-          likely to meet.
+      <PageHeader title="Measurable Functions" theme="rose">
+        <p>
+          For how much of the day is it warmer than 20 degrees? To answer, collect the moments when it is, and measure that set of moments. A function is measurable when every question of this kind has an answer. That turns out to be a very mild demand.
         </p>
-        <DeepDive title="Measurable Functions: The Right Class of Maps" accentColor="rose">
-          <p>
-            In calculus, we integrate continuous functions. In Lebesgue theory, the class of
-            integrable functions is vastly larger — but not <em>every</em> function can be
-            integrated. The right condition is <strong>measurability</strong>: a function
-            f : X → ℝ is measurable (with respect to a σ-algebra F on X) if for every Borel set
-            B ⊆ ℝ, the preimage f⁻¹(B) = {'{'}x ∈ X : f(x) ∈ B{'}'} belongs to F.
-          </p>
-          <p>
-            This preimage condition ensures that we can &quot;measure&quot; the set of points where
-            f takes values in any reasonable range. In practice, it suffices to check the condition
-            for sets of the form (−∞, a] for all a ∈ ℝ, since these generate the Borel σ-algebra.
-            Every continuous function is measurable (preimages of open sets are open, hence Borel),
-            but measurability is much more permissive: monotone functions, limits of continuous
-            functions, and even the characteristic function of the rationals are all measurable.
-          </p>
-          <p>
-            Measurable functions are closed under the algebraic operations (sums, products, scalar
-            multiples) and under limits. The closure under limits is the decisive advantage over
-            continuous functions: if fₙ → f pointwise and each fₙ is measurable, then f is
-            measurable. This stability under limits is exactly what is needed for a powerful
-            integration theory.
-          </p>
-        </DeepDive>
-        <DeepDive title="The Preimage Characterization" accentColor="rose">
-          <p>
-            The definition of measurability through preimages is both natural and powerful. A
-            function f : (X, F) → (ℝ, B(ℝ)) is measurable if and only if any of the following
-            equivalent conditions hold: (1) f⁻¹((a, ∞)) ∈ F for all a ∈ ℝ, (2) f⁻¹([a, ∞)) ∈ F
-            for all a, (3) f⁻¹((−∞, a)) ∈ F for all a, or (4) f⁻¹((−∞, a]) ∈ F for all a. Any
-            one of these implies the full Borel-preimage condition because these sets generate B(ℝ).
-          </p>
-          <p>
-            The preimage perspective also makes compositions well-behaved: if f : X → ℝ is
-            measurable and g : ℝ → ℝ is Borel measurable, then g ∘ f is measurable. This is because
-            (g ∘ f)⁻¹(B) = f⁻¹(g⁻¹(B)), and g⁻¹(B) is Borel when g is Borel measurable and B is
-            Borel. In particular, |f|, f², max(f, 0), and min(f, 0) are all measurable when f is.
-          </p>
-          <p>
-            For extended real-valued functions (taking values in [−∞, +∞]), measurability is defined
-            analogously, and the sets f⁻¹({'{'}+∞{'}'}) and f⁻¹({'{'}−∞{'}'}) must be measurable.
-            This extension is essential for dealing with suprema, infima, and limits of sequences of
-            functions, which can naturally take infinite values.
-          </p>
-        </DeepDive>
-        <DeepDive title="Simple Functions as Building Blocks" accentColor="rose">
-          <p>
-            A <strong>simple function</strong> is a measurable function that takes only finitely many
-            values. Every simple function can be written as φ = Σᵢ₌₁ⁿ aᵢ · χ<sub>E<sub>i</sub></sub>, where
-            a₁, …, aₙ are distinct real numbers and E₁, …, Eₙ are pairwise disjoint measurable
-            sets whose union is X. Here χ<sub>E</sub> denotes the characteristic (indicator) function of E.
-          </p>
-          <p>
-            Simple functions play the role in Lebesgue theory that step functions play in Riemann
-            integration. Their integral is defined in the obvious way: ∫ φ dμ = Σᵢ aᵢ · μ(Eᵢ).
-            This definition is unambiguous and satisfies all the linearity and monotonicity properties
-            we expect. The key difference from Riemann step functions is that the sets Eᵢ can be
-            <em>any</em> measurable sets, not just intervals.
-          </p>
-          <p>
-            The <strong>approximation theorem</strong> states that every non-negative measurable
-            function f is the pointwise limit of an increasing sequence of simple functions:
-            0 ≤ φ₁ ≤ φ₂ ≤ … ≤ f with φₙ → f pointwise. If f is bounded, the convergence is
-            uniform. This approximation from below is the bridge that connects simple functions to
-            the full Lebesgue integral — we define ∫ f dμ = limₙ ∫ φₙ dμ.
-          </p>
-        </DeepDive>
-        <DeepDive title="Littlewood&apos;s Three Principles" accentColor="rose">
-          <p>
-            J.E. Littlewood articulated three guiding principles that capture the essence of
-            Lebesgue&apos;s theory: (1) every measurable set is &quot;nearly&quot; a finite union of
-            intervals, (2) every measurable function is &quot;nearly&quot; continuous, and (3) every
-            convergent sequence of measurable functions &quot;nearly&quot; converges uniformly. The
-            word &quot;nearly&quot; is made precise by allowing exceptions on sets of arbitrarily
-            small measure.
-          </p>
-          <p>
-            The second principle is formalized by <strong>Lusin&apos;s theorem</strong>: if
-            f : [a, b] → ℝ is measurable and ε &gt; 0, there exists a closed set F ⊆ [a, b] with
-            m([a, b] \ F) &lt; ε such that f restricted to F is continuous. In other words, a
-            measurable function is continuous except on a set of arbitrarily small measure. This does
-            not mean f is &quot;almost everywhere continuous&quot; — the exceptional set changes with
-            ε — but it means measurable functions are never far from being continuous.
-          </p>
-          <p>
-            The third principle is <strong>Egoroff&apos;s theorem</strong>: if fₙ → f pointwise
-            almost everywhere on a set E of finite measure, then for every ε &gt; 0, there exists a
-            measurable subset F ⊆ E with m(E \ F) &lt; ε such that fₙ → f uniformly on F. Egoroff&apos;s
-            theorem is a powerful tool because uniform convergence is much easier to work with than
-            pointwise convergence — and Egoroff tells us that pointwise convergence is &quot;almost&quot;
-            uniform.
-          </p>
-        </DeepDive>
-        <DeepDive title="From Measurable Functions to Integration" accentColor="rose">
-          <p>
-            The theory of measurable functions is the foundation on which the Lebesgue integral is
-            built. The construction proceeds in stages: first define the integral for simple
-            functions (a finite sum), then extend to non-negative measurable functions (via
-            approximation by simple functions), and finally to general measurable functions (by
-            writing f = f⁺ − f⁻ and integrating each part separately).
-          </p>
-          <p>
-            The closure of measurable functions under limits is the key property that makes
-            the convergence theorems (Monotone Convergence, Dominated Convergence) possible. Without
-            it, we could not guarantee that the limit of a sequence of integrable functions is even
-            measurable, let alone integrable. This is the fundamental reason Lebesgue&apos;s theory
-            is superior to Riemann&apos;s for the purposes of modern analysis.
-          </p>
-          <p>
-            In probability theory, measurable functions are called <strong>random variables</strong>.
-            The preimage condition ensures that events like {'{'}X ≤ a{'}'} are in the σ-algebra of
-            events and can be assigned probabilities. The distribution of a random variable is the
-            pushforward measure μ<sub>X</sub>(B) = P(X⁻¹(B)), and expectations are Lebesgue integrals.
-            Measure theory and probability are thus two faces of the same coin.
-          </p>
-        </DeepDive>
-      </section>
+      </PageHeader>
 
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-rose-50 to-pink-50 dark:from-rose-900/20 dark:to-pink-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>A function is measurable when the preimage of every Borel set is measurable.</li>
-          <li>Every non-negative measurable function is a rising limit of simple functions.</li>
-          <li>Lusin and Egoroff: measurable is nearly continuous, pointwise is nearly uniform.</li>
+      <DemoSection title="Where Does It Land?" try="Drag the two blue edges of the band, then type a function of your own." demo={<BandOfHeights />} minHeight={860}>
+        <Theorem kind="Definition" accent="rose">
+          A function f is <strong>measurable</strong> when, for every height t, the set of points where f(x) &gt; t is measurable.
+        </Theorem>
+        <Prose>
+          Bands follow from this, since a band is “above one height, but not above another”. Every continuous function passes: where it is above t it stays above t for a while, so the set is a union of open intervals. Sums, products and limits of measurable functions are measurable as well. To leave the family you need something like the sets of <LessonLink slug="non-measurable-sets">Non-Measurable Sets</LessonLink>, which take endless choosing to make.
+        </Prose>
+        <DeepDive title="Why limits stay in the family" accentColor="rose">
+          <p>Let f be the greatest value among f<sub>1</sub>, f<sub>2</sub>, f<sub>3</sub>, … at each point. Then f(x) &gt; t exactly when some f<sub>n</sub>(x) &gt; t, so</p>
+          <Formula>
+            {'{f > t}'} = {'{'}f<sub>1</sub> &gt; t{'}'} ∪ {'{'}f<sub>2</sub> &gt; t{'}'} ∪ {'{'}f<sub>3</sub> &gt; t{'}'} ∪ …
+          </Formula>
+          <p>
+            A list of measurable sets has a measurable union, so f is measurable. Least values work in the same way, and a limit is made from the two. Limits of continuous functions do not stay continuous. This is a main reason for working with the larger family.
+          </p>
+        </DeepDive>
+      </DemoSection>
+
+      <DemoSection title="Staircases from Below" try="Raise n and watch the steps fill the space under the curve. Try the function that runs off to infinity." demo={<StepsFromBelow />} minHeight={840}>
+        <TheoremProof
+          kind="Theorem"
+          accent="rose"
+          statement={<>Every measurable function that is never negative is the limit of a rising sequence of <strong>simple functions</strong>, which take only finitely many values.</>}
+        >
+          <p>
+            At stage n round f(x) down to a multiple of 2<sup>−n</sup>, and use n in place of anything larger. Only finitely many heights are left. Each is taken where f lies in a band, and that set is measurable. Halving the spacing never lowers a rounded value, so the steps rise. As soon as n is larger than f(x), the step lies within 2<sup>−n</sup> of it.
+          </p>
+        </TheoremProof>
+        <Prose>
+          The steps cut the height, not the axis. That is what lets them follow a function that jumps about wildly, and <LessonLink slug="lebesgue-integration">The Lebesgue Integral</LessonLink> is built on them.
+        </Prose>
+      </DemoSection>
+
+      <DemoSection title="Uniform Convergence for a Small Fee" try="Lower the tolerance, choose how much length to give up, and jump to the first n that will do." demo={<BuyUniformity />} minHeight={900}>
+        <Theorem name="Severini 1910, Egorov 1911" accent="rose">
+          Suppose measurable functions on a set of finite measure converge at almost every point. Then for every δ &gt; 0 a set of measure less than δ can be taken away so that on the rest they converge uniformly.
+        </Theorem>
+        <Prose>
+          The powers of x go to 0 at each point below 1, but never all together: near 1 there is always one that lags. Cut off any sliver at that end, and the rest goes down as one. Carlo Severini and Dmitri Egorov found independently that this always works. The amber line in the demo is the greatest value still to come at each point, and where it is under the tolerance the matter is settled for good.
+        </Prose>
+      </DemoSection>
+
+      <SummaryCard title="Key Takeaways" theme="rose">
+        <ul className="space-y-2 text-sm">
+          <li>A function is measurable when the set where it exceeds any given height can be measured.</li>
+          <li>The family is closed under limits, as the continuous functions are not.</li>
+          <li>Simple functions with finitely many values climb to any function that is never negative.</li>
+          <li>On a set of finite measure, convergence at almost every point is nearly uniform convergence.</li>
         </ul>
-      </section>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also: <LessonLink slug="modes-of-convergence">Modes of Convergence</LessonLink> for the other ways to converge, <LessonLink slug="probability-as-measure">Probability as Measure</LessonLink>, where measurable functions are called random variables, and <ModuleLink href="/real-analysis">Real Analysis</ModuleLink> for uniform convergence itself.
+        </p>
+      </SummaryCard>
     </MeasureTheoryPageLayout>
   );
 }

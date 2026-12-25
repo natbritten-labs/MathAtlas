@@ -3,37 +3,22 @@
 import React from 'react';
 import { ModulePageLayout, ModuleConfig } from '@/components/shared/ModulePageLayout';
 import { GroupTheoryIcon } from '@/components/shared/ModuleIcons';
-import {
-  getGroupTheoryPageInfo,
-  getPreviousGroupTheoryPage,
-  getNextGroupTheoryPage,
-} from '@/lib/group-theory-config';
+import { lessonNavigation } from '@/lib/lesson-navigation';
+import { GROUP_THEORY_PAGES } from '@/lib/group-theory-config';
 
-const GROUP_THEORY_CONFIG: ModuleConfig = {
+const CONFIG: ModuleConfig = {
   name: 'Group Theory',
   route: '/group-theory',
   accentColor: 'teal',
   icon: <GroupTheoryIcon />,
 };
 
-interface GroupTheoryPageLayoutProps {
-  slug: string;
-  children: React.ReactNode;
-}
+const navigation = lessonNavigation(GROUP_THEORY_PAGES);
 
-export function GroupTheoryPageLayout({
-  slug,
-  children,
-}: GroupTheoryPageLayoutProps) {
+export function GroupTheoryPageLayout({ slug, children }: { slug: string; children: React.ReactNode }) {
   return (
-    <ModulePageLayout
-      slug={slug}
-      moduleConfig={GROUP_THEORY_CONFIG}
-      getPageInfo={getGroupTheoryPageInfo}
-      getPreviousPage={getPreviousGroupTheoryPage}
-      getNextPage={getNextGroupTheoryPage}
-    >
-      {children}
+    <ModulePageLayout slug={slug} moduleConfig={CONFIG} {...navigation}>
+      <div className="space-y-12">{children}</div>
     </ModulePageLayout>
   );
 }

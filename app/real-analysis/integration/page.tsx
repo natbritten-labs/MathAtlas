@@ -1,163 +1,66 @@
-'use client';
-
+import React from 'react';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { RealAnalysisPageLayout } from '@/components/RealAnalysis/RealAnalysisPageLayout';
-import { DeepDive } from '@/components/shared/DeepDive';
-import {
-  RiemannSumsDemo,
-  UpperLowerSums,
-  IntegrabilityConditions,
-  FundamentalTheoremDemo,
-  ImproperIntegrals,
-} from '@/components/RealAnalysis/integration';
+import { Closing, Drawer, Fact, LessonLink, Opening, Part, Proved, Prose } from '@/components/RealAnalysis/shared/Part';
+import { UpperLowerSums } from '@/components/RealAnalysis/Integration/UpperLowerSums';
+import { IntegrabilityConditions } from '@/components/RealAnalysis/Integration/IntegrabilityConditions';
+import { FundamentalTheoremDemo } from '@/components/RealAnalysis/Integration/FundamentalTheoremDemo';
 
 export default function IntegrationPage() {
   return (
     <RealAnalysisPageLayout slug="integration">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Building the Integral from Rectangles
-        </h2>
-        <p className="text-foreground/80">
-          An integral is an area built from rectangles. Make the rectangles thinner below
-          and watch the estimates close in on one answer, or fail to.
-        </p>
-      </section>
+      <Opening title="Riemann’s Integral">
+        What is the area under a curve? You can’t measure it with a ruler, but you can name an area that is surely too small and another that is surely too large. When the two can be brought as close together as you like, only one number is left between them.
+      </Opening>
 
-      {/* Demo 1: Riemann Sums */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Riemann Sums
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Choose left, right, midpoint, or random sample points, then add rectangles.
-          Every choice closes in on the same area.
-        </p>
-        <RiemannSumsDemo />
-        <DeepDive title="Riemann Sums" accentColor="emerald">
-          <p>
-            The Riemann integral is built from approximating areas with rectangles.
-            We partition an interval, form upper and lower sums, and take limits as
-            the partition becomes finer. A function is <strong>Riemann integrable</strong> when
-            the upper and lower integrals agree.
-          </p>
-          <p>
-            Approximate the integral by summing rectangle areas. Choose left, right, midpoint,
-            or random sample points. Watch convergence as you increase the number of rectangles.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Regardless of how sample points are chosen within each
-            subinterval, the Riemann sum converges to the same value for integrable functions.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="Too Little and Too Much"
+        intro={<>Tap the picture to cut the interval, or let the machine choose where a cut does the most good. Green is certainly area, red is still in doubt.</>}
+        demo={<UpperLowerSums />}
+        minHeight={950}
+      >
+        <Fact kind="Definition" name="Riemann integral, in the form given by Darboux in 1875">
+          Let f be bounded on the interval from a to b. If the greatest lower bound of its upper sums equals the least upper bound of its lower sums, that number is the integral of f from a to b.
+        </Fact>
+        <Prose>The boxes do not come from trying many values of x. They are computed with bounds that hold for a whole piece at once, so the two sums are guarantees. Try sin(1/x): the red never leaves the start of the interval, but it can be squeezed into a sliver as thin as you like.</Prose>
+        <Drawer title="Why every continuous function can be integrated">
+          <p>A function that is continuous on a closed interval is uniformly continuous there: for any ε there is one δ such that values at points less than δ apart differ by less than ε.</p>
+          <p>Cut the interval into pieces shorter than δ. On each piece the upper box is at most ε taller than the lower one. So the area in doubt is at most ε(b − a), and ε was as small as we liked.</p>
+        </Drawer>
+      </Part>
 
-      {/* Demo 2: Upper and Lower Sums */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Upper and Lower Darboux Sums
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Add subintervals and watch the upper and lower sums squeeze together.
-        </p>
-        <UpperLowerSums />
-        <DeepDive title="Upper and Lower Darboux Sums" accentColor="emerald">
-          <p>
-            The upper sum uses supremums, the lower sum uses infimums. For integrable functions,
-            they squeeze together as the partition refines.
-          </p>
-          <p>
-            <strong>Key insight:</strong> A bounded function f is integrable on [a, b] if and only if
-            for every &epsilon; &gt; 0, there exists a partition P with U(f, P) - L(f, P) &lt; &epsilon;.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="Integrating Popcorn"
+        intro={<>This function is 1/q at the fraction p/q in lowest terms, and 0 at every irrational number. Choose where each piece of a Riemann sum reads its height by painting high or low, and try to keep the sum away from 0.</>}
+        demo={<IntegrabilityConditions />}
+        minHeight={900}
+      >
+        <Fact name="Henri Lebesgue">A bounded function on an interval has a Riemann integral exactly when the points where it is not continuous can be covered by intervals of total length as small as you like.</Fact>
+        <Prose>The popcorn function is broken at every fraction, and fractions are everywhere. But there are only countably many, and a list of points can be covered by intervals of total length as small as you like. Dirichlet’s function is broken at every single point. To give it an integral you need <ModuleLink href="/measure-theory/lebesgue-integration">another way of adding up</ModuleLink>.</Prose>
+      </Part>
 
-      {/* Demo 3: Integrability Conditions */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          When is a Function Integrable?
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Compare Thomae&apos;s function T(x) with the Dirichlet function D(x) as you add
-          subintervals. One gap shrinks toward zero; the other never does.
-        </p>
-        <IntegrabilityConditions />
-        <DeepDive title="When is a Function Integrable?" accentColor="emerald">
-          <p>
-            Continuous functions are always integrable. But what about discontinuous functions?
-            Explore the surprising integrability of Thomae&apos;s function and the failure of
-            the Dirichlet function.
-          </p>
-          <p>
-            <strong>Key insight:</strong> By Lebesgue&apos;s criterion, a bounded function is Riemann
-            integrable if and only if its set of discontinuities has measure zero.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="Draw a Rate, Get a Total"
+        intro={<>Draw how fast water flows into a tank; below zero it flows out. The second picture shows how much is in it. Then zoom in on the amber point.</>}
+        demo={<FundamentalTheoremDemo />}
+        minHeight={1000}
+      >
+        <Proved kind="Theorem" name="fundamental theorem of calculus" statement={<>Let f be integrable from a to b, and let F(t) be its integral from a to t. If f is continuous at t, then F′(t) = f(t).</>}>
+          <p>Take any ε. Because f is continuous at t, its values stay between f(t) − ε and f(t) + ε on some short interval around t.</p>
+          <p>For a small h &gt; 0, the difference F(t + h) − F(t) is the integral over the piece from t to t + h. So it lies between (f(t) − ε)h and (f(t) + ε)h. Divide by h: the quotient is within ε of f(t). For h &lt; 0 it goes the same way.</p>
+        </Proved>
+        <Prose>There is a companion: if G has the derivative f everywhere from a to b, and f is integrable, then the integral of f is G(b) − G(a). That is what makes integrals computable by formula. The condition matters. A derivative can be unbounded, and then it has no Riemann integral at all.</Prose>
+      </Part>
 
-      {/* Demo 4: Fundamental Theorem of Calculus */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          The Fundamental Theorem of Calculus
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Move x and watch the accumulated area F(x) grow. The slope of F always matches
-          the height of f at x.
-        </p>
-        <FundamentalTheoremDemo />
-        <DeepDive title="The Fundamental Theorem of Calculus" accentColor="emerald">
-          <p>
-            The FTC connects differentiation and integration: the derivative of the accumulation
-            function F(x) = &int;[a,x] f(t) dt equals f(x). See this relationship in action.
-          </p>
-          <p>
-            <strong>Key insight:</strong> If f is continuous and F(x) = &int;[a,x] f(t) dt,
-            then F&apos;(x) = f(x). Integration and differentiation are inverse operations.
-          </p>
-          <p>
-            <strong>FTC Part 2</strong> &mdash; if F is an antiderivative of f on [a, b],
-            then &int;[a,b] f(x) dx = F(b) - F(a)
-          </p>
-        </DeepDive>
-      </section>
-
-      {/* Demo 5: Improper Integrals */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Improper Integrals
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick a function and push the upper bound toward infinity. The partial integrals
-          either level off or keep growing.
-        </p>
-        <ImproperIntegrals />
-        <DeepDive title="Improper Integrals" accentColor="emerald">
-          <p>
-            What happens when integration limits extend to infinity or the integrand is unbounded?
-            Some improper integrals converge to finite values, others diverge. The convergence
-            behavior often mirrors that of infinite series.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Improper integrals are defined as limits of proper
-            integrals. The comparison test for integrals parallels the comparison test for series,
-            linking the two convergence theories.
-          </p>
-        </DeepDive>
-      </section>
-
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-emerald-900/20 dark:to-teal-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>A function is integrable when upper and lower sums can be squeezed together.</li>
-          <li>The rate of change of accumulated area is the height of the curve.</li>
-          <li>Integrals can be computed with antiderivatives: F(b) - F(a).</li>
-          <li>Riemann integrable means bounded with a measure-zero set of discontinuities.</li>
-        </ul>
-      </section>
+      <Closing
+        points={[
+          <>The integral is the one number between all lower sums and all upper sums, if there is only one.</>,
+          <>A function may be broken at infinitely many points and still have an integral.</>,
+          <>Where the rate is continuous, the slope of the total is the rate.</>,
+        ]}
+      >
+        <LessonLink slug="when-limits-swap">When Limits Swap</LessonLink> for integrals of a whole sequence of functions, <ModuleLink href="/integral-calculus">Integral Calculus</ModuleLink> for ways to find integrals, and <ModuleLink href="/measure-theory">Measure Theory</ModuleLink> for what came after Riemann.
+      </Closing>
     </RealAnalysisPageLayout>
   );
 }

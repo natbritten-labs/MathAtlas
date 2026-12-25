@@ -1,140 +1,104 @@
-'use client';
-
-import { RelativityPageLayout } from '@/components/Relativity/RelativityPageLayout';
+import React from 'react';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { PageHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
-import { LightConeExplorer } from '@/components/Relativity/SpacetimeDiagrams/LightConeExplorer';
-import { TwinParadoxSimulator } from '@/components/Relativity/SpacetimeDiagrams/TwinParadoxSimulator';
-import { WorldlineComposer } from '@/components/Relativity/SpacetimeDiagrams/WorldlineComposer';
-import { PenroseDiagramFlat } from '@/components/Relativity/SpacetimeDiagrams/PenroseDiagramFlat';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Formula, TheoremProof } from '@/components/ProofTechniques/shared/Proof';
+import { RelativityPageLayout } from '@/components/Relativity/RelativityPageLayout';
+import { DemoSection, LINK, Prose } from '@/components/Relativity/shared/DemoSection';
+import { WorldlineComposer } from '@/components/Relativity/Diagrams/WorldlineComposer';
+import { LightConeExplorer } from '@/components/Relativity/Diagrams/LightConeExplorer';
+import { PenroseDiagramFlat } from '@/components/Relativity/Diagrams/PenroseDiagramFlat';
+
+export const metadata: Metadata = {
+  title: 'Spacetime Diagrams | Relativity | MathAtlas',
+  description:
+    'Draw world lines freehand and compare the clocks along them, tilt the plane of now in a three-dimensional light cone, and squeeze all of space and time into one diamond.',
+};
 
 export default function SpacetimeDiagramsPage() {
   return (
     <RelativityPageLayout slug="spacetime-diagrams">
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          The Language of Spacetime
-        </h2>
-        <p className="text-foreground/80">
-          A spacetime diagram puts time up the page and space across it. Draw on one and you can
-          see which events can affect which, and why travelers age differently.
+      <PageHeader title="Spacetime Diagrams" theme="amber">
+        <p>
+          Put space across the page and time up it, and a whole life becomes a line. Standing still is a vertical line, walking is a slight lean, and light runs at 45°. Most puzzles of relativity turn into questions about lengths and angles.
         </p>
-      </section>
+      </PageHeader>
 
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Light Cones & Causality
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Click to place events and see their light cones, then read the causal relationships
-          below. Two events are causally connected only if one lies inside the other&apos;s
-          light cone.
-        </p>
-        <LightConeExplorer />
-        <DeepDive title="The Language of Spacetime" accentColor="amber">
+      <DemoSection title="Draw a Life" try="Draw a third line that leaves one of these and comes back to it. Then switch to dragging, and look from another frame." demo={<WorldlineComposer />} minHeight={1000}>
+        <Prose>
+          The dots along a line are ticks of a clock carried along it. The more a line leans, the farther apart its ticks lie on the page, so of two people who part and meet again, the one who moved about has aged less.
+        </Prose>
+        <Formula>
+          dτ = √(dt² − dx²/c²) = dt · √(1 − v²/c²)
+        </Formula>
+        <Prose>
+          Adding up dτ along a line gives its <strong className="text-foreground">proper time</strong>, the reading of the clock that went that way. It is the length of the line, in a geometry whose Pythagoras has a minus sign. Changing frame moves
+          every dot and leaves every total alone, exactly as turning a map leaves the length of a road alone.
+        </Prose>
+      </DemoSection>
+
+      <DemoSection title="What Can Affect What" try="Drag the ring on the velocity disc and watch which events change colour. Drag the picture to walk round it." demo={<LightConeExplorer />} minHeight={1000}>
+        <TheoremProof
+          kind="Theorem"
+          name="Order in time"
+          accent="amber"
+          statement={<>If light, or anything slower, can get from event A to event B, then every observer finds A before B. If not, some observers find A first, some B, and one group finds them simultaneous.</>}
+        >
           <p>
-            Spacetime diagrams are the essential visual tool of relativity. They
-            encode the causal structure of the universe: which events can influence
-            which, what paths are possible for particles and light, and how
-            different observers experience time.
+            Let B come t after A and a distance x away, with c = 1. Someone moving at v along that direction finds a time t′ = γ(t − vx) between them. If t ≥ |x| and t &gt; 0, then t − vx &gt; 0 for every |v| &lt; 1. If t &lt; |x|, the speed v = t/x is
+            allowed and gives t′ = 0; a little faster or slower gives either sign.
+          </p>
+        </TheoremProof>
+        <Prose>
+          Relativity therefore keeps cause and effect while giving up a universal now. The events outside your light cone are neither past nor future for you; asking what is happening “right now” in another galaxy has no answer until you say who is
+          asking.
+        </Prose>
+      </DemoSection>
+
+      <DemoSection title="Infinity on a Page" try="Drag P across the red edge. Then choose “Draw one yourself” and draw a traveller in either picture." demo={<PenroseDiagramFlat />} minHeight={950}>
+        <Prose>
+          Light only cares about 45°. So squeeze t − x and t + x separately, each by an arctangent, and the endless plane shrinks into a diamond on which light still runs at 45°. Distances and times are badly distorted; what can reach what is drawn
+          perfectly. Roger Penrose began using such maps in the early 1960s.
+        </Prose>
+        <Prose>
+          They show their worth when gravity takes part. In <ModuleLink href="/black-holes">Black Holes</ModuleLink> the same kind of diagram shows at a glance why nothing gets out.
+        </Prose>
+        <DeepDive title="Why this traveller has a horizon" accentColor="amber">
+          <p>
+            A rocket that always feels the same push follows the hyperbola x² − t² = 1/a². It approaches the line t = x and never meets it, so a flash sent after that line is always just behind. Its crew could say there is a region from which no news
+            can come, bounded by a surface at the distance 1/a behind them.
+          </p>
+          <p>
+            With a push of one gravity that distance is about one light-year.{' '}
+            <Link href="/relativity/rotating-frames-and-acceleration" className={LINK}>
+              Acceleration and Rotation
+            </Link>{' '}
+            shows what the crew would measure.
           </p>
         </DeepDive>
-        <DeepDive title="Light Cones & Causality" accentColor="amber">
-          <p>
-            Every event in spacetime has a <strong>light cone</strong> — the set of
-            all points reachable by light signals. The future light cone contains
-            everything the event can influence; the past light cone contains everything
-            that could have caused it. Nothing outside the light cone can be reached.
-          </p>
-          <p>
-            <strong>Try it:</strong> Click to place events and see their light cones.
-            Drag events to check causal connections — two events are causally
-            connected only if one lies inside the other&apos;s light cone.
-          </p>
-        </DeepDive>
-      </section>
+      </DemoSection>
 
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          The Twin Paradox
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Set the traveler&apos;s speed and press Animate. Compare the proper times at the end:
-          the twin whose worldline bends at the turnaround ages less.
-        </p>
-        <TwinParadoxSimulator />
-        <DeepDive title="The Twin Paradox" accentColor="amber">
-          <p>
-            One twin stays on Earth while the other flies to a distant star and
-            returns. When they reunite, the traveler is younger. But wait — from
-            the traveler&apos;s perspective, wasn&apos;t Earth moving? The resolution
-            lies in the asymmetry: the traveler <strong>accelerates</strong> (changes
-            frames), breaking the symmetry between the two worldlines.
-          </p>
-        </DeepDive>
-      </section>
-
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Worldline Composer
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Click to place points and build a worldline, then read its total proper time. Compare
-          a straight path with a zigzag between the same endpoints: the straighter one
-          accumulates more.
-        </p>
-        <WorldlineComposer />
-        <DeepDive title="Worldline Composer" accentColor="amber">
-          <p>
-            Every object traces a <strong>worldline</strong> through spacetime.
-            Stationary objects have vertical worldlines; light has 45° worldlines.
-            The proper time experienced along a worldline depends on its shape —
-            straighter worldlines (less acceleration) accumulate the most proper time.
-          </p>
-        </DeepDive>
-      </section>
-
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Penrose Diagram of Flat Spacetime
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          All of flat spacetime squeezed into one diamond. Find the labeled infinities on its
-          edges and notice that light still travels at 45&deg;.
-        </p>
-        <PenroseDiagramFlat />
-        <DeepDive title="Penrose Diagram of Flat Spacetime" accentColor="amber">
-          <p>
-            A Penrose diagram conformally compactifies spacetime — mapping infinity
-            to a finite boundary. All of Minkowski spacetime fits in a diamond shape,
-            with light still traveling at 45°. This reveals the global causal
-            structure at a glance.
-          </p>
-        </DeepDive>
-      </section>
-
-      <section className="bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>
-            <strong>Light cones</strong> — Define the causal structure of spacetime;
-            nothing travels outside the light cone
-          </li>
-          <li>
-            <strong>Twin paradox</strong> — Acceleration breaks the symmetry;
-            the non-inertial twin ages less
-          </li>
-          <li>
-            <strong>Proper time</strong> — The elapsed time along a worldline
-            depends on its geometry
-          </li>
-          <li>
-            <strong>Penrose diagrams</strong> — Compactify infinity to reveal
-            global causal structure
-          </li>
+      <SummaryCard title="Key Takeaways" theme="amber">
+        <ul className="space-y-2 text-sm">
+          <li>A clock measures the length of its own world line, τ = ∫ √(dt² − dx²/c²). Everybody agrees on it.</li>
+          <li>Between two meetings, the straightest world line is the longest in time.</li>
+          <li>Order in time is only fixed for events that light could connect.</li>
+          <li>A Penrose diagram keeps light at 45° and brings infinity onto the page.</li>
         </ul>
-      </section>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also:{' '}
+          <Link href="/relativity/time-and-the-twins" className={LINK}>
+            Time and the Twins
+          </Link>
+          ,{' '}
+          <Link href="/relativity/paradoxes" className={LINK}>
+            Paradoxes
+          </Link>{' '}
+          and <ModuleLink href="/differential-geometry">Differential Geometry</ModuleLink> for the lengths of curves.
+        </p>
+      </SummaryCard>
     </RelativityPageLayout>
   );
 }

@@ -1,0 +1,9 @@
+Take a clock of thirty-one hours. Start at one and keep doubling. One, two, four, eight, sixteen, and then thirty-two, which is one again. You have gone round a loop of five. Start from three instead, and you get another loop of five. The first demo shows all of them turning together. There are six loops of five, thirty numbers in all, and no other arrangement would have been possible. Loops of equal length must share the hours out evenly.
+
+That is the reason for Fermat's little theorem. If p is prime, and a is not a multiple of p, then a to the power p minus one leaves remainder one. Euler extended it to every clock.
+
+The second demo proves it with beads. Make every string of five beads in two colours, and join the ends of each to form a necklace. Apart from the two necklaces in a single colour, each one can be turned into five different strings. So thirty strings fall into groups of five. With any prime number of beads the same thing happens.
+
+Now divide one by sixty-one. The decimals repeat after sixty digits. The third demo puts them on a ring, and the chords inside are the steps of long division. Turn the ring, and you read two sixty-firsts, or three sixty-firsts, from the same digits. A block this long appears when ten is a primitive root, which means that its powers reach every hour of the clock except zero. How often does that happen? Emil Artin made a precise guess in 1927, and Christopher Hooley proved it forty years later, assuming a strong form of the Riemann hypothesis.
+
+The last demo is about speed. To find the last twelve digits of the largest known prime, you need not write down all forty-one million. Square the number again and again, keep only the remainder, and forty-two small multiplications are enough.

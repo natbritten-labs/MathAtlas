@@ -1,0 +1,9 @@
+An old Chinese puzzle, from the Sunzi Suanjing, asks for a number. Divide it by three, and two are left over. Divide it by five, and three are left. Divide it by seven, and two are left. What is it? The answer is twenty-three, and the next one after that is a hundred and five further on.
+
+Behind the puzzle there is a shape. In the first demo you count on two clocks at the same time. One runs round the tube of a doughnut, and the other round the hole. As you count, the two together wind a thread over the surface. If the numbers of hours have no common factor, the thread visits every place once before it closes. So each pair of remainders belongs to exactly one number. Give the two clocks a common factor, and the thread closes too soon and leaves places empty. That is the Chinese remainder theorem.
+
+The second demo uses three wheels. Old calendars counted years in a sun cycle of twenty-eight, a moon cycle of nineteen, and a tax cycle of fifteen. These numbers share no factors. So a year is pinned down by its places in the three cycles, once in seven thousand nine hundred and eighty years. Joseph Scaliger used this in 1583 to compare dates from different calendars. Turn the wheels and see which year you get.
+
+The third demo locks a safe. A code is hidden inside a large number, and five people each receive one remainder of it. Any three of them can work out the code. Any two learn practically nothing, and the flat blue bars show why: every code remains as likely as before. Bring a third person to the table, and all the bars but one disappear.
+
+Splitting a large problem into remainders, and putting the pieces together afterwards, is also how computers handle some of their largest calculations.

@@ -1,164 +1,107 @@
-'use client';
-
-import dynamic from 'next/dynamic';
-import { RelativityPageLayout } from '@/components/Relativity/RelativityPageLayout';
+import React from 'react';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { PageHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
-const SpacetimeCurvatureMesh = dynamic(() => import('@/components/Relativity/CurvedSpacetime/SpacetimeCurvatureMesh').then(m => m.SpacetimeCurvatureMesh), { ssr: false });
-import { MetricTensorVisualizer } from '@/components/Relativity/CurvedSpacetime/MetricTensorVisualizer';
-import { ParallelTransportCurved } from '@/components/Relativity/CurvedSpacetime/ParallelTransportCurved';
-import { RiemannCurvatureDemo } from '@/components/Relativity/CurvedSpacetime/RiemannCurvatureDemo';
-const EmbeddingDiagram = dynamic(() => import('@/components/Relativity/CurvedSpacetime/EmbeddingDiagram').then(m => m.EmbeddingDiagram), { ssr: false });
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Formula, TheoremProof } from '@/components/ProofTechniques/shared/Proof';
+import { RelativityPageLayout } from '@/components/Relativity/RelativityPageLayout';
+import { DemoSection, LINK, Prose } from '@/components/Relativity/shared/DemoSection';
+import { TimeCurvatureDemo } from '@/components/Relativity/Curvature/TimeCurvatureDemo';
+import { ParallelTransportCurved } from '@/components/Relativity/Curvature/ParallelTransportCurved';
+import { MetricTensorVisualizer } from '@/components/Relativity/Curvature/MetricTensorVisualizer';
+
+export const metadata: Metadata = {
+  title: 'Curved Spacetime | Relativity | MathAtlas',
+  description:
+    'Switch off curved space and see that things still fall, carry an arrow round a loop you draw, and write a metric of your own to see its light cones, rulers and curvature.',
+};
 
 export default function CurvedSpacetimePage() {
   return (
     <RelativityPageLayout slug="curved-spacetime">
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          The Geometry of Gravity
-        </h2>
-        <p className="text-foreground/80">
-          Gravity isn&apos;t a force here. Mass curves spacetime, and objects simply follow the
-          straightest paths through the curves.
+      <PageHeader title="Curved Spacetime" theme="amber">
+        <p>
+          Gravity is usually pictured as a heavy ball on a rubber sheet. The picture shows curved <em>space</em>, and leaves out curved <em>time</em>, which is what makes an apple fall.
         </p>
-      </section>
+      </PageHeader>
 
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Spacetime Curvature Mesh
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Click the grid to place masses and drag them around. Then press Launch Particle, click
-          a start point and then a direction, and watch it orbit, scatter, or plunge with no
-          force acting on it.
-        </p>
-        <SpacetimeCurvatureMesh />
-        <DeepDive title="The Geometry of Gravity" accentColor="amber">
+      <DemoSection title="What the Rubber Sheet Leaves Out" try="The first view is the rubber sheet’s world: space is curved, time is not. Switch on curved time, then throw faster and faster things." demo={<TimeCurvatureDemo />} minHeight={1100}>
+        <Prose>
+          The sheet has a second fault. The small ball rolls into the dent because ordinary gravity pulls it down, so the picture uses gravity to explain gravity. The field of clocks above does better. Clocks run slower near the star, and a falling body
+          takes the path along which its own clock counts the most time between two events. That compromise between height and speed is the familiar arc of a thrown ball.
+        </Prose>
+        <Formula>
+          ds² ≈ −(1 − 2GM/rc²) c²dt² + (1 + 2GM/rc²)(dx² + dy² + dz²)
+        </Formula>
+        <Prose>
+          Both brackets differ from 1 by the same small amount. But in one second a thrown ball covers a few metres of space and 300,000 kilometres of time (one second, times c). The curvature of time therefore counts far more, by the factor c²/v². Only light covers
+          as much space as time, and for light the two halves are equal.
+        </Prose>
+      </DemoSection>
+
+      <DemoSection title="An Arrow Carried Home" try="Draw a loop on the map. Then try to draw one on the bent paper that turns the arrow." demo={<ParallelTransportCurved />} minHeight={1000}>
+        <TheoremProof
+          kind="Theorem"
+          name="Curvature is what a loop remembers"
+          accent="amber"
+          statement={<>On a surface, an arrow carried round a loop without being turned comes back turned by the total curvature inside: angle = ∫ K dA.</>}
+        >
           <p>
-            Einstein&apos;s revolutionary insight: gravity is not a force — it is the
-            curvature of spacetime. Mass and energy tell spacetime how to curve, and
-            curved spacetime tells objects how to move. A falling apple follows the
-            straightest possible path (a geodesic) through curved spacetime.
+            Cut the inside into small patches and carry the arrow round each. Neighbouring patches share an edge, walked once each way, so the turns along inner edges cancel and only the outer loop is left. The turns therefore add.
           </p>
           <p>
-            This page builds the geometric machinery: the metric tensor that
-            measures distances, the Riemann tensor that quantifies curvature, and
-            the visual intuition of spacetime bending under mass.
+            Round one tiny patch the turn is proportional to its area. The constant of proportion is K, which is how curvature can be defined. On a ball of radius R it is 1/R². In spacetime the same definition works in every pair of directions, and
+            the table of all the answers is Riemann’s curvature tensor.
+          </p>
+        </TheoremProof>
+        <Prose>
+          Nothing here needed a view from outside. Creatures living in the surface can carry the arrow, compare, and learn that their world is curved. Carl Friedrich Gauss proved this in 1827 and called it a remarkable theorem. We are in the same position inside
+          spacetime, and the arrows we carry are spinning gyroscopes, as in{' '}
+          <Link href="/relativity/tests-of-relativity" className={LINK}>
+            Tests of Relativity
+          </Link>
+          .
+        </Prose>
+      </DemoSection>
+
+      <DemoSection title="Write Your Own Geometry" try="Pick a start, then edit a formula. Drag the point and watch the straightest lines bend." demo={<MetricTensorVisualizer />} minHeight={1100}>
+        <Prose>
+          A <strong className="text-foreground">metric</strong> is a rule for turning steps on a map into real distances. It can change from place to place, and it is all there is to know about a geometry: straightest lines, areas, angles and curvature
+          follow from it. If one direction counts as negative, the rule describes a spacetime, and the steps whose length is zero are the paths of light.
+        </Prose>
+        <DeepDive title="From the metric to curvature" accentColor="amber">
+          <p>
+            The Christoffel symbols say how the map’s own grid lines fail to be straight: Γ<sup>a</sup>
+            <sub>bc</sub> = ½ g<sup>ad</sup>(∂<sub>b</sub>g<sub>dc</sub> + ∂<sub>c</sub>g<sub>db</sub> − ∂<sub>d</sub>g<sub>bc</sub>). They can be large in a perfectly flat place, for example in polar coordinates.
+          </p>
+          <p>
+            Curvature needs one more derivative. At any single point you can choose coordinates that make all the Γ vanish. That is the falling cabin of{' '}
+            <Link href="/relativity/equivalence-principle" className={LINK}>
+              The Equivalence Principle
+            </Link>
+            . You cannot in general make their derivatives vanish as well, and what is left is the tide.
+          </p>
+          <p>
+            The demo reads your formulas and differentiates them exactly, by carrying the first and second derivatives along with every number it computes. No small step sizes are involved.
           </p>
         </DeepDive>
-        <DeepDive title="Spacetime Curvature Mesh" accentColor="amber">
-          <p>
-            Place masses on a 3D grid and watch spacetime deform. The grid represents
-            two spatial dimensions — the depression around each mass shows how
-            spacetime curves. Glowing particles follow geodesics (the &quot;straightest&quot;
-            paths in curved space), showing how gravity emerges from geometry.
-          </p>
-          <p>
-            <strong>Try it:</strong> Click to place masses, drag to move them.
-            Launch particles and watch them orbit, scatter, or plunge —
-            all without any &quot;force&quot; acting on them. They&apos;re simply
-            following the straightest path through curved spacetime.
-          </p>
-        </DeepDive>
-      </section>
+      </DemoSection>
 
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          The Metric Tensor
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Switch between the flat, polar, and Schwarzschild-like metrics. The shading shows how
-          much each one distorts area compared with flat space.
-        </p>
-        <MetricTensorVisualizer />
-        <DeepDive title="The Metric Tensor" accentColor="amber">
-          <p>
-            The metric tensor g<sub>μν</sub> is the fundamental object of general relativity.
-            It tells you how to measure distances in curved spacetime. In flat
-            spacetime, it&apos;s the Minkowski metric. Near a massive object, the
-            metric components change — clocks run slower and rulers stretch.
-          </p>
-        </DeepDive>
-      </section>
-
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Parallel Transport & Curvature
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Press Play to carry a vector around a loop on the curved surface, then change the loop
-          size. Bigger loops enclose more curvature, so the vector comes back rotated further.
-        </p>
-        <ParallelTransportCurved />
-        <DeepDive title="Parallel Transport & Curvature" accentColor="amber">
-          <p>
-            Curvature has a precise mathematical meaning: when you parallel-transport
-            a vector around a closed loop on a curved surface, it comes back rotated.
-            The amount of rotation tells you the curvature enclosed by the loop.
-          </p>
-        </DeepDive>
-      </section>
-
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Geodesic Deviation
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick positive, negative, or zero curvature and press Play. Paths that start parallel
-          converge, spread apart, or stay parallel.
-        </p>
-        <RiemannCurvatureDemo />
-        <DeepDive title="Geodesic Deviation" accentColor="amber">
-          <p>
-            Two nearby geodesics that start parallel will converge or diverge in
-            curved spacetime. This <strong>geodesic deviation</strong> is governed
-            by the Riemann curvature tensor — the mathematical object that fully
-            encodes the curvature of spacetime.
-          </p>
-        </DeepDive>
-      </section>
-
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Embedding Diagram
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Change the mass and watch Flamm&apos;s paraboloid deepen; drag to rotate it. The depth
-          shows how much spatial distances stretch near the mass.
-        </p>
-        <EmbeddingDiagram />
-        <DeepDive title="Embedding Diagram" accentColor="amber">
-          <p>
-            The classic &quot;well in a rubber sheet&quot; — but done properly.
-            This is Flamm&apos;s paraboloid: a mathematically exact embedding of the
-            Schwarzschild spatial geometry into 3D Euclidean space. The depth
-            represents how much spatial distances are stretched near the mass.
-          </p>
-        </DeepDive>
-      </section>
-
-      <section className="bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>
-            <strong>Gravity = curvature</strong> — Mass-energy curves spacetime;
-            free objects follow geodesics through that curvature
-          </li>
-          <li>
-            <strong>Metric tensor</strong> — The fundamental object that encodes
-            distances, angles, and gravitational effects
-          </li>
-          <li>
-            <strong>Parallel transport</strong> — Reveals curvature through the
-            rotation of vectors on closed loops
-          </li>
-          <li>
-            <strong>Riemann tensor</strong> — The complete description of
-            curvature; drives geodesic deviation
-          </li>
+      <SummaryCard title="Key Takeaways" theme="amber">
+        <ul className="space-y-2 text-sm">
+          <li>Everyday gravity is curved time. Curved space matters only for things that move close to the speed of light.</li>
+          <li>Curvature can be measured from within: carry an arrow round a loop and see whether it comes back turned.</li>
+          <li>The metric turns coordinates into real times and distances, and determines everything else.</li>
         </ul>
-      </section>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also:{' '}
+          <Link href="/relativity/geodesics" className={LINK}>
+            Geodesics and Orbits
+          </Link>{' '}
+          for the straightest paths, <ModuleLink href="/differential-geometry">Differential Geometry</ModuleLink> for curved surfaces in general, and <ModuleLink href="/hyperbolic-geometry">Hyperbolic Geometry</ModuleLink> for the half-plane.
+        </p>
+      </SummaryCard>
     </RelativityPageLayout>
   );
 }

@@ -1,386 +1,191 @@
 'use client';
 
-import React, { useRef, useEffect, useState } from 'react';
-import { ToggleButton } from '@/components/shared/DemoControls';
-import { fillMathText } from '@/lib/math-text';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { ActionButton, DemoControls, DemoFrame, DemoStat } from '@/components/shared/DemoControls';
+import { withMath } from '@/components/shared/MathText';
+import { antenna, arrivalGap, HANFORD_LIVINGSTON, photonNoise, reachOf } from '@/lib/relativity/waves';
+import { arrow, Callout, clamp, disc, fmt, Grip, INK, KeepPoint, Key, label, LabeledSlider, Legend, line, Pair, Panel, polyline, sci, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
 
-// ---------------------------------------------------------------------------
-// LIGO Detector Simulation
-// ---------------------------------------------------------------------------
-// Draws an L-shaped Michelson interferometer. Laser beams travel along each arm.
-// When a gravitational wave passes, one arm stretches while the other compresses,
-// changing the interference pattern. Overlay the GW150914 signal.
-// ---------------------------------------------------------------------------
+const TAU = 2 * Math.PI;
+const H = 1e-21;
+const SAMPLE = 0.002;
+const SPAN = 0.1;
+/** Fixed noise, so that the picture only grows or shrinks as the laser is turned. */
+const NOISE = (() => {
+  let s = 4711;
+  const r = () => (s = (s * 48271) % 2147483647) / 2147483647;
+  return Array.from({ length: 600 }, () => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(TAU * r()));
+})();
+/** A short burst: a few waves of rising pitch. */
+const burst = (t: number) => (t < 0 || t > SPAN ? 0 : Math.sin(Math.PI * (t / SPAN)) ** 2 * Math.sin(TAU * (45 * t + 550 * t * t)));
 
-// Simplified GW150914 waveform (chirp shape)
-function gw150914Signal(t: number): number {
-  // t in [0, 1] representing ~0.2 seconds around merger
-  if (t < 0 || t > 1) return 0;
-
-  // Inspiral phase: increasing frequency and amplitude
-  const tMerger = 0.75;
-
-  if (t < tMerger) {
-    const tau = tMerger - t;
-    const freq = 35 + 200 * Math.pow(1 - tau / tMerger, 3);
-    const amp = 0.3 * Math.pow(1 - tau / tMerger, 1.5);
-    return amp * Math.sin(2 * Math.PI * freq * t * 0.003);
-  } else {
-    // Ringdown: decaying sinusoid
-    const tRing = t - tMerger;
-    const freq = 250;
-    const amp = 0.3 * Math.exp(-tRing * 12);
-    return amp * Math.sin(2 * Math.PI * freq * tRing * 0.003);
-  }
-}
-
-function drawLIGO(
-  ctx: CanvasRenderingContext2D,
-  W: number,
-  H: number,
-  time: number,
-  gwEnabled: boolean,
-  gwPhase: number,
-) {
-  ctx.clearRect(0, 0, W, H);
-  ctx.fillStyle = '#0a0a1a';
-  ctx.fillRect(0, 0, W, H);
-
-  // Layout: interferometer centered in upper portion
-  const iCx = W * 0.35;
-  const iCy = H * 0.35;
-  const armLength = Math.min(W, H) * 0.28;
-
-  // GW strain effect
-  const gwSignal = gwEnabled ? gw150914Signal(gwPhase) : 0;
-  const strainX = 1 + gwSignal * 0.15; // x-arm stretches
-  const strainY = 1 - gwSignal * 0.15; // y-arm compresses
-
-  const xArmEnd = { x: iCx + armLength * strainX, y: iCy };
-  const yArmEnd = { x: iCx, y: iCy - armLength * strainY };
-
-  // ---------------------------------------------------------------------------
-  // Draw arms (thick tubes)
-  // ---------------------------------------------------------------------------
-  ctx.strokeStyle = '#374151';
-  ctx.lineWidth = 12;
-  ctx.lineCap = 'round';
-
-  // X-arm
-  ctx.beginPath();
-  ctx.moveTo(iCx, iCy);
-  ctx.lineTo(xArmEnd.x, xArmEnd.y);
-  ctx.stroke();
-
-  // Y-arm
-  ctx.beginPath();
-  ctx.moveTo(iCx, iCy);
-  ctx.lineTo(yArmEnd.x, yArmEnd.y);
-  ctx.stroke();
-
-  // Arm outline
-  ctx.strokeStyle = '#4b5563';
-  ctx.lineWidth = 14;
-  ctx.globalAlpha = 0.3;
-  ctx.beginPath();
-  ctx.moveTo(iCx, iCy);
-  ctx.lineTo(xArmEnd.x, xArmEnd.y);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(iCx, iCy);
-  ctx.lineTo(yArmEnd.x, yArmEnd.y);
-  ctx.stroke();
-  ctx.globalAlpha = 1;
-
-  // ---------------------------------------------------------------------------
-  // Laser beams (animated)
-  // ---------------------------------------------------------------------------
-  const laserPhase = time * 0.05;
-  const beamSegments = 40;
-
-  // X-arm laser
-  for (let i = 0; i < beamSegments; i++) {
-    const t = i / beamSegments;
-    const tNext = (i + 1) / beamSegments;
-    const alpha = 0.3 + 0.5 * Math.abs(Math.sin((t * 20 + laserPhase) * Math.PI));
-
-    ctx.strokeStyle = `rgba(239, 68, 68, ${alpha})`;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(iCx + t * (xArmEnd.x - iCx), iCy + 1);
-    ctx.lineTo(iCx + tNext * (xArmEnd.x - iCx), iCy + 1);
-    ctx.stroke();
-
-    // Return beam (slightly offset)
-    const alphaR = 0.3 + 0.5 * Math.abs(Math.sin(((1 - t) * 20 + laserPhase) * Math.PI));
-    ctx.strokeStyle = `rgba(239, 68, 68, ${alphaR * 0.6})`;
-    ctx.beginPath();
-    ctx.moveTo(iCx + t * (xArmEnd.x - iCx), iCy - 1);
-    ctx.lineTo(iCx + tNext * (xArmEnd.x - iCx), iCy - 1);
-    ctx.stroke();
-  }
-
-  // Y-arm laser
-  for (let i = 0; i < beamSegments; i++) {
-    const t = i / beamSegments;
-    const tNext = (i + 1) / beamSegments;
-    const alpha = 0.3 + 0.5 * Math.abs(Math.sin((t * 20 + laserPhase) * Math.PI));
-
-    ctx.strokeStyle = `rgba(239, 68, 68, ${alpha})`;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(iCx + 1, iCy + t * (yArmEnd.y - iCy));
-    ctx.lineTo(iCx + 1, iCy + tNext * (yArmEnd.y - iCy));
-    ctx.stroke();
-
-    const alphaR = 0.3 + 0.5 * Math.abs(Math.sin(((1 - t) * 20 + laserPhase) * Math.PI));
-    ctx.strokeStyle = `rgba(239, 68, 68, ${alphaR * 0.6})`;
-    ctx.beginPath();
-    ctx.moveTo(iCx - 1, iCy + t * (yArmEnd.y - iCy));
-    ctx.lineTo(iCx - 1, iCy + tNext * (yArmEnd.y - iCy));
-    ctx.stroke();
-  }
-
-  // ---------------------------------------------------------------------------
-  // Beam splitter (center)
-  // ---------------------------------------------------------------------------
-  ctx.fillStyle = '#f59e0b';
-  ctx.strokeStyle = '#f59e0b';
-  ctx.lineWidth = 2;
-  ctx.save();
-  ctx.translate(iCx, iCy);
-  ctx.rotate(Math.PI / 4);
-  ctx.fillRect(-8, -2, 16, 4);
-  ctx.restore();
-
-  // Label
-  ctx.fillStyle = '#f59e0b';
-  ctx.font = '9px sans-serif';
-  ctx.textAlign = 'left';
-  ctx.fillText('beam splitter', iCx + 12, iCy + 16);
-
-  // ---------------------------------------------------------------------------
-  // Mirrors at ends
-  // ---------------------------------------------------------------------------
-  ctx.fillStyle = '#60a5fa';
-  // X-arm mirror
-  ctx.fillRect(xArmEnd.x - 3, xArmEnd.y - 10, 6, 20);
-  ctx.fillStyle = '#9ca3af';
-  ctx.font = '9px sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('mirror', xArmEnd.x, xArmEnd.y + 24);
-
-  // Y-arm mirror
-  ctx.fillStyle = '#60a5fa';
-  ctx.fillRect(yArmEnd.x - 10, yArmEnd.y - 3, 20, 6);
-  ctx.fillStyle = '#9ca3af';
-  ctx.fillText('mirror', yArmEnd.x, yArmEnd.y - 12);
-
-  // ---------------------------------------------------------------------------
-  // Laser source
-  // ---------------------------------------------------------------------------
-  ctx.fillStyle = '#ef4444';
-  ctx.fillRect(iCx - 30, iCy - 5, 18, 10);
-  ctx.fillStyle = '#9ca3af';
-  ctx.font = '9px sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('laser', iCx - 21, iCy + 18);
-
-  // ---------------------------------------------------------------------------
-  // Photodetector
-  // ---------------------------------------------------------------------------
-  ctx.fillStyle = '#22d3ee';
-  ctx.fillRect(iCx - 5, iCy + 12, 10, 18);
-  ctx.fillStyle = '#9ca3af';
-  ctx.fillText('detector', iCx, iCy + 42);
-
-  // Interference pattern at detector
-  const intPhase = gwEnabled ? gwSignal * 40 : 0;
-  const detX = iCx;
-  const detY = iCy + 50;
-  for (let dx = -20; dx <= 20; dx++) {
-    const intensity = 0.5 + 0.5 * Math.cos(dx * 0.3 + intPhase);
-    ctx.fillStyle = `rgba(34, 211, 238, ${intensity * 0.8})`;
-    ctx.fillRect(detX + dx - 0.5, detY, 1.5, 4);
-  }
-
-  // Arm length labels
-  ctx.fillStyle = '#6b7280';
-  ctx.font = '10px monospace';
-  ctx.textAlign = 'center';
-  const xLen = (armLength * strainX).toFixed(1);
-  const yLen = (armLength * strainY).toFixed(1);
-  fillMathText(ctx, `L_x = ${xLen}`, (iCx + xArmEnd.x) / 2, iCy + 28);
-  fillMathText(ctx, `L_y = ${yLen}`, iCx - 30, (iCy + yArmEnd.y) / 2);
-
-  // ---------------------------------------------------------------------------
-  // GW150914 signal plot (bottom portion)
-  // ---------------------------------------------------------------------------
-  const plotTop = H * 0.62;
-  const plotH = H * 0.32;
-  const plotLeft = W * 0.08;
-  const plotRight = W * 0.92;
-  const plotW = plotRight - plotLeft;
-  const plotMid = plotTop + plotH / 2;
-
-  // Plot background
-  ctx.fillStyle = '#0f0f23';
-  ctx.fillRect(plotLeft - 5, plotTop - 10, plotW + 10, plotH + 20);
-  ctx.strokeStyle = '#1e1e3a';
-  ctx.lineWidth = 1;
-  ctx.strokeRect(plotLeft - 5, plotTop - 10, plotW + 10, plotH + 20);
-
-  // Grid
-  ctx.strokeStyle = '#1e1e3a';
-  ctx.beginPath();
-  ctx.moveTo(plotLeft, plotMid);
-  ctx.lineTo(plotRight, plotMid);
-  ctx.stroke();
-
-  // Waveform
-  ctx.strokeStyle = gwEnabled ? '#f59e0b' : '#4b5563';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  const nPts = 300;
-  for (let i = 0; i <= nPts; i++) {
-    const t = i / nPts;
-    const px = plotLeft + t * plotW;
-    const signal = gw150914Signal(t);
-    const py = plotMid - signal * plotH * 1.2;
-    if (i === 0) ctx.moveTo(px, py);
-    else ctx.lineTo(px, py);
-  }
-  ctx.stroke();
-
-  // Current time marker
-  if (gwEnabled) {
-    const markerX = plotLeft + gwPhase * plotW;
-    ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 1;
-    ctx.setLineDash([3, 3]);
-    ctx.beginPath();
-    ctx.moveTo(markerX, plotTop - 5);
-    ctx.lineTo(markerX, plotTop + plotH + 5);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    ctx.fillStyle = '#ffffff';
-    ctx.beginPath();
-    ctx.arc(markerX, plotMid - gw150914Signal(gwPhase) * plotH * 1.2, 3, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  // Plot labels
-  ctx.fillStyle = '#9ca3af';
-  ctx.font = '11px sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('GW150914 Signal: h(t)', (plotLeft + plotRight) / 2, plotTop - 16);
-
-  ctx.font = '10px monospace';
-  ctx.fillText('time', (plotLeft + plotRight) / 2, plotTop + plotH + 16);
-  ctx.textAlign = 'right';
-  ctx.fillText('strain', plotLeft - 10, plotMid + 4);
-
-  // Merger label
-  ctx.fillStyle = '#ef4444';
-  ctx.font = '9px sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('merger', plotLeft + 0.75 * plotW, plotTop - 2);
-
-  // Status badge
-  ctx.fillStyle = gwEnabled ? '#f59e0b' : '#6b7280';
-  ctx.font = 'bold 11px sans-serif';
-  ctx.textAlign = 'left';
-  ctx.fillText(gwEnabled ? 'GW ACTIVE' : 'GW OFF', 14, 22);
-}
-
+/** Point the sky at a detector: where it hears well, where it is deaf, and how much light it takes. */
 export function LIGODetectorSim() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const animRef = useRef<number>(0);
-  const timeRef = useRef(0);
-  const gwPhaseRef = useRef(0);
-
-  const [gwEnabled, setGwEnabled] = useState(false);
-  const [isRunning, setIsRunning] = useState(true);
+  const box = useRef<HTMLDivElement>(null);
+  // Source on the sky dome: projected position in the unit disc, and which half.
+  const [at, setAt] = useState<[number, number]>([0.35, 0.3]);
+  const [log, setLog] = useState(3);
+  const [t, setT] = useState(0.066);
+  const [running] = useRunning();
+  useSimLoop((dt) => setT((v) => (v > SPAN + 0.03 ? -0.02 : v + 0.025 * dt)), running, box);
+  const sheet = useRef<HTMLCanvasElement | null>(null);
+  const [ready, setReady] = useState(false);
+  const r = Math.min(1, Math.hypot(at[0], at[1]));
+  // Equal areas on the disc are equal areas on the sky: r = √2 sin(θ/2).
+  const theta = 2 * Math.asin(r / Math.SQRT2);
+  const phi = Math.atan2(at[1], at[0]);
+  const f = antenna(theta, phi, 0);
+  const best = reachOf(theta, phi);
+  const pattern = Math.abs(f.plus) >= Math.abs(f.cross) ? Math.sign(f.plus) * best : Math.sign(f.cross) * best;
+  const watts = 10 ** log;
+  const noise = photonNoise(watts, SAMPLE);
+  const dl = H * best * 4000;
+  const heard = (best * H * 0.6 * Math.sqrt(SPAN / SAMPLE / 2)) / noise;
+  // The line through Hanford and Livingston, drawn along the horizon in this simplified sky.
+  const along = Math.sin(theta) * Math.cos(phi - 2.4);
+  const gap = arrivalGap(HANFORD_LIVINGSTON, Math.acos(clamp(along, -1, 1))) * 1000;
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const parent = canvas.parentElement;
-    if (!parent) return;
-
-    const dpr = Math.min(window.devicePixelRatio, 2);
-    const w = parent.clientWidth;
-    const h = 520;
-    canvas.width = Math.floor(w * dpr);
-    canvas.height = Math.floor(h * dpr);
-    canvas.style.width = `${w}px`;
-    canvas.style.height = `${h}px`;
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    ctx.scale(dpr, dpr);
-
-    function draw() {
-      animRef.current = requestAnimationFrame(draw);
-
-      if (isRunning) {
-        timeRef.current += 1;
-
-        if (gwEnabled) {
-          gwPhaseRef.current += 0.003;
-          if (gwPhaseRef.current > 1) {
-            gwPhaseRef.current = 0; // loop
-          }
-        }
+    const c = document.createElement('canvas');
+    c.width = c.height = 160;
+    const ctx = c.getContext('2d');
+    if (!ctx || typeof ctx.createImageData !== 'function') return;
+    const img = ctx.createImageData(160, 160);
+    for (let j = 0; j < 160; j++)
+      for (let i = 0; i < 160; i++) {
+        const x = (i + 0.5) / 80 - 1;
+        const y = 1 - (j + 0.5) / 80;
+        const q = Math.hypot(x, y);
+        const v = q > 1 ? 0 : reachOf(2 * Math.asin(q / Math.SQRT2), Math.atan2(y, x));
+        img.data.set([10 + 235 * v * v, 12 + 160 * v, 40 + 60 * v, q > 1 ? 0 : 255], 4 * (j * 160 + i));
       }
-
-      drawLIGO(ctx!, w, h, timeRef.current, gwEnabled, gwPhaseRef.current);
-    }
-
-    draw();
-
-    return () => {
-      cancelAnimationFrame(animRef.current);
-    };
-  }, [gwEnabled, isRunning]);
+    ctx.putImageData(img, 0, 0);
+    sheet.current = c;
+    setReady(true);
+  }, []);
+  const samples = useMemo(() => Array.from({ length: Math.round((SPAN + 0.04) / SAMPLE) }, (_, i) => {
+    const s = -0.02 + i * SAMPLE;
+    return { s, signal: H * pattern * burst(s), noise: NOISE[i] };
+  }), [pattern]);
+  const stretch = pattern * burst(t);
+  const put = (x: number, y: number) => {
+    const q = Math.hypot(x, y);
+    setAt(q > 0.995 ? [(x / q) * 0.995, (y / q) * 0.995] : [x, y]);
+  };
+  const geo = (w: number, h: number) => ({ R: Math.min(w, h) / 2 - 22, cx: w / 2, cy: h / 2 });
 
   return (
-    <div className="bg-card rounded-lg border border-border overflow-hidden">
-      <div className="w-full bg-[#0a0a1a]">
-        <canvas ref={canvasRef} className="w-full" style={{ height: 520 }} />
+    <DemoFrame>
+      <div ref={box}>
+        <Pair>
+          <Panel title="The sky over the detector: drag the source" tone={INK.light}>
+            <Stage<true>
+              label="Sky dome coloured by how well the detector hears each direction"
+              height={(w) => clamp(w * 0.9, 300, 380)}
+              draw={(ctx, w, h) => {
+                const { R, cx, cy } = geo(w, h);
+                if (ready && sheet.current) ctx.drawImage(sheet.current, cx - R, cy - R, 2 * R, 2 * R);
+                ctx.strokeStyle = INK.axis;
+                ctx.beginPath();
+                ctx.arc(cx, cy, R, 0, TAU);
+                ctx.stroke();
+                label(ctx, 'horizon', cx, cy + R + 11, INK.dim, 'center', SMALL);
+                arrow(ctx, cx, cy, cx + R * 0.32, cy, INK.data, 3);
+                arrow(ctx, cx, cy, cx, cy - R * 0.32, INK.exact, 3);
+              }}
+              pointer={{
+                start: (x, y, w, h) => {
+                  const { R, cx, cy } = geo(w, h);
+                  put((x - cx) / R, (cy - y) / R);
+                  return true;
+                },
+                move: (x, y, _, w, h) => {
+                  const { R, cx, cy } = geo(w, h);
+                  put((x - cx) / R, (cy - y) / R);
+                },
+              }}
+              overlay={(w, h) => {
+                const { R, cx, cy } = geo(w, h);
+                return <Grip x={cx + at[0] * R} y={cy - at[1] * R} colour={INK.event} name="Source on the sky" value={`${fmt((theta * 180) / Math.PI, 0)} degrees from overhead`} onMove={(x, y) => put((x - cx) / R, (cy - y) / R)} onNudge={(d, e) => put(at[0] + 0.03 * d, at[1] + 0.03 * e)} />;
+              }}
+            />
+          </Panel>
+          <Panel title="The detector, its stretching hugely exaggerated" tone={INK.home}>
+            <Stage
+              label="An interferometer: laser, mirrors, two arms and the light at the output"
+              height={(w) => clamp(w * 0.9, 300, 380)}
+              draw={(ctx, w, h) => {
+                const [cx, cy] = [w * 0.36, h * 0.66];
+                const L = Math.min(w * 0.5, h * 0.5);
+                const a = L * (1 + 0.16 * stretch);
+                const b = L * (1 - 0.16 * stretch);
+                line(ctx, 12, cy, cx, cy, INK.light, 3);
+                line(ctx, cx, cy, cx + a, cy, INK.light, 2.4);
+                line(ctx, cx, cy, cx, cy - b, INK.light, 2.4);
+                line(ctx, cx + L, cy - 18, cx + L, cy + 18, INK.grid, 6);
+                line(ctx, cx - 18, cy - L, cx + 18, cy - L, INK.grid, 6);
+                line(ctx, cx + a, cy - 15, cx + a, cy + 15, INK.data, 5);
+                line(ctx, cx - 15, cy - b, cx + 15, cy - b, INK.exact, 5);
+                line(ctx, cx - 12, cy + 12, cx + 12, cy - 12, INK.event, 3);
+                // Light at the output, nearly dark when the arms are equal.
+                const out = Math.sin(0.9 * stretch) ** 2;
+                line(ctx, cx, cy, cx, h - 34, `rgba(253,224,71,${0.08 + 0.9 * out})`, 3);
+                disc(ctx, cx, h - 30, 9, `rgba(253,224,71,${0.12 + 0.88 * out})`);
+                label(ctx, 'laser', 12, cy - 13, INK.dim, 'left', SMALL);
+                label(ctx, 'light sensor', cx + 16, h - 30, INK.dim, 'left', SMALL);
+                label(ctx, '4 km', cx + L / 2, cy + 14, INK.dim, 'center', SMALL);
+              }}
+            />
+          </Panel>
+        </Pair>
+        <Stage
+          label="Recorded signal over the noise of the laser light"
+          height={() => 170}
+          draw={(ctx, w, h) => {
+            label(ctx, 'arm difference as recorded', 8, 13, INK.home, 'left', SMALL);
+            const mid = h / 2 + 8;
+            const k = (h / 2 - 26) / Math.max(1.3 * H, 2.4 * noise);
+            const X = (s: number) => ((s + 0.02) / (SPAN + 0.04)) * w;
+            line(ctx, 0, mid, w, mid, INK.axis);
+            polyline(ctx, samples.map((q) => [X(q.s), mid - k * (q.signal + noise * q.noise)]), INK.home, 1.4);
+            polyline(ctx, Array.from({ length: 300 }, (_, i) => {
+              const s = -0.02 + (i / 299) * (SPAN + 0.04);
+              return [X(s), mid - k * H * pattern * burst(s)] as [number, number];
+            }), INK.light, 2);
+            line(ctx, X(clamp(t, -0.02, SPAN + 0.02)), 24, X(clamp(t, -0.02, SPAN + 0.02)), h, INK.grid, 1.5);
+          }}
+        />
       </div>
-
-      <div className="p-4 border-t border-border bg-muted/50 space-y-4">
-        <div className="flex gap-3">
-          <ToggleButton
-            pressed={gwEnabled}
-            onPressedChange={() => {
-              setGwEnabled((e) => !e);
-              gwPhaseRef.current = 0;
-            }}
-            size="default"
-          >
-            {gwEnabled ? 'GW ON' : 'GW OFF'} -- Toggle Gravitational Wave
-          </ToggleButton>
-
-          <ToggleButton
-            pressed={isRunning}
-            onPressedChange={() => setIsRunning((r) => !r)}
-            size="default"
-          >
-            {isRunning ? 'Pause' : 'Play'}
-          </ToggleButton>
+      <DemoControls>
+        <Legend>
+          <Key colour={INK.data}>first arm</Key>
+          <Key colour={INK.exact}>second arm</Key>
+          <Key colour={INK.light}>the wave alone</Key>
+          <Key colour={INK.home}>wave and noise together</Key>
+        </Legend>
+        <LabeledSlider label="Light circulating in the arms" value={log} min={0} max={6} step={0.05} displayValue={watts < 1000 ? `${fmt(watts, 0)} W` : `${fmt(watts / 1000, watts < 10000 ? 1 : 0)} kW`} onValueChange={setLog} />
+        <div className="flex flex-wrap gap-2">
+          <ActionButton onClick={() => setAt([0, 0])}>Overhead</ActionButton>
+          <ActionButton onClick={() => setAt([0.703, 0.703])}>Between the arms, low down</ActionButton>
+          <ActionButton onClick={() => setLog(5.55)}>LIGO’s light</ActionButton>
         </div>
-
-        <p className="text-xs text-gray-500">
-          LIGO uses laser interferometry to detect gravitational waves. A laser beam is split and
-          sent down two 4-km perpendicular arms. When a gravitational wave passes, it stretches
-          one arm and compresses the other, changing the interference pattern at the detector.
-          The GW150914 signal shown is the first-ever direct detection of gravitational waves
-          from a binary black hole merger.
-        </p>
-      </div>
-    </div>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <DemoStat value={`${fmt(100 * best, 0)}%`} label="of the best hearing" />
+          <DemoStat value={withMath(best < 0.005 ? '0 m' : `${sci(dl)} m`)} label="difference between the arms, at most" />
+          <DemoStat value={`${fmt(Math.abs(gap), 1)} ms`} label={`${gap >= 0 ? 'later' : 'earlier'} at a twin 3,000 km away`} />
+        </div>
+        <Callout>
+          {best < 0.08 ? (
+            <>A blind spot. The wave stretches both arms alike, and the light notices nothing. This is one reason to build more than one detector.</>
+          ) : heard < 3 ? (
+            <>The arms come to differ by {sci(dl)} metres, and a proton is about 1.7 × 10<sup>−15</sup> metres across. In {watts < 1000 ? `${fmt(watts, 0)} ${Math.round(watts) === 1 ? 'watt' : 'watts'}` : `${fmt(watts / 1000, 0)} ${Math.round(watts / 1000) === 1 ? 'kilowatt' : 'kilowatts'}`} of light there are too few photons to show it. Turn the light up.</>
+          ) : (
+            <>There it is. {best > 0.9 ? 'Straight overhead or underfoot is where the detector hears best. ' : ''}Light comes in grains, and with more grains the brightness can be measured more finely. {Math.abs(gap) < 0.05 ? 'A twin elsewhere hears the same thing at the same moment, so the wave came from somewhere on the ring of sky midway between them.' : `A twin elsewhere hears the same thing ${fmt(Math.abs(gap), 1)} ms ${gap >= 0 ? 'later' : 'earlier'}, which narrows down where it came from.`}</>
+          )}
+        </Callout>
+        <p className="text-xs leading-relaxed text-muted-foreground">The noise shown is only that of counting photons, for mirrors that send the light down each arm once. The real detectors must also beat trembling ground, warm mirrors and, at high power, the push of the light itself.</p>
+      </DemoControls>
+      <KeepPoint name="source" x={at[0]} y={at[1]} max={0.996} onRestore={(x, y) => setAt([x, y])} />
+    </DemoFrame>
   );
 }

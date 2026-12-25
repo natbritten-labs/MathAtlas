@@ -1,107 +1,79 @@
-'use client';
-
+import React from 'react';
+import type { Metadata } from 'next';
 import { LogicPageLayout } from '@/components/Logic/LogicPageLayout';
-import { DeepDive } from '@/components/shared/DeepDive';
-import { ProofRuleCardsDemo } from '@/components/Logic/ProofRuleCardsDemo';
-import { ProofTreeBuilderDemo } from '@/components/Logic/ProofTreeBuilderDemo';
-import { ClassicProofsDemo } from '@/components/Logic/ClassicProofsDemo';
+import { Closing, Drawer, Fact, Opening, Part, Prose } from '@/components/Logic/shared/Part';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { ProofTreeBuilderDemo } from '@/components/Logic/Deduction/ProofTreeBuilderDemo';
+import { ClassicProofsDemo } from '@/components/Logic/Deduction/ClassicProofsDemo';
+import { StagesOfKnowledge } from '@/components/Logic/Deduction/StagesOfKnowledge';
+
+export const metadata: Metadata = {
+  title: 'What a Proof Is: A Proof Assistant You Can Use | Mathematical Logic | MathAtlas',
+  description: 'Build natural deduction proofs by dragging facts and rules onto goals, break a proof and see where the checker stops, and find out why “p or not p” needs a special rule.',
+};
 
 export default function NaturalDeductionPage() {
   return (
     <LogicPageLayout slug="natural-deduction">
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">Natural Deduction</h2>
-        <p className="text-foreground/80">
-          Natural deduction builds proofs as trees from a few rules, one pair for
-          each connective. Browse the rules, then watch real proofs grow step by
-          step.
-        </p>
-      </section>
+      <Opening title="What a Proof Is">
+        A proof should convince someone who trusts nobody. So break it into steps that are too small to argue about. Then even a machine can check it, without understanding a word.
+      </Opening>
 
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">Proof Rule Reference</h2>
-        <p className="text-foreground/80 mb-4">
-          Click a rule card to see what it needs and what it gives you. Each
-          connective has an introduction rule (how to prove it) and an elimination
-          rule (how to use it).
-        </p>
-        <ProofRuleCardsDemo />
-        <DeepDive title="Introduction and elimination" accentColor="blue">
-          <p>
-            <strong>Natural deduction</strong> is a proof system that mirrors how mathematicians
-            actually reason. Each logical connective has introduction and elimination rules.
-            To prove A &rarr; B, assume A and derive B (introduction). Given A &rarr; B and A,
-            conclude B (elimination / modus ponens). Proofs build tree-like structures from
-            assumptions to conclusions.
-          </p>
-          <p>
-            Natural deduction has a small set of rules, each tied to a connective. Introduction
-            rules tell you how to prove a formula; elimination rules tell you how to use one.
-            Together, they form a complete system for propositional logic.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The introduction/elimination pattern is deeply
-            symmetric. In type theory, this symmetry corresponds to constructors and
-            deconstructors -- the Curry-Howard correspondence between proofs and programs.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="Your Own Proof Assistant"
+        intro={<>It rains. If it rains, the roads are full. If the roads are full, the bus is late. Prove that the bus is late: drag one fact onto another, and see what they give together.</>}
+        demo={<ProofTreeBuilderDemo />}
+        minHeight={1000}
+      >
+        <Fact kind="Rule" name="Modus ponens, and its partner">
+          From “if A then B” and A, you may conclude B. To prove “if A then B”, suppose A and prove B.
+        </Fact>
+        <Prose>Every sign has rules like these: one kind for proving it, one kind for using it. Gerhard Gentzen set them out in 1934 and called the system natural deduction, because it follows how people reason. Stanisław Jaśkowski published a similar system in the same year, found independently.</Prose>
+        <Drawer title="The rules, sign by sign">
+          <p><strong>And.</strong> To prove “A and B”, prove both. From it, take either part.</p>
+          <p><strong>Or.</strong> To prove “A or B”, prove one of them. To use it, show that your goal follows in both cases.</p>
+          <p><strong>Not.</strong> To prove “not A”, suppose A and reach a contradiction. From A and “not A” together, anything follows.</p>
+          <p><strong>For all.</strong> To prove it, take a thing about which you assume nothing. To use it, name any thing you like.</p>
+          <p><strong>There is.</strong> To prove it, give an example. To use it, call the thing by a new name, and assume nothing else about it.</p>
+          <p><strong>Contradiction.</strong> To prove A, suppose “not A” and reach a contradiction. This rule stands apart from the others, and the last demo on this page shows why.</p>
+        </Drawer>
+      </Part>
 
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">Proof Tree Builder</h2>
-        <p className="text-foreground/80 mb-4">
-          Pick a proof and step through it. The conclusion sits at the bottom, the
-          tree grows upward, and assumptions are marked once a rule discharges
-          them.
-        </p>
-        <ProofTreeBuilderDemo />
-        <DeepDive title="Reading a proof tree" accentColor="blue">
-          <p>
-            A proof tree grows upward: the conclusion sits at the root (bottom), and each
-            rule application adds premises as children. Assumptions appear as leaves. When a
-            rule discharges an assumption (like &rarr;I), it is marked as used. Step through
-            pre-built proofs to see the tree unfold.
-          </p>
-          <p>
-            <strong>Key insight:</strong> A proof tree with no undischarged assumptions is
-            a proof of a theorem -- a formula true in all interpretations. Open assumptions
-            represent hypotheses that the conclusion depends on.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="Break a Proof"
+        intro={<>These proofs are correct. Change a line, or hide a mistake and look for it yourself.</>}
+        demo={<ClassicProofsDemo />}
+        minHeight={760}
+      >
+        <Prose>Checking is easy and finding is hard. The checker reads each line once. The prover may have looked at thousands of possibilities to find those lines.</Prose>
+      </Part>
 
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">Classic Proofs Gallery</h2>
-        <p className="text-foreground/80 mb-4">
-          Choose a classic proof and step through it line by line. Notice which
-          ones need reductio ad absurdum (RAA) to finish.
-        </p>
-        <ClassicProofsDemo />
-        <DeepDive title="Classical and intuitionistic logic" accentColor="blue">
-          <p>
-            Some proofs are milestones of logic. The identity proof (p &rarr; p) is the simplest
-            non-trivial derivation. Double negation elimination (&not;&not;p &rarr; p) requires
-            the classical rule of reductio ad absurdum. The law of excluded middle
-            (p &or; &not;p) is surprisingly tricky. Walk through each one.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Without the rule of reductio ad absurdum (proof
-            by contradiction), you get intuitionistic logic, where p &or; &not;p and
-            &not;&not;p &rarr; p are not provable. The choice of rules determines which
-            logic you are working in.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="Logic Without a Judge"
+        intro={<>Suppose “true” means “established by now”. Which laws survive? Build a small history of discoveries in which “<em>p</em> or not <em>p</em>” is not established.</>}
+        demo={<StagesOfKnowledge />}
+        minHeight={760}
+      >
+        <Fact kind="Fact">
+          “<em>p</em> or not <em>p</em>” has no proof that avoids the rule of contradiction. Neither does “if not not <em>p</em>, then <em>p</em>”.
+        </Fact>
+        <Drawer title="Why would anyone do without that rule?">
+          <p>L. E. J. Brouwer objected to it from 1908 onwards. If you say that something exists, Brouwer thought, you should be able to produce it. A proof that shows only that its absence is absurd does not do that.</p>
+          <p>Constructive logic, also called intuitionistic logic, is what remains when the rule is dropped. It proves less. But what it proves says more, because a constructive proof of “there is” always contains an example, and one of “A or B” contains a decision.</p>
+          <p>Nothing is lost for good. In 1929 Valery Glivenko showed that a formula built from connectives is a classical law exactly when its double negation is a constructive one. Type ¬¬( ) around any classical law in the demo and search again.</p>
+        </Drawer>
+      </Part>
 
-      <section className="bg-gradient-to-r from-blue-50 to-sky-50 dark:from-blue-900/20 dark:to-sky-900/20 rounded-lg p-6">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">Key Takeaways</h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>Natural deduction has introduction and elimination rules for each connective.</li>
-          <li>Proof trees grow upward from the conclusion, with assumptions as leaves.</li>
-          <li>Discharging assumptions converts conditional proofs into theorems.</li>
-          <li>Classical vs intuitionistic logic differs in whether contradiction-based rules are allowed.</li>
-        </ul>
-      </section>
+      <Closing
+        points={[
+          <>A proof is a tree of steps, and each step is an instance of a small rule.</>,
+          <>A supposition may be used only inside its own part of the proof.</>,
+          <>Checking a proof needs no insight. A short program can do it.</>,
+          <>Without the rule of contradiction, “A or not A” is no longer a law.</>,
+        ]}
+      >
+        <ModuleLink href="/proof-techniques">Proof Techniques</ModuleLink>, <ModuleLink href="/logic/proofs-are-programs">Proofs Are Programs</ModuleLink>, <ModuleLink href="/logic/machines-that-prove">Machines That Prove</ModuleLink>, and <ModuleLink href="/homotopy-type-theory">Homotopy Type Theory</ModuleLink>.
+      </Closing>
     </LogicPageLayout>
   );
 }

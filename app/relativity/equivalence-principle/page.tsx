@@ -1,139 +1,107 @@
-'use client';
-
-import { RelativityPageLayout } from '@/components/Relativity/RelativityPageLayout';
+import React from 'react';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { PageHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
-import { EinsteinsElevator } from '@/components/Relativity/EquivalencePrinciple/EinsteinsElevator';
-import { GravitationalRedshift } from '@/components/Relativity/EquivalencePrinciple/GravitationalRedshift';
-import { FallingLightBeam } from '@/components/Relativity/EquivalencePrinciple/FallingLightBeam';
-import { PoundRebkaExperiment } from '@/components/Relativity/EquivalencePrinciple/PoundRebkaExperiment';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Formula, TheoremProof } from '@/components/ProofTechniques/shared/Proof';
+import { RelativityPageLayout } from '@/components/Relativity/RelativityPageLayout';
+import { DemoSection, LINK, Prose } from '@/components/Relativity/shared/DemoSection';
+import { EinsteinsElevator } from '@/components/Relativity/Falling/EinsteinsElevator';
+import { FallingLightBeam } from '@/components/Relativity/Falling/FallingLightBeam';
+import { PoundRebkaExperiment } from '@/components/Relativity/Falling/PoundRebkaExperiment';
+
+export const metadata: Metadata = {
+  title: 'The Equivalence Principle | Relativity | MathAtlas',
+  description:
+    'Try to tell a rocket from a planet inside a closed box, aim a lamp in a cabin where light falls, and repeat the Pound–Rebka experiment by counting gamma rays in a tower.',
+};
 
 export default function EquivalencePrinciplePage() {
   return (
     <RelativityPageLayout slug="equivalence-principle">
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Einstein&apos;s Happiest Thought
-        </h2>
-        <p className="text-foreground/80">
-          In a closed elevator you can&apos;t tell whether you are standing on Earth or
-          accelerating through empty space. Einstein built general relativity on that fact.
+      <PageHeader title="The Equivalence Principle" theme="amber">
+        <p>
+          In 1907, in the patent office at Bern, Einstein was struck by what he later called the happiest thought of his life: someone falling from a roof does not feel their own weight. Everything he found about gravity starts there.
         </p>
-      </section>
+      </PageHeader>
 
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Einstein&apos;s Elevator
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Choose Drop Ball or Shine Light and press Play. The elevator resting in gravity and
-          the one accelerating through space give the same result every time.
-        </p>
-        <EinsteinsElevator />
-        <DeepDive title="Einstein's Happiest Thought" accentColor="amber">
+      <DemoSection title="Tell a Planet From a Rocket" try="Throw the ball in both boxes. Then cut the cable, and finally make the box far too big." demo={<EinsteinsElevator />} minHeight={950}>
+        <Prose>
+          Everything falls alike. A feather and a hammer dropped on the airless Moon land together, and the French satellite MICROSCOPE compared titanium and platinum in orbit and found no difference in their fall to within a few parts in 10<sup>15</sup>{' '}
+          (final results, 2022). No other force is so even-handed. Einstein’s explanation is that falling things are the ones being left alone. The floor of your room is what pushes.
+        </Prose>
+        <Prose>
+          The disguise works only in a small region and for a short time. In a large box, pull changes from place to place, and freely falling balls drift together or apart. That drift cannot be removed by any choice of viewpoint, and it is what general
+          relativity calls <strong className="text-foreground">curvature</strong>.
+        </Prose>
+      </DemoSection>
+
+      <DemoSection title="Light Has to Fall" try="Raise the aim until the light hits the target. Then let the cabin fall, and aim again." demo={<FallingLightBeam />} minHeight={1000}>
+        <Formula>
+          drop across a room of width L = gL² / 2c²
+        </Formula>
+        <Prose>
+          Inside an accelerating cabin a beam of light bends, simply because the cabin moves on while the light crosses. If a cabin on a planet cannot be told from it, light bends near a planet too. No one has to assume that light has weight; it follows
+          from the disguise being perfect.
+        </Prose>
+        <Prose>
+          In 1911 Einstein used this argument for starlight passing the Sun, and got half of the right answer. The missing half is not in any small cabin. It comes from the way small cabins fit together around the Sun, in{' '}
+          <Link href="/relativity/gravity-bends-light" className={LINK}>
+            Gravity Bends Light
+          </Link>
+          .
+        </Prose>
+      </DemoSection>
+
+      <DemoSection title="Weighing Light in a Tower" try="Count for a while with the source at the top. Then turn the experiment over and go on counting." demo={<PoundRebkaExperiment />} minHeight={1150}>
+        <TheoremProof
+          kind="Theorem"
+          name="Gravity slows clocks"
+          accent="amber"
+          statement={<>Light that falls through a height h, where weight is g, arrives with its frequency raised by the fraction gh/c². A clock higher up therefore runs faster by the same fraction.</>}
+        >
           <p>
-            In 1907, Einstein realized that a person in free fall feels no gravity.
-            Conversely, an accelerating rocket in empty space feels exactly like
-            gravity. This <strong>equivalence principle</strong> — that gravitational
-            and inertial mass are identical — became the foundation of general
-            relativity. It implies that gravity isn&apos;t a force at all, but a
-            manifestation of curved spacetime.
+            Replace gravity by a rocket pushing with g. While the light crosses the height h, for a time close to h/c, the floor gains speed gh/c towards it. The Doppler effect then raises the frequency by the fraction v/c = gh/c².
+          </p>
+          <p>
+            Let the source be a clock that sends one wave per tick. In a tower where nothing changes, as many waves arrive each day as were sent. If they arrive at a higher rate by the clock at the bottom, that clock must be running slow.
+          </p>
+        </TheoremProof>
+        <Prose>
+          The effect in a tower of 22.5 metres is 2.5 parts in 10<sup>15</sup>. What made it measurable was the Mössbauer effect, found in 1958: iron nuclei held in a crystal give out gamma rays of extraordinarily pure frequency. Clocks have since
+          become so good that in 2022 a group at JILA in Colorado saw the difference within a single cloud of atoms one millimetre tall.
+        </Prose>
+        <DeepDive title="Three principles of equivalence" accentColor="amber">
+          <p>
+            The <em>weak</em> principle says that all small bodies fall alike. <em>Einstein’s</em> principle adds that in a small falling laboratory all physics apart from gravity is that of special relativity, wherever and whenever you do it. The{' '}
+            <em>strong</em> one includes gravity itself: even a body held together by its own gravity must fall like a pebble.
+          </p>
+          <p>
+            The strong version is special to Einstein’s theory. It has been tested on a neutron star that orbits together with two white dwarfs, one near and one far. It falls towards the far one just as its light partner does, to about 2 parts in a
+            million (Guillaume Voisin and colleagues, 2020).
           </p>
         </DeepDive>
-        <DeepDive title="Einstein's Elevator" accentColor="amber">
-          <p>
-            No experiment performed inside a closed elevator can distinguish between
-            uniform gravitational acceleration and rocket acceleration. Drop a ball,
-            throw a projectile, shine a light beam — the results are identical.
-          </p>
-          <p>
-            <strong>Try it:</strong> Toggle between the gravity and acceleration
-            scenarios. Drop objects and watch their trajectories — they&apos;re
-            indistinguishable from inside the elevator.
-          </p>
-        </DeepDive>
-      </section>
+      </DemoSection>
 
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Gravitational Redshift
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Raise the gravity strength and watch photons climbing upward stretch toward longer,
-          redder wavelengths.
-        </p>
-        <GravitationalRedshift />
-        <DeepDive title="Gravitational Redshift" accentColor="amber">
-          <p>
-            A photon climbing out of a gravitational field loses energy — its
-            frequency decreases and its wavelength increases (shifts toward red).
-            This is a direct consequence of the equivalence principle: in an
-            accelerating frame, photons traveling &quot;upward&quot; are redshifted.
-          </p>
-        </DeepDive>
-      </section>
-
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          The Falling Light Beam
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Switch between Inertial Frame and Elevator Frame and press Play. A beam that runs
-          straight for an outside observer curves downward inside the accelerating elevator, so
-          gravity must bend light too.
-        </p>
-        <FallingLightBeam />
-        <DeepDive title="The Falling Light Beam" accentColor="amber">
-          <p>
-            If gravity and acceleration are equivalent, then light must bend in a
-            gravitational field. A horizontal light beam in an accelerating elevator
-            curves downward — and by the equivalence principle, the same must happen
-            near a massive object. This was confirmed by Eddington&apos;s 1919 solar
-            eclipse observations.
-          </p>
-        </DeepDive>
-      </section>
-
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          The Pound-Rebka Experiment
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Watch gamma rays climb the 22.5-meter tower, then press Show Results to compare the
-          measured frequency shift with Einstein&apos;s prediction.
-        </p>
-        <PoundRebkaExperiment />
-        <DeepDive title="The Pound-Rebka Experiment" accentColor="amber">
-          <p>
-            In 1959, Pound and Rebka measured gravitational redshift directly by
-            sending gamma rays up a 22.5-meter tower at Harvard. The tiny frequency
-            shift of 2.46 &times; 10⁻¹⁵ matched Einstein&apos;s prediction precisely.
-          </p>
-        </DeepDive>
-      </section>
-
-      <section className="bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>
-            <strong>Equivalence principle</strong> — Gravity and acceleration are
-            locally indistinguishable
-          </li>
-          <li>
-            <strong>Gravitational redshift</strong> — Photons lose energy
-            climbing out of a gravitational well
-          </li>
-          <li>
-            <strong>Light bends in gravity</strong> — A direct prediction confirmed
-            by the 1919 eclipse
-          </li>
-          <li>
-            <strong>Gravity as geometry</strong> — The equivalence principle leads
-            inevitably to curved spacetime
-          </li>
+      <SummaryCard title="Key Takeaways" theme="amber">
+        <ul className="space-y-2 text-sm">
+          <li>In a small closed box, standing on a planet cannot be told from being pushed, nor falling from floating.</li>
+          <li>So light bends downwards, and lower clocks run slower, by gh/c².</li>
+          <li>Tides remain in free fall. They are the part of gravity that no viewpoint removes.</li>
         </ul>
-      </section>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also:{' '}
+          <Link href="/relativity/rotating-frames-and-acceleration" className={LINK}>
+            Acceleration and Rotation
+          </Link>{' '}
+          for clocks in a real rocket,{' '}
+          <Link href="/relativity/curved-spacetime" className={LINK}>
+            Curved Spacetime
+          </Link>{' '}
+          for what tides mean, and <ModuleLink href="/classical-mechanics">Classical Mechanics</ModuleLink> for Newton’s gravity.
+        </p>
+      </SummaryCard>
     </RelativityPageLayout>
   );
 }

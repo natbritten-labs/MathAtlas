@@ -1,0 +1,9 @@
+Gödel's sentence says of itself, I have no proof. Many people have heard of it. Few have seen it being made. So let us make one.
+
+At first, it looks impossible. Every formula has a code, which is a number. If a sentence wants to talk about itself, it must mention its own code. But here, the code of a sentence is always longer than the sentence. It does not fit inside.
+
+The first demo shows the way out. Choose a property of numbers, for example, being odd. In step one, you write down, D of x is odd. In step two, you take the code of that text. Call it m. In step three, you put m into the text, in place of the x. You see it in pink. And what is D? D is a recipe. It takes the code of a text about x, and puts that same code in for x. But that is exactly what we did. So D of m is the code of the finished sentence. In step four, the page works out both numbers, and they agree digit by digit. The sentence says, my own code is odd.
+
+Now replace odd by, has no proof. For that, arithmetic must be able to talk about proofs. The second demo shows a proof that one plus one is two, written as a single number with hundreds of digits. The checker cuts it into lines, and tests every line. Change one pair of digits, and a line turns red. Notice that this is only a calculation. So arithmetic can do it.
+
+In the third demo, we ask what would happen if the sentence had a proof after all. Press a number to make it the proof. The theory can check it. So it proves that there is a proof, which is the opposite of what the sentence says. The theory contradicts itself. If the theory is consistent, there is no such proof. And that is just what the sentence claims. So it is true.

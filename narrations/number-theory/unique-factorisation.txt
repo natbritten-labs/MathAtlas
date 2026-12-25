@@ -1,0 +1,9 @@
+Take the number seven hundred and twenty and break it into two factors. Break those into two, and keep going until nothing will split. Somebody else does the same, but makes different choices all the way down. In the first demo you can watch both of you at work. The trees look nothing alike. Yet the pieces at the ends are the same: four twos, two threes and a five.
+
+This is the fundamental theorem of arithmetic. Every whole number above one is a product of primes, and in only one way, apart from their order. It is easy to take for granted. Everybody meets it at school, and nobody seems surprised.
+
+The second demo is meant to surprise you. Add the square root of minus five to the whole numbers, and allow every sum of the form x plus y times that root. You can still add and multiply. But now six is two times three, and it is also one plus the root, times one minus the root. None of those four pieces can be split any further. The amber dots mark the numbers that will not split. Drag to another number, and look for more that come apart in two different ways.
+
+So why does it work for ordinary numbers? Because you can divide with a small remainder. The third demo shows what that takes. Draw a disc of radius one round every point of the grid. If the discs cover the plane, every quotient has a grid point nearby, and the remainder is always smaller than the divisor. Slide d upwards. For the square roots of minus one and minus two, the blue discs cover everything. For minus three they only just meet. After that, rose-coloured gaps open up, and Euclid's method no longer works in this form.
+
+In the nineteenth century, Ernst Kummer and Richard Dedekind found a repair. The numbers themselves may refuse to factor in only one way. But certain collections of numbers, called ideals, always obey.

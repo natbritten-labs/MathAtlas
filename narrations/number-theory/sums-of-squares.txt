@@ -1,0 +1,9 @@
+Thirteen is nine plus four. Twenty-nine is twenty-five plus four. But seven cannot be written as the sum of two squares, and neither can eleven. Who decides?
+
+In the first demo the question becomes a circle. If n is x squared plus y squared, then the circle whose radius is the square root of n passes through a whole point of the grid. Make the circle grow. Usually it slips between the points. At three hundred and twenty-five it meets twenty-four at once, all in amber. The answer lies in the prime factors. A prime that leaves three on division by four spoils everything, unless it appears an even number of times.
+
+That a prime leaving one is always a sum of two squares was announced by Fermat. The second demo proves it with windmills. Take seventy-three small squares, and build a windmill: one square in the middle, and four equal arms. Some windmills share an outline and differ only in how they are cut. That pairs them off, except for one, the cross. So the number of windmills is odd. Now pair them in another way, by turning over the arms. Since the number is odd, one windmill must be its own partner. Its arms are squares, and four equal squares make one larger square. So the prime is a sum of two squares.
+
+The third demo hands you some tiles and four rooms with square floors. Whatever number of tiles you start with, you can use them all. Joseph-Louis Lagrange proved that in 1770. The page will find four squares for a number of up to sixty digits.
+
+In the last demo you count all the whole points inside a circle. The count is close to the area, and dividing by the square of the radius gives you pi. But how close is it? The jagged line shows the error. Gauss asked how fast it can grow, and more than two hundred years later the exact answer is still unknown.

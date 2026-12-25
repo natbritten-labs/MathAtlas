@@ -1,167 +1,67 @@
-'use client';
-
+import React from 'react';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { RealAnalysisPageLayout } from '@/components/RealAnalysis/RealAnalysisPageLayout';
-import { DeepDive } from '@/components/shared/DeepDive';
-import {
-  EpsilonNDefinition,
-  ConvergentSequenceExplorer,
-  DivergentSequenceGallery,
-  BoundedMonotoneDemo,
-  BolzanoWeierstrassDemo,
-} from '@/components/RealAnalysis/sequences';
+import { Closing, Drawer, Fact, LessonLink, Opening, Part, Proved, Prose } from '@/components/RealAnalysis/shared/Part';
+import { EpsilonNDefinition } from '@/components/RealAnalysis/Sequences/EpsilonNDefinition';
+import { ConvergentSequenceExplorer } from '@/components/RealAnalysis/Sequences/ConvergentSequenceExplorer';
+import { BoundedMonotoneDemo } from '@/components/RealAnalysis/Sequences/BoundedMonotoneDemo';
 
 export default function SequencesPage() {
   return (
     <RealAnalysisPageLayout slug="sequences">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          The Language of Limits
-        </h2>
-        <p className="text-foreground/80">
-          A sequence converges when its terms close in on a limit and stay there. Set the
-          tolerance, watch sequences settle or fail to, and find order hiding inside
-          chaos.
-        </p>
-      </section>
+      <Opening title="Sequences and Limits">
+        “It gets closer and closer” is not good enough. The numbers 1/n get closer and closer to −1 as well. What makes 0 their limit is that they get as close as anyone could demand, and then stay there.
+      </Opening>
 
-      {/* Demo 1: Epsilon-N Definition */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          The Epsilon-N Definition of Convergence
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick a sequence, drag the epsilon slider, and press Find N. The smaller the
-          tolerance, the further out N has to go.
-        </p>
-        <EpsilonNDefinition />
-        <DeepDive title="The Epsilon-N Definition of Convergence" accentColor="emerald">
-          <p>
-            The heart of rigorous analysis: for a sequence to converge to L, we must be able to
-            trap all sufficiently late terms within any tolerance epsilon of L. Drag the epsilon slider
-            to see how the required N changes -- smaller tolerance demands going further into the
-            sequence.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Convergence means that for <em>every</em> epsilon {'>'} 0,
-            no matter how small, there exists an N such that all terms beyond index N lie within
-            ε of the limit. The universal quantifier on ε is what gives this definition
-            its power.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="The ε–N Game"
+        intro={<>Your opponent names a tolerance ε. You answer with a number N, and every term from there on has to be inside the violet band. Drag N, and drag L if you think the limit is somewhere else.</>}
+        demo={<EpsilonNDefinition />}
+        minHeight={900}
+      >
+        <Fact kind="Definition" name="limit of a sequence">
+          a<sub>n</sub> → L means: for every ε &gt; 0 there is an N such that |a<sub>n</sub> − L| &lt; ε for all n ≥ N.
+        </Fact>
+        <Prose>The order matters. The opponent speaks first, and your N may depend on ε. The sequence (−1)<sup>n</sup> shows what losing looks like: wherever you put L, a small enough ε leaves infinitely many terms outside.</Prose>
+        <Proved kind="Theorem" statement={<>A sequence has at most one limit.</>}>
+          <p>Suppose L and M were both limits, a distance d &gt; 0 apart. Take ε = d/2. From some term on all terms are closer than d/2 to L, and from some term on they are all closer than d/2 to M. A late enough term does both, so L and M are less than d/2 + d/2 = d apart. They are not.</p>
+        </Proved>
+      </Part>
 
-      {/* Demo 2: Convergent Sequence Explorer */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Convergent Sequence Explorer
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Choose a sequence and press Play to watch its terms settle toward the limit.
-          Compare how quickly different sequences get there.
-        </p>
-        <ConvergentSequenceExplorer />
-        <DeepDive title="Convergent Sequence Explorer" accentColor="emerald">
-          <p>
-            Watch sequences approach their limits in real-time. Observe how different sequences
-            converge at different rates -- some approach quickly, others more gradually. The
-            animation reveals the &quot;settling down&quot; behavior that defines convergence.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The rate of convergence varies widely. Geometric
-            sequences like (1/2)<sup>n</sup> converge exponentially, while 1/n converges much more slowly.
-            Both satisfy the ε-N definition, but the required N differs dramatically.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="All of Infinity on One Screen"
+        intro={<>Term n stands at the position 1 − 1/n, so the whole endless sequence fits and infinity is a real place at the edge. Travel towards it.</>}
+        demo={<ConvergentSequenceExplorer />}
+        minHeight={850}
+      >
+        <Prose>Nothing at the start of a sequence has any influence on its limit. You can change the first million terms and the point at infinity stays where it is. Convergence means that the picture can be completed there by a single point, in just one way.</Prose>
+      </Part>
 
-      {/* Demo 3: Divergent Sequence Gallery */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Why Sequences Fail to Converge
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick an unbounded, oscillating, or chaotic sequence, then switch on the
-          comparison with 1/n to see how it differs from one that converges.
-        </p>
-        <DivergentSequenceGallery />
-        <DeepDive title="Why Sequences Fail to Converge" accentColor="emerald">
-          <p>
-            Not all sequences converge. Explore the three main ways a sequence can diverge:
-            growing without bound (unbounded), oscillating between values without settling,
-            or behaving chaotically within bounds. Compare with convergent sequences to see
-            the difference.
-          </p>
-          <p>
-            <strong>Key insight:</strong> A sequence can be bounded yet still diverge (like
-            (-1)<sup>n</sup>), showing that boundedness alone does not guarantee convergence. Monotonicity
-            plus boundedness does -- that is the Monotone Convergence Theorem.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="One Way, and Never Past a Wall"
+        intro={<>Type a rule and repeat it. Up to the curve gives the next value, across to the dashed line makes it the current one. Drag the starting value.</>}
+        demo={<BoundedMonotoneDemo />}
+        minHeight={950}
+      >
+        <Proved kind="Theorem" name="monotone convergence" statement={<>A sequence that never goes down and never passes some bound has a limit.</>}>
+          <p>The set of its terms is bounded, so by completeness it has a least upper bound s. Take any ε &gt; 0. The number s − ε is smaller than s, so it is not an upper bound, and some term a<sub>N</sub> is larger than s − ε. All later terms are at least a<sub>N</sub> and at most s. So they all lie within ε of s.</p>
+        </Proved>
+        <Drawer title="What the theorem does for √(2 + √(2 + √(2 + …)))">
+          <p>Start with 0 and repeat x → √(2 + x). If x is less than 2, then √(2 + x) is less than √4 = 2, so the run never reaches 2. And √(2 + x) is larger than x as long as x is between 0 and 2, because 2 + x − x<sup>2</sup> = (2 − x)(1 + x) is positive there. So the run climbs and is bounded: it has a limit L.</p>
+          <p>Only now may we calculate. Letting n grow on both sides gives L = √(2 + L), so L = 2. The same calculation for x → 2x + 1 gives L = −1, which is nonsense for a run that starts at 0 and climbs past every bound. Without first knowing that there is a limit, the algebra proves nothing.</p>
+        </Drawer>
+      </Part>
 
-      {/* Demo 4: Bounded Monotone Demo */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          The Monotone Convergence Theorem
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Choose increasing or decreasing and press Animate. The terms are squeezed toward
-          the supremum or infimum and never pass it.
-        </p>
-        <BoundedMonotoneDemo />
-        <DeepDive title="The Monotone Convergence Theorem" accentColor="emerald">
-          <p>
-            A powerful result: every bounded monotone sequence must converge. An increasing
-            sequence bounded above is &quot;squeezed&quot; toward its supremum; a decreasing
-            sequence bounded below approaches its infimum. This theorem is fundamental for
-            proving convergence without knowing the limit in advance.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The Monotone Convergence Theorem relies crucially on
-            the completeness of the real numbers. In the rationals, a bounded increasing sequence
-            can &quot;converge&quot; to an irrational gap.
-          </p>
-        </DeepDive>
-      </section>
-
-      {/* Demo 5: Bolzano-Weierstrass Demo */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          The Bolzano-Weierstrass Theorem
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Generate a bounded sequence, then press Step to halve the interval, keeping the
-          half with more terms. The terms you keep form a convergent subsequence.
-        </p>
-        <BolzanoWeierstrassDemo />
-        <DeepDive title="The Bolzano-Weierstrass Theorem" accentColor="emerald">
-          <p>
-            Every bounded sequence has a convergent subsequence. This demo visualizes the bisection
-            proof: repeatedly halving the interval and selecting terms from the more populated half
-            extracts a subsequence that must converge. This theorem connects boundedness to convergence
-            in a deep way.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Bolzano-Weierstrass is equivalent to the completeness
-            of R. It says that bounded sequences, even chaotic ones, always contain hidden
-            convergent patterns.
-          </p>
-        </DeepDive>
-      </section>
-
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-emerald-900/20 dark:to-teal-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>Converging means every epsilon-band around the limit eventually holds all the terms.</li>
-          <li>Sequences diverge by growing without bound, oscillating, or wandering chaotically.</li>
-          <li>Every bounded monotone sequence converges.</li>
-          <li>Every bounded sequence has a convergent subsequence.</li>
-        </ul>
-      </section>
+      <Closing
+        points={[
+          <>A limit is won in a game: whatever ε the opponent names, you can name an N after which every term is within ε.</>,
+          <>The limit depends only on what happens far out, and there is at most one.</>,
+          <>A sequence that moves one way only and stays bounded must converge, because the real line has no holes.</>,
+          <>Bounded alone is not enough: (−1)<sup>n</sup> never settles.</>,
+        ]}
+      >
+        <LessonLink slug="limsup-and-subsequences">Limsup and Subsequences</LessonLink> for sequences that do not settle, <ModuleLink href="/differential-calculus/limits">Limits</ModuleLink> for limits of functions, and <ModuleLink href="/fractals/bifurcation">Bifurcation</ModuleLink> for what the rule 3.2x(1 − x) is hiding.
+      </Closing>
     </RealAnalysisPageLayout>
   );
 }

@@ -1,106 +1,74 @@
-'use client';
-
+import React from 'react';
+import type { Metadata } from 'next';
 import { LogicPageLayout } from '@/components/Logic/LogicPageLayout';
-import { DeepDive } from '@/components/shared/DeepDive';
-import { TableauBuilderDemo } from '@/components/Logic/TableauBuilderDemo';
-import { CountermodelFinderDemo } from '@/components/Logic/CountermodelFinderDemo';
-import { ArgumentValidatorDemo } from '@/components/Logic/ArgumentValidatorDemo';
+import { Closing, Drawer, Fact, Opening, Part, Prose } from '@/components/Logic/shared/Part';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { TableauBuilderDemo } from '@/components/Logic/Tableaux/TableauBuilderDemo';
+import { ArgumentValidatorDemo } from '@/components/Logic/Tableaux/ArgumentValidatorDemo';
+import { CountermodelFinderDemo } from '@/components/Logic/Tableaux/CountermodelFinderDemo';
+
+export const metadata: Metadata = {
+  title: 'Truth Trees: Searching for a Counterexample | Mathematical Logic | MathAtlas',
+  description: 'Grow truth trees by hand, test arguments with “for all” and “there is”, meet a tree that never ends, and search small worlds for a counterexample.',
+};
 
 export default function TableauxPage() {
   return (
     <LogicPageLayout slug="tableaux">
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">Semantic Tableaux</h2>
-        <p className="text-foreground/80">
-          A truth tree tests a formula by assuming it and breaking it apart until
-          every branch hits a contradiction or survives. Build a few and see.
-        </p>
-      </section>
+      <Opening title="Trees That Search for a Counterexample">
+        To test a claim, try your hardest to make it false. Follow every way that could happen. If each one ends in a contradiction, your failure is a proof.
+      </Opening>
 
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">Tableau Builder</h2>
-        <p className="text-foreground/80 mb-4">
-          Pick a formula and step through its tableau. ANDs extend a branch, ORs
-          split it, and a branch closes when it holds both A and &not;A.
-        </p>
-        <TableauBuilderDemo />
-        <DeepDive title="How tableaux work" accentColor="blue">
-          <p>
-            <strong>Semantic tableaux</strong> (truth trees) are a systematic method for testing
-            satisfiability. Start by assuming the formula is true, then apply decomposition rules
-            that break compound formulas into simpler ones. Some rules branch the tree (disjunctions),
-            others extend linearly (conjunctions). A branch closes when it contains both A and &not;A.
-            If all branches close, the formula is unsatisfiable.
-          </p>
-          <p>
-            Select a formula and build its tableau step by step. Conjunctions add both
-            conjuncts to the same branch. Disjunctions split the branch in two. When a
-            branch contains a contradiction (A and &not;A), mark it closed. If every branch
-            closes, the negation is unsatisfiable -- the original formula is a tautology.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Tableaux search for counterexamples. If none exist
-            (all branches close), the formula must be valid. An open branch directly provides
-            a satisfying truth assignment.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="Grow a Truth Tree"
+        intro={<>The claim starts out denied. Take the blue formulas apart until every branch is dead or finished.</>}
+        demo={<TableauBuilderDemo />}
+        minHeight={900}
+      >
+        <Fact kind="Fact">
+          A formula built from connectives is always true exactly when the tree for its denial closes on every branch.
+        </Fact>
+        <Prose>Evert Beth and Jaakko Hintikka found this method independently in 1955. Raymond Smullyan gave it the simple form used here, in a book of 1968. A truth table lists every case. A tree follows only the cases that still have a chance.</Prose>
+      </Part>
 
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">Countermodel Finder</h2>
-        <p className="text-foreground/80 mb-4">
-          Pick a formula and look for an open branch in the tableau of its
-          negation. The literals on that branch give a truth assignment that makes
-          the formula false.
-        </p>
-        <CountermodelFinderDemo />
-        <DeepDive title="Reading off a countermodel" accentColor="blue">
-          <p>
-            When a formula is not a tautology, its tableau has an open branch. Read off the
-            truth assignment from that branch: if p appears, set p = true; if &not;p appears,
-            set p = false. This gives a <strong>countermodel</strong> -- a truth assignment
-            that makes the formula false.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Tableaux are constructive: they either prove a
-            formula is valid or produce an explicit counterexample. This dual output makes
-            them more informative than truth tables for understanding why a formula fails.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="Test an Argument"
+        intro={<>Now with “for all” and “there is”. The first argument sounds absurd: in every bar there is someone such that, if they drink, everybody drinks.</>}
+        demo={<ArgumentValidatorDemo />}
+        minHeight={900}
+      >
+        <Prose>Try “the other way” and press “Keep going”. Everyone loves someone, so there is a second person, who loves a third, and so on. The branch keeps asking for new people. Yet two people who love each other would already refute the argument. The tree never thinks of using an old name for a new person.</Prose>
+        <Drawer title="Why the drinker is no paradox">
+          <p>Suppose somebody in the bar does not drink. Pick that person. “If they drink, everybody drinks” is true, because the “if” part is false. If there is no such person, everybody drinks, and then anyone will do.</p>
+          <p>The sentence says nothing about causes. “If” in logic only rules out one case: the first part true and the second false. The puzzle also needs at least one person in the bar, and first-order logic assumes that no world is empty.</p>
+        </Drawer>
+      </Part>
 
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">Argument Validator</h2>
-        <p className="text-foreground/80 mb-4">
-          Pick an argument and see whether its tableau closes. Try Affirming
-          Consequent: its open branch shows exactly how the argument fails.
-        </p>
-        <ArgumentValidatorDemo />
-        <DeepDive title="Testing arguments" accentColor="blue">
-          <p>
-            To test whether premises P&#x2081;, P&#x2082;, ... logically entail a conclusion C,
-            build a tableau for P&#x2081; &and; P&#x2082; &and; ... &and; &not;C. If all branches
-            close, the argument is valid -- there is no way the premises can be true while the
-            conclusion is false. If a branch stays open, the counterexample shows exactly how
-            the argument fails.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Many common reasoning errors, like affirming the
-            consequent (from p&rarr;q and q, concluding p), are exposed immediately by
-            the tableau method -- the open branch shows the counterexample.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="Search the Small Worlds"
+        intro={<>A counterexample is a world. So look through all worlds of one thing, then two, then three. You can also draw one yourself.</>}
+        demo={<CountermodelFinderDemo />}
+        minHeight={940}
+      >
+        <Fact kind="Fact">
+          If a world is found, the argument is invalid. If none is found up to some size, that alone proves nothing.
+        </Fact>
+        <Drawer title="Two searches that need each other">
+          <p>The tree finds a proof whenever the argument is valid. The search through small worlds finds a counterexample whenever a finite one exists. Run both side by side, and most questions get an answer.</p>
+          <p>But some arguments are invalid and have only infinite counterexamples. “Always something larger” is one of them. For those, both searches can run for ever. In 1936 Alonzo Church and Alan Turing showed that no cleverer method will close this gap for all arguments.</p>
+        </Drawer>
+      </Part>
 
-      <section className="bg-gradient-to-r from-blue-50 to-sky-50 dark:from-blue-900/20 dark:to-sky-900/20 rounded-lg p-6">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">Key Takeaways</h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>Tableaux systematically search for counterexamples by decomposing formulas into atoms.</li>
-          <li>Closed branches contain contradictions; open branches provide truth assignments.</li>
-          <li>A fully closed tableau proves validity; an open branch produces a countermodel.</li>
-          <li>Argument validity reduces to unsatisfiability of premises-and-negated-conclusion.</li>
-        </ul>
-      </section>
+      <Closing
+        points={[
+          <>A truth tree looks for a counterexample. If every branch closes, there is none.</>,
+          <>A finished open branch is a counterexample, written out.</>,
+          <>With quantifiers a tree can grow for ever, and you cannot always tell in advance.</>,
+          <>Finding no small counterexample is evidence, not a proof.</>,
+        ]}
+      >
+        <ModuleLink href="/logic/soundness-completeness">True and Provable</ModuleLink>, <ModuleLink href="/logic/sat-solvers">SAT Solvers</ModuleLink>, <ModuleLink href="/logic/what-cannot-be-decided">What Cannot Be Decided</ModuleLink>, and <ModuleLink href="/model-theory">Model Theory</ModuleLink>.
+      </Closing>
     </LogicPageLayout>
   );
 }

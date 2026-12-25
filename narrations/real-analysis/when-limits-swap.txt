@@ -1,0 +1,11 @@
+You put on your socks, and then your shoes. Try it the other way round, and you get a different result. Most sums don't mind in which order you do them. But at infinity, order can matter a great deal.
+
+In the first picture, you see a table of numbers, with two edges that lie at infinity. Each number is a fraction, and it compares two rivals. Send the first rival to infinity while the other one waits, and the value becomes one. Let the other go first, and it becomes zero. It's the same table and the same corner. But there are two roads to it, and they bring you to two different answers. And if both rivals run together, you arrive at one half.
+
+This is not a rare accident. An integral is secretly a limit. So is a derivative. When you calculate with a sequence of functions, two limits meet all the time.
+
+The second picture shows what can go wrong. Each green shape has an area of exactly one. Now watch the spike. It gets taller and thinner, and it closes in on zero. Pick any point, and soon there is nothing there any more. In the end, the function is zero everywhere, and so is its area. One whole unit has gone, and at no moment did anyone lose a bit of it. The area can also spread out until it is too thin to notice. Or it can simply walk away.
+
+The last picture is an old trap. Put a staircase around a circle, and make the steps smaller and smaller. The stairs hug the circle ever more closely. Soon you can't tell them apart. The circle is about three point one four across its rim. The stairs measure four, and they still measure four when you can't see them any more. Has something gone wrong with pi?
+
+Look through the lens. However small the steps are, each of them runs level or straight up. None ever turns to follow the curve. The stairs are close to the circle, but they never walk in its direction. And length is all about direction. Being near is not the same as being alike.

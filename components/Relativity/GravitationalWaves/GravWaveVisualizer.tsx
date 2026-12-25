@@ -1,617 +1,196 @@
 'use client';
 
-import React, { useRef, useEffect, useState, useCallback } from 'react';
-import * as THREE from 'three';
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { ActionButton, RangeInput, ToggleButton } from '@/components/shared/DemoControls';
+import { useEffect, useRef, useState } from 'react';
+import { DemoControls, DemoFrame, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
+import { quadrupole, waveTowards, type Body, type Shake } from '@/lib/relativity/waves';
+import { Callout, clamp, disc, fmt, Grip, INK, Keep, KeepPoint, Key, label, LabeledSlider, Legend, line, PlayButtons, polyline, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
 
-type Phase = 'Inspiral' | 'Merger' | 'Ringdown';
+type Mode = 'orbit' | 'hand' | 'pulse';
+const DT = 0.02;
+const SPEED = 2.2;
+const KEEP = 700;
+const REACH = 9;
+/** Bodies at time t; for the reader's hand, the second body moves opposite to the first. */
+function bodies(mode: Mode, t: number, omega: number, hand: readonly [number, number]): Body[] {
+  if (mode === 'orbit') return [1, -1].map((s) => ({ m: 1, x: s * 0.8 * Math.cos(omega * t), y: s * 0.8 * Math.sin(omega * t) }));
+  if (mode === 'hand') return [1, -1].map((s) => ({ m: 1, x: s * hand[0], y: s * hand[1] }));
+  const r = 0.75 + 0.3 * Math.sin(omega * t);
+  // A shell breathing in and out: a round body, seen edge on.
+  return Array.from({ length: 24 }, (_, i) => ({ m: 1 / 12, x: r * Math.cos((i * Math.PI) / 12), y: r * Math.sin((i * Math.PI) / 12) }));
+}
+interface Sim {
+  t: number;
+  hand: [number, number];
+  speed: [number, number];
+  q: Shake[];
+  /** Second derivatives, newest last. */
+  shakes: Shake[];
+}
+/** A round shell keeps its quadrupole equal in all three directions, and those equal parts send no wave. */
+const strain = (mode: Mode, s: Shake, phi: number) => (mode === 'pulse' ? 0 : waveTowards(s, phi));
+function advance(sim: Sim, mode: Mode, omega: number, aim: readonly [number, number]) {
+  sim.t += DT;
+  // The mass follows the reader's hand on a stiff, damped spring, so that its motion is smooth.
+  for (const i of [0, 1] as const) {
+    sim.speed[i] += DT * (60 * (aim[i] - sim.hand[i]) - 14 * sim.speed[i]);
+    sim.hand[i] += DT * sim.speed[i];
+  }
+  sim.q.push(quadrupole(bodies(mode, sim.t, omega, sim.hand)));
+  const [a, b, c] = sim.q.slice(-3);
+  if (sim.q.length > 3) sim.q.shift();
+  sim.shakes.push(c && b ? ([0, 1, 2].map((i) => (c[i] - 2 * b[i] + a[i]) / (DT * DT)) as unknown as Shake) : [0, 0, 0]);
+  if (sim.shakes.length > KEEP) sim.shakes.shift();
+}
+function start(mode: Mode, omega: number): Sim {
+  const sim: Sim = { t: 0, hand: [1.1, 0], speed: [0, 0], q: [], shakes: [] };
+  // The first view of the shaken pair: it has just been shaken.
+  for (let i = 0; i < 420; i++) advance(sim, mode, omega, mode === 'hand' && i > 120 && i < 330 ? [1.1 + 0.55 * Math.sin(i * 0.09), 0.3 * Math.sin(i * 0.045)] : [1.1, 0]);
+  return sim;
+}
 
+/** Shake masses and watch gravitational waves leave them. */
 export function GravWaveVisualizer() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
-  const animRef = useRef<number>(0);
-
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [speed, setSpeed] = useState(1.0);
-  const [massRatio, setMassRatio] = useState(1.0);
-  const [showStrainColors, setShowStrainColors] = useState(true);
-  const [phase, setPhase] = useState<Phase>('Inspiral');
-
-  // Mutable refs for animation loop access
-  const isPlayingRef = useRef(isPlaying);
-  const speedRef = useRef(speed);
-  const massRatioRef = useRef(massRatio);
-  const showStrainColorsRef = useRef(showStrainColors);
-  const phaseRef = useRef<Phase>(phase);
-
-  useEffect(() => { isPlayingRef.current = isPlaying; }, [isPlaying]);
-  useEffect(() => { speedRef.current = speed; }, [speed]);
-  useEffect(() => { massRatioRef.current = massRatio; }, [massRatio]);
-  useEffect(() => { showStrainColorsRef.current = showStrainColors; }, [showStrainColors]);
-
-  // Simulation state refs
-  const simTimeRef = useRef(0);
-  const separationRef = useRef(5.0);
-  const orbitAngleRef = useRef(0);
-  const orbitalFreqRef = useRef(0.8);
-  const mergerFlashRef = useRef(0);
-  const ringdownAmplitudeRef = useRef(0);
-  const ringdownTimeRef = useRef(0);
-  const resetFlagRef = useRef(0);
-
-  const setPhaseRef = useCallback((p: Phase) => {
-    phaseRef.current = p;
-    setPhase(p);
-  }, []);
-
-  const handleReset = useCallback(() => {
-    resetFlagRef.current++;
-  }, []);
-
+  const box = useRef<HTMLDivElement>(null);
+  const [mode, setMode] = useState<Mode>('orbit');
+  const [omega, setOmega] = useState(1.8);
+  const [aim, setAim] = useState<[number, number]>([1.1, 0]);
+  const [phi, setPhi] = useState(0.35);
+  const [, setFrame] = useState(0);
+  const sim = useRef<Sim | null>(null);
+  sim.current ??= start('orbit', 1.8);
+  const owed = useRef(0);
+  const sheet = useRef<{ c: HTMLCanvasElement; ctx: CanvasRenderingContext2D; img: ImageData } | null>(null);
+  const [running, setRunning] = useRunning();
   useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    // ---- Scene setup ----
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x030712); // gray-950
-
-    const width = container.clientWidth || 700;
-    const height = 500;
-
-    const camera = new THREE.PerspectiveCamera(55, width / height, 0.1, 200);
-    camera.position.set(18, 22, 18);
-    camera.lookAt(0, 0, 0);
-
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    container.appendChild(renderer.domElement);
-    rendererRef.current = renderer;
-
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.08;
-    controls.target.set(0, 0, 0);
-    controls.maxPolarAngle = Math.PI * 0.85;
-    controls.minDistance = 8;
-    controls.maxDistance = 60;
-
-    // ---- Lighting ----
-    const ambientLight = new THREE.AmbientLight(0x404040, 0.5);
-    scene.add(ambientLight);
-
-    const dirLight = new THREE.DirectionalLight(0xffffff, 0.6);
-    dirLight.position.set(10, 20, 10);
-    scene.add(dirLight);
-
-    // ---- Spacetime fabric mesh ----
-    const gridSize = 30;
-    const subdivisions = 60;
-    const planeGeo = new THREE.PlaneGeometry(gridSize, gridSize, subdivisions, subdivisions);
-    planeGeo.rotateX(-Math.PI / 2); // Place in XZ plane
-
-    // Initialize vertex colors
-    const vertexCount = planeGeo.attributes.position.count;
-    const colors = new Float32Array(vertexCount * 3);
-    for (let i = 0; i < vertexCount; i++) {
-      colors[i * 3] = 0.15;
-      colors[i * 3 + 1] = 0.15;
-      colors[i * 3 + 2] = 0.15;
+    const c = document.createElement('canvas');
+    c.width = 176;
+    c.height = 110;
+    const ctx = c.getContext('2d');
+    if (ctx && typeof ctx.createImageData === 'function') sheet.current = { c, ctx, img: ctx.createImageData(176, 110) };
+  }, []);
+  useSimLoop((dt) => {
+    owed.current = Math.min(0.12, owed.current + dt * 1.2);
+    while (owed.current >= DT) {
+      owed.current -= DT;
+      if (sim.current) advance(sim.current, mode, omega, aim);
     }
-    planeGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
-    const planeMat = new THREE.MeshPhongMaterial({
-      vertexColors: true,
-      side: THREE.DoubleSide,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.7,
-    });
-    const planeMesh = new THREE.Mesh(planeGeo, planeMat);
-    scene.add(planeMesh);
-
-    // Store rest positions
-    const posAttr = planeGeo.attributes.position;
-    const restY = new Float32Array(vertexCount);
-    for (let i = 0; i < vertexCount; i++) {
-      restY[i] = posAttr.getY(i);
-    }
-
-    // ---- Binary system spheres ----
-    const sphere1Geo = new THREE.SphereGeometry(0.35, 24, 24);
-    const sphere1Mat = new THREE.MeshPhongMaterial({
-      color: 0xf59e0b,
-      emissive: 0xf59e0b,
-      emissiveIntensity: 0.6,
-    });
-    const sphere1 = new THREE.Mesh(sphere1Geo, sphere1Mat);
-    scene.add(sphere1);
-
-    const sphere2Geo = new THREE.SphereGeometry(0.35, 24, 24);
-    const sphere2Mat = new THREE.MeshPhongMaterial({
-      color: 0xf59e0b,
-      emissive: 0xf59e0b,
-      emissiveIntensity: 0.6,
-    });
-    const sphere2 = new THREE.Mesh(sphere2Geo, sphere2Mat);
-    scene.add(sphere2);
-
-    // ---- Orbit trails ----
-    const trailMaxPoints = 300;
-
-    const trail1Positions = new Float32Array(trailMaxPoints * 3);
-    const trail1Geo = new THREE.BufferGeometry();
-    trail1Geo.setAttribute('position', new THREE.BufferAttribute(trail1Positions, 3));
-    trail1Geo.setDrawRange(0, 0);
-    const trail1Mat = new THREE.LineBasicMaterial({
-      color: 0xfbbf24,
-      transparent: true,
-      opacity: 0.5,
-    });
-    const trail1Line = new THREE.Line(trail1Geo, trail1Mat);
-    scene.add(trail1Line);
-
-    const trail2Positions = new Float32Array(trailMaxPoints * 3);
-    const trail2Geo = new THREE.BufferGeometry();
-    trail2Geo.setAttribute('position', new THREE.BufferAttribute(trail2Positions, 3));
-    trail2Geo.setDrawRange(0, 0);
-    const trail2Mat = new THREE.LineBasicMaterial({
-      color: 0xfbbf24,
-      transparent: true,
-      opacity: 0.5,
-    });
-    const trail2Line = new THREE.Line(trail2Geo, trail2Mat);
-    scene.add(trail2Line);
-
-    let trailIndex = 0;
-
-    // ---- Merger flash sphere ----
-    const flashGeo = new THREE.SphereGeometry(1.0, 32, 32);
-    const flashMat = new THREE.MeshBasicMaterial({
-      color: 0xffffff,
-      transparent: true,
-      opacity: 0,
-    });
-    const flashSphere = new THREE.Mesh(flashGeo, flashMat);
-    flashSphere.visible = false;
-    scene.add(flashSphere);
-
-    // ---- Merged remnant sphere (visible after merger) ----
-    const remnantGeo = new THREE.SphereGeometry(0.5, 24, 24);
-    const remnantMat = new THREE.MeshPhongMaterial({
-      color: 0xf59e0b,
-      emissive: 0xf59e0b,
-      emissiveIntensity: 0.8,
-    });
-    const remnantSphere = new THREE.Mesh(remnantGeo, remnantMat);
-    remnantSphere.visible = false;
-    scene.add(remnantSphere);
-
-    // ---- Reset simulation state ----
-    let lastResetFlag = resetFlagRef.current;
-
-    function resetSimulation() {
-      simTimeRef.current = 0;
-      separationRef.current = 5.0;
-      orbitAngleRef.current = 0;
-      orbitalFreqRef.current = 0.8;
-      mergerFlashRef.current = 0;
-      ringdownAmplitudeRef.current = 0;
-      ringdownTimeRef.current = 0;
-      trailIndex = 0;
-      trail1Geo.setDrawRange(0, 0);
-      trail2Geo.setDrawRange(0, 0);
-      sphere1.visible = true;
-      sphere2.visible = true;
-      remnantSphere.visible = false;
-      flashSphere.visible = false;
-      flashMat.opacity = 0;
-      setPhaseRef('Inspiral');
-
-      // Reset mesh
-      for (let i = 0; i < vertexCount; i++) {
-        posAttr.setY(i, restY[i]);
-        colors[i * 3] = 0.15;
-        colors[i * 3 + 1] = 0.15;
-        colors[i * 3 + 2] = 0.15;
-      }
-      posAttr.needsUpdate = true;
-      planeGeo.attributes.color.needsUpdate = true;
-      planeGeo.computeVertexNormals();
-    }
-
-    // ---- Animation loop ----
-    const dt = 1 / 60;
-
-    const animate = () => {
-      // Check for reset
-      if (resetFlagRef.current !== lastResetFlag) {
-        lastResetFlag = resetFlagRef.current;
-        resetSimulation();
-      }
-
-      if (isPlayingRef.current) {
-        const spd = speedRef.current;
-        const mRatio = massRatioRef.current;
-        const currentPhase = phaseRef.current;
-        const timeStep = dt * spd;
-
-        simTimeRef.current += timeStep;
-
-        // Mass fractions based on ratio
-        const m1Frac = mRatio / (1 + mRatio);
-        const m2Frac = 1.0 / (1 + mRatio);
-
-        // Scale sphere sizes by mass fraction
-        sphere1.scale.setScalar(0.6 + m1Frac * 0.8);
-        sphere2.scale.setScalar(0.6 + m2Frac * 0.8);
-
-        if (currentPhase === 'Inspiral') {
-          // Inspiral: separation decreases, frequency increases
-          const sep = separationRef.current;
-
-          // Chirp: frequency increases as separation decreases
-          // Simplified inspiral: separation shrinks over time
-          const shrinkRate = 0.12 * spd * (1 + mRatio) / (1 + mRatio);
-          separationRef.current = Math.max(0.3, sep - shrinkRate * dt);
-
-          // Orbital frequency scales as sep^(-3/2) (Kepler)
-          orbitalFreqRef.current = 0.8 * Math.pow(5.0 / Math.max(separationRef.current, 0.3), 1.5);
-
-          orbitAngleRef.current += orbitalFreqRef.current * timeStep;
-
-          // Position the two spheres in orbit around center
-          const r1 = separationRef.current * m2Frac;
-          const r2 = separationRef.current * m1Frac;
-          const angle = orbitAngleRef.current;
-
-          sphere1.position.set(
-            r1 * Math.cos(angle),
-            0.15,
-            r1 * Math.sin(angle)
-          );
-          sphere2.position.set(
-            -r2 * Math.cos(angle),
-            0.15,
-            -r2 * Math.sin(angle)
-          );
-
-          // Add trail points
-          const tIdx1 = (trailIndex % trailMaxPoints) * 3;
-          trail1Positions[tIdx1] = sphere1.position.x;
-          trail1Positions[tIdx1 + 1] = sphere1.position.y;
-          trail1Positions[tIdx1 + 2] = sphere1.position.z;
-
-          trail2Positions[tIdx1] = sphere2.position.x;
-          trail2Positions[tIdx1 + 1] = sphere2.position.y;
-          trail2Positions[tIdx1 + 2] = sphere2.position.z;
-
-          trailIndex++;
-          trail1Geo.attributes.position.needsUpdate = true;
-          trail2Geo.attributes.position.needsUpdate = true;
-          trail1Geo.setDrawRange(0, Math.min(trailIndex, trailMaxPoints));
-          trail2Geo.setDrawRange(0, Math.min(trailIndex, trailMaxPoints));
-
-          // Gravitational wave deformation on spacetime mesh
-          const waveAmplitude = 0.4 * (5.0 / Math.max(separationRef.current, 0.3)) * 0.3;
-          const waveSpeed = orbitalFreqRef.current * 2; // GW freq = 2x orbital freq
-          const wavePhase = simTimeRef.current * waveSpeed;
-
-          for (let i = 0; i < vertexCount; i++) {
-            const vx = posAttr.getX(i);
-            const vz = posAttr.getZ(i);
-            const dist = Math.sqrt(vx * vx + vz * vz);
-            const azimuth = Math.atan2(vz, vx);
-
-            // Quadrupolar pattern with radial propagation
-            const falloff = 1.0 / Math.max(dist * 0.3, 0.5);
-            const strain = waveAmplitude * Math.sin(wavePhase - dist * 0.8) * Math.cos(2 * azimuth) * falloff;
-
-            posAttr.setY(i, restY[i] + strain);
-
-            // Vertex colors
-            if (showStrainColorsRef.current) {
-              if (strain > 0.01) {
-                // Amber for positive strain
-                const intensity = Math.min(strain * 3, 1.0);
-                colors[i * 3] = 0.15 + 0.81 * intensity;
-                colors[i * 3 + 1] = 0.15 + 0.47 * intensity;
-                colors[i * 3 + 2] = 0.15 - 0.11 * intensity;
-              } else if (strain < -0.01) {
-                // Blue for negative strain
-                const intensity = Math.min(-strain * 3, 1.0);
-                colors[i * 3] = 0.15 - 0.1 * intensity;
-                colors[i * 3 + 1] = 0.15 + 0.25 * intensity;
-                colors[i * 3 + 2] = 0.15 + 0.85 * intensity;
-              } else {
-                colors[i * 3] = 0.15;
-                colors[i * 3 + 1] = 0.15;
-                colors[i * 3 + 2] = 0.15;
-              }
-            } else {
-              colors[i * 3] = 0.2;
-              colors[i * 3 + 1] = 0.2;
-              colors[i * 3 + 2] = 0.2;
-            }
-          }
-
-          posAttr.needsUpdate = true;
-          planeGeo.attributes.color.needsUpdate = true;
-          planeGeo.computeVertexNormals();
-
-          // Transition to Merger
-          if (separationRef.current <= 0.35) {
-            setPhaseRef('Merger');
-            mergerFlashRef.current = 1.0;
-            ringdownAmplitudeRef.current = waveAmplitude * 2.5;
-            ringdownTimeRef.current = 0;
-            sphere1.visible = false;
-            sphere2.visible = false;
-            remnantSphere.visible = true;
-            remnantSphere.position.set(0, 0.15, 0);
-            flashSphere.visible = true;
-            flashSphere.position.set(0, 0.15, 0);
-            trail1Geo.setDrawRange(0, 0);
-            trail2Geo.setDrawRange(0, 0);
-          }
-        } else if (currentPhase === 'Merger') {
-          // Merger flash animation
-          mergerFlashRef.current -= timeStep * 2.5;
-          const flashOpacity = Math.max(0, mergerFlashRef.current);
-          flashMat.opacity = flashOpacity;
-          flashSphere.scale.setScalar(1.0 + (1.0 - flashOpacity) * 4.0);
-
-          if (flashOpacity <= 0) {
-            flashSphere.visible = false;
-          }
-
-          // Still apply strong waves during merger
-          ringdownTimeRef.current += timeStep;
-          const mAmp = ringdownAmplitudeRef.current;
-          const mFreq = orbitalFreqRef.current * 2;
-          const mPhase = simTimeRef.current * mFreq;
-
-          for (let i = 0; i < vertexCount; i++) {
-            const vx = posAttr.getX(i);
-            const vz = posAttr.getZ(i);
-            const dist = Math.sqrt(vx * vx + vz * vz);
-            const azimuth = Math.atan2(vz, vx);
-
-            const falloff = 1.0 / Math.max(dist * 0.3, 0.5);
-            const strain = mAmp * Math.sin(mPhase - dist * 0.8) * Math.cos(2 * azimuth) * falloff;
-
-            posAttr.setY(i, restY[i] + strain);
-
-            if (showStrainColorsRef.current) {
-              if (strain > 0.01) {
-                const intensity = Math.min(strain * 2.5, 1.0);
-                colors[i * 3] = 0.15 + 0.81 * intensity;
-                colors[i * 3 + 1] = 0.15 + 0.47 * intensity;
-                colors[i * 3 + 2] = 0.15 - 0.11 * intensity;
-              } else if (strain < -0.01) {
-                const intensity = Math.min(-strain * 2.5, 1.0);
-                colors[i * 3] = 0.15 - 0.1 * intensity;
-                colors[i * 3 + 1] = 0.15 + 0.25 * intensity;
-                colors[i * 3 + 2] = 0.15 + 0.85 * intensity;
-              } else {
-                colors[i * 3] = 0.15;
-                colors[i * 3 + 1] = 0.15;
-                colors[i * 3 + 2] = 0.15;
-              }
-            } else {
-              colors[i * 3] = 0.2;
-              colors[i * 3 + 1] = 0.2;
-              colors[i * 3 + 2] = 0.2;
-            }
-          }
-
-          posAttr.needsUpdate = true;
-          planeGeo.attributes.color.needsUpdate = true;
-          planeGeo.computeVertexNormals();
-
-          // Transition to Ringdown after flash completes
-          if (ringdownTimeRef.current > 0.6) {
-            setPhaseRef('Ringdown');
-          }
-        } else if (currentPhase === 'Ringdown') {
-          // Ringdown: decaying sinusoidal oscillation
-          ringdownTimeRef.current += timeStep;
-          const decayTime = ringdownTimeRef.current;
-          const decayRate = 1.8;
-          const ringFreq = orbitalFreqRef.current * 1.5;
-          const ringPhase = simTimeRef.current * ringFreq;
-          const decayFactor = Math.exp(-decayRate * decayTime);
-          const currentAmp = ringdownAmplitudeRef.current * decayFactor;
-
-          // Pulse the remnant glow
-          remnantMat.emissiveIntensity = 0.4 + 0.6 * decayFactor;
-
-          for (let i = 0; i < vertexCount; i++) {
-            const vx = posAttr.getX(i);
-            const vz = posAttr.getZ(i);
-            const dist = Math.sqrt(vx * vx + vz * vz);
-            const azimuth = Math.atan2(vz, vx);
-
-            const falloff = 1.0 / Math.max(dist * 0.3, 0.5);
-            const strain = currentAmp * Math.sin(ringPhase - dist * 0.8) * Math.cos(2 * azimuth) * falloff;
-
-            posAttr.setY(i, restY[i] + strain);
-
-            if (showStrainColorsRef.current) {
-              if (strain > 0.005) {
-                const intensity = Math.min(strain * 3, 1.0);
-                colors[i * 3] = 0.15 + 0.81 * intensity;
-                colors[i * 3 + 1] = 0.15 + 0.47 * intensity;
-                colors[i * 3 + 2] = 0.15 - 0.11 * intensity;
-              } else if (strain < -0.005) {
-                const intensity = Math.min(-strain * 3, 1.0);
-                colors[i * 3] = 0.15 - 0.1 * intensity;
-                colors[i * 3 + 1] = 0.15 + 0.25 * intensity;
-                colors[i * 3 + 2] = 0.15 + 0.85 * intensity;
-              } else {
-                colors[i * 3] = 0.15;
-                colors[i * 3 + 1] = 0.15;
-                colors[i * 3 + 2] = 0.15;
-              }
-            } else {
-              colors[i * 3] = 0.2;
-              colors[i * 3 + 1] = 0.2;
-              colors[i * 3 + 2] = 0.2;
-            }
-          }
-
-          posAttr.needsUpdate = true;
-          planeGeo.attributes.color.needsUpdate = true;
-          planeGeo.computeVertexNormals();
-        }
-      }
-
-      controls.update();
-      renderer.render(scene, camera);
-      animRef.current = requestAnimationFrame(animate);
-    };
-
-    animRef.current = requestAnimationFrame(animate);
-
-    // ---- Resize handler ----
-    const handleResize = () => {
-      if (!container) return;
-      const w = container.clientWidth;
-      const h = 500;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
-    };
-    window.addEventListener('resize', handleResize);
-
-    return () => {
-      cancelAnimationFrame(animRef.current);
-      window.removeEventListener('resize', handleResize);
-      renderer.dispose();
-      planeGeo.dispose();
-      planeMat.dispose();
-      sphere1Geo.dispose();
-      sphere1Mat.dispose();
-      sphere2Geo.dispose();
-      sphere2Mat.dispose();
-      trail1Geo.dispose();
-      trail1Mat.dispose();
-      trail2Geo.dispose();
-      trail2Mat.dispose();
-      flashGeo.dispose();
-      flashMat.dispose();
-      remnantGeo.dispose();
-      remnantMat.dispose();
-      if (container.contains(renderer.domElement)) {
-        container.removeChild(renderer.domElement);
-      }
-    };
-  }, [setPhaseRef]);
-
-  const phaseBadgeColor: Record<Phase, string> = {
-    Inspiral: 'bg-amber-600 text-amber-100',
-    Merger: 'bg-white text-gray-900',
-    Ringdown: 'bg-blue-600 text-blue-100',
+    setFrame((n) => n + 1);
+  }, running, box);
+  const choose = (m: Mode) => {
+    setMode(m);
+    setAim([1.1, 0]);
+    sim.current = start(m, omega);
+  };
+  const S = sim.current;
+  const at = (r: number, angle: number) => {
+    const back = r / SPEED / DT;
+    const i = S.shakes.length - 1 - back;
+    if (i < 1) return 0;
+    const k = Math.floor(i);
+    const f = i - k;
+    const [a, b] = [S.shakes[k], S.shakes[Math.min(S.shakes.length - 1, k + 1)]];
+    return strain(mode, [a[0] + f * (b[0] - a[0]), a[1] + f * (b[1] - a[1]), a[2] + f * (b[2] - a[2])], angle);
+  };
+  const D = 6;
+  const loud = Math.max(...Array.from({ length: 160 }, (_, i) => Math.abs(at(D + i * 0.03, phi))));
+  const now = bodies(mode, S.t, omega, S.hand);
+  const move = (x: number, y: number) => {
+    const r = Math.hypot(x, y);
+    const k = r > 1.7 ? 1.7 / r : r < 0.25 ? 0.25 / Math.max(r, 1e-6) : 1;
+    setAim([x * k, y * k]);
   };
 
   return (
-    <div className="bg-gray-950 rounded-lg border border-gray-800 overflow-hidden">
-      {/* Phase indicator */}
-      <div className="flex items-center justify-between px-4 py-2 border-b border-gray-800">
-        <span className="text-sm font-mono text-gray-400">Binary Inspiral &amp; Gravitational Waves</span>
-        <span className={`px-3 py-0.5 rounded-full text-xs font-bold ${phaseBadgeColor[phase]}`}>
-          {phase}
-        </span>
+    <DemoFrame>
+      <div ref={box}>
+        <Stage
+          label="Waves spreading from moving masses, seen in the plane of their motion"
+          height={(w) => clamp(w * 0.6, 280, 500)}
+          draw={(ctx, w, h) => {
+            const u = Math.max(w / 2 / REACH, h / 2 / 5.6);
+            const s = sheet.current;
+            if (s) {
+              const { width: W, height: H, data } = s.img;
+              for (let j = 0; j < H; j++)
+                for (let i = 0; i < W; i++) {
+                  const x = (((i + 0.5) / W) * w - w / 2) / u;
+                  const y = (h / 2 - ((j + 0.5) / H) * h) / u;
+                  const r = Math.hypot(x, y);
+                  const v = r < 0.9 ? 0 : Math.tanh((at(r, Math.atan2(y, x)) / Math.sqrt(0.6 + r)) * 0.42) * clamp((r - 0.9) / 0.9, 0, 1);
+                  const k = 4 * (j * W + i);
+                  const a = Math.abs(v);
+                  const [R, G, B] = v > 0 ? [232, 121, 249] : [56, 189, 248];
+                  data[k] = 10 + a * (R - 10);
+                  data[k + 1] = 10 + a * (G - 10);
+                  data[k + 2] = 26 + a * (B - 26);
+                  data[k + 3] = 255;
+                }
+              s.ctx.putImageData(s.img, 0, 0);
+              ctx.imageSmoothingEnabled = true;
+              ctx.drawImage(s.c, 0, 0, w, h);
+            }
+            for (const b of now) disc(ctx, w / 2 + b.x * u, h / 2 - b.y * u, mode === 'pulse' ? 4 : 10, INK.mass);
+            const [dx, dy] = [w / 2 + D * u * Math.cos(phi), h / 2 - D * u * Math.sin(phi)];
+            // A detector: two arms, along and across the line of sight.
+            const stretch = 1 + 0.12 * clamp(at(D, phi), -3, 3);
+            for (const [a, l] of [[phi + Math.PI / 2, 26 * stretch], [phi, 26 / stretch]]) line(ctx, dx - l * Math.cos(a) / 2, dy + l * Math.sin(a) / 2, dx + l * Math.cos(a) / 2, dy - l * Math.sin(a) / 2, INK.event, 3);
+          }}
+          overlay={(w, h) => {
+            const u = Math.max(w / 2 / REACH, h / 2 / 5.6);
+            const reach = Math.min(D * u, w / 2 - 22);
+            return (
+              <>
+                {mode === 'hand' && <Grip x={w / 2 + aim[0] * u} y={h / 2 - aim[1] * u} colour={INK.event} name="One of the two masses" value={`${fmt(aim[0], 1)}, ${fmt(aim[1], 1)}`} size={26} onMove={(x, y) => move((x - w / 2) / u, (h / 2 - y) / u)} onNudge={(d, e) => move(aim[0] + 0.25 * d, aim[1] + 0.25 * e)} />}
+                <Grip x={w / 2 + reach * Math.cos(phi)} y={clamp(h / 2 - D * u * Math.sin(phi), 14, h - 14)} colour={INK.data} name="Detector" value={`${fmt((phi * 180) / Math.PI, 0)} degrees`} size={34} onMove={(x, y) => setPhi(Math.atan2(h / 2 - y, x - w / 2))} onNudge={(d, e) => setPhi(phi + 0.05 * (e - d))} />
+              </>
+            );
+          }}
+        />
+        <Stage
+          label="What the detector records"
+          height={() => 130}
+          draw={(ctx, w, h) => {
+            label(ctx, 'recorded by the detector', 8, 13, INK.data, 'left', SMALL);
+            label(ctx, 'now', w - 8, 13, INK.dim, 'right', SMALL);
+            const mid = h / 2 + 8;
+            line(ctx, 0, mid, w, mid, INK.axis);
+            const n = 260;
+            polyline(ctx, Array.from({ length: n }, (_, i) => [w - (i / n) * w, mid - clamp(at(D + i * 0.045, phi) * 11, -46, 46)]), INK.data, 2);
+          }}
+        />
       </div>
-
-      {/* 3D viewport */}
-      <div
-        ref={containerRef}
-        className="w-full cursor-grab active:cursor-grabbing"
-        style={{ height: 500 }}
-      />
-
-      {/* Controls panel */}
-      <div className="p-4 border-t border-gray-800 space-y-4">
-        {/* Info display */}
-        <div className="flex flex-wrap gap-4 text-sm font-mono">
-          <span className="text-amber-500">
-            Phase: {phase}
-          </span>
-          <span className="text-gray-400">
-            Separation: {separationRef.current.toFixed(2)}
-          </span>
-          <span className="text-gray-400">
-            Mass ratio: {massRatio.toFixed(1)}:1
-          </span>
+      <DemoControls>
+        <Legend>
+          <Key colour={INK.mass} dot>masses</Key>
+          <Key colour={INK.mover} dot>stretched across your line of sight</Key>
+          <Key colour={INK.home} dot>squeezed</Key>
+          <Key colour={INK.data} dot>detector: drag it round</Key>
+        </Legend>
+        <OptionGroup aria-label="Source" value={mode} onValueChange={choose} options={[{ value: 'orbit', label: 'Two bodies in orbit' }, { value: 'hand', label: 'Shake them yourself' }, { value: 'pulse', label: 'A round star breathing' }]} />
+        {mode !== 'hand' && <LabeledSlider label={mode === 'orbit' ? 'Speed of the orbit' : 'Speed of the breathing'} value={omega} min={0.5} max={3} step={0.05} displayValue={`${fmt(omega / (2 * Math.PI), 2)} turns a second`} onValueChange={setOmega} />}
+        <PlayButtons running={running} onToggle={() => setRunning(!running)} />
+        <div className="grid grid-cols-2 gap-3">
+          <DemoStat value={fmt(loud, 1)} label="strength at the detector" />
+          <DemoStat value={mode === 'orbit' ? `${fmt((2 * omega) / (2 * Math.PI), 2)} a second` : mode === 'pulse' ? 'none' : loud > 0.3 ? 'your rhythm' : 'silence'} label="waves arriving" />
         </div>
-
-        {/* Sliders */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">
-              Speed: {speed.toFixed(1)}x
-            </label>
-            <RangeInput
-              min={0.5}
-              max={3.0}
-              step={0.1}
-              value={speed}
-              onChange={(e) => setSpeed(Number(e.target.value))}
-              className="w-full"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">
-              Mass Ratio: {massRatio.toFixed(1)}:1
-            </label>
-            <RangeInput
-              min={1.0}
-              max={4.0}
-              step={0.1}
-              value={massRatio}
-              onChange={(e) => setMassRatio(Number(e.target.value))}
-              className="w-full"
-            />
-          </div>
-        </div>
-
-        {/* Buttons and toggles */}
-        <div className="flex flex-wrap items-center gap-3">
-          <ToggleButton
-            pressed={isPlaying}
-            onPressedChange={() => setIsPlaying(!isPlaying)}
-            size="default"
-          >
-            {isPlaying ? 'Pause' : 'Play'}
-          </ToggleButton>
-
-          <ActionButton onClick={handleReset} size="default">
-            Reset
-          </ActionButton>
-
-          <label className="flex items-center gap-2 text-sm text-gray-300 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={showStrainColors}
-              onChange={(e) => setShowStrainColors(e.target.checked)}
-              className="rounded accent-primary"
-            />
-            Strain colors
-          </label>
-        </div>
-
-        <p className="text-sm text-gray-500">
-          <strong className="text-gray-400">Drag</strong> to orbit the camera,{' '}
-          <strong className="text-gray-400">scroll</strong> to zoom.
-          Two compact objects spiral inward, emitting gravitational waves that deform the spacetime mesh.
-          Amber regions show positive strain (stretching), blue shows negative strain (compression).
-          After merger, the remnant rings down with decaying oscillations.
-        </p>
-      </div>
-    </div>
+        <Callout>
+          {mode === 'pulse' ? (
+            <>The star swells and shrinks, and not a ripple leaves it. Outside a round body gravity depends only on its mass, and that stays the same. To make waves, matter has to move out of round.</>
+          ) : mode === 'hand' ? (
+            loud < 0.3 ? (
+              <>Quiet. Grab a mass and shake it; its partner moves the opposite way, because nothing can push off from empty space. Steady motion sends nothing. Only changes of speed do.</>
+            ) : (
+              <>Your waves are travelling outwards at the speed of light, and will go on without you. Try shaking twice as fast: the waves become much stronger.</>
+            )
+          ) : (
+            <>
+              The masses take {fmt((2 * Math.PI) / omega, 1)} seconds to go round, and two waves arrive in that time, since after half a turn the pair looks the same again. {omega > 2.2 ? 'At this speed the waves are strong, and in reality they would carry away energy and draw the pair together.' : 'Speed the orbit up, and the strength grows as the square of the speed.'}
+            </>
+          )}
+        </Callout>
+      </DemoControls>
+      <KeepPoint name="mass" x={aim[0]} y={aim[1]} min={0.24} max={1.71} onRestore={(x, y) => setAim([x, y])} />
+      <Keep name="detector" value={phi} min={-7} max={7} onRestore={setPhi} />
+    </DemoFrame>
   );
 }

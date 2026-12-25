@@ -1,0 +1,9 @@
+A group earns its keep by moving something. It may move beads, painted faces or points in space. Whatever it moves, there are two good questions. Where can this thing go? And which moves leave it alone?
+
+In the first demo there is one white point on a sphere, and sixty turns that copy it to every place it can reach. Those places are its orbit. Join them up, and they are the corners of a solid. You start with the pattern of a football, twelve pentagons and twenty hexagons. Drag the point, and the solid changes with it. Bring the point onto an axis, and corners merge, because now some turns leave it where it is.
+
+The second demo is a cube with painted faces, and beside it, every way that the painted cube can sit in its space. Paint it at random and there may be twenty-four. Paint it neatly and there are fewer. The number of ways it can sit, times the number of turns that you would not notice, is always twenty-four. The more symmetry a thing has, the fewer views it offers.
+
+That leads to an old counting problem. How many different necklaces can you make from six beads in two colours? There are sixty-four ways to paint the beads, but many of them are the same necklace, turned round or turned over. The third demo solves it with a lovely rule. For each move, count the patterns that it leaves unchanged. Then take the average over all the moves. For six beads the average is thirteen, and there they are, thirteen necklaces.
+
+The rule is known as Burnside's lemma, after William Burnside, whose book made it famous. He was not the first. Georg Frobenius had published it ten years before, and Augustin-Louis Cauchy knew a special case long before that.

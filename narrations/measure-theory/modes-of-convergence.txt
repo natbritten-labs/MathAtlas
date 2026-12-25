@@ -1,0 +1,11 @@
+What does it mean for functions to shrink to nothing? For numbers there is only one meaning. For functions there are several, and they do not agree.
+
+Take the typewriter in the first demonstration. A block slides along the axis from left to right. Then it goes back, half as wide, and does it again, and then a quarter as wide. The blocks get thinner and thinner, so the area goes to zero. But pick any point. It is struck once in every line, for ever. It never comes to rest.
+
+Now take the spike. It gets taller and thinner over the left end. Every other point comes to rest at zero, but the area stays at one. And the pancake sinks everywhere at once, while it spreads out so far that its area does not change either.
+
+There are ten sequences to try, and the coloured lines in the lower picture show four ways to say how large each function is. Press run and see which lines go down.
+
+The second demonstration is a map of the ways to converge. Say what you know, and ask what must follow. If there is a chain of arrows, it lights up in amber, with the reasons underneath. If there is none, you are shown a sequence that proves it. Then change the conditions. On an axis of finite length some new arrows appear, and under a common ceiling others do.
+
+At the end, back to the typewriter. It never settles. But suppose you may keep only some of its strokes. Can you pick endlessly many, and still leave almost every point in peace? Tap the keys and try. The trick is to take at most one from each row. Then all the strokes from the ninth row on, taken together, cover less than one hundredth of the axis. Frigyes Riesz proved that this always works. If the length above every fixed height goes to zero, some subsequence settles at almost every point.
