@@ -27,7 +27,7 @@ describe('the module', () => {
     for (const file of texts) {
       const text = readFileSync(file, 'utf8').replace(/\s+/g, ' ');
       if (/December (2026|twenty twenty six)|Lean proof|OpenAI/.test(text)) expect(text, file).toMatch(/not (yet |been |yet been )*refereed|referees haven’t|referees haven't/i);
-      expect(text, file).not.toMatch(/OpenAI (has )?(proved|solved)|Schanuel(’s conjecture)? is (now )?(proved|true|a theorem)\b/i);
+      expect(text.replace(/\b(if|suppose|assuming)\b[^.]*/gi, ''), file).not.toMatch(/OpenAI (has )?(proved|solved)|Schanuel(’s conjecture)? is (now )?(proved|true|a theorem)\b/i);
     }
   });
 

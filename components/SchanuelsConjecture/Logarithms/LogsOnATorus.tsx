@@ -19,7 +19,7 @@ const STEP = 0.02;
 const COUNT = Math.round(LONGEST / STEP);
 const CELLS = 9;
 
-/** The dials n^(it) turn at speeds log n. Their joint path in the cube shows how many of the speeds are free. */
+/** The dials n<sup>it</sup> turn at speeds log n. Their joint path in the cube shows how many of the speeds are free. */
 export function LogsOnATorus() {
   const [id, setId] = useState<(typeof SETS)[number]['id']>('free');
   const [time, setTime] = useState(240);

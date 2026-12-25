@@ -106,7 +106,7 @@ export function AllThePowers() {
             <><Verdict good={false}>The theorem does not apply.</Verdict> {withMath(!describeAlgebraic(ra.num!) ? `The base ${numText(ra.num!)}` : `The exponent ${numText(rb.num!)}`)} is not one of the algebraic numbers this page can recognize.{pair === 4 ? ' Here the answer is known anyway: the two exponents multiply to 2, so the main value is 2.' : pair === 6 ? ' Here the answer is known anyway: it is Euler’s −1.' : ''}</>
           )}
         </DemoCallout>
-        <DemoNote>A power means a^b = e^(b log a), and log a is only fixed up to whole turns 2πi. That is why there are many values. Distance from the center is on a scale of powers of ten{out ? `; ${out} ${out === 1 ? 'value lies' : 'values lie'} beyond it and are drawn at the edge or the center` : ''}.</DemoNote>
+        <DemoNote>A power means a<sup>b</sup> = e<sup>b log a</sup>, and log a is only fixed up to whole turns 2πi. That is why there are many values. Distance from the center is on a scale of powers of ten{out ? `; ${out} ${out === 1 ? 'value lies' : 'values lie'} beyond it and are drawn at the edge or the center` : ''}.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );
