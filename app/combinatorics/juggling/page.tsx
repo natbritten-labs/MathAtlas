@@ -62,7 +62,7 @@ export default function JugglingPage() {
           There are (b + 1)<sup>n</sup> − b<sup>n</sup> patterns of n throws with exactly b balls.
         </Result>
         <Prose>
-          The four authors, all of them jugglers, first proved it in another way. The cards came two years later, from Richard Ehrenborg and Margaret Readdy. The count includes patterns that repeat sooner, such as 333 among the patterns of length 3, and it counts 531 and 315 separately although
+          The four authors first proved it in another way. The cards came two years later, from Richard Ehrenborg and Margaret Readdy. The count includes patterns that repeat sooner, such as 333 among the patterns of length 3, and it counts 531 and 315 separately although
           they look the same once they are going.
         </Prose>
       </DemoSection>

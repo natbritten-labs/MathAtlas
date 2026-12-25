@@ -53,7 +53,7 @@ export default function PathsAndDeterminantsPage() {
         </Drawer>
       </DemoSection>
 
-      <DemoSection title="Walkers Who Keep Their Distance" try="Send families under one rule, then under the other, and compare the gaps." demo={<StayingApart />} minHeight={1000}>
+      <DemoSection title="Walkers Who Keep Their Distance" try="Watch the two kinds of family pile up their gaps side by side. Then change the number of walkers." demo={<StayingApart />} minHeight={1000}>
         <Prose>
           Several walkers toss coins and step up or down. How likely is it that no two ever meet? The determinant answers at once, and it does more. From any position it says how many good ways are left, so a program can choose each step with exactly the right chance and never has to
           throw a family away.

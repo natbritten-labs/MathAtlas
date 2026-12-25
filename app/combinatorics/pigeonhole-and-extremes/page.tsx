@@ -20,8 +20,8 @@ export default function PigeonholeAndExtremesPage() {
           guess is that it is not: Richard Guy’s heuristic argument puts the best possible near π/√3 ≈ 1.81 points for each row.
         </Prose>
         <Prose>
-          The record moves slowly. A preprint by Thomas Prellberg from February 2026 gives full sets of 2n points for every grid up to 60 by 60, and Achim Flammenkamp’s catalogue lists some for larger grids. What can be proved for all large n is weaker, about 1.5
-          points for each row.
+          From the 1990s on, full sets were known up to about 50 by 50. In 2026 the record moved fast. Thomas Prellberg published full sets of 2n points for every grid up to 60 by 60, and Achim Flammenkamp’s catalogue, as of December 2026, has them for every size up to 76. What can be proved for
+          all large n is weaker, about 1.5 points for each row.
         </Prose>
       </DemoSection>
 
@@ -31,7 +31,9 @@ export default function PigeonholeAndExtremesPage() {
           though: 3, 5, 6, 7 does with 7 what 1, 2, 4, 8 does with 8.
         </Prose>
         <Formula>
-          2<sup>k</sup> sums must fit between 0 and k × N, so N ≥ (2<sup>k</sup> − 1) / k
+          2<sup>k</sup> sums must fit between 0 and k × N,
+          <br />
+          so N ≥ (2<sup>k</sup> − 1) / k
         </Formula>
         <Drawer title="An Erdős problem with a dated answer">
           <p>
@@ -39,7 +41,8 @@ export default function PigeonholeAndExtremesPage() {
             rounded, by Quentin Dubroff, Jacob Fox and Max Xu. It falls short of a fixed fraction by a factor of about √k.
           </p>
           <p>
-            In 2026 several papers claimed that the answer is no: for any fraction, however small, some set does better. The claims come with Lean proofs, and Thomas Bloom’s Erdős problems site links to them and to a written exposition. As of December 2026 they are{' '}
+            In September 2026 an argument written by OpenAI’s GPT-6 Astra claimed that the answer is no: for any fraction, however small, there are sets that do better. A second paper claims that N can be as small as 2<sup>k</sup> divided by the cube root of k, up to
+            a constant. Both come with Lean proofs, and Thomas Bloom’s Erdős problems site links to them and explains the first. As of December 2026 they are{' '}
             <em>claimed, with a Lean proof</em>, and not yet refereed.
           </p>
         </Drawer>

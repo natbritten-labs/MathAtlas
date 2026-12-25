@@ -57,7 +57,7 @@ export default function DesignsAndFinitePlanesPage() {
           Turn the plane into a deck. Each point is a symbol and each line is a card, showing the symbols of the points on it. Two lines meet in one point, so two cards share one symbol, always. Two points lie on one line, so two symbols appear together on one card.
         </Prose>
         <Prose>
-          With eight symbols on a card the same recipe gives 57 cards and 57 symbols, from the plane of order 7. With seven on a card one would want a plane of order 6, and there is none.
+          With eight symbols on a card the same recipe gives 57 cards and 57 symbols, from the plane of order 7. With seven on a card one would want a plane of order 6, and there is none. Jacques Cottereau, a French lover of mathematics, first made a card game of this idea, with 31 cards and six insects on each. Denis Blanchot later turned it into the game now sold in many countries.
         </Prose>
       </DemoSection>
 
@@ -72,7 +72,7 @@ export default function DesignsAndFinitePlanesPage() {
         </Prose>
         <Drawer title="Do designs exist in general?">
           <p>
-            One can ask for more: blocks of any size k, and every set of t things in exactly one block. Counting gives conditions on n, as it does for lines of three. In 2014 Peter Keevash announced a proof that for each k and t these conditions are enough once n is large. The proof builds most
+            One can ask for more: blocks of any size k, and every set of t things in exactly one block. Counting gives conditions on n, as it does for lines of three. In 2014 Peter Keevash announced a proof that for each k and t these conditions are enough once n is large, and the Annals of Mathematics accepted it in 2026. The proof builds most
             of the design at random and repairs the rest with algebra.
           </p>
           <p>

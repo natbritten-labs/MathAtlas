@@ -20,7 +20,9 @@ export default function PermutationsPage() {
           everything is back, and which tokens will never meet.
         </Prose>
         <Formula>
-          the number with k loops satisfies c(n, k) = c(n − 1, k − 1) + (n − 1) · c(n − 1, k)
+          the number c(n, k) with k loops satisfies
+          <br />
+          c(n, k) = c(n − 1, k − 1) + (n − 1) · c(n − 1, k)
         </Formula>
         <Prose>
           The rule is a story about the last token, n. Either it sits in a loop of its own, or it was slipped into an existing loop just after one of the other n − 1 tokens. These counts are the Stirling numbers of the first kind.

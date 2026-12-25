@@ -13,7 +13,7 @@ export default function CatalanNumbersPage() {
         1, 2, 5, 14, 42, 132, 429. The same numbers count mountain paths, cut polygons, brackets, trees and people shaking hands across a table. That is no accident: these are one kind of object, seen from different sides.
       </Opening>
 
-      <DemoSection title="One Object, Seven Costumes" try="Change the large picture and watch the small ones follow. Then tap a small one and carry on from there." demo={<BijectionStage />} minHeight={1000}>
+      <DemoSection title="One Object, Seven Costumes" try="Pull the large picture about and watch the small ones follow. Then tap a small one and carry on from there." demo={<BijectionStage />} minHeight={1000}>
         <Prose>
           Each small picture is worked out from the large one by a fixed rule that can be run backwards. A rule of that kind is a bijection, and it proves that two collections have the same size without counting either. Read the path from its start: up means open a bracket,
           let a car into the siding, or put the next number in the top row. Down means close one, let the last car out, or use the bottom row.

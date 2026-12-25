@@ -32,7 +32,11 @@ export default function TilingsPage() {
           Stack boxes in the corner of a room so that none has a gap behind it or below it. Look at the drawing long enough and the depth drops away: it is a hexagon covered with lozenges in three directions. Every tiling is a stack and every stack is a tiling.
         </Prose>
         <Formula>
-          number of stacks = product of (i + j + k − 1) / (i + j + k − 2) for all places (i, j, k) in the room
+          number of stacks = product of
+          <br />
+          (i + j + k − 1) / (i + j + k − 2)
+          <br />
+          for all places (i, j, k) in the room
         </Formula>
         <Prose>
           Percy MacMahon found this product early in the twentieth century. For a room of 6 by 6 by 6 it already gives 1,478,619,421,136. The random stacks here are drawn by a method of James Propp and David Wilson that runs two extreme rooms, one empty and one full, through the same

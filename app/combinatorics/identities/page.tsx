@@ -34,7 +34,7 @@ export default function IdentitiesPage() {
         </Prose>
       </DemoSection>
 
-      <DemoSection title="Stars and Bars" try="Drag a bar to change who gets what. Then insist that nobody goes without." demo={<StarsAndBarsDemo />} minHeight={860}>
+      <DemoSection title="Stars and Bars" try="Drag a bar to change who gets what, or sweep across the picture of all the ways at once. Then insist that nobody goes without." demo={<StarsAndBarsDemo />} minHeight={860}>
         <Prose>
           Nine sweets, all alike, for four children. The only thing that matters is how many each child gets, and a row of nine stars with three bars records exactly that. Every row is a sharing and every sharing is a row, so counting one counts the other.
         </Prose>

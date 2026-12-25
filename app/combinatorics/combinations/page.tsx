@@ -19,7 +19,9 @@ export default function CombinationsPage() {
           Count the ways to reach each corner and write the number on it. You can only have come from the corner before or the corner below, so the numbers add. With every corner open they are the entries of Pascal’s triangle.
         </Prose>
         <Formula>
-          C(n, k) = n! / (k! (n − k)!) &nbsp;&nbsp;and&nbsp;&nbsp; C(n, k) = C(n − 1, k − 1) + C(n − 1, k)
+          C(n, k) = n! / (k! (n − k)!)
+          <br />
+          C(n, k) = C(n − 1, k − 1) + C(n − 1, k)
         </Formula>
         <Prose>
           The first formula comes from <LessonLink slug="counting-principles">dividing</LessonLink>: pick k things in order in n × (n − 1) × … ways, then divide by the k! orders of each choice. The second asks one question of the last thing in the list: was it chosen or

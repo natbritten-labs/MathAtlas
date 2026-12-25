@@ -70,7 +70,7 @@ export default function CountingUpToSymmetryPage() {
           order. That sentence gives R(z) = 1 + z (R(z)<sup>3</sup> + 3R(z)R(z<sup>2</sup>) + 2R(z<sup>3</sup>))/6, where the bracket is the cycle index for three places in any order.
         </Prose>
         <Prose>
-          Each further carbon multiplies the count by a little more than the one before, and the factor creeps up towards about 2.815. Pólya showed how to read such growth from the equation itself.
+          From eleven carbons on, each further carbon multiplies the count by a little more than the one before, and the factor creeps up towards about 2.815. Pólya showed how to read such growth from the equation itself.
         </Prose>
       </DemoSection>
 
