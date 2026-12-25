@@ -1,0 +1,9 @@
+So, is it true? Here's the careful answer, as of Christmas twenty twenty six. Schanuel's conjecture has a proof written in Lean, a language that lets a computer check every step. OpenAI released it in December. Andrew Sutherland, a mathematician at MIT who wasn't part of the work, ran the checks again, and they pass. But referees haven't reported yet. So this atlas doesn't call it a theorem.
+
+The first demo is a board of claims. Start in eighteen seventy, when nothing on it was settled. Then move forward. Hermite takes e. Lindemann takes pi. After that the steps come slowly, one or two in a generation. And then a whole group changes in a single month. Look at the colors, though. That group isn't the same color as the old theorems.
+
+The second demo is a map. Press the conjecture and suppose it's true, and light runs down to almost everything below. Now suppose instead that one small statement is false. The trouble runs upward. If e plus pi were a fraction, Schanuel's conjecture would be false, and so would the bigger guesses above it. Strong statements take that risk.
+
+The third demo asks what a computer check is worth. Choose something that might be wrong. A bug in one program? Several others agree with it. A sentence in Lean that doesn't say what we think? That's more serious, because the computer can't notice. For the main statement, another team had already written the same sentence. And a few of the results were only argued on paper, so they rest on a person reading carefully.
+
+What's still open? Quite a lot. The period conjecture covers many more numbers than exponentials do. Boris Zilber's picture of the complex numbers needs a second half that nobody has proved. And there's a slower job, which no machine can finish for us. It's to understand why it's true.

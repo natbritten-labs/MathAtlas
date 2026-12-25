@@ -113,4 +113,11 @@ export const SCHANUEL_PAGES: LessonInfo[] = [
     description: 'Get any number by walking around zero, see where three series of Ramanujan free π, e to the π and Γ(1/4), and take exponentials in the p-adic world',
     demoCount: 3,
   },
+  {
+    slug: 'where-it-stands',
+    title: 'Where It Stands',
+    shortTitle: 'Where It Stands',
+    description: 'See what was settled in any year since 1870, follow what each claim would imply, and find out what a computer check covers and what it can’t',
+    demoCount: 3,
+  },
 ];
