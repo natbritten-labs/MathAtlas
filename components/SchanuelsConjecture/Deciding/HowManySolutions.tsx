@@ -73,7 +73,7 @@ export function HowManySolutions() {
           ) : open ? (
             <><Verdict good={null}>Not finished.</Verdict> A few pieces are still open. Allow more cuts.</>
           ) : one ? (
-            <><Verdict good>Settled: {one} solutions.</Verdict> It took {rows.length} rows. The closer c comes to <i>e</i>, the more rows it takes.</>
+            <><Verdict good>Settled: {one === 1 ? 'one solution' : `${one} solutions`}.</Verdict> It took {rows.length} rows. The closer c comes to <i>e</i>, the more rows it takes.</>
           ) : (
             <><Verdict good>Settled: no solution.</Verdict> Every piece is excluded, after {rows.length} {rows.length === 1 ? 'row' : 'rows'}. The closer c comes to <i>e</i>, the more rows it takes.</>
           )}

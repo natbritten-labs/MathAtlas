@@ -58,7 +58,7 @@ export default function LogarithmsPage() {
         points={[
           <>Links between logarithms with fraction coefficients come from factoring, and nothing else.</>,
           <>Baker’s theorem extends this to algebraic coefficients. Any sum of logarithms of algebraic numbers with algebraic coefficients is 0 or transcendental.</>,
-          <>Links that multiply logarithms together were out of reach until 2026.</>,
+          <>Links that multiply logarithms together are beyond every refereed theorem. The Lean proof of 2026 covers them.</>,
         ]}
       >
         <ModuleLink href="/diophantine-approximation/linear-forms-in-logarithms">Linear Forms in Logarithms</ModuleLink> for how far from 0 such sums must stay, and <ModuleLink href="/number-theory/unique-factorisation">Unique Factorisation</ModuleLink>.

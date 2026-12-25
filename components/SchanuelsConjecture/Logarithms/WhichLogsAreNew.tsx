@@ -70,7 +70,9 @@ export function WhichLogsAreNew() {
         <ActionButton onClick={() => setAll(SETS[0])}>Reset</ActionButton>
         <Stat value={`${t.rank} of ${good.length}`} label="logarithms are independent, with fractions as coefficients" />
         <DemoCallout>
-          {t.relations.length === 0 ? (
+          {!good.length ? (
+            <>Type at least one positive fraction.</>
+          ) : t.relations.length === 0 ? (
             <>No product of powers of your {plural(good.length, 'number')} equals 1, because every whole number factors into primes in only one way. So {good.length === 1 ? 'the logarithm is' : 'the logarithms are'} independent. Alan Baker’s theorem says more: no combination with algebraic coefficients, such as √2 or <i>i</i>, can be 0 either.</>
           ) : (
             <>{t.relations.length === 1 ? 'One link' : `${t.relations.length} links`}: {t.relations.map((m, k) => <React.Fragment key={k}>{k ? '; ' : ''}{withMath(relation(m))}</React.Fragment>)}. {t.rank ? `Leave out the linked ones and ${t.rank === 1 ? 'one logarithm remains' : `${t.rank} logarithms remain`}, independent even with algebraic coefficients, by Alan Baker’s theorem.` : ''}</>

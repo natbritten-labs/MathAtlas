@@ -50,7 +50,7 @@ export default function ThePerfectExponentialPage() {
           Martin Bays and Jonathan Kirby later filled some gaps in the proof that there is only one, and published a full account in 2018.
         </Prose>
         <Drawer title="Is it the exponential we know?">
-          <p>Zilber conjectured that his field of the size of the complex numbers is the complex numbers with the usual <i>e</i><sup>z</sup>. That needs two things. One is Schanuel’s conjecture. The other is that the usual exponential really solves every system that it should. The second is called exponential-algebraic closedness. It is known in many cases but not in general, and the 2026 proof of Schanuel’s conjecture does not address it.</p>
+          <p>Zilber conjectured that his field of the size of the complex numbers is the complex numbers with the usual <i>e</i><sup>z</sup>. That needs two things. One is Schanuel’s conjecture. The other is that the usual exponential really solves every system that it should. The second is called exponential-algebraic closedness. It is known in many cases but not in general, and the Lean proof of Schanuel’s conjecture from 2026 does not address it.</p>
           <p>Even then, the complex numbers with <i>e</i><sup>z</sup> would not be a simple object in every sense. The solutions of <i>e</i><sup>z</sup> = 1 are the multiples of 2πi, and with their help you can define the whole numbers inside. So no computer program can decide every statement about it.</p>
         </Drawer>
       </Part>

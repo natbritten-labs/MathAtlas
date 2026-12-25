@@ -72,9 +72,9 @@ export function SchanuelMachine() {
           {Array.from({ length: Math.max(1, 2 * n) }, (_, k) => <span key={k} className="h-6 flex-1 rounded-sm" style={{ background: n ? slot(k) : INK.faint }} />)}
         </div>
         <p className="mt-1 text-sm" style={{ color: INK.text }}>
-          {!n ? 'An empty list says nothing.' : `${r.classical || !atoms.length ? '' : 'If the conjecture is true: '}${least === r.most ? `exactly ${least} of the ${2 * n} numbers ${least === 1 ? 'is' : 'are'} free` : `at least ${least} and at most ${r.most} of the ${2 * n} numbers are free`}`.replace(/^[ae]/, (c) => c.toUpperCase())}
+          {!n ? 'An empty list says nothing.' : !complete ? `At least ${least} of the ${2 * n} numbers ${least === 1 ? 'is' : 'are'} free${r.classical ? '' : ', if the conjecture is true'}` : `${r.classical || !atoms.length ? '' : 'If the conjecture is true: '}${least === r.most ? `exactly ${least} of the ${2 * n} numbers ${least === 1 ? 'is' : 'are'} free` : `at least ${least} and at most ${r.most} of the ${2 * n} numbers are free`}`.replace(/^[ae]/, (c) => c.toUpperCase())}
         </p>
-        <Key items={[[INK.algebraic, 'algebraic'], [INK.free, 'transcendental'], [INK.slate, 'not settled'], [INK.input, 'forced to be free']]} />
+        <Key items={[[INK.algebraic, 'algebraic'], [INK.free, r.settled && !r.classical ? 'transcendental, if the conjecture is true' : 'transcendental'], [INK.slate, 'not settled'], [INK.input, 'forced to be free']]} />
       </Board>
       <DemoControls>
         <Chips label="Lists to try" options={LISTS.map((l) => ({ value: l.id, label: l.label }))} value={LISTS.find((l) => l.list.join() === list.join())?.id} onPick={(id) => (setList(LISTS.find((l) => l.id === id)!.list), setError(null))} />
@@ -88,14 +88,14 @@ export function SchanuelMachine() {
         {n > 0 && (
           <ol className="list-decimal space-y-2 pl-5 text-sm">
             <li>
-              <b>Rank.</b> {rank === n ? (n === 1 ? 'The number is not 0' : `${n === 2 ? 'Both' : `All ${n}`} numbers are independent over the fractions`) : rank === r.rank.most ? `Only ${rank} of the ${n} numbers ${rank === 1 ? 'is' : 'are'} independent over the fractions` : `At least ${rank} of the ${n} numbers ${rank === 1 ? 'is' : 'are'} independent over the fractions. More may be, but nothing the machine knows settles it`}.
+              <b>Rank.</b> {rank === n ? (n === 1 ? 'The number is not 0' : `${n === 2 ? 'Both' : `All ${n}`} numbers are independent over the fractions${r.rankGround === 'schanuel' ? ', granting the results kept from the conjecture' : ''}`) : rank === r.rank.most ? `Only ${rank} of the ${n} numbers ${rank === 1 ? 'is' : 'are'} independent over the fractions` : `At least ${rank} of the ${n} numbers ${rank === 1 ? 'is' : 'are'} independent over the fractions. More may be, but nothing the machine knows settles it`}.
               {r.rank.cuts.length > 0 && n > 1 && (
                 <ul className="mt-1 list-disc space-y-1 pl-4 text-xs text-muted-foreground">
                   {r.rank.cuts.map((c, i) => <li key={i}>{withMath(c.text)}.</li>)}
                 </ul>
               )}
             </li>
-            <li><b>Conjecture.</b> So at least {rank} of the {2 * n} numbers {rank === 1 ? 'is' : 'are'} free.</li>
+            <li><b>Conjecture.</b> {r.classical ? 'So' : 'If it is true,'} at least {rank} of the {2 * n} numbers {rank === 1 ? 'is' : 'are'} free.</li>
             <li>
               <b>Limit.</b>{' '}
               {!complete ? 'One exponential has no exact form here, so the upper limit is not reliable. The machine stops.' : atoms.length === 0 ? 'Everything here is algebraic.' : <>Everything is built from algebraic numbers together with {withMath(and(atoms))}, so at most {r.most} can be free.</>}
@@ -109,8 +109,8 @@ export function SchanuelMachine() {
             <><Verdict good={null}>No conclusion.</Verdict> Take out the number whose exponential has no exact form.</>
           ) : r.settled ? (
             <>
-              <Verdict good>The two limits meet.</Verdict> {withMath(and(atoms))} {atoms.length === 1 ? 'is transcendental' : 'are algebraically independent'}.{' '}
-              {ground === 'classical' ? <>This much was a theorem before 2026 ({r.classical}).</> : <>No older theorem that the machine knows gives this. It follows from Schanuel’s conjecture.</>}
+              <Verdict good>The two limits meet.</Verdict> {ground === 'classical' ? '' : 'If the conjecture is true, '}{withMath(and(atoms))} {atoms.length === 1 ? 'is transcendental' : 'are algebraically independent'}.{' '}
+              {ground === 'classical' ? <>This much is an older theorem ({r.classical}).</> : <>No older theorem that the machine knows gives this.</>}
             </>
           ) : atoms.length === 0 ? (
             <>e<sup>0</sup> = 1, so 0 is the one algebraic number with an algebraic exponential. The conjecture says nothing about it.</>
@@ -126,7 +126,7 @@ export function SchanuelMachine() {
           <div className="text-sm">
             <p className="text-xs text-muted-foreground">{plural(facts.length, 'result')} the machine may use:</p>
             <ul className="list-disc pl-5">
-              {facts.map((f, i) => <li key={i}>{withMath(and(f.atoms.map((a) => atomText(a))))} {f.atoms.length === 1 ? 'is transcendental' : 'are algebraically independent'} <span className="text-muted-foreground">({f.ground === 'classical' ? 'theorem' : 'from Schanuel'})</span></li>)}
+              {facts.map((f, i) => <li key={i}>{withMath(and(f.atoms.map((a) => atomText(a))))} {f.atoms.length === 1 ? 'is transcendental' : 'are algebraically independent'} <span className="text-muted-foreground">({f.ground === 'classical' ? 'theorem' : 'if the conjecture is true'})</span></li>)}
             </ul>
           </div>
         )}

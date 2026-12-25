@@ -122,7 +122,7 @@ export function WebOfRelations() {
           The closest so far is {withMath(best.text)} = 0. {kind === 'line' ? (
             <>It is not true, only nearly. Unique factorization already rules out every line here. Baker’s theorem of 1966 also rules out every line with algebraic coefficients, for any number of logarithms.</>
           ) : (
-            <>It is not true, only nearly. Checking the digits can kill any single curve, but nobody could rule out all of them at once. Not even log 2 · log 3 was known to be irrational before 2026. Schanuel’s conjecture says that no curve given by a polynomial with whole coefficients goes through the point.</>
+            <>It is not true, only nearly. Checking the digits can kill any single curve, but no refereed theorem rules out all of them at once, or shows even that log 2 · log 3 is irrational. Schanuel’s conjecture says that no curve given by a polynomial with whole coefficients goes through the point.</>
           )}
         </DemoCallout>
         <DemoNote>The point has coordinates log 3/log 2 and log 5/log 2. A linear link between log 2, log 3 and log 5 would put it on a line, and a quadratic link would put it on a conic.</DemoNote>

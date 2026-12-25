@@ -4,7 +4,7 @@ By a simple relation I mean a sum with whole number weights that comes to zero. 
 
 Try it with two numbers: one, and i times pi. Their exponentials are e, and minus one. So the longer list has four numbers in it. One and minus one are certainly not free. And i pi is just pi, up to an algebraic factor. That leaves e and pi. But the conjecture says that two of the four must be free. So it has to be those two. No polynomial equation can link them.
 
-The first demo is a machine that does this for any list you give it. Every step comes with its reason, and it tells you when the answer was already a theorem and when it needs the conjecture. The violet blocks are forced to be free. The striped ones are undecided. When the stripes are gone, you've proved something. You can also keep a result and use it with a longer list, and in three rounds you'll reach e, pi, the logarithm of pi, e to the pi, and pi to the e, all free of each other.
+The first demo is a machine that does this for any list you give it. Every step comes with its reason, and it tells you when the answer was already a theorem and when it needs the conjecture. The violet blocks are forced to be free. The striped ones are undecided. When the stripes are gone, the question is settled, as long as the conjecture holds. You can also keep a result and use it with a longer list, and in three rounds you'll reach e, pi, the logarithm of pi, e to the pi, and pi to the e, all free of each other.
 
 The second demo is the case of one number. A number and its exponential can't both be algebraic, unless the number is zero. That's an old theorem.
 

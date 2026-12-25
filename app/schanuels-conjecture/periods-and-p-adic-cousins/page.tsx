@@ -37,7 +37,7 @@ export default function PeriodsAndPadicCousinsPage() {
 
       <Part
         title="Three Series of Ramanujan"
-        intro={<>Before 2026 the strongest theorem about π and <i>e</i><sup>π</sup> came from a quite different direction. It uses three power series that Ramanujan studied.</>}
+        intro={<>The strongest refereed theorem about π and <i>e</i><sup>π</sup> comes from a quite different direction. It uses three power series that Ramanujan studied.</>}
         demo={<RamanujanThree />}
         minHeight={900}
       >

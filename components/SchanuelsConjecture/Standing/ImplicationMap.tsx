@@ -51,12 +51,12 @@ export function ImplicationMap() {
             : others.length ? <><Verdict good={false}>{plural(others.length, 'other statement falls', 'other statements fall')}.</Verdict> A statement that implies something false is false itself. So one counterexample here would also refute everything lit here.</>
             : <><Verdict good={null}>Nothing else falls.</Verdict> No other statement on the map implies this one. The ones that follow from it could still be true for other reasons.</>
           ) : others.length === 0 ? (
-            <><Verdict good={null}>Nothing more on this map.</Verdict> This statement is the end of a chain. {me.proved ? 'It has an accepted proof.' : 'It had no proof before 2026.'}</>
+            <><Verdict good={null}>Nothing more on this map.</Verdict> This statement is the end of a chain. {me.proved ? 'It has an accepted proof.' : 'It has no refereed proof.'}</>
           ) : (
-            <><Verdict good>{plural(others.length, 'other statement follows', 'other statements follow')}.</Verdict> {older === others.length ? others.length === 1 ? 'It has an accepted proof of its own.' : `${both} of them have accepted proofs of their own.` : older === 0 ? 'None of them had a proof before 2026.' : `${older} of them ${older === 1 ? 'has an accepted proof' : 'have accepted proofs'} of their own, and the other ${others.length - older} had none before 2026.`}</>
+            <><Verdict good>{plural(others.length, 'other statement follows', 'other statements follow')}.</Verdict> {older === others.length ? others.length === 1 ? 'It has an accepted proof of its own.' : `${both} of them have accepted proofs of their own.` : older === 0 ? 'None of them has a refereed proof.' : `${older} of them ${older === 1 ? 'has an accepted proof' : 'have accepted proofs'} of their own, and the other ${others.length - older} ${others.length - older === 1 ? 'has' : 'have'} no refereed proof.`}</>
           )}
         </DemoCallout>
-        <DemoNote>A solid border means an accepted proof, and a dashed one means there was none before the Lean proof of 2026. Some lines lean on a further theorem that is proved already: the one to “Real equations decided” uses the work of Macintyre and Wilkie.</DemoNote>
+        <DemoNote>A solid border means an accepted proof, and a dashed one means there is none yet. The Lean proof of 2026, re-checked but not refereed, covers Schanuel’s conjecture and so everything below it, but not the two larger guesses at the top. Some lines lean on a further theorem that is proved already: the one to “Real equations decided” uses the work of Macintyre and Wilkie.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

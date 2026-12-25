@@ -59,7 +59,7 @@ export function HuntACoincidence() {
           <Stat value={small(c.gap)} label="how far this one misses" />
         </div>
         <DemoCallout>
-          {withMath(pretty(c.source))} = {c.value.toFixed(8)}…, which misses {whole(Math.round(c.value))} by {withMath(small(c.gap))}. With {whole(t.count)} values thrown down at random you would expect number {pick + 1} on the list to miss by about {withMath(small(luck(pick + 1)))}. {ratio < 0.2 ? 'This one is luckier than most.' : ratio > 5 ? 'So this is worse than luck.' : 'So this is about as close as luck would bring it.'}
+          {withMath(pretty(c.source))} = {c.value.toFixed(8)}…, which misses {whole(Math.round(c.value))} by {withMath(small(c.gap))}. With {whole(t.count)} values thrown down at random you would expect number {pick + 1} on the list to miss by about {withMath(small(luck(pick + 1)))}. {ratio < 0.2 ? 'This one comes much closer than that.' : ratio > 5 ? 'So this is worse than luck.' : 'So this is about as close as luck would bring it.'}
         </DemoCallout>
         <DemoNote>The values use {leaves} symbols chosen from e, π, 2 and 3, with +, −, ×, ÷ and powers. {t.trivial ? `Left out: ${t.trivial === 1 ? 'one value that is' : `${t.trivial} values that are`} whole because the letters cancel, like e ÷ e.` : ''}</DemoNote>
       </DemoControls>

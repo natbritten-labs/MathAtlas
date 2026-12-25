@@ -97,7 +97,7 @@ export function GrowAFamily() {
           <ActionButton disabled={past.length < 2} onClick={() => (setPast([start]), setPicked(both), setMessage(null))}>Start again</ActionButton>
         </div>
         <div className="grid grid-cols-2 gap-3">
-          <Stat value={`${now.atoms.length}`} label="free of each other, from Schanuel" />
+          <Stat value={`${now.atoms.length}`} label="free of each other, if the conjecture is true" />
           <Stat value={`${before}`} label="of them covered by one older theorem" />
         </div>
         <DemoCallout>
@@ -106,9 +106,9 @@ export function GrowAFamily() {
           ) : now.atoms.length >= LIMIT ? (
             <>The picture is full, but the family could go on growing forever.</>
           ) : past.length === 1 ? (
-            <>Start with <i>e</i> and π, which the conjecture makes free of each other. Before 2026 not even that much was known.</>
+            <>Start with <i>e</i> and π, which the conjecture makes free of each other. No refereed theorem says even that much.</>
           ) : (
-            <><Verdict good>{withMath(newest.map((id) => atomText(now.atoms.find((a) => a.id === id)!)).join(' and '))} joined.</Verdict> Each new member was checked by applying the conjecture to a list of {now.list.length} numbers. No polynomial with whole-number coefficients links any of these {now.atoms.length}.</>
+            <><Verdict good>{withMath(newest.map((id) => atomText(now.atoms.find((a) => a.id === id)!)).join(' and '))} joined.</Verdict> Each new member was checked by applying the conjecture to a list of {now.list.length} numbers. If the conjecture is true, no polynomial with whole-number coefficients links any of these {now.atoms.length}.</>
           )}
         </DemoCallout>
         <DemoNote>Lines show which number was used to make which. The machine refuses a number when it cannot prove that it is new. The second figure counts only the older theorems that the machine knows, taken one at a time.</DemoNote>

@@ -6,4 +6,4 @@ The second demo is a map. Press the conjecture and suppose it's true, and light 
 
 The third demo asks what a computer check is worth. Choose something that might be wrong. A bug in one program? Several others agree with it. A sentence in Lean that doesn't say what we think? That's more serious, because the computer can't notice. For the main statement, another team had already written the same sentence. And a few of the results were only argued on paper, so they rest on a person reading carefully.
 
-What's still open? Quite a lot. The period conjecture covers many more numbers than exponentials do. Boris Zilber's picture of the complex numbers needs a second half that nobody has proved. And there's a slower job, which no machine can finish for us. It's to understand why it's true.
+What's still open? Quite a lot. The period conjecture covers many more numbers than exponentials do. Boris Zilber's picture of the complex numbers needs a second half that nobody has proved. And there's a slower job, which no machine can finish for us. It's to read the proof, and to understand why it works, if it does.

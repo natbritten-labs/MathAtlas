@@ -17,7 +17,7 @@ export default function WhatWouldFollowPage() {
   return (
     <SchanuelsConjecturePageLayout slug="what-would-follow">
       <Opening title="What Would Follow">
-        Nobody expected <i>e</i> + π to be a fraction, but for a very long time nobody could prove that it is not. One conjecture settles it, along with almost every question of the same kind.
+        Nobody expected <i>e</i> + π to be a fraction, but no refereed proof says that it is not. One conjecture would settle it, along with almost every question of the same kind.
       </Opening>
 
       <Part
@@ -56,7 +56,7 @@ export default function WhatWouldFollowPage() {
       <Closing
         points={[
           <>Schanuel’s conjecture makes <i>e</i> + π, <i>e</i>π, <i>e</i><sup><i>e</i></sup>, π<sup><i>e</i></sup> and log π all transcendental.</>,
-          <>None of these five had even been proved irrational before 2026.</>,
+          <>No refereed proof shows that even one of these five is irrational.</>,
           <>Digits can rule out small denominators, never all of them. A proof has to work with the exact number.</>,
         ]}
       >

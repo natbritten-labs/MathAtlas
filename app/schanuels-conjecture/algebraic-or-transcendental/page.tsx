@@ -50,7 +50,7 @@ export default function AlgebraicOrTranscendentalPage() {
         <Fact kind="Theorem">Sums, differences, products and quotients of algebraic numbers are algebraic, as long as you do not divide by zero.</Fact>
         <Drawer title="Why at least one of e + π and eπ is transcendental">
           <p>The numbers <i>e</i> and π are the two roots of x<sup>2</sup> − (<i>e</i> + π)x + <i>e</i>π. If both coefficients were algebraic, the roots would be algebraic too, because a root of a polynomial with algebraic coefficients is again algebraic. But <i>e</i> is transcendental. So <i>e</i> + π and <i>e</i>π cannot both be algebraic.</p>
-          <p>This easy argument does not say which one fails. Before 2026 nobody could prove even that <i>e</i> + π is irrational, or that <i>e</i>π is.</p>
+          <p>This easy argument does not say which one fails. No refereed proof shows even that <i>e</i> + π is irrational, or that <i>e</i>π is. A Lean proof from December 2026, re-checked independently and not yet refereed, implies both.</p>
         </Drawer>
       </Part>
 

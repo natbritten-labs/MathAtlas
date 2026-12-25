@@ -49,7 +49,7 @@ export default function CountingFreeNumbersPage() {
       >
         <Drawer title="What is known about e and π together">
           <p>Each of them is transcendental. If they were linked by a polynomial, their transcendence degree would be 1. If not, it would be 2, and then every quantity you can make from both of them, such as <i>e</i> + π, <i>e</i>π or <i>e</i>/π, would be transcendental.</p>
-          <p>Before 2026 nobody could rule out a link. Schanuel’s conjecture says that there is none. Yuri Nesterenko did prove in 1996 that π and <i>e</i><sup>π</sup> are algebraically independent, by quite a different method.</p>
+          <p>No refereed proof rules out a link. Schanuel’s conjecture says that there is none. Yuri Nesterenko did prove in 1996 that π and <i>e</i><sup>π</sup> are algebraically independent, by quite a different method.</p>
         </Drawer>
       </Part>
 

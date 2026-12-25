@@ -108,7 +108,7 @@ export function PlaneOfRelations() {
           ) : !long ? (
             <>All three numbers are 0, so every grid point is a relation and the rank is 0.</>
           ) : free < rank.most ? (
-            <><Verdict good={null}>Not settled.</Verdict> No relation shows itself, but the older theorems do not rule out one far away. Schanuel’s conjecture can.</>
+            <><Verdict good={null}>Not settled.</Verdict> No relation shows itself, but the older theorems on this page do not rule out one with larger numbers.</>
           ) : free === 3 ? (
             <><Verdict good>The plane misses every grid point except 0.</Verdict> The three numbers are independent over the fractions, however large you make the grid.</>
           ) : free === 2 ? (

@@ -47,7 +47,7 @@ export default function TheVersionForFunctionsPage() {
           Let f<sub>1</sub>, …, f<sub>n</sub> be power series without constant term that are independent over the fractions. Then at least n + 1 of the 2n functions f<sub>1</sub>, …, f<sub>n</sub>, e<sup>f<sub>1</sub></sup>, …, e<sup>f<sub>n</sub></sup> are algebraically independent over the complex numbers.
         </Fact>
         <Drawer title="Why functions are easier">
-          <p>An exponential obeys a differential equation: if y = <i>e</i><sup>f</sup>, then y′ = f′y. Given an algebraic link between such functions, you can differentiate it and get another. Play the two off against each other, and either the link collapses or a sum of the f with fractions as weights turns out to be constant.</p>
+          <p>An exponential obeys a differential equation: if y = <i>e</i><sup>f</sup>, then y′ = f′y. Take f to be polynomials, say. Given an algebraic link between their exponentials, you can differentiate it and get another. Play the two off against each other, and either the link collapses or a sum of the f with fractions as weights turns out to be constant.</p>
           <p>A number has no derivative, so nothing like this works for <i>e</i> and π. Even so, the idea of letting things move is useful for numbers too. The paper that OpenAI released in December 2026, which is not yet refereed, lets the numbers vary along an algebraic family, and proves a statement about derivatives that is related to Ax’s theorem.</p>
         </Drawer>
       </Part>
@@ -55,7 +55,7 @@ export default function TheVersionForFunctionsPage() {
       <Closing
         points={[
           <>No algebraic curve contains any piece of the graph of <i>e</i><sup>x</sup>.</>,
-          <>Exponentials of functions are linked only when a sum of the exponents with fractions as weights is constant.</>,
+          <>Exponentials of polynomials are linked only when a sum of the exponents with fractions as weights is constant.</>,
           <>Ax’s theorem gives n + 1 free functions where the conjecture for numbers promises n free numbers.</>,
         ]}
       >
