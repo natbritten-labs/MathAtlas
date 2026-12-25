@@ -106,4 +106,11 @@ export const SCHANUEL_PAGES: LessonInfo[] = [
     description: 'Test whether a number is exactly zero, prove how many solutions an equation has, and compare the tame exponential with the wild sine',
     demoCount: 3,
   },
+  {
+    slug: 'periods-and-p-adic-cousins',
+    title: 'Periods and p-adic Cousins',
+    shortTitle: 'Periods and Cousins',
+    description: 'Get any number by walking around zero, see where three series of Ramanujan free π, e to the π and Γ(1/4), and take exponentials in the p-adic world',
+    demoCount: 3,
+  },
 ];

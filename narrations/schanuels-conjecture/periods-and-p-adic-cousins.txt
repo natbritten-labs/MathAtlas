@@ -1,0 +1,9 @@
+Here's another way to see a number. Stand at one, in the complex plane, and walk to some other point, avoiding zero. At every step, divide the step by your position, and add it all up. The total is a logarithm of the place where you stopped.
+
+In the first demo you choose the number z, and the path runs from one to e to the z. The sum comes out as z. Bend the path as you like, and the sum doesn't change. But go once around zero, and it grows by two pi i. So pi is what you collect by walking around a hole.
+
+Numbers that arise from integrals like this are called periods. Alexander Grothendieck had a bold idea about them. Two periods should be related only if there's a geometric reason. For the walks in this demo, that idea turns into Schanuel's conjecture. And it's where the proof that OpenAI released in December twenty twenty six begins. That proof has been checked by computer, but not yet refereed. It asks how such paths can move while every algebraic relation is kept.
+
+The second demo goes back to nineteen ninety six. Srinivasa Ramanujan had studied three power series, called P, Q and R. Yuri Nesterenko proved that at every point inside the unit circle, at least three of the four numbers q, P, Q and R are free. Usually you can't say what those numbers are. But at one special place R is zero, and the others are made from pi, e to the pi, and a value of the gamma function. So those three are independent of each other. For pi and e to the pi, that was the first proof ever.
+
+The third demo leaves the real numbers behind. In the p-adic world, a number is small if you can divide it many times by a prime. The exponential series still works, provided x has enough factors of p to pay for the factorials. Watch the green terms climb. There's a Schanuel conjecture in this world too, and it was the subject of a second paper in the same week.

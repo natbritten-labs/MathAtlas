@@ -1,6 +1,9 @@
 /** Eisenstein series, integrals along paths, and exponentials of p-adic numbers. */
 import { abs, add, cx, div, exp, mul, scale, sub, type Complex } from '@/lib/complex/arithmetic';
 
+const B0 = BigInt(0);
+const B1 = BigInt(1);
+
 /* ------------------------------------------------------------ Ramanujan's three functions */
 
 /** Γ(1/4) and Γ(1/3). */
@@ -52,9 +55,9 @@ export { mul };
 /* ------------------------------------------------------------ p-adic exponentials */
 
 export const valuation = (n: bigint, p: bigint): number => {
-  if (n === 0n) return Infinity;
+  if (n === B0) return Infinity;
   let v = 0;
-  while (n % p === 0n) [n, v] = [n / p, v + 1];
+  while (n % p === B0) [n, v] = [n / p, v + 1];
   return v;
 };
 /** The number of factors p in n!. */
@@ -64,9 +67,9 @@ export const factorialValuation = (n: number, p: number): number => {
   return v;
 };
 const powMod = (b: bigint, e: bigint, m: bigint): bigint => {
-  let out = 1n;
+  let out = B1;
   b %= m;
-  for (; e; e >>= 1n, b = (b * b) % m) if (e & 1n) out = (out * b) % m;
+  for (; e; e >>= B1, b = (b * b) % m) if (e & B1) out = (out * b) % m;
   return out;
 };
 /**
@@ -78,20 +81,20 @@ export function padicExp(x: bigint, p: number, digits: number): bigint | null {
   const v = valuation(x, P);
   if (v * (p - 1) <= 1) return null;
   const mod = P ** BigInt(digits);
-  if (v === Infinity) return 1n;
+  if (v === Infinity) return B1;
   const unit = x / P ** BigInt(v);
-  let [sum, top, bottom] = [0n, 1n, 1n];
+  let [sum, top, bottom] = [B0, B1, B1];
   // v(xⁿ/n!) ≥ n(v − 1/(p−1)), so from this n on nothing more is seen.
   const last = Math.ceil(digits / (v - 1 / (p - 1))) + 1;
   for (let n = 0; n <= last; n++) {
     if (n) {
       let m = BigInt(n);
-      while (m % P === 0n) m /= P;
+      while (m % P === B0) m /= P;
       top = (((top * unit) % mod) + mod) % mod;
       bottom = (bottom * m) % mod;
     }
     const e = n * v - factorialValuation(n, p);
-    if (e < digits) sum = (sum + ((P ** BigInt(e) * top) % mod) * powMod(bottom, (P - 1n) * P ** BigInt(digits - 1) - 1n, mod)) % mod;
+    if (e < digits) sum = (sum + ((P ** BigInt(e) * top) % mod) * powMod(bottom, (P - B1) * P ** BigInt(digits - 1) - B1, mod)) % mod;
   }
   return sum;
 }
