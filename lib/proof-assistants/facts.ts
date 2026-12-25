@@ -76,6 +76,15 @@ export interface BugStory {
   lesson: string;
   sources: Source[];
 }
+/** The days of 2026 on which something happened, for the time line. `story` is an id in LEAN_BUGS. Days are [month, day]. */
+export const LEAN_DAYS: readonly { story: string; from: readonly [number, number]; to?: readonly [number, number]; text: string }[] = [
+  { story: 'nested', from: [7, 25], text: 'false proof published' },
+  { story: 'nested', from: [7, 28], text: 'reported, repaired, 4.32.2 out' },
+  { story: 'hunt', from: [7, 30], to: [8, 20], text: 'the hunt' },
+  { story: 'hunt', from: [8, 21], text: '4.33.1 out' },
+  { story: 'verified', from: [10, 15], text: 'verified kernels announced' },
+  { story: 'cve', from: [10, 25], text: 'two public warnings' },
+];
 export const LEAN_BUGS: readonly BugStory[] = [
   {
     id: 'nested', when: 'July 2026', title: 'A proof of a false statement',
@@ -89,12 +98,12 @@ export const LEAN_BUGS: readonly BugStory[] = [
     what: 'After that, Daniel Selsam used OpenAI’s internal models to look for more. Between 30 July and 20 August they found several further ways to a false proof, and faults in the libraries underneath, such as an old version of the arithmetic library GMP.',
     hit: 'Lean’s kernel, and in one case nanoda as well.',
     lesson: 'All were repaired by version 4.33.1, on 21 August. A checker that is attacked on purpose, and repaired in public, is safer than one nobody has tried to break.',
-    sources: [{ label: 'Leonardo de Moura, second post-mortem, 24 August 2026', url: 'https://leodemoura.github.io/blog/' }],
+    sources: [{ label: 'Leonardo de Moura, second post-mortem, 24 August 2026', url: 'https://leodemoura.github.io/blog/2026-8-24-postmortem-for-the-kernel-soundness-bug-hunt' }],
   },
   {
     id: 'cve', when: 'October 2026', title: 'Two public warnings',
-    what: 'On 25 October Jonathan Brossard posted two notices to a security mailing list, CVE-2026-72844 and CVE-2026-72711. The second concerns a declaration that mentions a variable no binder introduced. It was found by Patrick Hulin, repaired by Joachim Breitner, and affected every version before 4.32.2.',
-    hit: 'Lean versions before the repairs. The notices say that independent checkers were affected as well. Lean’s own account differs on this.',
+    what: 'On 25 October Jonathan Brossard posted two notices to a security mailing list. CVE-2026-72844 is the July mistake again, now with a number. CVE-2026-72711 is a different one: a remembered answer was used where it no longer held, so a declaration could mention a variable that no binder introduced. Patrick Hulin found it and Joachim Breitner repaired it, in July. Both affect versions before 4.32.2.',
+    hit: 'Lean before 4.32.2. The notices say that independent checkers were affected as well. Lean’s own account differs on this.',
     lesson: 'Proof checkers now get the same treatment as other software that people rely on: numbered warnings, versions to avoid, credit to the finder.',
     sources: [{ label: 'oss-security mailing list, October 2026', url: 'https://www.openwall.com/lists/oss-security/2026/10/' }],
   },
@@ -103,7 +112,7 @@ export const LEAN_BUGS: readonly BugStory[] = [
     what: 'Since version 4.35 Lean ships with several independent kernels. One of them, con-leche, comes with a proof, checked in Lean, that its rules cannot derive a contradiction if set theory of a suitable strength is consistent. Claude wrote it under the supervision of Joachim Breitner.',
     hit: 'Nothing. This is one of the answers to the summer.',
     lesson: 'It leaves a circle, a checker proved correct by a checker, but a much smaller one to worry about.',
-    sources: [{ label: 'Lean Now Ships with Verified Kernels, 15 October 2026', url: 'https://lean-lang.org/blog/' }],
+    sources: [{ label: 'Lean Now Ships with Verified Kernels, 15 October 2026', url: 'https://leodemoura.github.io/blog/2026-10-15-lean-now-ships-with-verified-kernels' }],
   },
 ];
 
@@ -135,6 +144,7 @@ export const LARGE_PROOFS: readonly LargeProof[] = [
     id: 'fermat', title: 'Fermat’s Last Theorem', by: 'Anthropic, September 2026', lines: fermat.lines, modules: fermat.modules, updated: '14 December 2026',
     rows: [
       { what: 'Built from source', answers: 'compiles', state: 'pass', detail: 'On two machines, cut off from the network. The two exports are identical, byte for byte.' },
+      { what: 'The first attempts to build it', answers: 'compiles', state: 'unfinished', detail: 'Lean stopped on five files with an internal error before a build went through. That says nothing about the proof.' },
       { what: 'Axioms used', answers: 'axioms', state: 'pass', detail: 'propext, Classical.choice and Quot.sound, and no others.' },
       { what: 'Lean’s own kernel, again', answers: 'kernel', state: 'pass', detail: 'Every file replayed.' },
       { what: 'Independent kernels', answers: 'others', state: 'pass', detail: 'lean4lean, nanoda, con-leche and con-ron all accept.' },
@@ -149,7 +159,8 @@ export const LARGE_PROOFS: readonly LargeProof[] = [
       { what: 'Built from source', answers: 'compiles', state: 'pass', detail: 'All 175,187 files, on two machines.' },
       { what: 'Axioms used', answers: 'axioms', state: 'pass', detail: 'The three standard ones only, for all five headline theorems.' },
       { what: 'Lean’s own kernel, again', answers: 'kernel', state: 'pass', detail: 'The whole proof as one export, on a single thread: 48 hours and 3 minutes. The stricter build took 72 hours and 20 minutes.' },
-      { what: 'Independent kernels', answers: 'others', state: 'pass', detail: 'nanoda took 27 min 42 s on 80 threads, con-leche 3 min 15 s on 64. An older con-leche declined to run, because it lacked one kind of type. That is not a rejection.' },
+      { what: 'Independent kernels', answers: 'others', state: 'pass', detail: 'nanoda took 27 min 42 s on 80 threads, con-leche 3 min 15 s on 64. lean4lean went file by file, and passed.' },
+      { what: 'Runs that gave no verdict', answers: 'others', state: 'unfinished', detail: 'Five files hit lean4lean’s step limit, and passed once it was raised. Older versions of con-leche and con-ron declined, because they lacked one kind of type. The page says this is not a rejection.' },
       { what: 'Same statement as the question', answers: 'statement', state: 'pass', detail: 'Five statements compared, in terms of Mathlib’s own definitions.' },
       MEANING('The statement uses Mathlib’s zeta function, which many people had used and studied before.'),
     ],
@@ -175,6 +186,7 @@ export const LARGE_PROOFS: readonly LargeProof[] = [
       { what: 'Axioms used', answers: 'axioms', state: 'pass', detail: 'The three standard ones only.' },
       { what: 'Lean’s own kernel, again', answers: 'kernel', state: 'pass', detail: 'Whole-proof replays of every project, Mathlib included.' },
       { what: 'Independent kernels', answers: 'others', state: 'pass', detail: 'nanoda, con-leche, con-ron and lean4lean.' },
+      { what: 'The files as first received', answers: 'others', state: 'unfinished', detail: 'Lean’s kernel accepted them, but con-leche and con-ron stopped on 18 of 56 proof files, nanoda ran out of stack on 2, and one lean4lean run never ended. None rejected anything. Twelve edits, none to a statement, removed the stops.' },
       { what: 'Same statement as the question', answers: 'statement', state: 'pass', detail: 'Two comparison programs, against the statements published on 7 December.' },
       MEANING('The page says: “Whether those statements say what is intended is a separate question, not settled here.”'),
     ],
@@ -198,7 +210,7 @@ export const NAMES_DISPUTE: readonly { when: string; text: string; source: Sourc
   { when: '7–12 December 2026', text: 'Levent Alpöge announces 41 statements proved with Claude, and the Lean files follow. Most names in them are codes, such as w230929.', source: { label: 'Sutherland, checks', url: 'https://math.mit.edu/~drew/alpoge-anon-claude/' } },
   { when: '15 December 2026', text: 'The Advisory Group on Mathematics and AI asks Anthropic for the source with its original names, and for accounts in ordinary language. It says its advice applies to any company. In October it had asked OpenAI to release its work on another problem.', source: { label: 'AGMAI statements', url: 'https://agmai.org' } },
   { when: '16 December 2026', text: 'Andrew Sutherland publishes an edition with readable names. 504 are the authors’ own, about 1,700 were chosen one by one, and a dictionary supplied the rest. Every check passes.', source: { label: 'Sutherland, checks', url: 'https://math.mit.edu/~drew/alpoge-anon-claude/' } },
-  { when: '17 December 2026', text: 'Quanta reports the dispute. Sutherland is quoted as saying that the renaming was done to avoid leaking information about an internal Anthropic model. Johan Commelin is not worried about whether the proofs are valid, but says the release departs from the usual norms. Anthropic had not replied.', source: { label: 'Quanta, 17 December 2026', url: 'https://www.quantamagazine.org/updates/transformation/among-a-new-set-of-huge-ai-generated-proofs-evidence-of-intentional-obfuscation/' } },
+  { when: '17 December 2026', text: 'Quanta reports the dispute. Sutherland is quoted as saying that he understands the renaming was meant to avoid leaking information about an internal Anthropic model. Johan Commelin is not worried about whether the proofs are valid, but says the release departs from the usual norms. Anthropic had not replied.', source: { label: 'Quanta, 17 December 2026', url: 'https://www.quantamagazine.org/updates/transformation/among-a-new-set-of-huge-ai-generated-proofs-evidence-of-intentional-obfuscation/' } },
 ];
 export const LEAN_AXIOMS: readonly { name: string; says: string }[] = [
   { name: 'propext', says: 'Two statements that imply each other are equal.' },

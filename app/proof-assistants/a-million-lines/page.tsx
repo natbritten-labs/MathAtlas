@@ -17,7 +17,7 @@ export default function MillionLinesPage() {
   return (
     <ProofAssistantsPageLayout slug="a-million-lines">
       <Opening title="A Million Lines">
-        In 2026 AI systems began to publish Lean proofs that nobody will ever read from beginning to end. That changes what checking means. This lesson describes what was checked, as of {AS_OF}, and takes no result for granted.
+        In 2026 AI systems began to publish Lean proofs too long for anybody to read from beginning to end. That changes what checking means. This lesson describes what was checked, as of {AS_OF}, and takes no result for granted.
       </Opening>
 
       <Part
@@ -26,7 +26,7 @@ export default function MillionLinesPage() {
         demo={<WhatWasChecked />}
         minHeight={960}
       >
-        <Prose>Fermat’s Last Theorem was proved in 1995, and the Lean proof confirms it. The others are recent claims, and what this site says about each is on the <ModuleLink href="/great-problems">Great Problems</ModuleLink> page. A row of green marks is strong evidence of one thing: a proof of that exact formal statement exists.</Prose>
+        <Prose>Fermat’s Last Theorem was proved in 1995, and the Lean proof confirms it. The others are results of 2026, and what this site says about each is on the <ModuleLink href="/great-problems">Great Problems</ModuleLink> page. A row of green marks is strong evidence of one thing: a proof of that exact formal statement exists.</Prose>
       </Part>
 
       <Part

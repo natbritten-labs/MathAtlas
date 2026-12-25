@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/components/shared/DemoControls';
 import { AS_OF, type CheckRow, type CheckState, LARGE_PROOFS, MATHVET } from '@/lib/proof-assistants/facts';
-import { Board, Box, Caption, Stat, Stats, percent } from '../shared/Kit';
+import { Board, Box, Caption, Key, Stat, Stats, percent } from '../shared/Kit';
 import { INK } from '../shared/palette';
 
 const COLUMNS: { id: CheckRow['answers']; short: string; question: string }[] = [
@@ -14,9 +14,10 @@ const COLUMNS: { id: CheckRow['answers']; short: string; question: string }[] = 
   { id: 'statement', short: 'Wording', question: 'Is it the statement that was announced, symbol for symbol?' },
   { id: 'meaning', short: 'Sense', question: 'Does the statement say what people think it says?' },
 ];
-const MARK: Record<CheckState, { sign: string; tone: string; word: string }> = {
+const MARK: Record<CheckState | 'both', { sign: string; tone: string; word: string }> = {
   pass: { sign: '✓', tone: INK.good, word: 'passed' },
-  unfinished: { sign: '…', tone: INK.axiom, word: 'one run not finished' },
+  both: { sign: '✓…', tone: INK.good, word: 'passed, after or beside a run without a verdict' },
+  unfinished: { sign: '…', tone: INK.axiom, word: 'no verdict' },
   none: { sign: '–', tone: INK.slate, word: 'not reported' },
   info: { sign: '?', tone: INK.goal, word: 'not a question for a machine' },
 };
@@ -28,9 +29,10 @@ export function WhatWasChecked() {
   const [column, setColumn] = useState<CheckRow['answers']>('kernel');
   const [group, setGroup] = useState(0);
   const proof = LARGE_PROOFS.find((p) => p.id === id)!;
-  const state = (p: (typeof LARGE_PROOFS)[number], c: CheckRow['answers']): CheckState => {
+  const state = (p: (typeof LARGE_PROOFS)[number], c: CheckRow['answers']): keyof typeof MARK => {
     const rows = p.rows.filter((r) => r.answers === c);
-    return !rows.length ? 'none' : rows.find((r) => r.state !== 'pass')?.state ?? 'pass';
+    const odd = rows.find((r) => r.state !== 'pass')?.state;
+    return !rows.length ? 'none' : !odd ? 'pass' : rows.some((r) => r.state === 'pass') ? 'both' : odd;
   };
   const chosen = COLUMNS.find((c) => c.id === column)!;
   const rows = proof.rows.filter((r) => r.answers === column);
@@ -51,12 +53,13 @@ export function WhatWasChecked() {
                     const m = MARK[state(p, c.id)];
                     const on = p.id === id && c.id === column;
                     return (
-                      <button key={c.id} type="button" aria-pressed={on} aria-label={`${p.title}, ${c.short}: ${m.word}`} onClick={() => { setId(p.id); setColumn(c.id); }} className="min-h-10 rounded text-base font-bold focus-visible:outline-2 focus-visible:outline-yellow-300" style={{ color: m.tone, background: INK.panel, border: `1.5px solid ${on ? INK.picked : 'transparent'}` }}>{m.sign}</button>
+                      <button key={c.id} type="button" aria-pressed={on} aria-label={`${p.title}, ${c.short}: ${m.word}`} onClick={() => { setId(p.id); setColumn(c.id); }} className="min-h-10 rounded text-base font-bold focus-visible:outline-2 focus-visible:outline-yellow-300" style={{ color: m.tone, background: INK.panel, border: `1.5px solid ${on ? INK.picked : 'transparent'}` }}>{m.sign[0]}{m.sign[1] && <span style={{ color: INK.axiom }}>{m.sign[1]}</span>}</button>
                     );
                   })}
                 </React.Fragment>
               ))}
             </div>
+            <Key items={[[INK.good, '✓ passed'], [INK.axiom, '… some run gave no verdict'], [INK.goal, '? not for a machine']]} />
             <Box tone={INK.picked} title={`${proof.title}. ${chosen.question}`} className="min-h-28">
               {rows.length ? rows.map((r) => <p key={r.what} className="mb-1 text-sm"><strong style={{ color: MARK[r.state].tone }}>{r.what}: {MARK[r.state].word}.</strong> {r.detail}</p>) : <p className="text-sm">The page we read does not report such a check.</p>}
             </Box>
@@ -96,7 +99,7 @@ export function WhatWasChecked() {
               : 'Every mark in the first five columns answers a question about files. None of them is a report by a referee, and none explains the proof.'}
         </DemoCallout>
         <DemoNote>
-          Source: <a className="text-module hover:underline" href={(view === 'proofs' ? proof.source : MATHVET.source).url} target="_blank" rel="noopener noreferrer">{(view === 'proofs' ? proof.source : MATHVET.source).label}</a>{view === 'proofs' ? `, updated ${proof.updated}. The checks were run by Andrew Sutherland of MIT with the help of Claude Code.` : '.'} Read {AS_OF}. Reports like these change from week to week.
+          Source: <a className="text-module hover:underline" href={(view === 'proofs' ? proof.source : MATHVET.source).url} target="_blank" rel="noopener noreferrer">{(view === 'proofs' ? proof.source : MATHVET.source).label}</a>{view === 'proofs' ? `, updated ${proof.updated}. The checks were run by Andrew Sutherland of MIT with the help of Claude Code.` : '. MathVet is one reviewer, Tejpal Virk, who takes no money from the companies reviewed. Most of the reading was done by Claude agents, and no second person has gone over it yet.'} Read {AS_OF}. Reports like these change from week to week.
         </DemoNote>
       </DemoControls>
     </DemoFrame>
