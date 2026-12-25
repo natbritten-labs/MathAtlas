@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/components/shared/DemoControls';
-import { support } from '@/lib/proof-assistants/support';
+import { type Slot, support } from '@/lib/proof-assistants/support';
 import { Board, Caption, Editor, Key, Verdicts, plural, refusal, sentence, useWidth } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useCheck } from '../shared/useCheck';
@@ -40,9 +40,36 @@ theorem headline (n : Nat) : 1 + n * 0 = 0 * n + 1 :=
   },
 ] as const;
 
+const LANE = 16;
+const SPACE = 8;
+const wideAs = (label: string) => label.length * 7.3 + 14;
+/** Boxes and free lanes spread over each row. Names are cut short when a row is full, and if that is not enough the picture gets wider. */
+function arrange(rows: readonly (readonly Slot[])[], room: number) {
+  const spots = new Map<string, { x: number; y: number; w: number; label: string }>();
+  const fit = (row: readonly Slot[], chars: number) => row.map((s) => (s.name ? (s.name.length > chars ? `${s.name.slice(0, chars - 1)}…` : s.name) : ''));
+  const needs = (labels: readonly string[]) => labels.reduce((sum, l) => sum + (l ? wideAs(l) : LANE) + SPACE, SPACE);
+  const lines = rows.map((row) => {
+    let chars = 40;
+    while (chars > 7 && needs(fit(row, chars)) > room) chars--;
+    return fit(row, chars);
+  });
+  const W = Math.max(room, ...lines.map(needs));
+  const H = rows.length * 62 + 6;
+  rows.forEach((row, r) => {
+    const free = (W - needs(lines[r])) / row.length;
+    let x = SPACE;
+    row.forEach((s, i) => {
+      const w = lines[r][i] ? wideAs(lines[r][i]) : LANE;
+      spots.set(s.id, { x: x + free / 2 + w / 2, y: H - 30 - r * 62, w, label: lines[r][i] });
+      x += w + SPACE + free;
+    });
+  });
+  return { W, H, spots };
+}
+
 export function WhatItRestsOn() {
   const [box, measured] = useWidth<HTMLDivElement>(340);
-  const width = Math.max(240, measured);
+  const room = Math.max(240, measured);
   const [id, setId] = useState('gap');
   const [text, setText] = useState<string>(FILES[1].text);
   const [picked, setPicked] = useState('headline');
@@ -52,10 +79,7 @@ export function WhatItRestsOn() {
   const at = graph.nodes.find((n) => n.name === picked) ?? graph.nodes.at(-1);
   const below = useMemo(() => new Set(at ? graph.below(at.name) : []), [graph, at]);
   const bad = report.lines.find((l) => !l.ok);
-  const rows = graph.depth + 1;
-  const H = rows * 62 + 6;
-  const place = (n: (typeof graph.nodes)[number]) => ({ x: ((n.column + 0.5) * width) / graph.wide[n.depth], y: H - 30 - n.depth * 62 });
-  const chars = Math.max(7, Math.floor((width / Math.max(1, ...graph.wide)) / 7.4) - 2);
+  const { W, H, spots } = useMemo(() => arrange(graph.rows, room), [graph, room]);
   const assumes = at?.assumes ?? [];
   return (
     <DemoFrame>
@@ -63,18 +87,16 @@ export function WhatItRestsOn() {
         {at ? (
           <>
             <Caption>Each name stands on the ones it is joined to below. Press one to see what holds it up.</Caption>
-            <div ref={box}>
-              <svg width="100%" height={H} viewBox={`0 0 ${width} ${H}`} role="group" aria-label={`What each theorem stands on. ${at.name} rests on ${assumes.length ? assumes.join(', ') : 'no assumptions'}.`}>
+            <div ref={box} className="overflow-x-auto">
+              <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="group" aria-label={`What each theorem stands on. ${at.name} rests on ${assumes.length ? assumes.join(', ') : 'no assumptions'}.`}>
               {graph.nodes.flatMap((n) => n.uses.map((u) => {
-                const [a, b] = [place(n), place(graph.nodes.find((m) => m.name === u)!)];
+                const way = graph.route(n.name, u).map((id) => spots.get(id)!);
                 const lit = below.has(n.name);
                 const weak = lit && graph.nodes.find((m) => m.name === u)!.assumes.length > 0;
-                return <path key={`${n.name} ${u}`} d={`M${a.x},${a.y + 14}C${a.x},${a.y + 36} ${b.x},${b.y - 36} ${b.x},${b.y - 14}`} fill="none" stroke={weak ? INK.axiom : lit ? INK.good : INK.faint} strokeWidth={lit ? 2 : 1} />;
+                return <path key={`${n.name} ${u}`} d={way.slice(1).map((b, i) => { const a = way[i]; return `${i ? 'L' : 'M'}${a.x},${a.y + 14}C${a.x},${a.y + 36} ${b.x},${b.y - 36} ${b.x},${b.y - 14}`; }).join('')} fill="none" stroke={weak ? INK.axiom : lit ? INK.good : INK.faint} strokeWidth={lit ? 2 : 1} />;
               }))}
               {graph.nodes.map((n) => {
-                const { x, y } = place(n);
-                const label = n.name.length > chars ? `${n.name.slice(0, chars - 1)}…` : n.name;
-                const w = label.length * 7.3 + 14;
+                const { x, y, w, label } = spots.get(n.name)!;
                 const tone = n.axiom ? INK.axiom : n.assumes.length ? INK.goal : INK.good;
                 const lit = below.has(n.name);
                 return (
