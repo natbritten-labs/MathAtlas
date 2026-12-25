@@ -144,16 +144,16 @@ export const MATH_MODULES = [
   {
     id: 'group-theory',
     title: 'Group Theory',
-    description: 'Symmetry, Cayley diagrams, and the group zoo',
+    description: 'Turning solids, shuffled cards, cube puzzles and the zoo of finite groups',
     longDescription:
-      'Discover group theory through the symmetries of shapes. Build Cayley diagrams node-by-node, reveal hidden structure in color-coded multiplication tables, watch quotient groups collapse into existence, and explore every group up to order 8.',
+      'Take hold of a solid and find every way it fits its own outline, then see what is left when the solid is put away. Turn groups into diagrams you can pull about, drag cosets together until a quotient appears, solve a scrambled cube puzzle, write rules and see which group they force, and build every group of any order up to sixty-three.',
     accentColor: 'teal',
     features: [
-      'Polygon symmetry explorer with animations',
-      'Cayley diagram BFS builder (canvas)',
-      'Color-coded multiplication tables',
-      'Animated quotient group collapse',
-      'Interactive atlas of all groups up to order 8',
+      'Cayley diagrams in space, finite and infinite, with moves you choose',
+      'A cube puzzle to turn, with a solver and an exact count of its positions',
+      'Quotients made by dragging the cosets of a table together',
+      'Coset enumeration, step by step, from rules you type',
+      'Every group of each order up to sixty-three, built in the page',
     ],
     pages: GROUP_THEORY_PAGES,
   },
@@ -1007,18 +1007,17 @@ export const MATH_MODULES = [
   {
     id: 'measure-theory',
     title: 'Measure Theory',
-    description: 'σ-algebras, the Cantor set, convergence theorems, and Lp spaces',
+    description: 'What length, area and chance mean for any set at all \u2014 dust with no length, a stair that climbs without steps, sets that cannot be measured, one ball made into two, and Lebesgue\u2019s integral',
     longDescription:
-      'The rigorous foundation of modern analysis. Build σ-algebras interactively, construct the Cantor set and its '
-      + 'devil\'s staircase, understand why the Vitali set defeats measurement, compare Lebesgue and Riemann integration '
-      + 'side by side, and explore the convergence theorems that power all of analysis.',
+      'Trap the area of a snowflake between boxes, cover every fraction for almost nothing, and take a ball apart to make two. '
+      + 'Build Lebesgue\u2019s integral out of layers, see when a limit may be exchanged with it, and use the same ideas on fractal dimension, coin tosses without end and a scrambled picture that comes back.',
     accentColor: 'rose',
     features: [
-      'Interactive σ-algebra builder with validity checker',
-      'Cantor set construction and devil\'s staircase animation',
-      'Step-through Vitali set non-measurability proof',
-      'Side-by-side Lebesgue vs Riemann integration',
-      'MCT, Fatou, and DCT convergence visualizer',
+      'Area of any shape you draw, trapped between bounds',
+      'Cantor dust and the Devil\u2019s Staircase at any depth',
+      'The Banach\u2013Tarski paradox in 3D',
+      'Lebesgue\u2019s integral beside Riemann\u2019s',
+      'Fractal dimension, coin tosses and the cat map',
     ],
     pages: MEASURE_THEORY_PAGES,
   },
@@ -1078,17 +1077,17 @@ export const MATH_MODULES = [
   {
     id: 'logic',
     title: 'Mathematical Logic',
-    description: 'Truth tables, proof trees, and Godel\'s incompleteness',
+    description: 'What a proof is, what a machine can prove, and what every machine must miss',
     longDescription:
-      'Master the formal language of mathematics. Build truth tables, explore logical connectives, construct natural deduction proofs, '
-      + 'and discover the limits of formal systems through Godel\'s incompleteness theorems. From propositional logic to SAT solving.',
+      'Find out what exactly a proof is, whether a machine can find them all, and what every machine must miss. Build proofs that are checked '
+      + 'line by line, fight a SAT solver, play sentences as games, run a proof as a program, and take Gödel’s incompleteness theorems apart.',
     accentColor: 'blue',
     features: [
-      'Truth table generator with tautology detection',
-      'Natural deduction proof tree builder',
-      'Semantic tableaux with countermodel extraction',
-      'Godel numbering and self-reference walkthrough',
-      'SAT solver visualizer with DPLL algorithm',
+      'Proof assistant: drag facts onto goals and have every step checked twice',
+      'SAT solver that learns from its mistakes, one choice at a time',
+      'Sentences played as games against the computer',
+      'Gödel’s sentence, built piece by piece from its own number',
+      'Resolution prover that hunts for contradictions',
     ],
     pages: LOGIC_PAGES,
   },
@@ -1170,18 +1169,18 @@ export const MATH_MODULES = [
   {
     id: 'electromagnetism',
     title: 'Electro­magnetism',
-    description: "Electric fields, Maxwell's equations, and EM waves",
+    description: 'Charges, currents and magnets, and the four equations that turn them into light',
     longDescription:
-      "Explore the beautiful interplay of electric and magnetic fields. Visualize field lines and equipotentials, "
-      + "derive fields using Gauss's law, watch Faraday's induction create EMF, and see Maxwell's equations predict "
-      + "electromagnetic waves. From Coulomb's law to polarization and the EM spectrum.",
+      'Charges that never touch push one another, and working out how leads to motors, radio and light. Push charges about on a table and watch the field follow, wire up circuits, '
+      + 'bend a current in space, drop a magnet down a copper pipe, crank a generator, and shake an electron until it shines. Maxwell’s equations run live throughout.',
     accentColor: 'purple',
     features: [
-      'Interactive electric field lines and vector plots',
-      'Lorentz force particle orbit simulator',
-      "Maxwell's four equations with visual interpretations",
-      'EM wave propagation and polarization explorer',
-      'LC circuit oscillation and standing waves',
+      'A table of charges with its field, force and energy following your hand',
+      'A wave tank running Maxwell’s equations, with mirrors, glass and aerials to paint',
+      'The exact field of a charge you shake by hand',
+      'A bench of circuits with a live oscilloscope',
+      'A motor and a generator in three dimensions',
+      'Protons caught in the Earth’s magnetic field, and cosmic rays that get through',
     ],
     pages: ELECTROMAGNETISM_PAGES,
   },
@@ -1205,18 +1204,18 @@ export const MATH_MODULES = [
   {
     id: 'algebraic-geometry',
     title: 'Algebraic Geometry',
-    description: "Where algebra meets geometry — varieties, curves, and surfaces in stunning 3D",
+    description: 'What shape does an equation have? Type one, and explore curves, surfaces and the points you cannot see',
     longDescription:
-      'Explore algebraic varieties from plane curves to the Barth sextic, master the elliptic curve group law, '
-      + "prove Bézout's theorem visually, connect ideals to varieties via the Nullstellensatz, "
-      + 'watch singularities resolve through blow-ups, and find all 27 lines on a cubic surface.',
+      'Type a polynomial and see its curve or surface, counted and drawn with exact arithmetic. Follow the meetings of two curves '
+      + 'to infinity and into the complex plane, take a sharp point apart by blowing it up, add points on a cubic, find the 27 lines '
+      + 'on a cubic surface, and count the solutions of an equation on a clock.',
     accentColor: 'violet',
     features: [
-      'Barth sextic and classic algebraic surfaces in 3D',
-      'Elliptic curve group law animator',
-      'The 27 lines on a cubic surface',
-      'Nullstellensatz ideal-variety dictionary',
-      'Blow-up singularity resolution',
+      'Curves and surfaces from any equation you type',
+      'All the meetings of two curves, complex ones and those at infinity included',
+      'Blow-ups, and the knot around a singular point',
+      'The 27 lines on a cubic surface you can bend',
+      'A theorem prover, a robot arm and a linkage run by Gröbner bases',
     ],
     pages: ALGEBRAIC_GEOMETRY_PAGES,
   },

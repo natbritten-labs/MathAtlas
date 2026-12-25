@@ -1,35 +1,23 @@
 'use client';
 
 import React from 'react';
-import { ModulePageLayout, ModuleConfig } from '@/components/shared/ModulePageLayout';
+import { ModulePageLayout, type ModuleConfig } from '@/components/shared/ModulePageLayout';
 import { MeasureTheoryIcon } from '@/components/shared/ModuleIcons';
-import {
-  getMeasureTheoryPageInfo,
-  getPreviousMeasureTheoryPage,
-  getNextMeasureTheoryPage,
-} from '@/lib/measure-theory-config';
+import { lessonNavigation } from '@/lib/lesson-navigation';
+import { MEASURE_THEORY_PAGES } from '@/lib/measure-theory-config';
 
-const MODULE_CONFIG: ModuleConfig = {
+const CONFIG: ModuleConfig = {
   name: 'Measure Theory',
   route: '/measure-theory',
   accentColor: 'rose',
   icon: <MeasureTheoryIcon />,
 };
 
-interface MeasureTheoryPageLayoutProps {
-  slug: string;
-  children: React.ReactNode;
-}
+const navigation = lessonNavigation(MEASURE_THEORY_PAGES);
 
-export function MeasureTheoryPageLayout({ slug, children }: MeasureTheoryPageLayoutProps) {
+export function MeasureTheoryPageLayout({ slug, children }: { slug: string; children: React.ReactNode }) {
   return (
-    <ModulePageLayout
-      slug={slug}
-      moduleConfig={MODULE_CONFIG}
-      getPageInfo={getMeasureTheoryPageInfo}
-      getPreviousPage={getPreviousMeasureTheoryPage}
-      getNextPage={getNextMeasureTheoryPage}
-    >
+    <ModulePageLayout slug={slug} moduleConfig={CONFIG} {...navigation}>
       {children}
     </ModulePageLayout>
   );

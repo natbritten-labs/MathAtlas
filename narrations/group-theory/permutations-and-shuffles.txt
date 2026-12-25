@@ -1,0 +1,9 @@
+A permutation puts things in a new order. Do one and then another, and the result is again a permutation. So all the ways to rearrange a set of things make a group, and every finite group is hiding inside one of these.
+
+In the first demo, strings run down the screen from one row of numbers to the next. Drag the lower end of a string to change where it goes. Two permutations are stacked, so following a string from top to bottom does the first and then the second. Underneath, the result is drawn as rings. Each ring is a cycle, a set of numbers that chase one another round. To find how often the whole thing must be repeated before everything is home, take the least common multiple of the lengths of the rings.
+
+Small circles mark where two strings cross. However you draw a permutation, the number of crossings is always even or always odd. That one bit of information cannot be changed without changing the permutation.
+
+The second demo shuffles a deck perfectly: cut it exactly in half, and drop the cards one by one from each side in turn. Every card is a coloured strand, and you can pick one out in white. If the top card stays on top, eight such shuffles bring fifty-two cards back to their original order. Nothing about it is random. If the top card moves to second place instead, it takes fifty-two.
+
+The last demo is the sliding puzzle with fifteen tiles. It starts with fourteen and fifteen exchanged. It was a craze in eighteen eighty, when a prize was offered for this position, and nobody could win it. The two boxes under the board show why. One says whether the arrangement is an even or odd permutation, and the other whether the gap is an even or odd number of steps from its corner. Every slide changes both. Since they start out different, they will always be different, and in the solved position they agree.

@@ -1,180 +1,81 @@
-'use client';
-
-import { MeasureTheoryPageLayout } from '@/components/MeasureTheory/MeasureTheoryPageLayout';
+import React from 'react';
+import { PageHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
-import { LpNormDemo, InequalitiesDemo } from '@/components/MeasureTheory/LpNormDemo';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Formula, Theorem, TheoremProof } from '@/components/ProofTechniques/shared/Proof';
+import { MeasureTheoryPageLayout } from '@/components/MeasureTheory/MeasureTheoryPageLayout';
+import { DemoSection, Prose } from '@/components/MeasureTheory/shared/DemoSection';
+import { LpNormDemo } from '@/components/MeasureTheory/Lp/LpNormDemo';
+import { InequalitiesDemo } from '@/components/MeasureTheory/Lp/InequalitiesDemo';
+import { BallsInSpace } from '@/components/MeasureTheory/Lp/BallsInSpace';
+import { DropAShadow } from '@/components/MeasureTheory/Lp/DropAShadow';
 
 export default function LpSpacesPage() {
   return (
     <MeasureTheoryPageLayout slug="lp-spaces">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          L<sup>p</sup> Spaces: Where Measure Theory Meets Functional Analysis
-        </h2>
-        <p className="text-foreground/80">
-          There is more than one way to measure how big a function is. The L<sup>p</sup> norms form a dial: at
-          p = 1 they average the whole function, and as p grows they care only about its tallest
-          peak.
+      <PageHeader title="Lᵖ Spaces" theme="rose">
+        <p>
+          How far apart are two functions? You could take the largest gap between them, or the area between them, or the root of the mean square. Each choice turns functions into points of a space with its own geometry. Frigyes Riesz studied the whole family in 1910.
         </p>
-      </section>
+      </PageHeader>
 
-      {/* Lp Norm */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          The L<sup>p</sup> Norm and Its Geometry
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick a function and drag p to move along its norm curve. Compare the tall spike, whose
-          norm grows with p, with the step function, whose norm stays at 1.
-        </p>
-        <LpNormDemo />
-        <DeepDive title="L^p Spaces: Where Measure Theory Meets Functional Analysis" accentColor="rose">
-          <p>
-            The <strong>L<sup>p</sup> spaces</strong> are the function spaces that emerge naturally from the
-            Lebesgue integral. For 1 ≤ p &lt; ∞, the space L<sup>p</sup>(X, μ) consists of all measurable
-            functions f : X → ℝ (or ℂ) such that ∫ |f|ᵖ dμ &lt; ∞, with the norm
-            ‖f‖<sub>p</sub> = (∫ |f|ᵖ dμ)<sup>1/p</sup>. For p = ∞, L<sup>∞</sup> consists of essentially bounded
-            functions with the essential supremum norm ‖f‖<sub>∞</sub> = ess sup |f|.
-          </p>
-          <p>
-            Technically, elements of L<sup>p</sup> are not individual functions but <strong>equivalence
-            classes</strong> of functions that agree almost everywhere. Two functions f and g with
-            f = g a.e. represent the same element of L<sup>p</sup>. This identification is necessary to make
-            ‖·‖<sub>p</sub> a true norm (not just a seminorm): ‖f‖<sub>p</sub> = 0 implies f = 0 a.e., which means
-            f = 0 in L<sup>p</sup>.
-          </p>
-          <p>
-            L<sup>p</sup> spaces are the natural habitat for studying convergence, approximation, and duality
-            in analysis. They appear throughout mathematics: in PDE theory (weak solutions live in
-            Sobolev spaces built from L<sup>p</sup>), in probability (moments of random variables are L<sup>p</sup> norms),
-            in signal processing (L² is the space of finite-energy signals), and in quantum mechanics
-            (L² is the Hilbert space of wave functions).
-          </p>
-        </DeepDive>
-        <DeepDive title="The L^p Norm and Its Geometry" accentColor="rose">
-          <p>
-            The parameter p controls how the norm weights large versus small values of |f|. For
-            small p (close to 1), the norm is relatively tolerant of large spikes — it integrates
-            |f|ᵖ, and raising to a low power dampens peaks. For large p, the norm heavily penalizes
-            large values, and as p → ∞, the L<sup>p</sup> norm converges to the essential supremum ‖f‖<sub>∞</sub> =
-            ess sup |f|. This interpolation between &quot;average size&quot; (L¹) and &quot;worst
-            case&quot; (L<sup>∞</sup>) is one of the most useful features of the L<sup>p</sup> scale.
-          </p>
-          <p>
-            The unit ball {'{'}f : ‖f‖<sub>p</sub> ≤ 1{'}'} changes shape with p. In finite dimensions, the
-            L¹ unit ball is a cross-polytope (diamond), the L² ball is the Euclidean ball, and the
-            L<sup>∞</sup> ball is a cube. As p increases, the ball &quot;inflates&quot; from the diamond toward
-            the cube. This geometric picture helps build intuition for how different L<sup>p</sup> norms
-            measure size.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The choice of p reflects a trade-off. L¹ treats all
-            values proportionally (good for sparse functions). L² minimizes squared error (good for
-            energy and least-squares). L<sup>∞</sup> controls the maximum deviation (good for uniform
-            approximation). Choosing the right p for your problem is an art.
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="From Diamond to Square" try="Move p, then drag the amber arrow round and watch where the line touches." demo={<LpNormDemo />} minHeight={940}>
+        <Theorem kind="Definition" accent="rose">
+          For 1 ≤ p &lt; ∞ the <strong>p-norm</strong> of f is ‖f‖<sub>p</sub> = (∫ |f|<sup>p</sup> dμ)<sup>1/p</sup>. For p = ∞ it is the least bound on |f| that holds almost everywhere. The space L<sup>p</sup> holds the functions with a finite p-norm, and two functions that agree almost everywhere count as one.
+        </Theorem>
+        <Prose>
+          A function on two points is a pair of numbers, so its space is a plane that we can draw. The picture shows all pairs of p-norm at most 1. The amber line is the farthest one, at right angles to u, that still touches the ball. Its place is given by the partner exponent q, with 1/p + 1/q = 1.
+        </Prose>
+      </DemoSection>
 
-      {/* Hölder and Minkowski */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Hölder&apos;s and Minkowski&apos;s Inequalities
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Drag p (its conjugate q follows) and compare the two sides of each inequality for a fixed
-          pair of functions. However you set p, the left side never exceeds the right.
-        </p>
-        <InequalitiesDemo />
-        <DeepDive title="Hölder&apos;s and Minkowski&apos;s Inequalities" accentColor="rose">
-          <p>
-            <strong>Hölder&apos;s inequality:</strong> If 1 ≤ p, q ≤ ∞ with 1/p + 1/q = 1
-            (conjugate exponents), then for f ∈ L<sup>p</sup> and g ∈ L<sup>q</sup>, the product fg is in L¹ and
-            ∫ |fg| dμ ≤ ‖f‖<sub>p</sub> · ‖g‖<sub>q</sub>. The special case p = q = 2 is the Cauchy-Schwarz
-            inequality. Hölder&apos;s inequality is the fundamental estimate for products of
-            functions in different L<sup>p</sup> spaces.
-          </p>
-          <p>
-            <strong>Minkowski&apos;s inequality:</strong> For 1 ≤ p ≤ ∞ and f, g ∈ L<sup>p</sup>,
-            ‖f + g‖<sub>p</sub> ≤ ‖f‖<sub>p</sub> + ‖g‖<sub>p</sub>. This is the triangle inequality for the L<sup>p</sup> norm, and it is
-            what makes ‖·‖<sub>p</sub> a genuine norm (not just a function). The proof for 1 &lt; p &lt; ∞
-            uses Hölder&apos;s inequality applied to |f + g|ᵖ = |f + g|<sup>p−1</sup> · |f + g|
-            ≤ |f + g|<sup>p−1</sup> · (|f| + |g|).
-          </p>
-          <p>
-            <strong>Key insight:</strong> Hölder&apos;s inequality tells us which function spaces
-            pair naturally: L<sup>p</sup> and L<sup>q</sup> are &quot;dual&quot; when 1/p + 1/q = 1. This duality is
-            made precise by the Riesz representation theorem, which identifies (L<sup>p</sup>)* with L<sup>q</sup> for
-            1 &lt; p &lt; ∞. The interplay between a space and its dual is central to modern
-            analysis.
-          </p>
-        </DeepDive>
-        <DeepDive title="Completeness: The Riesz-Fischer Theorem" accentColor="rose">
-          <p>
-            The <strong>Riesz-Fischer theorem</strong> states that for 1 ≤ p ≤ ∞, every Cauchy
-            sequence in L<sup>p</sup> converges to an element of L<sup>p</sup>. In other words, L<sup>p</sup> is a <strong>Banach
-            space</strong> — a complete normed vector space. Completeness is the single most
-            important structural property of L<sup>p</sup> spaces, and it is a direct consequence of the
-            Lebesgue integral&apos;s convergence theorems.
-          </p>
-          <p>
-            The proof uses a clever subsequence argument: given a Cauchy sequence (fₙ) in L<sup>p</sup>,
-            extract a subsequence (fₙₖ) with ‖fₙₖ₊₁ − fₙₖ‖<sub>p</sub> &lt; 2⁻ᵏ. The telescoping series
-            fₙ₁ + Σₖ (fₙₖ₊₁ − fₙₖ) converges absolutely in L<sup>p</sup> (by comparison with a geometric
-            series), and the Monotone Convergence Theorem shows it converges almost everywhere to
-            some f ∈ L<sup>p</sup>. Then ‖fₙ − f‖<sub>p</sub> → 0 by the triangle inequality.
-          </p>
-          <p>
-            Completeness is essential for applying the major theorems of functional analysis — the
-            Banach-Steinhaus theorem, the open mapping theorem, the closed graph theorem — to L<sup>p</sup>{' '}
-            spaces. It is also what makes L<sup>p</sup> spaces suitable as solution spaces for differential
-            equations: completeness guarantees that limit procedures (e.g., Galerkin approximation)
-            converge to actual solutions, not phantom limits that escape the space.
-          </p>
-        </DeepDive>
-        <DeepDive title="L² as a Hilbert Space" accentColor="rose">
-          <p>
-            Among all L<sup>p</sup> spaces, <strong>L²</strong> is special: it is the only one that is a
-            <strong> Hilbert space</strong>. The inner product ⟨f, g⟩ = ∫ f · g̅ dμ (where g̅
-            denotes complex conjugation) satisfies all the axioms of an inner product, and the
-            induced norm ‖f‖₂ = ⟨f, f⟩<sup>1/2</sup> = (∫ |f|² dμ)<sup>1/2</sup> is the L²
-            norm. The Cauchy-Schwarz inequality |⟨f, g⟩| ≤ ‖f‖₂ · ‖g‖₂ is the p = 2 case of
-            Hölder.
-          </p>
-          <p>
-            The inner product structure gives L² geometric features that other L<sup>p</sup> spaces lack:
-            orthogonality, projections, and orthonormal bases. Every separable Hilbert space is
-            isometrically isomorphic to ℓ² (the space of square-summable sequences), so L²(X, μ)
-            is &quot;the same space&quot; as ℓ² up to a choice of orthonormal basis. This is the
-            content of the <strong>Riesz-Fischer theorem</strong> in its Hilbert space form.
-          </p>
-          <p>
-            Fourier analysis lives naturally in L². The Fourier transform is a unitary operator on
-            L²(ℝ) (Plancherel&apos;s theorem), and Fourier series provide orthonormal bases for
-            L²([0, 2π]). Parseval&apos;s identity ‖f‖₂² = Σₙ |⟨f, eₙ⟩|² expresses the L² norm
-            in terms of Fourier coefficients, connecting the time and frequency domains.
-          </p>
-          <p>
-            In quantum mechanics, the state space of a quantum system is a separable Hilbert space,
-            typically L²(ℝ³). Observables are self-adjoint operators, and measurements correspond to
-            projections onto eigenspaces. The entire mathematical framework of quantum theory rests
-            on the Hilbert space structure of L² — a direct descendant of Lebesgue&apos;s integral.
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="Two Inequalities" try="Paint the bars, then press “Make them equal”. Then try p below 1." demo={<InequalitiesDemo />} minHeight={940}>
+        <TheoremProof kind="Theorem" name="Hölder’s inequality: Rogers 1888, Hölder 1889" accent="rose" statement={<>If 1/p + 1/q = 1 with p &gt; 1, then ∫ |f g| dμ ≤ ‖f‖<sub>p</sub> ‖g‖<sub>q</sub>.</>}>
+          <p>If one of the norms is 0, so is the integral. Otherwise scale f and g so that both norms are 1. The logarithm bends downwards, so for positive a and b</p>
+          <Formula>
+            ab ≤ a<sup>p</sup>/p + b<sup>q</sup>/q.
+          </Formula>
+          <p>Put a = |f| and b = |g| at each point and integrate. The right side becomes 1/p + 1/q = 1.</p>
+        </TheoremProof>
+        <Prose>
+          <strong>Minkowski’s inequality</strong> of 1896, ‖f + g‖<sub>p</sub> ≤ ‖f‖<sub>p</sub> + ‖g‖<sub>p</sub>, follows from it and holds for every p from 1 up. It is the triangle inequality, so the p-norm of a difference is a true distance. The <strong>Riesz–Fischer theorem</strong> of 1907 adds that no points are missing from the space: whenever functions draw together in L<sup>p</sup>, there is a function in L<sup>p</sup> that they draw towards. With Riemann’s integral this
+          is false.
+        </Prose>
+      </DemoSection>
 
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-rose-50 to-pink-50 dark:from-rose-900/20 dark:to-pink-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>L<sup>p</sup> spaces are complete: every Cauchy sequence converges (Riesz-Fischer).</li>
-          <li>Hölder bounds products; Minkowski is the triangle inequality for ‖·‖<sub>p</sub>.</li>
-          <li>L² is the one L<sup>p</sup> space with an inner product, making it a Hilbert space.</li>
+      <DemoSection title="Balls with Corners" try="Slide from the cube to the star, and then raise the dimension of the numbers." demo={<BallsInSpace />} minHeight={880}>
+        <Prose>
+          Functions on three points give a space in which the balls are solids. As p falls from ∞ the cube loses its corners, then its edges, and at p = 1 it is an octahedron. The volumes are known exactly in every dimension, by a formula of Lejeune Dirichlet:
+        </Prose>
+        <Theorem kind="Formula" accent="rose">
+          The p-ball of radius 1 in n dimensions has volume (2 Γ(1 + 1/p))<sup>n</sup> / Γ(1 + n/p), where Γ is the function with Γ(k + 1) = k! for whole numbers k.
+        </Theorem>
+      </DemoSection>
+
+      <DemoSection title="Drop a Function onto a Subspace" try="Draw your own function, change the building blocks, and use more of them." demo={<DropAShadow />} minHeight={960}>
+        <Prose>
+          In L<sup>2</sup> there is a dot product, ⟨f, g⟩ = ∫ f g dμ, and with it right angles. The nearest point of a subspace is found by dropping a perpendicular. If e<sub>1</sub>, …, e<sub>k</sub> are at right angles to each other and have size 1, the shadow of f is ⟨f, e<sub>1</sub>⟩ e<sub>1</sub> + … + ⟨f, e<sub>k</sub>⟩ e<sub>k</sub>.
+        </Prose>
+        <DeepDive title="How the spaces fit together" accentColor="rose">
+          <p>
+            On a space of total measure 1, a larger p is a stricter demand: if p &lt; r then ‖f‖<sub>p</sub> ≤ ‖f‖<sub>r</sub>, so L<sup>r</sup> lies inside L<sup>p</sup>. For lists of numbers, where each place has measure 1, it is the other way round. On the whole line neither contains the other: 1/√x near 0 is integrable but its square is not, and 1/x far out has an integrable square but is not integrable.
+          </p>
+          <p>
+            For 1 ≤ p &lt; ∞, on the line and on every space that can be cut into a list of parts of finite measure, each continuous linear map from L<sup>p</sup> to numbers has the form f ↦ ∫ f g dμ, with one function g in L<sup>q</sup>. For p = ∞ there are others, and it takes the axiom of choice to find them.
+          </p>
+        </DeepDive>
+      </DemoSection>
+
+      <SummaryCard title="Key Takeaways" theme="rose">
+        <ul className="space-y-2 text-sm">
+          <li>Each p from 1 to ∞ gives a distance between functions, and the shape of its unit ball tells how it behaves.</li>
+          <li>Hölder’s inequality bounds a product by a p-norm and a q-norm, with 1/p + 1/q = 1.</li>
+          <li>With Lebesgue’s integral these spaces have no missing points.</li>
+          <li>Only p = 2 has right angles, and with them shadows and Pythagoras’s theorem.</li>
         </ul>
-      </section>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also: <ModuleLink href="/fourier/fourier-series">Fourier Series</ModuleLink> for shadows on waves, <ModuleLink href="/linear-algebra/orthogonality">Orthogonality</ModuleLink> for the same idea with arrows, and <ModuleLink href="/quantum-mechanics/the-wave-function">The Wave Function</ModuleLink>, which is a function of size 1 in L<sup>2</sup>.
+        </p>
+      </SummaryCard>
     </MeasureTheoryPageLayout>
   );
 }

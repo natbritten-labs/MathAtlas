@@ -1,0 +1,7 @@
+A changing magnetic field makes a current in any metal that is nearby. Sometimes we want that, and sometimes we go to great trouble to stop it. Here are three examples.
+
+The first is the power line. Heat in a wire goes as the square of the current. So to send the same power with less loss, you should use a small current and a high voltage. A transformer makes the trade, with two coils on one ring of iron. In the first demo, change the number of turns on the second coil. With no gain in voltage, most of the power is lost on the way, and the wire glows rose. At a hundred thousand volts, nearly all of it arrives.
+
+The second is a brake that never touches anything. A metal plate swings down between the poles of a magnet, and it stops almost at once. Currents whirl inside the metal, lime one way and purple the other, and the field pushes back on them. Now cut slots in the plate, like the teeth of a comb. The whirls have less room, and it swings freely again. You can cut your own pattern with a finger. Close the ends of the slots and the brake comes back, because the current can find a way round.
+
+The third is an induction hob. There is no hot plate. A coil under the glass carries a current that reverses many thousands of times each second, and the pan heats itself. Look at how thin the glowing layer is in iron. The current is squeezed into a skin a fraction of a millimetre deep, so it meets a high resistance and makes a good deal of heat. Copper conducts too well to grow hot this way. Make the base very thin, though, and even copper begins to warm.

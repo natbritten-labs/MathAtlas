@@ -1,0 +1,9 @@
+For every number you name, I can name a larger one. Listen to that sentence. It is almost a challenge. You make a move, and then I make a move. If I can always answer, the sentence is true.
+
+The first demo turns this into a real game. There is a sky with suns and moons, and a sentence about it. You choose a side. Perhaps you say that the sentence is false. Then the computer defends it. Wherever the sentence says for all, the doubter points at something. Wherever it says there is, the defender has to show an example. And whenever a not appears, the two players swap roles. If you are on the right side and you play well, you always win. So truth is not about luck. It means having a winning strategy.
+
+The second demo is another game, and it is played on two rows of beads. One row is blue, and the other is violet. They have different lengths, but you may not count. You are the spoiler. Pick any bead, and the computer picks a bead in the other row. After a few rounds, the marked beads must lie in the same order in both rows. If not, you have shown a difference, and you win. With three rounds, you can tell six beads from seven. But seven from eight is impossible, however clever you are. Each round only lets you cut the row in half.
+
+Here is why this matters. The number of rounds is the number of quantifiers you may put inside each other in a sentence. So no single sentence of this logic can say that a row has an even number of beads. For very long rows, it would be too short-sighted.
+
+In the third demo you draw two graphs. If they differ, the computer plays the game perfectly, and writes its winning plan down as a sentence. That sentence is true of the first graph and false of the second.

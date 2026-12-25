@@ -1,11 +1,13 @@
-Welcome to Non-Measurable Sets — where we discover that not every subset of the real line can be assigned a consistent size.
+Does every set of points have a length? In nineteen hundred and five Giuseppe Vitali showed that the answer is no, if you want lengths to add up and to stay the same when things are moved.
 
-The key construction is the Vitali set, and it relies on the Axiom of Choice. Here is the argument. Define an equivalence relation on the interval from zero to one: two numbers are equivalent if their difference is rational. This partitions the interval into uncountably many equivalence classes. Using the Axiom of Choice, pick exactly one representative from each class. Call this collection V — the Vitali set.
+Nobody can draw a set without a length. So the pictures here show finite stand-ins, and you have to imagine the last step.
 
-Now, suppose V were Lebesgue measurable. Consider all translates of V by rational numbers in the interval from negative one to one. These translates are disjoint — because if two points from different translates coincided, their representatives would differ by a rational, contradicting how we chose them. Moreover, the union of all these countably many translates covers the interval from zero to one, and is contained in the interval from negative one to two.
+Start with a circle. In the first demonstration, two points are friends if they are a whole number of steps apart. Every point belongs to one class of friends, and from each class you choose one point. The chosen points are shown in red. You can choose as you please. Now turn the chosen set by one step, by two, and so on, and lay the copies on the outer ring in other colours. They fit together exactly and cover the circle, whatever you chose. With six friends in a class, each copy has length one sixth.
 
-By translation invariance, every translate has the same measure as V. By countable additivity, the measure of their union is the sum of countably many copies of the measure of V. If the measure of V is zero, the sum is zero — but the union contains the interval from zero to one, which has measure one. If the measure of V is positive, the sum is infinite — but the union is contained in an interval of length three. Either way, we get a contradiction.
+Vitali's classes are endless, with one friend for every fraction. The copies can still be listed, and they still cover the circle. So what is the length of one of them? If it is zero, the whole circle has length zero. If it is anything more, the circle is infinitely long. Neither is true.
 
-The conclusion is striking: the Vitali set cannot be Lebesgue measurable. This is exactly why we need sigma-algebras — we must restrict our attention to a well-behaved collection of sets, because the full power set is simply too wild.
+The second demonstration shows a law that sets with length obey. Slide such a set over itself by a small amount, and the two copies must overlap. However fine the crumbs, the graph starts high and falls without a jump. Vitali's set breaks this law, for no two of its points are a fraction apart.
 
-Explore the interactive demo on this page to step through the Vitali argument visually. See the equivalence classes, the translates, and the contradiction unfold — it makes this subtle proof feel tangible.
+In the third, a point belongs to the set if it has an odd number of ones among its binary digits. Flip one digit and it jumps out. Now imagine a rule that listens to every digit, all of them at once. Such a set would fill exactly half of every window, however small.
+
+All this rests on choosing from endlessly many classes with no rule to go by. In nineteen seventy Robert Solovay showed that without that kind of choice, you cannot prove that such sets exist.
