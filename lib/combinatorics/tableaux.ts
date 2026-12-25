@@ -193,6 +193,24 @@ export class GrowingShape {
 /** The limit curve of Logan–Shepp and Vershik–Kerov (1977), turned by 45° and scaled so that it touches |u| at ±2. */
 export const limitProfile = (u: number): number => (Math.abs(u) >= 2 ? Math.abs(u) : (2 / Math.PI) * (u * Math.asin(u / 2) + Math.sqrt(4 - u * u)));
 
+/** Growth in which every open corner is equally likely to take the next square. */
+export class CornerGrowth {
+  readonly shape: number[] = [];
+  count = 0;
+  constructor(private readonly rng: Rng) {}
+  step(): number {
+    // Corners lie where a row is shorter than the one above, and below the last row.
+    const open: number[] = [];
+    for (let r = 0; r <= this.shape.length; r++) if (r === 0 || (this.shape[r] ?? 0) < this.shape[r - 1]) open.push(r);
+    const r = open[below(open.length, this.rng)];
+    this.shape[r] = (this.shape[r] ?? 0) + 1;
+    this.count++;
+    return r;
+  }
+}
+/** Its limit, √x + √y = 6^¼ in units of √n, turned by 45° (Rost, 1981). */
+export const cornerProfile = (u: number): number => (Math.abs(u) >= Math.sqrt(6) ? Math.abs(u) : (6 + u * u) / (2 * Math.sqrt(6)));
+
 /** The upper edge of a diagram turned by 45°, as points (column − row, column + row), from far left to far right. */
 export function turnedEdge(shape: Partition): [number, number][] {
   const out: [number, number][] = [[-shape.length, shape.length]];

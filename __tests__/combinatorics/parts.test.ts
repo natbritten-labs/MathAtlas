@@ -4,6 +4,7 @@ import { cyclotomic, dieFactors, lookalikes, product, readDie } from '@/lib/comb
 import { listObjects, thingText } from '@/lib/combinatorics/objects';
 import { SOUTH, direction, emptyAztec, inDiamond, shuffleStep, turnPair, type Aztec } from '@/lib/combinatorics/dominoes';
 import { makeRng } from '@/lib/combinatorics/random';
+import { CornerGrowth, cornerProfile, turnedEdge } from '@/lib/combinatorics/tableaux';
 import { allStrips, aroundCircle, randomStrip, ruleFromRoots, runRule, stripCounts, stripGrowth, tileShares, type Complex } from '@/lib/combinatorics/recurrence';
 import { countSpec, readSpec } from '@/lib/combinatorics/series';
 
@@ -152,5 +153,25 @@ describe('turning pairs in the Aztec diamond', () => {
       a = shuffleStep(a, rng);
       expect(cover(a)).toBe(true);
     }
+  });
+});
+
+describe('shapes grown at the corners', () => {
+  it('stay partitions and settle on the parabola', () => {
+    const g = new CornerGrowth(makeRng(4));
+    for (let i = 0; i < 4000; i++) g.step();
+    expect(g.shape.reduce((a, b) => a + b, 0)).toBe(4000);
+    expect(g.shape.every((v, i) => i === 0 || v <= g.shape[i - 1])).toBe(true);
+    const root = Math.sqrt(4000);
+    for (const [u, v] of turnedEdge(g.shape)) if (Math.abs(u / root) < 1.8) expect(Math.abs(v / root - cornerProfile(u / root))).toBeLessThan(0.16);
+  });
+  it('has a limit curve that encloses area one and meets the axes at √6', () => {
+    let area = 0;
+    for (let i = 0; i < 4000; i++) {
+      const u = -Math.sqrt(6) + (2 * Math.sqrt(6) * (i + 0.5)) / 4000;
+      area += ((cornerProfile(u) - Math.abs(u)) * 2 * Math.sqrt(6)) / 4000 / 2;
+    }
+    expect(area).toBeCloseTo(1, 5);
+    expect(cornerProfile(Math.sqrt(6))).toBeCloseTo(Math.sqrt(6), 9);
   });
 });

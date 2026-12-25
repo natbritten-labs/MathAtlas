@@ -1,0 +1,11 @@
+Shuffle the numbers one to nine and write them in a line. Now sort them in a strange way. Take the numbers one at a time and place each in the first row of a diagram. If a number is larger than everything in the row, it goes to the end. Otherwise it pushes out the first number larger than itself, and the number pushed out has to find a place in the next row down.
+
+When you have finished, the numbers rise along every row and down every column. That is a Young tableau. Keep a second diagram that notes when each square appeared, and nothing has been lost. From the two together you can run the whole thing backwards and get your line of numbers back.
+
+In the first picture you can drag the numbers up and down. Watch the first row. It is always exactly as long as the longest rising run hidden in the line, wherever you move the points.
+
+The second picture asks how many tableaux a shape has. For every square, count the squares to its right, the squares below it, and the square itself. That is its hook. Multiply all the hooks together, divide that into n factorial, and you have the answer. You can also fill the shape by random walks along the hooks, and see that every filling comes up equally often. Choosing corners in the obvious way does not manage that.
+
+In the last picture the numbers never stop coming. The shape grows ring by ring, like a tree. Its ragged edge calms down and follows a smooth curve, the same one every time. Change the rule of growth a little, and a different curve appears.
+
+Something random is left at the tip of the curve, where the longest row ends. Its law was found for a completely different question, about the largest eigenvalue of a random matrix. Run a few thousand shapes and see it take form.
