@@ -81,7 +81,7 @@ const COMPARE = new Set(['=', '≠', '<', '>', '≤', '≥']);
 /** Letters from r to z, with or without digits, are variables; other small-letter names are constants. */
 const VARIABLE = /^[r-z]\d*′*$/;
 
-export function parse(src: string, language: Language = 'propositional', maxLength = MAX_LENGTH): Parsed {
+export function parse(src: string, language: Language = 'propositional', maxLength = MAX_LENGTH, maxDigits = 6): Parsed {
   try {
     if (!src.trim()) fail('type a formula');
     if (src.length > maxLength) fail(`that is longer than the ${maxLength} characters read here`);
@@ -160,8 +160,8 @@ export function parse(src: string, language: Language = 'propositional', maxLeng
       }
       if (t !== undefined && /^\d/.test(t)) {
         i++;
-        if (t.length > 6) fail('that number is too long');
-        return fn(String(Number(t)));
+        if (t.length > maxDigits) fail('that number is too long');
+        return fn(t.replace(/^0+(?=\d)/, ''));
       }
       if (!isName(t)) return fail(t === undefined ? 'something is missing at the end' : `expected a name but found “${t}”`);
       i++;

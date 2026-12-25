@@ -24,7 +24,7 @@ describe('the search for a model', () => {
   it('does not find what cannot be, and says when it stops', () => {
     expect(find(['∃y∀x R(x,y)', '¬∀x∃y R(x,y)'], 4)).toEqual({ status: 'none', upTo: 4 });
     expect(find(['∀x ∃y (R(x,y))', '∀x ¬R(x,x)', '∀x∀y∀z (R(x,y) ∧ R(y,z) → R(x,z))'], 5)).toEqual({ status: 'none', upTo: 5 });
-    expect(findModel([read('∃x∃y∃z (x≠y ∧ y≠z ∧ x≠z)')], 9, { maxClauses: 3 }).status).toBe('gave-up');
+    expect(findModel([read('∀x∀y∀z∃w (R(x,y) ∧ ¬R(y,z) ∧ R(z,w))')], 9, { maxClauses: 12 }).status).toBe('gave-up');
     expect(() => findModel([read('P(x)')], 2)).toThrow();
     expect(find(['c = d', 'P(c)', '¬P(d)'], 3).status).toBe('none');
     expect(find(['c ≠ d', 'f(c) = d', 'f(d) = c'], 3).status).toBe('found');
