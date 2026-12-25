@@ -20,7 +20,7 @@ export function FindASubsequence() {
   const tail = (row: number) => chosen.filter((n) => typewriter(n).row >= row).reduce((s, n) => s + typewriter(n).width, 0);
   const onePerRow = Array.from({ length: ROWS }, (_, r) => chosen.filter((n) => typewriter(n).row === r).length).every((c) => c <= 1);
   const draw = (pen: Pen) => {
-    axes(pen, [0, 0.25, 0.5, 0.75, 1], []);
+    axes(pen, [0, 0.25, 0.5, 0.75, 1], Array.from({ length: ROWS }, (_, r) => -r - 0.5), { yName: 'row', fy: (v) => String(0.5 - v) });
     for (let n = 1; n <= LAST; n++) {
       const { row, from, width } = typewriter(n);
       const hit = x >= from && x < from + width;
@@ -41,7 +41,7 @@ export function FindASubsequence() {
   };
   return (
     <DemoFrame>
-      <Board view={[0, 1, -ROWS, 0]} height={350} margin={{ left: 14, right: 14, top: 26, bottom: 24 }} draw={draw} onTap={tap} cursorStep={1 / 64} label="The strokes of the typewriter in seven rows. Tap to pick a stroke." handles={[{ id: 'point', label: 'the point', x, y: 0, axis: 'x', colour: INK.inner, step: 0.005, says: fmt(x, 3), onMove: (v) => setX(clamp(v, 0, 0.999)) }]} />
+      <Board view={[0, 1, -ROWS, 0]} height={350} margin={{ left: 24, right: 14, top: 26, bottom: 24 }} draw={draw} onTap={tap} cursorStep={1 / 64} label="The strokes of the typewriter in seven rows. Tap to pick a stroke." handles={[{ id: 'point', label: 'the point', x, y: 0.12, axis: 'x', colour: INK.inner, step: 0.005, says: fmt(x, 3), onMove: (v) => setX(clamp(v, 0, 0.999)) }]} />
       <DemoControls>
         <div className="flex flex-wrap gap-2">
           <ActionButton onClick={() => setPicked(new Set(Array.from({ length: LAST }, (_, i) => i + 1)))}>Pick them all</ActionButton>

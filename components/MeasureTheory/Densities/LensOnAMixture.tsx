@@ -46,7 +46,7 @@ export function LensOnAMixture() {
   };
   return (
     <DemoFrame>
-      <Board view={[0, 1, 0, 1.03]} height={260} margin={{ left: 34, right: 18, top: 28, bottom: 24 }} draw={lens} label="Mass to the left of each point, with a lens" handles={[{ id: 'lens', label: 'middle of the lens', x, y: 0, axis: 'x', colour: INK.inner, step: 0.005, says: fmt(x, 4), onMove: (v) => setX(clamp(v, 0, 1)) }]} />
+      <Board view={[0, 1, 0, 1.03]} height={260} margin={{ left: 34, right: 18, top: 28, bottom: 24 }} draw={lens} label="Mass to the left of each point, with a lens" handles={[{ id: 'lens', label: 'middle of the lens', x, y: 0.08, axis: 'x', colour: INK.inner, step: 0.005, says: fmt(x, 4), onMove: (v) => setX(clamp(v, 0, 1)) }]} />
       <Board view={[0, DEEP, -1.5, 5]} height={240} margin={{ left: 56, right: 18, top: 28, bottom: 40 }} draw={chart} label="Mass per unit of length for smaller and smaller lenses" />
       <DemoControls>
         <Legend>
