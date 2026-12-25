@@ -59,7 +59,7 @@ export function SixtyYears() {
       <DemoControls>
         <OptionGroup aria-label="System" options={SYSTEMS.map((r) => ({ value: r.id, label: r.name }))} value={id} onValueChange={setId} />
         <DemoCallout>The idea to take from {s.name}: {s.idea[0].toLowerCase() + s.idea.slice(1)}</DemoCallout>
-        <DemoNote>Bars start when work began and run to today, though Automath and LCF themselves are history. The yellow lines are large proofs: {LANDMARKS.map((m) => `${m.text} (${Math.floor(m.at)})`).join('; ')}. Source for {s.name}: <a className="underline" href={s.source.url}>{s.source.label}</a>. Read {AS_OF}.</DemoNote>
+        <DemoNote>Bars start when work began and run to today, though Automath and LCF themselves are history. The yellow lines are large proofs: {LANDMARKS.map((m) => `${m.text.replace(/^The /, 'the ')} (${Math.floor(m.at)})`).join('; ')}. Source for {s.name}: <a className="underline" href={s.source.url}>{s.source.label}</a>. Read {AS_OF}.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

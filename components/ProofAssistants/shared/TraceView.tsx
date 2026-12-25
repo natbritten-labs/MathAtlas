@@ -24,7 +24,7 @@ type Steps = ReturnType<typeof useSteps>;
 export function TraceView({ trace, steps, title }: { trace: Trace; steps: Steps; title: string }) {
   const f = trace.frames[steps.at];
   return (
-    <Box tone={INK.picked} title={`${title}: ${steps.at === steps.last ? (trace.finished ? 'finished' : 'stopped at the step limit') : `step ${steps.at + 1}`}`}>
+    <Box tone={INK.picked} title={`${title}: ${steps.at === steps.last ? (trace.finished ? 'finished' : 'stopped at the step limit') : steps.at === 0 ? 'the start' : `after ${steps.at} step${steps.at === 1 ? '' : 's'}`}`}>
       <div className="max-h-56 min-h-24 overflow-y-auto" tabIndex={0} role="region" aria-label={title}>
         <code className="block whitespace-pre-wrap font-mono text-[13px] leading-relaxed" style={{ overflowWrap: 'anywhere' }}>
           {f.before}

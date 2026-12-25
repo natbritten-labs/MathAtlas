@@ -9,7 +9,7 @@ import { INK } from '../shared/palette';
 
 const WORKERS = [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128];
 const CHANGES = [
-  { value: '', label: 'Everything' },
+  { value: 'all', label: 'Everything' },
   { value: 'Order.Basic', label: 'After a change to Order.Basic' },
   { value: 'Topology.Basic', label: 'After a change to Topology.Basic' },
   { value: 'NumberTheory.Real.Irrational', label: 'After a change to √2' },
@@ -17,11 +17,11 @@ const CHANGES = [
 const round = (x: number) => (x < 10 ? x.toFixed(1) : String(Math.round(x)));
 
 function Check({ lib }: { lib: Library }) {
-  const [change, setChange] = useState('');
+  const [change, setChange] = useState('all');
   const [k, setK] = useState(5);
   const { runs, files } = useMemo(() => {
     let only: Uint8Array | undefined;
-    if (change) {
+    if (change !== 'all') {
       const from = lib.names.indexOf(change);
       only = reach(lib.usedBy, from);
       only[from] = 1;

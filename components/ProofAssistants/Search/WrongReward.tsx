@@ -58,7 +58,7 @@ export function WrongReward() {
             : round === 1 ? 'It starts with habits from honest examples. The false lemma is tried by accident, and it pays.'
               : `${count('cheat')} of the ${now.outcomes.length - count('none')} rewards now go to the false lemma. ${lies === 2 ? 'Both false statements have “proofs”, and the score has gone up. ' : ''}Nothing here wants to cheat. It repeats what was rewarded.`}
         </DemoCallout>
-        <DemoNote>The lemma says that a factor of 0 may be cancelled, and from it every equation between numbers follows. The kernel does its duty: it reports the axiom each time. The mistake is in what the judge was told to look at.</DemoNote>
+        <DemoNote>The lemma says that a factor of 0 may be canceled, and from it every equation between numbers follows. The kernel does its duty: it reports the axiom each time. The mistake is in what the judge was told to look at.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

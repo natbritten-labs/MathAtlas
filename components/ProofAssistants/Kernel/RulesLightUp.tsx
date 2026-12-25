@@ -80,7 +80,7 @@ export function RulesLightUp() {
             );
           })}
         </div>
-        <Box tone={INK.picked} title={now ? `Step ${steps.at + 1}: ${RULE_CARDS[now.rule].title}` : 'The verdict'} className="min-h-24">
+        <Box tone={INK.picked} title={now ? `This step: ${RULE_CARDS[now.rule].title}` : 'The verdict'} className="min-h-24">
           {now ? (
             <div className="font-mono text-[13px]" style={{ overflowWrap: 'anywhere' }}>
               <p>{now.about}</p>

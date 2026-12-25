@@ -31,7 +31,7 @@ export function UnrollTheProof() {
       <Board>
         <PixelSvg height={150} label={`Dominoes for the numbers 0 to ${MAX}. ${whole ? 'All fall.' : stops === 0 ? 'None falls.' : `Those below ${stops} fall.`}`}>
           {(w) => {
-            const gap = (w - 30) / (MAX + 1);
+            const gap = (w - 80) / MAX; // room for the last one to fall
             const X = (i: number) => 18 + i * gap;
             return (
               <>

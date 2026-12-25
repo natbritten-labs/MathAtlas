@@ -42,7 +42,10 @@ function hurt(name: string, kind: Damage, seed: number) {
     if (!(e instanceof KernelError)) throw e;
     message = e.message;
   }
-  return { type: print(d.type), unchanged: same(value, d.value), message, ...split(print(d.value), print(value)) };
+  const unchanged = same(value, d.value);
+  // Arguments that are usually left unsaid may be the ones that were hurt. Then the whole term is shown.
+  const full = !unchanged && print(d.value) === print(value);
+  return { type: print(d.type), unchanged, full, message, ...split(print(d.value, { full }), print(value, { full })) };
 }
 
 export function DamageAProof() {
@@ -68,7 +71,7 @@ export function DamageAProof() {
     <DemoFrame>
       <Board boardRef={box}>
         <Box tone={INK.goal} title="The theorem"><p className="font-mono text-[13px]" style={{ overflowWrap: 'anywhere' }}>{one.type}</p></Box>
-        <Box tone={one.message ? INK.bad : INK.good} title="Its proof, damaged">
+        <Box tone={one.message ? INK.bad : INK.good} title={one.full ? 'Its proof, damaged. Written out in full, because the damage is in a part that is usually left unsaid' : 'Its proof, damaged'}>
           <p className="font-mono text-[13px] leading-relaxed" style={{ overflowWrap: 'anywhere' }}>
             <span style={{ color: INK.dim }}>{one.head}</span>
             {one.was && <del style={{ color: INK.slate }}>{one.was}</del>}

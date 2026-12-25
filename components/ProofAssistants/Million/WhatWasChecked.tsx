@@ -11,8 +11,8 @@ const COLUMNS: { id: CheckRow['answers']; short: string; question: string }[] = 
   { id: 'axioms', short: 'Axioms', question: 'Does it assume only the three standard axioms?' },
   { id: 'kernel', short: 'Kernel', question: 'Does Lean’s kernel accept the finished proof a second time?' },
   { id: 'others', short: 'Others', question: 'Do kernels written by other people agree?' },
-  { id: 'statement', short: 'Statement', question: 'Is it the statement that was announced, symbol for symbol?' },
-  { id: 'meaning', short: 'Meaning', question: 'Does the statement say what people think it says?' },
+  { id: 'statement', short: 'Wording', question: 'Is it the statement that was announced, symbol for symbol?' },
+  { id: 'meaning', short: 'Sense', question: 'Does the statement say what people think it says?' },
 ];
 const MARK: Record<CheckState, { sign: string; tone: string; word: string }> = {
   pass: { sign: '✓', tone: INK.good, word: 'passed' },
@@ -41,7 +41,7 @@ export function WhatWasChecked() {
       <Board>
         {view === 'proofs' ? (
           <>
-            <div role="group" aria-label="Four large proofs and six questions" className="grid grid-cols-[minmax(5.5rem,1.6fr)_repeat(6,minmax(0,1fr))] gap-1 text-xs">
+            <div role="group" aria-label="Four large proofs and six questions" className="grid grid-cols-[minmax(5rem,1.2fr)_repeat(6,minmax(0,1fr))] gap-1 text-xs">
               <span />
               {COLUMNS.map((c) => <span key={c.id} className="self-end overflow-hidden text-center text-[10px] leading-tight sm:text-xs" style={{ color: c.id === column ? INK.picked : INK.dim }}>{c.short}</span>)}
               {LARGE_PROOFS.map((p) => (

@@ -31,7 +31,7 @@ export default function PropositionsAsTypesPage() {
             <span>a proof of it</span><span>is a member of that type</span>
             <span><em>p</em> implies <em>q</em></span><span>is the type of functions from <em>p</em> to <em>q</em></span>
             <span><em>p</em> and <em>q</em></span><span>is the type of pairs</span>
-            <span><em>p</em> or <em>q</em></span><span>is a labelled choice</span>
+            <span><em>p</em> or <em>q</em></span><span>is a labeled choice</span>
             <span>a false statement</span><span>is a type with no members</span>
           </span>
         </Fact>

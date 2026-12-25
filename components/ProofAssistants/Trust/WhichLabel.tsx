@@ -42,7 +42,7 @@ export function WhichLabel() {
         )}
         {e.released !== 'nothing' && <div><ToggleButton pressed={e.accepted} onPressedChange={(accepted) => set({ accepted })}>Refereed, or accepted by mathematicians</ToggleButton></div>}
         <DemoCallout tone={status === 'proved' || status === 'disproved' ? 'emerald' : status === 'lean' ? 'cyan' : 'amber'}><strong>{STATUS_INFO[status].label}.</strong> {why}</DemoCallout>
-        <DemoNote>This is the rule used on this site. Others draw the lines elsewhere. {plural(GREAT_PROBLEMS.length, 'problem')} are labelled with it by hand, and the labels change when the evidence does.</DemoNote>
+        <DemoNote>This is the rule used on this site. Others draw the lines elsewhere. {plural(GREAT_PROBLEMS.length, 'problem')} are labeled with it by hand, and the labels change when the evidence does.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );
