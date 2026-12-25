@@ -67,7 +67,7 @@ export function ConvergenceTestLab() {
         </ul>
         <div className="grid grid-cols-2 gap-3">
           <Stat value={Number.isFinite(sums[LAST - 1]) ? plain(Number(sums[LAST - 1].toPrecision(7))) : 'undefined'} label={`sum up to term ${count(LAST)}`} />
-          <Stat value={verdict === 'silent' ? 'could not tell' : LOOK[verdict].word} label="conclusion for the whole series" alarming={verdict === 'diverges'} tone={verdict === 'silent' ? 'slate' : 'emerald'} />
+          <Stat value={verdict === 'silent' ? 'could not tell' : LOOK[verdict].word} label="conclusion for the whole series" alarming={verdict === 'diverges'} tone={verdict === 'silent' ? 'amber' : 'emerald'} />
         </div>
         <DemoCallout>
           {verdict === 'silent'
