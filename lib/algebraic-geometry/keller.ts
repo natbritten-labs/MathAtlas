@@ -15,3 +15,5 @@ export function jacobian(F: readonly Poly[]): Poly {
   const minor = (a: number, b: number) => sub(mul(m[1][a], m[2][b]), mul(m[1][b], m[2][a]));
   return add(sub(mul(m[0][0], minor(1, 2)), mul(m[0][1], minor(0, 2))), mul(m[0][2], minor(0, 1)));
 }
+/** The determinant for a map of the plane. */
+export const jacobian2 = (u: Poly, v: Poly): Poly => sub(mul(diff(u, 0), diff(v, 1)), mul(diff(u, 1), diff(v, 0)));

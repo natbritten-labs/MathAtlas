@@ -23,7 +23,7 @@ export default function FamiliesPage() {
           Mix two cubics in every proportion and you get a <strong>pencil</strong>. All its members pass through the points where the first two meet. Almost all of them are smooth, and over the complex numbers all the smooth ones are doughnuts. The exceptions are few, and everything that happens in the family happens at them.
         </Prose>
         <TheoremProof kind="Theorem" name="Twelve singular members" statement="In a pencil of plane cubics over the complex numbers, either every member is singular, or exactly twelve are, counted with multiplicity." accent="violet">
-          <p>Whether a cubic is singular is decided by one polynomial in its ten coefficients, the discriminant. It has degree 12. Siegfried Aronhold found in 1849 how to build it from two simpler ones, S of degree 4 and T of degree 6.</p>
+          <p>Whether a cubic is singular is decided by one polynomial in its ten coefficients, the discriminant. It has degree 12. Siegfried Aronhold found around 1850 how to build it from two simpler ones, S of degree 4 and T of degree 6.</p>
           <Formula>discriminant of F + tG = a polynomial of degree 12 in t</Formula>
           <p>So it has twelve roots, where a drop in degree counts as roots at t = ∞. There is a check by counting holes. Blow up the nine common points of the plane and you get a surface with Euler number 3 + 9 = 12. It is swept out by doughnuts, whose Euler number is 0, so the singular members must supply all twelve. A cubic with one crossing supplies one.</p>
         </TheoremProof>
