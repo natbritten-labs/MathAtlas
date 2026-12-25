@@ -17,6 +17,8 @@ export interface BoxPlan {
   /** Strength of the first ripples, 1 for what Planck measured. */
   loud: number;
   seed: number;
+  /** Universe in which the ripples have their strength today, if not `u` itself. */
+  from?: Universe;
 }
 const START = 0.02;
 export const STEPS = 72;
@@ -49,7 +51,7 @@ export function ripplesOf(u: Universe, m: Mix): (k: number) => number {
   return f;
 }
 export function plant(p: BoxPlan): Box {
-  const strength = ripplesOf(p.u, p.mix);
+  const strength = ripplesOf(p.from ?? p.u, p.mix);
   return seedBox(p.dim, p.side, p.mesh, p.u, (k) => p.loud * strength((k * 2 * Math.PI) / p.width), p.seed, START);
 }
 export function growBox(p: BoxPlan, steps: number): Box {

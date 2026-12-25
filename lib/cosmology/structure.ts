@@ -36,13 +36,13 @@ export function ripple(k: number, m: Mix, grown: number, tilt = 0.9649, strength
 }
 /** Growth from the matter era to today, with D = a early on. */
 export const grownToday = (u: Universe) => growth(u, [1])[0].d;
-/** Typical density contrast in balls of 8 Mpc/h, by the linear theory. */
-export function sigma8(variance: (k: number) => number): number {
+/** Typical density contrast in balls of 8 Mpc/h, or of another radius, by the linear theory. */
+export function sigma8(variance: (k: number) => number, radius = 8): number {
   let s = 0;
   const h = 0.03;
   for (let x = Math.log(1e-4); x < Math.log(20); x += h) {
     const k = Math.exp(x);
-    const y = 8 * k;
+    const y = radius * k;
     const w = (3 * (Math.sin(y) - y * Math.cos(y))) / y ** 3;
     s += variance(k) * w * w * h;
   }
