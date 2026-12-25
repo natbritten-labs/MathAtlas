@@ -92,7 +92,7 @@ export function TimeAgainstSpace() {
         </div>
         <DemoCallout>
           {closes
-            ? `This turn comes back after ${closes} ${closes === 1 ? 'step' : 'steps'}, so the orbit visits only ${closes} places. The share settles, but at a value that depends on where you start.`
+            ? `This turn comes back after ${closes} ${closes === 1 ? 'step' : 'steps'}, so the orbit visits only ${closes} places. The share settles, but at a value that can depend on where you start.`
             : kind === 'turn' && angle !== GOLDEN
               ? 'This angle closes up as well, after a longer round. Until then the points spread out, and the share stays near the length of the arc.'
               : `The time spent in the arc closes in on its length. ${kind === 'turn' ? 'Here that holds for every start. The points are spread very evenly, though nothing about them is random.' : 'Here it holds for almost every start, not for all: a start at 0 never moves. This start is a long random string of digits.'}`}

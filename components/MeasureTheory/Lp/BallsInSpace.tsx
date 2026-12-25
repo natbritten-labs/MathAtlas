@@ -54,6 +54,8 @@ export function BallsInSpace() {
         <DemoCallout>
           {p === Infinity
             ? 'With p = ∞ the ball is the whole cube, in every dimension.'
+            : n === 1
+              ? 'In dimension 1 every one of these balls is the same stretch from −1 to 1, whatever p is. The picture shows dimension 3.'
             : p < 1
               ? 'Below p = 1 the ball becomes a star with spikes along the axes, and it is no longer convex.'
               : p === 1

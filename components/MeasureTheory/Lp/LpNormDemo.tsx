@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { conjugate, farthest, onBall, pNorm } from '@/lib/measure-theory/norms';
+import { conjugate, dot, farthest, onBall, pNorm } from '@/lib/measure-theory/norms';
 import { Board, curve, type Pen } from '../shared/Board';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoStat, INK, Key, Legend, LabeledSlider, disc, fmt, label, line } from '../shared/kit';
 import { fromInverse, showP } from './exponent';
@@ -60,8 +60,8 @@ export function LpNormDemo() {
         <div className="flex flex-wrap gap-2">{QUICK.map(([v, name]) => <ActionButton key={name} onClick={() => setInv(v)}>p = {name}</ActionButton>)}</div>
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={showP(q)} label="the partner q of p" />
-          <DemoStat value={fmt(reach)} label="greatest value of u·x over the ball" />
-          <DemoStat value={fmt(pNorm(u, q))} label="size of u in the q-norm" />
+          <DemoStat value={fmt(dot(u, top))} label="greatest value of u·x over the ball" />
+          <DemoStat value={fmt(reach)} label="size of u in the q-norm" />
         </div>
         <DemoCallout>
           {p < 1

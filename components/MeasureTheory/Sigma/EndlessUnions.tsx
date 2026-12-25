@@ -37,6 +37,9 @@ export function EndlessUnions() {
     label(ctx, `${f.join} of all of them, without end`, x(0.5), y(0.12), INK.mass, 'center');
     bar(end, 0.05, INK.mass, 6);
   };
+  const advice = f.join === 'union'
+    ? f.closed ? 'Let an end move outwards to get something new.' : 'A union of open intervals is open, however many there are. Switch to closed intervals to get something new.'
+    : f.closed ? 'An intersection of closed intervals is closed, however many there are. Switch to open intervals to get something new.' : 'Let an end move inwards to get something new.';
   const kind = (e: Ends) => (e.hasFrom && e.hasTo ? 'closed' : !e.hasFrom && !e.hasTo ? 'open' : 'half open');
   return (
     <DemoFrame>
@@ -59,7 +62,7 @@ export function EndlessUnions() {
           {nothing
             ? 'The first intervals have already drifted apart, so nothing is common to them all.'
             : kind(end) === (f.closed ? 'closed' : 'open')
-              ? `Every finite stage is ${kind(now)}, and so is the endless one. Let the ends move ${f.join === 'union' ? 'outwards' : 'inwards'} to get something new.`
+              ? `Every finite stage is ${kind(now)}, and so is the endless one. ${advice}`
               : `Every finite stage is ${kind(now)}. The endless one is ${kind(end)}: ${f.join === 'union' ? 'the ends creep towards a point that no interval ever reaches' : 'a point that lies in every interval of the family survives, though the intervals close in on it'}. That is why a sigma-algebra must allow endless lists.`}
         </DemoCallout>
       </DemoControls>

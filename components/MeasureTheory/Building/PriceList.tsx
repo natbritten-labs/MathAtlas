@@ -36,7 +36,9 @@ export function PriceList() {
     for (let s = 0; s < 8; s++) {
       const ok = good.includes(s);
       if (s === E) box(pen, s + 0.04, 0, s + 0.96, OFF + 0.1, 'rgba(251,191,36,0.13)', INK.inner);
-      box(pen, s + 0.2, 0, s + 0.8, outer[s], ok ? INK.mass : INK.outerSoft, ok ? INK.mass : INK.outer);
+      const high = outer[s] > TOP;
+      box(pen, s + 0.2, 0, s + 0.8, high ? OFF : outer[s], ok ? INK.mass : INK.outerSoft, ok ? INK.mass : INK.outer);
+      if (high) label(ctx, fmt(outer[s], 1), x(s + 0.5), y(0.2), ok ? INK.background : INK.text, 'center', '600 12px ui-sans-serif, system-ui, sans-serif');
       const [X, Y] = [x(s + 0.5), y(0) + 24];
       // The points of the set, as a small triangle.
       [[0, -9], [-9, 7], [9, 7]].forEach(([dx, dy], i) => disc(ctx, X + dx, Y + dy, (s >> i) & 1 ? 5 : 2, (s >> i) & 1 ? INK.set : INK.muted));
@@ -72,7 +74,7 @@ export function PriceList() {
             : E === 0 || E === 7
               ? `${name(E)} passes, as the empty set and the whole always do: they cut nothing.`
               : `${name(E)} passes. Whatever set it cuts in two, the two costs add up to the cost of the whole.`}{' '}
-          {good.length === 8 ? 'Every set passes, so the costs simply add up: this price list is already a measure.' : `On the ${good.length} sets that pass, cost is a true measure.`}
+          {good.length === 8 ? 'Every set passes, so the costs simply add up: cost is a measure on all eight sets.' : `On the ${good.length} sets that pass, cost is a true measure.`}
         </DemoCallout>
       </DemoControls>
     </DemoFrame>

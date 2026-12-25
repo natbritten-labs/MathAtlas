@@ -50,7 +50,7 @@ export function CantorSetDemo() {
       else {
         const digits = `0.${t.head.join('')}${t.cycle.length ? `(${t.cycle.join('')})` : ''}`;
         const short = digits.length > 40 ? `${digits.slice(0, 38)}…` : digits;
-        verdict = r ? `${show(read.value)} is ${short} in base three. The first unavoidable 1 is in place ${r}, so round ${r} removes it.` : `${show(read.value)} is ${short} in base three, with the digits in brackets repeating. There is no 1, so it is never removed.`;
+        verdict = r ? `${show(read.value)} is ${short} in base three. The first unavoidable 1 is in place ${r}, so round ${r} removes it.` : `${show(read.value)} is ${short} in base three${t.cycle.length ? ', with the digits in brackets repeating' : ''}. There is no 1, so it is never removed.`;
       }
     }
   }

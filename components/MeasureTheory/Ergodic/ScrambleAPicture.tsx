@@ -41,7 +41,7 @@ export function ScrambleAPicture() {
     clock.current += dt;
     if (clock.current < 0.35) return;
     clock.current = 0;
-    if (n + 1 >= home) setRunning(false);
+    if ((n + 1) % home === 0) setRunning(false);
     setSteps(n + 1);
   }, running, holder);
   const where = useMemo(() => power(to, n), [to, n]);
@@ -113,7 +113,7 @@ export function ScrambleAPicture() {
           {back && n > 0
             ? `After ${count(n)} steps every cell is back where it began. A finite picture has to come back, since it has only finitely many arrangements and no two lead to the same one.`
             : kind === 'cat' || kind === 'baker'
-              ? `Nothing is lost at any step: each cell goes to a new place, and no two to the same one. ${n < 3 ? 'Take a few more steps.' : `Yet the share of A that lies in B is ${Math.abs(here - share) < 0.004 ? 'now close to' : 'at the moment not'} the size of A times the size of B, as if places were dealt out at random.`} On the true square, with no cells, this map mixes for ever. A grid of cells only copies it for a while.`
+              ? `Nothing is lost at any step: each cell goes to a new place, and no two to the same one. ${n < 3 ? 'Take a few more steps.' : `${Math.abs(here - share) < 0.004 ? 'Yet the share of A that lies in B is now close to the size of A times the size of B, as if places were dealt out at random.' : 'At this step the share of A that lies in B is off the dashed line, which marks what places dealt out at random would give.'}`} On the true square, with no cells, this map mixes for ever. A grid of cells only copies it for a while.`
               : kind === 'shift'
                 ? 'A slide carries the picture round without stirring it. The overlap of A and B swings and never settles, so there is no mixing.'
                 : 'A shear moves each row at its own speed. It smears the picture sideways, but no cell ever leaves its row, so what is above never mixes with what is below.'}

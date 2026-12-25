@@ -56,10 +56,10 @@ export function ParitySwitch() {
             ))}
           </div>
         </div>
-        <LabeledSlider label="Digits read" value={n} min={1} max={LAMPS} onValueChange={setN} />
+        <LabeledSlider label="Digits read" value={n} min={1} max={LAMPS} onValueChange={(v) => (setN(v), setLast(null))} />
         <LabeledSlider label="Halve the window this many times" value={zoom} min={0} max={LAMPS - 1} onValueChange={setZoom} />
         <div className="flex flex-wrap gap-2">
-          <ActionButton onClick={() => (setN(LAMPS), setZoom(0))}>Read them all</ActionButton>
+          <ActionButton onClick={() => (setN(LAMPS), setZoom(0), setLast(null))}>Read them all</ActionButton>
         </div>
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={`${ones}, ${odd ? 'odd' : 'even'}`} label={`ones among the first ${n} digits`} />

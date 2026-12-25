@@ -18,6 +18,8 @@ export function WaitForTheReturn() {
   const A = useMemo(() => Uint8Array.from(to, (_, i) => Number((((i % N) - cx + N) % N) < w && ((Math.floor(i / N) - cy + N) % N) < w)), [to, cx, cy, w]);
   const r = useMemo(() => returns(to, A), [to, A]);
   const share = r.size / (N * N);
+  // Rounded down, so that 100% means all of it.
+  const visited = fmt(Math.floor((1000 * r.reached) / (N * N)) / 10, 1);
   const longest = Math.max(...r.times.keys());
   const wide = Math.max(1, Math.ceil(Math.min(longest, 6 * r.mean) / BINS));
   const bars = useMemo(() => {
@@ -71,13 +73,13 @@ export function WaitForTheReturn() {
           <DemoStat value={fmt(r.mean, 3)} label="mean time to return" />
           <DemoStat value={fmt(1 / share, 3)} label="1 divided by the size of A" />
           <DemoStat value={count(longest)} label="longest wait" />
-          <DemoStat value={`${fmt((100 * r.reached) / (N * N), 1)}%`} label="of the square is visited by points of A" />
+          <DemoStat value={`${visited}%`} label="of the square is visited by points of A" />
         </div>
         <DemoCallout>
           Every one of the {count(r.size)} cells of A comes back.{' '}
           {r.reached === N * N
             ? 'The points of A visit the whole square between them, so the mean waiting time is exactly 1 divided by the size of A. The smaller the set, the longer you wait.'
-            : `They do not visit the whole square, only ${fmt((100 * r.reached) / (N * N), 1)}% of it. So they wait less than 1 divided by the size of A: the mean is ${fmt(r.reached / (N * N), 3)} divided by that size.`}
+            : `They do not visit the whole square, only ${visited}% of it. So they wait less than 1 divided by the size of A: the mean is that share divided by the size of A.`}
         </DemoCallout>
       </DemoControls>
     </DemoFrame>

@@ -56,7 +56,7 @@ export function SlideOverItself() {
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={fmt(size, 3)} label={shape === 'fat' ? `length at round ${ROUND}` : 'length of the set'} />
           <DemoStat value={fmt(overlap, 3)} label="length of the overlap" />
-          <DemoStat value={first === undefined ? 'never' : fmt(first, 3)} label="first slide, in steps of 0.001, with no overlap" />
+          <DemoStat value={first === undefined ? 'none' : fmt(first, 3)} label="first slide, in steps of 0.001, with no overlap" />
         </div>
         <DemoCallout>
           {t === 0

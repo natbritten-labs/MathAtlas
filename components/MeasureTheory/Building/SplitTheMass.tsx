@@ -35,6 +35,7 @@ export function SplitTheMass() {
   };
   const bar = Math.max(...rows[DEEP]) * 2 ** DEEP;
   const lone = Math.min(...[...s.first, s.rest].map((p) => Math.min(p, 1 - p))) === 0;
+  const sided = s.rest === 0 || s.rest === 1;
   const flat = Math.abs(s.rest - 0.5) < 0.005;
   return (
     <DemoFrame>
@@ -67,6 +68,8 @@ export function SplitTheMass() {
             ? s.first.every((p) => Math.abs(p - 0.5) < 0.005)
               ? 'Even splits all the way down. Every interval weighs its own length: this is Lebesgue measure, built out of nothing but halving.'
               : 'After the third level the splits are even, so the mass has a density: eight plateaus, and a curve made of straight pieces.'
+            : sided
+              ? 'From the fourth level on everything goes to one side. So the mass of each eighth of the line closes in on a single point, and that point keeps all of it. The curve below climbs only there, in jumps.'
             : lone
               ? 'Some halves get nothing at all, and everything built inside them is empty.'
               : `The splits stay uneven at every level, so the mass keeps crowding into ever thinner places. The greatest mass per unit of length has reached ${bar > 999 ? 'the thousands' : fmt(bar, 1)}, and grows by a factor of ${fmt(2 * Math.max(s.rest, 1 - s.rest), 2)} with each level. No density can keep up with it, yet no single point has any mass.`}

@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { patternAt, zones, type Circle } from '@/lib/measure-theory/families';
 import { Board, type Pen } from '../shared/Board';
-import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoStat, HUES, INK, OptionGroup, count, pixels, rgb } from '../shared/kit';
+import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoStat, HUES, INK, OptionGroup, clamp, count, pixels, rgb } from '../shared/kit';
 
 const START: Circle[] = [{ x: 0.62, y: 0.6, r: 0.34 }, { x: 1.02, y: 0.62, r: 0.34 }, { x: 0.82, y: 0.32, r: 0.27 }, { x: 1.4, y: 0.4, r: 0.22 }];
 const [W, H] = [440, 264];
@@ -62,7 +62,7 @@ export function SigmaAlgebraDemo() {
         draw={draw}
         onTap={toggle}
         label="Overlapping circles that cut a sheet into zones"
-        handles={circles.map((c, i) => ({ id: `circle${i}`, label: `circle ${NAMES[i]}`, x: c.x, y: c.y, colour: HUES[i + 1], step: 0.03, onMove: (x: number, y: number) => setCircles((old) => old.map((o, k) => (k === i ? { ...o, x, y } : o))) }))}
+        handles={circles.map((c, i) => ({ id: `circle${i}`, label: `circle ${NAMES[i]}`, x: c.x, y: c.y, colour: HUES[i + 1], step: 0.03, onMove: (x: number, y: number) => setCircles((old) => old.map((o, k) => (k === i ? { ...o, x: clamp(x, o.r - 0.05, 1.75 - o.r), y: clamp(y, o.r - 0.05, 1.03 - o.r) } : o))) }))}
       />
       <DemoControls>
         <div className="flex flex-wrap items-center gap-2">
