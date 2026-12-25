@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { aberrate, between, follow, joltPath, lienardWiechert, radiatedPower, retarded, sheet, steadyField, thrown, turnLine, type Moment, type Path } from '@/lib/electromagnetism/lienard';
 import { analyse, focus, pattern, steer } from '@/lib/electromagnetism/arrays';
-import { boostFields, copperDrift, invariants, simplestFrame, viewWire } from '@/lib/electromagnetism/boost';
+import { boostEvent, boostFields, coilVolts, copperDrift, invariants, simplestFrame, trackIn, viewWire } from '@/lib/electromagnetism/boost';
 import { cross, norm, scale, type V3 } from '@/lib/electromagnetism/vec';
 import type { Vec } from '@/lib/electromagnetism/charges';
 
@@ -155,5 +155,39 @@ describe('pictures of radiation', () => {
     expect(thrown(back, Math.PI / 2) / thrown(slow, Math.PI / 2)).toBeCloseTo(4, 1);
     const turn = joltPath('turn', 0.95, 0.3, 0.3);
     expect(thrown(turn, Math.PI / 4)).toBeGreaterThan(20 * thrown(turn, (5 * Math.PI) / 4));
+  });
+});
+
+describe('one motion, many observers', () => {
+  it('carries tracks and fields to a moving observer together', () => {
+    // Work out the track in one frame and move it, or move the fields and work out the track there.
+    const E: V3 = [0, 0.5, 0.2];
+    const B: V3 = [0.1, 0, 1];
+    const b: V3 = [0.4, 0.2, -0.3];
+    const f = boostFields(E, B, b);
+    const a = trackIn(E, B, [0, 0, 0], 600, 0.01).map((e) => boostEvent(e, b));
+    const c = trackIn(f.E, f.cB, scale(b, -1), 600, 0.01);
+    for (const i of [100, 350, 600]) a[i].forEach((v, k) => expect(v).toBeCloseTo(c[i][k], 6));
+  });
+  it('turns a drifting track into a circle in the right frame', () => {
+    const E: V3 = [0, 0.4, 0];
+    const B: V3 = [0, 0, 1];
+    const v = simplestFrame(E, B) as V3;
+    expect(v[0]).toBeCloseTo(0.4, 12);
+    const f = boostFields(E, B, v);
+    expect(norm(f.E)).toBeLessThan(1e-12);
+    const r = trackIn(E, B, [0, 0, 0], 900, 0.01).map((e) => boostEvent(e, v));
+    // Radius γv/B′.
+    const R = 0.4 / Math.sqrt(1 - 0.16) / norm(f.cB);
+    const ys = r.map((e) => e[2]);
+    expect((Math.max(...ys) - Math.min(...ys)) / 2).toBeCloseTo(R, 3);
+  });
+  it('gives a coil a voltage that depends only on the relative motion', () => {
+    const both = coilVolts(1, 0.03, 0.02, 0.7, 0.7);
+    expect(Math.abs(both.electric + both.magnetic)).toBeLessThan(1e-6 * Math.abs(both.electric));
+    const one = coilVolts(1, 0.03, 0.02, -0.5, 0);
+    const two = coilVolts(1, 0.03, 0.02, 0, 0.5);
+    expect(one.magnetic).toBe(0);
+    expect(Math.abs(one.electric / two.magnetic - 1)).toBeLessThan(1e-6);
   });
 });
