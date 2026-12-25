@@ -30,7 +30,7 @@ export function print(t: Term, style: Style = {}): string {
     switch (t.k) {
       case 'var': return `#${t.i}`;
       case 'free': return t.x;
-      case 'meta': return `?${t.id}`;
+      case 'meta': return '?';
       case 'sort': return t.u > 1 ? wrap(90, sortName(t.u)) : sortName(t.u);
       case 'const': return t.u === undefined ? t.name : t.u === 0 ? t.name.replace(/\.rec$/, '.ind') : t.u === 1 ? t.name : `${t.name}.{${t.u}}`;
       case 'pi':
@@ -55,6 +55,7 @@ export function print(t: Term, style: Style = {}): string {
       }
       case 'app': {
         const [h, args] = spine(t);
+        if (h.k === 'meta') return '?'; // a gap, with the locals it may use
         if (!style.full) {
           const n = numeral(t);
           if (n !== null) return String(n);

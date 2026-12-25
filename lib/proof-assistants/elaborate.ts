@@ -311,7 +311,7 @@ export class Elaborator {
     /** Read the arguments collected so far, the clearest first: each one says something about the others. */
     const settleAll = () => {
       while (todo.length) {
-        const vague = ({ e: x, type: t }: (typeof todo)[number]) => {
+        const vague = ({ e: x, type: t }: (typeof todo)[number]): number => {
           const type = this.tidy(t);
           const undecided = some(type, (s) => s.k === 'meta');
           if (undecided && spine(type)[0].k === 'meta') return 2;

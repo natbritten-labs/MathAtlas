@@ -91,6 +91,7 @@ import { FERMAT_PAGES } from './fermats-last-theorem-config';
 import { TWIN_PRIMES_PAGES } from './twin-primes-config';
 import { GOLDBACH_CONJECTURE_PAGES } from './goldbach-conjecture-config';
 import { COLORING_THE_PLANE_PAGES } from './coloring-the-plane-config';
+import { PROOF_ASSISTANTS_PAGES } from './proof-assistants-config';
 import { DIOPHANTINE_PAGES } from './diophantine-approximation-config';
 import { SKOLEM_PAGES } from './skolem-problem-config';
 import { KNOT_THEORY_PAGES } from './knot-theory-config';
@@ -2068,6 +2069,23 @@ export const MATH_MODULES = [
       'A dated status board that keeps refereed results apart from the Lean proof of October 2026',
     ],
     pages: COLORING_THE_PLANE_PAGES,
+  },
+  {
+    id: 'proof-assistants',
+    title: 'Proof Assistants',
+    description: 'How a computer checks a proof, and why you should or should not believe it: a working checker small enough to read, propositions as types, proofs as programs, induction, tactics, kernels, ways to cheat, real kernel bugs, wrong statements, Mathlib, provers, and the million-line Lean proofs of 2026',
+    longDescription:
+      'Write proofs in a small language and have them checked as you type, prove statements by moves while the proof is written beside you, run a proof as a program, and watch each rule of the kernel light up beside its own source code. '
+      + 'Then try to break it: switch off one safeguard at a time and prove that 0 is 1, set two flawed checkers against each other, audit statements that say less than they seem to, explore the import map of Mathlib, train a small prover, and see what was checked in the giant proofs of 2026 and what was not.',
+    accentColor: 'violet',
+    features: [
+      'A real proof checker in your browser, with a parser, an elaborator, a kernel and a second kernel written another way',
+      'A proof board for logic and numbers, with any goal you type in',
+      'Seven ways to cheat, each stopped by one rule that you can switch off',
+      'A map of all 8,791 files of Mathlib, with what each theorem rests on',
+      'Dated records of the Lean kernel bugs and the million-line proofs of 2026',
+    ],
+    pages: PROOF_ASSISTANTS_PAGES,
   },
 ] as const satisfies readonly MathModule[];
 

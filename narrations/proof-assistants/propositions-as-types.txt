@@ -1,0 +1,11 @@
+Here is an idea that sounds like a trick, and turns out to be the way most modern proof assistants work. A statement is a type, and a proof of it is a member of that type.
+
+If you've written programs, you know about types. This is a number. That is a list. This other thing is a function that takes a number and gives back a list. The computer checks that the pieces fit before it runs anything.
+
+In the first demo you do the fitting. The amber box at the top shows the type you have to make. Below it are the pieces you've been given. Blue pieces are functions. Press a function, then press the thing you want to give it. If the types match, a new piece appears. If they don't, you're told why. When some piece has the type in the amber box, it turns green, and the kernel checks it. You've proved a theorem, and you never had to ask whether anything was true. You only made things fit.
+
+The second demo counts. Suppose the letter A stands for a type with two members, and B for a type with three. How many functions are there from A to B? Three to the power two, which is nine. How many pairs? Six. Now set B to zero and leave A at two. There are no functions at all, because each of them would have to land somewhere. The type is empty. An empty type is what a false statement looks like.
+
+Try the statement "A, or not A". For any particular type it has a member. But no single program can produce that member for all types, because it would have to know which types are empty.
+
+In the third demo, the same object is shown twice, as a program and as a proof. Press a line in the first column, and its partner in the second lights up yellow. "Make a pair" on one side is "both halves are proved" on the other.
