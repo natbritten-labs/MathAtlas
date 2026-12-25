@@ -85,4 +85,11 @@ export const SCHANUEL_PAGES: LessonInfo[] = [
     description: 'Search for hidden equations with up to 150 digits, meet powers of e that are almost whole, and straighten a lattice by hand',
     demoCount: 3,
   },
+  {
+    slug: 'the-version-for-functions',
+    title: 'The Version for Functions',
+    shortTitle: 'For Functions',
+    description: 'Nail an algebraic curve to the graph of the exponential, wind a path around a torus, and count free functions exactly',
+    demoCount: 3,
+  },
 ];
