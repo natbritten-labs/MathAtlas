@@ -67,7 +67,7 @@ export default function LebesgueMeasurePage() {
           <li>Seen closely enough, a measurable set is almost everywhere either all there or not there at all.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
-          See also: <LessonLink slug="building-measures">Building Measures</LessonLink> for the construction in general, <LessonLink slug="cantor-set">The Cantor Set</LessonLink> for the dust, <ModuleLink href="/fractals/fractal-geometry">Fractal Geometry</ModuleLink> for the snowflake, and <ModuleLink href="/real-analysis/integration">Integration</ModuleLink> for
+          See also: <LessonLink slug="building-measures">Building Measures</LessonLink> for the construction in general, <LessonLink slug="cantor-set">The Cantor Set</LessonLink> for the dust, <ModuleLink href="/fractals/fractal-geometry">Fractal Geometry</ModuleLink> for the snowflake, and <ModuleLink href="/real-analysis">Real Analysis</ModuleLink> for
           Riemann’s use of finite sums.
         </p>
       </SummaryCard>

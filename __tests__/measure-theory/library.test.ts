@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cantorFunction, fatCumulative, fatPieces, fatPoint, fromDigits, meetsCantor, meetsFat, piecesInWindow, removedInRound, splitIntoCantor, staircase } from '@/lib/measure-theory/cantor';
+import { cantorFunction, fatCumulative, fatPieces, fatPoint, fromDigits, meetsCantor, meetsFat, piecesInWindow, removedInRound, splitIntoCantor, staircase, staircaseUnits } from '@/lib/measure-theory/cantor';
 import { eventSpans, expectedCount, happenings, randomSigns, remainingSpread } from '@/lib/measure-theory/chance';
 import { SHAPES, cantorMass, cheapestCover, dimensionOf, logPrice, quad, twoCopyDimension } from '@/lib/measure-theory/dimension';
 import { dissect, isSimple, partWay, triangulate } from '@/lib/measure-theory/dissect';
@@ -36,6 +36,12 @@ describe('Cantor sets', () => {
     expect(removedInRound(frac(1, 3))).toBe(0);
     expect(removedInRound(frac(1, 2))).toBe(1);
     expect(removedInRound(frac(1, 5))).toBe(2);
+  });
+  it('rounds the staircase down to any number of binary places', () => {
+    for (const [n, d] of [[0, 1], [1, 4], [1, 3], [1, 2], [7, 9], [1, 13], [50, 81], [1, 1]] as const) for (const digits of [1, 8, 90]) {
+      const exact = staircase(frac(n, d))!;
+      expect(staircaseUnits(frac(n, d), digits), `${n}/${d} to ${digits} places`).toBe((exact.n << BigInt(digits)) / exact.d);
+    }
   });
   it('climbs the staircase exactly', () => {
     expect(show(staircase(frac(1, 4))!)).toBe('1/3');
