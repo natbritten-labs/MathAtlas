@@ -129,6 +129,16 @@ export function sample3Sat(n: number, ratio: number, seed: number): Sample | nul
   return status === 'gave-up' ? null : { ratio, sat: status === 'sat', work: r.conflicts + r.decisions };
 }
 
+/** The 95% range for a share, by Wilson’s formula, which stays sensible when nearly all or nearly none succeed. */
+export function wilson(yes: number, tried: number): [number, number] {
+  const z = 1.96;
+  const p = yes / tried;
+  const middle = p + (z * z) / (2 * tried);
+  const spread = z * Math.sqrt((p * (1 - p)) / tried + (z * z) / (4 * tried * tried));
+  const below = 1 + (z * z) / tried;
+  return [Math.max(0, (middle - spread) / below), Math.min(1, (middle + spread) / below)];
+}
+
 /* ------------------------------------------------------------ two circuits */
 
 export type GateKind = 'and' | 'or' | 'xor' | 'nand' | 'nor' | 'xnor';

@@ -150,6 +150,8 @@ describe('sentences about each other', () => {
     expect(sortings([says([1, false]), says([0, false])])).toEqual([1, 2]);
     expect(oddLoop([says([1, true]), says([0, false])])).toHaveLength(2);
     expect(oddLoop([says([1, false]), says([0, false])])).toBeNull();
+    // The first two make an odd loop but are settled, so only the third is to blame.
+    expect(oddLoop([says([0, false]), says([1, false])], (i) => i === 1)).toEqual([1]);
   });
   it('settle only what every sorting agrees on', () => {
     const rand = mulberry32(8);

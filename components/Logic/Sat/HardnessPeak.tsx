@@ -5,7 +5,8 @@ import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat,
 import { Plot } from '@/components/Goldbach/shared/Plot';
 import { useJob } from '../shared/useJob';
 import type { PhasePoint } from '../shared/jobs';
-import { Board, INK, Key, plural } from '../shared/kit';
+import { wilson } from '@/lib/logic/puzzles';
+import { Board, Caption, INK, Key, plural } from '../shared/kit';
 
 const RATIOS = [1, 2, 3, 3.4, 3.6, 3.8, 4, 4.1, 4.2, 4.3, 4.4, 4.5, 4.7, 5, 5.5, 6, 7, 8];
 const ROUNDS = 80;
@@ -32,6 +33,7 @@ export function HardnessPeak() {
   const now = runs[n];
   const i = RATIOS.reduce((b, r, k) => (Math.abs(r - at) < Math.abs(RATIOS[b] - at) ? k : b), 0);
   const here = now?.[i];
+  const range = here && settled(here) ? wilson(here.yes, settled(here)).map((v) => Math.round(100 * v)).join(' and ') : '';
   const most = Math.max(10, ...shown.flatMap((k) => runs[k].map((p) => median(p.effort))));
   const peak = useMemo(() => (now ? now.reduce((a, b) => (median(b.effort) > median(a.effort) ? b : a)) : null), [now]);
   const line = (points: readonly PhasePoint[], y: (p: PhasePoint) => number, X: (v: number) => number, Y: (v: number) => number) => points.filter((p) => settled(p)).map((p, k) => `${k ? 'L' : 'M'}${X(p.ratio)},${Y(y(p))}`).join('');
@@ -50,9 +52,10 @@ export function HardnessPeak() {
               {({ x, y, box }) => (
                 <>
                   <line x1={x(PREDICTED)} x2={x(PREDICTED)} y1={box.top} y2={box.bottom} stroke={INK.violet} strokeDasharray="5 4" strokeWidth={1.5} />
-                  {kind === 'chance' && <text x={x(PREDICTED) + 6} y={box.top + 13} fontSize={11.5} fill={INK.violet}>4.267, predicted</text>}
+                  {kind === 'chance' && <text x={x(PREDICTED) + 6} y={box.top + 13} fontSize={11.5} fill={INK.violet} stroke={INK.background} strokeWidth={4} paintOrder="stroke">about 4.267, predicted</text>}
                   <line x1={x(RATIOS[i])} x2={x(RATIOS[i])} y1={box.top} y2={box.bottom} stroke={INK.picked} strokeWidth={2} />
                   {shown.map((k) => <path key={k} d={line(runs[k], (p) => (kind === 'chance' ? p.yes / settled(p) : median(p.effort)), x, y)} fill="none" stroke={TINTS[k]} strokeWidth={k === n ? 3 : 1.6} opacity={k === n ? 1 : 0.6} strokeLinejoin="round" />)}
+                  {kind === 'chance' && now?.filter((p) => settled(p)).map((p) => { const [lo, hi] = wilson(p.yes, settled(p)); return <path key={p.ratio} d={`M${x(p.ratio)},${y(lo)}V${y(hi)}M${x(p.ratio) - 4},${y(lo)}h8M${x(p.ratio) - 4},${y(hi)}h8`} stroke={TINTS[n]} strokeWidth={1.6} opacity={0.8} />; })}
                   {now?.filter((p) => settled(p)).map((p) => <circle key={p.ratio} cx={x(p.ratio)} cy={y(kind === 'chance' ? p.yes / settled(p) : median(p.effort))} r={p === here ? 6 : 3.2} fill={TINTS[n]} stroke={p === here ? INK.picked : 'none'} strokeWidth={2} />)}
                 </>
               )}
@@ -60,6 +63,7 @@ export function HardnessPeak() {
           ))}
         </div>
         <Key items={shown.map((k) => [TINTS[k], `${k} letters`] as const)} />
+        <Caption>{now ? `${plural(now[0].tried, 'random problem')} at each dot. The upright bars show how far the true share could be off: 95% ranges.` : 'No measurement for this number of letters yet.'}</Caption>
       </Board>
       <DemoControls>
         <LabeledSlider label="Letters" value={n} min={20} max={140} step={20} onValueChange={setN} />
@@ -76,7 +80,7 @@ export function HardnessPeak() {
         <DemoCallout>
           {busy && !live ? <>Making random problems and solving them …</> : !now ? <>Nothing has been measured for {n} letters yet. Press the button to make {ROUNDS} random problems at each of {RATIOS.length} ratios.</> : here && settled(here) ? (
             <>
-              With {RATIOS[i]} demands per letter, {here.yes === settled(here) ? 'every problem tried had a solution' : here.yes === 0 ? `none of ${settled(here)} had a solution` : `${here.yes} of ${settled(here)} had a solution`}. {here === peak ? 'This is the hardest spot measured so far. ' : median(here.effort) * 3 < median(peak!.effort) ? 'Problems here are easy compared with the peak: ' : ''}
+              With {RATIOS[i]} demands per letter, {here.yes === settled(here) ? 'every problem tried had a solution' : here.yes === 0 ? `none of ${settled(here)} had a solution` : `${here.yes} of ${settled(here)} had a solution`}. The true share is probably between {range} percent. {here === peak ? 'This is the hardest spot measured so far. ' : median(here.effort) * 3 < median(peak!.effort) ? 'Problems here are easy compared with the peak: ' : ''}
               {here === peak ? 'Few enough demands to look promising, enough to disappoint.' : here.ratio < PREDICTED ? 'With few demands, there is plenty of room for a solution.' : 'With many demands, contradictions turn up quickly.'}
             </>
           ) : <>No problem has been settled at this ratio yet.</>}

@@ -20,6 +20,8 @@ export function TwoLines() {
   const left = k - pairs.length;
   const over = !good || left === 0;
   const spoilerCan = !linesLookAlike(m, n, k);
+  // Before the first pair the known rule answers; after it the small rest of the game is searched.
+  const lost = !over && (pairs.length ? !game.copierWins(pairs, left) : spoilerCan);
   const reset = () => {
     setPairs([]);
     setHalf(null);
@@ -97,9 +99,9 @@ export function TwoLines() {
           <DemoStat value={2 ** k - 1} label={`beads after which ${plural(k, 'round')} cannot tell lengths apart`} />
         </div>
         <DemoCallout tone={over ? ((role === 'spoiler') === !good ? 'emerald' : 'rose') : undefined}>
-          {!good ? <>The order is broken: {clash >= 0 ? `${LETTERS[clash]} and ${LETTERS[pairs.length - 1]} do not lie the same way round in both rows` : 'the last pair does not fit'}. The spoiler wins after {plural(pairs.length, 'round')}.</> : left === 0 ? <>All rounds are played and the order still matches. The copier wins. {spoilerCan ? 'The spoiler could have won with better choices.' : 'It could not have gone otherwise.'}</> : computerActs ? <>The computer is choosing …</> : role === 'spoiler' ? (
-            spoilerCan ? <>You can win this in {plural(k, 'round')}. {pairs.length ? 'Look for a gap that is smaller in one row than in the other.' : 'Start near the middle: each move should cut the rows into pieces that differ.'}</> : <>With {m === n ? 'equal rows' : `at least ${2 ** k - 1} beads in both rows`}, no spoiler can win in {plural(k, 'round')}. Take away beads or add a round.</>
-          ) : half ? <>Your answer? Keep the gaps on both sides alike, or at least large in both.</> : <>Watch what the spoiler does.</>}
+          {!good ? <>The order is broken: {clash >= 0 ? `${LETTERS[clash]} and ${LETTERS[pairs.length - 1]} do not lie the same way round in both rows` : 'the last pair does not fit'}. The spoiler wins after {plural(pairs.length, 'round')}.{spoilerCan ? '' : ' With better answers the copier would have held out.'}</> : left === 0 ? <>All rounds are played and the order still matches. The copier wins. {spoilerCan ? 'The spoiler could have won with better choices.' : 'It could not have gone otherwise.'}</> : computerActs ? <>The computer is choosing …</> : role === 'spoiler' ? (
+            lost ? <>You can win {pairs.length ? <>from here, with {plural(left, 'round')} left</> : <>this in {plural(k, 'round')}</>}. {pairs.length ? 'Look for a gap that is smaller in one row than in the other.' : 'Start near the middle: each move should cut the rows into pieces that differ.'}</> : pairs.length ? <>From here no spoiler can win in the {plural(left, 'round')} left, if the copier answers well.{spoilerCan ? ' There was a way to win at the start. New game?' : ''}</> : <>With {m === n ? 'equal rows' : `at least ${2 ** k - 1} beads in both rows`}, no spoiler can win in {plural(k, 'round')}. Take away beads or add a round.</>
+          ) : half ? lost ? <>Your answer? No answer holds out to the end from here, but you can make the spoiler use every round.</> : <>Your answer? Keep the gaps on both sides alike, or at least large in both.</> : <>Watch what the spoiler does.</>}
         </DemoCallout>
         <DemoNote>A sentence with {k} nested quantifiers about “comes before” is a plan for the spoiler in {plural(k, 'round')}. If the copier can always win, no such sentence tells the rows apart.</DemoNote>
       </DemoControls>

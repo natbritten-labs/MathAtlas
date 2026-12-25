@@ -16,7 +16,7 @@ export default function NormalFormsPage() {
   return (
     <LogicPageLayout slug="normal-forms">
       <Opening title="Normal Forms and Decision Diagrams">
-        One truth table can be written in endless ways. Machines prefer a few standard shapes. Choosing the shape well can be the difference between eight steps and a million.
+        One truth table can be written in endless ways. Machines prefer a few standard shapes. Choosing the shape well can be the difference between a diagram with 12 questions and one with 126.
       </Opening>
 
       <Part

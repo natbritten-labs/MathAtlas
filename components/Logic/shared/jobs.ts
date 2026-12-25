@@ -42,8 +42,8 @@ const JOBS = {
     yield { size: i.size, patch: tilePatch(i.tiles, i.size, i.size) };
   },
   /** The smallest patch that repeats for ever. */
-  *repeat(i: { tiles: Tile[]; max: number }): Generator<{ block: ReturnType<typeof repeating>; max: number }> {
-    yield { block: repeating(i.tiles, i.max), max: i.max };
+  *repeat(i: { tiles: Tile[]; max: number }): Generator<ReturnType<typeof repeating>> {
+    yield repeating(i.tiles, i.max);
   },
   *pack(i: { open: number[]; width: number; tiles: Shape[] }): Generator<PackAnswer> {
     const p = packing(new Set(i.open), i.width, i.tiles);

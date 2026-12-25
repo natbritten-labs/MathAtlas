@@ -81,7 +81,7 @@ export function TableauBuilderDemo() {
             question === 'always' ? <>Every branch contradicts itself, so the claim can never be false. This tree is a proof{tree.nodes.length < auto.nodes.length ? ', and a smaller one than the page would find' : ''}.</> : <>Every branch contradicts itself, so nothing can make the claim true.</>
           ) : done ? (
             row ? <>This branch is finished and still open. It says: {say}. {question === 'always' ? 'There the claim is false.' : 'There the claim is true.'}</> : <>This branch is closed: it contains a formula and its denial. But another one is open.</>
-          ) : shown !== null && clash(tree, shown) ? <>The two red formulas deny each other. No case can satisfy both, so this branch is dead.</> : <>{plural(more.length, 'formula is', 'formulas are')} waiting, and {plural(open.length, 'branch is', 'branches are')} open. Those that do not split are best taken first. Every split doubles the work below it.</>}
+          ) : shown !== null && clash(tree, shown) ? <>The two red formulas deny each other. No case can satisfy both, so this branch is dead.</> : <>{plural(more.length, 'formula is', 'formulas are')} waiting, and {plural(open.length, 'branch is', 'branches are')} open. Those that do not split are best taken first. A split can double the work below it.</>}
         </DemoCallout>
         <DemoNote>A formula is taken apart at the end of every open branch below it. The mark under a branch can be pressed too.</DemoNote>
       </DemoControls>

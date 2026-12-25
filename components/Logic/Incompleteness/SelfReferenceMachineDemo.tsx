@@ -94,7 +94,7 @@ export function SelfReferenceMachineDemo() {
           <DemoStat value={missed.length} label="truths missed" />
         </div>
         <DemoCallout tone={lies.length ? 'rose' : missed.length === 1 ? 'emerald' : undefined}>
-          {lies.length ? (printed.has(SELF) ? <>The machine prints {SELF}, which says that it never does. So it has printed a lie.</> : <>The machine prints {plural(lies.length, 'lie')}. Printing one more sentence can make others false.</>) : missed.length === 0 ? <>This cannot happen.</> : <>The machine never lies, and it misses {missed.length === 1 ? 'a single truth' : `${missed.length.toLocaleString('en-US')} truths`}. {missed.length === 1 ? `It is ${SELF}, which says “the machine never prints ${SELF}”. Printing it would make it false.` : `One of them is ${SELF}, and that one can never be repaired.`}</>}
+          {lies.length ? (printed.has(SELF) ? <>The machine prints {SELF}, which says that it never does. So it has printed a lie.</> : <>The machine prints {plural(lies.length, 'lie')}. Printing one more sentence can make others false.</>) : missed.length === 0 ? <>This cannot happen.</> : <>The machine never lies, and it misses {missed.length === 1 ? 'one of the truths on this board' : `${missed.length.toLocaleString('en-US')} truths on this board`}. {missed.length === 1 ? `It is ${SELF}, which says “the machine never prints ${SELF}”. Printing it would make it false.` : `One of them is ${SELF}, and that one can never be repaired.`}</>}
         </DemoCallout>
         <DemoNote>P:<em>x</em> means “the machine prints <em>x</em>”, and PD:<em>x</em> means “the machine prints <em>x</em>:<em>x</em>”. A sign ¬ in front denies it. The puzzle follows one by Raymond Smullyan.</DemoNote>
       </DemoControls>

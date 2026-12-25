@@ -34,14 +34,16 @@ export function fits(tiles: readonly Tile[], cells: readonly (readonly number[])
   const w = cells[0].length;
   return cells.every((row, r) => row.every((t, c) => (c + 1 < w || wrap ? tiles[t][1] === tiles[row[(c + 1) % w]][3] : true) && (r + 1 < h || wrap ? tiles[t][2] === tiles[cells[(r + 1) % h][c]][0] : true)));
 }
-/** The smallest repeating patch with sides up to `max`. */
-export function repeating(tiles: readonly Tile[], max: number): { w: number; h: number; cells: number[][] } | null {
+/** The smallest repeating patch with sides up to `max`, and how many smaller sizes were left unsettled after `maxConflicts` dead ends each. */
+export function repeating(tiles: readonly Tile[], max: number, maxConflicts = 3000): { block: { w: number; h: number; cells: number[][] } | null; unsettled: number } {
+  let unsettled = 0;
   const sizes = Array.from({ length: max * max }, (_, i) => [1 + (i % max), 1 + Math.floor(i / max)] as const).sort((a, b) => a[0] * a[1] - b[0] * b[1] || a[0] - b[0]);
   for (const [w, h] of sizes) {
-    const p = tilePatch(tiles, w, h, true, { maxConflicts: 3000 });
-    if (p.status === 'tiled') return { w, h, cells: p.cells };
+    const p = tilePatch(tiles, w, h, true, { maxConflicts });
+    if (p.status === 'tiled') return { block: { w, h, cells: p.cells }, unsettled };
+    if (p.status === 'gave-up') unsettled++;
   }
-  return null;
+  return { block: null, unsettled };
 }
 /** Jeandel and Rao's eleven tiles (2015): they cover the plane but never repeat, and no set of ten or fewer does that. As listed by Labbé (arXiv 1808.07768). */
 export const JEANDEL_RAO: readonly Tile[] = ([

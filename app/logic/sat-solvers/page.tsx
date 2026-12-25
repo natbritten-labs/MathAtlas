@@ -42,8 +42,8 @@ export default function SatSolversPage() {
       >
         <Prose>David Mitchell, Bart Selman and Hector Levesque reported this peak in 1992. Methods from statistical physics predict that for large problems the change happens at about 4.267 demands per letter.</Prose>
         <Drawer title="What has been proved about the threshold">
-          <p>For demands with many letters each, Jian Ding, Allan Sly and Nike Sun proved that there is a sharp threshold, exactly where the physicists had said. For three letters per demand, it is still open whether the threshold settles at one fixed number.</p>
-          <p>There is news from one side. A preprint by Dimitris Achlioptas and Fedor Vorobyev, dated 30 November 2026, claims a proof that the threshold is at most 4.26679, the physicists’ value. It comes with Lean files. We know of no independent check as of 25 December 2026.</p>
+          <p>In 1999 Ehud Friedgut proved that the change becomes as sharp as you like when the problems grow. That did not say whether it settles at one fixed ratio. For demands with many letters each, Jian Ding, Allan Sly and Nike Sun proved in 2015 that it does, exactly where the physicists had said. For three letters per demand, refereed work puts the change between 3.52 and 4.49.</p>
+          <p>Preprints from 2026 go further. Gaia Carenini, and separately OpenAI, have given proofs that there is one fixed ratio for every number of letters from three up. David Gamarnik and Dmitry Panchenko have since written their own accounts of this. In a preprint of 13 December 2026, Dimitris Achlioptas and Fedor Vorobyev claim that the ratio is always the one that physics predicts, 4.26678… for three letters. They have released a Lean proof. We have found no check of it by a named outsider, as of 25 December 2026.</p>
         </Drawer>
       </Part>
 
@@ -53,7 +53,7 @@ export default function SatSolversPage() {
         demo={<PackTheBoard />}
         minHeight={1050}
       >
-        <Prose>Dominoes on a board without two opposite corners are a famous case. A person who thinks of coloring the cells needs one sentence. A solver that only follows its rules has to work, and the work grows very quickly with the board. Clause learning is powerful, but it cannot count.</Prose>
+        <Prose>Dominoes on a board without two opposite corners are a famous case, posed by Max Black in 1946. A person who thinks of coloring the cells needs one sentence. A solver that only follows its rules has to work, and the work grows very quickly with the board. Clause learning is powerful, but it cannot count.</Prose>
       </Part>
 
       <Closing

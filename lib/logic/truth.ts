@@ -114,7 +114,7 @@ const TRAPS: readonly { id: string; name: string; why: string; holds: (table: (b
   { id: 'true', name: 'keeps true', why: 'all inputs true always gives true, so “not p” is out of reach', holds: (f, n) => f((1 << n) - 1) === 1 },
   { id: 'false', name: 'keeps false', why: 'all inputs false always gives false, so “not p” is out of reach', holds: (f) => f(0) === 0 },
   { id: 'monotone', name: 'never reverses', why: 'making an input true never makes the result false, so “not p” is out of reach', holds: (f, n) => range(1 << n).every((a) => range(1 << n).every((b) => (a & b) !== a || f(a) <= f(b))) },
-  { id: 'dual', name: 'mirror-symmetric', why: 'flipping all inputs always flips the result, so “p and q” is out of reach', holds: (f, n) => range(1 << n).every((a) => f(a) !== f(((1 << n) - 1) ^ a)) },
+  { id: 'dual', name: 'is mirror-symmetric', why: 'flipping all inputs always flips the result, so “p and q” is out of reach', holds: (f, n) => range(1 << n).every((a) => f(a) !== f(((1 << n) - 1) ^ a)) },
   { id: 'affine', name: 'only counts odd and even', why: 'the result depends only on whether some fixed set of inputs has an odd number true, so “p and q” is out of reach', holds: (f, n) => range(1 << n).every((a) => f(a) === range(n).reduce((s, i) => s ^ (((a >> i) & 1) & (f(0) ^ f(1 << i))), f(0))) },
 ];
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);

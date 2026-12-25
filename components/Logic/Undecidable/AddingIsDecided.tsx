@@ -44,15 +44,15 @@ export function AddingIsDecided() {
   const m = d.machine;
   const free = useMemo(() => [...freeVars(input.formula)].sort(), [input.formula]);
   const [value, setValue] = useState<Record<string, number>>({ x: 7, y: 5 });
-  const at = free.map((v) => value[v] ?? 6);
-  const run = useMemo(() => trace(m, m.tracks.map((t) => value[t] ?? 6)), [m, value]);
+  const last = free.length === 1 ? 63 : 31;
+  const at = free.map((v) => Math.min(last, value[v] ?? 6));
+  const run = useMemo(() => trace(m, m.tracks.map((t) => Math.min(last, value[t] ?? 6))), [m, value, last]);
   const yes = accepts(m, Object.fromEntries(free.map((v, i) => [v, at[i]])));
   const first = useMemo(() => witness(m), [m]);
   const missing = useMemo(() => witness(machineFor(not(input.formula)).machine), [input.formula]);
   const S = m.accept.length;
   const w = 1 << m.tracks.length;
   const pick = (v: string, n: number) => setValue({ ...value, [v]: Math.max(0, Math.min(63, n)) });
-  const last = free.length === 1 ? 63 : 31;
   const shown = (x: Record<string, number> | null) => x !== null && free.every((v) => (x[v] ?? 0) <= last);
   const go = (x: Record<string, number> | null) => x && setValue({ ...value, ...Object.fromEntries(free.map((v) => [v, x[v] ?? 0])) });
   const graph: Drawn | null = S > 9 || !m.tracks.length ? null : {

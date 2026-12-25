@@ -86,7 +86,7 @@ export function TruthTableDemo() {
           )}
         </DemoCallout>
         {what === 'contingent' && next !== undefined && <ActionButton onClick={() => setRow(next)}>Go to the next row where it fails</ActionButton>}
-        <DemoNote>With n letters there are 2ⁿ rows. The table stops at {MOST} letters, which make {2 ** MOST}.</DemoNote>
+        <DemoNote>With n letters there are 2<sup>n</sup> rows. The table stops at {MOST} letters, which make {2 ** MOST}.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

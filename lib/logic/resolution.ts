@@ -123,12 +123,16 @@ const rename = (c: readonly Literal[], mark: string) => {
   return c.map((l) => ({ ...l, args: l.args.map(term) }));
 };
 const put = (c: readonly Literal[], s: Unifier) => c.map((l) => ({ ...l, args: l.args.map((t) => apply(t, s)) }));
-/** One clause merged with itself: two parts that can be made the same become one. */
+/** One clause on its own: two parts that can be made the same become one, and a part that says “not s = t” goes when s and t can be made the same. */
 function merges(c: readonly Literal[]): Literal[][] {
+  const plain = c.flatMap((a, i) => {
+    const u = a.p === '=' && !a.yes ? unify(a.args[0], a.args[1], new Map()) : null;
+    return u ? [put(c.filter((_, k) => k !== i), u)] : [];
+  });
   return c.flatMap((a, i) => c.slice(0, i).flatMap((b) => {
     const u = a.p === b.p && a.yes === b.yes ? unifyAll(a.args, b.args) : null;
     return u ? [put(c.filter((_, k) => k !== i), u)] : [];
-  }));
+  })).concat(plain);
 }
 /** Everything two clauses give together: a part of one denies a part of the other, and what is left over stays. */
 function joins(c: readonly Literal[], d: readonly Literal[]): Literal[][] {
@@ -157,6 +161,7 @@ export function refute(fs: readonly Formula[], maxSteps = 600): Outcome {
   const active: number[] = [];
   const dead = new Set<number>();
   let empty = -1;
+  let cut = false;
   const add = (raw: Literal[], from: number[], source: number) => {
     const lits = tidy(raw);
     if (!lits || empty >= 0) return;
@@ -170,7 +175,7 @@ export function refute(fs: readonly Formula[], maxSteps = 600): Outcome {
   // Equality needs its laws spelled out.
   const usesEquality = cs.some((c) => c.lits.some((l) => l.p === '='));
   for (const c of cs) add(c.lits, [], c.source);
-  if (usesEquality) for (const lits of equalityLaws(cs.flatMap((c) => c.lits))) add(lits, [], -1);
+  if (usesEquality) for (const lits of equalityLaws(cs.map((c) => c.lits))) add(lits, [], -1);
   while (empty < 0 && steps.length < maxSteps) {
     const live = waiting.filter((i) => !dead.has(i));
     if (!live.length) break;
@@ -182,7 +187,10 @@ export function refute(fs: readonly Formula[], maxSteps = 600): Outcome {
     for (const c of merges(G)) add(c, [g], steps[g].source);
     for (const h of [...active]) {
       if (dead.has(h) || empty >= 0) continue;
-      for (const c of joins(G, steps[h].lits)) if (steps.length < maxSteps) add(c, [g, h], -1);
+      for (const c of joins(G, steps[h].lits)) {
+        if (steps.length < maxSteps) add(c, [g, h], -1);
+        else cut = true;
+      }
     }
   }
   const used = new Set<number>();
@@ -192,12 +200,14 @@ export function refute(fs: readonly Formula[], maxSteps = 600): Outcome {
     steps[i].from.forEach(mark);
   };
   if (empty >= 0) mark(empty);
-  return { status: empty >= 0 ? 'contradiction' : waiting.some((i) => !dead.has(i)) ? 'gave-up' : 'none', steps, used };
+  return { status: empty >= 0 ? 'contradiction' : cut || waiting.some((i) => !dead.has(i)) ? 'gave-up' : 'none', steps, used };
 }
-function equalityLaws(ls: readonly Literal[]): Literal[][] {
+/** Equality is symmetric and transitive, and equals may stand in for each other in every word used. That everything equals itself is built into `merges`. */
+export function equalityLaws(clauses: readonly (readonly Literal[])[]): Literal[][] {
+  const ls = clauses.flat();
   const eq = (yes: boolean, a: Term, b: Term): Literal => ({ yes, p: '=', args: [a, b] });
   const [x, y, z] = [v('x'), v('y'), v('z')];
-  const out: Literal[][] = [[{ yes: true, p: '=', args: [x, x] }], [eq(false, x, y), eq(true, y, x)], [eq(false, x, y), eq(false, y, z), eq(true, x, z)]];
+  const out: Literal[][] = [[eq(false, x, y), eq(true, y, x)], [eq(false, x, y), eq(false, y, z), eq(true, x, z)]];
   const fns = new Map<string, number>();
   const ps = new Map<string, number>();
   const term = (t: Term) => {
@@ -217,6 +227,5 @@ function equalityLaws(ls: readonly Literal[]): Literal[][] {
   ps.forEach((n, p) => {
     for (let i = 0; i < n; i++) out.push([eq(false, x, y), { yes: false, p, args: vary(n, i, x) }, { yes: true, p, args: vary(n, i, y) }]);
   });
-  // “x = x” counts as said already, so it must be kept by hand.
-  return out.slice(1);
+  return out;
 }

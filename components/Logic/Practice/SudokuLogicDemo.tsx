@@ -42,6 +42,7 @@ export function SudokuLogicDemo() {
   const given = clues.filter(Boolean).length;
   const bad = (c: number) => !!g[c] && PEERS[c].some((p) => g[p] === g[c]);
   const anyBad = g.some((_, c) => bad(c));
+  const slips = report.status === 'one' ? Object.entries(mine).filter(([c, d]) => d && report.solution![+c] !== d).length : 0;
   const full = g.every(Boolean) && !anyBad;
   const load = (cells: number[]) => {
     setClues(cells);
@@ -109,9 +110,10 @@ export function SudokuLogicDemo() {
       </Board>
       <DemoControls>
         <div className="flex flex-wrap gap-2">
-          <ActionButton primary disabled={full || anyBad || noHint} onClick={next}>{noHint ? 'Nothing simple is forced' : 'What is forced next?'}</ActionButton>
+          <ActionButton primary disabled={full || anyBad || noHint || slips > 0} onClick={next}>{noHint ? 'Nothing simple is forced' : 'What is forced next?'}</ActionButton>
           <ActionButton disabled={!one || full} onClick={() => { setWhy(null); setMine(Object.fromEntries(one!.flatMap((d, c) => (clues[c] ? [] : [[c, d]])))); }}>Let the solver finish</ActionButton>
           <ActionButton disabled={!Object.keys(mine).length} onClick={() => { setMine({}); setWhy(null); }}>Only the clues</ActionButton>
+          {slips > 0 && <ActionButton onClick={() => { setWhy(null); setMine(Object.fromEntries(Object.entries(mine).filter(([c, d]) => one![+c] === d))); }}>Take out what cannot be right</ActionButton>}
           <ActionButton disabled={!clues[at] && !mine[at]} onClick={turn}>{clues[at] ? 'Remove this clue' : 'Make this a clue'}</ActionButton>
           {two && <ToggleButton pressed={x} onPressedChange={setX}>Show two solutions at once</ToggleButton>}
         </div>
@@ -122,7 +124,7 @@ export function SudokuLogicDemo() {
           <DemoStat value={report.decisions} label="guesses the solver makes" />
         </div>
         <DemoCallout tone={full || report.status === 'one' ? 'emerald' : report.status === 'none' ? 'rose' : undefined}>
-          {why ? <>{why.why}</> : report.status === 'none' ? <>These clues contradict each other or lead to a dead end. The solver has proved that no solution exists.</> : report.status === 'many' ? <>This puzzle has more than one solution, so it is not a proper sudoku. Two of them differ in {plural(differ, 'cell')}.</> : report.status === 'one' ? (full ? <>Solved. The rules allow this board and no other.</> : <>Exactly one solution. The solver proved it by finding one, then asking for a different one and failing.{noHint && !anyBad ? ' From here, no single rule forces a digit. You have to suppose something and see where it leads.' : ''}</>) : <>The solver gave up before it could tell.</>}
+          {why ? <>{why.why}</> : report.status === 'none' ? <>These clues contradict each other or lead to a dead end. The solver has proved that no solution exists.</> : report.status === 'many' ? <>This puzzle has more than one solution, so it is not a proper sudoku. Two of them differ in {plural(differ, 'cell')}.</> : report.status === 'one' ? (full ? <>Solved. The rules allow this board and no other.</> : slips ? <>These clues allow exactly one board, and {slips === 1 ? 'one of your digits is' : `${slips} of your digits are`} not on it. {anyBad ? '' : 'Nothing clashes yet, but sooner or later it will.'}</> : <>Exactly one solution. The solver proved it by finding one, then asking for a different one and failing.{noHint && !anyBad ? ' From here, no single rule forces a digit. You have to suppose something and see where it leads.' : ''}</>) : <>The solver gave up before it could tell.</>}
           {anyBad && report.status !== 'none' ? ' A red digit clashes with another one.' : ''}
         </DemoCallout>
         <DemoNote>The board is 729 switches, one for each digit in each cell. The rules are {plural(11988, 'clause')} about them, and each clue is one more. Gary McGuire, Bastian Tugemann and Gilles Civario showed by an exhaustive computer search in 2012 that a proper sudoku needs at least 17 clues.</DemoNote>

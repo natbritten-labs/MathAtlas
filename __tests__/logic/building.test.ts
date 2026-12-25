@@ -99,8 +99,8 @@ describe('demo helpers', () => {
     expect(judge({ ...PEANO, doom: true, con: 1 }).consistent).toBe(false);
   });
   it('finds no small repeating block among the eleven tiles', () => {
-    expect(repeating(JEANDEL_RAO, 4)).toBeNull();
-    const block = repeating([[0, 1, 0, 1]], 2)!;
+    expect(repeating(JEANDEL_RAO, 4)).toEqual({ block: null, unsettled: 0 });
+    const block = repeating([[0, 1, 0, 1]], 2).block!;
     expect(fits([[0, 1, 0, 1]], block.cells, true)).toBe(true);
   });
 });

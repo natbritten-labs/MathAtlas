@@ -10,6 +10,11 @@ import { MachineProofs } from '@/components/Logic/Machines/MachineProofs';
 import { ProofNumber } from '@/components/Logic/Godel/ProofNumber';
 import { TableauBuilderDemo } from '@/components/Logic/Tableaux/TableauBuilderDemo';
 import { DecisionDiagramDemo } from '@/components/Logic/NormalForms/DecisionDiagramDemo';
+import { TwoLines } from '@/components/Logic/Games/TwoLines';
+import { SudokuLogicDemo } from '@/components/Logic/Practice/SudokuLogicDemo';
+import { KarnaughMapDemo } from '@/components/Logic/NormalForms/KarnaughMapDemo';
+import { CountermodelFinderDemo } from '@/components/Logic/Tableaux/CountermodelFinderDemo';
+import { PaintedForeheads } from '@/components/Logic/Modal/PaintedForeheads';
 import { MILESTONES } from '@/lib/logic/history';
 
 afterEach(cleanup);
@@ -95,5 +100,56 @@ describe('what the demos tell the reader', () => {
     fireEvent.keyDown(a, { key: 'ArrowDown' });
     expect(a.getAttribute('aria-valuenow')).toBe('2');
     expect(a.isConnected && a.previousElementSibling === before).toBe(true);
+  });
+
+  it('judges the game of two rows from where it stands, not from where it began', async () => {
+    render(<TwoLines />);
+    expect(page()).toContain('You can win this in 3 rounds');
+    // The end bead leaves 5 and 6 beads for two rounds, which cannot tell them apart.
+    press('First row, bead 1');
+    await until('From here no spoiler can win in the 2 rounds left');
+  });
+
+  it('says so when a digit clashes with nothing and still cannot be right', () => {
+    render(<SudokuLogicDemo />);
+    const empty = screen.getAllByRole('button', { name: /: empty$/ });
+    for (const cell of empty) {
+      fireEvent.click(cell);
+      for (let d = 1; d <= 9; d++) {
+        press(`Write ${d}`);
+        if (page().includes('Nothing clashes yet')) {
+          press('Take out what cannot be right');
+          expect(page()).toContain('Exactly one solution');
+          return;
+        }
+      }
+      press('clear');
+    }
+    throw new Error('no such digit');
+  });
+
+  it('counts terms correctly for a lone cell and for a cell away from a block', () => {
+    render(<KarnaughMapDemo />);
+    press('Clear');
+    press('p q r s: false');
+    expect(page()).toContain('One lit cell takes one term of four letters');
+    press('p q r ¬s: false');
+    expect(page()).toContain('with 1 term, each of them shorter');
+    press('¬p ¬q ¬r ¬s: false');
+    expect(page()).toContain('one of them holds a single cell with no lit neighbor');
+  });
+
+  it('names the infinite world only for the argument it refutes', async () => {
+    render(<CountermodelFinderDemo />);
+    press('always something larger');
+    await until('Here an infinite one does');
+  }, 20_000);
+
+  it('does not let the host announce paint that nobody has', () => {
+    render(<PaintedForeheads />);
+    press(/^The host says/);
+    press(/^Ada: painted/);
+    press(/^Bo: painted/);
+    expect(page()).toContain('Nobody has paint, so the host has nothing to announce');
   });
 });

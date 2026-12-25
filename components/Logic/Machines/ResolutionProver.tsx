@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat } from '@/components/shared/DemoControls';
 import { freeVars, not, show, size } from '@/lib/logic/formula';
-import { clausify, resolvents, stepText, subsumes, type Literal, type Outcome } from '@/lib/logic/resolution';
+import { clausify, equalityLaws, resolvents, stepText, subsumes, type Literal, type Outcome } from '@/lib/logic/resolution';
 import { ArgumentFields, useArgument, type Argument } from '../shared/useArgument';
 import { useJob } from '../shared/useJob';
 import { Board, Caption, INK, PixelSvg, Presets, Wide, plural, pressable } from '../shared/kit';
@@ -95,6 +95,9 @@ export function ResolutionProver() {
     setPicks(picks.includes(i) ? picks.filter((x) => x !== i) : [...picks.slice(-1), i]);
   };
   const offers = showing || !picks.length ? [] : resolvents(mine[picks[0]].lits, picks.length > 1 ? mine[picks[1]].lits : null).filter((l) => !mine.some((c) => subsumes(c.lits, l)));
+  const usesEquality = mine.some((c) => c.lits.some((l) => l.p === '='));
+  const laws = useMemo(() => equalityLaws(begin(input.argument).map((c) => c.lits)), [input.argument]);
+  const lawful = mine.some((c) => laws.length > 0 && stepText({ lits: c.lits }) === stepText({ lits: laws[0] }));
   const won = !showing && mine.some((c) => !c.lits.length);
   const run = () => {
     setPicks([]);
@@ -131,16 +134,17 @@ export function ResolutionProver() {
         <div className="flex flex-wrap gap-2">
           <ActionButton primary disabled={state?.status === 'running'} onClick={run}>{state?.status === 'running' ? 'The machine is working …' : 'Let the machine do it'}</ActionButton>
           {watch && <ActionButton onClick={() => { setWatch(false); setPicks([]); job.stop(); }}>Back to my clauses</ActionButton>}
-          <ActionButton disabled={showing || !mine.some((c) => c.from.length)} onClick={() => { setMine(mine.slice(0, -1)); setPicks([]); }}>Take back</ActionButton>
+          {usesEquality && !showing && !lawful && <ActionButton onClick={() => { setMine([...mine, ...laws.map((lits) => ({ lits, from: [] }))]); setPicks([]); }}>Add the laws of equality</ActionButton>}
+          <ActionButton disabled={showing || !mine[mine.length - 1]?.from.length} onClick={() => { setMine(mine.slice(0, -1)); setPicks([]); }}>Take back</ActionButton>
         </div>
         <Presets items={Object.keys(ARGUMENTS).map((k) => [k] as const)} onPick={(k) => change(...ARGUMENTS[k].text)} />
         {tale && <p className="text-sm">{tale}</p>}
         <ArgumentFields input={input} onChange={change} />
         {answer && watch && <div className="grid grid-cols-2 gap-4"><DemoStat value={answer.steps.length.toLocaleString('en-US')} label="clauses the machine wrote down" /><DemoStat value={proof.length || '–'} label="of them needed in the proof" /></div>}
         <DemoCallout tone={won || (watch && answer?.status === 'contradiction') ? 'emerald' : watch && answer && answer.status !== 'contradiction' ? 'rose' : undefined}>
-          {watch && state?.status === 'failed' ? <>The search broke down. Try a shorter argument.</> : watch && answer?.status === 'contradiction' ? <>Proved. The machine has no plan and no idea of the story. It wrote down {answer.steps.length.toLocaleString('en-US')} clauses, and {proof.length} of them turned out to matter.</> : watch && answer?.status === 'none' ? <>Nothing more can be derived, and there is no contradiction. So the conclusion does not follow. This time the machine could tell. Often it would go on for ever.</> : watch && answer ? <>Stopped after {answer.steps.length.toLocaleString('en-US')} clauses. Perhaps there is no proof. Perhaps it was close. There is no way of knowing in general.</> : won ? <>You proved it with {plural(mine.filter((c) => c.from.length).length, 'step')}. Every step was the same rule.</> : <>There is only one rule: if one clause says A or something, and another says not A or something else, then one of the two somethings holds.</>}
+          {watch && state?.status === 'failed' ? <>The search broke down. Try a shorter argument.</> : watch && answer?.status === 'contradiction' ? <>Proved. The machine has no plan and no idea of the story. It wrote down {answer.steps.length.toLocaleString('en-US')} clauses, and {proof.length} of them turned out to matter.</> : watch && answer?.status === 'none' ? <>Nothing more can be derived, and there is no contradiction. So the conclusion does not follow. This time the machine could tell. Sometimes it would go on for ever.</> : watch && answer ? <>Stopped after {answer.steps.length.toLocaleString('en-US')} clauses. Perhaps there is no proof. Perhaps it was close. There is no way of knowing in general.</> : won ? <>You proved it with {plural(mine.filter((c) => c.from.length).length, 'step')}. Every step was the same rule.</> : <>There is only one rule: if one clause says A or something, and another says not A or something else, then one of the two somethings holds.</>}
         </DemoCallout>
-        <DemoNote>Names like k1 were invented for things that are said to exist. The letters x, y, z in a clause stand for anything. The machine stops at {BUDGET.toLocaleString('en-US')} clauses.</DemoNote>
+        <DemoNote>Names like k1 were invented for things that are said to exist. The letters x, y, z in a clause stand for anything. The machine stops at {BUDGET.toLocaleString('en-US')} clauses.{usesEquality ? ' It adds the laws of equality by itself.' : ''}</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

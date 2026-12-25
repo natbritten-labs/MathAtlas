@@ -25,15 +25,17 @@ export function settle(s: readonly Saying[]): Three[][] {
   }
 }
 /** A way round that denies itself an odd number of times, if there is one. */
-export function oddLoop(s: readonly Saying[]): number[] | null {
+export function oddLoop(s: readonly Saying[], within: (i: number) => boolean = () => true): number[] | null {
   // Breadth first over (sentence, parity of denials so far).
   for (let start = 0; start < s.length; start++) {
+    if (!within(start)) continue;
     const from = new Map<number, number>([[2 * start, -1]]);
     const queue = [2 * start];
     for (let q = 0; q < queue.length; q++) {
       const [i, odd] = [queue[q] >> 1, queue[q] & 1];
       if (s[i].kind === 'fact') continue;
       for (const a of s[i].about) {
+        if (!within(a.who)) continue;
         const to = 2 * a.who + (a.true ? odd : 1 - odd);
         if (from.has(to)) continue;
         from.set(to, queue[q]);

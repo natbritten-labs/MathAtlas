@@ -15,7 +15,7 @@ const NETS: Record<string, Saying[]> = {
   'a ring of three': [says([1, false]), says([2, false]), says([0, false])],
   'gossip about snow': [fact(true), says([0, true]), says([1, false]), says([2, false], [0, true]), says([4, false])],
 };
-const sentence = (s: Saying): string => (s.kind === 'fact' ? (s.value ? 'Snow is white.' : 'Snow is green.') : s.about.length ? `${listed(s.about.map((a) => `${L[a.who]} is ${a.true ? 'true' : 'false'}`))}.` : 'Nothing at all.');
+const sentence = (s: Saying): string => (s.kind === 'fact' ? (s.value ? 'Snow is white.' : 'Snow is green.') : s.about.length ? `${listed(s.about.map((a) => `${L[a.who]} is ${a.true ? 'true' : 'false'}`))}.` : 'Nothing, so it counts as true.');
 
 export function LiarNetwork() {
   const [net, setNet] = useState<Saying[]>(NETS['gossip about snow']);
@@ -24,7 +24,7 @@ export function LiarNetwork() {
   const [playing, setPlaying] = useState(false);
   const stages = useMemo(() => settle(net), [net]);
   const fits = useMemo(() => sortings(net), [net]);
-  const loop = useMemo(() => oddLoop(net), [net]);
+  const loop = useMemo(() => oddLoop(net, (i) => stages[stages.length - 1][i] === null), [net, stages]);
   const k = Math.min(stage, stages.length - 1);
   const now = stages[k];
   const at = Math.min(pick, net.length - 1);
@@ -123,7 +123,7 @@ export function LiarNetwork() {
           <DemoStat value={done ? open : '…'} label="sentences that never get settled" />
         </div>
         <DemoCallout tone={!fits.length ? 'rose' : fits.length === 1 ? 'emerald' : undefined}>
-          {!fits.length ? <>No way of calling them true or false fits.{loop ? ` The trouble is a round trip with an odd number of denials: ${loop.map((i) => L[i]).join(' → ')} → ${L[loop[0]]}.` : ''} So “is true” cannot always mean, inside a language, what we want it to mean.</> : fits.length === 1 ? <>Exactly one way fits.{done && open ? ' Yet building up from the facts never reaches some of them.' : ''}</> : <>{fits.length} ways fit, and nothing in the sentences decides between them.</>}
+          {!fits.length ? <>No way of calling them true or false fits.{loop ? ` Trouble of this kind needs a round trip with an odd number of denials. Here is one: ${loop.map((i) => L[i]).join(' → ')} → ${L[loop[0]]}.` : ''} So “is true” cannot always mean, inside a language, what we want it to mean.</> : fits.length === 1 ? <>Exactly one way fits.{done && open ? ' Yet building up from the facts never reaches some of them.' : ''}</> : <>{fits.length} ways fit, and nothing in the sentences decides between them.</>}
         </DemoCallout>
         <DemoNote>Settling starts from sentences about snow. A sentence is settled as soon as everything it needs has been. This is an idea of Saul Kripke from 1975.</DemoNote>
       </DemoControls>

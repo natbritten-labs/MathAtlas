@@ -97,7 +97,7 @@ export function ProofNumber() {
           <DemoStat value={verdict.ok ? 'yes' : 'no'} label="is it a proof?" />
         </div>
         <DemoCallout tone={verdict.ok ? 'emerald' : 'rose'}>
-          {verdict.ok && verdict.proves ? <>This number is a proof of <span className="font-mono">{show(verdict.proves)}</span>, that is, {changed ? 'of its last line' : `${a} + ${b} = ${a + b}`}. Nobody had to understand anything to see that. It was a calculation on digits.</> : <>This number is not a proof. The first fault is in {`line ${firstBad + 1}`}{verdict.lines.filter((l) => !l.ok).length > 1 ? `, and ${plural(verdict.lines.filter((l) => !l.ok).length - 1, 'later line fails', 'later lines fail')} too` : ''}. Every whole number is either a proof or not, and the check always ends.</>}
+          {verdict.ok && verdict.proves ? <>This number is a proof of <span className="font-mono">{show(verdict.proves)}</span>{changed ? ', the statement on its last line' : `, that is, ${a} + ${b} = ${a + b}`}. Nobody had to understand anything to see that. It was a calculation on digits.</> : <>This number is not a proof. The first fault is in {`line ${firstBad + 1}`}{verdict.lines.filter((l) => !l.ok).length > 1 ? `, and ${plural(verdict.lines.filter((l) => !l.ok).length - 1, 'later line fails', 'later lines fail')} too` : ''}. Every whole number is either a proof or not, and the check always ends.</>}
         </DemoCallout>
         <DemoNote>S(x) is the number after x, so S(S(0)) is 2. A line must be an axiom of Q, a case of a “for all”, a law of equality, or follow from two lines above it. This checker knows only the logic that such sums need.</DemoNote>
       </DemoControls>

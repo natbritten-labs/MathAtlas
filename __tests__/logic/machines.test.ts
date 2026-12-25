@@ -98,7 +98,7 @@ describe('Wang tiles', () => {
   it('tile, repeat, or fail', () => {
     expect(tilePatch([[0, 1, 0, 1]], 5, 5).status).toBe('tiled');
     expect(tilePatch([[0, 1, 2, 3]], 2, 1).status).toBe('impossible');
-    expect(repeating([[0, 1, 0, 2], [0, 2, 0, 1]], 3)).toMatchObject({ w: 2, h: 1 });
+    expect(repeating([[0, 1, 0, 2], [0, 2, 0, 1]], 3).block).toMatchObject({ w: 2, h: 1 });
     expect(tilePatch([], 1, 1).status).toBe('impossible');
   });
   it('has eleven tiles that fill squares and never repeat in a small one', () => {
@@ -106,7 +106,7 @@ describe('Wang tiles', () => {
     const p = tilePatch(JEANDEL_RAO, 9, 9);
     expect(p.status).toBe('tiled');
     if (p.status === 'tiled') expect(fits(JEANDEL_RAO, p.cells)).toBe(true);
-    expect(repeating(JEANDEL_RAO, 5)).toBeNull();
+    expect(repeating(JEANDEL_RAO, 5)).toEqual({ block: null, unsettled: 0 });
   }, 60_000);
 });
 
@@ -127,6 +127,16 @@ describe('resolution', () => {
   it('handles equality by its laws', () => {
     expect(run('a = b', 'P(a)', '¬P(b)').status).toBe('contradiction');
     expect(run('∀x f(x) = x', '¬f(f(a)) = a').status).toBe('contradiction');
+  });
+  it('knows that everything equals itself, also inside a clause and after putting something in', () => {
+    expect(run('¬a = a').status).toBe('contradiction');
+    expect(run('∀x ¬f(x) = f(a)').status).toBe('contradiction');
+    expect(run('∀x (¬x = a ∨ P(x))', '¬P(a)').status).toBe('contradiction');
+    expect(run('¬a = b').status).not.toBe('contradiction');
+  });
+  it('never says that nothing follows when it was cut short', () => {
+    const fs = ['∀x∃y L(x, y)', '∀x∀y∀z (L(x, y) ∧ L(y, z) → L(x, z))', '∀x ¬L(x, x)'].map((x) => read(x));
+    for (const cap of [4, 5, 6, 8, 12, 40]) expect(refute(fs, cap).status).toBe('gave-up');
   });
   it('unifies and subsumes', () => {
     const t = (s: string): Term => (read(`P(${s})`) as { args: Term[] }).args[0];

@@ -39,6 +39,7 @@ export function KarnaughMapDemo() {
   const hit = useRef<{ x: number; y: number; cell: number; z: number }[]>([]);
   const cells = useMemo(() => [...on].sort((a, b) => a - b), [on]);
   const cover = useMemo(() => minimalCover(cells, 4), [cells]);
+  const alone = cover.filter((c) => cells.filter((x) => covers(c, x)).length === 1).length;
   const size = Math.min(width, 420);
   const toggle = (cell: number) => {
     const next = new Set(on);
@@ -222,7 +223,7 @@ export function KarnaughMapDemo() {
           <DemoStat value={cover.length} label="blocks in the shortest cover" />
         </div>
         <DemoCallout>
-          {!on.size ? <>Nothing is lit, so the formula is never true.</> : on.size === 16 ? <>Everything is lit. One block holds the whole ring, and it needs no letters: the formula is always true.</> : cover.length === on.size && on.size > 1 ? <>No two lit cells touch along an edge, so nothing can be merged: {plural(on.size, 'cell')}, {plural(cover.length, 'block')}, four letters each. This is as bad as it gets for this many cells.</> : <>Written case by case you would need {plural(on.size, 'term')} of four letters. Blocks of 2, 4 or 8 cells cover them with {plural(cover.length, 'shorter term', 'terms')}. A block may run off one edge of the flat map and back in at the opposite one. On the ring you can see that it never breaks.</>}
+          {!on.size ? <>Nothing is lit, so the formula is never true.</> : on.size === 16 ? <>Everything is lit. One block holds the whole ring, and it needs no letters: the formula is always true.</> : cover.length === on.size && on.size > 1 ? <>No two lit cells touch along an edge, so nothing can be merged: {plural(on.size, 'cell')}, {plural(cover.length, 'block')}, four letters each. This is as bad as it gets for this many cells.</> : on.size === 1 ? <>One lit cell takes one term of four letters. Light a cell next to it, and the two make a block that needs only three.</> : <>Written case by case you would need {plural(on.size, 'term')} of four letters. The blocks do it with {plural(cover.length, 'term')}{alone ? `, although ${alone === 1 ? 'one of them holds a single cell with no lit neighbor and still needs' : `${alone} of them hold a single cell with no lit neighbor and still need`} all four letters` : ', each of them shorter'}. A block may run off one edge of the flat map and back in at the opposite one. On the ring you can see that it never breaks.</>}
         </DemoCallout>
         <DemoNote>The cover is found by exact search: first the fewest blocks, then the fewest letters. There can be ties.</DemoNote>
       </DemoControls>

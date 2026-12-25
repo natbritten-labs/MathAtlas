@@ -40,6 +40,16 @@ const drawn = (m: FoundModel): Drawn => {
   };
 };
 
+/** The argument that only an infinite world refutes. */
+const ENDLESS = '∀x¬L(x,x);∀x∀y∀z(L(x,y)∧L(y,z)→L(x,z))|∃x∀y¬L(x,y)|';
+function judged(holds: readonly (boolean | null)[]): string {
+  const premises = holds.slice(0, -1);
+  const end = holds[holds.length - 1];
+  if (holds.includes(null)) return 'This world does not say what every word of the argument means. Search again.';
+  if (end) return premises.every(Boolean) ? `The conclusion is true here${premises.length ? ', and so are the premises' : ''}. This world is no objection.` : 'The conclusion is true here, although some premise is false. This world is no objection.';
+  return 'The conclusion fails here, but so does some premise. Such a world says nothing about the argument.';
+}
+
 export function CountermodelFinderDemo() {
   const input = useArgument(ARGUMENTS['someone for each'], 'first-order', refuse);
   const [max, setMax] = useState(5);
@@ -107,7 +117,7 @@ export function CountermodelFinderDemo() {
         <ArgumentFields input={input} onChange={retype} />
         <LabeledSlider label="Try worlds with up to" value={max} min={1} max={7} step={1} onValueChange={(v) => { setMax(v); setWorld(null); setPick(null); }} displayValue={plural(max, 'thing')} />
         <DemoCallout tone={against ? 'rose' : answer?.status === 'none' && !edited ? 'emerald' : undefined}>
-          {against ? <>Here every premise is true and the conclusion is false. One such world is enough: the argument is not valid.{!edited && answer?.status === 'found' ? ' No smaller world would do, because the search starts from one thing.' : ''}</> : world ? <>{holds![holds!.length - 1] ? 'The conclusion is true here' : 'The conclusion fails here'}{holds!.slice(0, -1).every(Boolean) ? ', and so are the premises. This world is no objection.' : ', but some premise fails too. Such a world says nothing about the argument.'}</> : state?.status === 'running' ? <>Trying one thing, then two, and so on.</> : state?.status === 'failed' ? <>The search broke down. Try a shorter argument.</> : answer?.status === 'none' ? <>No world with {answer.upTo === 1 ? 'one thing' : `${answer.upTo} things or fewer`} is a counterexample. That is all this shows. A larger one may exist, or only an infinite one.{show(conclusion) === '∃x∀y ¬L(x, y)' && premises.length === 2 ? ' Here an infinite one does: the whole numbers, with L for “less than”, have no largest.' : ''}</> : answer?.status === 'gave-up' ? <>The search ran out of its budget. {answer.upTo ? `Up to ${plural(answer.upTo, 'thing')} there is no counterexample.` : 'It settled no size.'}</> : <>Choose how far to look, then search.</>}
+          {against ? <>Here every premise is true and the conclusion is false. One such world is enough: the argument is not valid.{!edited && answer?.status === 'found' ? ' No smaller world would do, because the search starts from one thing.' : ''}</> : world ? <>{judged(holds!)}</> : state?.status === 'running' ? <>Trying one thing, then two, and so on.</> : state?.status === 'failed' ? <>The search broke down. Try a shorter argument.</> : answer?.status === 'none' ? <>No world with {answer.upTo === 1 ? 'one thing' : `${answer.upTo} things or fewer`} is a counterexample. That is all this shows. A larger one may exist, or only an infinite one.{key.replaceAll(' ', '').startsWith(ENDLESS) ? ' Here an infinite one does: the whole numbers, with L for “less than”, have no largest.' : ''}</> : answer?.status === 'gave-up' ? <>The search gave up at the next size, after 20,000 dead ends or 60,000 clauses. {answer.upTo ? `Up to ${plural(answer.upTo, 'thing')} there is no counterexample.` : 'It settled no size.'}</> : <>Choose how far to look, then search.</>}
         </DemoCallout>
         <DemoNote>For each size the argument is turned into clauses and given to a SAT solver. It then checks every sentence again in the world that was found.</DemoNote>
       </DemoControls>
