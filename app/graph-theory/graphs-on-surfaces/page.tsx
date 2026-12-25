@@ -5,9 +5,8 @@ import { ModuleLink } from '@/components/shared/ModuleLink';
 import { Theorem, TheoremProof } from '@/components/ProofTechniques/shared/Proof';
 import { GraphTheoryPageLayout } from '@/components/GraphTheory/GraphTheoryPageLayout';
 import { DemoSection, LessonLink, Prose } from '@/components/GraphTheory/shared/DemoSection';
-import { DrawOnTorus } from '@/components/GraphTheory/Surfaces/DrawOnTorus';
+import { DrawOnTorus, SevenCountries } from '@/components/GraphTheory/lazyDemos';
 import { BandsAndHandles } from '@/components/GraphTheory/Surfaces/BandsAndHandles';
-import { SevenCountries } from '@/components/GraphTheory/Surfaces/SevenCountries';
 
 export default function GraphsOnSurfacesPage() {
   return (
