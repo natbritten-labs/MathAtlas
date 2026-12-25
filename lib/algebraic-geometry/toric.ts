@@ -1,5 +1,5 @@
 /** Smooth complete toric surfaces: a ring of arrows, and a polygon with one edge for each arrow. */
-export interface Edge {
+interface Edge {
   /** The arrow, pointing inwards at right angles to the edge. */
   v: readonly [number, number];
   /** The edge lies on the line v·x = −h. */

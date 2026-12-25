@@ -75,7 +75,7 @@ export const THEOREMS: Theorem[] = [
 ];
 
 /** The question "is there a figure that meets the hypotheses and breaks the claim?" as equations with one extra letter t. */
-export function counterexampleSystem(th: Theorem, withCondition: boolean): Poly[] {
+function counterexampleSystem(th: Theorem, withCondition: boolean): Poly[] {
   const n = th.letters.length;
   const wide = (p: Poly) => make(n + 1, terms(p).map((t) => ({ e: [0, ...t.e], c: t.c })));
   const read = (s: string) => wide(poly(s, th.letters));

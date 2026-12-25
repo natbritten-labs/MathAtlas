@@ -20,7 +20,7 @@ const gaps = (pts: P) => {
   return { s, all: TRITANGENTS.map((t) => ({ t, gap: concurrency(s.lines[t[0]], s.lines[t[1]], s.lines[t[2]]).gap })).sort((a, b) => a.gap - b.gap) };
 };
 /** Moves one point at a time, a little, whenever that brings the nearest three lines closer to meeting without losing the triple points already there. */
-export function pull(pts: P): P {
+function pull(pts: P): P {
   const first = gaps(pts);
   const held = first.all.filter((g) => g.gap < 1e-6).map((g) => g.t);
   const aim = first.all.find((g) => g.gap >= 1e-6)?.t;

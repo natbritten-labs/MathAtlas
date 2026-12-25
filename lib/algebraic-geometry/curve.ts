@@ -16,7 +16,7 @@ import { q, qnum, type Q } from './rational';
 import { countRoots, realRoots, squarefreeParts, sturmChain, udeg, type RealRoot } from './univariate';
 
 export type SpecialKind = 'node' | 'isolated' | 'cusp' | 'tacnode' | 'other';
-export interface SingularPoint {
+interface SingularPoint {
   x: number;
   y: number;
   kind: SpecialKind;

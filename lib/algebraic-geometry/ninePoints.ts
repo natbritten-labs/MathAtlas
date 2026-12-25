@@ -1,13 +1,13 @@
 /** Cubics through eight points, and the ninth point they all share. Exact fractions throughout. */
 import { toBPoly, resultantY } from './bivariate';
-import { add, coefficient, degree, diff, homogenize, isZero, make, mul, scale, sub, substitute, variable, constant, type Poly } from './poly';
+import { add, coefficient, diff, homogenize, isZero, make, mul, scale, sub, substitute, variable, constant, type Poly } from './poly';
 import { q, Q0, Q1, qadd, qdiv, qmul, qneg, qnum, qsub, qzero, type Q } from './rational';
 
-export const CUBIC_TERMS: readonly (readonly [number, number])[] = [[3, 0], [2, 1], [1, 2], [0, 3], [2, 0], [1, 1], [0, 2], [1, 0], [0, 1], [0, 0]];
+const CUBIC_TERMS: readonly (readonly [number, number])[] = [[3, 0], [2, 1], [1, 2], [0, 3], [2, 0], [1, 1], [0, 2], [1, 0], [0, 1], [0, 0]];
 const power = (v: Q, n: number) => Array.from({ length: n }).reduce<Q>((r) => qmul(r, v), Q1);
 
 /** A basis of the solutions of a homogeneous system, in fractions. */
-export function kernel(rows: Q[][], n: number): Q[][] {
+function kernel(rows: Q[][], n: number): Q[][] {
   const m = rows.map((r) => [...r]);
   const pivots: number[] = [];
   let r = 0;
@@ -84,4 +84,3 @@ export function hessian(f: Poly): Poly {
 }
 export const evaluateAt = (f: Poly, x: Q, y: Q) => coefficient(substitute(f, [constant(2, x), constant(2, y)]), [0, 0]);
 export const asNumbers = (f: Poly) => CUBIC_TERMS.map((e) => qnum(coefficient(f, e)));
-export const isCubic = (f: Poly) => degree(f) === 3;

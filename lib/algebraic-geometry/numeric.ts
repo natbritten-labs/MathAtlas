@@ -59,7 +59,7 @@ export function realRootsOf(c: ArrayLike<number>): number[] {
 }
 
 /** Newton's method kept inside a bracket by bisection. */
-export function bracketed(c: ArrayLike<number>, d: ArrayLike<number>, lo: number, hi: number, atLo: number): number {
+function bracketed(c: ArrayLike<number>, d: ArrayLike<number>, lo: number, hi: number, atLo: number): number {
   let [a, b] = [lo, hi];
   let x = (a + b) / 2;
   for (let i = 0; i < 80; i++) {

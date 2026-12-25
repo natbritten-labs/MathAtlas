@@ -20,7 +20,7 @@ export function uprimitive(p: UPoly, keepSign = false): UPoly {
   if (!keepSign && a[a.length - 1] < B0) g = -g;
   return g === B1 ? a : a.map((c) => c / g);
 }
-export const uderiv = (p: UPoly): UPoly => p.slice(1).map((c, i) => c * BigInt(i + 1));
+const uderiv = (p: UPoly): UPoly => p.slice(1).map((c, i) => c * BigInt(i + 1));
 export function umul(a: UPoly, b: UPoly): UPoly {
   if (!a.length || !b.length) return [];
   const out = new Array<bigint>(a.length + b.length - 1).fill(B0);
@@ -94,7 +94,7 @@ export function sturmChain(p: UPoly): UPoly[] {
 
 const sign = (v: bigint) => (v > B0 ? 1 : v < B0 ? -1 : 0);
 /** The sign of p at a fraction. */
-export function signAt(p: UPoly, x: Q): number {
+function signAt(p: UPoly, x: Q): number {
   let v = B0;
   let w = B1;
   // v = p(n/d) · d^deg, built from the top down

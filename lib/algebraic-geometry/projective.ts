@@ -6,7 +6,7 @@ export type P2 = readonly [number, number];
 
 export const apply3 = (m: Mat3, v: readonly number[]) => m.map((r) => r[0] * v[0] + r[1] * v[1] + r[2] * v[2]);
 export const mul3 = (a: Mat3, b: Mat3): Mat3 => a.map((r) => [0, 1, 2].map((j) => r[0] * b[0][j] + r[1] * b[1][j] + r[2] * b[2][j]));
-export const transpose3 = (a: Mat3): Mat3 => [0, 1, 2].map((i) => a.map((r) => r[i]));
+const transpose3 = (a: Mat3): Mat3 => [0, 1, 2].map((i) => a.map((r) => r[i]));
 export function inverse3(m: Mat3): Mat3 | null {
   const cols = [0, 1, 2].map((j) => solveLinear(m, [0, 1, 2].map((i) => +(i === j))));
   return cols.every(Boolean) ? transpose3(cols as Mat3) : null;

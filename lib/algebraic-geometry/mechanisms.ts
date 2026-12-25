@@ -27,7 +27,7 @@ export interface Linkage {
  * "the rocker pin is on its circle" are linear in p and q, and p² + q² = 1. Eliminating p and q leaves
  * one equation in the pen's position.
  */
-export function couplerSystem(L: Linkage): Poly[] {
+function couplerSystem(L: Linkage): Poly[] {
   const [p, r, x, y] = [0, 1, 2, 3].map((i) => variable(4, i));
   const C = (v: Q) => constant(4, v);
   // from the pen to a pin: −h·(p, r) − k·(−r, p)

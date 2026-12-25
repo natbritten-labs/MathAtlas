@@ -2,7 +2,7 @@
 import { add, constant, degree, equal, make, mul, terms, type Poly } from './poly';
 import { Q0, Q1, qadd, qdiv, qmul, qneg, qzero, type Q } from './rational';
 
-export function monomials(n: number, d: number): number[][] {
+function monomials(n: number, d: number): number[][] {
   const out: number[][] = [];
   const walk = (e: number[], left: number, i: number) => {
     if (i === n) {

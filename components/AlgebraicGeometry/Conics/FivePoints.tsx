@@ -27,7 +27,7 @@ const SAY: Record<ConicKind, string> = {
   'nothing real': 'nothing real',
 };
 const TERMS = ['x²', 'xy', 'y²', 'x', 'y', ''];
-export function conicText(q: Conic): string {
+function conicText(q: Conic): string {
   const lead = q.find((v) => Math.abs(v) > 1e-6) ?? 1;
   const parts = q.map((v, i) => [v / lead, TERMS[i]] as const).filter(([v]) => Math.abs(v) > 0.0005);
   return parts.map(([v, t], i) => `${v < 0 ? (i ? ' − ' : '−') : i ? ' + ' : ''}${Math.abs(Math.abs(v) - 1) < 0.0005 && t ? '' : Math.abs(v).toFixed(3).replace(/\.?0+$/, '')}${t}`).join('') + ' = 0';

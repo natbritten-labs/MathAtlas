@@ -10,7 +10,7 @@ import { VIOLET_LOOK } from '@/lib/algebraic-geometry/shade';
 import { DemoCallout, PolyInput, usePoly } from '../shared/kit';
 import { SurfaceView } from '../shared/SurfaceView';
 
-export const surfaceCheck = (p: Poly) => (degree(p) < 1 ? 'That has no letters left in it, so there is no surface.' : null);
+const surfaceCheck = (p: Poly) => (degree(p) < 1 ? 'That has no letters left in it, so there is no surface.' : null);
 
 /** Mirror symmetries that can be read off the exponents. */
 function mirrors(p: Poly): string[] {

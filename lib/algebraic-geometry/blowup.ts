@@ -1,12 +1,12 @@
 /** Blowing up a point of a plane curve, exactly, again and again until the curve is smooth. */
-import { degree, make, substitute, terms, variable, mul, type Poly } from './poly';
+import { make, substitute, terms, variable, mul, type Poly } from './poly';
 import { B0, bgcd, q, qadd, Q0, qnum, qzero, type Q } from './rational';
 import { recentre } from './intersect';
 import { realRoots, squarefreeParts, trim, type UPoly } from './univariate';
 
 /** The lowest degree of a term: how many times the curve passes through the origin. */
 export const multiplicity = (f: Poly) => terms(f).reduce((m, t) => Math.min(m, t.e[0] + t.e[1]), Infinity);
-export const lowest = (f: Poly) => make(2, terms(f).filter((t) => t.e[0] + t.e[1] === multiplicity(f)));
+const lowest = (f: Poly) => make(2, terms(f).filter((t) => t.e[0] + t.e[1] === multiplicity(f)));
 
 /** The curve after blowing up the origin, seen in one of the two charts, with the new line taken out. */
 export function transform(f: Poly, chart: 'x' | 'y'): Poly {
@@ -119,4 +119,3 @@ export function summary(s: Stage): Summary {
     blowups: +own + inner.reduce((n, v) => n + v.blowups, 0),
   };
 }
-export const passesOrigin = (f: Poly) => degree(f) > 0 && multiplicity(f) >= 1;

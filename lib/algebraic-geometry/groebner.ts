@@ -7,7 +7,7 @@ import { B0, B1, babs, bgcd, q, Q1, qdiv, qmul, qneg } from './rational';
 
 export type Order = 'lex' | 'grevlex' | number;
 /** Positive when a is the larger monomial. A number k means: any monomial with one of the first k letters is larger (an elimination order). */
-export function comparer(order: Order): (a: readonly number[], b: readonly number[]) => number {
+function comparer(order: Order): (a: readonly number[], b: readonly number[]) => number {
   const lex = (a: readonly number[], b: readonly number[]) => {
     for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] - b[i];
     return 0;
@@ -183,7 +183,7 @@ function reducedBasis(G: S[], cmp: Cmp, caps: Required<Budget>): S[] {
   return keep.map((g, i) => reduce(g, keep.filter((_, j) => j !== i), cmp, caps));
 }
 
-export function lead(p: Poly, order: Order | Cmp): readonly number[] {
+function lead(p: Poly, order: Order | Cmp): readonly number[] {
   const cmp = typeof order === 'function' ? order : comparer(order);
   return terms(p).reduce<readonly number[] | null>((m, t) => (!m || cmp(t.e, m) > 0 ? t.e : m), null) ?? [];
 }

@@ -33,7 +33,7 @@ const NAMES: Record<SpecialKind, [string, string]> = {
   tacnode: ['place where two branches touch', 'places where two branches touch'],
   other: ['singular point of a less simple kind', 'singular points of a less simple kind'],
 };
-export const kindText = (k: SpecialKind, n: number) => words(n, ...NAMES[k]);
+const kindText = (k: SpecialKind, n: number) => words(n, ...NAMES[k]);
 export function singularText(c: CurveTopology): string {
   const kinds = (Object.keys(NAMES) as SpecialKind[]).map((k) => [k, c.singular.filter((s) => s.kind === k).length] as const).filter(([, n]) => n);
   return listing(kinds.map(([k, n]) => kindText(k, n)));

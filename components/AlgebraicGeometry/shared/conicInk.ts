@@ -17,7 +17,7 @@ export function inkLine(ctx: CanvasRenderingContext2D, f: Frame, [a, b, c]: L3, 
   polyline(ctx, [[f.x(px - (b / l) * far), f.y(py + (a / l) * far)], [f.x(px + (b / l) * far), f.y(py - (a / l) * far)]], colour, width, dash);
 }
 /** The two lines of a conic that has fallen apart, when they are real. */
-export function linesOf(q: Conic): [L3, L3] | null {
+function linesOf(q: Conic): [L3, L3] | null {
   const { values, vectors } = symmetricEigen(conicMatrix(q));
   const order = [0, 1, 2].sort((i, j) => values[i] - values[j]);
   const [lo, hi] = [order[0], order[2]];

@@ -4,7 +4,7 @@ import { add, constant, mul, pow, sub, variable, type Poly } from './poly';
 
 export type Edge = readonly [number, number];
 /** The colours are the three complex cube roots of 1. Neighbours i and j differ exactly when xᵢ² + xᵢxⱼ + xⱼ² = 0. */
-export function colourEquations(n: number, edges: readonly Edge[]): Poly[] {
+function colourEquations(n: number, edges: readonly Edge[]): Poly[] {
   const x = Array.from({ length: n }, (_, i) => variable(n, i));
   return [...x.map((v) => sub(pow(v, 3), constant(n, 1))), ...edges.map(([i, j]) => add(add(pow(x[i], 2), mul(x[i], x[j])), pow(x[j], 2)))];
 }

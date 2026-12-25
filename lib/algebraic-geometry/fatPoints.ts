@@ -21,7 +21,7 @@ function conditions(points: readonly (readonly [number, number])[], times: reado
   return points.flatMap(([x, y], k) => exponents(times[k] - 1).map(([a, b]) => e.map(([i, j]) => (i < a || j < b ? 0 : times2(times2(choose(i, a), choose(j, b)), times2(power(x, i - a), power(y, j - b)))))));
 }
 /** Whole-number coordinates; the rank is taken modulo a large prime, which can only make it smaller by a freak of chance. */
-export function rankOf(points: readonly (readonly [number, number])[], times: readonly number[], d: number): number {
+function rankOf(points: readonly (readonly [number, number])[], times: readonly number[], d: number): number {
   const mod = (v: number) => ((v % P) + P) % P;
   const mul = (a: number, b: number) => (mod(a) * mod(b)) % P;
   const m = conditions(points, times, d, (v, n) => {

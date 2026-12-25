@@ -3,7 +3,7 @@ import { pencilDiscriminant } from './aronhold';
 import { compile, diff, type Poly } from './poly';
 import { realRoots, squarefreeParts, udeg } from './univariate';
 
-export interface Member {
+interface Member {
   /** In degrees, from 0 to 180. */
   angle: number;
   /** How much of the total of twelve this member uses up. */

@@ -367,12 +367,6 @@ export function affineLine([u, v]: Line4, size = 1): { at: [number, number, numb
   const k = at.reduce((s, x, i) => s + x * dir[i], 0);
   return { at: at.map((x, i) => x - k * dir[i]) as [number, number, number], dir: dir as [number, number, number] };
 }
-/** Where a point of the plane lands on the surface. */
-export function imageOf(s: CubicSurface, x: number, y: number, size = 1): [number, number, number] | null {
-  const p = send(s.map, [cx(x), cx(y), cx(1)]).map((z) => z.re);
-  if (Math.hypot(...p) < 1e-9 || Math.abs(p[3]) < 1e-6 * Math.hypot(...p)) return null;
-  return [(size * p[0]) / p[3], (size * p[1]) / p[3], (size * p[2]) / p[3]];
-}
 /** Coefficients after W = 1 and X = x/size, matching the exponents MONO4 without the last entry. */
 export const affineCoefficients = (c: readonly number[], size = 1) => {
   const out = c.map((v, i) => v / size ** (3 - MONO4[i][3]));

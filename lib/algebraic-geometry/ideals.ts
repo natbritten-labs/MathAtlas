@@ -31,7 +31,7 @@ export function quotient(I: readonly Poly[], J: readonly Poly[]): Poly[] {
   return parts.length ? parts.reduce((a, b) => intersection(a, b)) : [];
 }
 /** h ÷ g when g divides h exactly. */
-export function divide(h: Poly, g: Poly): Poly {
+function divide(h: Poly, g: Poly): Poly {
   const n = h.n;
   const lead = (p: Poly) => terms(p).reduce((m, t) => (cmp(t.e, m.e) > 0 ? t : m));
   const cmp = (a: readonly number[], b: readonly number[]) => {

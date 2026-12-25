@@ -7,7 +7,6 @@ export type Pt = readonly [number, number];
 
 const row = ([x, y]: Pt) => [x * x, x * y, y * y, x, y, 1];
 export const conicAt = (q: Conic, x: number, y: number) => q[0] * x * x + q[1] * x * y + q[2] * y * y + q[3] * x + q[4] * y + q[5];
-export const conicGradient = (q: Conic, x: number, y: number): [number, number] => [2 * q[0] * x + q[1] * y + q[3], q[1] * x + 2 * q[2] * y + q[4]];
 
 /** The conic through five points, or null when more than one passes through them (four on a line, or two together). */
 export function conicThrough(points: readonly Pt[]): Conic | null {
@@ -98,15 +97,10 @@ export function conicPath(q: Conic, view: View, steps = 360): [number, number][]
   points = [];
   return paths;
 }
-export const isSingularConic = (q: Conic) => {
-  const m = conicMatrix(q);
-  const size = Math.max(...m.flat().map(Math.abs));
-  return Math.abs(determinantOf(m)) < 1e-9 * size ** 3;
-};
 
 export type L3 = readonly [number, number, number];
 export const cross3 = (a: readonly number[], b: readonly number[]): L3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-export const dot3 = (a: readonly number[], b: readonly number[]) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const dot3 = (a: readonly number[], b: readonly number[]) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const unit3 = (v: L3): L3 => {
   const l = Math.hypot(...v) || 1;
   return [v[0] / l, v[1] / l, v[2] / l];

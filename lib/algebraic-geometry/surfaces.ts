@@ -13,7 +13,7 @@ export interface SurfacePreset {
 const G2 = 2.61803398875;
 const barth = `4(${G2}x^2-y^2)(${G2}y^2-z^2)(${G2}z^2-x^2) - 4.2360679775(x^2+y^2+z^2-1)^2`;
 /** Kummer's quartic with parameter m = μ². The four planes (1 ± z)² = 2x², 2y² multiply out without the root. */
-export function kummer(m: number): string {
+function kummer(m: number): string {
   const l = (3 * m - 1) / (3 - m);
   return `(x^2+y^2+z^2-${m})^2 - ${l.toFixed(12)}((1-z)^2-2x^2)((1+z)^2-2y^2)`.replace('- -', '+ ');
 }

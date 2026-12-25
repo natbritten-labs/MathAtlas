@@ -11,7 +11,7 @@ export interface SceneLine {
   ink: Vec3;
   thick?: number;
 }
-export interface SceneBall {
+interface SceneBall {
   at: Vec3;
   size: number;
   ink: Vec3;
@@ -35,7 +35,7 @@ export interface Camera {
   zoom: number;
 }
 const LENS = 0.42;
-export function cameraFrame({ yaw, pitch, zoom }: Camera, radius: number) {
+function cameraFrame({ yaw, pitch, zoom }: Camera, radius: number) {
   const [cy, sy, cp, sp] = [Math.cos(yaw), Math.sin(yaw), Math.cos(pitch), Math.sin(pitch)];
   const towards: Vec3 = [cp * cy, cp * sy, sp];
   const forward: Vec3 = [-towards[0], -towards[1], -towards[2]];
@@ -161,7 +161,7 @@ export function webglPainter(canvas: HTMLCanvasElement, first: SurfaceShape): Pa
 const asPoly = (s: SurfaceScene): Poly => make(3, s.shape.exponents.map((e, i) => ({ e, c: qfrom(s.coefficients[i] ?? 0) })));
 
 /** One colour, 0 to 255, for one ray. Exported for the tests. */
-export function traceColour(ray: ReturnType<typeof tracer>, scene: SurfaceScene, o: Vec3, d: Vec3, view: ReturnType<typeof cameraFrame>): Vec3 {
+function traceColour(ray: ReturnType<typeof tracer>, scene: SurfaceScene, o: Vec3, d: Vec3, view: ReturnType<typeof cameraFrame>): Vec3 {
   const inView = (n: Vec3): Vec3 => [dot(n, view.right), dot(n, view.up), -dot(n, view.forward)];
   let colour: Vec3 = [12, 11, 27];
   const veil = scene.veil ?? 0;

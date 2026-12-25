@@ -19,7 +19,7 @@ function tensor(f: Poly): Tensor {
   })));
 }
 /** S = (abc)(abd)(acd)(bcd) and T = (abc)(abd)(ace)(bcf)(def)², up to fixed factors. */
-export function invariants(f: Poly): { S: bigint; T: bigint } {
+function invariants(f: Poly): { S: bigint; T: bigint } {
   const A = tensor(f);
   // each letter's three slots are filled by the brackets it appears in
   let S = B0;

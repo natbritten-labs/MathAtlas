@@ -18,7 +18,7 @@ export interface Shot {
 }
 export type Item = { depth: number; paint: (ctx: CanvasRenderingContext2D) => void };
 
-export function shotFor(yaw: number, pitch: number, size: number, width: number, height: number, centre: P3 = [0, 0, 0]): Shot {
+function shotFor(yaw: number, pitch: number, size: number, width: number, height: number, centre: P3 = [0, 0, 0]): Shot {
   const [cy, sy, cp, sp] = [Math.cos(yaw), Math.sin(yaw), Math.cos(pitch), Math.sin(pitch)];
   const turn = ([x, y, z]: P3): [number, number, number] => {
     const [a, b] = [x * cy - y * sy, x * sy + y * cy];

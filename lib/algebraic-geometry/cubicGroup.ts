@@ -64,7 +64,7 @@ export function qAddPoints(a: Q, p: QPoint, r: QPoint): QPoint {
 }
 
 const mod = (v: number, p: number) => ((v % p) + p) % p;
-export function inverse(v: number, p: number): number {
+function inverse(v: number, p: number): number {
   let [a, b, x, y] = [mod(v, p), p, 1, 0];
   while (b) {
     const k = Math.floor(a / b);
