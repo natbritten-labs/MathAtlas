@@ -56,7 +56,7 @@ function explore(tracks: readonly string[], start: string, step: (state: string,
 }
 
 /** Moore's method: split states until those left together can never be told apart. */
-export function minimize(m: Machine): Machine {
+function minimize(m: Machine): Machine {
   const n = m.accept.length;
   const w = 1 << m.tracks.length;
   let group = Int32Array.from(m.accept);
@@ -142,7 +142,7 @@ function forget(m: Machine, x: string): Machine {
   }, (set) => set.split(',').some((s) => good[Number(s)]));
 }
 
-export interface Stage {
+interface Stage {
   formula: Formula;
   states: number;
 }

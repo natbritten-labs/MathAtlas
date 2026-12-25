@@ -15,7 +15,7 @@ export interface PhasePoint {
   /** Choices and dead ends of each instance that was settled. */
   effort: number[];
 }
-export interface PackAnswer {
+interface PackAnswer {
   status: 'running' | 'packed' | 'impossible' | 'gave-up';
   /** The number of the tile on each open cell. */
   board: Record<number, number> | null;
@@ -25,7 +25,7 @@ export interface PackAnswer {
 const lay = (placements: readonly number[][], model: readonly boolean[]): Record<number, number> => Object.fromEntries(placements.filter((_, i) => model[i]).flatMap((cells, k) => cells.map((c) => [c, k])));
 
 /** Work that may take more than a moment. Each job yields what it has so far, so it can run in a worker or in slices on the page. */
-export const JOBS = {
+const JOBS = {
   *prove(i: { hyps: Context; goal: Formula; classical: boolean }): Generator<ProofSearch> {
     yield prove(i.hyps, i.goal, { classical: i.classical });
   },

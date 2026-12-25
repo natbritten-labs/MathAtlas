@@ -29,7 +29,7 @@ export type Proof =
   | { r: 'have'; h: string; f: Formula; p: Proof; q: Proof };
 
 export type Context = readonly (readonly [name: string, f: Formula])[];
-export class BadProof extends Error {}
+class BadProof extends Error {}
 const bad = (why: string): never => {
   throw new BadProof(why);
 };

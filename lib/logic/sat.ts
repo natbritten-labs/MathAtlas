@@ -8,7 +8,6 @@
 export type Lit = number;
 export type Clause = readonly Lit[];
 export const lit = (variable: number, positive = true): Lit => 2 * variable + (positive ? 0 : 1);
-export const negate = (l: Lit): Lit => l ^ 1;
 
 export type SatStatus = 'running' | 'sat' | 'unsat' | 'gave-up';
 export type SolverEvent =
@@ -370,7 +369,7 @@ export class Solver {
   }
 }
 
-export const satisfies = (model: readonly boolean[], clauses: Iterable<ArrayLike<Lit>>): boolean => {
+const satisfies = (model: readonly boolean[], clauses: Iterable<ArrayLike<Lit>>): boolean => {
   for (const c of clauses) {
     let ok = false;
     for (let i = 0; i < c.length && !ok; i++) ok = model[c[i] >> 1] === !(c[i] & 1);

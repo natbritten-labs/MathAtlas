@@ -13,9 +13,9 @@ export type Lam =
   | { k: 'fst' | 'snd' | 'inl' | 'inr' | 'absurd'; a: Lam }
   | { k: 'case'; a: Lam; x: string; b: Lam; y: string; c: Lam }
   | { k: 'unit' };
-export const lam = (x: string, a: Lam): Lam => ({ k: 'lam', x, a });
-export const app = (a: Lam, b: Lam): Lam => ({ k: 'app', a, b });
-export const ref = (x: string): Lam => ({ k: 'var', x });
+const lam = (x: string, a: Lam): Lam => ({ k: 'lam', x, a });
+const app = (a: Lam, b: Lam): Lam => ({ k: 'app', a, b });
+const ref = (x: string): Lam => ({ k: 'var', x });
 
 export type ParsedLam = { ok: true; term: Lam } | { ok: false; error: string };
 class Problem extends Error {}
@@ -126,7 +126,7 @@ export function showLam(t: Lam, level = 0): string {
   }
 }
 
-export function freeIn(t: Lam, out = new Set<string>(), bound: readonly string[] = []): Set<string> {
+function freeIn(t: Lam, out = new Set<string>(), bound: readonly string[] = []): Set<string> {
   if (t.k === 'var') {
     if (!bound.includes(t.x)) out.add(t.x);
   } else if (t.k === 'lam') freeIn(t.a, out, [...bound, t.x]);
@@ -259,7 +259,7 @@ export function isInstanceOf(f: Formula, general: Formula): boolean {
 
 /* ------------------------------------------------------------ running */
 
-export function substLam(t: Lam, x: string, by: Lam): Lam {
+function substLam(t: Lam, x: string, by: Lam): Lam {
   const danger = freeIn(by);
   const under = (y: string, body: Lam): [string, Lam] => {
     if (y === x) return [y, body];

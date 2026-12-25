@@ -1,7 +1,7 @@
 /** Reduced ordered binary decision diagrams (Bryant, 1986): one diagram for each truth function and order of its letters. */
 import { type Formula, isBinary, walk } from './formula';
 
-export interface BddNode {
+interface BddNode {
   id: number;
   /** Position of its letter in the order; the two ends sit below every letter. */
   level: number;

@@ -35,7 +35,7 @@ export function symbols(text: string): string[] {
   return out;
 }
 const joinCodes = (cs: readonly number[]): bigint => BigInt(cs.join('') || '0');
-export const encodeText = (text: string): bigint => joinCodes(symbols(text).map((s) => CODE.get(s)!));
+const encodeText = (text: string): bigint => joinCodes(symbols(text).map((s) => CODE.get(s)!));
 export const encode = (f: Formula): bigint => encodeText(strict(f));
 
 /** The symbols of a code, with null for a pair of digits that stands for nothing. */
@@ -94,7 +94,7 @@ export const nthPrime = (i: number): number => PRIMES[i];
 
 /* ------------------------------------------------------------ self-reference */
 
-export const numeral = (n: bigint | number): Term => fn(String(n));
+const numeral = (n: bigint | number): Term => fn(String(n));
 /** D: from the code of a formula about x, the code of that formula with its own code put in for x. Works on codes alone. */
 export function diagonal(n: bigint): bigint | null {
   const syms = decodeSymbols(n);
@@ -158,7 +158,7 @@ export function selfReference(property: Formula): SelfReference {
 
 /* ------------------------------------------------------------ evaluating sentences about numbers */
 
-export function modPow(b: bigint, e: bigint, m: bigint): bigint {
+function modPow(b: bigint, e: bigint, m: bigint): bigint {
   let out = BigInt(1);
   let x = b % m;
   for (let k = e; k > BigInt(0); k >>= BigInt(1)) {
@@ -188,7 +188,7 @@ export function probablyPrime(n: bigint): boolean {
     return false;
   });
 }
-export function termNumber(t: Term): bigint | null {
+function termNumber(t: Term): bigint | null {
   if (t.t === 'var') return null;
   if (!t.args.length) return /^\d+$/.test(t.name) ? BigInt(t.name) : null;
   const as = t.args.map(termNumber);
@@ -285,7 +285,7 @@ function isEquality(g: Formula): boolean {
   const [r, s] = [eqn(g.b.a), eqn(g.b.b)];
   return !!r && !!s && st(r[0], p[1]) && st(s[0], p[0]) && st(s[1], r[1]);
 }
-export type LineVerdict = { text: string; ok: true; why: string; from: number[] } | { text: string; ok: false; why: string };
+type LineVerdict = { text: string; ok: true; why: string; from: number[] } | { text: string; ok: false; why: string };
 export interface ProofVerdict {
   lines: LineVerdict[];
   ok: boolean;
@@ -374,7 +374,7 @@ export interface Race {
   proof: number | null;
   refutation: number | null;
 }
-export interface RaceStep {
+interface RaceStep {
   text: string;
   tone: 'fact' | 'inside' | 'clash';
 }

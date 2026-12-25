@@ -353,10 +353,6 @@ export function size(f: Formula): number {
   return n;
 }
 
-export function depth(f: Formula): number {
-  return 1 + Math.max('a' in f ? depth(f.a) : 0, 'b' in f ? depth(f.b) : 0);
-}
-
 /** Propositional letters in the order they first appear in the alphabet. */
 export function letters(...fs: readonly Formula[]): string[] {
   const out = new Set<string>();

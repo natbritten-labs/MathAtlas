@@ -11,7 +11,7 @@ export interface World {
 }
 export type Env = Readonly<Record<string, number>>;
 
-export function termValue(t: Term, w: World, env: Env): number {
+function termValue(t: Term, w: World, env: Env): number {
   if (t.t === 'var') {
     const x = env[t.name];
     if (x === undefined) throw new Error(`${t.name} does not stand for anything yet`);
@@ -46,7 +46,7 @@ export function truth(f: Formula, w: World, env: Env = {}): boolean {
 
 /* ------------------------------------------------------------ the search for a model */
 
-export interface Table {
+interface Table {
   arity: number;
   /** One entry for each list of arguments, the first argument counting most. */
   cells: number[];

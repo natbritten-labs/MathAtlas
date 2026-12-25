@@ -12,7 +12,7 @@ const SIZE = ['', 'small', 'medium', 'large'];
 export const thingName = (t: Thing, i: number) => t.name ?? String(i + 1);
 export const thingText = (t: Thing, i: number) => `${SIZE[t.size]} ${t.body} ${thingName(t, i)}`;
 
-export function Body({ t, r }: { t: Thing; r: number }) {
+function Body({ t, r }: { t: Thing; r: number }) {
   if (t.body === 'sun')
     return (
       <g>

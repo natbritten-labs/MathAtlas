@@ -223,7 +223,7 @@ export function mapParts(p: Proof, f: (q: Proof) => Proof): Proof {
   return out;
 }
 /** Put a proof in place of a hypothesis. Names of hypotheses are never reused by the search, so nothing is captured. */
-export const plug = (p: Proof, h: string, by: Proof): Proof => (p.r === 'hyp' ? (p.h === h ? by : p) : mapParts(p, (q) => plug(q, h, by)));
+const plug = (p: Proof, h: string, by: Proof): Proof => (p.r === 'hyp' ? (p.h === h ? by : p) : mapParts(p, (q) => plug(q, h, by)));
 
 /** Drop named steps that are used at most once or are too short to be worth a name, and skip unused ones. */
 function tidy(p: Proof): Proof {

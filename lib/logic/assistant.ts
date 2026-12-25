@@ -50,7 +50,7 @@ export function holes(p: Proof, ctx: Context, goal: Formula): Hole[] {
   }
 }
 export const fill = (p: Proof, id: number, by: Proof): Proof => (p.r === 'hole' ? (p.id === id ? by : p) : mapParts(p, (q) => fill(q, id, by)));
-export const nextId = (p: Proof): number => Math.max(p.r === 'hole' ? p.id + 1 : 0, ...parts(p).map(nextId));
+const nextId = (p: Proof): number => Math.max(p.r === 'hole' ? p.id + 1 : 0, ...parts(p).map(nextId));
 
 /* ------------------------------------------------------------ matching a general fact to a particular case */
 

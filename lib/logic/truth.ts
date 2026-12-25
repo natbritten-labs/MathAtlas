@@ -1,5 +1,5 @@
 /** Truth tables, functions of a few switches as bit masks, and what a set of connectives can and cannot build. */
-import { type Formula, atom, isBinary, letters, not, show } from './formula';
+import { type Formula, atom, isBinary, letters, not } from './formula';
 
 export type Row = Readonly<Record<string, boolean>>;
 
@@ -110,7 +110,7 @@ export function reachable(ids: readonly string[]): Map<number, Built> {
 }
 
 /** Emil Post's five traps (1921, 1941): a set of connectives builds everything unless all of it falls into one of them. */
-export const TRAPS: readonly { id: string; name: string; why: string; holds: (table: (bits: number) => number, arity: number) => boolean }[] = [
+const TRAPS: readonly { id: string; name: string; why: string; holds: (table: (bits: number) => number, arity: number) => boolean }[] = [
   { id: 'true', name: 'keeps true', why: 'all inputs true always gives true, so “not p” is out of reach', holds: (f, n) => f((1 << n) - 1) === 1 },
   { id: 'false', name: 'keeps false', why: 'all inputs false always gives false, so “not p” is out of reach', holds: (f) => f(0) === 0 },
   { id: 'monotone', name: 'never reverses', why: 'making an input true never makes the result false, so “not p” is out of reach', holds: (f, n) => range(1 << n).every((a) => range(1 << n).every((b) => (a & b) !== a || f(a) <= f(b))) },
@@ -139,4 +139,3 @@ export function smallFormulas(names: readonly string[], max: number): Formula[] 
   }
   return by.flat();
 }
-export const showAll = (fs: readonly Formula[]): string => fs.map(show).join(', ');

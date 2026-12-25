@@ -21,7 +21,7 @@ const bits = (w: number): number => {
   return n;
 };
 
-export function holds(c: Claim, w: World, people: number): boolean {
+function holds(c: Claim, w: World, people: number): boolean {
   switch (c.k) {
     case 'is': return honest(w, c.who) === c.honest;
     case 'same': return honest(w, c.a) === honest(w, c.b);

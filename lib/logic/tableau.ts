@@ -1,7 +1,7 @@
 /** Truth trees (Beth 1955, Hintikka 1955, Smullyan 1968): suppose the claim fails and take the supposition apart until every branch breaks. */
-import { type Formula, type Term, allNames, and, fn, freshName, imp, isBinary, isQuantified, key, not, showTerm, subst } from './formula';
+import { type Formula, type Term, allNames, fn, freshName, isQuantified, key, not, showTerm, subst } from './formula';
 
-export interface TreeNode {
+interface TreeNode {
   id: number;
   parent: number;
   f: Formula;
@@ -205,5 +205,3 @@ export function refutationDepth(fs: readonly Formula[], memo = new Map<string, n
   memo.set(id, best);
   return best;
 }
-export const argumentFormula = (premises: readonly Formula[], conclusion: Formula): Formula => (premises.length ? imp(premises.reduce(and), conclusion) : conclusion);
-export const isLiteral = (f: Formula): boolean => f.k === 'atom' || (f.k === 'not' && f.a.k === 'atom') || !(isBinary(f) || isQuantified(f) || f.k === 'not');

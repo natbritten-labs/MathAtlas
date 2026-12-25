@@ -5,7 +5,7 @@ import { parse, pieces, show, type Formula, type Language, type Path } from '@/l
 import { INK, truthInk } from './palette';
 
 export { Board, Caption, Key, Panels, plural } from '@/components/Codes/shared/Kit';
-export { PixelSvg, useLoop, useWidth, useInView } from '@/components/CollatzConjecture/shared/chart';
+export { PixelSvg, useLoop, useWidth } from '@/components/CollatzConjecture/shared/chart';
 
 /** Text typed by the reader, with the last formula that could be read and the reason the present text cannot be, if it cannot. */
 export function useFormula(initial: string, language: Language, refuse?: (f: Formula) => string | null) {
@@ -138,6 +138,5 @@ export const pressable = (label: string, go: () => void) => ({
 });
 
 export const reduced = (): boolean => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-export const colored = (c: string) => ({ color: c, borderColor: c });
 export const listed = (xs: readonly string[], join = 'and'): string => (xs.length < 2 ? (xs[0] ?? '') : `${xs.slice(0, -1).join(', ')} ${join} ${xs[xs.length - 1]}`);
 export { INK };

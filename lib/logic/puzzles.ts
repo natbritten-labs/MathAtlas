@@ -6,7 +6,7 @@ import { mulberry32 } from './random';
 
 /** 81 numbers, 0 for an empty cell. */
 export type Grid = readonly number[];
-export const sudokuLit = (cell: number, digit: number): Lit => 2 * (9 * cell + digit - 1);
+const sudokuLit = (cell: number, digit: number): Lit => 2 * (9 * cell + digit - 1);
 /** The rules alone: 729 switches. */
 export const SUDOKU_RULES: readonly Clause[] = (() => {
   const out: Lit[][] = [];
@@ -132,7 +132,7 @@ export function sample3Sat(n: number, ratio: number, seed: number): Sample | nul
 /* ------------------------------------------------------------ two circuits */
 
 export type GateKind = 'and' | 'or' | 'xor' | 'nand' | 'nor' | 'xnor';
-export interface Gate {
+interface Gate {
   kind: GateKind;
   a: number;
   b: number;
@@ -235,14 +235,14 @@ export type Op =
   /** Wait while the other's flag is up; with `turn`, only while it is also the other's turn. */
   | { op: 'wait'; turn: boolean }
   | { op: 'enter' };
-export interface RoomState {
+interface RoomState {
   at: readonly [number, number];
   flag: readonly [boolean, boolean];
   turn: 0 | 1;
 }
 const roomKey = (s: RoomState) => `${s.at.join()}|${s.flag.map(Number).join('')}|${s.turn}`;
 /** What happens if this program takes one step; null while it has to wait. */
-export function stepRoom(prog: readonly Op[], s: RoomState, who: 0 | 1): RoomState | null {
+function stepRoom(prog: readonly Op[], s: RoomState, who: 0 | 1): RoomState | null {
   const o = prog[s.at[who]];
   const them = (1 - who) as 0 | 1;
   if (o.op === 'wait' && s.flag[them] && (!o.turn || s.turn === them)) return null;

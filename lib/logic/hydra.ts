@@ -4,11 +4,11 @@
 export type Hydra = readonly Hydra[];
 export type Spot = readonly number[];
 
-export const HEAD: Hydra = [];
+const HEAD: Hydra = [];
 export const heads = (h: Hydra): number => (h.length ? h.reduce((n, c) => n + heads(c), 0) : 1);
 export const nodes = (h: Hydra): number => 1 + h.reduce((n, c) => n + nodes(c), 0);
 export const height = (h: Hydra): number => (h.length ? 1 + Math.max(...h.map(height)) : 0);
-export const at = (h: Hydra, s: Spot): Hydra => s.reduce((x, i) => x[i], h);
+const at = (h: Hydra, s: Spot): Hydra => s.reduce((x, i) => x[i], h);
 /** Every head as a path from the root. The bare root is not a head. */
 export function headSpots(h: Hydra, path: Spot = []): Spot[] {
   if (!h.length) return path.length ? [path] : [];

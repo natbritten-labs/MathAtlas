@@ -6,7 +6,7 @@ export interface Literal {
   p: string;
   args: Term[];
 }
-export interface Step {
+interface Step {
   id: number;
   lits: Literal[];
   /** Two parents, one for merging repeated parts, none for a given clause. */
@@ -14,7 +14,7 @@ export interface Step {
   /** Index of the given sentence it came from. */
   source: number;
 }
-export const literalText = (l: Literal): string => `${l.yes ? '' : '¬'}${l.p === '=' ? `${showTerm(l.args[0])} = ${showTerm(l.args[1])}` : l.args.length ? `${l.p}(${l.args.map((a) => showTerm(a)).join(', ')})` : l.p}`;
+const literalText = (l: Literal): string => `${l.yes ? '' : '¬'}${l.p === '=' ? `${showTerm(l.args[0])} = ${showTerm(l.args[1])}` : l.args.length ? `${l.p}(${l.args.map((a) => showTerm(a)).join(', ')})` : l.p}`;
 export const stepText = (s: { lits: readonly Literal[] }): string => (s.lits.length ? s.lits.map(literalText).join(' ∨ ') : '⊥');
 
 /** Clauses with the same satisfiability: “there is” becomes a named thing that may depend on earlier choices (Skolem, 1920). */

@@ -1,15 +1,15 @@
 /** Negation, conjunctive and disjunctive normal forms, one law at a time or all at once, and Tseitin's short cut. */
 import { type Formula, type Path, BOT, TOP, and, atom, imp, isBinary, not, or, replaceAt, show, walk } from './formula';
-import type { Clause, Lit } from './sat';
+import type { Lit } from './sat';
 
 export type Goal = 'cnf' | 'dnf';
-export interface Law {
+interface Law {
   id: string;
   name: string;
   to: Formula;
 }
 /** The rewriting laws that apply at the top of this formula, on the way to the chosen form. */
-export function lawsAt(f: Formula, goal: Goal): Law[] {
+function lawsAt(f: Formula, goal: Goal): Law[] {
   const out: Law[] = [];
   const add = (id: string, name: string, to: Formula) => out.push({ id, name, to });
   if (f.k === 'iff') {
@@ -164,7 +164,6 @@ export function tseitin(f: Formula): Tseitin {
   return { clauses, names: names.map((n) => n.replace('\u0000', '')), helpers };
 }
 export const litText = (l: Lit, names: readonly string[]): string => `${l & 1 ? '¬' : ''}${names[l >> 1] ?? `x${(l >> 1) + 1}`}`;
-export const clauseText = (c: Clause, names: readonly string[]): string => (c.length ? c.map((l) => litText(l, names)).join(' ∨ ') : '⊥');
 
 /* ------------------------------------------------------------ the smallest sum of blocks */
 

@@ -86,7 +86,7 @@ export function next(b: Book): Next {
   }
   return { kind: 'stuck' };
 }
-export const write = (b: Book, f: Formula, how: Book['settled'][number]['how']): Book => ({ ...b, settled: [...b.settled, { f, how }] });
+const write = (b: Book, f: Formula, how: Book['settled'][number]['how']): Book => ({ ...b, settled: [...b.settled, { f, how }] });
 /** Take the step that `next` proposes, with the reader’s answer if it is an open question. */
 export function answer(b: Book, n: Next, yes: boolean): Book {
   if (n.kind === 'ask') return write(b, (n.yes && n.no ? yes : n.yes) ? n.atom : not(n.atom), n.yes && n.no ? 'chosen' : 'forced');
