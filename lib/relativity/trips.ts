@@ -104,3 +104,12 @@ export function launchChain(w: number, n: number): { einstein: number[]; galileo
   }
   return { einstein, galileo: einstein.map((_, k) => (k + 1) * w) };
 }
+
+/**
+ * Flashes sent both ways round a closed universe of circumference L by someone coasting at β:
+ * when each comes back, by the traveller's own clock. Only for β = 0 do they return together.
+ */
+export function flashesRound(L: number, beta: number): { ahead: number; behind: number } {
+  const g = gamma(beta);
+  return { ahead: L / (1 - beta) / g, behind: L / (1 + beta) / g };
+}

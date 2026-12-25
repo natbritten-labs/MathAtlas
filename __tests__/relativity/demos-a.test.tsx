@@ -8,6 +8,10 @@ import { LengthContractionDemo } from '@/components/Relativity/Frames/LengthCont
 import { WorldlineComposer } from '@/components/Relativity/Diagrams/WorldlineComposer';
 import { LightConeExplorer } from '@/components/Relativity/Diagrams/LightConeExplorer';
 import { PenroseDiagramFlat } from '@/components/Relativity/Diagrams/PenroseDiagramFlat';
+import { TwinParadoxSimulator } from '@/components/Relativity/Twins/TwinParadoxSimulator';
+import { LongestTimeDemo } from '@/components/Relativity/Twins/LongestTimeDemo';
+import { RocketTripDemo } from '@/components/Relativity/Twins/RocketTripDemo';
+import { SmallUniverseDemo } from '@/components/Relativity/Twins/SmallUniverseDemo';
 import { testDemos } from '../quantum-mechanics/demoHarness';
 
 testDemos('Relativity demos: space and time', {
@@ -21,4 +25,8 @@ testDemos('Relativity demos: space and time', {
   WorldlineComposer,
   LightConeExplorer,
   PenroseDiagramFlat,
+  TwinParadoxSimulator,
+  LongestTimeDemo,
+  RocketTripDemo,
+  SmallUniverseDemo,
 });

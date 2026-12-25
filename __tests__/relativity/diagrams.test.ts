@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ageBetween, extend, foreverAccelerating, meetings, relation, squeeze, timeFor, unsqueeze } from '@/lib/relativity/diagrams';
+import { flashesRound, roundTheWorld } from '@/lib/relativity/trips';
 import { boost, gamma, measuredIn } from '@/lib/relativity/minkowski';
 
 const home = [{ x: 0, t: 0 }, { x: 0, t: 10 }];
@@ -46,5 +47,16 @@ describe('diagrams', () => {
   });
   it('extends drawn lives without outrunning light', () => {
     for (const l of [extend(away), foreverAccelerating(0.8)]) for (let i = 1; i < l.length; i++) expect(Math.abs(l[i].x - l[i - 1].x)).toBeLessThan(l[i].t - l[i - 1].t);
+  });
+});
+
+describe('a closed universe', () => {
+  it('sends flashes round and back at the times the diagram shows', () => {
+    const f = flashesRound(4, 0.6);
+    // The traveller at x = 0.6 t meets the forward flash when it has gained a whole lap: t(1 − 0.6) = 4.
+    expect(f.ahead).toBeCloseTo((4 / 0.4) * 0.8, 12);
+    expect(f.behind).toBeCloseTo((4 / 1.6) * 0.8, 12);
+    expect(flashesRound(4, 0)).toEqual({ ahead: 4, behind: 4 });
+    expect(roundTheWorld(4, 0.6).traveller).toBeCloseTo((4 / 0.6) * 0.8, 12);
   });
 });
