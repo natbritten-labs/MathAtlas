@@ -131,6 +131,8 @@ export interface Transform {
   size: number;
 }
 export const SEVENTEEN: Transform = { prime: 257, root: 249, size: 16 };
+/** Sixteen points modulo 65,537, roomy enough for the digit sums of two 8-digit numbers. */
+export const CLOCK: Transform = { prime: 65537, root: 64, size: 16 };
 
 export const powMod = (b: number, e: number, m: number): number => {
   let r = 1;
