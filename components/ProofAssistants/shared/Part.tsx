@@ -37,9 +37,12 @@ export function Drawer({ title, children }: { title: string; children: React.Rea
 
 export function Fact({ kind, name, children }: { kind?: string; name?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <Theorem accent="violet" kind={kind} name={name}>
-      {children}
-    </Theorem>
+    // Slanted symbols such as ∀ lean over the space before them.
+    <div className="[&_code]:not-italic">
+      <Theorem accent="violet" kind={kind} name={name}>
+        {children}
+      </Theorem>
+    </div>
   );
 }
 
