@@ -212,3 +212,28 @@ export function residualPower(d: Detector, t: Float64Array, from: number, to: nu
   }
   return { data: a / (to - from), residual: b / (to - from) };
 }
+
+/** Second time derivatives of the quadrupole Σ m x_i x_j of a set of bodies: [xx, xy, yy]. */
+export type Shake = readonly [number, number, number];
+export function quadrupole(bodies: readonly Body[]): Shake {
+  let [a, b, c] = [0, 0, 0];
+  for (const q of bodies) {
+    a += q.m * q.x * q.x;
+    b += q.m * q.x * q.y;
+    c += q.m * q.y * q.y;
+  }
+  return [a, b, c];
+}
+/** Wave sent in direction φ within the plane, from the second derivatives: the part across the line of sight that lies in the plane, less the part at right angles to the plane. */
+export const waveTowards = ([xx, xy, yy]: Shake, phi: number) => {
+  const c = Math.cos(phi);
+  const s = Math.sin(phi);
+  return (yy * c * c - 2 * xy * s * c + xx * s * s) / 2;
+};
+
+/** Smallest strain that light of `watts` in the arms can show in one sample of `seconds`: counting photons, for arms of 4 km and light of 1064 nm. */
+export const photonNoise = (watts: number, seconds: number) => 1064e-9 / (4 * Math.PI * 4000 * Math.sqrt((watts * seconds) / 1.867e-19));
+/** Difference in arrival time (seconds) at two detectors a distance `apart` (metres), for a source at angle `a` from the line through them. */
+export const arrivalGap = (apart: number, a: number) => (apart * Math.cos(a)) / 299_792_458;
+/** Distance between the LIGO detectors at Hanford and Livingston through the Earth. */
+export const HANFORD_LIVINGSTON = 3.002e6;

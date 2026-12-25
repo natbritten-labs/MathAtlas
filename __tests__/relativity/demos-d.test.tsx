@@ -9,6 +9,10 @@ import { GyroscopeDemo } from '@/components/Relativity/Tests/GyroscopeDemo';
 import { StressEnergyVisualizer } from '@/components/Relativity/Matter/StressEnergyVisualizer';
 import { MetricInMatterOutDemo } from '@/components/Relativity/Matter/MetricInMatterOutDemo';
 import { GravTimeDilationMap } from '@/components/Relativity/Matter/GravTimeDilationMap';
+import { GravWaveVisualizer } from '@/components/Relativity/GravitationalWaves/GravWaveVisualizer';
+import { PolarizationModes } from '@/components/Relativity/GravitationalWaves/PolarizationModes';
+import { LIGODetectorSim } from '@/components/Relativity/GravitationalWaves/LIGODetectorSim';
+import { InspiralChirpSignal } from '@/components/Relativity/GravitationalWaves/InspiralChirpSignal';
 import { testDemos } from '../quantum-mechanics/demoHarness';
 
 testDemos('Relativity demos: lenses, tests, waves and the universe', {
@@ -23,4 +27,8 @@ testDemos('Relativity demos: lenses, tests, waves and the universe', {
   StressEnergyVisualizer,
   MetricInMatterOutDemo,
   GravTimeDilationMap,
+  GravWaveVisualizer,
+  PolarizationModes,
+  LIGODetectorSim,
+  InspiralChirpSignal,
 });

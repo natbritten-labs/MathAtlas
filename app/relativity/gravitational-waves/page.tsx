@@ -1,146 +1,104 @@
-'use client';
-
-import dynamic from 'next/dynamic';
-import { RelativityPageLayout } from '@/components/Relativity/RelativityPageLayout';
+import React from 'react';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { PageHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
-const GravWaveVisualizer = dynamic(() => import('@/components/Relativity/GravitationalWaves/GravWaveVisualizer').then(m => m.GravWaveVisualizer), { ssr: false });
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Formula, TheoremProof } from '@/components/ProofTechniques/shared/Proof';
+import { RelativityPageLayout } from '@/components/Relativity/RelativityPageLayout';
+import { DemoSection, LINK, Prose } from '@/components/Relativity/shared/DemoSection';
+import { GravWaveVisualizer } from '@/components/Relativity/GravitationalWaves/GravWaveVisualizer';
 import { PolarizationModes } from '@/components/Relativity/GravitationalWaves/PolarizationModes';
 import { LIGODetectorSim } from '@/components/Relativity/GravitationalWaves/LIGODetectorSim';
 import { InspiralChirpSignal } from '@/components/Relativity/GravitationalWaves/InspiralChirpSignal';
 
+export const metadata: Metadata = {
+  title: 'Gravitational Waves | Relativity | MathAtlas',
+  description:
+    'Shake masses and send out waves, stretch a ring of floating bodies, point the sky at LIGO, and dig two merging black holes out of the real data of 14 January 2025.',
+};
+
 export default function GravitationalWavesPage() {
   return (
     <RelativityPageLayout slug="gravitational-waves">
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Ripples in Spacetime
-        </h2>
-        <p className="text-foreground/80">
-          Accelerating masses send ripples through spacetime itself. In 2015 LIGO caught one
-          from two black holes merging 1.3 billion light-years away.
+      <PageHeader title="Gravitational Waves" theme="amber">
+        <p>
+          If the Sun vanished, the Earth would go on circling the empty place for eight minutes. News in gravity travels at the speed of light, as a wave in the shape of space. Einstein predicted such waves in 1916, doubted them for years, and never expected anyone to
+          detect one.
         </p>
-      </section>
+      </PageHeader>
 
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Binary Inspiral & Merger
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Watch two objects spiral in, merge, and ring down while ripples spread across the
-          mesh: blue is compression, amber is stretching. Change the mass ratio and playback
-          speed.
-        </p>
-        <GravWaveVisualizer />
-        <DeepDive title="Ripples in Spacetime" accentColor="amber">
+      <DemoSection title="Shake Something Heavy" try="Watch the orbiting pair, then take hold of the masses and shake them. The round star is a surprise." demo={<GravWaveVisualizer />} minHeight={950}>
+        <TheoremProof
+          kind="Theorem"
+          name="A breathing ball sends no waves"
+          accent="amber"
+          statement={<>The gravitational field outside a round body does not change while the body stays round, however violently it swells or shrinks.</>}
+        >
           <p>
-            Einstein predicted in 1916 that accelerating masses create ripples in
-            the fabric of spacetime — <strong>gravitational waves</strong>. These
-            waves travel at the speed of light, stretching and squeezing space as
-            they pass. In 2015, LIGO made the first direct detection: the merger
-            of two black holes 1.3 billion light-years away, opening an entirely
-            new window on the universe.
+            George Birkhoff proved in 1923 that the empty space outside any round distribution of matter has Schwarzschild’s metric, whose only free number is the mass M. The mass is conserved. So the metric outside is the same at every moment, and no wave can be passing.
+          </p>
+          <p>
+            The next simplest motion does not work either. A body swinging to and fro as a whole must push something else the other way, since momentum is conserved. What is left is a change of shape: the <em>quadrupole</em>, the sum of mass times distance squared in each
+            direction. Its second derivative in time is the wave.
+          </p>
+        </TheoremProof>
+        <Prose>
+          For two bodies of masses m₁ and m₂ a distance a apart, the wave at distance r has a strength of about 4G²m₁m₂/c⁴ar. The two factors of G make it tiny. The Earth’s orbit round the Sun gives off 200 watts in gravitational waves, as much as a few light bulbs.
+        </Prose>
+      </DemoSection>
+
+      <DemoSection title="What a Wave Does" try="Turn the L until it hears nothing. Then switch to the wave from above an orbit." demo={<PolarizationModes />} minHeight={950}>
+        <Formula>
+          ΔL / L = ½ (h<sub>+</sub> cos 2φ + h<sub>×</sub> sin 2φ)
+        </Formula>
+        <Prose>
+          The masses in the ring feel no force. Each of them floats freely the whole time, and the distances between them change. A wave carries two independent patterns, plus and cross, turned by 45° against each other. The strongest waves ever received changed lengths by one part in
+          10<sup>21</sup>, which is the width of a hair compared with the distance to the nearest star.
+        </Prose>
+      </DemoSection>
+
+      <DemoSection title="Listening With Light" try="Drag the source around the sky and find the blind spots. Then turn up the light until the wave stands out of the noise." demo={<LIGODetectorSim />} minHeight={1150}>
+        <Prose>
+          The two LIGO detectors, in Washington State and Louisiana, compare arms four kilometres long. Laser light is split, sent down both arms and brought together so that it cancels. If one arm grows, a little light appears at the output. Mirrors send the light back and
+          forth some 300 times, and other mirrors recycle it, so that the few dozen watts of the laser build up to hundreds of kilowatts.
+        </Prose>
+        <DeepDive title="If space stretches, does the light not stretch too?" accentColor="amber">
+          <p>
+            It does. But the detector does not use light as a ruler. It uses it as a clock. When an arm becomes longer, a crest of light needs longer to come back, and it arrives out of step with the crest from the other arm. Fresh light enters all the time, much faster than the wave
+            changes, so what stretching does to light already inside hardly matters.
           </p>
         </DeepDive>
-        <DeepDive title="Binary Inspiral & Merger" accentColor="amber">
-          <p>
-            Two compact objects — neutron stars or black holes — spiral toward each
-            other, radiating energy as gravitational waves. As they lose energy, the
-            orbit tightens: the frequency and amplitude increase in a distinctive
-            <strong> chirp</strong>. The spiral accelerates until the objects merge
-            in a cataclysmic event, followed by a ringdown as the merged remnant
-            settles.
-          </p>
-          <p>
-            <strong>Try it:</strong> Watch two objects spiral inward while ripples
-            propagate through the spacetime mesh. The color encodes strain —
-            blue for compression, amber for stretching. Adjust the mass ratio and
-            playback speed to explore different scenarios.
-          </p>
-        </DeepDive>
-      </section>
+      </DemoSection>
 
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Polarization: Plus & Cross
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Switch between the plus and cross modes and watch a ring of test particles stretch one
-          way while squeezing the other. Adjust the amplitude and frequency.
-        </p>
-        <PolarizationModes />
-        <DeepDive title="Polarization: Plus & Cross" accentColor="amber">
-          <p>
-            Gravitational waves have two polarization modes. The <strong>plus
-            mode</strong> (h+) stretches space along one axis while compressing
-            the other. The <strong>cross mode</strong> (h&times;) does the same
-            but rotated 45°. Together, they describe any gravitational wave.
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="Two Black Holes in Real Data" try="The red line is a real recording. Change the masses until your chirp fits and only noise is left over." demo={<InspiralChirpSignal />} minHeight={1150}>
+        <Formula>
+          f′ = (96/5) π<sup>8/3</sup> (GM/c³)<sup>5/3</sup> f<sup>11/3</sup>, with M = (m₁m₂)<sup>3/5</sup>/(m₁ + m₂)<sup>1/5</sup>
+        </Formula>
+        <Prose>
+          As two black holes lose energy to waves they circle faster, so the pitch rises, ever more quickly. The rate gives this particular combination of the masses, the <em>chirp mass</em>, almost at a glance. This is how the first detection, on 14 September 2015, was
+          read: 36 and 29 Suns, of which three were turned into waves in a fifth of a second.
+        </Prose>
+        <Prose>
+          The signal here, GW250114, is the clearest in the catalogue released in May 2026, which lists 390 candidates. It is loud enough to hear the merged hole ring like a struck bell. The tones agree with those of a black hole described by mass and spin alone, and the
+          surface of the final hole is larger than the two original ones together, as Stephen Hawking said in 1971 it must be (LIGO, Virgo and KAGRA collaborations, Physical Review Letters 135, 111403, 2025).
+        </Prose>
+      </DemoSection>
 
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          LIGO: Detecting the Undetectable
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Turn the gravitational wave on and watch one arm stretch while the other shrinks,
-          shifting the interference pattern at the detector.
-        </p>
-        <LIGODetectorSim />
-        <DeepDive title="LIGO: Detecting the Undetectable" accentColor="amber">
-          <p>
-            LIGO uses laser interferometry to detect length changes of 10⁻¹⁸ meters —
-            one-thousandth the diameter of a proton. Two 4 km arms form an L shape.
-            A gravitational wave stretches one arm while compressing the other,
-            creating an interference pattern in the laser light.
-          </p>
-        </DeepDive>
-      </section>
-
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          The Chirp Signal
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Set the two masses and press Play Chirp to hear the signal sped up to an audible tone.
-          Notice how the masses change how fast the pitch sweeps upward before it cuts off at
-          merger.
-        </p>
-        <InspiralChirpSignal />
-        <DeepDive title="The Chirp Signal" accentColor="amber">
-          <p>
-            The gravitational waveform from a binary inspiral encodes the masses
-            and distance of the system. The <strong>chirp mass</strong> determines
-            how the frequency sweeps upward. Listen to the chirp — when sped up
-            to audible frequencies, it sounds like a rising tone that ends abruptly
-            at merger.
-          </p>
-        </DeepDive>
-      </section>
-
-      <section className="bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>
-            <strong>Gravitational waves</strong> — Ripples in spacetime produced
-            by accelerating masses, traveling at c
-          </li>
-          <li>
-            <strong>Binary inspiral</strong> — Two orbiting compact objects radiate
-            energy, spiraling inward with increasing frequency
-          </li>
-          <li>
-            <strong>Two polarizations</strong> — Plus and cross modes stretch and
-            squeeze space in perpendicular patterns
-          </li>
-          <li>
-            <strong>LIGO</strong> — Detects spacetime distortions of 10⁻¹⁸ m
-            using laser interferometry
-          </li>
+      <SummaryCard title="Key Takeaways" theme="amber">
+        <ul className="space-y-2 text-sm">
+          <li>Gravitational waves come from masses changing their shape or arrangement. Round pulsations send none.</li>
+          <li>They stretch one direction across their path while squeezing the other, by at most one part in 10<sup>21</sup> or so on Earth.</li>
+          <li>From the rising pitch of a merger you can read the masses of two black holes.</li>
         </ul>
-      </section>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also: <ModuleLink href="/black-holes">Black Holes</ModuleLink> for what collides, <ModuleLink href="/waves-and-optics">Waves and Optics</ModuleLink> for interference, and{' '}
+          <Link href="/relativity/speed-of-light" className={LINK}>
+            The Speed of Light
+          </Link>{' '}
+          for Michelson’s own interferometer.
+        </p>
+      </SummaryCard>
     </RelativityPageLayout>
   );
 }
