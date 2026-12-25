@@ -10,7 +10,6 @@
  * Phys. Rep. 754, 1, 2018) find 0.0045 more helium than lowest-order rates give, and that is added.
  */
 export const NUCLEI = ['n', 'p', 'd', 't', 'he3', 'he4', 'li7', 'be7'] as const;
-export type Nucleus = (typeof NUCLEI)[number];
 export const MASS_NUMBER = [1, 1, 2, 3, 3, 4, 7, 7] as const;
 
 export interface NuclearInputs {
@@ -23,8 +22,6 @@ export interface NuclearInputs {
 }
 /** Planck's Ω_b h² = 0.02237, three families, and the Particle Data Group's lifetime (878.4 ± 0.5 s). */
 export const STANDARD_NUCLEI: NuclearInputs = { eta10: 6.12, families: 3, lifetime: 878.4 };
-/** Baryons per 10¹⁰ photons from Ω_b h². */
-export const etaFrom = (omegaB: number) => 273.6 * omegaB;
 
 const Q = 1.293332; // neutron minus proton, MeV
 const ME = 0.510999; // electron, MeV

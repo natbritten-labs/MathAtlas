@@ -76,7 +76,7 @@ export interface Ladder {
   hosts: number;
   mistake: number;
 }
-export const SCATTER = { cepheids: 0.07, supernova: 0.13, far: 300 } as const;
+const SCATTER = { cepheids: 0.07, supernova: 0.13, far: 300 } as const;
 /** Error of the Hubble constant in magnitudes: from the anchor, the hosts, and the far supernovae. */
 export const ladderErrors = (l: Ladder) => [(5 / Math.LN10) * l.anchor, Math.hypot(SCATTER.cepheids, SCATTER.supernova) / Math.sqrt(l.hosts), SCATTER.supernova / Math.sqrt(SCATTER.far)] as const;
 /** Climb the ladder `trials` times in a universe whose Hubble constant is `truth`, and return the answers. */

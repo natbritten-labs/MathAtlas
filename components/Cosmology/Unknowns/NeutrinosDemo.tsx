@@ -37,8 +37,8 @@ export function NeutrinosDemo() {
               c.upright(LAB_EDGE, INK.data, [5, 4], 1.6);
               (['normal', 'inverted'] as const).forEach((o) => c.curve(trace((x) => neutrinos(x, o).sum, RANGE[0], RANGE[1], 90, true), o === order ? INK.model : INK.old, o === order ? 3 : 1.6));
               label(ctx, 'too heavy for the sky', c.left + 8, c.Y(LIMITS.sky) - 11, INK.light, 'left', SMALL);
-              label(ctx, 'too heavy', c.right - 4, c.bottom - 40, INK.data, 'right', SMALL);
-              label(ctx, 'for the lab', c.right - 4, c.bottom - 26, INK.data, 'right', SMALL);
+              label(ctx, 'too heavy', c.X(LAB_EDGE) - 5, c.bottom - 40, INK.data, 'right', SMALL);
+              label(ctx, 'for the lab →', c.X(LAB_EDGE) - 5, c.bottom - 26, INK.data, 'right', SMALL);
               c.dot(lightest, now.sum, INK.here, 7);
               c.dot(lightest, now.sum, INK.model, 5);
             }}

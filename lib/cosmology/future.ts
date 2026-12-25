@@ -131,7 +131,7 @@ export interface Star {
   angle: number;
 }
 /** Years a star shines, by the usual rough rule. */
-export const shines = (mass: number) => 1e10 * mass ** -2.5;
+const shines = (mass: number) => 1e10 * mass ** -2.5;
 /** Years until a black hole of this many suns has evaporated, alone in a cold sky. */
 export const evaporates = (mass: number) => 2.1e67 * mass ** 3;
 export function makeStars(n: number, seed: number): Star[] {

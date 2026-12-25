@@ -9,7 +9,7 @@ import { expansion2, type Universe } from '@/lib/relativity/cosmology';
 export const LY = 3.261564;
 /** 1/H0 in billions of years, which is also c/H0 in billions of light years. */
 export const hubbleGyr = (h0: number) => 977.792 / h0;
-export const curvature = (u: Universe) => 1 - u.matter - u.radiation - u.dark;
+const curvature = (u: Universe) => 1 - u.matter - u.radiation - u.dark;
 /** Our universe as Planck measured it (see STANDARD), with neutrinos counted as radiation. */
 export const OURS: Universe = { matter: 0.3153, radiation: 9.24e-5, dark: 0.6846, w0: -1, wa: 0, h0: 67.36 };
 /** The same matter and expansion rate with nothing else in it. */
@@ -88,7 +88,7 @@ export function scaleWhen(T: Timeline, which: 't' | 'eta', value: number): numbe
   return Math.exp(T.x0 + (lo + u) * T.dx);
 }
 /** Curve a comoving distance: how wide a unit angle is there (in units of c/H0). */
-export function spread(u: Universe, chi: number): number {
+function spread(u: Universe, chi: number): number {
   const k = curvature(u);
   const s = Math.sqrt(Math.abs(k));
   if (s * chi < 1e-5) return chi;

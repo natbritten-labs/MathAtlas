@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { clamp, disc, INK as BASE, label, line, polyline, SMALL } from '@/components/Relativity/shared/kit';
 import { perform, type Given, type Result, type TaskName } from '@/lib/cosmology/tasks';
 
-export { arrow, BOLD, Callout, clamp, disc, fmt, Grip, Keep, Key, label, LabeledSlider, Legend, line, Pair, Panel, PlayButtons, polyline, sci, SMALL, Stage, ticks, useRunning, useSimLoop } from '@/components/Relativity/shared/kit';
+export { arrow, BOLD, Callout, clamp, disc, fmt, Grip, Key, label, LabeledSlider, Legend, line, Pair, Panel, PlayButtons, polyline, sci, SMALL, Stage, ticks, useRunning, useSimLoop } from '@/components/Relativity/shared/kit';
 
 /**
  * Shared pieces for the Cosmology demos.

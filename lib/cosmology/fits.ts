@@ -43,7 +43,7 @@ export function misfit(u: Universe, e: Evidence, mu?: ArrayLike<number>, rulers?
 /** Which numbers the walk may change. */
 export type Model = 'curved' | 'evolving';
 export type Point = [number, number, number];
-export const LIMITS: Record<Model, readonly [readonly [number, number], readonly [number, number], readonly [number, number]]> = {
+const LIMITS: Record<Model, readonly [readonly [number, number], readonly [number, number], readonly [number, number]]> = {
   // Matter, dark energy, and an idle third.
   curved: [[0, 1.2], [-0.5, 1.8], [0, 1]],
   // w0, wa, matter.

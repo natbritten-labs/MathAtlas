@@ -47,7 +47,7 @@ function ruler(z: number, c: Change): number {
   }
   return (2997.92458 * s * h) / 3;
 }
-export function lateUniverse(h: number, c: Change): Universe {
+function lateUniverse(h: number, c: Change): Universe {
   const radiation = (PHOTONS * (1 + 0.22711 * (PLANCK.neutrinos + c.extra))) / (h * h);
   const matter = matterOf(c) / (h * h);
   return { matter, radiation, dark: 1 - matter - radiation, w0: c.w, wa: 0, h0: 100 * h };

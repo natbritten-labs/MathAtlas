@@ -243,7 +243,7 @@ export function besselTable(ls: readonly number[], yMax: number): BesselTable {
 let cached: BesselTable | null = null;
 
 /** The multipoles that are computed; the rest are interpolated. */
-export function sampleLs(top: number): number[] {
+function sampleLs(top: number): number[] {
   const out = [2, 3, 4, 5, 6, 8, 10, 12, 15, 18, 22, 27, 33, 40, 50, 62, 76, 92];
   for (let l = 110; l < top; l += l < 1300 ? 28 : 50) out.push(l);
   out.push(top);

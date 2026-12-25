@@ -2,7 +2,7 @@ import type { Galaxy } from './data/sparc';
 
 /** Dark matter halos and what they do to a galaxy's rotation. Radii in kpc, speeds in km/s, masses in suns. */
 /** Newton's constant, kpc (km/s)² per solar mass. */
-export const G = 4.30091e-6;
+const G = 4.30091e-6;
 export interface Halo {
   kind: 'none' | 'cusp' | 'core' | 'mond';
   /** Speed at the halo's own peak (cusp) or far out (core), and the radius that sets its size. */
@@ -31,7 +31,7 @@ export function visible2(row: readonly number[], ratio: number): number {
   return Math.sign(gas) * gas * gas + ratio * (Math.sign(disc) * disc * disc + 1.4 * bulge * bulge);
 }
 /** Milgrom's acceleration, 1.2 × 10⁻¹⁰ m/s², in (km/s)² per kpc. */
-export const A0 = 3702;
+const A0 = 3702;
 /** Total speed. With 'mond' the pull itself changes when it is weak (the fit of McGaugh, Lelli and Schombert, 2016). */
 export function speed(row: readonly number[], ratio: number, h: Halo): number {
   const seen = visible2(row, ratio);

@@ -4,12 +4,12 @@ import type { Recipe } from './recombination';
 
 /**
  * Find the recipe whose sky is closest to Planck's: least squares over five numbers, by the method
- * of Gauss, Newton, Levenberg and Marquardt. Only spots larger than about a quarter of a degree are
+ * of Gauss, Newton, Levenberg and Marquardt. Only spots larger than about a fifth of a degree are
  * used. Below that the bending of light by galaxies, which our solver leaves out, blurs the peaks
  * by more than Planck's errors.
  */
 export const FIT_TOP = 850;
-export const FREE = ['h', 'baryons', 'dark', 'tilt', 'strength'] as const;
+const FREE = ['h', 'baryons', 'dark', 'tilt', 'strength'] as const;
 const STEP: Record<(typeof FREE)[number], number> = { h: 0.004, baryons: 0.0003, dark: 0.002, tilt: 0.005, strength: 2e-11 };
 const LOW: Record<(typeof FREE)[number], number> = { h: 0.4, baryons: 0.008, dark: 0.03, tilt: 0.75, strength: 1e-9 };
 const HIGH: Record<(typeof FREE)[number], number> = { h: 1, baryons: 0.05, dark: 0.3, tilt: 1.2, strength: 4e-9 };
