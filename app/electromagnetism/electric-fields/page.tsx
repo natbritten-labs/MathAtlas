@@ -80,7 +80,7 @@ export default function ElectricFieldsPage() {
         </Prose>
       </DemoSection>
 
-      <DemoSection title="Walking Away" try="Pick a cluster and walk away from it. The slope of the chart is the power of the distance." demo={<DipoleFieldDemo />} minHeight={900}>
+      <DemoSection title="Walking Away" try="Pick a cluster and walk away from it. The picture zooms out with you, and the slope of the chart is the power of the distance." demo={<DipoleFieldDemo />} minHeight={900}>
         <Prose>
           Most matter is neutral, and yet neutral molecules pull on one another. Two opposite charges a little apart make a dipole. Their fields cancel, though not completely, and what is left falls as 1/r<sup>3</sup>. Water molecules are dipoles, and that is why water dissolves salt.
           Arrange the charges so that the dipoles cancel too, and the field dies faster still.

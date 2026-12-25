@@ -22,7 +22,7 @@ export default function MagneticFieldsPage() {
     <ElectromagnetismPageLayout slug="magnetic-fields">
       <PageHeader title="Magnetic Fields" theme="purple">
         <p>
-          In 1820 Hans Christian Oersted noticed that a compass needle swings when a current is switched on beside it. Until then electricity and magnetism had looked like separate subjects. A current makes a magnetic field, and a magnetic field pushes on moving charge.
+          In 1820 Hans Christian Ørsted noticed that a compass needle swings when a current is switched on beside it. Until then electricity and magnetism had looked like separate subjects. A current makes a magnetic field, and a magnetic field pushes on moving charge.
         </p>
       </PageHeader>
 

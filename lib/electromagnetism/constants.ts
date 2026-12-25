@@ -10,5 +10,9 @@ export const M_PROTON = 1.67262192595e-27;
 /** Coulomb's constant 1/4πε₀, N·m²/C². */
 export const K_E = 1 / (4 * Math.PI * EPS0);
 
-/** Resistivity at 20 °C in Ω·m. Rounded handbook values (CRC Handbook of Chemistry and Physics). */
-export const RESISTIVITY = { silver: 1.59e-8, copper: 1.68e-8, gold: 2.21e-8, aluminium: 2.65e-8, brass: 6.4e-8, iron: 9.7e-8, stainless: 7.2e-7 } as const;
+/**
+ * Resistivity at 20 °C in Ω·m, rounded. Copper: R. A. Matula, J. Phys. Chem. Ref. Data 8, 1147 (1979).
+ * Aluminium: P. D. Desai and others, the same journal 13, 1131 (1984). Both were written for the US National
+ * Bureau of Standards. Brass and stainless steel are alloys whose figures vary; these are typical.
+ */
+export const RESISTIVITY = { copper: 1.68e-8, aluminium: 2.65e-8, brass: 6.4e-8, stainless: 7.2e-7 } as const;

@@ -50,7 +50,7 @@ export default function InductionAtWorkPage() {
 
       <DemoSection title="The Invisible Brake" try="Let the solid plate swing. Then cut it, with the presets or your finger, until it swings freely again." demo={<EddyBrakeDemo />} minHeight={1000}>
         <Prose>
-          Move a sheet of metal into a field and currents whirl inside it. They are called eddy currents, and the force on them always opposes the motion. A magnet that would not pick up an aluminium plate at all can stop it dead.
+          Move a sheet of metal into a field and currents whirl inside it. They are called eddy currents, and the force on them always opposes the motion. A magnet that would never pick up an aluminium plate can bring it quickly to a crawl.
         </Prose>
         <Prose>
           Where they are unwelcome the cure is to spoil their path. The iron in every transformer and motor is built from thin sheets, each coated so that no current can cross from one to the next.

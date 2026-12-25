@@ -66,7 +66,7 @@ export default function ElectricPotentialPage() {
 
       <DemoSection title="Writing with Electrons" try="Steer the beam yourself, or let two voltages draw the figure. Then change the speed of the electrons." demo={<ParallelPlateDemo />} minHeight={900}>
         <Prose>
-          Between two flat plates the potential climbs steadily and the field is the same everywhere: V/d, the volts divided by the gap. An electron that falls through 2,000 volts reaches about a twelfth of the speed of light. Send it between such plates and it curves like a thrown ball,
+          Between two flat plates the potential climbs steadily and the field is the same everywhere: V/d, the volts divided by the gap. An electron that falls through 2,000 volts reaches nearly 9% of the speed of light. Send it between such plates and it curves like a thrown ball,
           then flies straight to the screen.
         </Prose>
         <Prose>

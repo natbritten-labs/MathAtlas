@@ -213,7 +213,7 @@ export function LenzsLawDemo() {
           <Key colour="#94a3b8" dashed>the fall in a plastic pipe</Key>
         </Legend>
         <DemoNote>
-          In real time. The magnet is neodymium, 12 mm across and 12 mm tall, weighing 10 g, and is treated as a point dipole; the pipe is half a metre long and 16 mm across. The first picture travels with the magnet. Rings glow with the logarithm of their current. None of these metals is attracted to a magnet when both are at rest; the stainless steel is of the kind that is not magnetic.
+          In real time. The magnet is neodymium, 12 mm across and 12 mm tall, weighing 10 g, and is treated as a point dipole; the pipe is half a metre long and 16 mm across. The first picture travels with the magnet. Rings glow with the logarithm of their current. None of these metals is attracted to a magnet when both are at rest; the stainless steel is of the kind that is not magnetic. Resistivity of copper from Matula (1979) and of aluminium from Desai and others (1984), reviews for the US National Bureau of Standards; brass and steel have typical values.
         </DemoNote>
       </DemoControls>
     </DemoFrame>
