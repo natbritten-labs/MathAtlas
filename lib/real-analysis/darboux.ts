@@ -89,3 +89,37 @@ export function runningArea(x: readonly number[], y: readonly number[]): number[
   for (let k = 1; k < x.length; k++) out.push(out[k - 1] + ((x[k] - x[k - 1]) * (y[k] + y[k - 1])) / 2);
   return out;
 }
+
+/** Boxes certain to hold the graph over [lo, hi], refined `splits` times where the greatest or least value is most in doubt. */
+export function enclosures(f: IntervalFn, lo: number, hi: number, splits: number): { a: number; b: number; lo: number; hi: number }[] {
+  const on = (a: number, b: number) => {
+    const e = f.on(a, b);
+    return { a, b, lo: e ? e.lo : -Infinity, hi: e ? e.hi : Infinity };
+  };
+  const cells = [on(lo, hi)];
+  let [top, low] = [-Infinity, Infinity];
+  const probe = (x: number) => {
+    const p = f.at(x);
+    if (!p || Number.isNaN(p.lo + p.hi)) return;
+    top = Math.max(top, p.lo);
+    low = Math.min(low, p.hi);
+  };
+  [lo, hi, (lo + hi) / 2].forEach(probe);
+  for (let k = 0; k < splits; k++) {
+    let [worst, most] = [-1, 1e-12];
+    cells.forEach((c, i) => {
+      // a box without a bound goes first, and the widest of those before the others
+      const doubt = Math.max(c.hi - top, low - c.lo);
+      const gap = doubt === Infinity ? 1e300 * (c.b - c.a) : doubt;
+      if (gap > most) [worst, most] = [i, gap];
+    });
+    if (worst < 0) break;
+    const { a, b } = cells[worst];
+    const m = (a + b) / 2;
+    if (!(m > a && m < b)) break;
+    probe((a + m) / 2);
+    probe((m + b) / 2);
+    cells.splice(worst, 1, on(a, m), on(m, b));
+  }
+  return cells;
+}

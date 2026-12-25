@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { bernstein, chebyshevNodes, distances, evenNodes, fourierSum, gridX, integral01, interpolant, leastSquares, lebesgueFunction, lerp, minimax } from '@/lib/real-analysis/approximate';
 import { bareSpot, finiteCover, lebesgueNumber, openEndCover } from '@/lib/real-analysis/covers';
-import { bestCut, popcornUpper, runningArea, squeeze, tallKernels } from '@/lib/real-analysis/darboux';
+import { bestCut, enclosures, popcornUpper, runningArea, squeeze, tallKernels } from '@/lib/real-analysis/darboux';
 import { applyMap, fixedPoint, fromCorners, gap, picard, solution, stepsFor, stretch } from '@/lib/real-analysis/fixed-points';
 import { formula } from '@/lib/real-analysis/formula';
 import { exact, q } from '@/lib/real-analysis/rational';
@@ -54,6 +54,18 @@ describe('upper and lower sums', () => {
     const wild = squeeze(formula('1/x').enclose, [0, 0.5, 1]);
     expect(wild.upper).toBe(Infinity);
     expect(squeeze(formula('sqrt(x)').enclose, [-2, -1, 1]).hole).toBe(true);
+  });
+  it('hold the whole graph in boxes that close on its highest and lowest point', () => {
+    for (const [s, a, b, top] of [['x sin(3x)', 0, 3, 2.63891], ['x^3 - 3x', -2, 2, 2], ['sin(1/x)', 0, 1, 1]] as const) {
+      const f = formula(s);
+      const cells = enclosures(f.enclose, a, b, 200);
+      for (let i = 0; i <= 500; i++) {
+        const x = a + ((b - a) * i) / 500;
+        const y = f.f(x);
+        if (Number.isFinite(y)) expect(cells.some((c) => c.a <= x && x <= c.b && c.lo <= y && y <= c.hi)).toBe(true);
+      }
+      expect(Math.max(...cells.map((c) => c.hi))).toBeCloseTo(top, 2);
+    }
   });
   it('box in Thomae’s popcorn below any allowance', () => {
     const phi = (m: number) => range(m).filter((k) => { let [a, b] = [k + 1, m]; while (b) [a, b] = [b, a % b]; return a === 1; }).length;
