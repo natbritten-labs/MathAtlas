@@ -23,6 +23,10 @@ interface Setup {
 const fill = (m: Matter, nx: number, ny: number, stuff: Stuff, f: (x: number, y: number) => boolean) => {
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) if (f(i, j)) put(m, j * nx + i, stuff);
 };
+/** Cells between the walls of the pipe, on which the field is zero. */
+const PIPE = 32;
+/** Spacing of the wires of the cage. */
+const WIRES = 6;
 /** Places are given as fractions of the open part of the tank. */
 const SETUPS: Record<Exclude<Scene, 'own'>, Setup> = {
   open: { aerials: [[0.3, 0.5]], beam: null, wave: 22, probe: [0.8, 0.3], lay: () => {} },
@@ -57,7 +61,7 @@ const SETUPS: Record<Exclude<Scene, 'own'>, Setup> = {
     beam: null,
     wave: 24,
     probe: [0.92, 0.5],
-    lay: (m, nx, ny) => fill(m, nx, ny, 'metal', (x, y) => x > PML + 0.03 * (nx - 2 * PML) && x < nx - PML - 0.12 * (nx - 2 * PML) && Math.abs(Math.abs(y - ny / 2) - 17) < 2),
+    lay: (m, nx, ny) => fill(m, nx, ny, 'metal', (x, y) => x > PML + 0.03 * (nx - 2 * PML) && x < nx - PML - 0.12 * (nx - 2 * PML) && Math.abs(Math.abs(y - Math.round(ny / 2)) - PIPE / 2 - 1) < 2),
   },
   cage: {
     aerials: [[0.18, 0.5]],
@@ -66,8 +70,8 @@ const SETUPS: Record<Exclude<Scene, 'own'>, Setup> = {
     probe: [0.66, 0.5],
     lay: (m, nx, ny) => {
       const [cx, cy, r] = [PML + 0.66 * (nx - 2 * PML), ny / 2, 0.3 * (ny - 2 * PML)];
-      const n = Math.max(8, Math.round((2 * Math.PI * r) / 9));
-      for (let k = 0; k < n; k++) dab(m, nx, ny, cx + r * Math.cos((2 * Math.PI * k) / n), cy + r * Math.sin((2 * Math.PI * k) / n), 1.5, 'metal');
+      const n = Math.max(8, Math.round((2 * Math.PI * r) / WIRES));
+      for (let k = 0; k < n; k++) dab(m, nx, ny, Math.round(cx + r * Math.cos((2 * Math.PI * k) / n)), Math.round(cy + r * Math.sin((2 * Math.PI * k) / n)), 1.5, 'metal');
     },
   },
   slits: {
@@ -150,10 +154,17 @@ export function WavePropagationDemo() {
     } else if (kind === null) setKind('gpu');
     tank.current = t;
     const held = tank.current;
+    // If the graphics card is taken away, carry on with the processor.
+    const lost = (e: Event) => {
+      e.preventDefault();
+      setKind('cpu');
+    };
+    c.addEventListener('webglcontextlost', lost);
     // Let the wave cross the tank before anyone looks.
     run(kind === 'cpu' ? 120 : 260);
     paint();
     return () => {
+      c.removeEventListener('webglcontextlost', lost);
       held.dispose();
       tank.current = null;
     };
@@ -210,8 +221,6 @@ export function WavePropagationDemo() {
       if (!running) paint();
     },
   });
-  // Space for a wave between the walls of the pipe: they stand 30 cells apart.
-  const pipe = 31;
   const level = Math.sqrt(strength.current);
   return (
     <DemoFrame>
@@ -219,12 +228,20 @@ export function WavePropagationDemo() {
         <canvas key={kind === 'cpu' ? 'cpu' : 'gpu'} ref={canvas} width={backW} height={backH} className="absolute inset-0 h-full w-full cursor-crosshair" style={{ touchAction: 'pinch-zoom' }} role="img" aria-label={`Electromagnetic waves ${fmt(wave * MM, 0)} millimetres long in a tank. Scene: ${LABELS[scene]}.`} {...drag} />
         {w > 0 && (
           <Grips
-            grips={[...aerials.map(([a, b], i) => ({ x: a * w, y: b * h, name: `Aerial ${i + 1}`, colour: INK.current })), { x: probe[0] * w, y: probe[1] * h, name: 'Probe', value: `field ${fmt(level, 2)}`, colour: INK.measured }]}
+            grips={[...aerials.map(([a, b], i) => ({ x: a * w, y: b * h, name: `Aerial ${i + 1}`, colour: INK.current })), { x: probe[0] * w, y: probe[1] * h, name: 'Probe; press Enter to paint here', value: `field ${fmt(level, 2)}`, colour: INK.measured }]}
             step={8}
             onMove={(i, x, y) => {
               const p: [number, number] = [clamp(x / w, 0.02, 0.98), clamp(y / h, 0.03, 0.97)];
               if (i < aerials.length) setAerials(aerials.map((a, k) => (k === i ? p : a)));
               else setProbe(p);
+            }}
+            onKey={(i, k) => {
+              if (i !== aerials.length || (k !== 'Enter' && k !== ' ')) return false;
+              stroke(probe[0] * w, probe[1] * h);
+              if (matter.current) tank.current?.lay(matter.current);
+              setScene('own');
+              if (!running) paint();
+              return true;
             }}
           />
         )}
@@ -252,21 +269,23 @@ export function WavePropagationDemo() {
         <DemoCallout>
           {scene === 'lens' ? (
             <>Light goes slower in glass, so the middle of each crest falls behind the edges, and the crests curl round to a point. Shorter waves make a smaller spot.</>
+          ) : scene === 'dish' && (0.8 * (ny - 2 * PML)) / wave < 3 ? (
+            <>The dish is now only {fmt((0.8 * (ny - 2 * PML)) / wave, 1)} wavelengths across, too small to make a beam, and the wave spreads as it leaves. A radio telescope has to be huge for this reason.</>
           ) : scene === 'dish' ? (
             <>From the focus, every path to the dish and out again takes the same time, so the circles leave as straight crests. Drag the aerial off the focus and the beam swings away.</>
           ) : scene === 'glass' ? (
             <>Part of the beam bounces off the surface and part goes in, bent towards the upright, with its crests closer together. The two boundary conditions on the fields decide the shares.</>
           ) : scene === 'guide' ? (
-            wave * MM < 2 * pipe ? (
-              <>Half a wavelength is {fmt((wave * MM) / 2, 0)} mm and fits between walls {pipe} mm apart, so the wave zigzags all the way down the pipe. Make it longer.</>
+            wave < 2 * PIPE ? (
+              <>Half a wavelength is {fmt((wave * MM) / 2, 0)} mm and fits between walls {PIPE * MM} mm apart, so the wave zigzags all the way down the pipe. Make it longer.</>
             ) : (
-              <>Half a wavelength is {fmt((wave * MM) / 2, 0)} mm, more than the {pipe} mm between the walls. Nothing travels down the pipe. The field dies away within a few centimetres.</>
+              <>Half a wavelength is {fmt((wave * MM) / 2, 0)} mm, too much for the {PIPE * MM} mm between the walls. Nothing travels down the pipe. The field dies away within a few centimetres.</>
             )
           ) : scene === 'cage' ? (
-            wave > 24 ? (
-              <>The gaps between the wires are far smaller than the wave, and the inside of the cage is nearly dark. Shorten the wave, or rub out a few wires, and see it come in.</>
+            wave >= 20 ? (
+              <>The wires stand about {WIRES * MM} mm apart, much closer than the length of the wave, and the inside of the cage is nearly dark. Shorten the wave, or rub out a few wires, and see it come in.</>
             ) : (
-              <>At {fmt(wave * MM, 0)} mm the wave is getting short enough to slip between the wires, which stand about 9 mm apart. The mesh in the door of a microwave oven stops 12 cm waves and lets light through.</>
+              <>At {fmt(wave * MM, 0)} mm the wave is getting short enough to slip between the wires, which stand about {WIRES * MM} mm apart. The mesh in the door of a microwave oven stops 12 cm waves and lets light through.</>
             )
           ) : scene === 'slits' ? (
             <>Each slit sends out circles of its own. Where two crests arrive together the wave is strong, and where a crest meets a trough there is nothing.</>
@@ -285,7 +304,7 @@ export function WavePropagationDemo() {
           <Key colour={INK.measured} dot>probe</Key>
         </Legend>
         <DemoNote>
-          Maxwell’s equations stepped on a grid by Kane Yee’s method of 1966, {kind === 'cpu' ? 'on the processor, because this browser gives no access to a suitable graphics card' : 'on your graphics card'}. The world is flat: the electric field points straight out of the page and the magnetic field lies in it. Each cell is a millimetre, metal is perfect, and the edges soak up what reaches them.
+          Maxwell’s equations stepped on a grid by Kane Yee’s method of 1966, {kind === 'cpu' ? 'on the processor, because this browser gives no access to a suitable graphics card' : 'on your graphics card'}. The world is flat: the electric field points straight out of the page and the magnetic field lies in it. Each cell is a millimetre, metal is perfect, and the edges soak up what reaches them. With a keyboard, move the probe and press Enter to paint.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

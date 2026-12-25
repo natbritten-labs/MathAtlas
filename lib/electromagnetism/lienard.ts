@@ -144,6 +144,24 @@ export function aberrate(angle: number, vx: number, vy: number): Vec {
   return [C * ex + S * ey, C * ey - S * ex];
 }
 
+/**
+ * Average strength of the radiation at an angle from the line along which a charge swings to and fro with
+ * greatest speed `beta`, up to a constant (J. D. Jackson, Classical Electrodynamics, chapter 14).
+ */
+export const swingPattern = (beta: number, angle: number) => {
+  const c2 = (beta * Math.cos(angle)) ** 2;
+  return (Math.sin(angle) ** 2 * (4 + c2)) / (1 - c2) ** 3.5;
+};
+/** Angle from the line of the swing at which most is sent: a right angle for slow swings, less above 0.516 of light speed. */
+export function swingPeak(beta: number): number {
+  let best = Math.PI / 2;
+  for (let i = 1; i < 900; i++) {
+    const a = (i / 900) * (Math.PI / 2);
+    if (swingPattern(beta, a) > swingPattern(beta, best) * (1 + 1e-9)) best = a;
+  }
+  return best;
+}
+
 /** Power thrown off, in units of 2/3 q²a²/4πε₀c³ at a = 1: γ⁶(a² − (v × a)²). */
 export function radiatedPower(m: Moment): number {
   const g2 = 1 / (1 - m.vx * m.vx - m.vy * m.vy);

@@ -76,9 +76,15 @@ export function PhasedArrayDemo() {
     } else if (kind === null) setKind('gpu');
     tank.current = t;
     const held = t;
+    const lost = (e: Event) => {
+      e.preventDefault();
+      setKind('cpu');
+    };
+    c.addEventListener('webglcontextlost', lost);
     run(kind === 'cpu' ? 200 : 420);
     paint();
     return () => {
+      c.removeEventListener('webglcontextlost', lost);
       held.dispose();
       tank.current = null;
     };

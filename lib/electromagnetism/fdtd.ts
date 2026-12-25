@@ -99,7 +99,7 @@ export function stepTank(s: Tank, feeds: readonly Feed[]): void {
   s.t += DT;
 }
 
-/** Energy in the field: ½(εE² + H²), with H averaged over the two half steps by the product of old and new when asked. */
+/** Energy in the field, ½(εE² + H²). H is half a step behind E, so for a wave going round and round the figure wobbles a little about its true value. */
 export function tankEnergy(s: Tank): number {
   let u = 0;
   for (let k = 0; k < s.ezx.length; k++) u += 0.5 * (s.matter.eps[k] * (s.ezx[k] + s.ezy[k]) ** 2 + s.hx[k] ** 2 + s.hy[k] ** 2);

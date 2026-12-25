@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from 'react';
 import { DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
-import { aberrate, follow, lienardWiechert, radiatedPower, retarded, sheet, turnLine, type Moment } from '@/lib/electromagnetism/lienard';
+import { aberrate, follow, lienardWiechert, radiatedPower, retarded, sheet, swingPeak, turnLine, type Moment } from '@/lib/electromagnetism/lienard';
 import type { Vec } from '@/lib/electromagnetism/charges';
 import { DemoCallout, Grips, INK, Key, Legend, PlayButtons, arrow, clamp, drawCharge, fmt, label, line, paintGrid, percent, useCanvas, useOverlay, useRedraw, useRunning, useSimLoop } from '../shared/kit';
 
@@ -36,7 +36,7 @@ function begin(): State {
 
 export function ShakenChargeDemo() {
   const [mode, setMode] = useState<Mode>('line');
-  const [speed, setSpeed] = useState(0.7);
+  const [speed, setSpeed] = useState(0.5);
   const [ear, setEar] = useState<Vec>([3.4, 1]);
   const [running, setRunning] = useRunning();
   const [box, w, h] = useOverlay();
@@ -226,6 +226,8 @@ export function ShakenChargeDemo() {
             <>Each jump leaves a kinked shell that spreads at the speed of light. Between shells the lines are straight again. Only a change of velocity sends anything out, and it sends least along the line of the jump.</>
           ) : mode === 'circle' ? (
             speed > 0.6 ? <>Near the speed of light the kinks pile up ahead of the charge and the field sweeps round like the beam of a lighthouse. Electron rings make fierce X-rays this way.</> : <>Going round a circle at steady speed is still changing velocity, so waves leave in a spiral. A classical electron circling a nucleus would lose its energy like this in about a hundred-billionth of a second.</>
+          ) : speed > 0.55 ? (
+            <>The kinks have joined up into a wave, and nothing goes out along the line of the motion itself. At this speed the wave is no longer strongest straight out to the sides: it leans towards the way the charge is going, first up and then down, and most of it leaves about {fmt((swingPeak(speed) * 180) / Math.PI, 0)}° from the line. Slow the charge down.</>
           ) : (
             <>The kinks have joined up into a wave. It is strongest sideways and missing along the line of the motion, which is why an upright aerial sends most of its power towards the horizon.</>
           )}
