@@ -27,7 +27,7 @@ export default function BuildingBlocksPage() {
           <em>A</em><sub>5</sub> has classes of 1, 12, 12, 15 and 20 elements. No sum of them that includes the 1 divides 60, apart from 1 and 60. So <em>A</em><sub>5</sub> is simple.
         </Fact>
         <Prose>
-          It is the smallest simple group that is not cyclic. The finite simple groups are the cyclic groups of prime order, the alternating groups from <em>A</em><sub>5</sub> on, sixteen families of matrix groups known as the groups of Lie type, and 26 exceptions called sporadic. (The Tits group belongs to one of the families only just, and some lists count it as a 27th exception.) The proof that nothing is missing fills thousands of pages by about a hundred authors. It was announced around 1983, and the last serious gap was closed by Michael Aschbacher and Stephen Smith in 2004. The full story is in <ModuleLink href="/simple-groups/the-proof">Simple Groups</ModuleLink>.
+          It is the smallest simple group that is not cyclic. The finite simple groups are the cyclic groups of prime order, the alternating groups from <em>A</em><sub>5</sub> on, sixteen families of matrix groups known as the groups of Lie type, and 26 exceptions called sporadic. (The Tits group belongs to one of the families only just, and some lists count it as a 27th exception.) The proof that nothing is missing fills tens of thousands of pages by about a hundred authors. It was announced around 1983, and the last serious gap was closed by Michael Aschbacher and Stephen Smith in 2004. The full story is in <ModuleLink href="/simple-groups/the-proof">Simple Groups</ModuleLink>.
         </Prose>
       </Part>
 

@@ -44,7 +44,7 @@ export function profileOf(G: FiniteGroup) {
 export type Profile = ReturnType<typeof profileOf>;
 
 /** Each kind of work, with what it is given. */
-export const TASKS = {
+const TASKS = {
   /** Solve a cube, or bring one that was put together wrongly as near as turns can. */
   cube: (p: Perm) => {
     const start = performance.now();
