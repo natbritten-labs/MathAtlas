@@ -16,7 +16,7 @@ const SAMPLES = 200;
 type Preset = 'even' | 'core' | 'shell' | 'atom' | 'own';
 const PRESETS: Record<Exclude<Preset, 'own'>, number[]> = { even: [2, 2, 2, 2, 2, 2], core: [3, 2.2, 1.2, 0.5, 0.1, 0], shell: [0, 0, 0, 0.4, 3, 3], atom: [3, 1.1, -0.3, -0.6, -0.5, 0] };
 const NAMES: Record<Shape, string> = { ball: 'ball', cylinder: 'long rod', slab: 'wide slab' };
-const OUTSIDE: Record<Shape, string> = { ball: '1/r²', cylinder: '1/r', slab: 'a constant' };
+const OUTSIDE: Record<Shape, string> = { ball: 'goes as 1/r², the same as if all of it sat at the centre', cylinder: 'goes as 1/r', slab: 'is the same however far you go, as long as the slab looks endless' };
 
 export function SymmetricFieldDemo() {
   const [shape, setShape] = useState<Shape>('ball');
@@ -160,8 +160,7 @@ export function SymmetricFieldDemo() {
               <>The charge adds up to nothing, so out here there is no field, however strong it is inside.</>
             ) : (
               <>
-                Outside the charge its arrangement no longer matters, only the total. The field goes as {OUTSIDE[shape]}
-                {shape === 'ball' ? ', the same as if all of it sat at the centre' : shape === 'slab' ? ', however far you go, as long as the slab looks endless' : ''}.
+                Outside the charge its arrangement no longer matters, only the total. The field {OUTSIDE[shape]}.
               </>
             )
           ) : Math.abs(Q) * per * 1e9 < 1e-3 * Math.max(1e-9, ...out.inside.map((v) => Math.abs(v) * per * 1e9)) ? (

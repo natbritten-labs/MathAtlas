@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
 import { contour, traceLine } from '@/lib/electromagnetism/charges';
-import { feed, hasHole, sample, vanDerPauw } from '@/lib/electromagnetism/laplace';
+import { feed, hasHole, joined, sample, vanDerPauw } from '@/lib/electromagnetism/laplace';
 import { DemoCallout, Grips, INK, Key, Legend, clamp, cssPoint, disc, drawFieldLine, fmt, label, paintGrid, useCanvas, useOverlay, useSettled } from '../shared/kit';
 
 /** Van der Pauw's trick: four contacts anywhere on the rim of a sheet of any shape give its resistance. */
@@ -75,9 +75,10 @@ export function AnyShapeDemo() {
   const work = () => {
     if (contacts.length < 4 || new Set(contacts).size < 4) return setResult('broken');
     const [A, B, C, D] = contacts;
+    if (![B, C, D].every((k) => joined(NX, NY, metal, A, k))) return setResult('broken');
     const v1 = feed(NX, NY, metal, A, B);
     const v2 = feed(NX, NY, metal, B, C);
-    if (!v1 || !v2 || !feed(NX, NY, metal, A, D)) return setResult('broken');
+    if (!v1 || !v2) return setResult('broken');
     const [r1, r2] = [v1[D] - v1[C], v2[A] - v2[D]];
     // Both voltages point this way when the contacts are in turn, and one does not when they are out of order.
     setResult({ v1, v2, R1: Math.abs(r1), R2: Math.abs(r2), crossed: r1 < 0 || r2 < 0, found: vanDerPauw(Math.abs(r1), Math.abs(r2)) });
@@ -252,7 +253,7 @@ export function AnyShapeDemo() {
           ) : good.crossed ? (
             <>The contacts have to come in the order A, B, C, D on the way round the rim. Out of order, the formula means nothing.</>
           ) : (
-            <>Two readings of {fmt(good.R1 * true_, 0)} and {fmt(good.R2 * true_, 0)} Ω, and out comes {fmt(good.found * true_, 0)} Ω, {Math.abs(off) < 0.05 ? 'within' : 'about'} {Math.abs(off) < 0.05 ? '5%' : `${fmt(100 * Math.abs(off), 0)}% off, mostly from the coarse cells,`} of the true {true_} Ω. The formula never asked what shape it was.</>
+            <>Two readings of {fmt(good.R1 * true_, good.R1 * true_ < 10 ? 1 : 0)} and {fmt(good.R2 * true_, good.R2 * true_ < 10 ? 1 : 0)} Ω, and out comes {fmt(good.found * true_, 0)} Ω, {Math.abs(off) < 0.05 ? 'within' : 'about'} {Math.abs(off) < 0.05 ? '5%' : `${fmt(100 * Math.abs(off), 0)}% off, mostly from the coarse cells,`} of the true {true_} Ω. The formula never asked what shape it was.</>
           )}
         </DemoCallout>
         <Legend>

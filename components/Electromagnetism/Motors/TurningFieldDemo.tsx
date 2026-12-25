@@ -140,7 +140,8 @@ export function TurningFieldDemo() {
         const [fx, fy] = [-total[1] * F, total[0] * F];
         const l = Math.hypot(fx, fy);
         const cut = Math.min(1, (R * 0.3) / Math.max(l, 1e-9));
-        if (l > 5) arrow(ctx, x, y, x + fx * cut, y - fy * cut, INK.force, 1.6);
+        const edge = (r + 1) / Math.max(l, 1e-9);
+        if (l > 5) arrow(ctx, x + fx * edge, y - fy * edge, x + fx * (edge + cut), y - fy * (edge + cut), INK.force, 1.6);
       }
       disc(ctx, cx + R * 0.38 * Math.cos(q.s.angle), cy - R * 0.38 * Math.sin(q.s.angle), R * 0.03, '#ffffff');
       // What each coil adds, head to tail, and the sum.

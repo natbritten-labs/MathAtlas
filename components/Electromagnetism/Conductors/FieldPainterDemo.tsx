@@ -37,50 +37,56 @@ function build(nx: number, matter: Uint8Array, glass: number, old: Sheet | null)
   return s;
 }
 
-/** Lines leaving the metal at the highest voltage, one for every equal share of its charge. */
+/**
+ * Lines leaving metal wherever its surface is positive, one for every equal share of charge: `count` from the metal at
+ * the highest voltage, and at the same rate from earthed metal, where lines that end on one side set out from the other.
+ */
 function lines(s: Sheet, matter: Uint8Array, ex: Float64Array, ey: Float64Array, count: number): Vec[][] {
   const { nx, ny } = s;
-  const faces: { x: number; y: number; q: number; a: number }[] = [];
-  const top = matter.includes(1) ? 1 : 3;
-  let [cx, cy, n] = [0, 0, 0];
-  for (let k = 0; k < matter.length; k++)
-    if (matter[k] === top) {
-      cx += k % nx;
-      cy += Math.floor(k / nx);
-      n++;
-    }
-  if (!n) return [];
-  for (let k = 0; k < matter.length; k++) {
-    if (matter[k] !== top) continue;
-    const [i, j] = [k % nx, Math.floor(k / nx)];
-    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-      const [a, b] = [i + dx, j + dy];
-      if (a < 0 || b < 0 || a >= nx || b >= ny) continue;
-      const o = b * nx + a;
-      if (s.held[o]) continue;
-      const q = s.k[o] * (s.V[k] - s.V[o]) * 2;
-      if (q > 0) faces.push({ x: i + 0.5 + dx * 0.55, y: j + 0.5 + dy * 0.55, q, a: Math.atan2(j - cy / n, i - cx / n) });
-    }
-  }
-  faces.sort((p, q) => p.a - q.a);
-  const total = faces.reduce((t, f) => t + f.q, 0);
   const out: Vec[][] = [];
-  let sum = 0;
-  let next = total / count / 2;
-  for (const f of faces) {
-    sum += f.q;
-    while (sum >= next && out.length < count) {
-      next += total / count;
-      const at = (x: number, y: number) => matter[clamp(Math.floor(y), 0, ny - 1) * nx + clamp(Math.floor(x), 0, nx - 1)];
-      out.push(
-        traceLine((x, y) => [sample(ex, nx, ny, x, y), sample(ey, nx, ny, x, y)], [f.x, f.y], {
-          tol: 0.02,
-          first: 0.3,
-          max: 1.2,
-          length: 400,
-          stop: (x, y) => x < 0.4 || y < 0.4 || x > nx - 0.4 || y > ny - 0.4 || (at(x, y) >= 1 && at(x, y) <= 3),
-        }),
-      );
+  const at = (x: number, y: number) => matter[clamp(Math.floor(y), 0, ny - 1) * nx + clamp(Math.floor(x), 0, nx - 1)];
+  let share = 0;
+  for (const kind of [1, 3]) {
+    const faces: { x: number; y: number; q: number; a: number }[] = [];
+    let [cx, cy, n] = [0, 0, 0];
+    for (let k = 0; k < matter.length; k++)
+      if (matter[k] === kind) {
+        cx += k % nx;
+        cy += Math.floor(k / nx);
+        n++;
+      }
+    if (!n) continue;
+    for (let k = 0; k < matter.length; k++) {
+      if (matter[k] !== kind) continue;
+      const [i, j] = [k % nx, Math.floor(k / nx)];
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const [a, b] = [i + dx, j + dy];
+        if (a < 0 || b < 0 || a >= nx || b >= ny) continue;
+        const o = b * nx + a;
+        if (s.held[o]) continue;
+        const q = s.k[o] * (s.V[k] - s.V[o]) * 2;
+        // The solver stops a little short, and that leaves a trace of charge where there should be none.
+        if (q > 1e-3 * VOLTS) faces.push({ x: i + 0.5 + dx * 0.55, y: j + 0.5 + dy * 0.55, q, a: Math.atan2(j - cy / n, i - cx / n) });
+      }
+    }
+    faces.sort((p, q) => p.a - q.a);
+    share ||= faces.reduce((t, f) => t + f.q, 0) / count;
+    let sum = 0;
+    let next = share / 2;
+    for (const f of faces) {
+      sum += f.q;
+      while (sum >= next && out.length < 3 * count) {
+        next += share;
+        out.push(
+          traceLine((x, y) => [sample(ex, nx, ny, x, y), sample(ey, nx, ny, x, y)], [f.x, f.y], {
+            tol: 0.02,
+            first: 0.3,
+            max: 1.2,
+            length: 400,
+            stop: (x, y) => x < 0.4 || y < 0.4 || x > nx - 0.4 || y > ny - 0.4 || (at(x, y) >= 1 && at(x, y) <= 3),
+          }),
+        );
+      }
     }
   }
   return out;
@@ -287,7 +293,7 @@ export function FieldPainterDemo() {
           <Key colour="#4b3f72">glass</Key>
         </Legend>
         <DemoNote>
-          A cross-section of things that run a long way into the page. The sheet is 16 cm high in cells of 2 mm, and the potential is solved for on every cell each time you paint. Pale contours are 20 V apart. Each field line stands for an equal share of the charge on the metal at the highest voltage. No field crosses the edge of the picture. With a keyboard, move the probe and
+          A cross-section of things that run a long way into the page. The sheet is 16 cm high in cells of 2 mm, and the potential is solved for on every cell each time you paint. Pale contours are 20 V apart. Each field line stands for an equal share of positive charge. No field crosses the edge of the picture. With a keyboard, move the probe and
           press Enter to paint.
         </DemoNote>
       </DemoControls>

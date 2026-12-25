@@ -221,7 +221,8 @@ export function feed(nx: number, ny: number, metal: Uint8Array, a: number, b: nu
   return s.V;
 }
 
-function joined(nx: number, ny: number, metal: Uint8Array, a: number, b: number): boolean {
+/** Whether there is a way through metal from one cell to another. */
+export function joined(nx: number, ny: number, metal: Uint8Array, a: number, b: number): boolean {
   const seen = new Uint8Array(metal.length);
   const stack = [a];
   seen[a] = 1;

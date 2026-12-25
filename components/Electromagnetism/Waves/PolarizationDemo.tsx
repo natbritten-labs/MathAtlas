@@ -184,7 +184,7 @@ export function PolarizationDemo() {
           {out.share < 5e-4 ? (
             <>Nothing gets through. The first polariser leaves an electric field along its own axis, and none of that lies along the last. Now add another polariser between them.</>
           ) : crossed && between > 0 && pieces.every((q) => q.kind === 'polariser') ? (
-            <>The first and last are still crossed and let nothing through by themselves. {between === 1 ? 'The one in the middle lets' : `The ${between} between them let`} {fmt(100 * out.share, 1)}% through. A polariser does more than block light. What it lets by, it turns.</>
+            <>The first and last are still crossed and let nothing through by themselves. {between === 1 ? 'The one in the middle lets' : `The ${['', '', 'two', 'three', 'four', 'five', 'six'][between] || between} between them let`} {fmt(100 * out.share, 1)}% through. A polariser does more than block light. What it lets by, it turns.</>
           ) : round > 0.99 ? (
             <>The quarter-wave plate holds one half of the field back by a quarter of a wave, and the electric field goes round and round without changing size. Glasses for films in 3D sort the two eyes’ pictures by which way it turns.</>
           ) : pieces.some((q) => q.kind === 'half') ? (
