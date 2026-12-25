@@ -238,7 +238,7 @@ export function checkLines(ls: readonly Line[], classical: boolean): { line: num
     return open;
   };
   for (let i = 0; i < ls.length; i++) {
-    const { f, rule, from, depth, fresh } = ls[i];
+    const { f, rule, from, depth, fresh, term } = ls[i];
     const no = (why: string) => ({ line: i, why });
     const mine = blockOf(i);
     if (mine.length !== depth) return no('its place in the blocks is wrong');
@@ -284,8 +284,8 @@ export function checkLines(ls: readonly Line[], classical: boolean): { line: num
       case '↔ out': ok = a?.k === 'iff' && (same(f, imp(a.a, a.b)) || same(f, imp(a.b, a.a))); break;
       case 'contradiction': ok = classical && !!k && same(k.start.f, not(f)) && k.end.k === 'bot'; break;
       case '∀ in': ok = f.k === 'all' && !!k?.start.fresh && !freeVars(f).has(k.start.fresh) && same(k.end, subst(f.a, f.v, v(k.start.fresh))); break;
-      case '∀ out': ok = a?.k === 'all' && !!ls[i].term && same(f, subst(a.a, a.v, ls[i].term)); break;
-      case '∃ in': ok = f.k === 'ex' && !!ls[i].term && eq(a, subst(f.a, f.v, ls[i].term)); break;
+      case '∀ out': ok = a?.k === 'all' && !!term && same(f, subst(a.a, a.v, term)); break;
+      case '∃ in': ok = f.k === 'ex' && !!term && eq(a, subst(f.a, f.v, term)); break;
       case '∃ out': ok = a?.k === 'ex' && !!k?.start.fresh && !freeVars(f).has(k.start.fresh) && !freeVars(a).has(k.start.fresh) && same(k.start.f, subst(a.a, a.v, v(k.start.fresh))) && same(k.end, f); break;
     }
     if (!ok) return no(rule === 'contradiction' && !classical ? 'proof by contradiction is switched off' : `“${rule}” does not give this from the lines it cites`);

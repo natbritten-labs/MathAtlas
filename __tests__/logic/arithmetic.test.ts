@@ -20,10 +20,10 @@ describe('codes', () => {
   it('factor back into signs', () => {
     const signs = ['∀', 'x', '¬', 'S', 'x', '=', '0'];
     const n = primeCode(signs);
-    expect(primeDecode(n)).toMatchObject({ signs, left: 1n });
-    expect(primeDecode(127n).left).toBe(127n);
-    expect(primeDecode(0n).left).toBe(0n);
-    expect(primeCode(['0', '=', '0'])).toBe(2n * 3n ** 5n * 5n);
+    expect(primeDecode(n)).toMatchObject({ signs, left: BigInt(1) });
+    expect(primeDecode(BigInt(127)).left).toBe(BigInt(127));
+    expect(primeDecode(BigInt(0)).left).toBe(BigInt(0));
+    expect(primeCode(['0', '=', '0'])).toBe(BigInt(2) * BigInt(3) ** BigInt(5) * BigInt(5));
     expect(PRIME_SIGNS.length).toBe(12);
   });
 });
@@ -38,19 +38,19 @@ describe('sentences about themselves', () => {
     }
     const g = selfReference(read('Even(x)'));
     // Its code ends with the code of “)”, which is 33.
-    expect(g.code % 100n).toBe(33n);
+    expect(g.code % BigInt(100)).toBe(BigInt(33));
     expect(decideByCounting(g.sentence)).toBe(false);
-    expect(decideByCounting(selfReference(read('Long(x)')).sentence)).toBe(g.code >= 10n ** 100n);
+    expect(decideByCounting(selfReference(read('Long(x)')).sentence)).toBe(g.code >= BigInt(10) ** BigInt(100));
     expect(decideByCounting(selfReference(read('¬Prov(x)')).sentence)).toBeNull();
     expect(diagonal(encode(read('Even(2)')))).toBe(encode(read('Even(2)')));
-    expect(diagonal(12n)).toBeNull();
-    expect(diagonal(98n)).toBeNull();
+    expect(diagonal(BigInt(12))).toBeNull();
+    expect(diagonal(BigInt(98))).toBeNull();
   });
   it('tests primes', () => {
     const small = [...Array(500).keys()].filter((n) => n > 1 && [...Array(n).keys()].slice(2).every((d) => n % d));
     for (let n = 0; n < 500; n++) expect(probablyPrime(BigInt(n))).toBe(small.includes(n));
-    expect(probablyPrime(2n ** 127n - 1n)).toBe(true);
-    expect(probablyPrime(561n * 1105n)).toBe(false);
+    expect(probablyPrime(BigInt(2) ** BigInt(127) - BigInt(1))).toBe(true);
+    expect(probablyPrime(BigInt(561) * BigInt(1105))).toBe(false);
   });
 });
 

@@ -223,7 +223,7 @@ export function typeOf(t: Lam): Typed {
         return atom(s);
       }
       if (x.op === 'top') return TOP;
-      if (x.op === 'bot') return BOT;
+      if (!('a' in x)) return BOT;
       const [a, b] = [read(x.a), read(x.b)];
       return x.op === 'imp' ? (b.k === 'bot' ? not(a) : imp(a, b)) : x.op === 'and' ? and(a, b) : or(a, b);
     };

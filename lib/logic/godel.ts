@@ -71,22 +71,22 @@ export function primeCode(signs: readonly string[]): bigint {
     const e = PRIME_SIGNS.indexOf(s as '0') + 1;
     if (!e) throw new Error(`“${s}” has no code here`);
     return n * BigInt(PRIMES[i]) ** BigInt(e);
-  }, 1n);
+  }, BigInt(1));
 }
 export type Factored = { signs: string[]; powers: { prime: number; power: number }[]; left: bigint };
 /** Take the number apart again. `left` is 1 when it was the code of a string. */
 export function primeDecode(n: bigint): Factored {
   const powers: Factored['powers'] = [];
   let left = n;
-  if (n > 0n)
+  if (n > BigInt(0))
     for (const p of PRIMES) {
       let e = 0;
-      while (left % BigInt(p) === 0n) {
+      while (left % BigInt(p) === BigInt(0)) {
         left /= BigInt(p);
         e++;
       }
       powers.push({ prime: p, power: e });
-      if (left === 1n) break;
+      if (left === BigInt(1)) break;
     }
   return { powers, signs: powers.map(({ power }) => PRIME_SIGNS[power - 1] ?? '?'), left };
 }
@@ -159,31 +159,31 @@ export function selfReference(property: Formula): SelfReference {
 /* ------------------------------------------------------------ evaluating sentences about numbers */
 
 export function modPow(b: bigint, e: bigint, m: bigint): bigint {
-  let out = 1n;
+  let out = BigInt(1);
   let x = b % m;
-  for (let k = e; k > 0n; k >>= 1n) {
-    if (k & 1n) out = (out * x) % m;
+  for (let k = e; k > BigInt(0); k >>= BigInt(1)) {
+    if (k & BigInt(1)) out = (out * x) % m;
     x = (x * x) % m;
   }
   return out;
 }
 /** Miller and Rabin's test. A “no” is certain; a “yes” for a long number is only overwhelmingly likely. */
 export function probablyPrime(n: bigint): boolean {
-  if (n < 2n) return false;
-  const small = [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n, 37n];
-  for (const p of small) if (n % p === 0n) return n === p;
-  let d = n - 1n;
+  if (n < BigInt(2)) return false;
+  const small = [BigInt(2), BigInt(3), BigInt(5), BigInt(7), BigInt(11), BigInt(13), BigInt(17), BigInt(19), BigInt(23), BigInt(29), BigInt(31), BigInt(37)];
+  for (const p of small) if (n % p === BigInt(0)) return n === p;
+  let d = n - BigInt(1);
   let r = 0;
-  while (!(d & 1n)) {
-    d >>= 1n;
+  while (!(d & BigInt(1))) {
+    d >>= BigInt(1);
     r++;
   }
   return small.every((a) => {
     let x = modPow(a, d, n);
-    if (x === 1n || x === n - 1n) return true;
+    if (x === BigInt(1) || x === n - BigInt(1)) return true;
     for (let i = 1; i < r; i++) {
       x = (x * x) % n;
-      if (x === n - 1n) return true;
+      if (x === n - BigInt(1)) return true;
     }
     return false;
   });
@@ -196,7 +196,7 @@ export function termNumber(t: Term): bigint | null {
   const [a, b] = as as bigint[];
   if (t.name === '+') return a + b;
   if (t.name === '·') return a * b;
-  if (t.name === 'S') return a + 1n;
+  if (t.name === 'S') return a + BigInt(1);
   return t.name === 'D' ? diagonal(a) : null;
 }
 /** True, false, or null when working it out is not a finite calculation done here. */
@@ -221,10 +221,10 @@ export function decideByCounting(f: Formula): boolean | null {
     case '=': return a === b;
     case '<': return a < b;
     case '≤': return a <= b;
-    case 'Even': return a % 2n === 0n;
+    case 'Even': return a % BigInt(2) === BigInt(0);
     case 'Prime': return probablyPrime(a);
     // Long(n): n has more than a hundred digits.
-    case 'Long': return a >= 10n ** 100n;
+    case 'Long': return a >= BigInt(10) ** BigInt(100);
     default: return null;
   }
 }
@@ -344,7 +344,7 @@ export function proveSum(a: number, b: number): Formula[] {
   };
   const eq = (s: Term, t: Term) => atom('=', s, t);
   const plus = (s: Term, t: Term) => fn('+', s, t);
-  const use = (g: Formula, t: Term): Formula => {
+  const instance = (g: Formula, t: Term): Formula => {
     if (g.k !== 'all') throw new Error('not a “for all”');
     const h = subst(g.a, g.v, t);
     say(imp(g, h));
@@ -352,9 +352,9 @@ export function proveSum(a: number, b: number): Formula[] {
   };
   const A = strokes(a);
   // A + 0 = A
-  let have = use(say(Q[3].f), A);
+  let have = instance(say(Q[3].f), A);
   for (let k = 0; k < b; k++) {
-    const step = use(use(say(Q[4].f), A), strokes(k));
+    const step = instance(instance(say(Q[4].f), A), strokes(k));
     const sum = plus(A, strokes(k));
     const total = strokes(a + k);
     say(imp(have, eq(S(sum), S(total))));

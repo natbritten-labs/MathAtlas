@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { all, atom, freeVars, key, letters, parse, read, same, show, subst, substCarelessly, v, fn, type Formula } from '@/lib/logic/formula';
-import { column, equivalent, isTautology, kind, reachable, smallFormulas, TOOLS, trapsHolding, value, rowOf } from '@/lib/logic/truth';
+import { column, equivalent, isTautology, kind, reachable, TOOLS, trapsHolding, value, rowOf } from '@/lib/logic/truth';
 import { applyLaw, blocks, covers, fromBlocks, minimalCover, nextSpot, nnf, primes, tseitin } from '@/lib/logic/forms';
 import { buildBdd, countTrue, sift, trace } from '@/lib/logic/bdd';
 import { checkRefutation, solve, Solver, type Lit } from '@/lib/logic/sat';
