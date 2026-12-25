@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { makeRng } from '@/lib/combinatorics/random';
 import { CornerGrowth, GrowingShape, cornerProfile, limitProfile, turnedEdge } from '@/lib/combinatorics/tableaux';
@@ -32,31 +32,46 @@ export function GrowingShapes() {
   const box = useRef<HTMLDivElement>(null);
   const rings = useRef<number[][]>([]);
   const grower = useRef<Grower | null>(null);
+  /** The row that grew at each step, so that every earlier moment of the shape can be shown again at once. */
+  const history = useRef<number[]>([]);
+  const [n, setShown] = useState(1000);
   const [version, setVersion] = useState(0);
+  const step = (g: Grower) => {
+    history.current.push(g.step());
+    // A ring at every fourth whole square root, so rings are equally wide.
+    if (Number.isInteger(Math.sqrt(g.count) / 4)) rings.current.push([...g.shape]);
+  };
+  const job = useRef(0);
+  useEffect(() => () => cancelAnimationFrame(job.current), []);
+  /** Goes to a size: back through the history, or on in short turns between frames. */
   const growTo = (goal: number) => {
-    const g = grower.current!;
-    while (g.count < goal) {
-      g.step();
-      // A ring at every fourth whole square root, so rings are equally wide.
-      if (Number.isInteger(Math.sqrt(g.count) / 4)) rings.current.push([...g.shape]);
-    }
-    setVersion((v) => v + 1);
+    cancelAnimationFrame(job.current);
+    const go = () => {
+      const g = grower.current!;
+      const until = performance.now() + 10;
+      while (g.count < goal && (g.count % 64 !== 0 || performance.now() < until)) step(g);
+      setShown(Math.min(goal, g.count));
+      if (g.count < goal) job.current = requestAnimationFrame(go);
+    };
+    go();
   };
   const fresh = (r: Rule, goal: number) => {
     grower.current = make(r, rng.current);
     rings.current = [];
+    history.current = [];
+    setVersion((v) => v + 1);
     growTo(goal);
   };
   if (!grower.current) {
     const g = make('cards', rng.current);
     grower.current = g;
-    while (g.count < 1000) {
-      g.step();
-      if (Number.isInteger(Math.sqrt(g.count) / 4)) rings.current.push([...g.shape]);
-    }
+    while (g.count < 1000) step(g);
   }
-  const n = grower.current.count;
-  const shape = useMemo(() => [...grower.current!.shape], [version]); // eslint-disable-line react-hooks/exhaustive-deps
+  const shape = useMemo(() => {
+    const rows: number[] = [];
+    for (let k = 0; k < n; k++) rows[history.current[k]] = (rows[history.current[k]] ?? 0) + 1;
+    return rows;
+  }, [n, version]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const trial = (times: number) => {
     setRuns((old) => {
@@ -117,10 +132,18 @@ export function GrowingShapes() {
     const outline = (s: readonly number[]) => {
       ctx.beginPath();
       ctx.moveTo(X(0), Y(0));
-      for (const [a, b] of turnedEdge(s)) ctx.lineTo(X(a / root), Y(b / root));
+      // Steps finer than two pixels are thinned out: nobody can see them, and fifty rings have thousands.
+      let [px, py] = [Infinity, Infinity];
+      const edges = turnedEdge(s);
+      edges.forEach(([a, b], k) => {
+        const [x, y] = [X(a / root), Y(b / root)];
+        if (k && k < edges.length - 1 && Math.abs(x - px) + Math.abs(y - py) < 2) return;
+        ctx.lineTo(x, y);
+        [px, py] = [x, y];
+      });
       ctx.closePath();
     };
-    const layers = [...rings.current, shape];
+    const layers = [...rings.current.slice(0, Math.floor(Math.sqrt(n) / 4)), shape];
     for (let i = layers.length - 1; i >= 0; i--) {
       outline(layers[i]);
       ctx.fillStyle = colour[i % colour.length];
@@ -153,7 +176,7 @@ export function GrowingShapes() {
     label(ctx, 'first column', 10, h - 40, INK.dim);
     label(ctx, 'first row', w - 10, h - 40, INK.dim, 'right');
     label(ctx, `${count(n)} squares`, w / 2, 14, INK.text, 'center');
-  }, [version, view, rule, runs]);
+  }, [shape, view, rule, runs]);
 
   const mean = runs.total ? runs.sum / runs.total : 0;
   const deviation = runs.total > 1 ? Math.sqrt(Math.max(0, runs.squares / runs.total - mean * mean)) : 0;
@@ -171,7 +194,7 @@ export function GrowingShapes() {
               <Key colour={INK.exact} dashed>limit curve</Key>
             </Legend>
             <OptionGroup aria-label="Rule of growth" value={rule} onValueChange={(r) => { setRule(r); setRunning(false); fresh(r, target); }} options={[{ value: 'cards', label: 'Insert random numbers' }, { value: 'corners', label: 'Any corner, equally likely' }]} />
-            <LabeledSlider label="Squares" min={1} max={200} value={Math.round(Math.sqrt(target))} displayValue={count(n)} onValueChange={(v) => { setRunning(false); setTarget(v * v); if (v * v < n) fresh(rule, v * v); else growTo(v * v); }} />
+            <LabeledSlider label="Squares" min={1} max={200} value={Math.round(Math.sqrt(target))} displayValue={count(n)} onValueChange={(v) => { setRunning(false); setTarget(v * v); growTo(v * v); }} />
             <div className="flex flex-wrap gap-2">
               <ActionButton primary onClick={() => { if (n >= MOST) { fresh(rule, 1); setTarget(1); } setRunning(!running); }}>{running ? 'Pause' : 'Grow'}</ActionButton>
               <ActionButton onClick={() => { fresh(rule, 1); setTarget(1); }}>Start from one square</ActionButton>

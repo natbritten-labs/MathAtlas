@@ -1,10 +1,10 @@
 'use client';
 
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider, ToggleButton } from '@/components/shared/DemoControls';
-import { FRESH, NORTH, SLIDE, SOUTH, WEST, aztecCount, direction, emptyAztec, frozenShare, shuffleStep, turnPair, type Aztec } from '@/lib/combinatorics/dominoes';
+import { FRESH, NORTH, SLIDE, SOUTH, WEST, aztecCount, direction, emptyAztec, frozenShare, shuffleStep, turnMany, turnPair, type Aztec } from '@/lib/combinatorics/dominoes';
 import { full, show } from '@/lib/combinatorics/exact';
-import { below, makeRng, type Rng } from '@/lib/combinatorics/random';
+import { makeRng, type Rng } from '@/lib/combinatorics/random';
 import { DemoCallout, INK, Key, Legend, count, percent, useCanvas, useSimLoop, useStill } from '../shared/kit';
 
 /** One colour for each direction in which a domino slides: up, down, to the two sides. */
@@ -13,6 +13,25 @@ const grown = (order: number, rng: Rng, across: number): Aztec => {
   let a = emptyAztec();
   while (a.order < order) a = shuffleStep(a, rng, across);
   return a;
+};
+
+const PIXELS = COLOURS.map((c) => (c ? parseInt(c.slice(5, 7) + c.slice(3, 5) + c.slice(1, 3), 16) | 0xff000000 : 0));
+/** The tiling with one pixel for each square of the board, or null where the browser cannot give a canvas. */
+const bitmap = ({ order, tiles }: Aztec): HTMLCanvasElement | null => {
+  const s = 2 * order;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = s;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+  const image = ctx.createImageData(s, s);
+  const pixels = new Int32Array(image.data.buffer);
+  for (let i = 0; i < tiles.length; i++) {
+    if (!tiles[i]) continue;
+    const c = direction(tiles[i]);
+    pixels[i] = pixels[i + (c === NORTH || c === SOUTH ? 1 : s)] = PIXELS[c];
+  }
+  ctx.putImageData(image, 0, 0);
+  return canvas;
 };
 
 /** Domino shuffling: a random tiling of the Aztec diamond grows by sliding, and its corners freeze. */
@@ -34,7 +53,8 @@ export function AztecDiamond() {
     // Slow enough to follow while the diamond is small, faster and faster later on.
     let u = t + dt * (still ? 60 : 1.1 + (n / 7) ** 1.5);
     let a = tiling;
-    for (let k = 0; u >= 1 && k < 4; k++) {
+    const until = performance.now() + 10;
+    for (let k = 0; u >= 1 && k < 4 && performance.now() < until; k++) {
       if (run === 'step' || a.order >= goal) {
         setRun('off');
         u = 1;
@@ -59,20 +79,28 @@ export function AztecDiamond() {
     view.current = { x: cx, y: cy, k };
     const gap = k > 5 ? Math.min(1.5, k * 0.08) : 0;
     const s = 2 * n;
-    for (let c = 1; c <= 4; c++) {
-      ctx.fillStyle = COLOURS[c];
-      for (let i = 0; i < tiling.tiles.length; i++) {
-        const code = tiling.tiles[i];
-        if (!code || direction(code) !== c) continue;
-        const fresh = code > FRESH;
+    // Too small for gaps between them: colour square by square in one bitmap, which stays quick at any order.
+    const flat = part === 1 && !gap ? bitmap(tiling) : null;
+    if (flat) {
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(flat, cx - n * k, cy - n * k, s * k, s * k);
+    }
+    // One path for each colour, and one more for its new pairs: those fade in, the others only slide.
+    for (let c = 1; c <= 4 && !flat; c++) {
+      const lying = c === NORTH || c === SOUTH;
+      const [ww, hh] = lying ? [2 * k, k] : [k, 2 * k];
+      for (const fresh of [false, true]) {
         const back = fresh ? 0 : 1 - part;
-        const x = (i % s) - n - SLIDE[c][0] * back;
-        const y = Math.floor(i / s) - n - SLIDE[c][1] * back;
-        const lying = c === NORTH || c === SOUTH;
-        const [ww, hh] = lying ? [2, 1] : [1, 2];
-        // New pairs fade in; the others only slide.
+        ctx.fillStyle = COLOURS[c];
         ctx.globalAlpha = fresh ? part : 1;
-        ctx.fillRect(cx + x * k + gap, cy + y * k + gap, ww * k - 2 * gap + (gap ? 0 : 0.4), hh * k - 2 * gap + (gap ? 0 : 0.4));
+        ctx.beginPath();
+        for (let i = 0; i < tiling.tiles.length; i++) {
+          if (tiling.tiles[i] !== (fresh ? c + FRESH : c)) continue;
+          const x = (i % s) - n - SLIDE[c][0] * back;
+          const y = Math.floor(i / s) - n - SLIDE[c][1] * back;
+          ctx.rect(cx + x * k + gap, cy + y * k + gap, ww - 2 * gap, hh - 2 * gap);
+        }
+        ctx.fill();
       }
     }
     ctx.globalAlpha = 1;
@@ -97,10 +125,33 @@ export function AztecDiamond() {
     setTouched(true);
     setT(1);
   };
+  const wanted = useRef<{ order: number; p: number } | null>(null);
+  const job = useRef(0);
+  useEffect(() => () => cancelAnimationFrame(job.current), []);
+  /** A fresh tiling. Large ones grow in short turns between frames; a newer wish waits for the one at work. */
   const again = (order: number, p = across) => {
-    setTiling(grown(order, rng.current, p));
-    setT(1);
     setTouched(false);
+    wanted.current = { order, p };
+    if (job.current) return;
+    const begin = (): void => {
+      const wish = wanted.current!;
+      wanted.current = null;
+      let a = emptyAztec();
+      const go = () => {
+        const until = performance.now() + 14;
+        while (a.order < wish.order && performance.now() < until) a = shuffleStep(a, rng.current, wish.p);
+        if (a.order < wish.order) {
+          job.current = requestAnimationFrame(go);
+          return;
+        }
+        job.current = 0;
+        setTiling(a);
+        setT(1);
+        if (wanted.current) begin();
+      };
+      go();
+    };
+    begin();
   };
   const fair = across === 0.5;
   return (
@@ -117,7 +168,12 @@ export function AztecDiamond() {
         </Legend>
         <div className="flex flex-wrap items-center gap-2">
           <ActionButton primary onClick={() => {
-            if (!running && n >= goal) again(1);
+            if (!running && n >= goal) {
+              // Small enough to be ready at once, so that the growth starts from it.
+              setTiling(grown(1, rng.current, across));
+              setTouched(false);
+              setT(1);
+            }
             setRun(running ? 'off' : 'on');
           }}>{running ? 'Pause' : n >= goal ? 'Grow it again from 1' : 'Let it grow'}</ActionButton>
           <ActionButton disabled={running || n >= 200} onClick={() => {
@@ -128,9 +184,7 @@ export function AztecDiamond() {
           }}>One step</ActionButton>
           <ActionButton onClick={() => { setRun('off'); again(Math.max(1, n)); }}>Another of this size</ActionButton>
           <ActionButton disabled={running || n < 2} onClick={() => {
-            let a = tiling;
-            for (let i = 0; i < 6 * n * n; i++) a = turnPair(a, below(2 * n, rng.current), below(2 * n, rng.current)) ?? a;
-            setTiling(a);
+            setTiling(turnMany(tiling, 6 * n * n, rng.current));
             setTouched(true);
             setT(1);
           }}>Turn many pairs at random</ActionButton>
@@ -146,11 +200,13 @@ export function AztecDiamond() {
           {running || t < 1
             ? 'At each step dominoes that face each other vanish, the rest slide one square the way their colour says, and every hole that opens is filled with a pair, lying or standing by the toss of a coin.'
             : touched
-              ? 'You turned dominoes, and the result is still a tiling. The corners barely notice, because deep inside them no two dominoes lie side by side.'
+              ? n < 15
+                ? 'You turned dominoes, and the result is still a tiling. Such turns, one after another, lead from any tiling of the diamond to any other.'
+                : 'You turned dominoes, and the result is still a tiling. The corners barely notice, because deep inside them no two dominoes fill a square.'
               : n < 15
                 ? `Order ${n} is small, and the frozen corners have hardly begun to show. Let it grow. You can also tap two dominoes that lie side by side to turn them.`
                 : fair
-                  ? `Every tiling of this diamond had the same chance. Even so, the four corners are in perfect order and all the disorder stays inside a circle.`
+                  ? `Every tiling of this diamond had the same chance. Even so, the four corners are in order and nearly all the disorder stays inside a circle.`
                   : `With a biased coin the tilings are no longer equally likely, and the circle becomes an ellipse. The frozen corners are still there.`}
         </DemoCallout>
       </DemoControls>
