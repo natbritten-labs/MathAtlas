@@ -1,139 +1,71 @@
+import React from 'react';
 import type { Metadata } from 'next';
 import { NumberTheoryPageLayout } from '@/components/NumberTheory/NumberTheoryPageLayout';
-import { PrimeCountingFunctionPlot } from '@/components/NumberTheory/PrimeCountingFunctionPlot';
-import { PrimeGapsExplorer } from '@/components/NumberTheory/PrimeGapsExplorer';
-import { PrimeSpiralVisualizer } from '@/components/NumberTheory/PrimeSpiralVisualizer';
-import { BertrandsPostulateDemo } from '@/components/NumberTheory/BertrandsPostulateDemo';
-import { PageHeader, SectionHeader, SummaryCard } from '@/components/NumberTheory/ui/Cards';
-import { DeepDive } from '@/components/shared/DeepDive';
+import { Closing, Drawer, Fact, LessonLink, Opening, Part, Prose } from '@/components/NumberTheory/shared/Part';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { PrimeCountingFunctionPlot } from '@/components/NumberTheory/Distribution/PrimeCountingFunctionPlot';
+import { PrimeGapsExplorer } from '@/components/NumberTheory/Distribution/PrimeGapsExplorer';
+import { BertrandsPostulateDemo } from '@/components/NumberTheory/Distribution/BertrandsPostulateDemo';
 
 export const metadata: Metadata = {
-  title: 'Prime Distribution & the Prime Counting Function | Number Theory',
-  description:
-    'Explore how primes thin out among integers, the Prime Number Theorem, prime gaps, and spiral visualizations.',
+  title: 'Prime Number Theorem, Prime Gaps and Bertrand’s Postulate | Number Theory | MathAtlas',
+  description: 'Count primes to ten million against three formulas, look at the primes near a 60-digit number and weigh the proof that a prime lies between n and 2n.',
 };
 
 export default function PrimeDistributionPage() {
   return (
     <NumberTheoryPageLayout slug="prime-distribution">
-      {/* Introduction */}
-      <PageHeader title="How Are Primes Distributed?" theme="amber">
-        <p>
-          Primes thin out as numbers grow, yet they never run dry. Up close they look random;
-          from far away they follow a smooth, predictable curve.
-        </p>
-      </PageHeader>
+      <Opening title="The Distribution of Primes">
+        One by one, primes seem to turn up as they please. Counted in bulk, they are remarkably regular. At about fifteen Gauss filled spare quarters of an hour by counting them in blocks of a thousand, and he noticed that near a large number <em>n</em> about one in ln <em>n</em> is prime. It took a century to prove.
+      </Opening>
 
-      {/* Demo 1: Prime Counting Function */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="The Prime Counting Function"
-          theme="amber"
-          description={
-            <p className="mb-0">
-              Slide x and compare the staircase &pi;(x) with x/ln(x) and Li(x). Notice how much
-              closer Li(x) hugs the count.
-            </p>
-          }
-        />
-        <PrimeCountingFunctionPlot />
-        <DeepDive title="The Prime Counting Function" accentColor="amber">
-          <p>
-            Primes become rarer as numbers grow, but <em>how much</em> rarer? The <strong>Prime
-            Number Theorem</strong> (proved independently by Hadamard and de la Vallée-Poussin
-            in 1896) gives the answer: the number of primes up to x is approximately x/ln(x).
-          </p>
-          <p>
-            But while the global trend is smooth, the local behavior of primes is wildly
-            irregular. Prime gaps fluctuate unpredictably, and geometric arrangements of primes
-            reveal mysterious patterns that remain unexplained to this day.
-          </p>
-          <p>
-            The function &pi;(x) counts primes up to x. Compare it with two
-            approximations: x/ln(x) (crude but famous) and Li(x), the logarithmic integral
-            (far more accurate). Watch them converge as x grows &mdash; this
-            is the Prime Number Theorem in action.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="Counting Primes"
+        intro={<>The amber staircase goes up one step at every prime. Slide <em>x</em> from ten to ten million and see how closely three formulas follow it.</>}
+        demo={<PrimeCountingFunctionPlot />}
+        minHeight={940}
+      >
+        <Fact kind="Theorem" name="The prime number theorem, 1896">
+          Write π(<em>x</em>) for the number of primes up to <em>x</em>. Then π(<em>x</em>) divided by <em>x</em> / ln <em>x</em> tends to 1 as <em>x</em> grows.
+        </Fact>
+        <Drawer title="Two better guesses">
+          <p>The chance 1 / ln <em>t</em> changes slowly as <em>t</em> grows, so it is better to add it up along the way than to use its value at the end. That gives the logarithmic integral li(<em>x</em>), which Gauss preferred. Riemann noticed that li(<em>x</em>) really counts squares, cubes and higher powers of primes as well, with smaller weights. Taking those off gives his R(<em>x</em>).</p>
+          <p>Jacques Hadamard and Charles-Jean de la Vallée Poussin proved the theorem independently in 1896, using complex numbers. Atle Selberg and Paul Erdős found proofs without them in 1948.</p>
+        </Drawer>
+      </Part>
 
-      {/* Demo 2: Prime Gaps */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="Prime Gaps"
-          theme="amber"
-          description={
-            <p className="mb-0">
-              Look at the gaps between consecutive primes, then switch to the histogram. Twin
-              primes, with gap 2, keep turning up.
-            </p>
-          }
-        />
-        <PrimeGapsExplorer />
-        <DeepDive title="Prime Gaps" accentColor="amber">
-          <p>
-            The gaps between consecutive primes reveal the local irregularity beneath the
-            smooth global trend. <strong>Twin primes</strong> (gap 2) are the closest pairs,
-            while large gaps also appear. The twin prime conjecture &mdash; that there
-            are infinitely many twin primes &mdash; remains one of the great open problems.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="Neighbourhoods and Deserts"
+        intro={<>Go anywhere on the number line, up to sixty digits out, and look at the next 1,500 numbers. Then build a desert as long as you like, on purpose.</>}
+        demo={<PrimeGapsExplorer />}
+        minHeight={960}
+      >
+        <Prose>
+          On average the gap near <em>n</em> is ln <em>n</em>. Gaps of any length occur, because <em>k</em>! + 2, <em>k</em>! + 3, …, <em>k</em>! + <em>k</em> are all composite. Small gaps never die out either: Yitang Zhang proved in 2013 that some fixed gap occurs infinitely often.
+        </Prose>
+      </Part>
 
-      {/* Demo 3: Prime Spirals */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="Prime Spirals"
-          theme="yellow"
-          description={
-            <p className="mb-0">
-              Each n sits at angle 2&pi;&radic;n and radius &radic;n. Look for the curved lines
-              of primes, then compare with the Archimedes spiral.
-            </p>
-          }
-        />
-        <PrimeSpiralVisualizer />
-        <DeepDive title="Prime Spirals" accentColor="amber">
-          <p>
-            Beyond the Ulam spiral, other geometric arrangements reveal different prime
-            patterns. The <strong>Sacks spiral</strong> places n at angle 2&pi;&radic;n
-            and radius &radic;n, producing striking radial lines of primes that correspond
-            to quadratic polynomials.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="Always a Prime Between n and 2n"
+        intro={<>This proof works by weighing. The middle number in a row of Pascal’s triangle is huge, and its small primes are not heavy enough to account for it. Touch a prime to see how much of it is left, then slide <em>n</em> up until the scales tip.</>}
+        demo={<BertrandsPostulateDemo />}
+        minHeight={900}
+      >
+        <Fact kind="Theorem" name="Chebyshev, 1852">
+          For every whole number <em>n</em> ≥ 1 there is a prime <em>p</em> with <em>n</em> &lt; <em>p</em> ≤ 2<em>n</em>.
+        </Fact>
+      </Part>
 
-      {/* Demo 4: Bertrand's Postulate */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="Bertrand's Postulate"
-          theme="yellow"
-          description={
-            <p className="mb-0">
-              Slide n and look between n and 2n. There is always at least one prime there.
-            </p>
-          }
-        />
-        <BertrandsPostulateDemo />
-        <DeepDive title="Bertrand's Postulate" accentColor="amber">
-          <p>
-            Despite their irregularity, primes are never too sparse: for every n &gt; 1,
-            there is always a prime between n and 2n. This was conjectured by Bertrand
-            (1845) and proved by Chebyshev (1850), with a famously elegant proof later
-            given by Erdős at age 19.
-          </p>
-        </DeepDive>
-      </section>
-
-      {/* Key takeaways */}
-      <SummaryCard title="Key Takeaways" theme="green">
-        <ul className="space-y-1 list-disc list-inside">
-          <li>The Prime Number Theorem: &pi;(x) ~ x/ln(x)</li>
-          <li>Prime gaps and the twin prime conjecture</li>
-          <li>Geometric patterns in spiral arrangements</li>
-          <li>Bertrand&apos;s Postulate: primes are always nearby</li>
-        </ul>
-      </SummaryCard>
+      <Closing
+        points={[
+          'Near a large number n, about one number in ln n is prime.',
+          'li(x) and Riemann’s R(x) are far better guesses than x / ln x.',
+          'There are runs of composite numbers as long as you like.',
+          'There is always a prime between n and 2n.',
+        ]}
+      >
+        <LessonLink slug="primes-in-progressions">Primes in Progressions</LessonLink> for primes sorted by remainder, <LessonLink slug="zeta-function">The Zeta Function</LessonLink> for where the wobbles come from, <ModuleLink href="/riemann-hypothesis/the-prime-staircase">The Prime Staircase</ModuleLink> for the size of the error, <ModuleLink href="/twin-primes">Twin Primes</ModuleLink> for the smallest gaps, and <ModuleLink href="/goldbach-conjecture">Goldbach’s Conjecture</ModuleLink> for sums of two primes.
+      </Closing>
     </NumberTheoryPageLayout>
   );
 }

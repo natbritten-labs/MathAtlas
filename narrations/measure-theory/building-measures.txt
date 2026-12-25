@@ -1,0 +1,11 @@
+A shop sells tiles. Some cover one point, some cover two, and one covers everything. You want to cover a set of points as cheaply as you can. That cheapest cost is defined for every set, and it is where measures come from.
+
+But cost is not yet a measure. If the shop gives a discount on large tiles, two points can cost less together than they do apart. A measure has to add up.
+
+In nineteen fourteen Constantin Carathéodory found the way out. Don't blame the prices. Ask which sets behave. Take a set and use it as a knife. If it cuts every other set into two parts whose costs add up to the cost of the whole, it passes. In the first demonstration, the sets that pass have teal bars. Drag the violet dots to change the prices and watch sets pass and fail. The ones that pass always form a sigma algebra, and on them, cost is a true measure.
+
+The second demonstration weighs a line. The rose curve says how much mass lies up to each point. It can only go up. Where it is steep, the sand below is thick. Where it is level, there is none. And if the curve jumps, a single point has weight. Press the button that weighs one point, and see.
+
+If the curve is a straight diagonal, you get ordinary length back.
+
+The third starts with one unit of mass and splits it between two halves, then splits each half, and so on for ever. Even splits give length again. Now try a bias, three tenths to one side and seven tenths to the other, at every level. The mass crowds into thinner and thinner places. In the end all of it sits on a set of length zero, though no single point has any. Nothing jumps, and yet there is no density to be found. Mass can be spread in ways that no smooth picture of a hill would suggest.

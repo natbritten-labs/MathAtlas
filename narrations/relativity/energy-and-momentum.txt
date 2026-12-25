@@ -1,0 +1,9 @@
+It is the most famous equation there is. E equals m c squared. And it is only half of a better one.
+
+In the first demo, every lump has an arrow. Up is energy, across is momentum. Speed a lump up and the tip of its arrow slides along a curve, leaning further and further towards the yellow line of light, and never touching it. The length of the arrow, measured the way spacetime measures lengths, does not change at all. That length is the mass. When the lump stands still, the arrow points straight up, and all its energy is m c squared.
+
+Now let two lumps collide and stick. Add their arrows and you get the orange one. Its mass is more than the two masses together. Nothing was added. The energy of motion has gone inside, as heat, and heat weighs something. Try turning them into light. Neither flash has any mass, but the pair of them does.
+
+That sounds like an accounting trick, until you use it to find a particle. The second demo holds five thousand real collisions from the Large Hadron Collider. In each one, two muons flew out. Did they come from something? Add their two arrows and take the length. Mostly you get nothing special. But as the collisions pile up, three heaps grow out of the background. Drag the marker to the one near ninety-one. That is the Z boson. It lived for less than a millionth of a billionth of a billionth of a second. You have just weighed it.
+
+The third demo is about prices. To make something heavy, you must bring enough energy, and you cannot spend it all, because the wreckage has to carry the momentum away. Fire a beam at a target standing still, and watch the pieces. They all fly on together, and most of your energy flies with them. Let two beams meet head-on, and you can spend everything. That is why the great machines are rings with two beams, running opposite ways.

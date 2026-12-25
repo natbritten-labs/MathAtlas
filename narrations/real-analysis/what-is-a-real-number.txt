@@ -1,0 +1,13 @@
+What is the square root of two? You might say, one point four one four, and so on. But what does "and so on" mean? Nobody has seen all of the digits, and nobody will.
+
+What we really have is a promise. Tell me how accurate you want the answer to be, and I will give you a fraction that is that accurate. A real number is a promise of this kind.
+
+To make this precise, look at a list of fractions, and ask whether its terms crowd together. Not just neighbours: from some point on, any two terms have to be close, however far apart they are in the list. In the first picture, every dot compares two terms, and green means close. You need a whole square of green, reaching all the way out. The sums of one, a half, a third, a quarter and so on never manage it. Their steps shrink to nothing, but there is only ever a green band along the diagonal. The sums keep growing for ever.
+
+A list that does crowd together is called a Cauchy sequence. Notice that we never had to say what it approaches. The list itself is the number.
+
+The same number can wear different faces. Take a rectangle whose height is one and whose width is your number. Cut off the largest square that fits, and again, and again. If the number is a fraction, the squares use up the rectangle in the end. For the square root of two, there is one square, then two, then two again, for ever, because the piece that is left over always has the same shape as the piece before it.
+
+And how do you know when two numbers are equal? This is stranger than it sounds. If they are different, enough digits will show it. If they are equal, the digits just keep agreeing, and no bell ever rings. One famous number, e to the power of pi times the square root of one hundred and sixty-three, agrees with a whole number for twelve decimal places after the point. Then it parts.
+
+So digits can prove that two numbers differ. To prove that they are equal, you have to think.

@@ -1,39 +1,24 @@
 'use client';
 
 import React from 'react';
-import { ModulePageLayout, ModuleConfig } from '@/components/shared/ModulePageLayout';
+import { ModulePageLayout, type ModuleConfig } from '@/components/shared/ModulePageLayout';
 import { RealAnalysisIcon } from '@/components/shared/ModuleIcons';
-import {
-  getRealAnalysisPageInfo,
-  getPreviousRealAnalysisPage,
-  getNextRealAnalysisPage,
-} from '@/lib/real-analysis-config';
+import { lessonNavigation } from '@/lib/lesson-navigation';
+import { REAL_ANALYSIS_PAGES } from '@/lib/real-analysis-config';
 
-const REAL_ANALYSIS_CONFIG: ModuleConfig = {
+const CONFIG: ModuleConfig = {
   name: 'Real Analysis',
   route: '/real-analysis',
   accentColor: 'emerald',
   icon: <RealAnalysisIcon />,
 };
 
-interface RealAnalysisPageLayoutProps {
-  slug: string;
-  children: React.ReactNode;
-}
+const navigation = lessonNavigation(REAL_ANALYSIS_PAGES);
 
-export function RealAnalysisPageLayout({
-  slug,
-  children,
-}: RealAnalysisPageLayoutProps) {
+export function RealAnalysisPageLayout({ slug, children }: { slug: string; children: React.ReactNode }) {
   return (
-    <ModulePageLayout
-      slug={slug}
-      moduleConfig={REAL_ANALYSIS_CONFIG}
-      getPageInfo={getRealAnalysisPageInfo}
-      getPreviousPage={getPreviousRealAnalysisPage}
-      getNextPage={getNextRealAnalysisPage}
-    >
-      {children}
+    <ModulePageLayout slug={slug} moduleConfig={CONFIG} {...navigation}>
+      <div className="space-y-12">{children}</div>
     </ModulePageLayout>
   );
 }

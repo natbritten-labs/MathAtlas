@@ -1,64 +1,80 @@
-import Link from 'next/link';
 import type { Metadata } from 'next';
-import {
-  RELATIVITY_PAGES,
-  getTotalRelativityDemos,
-} from '@/lib/relativity-config';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { RelativityIcon } from '@/components/shared/ModuleIcons';
+import { demoCount, getModule } from '@/lib/modules';
+import { RELATIVITY_PAGES } from '@/lib/relativity-config';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: moduleSearchTitle('relativity'),
   description:
-    'Follow light through curved spacetime and compare clocks in different gravitational fields. Explore geodesics, black holes and cosmic expansion.',
+    'Special and general relativity to try for yourself: fly near the speed of light, age less than your twin, bend starlight and find a gravitational wave.',
   keywords: [
+    'special relativity',
     'general relativity',
     'spacetime',
-    'black holes',
-    'gravitational lensing',
-    'gravitational waves',
-    'Einstein equations',
-    'cosmology',
+    'time dilation',
+    'length contraction',
+    'Lorentz transformation',
+    'Minkowski diagram',
+    'light cone',
+    'twin paradox',
+    'ladder paradox',
+    'Terrell rotation',
+    'relativistic aberration',
+    'E = mc²',
+    'invariant mass',
+    'Rindler horizon',
+    'Bell’s spaceship paradox',
+    'Sagnac effect',
+    'equivalence principle',
+    'gravitational redshift',
+    'metric tensor',
     'geodesics',
-    'mathematics education',
+    'perihelion of Mercury',
+    'gravitational lensing',
+    '1919 eclipse',
+    'GPS relativity',
+    'Shapiro delay',
+    'Einstein field equations',
+    'gravitational waves',
+    'LIGO',
+    'cosmology',
+    'dark energy',
+    'Hubble tension',
   ],
   ...moduleShareMetadata('relativity'),
 };
 
 export default function RelativityOverview() {
-  const totalDemos = getTotalRelativityDemos();
-
   return (
     <ModuleOverviewLayout
-      name="General Relativity & Spacetime"
+      name="Relativity"
       route="/relativity"
       accentColor="amber"
       icon={<RelativityIcon size={64} />}
       pages={RELATIVITY_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        {metadata.description}
-        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
+        Light passes everyone at the same speed, however fast they chase it. Take that seriously and
+        clocks disagree, lengths change and mass turns into energy. Add one more fact, that a falling
+        person feels no weight, and gravity becomes the shape of space and time. Here you can try all
+        of it, and check the answers against real clocks, real stars and real gravitational waves.
+        <strong className="mt-2 block text-base text-module">
+          {demoCount(getModule('relativity'))} interactive demos
+        </strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
-        See also:{' '}
-        <Link href="/differential-geometry" className="text-teal-600 dark:text-teal-400 hover:underline">
-          Differential Geometry
-        </Link>
-        {' '}for curved spacetime as a pseudo-Riemannian manifold,{' '}
-        <Link href="/lie-groups" className="text-rose-600 dark:text-rose-400 hover:underline">
-          Lie Groups
-        </Link>
-        {' '}for the Lorentz group of spacetime symmetries,{' '}
-        <Link href="/electromagnetism" className="text-purple-600 dark:text-purple-400 hover:underline">
-          Electromagnetism
-        </Link>
-        {' '}for the prototype field theory that motivated special relativity, and{' '}
-        <Link href="/black-holes" className="text-teal-600 dark:text-teal-400 hover:underline">
-          Black Holes
-        </Link>
-        {' '}for horizons, orbits, ray-traced views and the first images in depth.
+        See also: <ModuleLink href="/black-holes">Black Holes</ModuleLink> for horizons, shadows and
+        the first images, <ModuleLink href="/differential-geometry">Differential Geometry</ModuleLink>{' '}
+        for the mathematics of curved surfaces,{' '}
+        <ModuleLink href="/electromagnetism">Electromagnetism</ModuleLink> for the theory of light that
+        started it all, <ModuleLink href="/classical-mechanics">Classical Mechanics</ModuleLink> for
+        motion at everyday speeds,{' '}
+        <ModuleLink href="/hyperbolic-geometry">Hyperbolic Geometry</ModuleLink> for the space that
+        velocities live in, and <ModuleLink href="/lie-groups">Lie Groups</ModuleLink> for the group of
+        spacetime symmetries.
       </p>
     </ModuleOverviewLayout>
   );

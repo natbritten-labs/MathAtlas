@@ -1,138 +1,85 @@
+import React from 'react';
 import type { Metadata } from 'next';
 import { NumberTheoryPageLayout } from '@/components/NumberTheory/NumberTheoryPageLayout';
-import { EuclideanAlgorithmStepper } from '@/components/NumberTheory/EuclideanAlgorithmStepper';
-import { BezoutIdentityFinder } from '@/components/NumberTheory/BezoutIdentityFinder';
-import { GCDLCMRelationship } from '@/components/NumberTheory/GCDLCMRelationship';
-import { GCDGridVisualization } from '@/components/NumberTheory/GCDGridVisualization';
-import { PageHeader, SectionHeader, SummaryCard } from '@/components/NumberTheory/ui/Cards';
-import { DeepDive } from '@/components/shared/DeepDive';
+import { Closing, Drawer, Fact, LessonLink, Opening, Part } from '@/components/NumberTheory/shared/Part';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { EuclideanAlgorithmStepper } from '@/components/NumberTheory/Euclid/EuclideanAlgorithmStepper';
+import { BezoutIdentityFinder } from '@/components/NumberTheory/Euclid/BezoutIdentityFinder';
+import { GCDLCMRelationship } from '@/components/NumberTheory/Euclid/GCDLCMRelationship';
+import { GCDGridVisualization } from '@/components/NumberTheory/Euclid/GCDGridVisualization';
 
 export const metadata: Metadata = {
-  title: 'GCD, LCM & the Euclidean Algorithm | Number Theory',
-  description:
-    'Master the oldest algorithm in mathematics: computing GCD through repeated division, Bézout\'s identity, and the relationship between GCD and LCM.',
+  title: 'Euclidean Algorithm, GCD, LCM and Bézout’s Identity | Number Theory | MathAtlas',
+  description: 'Tile a rectangle with squares to find a greatest common divisor, measure water with two jugs, mesh two gears and look out over Euclid’s orchard.',
 };
 
 export default function EuclideanPage() {
   return (
     <NumberTheoryPageLayout slug="euclidean">
-      {/* Introduction */}
-      <PageHeader title="The Oldest Algorithm" theme="amber">
-        <p>
-          Euclid&apos;s 2,300-year-old recipe for the greatest common divisor is still in daily
-          use. Watch it tile rectangles, solve equations, and count points on a grid.
-        </p>
-      </PageHeader>
+      <Opening title="The Euclidean Algorithm">
+        You want to tile a floor with square tiles, all the same size, as large as possible, and without cutting any. The answer is the greatest common divisor of the two sides. Euclid’s way of finding it is about 2,300 years old, needs no factoring, and still runs inside almost every computer that shops or banks online.
+      </Opening>
 
-      {/* Demo 1: Euclidean Algorithm Stepper */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="Euclidean Algorithm Visualizer"
-          theme="amber"
-          description={
-            <p className="mb-0">
-              Pick two numbers and step through the divisions. The rectangle fills with squares,
-              and the smallest square that fits is the GCD.
-            </p>
-          }
-        />
-        <EuclideanAlgorithmStepper />
-        <DeepDive title="Euclidean Algorithm Visualizer" accentColor="amber">
-          <p>
-            The <strong>Euclidean algorithm</strong>, described by Euclid around 300 BC, is the oldest
-            known algorithm still in widespread use. It computes the <strong>greatest common divisor</strong> (GCD)
-            of two integers through repeated division &mdash; and it has a beautiful geometric interpretation.
-          </p>
-          <p>
-            Beyond computing GCD, the <strong>extended Euclidean algorithm</strong> finds integers x and y
-            satisfying <strong>ax + by = gcd(a, b)</strong> (B&eacute;zout&apos;s identity). This result
-            is foundational for modular arithmetic, cryptography, and Diophantine equations.
-          </p>
-          <p>
-            Watch the algorithm in action: at each step, divide the larger number by the smaller,
-            keep the remainder, and repeat. The geometric interpretation shows this as tiling
-            a rectangle with squares &mdash; the GCD is the side length of the smallest square
-            that tiles the original rectangle.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="Squares in a Rectangle"
+        intro={<>Drag the corner. The largest square that fits is cut off again and again, and each strip left over is treated the same way. The last and smallest square is the answer.</>}
+        demo={<EuclideanAlgorithmStepper />}
+        minHeight={780}
+      >
+        <Fact kind="Theorem" name="Euclid">
+          If <em>a</em> = <em>qb</em> + <em>r</em>, then gcd(<em>a</em>, <em>b</em>) = gcd(<em>b</em>, <em>r</em>). Repeat until the remainder is 0, and the last divisor is the greatest common divisor.
+        </Fact>
+        <Drawer title="How long can it take?">
+          <p>Neighbouring Fibonacci numbers are the worst case, because every division has quotient 1 and removes as little as it can. Gabriel Lamé used this in 1844 to show that the number of divisions is never more than five times the number of digits of the smaller number. For two 100-digit numbers that is at most 500 divisions. It was one of the first results on how fast a method runs.</p>
+        </Drawer>
+      </Part>
 
-      {/* Demo 2: Bézout's Identity */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="Bézout's Identity Finder"
-          theme="amber"
-          description={
-            <p className="mb-0">
-              Step through the forward pass to the GCD, then watch back-substitution find x and y
-              with <strong>ax + by = gcd(a, b)</strong>.
-            </p>
-          }
-        />
-        <BezoutIdentityFinder />
-        <DeepDive title="Bézout's Identity Finder" accentColor="amber">
-          <p>
-            The extended Euclidean algorithm goes further: it finds integers x and y such
-            that <strong>ax + by = gcd(a, b)</strong>. Watch the forward pass compute the GCD,
-            then the back-substitution recover the B&eacute;zout coefficients.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="Two Jugs and a Tap"
+        intro={<>One jug holds <em>a</em> litres, the other <em>b</em>, and neither has any marks. Fill, pour and empty them. Which amounts can you measure?</>}
+        demo={<BezoutIdentityFinder />}
+        minHeight={760}
+      >
+        <Fact kind="Theorem" name="Bézout’s identity">
+          For any whole numbers <em>a</em> and <em>b</em> there are whole numbers <em>x</em> and <em>y</em> with <em>ax</em> + <em>by</em> = gcd(<em>a</em>, <em>b</em>). The numbers of the form <em>ax</em> + <em>by</em> are exactly the multiples of the gcd.
+        </Fact>
+      </Part>
 
-      {/* Demo 3: GCD-LCM Relationship */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="GCD and LCM Relationship"
-          theme="amber"
-          description={
-            <p className="mb-0">
-              Slide the two numbers and compare their prime factors: GCD keeps the smaller power
-              of each prime, LCM the larger.
-            </p>
-          }
-        />
-        <GCDLCMRelationship />
-        <DeepDive title="GCD and LCM Relationship" accentColor="amber">
-          <p>
-            The GCD and LCM are two sides of the same coin. Through prime factorizations,
-            GCD takes the <em>minimum</em> exponent of each prime while LCM takes
-            the <em>maximum</em>. Together they satisfy the beautiful identity:{' '}
-            <strong>gcd(a,b) &times; lcm(a,b) = a &times; b</strong>.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="When Two Gears Meet Again"
+        intro={<>A tooth on each gear is marked. Turn them until the marks touch once more. How many teeth have gone by?</>}
+        demo={<GCDLCMRelationship />}
+        minHeight={720}
+      >
+        <Fact kind="Result">
+          gcd(<em>a</em>, <em>b</em>) × lcm(<em>a</em>, <em>b</em>) = <em>a</em> × <em>b</em>. For each prime, the gcd takes the smaller of the two exponents and the lcm the larger, so together they use both.
+        </Fact>
+      </Part>
 
-      {/* Demo 4: GCD Grid */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="GCD as Lattice Points"
-          theme="yellow"
-          description={
-            <p className="mb-0">
-              Drag the endpoint of the segment from (0,0). Count the grid points it passes
-              through: always <strong>gcd(a,b) + 1</strong>.
-            </p>
-          }
-        />
-        <GCDGridVisualization />
-        <DeepDive title="GCD as Lattice Points" accentColor="amber">
-          <p>
-            Here&apos;s a surprising geometric fact: draw a line segment from (0,0) to (a,b)
-            on an integer grid. The number of lattice points on the segment (including
-            endpoints) is exactly <strong>gcd(a,b) + 1</strong>. Drag the endpoint to explore!
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="Euclid’s Orchard"
+        intro={<>A tree stands at every whole point. From the corner, some are hidden exactly behind others. Drag your line of sight across the orchard.</>}
+        demo={<GCDGridVisualization />}
+        minHeight={760}
+      >
+        <Fact kind="Theorem" name="Mertens, 1874">
+          The chance that two whole numbers have no common factor, picked from 1 to <em>N</em>, tends to 6 / π² ≈ 0.6079 as <em>N</em> grows.
+        </Fact>
+        <Drawer title="Where π comes from">
+          <p>Two numbers are both even with chance 1 / 4, both multiples of 3 with chance 1 / 9, and in general both multiples of <em>p</em> with chance 1 / <em>p</em>². Avoiding all of these at once has chance (1 − 1 / 4)(1 − 1 / 9)(1 − 1 / 25)⋯. Euler showed that this product is one over 1 + 1 / 4 + 1 / 9 + 1 / 16 + ⋯, a sum he had found in 1734 to be π² / 6.</p>
+        </Drawer>
+      </Part>
 
-      {/* Key takeaways */}
-      <SummaryCard title="Key Takeaways" theme="green">
-        <ul className="space-y-1 list-disc list-inside">
-          <li>The Euclidean algorithm and its geometric rectangle-tiling interpretation</li>
-          <li>B&eacute;zout&apos;s identity and the extended Euclidean algorithm</li>
-          <li>The deep connection between GCD and LCM through prime factorizations</li>
-          <li>The geometric meaning of GCD as lattice point counting</li>
-        </ul>
-      </SummaryCard>
+      <Closing
+        points={[
+          'Replacing the larger number by a remainder never changes the greatest common divisor.',
+          'The number of divisions is at most five times the number of digits of the smaller number.',
+          'Combinations ax + by reach the multiples of the gcd and nothing else.',
+          'About 61% of pairs of whole numbers have no factor in common.',
+        ]}
+      >
+        <LessonLink slug="continued-fractions">Continued Fractions</LessonLink> for what the quotients mean, <LessonLink slug="chinese-remainders">The Chinese Remainder Theorem</LessonLink> for a use of Bézout’s identity, <ModuleLink href="/algorithms/what-is-an-algorithm">What Is an Algorithm?</ModuleLink> for a map of how long Euclid takes, and <ModuleLink href="/cryptography/rsa">RSA</ModuleLink> for the same method guarding messages.
+      </Closing>
     </NumberTheoryPageLayout>
   );
 }

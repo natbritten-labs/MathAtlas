@@ -1,0 +1,9 @@
+A whole number breaks into primes in just one way. Something like that is true of finite groups, and the pieces are called simple groups.
+
+In the first demo, a group stands at the top and the identity at the bottom. Each line goes from a group down to one of its largest normal subgroups, and the colour of the line shows which simple piece has come off. Follow the bright route, and the pieces are stacked up beside it. Now take another way down. The pieces may come off in a different order, but they are the same pieces, the same number of times. This is the theorem of Camille Jordan and Otto Hölder. But knowing the pieces does not tell you the group. The same bricks can make several different houses.
+
+The second demo shows that one group cannot be broken at all. The sixty turns of an icosahedron fall into five classes, with one, twelve, twelve, fifteen and twenty members. A normal subgroup has to be made of whole classes, including the class of one, and its size has to divide sixty. Try any selection you like. The only totals that work are one and sixty. So there is nothing in between, and the group is simple. The proof is only a few sums.
+
+In the third demo, take the commutators of all pairs of elements, and keep the subgroup they make. Then do the same to that subgroup. Some groups shrink, layer by layer, until only the identity is left. They are called solvable. Others get stuck, because every element is already made of commutators.
+
+The word comes from equations. Évariste Galois gave every polynomial a group, and showed that its solutions can be written with roots exactly when the group is solvable. The rearrangements of two, three or four things dissolve in this way. With five they do not. And that is why there is a formula for equations up to the fourth degree, and none for the fifth.

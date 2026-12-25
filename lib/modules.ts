@@ -144,16 +144,16 @@ export const MATH_MODULES = [
   {
     id: 'group-theory',
     title: 'Group Theory',
-    description: 'Symmetry, Cayley diagrams, and the group zoo',
+    description: 'Turning solids, shuffled cards, cube puzzles and the zoo of finite groups',
     longDescription:
-      'Discover group theory through the symmetries of shapes. Build Cayley diagrams node-by-node, reveal hidden structure in color-coded multiplication tables, watch quotient groups collapse into existence, and explore every group up to order 8.',
+      'Take hold of a solid and find every way it fits its own outline, then see what is left when the solid is put away. Turn groups into diagrams you can pull about, drag cosets together until a quotient appears, solve a scrambled cube puzzle, write rules and see which group they force, and build every group of any order up to sixty-three.',
     accentColor: 'teal',
     features: [
-      'Polygon symmetry explorer with animations',
-      'Cayley diagram BFS builder (canvas)',
-      'Color-coded multiplication tables',
-      'Animated quotient group collapse',
-      'Interactive atlas of all groups up to order 8',
+      'Cayley diagrams in space, finite and infinite, with moves you choose',
+      'A cube puzzle to turn, with a solver and an exact count of its positions',
+      'Quotients made by dragging the cosets of a table together',
+      'Coset enumeration, step by step, from rules you type',
+      'Every group of each order up to sixty-three, built in the page',
     ],
     pages: GROUP_THEORY_PAGES,
   },
@@ -298,31 +298,35 @@ export const MATH_MODULES = [
   {
     id: 'real-analysis',
     title: 'Real Analysis',
-    description: 'Master the rigorous foundations of calculus',
+    description: 'Why calculus works, and the strange functions that show where it stops working \u2014 limits, continuity, series, integrals, monsters without a slope and curves that fill a square',
     longDescription:
-      'Explore the rigorous foundations underlying calculus. Build intuition for epsilon-delta proofs, understand convergence of sequences and series, and discover the precise definitions that make calculus work. Features interactive visualizations of limits, continuity, and integration.',
+      'Type a function and defend it in a duel of \u03b5 against \u03b4, where the opponent checks every point and not only a sample. Zoom a hundred powers of ten into a curve that has no slope anywhere, put one series in an order that adds up to any number you like, '
+      + 'and ride a line that fills a square. Draw a curve and let polynomials chase it, or drop a map on the ground and find the one point that lies on itself.',
     accentColor: 'emerald',
     features: [
-      'Interactive epsilon-delta visualizations',
-      'Sequence and series convergence explorers',
-      'Riemann sum and integration builders',
-      'Uniform vs pointwise convergence demos',
+      'An \u03b5\u2013\u03b4 duel on functions you type, with certified answers',
+      'A microscope that stays exact at any depth',
+      'A machine that rearranges a series to reach your target',
+      'Bernstein, Fourier and best approximation of a curve you draw',
+      'Space-filling curves you travel along',
     ],
     pages: REAL_ANALYSIS_PAGES,
   },
   {
     id: 'number-theory',
     title: 'Number Theory',
-    description: 'The queen of mathematics: primes, congruences, and the zeta function',
+    description: 'Whole numbers and their patterns — primes, unique factorisation, remainders, primitive roots, primality and factoring, perfect numbers, the prime number theorem, the zeta function, quadratic reciprocity, Gaussian integers, sums of squares, Pythagorean triples and Pell’s equation',
     longDescription:
-      'Explore the fascinating world of integers and prime numbers. From the Sieve of Eratosthenes to the Riemann Zeta Function, discover divisibility, modular arithmetic, quadratic reciprocity, and continued fractions through interactive visualizations.',
+      'Fly over forty million numbers on a spiral, tile rectangles to run Euclid’s algorithm, wind a thread round a doughnut to prove the Chinese remainder theorem and test numbers of sixty digits for primality. '
+      + 'Follow aliquot walks, rebuild the primes from the zeros of the zeta function, deal cards to prove quadratic reciprocity, walk on Gaussian primes until a moat stops you, '
+      + 'turn windmills into sums of two squares, climb the tree of Pythagorean triples and count the cattle of the Sun to the last of 206,545 digits.',
     accentColor: 'amber',
     features: [
-      'Animated Sieve of Eratosthenes and Ulam spiral',
-      'Euclidean algorithm geometric visualizations',
-      'Riemann Zeta function domain coloring',
-      'Quadratic reciprocity lattice-point proof',
-      'Continued fractions and Pell\'s equation solver',
+      'Prime spirals and Gaussian primes to drag and zoom, sieved as you go',
+      'Primality tests, factoring and prime certificates on numbers you type',
+      'The zeta function in colour, and the primes rebuilt from its zeros',
+      'Proofs you can handle: necklaces, windmills, lattice points and dealt cards',
+      'Pell’s equation by the Indian cyclic method, and Archimedes’ cattle problem solved live',
     ],
     pages: NUMBER_THEORY_PAGES,
   },
@@ -448,16 +452,16 @@ export const MATH_MODULES = [
   {
     id: 'relativity',
     title: 'Relativity',
-    description: 'Bend light around black holes and ride gravitational waves',
+    description: 'Fly near light speed, bend starlight and find a gravitational wave',
     longDescription:
-      'Experience Einstein\'s general relativity through stunning GPU-accelerated visualizations. Bend light around black holes, watch spacetime curve under mass, trace precessing orbits, and ride gravitational waves — all rendered in real time in your browser.',
+      'Fly down a street at nearly the speed of light, plan a journey that brings you home younger than your twin, and find the Z boson in real collisions. Then fall with Einstein into general relativity: bend a galaxy’s light with your own hands, set the clocks of the GPS satellites, pull the clearest gravitational wave on record out of its noise, and weigh the evidence that dark energy is changing.',
     accentColor: 'amber',
     features: [
-      'GPU-accelerated gravitational lensing shader',
-      'Interactive spacetime curvature mesh',
-      'Schwarzschild orbit simulator with precession',
-      'Gravitational wave binary inspiral',
-      'Cosmological expansion models',
+      'A street and a night sky as they would look near light speed',
+      'Gravitational lensing of a real Hubble picture, and the plates of the 1919 eclipse',
+      'Mercury’s orbit, GPS clocks and radar echoes computed from the metric',
+      'GW250114, dug out of real LIGO noise',
+      'Universes fitted to real supernovae and galaxy maps',
     ],
     pages: RELATIVITY_PAGES,
   },
@@ -1009,18 +1013,17 @@ export const MATH_MODULES = [
   {
     id: 'measure-theory',
     title: 'Measure Theory',
-    description: 'σ-algebras, the Cantor set, convergence theorems, and Lp spaces',
+    description: 'What length, area and chance mean for any set at all \u2014 dust with no length, a stair that climbs without steps, sets that cannot be measured, one ball made into two, and Lebesgue\u2019s integral',
     longDescription:
-      'The rigorous foundation of modern analysis. Build σ-algebras interactively, construct the Cantor set and its '
-      + 'devil\'s staircase, understand why the Vitali set defeats measurement, compare Lebesgue and Riemann integration '
-      + 'side by side, and explore the convergence theorems that power all of analysis.',
+      'Trap the area of a snowflake between boxes, cover every fraction for almost nothing, and take a ball apart to make two. '
+      + 'Build Lebesgue\u2019s integral out of layers, see when a limit may be exchanged with it, and use the same ideas on fractal dimension, coin tosses without end and a scrambled picture that comes back.',
     accentColor: 'rose',
     features: [
-      'Interactive σ-algebra builder with validity checker',
-      'Cantor set construction and devil\'s staircase animation',
-      'Step-through Vitali set non-measurability proof',
-      'Side-by-side Lebesgue vs Riemann integration',
-      'MCT, Fatou, and DCT convergence visualizer',
+      'Area of any shape you draw, trapped between bounds',
+      'Cantor dust and the Devil\u2019s Staircase at any depth',
+      'The Banach\u2013Tarski paradox in 3D',
+      'Lebesgue\u2019s integral beside Riemann\u2019s',
+      'Fractal dimension, coin tosses and the cat map',
     ],
     pages: MEASURE_THEORY_PAGES,
   },
@@ -1045,17 +1048,18 @@ export const MATH_MODULES = [
   {
     id: 'combinatorics',
     title: 'Combinatorics',
-    description: 'Partitions, Catalan numbers, and combinatorial identities',
+    description: 'The art of counting without listing \u2014 trees of choices, pigeonholes, shuffles and bells, Pascal\u2019s triangle, identities, Catalan numbers, partitions, inclusion and exclusion, generating functions, recurrences, random tilings, paths and determinants, Young tableaux, juggling, P\u00f3lya counting, designs and Latin squares',
     longDescription:
-      'Master the art of counting through interactive visualizations. Explore Pascal\'s triangle patterns, build Dyck paths and polygon triangulations, '
-      + 'visualize integer partitions as Ferrers diagrams, and prove identities with stars and bars. From basic counting principles to generating functions.',
+      'Watch one object change through seven costumes and see why Catalan numbers count them all, shuffle a deck until it is mixed, drag the edge of a partition, and give a machine the parts of an object to get back its counts, its equation and its growth. '
+      + 'Shuffle an Aztec diamond until its corners freeze, turn crossing paths into a determinant, grow a random Young diagram to its limiting curve, juggle any pattern you can type, gather the disguises of a painted cube, draw a geometry with seven points, and arrange Euler\u2019s thirty-six officers as well as anyone can.',
     accentColor: 'orange',
     features: [
-      'Pascal\'s triangle with Sierpinski and modular patterns',
-      'Catalan number bijections: Dyck paths, triangulations, trees',
-      'Ferrers diagram builder with conjugate flipper',
-      'Inclusion-exclusion Venn diagram calculator',
-      'Stars and bars distribution enumerator',
+      'Seven families of Catalan objects that change together, with every bijection worked both ways',
+      'Aztec diamonds, stacked boxes and Kasteleyn\u2019s determinant for counting domino tilings exactly',
+      'A generating function machine that finds the counts, equation, closed form and growth of what you build',
+      'A juggler for any siteswap pattern, juggling cards and the map of all juggling states',
+      'Bracelets, cubes and carbon skeletons counted up to symmetry, checked against full listings',
+      'Finite planes, Kirkman\u2019s schoolgirls, Latin squares and a counter for unfinished sudokus',
     ],
     pages: COMBINATORICS_PAGES,
   },
@@ -1080,17 +1084,17 @@ export const MATH_MODULES = [
   {
     id: 'logic',
     title: 'Mathematical Logic',
-    description: 'Truth tables, proof trees, and Godel\'s incompleteness',
+    description: 'What a proof is, what a machine can prove, and what every machine must miss',
     longDescription:
-      'Master the formal language of mathematics. Build truth tables, explore logical connectives, construct natural deduction proofs, '
-      + 'and discover the limits of formal systems through Godel\'s incompleteness theorems. From propositional logic to SAT solving.',
+      'Find out what exactly a proof is, whether a machine can find them all, and what every machine must miss. Build proofs that are checked '
+      + 'line by line, fight a SAT solver, play sentences as games, run a proof as a program, and take Gödel’s incompleteness theorems apart.',
     accentColor: 'blue',
     features: [
-      'Truth table generator with tautology detection',
-      'Natural deduction proof tree builder',
-      'Semantic tableaux with countermodel extraction',
-      'Godel numbering and self-reference walkthrough',
-      'SAT solver visualizer with DPLL algorithm',
+      'Proof assistant: drag facts onto goals and have every step checked twice',
+      'SAT solver that learns from its mistakes, one choice at a time',
+      'Sentences played as games against the computer',
+      'Gödel’s sentence, built piece by piece from its own number',
+      'Resolution prover that hunts for contradictions',
     ],
     pages: LOGIC_PAGES,
   },
@@ -1172,18 +1176,18 @@ export const MATH_MODULES = [
   {
     id: 'electromagnetism',
     title: 'Electro­magnetism',
-    description: "Electric fields, Maxwell's equations, and EM waves",
+    description: 'Charges, currents and magnets, and the four equations that turn them into light',
     longDescription:
-      "Explore the beautiful interplay of electric and magnetic fields. Visualize field lines and equipotentials, "
-      + "derive fields using Gauss's law, watch Faraday's induction create EMF, and see Maxwell's equations predict "
-      + "electromagnetic waves. From Coulomb's law to polarization and the EM spectrum.",
+      'Charges that never touch push one another, and working out how leads to motors, radio and light. Push charges about on a table and watch the field follow, wire up circuits, '
+      + 'bend a current in space, drop a magnet down a copper pipe, crank a generator, and shake an electron until it shines. Maxwell’s equations run live throughout.',
     accentColor: 'purple',
     features: [
-      'Interactive electric field lines and vector plots',
-      'Lorentz force particle orbit simulator',
-      "Maxwell's four equations with visual interpretations",
-      'EM wave propagation and polarization explorer',
-      'LC circuit oscillation and standing waves',
+      'A table of charges with its field, force and energy following your hand',
+      'A wave tank running Maxwell’s equations, with mirrors, glass and aerials to paint',
+      'The exact field of a charge you shake by hand',
+      'A bench of circuits with a live oscilloscope',
+      'A motor and a generator in three dimensions',
+      'Protons caught in the Earth’s magnetic field, and cosmic rays that get through',
     ],
     pages: ELECTROMAGNETISM_PAGES,
   },
@@ -1207,18 +1211,18 @@ export const MATH_MODULES = [
   {
     id: 'algebraic-geometry',
     title: 'Algebraic Geometry',
-    description: "Where algebra meets geometry — varieties, curves, and surfaces in stunning 3D",
+    description: 'What shape does an equation have? Type one, and explore curves, surfaces and the points you cannot see',
     longDescription:
-      'Explore algebraic varieties from plane curves to the Barth sextic, master the elliptic curve group law, '
-      + "prove Bézout's theorem visually, connect ideals to varieties via the Nullstellensatz, "
-      + 'watch singularities resolve through blow-ups, and find all 27 lines on a cubic surface.',
+      'Type a polynomial and see its curve or surface, counted and drawn with exact arithmetic. Follow the meetings of two curves '
+      + 'to infinity and into the complex plane, take a sharp point apart by blowing it up, add points on a cubic, find the 27 lines '
+      + 'on a cubic surface, and count the solutions of an equation on a clock.',
     accentColor: 'violet',
     features: [
-      'Barth sextic and classic algebraic surfaces in 3D',
-      'Elliptic curve group law animator',
-      'The 27 lines on a cubic surface',
-      'Nullstellensatz ideal-variety dictionary',
-      'Blow-up singularity resolution',
+      'Curves and surfaces from any equation you type',
+      'All the meetings of two curves, complex ones and those at infinity included',
+      'Blow-ups, and the knot around a singular point',
+      'The 27 lines on a cubic surface you can bend',
+      'A theorem prover, a robot arm and a linkage run by Gröbner bases',
     ],
     pages: ALGEBRAIC_GEOMETRY_PAGES,
   },

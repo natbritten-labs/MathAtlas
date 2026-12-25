@@ -71,7 +71,7 @@ The site uses [Vercel Web Analytics](https://vercel.com/docs/analytics/privacy-p
 
 ## License
 
-Code: [MIT](LICENSE). Narration scripts and audio: [CC BY-NC 4.0](LICENSE-CONTENT). The knot tables in `lib/knots/data/` are KnotInfo's data (C. Livingston and A. H. Moore, *KnotInfo: Table of Knot Invariants*, knotinfo.org); cite KnotInfo if you reuse them. The record table in `lib/goldbach/records.ts` comes from the [OEIS](https://oeis.org) (sequences A025018 and A025019), licensed under CC BY-SA 4.0.
+Code: [MIT](LICENSE). Narration scripts and audio: [CC BY-NC 4.0](LICENSE-CONTENT). The knot tables in `lib/knots/data/` are KnotInfo's data (C. Livingston and A. H. Moore, *KnotInfo: Table of Knot Invariants*, knotinfo.org); cite KnotInfo if you reuse them. The record table in `lib/goldbach/records.ts` comes from the [OEIS](https://oeis.org) (sequences A025018 and A025019), licensed under CC BY-SA 4.0. The numbers of groups in `lib/group-theory/group-counts.ts` come from OEIS sequence A000001, under the same licence.
 
 The networks in `lib/graph-theory/data/` are derived from other people's data and keep the terms of their sources, not the MIT license. Each file says how it was made:
 
@@ -79,3 +79,10 @@ The networks in `lib/graph-theory/data/` are derived from other people's data an
 - `venice.ts`: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 - `worm.ts`: H. Yim, D. T. Choe, J. A. Bae et al., [Nature Communications 15, 1546 (2024)](https://doi.org/10.1038/s41467-024-45943-3), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - `baseball.ts`: The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "[www.retrosheet.org](https://www.retrosheet.org)".
+
+Some Relativity data and one picture keep the terms of their sources too:
+
+- `lib/relativity/data/gw250114.ts`: LIGO Scientific, Virgo and KAGRA Collaborations, [Gravitational Wave Open Science Center](https://gwosc.org), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- `lib/relativity/data/union3.ts`: [Union3](https://github.com/rubind/union3_release) (D. Rubin et al.), under its own MIT license.
+- `lib/relativity/data/dimuons.ts`: CMS collaboration, [CERN Open Data record 545](https://opendata.cern.ch/record/545), CC0.
+- `public/lensing/hubble-ultra-deep-field.jpg`: NASA, ESA, and S. Beckwith (STScI) and the HUDF Team, ESA/Hubble, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

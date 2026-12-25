@@ -1,0 +1,11 @@
+Thread six beads on a string, some orange and some blue. How many different bracelets can you make? Each bead has two choices, so there are sixty-four ways to colour them. But turn the bracelet a little, or flip it over, and many of those turn out to be the same one in disguise.
+
+In the first picture you can paint a bracelet and see all its disguises laid out beside it. A plain one has only a single disguise, itself. A lopsided one has twelve. Try to collect every kind. There are thirteen.
+
+The rule behind that number is short. For each move, count the colourings that the move leaves unchanged. Then take the average over all the moves. That average is the number of different bracelets.
+
+The second picture has a cube to paint, on its faces, its corners or its edges. A turn of the cube carries the faces round in little cycles. For a pattern to survive the turn, each cycle must be all one colour. George Pólya noticed that this lets you do the whole count at once. The answer is a polynomial. Each term stands for a certain amount of each paint, and the number in front says how many patterns use exactly that much. Tap a term, and the patterns appear.
+
+The last picture is about chemistry. Carbon atoms have four bonds, and they join up into chains and branches. With four carbons there are two possible shapes. With seven there are nine. Can you find them all? Bending a molecule does not make a new one, so you may draw the same thing twice without noticing. The collection will notice for you.
+
+With twenty carbon atoms, there are more than three hundred and sixty thousand shapes. Nobody has made them all, but thanks to Pólya we know exactly how many there are.

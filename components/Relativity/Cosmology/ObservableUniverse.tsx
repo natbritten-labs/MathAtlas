@@ -1,348 +1,142 @@
 'use client';
 
-import React, { useRef, useEffect, useState } from 'react';
+import { useMemo, useState } from 'react';
+import { DemoControls, DemoFrame, DemoStat, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
+import { expansion2, flat, hubbleTime, lightPaths } from '@/lib/relativity/cosmology';
+import { Callout, clamp, disc, fmt, Grip, INK, Key, label, LabeledSlider, Legend, line, makePlot, polyline, SMALL, Stage } from '../shared/kit';
 
+type View = 'then' | 'map';
+/** The history of the light we see now, and how far away things were and are. */
 export function ObservableUniverse() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [showLabels, setShowLabels] = useState(true);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    const container = containerRef.current;
-    if (!canvas || !container) return;
-
-    const resize = () => {
-      const rect = container.getBoundingClientRect();
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
-      canvas.style.width = `${rect.width}px`;
-      canvas.style.height = `${rect.height}px`;
-    };
-    resize();
-    window.addEventListener('resize', resize);
-
-    let animId: number;
-    let time = 0;
-
-    const draw = () => {
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
-      const W = canvas.width;
-      const H = canvas.height;
-      const dpr = window.devicePixelRatio || 1;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const w = W / dpr;
-      const h = H / dpr;
-
-      ctx.fillStyle = '#0f172a';
-      ctx.fillRect(0, 0, w, h);
-
-      // Conformal spacetime diagram
-      // X-axis: comoving distance (chi), Y-axis: conformal time (eta)
-      const padLeft = 60;
-      const padRight = 30;
-      const padTop = 40;
-      const padBottom = 50;
-      const plotW = w - padLeft - padRight;
-      const plotH = h - padTop - padBottom;
-
-      // Conformal time range: 0 (big bang) to ~3.3 (far future)
-      // Comoving distance: -47 to 47 Gly (symmetric about us)
-      const etaMin = 0;
-      const etaMax = 3.3;
-      const chiMax = 47;
-
-      const toX = (chi: number) => padLeft + plotW / 2 + (chi / chiMax) * (plotW / 2);
-      const toY = (eta: number) => padTop + plotH - ((eta - etaMin) / (etaMax - etaMin)) * plotH;
-
-      // Current conformal time (approximately)
-      const etaNow = 3.15;
-      // Conformal time at CMB (recombination, z~1100)
-      const etaCMB = 0.065;
-      // Particle horizon: chi = eta_now (in conformal coords)
-      // In comoving distance: ~46.3 Gly
-      const chiParticle = 46.3;
-      // Event horizon: chi = eta_max - eta_now
-      const chiEvent = (etaMax - etaNow) * (chiMax / etaMax) * 3;
-
-      // Shade observable universe region (past light cone from us at now)
-      // Past light cone: chi = +/- (eta_now - eta) scaled
-      ctx.fillStyle = 'rgba(245,158,11,0.04)';
-      ctx.beginPath();
-      ctx.moveTo(toX(0), toY(etaNow));
-      const nSteps = 100;
-      for (let i = 0; i <= nSteps; i++) {
-        const eta = etaNow - (i / nSteps) * etaNow;
-        const chi = (etaNow - eta) * (chiParticle / etaNow);
-        ctx.lineTo(toX(chi), toY(eta));
-      }
-      for (let i = nSteps; i >= 0; i--) {
-        const eta = etaNow - (i / nSteps) * etaNow;
-        const chi = -(etaNow - eta) * (chiParticle / etaNow);
-        ctx.lineTo(toX(chi), toY(eta));
-      }
-      ctx.closePath();
-      ctx.fill();
-
-      // Shade event horizon region (future light cone to infinity)
-      ctx.fillStyle = 'rgba(6,182,212,0.03)';
-      ctx.beginPath();
-      ctx.moveTo(toX(0), toY(etaNow));
-      for (let i = 0; i <= nSteps; i++) {
-        const eta = etaNow + (i / nSteps) * (etaMax - etaNow);
-        const chi = (eta - etaNow) * (chiEvent / (etaMax - etaNow));
-        if (chi > chiMax) break;
-        ctx.lineTo(toX(chi), toY(eta));
-      }
-      ctx.lineTo(toX(0), toY(etaMax));
-      for (let i = nSteps; i >= 0; i--) {
-        const eta = etaNow + (i / nSteps) * (etaMax - etaNow);
-        const chi = -(eta - etaNow) * (chiEvent / (etaMax - etaNow));
-        if (-chi > chiMax) continue;
-        ctx.lineTo(toX(chi), toY(eta));
-      }
-      ctx.closePath();
-      ctx.fill();
-
-      // Grid lines
-      ctx.strokeStyle = 'rgba(255,255,255,0.06)';
-      ctx.lineWidth = 1;
-      for (let chi = -40; chi <= 40; chi += 10) {
-        const x = toX(chi);
-        ctx.beginPath();
-        ctx.moveTo(x, padTop);
-        ctx.lineTo(x, padTop + plotH);
-        ctx.stroke();
-      }
-      for (let eta = 0; eta <= 3; eta += 0.5) {
-        const y = toY(eta);
-        ctx.beginPath();
-        ctx.moveTo(padLeft, y);
-        ctx.lineTo(padLeft + plotW, y);
-        ctx.stroke();
-      }
-
-      // Our worldline (chi = 0)
-      ctx.strokeStyle = '#f59e0b';
-      ctx.lineWidth = 2;
-      ctx.setLineDash([]);
-      ctx.beginPath();
-      ctx.moveTo(toX(0), toY(0));
-      ctx.lineTo(toX(0), toY(etaMax));
-      ctx.stroke();
-
-      // Past light cone (particle horizon boundary)
-      ctx.strokeStyle = '#f59e0b';
-      ctx.lineWidth = 2;
-      ctx.setLineDash([6, 3]);
-      ctx.beginPath();
-      ctx.moveTo(toX(0), toY(etaNow));
-      for (let i = 0; i <= nSteps; i++) {
-        const eta = etaNow - (i / nSteps) * etaNow;
-        const chi = (etaNow - eta) * (chiParticle / etaNow);
-        ctx.lineTo(toX(Math.min(chi, chiMax)), toY(eta));
-      }
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(toX(0), toY(etaNow));
-      for (let i = 0; i <= nSteps; i++) {
-        const eta = etaNow - (i / nSteps) * etaNow;
-        const chi = -(etaNow - eta) * (chiParticle / etaNow);
-        ctx.lineTo(toX(Math.max(chi, -chiMax)), toY(eta));
-      }
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Future light cone (event horizon boundary)
-      ctx.strokeStyle = '#06b6d4';
-      ctx.lineWidth = 2;
-      ctx.setLineDash([4, 4]);
-      ctx.beginPath();
-      ctx.moveTo(toX(0), toY(etaNow));
-      for (let i = 0; i <= nSteps; i++) {
-        const eta = etaNow + (i / nSteps) * (etaMax - etaNow);
-        const chi = (eta - etaNow) * (chiEvent / (etaMax - etaNow));
-        if (chi > chiMax) break;
-        ctx.lineTo(toX(chi), toY(eta));
-      }
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(toX(0), toY(etaNow));
-      for (let i = 0; i <= nSteps; i++) {
-        const eta = etaNow + (i / nSteps) * (etaMax - etaNow);
-        const chi = -(eta - etaNow) * (chiEvent / (etaMax - etaNow));
-        if (-chi > chiMax) continue;
-        ctx.lineTo(toX(chi), toY(eta));
-      }
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // CMB surface
-      ctx.strokeStyle = '#ef4444';
-      ctx.lineWidth = 1.5;
-      ctx.setLineDash([3, 3]);
-      ctx.beginPath();
-      ctx.moveTo(padLeft, toY(etaCMB));
-      ctx.lineTo(padLeft + plotW, toY(etaCMB));
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // "Now" line
-      ctx.strokeStyle = 'rgba(245,158,11,0.4)';
-      ctx.lineWidth = 1;
-      ctx.setLineDash([2, 4]);
-      ctx.beginPath();
-      ctx.moveTo(padLeft, toY(etaNow));
-      ctx.lineTo(padLeft + plotW, toY(etaNow));
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Big Bang line (eta = 0)
-      ctx.strokeStyle = 'rgba(255,255,255,0.2)';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(padLeft, toY(0));
-      ctx.lineTo(padLeft + plotW, toY(0));
-      ctx.stroke();
-
-      // Pulsing observer dot
-      const pulse = 0.5 + 0.5 * Math.sin(time * 3);
-      ctx.beginPath();
-      ctx.arc(toX(0), toY(etaNow), 5 + pulse * 2, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(245,158,11,${0.7 + pulse * 0.3})`;
-      ctx.fill();
-
-      if (showLabels) {
-        // Labels
-        ctx.font = '11px sans-serif';
-        ctx.textAlign = 'left';
-
-        // Observer
-        ctx.fillStyle = '#f59e0b';
-        ctx.fillText('Us (now)', toX(0) + 10, toY(etaNow) - 4);
-
-        // Particle horizon
-        ctx.fillStyle = '#f59e0b';
-        ctx.fillText('Particle Horizon', toX(chiParticle * 0.45) + 4, toY(etaNow * 0.55) - 6);
-        ctx.font = '9px sans-serif';
-        ctx.fillStyle = 'rgba(245,158,11,0.6)';
-        ctx.fillText('(past light cone)', toX(chiParticle * 0.45) + 4, toY(etaNow * 0.55) + 6);
-
-        // Event horizon
-        ctx.font = '11px sans-serif';
-        ctx.fillStyle = '#06b6d4';
-        ctx.textAlign = 'right';
-        ctx.fillText('Event Horizon', toX(-chiEvent * 0.3) - 4, toY(etaNow + (etaMax - etaNow) * 0.4));
-        ctx.font = '9px sans-serif';
-        ctx.fillStyle = 'rgba(6,182,212,0.6)';
-        ctx.fillText('(future light cone)', toX(-chiEvent * 0.3) - 4, toY(etaNow + (etaMax - etaNow) * 0.4) + 12);
-
-        // CMB
-        ctx.font = '11px sans-serif';
-        ctx.fillStyle = '#ef4444';
-        ctx.textAlign = 'right';
-        ctx.fillText('CMB Surface (z \u2248 1100)', padLeft + plotW - 4, toY(etaCMB) - 6);
-
-        // Big Bang
-        ctx.fillStyle = 'rgba(255,255,255,0.4)';
-        ctx.textAlign = 'left';
-        ctx.fillText('Big Bang (\u03b7 = 0)', padLeft + 4, toY(0) - 6);
-
-        // Now line
-        ctx.fillStyle = 'rgba(245,158,11,0.5)';
-        ctx.textAlign = 'right';
-        ctx.fillText('Present', padLeft + plotW - 4, toY(etaNow) + 14);
-
-        // Observable universe region
-        ctx.font = '10px sans-serif';
-        ctx.fillStyle = 'rgba(245,158,11,0.3)';
-        ctx.textAlign = 'center';
-        ctx.fillText('Observable', toX(0), toY(etaNow * 0.5) - 6);
-        ctx.fillText('Universe', toX(0), toY(etaNow * 0.5) + 6);
-      }
-
-      // Axes
-      ctx.strokeStyle = 'rgba(255,255,255,0.3)';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(padLeft, padTop);
-      ctx.lineTo(padLeft, padTop + plotH);
-      ctx.lineTo(padLeft + plotW, padTop + plotH);
-      ctx.stroke();
-
-      // Axis labels
-      ctx.fillStyle = 'rgba(255,255,255,0.5)';
-      ctx.font = '11px sans-serif';
-      ctx.textAlign = 'center';
-      for (let chi = -40; chi <= 40; chi += 20) {
-        ctx.fillText(`${chi}`, toX(chi), padTop + plotH + 18);
-      }
-      ctx.fillText('Comoving Distance (Gly)', padLeft + plotW / 2, h - 4);
-
-      ctx.textAlign = 'right';
-      ctx.fillText('0', padLeft - 8, toY(0) + 4);
-      ctx.fillText(`${etaNow.toFixed(1)}`, padLeft - 8, toY(etaNow) + 4);
-
-      ctx.save();
-      ctx.translate(14, padTop + plotH / 2);
-      ctx.rotate(-Math.PI / 2);
-      ctx.textAlign = 'center';
-      ctx.fillText('Conformal Time \u03b7', 0, 0);
-      ctx.restore();
-
-      // Title
-      ctx.fillStyle = '#f59e0b';
-      ctx.font = 'bold 14px sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText('Observable Universe & Horizons', 16, 24);
-
-      time += 1 / 60;
-      animId = requestAnimationFrame(draw);
-    };
-
-    draw();
-
-    return () => {
-      cancelAnimationFrame(animId);
-      window.removeEventListener('resize', resize);
-    };
-  }, [showLabels]);
+  const [logz, setLogz] = useState(Math.log10(1 + 6));
+  const [matter, setMatter] = useState(0.315);
+  const [view, setView] = useState<View>('then');
+  const [horizon, setHorizon] = useState(true);
+  const u = useMemo(() => flat(matter), [matter]);
+  const T = hubbleTime(u.h0);
+  const paths = useMemo(() => lightPaths(u), [u]);
+  const { points, eta, now } = paths;
+  const start = points[0].t;
+  const z = 10 ** logz - 1;
+  /** Everything about light sent when distances were 1/(1+z) of today's. */
+  const sent = useMemo(() => {
+    const a = 1 / (1 + z);
+    let i = now;
+    while (i > 0 && points[i].a > a) i--;
+    const j = Math.min(now, i + 1);
+    const f = points[j].a > points[i].a ? (a - points[i].a) / (points[j].a - points[i].a) : 0;
+    const t = points[i].t + f * (points[j].t - points[i].t);
+    const chi = -(eta[i] + f * (eta[j] - eta[i]));
+    return { t, chi, a };
+  }, [z, points, eta, now]);
+  const age = -start * T;
+  const edge = -eta[0] * T;
+  const last = eta[eta.length - 1];
+  const speedThen = sent.chi * sent.a * Math.sqrt(expansion2(u, sent.a));
+  const speedNow = sent.chi;
+  const wide = view === 'then' ? 22 : 62;
+  const high = age + 8;
+  const geo = (w: number, h: number) => makePlot(w, h, [-wide, wide], [0, high], { left: 30, right: 8, top: 28, bottom: 40 });
+  const X = (p: ReturnType<typeof geo>, chi: number, a: number) => p.x(clamp(chi * T * (view === 'then' ? a : 1), -4 * wide, 4 * wide));
 
   return (
-    <div className="w-full space-y-3">
-      <div ref={containerRef} className="relative w-full h-[450px] bg-gray-900 rounded-lg overflow-hidden">
-        <canvas ref={canvasRef} className="absolute inset-0" />
-      </div>
-      <div className="flex items-center gap-4 px-1">
-        <label className="flex items-center gap-2 text-xs text-gray-400 cursor-pointer">
-          <input
-            type="checkbox"
-            checked={showLabels}
-            onChange={(e) => setShowLabels(e.target.checked)}
-            className="accent-primary"
-          />
-          Show labels
-        </label>
-        <div className="flex items-center gap-3 text-xs">
-          <span className="flex items-center gap-1">
-            <span className="w-3 h-0.5 bg-amber-500 inline-block" style={{ borderBottom: '2px dashed #f59e0b' }} />
-            <span className="text-amber-400">Particle horizon</span>
-          </span>
-          <span className="flex items-center gap-1">
-            <span className="w-3 h-0.5 inline-block" style={{ borderBottom: '2px dashed #06b6d4' }} />
-            <span className="text-cyan-400">Event horizon</span>
-          </span>
-          <span className="flex items-center gap-1">
-            <span className="w-3 h-0.5 inline-block" style={{ borderBottom: '2px dashed #ef4444' }} />
-            <span className="text-red-400">CMB</span>
-          </span>
+    <DemoFrame>
+      <Stage
+        label="Space and time of the expanding universe, with the light that reaches us now"
+        height={(w) => clamp(w * 0.72, 330, 540)}
+        draw={(ctx, w, h) => {
+          const p = geo(w, h);
+          label(ctx, 'time since the beginning, billions of years', 8, 13, INK.dim, 'left', SMALL);
+          for (let v = 0; v <= high; v += 5) {
+            line(ctx, p.left, p.y(v), p.left + p.width, p.y(v), v ? INK.grid : INK.axis);
+            label(ctx, String(v), p.left - 5, p.y(v), INK.dim, 'right', SMALL);
+          }
+          const step = view === 'then' ? 10 : 20;
+          for (let v = -Math.floor(wide / step) * step; v <= wide; v += step) label(ctx, String(Math.abs(v)), p.x(v), p.top + p.height + 12, INK.dim, 'center', SMALL);
+          label(ctx, view === 'then' ? 'distance at that time, billions of light years' : 'distance today, billions of light years', p.left + p.width / 2, h - 9, INK.dim, 'center', SMALL);
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(p.left, p.top, p.width, p.height);
+          ctx.clip();
+          const Y = (t: number) => p.y((t - start) * T);
+          const thin = points.map((q, i) => ({ ...q, eta: eta[i], i })).filter((q, k) => k % 3 === 0 || k === now);
+          for (const chi of [0.35, 0.8, 1.35, 2, 2.8]) for (const s of [-1, 1]) polyline(ctx, thin.map((q) => [X(p, s * chi, q.a), Y(q.t)]), 'rgba(148,163,184,0.35)', 1);
+          line(ctx, p.x(0), p.top, p.x(0), p.top + p.height, INK.home, 2.6);
+          if (horizon) {
+            for (const s of [-1, 1]) polyline(ctx, thin.map((q) => [X(p, s * (last - q.eta), q.a), Y(q.t)]), INK.data, 1.8, [6, 4]);
+            for (const s of [-1, 1]) polyline(ctx, thin.filter((q) => q.a > 0).map((q) => [p.x((s * T * (view === 'then' ? 1 : 1 / q.a)) / Math.sqrt(expansion2(u, q.a))), Y(q.t)]), INK.exact, 1.6, [2, 4]);
+          }
+          const cone = thin.filter((q) => q.i <= now);
+          const side = (s: number) => cone.map((q) => [X(p, -s * q.eta, q.a), Y(q.t)] as [number, number]);
+          ctx.fillStyle = INK.lightSoft;
+          ctx.globalAlpha = 0.4;
+          ctx.beginPath();
+          for (const q of [...side(1), ...side(-1).reverse()]) ctx.lineTo(...q);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+          for (const s of [-1, 1]) polyline(ctx, side(s), INK.light, 2.6);
+          line(ctx, p.left, Y(0), p.left + p.width, Y(0), INK.axis, 1.2, [4, 4]);
+          label(ctx, 'now', p.left + p.width - 4, Y(0) - 9, INK.dim, 'right', SMALL);
+          polyline(ctx, thin.map((q) => [X(p, sent.chi, q.a), Y(q.t)]), INK.mover, 2.4);
+          disc(ctx, X(p, sent.chi, 1), Y(0), 5.5, INK.mover);
+          ctx.restore();
+          disc(ctx, p.x(0), Y(0), 5.5, INK.home);
+        }}
+        overlay={(w, h) => {
+          const p = geo(w, h);
+          const y = p.y((sent.t - start) * T);
+          return (
+            <Grip
+              x={X(p, sent.chi, sent.a)}
+              y={y}
+              colour={INK.mover}
+              name="Galaxy whose light we see"
+              value={`redshift ${fmt(z, 2)}`}
+              onMove={(_, py) => {
+                const t = start + clamp((p.top + p.height - py) / p.height, 0, 1) * (high / T);
+                let i = now;
+                while (i > 1 && points[i].t > t) i--;
+                setLogz(clamp(-Math.log10(Math.max(1e-6, points[i].a)), 0.02, 3.04));
+              }}
+              onNudge={(d, e) => setLogz(clamp(logz - 0.02 * (d + e), 0.02, 3.04))}
+            />
+          );
+        }}
+      />
+      <DemoControls>
+        <Legend>
+          <Key colour={INK.home}>us</Key>
+          <Key colour={INK.light}>light arriving now</Key>
+          <Key colour={INK.mover}>the galaxy you chose</Key>
+          {horizon && <Key colour={INK.data} dashed>light from beyond this never reaches us</Key>}
+          {horizon && <Key colour={INK.exact} dashed>distances here grow at light speed</Key>}
+        </Legend>
+        <OptionGroup aria-label="Distances" value={view} onValueChange={setView} options={[{ value: 'then', label: 'Distances as they were' }, { value: 'map', label: 'Stretched to today’s map' }]} />
+        <ToggleButton pressed={horizon} onPressedChange={setHorizon} aria-label="Show horizons">Horizons</ToggleButton>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <LabeledSlider label="Redshift of the galaxy" value={logz} min={0.02} max={3.04} step={0.005} displayValue={fmt(z, z < 10 ? 2 : 0)} onValueChange={setLogz} />
+          <LabeledSlider label="Matter (the rest is dark energy)" value={matter} min={0.1} max={1} step={0.005} displayValue={fmt(matter, 3)} onValueChange={setMatter} />
         </div>
-      </div>
-      <p className="text-xs text-gray-500">
-        Conformal spacetime diagram. The particle horizon bounds what we can see; the event horizon bounds what we can ever reach.
-      </p>
-    </div>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <DemoStat value={(sent.t - start) * T < 0.1 ? `${fmt((sent.t - start) * T * 1000, 1)} mn` : `${fmt((sent.t - start) * T, 1)} bn`} label="years old, when it sent this light" />
+          <DemoStat value={sent.chi * sent.a * T < 0.1 ? `${fmt(sent.chi * sent.a * T * 1000, 0)} mn` : `${fmt(sent.chi * sent.a * T, 1)} bn`} label="light years away then" />
+          <DemoStat value={`${fmt(sent.chi * T, 1)} bn`} label="light years away now" />
+          <DemoStat value={`${fmt(1 + z, z < 10 ? 2 : 0)}×`} label="stretching of its light" />
+        </div>
+        <Callout>
+          {z > 900 ? (
+            <>The oldest light there is. It set out when the universe became transparent, {fmt((sent.t - start) * T * 1000, 1) } million years after the beginning in this universe, from matter that was then only some {fmt(sent.chi * sent.a * T * 1000, 0)} million light years away. That matter is now {fmt(sent.chi * T, 0)} billion light years off, close to the edge of all we can see, {fmt(edge, 0)} billion.</>
+          ) : speedThen > 1.02 ? (
+            <>
+              When this light set out, the distance to us was growing {fmt(speedThen, 1)} times faster than light travels. At first the light was carried away from us, which is why the yellow line bulges outwards going up. Later the expansion slowed, and it began to gain ground.
+            </>
+          ) : speedNow > 1 ? (
+            <>This galaxy’s distance grows faster than light today, and yet we see it, because its light left long ago. {sent.chi > last ? 'What it sends out now will never reach us.' : ''}</>
+          ) : (
+            <>A near neighbour, by these standards. Its light took {fmt(-sent.t * T, 1)} billion years, and in the meantime the distance has grown from {fmt(sent.chi * sent.a * T, 1)} to {fmt(sent.chi * T, 1)} billion light years. Pull it farther down the yellow line.</>
+          )}
+        </Callout>
+      </DemoControls>
+    </DemoFrame>
   );
 }

@@ -1,0 +1,9 @@
+Two points fix a straight line. How many points does it take to fix an ellipse?
+
+The answer is five. An equation of degree two has six coefficients, but multiplying them all by the same number changes nothing, so there are five real choices to make. Each point you ask the curve to pass through uses up one of them. In the first demo, drag the five gold points. There is always one curve through them. It may be an ellipse, a parabola, a hyperbola, or a pair of straight lines, and together these are called conics.
+
+So a sixth point has no freedom left. If six points lie on one conic, they must obey some rule, and Blaise Pascal found it in sixteen forty, at the age of sixteen. Join the six points into a hexagon, in any order you like. It may cross itself. Opposite sides are drawn in the same colour: violet with violet, blue with blue, orange with orange. Extend each pair until the two lines meet, at a green point. The three green points always lie on one straight line, drawn here in gold. Drag the corners round the conic and try to bend it. You can't. Then let a corner leave the conic, and the line breaks at once.
+
+The same six points can be joined into a hexagon in sixty different ways, so there are sixty gold lines hiding in one picture.
+
+The last demo trades points for lines. In place of five points there are five straight lines, and one violet conic touches them all. Add a sixth tangent, the blue one, and slide it round. The six lines form a hexagon around the conic, and its three long diagonals, dashed in gold, always pass through one green point. That is Charles-Julien Brianchon's theorem, from eighteen oh six. It needs no new proof. In projective geometry, any true statement about points and lines stays true when you swap the two words. Pascal's theorem goes in, and Brianchon's comes out.

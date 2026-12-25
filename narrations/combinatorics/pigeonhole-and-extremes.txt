@@ -1,0 +1,9 @@
+If ten letters go into nine pigeonholes, some hole gets at least two. Nobody would argue. The surprise is how far this remark can be pushed.
+
+Look at the grid of points. The rule is that no three may lie on one straight line, and slanted lines count. Each row can hold two points at most, so an eight by eight grid holds at most sixteen. That is the pigeonhole principle at work, with rows as the holes. But can you reach sixteen? You can, though it takes patience. The teal dots mark the places that are still safe, and they vanish faster than you expect. For small grids the ceiling is always reached. For very large ones nobody knows, and the experts guess that it is not.
+
+The second demonstration asks for a few whole numbers whose subsets all have different sums. One, two, four, eight will do it, because every total has only one binary form. But three, five, six, seven also works, and its largest number is smaller. Drag the numbers along the ruler. When a bar turns rose, two different subsets have hit the same sum. Paul Erdős offered five hundred dollars to know how small the largest number can be. Several papers in twenty twenty-six claim to have settled it.
+
+Now choose sets of letters, with one rule: no set may lie inside another. Pairs live happily beside pairs. In nineteen twenty-eight, Emanuel Sperner proved that nothing beats taking the whole middle row.
+
+Switch to the chains to see why. The thick coloured lines run from small sets up to large ones, and every set lies on exactly one of them. Two sets on the same chain are always nested, so you can take at most one from each. There are six chains, and six sets in the middle row. The chains are pigeonholes. You just had to know where to draw them.

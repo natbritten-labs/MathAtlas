@@ -1,0 +1,13 @@
+Three plus five is the same as five plus three. You can add up a shopping bill in any order. This is so obvious that nobody bothers to say it. And for infinitely many numbers, it is false.
+
+Take one, minus a half, plus a third, minus a quarter, and so on. In this order, the sums close in on a number near zero point six nine three. Now let us change the order, without leaving out a single term and without using any term twice.
+
+Choose a total. Say, one and a half. As long as the sum is too low, take the next positive term that is still unused. As soon as it is high enough, take the next negative one. In the first picture you can watch the sum zigzag across the amber line, green on the way up, red on the way down. The zigzags get smaller, because the terms get smaller. So the sum settles on one and a half, or on any other total you choose.
+
+Why does the supply never run out? Because the positive terms alone add up to infinity, and so do the negative ones. The usual total was only ever a truce between two infinities. Change the order, and you change the terms of the truce. Bernhard Riemann discovered this in eighteen fifty-four.
+
+In the second picture the terms are little arrows, and each one points in its own direction. Draw a line, any line, in one stroke. The same collection of arrows is put into an order that follows your pen. Every drawing you make was hidden in that one series.
+
+Are there limits to this freedom? Yes. If the sizes of all the terms have a finite total, then the order makes no difference. Such a series is as safe as a shopping bill. And for arrows in the plane, there is something in between. Sometimes the sideways motion can be steered, while the upward motion is fixed. Then all the totals you can reach lie on a single line.
+
+Paul Lévy proved that nothing else can happen, when he was nineteen. The reachable points form the whole plane, or a line, or just one point.

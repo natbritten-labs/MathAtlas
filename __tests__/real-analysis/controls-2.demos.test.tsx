@@ -1,0 +1,12 @@
+import { cleanup } from '@testing-library/react';
+import { afterEach, beforeAll, describe, it } from 'vitest';
+import { exerciseComponent } from '../proofs/driveDemo';
+import { DEMOS, drawForReal, loadDemo } from './demos';
+
+beforeAll(drawForReal);
+afterEach(cleanup);
+
+// Three files, so that the parts run side by side.
+describe('every demo survives every control', () => {
+  it.each(DEMOS.filter((_, i) => i % 3 === 2))('%s/%s', async (folder, name) => exerciseComponent(await loadDemo(folder, name)), 60_000);
+});

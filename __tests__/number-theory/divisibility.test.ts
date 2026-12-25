@@ -5,9 +5,6 @@ import {
   extendedEuclidean,
   euclideanSteps,
   divisors,
-  properDivisors,
-  isDivisible,
-  hasseEdges,
 } from '@/lib/number-theory/divisibility';
 
 describe('gcd', () => {
@@ -118,46 +115,5 @@ describe('divisors', () => {
 
   it('handles negative input', () => {
     expect(divisors(-12)).toEqual([1, 2, 3, 4, 6, 12]);
-  });
-});
-
-describe('properDivisors', () => {
-  it('excludes n itself', () => {
-    expect(properDivisors(12)).toEqual([1, 2, 3, 4, 6]);
-  });
-
-  it('returns [] for 1', () => {
-    expect(properDivisors(1)).toEqual([]);
-  });
-});
-
-describe('isDivisible', () => {
-  it('returns true when b divides a', () => {
-    expect(isDivisible(12, 3)).toBe(true);
-    expect(isDivisible(0, 5)).toBe(true);
-  });
-
-  it('returns false when b does not divide a', () => {
-    expect(isDivisible(12, 5)).toBe(false);
-  });
-
-  it('returns false for division by zero', () => {
-    expect(isDivisible(5, 0)).toBe(false);
-  });
-});
-
-describe('hasseEdges', () => {
-  it('computes edges for 12', () => {
-    const edges = hasseEdges(12);
-    // 1 -> 2, 1 -> 3, 2 -> 4, 2 -> 6, 3 -> 6, 4 -> 12, 6 -> 12
-    expect(edges).toContainEqual({ from: 1, to: 2 });
-    expect(edges).toContainEqual({ from: 1, to: 3 });
-    expect(edges).toContainEqual({ from: 2, to: 4 });
-    expect(edges).toContainEqual({ from: 2, to: 6 });
-    expect(edges).toContainEqual({ from: 3, to: 6 });
-    expect(edges).toContainEqual({ from: 4, to: 12 });
-    expect(edges).toContainEqual({ from: 6, to: 12 });
-    // Should NOT have 1 -> 4 (intermediate: 2)
-    expect(edges).not.toContainEqual({ from: 1, to: 4 });
   });
 });

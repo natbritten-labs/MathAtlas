@@ -1,0 +1,9 @@
+Six regiments each send six officers, one of every rank. Can you line up all thirty-six in a square, so that no row and no column has the same rank twice, or the same regiment twice? Leonhard Euler wrote about this puzzle near the end of his life. Try it in the first picture. You can get very close. You will never get all the way.
+
+With nine officers it can be done, and with sixteen, and with twenty-five. Six is the odd one out. Euler guessed that ten would fail as well, and fourteen, and every fourth number after that. It took until nineteen fifty-nine to find out that he was wrong. Switch to ten by ten, and you will see an arrangement he thought could not exist.
+
+Look only at the ranks, and you have a Latin square: every symbol once in every row and every column. In the second picture, you can fill one from the top, a row at a time. For the row you are working on, lines show which symbols each column can still take. It is possible to choose badly and get stuck within a row. But if you clear that row, there is always a way to fill it. Rows that are finished never get in your way, and the lesson explains why.
+
+The last picture is a sudoku, which is a Latin square with nine boxes added. It counts how many ways there are to finish the grid. Put in a digit, and the number drops. When it reaches one, you have a proper puzzle. Take a digit away, and it may shoot up again.
+
+How few digits can pin down a whole grid? Seventeen can be enough. A long computer search has shown that sixteen never are. If you want to look for a puzzle with very few clues, now you have something to test it with.

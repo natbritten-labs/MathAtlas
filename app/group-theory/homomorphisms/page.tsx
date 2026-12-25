@@ -1,124 +1,65 @@
-'use client';
-
+import React from 'react';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Formula } from '@/components/ProofTechniques/shared/Proof';
 import { GroupTheoryPageLayout } from '@/components/GroupTheory/GroupTheoryPageLayout';
-import { DeepDive } from '@/components/shared/DeepDive';
 import { HomomorphismMapper } from '@/components/GroupTheory/Homomorphisms/HomomorphismMapper';
-import { KernelVisualizer } from '@/components/GroupTheory/Homomorphisms/KernelVisualizer';
 import { IsomorphismDetector } from '@/components/GroupTheory/Homomorphisms/IsomorphismDetector';
+import { KernelVisualizer } from '@/components/GroupTheory/Homomorphisms/KernelVisualizer';
+import { Closing, Drawer, Fact, LessonLink, Opening, Part, Prose } from '@/components/GroupTheory/shared/Lesson';
 
 export default function HomomorphismsPage() {
   return (
     <GroupTheoryPageLayout slug="homomorphisms">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Homomorphisms
-        </h2>
-        <p className="text-foreground/80">
-          Some maps between groups keep the multiplication intact. They show
-          when two groups are secretly the same.
-        </p>
-      </section>
+      <Opening title="Homomorphisms">
+        To compare two groups, send the elements of one to elements of the other so that products go to products. Such a map can lose information, but it cannot get anything wrong. What it loses is itself a subgroup.
+      </Opening>
 
-      {/* Demo 1: Mapper */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Homomorphism Mapper
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Choose a map, such as Z6 -&gt; Z3. Elements of the source that land on
-          the same target share a color.
-        </p>
-        <HomomorphismMapper />
-        <DeepDive title="Homomorphisms" accentColor="teal">
-          <p>
-            A <strong>homomorphism</strong> is a function between groups that preserves the
-            group operation: f(a * b) = f(a) * f(b). Homomorphisms are the &quot;legal&quot;
-            maps between groups -- they respect structure. When a homomorphism is also a
-            bijection, it is an <strong>isomorphism</strong>, meaning the two groups are
-            structurally identical.
-          </p>
-        </DeepDive>
-        <DeepDive title="Homomorphism Mapper" accentColor="teal">
-          <p>
-            See two groups side-by-side with the mapping shown by coloring. Elements in the
-            source that map to the same target share the same color.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The map Z6 -&gt; Z3 sends each element to its
-            remainder mod 3. This preserves addition: (a+b) mod 3 = (a mod 3 + b mod 3) mod 3.
-          </p>
-        </DeepDive>
-      </section>
+      <Part title="Send the Generators" intro="Decide where each generator of the first group goes. Every other dot takes the colour that this forces on it, until two paths disagree." demo={<HomomorphismMapper />} minHeight={1100}>
+        <Fact kind="Definition">
+          A <strong>homomorphism</strong> from <em>G</em> to <em>H</em> is a map <em>f</em> with <em>f</em>(<em>ab</em>) = <em>f</em>(<em>a</em>) <em>f</em>(<em>b</em>) for all <em>a</em> and <em>b</em>.
+        </Fact>
+        <Prose>
+          A generator must go to an element whose order divides its own, but that is not enough. The images have to satisfy every relation that the generators do. Look for one from A<sub>4</sub> to Z<sub>2</sub> other than the one that sends everything to <em>e</em>: there is none.
+        </Prose>
+      </Part>
 
-      {/* Demo 2: Kernel */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          The Kernel
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Choose a map and see which elements land on the identity. Together
-          they form the kernel.
-        </p>
-        <KernelVisualizer />
-        <DeepDive title="The Kernel" accentColor="teal">
+      <Part title="The Shadows of a Cube" intro="Turn a cube, but watch only its axes, or its diagonals, or the two tetrahedra hidden in its corners. Each tap on a dot makes a different one of the 24 turns." demo={<KernelVisualizer />} minHeight={1000}>
+        <Fact name="the first isomorphism theorem">
+          The <strong>kernel</strong> of a homomorphism, everything it sends to <em>e</em>, is a normal subgroup <em>K</em> of <em>G</em>. The image is a copy of the quotient <em>G</em>/<em>K</em>.
+        </Fact>
+        <Prose>
+          The four diagonals show everything, so the turns of a cube are a copy of S<sub>4</sub>. The three axes miss the half-turns about the faces, and what they see is a copy of S<sub>3</sub>. That the larger group S<sub>4</sub> folds down onto S<sub>3</sub> is rare. It is the reason why a quartic
+          equation can be solved by way of a cubic.
+        </Prose>
+        <Drawer title="Why the kernel is always normal">
+          <p>If <em>k</em> is in the kernel and <em>g</em> is anything, then</p>
+          <Formula>
+            <em>f</em>(<em>gkg</em><sup>−1</sup>) = <em>f</em>(<em>g</em>) <em>e</em> <em>f</em>(<em>g</em>)<sup>−1</sup> = <em>e</em>,
+          </Formula>
           <p>
-            The <strong>kernel</strong> of a homomorphism is the set of elements that map to
-            the identity. It is always a normal subgroup -- and the First Isomorphism Theorem
-            says G/ker(f) is isomorphic to the image.
+            so <em>gkg</em><sup>−1</sup> is in the kernel too. Two elements go to the same place exactly when they lie in the same coset of the kernel, so the map loses the difference between members of a coset and nothing else. In the other direction, every normal subgroup is the kernel of the map that sends each element to its
+            coset.
           </p>
-          <p>
-            <strong>Key insight:</strong> The kernel measures how much information the
-            homomorphism &quot;forgets.&quot; A trivial kernel (just the identity) means
-            the map is injective. The entire group as kernel means everything maps to the identity.
-          </p>
-        </DeepDive>
-      </section>
+        </Drawer>
+      </Part>
 
-      {/* Demo 3: Isomorphism */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Isomorphism Detector
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick two groups to see whether their tables match after relabeling.
-          Try Z4 against V4: same size, yet not isomorphic.
-        </p>
-        <IsomorphismDetector />
-        <DeepDive title="Isomorphism Detector" accentColor="teal">
-          <p>
-            Two groups are <strong>isomorphic</strong> if there exists a structure-preserving
-            bijection between them. Select two groups and check if they have the same
-            Cayley table structure.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Isomorphic groups are &quot;the same group in
-            disguise.&quot; Z4 and V4 both have order 4, but they are NOT isomorphic:
-            Z4 has an element of order 4, while every non-identity element of V4 has order 2.
-          </p>
-        </DeepDive>
-      </section>
+      <Part title="The Same Group in Disguise" intro="Two tables with different entries can be the same group. If they are, some rearrangement of the second gives the first." demo={<IsomorphismDetector />} minHeight={900}>
+        <Prose>
+          A homomorphism that loses nothing and reaches everything is an <strong>isomorphism</strong>. Finding one settles that two groups are the same. Showing that none exists takes a different kind of evidence: a property that a matching would have to preserve, and that only one of them has.{' '}
+          <LessonLink slug="the-group-zoo">The Group Zoo</LessonLink> is a list with every such duplicate removed.
+        </Prose>
+      </Part>
 
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-teal-50 to-cyan-50 dark:from-teal-900/20 dark:to-cyan-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>
-            <strong>Homomorphism</strong> -- f(ab) = f(a)f(b); preserves the group operation
-          </li>
-          <li>
-            <strong>Kernel</strong> -- elements mapping to identity; always a normal subgroup
-          </li>
-          <li>
-            <strong>First Isomorphism Theorem</strong> -- G/ker(f) is isomorphic to im(f)
-          </li>
-          <li>
-            <strong>Isomorphism</strong> -- bijective homomorphism; groups are structurally identical
-          </li>
-        </ul>
-      </section>
+      <Closing
+        points={[
+          'A homomorphism is settled by where the generators go, and it exists only if their images satisfy the same relations.',
+          'The kernel is what the map sends to the identity. It is always a normal subgroup.',
+          'The order of the group is the order of the kernel times the order of the image.',
+          'An isomorphism is a perfect match. Isomorphic groups have the same answer to every question about structure.',
+        ]}
+      >
+        <ModuleLink href="/representation-theory/group-actions">Group Actions</ModuleLink> and representations, <ModuleLink href="/rings-and-fields/homomorphisms">Ring Homomorphisms</ModuleLink>, and <ModuleLink href="/galois-theory/solvability">Solvability</ModuleLink> for the cubic behind the quartic.
+      </Closing>
     </GroupTheoryPageLayout>
   );
 }

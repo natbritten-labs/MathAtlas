@@ -1,111 +1,78 @@
-import type { Metadata } from 'next';
-import { AlgebraicGeometryPageLayout } from '@/components/AlgebraicGeometry/AlgebraicGeometryPageLayout';
-import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
+import React from 'react';
+import { PageHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
-import { ClassicSurfaceGallery } from '@/components/AlgebraicGeometry/AlgebraicSurfaces/ClassicSurfaceGallery';
-import { SingularityExplorer } from '@/components/AlgebraicGeometry/AlgebraicSurfaces/SingularityExplorer';
-
-export const metadata: Metadata = {
-  title: 'Algebraic Surfaces in 3D | Algebraic Geometry | MathAtlas',
-  description:
-    'Explore implicit algebraic surfaces, their singularities, and famous examples like the Cayley cubic, Clebsch diagonal, and Barth sextic.',
-};
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Formula, TheoremProof } from '@/components/ProofTechniques/shared/Proof';
+import { AlgebraicGeometryPageLayout } from '@/components/AlgebraicGeometry/AlgebraicGeometryPageLayout';
+import { DemoSection, LessonLink, Prose } from '@/components/AlgebraicGeometry/shared/DemoSection';
+import { ClassicSurfaceGallery } from '@/components/AlgebraicGeometry/Surfaces/ClassicSurfaceGallery';
+import { SingularityExplorer } from '@/components/AlgebraicGeometry/Surfaces/SingularityExplorer';
+import { MorphSurfaces } from '@/components/AlgebraicGeometry/Surfaces/MorphSurfaces';
+import { SliceASurface } from '@/components/AlgebraicGeometry/Surfaces/SliceASurface';
 
 export default function AlgebraicSurfacesPage() {
   return (
     <AlgebraicGeometryPageLayout slug="algebraic-surfaces">
-      <PageHeader title="Algebraic Surfaces in 3D" theme="violet">
+      <PageHeader title="The Surface Studio" theme="violet">
         <p>
-          Set a polynomial in x, y and z equal to zero and you get a surface. Some of the most
-          beautiful ones are packed with as many singular points as their degree allows.
+          One equation in x, y and z picks out a surface in space: all the points that satisfy it. A short equation can hide a great deal. Type one and look.
         </p>
       </PageHeader>
 
-      {/* Demo 1: Classic Surface Gallery */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="Classic Algebraic Surface Gallery"
-          theme="violet"
-          description={
-            <p>
-              Pick a surface and rotate it. Find the Barth sextic&rsquo;s 65 nodes and its icosahedral
-              symmetry, and turn on the clipping plane to look inside.
-            </p>
-          }
-        />
-        <ClassicSurfaceGallery />
-        <DeepDive title="Famous Algebraic Surfaces" accentColor="violet">
-          <p>
-            An <strong>algebraic surface</strong> is the zero set V(f) of a polynomial
-            f(x, y, z) = 0 in three-dimensional space. The degree of f controls the
-            complexity of the surface: degree 1 gives planes, degree 2 gives quadrics
-            (spheres, hyperboloids, cones), and higher degrees produce increasingly
-            intricate shapes with folds, cusps, and self-intersections.
-          </p>
-          <p>
-            The <strong>Clebsch diagonal surface</strong> is a smooth cubic surface in
-            CP<sup>3</sup> on which all 27 lines are real — a rare and beautiful property.
-            Its equation is symmetric in five variables (subject to their sum being zero),
-            giving it the symmetry group S<sub>5</sub>. The surface can be realized as the
-            blow-up of CP<sup>2</sup> at six points in general position.
-          </p>
-          <p>
-            The <strong>Barth sextic</strong> is defined by a degree-6 polynomial involving
-            the golden ratio &phi;. Its 65 nodes are arranged with icosahedral symmetry, and
-            its construction relies on the fact that &phi;&sup2; = &phi; + 1. The Barth
-            decic (degree 10) pushes the count even further, with 345 nodes — the current
-            record for its degree, though whether it is the true maximum remains open.
-            These surfaces demonstrate how algebraic constraints, symmetry, and number theory
-            intertwine.
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="Any Polynomial, as a Surface" try="Turn the surface, cut it open, then change a number in its equation." demo={<ClassicSurfaceGallery />} minHeight={1000}>
+        <Prose>
+          The picture is not a mesh. For every pixel, the line of sight is put into the equation, which leaves a polynomial in one variable: the distance along the line. Its first root is what you see. The root search counts sign changes instead of taking steps, so
+          it does not jump over a thin sheet or the tip of a cone.
+        </Prose>
+        <TheoremProof kind="Fact" name="what the degree means" statement="A line that does not lie on a surface of degree d meets it in at most d real points." accent="violet">
+          <p>Put a point moving along the line, (a + ut, b + vt, c + wt), into the equation:</p>
+          <Formula>p(a + ut, b + vt, c + wt) = c<sub>d</sub>t<sup>d</sup> + … + c<sub>1</sub>t + c<sub>0</sub></Formula>
+          <p>This is a polynomial in t of degree at most d. Either it is zero for every t, and the whole line lies on the surface, or it has at most d roots.</p>
+        </TheoremProof>
+        <Prose>
+          The Barth sextic has 65 cone points, and David Jaffe and Daniel Ruberman proved in 1997 that a surface of degree 6 whose only singular points are cone points cannot have more. <ModuleLink href="/beautiful-varieties/record-surfaces">The World-Record Surfaces</ModuleLink> follows
+          that contest degree by degree.
+        </Prose>
+      </DemoSection>
 
-      {/* Demo 2: Singularity Explorer */}
-      <section className="mt-12 space-y-4">
-        <SectionHeader
-          title="Singularity Explorer"
-          theme="violet"
-          description={
-            <p>
-              Switch between singularity types and compare their shapes near the orange dot at the
-              origin. Brighter violet means closer to the singular point.
-            </p>
-          }
-        />
-        <SingularityExplorer />
-        <DeepDive title="Degree, Singularities, and the Gradient Test" accentColor="violet">
+      <DemoSection title="Where the Shape Changes" try="Press the button for the next special level, then step just past it." demo={<SingularityExplorer />} minHeight={860}>
+        <Prose>
+          Fix a polynomial p and ask where it equals a level c. As c changes, the surface p = c slides through space. Nearly always it only bends. But at a point where all three partial derivatives of p vanish it can pinch, join or appear.
+        </Prose>
+        <Formula>∂p/∂x = ∂p/∂y = ∂p/∂z = 0</Formula>
+        <DeepDive title="Why does it look like a cone?" accentColor="violet">
           <p>
-            A central question in classical algebraic geometry is: how many <strong>singular
-            points</strong> (nodes, cusps, or worse) can a surface of degree d possess? The
-            answer involves beautiful combinatorics and has connections to lattice theory,
-            coding theory, and even mathematical physics. Famous surfaces like the Cayley
-            cubic, Clebsch diagonal surface, and Barth sextic push these bounds to their limits.
+            Close to a point where the first derivatives vanish, p is its value there plus a quadratic part plus smaller terms. If the quadratic part uses all three directions, a change of coordinates turns it into ±x² ± y² ± z². At the special level that expression is zero, and
+            x² + y² = z² is a cone. With three equal signs only the single point is left.
           </p>
-          <p>
-            A point p on V(f) is <strong>singular</strong> if the gradient &nabla;f(p) = 0 —
-            that is, all partial derivatives vanish simultaneously. At a smooth point, the
-            gradient is nonzero and defines the tangent plane. The simplest singularity is an
-            <strong> ordinary double point</strong> (node), where the surface looks locally
-            like a cone x&sup2; + y&sup2; - z&sup2; = 0.
-          </p>
-          <p>
-            For a surface of degree d in CP<sup>3</sup>, the maximum number of nodes is
-            bounded above by roughly (4/9)d(d-1)&sup2; (Miyaoka&apos;s bound). The Cayley cubic (d = 3) has 4 nodes,
-            the Kummer quartic (d = 4) has 16 nodes, and the Barth sextic (d = 6) achieves
-            the maximum of 65 nodes — a record that stood as a conjecture for decades before
-            being confirmed.
-          </p>
+          <p>The number of minus signs decides what happens on the way through. Marston Morse built a theory of shape on that count, and algebraic geometers met the same picture earlier, in Émile Picard and Solomon Lefschetz’s work on families of surfaces.</p>
         </DeepDive>
-      </section>
+      </DemoSection>
+
+      <DemoSection title="From One Surface to Another" try="Press play, then jump to the singular moments on the way." demo={<MorphSurfaces />} minHeight={820}>
+        <Prose>
+          Surfaces of one degree form a single space, with one direction for each coefficient. A straight road through that space joins any two of them. The surfaces with singular points form a wall in it. Over the real numbers the road usually has to go through the wall, and the shape
+          changes there. Over the complex numbers the wall can be walked round, which is why all smooth complex surfaces of the same degree have the same shape.
+        </Prose>
+      </DemoSection>
+
+      <DemoSection title="Slice It" try="Raise the plane through the surface until the curve changes shape." demo={<SliceASurface />} minHeight={820}>
+        <Prose>
+          A plane meets a surface of degree d in a curve of degree d. The gold edge in the first picture and the curve in the second are the same thing. The second is traced with exact arithmetic, so its count of loops and branches can be trusted. When the plane is tangent to the
+          surface, the curve is singular at the point of contact. <LessonLink slug="affine-varieties">Shapes from Equations</LessonLink> explains the tracing.
+        </Prose>
+      </DemoSection>
 
       <SummaryCard title="Key Takeaways" theme="violet">
         <ul className="space-y-2 text-sm">
-          <li>A surface of degree d is the zero set of one polynomial of degree d in x, y, z.</li>
-          <li>A point is singular when all partial derivatives of f vanish there.</li>
-          <li>The simplest singularity, a node, looks locally like a cone.</li>
-          <li>The Barth sextic has 65 nodes, the most a sextic can have.</li>
+          <li>An equation in three variables gives a surface, and its degree bounds how often a line can cross it.</li>
+          <li>A surface is singular where the polynomial and all its partial derivatives are zero.</li>
+          <li>In a family of surfaces, the shape can change only at a singular member, if points at infinity are included.</li>
+          <li>A plane section of a surface of degree d is a curve of degree d.</li>
         </ul>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also: <LessonLink slug="27-lines">The 27 Lines on a Cubic Surface</LessonLink> for the straight lines hidden in degree three, and <ModuleLink href="/beautiful-varieties/ade-singularities">The ADE Singularities</ModuleLink> for a list of the gentlest singular points.
+        </p>
       </SummaryCard>
     </AlgebraicGeometryPageLayout>
   );

@@ -6,7 +6,7 @@ interface IconProps {
 }
 
 /**
- * Group Theory - Rubik's Cube icon
+ * Group Theory - Cayley diagram icon
  */
 export function GroupTheoryIcon({ className = '', size = 32 }: IconProps) {
   return (
@@ -18,19 +18,24 @@ export function GroupTheoryIcon({ className = '', size = 32 }: IconProps) {
       xmlns="http://www.w3.org/2000/svg"
       className={className}
     >
-      {/* 3D cube face - front */}
-      <rect x="8" y="12" width="6" height="6" className="fill-blue-500" stroke="currentColor" strokeWidth="0.5" />
-      <rect x="14" y="12" width="6" height="6" className="fill-blue-400" stroke="currentColor" strokeWidth="0.5" />
-      <rect x="8" y="18" width="6" height="6" className="fill-blue-600" stroke="currentColor" strokeWidth="0.5" />
-      <rect x="14" y="18" width="6" height="6" className="fill-blue-500" stroke="currentColor" strokeWidth="0.5" />
-
-      {/* Top face */}
-      <polygon points="8,12 14,8 26,8 20,12" className="fill-white dark:fill-gray-200" stroke="currentColor" strokeWidth="0.5" />
-      <polygon points="14,12 20,8 26,8 20,12" className="fill-gray-100 dark:fill-gray-300" stroke="currentColor" strokeWidth="0.5" />
-
-      {/* Right face */}
-      <polygon points="20,12 26,8 26,20 20,24" className="fill-red-500" stroke="currentColor" strokeWidth="0.5" />
-      <polygon points="20,18 26,14 26,20 20,24" className="fill-red-600" stroke="currentColor" strokeWidth="0.5" />
+      {/* Cayley diagram of the symmetries of a triangle: two triangles of turns, joined by flips */}
+      <g stroke="currentColor" strokeWidth="0.75">
+        <line x1="16" y1="4" x2="16" y2="12" />
+        <line x1="4.7" y1="24.5" x2="12" y2="20.6" />
+        <line x1="27.3" y1="24.5" x2="20" y2="20.6" />
+      </g>
+      <polygon points="16,4 27.3,24.5 4.7,24.5" className="stroke-teal-500" strokeWidth="1.8" strokeLinejoin="round" />
+      <polygon points="16,12 20,20.6 12,20.6" className="stroke-amber-500" strokeWidth="1.8" strokeLinejoin="round" />
+      <g className="fill-teal-500" stroke="currentColor" strokeWidth="0.5">
+        <circle cx="16" cy="4" r="2.6" />
+        <circle cx="4.7" cy="24.5" r="2.6" />
+        <circle cx="27.3" cy="24.5" r="2.6" />
+      </g>
+      <g className="fill-amber-500" stroke="currentColor" strokeWidth="0.5">
+        <circle cx="16" cy="12" r="2" />
+        <circle cx="12" cy="20.6" r="2" />
+        <circle cx="20" cy="20.6" r="2" />
+      </g>
     </svg>
   );
 }
@@ -289,44 +294,18 @@ export function RealAnalysisIcon({ className = '', size = 32 }: IconProps) {
       xmlns="http://www.w3.org/2000/svg"
       className={className}
     >
-      {/* Number line */}
-      <line x1="4" y1="20" x2="28" y2="20" stroke="currentColor" strokeWidth="1.5" opacity="0.4" />
+      {/* The band that ε allows around the value, and the stretch δ that answers it */}
+      <rect x="4" y="11" width="25" height="7" className="fill-violet-400" opacity="0.28" />
+      <rect x="12" y="4" width="8" height="23" className="fill-sky-400" opacity="0.24" />
+      <path d="M4 11H29M4 18H29" className="stroke-violet-500 dark:stroke-violet-400" strokeWidth="1" strokeDasharray="2 1.6" />
 
-      {/* Tick marks */}
-      <line x1="8" y1="18" x2="8" y2="22" stroke="currentColor" strokeWidth="1" opacity="0.3" />
-      <line x1="16" y1="17" x2="16" y2="23" stroke="currentColor" strokeWidth="1.5" opacity="0.5" />
-      <line x1="24" y1="18" x2="24" y2="22" stroke="currentColor" strokeWidth="1" opacity="0.3" />
+      {/* Axes */}
+      <path d="M4 4V27H29" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" opacity="0.45" />
 
-      {/* Epsilon band (vertical) */}
-      <rect x="12" y="8" width="8" height="10" className="fill-emerald-200 dark:fill-emerald-800" opacity="0.5" rx="1" />
-
-      {/* Delta band (horizontal on number line) */}
-      <rect x="12" y="19" width="8" height="2" className="fill-emerald-400" opacity="0.7" rx="0.5" />
-
-      {/* Limit point L */}
-      <circle cx="16" cy="12" r="2.5" className="fill-emerald-500" />
-
-      {/* Point a on x-axis */}
-      <circle cx="16" cy="20" r="2" className="fill-emerald-600" />
-
-      {/* Converging arrows */}
-      <path
-        d="M7,12 L11,12"
-        className="stroke-emerald-500"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        markerEnd="url(#arrowhead)"
-      />
-      <path
-        d="M25,12 L21,12"
-        className="stroke-emerald-500"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-
-      {/* Arrow heads pointing inward */}
-      <polygon points="11,10 11,14 13,12" className="fill-emerald-500" />
-      <polygon points="21,10 21,14 19,12" className="fill-emerald-500" />
+      {/* The curve stays inside the band above the stretch */}
+      <path d="M5 25C9 24 10 17.5 13 16C15.5 14.7 17 14.4 19 12.8C22 10.4 23 6 28 5" className="stroke-emerald-500" strokeWidth="2.2" strokeLinecap="round" />
+      <circle cx="16" cy="14.6" r="2.3" className="fill-amber-400" />
+      <path d="M12 27H20" className="stroke-sky-500" strokeWidth="2.6" strokeLinecap="round" />
     </svg>
   );
 }
@@ -565,93 +544,17 @@ export function FluidDynamicsIcon({ className = '', size = 32 }: IconProps) {
 }
 
 /**
- * General Relativity - Curved spacetime grid with light bending
+ * Relativity - A light cone, with one life curving up through the present moment
  */
 export function RelativityIcon({ className = '', size = 32 }: IconProps) {
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 32 32"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-    >
-      {/* Curved spacetime grid lines - horizontal */}
-      <path
-        d="M4,10 Q16,10 28,10"
-        stroke="currentColor"
-        strokeWidth="0.8"
-        fill="none"
-        opacity="0.25"
-      />
-      <path
-        d="M4,16 Q12,16 16,20 Q20,16 28,16"
-        stroke="currentColor"
-        strokeWidth="0.8"
-        fill="none"
-        opacity="0.25"
-      />
-      <path
-        d="M4,22 Q12,22 16,26 Q20,22 28,22"
-        stroke="currentColor"
-        strokeWidth="0.8"
-        fill="none"
-        opacity="0.25"
-      />
-
-      {/* Curved spacetime grid lines - vertical */}
-      <path
-        d="M10,4 Q10,12 12,18 Q10,24 10,28"
-        stroke="currentColor"
-        strokeWidth="0.8"
-        fill="none"
-        opacity="0.25"
-      />
-      <path
-        d="M16,4 Q16,10 16,18 Q16,24 16,28"
-        stroke="currentColor"
-        strokeWidth="0.8"
-        fill="none"
-        opacity="0.25"
-      />
-      <path
-        d="M22,4 Q22,12 20,18 Q22,24 22,28"
-        stroke="currentColor"
-        strokeWidth="0.8"
-        fill="none"
-        opacity="0.25"
-      />
-
-      {/* Central mass (black hole) */}
-      <circle cx="16" cy="20" r="3" className="fill-amber-500" />
-
-      {/* Light ray bending around mass */}
-      <path
-        d="M4,7 Q10,7 14,12 Q16,15 18,12 Q22,7 28,7"
-        className="stroke-amber-400"
-        strokeWidth="2"
-        fill="none"
-        strokeLinecap="round"
-      />
-
-      {/* Second light ray */}
-      <path
-        d="M6,13 Q12,13 15,17"
-        className="stroke-amber-300"
-        strokeWidth="1.5"
-        fill="none"
-        strokeLinecap="round"
-        opacity="0.6"
-      />
-      <path
-        d="M17,17 Q20,13 26,13"
-        className="stroke-amber-300"
-        strokeWidth="1.5"
-        fill="none"
-        strokeLinecap="round"
-        opacity="0.6"
-      />
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <path d="M5,6 L27,26 A11,2.8 0 0 1 5,26 L27,6 A11,2.8 0 0 0 5,6 Z" className="fill-amber-500" opacity="0.22" />
+      <path d="M5,6 L27,26 M27,6 L5,26" className="stroke-amber-500" strokeWidth="2" strokeLinecap="round" />
+      <ellipse cx="16" cy="6" rx="11" ry="2.8" className="stroke-amber-500" strokeWidth="1.6" />
+      <ellipse cx="16" cy="26" rx="11" ry="2.8" className="stroke-amber-500" strokeWidth="1.6" />
+      <path d="M13,27 C13.5,22 16,19 16,16 S18.5,10 19,5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="16" cy="16" r="2.4" fill="currentColor" />
     </svg>
   );
 }
@@ -1482,17 +1385,16 @@ export function MeasureTheoryIcon({ className = '', size = 32 }: IconProps) {
       xmlns="http://www.w3.org/2000/svg"
       className={className}
     >
-      {/* Horizontal axis */}
-      <line x1="4" y1="24" x2="28" y2="24" stroke="currentColor" strokeWidth="1" opacity="0.4" />
-      {/* Lebesgue-style horizontal slicing bars */}
-      <rect x="6" y="8" width="18" height="2.5" rx="0.5" className="fill-rose-300" opacity="0.5" />
-      <rect x="8" y="11.5" width="14" height="2.5" rx="0.5" className="fill-rose-400" opacity="0.6" />
-      <rect x="10" y="15" width="10" height="2.5" rx="0.5" className="fill-rose-500" opacity="0.7" />
-      <rect x="12" y="18.5" width="6" height="2.5" rx="0.5" className="fill-rose-600" opacity="0.8" />
-      {/* Curve outline */}
-      <path d="M6,24 Q10,6 16,10 Q22,14 26,24" stroke="currentColor" strokeWidth="1.5" fill="none" opacity="0.6" />
-      {/* Sigma symbol */}
-      <text x="25" y="12" fontSize="8" fill="currentColor" fontFamily="serif" opacity="0.5">σ</text>
+      {/* The Devil's Staircase, flat over every gap of the Cantor set drawn below it */}
+      <path d="M2.5 21 L5.5 17 H8.5 L11.5 13 H20.5 L23.5 9 H26.5 L29.5 5" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" fill="none" />
+      <g className="fill-rose-500">
+        <rect x="2.5" y="24" width="9" height="1.8" />
+        <rect x="20.5" y="24" width="9" height="1.8" />
+        <rect x="2.5" y="27.5" width="3" height="1.8" />
+        <rect x="8.5" y="27.5" width="3" height="1.8" />
+        <rect x="20.5" y="27.5" width="3" height="1.8" />
+        <rect x="26.5" y="27.5" width="3" height="1.8" />
+      </g>
     </svg>
   );
 }
@@ -1723,7 +1625,7 @@ export function MinimalSurfacesIcon({ className = '', size = 32 }: IconProps) {
 }
 
 /**
- * Algebraic Geometry - Cubic surface with lines
+ * Algebraic Geometry - A nodal cubic and a line that meets it three times
  */
 export function AlgebraicGeometryIcon({ className = '', size = 32 }: IconProps) {
   return (
@@ -1735,16 +1637,13 @@ export function AlgebraicGeometryIcon({ className = '', size = 32 }: IconProps) 
       xmlns="http://www.w3.org/2000/svg"
       className={className}
     >
-      {/* Cubic surface silhouette */}
-      <path d="M6,20 C8,10 14,6 16,8 C18,10 14,18 16,22 C18,26 24,22 26,12" className="stroke-violet-500" strokeWidth="2" fill="none" strokeLinecap="round" />
-      {/* Lines on the surface */}
-      <line x1="8" y1="8" x2="24" y2="24" className="stroke-violet-400" strokeWidth="1" opacity="0.6" />
-      <line x1="6" y1="16" x2="26" y2="14" className="stroke-violet-400" strokeWidth="1" opacity="0.6" />
-      <line x1="12" y1="6" x2="20" y2="26" className="stroke-violet-400" strokeWidth="1" opacity="0.6" />
-      {/* Intersection points */}
-      <circle cx="14" cy="13" r="1.5" className="fill-violet-500" />
-      <circle cx="18" cy="18" r="1.5" className="fill-violet-500" />
-      <circle cx="22" cy="15" r="1.5" className="fill-violet-400" />
+      {/* A cubic curve that crosses itself */}
+      <path d="M27,3.5 C21,12 17,18 11,21 C5,23.5 3.5,20 3.5,16 C3.5,12 5,8.5 11,11 C17,14 21,20 27,28.5" className="stroke-violet-500" strokeWidth="2.25" fill="none" strokeLinecap="round" />
+      {/* A line, and its three meetings with the curve */}
+      <line x1="1.5" y1="17" x2="30" y2="6" className="stroke-violet-400" strokeWidth="1.25" strokeLinecap="round" opacity="0.8" />
+      <circle cx="3.5" cy="16.2" r="1.9" className="fill-violet-400" />
+      <circle cx="13.4" cy="12.4" r="1.9" className="fill-violet-400" />
+      <circle cx="23.4" cy="8.5" r="1.9" className="fill-violet-400" />
     </svg>
   );
 }

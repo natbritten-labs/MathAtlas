@@ -1,162 +1,65 @@
-'use client';
-
+import React from 'react';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { RealAnalysisPageLayout } from '@/components/RealAnalysis/RealAnalysisPageLayout';
-import { DeepDive } from '@/components/shared/DeepDive';
-import {
-  DerivativeDefinition,
-  MeanValueTheorem,
-  RollesTheorem,
-  DifferentiabilityContinuity,
-  TaylorPolynomials,
-} from '@/components/RealAnalysis/differentiation';
+import { Closing, Drawer, Fact, LessonLink, Opening, Part, Proved, Prose } from '@/components/RealAnalysis/shared/Part';
+import { DerivativeDefinition } from '@/components/RealAnalysis/Differentiation/DerivativeDefinition';
+import { MeanValueTheorem } from '@/components/RealAnalysis/Differentiation/MeanValueTheorem';
+import { DifferentiabilityContinuity } from '@/components/RealAnalysis/Differentiation/DifferentiabilityContinuity';
 
 export default function DifferentiationPage() {
   return (
     <RealAnalysisPageLayout slug="differentiation">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          The Derivative as a Limit
-        </h2>
-        <p className="text-foreground/80">
-          The derivative is the slope you see when you zoom in until a curve looks
-          straight. Shrink the gaps below and watch slopes, tangents, and polynomial
-          approximations appear.
-        </p>
-      </section>
+      <Opening title="The Derivative Under a Microscope">
+        Zoom in on a circle and it turns into a straight line. That is all that a derivative is: the slope you see when the bending has become too small to notice. The surprise is what this simple idea does not promise.
+      </Opening>
 
-      {/* Demo 1: Derivative Definition */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          The Derivative as a Limit
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Choose a function and a point a, then shrink h. The secant line swings into the
-          tangent, and its slope closes in on f&apos;(a).
-        </p>
-        <DerivativeDefinition />
-        <DeepDive title="The Derivative as a Limit" accentColor="emerald">
-          <p>
-            The derivative measures instantaneous rate of change. It&apos;s defined as
-            a limit of difference quotients: f&apos;(a) = lim<sub>h&rarr;0</sub> [f(a + h) - f(a)] / h.
-            We&apos;ll explore when this limit exists, prove the Mean Value Theorem,
-            and discover the surprising ways that differentiability relates to continuity.
-          </p>
-          <p>
-            Watch secant lines approach the tangent line as h &rarr; 0. The slope of the
-            secant line converges to the derivative.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The derivative exists only when the left and right
-            difference quotients agree in the limit, making it a fundamentally two-sided concept.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="Zoom Until It Is Straight"
+        intro={<>Zoom in on the amber point, with the same scale in both directions. Then go past the sixteenth digit, where ordinary computer arithmetic breaks into steps.</>}
+        demo={<DerivativeDefinition />}
+        minHeight={1000}
+      >
+        <Fact kind="Definition" name="derivative">
+          f′(a) = lim<sub>h→0</sub> (f(a + h) − f(a))/h, if this limit exists.
+        </Fact>
+        <Prose>In the language of the microscope: f(a + h) = f(a) + f′(a) h + an error that is tiny compared with h. The green curve is computed with as many digits as the depth requires. A graph drawn with ordinary numbers would tell you at 10<sup>17</sup> that every function is a staircase.</Prose>
+      </Part>
 
-      {/* Demo 2: Mean Value Theorem */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Mean Value Theorem
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Drag the interval endpoints and find c, where the tangent runs parallel to the
-          secant from a to b.
-        </p>
-        <MeanValueTheorem />
-        <DeepDive title="Mean Value Theorem" accentColor="emerald">
-          <p>
-            For a differentiable function on [a, b], there&apos;s always a point c where the
-            tangent line is parallel to the secant connecting the endpoints. This theorem is
-            the workhorse of differential calculus, powering results from L&apos;Hopital&apos;s
-            rule to the Fundamental Theorem of Calculus.
-          </p>
-          <p>
-            <strong>Key insight:</strong> If f is continuous on [a, b] and differentiable on (a, b),
-            then f&apos;(c) = [f(b) - f(a)] / (b - a) for some c in (a, b).
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="Slide the Chord"
+        intro={<>Join two points of the curve by a line, then move that line without turning it. Just before it leaves the curve, it touches it.</>}
+        demo={<MeanValueTheorem />}
+        minHeight={950}
+      >
+        <Proved kind="Theorem" name="mean value theorem" statement={<>If f is continuous from a to b and has a derivative at every point between them, then f′(c) = (f(b) − f(a))/(b − a) for some c between a and b.</>}>
+          <p>Let g(x) be the height of the curve above its chord. Then g is 0 at both ends. If g is 0 everywhere, any c will do. Otherwise g has a greatest or a least value different from 0, and takes it at some point c strictly between the ends.</p>
+          <p>Say it is the greatest. For small h &gt; 0 the quotient (g(c + h) − g(c))/h is not positive, and (g(c − h) − g(c))/(−h) is not negative. Both tend to g′(c), so g′(c) = 0. That says that the slope of f at c is the slope of the chord.</p>
+        </Proved>
+        <Prose>This is how knowledge about slopes becomes knowledge about values. If the derivative is 0 everywhere on an interval, every chord is level, and so the function is constant. If your average speed on a road was 90, then at some moment your speedometer showed 90.</Prose>
+      </Part>
 
-      {/* Demo 3: Rolle's Theorem */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Rolle&apos;s Theorem
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick a function and set an interval where f(a) = f(b). A horizontal tangent
-          always shows up in between.
-        </p>
-        <RollesTheorem />
-        <DeepDive title="Rolle&apos;s Theorem" accentColor="emerald">
-          <p>
-            A special case of MVT: when f(a) = f(b), there must be a point c where
-            f&apos;(c) = 0 (horizontal tangent). Rolle&apos;s theorem is both the stepping
-            stone to the MVT and a powerful tool for counting roots of derivatives.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Rolle&apos;s Theorem is the geometric statement that
-            a smooth curve returning to the same height must have a horizontal tangent somewhere
-            in between.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="A Derivative That Cannot Settle"
+        intro={<>Both pictures are of one function and its slope near 0. Move p across 1 and then across 2.</>}
+        demo={<DifferentiabilityContinuity />}
+        minHeight={1000}
+      >
+        <Fact name="Jean Gaston Darboux, 1875">If a function has a derivative everywhere on an interval, the derivative takes every value between any two of its values, even if it is not continuous.</Fact>
+        <Drawer title="Why a derivative can’t jump">
+          <p>Say f′(a) &lt; m &lt; f′(b). Look at g(x) = f(x) − mx. It goes down as it leaves a, and it comes up to b from below. So its least value on the interval is taken neither at a nor at b, but at some c in between. There g′(c) = 0, which means f′(c) = m.</p>
+          <p>So no derivative looks like a step, which is at −1 up to some point and at 1 after it. If a derivative is not continuous somewhere, it must swing there without settling, just as the second picture shows for p = 2.</p>
+        </Drawer>
+      </Part>
 
-      {/* Demo 4: Differentiability and Continuity */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Differentiability vs Continuity
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick a function and shrink h with the left and right secants showing. Where
-          their slopes disagree, there is no derivative.
-        </p>
-        <DifferentiabilityContinuity />
-        <DeepDive title="Differentiability vs Continuity" accentColor="emerald">
-          <p>
-            Differentiability implies continuity, but not vice versa. Explore corners,
-            cusps, and vertical tangents where continuous functions fail to be differentiable.
-          </p>
-          <p>
-            <strong>Key insight:</strong> If f is differentiable at a, then f is continuous at a.
-            The converse is false &mdash; |x| at x = 0 is the classic counterexample.
-          </p>
-        </DeepDive>
-      </section>
-
-      {/* Demo 5: Taylor Polynomials */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Taylor Polynomials
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick a function and raise the degree. The polynomial hugs the curve over a wider
-          and wider stretch.
-        </p>
-        <TaylorPolynomials />
-        <DeepDive title="Taylor Polynomials" accentColor="emerald">
-          <p>
-            Higher-order derivatives give us polynomial approximations that match a function&apos;s
-            behavior near a point. Watch convergence as degree increases.
-          </p>
-          <p>
-            <strong>Key insight:</strong> An n-times differentiable function can be approximated by
-            a polynomial plus a remainder term whose size is controlled by the (n+1)-th derivative.
-          </p>
-        </DeepDive>
-      </section>
-
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-emerald-900/20 dark:to-teal-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>Somewhere in (a, b), the slope equals the average slope from a to b.</li>
-          <li>If f(a) = f(b), the curve has a horizontal tangent in between.</li>
-          <li>Differentiable functions are continuous, but not the other way round.</li>
-          <li>Taylor polynomials approximate a function with a controlled error.</li>
-        </ul>
-      </section>
+      <Closing
+        points={[
+          <>A function has a derivative at a point if its graph straightens out under unlimited magnification.</>,
+          <>A chord always has a parallel tangent between its ends, if there are tangents everywhere.</>,
+          <>A derivative need not be continuous, but it never skips a value.</>,
+        ]}
+      >
+        <LessonLink slug="monsters">Monsters</LessonLink> for curves that never straighten, <ModuleLink href="/differential-calculus/the-derivative">The Derivative</ModuleLink> for calculating with it, and <ModuleLink href="/differential-calculus/approximation">Approximation</ModuleLink> for the line as a stand-in for the curve.
+      </Closing>
     </RealAnalysisPageLayout>
   );
 }

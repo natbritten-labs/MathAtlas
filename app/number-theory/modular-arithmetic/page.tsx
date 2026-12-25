@@ -1,161 +1,71 @@
+import React from 'react';
 import type { Metadata } from 'next';
 import { NumberTheoryPageLayout } from '@/components/NumberTheory/NumberTheoryPageLayout';
-import { ModularClockVisualizer } from '@/components/NumberTheory/ModularClockVisualizer';
-import { CongruenceClassExplorer } from '@/components/NumberTheory/CongruenceClassExplorer';
-import { ModularMultiplicationTable } from '@/components/NumberTheory/ModularMultiplicationTable';
-import { ChineseRemainderDemo } from '@/components/NumberTheory/ChineseRemainderDemo';
-import { ModularExponentiationDemo } from '@/components/NumberTheory/ModularExponentiationDemo';
-import { PageHeader, SectionHeader, SummaryCard } from '@/components/NumberTheory/ui/Cards';
-import { DeepDive } from '@/components/shared/DeepDive';
+import { Closing, Drawer, Fact, LessonLink, Opening, Part, Prose } from '@/components/NumberTheory/shared/Part';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { ModularClockVisualizer } from '@/components/NumberTheory/Clocks/ModularClockVisualizer';
+import { ModularMultiplicationTable } from '@/components/NumberTheory/Clocks/ModularMultiplicationTable';
+import { CongruenceClassExplorer } from '@/components/NumberTheory/Clocks/CongruenceClassExplorer';
 
 export const metadata: Metadata = {
-  title: 'Modular Arithmetic | Number Theory',
-  description:
-    'Enter the world of clock arithmetic: congruences, modular operations, and the Chinese Remainder Theorem.',
+  title: 'Modular Arithmetic and Congruences | Number Theory | MathAtlas',
+  description: 'Draw a cardioid with a times table, weave patterns from any formula on a clock and use remainders to prove that equations have no solution.',
 };
 
 export default function ModularArithmeticPage() {
   return (
     <NumberTheoryPageLayout slug="modular-arithmetic">
-      {/* Introduction */}
-      <PageHeader title="Clock Arithmetic" theme="amber">
-        <p>
-          Modular arithmetic is arithmetic on a clock: count past the top and you wrap back
-          to zero. That simple idea runs modern cryptography.
-        </p>
-      </PageHeader>
+      <Opening title="Modular Arithmetic">
+        Five hours after ten o’clock it is three. Nobody finds that strange, though it says that 10 + 5 = 3. Throw away everything except the remainder and arithmetic still works, on a clock with as many hours as you like. The infinite line of numbers folds up into a circle, and questions that seemed endless can be settled by checking a few cases.
+      </Opening>
 
-      {/* Demo 1: Modular Clock */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="The Modular Clock"
-          theme="amber"
-          description={
-            <p className="mb-0">
-              Pick an operation and a modulus, and watch the arc travel around the dial. Notice
-              where it wraps past the top back to 0.
-            </p>
-          }
-        />
-        <ModularClockVisualizer />
-        <DeepDive title="The Modular Clock" accentColor="amber">
-          <p>
-            <strong>Modular arithmetic</strong> is the mathematics of remainders. When we
-            say <em>a &equiv; b (mod n)</em>, we mean a and b leave the same remainder when
-            divided by n. It&apos;s like a clock: after 12 comes 1 again.
-          </p>
-          <p>
-            Far from being a curiosity, modular arithmetic is the foundation of modern
-            cryptography, computer science, and much of algebraic number theory. The integers
-            modulo n form rich algebraic structures that connect directly to group theory.
-          </p>
-          <p>
-            Visualize modular arithmetic as positions on a clock face. Addition moves you
-            clockwise, and when you pass the modulus, you wrap back around to 0. Multiplication
-            creates interesting patterns of jumps around the dial.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="String Art from a Times Table"
+        intro={<>Put the hours of a large clock round a circle. Tie a string from every hour to the hour you reach by multiplying it. Slide the multiplier and watch the petals form.</>}
+        demo={<ModularClockVisualizer />}
+        minHeight={820}
+      >
+        <Fact kind="Definition" name="Gauss, 1801">
+          <em>a</em> ≡ <em>b</em> (mod <em>m</em>) means that <em>m</em> divides <em>a</em> − <em>b</em>. If also <em>c</em> ≡ <em>d</em> (mod <em>m</em>), then <em>a</em> + <em>c</em> ≡ <em>b</em> + <em>d</em> and <em>ac</em> ≡ <em>bd</em> (mod <em>m</em>).
+        </Fact>
+      </Part>
 
-      {/* Demo 2: Congruence Classes */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="Congruence Classes"
-          theme="amber"
-          description={
-            <p className="mb-0">
-              Change the modulus and watch every integer fall into exactly one class. Adding or
-              multiplying any members of two classes always lands in the same class.
-            </p>
-          }
-        />
-        <CongruenceClassExplorer />
-        <DeepDive title="Congruence Classes" accentColor="amber">
-          <p>
-            Modular arithmetic partitions the integers into <strong>congruence classes</strong>.
-            Every integer belongs to exactly one class mod n. This partition is compatible
-            with addition and multiplication &mdash; you can compute with classes instead of
-            individual numbers.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="Weaving a Formula"
+        intro={<>Type a formula in <em>x</em> and <em>y</em>. Each thread crossing takes its colour from the result on the clock. Then change the number of hours.</>}
+        demo={<ModularMultiplicationTable />}
+        minHeight={840}
+      >
+        <Drawer title="When can you divide?">
+          <p>On a clock of 10 hours, 5 × 2 and 5 × 4 both give 0, so dividing by 5 makes no sense there. Multiplying by <em>a</em> can be undone exactly when <em>a</em> and <em>m</em> have no common factor. Bézout’s identity gives <em>ax</em> + <em>my</em> = 1, and on the clock the second term vanishes, so <em>x</em> is one over <em>a</em>.</p>
+          <p>If <em>m</em> is prime, everything except 0 can be divided by. The clock is then a field, a complete arithmetic with only <em>m</em> numbers in it. In the cloth for <em>x</em> · <em>y</em>, a prime clock shows zeros only along the two edges.</p>
+        </Drawer>
+      </Part>
 
-      {/* Demo 3: Multiplication Table */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="Modular Multiplication Table"
-          theme="amber"
-          description={
-            <p className="mb-0">
-              Change n and highlight the <strong>units</strong>: the rows that contain a 1.
-              Notice they are exactly the numbers that share no factor with n.
-            </p>
-          }
-        />
-        <ModularMultiplicationTable />
-        <DeepDive title="Modular Multiplication Table" accentColor="amber">
-          <p>
-            The multiplication table mod n reveals the algebraic structure. The <strong>units</strong> (elements
-            with multiplicative inverses) form a group under multiplication &mdash; this
-            is (Z/nZ)*, a central object in number theory and a direct connection
-            to <em>Group Theory</em>.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="What a Clock Rules Out"
+        intro={<>Which numbers are the sum of two squares? On a clock of 4 hours a square can only be 0 or 1, so two of them never make 3. Type another formula and look for the clock that forbids most.</>}
+        demo={<CongruenceClassExplorer />}
+        minHeight={840}
+      >
+        <Fact kind="Theorem" name="Legendre 1798, Gauss 1801">
+          A whole number is a sum of three squares unless it has the form 4<sup><em>a</em></sup>(8<em>b</em> + 7). The clock of 8 hours rules those out, and nothing else is excluded.
+        </Fact>
+        <Prose>
+          Remainders can prove that something is impossible. They cannot, on their own, prove that it is possible. Passing the test on every clock is enough for sums of two or three squares, but there are cubic equations that pass every such test and still have no solution.
+        </Prose>
+      </Part>
 
-      {/* Demo 4: Chinese Remainder Theorem */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="The Chinese Remainder Theorem"
-          theme="yellow"
-          description={
-            <p className="mb-0">
-              Build a system of congruences with coprime moduli and watch the number line light
-              up. The solutions repeat every product of the moduli.
-            </p>
-          }
-        />
-        <ChineseRemainderDemo />
-        <DeepDive title="The Chinese Remainder Theorem" accentColor="amber">
-          <p>
-            Given a system of congruences with coprime moduli, there is always a unique solution
-            modulo the product. This ancient result (attributed to Sun Tzu, ~3rd century) is
-            both theoretically deep and computationally essential.
-          </p>
-        </DeepDive>
-      </section>
-
-      {/* Demo 5: Modular Exponentiation */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="Fast Modular Exponentiation"
-          theme="yellow"
-          description={
-            <p className="mb-0">
-              Enter a base, exponent, and modulus, then step through the bits of the exponent.
-              Each step squares, and multiplies in only when the bit is 1.
-            </p>
-          }
-        />
-        <ModularExponentiationDemo />
-        <DeepDive title="Fast Modular Exponentiation" accentColor="amber">
-          <p>
-            Computing a<sup>b</sup> mod m naively requires b multiplications. The <strong>repeated
-            squaring</strong> algorithm uses the binary expansion of b to do it in only
-            log(b) steps &mdash; essential for cryptography where exponents have hundreds of digits.
-          </p>
-        </DeepDive>
-      </section>
-
-      {/* Key takeaways */}
-      <SummaryCard title="Key Takeaways" theme="green">
-        <ul className="space-y-1 list-disc list-inside">
-          <li>Congruences, the clock metaphor, and congruence classes</li>
-          <li>The group structure of units (Z/nZ)* under multiplication</li>
-          <li>The Chinese Remainder Theorem for solving systems of congruences</li>
-          <li>Fast modular exponentiation via repeated squaring</li>
-        </ul>
-      </SummaryCard>
+      <Closing
+        points={[
+          'Adding and multiplying remainders gives the remainder of the true answer.',
+          'You can divide by a on a clock of m hours exactly when a and m have no common factor.',
+          'A prime clock is a complete arithmetic with finitely many numbers.',
+          'If an equation has no solution on some clock, it has none in whole numbers.',
+        ]}
+      >
+        <LessonLink slug="powers-and-primitive-roots">Powers and Primitive Roots</LessonLink> for multiplying again and again, <LessonLink slug="sums-of-squares">Sums of Squares</LessonLink> for what the clocks allow, <ModuleLink href="/group-theory">Group Theory</ModuleLink> for clocks as groups, <ModuleLink href="/p-adic-numbers">p-adic Numbers</ModuleLink> for all the powers of a prime at once, and <ModuleLink href="/error-correcting-codes/check-digits">Check Digits</ModuleLink> for remainders in barcodes.
+      </Closing>
     </NumberTheoryPageLayout>
   );
 }

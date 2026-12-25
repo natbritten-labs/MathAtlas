@@ -1,0 +1,11 @@
+How big is it? For a table top or a garden, the question seems to answer itself. For any shape at all, it took until the start of the twentieth century to find a good answer. Here is why.
+
+Begin with scissors. In the first demonstration an arrow is cut into coloured pieces, and the pieces slide and turn until they make a square. Nothing is stretched. So the arrow and the square have the same area. This works for every shape with straight sides. Drag the corners and the cuts are worked out again.
+
+But a circle has no straight sides, and some sets are nothing but dust. So maybe we should count the points. That fails at once. In the second demonstration a line is matched with a square, point for point, and none is left over. A short line has just as many points as a long one, or as a line without end. The number of points says nothing about size.
+
+So we need a rule for adding up. If a set comes in pieces, its size should be the sum of the pieces. How many pieces may there be? Not any number, because every point by itself has length zero. Émile Borel found the right middle way. You may add up a list, even if it never ends, as long as there is a first piece, a second, a third, and so on.
+
+The third demonstration shows what follows from that. Fractions are everywhere on the line. Between any two there is another. And yet you can put a small interval around each of them and pay almost nothing. The first gets half of your budget, the next a sixth, then a twelfth. There is always something left. So all the fractions together have length zero.
+
+Now try to cover every point, with a total length of less than one. Slide the five blue intervals as you like. Some point always stays bare. That is why length means something.
