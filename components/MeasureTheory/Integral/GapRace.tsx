@@ -62,7 +62,7 @@ export function GapRace() {
               ? 'The blue line does not go down. More strips do not help, and Riemann’s integral does not exist here. The teal line keeps going down, or was at 0 from the start.'
               : now.height > now.width * 1.01
                 ? 'Both lines go down, and at this number of pieces the strips are ahead. Layers are not a faster way to do easy integrals. Their strength is that they never get stuck.'
-                : 'Both lines go down, so both integrals exist, and they agree. The layers have the smaller gap here. Theirs is at most the height of the picture divided by the number of layers, however wildly the function wiggles.'}
+                : `${now.height === 0 ? 'The blue line goes down, and the teal one was at 0 from the start, so both' : 'Both lines go down, so both'} integrals exist, and they agree. The layers have the smaller gap here. Theirs is at most the height of the picture divided by the number of layers, however wildly the function wiggles.`}
         </DemoCallout>
       </DemoControls>
     </DemoFrame>

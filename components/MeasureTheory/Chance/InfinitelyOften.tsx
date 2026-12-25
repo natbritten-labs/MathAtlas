@@ -33,7 +33,7 @@ export function InfinitelyOften() {
   const top = Math.max(4, total * 1.15);
   const dots = (pen: Pen) => {
     axes(pen, [0, 1, 2, 3, 4, 5], [], { yName: `${RUNS} runs; a dot whenever the event happens`, fx: (v) => (10 ** v).toLocaleString('en-US') });
-    runs.forEach((r, i) => r.forEach((n) => disc(pen.ctx, pen.x(log(n)), pen.y(i + 0.5), n > 1000 ? 3 : 2.2, n > 1000 ? INK.set : INK.setSoft)));
+    runs.forEach((r, i) => r.forEach((n) => disc(pen.ctx, pen.x(log(n)), pen.y(i + 0.5), n > 1000 ? 3.4 : 2.6, n > 1000 ? INK.set : 'rgba(251, 113, 133, 0.65)')));
   };
   const chart = (pen: Pen) => {
     axes(pen, [0, 1, 2, 3, 4, 5], [0, top / 2, top].map((v) => Number(v.toPrecision(2))), { yName: 'expected number up to n', xName: 'n', fx: (v) => (10 ** v).toLocaleString('en-US') });

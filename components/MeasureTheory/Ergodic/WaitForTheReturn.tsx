@@ -5,7 +5,8 @@ import { returns, shuffle, type Shuffle } from '@/lib/measure-theory/ergodic';
 import { Board, axes, box, type Pen } from '../shared/Board';
 import { DemoCallout, DemoControls, DemoFrame, DemoStat, INK, LabeledSlider, OptionGroup, clamp, count, disc, fmt, label, line } from '../shared/kit';
 
-const N = 101;
+/** On a grid of this size the cat map has few short cycles, so it comes close to being ergodic. */
+const N = 127;
 const BINS = 24;
 
 export function WaitForTheReturn() {

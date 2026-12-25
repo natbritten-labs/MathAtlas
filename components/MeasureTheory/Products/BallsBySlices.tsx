@@ -22,7 +22,7 @@ export function BallsBySlices() {
     curve(pen, shape.filter(([t]) => Math.abs(t) <= cap + 1e-9), INK.mass, { width: 3, base: 0, fill: INK.massSoft });
   };
   const chart = (pen: Pen) => {
-    axes(pen, [1, 5, 10, 15, 20, 25, 30], [0, 2, 4, 6], { yName: 'volume of the ball of radius 1', xName: 'dimension' });
+    axes(pen, [1, 5, 10, 15, 20, 25, 30], [0, 2, 4], { yName: 'volume of the ball of radius 1', xName: 'dimension' });
     curve(pen, Array.from({ length: (MOST - 1) * 4 + 1 }, (_, i) => [1 + i / 4, ballVolume(1 + i / 4)] as [number, number]), INK.setSoft, { width: 1.5 });
     for (let k = 1; k <= MOST; k++) {
       line(pen.ctx, pen.x(k), pen.y(0), pen.x(k), pen.y(ballVolume(k)), k === n ? INK.inner : INK.setSoft, k === n ? 3 : 2);

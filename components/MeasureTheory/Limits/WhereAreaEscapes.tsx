@@ -35,7 +35,7 @@ export function WhereAreaEscapes() {
       ctx.imageSmoothingEnabled = false;
       ctx.drawImage(img, x(-SIZE), y(SIZE), x(SIZE) - x(-SIZE), y(-SIZE) - y(SIZE));
     }
-    axes(pen, [-2, -1, 0, 1, 2], [-2, -1, 0, 1, 2], { yName: 'a: height n^a', fx: (v) => tidy(v), fy: (v) => tidy(v) });
+    axes(pen, [-2, -1, 0, 1, 2], [-2, -1, 0, 1, 2], { yName: 'a: height is n to the power a', fx: (v) => tidy(v), fy: (v) => tidy(v) });
     // The two lines on which the area neither dies nor grows, and the blocks neither sink nor rise.
     curve(pen, [[-SIZE, -SIZE], [SIZE, SIZE]], '#ffffff', { width: 2 });
     label(ctx, 'area stays 1', x(-1.1), y(-1.45), '#ffffff', 'left');

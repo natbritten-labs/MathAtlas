@@ -123,6 +123,7 @@ export function Board({
     const { ctx, width, height: h } = ready;
     ctx.fillStyle = INK.background;
     ctx.fillRect(0, 0, width, h);
+    ctx.lineJoin = 'round';
     const t = scales(width, h, view, m, e);
     draw({ ctx, width, height: h, narrow: width < 520, x: t.x, y: t.y, left: t.x(view[0]), right: t.x(view[1]), top: t.y(view[3]), bottom: t.y(view[2]) });
     if (cursor) {

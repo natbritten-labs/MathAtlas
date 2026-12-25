@@ -59,7 +59,7 @@ export function InequalitiesDemo() {
           <ActionButton onClick={() => { setF([1, 0, 1, 0, 1, 0, 1, 0]); setG([0, 1, 0, 1, 0, 1, 0, 1]); }}>Never both at once</ActionButton>
           <ActionButton onClick={() => (setF(START_F), setG(START_G))}>Reset</ActionButton>
         </div>
-        {p >= 1 && <SqueezeBar lower={less} upper={more} max={holder ? 1 : 2} label="the two sides" />}
+        {p >= 1 && <SqueezeBar lower={less} upper={more} max={holder ? 1 : 2} label="the two sides" names={holder ? ['the mean of f g', 'its bound'] : ['the size of the sum', 'the sum of the sizes']} />}
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={fmt(less, 4)} label={holder ? 'mean of f times g' : 'p-norm of f + g'} />
           <DemoStat value={fmt(more, 4)} label={holder ? 'p-norm of f times q-norm of g' : 'p-norm of f plus p-norm of g'} />

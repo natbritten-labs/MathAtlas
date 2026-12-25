@@ -44,7 +44,7 @@ export function WeighWithABall() {
   };
   const top = 1.6;
   const chart = (pen: Pen) => {
-    axes(pen, [0, 8, 16, 24, 32, 40], [0, 0.5, 1, 1.5], { yName: 'mass in the ball divided by size^s', xName: 'radius', fx: (v) => ['0.5', '0.05', '0.005', '0.0005', '0.00005', '0.000005'][v / 8] });
+    axes(pen, [0, 8, 16, 24, 32, 40], [0, 0.5, 1, 1.5], { yName: 'mass in the ball over size to the power s', xName: 'radius', fx: (v) => ['0.5', '0.05', '0.005', '0.0005', '0.00005', '0.000005'][v / 8] });
     curve(pen, ratios.map((v, i) => [i, Math.min(v, top)] as [number, number]), INK.inner, { width: 2.5 });
     disc(pen.ctx, pen.x(k), pen.y(Math.min(top, ratios[k])), 6, INK.inner);
     label(pen.ctx, `s = ${fmt(s, 4)}`, pen.x(DEEP), pen.top + 8, INK.mass, 'right');
@@ -68,7 +68,7 @@ export function WeighWithABall() {
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={fmt(s, 4)} label="s with p^s + q^s = 1" />
           <DemoStat value={mass < 0.001 ? mass.toExponential(1).replace(/e-(\d+)/, ' × 10^{−$1}') : fmt(mass, 4)} label="mass in the ball" />
-          <DemoStat value={`${fmt(low, 2)} to ${fmt(high, 2)}`} label="range of the ratio for radius 0.05 or less" />
+          <DemoStat value={`${fmt(low, 2)}–${fmt(high, 2)}`} label="range of the ratio for radius 0.05 or less" />
         </div>
         <DemoCallout>
           {p === 0.5 && q === 0.5

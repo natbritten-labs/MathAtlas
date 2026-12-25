@@ -57,7 +57,7 @@ export function BandOfHeights() {
         <OptionGroup aria-label="Function" value={text} onValueChange={setText} options={PRESETS} />
         <TextBox label="f(x), for x from 0 to 1" value={text} onChange={setText} error={read.error} />
         <div className="grid grid-cols-3 gap-3">
-          <DemoStat value={`${fmt(lo, 2)} to ${fmt(hi, 2)}`} label="band of heights, without its upper edge" />
+          <DemoStat value={`${fmt(lo, 2)}–${fmt(hi, 2)}`} label="band of heights, without its upper edge" />
           <DemoStat value={spans.length} label={spans.length === 1 ? 'interval found' : 'intervals found'} />
           <DemoStat value={fmt(length, 4)} label="their total length" />
         </div>

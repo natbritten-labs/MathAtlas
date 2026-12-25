@@ -41,19 +41,19 @@ export const fmt = (v: number, digits = 3) => (Number.isFinite(v) ? v.toFixed(di
 export const intervals = (n: number) => several(n, 'interval');
 
 /** Two bounds closing in on a value: solid amber up to the lower, striped sky up to the upper. */
-export function SqueezeBar({ lower, upper, exact, max = 1, label: name = 'measure' }: { lower: number; upper: number; exact?: number; max?: number; label?: string }) {
+export function SqueezeBar({ lower, upper, exact, max = 1, label: name = 'measure', names = ['at least', 'at most'] }: { lower: number; upper: number; exact?: number; max?: number; label?: string; names?: readonly [string, string] }) {
   const at = (v: number) => `${(100 * Math.max(0, Math.min(1, v / max))).toFixed(3)}%`;
   return (
-    <div role="img" aria-label={`${name} lies between ${fmt(lower, 5)} and ${fmt(upper, 5)}`}>
+    <div role="img" aria-label={`${name}: ${names[0]} ${fmt(lower, 5)}, ${names[1]} ${fmt(upper, 5)}`}>
       <div className="relative h-5 overflow-hidden rounded bg-[#0a0a1a]">
         <div className="absolute inset-y-0 left-0" style={{ width: at(upper), background: `repeating-linear-gradient(135deg, ${INK.outer} 0 3px, rgba(56,189,248,.35) 3px 7px)` }} />
         <div className="absolute inset-y-0 left-0" style={{ width: at(lower), background: INK.inner }} />
         {exact !== undefined && <div className="absolute inset-y-0 -ml-px w-0 border-l-2 border-dashed border-white" style={{ left: at(exact) }} />}
       </div>
       <div className="mt-1 flex flex-wrap justify-between gap-x-3 font-mono text-xs tabular-nums text-muted-foreground">
-        <span>at least {fmt(lower, 5)}</span>
+        <span>{names[0]} {fmt(lower, 5)}</span>
         {exact !== undefined && <span>exact {fmt(exact, 5)}</span>}
-        <span>at most {fmt(upper, 5)}</span>
+        <span>{names[1]} {fmt(upper, 5)}</span>
       </div>
     </div>
   );
