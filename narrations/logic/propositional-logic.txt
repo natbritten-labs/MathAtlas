@@ -1,6 +1,6 @@
 If it rains, the match is off. It is raining. So the match is off. You accept that at once, and you would accept it about anything else too. Swap in any two claims you like and the argument still works. Logic begins by asking which words did the work. Here they are "if" and nothing else.
 
-So we replace the claims by letters, such as p and q, and keep only a few small words: not, and, or, if. The first demo draws a formula as a machine. The letters sit at the bottom, and the signals travel up. Blue means true and orange means false. Press a letter and watch the change climb. Below the machine is the truth table, which lists every case. Start with the formula on the screen. If p, then q. And q is true. Does p follow? The table has one row where it fails. It rained nowhere, and the match is off anyway, perhaps for another reason. One bad row is enough.
+So we replace the claims by letters, such as p and q, and keep only a few small words: not, and, or, if. The first demo draws a formula as a machine. The letters sit at the bottom, and the signals travel up. Blue means true and orange means false. Press a letter and watch the change climb. Below the machine is the truth table, which lists every case. Start with the formula on the screen. If p, then q. And q is true. Does p follow? The table has one row where it fails. It is dry, and the match is off anyway, for some other reason. One bad row is enough.
 
 A formula that is true in every row is called a tautology. Try the chain of ifs, and you will find one.
 

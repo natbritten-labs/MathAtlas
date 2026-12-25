@@ -1,0 +1,11 @@
+Imagine an island where every person is one of two kinds. Some always tell the truth. The others always lie. You cannot tell them apart by looking. You can only listen.
+
+At first a liar seems useless. But a person who always lies is very reliable. Whatever they say, you know that the opposite is true. So every sentence on this island carries information. The only trouble is that you do not know which way to read it.
+
+In the first demo, each person says one thing. Press a person to mark them as honest, and their lantern goes up and turns blue. Press again to mark them as a liar, and the lantern sinks and turns orange. When everyone is marked, the demo checks whether the words fit. If you get stuck, ask for a step of reasoning. It often goes like this. Suppose Moss were a liar. Then follow what that would mean. If you run into something that nobody could have said, Moss must be honest. You never have to guess.
+
+There is one sentence you will never hear. Nobody can say, I am a liar. An honest person would be lying, and a liar would be telling the truth.
+
+In the second demo you write the words yourself. Every way of sorting the people is drawn as a small card, and the cards that still fit are green. If one green card is left, you have made a proper puzzle. If none is left, your islanders have said something impossible.
+
+The third demo is an old riddle. Two doors, one guard, one question. The guard may be lying. If you ask whether the first door leads out, an honest guard and a liar give you opposite answers, and you learn nothing. Try to find a question where both of them give the same answer. Then make it harder. The guard now answers bo or ka, and you do not know which word means yes. There is still a question that works.
