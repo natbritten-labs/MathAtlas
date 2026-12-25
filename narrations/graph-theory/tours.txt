@@ -1,0 +1,9 @@
+You have two dozen places to visit and want to get home again by the shortest way. It sounds like a small errand. But there are more possible round trips than there are grains of sand on Earth, and nobody knows a quick way to find the best.
+
+In the first demo, tap the cities in any order you like. Your tour is drawn in amber. When you have closed it, look at the computer's tour, the broad blue band underneath. You may well be close. People are good at this, because we dislike lines that cross, and a tour that crosses itself can always be shortened. Let the computer improve your tour move by move, and watch the crossings disappear.
+
+But how would you know that a tour is the best? The rose dots show the trick. They mark a cheap tree that joins all the cities, with one extra link. Its length, after some clever accounting, is less than that of any tour whatever. If your tour is only two percent longer than that, then no tour in the world can beat yours by more than two percent. With methods like these, a problem with more than eighty-five thousand points has been solved, and the solution proved to be the best.
+
+The second demo puts a knight on a chessboard. It has to visit every square once. The number in each amber circle says how many ways on there would be from that square. An old rule tells you to jump where there are fewest, and it works remarkably well. Then saw some squares out of the board and try again. Since the knight always changes colour, taking away two squares of the same colour makes it impossible.
+
+The third demo is a puzzle that William Rowan Hamilton sold to a toymaker. Turn the solid with your finger, and travel along its edges to every corner and home. On the dodecahedron you can always succeed. On another solid with fourteen corners, you never will. Can you see why?
