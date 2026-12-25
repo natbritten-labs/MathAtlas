@@ -103,7 +103,10 @@ export function* polynomials(degree: number, size: number): Generator<number[]> 
   for (;;) {
     if ((c[0] !== 0 || (degree === 1 && c[1] === 1)) && c.reduce(gcdSmall, 0) === 1) yield c.slice();
     let k = 0;
-    while (k <= degree && c[k] === size) c[k] = k === degree ? 1 : -size, k++;
+    while (k <= degree && c[k] === size) {
+      c[k] = k === degree ? 1 : -size;
+      k++;
+    }
     if (k > degree) return;
     c[k]++;
   }

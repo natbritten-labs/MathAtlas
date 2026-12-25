@@ -15,4 +15,11 @@ export const SCHANUEL_PAGES: LessonInfo[] = [
     description: 'Steer an exponent until e to the power πi lands exactly on −1, fly among the algebraic numbers, and rank the near misses made from e and π',
     demoCount: 3,
   },
+  {
+    slug: 'algebraic-or-transcendental',
+    title: 'Algebraic or Transcendental?',
+    shortTitle: 'Two Kinds',
+    description: 'Dive a hundred decimal places towards a number and see whether a star is waiting, build a number that no list contains, and add roots that stay algebraic',
+    demoCount: 3,
+  },
 ];

@@ -15,7 +15,7 @@
 import { evaluateWith } from './evaluate';
 import { A0, A1, AI, algAdd, algBall, algInv, algKey, algMul, algNeg, algRat, algRoot, algText, Beyond, isRational, isReal, primesOf, rootText, type Alg } from './algebraic';
 import { type CBall, NeedMoreDigits, Reals } from './ball';
-import { radd, R0, R1, rat, ratKey, ratText, rmul, rneg, type Rat } from './rational';
+import { radd, R0, R1, rat, ratKey, ratText, rmul, type Rat } from './rational';
 import type { Expr } from '@/lib/calculus/expr';
 
 export { Beyond };

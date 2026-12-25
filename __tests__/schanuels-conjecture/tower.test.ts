@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { algBall, algInv, algMul, algAdd, algRoot, algKey, A1, AI, algRat } from '@/lib/schanuel/algebraic';
+import { algInv, algMul, algAdd, algRoot, algKey, A1, AI, algRat } from '@/lib/schanuel/algebraic';
 import { Reals } from '@/lib/schanuel/ball';
 import { ballOf, readNumber } from '@/lib/schanuel/evaluate';
 import { rat } from '@/lib/schanuel/rational';
