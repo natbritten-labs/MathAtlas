@@ -57,29 +57,24 @@ export interface Steps { start: number; step: number; length: number }
 
 /** Progressions of primes of the wanted length below `limit`, those with the smallest last term first. */
 export function primeSteps(isPrime: (n: number) => boolean, length: number, limit: number, most = 40): Steps[] {
-  // The step must be a multiple of every prime below the length (or the start is that prime).
+  // The step must be a multiple of every prime below the length (and of the length too if that is prime, unless the start is the length itself).
   let wheel = 1;
   for (let p = 2; p < length; p++) if (isPrime(p)) wheel *= p;
-  const out: Steps[] = [];
-  for (let step = wheel; step * (length - 1) < limit; step += wheel) {
-    for (let start = 2; start + step * (length - 1) <= limit; start++) {
-      let k = 0;
-      while (k < length && isPrime(start + k * step)) k++;
-      if (k === length) out.push({ start, step, length });
+  // Widen the search until there are enough: whatever ends inside a bound comes before whatever ends outside it.
+  for (let bound = Math.min(limit, 500 + wheel * length); ; bound = Math.min(limit, bound * 2)) {
+    const out: Steps[] = [];
+    for (let step = wheel; step * (length - 1) < bound; step += wheel) {
+      for (let start = 2; start + step * (length - 1) <= bound; start++) {
+        let k = 0;
+        while (k < length && isPrime(start + k * step)) k++;
+        if (k === length) out.push({ start, step, length });
+      }
+    }
+    if (out.length >= most || bound === limit) {
+      const end = (o: Steps) => o.start + o.step * (o.length - 1);
+      return out.sort((a, b) => end(a) - end(b) || a.step - b.step).slice(0, most);
     }
   }
-  if (isPrime(length)) {
-    // The one exception: starting at the length itself, a smaller step will do.
-    const small = wheel;
-    for (let step = small; step * (length - 1) + length <= limit; step += small) {
-      if (step % length === 0) continue;
-      let k = 0;
-      while (k < length && isPrime(length + k * step)) k++;
-      if (k === length && !out.some((o) => o.start === length && o.step === step)) out.push({ start: length, step, length });
-    }
-  }
-  const end = (o: Steps) => o.start + o.step * (o.length - 1);
-  return out.sort((a, b) => end(a) - end(b) || a.step - b.step).slice(0, most);
 }
 
 /**
