@@ -1,0 +1,11 @@
+Jugglers have a way of writing down what they do. Two hands take turns, one throw on every beat. For each throw, count the beats until that same ball is thrown again. The ordinary three ball cascade is just three, three, three. A showier pattern is five, three, one: a high ball, a middling ball, and a quick pass straight across.
+
+Not every row of digits works. Type five, four, three into the first picture, and all three balls come down into the same hand on the same beat. For a row to work, all the landings have to fall on different beats. When they do, there is a lovely bonus. The average of the digits is the number of balls. Five, three and one add up to nine, and nine divided by three is three.
+
+You can also make new patterns from old ones. Choose two throws and let them trade landing places. Nothing collides, because the same beats are still filled.
+
+How many patterns are there? The second picture answers with a deck of cards. Each card says how high the next ball should go, compared with the others. Lay any cards you like in a row, and you have a pattern. Every pattern comes from exactly one row. So counting patterns becomes counting rows of cards, and that is easy.
+
+The last picture is a map. Each place on it is a moment between two throws, described by when the balls in the air will come down. Each road is a throw. Follow the roads until you are back where you began, and you have found a pattern that can go on for ever. The little figure beside the map will juggle it for you.
+
+A juggler who wants to invent something new can wander on this map, and so can you.

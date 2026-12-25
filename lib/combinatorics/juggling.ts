@@ -211,3 +211,41 @@ export function handAt(throws: readonly number[], side: 0 | 1, t: number, s: Sty
   const u = (t - carry) / s.dwell;
   return [catchX(side, s) + (out - catchX(side, s)) * (0.5 - 0.5 * Math.cos(Math.PI * u)), -0.22 * Math.sin(Math.PI * u)];
 }
+
+/* Juggling cards (Ehrenborg and Readdy, 1996). Card k sends the ball that comes down next to height k; card 0 leaves the hand empty. */
+
+/** Runs a row of cards over and over: the throws it makes, and which strand is at each height before every beat of `beats`. */
+export function runCards(cards: readonly number[], beats = 0): { throws: number[]; heights: number[][] } {
+  const n = cards.length;
+  const most = Math.max(...cards, 1);
+  const total = Math.max(beats, (most + 1) * n + 1);
+  const order = Array.from({ length: most }, (_, i) => i);
+  const thrownAt = new Array<number>(most).fill(-1);
+  const throws = new Array<number>(n).fill(0);
+  const heights: number[][] = [];
+  for (let t = 0; t < total; t++) {
+    heights.push([...order]);
+    const k = cards[t % n];
+    if (!k) continue;
+    const ball = order.shift()!;
+    if (thrownAt[ball] >= 0 && thrownAt[ball] < n) throws[thrownAt[ball]] = t - thrownAt[ball];
+    thrownAt[ball] = t;
+    order.splice(k - 1, 0, ball);
+  }
+  return { throws, heights };
+}
+
+/** The row of cards that makes a pattern: one more than the balls that land before this one. */
+export function cardsFor(throws: readonly number[]): number[] {
+  const n = throws.length;
+  const reach = Math.max(...throws);
+  return throws.map((v, i) => {
+    if (!v) return 0;
+    let k = 1;
+    for (let back = 1; back < reach; back++) {
+      const lands = throws[(((i - back) % n) + n) % n] - back;
+      if (lands > 0 && lands < v) k++;
+    }
+    return k;
+  });
+}

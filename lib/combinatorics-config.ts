@@ -105,7 +105,7 @@ export const COMBINATORICS_PAGES: LessonInfo[] = [
     slug: 'juggling',
     title: 'The Mathematics of Juggling',
     shortTitle: 'Juggling',
-    description: 'Type a pattern and see it juggled, swap two throws to make a new one, and walk through the map of everything a juggler can do next',
+    description: 'Type a pattern and see it juggled, lay out cards that make every pattern exactly once, and walk through the map of everything a juggler can do next',
     demoCount: 3,
   },
   {

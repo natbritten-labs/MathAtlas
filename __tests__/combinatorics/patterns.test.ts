@@ -22,6 +22,21 @@ describe('juggling', () => {
     expect(J.collisions([5, 4, 3])).toEqual([[0, 1], [0, 2], [1, 2]]);
     expect(J.orbits([4, 4, 1]).reduce((s, o) => s + o.balls, 0)).toBe(3);
   });
+  it('rows of cards and patterns match one to one', () => {
+    for (const [n, b] of [[1, 5], [2, 4], [3, 3], [4, 3], [5, 2]]) {
+      const seen = new Set<string>();
+      for (let code = 0; code < (b + 1) ** n; code++) {
+        const cards = Array.from({ length: n }, (_, i) => Math.floor(code / (b + 1) ** i) % (b + 1));
+        const { throws } = J.runCards(cards);
+        expect(J.isJuggleable(throws)).toBe(true);
+        expect(J.ballCount(throws)).toBe(Math.max(...cards));
+        expect(J.cardsFor(throws)).toEqual(cards);
+        seen.add(throws.join());
+      }
+      expect(seen.size).toBe((b + 1) ** n);
+      for (const p of J.allPatterns(n, b)) expect(seen.has(p.join())).toBe(true);
+    }
+  });
   it('site swaps keep a pattern juggleable with the same balls', () => {
     for (const p of J.allPatterns(4, 3).slice(0, 60)) for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) {
       const s = J.siteSwap(p, i, j);
