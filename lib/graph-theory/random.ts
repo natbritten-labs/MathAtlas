@@ -70,17 +70,16 @@ export function giantShare(c: number): number {
   return s;
 }
 
-/** A ring in which everyone knows the k nearest on each side, and each link is moved at one end with chance p (Watts and Strogatz, 1998). */
+/** A ring in which everyone knows the k nearest on each side, and each link is moved at one end with chance p (Watts and Strogatz, 1998). With the same seed, a larger p moves the same links and more. */
 export function smallWorld(n: number, k: number, p: number, rand: () => number): Graph {
   const has = new Set<number>();
   const key = (a: number, b: number) => (a < b ? a * n + b : b * n + a);
   for (let s = 1; s <= k; s++) for (let v = 0; v < n; v++) has.add(key(v, (v + s) % n));
   for (let s = 1; s <= k; s++) {
     for (let v = 0; v < n; v++) {
-      if (rand() >= p) continue;
+      const [luck, w] = [rand(), Math.floor(rand() * n)];
       const old = key(v, (v + s) % n);
-      if (!has.has(old)) continue;
-      const w = Math.floor(rand() * n);
+      if (luck >= p || !has.has(old)) continue;
       if (w === v || has.has(key(v, w))) continue;
       has.delete(old);
       has.add(key(v, w));
