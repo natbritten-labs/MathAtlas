@@ -5,7 +5,7 @@ import { DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup
 import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
 import { contour, traceLine } from '@/lib/electromagnetism/charges';
 import { feed, hasHole, sample, vanDerPauw } from '@/lib/electromagnetism/laplace';
-import { DemoCallout, Grips, INK, Key, Legend, clamp, cssPoint, disc, drawFieldLine, fmt, label, useCanvas, useOverlay, useSettled } from '../shared/kit';
+import { DemoCallout, Grips, INK, Key, Legend, clamp, cssPoint, disc, drawFieldLine, fmt, label, paintGrid, useCanvas, useOverlay, useSettled } from '../shared/kit';
 
 /** Van der Pauw's trick: four contacts anywhere on the rim of a sheet of any shape give its resistance. */
 
@@ -103,13 +103,40 @@ export function AnyShapeDemo() {
       const V = good && (second ? good.v2 : good.v1);
       let [lo, hi] = [Infinity, -Infinity];
       if (V) for (let k = 0; k < V.length; k++) if (metal[k]) [lo, hi] = [Math.min(lo, V[k]), Math.max(hi, V[k])];
-      for (let k = 0; k < metal.length; k++) {
-        if (!metal[k]) continue;
-        const t = V && hi > lo ? (V[k] - lo) / (hi - lo) : 0.5;
+      // The sheet is solved in square cells and drawn with its corners rounded off, by blurring the cells a little.
+      const soft = new Float32Array(NX * NY);
+      const warm = new Float32Array(NX * NY);
+      for (let j = 1; j < NY - 1; j++)
+        for (let i = 1; i < NX - 1; i++) {
+          const k = j * NX + i;
+          let near = 0;
+          for (let b = -1; b <= 1; b++)
+            for (let a = -1; a <= 1; a++) {
+              const q = k + b * NX + a;
+              if (!metal[q]) continue;
+              const m = (2 - Math.abs(a)) * (2 - Math.abs(b));
+              near += m;
+              warm[k] += m * (V && hi > lo ? (V[q] - lo) / (hi - lo) : 0.5);
+            }
+          soft[k] = near / 16;
+          if (near) warm[k] /= near;
+          if (metal[k] && V && hi > lo) warm[k] = (V[k] - lo) / (hi - lo);
+        }
+      const fine = 5;
+      const across = NX * fine;
+      paintGrid(ctx, across, NY * fine, { x: ox, y: oy, w: NX * s, h: NY * s }, (p, out) => {
+        const x = clamp(((p % across) + 0.5) / fine - 0.5, 0, NX - 1.001);
+        const y = clamp((Math.floor(p / across) + 0.5) / fine - 0.5, 0, NY - 1.001);
+        const [i, j] = [Math.floor(x), Math.floor(y)];
+        const [u, v] = [x - i, y - j];
+        const k = j * NX + i;
+        const mix = (f: Float32Array) => (1 - v) * ((1 - u) * f[k] + u * f[k + 1]) + v * ((1 - u) * f[k + NX] + u * f[k + NX + 1]);
+        const inside = clamp((mix(soft) - 0.5) * 7 + 0.5, 0, 1);
+        const t = inside > 0 ? mix(warm) : 0.5;
         const c = Math.abs(2 * t - 1);
-        ctx.fillStyle = t > 0.5 ? `rgb(${70 + 160 * c}, ${74 + 20 * c}, ${100 + 20 * c})` : `rgb(${70 - 30 * c}, ${74 + 70 * c}, ${100 + 120 * c})`;
-        ctx.fillRect(ox + (k % NX) * s - 0.3, oy + Math.floor(k / NX) * s - 0.3, s + 0.6, s + 0.6);
-      }
+        const paint = t > 0.5 ? [70 + 160 * c, 74 + 20 * c, 100 + 20 * c] : [70 - 30 * c, 74 + 70 * c, 100 + 120 * c];
+        [10, 10, 26].forEach((dark, n) => (out[n] = dark + inside * (paint[n] - dark)));
+      });
       if (V && good) {
         ctx.strokeStyle = 'rgba(226, 232, 240, 0.35)';
         ctx.lineWidth = 1;
@@ -234,7 +261,7 @@ export function AnyShapeDemo() {
           <Key colour={INK.neg}>low potential</Key>
           <Key colour={INK.measured} dot>contacts of the voltmeter</Key>
         </Legend>
-        <DemoNote>The current is solved for on a grid of {NX} by {NY} cells with insulating edges, so contacts are a cell wide and the answer is a per cent or so off. Drag across the sheet to cut it or build it up, and drag the four contacts along the rim.</DemoNote>
+        <DemoNote>The current is solved for on a grid of {NX} by {NY} cells with insulating edges, drawn here with their corners rounded, so contacts are a cell wide and the answer is a per cent or so off. Drag across the sheet to cut it or build it up, and drag the four contacts along the rim.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

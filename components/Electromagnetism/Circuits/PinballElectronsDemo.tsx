@@ -144,6 +144,10 @@ export function PinballElectronsDemo() {
     },
     [now, points, field, heat, dirt, w, h],
   );
+  // How much less drift each unit of push buys at the strongest push than at the gentlest.
+  const [weak, strong] = [Math.min(...here.map((p) => p.field)), Math.max(...here.map((p) => p.field))];
+  const per = (f: number) => (here.find((p) => p.field === f)?.drift ?? 0) / f;
+  const bend = here.length > 2 ? 1 - per(strong) / per(weak) : 0;
   const t = meter.current;
   const drift = t.time > 4 ? t.carried / t.time / ELECTRONS : null;
   return (
@@ -183,6 +187,8 @@ export function PinballElectronsDemo() {
             <>With no push the electrons still race about, in every direction equally. Their average goes nowhere, so there is no current.</>
           ) : here.length < 3 ? (
             <>Follow one of the pale tracks. Between bounces the push bends it a little to the side, and every bounce forgets it. Take readings at several pushes to see what survives on average.</>
+          ) : bend > 0.15 ? (
+            <>The strong pushes fall a little short of the line. They speed the electrons up between bounces, so that the next bounce comes sooner. Ohm’s law is a law for gentle pushes, and in a real wire the push is very gentle indeed.</>
           ) : (
             <>The readings lie close to a straight line through zero: twice the push, twice the current. That is Ohm’s law. {heat > 1.2 ? 'Hot ions shake more and are hit more often, so the line is flatter and the resistance higher.' : dirt > 0 ? 'Foreign atoms get in the way at any temperature.' : 'Now warm the metal up and measure again.'}</>
           )}

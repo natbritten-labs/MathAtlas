@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { blocksField, strengthAlong, type Block } from '@/lib/electromagnetism/magnets';
 import { mulberry } from '@/lib/electromagnetism/random';
-import { DEG, DemoCallout, Grips, INK, Key, Legend, above, arrow, clamp, drawAxes, drawCurve, fmt, line, paintGrid, panel, sci, tick, ticks, useCanvas, useOverlay } from '../shared/kit';
+import { DEG, DemoCallout, Grips, INK, Key, Legend, above, arrow, clamp, drawAxes, drawCurve, fmt, line, paintGrid, panel, sci, tick, ticks, useCanvas, useOverlay, written } from '../shared/kit';
 
 /** A row of magnet blocks that can each be turned, and the field on its two sides, shown as iron filings. */
 
@@ -128,7 +128,7 @@ export function HalbachDemo() {
   return (
     <DemoFrame>
       <div ref={box} className="relative h-[480px] w-full overflow-hidden sm:h-[580px]" style={{ background: INK.background }}>
-        <canvas ref={ref} className="absolute inset-0 h-full w-full" role="img" aria-label={`A row of ${n} magnets with iron filings. The field is ${sci(1000 * over)} milliteslas above and ${sci(1000 * under)} below.`} />
+        <canvas ref={ref} className="absolute inset-0 h-full w-full" role="img" aria-label={`A row of ${n} magnets with iron filings. The field is ${written(1000 * over)} milliteslas above and ${written(1000 * under)} below.`} />
         {w > 0 && (
           <Blocks
             blocks={blocks.map((b, i) => ({ x: w / 2 + b.x * s, y: ph / 2, size: Math.max(28, CELL * s), angle: turns[i] }))}

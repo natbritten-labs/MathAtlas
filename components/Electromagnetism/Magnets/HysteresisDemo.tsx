@@ -29,6 +29,16 @@ interface Sim {
   lost: number | null;
   random: () => number;
 }
+/**
+ * How far the swing moves on in one step. Nothing much happens while the film is all one colour, so it is
+ * hurried through, and it lingers while domains form and their walls move.
+ */
+const pace = (film: Film, M: number) => {
+  let s = 0;
+  for (const v of film.m) s += (v - M) ** 2;
+  const mixed = Math.sqrt(s / film.m.length);
+  return mixed < 0.1 ? 3.5 : mixed < 0.25 ? 1 : 0.55;
+};
 /** A triangle wave that starts at zero and rises. */
 const swing = (t: number) => {
   const u = (((t + 0.25) % 1) + 1) % 1;
@@ -52,17 +62,21 @@ export function HysteresisDemo() {
     s.film.T = heat;
     for (let k = 0; k < count; k++) {
       const before = s.H;
+      let turned = false;
       if (how !== 'hand') {
-        s.phase++;
-        if (how === 'fade') s.width = Math.max(0, s.width - 1 / (7 * SWING));
+        const on = pace(s.film, meanM(s.film));
+        turned = Math.floor(s.phase / SWING) !== Math.floor((s.phase + on) / SWING);
+        s.phase += on;
+        if (how === 'fade') s.width = Math.max(0, s.width - on / (7 * SWING));
         s.H = MOST * s.width * swing(s.phase / SWING);
       }
       // A little noise stands for the jostling of heat.
       stepFilm(s.film, s.H, 0.25, 0.02 + 0.1 * heat, s.random);
       const M = meanM(s.film);
       s.area += M * (s.H - before);
-      if (how === 'swing' && s.phase % SWING === 0) {
-        s.lost = s.phase > SWING ? Math.abs(s.area) : null;
+      if (how === 'swing' && turned) {
+        // The first swing starts from a film with no history and does not close.
+        s.lost = s.phase > 1.5 * SWING ? Math.abs(s.area) : null;
         s.area = 0;
       }
     }
@@ -181,7 +195,7 @@ export function HysteresisDemo() {
           <Key colour={INK.measured} dot>where it is now; drag the ring along the axis</Key>
         </Legend>
         <DemoNote>
-          A film seen from above whose atoms prefer to point up or down (a Landau model with the film’s own stray field counted in full). Each atom pulls its neighbours into line, while the stray field rewards a mixture. Units are scaled: 1 is the magnetisation of one domain at zero temperature, and fields are in proportion. The picture repeats at its edges.
+          A film seen from above whose atoms prefer to point up or down (a Landau model with the film’s own stray field counted in full). Each atom pulls its neighbours into line, while the stray field rewards a mixture. Units are scaled: 1 is the magnetisation of one domain at zero temperature, and fields are in proportion. The picture repeats at its edges. The swing of the field hurries while the film is all one colour and lingers while the domains are changing.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

@@ -19,11 +19,15 @@ const M = 1.4;
 /** Two lamps, one each way round, light above this many volts. */
 const LAMP = 1.8;
 const WINDOW = 4;
+const SHAKE = 3.4;
 type Mode = 'hand' | 'steady';
 interface Sim {
   x: number;
   v: number;
   t: number;
+  /** Where the steady shaking has got to, and how far it goes; after a throw by hand it calms down to SHAKE. */
+  phase: number;
+  reach: number;
   volts: number;
   log: { t: number; x: number; volts: number }[];
 }
@@ -44,15 +48,15 @@ const magnetLines = (): V3[][] =>
 
 export function FaradayInductionDemo() {
   const [mode, setMode] = useState<Mode>('steady');
-  const [hertz, setHertz] = useState(1.5);
-  const [turns, setTurns] = useState(1200);
+  const [hertz, setHertz] = useState(3);
+  const [turns, setTurns] = useState(2500);
   const [flip, setFlip] = useState(false);
   const [running, setRunning] = useRunning();
   const [box, w, h] = useOverlay();
   const [, redraw] = useRedraw();
   const stage = useRef<Scene3 | null>(null);
-  const sim = useRef<Sim>({ x: -3.4, v: 0, t: 0, volts: 0, log: [] });
-  const hand = useRef(-3.4);
+  const sim = useRef<Sim>({ x: -SHAKE, v: 0, t: 0, phase: 0, reach: SHAKE, volts: 0, log: [] });
+  const hand = useRef(-SHAKE);
   const live = useLatest({ mode, hertz, turns, flip, running });
   const sign = flip ? -1 : 1;
 
@@ -99,7 +103,11 @@ export function FaradayInductionDemo() {
         for (let left = Math.min(dt, 0.05); left > 1e-6; left -= step) {
           const e = Math.min(step, left);
           const before = q.x;
-          if (o.mode === 'steady') q.x = -3.4 * Math.cos(2 * Math.PI * o.hertz * (q.t + e));
+          if (o.mode === 'steady') {
+            q.phase += 2 * Math.PI * o.hertz * e;
+            q.reach += (SHAKE - q.reach) * (1 - Math.exp(-2 * e));
+            q.x = -q.reach * Math.cos(q.phase);
+          }
           else {
             // The magnet follows the hand through a stiff, well damped spring.
             const k = 26;
@@ -155,7 +163,6 @@ export function FaradayInductionDemo() {
   );
 
   const X = (x: number): [number, number] => stage.current?.project([x, 0, 0]) ?? [-100, -100];
-  const lit = Math.abs(q.volts) > LAMP;
   const inHand = mode === 'hand';
   return (
     <DemoFrame>
@@ -184,6 +191,11 @@ export function FaradayInductionDemo() {
             onValueChange={(m) => {
               hand.current = q.x;
               q.v = 0;
+              // Shaking takes over from wherever the hand left the magnet.
+              if (m === 'steady' && mode !== 'steady') {
+                q.reach = Math.max(SHAKE, Math.abs(q.x));
+                q.phase = Math.acos(clamp(-q.x / q.reach, -1, 1));
+              }
               setMode(m);
             }}
           />
@@ -192,7 +204,7 @@ export function FaradayInductionDemo() {
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           <LabeledSlider label="Turns of wire on the coil" value={turns} displayValue={String(turns)} min={100} max={3000} step={100} onValueChange={setTurns} />
-          <LabeledSlider label="Shakes each second" value={hertz} displayValue={fmt(hertz, 1)} min={0.2} max={5} step={0.1} disabled={inHand} onValueChange={(v) => { q.t = (q.t * hertz) / v; q.log = []; setHertz(v); }} />
+          <LabeledSlider label="Shakes each second" value={hertz} displayValue={fmt(hertz, 1)} min={0.2} max={5} step={0.1} disabled={inHand} onValueChange={setHertz} />
         </div>
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={`${fmt(q.volts, 2)} V`} label="voltage now" />
@@ -200,12 +212,10 @@ export function FaradayInductionDemo() {
           <DemoStat value={`${fmt(linked(q.x), 1)} mWb`} label="flux through all the turns" />
         </div>
         <DemoCallout>
-          {lit ? (
-            <>A lamp is lit. The rose one glows for one direction and the lime one for the other, so shaking makes them take turns.</>
-          ) : most < 0.02 && q.log.length > 1000 ? (
+          {most < 0.02 && q.log.length > 1000 ? (
             <>The magnet is as strong as ever and {Math.abs(q.x) < 1.5 ? 'the coil is full of its field' : 'its field reaches the coil'}, but nothing is changing. No change, no voltage.</>
           ) : most > LAMP ? (
-            <>The voltage is the steepness of the flux curve above it. It is zero with the magnet at the middle of the coil, where the flux is greatest, and that is why there are two pulses for each pass.</>
+            <>The voltage is the steepness of the flux curve. It is zero with the magnet at the middle of the coil, where the flux is greatest, so each pass makes two pulses, one each way round. The rose lamp glows for one and the lime lamp for the other.</>
           ) : (
             <>The voltage follows how fast the flux changes, and it has reached {fmt(most, 1)} V. The lamps need {LAMP} V. Shake faster, or wind more turns.</>
           )}
