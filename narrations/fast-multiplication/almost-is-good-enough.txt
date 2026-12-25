@@ -1,0 +1,9 @@
+In 1979, four mathematicians in Pisa, Dario Bini, Milvio Capovani, Grazia Lotti and Francesco Romani, published a scheme that was slightly wrong. Its answers were off by an amount proportional to a small number, called epsilon. The smaller you made epsilon, the smaller the error, but it never quite reached zero. Strangely, that turned out to be good enough.
+
+The first demo shows the simplest example. Multiply two first-degree polynomials, and keep only the bottom two coefficients of the answer. Done exactly, that needs three products. But two products, with epsilon inside them, come as close as you like. The table compares what each answer should contain with what the two products put there. The green entries are exactly right. The rose ones are wrong, but every error carries a factor of epsilon, so slide epsilon down and watch the errors shrink towards nothing.
+
+The fewest products an approximate scheme needs is called the border rank. It can be smaller than the true rank, and it gave a better exponent: two point seven eight.
+
+In 1981, Arnold Schönhage pushed the idea further. The second demo gives two unrelated jobs: a column times a row, and a dot product. Neither can be done with fewer products than its size. But together, with epsilon, they cost only one product more than the first job alone. The dot product hides in the part of each product proportional to epsilon squared.
+
+How can an approximate answer give an exact algorithm? The last demo shows how. Run the scheme at three different values of epsilon, one, two and three, then combine the answers with weights three, minus three, and one. Every trace of epsilon cancels, and the exact answer appears in green. Used once, that triples the cost. But when the scheme is used on many copies at once, the extra cost grows slowly while the saving grows fast, and it disappears into the exponent.
