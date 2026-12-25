@@ -86,3 +86,10 @@ Some Relativity data and one picture keep the terms of their sources too:
 - `lib/relativity/data/union3.ts`: [Union3](https://github.com/rubind/union3_release) (D. Rubin et al.), under its own MIT license.
 - `lib/relativity/data/dimuons.ts`: CMS collaboration, [CERN Open Data record 545](https://opendata.cern.ch/record/545), CC0.
 - `public/lensing/hubble-ultra-deep-field.jpg`: NASA, ESA, and S. Beckwith (STScI) and the HUDF Team, ESA/Hubble, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Some Cosmology data keep the terms of their sources as well. Each file names the paper and the archive:
+
+- `lib/cosmology/data/sparc.ts`: [SPARC](https://doi.org/10.5281/zenodo.16284118) (F. Lelli, S. S. McGaugh and J. M. Schombert), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- `lib/cosmology/data/boss.ts`: [Sloan Digital Sky Survey](https://www.sdss.org), A. J. Ross et al. (2017), public domain.
+- `lib/cosmology/data/firas.ts`: COBE/FIRAS, D. J. Fixsen et al. (1996), from NASA's [LAMBDA archive](https://lambda.gsfc.nasa.gov), a work of the US government.
+- `lib/cosmology/data/planck.ts` and `lib/cosmology/data/near-stars.ts`: values measured by ESA's Planck and Hipparcos missions, quoted with citation; the sources state no license.

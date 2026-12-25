@@ -1,0 +1,11 @@
+Suppose there really were a secret equation between e and pi. How would you find it?
+
+You could try coefficients one after another, but there's a far better way. It turns the search into a problem about grids of dots, and an algorithm from nineteen eighty two, called L L L, solves that problem quickly. It's named after Arjen Lenstra, Hendrik Lenstra and Laszlo Lovasz.
+
+The first demo runs it. You choose the numbers and how many decimal digits to use. The hunter comes back with the best whole numbers it can find. For root two plus root three, the answer is right at once, and it stays the same however many digits you add. On the chart the dots are green and the curve is flat. That's the signature of a true relation. For e and pi, the dots are red. With thirty digits you get coefficients of five digits or so. With a hundred and fifty, they have more than twenty. Every one of them is a false alarm.
+
+But the hunter gives you something else, and this part is proved. It tells you that no relation with smaller coefficients exists. You can push that bound as far as you like. You can never push it to infinity.
+
+The second demo shows a famous trap. Raise e to the power pi times the square root of one hundred and sixty three. The result is within a trillionth of a whole number. Charles Hermite knew about it in eighteen fifty nine. In nineteen seventy five Martin Gardner played an April Fool's joke with it, and told readers that it was exactly whole. It isn't. It can't be, because it's transcendental.
+
+The third demo lets you do the algorithm's work by hand, in two dimensions. Two long arrows span a grid. Subtract one from the other, swap them, and repeat, until both are as short as they can be. The yellow arrow then stands for a fraction that fits your number remarkably well.

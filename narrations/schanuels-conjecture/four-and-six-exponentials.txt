@@ -1,0 +1,11 @@
+Here is a question that fits on a postcard. Suppose two to the t is a whole number, and three to the t is a whole number too. Must t itself be whole?
+
+If t is two, you get four and nine. If t is three, you get eight and twenty seven. Can anything else happen? Two to the t can certainly be five, if you choose t to suit. But then three to the t is twelve point eight something.
+
+The first demo tries it, for two to the t equal to two, three, four, and so on. The green dots along the bottom are the exact hits, and they are the powers of two. The red dot is the nearest miss. Search further and the red dot sinks lower and lower. So no amount of searching can answer the question.
+
+Now ask for five to the t to be whole as well. With three bases there is a proof, published in the nineteen sixties by Serge Lang and by Kanakanahalli Ramachandra. It's called the six exponentials theorem, and the second demo shows where the six comes from. It's a table with two rows and three columns. If the row numbers are independent, and the column numbers are too, then the six entries can't all be algebraic.
+
+With two columns the table has four entries, and the old method just barely fails. That became the four exponentials conjecture. It follows from Schanuel's conjecture, because then the four logarithms involved have to be free of each other in the right way.
+
+In the third demo the question becomes a picture. Every pair of whole numbers is a point, placed by its logarithms. A ray turns around the origin. Sometimes it passes through several points at once, and then there is always a simple reason, such as two and three, four and nine, eight and twenty seven. Ask for the nearest miss, and look how close two unrelated points can come to sharing a ray.

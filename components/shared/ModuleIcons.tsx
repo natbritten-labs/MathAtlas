@@ -560,6 +560,25 @@ export function RelativityIcon({ className = '', size = 32 }: IconProps) {
 }
 
 /**
+ * Cosmology - The universe growing from a point, with galaxies drifting apart
+ */
+export function CosmologyIcon({ className = '', size = 32 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <path d="M4,16 C6,9.5 11,9 16,8.5 C21,8 24,6.5 26,3.5 V28.5 C24,25.5 21,24 16,23.5 C11,23 6,22.5 4,16 Z" className="fill-cyan-500" opacity="0.2" />
+      <path d="M26,3.5 C24,6.5 21,8 16,8.5 C11,9 6,9.5 4,16 C6,22.5 11,23 16,23.5 C21,24 24,25.5 26,28.5" className="stroke-cyan-500" strokeWidth="2" strokeLinecap="round" />
+      <ellipse cx="26" cy="16" rx="3" ry="12.5" className="stroke-cyan-500" strokeWidth="1.6" />
+      <g fill="currentColor">
+        <circle cx="10.5" cy="14.5" r="1.1" />
+        <circle cx="11" cy="18.5" r="1.1" />
+        <circle cx="18" cy="12.5" r="1.6" />
+        <circle cx="18.5" cy="19.5" r="1.6" />
+      </g>
+    </svg>
+  );
+}
+
+/**
  * Hyperbolic Geometry - Poincare disk with geodesic arcs
  */
 export function HyperbolicGeometryIcon({ className = '', size = 32 }: IconProps) {
@@ -2689,6 +2708,17 @@ export function ErrorCorrectingCodesIcon({ className = '', size = 32 }: IconProp
   );
 }
 
+/** Fast Multiplication: a 2 × 2 grid of blocks beside the seven products that replace eight. */
+export function FastMultiplicationIcon({ className = '', size = 32 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <path d="M3 6h6v6H3z M11 6h6v6h-6z M3 14h6v6H3z M11 14h6v6h-6z" className="stroke-rose-500" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M20 8h8l-5 18" className="stroke-rose-400" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M4 25h13" className="stroke-rose-300" strokeWidth="1.6" strokeLinecap="round" strokeDasharray="2 2.5" />
+    </svg>
+  );
+}
+
 /** Twin Primes: two purple dots side by side on a number line of grey ticks */
 export function TwinPrimesIcon({ className = '', size = 32 }: IconProps) {
   return (
@@ -2752,6 +2782,20 @@ export function GoldbachIcon({ className = '', size = 32 }: IconProps) {
       <circle cx="7" cy="21" r="3.2" className="fill-sky-400" />
       <circle cx="25" cy="21" r="3.2" className="fill-sky-400" />
       <circle cx="16" cy="8" r="3.4" className="fill-orange-500" />
+    </svg>
+  );
+}
+
+/** Schanuel's conjecture: the curve of the exponential function threading between the stars of the algebraic points, meeting one */
+export function SchanuelIcon({ className = '', size = 32 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <path d="M 3 24 H 29 M 10 29 V 3" className="stroke-slate-400" strokeWidth="1.1" strokeLinecap="round" opacity="0.6" />
+      {[[5, 8], [15, 11], [21, 19], [26, 25.5], [15, 27.5], [5, 15], [27, 12]].map(([x, y]) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r="1.4" className="fill-sky-400" opacity="0.85" />
+      ))}
+      <path d="M 3 21.6 C 12 19.5 18 14.5 22.5 3.5" className="stroke-violet-500" strokeWidth="2.4" strokeLinecap="round" />
+      <circle cx="10" cy="18.9" r="2.9" className="fill-amber-400" />
     </svg>
   );
 }
@@ -3238,6 +3282,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'thermodynamics': ThermoIcon,
   'waves-and-optics': WavesAndOpticsIcon,
   'black-holes': BlackHolesIcon,
+  cosmology: CosmologyIcon,
   'quantum-mechanics': QuantumMechanicsIcon,
   'geometry': GeometryIcon,
   'yang-mills': YangMillsIcon,
@@ -3254,11 +3299,13 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'proof-assistants': ProofAssistantsIcon,
   'diophantine-approximation': DiophantineIcon,
   'skolem-problem': SkolemIcon,
+  'schanuels-conjecture': SchanuelIcon,
   'knot-theory': KnotTheoryIcon,
   'kakeya-conjecture': KakeyaIcon,
   'collatz-conjecture': CollatzConjectureIcon,
   functions: FunctionsIcon,
   'error-correcting-codes': ErrorCorrectingCodesIcon,
+  'fast-multiplication': FastMultiplicationIcon,
   'how-computers-work': HowComputersWorkIcon,
   'theory-of-computation': TheoryOfComputationIcon,
   'supply-and-demand': SupplyAndDemandIcon,

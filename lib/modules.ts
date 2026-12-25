@@ -94,6 +94,7 @@ import { COLORING_THE_PLANE_PAGES } from './coloring-the-plane-config';
 import { PROOF_ASSISTANTS_PAGES } from './proof-assistants-config';
 import { DIOPHANTINE_PAGES } from './diophantine-approximation-config';
 import { SKOLEM_PAGES } from './skolem-problem-config';
+import { SCHANUEL_PAGES } from './schanuels-conjecture-config';
 import { KNOT_THEORY_PAGES } from './knot-theory-config';
 import { YANG_MILLS_PAGES } from './yang-mills-config';
 import { KAKEYA_CONJECTURE_PAGES } from './kakeya-conjecture-config';
@@ -101,9 +102,11 @@ import { COLLATZ_CONJECTURE_PAGES } from './collatz-conjecture-config';
 import { FUNCTIONS_PAGES } from './functions-config';
 import { THEORY_OF_COMPUTATION_PAGES } from './theory-of-computation-config';
 import { ERROR_CORRECTING_CODES_PAGES } from './error-correcting-codes-config';
+import { FAST_MULTIPLICATION_PAGES } from './fast-multiplication-config';
 import { HOW_COMPUTERS_WORK_PAGES } from './how-computers-work-config';
 import { WAVES_AND_OPTICS_PAGES } from './waves-and-optics-config';
 import { BLACK_HOLES_PAGES } from './black-holes-config';
+import { COSMOLOGY_PAGES } from './cosmology-config';
 import { QUANTUM_MECHANICS_PAGES } from './quantum-mechanics-config';
 
 /**
@@ -465,6 +468,22 @@ export const MATH_MODULES = [
       'Universes fitted to real supernovae and galaxy maps',
     ],
     pages: RELATIVITY_PAGES,
+  },
+  {
+    id: 'cosmology',
+    title: 'Cosmology',
+    description: 'How we know the history of the whole universe from one spot in it',
+    longDescription:
+      'Fly from the Moon to the oldest light there is, then work out how anyone can know what happened in between. Grow the cosmic web from faint ripples, cook the first nuclei, turn the microwave sky in your hands and change its ingredients, weigh galaxies, and set a random walk loose on real supernovae to find out what everything is made of. Where the experts disagree, you get both sides and their numbers.',
+    accentColor: 'cyan',
+    features: [
+      'A gravity simulation that grows filaments and voids live, in two dimensions and three',
+      'A microwave sky computed from its ingredients, beside Planck’s measurements',
+      'The nuclear reactions of the first minutes, checked against measured abundances',
+      'Universes that bang, bounce, crunch, rip or stand nearly still',
+      'Rotation curves from SPARC, distances from DESI and 2,087 supernovae from Union3',
+    ],
+    pages: COSMOLOGY_PAGES,
   },
   {
     id: 'string-theory',
@@ -1511,6 +1530,26 @@ export const MATH_MODULES = [
     pages: ERROR_CORRECTING_CODES_PAGES,
   },
   {
+    id: 'fast-multiplication',
+    title: 'Fast Multiplication',
+    description: 'How little work multiplying can take, from Karatsuba’s three products and Strassen’s seven to tensors, computer searches and the 2026 claim that the exponent of matrix multiplication is exactly 9/4',
+    longDescription:
+      'Count digit products and save one in four, multiply numbers through their values, drag two maps of the plane and turn the cube of products in 3D, check Strassen’s seven products on your own numbers and race them against the ordinary method in your browser, '
+      + 'build a scheme of your own and have it solved exactly, walk from eight products to seven by hand, watch a random search rediscover Strassen, take the multiplication tensor apart in 3D, play the tensor game that AlphaTensor learned, come as close as you like to '
+      + 'impossible schemes, propose schemes nobody has found, tune the laser method, '
+      + 'pack products with a vanishing ε towards 9/4, weigh the evidence for each half of ω = 9/4 on a status board, simulate a cache, count triangles in a network you draw, and zoom through every record for ω from 1969 to 2026.',
+    accentColor: 'rose',
+    features: [
+      'Every scheme checked exactly against the multiplication tensor, including published ones for sizes up to 5 × 5 × 5',
+      'A workbench where you choose the products and a solver finds whether they make a scheme',
+      'The tensor game AlphaTensor played, for 2 × 2 matrices, and a flip-graph search that finds 23 products for 3 × 3 in your browser',
+      'A complete check that six products can never do a 2 × 2 product modulo 2',
+      'Real timings of Strassen against the ordinary method, measured on your machine, with every answer checked',
+      'Every record for ω from Strassen (1969) to the 2026 claims of 9/4, with its source, and a status board for what is refereed and what is not',
+    ],
+    pages: FAST_MULTIPLICATION_PAGES,
+  },
+  {
     id: 'theory-of-computation',
     title: 'Theory of Computation',
     description: 'What can a machine compute at all? Finite automata, regular expressions, grammars and stacks, Turing machines, the Church\u2013Turing thesis, the lambda calculus, universal machines, the halting problem, Rice\u2019s theorem, undecidable puzzles, busy beavers, tiny universal systems, Kolmogorov complexity and what lies beyond',
@@ -1997,6 +2036,23 @@ export const MATH_MODULES = [
       'Dominant roots, Baker\u2019s bounds, positivity, matrix orbits and loop termination, with a dated status board',
     ],
     pages: SKOLEM_PAGES,
+  },
+  {
+    id: 'schanuels-conjecture',
+    title: 'Schanuel’s Conjecture',
+    description: 'Are e, π and their relatives as free of each other as they could possibly be? Algebraic numbers mapped as a sky, the great transcendence proofs run step by step, a machine that counts free numbers, relation hunting to 150 digits, and the Lean proof of December 2026',
+    longDescription:
+      'Fly through the algebraic numbers, run Hermite’s proof that e is transcendental and carry it over to π, test powers with the Gelfond–Schneider theorem and logarithms with Baker’s, learn to count how many numbers in a list are truly free, and work Schanuel’s inequality on lists you type. '
+      + 'Climb towers of exponentials, hunt for relations with lattice reduction, bend a curve against the graph of the exponential function, find every number that is its own exponential, decide statements about real exponentials, meet periods and p-adic cousins, and read what was released in December 2026: a Lean proof, re-checked independently, not yet refereed.',
+    accentColor: 'violet',
+    features: [
+      'The Schanuel machine: exact arithmetic in towers of exponentials and logarithms, with every bound and its reason',
+      'A sky of algebraic numbers you can dive into for a hundred decimal places without ever landing on e',
+      'Hermite’s and Lindemann’s arguments run with exact whole numbers',
+      'A relation hunter that reduces lattices in the browser and says exactly what it has ruled out',
+      'Zero tests, exponential roots and undecidability, with a dated status board for the 2026 proof',
+    ],
+    pages: SCHANUEL_PAGES,
   },
   {
     id: 'knot-theory',

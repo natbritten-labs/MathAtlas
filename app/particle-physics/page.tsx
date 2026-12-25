@@ -49,7 +49,11 @@ export default function ParticlePhysicsOverview() {
         <ModuleLink href="/lie-groups">
           Lie Groups
         </ModuleLink>
-        {' '}for the SU(3) × SU(2) × U(1) gauge symmetries, and{' '}
+        {' '}for the SU(3) × SU(2) × U(1) gauge symmetries,{' '}
+        <ModuleLink href="/cosmology">
+          Cosmology
+        </ModuleLink>
+        {' '}for the first minutes, when the whole universe was a collider, and{' '}
         <Link href="/quantum-mechanics" className="text-emerald-600 dark:text-emerald-400 hover:underline">
           Quantum Mechanics
         </Link>

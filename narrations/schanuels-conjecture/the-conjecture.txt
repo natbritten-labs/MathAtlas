@@ -1,0 +1,11 @@
+Here is the conjecture, in one sentence. Take some numbers with no simple relation between them, add their exponentials to the list, and at least half of the numbers you now have are free.
+
+By a simple relation I mean a sum with whole number weights that comes to zero. So one, two and three have simple relations. One, root two and root three do not.
+
+Try it with two numbers: one, and i times pi. Their exponentials are e, and minus one. So the longer list has four numbers in it. One and minus one are certainly not free. And i pi is just pi, up to an algebraic factor. That leaves e and pi. But the conjecture says that two of the four must be free. So it has to be those two. No polynomial equation can link them.
+
+The first demo is a machine that does this for any list you give it. Every step comes with its reason, and it tells you when the answer was already a theorem and when it needs the conjecture. The violet blocks are forced to be free. The striped ones are undecided. When the stripes are gone, the question is settled, as long as the conjecture holds. You can also keep a result and use it with a longer list, and in three rounds you'll reach e, pi, the logarithm of pi, e to the pi, and pi to the e, all free of each other.
+
+The second demo is the case of one number. A number and its exponential can't both be algebraic, unless the number is zero. That's an old theorem.
+
+The third demo is about the condition. Three numbers define a plane in space. A simple relation is a grid point on that plane, shown in green. If the plane misses them all, the numbers are independent. Watch the red points, though. They come so close that no picture could tell the difference. You need a proof.

@@ -5,6 +5,7 @@ import { SkolemProblemPageLayout } from '@/components/SkolemProblem/SkolemProble
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
 import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { CertificateBuilder } from '@/components/SkolemProblem/Schanuel/CertificateBuilder';
 import { LocalSide } from '@/components/SkolemProblem/Schanuel/LocalSide';
 import { PrimeSweep } from '@/components/SkolemProblem/Schanuel/PrimeSweep';
@@ -181,7 +182,8 @@ export default function SkolemMeetsSchanuelPage() {
           <Link href="/skolem-problem/does-it-ever-hit-zero" className={LINK}>
             Does It Ever Hit Zero?
           </Link>{' '}
-          for searching residues mod m, and{' '}
+          for searching residues mod m,{' '}
+          <ModuleLink href="/schanuels-conjecture/the-conjecture">The Conjecture</ModuleLink> for what Schanuel asked, and{' '}
           <Link href="/p-adic-numbers" className={LINK}>
             p-adic Numbers
           </Link>{' '}

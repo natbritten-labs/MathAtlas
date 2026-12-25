@@ -1,0 +1,9 @@
+For almost forty years, every record on omega came from one idea: the laser method. Volker Strassen found it in 1986, and Don Coppersmith and Shmuel Winograd gave it the tensor it ran on.
+
+The first demo shows their easy tensor, one slice at a time. It holds three products of size q, coloured blue, amber and green. Each is a long, thin piece with no saving of its own. But all three together can be made, approximately, with just q plus two products, where taking the terms one at a time needs three q. The demo checks this exactly for each q you choose. The catch is that the three pieces overlap: each one uses the index zero on one side, so Schönhage's tau theorem does not apply directly.
+
+The laser method fixes this. Take a huge power of the tensor, so every piece becomes a long word. Then set variables to zero, carefully, until the words that survive no longer share any variables. What remains is a sum of independent products, and the tau theorem takes over. The chart shows the result for each q. The best is q equals eight, with omega at most two point four oh four.
+
+The second demo adds three corner terms, which cost nothing extra, and asks what share of each kind of piece the surviving words should use. Slide the share down from one third and watch the yellow dot fall towards the green circle. At q equals six the best share gives two point three eight eight. Higher powers of the same tensor, analysed by ever larger computer optimisations, crept down to two point three seven one three by 2025.
+
+The last demo is the trick that keeps the copies apart: labelling them with numbers that contain no three-term arithmetic progression. Pick numbers yourself, and try to keep as many as the largest set does without any three evenly spaced.

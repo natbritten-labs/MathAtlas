@@ -84,8 +84,8 @@ export default function RecurrencesPage() {
           </ClientOnly>
           <p className="text-sm leading-relaxed text-muted-foreground">
             Anatoly Karatsuba found in 1960 that two n-digit numbers can be multiplied with three half-size products instead of four. The master theorem turns that one saving into a
-            new exponent, log₂ 3 ≈ 1.585 instead of 2. Volker Strassen did the same for matrices in 1969, with 7 half-size products instead of 8, giving n<sup>2.807</sup>. The multiplication
-            story continues in{' '}
+            new exponent, log₂ 3 ≈ 1.585 instead of 2. Volker Strassen did the same for matrices in 1969, with 7 half-size products instead of 8, giving n<sup>2.807</sup>; by 2026 the exponent for matrices was down to 9/4, by proofs not yet refereed (see{' '}
+            <ModuleLink href="/fast-multiplication">Fast Multiplication</ModuleLink>). The multiplication story continues in{' '}
             <Link href="/algorithms/fft" className={LINK}>
               Fast Multiplication and the FFT
             </Link>

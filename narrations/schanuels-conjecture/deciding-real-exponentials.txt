@@ -1,0 +1,9 @@
+Around nineteen thirty Alfred Tarski made a remarkable discovery. There's a method that settles every question you can ask about real numbers with plus and times. No cleverness needed. You turn the handle and out comes yes or no. Then Tarski asked, what if we add the exponential function?
+
+The first obstacle looks tiny. The method has to know whether a number is zero. Try the first example in the demo, e to the pi root one hundred and sixty three, minus a certain whole number. With twenty digits you can't tell it from zero. With thirty you can. The value, in yellow, finally sticks out above the possible error, in red.
+
+But what if the number really is zero? Then the error shrinks forever, and the digits never settle it. So a second search runs beside the first. It rewrites the number with exact rules, hoping to reach zero. If one of the two always succeeds, we have a test. And that's what Schanuel's conjecture promises. If a number is zero, there has to be a reason for it, and a patient search will find it.
+
+The second demo shows how the trouble enters. Does e to the x equal c times x for some x? Cut the line into pieces. Gray pieces are proved empty, and green ones are proved to hold one solution. Usually it's over quickly. But set c to exactly e, and a few amber pieces remain forever, because the line just touches the curve.
+
+The third demo shows why there's hope. Alex Wilkie proved in nineteen ninety six that the real exponential is tame. The shadows it casts always have finitely many pieces. Compare that with sine, where new pieces keep appearing. In the same year Wilkie and Angus Macintyre published the link. If Schanuel's conjecture is true, Tarski's question has the answer yes.
