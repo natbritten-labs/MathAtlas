@@ -296,15 +296,17 @@ export const MATH_MODULES = [
   {
     id: 'real-analysis',
     title: 'Real Analysis',
-    description: 'Master the rigorous foundations of calculus',
+    description: 'Why calculus works, and the strange functions that show where it stops working \u2014 limits, continuity, series, integrals, monsters without a slope and curves that fill a square',
     longDescription:
-      'Explore the rigorous foundations underlying calculus. Build intuition for epsilon-delta proofs, understand convergence of sequences and series, and discover the precise definitions that make calculus work. Features interactive visualizations of limits, continuity, and integration.',
+      'Type a function and defend it in a duel of \u03b5 against \u03b4, where the opponent checks every point and not only a sample. Zoom a hundred powers of ten into a curve that has no slope anywhere, put one series in an order that adds up to any number you like, '
+      + 'and ride a line that fills a square. Draw a curve and let polynomials chase it, or drop a map on the ground and find the one point that lies on itself.',
     accentColor: 'emerald',
     features: [
-      'Interactive epsilon-delta visualizations',
-      'Sequence and series convergence explorers',
-      'Riemann sum and integration builders',
-      'Uniform vs pointwise convergence demos',
+      'An \u03b5\u2013\u03b4 duel on functions you type, with certified answers',
+      'A microscope that stays exact at any depth',
+      'A machine that rearranges a series to reach your target',
+      'Bernstein, Fourier and best approximation of a curve you draw',
+      'Space-filling curves you travel along',
     ],
     pages: REAL_ANALYSIS_PAGES,
   },

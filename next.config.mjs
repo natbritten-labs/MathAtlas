@@ -76,6 +76,23 @@ const nextConfig = {
       { source: '/embed/logic--predicate-logic--prenex-normal-form-demo', destination: '/embed/logic--predicate-logic--order-of-quantifiers', permanent: true },
       { source: '/embed/logic--natural-deduction--proof-rule-cards-demo', destination: '/embed/logic--natural-deduction--proof-tree-builder-demo', permanent: true },
       { source: '/embed/logic--soundness-completeness--syntax-semantics-demo', destination: '/embed/logic--soundness-completeness--completeness-explorer-demo', permanent: true },
+      // Real Analysis demos that moved or were replaced when the module was rebuilt.
+      ...[
+        ['continuity--discontinuity-gallery', 'continuity--epsilon-delta-demo'],
+        ['continuity--extreme-value-theorem', 'compactness-on-the-line--extreme-value-theorem'],
+        ['differentiation--rolles-theorem', 'differentiation--mean-value-theorem'],
+        ['differentiation--taylor-polynomials', 'power-series-and-smooth-functions--taylor-polynomials'],
+        ['foundations--archimedean-property-demo', 'foundations--density-demo'],
+        ['function-sequences--interchange-limits-demo', 'when-limits-swap--interchange-limits'],
+        ['function-sequences--limit-preservation-demo', 'function-sequences--convergence-landscape'],
+        ['function-sequences--weierstrass-m-test-demo', 'function-sequences--uniform-convergence-demo'],
+        ['integration--improper-integrals', 'when-limits-swap--runaway-mass'],
+        ['integration--riemann-sums-demo', 'integration--upper-lower-sums'],
+        ['sequences--bolzano-weierstrass-demo', 'limsup-and-subsequences--bolzano-weierstrass-demo'],
+        ['sequences--divergent-sequence-gallery', 'sequences--convergent-sequence-explorer'],
+        ['series--conditional-convergence-demo', 'rearranging-infinity--rearrangement-machine'],
+        ['series--partial-sums-visualizer', 'series--geometric-series-explorer'],
+      ].map(([from, to]) => ({ source: `/embed/real-analysis--${from}`, destination: `/embed/real-analysis--${to}`, permanent: true })),
       // Machine Learning's Bayesian inference lesson was folded into its generalisation lesson.
       { source: '/machine-learning/bayesian-inference', destination: '/machine-learning/overfitting-and-generalisation', permanent: true },
     ];

@@ -1,155 +1,68 @@
-'use client';
-
+import React from 'react';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { RealAnalysisPageLayout } from '@/components/RealAnalysis/RealAnalysisPageLayout';
-import { DeepDive } from '@/components/shared/DeepDive';
-import {
-  PointwiseConvergenceDemo,
-  UniformConvergenceDemo,
-  LimitPreservationDemo,
-  WeierstrassMTestDemo,
-  InterchangeLimitsDemo,
-} from '@/components/RealAnalysis/function-sequences';
+import { Closing, Drawer, Fact, LessonLink, Opening, Part, Proved, Prose } from '@/components/RealAnalysis/shared/Part';
+import { ConvergenceLandscape } from '@/components/RealAnalysis/FunctionSequences/ConvergenceLandscape';
+import { PointwiseConvergenceDemo } from '@/components/RealAnalysis/FunctionSequences/PointwiseConvergenceDemo';
+import { UniformConvergenceDemo } from '@/components/RealAnalysis/FunctionSequences/UniformConvergenceDemo';
 
 export default function FunctionSequencesPage() {
   return (
     <RealAnalysisPageLayout slug="function-sequences">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          When Limits and Operations Commute
-        </h2>
-        <p className="text-foreground/80">
-          A sequence of functions can converge one point at a time or all at once. The
-          difference decides whether continuity and integrals survive the limit.
-        </p>
-      </section>
+      <Opening title="Sequences of Functions">
+        Numbers can approach a number. Whole curves can approach a curve, too, but in more than one sense. In the weaker sense every point gets there in its own time. In the stronger one they all arrive together. The difference decides what survives in the limit.
+      </Opening>
 
-      {/* Demo 1: Pointwise Convergence */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Pointwise Convergence
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick a sequence, press Play to raise n, and move x. The N needed for a given
-          epsilon changes from point to point.
-        </p>
-        <PointwiseConvergenceDemo />
-        <DeepDive title="Pointwise Convergence" accentColor="emerald">
-          <p>
-            A sequence f<sub>n</sub> converges pointwise to f if for each fixed x, the sequence of numbers
-            f<sub>n</sub>(x) converges to f(x). The rate can vary dramatically across different points.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Pointwise convergence only requires convergence at each
-            individual point &mdash; the speed of convergence can vary wildly from point to point.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="A Land With an Edge at Infinity"
+        intro={<>The curves f<sub>1</sub>, f<sub>2</sub>, f<sub>3</sub>, … stand one behind the other, squeezed closer and closer so that n = ∞ fits in the picture. The violet line at that edge is the limit. Turn the land, and walk.</>}
+        demo={<ConvergenceLandscape />}
+        minHeight={900}
+      >
+        <Prose>Between two whole numbers the formula is used with a fractional n, to make the land smooth. The bright lines are the functions themselves.</Prose>
+      </Part>
 
-      {/* Demo 2: Uniform Convergence */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Uniform Convergence
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick a sequence, turn on the &epsilon;-band, and raise n. Uniform convergence
-          means the whole graph eventually fits inside the band.
-        </p>
-        <UniformConvergenceDemo />
-        <DeepDive title="Uniform Convergence" accentColor="emerald">
-          <p>
-            Uniform convergence requires a single N that works for all points simultaneously.
-            The entire graph of f<sub>n</sub> must eventually fit inside an &epsilon;-tube around the limit function.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Uniform convergence means sup|f<sub>n</sub>(x) - f(x)| &rarr; 0,
-            controlling the worst-case error across the entire domain simultaneously.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="Everyone in Their Own Time"
+        intro={<>Drag across the picture to choose an x. The bar below it shows how long that x has to wait before the curves stay within ε of the limit.</>}
+        demo={<PointwiseConvergenceDemo />}
+        minHeight={1050}
+      >
+        <Fact kind="Definition" name="pointwise convergence">
+          f<sub>n</sub> tends to f pointwise if for every x and every ε &gt; 0 there is an N such that |f<sub>n</sub>(x) − f(x)| &lt; ε for all n ≥ N. The N may depend on x.
+        </Fact>
+        <Prose>The waits in the picture are measured: a computer looks at many n up to one million and reports the last time the distance was too large. For x<sup>n</sup> you can work it out by hand. The wait is about log ε / log x, and it grows without bound as x comes near 1.</Prose>
+      </Part>
 
-      {/* Demo 3: Preserving Continuity */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Does the Limit Preserve Continuity?
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Raise n with the limit function showing. Compare x<sup>n</sup> on [0,1], whose
-          limit breaks apart, with sequences whose limits stay continuous.
-        </p>
-        <LimitPreservationDemo />
-        <DeepDive title="Does the Limit Preserve Continuity?" accentColor="emerald">
-          <p>
-            Uniform convergence preserves continuity: if each f<sub>n</sub> is continuous and f<sub>n</sub> &rarr; f uniformly,
-            then f is continuous. Pointwise convergence does NOT guarantee this.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The uniform limit of continuous functions is continuous,
-            but a pointwise limit of continuous functions can be discontinuous.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="The Whole Graph in a Tube"
+        intro={<>Now one n has to serve every x. Make the tube around the limit as thin as you like, and look for an n that puts the whole graph inside.</>}
+        demo={<UniformConvergenceDemo />}
+        minHeight={1100}
+      >
+        <Fact kind="Definition" name="uniform convergence">
+          f<sub>n</sub> tends to f uniformly if the largest distance sup |f<sub>n</sub>(x) − f(x)| over all x tends to 0.
+        </Fact>
+        <Proved kind="Theorem" name="uniform limit theorem" statement={<>If continuous functions f<sub>n</sub> tend to f uniformly, then f is continuous.</>}>
+          <p>Take a point a and any ε. Choose one n for which f<sub>n</sub> is within ε/3 of f everywhere. As f<sub>n</sub> is continuous, there is a δ such that f<sub>n</sub>(x) is within ε/3 of f<sub>n</sub>(a) whenever |x − a| &lt; δ.</p>
+          <p>Go from f(x) to f<sub>n</sub>(x), on to f<sub>n</sub>(a), and from there to f(a). That is three steps, each shorter than ε/3. So f(x) is within ε of f(a).</p>
+        </Proved>
+        <Drawer title="A test that needs no limit: Weierstrass’s M-test">
+          <p>Suppose the functions are added up, as in f<sub>1</sub>(x) + f<sub>2</sub>(x) + …, and each has a ceiling: |f<sub>k</sub>(x)| ≤ M<sub>k</sub> for every x. If the numbers M<sub>k</sub> have a finite sum, then the series of functions converges uniformly.</p>
+          <p>The reason: whatever x is, everything after term n adds up to at most M<sub>n+1</sub> + M<sub>n+2</sub> + …. This is the tail of a convergent series, so it tends to 0, and it does not mention x.</p>
+          <p>For instance sin(k<sup>2</sup>x)/k<sup>2</sup> has the ceiling 1/k<sup>2</sup>. So these waves add up to a continuous function.</p>
+        </Drawer>
+      </Part>
 
-      {/* Demo 4: Weierstrass M-Test */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          The Weierstrass M-Test
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick a series and add terms. Each term stays under its bound M<sub>n</sub>, and
-          because &Sigma; M<sub>n</sub> converges, the partial sums settle uniformly.
-        </p>
-        <WeierstrassMTestDemo />
-        <DeepDive title="The Weierstrass M-Test" accentColor="emerald">
-          <p>
-            A powerful tool for proving uniform convergence of series. If |a<sub>n</sub>(x)| &le; M<sub>n</sub> for all x
-            and &Sigma; M<sub>n</sub> converges, then &Sigma; a<sub>n</sub>(x) converges uniformly.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The M-test reduces uniform convergence of a function
-            series to convergence of a numeric series by bounding each term independently of x.
-          </p>
-        </DeepDive>
-      </section>
-
-      {/* Demo 5: Interchanging Limits and Integrals */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Interchanging Limits and Integrals
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick an example and raise n, comparing the integral of f<sub>n</sub> with the
-          integral of the limit. Sometimes they agree; sometimes they never do.
-        </p>
-        <InterchangeLimitsDemo />
-        <DeepDive title="Interchanging Limits and Integrals" accentColor="emerald">
-          <p>
-            When can we swap the order of limit and integral? Uniform convergence guarantees
-            lim &int;f<sub>n</sub> = &int; lim f<sub>n</sub>, but pointwise convergence can fail spectacularly.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Uniform convergence on a bounded interval lets you
-            pass the limit under the integral sign, but mere pointwise convergence does not.
-          </p>
-          <p>
-            <strong>Differentiation interchange</strong> &mdash; requires f<sub>n</sub>&apos; &rarr; g
-            uniformly and pointwise convergence at a single point to conclude (lim f<sub>n</sub>)&apos; = g
-          </p>
-        </DeepDive>
-      </section>
-
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-emerald-900/20 dark:to-teal-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>A uniform limit of continuous functions is continuous.</li>
-          <li>Uniform convergence lets the limit pass under the integral sign.</li>
-          <li>The M-test proves uniform convergence by bounding each term.</li>
-          <li>Swapping limits and derivatives needs the derivatives to converge uniformly.</li>
-        </ul>
-      </section>
+      <Closing
+        points={[
+          <>Pointwise convergence lets every x take its own time; uniform convergence sets one time for all.</>,
+          <>Continuous functions can have a broken limit, but not if they converge uniformly.</>,
+          <>To test for uniform convergence, follow the largest distance, not the distance at one point.</>,
+        ]}
+      >
+        <LessonLink slug="when-limits-swap">When Limits Swap</LessonLink> for what happens to integrals, <LessonLink slug="monsters">Monsters</LessonLink> for a uniform limit with corners everywhere, and <ModuleLink href="/fourier/convergence-and-gibbs">Convergence and Gibbs</ModuleLink> for waves that overshoot a jump.
+      </Closing>
     </RealAnalysisPageLayout>
   );
 }

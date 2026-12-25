@@ -1,0 +1,11 @@
+Suppose you could look at a road at a single spot, but look very carefully. You see its direction there, how it bends, how the bending changes, and so on for ever. Could you say where the road goes?
+
+For some functions, you can. From all the derivatives at one point, you can build a polynomial with more and more terms, called a Taylor polynomial. In the first picture, it is the green curve. Add terms, and it clings to the function further and further out. Until it doesn't. At a certain distance it tears itself away, and more terms only make it worse.
+
+Why does it stop just there? On the line itself, there is nothing to see. The function is as smooth as a gentle hill. But look at the second half of the picture, where the complex numbers lie around the line. There, above and below, are two white crosses. At those points the function blows up. The series works inside a circle, and the circle grows until it touches a cross. The line can't tell you about the wall. The plane can.
+
+And there are smoother tricksters. In the next picture, the green curve touches zero in the middle. Compare it with any power of x you like. Zoom in, and sooner or later the green one lies lower. It is flatter than every power. Each of its derivatives in the middle is zero. So whoever looks only there will predict that it stays zero for ever. And yet it rises.
+
+This may sound like a fault. It is in fact a gift. Because a curve can wake up so softly, you can glue two functions together. In the last picture, the curve follows one formula, and then it passes over to another. Search for the seam. Look at the slope, and at the slope of the slope. Every derivative runs through without a jump.
+
+A power series is tied to its past for ever. A smooth function is free to change its mind, and nobody will notice the moment when it does.

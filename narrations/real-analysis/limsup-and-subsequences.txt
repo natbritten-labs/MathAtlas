@@ -1,0 +1,11 @@
+Walk around a circle of radius one, and take steps of length one. After every step, write down your height. The first height is about zero point eight four, then zero point nine one, then zero point one four. This list never settles. It never repeats either.
+
+And yet something in it must settle. Put all the heights in a box, reaching from minus one to one, and cut the box in half. There are infinitely many heights, so at least one half has infinitely many of them. Keep that half, and cut again. And again. The box shrinks to nothing, but it is never short of terms. So pick one term from each box, always further along the list than the one before. The terms you have picked close in on a single value.
+
+This is the theorem of Bolzano and Weierstrass. Every bounded sequence, however wild, has a part that converges. In the first picture you decide which half to keep, and different decisions lead you to different limits.
+
+The second picture asks a calmer question. Forget the first hundred terms. How high can the rest still go, and how low? Imagine a curtain that hangs down to the highest value still to come, and another that rises to the lowest. When you forget more terms, the curtains can only close. They never open again. So each of them comes to rest somewhere. The upper resting place is called the limit superior, and the lower one the limit inferior. If they meet, the sequence converges. If they don't, you are looking at exactly how much it goes on swinging.
+
+And for the walk around the circle? The upper curtain rests at one, and the lower one at minus one. In between, something remarkable happens. Choose any height you like. Some of your steps will come within a hundredth of it, others within a millionth, and so on without end. The reason is that pi is not a fraction, so your footprints never fall on the same spot twice, and they end up everywhere.
+
+So this one sequence contains a path to every height between minus one and one. Drag the amber point, and see which steps lead there.

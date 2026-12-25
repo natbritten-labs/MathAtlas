@@ -294,44 +294,18 @@ export function RealAnalysisIcon({ className = '', size = 32 }: IconProps) {
       xmlns="http://www.w3.org/2000/svg"
       className={className}
     >
-      {/* Number line */}
-      <line x1="4" y1="20" x2="28" y2="20" stroke="currentColor" strokeWidth="1.5" opacity="0.4" />
+      {/* The band that ε allows around the value, and the stretch δ that answers it */}
+      <rect x="4" y="11" width="25" height="7" className="fill-violet-400" opacity="0.28" />
+      <rect x="12" y="4" width="8" height="23" className="fill-sky-400" opacity="0.24" />
+      <path d="M4 11H29M4 18H29" className="stroke-violet-500 dark:stroke-violet-400" strokeWidth="1" strokeDasharray="2 1.6" />
 
-      {/* Tick marks */}
-      <line x1="8" y1="18" x2="8" y2="22" stroke="currentColor" strokeWidth="1" opacity="0.3" />
-      <line x1="16" y1="17" x2="16" y2="23" stroke="currentColor" strokeWidth="1.5" opacity="0.5" />
-      <line x1="24" y1="18" x2="24" y2="22" stroke="currentColor" strokeWidth="1" opacity="0.3" />
+      {/* Axes */}
+      <path d="M4 4V27H29" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" opacity="0.45" />
 
-      {/* Epsilon band (vertical) */}
-      <rect x="12" y="8" width="8" height="10" className="fill-emerald-200 dark:fill-emerald-800" opacity="0.5" rx="1" />
-
-      {/* Delta band (horizontal on number line) */}
-      <rect x="12" y="19" width="8" height="2" className="fill-emerald-400" opacity="0.7" rx="0.5" />
-
-      {/* Limit point L */}
-      <circle cx="16" cy="12" r="2.5" className="fill-emerald-500" />
-
-      {/* Point a on x-axis */}
-      <circle cx="16" cy="20" r="2" className="fill-emerald-600" />
-
-      {/* Converging arrows */}
-      <path
-        d="M7,12 L11,12"
-        className="stroke-emerald-500"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        markerEnd="url(#arrowhead)"
-      />
-      <path
-        d="M25,12 L21,12"
-        className="stroke-emerald-500"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-
-      {/* Arrow heads pointing inward */}
-      <polygon points="11,10 11,14 13,12" className="fill-emerald-500" />
-      <polygon points="21,10 21,14 19,12" className="fill-emerald-500" />
+      {/* The curve stays inside the band above the stretch */}
+      <path d="M5 25C9 24 10 17.5 13 16C15.5 14.7 17 14.4 19 12.8C22 10.4 23 6 28 5" className="stroke-emerald-500" strokeWidth="2.2" strokeLinecap="round" />
+      <circle cx="16" cy="14.6" r="2.3" className="fill-amber-400" />
+      <path d="M12 27H20" className="stroke-sky-500" strokeWidth="2.6" strokeLinecap="round" />
     </svg>
   );
 }
