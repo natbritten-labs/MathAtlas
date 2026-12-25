@@ -1,10 +1,20 @@
 import { LensLabDemo } from '@/components/Relativity/Lensing/LensLabDemo';
 import { EclipseDemo } from '@/components/Relativity/Lensing/EclipseDemo';
 import { MicrolensingDemo } from '@/components/Relativity/Lensing/MicrolensingDemo';
+import { GpsDemo } from '@/components/Relativity/Tests/GpsDemo';
+import { HafeleKeatingDemo } from '@/components/Relativity/Tests/HafeleKeatingDemo';
+import { MuonDecayDemo } from '@/components/Relativity/Tests/MuonDecayDemo';
+import { ShapiroTimeDelay } from '@/components/Relativity/Tests/ShapiroTimeDelay';
+import { GyroscopeDemo } from '@/components/Relativity/Tests/GyroscopeDemo';
 import { testDemos } from '../quantum-mechanics/demoHarness';
 
 testDemos('Relativity demos: lenses, tests, waves and the universe', {
   LensLabDemo,
   EclipseDemo,
   MicrolensingDemo,
+  GpsDemo,
+  HafeleKeatingDemo,
+  MuonDecayDemo,
+  ShapiroTimeDelay,
+  GyroscopeDemo,
 });

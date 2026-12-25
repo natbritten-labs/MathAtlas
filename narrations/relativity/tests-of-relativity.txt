@@ -1,0 +1,9 @@
+How would you check a theory that says clocks disagree? You take some very good clocks, and you go places.
+
+Some of them are above you now. A GPS satellite is high up, where time runs faster, and it is moving quickly, which makes its clock run slower. The two effects pull against each other, and height wins, by about thirty-eight millionths of a second each day. That sounds like nothing. Light goes eleven kilometres in that time. So the clocks are built to run slow, on purpose, and once they are up there, they are right. In the first demo you do the building.
+
+In nineteen seventy-one, two scientists tried something simpler. They bought plane tickets for their atomic clocks. Fly west round the world, and the clock comes back older. Fly east, and it comes back younger. The reason is lovely. The clock at the airport is not standing still. It is riding round on the Earth, and the plane flying west is really going slower than it is.
+
+Then there are muons, the pink rain in the third demo. They are made high in the air and live for a couple of millionths of a second. Almost none should reach the ground, and yet they pour through you all day. We say their clocks run slow. They say the mountain is thin. The counters at the foot of it do not care who tells the story.
+
+The last two demos go further out. Bounce a radar signal off Venus when it is behind the Sun, and the echo comes back late, by a fifth of a thousandth of a second. And send a perfect gyroscope into orbit for a year. It turns out of true by the width of a coin seen from half a kilometre away. Most of that says space is curved. A tiny part, sideways, is the Earth itself, turning, and dragging spacetime round with it.

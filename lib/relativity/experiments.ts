@@ -67,3 +67,38 @@ export const absorption = (shift: number, depth = 0.3) => depth / (1 + (shift / 
 
 /** Gravity Probe B: C. W. F. Everitt et al., Phys. Rev. Lett. 106, 221101 (2011), milliarcseconds per year. */
 export const GRAVITY_PROBE_B = { height: 642e3, geodetic: { predicted: 6606.1, observed: 6601.8, error: 18.3 }, dragging: { predicted: 39.2, observed: 37.2, error: 7.2 } } as const;
+
+/** Orbit of Gravity Probe B, metres from the Earth's centre, and the Earth's angular momentum, kg m²/s. */
+export const GPB_RADIUS = 7.0274e6;
+const EARTH_ANGULAR_MOMENTUM = 5.86e33;
+/** Declination of its guide star, IM Pegasi: the drag turns the axis about the Earth's own axis. */
+const GUIDE_STAR = (16.84 * Math.PI) / 180;
+const MAS = Math.PI / (180 * 3600 * 1000);
+/**
+ * Turning of a gyroscope in a polar orbit, milliarcseconds per year. `space` is the share of curved space
+ * switched on (1 is Einstein) and `spin` the Earth's rotation compared with the real one.
+ */
+export function gyroYear(r: number, space = 1, spin = 1): { geodetic: number; dragging: number } {
+  const year = 365.25 * DAY;
+  const geodetic = ((0.5 + space) * GM_EARTH ** 1.5) / (C * C * r ** 2.5);
+  const dragging = (spin * 6.6743e-11 * EARTH_ANGULAR_MOMENTUM * Math.cos(GUIDE_STAR)) / (2 * C * C * r ** 3);
+  return { geodetic: (geodetic * year) / MAS, dragging: (dragging * year) / MAS };
+}
+
+/** Bodies a radar signal can be sent past the Sun to: distance (AU), period (days), and nearest approach of the line of sight (solar radii). */
+export const ECHOES = [
+  { id: 'venus', name: 'Venus', a: 0.723, days: 224.7, nearest: 1.3 },
+  { id: 'mars', name: 'Mars', a: 1.524, days: 687, nearest: 1.3 },
+  { id: 'cassini', name: 'Cassini', a: 7.43, days: 7390, nearest: 1.6 },
+] as const;
+/** Positions (AU) of the Earth and the target `t` days after they stand on opposite sides of the Sun, and how far from the Sun the signal passes. */
+export function echoGeometry(target: (typeof ECHOES)[number], t: number) {
+  const e = (2 * Math.PI * t) / 365.256;
+  const p = Math.PI + (2 * Math.PI * t) / target.days;
+  const earth = [Math.cos(e), Math.sin(e)] as const;
+  const body = [target.a * Math.cos(p), target.a * Math.sin(p)] as const;
+  const dx = body[0] - earth[0];
+  const dy = body[1] - earth[1];
+  const flat = Math.abs(earth[0] * dy - earth[1] * dx) / Math.hypot(dx, dy) / 0.00465047;
+  return { earth, body, pass: Math.hypot(flat, target.nearest) };
+}
