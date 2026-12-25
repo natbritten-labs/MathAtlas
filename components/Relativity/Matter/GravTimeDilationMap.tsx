@@ -1,10 +1,10 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
+import { ActionButton, DemoControls, DemoFrame, DemoStat } from '@/components/shared/DemoControls';
 import { withMath } from '@/components/shared/MathText';
 import { BUCHDAHL, excessRadius, funnelHeight, uniformStar } from '@/lib/relativity/stars';
-import { Callout, clamp, disc, drawClock, fmt, INK, Key, label, Legend, line, makePlot, Pair, Panel, PlayButtons, polyline, sci, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
+import { Callout, clamp, disc, drawClock, fmt, Grip, INK, KeepPoint, Key, label, LabeledSlider, Legend, line, makePlot, Pair, Panel, PlayButtons, polyline, sci, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
 
 const REACH = 2.6;
 const NEUTRON = 0.34;
@@ -15,7 +15,17 @@ export function GravTimeDilationMap() {
   const [t, setT] = useState(3.3);
   const [running, setRunning] = useRunning();
   useSimLoop((dt) => setT((v) => v + 0.35 * dt), running, box);
+  // Your own clock, in star radii from the middle.
+  const [mine, setMine] = useState<[number, number]>([0.33, -0.36]);
+  const place = Math.hypot(...mine);
   const gone = c >= BUCHDAHL;
+  const lost = gone && place <= Math.max(1, c);
+  const rate = (r: number) => uniformStar(Math.min(c, gone ? 0.97 : BUCHDAHL - 1e-6), r).rate;
+  const geo = (w: number, h: number) => ({ u: Math.min(w, h) / 2 / 2.15, cx: w / 2, cy: h / 2 });
+  const put = (x: number, y: number) => {
+    const k = Math.min(1, 1.95 / Math.max(1e-9, Math.hypot(x, y)));
+    setMine([x * k, y * k]);
+  };
   const middle = uniformStar(Math.min(c, BUCHDAHL - 1e-6), 0);
   const surface = Math.sqrt(1 - Math.min(c, 0.999));
   const shade = (rate: number) => {
@@ -27,13 +37,12 @@ export function GravTimeDilationMap() {
     <DemoFrame>
       <div ref={box}>
         <Pair>
-          <Panel title="A slice through the star, with clocks">
+          <Panel title="A slice through the star. Drag the white clock.">
             <Stage
               label="Clocks inside and around the star, slower towards the middle"
               height={(w) => clamp(w * 0.85, 290, 380)}
               draw={(ctx, w, h) => {
-                const u = Math.min(w, h) / 2 / 2.15;
-                const [cx, cy] = [w / 2, h / 2];
+                const { u, cx, cy } = geo(w, h);
                 if (!gone) {
                   const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, REACH * u);
                   for (let i = 0; i <= 40; i++) g.addColorStop(i / 40, shade(uniformStar(c, (i / 40) * REACH).rate));
@@ -52,8 +61,13 @@ export function GravTimeDilationMap() {
                 for (const [x, y] of [[0, 0], [0.6, 0], [-0.6, 0], [0, 0.6], [0, -0.6], [1.35, 0], [-1.35, 0], [0, 1.35], [0, -1.35], [1.4, 1.4], [-1.4, 1.4], [1.4, -1.4], [-1.4, -1.4]]) {
                   const r = Math.hypot(x, y);
                   if (gone && r < 1) continue;
-                  drawClock(ctx, cx + x * u, cy - y * u, clamp(0.17 * u, 10, 15), t * uniformStar(Math.min(c, 0.88), r).rate, r <= 1 ? INK.mass : INK.home);
+                  drawClock(ctx, cx + x * u, cy - y * u, clamp(0.17 * u, 10, 15), t * rate(r), r <= 1 ? INK.mass : INK.home);
                 }
+                if (!lost) drawClock(ctx, cx + mine[0] * u, cy - mine[1] * u, 17, t * rate(place), INK.event);
+              }}
+              overlay={(w, h) => {
+                const { u, cx, cy } = geo(w, h);
+                return <Grip x={cx + mine[0] * u} y={cy - mine[1] * u} colour={INK.event} size={40} clear name="Your clock" value={lost ? 'nothing can stay here' : `${fmt(place, 2)} star radii from the middle, rate ${fmt(rate(place), 3)}`} onMove={(x, y) => put((x - cx) / u, (cy - y) / u)} onNudge={(dx, dy) => put(mine[0] + 0.05 * dx, mine[1] + 0.05 * dy)} />;
               }}
             />
           </Panel>
@@ -83,12 +97,36 @@ export function GravTimeDilationMap() {
           </Panel>
         </Pair>
       </div>
+      <Pair>
+        <Stage
+          label="Rate of a clock against its distance from the middle"
+          height={() => 210}
+          draw={(ctx, w, h) => {
+            const p = makePlot(w, h, [0, 2], [0, 1], { left: 34, right: 14, top: 30, bottom: 40 });
+            label(ctx, 'rate of a clock, far away = 1', 8, 13, INK.dim, 'left', SMALL);
+            for (const v of [0, 0.5, 1]) {
+              line(ctx, p.left, p.y(v), p.left + p.width, p.y(v), v ? INK.grid : INK.axis);
+              label(ctx, String(v), p.left - 6, p.y(v), INK.dim, 'right', SMALL);
+            }
+            for (const v of [0, 1, 2]) label(ctx, String(v), clamp(p.x(v), 0, w - 12), p.y(0) + 12, INK.dim, 'center', SMALL);
+            label(ctx, 'distance from the middle, in star radii', p.left + p.width / 2, h - 9, INK.dim, 'center', SMALL);
+            const from = gone ? Math.max(1, c) : 0;
+            ctx.fillStyle = gone ? 'rgba(251,113,133,0.14)' : INK.massSoft;
+            ctx.fillRect(p.x(0), p.top, p.x(1) - p.x(0), p.height);
+            if (gone) label(ctx, 'no star can rest here', p.x(0.5), p.y(0.5), INK.data, 'center', SMALL);
+            polyline(ctx, Array.from({ length: 121 }, (_, i) => from + ((2 - from) * i) / 120).map((r) => [p.x(r), p.y(rate(r))]), INK.home, 2.6);
+            if (!lost) {
+              line(ctx, p.x(place), p.y(0), p.x(place), p.y(rate(place)), INK.event, 1, [3, 4]);
+              disc(ctx, p.x(place), p.y(rate(place)), 6, INK.event);
+            }
+          }}
+        />
       <Stage
         label="Pressure in the middle against how compact the star is"
         height={() => 210}
         draw={(ctx, w, h) => {
           const p = makePlot(w, h, [0, 1], [0, 5], { left: 34, right: 14, top: 30, bottom: 40 });
-          label(ctx, 'pressure in the middle, as a multiple of the density times c²', 8, 13, INK.dim, 'left', SMALL);
+          label(ctx, 'pressure in the middle, over density × c²', 8, 13, INK.dim, 'left', SMALL);
           for (const v of [0, 1, 2, 3, 4, 5]) {
             line(ctx, p.left, p.y(v), p.left + p.width, p.y(v), v ? INK.grid : INK.axis);
             label(ctx, String(v), p.left - 6, p.y(v), INK.dim, 'right', SMALL);
@@ -103,10 +141,12 @@ export function GravTimeDilationMap() {
           disc(ctx, p.x(c), gone ? p.top + 4 : p.y(Math.min(5, middle.pressure)), 6.5, gone ? INK.data : INK.mass);
         }}
       />
+      </Pair>
       <DemoControls>
         <Legend>
           <Key colour={INK.mass}>the star</Key>
           <Key colour={INK.home} dot>clocks outside</Key>
+          <Key colour={INK.event} dot>your clock</Key>
           <Key colour={INK.exact}>empty space around it</Key>
         </Legend>
         <LabeledSlider label="How compact: 2GM/Rc²" value={c} min={0} max={0.97} step={0.001} displayValue={fmt(c, 3)} onValueChange={setC} />
@@ -116,7 +156,8 @@ export function GravTimeDilationMap() {
           <ActionButton onClick={() => setC(NEUTRON)}>Neutron star</ActionButton>
           <ActionButton onClick={() => setC(0.88)}>Nearly at the limit</ActionButton>
         </div>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <DemoStat value={lost ? '—' : fmt(rate(place), 3)} label="rate of your clock" />
           <DemoStat value={gone ? 'no star' : fmt(middle.rate, 3)} label="rate of a clock in the middle" alarming={gone} />
           <DemoStat value={gone ? '—' : withMath(c < 0.001 ? `${sci(excessRadius(4.24e-6) * 696000)} km` : `+${fmt(100 * excessRadius(c), 1)}%`)} label={c < 0.001 ? 'extra radius of the Sun' : 'radius longer than circumference/2π'} />
         </div>
@@ -124,15 +165,16 @@ export function GravTimeDilationMap() {
           {gone ? (
             <>No pressure, however great, can hold this star up. It would have to be infinite in the middle already at 8/9, and pressure itself adds to gravity. The star must collapse, although it is still larger than its own black hole.</>
           ) : c < 0.02 ? (
-            <>For the Sun the number is 0.000004. Its space is flat to the eye, and yet the Sun’s radius is about half a kilometre longer than its circumference would tell you.</>
+            <>For the Sun 2GM/Rc² is 0.000004. At this end of the slider space is flat to the eye, and yet the Sun’s radius is about half a kilometre longer than its circumference would tell you.</>
           ) : c < 0.8 ? (
-            <>A clock on the surface runs at {fmt(surface, 2)} of the far-off rate, and one in the middle at {fmt(middle.rate, 2)}. The bowl shows the true distances in the slice. It is not a pit that things roll into.</>
+            <>A clock on the surface runs at {fmt(surface, 2)} of the far-off rate, and one in the middle at {fmt(middle.rate, 2)}. The bowl shows the true distances in the slice. It is not a pit that things roll into. {place < 1 ? 'Your clock is inside the star.' : 'Your clock is outside.'} It keeps losing time to the far-off ones, and most of all in the middle, where nothing pulls it either way.</>
           ) : (
             <>Clocks in the middle are down to {fmt(middle.rate, 3)}, and the pressure there is {fmt(middle.pressure, 1)} times the density times c². Go a little further.</>
           )}
         </Callout>
         <p className="text-xs leading-relaxed text-muted-foreground">An idealised star with the same density throughout, Karl Schwarzschild’s second solution of 1916. Real neutron stars are denser in the middle, and lie between about 0.2 and 0.5.</p>
       </DemoControls>
+      <KeepPoint name="clock" x={mine[0]} y={mine[1]} max={1.96} onRestore={(x, y) => setMine([x, y])} />
     </DemoFrame>
   );
 }

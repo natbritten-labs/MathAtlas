@@ -1,11 +1,11 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
+import { ActionButton, DemoControls, DemoFrame, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { ECHOES, echoGeometry } from '@/lib/relativity/experiments';
 import { C } from '@/lib/relativity/constants';
 import { shapiroDelay } from '@/lib/relativity/gravity';
-import { Callout, clamp, disc, fmt, INK, Key, label, Legend, line, makePlot, Pair, Panel, PlayButtons, polyline, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
+import { Callout, clamp, disc, fmt, Grip, INK, Key, label, LabeledSlider, Legend, line, makePlot, Pair, Panel, PlayButtons, polyline, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
 
 type Id = (typeof ECHOES)[number]['id'];
 const SPAN = 60;
@@ -26,9 +26,11 @@ export function ShapiroTimeDelay() {
     const g = echoGeometry(target, d);
     return ((1 + s) / 2) * shapiroDelay(1, target.a, g.pass) * 1e6;
   };
+  const plot = (w: number, h: number) => makePlot(w, h, [-SPAN, SPAN], [0, 320], { left: 42, right: 12, top: 28, bottom: 40 });
+  // Einstein's amount clicks into place.
+  const bend = (s: number) => setSpace(Math.abs(s - 1) < 0.03 ? 1 : clamp(s, 0, 1.5));
   const g = echoGeometry(target, day);
   const now = delay(day);
-  const hidden = g.pass < 1.05;
   const path = Math.hypot(g.body[0] - g.earth[0], g.body[1] - g.earth[1]);
   const trip = (2 * path * 499.005) / 60;
   const exact = Math.abs(space - 1) < 0.015;
@@ -79,6 +81,11 @@ export function ShapiroTimeDelay() {
                 const along = f < 0.5 ? 2 * f : 2 - 2 * f;
                 const i = Math.min(39, Math.floor(along * 40));
                 const u = along * 40 - i;
+                // The same signal without the Sun's gravity: a little ahead all the way.
+                const early = Math.min(1, f + 0.0006 * now);
+                const ghost = Math.min(39.999, (early < 0.5 ? 2 * early : 2 - 2 * early) * 40);
+                const [gi, gu] = [Math.floor(ghost), ghost % 1];
+                disc(ctx, ray[gi][0] + gu * (ray[gi + 1][0] - ray[gi][0]), ray[gi][1] + gu * (ray[gi + 1][1] - ray[gi][1]), 5, 'rgba(148,163,184,0.75)');
                 disc(ctx, ray[i][0] + u * (ray[i + 1][0] - ray[i][0]), ray[i][1] + u * (ray[i + 1][1] - ray[i][1]), 5, INK.light);
                 disc(ctx, w / 2, h / 2, 8, INK.mass);
                 disc(ctx, ...E, 6, INK.home);
@@ -88,12 +95,12 @@ export function ShapiroTimeDelay() {
               }}
             />
           </Panel>
-          <Panel title="How late the echo comes" tone={INK.light}>
-            <Stage<true>
-              label="Extra delay in microseconds against days from alignment. Drag to choose the day."
+          <Panel title="How late the echo comes. Drag the ring." tone={INK.light}>
+            <Stage
+              label="Extra delay in microseconds against days from alignment"
               height={(w) => clamp(w * 0.8, 280, 360)}
               draw={(ctx, w, h) => {
-                const p = makePlot(w, h, [-SPAN, SPAN], [0, 320], { left: 42, right: 12, top: 28, bottom: 40 });
+                const p = plot(w, h);
                 label(ctx, 'microseconds late', 8, 13, INK.dim, 'left', SMALL);
                 for (const v of [0, 100, 200, 300]) {
                   line(ctx, p.left, p.y(v), p.left + p.width, p.y(v), v ? INK.grid : INK.axis);
@@ -107,11 +114,27 @@ export function ShapiroTimeDelay() {
                 });
                 polyline(ctx, curve(1), INK.exact, 1.8, [5, 4]);
                 polyline(ctx, curve(space), INK.light, 2.6);
-                disc(ctx, p.x(day), p.y(now), 6.5, INK.event);
               }}
-              pointer={{
-                start: (x, _, w) => (setRunning(false), setDay(clamp(((x - 42) / (w - 54)) * 2 * SPAN - SPAN, -SPAN, SPAN)), true),
-                move: (x, _, __, w) => setDay(clamp(((x - 42) / (w - 54)) * 2 * SPAN - SPAN, -SPAN, SPAN)),
+              overlay={(w, h) => {
+                const p = plot(w, h);
+                return (
+                  <Grip
+                    x={p.x(day)}
+                    y={p.y(now)}
+                    colour={exact ? INK.exact : INK.light}
+                    size={18}
+                    name="Day and lateness of the echo"
+                    value={`day ${fmt(day, 1)}, ${fmt(now, 0)} microseconds late`}
+                    onMove={(x, y) => {
+                      const d = clamp(p.xInv(x), -SPAN, SPAN);
+                      const late = ((p.top + p.height - y) / p.height) * 320;
+                      setRunning(false);
+                      setDay(d);
+                      bend((2 * late) / delay(d, 1) - 1);
+                    }}
+                    onNudge={(a, b) => { setRunning(false); setDay(clamp(day + a, -SPAN, SPAN)); setSpace(clamp(space + 0.02 * b, 0, 1.5)); }}
+                  />
+                );
               }}
             />
           </Panel>
@@ -120,6 +143,7 @@ export function ShapiroTimeDelay() {
       <DemoControls>
         <Legend>
           <Key colour={INK.light}>signal, and your delay</Key>
+          <Key colour={INK.old} dot>the same signal if the Sun did not slow it, its lead greatly exaggerated</Key>
           <Key colour={INK.exact} dashed>Einstein, and what is measured</Key>
         </Legend>
         <OptionGroup aria-label="Target" value={id} onValueChange={setId} options={ECHOES.map((e) => ({ value: e.id, label: e.name }))} />
@@ -136,14 +160,14 @@ export function ShapiroTimeDelay() {
           <DemoStat value={`${fmt((now * C) / 1e9, 0)} km`} label="as if the way were longer by" />
         </div>
         <Callout>
-          {hidden ? <>The Sun is in the way.</> : exact ? (
+          {exact ? (
             id === 'cassini' ? (
               <>That fits. In June 2002 radio signals to and from the Cassini spacecraft passed 1.6 solar radii from the Sun’s centre, and gave a share of curved space of 1.00002, give or take 0.00002.</>
             ) : (
               <>That fits. Irwin Shapiro proposed this test in 1964. The first radar echoes from Mercury and Venus agreed to within about a fifth, and by 1971 to a twentieth.</>
             )
           ) : space < 0.05 ? (
-            <>With curved time alone, the signal is late, but only by half of what is measured. Turn up curved space until the two curves agree.</>
+            <>With curved time alone, the signal is late, but only by half of what is measured. Pull the ring up, adding curved space, until the two curves agree.</>
           ) : (
             <>Your echo is {space < 1 ? 'not late enough' : 'too late'}. {Math.abs(day) > 20 ? 'Move closer to the day they line up, where the difference shows best.' : `The measured delay today would be ${fmt(delay(day, 1), 0)} μs.`}</>
           )}

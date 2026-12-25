@@ -72,3 +72,24 @@ export function unpackPairs(base64: string, unit: number, count: number): [FourM
     return [onShell(m, v[k] * unit, v[k + 1] * unit, v[k + 2] * unit), onShell(m, v[k + 3] * unit, v[k + 4] * unit, v[k + 5] * unit)];
   });
 }
+
+/**
+ * What flies out of a collision with this much energy at its centre: every product with the same momentum there,
+ * evenly spread over a circle (so that nothing is left over), seen by someone for whom the centre moves at `drift` c
+ * along x. Velocities in units of c. Without energy to spare all of them move together.
+ */
+export function burst(available: number, masses: readonly number[], drift: number, turn = 0.5): { x: number; y: number }[] {
+  const energy = (p: number) => masses.reduce((sum, m) => sum + Math.hypot(m, p), 0);
+  let [lo, hi] = [0, available];
+  for (let i = 0; i < 60; i++) {
+    const mid = (lo + hi) / 2;
+    if (energy(mid) < available) lo = mid;
+    else hi = mid;
+  }
+  return masses.map((m, i) => {
+    const a = turn + (2 * Math.PI * i) / masses.length;
+    const v = lo / Math.hypot(m, lo);
+    const along = 1 + drift * v * Math.cos(a);
+    return { x: (v * Math.cos(a) + drift) / along, y: (v * Math.sin(a) * Math.sqrt(1 - drift * drift)) / along };
+  });
+}
