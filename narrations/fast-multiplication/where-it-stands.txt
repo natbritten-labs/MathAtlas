@@ -1,0 +1,9 @@
+Fifty-seven years after Strassen's seven products, the exponent of matrix multiplication may finally be settled at nine quarters. May, because both halves of that claim are from 2026 and neither has been refereed. This lesson gathers the whole record, with a source and a plain label for every step.
+
+The first demo is the record itself: the best proved upper bound on omega, year by year. Each dot is a new record, coloured by how well it is established. Green dots are refereed papers, the blue one is a PhD thesis, amber is a preprint, and violet means a Lean proof that has been re-checked but not yet refereed. Press any dot to read who found it, how, and where. At full scale the decades after 1990 look flat. Zoom in, and you see a staircase of tiny steps, from two point three seven five down to two point three seven one three. Zoom in on 2026, and the line falls off a cliff to nine quarters, with the claimed floor, in amber, arriving to meet it in November.
+
+The second demo ranks the records by how much each one lowered the bound. The biggest single drop is not Strassen's. It is Arnold Schönhage's in 1981, from approximate schemes and his tau theorem. Strassen's comes second, and the 2026 results, taken together, third. The thirty-five years of laser-method records in between add up to only a few thousandths.
+
+The last demo turns to small matrices. For two by two, seven products is settled. For three by three, the best scheme uses twenty-three products and the best lower bound is nineteen, and nobody knows which is closer to the truth. For four and five, the gaps are wider still.
+
+That is where things stand at the end of 2026: a famous question perhaps answered, and plenty still open.
