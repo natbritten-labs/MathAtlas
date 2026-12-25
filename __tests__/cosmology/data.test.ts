@@ -5,7 +5,7 @@ import { BURN, misfit, moments, preference, pretendSupernovae, shifted, startWal
 import { gaussians } from '@/lib/cosmology/nbody';
 import { GALAXIES } from '@/lib/cosmology/data/sparc';
 import { bestHalo, haloMass, haloSpeed2, misfitOf, speed, visibleMass } from '@/lib/cosmology/halo';
-import { absolute, absoluteError, fitLine, height, HUBBLE_1929, LEAVITT, lightYears, NEARBY } from '@/lib/cosmology/ladder';
+import { absolute, absoluteError, climb, ladderErrors, fitLine, height, HUBBLE_1929, LEAVITT, lightYears, NEARBY } from '@/lib/cosmology/ladder';
 import { countPairs, makeSurvey } from '@/lib/cosmology/survey';
 import { foldsNeeded, hill, predictions, roll } from '@/lib/cosmology/inflation';
 import { balanceRadius, makeCluster, observe, pairPath, startCollision, stepCluster, stepCollision, virialMass } from '@/lib/cosmology/gravity';
@@ -71,6 +71,13 @@ describe('galaxies', () => {
   });
 });
 describe('the ladder', () => {
+  it('spreads its answers as the rules for adding errors say, and keeps a shared mistake', () => {
+    const l = { anchor: 0.02, hosts: 10, mistake: 0 };
+    const h = climb(l, 70, 4000, 3).map((v) => 5 * Math.log10(v / 70));
+    expect(Math.hypot(...h) / Math.sqrt(h.length)).toBeCloseTo(Math.hypot(...ladderErrors(l)), 2);
+    const off = climb({ ...l, mistake: 0.1 }, 70, 4000, 3);
+    expect(off.reduce((s, v) => s + v, 0) / off.length).toBeCloseTo(70 * 10 ** 0.02, 0);
+  });
   it('puts the Small Magellanic Cloud where eclipsing stars put it', () => {
     const law = fitLine(LEAVITT.filter((s) => s[0] < 60).map(([p, w]) => [Math.log10(p), w]));
     expect(law.slope).toBeLessThan(-3);

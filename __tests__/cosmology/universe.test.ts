@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { classify, distances, flatUniverse, growth, hubbleGyr, OURS, redshiftAt, timeAt, timeline } from '@/lib/cosmology/universe';
 import { comoving, history } from '@/lib/relativity/cosmology';
+import { fateGrid, lifeOf, momentAt } from '@/lib/cosmology/build';
 import { grownToday, sigma8, transfer } from '@/lib/cosmology/structure';
 import { measurePower, seedBox, stepBox, transformMesh } from '@/lib/cosmology/nbody';
 import { matterTransfer } from '@/lib/cosmology/boltzmann';
@@ -101,5 +102,37 @@ describe('the particle-mesh simulation', () => {
     const b = seedBox(2, 128, 128, flatUniverse(1), () => 1e-4, 5, 0.9999);
     const p = measurePower(b).filter((q) => q.k > 8 && q.k < 20);
     expect(p.reduce((s, q) => s + q.power, 0) / p.length / 1e-4).toBeCloseTo(1, 0.5);
+  });
+});
+
+describe('building universes', () => {
+  it('gives ours its known age and horizons', () => {
+    const l = lifeOf({ matter: 0.315, dark: 0.685, radiation: 9.2e-5, w0: -1, wa: 0, h0: 67.4 });
+    expect(l.a[l.now]).toBe(1);
+    expect(l.seen[l.now]).toBeGreaterThan(45);
+    expect(l.seen[l.now]).toBeLessThan(47.5);
+    // The event horizon is about 16.6 billion light years away today.
+    expect(l.reach[l.now]).toBeGreaterThan(16);
+    expect(l.reach[l.now]).toBeLessThan(17.2);
+  });
+  it('knows which universes have horizons', () => {
+    const make = (matter: number, dark: number, w0 = -1) => lifeOf({ matter, dark, radiation: 9.2e-5, w0, wa: 0, h0: 67.4 });
+    expect(make(1, 0).reach[make(1, 0).now]).toBeNaN();
+    expect(make(0.2, 1.8).seen[0]).toBeNaN();
+    expect(make(2.4, 0).history.ending).toBe('crunch');
+    expect(make(0.3, 0.7, -1.7).history.ending).toBe('rip');
+    const m = make(1, 0);
+    expect(momentAt(m, 0)).toBe(m.now);
+    // Matter only: the visible radius is three times the age, or a little less with some light.
+    expect(Math.abs(m.seen[m.now] / m.history.age / (977.792 / 67.4) - 2.97)).toBeLessThan(0.06);
+  });
+  it('draws the map of fates with its known landmarks', () => {
+    const n = 50;
+    const g = fateGrid(n, n);
+    const at = (m: number, d: number) => g.fate[Math.floor(((d + 1) / 3.5) * n) * n + Math.floor((m / 2.5) * n)];
+    expect(at(0.3, 0.7)).toBe('forever');
+    expect(at(2, 0)).toBe('crunch');
+    expect(at(0.5, -0.5)).toBe('crunch');
+    expect(at(0.1, 2)).toBe('bounce');
   });
 });

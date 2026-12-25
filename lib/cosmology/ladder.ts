@@ -1,3 +1,5 @@
+import { gaussians } from './nbody';
+
 /**
  * The first rungs of the distance ladder.
  *
@@ -63,3 +65,31 @@ export const HUBBLE_1929: readonly (readonly [name: string, distance: number, sp
   ['Messier 64', 0.9, 150], ['Messier 83', 0.9, 500], ['Messier 77', 1, 920], ['Messier 63', 1.1, 450], ['NGC 7331', 1.1, 500], ['Messier 106', 1.4, 500], ['NGC 4151', 1.7, 960],
   ['Messier 85', 2, 500], ['Messier 49', 2, 850], ['Messier 87', 2, 800], ['Messier 60', 2, 1090],
 ];
+
+/**
+ * A pretend distance ladder with three rungs. Everything is in magnitudes, where 0.1 is about 5% in distance:
+ * the zero point rests on `anchor` (a share of the distance), each of `hosts` galaxies ties pulsating stars
+ * to one supernova, and a mistake shared by all the pulsating stars of the second rung never averages out.
+ */
+export interface Ladder {
+  anchor: number;
+  hosts: number;
+  mistake: number;
+}
+export const SCATTER = { cepheids: 0.07, supernova: 0.13, far: 300 } as const;
+/** Error of the Hubble constant in magnitudes: from the anchor, the hosts, and the far supernovae. */
+export const ladderErrors = (l: Ladder) => [(5 / Math.LN10) * l.anchor, Math.hypot(SCATTER.cepheids, SCATTER.supernova) / Math.sqrt(l.hosts), SCATTER.supernova / Math.sqrt(SCATTER.far)] as const;
+/** Climb the ladder `trials` times in a universe whose Hubble constant is `truth`, and return the answers. */
+export function climb(l: Ladder, truth: number, trials: number, seed: number): number[] {
+  const g = gaussians(seed);
+  return Array.from({ length: trials }, () => {
+    let m = l.mistake + (5 / Math.LN10) * l.anchor * g();
+    let s = 0;
+    for (let i = 0; i < l.hosts; i++) s += SCATTER.cepheids * g() + SCATTER.supernova * g();
+    m += s / l.hosts;
+    // The mean of the far supernovae, drawn at once.
+    m += (SCATTER.supernova / Math.sqrt(SCATTER.far)) * g();
+    // Stars believed fainter than they are put everything too near, and the expansion too fast.
+    return truth * 10 ** (m / 5);
+  });
+}
