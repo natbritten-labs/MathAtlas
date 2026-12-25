@@ -5,7 +5,8 @@ import { DemoStat } from '@/components/shared/DemoControls';
 import { useDemoField } from '@/components/shared/DemoShare';
 import { withMath } from '@/components/shared/MathText';
 import { numeric } from '@/lib/share/demo';
-import { whole } from '@/components/Goldbach/shared/Plot';
+import { Plot as PlainPlot, whole } from '@/components/Goldbach/shared/Plot';
+import { tickText } from '@/components/CollatzConjecture/shared/chart';
 import { readNumber } from '@/lib/schanuel/evaluate';
 import { NeedMoreDigits, Reals, TooLarge } from '@/lib/schanuel/ball';
 import { normalise, type Num, numText, value } from '@/lib/schanuel/tower';
@@ -13,13 +14,19 @@ import { normalise, type Num, numText, value } from '@/lib/schanuel/tower';
 const B0 = BigInt(0);
 
 export { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
-export { Board, Caption, Key, Panels, PixelSvg, Plot, type PlotScale, pathThrough, plural, useLoop, whole } from '@/components/Goldbach/shared/Plot';
+export { Board, Caption, Key, Panels, PixelSvg, type PlotScale, pathThrough, plural, useLoop, whole } from '@/components/Goldbach/shared/Plot';
 export { Ink } from '@/components/Codes/shared/Kit';
 export { withMath } from '@/components/shared/MathText';
 
 /** A figure whose value may be long: it wraps. */
 export function Stat({ className = '', ...rest }: React.ComponentProps<typeof DemoStat>) {
   return <DemoStat className={`min-w-0 [&>div:first-child]:whitespace-normal [&>div:first-child]:[overflow-wrap:anywhere] [&>div:first-child]:text-base ${className}`} {...rest} />;
+}
+
+const minus = (v: number) => tickText(v).replace('-', '−');
+/** The shared chart, with proper minus signs on its axes. */
+export function Plot(props: React.ComponentProps<typeof PlainPlot>) {
+  return <PlainPlot formatX={minus} formatY={minus} {...props} />;
 }
 
 export type Reading = { num: Num; source: string; error: null } | { num: null; source: string; error: string };

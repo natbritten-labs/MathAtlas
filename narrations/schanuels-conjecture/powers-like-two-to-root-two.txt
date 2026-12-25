@@ -1,0 +1,11 @@
+What kind of number is two to the power of the square root of two? In nineteen hundred, David Hilbert put this question on his famous list of problems. He expected it to be very hard. According to one story, he told an audience that nobody in the hall would live to see it solved. It took thirty-four years.
+
+The answer, found by Aleksandr Gelfond and by Theodor Schneider, is this. Raise an algebraic number, other than zero or one, to a power that is algebraic but not a fraction. The result is always transcendental.
+
+In the first demo you can choose the base and the exponent. A complex power has many values, because the logarithm of a number is only fixed up to full turns. The values spread out in a ring or a spiral. Try i to the power i. All its values are real numbers, which is a surprise in itself, and all of them are transcendental. Then try minus one to the power minus i. Its main value is e to the pi. So e to the pi is transcendental.
+
+The second demo looks at the same thing from another side. The blue dots are points whose coordinates are both fractions. A curve like y equals x squared runs through a great many of them. The curve of two to the x hits only the whole number powers. The curve of e to the x hits just one.
+
+The third demo shows the fact that makes the proof work. Add up four different exponentials with any coefficients you like. You can make the sum vanish at three places of your choice, but never at a fourth. In the proof, if the power were algebraic, you could build a sum with far too many zeros.
+
+The theorem has its limits. It needs both numbers to be algebraic. So it says nothing at all about pi to the power e.

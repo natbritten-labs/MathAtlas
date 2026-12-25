@@ -36,4 +36,11 @@ export const SCHANUEL_PAGES: LessonInfo[] = [
     description: 'Carry the proof from e to π by pretending that π is a root, build squares that fool the eye, and see two kinds of point share a circle without meeting',
     demoCount: 3,
   },
+  {
+    slug: 'powers-like-two-to-root-two',
+    title: 'Powers Like Two to the Root Two',
+    shortTitle: 'Strange Powers',
+    description: 'See every value of a power like i to the i, count the fractions that a curve passes through, and place the zeros of a sum of exponentials',
+    demoCount: 3,
+  },
 ];
