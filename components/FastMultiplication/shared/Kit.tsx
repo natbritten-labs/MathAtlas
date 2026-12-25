@@ -73,6 +73,9 @@ export function count(n: number): string {
   return `${(n / u).toFixed(n / u < 10 ? 2 : 1)} ${name}`;
 }
 
+/** Short counts for narrow stat boxes: 2,048, then 2.8M, 1.4T. */
+export const compact = (n: number): string => (n < 1e4 ? count(n) : new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 2 }).format(n));
+
 /** A bar of a given share, for comparing counts. */
 export function Bar({ share, colour, label, value }: { share: number; colour: string; label: React.ReactNode; value: React.ReactNode }) {
   return (

@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
-import { Axes, Board, Caption, Key, PixelSvg, count, linear, pathThrough, superscript } from '../shared/Kit';
+import { Axes, Board, Caption, Key, PixelSvg, compact, count, linear, pathThrough, superscript } from '../shared/Kit';
 import { INK } from '../shared/palette';
 
 const CURVES = [
@@ -12,7 +12,6 @@ const CURVES = [
   { id: 'landsberg', label: <span key="l">refereed, about 3n<sup>2</sup> for n &gt; 84 (Landsberg, 2014)</span>, colour: INK.c, f: (n: number) => (n > 84 ? 3 * n * n : NaN), dash: '' },
   { id: 'blaser', label: <span key="b">refereed, 5n<sup>2</sup>/2 − 3n (Bläser, 1999)</span>, colour: INK.b, f: (n: number) => 2.5 * n * n - 3 * n, dash: '' },
 ] as const;
-const short = (v: number) => (v < 1e4 ? count(v) : new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 2 }).format(v));
 const KNOWN: readonly [number, number][] = [[2, 7], [3, 23], [4, 47], [5, 93]];
 const first = (g: (n: number) => boolean) => {
   let n = 2;
@@ -55,9 +54,9 @@ export function FloorChart() {
       <DemoControls>
         <LabeledSlider label="n" value={power} min={3} max={60} onValueChange={setPower} displayValue={n.toLocaleString('en-US')} />
         <div className="grid grid-cols-3 gap-3">
-          <DemoStat value={short(Math.ceil(n ** 2.25 / 2))} label="claimed floor" tone="violet" />
-          <DemoStat value={short(n > 84 ? 3 * n * n : 2.5 * n * n - 3 * n)} label="refereed floor, about" />
-          <DemoStat value={short(n ** 3)} label="ordinary method" />
+          <DemoStat value={compact(Math.ceil(n ** 2.25 / 2))} label="claimed floor" tone="violet" />
+          <DemoStat value={compact(n > 84 ? 3 * n * n : 2.5 * n * n - 3 * n)} label="refereed floor, about" />
+          <DemoStat value={compact(n ** 3)} label="ordinary method" />
         </div>
         <DemoCallout>
           {n < OVER_BLASER
