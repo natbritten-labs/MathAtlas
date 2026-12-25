@@ -140,8 +140,11 @@ const REACTIONS: Reaction[] = [
 ];
 
 export interface NuclearHistory {
-  /** Seconds since the bang, temperature in 10⁹ K, and nuclei per baryon in the order of NUCLEI. */
-  steps: { t: number; T9: number; y: Float64Array }[];
+  /**
+   * Seconds since the bang, temperature in 10⁹ K, neutrino temperature over photon temperature, and
+   * nuclei per baryon in the order of NUCLEI.
+   */
+  steps: { t: number; T9: number; nu: number; y: Float64Array }[];
   /** Helium by mass, and nuclei per hydrogen nucleus once the unstable ones have decayed. */
   final: { helium: number; deuterium: number; helium3: number; lithium: number };
 }
@@ -249,7 +252,7 @@ export function cook(input: NuclearInputs): NuclearHistory {
   const ratio = Math.exp(-Q / T0);
   y[0] = ratio / (1 + ratio);
   y[1] = 1 / (1 + ratio);
-  const steps: NuclearHistory['steps'] = [{ t: c.t[0], T9: c.T9[0], y }];
+  const steps: NuclearHistory['steps'] = [{ t: c.t[0], T9: c.T9[0], nu: c.nu[0], y }];
   const gamma = 2 - Math.SQRT2;
   for (let i = 1; i <= N; i++) {
     const sub = c.T9[i] < 1.6 && c.T9[i] > 0.2 ? 4 : 1;
@@ -322,7 +325,7 @@ export function cook(input: NuclearInputs): NuclearHistory {
       const base = y.map((v, q) => v + (1 - g) * slope[q]);
       y = solve(base, g * h, s1);
     }
-    steps.push({ t: c.t[i], T9: c.T9[i], y });
+    steps.push({ t: c.t[i], T9: c.T9[i], nu: c.nu[i], y });
   }
   return { steps, final: { helium: y[5] > 0 ? 4 * y[5] + BEYOND_LOWEST_ORDER : 0, deuterium: y[2] / y[1], helium3: (y[4] + y[3]) / y[1], lithium: (y[6] + y[7]) / y[1] } };
 }
@@ -339,3 +342,14 @@ export const MEASURED = {
   deuterium: { value: 2.527e-5, error: 0.03e-5 },
   lithium: { value: 1.58e-10, error: 0.31e-10 },
 } as const;
+/** The race that leaves neutrons over: how often a nucleon changes kind, and how fast space grows, per second. */
+export function race(h: NuclearHistory, lifetime: number, every = 8): { t: number; weak: number; growth: number }[] {
+  const out: { t: number; weak: number; growth: number }[] = [];
+  for (let i = 1; i < h.steps.length - 1; i += every) {
+    const [a, s, b] = [h.steps[i - 1], h.steps[i], h.steps[i + 1]];
+    const T = s.T9 * K9;
+    const w = weakRates(T, T * s.nu, lifetime);
+    out.push({ t: s.t, weak: w.np + w.pn, growth: Math.log((a.T9 * a.nu) / (b.T9 * b.nu)) / (b.t - a.t) });
+  }
+  return out;
+}

@@ -1,5 +1,6 @@
 import { sky } from './boltzmann';
 import { skyMap } from './map';
+import { cook, STANDARD_NUCLEI } from './nuclei';
 import type { Recipe } from './recombination';
 import { ripple } from './ripple';
 
@@ -10,6 +11,8 @@ const TASKS = {
     const { tt, te, ee, thermal } = sky(recipe, top);
     return { tt, te, ee, last: thermal.last, map: map ? skyMap(tt, top, map.width, map.seed) : null };
   },
+  /** What the first minutes leave behind, for a list of baryon-to-photon ratios. */
+  nuclei: ({ etas, families }: { etas: readonly number[]; families: number }) => etas.map((eta10) => cook({ ...STANDARD_NUCLEI, eta10, families }).final),
   ripple: ({ recipe, width, frames }: { recipe: Recipe; width: number; frames: number }) => ripple(recipe, width, frames),
 };
 export type TaskName = keyof typeof TASKS;

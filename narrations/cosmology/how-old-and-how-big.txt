@@ -1,0 +1,9 @@
+Here's a puzzle. The universe is thirteen point eight billion years old, and nothing is faster than light. Yet we can see things that are now forty-six billion light years away. How?
+
+Because the road has been growing. A galaxy sent out its light when it was much closer. While the light was on its way, the space behind it kept stretching, and the galaxy was carried off.
+
+It works the other way too, and that's sadder. In the first demo you send a flash of light, drawn in yellow, to a galaxy you choose. Every upright line is a galaxy. The flash runs, and runs, but it gets less and less far, since space ahead of it grows faster and faster. There's a pink line it never crosses. More than nine tenths of what we can see lies beyond that line. We can look at those galaxies. We'll never be able to say hello.
+
+The second demo sorts out what the word distance means. There are four honest answers for one galaxy, and at high redshift they differ by enormous factors. The strangest is the cyan one, the distance judged by size. Drag the redshift up, and the galaxy in the second picture shrinks, as you'd expect. Then it starts to grow again. Its light left when everything was close together, so it looks as large as it did then. Large, red, and terribly faint.
+
+The third demo is about age. In the early nineteen nineties, many cosmologists thought that the universe was all matter. Then it would be under ten billion years old, younger than some of its own stars. Drag the ring towards less matter, and more dark energy, and see time open up. That's roughly what the real universe turned out to have done.
