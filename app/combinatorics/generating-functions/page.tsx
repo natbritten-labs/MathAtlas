@@ -1,116 +1,73 @@
-'use client';
-
+import React from 'react';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Formula } from '@/components/ProofTechniques/shared/Proof';
 import { CombinatoricsPageLayout } from '@/components/Combinatorics/CombinatoricsPageLayout';
-import { DeepDive } from '@/components/shared/DeepDive';
-import { PolynomialMultiplierDemo } from '@/components/Combinatorics/PolynomialMultiplierDemo';
-import { FibonacciGFDemo } from '@/components/Combinatorics/FibonacciGFDemo';
-import { CoinChangeDemo } from '@/components/Combinatorics/CoinChangeDemo';
+import { Closing, DemoSection, Drawer, LessonLink, Opening, Prose, Result } from '@/components/Combinatorics/shared/Lesson';
+import { SeriesMachine } from '@/components/Combinatorics/GeneratingFunctions/SeriesMachine';
+import { CoinChangeDemo } from '@/components/Combinatorics/GeneratingFunctions/CoinChangeDemo';
+import { DicePolynomials } from '@/components/Combinatorics/GeneratingFunctions/DicePolynomials';
 
 export default function GeneratingFunctionsPage() {
   return (
     <CombinatoricsPageLayout slug="generating-functions">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Generating Functions
-        </h2>
-        <p className="text-foreground/80">
-          Write a sequence as the coefficients of a power series and counting problems turn into algebra.
-        </p>
-      </section>
+      <Opening title="Generating Functions">
+        Take a list of answers, one for each size, and hang it on a line: 1 + 2z + 5z² + 14z³ + … Now the whole list is a single object. You can multiply it, solve for it and look for the points where it breaks, and all of that says something about counting.
+      </Opening>
 
-      {/* Demo 1: Polynomial Multiplier */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Polynomial Multiplication as Convolution
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Click a result coefficient to see which pairs of input coefficients multiply and add to make it.
-        </p>
-        <PolynomialMultiplierDemo />
-        <DeepDive title="Polynomial Multiplication as Convolution" accentColor="orange">
+      <DemoSection title="A Counting Machine" try="Pick a rule or write your own. Then drag z across the edge of the circle and watch the sum fall apart." demo={<SeriesMachine />} minHeight={1500}>
+        <Prose>
+          The rule says how an object is put together. “Or” becomes a sum of series, “and then” becomes a product, and a list of things becomes 1/(1 − F). So a sentence about shapes turns into an equation for a function, and there is nothing left to think up.
+        </Prose>
+        <Formula>
+          T = z / (1 − T), so T = (1 − √(1 − 4z)) / 2
+        </Formula>
+        <Prose>
+          That is the first rule, for trees. The square root has trouble at z = 1/4, where what stands under it is zero, and this one point decides that the number of trees grows like 4<sup>n</sup>. The machine compares 49 exact terms with every simple equation and
+          recurrence it can think of. What it finds fits all of them, which is strong evidence and not a proof.
+        </Prose>
+        <Drawer title="What Seq, Set and Cyc do to a series">
           <p>
-            A <strong>generating function</strong> encodes a sequence a&#x2080;, a&#x2081;,
-            a&#x2082;, ... as the coefficients of a formal power series: f(x) = a&#x2080; +
-            a&#x2081;x + a&#x2082;x&sup2; + ... This algebraic trick transforms counting
-            problems into polynomial (or series) arithmetic. Multiplication of generating
-            functions corresponds to convolution of sequences.
+            A list of A-objects is empty, or one A-object, or two, and so on: 1 + A + A² + A³ + … = 1/(1 − A). That only makes sense when no A-object has size 0, or there would be infinitely many lists of each size, and the machine says so if you try.
           </p>
           <p>
-            When you multiply two polynomials, each coefficient of the result is a sum of
-            products: c&#x2096; = &Sigma; a&#x1D62; &middot; b&#x2096;&#x208B;&#x1D62;.
-            This is exactly <strong>convolution</strong>. Click a result coefficient to see
-            which pairs of input coefficients contribute to it.
+            A set with repeats allowed needs more care, because the order must be forgotten. Its series is exp(A(z) + A(z²)/2 + A(z³)/3 + …), and a ring uses logarithms with Euler’s φ. Philippe Flajolet and Robert Sedgewick built a whole theory from this dictionary in
+            Analytic Combinatorics (2009).
           </p>
-          <p>
-            <strong>Key insight:</strong> Convolution is the algebraic engine behind
-            generating functions. Many counting problems reduce to multiplying generating
-            functions and reading off coefficients.
-          </p>
-        </DeepDive>
-      </section>
+        </Drawer>
+      </DemoSection>
 
-      {/* Demo 2: Fibonacci GF */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Fibonacci Numbers via Generating Functions
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Step through the derivation, from the Fibonacci recurrence to an exact formula with the golden ratio.
-        </p>
-        <FibonacciGFDemo />
-        <DeepDive title="Fibonacci Numbers via Generating Functions" accentColor="orange">
-          <p>
-            The Fibonacci recurrence f&#x2099; = f&#x2099;&#x208B;&#x2081; + f&#x2099;&#x208B;&#x2082;
-            translates into an algebraic equation for the generating function F(x). Solving it
-            and decomposing into partial fractions yields <strong>Binet&apos;s formula</strong>:
-            an exact closed form involving the golden ratio. Step through the derivation.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Generating functions turn recurrences into algebra.
-            The recurrence becomes multiplication by x and x&sup2;, which leads to a rational
-            function whose partial fraction expansion gives the closed form.
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="Small Change" try="Choose your coins, then drag along the bars to choose an amount." demo={<CoinChangeDemo />} minHeight={1080}>
+        <Prose>
+          In how many ways can you pay 60 when order does not matter? Any number of ones, times any number of fives, times any number of tens: each kind of coin gives a series 1 + z<sup>c</sup> + z<sup>2c</sup> + …, which is 1/(1 − z<sup>c</sup>), and the answer sits in
+          their product. Euler used this for partitions, and George Pólya for American coins: a dollar can be changed in 292 ways with 1, 5, 10, 25 and 50 cents.
+        </Prose>
+        <Prose>
+          Take away the 1 and some amounts cannot be paid at all. For two coins a and b without a common factor, the largest such amount is ab − a − b. For three or more there is no simple formula, and finding it for many coins is a hard computational problem.
+        </Prose>
+      </DemoSection>
 
-      {/* Demo 3: Coin Change */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          The Coin Change Problem
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Select your coin denominations and a target amount, and read off how many ways there are to make change.
-        </p>
-        <CoinChangeDemo />
-        <DeepDive title="The Coin Change Problem" accentColor="orange">
-          <p>
-            How many ways can you make change for a given amount using coins of specified
-            denominations? Each denomination contributes a factor 1/(1-x&#x1D48;) to the
-            generating function. The coefficient of x&#x207F; in the product gives the
-            number of ways to make n cents. Select your denominations and explore.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The factor 1/(1-x&#x1D48;) = 1 + x&#x1D48; +
-            x&sup2;&#x1D48; + ... encodes using 0, 1, 2, ... coins of denomination d.
-            Multiplying these factors for all denominations produces the generating function
-            whose coefficients count the combinations.
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="Strange Dice" try="Tap a factor to move it to the other die. Can you find a second pair of real dice?" demo={<DicePolynomials />} minHeight={1080}>
+        <Prose>
+          Write a die as z + z<sup>2</sup> + z<sup>3</sup> + z<sup>4</sup> + z<sup>5</sup> + z<sup>6</sup>. Throwing two dice multiplies two such polynomials, and the coefficients of the product are the famous 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1. Polynomials factor in only one way,
+          so any other pair of dice with the same sums must share out the same factors differently.
+        </Prose>
+        <Result kind="Fact" name="George Sicherman">
+          There is exactly one other way to number two six-sided dice with whole numbers from 1 up so that every sum is as likely as with ordinary dice.
+        </Result>
+        <Prose>Martin Gardner told the readers of Scientific American about it in 1978. Finding the pair by trial would be tedious. With the factors in your hand it takes a minute.</Prose>
+      </DemoSection>
 
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-orange-50 to-amber-50 dark:from-orange-900/20 dark:to-amber-900/20 rounded-lg p-6">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>Generating functions encode sequences as power series coefficients.</li>
-          <li>Polynomial multiplication corresponds to sequence convolution.</li>
-          <li>Recurrences translate to algebraic equations solvable in closed form.</li>
-          <li>Product-of-series generating functions naturally solve partition-type counting problems.</li>
-        </ul>
-      </section>
+      <Closing
+        points={[
+          'A generating function keeps a whole sequence as the coefficients of one function.',
+          '“Or” is addition, “and then” is multiplication, and “a list of” is 1/(1 − F).',
+          'The point nearest zero at which the function breaks down gives the growth rate of the numbers.',
+          'Factoring polynomials can settle a question about dice.',
+        ]}
+      >
+        <LessonLink slug="recurrences-and-growth">Recurrences and Growth</LessonLink> for the numbers behind the crosses, <LessonLink slug="counting-up-to-symmetry">Counting up to Symmetry</LessonLink> for polynomials that keep track of colours, and{' '}
+        <ModuleLink href="/complex-analysis">Complex Analysis</ModuleLink> for functions of z.
+      </Closing>
     </CombinatoricsPageLayout>
   );
 }
