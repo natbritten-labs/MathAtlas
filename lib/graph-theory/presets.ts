@@ -1,4 +1,4 @@
-import { makeGraph, type Graph, type Pt } from './graph';
+import { makeGraph, neighbours, type Graph, type Pt } from './graph';
 
 /** Famous graphs, each with a drawing. */
 export interface Drawn {
@@ -89,3 +89,19 @@ export function mycielski({ graph: { n, edges }, at }: Drawn): Drawn {
   };
 }
 export const grotzsch = () => mycielski(cycle(5));
+
+/** The pattern on a football: every corner of an icosahedron is cut off, which leaves twelve pentagons and twenty hexagons. */
+export const football = (): Graph => {
+  const adj = neighbours(icosahedron().graph);
+  const id = new Map(adj.flatMap((l, v) => l.map((w) => `${v},${w}`)).map((k, i) => [k, i]));
+  return makeGraph(60, adj.flatMap((l, v) => l.flatMap((w) => [
+    [id.get(`${v},${w}`)!, id.get(`${w},${v}`)!],
+    ...l.filter((u) => adj[w].includes(u)).map((u) => [id.get(`${v},${w}`)!, id.get(`${v},${u}`)!]),
+  ])));
+};
+
+/** The smallest two connected graphs whose Laplacians have the same eigenvalues: one contains a triangle and the other does not. */
+export const soundalikes = (): [Drawn, Drawn] => [
+  { graph: makeGraph(6, [[0, 1], [0, 2], [1, 3], [2, 3], [1, 4], [2, 4], [0, 5]]), at: [[0.35, 0], [-0.1, -0.8], [-0.1, 0.8], [-0.85, 0], [-0.3, 0], [0.9, 0]] },
+  { graph: makeGraph(6, [[0, 1], [0, 3], [2, 3], [0, 4], [2, 4], [0, 5], [1, 5]]), at: [[0, 0], [0.8, -0.65], [-0.9, 0], [-0.45, -0.7], [-0.45, 0.7], [0.8, 0.65]] },
+];

@@ -1,116 +1,86 @@
-import type { Metadata } from 'next';
-import { GraphTheoryPageLayout } from '@/components/GraphTheory/GraphTheoryPageLayout';
+import React from 'react';
+import { PageHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
-import { GraphMatricesExplorer } from '@/components/GraphTheory/GraphMatricesExplorer';
-import { EigenvalueProperties } from '@/components/GraphTheory/EigenvalueProperties';
-import { SpectralClustering } from '@/components/GraphTheory/SpectralClustering';
-
-export const metadata: Metadata = {
-  title: 'Spectral Graph Theory | Graph Theory',
-  description:
-    'Explore spectral graph theory through interactive demos: adjacency and Laplacian matrices, eigenvalues, algebraic connectivity, and spectral clustering.',
-};
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Theorem, TheoremProof } from '@/components/ProofTechniques/shared/Proof';
+import { GraphTheoryPageLayout } from '@/components/GraphTheory/GraphTheoryPageLayout';
+import { DemoSection, LessonLink, Prose } from '@/components/GraphTheory/shared/DemoSection';
+import { HearTheGraph } from '@/components/GraphTheory/Spectral/HearTheGraph';
+import { DrawnByVibrations } from '@/components/GraphTheory/Spectral/DrawnByVibrations';
+import { NetOfWires } from '@/components/GraphTheory/Spectral/NetOfWires';
 
 export default function SpectralPage() {
   return (
     <GraphTheoryPageLayout slug="spectral">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Spectral Graph Theory
-        </h2>
-        <p className="text-foreground/80">
-          Write a graph down as a matrix and its eigenvalues start to talk: they count the pieces,
-          measure how tightly the graph holds together, and show where to cut it.
+      <PageHeader title="The Spectrum of a Graph" theme="teal">
+        <p>
+          Put a ball at every vertex and a spring along every edge, and give it a push. The graph swings, and like a bell it has its own set of pure notes. Those notes are the <strong>spectrum</strong> of the graph. They tell how many pieces it has, how it would like to be drawn, and how well it conducts a current.
         </p>
-      </section>
+      </PageHeader>
 
-      {/* Demo 1: Graph Matrices Explorer */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Graph Matrices Explorer
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick a preset, click two vertices to toggle an edge, and switch between the A, D, and L
-          tabs. Watch each matrix change with the graph.
-        </p>
-        <GraphMatricesExplorer />
-        <DeepDive title="Graph Matrices Explorer" accentColor="teal">
+      <DemoSection title="Pluck a Graph" try="Listen to all the notes of the two soundalikes. Then pluck a vertex, or change an edge and hear the difference." demo={<HearTheGraph />} minHeight={950}>
+        <Prose>
+          Each ball is pulled towards its neighbours. How strongly is written in a table called the <strong>Laplacian</strong>: the number of neighbours of each vertex along the diagonal, and −1 wherever two vertices are joined. Its eigenvectors are the pure vibrations, and the pitch of each goes with the square root of its eigenvalue. A graph with n vertices has n of them, counting the silent ones.
+        </Prose>
+        <TheoremProof kind="Theorem" name="silent notes" statement="The number of eigenvalues 0 of the Laplacian is the number of pieces of the graph.">
           <p>
-            <strong>Spectral graph theory</strong> studies the relationship between graph structure
-            and the eigenvalues of associated matrices. By encoding a graph as a matrix, we can use
-            powerful tools from linear algebra to uncover hidden properties.
+            Let the ball at vertex v be at height x<sub>v</sub>. Multiplying the Laplacian L by x from both sides gives the sum of (x<sub>a</sub> − x<sub>b</sub>)<sup>2</sup> over all edges ab. If Lx = 0, that sum is 0, so the two ends of every edge are at the same height, and then every piece is at one height throughout. In the other direction, lifting a whole piece stretches no spring. So the solutions are exactly the choices of one height for each piece.
           </p>
+        </TheoremProof>
+        <Prose>
+          In 1966 Mark Kac asked whether one can hear the shape of a drum. For graphs the answer is no, and the two soundalikes show it. For drums it is no as well, as Carolyn Gordon, David Webb and Scott Wolpert showed in 1992. But whether such pairs are rare among large graphs is open.
+        </Prose>
+      </DemoSection>
+
+      <DemoSection title="A Graph Draws Itself" try="Let the vibrations place the jumbled dots, and turn the result with a finger. Then use faster vibrations." demo={<DrawnByVibrations />} minHeight={900}>
+        <Prose>
+          In a slow vibration, neighbours move almost together. That makes the slow ones good coordinates: they put joined vertices close to each other. Take three of them, read off three numbers for each vertex, and you have a drawing in space, made from the list of edges alone. Kenneth Hall proposed this in 1970.
+        </Prose>
+        <TheoremProof kind="Theorem" name="the slowest vibration" statement={<>Give each vertex of a connected graph a number so that the numbers sum to 0 and their squares sum to 1. Then the sum of (x<sub>a</sub> − x<sub>b</sub>)<sup>2</sup> over all edges is at least the second eigenvalue, and the second eigenvector reaches it.</>}>
           <p>
-            The adjacency, degree, and Laplacian matrices each capture different aspects of a graph.
-            Their eigenvalues reveal connectivity, expansion properties, and natural partitions that
-            are invisible from the combinatorial perspective alone.
+            Since L is symmetric, x is a mixture of eigenvectors of length 1 at right angles to each other, with weights c<sub>1</sub>, c<sub>2</sub>, … whose squares sum to 1. The first eigenvector is constant, and since the numbers sum to 0, c<sub>1</sub> = 0. The sum over the edges is then λ<sub>2</sub>c<sub>2</sub><sup>2</sup> + λ<sub>3</sub>c<sub>3</sub><sup>2</sup> + …, an average of eigenvalues that are all at least λ<sub>2</sub>.
           </p>
+        </TheoremProof>
+        <DeepDive title="One number for how well a graph holds together" accentColor="teal">
           <p>
-            Every graph has associated matrices that encode its structure. The adjacency matrix A
-            records which vertices are connected, the degree matrix D captures vertex degrees along
-            the diagonal, and the Laplacian L = D - A combines both to encode connectivity. All
-            three matrices are symmetric for undirected graphs, guaranteeing real eigenvalues
-            &mdash; a prerequisite for the spectral analysis that follows.
+            The second eigenvalue is 0 exactly when the graph is in pieces, and it is small when the graph nearly is. Miroslav Fiedler studied it in 1973 and called it the algebraic connectivity. Adding an edge never lowers it. How it is tied to bottlenecks, and to the time in which a random walk forgets its start, is the subject of <LessonLink slug="expanders-and-random-walks">Expanders and Random Walks</LessonLink>.
           </p>
         </DeepDive>
-      </section>
+      </DemoSection>
 
-      {/* Demo 2: Eigenvalue Properties */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Eigenvalue Properties
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Switch between the preset graphs and watch the Laplacian spectrum. Count the zero
-          eigenvalues on the disconnected graph, and compare lambda-2 across the connected ones.
-        </p>
-        <EigenvalueProperties />
-        <DeepDive title="Eigenvalue Properties" accentColor="teal">
+      <DemoSection title="A Net of Wires" try="Move the contacts and read the resistance. Then add a wire, and try to make the resistance go up." demo={<NetOfWires />} minHeight={900}>
+        <Prose>
+          Let every edge be a wire of one ohm, and send a current from one vertex to another. The voltages are the solution of an equation with the same Laplacian. The answer is always a fraction, and Gustav Kirchhoff knew in 1847 what it counts.
+        </Prose>
+        <Theorem name="Kirchhoff, 1847">
+          The resistance between the two ends of an edge is the share of all <LessonLink slug="trees">spanning trees</LessonLink> that contain this edge.
+        </Theorem>
+        <Prose>
+          So an edge with a resistance of 1 is in every spanning tree, and the graph falls apart without it. An edge with a small resistance has many ways round it. A graph with n vertices in one piece has n − 1 edges in every spanning tree, so the resistances along all its edges add up to n − 1, whatever the graph.
+        </Prose>
+        <DeepDive title="Resistance and wandering" accentColor="teal">
           <p>
-            The eigenvalues of the Laplacian matrix reveal graph structure. The number of zero
-            eigenvalues equals the number of connected components, and the second-smallest
-            eigenvalue lambda-2 (algebraic connectivity) tells us how well-connected the graph is. A
-            graph is connected if and only if lambda-2 &gt; 0. The larger lambda-2 is, the harder it
-            is to disconnect the graph by removing edges &mdash; this is why it is called the
-            algebraic connectivity.
+            Let a walker go from vertex to vertex, each time along a random edge. On average, the walk from one vertex to another and back takes exactly twice the number of edges times the resistance between the two. Ashok Chandra and four colleagues proved this in 1989. In the cube, with twelve edges, the resistance between opposite corners is 5/6, so the round trip takes 20 steps on average.
           </p>
         </DeepDive>
-      </section>
-
-      {/* Demo 3: Spectral Clustering */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Spectral Clustering
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick a preset and press Run Clustering. Vertices split by the sign of their Fiedler vector
-          entry: negative goes blue, positive goes red.
-        </p>
-        <SpectralClustering />
-        <DeepDive title="Spectral Clustering" accentColor="teal">
+        <DeepDive title="Throwing edges away" accentColor="teal">
           <p>
-            Spectral clustering uses the Fiedler vector (eigenvector of lambda-2) to partition
-            graphs. Vertices are assigned to clusters based on the sign of their Fiedler vector
-            component, naturally minimizing the number of edges cut. The Fiedler vector provides an
-            optimal relaxation of the NP-hard minimum bisection problem &mdash; spectral methods
-            turn a combinatorial optimization into a linear algebra computation.
+            A dense graph can be replaced by a sparse one that behaves almost the same, with the edges kept given more weight. Daniel Spielman and Nikhil Srivastava showed in 2008 that it is enough to keep edges by chance, each in proportion to its resistance. The edges with no way round are then nearly always kept. Ideas of this kind are behind today’s fastest methods for <LessonLink slug="flow">flows</LessonLink>.
           </p>
         </DeepDive>
-      </section>
+      </DemoSection>
 
-      {/* Summary */}
-      <section className="bg-gradient-to-r from-teal-50 to-cyan-50 dark:from-teal-900/20 dark:to-cyan-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>A, D, and L = D - A turn a graph into linear algebra.</li>
-          <li>The zero eigenvalues of L count the connected components.</li>
-          <li>lambda-2 measures how well connected the graph is.</li>
-          <li>The signs of the Fiedler vector split a graph into two clusters.</li>
+      <SummaryCard title="Key Takeaways" theme="teal">
+        <ul className="space-y-2 text-sm">
+          <li>The eigenvalues of the Laplacian are the notes of a graph of balls and springs.</li>
+          <li>The silent notes count the pieces, and the slowest vibrations draw the graph.</li>
+          <li>Two different graphs can have exactly the same notes.</li>
+          <li>The resistance of an edge is the share of spanning trees that use it.</li>
         </ul>
-      </section>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also: <LessonLink slug="when-are-two-graphs-the-same">When Are Two Graphs the Same?</LessonLink>, <ModuleLink href="/linear-algebra/symmetric-matrices">Symmetric Matrices</ModuleLink> in Linear Algebra, and <ModuleLink href="/random-matrix">Random Matrix Theory</ModuleLink>, on the spectra of tables filled by chance.
+        </p>
+      </SummaryCard>
     </GraphTheoryPageLayout>
   );
 }

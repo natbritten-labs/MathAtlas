@@ -1,4 +1,5 @@
-import { neighbours, type Graph } from './graph';
+import { components, neighbours, type Graph } from './graph';
+import { determinant, laplacian } from './trees';
 
 /** Eigenvalues in rising order with orthonormal eigenvectors of a symmetric matrix, by Jacobi's rotations. */
 export function eigen(M: readonly (readonly number[])[]): { values: number[]; vectors: number[][] } {
@@ -80,3 +81,25 @@ export function voltages(g: Graph, s: number, t: number): number[] | null {
 
 /** The resistance between two vertices (Kirchhoff): equal to the share of spanning trees that use the edge, when there is one. */
 export const resistance = (g: Graph, s: number, t: number) => voltages(g, s, t)?.[s] ?? Infinity;
+
+/**
+ * The same resistance as an exact fraction (Kirchhoff, 1847): forests of two trees that keep s and t apart,
+ * over spanning trees. Both are determinants of the Laplacian with rows and columns crossed out.
+ */
+export function exactResistance(g: Graph, s: number, t: number): [bigint, bigint] | null {
+  const zero = BigInt(0);
+  if (s === t) return [zero, BigInt(1)];
+  const { of } = components(g);
+  if (of[s] !== of[t]) return null;
+  // Other pieces carry no current, and would make every count zero.
+  const own = [...of.keys()].filter((v) => of[v] === of[s]);
+  const L = laplacian(g).map((r) => r.map((v) => BigInt(v)));
+  const without = (gone: number[]) => {
+    const keep = own.filter((v) => !gone.includes(v));
+    return determinant(keep.map((i) => keep.map((j) => L[i][j])));
+  };
+  const [top, bottom] = [without([s, t]), without([s])];
+  let [a, b] = [top, bottom];
+  while (b !== zero) [a, b] = [b, a % b];
+  return [top / a, bottom / a];
+}
