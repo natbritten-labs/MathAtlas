@@ -32,7 +32,7 @@ describe('the algebraic sky', () => {
   });
   it('writes polynomials', () => {
     expect(polyText([-1, 0, 3, -1])).toBe('−x^3 + 3x^2 − 1');
-    expect(trim([2n, 0n, -4n, 0n])).toEqual([-1n, 0n, 2n]);
+    expect(trim([BigInt(2), BigInt(0), -BigInt(4), BigInt(0)])).toEqual([-BigInt(1), BigInt(0), BigInt(2)]);
   });
 });
 
@@ -49,7 +49,7 @@ describe('deep dives', () => {
   it('lands on √2 + √3, and names its polynomial', () => {
     const s = starsNear((R) => R.complex(R.add(R.sqrt(R.int(2)), R.sqrt(R.int(3)))), 4, 25);
     const hit = s.find((t) => t.lands)!;
-    expect(hit.poly).toEqual([1n, 0n, -10n, 0n, 1n]);
+    expect(hit.poly).toEqual([BigInt(1), BigInt(0), -BigInt(10), BigInt(0), BigInt(1)]);
     expect(Math.hypot(hit.x, hit.y)).toBeLessThan(1e-6);
   });
   it('works off the real line', () => {

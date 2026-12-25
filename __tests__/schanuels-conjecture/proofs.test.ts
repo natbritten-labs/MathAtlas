@@ -9,7 +9,7 @@ describe('Hermite, step by step', () => {
   it('balances S·J against a whole number and a leftover inside its bound', () => {
     for (const a of [[-3, 1], [2, -5, 1], [-1, 4, 0, -2], [7, 0, 0, 0, -9], [1, 1, 1, 1, 1, 1]]) {
       const S = a.reduce((s, c, k) => s + c * Math.E ** k, 0);
-      for (const p of [2, 3, 5, 7, 13]) {
+      for (const p of [2, 3, 5, 7, 13, 41, 73]) {
         const r = squeeze(a, p);
         expect(Math.abs(r.leftover)).toBeLessThanOrEqual(r.bound);
         expect(Number(r.whole) / Number(r.factor) + r.leftover / Number(r.factor)).toBeCloseTo(S, 6);
@@ -22,7 +22,7 @@ describe('Hermite, step by step', () => {
     expect(PRIMES.every((p) => p === 2 || p % 2)).toBe(true);
   }, 20_000);
   it('knows q! times e', () => {
-    expect(factorialTimesE(4).whole).toBe(65n);
+    expect(factorialTimesE(4).whole).toBe(BigInt(65));
     for (let q = 1; q < 14; q++) {
       const { whole, leftover } = factorialTimesE(q);
       expect((Number(whole) + leftover) / Number(factorial(q))).toBeCloseTo(Math.E, 13);
@@ -31,8 +31,8 @@ describe('Hermite, step by step', () => {
     }
   });
   it('finds the classic fractions for e', () => {
-    const at = (n: number, x: bigint) => pade(n).reduceRight((s, c) => s * x + c, 0n);
-    expect([1, 2, 3, 4].map((n) => `${at(n, 1n)}/${at(n, -1n)}`)).toEqual(['3/1', '19/7', '193/71', '2721/1001']);
+    const at = (n: number, x: bigint) => pade(n).reduceRight((s, c) => s * x + c, BigInt(0));
+    expect([1, 2, 3, 4].map((n) => `${at(n, BigInt(1))}/${at(n, -BigInt(1))}`)).toEqual(['3/1', '19/7', '193/71', '2721/1001']);
     const e = padeErrors(3, 100);
     expect(10 ** e.pade).toBeCloseTo(Math.abs(193 / 71 - Math.E), 8);
     expect(e.pade).toBeLessThan(e.taylor);
@@ -41,8 +41,8 @@ describe('Hermite, step by step', () => {
 
 describe('algebraic numbers', () => {
   it('adds and multiplies roots exactly', () => {
-    expect(combinePolynomials([-2n, 0n, 1n], [-3n, 0n, 1n], '+')).toEqual([1n, 0n, -10n, 0n, 1n]);
-    expect(combinePolynomials([-2n, 0n, 1n], [-2n, 0n, 0n, 1n], '×')).toEqual([-32n, 0n, 0n, 0n, 0n, 0n, 1n]);
+    expect(combinePolynomials([-BigInt(2), BigInt(0), BigInt(1)], [-BigInt(3), BigInt(0), BigInt(1)], '+')).toEqual([BigInt(1), BigInt(0), -BigInt(10), BigInt(0), BigInt(1)]);
+    expect(combinePolynomials([-BigInt(2), BigInt(0), BigInt(1)], [-BigInt(2), BigInt(0), BigInt(0), BigInt(1)], '×')).toEqual([-BigInt(32), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(1)]);
   });
   it('lists different numbers, each a root of its polynomial', () => {
     const l = cantorList(40);

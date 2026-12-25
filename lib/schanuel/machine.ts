@@ -15,6 +15,26 @@ import { Reals } from './ball';
 import { kernel, lcmBig, R0, radd, rat, ratKey, rmul, rsub, type Rat } from './rational';
 import { add, exp, fromRat, isAlgebraic, isZero, make, monoKey, monoMul, monoPow, mul, numText, atomText, IPI, value, type Atom, type Mono, type Num } from './tower';
 
+const B0 = BigInt(0);
+const B1 = BigInt(1);
+const B2 = BigInt(2);
+const B3 = BigInt(3);
+const B4 = BigInt(4);
+const B5 = BigInt(5);
+const B7 = BigInt(7);
+const B11 = BigInt(11);
+const B13 = BigInt(13);
+const B17 = BigInt(17);
+const B19 = BigInt(19);
+const B23 = BigInt(23);
+const B29 = BigInt(29);
+const B31 = BigInt(31);
+const B37 = BigInt(37);
+const B1000003 = BigInt(1000003);
+const B1234567 = BigInt(1234567);
+const B998244353 = BigInt(998244353);
+const B1000000007 = BigInt(1000000007);
+
 export type Ground = 'classical' | 'schanuel';
 export interface Fact {
   atoms: readonly Atom[];
@@ -147,11 +167,11 @@ export function rationalRank(zs: readonly Num[], known: readonly Fact[] = []): R
   const relations = kernel(formalRows(zs).rows, n);
   const cuts: Cut[] = [];
   // A basis of the relations not yet ruled out, as combinations of the z's.
-  let space: bigint[][] = zs.map((_, i) => zs.map((_, j) => (i === j ? 1n : 0n)));
+  let space: bigint[][] = zs.map((_, i) => zs.map((_, j) => (i === j ? B1 : B0)));
   const cutBy = (rows: readonly Rat[][], text: string, ground: Ground): boolean => {
     const next = kernel(rows, space.length);
     if (next.length >= space.length) return false;
-    space = next.map((v) => zs.map((_, j) => v.reduce((s, k, i) => s + k * space[i][j], 0n)));
+    space = next.map((v) => zs.map((_, j) => v.reduce((s, k, i) => s + k * space[i][j], B0)));
     cuts.push({ text, ground, left: space.length });
     return true;
   };
@@ -210,38 +230,38 @@ const monosDiffer = (now: readonly Num[]) => now.some((z) => z.terms.some((t) =>
 
 /* ------------------------------------------------------------ how many can be free at most */
 
-const PRIME_START = 1_000_000_007n;
+const PRIME_START = B1000000007;
 const modPow = (b: bigint, e: bigint, p: bigint): bigint => {
-  let out = 1n;
+  let out = B1;
   b = ((b % p) + p) % p;
-  for (; e; e >>= 1n, b = (b * b) % p) if (e & 1n) out = (out * b) % p;
+  for (; e; e >>= B1, b = (b * b) % p) if (e & B1) out = (out * b) % p;
   return out;
 };
 const isPrime = (n: bigint): boolean => {
-  for (const q of [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n, 37n]) {
+  for (const q of [B2, B3, B5, B7, B11, B13, B17, B19, B23, B29, B31, B37]) {
     if (n === q) return true;
-    if (n % q === 0n) return false;
+    if (n % q === B0) return false;
   }
-  let [d, s] = [n - 1n, 0];
-  while (!(d & 1n)) [d, s] = [d >> 1n, s + 1];
-  return [2n, 3n, 5n, 7n, 11n, 13n].every((a) => {
+  let [d, s] = [n - B1, 0];
+  while (!(d & B1)) [d, s] = [d >> B1, s + 1];
+  return [B2, B3, B5, B7, B11, B13].every((a) => {
     let x = modPow(a, d, n);
-    if (x === 1n || x === n - 1n) return true;
-    for (let i = 1; i < s; i++) if ((x = (x * x) % n) === n - 1n) return true;
+    if (x === B1 || x === n - B1) return true;
+    for (let i = 1; i < s; i++) if ((x = (x * x) % n) === n - B1) return true;
     return false;
   });
 };
 function rootMod(a: bigint, p: bigint): bigint {
   // Tonelli and Shanks
-  let [q, s] = [p - 1n, 0];
-  while (!(q & 1n)) [q, s] = [q >> 1n, s + 1];
-  let z = 2n;
-  while (modPow(z, (p - 1n) / 2n, p) !== p - 1n) z++;
-  let [m, c, t, r] = [s, modPow(z, q, p), modPow(a, q, p), modPow(a, (q + 1n) / 2n, p)];
-  while (t !== 1n) {
+  let [q, s] = [p - B1, 0];
+  while (!(q & B1)) [q, s] = [q >> B1, s + 1];
+  let z = B2;
+  while (modPow(z, (p - B1) / B2, p) !== p - B1) z++;
+  let [m, c, t, r] = [s, modPow(z, q, p), modPow(a, q, p), modPow(a, (q + B1) / B2, p)];
+  while (t !== B1) {
     let i = 0;
-    for (let u = t; u !== 1n; u = (u * u) % p) i++;
-    const b = modPow(c, 1n << BigInt(m - i - 1), p);
+    for (let u = t; u !== B1; u = (u * u) % p) i++;
+    const b = modPow(c, B1 << BigInt(m - i - 1), p);
     [m, c, t, r] = [i, (b * b) % p, (t * b * b) % p, (r * b) % p];
   }
   return r;
@@ -255,27 +275,27 @@ export function freeAtMost(nums: readonly Num[]): number {
   const atoms = atomsIn(nums);
   if (!atoms.length) return 0;
   const roots = [...new Set(nums.flatMap((z) => z.terms.flatMap((t) => [...t.c.keys()].map((k) => k >> 1))))].flatMap((d) => primesOf(BigInt(d)).map(([q]) => q));
-  const square = (a: bigint, p: bigint) => modPow(a, (p - 1n) / 2n, p) === 1n;
+  const square = (a: bigint, p: bigint) => modPow(a, (p - B1) / B2, p) === B1;
   let p = PRIME_START;
-  while (!(p % 4n === 1n && isPrime(p) && roots.every((q) => square(q, p)))) p += 2n;
-  const inv = (a: bigint) => modPow(a, p - 2n, p);
-  const i = rootMod(p - 1n, p);
+  while (!(p % B4 === B1 && isPrime(p) && roots.every((q) => square(q, p)))) p += B2;
+  const inv = (a: bigint) => modPow(a, p - B2, p);
+  const i = rootMod(p - B1, p);
   const rootCache = new Map<number, bigint>();
   const root = (d: number) => {
-    if (!rootCache.has(d)) rootCache.set(d, primesOf(BigInt(d)).reduce((s, [q]) => (s * rootMod(q % p, p)) % p, 1n));
+    if (!rootCache.has(d)) rootCache.set(d, primesOf(BigInt(d)).reduce((s, [q]) => (s * rootMod(q % p, p)) % p, B1));
     return rootCache.get(d)!;
   };
   // Fractional powers: put each atom equal to t^N.
-  const N = nums.reduce((l, z) => z.terms.reduce((k, t) => t.m.reduce((j, [, q]) => lcmBig(j, q.d), k), l), 1n);
+  const N = nums.reduce((l, z) => z.terms.reduce((k, t) => t.m.reduce((j, [, q]) => lcmBig(j, q.d), k), l), B1);
   const once = (seed: bigint): number => {
-    const at = atoms.map((_, j) => modPow(seed + 7n * BigInt(j), 1_234_567n + BigInt(j), p));
+    const at = atoms.map((_, j) => modPow(seed + B7 * BigInt(j), B1234567 + BigInt(j), p));
     const rows = nums.map((z) => {
-      const row = atoms.map(() => 0n);
+      const row = atoms.map(() => B0);
       for (const { c, m } of z.terms) {
-        let v = 0n;
-        for (const [k, q] of c) v = (v + (((q.n % p) + p) % p) * inv(q.d % p) % p * root(k >> 1) % p * (k & 1 ? i : 1n)) % p;
+        let v = B0;
+        for (const [k, q] of c) v = (v + (((q.n % p) + p) % p) * inv(q.d % p) % p * root(k >> 1) % p * (k & 1 ? i : B1)) % p;
         const powers = m.map(([a, q]) => [atoms.findIndex((b) => b.id === a.id), (q.n * N) / q.d] as const);
-        for (const [j, e] of powers) v = (v * modPow(at[j], ((e % (p - 1n)) + p - 1n) % (p - 1n), p)) % p;
+        for (const [j, e] of powers) v = (v * modPow(at[j], ((e % (p - B1)) + p - B1) % (p - B1), p)) % p;
         for (const [j, e] of powers) row[j] = (row[j] + v * (((e % p) + p) % p) % p * inv(at[j])) % p;
       }
       return row;
@@ -294,7 +314,7 @@ export function freeAtMost(nums: readonly Num[]): number {
     }
     return rank;
   };
-  return Math.max(once(1_000_003n), once(998_244_353n));
+  return Math.max(once(B1000003), once(B998244353));
 }
 
 /* ------------------------------------------------------------ the whole machine */

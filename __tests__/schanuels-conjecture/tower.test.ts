@@ -38,7 +38,7 @@ describe('normal forms', () => {
     for (const s of ['log(log(2))', 'pi^e-e^pi', '(1+i)*exp(i)', 'log(pi+1)*log(-3)', 'sqrt(pi)*exp(1/3)', '(e+pi)^3/(2*pi)', 'exp(-pi*sqrt(163))', 'log(-e^5)', '(-8)^sqrt(2)', 'log(exp(20*i))', '(1-sqrt(5))/2*log(1+sqrt(2))', 'log(log(2))^2', 'exp(sqrt(2)*pi*i)*2^i']) {
       const [a, b] = [value(R, form(s)), ballOf(R, readNumber(s))];
       expect(R.cTouchesZero(R.csub(a, b)), s).toBe(true);
-      expect(a.re.r < 1n << 80n, s).toBe(true);
+      expect(a.re.r < BigInt(1) << BigInt(80), s).toBe(true);
     }
   });
   it('turns down what it cannot do exactly, with a reason', () => {

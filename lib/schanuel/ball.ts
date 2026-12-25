@@ -1,3 +1,14 @@
+const B0 = BigInt(0);
+const B1 = BigInt(1);
+const B2 = BigInt(2);
+const B3 = BigInt(3);
+const B4 = BigInt(4);
+const B5 = BigInt(5);
+const B10 = BigInt(10);
+const B16 = BigInt(16);
+const B60 = BigInt(60);
+const B239 = BigInt(239);
+
 /**
  * Ball arithmetic. A real number is held as a whole number m and a radius r, both in units of 2^-bits, and
  * every operation returns a ball that is certain to contain the exact answer. So when a ball does not touch
@@ -19,7 +30,7 @@ export class NeedMoreDigits extends Error {}
 /** The number is beyond what the page is willing to compute. */
 export class TooLarge extends Error {}
 
-const abs = (a: bigint) => (a < 0n ? -a : a);
+const abs = (a: bigint) => (a < B0 ? -a : a);
 const sizeInBits = (a: bigint): number => {
   a = abs(a);
   if (!a) return 0;
@@ -27,10 +38,10 @@ const sizeInBits = (a: bigint): number => {
   return 4 * (hex.length - 1) + (32 - Math.clz32(parseInt(hex[0], 16)));
 };
 function isqrt(n: bigint): bigint {
-  if (n < 2n) return n;
-  let x = 1n << BigInt((sizeInBits(n) + 1) >> 1);
+  if (n < B2) return n;
+  let x = B1 << BigInt((sizeInBits(n) + 1) >> 1);
   for (;;) {
-    const y = (x + n / x) >> 1n;
+    const y = (x + n / x) >> B1;
     if (y >= x) return x;
     x = y;
   }
@@ -49,34 +60,34 @@ const remember = (key: string, make: () => bigint): bigint => {
 };
 /** atan(1/q) or atanh(1/q), in units of 2^-w, off by less than `terms` units. */
 function atanInverse(q: bigint, w: number, hyperbolic: boolean): bigint {
-  let power = (1n << BigInt(w)) / q;
+  let power = (B1 << BigInt(w)) / q;
   let sum = power;
-  for (let k = 3n, sign = -1n; power; k += 2n, sign = -sign) {
+  for (let k = B3, sign = -B1; power; k += B2, sign = -sign) {
     power /= q * q;
-    sum += (hyperbolic ? 1n : sign) * (power / k);
+    sum += (hyperbolic ? B1 : sign) * (power / k);
   }
   return sum;
 }
 const GUARD = 40;
-const piAt = (w: number) => remember(`pi${w}`, () => (16n * atanInverse(5n, w + GUARD, false) - 4n * atanInverse(239n, w + GUARD, false)) >> BigInt(GUARD));
-const ln2At = (w: number) => remember(`ln2${w}`, () => (2n * atanInverse(3n, w + GUARD, true)) >> BigInt(GUARD));
+const piAt = (w: number) => remember(`pi${w}`, () => (B16 * atanInverse(B5, w + GUARD, false) - B4 * atanInverse(B239, w + GUARD, false)) >> BigInt(GUARD));
+const ln2At = (w: number) => remember(`ln2${w}`, () => (B2 * atanInverse(B3, w + GUARD, true)) >> BigInt(GUARD));
 
 export class Reals {
   readonly P: bigint;
   readonly one: bigint;
   constructor(readonly bits: number) {
     this.P = BigInt(bits);
-    this.one = 1n << this.P;
+    this.one = B1 << this.P;
   }
 
   static forDigits(digits: number): Reals {
     return new Reals(Math.ceil(digits * 3.3219281) + 24);
   }
 
-  int = (n: bigint | number): Ball => ({ m: BigInt(n) << this.P, r: 0n });
+  int = (n: bigint | number): Ball => ({ m: BigInt(n) << this.P, r: B0 });
   ratio(n: bigint, d: bigint): Ball {
     const top = n << this.P;
-    return { m: top / d, r: top % d ? 1n : 0n };
+    return { m: top / d, r: top % d ? B1 : B0 };
   }
   /** Exactly the double. */
   double(x: number): Ball {
@@ -85,34 +96,34 @@ export class Reals {
     while (!Number.isInteger(m)) [m, e] = [m * 2, e + 1];
     const s = this.bits - e;
     const b = BigInt(m);
-    return s >= 0 ? { m: b << BigInt(s), r: 0n } : { m: b >> BigInt(-s), r: 1n };
+    return s >= 0 ? { m: b << BigInt(s), r: B0 } : { m: b >> BigInt(-s), r: B1 };
   }
-  pi = (): Ball => ({ m: piAt(this.bits), r: 2n });
+  pi = (): Ball => ({ m: piAt(this.bits), r: B2 });
 
   neg = (a: Ball): Ball => ({ m: -a.m, r: a.r });
   add = (a: Ball, b: Ball): Ball => ({ m: a.m + b.m, r: a.r + b.r });
   sub = (a: Ball, b: Ball): Ball => ({ m: a.m - b.m, r: a.r + b.r });
   mul(a: Ball, b: Ball): Ball {
     const r = abs(a.m) * b.r + abs(b.m) * a.r + a.r * b.r;
-    return { m: (a.m * b.m) >> this.P, r: (r >> this.P) + (r ? 2n : 1n) };
+    return { m: (a.m * b.m) >> this.P, r: (r >> this.P) + (r ? B2 : B1) };
   }
   scale = (a: Ball, k: bigint): Ball => ({ m: a.m * k, r: a.r * abs(k) });
   div(a: Ball, b: Ball): Ball {
     const low = abs(b.m) - b.r;
-    if (low <= 0n) throw new NeedMoreDigits('Dividing by something that may be zero');
+    if (low <= B0) throw new NeedMoreDigits('Dividing by something that may be zero');
     const m = (a.m << this.P) / b.m;
     const r = ((a.r * abs(b.m) + abs(a.m) * b.r) << this.P) / (abs(b.m) * low);
-    return { m, r: r + 2n };
+    return { m, r: r + B2 };
   }
   sqrt(a: Ball): Ball {
-    if (a.m + a.r < 0n) throw new Error('Square root of a negative number');
-    if (a.m - a.r <= 0n) {
-      if (a.m === 0n && a.r === 0n) return { m: 0n, r: 0n };
-      const top = isqrt((a.m + a.r) << this.P) + 1n;
-      return { m: top >> 1n, r: (top >> 1n) + 1n };
+    if (a.m + a.r < B0) throw new Error('Square root of a negative number');
+    if (a.m - a.r <= B0) {
+      if (a.m === B0 && a.r === B0) return { m: B0, r: B0 };
+      const top = isqrt((a.m + a.r) << this.P) + B1;
+      return { m: top >> B1, r: (top >> B1) + B1 };
     }
     const m = isqrt(a.m << this.P);
-    return { m, r: a.r ? (a.r << this.P) / isqrt((a.m - a.r) << this.P) + 2n : 1n };
+    return { m, r: a.r ? (a.r << this.P) / isqrt((a.m - a.r) << this.P) + B2 : B1 };
   }
 
   sign(a: Ball): -1 | 0 | 1 {
@@ -132,30 +143,30 @@ export class Reals {
   exp(a: Ball): Ball {
     if (a.m > BigInt(LARGEST_EXPONENT) << this.P) throw new TooLarge('That exponential is too large for this page');
     if (a.r > this.one) throw new NeedMoreDigits('Not enough digits');
-    if (a.m < -(BigInt(this.bits + 8) << this.P)) return { m: 0n, r: 2n };
+    if (a.m < -(BigInt(this.bits + 8) << this.P)) return { m: B0, r: B2 };
     // e^m = 2^k e^t with t between 0 and ln 2, worked out with enough extra bits to survive the shift by k.
     const up = Math.max(0, Math.ceil((Number(a.m >> this.P) + 1) * 1.4427));
     const w = this.bits + GUARD + up;
     const x = a.m << BigInt(w - this.bits);
     const ln2 = ln2At(w);
     let k = x / ln2;
-    if (x < 0n) k -= 1n;
+    if (x < B0) k -= B1;
     const halvings = 8;
     const t = (x - k * ln2) >> BigInt(halvings);
-    let term = 1n << BigInt(w);
+    let term = B1 << BigInt(w);
     let sum = term;
-    for (let j = 1n; term; j++) {
+    for (let j = B1; term; j++) {
       term = ((term * t) >> BigInt(w)) / j;
       sum += term;
     }
     for (let j = 0; j < halvings; j++) sum = (sum * sum) >> BigInt(w);
     const shift = BigInt(w - this.bits) - k;
-    const m = shift >= 0n ? sum >> shift : sum << -shift;
+    const m = shift >= B0 ? sum >> shift : sum << -shift;
     // e^(m±r) differs from e^m by less than 2r e^m when r ≤ 1.
-    return { m, r: ((2n * a.r * (m + 1n)) >> this.P) + (a.r ? 3n : 2n) };
+    return { m, r: ((B2 * a.r * (m + B1)) >> this.P) + (a.r ? B3 : B2) };
   }
   log(a: Ball): Ball {
-    if (a.m + a.r <= 0n) throw new Error('Logarithm of a number that is not positive');
+    if (a.m + a.r <= B0) throw new Error('Logarithm of a number that is not positive');
     if (a.m <= a.r) throw new NeedMoreDigits('Logarithm of something that may be zero');
     const w = this.bits + GUARD;
     const W = BigInt(w);
@@ -164,53 +175,53 @@ export class Reals {
     let f = size > w ? a.m >> BigInt(size - w) : a.m << BigInt(w - size);
     const roots = 10;
     for (let j = 0; j < roots; j++) f = isqrt(f << W);
-    const one = 1n << W;
+    const one = B1 << W;
     const z = ((f - one) << W) / (f + one);
     const z2 = (z * z) >> W;
     let power = z;
     let sum = z;
-    for (let j = 3n; power; j += 2n) {
+    for (let j = B3; power; j += B2) {
       power = (power * z2) >> W;
       sum += power / j;
-      if (power === -1n) break;
+      if (power === -B1) break;
     }
     const v = (sum << BigInt(roots + 1)) + BigInt(size - this.bits) * ln2At(w);
-    return { m: v >> BigInt(GUARD), r: a.r ? (a.r << this.P) / (a.m - a.r) + 3n : 2n };
+    return { m: v >> BigInt(GUARD), r: a.r ? (a.r << this.P) / (a.m - a.r) + B3 : B2 };
   }
   /** cos and sin together. */
   cosSin(a: Ball): [Ball, Ball] {
-    if (abs(a.m) > 1n << (this.P + 60n)) throw new TooLarge('That angle is too large for this page');
+    if (abs(a.m) > B1 << (this.P + B60)) throw new TooLarge('That angle is too large for this page');
     const extra = Math.max(0, sizeInBits(a.m) - this.bits);
     const w = this.bits + GUARD + extra;
     const W = BigInt(w);
-    const two = 2n * piAt(w);
+    const two = B2 * piAt(w);
     let t = a.m << BigInt(w - this.bits);
     t -= (t / two) * two;
     const halvings = 8;
     t >>= BigInt(halvings);
-    let c = 1n << W;
+    let c = B1 << W;
     let s = t;
     let term = t;
-    for (let j = 2n; term && term !== -1n; j++) {
+    for (let j = B2; term && term !== -B1; j++) {
       term = ((term * t) >> W) / j;
-      const sign = (j / 2n) % 2n ? -1n : 1n;
-      if (j % 2n) s += sign * term;
+      const sign = (j / B2) % B2 ? -B1 : B1;
+      if (j % B2) s += sign * term;
       else c += sign * term;
     }
-    for (let j = 0; j < halvings; j++) [c, s] = [(c * c - s * s) >> W, (2n * c * s) >> W];
+    for (let j = 0; j < halvings; j++) [c, s] = [(c * c - s * s) >> W, (B2 * c * s) >> W];
     const down = BigInt(w - this.bits);
-    const r = a.r + 2n;
+    const r = a.r + B2;
     return [{ m: c >> down, r }, { m: s >> down, r }];
   }
   /** The angle of (x, y) between −π and π. */
   angle(x: Ball, y: Ball): Ball {
-    if (y.m === 0n && y.r === 0n) {
+    if (y.m === B0 && y.r === B0) {
       const s = this.sign(x);
       if (!s) throw new NeedMoreDigits('The angle of something that may be zero');
-      return s > 0 ? { m: 0n, r: 0n } : this.pi();
+      return s > 0 ? { m: B0, r: B0 } : this.pi();
     }
     const [sx, sy] = [this.sign(x), this.sign(y)];
-    const half = { m: this.pi().m >> 1n, r: 2n };
+    const half = { m: this.pi().m >> B1, r: B2 };
     // Turn so that the ratio is at most about 1.
     if (abs(y.m) > abs(x.m)) {
       if (!sy) throw new NeedMoreDigits('The angle of something that may be zero');
@@ -232,21 +243,21 @@ export class Reals {
     let power = t;
     let sum = t;
     const terms = BigInt(Math.ceil(this.bits / 10) + 3);
-    for (let k = 1n; k <= terms; k++) {
+    for (let k = B1; k <= terms; k++) {
       power = this.neg(this.mul(power, t2));
-      const d = 2n * k + 1n;
-      sum = this.add(sum, { m: power.m / d, r: power.r / d + 1n });
+      const d = B2 * k + B1;
+      sum = this.add(sum, { m: power.m / d, r: power.r / d + B1 });
     }
-    return this.scale({ m: sum.m, r: sum.r + 1n }, 1n << BigInt(halvings));
+    return this.scale({ m: sum.m, r: sum.r + B1 }, B1 << BigInt(halvings));
   }
 
   /* ------------------------------------------------------------ complex */
 
-  complex = (re: Ball, im: Ball = { m: 0n, r: 0n }): CBall => ({ re, im });
+  complex = (re: Ball, im: Ball = { m: B0, r: B0 }): CBall => ({ re, im });
   cadd = (a: CBall, b: CBall): CBall => ({ re: this.add(a.re, b.re), im: this.add(a.im, b.im) });
   csub = (a: CBall, b: CBall): CBall => ({ re: this.sub(a.re, b.re), im: this.sub(a.im, b.im) });
   cmul(a: CBall, b: CBall): CBall {
-    if (exactZero(a.im) && exactZero(b.im)) return { re: this.mul(a.re, b.re), im: { m: 0n, r: 0n } };
+    if (exactZero(a.im) && exactZero(b.im)) return { re: this.mul(a.re, b.re), im: { m: B0, r: B0 } };
     return { re: this.sub(this.mul(a.re, b.re), this.mul(a.im, b.im)), im: this.add(this.mul(a.re, b.im), this.mul(a.im, b.re)) };
   }
   cdiv(a: CBall, b: CBall): CBall {
@@ -264,7 +275,7 @@ export class Reals {
   clog(a: CBall): CBall {
     if (exactZero(a.im) && this.sign(a.re) > 0) return { re: this.log(a.re), im: a.im };
     const size = this.log(this.add(this.mul(a.re, a.re), this.mul(a.im, a.im)));
-    return { re: { m: size.m >> 1n, r: (size.r >> 1n) + 1n }, im: this.angle(a.re, a.im) };
+    return { re: { m: size.m >> B1, r: (size.r >> B1) + B1 }, im: this.angle(a.re, a.im) };
   }
   cTouchesZero = (a: CBall): boolean => this.touchesZero(a.re) && this.touchesZero(a.im);
 
@@ -272,14 +283,14 @@ export class Reals {
   text(a: Ball, digits: number): string {
     const known = a.r ? Math.max(0, Math.floor((this.bits - sizeInBits(a.r)) * 0.30103) - 1) : digits;
     const n = Math.max(0, Math.min(digits, known));
-    const ten = 10n ** BigInt(n);
+    const ten = B10 ** BigInt(n);
     let v = ((abs(a.m) + a.r) * ten) >> this.P;
     const whole = v / ten;
     v %= ten;
-    return `${a.m < 0n && (whole || v) ? '−' : ''}${whole}${n ? `.${v.toString().padStart(n, '0')}` : ''}`;
+    return `${a.m < B0 && (whole || v) ? '−' : ''}${whole}${n ? `.${v.toString().padStart(n, '0')}` : ''}`;
   }
 }
 
-const exactZero = (a: Ball): boolean => a.m === 0n && a.r === 0n;
+const exactZero = (a: Ball): boolean => a.m === B0 && a.r === B0;
 
 export { sizeInBits };

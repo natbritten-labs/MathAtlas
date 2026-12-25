@@ -8,6 +8,11 @@ import { type Ball, type CBall, NeedMoreDigits, Reals } from './ball';
 import { huntRelation } from './lattice';
 import { absBig, gcdBig } from './rational';
 
+const B0 = BigInt(0);
+const B1 = BigInt(1);
+const B12 = BigInt(12);
+const B60 = BigInt(60);
+
 export interface Stars {
   /** x, y pairs. */
   at: Float32Array;
@@ -145,18 +150,18 @@ export function polyText(c: readonly (bigint | number)[], x = 'x'): string {
     if (!v) continue;
     const size = absBig(v);
     const power = k === 0 ? '' : k === 1 ? x : `${x}^${k}`;
-    parts.push(`${v < 0n ? (parts.length ? ' − ' : '−') : parts.length ? ' + ' : ''}${size === 1n && k ? '' : size}${power}`);
+    parts.push(`${v < B0 ? (parts.length ? ' − ' : '−') : parts.length ? ' + ' : ''}${size === B1 && k ? '' : size}${power}`);
   }
   return parts.join('') || '0';
 }
 export const trim = (c: readonly bigint[]): bigint[] => {
   let n = c.length;
   while (n > 1 && !c[n - 1]) n--;
-  const g = c.reduce((a, v) => gcdBig(a, v), 0n) || 1n;
-  const s = c[n - 1] < 0n ? -g : g;
+  const g = c.reduce((a, v) => gcdBig(a, v), B0) || B1;
+  const s = c[n - 1] < B0 ? -g : g;
   return c.slice(0, n).map((v) => v / s);
 };
-export const heightOf = (c: readonly bigint[]): bigint => c.reduce((a, v) => (absBig(v) > a ? absBig(v) : a), 0n);
+export const heightOf = (c: readonly bigint[]): bigint => c.reduce((a, v) => (absBig(v) > a ? absBig(v) : a), B0);
 
 export function evalPoly(R: Reals, c: readonly bigint[], x: CBall): CBall {
   let v = R.complex(R.int(0));
@@ -167,13 +172,13 @@ export function evalPoly(R: Reals, c: readonly bigint[], x: CBall): CBall {
 /** The root of c that Newton's method reaches from x, or null. Coordinates are midpoints, good to nearly all digits held. */
 export function rootNear(R: Reals, c: readonly bigint[], x: CBall, steps = 60): CBall | null {
   const d = c.slice(1).map((v, k) => v * BigInt(k + 1));
-  const bare = (b: Ball): Ball => ({ m: b.m, r: 0n });
+  const bare = (b: Ball): Ball => ({ m: b.m, r: B0 });
   let z: CBall = { re: bare(x.re), im: bare(x.im) };
   try {
     for (let k = 0; k < steps; k++) {
       const step = R.cdiv(evalPoly(R, c, z), evalPoly(R, d, z));
       z = { re: bare(R.sub(z.re, step.re)), im: bare(R.sub(z.im, step.im)) };
-      if (absBig(step.re.m) + absBig(step.im.m) < 1n << 12n) return z;
+      if (absBig(step.re.m) + absBig(step.im.m) < B1 << B12) return z;
     }
   } catch (e) {
     if (!(e instanceof NeedMoreDigits)) throw e;
@@ -212,8 +217,8 @@ export function starsNear(target: (R: Reals) => CBall, degree: number, depth: nu
   const near = (a: Ball, b: Ball) => {
     // (a − b) / 10^-depth without losing it to underflow
     const d = a.m - b.m;
-    const s = R.P - scaleBits - 60n;
-    return (Number(s > 0n ? d >> s : d << -s) / 2 ** 60) * (2 ** -Number(scaleBits) / half);
+    const s = R.P - scaleBits - B60;
+    return (Number(s > B0 ? d >> s : d << -s) / 2 ** 60) * (2 ** -Number(scaleBits) / half);
   };
   const visit = (k: number, sum: bigint[]) => {
     if (k === use.length) {
@@ -231,6 +236,6 @@ export function starsNear(target: (R: Reals) => CBall, degree: number, depth: nu
     const span = k === 0 ? reach : k === 1 ? reach : 1;
     for (let j = k === 0 ? 0 : -span; j <= span; j++) visit(k + 1, sum.map((v, i) => v + BigInt(j) * use[k][i]));
   };
-  visit(0, powers.map(() => 0n));
+  visit(0, powers.map(() => B0));
   return out.sort((a, b) => (heightOf(a.poly) < heightOf(b.poly) ? -1 : 1)).slice(0, 220);
 }

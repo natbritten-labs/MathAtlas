@@ -3,6 +3,11 @@ import { parse, type Expr } from '@/lib/calculus/expr';
 import { type CBall, type Reals } from './ball';
 import { rat, type Rat } from './rational';
 
+const B0 = BigInt(0);
+const B1 = BigInt(1);
+const B2 = BigInt(2);
+const B10 = BigInt(10);
+
 export interface Arithmetic<T> {
   rat: (r: Rat) => T;
   pi: T;
@@ -25,7 +30,7 @@ function decimal(v: number): Rat {
   const [whole, part = ''] = body.split('.');
   const k = Number(e) - part.length;
   if (Math.abs(k) > 40) throw new Error('That number is too long');
-  return k >= 0 ? rat(BigInt(whole + part) * 10n ** BigInt(k)) : rat(BigInt(whole + part), 10n ** BigInt(-k));
+  return k >= 0 ? rat(BigInt(whole + part) * B10 ** BigInt(k)) : rat(BigInt(whole + part), B10 ** BigInt(-k));
 }
 
 export function evaluateWith<T>(e: Expr, K: Arithmetic<T>): T {
@@ -76,7 +81,7 @@ export function ballOf(R: Reals, e: Expr): CBall {
     exp: (a) => R.cexp(a),
     log: (a) => R.clog(a),
     pow: (a, b) => R.cexp(R.cmul(b, R.clog(a))),
-    sqrt: (a) => (a.im.m === 0n && a.im.r === 0n && a.re.m + a.re.r >= 0n ? real(R.sqrt({ m: a.re.m < 0n ? 0n : a.re.m, r: a.re.r })) : R.cexp(R.cmul(real(R.ratio(1n, 2n)), R.clog(a)))),
+    sqrt: (a) => (a.im.m === B0 && a.im.r === B0 && a.re.m + a.re.r >= B0 ? real(R.sqrt({ m: a.re.m < B0 ? B0 : a.re.m, r: a.re.r })) : R.cexp(R.cmul(real(R.ratio(B1, B2)), R.clog(a)))),
   };
   // Whole-number powers by multiplication, so that 0 and negative bases work.
   const go = (x: Expr): CBall => {

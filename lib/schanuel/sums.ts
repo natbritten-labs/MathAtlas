@@ -1,18 +1,21 @@
 /** Exact polynomials for sums and products of algebraic numbers, and Cantor's list of them. */
 import { rootsOf } from './sky';
 
+const B0 = BigInt(0);
+const B1 = BigInt(1);
+
 /** Coefficients of det(xI − M), constant term first (Faddeev and LeVerrier's method, exact for whole numbers). */
 export function characteristic(m: readonly (readonly bigint[])[]): bigint[] {
   const n = m.length;
-  const c = Array<bigint>(n + 1).fill(0n);
-  c[n] = 1n;
-  let a: bigint[][] = m.map((r) => r.map(() => 0n));
+  const c = Array<bigint>(n + 1).fill(B0);
+  c[n] = B1;
+  let a: bigint[][] = m.map((r) => r.map(() => B0));
   for (let k = 1; k <= n; k++) {
     // a := m·a + c[n−k+1]·I
-    const next = m.map((r) => a[0].map((_, j) => r.reduce((s, v, i) => s + v * a[i][j], 0n)));
+    const next = m.map((r) => a[0].map((_, j) => r.reduce((s, v, i) => s + v * a[i][j], B0)));
     for (let i = 0; i < n; i++) next[i][i] += c[n - k + 1];
     a = next;
-    let trace = 0n;
+    let trace = B0;
     for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) trace += m[i][j] * a[j][i];
     c[n - k] = -trace / BigInt(k);
   }
@@ -22,7 +25,7 @@ export function characteristic(m: readonly (readonly bigint[])[]): bigint[] {
 /** The matrix of "multiply by α" in the powers of α, for α a root of a monic polynomial. */
 const companion = (p: readonly bigint[]): bigint[][] => {
   const n = p.length - 1;
-  return Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (j === n - 1 ? -p[i] : i === j + 1 ? 1n : 0n)));
+  return Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (j === n - 1 ? -p[i] : i === j + 1 ? B1 : B0)));
 };
 
 /** The polynomial whose roots are all the sums (or products) of a root of p and a root of q. Both must be monic. */
@@ -31,7 +34,7 @@ export function combinePolynomials(p: readonly bigint[], q: readonly bigint[], o
   const [n, m] = [a.length, b.length];
   const big = Array.from({ length: n * m }, (_, r) => Array.from({ length: n * m }, (_, s) => {
     const [i, k, j, l] = [Math.floor(r / m), r % m, Math.floor(s / m), s % m];
-    return op === '×' ? a[i][j] * b[k][l] : (k === l ? a[i][j] : 0n) + (i === j ? b[k][l] : 0n);
+    return op === '×' ? a[i][j] * b[k][l] : (k === l ? a[i][j] : B0) + (i === j ? b[k][l] : B0);
   }));
   return characteristic(big);
 }

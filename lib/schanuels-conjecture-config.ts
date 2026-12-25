@@ -22,4 +22,11 @@ export const SCHANUEL_PAGES: LessonInfo[] = [
     description: 'Dive a hundred decimal places towards a number and see whether a star is waiting, build a number that no list contains, and add roots that stay algebraic',
     demoCount: 3,
   },
+  {
+    slug: 'hermite-and-e',
+    title: 'Hermite and e',
+    shortTitle: 'Hermite and e',
+    description: 'Trap q!·e between two whole numbers, then run the 1873 proof on your own polynomial until a whole number and a tiny leftover cannot cancel',
+    demoCount: 3,
+  },
 ];

@@ -18,6 +18,15 @@ import { type CBall, NeedMoreDigits, Reals } from './ball';
 import { radd, R0, R1, rat, ratKey, ratText, rmul, type Rat } from './rational';
 import type { Expr } from '@/lib/calculus/expr';
 
+const B0 = BigInt(0);
+const B1 = BigInt(1);
+const B2 = BigInt(2);
+const B12 = BigInt(12);
+const B24 = BigInt(24);
+const B64 = BigInt(64);
+const B400 = BigInt(400);
+const B5000 = BigInt(5000);
+
 export { Beyond };
 
 export interface Atom {
@@ -90,13 +99,13 @@ export function inverse(a: Num): Num {
   return make([{ c: algInv(c), m: monoPow(m, rat(-1)) }]);
 }
 export function powInt(a: Num, n: bigint): Num {
-  if (n < 0n) return powInt(inverse(a), -n);
-  if (n > 400n && a.terms.length > 1) throw new Beyond('That power is too large for this page');
-  if (n > 5000n) throw new Beyond('That power is too large for this page');
+  if (n < B0) return powInt(inverse(a), -n);
+  if (n > B400 && a.terms.length > 1) throw new Beyond('That power is too large for this page');
+  if (n > B5000) throw new Beyond('That power is too large for this page');
   let [out, base, k] = [ONE, a, n];
   while (k) {
-    if (k & 1n) out = mul(out, base);
-    k >>= 1n;
+    if (k & B1) out = mul(out, base);
+    k >>= B1;
     if (k) base = mul(base, base);
   }
   return out;
@@ -114,9 +123,9 @@ export function isComplete(a: Num): boolean {
     const w = x.of!;
     if (w.terms.length !== 1) return false;
     const c = isRational(w.terms[0].c);
-    if (!c || c.d !== 1n) return false;
-    if (!w.terms[0].m.length) return c.n > 1n && primesOf(c.n).length === 1 && primesOf(c.n)[0][1] === 1;
-    return (c.n === 1n || c.n === -1n) && w.terms[0].m.length === 1 && isComplete(w);
+    if (!c || c.d !== B1) return false;
+    if (!w.terms[0].m.length) return c.n > B1 && primesOf(c.n).length === 1 && primesOf(c.n)[0][1] === 1;
+    return (c.n === B1 || c.n === -B1) && w.terms[0].m.length === 1 && isComplete(w);
   }));
 }
 
@@ -135,12 +144,12 @@ export function value(R: Reals, a: Num, memo: Map<string, CBall> = new Map()): C
   for (const { c, m } of a.terms) {
     let v = algBall(R, c);
     for (const [x, p] of m) {
-      if (p.d === 1n && p.n > 0n && p.n < 64n) {
+      if (p.d === B1 && p.n > B0 && p.n < B64) {
         const b = atomBall(R, x, memo);
-        for (let k = 0n; k < p.n; k++) v = R.cmul(v, b);
-      } else if (p.d === 1n && p.n < 0n && p.n > -64n) {
+        for (let k = B0; k < p.n; k++) v = R.cmul(v, b);
+      } else if (p.d === B1 && p.n < B0 && p.n > -B64) {
         const b = atomBall(R, x, memo);
-        for (let k = 0n; k < -p.n; k++) v = R.cdiv(v, b);
+        for (let k = B0; k < -p.n; k++) v = R.cdiv(v, b);
       } else {
         const base = x.kind === 'exp' ? value(R, x.of!, memo) : R.clog(atomBall(R, x, memo));
         const q = R.complex(R.ratio(p.n, p.d));
@@ -176,8 +185,8 @@ function approx(a: Num): { re: number; im: number } {
 
 /** e^(πi·q) for the angles whose cosine is built from square roots: multiples of 15°. */
 function rootOfUnity(q: Rat): Alg {
-  if (12n % q.d) throw new Beyond(`e^(${ratText(q)}·iπ) is algebraic, but this page only knows the angles that are multiples of 15 degrees`);
-  let k = Number(((q.n * (12n / q.d)) % 24n + 24n) % 24n);
+  if (B12 % q.d) throw new Beyond(`e^(${ratText(q)}·iπ) is algebraic, but this page only knows the angles that are multiples of 15 degrees`);
+  let k = Number(((q.n * (B12 / q.d)) % B24 + B24) % B24);
   const quarter = algAdd(algRoot(rat(6)), algRoot(rat(2)));
   const other = algAdd(algRoot(rat(6)), algNeg(algRoot(rat(2))));
   const step = algAdd(algMul(algRat(rat(1, 4)), quarter), algMul(AI, algMul(algRat(rat(1, 4)), other)));
@@ -198,15 +207,15 @@ function logAtom(of: Num): Atom {
 
 /** w^q for a fraction q, where it is a single positive term. */
 export function power(w: Num, q: Rat): Num {
-  if (q.d === 1n) return powInt(w, q.n);
+  if (q.d === B1) return powInt(w, q.n);
   const alg = asAlg(w);
   const r = alg && isRational(alg);
-  if (r && r.n > 0n && q.d === 2n) return powInt(fromAlg(algRoot(r)), q.n);
+  if (r && r.n > B0 && q.d === B2) return powInt(fromAlg(algRoot(r)), q.n);
   if (w.terms.length === 1) {
     const [{ c, m }] = w.terms;
     const cr = isRational(c);
-    if (cr && cr.n > 0n && m.every(([a]) => a.positive) && (q.d === 2n || (cr.n === 1n && cr.d === 1n))) {
-      const root = cr.n === 1n && cr.d === 1n ? ONE : powInt(fromAlg(algRoot(cr)), q.n);
+    if (cr && cr.n > B0 && m.every(([a]) => a.positive) && (q.d === B2 || (cr.n === B1 && cr.d === B1))) {
+      const root = cr.n === B1 && cr.d === B1 ? ONE : powInt(fromAlg(algRoot(cr)), q.n);
       return mul(root, make([{ c: A1, m: monoPow(m, q) }]));
     }
   }
@@ -219,7 +228,7 @@ export function exp(w: Num): Num {
     for (const [k, q] of c) {
       const imaginary = !!(k & 1);
       const plain = k >> 1 === 1;
-      const only = m.length === 1 && m[0][1].n === 1n && m[0][1].d === 1n ? m[0][0] : null;
+      const only = m.length === 1 && m[0][1].n === B1 && m[0][1].d === B1 ? m[0][0] : null;
       if (plain && imaginary && only?.kind === 'pi') out = mul(out, fromAlg(rootOfUnity(q)));
       else if (plain && !imaginary && only?.kind === 'log') out = mul(out, power(only.of!, q));
       else out = mul(out, single(expAtom(make([{ c: new Map([[k, R1]]), m }])), q));
@@ -262,7 +271,7 @@ export function log(w: Num): Num {
       if (a.kind === 'exp') out = add(out, mul(times, a.of!));
       else if (a.positive) out = add(out, mul(times, single(logAtom(single(a)))));
       else {
-        if (p.d !== 1n) throw new Beyond('A fractional power of a negative number');
+        if (p.d !== B1) throw new Beyond('A fractional power of a negative number');
         out = add(out, mul(times, add(IPI, single(logAtom(neg(single(a)))))));
       }
     }
@@ -282,9 +291,9 @@ export function log(w: Num): Num {
 export function pow(a: Num, b: Num): Num {
   const e = asAlg(b);
   const q = e && isRational(e);
-  if (q && q.d === 1n) return powInt(a, q.n);
+  if (q && q.d === B1) return powInt(a, q.n);
   if (isZero(a)) throw new Error('Zero to a power that is not a positive whole number');
-  if (q && q.d === 2n) {
+  if (q && q.d === B2) {
     const base = asAlg(a);
     const r = base && isRational(base);
     if (r) return powInt(fromAlg(algRoot(r)), q.n);
@@ -300,7 +309,7 @@ const wrap = (s: string): string => (bare(s) ? s : `(${s})`);
 function expText(of: Num, p: Rat): string {
   // e^(√2 log 2) reads better as 2^√2.
   const [{ c, m }] = of.terms;
-  const at = m.findIndex(([a, q]) => a.kind === 'log' && q.n === 1n && q.d === 1n);
+  const at = m.findIndex(([a, q]) => a.kind === 'log' && q.n === B1 && q.d === B1);
   const base = at < 0 ? 'e' : wrap(numText(m[at][0].of!));
   const rest = make([{ c: algMul(c, algRat(p)), m: at < 0 ? m : m.filter((_, i) => i !== at) }]);
   const top = numText(rest);
@@ -309,7 +318,7 @@ function expText(of: Num, p: Rat): string {
 export function atomText(a: Atom, p: Rat = R1): string {
   if (a.kind === 'exp') return expText(a.of!, p);
   const inside = a.kind === 'pi' ? 'π' : `log ${wrap(numText(a.of!))}`;
-  if (p.n === 1n && p.d === 1n) return inside;
+  if (p.n === B1 && p.d === B1) return inside;
   return `${a.kind === 'pi' ? inside : `(${inside})`}^(${ratText(p)})`;
 }
 export function monoText(m: Mono): string {
@@ -329,10 +338,10 @@ export function numText(a: Num): string {
       parts.push(parts.length ? (t.startsWith('−') ? ` − ${t.slice(1)}` : ` + ${t}`) : t);
     } else if (c.size === 1) {
       const [[k, v]] = c;
-      const factor = rootText(k, { n: v.n, d: 1n });
+      const factor = rootText(k, { n: v.n, d: B1 });
       const whole = factor === '1' ? body : factor === 'i' && body === 'π' ? 'iπ' : `${factor}·${body}`;
-      const sign = v.n < 0n ? (parts.length ? ' − ' : '−') : parts.length ? ' + ' : '';
-      parts.push(`${sign}${whole}${v.d > 1n ? `/${v.d}` : ''}`);
+      const sign = v.n < B0 ? (parts.length ? ' − ' : '−') : parts.length ? ' + ' : '';
+      parts.push(`${sign}${whole}${v.d > B1 ? `/${v.d}` : ''}`);
     } else parts.push(`${parts.length ? ' + ' : ''}(${algText(c)})·${body}`);
   }
   return parts.join('');

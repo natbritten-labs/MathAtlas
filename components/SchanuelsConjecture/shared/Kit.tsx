@@ -5,9 +5,12 @@ import { DemoStat } from '@/components/shared/DemoControls';
 import { useDemoField } from '@/components/shared/DemoShare';
 import { withMath } from '@/components/shared/MathText';
 import { numeric } from '@/lib/share/demo';
+import { whole } from '@/components/Goldbach/shared/Plot';
 import { readNumber } from '@/lib/schanuel/evaluate';
 import { NeedMoreDigits, Reals, TooLarge } from '@/lib/schanuel/ball';
 import { normalise, type Num, numText, value } from '@/lib/schanuel/tower';
+
+const B0 = BigInt(0);
 
 export { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
 export { Board, Caption, Key, Panels, PixelSvg, Plot, type PlotScale, pathThrough, plural, useLoop, whole } from '@/components/Goldbach/shared/Plot';
@@ -91,9 +94,9 @@ export function digitsOf(num: Num, digits = 20): string | null {
     try {
       const v = value(R, num);
       const show = (b: typeof v.re) => tidy(R.text(b, digits));
-      if (v.im.m === 0n && v.im.r === 0n) return show(v.re);
+      if (v.im.m === B0 && v.im.r === B0) return show(v.re);
       const im = show(v.im);
-      if (v.re.m === 0n && v.re.r === 0n) return `${im} i`;
+      if (v.re.m === B0 && v.re.r === B0) return `${im} i`;
       return `${show(v.re)} ${im.startsWith('−') ? '−' : '+'} ${im.replace('−', '')} i`;
     } catch (e) {
       if (e instanceof TooLarge) return null;
@@ -132,3 +135,13 @@ export function small(v: number, digits = 2): string {
 export function Verdict({ good, children }: { good: boolean | null; children: React.ReactNode }) {
   return <span className={`font-semibold ${good === null ? 'text-amber-700 dark:text-amber-400' : good ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}`}>{children}</span>;
 }
+
+/** A whole number in full when it is short, else its first and last digits. */
+export function bigText(n: bigint, keep = 6): string {
+  const s = String(n < B0 ? -n : n);
+  const body = s.length <= 2 * keep + 3 ? whole(n < B0 ? -n : n) : `${s.slice(0, keep)}…${s.slice(-keep)} (${s.length} digits)`;
+  return `${n < B0 ? '−' : ''}${body}`;
+}
+
+/** Tick text for a chart of powers of ten; the plot raises the exponent. */
+export const powerTick = (v: number): string => (Math.round(v) === 0 ? '1' : `10${v < 0 ? '⁻' : ''}${[...String(Math.abs(Math.round(v)))].map((d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]).join('')}`);

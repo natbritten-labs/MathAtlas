@@ -6,6 +6,11 @@
 import { absBig, gcdBig, radd, R0, R1, rat, ratNumber, ratText, rmul, rneg, type Rat } from './rational';
 import type { CBall, Reals } from './ball';
 
+const B0 = BigInt(0);
+const B1 = BigInt(1);
+const B2 = BigInt(2);
+const B100000 = BigInt(100000);
+
 export type Alg = ReadonlyMap<number, Rat>;
 
 export const A0: Alg = new Map();
@@ -20,26 +25,26 @@ export class Beyond extends Error {}
 export function primesOf(n: bigint): [bigint, number][] {
   const out: [bigint, number][] = [];
   let m = absBig(n);
-  for (let p = 2n; p * p <= m; p += p === 2n ? 1n : 2n) {
-    if (p > 100_000n) throw new Beyond('That whole number is too hard to factor here');
+  for (let p = B2; p * p <= m; p += p === B2 ? B1 : B2) {
+    if (p > B100000) throw new Beyond('That whole number is too hard to factor here');
     let k = 0;
-    while (m % p === 0n) {
+    while (m % p === B0) {
       m /= p;
       k++;
     }
     if (k) out.push([p, k]);
   }
-  if (m > 1n) out.push([m, 1]);
+  if (m > B1) out.push([m, 1]);
   return out;
 }
 
 /** √n for a whole number n ≥ 0, as a · √d. */
 export function algRoot(r: Rat): Alg {
   if (!r.n) return A0;
-  if (r.n < 0n) return algMul(AI, algRoot(rneg(r)));
+  if (r.n < B0) return algMul(AI, algRoot(rneg(r)));
   // √(p/q) = √(pq) / q
-  let outside = 1n;
-  let inside = 1n;
+  let outside = B1;
+  let inside = B1;
   for (const [p, k] of primesOf(r.n * r.d)) {
     outside *= p ** BigInt(k >> 1);
     if (k & 1) inside *= p;
@@ -113,12 +118,12 @@ export function rootText(k: number, v: Rat): string {
   const d = k >> 1;
   const top = absBig(v.n);
   const root = `${d > 1 ? `√${d}` : ''}${k & 1 ? 'i' : ''}`;
-  const body = root ? `${top === 1n ? '' : top}${root}` : `${top}`;
-  return v.d === 1n ? body : `${body}/${v.d}`;
+  const body = root ? `${top === B1 ? '' : top}${root}` : `${top}`;
+  return v.d === B1 ? body : `${body}/${v.d}`;
 }
 export function algText(a: Alg): string {
   if (!a.size) return '0';
   if (isRational(a)) return ratText(isRational(a)!);
-  return [...a].sort(([j], [k]) => j - k).map(([k, v], i) => `${v.n < 0n ? (i ? ' − ' : '−') : i ? ' + ' : ''}${rootText(k, v)}`).join('');
+  return [...a].sort(([j], [k]) => j - k).map(([k, v], i) => `${v.n < B0 ? (i ? ' − ' : '−') : i ? ' + ' : ''}${rootText(k, v)}`).join('');
 }
 export { gcdBig };

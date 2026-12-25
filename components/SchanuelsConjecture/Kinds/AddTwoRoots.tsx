@@ -8,15 +8,20 @@ import { combinePolynomials } from '@/lib/schanuel/sums';
 import { Board, DemoCallout, DemoControls, DemoFrame, DemoNote, Key, OptionGroup, Panels, Stat, withMath } from '../shared/Kit';
 import { INK } from '../shared/palette';
 
+const B0 = BigInt(0);
+const B1 = BigInt(1);
+const B2 = BigInt(2);
+const B3 = BigInt(3);
+
 /** Monic polynomials, constant term first. `which` is the root with the given name. */
 const NUMBERS = [
-  { id: 'r2', label: '√2', p: [-2n, 0n, 1n] },
-  { id: 'r3', label: '√3', p: [-3n, 0n, 1n] },
-  { id: 'gold', label: 'golden ratio', p: [-1n, -1n, 1n] },
-  { id: 'i', label: 'i', p: [1n, 0n, 1n] },
-  { id: 'c2', label: '∛2', p: [-2n, 0n, 0n, 1n] },
-  { id: 'plastic', label: 'root of x^3 − x − 1', p: [-1n, -1n, 0n, 1n] },
-  { id: 'fifth', label: 'fifth root of 2', p: [-2n, 0n, 0n, 0n, 0n, 1n] },
+  { id: 'r2', label: '√2', p: [-B2, B0, B1] },
+  { id: 'r3', label: '√3', p: [-B3, B0, B1] },
+  { id: 'gold', label: 'golden ratio', p: [-B1, -B1, B1] },
+  { id: 'i', label: 'i', p: [B1, B0, B1] },
+  { id: 'c2', label: '∛2', p: [-B2, B0, B0, B1] },
+  { id: 'plastic', label: 'root of x^3 − x − 1', p: [-B1, -B1, B0, B1] },
+  { id: 'fifth', label: 'fifth root of 2', p: [-B2, B0, B0, B0, B0, B1] },
 ] as const;
 type Id = (typeof NUMBERS)[number]['id'];
 

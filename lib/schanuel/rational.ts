@@ -1,33 +1,36 @@
+const B0 = BigInt(0);
+const B1 = BigInt(1);
+
 /** Exact fractions in lowest terms, with a positive denominator. */
 export interface Rat {
   n: bigint;
   d: bigint;
 }
 
-export const absBig = (a: bigint): bigint => (a < 0n ? -a : a);
+export const absBig = (a: bigint): bigint => (a < B0 ? -a : a);
 export function gcdBig(a: bigint, b: bigint): bigint {
   [a, b] = [absBig(a), absBig(b)];
   while (b) [a, b] = [b, a % b];
   return a;
 }
-export const lcmBig = (a: bigint, b: bigint): bigint => (a && b ? absBig(a / gcdBig(a, b) * b) : 0n);
+export const lcmBig = (a: bigint, b: bigint): bigint => (a && b ? absBig(a / gcdBig(a, b) * b) : B0);
 
-export function rat(n: bigint | number, d: bigint | number = 1n): Rat {
+export function rat(n: bigint | number, d: bigint | number = B1): Rat {
   let [p, q] = [BigInt(n), BigInt(d)];
   if (!q) throw new Error('Division by zero');
-  const g = gcdBig(p, q) * (q < 0n ? -1n : 1n);
+  const g = gcdBig(p, q) * (q < B0 ? -B1 : B1);
   p /= g;
   q /= g;
   return { n: p, d: q };
 }
-export const R0 = rat(0n);
-export const R1 = rat(1n);
+export const R0 = rat(B0);
+export const R1 = rat(B1);
 export const radd = (a: Rat, b: Rat): Rat => rat(a.n * b.d + b.n * a.d, a.d * b.d);
 export const rsub = (a: Rat, b: Rat): Rat => rat(a.n * b.d - b.n * a.d, a.d * b.d);
 export const rmul = (a: Rat, b: Rat): Rat => rat(a.n * b.n, a.d * b.d);
 export const rdiv = (a: Rat, b: Rat): Rat => rat(a.n * b.d, a.d * b.n);
 export const rneg = (a: Rat): Rat => ({ n: -a.n, d: a.d });
-export const ratKey = (a: Rat): string => (a.d === 1n ? `${a.n}` : `${a.n}/${a.d}`);
+export const ratKey = (a: Rat): string => (a.d === B1 ? `${a.n}` : `${a.n}/${a.d}`);
 export const ratText = (a: Rat): string => ratKey(a).replace('-', '−');
 export const ratNumber = (a: Rat): number => {
   const direct = Number(a.n) / Number(a.d);
@@ -41,14 +44,14 @@ export function rowReduce(rows: readonly (readonly Rat[])[]): { rows: Rat[][]; p
   const pivots: number[] = [];
   let at = 0;
   for (let c = 0; c < width && at < m.length; c++) {
-    const p = m.findIndex((r, i) => i >= at && r[c].n !== 0n);
+    const p = m.findIndex((r, i) => i >= at && r[c].n !== B0);
     if (p < 0) continue;
     [m[at], m[p]] = [m[p], m[at]];
     const lead = m[at][c];
     m[at] = m[at].map((v) => rdiv(v, lead));
     for (let i = 0; i < m.length; i++) {
       const f = m[i][c];
-      if (i !== at && f.n !== 0n) m[i] = m[i].map((v, j) => rsub(v, rmul(f, m[at][j])));
+      if (i !== at && f.n !== B0) m[i] = m[i].map((v, j) => rsub(v, rmul(f, m[at][j])));
     }
     pivots.push(c);
     at++;
@@ -71,9 +74,9 @@ export function kernel(rows: readonly (readonly Rat[])[], width: number): bigint
 
 /** Scale to whole numbers with no common factor, the first nonzero one positive. */
 export function primitive(v: readonly Rat[]): bigint[] {
-  const l = v.reduce((a, x) => lcmBig(a, x.d), 1n);
+  const l = v.reduce((a, x) => lcmBig(a, x.d), B1);
   const w = v.map((x) => (x.n * l) / x.d);
-  const g = w.reduce((a, x) => gcdBig(a, x), 0n) || 1n;
-  const s = (w.find((x) => x !== 0n) ?? 1n) < 0n ? -g : g;
+  const g = w.reduce((a, x) => gcdBig(a, x), B0) || B1;
+  const s = (w.find((x) => x !== B0) ?? B1) < B0 ? -g : g;
   return w.map((x) => x / s);
 }
