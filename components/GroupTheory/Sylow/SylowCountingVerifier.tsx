@@ -54,7 +54,7 @@ export function SylowCountingVerifier() {
             ctx.roundRect(x + 1, y + 1, size - 2, size - 2, Math.min(6, size / 6));
             ctx.fill();
             ctx.globalAlpha = 1;
-            if (size > 14) mark(ctx, String(v), x + size / 2, y + size / 2, Math.min(15, size * 0.4), lit ? '#020617' : r ? 'rgba(248, 250, 252, 0.8)' : 'rgba(148, 163, 184, 0.75)');
+            if (size > String(v).length * 6.2 + 3) mark(ctx, String(v), x + size / 2, y + size / 2, Math.max(10, Math.min(15, size * 0.4)), lit ? '#020617' : r ? 'rgba(248, 250, 252, 0.8)' : 'rgba(148, 163, 184, 0.75)');
             if (v === chosen) {
               ctx.strokeStyle = INK.home;
               ctx.lineWidth = 3;

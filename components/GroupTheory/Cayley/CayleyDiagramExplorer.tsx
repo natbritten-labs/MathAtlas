@@ -9,14 +9,14 @@ import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoStat, INK, Labe
 import { Space, TILTED } from '../shared/Space';
 import { drawBall, drawGround, project, ring, type Spot } from '../shared/perspective';
 
-const REACH: Record<string, number> = { free: 7, grid: 14, heisenberg: 9, modular: 15, doubling: 9, t73: 14, surface: 3 };
+const REACH: Record<string, number> = { free: 7, grid: 14, heisenberg: 9, modular: 15, halving: 9, t73: 14, surface: 3 };
 const made = new Map<string, Ball>();
 const ballOf = (id: string) => {
   const G = INFINITE.find((g) => g.id === id)!;
   if (!made.has(id)) made.set(id, ball(G, REACH[id], 6000));
   return made.get(id)!;
 };
-const COLOURS: Record<string, string> = { free: '#fb7185', grid: '#38bdf8', heisenberg: '#2dd4bf', modular: '#a3e635', doubling: '#fbbf24', t73: '#e879f9', surface: '#f8fafc' };
+const COLOURS: Record<string, string> = { free: '#fb7185', grid: '#38bdf8', heisenberg: '#2dd4bf', modular: '#a3e635', halving: '#fbbf24', t73: '#e879f9', surface: '#f8fafc' };
 const PAIRS = [INK.a, INK.b, '#f472b6', '#a3e635'];
 const FACE: Mat3 = combine(UPRIGHT, turn([1, 0, 0], -0.35));
 /** How many elements lie within each distance. */
@@ -91,7 +91,7 @@ export function CayleyDiagramExplorer() {
     size.current = 0;
     const disc = INFINITE.find((g) => g.id === next)!.disc;
     turnRef.current = disc ? FACE : TILTED;
-    const r = Math.min(REACH[next], { free: 5, grid: 6, heisenberg: 5, modular: 9, doubling: 5, t73: 9, surface: 2 }[next] ?? 5);
+    const r = Math.min(REACH[next], { free: 5, grid: 6, heisenberg: 5, modular: 9, halving: 5, t73: 9, surface: 2 }[next] ?? 5);
     setRadius(r);
     grown.current = Math.max(0, r - 1);
   };

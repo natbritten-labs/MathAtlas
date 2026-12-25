@@ -75,14 +75,14 @@ export function TableView({
           ctx.fillRect(x + p[b] * u + gap / 2, y + p[a] * u + gap / 2, u - gap + (gap ? 0 : 0.6), u - gap + (gap ? 0 : 0.6));
           ctx.globalAlpha = 1;
           const px = Math.min(15, (u - 4) / (longest * 0.56));
-          if (c.text && px >= 7) mark(ctx, c.text, x + (p[b] + 0.5) * u, y + (p[a] + 0.5) * u + 0.5, px);
+          if (c.text && px >= 9) mark(ctx, c.text, x + (p[b] + 0.5) * u, y + (p[a] + 0.5) * u + 0.5, px);
         }
         // Headings that would run into each other are left out: along the top first, then down the side.
         const across = Math.min(13, u / (longest * 0.56));
         const down = Math.min(12, u * 0.8, (x - 8) / (longest * 0.56));
         if (headings) for (let e = 0; e < n; e++) {
-          if (across >= 7) label(ctx, names![e], x + (p[e] + 0.5) * u, y - 11, INK.text, 'center', `${across.toFixed(1)}px ui-sans-serif, system-ui, sans-serif`);
-          if (down >= 7) label(ctx, names![e], x - 6, y + (p[e] + 0.5) * u, INK.text, 'right', `${down.toFixed(1)}px ui-sans-serif, system-ui, sans-serif`);
+          if (across >= 9) label(ctx, names![e], x + (p[e] + 0.5) * u, y - 11, INK.text, 'center', `${across.toFixed(1)}px ui-sans-serif, system-ui, sans-serif`);
+          if (down >= 9) label(ctx, names![e], x - 6, y + (p[e] + 0.5) * u, INK.text, 'right', `${down.toFixed(1)}px ui-sans-serif, system-ui, sans-serif`);
         }
         if (chosen) {
           ctx.strokeStyle = INK.home;

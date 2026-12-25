@@ -95,7 +95,7 @@ export function LagrangeVisual() {
             const y = y0 + copies.length * u + 14;
             columns.forEach((x, i) => {
               const times = copies.filter((c) => c.includes(x)).length;
-              label(ctx, String(times), left + (i + 0.5) * u, y, times === 1 ? INK.chosen : INK.bad, 'center', `600 ${Math.max(9, Math.min(13, u * 0.6)).toFixed(0)}px ui-sans-serif, system-ui, sans-serif`);
+              label(ctx, String(times), left + (i + 0.5) * u, y, times === 1 ? INK.chosen : INK.bad, 'center', `600 ${Math.max(10, Math.min(13, u * 0.6)).toFixed(0)}px ui-sans-serif, system-ui, sans-serif`);
             });
           }}
           onTap={(_, y, { width: w, height: h }) => {
@@ -119,7 +119,7 @@ export function LagrangeVisual() {
             ctx.fillRect(c - u / 2 + 1.5, 32, u - 3, 110);
             label(ctx, String(x.size), c, 48, divides ? INK.chosen : INK.dim, 'center', '12px ui-sans-serif, system-ui, sans-serif');
             label(ctx, String(x.found), c, 84, x.found ? INK.home : divides ? INK.bad : INK.idle, 'center', `700 ${Math.min(26, u * 0.8).toFixed(0)}px ui-sans-serif, system-ui, sans-serif`);
-            label(ctx, `/${x.tried}`, c, 122, INK.dim, 'center', `${Math.max(8, Math.min(12, u * 0.36)).toFixed(0)}px ui-sans-serif, system-ui, sans-serif`);
+            label(ctx, `/${x.tried}`, c, 122, INK.dim, 'center', `${Math.max(10, Math.min(12, u * 0.36)).toFixed(0)}px ui-sans-serif, system-ui, sans-serif`);
           });
         }}
         className="border-t border-white/10"
@@ -137,14 +137,14 @@ export function LagrangeVisual() {
         <DemoCallout>
           {sub ? (
             <>
-              This set of {k} is a subgroup. Its {several(copies.length, 'copy', 'copies')} cover every element exactly once, so {G.n} = {copies.length} × {k}.
+              This set of {k} is a subgroup. Its {several(copies.length, 'copy', 'copies')} {copies.length === 1 ? 'covers' : 'cover'} every element exactly once, so {G.n} = {copies.length} × {k}.
             </>
           ) : (
             <>This set of {k} is not a subgroup. It has {several(copies.length, 'copy', 'copies')}, and each element is in {cover} of them.</>
           )}
           <span className="mt-1 block">
             There {line.tried === 1 ? 'is 1 set' : <>are {count(line.tried)} sets</>} of {k} containing <em>e</em>, and {line.found} of them {line.found === 1 ? 'is a subgroup' : 'are subgroups'}.
-            {line.found === 0 && G.n % k === 0 && <> Six divides twelve, yet A<sub>4</sub> has no subgroup of that size.</>}
+            {line.found === 0 && name === 'A_4' && k === 6 && <> Six divides twelve, yet A<sub>4</sub> has no subgroup of that size.</>}
           </span>
         </DemoCallout>
       </DemoControls>

@@ -5,7 +5,7 @@ import { group } from '@/lib/group-theory/catalogue';
 import { invertWord, parseWord, reduceWord, wordText } from '@/lib/group-theory/enumerate';
 import { times, words, type FiniteGroup } from '@/lib/group-theory/finite';
 import { MathText } from '@/components/shared/MathText';
-import { ActionButton, DemoCallout, DemoControls, DemoFrame, INK, LETTERS, OptionGroup, TextBox, alpha, several, useStill } from '../shared/kit';
+import { ActionButton, DemoCallout, DemoControls, DemoFrame, INK, LETTERS, OptionGroup, TextBox, alpha, several, useStill, label } from '../shared/kit';
 import { GraphView, arrowsOf } from '../shared/GraphView';
 
 const GROUPS: { name: string; start: string }[] = [
@@ -62,7 +62,6 @@ export function PathTracer() {
         label={`A walk of ${w.length} steps through a Cayley diagram with ${G.n} dots. ${closed ? 'It comes back to where it started.' : 'It ends somewhere else.'} Tap a dot to start from it.`}
         colour={(i) => (i === end && !closed ? INK.chosen : i === from ? INK.home : INK.idle)}
         size={(i) => (i === from || i === end ? 1.3 : 0.9)}
-        text={(i) => (i === from ? (closed && w.length ? 'start and end' : 'start') : i === end ? 'end' : null)}
         look={() => ({ opacity: 0.34 })}
         onTap={(i) => {
           setFrom(i);
@@ -75,8 +74,17 @@ export function PathTracer() {
         }}
         over={(ctx, at) => {
           const done = Math.min(step.current, w.length);
+          // A step along an arrow already used is drawn beside it.
+          const used = new Map<string, number>();
           for (let i = 0; i < Math.ceil(done); i++) {
-            const [p, q] = [at(path[i]), at(path[i + 1])];
+            const [u, v] = [at(path[i]), at(path[i + 1])];
+            const [lo, hi] = [Math.min(path[i], path[i + 1]), Math.max(path[i], path[i + 1])];
+            const before = used.get(`${lo}/${hi}`) ?? 0;
+            used.set(`${lo}/${hi}`, before + 1);
+            const d = Math.max(1, Math.hypot(v.x - u.x, v.y - u.y));
+            const aside = ((before % 2 ? 1 : -1) * Math.ceil(before / 2) * 6 * (path[i] === lo ? 1 : -1)) / d;
+            const [ox, oy] = [-(v.y - u.y) * aside, (v.x - u.x) * aside];
+            const [p, q] = [{ x: u.x + ox, y: u.y + oy }, { x: v.x + ox, y: v.y + oy }];
             const t = Math.min(1, done - i);
             const [x, y] = [p.x + (q.x - p.x) * t, p.y + (q.y - p.y) * t];
             ctx.lineCap = 'round';
@@ -96,6 +104,9 @@ export function PathTracer() {
             }
           }
           ctx.lineCap = 'butt';
+          const word = (i: number, t: string) => label(ctx, t, at(i).x, at(i).y - 21, INK.home, 'center', '600 13px ui-sans-serif, system-ui, sans-serif');
+          word(from, closed && w.length ? 'start and end' : 'start');
+          if (end !== from) word(end, 'end');
         }}
       />
       <DemoControls>

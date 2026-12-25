@@ -145,9 +145,9 @@ export function DihedralGenerator() {
           {never ? (
             <>This angle is not a fraction of a circle, so the turns never come back to the start. Only the first {COPIES} copies are drawn. The group has infinitely many elements, and two mirrors made it.</>
           ) : exact ? (
-            <>The mirrors are {angle}° apart, which goes into 180° exactly {180 / angle} times. The {images} copies fit neatly round the circle: these are the {images} symmetries of a polygon with {180 / angle} sides{180 / angle === 2 ? ', which here is just a line segment with a thickness' : ''}.</>
+            <>The mirrors are {angle}° apart, which goes into 180° exactly {180 / angle} times. The {images} copies fit neatly round the circle: these are the {images} symmetries of {angle === 90 ? 'a rectangle that is not a square' : `a regular polygon with ${180 / angle} sides`}.</>
           ) : (
-            <>The mirrors are {angle}° apart. That does not go into 180°, so the copies overlap{images > COPIES ? ' before they close up' : ''}, but they still close up after {images}. You get the symmetries of a polygon with {images / 2} sides.</>
+            <>The mirrors are {angle}° apart. That does not go into 180°, so the copies overlap, but they still close up after {images}.{images > COPIES && ` Only the first ${COPIES} are drawn.`} You get the symmetries of a regular polygon with {images / 2} sides.</>
           )}
         </DemoCallout>
         <div className="grid grid-cols-3 gap-3">

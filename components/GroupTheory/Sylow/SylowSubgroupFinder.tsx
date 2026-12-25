@@ -91,7 +91,7 @@ export function SylowSubgroupFinder() {
               ctx.beginPath();
               ctx.arc(x, y, Math.max(1.2, r), 0, 2 * Math.PI);
               ctx.fill();
-              if (size > 26) mark(ctx, String(n), x, y, Math.min(16, size * 0.3), INK.home);
+              if (size > 24) mark(ctx, String(n), x, y, Math.max(10, Math.min(16, size * 0.3)), INK.home);
               if (i === chosen) ring(ctx, x, y, r + 3, INK.home, 2.5);
             });
           }}
@@ -167,7 +167,7 @@ export function SylowSubgroupFinder() {
           {good ? (
             <>The orbit you chose has {several(orbit.length, 'set')}, not a multiple of {p}. So all of the {p === q ? p : `factor ${q}`} in {G.n} = {orbit.length} × {fix.length} is in the second number: the {fix.length} elements that keep the set still are a <strong>Sylow {p}-subgroup</strong>, here <strong><MathText>{describe(asGroup(G, fix).group)}</MathText></strong>.</>
           ) : (
-            <>The orbit you chose has {orbit.length} sets, a multiple of {p}, so it is no use. Look at a green one instead.</>
+            <>The orbit you chose has {orbit.length} sets, a multiple of {p}, so it is no use. Look at a teal one instead.</>
           )}
         </DemoCallout>
       </DemoControls>

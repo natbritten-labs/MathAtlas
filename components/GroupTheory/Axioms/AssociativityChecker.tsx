@@ -104,7 +104,7 @@ export function AssociativityChecker() {
         {kind === 'formula' && (
           <div className="space-y-2">
             <p className="text-sm">
-              <em>a</em> · <em>b</em> = <strong>{p % n}</strong><em>a</em> + <strong>{q % n}</strong><em>b</em> + <strong>{r % n}</strong><em>ab</em>, keeping the remainder on dividing by {n}
+              <em>a</em> · <em>b</em> = <strong>{Math.min(n - 1, p)}</strong><em>a</em> + <strong>{Math.min(n - 1, q)}</strong><em>b</em> + <strong>{Math.min(n - 1, r)}</strong><em>ab</em>, keeping the remainder on dividing by {n}
             </p>
             <div className="grid gap-3 sm:grid-cols-3">
               {letters.map(([l, i]) => <LabeledSlider key={l} label={`Number in front of ${['a', 'b', 'ab'][i]}`} value={Math.min(n - 1, [p, q, r][i])} min={0} max={n - 1} onValueChange={(v) => setPqr((o) => o.map((w, k) => (k === i ? v : w)) as [number, number, number])} />)}

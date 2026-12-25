@@ -85,9 +85,9 @@ export function TableColoring() {
         </div>
         <DemoCallout>
           {normal ? (
-            <>Every block has one colour. Step back until each block looks like one square, and what you see is the table of a smaller group with {m} elements. {gathered ? null : 'Gather the rows to see it.'}</>
+            <>{byCoset ? 'Every block has one colour.' : 'Colour by coset, and every block has one colour.'} Step back until each block looks like one square, and what you see is the table of a smaller group with {m} elements. {gathered ? null : 'Gather the rows to see it.'}</>
           ) : (
-            <>Some blocks are striped. The product of two cosets here depends on which members you pick, so the cosets do not make a table of their own. This subgroup is not <strong>normal</strong>.</>
+            <>{byCoset ? 'Some blocks are striped.' : 'Colour by coset, and some blocks are striped.'} The product of two cosets here depends on which members you pick, so the cosets do not make a table of their own. This subgroup is not <strong>normal</strong>.</>
           )}
         </DemoCallout>
       </DemoControls>

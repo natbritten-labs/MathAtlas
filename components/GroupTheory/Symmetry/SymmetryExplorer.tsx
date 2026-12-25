@@ -52,7 +52,7 @@ export function SymmetryExplorer() {
     else glide.current = { from: turnRef.current, to: target, t: 0 };
     setOff(null);
     if (to === now) return;
-    setLog((l) => [...l, { step: times(group, group.inv[now], to), total: to }].slice(-60));
+    setLog((l) => [...l, { step: times(group, group.inv[now], to), total: to }]);
     setFound((f) => new Set(f).add(to));
     setNow(to);
   };
@@ -119,7 +119,7 @@ export function SymmetryExplorer() {
             <>That is {Math.round(off * DEG)}° away from the nearest position that fills the outline. Keep turning.</>
           ) : last ? (
             <>
-              You just did {say(name, turns[last.step])}. {log.length > 1 ? <>All {log.length} moves together come to {say(name, turns[now])}, a single turn.</> : <>The yellow line is its axis. Do another, and the two together will be a single turn as well.</>}
+              You just did {say(name, turns[last.step])}. {log.length > 1 ? now === 0 ? <>All {log.length} moves together undo one another: the {name} is back where it began.</> : <>All {log.length} moves together come to {say(name, turns[now])}, a single turn.</> : <>The yellow line is its axis. Do another, and the two together will be a single turn as well.</>}
               {found.size === turns.length && <> You have now stood the {name} in all {turns.length} of its positions.</>}
             </>
           ) : (

@@ -208,7 +208,9 @@ export function RulesToGroup() {
           <DemoStat value={order === null ? 'not found' : count(order)} label="order of the group" />
         </div>
         <DemoCallout>
-          {!finished && step ? (
+          {wrong ? (
+            letters ? <>{wrong} The picture leaves that rule out.</> : <>{wrong}</>
+          ) : !finished && step ? (
             step.kind === 'define' ? <>Nothing says where {x(step.letter)} leads from the ringed dot’s neighbour, so a new dot is made for it.</>
               : step.kind === 'deduce' ? <>The rule <strong><MathText>{words[step.rule] ? wordText(words[step.rule], letters) : ''}</MathText></strong> must come back to where it began, and only one arrow was missing. So {x(step.letter)} has to join these two dots.</>
                 : <>Following a rule led to one dot by two names. They are the same element, so the two dots become one.</>

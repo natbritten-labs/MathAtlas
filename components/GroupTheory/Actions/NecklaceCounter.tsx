@@ -159,7 +159,7 @@ export function NecklaceCounter() {
               ctx.stroke();
               const R = size * 0.33;
               drawRing(ctx, x, y, R, Math.max(1.8, Math.min(size * 0.09, R * Math.sin(Math.PI / n) * 0.8)), cyclesOf[k].colour);
-              mark(ctx, count(tally.fixed[k]), x, y, Math.max(9, Math.min(17, size * (tally.fixed[k] > 9999 ? 0.13 : 0.18))), INK.home);
+              mark(ctx, count(tally.fixed[k]), x, y, Math.max(10, Math.min(17, size * (tally.fixed[k] > 9999 ? 0.13 : 0.18))), INK.home);
             });
           }}
           onTap={(x, y, { width: w, height: h }) => {

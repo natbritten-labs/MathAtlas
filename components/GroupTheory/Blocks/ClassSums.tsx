@@ -44,17 +44,11 @@ export function ClassSums() {
   const normal = unions.filter((u) => u.subgroup);
   const o = orders(G);
   const links = useMemo(() => arrowsOf(G, G.gens), [G]);
-  // Unions of one size stand on top of one another.
-  const columns = useMemo(() => {
-    const m = new Map<number, typeof unions>();
-    unions.forEach((u) => m.set(u.size, [...(m.get(u.size) ?? []), u]));
-    return [...m].map(([size, us]) => ({ size, us: [...us].sort((a, b) => Number(b.subgroup) - Number(a.subgroup)) }));
-  }, [unions]);
-  const tallest = Math.max(...columns.map((c) => c.us.length));
+  // One row for each union, from the smallest to the largest.
+  const rows = useMemo(() => [...unions].sort((x, y) => x.size - y.size || x.mask - y.mask), [unions]);
   const lay = (w: number, h: number) => {
-    const [x0, x1] = [16, w - 16];
-    const r = Math.max(2.4, Math.min(8, (h - 150) / tallest / 2, (x1 - x0) / 46));
-    return { X: (v: number) => x0 + ((x1 - x0) * v) / G.n, r, base: h - 92 };
+    const [x0, x1, top] = [12, w - 34, 34];
+    return { X: (v: number) => x0 + ((x1 - x0) * v) / G.n, top, tall: (h - 44 - top) / rows.length, base: h - 44 };
   };
   const chosen = cs.flatMap((c, i) => (now.mask & (1 << i) ? [{ i, size: c.length }] : []));
 
@@ -66,50 +60,48 @@ export function ClassSums() {
           height={400}
           label={`All ${unions.length} unions of classes by size. ${fits.length} have a size that divides ${G.n}. The chosen one has ${now.size} elements.`}
           draw={(ctx, { width: w, height: h }) => {
-            const { X, r, base } = lay(w, h);
+            const { X, top, tall, base } = lay(w, h);
             const FONT = '12px ui-sans-serif, system-ui, sans-serif';
-            label(ctx, 'every union of classes that includes e, by size', 16, 16, INK.dim, 'left', FONT);
+            label(ctx, 'every union of classes that includes e, one to a row', 12, 16, INK.dim, 'left', FONT);
+            const gap = tall > 9 ? 2 : tall > 6 ? 1 : 0.5;
+            rows.forEach((u, k) => {
+              const y = top + k * tall;
+              const on = u === now;
+              ctx.globalAlpha = on || u.divides ? 1 : 0.4;
+              let at = 0;
+              cs.forEach((c, i) => {
+                if (!(u.mask & (1 << i))) return;
+                ctx.fillStyle = colour(i);
+                ctx.fillRect(X(at), y + gap / 2, Math.max(1.5, X(at + c.length) - X(at) - 1), tall - gap);
+                if (on && tall > 13 && X(c.length) - X(0) > 18) mark(ctx, String(c.length), (X(at) + X(at + c.length)) / 2, y + tall / 2, 12);
+                at += c.length;
+              });
+              ctx.globalAlpha = 1;
+              if (on || tall >= 12) label(ctx, String(u.size), w - 6, y + tall / 2, u.subgroup ? INK.chosen : u.divides ? INK.bad : on ? INK.home : INK.dim, 'right', `${on || u.divides ? '700 ' : ''}${FONT}`);
+            });
+            // A row that ends on one of these lines has a size that divides the order.
+            let last = -99;
             for (const d of divisors) {
-              line(ctx, X(d), 32, X(d), base + 6, alpha(INK.b, 0.35));
-              if (d === G.n || X(d) - X(divisors[divisors.indexOf(d) - 1] ?? -99) > 17) label(ctx, String(d), X(d), base + 18, INK.b, 'center', FONT);
+              line(ctx, X(d), top - 4, X(d), base + 5, alpha(INK.b, 0.75));
+              if (X(d) - last < 17) continue;
+              label(ctx, String(d), X(d), base + 14, INK.b, 'center', FONT);
+              last = X(d);
             }
-            label(ctx, `sizes that divide ${G.n}`, 16, base + 36, INK.b, 'left', FONT);
-            for (const { size, us } of columns) us.forEach((u, k) => {
-              const [x, y] = [X(size), base - r - 2 * r * k];
-              ctx.fillStyle = u.subgroup ? INK.chosen : u.divides ? INK.bad : INK.idle;
-              ctx.beginPath();
-              ctx.arc(x, y, u.subgroup ? r + 1.5 : r * 0.85, 0, 2 * Math.PI);
-              ctx.fill();
-              if (u === now) {
-                ctx.strokeStyle = INK.home;
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.arc(x, y, r + 4, 0, 2 * Math.PI);
-                ctx.stroke();
-              }
-            });
-            // The chosen classes laid end to end.
-            let at = 0;
-            for (const { i, size } of chosen) {
-              const [a, b] = [X(at), X(at + size)];
-              ctx.fillStyle = colour(i);
-              ctx.fillRect(a, h - 40, Math.max(1.5, b - a - 1), 26);
-              if (b - a > 16) mark(ctx, String(size), (a + b) / 2, h - 27, 13);
-              at += size;
-            }
-            ctx.strokeStyle = INK.muted;
-            ctx.lineWidth = 1;
-            ctx.strokeRect(X(0), h - 40, X(G.n) - X(0), 26);
+            label(ctx, `sizes that divide ${G.n}`, 12, base + 33, INK.b, 'left', FONT);
+            const k = rows.indexOf(now);
+            ctx.strokeStyle = INK.home;
+            ctx.lineWidth = 2;
+            ctx.strokeRect(X(0) - 2, top + k * tall - 1, X(now.size) - X(0) + 3, tall + 2);
           }}
-          onTap={(x, y, { width: w, height: h }) => {
-            const { X, r, base } = lay(w, h);
-            let best: number | null = null;
-            let d = 18;
-            for (const { size, us } of columns) us.forEach((u, k) => {
-              const q = Math.hypot(X(size) - x, base - r - 2 * r * k - y);
-              if (q < d) [best, d] = [u.mask, q];
-            });
-            if (best !== null) setMask(best);
+          onTap={(_, y, { width: w, height: h }) => {
+            const { top, tall } = lay(w, h);
+            const k = Math.floor((y - top) / tall);
+            if (rows[k]) setMask(rows[k].mask);
+          }}
+          onKey={(key) => {
+            if (key !== 'ArrowDown' && key !== 'ArrowUp') return false;
+            setMask((rows[rows.indexOf(now) + (key === 'ArrowDown' ? 1 : -1)] ?? now).mask);
+            return true;
           }}
         />
         <GraphView
@@ -153,7 +145,7 @@ export function ClassSums() {
         </div>
         <DemoCallout>
           <span className="block">
-            {chosen.map((c) => c.size).join(' + ')} = <strong>{now.size}</strong>.{' '}
+            {chosen.length > 1 && `${chosen.map((c) => c.size).join(' + ')} = `}<strong>{now.size}</strong>.{' '}
             {now.size === 1 ? 'Only the identity, which is always a normal subgroup.' : now.size === G.n ? 'That is the whole group.' : now.subgroup ? `It divides ${G.n}, and these elements do form a normal subgroup.` : now.divides ? `It divides ${G.n}, but these elements are not closed under multiplication.` : `It does not divide ${G.n}, so by Lagrange this cannot be a subgroup.`}
           </span>
           {normal.length === 2 ? (fits.length === 2 ? <>No sum but 1 and {G.n} divides {G.n}. That settles it by arithmetic: this group is <strong>simple</strong>.</> : <>This group is <strong>simple</strong>. {several(fits.length - 2, 'other union has', 'other unions have')} a size that divides {G.n}, but none of them is closed.</>)

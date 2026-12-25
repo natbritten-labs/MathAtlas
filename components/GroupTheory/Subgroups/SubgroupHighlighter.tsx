@@ -100,8 +100,8 @@ export function SubgroupHighlighter() {
                 ctx.stroke();
               }
               const len = texts[f].replace(/[_{}^]/g, '').length;
-              const size = Math.min(13, (r * 1.8) / (len * 0.56));
-              if (size >= 7.5) mark(ctx, texts[f], q.x, q.y + 0.5, size);
+              const size = Math.min(13, (r * (alone ? 1.66 : 1.5)) / (len * 0.56));
+              if (size >= 9) mark(ctx, texts[f], q.x, q.y + 0.5, size);
             });
           }}
           onTap={(x, y) => {

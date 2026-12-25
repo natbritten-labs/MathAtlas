@@ -68,6 +68,8 @@ export function GraphView({
   const orientation = turnRef ?? own;
   const zoom = useRef(0);
   const spots = useRef<Spot[]>([]);
+  /** The dots whose words are on show, so that words do not flicker as the diagram turns. */
+  const worded = useRef(new Set<number>());
   const radius = useRef(1);
 
   const dot = (i: number) => (size?.(i) ?? 1) * Math.max(3.4, Math.min(11, 62 / Math.sqrt(n)));
@@ -158,11 +160,25 @@ export function GraphView({
           ctx.closePath();
           ctx.fill();
         }
-        if (text) for (const it of items) {
-          if (it.dot < 0) continue;
-          const p = at[it.dot];
-          const t = text(it.dot);
-          if (t) label(ctx, t, p.x, p.y - dot(it.dot) * p.s - 9, p.z > -0.35 ? INK.text : INK.muted, 'center', `${n > 14 ? 11 : 13}px ui-sans-serif, system-ui, sans-serif`);
+        if (text) {
+          // The nearest words first, and none on top of another.
+          const px = n > 14 ? 11 : 13;
+          const taken: [number, number, number][] = [];
+          const shown = new Set<number>();
+          const near = (i: number) => at[i].z + (worded.current.has(i) ? 0.3 : 0);
+          for (const { dot: i } of items.filter((it) => it.dot >= 0).sort((a, b) => near(b.dot) - near(a.dot))) {
+            const p = at[i];
+            const t = text(i);
+            if (!t) continue;
+            const [up, half] = [p.y - dot(i) * p.s - 9, (t.replace(/[_^{}]/g, '').length * px * 0.55) / 2 + 2];
+            // Words stay inside the picture.
+            const [x, y] = [Math.max(half + 2, Math.min(view.width - half - 2, p.x)), up < 9 ? p.y + dot(i) * p.s + 10 : up];
+            if (taken.some(([a, b, c]) => Math.abs(a - x) < c + half && Math.abs(b - y) < px + 2)) continue;
+            taken.push([x, y, half]);
+            shown.add(i);
+            label(ctx, t, x, y, p.z > -0.35 ? INK.text : INK.muted, 'center', `${px}px ui-sans-serif, system-ui, sans-serif`);
+          }
+          worded.current = shown;
         }
         over?.(ctx, (i) => at[i], view);
       }}

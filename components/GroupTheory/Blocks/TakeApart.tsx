@@ -147,11 +147,11 @@ export function TakeApart() {
               ctx.strokeStyle = on ? INK.home : INK.muted;
               ctx.lineWidth = 1.2;
               ctx.beginPath();
-              if (px < 7) ctx.arc(at[i].x, at[i].y, on ? 8 : 5, 0, 2 * Math.PI);
+              if (px < 9) ctx.arc(at[i].x, at[i].y, on ? 8 : 5, 0, 2 * Math.PI);
               else ctx.roundRect(at[i].x - wide / 2, at[i].y - 12, wide, 24, 12);
               ctx.fill();
               ctx.stroke();
-              if (px >= 7) mark(ctx, text, at[i].x, at[i].y, px, on ? '#020617' : INK.text);
+              if (px >= 9) mark(ctx, text, at[i].x, at[i].y, px, on ? '#020617' : INK.text);
             });
           }}
           onTap={(x, y) => {
