@@ -215,7 +215,7 @@ export const allWords = (n: number): boolean[][] => Array.from({ length: Number(
 export const spell = (w: Word): string => w.map((u) => (u ? '(' : ')')).join('');
 
 /** Loday's corner for a tree (2004): for each node, the leaves on its left times the leaves on its right. */
-export function lodayPoint(t: Tree): number[] {
+function lodayPoint(t: Tree): number[] {
   const leaves = (k: number): number => (k < 0 ? 1 : leaves(t.left[k]) + leaves(t.right[k]));
   return t.left.map((l, k) => leaves(l) * leaves(t.right[k]));
 }

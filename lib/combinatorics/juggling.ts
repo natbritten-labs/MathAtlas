@@ -15,7 +15,7 @@ export function readPattern(text: string, highest = 15): Reading {
 }
 
 /** The beat, within one period, on which each throw lands. */
-export const landings = (throws: readonly number[]): number[] => throws.map((v, i) => (((i + v) % throws.length) + throws.length) % throws.length);
+const landings = (throws: readonly number[]): number[] => throws.map((v, i) => (((i + v) % throws.length) + throws.length) % throws.length);
 
 /** Pairs of throws that land together, which one hand cannot catch. */
 export function collisions(throws: readonly number[]): [number, number][] {

@@ -149,7 +149,7 @@ const stretch = (a: Series, k: number, n: number): Series => Array.from({ length
  * Alkyl groups by size: a carbon with three places for smaller groups, counted up to any
  * rearrangement of the three. R = 1 + z (R(z)³ + 3 R(z) R(z²) + 2 R(z³)) / 6.
  */
-export function alkylCounts(n: number): bigint[] {
+function alkylCounts(n: number): bigint[] {
   const R: Series = new Array<bigint>(n + 1).fill(BigInt(0));
   R[0] = BigInt(1);
   for (let m = 1; m <= n; m++) {

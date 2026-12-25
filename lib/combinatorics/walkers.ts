@@ -125,7 +125,7 @@ export function apartChance(starts: readonly number[], ends: readonly number[], 
 
 /* A planar network with a weight on every road. */
 
-export interface Road {
+interface Road {
   from: number;
   to: number;
   weight: number;
@@ -168,7 +168,7 @@ export function threeLineNetwork(w: readonly number[]): Network {
 }
 
 /** All routes between two junctions, as lists of road numbers. */
-export function networkRoutes(net: Network, from: number, to: number): number[][] {
+function networkRoutes(net: Network, from: number, to: number): number[][] {
   if (from === to) return [[]];
   return net.roads.flatMap((r, i) => (r.from === from && net.spots[r.from][0] < net.spots[to][0] ? networkRoutes(net, r.to, to).map((rest) => [i, ...rest]) : []));
 }

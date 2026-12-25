@@ -6,7 +6,7 @@ import { SvgMathText } from '@/components/shared/MathText';
 import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
 import { several } from '@/components/Fractals/shared/kit';
 
-export { CanvasBox, DemoCallout, Key, Legend, PlayButtons, clamp, count, cssPoint, disc, drawAxes, drawCurve, fitBox, label, line, makePlot, percent, polyline, rgb, several, tick, ticks, useCanvas, useSimLoop, useStill } from '@/components/Fractals/shared/kit';
+export { DemoCallout, Key, Legend, clamp, count, cssPoint, disc, drawAxes, drawCurve, label, line, makePlot, percent, polyline, rgb, several, useCanvas, useSimLoop, useStill } from '@/components/Fractals/shared/kit';
 export { TextField } from '@/components/Codes/shared/Kit';
 export { WRAP_STAT } from '@/components/CollatzConjecture/shared/chart';
 
@@ -44,7 +44,7 @@ export const INK = {
 };
 
 /** Ten tints that stay apart without red–green vision when they carry a letter too. */
-export const TINTS = ['#fb923c', '#38bdf8', '#fde047', '#2dd4bf', '#e879f9', '#a3e635', '#fb7185', '#a78bfa', '#e2e8f0', '#fbbf9d'] as const;
+const TINTS = ['#fb923c', '#38bdf8', '#fde047', '#2dd4bf', '#e879f9', '#a3e635', '#fb7185', '#a78bfa', '#e2e8f0', '#fbbf9d'] as const;
 export const tint = (i: number): string => TINTS[((i % TINTS.length) + TINTS.length) % TINTS.length];
 
 export const SANS = 'ui-sans-serif, system-ui, sans-serif';

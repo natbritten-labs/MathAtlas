@@ -118,7 +118,7 @@ export function kasteleynCount(r: Region): bigint {
 export const NORTH = 1;
 export const SOUTH = 2;
 export const WEST = 3;
-export const EAST = 4;
+const EAST = 4;
 /** Added to the direction of a domino made in the latest step. */
 export const FRESH = 4;
 /** How each kind of domino slides: x to the right, y down. */

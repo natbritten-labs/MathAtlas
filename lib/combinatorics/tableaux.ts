@@ -16,7 +16,7 @@ export interface Bump {
 }
 
 /** Schensted's insertion of one number: it takes the place of the first larger number in the row, which moves to the next row. */
-export function insert(t: Tableau, value: number): { tableau: number[][]; bumps: Bump[] } {
+function insert(t: Tableau, value: number): { tableau: number[][]; bumps: Bump[] } {
   const tableau = t.map((r) => [...r]);
   const bumps: Bump[] = [];
   let v = value;
