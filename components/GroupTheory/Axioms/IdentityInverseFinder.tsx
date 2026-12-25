@@ -4,9 +4,9 @@ import React, { useMemo, useState } from 'react';
 import { describe } from '@/lib/group-theory/catalogue';
 import { fromTable } from '@/lib/group-theory/finite';
 import { MathText } from '@/components/shared/MathText';
-import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, SERIES } from '../shared/kit';
+import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, OptionGroup, SERIES } from '../shared/kit';
 
-const NAMES = ['a', 'b', 'c', 'd', 'f'];
+const NAMES = ['a', 'b', 'c', 'd'];
 
 export interface Verdict {
   identity: number | null;
@@ -31,18 +31,19 @@ export function judge(n: number, t: readonly number[]): Verdict {
   return { identity, stuck, triple, triples };
 }
 const START: Record<string, number[]> = {
+  'Nearly right': [0, 1, 2, 3, 1, 0, 3, 2, 2, 3, 1, 0, 3, 2, 0, 0],
   // Subtraction on a clock with four hours.
   'Subtract': [0, 3, 2, 1, 1, 0, 3, 2, 2, 1, 0, 3, 3, 2, 1, 0],
   'Larger one': [0, 1, 2, 3, 1, 1, 2, 3, 2, 2, 2, 3, 3, 3, 3, 3],
   'Clock': [0, 1, 2, 3, 1, 2, 3, 0, 2, 3, 0, 1, 3, 0, 1, 2],
   'Klein': [0, 1, 2, 3, 1, 0, 3, 2, 2, 3, 0, 1, 3, 2, 1, 0],
 };
-const ALMOST = [0, 1, 2, 3, 1, 0, 3, 2, 2, 3, 1, 0, 3, 2, 0, 0];
 
 /** Write your own rule for combining four things, and find out which axioms it breaks. */
 export function IdentityInverseFinder() {
   const n = 4;
-  const [table, setTable] = useState<readonly number[]>(ALMOST);
+  const [table, setTable] = useState<readonly number[]>(START['Nearly right']);
+  const [from, setFrom] = useState('Nearly right');
   const v = useMemo(() => judge(n, table), [table]);
   const good = v.identity !== null && !v.stuck.length && !v.triple;
   const name = useMemo(() => {
@@ -111,8 +112,11 @@ export function IdentityInverseFinder() {
           )}
         </DemoCallout>
         <div className="flex flex-wrap gap-2">
-          <ActionButton onClick={() => setTable(ALMOST)}>Broken</ActionButton>
-          {Object.entries(START).map(([k, t]) => <ActionButton key={k} onClick={() => setTable(t)}>{k}</ActionButton>)}
+          <OptionGroup aria-label="Table to start from" options={Object.keys(START).map((k) => ({ value: k, label: k }))} value={from} onValueChange={(k) => {
+            setFrom(k);
+            setTable(START[k]);
+          }} />
+          <ActionButton onClick={() => setTable(START[from])} disabled={table === START[from]}>Start again</ActionButton>
         </div>
         <DemoNote>Where two brackets disagree, the boxes used by the first way are ringed in blue and those used by the second in yellow.</DemoNote>
       </DemoControls>

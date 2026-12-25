@@ -91,6 +91,15 @@ export function TextBox({ label, value, onChange, error, placeholder }: { label:
   );
 }
 
+/** Dark lettering on a bright shape, which needs no halo. */
+export function mark(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, size: number, colour = '#020617') {
+  ctx.fillStyle = colour;
+  ctx.font = `700 ${size.toFixed(1)}px ui-sans-serif, system-ui, sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text, x, y);
+}
+
 export const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
 /** Two panels side by side, stacked on phones. */

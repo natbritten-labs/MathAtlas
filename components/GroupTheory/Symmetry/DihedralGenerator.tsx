@@ -3,7 +3,7 @@
 import React, { useRef, useState } from 'react';
 import { gcd } from '@/lib/group-theory/perm';
 import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
-import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoStat, INK, LabeledSlider, OptionGroup, ToggleButton, alpha, blend, cssPoint, label, useCanvas } from '../shared/kit';
+import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoStat, INK, LabeledSlider, OptionGroup, ToggleButton, alpha, blend, cssPoint, mark, useCanvas } from '../shared/kit';
 
 type Pt = readonly [number, number];
 const DEG = Math.PI / 180;
@@ -84,7 +84,7 @@ export function DihedralGenerator() {
       ctx.beginPath();
       ctx.arc(cx + R * x, cy - R * y, 9, 0, 2 * Math.PI);
       ctx.fill();
-      label(ctx, i ? 'n' : 'm', cx + (R + 0) * x, cy - R * y, '#020617', 'center', '600 12px ui-sans-serif, system-ui, sans-serif');
+      mark(ctx, i ? 'n' : 'm', cx + R * x, cy - R * y, 14);
     }
   }, [strokes, base, between, odd, images, shown, live.current]);
 

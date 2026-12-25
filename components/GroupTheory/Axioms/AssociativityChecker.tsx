@@ -46,7 +46,7 @@ export function AssociativityChecker() {
         height={420}
         turnRef={turnRef}
         spin={0.2}
-        scale={0.33}
+        scale={0.3}
         draw={(ctx, view) => {
           drawGround(ctx, view, bad.length ? INK.bad : INK.chosen, 0.15);
           const failing = new Set(bad);

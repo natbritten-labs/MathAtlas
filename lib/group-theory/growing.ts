@@ -72,10 +72,31 @@ export function ball<E>(G: InfiniteGroup<E>, radius: number, cap = 6000): Ball {
   return { distance, places: G.place ? elements.map(G.place) : null, edges, parent, letter, spheres, full };
 }
 
+/** A tree in space. Each branch leaves at right angles, in a plane turned a quarter from the last, and is shorter than the one before. */
+function treePlace(w: string): [number, number, number] {
+  let at: [number, number, number] = [0, 0, 0];
+  // Where +a, +b and the direction out of their plane point.
+  let [a, b, c]: [number, number, number][] = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+  const flip = (v: [number, number, number]): [number, number, number] => [-v[0], -v[1], -v[2]];
+  let step = 1;
+  for (const s of w) {
+    const letter = Number(s);
+    const d = letter < 2 ? a : b;
+    const k = (letter % 2 ? -1 : 1) * step;
+    at = [at[0] + k * d[0], at[1] + k * d[1], at[2] + k * d[2]];
+    // Turn a quarter about the direction of travel.
+    if (letter < 2) [b, c] = [c, flip(b)];
+    else [a, c] = [c, flip(a)];
+    step *= 0.5;
+  }
+  return at;
+}
+
 const free: InfiniteGroup<string> = {
   id: 'free', name: 'Free group', letters: ['a', 'A', 'b', 'B'], inverse: [1, 0, 3, 2], identity: '',
   step: (w, s) => (w && Number(w.at(-1)) === (s ^ 1) ? w.slice(0, -1) : w + s),
   key: (w) => w,
+  place: treePlace,
   about: 'No rules at all, so no path ever comes back except by retracing its steps.',
 };
 type Z3 = readonly [number, number, number];
@@ -95,6 +116,17 @@ const heisenberg: InfiniteGroup<Z3> = {
   place: ([x, y, z]) => [x, y, (z - (x * y) / 2) * 0.8],
   about: 'Go round a square on the ground and you come back one floor higher. Going round a larger square climbs by its area.',
 };
+/** Half a turn about one point and a third of a turn about another; between them is a corner of the usual tile for whole-number matrices. */
+const MODULAR_GAP = Math.acosh(2 / Math.sqrt(3));
+let modularMovesMade: DiscMotion[] | null = null;
+const modularMove = (s: number) => {
+  modularMovesMade ??= [
+    discCompose(discCompose(discSlide(MODULAR_GAP), discTurn(Math.PI)), discSlide(-MODULAR_GAP)),
+    discTurn((2 * Math.PI) / 3),
+    discTurn((-2 * Math.PI) / 3),
+  ];
+  return modularMovesMade[s];
+};
 /** Z_2 * Z_3, which is the group of whole-number matrices of determinant one, up to sign. */
 const modular: InfiniteGroup<string> = {
   id: 'modular', name: 'Modular group', letters: ['s', 'u', 'U'], inverse: [0, 2, 1], identity: '',
@@ -106,6 +138,11 @@ const modular: InfiniteGroup<string> = {
     return Number(last) === s ? w.slice(0, -1) + (3 - s) : w.slice(0, -1);
   },
   key: (w) => w,
+  disc: true,
+  place: (w) => {
+    const z = discApply([...w].reduce((m, s) => discCompose(m, modularMove(Number(s))), discTurn(0)), discApply(discSlide(0.27), [0, 0]));
+    return [z[0], z[1], 0];
+  },
   about: 'Rules s² = e and u³ = e and no others: triangles strung together like a tree. Number theorists meet it as whole-number matrices of determinant one, up to sign.',
 };
 /** x ↦ 2^n x + m/2^k. Elements are kept as (n, numerator, k) with the fraction in lowest terms. */
