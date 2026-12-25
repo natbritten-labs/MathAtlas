@@ -71,4 +71,11 @@ export const SCHANUEL_PAGES: LessonInfo[] = [
     description: 'Grow a family of numbers that are all free of each other, ask about any number you can type, and see how large the denominator of e + π would have to be',
     demoCount: 3,
   },
+  {
+    slug: 'four-and-six-exponentials',
+    title: 'Four and Six Exponentials',
+    shortTitle: 'Six Exponentials',
+    description: 'Hunt for a t that makes two powers whole at once, fill a grid that can never be all algebraic, and turn a ray among the logarithms',
+    demoCount: 3,
+  },
 ];
