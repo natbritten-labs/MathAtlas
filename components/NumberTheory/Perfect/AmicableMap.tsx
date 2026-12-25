@@ -57,7 +57,7 @@ export function AmicableMap() {
             const X = (v: number) => w / 2 + (v - view.x) * k;
             const Y = (v: number) => h / 2 - (v - view.y) * k;
             const [x0, x1, y0, y1] = [view.x - w / 2 / k, view.x + w / 2 / k, view.y - h / 2 / k, view.y + h / 2 / k];
-            for (const t of niceTicks(Math.max(0, x0), x1, 5)) { segment(ctx, X(t), 0, X(t), h, INK.grid); text(ctx, tickText(t), X(t) + 3, h - 9, { size: 11, align: 'left', colour: INK.dim }); }
+            for (const t of niceTicks(Math.max(0, x0), x1, 5)) { segment(ctx, X(t), 0, X(t), h, INK.grid); if (t > 0 && X(t) < w - 34) text(ctx, tickText(t), X(t) + 3, h - 9, { size: 11, align: 'left', colour: INK.dim }); }
             for (const t of niceTicks(Math.max(0, y0), y1, 5)) { segment(ctx, 0, Y(t), w, Y(t), INK.grid); text(ctx, tickText(t), 4, Y(t) - 8, { size: 11, align: 'left', colour: INK.dim }); }
             segment(ctx, X(0), Y(0), X(LIMIT * 4), Y(LIMIT * 4), INK.axis, 1.5, [7, 5]);
             if (!table) return;

@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, LabeledSlider } from '@/components/shared/DemoControls';
 import { sieveOfEratosthenes } from '@/lib/number-theory/primes';
-import { Board, Key, Reading, Readings, Stage, clamp, count, plural, text, useLoop, useStill } from '../shared/Kit';
+import { Board, Key, Reading, Readings, Stage, clamp, count, plural, text, useLoop, useStill, useWidth } from '../shared/Kit';
 import { INK, alpha, piece } from '../shared/palette';
 
 const LIMIT = 1200;
@@ -17,13 +17,15 @@ const LEAST = (() => {
 
 /** Drums on a wall of numbers: each prime beats once every p numbers, and what no drum strikes is prime. */
 export function SieveOfEratosthenes() {
-  const box = useRef<HTMLDivElement>(null);
   const still = useStill();
-  const [columns, setColumns] = useState(30);
+  const [box, wide] = useWidth<HTMLDivElement>();
+  const [chosen, setChosen] = useState<number | null>(null);
+  // Until a width is chosen, rows are short enough on a phone for the numbers to be read.
+  const columns = chosen ?? (wide < 480 ? 18 : 30);
   const [used, setUsed] = useState(2);
   const [beat, setBeat] = useState<number | null>(null);
   const [picked, setPicked] = useState<number | null>(null);
-  const rows = columns < 14 ? 26 : columns < 24 ? 22 : 18;
+  const rows = columns < 14 ? 26 : columns < 24 ? 20 : 18;
   const last = Math.min(LIMIT, rows * columns);
   const needed = useMemo(() => PRIMES.filter((p) => p * p <= last), [last]);
   const drums = needed.slice(0, Math.min(used, needed.length));
@@ -68,7 +70,7 @@ export function SieveOfEratosthenes() {
               ctx.fillStyle = n === 1 ? INK.panel : p ? alpha(piece(at + 1), fresh ? 0.95 : 0.34) : done ? INK.prime : INK.panel;
               const grow = fresh ? 1.5 : 0;
               ctx.fillRect(x + 1 - grow, y + 1 - grow, s - 2 + 2 * grow, s - 2 + 2 * grow);
-              if (s >= 17) text(ctx, String(n), x + s / 2, y + s / 2 + 0.5, { size: clamp(s * 0.4, 9, 13), colour: !p && done && n > 1 ? INK.background : p ? INK.dim : INK.text, mono: true });
+              if (s >= 15.5) text(ctx, String(n), x + s / 2, y + s / 2 + 0.5, { size: clamp(s * 0.4, 9, 13), colour: !p && done && n > 1 ? INK.background : p ? INK.dim : INK.text, mono: true });
               if (picked && n % picked === 0 && LEAST[n]) {
                 ctx.strokeStyle = INK.white;
                 ctx.lineWidth = 1.5;
@@ -98,7 +100,7 @@ export function SieveOfEratosthenes() {
           <ActionButton onClick={() => { setBeat(null); setUsed(needed.length); }} disabled={done}>Play them all</ActionButton>
           <ActionButton onClick={() => { setBeat(null); setUsed(0); setPicked(null); }}>Start again</ActionButton>
         </div>
-        <LabeledSlider label="Numbers in a row" value={columns} min={6} max={40} onValueChange={(v) => { setBeat(null); setColumns(v); }} />
+        <LabeledSlider label="Numbers in a row" value={columns} min={6} max={40} onValueChange={(v) => { setBeat(null); setChosen(v); }} />
         <DemoCallout tone={done ? 'amber' : undefined}>
           {done
             ? `The last drum needed was ${needed[needed.length - 1] ?? 'none'}. A number up to ${count(last)} that is not prime has a factor no bigger than its square root, ${Math.sqrt(last).toFixed(1)}, so whatever is left standing is prime.`

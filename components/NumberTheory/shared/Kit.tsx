@@ -4,10 +4,11 @@ import React, { useRef } from 'react';
 import { panZoomKey, useWheelZoom } from '@/hooks/useWheelZoom';
 import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
 import { ActionButton } from '@/components/shared/DemoControls';
+import { withMath } from '@/components/shared/MathText';
 import { useCanvas } from '@/components/Complexity/shared/canvas';
 import { INK } from './palette';
 
-export { Board, Caption, Key, Panels, TextField, plural } from '@/components/Codes/shared/Kit';
+export { Board, Key, Panels, TextField, plural } from '@/components/Codes/shared/Kit';
 export { PixelSvg, linear, niceTicks, tickText, useLoop, useWidth } from '@/components/CollatzConjecture/shared/chart';
 export { Axes } from '@/components/Codes/shared/Kit';
 export { useStill } from '@/components/Fractals/shared/kit';
@@ -133,11 +134,15 @@ export function segment(ctx: CanvasRenderingContext2D, x0: number, y0: number, x
 }
 
 /** A big readout inside a board: a short name over a value. */
+export function Caption({ children }: { children: React.ReactNode }) {
+  return <p className="text-xs" style={{ color: INK.dim }}>{withMath(children)}</p>;
+}
+
 export function Reading({ name, children, colour = INK.text }: { name: React.ReactNode; children: React.ReactNode; colour?: string }) {
   return (
     <div className="min-w-0">
-      <div className="text-[11px] leading-tight" style={{ color: INK.dim }}>{name}</div>
-      <div className="font-mono text-base font-semibold tabular-nums [overflow-wrap:anywhere]" style={{ color: colour }}>{children}</div>
+      <div className="text-[11px] leading-tight" style={{ color: INK.dim }}>{withMath(name)}</div>
+      <div className="font-mono text-base font-semibold tabular-nums [overflow-wrap:anywhere]" style={{ color: colour }}>{withMath(children)}</div>
     </div>
   );
 }

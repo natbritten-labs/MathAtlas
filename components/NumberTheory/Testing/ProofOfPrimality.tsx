@@ -44,7 +44,7 @@ export function ProofOfPrimality() {
   const at = clamp(pick, 0, tree.nodes.length - 1);
   const { c } = tree.nodes[at];
   const powers = checkCertificate(held) ?? 0;
-  const spot = (n: Placed, w: number, h: number) => [18 + (n.x / tree.leaves) * (w - 36), tree.depth ? 28 + (n.depth / tree.depth) * (h - 62) : h / 2] as const;
+  const spot = (n: Placed, w: number, h: number) => [18 + (n.x / tree.leaves) * (w - 36), tree.depth ? 34 + (n.depth / tree.depth) * (h - 68) : h / 2] as const;
   return (
     <DemoFrame>
       <Board>
@@ -79,7 +79,7 @@ export function ProofOfPrimality() {
               const lx = clamp(x, half + 2, w - half - 2);
               if (used.some((q) => Math.abs(q.y - y) < 14 && Math.abs(q.x - lx) < q.half + half + 5)) continue;
               used.push({ x: lx, y, half });
-              text(ctx, s, lx, y + 18, { size: 12, mono: true, halo: true, colour: i === at ? INK.prime : INK.text });
+              text(ctx, s, lx, tree.nodes[i].depth ? y + 18 : y - 17, { size: 12, mono: true, halo: true, colour: i === at ? INK.prime : INK.text });
             }
             if (!tree.depth) segment(ctx, w / 2, h / 2, w / 2, h / 2, alpha(INK.white, 0));
           }}

@@ -45,7 +45,7 @@ export function PerfectNumberBuilder() {
   return (
     <DemoFrame>
       <Board>
-        <Caption>Start with 4. Square, take away 2, keep the remainder on division by 2^{p} − 1. Each row is one result in binary, and the last row decides.</Caption>
+        <Caption>Start with 4. Square, take away 2, keep the remainder on division by {`2^${p} − 1`}. Each row is one result in binary, and the last row decides.</Caption>
         <Stage
           height="clamp(280px, 50vw, 420px)"
           label={`${p - 1} rows of ${p} binary digits. The last row is ${prime ? 'all zeros' : 'not zero'}.`}
@@ -67,7 +67,7 @@ export function PerfectNumberBuilder() {
         </Readings>
         {prime && (
           <div className="space-y-1 rounded-lg p-3" style={{ background: INK.panel }}>
-            <Caption>2^{p - 1} × (2^{p} − 1), which equals the sum of its smaller divisors</Caption>
+            <Caption>{`2^${p - 1} × (2^${p} − 1)`}, which equals the sum of its smaller divisors</Caption>
             <p className="font-mono text-sm [overflow-wrap:anywhere]" style={{ color: INK.good }}>{showBig(perfect, 60)}</p>
             <p className="font-mono text-[11px] leading-tight [overflow-wrap:anywhere]">In binary: {p <= 61 ? <><span style={{ color: INK.prime }}>{'1'.repeat(p)}</span><span style={{ color: INK.dim }}>{'0'.repeat(p - 1)}</span></> : `${p} ones, then ${p - 1} zeros`}</p>
           </div>

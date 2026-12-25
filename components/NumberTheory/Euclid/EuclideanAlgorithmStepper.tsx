@@ -37,7 +37,9 @@ export function EuclideanAlgorithmStepper() {
   const done = upto >= all.length;
   useLoop(box, !done, (dt) => setShown((v) => v + dt * Math.max(5, all.length / 4)));
   const put = (x: number, y: number) => { setShown(Infinity); setSize([clamp(Math.round(x), 1, MAX), clamp(Math.round(y), 1, 96)]); };
-  const scale = (w: number, h: number) => Math.min((w - 70) / MAX, (h - 56) / 96);
+  // The rectangle nearly fills the frame. The scale is settled when a drag begins, so the corner stays under the finger.
+  const [frame, setFrame] = useState<[number, number]>([84, 60]);
+  const scale = (w: number, h: number) => Math.min((w - 70) / Math.min(MAX, frame[0] * 1.25), (h - 56) / Math.min(96, frame[1] * 1.12));
   return (
     <DemoFrame>
       <Board boardRef={box}>
@@ -45,9 +47,10 @@ export function EuclideanAlgorithmStepper() {
           height="clamp(280px, 62vw, 470px)"
           label={`A ${a} by ${b} rectangle cut into ${all.length} squares. The smallest has side ${g}.`}
           cursor="nwse-resize"
-          deps={[a, b, upto]}
+          deps={[a, b, upto, frame]}
           onDrag={(p) => { const s = scale(p.w, p.h); put((p.x - 40) / s, (p.y - 14) / s); }}
-          onNudge={(r, u) => put(a + r, b - u)}
+          onRelease={() => setFrame([Math.max(30, a), Math.max(20, b)])}
+          onNudge={(r, u) => { put(a + r, b - u); setFrame([Math.max(30, a + r), Math.max(20, b - u)]); }}
           draw={(ctx, w, h) => {
             const s = scale(w, h);
             const [x0, y0] = [40, 14];
@@ -88,7 +91,7 @@ export function EuclideanAlgorithmStepper() {
       <DemoControls>
         <div className="flex flex-wrap gap-2">
           <ActionButton primary onClick={() => setShown(0)} disabled={still}>Cut it slowly</ActionButton>
-          <OptionGroup aria-label="Rectangles to try" value={`${a}×${b}`} options={['84×60', '144×89', '120×96', '100×7', '97×61'].map((v) => ({ value: v, label: v }))} onValueChange={(v) => { const [x, y] = v.split('×').map(Number); put(x, y); }} />
+          <OptionGroup aria-label="Rectangles to try" value={`${a}×${b}`} options={['84×60', '144×89', '120×96', '100×7', '97×61'].map((v) => ({ value: v, label: v }))} onValueChange={(v) => { const [x, y] = v.split('×').map(Number); put(x, y); setFrame([Math.max(30, x), Math.max(20, y)]); }} />
         </div>
         <DemoCallout>
           {a === b

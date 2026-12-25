@@ -7,7 +7,7 @@ import { rhoPath, rhoRun } from '@/lib/number-theory/factoring';
 import { Board, Caption, Key, PixelSvg, Reading, Readings, Stage, TextField, count, dot, text, useLoop, useStill } from '../shared/Kit';
 import { INK, alpha } from '../shared/palette';
 
-const PRESETS = [{ value: '8051', label: '8051' }, { value: '1294609', label: '1,294,609' }, { value: '4294967297', label: '2^32 + 1' }, { value: '1000036000099', label: '13 digits' }, { value: '1000000016000000063', label: '19 digits' }];
+const PRESETS = [{ value: '8051', label: '8051' }, { value: '603089', label: '603,089' }, { value: '4294967297', label: '2^32 + 1' }, { value: '1000036000099', label: '13 digits' }, { value: '1000000016000000063', label: '19 digits' }];
 const CHOICES = Array.from({ length: 32 }, (_, i) => i + 1);
 const ONE = BigInt(1);
 
@@ -15,8 +15,8 @@ const ONE = BigInt(1);
 export function PollardsRho() {
   const box = useRef<HTMLDivElement>(null);
   const still = useStill();
-  const [typed, setTyped] = useState('1294609');
-  const [n, setN] = useState(BigInt(1294609));
+  const [typed, setTyped] = useState('603089');
+  const [n, setN] = useState(BigInt(603089));
   const [c, setC] = useState(1);
   const [t, setT] = useState(0);
   const [running, setRunning] = useState(true);
@@ -53,10 +53,14 @@ export function PollardsRho() {
           draw={(ctx, w, h) => {
             // One unit per step: the loop is a circle and the stem hangs from its first point.
             const pad = 26;
-            const height = (u: number) => { const R = (loop * u) / (2 * Math.PI); return R + Math.max(R, tail * u); };
+            // Beside a very long stem the loop would vanish, so it is never drawn smaller than SMALL.
+            const SMALL = 44;
+            const radius = (u: number) => Math.max(SMALL, (loop * u) / (2 * Math.PI));
+            const height = (u: number) => radius(u) + Math.max(radius(u), tail * u);
             let u = 1e6;
-            while (height(u) > h - 2 * pad || (loop * u) / Math.PI > w - 2 * pad - 30) u *= 0.97;
-            const R = (loop * u) / (2 * Math.PI);
+            while (u > 1e-4 && (height(u) > h - 2 * pad || 2 * radius(u) > w - 2 * pad - 30)) u *= 0.97;
+            const R = radius(u);
+            const stretched = R > (loop * u) / (2 * Math.PI) + 0.5;
             const [cx, cy] = [w / 2 + 10, (h - height(u)) / 2 + R];
             const spot = (k: number): [number, number] => {
               if (k < tail) return [cx - R, cy + (tail - k) * u];
@@ -79,7 +83,9 @@ export function PollardsRho() {
             const [slow, fast] = [spot(place(now)), spot(place(2 * now))];
             dot(ctx, ...slow, 11, INK.prime, INK.background);
             dot(ctx, ...fast, 7, INK.white, INK.background);
-            if (R > 60) {
+            if (stretched) {
+              ['stem ' + count(tail), 'loop ' + count(loop), '(loop drawn larger', 'than its share)'].forEach((s, i) => text(ctx, s, cx + R + 16, cy - 27 + 18 * i, { size: 13, align: 'left', colour: i === 1 ? INK.other : INK.dim }));
+            } else if (R > 60) {
               text(ctx, `stem ${count(tail)}`, cx, cy - 11, { size: 14, colour: INK.dim });
               text(ctx, `loop ${count(loop)}`, cx, cy + 11, { size: 14, colour: INK.other });
             }

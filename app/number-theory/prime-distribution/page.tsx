@@ -16,7 +16,7 @@ export default function PrimeDistributionPage() {
   return (
     <NumberTheoryPageLayout slug="prime-distribution">
       <Opening title="The Distribution of Primes">
-        One by one, primes seem to turn up as they please. Counted in bulk, they are remarkably regular. At fifteen Gauss filled spare quarters of an hour by counting them in blocks of a thousand, and he noticed that near a large number <em>n</em> about one in ln <em>n</em> is prime. It took a century to prove.
+        One by one, primes seem to turn up as they please. Counted in bulk, they are remarkably regular. At about fifteen Gauss filled spare quarters of an hour by counting them in blocks of a thousand, and he noticed that near a large number <em>n</em> about one in ln <em>n</em> is prime. It took a century to prove.
       </Opening>
 
       <Part

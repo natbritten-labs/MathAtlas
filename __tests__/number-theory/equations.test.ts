@@ -197,3 +197,25 @@ describe('Pell’s equation', () => {
     expect(isPrimeB(b(4657))).toBe(true);
   });
 });
+
+describe('windmill outlines', () => {
+  /** The unit squares covered, doubled so that centres are whole, in the way the demo draws them. */
+  const cells = ([x, y, z]: readonly [number, number, number], hand = 1) => {
+    const out = new Set<string>();
+    const put = (cx: number, cy: number) => out.add(`${hand * cx},${cy}`);
+    for (let i = 0; i < x; i++) for (let j = 0; j < x; j++) put(-x + 2 * i + 1, -x + 2 * j + 1);
+    for (let i = 0; i < y; i++) for (let j = 0; j < z; j++) {
+      let [a, b] = [-x + 2 * i + 1, -x - 2 * j - 1];
+      for (let k = 0; k < 4; k++) { put(a, b); [a, b] = [-b, a]; }
+    }
+    return out;
+  };
+  it('Zagier’s step keeps the outline, mirrored in the middle case', () => {
+    for (const p of [13, 29, 73, 97, 409]) for (const m of windmills(p)) {
+      const mirrored = m[0] >= m[1] - m[2] && m[0] < 2 * m[1];
+      const [a, b] = [cells(m), cells(zagier(m), mirrored ? -1 : 1)];
+      expect(a.size).toBe(p);
+      expect([...a].every((c) => b.has(c)), m.join()).toBe(true);
+    }
+  });
+});

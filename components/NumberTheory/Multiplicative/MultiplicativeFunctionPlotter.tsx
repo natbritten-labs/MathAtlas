@@ -42,16 +42,12 @@ export function MultiplicativeFunctionPlotter() {
   }, [values]);
   const parts = primeFactorization(n).factors.map((q) => ({ p: q.prime, e: q.exponent, v: f(q.prime, q.exponent) }));
   const box = (w: number, h: number) => ({ left: 46, right: w - 10, top: 26, bottom: h - 34 });
-  // Fill the frame, then put axes over the canvas in the same place.
+  // The axes lie over the canvas in the same place.
   const height = 330;
   return (
     <DemoFrame>
       <Board>
         <div className="relative">
-          <PixelSvg height={height} label={`Values up to ${LIMIT}`}>
-            {(w, h) => { const b = box(w, h); return <Axes box={b} x={linear(0, LIMIT, b.left, b.right)} y={linear(lo, hi, b.bottom, b.top + 6)} xTicks={niceTicks(0, LIMIT, w < 480 ? 4 : 8)} yTicks={niceTicks(lo, hi, 5)} xLabel="n" yLabel={mean ? 'average of f(1), …, f(n)' : 'f(n)'} formatY={(v) => (Math.abs(v) < 0.01 && v ? String(v) : tickText(v))} />; }}
-          </PixelSvg>
-          <div className="absolute inset-0">
             <Stage
               height={height}
               label={`A dot for each value. n = ${n} chosen, with value ${show(table[n])}.`}
@@ -72,6 +68,10 @@ export function MultiplicativeFunctionPlotter() {
                 text(ctx, `f(${n}) = ${show(table[n])}`, X(n) + (right ? -10 : 10), clamp(Y(values[n]) - 12, b.top + 8, b.bottom - 10), { size: 13, align: right ? 'right' : 'left', halo: true, mono: true });
               }}
             />
+          <div className="pointer-events-none absolute inset-0">
+            <PixelSvg height={height} label={`Values up to ${LIMIT}`}>
+              {(w, h) => { const b = box(w, h); return <Axes box={b} x={linear(0, LIMIT, b.left, b.right)} y={linear(lo, hi, b.bottom, b.top + 6)} xTicks={niceTicks(0, LIMIT, w < 480 ? 4 : 8)} yTicks={niceTicks(lo, hi, 5)} xLabel="n" yLabel={mean ? 'average of f(1), …, f(n)' : 'f(n)'} formatY={(v) => (Math.abs(v) < 0.01 && v ? String(v) : tickText(v))} />; }}
+            </PixelSvg>
           </div>
         </div>
         {!mean && <Key items={[[piece(0), 'one prime in n'], [piece(1), 'two'], [piece(2), 'three'], [piece(3), 'four']]} />}

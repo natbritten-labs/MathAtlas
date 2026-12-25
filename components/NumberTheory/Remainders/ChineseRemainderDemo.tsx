@@ -37,7 +37,7 @@ export function ChineseRemainderDemo() {
     const [Y, Z] = [y * Math.cos(tilt) - z * Math.sin(tilt), y * Math.sin(tilt) + z * Math.cos(tilt)];
     // Outward normal, turned the same way: positive depth faces the reader.
     const [nx, ny, nz] = [cu * Math.cos(at), su, cu * Math.sin(at)];
-    const s = Math.min(w / 3.05, h / 2.5);
+    const s = Math.min(w / 3.05, h / 2.95);
     const depth = 1 / (1 - Z * 0.12);
     return { x: w / 2 + x * s * depth, y: h / 2 - Y * s * depth, z: Z, face: ny * Math.sin(tilt) + nz * Math.cos(tilt), light: clamp(0.35 + 0.65 * (0.35 * nx + 0.6 * (ny * Math.cos(tilt) - nz * Math.sin(tilt)) + 0.6 * (ny * Math.sin(tilt) + nz * Math.cos(tilt))), 0.08, 1) };
   };
