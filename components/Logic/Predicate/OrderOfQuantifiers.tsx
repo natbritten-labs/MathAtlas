@@ -67,7 +67,7 @@ export function OrderOfQuantifiers() {
                     {all.map((y) => (
                       <td key={y} className="p-0">
                         <button type="button" aria-pressed={likes(x, y)} aria-label={`${PEOPLE[x]} likes ${PEOPLE[y]}`} className="flex h-10 w-full touch-pinch-zoom items-center justify-center rounded text-base focus-visible:outline-2 focus-visible:outline-yellow-300" style={{ background: likes(x, y) ? INK.yes : INK.panel, color: INK.background, outline: fullCol(y) && likes(x, y) ? `2px solid ${INK.good}` : undefined }}
-                          onPointerDown={(e) => { e.currentTarget.releasePointerCapture?.(e.pointerId); brush.current = !likes(x, y); }}
+                          onPointerDown={(e) => { (e.target as Element).releasePointerCapture?.(e.pointerId); brush.current = !likes(x, y); }}
                           onPointerEnter={(e) => e.buttons > 0 && brush.current !== null && paint(x, y, brush.current)}
                           onPointerLeave={(e) => e.buttons > 0 && brush.current !== null && paint(x, y, brush.current)}
                           onClick={() => paint(x, y, !likes(x, y))}>
@@ -85,11 +85,11 @@ export function OrderOfQuantifiers() {
             <Caption>Arrows point from a stronger claim to a weaker one. Press two claims to set yourself a task.</Caption>
             <PixelSvg height={340} label="Six claims with the quantifiers in different orders, and which follows from which">
               {(w, h) => {
+                const half = Math.min(86, w * 0.2 + 3);
                 const at = (id: Id) => {
                   const c = claim(id);
-                  return { x: c.at[0] * w, y: 38 + (c.at[1] / 3) * (h - 80) };
+                  return { x: Math.min(w - half - 3, Math.max(half + 3, c.at[0] * w)), y: 38 + (c.at[1] / 3) * (h - 80) };
                 };
-                const half = Math.min(86, w * 0.2 - 3 + 6);
                 return (
                   <>
                     {ARROWS.map(([a, b]) => {

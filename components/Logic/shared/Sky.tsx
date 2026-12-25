@@ -5,6 +5,7 @@ import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
 import { NEAR, RADIUS, type Thing } from '@/lib/logic/sky';
 import { PixelSvg } from './kit';
 import { INK } from './palette';
+import { holdStill } from '@/components/Functions/shared/Plot';
 
 const clampTo = (v: number) => Math.max(5, Math.min(95, Math.round(v * 10) / 10));
 const SIZE = ['', 'small', 'medium', 'large'];
@@ -74,7 +75,7 @@ export function Sky({ things, onMove, picked, onPick, marks, ring, label = 'The 
                 const r = RADIUS[t.size] * u;
                 const mark = marks?.get(i);
                 return (
-                  <g key={i} data-thing={i} transform={`translate(${t.x * u} ${(100 - t.y) * u})`} role="button" tabIndex={0} aria-label={`${thingText(t, i)}${mark?.text ? `, ${mark.text}` : ''}${locked || !onMove ? '' : '. Arrow keys move it.'}`} aria-pressed={picked === i} className="focus:outline-none focus-visible:[outline:2px_solid_#fde047]" style={{ cursor: locked || !onMove ? 'pointer' : 'grab', touchAction: 'pinch-zoom' }} {...drag}
+                  <g key={i} ref={holdStill} data-thing={i} transform={`translate(${t.x * u} ${(100 - t.y) * u})`} role="button" tabIndex={0} aria-label={`${thingText(t, i)}${mark?.text ? `, ${mark.text}` : ''}${locked || !onMove ? '' : '. Arrow keys move it.'}`} aria-pressed={picked === i} className="focus:outline-none focus-visible:[outline:2px_solid_#fde047]" style={{ cursor: locked || !onMove ? 'pointer' : 'grab', touchAction: 'pinch-zoom' }} {...drag}
                     onKeyDown={(e) => {
                       const d = ({ ArrowLeft: [-3, 0], ArrowRight: [3, 0], ArrowUp: [0, 3], ArrowDown: [0, -3] } as Record<string, [number, number]>)[e.key];
                       if (d && onMove && !locked) onMove(i, clampTo(t.x + d[0]), clampTo(t.y + d[1]));

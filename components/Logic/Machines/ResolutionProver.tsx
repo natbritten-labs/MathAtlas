@@ -69,7 +69,7 @@ function Net({ clauses, picks, onPick }: { clauses: readonly Clause[]; picks: re
 export function ResolutionProver() {
   const input = useArgument(CAKE, 'first-order', refuse);
   const [mine, setMine] = useState<Clause[]>(() => begin(input.argument));
-  const [picks, setPicks] = useState<number[]>([]);
+  const [picks, setPicks] = useState<number[]>([1, 3]);
   const [watch, setWatch] = useState(false);
   const job = useJob('refute');
   const key = `${input.argument.premises.map(show).join(';')}|${show(input.argument.conclusion)}`;

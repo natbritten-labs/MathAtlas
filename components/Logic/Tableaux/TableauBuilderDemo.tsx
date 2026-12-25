@@ -5,7 +5,7 @@ import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat,
 import { letters, not, show, size, type Formula } from '@/lib/logic/formula';
 import { clash, ends, expand, finish, openEnds, readBranch, ready, startTree, suggest, type Tree } from '@/lib/logic/tableau';
 import { Board, Caption, FormulaField, INK, Key, Presets, plural, reduced, useFormula } from '../shared/kit';
-import { TreeView } from './TreeView';
+import { TreeView, opened } from './TreeView';
 
 const MOST = 160;
 const refuse = (f: Formula) => (size(f) > 40 ? 'that is more than the 40 parts this tree has room for' : null);
@@ -14,7 +14,7 @@ const top = (f: Formula, question: string) => startTree([question === 'always' ?
 export function TableauBuilderDemo() {
   const input = useFormula('(p → q) ∧ (q → r) → (p → r)', 'propositional', refuse);
   const [question, setQuestion] = useState('always');
-  const [past, setPast] = useState<Tree[]>(() => [top(input.formula, 'always')]);
+  const [past, setPast] = useState<Tree[]>(() => opened(top(input.formula, 'always'), 2));
   const [end, setEnd] = useState<number | null>(null);
   const [running, setRunning] = useState(false);
   const [of, setOf] = useState(show(input.formula));
@@ -64,7 +64,7 @@ export function TableauBuilderDemo() {
       </Board>
       <DemoControls>
         <div className="flex flex-wrap gap-2">
-          <ActionButton primary disabled={done || full} onClick={() => (running ? setRunning(false) : grow())}>{running ? 'Pause' : 'Let it grow'}</ActionButton>
+          <ActionButton primary disabled={done || full} onClick={() => (running ? setRunning(false) : grow())}>{running && !done ? 'Pause' : 'Let it grow'}</ActionButton>
           <ActionButton disabled={past.length < 2} onClick={() => { setRunning(false); setEnd(null); setPast(past.slice(0, -1)); }}>Take back</ActionButton>
           <ActionButton disabled={past.length < 2} onClick={() => { setRunning(false); setEnd(null); setPast([past[0]]); }}>Start again</ActionButton>
         </div>

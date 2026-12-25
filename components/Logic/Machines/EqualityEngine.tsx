@@ -33,7 +33,7 @@ export function EqualityEngine() {
   const goal = equation(input.argument.conclusion)!;
   const given = useMemo(() => input.argument.premises.map((p) => equation(p)!), [input.argument]);
   const c = useMemo(() => new Closure([...goal], given), [goal, given]);
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useState(2);
   const [why, setWhy] = useState(false);
   const k = Math.min(step, c.merges.length);
   const roots = useMemo(() => {

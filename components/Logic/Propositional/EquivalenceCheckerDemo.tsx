@@ -5,6 +5,7 @@ import { DemoCallout, DemoControls, DemoFrame, DemoStat } from '@/components/sha
 import { letters, type Formula } from '@/lib/logic/formula';
 import { column, rowOf } from '@/lib/logic/truth';
 import { Board, Caption, FormulaField, FormulaText, INK, Key, PixelSvg, Presets, Tf, plural, useFormula } from '../shared/kit';
+import { holdStill } from '@/components/Functions/shared/Plot';
 
 const MOST = 8;
 const few = (f: Formula) => (letters(f).length > MOST ? `at most ${MOST} different letters fit in this picture` : null);
@@ -30,7 +31,7 @@ function Picture({ cells, across, label, paint, at, onPick }: { cells: number; a
             const y = Math.floor(i / across) * ch;
             const c = paint(i);
             return (
-              <g key={i} onPointerDown={() => onPick(i)} onPointerMove={(e) => e.buttons > 0 && onPick(i)}>
+              <g key={i} ref={holdStill} onPointerDown={(e) => { (e.target as Element).releasePointerCapture?.(e.pointerId); onPick(i); }} onPointerMove={(e) => e.buttons > 0 && onPick(i)}>
                 <rect x={x} y={y} width={cw} height={ch} fill={c} stroke={INK.background} strokeWidth={Math.min(3, cw / 8)} />
                 {i === at && <rect x={x + 1.5} y={y + 1.5} width={cw - 3} height={ch - 3} fill="none" stroke={INK.picked} strokeWidth={3} />}
               </g>

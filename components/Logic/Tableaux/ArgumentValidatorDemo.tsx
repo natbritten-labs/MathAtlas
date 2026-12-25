@@ -7,7 +7,7 @@ import { branch, clash, ends, expand, expansion, finish, namesFor, openEnds, rea
 import { ArgumentFields, useArgument, type Argument } from '../shared/useArgument';
 import { WorldGraph, arrowInk, type Drawn } from '../shared/WorldGraph';
 import { Board, Caption, FormulaText, INK, Key, Presets, listed, plural } from '../shared/kit';
-import { TreeView } from './TreeView';
+import { TreeView, opened } from './TreeView';
 
 const ARGUMENTS: Record<string, readonly [string, string]> = {
   'all, so this one': ['∀x (P(x) → Q(x)), P(a)', 'Q(a)'],
@@ -44,7 +44,7 @@ function worldOn(t: Tree, end: number): Drawn | null {
 export function ArgumentValidatorDemo() {
   const input = useArgument(ARGUMENTS['the drinker'], 'first-order', refuse);
   const begin = (a: Argument) => startArgument(a.premises, a.conclusion);
-  const [past, setPast] = useState<Tree[]>(() => [begin(input.argument)]);
+  const [past, setPast] = useState<Tree[]>(() => opened(begin(input.argument), 2));
   const [pick, setPick] = useState<number | null>(null);
   const [end, setEnd] = useState<number | null>(null);
   const retype = (f: string, g: string) => {

@@ -40,9 +40,9 @@ export function IncompletenessLandscapeDemo() {
         <Caption>Three circles, three conditions. Your theory is the disk. Change its axioms and see where it moves.</Caption>
         <PixelSvg height={(w) => Math.min(470, Math.max(350, w * 0.8))} label={`${name(c)}: ${j.consistent ? 'consistent' : 'inconsistent'}, ${j.listed ? 'axioms can be listed' : 'axioms cannot be listed'}, ${j.arithmetic ? 'enough arithmetic' : 'too little arithmetic'}; ${j.complete ? 'complete' : 'incomplete'}`}>
           {(w, h) => {
-            const r = Math.min(w * 0.3, h * 0.3);
+            const r = Math.min(w * 0.3, h * 0.275);
             const cx = w / 2;
-            const cy = h / 2 + r * 0.02;
+            const cy = h / 2 + 8;
             const d = r * 0.62;
             const on = [j.consistent, j.listed, j.arithmetic];
             const mid = [0, 1, 2].map((i) => ({ x: cx + d * Math.sin((2 * Math.PI * i) / 3), y: cy - d * Math.cos((2 * Math.PI * i) / 3) }));

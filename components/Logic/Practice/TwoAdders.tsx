@@ -23,7 +23,7 @@ function Wiring({ c, input, faults, onPress, label, n }: { c: Circuit; input: re
   const H = Math.max(230, tallest * 34);
   return (
     <Wide label={label}>
-      <div style={{ minWidth: Math.max(300, (last + 1) * 46) }}>
+      <div style={{ minWidth: Math.max(280, (last + 1) * 36) }}>
         <PixelSvg height={H} label={label}>
           {(w, h) => {
             const X = (d: number) => 24 + (d / last) * (w - 56);

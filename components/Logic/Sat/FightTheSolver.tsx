@@ -24,11 +24,14 @@ export function FightTheSolver() {
   const [auto, setAuto] = useState(false);
   const [last, setLast] = useState<SolverEvent | null>(null);
   const [lesson, setLesson] = useState<{ picture: Picture; event: Extract<SolverEvent, { kind: 'learn' }> } | null>(null);
-  const [mineCount, setMineCount] = useState(0);
+  const [mineCount, setMineCount] = useState(1);
   const [made, setMade] = useState(problem);
   // A new problem gets a new solver, before anything is drawn.
   if (!solver.current || made !== problem) {
+    const first = !solver.current;
     solver.current = make();
+    // The page opens with one choice made, so that its consequences can be watched.
+    if (first) solver.current.step(0);
     if (made !== problem) {
       setMade(problem);
       setLast(null);
@@ -125,7 +128,7 @@ export function FightTheSolver() {
           {which === 'random' && <ActionButton onClick={() => setSeed(seed + 1)}>New random clauses</ActionButton>}
         </div>
         <div className="grid grid-cols-3 gap-4">
-          <DemoStat value={s.conflicts} label="clashes so far" />
+          <DemoStat value={s.conflicts + (next === 'clash' ? 1 : 0)} label="clashes so far" />
           <DemoStat value={learned} label="demands learned" />
           <DemoStat value={alone.conflicts} label="clashes when the solver plays alone" />
         </div>
@@ -143,7 +146,7 @@ export function FightTheSolver() {
           ) : next === 'follow' ? (
             <>Following the consequences …</>
           ) : (
-            <>Nothing is forced now, so somebody has to choose. Try to meet every demand with fewer than {plural(alone.conflicts + 1, 'clash', 'clashes')}.</>
+            <>Nothing is forced now, so somebody has to choose. Try to meet every demand {alone.conflicts ? `with at most ${plural(alone.conflicts, 'clash', 'clashes')}` : 'without a clash'}.</>
           )}
         </DemoCallout>
         <DemoNote>This is the clause-learning method that real solvers use, slowed down. Whether a solution exists: {alone.model ? 'yes' : 'no'}, according to the same solver at full speed.</DemoNote>

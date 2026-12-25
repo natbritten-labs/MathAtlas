@@ -168,7 +168,7 @@ export function KarnaughMapDemo() {
   return (
     <DemoFrame>
       <Board>
-        <div className="grid items-center gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-2">
           <div ref={wrap} className="flex w-full flex-col items-center">
             <canvas ref={canvas} role="img" aria-label="The sixteen cases of p, q, r and s on a ring shaped like a doughnut. Drag to turn it, press a cell to switch it." style={{ width: size, height: size, touchAction: 'pinch-zoom', cursor: 'grab' }} {...drag} />
             <Caption>Drag to turn. Press a cell to switch it.</Caption>
@@ -176,7 +176,7 @@ export function KarnaughMapDemo() {
           <div>
             <Caption>The same 16 cells unrolled. The top edge meets the bottom, and one side meets the other.</Caption>
             <table className="mt-2 w-full table-fixed border-separate border-spacing-1 text-center font-mono text-xs">
-              <thead><tr><td className="w-12" />{RING.map((c) => <th key={c} scope="col" className="font-normal">{letterText(c, 'r', 's')}</th>)}</tr></thead>
+              <thead><tr><td className="w-10 sm:w-12" />{RING.map((c) => <th key={c} scope="col" className="font-normal">{letterText(c, 'r', 's')}</th>)}</tr></thead>
               <tbody>
                 {RING.map((rb, row) => (
                   <tr key={rb}>

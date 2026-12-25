@@ -132,7 +132,7 @@ export function HydraGame() {
       </Board>
       <DemoControls>
         <div className="flex flex-wrap gap-2">
-          {([['nearest', 'Cut the lowest heads'], ['greedy', 'Cut where it hurts most'], ['furthest', 'Cut the highest heads']] as const).map(([k, t]) => <ActionButton key={k} primary={auto === k} disabled={dead} onClick={() => { setStopped(false); setAuto(auto === k ? null : k); }}>{auto === k ? 'Pause' : t}</ActionButton>)}
+          {([['nearest', 'Cut the lowest heads'], ['greedy', 'Cut where it hurts most'], ['furthest', 'Cut the highest heads']] as const).map(([k, t]) => <ActionButton key={k} primary={auto === k && !dead} disabled={dead} onClick={() => { setStopped(false); setAuto(auto === k ? null : k); }}>{auto === k && !dead ? 'Pause' : t}</ActionButton>)}
           <ActionButton disabled={past.length < 2} onClick={() => { setAuto(null); setStopped(false); setPast(past.slice(0, -1)); }}>Take back</ActionButton>
           <ActionButton onClick={() => start(id)}>New fight</ActionButton>
         </div>

@@ -6,6 +6,7 @@ import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
 import { TooLarge, buildBdd, countTrue, sift, trace } from '@/lib/logic/bdd';
 import { letters, type Formula } from '@/lib/logic/formula';
 import { Board, Caption, FormulaField, INK, Key, PixelSvg, Presets, plural, useFormula } from '../shared/kit';
+import { holdStill } from '@/components/Functions/shared/Plot';
 
 const MOST = 14;
 const ROW = 44;
@@ -126,8 +127,9 @@ export function DecisionDiagramDemo() {
                     </g>
                   ))}
                   <g data-keyboard-scope>
-                    {order.map((x, i) => (
-                      <g key={x} data-letter={x} role="slider" tabIndex={0} aria-label={`Letter ${x}, tested in place ${i + 1}. Arrow keys move it.`} aria-valuemin={1} aria-valuemax={order.length} aria-valuenow={i + 1} aria-orientation="vertical" className="focus:outline-none focus-visible:[outline:2px_solid_#fde047]" style={{ cursor: 'grab', touchAction: 'pinch-zoom' }} {...drag}
+                    {/* Always in the same order in the page: moving an element would end the drag that holds it. */}
+                    {[...order].sort().map((x) => [x, order.indexOf(x)] as const).map(([x, i]) => (
+                      <g key={x} ref={holdStill} data-letter={x} role="slider" tabIndex={0} aria-label={`Letter ${x}, tested in place ${i + 1}. Arrow keys move it.`} aria-valuemin={1} aria-valuemax={order.length} aria-valuenow={i + 1} aria-orientation="vertical" className="focus:outline-none focus-visible:[outline:2px_solid_#fde047]" style={{ cursor: 'grab', touchAction: 'pinch-zoom' }} {...drag}
                         onKeyDown={(e) => {
                           const d = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 }[e.key];
                           if (!d) return;

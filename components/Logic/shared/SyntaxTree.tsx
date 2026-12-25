@@ -66,7 +66,7 @@ export function SyntaxTree({ f, value, onPress, picked, label, describe, extra }
                       <rect x={x - Math.max(half, 20)} y={y - 20} width={2 * Math.max(half, 20)} height={40} fill="transparent" />
                       <rect x={x - half} y={y - 16} width={2 * half} height={32} rx={16} fill={on === true ? INK.yes : INK.background} stroke={chosen ? INK.picked : c} strokeWidth={chosen ? 3.5 : 2} style={{ transition: 'fill 200ms, stroke 200ms', transitionDelay: `${(depth - s.depth) * wait}ms` }} />
                       <text x={x} y={y + 5.5} textAnchor="middle" fontSize={16} fontWeight={600} fontFamily="ui-monospace, monospace" fill={on === true ? INK.background : INK.text}>{text}</text>
-                      {on !== undefined && on !== null && <text x={x + half + 3} y={y + 14} fontSize={11} fontWeight={700} fill={c}>{on ? 'T' : 'F'}</text>}
+                      {on !== undefined && on !== null && <text x={x + half + 3} y={y - 7} fontSize={11} fontWeight={700} fill={c}>{on ? 'T' : 'F'}</text>}
                     </g>
                   );
                 })}

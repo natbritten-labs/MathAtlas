@@ -37,15 +37,17 @@ function Arcs({ f, bad, label }: { f: Formula; bad?: ReadonlySet<number>; label:
   const { text, uses: us } = useMemo(() => uses(f), [f]);
   const chars = [...text];
   const binders = [...new Set(us.filter((u) => u.binder >= 0).map((u) => u.binder))].sort((a, b) => a - b);
-  const PITCH = 11.5;
+  const LEAST = 9;
+  const names = new Map(us.map((u) => [u.binder, u.name.length]));
   const reach = Math.max(0, ...us.map((u) => (u.binder >= 0 ? u.col - u.binder : 0)));
-  const top = Math.min(110, 24 + reach * PITCH * 0.28);
+  const top = Math.min(110, 24 + reach * 11.5 * 0.28);
   return (
     <Wide label={label}>
-      <div style={{ minWidth: chars.length * PITCH + 24 }}>
+      <div style={{ minWidth: chars.length * LEAST + 16 }}>
         <PixelSvg height={top + 42} label={`${label}: ${text}`}>
           {(w) => {
-            const x0 = Math.max(12, (w - chars.length * PITCH) / 2);
+            const PITCH = Math.min(11.5, Math.max(LEAST, (w - 16) / chars.length));
+            const x0 = Math.max(8, (w - chars.length * PITCH) / 2);
             const X = (c: number) => x0 + (c + 0.5) * PITCH;
             const hue = (b: number) => HUES[binders.indexOf(b) % 7];
             const wide = (u: Use) => (u.name.length - 1) / 2;
@@ -60,8 +62,8 @@ function Arcs({ f, bad, label }: { f: Formula; bad?: ReadonlySet<number>; label:
                 })}
                 {chars.map((c, i) => {
                   const u = us.find((v) => i >= v.col && i < v.col + v.name.length);
-                  const b = binders.find((v) => i === v || i === v + 1);
-                  return <text key={i} x={X(i)} y={top + 21} textAnchor="middle" fontSize={18} fontWeight={u || b !== undefined ? 700 : 400} fontFamily="ui-monospace, monospace" fill={u ? (bad?.has(u.col) ? INK.bad : u.binder < 0 ? INK.picked : hue(u.binder)) : b !== undefined ? hue(b) : INK.text}>{c}</text>;
+                  const b = binders.find((v) => i >= v && i <= v + names.get(v)!);
+                  return <text key={i} x={X(i)} y={top + 21} textAnchor="middle" fontSize={PITCH * 1.56} fontWeight={u || b !== undefined ? 700 : 400} fontFamily="ui-monospace, monospace" fill={u ? (bad?.has(u.col) ? INK.bad : u.binder < 0 ? INK.picked : hue(u.binder)) : b !== undefined ? hue(b) : INK.text}>{c}</text>;
                 })}
               </>
             );

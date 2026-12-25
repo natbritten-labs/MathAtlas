@@ -6,6 +6,7 @@ import { SHAPES, type Shape } from '@/lib/logic/puzzles';
 import { useJob } from '../shared/useJob';
 import { Board, Caption, INK, Key, PixelSvg, Presets, plural } from '../shared/kit';
 import { HUES } from '../shared/palette';
+import { holdStill } from '@/components/Functions/shared/Plot';
 
 type Id = keyof typeof SHAPES;
 const corners = (n: number) => new Set([0, n * n - 1]);
@@ -66,8 +67,8 @@ export function PackTheBoard() {
               const t = a?.board?.[c];
               const same = (d: number, ok: boolean) => ok && t !== undefined && a?.board?.[c + d] === t;
               return (
-                <g key={c} role="button" tabIndex={0} aria-label={`Row ${Math.floor(c / n) + 1}, column ${(c % n) + 1}: ${gone ? 'removed' : 'open'}`} className="cursor-pointer focus:outline-none focus-visible:[outline:2px_solid_#fde047]" style={{ touchAction: 'pinch-zoom' }}
-                  onPointerDown={(e) => { (e.currentTarget as Element).releasePointerCapture?.(e.pointerId); painting.current = !gone; set(c, !gone); }}
+                <g key={c} ref={holdStill} role="button" tabIndex={0} aria-label={`Row ${Math.floor(c / n) + 1}, column ${(c % n) + 1}: ${gone ? 'removed' : 'open'}`} className="cursor-pointer focus:outline-none focus-visible:[outline:2px_solid_#fde047]" style={{ touchAction: 'pinch-zoom' }}
+                  onPointerDown={(e) => { (e.target as Element).releasePointerCapture?.(e.pointerId); painting.current = !gone; set(c, !gone); }}
                   onPointerEnter={(e) => e.buttons > 0 && painting.current !== null && set(c, painting.current)}
                   onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); set(c, !gone); } }}>
                   <rect x={x + 0.5} y={y + 0.5} width={s - 1} height={s - 1} fill={gone ? '#050510' : (Math.floor(c / n) + (c % n)) % 2 ? '#475569' : '#27324a'} />

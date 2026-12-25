@@ -108,7 +108,7 @@ export function LiarNetwork() {
       </Board>
       <DemoControls>
         <div className="flex flex-wrap gap-2">
-          <ActionButton primary disabled={done} onClick={() => (reduced() ? setStage(stages.length - 1) : setPlaying(!playing))}>{playing ? 'Pause' : 'Settle what can be settled'}</ActionButton>
+          <ActionButton primary disabled={done} onClick={() => (reduced() ? setStage(stages.length - 1) : setPlaying(!playing))}>{playing && !done ? 'Pause' : 'Settle what can be settled'}</ActionButton>
           <ActionButton disabled={!k} onClick={() => { setStage(0); setPlaying(false); }}>Unsettle</ActionButton>
           <ActionButton disabled={net.length >= 7} onClick={() => { change([...net, says([Math.max(0, net.length - 1), true])]); setPick(net.length); }}>Add a sentence</ActionButton>
           <ActionButton disabled={net.length < 2} onClick={remove}>Remove {L[at]}</ActionButton>

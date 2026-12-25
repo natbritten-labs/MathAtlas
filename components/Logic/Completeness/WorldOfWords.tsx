@@ -37,7 +37,15 @@ function readTheory(text: string): { theory?: Formula[]; error: string | null } 
 export function WorldOfWords() {
   const [text, setText] = useState(THEORIES['everyone likes someone']);
   const [error, setError] = useState<string | null>(null);
-  const [past, setPast] = useState<Book[]>(() => [openBook(readTheory(text).theory!)]);
+  // The page opens a few answers into the story, with some names already invented.
+  const [past, setPast] = useState<Book[]>(() => {
+    const books = [openBook(readTheory(text).theory!)];
+    for (let i = 0; i < 4; i++) {
+      const b = books[books.length - 1];
+      books.push(answer(b, next(b), i === 1));
+    }
+    return books;
+  });
   const book = past[past.length - 1];
   const step = useMemo(() => next(book), [book]);
   const retype = (t: string) => {

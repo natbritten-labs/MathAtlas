@@ -2,7 +2,7 @@
 
 import React, { useMemo } from 'react';
 import { show } from '@/lib/logic/formula';
-import { branch, clash, ends, ready, type Tree } from '@/lib/logic/tableau';
+import { branch, clash, ends, expand, ready, suggest, type Tree } from '@/lib/logic/tableau';
 import { PixelSvg, Wide, plural, pressable } from '../shared/kit';
 import { INK } from '../shared/palette';
 
@@ -68,4 +68,15 @@ export function TreeView({ tree, onPick, picked, end, onEnd }: { tree: Tree; onP
       </div>
     </Wide>
   );
+}
+
+/** A tree with its first few moves made, and the way there, so that a demo does not open on a bare formula. */
+export function opened(tree: Tree, moves: number): Tree[] {
+  const past = [tree];
+  for (let i = 0; i < moves; i++) {
+    const t = past[past.length - 1];
+    const s = suggest(t);
+    if (s) past.push(expand(t, s.id, s.name));
+  }
+  return past;
 }
