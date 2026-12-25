@@ -209,7 +209,9 @@ export function sylvester(a: UPoly, b: UPoly): bigint[][] {
 }
 
 /** The polynomial of degree at most N with these values at start, start+1, …, start+N, scaled to be primitive. */
-export function interpolate(values: bigint[], start: number): UPoly {
+export const interpolate = (values: bigint[], start: number): UPoly => uprimitive(interpolateTimes(values, start).p);
+/** The same polynomial times a known whole number, which clears the fractions. */
+export function interpolateTimes(values: bigint[], start: number): { p: UPoly; times: bigint } {
   const N = values.length - 1;
   const d = values.slice();
   for (let k = 1; k <= N; k++) for (let i = N; i >= k; i--) d[i] -= d[i - 1];
@@ -224,5 +226,5 @@ export function interpolate(values: bigint[], start: number): UPoly {
   for (let k = N; k >= 0; k--) {
     out = uadd(umul(out, [BigInt(-(start + k)), B1]), [d[k] * weights[k]]);
   }
-  return uprimitive(out);
+  return { p: out, times: weights[0] };
 }
