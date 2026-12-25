@@ -117,6 +117,7 @@ export function SevenCountries() {
       const [u, v] = [(px - x) / S, (py - y) / S];
       return u < 0 || v < 0 || u >= 1 || v >= 1 ? null : sevenCountries(u, v);
     },
+    onMove: () => {},
     onEnd: colour,
   });
   return (

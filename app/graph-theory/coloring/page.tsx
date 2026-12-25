@@ -1,135 +1,102 @@
-import type { Metadata } from 'next';
-import { GraphTheoryPageLayout } from '@/components/GraphTheory/GraphTheoryPageLayout';
+import React from 'react';
+import { PageHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
-import { ChromaticNumberExplorer } from '@/components/GraphTheory/ChromaticNumberExplorer';
-import { GreedyColoringDemo } from '@/components/GraphTheory/GreedyColoringDemo';
-import { MapColoringDemo } from '@/components/GraphTheory/MapColoringDemo';
-import { ColoringApplications } from '@/components/GraphTheory/ColoringApplications';
-
-export const metadata: Metadata = {
-  title: 'Graph Coloring | Graph Theory',
-  description:
-    'Explore graph coloring through interactive demos: chromatic numbers, greedy coloring, the four color theorem, and real-world applications like scheduling.',
-};
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Theorem, TheoremProof } from '@/components/ProofTechniques/shared/Proof';
+import { GraphTheoryPageLayout } from '@/components/GraphTheory/GraphTheoryPageLayout';
+import { DemoSection, Prose } from '@/components/GraphTheory/shared/DemoSection';
+import { ChromaticNumberExplorer } from '@/components/GraphTheory/Coloring/ChromaticNumberExplorer';
+import { GreedyColoringDemo } from '@/components/GraphTheory/Coloring/GreedyColoringDemo';
+import { CountingColorings } from '@/components/GraphTheory/Coloring/CountingColorings';
+import { SudokuGraph } from '@/components/GraphTheory/Coloring/SudokuGraph';
 
 export default function ColoringPage() {
   return (
     <GraphTheoryPageLayout slug="coloring">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Coloring Graphs
-        </h2>
-        <p className="text-foreground/80">
-          Color the vertices so that no two neighbors match, using as few colors as you can. The
-          same puzzle schedules exams and colors every map.
+      <PageHeader title="Coloring" theme="teal">
+        <p>
+          Give every vertex a colour so that no edge joins two of the same. That is all there is to the rule, and it covers exams that share students, radio masts that would disturb each other, countries on a map, and sudoku. The fewest colours that work is the <strong>chromatic number</strong> of the graph.
         </p>
-      </section>
+      </PageHeader>
 
-      {/* Demo 1: Chromatic Number Explorer */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Chromatic Number Explorer
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick a color from the palette and click vertices to paint them. Try each preset graph with
-          as few colors as possible.
-        </p>
-        <ChromaticNumberExplorer />
-        <DeepDive title="Chromatic Number Explorer" accentColor="teal">
+      <DemoSection title="As Few as You Can" try="Finish the colouring with three colours, or find out why it can’t be done. Then colour the Petersen graph." demo={<ChromaticNumberExplorer />} minHeight={960}>
+        <Prose>
+          If some vertices are all joined to one another, each needs its own colour. That is the plainest reason for needing many colours, and often it is not the real one. The Grötzsch graph has no three vertices all joined, yet it needs four colours. There are graphs with no triangle that need a thousand.
+        </Prose>
+        <TheoremProof kind="Theorem" name="Kőnig, 1936" statement="Two colours are enough exactly when the graph has no cycle of odd length.">
+          <p>Going round a cycle the two colours have to alternate, so an odd cycle can’t be coloured with two.</p>
           <p>
-            <strong>Graph coloring</strong> assigns labels (called &quot;colors&quot;) to vertices
-            so that no two adjacent vertices share the same color. The minimum number of colors
-            needed for a proper coloring is called the <strong>chromatic number</strong> of the
-            graph.
+            If there is no odd cycle, start anywhere and colour each vertex by its distance from the start: even distances one colour, odd distances the other. An edge between two vertices of the same colour would close a round trip of odd length, made of the two shortest routes and the edge. Where the routes share a stretch, it can be cut off, and an odd cycle remains. There is none, so no such edge exists. Do the same
+            in every piece of the graph.
           </p>
+        </TheoremProof>
+        <Prose>
+          So two colours are easy to decide. Three are not. Whether a graph can be coloured with three colours is an NP-complete question, and no quick test for it is known.
+        </Prose>
+        <DeepDive title="Maps are different" accentColor="teal">
           <p>
-            Finding the chromatic number is NP-hard in general, but greedy algorithms provide fast
-            approximations. The celebrated Four Color Theorem guarantees that every planar graph can
-            be properly colored with at most four colors. Graph coloring also models practical
-            problems such as exam scheduling and register allocation.
-          </p>
-          <p>
-            Complete graphs Kn require exactly n colors, bipartite graphs need only 2, and odd
-            cycles need 3. The chromatic number captures the essential &quot;conflict density&quot;
-            of a graph.
+            For graphs that can be drawn without crossings four colours are always enough. That is the <ModuleLink href="/four-color-theorem">four color theorem</ModuleLink>, proved in 1976 with a computer going through many cases. The proof also gives a method. For a long time the best needed a number of steps growing like the square of the number of vertices. In 2026 a team around Ken-ichi Kawarabayashi and Mikkel Thorup
+            presented one that needs little more than time in proportion to the number of vertices, at the conference FOCS. A paper posted as a preprint in October 2026 claims to remove the last extra factor.
           </p>
         </DeepDive>
-      </section>
+      </DemoSection>
 
-      {/* Demo 2: Greedy Coloring */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Greedy Coloring Algorithm
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Press Run Greedy, then Shuffle Order and run it again. Notice that the number of colors
-          used changes with the order.
-        </p>
-        <GreedyColoringDemo />
-        <DeepDive title="Greedy Coloring Algorithm" accentColor="teal">
+      <DemoSection title="First Come, First Served" try="Tap the vertices in an order that wastes colours. Then switch to the talks and drag them about." demo={<GreedyColoringDemo />} minHeight={980}>
+        <Prose>
+          The simplest method takes the vertices one after the other and gives each the first colour that is still free. It is never stuck, but it can be led astray. In the first example two colours are enough for any size, and a bad order uses one for every pair.
+        </Prose>
+        <Theorem name="greedy bound; Brooks, 1941">
+          If no vertex has more than d neighbours, the method never uses more than d + 1 colours, whatever the order. For a connected graph d colours are enough, unless all its vertices are joined to one another or it is a single odd cycle.
+        </Theorem>
+        <Prose>
+          For some graphs a good order is known in advance. Talks at a conference clash when they overlap in time. Take them by starting time, and a new room is opened only when all the open ones are busy at that very moment. So the number of rooms equals the largest number of talks going on at once, and nobody can do with fewer.
+        </Prose>
+      </DemoSection>
+
+      <DemoSection title="Counting the Colourings" try="Move the slider for the number of colours. Then tap an edge to see where the polynomial comes from." demo={<CountingColorings />} minHeight={1240}>
+        <Prose>
+          With k colours to choose from, in how many ways can the graph be coloured? George Birkhoff noticed in 1912 that the answer is always a polynomial in k. He hoped it would settle the four color problem, by showing that for a map it is never zero at 4.
+        </Prose>
+        <TheoremProof
+          kind="Theorem"
+          name="deletion and contraction"
+          statement={<>For every edge e of a graph G, the number of colourings satisfies P(G, k) = P(G without e, k) − P(G with e shrunk to a point, k). Hence P(G, k) is a polynomial in k.</>}
+        >
           <p>
-            The greedy algorithm processes vertices in a fixed order, assigning each the smallest
-            color not used by its already-colored neighbors. Greedy coloring runs in O(V + E) time
-            but does not always achieve the optimal chromatic number. The result depends entirely on
-            the vertex ordering, and some orderings may use far more colors than necessary.
+            Colour the graph without the edge. Either its two ends have different colours, and this is a colouring of G. Or they have the same colour, and it is a colouring of the graph in which the two ends have become one vertex. The first kind is therefore the total minus the second.
+          </p>
+          <p>
+            Both graphs on the other side have fewer edges. Repeat until no edges are left. A graph with n vertices and no edges has k<sup>n</sup> colourings, so the result is a sum of powers of k with whole-number coefficients.
+          </p>
+        </TheoremProof>
+        <DeepDive title="A pattern in the coefficients" accentColor="teal">
+          <p>
+            Look at the sizes of the coefficients, without their signs. They climb to a peak and then fall, and never dip in between. Ronald Read guessed in 1968 that this is so for every graph. June Huh proved it in 2012, with ideas from algebraic geometry that nobody had connected with colouring before. He was awarded a Fields Medal in 2022 for this and the work that grew out of it.
           </p>
         </DeepDive>
-      </section>
+      </DemoSection>
 
-      {/* Demo 3: Map Coloring */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Map Coloring and the Four Color Theorem
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick a color and click regions to paint the map with at most four colors. Hover over a
-          region to highlight its neighbors.
-        </p>
-        <MapColoringDemo />
-        <DeepDive title="Map Coloring and the Four Color Theorem" accentColor="teal">
-          <p>
-            The Four Color Theorem states that any map can be colored with at most four colors so
-            that no two adjacent regions share a color. First conjectured in 1852, the Four Color
-            Theorem was proven in 1976 by Appel and Haken using computer-assisted proof -- the first
-            major theorem to require computational verification.
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="Sudoku Is a Colouring" try="Tap an empty cell and look at the cells it is joined to. Then solve the puzzle as a colouring." demo={<SudokuGraph />} minHeight={1080}>
+        <Prose>
+          Make every cell a vertex, and join two when they share a row, a column or a box. A finished sudoku is then a colouring of this graph with nine colours, and a puzzle is a colouring that somebody has begun. A proper puzzle can be finished in exactly one way. The demo counts the ways as you go, so it notices a mistake long before two equal
+          digits meet.
+        </Prose>
+        <Prose>
+          How few digits can a puzzle give away? Puzzles with 17 given digits exist. That 16 are never enough was shown in 2012 by Gary McGuire, Bastian Tugemann and Gilles Civario, in a search through all the essentially different grids that kept a large computer busy for most of a year.
+        </Prose>
+      </DemoSection>
 
-      {/* Demo 4: Coloring Applications */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Exam Scheduling as Graph Coloring
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Click an exam, then choose a time slot, or press Auto Schedule. Exams joined by an edge
-          share students, so they need different slots.
-        </p>
-        <ColoringApplications />
-        <DeepDive title="Exam Scheduling as Graph Coloring" accentColor="teal">
-          <p>
-            Graph coloring models real scheduling problems. Here, exams are vertices and edges
-            connect exams with shared students. Colors represent time slots. Graph coloring appears
-            in register allocation (variables that overlap in lifetime cannot share a register),
-            frequency assignment (adjacent transmitters need different frequencies), and even Sudoku
-            puzzles.
-          </p>
-        </DeepDive>
-      </section>
-
-      {/* Summary */}
-      <section className="bg-gradient-to-r from-teal-50 to-cyan-50 dark:from-teal-900/20 dark:to-cyan-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>The chromatic number is the fewest colors that keep neighbors different.</li>
-          <li>Greedy coloring is fast, but its result depends on the vertex order.</li>
-          <li>Every planar map can be colored with at most four colors.</li>
-          <li>Coloring models scheduling, register allocation, and frequency assignment.</li>
+      <SummaryCard title="Key Takeaways" theme="teal">
+        <ul className="space-y-2 text-sm">
+          <li>Two colours are enough exactly when there is no odd cycle. For three colours no quick test is known.</li>
+          <li>A graph can need many colours without having even a triangle.</li>
+          <li>Colouring in a fixed order is quick, and the order decides how well it does.</li>
+          <li>The number of colourings with k colours is a polynomial in k.</li>
         </ul>
-      </section>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also: <ModuleLink href="/four-color-theorem">The Four Color Theorem</ModuleLink>, <ModuleLink href="/coloring-the-plane">Coloring the Plane</ModuleLink>, where Moser’s spindle comes from, and <ModuleLink href="/ramsey-theory">Ramsey Theory</ModuleLink>, which colours edges instead.
+        </p>
+      </SummaryCard>
     </GraphTheoryPageLayout>
   );
 }
