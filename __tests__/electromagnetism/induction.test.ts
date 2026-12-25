@@ -3,7 +3,7 @@ import { MU0 } from '@/lib/electromagnetism/constants';
 import { coilLinkage, coilLinkageSlope, dipoleFlux, dipoleFluxSlope, endlessPipeDrag, fallTime, pipeDrag, stepFall } from '@/lib/electromagnetism/induction';
 import { cageTorque, coupling, stepCage, stepDc, statorField, steadySpeed, torque, type CageState, type DcState } from '@/lib/electromagnetism/motor';
 import { eddies, makePlate } from '@/lib/electromagnetism/eddy';
-import { PANS, inSheet, sheetHeat, skinDepth } from '@/lib/electromagnetism/skin';
+import { PANS, inSheet, panHeat, sheetHeat, skinDepth } from '@/lib/electromagnetism/skin';
 import { lineOhms, powerLine, runTransformer } from '@/lib/electromagnetism/transformer';
 import { linkEfficiency, pairEnergy, splitPair, stepPair, type PairState } from '@/lib/electromagnetism/resonance';
 import { excite, hotspots } from '@/lib/electromagnetism/cavity';
@@ -117,6 +117,9 @@ describe('skin effect', () => {
       expect(sheetHeat(m, 25000, d, 1000) / s).toBeCloseTo(1, 2);
     }
     expect(sheetHeat(PANS.iron, 25000, 0.004, 1)).toBeGreaterThan(20 * sheetHeat(PANS.copper, 25000, 0.004, 1));
+    // A thick copper base keeps the field out, so nothing leaks; a slow field goes through, and the heat falls as its square.
+    expect(panHeat(PANS.copper, 25000, 0.004, 1, 0.09) / sheetHeat(PANS.copper, 25000, 0.004, 1)).toBeCloseTo(1, 3);
+    expect(panHeat(PANS.stainless, 20, 0.001, 1, 0.09) / panHeat(PANS.stainless, 10, 0.001, 1, 0.09)).toBeCloseTo(4, 1);
   });
   it('is the steady state of a diffusion solved step by step', () => {
     const m = PANS.stainless;

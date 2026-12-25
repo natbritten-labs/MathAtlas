@@ -53,3 +53,14 @@ export function sheetHeat(m: Metal, hertz: number, d: number, H0: number): numbe
   const f = x > 60 ? 1 : (Math.sinh(x) + Math.sin(x)) / (Math.cosh(x) - Math.cos(x));
   return 0.5 * H0 * H0 * (m.rho / s) * f;
 }
+
+/**
+ * Heat per square metre in the base of a pan of size `reach`, W/m². The sheet formula takes for
+ * granted that the currents keep the field out of the space above. When the metal is too thin or the
+ * frequency too low for that, the field passes through and less is caught: the factor p²/(1+p²),
+ * with p = μ₀ω·(conducting depth)·reach/2ρ, is the one for a thin sheet in a field of that size.
+ */
+export function panHeat(m: Metal, hertz: number, d: number, H0: number, reach: number): number {
+  const p = (MU0 * 2 * Math.PI * hertz * Math.min(d, skinDepth(m, hertz)) * reach) / (2 * m.rho);
+  return (sheetHeat(m, hertz, d, H0) * p * p) / (1 + p * p);
+}
