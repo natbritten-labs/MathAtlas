@@ -1,0 +1,11 @@
+A modern proof assistant is an enormous program. It has an editor, a search engine, a language for moves, and lately a language model or two. No program that size is free of mistakes. So how can you believe anything it says?
+
+The answer is to give all the power to one small part, called the kernel. Everybody else may suggest a proof. Only the kernel can accept one.
+
+In the first demo you can watch it work. The proof is at the top, and below it are eleven tiles, one for each rule. The yellow tile is the rule being used right now. Step through and the light jumps around: look up a name, apply a function, compare two types. Under the tiles is the actual line of code. This whole kernel is about three hundred and thirty lines long. It isn't Lean's, which is longer and does more, but the idea is the same.
+
+The second demo tries to break things. It takes a proof that works and damages it at random. It points at the wrong variable, or uses the wrong lemma, or drops a step. What was removed is struck out, and what replaced it is yellow. Then the kernel looks. Press the button that damages six hundred proofs at once. Most of them are refused. Some are accepted, and that's worth a moment's thought. They aren't mistakes. They're different proofs of the same theorem, and they are correct.
+
+The last demo shows another design, from Robin Milner in nineteen seventy-two. Here a theorem is a special kind of object, and only three functions are able to make one. You can assume something, you can feed one theorem to another, and you can turn an assumption into a condition. Try to forge one directly, and the door stays shut. Every object on the shelf is true in all cases. A separate calculation checks that, and the rules never look at it.
+
+Either way, the thing you have to trust has become small enough to read.

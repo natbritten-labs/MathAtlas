@@ -13,7 +13,7 @@ const SAYS: Partial<Record<RuleName, string>> = {
   recurse: 'Something is taken apart. The matching case is chosen, and gets the parts.',
 };
 /** Where the reader is in a run, kept in range when the run changes. */
-export function useSteps(trace: Trace, key: string, opening = 0) {
+export function useSteps(trace: { frames: { length: number } }, key: string, opening = 0) {
   const [state, setState] = useState({ key, at: opening });
   const last = trace.frames.length - 1;
   const at = Math.min(state.key === key ? state.at : opening, last);

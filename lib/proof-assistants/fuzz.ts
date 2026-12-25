@@ -10,9 +10,11 @@ export type Verdict = 'accepted' | 'refused' | 'gave up';
 export interface Report {
   tests: number;
   accepted: number;
+  kinds: Record<Damage, { tests: number; accepted: number }>;
   /** Damaged proofs that the kernel under test accepted and the other refused, or the reverse. */
   found: { test: number; name: string; damage: Damage; proof: Theorem; first: Verdict; second: Verdict }[];
 }
+const none = () => ({ tests: 0, accepted: 0 });
 export const ask = (kernel: Kernel, d: Decl): Verdict => {
   try {
     kernel.fork().add(d);
@@ -33,14 +35,18 @@ export function* attack(rules: Partial<Rules>, seed: number, tests: number, batc
   const names = [...base.env].filter(([, e]) => e.kind !== 'recursor' && e.kind !== 'axiom').map(([n]) => n);
   const kinds = Object.keys(DAMAGE) as Damage[];
   const rng = seeded(seed);
-  const out: Report = { tests: 0, accepted: 0, found: [] };
+  const out: Report = { tests: 0, accepted: 0, kinds: { variable: none(), name: none(), swap: none(), drop: none(), copy: none() }, found: [] };
   while (out.tests < tests) {
     const d = theorems[Math.floor(rng() * theorems.length)];
     const kind = kinds[Math.floor(rng() * kinds.length)];
     const proof: Theorem = { ...d, name: `damaged ${out.tests}`, value: damage(d.value, kind, rng, names) };
     out.tests++;
     const first = ask(under, proof);
-    if (first === 'accepted') out.accepted++;
+    out.kinds[kind].tests++;
+    if (first === 'accepted') {
+      out.accepted++;
+      out.kinds[kind].accepted++;
+    }
     if (first !== 'gave up') {
       const other: Verdict = second.accepts(proof) ? 'accepted' : 'refused';
       if (other !== first) out.found.push({ test: out.tests, name: d.name, damage: kind, proof, first, second: other });
