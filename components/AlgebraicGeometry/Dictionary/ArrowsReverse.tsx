@@ -63,7 +63,7 @@ export function ArrowsReverse() {
           <p>
             <strong>Points go forwards, functions go backwards.</strong> Put u = <MathText>{M.u.replace('*', '').replace(/\^2/g, '^{2}').replace(/ - /g, ' − ')}</MathText> and v = <MathText>{M.v.replace('*', '').replace(/\^2/g, '^{2}')}</MathText> into g, and you get a function on the first plane. It has the same value at the green point here as g has at its image there: {fmt(value, 3)}. {M.say}
           </p>
-          <p className="mt-2 overflow-x-auto whitespace-nowrap font-mono text-xs text-muted-foreground"><MathText>{`carried back: ${text(back, 'xy', { max: 14 })} = 0`}</MathText></p>
+          <p className="mt-2 break-words font-mono text-xs text-muted-foreground"><MathText>{`carried back: ${text(back, 'xy', { max: 14 })} = 0`}</MathText></p>
         </DemoCallout>
       </DemoControls>
     </DemoFrame>

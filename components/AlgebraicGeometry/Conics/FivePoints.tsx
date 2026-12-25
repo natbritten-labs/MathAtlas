@@ -58,7 +58,7 @@ export function FivePoints() {
           {q && kind ? (
             <>
               <p><strong>One conic, and only one.</strong> Through these five points it is {SAY[kind]}.</p>
-              <p className="mt-2 overflow-x-auto whitespace-nowrap font-mono text-xs"><MathText>{conicText(q)}</MathText></p>
+              <p className="mt-2 break-words font-mono text-xs"><MathText>{conicText(q)}</MathText></p>
             </>
           ) : (
             <p>

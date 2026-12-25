@@ -78,7 +78,7 @@ export function CertificateOfNothing() {
               <p><strong>Certified: no solution, real or complex.</strong> Multiply the three polynomials by these and add. Everything cancels except 1. At a common solution the left side would be 0, and 0 is not 1.</p>
               <ul className="mt-2 space-y-1 overflow-x-auto font-mono text-xs">
                 {all.map((f, i) => (
-                  <li key={i} className="whitespace-nowrap"><span aria-hidden style={{ color: COLOURS[i] }}>■</span> <MathText>{`(${text(r.multipliers![i], 'xy', { max: 12 })}) · (${text(f, 'xy')})${i < all.length - 1 ? ' +' : ' = 1'}`}</MathText></li>
+                  <li key={i} className="break-words"><span aria-hidden style={{ color: COLOURS[i] }}>■</span> <MathText>{`(${text(r.multipliers![i], 'xy', { max: 12 })}) · (${text(f, 'xy')})${i < all.length - 1 ? ' +' : ' = 1'}`}</MathText></li>
                 ))}
               </ul>
             </>

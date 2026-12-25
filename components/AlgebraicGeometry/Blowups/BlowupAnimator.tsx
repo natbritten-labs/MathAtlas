@@ -167,7 +167,7 @@ export function BlowupAnimator() {
           </ActionButton>
           <ActionButton disabled={!path.length} onClick={() => { setPath(path.slice(0, -1)); setLift(100); }}>One step back</ActionButton>
         </div>
-        <p className="overflow-x-auto whitespace-nowrap font-mono text-xs text-muted-foreground"><MathText>{`${path.length ? `after ${words(path.length, 'blow-up')}` : 'start'}: ${text(stage.curve, 'xy')} = 0`}</MathText></p>
+        <p className="break-words font-mono text-xs text-muted-foreground"><MathText>{`${path.length ? `after ${words(path.length, 'blow-up')}` : 'start'}: ${text(stage.curve, 'xy')} = 0`}</MathText></p>
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={path.length + 1} label="blow-up number" />
           <DemoStat value={stage.multiplicity} label="branches through the point, counted" />

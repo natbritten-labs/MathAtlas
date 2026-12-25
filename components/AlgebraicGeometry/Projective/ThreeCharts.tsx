@@ -69,7 +69,7 @@ export function ThreeCharts() {
       <DemoControls>
         <PolyInput state={state} label="Equation of the curve" />
         <Examples label="Show" items={CURVES} onPick={state.setText} />
-        <p className="overflow-x-auto whitespace-nowrap font-mono text-xs text-muted-foreground"><MathText>{`With z put in: ${text(homogenize(state.poly), 'xyz')} = 0`}</MathText></p>
+        <p className="break-words font-mono text-xs text-muted-foreground"><MathText>{`With z put in: ${text(homogenize(state.poly), 'xyz')} = 0`}</MathText></p>
         <DemoStat value={`(${fmt(p[0] / (Math.max(...p.map(Math.abs)) || 1))} : ${fmt(p[1] / (Math.max(...p.map(Math.abs)) || 1))} : ${fmt(p[2] / (Math.max(...p.map(Math.abs)) || 1))})`} label="the gold point (x : y : z), the same in every chart. Drag it." />
         <Legend>
           <Key colour={INK.curve}>the curve</Key>
