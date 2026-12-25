@@ -2001,7 +2001,7 @@ export const MATH_MODULES = [
   {
     id: 'schanuels-conjecture',
     title: 'Schanuel’s Conjecture',
-    description: 'Are e, π and their relatives as free of each other as they could possibly be? Algebraic numbers mapped as a sky, the great transcendence proofs run step by step, a machine that counts free numbers, relation hunting to hundreds of digits, and the Lean proof of December 2026',
+    description: 'Are e, π and their relatives as free of each other as they could possibly be? Algebraic numbers mapped as a sky, the great transcendence proofs run step by step, a machine that counts free numbers, relation hunting to 150 digits, and the Lean proof of December 2026',
     longDescription:
       'Fly through the algebraic numbers, run Hermite’s proof that e is transcendental and carry it over to π, test powers with the Gelfond–Schneider theorem and logarithms with Baker’s, learn to count how many numbers in a list are truly free, and work Schanuel’s inequality on lists you type. '
       + 'Climb towers of exponentials, hunt for relations with lattice reduction, bend a curve against the graph of the exponential function, find every number that is its own exponential, decide statements about real exponentials, meet periods and p-adic cousins, and read what was released in December 2026: a Lean proof, re-checked independently, not yet refereed.',
