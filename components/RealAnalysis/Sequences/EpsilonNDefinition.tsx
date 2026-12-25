@@ -32,7 +32,8 @@ export function EpsilonNDefinition() {
   const range: [number, number] = tall < (span[1] - span[0]) * 0.99 ? [middle - tall / 2, middle + tall / 2] : [Math.min(span[0], L - eps), Math.max(span[1], L + eps)];
   const pick = (s: string) => {
     setSource(s);
-    setL(START[s] ?? Math.round((formula(s, 'n').f(1e6) || 0) * 1e6) / 1e6);
+    const far = formula(s, 'n').f(1e6);
+    setL(START[s] ?? (Math.abs(far) < 1e6 ? Math.round(far * 1e6) / 1e6 : 0));
     setAt(0.3);
     setE(-0.6);
     setWon(0);
@@ -94,6 +95,8 @@ export function EpsilonNDefinition() {
             ? `This N is good enough, and not only for the dots you see: every term from number ${count(N)} on, to infinity, has been proved to lie within ε of L.`
             : verdict.status === 'fails'
               ? `Term ${count(verdict.n)} is ${plain(verdict.y)}, which is not within ε of ${plain(L)}. ${verdict.n > 1000 * N ? 'It took a long way to find it. Perhaps L is wrong.' : 'Drag N further out, or move L.'}`
+              : verdict.status === 'hole'
+                ? `Term ${count(verdict.n)} has no value, so this is not a sequence from number ${count(N)} on.`
               : `No term that breaks the claim was found, but the judge could not prove it for all the later terms either.`}
         </DemoCallout>
       </DemoControls>
