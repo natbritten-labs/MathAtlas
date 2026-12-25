@@ -1,0 +1,9 @@
+Toss a coin again and again, for ever. Write a one for heads and a zero for tails. You get an endless string of binary digits, and that is a number between zero and one. So one run of tosses is one point on a line.
+
+What is an event? It is a set of points. All the runs that start with heads fill the upper half of the line. So the chance is one half, because the length is one half. In the first demonstration, choose two events and see them as blue and violet stretches. Where they overlap, in red, both happen. If the red part is exactly as long as the two lengths multiplied, the events are independent. Knowing one tells you nothing about the other.
+
+In nineteen thirty-three Andrei Kolmogorov built all of probability on this idea. Chance is a measure, and the whole space has size one.
+
+Once you have a measure, you can ask about things that go on for ever. In the second demonstration an event becomes less and less likely with each step. Will it stop happening one day? Add up the chances. If the sum is finite, then yes, in the end there is silence, with probability one. If the sum is infinite, and the steps are independent, it never stops. The border lies where the chance is one over the number of the step.
+
+The third demonstration takes the numbers one, a half, a third, and so on, and gives each a random sign. With all plus signs the sum would grow for ever. With random signs, it settles. Move the power down, and somewhere it stops settling. Where exactly? At one half. And there is something odd about this. You never get a case in which half of the runs settle and half do not. Kolmogorov proved it. A question about the far end of an endless run of tosses has the answer yes or the answer no, and chance does not come into it.
