@@ -32,7 +32,7 @@ export default function TheFarFuturePage() {
           horizon → c / (H<sub>0</sub> √Ω<sub>Λ</sub>) ≈ 17.5 billion light years
         </Formula>
         <Prose>
-          Our own neighbourhood is held together by gravity and stays. Whether the Milky Way and the Andromeda galaxy will merge is less certain than it seemed: a study of 2024 gives it even odds within the next ten billion years. Either way, one island of stars remains.
+          Our own neighbourhood is held together by gravity and stays. Whether the Milky Way and the Andromeda galaxy will merge is less certain than it seemed: a study published in 2025 gives it even odds within the next ten billion years. Either way, one island of stars remains.
         </Prose>
         <DeepDive title="The end of cosmology" accentColor="cyan">
           <p>Lawrence Krauss and Robert Scherrer pointed out in 2007 what this means for astronomers of the distant future. They would see no other galaxies, so there would be no redshifts to measure. The microwave background would be stretched until its waves are longer than the clouds of gas in their galaxy let through. Even the helium of the first minutes would be hidden under that made by stars. They could do everything right and would conclude that the universe is one galaxy in an empty space that never changes.</p>

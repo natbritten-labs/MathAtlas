@@ -68,7 +68,7 @@ export default function WhatWeDontKnowPage() {
 
       <SummaryCard title="Key Takeaways" theme="cyan">
         <ul className="space-y-2 text-sm">
-          <li>The sum of the neutrino masses is known to lie between 0.06 and about 0.2 eV, and depends on what one assumes about dark energy.</li>
+          <li>The sum of the neutrino masses is at least 0.06 eV. The sky puts it below 0.064 eV if dark energy is constant, and below about 0.16 eV if it may change.</li>
           <li>Black holes of many million Suns existed within half a billion years. They must have been born heavy or have eaten faster than the steady limit.</li>
           <li>There is three times less lithium in old stars than expected, and nobody knows why matter outweighed antimatter.</li>
           <li>We have only one sky. For the largest patterns that limits for ever what can be known.</li>

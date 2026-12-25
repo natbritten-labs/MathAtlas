@@ -40,7 +40,7 @@ export default function LookingBackPage() {
           takes them apart.
         </Prose>
         <Prose>
-          The flight ends at a wall of light. It was sent when the universe was 370,000 years old and its hot gas had just become transparent. It is not the edge of the universe. Someone living there now sees galaxies around them, as we do, and if they look our way they see the same glow,
+          The flight ends at a wall of light. It was sent when the universe was about 380,000 years old and its hot gas had just become transparent. It is not the edge of the universe. Someone living there now sees galaxies around them, as we do, and if they look our way they see the same glow,
           sent by the gas that we are made of. More about it in{' '}
           <Link href="/cosmology/the-afterglow" className={LINK}>
             The Afterglow
