@@ -1169,18 +1169,18 @@ export const MATH_MODULES = [
   {
     id: 'electromagnetism',
     title: 'Electro­magnetism',
-    description: "Electric fields, Maxwell's equations, and EM waves",
+    description: 'Charges, currents and magnets, and the four equations that turn them into light',
     longDescription:
-      "Explore the beautiful interplay of electric and magnetic fields. Visualize field lines and equipotentials, "
-      + "derive fields using Gauss's law, watch Faraday's induction create EMF, and see Maxwell's equations predict "
-      + "electromagnetic waves. From Coulomb's law to polarization and the EM spectrum.",
+      'Charges that never touch push one another, and working out how leads to motors, radio and light. Push charges about on a table and watch the field follow, wire up circuits, '
+      + 'bend a current in space, drop a magnet down a copper pipe, crank a generator, and shake an electron until it shines. Maxwell’s equations run live throughout.',
     accentColor: 'purple',
     features: [
-      'Interactive electric field lines and vector plots',
-      'Lorentz force particle orbit simulator',
-      "Maxwell's four equations with visual interpretations",
-      'EM wave propagation and polarization explorer',
-      'LC circuit oscillation and standing waves',
+      'A table of charges with its field, force and energy following your hand',
+      'A wave tank running Maxwell’s equations, with mirrors, glass and aerials to paint',
+      'The exact field of a charge you shake by hand',
+      'A bench of circuits with a live oscilloscope',
+      'A motor and a generator in three dimensions',
+      'Protons caught in the Earth’s magnetic field, and cosmic rays that get through',
     ],
     pages: ELECTROMAGNETISM_PAGES,
   },
