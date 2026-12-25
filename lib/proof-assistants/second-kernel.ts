@@ -24,6 +24,8 @@ interface Family {
   indices: number;
   ctors: { name: string; type: Term }[];
   dataOk: boolean;
+  /** Whether each part of each constructor belongs to the family, decided before the parameters are known. */
+  inner: boolean[][];
 }
 type Known = { type: Value; body?: () => Value; family?: Family; ctor?: number; rec?: Family };
 class No extends Error {}
@@ -94,9 +96,9 @@ export class SecondKernel {
     const same = w.args.slice(0, fam.params + 1 + fam.ctors.length);
     const back: Value[] = [];
     let t = this.instantiate(this.known.get(fam.ctors[c].name)!.type, on.args.slice(0, fam.params));
-    for (const g of given) {
+    for (const [j, g] of given.entries()) {
       if (t.v !== 'all') return this.no();
-      const again = this.recursion(t.a, fam, 0);
+      const again = fam.inner[c][j] ? this.recursion(t.a, fam, 0) : null;
       if (again) back.push(this.wrap(again.outer, (ys) => this.apply({ v: 'wait', head: w.head, args: [] }, ...same, ...again.at(ys), this.apply(g, ...ys))));
       t = this.force(t.run(g));
     }
@@ -111,15 +113,15 @@ export class SecondKernel {
   /** If the type is (y : Y) → … → Family …, how many y there are, their types, and the indices as a function of them. */
   private recursion(t: Value, fam: Family, level: number): { outer: { x: string; a: (ys: Value[]) => Value }[]; at: (ys: Value[]) => Value[] } | null {
     const outer: { x: string; a: (ys: Value[]) => Value }[] = [];
-    const follow = (ys: readonly Value[]) => ys.reduce((u, y) => (u.v === 'all' ? u.run(y) : this.no()), t);
-    let u = t;
+    const follow = (ys: readonly Value[]) => ys.reduce((u, y) => (u.v === 'all' ? this.force(u.run(y)) : this.no()), this.force(t));
+    let u = this.force(t);
     const ys: Value[] = [];
     while (u.v === 'all') {
       const n = ys.length;
       outer.push({ x: u.x, a: (zs) => { const p = follow(zs.slice(0, n)); return p.v === 'all' ? p.a : this.no(); } });
       const y: Value = { v: 'wait', head: { local: 1e9 + level + n, type: u.a }, args: [] };
       ys.push(y);
-      u = u.run(y);
+      u = this.force(u.run(y));
     }
     if (u.v !== 'wait' || !('name' in u.head) || u.head.name !== fam.name) return null;
     return { outer, at: (zs) => { const r = follow(zs); return r.v === 'wait' ? r.args.slice(fam.params) : this.no(); } };
@@ -190,7 +192,7 @@ export class SecondKernel {
     this.tick();
     switch (t.k) {
       case 'var': return types[types.length - 1 - t.i] ?? this.no();
-      case 'sort': return { v: 'sort', u: this.flaws.typeInType ? Math.max(1, t.u) : t.u + 1 };
+      case 'sort': return !Number.isInteger(t.u) || t.u < 0 ? this.no() : { v: 'sort', u: this.flaws.typeInType ? Math.max(1, t.u) : t.u + 1 };
       case 'const': {
         const k = this.known.get(t.name) ?? this.no();
         return k.rec ? this.recursor(k.rec, t.u ?? 0) : k.type;
@@ -259,7 +261,8 @@ export class SecondKernel {
     }
     if (t.v !== 'sort' || arity < d.params) this.no();
     const level = (t as Extract<Value, { v: 'sort' }>).u;
-    const fam: Family = { name: d.name, params: d.params, indices: arity - d.params, ctors: d.ctors, dataOk: level > 0 };
+    const fam: Family = { name: d.name, params: d.params, indices: arity - d.params, ctors: d.ctors, dataOk: level > 0, inner: [] };
+    if (!Number.isInteger(d.params) || d.params < 0 || this.known.has(`${d.name}.rec`) || d.ctors.some((c) => c.name === `${d.name}.rec`)) this.no();
     this.known.set(d.name, { type, family: fam });
     try {
       let simple = d.ctors.length < 2;
@@ -271,16 +274,20 @@ export class SecondKernel {
         let u = this.force(this.instantiate(this.run(c.type, []), locals));
         let n = d.params;
         const loose: number[] = [];
+        const inner: boolean[] = [];
         while (u.v === 'all') {
           const s = this.force(this.typeOfValue(u.a, n));
           const v = s.v === 'sort' ? s.u : this.no();
           if (level > 0 && v > level && !this.flaws.typeInType) this.no();
           if (v > 0) loose.push(n);
           this.ingredient(u.a, d.name, locals, n);
+          inner.push(this.recursion(u.a, fam, n) !== null);
           u = this.force(u.run(this.local(n++, u.a)));
         }
         if (u.v !== 'wait' || !('name' in u.head) || u.head.name !== d.name) this.no();
+        fam.inner.push(inner);
         const args = (u as Extract<Value, { v: 'wait' }>).args;
+        if (args.some((a) => this.occurs(a, d.name, n))) this.no();
         if (locals.some((p, i) => !this.same(p, args[i], n))) this.no();
         const pinned = args.slice(d.params).flatMap((a) => (a.v === 'wait' && 'local' in a.head && !a.args.length ? [a.head.local] : []));
         if (loose.some((l) => !pinned.includes(l))) simple = false;
@@ -335,7 +342,7 @@ export class SecondKernel {
     if (args.some((a) => this.occurs(a, name, n)) || params.some((p, i) => !this.same(p, args[i], n))) this.no();
   }
   private recursor(f: Family, u: number): Value {
-    if (u > 0 && !f.dataOk) this.no();
+    if (!Number.isInteger(u) || u < 0 || (u > 0 && !f.dataOk)) this.no();
     const arrows = (t: Value, count: number, then: (xs: Value[]) => Value, xs: Value[] = []): Value => {
       if (count === 0) return then(xs);
       const p = this.force(t);
@@ -357,13 +364,13 @@ export class SecondKernel {
     });
   }
   private minor(f: Family, i: number, ps: Value[], m: Value): Value {
-    const go = (t: Value, xs: Value[], again: [Value, Value][]): Value => {
+    const go = (t: Value, xs: Value[], again: [Value | null, Value][]): Value => {
       const p = this.force(t);
-      if (p.v === 'all') return { v: 'all', x: p.x, a: p.a, run: (x) => go(p.run(x), [...xs, x], [...again, [p.a, x]]) };
+      if (p.v === 'all') return { v: 'all', x: p.x, a: p.a, run: (x) => go(p.run(x), [...xs, x], [...again, [f.inner[i][xs.length] ? p.a : null, x]]) };
       if (p.v !== 'wait') return this.no();
       const goal = this.apply(m, ...p.args.slice(f.params), this.apply({ v: 'wait', head: { name: f.ctors[i].name }, args: [] }, ...ps, ...xs));
       return again.reduceRight<Value>((g, [a, x]) => {
-        const r = this.recursion(a, f, 0);
+        const r = a && this.recursion(a, f, 0);
         if (!r) return g;
         const ih = (ys: Value[]): Value => (ys.length === r.outer.length ? this.apply(m, ...r.at(ys), this.apply(x, ...ys)) : { v: 'all', x: r.outer[ys.length].x, a: r.outer[ys.length].a(ys), run: (y) => ih([...ys, y]) });
         return { v: 'all', x: 'ih', a: ih([]), run: () => g };

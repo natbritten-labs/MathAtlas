@@ -13,6 +13,6 @@ describe('the kernel’s rule cards', () => {
     const file = readFileSync('lib/proof-assistants/kernel.ts', 'utf8');
     for (const [rule, card] of Object.entries(RULE_CARDS)) expect(file.includes(card.code), rule).toBe(true);
     const lines = file.split('\n').filter((l) => l.trim() && !/^\s*(\/\/|\/?\*)/.test(l)).length;
-    expect(Math.abs(lines - 330)).toBeLessThan(15);
+    expect(Math.abs(lines - 360)).toBeLessThan(15);
   });
 });

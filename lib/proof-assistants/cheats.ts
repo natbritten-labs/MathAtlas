@@ -30,6 +30,25 @@ def loop : Empty :=
   (fun p a => a Omega (fun (x : U) => a (tau (sigma x))))
 theorem oops : 0 = 1 := match loop with`;
 
+/** The paradox again, from a box in Prop that can be opened. After the file Hurkens.v in Rocq's library, by way of Coquand and Geuvers. */
+const OPEN_BOX = `inductive Box : Prop
+  | put : Prop → Box
+def look (b : Box) : Prop := match b with | put p => p
+def V : Prop := ∀ A : Prop, ((A → Box) → A → Box) → A → Box
+def U : Prop := V → Box
+def sb (z : V) : V := fun A r a => r (z A r) a
+def among (i : U → Box) (x : U) : Box := x (fun A r a => i (fun v => sb v A r a))
+def Closed (i : U → Box) : Prop := ∀ x : U, look (among i x) → look (i x)
+def WF : U := fun z => Box.put (Closed (z U among))
+def down (x : U) : U := fun v => sb v U among x
+def I (x : U) : Prop := (∀ i : U → Box, look (among i x) → look (i (down x))) → False
+theorem Omega (i : U → Box) (y : Closed i) : look (i WF) := y WF (fun x h => y (down x) h)
+theorem step : Closed (fun u => Box.put (I u)) := fun x p q =>
+  q (fun u => Box.put (I u)) p (fun i => q (fun y => i (down y)))
+theorem loop : False :=
+  Omega (fun u => Box.put (I u)) step (fun i h => Omega (fun y => i (down y)) h)
+theorem oops : 0 = 1 := False.elim loop`;
+
 export const CHEATS: readonly Cheat[] = [
   {
     id: 'circle', title: 'Assume what you want to prove', guard: 'order',
@@ -74,7 +93,14 @@ theorem oops : 0 = 1 := False.elim (refute (Liar.mk refute))`,
     source: `def which (h : 0 = 0 ∨ 1 = 1) : Nat :=
   match h with | inl a => 0 | inr b => 1`,
     caught: 'In this kernel, as in Lean’s, a proof of “or” may be taken apart only to prove something else, never to produce data.',
-    through: 'Nothing false follows here at once. But Lean treats all proofs of the same statement as equal. There, this function would make 0 equal to 1.',
+    through: 'This one line proves nothing false in our kernel. Lean treats all proofs of the same statement as equal, and there it would make 0 equal to 1 at once. Here it takes the longer file “Open a box of statements”.',
+  },
+  {
+    id: 'box', title: 'Open a box of statements', guard: 'elimination',
+    idea: 'Put a statement into a box, call the box a mere fact, and then look inside it.',
+    source: OPEN_BOX,
+    caught: 'A box is a proof, and a proof may not be opened to get a statement out of it. The second declaration already fails.',
+    through: 'The boxes are small enough to live in Prop, and yet every statement fits into one. So Prop contains a copy of itself, and the paradox of the type of all types can be repeated with it.',
   },
   {
     id: 'axiom', title: 'Just assume it',

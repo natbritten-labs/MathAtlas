@@ -1,11 +1,11 @@
 /** A proof in progress, one move at a time. Positions never change, so going back is free. */
-import { ElabError, Elaborator } from './elaborate';
+import { Elaborator, assumptions } from './elaborate';
 import { Kernel, KernelError } from './kernel';
 import { type Goal, perform } from './moves';
 import { type Move, parseMove } from './parser';
 import { print } from './print';
-import { readStatement } from './session';
-import { type Decl, type Free, type Term, cnst, same, some, sort, spine } from './term';
+import { messageOf, readStatement } from './session';
+import { type Decl, type Free, type Term, cnst, metered, same, some, sort, spine } from './term';
 
 interface Known {
   name: string;
@@ -20,6 +20,9 @@ export interface OpenGoal {
   text: string;
 }
 export type Outcome = { ok: true; position: Position } | { ok: false; message: string };
+
+/** How many nodes one move may look at. */
+const NODES = 10_000_000;
 
 export class Position {
   private constructor(readonly kernel: Kernel, readonly statement: Term, private readonly gaps: Elaborator['gaps'], private readonly goals: readonly Goal[], private readonly root: Term, readonly script: readonly string[]) {}
@@ -38,12 +41,10 @@ export class Position {
   play(text: string | Move, label = typeof text === 'string' ? text : text.m): Outcome {
     try {
       const el = this.elaborator();
-      const goals = perform(el, this.goals, typeof text === 'string' ? parseMove(text) : text);
+      const goals = metered(NODES, () => perform(el, this.goals, typeof text === 'string' ? parseMove(text) : text));
       return { ok: true, position: new Position(this.kernel, this.statement, el.gaps, goals.map((g) => ({ ...g, type: el.tidy(g.type), ctx: g.ctx })), this.root, [...this.script, label]) };
     } catch (e) {
-      if (e instanceof RangeError) return { ok: false, message: 'that went too deep' };
-      if (e instanceof ElabError || e instanceof KernelError || e instanceof Error) return { ok: false, message: e.message };
-      throw e;
+      return { ok: false, message: messageOf(e) };
     }
   }
   /** Play several moves. Stops at the first that fails. */
@@ -79,15 +80,16 @@ export class Position {
     return box(t);
   }
   /** Hand the finished term to the kernel. */
-  submit(kernel: Kernel = this.kernel): { ok: boolean; message?: string; decl: Decl } {
+  submit(kernel: Kernel = this.kernel): { ok: boolean; message?: string; decl: Decl; assumes: string[] } {
     const decl: Decl = { k: 'def', name: 'yours', type: this.statement, value: this.elaborator().tidy(this.root), theorem: true };
     try {
       if (some(decl.value, (s) => s.k === 'meta')) throw new KernelError('the proof still has a gap in it', 'variable');
-      kernel.fork().add(decl);
-      return { ok: true, decl };
+      const k = kernel.fork();
+      k.add(decl);
+      return { ok: true, decl, assumes: assumptions(k, decl.name) };
     } catch (e) {
       if (!(e instanceof KernelError)) throw e;
-      return { ok: false, message: e.message, decl };
+      return { ok: false, message: e.message, decl, assumes: [] };
     }
   }
 }
@@ -139,8 +141,8 @@ export function suggest(g: OpenGoal, kernel: Kernel, lemmas: readonly string[] =
 export function playable(p: Position, lemmas: readonly string[] = []): { move: string; next: Position }[] {
   const [g] = p.open();
   if (!g) return [];
-  return suggest(g, p.kernel, lemmas).flatMap((move) => {
+  return metered(3 * NODES, () => suggest(g, p.kernel, lemmas).flatMap((move) => {
     const r = p.play(move);
     return r.ok ? [{ move, next: r.position }] : [];
-  });
+  }));
 }

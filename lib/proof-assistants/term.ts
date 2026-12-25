@@ -1,3 +1,5 @@
+import { KernelError } from './errors';
+
 /**
  * The language in which finished proofs are written. A proof, the statement it proves and every program in this module
  * are all terms. Bound variables are numbers that count binders outwards (de Bruijn, 1972), so names never matter.
@@ -37,8 +39,32 @@ let nextFree = 1;
 export type Free = Extract<Term, { k: 'free' }>;
 export const fresh = (x: string, type: Term): Free => ({ k: 'free', id: nextFree++, x, type });
 
+let fuel = Infinity;
+/** Count one more node looked at, and stop when the allowance is used up. */
+export function tick(): void {
+  if (--fuel < 0) throw new KernelError('the check was stopped: the terms in it grew too large', 'limit');
+}
+/**
+ * Do some work with an allowance of nodes to look at. Counting steps is not enough: the parts of a term are shared, so
+ * thirty short steps can make one with a billion nodes. An allowance inside another one is taken out of it.
+ */
+export function metered<T>(nodes: number, work: () => T): T {
+  const before = fuel;
+  const given = Math.min(before, nodes);
+  fuel = given;
+  try {
+    return work();
+  } catch (e) {
+    if (e instanceof RangeError) throw new KernelError('this is nested too deeply to be checked here', 'limit');
+    throw e;
+  } finally {
+    fuel = before - (given - Math.max(0, fuel));
+  }
+}
+
 /** Rebuild a term, passing each leaf and the number of binders above it to `leaf`. Unchanged parts are shared. */
 function walk(t: Term, depth: number, leaf: (t: Term, depth: number) => Term): Term {
+  tick();
   switch (t.k) {
     case 'app': {
       const f = walk(t.f, depth, leaf);
@@ -78,6 +104,7 @@ export function spine(t: Term): [Term, Term[]] {
 }
 /** Equal letter for letter, apart from the names of bound variables. */
 export function same(a: Term, b: Term): boolean {
+  tick();
   if (a === b) return true;
   if (a.k !== b.k) return false;
   switch (a.k) {
@@ -91,6 +118,7 @@ export function same(a: Term, b: Term): boolean {
   }
 }
 export function some(t: Term, test: (t: Term) => boolean): boolean {
+  tick();
   if (test(t)) return true;
   if (t.k === 'app') return some(t.f, test) || some(t.a, test);
   if (t.k === 'pi' || t.k === 'lam') return some(t.a, test) || some(t.b, test);

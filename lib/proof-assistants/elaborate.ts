@@ -3,9 +3,9 @@
  * left unsaid, by comparing types that contain gaps. It is much longer than the kernel and may have mistakes in it.
  * That is safe, because everything it produces is checked again.
  */
-import { type Family, type Kernel, KernelError, fieldsOf, recursive } from './kernel';
+import { type Family, type Kernel, KernelError, fieldsOf } from './kernel';
 import { type Binder, type Command, type Expr, type Span } from './parser';
-import { type Decl, type Free, type Term, PROP, app, close, cnst, constants, fresh, lam, lams, open, pi, pis, same, some, sort, spine } from './term';
+import { type Decl, type Free, type Term, PROP, app, close, cnst, constants, fresh, lam, lams, metered, open, pi, pis, same, some, sort, spine, tick } from './term';
 import { show } from './print';
 import { runMoves } from './moves';
 
@@ -21,9 +21,12 @@ interface Gap {
 const OPS: Record<string, string> = { '=': 'Eq', '∧': 'And', '∨': 'Or', '↔': 'Iff', '+': 'add', '*': 'mul', '≤': 'le' };
 const nat = (n: number): Term => Array.from({ length: n }).reduce<Term>((t) => app(cnst('Nat.succ'), t), cnst('Nat.zero'));
 type Ctx = readonly Free[];
+/** How many nodes it may look at for one declaration. */
+const NODES = 20_000_000;
 
 /** Carry out every function call whose function is written out, everywhere in the term. */
 export function beta(t: Term): Term {
+  tick();
   switch (t.k) {
     case 'app': {
       const f = beta(t.f);
@@ -199,11 +202,14 @@ export class Elaborator {
   check(ctx: Ctx, e: Expr, want: Term): Term {
     switch (e.k) {
       case 'hole': return this.gap(ctx, want);
-      case 'sorry': return app(cnst('sorry'), want);
+      case 'sorry':
+        if (this.level(want) > 0) this.fail(`sorry stands for a missing proof, and here something of type ${show(this.tidy(want), 60)} is wanted`, e);
+        return app(cnst('sorry'), want);
       case 'by': return runMoves(this, ctx, want, e);
       case 'match': return this.matchOn(ctx, e, want);
       case 'fun': {
         const w = this.whnf(want);
+        if (spine(w)[0].k === 'meta') break; // nothing is known about the type yet, so the function has to say it
         if (w.k !== 'pi') this.fail(`a function is written here, but ${show(w, 80)} is wanted`, e);
         const [b, ...rest] = e.bs;
         if (w.implicit && !b.implicit) break;
@@ -385,7 +391,7 @@ export class Elaborator {
     for (const a of [...params, motive]) rec = open((rec as Extract<Term, { k: 'pi' }>).b, a);
     const cases = f.ctors.map((_, i) => {
       const { fields } = fieldsOf(f, i, params);
-      const again = fields.filter((x) => recursive(x.type, f));
+      const again = fields.filter((_, j) => f.again[i][j]);
       const shape = { fields: fields.map((x) => x.x), again: again.map((x) => `${x.x}_ih`) };
       const start = beta((rec as Extract<Term, { k: 'pi' }>).a);
       const kept = tidyUp ? ctx.filter((x) => !vars.includes(x) && !carried.includes(x)) : ctx;
@@ -431,7 +437,8 @@ export class Elaborator {
 const open2 = (t: Term, args: readonly Term[]): Term => args.reduce((u, a) => (u.k === 'pi' ? open(u.b, a) : u), t);
 
 /** Turn a command into a declaration, ready for the kernel. */
-export function elaborate(c: Command, kernel: Kernel): Decl {
+export const elaborate = (c: Command, kernel: Kernel): Decl => metered(NODES, () => build(c, kernel));
+function build(c: Command, kernel: Kernel): Decl {
   const inner = kernel.fork();
   const el = new Elaborator(inner);
   try {
@@ -463,7 +470,7 @@ export function elaborate(c: Command, kernel: Kernel): Decl {
     });
   } catch (e) {
     // Trouble while working something out is reported as the elaborator's, whichever part noticed it.
-    if (e instanceof KernelError) throw new ElabError(e.message, c);
+    if (e instanceof KernelError && e.rule !== 'limit') throw new ElabError(e.message, c);
     throw e;
   }
 }

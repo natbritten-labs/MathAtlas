@@ -4,7 +4,7 @@ import { Kernel, KernelError, type RuleName, type Rules, type Step } from './ker
 import { ARITHMETIC, BASICS } from './library';
 import { type Command, type Span, SyntaxProblem, parseExpr, parseFile } from './parser';
 import { HIDDEN } from './print';
-import { type Decl, type Term, PROP, bvar, pi } from './term';
+import { type Decl, type Term, PROP, bvar, metered, pi } from './term';
 
 type Stage = 'parser' | 'elaborator' | 'kernel' | 'limit';
 export interface Line {
@@ -38,7 +38,10 @@ function register(kernel: Kernel, name: string): void {
   HIDDEN.set(name, n);
 }
 
-export function checkFile(src: string, base: Kernel, rules: Partial<Rules> = {}, watch?: (s: Step) => void): FileReport {
+/** How many nodes may be looked at for a whole file. What comes after that is not checked, and says so. */
+const NODES = 40_000_000;
+export const checkFile = (src: string, base: Kernel, rules: Partial<Rules> = {}, watch?: (s: Step) => void): FileReport => metered(NODES, () => readFile(src, base, rules, watch));
+function readFile(src: string, base: Kernel, rules: Partial<Rules>, watch?: (s: Step) => void): FileReport {
   const steps: Record<string, number> = {};
   const kernel = base.fork(rules, (s) => {
     steps[s.rule] = (steps[s.rule] ?? 0) + 1;
@@ -110,12 +113,17 @@ export const basicKernel = (): Kernel => (basics ??= load(BASICS));
 export const arithmeticKernel = (): Kernel => (arithmetic ??= load(BASICS, ARITHMETIC));
 
 /** Read an expression on its own. Throws one of the three kinds of error. */
-export function readTerm(src: string, kernel: Kernel, want?: Term): { term: Term; type: Term } {
-  const el = new Elaborator(kernel.fork());
+export const readTerm = (src: string, kernel: Kernel, want?: Term): { term: Term; type: Term } => metered(NODES, () => readOne(src, kernel, want));
+function readOne(src: string, kernel: Kernel, want?: Term): { term: Term; type: Term } {
+  const k = kernel.fork();
+  const el = new Elaborator(k);
   const e = parseExpr(src);
-  if (want) return { term: el.finish(el.check([], e, want), e), type: want };
-  const [t, type] = el.infer([], e);
-  return { term: el.finish(t, e), type: el.finish(type, e) };
+  const [t, type] = want ? [el.check([], e, want), want] : el.infer([], e);
+  const out = { term: el.finish(t, e), type: el.finish(type, e) };
+  // The elaborator may be wrong, so the kernel has the last word here too.
+  k.begin();
+  k.infer(out.term);
+  return out;
 }
 /** Read a statement: something that lives in Prop. */
 export function readStatement(src: string, kernel: Kernel): Term {

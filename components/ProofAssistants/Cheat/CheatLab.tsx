@@ -4,6 +4,8 @@ import React, { useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
 import { CHEATS } from '@/lib/proof-assistants/cheats';
 import type { Rules } from '@/lib/proof-assistants/kernel';
+import { print } from '@/lib/proof-assistants/print';
+import type { Decl } from '@/lib/proof-assistants/term';
 import { Board, Box, Caption, Editor, Verdicts, refusal, sentence } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useCheck } from '../shared/useCheck';
@@ -15,6 +17,8 @@ const GUARDS: { id: Guard; on: string }[] = [
   { id: 'universes', on: 'No Type inside Type' },
   { id: 'elimination', on: 'No data out of proofs' },
 ];
+/** Statements that no sound kernel accepts. The lab knows only the plainest ones by sight. */
+const FALSE = new Set(['False', '0 = 1', '1 = 0']);
 const ALL_ON: Record<Guard, boolean> = { order: true, positivity: true, universes: true, elimination: true };
 
 export function CheatLab() {
@@ -29,7 +33,7 @@ export function CheatLab() {
   const own = text === cheat.source;
   const off = GUARDS.filter((g) => !rules[g.id]);
   const through = !report.syntax && !bad && !!last;
-  const falsehood = through && last.name === 'oops' && !assumed.length;
+  const falsehood = through && last.decl?.k === 'def' && FALSE.has(print(last.decl.type)) && !assumed.length;
   return (
     <DemoFrame>
       <Board>
@@ -37,7 +41,7 @@ export function CheatLab() {
         <Verdicts report={report} />
         <Box tone={falsehood ? INK.bad : assumed.length ? INK.axiom : INK.good} title="The state of mathematics">
           <p className="text-sm font-semibold" style={{ color: falsehood ? INK.bad : assumed.length ? INK.axiom : INK.good }}>
-            {falsehood && own ? '0 = 1 has been proved, with nothing assumed. Every statement now has a proof.'
+            {falsehood ? `${print((last!.decl as Extract<Decl, { k: 'def' }>).type)} has been proved, with nothing assumed. Every statement now has a proof.`
               : assumed.length ? `“${last!.name}” rests on something assumed: ${assumed.join(', ')}. The kernel says so.`
                 : bad || report.syntax ? 'Unharmed.' : off.length ? 'Accepted by a kernel with a safeguard missing.' : 'Accepted, and nothing was assumed.'}
           </p>

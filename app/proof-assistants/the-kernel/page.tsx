@@ -43,7 +43,7 @@ export default function KernelPage() {
         demo={<DamageAProof />}
         minHeight={760}
       >
-        <Prose>This is why clever tactics and language models are safe to use for finding proofs. They are in the position of the random damage: they may hand over anything. The worst they can do is waste your time.</Prose>
+        <Prose>This is why clever tactics and language models are safe to use for finding proofs. They are in the position of the random damage: they may hand over anything. As long as the kernel itself is right, the worst they can do is waste your time.</Prose>
       </Part>
 
       <Part
@@ -61,7 +61,7 @@ export default function KernelPage() {
       <Closing
         points={[
           <>The kernel is the only part that decides, and it knows a small number of rules.</>,
-          <>A mistake anywhere else can lose a proof. It cannot create a false one.</>,
+          <>A mistake anywhere else can lose a proof. It cannot make a sound kernel accept a false one.</>,
           <>“Checked in Lean” means that a kernel accepted a proof of the exact statement in the file, using the axioms listed.</>,
         ]}
       >

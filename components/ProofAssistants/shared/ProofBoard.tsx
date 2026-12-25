@@ -76,7 +76,7 @@ export function ProofBoard({ goals, opening, custom, note }: { goals: readonly E
           <p key={i} className="px-3 font-mono text-xs" style={{ color: INK.dim, overflowWrap: 'anywhere' }}>then ⊢ {g.text}</p>
         )))}
         {open.length > 3 && <p className="px-3 text-xs" style={{ color: INK.dim }}>and {plural(open.length - 3, 'more goal')}</p>}
-        {verdict && <Box tone={verdict.ok ? INK.good : INK.bad} title={verdict.ok ? '✓ No goals left, and the kernel accepts the proof' : `✕ The kernel refuses it: ${verdict.message}`}><p className="text-xs" style={{ color: INK.dim }}>{plural(now!.script.length, 'move')}.</p></Box>}
+        {verdict && <Box tone={!verdict.ok ? INK.bad : verdict.assumes.length ? INK.axiom : INK.good} title={verdict.ok ? (verdict.assumes.length ? `! No goals left, but the proof rests on ${verdict.assumes.join(', ')}` : '✓ No goals left, and the kernel accepts the proof') : `✕ The kernel refuses it: ${verdict.message}`}><p className="text-xs" style={{ color: INK.dim }}>{plural(now!.script.length, 'move')}.</p></Box>}
         {!!moves.length && (
           <div role="group" aria-label="Moves" className="flex flex-wrap gap-2">
             {moves.map(({ move }) => <Tile key={move} tone={INK.known} label={`${move}: ${meaning(move)}`} onClick={() => play(move)}>{move}<span className="block font-sans text-[11px] opacity-70">{meaning(move)}</span></Tile>)}
@@ -106,9 +106,10 @@ export function ProofBoard({ goals, opening, custom, note }: { goals: readonly E
           <ActionButton onClick={() => begin(id)}>Start again</ActionButton>
           {exercise && <ActionButton onClick={() => setSaid({ text: exercise.hint, bad: false })}>Hint</ActionButton>}
         </div>
-        <DemoCallout tone={said?.bad ? 'rose' : verdict?.ok ? 'emerald' : undefined}>
+        <DemoCallout tone={said?.bad ? 'rose' : verdict?.ok ? (verdict.assumes.length ? 'amber' : 'emerald') : undefined}>
           {said ? sentence(said.text)
             : !now ? 'There is no goal yet.'
+              : verdict?.ok && verdict.assumes.length ? 'Nothing is left to do, but the statement has not been proved: sorry stands where a step is missing. The kernel lets it pass and keeps a note of it.'
               : verdict?.ok ? 'Proved. The moves are scaffolding and can be thrown away. What the kernel has checked is the proof on the board.'
                 : `${plural(open.length, 'goal')} left. A box with a number in the proof marks each part that is missing.`}
         </DemoCallout>

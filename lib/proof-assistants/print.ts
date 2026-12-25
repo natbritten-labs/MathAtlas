@@ -1,5 +1,5 @@
 /** Terms as readable text. Nothing here is trusted: a printer can mislead a reader, but it cannot make a proof pass. */
-import { type Term, constants, fresh, open, spine, uses } from './term';
+import { type Term, constants, fresh, open, size, spine, uses } from './term';
 
 const INFIX: Record<string, [sign: string, level: number, side: 'left' | 'right' | 'none', args: number]> = {
   Eq: ['=', 50, 'none', 3], And: ['∧', 35, 'right', 2], Or: ['∨', 30, 'right', 2], Iff: ['↔', 20, 'none', 2],
@@ -19,11 +19,15 @@ const sortName = (u: number) => (u === 0 ? 'Prop' : u === 1 ? 'Type' : `Type ${u
 /** Which leading arguments of a name are usually left unsaid. Filled in by whoever loads a library. */
 export const HIDDEN = new Map<string, number>();
 
+/** The most nodes that are written out. */
+const LONGEST = 20_000;
+
 export interface Style {
   /** Show every argument and no signs: what the kernel sees. */
   full?: boolean;
 }
 export function print(t: Term, style: Style = {}): string {
+  if (size(t, LONGEST) >= LONGEST) return '(a term too large to print)';
   const taken = constants(t);
   const go = (t: Term, level: number): string => {
     const wrap = (at: number, s: string) => (at < level ? `(${s})` : s);

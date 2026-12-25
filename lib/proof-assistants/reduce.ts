@@ -1,7 +1,7 @@
 /** Run a term one visible step at a time, showing which part of it moves. */
-import type { Kernel, RuleName } from './kernel';
+import { type Kernel, KernelError, type RuleName } from './kernel';
 import { print } from './print';
-import { type Term, app, close, cnst, fresh, open, spine } from './term';
+import { type Term, app, close, cnst, fresh, metered, open, spine } from './term';
 
 const HOLE = '\u25a1';
 interface Frame {
@@ -11,6 +11,9 @@ interface Frame {
   after: string;
   rule?: RuleName;
 }
+/** How many nodes a run may look at. */
+const NODES = 60_000_000;
+
 export interface Trace {
   frames: Frame[];
   /** Steps taken, counting those that change nothing a reader can see. */
@@ -56,12 +59,12 @@ export function run(t: Term, kernel: Kernel, limit = 400, answer = false): Trace
   const out: Trace = { frames: [], steps: 0, finished: false, result: t };
   k.begin();
   let shown = '';
-  while (out.steps < limit) {
+  const oneStep = (): boolean => {
     const [h] = spine(out.result);
     const s = answer && h.k === 'const' && k.env.get(h.name)?.kind === 'constructor' ? null : next(out.result, k);
     if (!s) {
       out.finished = true;
-      break;
+      return false;
     }
     const text = print(out.result);
     const [before, after] = print(s.wrap(cnst(HOLE))).split(HOLE);
@@ -75,6 +78,14 @@ export function run(t: Term, kernel: Kernel, limit = 400, answer = false): Trace
     shown = text;
     out.result = s.wrap(s.to);
     out.steps++;
+    return true;
+  };
+  try {
+    metered(NODES, () => {
+      while (out.steps < limit && oneStep());
+    });
+  } catch (e) {
+    if (!(e instanceof KernelError)) throw e; // the term grew too large, so it counts as not finished
   }
   const last = print(out.result);
   if (last !== shown) out.frames.push({ before: last, part: '', after: '' });

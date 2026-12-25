@@ -7,8 +7,11 @@
  * what it leaves out. The switches in `Rules` remove one safeguard each, so that the Trying to Cheat lesson can show
  * what goes wrong without it. With every switch at its default the kernel is meant to be sound.
  */
-import { type Constructor, type Decl, type Free, type Term, app, close, cnst, declTerms, fresh, lams, open, pi, pis, same, some, sort, spine } from './term';
+import { type Constructor, type Decl, type Free, type Term, app, close, cnst, declTerms, fresh, lams, metered, open, pi, pis, same, some, sort, spine } from './term';
+import { KernelError } from './errors';
 import { show } from './print';
+
+export { KernelError };
 
 export interface Rules {
   /** Each universe belongs to the next one up. Off: every Type is a member of itself. */
@@ -22,6 +25,8 @@ export interface Rules {
   /** Every argument is checked. Off: a tempting shortcut that skips arguments the result does not mention. */
   arguments: boolean;
 }
+/** How many nodes the kernel may look at for one declaration: well under a second of work. */
+const NODES = 20_000_000;
 const STRICT: Rules = { universes: true, positivity: true, order: true, elimination: true, arguments: true };
 
 export type RuleName = 'variable' | 'constant' | 'universe' | 'forall' | 'function' | 'apply' | 'compare' | 'compute' | 'unfold' | 'recurse' | 'inductive';
@@ -31,11 +36,6 @@ export interface Step {
   type?: Term;
   depth: number;
 }
-export class KernelError extends Error {
-  constructor(message: string, readonly rule: RuleName | 'limit', readonly at?: Term) {
-    super(message);
-  }
-}
 export interface Family {
   name: string;
   params: number;
@@ -43,6 +43,8 @@ export interface Family {
   ctors: Constructor[];
   /** Whether its members may be taken apart to make data, not only proofs. */
   large: boolean;
+  /** For each constructor, which of its ingredients are members of the same family. Settled once, before any parameter is given. */
+  again: boolean[][];
 }
 export interface Entry {
   type: Term;
@@ -69,6 +71,9 @@ export class Kernel {
 
   /** Check one declaration and add it, or throw a KernelError. */
   add(d: Decl): void {
+    metered(NODES, () => this.check(d));
+  }
+  private check(d: Decl): void {
     this.begin();
     for (const t of declTerms(d))
       if (some(t, (s) => s.k === 'free')) throw new KernelError(`${d.name} mentions a local that belongs to no binder`, 'variable');
@@ -118,7 +123,9 @@ export class Kernel {
     switch (t.k) {
       case 'free': return done('variable', t.type);
       case 'const': return done('constant', this.constant(t.name, t.u));
-      case 'sort': return done('universe', sort(this.rules.universes ? t.u + 1 : Math.max(1, t.u)));
+      case 'sort':
+        if (!isLevel(t.u)) throw new KernelError('that is not a universe', 'universe', t);
+        return done('universe', sort(this.rules.universes ? t.u + 1 : Math.max(1, t.u)));
       case 'pi': {
         const u = this.sortOf(t.a);
         const v = this.sortOf(open(t.b, fresh(t.x, t.a)));
@@ -148,6 +155,7 @@ export class Kernel {
     if (!e) throw new KernelError(`${name} has not been defined yet`, 'constant', cnst(name));
     if (e.kind !== 'recursor') return e.type;
     const level = u ?? 0;
+    if (!isLevel(level)) throw new KernelError('that is not a universe', 'universe', cnst(name, u));
     if (level > 0 && !e.family!.large && this.rules.elimination)
       throw new KernelError(`a proof of ${e.family!.name} may be taken apart only to prove a proposition`, 'recurse', cnst(name, u));
     return this.recursorType(e.family!, level);
@@ -196,7 +204,7 @@ export class Kernel {
     const fixed = args.slice(0, f.params + 1 + f.ctors.length);
     const fields = given.slice(f.params);
     const again = names.flatMap((x, j) => {
-      const r = recursive(x.type, f);
+      const r = this.recursive(x.type, f, i, j);
       return r ? [lams(r.ys, app(head, ...fixed, ...r.indices, app(fields[j], ...r.ys)))] : [];
     });
     // The calls just built mention the constructor's own locals. Replace those by the fields it was really given.
@@ -206,6 +214,16 @@ export class Kernel {
 
   // ---------------------------------------------------------------- comparing two types
 
+  /** For use outside a check: whether two terms agree, or null if it takes too long to say. */
+  agree(a: Term, b: Term): boolean | null {
+    this.begin();
+    try {
+      return metered(NODES, () => this.equal(a, b));
+    } catch (e) {
+      if (e instanceof KernelError) return null;
+      throw e;
+    }
+  }
   equal(a: Term, b: Term): boolean {
     this.watch?.({ rule: 'compare', term: a, type: b, depth: this.depth });
     return this.conv(a, b);
@@ -266,6 +284,7 @@ export class Kernel {
   // ---------------------------------------------------------------- inductive types
 
   private addInductive(d: Extract<Decl, { k: 'inductive' }>): void {
+    if (!isLevel(d.params)) throw new KernelError(`${d.name} must say how many parameters it has`, 'inductive');
     this.sortOf(d.type);
     const params: Free[] = [];
     let t = this.whnf(d.type);
@@ -279,14 +298,17 @@ export class Kernel {
     if (t.k !== 'sort' || params.length < d.params) throw new KernelError(`${d.name} must end in Prop or Type`, 'inductive');
     const level = t.u;
     this.env.set(d.name, { type: d.type, kind: 'type' });
-    const family: Family = { name: d.name, params: d.params, indices, ctors: d.ctors, large: level > 0 };
+    const family: Family = { name: d.name, params: d.params, indices, ctors: d.ctors, large: level > 0, again: [] };
     try {
       let facts = true;
+      if (this.env.has(`${d.name}.rec`)) throw new KernelError(`${d.name}.rec is already taken`, 'constant');
       for (const [i, c] of d.ctors.entries()) {
-        if (this.env.has(c.name) || d.ctors.findIndex((x) => x.name === c.name) !== i) throw new KernelError(`${c.name} is already taken`, 'constant');
+        if (this.env.has(c.name) || d.ctors.findIndex((x) => x.name === c.name) !== i || c.name === `${d.name}.rec`) throw new KernelError(`${c.name} is already taken`, 'constant');
         this.sortOf(c.type);
         const { fields, result, head } = fieldsOf(family, i, params);
         if (!head) throw new KernelError(`${c.name} does not produce a member of ${d.name}`, 'inductive', c.type);
+        // A type may not be used to say which member of the family is being made: ¬(R p) as the index of R proves False.
+        if (result.some((r) => mentionsName(r, d.name))) throw new KernelError(`${c.name} uses ${d.name} to describe its own result`, 'inductive', c.type);
         for (const x of fields) {
           const u = this.sortOf(x.type);
           if (level > 0 && u > level && this.rules.universes)
@@ -294,6 +316,7 @@ export class Kernel {
           if (u > 0 && !result.some((r) => r === x)) facts = false;
           this.positive(x.type, d.name, c.name, params);
         }
+        family.again.push(fields.map((x) => this.endsIn(x.type, family)));
       }
       family.large ||= d.ctors.length === 0 || (d.ctors.length === 1 && facts);
     } catch (e) {
@@ -307,7 +330,7 @@ export class Kernel {
   }
   /** The type may appear in an ingredient only as its final result: never on the left of an arrow. */
   private positive(t: Term, name: string, ctor: string, params: readonly Term[]): void {
-    const itself = (s: Term) => some(s, (x) => x.k === 'const' && x.name === name);
+    const itself = (s: Term) => mentionsName(s, name);
     let s = this.whnf(t);
     while (s.k === 'pi') {
       if (itself(s.a)) {
@@ -320,35 +343,59 @@ export class Kernel {
     const [h, args] = spine(s);
     if (h.k !== 'const' || h.name !== name || params.some((p, i) => !same(p, args[i])) || args.some(itself)) throw new KernelError(`${name} appears in ${ctor} in a place this kernel does not allow`, 'inductive', t);
   }
+  /** Whether an ingredient is a member of the family, or a function that ends in one. */
+  private endsIn(type: Term, f: Family): boolean {
+    let t = this.whnf(type);
+    while (t.k === 'pi') t = this.whnf(open(t.b, fresh(t.x, t.a)));
+    const [h] = spine(t);
+    return h.k === 'const' && h.name === f.name;
+  }
+  /** If ingredient j of constructor i has type (y : Y) → … → F params indices, the y and the indices. */
+  private recursive(type: Term, f: Family, i: number, j: number): { ys: Free[]; indices: Term[] } | null {
+    // The type alone cannot tell. In Box (Box Nat) the ingredient is a Box, but only because the parameter is one.
+    if (!f.again[i][j]) return null;
+    const ys: Free[] = [];
+    let t = this.whnf(type);
+    while (t.k === 'pi') {
+      const y = fresh(t.x, t.a);
+      ys.push(y);
+      t = this.whnf(open(t.b, y));
+    }
+    return { ys, indices: spine(t)[1].slice(f.params) };
+  }
   /** The recursor's type: a motive, a case for each constructor, and then the thing to take apart. */
   recursorType(f: Family, level: number): Term {
-    const { params, indices } = locals(this.env.get(f.name)!.type, f);
+    const { params, indices } = this.locals(this.env.get(f.name)!.type, f);
     const x = fresh('t', app(cnst(f.name), ...params, ...indices));
     const motive = fresh('motive', pis([...indices, x], sort(level)));
     const cases = f.ctors.map((c, i) => {
       const { fields, result } = fieldsOf(f, i, params);
-      const again = fields.flatMap((y) => {
-        const r = recursive(y.type, f);
+      const again = fields.flatMap((y, j) => {
+        const r = this.recursive(y.type, f, i, j);
         return r ? [fresh(`${y.x}_ih`, pis(r.ys, app(motive, ...r.indices, app(y, ...r.ys))))] : [];
       });
       return fresh(c.name.split('.').pop()!, pis([...fields, ...again], app(motive, ...result, app(cnst(c.name), ...params, ...fields))));
     });
     return pis([...params, motive, ...cases, ...indices, x], app(motive, ...indices, x), (i) => i < params.length);
   }
+  private locals(type: Term, f: Family): { params: Free[]; indices: Free[] } {
+    const all: Free[] = [];
+    let t = type;
+    while (all.length < f.params + f.indices) {
+      if (t.k !== 'pi') t = this.whnf(t);
+      const { x: name, a, b } = t as Extract<Term, { k: 'pi' }>;
+      const x = fresh(name, a);
+      all.push(x);
+      t = open(b, x);
+    }
+    return { params: all.slice(0, f.params), indices: all.slice(f.params) };
+  }
 }
 
 const MARK: Term = { k: 'const', name: ' mark' };
+const isLevel = (u: number) => Number.isInteger(u) && u >= 0;
+const mentionsName = (t: Term, name: string) => some(t, (x) => x.k === 'const' && x.name === name);
 
-function locals(type: Term, f: { params: number; indices: number }): { params: Free[]; indices: Free[] } {
-  const all: Free[] = [];
-  let t = type;
-  while (t.k === 'pi' && all.length < f.params + f.indices) {
-    const x = fresh(t.x, t.a);
-    all.push(x);
-    t = open(t.b, x);
-  }
-  return { params: all.slice(0, f.params), indices: all.slice(f.params) };
-}
 /** The ingredients of a constructor, and the indices of what it makes. */
 export function fieldsOf(f: { name: string; params: number; ctors: Constructor[] }, i: number, params: readonly Term[]): { fields: Free[]; result: Term[]; head: boolean } {
   let t = f.ctors[i].type;
@@ -362,16 +409,4 @@ export function fieldsOf(f: { name: string; params: number; ctors: Constructor[]
   const [h, args] = spine(t);
   const head = h.k === 'const' && h.name === f.name && params.every((p, j) => args[j] !== undefined && same(args[j], p));
   return { fields, result: args.slice(params.length), head };
-}
-/** If a type is (y : Y) → … → F params indices, the y and the indices. */
-export function recursive(type: Term, f: { name: string; params: number }): { ys: Free[]; indices: Term[] } | null {
-  const ys: Free[] = [];
-  let t = type;
-  while (t.k === 'pi') {
-    const y = fresh(t.x, t.a);
-    ys.push(y);
-    t = open(t.b, y);
-  }
-  const [h, args] = spine(t);
-  return h.k === 'const' && h.name === f.name ? { ys, indices: args.slice(f.params) } : null;
 }

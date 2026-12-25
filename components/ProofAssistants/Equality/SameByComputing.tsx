@@ -23,6 +23,7 @@ interface Side {
   term: Term | null;
   normal: string;
   steps: number;
+  finished?: boolean;
   error?: string;
 }
 function sideOf(text: string): Side {
@@ -34,7 +35,7 @@ function sideOf(text: string): Side {
     const inner = open(term.b, m);
     const body = inner.k === 'lam' ? open(inner.b, fresh('n', inner.a)) : inner;
     const r = run(body, k, 1200);
-    return { term, normal: r.finished ? print(r.result) : 'too long to finish here', steps: r.steps };
+    return { term, normal: r.finished ? print(r.result) : '', steps: r.steps, finished: r.finished };
   } catch (e) {
     return { term: null, normal: '', steps: 0, error: messageOf(e) };
   }
@@ -59,13 +60,8 @@ export function SameByComputing() {
   const [x, y] = useMemo(() => [sideOf(a), sideOf(b)], [a, b]);
   const verdict = useMemo(() => {
     if (!x.term || !y.term) return null;
-    const k = arithmeticKernel().fork();
-    k.begin();
-    try {
-      return k.equal(x.term, y.term) ? 'same' : 'not';
-    } catch {
-      return 'limit';
-    }
+    const agree = arithmeticKernel().fork().agree(x.term, y.term);
+    return agree === null ? 'limit' : agree ? 'same' : 'not';
   }, [x, y]);
   const differs = useMemo(() => difference(a, b), [a, b]);
   const error = x.error ?? y.error;
@@ -76,7 +72,7 @@ export function SameByComputing() {
           {([[a, x], [b, y]] as const).map(([text, s], i) => (
             <Box key={i} tone={s.error ? INK.bad : INK.known} title={i ? 'Second' : 'First'}>
               <Code text={text || ' '} />
-              {s.error ? <p className="mt-1 text-xs" style={{ color: INK.bad }}>{sentence(s.error)}</p> : <p className="mt-1 text-xs" style={{ color: INK.dim }}>{s.normal.includes('Nat.rec') ? `gets stuck after ${s.steps} ${s.steps === 1 ? 'step' : 'steps'}, in a loop that waits for a letter:` : `computes in ${s.steps} ${s.steps === 1 ? 'step' : 'steps'} to`} <span className="break-words font-mono text-[13px]" style={{ color: INK.picked, overflowWrap: 'anywhere' }}>{s.normal}</span></p>}
+              {s.error ? <p className="mt-1 text-xs" style={{ color: INK.bad }}>{sentence(s.error)}</p> : <p className="mt-1 text-xs" style={{ color: INK.dim }}>{!s.finished ? `is still computing after ${s.steps} steps, where we stop it` : s.normal.includes('Nat.rec') ? `gets stuck after ${s.steps} ${s.steps === 1 ? 'step' : 'steps'}, in a loop that waits for a letter:` : `computes in ${s.steps} ${s.steps === 1 ? 'step' : 'steps'} to`} <span className="break-words font-mono text-[13px]" style={{ color: INK.picked, overflowWrap: 'anywhere' }}>{s.normal}</span></p>}
             </Box>
           ))}
         </Panels>

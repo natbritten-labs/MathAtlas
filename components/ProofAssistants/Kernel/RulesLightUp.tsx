@@ -105,7 +105,7 @@ export function RulesLightUp() {
               ? `${plural(run.seen, 'step')}${run.seen > LIMIT ? `, of which the first ${LIMIT} are shown` : ''}. None of them needed to know what the proof was about.`
               : 'One rule did not fit, so the whole proof is refused. The kernel does not try to repair it.'}
         </DemoCallout>
-        <DemoNote>This is a teaching kernel of about 330 lines, and it is not Lean’s. The code shown is the code that runs here.{id === 'bad' && ' If you typed this proof, the elaborator would stop it first. Here the finished term goes straight to the kernel, as it might from a careless program.'}</DemoNote>
+        <DemoNote>This is a teaching kernel of about 360 lines, and it is not Lean’s. The code shown is the code that runs here.{id === 'bad' && ' If you typed this proof, the elaborator would stop it first. Here the finished term goes straight to the kernel, as it might from a careless program.'}</DemoNote>
       </DemoControls>
     </DemoFrame>
   );
