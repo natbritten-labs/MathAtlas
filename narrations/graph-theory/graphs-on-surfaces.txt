@@ -1,0 +1,9 @@
+Three houses, three wells, and a path from every house to every well. On paper there is always one path that has to cross another. But who says the world is made of paper?
+
+In the first demo the world is a doughnut. The square is the same doughnut, cut open and laid flat. When a path leaves on one side it comes back on the opposite side, and the dim squares around it repeat the sheet, so that you can see where you will arrive. One path is still missing. Drag from B to one of the pale copies of E, and it's done, with no crossings. Slide the sheet flat and roll it up again to see how the two pictures fit together. Even seven points, all linked with one another, will fit. Eight will not.
+
+The second demo builds surfaces the other way round. Every vertex is a disc and every edge is a band. Follow the rim, and it falls into closed curves, each in its own colour. Glue a disc onto each curve, and you have a surface. If there are many curves, the surface is simple. If there are few, it has more handles. And all you do to change it is to shift the end of a band past its neighbour. Try to split the curves until only one handle is left.
+
+The last demo is a map with seven countries. Each touches all the other six, so it needs seven colours. On a flat map four colours are always enough. On the doughnut, seven are always enough, and here you see that sometimes nothing less will do. Two countries that clash have a white border between them. Try to get by with six.
+
+Percy Heawood worked out the number for the doughnut in eighteen ninety. For the ordinary flat map, which looks so much easier, the answer took another eighty-six years.

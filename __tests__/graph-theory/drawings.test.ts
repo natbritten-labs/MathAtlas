@@ -3,10 +3,15 @@ import { honeycomb, randomSheet } from '@/components/GraphTheory/Planar/Touching
 import { regions, spanning } from '@/components/GraphTheory/Planar/EulerFormulaDemo';
 import { chance, lineUp } from '@/components/GraphTheory/Planar/KuratowskiTheorem';
 import { tangle } from '@/components/GraphTheory/Planar/PlanarityTester';
+import { TASKS, freeWay } from '@/components/GraphTheory/Surfaces/DrawOnTorus';
+import { roundOf } from '@/components/GraphTheory/Surfaces/BandsAndHandles';
+import { borders } from '@/components/GraphTheory/Surfaces/SevenCountries';
+import { rolled } from '@/components/GraphTheory/Surfaces/TorusView';
 import { canDrawing, crossDrawing, hillNumber, zarankiewicz } from '@/lib/graph-theory/crossing';
 import { components, makeGraph, type Graph } from '@/lib/graph-theory/graph';
 import { intoDisc, slide, type Coin } from '@/lib/graph-theory/packing';
 import { coins, crossings, faceOutside, facesOfDrawing, flatDrawing, isPlanar, kuratowski, randomPlanar } from '@/lib/graph-theory/planarity';
+import { genus, torusCrossings } from '@/lib/graph-theory/surfaces';
 import * as P from '@/lib/graph-theory/presets';
 import { makeRandom } from '@/lib/quantum-mechanics/random';
 
@@ -89,5 +94,39 @@ describe('tangles and culprits', () => {
       if (found.kind === 'K3,3') for (const w of ways) expect(sides[0].includes(w[0])).not.toBe(sides[0].includes(w[w.length - 1]));
       expect(new Set(at.map((p) => p.map((v) => v.toFixed(3)).join())).size).toBe(g.n);
     }
+  });
+});
+
+describe('drawing on a torus', () => {
+  it('has a whole drawing without crossings for every task, and starts clean and unfinished', () => {
+    for (const t of Object.values(TASKS)) {
+      const names = (list: readonly { a: number; b: number }[]) => list.map((e) => [e.a, e.b].sort().join()).sort();
+      expect(names(t.answer.edges)).toEqual(t.goal.map(([a, b]) => [a, b].sort().join()).sort());
+      expect(torusCrossings(t.answer.at, t.answer.edges)).toEqual([]);
+      expect(torusCrossings(t.at, t.drawn)).toEqual([]);
+      expect(t.drawn.length).toBeLessThan(t.goal.length);
+      expect(isPlanar(makeGraph(t.n, t.goal))).toBe(false);
+    }
+  });
+  it('finds the missing path to the well, which has to leave the sheet', () => {
+    const { at, drawn } = TASKS.wells;
+    const e = freeWay(at, drawn, 1, 4)!;
+    expect(torusCrossings(at, [...drawn, e])).toEqual([]);
+    expect(e.turns.some((t) => t !== 0)).toBe(true);
+  });
+  it('rolls the sheet up so that opposite sides meet', () => {
+    const far = (p: number[], q: number[]) => Math.hypot(...p.map((v, i) => v - q[i]));
+    for (const t of [0, 0.3, 0.8]) {
+      expect(far(rolled(0.2, 0, 1), rolled(0.2, 1, 1))).toBeLessThan(1e-9);
+      expect(far(rolled(t, 0, 2), rolled(t, 1, 2))).toBeLessThan(1e-9);
+      expect(far(rolled(0, t, 2), rolled(1, t, 2))).toBeLessThan(1e-9);
+      expect(far(rolled(0, t, 0), rolled(1, t, 0))).toBeGreaterThan(3);
+    }
+  });
+  it('has a map on which every two of seven countries touch', () => expect(borders().size).toBe(21));
+  it('reads no handles off a plane drawing, and more off a drawing with crossings', () => {
+    expect(genus(roundOf(P.hypercube(3))).genus).toBe(0);
+    expect(genus(roundOf(P.dodecahedron())).genus).toBe(0);
+    expect(genus(roundOf(P.complete(5))).genus).toBeGreaterThan(0);
   });
 });
