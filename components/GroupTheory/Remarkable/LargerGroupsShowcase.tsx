@@ -161,7 +161,7 @@ export function LargerGroupsShowcase() {
 }
 const STOPS = ['#0f766e', '#2dd4bf', '#fde68a', '#f59e0b', '#e11d48', '#a21caf', '#6366f1', '#38bdf8'];
 /** Smooth along the listing, so that neighbours have similar colours. */
-const rainbow = (t: number) => {
+export const rainbow = (t: number) => {
   const x = t * (STOPS.length - 1);
   const i = Math.min(STOPS.length - 2, Math.floor(x));
   return blend(STOPS[i], STOPS[i + 1], x - i);

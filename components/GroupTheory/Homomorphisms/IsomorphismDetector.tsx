@@ -8,6 +8,7 @@ import { QUESTIONS } from '@/lib/group-theory/tests-of-kind';
 import { MathText } from '@/components/shared/MathText';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, INK, OptionGroup, Panels, ToggleButton, count, shade } from '../shared/kit';
 import { TableView } from '../shared/TableView';
+import { nested, rainbow } from '../Remarkable/LargerGroupsShowcase';
 
 interface Pair {
   id: string;
@@ -48,9 +49,17 @@ export function IsomorphismDetector() {
     map?.forEach((b, a) => (out[b] = a));
     return out;
   }, [map, B]);
-  const own = useMemo(() => Array.from({ length: A.n }, (_, i) => i), [A]);
-  const order = useMemo(() => (matched && map ? Array.from(map) : own), [matched, map, own]);
-  const colour = (i: number) => (i === 0 ? INK.home : shade(i - 1, Math.max(A.n - 1, 2)));
+  const listed = useMemo(() => Array.from({ length: A.n }, (_, i) => i), [A]);
+  // The first table is listed so that its subgroups show as blocks.
+  const own = useMemo(() => nested(A), [A]);
+  const rank = useMemo(() => {
+    const out = new Int32Array(A.n);
+    own.forEach((x, i) => (out[x] = i));
+    return out;
+  }, [A, own]);
+  const order = useMemo(() => (matched && map ? own.map((a) => map[a]) : listed), [matched, map, own, listed]);
+  const tint = (i: number) => (i === 0 ? INK.home : A.n <= 12 ? shade(i - 1, A.n - 1) : rainbow(i / A.n));
+  const colour = (x: number) => tint(rank[x]);
   const differ = useMemo(() => (first ? [] : QUESTIONS.filter((q) => q.answer(A) !== q.answer(B))), [A, B, first]);
   const short = (s: string) => (s.length > 24 ? 'numbers' : s);
   const texts = A.n <= 12;
@@ -62,7 +71,7 @@ export function IsomorphismDetector() {
         <TableView n={A.n} order={own} names={A.names} height={380} label={`The multiplication table of ${pair.a[0]}, ${A.n} elements.`} cell={(a, b) => ({ colour: colour(times(A, a, b)), text: texts ? A.names[times(A, a, b)] : undefined })} />
         <TableView n={B.n} order={order} names={B.names} height={380} label={`The multiplication table of ${pair.b[0]}, ${matched ? 'rearranged to match the first' : 'as it is usually listed'}.`} cell={(a, b) => {
           const c = times(B, a, b);
-          return { colour: colour(map && matched ? back[c] : c), text: texts ? B.names[c] : undefined };
+          return { colour: map && matched ? colour(back[c]) : tint(c), text: texts ? B.names[c] : undefined };
         }} />
       </Panels>
       <DemoControls>

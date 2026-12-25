@@ -182,7 +182,7 @@ export function KernelVisualizer() {
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={<MathText>{names.kernel === '1' || kernel.length === 1 ? 'e only' : names.kernel}</MathText>} label={`kernel: ${several(kernel.length, 'turn')}`} />
           <DemoStat value={<MathText>{names.image}</MathText>} label={`image: ${rows.length} rearrangements`} />
-          <DemoStat value={`${kernel.length} × ${rows.length} = 24`} label="kernel × image" />
+          <DemoStat value={`${kernel.length} × ${rows.length}`} label="kernel × image, always 24" />
         </div>
         <DemoCallout>
           {at === 0 ? <>The cube is where it started.</> : kernel.includes(at) ? <>The cube has turned by {move.angle}°: look at the white corner. Yet each of the {k} {what} is back on its own place. If the {what} were all you could see, you would say that nothing had happened.</> : <>This {move.angle}° turn rearranges the {what} as {cycleText(p)}.</>}{' '}

@@ -53,8 +53,8 @@ export function GraphView({
   frame?: (dt: number) => boolean | void;
   ground?: string;
   turnRef?: React.RefObject<Mat3>;
-  /** Draw the dots of each block pulled towards their common middle, by 0 (not at all) to 1 (all the way). */
-  gather?: { block: ArrayLike<number>; amount: () => number };
+  /** Draw the dots of each block pulled towards one place, by 0 (not at all) to 1 (all the way). The places lie within one unit of the middle. */
+  gather?: { block: ArrayLike<number>; places: Float64Array; amount: () => number };
 }) {
   const springs = useMemo(() => {
     const s = new Springs(n, links, start ?? spectral(n, links));
@@ -104,15 +104,9 @@ export function GraphView({
         drawGround(ctx, view, ground);
         const at: Spot[] = [];
         const t = gather ? gather.amount() : 0;
-        const middles: number[][] = [];
-        if (gather && t > 0) for (let i = 0; i < n; i++) {
-          const m = (middles[gather.block[i]] ??= [0, 0, 0, 0]);
-          for (let d = 0; d < 3; d++) m[d] += springs.pos[3 * i + d];
-          m[3]++;
-        }
         for (let i = 0; i < n; i++) {
-          const m = middles[gather?.block[i] ?? -1];
-          const [x, y, z] = [0, 1, 2].map((d) => (springs.pos[3 * i + d] * (m ? 1 - t : 1) + (m ? (t * m[d]) / m[3] : 0)) * k);
+          const to = gather ? 3 * gather.block[i] : 0;
+          const [x, y, z] = [0, 1, 2].map((d) => springs.pos[3 * i + d] * k * (1 - t) + (gather ? t * 0.85 * gather.places[to + d] : 0));
           at.push(project(view, [x, y, z]));
         }
         spots.current = at;

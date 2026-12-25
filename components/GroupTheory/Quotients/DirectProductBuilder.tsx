@@ -1,12 +1,14 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { describe, semidirect } from '@/lib/group-theory/catalogue';
 import { centre, isAbelian, orders, times } from '@/lib/group-theory/finite';
 import { gcd } from '@/lib/group-theory/perm';
+import { combine, turn, type Mat3 } from '@/lib/group-theory/solids';
 import { MathText } from '@/components/shared/MathText';
 import { DemoCallout, DemoControls, DemoFrame, DemoStat, INK, LabeledSlider, OptionGroup, shade } from '../shared/kit';
 import { GraphView, arrowsOf } from '../shared/GraphView';
+import { project } from '../shared/perspective';
 
 /** The twists k for which going round n rings brings the steps back to where they were: kⁿ = 1 modulo m. */
 export function twists(m: number, n: number): number[] {
@@ -39,6 +41,7 @@ export function DirectProductBuilder() {
     }
     return out;
   }, [G, m, n]);
+  const turnRef = useRef<Mat3>(combine(turn([0, 1, 0], -0.4), turn([1, 0, 0], 0.85)));
   const gens = useMemo(() => [1, m], [m]);
   const links = useMemo(() => arrowsOf(G, gens), [G, gens]);
   const abelian = isAbelian(G);
@@ -56,6 +59,28 @@ export function DirectProductBuilder() {
         height={440}
         label={`${n} rings of ${m} dots on a torus. Along ring j the blue arrows step by ${twist} to the power j.`}
         colour={(i) => (i === 0 ? INK.home : shade(Math.floor(i / m), Math.max(n, 2)))}
+        turnRef={turnRef}
+        over={(ctx, _, view) => {
+          // The torus the rings lie on, faintly.
+          const reach = Math.max(1, ...Array.from({ length: G.n }, (_v, i) => Math.hypot(start[3 * i], start[3 * i + 1], start[3 * i + 2])));
+          const at = (a: number, b: number) => {
+            const r = 1 + 0.52 * Math.cos(a);
+            return project(view, [(r * Math.cos(b)) / reach, (0.52 * Math.sin(a)) / reach, (r * Math.sin(b)) / reach]);
+          };
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.13)';
+          ctx.lineWidth = 1;
+          const curve = (f: (t: number) => { x: number; y: number }) => {
+            ctx.beginPath();
+            for (let i = 0; i <= 48; i++) {
+              const p = f((i / 24) * Math.PI);
+              if (i) ctx.lineTo(p.x, p.y);
+              else ctx.moveTo(p.x, p.y);
+            }
+            ctx.stroke();
+          };
+          for (let i = 0; i < 12; i++) curve((t) => at((i / 6) * Math.PI, t));
+          for (let i = 0; i < 24; i++) curve((t) => at(t, (i / 12) * Math.PI));
+        }}
         text={(i) => (G.n <= 16 ? G.names[i] : i === 0 ? 'e' : i === 1 ? 'a' : i === m ? 'b' : null)}
       />
       <DemoControls>

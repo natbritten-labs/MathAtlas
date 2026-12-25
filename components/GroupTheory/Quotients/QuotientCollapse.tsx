@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { describe, group } from '@/lib/group-theory/catalogue';
 import { blockOf, leftCosets, quotient, times, type FiniteGroup, type Subgroup } from '@/lib/group-theory/finite';
+import { Springs, spectral } from '@/lib/group-theory/layout';
 import { MathText } from '@/components/shared/MathText';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoStat, INK, LabeledSlider, OptionGroup, shade, useStill } from '../shared/kit';
 import { GraphView, arrowsOf } from '../shared/GraphView';
@@ -66,6 +67,12 @@ export function QuotientCollapse() {
   const clash = useMemo(() => clashIn(G, cosets, block, cell ?? undefined), [G, cosets, block, cell]);
   const result = useMemo(() => (normal ? describe(quotient(G, H).Q) : null), [G, H, normal]);
   const links = useMemo(() => arrowsOf(G, G.gens), [G]);
+  // Where each coset gathers: a layout of the cosets themselves, joined wherever an arrow joins their members.
+  const places = useMemo(() => {
+    const joined = [...new Map(links.map(([a, b]) => [block[a], block[b]]).filter(([a, b]) => a !== b).map((e) => [e.join(), e])).values()] as [number, number][];
+    const s = new Springs(m, joined, spectral(m, joined)).settle(120);
+    return s.pos.map((v) => v / s.radius);
+  }, [links, block, m]);
   const c = (i: number) => shade(i, Math.max(m, 2));
   const say = (x: number) => <MathText>{G.names[x]}</MathText>;
   const change = () => {
@@ -83,7 +90,7 @@ export function QuotientCollapse() {
           twoWay={G.gens.map((g) => times(G, g, g) === 0)}
           height={400}
           frame={glide}
-          gather={{ block, amount: () => shown.current }}
+          gather={{ block, places, amount: () => shown.current }}
           label={`The Cayley diagram, with the ${m} cosets in different colours${pull > 95 ? ' and each pulled into one dot' : ''}.`}
           colour={(i) => c(block[i])}
           size={() => 1.1}
@@ -183,7 +190,7 @@ export function QuotientCollapse() {
         </div>
         <DemoCallout>
           {normal && pull < 90 ? (
-            <>Dots and rows of one colour are a coset. Pull them together until each colour is a single dot and a single row.</>
+            <>Dots and rows of one colour are a coset. Drag the table sideways to pull them together until each colour is a single dot and a single row.</>
           ) : normal ? (
             <>Every block has settled on one colour, so the {m} cosets multiply like the elements of a group: <strong><MathText>{result!}</MathText></strong>. This is the <strong>quotient</strong> of the group by the subgroup.</>
           ) : clash ? (
