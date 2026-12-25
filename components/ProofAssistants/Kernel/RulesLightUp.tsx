@@ -85,9 +85,7 @@ export function RulesLightUp() {
             ? 'Every step is one of these eleven rules. Press a rule to read its line of code.'
             : line.ok
               ? `${plural(run.seen, 'step')}${run.seen > LIMIT ? `, of which the first ${LIMIT} are shown` : ''}. None of them needed to know what the proof was about.`
-              : line.stage === 'kernel'
-                ? 'One rule did not fit, so the whole proof is refused. The kernel does not try to repair it.'
-                : 'This one was stopped before it reached the kernel, by the part that reads names. The kernel has the same rule and would refuse it too.'}
+              : 'One rule did not fit, so the whole proof is refused. The kernel does not try to repair it.'}
         </DemoCallout>
         <DemoNote>This is a teaching kernel of about 330 lines, and it is not Lean’s. The code shown is the code that runs here.</DemoNote>
       </DemoControls>

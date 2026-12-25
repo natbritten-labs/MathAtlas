@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { RULE_CARDS } from '@/lib/proof-assistants/kernel-source';
-import { expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import * as samples from '@/lib/proof-assistants/samples';
 import { arithmeticKernel, checkFile } from '@/lib/proof-assistants/session';
 
