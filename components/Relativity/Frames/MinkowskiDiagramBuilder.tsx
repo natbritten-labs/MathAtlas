@@ -132,8 +132,8 @@ export function MinkowskiDiagramBuilder() {
           <ActionButton onClick={() => { setEvents(FIRST); setW(rapidity(0.4)); }}>Reset</ActionButton>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-          <DemoStat value={`${fmt(home.t, 2)} s`} label="A to B, time at home" tone="sky" />
-          <DemoStat value={fmt(home.x, 2)} label="distance at home, light-seconds" tone="sky" />
+          <DemoStat value={`${fmt(home.t, 2)} s`} label="A to B, time at home" />
+          <DemoStat value={fmt(home.x, 2)} label="distance at home, light-seconds" />
           <DemoStat value={`${fmt(away.t, 2)} s`} label={`A to B, time at ${fmt(beta, 2)} c`} tone="fuchsia" />
           <DemoStat value={fmt(away.x, 2)} label={`distance at ${fmt(beta, 2)} c`} tone="fuchsia" />
           <DemoStat value={fmt(s2, 2)} label="time² − distance², in both" />
