@@ -1,7 +1,7 @@
 /** Sums of divisors: perfect and amicable numbers, aliquot sequences and Mersenne primes. */
 import { factorB, sigmaB } from './big';
 
-export type Ending = 'one' | 'perfect' | 'amicable' | 'sociable' | 'too-big' | 'too-long' | 'too-hard';
+type Ending = 'one' | 'perfect' | 'amicable' | 'sociable' | 'too-big' | 'too-long' | 'too-hard';
 export interface AliquotRun {
   terms: bigint[];
   ending: Ending;

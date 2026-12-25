@@ -93,8 +93,8 @@ export function ZoomButtons({ onZoom, onReset }: { onZoom: (factor: number) => v
   );
 }
 
-export const FONT = (size: number, weight = 500): string => `${weight} ${size}px ui-sans-serif, system-ui, sans-serif`;
-export const MONO = (size: number, weight = 600): string => `${weight} ${size}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+const FONT = (size: number, weight = 500): string => `${weight} ${size}px ui-sans-serif, system-ui, sans-serif`;
+const MONO = (size: number, weight = 600): string => `${weight} ${size}px ui-monospace, SFMono-Regular, Menlo, monospace`;
 
 export function text(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, { colour = INK.text, size = 12, align = 'center', base = 'middle', mono = false, halo = false }: { colour?: string; size?: number; align?: CanvasTextAlign; base?: CanvasTextBaseline; mono?: boolean; halo?: boolean } = {}) {
   ctx.font = mono ? MONO(size) : FONT(size);

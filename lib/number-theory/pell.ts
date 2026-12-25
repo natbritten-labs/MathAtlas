@@ -22,7 +22,7 @@ export function rootFraction(d: bigint, most = 200_000): { first: bigint; block:
 }
 
 /** The numerator and denominator of [terms]. */
-export function convergent(terms: readonly bigint[]): [bigint, bigint] {
+function convergent(terms: readonly bigint[]): [bigint, bigint] {
   let [p0, p1, q0, q1] = [ONE, terms[0], ZERO, ONE];
   for (const a of terms.slice(1)) [p0, p1, q0, q1] = [p1, a * p1 + p0, q1, a * q1 + q0];
   return [p1, q1];
@@ -39,7 +39,7 @@ export function pell(d: bigint, most?: number): Solution | null {
 }
 
 /** (x + y√d)(u + v√d). */
-export const times = (d: bigint, [x, y]: Solution, [u, v]: Solution): Solution => [x * u + d * y * v, x * v + y * u];
+const times = (d: bigint, [x, y]: Solution, [u, v]: Solution): Solution => [x * u + d * y * v, x * v + y * u];
 
 export function power(d: bigint, base: Solution, e: number): Solution {
   let out: Solution = [ONE, ZERO];

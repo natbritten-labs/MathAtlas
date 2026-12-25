@@ -5,7 +5,7 @@ import { primeFactorization } from './primes';
 export type G = readonly [number, number];
 export const normG = ([a, b]: G): number => a * a + b * b;
 export const mulG = ([a, b]: G, [c, d]: G): G => [a * c - b * d, a * d + b * c];
-export const subG = ([a, b]: G, [c, d]: G): G => [a - c, b - d];
+const subG = ([a, b]: G, [c, d]: G): G => [a - c, b - d];
 const round = (v: number) => Math.round(v) || 0;
 
 /** Quotient and remainder with N(remainder) ≤ N(b) ⁄ 2, by rounding a ⁄ b to the nearest Gaussian integer. */
@@ -28,7 +28,7 @@ export function tidy(z: G): G {
 }
 
 /** The two squares that add up to a prime p ≡ 1 mod 4, larger first. */
-export function twoSquaresOfPrime(p: number): G {
+function twoSquaresOfPrime(p: number): G {
   for (let b = 1; ; b++) {
     const a = Math.round(Math.sqrt(p - b * b));
     if (a * a + b * b === p) return a > b ? [a, b] : [b, a];
@@ -115,6 +115,3 @@ export function moatWalk(step2: number, radius: number, bits = oddSieve(radius *
   }
   return { reached, from, farthest: Math.sqrt(farthest), closed, radius };
 }
-
-/** How an ordinary prime behaves among the Gaussian integers. */
-export const fateOf = (p: number): 'ramifies' | 'splits' | 'stays' => (p === 2 ? 'ramifies' : p % 4 === 1 ? 'splits' : 'stays');

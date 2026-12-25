@@ -23,7 +23,7 @@ export const INK = {
 };
 
 /** Colours for telling several primes or classes apart, chosen to stay distinct without red–green vision. */
-export const PIECES = ['#fbbf24', '#38bdf8', '#a78bfa', '#34d399', '#fb7185', '#e2e8f0', '#fb923c', '#a3e635', '#f472b6', '#22d3ee'] as const;
+const PIECES = ['#fbbf24', '#38bdf8', '#a78bfa', '#34d399', '#fb7185', '#e2e8f0', '#fb923c', '#a3e635', '#f472b6', '#22d3ee'] as const;
 export const piece = (i: number): string => PIECES[((i % PIECES.length) + PIECES.length) % PIECES.length];
 
 /** A hex colour with an opacity. */

@@ -3,7 +3,6 @@
  * tests, factors or solves with numbers the reader types goes through here.
  */
 
-export const big = (n: number | bigint | string): bigint => BigInt(n);
 const ZERO = BigInt(0);
 const ONE = BigInt(1);
 const TWO = BigInt(2);

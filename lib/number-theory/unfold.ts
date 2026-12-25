@@ -6,7 +6,7 @@ import { isqrtB } from './big';
 
 const ONE = BigInt(1);
 /** Decimals worked to for numbers that never end. */
-export const DIGITS = 200;
+const DIGITS = 200;
 
 export interface Unfolded {
   /** Partial quotients; all are certain. */
