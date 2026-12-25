@@ -1,0 +1,11 @@
+Take a pencil with an infinitely fine point. Set it down in a corner of a square, and draw without lifting it. Can you colour in the whole square? Not almost. Every single point of it. It sounds impossible, for a line has no width at all. In eighteen ninety, the Italian mathematician Peano showed that it can be done.
+
+In the first picture, you are travelling on such a line. It is the version that Hilbert found a year later. The rule is simple. Divide the square into four, and visit the four parts in turn. Do the same inside each part. And again, for ever. Go as deep as you like. The road ahead always has the same pattern of turns, and it never skips a corner.
+
+But there is a price. A line that fills a square must come back to some of its points. Here is why. Take one point out of the middle of a piece of string, and it falls apart. Take one point out of a square, and it still holds together. So the two can't be matched, point for point, in a continuous way. In the second picture, you can catch the curve coming back. Some points are visited twice, some three times, and some even four times.
+
+What does such a journey feel like? The third picture records only how far across you are, as time goes by. The graph is unbroken. But zoom in, and it never becomes smooth. There is just as much shaking in a second as there is in an hour. You have a position at every moment, but you never have a speed.
+
+And if a line can fill a square, why stop there? In the last picture, a single thread runs through a cube, from one little cell to the next. Computers use this order for maps, because places that follow each other along the thread lie close together in the world.
+
+A line, a square, a cube. They seemed to be worlds apart. A bit of patience at infinity, and one can be wound up into the other.
