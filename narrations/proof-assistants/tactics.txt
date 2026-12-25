@@ -1,0 +1,9 @@
+Writing out a formal proof by hand is slow work. So nearly everybody does it another way, and it feels a bit like a board game. You see a position. You make a move. The position changes, and you go on until nothing is left to prove.
+
+On the first board, the things you know are at the top, in blue, and the goal is underneath, in amber. Two moves have been made for you. You know p, and you know that q or r holds. You want to show that p and q hold, or that p and r hold. Think before you choose. If you press "left" now, you've promised to prove p and q, and you might have been given r. It's better to take the "or" apart first. That gives you two goals, one for each case.
+
+While you play, look at the box called "the proof they have written". It starts as a single numbered box, meaning something is missing here. Every move fills in a piece. When the last box is gone, the whole thing goes to the kernel, and it turns green. The moves themselves aren't kept. They were only scaffolding.
+
+The second board is about numbers. You'll need induction there, and rewriting, which swaps one side of an equation for the other. The laws of addition that you learned as a child take real work here, because nothing has been assumed. You can type in a statement of your own as well. If it's false you'll never finish, and the board won't tell you why.
+
+The third demo measures what the moves are worth. The violet bars show the size of the proof after each move. Some moves add nothing, since the kernel can do that bit of computing by itself. Others add a great deal. In Lean and Rocq there are moves that write thousands of symbols at once. You don't have to trust them. Whatever they write gets checked.

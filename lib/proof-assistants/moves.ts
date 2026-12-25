@@ -128,10 +128,12 @@ export function perform(el: Elaborator, goals: readonly Goal[], m: Move): Goal[]
       const [on] = el.infer(ctx, m.e!);
       const next: Goal[] = [];
       let used = 0;
+      // The parts of a number n are numbers, and one of them may as well take over its name.
+      const spare = on.k === 'free' && el.level(on.type) > 0 ? on.x : 'h';
       fill(
         el.eliminate(ctx, on, type, m.e, (_f, _i, kept, shape, open) => {
           const given = m.xs ?? [];
-          const names = shape.fields.map((x) => given[used++] ?? freeName(kept, x === '_' ? 'h' : x));
+          const names = shape.fields.map((x) => given[used++] ?? freeName(kept, x === '_' ? spare : x));
           // Without induction the extra knowledge is still there in the term, but it is left out of the names.
           const again = shape.again.map((x) => (m.m === 'induction' ? given[used++] ?? (shape.again.length === 1 ? freeName(kept, 'ih') : x) : `_${x}`));
           const c = open([...names, ...again]);
@@ -211,8 +213,6 @@ export function simplify(el: Elaborator, t: Term): Term {
   const value = el.kernel.env.get(h.name)?.value;
   if (!value) return now;
   const out = el.kernel.settle(app(value, ...args));
-  const [k] = spine(out);
-  if (k.k === 'const' && el.kernel.env.get(k.name)?.kind === 'recursor') return now;
   // Fold what is left of the recursion back into the name it came from.
   let folded = beta(out);
   args.forEach((a, i) => {
@@ -220,10 +220,15 @@ export function simplify(el: Elaborator, t: Term): Term {
     if (c.k !== 'const' || el.kernel.env.get(c.name)?.kind !== 'constructor') return;
     for (const y of given) {
       const smaller = args.map((z, j) => (j === i ? y : z));
-      const written = el.kernel.settle(app(value, ...smaller));
-      if (written.k !== 'free' && written.k !== 'const') folded = replace(folded, beta(written), app(h, ...smaller));
+      // First with all the arguments, then with fewer, for a function that returns a function.
+      for (let n = args.length; n > i; n--) {
+        const written = el.kernel.settle(app(value, ...smaller.slice(0, n)));
+        if (written.k !== 'free' && written.k !== 'const') folded = replace(folded, beta(written), app(h, ...smaller.slice(0, n)));
+      }
     }
   });
+  const [k] = spine(folded);
+  if (k.k === 'const' && el.kernel.env.get(k.name)?.kind === 'recursor') return now;
   return same(folded, now) || constants(folded).size > 12 ? now : simplify(el, folded);
 }
 
