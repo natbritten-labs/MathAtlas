@@ -11,7 +11,7 @@ afterEach(cleanup);
 
 it('offers standalone embeds for every lesson with demos, including custom explorers', async () => {
   const lessonKeys = new Set(ids.map((id) => id.split('--').slice(0, 2).join('/')));
-  const readingOnly = new Set(['fractals/intro', 'tda/applications', 'measure-theory/measurable-functions']);
+  const readingOnly = new Set(['fractals/intro', 'tda/applications']);
   for (const subject of MATH_MODULES) {
     for (const lesson of subject.pages) {
       const key = subject.id + '/' + lesson.slug;

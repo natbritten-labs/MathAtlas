@@ -1,129 +1,60 @@
-'use client';
-
+import React from 'react';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { CayleyDiagramBuilder } from '@/components/GroupTheory/Cayley/CayleyDiagramBuilder';
+import { CayleyDiagramExplorer } from '@/components/GroupTheory/Cayley/CayleyDiagramExplorer';
+import { PathTracer } from '@/components/GroupTheory/Cayley/PathTracer';
 import { GroupTheoryPageLayout } from '@/components/GroupTheory/GroupTheoryPageLayout';
-import { DeepDive } from '@/components/shared/DeepDive';
-import { CayleyDiagramBuilder } from '@/components/GroupTheory/CayleyDiagrams/CayleyDiagramBuilder';
-import { CayleyDiagramExplorer } from '@/components/GroupTheory/CayleyDiagrams/CayleyDiagramExplorer';
-import { PathTracer } from '@/components/GroupTheory/CayleyDiagrams/PathTracer';
+import { Closing, Drawer, Fact, LessonLink, Opening, Part, Prose } from '@/components/GroupTheory/shared/Lesson';
 
 export default function CayleyDiagramsPage() {
   return (
     <GroupTheoryPageLayout slug="cayley-diagrams">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Cayley Diagrams
-        </h2>
-        <p className="text-foreground/80">
-          A Cayley diagram draws a whole group as dots joined by colored arrows.
-          Start at the identity, follow the arrows, and you reach every element.
-        </p>
-      </section>
+      <Opening title="Cayley Diagrams">
+        Draw a dot for every element of a group. Pick a few moves, and from every dot draw an arrow to where each move takes you. The whole group is now a map, and you can get to know it by looking, or by walking about in it.
+      </Opening>
 
-      {/* Demo 1: BFS Builder */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Building a Cayley Diagram
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Choose a group and press Play, or Step through one move at a time.
-          Each new dot is reached by following a colored generator arrow from a
-          dot already drawn.
-        </p>
-        <CayleyDiagramBuilder />
-        <DeepDive title="Cayley Diagrams" accentColor="teal">
-          <p>
-            A <strong>Cayley diagram</strong> is a directed graph that encodes the entire
-            structure of a group at a glance. Each node represents a group element and each
-            colored arrow represents multiplication by a generator. Follow the arrows from the
-            identity to discover every element.
-          </p>
-          <p>
-            Named after Arthur Cayley, these diagrams reveal symmetry, subgroup structure,
-            and the &quot;shape&quot; of a group in a way that multiplication tables cannot.
-          </p>
-        </DeepDive>
-        <DeepDive title="Building a Cayley Diagram" accentColor="teal">
-          <p>
-            Watch the diagram build itself node-by-node via BFS from the identity. Each
-            step discovers a new element by multiplying an existing element by a generator.
-            Colored arrows show which generator was used.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The BFS construction mirrors how generators
-            create the entire group. The number of steps to reach an element from the
-            identity is its &quot;word length&quot; in the generators.
-          </p>
-        </DeepDive>
-      </section>
+      <Part title="Choose the Moves" intro="Tap a dot to make that element a generator, or tap it again to drop it. Drag a dot to pull the diagram about, and drag the background to turn it." demo={<CayleyDiagramBuilder />} minHeight={960}>
+        <Fact kind="Definition">
+          The <strong>Cayley diagram</strong> of a group with a chosen set of generators has a dot for each element <em>g</em> and, for each generator <em>s</em>, an arrow from <em>g</em> to <em>gs</em>. The generators generate the group exactly when the diagram is in one piece.
+        </Fact>
+        <Prose>
+          The same group looks different with different generators. S<sub>4</sub> can be a solid with squares and hexagons or a tangle, and both are true pictures of it. What no choice can change is that every dot has the same view: stand on any one of them and the map around you is identical.
+        </Prose>
+      </Part>
 
-      {/* Demo 2: Explorer */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Cayley Diagram Gallery
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick a group and click any node to see its label, its order and its
-          outgoing arrows. Notice how different the shapes of the groups are.
-        </p>
-        <CayleyDiagramExplorer />
-        <DeepDive title="Cayley Diagram Gallery" accentColor="teal">
-          <p>
-            Browse pre-built Cayley diagrams for various groups. Click any node to highlight
-            its outgoing edges and see the element&apos;s label and order.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Different groups have strikingly different diagram
-            shapes. Cyclic groups form circles, dihedral groups look like polygons with
-            spokes, and the quaternion group Q8 has a distinctive 3D-like structure.
-          </p>
-        </DeepDive>
-      </section>
+      <Part title="Spell a Path" intro="A word in the generators is a list of directions. Walk it, and see where it leads." demo={<PathTracer />} minHeight={860}>
+        <Prose>
+          Because the view is the same from every dot, a word that brings you home from one place brings you home from everywhere. A group is known completely once you know which words do that. <LessonLink slug="groups-from-rules">Groups from Rules</LessonLink> turns this round, and starts from the words.
+        </Prose>
+      </Part>
 
-      {/* Demo 3: Path Tracer */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Path Tracer
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Type a word in r and s, such as rrr or ss, and press Trace. Watch
-          which words loop back to the identity.
-        </p>
-        <PathTracer />
-        <DeepDive title="Path Tracer" accentColor="teal">
+      <Part title="Diagrams That Never End" intro="An infinite group has a map with no edge. Start at the white dot and let it grow. Tap any dot to see the way back." demo={<CayleyDiagramExplorer />} minHeight={1120}>
+        <Prose>
+          The curves count how much of a group lies within a given distance. In the grid the count goes up like the square of the distance, and in the Heisenberg group like its fourth power, although each has only two generators. In the others it multiplies at every step, so the outermost layer is always a
+          good part of the whole.
+        </Prose>
+        <Drawer title="What growth knows about a group">
           <p>
-            Type a word using the generators and watch it trace a path through the Cayley
-            diagram. Each letter follows the corresponding colored arrow. Different words
-            can lead to the same element -- these are the group&apos;s <em>relations</em>.
+            Changing the generators changes the counts but not the kind of growth. In 1981 Mikhail Gromov proved that a group whose growth is bounded by some power of the distance must contain a nilpotent subgroup of finite index, which roughly means that it is close to being a Heisenberg group or a grid. A
+            purely geometric fact about the map pins down the algebra.
           </p>
           <p>
-            <strong>Key insight:</strong> A group is completely determined by its generators
-            and relations. For S<sub>3</sub>: r<sup>3</sup> = e, s<sup>2</sup> = e, srs = r<sup>−1</sup>. Try words like
-            &quot;rrr&quot; or &quot;ss&quot; to see them loop back to the identity.
+            John Milnor asked in 1968 whether anything lies between powers and exponentials. Rostislav Grigorchuk found a group that does, and showed in the early 1980s that it grows faster than every power and slower than every exponential.
           </p>
-        </DeepDive>
-      </section>
+          <p>The discs are maps of the hyperbolic plane, in which every tile is the same size. They only look smaller near the rim, where the map has to squeeze an endless amount of room into a small space.</p>
+        </Drawer>
+      </Part>
 
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-teal-50 to-cyan-50 dark:from-teal-900/20 dark:to-cyan-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>
-            <strong>Cayley diagrams</strong> -- directed graphs encoding the full structure of a group
-          </li>
-          <li>
-            <strong>Colored arrows</strong> -- each color represents multiplication by a generator
-          </li>
-          <li>
-            <strong>BFS construction</strong> -- building from identity discovers all elements
-          </li>
-          <li>
-            <strong>Words and relations</strong> -- different generator sequences may reach the same element
-          </li>
-        </ul>
-      </section>
+      <Closing
+        points={[
+          'Dots are elements and arrows are multiplication on the right by a generator.',
+          'The diagram is in one piece exactly when the chosen elements generate the group. Otherwise the pieces are identical.',
+          'A closed walk is a relation, and it closes from every starting point.',
+          'Infinite groups have a geometry of their own: flat, tree-like or hyperbolic.',
+        ]}
+      >
+        <ModuleLink href="/hyperbolic-geometry/hyperbolic-groups">Hyperbolic Groups</ModuleLink>, <ModuleLink href="/topology/fundamental-group">The Fundamental Group</ModuleLink> for loops on surfaces, and <ModuleLink href="/graph-theory">Graph Theory</ModuleLink>.
+      </Closing>
     </GroupTheoryPageLayout>
   );
 }

@@ -1,0 +1,9 @@
+Cut a loaf of bread into slices, and add up the slices. You get the whole loaf. Turn it round and slice it the other way, and of course you get the same loaf.
+
+In the first demonstration the loaf is a landscape with two hills. The blue curve shows how large each slice is when you cut in one direction, and the amber curve when you cut in the other. The two curves look nothing alike. But the areas under them are equal, and both are the volume of the land. Drag a hilltop about, and they stay equal.
+
+This is Fubini's theorem. For anything that is never negative, it always holds. Leonida Tonelli made that part clear in nineteen hundred and nine.
+
+But once there are minus signs, take care. The second demonstration is a ledger that goes on for ever. There are ones along the diagonal, in red, and next to each a minus one, in blue. Add up any row. One minus one is nothing. So all the rows come to nothing. Now add up the columns. The first has a one with nothing to cancel it. The others all come to zero. So the total is one. Both sums are correct. The books cannot be balanced, because there is an infinite amount of money moving in each direction. If the total without the signs is finite, this cannot happen.
+
+The third demonstration uses slices to climb. A disc is a stack of lines. A ball is a stack of discs. A ball in four dimensions is a stack of ordinary balls, and there is no need to stop. The volumes grow up to dimension five, and then something odd happens. They shrink, and go to zero. Look at the slices, too. In high dimensions the red curve turns into a narrow bell, and almost the whole ball lies close to its middle slice. And that is true whichever way you cut it. High-dimensional balls are strange things, and slicing them is the easiest way to see it.

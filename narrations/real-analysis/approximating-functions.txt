@@ -1,0 +1,11 @@
+How does a calculator know the sine of an angle? It has no circle inside. It can add, and it can multiply. And from adding and multiplying you can only build one kind of function, a polynomial. So somewhere in there, a polynomial is pretending to be a sine.
+
+How far can such pretending go? Draw a curve in the first picture, as crooked as you like, as long as you don't lift the pen. Then let a green polynomial chase it. As the degree goes up, the largest error comes down. Weierstrass proved, when he was nearly seventy, that this always works. Every unbroken curve on a closed stretch can be matched by a polynomial, as closely as anyone asks.
+
+One of the loveliest proofs comes from tossing coins. Take a coin that lands heads with a certain chance. Toss it many times, and look up the height of your curve at the share of heads you got. On average, you get almost the height at the true chance. And that average is a polynomial.
+
+But be careful how you look for one. In the second picture, the polynomial must pass through every amber point. More points should make it better. Instead, it starts to thrash about near the ends. Runge noticed this at the start of the twentieth century. The cure is surprising. Don't space the points evenly. Crowd them towards the ends, and the polynomial calms down.
+
+And which one is the best of all? In the third picture, you see the error of the best polynomial. It swings up to its limit and down to its limit, again and again, and every peak is equally high. That's how you recognise it. If one peak stood out, you could push it down a little, at the cost of the others. When all of them are level, there is nothing left to push. Try to tilt it, and one of the peaks breaks through the band.
+
+The best compromise, it turns out, is the one that is equally wrong everywhere.

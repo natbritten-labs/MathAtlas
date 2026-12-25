@@ -1,136 +1,67 @@
-import type { Metadata } from 'next';
-import { AlgebraicGeometryPageLayout } from '@/components/AlgebraicGeometry/AlgebraicGeometryPageLayout';
-import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
+import React from 'react';
+import { PageHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
-import { GroupLawAnimator } from '@/components/AlgebraicGeometry/EllipticCurves/GroupLawAnimator';
-import { ParameterSpaceExplorer } from '@/components/AlgebraicGeometry/EllipticCurves/ParameterSpaceExplorer';
-import { FiniteFieldElliptic } from '@/components/AlgebraicGeometry/EllipticCurves/FiniteFieldElliptic';
-
-export const metadata: Metadata = {
-  title: 'Elliptic Curves & the Group Law | Algebraic Geometry | MathAtlas',
-  description:
-    'Explore elliptic curves in Weierstrass form, the chord-tangent group law, discriminant, and j-invariant.',
-};
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Formula, TheoremProof } from '@/components/ProofTechniques/shared/Proof';
+import { AlgebraicGeometryPageLayout } from '@/components/AlgebraicGeometry/AlgebraicGeometryPageLayout';
+import { DemoSection, LessonLink, Prose } from '@/components/AlgebraicGeometry/shared/DemoSection';
+import { GroupLawAnimator } from '@/components/AlgebraicGeometry/Addition/GroupLawAnimator';
+import { ParameterSpaceExplorer } from '@/components/AlgebraicGeometry/Addition/ParameterSpaceExplorer';
+import { FiniteFieldElliptic } from '@/components/AlgebraicGeometry/Addition/FiniteFieldElliptic';
 
 export default function EllipticCurvesPage() {
   return (
     <AlgebraicGeometryPageLayout slug="elliptic-curves">
-      <PageHeader title="Elliptic Curves & the Group Law" theme="violet">
+      <PageHeader title="Adding Points on a Cubic" theme="violet">
         <p>
-          Draw a line through two points on a cubic curve and it hits a third. That simple fact
-          lets you <strong>add</strong> points, turning the curve into a group.
+          Points of the plane do not come with a sensible way to add two of them and stay on a given curve. Smooth cubics are the exception. A straight line and a mirror are all you need, and the result behaves just like ordinary addition.
         </p>
       </PageHeader>
 
-      {/* Demo 1: Group Law Animator */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="Elliptic Curve Group Law"
-          theme="violet"
-          description={
-            <p>
-              Click the curve to place P and Q, then press &quot;Compute P + Q&quot;. Watch the line
-              through them hit a third point R, which is reflected across the x-axis to give P + Q.
-            </p>
-          }
-        />
-        <GroupLawAnimator />
-        <DeepDive title="The Chord-Tangent Group Law" accentColor="violet">
-          <p>
-            The <strong>group law</strong> arises from a geometric construction: given two points
-            P and Q on the curve, draw the line through them, find the third intersection point
-            R with the curve (guaranteed by B&eacute;zout&apos;s theorem), and reflect across
-            the x-axis to get P + Q. This &quot;chord-tangent&quot; construction makes the set
-            of points on an elliptic curve into an abelian group, with deep applications to
-            number theory, cryptography, and the proof of Fermat&apos;s Last Theorem.
-          </p>
-          <p>
-            To add P and Q: draw the line L through them (or the tangent line if P = Q). By
-            B&eacute;zout&apos;s theorem, L meets the cubic curve in exactly three points
-            (counted with multiplicity): P, Q, and a third point R. Then P + Q is defined as
-            the reflection of R across the x-axis, i.e., if R = (x<sub>0</sub>, y<sub>0</sub>),
-            then P + Q = (x<sub>0</sub>, -y<sub>0</sub>).
-          </p>
-          <p>
-            The identity element O is the point at infinity [0 : 1 : 0]. The inverse of
-            P = (x, y) is -P = (x, -y). Associativity — the hardest axiom to verify — can
-            be proved algebraically or via the theory of divisors on curves. Over finite fields
-            F<sub>p</sub>, the group E(F<sub>p</sub>) is finite, and the difficulty of the
-            <strong> discrete logarithm problem</strong> on these groups is the basis of
-            elliptic curve cryptography (ECC).
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="A Line and a Mirror" try="Drag P and Q. Then choose “Keep adding P” and move P a little." demo={<GroupLawAnimator />} minHeight={980}>
+        <Prose>
+          A line meets a cubic three times, by <LessonLink slug="bezouts-theorem">Bézout’s theorem</LessonLink>. So two points of the curve choose a third. Reflect that one in the horizontal axis and call the result P + Q. The point at infinity, where all upright lines meet, acts as zero. A smooth cubic with such a zero chosen is called an <strong>elliptic curve</strong>.
+        </Prose>
+        <TheoremProof kind="Theorem" name="The group law" statement="On a smooth cubic y² = x³ + ax + b, over any field where 2 and 3 are not zero, this rule makes the points into a commutative group with the point at infinity as zero." accent="violet">
+          <p>Most of it is visible. The line through P and Q is the line through Q and P, so P + Q = Q + P. The line through P and the point at infinity is upright. It meets the curve again at −P, the mirror image, and reflecting gives P back. So P + 0 = P. The upright line also shows P + (−P) = 0.</p>
+          <p>The third meeting has coordinates in the same field, because one root of a cubic is found from the other two by the sum of roots:</p>
+          <Formula>x = m² − x(P) − x(Q),  where m is the slope of the line</Formula>
+          <p>What is not visible is that (P + Q) + R = P + (Q + R). That is a real theorem, and there is a beautiful reason for it in <LessonLink slug="cubic-curves-and-nine-points">Cubic Curves and Nine Points</LessonLink>.</p>
+        </TheoremProof>
+      </DemoSection>
 
-      {/* Demo 2: Parameter Space */}
-      <section className="mt-12 space-y-4">
-        <SectionHeader
-          title="Parameter Space & Discriminant"
-          theme="violet"
-          description={
-            <p>
-              Drag the a and b sliders to reshape the curve and move the dot in parameter space.
-              On the red curve &Delta; = 0 the cubic picks up a node or cusp and stops being elliptic.
-            </p>
-          }
-        />
-        <ParameterSpaceExplorer />
-        <DeepDive title="Weierstrass Form, Discriminant, and j-Invariant" accentColor="violet">
+      <DemoSection title="A Map of All the Curves" try="Drag the point across the rose curve and watch what happens to the loop." demo={<ParameterSpaceExplorer />} minHeight={820}>
+        <Prose>
+          Each pair (a, b) gives one curve, so the curves themselves form a plane. Most points of it are smooth cubics. The rose curve, 4a<sup>3</sup> + 27b<sup>2</sup> = 0, marks the ones that are not. It has a cusp of its own, at the pair (0, 0), whose curve also has a cusp.
+        </Prose>
+        <DeepDive title="What j knows" accentColor="violet">
           <p>
-            An <strong>elliptic curve</strong> is a smooth projective curve of genus 1 with a
-            distinguished point O, typically written in <strong>Weierstrass form</strong> as
-            y&sup2; = x&sup3; + ax + b. Despite this simple equation, elliptic curves carry
-            an extraordinarily rich structure: they are simultaneously algebraic varieties,
-            compact Riemann surfaces (complex tori), and abelian groups.
+            Two pairs can describe the same curve in different coordinates. Putting x = u<sup>2</sup>x′ and y = u<sup>3</sup>y′ changes (a, b) to (a/u<sup>4</sup>, b/u<sup>6</sup>). The combination that survives is <strong>j = 1728 · 4a<sup>3</sup>/(4a<sup>3</sup> + 27b<sup>2</sup>)</strong>.
           </p>
           <p>
-            The short Weierstrass form y&sup2; = x&sup3; + ax + b defines an elliptic curve
-            when the <strong>discriminant</strong> &Delta; = -16(4a&sup3; + 27b&sup2;) is
-            nonzero. The condition &Delta; &ne; 0 ensures the curve is smooth — no cusps or
-            self-intersections. When &Delta; = 0, the cubic has a repeated root and the curve
-            degenerates to a nodal or cuspidal cubic.
-          </p>
-          <p>
-            The <strong>j-invariant</strong> j = -1728(4a)&sup3;/&Delta; classifies elliptic
-            curves up to isomorphism over an algebraically closed field: two curves are
-            isomorphic if and only if they have the same j-invariant. Every value j &isin; k
-            is realized by some elliptic curve. Special values — j = 0 and j = 1728 — correspond
-            to curves with extra automorphisms (complex multiplication by cube roots or fourth
-            roots of unity).
+            Over the complex numbers, equal j means the same curve. Over the real numbers j is not quite enough. When u<sup>2</sup> is negative, the change of coordinates turns (a, b) into a pair with b of the other sign. The two real curves can look quite different, although they are the same complex curve. The number 1728 = 12<sup>3</sup> keeps j a good number in every characteristic.
           </p>
         </DeepDive>
-      </section>
+      </DemoSection>
 
-      {/* Demo 3: Finite Field */}
-      <section className="mt-12 space-y-4">
-        <SectionHeader
-          title="Elliptic Curves over Finite Fields"
-          theme="violet"
-          description={
-            <p>
-              Choose a prime p and move a and b. Each dot is a solution of y&sup2; &equiv; x&sup3; + ax + b
-              (mod p); notice the count always stays close to p + 1.
-            </p>
-          }
-        />
-        <FiniteFieldElliptic />
-        <DeepDive title="Counting Points: Hasse&apos;s Theorem" accentColor="violet">
-          <p>
-            Over a finite field 𝔽<sub>p</sub>, an elliptic curve has only finitely many
-            points. Each glowing dot is a solution (x, y) to y² ≡ x³ + ax + b (mod p).
-            The group order is bounded by Hasse&apos;s theorem: |p + 1 - |E|| ≤ 2√p.
-            These finite groups are the foundation of elliptic curve cryptography.
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="The Same Sum on a Clock" try="Tap points of the curve, or use the sliders. Then look at all the multiples of P." demo={<FiniteFieldElliptic />} minHeight={1150}>
+        <Prose>
+          The formulas use only the four operations, so they work wherever those do. Here x and y are hours on a clock with p hours, for a prime p. The curve is a scatter of dots and the “line” is a pattern of squares, yet everything said about lines, thirds and mirrors stays true.
+        </Prose>
+        <Prose>
+          The points always form one cycle or a product of two. How many points there are is a deep question in its own right. It is the subject of <LessonLink slug="counting-over-finite-fields">Counting over Finite Fields</LessonLink>.
+        </Prose>
+      </DemoSection>
 
       <SummaryCard title="Key Takeaways" theme="violet">
         <ul className="space-y-2 text-sm">
-          <li>A line through two points of a cubic meets it in a third, which defines P + Q.</li>
-          <li>The curve is smooth, and the group law works, exactly when &Delta; &ne; 0.</li>
-          <li>The j-invariant tells elliptic curves apart up to isomorphism.</li>
-          <li>Over 𝔽<sub>p</sub> there are finitely many points, which is what cryptography uses.</li>
+          <li>Three points of a smooth cubic that lie on a line add up to zero. That one rule defines the addition.</li>
+          <li>The rule needs only +, −, × and ÷, so it works over the real numbers, over the fractions and modulo a prime.</li>
+          <li>Over the complex numbers the type of a smooth cubic is one number, j. The curves that are not smooth form a cuspidal curve in the (a, b) plane.</li>
         </ul>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also: <ModuleLink href="/birch-swinnerton-dyer">Birch and Swinnerton-Dyer</ModuleLink>, on the points with fractions for coordinates, <ModuleLink href="/cryptography/elliptic-curves">elliptic curves in Cryptography</ModuleLink>, and <ModuleLink href="/beautiful-varieties/curves-are-doughnuts">Elliptic Curves Are Doughnuts</ModuleLink>.
+        </p>
       </SummaryCard>
     </AlgebraicGeometryPageLayout>
   );

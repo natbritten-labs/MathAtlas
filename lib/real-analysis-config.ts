@@ -1,96 +1,24 @@
-/**
- * Real Analysis Learning Path Configuration
- * Defines the structure and navigation for the real analysis educational pages
- */
+import type { LessonInfo } from './lesson-navigation';
 
-interface RealAnalysisPageInfo {
-  slug: string;
-  title: string;
-  shortTitle: string;
-  description: string;
-  demoCount: number;
-}
-
-export const REAL_ANALYSIS_PAGES: RealAnalysisPageInfo[] = [
-  {
-    slug: 'foundations',
-    title: 'Foundations of Real Numbers',
-    shortTitle: 'Foundations',
-    description: 'Understand the rigorous construction of real numbers and their fundamental properties',
-    demoCount: 5,
-  },
-  {
-    slug: 'sequences',
-    title: 'Sequences & Limits',
-    shortTitle: 'Sequences',
-    description: 'Explore convergence, divergence, and the precise epsilon-N definition of limits',
-    demoCount: 5,
-  },
-  {
-    slug: 'series',
-    title: 'Infinite Series',
-    shortTitle: 'Series',
-    description: 'Master convergence tests and understand when infinite sums make sense',
-    demoCount: 5,
-  },
-  {
-    slug: 'continuity',
-    title: 'Continuity',
-    shortTitle: 'Continuity',
-    description: 'Discover the epsilon-delta definition and properties of continuous functions',
-    demoCount: 5,
-  },
-  {
-    slug: 'differentiation',
-    title: 'Differentiation',
-    shortTitle: 'Differentiation',
-    description: 'Explore derivatives through limits and understand the Mean Value Theorem',
-    demoCount: 5,
-  },
-  {
-    slug: 'integration',
-    title: 'Riemann Integration',
-    shortTitle: 'Integration',
-    description: 'Build integrals from first principles using partitions and Riemann sums',
-    demoCount: 5,
-  },
-  {
-    slug: 'function-sequences',
-    title: 'Sequences of Functions',
-    shortTitle: 'Function Sequences',
-    description: 'Understand pointwise vs uniform convergence and their implications',
-    demoCount: 5,
-  },
+/** The lessons of the Real Analysis module, in order. */
+export const REAL_ANALYSIS_PAGES: LessonInfo[] = [
+  { slug: 'foundations', title: 'The Holes in the Fractions', shortTitle: 'Holes in the Line', description: 'Fall through the hole at √2, trap a number between fractions, and cut the line where no fraction lies', demoCount: 4 },
+  { slug: 'what-is-a-real-number', title: 'What Is a Real Number?', shortTitle: 'What Is a Real Number?', description: 'One number as a decimal, a rectangle and a crowd of fractions, and why equality rings no bell', demoCount: 3 },
+  { slug: 'sequences', title: 'Sequences and Limits', shortTitle: 'Sequences', description: 'Play ε against N on a sequence you type, and see all of infinity on one screen', demoCount: 3 },
+  { slug: 'limsup-and-subsequences', title: 'Limsup and Subsequences', shortTitle: 'Limsup & Subsequences', description: 'Hunt down a limit by halving, pull a curtain onto a restless sequence, and pick where sin n should go', demoCount: 3 },
+  { slug: 'series', title: 'Infinite Series', shortTitle: 'Series', description: 'Wind a series round a spiral, lean a tower as far as you like, and test a series you type', demoCount: 4 },
+  { slug: 'rearranging-infinity', title: 'Rearranging Infinity', shortTitle: 'Rearranging Infinity', description: 'Reorder one series to reach any total you choose, follow a line you draw, or land anywhere in the plane', demoCount: 3 },
+  { slug: 'continuity', title: 'Continuity: the ε–δ Duel', shortTitle: 'Continuity', description: 'Answer every ε with a δ against an opponent that never bluffs, and meet a function that takes every value everywhere', demoCount: 4 },
+  { slug: 'compactness-on-the-line', title: 'Compactness on the Line', shortTitle: 'Compactness', description: 'Cover an interval with finitely many tents, lose an end point and watch it fail', demoCount: 3 },
+  { slug: 'differentiation', title: 'The Derivative Under a Microscope', shortTitle: 'Differentiation', description: 'Zoom until a curve is straight, find every mean value, and watch a derivative that cannot settle', demoCount: 3 },
+  { slug: 'monsters', title: 'Monsters', shortTitle: 'Monsters', description: 'Zoom a hundred powers of ten into Weierstrass’s function, breed your own, and hide one inside any curve', demoCount: 3 },
+  { slug: 'integration', title: 'Riemann’s Integral', shortTitle: 'Integration', description: 'Squeeze an area between boxes, integrate popcorn, and draw a rate to see its total', demoCount: 3 },
+  { slug: 'function-sequences', title: 'Sequences of Functions', shortTitle: 'Function Sequences', description: 'Walk over a landscape of functions to its edge at infinity, and fit a whole graph inside a tube', demoCount: 3 },
+  { slug: 'when-limits-swap', title: 'When Limits Swap', shortTitle: 'When Limits Swap', description: 'Take two limits in both orders, lose an area at infinity, and climb a staircase that never gets shorter', demoCount: 3 },
+  { slug: 'power-series-and-smooth-functions', title: 'Power Series and Smooth Functions', shortTitle: 'Smooth Functions', description: 'Find the wall that stops a power series, and glue two functions together without a trace', demoCount: 3 },
+  { slug: 'approximating-functions', title: 'Approximating Functions', shortTitle: 'Approximation', description: 'Draw any curve and fit it with polynomials and waves, tame Runge’s oscillations, and find the best fit there is', demoCount: 3 },
+  { slug: 'contractions-and-fixed-points', title: 'Contractions and Fixed Points', shortTitle: 'Fixed Points', description: 'Drop a map on the ground, and solve a differential equation by guessing again and again', demoCount: 3 },
+  { slug: 'space-filling-curves', title: 'Space-Filling Curves', shortTitle: 'Space-Filling Curves', description: 'Ride a line that fills a square, and catch it passing the same point four times', demoCount: 4 },
 ];
 
-/**
- * Get page info by slug
- */
-export function getRealAnalysisPageInfo(slug: string): RealAnalysisPageInfo | undefined {
-  return REAL_ANALYSIS_PAGES.find(p => p.slug === slug);
-}
 
-/**
- * Get previous page in the learning path
- */
-export function getPreviousRealAnalysisPage(slug: string): RealAnalysisPageInfo | null {
-  const index = REAL_ANALYSIS_PAGES.findIndex(p => p.slug === slug);
-  return index > 0 ? REAL_ANALYSIS_PAGES[index - 1] : null;
-}
-
-/**
- * Get next page in the learning path
- */
-export function getNextRealAnalysisPage(slug: string): RealAnalysisPageInfo | null {
-  const index = REAL_ANALYSIS_PAGES.findIndex(p => p.slug === slug);
-  return index >= 0 && index < REAL_ANALYSIS_PAGES.length - 1
-    ? REAL_ANALYSIS_PAGES[index + 1]
-    : null;
-}
-
-/**
- * Get total number of interactive demos across all pages
- */
-export function getTotalRealAnalysisDemos(): number {
-  return REAL_ANALYSIS_PAGES.reduce((sum, p) => sum + p.demoCount, 0);
-}

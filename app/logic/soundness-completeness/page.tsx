@@ -1,107 +1,74 @@
-'use client';
-
+import React from 'react';
+import type { Metadata } from 'next';
 import { LogicPageLayout } from '@/components/Logic/LogicPageLayout';
-import { DeepDive } from '@/components/shared/DeepDive';
-import { SyntaxSemanticsDemo } from '@/components/Logic/SyntaxSemanticsDemo';
-import { CompletenessExplorerDemo } from '@/components/Logic/CompletenessExplorerDemo';
-import { ModelsTheoriesDemo } from '@/components/Logic/ModelsTheoriesDemo';
+import { Closing, Drawer, Fact, Opening, Part, Prose } from '@/components/Logic/shared/Part';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { CompletenessExplorerDemo } from '@/components/Logic/Completeness/CompletenessExplorerDemo';
+import { ModelsTheoriesDemo } from '@/components/Logic/Completeness/ModelsTheoriesDemo';
+import { WorldOfWords } from '@/components/Logic/Completeness/WorldOfWords';
+
+export const metadata: Metadata = {
+  title: 'True and Provable: Soundness and Completeness | Mathematical Logic | MathAtlas',
+  description: 'Watch provable formulas fill up the column of true ones, sieve 512 small worlds with axioms, and build a world out of sentences as Henkin did.',
+};
 
 export default function SoundnessCompletenessPage() {
   return (
     <LogicPageLayout slug="soundness-completeness">
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">Soundness and Completeness</h2>
-        <p className="text-foreground/80">
-          Proofs push symbols around; truth tables check meaning. These two very
-          different methods always agree, and this lesson shows what that
-          guarantee says.
-        </p>
-      </section>
+      <Opening title="True and Provable">
+        “True in every world” speaks about all worlds at once. “Provable” speaks about marks on paper. Nothing obvious makes the two agree. Yet for first-order logic they agree exactly.
+      </Opening>
 
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">Syntax vs Semantics</h2>
-        <p className="text-foreground/80 mb-4">
-          Pick a tautology and compare the two sides: a proof tree derives it, and
-          a truth table shows it true on every row.
-        </p>
-        <SyntaxSemanticsDemo />
-        <DeepDive title="Two roads to the same answer" accentColor="blue">
-          <p>
-            Logic has two faces: <strong>syntax</strong> (formal proofs, derivation rules) and{' '}
-            <strong>semantics</strong> (truth, models, satisfaction). The fundamental question
-            is whether they agree. <strong>Soundness</strong> says every provable formula is
-            true. <strong>Completeness</strong> says every true formula is provable. Together,
-            they tell us that the proof system perfectly captures logical truth.
-          </p>
-          <p>
-            For a propositional tautology, the syntactic proof (a derivation tree) and the
-            semantic verification (a truth table with all T) are two completely different
-            processes that reach the same conclusion. This coincidence is not an accident --
-            it is the content of the soundness and completeness theorems.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Soundness (⊢ &phi; implies ⊨ &phi;) is
-            usually easy to prove: check each rule preserves truth. Completeness
-            (⊨ &phi; implies ⊢ &phi;) is deep: it says the rules are powerful
-            enough to capture all semantic truths.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="Proofs Catch Up With Truth"
+        intro={<>Each dot is a formula, and it lights up when it gets a proof. Allow deeper proofs, or spoil the rules, and see which dots light.</>}
+        demo={<CompletenessExplorerDemo />}
+        minHeight={940}
+      >
+        <Fact name="Soundness and completeness">
+          <strong>Sound:</strong> whatever can be proved is true in every world. <strong>Complete:</strong> whatever is true in every world can be proved.
+        </Fact>
+        <Prose>Soundness is the easy half: check that no rule leads from truth to falsehood. Completeness is the surprising half. It says that nobody forgot a rule.</Prose>
+      </Part>
 
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">Completeness Explorer</h2>
-        <p className="text-foreground/80 mb-4">
-          Click any of the 16 two-variable truth functions to see whether it is a
-          tautology, a contradiction, or a contingency. Every tautology has a
-          formal proof.
-        </p>
-        <CompletenessExplorerDemo />
-        <DeepDive title="All sixteen truth functions" accentColor="blue">
-          <p>
-            For propositional logic with two variables, there are 16 possible truth functions.
-            Some are tautologies, some contradictions, and most are contingencies. The completeness
-            theorem guarantees that every tautology among them has a formal proof. Explore all 16
-            and verify the correspondence.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Godel proved completeness for first-order logic in
-            1929: every first-order sentence true in all models is provable. This is one of
-            the crowning achievements of mathematical logic.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="Axioms as a Sieve"
+        intro={<>Switch on axioms about an arrow R, and the pictures that break them go dark. Then test a claim against those that are left.</>}
+        demo={<ModelsTheoriesDemo />}
+        minHeight={1040}
+      >
+        <Fact kind="Theorem" name="Gödel, 1929">
+          A first-order sentence follows from some axioms in every world exactly when it can be proved from them.
+        </Fact>
+        <Prose>Kurt Gödel proved this in a doctoral thesis, two years before the incompleteness theorems. The names sound like opposites, but there is no conflict. Completeness is about sentences that hold in all worlds. Incompleteness is about one world, the whole numbers, and about axioms that cannot pin it down.</Prose>
+      </Part>
 
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">Models and Theories</h2>
-        <p className="text-foreground/80 mb-4">
-          Choose an axiom system and click the candidate structures to see which
-          ones satisfy every axiom.
-        </p>
-        <ModelsTheoriesDemo />
-        <DeepDive title="Models and theories" accentColor="blue">
-          <p>
-            A <strong>model</strong> of a set of axioms is a structure that satisfies all of them.
-            A <strong>theory</strong> is the set of all sentences true in every model of the axioms.
-            Model theory studies the interplay between axiom systems and the structures they describe.
-            This is the gateway to the Model Theory module.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The same axioms can have very different models.
-            The group axioms describe everything from Z/2Z to the monster group. Understanding
-            what axioms can and cannot pin down is the heart of model theory.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="A World Made of Words"
+        intro={<>Why does a theory without contradictions have a world at all? Because you can build one from its own names. Settle one sentence after another.</>}
+        demo={<WorldOfWords />}
+        minHeight={960}
+      >
+        <Drawer title="How this proves completeness">
+          <p>Suppose a sentence cannot be proved from the axioms. Then the axioms together with its denial contain no contradiction. Go through all sentences in turn and add each one, or else its denial, so that no contradiction appears. Whenever “there is” is added, give the thing a name.</p>
+          <p>At the end, let the names be the things, and let a fact be true if it is in the book. One checks, sign by sign, that every sentence in the book is true in this world. The world obeys the axioms, and the sentence fails in it. So the sentence was not true in every world.</p>
+          <p>Leon Henkin published this proof in 1949. If the theory uses =, names that the book calls equal are glued together.</p>
+        </Drawer>
+        <Drawer title="Two strange consequences">
+          <p>A proof is finite, so it uses only finitely many axioms. Hence if every finite part of a theory has a world, the whole theory has one. This is called compactness. Take the true sentences about whole numbers and add “<em>c</em> is larger than 0”, “<em>c</em> is larger than 1”, and so on for ever. Each finite part has a world, so there is a world with a number larger than all of these.</p>
+          <p>And the names can be listed one after another. So a theory in a language that can be listed has a world that can be listed too, if it has any. That holds even for set theory, which proves that some sets cannot be listed. Thoralf Skolem pointed out this puzzle in 1922. The way out is that the missing list lies outside that world.</p>
+        </Drawer>
+      </Part>
 
-      <section className="bg-gradient-to-r from-blue-50 to-sky-50 dark:from-blue-900/20 dark:to-sky-900/20 rounded-lg p-6">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">Key Takeaways</h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>Soundness: provability implies truth. Completeness: truth implies provability.</li>
-          <li>For propositional and first-order logic, proof systems are both sound and complete.</li>
-          <li>Models are structures satisfying axioms; theories are what axioms force to be true.</li>
-          <li>The completeness theorem bridges the syntactic and semantic worlds of logic.</li>
-        </ul>
-      </section>
+      <Closing
+        points={[
+          <>Sound rules prove only what holds in every world. Complete rules prove all of it.</>,
+          <>To show that something has no proof, show one world where it fails.</>,
+          <>A theory with no contradiction always describes some world, and that world can be made from names.</>,
+        ]}
+      >
+        <ModuleLink href="/model-theory">Model Theory</ModuleLink>, <ModuleLink href="/logic/tableaux">Trees That Search for a Counterexample</ModuleLink>, <ModuleLink href="/logic/incompleteness">Gödel’s Incompleteness Theorems</ModuleLink>, and <ModuleLink href="/set-theory">Set Theory</ModuleLink>.
+      </Closing>
     </LogicPageLayout>
   );
 }

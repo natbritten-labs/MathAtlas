@@ -1,96 +1,65 @@
-import type { Metadata } from 'next';
-import { AlgebraicGeometryPageLayout } from '@/components/AlgebraicGeometry/AlgebraicGeometryPageLayout';
-import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
+import React from 'react';
+import { PageHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
-import { RP2Visualizer } from '@/components/AlgebraicGeometry/ProjectiveSpace/RP2Visualizer';
-
-export const metadata: Metadata = {
-  title: 'Projective Space & Homogeneous Coordinates | Algebraic Geometry | MathAtlas',
-  description:
-    'Explore projective space RP², homogeneous coordinates, affine charts, and points at infinity.',
-};
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Formula, TheoremProof } from '@/components/ProofTechniques/shared/Proof';
+import { AlgebraicGeometryPageLayout } from '@/components/AlgebraicGeometry/AlgebraicGeometryPageLayout';
+import { DemoSection, LessonLink, Prose } from '@/components/AlgebraicGeometry/shared/DemoSection';
+import { RP2Visualizer } from '@/components/AlgebraicGeometry/Projective/RP2Visualizer';
+import { HorizonCamera } from '@/components/AlgebraicGeometry/Projective/HorizonCamera';
+import { ThreeCharts } from '@/components/AlgebraicGeometry/Projective/ThreeCharts';
 
 export default function ProjectiveSpacePage() {
   return (
     <AlgebraicGeometryPageLayout slug="projective-space">
-      <PageHeader title="Projective Space & Homogeneous Coordinates" theme="violet">
+      <PageHeader title="The Line at Infinity" theme="violet">
         <p>
-          In projective space, parallel lines meet &mdash; at a point at infinity that is as ordinary
-          as any other. Each point is secretly a line through the origin.
+          Two railway tracks never meet, yet in a photograph they do, on the horizon. Geometry gets simpler if you take the photograph seriously and add the horizon to the plane. What do familiar curves do when they get there?
         </p>
       </PageHeader>
 
-      {/* Demo: RP2 Visualizer */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="Lines Through the Origin in R&sup3;"
-          theme="violet"
-          description={
-            <p>
-              Rotate the scene: each line through the origin is one point of RP&sup2;. Where a line
-              pierces the plane z = 1 you get an ordinary point; the red line in z = 0 never does, so
-              it is a point at infinity.
-            </p>
-          }
-        />
-        <RP2Visualizer />
-        <DeepDive title="Homogeneous Coordinates and Affine Charts" accentColor="violet">
+      <DemoSection title="The Plane, Seen on a Sphere" try="Bring infinity to the middle and see how the parabola closes up." demo={<RP2Visualizer />} minHeight={860}>
+        <Prose>
+          Put your eye at the centre of a ball, with the plane as a sheet of glass touching the ball at the top. Every line of sight that hits the glass also pierces the ball, at two opposite points. The level lines of sight never hit the glass. They pierce the ball on its equator, and those are the points at infinity: one for each direction of parallel lines.
+        </Prose>
+        <Prose>
+          So a point of the <strong>projective plane</strong> is a line through the centre, written (x : y : z). Only the ratios count. The ordinary point (x, y) is (x : y : 1), and the points at infinity have z = 0. On the sphere, all great circles are alike. Which of them is called infinity is a choice.
+        </Prose>
+      </DemoSection>
+
+      <DemoSection title="Photograph a Circle" try="Drag the circle back under the camera until it stops being an ellipse." demo={<HorizonCamera />} minHeight={880}>
+        <Prose>
+          A camera sends lines to lines, and does the same algebra to each point: multiply (x, y, 1) by a 3 × 3 table and divide by the last coordinate. Such a change of view turns any smooth real conic into any other. Seen this way there is only one smooth conic with real points, and the names ellipse, parabola and hyperbola say how it meets the line at infinity: not at all, once, or twice.
+        </Prose>
+        <TheoremProof kind="Fact" name="parallel lines" statement="In the projective plane, any two different lines meet in exactly one point." accent="violet">
+          <p>Lines are given by equations ax + by + cz = 0 and a′x + b′y + c′z = 0, where neither triple is a multiple of the other. A common point is a solution (x, y, z) other than zero, and it is determined up to a factor:</p>
+          <Formula>(x : y : z) = (bc′ − cb′ : ca′ − ac′ : ab′ − ba′)</Formula>
+          <p>For parallel lines ab′ − ba′ = 0, so z = 0 and the point is at infinity. The proof uses only +, − and ×, so it holds over any field.</p>
+        </TheoremProof>
+      </DemoSection>
+
+      <DemoSection title="Three Windows on One Curve" try="Look at y = x³ in the chart y = 1. What is happening on the dashed line?" demo={<ThreeCharts />} minHeight={820}>
+        <Prose>
+          No single sheet of glass shows the whole projective plane, but three do. Set z = 1, or y = 1, or x = 1. Multiplying each term of the equation by a power of z, until all have the same degree, gives one equation that works in every window.
+        </Prose>
+        <DeepDive title="All circles share two points" accentColor="violet">
           <p>
-            <strong>Projective space</strong> RP<sup>n</sup> (or CP<sup>n</sup> over the
-            complex numbers) is the space of lines through the origin in k<sup>n+1</sup>. A
-            point in RP<sup>2</sup> is an equivalence class [X : Y : Z] where (X, Y, Z) &ne;
-            (0, 0, 0) and [X : Y : Z] = [&lambda;X : &lambda;Y : &lambda;Z] for any nonzero
-            scalar &lambda;. This &quot;extra&quot; dimension eliminates the special cases that
-            plague affine geometry.
+            The circle x<sup>2</sup> + y<sup>2</sup> − 2ax − 2by + c = 0 becomes x<sup>2</sup> + y<sup>2</sup> − 2axz − 2byz + cz<sup>2</sup> = 0. Put z = 0 and only x<sup>2</sup> + y<sup>2</sup> = 0 is left, whose solutions are (1 : i : 0) and (1 : −i : 0). Every circle passes through these two complex points at infinity.
           </p>
-          <p>
-            A point [X : Y : Z] in RP<sup>2</sup> can be &quot;de-homogenized&quot; by setting
-            one coordinate to 1. When Z &ne; 0, we get the affine point (X/Z, Y/Z) in the
-            standard affine chart U<sub>Z</sub>. Similarly, U<sub>X</sub> and U<sub>Y</sub>{' '}
-            cover the points where X &ne; 0 and Y &ne; 0, respectively. Together, these three
-            charts cover all of RP<sup>2</sup>.
-          </p>
-          <p>
-            Points with Z = 0 are the <strong>points at infinity</strong> — they form a copy
-            of RP<sup>1</sup> called the <strong>line at infinity</strong>. To
-            &quot;projectivize&quot; an affine curve f(x, y) = 0 of degree d, replace x by
-            X/Z and y by Y/Z, then multiply through by Z<sup>d</sup> to get a homogeneous
-            polynomial F(X, Y, Z). The projective curve V(F) contains the original affine
-            curve plus finitely many points at infinity where the highest-degree part of f
-            vanishes.
-          </p>
+          <p>That explains why two circles cross at most twice in the plane, although two conics can meet four times. Two of the four are always used up there. It also explains why three points fix a circle and five are needed for a conic.</p>
         </DeepDive>
-        <DeepDive title="Why Work Projectively?" accentColor="violet">
-          <p>
-            In projective space, every two distinct lines meet in exactly one point — there are
-            no parallel lines. The &quot;points at infinity&quot; where parallel lines meet are
-            not special; they are ordinary points of RP<sup>2</sup>. Projective space is compact,
-            and projective varieties have cleaner intersection theory, which is why algebraic
-            geometers prefer to work projectively.
-          </p>
-          <p>
-            In affine space, two lines might be parallel (no intersection), and intersection
-            counts depend on how curves &quot;go off to infinity.&quot; Projective space
-            eliminates these edge cases. B&eacute;zout&apos;s theorem — that two curves of
-            degrees d and e meet in exactly de points (counted with multiplicity) — holds
-            cleanly only in projective space over an algebraically closed field.
-          </p>
-          <p>
-            Projective space is also <strong>compact</strong> (in both the Zariski and classical
-            topologies), which means projective varieties have finiteness properties that affine
-            varieties lack. For example, the image of a projective variety under a regular map
-            is always closed — a fact that fails dramatically for affine varieties.
-          </p>
-        </DeepDive>
-      </section>
+      </DemoSection>
 
       <SummaryCard title="Key Takeaways" theme="violet">
         <ul className="space-y-2 text-sm">
-          <li>A point of RP&sup2; is a line through the origin, written [X : Y : Z].</li>
-          <li>The plane z = 1 is an affine chart; lines with Z = 0 are points at infinity.</li>
-          <li>Any two distinct lines in RP&sup2; meet in exactly one point.</li>
-          <li>Projective space is compact, which makes intersection counts exact.</li>
+          <li>The projective plane is the ordinary plane with one extra point for each direction. The extra points form a line.</li>
+          <li>Over any field, two different lines of it always meet in one point.</li>
+          <li>All smooth real conics with real points are the same curve up to a change of view.</li>
+          <li>A curve of degree d meets the line at infinity d times, with repeats and complex points counted, unless it contains that line.</li>
         </ul>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also: <LessonLink slug="bezouts-theorem">Bézout’s Theorem</LessonLink>, which needs the points at infinity to come out even, and <ModuleLink href="/knot-theory">Knot Theory</ModuleLink>, where another point at infinity turns space into a sphere.
+        </p>
       </SummaryCard>
     </AlgebraicGeometryPageLayout>
   );

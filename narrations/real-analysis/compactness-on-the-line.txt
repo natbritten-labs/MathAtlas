@@ -1,0 +1,13 @@
+Imagine that every point on a line segment owns a tent. Some tents are wide, others are tiny, and you don't get to choose. How many tents do you need to put up, so that every point has shelter? There are infinitely many points, so perhaps you need infinitely many.
+
+You never do. If the segment has both of its ends, finitely many tents will always be enough. In the first picture you can draw the heights of the tents yourself. Make them as small as you like in one place. The machine will need more of them there, but it will always finish.
+
+Now take away one single point, the end at zero. Give each remaining point a tent that reaches half of the way to the gap. Every point is sheltered. But put up any finite number of them, a million if you wish, and one of them comes closest to the gap. Beyond it, there is bare ground. The one missing point has ruined everything.
+
+This property, that finitely many are always enough, is called compactness. It lets you treat an infinite set almost as if it were finite.
+
+Here is what it buys you. Finitely many numbers always have a largest one. Infinitely many need not. But a continuous function on a segment with both ends always has a highest point. In the second picture, violet boxes are guaranteed to contain the whole graph. Add more boxes, and they close in on the top. Then remove an end, and sometimes the highest point goes with it. The values climb towards a ceiling that they never touch.
+
+The third picture shows the most typical use. At every point the curve has a tolerance of its own, and some of these are smaller than others. Is there one tolerance that works everywhere? You can't take the smallest of infinitely many numbers. So first cover the segment with finitely many tents, and then look at how far they overlap. Slide the stick along the line. As long as it is short enough, some tent has room for all of it.
+
+First solve the problem near each point. Then let compactness do the rest.
