@@ -1,0 +1,9 @@
+A matrix product can be read in more than one way, and the differences turn out to matter.
+
+The first demo builds the same three by three product four ways. Entry by entry, each entry is a row of A against a column of B. Column by column, each column of the answer is a mixture of A's columns. Row by row, each row of the answer is a mixture of B's rows. And table by table, each column of A times the matching row of B makes a whole table of products, and the answer is the sum of three such tables. Step through them, and watch the blue and amber entries in use and the green entries of the answer as they change. Every way makes the same twenty-seven products. Only the order changes.
+
+The second demo cuts six by six matrices into blocks. Then something convenient happens. The blocks multiply exactly as if they were numbers: each block of the answer is a sum of products of blocks, matched up by colour. The one rule is that the order of each product must be kept, because matrices, unlike numbers, do not commute. So any recipe for multiplying two by two matrices that never swaps the order of a product can be used on blocks.
+
+That leads to the last demo. Cut each matrix in half both ways, and the product needs eight half-size products. Each is an eighth of the work, so nothing has been saved, and cutting again changes nothing either. The violet squares multiply by eight at every level, and the work stays at n cubed.
+
+But suppose a recipe needed only seven half-size products. Then every level would save an eighth of the work, and those savings would multiply together all the way down. Switch the demo to seven and see how much that adds up to for large matrices. The next lesson is about the man who found such a recipe.
