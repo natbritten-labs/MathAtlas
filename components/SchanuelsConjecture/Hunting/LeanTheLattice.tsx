@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { leanSteps } from '@/lib/schanuel/hunter';
-import { ActionButton, Board, DemoCallout, DemoControls, DemoFrame, DemoNote, Key, LabeledSlider, OptionGroup, Plot, signed, Stat, Verdict } from '../shared/Kit';
+import { ActionButton, Board, DemoCallout, DemoControls, DemoFrame, DemoNote, Key, LabeledSlider, OptionGroup, Panels, pathThrough, Plot, signed, Stat, Verdict } from '../shared/Kit';
 import { INK } from '../shared/palette';
 
 const NUMBERS = [
@@ -15,7 +15,7 @@ const NUMBERS = [
 /** The smallest case of the hunt: a lattice in the plane, straightened one move at a time. */
 export function LeanTheLattice() {
   const [id, setId] = useState('pi');
-  const [size, setSize] = useState(100);
+  const [size, setSize] = useState(60);
   const [step, setStep] = useState(1);
   const alpha = NUMBERS.find((n) => n.id === id)!;
   const steps = useMemo(() => leanSteps(alpha.v, size), [alpha, size]);
@@ -32,23 +32,45 @@ export function LeanTheLattice() {
     return out;
   }, [alpha, half, size]);
   const last = k === steps.length - 1;
+  const before = k ? steps[k - 1].basis : null;
+  // The two lengths after every move, shorter first, against the length that the area allows.
+  const lengths = steps.slice(0, -1).map((s) => s.basis.map((v) => Math.hypot(...v)).sort((x, y) => x - y));
+  const limit = Math.sqrt((2 / Math.sqrt(3)) * size);
+  const lx = Math.log10;
+  const [low, high] = [lx(Math.min(...lengths.map((l) => l[0]))) - 0.15, lx(Math.max(...lengths.map((l) => l[1]))) + 0.12];
   const [q, p] = [Math.abs(a[0]), Math.abs(Math.round(a[0] * alpha.v - a[1] / size))];
   const arrow = (v: readonly [number, number], colour: string, s: { x: (n: number) => number; y: (n: number) => number }) => <g><line x1={s.x(0)} y1={s.y(0)} x2={s.x(v[0])} y2={s.y(v[1])} stroke={colour} strokeWidth={3.5} /><circle cx={s.x(v[0])} cy={s.y(v[1])} r={6} fill={colour} stroke={INK.background} strokeWidth={1.5} /></g>;
   return (
     <DemoFrame>
       <Board>
-        <Plot height={360} left={44} label={`A lattice with two basis vectors, ${last ? 'fully straightened' : `after ${k} moves`}`} x={[-half, half]} y={[-half, half]} xLabel="q" yLabel={`${size} × (q·${alpha.label} − p)`}>
+        <Panels>
+        <Plot height={340} left={44} label={`A lattice with two basis vectors, ${last ? 'fully straightened' : `after ${k} moves`}`} x={[-half, half]} y={[-half, half]} xLabel="q" yLabel={`${size} × (q·${alpha.label} − p)`}>
           {(s) => (
             <g>
               <polygon points={[[0, 0], a, [a[0] + b[0], a[1] + b[1]], b].map(([x, y]) => `${s.x(x)},${s.y(y)}`).join(' ')} fill={INK.input} opacity={0.18} clipPath="url(#lean-window)" />
               <clipPath id="lean-window"><rect x={s.box.left} y={s.box.top} width={s.box.right - s.box.left} height={s.box.bottom - s.box.top} /></clipPath>
               {points.map(([x, y]) => <circle key={`${x},${y.toFixed(3)}`} cx={s.x(x)} cy={s.y(y)} r={points.length > 900 ? 1 : 2.2} fill={INK.slate} opacity={0.75} />)}
-              {arrow(b, INK.other, s)}
+              {what === 'subtract' && before && <line x1={s.x(0)} y1={s.y(0)} x2={s.x(before[1][0])} y2={s.y(before[1][1])} stroke={INK.other} strokeWidth={2} strokeDasharray="4 5" opacity={0.7} clipPath="url(#lean-window)" />}
               {arrow(a, INK.path, s)}
+              {arrow(b, INK.other, s)}
             </g>
           )}
         </Plot>
-        <Key items={[[INK.path, 'first vector'], [INK.other, 'second vector']]} />
+        <Plot height={340} left={44} label={`The lengths of the two vectors after each move. The shorter one ends at ${lengths[lengths.length - 1][0].toFixed(1)}.`} x={[-0.3, Math.max(1, lengths.length - 1) + 0.3]} y={[low, high]} xLabel="moves made" yLabel="length" xTicks={lengths.map((_, i) => i)} yTicks={[1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].map(lx).filter((v) => v > low && v < high)} formatY={(v) => String(Math.round(10 ** v))}>
+          {(s) => {
+            const now = Math.min(k, lengths.length - 1);
+            return (
+              <g>
+                <line x1={s.box.left} x2={s.box.right} y1={s.y(lx(limit))} y2={s.y(lx(limit))} stroke={INK.input} strokeWidth={2} strokeDasharray="6 5" />
+                {[1, 0].map((j) => <path key={j} d={pathThrough(lengths.map((l, i): [number, number] => [s.x(i), s.y(lx(l[j]))]))} fill="none" stroke={j ? INK.slate : INK.white} strokeWidth={2} opacity={0.45} />)}
+                {[1, 0].map((j) => <path key={`d${j}`} d={pathThrough(lengths.slice(0, now + 1).map((l, i): [number, number] => [s.x(i), s.y(lx(l[j]))]))} fill="none" stroke={j ? INK.slate : INK.white} strokeWidth={3} />)}
+                {[1, 0].map((j) => <circle key={`c${j}`} cx={s.x(now)} cy={s.y(lx(lengths[now][j]))} r={6} fill={j ? INK.slate : INK.white} stroke={INK.background} strokeWidth={1.5} />)}
+              </g>
+            );
+          }}
+        </Plot>
+        </Panels>
+        <Key items={[[INK.path, 'first vector'], [INK.other, 'second vector'], [INK.white, 'the shorter length'], [INK.slate, 'the longer length'], [INK.input, 'the shortest vector is never above this']]} />
       </Board>
       <DemoControls>
         <OptionGroup aria-label="Number" value={id} onValueChange={(v) => (setId(v), setStep(0))} options={NUMBERS.map((n) => ({ value: n.id, label: n.label }))} />
@@ -73,7 +95,7 @@ export function LeanTheLattice() {
             <>Subtract {Math.abs(times)} × the yellow arrow {times < 0 ? 'backwards ' : ''}from the pink one. The dots stay where they are, and the pair becomes shorter and more upright.</>
           )}
         </DemoCallout>
-        <DemoNote>The violet cell always has the same area, so the short arrows cannot get much shorter than its square root. This is how the hunter gets its bound. With more numbers it works in more dimensions, where the LLL algorithm makes the same two moves.</DemoNote>
+        <DemoNote>The first picture shows the arrows and the second their lengths. The violet cell always has the same area. So two short arrows can’t both be much shorter than its square root, and the shortest is never above the dashed line. This is how the hunter gets its bound. With more numbers it works in more dimensions, where the LLL algorithm makes the same two moves.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

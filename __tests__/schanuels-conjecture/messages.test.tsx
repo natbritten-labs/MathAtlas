@@ -1,4 +1,7 @@
 import React from 'react';
+import { TwoMeters } from '@/components/SchanuelsConjecture/Freedom/TwoMeters';
+import { LeanTheLattice } from '@/components/SchanuelsConjecture/Hunting/LeanTheLattice';
+import { KeepTheBalance } from '@/components/SchanuelsConjecture/Perfect/KeepTheBalance';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { WholeTogether } from '@/components/SchanuelsConjecture/Exponentials/WholeTogether';
@@ -12,6 +15,7 @@ import { MAP, STOPS } from '@/lib/schanuel/status';
 afterEach(cleanup);
 const page = () => document.body.textContent ?? '';
 const pick = (name: string | RegExp) => fireEvent.click(screen.getByRole('radio', { name }));
+const press = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
 const slide = (label: string, value: number) => fireEvent.change(screen.getByLabelText(label), { target: { value: String(value) } });
 const type = (label: string, text: string) => fireEvent.change(screen.getByLabelText(label), { target: { value: text } });
 
@@ -42,6 +46,29 @@ describe('what the demos tell the reader', () => {
     pick('2 and 10');
     expect(page()).toContain('The third base adds nothing.');
     expect(page()).not.toContain('Settled in the 1960s.');
+  });
+
+  it('names the sums behind the first meter', () => {
+    render(<TwoMeters />);
+    expect(page()).toContain('Sums that are 0: 2·π − 2π = 0');
+    press('Powers of π');
+    expect(page()).toContain('No sum of these with fractions as weights is 0');
+  });
+
+  it('keeps the balance at 0 or above', () => {
+    render(<KeepTheBalance />);
+    press(/both old/);
+    expect(page()).toContain('Not allowed.');
+    press(/both new/);
+    press(/both old/);
+    expect(page()).toContain('The balance is 0.');
+    expect(page()).toContain('What Schanuel demands: 6');
+  });
+
+  it('straightens the lattice until 22/7 comes out', () => {
+    render(<LeanTheLattice />);
+    press('Finish');
+    expect(page()).toContain('It stands for 22/7');
   });
 
   it('tells the board’s story in order', () => {

@@ -12,12 +12,25 @@ const CARDS = [
 ] as const;
 const NUMS = CARDS.map((c) => readExact(c.s).num!);
 
+/** "2·π − 2π = 0" for whole-number weights, the first one positive. */
+function linkText(weights: readonly bigint[], names: readonly string[]): string {
+  const terms = weights.map((v, i) => ({ v: Number(v), t: names[i] })).filter((x) => x.v);
+  const flip = terms[0].v < 0 ? -1 : 1;
+  return `${terms.map(({ v, t }, i) => {
+    const w = v * flip;
+    const wide = / /.test(t) || t.includes('/');
+    return `${w < 0 ? ' − ' : i ? ' + ' : ''}${Math.abs(w) === 1 ? '' : `${Math.abs(w)}·`}${wide ? `(${t})` : t}`;
+  }).join('')} = 0`;
+}
+
 /** Two ways of counting the same list: with fraction-weighted sums, and with polynomials. */
 export function TwoMeters() {
   const [on, setOn] = useState<number[]>([0, 1, 2, 7, 9]);
   const picked = useMemo(() => [...on].sort((a, b) => a - b), [on]);
   const list = useMemo(() => picked.map((i) => NUMS[i]), [picked]);
-  const rank = useMemo(() => (list.length ? rationalRank(list).rank : 0), [list]);
+  const report = useMemo(() => (list.length ? rationalRank(list) : null), [list]);
+  const rank = report?.rank ?? 0;
+  const links = (report?.relations ?? []).map((m) => linkText(m, picked.map((i) => CARDS[i].t)));
   // Everything here is built from π and square roots, and π is transcendental, so the upper limit is the exact count.
   const free = useMemo(() => (list.length ? freeAtMost(list) : 0), [list]);
   const n = list.length;
@@ -45,6 +58,11 @@ export function TwoMeters() {
         </div>
         {meter(rank, INK.algebraic, 'Independent for sums')}
         {meter(free, INK.free, 'Free for polynomials')}
+        {n > 0 && (
+          <p className="min-h-10 text-sm" style={{ color: INK.text }}>
+            {links.length ? <>Sums that are 0: {links.map((l, i) => <React.Fragment key={l}>{i ? '; ' : ''}<span className="whitespace-nowrap" style={{ color: INK.algebraic }}>{withMath(l)}</span></React.Fragment>)}</> : <>No sum of these with fractions as weights is 0, unless every weight is 0.</>}
+          </p>
+        )}
         <Key items={[[INK.algebraic, 'no fraction-weighted sum is 0'], [INK.free, 'no polynomial link at all']]} />
       </Board>
       <DemoControls>

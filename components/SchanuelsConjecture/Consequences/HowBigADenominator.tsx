@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { possibleFractions } from '@/lib/schanuel/fractions';
 import { isRational } from '@/lib/schanuel/algebraic';
 import { asAlg, isRealForm } from '@/lib/schanuel/tower';
-import { bigText, Board, DemoCallout, DemoControls, DemoFrame, DemoNote, Key, LabeledSlider, NumberField, Plot, pathThrough, Stat, useExact, Verdict, withMath } from '../shared/Kit';
+import { bigText, Board, DemoCallout, DemoControls, DemoFrame, DemoNote, Key, LabeledSlider, NumberField, Plot, pathThrough, readExact, Stat, useExact, Verdict, withMath } from '../shared/Kit';
 import { INK } from '../shared/palette';
 
 /** A fraction with a 40-digit denominator, whose digits look like any other number's. */
@@ -12,6 +12,7 @@ const DISGUISE = '3141592653589793238462643383279502884197/161803398874989484820
 const EXAMPLES = ['e+pi', 'e*pi', 'pi^e', '355/113', DISGUISE];
 const NAMES = ['e + π', 'eπ', 'π^e', '355/113', 'a disguised fraction'];
 const [STEP, MOST] = [5, 200];
+const COMPARE = possibleFractions(readExact(DISGUISE).num!, MOST, STEP);
 
 /** The more digits you know, the larger the denominator would have to be. */
 export function HowBigADenominator() {
@@ -39,6 +40,7 @@ export function HowBigADenominator() {
         <Plot height={270} label="Digits known against the length of the smallest denominator still possible" x={[0, MOST]} y={[0, 105]} xLabel="digits known" yLabel="digits in the smallest possible denominator">
           {(s) => (
             <g>
+              {source !== DISGUISE && <path d={pathThrough(COMPARE.map((r): [number, number] => [s.x(r.digits), s.y(size(r.best.d))]))} fill="none" stroke={INK.slate} strokeWidth={2} strokeDasharray="6 5" />}
               {result && <path d={pathThrough(result.map((r): [number, number] => [s.x(r.digits), s.y(size(r.best.d))]))} fill="none" stroke={INK.path} strokeWidth={2.5} />}
               {result?.map((r) => <circle key={r.digits} cx={s.x(r.digits)} cy={s.y(size(r.best.d))} r={2.6} fill={INK.path} />)}
               <line x1={s.x(digits)} x2={s.x(digits)} y1={s.box.top} y2={s.box.bottom} stroke={INK.input} strokeWidth={2} strokeDasharray="5 4" />
@@ -46,7 +48,7 @@ export function HowBigADenominator() {
             </g>
           )}
         </Plot>
-        <Key items={[[INK.path, 'smallest denominator still possible'], [INK.input, 'digits you have looked at']]} />
+        <Key items={[[INK.path, 'smallest denominator still possible'], [INK.input, 'digits you have looked at'], ...(source === DISGUISE ? [] : [[INK.slate, 'the same for a fraction with a 40-digit denominator'] as [string, string]])]} />
       </Board>
       <DemoControls>
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Numbers to try">
@@ -63,7 +65,7 @@ export function HowBigADenominator() {
           ) : truth ? (
             <><Verdict good={null}>Not found yet.</Verdict> So far the simplest fit is wrong, and the climb looks just like that of <i>e</i> + π. Add digits.</>
           ) : (
-            <>If this number is a fraction, its denominator has at least {size(at.best.d)} {size(at.best.d) === 1 ? 'digit' : 'digits'}. The curve keeps climbing, but no finite number of digits rules out every fraction. </>
+            <>If this number is a fraction, its denominator has at least {size(at.best.d)} {size(at.best.d) === 1 ? 'digit' : 'digits'}. The curve keeps climbing. But the gray fraction climbs in the same way for about 80 digits before it goes flat, and another could wait longer than any number of digits.</>
           )}
         </DemoCallout>
         <DemoNote>With {digits} digits you can only rule out denominators of up to about {Math.round(digits / 2)} digits. The bound is exact: the page keeps upper and lower limits for the number and finds the simplest fraction between them.</DemoNote>

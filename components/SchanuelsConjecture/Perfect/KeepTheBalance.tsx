@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ActionButton, Board, DemoCallout, DemoControls, DemoFrame, DemoNote, Key, plural, Stat, Verdict } from '../shared/Kit';
+import { ActionButton, Board, DemoCallout, DemoControls, DemoFrame, DemoNote, Key, PixelSvg, plural, Stat, Verdict } from '../shared/Kit';
 import { INK } from '../shared/palette';
 
 const MOVES = [
@@ -33,33 +33,48 @@ export function KeepTheBalance() {
     setMoves([...moves, id]);
   };
   const top = Math.max(3, ...track.map((t) => t.balance)) + 1;
-  const [W, H, base] = [360, 194, 150];
-  const step = Math.min(44, (W - 40) / Math.max(6, moves.length));
-  const y = (b: number) => base - (b * (base - 26)) / top;
   return (
     <DemoFrame>
       <Board>
-        <div className="mx-auto w-full max-w-xl">
-          <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" role="img" aria-label={`After ${moves.length} numbers the balance is ${balance}`}>
-            <text x={20} y={14} fontSize={12} fill={INK.text}>balance</text>
-            <rect x={20} y={base} width={W - 40} height={38} fill={INK.bad} opacity={0.16} />
-            <text x={W / 2} y={base + 28} fontSize={12} textAnchor="middle" fill={INK.bad}>below 0: against Schanuel</text>
-            <line x1={20} x2={W - 20} y1={base} y2={base} stroke={INK.slate} strokeWidth={1.5} />
-            <polyline points={[[20, y(0)], ...track.flatMap((t, k) => [[20 + step * (k + 0.5), y(k ? track[k - 1].balance : 0)], [20 + step * (k + 0.5), y(t.balance)], [20 + step * (k + 1), y(t.balance)]])].map((p) => p.join(',')).join(' ')} fill="none" stroke={INK.path} strokeWidth={3} strokeLinejoin="round" />
-            {track.map((t, k) => (
-              <g key={k}>
-                <circle cx={20 + step * (k + 0.5)} cy={y(t.balance)} r={11} fill={t.free === 2 ? INK.good : t.free === 1 ? INK.free : INK.other} />
-                <text x={20 + step * (k + 0.5)} y={y(t.balance) + 4} fontSize={11.5} fontWeight={700} textAnchor="middle" fill={INK.background}>{t.free === 2 ? '+1' : t.free === 1 ? '0' : '−1'}</text>
+        <PixelSvg height={304} label={`After ${moves.length} numbers there are ${free} free ones and ${moves.length} are demanded, so the balance is ${balance}`}>
+          {(w) => {
+            const [left, right, base] = [20, w - 20, 170];
+            const step = Math.min(58, (right - left) / Math.max(w < 480 ? 7 : 12, moves.length));
+            const y = (b: number) => base - (b * (base - 34)) / top;
+            const box = Math.min(34, (right - left) / Math.max(12, free, moves.length));
+            const r = Math.min(13, step * 0.46);
+            const at = (k: number) => left + step * (k + 0.5);
+            const row = (n: number, colour: string, name: string, at0: number, edge: number) => (
+              <g>
+                <text x={left} y={at0 - 6} fontSize={12} fill={INK.text}>{name}: {n}</text>
+                {Array.from({ length: n }, (_, k) => <rect key={k} x={left + k * box} y={at0} width={box - 2} height={20} rx={3} fill={k < edge ? colour : INK.good} />)}
               </g>
-            ))}
-            {refused && <text x={W - 20} y={14} fontSize={12} textAnchor="end" fill={INK.bad}>refused</text>}
-          </svg>
-        </div>
-        <Key items={[[INK.good, 'brings two free numbers'], [INK.free, 'brings one'], [INK.other, 'brings none']]} />
+            );
+            return (
+              <g>
+                <text x={left} y={14} fontSize={12} fill={INK.text}>balance</text>
+                <rect x={left} y={base} width={right - left} height={34} fill={INK.bad} opacity={0.16} />
+                <text x={w / 2} y={base + 28} fontSize={12} textAnchor="middle" fill={INK.bad}>below 0: against Schanuel</text>
+                {Array.from({ length: top }, (_, b) => <g key={b}><line x1={left} x2={right} y1={y(b)} y2={y(b)} stroke={INK.slate} strokeWidth={b ? 0.6 : 1.5} opacity={b ? 0.5 : 1} /><text x={left - 5} y={y(b) + 4} fontSize={11} textAnchor="end" fill={INK.dim}>{b}</text></g>)}
+                <polyline points={[[left, y(0)], ...track.flatMap((t, k) => [[at(k), y(k ? track[k - 1].balance : 0)], [at(k), y(t.balance)], [at(k) + step / 2, y(t.balance)]])].map((p) => p.join(',')).join(' ')} fill="none" stroke={INK.path} strokeWidth={3} strokeLinejoin="round" />
+                {track.map((t, k) => (
+                  <g key={k}>
+                    <circle cx={at(k)} cy={y(t.balance)} r={r} fill={t.free === 2 ? INK.good : t.free === 1 ? INK.free : INK.other} />
+                    <text x={at(k)} y={y(t.balance) + 4} fontSize={11.5} fontWeight={700} textAnchor="middle" fill={INK.background}>{t.free === 2 ? '+1' : t.free === 1 ? '0' : '−1'}</text>
+                  </g>
+                ))}
+                {refused && <text x={right} y={14} fontSize={12} textAnchor="end" fill={INK.bad}>refused</text>}
+                {row(free, INK.free, 'Free numbers', 234, moves.length)}
+                {row(moves.length, INK.input, 'What Schanuel demands', 278, Infinity)}
+              </g>
+            );
+          }}
+        </PixelSvg>
+        <Key items={[[INK.good, 'brings two free numbers'], [INK.free, 'brings one'], [INK.other, 'brings none'], [INK.input, 'demanded: one for each pair']]} />
       </Board>
       <DemoControls>
         <p className="text-sm text-muted-foreground">Add a number z, together with e<sup>z</sup>. “Old” means algebraic over what you already have.</p>
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="grid grid-cols-2 gap-2 lg:grid-cols-3">
           {MOVES.map((m) => (
             <button key={m.id} type="button" disabled={moves.length >= LIMIT} onClick={() => add(m.id)} className="min-h-11 rounded-md border px-3 py-2 text-left text-sm hover:bg-muted disabled:opacity-40">
               <span className="block font-semibold">{m.title}</span>
