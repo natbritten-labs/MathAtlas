@@ -146,6 +146,11 @@ const groups: readonly (readonly `/${ModuleId}/${string}`[])[] = [
   ['/graph-theory/expanders-and-random-walks', '/probability/markov-chains', '/linear-algebra/markov-and-pagerank'],
   ['/graph-theory/spreading', '/fractals/random-fractals'],
   ['/information-theory/shannon-entropy', '/algorithms/information-theory'],
+  ['/fast-multiplication/three-products-instead-of-four', '/algorithms/recurrences'],
+  ['/fast-multiplication/multiplying-through-values', '/algorithms/fft', '/fourier/convolution'],
+  ['/fast-multiplication/strassens-seven', '/linear-algebra/composition-inverses'],
+  ['/fast-multiplication/fast-in-practice', '/how-computers-work/caches'],
+  ['/fast-multiplication/what-it-buys-you', '/graph-theory/paths-cycles'],
 ];
 
 function words(text: string) {

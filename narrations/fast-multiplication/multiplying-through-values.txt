@@ -1,0 +1,9 @@
+Toom and Cook multiplied long numbers by treating their pieces as the coefficients of polynomials, working out values at a few points, multiplying the values, and rebuilding the answer. This lesson pushes that idea as far as it goes.
+
+The trick is in the choice of points. Instead of zero, one and minus one, use roots of unity: numbers whose powers go round in a circle and come back to one. With those points, all the values can be found at once by the fast Fourier transform, in about n times log n steps rather than n squared.
+
+The first demo does this with exact arithmetic on a clock with sixty-five thousand, five hundred and thirty-seven hours. On that clock, the powers of sixty-four go round sixteen times and come back to one, just like sixteen points on a circle. Type two numbers, and their digits become two polynomials, in blue and amber. Each is evaluated at the sixteen points, the values are multiplied in pairs, in violet, and the inverse transform turns those sixteen products back into the digit sums of the answer, in green.
+
+The second demo is a race, run on your own device in the background. The red line is the school method, amber is Karatsuba, blue is the Fourier transform, and green is the multiplication built into your browser. Both scales grow by powers, so the slope of each line is its exponent. The red line climbs with slope two. The blue one barely more than one.
+
+How low can it go? In 1971 Schönhage and Strassen reached n log n log log n, and conjectured that n log n was the true answer. Harvey and van der Hoeven reached it in a paper published in 2021. Then in 2026, manuscripts from OpenAI, with proofs checked by the Lean proof assistant, claimed to go below it on multitape Turing machines, the standard model for this question, down to n times roughly the square root of log n. The last demo compares these bounds, and marks which have been refereed and which have not.

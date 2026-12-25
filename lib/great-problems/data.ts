@@ -576,6 +576,34 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     sources: [{ label: 'Andrew Sutherland (MIT), checks of the proof', url: 'https://math.mit.edu/~drew/schanuel/' }, OPENAI_HISTORY],
   },
   {
+    id: 'matrix-multiplication-exponent',
+    name: 'Exponent of matrix multiplication',
+    field: 'computing',
+    question: 'How fast can two n × n matrices be multiplied: what is the exponent ω for which about n^ω steps suffice?',
+    status: 'lean',
+    verdict: 'Exactly 9/4, according to Lean proofs',
+    detail:
+      'OpenAI’s proof that ω ≤ 9/4 (October 2026) has been re-checked by MathVet and written out afresh in four outside papers. Its proof that ω ≥ 9/4 (November 2026) has one outside check, by Carlos Toledo, carried out with AI agents. Neither is refereed; the refereed bounds are 2 ≤ ω ≤ 2.371339.',
+    parts: [
+      { label: 'ω ≤ 9/4', status: 'lean' },
+      { label: 'ω ≥ 9/4', status: 'lean' },
+    ],
+    posed: { year: 1969, note: 'Volker Strassen, 1969' },
+    settled: 2026,
+    lastChange: { date: '2026-11-24', what: 'Lean proof that ω is at least 9/4 released' },
+    lastChecked: '2026-12-25',
+    read: { moduleId: 'fast-multiplication', slug: 'where-it-stands' },
+    sources: [
+      { label: 'Strassen, Gaussian elimination is not optimal, 1969', url: 'https://doi.org/10.1007/BF02165411' },
+      { label: 'OpenAI, ω ≤ 9/4', url: 'https://github.com/openai/math/blob/main/preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026/paper.pdf' },
+      { label: 'MathVet, re-run of the upper bound', url: 'https://github.com/mathvet/mathvet/blob/main/reviews/openai-math/fidelity-table.csv' },
+      { label: 'Amanov, van den Berg and Zuiddam, an outside proof', url: 'https://arxiv.org/abs/2610.30054' },
+      { label: 'OpenAI, the exponent is 9/4', url: 'https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf' },
+      { label: 'OpenAI, what the Lean proof covers', url: 'https://github.com/openai/math/blob/main/lean/docs/379.md' },
+      { label: 'Carlos Toledo, re-check of the lower bound', url: 'https://carlostoledo.co/omega/' },
+    ],
+  },
+  {
     id: 'unique-games-conjecture',
     name: 'Unique games conjecture',
     field: 'computing',
@@ -685,6 +713,12 @@ export const TIMELINE: readonly TimelineEvent[] = [
     problems: ['goldbach-conjecture'],
     text: 'Nero Ziyu Li and Zihao Shen claim that every even number from four up is a prime plus a number with at most two prime factors.',
     source: { label: 'Preprint', url: 'https://arxiv.org/abs/2612.02559' },
+  },
+  {
+    date: '2026-11-24',
+    problems: ['matrix-multiplication-exponent'],
+    text: 'OpenAI releases a Lean proof that the exponent of matrix multiplication is at least 9/4, matching its October upper bound, so that ω = 9/4.',
+    source: { label: 'Independent check', url: 'https://carlostoledo.co/omega/' },
   },
   {
     date: '2026-11-23',

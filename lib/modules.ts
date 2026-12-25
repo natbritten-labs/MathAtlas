@@ -101,6 +101,7 @@ import { COLLATZ_CONJECTURE_PAGES } from './collatz-conjecture-config';
 import { FUNCTIONS_PAGES } from './functions-config';
 import { THEORY_OF_COMPUTATION_PAGES } from './theory-of-computation-config';
 import { ERROR_CORRECTING_CODES_PAGES } from './error-correcting-codes-config';
+import { FAST_MULTIPLICATION_PAGES } from './fast-multiplication-config';
 import { HOW_COMPUTERS_WORK_PAGES } from './how-computers-work-config';
 import { WAVES_AND_OPTICS_PAGES } from './waves-and-optics-config';
 import { BLACK_HOLES_PAGES } from './black-holes-config';
@@ -1509,6 +1510,26 @@ export const MATH_MODULES = [
       'A surface code with an exact matching decoder, and its threshold measured on the page',
     ],
     pages: ERROR_CORRECTING_CODES_PAGES,
+  },
+  {
+    id: 'fast-multiplication',
+    title: 'Fast Multiplication',
+    description: 'How little work multiplying can take, from Karatsuba’s three products and Strassen’s seven to tensors, computer searches and the 2026 claim that the exponent of matrix multiplication is exactly 9/4',
+    longDescription:
+      'Count digit products and save one in four, multiply numbers through their values, drag two maps of the plane and turn the cube of products in 3D, check Strassen’s seven products on your own numbers and race them against the ordinary method in your browser, '
+      + 'build a scheme of your own and have it solved exactly, walk from eight products to seven by hand, watch a random search rediscover Strassen, take the multiplication tensor apart in 3D, play the tensor game that AlphaTensor learned, come as close as you like to '
+      + 'impossible schemes, propose schemes nobody has found, tune the laser method, '
+      + 'pack products with a vanishing ε towards 9/4, weigh the evidence for each half of ω = 9/4 on a status board, simulate a cache, count triangles in a network you draw, and zoom through every record for ω from 1969 to 2026.',
+    accentColor: 'rose',
+    features: [
+      'Every scheme checked exactly against the multiplication tensor, including published ones for sizes up to 5 × 5 × 5',
+      'A workbench where you choose the products and a solver finds whether they make a scheme',
+      'The tensor game AlphaTensor played, for 2 × 2 matrices, and a flip-graph search that finds 23 products for 3 × 3 in your browser',
+      'A complete check that six products can never do a 2 × 2 product modulo 2',
+      'Real timings of Strassen against the ordinary method, measured on your machine, with every answer checked',
+      'Every record for ω from Strassen (1969) to the 2026 claims of 9/4, with its source, and a status board for what is refereed and what is not',
+    ],
+    pages: FAST_MULTIPLICATION_PAGES,
   },
   {
     id: 'theory-of-computation',

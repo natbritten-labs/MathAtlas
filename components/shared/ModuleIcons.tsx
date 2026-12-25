@@ -2689,6 +2689,17 @@ export function ErrorCorrectingCodesIcon({ className = '', size = 32 }: IconProp
   );
 }
 
+/** Fast Multiplication: a 2 × 2 grid of blocks beside the seven products that replace eight. */
+export function FastMultiplicationIcon({ className = '', size = 32 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <path d="M3 6h6v6H3z M11 6h6v6h-6z M3 14h6v6H3z M11 14h6v6h-6z" className="stroke-rose-500" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M20 8h8l-5 18" className="stroke-rose-400" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M4 25h13" className="stroke-rose-300" strokeWidth="1.6" strokeLinecap="round" strokeDasharray="2 2.5" />
+    </svg>
+  );
+}
+
 /** Twin Primes: two purple dots side by side on a number line of grey ticks */
 export function TwinPrimesIcon({ className = '', size = 32 }: IconProps) {
   return (
@@ -3257,6 +3268,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'collatz-conjecture': CollatzConjectureIcon,
   functions: FunctionsIcon,
   'error-correcting-codes': ErrorCorrectingCodesIcon,
+  'fast-multiplication': FastMultiplicationIcon,
   'how-computers-work': HowComputersWorkIcon,
   'theory-of-computation': TheoryOfComputationIcon,
   'supply-and-demand': SupplyAndDemandIcon,
