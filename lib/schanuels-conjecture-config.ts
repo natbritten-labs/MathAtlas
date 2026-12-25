@@ -43,4 +43,11 @@ export const SCHANUEL_PAGES: LessonInfo[] = [
     description: 'See every value of a power like i to the i, count the fractions that a curve passes through, and place the zeros of a sum of exponentials',
     demoCount: 3,
   },
+  {
+    slug: 'logarithms-of-algebraic-numbers',
+    title: 'Logarithms of Algebraic Numbers',
+    shortTitle: 'Logarithms',
+    description: 'Find out which logarithms are new, look at the web of every link that could exist between them, and let three dials draw a shape',
+    demoCount: 3,
+  },
 ];
