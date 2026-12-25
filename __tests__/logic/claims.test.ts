@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { buildBdd } from '@/lib/logic/bdd';
 import { read } from '@/lib/logic/formula';
 import { blocks } from '@/lib/logic/forms';
+import { solveSudoku } from '@/lib/logic/puzzles';
+import { SUDOKUS, cellsOf } from '@/lib/logic/sudokus';
 
 /** Numbers that the pages and narrations state outright. */
 describe('numbers quoted in the lessons', () => {
@@ -21,5 +23,16 @@ describe('numbers quoted in the lessons', () => {
       const text = Array.from({ length: n }, (_, i) => `(${'abcdefgh'[i]} ∧ ${'klmnopqr'[i]})`).join(' ∨ ');
       expect(blocks(read(text, 'propositional'), 'cnf').blocks).toHaveLength(2 ** n);
     }
+  });
+
+  it('sudokus have one solution each, and are as forced as their names say', () => {
+    const r = Object.fromEntries(Object.entries(SUDOKUS).map(([k, s]) => [k, solveSudoku(cellsOf(s.cells))]));
+    for (const x of Object.values(r)) expect(x.status).toBe('one');
+    const open = (k: keyof typeof SUDOKUS) => cellsOf(SUDOKUS[k].cells).filter((d) => !d).length;
+    expect(r.gentle.forced).toHaveLength(open('gentle'));
+    expect(r.steady.forced).toHaveLength(open('steady'));
+    expect(r.sly.forced.length).toBeGreaterThan(0);
+    expect(r.sly.forced.length).toBeLessThan(open('sly'));
+    expect(r.hard.forced).toHaveLength(0);
   });
 });
