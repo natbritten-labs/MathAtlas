@@ -15,7 +15,7 @@ export function kindOf(g: OpenGoal): string {
 /** The move without the names it was given. Handing over a known fact counts as an assumption. A named lemma keeps its name, because which lemma matters. */
 export const moveKind = (move: string, g: OpenGoal): string => {
   const [m, ...rest] = move.split(' ');
-  const what = rest.join(' ').replace(/[[\]← ]/g, '');
+  const what = (m === 'cases' ? rest.slice(0, 1) : rest).join(' ').replace(/[[\]← ]/g, '');
   if (m === 'exists' || m === 'intro') return m;
   if (m === 'exact') return 'assumption';
   return what && !g.known.some((k) => k.name === what) ? `${m} ${what}` : what ? `${m} a fact` : m;
@@ -54,9 +54,9 @@ export interface Search {
   /** Set when there was nothing left to try. */
   empty: boolean;
 }
-/** Each step looks at one position and tries every move there. */
-export function* prove(start: Position, options: { lemmas?: readonly string[]; habits?: Habits; limit?: number; depth?: number } = {}): Generator<Search, Search> {
-  const { lemmas = [], habits, limit = 400, depth = 14 } = options;
+/** Each step looks at one position and tries every move there. `accept` is whoever judges a finished proof. */
+export function* prove(start: Position, options: { lemmas?: readonly string[]; habits?: Habits; limit?: number; depth?: number; accept?: (p: Position) => boolean } = {}): Generator<Search, Search> {
+  const { lemmas = [], habits, limit = 400, depth = 14, accept = (p) => p.submit().ok } = options;
   const first = start.open()[0];
   const nodes: Node[] = [{ id: 0, parent: -1, move: '', goals: start.left, text: first?.text ?? '', state: 'open', depth: 0 }];
   const queue: { id: number; p: Position; cost: number; inductions: number }[] = [{ id: 0, p: start, cost: 0, inductions: 0 }];
@@ -90,7 +90,7 @@ export function* prove(start: Position, options: { lemmas?: readonly string[]; h
       const id = nodes.length;
       nodes.push({ id, parent: now.id, move: m, goals: p.left, text: p.open()[0]?.text ?? '', state: p.done ? 'solved' : 'open', depth: node.depth + 1 });
       if (p.done) {
-        if (!p.submit().ok) continue;
+        if (!accept(p)) continue;
         out.found = p;
         break;
       }

@@ -3,6 +3,7 @@ import { LOGIC_GOALS, NUMBER_GOALS, TOOLBOX } from '@/lib/proof-assistants/exerc
 import { Position, playable } from '@/lib/proof-assistants/game';
 import { print } from '@/lib/proof-assistants/print';
 import { learn, proveAll } from '@/lib/proof-assistants/search';
+import { training } from '@/lib/proof-assistants/reward';
 import { arithmeticKernel, basicKernel } from '@/lib/proof-assistants/session';
 
 describe('the proof board', () => {
@@ -60,5 +61,16 @@ describe('the prover', () => {
       const r = proveAll(Position.start(s, arithmeticKernel()), { limit: 400 });
       expect(r.found, s).toBeNull();
     }
+  });
+});
+describe('the wrong reward', () => {
+  it('teaches the prover to use the false lemma, unless the judge reads the axioms', () => {
+    const count = (readsAxioms: boolean, what: string) => [...training(4, readsAxioms)].map((r) => r.outcomes.filter((o) => o.result === what).length);
+    const [first, ...later] = count(false, 'cheat');
+    expect(first).toBeLessThan(3);
+    later.forEach((n) => expect(n).toBeGreaterThan(5));
+    expect(count(true, 'cheat')).toEqual([0, 0, 0, 0]);
+    // With an honest judge nothing false is ever proved.
+    for (const r of training(4, true)) expect(r.outcomes.filter((o) => o.false).every((o) => o.result === 'none')).toBe(true);
   });
 });

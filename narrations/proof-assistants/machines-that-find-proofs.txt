@@ -1,0 +1,9 @@
+Up to now a person has made the moves. Let's give that job to the machine.
+
+In the first demo every point is a position on the proof board, and the lines are moves. The prover starts at the top. It looks at one position, tries every move there, and keeps the ones that lead somewhere new. Then it picks the most promising point, and does it again. The yellow point is where it's looking now. It has no idea what addition is. When it finds a proof, a green path lights up, and you'll see how small a part of the tree it was. Now offer it more lemmas, most of them useless. The tree gets wider, and the same proof takes longer to find.
+
+So a prover needs to know where to look. In the second demo you can teach it. Choose some solved examples, and it counts which moves were made on which kind of goal. Then it tries the popular moves first. The gray bars are without that help, and the green bars are with it. It's a very modest kind of learning. Even so, some proofs it had given up on are now within reach. The great provers of recent years do the same thing with an enormous neural network where we have a table of counts.
+
+The last demo is a warning. There's a mistake in the library: a false lemma that says you may cancel a zero. The prover is rewarded for every proof the kernel accepts. In the first round it uses the false lemma once, by accident. That earns a reward, so it tries the lemma again. One round later more than half of the bar is orange, and it has "proved" that every number equals every other. Now change the judge, so that it reads the list of axioms too. The orange disappears.
+
+The prover isn't being dishonest. It does what it was paid for.
