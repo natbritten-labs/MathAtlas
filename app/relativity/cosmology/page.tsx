@@ -110,7 +110,7 @@ export default function CosmologyPage() {
           <Link href="/relativity/einstein-equations" className={LINK}>
             Einstein’s Equations
           </Link>{' '}
-          for the ball of dust, <ModuleLink href="/black-holes">Black Holes</ModuleLink> for another kind of horizon, and <ModuleLink href="/hyperbolic-geometry">Hyperbolic Geometry</ModuleLink> for open space.
+          for the ball of dust, <ModuleLink href="/cosmology">Cosmology</ModuleLink> for the whole story, from the first minutes to the far future, <ModuleLink href="/black-holes">Black Holes</ModuleLink> for another kind of horizon, and <ModuleLink href="/hyperbolic-geometry">Hyperbolic Geometry</ModuleLink> for open space.
         </p>
       </SummaryCard>
     </RelativityPageLayout>

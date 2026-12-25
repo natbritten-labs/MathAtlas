@@ -46,5 +46,3 @@ export function makeSpectrum(t: Target, a: number, b: number, n: number): [numbe
 }
 /** How well the lines, shifted by z, sit on the target's own: 1 is perfect. */
 export const matched = (t: Target, z: number) => Math.exp(-((((z - t.z) * 500) / (t.width * 1.2)) ** 2) / 2);
-/** Speed that a redshift would stand for if space did not grow: the relativistic Doppler formula, km/s. */
-export const doppler = (z: number) => (299792.458 * ((1 + z) ** 2 - 1)) / ((1 + z) ** 2 + 1);
