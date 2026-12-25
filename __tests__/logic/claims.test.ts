@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildBdd } from '@/lib/logic/bdd';
+import { Game, orderWorld } from '@/lib/logic/ef';
 import { read } from '@/lib/logic/formula';
 import { blocks } from '@/lib/logic/forms';
 import { solveSudoku } from '@/lib/logic/puzzles';
@@ -51,5 +52,13 @@ describe('numbers quoted in the lessons', () => {
       { body: 'comet', size: 1, x: 80, y: 20 },
     ];
     expect(all.map((f) => truth(f, skyWorld(sky)))).toEqual(all.map(() => true));
+  });
+});
+
+describe('games', () => {
+  it('six beads and seven can be told apart in three rounds, seven and eight cannot', () => {
+    const g = (m: number, n: number) => new Game({ a: orderWorld(m), b: orderWorld(n), words: [['<', 2]] });
+    expect(g(6, 7).copierWins([], 3)).toBe(false);
+    expect(g(7, 8).copierWins([], 3)).toBe(true);
   });
 });
