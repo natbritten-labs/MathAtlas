@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup, ActionButton } from '@/components/shared/DemoControls';
 import { makeRandom } from '@/lib/quantum-mechanics/random';
-import { Bar, Board, Caption, Key, count } from '../shared/Kit';
+import { Bar, Board, Caption, Key, compact, count } from '../shared/Kit';
 import { INK } from '../shared/palette';
 
 type M = [number, number, number, number];
@@ -70,8 +70,8 @@ export function CommutativeTrick() {
         <ActionButton onClick={() => setSeed((s) => s + 1)}>New entries</ActionButton>
         <LabeledSlider label="Size n of the matrices" value={n} min={2} max={256} step={2} onValueChange={setN} />
         <div className="grid grid-cols-2 gap-3">
-          <DemoStat value={count(ordinary)} label="products, ordinary" />
-          <DemoStat value={count(winograd)} label="products, Winograd’s trick" tone="emerald" />
+          <DemoStat value={compact(ordinary)} label="products, ordinary" />
+          <DemoStat value={compact(winograd)} label="products, Winograd’s trick" tone="emerald" />
         </div>
         <DemoCallout tone={same ? 'emerald' : 'rose'}>
           {kind === 'numbers'

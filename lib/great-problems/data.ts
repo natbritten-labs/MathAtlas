@@ -583,7 +583,7 @@ export const GREAT_PROBLEMS: readonly GreatProblem[] = [
     status: 'lean',
     verdict: 'Exactly 9/4, according to Lean proofs',
     detail:
-      'OpenAI’s proof that ω ≤ 9/4 (October 2026) has been re-run by MathVet and proved again by four outside groups. Its proof that ω ≥ 9/4 (November 2026) has one outside check, by Carlos Toledo; its Lean development covers programs without division and leaves the explicit gate count unformalized. Neither is refereed; the refereed bounds are 2 ≤ ω ≤ 2.371339.',
+      'OpenAI’s proof that ω ≤ 9/4 (October 2026) has been re-checked by MathVet and written out afresh in four outside papers. Its proof that ω ≥ 9/4 (November 2026) has one outside check, by Carlos Toledo, carried out with AI agents. Neither is refereed; the refereed bounds are 2 ≤ ω ≤ 2.371339.',
     parts: [
       { label: 'ω ≤ 9/4', status: 'lean' },
       { label: 'ω ≥ 9/4', status: 'lean' },

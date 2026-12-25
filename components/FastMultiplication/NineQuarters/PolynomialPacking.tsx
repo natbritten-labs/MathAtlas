@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { multiplyPolys, pack, type EpsPoly } from '@/lib/fast-multiplication/packing';
@@ -125,7 +126,7 @@ export function PolynomialPacking() {
         </DemoCallout>
         <DemoNote>
           Q is cut into its single coefficients q<sub>0</sub>, q<sub>1</sub>, …, one for each product, which is why c must be at least as long as A·Q. Exact arithmetic with ε means keeping two numbers for each coefficient, the plain part and
-          the ε part. In the tensor language this is a degeneration, like the border rank of an earlier lesson.
+          the ε part. In the tensor language this is a degeneration, like the border rank of <Link href="/fast-multiplication/almost-is-good-enough" className="underline">Almost Is Good Enough</Link>.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

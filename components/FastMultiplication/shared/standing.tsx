@@ -1,11 +1,12 @@
 import React from 'react';
 import type { Standing } from '@/lib/fast-multiplication/records';
-import { INK } from './palette';
+import { INK, SERIES } from './palette';
 
 export const STANDING_COLOUR: Record<Standing, string> = {
   refereed: INK.c,
   thesis: INK.a,
   preprint: INK.b,
+  certificate: SERIES[5],
   'lean-rechecked': INK.product,
   'lean-claimed': INK.wrong,
 };

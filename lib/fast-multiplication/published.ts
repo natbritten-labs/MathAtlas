@@ -25,7 +25,7 @@ function unpack([m, n, p, , field, u, v, w]: Packed): Scheme {
   return { m, n, p, u: re(u), v: re(v), w: re(w), im: { u: im(u), v: im(v), w: im(w) }, scale: 2 };
 }
 
-/** Who first reached each count, by "m×n×p:products". */
+/** Who first reached each count, by "m×n×p:products". Credits follow the catalogue at fmm.univ-lille.fr, December 2026. */
 const NOTES: Record<string, string> = {
   '2×2×3:11': 'Strassen’s seven products and four more',
   '2×2×5:18': 'John Hopcroft and Leslie Kerr, 1971',
@@ -39,7 +39,7 @@ const NOTES: Record<string, string> = {
   '3×5×5:58': 'Alexandre Sedoglavic and Alexey Smirnov, 2021',
   '4×4×4:49': 'Strassen’s scheme inside itself, 1969',
   '4×4×5:61': 'AlphaEvolve, 2025',
-  '4×4×6:73': 'known before AlphaEvolve matched it in 2025',
+  '4×4×6:73': 'Alexey Smirnov, 2023',
   '4×5×5:76': 'AlphaTensor, 2022',
   '5×5×5:93': 'Jakob Moosbauer and Michael Poole, 2025',
   '4×4×4:47': 'AlphaTensor, 2022',

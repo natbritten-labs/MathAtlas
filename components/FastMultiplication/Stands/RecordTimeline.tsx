@@ -77,6 +77,7 @@ export function RecordTimeline() {
             [STANDING_COLOUR.refereed, 'refereed'],
             [STANDING_COLOUR.thesis, 'PhD thesis'],
             [STANDING_COLOUR.preprint, 'preprint'],
+            [STANDING_COLOUR.certificate, 'certificate, not a paper'],
             [STANDING_COLOUR['lean-rechecked'], 'Lean proof, re-checked, not refereed'],
             [INK.b, 'claimed floor, 24 November 2026'],
           ]}
@@ -89,7 +90,7 @@ export function RecordTimeline() {
             · {r.date} · {r.who}
           </p>
           <p style={{ color: INK.dim }}>
-            How: {r.how}.{r.over ? ` Over ${r.over}.` : ''} {r.side ? 'Came after 9/4 without beating it, so it is not a record. ' : ''}
+            How: {r.how}.{r.over ? ` Over ${r.over}.` : ''} {r.aside ? `${r.aside} ` : ''}
             {STANDING_TEXT[r.standing]}.{' '}
             <a href={r.source} className="underline decoration-dotted hover:decoration-solid" target="_blank" rel="noreferrer">
               Source
@@ -104,7 +105,7 @@ export function RecordTimeline() {
           <ActionButton onClick={() => choose(Math.min(ALL.length - 1, pick + 1))} disabled={pick === ALL.length - 1}>Later</ActionButton>
         </div>
         <DemoNote>
-          The floor, ω ≥ 9/4, was claimed on {FLOOR.date} with a Lean proof and one outside check ({FLOOR.checkDate}); it is not refereed. Dots sit at each result’s first public appearance; the dates shown are those of the published version, where there is one.
+          The floor, ω ≥ 9/4, was claimed on {FLOOR.date} with a Lean proof and one outside check ({FLOOR.checkDate}); it is not refereed. Dots sit at each result’s first public appearance, and hollow ones never held the record; the dates shown are those of the published version, where there is one. OpenAI’s three results carry earlier dates on their title pages but became public on 6 October 2026.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

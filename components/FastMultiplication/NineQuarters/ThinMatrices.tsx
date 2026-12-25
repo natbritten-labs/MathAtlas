@@ -34,7 +34,7 @@ export function ThinMatrices() {
                 <path d={pathThrough(ts.map((s) => [x(s), y(Math.max(2, 1 + s))] as const))} fill="none" stroke={INK.faint} strokeWidth={4} />
                 <path d={pathThrough(ts.map((s) => [x(s), y(claimedRectangular(1, 1, s))] as const))} fill="none" stroke={INK.product} strokeWidth={2.5} />
                 <line x1={x(0.5)} x2={x(0.5)} y1={y(2)} y2={y(2.6)} stroke={INK.c} strokeDasharray="3 3" />
-                <text x={x(0.5) + 4} y={y(2.6)} fontSize={11} fill={INK.c}>α = 1/2</text>
+                <text x={x(0.5) - 4} y={y(2.6) - 6} fontSize={11} textAnchor="end" fill={INK.c}>α = 1/2</text>
                 <circle cx={x(t)} cy={y(claimed)} r={6} fill={INK.picked} />
               </>
             );
@@ -58,7 +58,7 @@ export function ThinMatrices() {
         </DemoCallout>
         <DemoNote>
           With the three sizes as powers x ≥ y ≥ z of n, the claim is ω = x + y + max(0, (x + y)z − xy)<sup>2</sup>/(4xyz). It is part of OpenAI’s announcement of 24 November 2026, with a Lean proof and one independent re-check, not
-          yet refereed. Before it, the best proved value of α, the largest t that costs n<sup>2 + o(1)</sup>, was about 0.32; the September 2026 papers raised it above 0.465 in characteristic zero.
+          yet refereed. Before it, the best proved value of α, the largest t that costs n<sup>2 + o(1)</sup>, was about 0.32; OpenAI’s papers released in October 2026 raised it above 0.465 in characteristic zero.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

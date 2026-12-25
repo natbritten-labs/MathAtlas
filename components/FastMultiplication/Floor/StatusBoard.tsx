@@ -9,8 +9,8 @@ import { INK } from '../shared/palette';
 type View = 'refereed' | 'upper' | 'both';
 const RANGES: Record<View, { low: number; high: number; text: string }> = {
   refereed: { low: 2, high: 2.371339, text: 'Refereed results only: 2 ≤ ω ≤ 2.371339.' },
-  upper: { low: 2, high: 2.25, text: 'Adding the upper-bound claim of 2 October, backed by four independent proofs: 2 ≤ ω ≤ 9/4.' },
-  both: { low: 2.25, high: 2.25, text: 'Adding the floor claim of 24 November as well: ω = 9/4 exactly.' },
+  upper: { low: 2, high: 2.25, text: 'Adding the upper bound released on 6 October 2026: 2 ≤ ω ≤ 9/4.' },
+  both: { low: 2.25, high: 2.25, text: 'Adding the floor of 24 November 2026 as well: ω = 9/4 exactly.' },
 };
 
 const LINK = 'underline decoration-dotted hover:decoration-solid';
@@ -46,23 +46,24 @@ export function StatusBoard() {
         <div className="grid gap-3 text-xs sm:grid-cols-2">
           <section className="space-y-1 rounded p-2" style={{ background: INK.panel }}>
             <h4 className="font-semibold" style={{ color: INK.c }}>ω ≤ 9/4: the upper bound</h4>
-            <p>OpenAI, 2 October 2026, over the complex numbers. <a className={LINK} href={NINE_QUARTERS_UPPER} target="_blank" rel="noreferrer">Paper</a></p>
+            <p>OpenAI, released 6 October 2026, over the complex numbers. <a className={LINK} href={NINE_QUARTERS_UPPER} target="_blank" rel="noreferrer">Paper</a></p>
             <p>
               Lean proof: yes, re-run in October 2026 by MathVet, an independent reviewer, which judged that it states the claim in full. <a className={LINK} href={MATHVET_107} target="_blank" rel="noreferrer">Review</a>
             </p>
-            <p>Independent proofs: {OUTSIDE_PROOFS.length}, from {OUTSIDE_PROOFS.map((p) => p.who).join('; ')}.</p>
+            <p>Written out by others: {OUTSIDE_PROOFS.length} papers, by {OUTSIDE_PROOFS.map((p) => p.who).join('; ')}. Each starts from OpenAI’s ideas, so they check the argument rather than replace it.</p>
             <p>Refereed: not yet.</p>
             <p style={{ color: INK.dim }}>{STANDING_TEXT['lean-rechecked']}.</p>
           </section>
           <section className="space-y-1 rounded p-2" style={{ background: INK.panel }}>
             <h4 className="font-semibold" style={{ color: INK.b }}>ω ≥ 9/4: the floor</h4>
             <p>OpenAI, {FLOOR.date}, over every field. <a className={LINK} href={FLOOR.source} target="_blank" rel="noreferrer">Paper</a></p>
-            <p>Lean proof: of the exponent, for programs without division (and that allowing division changes nothing); the explicit count of n<sup>9/4</sup>/2 gates is not formalized.</p>
+            <p>Lean proof: of the exponent, for programs with or without division. OpenAI’s files leave out the explicit count of n<sup>9/4</sup>/2 gates; the outside checker formalized that part later.</p>
             <p>
-              Outside check: one, by Carlos Toledo on {FLOOR.checkDate}, which certified the Lean proof against its formal statement. <a className={LINK} href={TOLEDO_CHECK} target="_blank" rel="noreferrer">Report</a>
+              Outside check: one, by Carlos Toledo on {FLOOR.checkDate}, an independent researcher. It re-ran the Lean proof with several checkers and compared it with statements of ω written separately from textbooks. <a className={LINK} href={TOLEDO_CHECK} target="_blank" rel="noreferrer">Report</a>
             </p>
-            <p>Independent proofs: none yet.</p>
+            <p>Written out by others: not found by December 2026.</p>
             <p>Refereed: not yet.</p>
+            <p style={{ color: INK.dim }}>{STANDING_TEXT[FLOOR.standing]}.</p>
           </section>
         </div>
       </Board>
@@ -79,8 +80,8 @@ export function StatusBoard() {
         />
         <DemoCallout>{range.text}</DemoCallout>
         <DemoNote>
-          The floor has weaker support than the upper bound. Its outside check covers the formal model of computation the Lean statement uses, had no human review, and was run by AI agents, one of them an OpenAI model. The upper bound has
-          been proved again from scratch by four separate teams.
+          The floor has weaker support than the upper bound. Its outside check was carried out by AI agents, some of them running an OpenAI model, and no person is known to have checked the mathematics by hand. MathVet’s review of the upper bound
+          also relied on AI agents, but several groups of mathematicians have since written that proof out in their own words.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/components/shared/DemoControls';
-import { GENERAL_LOWER_SOURCE, SMALL_CASES } from '@/lib/fast-multiplication/records';
+import { BLASER_2003, SMALL_CASES } from '@/lib/fast-multiplication/records';
 import { Board, Caption, Key, PixelSvg, linear } from '../shared/Kit';
 import { INK } from '../shared/palette';
 
@@ -47,7 +47,7 @@ export function BoundsLadder() {
         </DemoCallout>
         <DemoNote>
           <a href={c.source} target="_blank" rel="noopener noreferrer" className="underline">Source for {c.dims}</a>.{' '}
-          <a href={GENERAL_LOWER_SOURCE} target="_blank" rel="noopener noreferrer" className="underline">Bläser’s bound for every size</a> is 5n<sup>2</sup>/2 − 3n; better bounds for these particular sizes may exist. Lower bounds are for schemes like the
+          <a href={BLASER_2003} target="_blank" rel="noopener noreferrer" className="underline">Bläser’s bound of 2003</a> is 2n<sup>2</sup> + n − 2 for n × n matrices, from n = 3 up. Lower bounds are for schemes like the
           ones in this module, over any field.
         </DemoNote>
       </DemoControls>

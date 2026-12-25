@@ -79,12 +79,13 @@ export function TapeBounds() {
         <LabeledSlider label="Length of the numbers" value={L} min={4} max={64} displayValue={<>2<sup>{L}</sup> digits</>} aria-label="Length of the numbers, as a power of two" onValueChange={setL} />
         <DemoCallout>
           {L <= 30
-            ? `At 2^${L} digits, about ${count(2 ** L)}, Karatsuba’s bound per digit is ${count(10 ** BOUNDS[0].perDigit(L))} and the n log n bound is ${L}. Real computers go up to here, and the libraries they use switch between Karatsuba, Toom and transforms by size.`
-            : `2^${L} digits is beyond any computer’s memory. Out here the differences between the newer bounds are real but tiny next to their hidden constants: Harvey and van der Hoeven’s method only applies to numbers with more digits than there are atoms in the universe.`}
+            ? <>At 2<sup>{L}</sup> digits, about {count(2 ** L)}, Karatsuba’s bound per digit is {count(10 ** BOUNDS[0].perDigit(L))} and the n log n bound is {L}. Numbers this long are multiplied on ordinary computers, by libraries that switch between Karatsuba, Toom and transforms by size.</>
+            : <>2<sup>{L}</sup> digits is {L <= 48 ? 'the scale of record computations of π, which run for weeks or months' : 'more than any computation has multiplied'}. Even here the newer bounds say nothing about real speed, because their hidden constants are enormous: Harvey and van der Hoeven’s proof only covers numbers with far more digits than there are atoms in the universe.</>}
         </DemoCallout>
         <DemoNote>
-          Bounds are for a multitape Turing machine, the standard model for this question. The 2026 November manuscript also proves, assuming a version of the Exponential Time Hypothesis, that no method beats n(log n)<sup>1/2</sup> by more than a small
-          factor; a September manuscript had already claimed n(log n)<sup>1−κ</sup> with κ = 2<sup>−182</sup>. Both come with Lean proofs; no independent check had been published when this was written (December 2026). Dashed lines are not yet refereed.
+          The newer bounds are for a multitape Turing machine, the standard model for this question. OpenAI’s November manuscript also claims that, if a weak form of the Exponential Time Hypothesis holds, no such machine needs fewer than about
+          n(log n)<sup>1/2</sup> steps. We found no independent check of it by December 2026. The first step below n log n was OpenAI’s in September, n(log n)<sup>1−κ</sup> with κ = 2<sup>−182</sup>; for that kind of bound,{' '}
+          <a href="https://github.com/lockqueue/intmul" className="underline" target="_blank" rel="noopener noreferrer">Cui, Liu and Woodruff</a> published a simpler algorithm with a Lean proof of their own in October. None of this is refereed, so the line is dashed.
         </DemoNote>
       </DemoControls>
     </DemoFrame>
