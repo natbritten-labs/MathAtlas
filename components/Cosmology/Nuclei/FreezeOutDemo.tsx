@@ -64,7 +64,7 @@ export function FreezeOutDemo() {
           <ActionButton onClick={() => setLogLife(ZERO - 0.9)}>Eight times stronger</ActionButton>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          <DemoStat value={`${fmt(last.t, last.t < 1 ? 2 : 1)} s`} label="growth overtakes the change" />
+          <DemoStat value={last.t > 300 ? 'too late' : `${fmt(last.t, last.t < 1 ? 2 : 1)} s`} label={last.t > 300 ? 'growth wins only after helium has formed' : 'growth overtakes the change'} />
           <DemoStat value={`${fmt(100 * kept.y[0], 0)}%`} label="neutrons at that moment" />
           <DemoStat value={`${fmt(100 * helium, 0)}%`} label="helium in the end, by mass" alarming={helium > 0.5 || helium < 0.1} />
         </div>

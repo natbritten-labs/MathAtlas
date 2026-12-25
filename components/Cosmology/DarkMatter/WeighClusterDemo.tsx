@@ -84,7 +84,7 @@ export function WeighClusterDemo() {
           {gas && <Key colour={INK.gas} dot>hot gas, seen in X-rays</Key>}
         </Legend>
         <div className="grid gap-4 sm:grid-cols-2">
-          <LabeledSlider label="True mass of the cluster" value={logm} min={14.2} max={15.5} step={0.05} displayValue={`${fmt(mass / 1e14, 1)} hundred trillion suns`} onValueChange={(x) => { setLogm(x); setRemoved(false); }} />
+          <LabeledSlider label="True mass of the cluster" value={logm} min={14.2} max={15.5} step={0.05} displayValue={`${Number((mass / 1e12).toPrecision(3)).toLocaleString('en-US')} trillion suns`} onValueChange={(x) => { setLogm(x); setRemoved(false); }} />
           <LabeledSlider label="Galaxies measured" value={n} min={8} max={400} step={1} onValueChange={(x) => { setN(x); setRemoved(false); }} />
         </div>
         <PlayButtons running={running} onToggle={() => setRunning(!running)}>
@@ -99,7 +99,7 @@ export function WeighClusterDemo() {
           <DemoStat value={`${fmt(visible / 1e14, 2)} × 10^{14}`} label={gas ? 'suns: stars and hot gas' : 'suns: all the stars'} />
         </div>
         <Callout>
-          {removed ? (o.inside < 0.75 ? <>It is falling apart. The visible matter cannot hold galaxies this fast. Clusters have existed for billions of years, so something else holds them.</> : <>The dark matter is gone. Give it a few billion years and watch: {fmt(c.t, 1)} have gone by.</>) : <>Speeds like these need {fmt(weighed / visible, 0)} times the mass of the {gas ? 'stars and gas together' : 'stars'}. {n < 25 ? `With only ${n} galaxies the answer is rough: the true mass is ${fmt(mass / 1e14, 1)}. Zwicky had about eight speeds.` : gas ? 'There is far more hot gas than stars, and Zwicky could not know that. It is still not enough.' : 'Fritz Zwicky found this for the Coma cluster in 1933 and wrote of “dunkle Materie”, dark matter.'}</>}
+          {removed ? (o.inside < 0.75 ? <>It is falling apart. The visible matter cannot hold galaxies this fast. Clusters have existed for billions of years, so something else holds them.</> : <>The dark matter is gone. Give it a few billion years and watch: {fmt(c.t, 1)} have gone by.</>) : <>Speeds like these need {fmt(weighed / visible, 0)} times the mass of the {gas ? 'stars and gas together' : 'stars'}. {n < 25 ? `With only ${n} galaxies the answer is rough: the true mass is ${fmt(mass / 1e14, 1)} × 10^{14} suns. Zwicky had about eight speeds.` : gas ? 'There is far more hot gas than stars, and Zwicky could not know that. It is still not enough.' : 'Fritz Zwicky found this for the Coma cluster in 1933 and wrote of “dunkle Materie”, dark matter.'}</>}
         </Callout>
         <p className="text-xs leading-relaxed text-muted-foreground">Galaxies move in a smooth cloud of matter (H. C. Plummer’s profile of 1911). The amounts of stars and gas are typical of a rich cluster and stay the same in every run.</p>
       </DemoControls>

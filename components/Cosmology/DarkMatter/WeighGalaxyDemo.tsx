@@ -53,10 +53,11 @@ export function WeighGalaxyDemo() {
               height={(w) => clamp(w * 0.86, 290, 400)}
               draw={(ctx, w, hh) => {
                 const c = chart(ctx, w, hh, { x: [0, out * 1.05], y: [0, top], xTicks: ticks(0, out * 1.05, 5), yTicks: ticks(0, top, 5), xName: 'distance from the middle, thousands of parsecs', yName: 'speed, km/s', left: 36 });
-                c.curve(g.curve.map((q) => [q[0], Math.sqrt(Math.max(0, visible2(q, ratio)))]), INK.gas, 2, [6, 4]);
                 if (hidden) c.curve(Array.from({ length: 80 }, (_, i) => [((i + 0.5) / 79.5) * out, Math.sqrt(haloSpeed2(h, ((i + 0.5) / 79.5) * out))]), INK.dark, 2, [6, 4]);
                 g.curve.forEach((q) => c.dot(q[0], q[1], INK.data, 3.2, q[2]));
                 c.curve(model, INK.model, 3);
+                // On top: with nothing dark the two curves are one, and both colours should show.
+                c.curve(g.curve.map((q) => [q[0], Math.sqrt(Math.max(0, visible2(q, ratio)))]), INK.gas, 2.4, [6, 6]);
               }}
             />
           </Panel>

@@ -89,7 +89,7 @@ export function ReadOffDemo() {
         <Callout>
           {!result ? 'Cooking 27 universes…' : dOk && hOk ? <>Two elements agree, and so does the green line, which comes from sound waves in the microwave background 380,000 years later. Ordinary matter makes up only about 5% of the critical density. Lithium does not fit: there should be {fmt(li / MEASURED.lithium.value, 1)} times more than old stars show. Nobody is sure why.</> : dOk ? <>The deuterium is right, but with {families} kinds of neutrino there is too {he > MEASURED.helium.value ? 'much' : 'little'} helium. The first second votes for three.</> : d > MEASURED.deuterium.value ? <>Too much deuterium is left over. In thin matter its nuclei cannot find each other to finish the job. Go denser.</> : <>Too little deuterium: in matter this dense nearly all of it burned to helium. Go thinner.</>}
         </Callout>
-        <p className="text-xs leading-relaxed text-muted-foreground">Helium: the LBT survey of metal-poor galaxies, 2026. Deuterium: R. Cooke and colleagues, 2018, in gas in front of quasars. Lithium: old stars in the halo of our galaxy. Bands show two standard errors.</p>
+        <p className="text-xs leading-relaxed text-muted-foreground">Helium: the LBT survey of metal-poor galaxies, 2026. Deuterium: R. Cooke and colleagues, 2018, in gas in front of quasars. Lithium: old stars in the halo of our galaxy. Bands show two standard errors. How fast the nuclei fuse is known to a few percent: with the newest rates there would be 1 to 3% less deuterium than here, and the match would be a little worse.</p>
       </DemoControls>
     </DemoFrame>
   );

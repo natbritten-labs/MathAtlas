@@ -76,9 +76,9 @@ export function DarkNightDemo() {
           <DemoStat value={`${fmt(100 * share, 0)}%`} label={`of the sky is as bright as a sun (${fmt(100 * expected, 0)}% expected)`} />
         </div>
         <Callout>
-          {share > 0.97 ? <>Nearly every line of sight ends on a sun, so the whole sky blazes. It does not help that far suns look small: there are more of them, and the two effects cancel. A dark night tells you that this is not our universe.</> : share > 0.5 ? <>Most of the sky is alight already. Give the light more time and the gaps will close.</> : <>There are gaps. Light has had only {age} years to arrive, so suns beyond the dashed ring are still invisible. The night is dark since the universe has not been shining for ever.</>}
+          {share > 0.97 ? <>Nearly every line of sight ends on a sun, so the whole sky blazes. It does not help that far suns look small: there are more of them, and the two effects cancel. A dark night tells you that this is not our universe.</> : share > 0.5 ? <>Most of the sky is alight already. Give the light more time and the gaps will close.</> : <>There are gaps. Light has had only {age} years to arrive, so suns beyond the dashed ring are still invisible. The night is dark because the suns have not been shining for ever.</>}
         </Callout>
-        <p className="text-xs leading-relaxed text-muted-foreground">This land is flat and far more crowded than real space, or the picture would be empty. In our universe a line of sight would have to run for something like 10²⁴ light years to end on a star.</p>
+        <p className="text-xs leading-relaxed text-muted-foreground">This land is flat and far more crowded than real space, or the picture would be empty. In our universe a line of sight would have to run for something like 10<sup>24</sup> light years to end on a star.</p>
       </DemoControls>
     </DemoFrame>
   );

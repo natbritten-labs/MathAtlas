@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoStat } from '@/components/shared/DemoControls';
 import { climb, ladderErrors } from '@/lib/cosmology/ladder';
-import { Callout, chart, clamp, disc, fmt, INK, Key, label, LabeledSlider, Legend, line, Pair, Panel, SMALL, Stage } from '../shared/kit';
+import { arrow, Callout, chart, clamp, disc, fmt, INK, Key, label, LabeledSlider, Legend, line, Pair, Panel, SMALL, Stage } from '../shared/kit';
 
 const TRUTH = 70;
 const TRIALS = 1500;
@@ -44,6 +44,8 @@ export function LadderDemo() {
                 label(ctx, ['10', '1,000', '100,000', '10 m', '1 bn'][(v - 1) / 2], X(v), h - 24, INK.dim, 'center', SMALL);
               }
               label(ctx, 'distance, light years', w / 2, h - 9, INK.dim, 'center', SMALL);
+              // What each rung adds to the error at the top, and the hidden mistake on the rung that has it.
+              const adds = [`adds ${fmt(46.05 * parts[0], 1)}%`, `adds ${fmt(46.05 * parts[1], 1)}%${Math.abs(mistake) > 0.005 ? ' and a mistake' : ''}`, ''];
               RUNGS.forEach((r, i) => {
                 const y = h - 70 - i * ((h - 110) / 3);
                 ctx.fillStyle = r.colour;
@@ -53,6 +55,7 @@ export function LadderDemo() {
                 line(ctx, X(r.from), y - 12, X(r.from), y + 12, r.colour, 2.5);
                 line(ctx, X(r.to), y - 12, X(r.to), y + 12, r.colour, 2.5);
                 label(ctx, r.name, Math.min(X(r.from), w - 190), y - 22, r.colour, 'left');
+                if (adds[i]) label(ctx, adds[i], Math.min(X(r.from), w - 190), y + 21, i === worst ? INK.here : INK.dim, 'left', SMALL);
                 label(ctx, r.what, Math.min(X(r.from) + 7, w - 125), y, INK.text, 'left', SMALL);
               });
             }}
@@ -76,6 +79,7 @@ export function LadderDemo() {
               c.upright(TRUTH, INK.here, [5, 4], 2);
               disc(ctx, c.X(clamp(mean, 45, 95)), c.bottom, 5, INK.model);
               label(ctx, 'true value', c.X(TRUTH) + 6, c.top + 8, INK.here, 'left', SMALL);
+              if (Math.abs(mean - TRUTH) > 1.5) arrow(ctx, c.X(TRUTH), c.bottom - 14, c.X(clamp(mean, 45, 95)), c.bottom - 14, INK.data, 2.2, 8);
             }}
           />
         </Panel>
@@ -84,6 +88,7 @@ export function LadderDemo() {
         <Legend>
           <Key colour={INK.model}>1,500 research teams’ answers</Key>
           <Key colour={INK.here} dashed>70, the truth in this pretend universe</Key>
+          {Math.abs(mean - TRUTH) > 1.5 && <Key colour={INK.data}>how far the teams are off together</Key>}
         </Legend>
         <div className="grid gap-4 sm:grid-cols-3">
           <LabeledSlider label="Error of the geometric rung" value={anchor} min={0.5} max={12} step={0.5} displayValue={`${fmt(anchor, 1)}%`} onValueChange={setAnchor} />

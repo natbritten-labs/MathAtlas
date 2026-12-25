@@ -125,7 +125,7 @@ export function RollDemo() {
         </div>
         <Callout>
           {!r.ended ? <>From this height it would go on for more than 400 e-folds. The demo stops counting there.</>
-            : !found ? <>Inflation lasted only {fmt(r.total, 0)} e-folds, too little for a sky like ours. Start higher up.</>
+            : !found ? <>Inflation lasted only {fmt(r.total, 1)} e-folds, too little for a sky like ours. Start higher up.</>
               : good ? <>This hill passes. Plateaus make weak ripples of space, which nobody has seen yet. If r is found near {fmt(found.waves, 3)}, it would speak strongly for a hill like this.</>
                 : found.waves >= LIMITS.waves ? <>This hill is too steep. It would have made ripples of space with r = {fmt(found.waves, 3)}, and they would have been seen.</>
                   : <>Its ripples of space are weak enough, but the tilt is {fmt(tiltOff, 1)} standard errors off.</>}

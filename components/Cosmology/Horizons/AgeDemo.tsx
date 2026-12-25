@@ -78,7 +78,7 @@ export function AgeDemo() {
           {STARS.map((s) => <DemoStat key={s.name} value={`${fmt(s.age, 1)} ± ${fmt(s.error, 1)}`} label={`${s.name}: ${s.note}`} />)}
         </div>
         <Callout>
-          {young ? <>Trouble: a universe {fmt(age, 1)} billion years old with stars of more than twelve. {m > 0.9 ? 'This was a real crisis in the early 1990s, when many cosmologists were sure that the universe was all matter and flat.' : 'Take away matter, or let space grow more slowly, and there is more time.'}</> : age > 16 ? <>There is plenty of time for the stars here. But other measurements do not allow so slow a growth with so little matter.</> : <>The oldest stars fit in. With dark energy the expansion was slower in the past, so it has taken longer to get to the present size. That removed the crisis.</>}
+          {young ? <>Trouble: a universe {fmt(age, 1)} billion years old with stars of more than twelve. {m > 0.9 ? 'This was a real crisis in the early 1990s, when many cosmologists were sure that the universe was all matter and flat.' : 'Take away matter, or let space grow more slowly, and there is more time.'}</> : age > 16 ? <>There is plenty of time for the stars here. But supernovae and the microwave background ask for more matter than this.</> : m > 0.6 ? <>The stars fit in, but only because space grows so slowly here. Measured values of the Hubble constant lie between 67 and 74, and then this much matter leaves too little time.</> : <>The oldest stars fit in. With dark energy the expansion was slower in the past, so it has taken longer to get to the present size. That removed the crisis.</>}
         </Callout>
       </DemoControls>
     </DemoFrame>
