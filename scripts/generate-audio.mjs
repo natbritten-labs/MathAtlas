@@ -56,6 +56,16 @@ const MODEL_ID = 'eleven_multilingual_v2';
 // files stay clean — only the TTS input is modified. Add new entries as you
 // discover mispronunciations.
 const PRONUNCIATIONS = [
+  // Schanuel's Conjecture names (checked against every narration: these patterns occur in no other module)
+  ['\\bFerdinand Lindemann\\b', 'FAIR-dee-nahnt LIN-deh-mahn'],
+  ['\\bLindemann\\b', 'LIN-deh-mahn'],
+  ['\\bNesterenko\\b', 'nes-teh-REN-koh'],
+  ['\\bMacintyre\\b', 'MACK-in-tire'],
+  ['\\bWilkie\\b', 'WILL-kee'],
+  ['\\bKanakanahalli Ramachandra\\b', 'kah-nah-kah-nah-HAH-lee rah-mah-CHAHN-drah'],
+  ['\\bLaszlo Lovasz\\b', 'LAHSS-loh LOH-vahss'],
+  ['\\bArjen\\b', 'AR-yen'],
+  ['\\bTheodor Schneider\\b', 'TAY-oh-dor SHNY-der'],
   // Fractals names (checked against every narration: none of these patterns occurs in another module)
   ['\\bHénon\\b', 'ay-NOHN'],
   ['\\bAristid Lindenmayer\\b', 'AH-ris-tid LIN-den-my-er'],

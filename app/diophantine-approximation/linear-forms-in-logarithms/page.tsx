@@ -167,7 +167,9 @@ export default function LinearFormsPage() {
           <ModuleLink href="/diophantine-approximation/ineffectivity">
             Ineffectivity
           </ModuleLink>{' '}
-          for what effective means and why Roth’s theorem is not, and the abc Conjecture module for a conjecture that would bound these equations far more sharply.
+          for what effective means and why Roth’s theorem is not,{' '}
+          <ModuleLink href="/schanuels-conjecture/logarithms-of-algebraic-numbers">Logarithms of Algebraic Numbers</ModuleLink> for which logarithms are
+          independent of each other, and the abc Conjecture module for a conjecture that would bound these equations far more sharply.
         </p>
       </SummaryCard>
     </DiophantineApproximationPageLayout>
