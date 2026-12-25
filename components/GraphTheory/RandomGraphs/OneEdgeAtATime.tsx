@@ -112,10 +112,11 @@ export function OneEdgeAtATime() {
           version={m}
           moving
           onFrame={() => {
-            if (layout.heat < 0.03) return;
+            if (layout.heat < 0.03) return { fresh: false };
             layout.step();
             spots.x.set(layout.x);
             spots.y.set(layout.y);
+            return { fresh: true };
           }}
           fitKey={String(seed)}
           label={`${N} vertices and ${m} random edges.`}

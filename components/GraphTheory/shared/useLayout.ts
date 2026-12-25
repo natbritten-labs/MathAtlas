@@ -9,12 +9,12 @@ import type { Net } from './netPainter';
 
 /**
  * A live force layout for a network, in a worker, or on this thread if the worker fails. Call `tick` before
- * each picture: it puts the newest positions into the network's arrays and asks for the next ones.
+ * each picture: it asks for the next positions, and says whether any have come in since the last call.
  */
 export function useLayout(net: Net, edges: readonly Edge[], seed: number) {
   const hold = useRef<{ v: number; x: number; y: number } | null>(null);
   const warm = useRef(0);
-  const state = useRef<{ ask: () => void; busy: boolean; heat: number; ms: number }>({ ask: () => {}, busy: false, heat: 1, ms: 0 });
+  const state = useRef<{ ask: () => void; busy: boolean; heat: number; ms: number; fresh: boolean }>({ ask: () => {}, busy: false, heat: 1, ms: 0, fresh: true });
 
   useEffect(() => {
     let worker: Worker | null = null;
@@ -39,6 +39,7 @@ export function useLayout(net: Net, edges: readonly Edge[], seed: number) {
         net.x.set(l.x);
         net.y.set(l.y);
         s.heat = l.heat;
+        s.fresh = true;
         s.ms = performance.now() - t;
       };
       s.busy = false;
@@ -56,6 +57,7 @@ export function useLayout(net: Net, edges: readonly Edge[], seed: number) {
         const h = hold.current;
         if (h) [net.x[h.v], net.y[h.v]] = [h.x, h.y];
         s.heat = data.heat;
+        s.fresh = true;
         s.ms = data.ms;
         s.busy = false;
       };
@@ -79,12 +81,15 @@ export function useLayout(net: Net, edges: readonly Edge[], seed: number) {
   const tick = useCallback(() => {
     const s = state.current;
     if (s.heat > 0.02 || hold.current || warm.current) s.ask();
-    return s;
+    const { fresh, ms } = s;
+    s.fresh = false;
+    return { fresh, ms };
   }, []);
   const grab = useCallback((v: number, to: { x: number; y: number } | null) => {
     hold.current = to && { v, ...to };
     warm.current = Math.max(warm.current, 0.35);
     if (to) [net.x[v], net.y[v]] = [to.x, to.y];
+    state.current.fresh = true;
   }, [net]);
   const stir = useCallback((heat = 0.7) => void (warm.current = heat), []);
   return { tick, grab, stir };

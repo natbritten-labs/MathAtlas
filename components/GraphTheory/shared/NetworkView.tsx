@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useRef, useState, type RefObject } from 
 import { cn } from '@/lib/utils';
 import { panZoomKey, useWheelZoom } from '@/hooks/useWheelZoom';
 import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
-import { INK, clamp, cssPoint } from './kit';
+import { INK, clamp, cssPoint, useStill } from './kit';
 import { painter, type Net, type Painter, type View } from './netPainter';
 
 export interface NetPen {
@@ -32,7 +32,8 @@ const boundsOf = ({ n, x, y }: Net) => {
 
 /**
  * A large network to pan, zoom and pick from. `version` changes when the arrays do. While `moving`, `onFrame`
- * runs before every picture, and until the reader takes hold of the view it follows the network.
+ * runs before every picture, and until the reader takes hold of the view it follows the network. With reduced motion
+ * the pictures are a second apart, except while a vertex is dragged.
  */
 export function NetworkView({
   net,
@@ -50,7 +51,8 @@ export function NetworkView({
   net: Net;
   version: unknown;
   moving?: boolean;
-  onFrame?: (dt: number) => void;
+  /** May say that nothing is `fresh`, and then nothing is drawn. */
+  onFrame?: (dt: number) => void | { fresh: boolean };
   over?: (pen: NetPen) => void;
   onVertex?: (v: number) => void;
   /** When given, vertices can be dragged; called with a place, and with null on letting go. */
@@ -72,6 +74,11 @@ export function NetworkView({
   const latest = useRef({ net, over, onFrame, home });
   latest.current = { net, over, onFrame, home };
   const [failed, setFailed] = useState(false);
+  const still = useStill();
+  const pulling = useRef(false);
+  /** Whether something changed since the last picture, and when that was. */
+  const due = useRef(true);
+  const drawn = useRef(0);
 
   const draw = useCallback(() => {
     const [a, b] = [base.current, top.current];
@@ -111,11 +118,30 @@ export function NetworkView({
     if (!el) return;
     const ro = new ResizeObserver(() => draw());
     ro.observe(el);
-    // A lost graphics context is dropped; the next picture is drawn without it on a fresh canvas.
-    return () => ro.disconnect();
+    // After a lost graphics context everything on the card has to be made again.
+    const canvas = base.current;
+    const lost = (e: Event) => e.preventDefault();
+    const back = () => {
+      paint.current = null;
+      draw();
+    };
+    canvas?.addEventListener('webglcontextlost', lost);
+    canvas?.addEventListener('webglcontextrestored', back);
+    return () => {
+      ro.disconnect();
+      canvas?.removeEventListener('webglcontextlost', lost);
+      canvas?.removeEventListener('webglcontextrestored', back);
+    };
   }, [draw]);
   useNetLoop((dt) => {
-    latest.current.onFrame?.(dt);
+    const said = latest.current.onFrame?.(dt);
+    if (said && !said.fresh) {
+      if (!due.current) return;
+    } else due.current = true;
+    const now = performance.now();
+    if (still && !pulling.current && now - drawn.current < 1000) return;
+    drawn.current = now;
+    due.current = false;
     draw();
   }, moving, box);
 
@@ -164,17 +190,23 @@ export function NetworkView({
       if (!s.moved && Math.hypot(x - s.x, y - s.y) < 5) return;
       if (s.v >= 0) {
         taken.current = true;
+        pulling.current = true;
         onGrab?.(s.v, place(x, y));
+        if (!moving) draw();
       } else pan(x - s.x, y - s.y);
       [s.x, s.y, s.moved] = [x, y, true];
     },
     onEnd: (s) => {
+      pulling.current = false;
       if (s.moved && s.v >= 0) onGrab?.(s.v, null);
       if (s.moved) return;
       const v = pick(s.x, s.y, 16);
       if (v >= 0) onVertex?.(v);
     },
-    onCancel: (s) => s.v >= 0 && s.moved && onGrab?.(s.v, null),
+    onCancel: (s) => {
+      pulling.current = false;
+      if (s.v >= 0 && s.moved) onGrab?.(s.v, null);
+    },
   });
   const button = 'flex h-9 w-9 items-center justify-center rounded-md border border-white/20 bg-[#0a0a1a]/75 text-white hover:bg-[#0a0a1a] focus-visible:outline-2 focus-visible:outline-white';
   return (

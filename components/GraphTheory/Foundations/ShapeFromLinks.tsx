@@ -8,7 +8,7 @@ import { gnp, newcomers } from '@/lib/graph-theory/random';
 import { makeRandom } from '@/lib/quantum-mechanics/random';
 import { NetworkView, bytes, makeNet } from '../shared/NetworkView';
 import { useLayout } from '../shared/useLayout';
-import { DemoCallout, INK, count, useStill } from '../shared/kit';
+import { DemoCallout, INK, count } from '../shared/kit';
 
 type Kind = 'cloth' | 'tube' | 'ball' | 'tree' | 'hubs' | 'chance';
 
@@ -45,8 +45,7 @@ export function ShapeFromLinks() {
   const [kind, setKind] = useState<Kind>('cloth');
   const [seed, setSeed] = useState(1);
   const [from, setFrom] = useState(0);
-  const still = useStill();
-  const [run, setRun] = useState(!still);
+  const [run, setRun] = useState(true);
   const { edges, net, adj } = useMemo(() => {
     const edges = KINDS[kind].make();
     const n = KINDS[kind].n;
@@ -80,9 +79,10 @@ export function ShapeFromLinks() {
         onFrame={() => {
           const s = tick();
           if (read.current) read.current.textContent = s.ms < 0.05 ? '—' : `${s.ms.toFixed(1)} ms`;
+          return s;
         }}
         onVertex={setFrom}
-        onGrab={grab}
+        onGrab={(v, to) => (grab(v, to), setRun(true))}
         className="h-[400px] sm:h-[560px]"
         label={`Network of ${net.n} vertices settling into shape.`}
       />
