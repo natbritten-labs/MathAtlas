@@ -1,0 +1,9 @@
+Mathematicians count multiplications. Computers care about time, and most of that time goes into moving numbers between memory and the processor. This lesson measures what really decides the speed.
+
+The first demo is a small simulated cache: a fast memory that holds a few hundred numbers, fetched in lines of eight. The ordinary method has three loops, over i, j and k, and they can be nested in six different orders. Every order does exactly the same arithmetic. But the bars show how often each one has to fetch from slow memory, split into blue for A, amber for B and green for C. Orders that walk along rows use every number in a fetched line. Orders that walk down columns waste most of it. Now switch on blocks. The right block size rescues the worst orders, though blocks too big for the cache help nothing, and nothing reaches the yellow line, the fewest fetches possible.
+
+The second demo times Strassen's method on your own device. Recursing all the way down to two by two blocks is slow: the bookkeeping and extra additions cost more than the multiplications saved. Stopping at larger blocks and switching to the ordinary method is much faster. The yellow dot marks the best cutoff, and the dashed line is the ordinary method. Whether Strassen wins at all depends on the size and the machine.
+
+The last demo looks at accuracy. With decimals, every addition rounds a little. Strassen's method adds and subtracts more, and its errors can spread from large entries to small ones. The chart shows how far each fast method drifts from the ordinary answer. The drift is tiny, but it grows with the size, and stopping the recursion early helps here too.
+
+That is why the methods behind the record bounds on omega are never run. They are called galactic algorithms: their value lies in what they tell us, not in using them.
