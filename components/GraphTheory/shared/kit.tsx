@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
-import { drawAxes, label, makePlot } from '@/components/WavesAndOptics/shared/kit';
+import { clamp, cssPoint, drawAxes, label, makePlot } from '@/components/WavesAndOptics/shared/kit';
 import { tick, ticks } from '@/components/QuantumMechanics/shared/kit';
 import type { Pt } from '@/lib/graph-theory/graph';
 
@@ -114,6 +114,12 @@ export function big(n: bigint): string {
 }
 
 /** Axes with the vertical one named above the plot, where it cannot run into its numbers. */
+/** The value on the horizontal axis of a `chart` that lies under the pointer. */
+export function valueUnder(e: { clientX: number; clientY: number; currentTarget: Element }, [x0, x1]: readonly [number, number]): number {
+  const w = e.currentTarget.clientWidth - 44 - 16;
+  return clamp(x0 + ((cssPoint(e)[0] - 44) / Math.max(1, w)) * (x1 - x0), x0, x1);
+}
+
 export function chart(
   ctx: CanvasRenderingContext2D,
   width: number,

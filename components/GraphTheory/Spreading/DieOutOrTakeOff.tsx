@@ -2,11 +2,12 @@
 
 import React, { useMemo, useRef, useState } from 'react';
 import { DemoControls, DemoFrame, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
+import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
 import { degrees, makeGraph, neighbours, type Graph } from '@/lib/graph-theory/graph';
 import { gnp, newcomers, regular } from '@/lib/graph-theory/random';
 import { largeShare, reach, threshold } from '@/lib/graph-theory/spreading';
 import { makeRandom } from '@/lib/quantum-mechanics/random';
-import { DemoCallout, INK, Key, Legend, chart, count, percent, polyline, useCanvas, useSimLoop } from '../shared/kit';
+import { DemoCallout, INK, Key, Legend, chart, count, percent, polyline, useCanvas, useSimLoop, valueUnder } from '../shared/kit';
 
 const N = 5000;
 const DOTS = 1500;
@@ -60,10 +61,27 @@ export function DieOutOrTakeOff() {
   const close = dots.filter(([x]) => Math.abs(x - t) < 0.05);
   const large = close.filter((d) => d[1] > 0.02);
   const next = t / from;
+  /** How the outbreaks near the line are spread over the possible sizes, in steps of 4%. */
+  const spread = useCanvas((ctx, w, h) => {
+    const bins = Array.from({ length: 25 }, () => [0, 0]);
+    for (const [, y] of close) bins[Math.min(24, Math.floor(y * 25))][y > 0.02 ? 1 : 0]++;
+    const top = Math.max(5, ...bins.map(([a, b]) => a + b));
+    const plot = chart(ctx, w, h, { x: [0, 1], y: [0, top], xName: 'share of the network reached', yName: 'outbreaks near the amber line', yTicks: [0, Math.floor(top / 2), top], fmtX: (v) => percent(v, 0) });
+    bins.forEach(([small, big], i) => {
+      const [x0, x1] = [plot.x(i / 25) + 1, plot.x((i + 1) / 25) - 1];
+      ctx.fillStyle = INK.other;
+      ctx.fillRect(x0, plot.y(small), x1 - x0, plot.y(0) - plot.y(small));
+      ctx.fillStyle = INK.warn;
+      ctx.fillRect(x0, plot.y(small + big), x1 - x0, plot.y(small) - plot.y(small + big));
+    });
+  }, [dots, t]);
+  const aim = (e: { clientX: number; clientY: number; currentTarget: Element }) => setT(Math.round(100 * valueUnder(e, [0, 1])) / 100);
+  const drag = useSinglePointerDrag<true>({ onStart: (e) => (aim(e), true), onMove: aim });
   return (
     <DemoFrame>
       <div ref={box}>
-        <canvas ref={canvas} role="img" aria-label={`${count(dots.length)} outbreaks, each a dot. Large ones are possible from a chance of ${percent(from, 0)} on.`} className="block h-[330px] w-full sm:h-[440px]" style={{ background: INK.background }} />
+        <canvas ref={canvas} {...drag} role="img" aria-label={`${count(dots.length)} outbreaks, each a dot. Large ones are possible from a chance of ${percent(from, 0)} on.`} className="block h-[330px] w-full cursor-ew-resize sm:h-[440px]" style={{ background: INK.background, touchAction: 'pan-y pinch-zoom' }} />
+        <canvas ref={spread} role="img" aria-label={`Of ${close.length} outbreaks near the line, ${large.length} grew large.`} className="block h-[170px] w-full border-t border-white/10" style={{ background: INK.background }} />
       </div>
       <DemoControls>
         <Legend>

@@ -27,7 +27,7 @@ export default function SpreadingPage() {
         </Prose>
       </DemoSection>
 
-      <DemoSection title="Die Out or Take Off" try="Each dot is one outbreak. Move the amber line across the threshold, then switch to the network with hubs." demo={<DieOutOrTakeOff />} minHeight={900}>
+      <DemoSection title="Die Out or Take Off" try="Each dot is one outbreak. Drag the amber line across the threshold, then switch to the network with hubs." demo={<DieOutOrTakeOff />} minHeight={1070}>
         <Prose>
           Now make it simpler still: every link passes it on with the same chance, once. Then you can say exactly where the turning point lies.
         </Prose>

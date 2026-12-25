@@ -42,7 +42,7 @@ export default function RandomGraphsPage() {
         </DeepDive>
       </DemoSection>
 
-      <DemoSection title="Sudden or Gradual" try="Compare the rise for small and large graphs. Then switch from being in one piece to containing a triangle." demo={<SuddenChange />} minHeight={860}>
+      <DemoSection title="Sudden or Gradual" try="Drag the line across the rise and watch the three graphs. Then switch from being in one piece to containing a triangle." demo={<SuddenChange />} minHeight={1160}>
         <Prose>
           Now let each pair be joined with the same chance p. For each p, the chart shows in how many of the random graphs a property holds. For being in one piece, the curves get steeper as the graphs grow. For containing a triangle, they don’t.
         </Prose>

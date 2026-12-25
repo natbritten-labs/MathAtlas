@@ -57,6 +57,41 @@ export function onsets(n: number, rand: () => number): Onset {
   return { joined, nobodyAlone, triangle, four };
 }
 
+/** A graph that grows as p does, with its edges in the order in which they appear, and the first triangle and the first four who all know each other. */
+export interface Growing {
+  n: number;
+  edges: [number, number][];
+  /** The number of each edge: it is there once p exceeds it. */
+  from: Float32Array;
+  triangle: { from: number; who: number[] } | null;
+  four: { from: number; who: number[] } | null;
+}
+
+export function growing(n: number, most: number, rand: () => number): Growing {
+  const some: [number, number, number][] = [];
+  for (let a = 1; a < n; a++) {
+    for (let b = 0; b < a; b++) {
+      const r = rand();
+      if (r < most) some.push([r, a, b]);
+    }
+  }
+  some.sort((x, y) => x[0] - y[0]);
+  const adj = Array.from({ length: n }, () => new Set<number>());
+  const out: Growing = { n, edges: some.map(([, a, b]) => [a, b]), from: Float32Array.from(some, (e) => e[0]), triangle: null, four: null };
+  for (const [from, a, b] of some) {
+    if (out.four && out.triangle) break;
+    const both = [...adj[a]].filter((v) => adj[b].has(v));
+    if (both.length) out.triangle ??= { from, who: [a, b, both[0]] };
+    for (const u of both) {
+      const v = both.find((x) => adj[u].has(x));
+      if (v !== undefined) out.four ??= { from, who: [a, b, u, v] };
+    }
+    adj[a].add(b);
+    adj[b].add(a);
+  }
+  return out;
+}
+
 /** Where to look for each property: the natural scale of p. */
 export const scaleOf = (what: Property, n: number) => (what === 'triangle' ? 1 / n : what === 'four' ? n ** (-2 / 3) : Math.log(n) / n);
 

@@ -5,7 +5,7 @@ import { joinUp, pairs } from '@/components/GraphTheory/RandomGraphs/TheGiant';
 import { components, degrees, girth, makeGraph } from '@/lib/graph-theory/graph';
 import { isPlanar } from '@/lib/graph-theory/planarity';
 import { giantShare } from '@/lib/graph-theory/random';
-import { inTheLimit, onsets, scaleOf } from '@/lib/graph-theory/thresholds';
+import { growing, inTheLimit, onsets, scaleOf } from '@/lib/graph-theory/thresholds';
 import { makeRandom } from '@/lib/quantum-mechanics/random';
 
 describe('the giant', () => {
@@ -64,6 +64,20 @@ describe('onsets', () => {
         [o.triangle, (q: number) => girth(graph(q)) === 3],
         [o.four, four],
       ] as const) expect([test(before(p)), test(p)]).toEqual([false, true]);
+    }
+  });
+
+  it('begin where the first example of them appears in a growing graph', () => {
+    for (let seed = 1; seed < 40; seed++) {
+      const n = 4 + (seed % 20);
+      const o = onsets(n, makeRandom(seed));
+      const g = growing(n, 1, makeRandom(seed));
+      expect(g.edges.length).toBe((n * (n - 1)) / 2);
+      for (const [first, p] of [[g.triangle!, o.triangle], [g.four!, o.four]] as const) {
+        expect(first.from).toBeCloseTo(p, 6);
+        const has = new Set(g.edges.filter((_, k) => g.from[k] <= Math.fround(first.from)).map(([a, b]) => `${a},${b}`));
+        for (const a of first.who) for (const b of first.who) if (a > b) expect(has.has(`${a},${b}`)).toBe(true);
+      }
     }
   });
 
