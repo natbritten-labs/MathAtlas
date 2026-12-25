@@ -21,12 +21,13 @@ const wall = (step: number) => [2, 3, 5, 7, 11, 13, 17, 19].find((p) => step % p
 
 /** Rows as long as the step, or as many of its columns as fit with the progression near the middle. */
 function layout({ start, step }: { start: number; step: number }, run: number, w: number, h: number) {
-  const rows = Math.max(3, run) + 2;
+  // A row above the start, unless it would hold only numbers below 1.
+  const above = start > step ? 1 : 0;
+  const rows = Math.max(3, run) + 1 + above;
   const s = h / rows;
   const cols = Math.min(step, Math.max(5, Math.floor(w / Math.min(s, 46))));
   const first = step <= cols ? Math.floor(start / step) * step : start - Math.floor(cols / 2);
-  // The row above the start may hold numbers below 1.
-  return { rows, s, cols, cw: w / cols, number: (c: number, r: number) => first + c + (r - 1) * step };
+  return { rows, s, cols, cw: w / cols, number: (c: number, r: number) => first + c + (r - above) * step };
 }
 
 /** Even steps through the primes: wrap the numbers at the step and the progression stands upright. */

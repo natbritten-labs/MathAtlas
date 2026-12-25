@@ -1,18 +1,30 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { inSieve, oddSieve } from '@/lib/number-theory/landscape';
 import { spokesOf } from '@/lib/number-theory/progressions';
-import { Board, Caption, Key, PixelSvg, Reading, Readings, Stage, ZoomButtons, clamp, count, segment, text } from '../shared/Kit';
+import { Board, Caption, Key, PixelSvg, Reading, Readings, Stage, ZoomButtons, clamp, count, dot, segment, text } from '../shared/Kit';
 import { INK, alpha, wheel } from '../shared/palette';
 
 const LIMIT = 2_000_000;
+
+/** The bytes of some colours, read back from a small hidden canvas. */
+function inks(colours: string[]): Uint32Array | null {
+  const canvas = document.createElement('canvas');
+  canvas.width = colours.length;
+  canvas.height = 1;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  if (!ctx) return null;
+  colours.forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(i, 0, 1, 1); });
+  return new Uint32Array(ctx.getImageData(0, 0, colours.length, 1).data.buffer);
+}
 
 /** Wind the numbers round a wheel of m spokes, or one radian at a time, and light the primes. */
 export function PrimeSpokes() {
   const [bits, setBits] = useState<Uint8Array | null>(null);
   useEffect(() => { const id = setTimeout(() => setBits(oddSieve(LIMIT)), 0); return () => clearTimeout(id); }, []);
+  const sheet = useRef<HTMLCanvasElement | null>(null);
   const [mode, setMode] = useState<'spokes' | 'radian'>('spokes');
   const [m, setM] = useState(30);
   const [reach, setReach] = useState(3000);
@@ -37,7 +49,7 @@ export function PrimeSpokes() {
         <Stage
           height="clamp(330px, 62vw, 540px)"
           label={radian ? `Primes up to ${reach}, turning one radian at each step.` : `Primes up to ${reach} on a wheel of ${m} spokes.`}
-          deps={[bits, step, reach, radian, lanes]}
+          deps={[bits, step, reach, radian, lanes, totals]}
           onZoom={(f) => zoom(f)}
           draw={(ctx, w, h) => {
             const [cx, cy] = [w / 2, h / 2];
@@ -56,13 +68,38 @@ export function PrimeSpokes() {
             const size = clamp(110 / Math.sqrt(top), 0.55, 5);
             ctx.fillStyle = INK.axis;
             if (top <= 1500) for (let n = 1; n <= top; n++) ctx.fillRect(cx + n * k * Math.cos(n * step - Math.PI / 2) - 0.6, cy + n * k * Math.sin(n * step - Math.PI / 2) - 0.6, 1.2, 1.2);
+            const colours = radian ? [INK.prime] : totals.map((_, a) => wheel(a / m, 64));
+            if (size > 1.6) {
+              for (let n = 2; n <= top; n++) {
+                if (!inSieve(bits, n)) continue;
+                const a = n * step - Math.PI / 2;
+                dot(ctx, cx + n * k * Math.cos(a), cy + n * k * Math.sin(a), size / 1.3, colours[n % colours.length]);
+              }
+              return;
+            }
+            // There may be 150,000 primes in view, so set their pixels directly instead of drawing each one.
+            const sharp = Math.min(3, window.devicePixelRatio || 1);
+            const [pw, ph] = [Math.round(w * sharp), Math.round(h * sharp)];
+            const page = (sheet.current ??= document.createElement('canvas'));
+            page.width = pw;
+            page.height = ph;
+            const to = page.getContext('2d');
+            const ink = inks(colours);
+            if (!to || !ink) return;
+            const image = to.createImageData(pw, ph);
+            const pixels = new Uint32Array(image.data.buffer);
+            const side = Math.max(1, Math.round(size * sharp));
             for (let n = 2; n <= top; n++) {
               if (!inSieve(bits, n)) continue;
               const a = n * step - Math.PI / 2;
-              ctx.fillStyle = radian ? INK.prime : wheel((n % m) / m, 64);
-              const [x, y] = [cx + n * k * Math.cos(a), cy + n * k * Math.sin(a)];
-              if (size > 1.6) { ctx.beginPath(); ctx.arc(x, y, size / 1.3, 0, 7); ctx.fill(); } else ctx.fillRect(x - size / 2, y - size / 2, size, size);
+              const x = Math.round((cx + n * k * Math.cos(a)) * sharp - side / 2);
+              const y = Math.round((cy + n * k * Math.sin(a)) * sharp - side / 2);
+              if (x < 0 || y < 0 || x + side > pw || y + side > ph) continue;
+              const c = ink[n % ink.length];
+              for (let v = y; v < y + side; v++) for (let u = x; u < x + side; u++) pixels[v * pw + u] = c;
             }
+            to.putImageData(image, 0, 0);
+            ctx.drawImage(page, 0, 0, w, h);
           }}
         />
         {!radian && (

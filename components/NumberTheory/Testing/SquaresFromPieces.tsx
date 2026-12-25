@@ -8,7 +8,7 @@ import { SIEVE_DIGITS, combinations, combine, smallSieve, type SmallSieve } from
 import { Board, Caption, Factors, Key, Reading, Readings, Stage, TextField, clamp, count, plural, useLoop, useStill } from '../shared/Kit';
 import { INK, alpha } from '../shared/palette';
 
-const PRESETS = [{ value: '1649', label: '1649' }, { value: '87463', label: '87,463' }, { value: '16843009', label: '16,843,009' }, { value: '100160063', label: '100,160,063' }];
+const PRESETS = [{ value: '1649', label: '1649' }, { value: '87463', label: '87,463' }, { value: '16843009', label: '16,843,009' }, { value: '100192063', label: '100,192,063' }];
 const START = smallSieve(87463) as SmallSieve;
 const read = (text: string): SmallSieve | { error: string } => {
   const r = parseBig(text, SIEVE_DIGITS);
@@ -91,14 +91,14 @@ export function SquaresFromPieces() {
           }}
         />
         <Key items={[[INK.other, last ? `outlined: divisible by ${last.p}, at even spacing` : 'outlined: divisible by the latest prime'], [alpha(INK.third, 0.8), 'divided in part'], [INK.prime, 'broken up completely']]} />
-        <p className="font-mono text-sm [overflow-wrap:anywhere]">{count(first + at)}<sup>2</sup> − {count(n)} = {count(values[at])} = <Factors of={pieces} /></p>
+        <p className="font-mono text-sm [overflow-wrap:anywhere]">{count(first + at)}<sup>2</sup> − {count(n)} = {count(values[at])}{(pieces.length > 1 || pieces.some((f) => f.e > 1)) && <> = <Factors of={pieces} /></>}</p>
         <Caption>The values that broke up, with their exponents. Choose rows by touching them. Make every total even.</Caption>
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-center font-mono text-xs tabular-nums">
             <thead>
               <tr style={{ color: INK.dim }}>
                 <th scope="col" className="px-1 py-1 text-left font-normal">x</th>
-                {base.map((b, k) => <th key={b.p} scope="col" className="px-0.5 font-normal" style={{ color: k < struck ? INK.text : INK.faint }}>{b.p}</th>)}
+                {base.map((b, k) => <th key={b.p} scope="col" className="px-0.5 font-normal" style={{ color: k < struck ? INK.text : INK.dim }}>{b.p}</th>)}
               </tr>
             </thead>
             <tbody>

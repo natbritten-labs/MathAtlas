@@ -8,7 +8,7 @@ import { sieveOfEratosthenes } from './primes';
 
 const PRIMES = sieveOfEratosthenes(300);
 
-export interface Relation { x: number; value: number; /** Exponent of each prime of the base. */ powers: number[] }
+interface Relation { x: number; value: number; /** Exponent of each prime of the base. */ powers: number[] }
 export interface SmallSieve {
   n: number;
   /** The first x, the least whole number whose square is above n. */

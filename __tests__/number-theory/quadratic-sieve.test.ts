@@ -5,7 +5,7 @@ import { primeFactorization, sieveOfEratosthenes } from '@/lib/number-theory/pri
 const made = (n: number) => { const s = smallSieve(n); if ('error' in s) throw new Error(`${n}: ${s.error}`); return s as SmallSieve; };
 
 describe('the small quadratic sieve', () => {
-  it.each([1649, 87463, 603089, 16843009, 100160063])('finds every value of x² − %i that breaks up, and no others', (n) => {
+  it.each([1649, 87463, 603089, 16843009, 100160063, 100192063])('finds every value of x² − %i that breaks up, and no others', (n) => {
     const s = made(n);
     const base = s.base.map((b) => b.p);
     const smooth = s.values.flatMap((v, i) => (primeFactorization(v).factors.every((f) => base.includes(f.prime)) ? [s.first + i] : []));
@@ -28,7 +28,7 @@ describe('the small quadratic sieve', () => {
   });
 
   it('offers only choices that make a square, each telling the truth about the factor', () => {
-    for (const n of [1649, 87463, 603089, 16843009, 100160063]) {
+    for (const n of [1649, 87463, 603089, 16843009, 100160063, 100192063]) {
       const s = made(n);
       const ways = combinations(s);
       expect(ways.length).toBeGreaterThanOrEqual(s.relations.length - s.base.length);
