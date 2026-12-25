@@ -100,7 +100,7 @@ export interface SmallCase {
 }
 export const SMALL_CASES: readonly SmallCase[] = [
   { dims: '2 × 2 × 2', schoolbook: 8, best: 7, bestOver: 'every ring', bestWho: 'Strassen 1969', lower: 7, lowerWho: 'Winograd 1971; Hopcroft and Kerr 1971', source: 'https://doi.org/10.1016/0024-3795(71)90009-7' },
-  { dims: '3 × 3 × 3', schoolbook: 27, best: 23, bestOver: 'every ring', bestWho: 'Laderman 1976', lower: 19, lowerWho: 'Bläser 2003, for every field', source: 'https://doi.org/10.1016/S0885-064X(02)00007-9', note: 'Modulo 2, 2026 preprints with Lean proofs claim that 23 is the fewest (arXiv:2610.11823, arXiv:2612.19539).' },
+  { dims: '3 × 3 × 3', schoolbook: 27, best: 23, bestOver: 'every ring', bestWho: 'Laderman 1976', lower: 19, lowerWho: 'Bläser 2003, for every field', source: 'https://doi.org/10.1016/S0885-064X(02)00007-9', note: 'Modulo 2, Rudich and Rousseau proved 22 with a Lean proof (arXiv:2610.01639, October 2026), and later preprints with Lean proofs claim 23 (arXiv:2610.11823, arXiv:2612.19539). Bounds modulo 2 also hold for schemes with whole-number coefficients. None refereed by December 2026.' },
   { dims: '4 × 4 × 4', schoolbook: 64, best: 47, bestOver: 'arithmetic modulo 2', bestWho: 'AlphaTensor 2022', lower: 28, lowerWho: 'Bläser’s 5n²/2 − 3n, for every size (1999)', source: 'https://doi.org/10.1038/s41586-022-05172-4', note: 'With complex numbers, 48 (AlphaEvolve, 2025); with fractions, 48 too (Dumas, Pernet and Sedoglavic, 2025).' },
   { dims: '5 × 5 × 5', schoolbook: 125, best: 93, bestOver: 'every ring', bestWho: 'Moosbauer and Poole 2025', lower: 48, lowerWho: 'Bläser’s 5n²/2 − 3n, for every size (1999)', source: 'https://arxiv.org/abs/2502.04514' },
 ];

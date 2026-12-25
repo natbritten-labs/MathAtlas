@@ -50,8 +50,9 @@ export default function NotSixPage() {
         minHeight={560}
       >
         <Prose>
-          Lower bounds are hard because they are statements about every possible scheme. For 3 × 3 matrices, Markus Bläser’s 19 from 2003 is still the best over general fields, against Laderman’s 23. Arithmetic modulo 2 is easier to search
-          exhaustively, which is where the 2026 claims that 23 is the fewest come from.
+          Lower bounds are hard because they are statements about every possible scheme. For 3 × 3 matrices, Markus Bläser’s 19 from 2003 is still the best refereed bound over general fields, against Laderman’s 23. Arithmetic modulo 2 is easier to search
+          exhaustively, and in 2026 preprints with Lean proofs pushed the bound there to 22 and then claimed 23. A scheme with whole-number coefficients also works modulo 2, so those bounds cover such schemes too, though not ones that use
+          fractions.
         </Prose>
         <Drawer title="Lower bounds in general">
           <p>

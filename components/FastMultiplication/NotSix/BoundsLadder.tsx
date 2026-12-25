@@ -13,7 +13,7 @@ export function BoundsLadder() {
   return (
     <DemoFrame>
       <Board>
-        <Caption>Products needed for n × n matrices, as a share of the ordinary n<sup>3</sup>. Between the rose mark (the best proved lower bound) and the green one (the fewest known) nobody yet knows the answer.</Caption>
+        <Caption>Products needed for n × n matrices, as a share of the ordinary n<sup>3</sup>. Between the rose mark (the best refereed lower bound for every field) and the green one (the fewest known) nobody yet knows the answer.</Caption>
         <PixelSvg height={240} label="Gaps between lower bounds and best known schemes for 2 × 2 to 5 × 5">
           {(w, h) => {
             const b = { left: 20, right: w - 20, top: 20, bottom: h - 30 };
@@ -36,7 +36,7 @@ export function BoundsLadder() {
             });
           }}
         </PixelSvg>
-        <Key items={[[INK.c, 'fewest products known'], [INK.wrong, 'proved lower bound'], [INK.product, 'the open gap']]} />
+        <Key items={[[INK.c, 'fewest products known'], [INK.wrong, 'refereed lower bound'], [INK.product, 'the open gap']]} />
       </Board>
       <DemoControls>
         <OptionGroup aria-label="Size" value={picked} onValueChange={setPicked} options={SMALL_CASES.map((s, i) => ({ value: i, label: s.dims }))} />

@@ -55,7 +55,7 @@ export function StatusBoard() {
           <section className="space-y-1 rounded p-2" style={{ background: INK.panel }}>
             <h4 className="font-semibold" style={{ color: INK.b }}>ω ≥ 9/4: the floor</h4>
             <p>OpenAI, {FLOOR.date}, over every field. <a className={LINK} href={FLOOR.source} target="_blank" rel="noreferrer">Paper</a></p>
-            <p>Lean proof: yes.</p>
+            <p>Lean proof: of the exponent, for programs without division (and that allowing division changes nothing); the explicit count of n<sup>9/4</sup>/2 gates is not formalized.</p>
             <p>
               Outside check: one, by Carlos Toledo on {FLOOR.checkDate}, which certified the Lean proof against its formal statement. <a className={LINK} href={TOLEDO_CHECK} target="_blank" rel="noreferrer">Report</a>
             </p>

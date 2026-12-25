@@ -55,7 +55,8 @@ export default function MachinesPage() {
             Pernet and Sedoglavic one with fractions the same year. For 5 × 5, Moosbauer and Poole reached 93 in 2025.
           </p>
           <p>
-            Lower bounds lag far behind: no 3 × 3 scheme can use fewer than 19 products (Bläser, 2003), and in 2026 preprints with Lean proofs claimed that modulo 2, 23 is the fewest possible. These had not been refereed by December 2026.
+            Lower bounds lag behind: over every field no 3 × 3 scheme can use fewer than 19 products (Bläser, 2003). Modulo 2, a run of 2026 preprints raised the bound to 20, 21 and 22 (Rudich and Rousseau, with a Lean proof), and later
+            preprints with Lean proofs claimed 23, which would settle the count for schemes with whole-number coefficients. None had been refereed by December 2026.
           </p>
         </Drawer>
       </Part>

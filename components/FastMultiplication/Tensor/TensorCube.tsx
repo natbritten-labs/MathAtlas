@@ -114,7 +114,7 @@ export function TensorCube() {
               ? 'The ordinary method uses one block per one: each block is a single cell, so it needs as many blocks as there are ones.'
               : `So far ${extra} cell${extra === 1 ? ' holds' : 's hold'} a leftover. The blocks are bigger than single cells, so each covers several ones at once, and the leftovers it brings must be cancelled by others.`}
         </DemoCallout>
-        <DemoNote>The smallest number of blocks that sum to a tensor is its rank. The rank of the 2 × 2 tensor is 7; for 3 × 3 it is somewhere from 19 to 23.</DemoNote>
+        <DemoNote>The smallest number of blocks that sum to a tensor is its rank. The rank of the 2 × 2 tensor is 7; for 3 × 3, over the real or complex numbers, it is somewhere from 19 to 23.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

@@ -4,4 +4,4 @@ Work modulo two again. Then there are only two hundred and twenty-five possible 
 
 The second demo shows a trick that does use fewer products, discovered by Shmuel Winograd in 1968. If the entries can be swapped inside a product, as numbers can, a row times a column needs only half the products, because part of the work depends only on the row, in blue, and part only on the column, in amber. But switch the entries to two by two blocks, and the answer comes out wrong, because matrices cannot be swapped. A trick that cannot be used on blocks saves a constant factor and nothing more.
 
-The last demo shows how little is known beyond two by two. For three by three matrices, the fewest products anyone has found is twenty-three, in green, by Julian Laderman in 1976. The best proved lower bound, in rose, is nineteen. Nobody knows which number in between is the truth.
+The last demo shows how little is known beyond two by two. For three by three matrices, the fewest products anyone has found is twenty-three, in green, by Julian Laderman in 1976. The best refereed lower bound for every kind of number, in rose, is nineteen. Nobody knows which number in between is the truth.

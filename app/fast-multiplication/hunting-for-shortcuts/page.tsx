@@ -51,8 +51,8 @@ export default function HuntingPage() {
         minHeight={760}
       >
         <Prose>
-          For 3 × 3 matrices the best known count is still Laderman’s 23 from 1976, and the best lower bound for ordinary arithmetic is 19. In 2026 several preprints, each with a Lean proof, claimed that modulo 2 no scheme with 22 products
-          exists; none had been refereed by December 2026.
+          For 3 × 3 matrices the best known count is still Laderman’s 23 from 1976, and the best refereed lower bound over general fields is 19. In 2026 several preprints, each with a Lean proof, claimed that modulo 2 no scheme with 22
+          products exists, which would also rule out 22 for schemes with whole-number coefficients; none had been refereed by December 2026.
         </Prose>
         <Drawer title="Why modulo 2 first">
           <p>
