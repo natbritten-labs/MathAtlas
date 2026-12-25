@@ -2,7 +2,7 @@
  * The moves of the proof assistant. A proof in progress is a tree with holes; each move fills one hole with a rule and,
  * usually, new holes. Nothing here is trusted: a finished tree goes to the kernel, which knows nothing about moves.
  */
-import { type Formula, type Term, BOT, allNames, and, freeVars, freshName, imp, isBinary, isQuantified, isUnary, not, same, sameTerm, show, showTerm, subst, v } from './formula';
+import { type Formula, type Parsed, type Term, BOT, allNames, and, freeVars, freshName, imp, isBinary, isQuantified, isUnary, not, parse, same, sameTerm, show, showTerm, subst, v } from './formula';
 import { type Context, type Proof, conclude, parts } from './kernel';
 import { mapParts } from './prover';
 
@@ -160,6 +160,10 @@ export function towards(tree: Proof, { ctx, goal }: Hole, h: string): Move[] {
   const { hole } = maker(tree, ctx);
   if (same(f, goal)) return [{ label: 'This is the goal', proof: hyp(h) }];
   if (f.k === 'bot') return [{ label: 'From a contradiction, anything follows', proof: { r: 'botE', p: hyp(h), f: goal } }];
+  // Half of an “and”, however deep inside.
+  const half = (g: Formula, p: Proof): Proof | null => (same(g, goal) ? p : g.k === 'and' ? (half(g.a, { r: 'andE1', p }) ?? half(g.b, { r: 'andE2', p })) : null);
+  const part = half(f, hyp(h));
+  if (part) return [{ label: 'The goal is a part of this', proof: part }];
   const { vars, body } = opened(f, namesOf(ctx, goal));
   const open = new Set(vars);
   const attempt = (pattern: Formula, target: Formula): Fit | null => {
@@ -183,6 +187,15 @@ export function towards(tree: Proof, { ctx, goal }: Hole, h: string): Move[] {
     out.push({ label: `Prove ${show(f.a)}, which contradicts this`, proof: goal.k === 'bot' ? clash : { r: 'botE', p: clash, f: goal } });
   }
   return out;
+}
+
+/** What dropping a fact on the goal does: finish or reduce the goal if it can, and otherwise open the fact up. */
+export function dropped(tree: Proof, at: Hole, h: string): Move | null {
+  const [direct] = towards(tree, at, h);
+  if (direct) return direct;
+  const f = at.ctx.find(([n]) => n === h)?.[1];
+  if (!f || !['and', 'or', 'ex', 'iff'].includes(f.k)) return null;
+  return factMoves(tree, at, h).find((m): m is Move => !asks(m) && !m.label.startsWith('With ')) ?? null;
 }
 
 /** What two facts give together: what dropping one fact on another does. */
@@ -269,6 +282,58 @@ export function firstStep(p: Proof, tree: Proof, ctx: Context): { step: Proof; r
     }
   })();
   return { step, rest };
+}
+/** Something sensible to try next, by the look of the goal and the facts alone. It knows nothing of whether it will help. */
+export type Nudge =
+  | { do: 'fact to goal'; h: string }
+  | { do: 'fact to fact'; h: string; onto: string }
+  | { do: 'open fact'; h: string }
+  | { do: 'rule'; label: string }
+  /** Nothing stands out. */
+  | { do: 'ask' };
+export function nudge(tree: Proof, at: Hole, classical: boolean): Nudge {
+  const { ctx, goal } = at;
+  const ends = (h: string) => towards(tree, at, h).some((m) => holes(m.proof, ctx, goal).length === 0);
+  const done = ctx.find(([h]) => ends(h));
+  if (done) return { do: 'fact to goal', h: done[0] };
+  const news = (m: Move) => m.proof.r === 'have' && !ctx.some(([, f]) => m.proof.r === 'have' && same(f, m.proof.f));
+  for (const [h] of ctx) for (const [k] of ctx) if (together(tree, at, k, h).some((m) => !m.label.startsWith('Join') && news(m))) return { do: 'fact to fact', h, onto: k };
+  const has = (f: Formula) => ctx.some(([, g]) => same(f, g));
+  // Opened already: a part is known, or, for “there is”, some case of it.
+  const shut = ctx.find(([, f]) => (f.k === 'and' ? !has(f.a) || !has(f.b) : f.k === 'or' ? !has(f.a) && !has(f.b) : f.k === 'ex' ? !ctx.some(([, g]) => fit(subst(f.a, f.v, v('?')), g, new Set(['?']), new Map())) : false));
+  if (shut) return { do: 'open fact', h: shut[0] };
+  const rule = (start: string): Nudge | null => {
+    const m = goalMoves(tree, at, classical).find((x) => x.label.startsWith(start));
+    return m ? { do: 'rule', label: m.label } : null;
+  };
+  if (goal.k === 'top') return rule('⊤')!;
+  if (goal.k === 'and' || goal.k === 'iff') return rule('Prove both')!;
+  if (goal.k === 'imp' || goal.k === 'not') return rule('Suppose')!;
+  if (goal.k === 'all') return rule('Take any')!;
+  if (goal.k === 'or' && (has(goal.a) || has(goal.b))) return rule(has(goal.a) ? 'Prove the first' : 'Prove the second')!;
+  // A denial only helps against a contradiction; anywhere else it leads round in circles.
+  const helps = ctx.find(([h, f]) => (f.k !== 'not' || goal.k === 'bot') && towards(tree, at, h).length > 0);
+  if (helps) return { do: 'fact to goal', h: helps[0] };
+  if (goal.k === 'ex') return rule('Name an example')!;
+  return (classical && !has(not(goal)) ? rule('Suppose it is false') : null) ?? (goal.k === 'or' ? rule('Prove the first') : null) ?? { do: 'ask' };
+}
+
+/** A typed name that is a variable in use here, such as the a of “take any a”, means that variable. */
+export function tied(f: Formula, { ctx, goal }: Hole): Formula {
+  const live = new Set([goal, ...ctx.map(([, g]) => g)].flatMap((g) => [...freeVars(g)]));
+  const term = (t: Term, bound: readonly string[]): Term => (t.t === 'var' ? t : t.args.length ? { ...t, args: t.args.map((a) => term(a, bound)) } : live.has(t.name) && !bound.includes(t.name) ? v(t.name) : t);
+  const go = (g: Formula, bound: readonly string[]): Formula => {
+    if (g.k === 'atom') return { ...g, args: g.args.map((a) => term(a, bound)) };
+    if (isQuantified(g)) return { ...g, a: go(g.a, [...bound, g.v]) };
+    if (isBinary(g)) return { ...g, a: go(g.a, bound), b: go(g.b, bound) };
+    return isUnary(g) ? { ...g, a: go(g.a, bound) } : g;
+  };
+  return go(f, []);
+}
+/** Read a claim. Without quantifiers or brackets after a name, every letter may stand for a whole claim, r to z included. */
+export function readClaim(text: string): Parsed {
+  const plain = parse(text, 'propositional');
+  return plain.ok ? plain : parse(text, 'first-order');
 }
 /** Facts typed on one line, separated by commas outside brackets. */
 export function splitFacts(text: string): string[] {

@@ -1,35 +1,60 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/components/shared/DemoControls';
+import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
 import { TextField } from '@/components/Goldbach/shared/Plot';
 import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
-import { START, asks, factMoves, fill, firstStep, goalMoves, holes, splitFacts, together, towards, type AnyMove, type Ask, type Hole } from '@/lib/logic/assistant';
+import { START, asks, dropped, factMoves, fill, firstStep, goalMoves, holes, nudge, readClaim, splitFacts, tied, together, type AnyMove, type Ask, type Hole, type Nudge } from '@/lib/logic/assistant';
 import { letters, parse, show, walk, type Formula, type Term } from '@/lib/logic/formula';
-import { checkLines, lines, proves, usesClassical, type Context, type Proof } from '@/lib/logic/kernel';
+import { lines, proves, usesClassical, type Context, type Proof } from '@/lib/logic/kernel';
+import { checkLines } from '@/lib/logic/line-checker';
 import { rowOf, value } from '@/lib/logic/truth';
 import { useJob } from '../shared/useJob';
 import { Fitch } from '../shared/Fitch';
 import { Board, Caption, FormulaText, INK, Presets, plural } from '../shared/kit';
 import { ProofMap } from './ProofMap';
 
-const THEOREMS: Record<string, { facts: string; goal: string }> = {
-  'swap an “and”': { facts: 'p ∧ q', goal: 'q ∧ p' },
-  'rule one out': { facts: 'p ∨ q, ¬p', goal: 'q' },
-  'turn an arrow around': { facts: 'p → q', goal: '¬q → ¬p' },
+interface Theorem {
+  facts: string;
+  goal: string;
+  /** What the letters say, for a first proof that is about something. */
+  means?: Record<string, string>;
+}
+const THEOREMS: Record<string, Theorem> = {
+  'the late bus': { facts: 'p, p → q, q → r', goal: 'r', means: { p: 'it rains', q: 'the roads are full', r: 'the bus is late' } },
+  'tea and cake': { facts: 'p ∧ q', goal: 'q ∧ p', means: { p: 'there is tea', q: 'there is cake' } },
+  'lost keys': { facts: 'p ∨ q, ¬p', goal: 'q', means: { p: 'the keys are in the coat', q: 'the keys are in the car' } },
+  'turn an arrow around': { facts: 'p → q', goal: '¬q → ¬p', means: { p: 'it rains', q: 'the roads are full' } },
   'De Morgan': { facts: '', goal: '¬(p ∨ q) ↔ ¬p ∧ ¬q' },
   'one for all, so each has one': { facts: '∃y∀x R(x, y)', goal: '∀x∃y R(x, y)' },
   'from all and some': { facts: '∀x (P(x) → Q(x)), ∃x P(x)', goal: '∃x Q(x)' },
   'the barber': { facts: '', goal: '¬∃x∀y (S(x, y) ↔ ¬S(y, y))' },
   'p or not p': { facts: '', goal: 'p ∨ ¬p' },
 };
+const FIRST = 'the late bus';
+/** A formula in plain words, when every letter in it has a meaning. */
+function inWords(f: Formula, means: Record<string, string>): string | null {
+  const two = (a: Formula, b: Formula, join: (x: string, y: string) => string) => {
+    const [x, y] = [inWords(a, means), inWords(b, means)];
+    return x && y && join(x, y);
+  };
+  switch (f.k) {
+    case 'atom': return means[f.p] ?? null;
+    case 'and': return two(f.a, f.b, (x, y) => `${x} and ${y}`);
+    case 'or': return two(f.a, f.b, (x, y) => `${x} or ${y}`);
+    case 'imp': return two(f.a, f.b, (x, y) => `if ${x}, then ${y}`);
+    case 'not': return f.a.k === 'atom' && means[f.a.p] ? `it is not so that ${means[f.a.p]}` : null;
+    case 'bot': return 'a contradiction';
+    default: return null;
+  }
+}
 interface Task {
   ctx: Context;
   goal: Formula;
 }
 function readTask(facts: string, goal: string): { task?: Task; factError: string | null; goalError: string | null } {
-  const fs = splitFacts(facts).map((s) => parse(s, 'first-order'));
-  const g = parse(goal, 'first-order');
+  const fs = splitFacts(facts).map(readClaim);
+  const g = readClaim(goal);
   const bad = fs.find((f) => !f.ok);
   const factError = fs.length > 6 ? 'at most six facts fit here' : bad && !bad.ok ? bad.error : null;
   const goalError = g.ok ? null : g.error;
@@ -60,8 +85,8 @@ interface Snapshot {
 type Chosen = { on: 'goal' } | { on: 'fact'; h: string } | null;
 
 export function ProofTreeBuilderDemo() {
-  const [facts, setFacts] = useState(THEOREMS['from all and some'].facts);
-  const [goalText, setGoalText] = useState(THEOREMS['from all and some'].goal);
+  const [facts, setFacts] = useState(THEOREMS[FIRST].facts);
+  const [goalText, setGoalText] = useState(THEOREMS[FIRST].goal);
   const read = readTask(facts, goalText);
   const [task, setTask] = useState<Task>(read.task!);
   const [classical, setClassical] = useState(true);
@@ -71,7 +96,9 @@ export function ProofTreeBuilderDemo() {
   const [pick, setPick] = useState<Chosen>({ on: 'goal' });
   const [ask, setAsk] = useState<Ask | null>(null);
   const [typed, setTyped] = useState('');
-  const [drag, setDrag] = useState<{ h: string; dx: number; dy: number; over: string | null } | null>(null);
+  /** What is being dragged: a fact by its name, or a rule by its place in the list. */
+  const [drag, setDrag] = useState<{ what: string | number; dx: number; dy: number; over: string | null } | null>(null);
+  const [helped, setHelped] = useState(true);
   const [talk, setTalk] = useState<React.ReactNode>(null);
   const prover = useJob('prove');
   const [waiting, setWaiting] = useState<{ key: string; hole: Hole; whole: boolean } | null>(null);
@@ -83,7 +110,7 @@ export function ProofTreeBuilderDemo() {
   const done = !open.length;
   const verdict = useMemo(() => (done ? proves(tree, task.ctx, task.goal, classical) : null), [done, tree, task, classical]);
   const written = useMemo(() => (verdict?.ok ? lines(tree, task.ctx, classical) : null), [verdict, tree, task, classical]);
-  const fault = useMemo(() => (written ? checkLines(written, classical) : null), [written, classical]);
+  const fault = useMemo(() => (written ? checkLines(written, { facts: task.ctx.map(([, f]) => f), goal: task.goal, classical }) : null), [written, task, classical]);
 
   const clear = (t: Task) => {
     setTask(t);
@@ -124,39 +151,48 @@ export function ProofTreeBuilderDemo() {
     setAsk(null);
   };
 
-  const drop = (h: string, on: string | null) => {
-    if (!at || !on || on === h) return;
-    const moves = on === 'goal' ? towards(tree, at, h) : together(tree, at, on, h);
-    if (moves.length) apply(moves[0].proof, moves[0].label);
-    else {
-      choose({ on: 'fact', h });
-      setTalk(<>Dropping {h} there does not lead anywhere by itself. These are the things it can do.</>);
-    }
+  const menu: AnyMove[] = !at ? [] : pick?.on === 'fact' && at.ctx.some(([h]) => h === pick.h) ? factMoves(tree, at, pick.h) : goalMoves(tree, at, classical);
+  const about = pick?.on === 'fact' && at?.ctx.some(([h]) => h === pick.h) ? pick.h : 'goal';
+  /** What letting go here would do. */
+  const landing = (what: string | number, on: string | null): AnyMove | null => {
+    if (!at || !on) return null;
+    if (typeof what === 'number') return on === about ? (menu[what] ?? null) : null;
+    return on === what ? null : on === 'goal' ? dropped(tree, at, what) : (together(tree, at, on, what)[0] ?? null);
   };
-  const target = (h: string) => {
+  const drop = (what: string | number, on: string | null) => {
+    if (!on || on === what) return;
+    const m = landing(what, on);
+    if (m) return take(m);
+    if (typeof what === 'number') return setTalk(<>This rule belongs to {about === 'goal' ? 'the goal' : about}. Drop it there, or just press it.</>);
+    choose({ on: 'fact', h: what });
+    setTalk(<>{what} does not lead to that goal by itself. Here is what it can do.</>);
+  };
+  const target = (what: string | number) => {
     const under = document.elementsFromPoint?.(last.current.x, last.current.y) ?? [];
-    return under.map((e) => e.closest<HTMLElement>('[data-drop]')?.dataset.drop).find((d) => d && d !== h) ?? null;
+    return under.map((e) => e.closest<HTMLElement>('[data-drop]')?.dataset.drop).find((d) => d && d !== what) ?? null;
   };
-  const dragging = useSinglePointerDrag<{ h: string; x: number; y: number; moved: boolean }, HTMLDivElement>({
-    onStart: (e) => ({ h: e.currentTarget.dataset.drop!, x: e.clientX, y: e.clientY, moved: false }),
+  const dragging = useSinglePointerDrag<{ what: string | number; x: number; y: number; moved: boolean }, HTMLElement>({
+    onStart: (e) => ({ what: e.currentTarget.dataset.rule !== undefined ? Number(e.currentTarget.dataset.rule) : e.currentTarget.dataset.drop!, x: e.clientX, y: e.clientY, moved: false }),
     onMove: (e, s) => {
       const [dx, dy] = [e.clientX - s.x, e.clientY - s.y];
       if (Math.hypot(dx, dy) > 6) s.moved = true;
       last.current = { x: e.clientX, y: e.clientY };
-      if (s.moved) setDrag({ h: s.h, dx, dy, over: target(s.h) });
+      if (s.moved) setDrag({ what: s.what, dx, dy, over: target(s.what) });
     },
     onEnd: (s) => {
       setDrag(null);
-      if (s.moved) drop(s.h, target(s.h));
-      else choose({ on: 'fact', h: s.h });
+      if (s.moved) drop(s.what, target(s.what));
+      else if (typeof s.what === 'number') take(menu[s.what]);
+      else choose({ on: 'fact', h: s.what });
     },
     onCancel: () => setDrag(null),
   });
+  const preview: AnyMove | null = drag ? landing(drag.what, drag.over) : null;
 
   const call = (whole: boolean) => {
     if (!at) return;
     const known = plan.get(at.id);
-    if (known) {
+    if (known && (classical || !usesClassical(known))) {
       const r = firstStep(known, tree, at.ctx);
       return apply(whole ? known : r.step, whole ? 'The prover finished this goal' : 'A step from the prover', whole ? undefined : r.rest);
     }
@@ -180,17 +216,29 @@ export function ProofTreeBuilderDemo() {
     const plain = !quantified([h.goal, ...h.ctx.map(([, f]) => f)]);
     const row = plain ? rowAgainst(h) : null;
     if (row) setTalk(<>There is no proof, because the goal does not follow. Take {Object.entries(row).map(([x, v]) => `${x} ${v ? 'true' : 'false'}`).join(', ') || 'any case'}: the facts hold there, and the goal fails.{past.length > 1 ? ' An earlier step may have led into this dead end. Take it back.' : ''}</>);
-    else if (r?.status === 'unprovable') setTalk(<>There is no proof without the rule of contradiction. The prover tried every way. The goal does follow in classical logic, so switch that rule on, or prove something weaker.</>);
+    else if (r?.status === 'unprovable' && classical) setTalk(<>There is no proof. The prover tried every way.</>);
+    else if (r?.status === 'unprovable') setTalk(<>There is no proof without the rule of contradiction. The prover tried every way.{letters(h.goal, ...h.ctx.map(([, f]) => f)).length <= 12 ? ' The goal does follow in classical logic, so switch that rule on, or prove something weaker.' : ''}</>);
     else setTalk(<>The prover gave up after looking at {r ? r.looked.toLocaleString('en-US') : 'some'} goals. That says nothing about whether a proof exists.</>);
     // Runs once for each answer. Anything the reader does meanwhile clears `waiting`.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [answer, waiting]);
 
-  const parsed = ask ? (ask.needs === 'term' ? parse(`P(${typed})`, 'first-order') : parse(typed, 'first-order')) : null;
-  const term: Term | undefined = parsed?.ok && ask?.needs === 'term' && parsed.formula.k === 'atom' && parsed.formula.args.length === 1 ? parsed.formula.args[0] : undefined;
-  const claim = parsed?.ok && ask?.needs === 'claim' ? parsed.formula : undefined;
-  const menu: AnyMove[] = !at ? [] : pick?.on === 'fact' && at.ctx.some(([h]) => h === pick.h) ? factMoves(tree, at, pick.h) : goalMoves(tree, at, classical);
-  const about = pick?.on === 'fact' && at?.ctx.some(([h]) => h === pick.h) ? pick.h : 'goal';
+  const parsed = ask ? (ask.needs === 'term' ? parse(`P(${typed})`, 'first-order') : readClaim(typed)) : null;
+  const said = parsed?.ok && at ? tied(parsed.formula, at) : undefined;
+  const term: Term | undefined = ask?.needs === 'term' && said?.k === 'atom' && said.args.length === 1 ? said.args[0] : undefined;
+  const claim = ask?.needs === 'claim' ? said : undefined;
+  const means = Object.values(THEOREMS).find((t) => t.facts === facts && t.goal === goalText)?.means;
+  const hint: Nudge | null = helped && at && !waiting && !ask ? nudge(tree, at, classical) : null;
+  /** A rule already used that has since been switched off. */
+  const stray = !classical && usesClassical(tree);
+  const lit = (h: string) => !!hint && (('h' in hint && hint.h === h) || (hint.do === 'fact to fact' && hint.onto === h));
+  const advice = !hint ? null
+    : hint.do === 'ask' ? <>nothing stands out here. Take a step back, or press “Give me one step”.</>
+    : hint.do === 'fact to goal' ? <>Drag {hint.h} onto the goal.</>
+    : hint.do === 'fact to fact' ? <>Drag {hint.h} onto {hint.onto}, and see what they give together.</>
+    : hint.do === 'open fact' ? <>{hint.h} has something inside. Drag it onto the goal to open it.</>
+    : about === 'goal' ? <>Press “{hint.label}”{menu.some((m) => m.label === hint.label && asks(m)) ? '' : ', or drag it onto the goal'}.</>
+    : <>Press the goal, then “{hint.label}”.</>;
 
   return (
     <DemoFrame>
@@ -199,33 +247,46 @@ export function ProofTreeBuilderDemo() {
           <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <div className="space-y-3">
               <div>
-                <Caption>What you know here. Drag a fact onto the goal, or onto another fact. Or press it to see what it can do.</Caption>
-                <div className="mt-2 flex flex-col gap-1.5">
+                <Caption>What you know. Drag a fact onto the goal, or onto another fact. Or press it to see what it can do.</Caption>
+                <div className="mt-2 flex flex-col items-start gap-2">
                   {at.ctx.map(([h, f]) => {
-                    const mine = drag?.h === h;
+                    const mine = drag?.what === h;
+                    const words = means && inWords(f, means);
                     return (
-                      <div key={h} data-drop={h} role="button" tabIndex={0} aria-pressed={about === h} aria-label={`Fact ${h}: ${show(f)}`} {...dragging} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose({ on: 'fact', h }); } }}
-                        className="flex min-h-11 cursor-grab select-none items-center gap-2 rounded-lg px-3 py-2 focus-visible:outline-2 focus-visible:outline-yellow-300"
-                        style={{ touchAction: 'pinch-zoom', background: mine ? '#1e3a5f' : '#16243b', border: `2px solid ${drag?.over === h ? INK.picked : about === h ? INK.blue : 'transparent'}`, transform: mine ? `translate(${drag.dx}px, ${drag.dy}px)` : undefined, position: 'relative', zIndex: mine ? 20 : undefined, boxShadow: mine ? '0 10px 30px rgba(0,0,0,0.6)' : undefined }}>
+                      <div key={h} data-drop={h} role="button" tabIndex={0} aria-pressed={about === h} aria-label={`Fact ${h}: ${show(f)}${lit(h) ? ', suggested' : ''}`} {...dragging} onClick={(e) => e.detail === 0 && choose({ on: 'fact', h })} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose({ on: 'fact', h }); } }}
+                        className="flex min-h-11 min-w-32 max-w-full cursor-grab select-none items-center gap-2 rounded-lg px-3 py-2 focus-visible:outline-2 focus-visible:outline-yellow-300 active:cursor-grabbing"
+                        style={{ touchAction: 'pinch-zoom', background: mine ? '#1e3a5f' : '#16243b', border: `2px ${lit(h) && !drag ? 'dashed' : 'solid'} ${drag?.over === h || (lit(h) && !drag) ? INK.picked : about === h ? INK.blue : 'rgba(148,163,184,0.35)'}`, transform: mine ? `translate(${drag.dx}px, ${drag.dy}px)` : undefined, position: 'relative', zIndex: mine ? 20 : undefined, boxShadow: mine ? '0 10px 30px rgba(0,0,0,0.6)' : undefined }}>
+                        <span aria-hidden="true" style={{ color: INK.slate }}>⠿</span>
                         <span className="font-mono text-[11px]" style={{ color: INK.dim }}>{h}</span>
-                        <FormulaText f={f} className="text-base" />
+                        <span className="min-w-0"><FormulaText f={f} className="text-base" />{words && <span className="block text-xs" style={{ color: INK.dim }}>{words}</span>}</span>
                       </div>
                     );
                   })}
                   {!at.ctx.length && <p className="rounded-lg px-3 py-2 text-sm" style={{ border: `1px dashed ${INK.faint}`, color: INK.dim }}>Nothing yet. Start from the goal.</p>}
                 </div>
               </div>
-              <div data-drop="goal" role="button" tabIndex={0} aria-pressed={about === 'goal'} aria-label={`Goal: ${show(at.goal)}`} onClick={() => choose({ on: 'goal' })} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose({ on: 'goal' }); } }} className="cursor-pointer rounded-lg p-3 focus-visible:outline-2 focus-visible:outline-yellow-300" style={{ background: 'rgba(253,224,71,0.08)', border: `2px solid ${drag?.over === 'goal' || about === 'goal' ? INK.picked : 'rgba(253,224,71,0.35)'}` }}>
+              <div data-drop="goal" role="button" tabIndex={0} aria-pressed={about === 'goal'} aria-label={`Goal: ${show(at.goal)}`} onClick={() => choose({ on: 'goal' })} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose({ on: 'goal' }); } }} className="cursor-pointer rounded-lg p-3 focus-visible:outline-2 focus-visible:outline-yellow-300" style={{ background: drag?.over === 'goal' ? 'rgba(253,224,71,0.22)' : 'rgba(253,224,71,0.08)', border: `2px solid ${drag?.over === 'goal' || about === 'goal' ? INK.picked : 'rgba(253,224,71,0.35)'}` }}>
                 <Caption>To prove{open.length > 1 ? `, gap ${open.indexOf(at) + 1} of ${open.length}` : ''}</Caption>
                 <FormulaText f={at.goal} className="text-xl" />
+                {means && inWords(at.goal, means) && <p className="text-xs" style={{ color: INK.dim }}>{inWords(at.goal, means)}</p>}
               </div>
+              <p className="min-h-10 text-sm" aria-live="polite" style={{ color: INK.picked }}>
+                {drag ? (preview ? `Let go: ${preview.label}` : drag.over ? 'Nothing happens there.' : 'Carry it to the goal or to a fact.') : advice && <><strong>Try this:</strong> {advice}</>}
+              </p>
             </div>
             <div className="space-y-3">
-              <Caption>{about === 'goal' ? 'What you can do with the goal' : `What you can do with ${about}`}</Caption>
-              <div className="flex flex-col gap-1.5">
-                {menu.map((m, i) => (
-                  <button key={i} type="button" onClick={() => take(m)} className="min-h-10 rounded-lg border border-white/20 px-3 py-1.5 text-left text-sm hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-yellow-300" style={{ background: ask === m ? 'rgba(253,224,71,0.15)' : undefined }}>{m.label}{asks(m) ? ' …' : ''}</button>
-                ))}
+              <Caption>{about === 'goal' ? 'Rules for the goal. Press one, or drag it onto the goal.' : `What you can do with ${about}. Press a move, or drag it onto ${about}.`}</Caption>
+              <div className="flex flex-col items-start gap-1.5">
+                {menu.map((m, i) => {
+                  const mine = drag?.what === i;
+                  const tip = hint?.do === 'rule' && about === 'goal' && m.label === hint.label && !drag;
+                  return (
+                    <button key={i} type="button" data-rule={i} {...dragging} onClick={(e) => e.detail === 0 && take(m)} className="flex min-h-10 max-w-full items-center gap-2 rounded-lg px-3 py-1.5 text-left text-sm hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-yellow-300" style={{ touchAction: 'pan-y pinch-zoom', border: `1.5px ${tip ? 'dashed' : 'solid'} ${tip ? INK.picked : 'rgba(255,255,255,0.22)'}`, background: mine ? '#3b2a52' : ask === m ? 'rgba(253,224,71,0.15)' : undefined, transform: mine ? `translate(${drag.dx}px, ${drag.dy}px)` : undefined, position: 'relative', zIndex: mine ? 20 : undefined }}>
+                      <span aria-hidden="true" className="-my-1.5 py-1.5 pr-1" style={{ touchAction: 'pinch-zoom', color: INK.slate }}>⠿</span>
+                      <span className="min-w-0">{m.label}{asks(m) ? ' …' : ''}</span>
+                    </button>
+                  );
+                })}
                 {!menu.length && <p className="text-sm" style={{ color: INK.dim }}>Nothing on its own. Try it together with something else.</p>}
               </div>
               {ask && (
@@ -238,7 +299,7 @@ export function ProofTreeBuilderDemo() {
           </div>
         ) : verdict?.ok && written ? (
           <div className="space-y-2">
-            <Caption>Every gap is filled. The kernel accepts the tree. A second program, which knows nothing about the first, has gone through these {written.length} lines.</Caption>
+            <Caption>Every gap is filled. The kernel accepts the tree. A second checker, which shares no rules with the first, has gone through these {plural(written.length, 'line')}.</Caption>
             <Fitch lines={written} fault={fault} />
           </div>
         ) : (
@@ -255,11 +316,12 @@ export function ProofTreeBuilderDemo() {
           <ActionButton disabled={done || !!waiting} onClick={() => call(true)}>Finish this goal for me</ActionButton>
           <ActionButton disabled={past.length < 2} onClick={() => { setPast(past.slice(0, -1)); setTalk(null); setAsk(null); setWaiting(null); }}>Take back</ActionButton>
           <ActionButton disabled={past.length < 2} onClick={() => clear(task)}>Start again</ActionButton>
+          <ToggleButton pressed={helped} onPressedChange={() => setHelped(!helped)}>Suggest what to try</ToggleButton>
         </div>
-        <DemoCallout tone={done && verdict?.ok && !fault ? 'emerald' : talk ? 'rose' : undefined}>
-          {waiting ? <>The prover is looking …</> : talk ?? (done && verdict?.ok ? (
-            fault ? <>The two checkers disagree at line {fault.line + 1}: {fault.why}. That would be a fault in this page.</> : <>Proved, in {plural(past.length - 1, 'move')}. {usesClassical(tree) ? 'It uses the rule of contradiction, so it is a classical proof.' : 'It never uses the rule of contradiction, so it also counts for those who reject that rule.'}</>
-          ) : past.length > 1 ? <>{past[past.length - 1].said}. {plural(open.length, 'gap is', 'gaps are')} left.</> : <>Read the goal and ask what its main sign needs: an arrow asks you to suppose, an “and” to prove two things, a “there is” to give an example.</>)}
+        <DemoCallout tone={done && verdict?.ok && !fault ? 'emerald' : talk || stray ? 'rose' : undefined}>
+          {waiting ? <>The prover is looking …</> : stray ? <>An earlier step used the rule of contradiction, which is now switched off. Take that step back, or switch the rule on again.</> : talk ?? (done && verdict?.ok ? (
+            fault ? <>The two checkers disagree at line {fault.line + 1}: {fault.why}. That would be a fault in this page.</> : <>Proved, in {plural(past.length - 1, 'move')}. The same steps would prove it whatever the letters stand for. {usesClassical(tree) ? 'It uses the rule of contradiction, so it is a classical proof.' : 'It never uses the rule of contradiction, so it also counts for those who reject that rule.'}</>
+          ) : past.length > 1 ? <>{past[past.length - 1].said}. {plural(open.length, 'gap is', 'gaps are')} left.</> : means ? <>The facts are in blue and the goal is in yellow. Get to the goal using nothing but the facts. You cannot break anything: “Take back” undoes every move.</> : <>Read the goal and ask what its main sign needs: an arrow asks you to suppose, an “and” to prove two things, a “there is” to give an example.</>)}
         </DemoCallout>
         <Presets items={Object.keys(THEOREMS).map((k) => [k] as const)} onPick={(k) => retype(THEOREMS[k].facts, THEOREMS[k].goal)} />
         <div className="grid gap-4 sm:grid-cols-2">
@@ -268,7 +330,7 @@ export function ProofTreeBuilderDemo() {
         </div>
         <OptionGroup aria-label="Kind of logic" value={classical ? 'yes' : 'no'} onValueChange={(x) => setClassical(x === 'yes')} options={[{ value: 'yes', label: 'Classical: contradiction allowed' }, { value: 'no', label: 'Constructive: not allowed' }]} />
         {(read.factError || read.goalError) && <DemoNote>The board still shows the last statement that could be read: <span className="font-mono">{task.ctx.map(([, f]) => show(f)).join(', ')} ⊢ {show(task.goal)}</span></DemoNote>}
-        <DemoNote>Moves, hints and the prover only suggest. A proof counts when the kernel, a separate function of under 100 lines, says so. Small letters r to z are variables, and capital letters are predicates such as P(x).</DemoNote>
+        <DemoNote>Suggestions follow the shape of the goal and may lead into a dead end. “Give me one step” asks the prover, which looks for a whole proof first. Neither is trusted: a proof counts when the kernel, one function of about 90 lines, accepts it. In a claim with quantifiers, small letters r to z are variables, and capital letters are predicates such as P(x).</DemoNote>
       </DemoControls>
     </DemoFrame>
   );
