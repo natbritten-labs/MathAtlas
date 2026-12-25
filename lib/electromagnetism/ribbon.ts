@@ -111,8 +111,8 @@ export function fillLoop(l: Loop, run: Run, nx: number, ny: number, w: number, h
   return { sheet: s, inside };
 }
 
-/** Follow the potential `level` from a place just inside the wall until it meets the wall again. */
-export function stream(s: Sheet, loop: Loop, w: number, h: number, start: Vec, away: Vec, level: number, step: number, most = 900): Vec[] {
+/** Follow the potential `level` from a place just inside the wall to where it lands. */
+export function stream(s: Sheet, loop: Loop, w: number, h: number, start: Vec, away: Vec, level: number, end: Vec, step: number, most = 900): Vec[] {
   const V = (x: number, y: number) => sample(s.V, s.nx, s.ny, (x / w) * s.nx, (y / h) * s.ny);
   const e = (0.6 * w) / s.nx;
   let [x, y] = start;
@@ -132,22 +132,32 @@ export function stream(s: Sheet, loop: Loop, w: number, h: number, start: Vec, a
     const off = Math.max(-step, Math.min(step, (level - V(x, y)) / g));
     x += (0.5 * off * gx) / g;
     y += (0.5 * off * gy) / g;
+    if (Math.hypot(end[0] - x, end[1] - y) < 2.5 * step) return [...pts, [x, y], end];
+    if (!contains(loop.corners, x, y)) {
+      // A stream that hugs the wall can graze it on a coarse grid: slide along the inside.
+      const { p, dir: d } = along(loop.corners, nearest(loop.corners, x, y).u);
+      [x, y] = [p[0] - 0.5 * step * d[1], p[1] + 0.5 * step * d[0]];
+    }
     pts.push([x, y]);
-    if (!contains(loop.corners, x, y)) break;
   }
   return pts;
 }
-/** Which part a place belongs to, or −1 when none comes within `reach` of it. */
-export function partAt(l: Loop, x: number, y: number, reach: number): number {
+/**
+ * Where a stream that leaves the battery at this potential must land: energy follows lines of equal
+ * potential, and the potential falls steadily round the outside circuit, so there is one such place.
+ * `to` is the part it lands in, or −1 for the bare wall.
+ */
+export function landing(l: Loop, run: Run, level: number): { p: Vec; to: number } {
   const all = perimeter(l.corners);
-  let best = -1;
-  let least = reach;
-  l.parts.forEach((p, i) => {
-    for (let k = 0; k <= 20; k++) {
-      const q = along(l.corners, p.at + ((k / 20 - 0.5) * p.long) / all).p;
-      const d = Math.hypot(q[0] - x, q[1] - y);
-      if (d < least) [best, least] = [i, d];
-    }
-  });
-  return best;
+  const half = l.parts[0].long / all / 2;
+  let [a, b] = [l.parts[0].at + half, l.parts[0].at + 1 - half];
+  const falls = run.volts(a) > run.volts(b);
+  for (let i = 0; i < 40; i++) {
+    const m = (a + b) / 2;
+    if (run.volts(m) > level === falls) a = m;
+    else b = m;
+  }
+  const u = (a + b) / 2;
+  const to = l.parts.findIndex((p, i) => i > 0 && Math.abs(u - p.at - Math.round(u - p.at)) <= p.long / all / 2 + 1e-9);
+  return { p: along(l.corners, u).p, to };
 }

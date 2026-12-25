@@ -195,7 +195,7 @@ export function StandingWavesDemo() {
           <ActionButton onClick={() => { restart(); setRunning(true); redraw(); }}>A cold plate</ActionButton>
         </div>
         <LabeledSlider label="Width of the oven" value={wide} displayValue={`${fmt(100 * wide, 1)} cm`} min={0.27} max={0.4} step={0.002} onValueChange={setWide} />
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <DemoStat value={`${fmt(stats.lo, 0)} to ${fmt(stats.hi, 0)} °C`} label="coldest and hottest places on the plate" />
           <DemoStat value={`${fmt(100 * stats.soft, 0)}%`} label={`of the cheese melted, above ${MELTS} °C`} />
           <DemoStat value={`${sci(guess, 2)} m/s`} label="twice the ruler, times the frequency" />

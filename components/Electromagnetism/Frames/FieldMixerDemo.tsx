@@ -54,7 +54,7 @@ export function FieldMixerDemo() {
       face.position.set(...DIAL);
       s.scene.add(e.group, b.group, v.group, e0.line, b0.line, track.line, ball, dial, face);
       let clock = 0.6;
-      const root: V3 = [-2.1, 0, 0.1];
+      const root: V3 = [-2.1, -0.4, -0.3];
       return (dt: number) => {
         const { seen: f, path: p, beta: q, labFields } = live.current;
         // Fit the whole flight into its half of the picture.
@@ -73,7 +73,7 @@ export function FieldMixerDemo() {
         const u = clamp((t - p[i][0]) / Math.max(1e-9, p[i + 1][0] - p[i][0]), 0, 1);
         ball.position.set(...at(p[i].map((z, k) => z + u * (p[i + 1][k] - z)) as Event4));
         // Fields grow without limit near the speed of light, so long arrows are drawn shorter.
-        const soft = (a: V3): V3 => scale(a, (1.5 * Math.tanh(0.75 * norm(a))) / Math.max(1e-9, norm(a)));
+        const soft = (a: V3): V3 => scale(a, (2 * Math.tanh(1.1 * norm(a))) / Math.max(1e-9, norm(a)));
         e.set(root, soft(f.E));
         b.set(root, soft(f.cB));
         const tip = (a: V3): V3[] => (norm(a) > 0.01 ? [root, soft(a).map((z, k) => z + root[k]) as V3] : []);
@@ -94,7 +94,7 @@ export function FieldMixerDemo() {
   const zero = (x: number) => (Math.abs(x) < 5e-4 ? 0 : x);
   return (
     <DemoFrame>
-      <Stage3 make={make} running={running} redraw={`${kind}|${beta}`} view={{ turn: 0.62, tilt: 0.5 }} distance={7.9} target={[0, 0, -0.55]} label="Electric and magnetic field arrows, and the path of a charge. Drag the background to turn it." className="h-[380px] sm:h-[490px]" stage={stage} onView={redraw}>
+      <Stage3 make={make} running={running} redraw={`${kind}|${beta}`} view={{ turn: 0.8, tilt: 0.5 }} distance={7.9} target={[0, 0, -0.55]} label="Electric and magnetic field arrows, and the path of a charge. Drag the background to turn it." className="h-[380px] sm:h-[490px]" stage={stage} onView={redraw}>
         <Grips
           grips={[{ x: at[0], y: at[1], name: 'Your velocity', value: `${fmt(beta[0], 2)}, ${fmt(beta[1], 2)} of the speed of light`, colour: INK.measured }]}
           step={8}

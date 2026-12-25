@@ -69,10 +69,13 @@ export function RideTheWireDemo() {
       // A soft floor keeps small forces visible as arrows and none as nothing.
       const long = (f: number) => (Math.abs(f) < 1e-3 * unit ? 0 : -Math.sign(f) * Math.min(1, Math.sqrt(Math.abs(f) / unit)) * L);
       const push = (x: number, f: number, colour: string) => arrow(ctx, x, cy, x, cy - long(f), colour, 4);
-      push(cx - 20, now.electric, INK.E);
-      push(cx + 20, now.magnetic, INK.B);
+      // Side by side when there are two, straight from the charge when there is one.
+      const aside = long(now.electric) && long(now.magnetic) ? 20 : 0;
+      push(cx - aside, now.electric, INK.E);
+      push(cx + aside, now.magnetic, INK.B);
       drawCharge(ctx, cx, cy, 13, sign);
-      if (Math.abs(chargeHere) > 0.01) arrow(ctx, cx, cy + 22, cx + 54 * chargeHere, cy + 22, INK.force, 2.2);
+      const free = now.total > 0 ? 22 : -22;
+      if (Math.abs(chargeHere) > 0.01) arrow(ctx, cx, cy - free, cx + 54 * chargeHere, cy - free, INK.force, 2.2);
       const xs = [-0.6, -0.3, 0, 0.3, 0.6];
       drawAxes(ctx, chart, xs, [-1, -0.5, 0, 0.5, 1].filter((v) => Math.abs(v) < most), { xLabel: 'your own speed along the wire, in units of c', fmtX: tick, fmtY: tick });
       above(ctx, chart, 'push on the charge, away from the wire (scaled)');

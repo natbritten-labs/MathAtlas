@@ -11,9 +11,9 @@ import { DemoCallout, Grips, INK, Key, Legend, PlayButtons, above, clamp, disc, 
 const N = 128;
 const MOST = 0.6;
 /** Steps in one full swing of the field, and per frame. */
-const SWING = 1500;
+const SWING = 2600;
 const PER_FRAME = 2;
-const KEEP = 3700;
+const KEEP = 5600;
 type Kind = 'soft' | 'hard';
 const KINDS: Record<Kind, { stray: number; pinning: number }> = { soft: { stray: 0.75, pinning: 0.12 }, hard: { stray: 0.14, pinning: 0.12 } };
 type Drive = 'swing' | 'fade' | 'hand';

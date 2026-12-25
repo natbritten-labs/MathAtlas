@@ -5,7 +5,7 @@ import { ActionButton, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlide
 import { MU0 } from '@/lib/electromagnetism/constants';
 import type { Vec } from '@/lib/electromagnetism/charges';
 import type { Sheet } from '@/lib/electromagnetism/laplace';
-import { along, fillLoop, nearest, partAt, perimeter, runLoop, stream, type Loop } from '@/lib/electromagnetism/ribbon';
+import { along, fillLoop, landing, nearest, perimeter, runLoop, stream, type Loop } from '@/lib/electromagnetism/ribbon';
 import { DemoCallout, Grips, INK, Key, Legend, PlayButtons, clamp, drawFieldLine, flow, fmt, label, paintGrid, percent, sci, useCanvas, useOverlay, useRedraw, useRunning, useSimLoop } from '../shared/kit';
 
 /** Where the energy goes in a circuit of battery, wires and two lamps, seen from above. */
@@ -68,8 +68,9 @@ export function PoyntingVectorDemo() {
       const place = loop.parts[0].at + ((f - 0.5) * loop.parts[0].long) / all;
       const { p, dir } = along(loop.corners, place);
       const inward: Vec = [-dir[1], dir[0]];
-      const pts = stream(s, loop, W, H, [p[0] + 1.1 * cell * inward[0], p[1] + 1.1 * cell * inward[1]], inward, run.volts(place), 0.7 * cell, 700);
-      return { pts: [p, ...pts], to: partAt(loop, ...pts[pts.length - 1], 0.4) };
+      const end = landing(loop, run, run.volts(place));
+      const pts = stream(s, loop, W, H, [p[0] + 1.1 * cell * inward[0], p[1] + 1.1 * cell * inward[1]], inward, run.volts(place), end.p, 0.7 * cell, 700);
+      return { pts: [p, ...pts], to: end.to };
     });
     return { V: Float64Array.from(s.V), inside, lines };
   }, [loop, run, nx, ny, w, H]);

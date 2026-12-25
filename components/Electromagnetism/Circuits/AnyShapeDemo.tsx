@@ -157,7 +157,11 @@ export function AnyShapeDemo() {
         const [dx, dy] = [x - w / 2, y - h / 2];
         const d = Math.max(1, Math.hypot(dx, dy));
         const text = i === i1 ? 'current in' : i === i2 ? 'current out' : 'volts';
-        label(ctx, text, clamp(x + (dx / d) * 50, 34, w - 34), clamp(y + (dy / d) * 24, 10, h - 10), isCurrent ? INK.current : INK.measured, 'center');
+        const tx = clamp(x + (dx / d) * 50, 34, w - 34);
+        const ty = y + (dy / d) * 24;
+        // Pushed back from the edge of the picture, a label would cover its contact: put it above or below.
+        const clear = Math.abs(tx - x) > 46 || Math.abs(ty - y) > 20;
+        label(ctx, text, tx, clamp(clear ? ty : y + (dy < 0 ? -22 : 22), 10, h - 10), isCurrent ? INK.current : INK.measured, 'center');
       });
     },
     [metal, contacts, good, second, w, h],
