@@ -4,15 +4,15 @@ import React, { useMemo, useRef, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { bigBelow, makeRng } from '@/lib/combinatorics/random';
 import { catalan, full } from '@/lib/combinatorics/exact';
-import { depths, diagonals, exitsToWord, reconnect, rotateUp, swapAt, treeToTriangles, treeToWord, wordAt, wordRank, wordToExits, wordToPairs, wordToTree, type Word } from '@/lib/combinatorics/catalan';
+import { depths, diagonals, exitsToWord, pullTo, reconnect, rotateUp, swapAt, treeToTriangles, treeToWord, wordAt, wordRank, wordToExits, wordToPairs, wordToTree, type Word } from '@/lib/combinatorics/catalan';
 import { useTween } from '../shared/useTween';
-import { DemoCallout, INK, Stage, Words, pressable, tint } from '../shared/kit';
+import { DemoCallout, INK, Stage, WRAP_STAT, Words, pressable, tint } from '../shared/kit';
 
 const VIEWS = ['path', 'polygon', 'tree', 'hands', 'brackets', 'siding', 'table'] as const;
 type View = (typeof VIEWS)[number];
 const NAME: Record<View, string> = { path: 'Mountain path', polygon: 'Cut polygon', tree: 'Binary tree', hands: 'Handshakes', brackets: 'Brackets', siding: 'Railway siding', table: 'Two-row table' };
 const TRY: Record<View, string> = {
-  path: 'Tap a peak to push it down or a valley to pull it up. The path may touch the ground but never go below it.',
+  path: 'Drag the path up or down anywhere, or tap a yellow corner to turn it over. The path may touch the ground but never go below it.',
   polygon: 'Tap a cut to flip it to the other diagonal of its four-sided gap. The cuts never cross.',
   tree: 'Tap a node to lift it above its parent. The order from side to side stays the same.',
   hands: 'Tap two people who should shake hands. Their old partners then shake with each other, as long as no arms cross.',
@@ -49,6 +49,9 @@ export function BijectionStage() {
   const [hand, setHand] = useState<number | null>(null);
   const [refused, setRefused] = useState(false);
   const rng = useRef(makeRng(14));
+  // Where the large path lies on the page, for dragging it.
+  const ground = useRef({ left: 0, step: 1, base: 0 });
+  const pulled = useRef(false);
   const n = word.length / 2;
   const target = useMemo(() => layout(word), [word]);
   const v = useTween(target);
@@ -97,24 +100,40 @@ export function BijectionStage() {
     const thin = live ? 1 : 0.6;
     const m = live ? 26 : 8;
     if (view === 'path') {
-      const top = Math.max(2, ...heights);
+      // The large picture has room for the highest path, so that its scale stays put while it is dragged.
+      const top = live ? n : Math.max(2, ...heights);
       const step = Math.min((w - 2 * m) / (2 * n), (h - 2 * m) / top, live ? 58 : 99);
       const left = (w - 2 * n * step) / 2;
       const base = (h + top * step) / 2;
-      const at = (i: number): [number, number] => [left + i * step, base - heights[i] * step];
+      if (live) ground.current = { left, step, base };
+      const at = (i: number, y = heights[i]): [number, number] => [left + i * step, base - y * step];
+      const between = (x: number) => {
+        const i = Math.min(2 * n - 1, Math.floor(x));
+        return heights[i] + (heights[i + 1] - heights[i]) * (x - i);
+      };
       return (
         <>
+          {live && Array.from({ length: 2 * n + 1 }, (_, i) => Array.from({ length: Math.floor(Math.min(i, 2 * n - i) / 2) + 1 }, (_, j) => <circle key={`${i}-${j}`} cx={at(i)[0]} cy={at(i, (i % 2) + 2 * j)[1]} r={1.6} fill={INK.muted} />))}
           <line x1={left - 8} x2={left + 2 * n * step + 8} y1={base} y2={base} stroke={INK.axis} />
+          {nodes.map((k) => {
+            // The layer between the two steps of a pair, in its colour.
+            const [a, b] = pair(k);
+            const low = between(a);
+            return <polygon key={k} points={[at(a, low), at(a + 1, low + 1), at(b, low + 1), at(b + 1, low)].map((p) => p.join()).join(' ')} fill={tint(k)} fillOpacity={0.26} style={{ pointerEvents: 'none' }} />;
+          })}
           {word.map((_, i) => {
             const [a, b] = [at(i), at(i + 1)];
             return <line key={i} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={tint(owner[i])} strokeWidth={live ? 6 : 3} strokeLinecap="round" />;
           })}
           {live && Array.from({ length: 2 * n - 1 }, (_, i) => i + 1).map((i) => {
-            const turning = word[i - 1] !== word[i];
-            const ok = turning && swapAt(word, i - 1) !== null;
+            const ok = word[i - 1] !== word[i] && swapAt(word, i - 1) !== null;
             const [x, y] = at(i);
             return ok ? (
-              <g key={i} {...press(word[i - 1] ? `Push peak ${i} down` : `Pull valley ${i} up`, () => edit(swapAt(word, i - 1)))}>
+              <g key={i} {...pressable(word[i - 1] ? `Push peak ${i} down` : `Pull valley ${i} up`, () => {})} onClick={(e) => { if (e.detail === 0) edit(swapAt(word, i - 1)); }} onKeyDown={(e) => {
+                if (e.key !== 'Enter' && e.key !== ' ') return;
+                e.preventDefault();
+                edit(swapAt(word, i - 1));
+              }}>
                 <circle cx={x} cy={y} r={Math.max(14, step / 2)} fill="transparent" />
                 <circle cx={x} cy={y} r={7} fill={INK.background} stroke={INK.point} strokeWidth={2.5} />
               </g>
@@ -282,7 +301,30 @@ export function BijectionStage() {
   const share = Number((rank * BigInt(1000)) / (total > BigInt(1) ? total - BigInt(1) : BigInt(1)));
   return (
     <DemoFrame>
-      <Stage height={(w) => (w < 480 ? 300 : 370)} label={`${NAME[focus]}, object ${full(rank + BigInt(1))} of ${full(total)}`}>
+      <Stage<{ i: number; word: Word }>
+        height={(w) => (w < 480 ? 300 : 370)}
+        label={`${NAME[focus]}, object ${full(rank + BigInt(1))} of ${full(total)}`}
+        drag={focus === 'path' ? {
+          start: (x, y) => {
+            const { left, step, base } = ground.current;
+            const i = Math.round((x - left) / step);
+            if (i < 1 || i >= 2 * n || Math.abs(base - heights[i] * step - y) > Math.max(24, step)) return null;
+            pulled.current = false;
+            return { i, word };
+          },
+          move: (_x, y, from) => {
+            const { step, base } = ground.current;
+            // Always from the path as it was, so that going back undoes the pull.
+            const next = pullTo(from.word, from.i, (base - y) / step);
+            if (next.join() === word.join()) return;
+            pulled.current = true;
+            edit(next);
+          },
+          end: ({ i, word: old }) => {
+            if (!pulled.current && old[i - 1] !== old[i]) edit(swapAt(old, i - 1));
+          },
+        } : undefined}
+      >
         {(w, h) => draw(focus, w, h, true)}
       </Stage>
       <div className="grid grid-cols-3 gap-px p-px sm:grid-cols-6" style={{ background: INK.grid }}>
@@ -305,7 +347,7 @@ export function BijectionStage() {
         </div>
         <div className="grid grid-cols-2 gap-3">
           <DemoStat value={full(total)} label={`objects of size ${n}, in every one of the seven forms`} />
-          <DemoStat value={Array.from({ length: Math.min(n, 7) }, (_, i) => full(catalan(i + 1))).join(', ')} label={`the Catalan numbers for n = 1 to ${Math.min(n, 7)}`} tone="cyan" />
+          <DemoStat className={WRAP_STAT} value={Array.from({ length: Math.min(n, 7) }, (_, i) => full(catalan(i + 1))).join(', ')} label={`the Catalan numbers for n = 1 to ${Math.min(n, 7)}`} tone="cyan" />
         </div>
         <DemoCallout tone={refused ? 'rose' : undefined}>
           {refused

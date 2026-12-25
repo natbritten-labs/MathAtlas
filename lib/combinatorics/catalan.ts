@@ -162,6 +162,19 @@ export function swapAt(w: Word, i: number): boolean[] | null {
   return isWord(out) ? out : null;
 }
 
+/**
+ * Pull the path to height h after i symbols and let the rest give way as little as possible: it rises to
+ * a tent over that point, or sinks to a dip under it. The height is moved to the nearest one a path can have.
+ */
+export function pullTo(w: Word, i: number, h: number): boolean[] {
+  const heights = [0];
+  for (const up of w) heights.push(heights[heights.length - 1] + (up ? 1 : -1));
+  const most = Math.min(i, w.length - i);
+  const goal = Math.max(i % 2, Math.min(most, 2 * Math.round((h - (i % 2)) / 2) + (i % 2)));
+  const pulled = heights.map((v, j) => (goal > heights[i] ? Math.max(v, goal - Math.abs(j - i)) : Math.min(v, goal + Math.abs(j - i))));
+  return w.map((_, j) => pulled[j + 1] > pulled[j]);
+}
+
 /** Let the people at places a and b shake hands, and their old partners too. Null if arms would cross. */
 export function reconnect(w: Word, a: number, b: number): boolean[] | null {
   if (a === b) return null;
