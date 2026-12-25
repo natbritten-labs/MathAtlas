@@ -148,4 +148,12 @@ describe('random 2 × 2 × 2 tensors', () => {
     expect(fromScheme(nest(STRASSEN, STRASSEN)).rows).toHaveLength(49);
     expect(bitCorrect(fromScheme(nest(STRASSEN, STRASSEN)))).toBe(true);
   });
+
+  it('gives 9/4 and the dual exponent 1/2 from the claimed rectangular formula', async () => {
+    const { claimedRectangular } = await import('@/lib/fast-multiplication/exponent');
+    expect(claimedRectangular(1, 1, 1)).toBeCloseTo(2.25, 12);
+    expect(claimedRectangular(1, 1, 0.5)).toBe(2);
+    expect(claimedRectangular(1, 1, 0.51)).toBeGreaterThan(2);
+    expect(claimedRectangular(1, 2, 1)).toBeCloseTo(claimedRectangular(2, 1, 1), 12);
+  });
 });

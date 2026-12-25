@@ -113,3 +113,14 @@ export function behrend(d: number, k: number): number[] {
   }
   return [...spheres.values()].reduce((a, b) => (b.length > a.length ? b : a), []).sort((a, b) => a - b);
 }
+
+/**
+ * The exponent of n^a × n^b by n^b × n^c products, as claimed with a Lean proof by OpenAI on 24 November 2026
+ * (not yet refereed): with the weights in decreasing order x ≥ y ≥ z,
+ * ω(a, b, c) = x + y + max(0, (x + y)z − xy)² / (4xyz).
+ */
+export function claimedRectangular(a: number, b: number, c: number): number {
+  const [x, y, z] = [a, b, c].sort((p, q) => q - p);
+  const extra = Math.max(0, (x + y) * z - x * y);
+  return extra ? x + y + extra ** 2 / (4 * x * y * z) : x + y;
+}
