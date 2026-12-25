@@ -3,9 +3,8 @@
 import React from 'react';
 import { INK } from './palette';
 
-export { Axes, Board, Caption, Cells, Ink, Key, Panels, PixelSvg, TextField, WRAP_STAT, linear, pathThrough, percent, plural, scientific, superscript, useLoop, useWidth } from '@/components/Codes/shared/Kit';
-export { niceTicks, tickText, useInView } from '@/components/CollatzConjecture/shared/chart';
-export type { CellSpec } from '@/components/Codes/shared/Kit';
+export { Axes, Board, Caption, Cells, Key, Panels, PixelSvg, TextField, linear, pathThrough, superscript, useLoop, useWidth } from '@/components/Codes/shared/Kit';
+export { useInView } from '@/components/CollatzConjecture/shared/chart';
 
 /** A matrix drawn as a grid of numbers in brackets. `tint` colours each cell; `onPick` makes cells buttons. */
 export function MatrixView({

@@ -1,8 +1,5 @@
 /** Turning a scheme, or an approximate one, into a bound on ω, and the laser method's first steps. */
 
-/** Products used by nesting a scheme of rank r for n₀ × n₀ blocks `levels` times. */
-export const nestedProducts = (r: number, levels: number): number => r ** levels;
-
 /** Solve f(t) = 0 for an increasing f on [lo, hi] by bisection. */
 export function solveIncreasing(f: (t: number) => number, lo: number, hi: number): number {
   for (let i = 0; i < 200; i++) {

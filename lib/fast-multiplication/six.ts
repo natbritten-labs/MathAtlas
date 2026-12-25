@@ -70,8 +70,6 @@ export function basisFrom(inside: readonly number[]): number[] {
   return kept;
 }
 
-export const productOf = (t: number): { x: number; y: number } | null => PRODUCTS.find((q) => q.t === t) ?? null;
-
 /** Pair number k of the 25,200, in order. */
 export function pairAt(k: number): [number, number] {
   let i = 0;

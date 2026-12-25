@@ -78,7 +78,7 @@ export function wanted(s: { m: number; n: number; p: number }, a: number, b: num
 }
 
 /** The whole tensor a scheme computes, as a flat list indexed [a][b][c], times scale³. */
-export function tensorOf(s: Scheme): { re: Float64Array; im: Float64Array | null; dims: [number, number, number] } {
+function tensorOf(s: Scheme): { re: Float64Array; im: Float64Array | null; dims: [number, number, number] } {
   const dims: [number, number, number] = [s.m * s.n, s.n * s.p, s.m * s.p];
   const [da, db, dc] = dims;
   const re = new Float64Array(da * db * dc);

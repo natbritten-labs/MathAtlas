@@ -2,7 +2,7 @@
  * Fast matrix multiplication that really runs, counting every scalar multiplication and addition.
  * Matrices are square, side by side in Float64Arrays along the rows.
  */
-import { STRASSEN, WINOGRAD, exponentOf, plainAdditions, rankOf, type Scheme } from './scheme';
+import { STRASSEN, WINOGRAD, plainAdditions, rankOf, type Scheme } from './scheme';
 
 export interface Tally {
   mul: number;
@@ -163,8 +163,6 @@ export function methodFrom(id: string, name: string, s: Scheme): Method {
 export const ORDINARY: Method = { id: 'ordinary', name: 'Ordinary', side: 2, products: 8, additions: 4, scheme: null };
 export const STRASSEN_METHOD = methodFrom('strassen', 'Strassen', STRASSEN);
 export const WINOGRAD_METHOD = methodFrom('winograd', 'Winograd', WINOGRAD);
-
-export const methodExponent = (m: Method): number => (m.scheme ? exponentOf(m.side, m.side, m.side, m.products) : 3);
 
 /** Choose the best stopping size by formula: the smallest total work over all depths of recursion. */
 export function bestDepth(side: number, products: number, additions: number, n: number): { depth: number; work: number; plain: number } {

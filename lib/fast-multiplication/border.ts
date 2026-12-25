@@ -2,22 +2,21 @@
  * Approximate schemes: products whose coefficients contain ε and 1/ε, and whose sum is what we want plus an
  * error that shrinks with ε (border rank; Bini, Capovani, Romani and Lotti, 1979).
  */
-import { fraction, plus, times, type Fraction } from './numbers';
 
 /** A polynomial in ε and 1/ε with whole coefficients: exponent → coefficient. */
 export type Laurent = ReadonlyMap<number, number>;
-export const poly = (...terms: [coefficient: number, power: number][]): Laurent => {
+const poly = (...terms: [coefficient: number, power: number][]): Laurent => {
   const m = new Map<number, number>();
   for (const [c, p] of terms) if (c) m.set(p, (m.get(p) ?? 0) + c);
   return m;
 };
-export function mulPoly(x: Laurent, y: Laurent): Laurent {
+function mulPoly(x: Laurent, y: Laurent): Laurent {
   const m = new Map<number, number>();
   for (const [p, a] of x) for (const [q, b] of y) m.set(p + q, (m.get(p + q) ?? 0) + a * b);
   for (const [p, c] of m) if (!c) m.delete(p);
   return m;
 }
-export function addPoly(x: Laurent, y: Laurent): Laurent {
+function addPoly(x: Laurent, y: Laurent): Laurent {
   const m = new Map(x);
   for (const [p, c] of y) {
     const t = (m.get(p) ?? 0) + c;
@@ -27,16 +26,6 @@ export function addPoly(x: Laurent, y: Laurent): Laurent {
   return m;
 }
 export const evaluate = (x: Laurent, eps: number): number => [...x].reduce((s, [p, c]) => s + c * eps ** p, 0);
-export function evaluateExactly(x: Laurent, eps: Fraction): Fraction {
-  let s = fraction(0);
-  for (const [p, c] of x) {
-    const base = p < 0 ? fraction(eps.d, eps.n) : eps;
-    let t = fraction(c);
-    for (let k = 0; k < Math.abs(p); k++) t = times(t, base);
-    s = plus(s, t);
-  }
-  return s;
-}
 
 export interface BorderScheme {
   dims: readonly [number, number, number];
@@ -95,7 +84,7 @@ export function schonhageProducts(k: number, n: number): number {
 export const schonhageExact = (k: number, n: number) => k * n + (k - 1) * (n - 1);
 
 /** The u_ij for free values f (a (k − 1) × (n − 1) grid): the last row and column make every line sum to zero. */
-export function completeGrid(free: readonly (readonly number[])[], k: number, n: number): number[][] {
+function completeGrid(free: readonly (readonly number[])[], k: number, n: number): number[][] {
   const g = Array.from({ length: k }, (_, i) => Array.from({ length: n }, (_, j) => (i < k - 1 && j < n - 1 ? free[i][j] : 0)));
   for (let i = 0; i < k - 1; i++) g[i][n - 1] = -g[i].slice(0, n - 1).reduce((s, v) => s + v, 0);
   for (let j = 0; j < n; j++) g[k - 1][j] = -g.slice(0, k - 1).reduce((s, r) => s + r[j], 0);

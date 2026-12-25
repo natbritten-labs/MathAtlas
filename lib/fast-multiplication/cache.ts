@@ -9,7 +9,7 @@ export interface CacheShape {
 }
 export const SMALL_CACHE: CacheShape = { line: 8, sets: 16, ways: 4 };
 
-export class Cache {
+class Cache {
   private tags: Int32Array;
   private ages: Float64Array;
   private clock = 0;

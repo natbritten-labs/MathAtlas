@@ -20,7 +20,7 @@ export function power(a: Matrix, k: number): Matrix {
   return out;
 }
 
-export const trace = (a: Matrix) => a.reduce((s, row, i) => s + row[i], 0);
+const trace = (a: Matrix) => a.reduce((s, row, i) => s + row[i], 0);
 
 /** Triangles: each one is counted 6 times on the diagonal of A³. */
 export const trianglesByMatrix = (adj: Matrix) => trace(power(adj, 3)) / 6;

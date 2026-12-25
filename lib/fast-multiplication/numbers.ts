@@ -65,16 +65,15 @@ export function fraction(n: bigint | number, d: bigint | number = 1): Fraction {
 export const plus = (x: Fraction, y: Fraction) => fraction(x.n * y.d + y.n * x.d, x.d * y.d);
 export const times = (x: Fraction, y: Fraction) => fraction(x.n * y.n, x.d * y.d);
 export const showFraction = ({ n, d }: Fraction) => (d === BigInt(1) ? `${n}` : `${n}/${d}`);
-export const toNumber = ({ n, d }: Fraction) => Number(n) / Number(d);
 
 /** Cut a number into `parts` pieces of equal length, lowest first. */
-export function cutDigits(x: bigint, parts: number, size: number): bigint[] {
+function cutDigits(x: bigint, parts: number, size: number): bigint[] {
   const base = POW(size);
   return Array.from({ length: parts }, (_, i) => (x / base ** BigInt(i)) % base);
 }
 
 /** Andrei Toom's points: 0, 1, −1, 2, −2, … */
-export const toomPoints = (parts: number): number[] => Array.from({ length: 2 * parts - 1 }, (_, i) => (i % 2 ? (i + 1) / 2 : -i / 2) + 0);
+const toomPoints = (parts: number): number[] => Array.from({ length: 2 * parts - 1 }, (_, i) => (i % 2 ? (i + 1) / 2 : -i / 2) + 0);
 
 export interface ToomStep {
   size: number;
@@ -102,7 +101,7 @@ export function toomCook(x: bigint, y: bigint, parts: number): ToomStep {
 }
 
 /** The whole-number coefficients of the polynomial through some points, by Lagrange's formula in fractions. */
-export function interpolate(points: readonly { at: number; value: bigint }[]): bigint[] {
+function interpolate(points: readonly { at: number; value: bigint }[]): bigint[] {
   const out = points.map(() => fraction(0));
   points.forEach((p, i) => {
     let basis = [fraction(1)];
@@ -154,14 +153,3 @@ export function untransform(v: readonly number[], t: Transform): number[] {
   const inv = powMod(t.size, t.prime - 2, t.prime);
   return back.map((x) => (x * inv) % t.prime);
 }
-
-/**
- * Upper bounds on the steps a multitape Turing machine needs to multiply two n-bit numbers, written as
- * n × overhead, with every constant set to 1. L = log₂ n may be enormous, so it is what these take.
- */
-export const OVERHEADS = {
-  karatsuba: (L: number) => 2 ** Math.min(1000, (Math.log2(3) - 1) * L),
-  schonhageStrassen: (L: number) => L * Math.max(1, Math.log2(Math.max(2, L))),
-  harveyHoeven: (L: number) => L,
-  root: (L: number) => Math.sqrt(L),
-} as const;

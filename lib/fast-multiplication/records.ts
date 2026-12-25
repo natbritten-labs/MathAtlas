@@ -31,11 +31,9 @@ export interface OmegaRecord {
 }
 
 const OPENAI = 'https://github.com/openai/math/blob/main/';
-export const LEAN_107 = `${OPENAI}lean/docs/107.md`;
-export const LEAN_379 = `${OPENAI}lean/docs/379.md`;
 export const NINE_QUARTERS_UPPER = `${OPENAI}preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026/paper.pdf`;
-export const NINE_QUARTERS_EXACT = `${OPENAI}preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf`;
-export const EVERY_FIELD = `${OPENAI}preprints/Staggered-extraction-for-exact-matrix-multiplication-over-every-field-September-24-2026/Staggered-extraction-for-exact-matrix-multiplication-over-every-field-September-24-2026.pdf`;
+const NINE_QUARTERS_EXACT = `${OPENAI}preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf`;
+const EVERY_FIELD = `${OPENAI}preprints/Staggered-extraction-for-exact-matrix-multiplication-over-every-field-September-24-2026/Staggered-extraction-for-exact-matrix-multiplication-over-every-field-September-24-2026.pdf`;
 export const TOLEDO_CHECK = 'https://carlostoledo.co/omega/';
 /** MathVet's independent re-run of OpenAI's Lean statements for the upper bound (family 107), October 2026. */
 export const MATHVET_107 = 'https://github.com/mathvet/mathvet/blob/main/reviews/openai-math/fidelity-table.csv';
