@@ -47,7 +47,7 @@ export function CutTheGrid() {
 
   const size = useRef<[number, number]>([640, 420]);
   const layout = (sw: number, sh: number) => {
-    const step = Math.min((sw - 50) / w, (sh - 92) / h);
+    const step = Math.min((sw - 50) / w, (sh - 18) / (h + 1));
     return { step, left: (sw - step * w) / 2, base: (sh + step * h) / 2 };
   };
   const pull = (x: number, v: number) => {

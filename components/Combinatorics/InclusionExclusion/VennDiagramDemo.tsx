@@ -104,7 +104,10 @@ export function VennDiagramDemo() {
                 const mx = live.reduce((s, o) => s + o.x, 0) / many;
                 const my = live.reduce((s, o) => s + o.y, 0) / many;
                 const a = Math.atan2(c.y - my, c.x - mx);
-                const [x, y] = at(c.x + (c.r + 3.6) * Math.cos(a), c.y + (c.r + 3.6) * Math.sin(a));
+                const beside = (gap: number) => at(c.x + (c.r + gap) * Math.cos(a), c.y + (c.r + gap) * Math.sin(a));
+                const [ox, oy] = beside(3.6);
+                // Where there is no room outside, it goes inside.
+                const [x, y] = ox < 12 || ox > w - 12 || oy < 14 || oy > h - 12 ? beside(-16 / scale) : [ox, oy];
                 return <Words key={i} x={clamp(x, 12, w - 12)} y={clamp(y, 14, h - 14)} size={18} bold colour={tint(i)}>{NAMES[i]}</Words>;
               })}
             </>
@@ -129,7 +132,7 @@ export function VennDiagramDemo() {
           ))}
         </div>
         <div className="grid grid-cols-2 gap-3">
-          <DemoStat value={total} label={sums.slice(0, upTo).map((s, k) => signed(k % 2 ? -s : s, k === 0)).join('')} tone={total === inAny ? 'teal' : 'rose'} />
+          <DemoStat value={total} label={upTo === 1 ? 'the circles added up' : sums.slice(0, upTo).map((s, k) => signed(k % 2 ? -s : s, k === 0)).join('')} tone={total === inAny ? 'teal' : 'rose'} />
           <DemoStat value={inAny} label="dots in at least one circle" tone="cyan" />
         </div>
         <DemoCallout>

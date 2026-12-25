@@ -56,7 +56,7 @@ export default function CombinatoricsOverview() {
       <p className="text-lg text-foreground/80">
         A deck of cards has more orders than you could deal in the lifetime of the universe, and still we know exactly how many. Combinatorics counts what nobody could list, usually by noticing that two collections which look nothing alike must have the same size. Here
         both sides of such matches are on screen, in <strong>{demoCount(getModule('combinatorics'))} interactive demonstrations</strong>. Edit a path and a triangulated polygon changes with it, shuffle a tiling until its corners freeze, type a juggling pattern
-        and see it thrown, seat Euler’s officers, and describe an object of your own to a machine that finds its formula. Every count is exact, down to the last digit.
+        and see it thrown, seat Euler’s officers, and describe an object of your own to a machine that finds its formula. Every count is worked out exactly, however long it gets.
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

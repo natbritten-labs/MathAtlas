@@ -77,7 +77,7 @@ export function CityRoutes() {
     });
   };
   const layout = (sw: number, sh: number) => {
-    const step = Math.min((sw - 56) / w, (sh - 92) / h);
+    const step = Math.min((sw - 56) / w, (sh - 100) / h);
     return { step, left: (sw - step * w) / 2, base: (sh + step * h) / 2 };
   };
   const size = useRef<[number, number]>([640, 480]);
@@ -168,8 +168,8 @@ export function CityRoutes() {
                   const off = lane * 12;
                   return <circle key={i} cx={a[0] + (b[0] - a[0]) * (s - j) + off} cy={a[1] + (b[1] - a[1]) * (s - j) + off} r={3.5} fill={INK.point} stroke={INK.background} />;
                 })}
-                <Words x={at(0, 0)[0]} y={Math.min(sh - 8, at(0, 0)[1] + 27)} size={11} colour={INK.good}>start</Words>
-                <Words x={at(w, h)[0]} y={Math.max(8, at(w, h)[1] - 27)} size={11} colour={INK.good}>end</Words>
+                <Words x={at(0, 0)[0]} y={at(0, 0)[1] + Math.min(step * 0.3, 21) + 13} size={11} colour={INK.good}>start</Words>
+                <Words x={at(w, h)[0]} y={at(w, h)[1] - Math.min(step * 0.3, 21) - 12} size={11} colour={INK.good}>end</Words>
               </>
             );
           }}
