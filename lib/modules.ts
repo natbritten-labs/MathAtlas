@@ -93,6 +93,7 @@ import { GOLDBACH_CONJECTURE_PAGES } from './goldbach-conjecture-config';
 import { COLORING_THE_PLANE_PAGES } from './coloring-the-plane-config';
 import { DIOPHANTINE_PAGES } from './diophantine-approximation-config';
 import { SKOLEM_PAGES } from './skolem-problem-config';
+import { SCHANUEL_PAGES } from './schanuels-conjecture-config';
 import { KNOT_THEORY_PAGES } from './knot-theory-config';
 import { YANG_MILLS_PAGES } from './yang-mills-config';
 import { KAKEYA_CONJECTURE_PAGES } from './kakeya-conjecture-config';
@@ -1996,6 +1997,23 @@ export const MATH_MODULES = [
       'Dominant roots, Baker\u2019s bounds, positivity, matrix orbits and loop termination, with a dated status board',
     ],
     pages: SKOLEM_PAGES,
+  },
+  {
+    id: 'schanuels-conjecture',
+    title: 'Schanuel’s Conjecture',
+    description: 'Are e, π and their relatives as free of each other as they could possibly be? Algebraic numbers mapped as a sky, the great transcendence proofs run step by step, a machine that counts free numbers, relation hunting to hundreds of digits, and the Lean proof of December 2026',
+    longDescription:
+      'Fly through the algebraic numbers, run Hermite’s proof that e is transcendental and carry it over to π, test powers with the Gelfond–Schneider theorem and logarithms with Baker’s, learn to count how many numbers in a list are truly free, and work Schanuel’s inequality on lists you type. '
+      + 'Climb towers of exponentials, hunt for relations with lattice reduction, bend a curve against the graph of the exponential function, find every number that is its own exponential, decide statements about real exponentials, meet periods and p-adic cousins, and read what was released in December 2026: a Lean proof, re-checked independently, not yet refereed.',
+    accentColor: 'violet',
+    features: [
+      'The Schanuel machine: exact arithmetic in towers of exponentials and logarithms, with every bound and its reason',
+      'A sky of algebraic numbers you can dive into for a hundred decimal places without ever landing on e',
+      'Hermite’s and Lindemann’s arguments run with exact whole numbers',
+      'A relation hunter that reduces lattices in the browser and says exactly what it has ruled out',
+      'Zero tests, exponential roots and undecidability, with a dated status board for the 2026 proof',
+    ],
+    pages: SCHANUEL_PAGES,
   },
   {
     id: 'knot-theory',

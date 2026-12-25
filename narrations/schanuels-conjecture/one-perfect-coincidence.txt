@@ -1,0 +1,11 @@
+Take the number e, which comes from growth, and the number pi, which comes from circles. They have no obvious business with each other. Yet raise e to the power pi times i, where i is the square root of minus one, and you get minus one. Exactly.
+
+In the first demo you can steer the exponent yourself. Moving it up turns the answer round a circle. Moving it sideways makes the answer grow or shrink. Go up by pi, and the answer has made half a turn and lands on minus one. Nearby exponents give nothing special.
+
+Is that the only coincidence of its kind? To ask the question properly we need to know what counts as special. The usual choice is the algebraic numbers. These are the numbers that solve some polynomial equation with whole number coefficients. The square root of two is one of them, because its square is two.
+
+The second demo draws the algebraic numbers as stars, the simplest ones brightest. You can fly to e or to pi and look around. There are stars as close as you like, but none exactly there. Numbers that are not on this map at all are called transcendental.
+
+In the third demo you go hunting. Put e, pi, two and three together in every way you can, and some answers come very close to whole numbers. The most famous is e to the pi, minus pi, which is nineteen point nine nine nine. It looks like a message. But try hundreds of combinations and luck alone will give you one that close.
+
+Schanuel's conjecture is the claim that, apart from the consequences of the rules everybody knows, there are no exact coincidences like this at all. The rest of this module is about how you would count such a thing, how much of it was proved long ago, and what was announced in December twenty twenty-six.
