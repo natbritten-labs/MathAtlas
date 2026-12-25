@@ -5,7 +5,7 @@ import { prove, type ProofSearch } from '@/lib/logic/prover';
 import { compareCircuits, packing, sample3Sat, type Circuit, type Comparison, type Shape } from '@/lib/logic/puzzles';
 import { refute, type Outcome } from '@/lib/logic/resolution';
 import { Solver } from '@/lib/logic/sat';
-import { tilePatch, type Patch, type Tile } from '@/lib/logic/wang';
+import { repeating, tilePatch, type Patch, type Tile } from '@/lib/logic/wang';
 
 export interface PhasePoint {
   ratio: number;
@@ -40,6 +40,10 @@ export const JOBS = {
   },
   *tile(i: { tiles: Tile[]; size: number }): Generator<{ size: number; patch: Patch }> {
     yield { size: i.size, patch: tilePatch(i.tiles, i.size, i.size) };
+  },
+  /** The smallest patch that repeats for ever. */
+  *repeat(i: { tiles: Tile[]; max: number }): Generator<{ block: ReturnType<typeof repeating>; max: number }> {
+    yield { block: repeating(i.tiles, i.max), max: i.max };
   },
   *pack(i: { open: number[]; width: number; tiles: Shape[] }): Generator<PackAnswer> {
     const p = packing(new Set(i.open), i.width, i.tiles);
