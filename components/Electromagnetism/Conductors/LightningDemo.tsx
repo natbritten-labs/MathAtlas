@@ -41,6 +41,7 @@ export function LightningDemo() {
   const [cloud, setCloud] = useState(0.45);
   const [running, setRunning] = useRunning();
   const [left, setLeft] = useState(0);
+  const [scene, setScene] = useState(0);
   const [box, w, h] = useOverlay();
   const [now, redraw] = useRedraw();
   const nx = Math.max(24, Math.round((w / Math.max(1, h)) * NY));
@@ -67,10 +68,10 @@ export function LightningDemo() {
     tally.current = { hits: { rod: 0, building: 0, soil: 0 }, where: [] };
     random.current = mulberry(11);
     bolt.current = fresh();
-    if (!running) grow(bolt.current, 2000);
-    if (!running) score(bolt.current);
-    flash.current = running ? 0 : 1;
-    setLeft(0);
+    flash.current = 0;
+    // While paused, one whole bolt is shown for each new scene.
+    setLeft(running ? 0 : 1);
+    setScene((k) => k + 1);
     redraw();
     // Runs for a change of scene only, not when playing is toggled.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -101,7 +102,7 @@ export function LightningDemo() {
   // A batch runs in slices of a few milliseconds, so that the page stays alive.
   useEffect(() => {
     if (left <= 0) return;
-    const b = fresh();
+    const b = bolt.current && bolt.current.struck === null && bolt.current.path.length === 1 ? bolt.current : fresh();
     bolt.current = b;
     let id = 0;
     const slice = () => {
@@ -123,7 +124,7 @@ export function LightningDemo() {
     id = window.setTimeout(slice, 0);
     return () => clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [left]);
+  }, [left, scene]);
 
   const cell = h / NY;
   const ref = useCanvas(

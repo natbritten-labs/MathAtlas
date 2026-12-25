@@ -97,15 +97,16 @@ export function CurrentLoopFieldDemo() {
       if (!w) return;
       const { nx, nr, B, flux, ok, mid } = map;
       const scale = Math.max(mid, 2e-4);
-      // Three pixels to a cell, with the field drawn straight between cells, so that the even region has a smooth edge.
-      const fine = 3;
+      // Two pixels to a cell, with the field drawn straight between cells, so that the even region has a smooth edge.
+      const fine = 2;
       const across = fine * (nx - 1) + 1;
       paintGrid(ctx, across, 2 * fine * (nr - 1) + 1, { x: 0, y: 0, w, h: ph }, (k, c) => {
         const y = Math.abs(Math.floor(k / across) - fine * (nr - 1)) / fine;
         const x = (k % across) / fine;
         const i = Math.min(nx - 2, Math.floor(x));
         const j = Math.min(nr - 2, Math.floor(y));
-        const [u, v] = [x - i, y - j];
+        const u = x - i;
+        const v = y - j;
         const q = j * nx + i;
         const b = (1 - v) * ((1 - u) * B[q] + u * B[q + 1]) + v * ((1 - u) * B[q + nx] + u * B[q + nx + 1]);
         const t = 1 - Math.exp(-b / scale / 1.4);
