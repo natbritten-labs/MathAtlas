@@ -1,0 +1,13 @@
+Draw a curve without lifting your pen. It may have a few sharp corners. But surely, at most points, it has a direction? For a long time nobody seriously doubted it.
+
+Then, on a summer day in eighteen seventy-two, Karl Weierstrass presented a curve to the Berlin Academy. It has no gaps. And it has no direction, at any point.
+
+Let us look at it under a microscope. Zoom in by ten, by a thousand, by a million. An ordinary curve would have become a straight line long ago. This one is as jagged as ever. Keep going, past ten to the hundredth power. Nothing in nature is that small, and still there is no calm place.
+
+How do you build such a thing? Add up waves. Make each wave lower than the one before, say by a half. Then all of them together stay within bounds, and the curve is continuous. But give each wave more swings than the last, three times as many. It is half as high and three times as fast, so it is steeper than the one before. The heights die out, but the slopes do not. In the second picture you can drag a point across the map, and see where the gentle curves end and the monsters begin.
+
+You might hope that such curves are rare freaks. The third picture says no. Draw any curve you like, and surround it with a tube, as thin as a hair. Inside that tube there is always room for a monster. To the naked eye the two are the same.
+
+It is even worse. Around nineteen thirty, Stefan Banach and Stefan Mazurkiewicz showed that almost all continuous curves are of this kind. The smooth ones from school are the rare exceptions, like the fractions among all numbers.
+
+One mathematician of the time, Charles Hermite, wrote that he turned away from this plague in fright and horror. But the monsters were here to stay. The jittery path of a speck of dust in water is modelled by exactly such a curve.
