@@ -28,11 +28,14 @@ export function CrossingPaths() {
   const mine = terms.find((t) => t.to.join() === to.join());
 
   const renew = (s: readonly number[], e: readonly number[], t: number) => {
+    // An end that is out of reach in this many steps stays where it was.
+    const next = randomWalks(s, e, t, rng.current);
+    if (!next) return;
     setStarts(s);
     setEnds(e);
     setSteps(t);
     setSwaps(0);
-    setPaths(randomWalks(s, e, t, rng.current) ?? s.map((v) => [v]));
+    setPaths(next);
   };
   const flip = (i: number, t: number) => {
     const p = [...paths[i]];
