@@ -1,0 +1,9 @@
+Imagine a town where every house is slowly drifting away from every other house. From your window it looks as if everyone is fleeing from you. But your neighbour thinks the same, and so does theirs.
+
+That's how galaxies behave, and the first demo shows it. The grey dots are galaxies some time ago. The cyan dots are the same galaxies later. Tap any one of them to make it your home, and all the others seem to rush straight away from it, the far ones faster than the near ones. Everybody is at the centre, which means that nobody is. The Big Bang wasn't an explosion at some spot in space. It happened everywhere.
+
+How do we know that galaxies recede? From their light. Atoms leave a pattern of lines in it, like a barcode. In the second demo you slide the barcode from the laboratory until it fits the one from the sky. The factor you need tells you how much space has grown while that light was travelling. The first person to do this for a galaxy was Vesto Slipher, in nineteen twelve.
+
+Georges Lemaître put Slipher's shifts together with Einstein's equations in nineteen twenty-seven. In nineteen twenty-nine Edwin Hubble drew his famous line. The rose-coloured points in the third demo are his own twenty-four galaxies, and you can draw the line yourself. The pattern was right. The distances were about seven times too small. Then switch to modern data, and see all of Hubble's plot shrink into one white dot in the corner.
+
+So is everything growing, including you? No. In the last demo two galaxies pull on each other while the universe expands. If they're close and heavy enough, gravity wins, and they fall together. Galaxies, planets and people were held together long ago. Only the great spaces in between keep growing.
