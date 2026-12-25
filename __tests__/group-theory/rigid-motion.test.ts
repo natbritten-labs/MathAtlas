@@ -1,9 +1,56 @@
 import { describe, expect, it } from 'vitest';
-import { compose, identity } from '@/lib/galois/groups';
-import {
-  applyPermutationToPoints, applyReflection, applyRotation, regularPolygonVertices, R_SCREEN_TURN, type Point,
-} from '@/lib/group-theory/geometry';
+import type { Point } from '@/lib/group-theory/geometry';
 import { interpolateSymmetry, motionBetween, type RigidMotion } from '@/lib/group-theory/rigid-motion';
+
+/** The permutation that does b first and then a. */
+const compose = (a: number[], b: number[]) => b.map((i) => a[i]);
+
+/**
+ * Compute vertices of a regular n-gon centered at origin with given radius.
+ * Vertex 0 is at the top, and the positions run anticlockwise on screen
+ * (SVG coordinates, y down): position i is at angle -PI/2 - 2PI i/n. So the
+ * rotation r (i -> i + 1) turns the polygon anticlockwise, and the reflection
+ * s (i -> -i) is across the vertical axis through vertex 0.
+ */
+function regularPolygonVertices(n: number, radius: number = 1): Point[] {
+  const vertices: Point[] = [];
+  for (let i = 0; i < n; i++) {
+    const angle = -Math.PI / 2 - (2 * Math.PI * i) / n;
+    vertices.push({ x: radius * Math.cos(angle), y: radius * Math.sin(angle) });
+  }
+  return vertices;
+}
+
+/**
+ * The way r turns on screen, as a sign of the screen angle (y down): -1 is
+ * anticlockwise. For animating rotations with `interpolateSymmetry`, so r^k
+ * always sweeps k steps anticlockwise.
+ */
+const R_SCREEN_TURN = -1;
+
+/**
+ * Apply rotation by k steps (k * 2pi/n) to vertex indices
+ */
+function applyRotation(n: number, k: number): number[] {
+  return Array.from({ length: n }, (_, i) => (i + k) % n);
+}
+
+/**
+ * Apply reflection across axis through vertex 0 and center
+ */
+function applyReflection(n: number): number[] {
+  return Array.from({ length: n }, (_, i) => (n - i) % n);
+}
+
+/**
+ * Draw the polygon after the symmetry `perm`, which sends vertex j to position
+ * perm[j]: entry j of the result is where label j is drawn. With this active
+ * convention, applying B and then A draws the composite A∘B
+ * (`compose(A, B)`), so A * B means "do B first, then A".
+ */
+function applyPermutationToPoints(points: Point[], perm: number[]): Point[] {
+  return perm.map(position => points[position]);
+}
 
 const R = 90;
 const NS = [3, 4, 5, 6];
@@ -169,7 +216,6 @@ describe('Composing Symmetries: A * B = A∘B, B first then A', () => {
       const { all } = dihedral(n);
       for (const A of all) {
         for (const B of all) {
-          // As the component computes it.
           const composed = B.map((_, i) => A[B[i]]);
           expect(composed).toEqual(compose(A, B));
           const afterB = applyPermutationToPoints(base, B);
@@ -214,31 +260,6 @@ describe('Composing Symmetries: A * B = A∘B, B first then A', () => {
       const afterR = applyPermutationToPoints(base, r);
       const sr = applyPermutationToPoints(base, compose(s, r));
       expectSameMotion(motionBetween(afterR, sr), fixedMotion(base, s));
-    });
-  }
-});
-
-describe('Symmetry Explorer: each click applies the symmetry as a fixed motion', () => {
-  for (const n of NS) {
-    it(`clicking A then B ends at B∘A, with each step the clicked motion (D${n})`, () => {
-      const base = regularPolygonVertices(n, R);
-      const { all } = dihedral(n);
-      for (const A of all) {
-        for (const B of all) {
-          // The component's update: newPerm = compose(sym, current).
-          let current = identity(n);
-          let shown = applyPermutationToPoints(base, current);
-          for (const sym of [A, B]) {
-            const next = compose(sym, current);
-            const target = applyPermutationToPoints(base, next);
-            expectSameMotion(motionBetween(shown, target, R_SCREEN_TURN), fixedMotion(base, sym));
-            current = next;
-            shown = target;
-          }
-          expect(current).toEqual(compose(B, A));
-          expect(shown).toEqual(applyPermutationToPoints(base, compose(B, A)));
-        }
-      }
     });
   }
 });

@@ -1,0 +1,9 @@
+At school you solve equations by combining them until one of the letters disappears. It feels like a matter of luck and practice. But for polynomials there is a method that always works, and always finishes. Bruno Buchberger found it in his doctoral thesis, in nineteen sixty-five, and named the result after his adviser, Wolfgang Gröbner.
+
+The first demo shows it at work. You start with two violet curves. At each step, two equations are combined so that their leading terms cancel, and whatever is left over becomes a new equation, drawn in green. Its curve goes through the same white points, because anything that follows from the first two equations is true wherever they are. At the end, the gold curves are the finished list. One of them has no x in it at all. It is a set of level lines, and solving it gives you every y.
+
+What is that good for? In the second demo, drag the green target. The robot has to find angles for its shoulder and its elbow. The equations are solved afresh each time, and usually there are two answers, the violet arm and the fainter gold one. At the edge of its reach the two become one.
+
+The third demo has four bars and four hinges. As the crank turns, the green pen follows the violet curve. But the curve was not traced from the motion. It was drawn first, from one equation of degree six, found by eliminating everything except the position of the pen.
+
+And in the last demo the same machine proves theorems. Turn the points of a figure into coordinates, and the assumptions become equations. Then suppose that the claim is false, and add that as one more equation. If the machine arrives at one equals zero, the supposition was impossible, and the theorem is proved. That is not a measurement of one figure. It covers every figure at once. The last statement in the list is false. Let the machine try it, and see what it answers.

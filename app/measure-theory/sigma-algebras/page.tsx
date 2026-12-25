@@ -1,148 +1,68 @@
-'use client';
-
-import { MeasureTheoryPageLayout } from '@/components/MeasureTheory/MeasureTheoryPageLayout';
+import React from 'react';
+import { PageHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
-import { SigmaAlgebraDemo } from '@/components/MeasureTheory/SigmaAlgebraDemo';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Theorem, TheoremProof } from '@/components/ProofTechniques/shared/Proof';
+import { MeasureTheoryPageLayout } from '@/components/MeasureTheory/MeasureTheoryPageLayout';
+import { DemoSection, LessonLink, Prose } from '@/components/MeasureTheory/shared/DemoSection';
+import { SigmaAlgebraDemo } from '@/components/MeasureTheory/Sigma/SigmaAlgebraDemo';
+import { CompleteTheFamily } from '@/components/MeasureTheory/Sigma/CompleteTheFamily';
+import { EndlessUnions } from '@/components/MeasureTheory/Sigma/EndlessUnions';
 
 export default function SigmaAlgebrasPage() {
   return (
     <MeasureTheoryPageLayout slug="sigma-algebras">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          What Is a σ-Algebra?
-        </h2>
-        <p className="text-foreground/80">
-          Before you can measure sets, you have to decide which sets get measured. A σ-algebra is
-          that list, and three simple rules keep it consistent.
+      <PageHeader title="Sigma-Algebras" theme="rose">
+        <p>
+          Not every set can be given a size, so before measuring anything we must say which sets we mean to measure. The answer is a family of sets that is closed under the things we do with sets: turning them inside out, and joining them in endless lists. Such a family is a <strong>sigma-algebra</strong>.
         </p>
-      </section>
+      </PageHeader>
 
-      {/* Interactive Demo */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Exploring σ-Algebras Interactively
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Click subsets of {'{'}a, b, c, d{'}'} to add or remove them, or start from a preset. The
-          checklist shows which rule your collection breaks; satisfy all four to get a valid
-          σ-algebra.
-        </p>
-        <SigmaAlgebraDemo />
-        <DeepDive title="What Is a σ-Algebra?" accentColor="rose">
-          <p>
-            A <strong>σ-algebra</strong> (sigma-algebra) on a set X is a collection F of subsets of X
-            that is closed under complementation and countable unions, and that contains X itself.
-            More precisely, F must satisfy three axioms: (1) X ∈ F, (2) if A ∈ F then X \ A ∈ F, and
-            (3) if A₁, A₂, A₃, … ∈ F then ∪ₙ Aₙ ∈ F. These three simple requirements have
-            far-reaching consequences for what we can measure.
-          </p>
-          <p>
-            The idea behind a σ-algebra is to specify which subsets of X we consider
-            &quot;measurable&quot; — that is, which subsets we are allowed to assign a size or
-            probability to. Not every collection of subsets works: if we want our measure to behave
-            well under natural set operations, we need the closure properties that a σ-algebra
-            provides. Without them, contradictions arise (as we will see in the lesson on
-            non-measurable sets).
-          </p>
-          <p>
-            The simplest σ-algebra on any set X is {'{'}∅, X{'}'}, called the <strong>trivial
-            σ-algebra</strong>. The largest is the power set P(X), which contains every subset.
-            Between these extremes live the σ-algebras that matter most in practice, including the
-            Borel σ-algebra on ℝ and the Lebesgue σ-algebra.
-          </p>
-        </DeepDive>
-        <DeepDive title="Closure Properties" accentColor="rose">
-          <p>
-            The three axioms of a σ-algebra immediately imply several additional closure properties.
-            Since F is closed under complements and countable unions, De Morgan&apos;s laws give us
-            closure under countable intersections as well: if each Aₙ ∈ F, then ∩ₙ Aₙ =
-            (∪ₙ Aₙᶜ)ᶜ ∈ F. We also get closure under set difference (A \ B = A ∩ Bᶜ) and
-            symmetric difference.
-          </p>
-          <p>
-            The requirement of <strong>countable</strong> unions — rather than just finite ones — is
-            what distinguishes a σ-algebra from a mere algebra of sets. This distinction is crucial
-            for analysis. Many natural constructions in analysis involve taking limits, and limits
-            correspond to countable operations on sets. For instance, a set where a sequence of
-            functions converges is expressed as a countable intersection of countable unions, which
-            requires σ-algebra structure.
-          </p>
-          <p>
-            An important technical fact is that the intersection of any family of σ-algebras is again
-            a σ-algebra. This allows us to define the σ-algebra <strong>generated</strong> by a
-            collection of sets C as the smallest σ-algebra containing C — namely, the intersection of
-            all σ-algebras that contain C. This generated σ-algebra, denoted σ(C), is a foundational
-            construction in measure theory.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Even on a small finite set, the σ-algebra generated by a
-            single non-trivial subset already contains four elements. On infinite sets, generated
-            σ-algebras can be enormously complex — the Borel σ-algebra on ℝ cannot be explicitly
-            listed, yet every open set, closed set, countable intersection of open sets (Gδ set),
-            and countable union of closed sets (Fσ set) belongs to it.
-          </p>
-        </DeepDive>
-        <DeepDive title="The Borel σ-Algebra" accentColor="rose">
-          <p>
-            The <strong>Borel σ-algebra</strong> on ℝ, denoted B(ℝ), is the σ-algebra generated by
-            the open subsets of ℝ. Equivalently, it is generated by the open intervals (a, b), or by
-            the half-lines (−∞, a], or by any other collection that generates the standard topology.
-            Every set you encounter in everyday analysis — open sets, closed sets, countable sets,
-            intervals, Gδ sets, Fσ sets — is a Borel set.
-          </p>
-          <p>
-            Despite its vastness, the Borel σ-algebra is actually &quot;small&quot; in a precise sense:
-            it has the same cardinality as ℝ (namely, 2<sup>ℵ₀</sup> = 𝔠), while the power set of ℝ has
-            cardinality 2<sup>𝔠</sup>. This means there are far more subsets of ℝ than Borel sets. The
-            Lebesgue σ-algebra is strictly larger than B(ℝ), containing certain non-Borel sets that
-            are still Lebesgue-measurable.
-          </p>
-          <p>
-            Borel σ-algebras can be defined on any topological space, not just ℝ. In ℝⁿ, the Borel
-            σ-algebra is generated by open rectangles (products of open intervals). In probability
-            theory, the Borel σ-algebra on [0, 1] serves as the standard framework for defining
-            random variables and their distributions.
-          </p>
-        </DeepDive>
-        <DeepDive title="Why We Need σ-Algebras" accentColor="rose">
-          <p>
-            One might wonder: why not just measure <em>every</em> subset of ℝ? The answer is that
-            this is impossible if we want our measure to satisfy three natural properties
-            simultaneously: (1) the measure of an interval [a, b] equals b − a, (2) the measure is
-            translation-invariant, and (3) the measure is countably additive. Vitali&apos;s
-            construction (1905) shows that under the Axiom of Choice, there exist subsets of ℝ that
-            cannot be assigned a measure consistent with these three properties.
-          </p>
-          <p>
-            The σ-algebra provides a principled way to restrict attention to those subsets that
-            <em>can</em> be measured consistently. By working within a σ-algebra, we ensure that all
-            our set-theoretic operations — unions, intersections, complements, limits — stay within
-            the realm of measurable sets. This is the trade-off at the heart of measure theory:
-            we sacrifice universality (measuring every set) to gain consistency (a well-behaved
-            measure).
-          </p>
-          <p>
-            In probability theory, the σ-algebra plays an equally important role: it represents
-            the collection of <strong>events</strong> to which we can assign probabilities. A
-            random variable is measurable precisely when the preimage of every Borel set is an
-            event in our σ-algebra. This connection between measure theory and probability is one of
-            the great unifying themes of modern mathematics.
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="What Can You Tell Apart?" try="Tap zones to light them, and drag the circles to make new ones." demo={<SigmaAlgebraDemo />} minHeight={820}>
+        <Prose>
+          Somebody marks a point on the sheet and hides it from you. You may only ask whether it is in A, in B, or in C. Two points in the same zone give the same answers, so you can never tell them apart. The sets you can describe are the unions of zones, and there are 2 to the power of the number of zones.
+        </Prose>
+        <Prose>So a sigma-algebra can be read as a state of knowledge: the questions that have answers. More circles, finer zones, more knowledge. <ModuleLink href="/probability/conditional-probability">Probability</ModuleLink> uses it in exactly this way.</Prose>
+      </DemoSection>
 
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-rose-50 to-pink-50 dark:from-rose-900/20 dark:to-pink-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>A σ-algebra contains the whole set and is closed under complements and countable unions.</li>
-          <li>The Borel σ-algebra is generated by the open sets of ℝ.</li>
-          <li>Not every subset of ℝ can be measured, so σ-algebras are a necessity.</li>
+      <DemoSection title="Closing Under the Rules" try="Tap a few sets, then add what is missing until nothing is." demo={<CompleteTheFamily />} minHeight={900}>
+        <Theorem kind="Definition" accent="rose">
+          A sigma-algebra on X is a family of subsets of X that contains the empty set, contains the complement of each of its members, and contains the union of any list of its members, finite or endless.
+        </Theorem>
+        <TheoremProof kind="Theorem" accent="rose" statement={<>A finite sigma-algebra has exactly 2<sup>k</sup> members, where k is the number of its smallest non-empty sets.</>}>
+          <p>
+            For each point x, intersect all the members that contain x. The result A(x) is a member, since intersections come from unions and complements. If y is in A(x), then A(y) = A(x): otherwise A(x) without A(y), or A(y) itself, would be a smaller member containing x. So the sets A(x) are the smallest non-empty members, they do not overlap, and they fill X.
+            Every member is the union of the A(x) of its points. Different choices of these pieces give different unions, and there are 2<sup>k</sup> choices.
+          </p>
+        </TheoremProof>
+      </DemoSection>
+
+      <DemoSection title="Why “Sigma”: Endless Lists" try="Let the closed intervals grow, and compare the union of the first few with the union of all." demo={<EndlessUnions />} minHeight={900}>
+        <Prose>
+          The sigma stands for sums that go on for ever. With endless unions allowed, closed intervals make open ones, open ones make closed ones, and together they make single points, the set of fractions, the Cantor set, and nearly every set you will ever meet. The family generated by the intervals is called the <strong>Borel sets</strong>, after Émile Borel.
+        </Prose>
+        <DeepDive title="How far does it go?" accentColor="rose">
+          <p>
+            Start with open sets. Take endless intersections of them, then endless unions of the results, then intersections again. Each round makes sets that the round before did not have. Even after infinitely many rounds something is missing, and the process has to be continued through all the countable ordinals before it closes. See{' '}
+            <ModuleLink href="/set-theory/ordinals-and-the-continuum">Ordinals and the Continuum</ModuleLink> for what that means.
+          </p>
+          <p>
+            Even so, there are only as many Borel sets as there are real numbers, while there are strictly more sets of real numbers than that. Most sets are not Borel. In 1905 Henri Lebesgue claimed that the shadow of a Borel set in the plane on a line is always Borel. About ten years later a student, Mikhail Suslin, found that this is false, and a new subject,
+            descriptive set theory, grew out of the mistake. The shadows are still measurable.
+          </p>
+        </DeepDive>
+      </DemoSection>
+
+      <SummaryCard title="Key Takeaways" theme="rose">
+        <ul className="space-y-2 text-sm">
+          <li>A sigma-algebra lists the sets that may be measured, or the questions that have answers.</li>
+          <li>It is closed under complements and under unions of lists. The finite ones are made of zones, and have 2, 4, 8, 16 … members.</li>
+          <li>Endless unions make genuinely new sets: open from closed, and all the Borel sets from intervals.</li>
         </ul>
-      </section>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also: <ModuleLink href="/topology/open-sets">Open Sets</ModuleLink> for the other famous family of sets, <ModuleLink href="/set-theory/set-operations">Set Operations</ModuleLink>, and <LessonLink slug="building-measures">Building Measures</LessonLink> for how the right sigma-algebra picks itself.
+        </p>
+      </SummaryCard>
     </MeasureTheoryPageLayout>
   );
 }

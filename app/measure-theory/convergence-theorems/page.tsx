@@ -1,154 +1,77 @@
-'use client';
-
-import { MeasureTheoryPageLayout } from '@/components/MeasureTheory/MeasureTheoryPageLayout';
+import React from 'react';
+import { PageHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
-import { ConvergenceTheoremsDemo } from '@/components/MeasureTheory/ConvergenceTheoremsDemo';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Formula, Theorem, TheoremProof } from '@/components/ProofTechniques/shared/Proof';
+import { MeasureTheoryPageLayout } from '@/components/MeasureTheory/MeasureTheoryPageLayout';
+import { DemoSection, LessonLink, Prose } from '@/components/MeasureTheory/shared/DemoSection';
+import { ConvergenceTheoremsDemo } from '@/components/MeasureTheory/Limits/ConvergenceTheoremsDemo';
+import { WhereAreaEscapes } from '@/components/MeasureTheory/Limits/WhereAreaEscapes';
+import { FatouCells } from '@/components/MeasureTheory/Limits/FatouCells';
 
 export default function ConvergenceTheoremsPage() {
   return (
     <MeasureTheoryPageLayout slug="convergence-theorems">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          When Can We Swap Limits and Integrals?
-        </h2>
-        <p className="text-foreground/80">
-          A sequence of functions can shrink to zero at every point while the area under each one
-          stays the same. Three theorems say exactly when the limit of the areas equals the area of
-          the limit.
+      <PageHeader title="The Convergence Theorems" theme="rose">
+        <p>
+          A spike of area 1 grows taller and thinner. At every point but one its height is soon 0, so the limit has area 0. Yet no spike ever had an area other than 1. When may a limit be moved through an integral? Lebesgue’s theory answers with three short theorems, and they are the main reason why analysts took it up.
         </p>
-      </section>
+      </PageHeader>
 
-      {/* Interactive Demo */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Visualizing the Convergence Theorems
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick a theorem, then drag the slider to draw more of the sequence. Compare each ∫fₙ in the
-          legend with the integral of the limit: under Fatou&apos;s Lemma they can stay apart.
-        </p>
-        <ConvergenceTheoremsDemo />
-        <DeepDive title="When Can We Swap Limits and Integrals?" accentColor="rose">
-          <p>
-            One of the central questions in analysis is: given a sequence of functions fₙ → f, when
-            does ∫ fₙ → ∫ f? In other words, when can we interchange the limit and the integral?
-            This interchange is not always valid — there are simple examples where fₙ → 0 pointwise
-            yet ∫ fₙ → ∞, or where ∫ fₙ → c ≠ ∫ f. The convergence theorems of Lebesgue theory
-            provide precise conditions under which the interchange is justified.
-          </p>
-          <p>
-            The three pillars are the <strong>Monotone Convergence Theorem</strong> (MCT),
-            <strong> Fatou&apos;s Lemma</strong>, and the <strong>Dominated Convergence Theorem</strong>
-            (DCT). Together, they form the backbone of Lebesgue integration theory. MCT handles
-            increasing sequences, Fatou&apos;s Lemma provides a universal one-sided inequality, and
-            DCT covers the most common case in applications — sequences bounded by an integrable
-            function.
-          </p>
-          <p>
-            These results have no adequate analogues in Riemann integration theory. They are the
-            primary reason the Lebesgue integral is preferred in modern analysis, PDE theory,
-            probability, and physics. Mastering them is essential for any serious work in these
-            fields.
-          </p>
-        </DeepDive>
-        <DeepDive title="The Monotone Convergence Theorem" accentColor="rose">
-          <p>
-            <strong>Theorem (MCT):</strong> Let (fₙ) be a sequence of non-negative measurable
-            functions with fₙ ≤ fₙ₊₁ for all n (i.e., the sequence is increasing). Let
-            f = limₙ fₙ (which exists in [0, ∞] by monotonicity). Then ∫ f dμ = limₙ ∫ fₙ dμ.
-          </p>
-          <p>
-            The MCT says that for <em>increasing</em> sequences of non-negative functions, we can
-            always pass the limit through the integral. No additional hypotheses are needed beyond
-            monotonicity and non-negativity. The result is remarkable because the limit function f
-            might not even be bounded — the theorem allows ∫ f = ∞.
-          </p>
-          <p>
-            The MCT is used constantly in the construction of the Lebesgue integral itself (to extend
-            from simple functions to general non-negative functions), in the proof of Fubini&apos;s
-            theorem, and whenever we need to integrate a series term-by-term: if gₙ ≥ 0, then
-            ∫ Σₙ gₙ = Σₙ ∫ gₙ (by applying MCT to the partial sums).
-          </p>
-          <p>
-            The hypotheses are sharp: without monotonicity or non-negativity, the conclusion can
-            fail. For example, fₙ = n · χ<sub>(0, 1/n)</sub> satisfies ∫ fₙ = 1 for all n but
-            fₙ → 0 pointwise, so limₙ ∫ fₙ = 1 ≠ 0 = ∫ limₙ fₙ. This sequence is not monotone
-            increasing, so MCT does not apply.
-          </p>
-        </DeepDive>
-        <DeepDive title="Fatou&apos;s Lemma" accentColor="rose">
-          <p>
-            <strong>Lemma (Fatou):</strong> If (fₙ) is a sequence of non-negative measurable
-            functions, then ∫ lim inf fₙ dμ ≤ lim inf ∫ fₙ dμ. In words: the integral of the
-            lim inf is at most the lim inf of the integrals. Fatou&apos;s Lemma requires only
-            non-negativity — no monotonicity, no domination, no pointwise convergence.
-          </p>
-          <p>
-            The inequality in Fatou&apos;s Lemma can be <strong>strict</strong>. Consider
-            fₙ = n · χ<sub>(0, 1/n)</sub> on [0, 1]. Then fₙ → 0 pointwise, so lim inf fₙ = 0
-            and ∫ lim inf fₙ = 0. But ∫ fₙ = 1 for every n, so lim inf ∫ fₙ = 1. We get
-            0 &lt; 1, a strict inequality. Mass can &quot;escape to infinity&quot; (or concentrate
-            and then vanish), and Fatou&apos;s Lemma only guarantees a lower bound.
-          </p>
-          <p>
-            Despite the inequality going only one way, Fatou&apos;s Lemma is an indispensable tool.
-            It is used in the proof of the Dominated Convergence Theorem, in establishing existence
-            results via weak convergence, and throughout probability theory (e.g., proving that
-            expectations of non-negative random variables are lower semicontinuous under convergence
-            in distribution). It is often the first result applied when analyzing a sequence of
-            integrals.
-          </p>
-        </DeepDive>
-        <DeepDive title="The Dominated Convergence Theorem" accentColor="rose">
-          <p>
-            <strong>Theorem (DCT):</strong> Let (fₙ) be a sequence of measurable functions with
-            fₙ → f pointwise almost everywhere. Suppose there exists an integrable function g ≥ 0
-            with |fₙ| ≤ g for all n (the <strong>dominating function</strong>). Then f is
-            integrable, and ∫ f dμ = limₙ ∫ fₙ dμ. Moreover, ∫ |fₙ − f| dμ → 0 (convergence in
-            L¹).
-          </p>
-          <p>
-            The DCT is the most widely used convergence theorem in practice. Its hypotheses are easy
-            to check: find a single integrable function that bounds the entire sequence. The
-            conclusion is strong: not only do the integrals converge, but convergence holds in the
-            L¹ norm. The DCT is used to differentiate under the integral sign, to justify
-            term-by-term integration of series, and throughout probability theory (e.g., computing
-            expectations of transformed random variables).
-          </p>
-          <p>
-            The proof of DCT is elegant: apply Fatou&apos;s Lemma to the non-negative functions
-            g + fₙ and g − fₙ separately, then combine. The dominating function g absorbs the
-            &quot;escape of mass&quot; that would otherwise cause the inequality in Fatou&apos;s
-            Lemma to be strict.
-          </p>
-          <p>
-            <strong>Example:</strong> Let fₙ(x) = sin(x/n) / (1 + x²) for x ∈ ℝ. Then
-            fₙ → 0 pointwise, and |fₙ(x)| ≤ 1/(1 + x²) = g(x), which is integrable (∫ g = π).
-            By DCT, ∫ fₙ → ∫ 0 = 0. Without the DCT, establishing this would require ad hoc
-            estimates for each specific sequence.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The &quot;escape of mass&quot; phenomenon — where a
-            sequence of functions with constant integral converges pointwise to zero — is the
-            fundamental obstruction to interchanging limits and integrals. MCT prevents it via
-            monotonicity, and DCT prevents it via domination. Fatou&apos;s Lemma acknowledges it
-            and gives the best possible one-sided bound.
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="Three Theorems and Their Conditions" try="Pick a theorem, press Run, and watch the bars. Then switch the condition on and run it again." demo={<ConvergenceTheoremsDemo />} minHeight={900}>
+        <Theorem name="Monotone convergence, Beppo Levi 1906" accent="rose">
+          If 0 ≤ f<sub>1</sub> ≤ f<sub>2</sub> ≤ … at every point, then the integral of the limit is the limit of the integrals. Infinite values are allowed.
+        </Theorem>
+        <Theorem name="Fatou’s lemma, 1906" accent="rose">
+          If no f<sub>n</sub> is negative, then ∫ lim inf f<sub>n</sub> ≤ lim inf ∫ f<sub>n</sub>.
+        </Theorem>
+        <Theorem name="Dominated convergence, Lebesgue" accent="rose">
+          If f<sub>n</sub> → f at almost every point, and |f<sub>n</sub>| ≤ g for one function g with a finite integral, then ∫ f<sub>n</sub> → ∫ f.
+        </Theorem>
+      </DemoSection>
 
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-rose-50 to-pink-50 dark:from-rose-900/20 dark:to-pink-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>Monotone Convergence: if 0 ≤ fₙ ↗ f, then ∫ fₙ → ∫ f.</li>
-          <li>Fatou&apos;s Lemma: ∫ lim inf fₙ ≤ lim inf ∫ fₙ, and mass can escape.</li>
-          <li>Dominated Convergence: if |fₙ| ≤ g with g integrable and fₙ → f, then ∫ fₙ → ∫ f.</li>
+      <DemoSection title="Where the Area Escapes" try="Drag the amber point over the map. Cross the white line and see the verdict change." demo={<WhereAreaEscapes />} minHeight={920}>
+        <Prose>
+          Block number n has height n<sup>a</sup> and stands on the interval from 0 to n<sup>−b</sup>, so its area is n<sup>a−b</sup>. The map shows what becomes of every such family. Area can leave upwards, over a single point, or sideways, along an endless axis.
+        </Prose>
+        <Prose>
+          The dashed curve is the least ceiling over the whole family. Where its area is finite, dominated convergence applies. On and beyond the white line it is infinite, except in the middle of the map, where the blocks do not change at all. In this family a ceiling is just what decides whether area escapes. In general it is a safe condition and not a necessary one: blocks of height 1 and width 1/n, set side by side along the axis, have areas that go to 0, but all together they need a ceiling of infinite area.
+        </Prose>
+      </DemoSection>
+
+      <DemoSection title="Beat Fatou" try="Tap the cells to change the heights, and try to make the first number larger than the second." demo={<FatouCells />} minHeight={760}>
+        <TheoremProof
+          kind="Theorem"
+          name="dominated convergence, from Fatou"
+          accent="rose"
+          statement={<>If f<sub>n</sub> → f at almost every point and |f<sub>n</sub>| ≤ g with ∫ g finite, then ∫ f<sub>n</sub> → ∫ f.</>}
+        >
+          <p>Neither g + f<sub>n</sub> nor g − f<sub>n</sub> is ever negative. Fatou’s lemma for each of them gives</p>
+          <Formula>
+            ∫ g + ∫ f ≤ ∫ g + lim inf ∫ f<sub>n</sub>, and ∫ g − ∫ f ≤ ∫ g − lim sup ∫ f<sub>n</sub>.
+          </Formula>
+          <p>
+            Since ∫ g is finite it can be taken away on both sides, and lim sup ∫ f<sub>n</sub> ≤ ∫ f ≤ lim inf ∫ f<sub>n</sub>. The lower limit is never above the upper one, so both are equal to ∫ f.
+          </p>
+        </TheoremProof>
+        <DeepDive title="Why Fatou’s lemma holds" accentColor="rose">
+          <p>
+            Let g<sub>n</sub> be the greatest lower bound of f<sub>n</sub>, f<sub>n+1</sub>, f<sub>n+2</sub> and so on, point by point. It lies below all of them, so ∫ g<sub>n</sub> is at most each of their integrals. As n grows, fewer functions are left to compare, so g<sub>n</sub> rises, and its limit is the lower limit of the f<sub>n</sub>. Monotone convergence then takes the integral through. The demo shows the same thing with a pattern that repeats, where g<sub>n</sub> is the row of teal bars from the start.
+          </p>
+        </DeepDive>
+      </DemoSection>
+
+      <SummaryCard title="Key Takeaways" theme="rose">
+        <ul className="space-y-2 text-sm">
+          <li>Rising functions that are never negative always take their integrals with them.</li>
+          <li>For functions that are never negative, area may be lost in the limit but never gained.</li>
+          <li>One ceiling with finite area over the whole sequence stops area from escaping.</li>
+          <li>Such a ceiling is a safe condition. Some sequences behave well without one.</li>
         </ul>
-      </section>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also: <LessonLink slug="modes-of-convergence">Modes of Convergence</LessonLink> for what “converge” may mean, <ModuleLink href="/fourier/convergence-and-gibbs">Convergence and Gibbs</ModuleLink> for limits of waves, and <ModuleLink href="/real-analysis">Real Analysis</ModuleLink> for limits of functions.
+        </p>
+      </SummaryCard>
     </MeasureTheoryPageLayout>
   );
 }

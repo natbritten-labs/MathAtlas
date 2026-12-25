@@ -1,132 +1,59 @@
-'use client';
-
+import React from 'react';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Formula } from '@/components/ProofTechniques/shared/Proof';
 import { GroupTheoryPageLayout } from '@/components/GroupTheory/GroupTheoryPageLayout';
-import { DeepDive } from '@/components/shared/DeepDive';
-import { SylowSubgroupFinder } from '@/components/GroupTheory/SylowTheorems/SylowSubgroupFinder';
-import { SylowCountingVerifier } from '@/components/GroupTheory/SylowTheorems/SylowCountingVerifier';
-import { ConjugacyAnimator } from '@/components/GroupTheory/SylowTheorems/ConjugacyAnimator';
+import { Closing, Drawer, Fact, LessonLink, Opening, Part, Prose } from '@/components/GroupTheory/shared/Lesson';
+import { ConjugacyAnimator } from '@/components/GroupTheory/Sylow/ConjugacyAnimator';
+import { SylowCountingVerifier } from '@/components/GroupTheory/Sylow/SylowCountingVerifier';
+import { SylowSubgroupFinder } from '@/components/GroupTheory/Sylow/SylowSubgroupFinder';
 
 export default function SylowTheoremsPage() {
   return (
     <GroupTheoryPageLayout slug="sylow-theorems">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Sylow Theorems
-        </h2>
-        <p className="text-foreground/80">
-          Lagrange&apos;s theorem says which subgroup sizes are possible. The
-          Sylow theorems promise that subgroups of prime-power size really
-          exist, and count them.
-        </p>
-      </section>
+      <Opening title="Sylow Theorems">
+        Lagrange’s theorem says which sizes a subgroup may have, but not that any of them occurs. In 1872 the Norwegian schoolteacher Ludwig Sylow showed that some must. From nothing but the order of a group, you can name subgroups it has to contain and come close to counting them.
+      </Opening>
 
-      {/* Demo 1: Finder */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Sylow Subgroup Finder
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Select a group and a prime p to highlight its Sylow p-subgroups on the
-          Cayley diagram. Click between them to see where each one sits.
-        </p>
-        <SylowSubgroupFinder />
-        <DeepDive title="Sylow Theorems" accentColor="teal">
-          <p>
-            Lagrange&apos;s theorem tells us what subgroup orders are <em>possible</em>.
-            The <strong>Sylow theorems</strong> go further: for prime-power orders, they
-            guarantee subgroups <em>exist</em>, constrain how many there can be, and reveal
-            that they are all conjugate to each other.
-          </p>
-          <p>
-            If |G| = p<sup>k</sup> · m where p does not divide m, a <strong>Sylow p-subgroup</strong> has
-            order p<sup>k</sup>. The three Sylow theorems say: (1) at least one exists, (2) all are
-            conjugate, and (3) the count n<sub>p</sub> divides m and satisfies n<sub>p</sub> = 1 mod p.
-          </p>
-        </DeepDive>
-        <DeepDive title="Sylow Subgroup Finder" accentColor="teal">
-          <p>
-            Select a group and a prime p. All Sylow p-subgroups are highlighted on the Cayley
-            diagram. Toggle between them to see how they sit inside the group.
-          </p>
-          <p>
-            <strong>Key insight:</strong> When there is only one Sylow p-subgroup, it must
-            be normal (conjugation cannot move it anywhere else). This is a powerful tool
-            for proving a group is not simple.
-          </p>
-          <p>
-            <strong>Unique = normal</strong> -- if n<sub>p</sub> = 1, the Sylow p-subgroup is normal; when 1 &lt; p<sup>k</sup> &lt; |G| this is a proper nontrivial normal subgroup, so G is not simple
-          </p>
-        </DeepDive>
-      </section>
+      <Part title="Axes You Can Carry" intro="Each colour is one Sylow subgroup, seen as the axes of its turns. Tap the tip of another axis, and a turn of the solid carries the chosen subgroup there." demo={<ConjugacyAnimator />} minHeight={900}>
+        <Fact name="Sylow, 1872">
+          Let <em>p</em><sup><em>k</em></sup> be the largest power of a prime <em>p</em> that divides the order of a finite group. Then the group has a subgroup of order <em>p</em><sup><em>k</em></sup>. All of them are conjugate, and their number leaves remainder 1 when divided by <em>p</em> and divides the order over <em>p</em><sup><em>k</em></sup>.
+        </Fact>
+      </Part>
 
-      {/* Demo 2: Counting */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Counting Verification
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Select a group and check each prime: the number n<sub>p</sub> of Sylow
-          p-subgroups must divide |G|/p<sup>k</sup> and leave remainder 1 mod p.
-        </p>
-        <SylowCountingVerifier />
-        <DeepDive title="Counting Verification" accentColor="teal">
+      <Part title="Why They Must Exist" intro="Take every set of the right number of elements, and let the group push the sets around. Each disc is an orbit, with its size written in it. Tap one to see its sets move." demo={<SylowSubgroupFinder />} minHeight={1000}>
+        <Drawer title="The count behind the proof">
           <p>
-            Verify the Sylow counting constraints for each prime dividing |G|. The number
-            n<sub>p</sub> of Sylow p-subgroups must divide |G|/p<sup>k</sup> and be congruent to 1 mod p.
+            Write the order as <em>n</em> = <em>p<sup>k</sup>m</em> with <em>m</em> not divisible by <em>p</em>, and let <em>q</em> = <em>p<sup>k</sup></em>. The number of sets with <em>q</em> elements is
+          </p>
+          <Formula>
+            <em>n</em>(<em>n</em> − 1)(<em>n</em> − 2) … (<em>n</em> − <em>q</em> + 1) ÷ <em>q</em>(<em>q</em> − 1)(<em>q</em> − 2) … 1.
+          </Formula>
+          <p>
+            Pair each factor <em>n</em> − <em>i</em> above with <em>q</em> − <em>i</em> below. The same power of <em>p</em> divides both, because it is the power that divides <em>i</em> (and for <em>i</em> = 0 both contain exactly <em>q</em>). So every <em>p</em> cancels, and the number of sets is not a multiple of <em>p</em>.
           </p>
           <p>
-            <strong>Key insight:</strong> These counting constraints are often enough to
-            determine n<sub>p</sub> exactly. For S3 (order 6 = 2 · 3): n<sub>3</sub> must divide 2 and equal
-            1 mod 3, so n<sub>3</sub> = 1. The unique Sylow 3-subgroup is the rotation subgroup.
+            Some orbit must then have a size that <em>p</em> does not divide. Orbit times stabiliser is <em>n</em>, so <em>q</em> divides the size of the stabiliser. On the other hand, take an element <em>x</em> of the set. The elements that keep the set in place send <em>x</em> to different elements of the set, so there are at most <em>q</em> of them. The stabiliser has exactly <em>q</em>.
           </p>
-        </DeepDive>
-      </section>
+          <p>Helmut Wielandt found this proof in 1959. It says that the subgroup exists and it finds one, too.</p>
+        </Drawer>
+      </Part>
 
-      {/* Demo 3: Conjugacy */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Conjugacy of Sylow Subgroups
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick a group, a prime and two Sylow subgroups, then press Find
-          conjugator. It finds an element g with gPg⁻¹ = Q.
-        </p>
-        <ConjugacyAnimator />
-        <DeepDive title="Conjugacy of Sylow Subgroups" accentColor="teal">
-          <p>
-            Pick two Sylow p-subgroups and find an element g that conjugates one to the other:
-            gPg⁻¹ = Q. This is Sylow&apos;s second theorem in action -- all Sylow p-subgroups
-            are &quot;the same subgroup in different positions.&quot;
-          </p>
-          <p>
-            <strong>Key insight:</strong> Conjugacy means Sylow p-subgroups are
-            structurally identical -- they are isomorphic copies of each other positioned
-            differently within G. The number of them equals the index [G : N<sub>G</sub>(P)].
-          </p>
-        </DeepDive>
-      </section>
+      <Part title="Orders That Cannot Be Simple" intro="A simple group has no normal subgroup but itself and the identity. Switch on an argument, and it crosses out every order it can deal with. Tap an order to see why." demo={<SylowCountingVerifier />} minHeight={1000}>
+        <Prose>
+          The arguments cross out almost everything. What stands at 60 and 168 stands for good: there is a simple group of each of those orders, the turns of the icosahedron and the group called PSL(2, 7). For a few others, such as 90 and 120, a finer argument is needed. <LessonLink slug="building-blocks">Building Blocks</LessonLink> shows why the group of order 60 is simple.
+        </Prose>
+      </Part>
 
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-teal-50 to-cyan-50 dark:from-teal-900/20 dark:to-cyan-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>
-            <strong>Sylow 1 (existence)</strong> -- a subgroup of each prime-power order p<sup>k</sup> dividing |G| exists
-          </li>
-          <li>
-            <strong>Sylow 2 (conjugacy)</strong> -- all Sylow p-subgroups are conjugate; structurally identical
-          </li>
-          <li>
-            <strong>Sylow 3 (counting)</strong> -- n<sub>p</sub> divides |G|/p<sup>k</sup> and n<sub>p</sub> = 1 mod p
-          </li>
-          <li>
-            <strong>Unique = normal</strong> -- if n<sub>p</sub> = 1, the Sylow p-subgroup is normal
-          </li>
-        </ul>
-      </section>
+      <Closing
+        points={[
+          'For each prime power that goes fully into the order there is a subgroup of that size.',
+          'Sylow subgroups for the same prime are all conjugate, so they are all alike.',
+          'Their number leaves remainder 1 when divided by the prime. If the only number allowed is one, the subgroup is normal.',
+          'Counting alone shows that groups of most orders are not simple.',
+        ]}
+      >
+        <ModuleLink href="/simple-groups/what-are-simple-groups">What Are Simple Groups?</ModuleLink>
+      </Closing>
     </GroupTheoryPageLayout>
   );
 }

@@ -1,15 +1,11 @@
-Welcome to Visual Group Theory. We begin where group theory itself began -- with the symmetries of shapes.
+Look away for a moment while a friend turns a cube. If it fills the same space as before, you have no way to tell that anything happened. A symmetry is a move like that. It is something you can do to a thing that leaves it looking exactly as it did.
 
-Take an equilateral triangle. You can rotate it 120 degrees and it looks the same. Rotate again by 120 degrees -- still the same. A third rotation brings you back to the start. You can also flip the triangle over any of its three axes of symmetry. That gives six symmetries total: three rotations (including doing nothing) and three reflections.
+In the first demo you can take hold of a cube and turn it until it fits its teal outline again. The faces are numbered, so you can tell the positions apart. There are twenty-four of them. Any of the six faces can come to the front, and each can then be spun four ways. Try two turns in a row about different axes. The result is always a single turn about some axis, which Leonhard Euler proved in the eighteenth century.
 
-Each symmetry is completely described by what it does to the vertices. Label them 0, 1, 2. A 120-degree rotation sends 0 to 1, 1 to 2, and 2 to 0. This is a permutation -- a rearrangement of the labels. Every symmetry of the triangle corresponds to exactly one permutation of three objects, and vice versa. The six symmetries of the triangle are precisely the six permutations of three elements.
+The second demo has two mirrors, one blue and one yellow, that cross at a point. Scribble on the picture and your white drawing is copied all the way round. Reflect in one mirror and then the other, and you have made a turn, by twice the angle between them. When that angle fits neatly into a half circle, the copies close up, and you have the symmetries of a regular polygon. At other angles they may never close at all.
 
-Now here is the key observation: if you compose two symmetries -- do one, then the other -- the result is always another symmetry. Rotate by 120 degrees, then reflect: the combined effect is the same as a different reflection. This composition operation turns the set of symmetries into a mathematical structure called a group.
+The third demo asks whether order matters. Two cards are given the same list of moves, but the second card does the list backwards. Turn and flip, or flip and turn, and they usually end up different. Socks and shoes have the same problem.
 
-The group of symmetries of a regular n-gon is called the dihedral group, written D sub n. It has 2n elements: n rotations and n reflections. For the triangle, D3 has 6 elements. For the square, D4 has 8. For the pentagon, D5 has 10.
+Because the order matters, we have to agree how to write it down. In this module a product is read from left to right. The letters a b mean do a, and then do b. Many books do the opposite, so check before you compare.
 
-Something remarkable happens with generators. You do not need to list all 2n symmetries individually. Just two will do: one rotation r by 360 over n degrees, and one reflection s. Every other symmetry can be written as a composition of r's and s's. For example, rotation by 240 degrees is r composed with r, written r squared. The reflection across a different axis is s composed with r.
-
-Try the interactive symmetry explorer to see this in action. Choose a polygon, click symmetry buttons, and watch the color-coded vertices animate to their new positions. Then use the dihedral generator to watch how BFS-style discovery from just r and s produces every element of the group.
-
-The composition demo lets you pick two symmetries and see their effect applied step by step. Notice that order matters: r then s is different from s then r. The dihedral group is non-commutative for n at least 3. This is your first encounter with the distinction between abelian and non-abelian groups, a theme that runs through all of group theory.
+What you have been collecting is a group: a set of moves that can be combined and undone, with doing nothing counted as one of them.

@@ -3,37 +3,22 @@
 import React from 'react';
 import { ModulePageLayout, ModuleConfig } from '@/components/shared/ModulePageLayout';
 import { ElectromagnetismIcon } from '@/components/shared/ModuleIcons';
-import {
-  getElectromagnetismPageInfo,
-  getPreviousElectromagnetismPage,
-  getNextElectromagnetismPage,
-} from '@/lib/electromagnetism-config';
+import { lessonNavigation } from '@/lib/lesson-navigation';
+import { ELECTROMAGNETISM_PAGES } from '@/lib/electromagnetism-config';
 
-const ELECTROMAGNETISM_CONFIG: ModuleConfig = {
+const CONFIG: ModuleConfig = {
   name: 'Electromagnetism',
   route: '/electromagnetism',
   accentColor: 'purple',
   icon: <ElectromagnetismIcon />,
 };
 
-interface ElectromagnetismPageLayoutProps {
-  slug: string;
-  children: React.ReactNode;
-}
+const navigation = lessonNavigation(ELECTROMAGNETISM_PAGES);
 
-export function ElectromagnetismPageLayout({
-  slug,
-  children,
-}: ElectromagnetismPageLayoutProps) {
+export function ElectromagnetismPageLayout({ slug, children }: { slug: string; children: React.ReactNode }) {
   return (
-    <ModulePageLayout
-      slug={slug}
-      moduleConfig={ELECTROMAGNETISM_CONFIG}
-      getPageInfo={getElectromagnetismPageInfo}
-      getPreviousPage={getPreviousElectromagnetismPage}
-      getNextPage={getNextElectromagnetismPage}
-    >
-      {children}
+    <ModulePageLayout slug={slug} moduleConfig={CONFIG} {...navigation}>
+      <div className="space-y-12">{children}</div>
     </ModulePageLayout>
   );
 }

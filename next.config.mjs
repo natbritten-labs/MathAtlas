@@ -68,6 +68,14 @@ const nextConfig = {
       { source: '/embed/game-theory--auctions--auction-simulator', destination: '/embed/auctions-and-market-design--four-classic-auctions--format-tally', permanent: true },
       { source: '/embed/game-theory--matching--gale-shapley-demo', destination: '/embed/auctions-and-market-design--stable-matching--proposal-stepper', permanent: true },
       { source: '/embed/game-theory--nash-equilibrium--payoff-matrix-builder', destination: '/embed/game-theory--payoff-matrices--payoff-matrix-builder', permanent: true },
+      // Demos that Mathematical Logic replaced when it was rebuilt.
+      { source: '/embed/logic--logic-in-practice--sat-solver-demo', destination: '/embed/logic--sat-solvers--fight-the-solver', permanent: true },
+      { source: '/embed/logic--logic-in-practice--logic-circuit-builder-demo', destination: '/embed/logic--logic-in-practice--two-adders', permanent: true },
+      { source: '/embed/logic--normal-forms--logic-gate-demo', destination: '/embed/logic--logic-in-practice--two-adders', permanent: true },
+      { source: '/embed/logic--predicate-logic--quantifier-playground-demo', destination: '/embed/logic--predicate-logic--sky-sentences', permanent: true },
+      { source: '/embed/logic--predicate-logic--prenex-normal-form-demo', destination: '/embed/logic--predicate-logic--order-of-quantifiers', permanent: true },
+      { source: '/embed/logic--natural-deduction--proof-rule-cards-demo', destination: '/embed/logic--natural-deduction--proof-tree-builder-demo', permanent: true },
+      { source: '/embed/logic--soundness-completeness--syntax-semantics-demo', destination: '/embed/logic--soundness-completeness--completeness-explorer-demo', permanent: true },
       // Real Analysis demos that moved or were replaced when the module was rebuilt.
       ...[
         ['continuity--discontinuity-gallery', 'continuity--epsilon-delta-demo'],

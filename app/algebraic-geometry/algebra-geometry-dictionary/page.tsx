@@ -1,230 +1,85 @@
-import type { Metadata } from 'next';
-import { AlgebraicGeometryPageLayout } from '@/components/AlgebraicGeometry/AlgebraicGeometryPageLayout';
-import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
+import React from 'react';
+import { PageHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
-import { DictionaryExplorer } from '@/components/AlgebraicGeometry/AlgebraDict/DictionaryExplorer';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Formula, TheoremProof } from '@/components/ProofTechniques/shared/Proof';
+import { AlgebraicGeometryPageLayout } from '@/components/AlgebraicGeometry/AlgebraicGeometryPageLayout';
+import { DemoSection, LessonLink, Prose } from '@/components/AlgebraicGeometry/shared/DemoSection';
+import { DictionaryExplorer } from '@/components/AlgebraicGeometry/Dictionary/DictionaryExplorer';
+import { ArrowsReverse } from '@/components/AlgebraicGeometry/Dictionary/ArrowsReverse';
+import { IntoPieces } from '@/components/AlgebraicGeometry/Dictionary/IntoPieces';
 
-export const metadata: Metadata = {
-  title: 'The Algebra–Geometry Dictionary | Algebraic Geometry | MathAtlas',
-  description:
-    'The fundamental correspondence between commutative algebra and geometry: rings ↔ spaces, ideals ↔ subvarieties, prime ideals ↔ irreducible varieties.',
-};
+const ROWS: [string, string][] = [
+  ['a variety', 'an ideal that contains every polynomial with a power in it'],
+  ['a smaller variety inside it', 'a larger ideal'],
+  ['a point', 'a maximal ideal'],
+  ['a variety in one piece', 'a prime ideal'],
+  ['two varieties put together', 'the overlap of two ideals'],
+  ['where two varieties meet', 'the sum of two ideals, with roots of its members added'],
+  ['a map from X to Y', 'a homomorphism from functions on Y to functions on X'],
+];
 
-export default function AlgebraGeometryDictionaryPage() {
+export default function DictionaryPage() {
   return (
     <AlgebraicGeometryPageLayout slug="algebra-geometry-dictionary">
       <PageHeader title="The Algebra–Geometry Dictionary" theme="violet">
         <p>
-          Every shape in algebraic geometry has an algebraic twin. This page is the phrasebook:
-          rings and ideals on one side, curves and points on the other.
+          A shape can be described by the points in it, or by the polynomials that are zero on it. The two descriptions hold the same information, so anything you do on one side has a counterpart on the other. Often one side is much easier.
         </p>
       </PageHeader>
 
-      {/* Demo: Interactive Dictionary */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="The Dictionary"
-          theme="violet"
-          description={
-            <p>
-              Pick an entry to see the algebra on the left and the matching picture on the right.
-              Compare the circle with the entry that adds y &minus; x: the variety shrinks to two points.
-            </p>
-          }
-        />
-        <DictionaryExplorer />
-        <DeepDive title="Polynomial Ring k[x, y] ↔ Affine Plane A²" accentColor="violet">
+      <DemoSection title="Four Things to Do with Ideals" try="Drag the two shapes about, and watch what adding their equations leaves. Then divide." demo={<DictionaryExplorer />} minHeight={900}>
+        <Prose>
+          The <strong>ideal</strong> of some equations is the set of everything that follows from them by multiplying with polynomials and adding. More equations mean fewer points. So adding ideals makes shapes smaller, and intersecting ideals makes them larger. The dictionary turns everything upside down.
+        </Prose>
+        <TheoremProof kind="Fact" name="products and unions" statement="Over any field, V(I · J) = V(I) ∪ V(J)." accent="violet">
+          <p>If p lies in V(I), then every f in I is zero at p, so every product f · g with g in J is zero there, and p lies in V(I · J). The same holds for V(J).</p>
+          <p>Suppose p is in neither. Then some f in I has f(p) ≠ 0 and some g in J has g(p) ≠ 0. In a field a product of non-zero numbers is not zero, so f · g is not zero at p, and p is not in V(I · J).</p>
+        </TheoremProof>
+        <div className="overflow-x-auto rounded-lg border">
+          <table className="w-full text-left text-sm">
+            <caption className="p-3 text-left text-xs text-muted-foreground">The dictionary over the complex numbers</caption>
+            <thead className="border-b bg-muted/50"><tr><th scope="col" className="p-2.5 font-semibold">Geometry</th><th scope="col" className="p-2.5 font-semibold">Algebra</th></tr></thead>
+            <tbody className="divide-y">
+              {ROWS.map(([a, b]) => <tr key={a}><td className="p-2.5">{a}</td><td className="p-2.5 text-muted-foreground">{b}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+        <Prose>
+          The first line of the table is <LessonLink slug="nullstellensatz">The Nullstellensatz</LessonLink>: it says that no shape is described by two different ideals of that kind. Over the real numbers the table fails. The equations x<sup>2</sup> + 1 = 0 and 1 = 0 have the same real picture, namely nothing.
+        </Prose>
+      </DemoSection>
+
+      <DemoSection title="Arrows Turn Round" try="Move the green point, then change the map and watch where the curve comes from." demo={<ArrowsReverse />} minHeight={860}>
+        <Prose>
+          A polynomial map carries points from one plane to another. A function lives at the far end: feed it the image of a point and it becomes a function on the near end. So a map of shapes from X to Y gives a map of functions from Y to X. Over the complex numbers, every homomorphism between the rings of functions that fixes the constants comes from exactly one map of shapes.
+        </Prose>
+        <Formula>g(u, v) ⟼ g(u(x, y), v(x, y))</Formula>
+      </DemoSection>
+
+      <DemoSection title="Is It One Curve or Several?" try="Open the disguised curve, then walk x round each special point." demo={<IntoPieces />} minHeight={900}>
+        <Prose>
+          A curve is <strong>irreducible</strong> when its equation has no factors. The real picture is no guide: a smooth cubic can have two real parts and still be one curve. Over the complex numbers there is a geometric test. Fix x and look at the values of y. Let x wander round and come back. If some walk takes any one value of y to any other, there is one piece.
+        </Prose>
+        <DeepDive title="Why does walking find the factors?" accentColor="violet">
           <p>
-            Algebraic geometry is built on a profound correspondence: <strong>every geometric
-            concept has an algebraic counterpart</strong>, and vice versa. This dictionary is
-            the Rosetta Stone of the subject — once you internalize it, you can translate
-            freely between the language of rings and ideals and the language of curves and
-            surfaces.
+            Follow the values y<sub>1</sub>, …, y<sub>n</sub> above x. If a group of them is only ever permuted among itself, then the coefficients of the product of (y − y<sub>i</sub>) over that group return to their values after every walk. So they are honest functions of x with no branching, and since they grow no faster than a power of x, they are rational functions. That
+            product is a factor of the equation.
           </p>
-          <p>
-            The polynomial ring <code className="mx-1 px-1 bg-secondary rounded">k[x, y]</code> is
-            the ring of all polynomial &quot;functions&quot; on the affine plane. Each polynomial
-            f(x, y) assigns a value to every point (a, b) in A². The ring structure (addition and
-            multiplication) corresponds to pointwise operations on these functions.
-          </p>
-          <p>
-            More generally, <code className="mx-1 px-1 bg-secondary rounded">k[x₁, ..., xₙ]</code> is
-            the ring of polynomial functions on affine n-space Aⁿ. This is the starting point:
-            the ambient ring encodes the ambient space.{' '}
-            <em className="text-module">
-              (See: Rings &amp; Fields → Polynomial Rings)
-            </em>
-          </p>
+          <p>Computer algebra systems use this idea in earnest to factorise polynomials with inexact coefficients.</p>
         </DeepDive>
-        <DeepDive title="Ideals I ⊂ k[x, y] ↔ Subvarieties V(I) ⊂ A²" accentColor="violet">
-          <p>
-            An ideal I = (f₁, ..., fₘ) determines a variety V(I) = {'{'} p ∈ A² : f₁(p) = ··· = fₘ(p) = 0 {'}'}.
-            The key reversal: <strong>bigger ideal ⇒ smaller variety</strong>. Adding generators to
-            I imposes more equations, so V(I) shrinks.
-          </p>
-          <div className="bg-muted/50 rounded p-4 font-mono text-sm space-y-1">
-            <p><span className="text-module">(0)</span> ⊂ <span className="text-module">(y - x²)</span> ⊂ <span className="text-module">(x, y)</span></p>
-            <p className="text-gray-500">↕ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ↕ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ↕</p>
-            <p><span className="text-purple-600 dark:text-purple-400">A²</span> &nbsp;⊃ <span className="text-purple-600 dark:text-purple-400">parabola</span> &nbsp;&nbsp;⊃ <span className="text-purple-600 dark:text-purple-400">{'{'} origin {'}'}</span></p>
-          </div>
-          <p>
-            The containment reverses! The zero ideal (0) imposes no constraints, so V((0)) = A²
-            (the whole plane). The maximal ideal (x, y) imposes two constraints, cutting down to
-            a single point.{' '}
-            <em className="text-module">
-              (See: Rings &amp; Fields → Ideals)
-            </em>
-          </p>
-        </DeepDive>
-        <DeepDive title="Quotient Ring k[x, y] / I(V) ↔ Functions on V" accentColor="violet">
-          <p>
-            The quotient ring <code className="mx-1 px-1 bg-secondary rounded">k[V] = k[x, y] / I(V)</code> is
-            the <strong>coordinate ring</strong> of V — the ring of polynomial functions
-            restricted to V. Two polynomials f and g that agree on V (meaning f - g ∈ I(V)) are
-            identified in the quotient.
-          </p>
-          <div className="bg-muted/50 rounded p-4 font-mono text-sm">
-            <p className="text-gray-500"># On the circle V(x² + y² - 1):</p>
-            <p>k[V] = k[x, y] / (x² + y² - 1)</p>
-            <p className="text-gray-500"># In this ring, x² + y² = 1, so:</p>
-            <p>x² = 1 - y² &nbsp;&nbsp;<span className="text-gray-500">(geometry constrains algebra)</span></p>
-          </div>
-          <p>
-            The coordinate ring encodes the variety completely: you can recover V from k[V] as
-            the set of maximal ideals of k[V]. This is the <strong>spectrum</strong> construction,
-            which is the foundation of scheme theory.{' '}
-            <em className="text-module">
-              (See: Rings &amp; Fields → Quotient Rings)
-            </em>
-          </p>
-        </DeepDive>
-        <DeepDive title="Prime Ideals ↔ Irreducible Varieties" accentColor="violet">
-          <p>
-            An ideal I is <strong>prime</strong> if fg ∈ I implies f ∈ I or g ∈ I. Geometrically,
-            V(I) is <strong>irreducible</strong> — it cannot be written as a union of two proper
-            subvarieties. This is the algebraic version of &quot;connected in one piece.&quot;
-          </p>
-          <div className="bg-muted/50 rounded p-4 font-mono text-sm space-y-2">
-            <p><span className="text-emerald-500">Prime:</span> (y - x²) → parabola <span className="text-gray-500">(irreducible)</span></p>
-            <p><span className="text-red-500">Not prime:</span> (xy) → x-axis ∪ y-axis <span className="text-gray-500">(reducible: xy = 0 ⟹ x = 0 or y = 0)</span></p>
-            <p><span className="text-emerald-500">Prime:</span> (x) → y-axis <span className="text-gray-500">(irreducible)</span></p>
-          </div>
-          <p>
-            Maximal ideals are prime ideals that are as large as possible — they correspond to
-            individual <strong>points</strong>, the smallest irreducible varieties.{' '}
-            <em className="text-module">
-              (See: Rings &amp; Fields → Ideals, specifically prime vs. maximal)
-            </em>
-          </p>
-        </DeepDive>
-        <DeepDive title="Morphism φ: V → W ↔ Ring Homomorphism φ*: k[W] → k[V]" accentColor="violet">
-          <p>
-            The correspondence is <em>contravariant</em>: bigger ideals correspond to smaller
-            varieties, and a map of varieties going one way induces a ring homomorphism going
-            the other way. This reversal is initially confusing but ultimately powerful — it
-            lets you use the full machinery of commutative algebra to study geometry.
-          </p>
-          <p>
-            A polynomial map φ: V → W between varieties induces a ring homomorphism
-            φ*: k[W] → k[V] going <strong>the other way</strong> — by composition (pullback).
-            If g is a function on W, then φ*(g) = g ∘ φ is a function on V.
-          </p>
-          <div className="bg-muted/50 rounded p-4 font-mono text-sm">
-            <p className="text-gray-500"># Map φ: A¹ → parabola, t ↦ (t, t²)</p>
-            <p className="text-gray-500"># Pullback φ*: k[x, y]/(y - x²) → k[t]</p>
-            <p>φ*(x) = t, &nbsp; φ*(y) = t²</p>
-            <p className="text-gray-500"># Direction reverses! φ goes A¹ → V, but φ* goes k[V] → k[A¹]</p>
-          </div>
-          <p>
-            This <strong>contravariance</strong> is the signature feature of algebraic geometry.
-            It means that the category of affine varieties is equivalent to the <em>opposite</em> of
-            the category of finitely generated reduced k-algebras.{' '}
-            <em className="text-module">
-              (See: Rings &amp; Fields → Homomorphisms)
-            </em>
-          </p>
-        </DeepDive>
-        <DeepDive title="Local Ring at p ↔ Geometry Near a Point p" accentColor="violet">
-          <p>
-            The <strong>local ring</strong> at a point p is obtained by <em>localizing</em> the
-            coordinate ring — allowing division by functions that don&apos;t vanish at p. It
-            captures the geometry of V in an infinitesimal neighborhood of p, discarding
-            information about the rest of the variety.
-          </p>
-          <p>
-            A point is <strong>smooth</strong> (non-singular) if and only if its local ring is
-            a regular local ring — one whose completion is a power series ring k[[x₁, ..., xₙ]]. This
-            is the algebraic version of &quot;the variety looks like affine space near p.&quot;
-            Singularities are precisely the points where the local ring is <em>not</em> regular.
-          </p>
-        </DeepDive>
-        <DeepDive title="The Complete Dictionary" accentColor="violet">
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm text-foreground/80">
-              <thead>
-                <tr className="border-b border-border">
-                  <th className="text-left py-2 pr-4 font-medium text-module">Algebra</th>
-                  <th className="text-left py-2 font-medium text-purple-700 dark:text-purple-300">Geometry</th>
-                </tr>
-              </thead>
-              <tbody className="font-mono text-xs">
-                <tr className="border-b border-gray-100 dark:border-gray-800">
-                  <td className="py-2 pr-4">k[x₁, ..., xₙ]</td>
-                  <td className="py-2">Affine n-space Aⁿ</td>
-                </tr>
-                <tr className="border-b border-gray-100 dark:border-gray-800">
-                  <td className="py-2 pr-4">Ideal I ⊂ k[x₁, ..., xₙ]</td>
-                  <td className="py-2">Subvariety V(I) ⊂ Aⁿ</td>
-                </tr>
-                <tr className="border-b border-gray-100 dark:border-gray-800">
-                  <td className="py-2 pr-4">Radical ideal √I</td>
-                  <td className="py-2">Variety V(I) (same as V(√I))</td>
-                </tr>
-                <tr className="border-b border-gray-100 dark:border-gray-800">
-                  <td className="py-2 pr-4">Prime ideal</td>
-                  <td className="py-2">Irreducible variety</td>
-                </tr>
-                <tr className="border-b border-gray-100 dark:border-gray-800">
-                  <td className="py-2 pr-4">Maximal ideal (x₁-a₁, ..., xₙ-aₙ)</td>
-                  <td className="py-2">Point (a₁, ..., aₙ)</td>
-                </tr>
-                <tr className="border-b border-gray-100 dark:border-gray-800">
-                  <td className="py-2 pr-4">Quotient ring k[V] = k[x]/I(V)</td>
-                  <td className="py-2">Coordinate ring (functions on V)</td>
-                </tr>
-                <tr className="border-b border-gray-100 dark:border-gray-800">
-                  <td className="py-2 pr-4">Ring homomorphism k[W] → k[V]</td>
-                  <td className="py-2">Morphism V → W (contravariant!)</td>
-                </tr>
-                <tr className="border-b border-gray-100 dark:border-gray-800">
-                  <td className="py-2 pr-4">Localization at p</td>
-                  <td className="py-2">Infinitesimal neighborhood of p</td>
-                </tr>
-                <tr className="border-b border-gray-100 dark:border-gray-800">
-                  <td className="py-2 pr-4">Regular local ring</td>
-                  <td className="py-2">Smooth point</td>
-                </tr>
-                <tr className="border-b border-gray-100 dark:border-gray-800">
-                  <td className="py-2 pr-4">Dimension (Krull dimension)</td>
-                  <td className="py-2">Dimension (geometric)</td>
-                </tr>
-                <tr>
-                  <td className="py-2 pr-4">Integral domain</td>
-                  <td className="py-2">Irreducible variety</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </DeepDive>
-      </section>
+      </DemoSection>
 
       <SummaryCard title="Key Takeaways" theme="violet">
         <ul className="space-y-2 text-sm">
-          <li>Polynomials are functions on space; ideals cut out shapes.</li>
-          <li>Bigger ideals give smaller varieties.</li>
-          <li>Prime ideals give shapes that do not split into pieces; maximal ideals give points.</li>
-          <li>Maps between shapes give ring maps in the opposite direction.</li>
+          <li>Adding ideals intersects shapes. Multiplying or intersecting ideals unites them.</li>
+          <li>A map of shapes in one direction is a map of functions in the other.</li>
+          <li>Irreducible complex curves are those whose sheets are all joined by walks round the branch points.</li>
+          <li>The dictionary is exact over an algebraically closed field, such as the complex numbers.</li>
         </ul>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also: <ModuleLink href="/schemes">Schemes</ModuleLink>, where every ring is allowed to be a shape, and <ModuleLink href="/rings-and-fields">Rings and Fields</ModuleLink> for prime and maximal ideals.
+        </p>
       </SummaryCard>
     </AlgebraicGeometryPageLayout>
   );
