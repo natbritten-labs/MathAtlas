@@ -186,7 +186,7 @@ export function rationalRank(zs: readonly Num[], known: readonly Fact[] = []): R
       const atoms = atomsIn(rest.map((m) => make([{ c: A1, m }])));
       const side = part === 'imaginary' ? 'In the imaginary parts, ' : part === 'real' && monosDiffer(now) ? 'In the real parts, ' : '';
       if (!atoms.length) {
-        if (cutBy(rows, `${side}square roots of different square-free numbers are independent over the fractions`.replace(/^s/, 'S'), 'classical')) moved = true;
+        if (cutBy(rows, `${side}${rows.length === 1 ? 'a sum of fractions times one nonzero number is 0 only if the fractions cancel' : 'square roots of different square-free numbers are independent over the fractions'}`.replace(/^[as]/, (c) => c.toUpperCase()), 'classical')) moved = true;
       } else {
         const k = independent(atoms, known);
         const linear = rest.every((m) => !m.length || (m.length === 1 && ratKey(m[0][1]) === '1' && (isPi(m[0][0]) || primeLog(m[0][0]))));
@@ -397,13 +397,19 @@ export interface Verdict {
   /** The runs that lead there, one number added at a time. */
   runs: { list: Num[]; report: Report }[];
 }
+const bakerSum = (x: Num): boolean => x.terms.every((t) => !t.m.length || (t.m.length === 1 && ratKey(t.m[0][1]) === '1' && (isPi(t.m[0][0]) || primeLog(t.m[0][0]))));
+/** On what ground is x known to be transcendental, given these facts? Null if it is algebraic or not known. */
+export function knownFree(x: Num, facts: readonly Fact[] = []): Ground | null {
+  if (isAlgebraic(x)) return null;
+  return bakerSum(x) ? 'classical' : independent(atomsIn([x]), facts)?.ground ?? null;
+}
 /** Is x transcendental? Classically known, forced by the conjecture, or beyond this page. */
 export function askAbout(x: Num): Verdict {
   if (isAlgebraic(x)) return { kind: 'algebraic', why: 'Its normal form is algebraic.', runs: [] };
   const atoms = atomsIn([x]);
   const known = classicalFact(atoms);
   if (known) return { kind: 'classical', why: known, runs: [] };
-  if (x.terms.every((t) => !t.m.length || (t.m.length === 1 && ratKey(t.m[0][1]) === '1' && (isPi(t.m[0][0]) || primeLog(t.m[0][0])))))
+  if (bakerSum(x))
     return { kind: 'classical', why: 'Baker, 1966: a combination of logarithms of algebraic numbers with algebraic coefficients', runs: [] };
   const list = listFor(x);
   const runs: Verdict['runs'] = [];

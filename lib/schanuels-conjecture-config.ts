@@ -57,4 +57,11 @@ export const SCHANUEL_PAGES: LessonInfo[] = [
     description: 'See the number of free quantities as the dimension of a shape, race two ways of counting, and catch e + π and eπ in a pincer',
     demoCount: 3,
   },
+  {
+    slug: 'the-conjecture',
+    title: 'Schanuel’s Conjecture Itself',
+    shortTitle: 'The Conjecture',
+    description: 'Feed numbers to a machine that says what the conjecture forces and why, sort numbers into four boxes, and look for grid points on a plane of relations',
+    demoCount: 3,
+  },
 ];
