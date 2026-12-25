@@ -1,10 +1,13 @@
 /** Expressions in x and y with whole numbers, worked out on a clock. */
 
-type Node = { kind: 'n'; v: number } | { kind: 'x' | 'y' } | { kind: '+' | '-' | '*'; a: Node; b: Node } | { kind: '^'; a: Node; e: number };
+type Node = { kind: 'n'; v: number } | { kind: 'x' | 'y' } | { kind: '+' | '-' | '*'; a: Node; b: Node } | { kind: '^'; a: Node; e: number } | { kind: '/' | '**'; a: Node; b: Node };
 export interface Expression { node: Node; usesY: boolean }
 
-/** Reads "x^2 + y^2", "x*y + 3", "x(x+1)", "2x² − 5y²". */
-export function parseExpression(text: string): Expression | { error: string } {
+/**
+ * Reads "x^2 + y^2", "x*y + 3", "x(x+1)", "2x² − 5y²". With `free`, division and any exponent are allowed
+ * too; such an expression has an ordinary value but none on a clock.
+ */
+export function parseExpression(text: string, names = 'xy', free = false): Expression | { error: string } {
   const s = text.toLowerCase().replace(/\s/g, '').replace(/[−–]/g, '-').replace(/[·×]/g, '*').replace(/²/g, '^2').replace(/³/g, '^3').replace(/⁴/g, '^4');
   let at = 0;
   let depth = 0;
@@ -27,26 +30,28 @@ export function parseExpression(text: string): Expression | { error: string } {
       depth--;
       return v;
     }
-    if (c === 'x' || c === 'y') {
+    if (c && names.includes(c)) {
       at++;
-      usesY ||= c === 'y';
-      return { kind: c };
+      usesY ||= c === names[1];
+      return { kind: c === names[0] ? 'x' : 'y' };
     }
     if (c >= '0' && c <= '9') return { kind: 'n', v: number() };
-    return fail('use x, y, whole numbers, + − * ^ and brackets');
+    return fail(`use ${names[0]}, ${names[1]}, whole numbers, + − * ${free ? '/ ' : ''}^ and brackets`);
   };
   const power = (): Node => {
     const a = atom();
     if (s[at] !== '^') return a;
     at++;
+    if (free) return { kind: '**', a, b: atom() };
     const e = number();
     return e > 60 ? fail('keep powers to 60 or less') : { kind: '^', a, e };
   };
   const product = (): Node => {
     let a = power();
-    while (at < s.length && (s[at] === '*' || /[xy(\d]/.test(s[at]))) {
-      if (s[at] === '*') at++;
-      a = { kind: '*', a, b: power() };
+    while (at < s.length && ('*('.includes(s[at]) || (free && s[at] === '/') || names.includes(s[at]) || /\d/.test(s[at]))) {
+      const kind = s[at] === '/' ? '/' : '*';
+      if ('*/'.includes(s[at])) at++;
+      a = { kind, a, b: power() };
     }
     return a;
   };
@@ -83,6 +88,8 @@ export function valueMod(node: Node, x: number, y: number, m: number): number {
       for (let i = 0; i < node.e; i++) r = (r * b) % m;
       return r;
     }
+    case '/':
+    case '**': return NaN;
   }
 }
 
@@ -96,6 +103,8 @@ export function valueOf(node: Node, x: number, y: number): number {
     case '-': return valueOf(node.a, x, y) - valueOf(node.b, x, y);
     case '*': return valueOf(node.a, x, y) * valueOf(node.b, x, y);
     case '^': return valueOf(node.a, x, y) ** node.e;
+    case '/': return valueOf(node.a, x, y) / valueOf(node.b, x, y);
+    case '**': return valueOf(node.a, x, y) ** valueOf(node.b, x, y);
   }
 }
 

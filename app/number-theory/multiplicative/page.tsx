@@ -1,137 +1,73 @@
+import React from 'react';
 import type { Metadata } from 'next';
 import { NumberTheoryPageLayout } from '@/components/NumberTheory/NumberTheoryPageLayout';
-import { FermatLittleTheoremVerifier } from '@/components/NumberTheory/FermatLittleTheoremVerifier';
-import { EulerTotientExplorer } from '@/components/NumberTheory/EulerTotientExplorer';
-import { MultiplicativeFunctionPlotter } from '@/components/NumberTheory/MultiplicativeFunctionPlotter';
-import { MobiusInversionDemo } from '@/components/NumberTheory/MobiusInversionDemo';
-import { PageHeader, SectionHeader, SummaryCard } from '@/components/NumberTheory/ui/Cards';
-import { DeepDive } from '@/components/shared/DeepDive';
+import { Closing, Drawer, Fact, LessonLink, Opening, Part, Prose } from '@/components/NumberTheory/shared/Part';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { EulerTotientExplorer } from '@/components/NumberTheory/Multiplicative/EulerTotientExplorer';
+import { MultiplicativeFunctionPlotter } from '@/components/NumberTheory/Multiplicative/MultiplicativeFunctionPlotter';
+import { MobiusInversionDemo } from '@/components/NumberTheory/Multiplicative/MobiusInversionDemo';
 
 export const metadata: Metadata = {
-  title: 'Fermat, Euler & Multiplicative Functions | Number Theory',
-  description:
-    'Discover Fermat\'s Little Theorem, Euler\'s totient function, and the beautiful world of multiplicative arithmetic functions.',
+  title: 'Euler’s Totient, Multiplicative Functions and Möbius Inversion | Number Theory | MathAtlas',
+  description: 'Sort fractions into rings to see Euler’s totient, design a multiplicative function of your own and discover the Möbius function by switching lamps.',
 };
 
 export default function MultiplicativePage() {
   return (
     <NumberTheoryPageLayout slug="multiplicative">
-      {/* Introduction */}
-      <PageHeader title="The Power of Multiplicative Structure" theme="amber">
-        <p>
-          Raise any number to a high enough power mod a prime and it comes back to 1. Follow
-          that fact from Fermat to Euler to a whole family of number-counting functions.
-        </p>
-      </PageHeader>
+      <Opening title="Multiplicative Functions">
+        How many divisors does a number have? What do they add up to? How many smaller numbers share no factor with it? The answers leap about wildly from one number to the next. Yet all of them follow one simple rule: work out the answer for each prime power in the number, then multiply.
+      </Opening>
 
-      {/* Demo 1: Fermat's Little Theorem */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="Fermat's Little Theorem"
-          theme="amber"
-          description={
-            <p className="mb-0">
-              Choose a prime p and a base a, and watch the powers of a cycle back to 1 at
-              a<sup>p-1</sup>. Then try 561 to see a composite fool the test.
-            </p>
-          }
-        />
-        <FermatLittleTheoremVerifier />
-        <DeepDive title="Fermat's Little Theorem" accentColor="amber">
-          <p>
-            <strong>Fermat&apos;s Little Theorem</strong> (1640) states that if p is prime and a is
-            not divisible by p, then a<sup>p-1</sup> &equiv; 1 (mod p). <strong>Euler</strong> generalized
-            this using his <strong>totient function</strong> &phi;(n), which counts integers coprime to n.
-          </p>
-          <p>
-            These results belong to a broader family of <strong>multiplicative functions</strong> &mdash;
-            functions f where f(mn) = f(m)f(n) whenever gcd(m,n) = 1. The M&ouml;bius function &mu;
-            provides an elegant inversion formula that ties them all together.
-          </p>
-          <p>
-            For any prime p and base a not divisible by p, the powers a, a², a³, ...
-            cycle mod p with period dividing p-1, always returning to 1 at a<sup>p-1</sup>.
-            Try a composite number like 561 (a Carmichael number) to see how the theorem can
-            be &quot;fooled.&quot;
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="Fractions Sorted into Rings"
+        intro={<>Write out all fractions with bottom <em>n</em> and cancel each one as far as it goes. Each bottom that appears gets a ring. The outer ring holds those that would not cancel, and their number is Euler’s φ(<em>n</em>).</>}
+        demo={<EulerTotientExplorer />}
+        minHeight={900}
+      >
+        <Fact kind="Theorem" name="Euler and Gauss">
+          φ(<em>n</em>) = <em>n</em> (1 − 1 ⁄ <em>p</em><sub>1</sub>)(1 − 1 ⁄ <em>p</em><sub>2</sub>)⋯ over the different primes dividing <em>n</em>. Adding φ(<em>d</em>) over all divisors <em>d</em> of <em>n</em> gives <em>n</em>.
+        </Fact>
+      </Part>
 
-      {/* Demo 2: Euler's Totient */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="Euler's Totient Function"
-          theme="amber"
-          description={
-            <p className="mb-0">
-              Slide n and see which numbers from 1 to n share no factor with it. &phi;(n) counts
-              them.
-            </p>
-          }
-        />
-        <EulerTotientExplorer />
-        <DeepDive title="Euler's Totient Function" accentColor="amber">
-          <p>
-            &phi;(n) counts how many integers from 1 to n are coprime to n. These are
-            exactly the <strong>units</strong> in Z/nZ &mdash; the elements with multiplicative
-            inverses. Euler&apos;s product formula expresses &phi;(n) in terms of n&apos;s prime factors.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="Values at Prime Powers Decide Everything"
+        intro={<>Pick a function, or type its value at <em>p<sup>k</sup></em> and make a new one. Drag along the plot to see any value taken apart.</>}
+        demo={<MultiplicativeFunctionPlotter />}
+        minHeight={900}
+      >
+        <Fact kind="Definition">
+          A function <em>f</em> is multiplicative if <em>f</em>(1) = 1 and <em>f</em>(<em>ab</em>) = <em>f</em>(<em>a</em>) <em>f</em>(<em>b</em>) whenever <em>a</em> and <em>b</em> have no common factor.
+        </Fact>
+        <Drawer title="Why counting coprime numbers is multiplicative">
+          <p>Take two clocks with no common factor, <em>a</em> and <em>b</em>. By the Chinese remainder theorem each number below <em>ab</em> is a pair of remainders, and each pair occurs once. The number has no factor in common with <em>ab</em> exactly when both remainders are free of common factors with their clocks. That gives φ(<em>a</em>) choices for the first and φ(<em>b</em>) for the second.</p>
+        </Drawer>
+      </Part>
 
-      {/* Demo 3: Multiplicative Functions */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="Arithmetic Functions Gallery"
-          theme="yellow"
-          description={
-            <p className="mb-0">
-              Toggle the five functions &phi;, &sigma;, &tau;, &mu;, and &lambda; and compare their
-              plots. Primes and prime powers stand out in each.
-            </p>
-          }
-        />
-        <MultiplicativeFunctionPlotter />
-        <DeepDive title="Arithmetic Functions Gallery" accentColor="amber">
-          <p>
-            Compare five fundamental arithmetic functions: the totient &phi;, divisor sum &sigma;,
-            divisor count &tau;, M&ouml;bius &mu;, and Liouville &lambda;. Each reveals different
-            aspects of integer structure, yet they share the key property of multiplicativity.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="Forty-Eight Lamps"
+        intro={<>Button <em>k</em> adds one unit of light to every <em>k</em>-th lamp. Button 1 has been pressed, so all are lit. Put out everything except lamp 1. You will need buttons that take light away too.</>}
+        demo={<MobiusInversionDemo />}
+        minHeight={820}
+      >
+        <Fact kind="Theorem" name="Möbius inversion">
+          If <em>g</em>(<em>n</em>) = Σ <em>f</em>(<em>d</em>) over the divisors <em>d</em> of <em>n</em>, then <em>f</em>(<em>n</em>) = Σ μ(<em>n</em> ⁄ <em>d</em>) <em>g</em>(<em>d</em>).
+        </Fact>
+        <Prose>
+          August Möbius introduced his function in 1832. It turns up wherever things have been counted several times and the extra copies have to be taken off again: in counting necklaces, irreducible polynomials and numbers without square factors.
+        </Prose>
+      </Part>
 
-      {/* Demo 4: Möbius Inversion */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="Möbius Inversion"
-          theme="yellow"
-          description={
-            <p className="mb-0">
-              Pick a function f, sum it over divisors to get g, then watch M&ouml;bius inversion
-              rebuild f from g row by row.
-            </p>
-          }
-        />
-        <MobiusInversionDemo />
-        <DeepDive title="Möbius Inversion" accentColor="amber">
-          <p>
-            If g(n) = &Sigma;<sub>d|n</sub> f(d), then the M&ouml;bius inversion formula
-            recovers f from g: f(n) = &Sigma;<sub>d|n</sub> &mu;(n/d) g(d). Watch the
-            inversion perfectly reconstruct the original function, row by row.
-          </p>
-        </DeepDive>
-      </section>
-
-      {/* Key takeaways */}
-      <SummaryCard title="Key Takeaways" theme="green">
-        <ul className="space-y-1 list-disc list-inside">
-          <li>Fermat&apos;s Little Theorem and its limitations (Carmichael numbers)</li>
-          <li>Euler&apos;s totient function and its product formula</li>
-          <li>The landscape of multiplicative functions (&phi;, &sigma;, &tau;, &mu;, &lambda;)</li>
-          <li>M&ouml;bius inversion as the key tool connecting multiplicative functions</li>
-        </ul>
-      </SummaryCard>
+      <Closing
+        points={[
+          'A multiplicative function is fixed by its values at prime powers.',
+          'Euler’s φ counts the fractions with a given bottom that cannot be cancelled.',
+          'The φ’s of the divisors of n add up to n.',
+          'The Möbius function undoes a sum over divisors.',
+        ]}
+      >
+        <LessonLink slug="chinese-remainders">The Chinese Remainder Theorem</LessonLink> for why the parts are independent, <LessonLink slug="zeta-function">The Zeta Function</LessonLink> for turning these functions into series, <ModuleLink href="/combinatorics/inclusion-exclusion">Inclusion–Exclusion</ModuleLink> for the same bookkeeping with sets, and <ModuleLink href="/riemann-hypothesis/disguises">Disguises</ModuleLink> for what the Möbius function says about primes.
+      </Closing>
     </NumberTheoryPageLayout>
   );
 }
