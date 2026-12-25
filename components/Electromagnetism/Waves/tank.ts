@@ -4,9 +4,9 @@ import { makeGpu } from '../shared/gl';
 
 /** A tank of light in the plane, run on the graphics card where there is one and on the processor where not. */
 
-export const MOST_FEEDS = 16;
+const MOST_FEEDS = 16;
 /** A wide beam sent rightwards from the column x: its middle and half-width in cells, the angle downwards, and strength. */
-export interface BeamFeed {
+interface BeamFeed {
   x: number;
   y: number;
   wide: number;

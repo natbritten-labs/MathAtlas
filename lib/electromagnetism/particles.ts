@@ -40,7 +40,7 @@ export function boris(p: Particle, qm: number, dt: number, E: (x: V3) => V3 | nu
 
 export const SPECIES = { proton: { q: E_CHARGE, m: M_PROTON }, electron: { q: -E_CHARGE, m: M_ELECTRON } } as const;
 export type Species = keyof typeof SPECIES;
-export const restEnergyMeV = (s: Species) => (SPECIES[s].m * C * C) / E_CHARGE / 1e6;
+const restEnergyMeV = (s: Species) => (SPECIES[s].m * C * C) / E_CHARGE / 1e6;
 /** γv/c for a kinetic energy in MeV. */
 export function momentumOf(s: Species, MeV: number): number {
   const g = 1 + MeV / restEnergyMeV(s);

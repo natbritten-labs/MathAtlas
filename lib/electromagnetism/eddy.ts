@@ -21,7 +21,7 @@ export function makePlate(nx: number, ny: number, h: number, thickness: number, 
 }
 
 /** Field of the pole at a point of the plate: a round pole of radius R with a soft edge. */
-export const poleField = (B: number, R: number, dx: number, dy: number, edge = 0.12) => B / (1 + Math.exp((Math.hypot(dx, dy) - R) / (edge * R)));
+const poleField = (B: number, R: number, dx: number, dy: number, edge = 0.12) => B / (1 + Math.exp((Math.hypot(dx, dy) - R) / (edge * R)));
 
 export interface Eddies {
   /** Stream function in amperes: the current between two contours is the difference of their values. */

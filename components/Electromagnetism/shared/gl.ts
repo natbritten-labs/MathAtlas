@@ -1,7 +1,7 @@
 /** The little of WebGL 2 the simulations need: full-screen passes between floating-point textures. */
 import { FULL_VERTEX } from '@/lib/electromagnetism/fdtd-shaders';
 
-export interface Pass {
+interface Pass {
   use(): void;
   at(name: string): WebGLUniformLocation | null;
   draw(target: WebGLFramebuffer | null, w: number, h: number): void;

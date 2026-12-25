@@ -12,7 +12,7 @@ export interface Charge {
 export type Vec = [number, number];
 
 /** Inside this distance of a charge the field is held at its value there, so nothing blows up. */
-export const CORE = 1e-3;
+const CORE = 1e-3;
 
 export function field(charges: readonly Charge[], x: number, y: number, core = CORE): Vec {
   let ex = 0;

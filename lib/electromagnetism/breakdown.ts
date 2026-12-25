@@ -16,7 +16,7 @@ export interface Bolt {
   random: () => number;
 }
 
-export const CLOUD = 1;
+const CLOUD = 1;
 
 /** `heights[i]` is how many cells of column i, from the bottom, are grounded. */
 export function startBolt(nx: number, ny: number, heights: readonly number[], at: number, eta: number, random: () => number): Bolt {

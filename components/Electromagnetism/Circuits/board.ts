@@ -88,7 +88,7 @@ export function zeros(items: readonly Item[]): Map<number, number> {
 
 type Short = [Kind, number, number, boolean, number?, Partial<Item>?];
 /** Items from a compact list: kind, column, row, runs down, value, anything else. */
-export function lay(list: readonly Short[]): Item[] {
+function lay(list: readonly Short[]): Item[] {
   return list.map(([kind, i, j, down, value, more], id) => ({ id, kind, i, j, down, flip: false, value: value ?? VALUES[kind]?.start ?? 0, hertz: 50, closed: true, ...more }));
 }
 const run = (i0: number, i1: number, j: number): Short[] => Array.from({ length: i1 - i0 }, (_, k) => ['wire', i0 + k, j, false] as Short);

@@ -24,7 +24,7 @@ export function wiresField(wires: readonly Wire[], x: number, y: number, core = 
 }
 
 /** Angle turned through, seen from (x, y), in going from a to b by the straight line. */
-export function turned(a: Vec, b: Vec, x: number, y: number): number {
+function turned(a: Vec, b: Vec, x: number, y: number): number {
   const ax = a[0] - x;
   const ay = a[1] - y;
   const bx = b[0] - x;

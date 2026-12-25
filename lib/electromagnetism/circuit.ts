@@ -31,7 +31,7 @@ export interface CircuitState {
 
 export const restState = (parts: readonly Part[]): CircuitState => ({ volts: parts.map(() => 0), amps: parts.map(() => 0), nodeVolts: new Map(), time: 0, ok: true });
 
-export function sourceVolts(p: Extract<Part, { kind: 'source' }>, t: number): number {
+function sourceVolts(p: Extract<Part, { kind: 'source' }>, t: number): number {
   if (p.wave === 'dc') return p.volts;
   const s = Math.sin(2 * Math.PI * p.hertz * t);
   return p.wave === 'sine' ? p.volts * s : s >= 0 ? p.volts : -p.volts;

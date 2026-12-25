@@ -6,7 +6,7 @@
 import { makeSheet, sample, solve, type Sheet } from './laplace';
 import type { Vec } from './charges';
 
-export interface Part {
+interface Part {
   /** Middle, as a fraction of the way round, and length in the same units as the corners. */
   at: number;
   long: number;

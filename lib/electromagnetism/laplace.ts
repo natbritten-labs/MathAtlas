@@ -221,7 +221,7 @@ export function feed(nx: number, ny: number, metal: Uint8Array, a: number, b: nu
   return s.V;
 }
 
-export function joined(nx: number, ny: number, metal: Uint8Array, a: number, b: number): boolean {
+function joined(nx: number, ny: number, metal: Uint8Array, a: number, b: number): boolean {
   const seen = new Uint8Array(metal.length);
   const stack = [a];
   seen[a] = 1;
