@@ -61,7 +61,7 @@ export function SolidFromAPoint() {
         height={460}
         scale={0.4}
         turnRef={turnRef}
-        touch="pinch-zoom"
+        touch="grab"
         label={`A solid with ${g.corners.length} corners, ${mark ? s.landmarks[mark.index].name : 'with sides of different lengths'}. Drag the white point to change it; drag elsewhere to turn it. Keys W, A, S and D move the point.`}
         frame={(dt) => {
           const to = goal.current;

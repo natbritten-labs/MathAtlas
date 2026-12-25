@@ -63,7 +63,7 @@ export function StringDiagram() {
     <DemoFrame>
       <Space
         still
-        touch="pinch-zoom"
+        touch="grab"
         height={HEIGHT}
         label={`Strings for a = ${word(a)} hung above strings for b = ${word(b)}. Together they give ${word(both)}. Use the text boxes below to change them without dragging.`}
         draw={(ctx, { width: w }) => {

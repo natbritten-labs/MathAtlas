@@ -179,6 +179,13 @@ export function groupsOfOrder(n: number): readonly FiniteGroup[] {
   listed.set(n, out);
   return out;
 }
+export const isListed = (n: number) => listed.has(n);
+/** Take over a list, and the names, that were worked out in a worker. */
+export function adoptGroups(n: number, groups: readonly FiniteGroup[], names: readonly string[]) {
+  if (listed.has(n)) return;
+  groups.forEach((G, i) => named.set(G, names[i]));
+  listed.set(n, [...groups]);
+}
 const prime = (n: number) => {
   for (let d = 2; d * d <= n; d++) if (n % d === 0) return false;
   return n > 1;

@@ -83,7 +83,7 @@ export function LargerGroupsShowcase() {
     <DemoFrame>
       <Space
         still
-        touch="pinch-zoom"
+        touch="grab"
         height={500}
         label={`The ${G.n} by ${G.n} table of ${name}, as a picture. Use the arrow keys to move the lens.`}
         draw={(ctx, { width: w, height: h }) => {

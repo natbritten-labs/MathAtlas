@@ -2,9 +2,10 @@
 
 import React, { useRef, useState } from 'react';
 import { seeded } from '@/lib/group-theory/perm';
-import { isSolved, mix, neighbours, parity, slide, solveBoard, solvedBoard, swapTiles, type Board } from '@/lib/group-theory/shuffles';
+import { isSolved, mix, neighbours, parity, slide, solvedBoard, swapTiles, type Board } from '@/lib/group-theory/shuffles';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, INK, OptionGroup, alpha, blend, count, ease, mark, several, useStill } from '../shared/kit';
 import { Space } from '../shared/Space';
+import { useHelper } from '../shared/useHelper';
 
 const SIDES = [{ value: '4', label: 'Fifteen tiles' }, { value: '3', label: 'Eight tiles' }];
 type Note = null | { kind: 'solving' | 'solved'; moves: number; shortest: boolean } | { kind: 'impossible' } | { kind: 'gave up' };
@@ -13,6 +14,10 @@ type Note = null | { kind: 'solving' | 'solved'; moves: number; shortest: boolea
 export function SlidingTiles() {
   const [board, setBoard] = useState<Board>(() => swapTiles(solvedBoard(4), 13, 14));
   const [note, setNote] = useState<Note>(null);
+  const [thinking, setThinking] = useState(false);
+  const ask = useHelper();
+  const now = useRef(board);
+  now.current = board;
   const [moves, setMoves] = useState(0);
   const [lifted, setLifted] = useState(true);
   const seed = useRef(7);
@@ -44,8 +49,12 @@ export function SlidingTiles() {
     setMoves(0);
     show(b);
   };
-  const solve = () => {
-    const r = solveBoard(board);
+  const solve = async () => {
+    stop();
+    setThinking(true);
+    const r = await ask('tiles', board);
+    setThinking(false);
+    if (now.current !== board) return;
     if (r.path === null) return setNote({ kind: r.gaveUp ? 'gave up' : 'impossible' });
     const out: Board[] = [];
     let b = board;
@@ -139,7 +148,7 @@ export function SlidingTiles() {
             place(swapTiles(board, i, j));
             setLifted(true);
           }}>Lift two tiles and swap them</ActionButton>
-          <ActionButton onClick={solve} disabled={done || note?.kind === 'solving'}>Solve it</ActionButton>
+          <ActionButton onClick={solve} disabled={done || thinking || note?.kind === 'solving'}>{thinking ? 'Searching…' : 'Solve it'}</ActionButton>
           <ActionButton onClick={() => {
             place(solvedBoard(n));
             setLifted(false);

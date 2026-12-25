@@ -2,27 +2,16 @@
 
 import React, { useMemo, useState } from 'react';
 import { CORNERS, EDGES, SOLVED, STICKERS, canBeSolved, faults, fromPieces, toPieces, type Pieces } from '@/lib/group-theory/cube';
-import { solve } from '@/lib/group-theory/cube-solver';
-import { compose, identity, inverse, isIdentity, shuffled, type Perm } from '@/lib/group-theory/perm';
+import { identity, isIdentity, shuffled } from '@/lib/group-theory/perm';
+import { remainder } from '@/lib/group-theory/tasks';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoStat, OptionGroup, count, several } from '../shared/kit';
+import { useHelper } from '../shared/useHelper';
 import { CubeView, useCube } from './CubeView';
 
 const whole = (): Pieces => ({ cp: identity(8), co: new Array<number>(8).fill(0), ep: identity(12), eo: new Array<number>(12).fill(0) });
 export const atRandom = (random: () => number): Pieces => ({
   cp: shuffled(8, random), co: identity(8).map(() => Math.floor(random() * 3) % 3), ep: shuffled(12, random), eo: identity(12).map(() => Math.floor(random() * 2) % 2),
 });
-/** The smallest damage with the same faults: a corner twisted, an edge flipped, two edges exchanged. */
-export function remainder(q: Pieces): Perm {
-  const f = faults(q);
-  const r = whole();
-  r.co[0] = f.corners;
-  r.eo[2] = f.edges;
-  if (f.parity) [r.ep[0], r.ep[1]] = [1, 0];
-  return fromPieces(r);
-}
-/** Turns that bring a cube as near to solved as turns can, leaving only the remainder. */
-export const asFarAsItGoes = (p: Perm, budget: number) => solve(compose(inverse(remainder(toPieces(p)!)), p), budget);
-
 const pieceAt = (place: number) => {
   const c = CORNERS.findIndex((q) => q.stickers.includes(place));
   return c >= 0 ? { corner: true, i: c } : { corner: false, i: EDGES.findIndex((q) => q.stickers.includes(place)) };
@@ -39,7 +28,9 @@ export function TakenApart() {
   const [thinking, setThinking] = useState(false);
   const [rate, setRate] = useState(5);
   const [tally, setTally] = useState<number[]>(() => new Array<number>(12).fill(0));
-  const cube = useCube(TWISTED, { rate });
+  const ask = useHelper();
+  // Pieces are held by place, and a turn moves them.
+  const cube = useCube(TWISTED, { rate, onHand: () => setHeld(null) });
   const { state } = cube;
   const q = useMemo(() => toPieces(state)!, [state]);
   const f = faults(q);
@@ -98,11 +89,11 @@ export function TakenApart() {
             setHeld(null);
             cube.finish();
             setThinking(true);
-            setTimeout(() => {
-              const s = asFarAsItGoes(cube.now.current!, 60_000);
+            const asked = cube.now.current!;
+            void ask('cube', asked).then((s) => {
               setThinking(false);
-              if (s) cube.play(s.moves);
-            }, 40);
+              if (s && cube.now.current === asked && !cube.live.current) cube.play(s.moves);
+            });
           }}>{thinking ? 'Searching…' : 'Solve as far as turns can'}</ActionButton>
           <ActionButton disabled={busy || !picked} onClick={() => {
             if (!picked) return;

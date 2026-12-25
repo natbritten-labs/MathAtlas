@@ -116,7 +116,7 @@ function distances(size: number, second: number, moves: readonly number[], step:
   return out;
 }
 
-/** Work out the tables. Takes about a second, so it is done in a worker where there is one. */
+/** Work out the tables. This takes about a second the first time, so the demos do it in a worker. */
 export function prepare(): Tables {
   if (tables) return tables;
   const twist = new Uint16Array(TWIST * 18);

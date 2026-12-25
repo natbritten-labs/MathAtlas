@@ -7,6 +7,7 @@ import { QUESTIONS, piles } from '@/lib/group-theory/tests-of-kind';
 import { MathText } from '@/components/shared/MathText';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, INK, OptionGroup, ToggleButton, alpha, label, listed, shade, several, useStill } from '../shared/kit';
 import { Space } from '../shared/Space';
+import { useGroupList } from '../shared/useHelper';
 
 const SIZES = [8, 12, 16, 18, 24, 27, 32];
 const pictures = new WeakMap<FiniteGroup, HTMLCanvasElement>();
@@ -33,6 +34,8 @@ const ORDER_COLOURS = [INK.chosen, INK.b, '#818cf8', INK.bad, '#a3e635', '#f9731
 /** Every group of one order, sorted into piles by the questions you ask. */
 export function Order8Gallery() {
   const [n, setN] = useState(8);
+  const list = useGroupList();
+  const wanted = useRef(8);
   const [asked, setAsked] = useState<readonly string[]>(['orders']);
   const [pick, setPick] = useState<number | null>(null);
   const groups = groupsOfOrder(n);
@@ -50,6 +53,7 @@ export function Order8Gallery() {
   const alone = sorted.filter((p) => p.members.length === 1).length;
   const chosen = pick !== null && pick < groups.length ? pick : null;
 
+  const shared = sorted.filter((p) => p.members.length > 1).map((p) => p.members.length);
   return (
     <DemoFrame>
       <Space
@@ -75,22 +79,40 @@ export function Order8Gallery() {
           const lay = (s: number) => {
             const spots: { x: number; y: number }[] = [];
             const boxes: { x: number; y: number; w: number; h: number }[] = [];
-            const pad = s * 0.16 + 4;
-            let [x, y, tall] = [10, 12, 0];
+            const pad = s * 0.12 + 4;
+            // Room for a name under each picture.
+            const deep = s + (s > 58 ? 20 : 0);
+            let [x, y, tall] = [10, 8, 0];
+            let row: { box: number; members: number[] }[] = [];
+            // Rows stand in the middle of the picture.
+            const centre = () => {
+              const dx = Math.max(0, (w - x) / 2);
+              for (const r of row) {
+                boxes[r.box].x += dx;
+                for (const m of r.members) spots[m].x += dx;
+              }
+              row = [];
+            };
             sorted.forEach((p) => {
               const perRow = Math.max(1, Math.min(p.members.length, Math.floor((w - 20 - pad) / (s + pad)), Math.max(3, Math.ceil(Math.sqrt(p.members.length * 2)))));
               const rows = Math.ceil(p.members.length / perRow);
-              const [bw, bh] = [perRow * (s + pad) + pad, rows * (s + pad) + pad];
+              const [bw, bh] = [perRow * (s + pad) + pad, rows * (deep + pad) + pad];
               if (x + bw > w - 8 && x > 10) {
+                centre();
                 x = 10;
                 y += tall + 10;
                 tall = 0;
               }
               boxes.push({ x, y, w: bw, h: bh });
-              p.members.forEach((m, i) => (spots[m] = { x: x + pad + (i % perRow) * (s + pad), y: y + pad + Math.floor(i / perRow) * (s + pad) }));
+              p.members.forEach((m, i) => (spots[m] = { x: x + pad + (i % perRow) * (s + pad), y: y + pad + Math.floor(i / perRow) * (deep + pad) }));
+              row.push({ box: boxes.length - 1, members: [...p.members] });
               x += bw + 10;
               tall = Math.max(tall, bh);
             });
+            centre();
+            const dy = Math.max(0, (h - 8 - y - tall) / 2);
+            for (const p of spots) p.y += dy;
+            for (const b of boxes) b.y += dy;
             return { spots, boxes, bottom: y + tall };
           };
           let s = 176;
@@ -118,7 +140,7 @@ export function Order8Gallery() {
               ctx.lineWidth = 3;
               ctx.strokeRect(p.x - 2, p.y - 2, s + 4, s + 4);
             }
-            if (s > 58) label(ctx, names[i], p.x + s / 2, p.y + s - 11, INK.home, 'center', `600 ${s > 80 ? 13 : 11}px ui-sans-serif, system-ui, sans-serif`);
+            if (s > 58) label(ctx, names[i], p.x + s / 2, p.y + s + 12, INK.home, 'center', `600 ${s > 80 ? 14 : 11}px ui-sans-serif, system-ui, sans-serif`);
           });
         }}
         onTap={(x, y) => {
@@ -129,8 +151,12 @@ export function Order8Gallery() {
       />
       <DemoControls>
         <OptionGroup aria-label="Number of elements" options={SIZES.map((v) => ({ value: v, label: `Order ${v}` }))} value={n} onValueChange={(v) => {
-          setN(v);
-          setPick(null);
+          wanted.current = v;
+          list(v, () => {
+            if (wanted.current !== v) return;
+            setN(v);
+            setPick(null);
+          });
         }} />
         <div>
           <p className="mb-1.5 text-xs text-muted-foreground">Questions to sort them by</p>
@@ -155,7 +181,7 @@ export function Order8Gallery() {
           ) : asked.length === 0 ? (
             <>Nothing has been asked, so all {groups.length} lie in one pile. Choose a question.</>
           ) : (
-            <>{listed(sorted.filter((p) => p.members.length > 1).map((p) => p.members.length)).replace(/^/, sorted.filter((p) => p.members.length > 1).length === 1 ? 'A pile of ' : 'Piles of ')} remain. The answers agree inside a pile, but that does not make the groups the same. Tap a picture to see its answers.</>
+            <>{shared.length === 1 ? `One pile of ${shared[0]} remains.` : `Piles of ${listed(shared)} remain.`} The answers agree inside a pile, but that does not make the groups the same. Tap a picture to see its answers.</>
           )}
         </DemoCallout>
         <DemoNote>Each picture is a multiplication table, white where a product is the identity and otherwise coloured by the order of the product.</DemoNote>

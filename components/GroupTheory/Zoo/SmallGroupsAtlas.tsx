@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useDeferredValue, useMemo, useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { LAST_LISTED, describe, groupsOfOrder } from '@/lib/group-theory/catalogue';
 import { allSubgroups, centre, classes, isAbelian, normalSubgroups, orders, times, type FiniteGroup } from '@/lib/group-theory/finite';
 import { Springs, spectral, type Link } from '@/lib/group-theory/layout';
@@ -10,6 +10,7 @@ import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoStat, INK, LETT
 import { GraphView, arrowsOf } from '../shared/GraphView';
 import { Space, TILTED } from '../shared/Space';
 import { drawGround, project, type View } from '../shared/perspective';
+import { useGroupList } from '../shared/useHelper';
 import { tiles } from '../Actions/NecklaceCounter';
 
 interface Shape {
@@ -35,7 +36,19 @@ export function SmallGroupsAtlas() {
   const [n, setN] = useState(16);
   const [show, setShow] = useState<'all' | 'abelian' | 'not'>('all');
   const [pick, setPick] = useState(8);
-  const order = useDeferredValue(n);
+  // The order on show, which follows the slider when its groups are ready.
+  const [order, setOrder] = useState(n);
+  const wanted = useRef(n);
+  const list = useGroupList();
+  const choose = (v: number) => {
+    setN(v);
+    wanted.current = v;
+    list(v, () => {
+      if (wanted.current !== v) return;
+      setOrder(v);
+      setPick(0);
+    });
+  };
   const groups = groupsOfOrder(order);
   const names = useMemo(() => groups.map(describe), [groups]);
   const seen = useMemo(() => groups.map((_, i) => i).filter((i) => show === 'all' || isAbelian(groups[i]) === (show === 'abelian')), [groups, show]);
@@ -102,7 +115,7 @@ export function SmallGroupsAtlas() {
             if (named) {
               const text = names[i];
               const px = Math.min(13, (cell - 10) / (text.replace(/[_{}^]/g, '').length * 0.56));
-              if (px >= 6.5) label(ctx, text, mini.cx, y0 + (Math.floor(q / columns) + 1) * cell - 13, INK.text, 'center', `${px.toFixed(1)}px ui-sans-serif, system-ui, sans-serif`);
+              if (px >= 9) label(ctx, text, mini.cx, y0 + (Math.floor(q / columns) + 1) * cell - 13, INK.text, 'center', `${px.toFixed(1)}px ui-sans-serif, system-ui, sans-serif`);
             }
           });
           if (!seen.length) label(ctx, 'Every group of this order is abelian.', view.width / 2, view.height / 2, INK.dim, 'center', '15px ui-sans-serif, system-ui, sans-serif');
@@ -122,10 +135,7 @@ export function SmallGroupsAtlas() {
         }}
       />
       <DemoControls>
-        <LabeledSlider label="Order" value={n} min={1} max={LAST_LISTED} onValueChange={(v) => {
-          setN(v);
-          setPick(0);
-        }} />
+        <LabeledSlider label="Order" value={n} min={1} max={LAST_LISTED} displayValue={order === n ? String(n) : `${n}, building…`} onValueChange={choose} />
         <div className="flex flex-wrap gap-2">
           <OptionGroup aria-label="Which groups" options={[{ value: 'all' as const, label: `All ${groups.length}` }, { value: 'abelian' as const, label: `Abelian: ${abelian}` }, { value: 'not' as const, label: `Not abelian: ${groups.length - abelian}` }]} value={show} onValueChange={setShow} />
           {seen.length > 1 && <ActionButton onClick={() => setPick(seen[(seen.indexOf(k) + 1) % seen.length])}>Next group</ActionButton>}

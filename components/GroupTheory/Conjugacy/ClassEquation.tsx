@@ -8,6 +8,7 @@ import { MathText } from '@/components/shared/MathText';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoStat, INK, OptionGroup, alpha, label, several, shade, useStill } from '../shared/kit';
 import { Space } from '../shared/Space';
 import { drawBall } from '../shared/perspective';
+import { useGroupList } from '../shared/useHelper';
 
 const CHOICES: { id: string; make: () => FiniteGroup }[] = [
   ...['D_4', 'Q_8'].map((id) => ({ id, make: () => group(id) })),
@@ -20,6 +21,8 @@ const CHOICES: { id: string; make: () => FiniteGroup }[] = [
 /** A group sorted into its conjugacy classes, with each class a ring of dots that conjugation stirs. */
 export function ClassEquation() {
   const [id, setId] = useState('D_4');
+  const list = useGroupList();
+  const wanted = useRef(id);
   const G = useMemo(() => CHOICES.find((c) => c.id === id)!.make(), [id]);
   const sorted = useMemo(() => [...classes(G)].sort((a, b) => a.length - b.length || a[0] - b[0]), [G]);
   const [pick, setPick] = useState(3);
@@ -76,7 +79,7 @@ export function ClassEquation() {
             flush();
             return { out, bottom: y, wide: Math.max(...sorted.map((c) => 2 * radius(c.length, k))) };
           };
-          let k = 46;
+          let k = 88;
           let L = lay(k);
           while ((L.bottom > h - 6 || L.wide > w - 20) && k > 4) L = lay((k *= 0.95));
           layout.current = L.out;
@@ -97,7 +100,7 @@ export function ClassEquation() {
             c.forEach((e, j) => {
               const a = j * 2.39996;
               const d = c.length === 1 ? 0 : q.r * 0.86 * Math.sqrt((j + 0.5) / c.length);
-              spot[e] = { x: q.x + d * Math.cos(a), y: q.y + d * Math.sin(a), r: Math.min(k * 0.33, 15) };
+              spot[e] = { x: q.x + d * Math.cos(a), y: q.y + d * Math.sin(a), r: Math.min(k * 0.33, 24) };
             });
           });
           const t = clock.current * clock.current * (3 - 2 * clock.current);
@@ -107,7 +110,7 @@ export function ClassEquation() {
             const bow = Math.sin(Math.PI * t) * 0.28;
             const [x, y] = [a.x + (b.x - a.x) * t - (b.y - a.y) * bow, a.y + (b.y - a.y) * t + (b.x - a.x) * bow];
             drawBall(ctx, x, y, a.r, e === 0 ? INK.home : shade(i, Math.max(sorted.length, 2)));
-            if (G.n <= 12) label(ctx, G.names[e], x, y - a.r - 7, INK.text, 'center', '12px ui-sans-serif, system-ui, sans-serif');
+            if (G.n <= 12) label(ctx, G.names[e], x, y - a.r - 7, INK.text, 'center', '14px ui-sans-serif, system-ui, sans-serif');
           }));
           sorted.forEach((c, i) => label(ctx, String(c.length), L.out[i].x + L.out[i].r * 0.72, L.out[i].y + L.out[i].r * 0.8, i === at ? INK.home : INK.dim, 'center', '600 12px ui-sans-serif, system-ui, sans-serif'));
         }}
@@ -123,9 +126,13 @@ export function ClassEquation() {
       />
       <DemoControls>
         <OptionGroup aria-label="Group" options={CHOICES.map((c) => ({ value: c.id, label: <MathText>{c.id}</MathText> }))} value={id} onValueChange={(v) => {
-          setId(v);
-          setG(1);
-          clock.current = 1;
+          wanted.current = v;
+          list(v.startsWith('Order') ? Number(v.slice(6)) : 1, () => {
+            if (wanted.current !== v) return;
+            setId(v);
+            setG(1);
+            clock.current = 1;
+          });
         }} />
         <div className="flex flex-wrap items-center gap-3">
           <ActionButton primary onClick={() => {

@@ -12,6 +12,8 @@ const PAINT: Record<Face, string> = { U: '#f8fafc', D: '#facc15', F: '#22c55e', 
 const PLASTIC = '#111827';
 /** Half the width of a small cube, in the units of the scene. */
 const HALF = 0.235;
+/** How far to push a sticker for a quarter-turn, in widths of a small cube. A sticker on the rim of a layer travels 2.4, and a little less is easier on the hand. */
+const TRAVEL = 2;
 
 interface Live {
   face: Face;
@@ -29,15 +31,19 @@ export interface Cube {
   /** Turns still waiting to be made. */
   waiting: number;
   play: (moves: readonly Move[]) => void;
+  /** A turn made by hand: it takes the place of any that are waiting. */
+  press: (move: Move) => void;
   put: (p: Perm) => void;
   stop: () => void;
   step: (dt: number) => boolean;
   now: RefObject<Perm>;
   live: RefObject<Live | null>;
   finish: () => void;
+  /** Take hold of a layer. */
+  hold: (face: Face) => void;
 }
 
-/** A cube that makes its turns one after another. `rate` is in quarter-turns a second. */
+/** A cube that makes its turns one after another. `rate` is in quarter-turns a second. `onHand` runs whenever a hand takes over. */
 export function useCube(start: Perm = SOLVED, { rate = 3.2, onHand }: { rate?: number; onHand?: () => void } = {}): Cube {
   const now = useRef<Perm>(start);
   const live = useRef<Live | null>(null);
@@ -59,18 +65,26 @@ export function useCube(start: Perm = SOLVED, { rate = 3.2, onHand }: { rate?: n
     now.current = doMoves([move], now.current);
     setState(now.current);
     setLog((old) => [...old, move]);
-    if (l.hand) settings.current.onHand?.();
   }, []);
   const clear = () => {
     queue.current = [];
     setWaiting(0);
   };
+  const finish = useCallback(() => {
+    clear();
+    commit();
+  }, [commit]);
+  const hold = useCallback((face: Face) => {
+    finish();
+    settings.current.onHand?.();
+    live.current = { face, angle: 0, goal: null, hand: true };
+  }, [finish]);
   return {
-    state, log, waiting, now, live,
-    finish: useCallback(() => {
-      clear();
-      commit();
-    }, [commit]),
+    state, log, waiting, now, live, finish, hold,
+    press: useCallback((move) => {
+      hold(move.face);
+      live.current!.goal = move.quarters === 3 ? -1 : move.quarters;
+    }, [hold]),
     stop: useCallback(clear, []),
     play: useCallback((moves) => {
       queue.current.push(...moves);
@@ -202,7 +216,7 @@ export function CubeView({
         ctx.fill();
         if (look.letters || place >= 48) {
           const o = corner(0, 0, 0.012);
-          mark(ctx, face, o.x, o.y, Math.max(8, view.scale * HALF * 0.62 * Math.max(0.5, normal[2])), fade > 0.5 ? 'rgba(226, 232, 240, 0.35)' : 'rgba(2, 6, 23, 0.72)');
+          mark(ctx, face, o.x, o.y, Math.max(10, view.scale * HALF * 0.62 * Math.max(0.5, normal[2])), fade > 0.5 ? 'rgba(226, 232, 240, 0.35)' : 'rgba(2, 6, 23, 0.72)');
         }
       }
     }
@@ -216,7 +230,7 @@ export function CubeView({
       scale={scaleBy}
       turnRef={orientation}
       spin={spin}
-      touch="pinch-zoom"
+      touch="grab"
       label={label}
       frame={cube.step}
       draw={draw}
@@ -236,10 +250,14 @@ export function CubeView({
         });
         let way: { gx: number; gy: number; sign: number } | 'whole' | null = null;
         let last = [x, y];
+        // Quarter-turns a second, so that a flick carries the layer on.
+        let speed = 0;
+        let then = performance.now();
         return {
           move: (px, py) => {
             const [dx, dy] = [px - x, py - y];
             if (!way) {
+              if (Math.hypot(dx, dy) < 8) return;
               const along = (w: (typeof ways)[number]) => Math.abs(dx * w.x + dy * w.y) / Math.max(1e-6, Math.hypot(w.x, w.y));
               const w = along(ways[0]) > along(ways[1]) ? ways[0] : ways[1];
               // Pushing the sticker along t turns the cube about facing × t.
@@ -247,29 +265,39 @@ export function CubeView({
               const layer = Math.round(dot(axis, at));
               if (!layer) way = 'whole';
               else {
-                cube.finish();
                 const face = FACES.find((f) => dot(NORMAL[f], axis) === layer)!;
-                const size = w.x * w.x + w.y * w.y;
+                // Seen nearly edge on, a side of the cube is only a few pixels wide: do not let the layer run away.
+                const size = Math.max(w.x * w.x + w.y * w.y, (0.5 * view.scale * 2 * HALF) ** 2);
                 way = { gx: w.x / size, gy: w.y / size, sign: -layer };
-                cube.live.current = { face, angle: 0, goal: null, hand: true };
+                cube.hold(face);
+                then = performance.now();
               }
             }
             if (way === 'whole') {
               const s = 2.6 / Math.max(180, Math.min(view.width, view.height));
               orientation.current = tidy(combine(combine(orientation.current, turn([0, 1, 0], (px - last[0]) * s)), turn([1, 0, 0], (py - last[1]) * s)));
               last = [px, py];
-            } else if (cube.live.current) cube.live.current.angle = Math.max(-2, Math.min(2, (way.sign * (dx * way.gx + dy * way.gy)) / 1.35));
+            } else if (cube.live.current) {
+              const l = cube.live.current;
+              const angle = Math.max(-2, Math.min(2, (way.sign * (dx * way.gx + dy * way.gy)) / TRAVEL));
+              const time = performance.now();
+              const dt = Math.max(0.004, (time - then) / 1000);
+              speed += (1 - Math.exp(-dt / 0.04)) * ((angle - l.angle) / dt - speed);
+              [l.angle, then] = [angle, time];
+            }
           },
           end: () => {
             const l = cube.live.current;
-            if (l && l.goal === null) l.goal = Math.round(l.angle);
+            if (!l || l.goal !== null) return;
+            const flick = performance.now() - then < 90 ? Math.max(-0.45, Math.min(0.45, 0.16 * speed)) : 0;
+            l.goal = Math.max(-2, Math.min(2, Math.round(l.angle + flick)));
           },
         };
       }}
       onKey={(key) => {
         const face = FACES.find((f) => f === key.toUpperCase());
         if (!face || locked) return false;
-        cube.play([{ face, quarters: key === face ? 3 : 1 }]);
+        cube.press({ face, quarters: key === face ? 3 : 1 });
         return true;
       }}
     />
@@ -277,14 +305,11 @@ export function CubeView({
 }
 
 /** A button for each quarter-turn, for those who would rather press than drag. */
-export function TurnButtons({ cube, onTurn }: { cube: Cube; onTurn?: () => void }) {
+export function TurnButtons({ cube }: { cube: Cube }) {
   return (
     <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-12">
       {FACES.flatMap((face) => ([1, 3] as const).map((quarters) => (
-        <ActionButton key={face + quarters} onClick={() => {
-          onTurn?.();
-          cube.play([{ face, quarters }]);
-        }}>{moveText({ face, quarters })}</ActionButton>
+        <ActionButton key={face + quarters} onClick={() => cube.press({ face, quarters })}>{moveText({ face, quarters })}</ActionButton>
       )))}
     </div>
   );

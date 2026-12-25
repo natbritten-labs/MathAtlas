@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { GroupFamilyGallery } from '@/components/GroupTheory/Zoo/GroupFamilyGallery';
-import { GroupPropertiesCalculator, profileOf } from '@/components/GroupTheory/Zoo/GroupPropertiesCalculator';
+import { GroupPropertiesCalculator } from '@/components/GroupTheory/Zoo/GroupPropertiesCalculator';
+import { profileOf } from '@/lib/group-theory/tasks';
 import { SmallGroupsAtlas } from '@/components/GroupTheory/Zoo/SmallGroupsAtlas';
 import { describe as nameOf, groupsOfOrder } from '@/lib/group-theory/catalogue';
 import { isAbelian } from '@/lib/group-theory/finite';
@@ -53,7 +54,7 @@ describe('reading a group', () => {
     for (const bad of ['', 'M_11', 'Z_0', 'S_4 ×', 'D_2', '(1 2', 'S_40', 'PSL(2, 11)']) expect(readGroup(bad), bad).toHaveProperty('error');
   });
   it('profiles agree with known values', () => {
-    expect(profileOf(G('S_4'))).toEqual({ abelian: false, centre: 1, classes: 5, derived: 12, exponent: 12, simple: false, solvable: true, steps: [24, 12, 4, 1], normal: 4, subgroups: 30 });
+    expect(profileOf(G('S_4'))).toEqual({ abelian: false, centre: 1, classes: 5, derived: 12, exponent: 12, simple: false, solvable: true, steps: [24, 12, 4, 1], normal: 4, subgroups: 30, name: 'S_4' });
     expect(profileOf(G('A_5'))).toMatchObject({ classes: 5, simple: true, solvable: false, subgroups: 59 });
     expect(profileOf(G('Q_8'))).toMatchObject({ classes: 5, centre: 2, subgroups: 6, normal: 6 });
     expect(profileOf(G('S_6'))).toMatchObject({ classes: 11, solvable: false, steps: [720, 360], subgroups: null });

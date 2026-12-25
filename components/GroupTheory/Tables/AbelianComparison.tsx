@@ -8,6 +8,7 @@ import { MathText } from '@/components/shared/MathText';
 import { DemoCallout, DemoControls, DemoFrame, DemoStat, INK, LabeledSlider, OptionGroup, alpha, count, label, line } from '../shared/kit';
 import { Space } from '../shared/Space';
 import { TableView } from '../shared/TableView';
+import { useGroupList } from '../shared/useHelper';
 
 const LAST = 63;
 const all: { G: FiniteGroup; share: number }[] = [];
@@ -19,8 +20,9 @@ export function AbelianComparison() {
   const [G, setG] = useState(() => group('D_4'));
   const [pick, setPick] = useState<string>('D_4');
   const [sizeUpTo, setSizeUpTo] = useState(LAST);
-  const ready = useRef(made);
-  const [, tick] = useState(0);
+  const ready = useRef(0);
+  const list = useGroupList();
+  const asked = useRef(0);
   const dots = useRef<{ x: number; y: number; G: FiniteGroup }[]>([]);
   const share = commutingShare(G);
   const k = classes(G).length;
@@ -48,14 +50,18 @@ export function AbelianComparison() {
           height={360}
           label="Every group up to the chosen order, placed by its order and by the share of its pairs that commute. Tap a dot to look at that group."
           frame={() => {
-            // One order per frame, so that nothing stalls.
-            if (made < sizeUpTo) {
-              made++;
-              for (const H of groupsOfOrder(made)) all.push({ G: H, share: commutingShare(H) });
+            // A few orders at a time, so that nothing stalls.
+            const since = performance.now();
+            while (made < sizeUpTo && asked.current <= made && performance.now() - since < 6) {
+              const next = (asked.current = made + 1);
+              list(next, () => {
+                if (made >= next) return;
+                made = next;
+                for (const H of groupsOfOrder(next)) all.push({ G: H, share: commutingShare(H) });
+              });
             }
             if (ready.current === made) return false;
             ready.current = made;
-            if (made === LAST) tick((t) => t + 1);
             return true;
           }}
           draw={(ctx, { width: w, height: h }) => {
@@ -117,7 +123,7 @@ export function AbelianComparison() {
         </div>
         <DemoCallout>
           {share === 1 ? (
-            <>Everything commutes with everything, so the group is <strong>abelian</strong>. Every other group falls below the yellow line.</>
+            <>Everything commutes with everything, so the group is <strong>abelian</strong>. A group that is not abelian lies on the yellow line or below it.</>
           ) : (
             <>
               Pick two elements at random and they commute {(100 * share).toFixed(1)}% of the time. {share === 5 / 8 ? <>That is 5/8, the most a group can manage without being abelian.</> : <>A group that is not abelian can never pass 5/8.</>}

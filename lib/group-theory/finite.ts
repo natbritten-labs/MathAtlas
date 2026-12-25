@@ -358,9 +358,19 @@ export function normalSubgroups(G: FiniteGroup): readonly Subgroup[] {
   return once(G, 'normal', () => {
     const found = new Map<string, number[]>([['0', [0]]]);
     const atoms = classes(G).slice(1).map((c) => normalClosure(G, [c[0]]));
-    for (const H of found.values()) for (const A of atoms) {
-      const K = generate(G, [...H, ...A]);
-      if (!found.has(keyOf(K))) found.set(keyOf(K), K);
+    for (const H of found.values()) {
+      const inside = new Uint8Array(G.n);
+      for (const h of H) inside[h] = 1;
+      for (const A of atoms) {
+        if (A.every((a) => inside[a])) continue;
+        // Both are normal, so the products ha already fill the subgroup they make: one coset of H for each new a.
+        const all = Uint8Array.from(inside);
+        for (const a of A) if (!all[a]) for (const h of H) all[times(G, h, a)] = 1;
+        const K: number[] = [];
+        for (let x = 0; x < G.n; x++) if (all[x]) K.push(x);
+        const key = keyOf(K);
+        if (!found.has(key)) found.set(key, K);
+      }
     }
     return [...found.values()].sort((a, b) => a.length - b.length || compareLists(a, b));
   });

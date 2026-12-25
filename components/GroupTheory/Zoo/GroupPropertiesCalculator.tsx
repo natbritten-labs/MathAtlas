@@ -1,33 +1,20 @@
 'use client';
 
-import React, { useDeferredValue, useMemo, useState } from 'react';
-import { describe } from '@/lib/group-theory/catalogue';
-import { allSubgroups, centre, classes, derived, derivedSeries, exponent, isAbelian, isSimple, isSolvable, normalSubgroups, orders, times, type FiniteGroup } from '@/lib/group-theory/finite';
+import React, { useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { orders, times } from '@/lib/group-theory/finite';
 import { readGroup } from '@/lib/group-theory/parse-group';
+import { profileOf, type Profile } from '@/lib/group-theory/tasks';
 import { MathText } from '@/components/shared/MathText';
 import { DemoCallout, DemoControls, DemoFrame, DemoStat, INK, OptionGroup, TextBox, count, label, shade, several } from '../shared/kit';
 import { GraphView, arrowsOf } from '../shared/GraphView';
 import { Space } from '../shared/Space';
+import { useHelper } from '../shared/useHelper';
 
 const EXAMPLES = ['S_4', 'Z_4 × Z_6', 'D_5 × Z_3', '(1 2 3 4 5), (1 2 3)', '(1 2 3 4 5 6 7), (2 3)(4 7)', 'SL(2, 3)', 'Q_8 × S_3', 'S_6'];
 const DRAWN = 240;
+/** Groups this small are reported on at once; larger ones are handed to a worker. */
+const SMALL = 48;
 
-/** Everything worth knowing about one group, worked out from its table. */
-export function profileOf(G: FiniteGroup) {
-  const cs = classes(G);
-  return {
-    abelian: isAbelian(G),
-    centre: centre(G).length,
-    classes: cs.length,
-    derived: derived(G).length,
-    exponent: exponent(G),
-    simple: isSimple(G),
-    solvable: isSolvable(G),
-    steps: derivedSeries(G).map((H) => H.length),
-    normal: normalSubgroups(G).length,
-    subgroups: G.n <= 120 ? allSubgroups(G).length : null,
-  };
-}
 const fraction = (a: number, b: number) => {
   const g = (x: number, y: number): number => (y ? g(y, x % y) : x);
   const k = g(a, b);
@@ -41,8 +28,21 @@ export function GroupPropertiesCalculator() {
   const given = useDeferredValue(text);
   const read = useMemo(() => readGroup(given), [given]);
   const G = 'group' in read ? read.group : null;
-  const p = useMemo(() => (G ? profileOf(G) : null), [G]);
-  const name = useMemo(() => (G && G.n <= 200 ? describe(G) : 'name' in read ? read.name : ''), [G, read]);
+  const [report, setReport] = useState<{ of: string; profile: Profile | null } | null>(null);
+  const ask = useHelper();
+  const large = !!G && G.n > SMALL;
+  useEffect(() => {
+    if (!large) return;
+    let wanted = true;
+    void ask('profile', given, { replace: true }).then((profile) => {
+      if (wanted) setReport({ of: given, profile });
+    });
+    return () => {
+      wanted = false;
+    };
+  }, [ask, given, large]);
+  const p = useMemo(() => (!G ? null : !large ? profileOf(G) : report?.of === given ? report.profile : null), [G, large, report, given]);
+  const name = p?.name ?? ('name' in read ? read.name : '');
   const o = useMemo(() => (G ? orders(G) : []), [G]);
   const tally = useMemo(() => {
     const m = new Map<number, number>();
@@ -130,6 +130,8 @@ export function GroupPropertiesCalculator() {
               {p.abelian && G.n > 1 && (p.exponent === G.n ? ' It has an element of its full order, so it is cyclic.' : ` No element has an order above ${p.exponent}, so it is not cyclic.`)}
               {lit !== null && ` The ${several(tally.find(([x]) => x === lit)![1], 'element')} of order ${lit} ${tally.find(([x]) => x === lit)![1] === 1 ? 'is' : 'are'} lit.`}
             </>
+          ) : G ? (
+            <>Working through a group of {count(G.n)} elements…</>
           ) : 'order' in read ? (
             <>That group has <strong>{count(read.order)}</strong> elements, worked out without listing them. Up to 720 elements, we can list them and say much more.</>
           ) : 'Write Z_n for the cyclic group, D_n for the symmetries of a polygon with n sides, S_n and A_n for all or half of the permutations, and × for a product.'}

@@ -82,7 +82,7 @@ export function MirrorTriangles() {
         height={470}
         still={kind !== 'sphere'}
         turnRef={ball}
-        touch="pinch-zoom"
+        touch="grab"
         label={`Triangles with angles of 180° over ${p}, ${q} and ${r}, reflected over the ${kind === 'sphere' ? 'whole sphere' : kind === 'plane' ? 'flat plane' : 'hyperbolic plane'}. Drag the white dot to change the pattern, or drag elsewhere to move it. Keys W, A, S and D move the dot.`}
         frame={(dt) => {
           const b = buffer.current;
@@ -170,7 +170,7 @@ export function MirrorTriangles() {
           <ActionButton onClick={() => setSeed(insideTriangle(M))}>Dot to the middle</ActionButton>
           {[0, 1, 2].map((i) => <ActionButton key={i} onClick={() => setSeed(corners(M)[i])}>To corner {i + 1}</ActionButton>)}
         </div>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <DemoStat value={`${angle.toFixed(angle % 1 ? 1 : 0)}°`} label="sum of the three angles" />
           <DemoStat value={total === null ? 'infinite' : count(total)} label="triangles, and so the order" />
           <DemoStat value={kind === 'sphere' ? 'sphere' : kind === 'plane' ? 'flat' : 'hyperbolic'} label="the space they fill" />

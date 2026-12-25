@@ -39,8 +39,11 @@ export function Space({
   onRelease?: () => void;
   /** Stop where it is let go, with no drift. */
   hold?: boolean;
-  /** Pictures that need every direction of a finger take 'pinch-zoom'; others leave up and down to the page. */
-  touch?: 'pan-y' | 'pinch-zoom';
+  /**
+   * Pictures that need every direction of a finger take 'pinch-zoom'; others leave up and down to the page.
+   * With 'grab' a finger that has hold of something moves it any way it likes, and any other scrolls the page.
+   */
+  touch?: 'pan-y' | 'pinch-zoom' | 'grab';
   /** Dragging does not turn the scene. */
   still?: boolean;
   /** Return true if the key was used. */
@@ -57,6 +60,7 @@ export function Space({
   const latest = useRef({ draw, frame, onTap, onGrab, onRelease, onKey });
   latest.current = { draw, frame, onTap, onGrab, onRelease, onKey };
   const viewNow = useRef<View | null>(null);
+  const gripping = useRef(false);
 
   const paint = useCallback(() => {
     const el = canvas.current;
@@ -92,6 +96,17 @@ export function Space({
     return () => ro.disconnect();
   }, []);
 
+  useEffect(() => {
+    const el = canvas.current;
+    if (!el || touch !== 'grab') return;
+    // This comes after the pointer event that took hold, and before the browser decides to scroll.
+    const keep = (e: TouchEvent) => {
+      if (gripping.current && e.touches.length === 1 && e.cancelable) e.preventDefault();
+    };
+    el.addEventListener('touchstart', keep, { passive: false });
+    return () => el.removeEventListener('touchstart', keep);
+  }, [touch]);
+
   const rotate = (dx: number, dy: number) => {
     orientation.current = tidy(combine(combine(orientation.current, turn([0, 1, 0], dx)), turn([1, 0, 0], dy)));
     dirty.current = true;
@@ -119,6 +134,7 @@ export function Space({
       touched.current = true;
       drift.current = [0, 0];
       const grip = (viewNow.current && latest.current.onGrab?.(x, y, viewNow.current)) || null;
+      gripping.current = !!grip;
       return { x, y, t: performance.now(), from: [x, y], far: false, grip };
     },
     onMove: (e, d) => {
@@ -141,6 +157,7 @@ export function Space({
       [d.x, d.y] = [x, y];
     },
     onEnd: (d) => {
+      gripping.current = false;
       if (performance.now() - d.t > 90) drift.current = [0, 0];
       if (!d.far) {
         d.grip?.end?.();
@@ -150,12 +167,15 @@ export function Space({
       dirty.current = true;
     },
     onCancel: (d) => {
+      gripping.current = false;
       drift.current = [0, 0];
       d.grip?.end?.();
     },
   });
 
   const keys = (e: React.KeyboardEvent) => {
+    // Leave the browser its own shortcuts.
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (latest.current.onKey?.(e.key)) {
       e.preventDefault();
       e.stopPropagation();
@@ -178,7 +198,7 @@ export function Space({
         aria-label={label}
         tabIndex={0}
         className="block w-full cursor-grab select-none outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-300 active:cursor-grabbing"
-        style={{ height, touchAction: touch === 'pan-y' ? 'pan-y pinch-zoom' : 'pinch-zoom' }}
+        style={{ height, touchAction: touch === 'pinch-zoom' ? 'pinch-zoom' : 'pan-y pinch-zoom' }}
         onKeyDown={keys}
         {...drag}
       />
