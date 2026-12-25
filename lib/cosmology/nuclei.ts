@@ -244,7 +244,7 @@ export function cook(input: NuclearInputs): NuclearHistory {
   const c = clock(input.families);
   const w = weakTable(input.families, c);
   const n = NUCLEI.length;
-  let y = new Float64Array(n);
+  let y: Float64Array = new Float64Array(n);
   const T0 = c.T9[0] * K9;
   const ratio = Math.exp(-Q / T0);
   y[0] = ratio / (1 + ratio);
