@@ -118,7 +118,10 @@ export function ElectricFieldVectorDemo() {
       }
       // Head to tail: every piece's push, then the sum.
       const [px, py] = [X(probe[0]), Y(probe[1])];
-      const fit = lengths > 0 ? Math.min((0.42 * Math.min(cw, ch)) / Math.max(size, lengths * 0.3), 0.75 * Math.min(cw, ch) / lengths) : 0;
+      let fit = lengths > 0 ? Math.min((0.42 * Math.min(cw, ch)) / Math.max(size, lengths * 0.3), (0.75 * Math.min(cw, ch)) / lengths) : 0;
+      // Keep the whole chain on the sheet, down to a shortest useful length.
+      const room = Math.min(sum[0] > 0 ? (cw - 14 - px) / (sum[0] * fit) : sum[0] < 0 ? (px - 14) / (-sum[0] * fit) : 1, sum[1] > 0 ? (py - 14) / (sum[1] * fit) : sum[1] < 0 ? (ch - 14 - py) / (-sum[1] * fit) : 1);
+      if (fit > 0) fit *= clamp(room, 0.3, 1);
       let x = px;
       let y = py;
       chain.forEach(([fx, fy], i) => {

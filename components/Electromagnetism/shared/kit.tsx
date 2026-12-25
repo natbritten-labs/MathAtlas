@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
-import { clamp } from '@/components/QuantumMechanics/shared/kit';
+import { clamp, label, makePlot, type Plot } from '@/components/QuantumMechanics/shared/kit';
 
 export {
   CanvasBox,
@@ -320,4 +320,28 @@ export function signed(v: number, out: [number, number, number], strength = 1) {
     out[1] = 10 + 130 * a;
     out[2] = 26 + 205 * a;
   }
+}
+
+/** A plot inside a rectangle of a larger canvas; the rectangle holds its labels too. */
+export function panel(w: number, h: number, r: { x: number; y: number; w: number; h: number }, x: [number, number], y: [number, number], pad = { left: 52, right: 12, top: 28, bottom: 40 }) {
+  return makePlot(w, h, x, y, { left: r.x + pad.left, right: w - r.x - r.w + pad.right, top: r.y + pad.top, bottom: h - r.y - r.h + pad.bottom });
+}
+
+/** The name of a vertical axis, written level above the plot. */
+export const above = (ctx: CanvasRenderingContext2D, p: Plot, text: string, colour = INK.dim) => label(ctx, text, p.left, p.top - 13, colour);
+
+/** Signed balls laid over a three-dimensional picture, so that nothing hides them. */
+export function Balls({ balls }: { balls: readonly { x: number; y: number; q: number; size?: number }[] }) {
+  return (
+    <>
+      {balls.map((b, i) => {
+        const size = b.size ?? 22;
+        return (
+          <span key={i} aria-hidden className="pointer-events-none absolute flex items-center justify-center rounded-full font-bold leading-none" style={{ left: b.x - size / 2, top: b.y - size / 2, width: size, height: size, fontSize: size * 0.8, color: INK.background, background: b.q > 0 ? INK.pos : b.q < 0 ? INK.neg : INK.metal, boxShadow: `0 0 14px ${b.q > 0 ? INK.pos : b.q < 0 ? INK.neg : INK.metal}` }}>
+            {b.q > 0 ? '+' : b.q < 0 ? '−' : ''}
+          </span>
+        );
+      })}
+    </>
+  );
 }

@@ -90,7 +90,8 @@ void main() {
   float near = abs(fract(f - 0.5) - 0.5) / max(w, 1e-6);
   float line = (1.0 - smoothstep(0.5, 1.5, near)) * (1.0 - smoothstep(0.12, 0.35, w)) * u_lines;
   c = mix(c, t > 0.0 ? vec3(0.98, 0.55, 0.62) : vec3(0.35, 0.78, 0.98), 0.42 * line);
-  c += texture(u_trail, vec2(v_uv.x, 1.0 - v_uv.y)).rgb;
+  vec3 g = texture(u_trail, vec2(v_uv.x, 1.0 - v_uv.y)).rgb;
+  c += 0.62 * g / (1.0 + 1.1 * g.r);
   o = vec4(c, 1.0);
 }`;
 

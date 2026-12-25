@@ -59,7 +59,7 @@ export function DipoleFieldDemo() {
       const y0 = Math.log10(Math.max(1e-12, E));
       [-2, -3, -4, -5].forEach((k) => {
         const on = Math.abs(slope - k) < 0.12;
-        drawCurve(ctx, p, [[logR - 4, y0 - 4 * k], [logR + 4, y0 + 4 * k]], on ? INK.exact : 'rgba(148, 163, 184, 0.22)', on ? 1.6 : 1, [5, 5]);
+        drawCurve(ctx, p, [[logR - 4, y0 - 4 * k], [logR + 4, y0 + 4 * k]], on ? INK.exact : 'rgba(148, 163, 184, 0.4)', on ? 1.6 : 1, [5, 5]);
       });
       drawCurve(ctx, p, curve, INK.E, 2.8);
       disc(ctx, p.x(logR), clamp(p.y(y0), p.top, p.top + p.height), 6, INK.measured);
