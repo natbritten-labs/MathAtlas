@@ -28,7 +28,14 @@ export function useWalk(model: Model, evidence: Evidence, across: Range, up: Ran
   }, [get]);
   // Something to see at once, and something to see at all when motion is not wanted.
   useEffect(() => {
-    const timer = setTimeout(() => push(running ? 120 : 6000), 30);
+    let left = running ? 1 : 20;
+    let timer: ReturnType<typeof setTimeout>;
+    // In portions, so that a slow phone can answer in between.
+    const go = () => {
+      push(running ? 120 : 300);
+      if (--left > 0) timer = setTimeout(go, 0);
+    };
+    timer = setTimeout(go, 30);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
