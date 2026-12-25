@@ -1,374 +1,166 @@
 'use client';
 
-import React, { useState, useRef, useEffect, useMemo, useCallback } from 'react';
-import { Layers, Play, Pause, RotateCcw } from 'lucide-react';
-import {
-  generateNestedIntervals,
-  bisectionToSqrt2,
-  clearCanvas,
-  getColorScheme,
-} from '@/lib/real-analysis';
-import { ActionButton, RangeInput, ToggleButton } from '@/components/shared/DemoControls';
-import { fillMathText } from '@/lib/math-text';
+import React, { useMemo, useState } from 'react';
+import { ActionButton, DemoControls, DemoFrame, DemoStat } from '@/components/shared/DemoControls';
+import { formula, tryFormula } from '@/lib/real-analysis/formula';
+import { half, signAt, type Trap } from '@/lib/real-analysis/line';
+import { decimalQ, q, subQ, textQ, toNumber } from '@/lib/real-analysis/rational';
+import { Digits, INK, SMALL, Stage, TypeBox, box, DemoCallout, cross, disc, line, makeFrame, sci } from '../shared/kit';
 
-type IntervalType = 'centered' | 'sqrt2';
+const EXAMPLES = ['x^2 - 2', 'x^3 - x - 1', 'cos(x) - x', 'e^x - 3', '3x - 1'];
+const MOST = 340;
 
-/**
- * Demo visualizing the Nested Interval Property
- */
+/** The first pair of neighbouring whole numbers between which the formula changes sign. */
+function firstTrap(source: string): Trap | null {
+  const { expr } = formula(source);
+  for (const k of [0, 1, 2, 3, 4, -1, -2, -3, -4, -5]) {
+    const [lo, hi] = [q(k), q(k + 1)];
+    const [a, b] = [signAt(expr, lo), signAt(expr, hi)];
+    if (a && b && a !== b) return { lo, hi, sign: a };
+  }
+  return null;
+}
+const check = (s: string) => tryFormula(s).error ?? (firstTrap(s) ? null : 'No change of sign was found between neighbouring whole numbers from −5 to 5');
+
+/** Halve an interval again and again, always keeping the half where the formula changes sign. */
 export function NestedIntervalsDemo() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const animationRef = useRef<number | null>(null);
+  const [source, setSource] = useState('x^2 - 2');
+  const start = useMemo(() => firstTrap(source)!, [source]);
+  const [traps, setTraps] = useState<Trap[]>(() => {
+    let t = [start];
+    for (let k = 0; k < 6; k++) t = [...t, shrink(t[t.length - 1], formula('x^2 - 2').expr)!.next];
+    return t;
+  });
+  const [wrong, setWrong] = useState<'low' | 'high' | null>(null);
+  const [exactHit, setExactHit] = useState<string | null>(null);
+  const expr = useMemo(() => formula(source).expr, [source]);
+  const now = traps[traps.length - 1];
+  const steps = traps.length - 1;
+  const mid = half(now);
 
-  const [intervalType, setIntervalType] = useState<IntervalType>('sqrt2');
-  const [numIntervals, setNumIntervals] = useState(8);
-  const [currentStep, setCurrentStep] = useState(8);
-  const [isAnimating, setIsAnimating] = useState(false);
-  const [isDarkMode, setIsDarkMode] = useState(false);
-
-  // Detect dark mode
-  useEffect(() => {
-    const checkDarkMode = () => {
-      setIsDarkMode(document.documentElement.classList.contains('dark'));
-    };
-    checkDarkMode();
-
-    const observer = new MutationObserver(checkDarkMode);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-
-    return () => observer.disconnect();
-  }, []);
-
-  // Generate nested intervals
-  const intervalData = useMemo(() => {
-    if (intervalType === 'sqrt2') {
-      return bisectionToSqrt2(numIntervals);
-    } else {
-      return generateNestedIntervals(Math.PI, numIntervals, 4);
-    }
-  }, [intervalType, numIntervals]);
-
-  // Animation
-  useEffect(() => {
-    if (!isAnimating) {
-      if (animationRef.current) {
-        cancelAnimationFrame(animationRef.current);
-        animationRef.current = null;
+  const go = (n: number) => {
+    let t = traps;
+    for (let k = 0; k < n && t.length <= MOST; k++) {
+      const r = shrink(t[t.length - 1], expr);
+      if (!r) break;
+      if (r.hit) {
+        setExactHit(textQ(r.hit));
+        break;
       }
-      return;
+      t = [...t, r.next];
     }
-
-    let lastTime = 0;
-    const intervalMs = 600;
-
-    const animate = (timestamp: number) => {
-      if (timestamp - lastTime >= intervalMs) {
-        lastTime = timestamp;
-        setCurrentStep((prev) => {
-          if (prev >= numIntervals) {
-            setIsAnimating(false);
-            return prev;
-          }
-          return prev + 1;
-        });
-      }
-      animationRef.current = requestAnimationFrame(animate);
-    };
-
-    animationRef.current = requestAnimationFrame(animate);
-    return () => {
-      if (animationRef.current) {
-        cancelAnimationFrame(animationRef.current);
-      }
-    };
-  }, [isAnimating, numIntervals]);
-
-  // Calculate view bounds
-  const { viewMin, viewMax } = useMemo(() => {
-    if (intervalData.intervals.length === 0) return { viewMin: 0, viewMax: 2 };
-    const first = intervalData.intervals[0];
-    const padding = (first.right - first.left) * 0.2;
-    return {
-      viewMin: first.left - padding,
-      viewMax: first.right + padding,
-    };
-  }, [intervalData]);
-
-  // Coordinate transform
-  const valueToPixel = useCallback(
-    (value: number, width: number, padding: number) => {
-      const plotWidth = width - 2 * padding;
-      return padding + ((value - viewMin) / (viewMax - viewMin)) * plotWidth;
-    },
-    [viewMin, viewMax]
-  );
-
-  // Canvas rendering
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const colors = getColorScheme(isDarkMode);
-    const { width, height } = canvas;
-    const padding = 50;
-
-    // Clear
-    clearCanvas(ctx, { width, height }, colors.background);
-
-    const intervalsToShow = intervalData.intervals.slice(0, currentStep);
-    const rowHeight = Math.min(40, (height - 2 * padding - 60) / numIntervals);
-
-    // Draw number line at bottom
-    ctx.strokeStyle = colors.axis;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(padding, height - 40);
-    ctx.lineTo(width - padding, height - 40);
-    ctx.stroke();
-
-    // Draw tick marks and labels
-    ctx.fillStyle = colors.text;
-    ctx.font = '11px sans-serif';
-    ctx.textAlign = 'center';
-
-    const tickStep = (viewMax - viewMin) / 5;
-    for (let v = viewMin; v <= viewMax; v += tickStep) {
-      const x = valueToPixel(v, width, padding);
-      ctx.beginPath();
-      ctx.moveTo(x, height - 45);
-      ctx.lineTo(x, height - 35);
-      ctx.stroke();
-      ctx.fillText(v.toFixed(3), x, height - 20);
-    }
-
-    // Draw limit marker
-    const limitX = valueToPixel(intervalData.limit, width, padding);
-    ctx.strokeStyle = '#dc2626';
-    ctx.lineWidth = 2;
-    ctx.setLineDash([6, 4]);
-    ctx.beginPath();
-    ctx.moveTo(limitX, padding);
-    ctx.lineTo(limitX, height - 45);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    ctx.fillStyle = '#dc2626';
-    ctx.font = 'bold 12px sans-serif';
-    ctx.textAlign = 'center';
-    fillMathText(ctx, intervalType === 'sqrt2' ? '√2 ≈ 1.4142...' : 'π ≈ 3.1416...',
-      limitX,
-      padding - 5
-    );
-
-    // Draw nested intervals
-    for (let i = 0; i < intervalsToShow.length; i++) {
-      const interval = intervalsToShow[i];
-      const leftX = valueToPixel(interval.left, width, padding);
-      const rightX = valueToPixel(interval.right, width, padding);
-      const y = padding + 20 + i * rowHeight;
-
-      // Calculate alpha based on depth (deeper = more opaque)
-      const alpha = 0.2 + (i / numIntervals) * 0.5;
-
-      // Interval bar
-      ctx.fillStyle = isDarkMode
-        ? `rgba(251, 191, 36, ${alpha})`
-        : `rgba(251, 191, 36, ${alpha * 1.5})`;
-      ctx.fillRect(leftX, y, rightX - leftX, rowHeight - 5);
-
-      // Interval border
-      ctx.strokeStyle = '#f59e0b';
-      ctx.lineWidth = 1;
-      ctx.strokeRect(leftX, y, rightX - leftX, rowHeight - 5);
-
-      // Interval label
-      ctx.fillStyle = colors.text;
-      ctx.font = '10px monospace';
-      ctx.textAlign = 'left';
-      fillMathText(ctx, `I${i + 1}: [${interval.left.toFixed(4)}, ${interval.right.toFixed(4)}]`, 5, y + 12);
-
-      // Width label
-      const intervalWidth = interval.right - interval.left;
-      if (rightX - leftX > 30) {
-        ctx.fillStyle = isDarkMode ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.7)';
-        ctx.font = '9px sans-serif';
-        ctx.textAlign = 'center';
-        fillMathText(ctx, `w=${intervalWidth.toFixed(4)}`, (leftX + rightX) / 2, y + rowHeight - 10);
-      }
-    }
-
-    // Draw info about intersection
-    if (currentStep > 0) {
-      const lastInterval = intervalsToShow[intervalsToShow.length - 1];
-      ctx.fillStyle = colors.text;
-      ctx.font = '12px sans-serif';
-      ctx.textAlign = 'left';
-      fillMathText(ctx, `Current interval: [${lastInterval.left.toFixed(6)}, ${lastInterval.right.toFixed(6)}]`,
-        padding,
-        height - 55
-      );
-      fillMathText(ctx, `Width: ${(lastInterval.right - lastInterval.left).toExponential(4)}`,
-        padding + 300,
-        height - 55
-      );
-    }
-  }, [intervalData, currentStep, numIntervals, intervalType, isDarkMode, valueToPixel, viewMin, viewMax]);
-
-  const resetAnimation = () => {
-    setCurrentStep(1);
-    setIsAnimating(false);
+    setWrong(null);
+    setTraps(t);
   };
-
-  const toggleAnimation = () => {
-    if (currentStep >= numIntervals) {
-      setCurrentStep(1);
-    }
-    setIsAnimating(!isAnimating);
+  const choose = (side: 'low' | 'high') => {
+    const r = shrink(now, expr);
+    if (!r) return;
+    if (r.hit) setExactHit(textQ(r.hit));
+    else if (r.side === side) go(1);
+    else setWrong(side);
   };
+  const reset = (s: string) => {
+    setSource(s);
+    setTraps([firstTrap(s)!]);
+    setWrong(null);
+    setExactHit(null);
+  };
+  const places = Math.max(3, Math.floor(steps * 0.30103) + 2);
+  const [lo, hi] = [decimalQ(now.lo, places), decimalQ(now.hi, places)];
+  let same = 0;
+  while (same < lo.length && lo[same] === hi[same]) same++;
+  const settled = Math.max(0, same - (lo.indexOf('.') + 1));
 
   return (
-    <div className="space-y-6">
-      {/* Canvas */}
-      <div className="bg-card rounded-lg p-4 border border-border">
-        <canvas
-          ref={canvasRef}
-          width={600}
-          height={400}
-          className="w-full max-w-full border border-border rounded"
-        />
-      </div>
-
-      {/* Controls */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Interval type and animation */}
-        <div className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-foreground/80 mb-2">
-              Interval Type:
-            </label>
-            <div className="flex gap-2">
-              <ToggleButton
-                pressed={intervalType === 'sqrt2'}
-                onPressedChange={() => {
-                  setIntervalType('sqrt2');
-                  resetAnimation();
-                }}
-                tone="amber"
-                size="default"
-                className="flex-1"
-              >
-                Bisection to √2
-              </ToggleButton>
-              <ToggleButton
-                pressed={intervalType === 'centered'}
-                onPressedChange={() => {
-                  setIntervalType('centered');
-                  resetAnimation();
-                }}
-                tone="amber"
-                size="default"
-                className="flex-1"
-              >
-                Centered on π
-              </ToggleButton>
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-foreground/80 mb-2">
-              Number of Intervals: {numIntervals}
-            </label>
-            <RangeInput
-              min={3}
-              max={15}
-              step={1}
-              value={numIntervals}
-              onChange={(e) => {
-                setNumIntervals(parseInt(e.target.value));
-                setCurrentStep(parseInt(e.target.value));
-              }}
-              className="w-full"
-            />
-          </div>
-
-          <div className="flex gap-2">
-            <ActionButton
-              primary
-              tone="amber"
-              size="default"
-              onClick={toggleAnimation}
-              className="gap-2"
-            >
-              {isAnimating ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-              {isAnimating ? 'Pause' : 'Animate'}
-            </ActionButton>
-            <ActionButton onClick={resetAnimation} size="default" className="gap-2">
-              <RotateCcw className="w-4 h-4" />
-              Reset
-            </ActionButton>
-          </div>
+    <DemoFrame>
+      <Stage
+        height={360}
+        label={`Nested intervals after ${steps} halvings`}
+        frame={(w, h) => makeFrame(w, h, [0, 1], [0, 1], { left: 14, right: 14, top: 14, bottom: 14 })}
+        deps={[traps, wrong, exactHit]}
+        scrub={(x, y, phase) => {
+          if (phase === 'start' && y < 0.34 && !exactHit) choose(x < 0.5 ? 'low' : 'high');
+        }}
+        draw={(ctx, f) => {
+          // the last few intervals, each drawn at the full width of the picture when it was cut
+          const shown = traps.slice(-7);
+          const rows = shown.length;
+          const top = f.top + 4;
+          const gap = (f.height * 0.66) / 7;
+          shown.forEach((t, i) => {
+            const y = top + i * gap;
+            const last = i === rows - 1;
+            const [a, b] = [0, 1];
+            box(ctx, f.x(a), y, f.x(b) - f.x(a), gap * 0.42, last ? INK.curveSoft : 'rgba(52, 211, 153, 0.10)', last ? INK.curve : 'rgba(52, 211, 153, 0.4)');
+            if (last) return;
+            // the half that was kept opens out into the next bar
+            const next = shown[i + 1];
+            const kept = next.lo.n * t.lo.d === t.lo.n * next.lo.d ? 0 : 0.5;
+            const y1 = y + gap * 0.42;
+            ctx.fillStyle = 'rgba(52, 211, 153, 0.16)';
+            ctx.beginPath();
+            ctx.moveTo(f.x(kept), y1);
+            ctx.lineTo(f.x(kept + 0.5), y1);
+            ctx.lineTo(f.x(1), y + gap);
+            ctx.lineTo(f.x(0), y + gap);
+            ctx.fill();
+            box(ctx, f.x(kept), y, f.x(0.5) - f.x(0), gap * 0.42, 'rgba(52, 211, 153, 0.32)');
+          });
+          // the current interval, large, with its two halves to choose from
+          const [y0, y1] = [f.y(0.24), f.y(0.02)];
+          const names = { low: 0, high: 0.5 } as const;
+          (['low', 'high'] as const).forEach((side) => {
+            const x = f.x(names[side]);
+            box(ctx, x + 2, y0, f.x(0.5) - f.x(0) - 4, y1 - y0, wrong === side ? INK.failSoft : INK.curveSoft, wrong === side ? INK.fail : INK.curve);
+            if (wrong === side) cross(ctx, x + (f.x(0.5) - f.x(0)) / 2, (y0 + y1) / 2, 9);
+          });
+          ctx.font = SMALL;
+          ctx.textAlign = 'center';
+          ctx.fillStyle = INK.text;
+          if (wrong !== 'low') ctx.fillText('keep this half', f.x(0.25), (y0 + y1) / 2 + 4);
+          if (wrong !== 'high') ctx.fillText('keep this half', f.x(0.75), (y0 + y1) / 2 + 4);
+          line(ctx, f.x(0.5), y0 - 8, f.x(0.5), y1 + 6, INK.point, 2);
+          disc(ctx, f.x(0.5), y0 - 9, 4, INK.point);
+          ctx.fillStyle = INK.dim;
+          ctx.fillText(exactHit ? `the middle is exactly ${exactHit}` : 'cut here', f.x(0.5), y0 - 18);
+        }}
+      />
+      <DemoControls>
+        <TypeBox label="Trap where this is 0:" aria-label="formula that is zero at the number" value={source} check={check} onChange={reset} presets={EXAMPLES} />
+        <div className="flex flex-wrap gap-2">
+          <ActionButton onClick={() => choose('low')} disabled={!!exactHit}>Keep lower half</ActionButton>
+          <ActionButton onClick={() => choose('high')} disabled={!!exactHit}>Keep upper half</ActionButton>
+          <ActionButton primary onClick={() => go(10)} disabled={!!exactHit || steps >= MOST}>Ten right choices</ActionButton>
+          <ActionButton onClick={() => go(100)} disabled={!!exactHit || steps >= MOST}>A hundred</ActionButton>
+          <ActionButton onClick={() => reset(source)}>Start again</ActionButton>
         </div>
-
-        {/* Step control and info */}
-        <div className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-foreground/80 mb-2">
-              Show Steps: {currentStep}
-            </label>
-            <RangeInput
-              min={1}
-              max={numIntervals}
-              step={1}
-              value={currentStep}
-              onChange={(e) => setCurrentStep(parseInt(e.target.value))}
-              className="w-full"
-              disabled={isAnimating}
-            />
-          </div>
-
-          <div className="bg-muted/50 rounded-lg p-3">
-            <div className="flex items-center gap-2 mb-2">
-              <Layers className="w-4 h-4 text-amber-500" />
-              <span className="text-sm font-medium text-foreground/80">
-                Intersection
-              </span>
-            </div>
-            <p className="text-sm text-muted-foreground">
-              The intersection of all nested closed intervals is exactly one point:
-            </p>
-            <p className="font-mono text-lg text-amber-600 dark:text-amber-400 mt-1">
-              ⋂ Iₙ = {'{'}
-              {intervalType === 'sqrt2' ? '√2' : 'π'}
-              {'}'}
-            </p>
-          </div>
+        <div className="space-y-1 rounded-lg bg-[#0a0a1a] p-3 text-slate-400">
+          <div><Digits>from <span className="text-emerald-400">{lo.slice(0, same)}</span>{lo.slice(same)}</Digits></div>
+          <div><Digits>to{'  '} <span className="text-emerald-400">{hi.slice(0, same)}</span>{hi.slice(same)}</Digits></div>
         </div>
-      </div>
-
-      {/* Explanation */}
-      <div className="bg-amber-50 dark:bg-amber-950 rounded-lg p-4 border border-amber-200 dark:border-amber-800">
-        <h4 className="font-semibold text-amber-900 dark:text-amber-100 mb-2">
-          The Nested Interval Property
-        </h4>
-        <div className="text-sm text-amber-800 dark:text-amber-200 space-y-2">
-          <p>
-            <strong>Theorem:</strong> If I₁ ⊇ I₂ ⊇ I₃ ⊇ ... is a nested sequence of non-empty closed
-            bounded intervals with lengths → 0, then the intersection contains exactly one point.
-          </p>
-          <p>
-            This property is equivalent to completeness and is used to prove many fundamental
-            results in analysis, including the existence of limits and the Bolzano-Weierstrass theorem.
-          </p>
-          <p className="mt-2 font-mono bg-card p-2 rounded text-xs">
-            {intervalType === 'sqrt2'
-              ? 'Bisection: If m² < 2, take [m, b]; else take [a, m]. Limit = √2'
-              : 'Intervals [π - 2/2ⁿ, π + 2/2ⁿ] centered at π with shrinking widths'}
-          </p>
+        <div className="grid grid-cols-3 gap-3">
+          <DemoStat value={steps} label="halvings" />
+          <DemoStat value={sci(toNumber(subQ(now.hi, now.lo)))} label="width of the trap" />
+          <DemoStat value={settled} label="decimal places on which both ends agree" tone="amber" />
         </div>
-      </div>
-    </div>
+        <DemoCallout>
+          {exactHit
+            ? `The cut fell exactly on the number: it is ${exactHit}. Only a fraction with a power of 2 underneath can be caught like this.`
+            : wrong
+              ? 'In that half the formula has the same sign at both ends, so nothing is certain to be trapped there. Keep the other one.'
+              : steps >= MOST
+                ? `The ends are fractions with ${mid.d.toString().length}-digit denominators, and they still disagree. They always will. What the trap closes on is a single real number.`
+                : 'Both ends of the interval are exact fractions, and the sign at the cut is worked out to as many digits as it takes. Every cut doubles what you know about the number.'}
+        </DemoCallout>
+      </DemoControls>
+    </DemoFrame>
   );
+}
+
+function shrink(t: Trap, expr: ReturnType<typeof formula>['expr']): { next: Trap; side: 'low' | 'high'; hit: null } | { hit: ReturnType<typeof half>; next: Trap; side: null } | null {
+  const m = half(t);
+  const s = signAt(expr, m);
+  if (s === null) return null;
+  if (s === 0) return { hit: m, next: t, side: null };
+  return s === t.sign ? { next: { ...t, lo: m }, side: 'high', hit: null } : { next: { ...t, hi: m }, side: 'low', hit: null };
 }

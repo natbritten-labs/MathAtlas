@@ -1,296 +1,102 @@
 'use client';
 
-import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { Search } from 'lucide-react';
-import {
-  SequenceDefinition,
-  CONVERGENT_SEQUENCES,
-  generateTerms,
-  findN,
-  drawAxes,
-  drawEpsilonBand,
-  drawNMarker,
-  drawSequencePoints,
-  clearCanvas,
-  getColorScheme,
-  PlotBounds,
-} from '@/lib/real-analysis';
-import { ActionButton, RangeInput, ToggleButton } from '@/components/shared/DemoControls';
-import { fillMathText } from '@/lib/math-text';
-import { MathText } from '@/components/shared/MathText';
+import React, { useMemo, useState } from 'react';
+import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
+import { tailJudge } from '@/lib/real-analysis/duel';
+import { formula, tryFormula } from '@/lib/real-analysis/formula';
+import { INK, Key, Legend, MARGIN, Stage, TypeBox, DemoCallout, axes, box, clamp, count, cross, dots, line, makeFrame, plain, powerTick, spanOf, ticks } from '../shared/kit';
 
-/**
- * Interactive visualization of the epsilon-N definition of a limit
- * "For every ε > 0, there exists N such that n > N implies |aₙ - L| < ε"
- */
+const EXAMPLES = ['(-1)^n/n', '(2n+1)/(n+3)', 'sin(n)/sqrt(n)', '(1+1/n)^n', '(-1)^n', 'ln(n)/n'];
+const START: Record<string, number> = { '(-1)^n/n': 0, '(2n+1)/(n+3)': 2, 'sin(n)/sqrt(n)': 0, '(1+1/n)^n': 2.718281828, '(-1)^n': 1, 'ln(n)/n': 0 };
+const LAST = 100000;
+const TOP = 5;
+
+/** The opponent names ε; the reader answers with N; the judge checks every later term. */
 export function EpsilonNDefinition() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [selectedSequence, setSelectedSequence] = useState<SequenceDefinition>(
-    CONVERGENT_SEQUENCES[0]
-  );
-  const [epsilon, setEpsilon] = useState(0.3);
-  const [maxTerms] = useState(50);
-  const [computedN, setComputedN] = useState<number | null>(null);
-  const [isSearching, setIsSearching] = useState(false);
-  const [showAnnotations, setShowAnnotations] = useState(true);
-  const [isDarkMode, setIsDarkMode] = useState(false);
-
-  // Detect dark mode
-  useEffect(() => {
-    const checkDarkMode = () => {
-      setIsDarkMode(document.documentElement.classList.contains('dark'));
-    };
-    checkDarkMode();
-
-    const observer = new MutationObserver(checkDarkMode);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-
-    return () => observer.disconnect();
-  }, []);
-
-  // Generate sequence terms
-  const terms = generateTerms(selectedSequence, 1, maxTerms);
-
-  // Calculate bounds for the plot
-  const getBounds = useCallback((): PlotBounds => {
-    const values = terms.map((t) => t.value).filter((v) => isFinite(v));
-    const minVal = Math.min(...values, selectedSequence.limit ?? 0);
-    const maxVal = Math.max(...values, selectedSequence.limit ?? 0);
-    const yPadding = Math.max((maxVal - minVal) * 0.2, epsilon * 2, 0.5);
-
-    return {
-      xMin: 0,
-      xMax: maxTerms + 2,
-      yMin: minVal - yPadding,
-      yMax: maxVal + yPadding,
-    };
-  }, [terms, selectedSequence.limit, maxTerms, epsilon]);
-
-  // Find N when epsilon changes
-  useEffect(() => {
-    if (selectedSequence.isConvergent && selectedSequence.limit !== null) {
-      const N = findN(selectedSequence, epsilon);
-      setComputedN(N);
-    } else {
-      setComputedN(null);
-    }
-  }, [selectedSequence, epsilon]);
-
-  // Animated N search
-  const animateFindN = useCallback(() => {
-    if (!selectedSequence.isConvergent || selectedSequence.limit === null) return;
-
-    setIsSearching(true);
-    let currentN = 1;
-    const targetN = findN(selectedSequence, epsilon) ?? 1;
-
-    const animate = () => {
-      if (currentN < targetN) {
-        currentN = Math.min(currentN + Math.max(1, Math.floor((targetN - currentN) / 10)), targetN);
-        setComputedN(currentN);
-        requestAnimationFrame(animate);
-      } else {
-        setComputedN(targetN);
-        setIsSearching(false);
-      }
-    };
-
-    requestAnimationFrame(animate);
-  }, [selectedSequence, epsilon]);
-
-  // Canvas rendering
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const colors = getColorScheme(isDarkMode);
-    const bounds = getBounds();
-    const canvasDims = { width: canvas.width, height: canvas.height };
-
-    // Clear canvas
-    clearCanvas(ctx, canvasDims, colors.background);
-
-    // Draw axes
-    drawAxes(ctx, bounds, canvasDims, { showGrid: true }, colors);
-
-    // Draw epsilon band if limit exists
-    if (selectedSequence.limit !== null && selectedSequence.limit !== undefined) {
-      drawEpsilonBand(ctx, epsilon, selectedSequence.limit, bounds, canvasDims, colors);
-    }
-
-    // Draw N marker if computed
-    if (computedN !== null && computedN > 0) {
-      drawNMarker(ctx, computedN, bounds, canvasDims, colors);
-    }
-
-    // Draw sequence points
-    drawSequencePoints(
-      ctx,
-      terms,
-      bounds,
-      canvasDims,
-      {
-        limit: selectedSequence.limit ?? undefined,
-        epsilon,
-        N: computedN ?? undefined,
-        pointRadius: 5,
-      },
-      colors
-    );
-
-    // Draw annotations
-    if (showAnnotations && selectedSequence.limit !== null && selectedSequence.limit !== undefined) {
-      const padding = { left: 50, right: 20, top: 20, bottom: 40 };
-      const limit = selectedSequence.limit;
-
-      ctx.fillStyle = colors.text;
-      ctx.font = '12px sans-serif';
-      ctx.textAlign = 'left';
-
-      // Limit label
-      fillMathText(ctx, `L = ${limit.toFixed(4)}`, padding.left + 10, padding.top + 20);
-
-      // Epsilon label
-      fillMathText(ctx, `ε = ${epsilon.toFixed(3)}`, padding.left + 10, padding.top + 40);
-
-      // N label
-      if (computedN !== null) {
-        ctx.fillStyle = colors.nMarker;
-        fillMathText(ctx, `N = ${computedN}`, padding.left + 10, padding.top + 60);
-      }
-    }
-  }, [selectedSequence, epsilon, maxTerms, computedN, showAnnotations, isDarkMode, terms, getBounds]);
-
+  const [source, setSource] = useState('(-1)^n/n');
+  const [L, setL] = useState(0);
+  const [e, setE] = useState(-0.6);
+  const [at, setAt] = useState(0.3);
+  const [won, setWon] = useState(0);
+  const eps = 10 ** e;
+  const N = Math.max(1, Math.round(10 ** at));
+  const { values, judge, span } = useMemo(() => {
+    const f = formula(source, 'n');
+    const values = Float64Array.from({ length: LAST }, (_, k) => f.f(k + 1));
+    return { values, judge: tailJudge(f.expr, f.f).judge, span: spanOf(values.slice(0, 5000), 0.12, 20) };
+  }, [source]);
+  const verdict = useMemo(() => judge(N, L, eps), [judge, N, L, eps]);
+  // look closer once the band is thin
+  const tall = Math.min(span[1] - span[0], eps * 24);
+  const middle = clamp(L, span[0], span[1]);
+  const range: [number, number] = tall < (span[1] - span[0]) * 0.99 ? [middle - tall / 2, middle + tall / 2] : [Math.min(span[0], L - eps), Math.max(span[1], L + eps)];
+  const pick = (s: string) => {
+    setSource(s);
+    setL(START[s] ?? Math.round((formula(s, 'n').f(1e6) || 0) * 1e6) / 1e6);
+    setAt(0.3);
+    setE(-0.6);
+    setWon(0);
+  };
+  const colour = verdict.status === 'holds' ? INK.answer : verdict.status === 'fails' ? INK.fail : INK.point;
   return (
-    <div className="space-y-6">
-      {/* Canvas */}
-      <div className="bg-card rounded-lg p-4 border border-border">
-        <canvas
-          ref={canvasRef}
-          width={600}
-          height={400}
-          className="w-full max-w-full border border-border rounded"
-        />
-      </div>
-
-      {/* Controls */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Left column: Sequence selector */}
-        <div className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-foreground/80 mb-2">
-              Select Sequence:
-            </label>
-            <div className="grid grid-cols-2 gap-2">
-              {CONVERGENT_SEQUENCES.slice(0, 6).map((seq) => (
-                <ToggleButton
-                  pressed={selectedSequence.id === seq.id}
-                  onPressedChange={() => setSelectedSequence(seq)}
-                  size="default"
-                  key={seq.id}
-                >
-                  <MathText>{seq.name}</MathText>
-                </ToggleButton>
-              ))}
-            </div>
-          </div>
-
-          {/* Annotations toggle */}
-          <label className="flex items-center gap-2 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={showAnnotations}
-              onChange={(e) => setShowAnnotations(e.target.checked)}
-              className="rounded text-emerald-500 focus:ring-emerald-500"
-            />
-            <span className="text-sm text-foreground/80">Show annotations</span>
-          </label>
+    <DemoFrame>
+      <Stage
+        height={(w) => clamp(w * 0.55, 300, 420)}
+        label={`Terms of ${source} with a band of half-width ${eps.toPrecision(2)} around ${L}`}
+        frame={(w, h) => makeFrame(w, h, [0, TOP], range, { ...MARGIN, left: 52, top: 26 })}
+        deps={[values, L, eps, N, verdict, range[0], range[1]]}
+        handles={[
+          { id: 'N', label: 'N, the first term that has to be inside the band', axis: 'x', x: at, y: range[0], colour, step: 0.03, text: `N = ${N}`, set: (x) => setAt(clamp(x, 0, 4)) },
+          { id: 'L', label: 'L, the limit you claim', axis: 'y', x: TOP, y: L, colour: INK.point, step: tall / 200, set: (_, y) => setL(Number(clamp(y, -1e6, 1e6).toPrecision(6))) },
+        ]}
+        draw={(ctx, f) => {
+          const powers = [0, 1, 2, 3, 4, 5];
+          box(ctx, f.left, f.y(L + eps), f.width, f.y(L - eps) - f.y(L + eps), INK.epsilonSoft);
+          axes(ctx, f, powers, ticks(range[0], range[1], 5), powerTick);
+          const x = f.x(Math.log10(N));
+          box(ctx, x, f.top, f.left + f.width - x, f.height, 'rgba(56, 189, 248, 0.07)');
+          line(ctx, f.left, f.y(L + eps), f.left + f.width, f.y(L + eps), INK.epsilon, 1.2);
+          line(ctx, f.left, f.y(L - eps), f.left + f.width, f.y(L - eps), INK.epsilon, 1.2);
+          line(ctx, f.left, f.y(L), f.left + f.width, f.y(L), INK.point, 1.5, [5, 4]);
+          dots(ctx, f, values, Math.log10, (n, v) => (n < N ? 'rgba(52, 211, 153, 0.45)' : Math.abs(v - L) < eps ? INK.curve : INK.fail));
+          line(ctx, x, f.top, x, f.top + f.height, colour, 2);
+          if (verdict.status === 'fails' && verdict.n <= LAST) {
+            const [cx, cy] = [f.x(Math.log10(verdict.n)), clamp(f.y(verdict.y), f.top + 8, f.top + f.height - 8)];
+            cross(ctx, cx, cy, 8);
+          }
+          ctx.fillStyle = INK.dim;
+          ctx.textAlign = 'left';
+          ctx.font = '11px ui-sans-serif, system-ui';
+          ctx.fillText('value', 8, 15);
+          ctx.textAlign = 'right';
+          ctx.fillText('number of the term, n', f.w - 12, 15);
+        }}
+      />
+      <DemoControls>
+        <Legend>
+          <Key colour={INK.epsilon}>within ε of L</Key>
+          <Key colour={INK.answer}>terms from N on</Key>
+          <Key colour={INK.point}>the limit you claim</Key>
+          <Key colour={INK.fail} dot>a term that breaks the claim</Key>
+        </Legend>
+        <TypeBox label={<>a<sub>n</sub> =</>} aria-label="nth term" value={source} check={(s) => tryFormula(s, 'n').error} onChange={pick} presets={EXAMPLES} />
+        <LabeledSlider label="ε, the opponent’s demand" displayValue={eps.toPrecision(2)} value={e} min={-3.5} max={0.3} step={0.01} onValueChange={setE} tone="violet" />
+        <div className="flex flex-wrap gap-2">
+          <ActionButton primary disabled={verdict.status !== 'holds' || e <= -3.5} onClick={() => (setE(Math.max(-3.5, e - 0.5)), setWon(won + 1))}>Next ε, about three times smaller</ActionButton>
         </div>
-
-        {/* Right column: Epsilon control */}
-        <div className="space-y-4">
-          <div>
-            <div className="flex items-center justify-between mb-2">
-              <label className="text-sm font-medium text-foreground/80">
-                Epsilon (ε): <MathText>{epsilon.toFixed(3)}</MathText>
-              </label>
-              <ActionButton
-                primary
-                size="default"
-                onClick={animateFindN}
-                disabled={isSearching || !selectedSequence.isConvergent}
-                className="gap-1"
-              >
-                <Search className="w-3 h-3" />
-                Find N
-              </ActionButton>
-            </div>
-            <RangeInput
-              min={0.01}
-              max={2}
-              step={0.01}
-              value={epsilon}
-              onChange={(e) => setEpsilon(parseFloat(e.target.value))}
-              className="w-full"
-            />
-            <div className="flex justify-between text-xs text-muted-foreground mt-1">
-              <span>0.01 (tight)</span>
-              <span>2.0 (loose)</span>
-            </div>
-          </div>
-
-          {/* Info box */}
-          <div className="bg-primary/10 rounded-lg p-4 border border-primary/30">
-            <p className="text-sm text-emerald-900 dark:text-emerald-100">
-              <strong>Current sequence:</strong> aₙ = <MathText>{selectedSequence.name}</MathText>
-            </p>
-            {selectedSequence.limit != null && (
-              <p className="text-sm text-emerald-800 dark:text-emerald-200 mt-1">
-                <strong>Limit:</strong> L = <MathText>{selectedSequence.limit.toFixed(4)}</MathText>
-              </p>
-            )}
-            {computedN !== null && (
-              <p className="text-sm text-emerald-800 dark:text-emerald-200 mt-1">
-                <strong>For ε = <MathText>{epsilon.toFixed(3)}</MathText>:</strong> N = {computedN}
-              </p>
-            )}
-          </div>
+        <div className="grid grid-cols-3 gap-3">
+          <DemoStat value={count(N)} label="your N (drag it)" tone="blue" />
+          <DemoStat value={plain(L)} label="your L (drag it)" tone="amber" />
+          <DemoStat value={won} label="demands met" />
         </div>
-      </div>
-
-      {/* Legend */}
-      <div className="flex flex-wrap gap-4 text-sm">
-        <div className="flex items-center gap-2">
-          <div className="w-4 h-4 rounded-full bg-green-500"></div>
-          <span className="text-foreground/80">Within ε of limit</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <div className="w-4 h-4 rounded-full bg-orange-500"></div>
-          <span className="text-foreground/80">Outside ε band</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <div className="w-4 h-1 bg-red-600"></div>
-          <span className="text-foreground/80">N marker</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <div className="w-4 h-4 bg-emerald-200 dark:bg-emerald-800 border border-emerald-400 dark:border-emerald-600"></div>
-          <span className="text-foreground/80">ε-neighborhood</span>
-        </div>
-      </div>
-
-      {/* Educational explanation */}
-      <div className="bg-muted/50 rounded-lg p-4 border border-border">
-        <h4 className="font-semibold text-foreground mb-2">Understanding the ε-N Definition</h4>
-        <ul className="text-sm text-foreground/80 space-y-1 list-disc list-inside">
-          <li>The <strong className="text-module">green band</strong> shows all values within ε of the limit L</li>
-          <li>The <strong className="text-red-600 dark:text-red-400">red dashed line</strong> marks N: all terms after this point must stay in the band</li>
-          <li>Try decreasing ε and watch how N must increase to compensate</li>
-          <li>A smaller ε means a stricter requirement, so we need to go further into the sequence</li>
-        </ul>
-      </div>
-    </div>
+        <DemoCallout>
+          {verdict.status === 'holds'
+            ? `This N is good enough, and not only for the dots you see: every term from number ${count(N)} on, to infinity, has been proved to lie within ε of L.`
+            : verdict.status === 'fails'
+              ? `Term ${count(verdict.n)} is ${plain(verdict.y)}, which is not within ε of ${plain(L)}. ${verdict.n > 1000 * N ? 'It took a long way to find it. Perhaps L is wrong.' : 'Drag N further out, or move L.'}`
+              : `No term that breaks the claim was found, but the judge could not prove it for all the later terms either.`}
+        </DemoCallout>
+      </DemoControls>
+    </DemoFrame>
   );
 }

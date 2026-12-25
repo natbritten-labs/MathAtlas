@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { REAL_ANALYSIS_PAGES, getTotalRealAnalysisDemos } from '@/lib/real-analysis-config';
+import { REAL_ANALYSIS_PAGES } from '@/lib/real-analysis-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { RealAnalysisIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
@@ -33,7 +33,7 @@ export default function RealAnalysisOverview() {
     >
       <p className="text-lg text-foreground/80">
         {metadata.description}
-        <strong className="mt-2 block text-base text-module">{getTotalRealAnalysisDemos()} interactive demos</strong>
+        <strong className="mt-2 block text-base text-module"></strong>
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}

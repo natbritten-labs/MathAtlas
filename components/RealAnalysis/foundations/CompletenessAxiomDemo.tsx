@@ -1,351 +1,148 @@
 'use client';
 
-import React, { useState, useRef, useEffect, useMemo, useCallback } from 'react';
-import { ArrowUp, ArrowDown, Target } from 'lucide-react';
-import {
-  BOUNDED_SET_EXAMPLES,
-  BoundedSet,
-  clearCanvas,
-  getColorScheme,
-} from '@/lib/real-analysis';
-import { RangeInput } from '@/components/shared/DemoControls';
-import { fillMathText } from '@/lib/math-text';
-import { MathText } from '@/components/shared/MathText';
+import React, { useMemo, useRef, useState } from 'react';
+import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
+import { closingIn } from '@/lib/real-analysis/line';
+import { tryNumber } from '@/lib/real-analysis/digits';
+import { textQ, toNumber } from '@/lib/real-analysis/rational';
+import { Digits, INK, Key, Legend, MONO, SMALL, Stage, TypeBox, box, disc, DemoCallout, line, makeFrame, useSimLoop, useStill } from '../shared/kit';
+
+const DEEP = 60;
+const EXAMPLES = ['sqrt(2)', '22/7', 'pi', '(1+sqrt(5))/2', '0.375', 'e'];
 
 /**
- * Demo visualizing the Completeness Axiom (Least Upper Bound property)
+ * A shaft through the fractions. Down the picture is magnification, one power of ten at a time; across
+ * is distance from the number, magnified by that much. A fraction starts near the middle and streams
+ * away, except the number itself, if it is a fraction.
  */
 export function CompletenessAxiomDemo() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [source, setSource] = useState('sqrt(2)');
+  const [depth, setDepth] = useState(1.6);
+  const still = useStill();
+  const [falling, setFalling] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const number = useMemo(() => tryNumber(source).expr!, [source]);
+  const walls = useMemo(() => closingIn(number, DEEP + 3), [number]);
+  // a fraction p/q stops the fall about where it has been the nearest of all for a while
+  const floor = walls.hit ? Math.max(1.5, Math.log10(Number(walls.hit.d)) * 2 + 1.2) : Infinity;
+  const stop = Math.min(DEEP, floor);
+  useSimLoop((dt) => {
+    const next = Math.min(stop, depth + dt * (2.2 + depth * 0.14));
+    setDepth(next);
+    if (next >= stop) setFalling(false);
+  }, falling, root);
+  const at = Math.min(depth, stop);
+  const landed = at >= floor - 1e-9;
 
-  const [selectedSet, setSelectedSet] = useState<BoundedSet>(BOUNDED_SET_EXAMPLES[0]);
-  const [numTerms, setNumTerms] = useState(20);
-  const [showUpperBounds, setShowUpperBounds] = useState(true);
-  const [isDarkMode, setIsDarkMode] = useState(false);
-
-  // Detect dark mode
-  useEffect(() => {
-    const checkDarkMode = () => {
-      setIsDarkMode(document.documentElement.classList.contains('dark'));
-    };
-    checkDarkMode();
-
-    const observer = new MutationObserver(checkDarkMode);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-
-    return () => observer.disconnect();
-  }, []);
-
-  // Generate set elements
-  const elements = useMemo(() => {
-    return selectedSet.generate(numTerms);
-  }, [selectedSet, numTerms]);
-
-  // Calculate bounds
-  const { plotMin, plotMax } = useMemo(() => {
-    const finiteElements = elements.filter((e) => isFinite(e));
-    const min = Math.min(...finiteElements);
-    const max = Math.max(...finiteElements);
-    const range = max - min || 1;
-
-    return {
-      plotMin: min - range * 0.3,
-      plotMax: max + range * 0.3,
-    };
-  }, [elements]);
-
-  // Coordinate transform
-  const valueToPixel = useCallback(
-    (value: number, height: number, padding: number) => {
-      const plotHeight = height - 2 * padding;
-      // Invert Y axis
-      return padding + ((plotMax - value) / (plotMax - plotMin)) * plotHeight;
-    },
-    [plotMin, plotMax]
-  );
-
-  // Canvas rendering
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const colors = getColorScheme(isDarkMode);
-    const { width, height } = canvas;
-    const padding = { left: 80, right: 40, top: 40, bottom: 40 };
-
-    // Clear
-    clearCanvas(ctx, { width, height }, colors.background);
-
-    const plotWidth = width - padding.left - padding.right;
-
-    // Draw vertical axis
-    ctx.strokeStyle = colors.axis;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(padding.left, padding.top);
-    ctx.lineTo(padding.left, height - padding.bottom);
-    ctx.stroke();
-
-    // Draw supremum line
-    if (isFinite(selectedSet.supremum)) {
-      const supY = valueToPixel(selectedSet.supremum, height, padding.top);
-
-      // Supremum region (above)
-      ctx.fillStyle = isDarkMode ? 'rgba(239, 68, 68, 0.15)' : 'rgba(239, 68, 68, 0.1)';
-      ctx.fillRect(padding.left, padding.top, plotWidth, supY - padding.top);
-
-      // Supremum line
-      ctx.strokeStyle = '#dc2626';
-      ctx.lineWidth = 2;
-      ctx.setLineDash([8, 4]);
-      ctx.beginPath();
-      ctx.moveTo(padding.left - 10, supY);
-      ctx.lineTo(width - padding.right, supY);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Label
-      ctx.fillStyle = '#dc2626';
-      ctx.font = 'bold 12px sans-serif';
-      ctx.textAlign = 'right';
-      fillMathText(ctx, `sup = ${selectedSet.supremum.toFixed(4)}`, padding.left - 15, supY + 4);
-
-      // Indicator if attained
-      if (selectedSet.supremumAttained) {
-        ctx.fillStyle = '#22c55e';
-        ctx.beginPath();
-        ctx.arc(padding.left + 20, supY, 6, 0, Math.PI * 2);
-        ctx.fill();
-      } else {
-        ctx.strokeStyle = '#f59e0b';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.arc(padding.left + 20, supY, 6, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-    }
-
-    // Draw infimum line
-    if (isFinite(selectedSet.infimum)) {
-      const infY = valueToPixel(selectedSet.infimum, height, padding.top);
-
-      // Infimum region (below)
-      ctx.fillStyle = isDarkMode ? 'rgba(59, 130, 246, 0.15)' : 'rgba(59, 130, 246, 0.1)';
-      ctx.fillRect(padding.left, infY, plotWidth, height - padding.bottom - infY);
-
-      // Infimum line
-      ctx.strokeStyle = '#3b82f6';
-      ctx.lineWidth = 2;
-      ctx.setLineDash([8, 4]);
-      ctx.beginPath();
-      ctx.moveTo(padding.left - 10, infY);
-      ctx.lineTo(width - padding.right, infY);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Label
-      ctx.fillStyle = '#3b82f6';
-      ctx.font = 'bold 12px sans-serif';
-      ctx.textAlign = 'right';
-      fillMathText(ctx, `inf = ${selectedSet.infimum.toFixed(4)}`, padding.left - 15, infY + 4);
-
-      // Indicator if attained
-      if (selectedSet.infimumAttained) {
-        ctx.fillStyle = '#22c55e';
-        ctx.beginPath();
-        ctx.arc(padding.left + 20, infY, 6, 0, Math.PI * 2);
-        ctx.fill();
-      } else {
-        ctx.strokeStyle = '#f59e0b';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.arc(padding.left + 20, infY, 6, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-    }
-
-    // Draw upper bounds if enabled
-    if (showUpperBounds && isFinite(selectedSet.supremum)) {
-      const bounds = [
-        selectedSet.supremum + 0.3,
-        selectedSet.supremum + 0.15,
-        selectedSet.supremum + 0.05,
-      ];
-
-      ctx.strokeStyle = '#9ca3af';
-      ctx.lineWidth = 1;
-
-      for (const b of bounds) {
-        if (b <= plotMax) {
-          const y = valueToPixel(b, height, padding.top);
-          ctx.beginPath();
-          ctx.moveTo(padding.left + 40, y);
-          ctx.lineTo(width - padding.right, y);
-          ctx.stroke();
-
-          ctx.fillStyle = '#9ca3af';
-          ctx.font = '10px sans-serif';
-          ctx.textAlign = 'left';
-          fillMathText(ctx, `upper bound: ${b.toFixed(2)}`, width - padding.right - 100, y - 3);
-        }
-      }
-    }
-
-    // Draw set elements
-    ctx.fillStyle = '#f59e0b';
-    const xSpacing = plotWidth / (elements.length + 1);
-
-    for (let i = 0; i < elements.length; i++) {
-      const x = padding.left + (i + 1) * xSpacing;
-      const y = valueToPixel(elements[i], height, padding.top);
-
-      if (y >= padding.top && y <= height - padding.bottom) {
-        ctx.beginPath();
-        ctx.arc(x, y, 5, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    // Legend
-    ctx.font = '11px sans-serif';
-    ctx.textAlign = 'left';
-
-    ctx.fillStyle = '#f59e0b';
-    ctx.beginPath();
-    ctx.arc(width - padding.right - 120, padding.top + 15, 5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = colors.text;
-    ctx.fillText('Set elements', width - padding.right - 110, padding.top + 18);
-
-    ctx.fillStyle = '#22c55e';
-    ctx.beginPath();
-    ctx.arc(width - padding.right - 120, padding.top + 35, 5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = colors.text;
-    ctx.fillText('Bound attained', width - padding.right - 110, padding.top + 38);
-
-    ctx.strokeStyle = '#f59e0b';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(width - padding.right - 120, padding.top + 55, 5, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.fillStyle = colors.text;
-    ctx.fillText('Bound not attained', width - padding.right - 110, padding.top + 58);
-  }, [selectedSet, numTerms, elements, showUpperBounds, isDarkMode, valueToPixel, plotMax]);
+  const passed = walls.list.filter((k) => -Math.log10(Math.abs(k.gap)) < at + 0.02);
+  const below = passed.filter((k) => k.gap < 0).at(-1);
+  const above = passed.filter((k) => k.gap > 0).at(-1);
 
   return (
-    <div className="space-y-6">
-      {/* Canvas */}
-      <div className="bg-card rounded-lg p-4 border border-border">
-        <canvas
-          ref={canvasRef}
-          width={600}
-          height={400}
-          className="w-full max-w-full border border-border rounded"
+    <DemoFrame>
+      <div ref={root}>
+        <Stage
+          height={(w) => (w < 560 ? 440 : 500)}
+          label={`A fall through the fractions around ${source}, magnified ten to the ${at.toFixed(0)} times`}
+          frame={(w, h) => makeFrame(w, h, [-1, 1], [at + 2.6, at - 1.5], { left: 0, right: 0, top: 0, bottom: 0 })}
+          deps={[walls, at, landed]}
+          scrub={(_, y, phase, f) => {
+            if (phase === 'start') setFalling(false);
+            if (Number.isFinite(y)) setDepth((d) => Math.max(0, Math.min(stop, d + (y - (f.y0 + f.y1) / 2) * 0.04)));
+          }}
+          draw={(ctx, f) => {
+            const dark = ctx.createRadialGradient(f.x(0), f.y(at), 10, f.x(0), f.y(at), f.w * 0.55);
+            dark.addColorStop(0, 'rgba(52, 211, 153, 0.16)');
+            dark.addColorStop(1, 'rgba(10, 10, 26, 0)');
+            ctx.fillStyle = dark;
+            ctx.fillRect(0, 0, f.w, f.h);
+            for (let s = Math.ceil(f.y1); s <= f.y0; s++) {
+              line(ctx, 0, f.y(s), f.w, f.y(s), INK.grid);
+              ctx.font = SMALL;
+              ctx.fillStyle = INK.dim;
+              ctx.textAlign = 'left';
+              if (s >= 0 && Math.abs(f.y(s) - f.y(at)) > 14) {
+                ctx.fillText('×10', 8, f.y(s) - 6);
+                ctx.fillText(String(s), 28, f.y(s) - 10);
+              }
+            }
+            const names: { x: number; y: number }[] = [];
+            walls.list.forEach((k) => {
+              const s0 = -Math.log10(Math.abs(k.gap));
+              const near = Math.exp(-Math.abs(s0 - at) * 0.35);
+              const colour = k.gap < 0 ? INK.curve : INK.other;
+              if (s0 < f.y1 - 0.2 || s0 > f.y0 + 2) return;
+              ctx.save();
+              ctx.globalAlpha = 0.25 + 0.75 * near;
+              ctx.strokeStyle = colour;
+              ctx.lineWidth = 1 + 2.4 * near;
+              ctx.shadowColor = colour;
+              ctx.shadowBlur = 10 * near;
+              ctx.beginPath();
+              for (let i = 0; i <= 90; i++) {
+                const s = s0 - (3.6 * i) / 90;
+                const x = f.x(Math.sign(k.gap) * 10 ** (s - s0));
+                if (i) ctx.lineTo(x, f.y(s));
+                else ctx.moveTo(x, f.y(s));
+              }
+              ctx.stroke();
+              // a label where the wall is a third of the way in, if there is room
+              const text = textQ(k.x);
+              const sl = s0 - 0.36;
+              const lx = f.x(Math.sign(k.gap) * 0.43);
+              const ly = f.y(sl);
+              if (text.length <= 17 && ly > 12 && ly < f.h - 8 && names.every((n) => Math.abs(n.y - ly) > 15 || Math.abs(n.x - lx) > f.w * 0.3)) {
+                names.push({ x: lx, y: ly });
+                ctx.shadowBlur = 0;
+                ctx.globalAlpha = Math.min(1, 0.5 + near);
+                ctx.font = MONO;
+                ctx.fillStyle = colour;
+                ctx.textAlign = k.gap < 0 ? 'right' : 'left';
+                ctx.fillText(text, lx + (k.gap < 0 ? -8 : 8), ly);
+              }
+              ctx.restore();
+            });
+            if (walls.hit) {
+              const y = f.y(floor);
+              box(ctx, f.x(0) - 34, y + 10, 68, f.h, 'rgba(251, 191, 36, 0.22)', INK.point);
+              ctx.font = MONO;
+              ctx.fillStyle = INK.point;
+              ctx.textAlign = 'center';
+              ctx.fillText(textQ(walls.hit), f.x(0), Math.min(f.h - 8, y + 30));
+            }
+            ctx.save();
+            ctx.shadowColor = INK.point;
+            ctx.shadowBlur = 22;
+            disc(ctx, f.x(0), f.y(at), 9, INK.point);
+            ctx.restore();
+          }}
         />
       </div>
-
-      {/* Controls */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Set selector */}
-        <div className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-foreground/80 mb-2">
-              Select a Bounded Set:
-            </label>
-            <div className="space-y-2">
-              {BOUNDED_SET_EXAMPLES.map((set) => (
-                <button
-                  key={set.id}
-                  onClick={() => setSelectedSet(set)}
-                  className={`w-full px-3 py-2 text-sm rounded-lg border-2 transition-all text-left ${
-                    selectedSet.id === set.id
-                      ? 'border-amber-500 bg-amber-50 dark:bg-amber-950 text-amber-900 dark:text-amber-100'
-                      : 'border-border text-foreground/80 hover:border-amber-300'
-                  }`}
-                >
-                  <div className="flex items-center gap-2">
-                    <Target className="w-4 h-4" />
-                    <span className="font-mono"><MathText>{set.name}</MathText></span>
-                  </div>
-                  <p className="text-xs text-gray-500 mt-1"><MathText>{set.description}</MathText></p>
-                </button>
-              ))}
-            </div>
-          </div>
+      <DemoControls>
+        <Legend>
+          <Key colour={INK.curve}>fractions below the number</Key>
+          <Key colour={INK.other}>fractions above it</Key>
+          <Key colour={INK.point} dot>the ball, exactly at the number</Key>
+        </Legend>
+        <TypeBox label="Drop at" aria-label="number to drop the ball at" value={source} check={(s) => tryNumber(s).error} onChange={(s) => (setSource(s), setDepth(still ? 1.6 : 0), setFalling(!still))} presets={EXAMPLES} />
+        <div className="flex flex-wrap gap-2">
+          <ActionButton primary={!falling} onClick={() => (depth >= stop ? (setDepth(0), setFalling(true)) : setFalling(!falling))}>{falling ? 'Hold' : depth >= stop ? 'Drop again' : 'Let go'}</ActionButton>
         </div>
-
-        {/* Settings and info */}
-        <div className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-foreground/80 mb-2">
-              Number of Elements: {numTerms}
-            </label>
-            <RangeInput
-              min={5}
-              max={50}
-              step={1}
-              value={numTerms}
-              onChange={(e) => setNumTerms(parseInt(e.target.value))}
-              className="w-full"
-            />
-          </div>
-
-          <div>
-            <label className="flex items-center gap-2 text-sm text-foreground/80">
-              <input
-                type="checkbox"
-                checked={showUpperBounds}
-                onChange={(e) => setShowUpperBounds(e.target.checked)}
-                className="accent-amber-500"
-              />
-              Show other upper bounds
-            </label>
-          </div>
-
-          {/* Bounds info */}
-          <div className="bg-muted/50 rounded-lg p-3 space-y-2">
-            <div className="flex items-center gap-2">
-              <ArrowUp className="w-4 h-4 text-red-500" />
-              <span className="text-sm text-foreground/80">
-                <strong>Supremum:</strong> <MathText>{selectedSet.supremum.toFixed(4)}</MathText>
-                {selectedSet.supremumAttained ? ' (attained)' : ' (not attained)'}
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <ArrowDown className="w-4 h-4 text-blue-500" />
-              <span className="text-sm text-foreground/80">
-                <strong>Infimum:</strong>{' '}
-                <MathText>{isFinite(selectedSet.infimum) ? selectedSet.infimum.toFixed(4) : '-∞'}</MathText>
-                {selectedSet.infimumAttained ? ' (attained)' : ' (not attained)'}
-              </span>
-            </div>
-          </div>
+        <LabeledSlider label="Depth, in powers of ten" displayValue={`10^${at.toFixed(1)}`} value={at} min={0} max={DEEP} step={0.1} onValueChange={(v) => (setFalling(false), setDepth(v))} />
+        <div className="grid grid-cols-2 gap-3">
+          <DemoStat value={below ? <Digits className="whitespace-normal text-base">{textQ(below.x)}</Digits> : '—'} label="last fraction to slide out of view, below" className="[&>div:first-child]:whitespace-normal" />
+          <DemoStat value={above ? <Digits className="whitespace-normal text-base">{textQ(above.x)}</Digits> : '—'} label="last fraction to slide out of view, above" tone="blue" className="[&>div:first-child]:whitespace-normal" />
         </div>
-      </div>
-
-      {/* Explanation */}
-      <div className="bg-amber-50 dark:bg-amber-950 rounded-lg p-4 border border-amber-200 dark:border-amber-800">
-        <h4 className="font-semibold text-amber-900 dark:text-amber-100 mb-2">
-          The Completeness Axiom
-        </h4>
-        <div className="text-sm text-amber-800 dark:text-amber-200 space-y-2">
-          <p>
-            <strong>Least Upper Bound Property:</strong> Every non-empty subset of R that is bounded
-            above has a least upper bound (supremum) in R.
-          </p>
-          <p>
-            This property <em>fails</em> for Q! The set {'{'}q ∈ Q : q² {'<'} 2{'}'} is bounded above
-            in Q but has no least upper bound in Q—the supremum would be √2, which is irrational.
-          </p>
-          <div className="mt-2 bg-card rounded p-2 font-mono text-xs">
-            sup S = least upper bound = smallest M such that x ≤ M for all x ∈ S
-          </div>
-        </div>
-      </div>
-    </div>
+        <DemoCallout>
+          {landed
+            ? `The ball has landed. This number is the fraction ${textQ(walls.hit!)}, about ${toNumber(walls.hit!).toPrecision(6)}, so there is something there to stand on.`
+            : at >= DEEP
+              ? walls.hit
+                ? 'Still falling, but this number is a fraction with a very large denominator, and it lies further down.'
+                : `Sixty powers of ten down and no fraction has stopped the ball. ${/sqrt|pi|e/.test(source) ? 'If the number is irrational, none ever will.' : 'Whether one ever would is not something a zoom can settle.'} On a line made of fractions alone, there is a hole here.`
+              : 'Every fraction that comes close slides away to one side as the magnification grows. The walls crowd in again and again, and the middle stays empty.'}
+        </DemoCallout>
+      </DemoControls>
+    </DemoFrame>
   );
 }

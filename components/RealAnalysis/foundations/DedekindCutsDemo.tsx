@@ -1,286 +1,108 @@
 'use client';
 
-import React, { useState, useRef, useEffect, useMemo, useCallback } from 'react';
-import { Scissors, Info } from 'lucide-react';
-import {
-  DEDEKIND_CUT_EXAMPLES,
-  DedekindCut,
-  generateRationalsNear,
-  clearCanvas,
-  getColorScheme,
-} from '@/lib/real-analysis';
-import { RangeInput } from '@/components/shared/DemoControls';
-import { fillMathText } from '@/lib/math-text';
-import { MathText } from '@/components/shared/MathText';
+import React, { useMemo, useState } from 'react';
+import { DemoControls, DemoFrame, DemoStat, ToggleButton } from '@/components/shared/DemoControls';
+import { compileInterval } from '@/lib/real-analysis/interval';
+import { readCondition, upperEdge } from '@/lib/real-analysis/line';
+import { exact, fractionsBetween, textQ, toNumber } from '@/lib/real-analysis/rational';
+import { INK, Key, Legend, SMALL, Stage, TypeBox, DemoCallout, box, disc, line, makeFrame, plain, ring, ticks } from '../shared/kit';
 
-/**
- * Demo visualizing Dedekind cuts for constructing real numbers
- */
+const EXAMPLES = ['x^2 < 2', 'x^3 + x < 1', '3x < 1', 'x^2 < -1', 'x^2 < 3x', 'e^x < 5'];
+const RANGE = 6;
+
+/** Any set of fractions with a ceiling cuts the fractions in two. Is there a number at the cut? */
 export function DedekindCutsDemo() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  const [selectedCut, setSelectedCut] = useState<DedekindCut>(DEDEKIND_CUT_EXAMPLES[0]);
-  const [zoomLevel, setZoomLevel] = useState(2); // View range around cut value
-  const [maxDenominator, setMaxDenominator] = useState(15);
-  const [isDarkMode, setIsDarkMode] = useState(false);
-
-  // Detect dark mode
-  useEffect(() => {
-    const checkDarkMode = () => {
-      setIsDarkMode(document.documentElement.classList.contains('dark'));
+  const [source, setSource] = useState('x^2 < 2');
+  const [reals, setReals] = useState(false);
+  const { edge, holds } = useMemo(() => {
+    const expr = readCondition(source).expr!;
+    const f = compileInterval(expr);
+    return {
+      edge: upperEdge(expr, -RANGE, RANGE),
+      holds: (x: number) => {
+        const v = f.at(x);
+        return !!v && v.hi < 0;
+      },
     };
-    checkDarkMode();
-
-    const observer = new MutationObserver(checkDarkMode);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-
-    return () => observer.disconnect();
-  }, []);
-
-  // Generate rationals near the cut value
-  const rationals = useMemo(() => {
-    return generateRationalsNear(selectedCut.value, zoomLevel, maxDenominator);
-  }, [selectedCut, zoomLevel, maxDenominator]);
-
-  // Classify rationals into lower (A) and upper (B) sets
-  const { lowerSet, upperSet } = useMemo(() => {
-    const lower = rationals.filter((r) => selectedCut.inLowerSet(r.q));
-    const upper = rationals.filter((r) => !selectedCut.inLowerSet(r.q));
-    return { lowerSet: lower, upperSet: upper };
-  }, [rationals, selectedCut]);
-
-  // Coordinate transform
-  const valueToPixel = useCallback(
-    (value: number, width: number, padding: number) => {
-      const plotWidth = width - 2 * padding;
-      const min = selectedCut.value - zoomLevel;
-      const max = selectedCut.value + zoomLevel;
-      return padding + ((value - min) / (max - min)) * plotWidth;
-    },
-    [selectedCut, zoomLevel]
-  );
-
-  // Canvas rendering
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const colors = getColorScheme(isDarkMode);
-    const { width, height } = canvas;
-    const padding = 50;
-
-    // Clear
-    clearCanvas(ctx, { width, height }, colors.background);
-
-    const min = selectedCut.value - zoomLevel;
-    const max = selectedCut.value + zoomLevel;
-    const cutX = valueToPixel(selectedCut.value, width, padding);
-
-    // Draw the number line
-    ctx.strokeStyle = colors.axis;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(padding, height / 2);
-    ctx.lineTo(width - padding, height / 2);
-    ctx.stroke();
-
-    // Draw tick marks
-    ctx.textAlign = 'center';
-    ctx.font = '11px sans-serif';
-    ctx.fillStyle = colors.text;
-
-    for (let v = Math.ceil(min * 2) / 2; v <= max; v += 0.5) {
-      const x = valueToPixel(v, width, padding);
-      ctx.beginPath();
-      ctx.moveTo(x, height / 2 - 5);
-      ctx.lineTo(x, height / 2 + 5);
-      ctx.stroke();
-
-      if (Math.abs(v - Math.round(v)) < 0.01) {
-        ctx.fillText(v.toFixed(0), x, height / 2 + 20);
-      }
-    }
-
-    // Shade the regions
-    // Lower set (A) - amber/yellow
-    ctx.fillStyle = isDarkMode ? 'rgba(251, 191, 36, 0.2)' : 'rgba(251, 191, 36, 0.3)';
-    ctx.fillRect(padding, height / 2 - 60, cutX - padding, 50);
-
-    // Upper set (B) - blue
-    ctx.fillStyle = isDarkMode ? 'rgba(59, 130, 246, 0.2)' : 'rgba(59, 130, 246, 0.3)';
-    ctx.fillRect(cutX, height / 2 - 60, width - padding - cutX, 50);
-
-    // Draw the cut line
-    ctx.strokeStyle = '#dc2626';
-    ctx.lineWidth = 2;
-    ctx.setLineDash([6, 4]);
-    ctx.beginPath();
-    ctx.moveTo(cutX, height / 2 - 80);
-    ctx.lineTo(cutX, height / 2 + 80);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    // Label the cut
-    ctx.fillStyle = '#dc2626';
-    ctx.font = 'bold 14px sans-serif';
-    ctx.textAlign = 'center';
-    fillMathText(ctx, selectedCut.name, cutX, height / 2 - 90);
-    ctx.font = '11px sans-serif';
-    fillMathText(ctx, selectedCut.displayValue, cutX, height / 2 - 75);
-
-    // Draw rationals as dots
-    const lowerColor = '#f59e0b'; // amber
-    const upperColor = '#3b82f6'; // blue
-
-    // Lower set dots
-    ctx.fillStyle = lowerColor;
-    for (const r of lowerSet) {
-      const x = valueToPixel(r.q, width, padding);
-      const y = height / 2 + 40 + (r.denom % 4) * 8;
-
-      ctx.beginPath();
-      ctx.arc(x, y, 4, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // Upper set dots
-    ctx.fillStyle = upperColor;
-    for (const r of upperSet) {
-      const x = valueToPixel(r.q, width, padding);
-      const y = height / 2 + 40 + (r.denom % 4) * 8;
-
-      ctx.beginPath();
-      ctx.arc(x, y, 4, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // Labels for sets
-    ctx.font = 'bold 12px sans-serif';
-    ctx.textAlign = 'left';
-    ctx.fillStyle = lowerColor;
-    ctx.fillText('Set A (lower)', padding + 5, height / 2 - 45);
-
-    ctx.textAlign = 'right';
-    ctx.fillStyle = upperColor;
-    ctx.fillText('Set B (upper)', width - padding - 5, height / 2 - 45);
-
-    // Count display
-    ctx.font = '11px sans-serif';
-    ctx.fillStyle = colors.text;
-    ctx.textAlign = 'left';
-    fillMathText(ctx, `Rationals in A: ${lowerSet.length}`, padding + 5, height - 30);
-    fillMathText(ctx, `Rationals in B: ${upperSet.length}`, padding + 5, height - 15);
-  }, [selectedCut, zoomLevel, rationals, lowerSet, upperSet, isDarkMode, valueToPixel]);
+  }, [source]);
+  const sup = edge.kind === 'edge' ? (edge.at ? toNumber(edge.at) : (edge.lo + edge.hi) / 2) : null;
+  const [centre, half] = sup === null ? [0, 3] : [sup, 1.6];
+  const dots = useMemo(() => fractionsBetween(exact(centre - half), exact(centre + half), BigInt(24)).list.map((x) => ({ x: toNumber(x), q: Number(x.d) })), [centre, half]);
 
   return (
-    <div className="space-y-6">
-      {/* Canvas */}
-      <div className="bg-card rounded-lg p-4 border border-border">
-        <canvas
-          ref={canvasRef}
-          width={600}
-          height={300}
-          className="w-full max-w-full border border-border rounded"
+    <DemoFrame>
+      <Stage
+        height={330}
+        label={`The fractions with ${source}, and the cut they make`}
+        frame={(w, h) => makeFrame(w, h, [centre - half, centre + half], [0, 1], { left: 14, right: 14, top: 12, bottom: 30 })}
+        deps={[dots, edge, reals, source]}
+        draw={(ctx, f) => {
+          const ground = f.y(0.1);
+          if (sup !== null) {
+            const cut = f.x(sup);
+            box(ctx, f.left, f.top, cut - f.left, ground - f.top, 'rgba(52, 211, 153, 0.07)');
+            box(ctx, cut, f.top, f.left + f.width - cut, ground - f.top, 'rgba(56, 189, 248, 0.07)');
+          }
+          for (const t of ticks(f.x0, f.x1, 6)) {
+            line(ctx, f.x(t), ground, f.x(t), ground + 6, INK.axis);
+            ctx.font = SMALL;
+            ctx.fillStyle = INK.dim;
+            ctx.textAlign = 'center';
+            ctx.fillText(plain(t), f.x(t), f.h - 10);
+          }
+          // each fraction hangs at a height given by its denominator, so that none hides another
+          for (const d of dots) {
+            const y = f.y(0.1 + 0.86 / Math.sqrt(d.q));
+            const below = sup === null ? edge.kind === 'unbounded' : d.x < sup - 1e-12;
+            const at = edge.kind === 'edge' && !!edge.at && Math.abs(d.x - sup!) < 1e-12;
+            const inside = holds(d.x);
+            const colour = at ? INK.point : below ? INK.curve : INK.other;
+            line(ctx, f.x(d.x), ground, f.x(d.x), y, below ? 'rgba(52, 211, 153, 0.18)' : 'rgba(56, 189, 248, 0.16)');
+            if (inside || at) disc(ctx, f.x(d.x), y, at ? 7 : 4, colour);
+            else ring(ctx, f.x(d.x), y, 3, colour);
+          }
+          line(ctx, f.left, ground, f.left + f.width, ground, INK.axis, 1.5, reals ? [] : [2, 3]);
+          if (sup !== null) {
+            const x = f.x(sup);
+            ctx.save();
+            ctx.shadowColor = edge.kind === 'edge' && edge.at ? INK.point : INK.fail;
+            ctx.shadowBlur = 12;
+            line(ctx, x, f.top, x, ground + 4, reals || (edge.kind === 'edge' && edge.at) ? INK.point : INK.fail, 2);
+            ctx.restore();
+            if (reals || (edge.kind === 'edge' && edge.at)) disc(ctx, x, ground, 7, INK.point);
+            else ring(ctx, x, ground, 7);
+          }
+        }}
+      />
+      <DemoControls>
+        <Legend>
+          <Key colour={INK.curve} dot>filled: in your set</Key>
+          <Key colour={INK.curve}>the lower side: something in the set is larger</Key>
+          <Key colour={INK.other}>the upper side: nothing in the set is larger</Key>
+        </Legend>
+        <TypeBox label="All fractions x with" aria-label="condition that defines a set of fractions" value={source} check={(s) => readCondition(s).error} onChange={setSource} presets={EXAMPLES} />
+        <ToggleButton pressed={reals} onPressedChange={setReals}>Fill the holes with real numbers</ToggleButton>
+        <DemoStat
+          value={edge.kind === 'edge' ? (edge.at ? textQ(edge.at) : `${((edge.lo + edge.hi) / 2).toFixed(9)}…`) : edge.kind === 'empty' ? 'no such fractions' : edge.kind === 'unbounded' ? `still going at ${RANGE}` : 'could not tell'}
+          label="where the cut falls, looking from −6 to 6"
+          tone={edge.kind === 'edge' ? 'amber' : undefined}
         />
-      </div>
-
-      {/* Controls */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Cut selector */}
-        <div className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-foreground/80 mb-2">
-              Select a Dedekind Cut:
-            </label>
-            <div className="space-y-2">
-              {DEDEKIND_CUT_EXAMPLES.map((cut) => (
-                <button
-                  key={cut.id}
-                  onClick={() => setSelectedCut(cut)}
-                  className={`w-full px-3 py-2 text-sm rounded-lg border-2 transition-all text-left flex items-center gap-2 ${
-                    selectedCut.id === cut.id
-                      ? 'border-amber-500 bg-amber-50 dark:bg-amber-950 text-amber-900 dark:text-amber-100'
-                      : 'border-border text-foreground/80 hover:border-amber-300'
-                  }`}
-                >
-                  <Scissors className="w-4 h-4" />
-                  <div>
-                    <span className="font-mono font-semibold"><MathText>{cut.name}</MathText></span>
-                    <span className="text-xs ml-2 text-gray-500"><MathText>{cut.description}</MathText></span>
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Zoom and density controls */}
-        <div className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-foreground/80 mb-2">
-              Zoom Level: ±{zoomLevel}
-            </label>
-            <RangeInput
-              min={0.5}
-              max={5}
-              step={0.5}
-              value={zoomLevel}
-              onChange={(e) => setZoomLevel(parseFloat(e.target.value))}
-              className="w-full"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-foreground/80 mb-2">
-              Max Denominator: {maxDenominator}
-            </label>
-            <RangeInput
-              min={5}
-              max={30}
-              step={1}
-              value={maxDenominator}
-              onChange={(e) => setMaxDenominator(parseInt(e.target.value))}
-              className="w-full"
-            />
-          </div>
-
-          <div className="bg-amber-50 dark:bg-amber-950 rounded-lg p-3 border border-amber-200 dark:border-amber-800">
-            <div className="flex items-start gap-2">
-              <Info className="w-5 h-5 text-amber-500 mt-0.5" />
-              <div className="text-sm text-amber-800 dark:text-amber-200">
-                <p className="font-medium">Key Insight</p>
-                <p className="mt-1">
-                  For <MathText>{selectedCut.name}</MathText>, the set A has no maximum element—rationals get arbitrarily
-                  close to <MathText>{selectedCut.name}</MathText> from below but never reach it.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Explanation */}
-      <div className="bg-amber-50 dark:bg-amber-950 rounded-lg p-4 border border-amber-200 dark:border-amber-800">
-        <h4 className="font-semibold text-amber-900 dark:text-amber-100 mb-2">Dedekind Cuts</h4>
-        <div className="text-sm text-amber-800 dark:text-amber-200 space-y-2">
-          <p>
-            A <strong>Dedekind cut</strong> partitions the rationals Q into two sets (A, B) where:
-          </p>
-          <ul className="list-disc list-inside space-y-1 ml-2">
-            <li>A is non-empty and has no maximum element</li>
-            <li>B is non-empty and every element of B is greater than every element of A</li>
-            <li>Together A ∪ B = Q</li>
-          </ul>
-          <p className="mt-2">
-            Each cut defines a unique real number—the &quot;gap&quot; between A and B. This construction
-            proves that R is complete: every non-empty set that is bounded above has a least
-            upper bound.
-          </p>
-        </div>
-      </div>
-    </div>
+        <DemoCallout>
+          {edge.kind === 'empty'
+            ? 'No fraction between −6 and 6 satisfies this, so there is nothing on the lower side and no cut.'
+            : edge.kind === 'unbounded'
+              ? 'The set reaches the end of the stretch being looked at, so no ceiling was found here.'
+              : edge.kind === 'undecided'
+                ? 'The condition gets too close to equality for the bounds used here to place the cut.'
+                : edge.jump
+                  ? 'The formula jumps at the cut, so which side the cut itself belongs to is left open here.'
+                : edge.at
+                  ? `The cut falls on the fraction ${textQ(edge.at)}, which is the smallest member of the upper side. The fractions already have a number there.`
+                  : reals
+                    ? 'The upper side of the fractions has no smallest member. Dedekind’s idea was to let the cut itself be the number. With those added, every set with a ceiling has a lowest ceiling.'
+                    : 'No small fraction lies on the cut. If it is irrational, the lower side has no largest member and the upper side no smallest: a cut that touches nothing.'}
+        </DemoCallout>
+      </DemoControls>
+    </DemoFrame>
   );
 }

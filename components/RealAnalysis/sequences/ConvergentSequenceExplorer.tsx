@@ -1,354 +1,104 @@
 'use client';
 
-import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { Play, Pause, RotateCcw, SkipForward } from 'lucide-react';
-import {
-  SequenceDefinition,
-  SequenceTerm,
-  CONVERGENT_SEQUENCES,
-  drawAxes,
-  drawSequencePoints,
-  clearCanvas,
-  getColorScheme,
-  PlotBounds,
-  valueToPixel,
-} from '@/lib/real-analysis';
-import { ActionButton, ToggleButton } from '@/components/shared/DemoControls';
-import { fillMathText } from '@/lib/math-text';
-import { MathText } from '@/components/shared/MathText';
+import React, { useMemo, useRef, useState } from 'react';
+import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
+import { formula, tryFormula } from '@/lib/real-analysis/formula';
+import { tailBounds } from '@/lib/real-analysis/sequences';
+import { INK, Key, Legend, MARGIN, Stage, TypeBox, DemoCallout, axes, box, caption, clamp, count, disc, dots, line, makeFrame, plain, ring, sci, spanOf, ticks, useSimLoop } from '../shared/kit';
 
-// Speed mapping (constant, outside component to avoid recreating)
-const SPEED_MS = { slow: 400, medium: 200, fast: 80 } as const;
+const EXAMPLES = ['1 + (-1)^n/n', 'cos(n)/n', '(-1)^n(1+2/n)', 'sin(n)', 'n sin(1/n)', 'sqrt(n)'];
 
-/**
- * Animated visualization of convergent sequences approaching their limits
- */
+/** Term n stands at 1 − 1/n, so infinity itself is a place at the edge of the picture. */
 export function ConvergentSequenceExplorer() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const animationRef = useRef<number | null>(null);
-  const lastTimeRef = useRef<number>(0);
-
-  const [selectedSequence, setSelectedSequence] = useState<SequenceDefinition>(
-    CONVERGENT_SEQUENCES[0]
-  );
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [speed, setSpeed] = useState<'slow' | 'medium' | 'fast'>('medium');
-  const [visibleTerms, setVisibleTerms] = useState<SequenceTerm[]>([]);
-  const [isDarkMode, setIsDarkMode] = useState(false);
-
-  const maxTerms = 60;
-
-  // Detect dark mode
-  useEffect(() => {
-    const checkDarkMode = () => {
-      setIsDarkMode(document.documentElement.classList.contains('dark'));
-    };
-    checkDarkMode();
-
-    const observer = new MutationObserver(checkDarkMode);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-
-    return () => observer.disconnect();
-  }, []);
-
-  // Reset when sequence changes
-  useEffect(() => {
-    setCurrentIndex(0);
-    setVisibleTerms([]);
-    setIsPlaying(false);
-  }, [selectedSequence]);
-
-  // Calculate bounds for the plot
-  const getBounds = useCallback((): PlotBounds => {
-    const limit = selectedSequence.limit ?? 0;
-    const firstVal = selectedSequence.generator(1);
-    const values = [firstVal, limit];
-
-    // Add some visible terms to bounds calculation
-    for (let i = 1; i <= Math.max(currentIndex, 10); i++) {
-      values.push(selectedSequence.generator(i));
+  const [source, setSource] = useState('1 + (-1)^n/n');
+  const [z, setZ] = useState(0);
+  const [goal, setGoal] = useState<number | null>(null);
+  const box0 = useRef<HTMLDivElement>(null);
+  const first = Math.max(1, Math.round(10 ** z));
+  const { f, expr } = useMemo(() => formula(source, 'n'), [source]);
+  useSimLoop((dt) => {
+    if (goal === null) return;
+    const next = z + Math.sign(goal - z) * dt * 0.8;
+    const there = (goal - next) * (goal - z) <= 0;
+    setZ(there ? goal : next);
+    if (there) setGoal(null);
+  }, goal !== null, box0);
+  // the terms from `first` on that can be told apart, then spread-out ones all the way to a billion
+  const terms = useMemo(() => {
+    const list: { n: number; v: number }[] = [];
+    let n = first;
+    for (let k = 0; k < 3000 && n < 1e12; k++) {
+      list.push({ n, v: f(n) });
+      n = Math.max(n + 1, Math.floor(1 / (1 / n - 1 / (first * 2600))));
+      if (!(n > 0)) break;
     }
-
-    const minVal = Math.min(...values.filter((v) => isFinite(v)));
-    const maxVal = Math.max(...values.filter((v) => isFinite(v)));
-    const range = maxVal - minVal || 1;
-    const yPadding = range * 0.2;
-
-    return {
-      xMin: 0,
-      xMax: maxTerms + 5,
-      yMin: minVal - yPadding,
-      yMax: maxVal + yPadding,
-    };
-  }, [selectedSequence, currentIndex, maxTerms]);
-
-  // Animation loop
-  const animate = useCallback(
-    (timestamp: number) => {
-      if (!lastTimeRef.current) lastTimeRef.current = timestamp;
-      const elapsed = timestamp - lastTimeRef.current;
-
-      if (elapsed >= SPEED_MS[speed]) {
-        lastTimeRef.current = timestamp;
-
-        setCurrentIndex((prev) => {
-          if (prev < maxTerms) {
-            const newIndex = prev + 1;
-            const newTerm: SequenceTerm = {
-              n: newIndex,
-              value: selectedSequence.generator(newIndex),
-            };
-            setVisibleTerms((terms) => [...terms, newTerm]);
-            return newIndex;
-          } else {
-            setIsPlaying(false);
-            return prev;
-          }
-        });
-      }
-
-      if (isPlaying) {
-        animationRef.current = requestAnimationFrame(animate);
-      }
-    },
-    [isPlaying, speed, selectedSequence, maxTerms]
-  );
-
-  // Setup and cleanup animation loop
-  useEffect(() => {
-    if (isPlaying) {
-      lastTimeRef.current = 0;
-      animationRef.current = requestAnimationFrame(animate);
-    }
-    return () => {
-      if (animationRef.current) {
-        cancelAnimationFrame(animationRef.current);
-      }
-    };
-  }, [isPlaying, animate]);
-
-  // Step forward one term
-  const stepForward = useCallback(() => {
-    if (currentIndex < maxTerms) {
-      const newIndex = currentIndex + 1;
-      const newTerm: SequenceTerm = {
-        n: newIndex,
-        value: selectedSequence.generator(newIndex),
-      };
-      setCurrentIndex(newIndex);
-      setVisibleTerms((terms) => [...terms, newTerm]);
-    }
-  }, [currentIndex, selectedSequence, maxTerms]);
-
-  // Reset animation
-  const reset = useCallback(() => {
-    setIsPlaying(false);
-    setCurrentIndex(0);
-    setVisibleTerms([]);
-    if (animationRef.current) {
-      cancelAnimationFrame(animationRef.current);
-    }
-  }, []);
-
-  // Canvas rendering
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const colors = getColorScheme(isDarkMode);
-    const bounds = getBounds();
-    const canvasDims = { width: canvas.width, height: canvas.height };
-    const padding = { left: 50, right: 20, top: 20, bottom: 40 };
-
-    // Clear canvas
-    clearCanvas(ctx, canvasDims, colors.background);
-
-    // Draw axes
-    drawAxes(ctx, bounds, canvasDims, { showGrid: true }, colors);
-
-    // Draw limit line
-    if (selectedSequence.limit !== null && selectedSequence.limit !== undefined) {
-      const { y: limitY } = valueToPixel(1, selectedSequence.limit, bounds, canvasDims, padding);
-
-      ctx.strokeStyle = colors.primary;
-      ctx.lineWidth = 2;
-      ctx.setLineDash([10, 5]);
-      ctx.beginPath();
-      ctx.moveTo(padding.left, limitY);
-      ctx.lineTo(canvas.width - padding.right, limitY);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Limit label
-      ctx.fillStyle = colors.primary;
-      ctx.font = 'bold 12px sans-serif';
-      ctx.textAlign = 'left';
-      fillMathText(ctx, `L = ${selectedSequence.limit.toFixed(4)}`, canvas.width - padding.right - 100, limitY - 8);
-    }
-
-    // Draw connection lines
-    if (visibleTerms.length > 1) {
-      ctx.strokeStyle = `${colors.primary}60`;
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-
-      const first = valueToPixel(visibleTerms[0].n, visibleTerms[0].value, bounds, canvasDims, padding);
-      ctx.moveTo(first.x, first.y);
-
-      for (let i = 1; i < visibleTerms.length; i++) {
-        const pos = valueToPixel(visibleTerms[i].n, visibleTerms[i].value, bounds, canvasDims, padding);
-        ctx.lineTo(pos.x, pos.y);
-      }
-      ctx.stroke();
-    }
-
-    // Draw sequence points
-    drawSequencePoints(
-      ctx,
-      visibleTerms,
-      bounds,
-      canvasDims,
-      {
-        pointRadius: 5,
-        highlightIndex: currentIndex,
-      },
-      colors
-    );
-
-    // Draw current term info
-    if (visibleTerms.length > 0) {
-      const currentTerm = visibleTerms[visibleTerms.length - 1];
-      ctx.fillStyle = colors.text;
-      ctx.font = '14px sans-serif';
-      ctx.textAlign = 'left';
-      fillMathText(ctx, `n = ${currentTerm.n}, aₙ = ${currentTerm.value.toFixed(6)}`,
-        padding.left + 10,
-        padding.top + 20
-      );
-
-      if (selectedSequence.limit !== null && selectedSequence.limit !== undefined) {
-        const limit = selectedSequence.limit;
-        const diff = Math.abs(currentTerm.value - limit);
-        fillMathText(ctx, `|aₙ - L| = ${diff.toFixed(6)}`,
-          padding.left + 10,
-          padding.top + 40
-        );
-      }
-    }
-  }, [visibleTerms, currentIndex, selectedSequence, isDarkMode, getBounds]);
-
+    return list;
+  }, [f, first]);
+  const all = useMemo(() => tailBounds(expr, first), [expr, first]);
+  const v = Float64Array.from(terms, (t) => t.v);
+  const bounded = !!all && Number.isFinite(all.lo + all.hi);
+  const seen = spanOf(v, 0.15, 30);
+  const end = all && bounded && all.hi - all.lo < 1e-4 ? (all.lo + all.hi) / 2 : null;
+  const far = useMemo(() => tailBounds(expr, 1e9), [expr]);
+  const limit = far && far.hi - far.lo < 1e-3 ? (far.lo + far.hi) / 2 : null;
+  const place = (n: number) => 1 - first / n;
+  const marks = [1, 2, 5, 10].map((k) => k * first);
   return (
-    <div className="space-y-6">
-      {/* Canvas */}
-      <div className="bg-card rounded-lg p-4 border border-border">
-        <canvas
-          ref={canvasRef}
-          width={600}
-          height={400}
-          className="w-full max-w-full border border-border rounded"
+    <DemoFrame>
+      <div ref={box0}>
+        <Stage
+          height={(w) => clamp(w * 0.5, 290, 400)}
+          label={`All terms of ${source} from number ${first} to infinity`}
+          frame={(w, h) => makeFrame(w, h, [0, 1], seen, { ...MARGIN, left: 58, right: 34, top: 26 })}
+          deps={[terms, all, limit]}
+          draw={(ctx, g) => {
+            for (let i = 0; i < 24; i++) box(ctx, g.x(1 - (i + 1) / 24), g.top, g.width / 24 + 1, g.height, `rgba(167, 139, 250, ${0.13 * (1 - i / 24) ** 2})`);
+            axes(ctx, g, marks.map(place), ticks(seen[0], seen[1], 5), (x) => count(Math.round(first / (1 - x))), plain);
+            if (bounded) {
+              const [a, b] = [clamp(g.y(all!.hi), g.top, g.top + g.height), clamp(g.y(all!.lo), g.top, g.top + g.height)];
+              line(ctx, g.left, a, g.left + g.width, a, INK.point, 1.2, [5, 4]);
+              line(ctx, g.left, b, g.left + g.width, b, INK.point, 1.2, [5, 4]);
+            }
+            const at = new Map(terms.map((t, k) => [k + 1, t.n]));
+            dots(ctx, g, v, (k) => place(at.get(k) ?? 1e13), () => INK.curve);
+            const X = g.x(1);
+            line(ctx, X, g.top, X, g.top + g.height, INK.epsilon, 2.5);
+            if (limit !== null) {
+              disc(ctx, X, g.y(limit), 13, INK.pointSoft);
+              disc(ctx, X, g.y(limit), 6, INK.point);
+            } else ring(ctx, X, clamp(g.y((seen[0] + seen[1]) / 2), 0, g.h), 5, INK.fail);
+            ctx.fillStyle = INK.text;
+            ctx.textAlign = 'center';
+            ctx.font = '16px ui-sans-serif, system-ui';
+            ctx.fillText('∞', X, g.top + g.height + 17);
+            caption(ctx, 'value', 8, 11);
+            caption(ctx, 'number of the term, squeezed', g.w - 12, 11, INK.dim, 'right');
+          }}
         />
       </div>
-
-      {/* Controls */}
-      <div className="flex flex-wrap items-center gap-4">
-        {/* Playback controls */}
-        <div className="flex items-center gap-2">
-          <ActionButton
-            primary
-            size="default"
-            onClick={() => setIsPlaying(!isPlaying)}
-            disabled={currentIndex >= maxTerms}
-            className="gap-2"
-          >
-            {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-            <span>{isPlaying ? 'Pause' : 'Play'}</span>
-          </ActionButton>
-
-          <ToggleButton
-            pressed={isPlaying || currentIndex >= maxTerms}
-            onPressedChange={() => stepForward()}
-            size="default"
-            disabled={isPlaying || currentIndex >= maxTerms}
-            className="gap-2"
-          >
-            <SkipForward className="w-4 h-4" />
-            <span>Step</span>
-          </ToggleButton>
-
-          <ActionButton onClick={reset} size="default" className="gap-2">
-            <RotateCcw className="w-4 h-4" />
-            <span>Reset</span>
-          </ActionButton>
+      <DemoControls>
+        <Legend>
+          <Key colour={INK.curve} dot>terms</Key>
+          <Key colour={INK.point}>certain bounds for all of them</Key>
+          <Key colour={INK.epsilon}>infinity</Key>
+        </Legend>
+        <TypeBox label={<>a<sub>n</sub> =</>} aria-label="nth term" value={source} check={(s) => tryFormula(s, 'n').error} onChange={(s) => (setSource(s), setGoal(null), setZ(0))} presets={EXAMPLES} />
+        <LabeledSlider label="First term shown" displayValue={count(first)} value={z} min={0} max={6} step={0.02} onValueChange={(x) => (setGoal(null), setZ(x))} />
+        <div className="flex flex-wrap gap-2">
+          <ActionButton primary onClick={() => setGoal(goal !== null ? null : z > 5.9 ? 0 : 6)}>{goal !== null ? 'Stop' : z > 5.9 ? 'Come back' : 'Travel towards infinity'}</ActionButton>
         </div>
-
-        {/* Speed selector */}
-        <div className="flex items-center gap-2">
-          <span className="text-sm text-muted-foreground">Speed:</span>
-          {(['slow', 'medium', 'fast'] as const).map((s) => (
-            <ToggleButton
-              pressed={speed === s}
-              onPressedChange={() => setSpeed(s)}
-              size="default"
-              key={s}
-            >
-              <MathText>{s.charAt(0).toUpperCase() + s.slice(1)}</MathText>
-            </ToggleButton>
-          ))}
+        <div className="grid grid-cols-2 gap-3">
+          <DemoStat value={bounded ? sci(Math.max(0, all!.hi - all!.lo)) : 'no bound found'} label={`all terms from number ${count(first)} on fit in a strip this wide`} tone="amber" alarming={!bounded} />
+          <DemoStat value={limit !== null ? plain(Number(limit.toPrecision(6))) : 'none found'} label="value that fits at infinity" />
         </div>
-
-        {/* Progress */}
-        <span className="text-sm text-muted-foreground">
-          Term {currentIndex} / {maxTerms}
-        </span>
-      </div>
-
-      {/* Sequence selector */}
-      <div>
-        <label className="block text-sm font-medium text-foreground/80 mb-2">
-          Select Sequence:
-        </label>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-          {CONVERGENT_SEQUENCES.slice(0, 8).map((seq) => (
-            <ToggleButton
-              pressed={selectedSequence.id === seq.id}
-              onPressedChange={() => setSelectedSequence(seq)}
-              size="default"
-              key={seq.id}
-            >
-              <span className="font-mono"><MathText>{seq.name}</MathText></span>
-              {seq.limit !== null && (
-                <span className="text-xs text-muted-foreground ml-1">
-                  → {seq.limit === Math.E ? 'e' : seq.limit}
-                </span>
-              )}
-            </ToggleButton>
-          ))}
-        </div>
-      </div>
-
-      {/* Sequence info */}
-      <div className="bg-primary/10 rounded-lg p-4 border border-primary/30">
-        <h4 className="font-semibold text-emerald-900 dark:text-emerald-100 mb-2">
-          <MathText>{selectedSequence.name}</MathText>
-        </h4>
-        <p className="text-sm text-emerald-800 dark:text-emerald-200">
-          {selectedSequence.description}
-        </p>
-        {selectedSequence.limit !== null && (
-          <p className="text-sm text-module mt-2">
-            <strong>Limit:</strong> L = {selectedSequence.limit === Math.E ? 'e ≈ 2.71828' : selectedSequence.limit}
-          </p>
-        )}
-        {selectedSequence.isMonotone && selectedSequence.isMonotone !== 'neither' && (
-          <p className="text-sm text-module">
-            <strong>Monotonicity:</strong> <MathText>{selectedSequence.isMonotone}</MathText>
-          </p>
-        )}
-      </div>
-    </div>
+        <DemoCallout>
+          {limit !== null
+            ? `Every term is in this picture. ${end !== null ? 'From here on they look like a flat line, because' : 'Travel towards infinity and'} the strip that holds them all closes on a single height. Put a point there and the picture has no break at its edge: that is what a limit is.`
+            : bounded
+              ? 'The terms stay inside a strip, but no height was found for the point at infinity. However far you travel, the picture does not settle.'
+              : 'No strip was found that holds all the terms, so no point at infinity can be fitted.'}
+        </DemoCallout>
+      </DemoControls>
+    </DemoFrame>
   );
 }
