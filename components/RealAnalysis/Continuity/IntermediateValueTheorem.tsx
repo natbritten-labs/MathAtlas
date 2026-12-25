@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { DemoControls, DemoFrame, ToggleButton } from '@/components/shared/DemoControls';
 import { formula, tryFormula, type RealFormula } from '@/lib/real-analysis/formula';
+import { iv, type Iv } from '@/lib/real-analysis/interval';
 import { INK, Key, Legend, MARGIN, Stage, Stat, TypeBox, DemoCallout, axes, caption, clamp, disc, graphOf, line, makeFrame, plain, ring, spanOf, ticks, trace } from '../shared/kit';
 
 const PRESETS: Record<string, { ends: [number, number]; c: number }> = {
@@ -15,19 +16,31 @@ const PRESETS: Record<string, { ends: [number, number]; c: number }> = {
 };
 interface Crossing {
   x: number;
-  /** Whether a crossing between two nearby points was proved, by continuity and certain signs. */
+  /** Whether the height is proved to be taken here, by continuity and certain signs, or by an exact value. */
   sure: boolean;
 }
 
-/** Places where the graph passes the height c, each closed in on by halving. */
-export function crossings(f: RealFormula, a: number, b: number, c: number): Crossing[] {
+/** Certainly on one side of the height at one point, and on the other side at another. */
+const flips = (p: Iv | null, q: Iv | null, c: Iv) => !!p && !!q && ((p.hi <= c.lo && q.lo >= c.hi) || (p.lo >= c.hi && q.hi <= c.lo));
+/** A value that is c in floating point is c in truth if it is exact, or if the graph certainly crosses c close by. */
+function taken(f: RealFormula, x: number, c: Iv, step: number): boolean {
+  const p = f.enclose.at(x);
+  if (p?.def && p.lo === p.hi && p.lo === c.lo && p.hi === c.hi) return true;
+  const [l, r] = [x - step / 8, x + step / 8];
+  const [e, u, v] = [f.enclose.on(l, r), f.enclose.at(l), f.enclose.at(r)];
+  return !!e?.cont && flips(u, v, c);
+}
+
+/** Places where the graph passes the height c, each closed in on by halving. `height` holds the true height if c is only a rounding of it. */
+export function crossings(f: RealFormula, a: number, b: number, c: number, height: Iv = iv(c)): Crossing[] {
   const out: Crossing[] = [];
   const n = 2400;
+  const w = b - a;
   let [px, py] = [a, f.f(a) - c];
   for (let i = 1; i <= n; i++) {
     const x = a + ((b - a) * i) / n;
     const y = f.f(x) - c;
-    if (y === 0) out.push({ x, sure: true });
+    if (y === 0) out.push({ x, sure: taken(f, x, height, w / n) });
     else if (py * y < 0) {
       let [l, r, yl] = [px, x, py];
       for (let k = 0; k < 24; k++) {
@@ -39,8 +52,7 @@ export function crossings(f: RealFormula, a: number, b: number, c: number): Cros
       }
       const e = f.enclose.on(l, r);
       const [p, q] = [f.enclose.at(l), f.enclose.at(r)];
-      const flip = !!p && !!q && ((p.hi <= c && q.lo >= c) || (p.lo >= c && q.hi <= c));
-      out.push({ x: (l + r) / 2, sure: !!e?.cont && Number.isFinite(e.lo + e.hi) && flip });
+      out.push({ x: (l + r) / 2, sure: !!e?.cont && Number.isFinite(e.lo + e.hi) && flips(p, q, height) });
     }
     [px, py] = [x, y];
   }
@@ -132,7 +144,7 @@ export function IntermediateValueTheorem() {
                 ? 'With only fractions to choose from, the graph has slipped past this height: at the rings no fraction with a denominator up to 200 gives it exactly. For x^2 = 2 no fraction ever will. The theorem needs a line without holes.'.replace('x^2 = 2', 'x · x = 2')
                 : 'Here a fraction does the job. Try another height: most of them are missed.'
               : hits.some((h) => !h.sure)
-                ? 'At the ring the graph gets from one side of the line to the other without a proof that it touches it. A jump can skip a height. Continuity is what forbids that.'
+                ? 'At the ring the graph reaches the line, or gets to its other side, without a proof that it takes that height. A jump can skip a height. Continuity is what forbids that.'
                 : between
                   ? sure.length
                     ? `The height lies between the values at the two ends, and the function takes it${sure.length > 1 ? ` ${sure.length} times` : ''}. ${whole?.cont ? 'It must: the graph has no break between the ends.' : ''}`

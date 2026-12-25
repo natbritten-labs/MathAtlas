@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ActionButton, DemoStat } from '@/components/shared/DemoControls';
 import { MathText } from '@/components/shared/MathText';
+import { sci } from '@/components/QuantumMechanics/shared/kit';
 import { useWidth } from '@/components/CollatzConjecture/shared/chart';
 import { disc, label, line } from '@/components/WavesAndOptics/shared/kit';
 import { prepareCanvas } from '@/components/Complexity/shared/canvas';
@@ -129,6 +130,16 @@ export function axes(ctx: Ctx, f: Frame, xs: readonly number[], ys: readonly num
   ctx.restore();
 }
 export const plain = (v: number) => String(Number(v.toPrecision(6))).replace('-', '−');
+
+/** Shorten a number without crossing it, so that "at most" and "at least" stay true of what is shown. */
+export function shorten(v: number, way: 'down' | 'up', digits = 6): number {
+  if (!Number.isFinite(v) || v === 0) return v;
+  const near = Number(v.toPrecision(digits));
+  if (way === 'down' ? near <= v : near >= v) return near;
+  const unit = 10 ** (Math.floor(Math.log10(Math.abs(v))) - digits + 1);
+  return Number((near + (way === 'down' ? -unit : unit)).toPrecision(digits));
+}
+export const sciDown = (v: number) => sci(shorten(v, 'down', 3));
 
 /** Points of a graph with the pen lifted (NaN) where the function jumps or has no value. */
 export function graphOf(f: (x: number) => number, frame: Frame, per = 1): [number, number][] {

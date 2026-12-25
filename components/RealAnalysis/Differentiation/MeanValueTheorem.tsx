@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, LabeledSlider } from '@/components/shared/DemoControls';
 import { derivativeOf, formula, tryFormula } from '@/lib/real-analysis/formula';
+import { divIv, iv, subIv } from '@/lib/real-analysis/interval';
 import { INK, Key, Legend, MARGIN, Stage, Stat, TypeBox, DemoCallout, axes, caption, clamp, disc, graphOf, makeFrame, plain, spanOf, ticks, trace } from '../shared/kit';
 import { crossings } from '../Continuity/IntermediateValueTheorem';
 
@@ -24,8 +25,13 @@ export function MeanValueTheorem() {
   const [fa, fb] = [f.f(a), f.f(b)];
   const slope = (fb - fa) / (b - a);
   const chord = (x: number) => fa + slope * (x - a);
-  const found = useMemo(() => (df && Number.isFinite(slope) ? crossings(df, a, b, slope) : []), [df, a, b, slope]);
-  const sure = found.filter((c) => c.sure && c.x > a && c.x < b);
+  const found = useMemo(() => {
+    const [p, q] = [f.enclose.at(a), f.enclose.at(b)];
+    const exact = p && q && divIv(subIv(q, p), subIv(iv(b), iv(a)));
+    return df && exact && Number.isFinite(slope) ? crossings(df, a, b, slope, exact) : [];
+  }, [f, df, a, b, slope]);
+  // the slope formula says nothing about a jump, so the curve itself has to be unbroken there too
+  const sure = found.filter((c) => c.sure && c.x > a && c.x < b && f.enclose.on(c.x - 1e-9, c.x + 1e-9)?.cont);
   // how far the curve rises above and falls below its chord
   const { up, down } = useMemo(() => {
     let [up, down] = [0, 0];
@@ -41,11 +47,12 @@ export function MeanValueTheorem() {
     const e = df?.enclose;
     if (!e) return false;
     for (let i = 0; i < 64; i++) {
-      const p = e.on(a + ((b - a) * i) / 64, a + ((b - a) * (i + 1)) / 64);
-      if (!p?.cont || !Number.isFinite(p.lo + p.hi)) return false;
+      const [l, r] = [a + ((b - a) * i) / 64, a + ((b - a) * (i + 1)) / 64];
+      const p = e.on(l, r);
+      if (!f.enclose.on(l, r)?.cont || !p?.cont || !Number.isFinite(p.lo + p.hi)) return false;
     }
     return true;
-  }, [df, a, b]);
+  }, [f, df, a, b]);
   const lift = slide >= 0 ? slide * up : -slide * down;
   const room = (b - a) * 0.08;
   const [low, high] = useMemo(() => spanOf(Array.from({ length: 300 }, (_, i) => f.f(a + ((b - a) * i) / 299)), 0.2, 50), [f, a, b]);
@@ -92,13 +99,13 @@ export function MeanValueTheorem() {
         </div>
         <div className="grid grid-cols-2 gap-3">
           <Stat value={Number.isFinite(slope) ? plain(Number(slope.toPrecision(4))) : 'none'} label="slope of the chord: the mean slope from a to b" tone="blue" />
-          <Stat value={sure.length ? sure.slice(0, 4).map((c) => plain(Number(c.x.toPrecision(4)))).join(', ') + (sure.length > 4 ? ', …' : '') : 'none found'} label="x where the curve has exactly this slope" tone="amber" alarming={!sure.length} />
+          <Stat value={up < 1e-9 && down > -1e-9 && smooth ? 'every x' : sure.length ? sure.slice(0, 4).map((c) => plain(Number(c.x.toPrecision(4)))).join(', ') + (sure.length > 4 ? ', …' : '') : 'none found'} label="x where the curve has exactly this slope" tone="amber" alarming={!sure.length && !(up < 1e-9 && down > -1e-9)} />
         </div>
         <DemoCallout>
           {!Number.isFinite(slope)
             ? 'The function has no value at one of the ends, so there is no chord.'
             : up < 1e-9 && down > -1e-9
-              ? 'The curve is its own chord. Every point has the mean slope.'
+              ? 'The curve and its chord cannot be told apart here. On a straight line every point has the mean slope.'
               : smooth
                 ? 'Move the chord until it is about to leave the curve. At the last point of contact the two can only touch. If they crossed there, the chord could move a little further. So the curve has the slope of the chord at that point.'
                 : 'This function was not shown to have a derivative everywhere between the ends. At a corner, a vertical tangent or a break the last contact need not be a tangent, and the theorem promises nothing.'}

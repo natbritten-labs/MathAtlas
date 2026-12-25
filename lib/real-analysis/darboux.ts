@@ -1,5 +1,5 @@
 /** Riemann's integral as Darboux had it: boxes certainly below the graph and boxes certainly above. */
-import { rangeOf, type IntervalFn } from './interval';
+import { addDown, iv, mulIv, rangeOf, subIv, type IntervalFn } from './interval';
 import { fractionsBetween, q, toNumber } from './rational';
 
 export interface Cell {
@@ -10,10 +10,12 @@ export interface Cell {
   infHi: number;
   supLo: number;
   supHi: number;
+  /** The formula certainly has a value all over the piece. */
+  def: boolean;
 }
 function cellOf(f: IntervalFn, a: number, b: number): Cell | null {
   const r = rangeOf(f, a, b, 1e-5, 60);
-  return r && { a, b, infLo: r.minLo, infHi: r.minHi, supLo: r.maxLo, supHi: r.maxHi };
+  return r && { a, b, infLo: r.minLo, infHi: r.minHi, supLo: r.maxLo, supHi: r.maxHi, def: r.def };
 }
 
 export interface Squeeze {
@@ -23,10 +25,12 @@ export interface Squeeze {
   upper: number;
   /** A piece where the formula has no value at all. */
   hole: boolean;
+  /** Every point of the interval certainly has a value. */
+  def: boolean;
 }
 export function squeeze(f: IntervalFn, cuts: readonly number[], known?: Map<string, Cell | null>): Squeeze {
   const cells: Cell[] = [];
-  let [lower, upper, hole] = [0, 0, false];
+  let [lower, upper, hole, def] = [0, 0, false, true];
   for (let k = 1; k < cuts.length; k++) {
     const [a, b] = [cuts[k - 1], cuts[k]];
     const key = `${a}|${b}`;
@@ -37,13 +41,16 @@ export function squeeze(f: IntervalFn, cuts: readonly number[], known?: Map<stri
     }
     if (!c) {
       hole = true;
+      def = false;
       continue;
     }
     cells.push(c);
-    lower += c.infLo * (b - a);
-    upper += c.supHi * (b - a);
+    def &&= c.def;
+    const width = subIv(iv(b), iv(a));
+    lower = addDown(lower, mulIv(iv(c.infLo), width).lo);
+    upper = -addDown(-upper, -mulIv(iv(c.supHi), width).hi);
   }
-  return { cells, lower, upper, hole };
+  return { cells, lower, upper, hole, def };
 }
 
 /** Where one more cut helps most: the middle of the piece with the largest gap between its two boxes. */

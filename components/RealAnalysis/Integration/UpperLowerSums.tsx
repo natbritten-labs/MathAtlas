@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, LabeledSlider } from '@/components/shared/DemoControls';
 import { bestCut, squeeze, type Cell } from '@/lib/real-analysis/darboux';
 import { formula, tryFormula } from '@/lib/real-analysis/formula';
-import { INK, Key, Legend, MARGIN, Stage, Stat, TypeBox, DemoCallout, axes, box, caption, clamp, graphOf, line, makeFrame, plain, sci, spanOf, ticks, trace } from '../shared/kit';
+import { INK, Key, Legend, MARGIN, Stage, Stat, TypeBox, DemoCallout, axes, box, caption, clamp, graphOf, line, makeFrame, plain, sci, shorten, spanOf, ticks, trace } from '../shared/kit';
 
 const PRESETS: Record<string, [number, number]> = {
   'x sin(x) + 1': [0, 6],
@@ -94,8 +94,8 @@ export function UpperLowerSums() {
           <ActionButton onClick={() => setCuts([a, b])}>Remove all cuts</ActionButton>
         </div>
         <div className="grid grid-cols-3 gap-3">
-          <Stat value={s.hole || s.lower === -Infinity ? 'none' : plain(Number(s.lower.toPrecision(6)))} label="lower sum: the area is at least this" />
-          <Stat value={s.hole || s.upper === Infinity ? 'none' : plain(Number(s.upper.toPrecision(6)))} label="upper sum: the area is at most this" alarming={!finite} />
+          <Stat value={s.hole || s.lower === -Infinity ? 'none' : plain(shorten(s.lower, 'down'))} label="lower sum: the area is at least this" />
+          <Stat value={s.hole || s.upper === Infinity ? 'none' : plain(shorten(s.upper, 'up'))} label="upper sum: the area is at most this" alarming={!finite} />
           <Stat value={finite ? sci(gap) : 'infinite'} label="in doubt" tone="amber" alarming={!finite} />
         </div>
         <DemoCallout>
@@ -106,6 +106,7 @@ export function UpperLowerSums() {
               : gap < 0.02 * Math.max(0.1, Math.abs(s.upper))
                 ? 'The two sums almost agree. If the doubt can be made as small as anyone asks, the function is integrable, and the one number that is always between the sums is its integral.'
                 : 'A cut can only help: it never raises an upper box and never lowers a lower one. “Best next cut” halves the piece with the most red in it.'}
+          {finite && !s.def ? ' The formula was not shown to have a value at every point here. The boxes hold all the values it does have.' : ''}
         </DemoCallout>
       </DemoControls>
     </DemoFrame>

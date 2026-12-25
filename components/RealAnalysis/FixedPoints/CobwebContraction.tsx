@@ -28,10 +28,10 @@ export function CobwebContraction() {
   const slope = useMemo(() => {
     const d = derivativeOf(g);
     const r = d && rangeOf(d.enclose, a, b, 1e-6, 400);
-    return r ? { hi: Math.max(r.maxHi, -r.minLo), lo: Math.max(r.maxLo, -r.minHi) } : null;
+    return r?.def ? { hi: Math.max(r.maxHi, -r.minLo), lo: Math.max(r.maxLo, -r.minHi) } : null;
   }, [g, a, b]);
-  const stays = !!image && image.minLo >= a - 1e-9 && image.maxHi <= b + 1e-9;
-  const leaves = !image || image.minHi < a - 1e-9 || image.maxLo > b + 1e-9;
+  const stays = !!image && image.cont && image.minLo >= a && image.maxHi <= b;
+  const leaves = !image || image.minHi < a || image.maxLo > b;
   const k = slope?.hi ?? Infinity;
   const sure = stays && k < 1;
   const orbit = useMemo(() => {
@@ -92,7 +92,7 @@ export function CobwebContraction() {
         }} presets={Object.keys(PRESETS)} />
         <LabeledSlider label="Steps" value={n} min={0} max={60} onValueChange={setN} />
         <div className="grid grid-cols-3 gap-3">
-          <Stat value={slope && Number.isFinite(k) ? (k - slope.lo < 1e-3 ? plain(Number(k.toFixed(4))) : `at most ${plain(Number(k.toFixed(3)))}`) : 'not bounded'} label="k: steepest slope on the interval" tone="purple" alarming={!(k < 1)} />
+          <Stat value={slope && Number.isFinite(k) ? (k < 1 && k > 0.9999 ? 'just below 1' : k - slope.lo < 1e-3 ? plain(Math.ceil(k * 1e4) / 1e4) : `at most ${plain(Math.ceil(k * 1e3) / 1e3)}`) : 'not bounded'} label="k: steepest slope on the interval" tone="purple" alarming={!(k < 1)} />
           <Stat value={sure ? count(stepsFor(k, move, TOLERANCE)) : 'no promise'} label="steps that surely suffice for six decimals" alarming={!sure} />
           <Stat value={Number.isFinite(orbit[n]) ? orbit[n].toFixed(6).replace('-', '−') : 'no value'} label={`value after ${n} step${n === 1 ? '' : 's'}${taken > 0 && n >= taken ? ', settled' : ''}`} tone="amber" />
         </div>
@@ -104,10 +104,12 @@ export function CobwebContraction() {
               : leaves
                 ? 'The function leads out of this interval from some of its points, so the theorem does not apply here. Move the violet ends.'
                 : !stays
-                  ? 'The bounds are too close to call whether the function stays in the interval.'
+                  ? image.cont
+                    ? 'The bounds are too close to call whether the function stays in the interval.'
+                    : 'The function was not shown to be continuous on this interval, so nothing is promised.'
                   : settled
-                    ? 'The slope reaches 1 or more somewhere, so the theorem promises nothing here. This walk settles all the same. Shrink the interval around the end of it, and the proof may go through.'
-                    : 'The slope reaches 1 or more somewhere, so the theorem promises nothing, and this walk had not settled after 400 steps.'}
+                    ? 'The slope was not shown to stay below 1, so the theorem promises nothing here. This walk settles all the same. Shrink the interval around the end of it, and the proof may go through.'
+                    : 'The slope was not shown to stay below 1, so the theorem promises nothing, and this walk had not settled after 400 steps.'}
         </DemoCallout>
       </DemoControls>
     </DemoFrame>

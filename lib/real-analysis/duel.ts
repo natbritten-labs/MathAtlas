@@ -3,12 +3,19 @@
  * interval arithmetic), "fails" (with a point x whose value is certainly outside the band), or
  * "undecided" (neither could be shown within the work allowed). Nothing is ever claimed from samples.
  */
-import { add, dependsOn, div, equal, mul, neg, num, pow, sub, type Expr } from '@/lib/calculus/expr';
-import { compileInterval, iv, subIv, type IntervalFn, type Iv } from './interval';
+import type { Expr } from '@/lib/calculus/expr';
+import { about, addDown, compileInterval, iv, subIv, type IntervalFn, type Iv } from './interval';
+import { tailOf } from './tail';
 
-export type Verdict = { status: 'holds' } | { status: 'fails'; x: number; y: number } | { status: 'undecided'; x: number };
+export type Verdict =
+  /** `everywhere`: the formula certainly has a value at every x with 0 < |x − a| < δ. If not, the claim is about those x where it has one. */
+  | { status: 'holds'; everywhere: boolean }
+  /** There is no x near a at which the formula could be shown to have a value, so there is nothing to claim. */
+  | { status: 'empty' }
+  | { status: 'fails'; x: number; y: number } | { status: 'undecided'; x: number };
 
 export interface Claim {
+  /** Compiled with `zero: a`, so that a itself, which the definition leaves out, does not count as a hole. */
   f: IntervalFn;
   a: number;
   /** The limit claimed, as an interval so that values such as sin 1 can be used exactly. */
@@ -19,10 +26,20 @@ const inside = (e: Iv, limit: Iv, eps: number) => {
   const d = subIv(e, limit);
   return d.lo > -eps && d.hi < eps;
 };
+/** A single point is a counterexample only if the formula certainly has a value there. */
 const outside = (e: Iv, limit: Iv, eps: number) => {
+  if (!e.def) return false;
   const d = subIv(e, limit);
   return d.lo >= eps || d.hi <= -eps;
 };
+
+const middleOf = (e: Iv) => Math.max(e.lo, -1e300) / 2 + Math.min(e.hi, 1e300) / 2;
+/** Does f have a value at points as close to a as a double can tell apart? */
+function reaches(f: IntervalFn, a: number, delta: number): boolean {
+  const near = Math.max(Math.abs(a) * 1e-14, delta * 1e-14);
+  for (let r = near, k = 0; k < 6; k++, r *= 1.37) for (const s of [1, -1]) if (f.at(a + s * r)?.def) return true;
+  return false;
+}
 
 /** Points at which to look for a counterexample: spread evenly, and again crowding towards a. */
 function* probes(a: number, delta: number): Generator<number> {
@@ -41,23 +58,28 @@ export function challenge({ f, a, limit }: Claim, eps: number, delta: number, bu
     if (!legal(x)) continue;
     const e = f.at(x);
     if (e && outside(e, limit, eps)) {
-      const y = (Math.max(e.lo, -1e300) + Math.min(e.hi, 1e300)) / 2;
+      const y = middleOf(e);
       const gap = Math.abs(y - (limit.lo + limit.hi) / 2);
       if (!best || gap > best.gap) best = { x, y, gap };
     }
   }
   if (best) return { status: 'fails', x: best.x, y: best.y };
-  const stack: [number, number][] = [[a - delta, a], [a, a + delta]];
+  if (!reaches(f, a, delta)) return { status: 'empty' };
+  const stack: [number, number][] = [[addDown(a, -delta), a], [a, -addDown(-a, -delta)]];
+  let everywhere = true;
   let left = budget;
   let doubt = NaN;
   while (stack.length) {
     const [lo, hi] = stack.pop()!;
     const e = f.on(lo, hi);
-    if (!e || inside(e, limit, eps)) continue;
+    if (!e || inside(e, limit, eps)) {
+      everywhere &&= !!e?.def;
+      continue;
+    }
     const m = (lo + hi) / 2;
     if (legal(m)) {
       const p = f.at(m);
-      if (p && outside(p, limit, eps)) return { status: 'fails', x: m, y: (Math.max(p.lo, -1e300) + Math.min(p.hi, 1e300)) / 2 };
+      if (p && outside(p, limit, eps)) return { status: 'fails', x: m, y: middleOf(p) };
     }
     if (--left <= 0 || !(m > lo && m < hi)) {
       doubt = m;
@@ -65,7 +87,7 @@ export function challenge({ f, a, limit }: Claim, eps: number, delta: number, bu
     }
     stack.push([lo, m], [m, hi]);
   }
-  return Number.isNaN(doubt) ? { status: 'holds' } : { status: 'undecided', x: doubt };
+  return Number.isNaN(doubt) ? { status: 'holds', everywhere } : { status: 'undecided', x: doubt };
 }
 
 export interface BestDelta {
@@ -110,7 +132,7 @@ export interface Stretch {
   openLo?: boolean;
   openHi?: boolean;
 }
-export type PairVerdict = { status: 'holds' } | { status: 'fails'; x: number; y: number } | { status: 'undecided' };
+export type PairVerdict = { status: 'holds'; everywhere: boolean } | { status: 'empty' } | { status: 'fails'; x: number; y: number } | { status: 'undecided' };
 
 /** Is |f(x) − f(y)| < ε for all x, y in the interval with |x − y| < δ? */
 export function challengePairs(f: IntervalFn, s: Stretch, eps: number, delta: number, f64: (x: number) => number): PairVerdict {
@@ -121,24 +143,27 @@ export function challengePairs(f: IntervalFn, s: Stretch, eps: number, delta: nu
   for (let k = 1; k <= 120; k++) xs.push(s.lo + width * 0.8 ** k, s.hi - width * 0.8 ** k);
   const legal = (x: number) => x >= s.lo && x <= s.hi && !(s.openLo && x === s.lo) && !(s.openHi && x === s.hi);
   const reach = Math.min(delta, width) * 0.999999;
-  let best: { x: number; y: number; gap: number } | null = null;
+  const found: { x: number; y: number; gap: number }[] = [];
   for (const x of xs) for (const t of [1, 0.5, 0.1]) {
     const y = Math.min(x + reach * t, s.hi);
     if (!legal(x) || !legal(y) || y <= x) continue;
     const gap = Math.abs(f64(x) - f64(y));
-    if (gap >= eps && (!best || gap > best.gap)) best = { x, y, gap };
+    if (gap >= eps) found.push({ x, y, gap });
   }
-  if (best) {
-    const [p, q] = [f.at(best.x), f.at(best.y)];
-    if (p && q && outside(p, q, eps)) return { status: 'fails', x: best.x, y: best.y };
+  found.sort((p, q) => q.gap - p.gap);
+  for (const { x, y } of found.slice(0, 60)) {
+    const [p, q] = [f.at(x), f.at(y)];
+    if (p?.def && q?.def && outside(p, q, eps)) return { status: 'fails', x, y };
   }
   // certain ranges on cells, then every run of cells a pair closer than δ can straddle
   for (const m of [4, 16, 64]) {
     const n = Math.min(6000, Math.ceil((width * m) / delta));
     const w = width / n;
-    const reachCells = Math.ceil(delta / w - 1e-9);
+    // one more than needed when δ is a whole number of cells, so that rounding cannot hide a pair
+    const reachCells = Math.floor((delta / w) * (1 + 1e-9)) + 1;
     const cells: (Iv | null)[] = [];
-    for (let i = 0; i < n; i++) cells.push(f.on(s.lo + w * i - 1e-15 * Math.abs(s.lo), i === n - 1 ? s.hi : s.lo + w * (i + 1)));
+    for (let i = 0; i < n; i++) cells.push(f.on(s.lo + w * i, i === n - 1 ? s.hi : s.lo + w * (i + 1)));
+    if (cells.every((c) => !c)) return { status: 'empty' };
     let ok = true;
     for (let i = 0; i < n && ok; i++) {
       let lo = Infinity;
@@ -154,7 +179,7 @@ export function challengePairs(f: IntervalFn, s: Stretch, eps: number, delta: nu
         }
       }
     }
-    if (ok) return { status: 'holds' };
+    if (ok) return { status: 'holds', everywhere: cells.every((c) => !!c?.def) };
     if (n === 6000) break;
   }
   return { status: 'undecided' };
@@ -186,42 +211,6 @@ export function bestCommonDelta(f: IntervalFn, s: Stretch, eps: number, f64: (x:
 
 /* ---------------------------------------------------------------- limits of sequences */
 
-/** Rewrite a formula in n as one in t = 1/n, over a single fraction bar, so that a tail n ≥ N becomes 0 < t ≤ 1/N. */
-export function atInfinity(e: Expr, n = 'n'): Expr {
-  const t: Expr = { k: 'var', n: 't' };
-  const parts = (x: Expr): [Expr, Expr] => (x.k === 'div' ? [x.a, x.b] : [x, num(1)]);
-  const go = (x: Expr): Expr => {
-    switch (x.k) {
-      case 'num':
-      case 'const':
-        return x;
-      case 'var':
-        return x.n === n ? { k: 'div', a: num(1), b: t } : x;
-      case 'neg':
-        return neg(go(x.a));
-      case 'fn':
-        return { k: 'fn', f: x.f, a: go(x.a) };
-      case 'pow': {
-        const [a, b] = [go(x.a), go(x.b)];
-        const constant = !dependsOn(b, 't');
-        if (constant && a.k === 'div') return div(pow(a.a, b), pow(a.b, b));
-        if (constant || !dependsOn(a, 't')) return { k: 'pow', a, b };
-        const [p, q] = parts(b);
-        return { k: 'fn', f: 'exp', a: div(mul(p, { k: 'fn', f: 'ln', a }), q) };
-      }
-      default: {
-        const [p, q] = parts(go(x.a));
-        const [r, s] = parts(go(x.b));
-        if (x.k === 'mul') return div(mul(p, r), mul(q, s));
-        if (x.k === 'div') return div(mul(p, s), mul(q, r));
-        const join = x.k === 'add' ? add : sub;
-        return equal(q, s) ? div(join(p, r), q) : div(join(mul(p, s), mul(r, q)), mul(q, s));
-      }
-    }
-  };
-  return go(e);
-}
-
 type TailVerdict = { status: 'holds' } | { status: 'fails'; n: number; y: number } | { status: 'hole'; n: number } | { status: 'undecided'; checked: number };
 
 export interface TailJudge {
@@ -231,22 +220,17 @@ export interface TailJudge {
 
 export function tailJudge(e: Expr, f: (n: number) => number): TailJudge {
   const direct = compileInterval(e, { v: 'n', whole: true });
-  let tail: IntervalFn | null = null;
-  try {
-    tail = compileInterval(atInfinity(e), { v: 't', zero: 0, whole: true });
-  } catch {
-    tail = null;
-  }
+  const tail = tailOf(e);
   const CHECK = 4000;
   return {
     judge: (N, limit, eps) => {
-      const L = iv(limit);
+      const L = about(limit);
       for (let n = N; n < N + CHECK; n++) {
         const y = f(n);
         if (Math.abs(y - limit) < eps * (1 - 1e-9)) continue;
         const e1 = direct.at(n);
         if (!e1) return { status: 'hole', n };
-        if (outside(e1, L, eps)) return { status: 'fails', n, y };
+        if (outside(e1, L, eps)) return { status: 'fails', n, y: middleOf(e1) };
       }
       // further out, look at widely spread terms before trying to prove anything
       for (let k = 0; k < 400; k++) {
@@ -256,27 +240,26 @@ export function tailJudge(e: Expr, f: (n: number) => number): TailJudge {
         if (Math.abs(y - limit) < eps * (1 - 1e-9)) continue;
         const e1 = direct.at(n);
         if (!e1) return { status: 'hole', n };
-        if (outside(e1, L, eps)) return { status: 'fails', n, y };
+        if (outside(e1, L, eps)) return { status: 'fails', n, y: middleOf(e1) };
       }
       // a proof for the whole tail: one interval for the far end, finite stretches before it
       const prove = (from: number): boolean => {
-        if (tail) {
-          const stack: [number, number][] = [[0, 1 / from]];
-          let left = 300;
-          while (stack.length) {
-            const [lo, hi] = stack.pop()!;
-            const enc = tail.on(lo, hi);
-            if (!enc || inside(enc, L, eps)) continue;
-            if (--left <= 0) return false;
-            stack.push([lo, (lo + hi) / 2], [(lo + hi) / 2, hi]);
-          }
-          return true;
+        if (!tail.form || !tail.defined(from)) return false;
+        const stack: [number, number][] = [[0, (1 / from) * (1 + 2 ** -50)]];
+        let left = 300;
+        while (stack.length) {
+          const [lo, hi] = stack.pop()!;
+          const enc = tail.form.on(lo, hi);
+          if (!enc) return false;
+          if (inside(enc, L, eps)) continue;
+          if (--left <= 0) return false;
+          stack.push([lo, (lo + hi) / 2], [(lo + hi) / 2, hi]);
         }
-        return false;
+        return true;
       };
       const each = (n: number) => {
         const p = direct.at(n);
-        return !!p && inside(p, L, eps);
+        return !!p?.def && inside(p, L, eps);
       };
       if (prove(N)) return { status: 'holds' };
       // the first few thousand terms one at a time, the rest by the tail

@@ -2,10 +2,10 @@
 
 import React, { useMemo, useState } from 'react';
 import { DemoControls, DemoFrame, LabeledSlider } from '@/components/shared/DemoControls';
-import { finiteCover, lebesgueNumber } from '@/lib/real-analysis/covers';
+import { finiteCover, lebesgueNumber, type Open } from '@/lib/real-analysis/covers';
 import { formula, tryFormula } from '@/lib/real-analysis/formula';
-import { rangeOf } from '@/lib/real-analysis/interval';
-import { INK, Key, Legend, Stage, Stat, TypeBox, DemoCallout, axes, box, caption, clamp, graphOf, line, makeFrame, plain, sci, spanOf, ticks, trace } from '../shared/kit';
+import { iv, rangeOf, subIv } from '@/lib/real-analysis/interval';
+import { INK, Key, Legend, Stage, Stat, TypeBox, DemoCallout, axes, box, caption, clamp, graphOf, line, makeFrame, plain, sci, sciDown, spanOf, ticks, trace } from '../shared/kit';
 
 const EXAMPLES = ['sqrt(x)', 'sin(9x^2)/2', '1/(x+0.1)/5', 'abs(x-0.4)', 'x^3'];
 const M = 1200;
@@ -30,26 +30,33 @@ export function OneDeltaForAll() {
   const [at, setAt] = useState(0.35);
   const [ratio, setRatio] = useState(0.95);
   const f = useMemo(() => formula(source), [source]);
-  const cover = useMemo(() => {
+  const { cover, sure } = useMemo(() => {
     const y = Float64Array.from({ length: M + 1 }, (_, i) => f.f(i / M));
-    // the largest r for which the values within r of x stay within ε/2 of f(x)
+    // the largest r for which the sampled values within r of x stay within ε/2 of f(x)
     const r = y.map((v, i) => {
       let k = 1;
       while (k <= M && !(i - k >= 0 && Math.abs(y[i - k] - v) >= eps / 2) && !(i + k <= M && Math.abs(y[i + k] - v) >= eps / 2)) k++;
       return Math.max(0.5, k - 1) / M;
     });
     const centres = Array.from({ length: M + 1 }, (_, i) => i / M);
-    // cover with tents of half the width, then open them out: now neighbours overlap generously
-    const small = finiteCover(centres, (x) => r[Math.round(x * M)] / 2, 0, 1);
-    return { ...small, chosen: small.chosen.map((o) => ({ c: o.c, r: 2 * o.r })) };
+    /** Do certain bounds confirm that every value under the tent is less than ε/2 from the value at its centre? */
+    const holds = (o: Open) => {
+      const e = rangeOf(f.enclose, Math.max(0, o.c - o.r), Math.min(1, o.c + o.r), eps / 500, 300);
+      const mid = f.enclose.at(o.c);
+      return !!e?.cont && !!mid && subIv(iv(e.minLo, e.maxHi), mid).lo > -eps / 2 && subIv(iv(e.minLo, e.maxHi), mid).hi < eps / 2;
+    };
+    // samples can overlook a little: if a tent fails, make all of them a little smaller and try again
+    let last = { cover: { chosen: [] as Open[], done: false }, sure: false };
+    for (const share of [1, 0.98, 0.9, 0.75, 0.5]) {
+      // cover with tents of half the width, then open them out: now neighbours overlap generously
+      const small = finiteCover(centres, (x) => (share * r[Math.round(x * M)]) / 2, 0, 1);
+      const chosen = small.chosen.map((o) => ({ c: o.c, r: 2 * o.r }));
+      last = { cover: { chosen, done: small.done }, sure: small.done && chosen.every(holds) };
+      if (last.sure || !small.done) break;
+    }
+    return last;
   }, [f, eps]);
-  const common = useMemo(() => lebesgueNumber(cover.chosen, 0, 1), [cover]);
-  /** Whether interval arithmetic confirms that no value under a chosen tent is ε/2 or more from the value at its centre. */
-  const sure = useMemo(() => cover.chosen.every((o) => {
-    const r = rangeOf(f.enclose, Math.max(0, o.c - o.r), Math.min(1, o.c + o.r), eps / 500, 300);
-    const mid = f.f(o.c);
-    return !!r && r.maxHi - mid < eps / 2 + 1e-9 && mid - r.minLo < eps / 2 + 1e-9;
-  }), [cover, f, eps]);
+  const common = useMemo(() => (cover.done ? lebesgueNumber(cover.chosen, 0, 1) * (1 - 1e-9) : 0), [cover]);
   const stick = Math.min(1, common * ratio);
   const left = clamp(at - stick / 2, 0, 1 - stick);
   const home = cover.chosen.findIndex((o) => o.c - o.r < left && left + stick < o.c + o.r);
@@ -104,13 +111,17 @@ export function OneDeltaForAll() {
         <LabeledSlider label="ε" displayValue={plain(eps)} value={eps} min={0.05} max={0.8} step={0.01} onValueChange={setEps} tone="violet" />
         <LabeledSlider label="Length of the stick, compared with δ" displayValue={`${ratio.toFixed(2)} δ`} value={ratio} min={0.2} max={3} step={0.01} onValueChange={setRatio} />
         <div className="grid grid-cols-3 gap-3">
-          <Stat value={cover.chosen.length} label="tents that cover everything" />
-          <Stat value={sci(common)} label="δ: the length that always fits under one tent" tone="blue" />
+          <Stat value={cover.done ? cover.chosen.length : 'none found'} label="tents that cover everything" />
+          <Stat value={cover.done ? sciDown(common) : 'none found'} label="δ: a length that always fits under one tent" tone="blue" />
           <Stat value={home >= 0 ? 'fits' : 'does not fit'} label="your stick, where it is now" tone="amber" alarming={home < 0} />
         </div>
         <DemoCallout>
-          {ratio < 1
-            ? 'The stick is shorter than δ, so wherever you slide it, it stays under one of the tents. Under one tent all values lie within ε/2 of the value at its centre, so any two of them are less than ε apart. That one δ works for the whole interval.' + (sure ? '' : ' (The tents were found from 1,200 sample points, and a proof of their size did not go through here.)')
+          {!cover.done
+            ? 'This function changes so fast somewhere that 400 tents were not enough. A finite cover still exists, but this search did not find one. Try a larger ε.'
+            : ratio < 1
+            ? sure
+              ? 'The stick is shorter than δ, so wherever you slide it, it stays under one of the tents. Under one tent all values are proved to lie within ε/2 of the value at its centre, so any two of them are less than ε apart. That one δ works for the whole interval.'
+              : 'The stick is shorter than δ, so wherever you slide it, it stays under one of the tents. But the tents were sized from 1,200 sample points, and a proof that the values under them stay in their boxes did not go through. So this δ is only a good guess.'
             : home >= 0
               ? 'The stick is no longer shorter than δ. It fits here, but nothing promises that it fits everywhere.'
               : 'The stick is not shorter than δ, and here no single tent has room for it.'}

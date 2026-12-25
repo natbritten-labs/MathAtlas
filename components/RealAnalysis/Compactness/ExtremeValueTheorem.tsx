@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { DemoControls, DemoFrame, LabeledSlider, ToggleButton } from '@/components/shared/DemoControls';
 import { enclosures } from '@/lib/real-analysis/darboux';
-import { formula, tryFormula } from '@/lib/real-analysis/formula';
+import { derivativeOf, formula, tryFormula } from '@/lib/real-analysis/formula';
 import { rangeOf } from '@/lib/real-analysis/interval';
 import { INK, Key, Legend, MARGIN, Stage, Stat, TypeBox, DemoCallout, axes, box, caption, clamp, disc, graphOf, line, makeFrame, plain, ring, spanOf, ticks, trace } from '../shared/kit';
 
@@ -25,22 +25,39 @@ export function ExtremeValueTheorem() {
   const [openB, setOpenB] = useState(true);
   const [splits, setSplits] = useState(14);
   const f = useMemo(() => formula(source), [source]);
+  const derivative = useMemo(() => derivativeOf(f), [f]);
   const cells = useMemo(() => enclosures(f.enclose, a, b, splits), [f, a, b, splits]);
   const r = useMemo(() => rangeOf(f.enclose, a, b, 1e-7, 900), [f, a, b]);
   const bounded = { top: !!r && Number.isFinite(r.maxHi) && !cells.some((c) => c.hi === Infinity && splits > 60), low: !!r && Number.isFinite(r.minLo) };
   const span = useMemo(() => spanOf(Array.from({ length: 500 }, (_, i) => f.f(a + ((b - a) * (i + 0.5)) / 500)).filter(Number.isFinite), 0.22, 6), [f, a, b]);
-  /** Is the extreme value taken somewhere that belongs to the interval? */
-  const taken = (at: number, bound: number, sign: 1 | -1): 'yes' | 'no' | 'unknown' => {
-    if (!Number.isFinite(at) || !Number.isFinite(bound)) return 'unknown';
-    const out = (x: number) => (openA && x <= a) || (openB && x >= b);
-    const reached = Math.abs(f.f(at) - bound) < 1e-5 * Math.max(1, Math.abs(bound));
-    if (!reached) return 'unknown';
-    if (!out(at)) return 'yes';
-    for (let i = 1; i < 2000; i++) if (sign * (f.f(a + ((b - a) * i) / 2000) - f.f(at)) >= 0) return 'yes';
-    return 'no';
+  /**
+   * Is the extreme value taken somewhere that belongs to the interval? A continuous function on a closed
+   * interval takes it. With an end left out, compare what the end promises with certain bounds inside.
+   */
+  const taken = (sign: 1 | -1): 'yes' | 'no' | 'unknown' => {
+    if (!r?.cont) return 'unknown';
+    if (!openA && !openB) return 'yes';
+    // the best value certainly reached at a point that belongs to the interval, against the most the missing ends could offer
+    let best = -Infinity;
+    for (let i = openA ? 1 : 0; i <= 400 - (openB ? 1 : 0); i++) {
+      const p = f.enclose.at(i === 400 ? b : a + ((b - a) * i) / 400);
+      if (p) best = Math.max(best, sign > 0 ? p.lo : -p.hi);
+    }
+    const ends = [openA ? f.enclose.at(a) : null, openB ? f.enclose.at(b) : null].flatMap((p) => (p ? [sign > 0 ? p : { lo: -p.hi, hi: -p.lo }] : []));
+    if (ends.every((p) => p.hi <= best)) return 'yes';
+    // rising towards the missing end all the way from the last stretch, and lower than its value elsewhere
+    for (const [end, x, y] of [[openA, a, a + (b - a) / 64], [openB, b - (b - a) / 64, b]] as const) {
+      if (!end) continue;
+      const slope = derivative?.enclose.on(x, y);
+      const climbs = !!slope?.def && (x === a ? sign * (sign > 0 ? slope.hi : slope.lo) < 0 : sign * (sign > 0 ? slope.lo : slope.hi) > 0);
+      const rest = x === a ? rangeOf(f.enclose, y, b, 1e-7, 300) : rangeOf(f.enclose, a, x, 1e-7, 300);
+      const top = f.enclose.at(x === a ? a : b);
+      if (climbs && rest && top && (sign > 0 ? rest.maxHi < top.lo : rest.minLo > top.hi)) return 'no';
+    }
+    return 'unknown';
   };
-  const high = r && bounded.top ? taken(r.maxAt, r.maxHi, 1) : null;
-  const low = r && bounded.low ? taken(r.minAt, r.minLo, -1) : null;
+  const high = r && bounded.top ? taken(1) : null;
+  const low = r && bounded.low ? taken(-1) : null;
   const room = (b - a) * 0.07;
   const missing = high === 'no' || low === 'no';
   return (
@@ -101,7 +118,9 @@ export function ExtremeValueTheorem() {
               : !r!.cont
                 ? 'The function was not shown to be continuous here, so nothing guarantees a greatest or a least value.'
                 : openA || openB
-                  ? 'Both extreme values are taken here, though an end is missing. That is luck: without both ends the theorem does not promise it.'
+                  ? high === 'yes' && low === 'yes'
+                    ? 'Both extreme values are taken here, though an end is missing. That is luck: without both ends the theorem does not promise it.'
+                    : 'With an end left out the theorem promises nothing, and here it could not be decided whether the bounds are reached.'
                   : 'The function is continuous and both ends belong to the interval. So the ceiling and the floor on which the boxes close are both touched by the graph.'}
         </DemoCallout>
       </DemoControls>

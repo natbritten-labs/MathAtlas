@@ -5,18 +5,23 @@
  *
  * - Every operation rounds outwards. Sums, products, quotients and square roots are correctly
  *   rounded by IEEE arithmetic, so one unit in the last place is enough. The elementary functions
- *   are not, so they are widened by four.
+ *   are not, so they are widened by four. A result too large for a double becomes "more than the
+ *   largest double", never "infinite": no finite x has an infinite value.
+ * - A typed decimal such as 0.1 is not a double, so it is enclosed too.
  * - The enclosure is of the values at points where the formula is defined. No such point: null.
  * - `cont` is true only when the formula is certainly defined and continuous on all of X.
+ * - `def` is true only when the formula certainly has a value at every point of X, apart perhaps from
+ *   the point `zero` named in the options.
  * - 0/0 at a chosen point is handled by Cauchy's mean value theorem: if n and d both vanish at a,
  *   then n(x)/d(x) = n′(ξ)/d′(ξ) for some ξ between a and x.
  */
-import { dependsOn, diff, evaluate, type Expr, type FnName } from '@/lib/calculus/expr';
+import { dependsOn, diff, type Expr, type FnName } from '@/lib/calculus/expr';
 
 export interface Iv {
   lo: number;
   hi: number;
   cont: boolean;
+  def: boolean;
 }
 type MaybeIv = Iv | null;
 
@@ -24,12 +29,15 @@ const EPS = Number.EPSILON;
 const TINY = Number.MIN_VALUE;
 const TAU = 2 * Math.PI;
 
-export const iv = (lo: number, hi = lo, cont = true): Iv => ({ lo, hi, cont });
+export const iv = (lo: number, hi = lo, cont = true, def = cont): Iv => ({ lo, hi, cont, def });
+const BIG = Number.MAX_VALUE;
 const down = (v: number, k = 1) => (Number.isFinite(v) ? v - Math.abs(v) * EPS * k - TINY : v);
 const up = (v: number, k = 1) => (Number.isFinite(v) ? v + Math.abs(v) * EPS * k + TINY : v);
+/** Real numbers near a double: the double itself and its neighbours. */
+export const about = (v: number): Iv => (Number.isSafeInteger(v) ? iv(v) : iv(down(v), up(v)));
 
 /** a + b rounded down or up, unchanged when the sum is exact. */
-function addDown(a: number, b: number): number {
+export function addDown(a: number, b: number): number {
   const s = a + b;
   if (Number.isNaN(s)) return -Infinity;
   if (!Number.isFinite(s)) return s === Infinity && Number.isFinite(a) && Number.isFinite(b) ? Number.MAX_VALUE : s;
@@ -54,12 +62,12 @@ function divDown(a: number, b: number): number {
 }
 const divUp = (a: number, b: number) => -divDown(-a, b);
 
-const hull = (a: MaybeIv, b: MaybeIv): MaybeIv => (!a ? b : !b ? a : { lo: Math.min(a.lo, b.lo), hi: Math.max(a.hi, b.hi), cont: a.cont && b.cont });
-const negIv = (a: Iv): Iv => ({ lo: -a.hi, hi: -a.lo, cont: a.cont });
-const addIv = (a: Iv, b: Iv): Iv => ({ lo: addDown(a.lo, b.lo), hi: addUp(a.hi, b.hi), cont: a.cont && b.cont });
+const hull = (a: MaybeIv, b: MaybeIv): MaybeIv => (!a ? b : !b ? a : { lo: Math.min(a.lo, b.lo), hi: Math.max(a.hi, b.hi), cont: a.cont && b.cont, def: a.def && b.def });
+const negIv = (a: Iv): Iv => ({ ...a, lo: -a.hi, hi: -a.lo });
+const addIv = (a: Iv, b: Iv): Iv => ({ lo: addDown(a.lo, b.lo), hi: addUp(a.hi, b.hi), cont: a.cont && b.cont, def: a.def && b.def });
 export const subIv = (a: Iv, b: Iv): Iv => addIv(a, negIv(b));
 
-function mulIv(a: Iv, b: Iv): Iv {
+export function mulIv(a: Iv, b: Iv): Iv {
   const pairs = [[a.lo, b.lo], [a.lo, b.hi], [a.hi, b.lo], [a.hi, b.hi]] as const;
   let lo = Infinity;
   let hi = -Infinity;
@@ -67,10 +75,10 @@ function mulIv(a: Iv, b: Iv): Iv {
     lo = Math.min(lo, mulDown(p, q));
     hi = Math.max(hi, mulUp(p, q));
   }
-  return { lo, hi, cont: a.cont && b.cont };
+  return { lo, hi, cont: a.cont && b.cont, def: a.def && b.def };
 }
 
-function divIv(a: Iv, b: Iv): MaybeIv {
+export function divIv(a: Iv, b: Iv): MaybeIv {
   if (b.lo === 0 && b.hi === 0) return null;
   const cont = a.cont && b.cont;
   if (b.lo > 0 || b.hi < 0) {
@@ -81,7 +89,7 @@ function divIv(a: Iv, b: Iv): MaybeIv {
       lo = Math.min(lo, divDown(p, q));
       hi = Math.max(hi, divUp(p, q));
     }
-    return { lo, hi, cont };
+    return { lo, hi, cont, def: a.def && b.def };
   }
   if (a.lo === 0 && a.hi === 0) return iv(0, 0, false);
   if (b.lo < 0 && b.hi > 0) return iv(-Infinity, Infinity, false);
@@ -92,19 +100,21 @@ function divIv(a: Iv, b: Iv): MaybeIv {
 
 function monotone(f: (v: number) => number, a: Iv, exact?: (v: number) => boolean): Iv {
   const [p, q] = [f(a.lo), f(a.hi)];
-  return { lo: exact?.(a.lo) ? p : down(p, 4), hi: exact?.(a.hi) ? q : up(q, 4), cont: a.cont };
+  // the largest double still bounds a value that overflowed
+  return { ...a, lo: Math.min(BIG, exact?.(a.lo) ? p : down(p, 4)), hi: Math.max(-BIG, exact?.(a.hi) ? q : up(q, 4)) };
 }
 /** Keep the part of a inside [lo, hi]; the result is discontinuous (undefined somewhere) if anything was cut. */
 function clip(a: Iv, lo: number, hi: number): MaybeIv {
   if (a.hi < lo || a.lo > hi) return null;
-  return { lo: Math.max(a.lo, lo), hi: Math.min(a.hi, hi), cont: a.cont && a.lo >= lo && a.hi <= hi };
+  const whole = a.lo >= lo && a.hi <= hi;
+  return { lo: Math.max(a.lo, lo), hi: Math.min(a.hi, hi), cont: a.cont && whole, def: a.def && whole };
 }
 const isZero = (v: number) => v === 0;
 
 function sinShift(a: Iv, shift: number): Iv {
-  if (!(a.hi - a.lo < TAU) || Math.max(Math.abs(a.lo), Math.abs(a.hi)) > 1e12) return iv(-1, 1, a.cont);
+  if (!(a.hi - a.lo < TAU) || Math.max(Math.abs(a.lo), Math.abs(a.hi)) > 1e12) return iv(-1, 1, a.cont, a.def);
   const f = shift ? Math.cos : Math.sin;
-  if (a.lo === 0 && a.hi === 0) return iv(shift, shift, a.cont);
+  if (a.lo === 0 && a.hi === 0) return iv(shift, shift, a.cont, a.def);
   const [p, q] = [f(a.lo), f(a.hi)];
   let lo = Math.max(-1, down(Math.min(p, q), 4));
   let hi = Math.min(1, up(Math.max(p, q), 4));
@@ -113,11 +123,11 @@ function sinShift(a: Iv, shift: number): Iv {
   const meets = (at: number) => Math.floor((a.hi + slack - at) / TAU + 1e-15) >= Math.ceil((a.lo - slack - at) / TAU - 1e-15);
   if (meets(shift ? 0 : Math.PI / 2)) hi = 1;
   if (meets(shift ? Math.PI : -Math.PI / 2)) lo = -1;
-  return { lo, hi, cont: a.cont };
+  return { ...a, lo, hi };
 }
 
 function tanIv(a: Iv): Iv {
-  if (a.lo === 0 && a.hi === 0) return iv(0, 0, a.cont);
+  if (a.lo === 0 && a.hi === 0) return iv(0, 0, a.cont, a.def);
   const slack = 1e-15 * Math.max(1, Math.abs(a.lo), Math.abs(a.hi));
   const poles = Math.floor((a.hi + slack) / Math.PI - 0.5 + 1e-15) >= Math.ceil((a.lo - slack) / Math.PI - 0.5 - 1e-15);
   if (poles || !(a.hi - a.lo < Math.PI) || Math.max(Math.abs(a.lo), Math.abs(a.hi)) > 1e12) return iv(-Infinity, Infinity, false);
@@ -127,7 +137,7 @@ function tanIv(a: Iv): Iv {
 function absIv(a: Iv): Iv {
   if (a.lo >= 0) return a;
   if (a.hi <= 0) return negIv(a);
-  return { lo: 0, hi: Math.max(-a.lo, a.hi), cont: a.cont };
+  return { ...a, lo: 0, hi: Math.max(-a.lo, a.hi) };
 }
 
 function sqrtIv(a: Iv): MaybeIv {
@@ -138,11 +148,11 @@ function sqrtIv(a: Iv): MaybeIv {
 function lnIv(a: Iv): MaybeIv {
   if (a.hi <= 0) return null;
   const b = clip(a, 0, Infinity)!;
-  return { ...monotone(Math.log, b, (v) => v === 1), cont: a.cont && a.lo > 0 };
+  return { ...monotone(Math.log, b, (v) => v === 1), cont: a.cont && a.lo > 0, def: a.def && a.lo > 0 };
 }
 const expIv = (a: Iv): Iv => {
   const r = monotone(Math.exp, a, isZero);
-  return { ...r, lo: Math.max(0, r.lo), hi: a.hi < 800 && r.hi === Infinity ? Infinity : r.hi };
+  return { ...r, lo: Math.max(0, r.lo) };
 };
 
 const coshIv = (a: Iv): Iv => ({ ...monotone(Math.cosh, absIv(a), isZero) });
@@ -161,7 +171,7 @@ function applyFn(f: FnName, a: Iv): MaybeIv {
     }
     case 'acos': {
       const b = clip(a, -1, 1);
-      return b && { lo: Math.max(0, down(Math.acos(b.hi), 4)), hi: up(Math.acos(b.lo), 4), cont: b.cont };
+      return b && { lo: Math.max(0, down(Math.acos(b.hi), 4)), hi: up(Math.acos(b.lo), 4), cont: b.cont, def: b.def };
     }
     case 'atan': return monotone(Math.atan, a, isZero);
     case 'sinh': return monotone(Math.sinh, a, isZero);
@@ -179,55 +189,98 @@ function applyFn(f: FnName, a: Iv): MaybeIv {
     case 'sqrt': return sqrtIv(a);
     case 'cbrt': return monotone(Math.cbrt, a, isZero);
     case 'abs': return absIv(a);
-    case 'sign': return { lo: Math.sign(a.lo), hi: Math.sign(a.hi), cont: a.cont && (a.lo > 0 || a.hi < 0 || a.lo === a.hi) };
+    case 'sign': return { lo: Math.sign(a.lo), hi: Math.sign(a.hi), cont: a.cont && (a.lo > 0 || a.hi < 0 || a.lo === a.hi), def: a.def };
     default: throw new Error(`${f} is not a function of a real number here`);
   }
 }
 
 function intPow(a: Iv, n: number): MaybeIv {
-  if (n === 0) return iv(1, 1, a.cont);
+  if (n === 0) return iv(1, 1, a.cont, a.def);
   if (n < 0) {
     const p = intPow(a, -n);
     return p && divIv(iv(1), p);
   }
+  // repeated squaring of the size, with every step rounded the same way
   const at = (v: number, dir: 1 | -1) => {
-    // repeated multiplication with every step rounded the same way
-    let r = 1;
-    const m = Math.abs(v);
-    for (let k = 0; k < n && r !== Infinity && r !== 0; k++) r = dir > 0 ? mulUp(r, m) : Math.max(0, mulDown(r, m));
+    const times = (x: number, y: number) => (dir > 0 ? mulUp(x, y) : Math.max(0, mulDown(x, y)));
+    let [r, m] = [1, Math.abs(v)];
+    for (let k = n; k > 0; k = Math.floor(k / 2)) {
+      if (k % 2) r = times(r, m);
+      if (k > 1) m = times(m, m);
+    }
     return r;
   };
-  if (n > 200) return expIv(mulIv(iv(n), lnIv(absIv(a)) ?? iv(-Infinity)));
   if (n % 2 === 0) {
     const b = absIv(a);
-    return { lo: at(b.lo, -1), hi: at(b.hi, 1), cont: a.cont };
+    return { ...a, lo: at(b.lo, -1), hi: at(b.hi, 1) };
   }
-  return { lo: a.lo < 0 ? -at(a.lo, 1) : at(a.lo, -1), hi: a.hi < 0 ? -at(a.hi, -1) : at(a.hi, 1), cont: a.cont };
+  return { ...a, lo: a.lo < 0 ? -at(a.lo, 1) : at(a.lo, -1), hi: a.hi < 0 ? -at(a.hi, -1) : at(a.hi, 1) };
 }
 
-/** aᵇ for b > 0 on a ≥ 0, monotone in a. */
-function rootPow(a: Iv, b: number): Iv {
-  const f = (v: number) => Math.pow(v, b);
-  return { lo: Math.max(0, down(f(a.lo), 8)), hi: up(f(a.hi), 8), cont: a.cont };
+/** aᵇ on a ≥ 0 for exponents b > 0 that are only known to lie in an interval. */
+function rootPow(a: Iv, b: Iv): Iv {
+  const lo = Math.min(Math.pow(a.lo, b.lo), Math.pow(a.lo, b.hi));
+  const hi = Math.max(Math.pow(a.hi, b.lo), Math.pow(a.hi, b.hi));
+  return { ...a, lo: Math.min(BIG, Math.max(0, down(lo, 8))), hi: up(hi, 8) };
 }
 
-function constPow(a: Iv, b: number): MaybeIv {
-  if (Number.isInteger(b) && Math.abs(b) <= 1e6) return intPow(a, b);
-  if (b < 0) {
-    const p = constPow(a, -b);
+function constPow(a: Iv, b: Iv): MaybeIv {
+  if (b.lo === b.hi && Number.isSafeInteger(b.lo)) return intPow(a, b.lo);
+  if (b.hi < 0) {
+    const p = constPow(a, negIv(b));
     return p && divIv(iv(1), p);
   }
+  if (b.lo <= 0) return anyPow(a, b);
   // an odd root of a negative number is real, as the parser's evaluator has it
+  const mid = (b.lo + b.hi) / 2;
   let parity = 0;
-  for (let q = 3; q <= 15 && !parity; q += 2) if (Math.abs(b * q - Math.round(b * q)) < 1e-9) parity = Math.round(b * q) % 2 === 0 ? 1 : -1;
+  for (let q = 3; q <= 15 && !parity; q += 2) if (Math.abs(mid * q - Math.round(mid * q)) < 1e-9) parity = Math.round(mid * q) % 2 === 0 ? 1 : -1;
   const right = clip(a, 0, Infinity);
   const r = right && rootPow(right, b);
   if (!parity) return r;
   const left = clip(negIv(a), 0, Infinity);
   const l = left && rootPow(left, b);
   const h = hull(r, l && (parity > 0 ? l : negIv(l)));
-  return h && { ...h, cont: a.cont };
+  return h && { ...h, cont: a.cont, def: a.def };
 }
+
+/** aᵇ with both free. A negative base has a value only for some exponents, of either sign. */
+function anyPow(a: Iv, b: Iv): MaybeIv {
+  const l = lnIv(a);
+  const r = l && expIv(mulIv(b, l));
+  if (a.lo > 0) return r;
+  const n = a.lo < 0 ? lnIv(absIv(a)) : null;
+  const size = n && expIv(mulIv(b, n));
+  const zero = a.hi >= 0 && b.hi > 0 ? iv(0) : null;
+  const one = a.hi >= 0 && b.lo <= 0 && b.hi >= 0 ? iv(1) : null;
+  const h = hull(hull(r, size && iv(-size.hi, size.hi)), hull(zero, one));
+  return h && { ...h, cont: false, def: false };
+}
+
+/* ---------------------------------------------------------------- numbers a double cannot hold */
+
+const NAME = '#';
+const exactly = (v: number) => Number.isSafeInteger(v) || (Math.abs(v) < 2 ** 32 && Number.isInteger(v * 2 ** 20));
+/**
+ * Give every typed decimal a name of its own. Rewriting and differentiating a formula folds numbers
+ * together in floating point, which would lose the last digit of 0.1 before it could be enclosed.
+ */
+export function nameDecimals(e: Expr): Expr {
+  switch (e.k) {
+    case 'num':
+      return Number.isSafeInteger(e.v) ? e : { k: 'var', n: `${NAME}${e.v}` };
+    case 'const':
+    case 'var':
+      return e;
+    case 'neg':
+      return { k: 'neg', a: nameDecimals(e.a) };
+    case 'fn':
+      return { k: 'fn', f: e.f, a: nameDecimals(e.a) };
+    default:
+      return { k: e.k, a: nameDecimals(e.a), b: nameDecimals(e.b) };
+  }
+}
+const numberIv = (v: number): Iv => (exactly(v) ? iv(v) : iv(down(v, 8), up(v, 8)));
 
 type Eval = (x: Iv) => MaybeIv;
 
@@ -248,12 +301,33 @@ export interface CompileOptions {
 }
 
 /** Compile a formula of one variable to interval arithmetic, with a mean value form to sharpen it. */
-export function compileInterval(e: Expr, options: CompileOptions = {}): IntervalFn {
+export function compileInterval(source: Expr, options: CompileOptions = {}): IntervalFn {
   const { v = 'x', zero, whole = false } = options;
+  const e = nameDecimals(source);
+  /** Is the formula certainly not 0 on X, apart perhaps from the point `zero`? */
+  const nonzero = (n: Expr, depth: number): ((x: Iv) => boolean) => {
+    if (n.k === 'mul') {
+      const [a, b] = [nonzero(n.a, depth), nonzero(n.b, depth)];
+      return (x) => a(x) && b(x);
+    }
+    if (n.k === 'neg' || (n.k === 'fn' && (n.f === 'abs' || n.f === 'sinh' || n.f === 'atan' || n.f === 'cbrt')) || (n.k === 'pow' && !dependsOn(n.b, v))) return nonzero(n.a, depth);
+    const f = build(n, 9);
+    const apart = (x: Iv) => {
+      const p = f(x);
+      return !!p && (p.lo > 0 || p.hi < 0);
+    };
+    if (zero === undefined || depth >= 3 || !dependsOn(n, v)) return apart;
+    const at = f(iv(zero));
+    if (!at || at.lo !== 0 || at.hi !== 0) return apart;
+    // it vanishes at the point: by Rolle nowhere else, as long as its slope does not
+    const d = diff(n, v);
+    const [slope, steep] = [build(d, 9), nonzero(d, depth + 1)];
+    return (x) => apart(x) || (x.lo <= zero && x.hi >= zero && !!f(x)?.cont && !!slope(x)?.def && steep(x));
+  };
   const build = (n: Expr, depth: number): Eval => {
     switch (n.k) {
       case 'num': {
-        const c = iv(n.v);
+        const c = numberIv(n.v);
         return () => c;
       }
       case 'const': {
@@ -263,6 +337,10 @@ export function compileInterval(e: Expr, options: CompileOptions = {}): Interval
         return () => c;
       }
       case 'var':
+        if (n.n.startsWith(NAME)) {
+          const c = numberIv(Number(n.n.slice(1)));
+          return () => c;
+        }
         if (n.n !== v) throw new Error(`Unknown name “${n.n}”`);
         return (x) => x;
       case 'neg': {
@@ -289,33 +367,29 @@ export function compileInterval(e: Expr, options: CompileOptions = {}): Interval
         }
         const a = build(n.a, depth);
         if (!dependsOn(n.b, v)) {
-          const b = evaluate(n.b, {});
+          const b = build(n.b, depth)(iv(0));
           return (x) => {
             const p = a(x);
-            return p && constPow(p, b);
+            return p && b && constPow(p, b);
           };
         }
         const b = build(n.b, depth);
         return (x) => {
           const [p, q] = [a(x), b(x)];
           if (!p || !q) return null;
-          if (whole && p.hi < 0) {
-            const size = expIv(mulIv(q, lnIv(negIv(p))!));
-            if (x.lo === x.hi && Number.isInteger(q.lo) && q.lo === q.hi) return q.lo % 2 === 0 ? size : negIv(size);
-            return { lo: -size.hi, hi: size.hi, cont: false };
-          }
-          const l = lnIv(p);
-          const r = l && expIv(mulIv(q, l));
-          return p.lo <= 0 && q.hi > 0 ? hull(r, iv(0, 0, false)) : r;
+          if (whole && x.lo === x.hi && q.lo === q.hi && Number.isSafeInteger(q.lo)) return intPow(p, q.lo);
+          return anyPow(p, q);
         };
       }
       default: {
         const a = build(n.a, depth);
         const b = build(n.b, depth);
         if (n.k === 'div') {
+          const apart = depth < 9 && zero !== undefined ? nonzero(n.b, 0) : null;
           const quotient: Eval = (x) => {
             const [p, q] = [a(x), b(x)];
-            return p && q && divIv(p, q);
+            const r = p && q && divIv(p, q);
+            return r && !r.def && p.def && q.def && apart?.(x) ? { ...r, def: true } : r;
           };
           if (zero === undefined || depth >= 4 || !dependsOn(n.a, v) || !dependsOn(n.b, v)) return quotient;
           const isNil = (f: Eval) => {
@@ -333,7 +407,7 @@ export function compileInterval(e: Expr, options: CompileOptions = {}): Interval
             if (!a(x)?.cont || !b(x)?.cont || !top(x)?.cont || !bottom(x)?.cont) return q;
             const r = ratio(x);
             if (!r) return q;
-            return { lo: Math.max(r.lo, q?.lo ?? -Infinity), hi: Math.min(r.hi, q?.hi ?? Infinity), cont: false };
+            return { lo: Math.max(r.lo, q?.lo ?? -Infinity), hi: Math.min(r.hi, q?.hi ?? Infinity), cont: false, def: !!q?.def };
           };
         }
         const op = n.k === 'add' ? addIv : n.k === 'sub' ? subIv : mulIv;
@@ -366,7 +440,7 @@ export function compileInterval(e: Expr, options: CompileOptions = {}): Interval
       const c = f(iv(m));
       if (!c) return direct;
       const t = addIv(c, mulIv(s, subIv(X, iv(m))));
-      return { lo: Math.max(direct.lo, t.lo), hi: Math.min(direct.hi, t.hi), cont: true };
+      return { lo: Math.max(direct.lo, t.lo), hi: Math.min(direct.hi, t.hi), cont: true, def: true };
     },
   };
 }
@@ -381,6 +455,8 @@ export interface Bounds {
   minAt: number;
   maxAt: number;
   cont: boolean;
+  /** The formula certainly has a value everywhere on [lo, hi]. */
+  def: boolean;
 }
 
 /**
@@ -389,10 +465,10 @@ export interface Bounds {
  * and the bounds are honest either way.
  */
 export function rangeOf(f: IntervalFn, lo: number, hi: number, tolerance = 1e-6, budget = 400): Bounds | null {
-  const out: Bounds = { minLo: Infinity, minHi: Infinity, maxLo: -Infinity, maxHi: -Infinity, minAt: NaN, maxAt: NaN, cont: true };
+  const out: Bounds = { minLo: Infinity, minHi: Infinity, maxLo: -Infinity, maxHi: -Infinity, minAt: NaN, maxAt: NaN, cont: true, def: true };
   const probe = (x: number) => {
     const p = f.at(x);
-    if (!p || Number.isNaN(p.lo + p.hi)) return;
+    if (!p?.def || Number.isNaN(p.lo + p.hi)) return;
     if (p.hi < out.minHi) [out.minHi, out.minAt] = [p.hi, x];
     if (p.lo > out.maxLo) [out.maxLo, out.maxAt] = [p.lo, x];
   };
@@ -400,7 +476,7 @@ export function rangeOf(f: IntervalFn, lo: number, hi: number, tolerance = 1e-6,
   const push = (a: number, b: number) => {
     const e = f.on(a, b);
     if (!e) {
-      out.cont = false;
+      out.cont = out.def = false;
       return;
     }
     probe((a + b) / 2);
@@ -430,6 +506,7 @@ export function rangeOf(f: IntervalFn, lo: number, hi: number, tolerance = 1e-6,
     out.minLo = Math.min(out.minLo, c.e.lo);
     out.maxHi = Math.max(out.maxHi, c.e.hi);
     out.cont = out.cont && c.e.cont;
+    out.def = out.def && c.e.def;
   }
   return out;
 }

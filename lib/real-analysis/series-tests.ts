@@ -4,8 +4,7 @@
  * "converges" and "diverges" are theorems here and not guesses from a few thousand terms.
  */
 import { compile1, dependsOn, diff, div, evaluate, fn, mul, num, pow, simplify, sub, type Expr } from '@/lib/calculus/expr';
-import { atInfinity } from './duel';
-import { compileInterval, iv, type Iv } from './interval';
+import { tailOf } from './tail';
 
 export type SeriesVerdict = 'converges' | 'absolutely' | 'diverges' | 'silent';
 export interface TestResult {
@@ -18,25 +17,16 @@ export interface TestResult {
 const n: Expr = { k: 'var', n: 'n' };
 const TAILS = [10, 100, 1000, 1e5, 1e7];
 
-type Tail = (N: number) => Iv | null;
-/** Bounds valid for every whole n ≥ N, or null if the formula is undefined there. */
-function tail(e: Expr): Tail | null {
-  try {
-    const f = compileInterval(simplify(atInfinity(simplify(e))), { v: 't', zero: 0, whole: true });
-    return (N) => {
-      // split a little: one interval for the whole tail is often too crude
-      let out: Iv | null = null;
-      const cuts = 32;
-      for (let k = 0; k < cuts; k++) {
-        const p = f.on(k / (cuts * N), (k + 1) / (cuts * N));
-        if (p) out = out ? iv(Math.min(out.lo, p.lo), Math.max(out.hi, p.hi)) : p;
-      }
-      return out && Number.isNaN(out.lo + out.hi) ? null : out;
-    };
-  } catch {
-    return null;
-  }
+interface Range {
+  lo: number;
+  hi: number;
 }
+type Tail = (N: number) => Range | null;
+/** Bounds valid for every whole n ≥ N, or null if some term might have no value there. */
+const tail = (e: Expr): Tail => {
+  const t = tailOf(e);
+  return (N) => t.bounds(N);
+};
 const show = (v: number) => String(Number(v.toPrecision(3)));
 const up = (v: number) => show(v * 1.01);
 
@@ -107,7 +97,7 @@ function growth(e: Expr): Growth {
   const guess = Math.round((6 * Math.log(Math.abs(f(40000) / f(400)))) / Math.log(100)) / 6;
   if (Number.isFinite(guess) && guess !== 0 && Math.abs(guess) <= 60) {
     const rest = mul(e, pow(n, num(-guess)));
-    const b = sizeOf(tail(rest)?.(1000) ?? null);
+    const b = sizeOf(tail(rest)(1000));
     if (b && b.lo > 0 && Number.isFinite(b.hi)) return { ...flat([rest]), alpha: guess };
   }
   return flat([e]);
@@ -115,15 +105,23 @@ function growth(e: Expr): Growth {
 const raise = (g: Growth, c: number): Growth => ({ beta: g.beta ** c, alpha: g.alpha * c, logs: g.logs * c, rest: g.rest.map((r) => pow(fn('abs', r), num(c))) });
 function geometric(base: number, exponent: Expr): Growth | null {
   const step = simplify(diff(exponent, 'n'));
-  if (dependsOn(step, 'n') || !(base > 0)) return null;
+  // the slope of sign(n − 20) is 0 on both sides of its jump
+  if (dependsOn(step, 'n') || !(base > 0) || jumps(exponent)) return null;
   const k = evaluate(step, {});
   return { ...flat([num(base ** evaluate(exponent, { n: 0 }))]), beta: base ** k };
 }
-const sizeOf = (v: Iv | null): { lo: number; hi: number } | null => v && { lo: v.lo > 0 ? v.lo : v.hi < 0 ? -v.hi : 0, hi: Math.max(Math.abs(v.lo), Math.abs(v.hi)) };
+const jumps = (e: Expr): boolean => (e.k === 'fn' ? e.f === 'sign' || jumps(e.a) : e.k === 'neg' ? jumps(e.a) : 'b' in e ? jumps(e.a) || jumps(e.b) : false);
+/** A typed number so close to a whole one that a double cannot tell on which side of a borderline it puts the series. */
+const hairline = (e: Expr): boolean =>
+  e.k === 'num' ? !Number.isInteger(e.v) && Math.abs(e.v - Math.round(e.v)) < 1e-12 : e.k === 'fn' || e.k === 'neg' ? hairline(e.a) : 'b' in e ? hairline(e.a) || hairline(e.b) : false;
+const sizeOf = (v: Range | null): { lo: number; hi: number } | null => v && { lo: v.lo > 0 ? v.lo : v.hi < 0 ? -v.hi : 0, hi: Math.max(Math.abs(v.lo), Math.abs(v.hi)) };
 
 export function testSeries(a: Expr): TestResult[] {
   const out: TestResult[] = [];
   const push = (id: TestResult['id'], name: string, verdict: SeriesVerdict, says: string) => out.push({ id, name, verdict, says });
+  const whole = tailOf(a);
+  /** Every term from here on certainly has a value. */
+  const solid = hairline(a) ? undefined : TAILS.find((N) => whole.defined(N));
   const plain = withoutSign(a);
   const g = growth(plain ?? a);
   const tails = g.rest.map(tail);
@@ -131,7 +129,7 @@ export function testSeries(a: Expr): TestResult[] {
   const rest = (N: number) => {
     const out = { lo: 1, hi: 1, signed: true };
     for (const t of tails) {
-      const v = t?.(N) ?? null;
+      const v = t(N);
       const s = sizeOf(v);
       if (!v || !s) return { lo: 0, hi: Infinity, signed: false };
       out.lo *= s.lo;
@@ -142,53 +140,56 @@ export function testSeries(a: Expr): TestResult[] {
   };
   const from = (ok: (r: ReturnType<typeof rest>, N: number) => boolean) => {
     for (const N of TAILS) {
+      if (solid === undefined || N < solid) continue;
       const r = rest(N);
       if (ok(r, N)) return { N, ...r };
     }
     return null;
   };
-  const near = (x: number, y: number) => Math.abs(x - y) < 1e-9;
+  /** Equal up to the rounding of a few operations; `above` leaves a gap, and in the gap nothing is claimed. */
+  const near = (x: number, y: number) => Math.abs(x - y) < 2e-15;
+  const above = (x: number, y: number) => x > y + 1e-13;
   const steady = near(g.beta, 1);
   const low = from((r) => r.lo > 0);
   const high = from((r) => Number.isFinite(r.hi));
 
-  const grows = g.beta > 1 + 1e-9 || (steady && (g.alpha > 1e-9 || (near(g.alpha, 0) && g.logs > -1e-9)));
+  const grows = above(g.beta, 1) || (steady && (above(g.alpha, 0) || (near(g.alpha, 0) && (above(g.logs, 0) || near(g.logs, 0)))));
   push('terms', 'Size of the terms', low && grows ? 'diverges' : 'silent',
     low && grows ? `No. From some place on every term is at least ${show(steady && near(g.alpha, 0) && near(g.logs, 0) ? low.lo * 0.99 : 1)} in size, so the sum cannot settle.` : high && !grows ? 'Yes, they do. That alone decides nothing.' : 'This could not be shown, so it decides nothing.');
 
   // |a(n+1)/a(n)| ≤ β · (1 + 1/N)^α · (ln(N+1)/ln N)^λ · max R / min R, for every n ≥ N
   const swing = (N: number) => (1 + 1 / N) ** Math.abs(g.alpha) * (Math.log(N + 1) / Math.log(N)) ** Math.abs(g.logs);
-  const falls = steady ? null : from((r, N) => r.lo > 0 && g.beta * swing(N) * (r.hi / r.lo) < 1);
-  const rises = steady || falls ? null : from((r, N) => r.lo > 0 && (g.beta / swing(N)) * (r.lo / r.hi) > 1);
+  const falls = steady ? null : from((r, N) => r.lo > 0 && g.beta * swing(N) * (r.hi / r.lo) < 1 - 1e-9);
+  const rises = steady || falls ? null : from((r, N) => r.lo > 0 && (g.beta / swing(N)) * (r.lo / r.hi) > 1 + 1e-9);
   push('ratio', 'Ratio test', falls ? 'absolutely' : rises ? 'diverges' : 'silent',
     falls ? `From n = ${falls.N} on each term is less than ${Math.min(0.9999, Math.ceil(g.beta * swing(falls.N) * (falls.hi / falls.lo) * 1000) / 1000)} times the one before. A geometric series wins.`
-      : rises ? `From n = ${rises.N} on each term is larger than the one before.` : steady ? 'The ratio tends to 1, or has no limit, and then this test says nothing.' : 'The ratio jumps about too much to be kept away from 1.');
+      : rises ? `From n = ${rises.N} on each term is larger than the one before.` : steady ? 'The ratio tends to 1, or has no limit, and then this test says nothing.' : 'The ratio could not be shown to stay clear of 1.');
 
   // the nth root: β · n^(α/n) · …, and n^(1/n) falls towards 1 from n = 3 on
   const rootTop = (r: { hi: number }, N: number) => g.beta * N ** (Math.max(0, g.alpha) / N) * Math.max(1, Math.log(N)) ** (Math.max(0, g.logs) / N) * Math.max(1, r.hi) ** (1 / N);
-  const inside = steady ? null : from((r, N) => rootTop(r, N) < 1);
-  const beyond = !steady && g.beta > 1 && low;
+  const inside = steady ? null : from((r, N) => rootTop(r, N) < 1 - 1e-9);
+  const beyond = above(g.beta, 1) && low;
   push('root', 'Root test', inside ? 'absolutely' : beyond ? 'diverges' : 'silent',
     inside ? `From n = ${inside.N} on the nth root is below ${Math.min(0.9999, Math.ceil(rootTop(inside, inside.N) * 1000) / 1000)}.` : beyond ? `The nth root tends to ${show(g.beta)}, above 1.` : 'The nth root tends to 1, or could not be kept away from it.');
 
   let power: [SeriesVerdict, string] = ['silent', 'No power of n settles it.'];
-  if (g.beta < 1 - 1e-9 && high) power = ['silent', 'The terms fall faster than every power. The ratio test is the one to use.'];
-  else if (steady && high && g.alpha < -1 - 1e-9) {
-    const plainPower = g.logs < 1e-9;
+  if (above(1, g.beta) && high) power = ['silent', 'The terms fall faster than every power. The ratio test is the one to use.'];
+  else if (steady && high && above(-1, g.alpha)) {
+    const plainPower = g.logs <= 0;
     const p = plainPower ? -g.alpha : (1 - g.alpha) / 2;
     // (ln n)^λ / n^d is largest at n = e^(λ/d)
     const d = -g.alpha - p;
     const cap = high.hi * (plainPower ? 1 : (g.logs / (Math.E * d)) ** g.logs);
     power = ['absolutely', `From n = ${high.N} on the terms stay below ${up(Math.max(cap, 1e-9))}/n^${show(p)}, and ${show(p)} is more than 1.`];
-  } else if (steady && low && low.signed && !plain && (g.alpha > -1 + 1e-9 || (near(g.alpha, -1) && g.logs > -1e-9))) {
+  } else if (steady && low && low.signed && !plain && (above(g.alpha, -1) || (near(g.alpha, -1) && (near(g.logs, 0) || above(g.logs, 0))))) {
     power = ['diverges', near(g.alpha, -1) && near(g.logs, 0) ? `From n = ${low.N} on the terms stay above ${show(low.lo * 0.99)}/n, and the harmonic series diverges.` : 'In the end the terms are larger than 1/n, and the harmonic series diverges.'];
   }
   push('power', 'Compare with 1/n^p', ...power);
 
   if (g.logs !== 0) {
     let log: [SeriesVerdict, string] = ['silent', 'The powers of n decide this one.'];
-    if (steady && near(g.alpha, -1) && high && g.logs < -1 - 1e-9) log = ['absolutely', `Runs of doubling length add up to at most a multiple of 1/k^${show(-g.logs)}, and ${show(-g.logs)} is more than 1.`];
-    else if (steady && near(g.alpha, -1) && low?.signed && !plain && g.logs > -1 - 1e-9) log = ['diverges', 'Runs of doubling length add up to at least a multiple of 1/k, and those add up to infinity.'];
+    if (steady && near(g.alpha, -1) && high && above(-1, g.logs)) log = ['absolutely', `Runs of doubling length add up to at most a multiple of 1/k^${show(-g.logs)}, and ${show(-g.logs)} is more than 1.`];
+    else if (steady && near(g.alpha, -1) && low?.signed && !plain && (above(g.logs, -1) || near(g.logs, -1))) log = ['diverges', 'Runs of doubling length add up to at least a multiple of 1/k, and those add up to infinity.'];
     push('log', 'Condensation', ...log);
   }
 
@@ -197,13 +198,15 @@ export function testSeries(a: Expr): TestResult[] {
     try {
       // compare n²·f′, which does not fade away, with 0
       const slope = diff(simplify(plain), 'n');
-      const start = [mul(slope, pow(n, num(2))), slope].map(tail).flatMap((t) => TAILS.filter((N) => (t?.(N)?.hi ?? 1) <= 0));
-      const sign = [plain].map(tail).flatMap((t) => TAILS.filter((N) => (t?.(N)?.lo ?? -1) >= 0));
+      const smooth = tailOf(plain);
+      const place = (ok: (N: number) => boolean) => TAILS.filter((N) => solid !== undefined && N >= solid && ok(N));
+      const start = [mul(slope, pow(n, num(2))), slope].map(tail).flatMap((t) => place((N) => smooth.defined(N, true) && (t(N)?.hi ?? 1) <= 0));
+      const sign = place((N) => (smooth.bounds(N)?.lo ?? -1) >= 0);
       if (start.length && sign.length) shrinks = Math.max(Math.min(...start), Math.min(...sign));
     } catch {
       shrinks = null;
     }
-    const fades = high && (g.beta < 1 - 1e-9 || (steady && (g.alpha < -1e-9 || (near(g.alpha, 0) && g.logs < -1e-9))));
+    const fades = high && (above(1, g.beta) || (steady && (above(0, g.alpha) || (near(g.alpha, 0) && above(0, g.logs)))));
     const done = shrinks !== null && fades;
     push('alternating', 'Alternating test', done ? 'converges' : 'silent', done ? `The signs alternate, and from n = ${shrinks} on the sizes only shrink, towards 0.` : 'The signs alternate, but steady shrinking to 0 could not be shown.');
   } else push('alternating', 'Alternating test', 'silent', 'Only for signs that alternate, with a factor such as (−1)^n in front.');

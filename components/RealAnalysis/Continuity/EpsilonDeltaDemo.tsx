@@ -4,8 +4,8 @@ import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { bestDelta, challenge } from '@/lib/real-analysis/duel';
 import { formula, tryFormula } from '@/lib/real-analysis/formula';
-import { iv } from '@/lib/real-analysis/interval';
-import { INK, Key, Legend, MARGIN, Stage, Stat, TypeBox, DemoCallout, axes, box, caption, clamp, cross, disc, graphOf, line, makeFrame, plain, ring, sci, ticks, trace } from '../shared/kit';
+import { about, compileInterval } from '@/lib/real-analysis/interval';
+import { INK, Key, Legend, MARGIN, Stage, Stat, TypeBox, DemoCallout, axes, box, caption, clamp, cross, disc, graphOf, line, makeFrame, plain, ring, sci, sciDown, ticks, trace } from '../shared/kit';
 
 const PRESETS: Record<string, { a: number; eps: number; L?: number }> = {
   'x^2': { a: 1, eps: 0.5 },
@@ -28,14 +28,18 @@ export function EpsilonDeltaDemo() {
   const [side, setSide] = useState<'delta' | 'epsilon'>('delta');
   const [won, setWon] = useState(0);
   const f = useMemo(() => formula(source), [source]);
-  const own = useMemo(() => f.enclose.at(a), [f, a]);
-  const defined = !!own && Number.isFinite(own.lo + own.hi);
-  const limit = useMemo(() => (defined ? own! : iv(claim)), [defined, own, claim]);
+  // a itself is left out of the game, so 0/0 there is no obstacle
+  const enclose = useMemo(() => compileInterval(f.expr, { zero: a }), [f, a]);
+  const own = useMemo(() => enclose.at(a), [enclose, a]);
+  // sign(x − 0.3) at 0.3 is known only to lie between −1 and 1, and then the reader has to name L
+  const defined = !!own?.def && own.hi - own.lo < 1e-9 * Math.max(1, Math.abs(own.lo));
+  const limit = useMemo(() => (defined ? own! : about(claim)), [defined, own, claim]);
   const L = (limit.lo + limit.hi) / 2;
-  const best = useMemo(() => bestDelta({ f: f.enclose, a, limit }, eps, WIDEST), [f, a, limit, eps]);
+  const best = useMemo(() => bestDelta({ f: enclose, a, limit }, eps, WIDEST), [enclose, a, limit, eps]);
   const machine = side === 'epsilon';
+  const beaten = machine && !best.works;
   const delta = machine ? best.works * 0.98 || Math.min(d, 0.05) : d;
-  const verdict = useMemo(() => challenge({ f: f.enclose, a, limit }, eps, delta), [f, a, limit, eps, delta]);
+  const verdict = useMemo(() => challenge({ f: enclose, a, limit }, eps, delta), [enclose, a, limit, eps, delta]);
   // the picture closes in as ε shrinks, without giving the answer away exactly
   const scale = 2 ** Math.round(Math.log2((best.works || eps) * 3));
   const half = clamp(Math.max(scale, delta * 1.15), 1e-7, 3);
@@ -59,11 +63,11 @@ export function EpsilonDeltaDemo() {
     <DemoFrame>
       <Stage
         height={(w) => clamp(w * 0.6, 320, 460)}
-        label={`Graph of ${source} near ${plain(a)}, with ε = ${sci(eps)} and δ = ${sci(delta)}`}
+        label={`Graph of ${source} near ${plain(a)}, with ε = ${sci(eps)} and δ = ${sciDown(delta)}`}
         frame={(w, h) => makeFrame(w, h, [a - half, a + half], [L - tall, L + tall], { ...MARGIN, left: 58, top: 26 })}
         deps={[f, a, L, eps, delta, verdict, half]}
         handles={[
-          ...(machine ? [] : [{ id: 'd', label: 'δ, your answer', axis: 'x' as const, x: a + delta, y: L - tall, colour, step: delta / 50, text: `δ = ${sci(delta)}`, set: (x: number) => setD(clamp(Math.abs(x - a), 1e-7, WIDEST)) }]),
+          ...(machine ? [] : [{ id: 'd', label: 'δ, your answer', axis: 'x' as const, x: a + delta, y: L - tall, colour, step: delta / 50, text: `δ = ${sciDown(delta)}`, set: (x: number) => setD(clamp(Math.abs(x - a), 1e-7, WIDEST)) }]),
           { id: 'e', label: 'ε, half the height of the band', axis: 'y', x: a + half, y: L + eps, colour: INK.epsilon, step: eps / 50, text: `ε = ${sci(eps)}`, set: (_, y) => setEps(clamp(Math.abs(y - L), 1e-6, 1.5)) },
           ...(defined ? [] : [{ id: 'L', label: 'L, the value you claim at a', axis: 'y' as const, x: a - half, y: L, colour: INK.point, step: 0.01, set: (_: number, y: number) => setClaim(clamp(Number(y.toPrecision(4)), -50, 50)) }]),
         ]}
@@ -103,12 +107,14 @@ export function EpsilonDeltaDemo() {
         </div>
         <div className="grid grid-cols-3 gap-3">
           <Stat value={sci(eps)} label="ε" tone="purple" />
-          <Stat value={sci(delta)} label={machine ? 'δ, the machine’s answer' : 'δ, your answer'} tone="blue" />
+          <Stat value={beaten ? 'none found' : sciDown(delta)} label={machine ? 'δ, the machine’s answer' : 'δ, your answer'} tone="blue" />
           <Stat value={won} label="rounds won by δ" />
         </div>
         <DemoCallout>
           {verdict.status === 'holds'
-            ? `δ wins this round. Every x closer than δ to ${plain(a)}, not only those on the screen, gives a value within ε of ${plain(Number(L.toPrecision(6)))}.${best.fails < Infinity && !machine ? ` The largest δ that works is about ${sci(best.works)}.` : ''}`
+            ? `δ wins this round. Every x closer than δ to ${plain(a)}, not only those on the screen, gives a value within ε of ${plain(Number(L.toPrecision(6)))}${verdict.everywhere ? '' : ', wherever the formula has a value'}. Certain bounds for all of them prove it.${best.fails < best.works * 1.001 && !machine ? ` The largest δ that works is about ${sciDown(best.works)}.` : ''}`
+            : verdict.status === 'empty'
+              ? `No x close to ${plain(a)} was found where the formula has a value. With nothing near a, there is nothing to play for. Move a.`
             : verdict.status === 'fails'
               ? best.works
                 ? `At x = ${plain(Number(verdict.x.toPrecision(6)))} the value is ${plain(Number(verdict.y.toPrecision(4)))}, outside the band. ${machine ? '' : 'Drag δ in.'}`

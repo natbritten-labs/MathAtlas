@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { DemoControls, DemoFrame, LabeledSlider } from '@/components/shared/DemoControls';
 import { bestCommonDelta, challengePairs, type Stretch } from '@/lib/real-analysis/duel';
 import { formula, tryFormula } from '@/lib/real-analysis/formula';
-import { INK, Key, Legend, Stage, Stat, TypeBox, DemoCallout, axes, box, caption, clamp, cross, graphOf, line, makeFrame, plain, sci, spanOf, ticks, trace, type Frame } from '../shared/kit';
+import { INK, Key, Legend, Stage, Stat, TypeBox, DemoCallout, axes, box, caption, clamp, cross, graphOf, line, makeFrame, plain, sci, sciDown, spanOf, ticks, trace, type Frame } from '../shared/kit';
 
 const PRESETS: { source: string; on: Stretch; eps: number; at: number }[] = [
   { source: '1/x', on: { lo: 0, hi: 1, openLo: true }, eps: 1, at: 0.22 },
@@ -126,11 +126,13 @@ export function UniformContinuityDemo() {
         <LabeledSlider label="ε, the height of the box" displayValue={plain(eps)} value={eps} min={0.05} max={3} step={0.05} onValueChange={setEps} tone="violet" />
         <div className="grid grid-cols-2 gap-3">
           <Stat value={`${on.openLo ? '0 < x' : `${plain(on.lo)} ≤ x`} ≤ ${plain(on.hi)}`} label="where the function lives" />
-          <Stat value={best.works ? sci(best.works) : 'none found'} label="largest δ proved to serve every place" tone="blue" alarming={!best.works} />
+          <Stat value={best.works ? sciDown(best.works) : 'none found'} label="largest δ proved to serve every place" tone="blue" alarming={!best.works} />
         </div>
         <DemoCallout>
           {verdict.status === 'holds'
-            ? 'This one δ serves the whole interval: wherever you put the box, the curve leaves it through the sides and never through the top or bottom. That is uniform continuity, for this ε.'
+            ? `This one δ serves the whole interval${verdict.everywhere ? '' : ', at least where the formula has a value'}: wherever you put the box, the curve leaves it through the sides and never through the top or bottom. That is what uniform continuity asks, for this ε.`
+            : verdict.status === 'empty'
+              ? 'The formula has no value anywhere on this interval, so there is nothing to compare.'
             : verdict.status === 'fails'
               ? best.works
                 ? 'Two points closer than δ, marked with crosses, have values at least ε apart. A smaller δ will do for the whole interval.'
