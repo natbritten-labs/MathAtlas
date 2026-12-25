@@ -6,6 +6,16 @@ import { plainText } from './share/plain-text';
 // Each group links both ways, including connections that use different vocabulary.
 const groups: readonly (readonly `/${ModuleId}/${string}`[])[] = [
   ['/quantum-mechanics/spin', '/quantum/bloch-sphere'],
+  ['/relativity/speed-of-light', '/waves-and-optics/interference'],
+  ['/relativity/lorentz', '/hyperbolic-geometry/hyperboloid-and-klein'],
+  ['/relativity/spacetime-diagrams', '/black-holes/inside-the-horizon'],
+  ['/relativity/energy-and-momentum', '/particle-physics/collider-physics'],
+  ['/relativity/rotating-frames-and-acceleration', '/classical-mechanics/moving-frames'],
+  ['/relativity/curved-spacetime', '/differential-geometry/parallel-transport'],
+  ['/relativity/geodesics', '/black-holes/orbits'],
+  ['/relativity/gravity-bends-light', '/black-holes/bending-light'],
+  ['/relativity/tests-of-relativity', '/black-holes/time-near-a-black-hole'],
+  ['/relativity/gravitational-waves', '/black-holes/colliding-black-holes'],
   ['/quantum-mechanics/position-and-momentum', '/fourier/uncertainty-principle'],
   ['/quantum-mechanics/identical-particles', '/thermodynamics/quantum-gases'],
   ['/quantum-mechanics/the-classical-world', '/classical-mechanics/where-it-ends'],

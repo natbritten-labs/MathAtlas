@@ -70,6 +70,27 @@ const nextConfig = {
       { source: '/embed/game-theory--nash-equilibrium--payoff-matrix-builder', destination: '/embed/game-theory--payoff-matrices--payoff-matrix-builder', permanent: true },
       // Machine Learning's Bayesian inference lesson was folded into its generalisation lesson.
       { source: '/machine-learning/bayesian-inference', destination: '/machine-learning/overfitting-and-generalisation', permanent: true },
+      // Relativity's black hole lesson is now the Black Holes module; its other demos moved between lessons.
+      { source: '/relativity/black-holes', destination: '/black-holes', permanent: true },
+      { source: '/embed/relativity--speed-of-light--spacetime-interval-calc', destination: '/embed/relativity--spacetime-diagrams--light-cone-explorer', permanent: true },
+      { source: '/embed/relativity--speed-of-light--muon-decay-demo', destination: '/embed/relativity--tests-of-relativity--muon-decay-demo', permanent: true },
+      { source: '/embed/relativity--lorentz--lorentz-factor-explorer', destination: '/embed/relativity--speed-of-light--light-clock-demo', permanent: true },
+      { source: '/embed/relativity--spacetime-diagrams--twin-paradox-simulator', destination: '/embed/relativity--time-and-the-twins--twin-paradox-simulator', permanent: true },
+      { source: '/embed/relativity--equivalence-principle--gravitational-redshift', destination: '/embed/relativity--equivalence-principle--pound-rebka-experiment', permanent: true },
+      { source: '/embed/relativity--curved-spacetime--spacetime-curvature-mesh', destination: '/embed/relativity--curved-spacetime--time-curvature-demo', permanent: true },
+      { source: '/embed/relativity--curved-spacetime--riemann-curvature-demo', destination: '/embed/relativity--curved-spacetime--parallel-transport-curved', permanent: true },
+      { source: '/embed/relativity--curved-spacetime--embedding-diagram', destination: '/embed/relativity--einstein-equations--grav-time-dilation-map', permanent: true },
+      { source: '/embed/relativity--geodesics--effective-potential-diagram', destination: '/embed/relativity--geodesics--schwarzschild-orbit-sim', permanent: true },
+      { source: '/embed/relativity--geodesics--geodesic-types', destination: '/embed/relativity--geodesics--geodesic-equation-stepper', permanent: true },
+      { source: '/embed/relativity--einstein-equations--gps-relativity-correction', destination: '/embed/relativity--tests-of-relativity--gps-demo', permanent: true },
+      { source: '/embed/relativity--einstein-equations--shapiro-time-delay', destination: '/embed/relativity--tests-of-relativity--shapiro-time-delay', permanent: true },
+      { source: '/embed/relativity--cosmology--cosmic-redshift', destination: '/embed/relativity--cosmology--observable-universe', permanent: true },
+      { source: '/embed/relativity--cosmology--universe-geometry', destination: '/embed/relativity--cosmology--friedmann-explorer', permanent: true },
+      { source: '/embed/relativity--black-holes--gravitational-lensing-shader', destination: '/embed/black-holes--the-view-up-close--view-demo', permanent: true },
+      { source: '/embed/relativity--black-holes--event-horizon-visualizer', destination: '/embed/black-holes--what-is-a-black-hole--horizon-size-demo', permanent: true },
+      { source: '/embed/relativity--black-holes--penrose-diagram-bh', destination: '/embed/black-holes--inside-the-horizon--kruskal-demo', permanent: true },
+      { source: '/embed/relativity--black-holes--kerr-ergosphere', destination: '/embed/black-holes--spinning-black-holes--spin-radii-demo', permanent: true },
+      { source: '/embed/relativity--black-holes--hawking-radiation-demo', destination: '/embed/black-holes--hawking-radiation--temperature-demo', permanent: true },
     ];
   },
 };

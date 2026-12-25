@@ -272,7 +272,7 @@ export function PerihelionPanel() {
             Geodesics
           </Link>{' '}
           and{' '}
-          <Link href="/relativity/black-holes" className={LINK}>
+          <Link href="/black-holes" className={LINK}>
             Black Holes
           </Link>
           .

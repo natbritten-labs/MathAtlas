@@ -462,6 +462,8 @@ export const ATLAS_EDGES: readonly AtlasEdge[] = [
   { source: 'relativity', target: 'differential-geometry' },
   { source: 'relativity', target: 'lie-groups' },
   { source: 'relativity', target: 'electromagnetism' },
+  { source: 'relativity', target: 'classical-mechanics' },
+  { source: 'relativity', target: 'hyperbolic-geometry' },
   { source: 'representation-theory', target: 'group-theory' },
   { source: 'representation-theory', target: 'linear-algebra' },
   { source: 'representation-theory', target: 'lie-groups' },
