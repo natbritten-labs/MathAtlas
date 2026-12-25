@@ -77,16 +77,19 @@ void main() {
 export const TANK_DRAW = `${HEAD}
 uniform sampler2D u_glow;
 uniform float u_gain;
+uniform float u_edge;
 uniform int u_mode;
 in vec2 v_uv;
 out vec4 o;
 vec2 cell(ivec2 p) { p = clamp(p, ivec2(0), u_size - 1); vec4 f = texelFetch(u_f, p, 0); return vec2(f.r + f.g, texelFetch(u_glow, p, 0).r); }
 void main() {
-  vec2 q = v_uv * vec2(u_size) - 0.5;
+  // Only the open part of the tank: the absorbing edge is left out of the picture.
+  vec2 at = u_edge + v_uv * (vec2(u_size) - 2.0 * u_edge);
+  vec2 q = at - 0.5;
   ivec2 a = ivec2(floor(q));
   vec2 t = q - vec2(a);
   vec2 w = mix(mix(cell(a), cell(a + ivec2(1, 0)), t.x), mix(cell(a + ivec2(0, 1)), cell(a + ivec2(1, 1)), t.x), t.y);
-  vec4 m = texelFetch(u_matter, clamp(ivec2(v_uv * vec2(u_size)), ivec2(0), u_size - 1), 0);
+  vec4 m = texelFetch(u_matter, clamp(ivec2(at), ivec2(0), u_size - 1), 0);
   vec3 ground = vec3(0.039, 0.039, 0.102);
   if (m.r < 0.95) ground = vec3(0.07, 0.17, 0.24);
   if (m.b > 0.01) ground = vec3(0.13, 0.10, 0.09);

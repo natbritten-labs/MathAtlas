@@ -16,7 +16,7 @@ const LINES = 36;
 const LAMPS = ['#f472b6', '#38bdf8'];
 const SHAPES: { name: string; corners: Vec[]; parts: [number, number, number] }[] = [
   { name: 'Square', corners: [[0.09, 0.14], [0.91, 0.14], [0.91, 0.86], [0.09, 0.86]], parts: [0.875, 0.375, 0.12] },
-  { name: 'Narrow neck', corners: [[0.07, 0.1], [0.35, 0.12], [0.5, 0.43], [0.65, 0.12], [0.93, 0.1], [0.93, 0.9], [0.65, 0.88], [0.5, 0.57], [0.35, 0.88], [0.07, 0.9]], parts: [0.93, 0.36, 0.52] },
+  { name: 'Narrow neck', corners: [[0.07, 0.1], [0.35, 0.12], [0.5, 0.43], [0.65, 0.12], [0.93, 0.1], [0.93, 0.9], [0.65, 0.88], [0.5, 0.57], [0.35, 0.88], [0.07, 0.9]], parts: [0.93, 0.39, 0.47] },
   { name: 'Round a corner', corners: [[0.08, 0.1], [0.92, 0.1], [0.92, 0.46], [0.4, 0.46], [0.4, 0.9], [0.08, 0.9]], parts: [0.62, 0.36, 0.06] },
 ];
 
@@ -69,7 +69,7 @@ export function PoyntingVectorDemo() {
       const { p, dir } = along(loop.corners, place);
       const inward: Vec = [-dir[1], dir[0]];
       const pts = stream(s, loop, W, H, [p[0] + 1.1 * cell * inward[0], p[1] + 1.1 * cell * inward[1]], inward, run.volts(place), 0.7 * cell, 700);
-      return { pts: [p, ...pts], to: partAt(loop, nearest(loop.corners, ...pts[pts.length - 1]).u) };
+      return { pts: [p, ...pts], to: partAt(loop, ...pts[pts.length - 1], 0.4) };
     });
     return { V: Float64Array.from(s.V), inside, lines };
   }, [loop, run, nx, ny, w, H]);
@@ -156,8 +156,10 @@ export function PoyntingVectorDemo() {
         ctx.shadowBlur = 0;
         const { p: m, dir } = along(loop.corners, p.at);
         const side: Vec = [dir[1], -dir[0]];
-        const tx = clamp(m[0] * u + 24 * side[0], 34, w - 34);
-        const ty = clamp(m[1] * u + 22 * side[1], 10, h - 10);
+        // Outside the wall if there is room, inside it if not.
+        const room = Math.abs(side[0]) < 0.3 || (m[0] * u + 60 * side[0] > 0 && m[0] * u + 60 * side[0] < w);
+        const tx = clamp(m[0] * u + (room ? 32 : -34) * side[0], 28, w - 28);
+        const ty = clamp(m[1] * u + (room ? 22 : -22) * side[1], 10, h - 10);
         label(ctx, i ? `${fmt(run.heat[i], 1)} W` : '12 V', tx, ty, i ? LAMPS[i - 1] : INK.text, 'center', 'bold 13px ui-sans-serif, system-ui');
         if (!i)
           for (const e of [-1, 1]) {

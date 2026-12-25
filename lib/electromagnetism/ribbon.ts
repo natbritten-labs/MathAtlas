@@ -58,12 +58,6 @@ export function contains(c: readonly Vec[], x: number, y: number): boolean {
   for (let i = 0, j = c.length - 1; i < c.length; j = i++) if (c[i][1] > y !== c[j][1] > y && x < ((c[j][0] - c[i][0]) * (y - c[i][1])) / (c[j][1] - c[i][1]) + c[i][0]) inside = !inside;
   return inside;
 }
-/** Share of a part that lies between its start and the place u. */
-const covered = (part: Part, u: number, all: number) => {
-  const half = part.long / all / 2;
-  const d = ((((u - part.at + 0.5) % 1) + 1) % 1) - 0.5;
-  return Math.min(1, Math.max(0, (d + half) / (2 * half)));
-};
 export interface Run {
   /** Amperes for each metre of height, along the direction of the corners. */
   amps: number;
@@ -143,11 +137,17 @@ export function stream(s: Sheet, loop: Loop, w: number, h: number, start: Vec, a
   }
   return pts;
 }
-/** Which part a place on the wall belongs to, or −1 for bare wall. */
-export function partAt(l: Loop, u: number): number {
+/** Which part a place belongs to, or −1 when none comes within `reach` of it. */
+export function partAt(l: Loop, x: number, y: number, reach: number): number {
   const all = perimeter(l.corners);
-  return l.parts.findIndex((p) => {
-    const c = covered(p, u, all);
-    return c > 0 && c < 1;
+  let best = -1;
+  let least = reach;
+  l.parts.forEach((p, i) => {
+    for (let k = 0; k <= 20; k++) {
+      const q = along(l.corners, p.at + ((k / 20 - 0.5) * p.long) / all).p;
+      const d = Math.hypot(q[0] - x, q[1] - y);
+      if (d < least) [best, least] = [i, d];
+    }
   });
+  return best;
 }

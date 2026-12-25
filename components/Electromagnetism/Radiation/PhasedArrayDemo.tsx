@@ -47,7 +47,7 @@ export function PhasedArrayDemo() {
   // The sheet a quarter-wave behind acts as a second row, reversed, half a wave back.
   const aerials: Aerial[] = row.map((a, i) => ({ ...a, phase: phases[i] }));
   const full: Aerial[] = [...aerials, ...aerials.map((a) => ({ x: a.x - 0.5, y: a.y, phase: a.phase + Math.PI }))];
-  const beam = analyse(full, 720);
+  const beam = analyse(full, 720, 0.7, true);
   const live = useLatest({ aerials, view });
 
   const paint = () => {

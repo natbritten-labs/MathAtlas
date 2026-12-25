@@ -9,9 +9,9 @@ import { DemoCallout, Grips, INK, Key, Legend, PlayButtons, above, clamp, disc, 
 /** Magnetic domains in a thin film, and the loop its magnetisation traces as an outside field swings. */
 
 const N = 128;
-const MOST = 0.75;
+const MOST = 0.6;
 /** Steps in one full swing of the field, and per frame. */
-const SWING = 1700;
+const SWING = 1500;
 const PER_FRAME = 2;
 const KEEP = 3700;
 type Kind = 'soft' | 'hard';
@@ -36,7 +36,7 @@ const swing = (t: number) => {
 };
 
 export function HysteresisDemo() {
-  const [kind, setKind] = useState<Kind>('hard');
+  const [kind, setKind] = useState<Kind>('soft');
   const [T, setT] = useState(0);
   const [drive, setDrive] = useState<Drive>('swing');
   const [running, setRunning] = useRunning();

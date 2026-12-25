@@ -30,16 +30,17 @@ export interface Beam {
   /** Other lobes at least `tie` as strong as the main one. */
   rivals: number;
 }
-export function analyse(a: readonly Aerial[], n = 1440, tie = 0.9): Beam {
-  const p = Array.from({ length: n }, (_, i) => pattern(a, (2 * Math.PI * i) / n));
+/** With `half`, a wall behind lets nothing out backwards (x < 0). */
+export function analyse(a: readonly Aerial[], n = 1440, tie = 0.9, half = false): Beam {
+  const p = Array.from({ length: n }, (_, i) => (half && i > n / 4 && i < (3 * n) / 4 ? 0 : pattern(a, (2 * Math.PI * i) / n)));
   let top = 0;
   p.forEach((v, i) => (top = v > p[top] + 1e-9 ? i : top));
   const mean = p.reduce((s, v) => s + v, 0) / n;
-  const half = p[top] / 2;
+  const level = p[top] / 2;
   let l = 0;
   let r = 0;
-  while (l < n && p[(top - l + n) % n] > half) l++;
-  while (r < n && p[(top + r) % n] > half) r++;
+  while (l < n && p[(top - l + n) % n] > level) l++;
+  while (r < n && p[(top + r) % n] > level) r++;
   let rivals = 0;
   for (let i = 0; i < n; i++) {
     const near = Math.min(Math.abs(i - top), n - Math.abs(i - top));

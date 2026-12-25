@@ -134,7 +134,8 @@ export function MaxwellSymmetryDemo() {
         const yy = ph + 24 + i * step;
         const x = X(p.value);
         disc(ctx, x, yy, 5, p.light ? '#fde68a' : INK.power);
-        const right = x < w / 2;
+        ctx.font = '12px ui-sans-serif, system-ui';
+        const right = x + 11 + ctx.measureText(`${p.who}, ${p.year}`).width < w - 6;
         label(ctx, `${p.who}, ${p.year}`, x + (right ? 11 : -11), yy, p.light ? '#fde68a' : INK.power, right ? 'left' : 'right');
       });
       const yy = ph + 24 + LIGHT_HISTORY.length * step;

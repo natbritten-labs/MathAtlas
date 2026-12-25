@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { along, contains, fillLoop, nearest, partAt, runLoop, stream, type Loop } from '@/lib/electromagnetism/ribbon';
+import { along, contains, fillLoop, partAt, runLoop, stream, type Loop } from '@/lib/electromagnetism/ribbon';
 
 const loop: Loop = {
   corners: [[1, 1], [9, 1], [9, 5], [1, 5]],
@@ -33,7 +33,7 @@ describe('a circuit as tall as you like', () => {
       const pts = stream(sheet, loop, 10, 6, [p[0] + 0.1 * inward[0], p[1] + 0.1 * inward[1]], inward, run.volts(u), 0.05);
       const end = pts[pts.length - 1];
       expect(contains(loop.corners, ...pts[Math.floor(pts.length / 2)])).toBe(true);
-      got[partAt(loop, nearest(loop.corners, ...end).u) + 1]++;
+      got[partAt(loop, ...end, 0.3) + 1]++;
     }
     expect(Math.abs(got[2] / n - run.heat[1] / (12 * run.amps))).toBeLessThan(0.08);
     expect(Math.abs(got[3] / n - run.heat[2] / (12 * run.amps))).toBeLessThan(0.08);

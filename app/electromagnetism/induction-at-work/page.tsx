@@ -42,8 +42,7 @@ export default function InductionAtWorkPage() {
               Let Φ be the flux round the ring. The voltage across a coil of N turns with negligible resistance is N dΦ/dt. Divide one by the other, and dΦ/dt cancels, which gives the ratio of voltages.
             </p>
             <p>
-              The first coil is held at the voltage of the supply, so dΦ/dt is fixed at V<sub>1</sub>/N<sub>1</sub>, and the flux must follow the same rise and fall whatever is connected. When current I<sub>2</sub> begins to flow in the second coil it pushes against that flux with N<sub>2</sub>I<sub>2</sub>
-              ampere-turns. The flux cannot change, so the first coil must draw an extra current that pushes back equally: N<sub>1</sub>I<sub>1</sub> = N<sub>2</sub>I<sub>2</sub>. Multiply the two results and V<sub>1</sub>I<sub>1</sub> = V<sub>2</sub>I<sub>2</sub>. What the town draws, the station feels.
+              The first coil is held at the voltage of the supply, so dΦ/dt is fixed at V<sub>1</sub>/N<sub>1</sub>, and the flux must follow the same rise and fall whatever is connected. When current I<sub>2</sub> begins to flow in the second coil it pushes against that flux with N<sub>2</sub>I<sub>2</sub> ampere-turns. The flux cannot change, so the first coil must draw an extra current that pushes back equally: N<sub>1</sub>I<sub>1</sub> = N<sub>2</sub>I<sub>2</sub>. Multiply the two results and V<sub>1</sub>I<sub>1</sub> = V<sub>2</sub>I<sub>2</sub>. What the town draws, the station feels.
             </p>
           </TheoremProof>
         </DeepDive>

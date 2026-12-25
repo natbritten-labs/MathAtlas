@@ -88,7 +88,7 @@ export function testDemos(name: string, demos: Record<string, React.ComponentTyp
       bad.length = 0;
       const { container, unmount } = render(<Demo />);
       await frames();
-      expect(container.querySelector('canvas, svg')).not.toBeNull();
+      expect(container.querySelector('canvas, svg, [data-webgl-fallback]')).not.toBeNull();
       exerciseDemo(container);
       await frames();
       unmount();

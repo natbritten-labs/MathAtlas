@@ -1,4 +1,4 @@
-import { DT, makeTank, stepTank, type Feed, type Matter, type Tank } from '@/lib/electromagnetism/fdtd';
+import { DT, PML, makeTank, stepTank, type Feed, type Matter, type Tank } from '@/lib/electromagnetism/fdtd';
 import { TANK_DRAW, TANK_E, TANK_GLOW, TANK_H } from '@/lib/electromagnetism/fdtd-shaders';
 import { makeGpu } from '../shared/gl';
 
@@ -105,6 +105,7 @@ export function gpuTank(canvas: HTMLCanvasElement, nx: number, ny: number, matte
       show.use();
       gl.uniform2i(show.at('u_size'), nx, ny);
       gl.uniform1f(show.at('u_gain'), gain);
+      gl.uniform1f(show.at('u_edge'), PML);
       gl.uniform1i(show.at('u_mode'), mode === 'wave' ? 0 : 1);
       show.draw(null, canvas.width, canvas.height);
     },
@@ -170,7 +171,7 @@ export function cpuTank(canvas: HTMLCanvasElement, nx: number, ny: number, matte
       }
       off.putImageData(image, 0, 0);
       ctx.imageSmoothingEnabled = true;
-      ctx.drawImage(small, 0, 0, canvas.width, canvas.height);
+      ctx.drawImage(small, PML, PML, nx - 2 * PML, ny - 2 * PML, 0, 0, canvas.width, canvas.height);
     },
     glow: (x, y) => glow[Math.max(0, Math.min(ny - 1, Math.round(y))) * nx + Math.max(0, Math.min(nx - 1, Math.round(x)))],
     clear() {

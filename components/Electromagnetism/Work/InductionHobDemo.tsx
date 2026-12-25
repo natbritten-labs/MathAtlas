@@ -88,7 +88,7 @@ export function InductionHobDemo() {
         const rise = (phase.current / (2 * Math.PI) + i * 0.618) % 1;
         const top = pic.y + pic.h * 0.14;
         ctx.beginPath();
-        ctx.arc(x0 + 26 + ((i * 0.382) % 1) * (x1 - x0 - 52), roof - 5 - rise * (roof - top - 8), 1.5 + 2.5 * rise, 0, 2 * Math.PI);
+        ctx.arc(x0 + 26 + (Math.abs(Math.sin(i * 127.1) * 43758.5) % 1) * (x1 - x0 - 52), roof - 5 - rise * (roof - top - 8), 1.5 + 2.5 * rise, 0, 2 * Math.PI);
         ctx.stroke();
       }
       ctx.fillStyle = '#1e293b';
@@ -115,7 +115,7 @@ export function InductionHobDemo() {
       drawCurve(ctx, c1, size, INK.exact, 1.4, [5, 5]);
       drawCurve(ctx, c1, size.map(([x, y]) => [x, -y] as [number, number]), INK.exact, 1.4, [5, 5]);
       drawCurve(ctx, c1, layers.map((j, i) => [(i / SAMPLES) * mm, at(j) / most] as [number, number]), INK.current, 2.4);
-      drawAxes(ctx, c2, [2, 3, 4, 5], [0, 1, 2, 3, 4], { xLabel: 'cycles each second', fmtX: (v) => ['100', '1000', '10,000', '100,000'][v - 2], fmtY: (v) => String(10 ** v) });
+      drawAxes(ctx, c2, [2, 3, 4, 5], [0, 1, 2, 3, 4], { xLabel: 'cycles each second', fmtX: (v) => ['100', '1 k', '10 k', '100 k'][v - 2], fmtY: (v) => String(10 ** v) });
       above(ctx, c2, 'heat in the pan (W)');
       line(ctx, c2.left, c2.y(Math.log10(COIL)), c2.left + c2.width, c2.y(Math.log10(COIL)), INK.pos, 1.4, [3, 4]);
       for (const k of Object.keys(PANS)) if (k !== pan) drawCurve(ctx, c2, by[k], 'rgba(148, 163, 184, 0.4)', 1.4);

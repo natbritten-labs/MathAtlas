@@ -112,7 +112,7 @@ export function MagnetAndCoilDemo() {
         const R = COIL * SIZE;
         const [e, m] = volts(a, b);
         // Arrow length by the square root, so that small forces still show.
-        const long = (v: number) => (Math.sign(v) * Math.min(1, Math.sqrt(Math.abs(v) / 500)) * 0.75) || 0;
+        const long = (v: number) => (Math.sign(v) * Math.min(1, Math.sqrt(Math.abs(v) / 150)) * 0.75) || 0;
         pushes.forEach(([pe, pm], i) => {
           const an = (2 * Math.PI * i) / ARROWS;
           const at: V3 = [0, R * Math.cos(an), R * Math.sin(an)];
@@ -167,7 +167,7 @@ export function MagnetAndCoilDemo() {
   const out = 1000 * Math.abs(dipoleB(MOMENT, [COIL, 0, 0.015])[0]);
   return (
     <DemoFrame>
-      <Stage3 make={make} running={running} redraw={frame} view={{ turn: 0.5, tilt: 0.24 }} distance={8.6} label="A magnet and a ring of wire on one axis. Drag the background to turn it." className="h-[280px] sm:h-[340px]" />
+      <Stage3 make={make} running={running} redraw={frame} view={{ turn: 0.5, tilt: 0.24 }} distance={7.4} label="A magnet and a ring of wire on one axis. Drag the background to turn it." className="h-[280px] sm:h-[340px]" />
       <div ref={box} className="relative h-[190px] w-full overflow-hidden" style={{ background: INK.background }}>
         <canvas ref={canvas} className="absolute inset-0 h-full w-full" role="img" aria-label={`Voltage in the coil: ${fmt(now[0], 0)} millivolts from the electric field and ${fmt(now[1], 0)} from the magnetic force.`} />
       </div>

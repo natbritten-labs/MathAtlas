@@ -199,6 +199,7 @@ export function EMSpectrumDemo() {
       curve.forEach(([v, g], i) => (i ? ctx.lineTo(X(v), base - g * tall) : ctx.moveTo(X(v), base - g * tall)));
       ctx.stroke();
       // The bands.
+      ctx.lineJoin = 'round';
       let from = LONG;
       for (const b of BANDS) {
         const to = Math.max(SHORT, b.to);

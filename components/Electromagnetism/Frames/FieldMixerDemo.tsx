@@ -94,7 +94,7 @@ export function FieldMixerDemo() {
   const zero = (x: number) => (Math.abs(x) < 5e-4 ? 0 : x);
   return (
     <DemoFrame>
-      <Stage3 make={make} running={running} redraw={`${kind}|${beta}`} view={{ turn: 0.32, tilt: 0.52 }} distance={9.6} target={[0, 0, -0.55]} label="Electric and magnetic field arrows, and the path of a charge. Drag the background to turn it." className="h-[380px] sm:h-[490px]" stage={stage} onView={redraw}>
+      <Stage3 make={make} running={running} redraw={`${kind}|${beta}`} view={{ turn: 0.62, tilt: 0.5 }} distance={7.9} target={[0, 0, -0.55]} label="Electric and magnetic field arrows, and the path of a charge. Drag the background to turn it." className="h-[380px] sm:h-[490px]" stage={stage} onView={redraw}>
         <Grips
           grips={[{ x: at[0], y: at[1], name: 'Your velocity', value: `${fmt(beta[0], 2)}, ${fmt(beta[1], 2)} of the speed of light`, colour: INK.measured }]}
           step={8}

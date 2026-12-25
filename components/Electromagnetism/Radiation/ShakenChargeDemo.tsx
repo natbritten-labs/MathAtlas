@@ -36,7 +36,7 @@ function begin(): State {
 
 export function ShakenChargeDemo() {
   const [mode, setMode] = useState<Mode>('line');
-  const [speed, setSpeed] = useState(0.55);
+  const [speed, setSpeed] = useState(0.7);
   const [ear, setEar] = useState<Vec>([3.4, 1]);
   const [running, setRunning] = useRunning();
   const [box, w, h] = useOverlay();
@@ -54,7 +54,7 @@ export function ShakenChargeDemo() {
     const n = Math.max(1, Math.min(8, Math.round((dt * PACE) / STEP)));
     for (let i = 0; i < n; i++) {
       const old = s.samples[s.samples.length - 1];
-      const size = mode === 'circle' ? 0.8 : 1;
+      const size = 0.5;
       if (mode !== 'hand') {
         s.phase += (STEP * speed) / size;
         const c = Math.cos(s.phase);
@@ -63,7 +63,7 @@ export function ShakenChargeDemo() {
         else if (mode === 'circle') s.target = [-1.5 + size * c, size * d];
         else s.target = [-1.5, (Math.floor(s.phase / 2.6) % 2) * 1.1 - 0.55];
       }
-      const m = follow(old, s.target[0], s.target[1], mode === 'hand' ? 2.4 : mode === 'taps' ? 1 + 5 * speed : 7, STEP);
+      const m = follow(old, s.target[0], s.target[1], mode === 'hand' ? 2.4 : mode === 'taps' ? 1 + 5 * speed : 9, STEP);
       const fan = new Float32Array(2 * LINES);
       const was = s.sent[s.sent.length - 1];
       for (let k = 0; k < LINES; k++) {
@@ -115,7 +115,7 @@ export function ShakenChargeDemo() {
       const g = grid.current;
       sheet({ dt: STEP, samples: s.samples }, s.t, nx, ny, (i, j) => [((i + 0.5) / nx - 0.5) * WIDE, (0.5 - (j + 0.5) / ny) * tall], g);
       paintGrid(ctx, nx, ny, { x: 0, y: 0, w, h: ph }, (k, c) => {
-        const a = 0.62 * (1 - Math.exp(-0.9 * Math.abs(g[k])));
+        const a = 0.7 * (1 - Math.exp(-1.1 * Math.abs(g[k])));
         const hot = g[k] > 0 ? [45, 212, 191] : [139, 92, 246];
         c[0] = 10 + (hot[0] - 10) * a;
         c[1] = 10 + (hot[1] - 10) * a;

@@ -25,7 +25,7 @@ export function StandingWavesDemo() {
   const [turns, setTurns] = useState(false);
   const [wide, setWide] = useState(0.33);
   const [feed, setFeed] = useState<[number, number]>([0.93, 0.4]);
-  const [ruler, setRuler] = useState<[number, number][]>([[-0.034, 0.03], [0.034, 0.03]]);
+  const [ruler, setRuler] = useState<[number, number][]>([[-0.02, 0.035], [0.025, 0.035]]);
   const [running, setRunning] = useRunning();
   const [box, w, h] = useOverlay();
   const [frame, redraw] = useRedraw();
@@ -141,9 +141,11 @@ export function StandingWavesDemo() {
       ctx.beginPath();
       ctx.arc(px, py, pr, 0, 2 * Math.PI);
       ctx.clip();
-      paintGrid(ctx, FOOD, FOOD, { x: px - pr, y: py - pr, w: 2 * pr, h: 2 * pr }, (k, c) => {
-        const v = clamp((o.T[k] - START) / 80, 0, 1);
-        const soft = o.T[k] >= MELTS;
+      const fine = 3 * FOOD;
+      paintGrid(ctx, fine, fine, { x: px - pr, y: py - pr, w: 2 * pr, h: 2 * pr }, (k, c) => {
+        const T = sample(o.T, FOOD, FOOD, ((k % fine) + 0.5) / 3, (Math.floor(k / fine) + 0.5) / 3);
+        const v = clamp((T - START) / 80, 0, 1);
+        const soft = T >= MELTS;
         c[0] = soft ? 230 + 25 * v : 58 + 150 * v;
         c[1] = soft ? 120 + 110 * v : 44 + 60 * v;
         c[2] = soft ? 30 + 90 * v : 70 + 10 * v;
@@ -196,7 +198,7 @@ export function StandingWavesDemo() {
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={`${fmt(stats.lo, 0)} to ${fmt(stats.hi, 0)} °C`} label="coldest and hottest places on the plate" />
           <DemoStat value={`${fmt(100 * stats.soft, 0)}%`} label={`of the cheese melted, above ${MELTS} °C`} />
-          <DemoStat value={`${sci(guess, 3)} m/s`} label="twice the ruler, times the frequency" />
+          <DemoStat value={`${sci(guess, 2)} m/s`} label="twice the ruler, times the frequency" />
         </div>
         <DemoCallout>
           {turns ? (
