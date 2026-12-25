@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { C } from '@/lib/electromagnetism/constants';
-import { EARTH_FIELD, EARTH_RADIUS, SPECIES, boris, bottleField, cyclotronHertz, earthField, kineticMeV, lossCone, mirrorLatitude, mirrorRatio, moment, momentumOf, rigidityGV, runCyclotron, stormerCutoff, type Particle } from '@/lib/electromagnetism/particles';
+import { EARTH_FIELD, EARTH_RADIUS, SPECIES, boris, bottleField, cyclotronHertz, earthField, kineticMeV, lossCone, mirrorLatitude, mirrorRatio, moment, momentumOf, rigidityGV, runCyclotron, stormerCutoff, traceArrival, type Particle } from '@/lib/electromagnetism/particles';
 import { norm, scale, type V3 } from '@/lib/electromagnetism/vec';
 
 const qm = SPECIES.proton.q / SPECIES.proton.m;
@@ -106,6 +106,19 @@ describe('trapping', () => {
     expect(stormerCutoff(0)).toBeGreaterThan(13.5);
     expect(stormerCutoff(0)).toBeLessThan(15);
     expect(rigidityGV('proton', 1e5)).toBeCloseTo(100.9, 0);
+  });
+  it('finds the same cutoff by following paths, and a positive ray that comes more easily from the west', () => {
+    const at = (lat: number): V3 => [1.00001 * Math.cos(lat), 0, 1.00001 * Math.sin(lat)];
+    for (const lat of [0, 0.5]) {
+      const R = stormerCutoff(lat);
+      // Straight down. Just above the cutoff some paths are still blocked, so stay clear of it.
+      expect(traceArrival(R * 1.35, at(lat), scale(at(lat), -1)).from).toBe('space');
+      expect(traceArrival(R * 0.75, at(lat), scale(at(lat), -1)).from).not.toBe('space');
+    }
+    // At x = 1 on the equator, east is +y. Flying east means having come from the west.
+    const slant = (east: number): V3 => [-1, east, 0];
+    expect(traceArrival(12, at(0), slant(1)).from).toBe('space');
+    expect(traceArrival(12, at(0), slant(-1)).from).not.toBe('space');
   });
 });
 

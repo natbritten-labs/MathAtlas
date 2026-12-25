@@ -2,6 +2,9 @@
 
 import React, { useEffect, useRef, useState, type RefObject } from 'react';
 import * as THREE from 'three';
+import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
+import { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js';
+import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeometry.js';
 import { disposeObject3D } from '@/components/shared/disposeThree';
 import { createRenderer, removeFallback } from '@/components/shared/webglRenderer';
 import { Turntable, type View } from '@/components/QuantumMechanics/shared/Turntable';
@@ -146,22 +149,30 @@ export function Stage3({ make, running, redraw = '', view: first, distance, targ
   );
 }
 
-/** A line of any length whose points can be replaced, drawn as a bright thread. */
-export function makeThread(max: number, colour: string, opacity = 1): { line: THREE.Line; set: (pts: readonly V3[]) => void } {
-  const g = new THREE.BufferGeometry();
-  const a = new THREE.BufferAttribute(new Float32Array(3 * max), 3);
-  a.setUsage(THREE.DynamicDrawUsage);
-  g.setAttribute('position', a);
-  g.setDrawRange(0, 0);
-  const line = new THREE.Line(g, new THREE.LineBasicMaterial({ color: colour, transparent: opacity < 1, opacity }));
+/** A line of any length whose points can be replaced, a thread two pixels wide or as asked. */
+export function makeThread(max: number, colour: string, opacity = 1, width = 2): { line: LineSegments2; set: (pts: readonly V3[]) => void } {
+  // Each piece is stored with both of its ends.
+  const ends = new THREE.InstancedInterleavedBuffer(new Float32Array(6 * Math.max(1, max - 1)), 6, 1);
+  ends.setUsage(THREE.DynamicDrawUsage);
+  const g = new LineSegmentsGeometry();
+  g.setAttribute('instanceStart', new THREE.InterleavedBufferAttribute(ends, 3, 0));
+  g.setAttribute('instanceEnd', new THREE.InterleavedBufferAttribute(ends, 3, 3));
+  g.instanceCount = 0;
+  const line = new LineSegments2(g, new LineMaterial({ color: colour, linewidth: width, transparent: opacity < 1, opacity }));
   line.frustumCulled = false;
+  line.visible = false;
   return {
     line,
     set(pts) {
-      const n = Math.min(max, pts.length);
-      for (let i = 0; i < n; i++) a.setXYZ(i, pts[i][0], pts[i][1], pts[i][2]);
-      a.needsUpdate = true;
-      g.setDrawRange(0, n);
+      const n = Math.min(max, pts.length) - 1;
+      const a = ends.array as Float32Array;
+      for (let i = 0; i < n; i++) {
+        a.set(pts[i], 6 * i);
+        a.set(pts[i + 1], 6 * i + 3);
+      }
+      ends.needsUpdate = true;
+      g.instanceCount = Math.max(0, n);
+      line.visible = n > 0;
     },
   };
 }

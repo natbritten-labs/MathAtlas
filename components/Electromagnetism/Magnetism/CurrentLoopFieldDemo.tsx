@@ -45,8 +45,9 @@ export function CurrentLoopFieldDemo() {
   const wide = Math.max(0.05, w / 2 / s);
 
   const map = useMemo(() => {
-    const nx = 150;
-    const nr = Math.max(16, Math.round((nx * ph) / Math.max(1, w) / 2));
+    // The same cells, a little over 3 mm, at any width of the picture, so that the volume does not depend on it.
+    const nr = 61;
+    const nx = 2 * Math.round((wide / HALF) * (nr - 1)) + 1;
     // Half the picture is enough: the other half is its mirror image.
     const B = new Float64Array(nx * nr);
     const flux = new Float64Array(nx * nr);
@@ -84,7 +85,7 @@ export function CurrentLoopFieldDemo() {
       }
     }
     return { nx, nr, B, flux, ok, mid, even };
-  }, [coils, w, ph, wide]);
+  }, [coils, wide]);
 
   const axis = useMemo(() => Array.from({ length: 241 }, (_, i) => { const z = (i / 240 - 0.5) * 2 * wide; return [z * 100, field(coils, 0, z)[1] * 1000] as [number, number]; }), [coils, wide]);
   const top = Math.max(0.05, ...axis.map((p) => p[1])) * 1.15;

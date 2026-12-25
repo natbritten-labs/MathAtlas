@@ -3,7 +3,7 @@
  * magnetic field the push is a rotation, so the energy is kept to rounding error however long the
  * run. u = γv/c throughout.
  */
-import { C, E_CHARGE, M_ELECTRON, M_PROTON, MU0 } from './constants';
+import { C, E_CHARGE, M_ELECTRON, M_PROTON } from './constants';
 import { loopField } from './biot';
 import { type V3, cross, dot, norm } from './vec';
 
@@ -81,6 +81,44 @@ export const rigidityGV = (s: Species, MeV: number) => (momentumOf(s, MeV) * res
 /** Størmer's vertical cutoff at magnetic latitude λ, GV: what a particle needs to arrive straight down. */
 export const stormerCutoff = (lat: number) => ((EARTH_FIELD * EARTH_RADIUS * C) / 1e9 / 4) * Math.cos(lat) ** 4;
 
+/**
+ * The path of a cosmic ray of rigidity R (GV) that arrives at `end` (Earth radii) flying along `dir`,
+ * followed backwards until it has come from `far` radii away, or has been shown not to come from
+ * outside: it runs into the ground, or is still wandering after `most` steps. Arc length is the
+ * variable, since the speed never changes.
+ */
+export function traceArrival(R: number, end: V3, dir: V3, far = 14, most = 5000): { path: V3[]; from: 'space' | 'ground' | 'nowhere' } {
+  // Time reversed is the same as a negative charge going the other way.
+  const k = (-C * EARTH_RADIUS) / (R * 1e9);
+  const x: V3 = [...end];
+  const n = norm(dir);
+  const u: V3 = [-dir[0] / n, -dir[1] / n, -dir[2] / n];
+  const path: V3[] = [[...x]];
+  for (let i = 0; i < most; i++) {
+    const r = norm(x);
+    const b = earthField(x);
+    const size = Math.abs(k) * norm(b);
+    const ds = Math.min(0.06 * r, 0.12 / size);
+    for (let q = 0; q < 3; q++) x[q] += 0.5 * ds * u[q];
+    const m = earthField(x);
+    const bend = norm(m);
+    const f = (Math.tan(0.5 * k * ds * bend) / bend) || 0;
+    const t: V3 = [m[0] * f, m[1] * f, m[2] * f];
+    const c1 = cross(u, t);
+    const c2 = cross([u[0] + c1[0], u[1] + c1[1], u[2] + c1[2]], t);
+    const s = 2 / (1 + dot(t, t));
+    for (let q = 0; q < 3; q++) {
+      u[q] += s * c2[q];
+      x[q] += 0.5 * ds * u[q];
+    }
+    path.push([...x]);
+    const d = norm(x);
+    if (d < 1) return { path, from: 'ground' };
+    if (d > far) return { path, from: 'space' };
+  }
+  return { path, from: 'nowhere' };
+}
+
 /* ---- A magnetic bottle: two loops on one axis ---- */
 export interface Bottle {
   /** Loop radius and half their separation, m. */
@@ -147,5 +185,3 @@ export function runCyclotron(c: Cyclotron, phase: number, maxSteps = 60000): { p
   return { path, MeV, out: false, crossings };
 }
 
-/** Field on the axis of a pair of loops, for labels. */
-export const loopCentre = (I: number, a: number) => (MU0 * I) / (2 * a);

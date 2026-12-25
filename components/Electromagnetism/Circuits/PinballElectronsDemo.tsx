@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { makeMetal, setTemperature, stepMetal, type Metal } from '@/lib/electromagnetism/drude';
 import { mulberry } from '@/lib/electromagnetism/random';
-import { DemoCallout, INK, Key, Legend, PlayButtons, above, arrow, disc, drawAxes, drawCurve, fmt, line, panel, tick, useCanvas, useLatest, useOverlay, useRedraw, useRunning, useSimLoop } from '../shared/kit';
+import { DemoCallout, INK, Key, Legend, PlayButtons, above, calm, arrow, disc, drawAxes, drawCurve, fmt, line, panel, tick, useCanvas, useLatest, useOverlay, useRedraw, useRunning, useSimLoop } from '../shared/kit';
 
 /** Electrons bouncing through a metal: why the current is proportional to the push. */
 
@@ -24,11 +24,12 @@ interface Point {
 }
 
 export function PinballElectronsDemo() {
-  const [field, setField] = useState(0.1);
+  const [field, setField] = useState(0.05);
   const [heat, setHeat] = useState(1);
   const [dirt, setDirt] = useState(0);
   const [points, setPoints] = useState<Point[]>([]);
-  const [sweep, setSweep] = useState<number[]>([]);
+  // The first set of readings takes itself, unless the reader prefers less movement.
+  const [sweep, setSweep] = useState<number[]>(() => (calm() ? [] : [0.1, 0.15, 0.2, 0.25, 0.3]));
   const [running, setRunning] = useRunning();
   const [box, w, h] = useOverlay();
   const [now, redraw] = useRedraw();

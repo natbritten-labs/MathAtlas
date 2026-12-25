@@ -144,19 +144,21 @@ export function AnyShapeDemo() {
           drawFieldLine(ctx, pts.map(([x, y]) => [ox + x * s, oy + y * s] as const), INK.current, 1.5);
         }
       }
-      const [i1, i2, v1, v2] = second ? [1, 2, 3, 0] : [0, 1, 2, 3];
+      const [i1, i2] = second ? [1, 2] : [0, 1];
       contacts.forEach((k, i) => {
         const [x, y] = P(k);
         const isCurrent = i === i1 || i === i2;
         disc(ctx, x, y, 11, isCurrent ? INK.current : INK.measured);
-        label(ctx, 'ABCD'[i], x, y, '#0a0a1a', 'center', 'bold 13px ui-sans-serif, system-ui');
+        ctx.fillStyle = '#0a0a1a';
+        ctx.font = 'bold 13px ui-sans-serif, system-ui';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('ABCD'[i], x, y + 0.5);
         const [dx, dy] = [x - w / 2, y - h / 2];
         const d = Math.max(1, Math.hypot(dx, dy));
         const text = i === i1 ? 'current in' : i === i2 ? 'current out' : 'volts';
-        label(ctx, text, clamp(x + (dx / d) * 26, 34, w - 34), clamp(y + (dy / d) * 24, 10, h - 10), isCurrent ? INK.current : INK.measured, 'center');
+        label(ctx, text, clamp(x + (dx / d) * 50, 34, w - 34), clamp(y + (dy / d) * 24, 10, h - 10), isCurrent ? INK.current : INK.measured, 'center');
       });
-      void v1;
-      void v2;
     },
     [metal, contacts, good, second, w, h],
   );
