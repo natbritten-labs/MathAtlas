@@ -1,0 +1,11 @@
+How would you fool a machine that checks proofs? It's a good question to spend some time on, because the answers explain why the rules are what they are.
+
+In the cheat lab there are seven attempts. The first one on screen defines a type called Liar. To make a Liar, you need a function that shows there are no Liars. That's a strange thing to define, and a kernel with all its safeguards on will refuse it. Here that safeguard is off. So the definition is accepted, and two lines later zero equals one. Turn the switch on again and the whole thing falls at the first line.
+
+Try the others too. A proof that quotes itself. A function that never stops. A look inside a proof to see which half is true. For each one there's a single rule that stops it.
+
+The second demo is the most famous of these cheats. Suppose the type of all types is a member of itself. Jean-Yves Girard showed that you can then prove anything, and Antonius Hurkens found a short way to do it. When you run that proof it never finishes. The red line shows how long the term is at every step. It falls a little, then climbs higher, again and again. Compare it with the honest sum, in green, which comes to an end. The cure is to put each universe inside the next one up, like the floors of a building.
+
+The last demo is about cheats that break no rule. You can always write down an axiom, or say sorry and leave a gap. The kernel accepts that, and it keeps a record. In the picture, orange boxes with dashed borders are assumed, and yellow ones rest on them. The headline looks fine until you follow the line down. Replace the word sorry with a real proof, as the label suggests, and watch the whole tower turn green.
+
+So when somebody tells you that a theorem was checked, ask one more question. What did it assume?
