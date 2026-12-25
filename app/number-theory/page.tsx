@@ -3,8 +3,9 @@ import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import {
   NUMBER_THEORY_PAGES,
-  getTotalNumberTheoryDemos,
+  
 } from '@/lib/number-theory-config';
+import { demoCount, getModule } from '@/lib/modules';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { NumberTheoryIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
 };
 
 export default function NumberTheoryOverview() {
-  const totalDemos = getTotalNumberTheoryDemos();
+  const totalDemos = demoCount(getModule("number-theory"));
 
   return (
     <ModuleOverviewLayout

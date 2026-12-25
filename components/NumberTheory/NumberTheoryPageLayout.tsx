@@ -3,38 +3,22 @@
 import React from 'react';
 import { ModulePageLayout, ModuleConfig } from '@/components/shared/ModulePageLayout';
 import { NumberTheoryIcon } from '@/components/shared/ModuleIcons';
-import {
-  getNumberTheoryPageInfo,
-  getPreviousNumberTheoryPage,
-  getNextNumberTheoryPage,
-} from '@/lib/number-theory-config';
+import { lessonNavigation } from '@/lib/lesson-navigation';
+import { NUMBER_THEORY_PAGES } from '@/lib/number-theory-config';
 
-const NUMBER_THEORY_CONFIG: ModuleConfig = {
+const CONFIG: ModuleConfig = {
   name: 'Number Theory',
   route: '/number-theory',
   accentColor: 'amber',
   icon: <NumberTheoryIcon />,
 };
 
-interface NumberTheoryPageLayoutProps {
-  slug: string;
-  children: React.ReactNode;
-}
+const navigation = lessonNavigation(NUMBER_THEORY_PAGES);
 
-/**
- * Layout wrapper for Number Theory learning pages
- * Provides consistent structure, navigation, and progress tracking
- */
-export function NumberTheoryPageLayout({ slug, children }: NumberTheoryPageLayoutProps) {
+export function NumberTheoryPageLayout({ slug, children }: { slug: string; children: React.ReactNode }) {
   return (
-    <ModulePageLayout
-      slug={slug}
-      moduleConfig={NUMBER_THEORY_CONFIG}
-      getPageInfo={getNumberTheoryPageInfo}
-      getPreviousPage={getPreviousNumberTheoryPage}
-      getNextPage={getNextNumberTheoryPage}
-    >
-      {children}
+    <ModulePageLayout slug={slug} moduleConfig={CONFIG} {...navigation}>
+      <div className="space-y-12">{children}</div>
     </ModulePageLayout>
   );
 }

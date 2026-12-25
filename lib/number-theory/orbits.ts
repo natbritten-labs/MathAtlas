@@ -87,3 +87,19 @@ export function necklaces(n: number, c: number): number[][][] {
   }
   return classes;
 }
+
+/**
+ * The share of primes p for which `base` is a primitive root, by Hooley's 1967 formula (proved there
+ * from the Riemann hypothesis for certain number fields). Artin's constant, 0.3739558…, times a correction.
+ */
+export function artinShare(base: number): number {
+  const parts = primeFactorization(base).factors;
+  const h = parts.reduce((g, f) => gcd(g, f.exponent), 0);
+  if (h % 2 === 0) return 0;
+  const odd = parts.filter((f) => f.exponent % 2).map((f) => f.prime);
+  const free = odd.reduce((a, b) => a * b, 1);
+  let share = 0.3739558136192022880547;
+  for (const { prime: q } of primeFactorization(h).factors) share *= (1 - 1 / (q - 1)) / (1 - 1 / (q * (q - 1)));
+  if (free % 4 === 1) share *= 1 - (odd.length % 2 ? -1 : 1) * odd.reduce((v, q) => v / (h % q === 0 ? q - 2 : q * q - q - 1), 1);
+  return share;
+}

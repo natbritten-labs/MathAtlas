@@ -1,6 +1,5 @@
-/** Pollard's rho drawn as a ρ, and a small quadratic sieve whose steps can be watched. */
-import { gcdB, isqrtB, modB, sqrtModB } from './big';
-import { sieveOfEratosthenes } from './primes';
+/** Pollard's rho drawn as a ρ, and proofs of primality that anyone can check. */
+import { factorB, gcdB, isPrimeB, modB, powModB } from './big';
 
 const ONE = BigInt(1);
 
@@ -20,7 +19,7 @@ export function rhoPath(p: number, c: number, x0 = 2): RhoPath {
   while (!at.has(x)) {
     at.set(x, points.length);
     points.push(x);
-    x = Number(modB(BigInt(x) * BigInt(x) + BigInt(c), BigInt(p)));
+    x = p < 9e7 ? (x * x + c) % p : Number(modB(BigInt(x) * BigInt(x) + BigInt(c), BigInt(p)));
   }
   const tail = at.get(x)!;
   return { points, tail, loop: points.length - tail };
@@ -44,111 +43,42 @@ export function rhoRun(n: bigint, c: number, x0 = 2, limit = 20_000): { steps: R
   return { steps, factor: null, capped: true };
 }
 
-/* ------------------------------------------------------------- Quadratic sieve */
+/* ------------------------------------------------------------- Pratt certificates */
 
-export interface Relation { x: bigint; /** x² − n, which may be negative. */ value: bigint; /** Exponent of −1, then of each prime of the base. */ exponents: number[] }
+/** A proof that p is prime: g has order exactly p − 1, which needs the primes of p − 1, each with its own proof. */
+export interface Certificate { p: bigint; root: bigint; factors: { p: bigint; e: number }[]; below: Certificate[] }
 
-export interface Sieve {
-  n: bigint;
-  base: number[];
-  /** Whether n turned out to be divisible by a prime of the base, or a perfect square: no sieve needed. */
-  easy: bigint | null;
-  /** How far each side of √n has been searched. */
-  searched: number;
-  relations: Relation[];
+/** Vaughan Pratt's certificate (1975). `why` says what stopped it when there is none. */
+export function certify(p: bigint, budget = 200_000): Certificate | { why: 'composite' | 'too-hard' } {
+  if (!isPrimeB(p)) return { why: 'composite' };
+  if (p === BigInt(2)) return { p, root: ONE, factors: [], below: [] };
+  const { factors, left } = factorB(p - ONE, budget);
+  if (left !== ONE) return { why: 'too-hard' };
+  let root = BigInt(2);
+  while (!factors.every((f) => powModB(root, (p - ONE) / f.p, p) !== ONE)) root += ONE;
+  if (powModB(root, p - ONE, p) !== ONE) return { why: 'composite' };
+  const below: Certificate[] = [];
+  for (const f of factors) {
+    if (f.p === BigInt(2)) continue;
+    const c = certify(f.p, budget);
+    if ('why' in c) return c;
+    below.push(c);
+  }
+  return { p, root, factors, below };
 }
 
-const smoothBound = (n: bigint): number => {
-  const ln = n.toString().length * Math.LN10;
-  return Math.max(48, Math.round(Math.exp(0.5 * Math.sqrt(ln * Math.log(ln))) * 1.4));
-};
-
-export function startSieve(n: bigint): Sieve {
-  const base: number[] = [];
-  let easy: bigint | null = null;
-  const root = isqrtB(n);
-  if (root * root === n) easy = root;
-  const bound = smoothBound(n);
-  for (const p of sieveOfEratosthenes(2000)) {
-    // Small numbers still need a dozen primes, or too few squares would qualify.
-    if (p > bound && base.length >= 12) break;
-    if (n % BigInt(p) === BigInt(0)) easy ??= BigInt(p) === n ? null : BigInt(p);
-    else if (p === 2 || sqrtModB(n, BigInt(p)) !== null) base.push(p);
+/** Check a certificate using multiplication alone: no search, no factoring. Returns the number of powers computed, or null if it fails. */
+export function checkCertificate({ p, root, factors, below }: Certificate): number | null {
+  if (p === BigInt(2)) return 0;
+  if (factors.reduce((v, f) => v * f.p ** BigInt(f.e), ONE) !== p - ONE || powModB(root, p - ONE, p) !== ONE) return null;
+  if (factors.some((f) => powModB(root, (p - ONE) / f.p, p) === ONE)) return null;
+  let powers = 1 + factors.length;
+  for (const f of factors) {
+    if (f.p === BigInt(2)) continue;
+    const c = below.find((b) => b.p === f.p);
+    const more = c ? checkCertificate(c) : null;
+    if (more === null) return null;
+    powers += more;
   }
-  return { n, base, easy, searched: 0, relations: [] };
-}
-
-/** Relations wanted before looking for a combination: a few more than the columns of the table. */
-export const relationsWanted = (s: Sieve): number => s.base.length + 6;
-
-/** Search the next `span` numbers on each side of √n, by sieving with logarithms and then dividing. */
-export function sieveMore(s: Sieve, span = 4000): Sieve {
-  const root = isqrtB(s.n);
-  const relations = [...s.relations];
-  const want = relationsWanted(s);
-  for (const side of [1, -1]) {
-    const from = root + (side === 1 ? BigInt(s.searched + 1) : -BigInt(s.searched + span));
-    const logs = new Float64Array(span);
-    for (const p of s.base) {
-      const P = BigInt(p);
-      const r = sqrtModB(s.n, P)!;
-      for (const q of new Set([Number(r), Number(modB(-r, P))])) {
-        for (let i = Number(modB(BigInt(q) - from, P)); i < span; i += p) logs[i] += Math.log(p);
-      }
-    }
-    for (let i = 0; i < span; i++) {
-      const x = from + BigInt(i);
-      const value = x * x - s.n;
-      const size = Math.log(Math.abs(Number(value)) || 1);
-      // Prime powers are not sieved, so allow a gap and let the division decide.
-      if (logs[i] < size - Math.max(8, 0.45 * size)) continue;
-      const exponents = [value < 0 ? 1 : 0];
-      let rest = value < 0 ? -value : value;
-      if (!rest) continue;
-      for (const p of s.base) {
-        let e = 0;
-        while (rest % BigInt(p) === BigInt(0)) {
-          rest /= BigInt(p);
-          e++;
-        }
-        exponents.push(e);
-      }
-      if (rest === ONE && relations.length < want) relations.push({ x, value, exponents });
-    }
-  }
-  return { ...s, relations, searched: s.searched + span };
-}
-
-export interface Combination { used: number[]; x: bigint; y: bigint; factor: bigint }
-
-/** Sets of relations whose product is a square on both sides, by elimination modulo 2. */
-export function combinations(s: Sieve): { useless: number; found: Combination | null } {
-  const width = s.base.length + 1;
-  const rows = s.relations.map((r, i) => ({ bits: r.exponents.map((e) => e & 1), used: new Set([i]) }));
-  let done = 0;
-  for (let col = 0; col < width; col++) {
-    const pivot = rows.findIndex((r, i) => i >= done && r.bits[col]);
-    if (pivot < 0) continue;
-    [rows[done], rows[pivot]] = [rows[pivot], rows[done]];
-    for (let i = done + 1; i < rows.length; i++) {
-      if (!rows[i].bits[col]) continue;
-      for (let k = 0; k < width; k++) rows[i].bits[k] ^= rows[done].bits[k];
-      for (const u of rows[done].used) if (!rows[i].used.delete(u)) rows[i].used.add(u);
-    }
-    done++;
-  }
-  let useless = 0;
-  for (const row of rows.slice(done)) {
-    const used = [...row.used].sort((a, b) => a - b);
-    const x = used.reduce((v, i) => (v * s.relations[i].x) % s.n, ONE);
-    let y = ONE;
-    s.base.forEach((p, k) => {
-      const e = used.reduce((v, i) => v + s.relations[i].exponents[k + 1], 0) / 2;
-      y = (y * modB(BigInt(p) ** BigInt(e), s.n)) % s.n;
-    });
-    const factor = gcdB(x - y, s.n);
-    if (factor !== ONE && factor !== s.n) return { useless, found: { used, x, y, factor } };
-    useless++;
-  }
-  return { useless, found: null };
+  return powers;
 }

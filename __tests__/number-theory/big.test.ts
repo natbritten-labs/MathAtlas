@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { FIRST_PRIMES, PROVEN_LIMIT, egcdB, factorB, inverseB, isPrimeB, isqrtB, jacobiB, millerRound, parseBig, powModB, showBig, sigmaB, sqrtModB } from '@/lib/number-theory/big';
-import { combinations, relationsWanted, rhoPath, rhoRun, sieveMore, startSieve } from '@/lib/number-theory/factoring';
+import { certify, checkCertificate, rhoPath, rhoRun } from '@/lib/number-theory/factoring';
+import { artinShare, isPrimitiveRoot } from '@/lib/number-theory/orbits';
 import { isPrime, sieveOfEratosthenes } from '@/lib/number-theory/primes';
 import { legendre } from '@/lib/number-theory/reciprocity';
 
@@ -102,30 +103,18 @@ describe('factoring', () => {
     expect(run.steps.length).toBe(meet);
   });
 
-  it('the quadratic sieve splits numbers of up to twenty digits', () => {
-    for (const [p, q] of [['1009', '2003'], ['104729', '1299709'], ['1000003', '15485863'], ['2147483647', '2147483629'], ['9999999967', '9999999943']]) {
-      const n = b(p) * b(q);
-      let s = startSieve(n);
-      let result = combinations(s);
-      for (let i = 0; i < 400 && !result.found; i++) {
-        if (s.relations.length < relationsWanted(s)) s = sieveMore(s);
-        else break;
-        if (s.relations.length >= relationsWanted(s)) result = combinations(s);
+  it('a certificate proves a prime, survives checking, and fails when tampered with', () => {
+    for (const p of [b(2), b(3), b(7919), b(1000003), b(2) ** b(61) - b(1), b(2) ** b(89) - b(1), b(10) ** b(24) + b(7)]) {
+      const c = certify(p);
+      if ('why' in c) throw new Error(`${p}: ${c.why}`);
+      expect(c.p).toBe(p);
+      expect(checkCertificate(c)).not.toBeNull();
+      if (p > b(3)) {
+        expect(checkCertificate({ ...c, root: c.root + b(0), p: p + b(2) })).toBeNull();
+        expect(checkCertificate({ ...c, root: b(1) })).toBeNull();
       }
-      for (const r of s.relations) {
-        expect(r.x * r.x - n).toBe(r.value);
-        const back = s.base.reduce((v, prime, k) => v * b(prime) ** b(r.exponents[k + 1]), r.exponents[0] ? b(-1) : b(1));
-        expect(back).toBe(r.value);
-      }
-      expect(result.found, `${n} ${s.relations.length}/${relationsWanted(s)} base ${s.base.length}`).not.toBeNull();
-      expect([b(p), b(q)]).toContain(result.found!.factor);
-      expect((result.found!.x ** b(2) - result.found!.y ** b(2)) % n).toBe(b(0));
     }
-  });
-
-  it('spots numbers the sieve does not need', () => {
-    expect(startSieve(b(1009 * 1009)).easy).toBe(b(1009));
-    expect(startSieve(b(3 * 1000003)).easy).toBe(b(3));
+    expect(certify(b(561))).toEqual({ why: 'composite' });
   });
 });
 
@@ -145,6 +134,17 @@ describe('squares modulo n', () => {
       const r = sqrtModB(b(a), b(p));
       if (r === null) expect(legendre(a, p)).toBe(-1);
       else expect((r * r) % b(p)).toBe(b(a));
+    }
+  });
+});
+
+describe('primitive roots', () => {
+  it('Hooley’s shares match counts of primes to within a percent', () => {
+    const primes = sieveOfEratosthenes(100_000);
+    for (let g = 2; g <= 16; g++) {
+      const tried = primes.filter((p) => g % p);
+      const share = tried.filter((p) => isPrimitiveRoot(g, p)).length / tried.length;
+      expect(Math.abs(share - artinShare(g)), `base ${g}`).toBeLessThan(0.011);
     }
   });
 });
