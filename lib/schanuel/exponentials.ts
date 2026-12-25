@@ -24,6 +24,44 @@ export function ratioOfLogs(n: number, a: number): [number, number] | null {
 /** Is b^(r/s) a whole number? */
 const wholePower = (b: number, [r, s]: readonly [number, number]) => factor(b).every(([, k]) => (k * r) % s === 0);
 
+/* Fixed-point logarithms and exponentials with 120 bits after the point. Doubles are not enough here: 10^t passes 10^16. */
+const W = BigInt(120);
+const ONE = BigInt(1) << W;
+const B0 = BigInt(0);
+const B2 = BigInt(2);
+const STEP = BigInt(7);
+const logs: bigint[] = [B0, B0];
+/** log n, built up from log n = log(n − 1) + 2 atanh(1/(2n − 1)). */
+function bigLog(n: number): bigint {
+  for (let k = logs.length; k <= n; k++) {
+    const q = BigInt(2 * k - 1);
+    let power = ONE / q;
+    let sum = B0;
+    for (let j = 1; power; j += 2, power /= q * q) sum += power / BigInt(j);
+    logs.push(logs[k - 1] + B2 * sum);
+  }
+  return logs[n];
+}
+function taylor(x: bigint): bigint {
+  let [sum, term] = [ONE, ONE];
+  for (let k = 1; term; k++) sum += term = (term * x >> W) / BigInt(k);
+  return sum;
+}
+let tables: [bigint[], bigint[]] | null = null;
+/** The distance of e^x from the nearest whole number, for 0 ≤ x < 60. */
+function offWhole(x: bigint): number {
+  tables ??= [1, 2].map((k) => Array.from({ length: 128 }, (_, i) => taylor(BigInt(i) << (W - BigInt(k) * STEP)))) as [bigint[], bigint[]];
+  const ln2 = bigLog(2);
+  const doublings = x / ln2;
+  const rest = x - doublings * ln2;
+  const [i, low] = [rest >> (W - STEP), rest & ((ONE >> STEP) - BigInt(1))];
+  const [j, small] = [low >> (W - B2 * STEP), low & ((ONE >> (B2 * STEP)) - BigInt(1))];
+  const v = ((((tables[0][Number(i)] * tables[1][Number(j)]) >> W) * taylor(small)) >> W) << doublings;
+  const part = v & (ONE - BigInt(1));
+  const off = part * B2 > ONE ? ONE - part : part;
+  return Number(off >> BigInt(60)) / 2 ** 60;
+}
+
 export interface Try {
   /** aᵗ, a whole number that fixes t. */
   n: number;
@@ -48,7 +86,7 @@ export function togetherWhole(a: number, others: readonly number[], most: number
     });
     const off = hit ? 0 : Math.max(...others.map((b) => {
       const v = Math.exp(t * Math.log(b));
-      return Math.abs(v - Math.round(v));
+      return v < 1e6 ? Math.abs(v - Math.round(v)) : offWhole((bigLog(n) * bigLog(b)) / bigLog(a));
     }));
     out.push({ n, t, off, hit });
   }

@@ -48,7 +48,7 @@ export function TurnTheRay() {
         {pick ? <Stat value={withMath(small((pick.angle * 180) / Math.PI))} label="degrees between the two rays" /> : <Stat value={on.length ? list(on) : 'none'} label="points on the ray, as (m, n)" />}
         <DemoCallout>
           {pick ? (
-            <><Verdict good={false}>So close.</Verdict> ({pick.p.m}, {pick.p.n}) and ({pick.q.m}, {pick.q.n}) are on different rays: log {pick.p.m} · log {pick.q.n} and log {pick.q.m} · log {pick.p.n} differ by {withMath(small(Math.abs(Math.log(pick.p.m) * Math.log(pick.q.n) - Math.log(pick.q.m) * Math.log(pick.p.n))))}. No theorem before 2026 excluded such ties in general.</>
+            <><Verdict good={false}>So close.</Verdict> ({pick.p.m}, {pick.p.n}) and ({pick.q.m}, {pick.q.n}) are on different rays: log {pick.p.m} · log {pick.q.n} and log {pick.q.m} · log {pick.p.n} differ by {withMath(small(Math.abs(Math.log(pick.p.m) * Math.log(pick.q.n) - Math.log(pick.q.m) * Math.log(pick.p.n))))}. Digits tell these two apart, but no refereed theorem excludes such ties in general.</>
           ) : on.length > 1 ? (
             <><Verdict good>{on.length} points share this ray.</Verdict> {tied ? <>For each of them n is the same power of m.</> : <>They are all powers of one pair, like (2, 3), (4, 9) and (8, 27).</>}</>
           ) : on.length === 1 ? (

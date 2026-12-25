@@ -39,6 +39,9 @@ describe('what the demos tell the reader', () => {
     expect(page()).toContain('Two bases are harder.');
     fireEvent.click(screen.getByRole('button', { name: /to be whole as well/ }));
     expect(page()).toContain('Settled in the 1960s.');
+    pick('2 and 10');
+    expect(page()).toContain('The third base adds nothing.');
+    expect(page()).not.toContain('Settled in the 1960s.');
   });
 
   it('tells the board’s story in order', () => {

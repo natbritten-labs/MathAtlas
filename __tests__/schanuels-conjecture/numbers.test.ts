@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { exactDigits, readNumber } from '@/lib/schanuel/evaluate';
+import { Reals } from '@/lib/schanuel/ball';
 import { closestRays, factor, logPoints, ratioOfLogs, togetherWhole } from '@/lib/schanuel/exponentials';
 import { possibleFractions, simplestBetween } from '@/lib/schanuel/fractions';
 import { padeErrors } from '@/lib/schanuel/hermite';
@@ -112,6 +113,21 @@ describe('exponentials that are whole together', () => {
       const v = 8 ** x.t;
       expect(x.hit, String(x.n)).toBe(Math.abs(v - Math.round(v)) < 1e-9);
     }
+  });
+  it('measures misses beyond the reach of doubles', () => {
+    // 10^t passes 10^16 here, where neighboring doubles are 2 apart and every miss would look like 0.
+    const start = performance.now();
+    const all = togetherWhole(2, [10], 1e5);
+    expect(performance.now() - start).toBeLessThan(4000);
+    const R = Reals.forDigits(60);
+    for (const k of [1000, 3536, 5947, 99999]) {
+      const x = all[k - 2];
+      const v = R.exp(R.div(R.mul(R.log(R.int(k)), R.log(R.int(10))), R.log(R.int(2))));
+      const part = v.m & (R.one - BigInt(1));
+      const off = Number(part * BigInt(2) > R.one ? R.one - part : part) / Number(R.one);
+      expect(x.off).toBeCloseTo(off, 12);
+    }
+    expect(all.filter((x) => !x.hit).every((x) => x.off > 0)).toBe(true);
   });
   it('gives points one key exactly when they share a ray', () => {
     const points = logPoints(40);

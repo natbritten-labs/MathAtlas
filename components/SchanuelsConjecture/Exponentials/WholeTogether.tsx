@@ -19,6 +19,8 @@ export function WholeTogether() {
   const misses = all.filter((x) => !x.hit);
   const best = misses.reduce<(typeof all)[number] | null>((m, x) => (!m || x.off < m.off ? x : m), null);
   const tied = !!ratioOfLogs(b, a);
+  // 2, 5 and 10 are tied together too, so the theorem about three independent bases says nothing.
+  const linked = third && a * 5 === b;
   const FLOOR = -6;
   const dots = useMemo(() => {
     // A fair sample of the misses, with every close one kept.
@@ -50,9 +52,11 @@ export function WholeTogether() {
         </div>
         <DemoCallout>
           {tied ? (
-            <><Verdict good={null}>{b} and {a} are powers of one number.</Verdict> {third ? <>So {withMath(names[0])} and {withMath(names[1])} are tied together, and 5<sup>t</sup> decides. {hits.length ? 'The hits are at whole values of t, and wherever else the powers allow it.' : 'There is no hit in this range.'}</> : 'So the two powers are tied together, and there are many hits at values of t that are not even fractions.'}</>
+            <><Verdict good={null}>{b} and {a} are powers of one number.</Verdict> {third ? <>So {withMath(names[0])} and {withMath(names[1])} are tied together, and 5<sup>t</sup> decides. {hits.length ? 'All the hits found are at whole values of t.' : 'There is no hit in this range.'}</> : 'So the two powers are tied together, and there are many hits at values of t that are not even fractions.'}</>
+          ) : linked ? (
+            <><Verdict good={null}>The third base adds nothing.</Verdict> 5<sup>t</sup> is 10<sup>t</sup> ÷ 2<sup>t</sup>, so it is a fraction as soon as the other two are whole. The six exponentials theorem needs three bases with no such link. This is still the harder question about two bases.</>
           ) : third ? (
-            <><Verdict good>Settled in the 1960s.</Verdict> With three bases like these, the six exponentials theorem says that t must be a fraction whenever {withMath(names.join(', '))} are all whole.</>
+            <><Verdict good>Settled in the 1960s.</Verdict> No product of powers of these three bases is 1. For such bases the six exponentials theorem says that t must be a fraction whenever {withMath(names.join(', '))} are all whole.</>
           ) : (
             <><Verdict good={null}>Two bases are harder.</Verdict> Every hit found here has {a === 4 ? 't a whole number or a half' : 't a whole number'}. That no others exist is a case of the four exponentials conjecture, which follows from Schanuel’s conjecture. The misses keep getting closer as you search further.</>
           )}
