@@ -46,25 +46,25 @@ export default function BlocksPage() {
 
       <Part
         title="Halving Alone Saves Nothing"
-        intro="Halve the matrices again and again. With eight half-size products a level, the work stays at n³. With seven, it shrinks at every level."
+        intro={<>Halve the matrices again and again. With eight half-size products a level, the work stays at n<sup>3</sup>. With seven, it shrinks at every level.</>}
         demo={<EightHalves />}
         minHeight={760}
       >
         <Prose>
-          This is the whole case for Strassen’s method in one picture. A rule for 2 × 2 matrices with r products, used on blocks all the way down, costs n<sup>log₂ r</sup> products. Eight gives the exponent 3, seven gives 2.807, and nobody can
+          This is the whole case for Strassen’s method in one picture. A rule for 2 × 2 matrices with r products, used on blocks all the way down, costs n<sup>log<sub>2</sub> r</sup> products. Eight gives the exponent 3, seven gives 2.807, and nobody can
           do six, as a later lesson shows.
         </Prose>
       </Part>
 
       <Closing
         points={[
-          'Entry by entry, column by column, row by row or table by table: the same n³ products in different orders.',
+          <>Entry by entry, column by column, row by row or table by table: the same n<sup>3</sup> products in different orders.</>,
           'Blocks multiply like numbers, as long as the order of each product is kept.',
-          <>A 2 × 2 rule with r products, used recursively, costs about n<sup>log₂ r</sup> products.</>,
+          <>A 2 × 2 rule with r products, used recursively, costs about n<sup>log<sub>2</sub> r</sup> products.</>,
           'With eight products halving changes nothing; every product saved at the bottom pays off at every level.',
         ]}
       >
-        <ModuleLink href="/linear-algebra/composition-inverses">Composition and Inverses</ModuleLink> for why order matters, <ModuleLink href="/algorithms/recurrences">Recurrences and the Master Theorem</ModuleLink> for T(n) = 7T(n/2) + n², and{' '}
+        <ModuleLink href="/linear-algebra/composition-inverses">Composition and Inverses</ModuleLink> for why order matters, <ModuleLink href="/algorithms/recurrences">Recurrences and the Master Theorem</ModuleLink> for T(n) = 7T(n/2) + n<sup>2</sup>, and{' '}
         <Link href="/fast-multiplication/strassens-seven" className={LINK}>Strassen’s Seven</Link> for the rule that saves one.
       </Closing>
     </FastMultiplicationPageLayout>

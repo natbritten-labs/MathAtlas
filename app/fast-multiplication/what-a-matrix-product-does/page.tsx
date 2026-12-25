@@ -39,7 +39,7 @@ export default function MatrixProductPage() {
         minHeight={760}
       >
         <Fact kind="Count">
-          For n × n matrices, the entry c<sub>ij</sub> is a<sub>i1</sub>b<sub>1j</sub> + a<sub>i2</sub>b<sub>2j</sub> + … + a<sub>in</sub>b<sub>nj</sub>. That is n products for each of the n² entries: n<sup>3</sup> products and n²(n − 1) additions in
+          For n × n matrices, the entry c<sub>ij</sub> is a<sub>i1</sub>b<sub>1j</sub> + a<sub>i2</sub>b<sub>2j</sub> + … + a<sub>in</sub>b<sub>nj</sub>. That is n products for each of the n<sup>2</sup> entries: n<sup>3</sup> products and n<sup>2</sup>(n − 1) additions in
           all.
         </Fact>
         <Prose>
@@ -57,7 +57,7 @@ export default function MatrixProductPage() {
           This saving has nothing to do with clever multiplication: it is just choosing where to put the brackets. Graphics cards, physics engines and neural networks all lean on it, and all of them spend much of their time multiplying
           matrices, which is why a faster way of doing that one job would matter.
         </Prose>
-        <Drawer title="Why n³ looked unavoidable">
+        <Drawer title="Why cubic work looked unavoidable">
           <p>
             Every one of the n<sup>3</sup> products a<sub>ik</sub>b<sub>kj</sub> appears in the answer, and no two of them are the same. It seems that each must be made. The flaw in that argument is that a method need not make the products
             one at a time: it can multiply sums of entries, and let terms cancel. That is what Karatsuba did for numbers, and what Strassen did for matrices.

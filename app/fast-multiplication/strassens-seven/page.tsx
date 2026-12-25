@@ -40,7 +40,7 @@ export default function StrassenPage() {
         minHeight={940}
       >
         <Fact kind="Theorem" name="Strassen, 1969">
-          Using the seven products on blocks recursively multiplies n × n matrices with O(n<sup>log₂ 7</sup>) arithmetic operations, and log₂ 7 ≈ 2.807.
+          Using the seven products on blocks recursively multiplies n × n matrices with O(n<sup>log<sub>2</sub> 7</sup>) arithmetic operations, and log<sub>2</sub> 7 ≈ 2.807.
         </Fact>
         <Prose>
           The pattern drawn at the top is the recursion itself. After k levels there are 7<sup>k</sup> products, and the entries of A each one uses follow the same pattern at every scale: a fractal, because the rule is applied inside itself.
@@ -59,8 +59,8 @@ export default function StrassenPage() {
         </Prose>
         <Drawer title="The exponent from the recursion">
           <p>
-            Let T(n) be the operations for n × n matrices. One level makes seven products of half size and a fixed number of additions of n/2 × n/2 blocks, so T(n) = 7T(n/2) + c·n². Each level down multiplies the products by 7 and divides
-            the block area by 4, so the additions grow by 7/4 per level and are dominated by the bottom: T(n) is about a constant times 7<sup>log₂ n</sup> = n<sup>log₂ 7</sup>. The additions change the constant, not the exponent.
+            Let T(n) be the operations for n × n matrices. One level makes seven products of half size and a fixed number of additions of n/2 × n/2 blocks, so T(n) = 7T(n/2) + c·n<sup>2</sup>. Each level down multiplies the products by 7 and divides
+            the block area by 4, so the additions grow by 7/4 per level and are dominated by the bottom: T(n) is about a constant times 7<sup>log<sub>2</sub> n</sup> = n<sup>log<sub>2</sub> 7</sup>. The additions change the constant, not the exponent.
           </p>
         </Drawer>
       </Part>
@@ -73,7 +73,7 @@ export default function StrassenPage() {
           'Winograd’s variant needs 15 additions, the fewest possible for seven products.',
         ]}
       >
-        <ModuleLink href="/algorithms/recurrences">Recurrences and the Master Theorem</ModuleLink> for T(n) = 7T(n/2) + n², and{' '}
+        <ModuleLink href="/algorithms/recurrences">Recurrences and the Master Theorem</ModuleLink> for T(n) = 7T(n/2) + n<sup>2</sup>, and{' '}
         <Link href="/fast-multiplication/hunting-for-shortcuts" className={LINK}>Hunting for Shortcuts</Link> for how schemes like this are found and checked.
       </Closing>
     </FastMultiplicationPageLayout>

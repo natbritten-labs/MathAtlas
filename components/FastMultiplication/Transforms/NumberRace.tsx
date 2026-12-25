@@ -61,7 +61,7 @@ export function NumberRace() {
     <DemoFrame>
       <div ref={box} />
       <Board>
-        <Caption>Time for one multiplication of two random numbers, measured on this device, best of several runs. Both scales grow by powers: a straight line of slope 2 means time grows like n².</Caption>
+        <Caption>Time for one multiplication of two random numbers, measured on this device, best of several runs. Both scales grow by powers: a straight line of slope 2 means time grows like n<sup>2</sup>.</Caption>
         <PixelSvg height={(w) => Math.min(320, Math.max(220, w * 0.55))} label="Measured time against number of digits for each method">
           {(w, h) => {
             const box = { left: 52, right: w - 12, top: 26, bottom: h - 34 };

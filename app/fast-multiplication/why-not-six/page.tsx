@@ -16,7 +16,7 @@ export default function NotSixPage() {
   return (
     <FastMultiplicationPageLayout slug="why-not-six">
       <Opening title="Why Not Six?">
-        If seven products are enough for 2 × 2 matrices, why not six, which would give an exponent of log₂ 6 ≈ 2.585? Because six is impossible, and that can be checked by trying everything. For larger sizes, though, nobody knows the
+        If seven products are enough for 2 × 2 matrices, why not six, which would give an exponent of log<sub>2</sub> 6 ≈ 2.585? Because six is impossible, and that can be checked by trying everything. For larger sizes, though, nobody knows the
         fewest, and the gaps are wide.
       </Opening>
 

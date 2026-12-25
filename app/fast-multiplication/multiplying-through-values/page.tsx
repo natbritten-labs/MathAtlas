@@ -32,7 +32,7 @@ export default function ThroughValuesPage() {
           programs use complex roots instead and round carefully at the end.
         </Prose>
         <Fact kind="Fact">
-          A polynomial of degree less than N is fixed by its values at N points. With N roots of unity, the fast Fourier transform finds all N values in about N log N steps instead of N², and the inverse transform goes back just as quickly.
+          A polynomial of degree less than N is fixed by its values at N points. With N roots of unity, the fast Fourier transform finds all N values in about N log N steps instead of N<sup>2</sup>, and the inverse transform goes back just as quickly.
         </Fact>
       </Part>
 
@@ -50,7 +50,7 @@ export default function ThroughValuesPage() {
 
       <Part
         title="How Far Down It Goes"
-        intro="Since 1962 the bound for multiplying n-digit numbers has fallen from n² towards n. Move along the length and compare the overheads."
+        intro={<>Since 1962 the bound for multiplying n-digit numbers has fallen from n<sup>2</sup> towards n. Move along the length and compare the overheads.</>}
         demo={<TapeBounds />}
         minHeight={700}
       >

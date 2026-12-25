@@ -67,10 +67,10 @@ export function SchonhageTwoForOne() {
           <DemoStat value={worst.toPrecision(2)} label="largest error in the table" />
         </div>
         <DemoCallout>
-          {schonhageProducts(k, n)} products instead of {schonhageExact(k, n)}: the dot product comes almost free, hidden in the part of each product proportional to ε². The table is off by at most {worst.toPrecision(2)}, and the error shrinks with ε.
+          {schonhageProducts(k, n)} products instead of {schonhageExact(k, n)}: the dot product comes almost free, hidden in the part of each product proportional to ε<sup>2</sup>. The table is off by at most {worst.toPrecision(2)}, and the error shrinks with ε.
         </DemoCallout>
         <DemoNote>
-          Arnold Schönhage used this in 1981 to show that even two products with no exact saving between them can lower ω, once used many times over. The next lesson turns his example into the bound ω &lt; 2.55. Reading the dot product from the ε² parts
+          Arnold Schönhage used this in 1981 to show that even two products with no exact saving between them can lower ω, once used many times over. The next lesson turns his example into the bound ω &lt; 2.55. Reading the dot product from the ε<sup>2</sup> parts
           amplifies rounding, so with ε very small the computer’s value of it drifts.
         </DemoNote>
       </DemoControls>

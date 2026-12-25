@@ -1,13 +1,13 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { Fragment, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, LabeledSlider } from '@/components/shared/DemoControls';
 import { W_SCHEME, W_TARGET, borderTensor, evaluate, worstError, type Laurent } from '@/lib/fast-multiplication/border';
 import { Board, Caption, Key } from '../shared/Kit';
 import { INK } from '../shared/palette';
 
 const CELLS = borderTensor(W_SCHEME);
-const NAMES = ['x₀y₀', 'x₀y₁', 'x₁y₀', 'x₁y₁'];
+const NAMES = [[0, 0], [0, 1], [1, 0], [1, 1]].map(([i, j]) => <Fragment key={`${i}${j}`}>x<sub>{i}</sub>y<sub>{j}</sub></Fragment>);
 
 /** A polynomial in ε written out: 1 + ε − ε², with ε⁻¹ for negative powers. */
 function Poly({ p }: { p: Laurent }) {

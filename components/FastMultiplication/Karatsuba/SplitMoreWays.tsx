@@ -1,13 +1,14 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { Fragment, useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { readDigits, toomCook, toomExponent } from '@/lib/fast-multiplication/numbers';
 import { Axes, Board, Caption, Key, PixelSvg, TextField, linear, whole } from '../shared/Kit';
 import { INK } from '../shared/palette';
 
-const term = (c: bigint, k: number) => (k === 0 ? `${c}` : k === 1 ? `${c}t` : `${c}t${'⁰¹²³⁴⁵⁶⁷⁸⁹'[k]}`);
-const polynomial = (cs: readonly bigint[]) => cs.map((c, k) => term(c, k)).reverse().join(' + ');
+const term = (c: bigint, k: number) => (k === 0 ? `${c}` : k === 1 ? `${c}t` : <>{`${c}t`}<sup>{k}</sup></>);
+const polynomial = (cs: readonly bigint[]) =>
+  cs.map((c, k) => ({ c, k })).reverse().map(({ c, k }, i) => <Fragment key={k}>{i > 0 && ' + '}{term(c, k)}</Fragment>);
 
 /** Toom and Cook: cut each number into k pieces, multiply values at 2k − 1 points, and rebuild. */
 export function SplitMoreWays() {

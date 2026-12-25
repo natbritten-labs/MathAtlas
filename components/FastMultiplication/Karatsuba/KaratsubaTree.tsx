@@ -77,7 +77,7 @@ export function KaratsubaTree() {
           </div>
         </div>
         <Growth />
-        <Key items={[[INK.product, 'single-digit products'], [INK.add, 'products still being split'], [INK.wrong, 'school method: n²'], [INK.c, <>Karatsuba: about n<sup>1.585</sup></>]]} />
+        <Key items={[[INK.product, 'single-digit products'], [INK.add, 'products still being split'], [INK.wrong, <>school method: n<sup>2</sup></>], [INK.c, <>Karatsuba: about n<sup>1.585</sup></>]]} />
       </Board>
       <DemoControls>
         <div className="grid gap-3 sm:grid-cols-2">

@@ -70,7 +70,7 @@ export function ExponentMachine() {
             );
           }}
         </PixelSvg>
-        <Key items={[[INK.c, 'works with any numbers'], [INK.a, 'needs complex numbers'], [INK.b, 'works modulo 2 only'], [INK.product, 'Strassen, log₂ 7']]} />
+        <Key items={[[INK.c, 'works with any numbers'], [INK.a, 'needs complex numbers'], [INK.b, 'works modulo 2 only'], [INK.product, <>Strassen, log<sub>2</sub> 7</>]]} />
       </Board>
       <DemoControls>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -98,7 +98,7 @@ export function ExponentMachine() {
           improve by finding a better scheme.
         </DemoCallout>
         <DemoNote>
-          Why 3 log r / log(mnp): a scheme for m × n × p, turned two ways by the symmetries of the tensor and nested, gives an mnp × mnp × mnp scheme with r³ products. Schemes that need complex numbers or work modulo 2 bound ω for those numbers only.
+          Why 3 log r / log(mnp): a scheme for m × n × p, turned two ways by the symmetries of the tensor and nested, gives an mnp × mnp × mnp scheme with r<sup>3</sup> products. Schemes that need complex numbers or work modulo 2 bound ω for those numbers only.
           Nested schemes larger than 4,096 entries are not checked here, to keep the page fast.
         </DemoNote>
       </DemoControls>
