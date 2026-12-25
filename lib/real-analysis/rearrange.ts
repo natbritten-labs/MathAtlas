@@ -73,11 +73,11 @@ export interface Walk {
 }
 
 /**
- * Steer a series of plane vectors to a target. The unused terms wait in queues by direction, and the
+ * Steer a series of plane vectors to a target, which may move. The unused terms wait in queues by direction, and the
  * term whose direction helps most goes next. Every tenth step takes the oldest unused term, so that
  * none is left out for ever.
  */
-export function steerPlane(term: (n: number) => Vec, target: Vec, steps: number, sectors = 24): Walk {
+export function steerPlane(term: (n: number) => Vec, aim: Vec | ((step: number) => Vec), steps: number, sectors = 24): Walk {
   const queues: { items: number[]; head: number }[] = Array.from({ length: sectors }, () => ({ items: [], head: 0 }));
   const used = new Uint8Array(40 * steps + 400);
   let read = 0;
@@ -92,6 +92,7 @@ export function steerPlane(term: (n: number) => Vec, target: Vec, steps: number,
   const path = new Float64Array(2 * steps + 2);
   let [x, y] = [0, 0];
   for (let k = 0; k < steps; k++) {
+    const target = typeof aim === 'function' ? aim(k) : aim;
     while (used[oldest]) oldest++;
     let choice = oldest;
     if (k % 10 !== 9) {
