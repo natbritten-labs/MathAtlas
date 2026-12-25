@@ -1,8 +1,13 @@
-import type { Edge } from './graph';
+import { distances, neighbours, type Edge } from './graph';
+
+const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
 /**
  * Layout by forces: every vertex repels every other, edges pull like springs, and the picture settles. The
  * repulsion is summed with a quadtree (Barnes and Hut, 1986), so that thousands of vertices move at once.
+ * Forces alone leave a large sheet crumpled, so while the picture is hot every vertex is also drawn to stand as far
+ * from a few landmarks as the number of steps to them. The first direction to move in comes from the same lists of
+ * steps, projected to the plane along their two widest directions (Harel and Koren, 2002).
  */
 export class ForceLayout {
   readonly x: Float32Array;
@@ -21,8 +26,10 @@ export class ForceLayout {
   private cm = new Float32Array(0);
   private leaf = new Int32Array(0);
   private nodes = 0;
+  private flat: [Float64Array, Float64Array] | null = null;
+  private readonly landmarks: { v: number; steps: Int32Array }[] = [];
 
-  constructor(readonly n: number, readonly edges: readonly Edge[], rand: () => number, start?: { x: ArrayLike<number>; y: ArrayLike<number> }) {
+  constructor(readonly n: number, readonly edges: readonly Edge[], rand: () => number, start?: { x: ArrayLike<number>; y: ArrayLike<number> }, landmarks = 0) {
     const spread = Math.sqrt(n);
     this.x = Float32Array.from({ length: n }, (_, i) => (start ? start.x[i] : spread * (rand() - 0.5)));
     this.y = Float32Array.from({ length: n }, (_, i) => (start ? start.y[i] : spread * (rand() - 0.5)));
@@ -32,6 +39,94 @@ export class ForceLayout {
     for (const [a, b] of edges) {
       this.mass[a]++;
       this.mass[b]++;
+    }
+    if (landmarks) this.choose(landmarks, rand);
+  }
+
+  /** Landmarks far from one another: each is as many steps as possible from those before it. */
+  private choose(count: number, rand: () => number) {
+    const adj = neighbours({ n: this.n, edges: this.edges });
+    const near = new Float64Array(this.n).fill(Infinity);
+    let v = Math.floor(rand() * this.n);
+    for (let k = 0; k < Math.min(count, this.n); k++) {
+      const steps = distances(adj, [v]);
+      if (k) this.landmarks.push({ v, steps });
+      let far = 0;
+      for (let i = 0; i < this.n; i++) {
+        // Vertices out of reach keep out of the choice: small pieces need no landmark.
+        near[i] = steps[i] < 0 ? Math.min(near[i], 0) : Math.min(k ? near[i] : Infinity, steps[i]);
+        if (near[i] > near[far]) far = i;
+      }
+      v = far;
+    }
+    if (this.landmarks.length > 1) this.flat = this.project(rand);
+  }
+
+  /** The table of steps to the landmarks, seen along the two directions in which it is widest. */
+  private project(rand: () => number): [Float64Array, Float64Array] {
+    const { n, landmarks } = this;
+    const most = landmarks.map(({ steps }) => steps.reduce((a, b) => Math.max(a, b), 0));
+    // Vertices out of reach of the landmarks go past the furthest one.
+    const table = landmarks.map(({ steps }, k) => {
+      const row = Float64Array.from(steps, (d) => (d < 0 ? most[k] + 1 : d));
+      const mean = row.reduce((a, b) => a + b, 0) / n;
+      return row.map((d) => d - mean);
+    });
+    const C = table.map((a) => table.map((b) => a.reduce((s, v, i) => s + v * b[i], 0) / n));
+    const axes: number[][] = [];
+    for (let k = 0; k < 2; k++) {
+      let u = table.map(() => rand() - 0.5);
+      for (let round = 0; round < 60; round++) {
+        u = C.map((r) => r.reduce((s, c, j) => s + c * u[j], 0));
+        for (const a of axes) {
+          const along = a.reduce((s, c, j) => s + c * u[j], 0);
+          u = u.map((c, j) => c - along * a[j]);
+        }
+        const size = Math.hypot(...u) || 1;
+        u = u.map((c) => c / size);
+      }
+      axes.push(u);
+    }
+    return axes.map((u) => Float64Array.from({ length: n }, (_, i) => u.reduce((s, c, k) => s + c * table[k][i], 0))) as [Float64Array, Float64Array];
+  }
+
+  /** Moves every vertex part of the way to where its distances to the landmarks agree best with the steps. */
+  private agree(rate: number) {
+    const { x, y, n, landmarks } = this;
+    let [top, bottom] = [0, 0];
+    for (const { v, steps } of landmarks) {
+      for (let i = 0; i < n; i += 1 + (n >> 9)) {
+        if (steps[i] <= 0) continue;
+        top += Math.hypot(x[i] - x[v], y[i] - y[v]) / steps[i];
+        bottom++;
+      }
+    }
+    const unit = clamp(top / (bottom || 1), 0.5, 3);
+    if (this.flat && this.heat > 0.45) {
+      const [u, v] = this.flat;
+      const wide = (a: ArrayLike<number>) => Array.from({ length: n }, (_, i) => Math.abs(a[i])).reduce((p, q) => Math.max(p, q), 1e-9);
+      const s = (Math.max(...landmarks.map(({ steps }) => steps.reduce((p, q) => Math.max(p, q), 1))) * unit * 0.5) / wide(u);
+      for (let i = 0; i < n; i++) {
+        x[i] += 0.25 * rate * (s * u[i] - x[i]);
+        y[i] += 0.25 * rate * (s * v[i] - y[i]);
+      }
+      return;
+    }
+    for (let i = 0; i < n; i++) {
+      let [sx, sy, sw] = [0, 0, 0];
+      for (const { v, steps } of landmarks) {
+        const d = steps[i];
+        if (d <= 0) continue;
+        const [dx, dy] = [x[i] - x[v], y[i] - y[v]];
+        const r = Math.hypot(dx, dy) || 1e-6;
+        const w = 1 / (d * d);
+        sx += w * (x[v] + (d * unit * dx) / r);
+        sy += w * (y[v] + (d * unit * dy) / r);
+        sw += w;
+      }
+      if (!sw || this.held.has(i)) continue;
+      x[i] += rate * (sx / sw - x[i]);
+      y[i] += rate * (sy / sw - y[i]);
     }
   }
 
@@ -135,6 +230,7 @@ export class ForceLayout {
   step(opening = 0.9): void {
     const { n, x, y, vx, vy, edges, mass } = this;
     if (!n) return;
+    if (this.landmarks.length && this.heat > 0.12 && !this.held.size) this.agree(0.35 * Math.min(1, 1.5 * this.heat));
     const size = this.build();
     for (let i = 0; i < n; i++) {
       const [fx, fy] = this.push(i, size, opening);

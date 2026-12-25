@@ -1,9 +1,11 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { drawAxes, label, makePlot } from '@/components/WavesAndOptics/shared/kit';
+import { tick, ticks } from '@/components/QuantumMechanics/shared/kit';
 import type { Pt } from '@/lib/graph-theory/graph';
 
-export { CanvasBox, Key, Legend, PlayButtons, clamp, cssPoint, disc, drawAxes, drawCurve, label, line, makePlot, polyline, useCanvas } from '@/components/WavesAndOptics/shared/kit';
+export { CanvasBox, Key, Legend, PlayButtons, clamp, cssPoint, disc, drawCurve, label, line, polyline, useCanvas } from '@/components/WavesAndOptics/shared/kit';
 export { DemoCallout, percent, tick, ticks, useSimLoop } from '@/components/QuantumMechanics/shared/kit';
 export { count, several, useStill } from '@/components/Fractals/shared/kit';
 
@@ -92,4 +94,17 @@ export function big(n: bigint): string {
   const s = n.toString();
   if (s.length <= 16) return s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   return `${s[0]}.${s.slice(1, 4)} × 10^{${s.length - 1}}`;
+}
+
+/** Axes with the vertical one named above the plot, where it cannot run into its numbers. */
+export function chart(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  { x, y, xName, yName, xTicks = ticks(x[0], x[1], width < 420 ? 4 : 6), yTicks = ticks(y[0], y[1], 5), fmtX = tick, fmtY = tick, left = 44 }: { x: [number, number]; y: [number, number]; xName: string; yName: string; xTicks?: number[]; yTicks?: number[]; fmtX?: (v: number) => string; fmtY?: (v: number) => string; left?: number },
+) {
+  const plot = makePlot(width, height, x, y, { left, right: 16, top: 30, bottom: 42 });
+  drawAxes(ctx, plot, xTicks, yTicks, { xLabel: xName, fmtX, fmtY });
+  label(ctx, yName, 10, 14, INK.dim);
+  return plot;
 }

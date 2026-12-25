@@ -53,7 +53,7 @@ describe('weak points and connectivity', () => {
       for (const by of ['edges', 'vertices'] as const) {
         const { count, routes, edges, vertices } = separate(g, 0, 1, by);
         expect(routes).toHaveLength(count);
-        const used = routes.flatMap((r) => (by === 'edges' ? r.slice(1).map((v, i) => [r[i], v].sort().join()) : r.slice(1, -1)));
+        const used = routes.flatMap((r) => (by === 'edges' ? r.slice(1).map((v, i) => [r[i], v].sort().join()) : r.slice(1, -1).map(String)));
         expect(new Set(used).size).toBe(used.length);
         for (const r of routes) r.slice(1).forEach((v, i) => expect(g.edges.some((e) => e.includes(v) && e.includes(r[i]))).toBe(true));
         expect(edges.length + vertices.length).toBe(count);

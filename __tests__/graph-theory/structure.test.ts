@@ -5,6 +5,7 @@ import { chromatic, chromaticPolynomial, clashes, coloursUsed, colourWith, count
 import { completeGenus, fewestHandles, genus, heawood, sevenCountries, sevenOnTorus, sevenRound, torusCrossings } from '@/lib/graph-theory/surfaces';
 import { isomorphism, pairsTellApart, refine, sameTally, symmetries } from '@/lib/graph-theory/same';
 import { contract, findMinor, pursuit, territory, treeOfBags, treewidth } from '@/lib/graph-theory/minors';
+import { ForceLayout } from '@/lib/graph-theory/layout';
 import { isPlanar } from '@/lib/graph-theory/planarity';
 import * as P from '@/lib/graph-theory/presets';
 
@@ -192,6 +193,28 @@ describe('minors and width', () => {
         expect(free).toBe(cops <= w);
       }
       expect(bits(all)).toBe(g.n);
+    }
+  });
+});
+
+describe('layout with landmarks', () => {
+  it('unfolds a crumpled sheet from any start', () => {
+    const s = 24;
+    const edges = Array.from({ length: s * s }, (_, i): [number, number][] => [...(i % s < s - 1 ? [[i, i + 1] as [number, number]] : []), ...(i + s < s * s ? [[i, i + s] as [number, number]] : [])]).flat();
+    for (const seed of [1, 2, 3]) {
+      const l = new ForceLayout(s * s, edges, makeRandom(seed), undefined, 24);
+      for (let k = 0; k < 200; k++) l.step();
+      const pairs = Array.from({ length: s * s }, (_, v) => [Math.hypot(v % s, Math.floor(v / s)), Math.hypot(l.x[v] - l.x[0], l.y[v] - l.y[0])]);
+      const m = [0, 1].map((k) => pairs.reduce((q, p) => q + p[k], 0) / pairs.length);
+      const c = (a: number, b: number) => pairs.reduce((q, p) => q + (p[a] - m[a]) * (p[b] - m[b]), 0);
+      expect(c(0, 1) / Math.sqrt(c(0, 0) * c(1, 1))).toBeGreaterThan(0.97);
+    }
+  });
+  it('stays finite with pieces, single vertices and one vertex', () => {
+    for (const [n, e] of [[1, []], [6, [[0, 1], [2, 3]]], [40, []]] as [number, [number, number][]][]) {
+      const l = new ForceLayout(n, e, makeRandom(2), undefined, 24);
+      for (let k = 0; k < 80; k++) l.step();
+      expect([...l.x, ...l.y].every(Number.isFinite)).toBe(true);
     }
   });
 });

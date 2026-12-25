@@ -25,7 +25,7 @@ export const farApart = (p: ArrayLike<number>, q: ArrayLike<number>) => Array.fr
 /** Eigenvalues of the walk's matrix I − D^(−1/2) A D^(−1/2), rising from 0, with its second eigenvector rescaled to the vertices. */
 export function normalisedSpectrum(g: Graph): { values: number[]; second: number[] } {
   const d = degrees(g).map((x) => Math.max(1, x));
-  const M = Array.from({ length: g.n }, (_, i) => Array.from({ length: g.n }, (_, j) => (i === j ? 1 : 0)));
+  const M = Array.from({ length: g.n }, (_, i) => Array.from({ length: g.n }, (_, j): number => (i === j ? 1 : 0)));
   for (const [a, b] of g.edges) M[a][b] = M[b][a] = -1 / Math.sqrt(d[a] * d[b]);
   const { values, vectors } = eigen(M);
   return { values, second: (vectors[1] ?? []).map((v, i) => v / Math.sqrt(d[i])) };
