@@ -71,6 +71,7 @@ The site uses [Vercel Web Analytics](https://vercel.com/docs/analytics/privacy-p
 
 ## License
 
+Code: [MIT](LICENSE). Narration scripts and audio: [CC BY-NC 4.0](LICENSE-CONTENT). The knot tables in `lib/knots/data/` are KnotInfo's data (C. Livingston and A. H. Moore, *KnotInfo: Table of Knot Invariants*, knotinfo.org); cite KnotInfo if you reuse them. The record table in `lib/goldbach/records.ts` comes from the [OEIS](https://oeis.org) (sequences A025018 and A025019), licensed under CC BY-SA 4.0. The numbers of groups in `lib/group-theory/group-counts.ts` come from OEIS sequence A000001, under the same licence.
 
 Some Relativity data and one picture keep the terms of their sources too:
 
@@ -78,4 +79,3 @@ Some Relativity data and one picture keep the terms of their sources too:
 - `lib/relativity/data/union3.ts`: [Union3](https://github.com/rubind/union3_release) (D. Rubin et al.), under its own MIT license.
 - `lib/relativity/data/dimuons.ts`: CMS collaboration, [CERN Open Data record 545](https://opendata.cern.ch/record/545), CC0.
 - `public/lensing/hubble-ultra-deep-field.jpg`: NASA, ESA, and S. Beckwith (STScI) and the HUDF Team, ESA/Hubble, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-Code: [MIT](LICENSE). Narration scripts and audio: [CC BY-NC 4.0](LICENSE-CONTENT). The knot tables in `lib/knots/data/` are KnotInfo's data (C. Livingston and A. H. Moore, *KnotInfo: Table of Knot Invariants*, knotinfo.org); cite KnotInfo if you reuse them. The record table in `lib/goldbach/records.ts` comes from the [OEIS](https://oeis.org) (sequences A025018 and A025019), licensed under CC BY-SA 4.0. The numbers of groups in `lib/group-theory/group-counts.ts` come from OEIS sequence A000001, under the same licence.
