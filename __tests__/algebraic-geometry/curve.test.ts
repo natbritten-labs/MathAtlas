@@ -61,10 +61,7 @@ describe('the shape of a curve', () => {
     const t = performance.now();
     for (let i = 0; i < 20; i++) T(`x^3+y^3-3xy+${i}/100`);
     const cubic = (performance.now() - t) / 20;
-    const u = performance.now();
-    T('(x^2+y^2-1)^3-x^2y^3');
-    const sextic = performance.now() - u;
-    console.log({ cubic, sextic });
+
     expect(cubic).toBeLessThan(60);
   });
 });

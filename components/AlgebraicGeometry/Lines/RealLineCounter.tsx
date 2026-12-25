@@ -9,7 +9,7 @@ import { DemoCallout, INK, listing } from '../shared/kit';
 import { drawGrid, mark, Plane, throughLine } from '../shared/Plane';
 import { SurfaceView } from '../shared/SurfaceView';
 import { CUBIC_SHAPE, SIZE } from './TwentySevenLinesExplorer';
-import { FAMILY, sceneLines, troubleText } from './shared';
+import { FAMILY, sceneLines, troubleText } from '../shared/cubicLines';
 
 const PAIRS: { mid: [number, number]; along: [number, number]; name: string }[] = [
   { mid: [0.15, 1.35], along: [1, 0.25], name: '1 and 2' },

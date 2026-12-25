@@ -1,9 +1,9 @@
 import type { LineId } from '@/lib/algebraic-geometry/cubicSurface';
 import { linesMeet } from '@/lib/algebraic-geometry/cubicSurface';
 import { conicThrough, conicPath } from '@/lib/algebraic-geometry/conics';
-import { INK, polyline } from '../shared/kit';
-import { throughLine, type Frame } from '../shared/Plane';
-import { family } from './shared';
+import { INK, polyline } from './kit';
+import { throughLine, type Frame } from './Plane';
+import { family } from './cubicLines';
 
 /** The plane picture behind the 27 lines: lines through two points, conics through five. */
 export function drawSix(ctx: CanvasRenderingContext2D, f: Frame, pts: readonly (readonly [number, number])[], show: (id: LineId) => boolean, chosen: LineId | null) {

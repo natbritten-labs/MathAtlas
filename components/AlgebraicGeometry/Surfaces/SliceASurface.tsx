@@ -10,6 +10,7 @@ import { surfaceData, type Vec3 } from '@/lib/algebraic-geometry/surface';
 import { VIOLET_LOOK } from '@/lib/algebraic-geometry/shade';
 import { SURFACE_PRESETS } from '@/lib/algebraic-geometry/surfaces';
 import { DemoCallout, disc, INK, words } from '../shared/kit';
+import { pieceText } from '../shared/curves';
 import { inkCurve, mark, Plane } from '../shared/Plane';
 import { SurfaceView } from '../shared/SurfaceView';
 
@@ -85,7 +86,7 @@ export function SliceASurface() {
         <DemoCallout>
           {c ? (
             <p>
-              The slice is a plane curve of degree {degree(section)}, the same degree as the surface{degree(section) < degree(p) ? ' at most' : ''}. In the whole plane it has {words(c.closed, 'closed loop')}, {words(c.unbounded, 'branch', 'branches')} that run off to infinity{c.isolated ? ` and ${words(c.isolated, 'isolated point')}` : ''}.{' '}
+              The slice is a plane curve of degree {degree(section)}, the same degree as the surface{degree(section) < degree(p) ? ' at most' : ''}. In the whole plane it has {pieceText(c)}.{' '}
               {c.singular.length ? `It has ${words(c.singular.length, 'singular point')}, ringed in red: the plane passes through a singular point of the surface, or just touches it there.` : 'The curve is smooth.'}
             </p>
           ) : (

@@ -2,8 +2,8 @@
 
 import React from 'react';
 import { affineLine, linesMeet, LINE_IDS, type CubicSurface, type LineId } from '@/lib/algebraic-geometry/cubicSurface';
-import type { SceneLine } from '../shared/surfaceRenderer';
-import { INK } from '../shared/kit';
+import type { SceneLine } from './surfaceRenderer';
+import { INK } from './kit';
 
 /** Lines from the six points are green, from conics amber, from pairs of points sky. */
 export const FAMILY = {

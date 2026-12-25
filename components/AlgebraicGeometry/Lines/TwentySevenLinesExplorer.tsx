@@ -8,8 +8,8 @@ import type { SurfaceShape } from '@/lib/algebraic-geometry/surface';
 import { DemoCallout, Key, Legend } from '../shared/kit';
 import { Plane } from '../shared/Plane';
 import { SurfaceView } from '../shared/SurfaceView';
-import { drawSix } from './plane';
-import { FAMILY, MeetingGraph, sceneLines, troubleText } from './shared';
+import { drawSix } from '../shared/sixPoints';
+import { FAMILY, MeetingGraph, sceneLines, troubleText } from '../shared/cubicLines';
 
 export const CUBIC_SHAPE: SurfaceShape = { degree: 3, exponents: MONO4.map(([a, b, c]) => [a, b, c]) };
 /** Units of the picture for one unit of W = 1. */

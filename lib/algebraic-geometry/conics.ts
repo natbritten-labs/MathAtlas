@@ -103,3 +103,64 @@ export const isSingularConic = (q: Conic) => {
   const size = Math.max(...m.flat().map(Math.abs));
   return Math.abs(determinantOf(m)) < 1e-9 * size ** 3;
 };
+
+export type L3 = readonly [number, number, number];
+export const cross3 = (a: readonly number[], b: readonly number[]): L3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+export const dot3 = (a: readonly number[], b: readonly number[]) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const unit3 = (v: L3): L3 => {
+  const l = Math.hypot(...v) || 1;
+  return [v[0] / l, v[1] / l, v[2] / l];
+};
+/** The line a x + b y + c = 0 through two points. */
+export const lineThrough = (p: Pt, q: Pt): L3 => unit3(cross3([...p, 1], [...q, 1]));
+export const meetOf = (l: L3, m: L3): L3 => unit3(cross3(l, m));
+/** The ordinary point of homogeneous coordinates, or null when it is at infinity. */
+export const affine = (v: L3): [number, number] | null => (Math.abs(v[2]) < 1e-9 * Math.hypot(v[0], v[1]) ? null : [v[0] / v[2], v[1] / v[2]]);
+
+/** The conic that touches five lines: the dual of the conic through five points. Also gives the points of contact. */
+export function conicTouching(lines: readonly L3[]): { conic: Conic; contacts: L3[] } | null {
+  const { basis, pivot } = nullspace(lines.map(([a, b, c]) => [a * a, a * b, b * b, a * c, b * c, c * c]), 6);
+  if (basis.length !== 1 || pivot < 1e-9) return null;
+  const m = conicMatrix(basis[0] as Conic);
+  const size = Math.max(...m.flat().map(Math.abs));
+  if (Math.abs(determinantOf(m)) < 1e-9 * size ** 3) return null;
+  const rows = [cross3(m[1], m[2]), cross3(m[2], m[0]), cross3(m[0], m[1])]; // the adjugate, which is the point conic
+  const q = [rows[0][0], 2 * rows[0][1], rows[1][1], 2 * rows[0][2], 2 * rows[1][2], rows[2][2]];
+  const top = Math.max(...q.map(Math.abs));
+  return { conic: q.map((v) => v / top) as Conic, contacts: lines.map((l) => unit3([dot3(m[0], l), dot3(m[1], l), dot3(m[2], l)])) };
+}
+/** The second tangent to a conic from a point on one of its tangents. */
+export function otherTangent(q: Conic, from: L3, tangent: L3): L3 {
+  const m = conicMatrix(q);
+  const adj = [cross3(m[1], m[2]), cross3(m[2], m[0]), cross3(m[0], m[1])];
+  const contact: L3 = [dot3(adj[0], tangent), dot3(adj[1], tangent), dot3(adj[2], tangent)];
+  const polar: L3 = [dot3(m[0], from), dot3(m[1], from), dot3(m[2], from)];
+  // the polar of the point joins the two contacts: take any other point of it, and solve for where it meets the conic again
+  const d = unit3(contact);
+  const other = cross3(polar, [d[1], -d[0], 0.37]);
+  const Q = (a: readonly number[], b: readonly number[]) => a[0] * dot3(m[0], b) + a[1] * dot3(m[1], b) + a[2] * dot3(m[2], b);
+  const second: L3 = [0, 1, 2].map((i) => other[i] * -2 * Q(contact, other) + contact[i] * Q(other, other)) as unknown as L3;
+  return unit3([dot3(m[0], second), dot3(m[1], second), dot3(m[2], second)]);
+}
+
+/** The sixty ways to join six points into a hexagon, each as an order that starts with point 0. */
+export const HEXAGONS: number[][] = (() => {
+  const out: number[][] = [];
+  const go = (path: number[]) => {
+    if (path.length === 6) {
+      if (path[1] < path[5]) out.push(path);
+      return;
+    }
+    for (let i = 1; i < 6; i++) if (!path.includes(i)) go([...path, i]);
+  };
+  go([0]);
+  return out;
+})();
+/** Where the opposite sides of a hexagon meet, and how far those three points are from lying on a line (0 for a perfect line). */
+export function pascal(points: readonly Pt[], order: readonly number[]): { meets: L3[]; line: L3; bend: number } {
+  const side = (i: number) => lineThrough(points[order[i % 6]], points[order[(i + 1) % 6]]);
+  const meets = [0, 1, 2].map((i) => meetOf(side(i), side(i + 3)));
+  const pairs = [[0, 1], [0, 2], [1, 2]].map(([i, j]) => cross3(meets[i], meets[j]));
+  const line = unit3(pairs.reduce((m, v) => (Math.hypot(...v) > Math.hypot(...m) ? v : m)));
+  return { meets, line, bend: Math.abs(dot3(meets[0], cross3(meets[1], meets[2]))) / (Math.max(...pairs.map((v) => Math.hypot(...v))) || 1) };
+}

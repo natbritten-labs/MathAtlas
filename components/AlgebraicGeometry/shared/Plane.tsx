@@ -190,11 +190,11 @@ export function drawGrid(ctx: CanvasRenderingContext2D, f: Frame) {
     ctx.moveTo(px, 0);
     ctx.lineTo(px, f.height);
     ctx.stroke();
-    if (k && px > 14 && px < f.width - 90) {
+    if (px > 30 && px < f.width - 90) {
       ctx.fillStyle = INK.muted;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'bottom';
-      ctx.fillText(write(k * step), px, clamp(f.y(0) + 15, 14, f.height - 4));
+      ctx.fillText(write(k * step), px, f.height - 5);
     }
   }
   for (let k = Math.ceil(y0 / step); k * step <= y1; k++) {
@@ -204,11 +204,11 @@ export function drawGrid(ctx: CanvasRenderingContext2D, f: Frame) {
     ctx.moveTo(0, py);
     ctx.lineTo(f.width, py);
     ctx.stroke();
-    if (k && py > 14 && py < f.height - 50) {
+    if (py > 14 && py < f.height - 26) {
       ctx.fillStyle = INK.muted;
-      ctx.textAlign = 'right';
+      ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
-      ctx.fillText(write(k * step), clamp(f.x(0) - 5, 26, f.width - 4), py);
+      ctx.fillText(write(k * step), 6, py);
     }
   }
   ctx.restore();

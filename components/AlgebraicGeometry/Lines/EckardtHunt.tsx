@@ -7,9 +7,9 @@ import { VIOLET_LOOK } from '@/lib/algebraic-geometry/shade';
 import { DemoCallout, listing } from '../shared/kit';
 import { Plane } from '../shared/Plane';
 import { SurfaceView } from '../shared/SurfaceView';
-import { drawSix } from './plane';
+import { drawSix } from '../shared/sixPoints';
 import { CUBIC_SHAPE, SIZE } from './TwentySevenLinesExplorer';
-import { FAMILY, sceneLines, troubleText } from './shared';
+import { FAMILY, sceneLines, troubleText } from '../shared/cubicLines';
 
 type P = [number, number][];
 const START: P = [[0.35, 0.2], [0.1, 1.9], [1.75, 0.55], [1.1, -1.5], [-1.35, -1.45], [-1.7, 0.85]];
