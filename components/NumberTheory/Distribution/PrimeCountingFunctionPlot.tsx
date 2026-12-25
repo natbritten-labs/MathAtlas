@@ -81,10 +81,10 @@ export function PrimeCountingFunctionPlot() {
             );
           }}
         </PixelSvg>
-        <Key items={[[INK.prime, 'true count (steps)'], [COLOURS.ln, 'x ⁄ ln x (long dashes)'], [COLOURS.li, 'li(x) (dots)'], [COLOURS.r, 'Riemann’s R(x) (plain line)']]} />
+        <Key items={[[INK.prime, 'true count (steps)'], [COLOURS.ln, 'x / ln x (long dashes)'], [COLOURS.li, 'li(x) (dots)'], [COLOURS.r, 'Riemann’s R(x) (plain line)']]} />
         <Readings>
           <Reading name={`Primes up to ${count(x)}`} colour={INK.prime}>{bits ? count(total) : 'counting'}</Reading>
-          <Reading name="x ⁄ ln x" colour={COLOURS.ln}>{count(Math.round(g.ln))}</Reading>
+          <Reading name="x / ln x" colour={COLOURS.ln}>{count(Math.round(g.ln))}</Reading>
           <Reading name="li(x)" colour={COLOURS.li}>{count(Math.round(g.li))}</Reading>
           <Reading name="Riemann’s R(x)" colour={COLOURS.r}>{count(Math.round(g.r))}</Reading>
         </Readings>
@@ -94,7 +94,7 @@ export function PrimeCountingFunctionPlot() {
         <div className="flex flex-wrap gap-2">{[2, 3, 4, 5, 6, 7].map((k) => <ActionButton key={k} onClick={() => setSlide(100 * k)}>{count(10 ** k)}</ActionButton>)}</div>
         <DemoCallout>
           {bits
-            ? `Of the first ${count(x)} numbers, ${count(total)} are prime. The guess x ⁄ ln x is off by ${count(Math.abs(Math.round(total - g.ln)))}, li(x) by ${count(Math.abs(Math.round(total - g.li)))} and Riemann’s R(x) by ${count(Math.abs(Math.round(total - g.r)))}.`
+            ? `Of the first ${count(x)} numbers, ${count(total)} are prime. The guess x / ln x is off by ${count(Math.abs(Math.round(total - g.ln)))}, li(x) by ${count(Math.abs(Math.round(total - g.li)))} and Riemann’s R(x) by ${count(Math.abs(Math.round(total - g.r)))}.`
             : `Sieving ${plural(LIMIT, 'number')}…`}
         </DemoCallout>
         <DemoNote>In this range li(x) is always above the true count. Littlewood proved in 1914 that it falls below infinitely often, though nobody has found a place where it does.</DemoNote>

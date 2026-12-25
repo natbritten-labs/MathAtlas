@@ -116,7 +116,7 @@ export function ContinuedFractionBuilder() {
           {exact
             ? 'The expansion ends here, because the number is a fraction. Unfolding it is Euclid’s algorithm.'
             : next !== null && next >= BigInt(10)
-              ? `The next term, ${showBig(next, 14)}, is large. Leaving out 1 ⁄ ${showBig(next, 14)} changes very little, so this fraction is better than its size suggests.`
+              ? `The next term, ${showBig(next, 14)}, is large. Leaving out 1 / ${showBig(next, 14)} changes very little, so this fraction is better than its size suggests.`
               : `The next term is only ${next}, so cutting here leaves out a good deal. A fraction gains most when the term after it is large.`}
         </DemoCallout>
         <DemoNote>{ends ? 'Fractions always end.' : 'The number is worked out to 200 decimals, and every term shown is certain.'} The cuts are called convergents. Each is closer to the number than any fraction with a smaller bottom.</DemoNote>

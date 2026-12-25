@@ -29,7 +29,7 @@ export default function PythagoreanTriplesPage() {
           Every triangle with whole sides, a right angle and no common factor has sides <em>m</em><sup>2</sup> − <em>n</em><sup>2</sup>, 2<em>mn</em> and <em>m</em><sup>2</sup> + <em>n</em><sup>2</sup>, for exactly one pair <em>m</em> &gt; <em>n</em> &gt; 0 without a common factor, one even and one odd.
         </Fact>
         <Prose>
-          The line of slope <em>n</em> ⁄ <em>m</em> leads to this triangle. On a curve given by an equation of degree two, one rational point always leads to all the others. Curves of degree three behave quite differently, and they are among the most studied objects in number theory.
+          The line of slope <em>n</em> / <em>m</em> leads to this triangle. On a curve given by an equation of degree two, one rational point always leads to all the others. Curves of degree three behave quite differently, and they are among the most studied objects in number theory.
         </Prose>
       </Part>
 

@@ -64,7 +64,7 @@ export default function TestingPage() {
         minHeight={900}
       >
         <Fact kind="Theorem" name="Lucas’s test">
-          Let <em>n</em> &gt; 1. If some <em>g</em> has <em>g</em><sup><em>n</em>−1</sup> ≡ 1 (mod <em>n</em>), and <em>g</em><sup>(<em>n</em>−1)⁄<em>q</em></sup> is not 1 for any prime <em>q</em> dividing <em>n</em> − 1, then <em>n</em> is prime.
+          Let <em>n</em> &gt; 1. If some <em>g</em> has <em>g</em><sup><em>n</em>−1</sup> ≡ 1 (mod <em>n</em>), and <em>g</em><sup>(<em>n</em>−1)/<em>q</em></sup> is not 1 for any prime <em>q</em> dividing <em>n</em> − 1, then <em>n</em> is prime.
         </Fact>
       </Part>
 

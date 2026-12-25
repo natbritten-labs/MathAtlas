@@ -3,7 +3,7 @@ import { gcd } from './divisibility';
 
 export type Triple = readonly [number, number, number];
 
-/** The primitive triple of a fraction m ⁄ n with m > n > 0 and no common factor, odd leg first. */
+/** The primitive triple of a fraction m / n with m > n > 0 and no common factor, odd leg first. */
 export function tripleFrom(m: number, n: number): Triple {
   const [a, b, c] = [m * m - n * n, 2 * m * n, m * m + n * n];
   const [x, y, z] = (m * n) % 2 ? [a / 2, b / 2, c / 2] : [a, b, c];
@@ -50,10 +50,10 @@ export function primitiveTriples(limit: number): number[] {
 /** A curve x² + k·y² = r with, where there is one, a whole point to start from. */
 export interface Conic { k: number; r: number; start: [number, number] | null }
 
-/** The second point where a line of slope p ⁄ q through the start meets the curve, as numerators over a common denominator. */
+/** The second point where a line of slope p / q through the start meets the curve, as numerators over a common denominator. */
 export function secondPoint({ k, start }: Conic, p: number, q: number): [number, number, number] {
   const [x0, y0] = start!;
-  // (x0 + qt)² + k(y0 + pt)² = r gives t = −2(q·x0 + k·p·y0) ⁄ (q² + k·p²).
+  // (x0 + qt)² + k(y0 + pt)² = r gives t = −2(q·x0 + k·p·y0) / (q² + k·p²).
   const w = q * q + k * p * p;
   const t = -2 * (q * x0 + k * p * y0);
   const [x, y] = [x0 * w + q * t, y0 * w + p * t];

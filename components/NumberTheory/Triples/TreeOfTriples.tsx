@@ -149,7 +149,7 @@ export function TreeOfTriples() {
           {same === 0
             ? `Always the first child: the long leg and the longest side stay 1 apart, ${count(b)} and ${count(c)}.`
             : same === 1
-              ? `Always the second child: the two legs stay 1 apart, ${count(Math.min(a, b))} and ${count(Math.max(a, b))}. The triangle comes ever closer to half a square, and ${count(c)} ⁄ ${count(Math.min(a, b))} to √2.`
+              ? `Always the second child: the two legs stay 1 apart, ${count(Math.min(a, b))} and ${count(Math.max(a, b))}. The triangle comes ever closer to half a square, and ${count(c)} / ${count(Math.min(a, b))} to √2.`
               : same === 2
                 ? `Always the third child: one leg and the longest side stay 2 apart, ${count(a)} and ${count(c)}.`
                 : path.length === 0

@@ -8,7 +8,7 @@ export const mulG = ([a, b]: G, [c, d]: G): G => [a * c - b * d, a * d + b * c];
 const subG = ([a, b]: G, [c, d]: G): G => [a - c, b - d];
 const round = (v: number) => Math.round(v) || 0;
 
-/** Quotient and remainder with N(remainder) ≤ N(b) ⁄ 2, by rounding a ⁄ b to the nearest Gaussian integer. */
+/** Quotient and remainder with N(remainder) ≤ N(b) / 2, by rounding a / b to the nearest Gaussian integer. */
 export function divG(a: G, b: G): { q: G; r: G } {
   const n = normG(b);
   const [x, y] = mulG(a, [b[0], -b[1]]);

@@ -58,10 +58,10 @@ export function BertrandsPostulateDemo() {
             segment(ctx, left, base, right, base, INK.axis);
             segment(ctx, X(q), 14, X(q), base, INK.white, 1.2, [4, 3]);
             text(ctx, String(q), clamp(X(q), left + 14, right - 14), 7, { size: 12, colour: INK.white, mono: true });
-            ([[0, '0'], [(2 * n) / 3, '2n⁄3'], [n, 'n'], [2 * n, '2n']] as const).forEach(([v, s]) => { segment(ctx, X(v), base, X(v), base + 6, INK.axis); text(ctx, s, X(v), base + 16, { size: 12, align: v === 0 ? 'left' : v === 2 * n ? 'right' : 'center' }); text(ctx, String(Math.round(v)), X(v), base + 31, { size: 11, colour: INK.dim, align: v === 0 ? 'left' : v === 2 * n ? 'right' : 'center' }); });
+            ([[0, '0'], [(2 * n) / 3, '2n/3'], [n, 'n'], [2 * n, '2n']] as const).forEach(([v, s]) => { segment(ctx, X(v), base, X(v), base + 6, INK.axis); text(ctx, s, X(v), base + 16, { size: 12, align: v === 0 ? 'left' : v === 2 * n ? 'right' : 'center' }); text(ctx, String(Math.round(v)), X(v), base + 31, { size: 11, colour: INK.dim, align: v === 0 ? 'left' : v === 2 * n ? 'right' : 'center' }); });
           }}
         />
-        <Key items={[[INK.prime, 'between n and 2n: once each'], [INK.bad, 'from 2n⁄3 to n: never (hollow)'], [INK.other, 'below that: at most once'], [INK.third, 'up to √(2n): small powers']]} />
+        <Key items={[[INK.prime, 'between n and 2n: once each'], [INK.bad, 'from 2n/3 to n: never (hollow)'], [INK.other, 'below that: at most once'], [INK.third, 'up to √(2n): small powers']]} />
         <p className="rounded-lg p-3 text-sm" style={{ background: INK.panel }}>
           Touch a prime. <strong style={{ color: colour[zone(q)] }}>{q}</strong> goes into (2n)! {plural(twice, 'time')} and into n! {plural(single, 'time')}. C(2n, n) is (2n)! divided by n! twice, so {twice} − 2 × {single} = <strong>{twice - 2 * single}</strong> {twice - 2 * single === 1 ? 'is' : 'are'} left.
         </p>
@@ -76,7 +76,7 @@ export function BertrandsPostulateDemo() {
                 <rect x={4} y={36} width={Math.max(0, least * s)} height={14} fill={INK.good} />
                 <rect x={4} y={60} width={most * s} height={14} fill="none" stroke={INK.bad} strokeWidth={2} />
                 <text x={8} y={47} fontSize={11} fill={INK.background}>{least * s > 170 ? 'it must weigh at least this' : ''}</text>
-                <text x={10} y={71} fontSize={11} fill={INK.text}>{most * s > 200 ? 'primes up to 2n⁄3 can carry this' : ''}</text>
+                <text x={10} y={71} fontSize={11} fill={INK.text}>{most * s > 200 ? 'primes up to 2n/3 can carry this' : ''}</text>
                 <text x={4} y={91} fontSize={11} fill={INK.dim}>top bar: the coefficient itself, {total.toFixed(1)} digits’ worth</text>
               </>
             );
@@ -94,10 +94,10 @@ export function BertrandsPostulateDemo() {
         <div className="flex flex-wrap gap-2">{[5, 30, 120, 467, 468, 1000].map((v) => <ActionButton key={v} onClick={() => setN(v)}>n = {v}</ActionButton>)}</div>
         <DemoCallout tone={inverted ? 'emerald' : undefined}>
           {inverted
-            ? `The coefficient weighs at least ${least.toFixed(1)}, and primes up to 2n⁄3 can supply at most ${most.toFixed(1)}. Something between n and 2n has to carry the rest. The gap only widens from here, so this works for every larger n.`
+            ? `The coefficient weighs at least ${least.toFixed(1)}, and primes up to 2n/3 can supply at most ${most.toFixed(1)}. Something between n and 2n has to carry the rest. The gap only widens from here, so this works for every larger n.`
             : `The two bounds do not settle n = ${n}. But ${plural(between.length, 'prime')} can be found by looking: ${between.slice(0, 5).join(', ')}${between.length > 5 ? ` … ${between[between.length - 1]}` : ''}. The chain 2, 3, 5, 7, 13, 23, 43, 83, 163, 317, 631, each less than twice the one before, covers all small cases.`}
         </DemoCallout>
-        <DemoNote>For n above 2, a prime between 2n⁄3 and n goes into (2n)! twice and into n! once, so it always cancels. The weighing starts to work at n = 468. Joseph Bertrand checked the claim up to three million in 1845, Chebyshev proved it, and Paul Erdős found this proof as a student in 1932.</DemoNote>
+        <DemoNote>For n above 2, a prime between 2n/3 and n goes into (2n)! twice and into n! once, so it always cancels. The weighing starts to work at n = 468. Joseph Bertrand checked the claim up to three million in 1845, Chebyshev proved it, and Paul Erdős found this proof as a student in 1932.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

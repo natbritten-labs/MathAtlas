@@ -84,7 +84,7 @@ export function EuclideanAlgorithmStepper() {
             <Reading name="Largest common divisor" colour={INK.good}>{g}</Reading>
             <Reading name="Divisions">{a === b ? 1 : steps.length}</Reading>
             <Reading name="Squares">{all.length}</Reading>
-            <Reading name="In lowest terms">{a / g} ⁄ {b / g}</Reading>
+            <Reading name="In lowest terms">{a / g} / {b / g}</Reading>
           </Readings>
         </Panels>
       </Board>

@@ -23,7 +23,7 @@ export function EulerProductExplorer() {
   return (
     <DemoFrame>
       <Board>
-        <Caption>Tile n has area 1 ⁄ n<sup>{s.toFixed(2)}</sup>. A tile lights up when its number can be built from the primes you have switched on.</Caption>
+        <Caption>Tile n has area 1 / n<sup>{s.toFixed(2)}</sup>. A tile lights up when its number can be built from the primes you have switched on.</Caption>
         <Stage
           height="clamp(280px, 46vw, 400px)"
           label={`Tiles for the numbers 1 to ${MOST}; those built from ${on.join(', ') || 'no primes'} are lit.`}
@@ -62,7 +62,7 @@ export function EulerProductExplorer() {
         <Key items={[...on.slice(0, 6).map((p) => [piece(PRIMES.indexOf(p)), `least prime ${p}`] as const), [alpha('#94a3b8', 0.3), 'not yet built']]} />
         <div className="rounded-lg p-3 text-sm" style={{ background: INK.panel }}>
           <p className="font-mono [overflow-wrap:anywhere]">{on.length ? on.map((p, i) => <React.Fragment key={p}>{i > 0 && ' × '}<span style={{ color: piece(PRIMES.indexOf(p)) }}>{(1 / (1 - p ** -s)).toFixed(4)}</span></React.Fragment>) : '1'} = <strong>{product.toFixed(5)}</strong></p>
-          <Caption>One factor 1 ⁄ (1 − 1 ⁄ p<sup>s</sup>) for each prime. The product is the area of all lit tiles, including those beyond the picture.</Caption>
+          <Caption>One factor 1 / (1 − 1 / p<sup>s</sup>) for each prime. The product is the area of all lit tiles, including those beyond the picture.</Caption>
         </div>
         <Readings>
           <Reading name="Lit, all the way to infinity" colour={INK.prime}>{product.toFixed(5)}</Reading>
@@ -83,7 +83,7 @@ export function EulerProductExplorer() {
         <DemoCallout tone={s === 1 ? 'amber' : undefined}>
           {s === 1
             ? `At s = 1 all the tiles together have infinite area, yet any finite set of primes claims only a finite part: here ${product.toFixed(3)}. So finitely many primes can never build every number. That is Euler’s proof that there are infinitely many.`
-            : `${on.length ? `${list(on)} ${on.length === 1 ? 'claims' : 'claim'}` : 'With no primes, only 1 is lit. That is'} ${((100 * product) / whole).toFixed(2)}% of the total area. ${s === 2 ? 'At s = 2 the total is π² ⁄ 6.' : 'Every number is a product of primes in just one way, so with all primes switched on each tile is lit exactly once.'}`}
+            : `${on.length ? `${list(on)} ${on.length === 1 ? 'claims' : 'claim'}` : 'With no primes, only 1 is lit. That is'} ${((100 * product) / whole).toFixed(2)}% of the total area. ${s === 2 ? 'At s = 2 the total is π² / 6.' : 'Every number is a product of primes in just one way, so with all primes switched on each tile is lit exactly once.'}`}
         </DemoCallout>
         <DemoNote>The picture holds the first {plural(MOST, 'tile')}. Euler found this product in 1737.</DemoNote>
       </DemoControls>

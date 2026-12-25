@@ -113,7 +113,7 @@ export function QuadraticResidueGrid() {
         <OptionGroup aria-label="Number to ask about" value={a} options={FIXED.map((v) => ({ value: v as number, label: sign(v) }))} onValueChange={setA} />
         <div className="flex flex-wrap gap-2"><ActionButton onClick={() => setX((at + 1) % p)}>Next hour</ActionButton><ActionButton onClick={() => move((i + 1) % PRIMES.length)}>Next prime</ActionButton></div>
         <DemoCallout>{`Opposite hours x and ${p} − x have the same square, so squaring folds the clock in two. Besides 0, ${half} hours are squares and ${half} are not. In the columns, whole blocks agree: ${says}.`}</DemoCallout>
-        <DemoNote>Euler’s test: raise a number to the power (p − 1) ⁄ 2. The result is 1 for a square and −1 for a non-square.</DemoNote>
+        <DemoNote>Euler’s test: raise a number to the power (p − 1) / 2. The result is 1 for a square and −1 for a non-square.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

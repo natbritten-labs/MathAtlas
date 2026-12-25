@@ -26,10 +26,10 @@ export default function PrimeDistributionPage() {
         minHeight={940}
       >
         <Fact kind="Theorem" name="The prime number theorem, 1896">
-          Write π(<em>x</em>) for the number of primes up to <em>x</em>. Then π(<em>x</em>) divided by <em>x</em> ⁄ ln <em>x</em> tends to 1 as <em>x</em> grows.
+          Write π(<em>x</em>) for the number of primes up to <em>x</em>. Then π(<em>x</em>) divided by <em>x</em> / ln <em>x</em> tends to 1 as <em>x</em> grows.
         </Fact>
         <Drawer title="Two better guesses">
-          <p>The chance 1 ⁄ ln <em>t</em> changes slowly as <em>t</em> grows, so it is better to add it up along the way than to use its value at the end. That gives the logarithmic integral li(<em>x</em>), which Gauss preferred. Riemann noticed that li(<em>x</em>) really counts squares, cubes and higher powers of primes as well, with smaller weights. Taking those off gives his R(<em>x</em>).</p>
+          <p>The chance 1 / ln <em>t</em> changes slowly as <em>t</em> grows, so it is better to add it up along the way than to use its value at the end. That gives the logarithmic integral li(<em>x</em>), which Gauss preferred. Riemann noticed that li(<em>x</em>) really counts squares, cubes and higher powers of primes as well, with smaller weights. Taking those off gives his R(<em>x</em>).</p>
           <p>Jacques Hadamard and Charles-Jean de la Vallée Poussin proved the theorem independently in 1896, using complex numbers. Atle Selberg and Paul Erdős found proofs without them in 1948.</p>
         </Drawer>
       </Part>
@@ -59,7 +59,7 @@ export default function PrimeDistributionPage() {
       <Closing
         points={[
           'Near a large number n, about one number in ln n is prime.',
-          'li(x) and Riemann’s R(x) are far better guesses than x ⁄ ln x.',
+          'li(x) and Riemann’s R(x) are far better guesses than x / ln x.',
           'There are runs of composite numbers as long as you like.',
           'There is always a prime between n and 2n.',
         ]}

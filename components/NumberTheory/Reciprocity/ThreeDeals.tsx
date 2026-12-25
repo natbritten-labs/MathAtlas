@@ -67,7 +67,7 @@ export function ThreeDeals() {
           <Reading name="Columns to diagonal" colour={INK.other}>{show(signs.columnsDiagonal)}</Reading>
           <Reading name="Rows to columns" colour={INK.third}>{show(signs.rowsColumns)}</Reading>
         </Readings>
-        <Key items={[[INK.prime, `even: ${q} is a square on ${p}`], [INK.other, `even: ${p} is a square on ${q}`], [INK.third, `odd only if (${p} − 1)(${q} − 1) ⁄ 4 = ${sum} is odd`]]} />
+        <Key items={[[INK.prime, `even: ${q} is a square on ${p}`], [INK.other, `even: ${p} is a square on ${q}`], [INK.third, `odd only if (${p} − 1)(${q} − 1) / 4 = ${sum} is odd`]]} />
       </Board>
       <DemoControls>
         <OptionGroup aria-label="Deal the cards" value={to} options={(Object.keys(NAMES) as Deal[]).map((d) => ({ value: d, label: NAMES[d] }))} onValueChange={go} />

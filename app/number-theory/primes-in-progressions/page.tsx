@@ -60,7 +60,7 @@ export default function PrimesInProgressionsPage() {
           'There are runs of primes in even steps of every length, though the longest known has 27.',
         ]}
       >
-        <LessonLink slug="modular-arithmetic">Modular Arithmetic</LessonLink> for remainders, <LessonLink slug="continued-fractions">Continued Fractions</LessonLink> for 22 ⁄ 7 and 355 ⁄ 113, <ModuleLink href="/riemann-hypothesis/the-family">The Family</ModuleLink> for Dirichlet’s series and the race explained by zeros, <ModuleLink href="/ramsey-theory">Ramsey Theory</ModuleLink> for even steps that cannot be avoided, and <ModuleLink href="/twin-primes">Twin Primes</ModuleLink> for primes two apart.
+        <LessonLink slug="modular-arithmetic">Modular Arithmetic</LessonLink> for remainders, <LessonLink slug="continued-fractions">Continued Fractions</LessonLink> for 22 / 7 and 355 / 113, <ModuleLink href="/riemann-hypothesis/the-family">The Family</ModuleLink> for Dirichlet’s series and the race explained by zeros, <ModuleLink href="/ramsey-theory">Ramsey Theory</ModuleLink> for even steps that cannot be avoided, and <ModuleLink href="/twin-primes">Twin Primes</ModuleLink> for primes two apart.
       </Closing>
     </NumberTheoryPageLayout>
   );

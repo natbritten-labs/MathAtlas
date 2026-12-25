@@ -102,7 +102,7 @@ export function MultiplicativeFunctionPlotter() {
                 : which === 'phi' ? 'Among the numbers up to p^k, one in every p is a multiple of p, which leaves p^k − p^(k−1). The average is close to 0.304 n.'
                   : which === 'mu' ? 'Möbius gives 0 whenever a square divides n. Otherwise the sign says whether the number of primes is even or odd. The average drifts towards 0, and that fact is as deep as the prime number theorem.'
                     : which === 'lambda' ? 'Liouville counts primes with repeats: even gives 1 and odd gives −1. The two are close to balanced.'
-                      : 'Multiply by 4 for the number of ways to write n as a sum of two squares, counting signs and order. The average tends to π ⁄ 4 ≈ 0.785, because the points fill a circle.'}
+                      : 'Multiply by 4 for the number of ways to write n as a sum of two squares, counting signs and order. The average tends to π / 4 ≈ 0.785, because the points fill a circle.'}
         </DemoCallout>
         <DemoNote>Drag across the plot to choose n. {which === 'own' ? 'Formulas may use p, k, whole numbers, + − * / ^ and brackets, for example (p^(k+1) − 1)/(p − 1).' : ''}</DemoNote>
       </DemoControls>

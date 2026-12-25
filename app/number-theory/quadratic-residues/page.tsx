@@ -27,7 +27,7 @@ export default function QuadraticResiduesPage() {
         minHeight={860}
       >
         <Fact kind="Theorem" name="Euler’s criterion">
-          For an odd prime <em>p</em> that does not divide <em>a</em>, the power <em>a</em><sup>(<em>p</em>−1)⁄2</sup> is 1 (mod <em>p</em>) if <em>a</em> is a square and −1 if it is not.
+          For an odd prime <em>p</em> that does not divide <em>a</em>, the power <em>a</em><sup>(<em>p</em>−1)/2</sup> is 1 (mod <em>p</em>) if <em>a</em> is a square and −1 if it is not.
         </Fact>
         <Prose>
           The Legendre symbol (<em>a</em> | <em>p</em>) stands for this 1 or −1. The symbol of a product is the product of the symbols. So it is enough to know the symbols of −1, of 2 and of the odd primes. −1 is a square when <em>p</em> leaves 1 on division by 4, and 2 is a square when <em>p</em> leaves 1 or 7 on division by 8.
@@ -56,8 +56,8 @@ export default function QuadraticResiduesPage() {
       >
         <Drawer title="Why the points know about squares">
           <p>Take the even hours 2, 4, …, <em>p</em> − 1 on the clock of <em>p</em> and multiply each by <em>q</em>. For each one, write down how many whole times <em>p</em> goes into the product. Multiplying all the results together shows that (<em>q</em> | <em>p</em>) is 1 if those whole parts have an even sum and −1 if the sum is odd.</p>
-          <p>The whole part of <em>qx</em> ⁄ <em>p</em> is the number of points in column <em>x</em> under the diagonal. So the symbol depends only on whether the number of points under the diagonal, in the even columns, is even or odd. Each full column holds <em>q</em> − 1 points, an even number. This lets you turn the even columns in the second half round to become odd columns in the first half. What remains is the block of points in the corner.</p>
-          <p>That block has (<em>p</em> − 1) ⁄ 2 columns and (<em>q</em> − 1) ⁄ 2 rows. The product of the two numbers is odd only when both primes leave 3 on division by 4.</p>
+          <p>The whole part of <em>qx</em> / <em>p</em> is the number of points in column <em>x</em> under the diagonal. So the symbol depends only on whether the number of points under the diagonal, in the even columns, is even or odd. Each full column holds <em>q</em> − 1 points, an even number. This lets you turn the even columns in the second half round to become odd columns in the first half. What remains is the block of points in the corner.</p>
+          <p>That block has (<em>p</em> − 1) / 2 columns and (<em>q</em> − 1) / 2 rows. The product of the two numbers is odd only when both primes leave 3 on division by 4.</p>
         </Drawer>
       </Part>
 
@@ -70,7 +70,7 @@ export default function QuadraticResiduesPage() {
         <Drawer title="From shuffles to symbols">
           <p>Multiplying every hour of a <em>p</em>-hour clock by <em>q</em> rearranges the hours. Zolotarev noticed that this rearrangement is even exactly when <em>q</em> is a square there. So a Legendre symbol is the sign of a shuffle.</p>
           <p>Going from the deal by rows to the deal along the diagonal shuffles each column by itself. Every column undergoes a multiplication by <em>q</em> on the clock of <em>p</em>, followed by a turn, which is an even shuffle because <em>p</em> is odd. There are <em>q</em> columns, an odd number, so the overall sign is (<em>q</em> | <em>p</em>). In the same way the other deal gives (<em>p</em> | <em>q</em>).</p>
-          <p>Going from rows to columns reverses one pair of cards for each choice of two rows and two columns. That makes <em>p</em>(<em>p</em> − 1) ⁄ 2 × <em>q</em>(<em>q</em> − 1) ⁄ 2 reversals, which is odd only when both primes leave 3 on division by 4.</p>
+          <p>Going from rows to columns reverses one pair of cards for each choice of two rows and two columns. That makes <em>p</em>(<em>p</em> − 1) / 2 × <em>q</em>(<em>q</em> − 1) / 2 reversals, which is odd only when both primes leave 3 on division by 4.</p>
         </Drawer>
         <Prose>
           More than two hundred proofs of the law have been published. The search for laws of the same kind for cubes, fourth powers and beyond grew into class field theory, and then into the Langlands program.

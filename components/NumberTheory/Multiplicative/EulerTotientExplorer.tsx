@@ -27,7 +27,7 @@ export function EulerTotientExplorer() {
       <Board>
         <Panels>
           <div>
-            <Caption>The {count(n)} fractions 0⁄{n} to {n - 1}⁄{n}, sorted into rings by their bottom in lowest terms. Touch a ring.</Caption>
+            <Caption>The {count(n)} fractions 0/{n} to {n - 1}/{n}, sorted into rings by their bottom in lowest terms. Touch a ring.</Caption>
             <Stage
               height="clamp(290px, 46vw, 430px)"
               label={`${n} fractions on ${rings.length} rings. Ring ${chosen.d} holds ${chosen.many}.`}
@@ -90,7 +90,7 @@ export function EulerTotientExplorer() {
           <Reading name="n">{count(n)}</Reading>
           <Reading name="φ(n), on the outer ring" colour={INK.prime}>{count(PHI[n])}</Reading>
           <Reading name={`On the ring of ${chosen.d}`}>{plural(chosen.many, 'fraction')}</Reading>
-          <Reading name="φ(n) ⁄ n">{(PHI[n] / n).toFixed(4)}</Reading>
+          <Reading name="φ(n) / n">{(PHI[n] / n).toFixed(4)}</Reading>
         </Readings>
       </Board>
       <DemoControls>
@@ -98,7 +98,7 @@ export function EulerTotientExplorer() {
         <div className="flex flex-wrap gap-2">{SOME.map((s) => <ActionButton key={s} onClick={() => set(s)}>{s}</ActionButton>)}</div>
         <DemoCallout>
           {n === 1
-            ? 'There is only 0 ⁄ 1, on one ring.'
+            ? 'There is only 0 / 1, on one ring.'
             : `The rings are the ${plural(rings.length, 'divisor')} of ${n}, and together they hold every fraction once: ${rings.length <= 12 ? `${rings.map((r) => r.many).join(' + ')} = ${n}` : `their φ’s add up to ${count(n)}`}. ${factors.length === 1 && factors[0].exponent === 1 ? `Since ${n} is prime, only 0 cancels and φ(${n}) = ${n - 1}.` : `A fraction stays on the outer ring if its top avoids ${list(factors.map((f) => f.prime))}, which leaves ${count(PHI[n])}.`}`}
         </DemoCallout>
         <DemoNote>On the plot, primes are amber and make the top edge. Multiples of 2, of 3 and of 6 fall on or below their own lines. The dashed line joins all numbers with the same prime factors as {n}.</DemoNote>

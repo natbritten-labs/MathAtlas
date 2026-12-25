@@ -66,7 +66,7 @@ export function PrimeGapsExplorer() {
         <Key items={[[INK.prime, 'prime'], [INK.bad, 'the longest gap in view (thin bars)'], ['#2a2f45', 'other composites']]} />
         <Readings>
           <Reading name="Primes in view" colour={INK.prime}>{places.length}</Reading>
-          <Reading name="Expected, 1500 ⁄ ln n">{expected ? expected.toFixed(1) : 'n is too small'}</Reading>
+          <Reading name="Expected, 1500 / ln n">{expected ? expected.toFixed(1) : 'n is too small'}</Reading>
           <Reading name="Average gap to expect">{expected ? ln.toFixed(1) : '—'}</Reading>
           <Reading name="Longest gap in view" colour={INK.bad}>{gap || 'no two primes'}</Reading>
         </Readings>

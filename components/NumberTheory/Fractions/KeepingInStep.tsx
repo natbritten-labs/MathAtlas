@@ -34,7 +34,7 @@ const RHYTHMS: Rhythm[] = [
     id: 'music', label: 'Notes in an octave', rate: Math.log2(1.5), most: 120, first: 12, cycle: 'Equal steps in an octave', extra: 'Steps in a fifth', unit: 'steps',
     caption: 'How far a pure fifth lies from the nearest step, in steps', named: { 5: '5', 12: 'piano', 41: '41', 53: '53' },
     say: (c, l, miss) => `Divide the octave into ${c} equal ${c === 1 ? 'step' : 'steps'} and ${l} of them ${l === 1 ? 'makes' : 'make'} a fifth that is ${miss > 0 ? 'sharp' : 'flat'} by ${((Math.abs(miss) / c) * 1200).toFixed(2)} cents, hundredths of a piano semitone.${c === 12 ? ' That is close enough for the piano.' : ''}`,
-    note: 'A pure fifth has the frequency ratio 3 : 2, so it takes up log₂(3 ⁄ 2) = 0.58496… of an octave.',
+    note: 'A pure fifth has the frequency ratio 3 : 2, so it takes up log₂(3 / 2) = 0.58496… of an octave.',
   },
   {
     id: 'saturn', label: 'Gears for Saturn', rate: YEAR_OF_SATURN, most: 60, first: 7, cycle: 'Teeth on the small gear', extra: 'Teeth on the large gear', unit: 'teeth',

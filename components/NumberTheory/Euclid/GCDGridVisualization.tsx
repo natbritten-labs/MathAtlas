@@ -64,7 +64,7 @@ export function GCDGridVisualization() {
           <Reading name="Tree">({a}, {b})</Reading>
           <Reading name="gcd" colour={g === 1 ? INK.good : INK.bad}>{g}</Reading>
           <Reading name="Share you can see">{(100 * grid).toFixed(1)}%</Reading>
-          <Reading name="Limit, 6 ⁄ π²">{(600 / Math.PI ** 2).toFixed(1)}%</Reading>
+          <Reading name="Limit, 6 / π²">{(600 / Math.PI ** 2).toFixed(1)}%</Reading>
         </Readings>
       </Board>
       <DemoControls>
@@ -74,10 +74,10 @@ export function GCDGridVisualization() {
         </div>
         <DemoCallout tone={g === 1 ? 'emerald' : 'rose'}>
           {g === 1
-            ? `Nothing stands between you and (${a}, ${b}). The two numbers share no factor, so ${b} ⁄ ${a} is already in lowest terms.`
+            ? `Nothing stands between you and (${a}, ${b}). The two numbers share no factor, so ${b} / ${a} is already in lowest terms.`
             : `The tree at (${a}, ${b}) is hidden. The first one on that line is (${a / g}, ${b / g}), and there are ${g} trees on it up to yours: exactly the gcd.`}
         </DemoCallout>
-        <DemoNote>{count(span * span)} trees are planted here. The share in view settles towards 6 ⁄ π², the chance that two whole numbers picked at random have no common factor.</DemoNote>
+        <DemoNote>{count(span * span)} trees are planted here. The share in view settles towards 6 / π², the chance that two whole numbers picked at random have no common factor.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

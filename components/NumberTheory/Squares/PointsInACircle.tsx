@@ -74,7 +74,7 @@ export function PointsInACircle() {
           <Reading name="Radius">{r.toFixed(1)}</Reading>
           <Reading name="Points inside" colour={INK.prime}>{count(inside)}</Reading>
           <Reading name="Area π r²">{area.toFixed(2)}</Reading>
-          <Reading name="Points ⁄ r²">{(inside / (r * r)).toFixed(4)}</Reading>
+          <Reading name="Points / r²">{(inside / (r * r)).toFixed(4)}</Reading>
         </Readings>
       </Board>
       <DemoControls>

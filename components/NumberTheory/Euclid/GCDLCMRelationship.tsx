@@ -102,7 +102,7 @@ export function GCDLCMRelationship() {
           {met && passed > 0 ? `They meet after ${count(l)} teeth: ${l / a} turns of the first gear and ${l / b} of the second. ` : `The marked tooth of the first gear reaches a new place on the second each time round. `}
           {g === 1
             ? `${a} and ${b} share no factor, so it visits all ${b} places and wear is spread evenly. Engineers pick tooth counts like this on purpose.`
-            : `${a} and ${b} share the factor ${g}, so it only ever visits one place in ${g}, ${b / g} in all, and the wait is ${a} × ${b} ⁄ ${g}.`}
+            : `${a} and ${b} share the factor ${g}, so it only ever visits one place in ${g}, ${b / g} in all, and the wait is ${a} × ${b} / ${g}.`}
         </DemoCallout>
         <DemoNote>The blue dots mark every place on the second gear that the amber mark has met so far.</DemoNote>
       </DemoControls>

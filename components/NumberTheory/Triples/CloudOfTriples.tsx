@@ -115,7 +115,7 @@ export function CloudOfTriples() {
           <Reading name="Chosen triangle" colour={INK.prime}>{[a, b, c].map(count).join(', ')}</Reading>
           <Reading name="Its m and n">{m} and {n}</Reading>
           <Reading name={`Primitive, longest side to ${count(limit)}`}>{count(total)}</Reading>
-          <Reading name="Lehmer’s estimate, limit ⁄ 2π">{count(Math.round(limit / (2 * Math.PI)))}</Reading>
+          <Reading name="Lehmer’s estimate, limit / 2π">{count(Math.round(limit / (2 * Math.PI)))}</Reading>
         </Readings>
       </Board>
       <DemoControls>
@@ -126,7 +126,7 @@ export function CloudOfTriples() {
           <ZoomButtons onZoom={zoom} />
         </div>
         <DemoCallout>{`${m}² − ${n}² = ${count(a)}, 2 × ${m} × ${n} = ${count(b)} and ${m}² + ${n}² = ${count(c)}.${c > limit ? ' This triangle is too large for the frame. Raise the limit or touch another dot.' : ' Keep one of the two numbers fixed and let the other run, and the triangles line up along a parabola.'}`}</DemoCallout>
-        <DemoNote>Each triangle appears twice, once for each order of its legs. The number of primitive ones grows in proportion to the limit; Derrick Norman Lehmer proved the factor 1 ⁄ 2π in 1900.{all && limit > 20_000 ? ' Multiples are drawn up to a longest side of 20,000.' : ''}</DemoNote>
+        <DemoNote>Each triangle appears twice, once for each order of its legs. The number of primitive ones grows in proportion to the limit; Derrick Norman Lehmer proved the factor 1 / 2π in 1900.{all && limit > 20_000 ? ' Multiples are drawn up to a longest side of 20,000.' : ''}</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

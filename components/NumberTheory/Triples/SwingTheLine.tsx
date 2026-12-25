@@ -17,7 +17,7 @@ const CURVES: Curve[] = [
 ];
 type Slope = readonly [p: number, q: number];
 
-/** Every slope p ⁄ q in lowest terms with both parts at most n, in order. */
+/** Every slope p / q in lowest terms with both parts at most n, in order. */
 function slopes(n: number): Slope[] {
   const out: Slope[] = [];
   for (let q = 1; q <= n; q++) for (let p = -n; p <= n; p++) if (gcd(Math.abs(p), q) === 1) out.push([p, q]);
@@ -132,7 +132,7 @@ export function SwingTheLine() {
                 ? 'This line only touches the curve here, so the second point is the first one over again.'
                 : triangle
                   ? `Clear the denominators and the point becomes a right triangle with sides ${count(sides![0])}, ${count(sides![1])} and ${count(sides![2])}.`
-                  : `One crossing is rational and so is the slope. The two crossings are the roots of a quadratic equation with rational coefficients, so the other one, ${signed(hit[0])}⁄${hit[2]}, ${signed(hit[1])}⁄${hit[2]}, is rational too.`}
+                  : `One crossing is rational and so is the slope. The two crossings are the roots of a quadratic equation with rational coefficients, so the other one, ${signed(hit[0])}/${hit[2]}, ${signed(hit[1])}/${hit[2]}, is rational too.`}
         </DemoCallout>
         <DemoNote>Every rational point is reached, because the line joining two rational points has a rational slope or stands upright. The dots mark all the slopes allowed by the slider.</DemoNote>
       </DemoControls>

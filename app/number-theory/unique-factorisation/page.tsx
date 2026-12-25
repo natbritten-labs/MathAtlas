@@ -49,7 +49,7 @@ export default function UniqueFactorisationPage() {
         </Prose>
         <Drawer title="Mending it">
           <p>In 1847 Gabriel Lamé announced a proof of Fermat’s last theorem that assumed unique factorisation for numbers of this kind. Ernst Kummer had already shown that it fails, and he had found a repair. He added ideal numbers, which let the two factorisations be broken up further until they agree. Richard Dedekind turned them into the ideals used today.</p>
-          <p>For which square roots does ordinary factorisation survive? If the fractions such as (1 + √−3) ⁄ 2 that behave like whole numbers are allowed in, exactly nine negative roots work: √−1, √−2, √−3, √−7, √−11, √−19, √−43, √−67 and √−163. Gauss had listed them. Kurt Heegner proved the list complete in 1952, but was not believed until Alan Baker and Harold Stark gave proofs in 1966 and 1967.</p>
+          <p>For which square roots does ordinary factorisation survive? If the fractions such as (1 + √−3) / 2 that behave like whole numbers are allowed in, exactly nine negative roots work: √−1, √−2, √−3, √−7, √−11, √−19, √−43, √−67 and √−163. Gauss had listed them. Kurt Heegner proved the list complete in 1952, but was not believed until Alan Baker and Harold Stark gave proofs in 1966 and 1967.</p>
         </Drawer>
       </Part>
 

@@ -54,7 +54,7 @@ export default function PerfectNumbersPage() {
         minHeight={900}
       >
         <Drawer title="The rays">
-          <p>The dots gather along lines from the corner. If <em>n</em> is 6 times a large prime, then its smaller divisors add up to only a little more than <em>n</em>, whatever the prime. For 12 times a large prime the sum is close to 4 ⁄ 3 of <em>n</em>. Each family of numbers with the same small factors makes its own ray.</p>
+          <p>The dots gather along lines from the corner. If <em>n</em> is 6 times a large prime, then its smaller divisors add up to only a little more than <em>n</em>, whatever the prime. For 12 times a large prime the sum is close to 4 / 3 of <em>n</em>. Each family of numbers with the same small factors makes its own ray.</p>
           <p>Thābit ibn Qurra found a rule for amicable pairs in the ninth century. If <em>p</em> = 3 · 2<sup><em>k</em>−1</sup> − 1, <em>q</em> = 3 · 2<sup><em>k</em></sup> − 1 and <em>r</em> = 9 · 2<sup>2<em>k</em>−1</sup> − 1 are all prime, then 2<sup><em>k</em></sup><em>pq</em> and 2<sup><em>k</em></sup><em>r</em> are amicable. For <em>k</em> = 2 that gives 220 and 284. Euler added dozens of pairs that do not follow it. Whether there are infinitely many is not known.</p>
         </Drawer>
       </Part>

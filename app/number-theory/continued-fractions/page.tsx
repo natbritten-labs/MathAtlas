@@ -17,7 +17,7 @@ export default function ContinuedFractionsPage() {
   return (
     <NumberTheoryPageLayout slug="continued-fractions">
       <Opening title="Continued Fractions and Pell’s Equation">
-        π is 3 and a bit. Turn the bit upside down and you get 7 and a bit. Do that again and you get 15 and a bit. The whole numbers 3, 7, 15, 1, 292, … describe π without any choice of base. Cut the list short and you have an excellent fraction: 22 ⁄ 7, then 333 ⁄ 106, then 355 ⁄ 113. The same process sets calendars, builds planetariums and solves an equation that Archimedes hid in a poem about cattle.
+        π is 3 and a bit. Turn the bit upside down and you get 7 and a bit. Do that again and you get 15 and a bit. The whole numbers 3, 7, 15, 1, 292, … describe π without any choice of base. Cut the list short and you have an excellent fraction: 22 / 7, then 333 / 106, then 355 / 113. The same process sets calendars, builds planetariums and solves an equation that Archimedes hid in a poem about cattle.
       </Opening>
 
       <Part
@@ -27,7 +27,7 @@ export default function ContinuedFractionsPage() {
         minHeight={940}
       >
         <Fact kind="Theorem" name="Best approximations">
-          If <em>p</em> ⁄ <em>q</em> is a convergent of <em>x</em>, then |<em>x</em> − <em>p</em> ⁄ <em>q</em>| &lt; 1 ⁄ <em>q</em><sup>2</sup>, and no fraction with a smaller bottom is closer to <em>x</em>.
+          If <em>p</em> / <em>q</em> is a convergent of <em>x</em>, then |<em>x</em> − <em>p</em> / <em>q</em>| &lt; 1 / <em>q</em><sup>2</sup>, and no fraction with a smaller bottom is closer to <em>x</em>.
         </Fact>
         <Prose>
           The list ends exactly when the number is a fraction. Lagrange proved in 1770 that it repeats for ever exactly when the number is irrational and solves a quadratic equation with whole coefficients. Nobody has found a pattern in the list for π.
@@ -52,7 +52,7 @@ export default function ContinuedFractionsPage() {
         </Fact>
         <Drawer title="How the cyclic method works">
           <p>Suppose <em>a</em><sup>2</sup> − <em>db</em><sup>2</sup> = <em>k</em>. For any <em>m</em> it is also true that <em>m</em><sup>2</sup> − <em>d</em> · 1<sup>2</sup> = <em>m</em><sup>2</sup> − <em>d</em>. Brahmagupta’s identity combines the two into (<em>am</em> + <em>db</em>)<sup>2</sup> − <em>d</em>(<em>a</em> + <em>bm</em>)<sup>2</sup> = <em>k</em>(<em>m</em><sup>2</sup> − <em>d</em>).</p>
-          <p>Choose <em>m</em> so that <em>k</em> divides <em>a</em> + <em>bm</em>, with <em>m</em><sup>2</sup> as close to <em>d</em> as possible. Then everything can be divided by <em>k</em>, and you have a new triple with the smaller number (<em>m</em><sup>2</sup> − <em>d</em>) ⁄ <em>k</em> at the end. Repeat until it is 1.</p>
+          <p>Choose <em>m</em> so that <em>k</em> divides <em>a</em> + <em>bm</em>, with <em>m</em><sup>2</sup> as close to <em>d</em> as possible. Then everything can be divided by <em>k</em>, and you have a new triple with the smaller number (<em>m</em><sup>2</sup> − <em>d</em>) / <em>k</em> at the end. Repeat until it is 1.</p>
           <p>The name Pell is a mistake of Euler’s. John Pell had little to do with the equation. William Brouncker solved it in answer to Fermat’s challenge.</p>
         </Drawer>
       </Part>

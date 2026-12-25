@@ -17,7 +17,7 @@ export default function PowersPage() {
   return (
     <NumberTheoryPageLayout slug="powers-and-primitive-roots">
       <Opening title="Powers and Primitive Roots">
-        Start at 1 on a clock and keep multiplying by the same number. There are only so many hours, so sooner or later you come back. The length of that loop is one of the most useful quantities in number theory. It explains why 1 ⁄ 7 is 0.142857 repeating, and it finds the last digits of numbers far too long to write down.
+        Start at 1 on a clock and keep multiplying by the same number. There are only so many hours, so sooner or later you come back. The length of that loop is one of the most useful quantities in number theory. It explains why 1 / 7 is 0.142857 repeating, and it finds the last digits of numbers far too long to write down.
       </Opening>
 
       <Part
@@ -43,7 +43,7 @@ export default function PowersPage() {
 
       <Part
         title="Why Decimals Repeat"
-        intro={<>The digits of 1 ⁄ <em>n</em> sit on the ring. Inside are the remainders of the long division. Drag the ring to read 2 ⁄ <em>n</em>, 3 ⁄ <em>n</em> and others from the same digits.</>}
+        intro={<>The digits of 1 / <em>n</em> sit on the ring. Inside are the remainders of the long division. Drag the ring to read 2 / <em>n</em>, 3 / <em>n</em> and others from the same digits.</>}
         demo={<RepeatingDecimalWheel />}
         minHeight={1060}
       >
@@ -66,7 +66,7 @@ export default function PowersPage() {
         points={[
           'On a clock of m hours, multiplying by a number that shares no factor with m splits the hours into loops of equal length.',
           'For a prime p, raising to the power p − 1 always gives 1, except for multiples of p.',
-          'The decimal of 1 ⁄ p repeats after a number of digits that divides p − 1.',
+          'The decimal of 1 / p repeats after a number of digits that divides p − 1.',
           'Repeated squaring reaches a power with a million-digit exponent in a few million steps.',
         ]}
       >

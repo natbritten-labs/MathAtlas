@@ -69,7 +69,7 @@ export default function SumsOfSquaresPage() {
       >
         <Drawer title="How large can the error be?">
           <p>The points and the area can only disagree along the edge, so the error is no more than a multiple of the radius <em>r</em>. That was Gauss’s own bound. The conjecture is that it grows no faster than any power of <em>r</em> above ½. Godfrey Hardy and Edmund Landau showed in 1915 that ½ itself is not enough.</p>
-          <p>Progress has been slow. Martin Huxley reached the power 131 ⁄ 208 ≈ 0.6298 in 2003, and Xiaochun Li and Xuerui Yang about 0.6290 in 2023. A preprint of 15 October 2026 by Cen, Gao, Zhang and Zhang (arXiv 2610.21730) claims 209 ⁄ 335 ≈ 0.6239. It had not been refereed on 25 December 2026.</p>
+          <p>Progress has been slow. Martin Huxley reached the power 131 / 208 ≈ 0.6298 in 2003, and Xiaochun Li and Xuerui Yang about 0.6290 in 2023. A preprint of 15 October 2026 by Cen, Gao, Zhang and Zhang (arXiv 2610.21730) claims 209 / 335 ≈ 0.6239. It had not been refereed on 25 December 2026.</p>
         </Drawer>
       </Part>
 

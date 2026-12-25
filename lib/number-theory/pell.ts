@@ -120,7 +120,7 @@ export interface HerdReport {
 export function herdReport(multiple: bigint): HerdReport {
   const of = (b: Beast) => multiple * BigInt(HERD[b]);
   const [W, X, D, Y, w, x, d, y] = [of('whiteBulls'), of('blackBulls'), of('dappledBulls'), of('yellowBulls'), of('whiteCows'), of('blackCows'), of('dappledCows'), of('yellowCows')];
-  // left = top ⁄ bottom of `whole`, plus some more.
+  // left = top / bottom of `whole`, plus some more.
   const part = (left: bigint, top: number, bottom: number, whole: bigint, more = ZERO) => left * BigInt(bottom) === BigInt(top) * whole + more * BigInt(bottom);
   const digits = { all: (multiple * BigInt(HERD_TOTAL)).toString() } as HerdReport['digits'];
   for (const b of Object.keys(HERD) as Beast[]) digits[b] = of(b).toString();

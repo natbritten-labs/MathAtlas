@@ -141,7 +141,7 @@ export function PrimeSpokes() {
         </div>
         <DemoCallout>
           {radian
-            ? `Six steps of one radian fall a little short of a turn, 44 steps are almost exactly 7 turns, and 710 steps are 113 turns to within six hundred-thousandths of a radian. So the arms are remainders on division by 6, then 44, then 710. The primes light only those that share no factor with it, here ${arms} of ${cycle}. Those numbers come from the fractions 22 ⁄ 7 and 355 ⁄ 113 for π.`
+            ? `Six steps of one radian fall a little short of a turn, 44 steps are almost exactly 7 turns, and 710 steps are 113 turns to within six hundred-thousandths of a radian. So the arms are remainders on division by 6, then 44, then 710. The primes light only those that share no factor with it, here ${arms} of ${cycle}. Those numbers come from the fractions 22 / 7 and 355 / 113 for π.`
             : `A spoke is closed when its number shares a factor with ${m}, and holds at most one prime. Dirichlet proved in 1837 that every open spoke has infinitely many. ${primes > 60 ? `Here they hold between ${count(Math.min(...range))} and ${count(Math.max(...range))}.` : 'Zoom out to see them even up.'}`}
         </DemoCallout>
         <DemoNote>Zoom out with the slider, the buttons or a mouse wheel. Distance from the middle is the number itself.</DemoNote>

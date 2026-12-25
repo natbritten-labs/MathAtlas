@@ -26,7 +26,7 @@ export default function MultiplicativePage() {
         minHeight={900}
       >
         <Fact kind="Theorem" name="Euler and Gauss">
-          φ(<em>n</em>) = <em>n</em> (1 − 1 ⁄ <em>p</em><sub>1</sub>)(1 − 1 ⁄ <em>p</em><sub>2</sub>)⋯ over the different primes dividing <em>n</em>. Adding φ(<em>d</em>) over all divisors <em>d</em> of <em>n</em> gives <em>n</em>.
+          φ(<em>n</em>) = <em>n</em> (1 − 1 / <em>p</em><sub>1</sub>)(1 − 1 / <em>p</em><sub>2</sub>)⋯ over the different primes dividing <em>n</em>. Adding φ(<em>d</em>) over all divisors <em>d</em> of <em>n</em> gives <em>n</em>.
         </Fact>
       </Part>
 
@@ -51,7 +51,7 @@ export default function MultiplicativePage() {
         minHeight={820}
       >
         <Fact kind="Theorem" name="Möbius inversion">
-          If <em>g</em>(<em>n</em>) = Σ <em>f</em>(<em>d</em>) over the divisors <em>d</em> of <em>n</em>, then <em>f</em>(<em>n</em>) = Σ μ(<em>n</em> ⁄ <em>d</em>) <em>g</em>(<em>d</em>).
+          If <em>g</em>(<em>n</em>) = Σ <em>f</em>(<em>d</em>) over the divisors <em>d</em> of <em>n</em>, then <em>f</em>(<em>n</em>) = Σ μ(<em>n</em> / <em>d</em>) <em>g</em>(<em>d</em>).
         </Fact>
         <Prose>
           August Möbius introduced his function in 1832. It turns up wherever things have been counted several times and the extra copies have to be taken off again: in counting necklaces, irreducible polynomials and numbers without square factors.

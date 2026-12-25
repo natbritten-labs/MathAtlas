@@ -5,7 +5,7 @@ export type Z = readonly [number, number];
 export const normZ = (d: number, [x, y]: Z): number => x * x + d * y * y;
 export const mulZ = (d: number, [a, b]: Z, [x, y]: Z): Z => [a * x - d * b * y, a * y + b * x];
 
-/** z ⁄ w when it comes out whole, else null. */
+/** z / w when it comes out whole, else null. */
 export function divideZ(d: number, z: Z, w: Z): Z | null {
   const n = normZ(d, w);
   const [x, y] = mulZ(d, z, [w[0], -w[1]]);

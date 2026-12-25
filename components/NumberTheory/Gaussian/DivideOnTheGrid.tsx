@@ -95,7 +95,7 @@ export function DivideOnTheGrid() {
         </div>
         <DemoCallout tone={normG(r) ? undefined : 'emerald'}>
           {normG(r)
-            ? `The remainder has norm ${normG(r)}, and b has norm ${nb}. Inside a square of the tilted grid no point is further from a corner than 1 ⁄ √2 of the side, so the remainder’s norm is never more than half of b’s.`
+            ? `The remainder has norm ${normG(r)}, and b has norm ${nb}. Inside a square of the tilted grid no point is further from a corner than 1 / √2 of the side, so the remainder’s norm is never more than half of b’s.`
             : `${showG(b)} divides ${showG(a)} exactly.`}
           {normG(a) > 1 && ` In primes, ${showG(a)} = ${factorText(a)}.`}
         </DemoCallout>

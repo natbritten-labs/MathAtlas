@@ -63,10 +63,10 @@ export default function EuclideanPage() {
         minHeight={760}
       >
         <Fact kind="Theorem" name="Mertens, 1874">
-          The chance that two whole numbers have no common factor, picked from 1 to <em>N</em>, tends to 6 ⁄ π² ≈ 0.6079 as <em>N</em> grows.
+          The chance that two whole numbers have no common factor, picked from 1 to <em>N</em>, tends to 6 / π² ≈ 0.6079 as <em>N</em> grows.
         </Fact>
         <Drawer title="Where π comes from">
-          <p>Two numbers are both even with chance 1 ⁄ 4, both multiples of 3 with chance 1 ⁄ 9, and in general both multiples of <em>p</em> with chance 1 ⁄ <em>p</em>². Avoiding all of these at once has chance (1 − 1 ⁄ 4)(1 − 1 ⁄ 9)(1 − 1 ⁄ 25)⋯. Euler showed that this product is one over 1 + 1 ⁄ 4 + 1 ⁄ 9 + 1 ⁄ 16 + ⋯, a sum he had found in 1734 to be π² ⁄ 6.</p>
+          <p>Two numbers are both even with chance 1 / 4, both multiples of 3 with chance 1 / 9, and in general both multiples of <em>p</em> with chance 1 / <em>p</em>². Avoiding all of these at once has chance (1 − 1 / 4)(1 − 1 / 9)(1 − 1 / 25)⋯. Euler showed that this product is one over 1 + 1 / 4 + 1 / 9 + 1 / 16 + ⋯, a sum he had found in 1734 to be π² / 6.</p>
         </Drawer>
       </Part>
 

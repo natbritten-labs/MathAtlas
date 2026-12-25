@@ -17,7 +17,7 @@ export default function ZetaFunctionPage() {
   return (
     <NumberTheoryPageLayout slug="zeta-function">
       <Opening title="The Zeta Function">
-        Add up 1 + 1 ⁄ 4 + 1 ⁄ 9 + 1 ⁄ 16 and so on, and the total is π² ⁄ 6. Change the squares to another power and you get other totals. All of them together are one function. It knows every prime, and in 1859 Bernhard Riemann showed how to get them back out.
+        Add up 1 + 1 / 4 + 1 / 9 + 1 / 16 and so on, and the total is π² / 6. Change the squares to another power and you get other totals. All of them together are one function. It knows every prime, and in 1859 Bernhard Riemann showed how to get them back out.
       </Opening>
 
       <Part
@@ -27,7 +27,7 @@ export default function ZetaFunctionPage() {
         minHeight={900}
       >
         <Fact kind="Theorem" name="Euler, 1737">
-          For <em>s</em> &gt; 1, ζ(<em>s</em>) = 1 + 1 ⁄ 2<sup><em>s</em></sup> + 1 ⁄ 3<sup><em>s</em></sup> + ⋯ is the product over all primes <em>p</em> of 1 ⁄ (1 − <em>p</em><sup>−<em>s</em></sup>).
+          For <em>s</em> &gt; 1, ζ(<em>s</em>) = 1 + 1 / 2<sup><em>s</em></sup> + 1 / 3<sup><em>s</em></sup> + ⋯ is the product over all primes <em>p</em> of 1 / (1 − <em>p</em><sup>−<em>s</em></sup>).
         </Fact>
       </Part>
 
@@ -39,7 +39,7 @@ export default function ZetaFunctionPage() {
       >
         <Drawer title="Reaching where the series fails">
           <p>The series adds up only when the real part of <em>s</em> is more than 1. The function it defines is smooth enough to have just one natural extension, to every <em>s</em> except 1. A symmetry found by Riemann links the value at <em>s</em> with the value at 1 − <em>s</em>, so the calm half on one side decides the wild half on the other.</p>
-          <p>The extension gives ζ(−1) = −1 ⁄ 12. That is a true statement about the extended function. It does not say that 1 + 2 + 3 + ⋯ adds up to −1 ⁄ 12: that series has no sum.</p>
+          <p>The extension gives ζ(−1) = −1 / 12. That is a true statement about the extended function. It does not say that 1 + 2 + 3 + ⋯ adds up to −1 / 12: that series has no sum.</p>
         </Drawer>
       </Part>
 

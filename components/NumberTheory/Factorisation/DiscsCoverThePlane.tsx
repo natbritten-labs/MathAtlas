@@ -55,14 +55,14 @@ export function DiscsCoverThePlane() {
             segment(ctx, px, py, cx, cy, covered ? INK.good : INK.bad, 3);
             dot(ctx, cx, cy, 6, INK.other, INK.background);
             dot(ctx, px, py, 9, INK.prime, INK.background);
-            text(ctx, 'a ⁄ b', px + 14, py - 14, { colour: INK.prime, size: 13, align: 'left', halo: true });
+            text(ctx, 'a / b', px + 14, py - 14, { colour: INK.prime, size: 13, align: 'left', halo: true });
           }}
         />
         <Key items={[[INK.prime, 'a quotient, to be rounded'], [INK.other, 'the nearest whole point'], [alpha(INK.bad, 0.7), 'too far from every whole point']]} />
         <Readings>
           <Reading name="Distance squared to the nearest">{near.gap.toFixed(3)}</Reading>
           <Reading name="Remainder smaller than b?" colour={covered ? INK.good : INK.bad}>{covered ? 'yes' : 'no'}</Reading>
-          <Reading name="Worst place, (1 + d) ⁄ 4">{worst.toFixed(2)}</Reading>
+          <Reading name="Worst place, (1 + d) / 4">{worst.toFixed(2)}</Reading>
           <Reading name="Share left bare">{(100 * bare).toFixed(1)}%</Reading>
         </Readings>
       </Board>

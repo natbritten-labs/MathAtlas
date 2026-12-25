@@ -91,7 +91,7 @@ export function ProofOfPrimality() {
               <p className="[overflow-wrap:anywhere]"><span className="font-mono" style={{ color: INK.prime }}>{showBig(c.p)}</span> less 1 is <span className="font-mono"><Factors of={c.factors} colour={INK.other} /></span></p>
               <ul className="space-y-1 font-mono text-xs [overflow-wrap:anywhere]">
                 <li>{showBig(c.root)} to the power p − 1 leaves <span style={{ color: INK.good }}>{showBig(powModB(c.root, c.p - BigInt(1), c.p))}</span></li>
-                {c.factors.map((f) => <li key={f.p.toString()}>{showBig(c.root)} to the power (p − 1) ⁄ {showBig(f.p)} leaves <span style={{ color: INK.prime }}>{showBig(powModB(c.root, (c.p - BigInt(1)) / f.p, c.p))}</span>, not 1</li>)}
+                {c.factors.map((f) => <li key={f.p.toString()}>{showBig(c.root)} to the power (p − 1) / {showBig(f.p)} leaves <span style={{ color: INK.prime }}>{showBig(powModB(c.root, (c.p - BigInt(1)) / f.p, c.p))}</span>, not 1</li>)}
               </ul>
               <p className="text-xs" style={{ color: INK.dim }}>So the powers of {showBig(c.root)} do not repeat before step p − 1. That gives p − 1 different remainders, all sharing no factor with p, and only a prime has that many.</p>
             </>
