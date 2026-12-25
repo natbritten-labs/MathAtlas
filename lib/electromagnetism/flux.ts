@@ -1,5 +1,5 @@
 /** Flux through closed surfaces made of triangles, by the exact solid angle each triangle fills. */
-import { EPS0, K_E } from './constants';
+import { K_E } from './constants';
 import { cross, dot, sub, type V3 } from './vec';
 
 /** Signed solid angle of a triangle seen from p (Van Oosterom and Strackee, 1983). */
@@ -71,6 +71,3 @@ export function meshFlux(mesh: Mesh, charges: readonly { p: V3; q: number }[], o
   }
   return { total: outward + inward, outward, inward };
 }
-
-/** Charge inside the surface according to Gauss: ε₀ times the flux. */
-export const enclosed = (flux: number) => EPS0 * flux;

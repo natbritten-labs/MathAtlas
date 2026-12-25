@@ -167,9 +167,9 @@ export function MaxwellSymmetryDemo() {
           </div>
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <DemoStat value={`${sci(eps, 3)} F/m`} label={`ε₀ from ${log.eps.length} ${log.eps.length === 1 ? 'weighing' : 'weighings'}`} />
-          <DemoStat value={`${sci(mu, 3)} N/A²`} label={`μ₀ from ${log.mu.length} ${log.mu.length === 1 ? 'weighing' : 'weighings'}`} />
-          <DemoStat value={`${fmt(c / 1e6, 1)} thousand km/s`} label="1/√(ε₀μ₀)" />
+          <DemoStat value={`${sci(eps, 3)} F/m`} label={<>ε<sub>0</sub> from {log.eps.length} {log.eps.length === 1 ? 'weighing' : 'weighings'}</>} />
+          <DemoStat value={`${sci(mu, 3)} N/A²`} label={<>μ<sub>0</sub> from {log.mu.length} {log.mu.length === 1 ? 'weighing' : 'weighings'}</>} />
+          <DemoStat value={`${fmt(c / 1e6, 1)} thousand km/s`} label={<>1/√(ε<sub>0</sub>μ<sub>0</sub>)</>} />
         </div>
         <DemoCallout>
           {pairs < 5 ? (

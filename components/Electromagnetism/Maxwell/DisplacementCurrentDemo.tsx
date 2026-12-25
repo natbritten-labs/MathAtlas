@@ -162,7 +162,7 @@ export function DisplacementCurrentDemo() {
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <DemoStat value={`${fmt(I, 2)} A`} label="current in the wire now" />
           <DemoStat value={`${fmt(I * metal, 2)} A`} label="of current through the film" />
-          <DemoStat value={`${fmt(I * field, 2)} A`} label="of ε₀ × changing electric flux" />
+          <DemoStat value={`${fmt(I * field, 2)} A`} label={<>of ε<sub>0</sub> × changing electric flux</>} />
           <DemoStat value={`${sci(Math.abs(B) * 1e6)} µT`} label="magnetic field at the rim, which only the sum explains" />
         </div>
         <DemoCallout>

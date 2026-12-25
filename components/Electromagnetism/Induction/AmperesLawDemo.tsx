@@ -223,7 +223,7 @@ export function AmperesLawDemo() {
           <PlayButtons running={running} onToggle={() => setRunning(!running)} />
         </div>
         <div className="grid grid-cols-2 gap-3">
-          <DemoStat value={`${fmt(total, 3)} A`} label="field added up right round the loop, over μ₀" />
+          <DemoStat value={`${fmt(total, 3)} A`} label={<>field added up right round the loop, over μ<sub>0</sub></>} />
           <DemoStat value={`${fmt(inside, 0)} A`} label="current through the loop, counted counter-clockwise" />
         </div>
         <DemoCallout>

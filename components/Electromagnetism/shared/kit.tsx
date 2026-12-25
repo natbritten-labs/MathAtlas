@@ -5,7 +5,6 @@ import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
 import { clamp, label, makePlot, type Plot } from '@/components/QuantumMechanics/shared/kit';
 
 export {
-  CanvasBox,
   DemoCallout,
   Key,
   Legend,

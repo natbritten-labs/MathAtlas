@@ -214,7 +214,7 @@ export function LCCircuitDemo() {
           ) : load === 'lamp' ? (
             <>The lamp takes the energy as it arrives, and it does not come back. Only {percent(k, 1)} of the flux links the coils, yet {percent(share, 0)} of the power can get through, because each of {Q > 1000 ? 'more than a thousand' : 'the many'} cycles hands a little more across.</>
           ) : (
-            <>The first coil’s energy crosses the gap to the second, and then all comes back. Two pendulums hung from one string do the same. In between, both coils and the space round them share it.</>
+            <>The first coil’s energy crosses the gap to the second, then comes back, a little weaker each time. Two pendulums hung from one string do the same. In between, both coils and the space round them share it.</>
           )}
         </DemoCallout>
         <Legend>
