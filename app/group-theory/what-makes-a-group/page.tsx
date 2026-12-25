@@ -1,128 +1,72 @@
-'use client';
-
+import React from 'react';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Formula } from '@/components/ProofTechniques/shared/Proof';
+import { AssociativityChecker } from '@/components/GroupTheory/Axioms/AssociativityChecker';
+import { ClosureVisualizer } from '@/components/GroupTheory/Axioms/ClosureVisualizer';
+import { IdentityInverseFinder } from '@/components/GroupTheory/Axioms/IdentityInverseFinder';
 import { GroupTheoryPageLayout } from '@/components/GroupTheory/GroupTheoryPageLayout';
-import { DeepDive } from '@/components/shared/DeepDive';
-import { ClosureVisualizer } from '@/components/GroupTheory/WhatMakesAGroup/ClosureVisualizer';
-import { IdentityInverseFinder } from '@/components/GroupTheory/WhatMakesAGroup/IdentityInverseFinder';
-import { AssociativityChecker } from '@/components/GroupTheory/WhatMakesAGroup/AssociativityChecker';
+import { Closing, Drawer, Fact, LessonLink, Opening, Part, Prose } from '@/components/GroupTheory/shared/Lesson';
 
 export default function WhatMakesAGroupPage() {
   return (
     <GroupTheoryPageLayout slug="what-makes-a-group">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          What Makes a Group
-        </h2>
-        <p className="text-foreground/80">
-          Symmetries obey four simple rules. Anything else that obeys them, from
-          clock arithmetic to shuffling cards, is a group too.
-        </p>
-      </section>
+      <Opening title="What Makes a Group">
+        Turns of a cube, hours on a clock and shuffles of a pack of cards have little to do with one another, except that in each case two things of a kind combine to give a third. Forget what the things are and keep only the rules that combining obeys. There turn out to be four, and here you
+        can break each of them.
+      </Opening>
 
-      {/* Demo 1: Closure */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Closure
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick any two symmetries of the triangle from the menus. Whatever you
-          choose, the result is one of the same six symmetries.
-        </p>
-        <ClosureVisualizer />
-        <DeepDive title="What Makes a Group" accentColor="teal">
-          <p>
-            You have seen symmetries of polygons and how to compose them. Now let&apos;s formalize
-            exactly what properties these symmetries satisfy. A <strong>group</strong> is a set
-            with an operation that satisfies four axioms: <em>closure</em>, the existence of an
-            <em> identity</em>, the existence of <em>inverses</em>, and <em>associativity</em>.
-          </p>
-          <p>
-            These axioms capture the essence of symmetry in the most general way. Any
-            mathematical system satisfying them is a group -- from number systems to
-            shuffling cards to quantum mechanics.
-          </p>
-        </DeepDive>
-        <DeepDive title="Closure" accentColor="teal">
-          <p>
-            Compose any two symmetries of the triangle. The result is always another symmetry
-            in the group -- never something &quot;outside&quot; the set. This is the closure
-            property.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Closure means the group is self-contained. No
-            matter which two elements you combine, you stay within the group.
-          </p>
-        </DeepDive>
-      </section>
+      <Part title="Does It Stay Inside?" intro="Tap numbers to choose a set. Combining two chosen numbers should always give a chosen number. Red lines show where it does not." demo={<ClosureVisualizer />} minHeight={860}>
+        <Prose>
+          Under addition, the sets that work are evenly spaced: every third number, or every fourth. Under multiplication they are stranger. Modulo 15, try 3, 6, 9 and 12. The number 1 is not among them, and yet they form a group.
+        </Prose>
+      </Part>
 
-      {/* Demo 2: Identity & Inverses */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Identity & Inverses
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          First click the &quot;do nothing&quot; symmetry. Then click an element
-          and the one that undoes it, until every element has its inverse.
-        </p>
-        <IdentityInverseFinder />
-        <DeepDive title="Identity & Inverses" accentColor="teal">
+      <Part title="Mend This Table" intro="Four letters and a rule for combining them, written as a table. The row is the first letter and the column the second. Tap boxes until all four axioms hold." demo={<IdentityInverseFinder />} minHeight={860}>
+        <Fact kind="Definition">
+          A <strong>group</strong> is a set with a rule that combines any two of its elements, such that the result is always in the set; some element e has <em>e</em><em>a</em> = <em>a</em><em>e</em> = <em>a</em> for every <em>a</em>; every <em>a</em> has an inverse <em>b</em> with{' '}
+          <em>ab</em> = <em>ba</em> = <em>e</em>; and (<em>ab</em>)<em>c</em> = <em>a</em>(<em>bc</em>) for all <em>a</em>, <em>b</em> and <em>c</em>.
+        </Fact>
+        <Drawer title="There is only one identity, and only one inverse">
+          <p>Suppose e and f both leave everything alone. Then ef = f because e does nothing, and ef = e because f does nothing. So e = f.</p>
+          <p>Suppose b and c both undo a. Then the associative law gives</p>
+          <Formula>
+            <em>b</em> = <em>b</em>(<em>ac</em>) = (<em>ba</em>)<em>c</em> = <em>c</em>.
+          </Formula>
           <p>
-            Every group has a special &quot;do nothing&quot; element (the identity) and every
-            element has an inverse that undoes it. Can you find them all?
+            That is why we may speak of <em>the</em> identity and <em>the</em> inverse a<sup>−1</sup>. The second argument needs the brackets to move. In a rule that is not associative, an element can have several inverses.
           </p>
-          <p>
-            <strong>Key insight:</strong> The identity element composed with anything gives
-            that thing back. An element composed with its inverse gives the identity.
-            Rotations are undone by rotating the other way; reflections are their own inverses.
-          </p>
-        </DeepDive>
-      </section>
+        </Drawer>
+      </Part>
 
-      {/* Demo 3: Associativity */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Associativity
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick three symmetries a, b and c, and compare (a · b) · c with a · (b
-          * c). However you choose, the two sides match.
-        </p>
-        <AssociativityChecker />
-        <DeepDive title="Associativity" accentColor="teal">
+      <Part title="When Brackets Matter" intro="Each point of the cube is a choice of a, b and c. It lights up when (ab)c and a(bc) differ. Pick a rule, or write one with the sliders." demo={<AssociativityChecker />} minHeight={860}>
+        <Prose>
+          Moves are always associative, which is why this axiom is easy to overlook. Doing a, then b, then c is the same three moves however you group them in your head. Subtraction is not: (5 − 3) − 1 is 1, but 5 − (3 − 1) is 3.
+        </Prose>
+        <Drawer title="Where the axioms came from">
           <p>
-            Pick three symmetries a, b, c and verify that (a · b) · c = a · (b · c). The
-            grouping does not matter -- only the order does. This lets us write products
-            without parentheses.
+            Évariste Galois used the word <em>groupe</em> around 1830 for sets of rearrangements of the roots of an equation, and he needed only closure, because rearrangements are associative without being asked. In 1854 Arthur Cayley wrote down groups as abstract symbols with a table. Axioms
+            much like the ones above were settled in the 1880s, by Walther von Dyck and Heinrich Weber among others.
           </p>
           <p>
-            <strong>Key insight:</strong> Associativity always holds for composition of
-            functions (and permutations). This is why symmetry groups are automatically
-            associative -- no need to check every triple.
+            John Graves found the octonions in December 1843, two months after William Rowan Hamilton found the quaternions, and Cayley found them independently in 1845. Hamilton is credited with the word <em>associative</em>, which he needed once there was something that was not.
           </p>
-        </DeepDive>
-      </section>
+        </Drawer>
+        <Prose>
+          What the axioms leave out is as telling as what they contain. They do not ask that <em>ab</em> = <em>ba</em>. Groups in which that holds as well are called <strong>abelian</strong>, after Niels Henrik Abel, and{' '}
+          <LessonLink slug="multiplication-tables">Multiplication Tables</LessonLink> measures how far from it a group can be.
+        </Prose>
+      </Part>
 
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-teal-50 to-cyan-50 dark:from-teal-900/20 dark:to-cyan-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>
-            <strong>Closure</strong> -- combining any two group elements gives another element in the group
-          </li>
-          <li>
-            <strong>Identity</strong> -- there is exactly one &quot;do nothing&quot; element
-          </li>
-          <li>
-            <strong>Inverses</strong> -- every element can be undone
-          </li>
-          <li>
-            <strong>Associativity</strong> -- grouping does not matter, only order
-          </li>
-        </ul>
-      </section>
+      <Closing
+        points={[
+          'A group is a set with a rule for combining, which stays inside the set, is associative, and has an identity and inverses.',
+          'What the elements are does not matter. Only the table does.',
+          'The identity is unique, and so is each inverse.',
+          'An operation can have a neat table and still fail to be associative.',
+        ]}
+      >
+        <ModuleLink href="/rings-and-fields/ring-fundamentals">Ring Fundamentals</ModuleLink> for sets with two operations, and <ModuleLink href="/number-theory">Number Theory</ModuleLink> for clocks and remainders.
+      </Closing>
     </GroupTheoryPageLayout>
   );
 }

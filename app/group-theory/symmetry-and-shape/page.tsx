@@ -1,137 +1,81 @@
-'use client';
-
+import React from 'react';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { GroupTheoryPageLayout } from '@/components/GroupTheory/GroupTheoryPageLayout';
-import { DeepDive } from '@/components/shared/DeepDive';
-import { SymmetryExplorer } from '@/components/GroupTheory/SymmetryAndShape/SymmetryExplorer';
-import { DihedralGenerator } from '@/components/GroupTheory/SymmetryAndShape/DihedralGenerator';
-import { SymmetryComposition } from '@/components/GroupTheory/SymmetryAndShape/SymmetryComposition';
+import { Closing, Drawer, Fact, LessonLink, Opening, Part, Prose } from '@/components/GroupTheory/shared/Lesson';
+import { DihedralGenerator } from '@/components/GroupTheory/Symmetry/DihedralGenerator';
+import { SymmetryComposition } from '@/components/GroupTheory/Symmetry/SymmetryComposition';
+import { SymmetryExplorer } from '@/components/GroupTheory/Symmetry/SymmetryExplorer';
 
 export default function SymmetryAndShapePage() {
   return (
     <GroupTheoryPageLayout slug="symmetry-and-shape">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Symmetry & Shape
-        </h2>
-        <p className="text-foreground/80">
-          Rotate a square a quarter turn or flip it over, and it looks the same.
-          Group theory starts by collecting all such moves and asking how they
-          combine.
-        </p>
-      </section>
+      <Opening title="Symmetry and Shape">
+        Look away while someone turns a cube. If it fills the same space as before, you cannot tell that they touched it, unless the faces are numbered. A symmetry is a move like that: something you can do to a thing that leaves it looking as it did. The moves are worth studying even
+        after the cube has been put away.
+      </Opening>
 
-      {/* Demo 1: Symmetry Explorer */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Symmetry Explorer
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Choose a shape, then click the rotation and reflection buttons. Here r
-          turns the shape anticlockwise by 360/n degrees and s flips it across
-          the vertical axis, and each click applies to the shape as it stands
-          now. Watch where each colored vertex lands, and read the result in
-          cycle notation below.
-        </p>
-        <SymmetryExplorer />
-        <DeepDive title="Symmetry & Shape" accentColor="teal">
+      <Part title="Turn It Until It Fits" intro="Drag the solid and let go when it fills its outline. Then do it again, a different way. How many positions can you find?" demo={<SymmetryExplorer />} minHeight={860}>
+        <Prose>
+          Each position is one symmetry, described by the turn that reaches it from the start. Leaving the solid alone counts as a symmetry too. Two turns in a row, about any two axes, always come to a single turn about some third axis, and that is not obvious until you have
+          tried it.
+        </Prose>
+        <Fact kind="Counting turns">
+          A solid can be set down with any of its <em>F</em> faces to the front, and then spun to any of the <em>k</em> positions that fit that face. So a cube has 6 × 4 = 24 turns, a tetrahedron 4 × 3 = 12, and a dodecahedron 12 × 5 = 60.
+        </Fact>
+        <Drawer title="Why two turns make one turn">
           <p>
-            Group theory begins with a simple question: <strong>what symmetries does a shape
-            have?</strong> Take a regular polygon -- you can rotate it, reflect it, and the shape
-            looks the same. The collection of all such symmetries, together with the rule for
-            combining them, forms a <em>group</em>.
+            Leonhard Euler proved in 1775 that however a ball is moved about its centre, some line through the centre ends where it began. A move of a solid about a fixed point is therefore always a turn about an axis, and it does not matter whether it was carried out as one turn or as
+            forty.
           </p>
           <p>
-            In this lesson, explore the symmetries of polygons hands-on. You will see that
-            every symmetry is a permutation of the vertices, that combining two symmetries
-            gives another symmetry, and that just two generators (one rotation and one
-            reflection) are enough to produce them all.
+            In numbers, a turn is a 3 × 3 matrix that keeps lengths and does not swap left with right. For such a matrix 1 is always an eigenvalue, and the direction it belongs to is the axis. The demo finds the axis that way from the matrix of the position you reached.
           </p>
-        </DeepDive>
-        <DeepDive title="Symmetry Explorer" accentColor="teal">
-          <p>
-            Choose a polygon and click symmetry buttons to rotate or reflect it. Watch the
-            color-coded vertices move to their new positions. The current state is displayed
-            in cycle notation below.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Each symmetry is fully described by where it sends
-            each vertex. A rotation sends vertex 0 to vertex 1 to vertex 2, etc. A reflection
-            swaps certain pairs. This is exactly a permutation.
-          </p>
-        </DeepDive>
-      </section>
+        </Drawer>
+      </Part>
 
-      {/* Demo 2: Dihedral Generator */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Generating All Symmetries
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick a polygon and press Step to discover symmetries one at a time
-          from one rotation and one reflection, or Discover All to finish. You
-          always end with 2n of them.
-        </p>
-        <DihedralGenerator />
-        <DeepDive title="Generating All Symmetries" accentColor="teal">
-          <p>
-            A regular n-gon has exactly 2n symmetries: n rotations and n reflections. Remarkably,
-            all of them can be generated from just <strong>two operations</strong> -- one
-            rotation by 360/n degrees and one reflection. Step through the BFS discovery process.
-          </p>
-          <p>
-            <strong>Key insight:</strong> This is the dihedral group D<sub>n</sub>. It has order 2n
-            because there are n rotational symmetries and n reflections. Two generators
-            suffice to create the entire group through composition.
-          </p>
-        </DeepDive>
-      </section>
+      <Part title="Two Mirrors" intro="Scribble anywhere on the picture. Then drag the ends of the blue and yellow mirrors and count the copies." demo={<DihedralGenerator />} minHeight={820}>
+        <Prose>
+          Reflect in one mirror and then in the other, and the result is not a reflection but a turn, by twice the angle between them. Two reflections, repeated in every order, make all of the copies you see. That is a first example of <em>generating</em> a group: everything grows out of
+          a few moves done over and over.
+        </Prose>
+        <Fact kind="Definition">
+          The <strong>dihedral group</strong> D<sub>n</sub> is the set of 2<em>n</em> symmetries of a regular polygon with <em>n</em> sides: <em>n</em> turns and <em>n</em> reflections. Two mirrors at an angle of 180°⁄<em>n</em> generate it.
+        </Fact>
+        <Prose>
+          Some books write D<sub>2n</sub> for the same group, naming it by its size. What happens with mirrors that do not all pass through one point is the subject of <ModuleLink href="/symmetry/kaleidoscopes">Kaleidoscopes</ModuleLink>, and of the three-mirror demo in{' '}
+          <LessonLink slug="groups-from-rules">Groups from Rules</LessonLink>.
+        </Prose>
+      </Part>
 
-      {/* Demo 3: Symmetry Composition */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Composing Symmetries
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick a First and a Second symmetry and press Compose. A * B means do
-          B first, then A, so the second symmetry is applied first, and the
-          result is always another symmetry of the square.
-        </p>
-        <SymmetryComposition />
-        <DeepDive title="Composing Symmetries" accentColor="teal">
+      <Part title="Does the Order Matter?" intro="Give the two cards a list of moves. The second does your list backwards. Can you find a list that is not the same both ways, and still leaves the cards alike?" demo={<SymmetryComposition />} minHeight={620}>
+        <Prose>
+          Socks then shoes is not shoes then socks. Turning a card and then flipping it over is not the same as flipping it and then turning it, because after the flip a left turn looks like a right turn from behind.
+        </Prose>
+        <Fact kind="Convention">
+          In this module a product is read from left to right: <strong>ab</strong> means <strong>do a, then do b</strong>.
+        </Fact>
+        <Drawer title="The other convention">
           <p>
-            Pick two symmetries and watch their composition animate step-by-step on the
-            square. First the second symmetry is applied, then the first. The result is
-            always another symmetry in the group -- a preview of the closure property.
+            Many books read products from right to left, so that ab means b first. They do it because they write a function to the left of what it acts on: in f(g(x)), g acts first. Both habits are common and neither is wrong, but mixing them makes nonsense, so check which one a book uses
+            before comparing a formula with it.
           </p>
           <p>
-            <strong>Key insight:</strong> Composing a rotation with a reflection gives a
-            reflection. Composing two reflections gives a rotation. These patterns are
-            encoded in the group&apos;s multiplication table.
+            Reading left to right suits this module because the same string of letters can then be a list of instructions, a path through a diagram, and a sequence of turns of a puzzle, each read in the order it happens. With this choice, a flip and a turn satisfy sr = r<sup>−1</sup>s:
+            flipping and then turning left is the same as turning right and then flipping.
           </p>
-        </DeepDive>
-      </section>
+        </Drawer>
+      </Part>
 
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-teal-50 to-cyan-50 dark:from-teal-900/20 dark:to-cyan-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>
-            <strong>Symmetries are permutations</strong> -- each symmetry of a polygon is described by where it sends the vertices
-          </li>
-          <li>
-            <strong>The dihedral group D<sub>n</sub></strong> -- a regular n-gon has exactly 2n symmetries (n rotations + n reflections)
-          </li>
-          <li>
-            <strong>Two generators suffice</strong> -- one rotation and one reflection generate all symmetries via composition
-          </li>
-          <li>
-            <strong>Composition is the group operation</strong> -- combining symmetries always yields another symmetry
-          </li>
-        </ul>
-      </section>
+      <Closing
+        points={[
+          'A symmetry is a move that leaves a thing looking the same. Doing nothing is one of them.',
+          'Two symmetries, one after the other, always make another.',
+          'A few moves, repeated, can generate all the rest.',
+          'The order in which two moves are done usually matters.',
+        ]}
+      >
+        <ModuleLink href="/symmetry/wallpaper-groups">Wallpaper Groups</ModuleLink> for patterns that repeat for ever, and <ModuleLink href="/lie-groups/so3-rotations">Rotations in Space</ModuleLink> for all the turns of a ball at once.
+      </Closing>
     </GroupTheoryPageLayout>
   );
 }
