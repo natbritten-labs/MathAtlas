@@ -1,118 +1,73 @@
-'use client';
-
+import React from 'react';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Formula } from '@/components/ProofTechniques/shared/Proof';
 import { CombinatoricsPageLayout } from '@/components/Combinatorics/CombinatoricsPageLayout';
-import { DeepDive } from '@/components/shared/DeepDive';
-import { ProductSumRuleDemo } from '@/components/Combinatorics/ProductSumRuleDemo';
-import { PigeonholeDemo } from '@/components/Combinatorics/PigeonholeDemo';
-import { CountingRestrictionsDemo } from '@/components/Combinatorics/CountingRestrictionsDemo';
+import { Closing, DemoSection, Drawer, LessonLink, Opening, Prose, Result } from '@/components/Combinatorics/shared/Lesson';
+import { ChoiceTree } from '@/components/Combinatorics/Principles/ChoiceTree';
+import { CountingRestrictionsDemo } from '@/components/Combinatorics/Principles/CountingRestrictionsDemo';
+import { RoundTable } from '@/components/Combinatorics/Principles/RoundTable';
 
 export default function CountingPrinciplesPage() {
   return (
     <CombinatoricsPageLayout slug="counting-principles">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Fundamental Counting Principles
-        </h2>
-        <p className="text-foreground/80">
-          Two simple rules and one obvious-sounding principle count huge sets without listing a single element.
-        </p>
-      </section>
+      <Opening title="Counting Without Listing">
+        Combinatorics is the art of saying how many without writing them all down. Three moves do most of the work: multiply when choices follow one another, add when cases do not overlap, and divide when everything has been counted the same number of times.
+      </Opening>
 
-      {/* Demo 1: Product & Sum Rule */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          The Product Rule and Sum Rule
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Slide the sizes of A and B and watch the grid of pairs grow as m &times; n, while the either-or total grows only as m + n.
-        </p>
-        <ProductSumRuleDemo />
-        <DeepDive title="The Product Rule and Sum Rule" accentColor="orange">
-          <p>
-            Counting is the foundation of combinatorics. Two simple but powerful rules --
-            the <strong>product rule</strong> and the <strong>sum rule</strong> -- let us
-            calculate the size of complex sets without listing every element. Combined with
-            the <strong>pigeonhole principle</strong>, these tools solve a remarkable range
-            of problems.
-          </p>
-          <p>
-            The <strong>product rule</strong> says: if task A can be done in m ways and task B
-            in n ways, then doing both tasks in sequence can be done in m &times; n ways. The
-            <strong> sum rule</strong> says: if tasks A and B are mutually exclusive, the total
-            number of ways to do one or the other is m + n. Adjust the set sizes to see how
-            these rules scale.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The product rule multiplies because each choice
-            in the first set pairs independently with every choice in the second set. The
-            sum rule adds because the two sets are disjoint -- no outcome belongs to both.
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="A Tree of Choices" try="Change the number of options at each step, then cut a branch and see what happens to the count." demo={<ChoiceTree />} minHeight={900}>
+        <Prose>
+          Read the tree from the middle outwards. Each ring is one choice, and each branch that reaches the edge is one finished outcome. If every branch splits in the same way, the outcomes are found by multiplying. Once the branches differ, multiplying gives the wrong
+          answer, and the shares have to be added instead.
+        </Prose>
+        <Result name="the product rule">
+          If the first of k choices can be made in n<sub>1</sub> ways, and after any such start the next can be made in n<sub>2</sub> ways, and so on, then the whole run can be made in n<sub>1</sub> × n<sub>2</sub> × … × n<sub>k</sub> ways.
+        </Result>
+        <Prose>
+          The words that matter are <em>after any such start</em>. The options themselves may change with what came before, as they do when all letters must differ. Only their number has to stay the same.
+        </Prose>
+      </DemoSection>
 
-      {/* Demo 2: Pigeonhole Principle */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          The Pigeonhole Principle
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Drop balls into the boxes one at a time and change the number of boxes. Once there are more balls than boxes, some box must hold two.
-        </p>
-        <PigeonholeDemo />
-        <DeepDive title="The Pigeonhole Principle" accentColor="orange">
+      <DemoSection title="A Catalogue Too Long to Read" try="Drag a wheel, slide to any page of the list, or type a code to find its number." demo={<CountingRestrictionsDemo />} minHeight={1000}>
+        <Prose>
+          Two letters, three digits, two letters is the pattern of a British number plate. The list of all such codes would take years to read, yet the demo opens it anywhere at once. To find entry number k it asks how many codes begin with A, then with B, and
+          skips whole blocks at a time. Counting and finding are the same skill: whoever can count every block can turn a number into an object and back.
+        </Prose>
+        <Drawer title="When no product works">
           <p>
-            If you place n + 1 objects into n containers, at least one container must hold
-            two or more objects. This seemingly obvious statement -- the{' '}
-            <strong>pigeonhole principle</strong> -- is surprisingly powerful. It proves that
-            in any group of 13 people, at least two share a birth month; and that in any set
-            of 11 integers, at least two have the same last digit.
+            Take five letters in rising order. After a first letter C there are 23 letters left to choose from, and after an X only two. No single product describes that. But a set of five letters can be put in rising order in exactly one way, so rising codes
+            correspond to sets of letters, and sets are counted by <LessonLink slug="combinations">binomial coefficients</LessonLink>: C(26, 5) = 65,780.
           </p>
           <p>
-            <strong>Key insight:</strong> The pigeonhole principle guarantees existence
-            without telling you which box has the collision. Its generalized form says
-            that with kn + 1 objects in n boxes, some box has at least k + 1 objects.
+            For rules with no such shortcut, the counting still goes wheel by wheel. What the demo remembers about the earlier wheels is only what the rule can feel: the last character for <em>neighbours differ</em>, and how many digits, vowels and consonants are used
+            up for <em>all different</em>. That trick is the heart of <ModuleLink href="/algorithms">dynamic programming</ModuleLink>.
           </p>
-        </DeepDive>
-      </section>
+        </Drawer>
+      </DemoSection>
 
-      {/* Demo 3: Counting with Restrictions */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Counting with Restrictions
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Set how many letters and digits the plate or password has, then toggle off repetition and watch the count shrink.
-        </p>
-        <CountingRestrictionsDemo />
-        <DeepDive title="Counting with Restrictions" accentColor="orange">
-          <p>
-            Real counting problems often have constraints: a password must mix letters and
-            digits, or a license plate follows a specific format. By breaking the problem into
-            independent slots and applying the product rule, we can count the total outcomes
-            efficiently. Toggle repetition to see how the count changes when characters
-            cannot be reused.
-          </p>
-          <p>
-            <strong>Key insight:</strong> With repetition allowed, each slot has the same
-            number of choices (26 letters, 10 digits). Without repetition, available choices
-            decrease for each subsequent slot -- this is exactly the falling factorial.
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="Round the Table" try="Drag one friend onto another to swap them. Try to light every table in the second picture." demo={<RoundTable />} minHeight={860}>
+        <Prose>
+          Five friends can be written in a list in 120 orders. Round a table that may be turned, those 120 fall into groups of five that look the same, so there are only 24 tables. Allow mirror images as well and 12 are left.
+        </Prose>
+        <Formula>
+          (n − 1)! round a table that turns, and (n − 1)! / 2 for a ring that can be flipped over (n ≥ 3)
+        </Formula>
+        <Prose>
+          Dividing works here because every group has the same size. Paint beads in only two colours and the groups have different sizes, so plain division fails. <LessonLink slug="counting-up-to-symmetry">Counting up to Symmetry</LessonLink> shows how to
+          count then.
+        </Prose>
+      </DemoSection>
 
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-orange-50 to-amber-50 dark:from-orange-900/20 dark:to-amber-900/20 rounded-lg p-6">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>The product rule applies when choices are made in sequence and independently.</li>
-          <li>The sum rule applies when choosing between mutually exclusive alternatives.</li>
-          <li>The pigeonhole principle guarantees that crowding forces collisions.</li>
-          <li>Breaking a problem into independent slots transforms complex counting into multiplication.</li>
-        </ul>
-      </section>
+      <Closing
+        points={[
+          'Multiply when each choice leaves the same number of choices after it, even if the choices themselves change.',
+          'Add when the possibilities split into cases that do not overlap.',
+          'Divide when every object has been counted the same number of times, and check that it really is the same number.',
+          'If you can count every block of a sorted list, you can open the list anywhere.',
+        ]}
+      >
+        <ModuleLink href="/probability">Probability</ModuleLink> for counts turned into chances, <ModuleLink href="/proof-techniques/counting-two-ways">Counting in Two Ways</ModuleLink> for proofs that count, and{' '}
+        <LessonLink slug="permutations">Permutations</LessonLink> for what an order can hide.
+      </Closing>
     </CombinatoricsPageLayout>
   );
 }

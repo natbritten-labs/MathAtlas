@@ -1,60 +1,68 @@
-import Link from 'next/link';
 import type { Metadata } from 'next';
-import {
-  COMBINATORICS_PAGES,
-  getTotalCombinatoricsDemos,
-} from '@/lib/combinatorics-config';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { CombinatoricsIcon } from '@/components/shared/ModuleIcons';
+import { COMBINATORICS_PAGES } from '@/lib/combinatorics-config';
+import { demoCount, getModule } from '@/lib/modules';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: moduleSearchTitle('combinatorics'),
   description:
-    'Arrange objects, count subsets and trace the Catalan numbers through different puzzles. Explore permutations, combinations and generating functions.',
+    'Shuffle an Aztec diamond, juggle a pattern you typed, untangle permutations and see one Catalan object in seven costumes. Exact counts of things you could never list.',
   keywords: [
     'combinatorics',
     'counting',
     'permutations',
     'combinations',
     'Pascal triangle',
+    'binomial theorem',
+    'pigeonhole principle',
+    'inclusion-exclusion',
+    'derangements',
     'Catalan numbers',
-    'partitions',
+    'integer partitions',
     'generating functions',
-    'mathematics education',
+    'recurrence relations',
+    'stars and bars',
+    'Vandermonde identity',
+    'domino tilings',
+    'Aztec diamond',
+    'arctic circle theorem',
+    'plane partitions',
+    'Lindström–Gessel–Viennot lemma',
+    'Young tableaux',
+    'Robinson–Schensted',
+    'hook length formula',
+    'siteswap',
+    'mathematics of juggling',
+    'Pólya enumeration',
+    'Burnside lemma',
+    'finite projective plane',
+    'Fano plane',
+    'Latin squares',
+    '36 officers problem',
+    'sudoku count',
+    'riffle shuffle',
+    'change ringing',
+    'Sperner theorem',
   ],
   ...moduleShareMetadata('combinatorics'),
 };
 
 export default function CombinatoricsOverview() {
-  const totalDemos = getTotalCombinatoricsDemos();
-
   return (
-    <ModuleOverviewLayout
-      name="Combinatorics &amp; Counting"
-      route="/combinatorics"
-      accentColor="orange"
-      icon={<CombinatoricsIcon size={64} />}
-      pages={COMBINATORICS_PAGES}
-    >
+    <ModuleOverviewLayout name="Combinatorics &amp; Counting" route="/combinatorics" accentColor="orange" icon={<CombinatoricsIcon size={64} />} pages={COMBINATORICS_PAGES}>
       <p className="text-lg text-foreground/80">
-        {metadata.description}
-        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
+        A deck of cards has more orders than you could deal in the lifetime of the universe, and still we know exactly how many. Combinatorics counts what nobody could list, usually by noticing that two collections which look nothing alike must have the same size. Here
+        both sides of such matches are on screen, in <strong>{demoCount(getModule('combinatorics'))} interactive demonstrations</strong>. Edit a path and a triangulated polygon changes with it, shuffle a tiling until its corners freeze, type a juggling pattern
+        and see it thrown, seat Euler’s officers, and describe an object of your own to a machine that finds its formula. Every count is exact, down to the last digit.
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}
-        <Link href="/graph-theory" className="text-teal-600 dark:text-teal-400 hover:underline">
-          Graph Theory
-        </Link>
-        {' '}for counting problems on graphs and extremal combinatorics,{' '}
-        <Link href="/probability" className="text-amber-600 dark:text-amber-400 hover:underline">
-          Probability
-        </Link>
-        {' '}for the probabilistic method, and{' '}
-        <Link href="/algorithms" className="text-indigo-600 dark:text-indigo-400 hover:underline">
-          Algorithms
-        </Link>
-        {' '}for the recurrences and bounds powering algorithm analysis.
+        <ModuleLink href="/graph-theory">Graph Theory</ModuleLink> for counting on networks,{' '}
+        <ModuleLink href="/probability">Probability</ModuleLink> for counts turned into chances, and{' '}
+        <ModuleLink href="/algorithms">Algorithms</ModuleLink> for the recurrences that measure how long programs take.
       </p>
     </ModuleOverviewLayout>
   );
