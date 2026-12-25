@@ -28,7 +28,7 @@ export default function EquivalencePrinciplePage() {
 
       <DemoSection title="Tell a Planet From a Rocket" try="Throw the ball in both boxes. Then cut the cable, and finally make the box far too big." demo={<EinsteinsElevator />} minHeight={950}>
         <Prose>
-          Everything falls alike. A feather and a hammer dropped on the airless Moon land together, and the French satellite MICROSCOPE compared titanium and platinum in orbit and found no difference in their fall to about one part in 10<sup>15</sup>{' '}
+          Everything falls alike. A feather and a hammer dropped on the airless Moon land together, and the French satellite MICROSCOPE compared titanium and platinum in orbit and found no difference in their fall to within a few parts in 10<sup>15</sup>{' '}
           (final results, 2022). No other force is so even-handed. Einstein’s explanation is that falling things are the ones being left alone. The floor of your room is what pushes.
         </Prose>
         <Prose>

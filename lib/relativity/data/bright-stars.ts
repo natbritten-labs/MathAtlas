@@ -3,8 +3,8 @@
  *
  * Source: The Bright Star Catalogue, 5th revised edition (preliminary), D. Hoffleit and
  * W. H. Warren Jr, 1991 (CDS V/50), from http://tdc-www.harvard.edu/catalogs/bsc5.html, retrieved
- * 2026-12-25. The catalogue is a freely distributed compilation of measured positions, magnitudes and
- * colours. For each star, brightest first, five little-endian 16-bit integers, base64: HR number,
+ * 2026-12-25. Neither its read-me file nor the CDS states a licence. What
+ * is kept here are measured positions, magnitudes and colours only, with the source credited in the lesson. For each star, brightest first, five little-endian 16-bit integers, base64: HR number,
  * right ascension - 180 degrees, declination (both J2000, 0.01 degree), V magnitude and B-V colour (0.01).
  * Stars with no B-V in the catalogue are given 0.6.
  */

@@ -54,7 +54,7 @@ export default function EinsteinEquationsPage() {
 
       <DemoSection title="Pay for Your Spacetime" try="Look at what the wormhole needs. Then take the outside of a star, change a number in a formula, and see what appears." demo={<MetricInMatterOutDemo />} minHeight={1350}>
         <Formula>
-          R<sub>ab</sub> − ½ R g<sub>ab</sub> = (8πG/c⁴) T<sub>ab</sub>
+          R<sub>ab</sub> − ½ R g<sub>ab</sub> = (8πG/c<sup>4</sup>) T<sub>ab</sub>
         </Formula>
         <Prose>
           On one side is geometry, computed from the metric and its first two derivatives. On the other is matter: energy, its flow, and pressure. Any metric at all solves these equations for <em>some</em> matter, so you can write down a warp drive and read off
@@ -71,7 +71,7 @@ export default function EinsteinEquationsPage() {
         </DeepDive>
       </DemoSection>
 
-      <DemoSection title="How Hard Can a Star Be Squeezed?" try="Make the star more and more compact, and watch the clock in the middle." demo={<GravTimeDilationMap />} minHeight={1250}>
+      <DemoSection title="How Hard Can a Star Be Squeezed?" try="Drag your clock from outside the star to its middle. Then make the star more and more compact." demo={<GravTimeDilationMap />} minHeight={1250}>
         <Prose>
           In Newton’s theory a stiff enough material could hold up any weight. In Einstein’s, pressure pulls inwards too, so pushing harder makes matters worse. Hans Buchdahl proved in 1959 that a star whose density does not increase outwards must have
           2GM/Rc² below 8/9, whatever it is made of. Beyond that lies collapse, and{' '}

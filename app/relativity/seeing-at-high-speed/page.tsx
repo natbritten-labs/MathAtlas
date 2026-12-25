@@ -26,7 +26,7 @@ export default function SeeingAtHighSpeedPage() {
         </p>
       </PageHeader>
 
-      <DemoSection title="A Street Near the Speed of Light" try="Drag the view to look around. Then switch the effects off one at a time, and compare “what you would measure”." demo={<FlyThroughDemo />} minHeight={1150}>
+      <DemoSection title="A Street Near the Speed of Light" try="Drag the view to look around, and keep an eye on the striped balls. Then switch the effects off one at a time, and compare “what you would measure”." demo={<FlyThroughDemo />} minHeight={1150}>
         <Prose>
           The blue plan is where the gates are for you at this moment: straight, and squeezed along the way. The yellow plan is where you see them. Light from the far end of the street left long ago, when that end was farther away, so the street
           ahead looks long, not short. Sideways, a flat gate bulges, because its ends are farther from you than its middle.

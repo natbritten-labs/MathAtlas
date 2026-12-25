@@ -67,7 +67,7 @@ export default function TestsOfRelativityPage() {
         </Prose>
       </DemoSection>
 
-      <DemoSection title="Late Echoes" try="Drag along the curve to the day the planet passes behind the Sun. Then turn up curved space until your delay fits." demo={<ShapiroTimeDelay />} minHeight={1000}>
+      <DemoSection title="Late Echoes" try="Drag the ring sideways to the day the planet passes behind the Sun. Then pull it up, adding curved space, until your delay fits." demo={<ShapiroTimeDelay />} minHeight={1000}>
         <Formula>
           delay ≈ (4GM/c³) ln(4 r<sub>E</sub> r<sub>P</sub> / b²)
         </Formula>

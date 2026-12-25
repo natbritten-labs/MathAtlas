@@ -55,5 +55,5 @@ export function explain(idea: Idea, t: Tuning, p: Planet): number | null {
 /** Extra pull of Einstein's theory on an orbit of size a and eccentricity e, for checking apsidalTurn. */
 export const einsteinPull = (a: number, e: number) => (r: number) => (-3 * (GM_SUN / (C * C * AU)) * a * (1 - e * e)) / r ** 4;
 
-/** Measured excess over Newton, arcseconds per century: Clemence 1943, Duncombe 1956 and 1958, Shapiro and others 1971. */
+/** Measured excess over Newton, arcseconds per century: the values A. P. French collected in "Einstein: a centenary volume" (1979), as reprinted in Table 3 of arXiv:2402.04643. */
 export const EXCESS: Readonly<Record<string, readonly [number, number]>> = { Mercury: [43.11, 0.45], Venus: [8.4, 4.8], Earth: [5.0, 1.2], Icarus: [9.8, 0.8] };

@@ -44,7 +44,7 @@ export default function GravitationalWavesPage() {
           </p>
         </TheoremProof>
         <Prose>
-          For two bodies of masses m₁ and m₂ a distance a apart, the wave at distance r has a strength of about 4G²m₁m₂/c⁴ar. The two factors of G make it tiny. The Earth’s orbit round the Sun gives off 200 watts in gravitational waves, as much as a few light bulbs.
+          For two bodies of masses m<sub>1</sub> and m<sub>2</sub> a distance a apart, the wave at distance r has a strength of about 4G<sup>2</sup>m<sub>1</sub>m<sub>2</sub>/(c<sup>4</sup>ar). The two factors of G make it tiny. The Earth’s orbit round the Sun gives off 200 watts in gravitational waves, as much as a few light bulbs.
         </Prose>
       </DemoSection>
 
@@ -53,7 +53,7 @@ export default function GravitationalWavesPage() {
           ΔL / L = ½ (h<sub>+</sub> cos 2φ + h<sub>×</sub> sin 2φ)
         </Formula>
         <Prose>
-          The masses in the ring feel no force. Each of them floats freely the whole time, and the distances between them change. A wave carries two independent patterns, plus and cross, turned by 45° against each other. The strongest waves ever received changed lengths by one part in
+          The masses in the ring feel no force. Each of them floats freely the whole time, and the distances between them change. A wave carries two independent patterns, plus and cross, turned by 45° against each other. The strongest waves ever received changed lengths by about one part in
           10<sup>21</sup>, which is the width of a hair compared with the distance to the nearest star.
         </Prose>
       </DemoSection>
@@ -73,7 +73,7 @@ export default function GravitationalWavesPage() {
 
       <DemoSection title="Two Black Holes in Real Data" try="The red line is a real recording. Change the masses until your chirp fits and only noise is left over." demo={<InspiralChirpSignal />} minHeight={1150}>
         <Formula>
-          f′ = (96/5) π<sup>8/3</sup> (GM/c³)<sup>5/3</sup> f<sup>11/3</sup>, with M = (m₁m₂)<sup>3/5</sup>/(m₁ + m₂)<sup>1/5</sup>
+          f′ = (96/5) π<sup>8/3</sup> (GM/c³)<sup>5/3</sup> f<sup>11/3</sup>, with M = (m<sub>1</sub>m<sub>2</sub>)<sup>3/5</sup>/(m<sub>1</sub> + m<sub>2</sub>)<sup>1/5</sup>
         </Formula>
         <Prose>
           As two black holes lose energy to waves they circle faster, so the pitch rises, ever more quickly. The rate gives this particular combination of the masses, the <em>chirp mass</em>, almost at a glance. This is how the first detection, on 14 September 2015, was

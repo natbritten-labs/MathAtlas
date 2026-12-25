@@ -29,7 +29,7 @@ export default function LorentzPage() {
 
       <DemoSection title="Two Worlds, One Set of Events" try="Watch the same two bolts in both worlds, then drag A and B up or down on the diagram." demo={<SimultaneityBreakdown />} minHeight={1150}>
         <Prose>
-          This is Einstein’s own picture, a train and two bolts of lightning, from his popular book of 1916. An event is a place and a moment: this bolt, that corner of the train. Everybody agrees on the events and on which flash meets which person
+          This is Einstein’s own picture, a train and two bolts of lightning, from his popular book of 1917. An event is a place and a moment: this bolt, that corner of the train. Everybody agrees on the events and on which flash meets which person
           first. What they do not share is the list of events that count as “now”.
         </Prose>
         <Prose>

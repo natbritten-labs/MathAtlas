@@ -1,11 +1,11 @@
 'use client';
 
 import { useMemo, useRef, useState } from 'react';
-import { DemoControls, DemoFrame, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { withMath } from '@/components/shared/MathText';
 import { EXCESS, explain, type Idea, type Tuning } from '@/lib/relativity/apsides';
 import { PLANETS } from '@/lib/relativity/gravity';
-import { Callout, clamp, disc, fmt, INK, Key, label, Legend, line, makePlot, Pair, Panel, polyline, sci, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
+import { Callout, clamp, disc, fmt, INK, Key, label, LabeledSlider, Legend, line, makePlot, Pair, Panel, polyline, sci, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
 
 const BODIES = PLANETS.filter((p) => EXCESS[p.name]);
 const MERCURY = BODIES[0];
@@ -144,7 +144,7 @@ export function MercuryDemo() {
             <>Mercury fits with an exponent of 2.{(t.delta * 1e9).toFixed(0).padStart(9, '0')}. Asaph Hall proposed this in 1894. {wrong.length ? `But then ${wrong.join(' and ')} would turn too fast.` : 'The other orbits are at the edge of what was measured.'}</>
           )}
         </Callout>
-        <p className="text-xs text-muted-foreground">Mercury’s ellipse turns by 575″ a century in all. Venus, Jupiter and the other planets account for 532″ of it, and the 43″ shown here are what remains.</p>
+        <p className="text-xs text-muted-foreground">Mercury’s ellipse turns by 575″ a century in all. Venus, Jupiter and the other planets account for 532″ of it, and the 43″ shown here are what remains. The measured values are the ones A. P. French collected in 1979, reprinted in <a className="underline" href="https://arxiv.org/abs/2402.04643" target="_blank" rel="noreferrer">arXiv:2402.04643</a>. Modern radar and spacecraft tracking agree with Einstein far more closely.</p>
       </DemoControls>
     </DemoFrame>
   );

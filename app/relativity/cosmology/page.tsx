@@ -72,11 +72,11 @@ export default function CosmologyPage() {
       <DemoSection title="Is Dark Energy Changing?" try="Start with supernovae alone, then add the galaxy rulers and the microwave background. Watch where the allowed region goes." demo={<DarkEnergyDemo />} minHeight={1150}>
         <Prose>
           The simplest dark energy is a cosmological constant, with pressure over density w = −1 at all times. A common way to allow for change is w = w<sub>0</sub> + w<sub>a</sub>(1 − a). In March 2025 the DESI collaboration, which had measured the distances of over 14 million galaxies and
-          quasars, reported that its data together with others prefer a changing dark energy over a constant one, by 2.8σ to 4.2σ depending on the supernovae used. A second analysis, of light absorbed by hydrogen, followed in July 2026 and put the preference at 2.7σ with the microwave background and 3.2σ with
+          quasars, reported that its data together with others prefer a changing dark energy over a constant one. With the microwave background and one of three collections of supernovae the preference was 2.8σ (Pantheon+), 3.8σ (Union3) or 4.2σ (the Dark Energy Survey). The last of these fell to 3.2σ later that year, when the survey recalibrated its supernovae (arXiv:2511.07517). A second analysis, of light absorbed by hydrogen, followed in July 2026 (arXiv:2607.27410) and put the preference at 2.7σ with the microwave background and 3.2σ with
           supernovae as well.
         </Prose>
         <Prose>
-          This is as things stood in December 2026. Preferences of this size have come and gone before. What makes this one interesting is that three independent methods pull the same way; what makes it doubtful is that small errors in the distances of nearby supernovae could produce much of it.
+          This is as things stood in December 2026. Preferences of this size have come and gone before. What makes this one interesting is that supernovae, galaxies and the microwave background pull the same way when combined. What makes it doubtful is how much the answer depends on the supernovae chosen: the three collections overlap, and small errors in the distances of the nearest ones could produce much of the effect.
         </Prose>
         <DeepDive title="A ruler half a billion light years long" accentColor="amber">
           <p>
@@ -88,14 +88,13 @@ export default function CosmologyPage() {
         </DeepDive>
       </DemoSection>
 
-      <DemoSection title="The Hubble Tension" try="Move one slider at a time and find out how large an error it would take to make the two sides agree." demo={<HubbleTensionDemo />} minHeight={950}>
+      <DemoSection title="The Hubble Tension" try="Drag the ring into the green band and find out how large an error it would take to make the two sides agree." demo={<HubbleTensionDemo />} minHeight={950}>
         <Prose>
           The rate of expansion today can be got in two ways. Take the young universe, as the microwave background shows it, and run Friedmann’s equation forward: 67. Or measure distances to nearby galaxies step by step, with pulsating stars and then supernovae, and compare them with their redshifts: 73. The errors have
           shrunk for years, and the gap has not.
         </Prose>
         <Prose>
-          Not everyone agrees that there is a problem. Wendy Freedman and colleagues, using the Webb telescope and three kinds of star, get about 70, which fits with either side. In 2026 a large joint effort combined all the steps of the distance ladder and arrived at 73.5 ± 0.8, some seven standard errors from the
-          microwave background.
+          Not everyone agrees that there is a problem. Wendy Freedman and colleagues, using the Webb telescope and three kinds of star, get about 70, which fits with either side. A large joint effort, the Local Distance Network, combined all the steps of the distance ladder and in 2026 arrived at 73.5 ± 0.8. The microwave background, as seen by Planck, SPT and ACT together, gives 67.2 ± 0.4 if the standard model of cosmology holds. Those two are 7.1 standard errors apart.
         </Prose>
       </DemoSection>
 

@@ -36,7 +36,7 @@ export default function SpeedOfLightPage() {
         </Prose>
       </DemoSection>
 
-      <DemoSection title="A Clock Made of Light" try="Set the clocks moving and see them disagree. Then shorten one of them." demo={<LightClockDemo />} minHeight={820}>
+      <DemoSection title="A Clock Made of Light" try="Set the clocks moving and see them disagree. Then drag the front mirror of the lowest clock until the two moving clocks tick together." demo={<LightClockDemo />} minHeight={820}>
         <Prose>
           In 1905 Albert Einstein kept two statements: the laws of physics are the same for everyone who moves steadily, and light in empty space has one speed for all of them. Then a pulse bouncing between two mirrors is an honest clock, and one
           that flies past has farther to go between ticks.
