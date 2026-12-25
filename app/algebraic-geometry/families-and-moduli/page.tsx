@@ -47,7 +47,7 @@ export default function FamiliesPage() {
             Riemann counted that curves with g holes depend on 3g − 3 complex numbers when g is at least 2. In 1969 Pierre Deligne and David Mumford showed how to complete the space of such curves by adding curves with simple crossings, so that no path runs off an edge. Many counts in geometry and physics are now made on that completed space.
           </p>
           <p>
-            The matrices in this demo have whole-number entries and determinant 1. The ones that can occur are those that leave every loop unchanged up to twice another loop, and a sign. That is why the off-diagonal entries are always even. See <ModuleLink href="/fermats-last-theorem">Fermat’s Last Theorem</ModuleLink> for what functions on such spaces can do.
+            The matrices in this demo have whole-number entries and determinant 1. The ones that can occur all leave every loop unchanged up to twice another loop, and a sign. That is why the off-diagonal entries are always even. See <ModuleLink href="/fermats-last-theorem">Fermat’s Last Theorem</ModuleLink> for what functions on such spaces can do.
           </p>
         </DeepDive>
       </DemoSection>

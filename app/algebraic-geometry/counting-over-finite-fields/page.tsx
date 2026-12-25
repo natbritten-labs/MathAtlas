@@ -45,8 +45,8 @@ export default function CountingPage() {
         <Prose>
           There are finite fields with p<sup>2</sup>, p<sup>3</sup> and any other power of p elements, each built by adding a new number to the clock, as i is added to the real numbers. Each one holds more points of the curve. The counts obey a rule that no one would guess from the first few.
         </Prose>
-        <TheoremProof kind="Theorem" name="Weil, for curves" statement="Let a smooth projective curve in one piece have genus g over the field with p elements. There are 2g complex numbers α, each of absolute value √p, such that for every k the number of points over the field with pᵏ elements is pᵏ + 1 − Σ αᵏ." accent="violet">
-          <Formula>|N − (q + 1)| ≤ 2g√q,  where q = pᵏ</Formula>
+        <TheoremProof kind="Theorem" name="Weil, for curves" statement={<>Let a smooth projective curve in one piece have genus g over the field with p elements. There are 2g complex numbers α, each of absolute value √p, such that for every k the number of points over the field with p<sup>k</sup> elements is p<sup>k</sup> + 1 − Σ α<sup>k</sup>.</>} accent="violet">
+          <Formula>|N − (q + 1)| ≤ 2g√q,  where q = p<sup>k</sup></Formula>
           <p>André Weil announced a proof in 1940 and published it in 1948. The idea is to count fixed points. Raising each coordinate to the power p is a map of the curve to itself, and the points with coordinates on the clock are just the ones that it leaves in place. In topology, fixed points of a map can be counted from what it does to loops, and a surface with g holes has 2g independent loops.</p>
           <p>For a curve over a finite field there are no loops in the usual sense. Weil found a substitute, and saw that a proper theory of “loops” for all varieties over all fields would give much more.</p>
         </TheoremProof>

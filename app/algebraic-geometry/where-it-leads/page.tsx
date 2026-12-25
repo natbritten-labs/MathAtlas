@@ -20,17 +20,16 @@ const STATUS: { question: string; status: string; say: React.ReactNode }[] = [
     say: 'Heisuke Hironaka, 1964, in every dimension and characteristic zero.',
   },
   {
-    question: 'And over fields of characteristic p, or in mixed characteristic?',
+    question: 'And over perfect fields of characteristic p, such as finite fields?',
     status: LEAN,
     say: (
       <>
-        Up to dimension three this was proved by Shreeram Abhyankar, and then in full by Vincent Cossart and Olivier Piltant (2008, 2009 and 2019). For every dimension, a computer-checked proof of about 4.5 million lines, by unnamed authors, was <Away href="https://www.math.ias.edu/~bhatt/resolutions">made public by Bhargav Bhatt and János Kollár</Away> on 6 December 2026. Riccardo Brasca deduced from it a statement that had been written
-        independently. No version for people to read has appeared.
+        Up to dimension three this was proved by Shreeram Abhyankar, and then in full by Vincent Cossart and Olivier Piltant (2008, 2009 and 2019). For every dimension, a computer-checked proof of about 4.5 million lines, by unnamed authors, was <Away href="https://www.math.ias.edu/~bhatt/resolutions">made public by Bhargav Bhatt and János Kollár</Away> on 6 December 2026. Riccardo Brasca built it again and deduced from it a statement of the theorem that had been written independently. An analogous claim over the whole numbers comes with it. We found no version written for people to read.
       </>
     ),
   },
   {
-    question: 'Nagata’s conjecture on curves through ten or more general points, over the complex numbers',
+    question: 'Nagata’s conjecture on curves through ten or more very general points, over the complex numbers',
     status: LEAN,
     say: (
       <>
@@ -51,8 +50,12 @@ const STATUS: { question: string; status: string; say: React.ReactNode }[] = [
   { question: 'The Jacobian conjecture in the plane', status: 'Open', say: 'The question goes back to Ott-Heinrich Keller in 1939. The counterexample in space does not decide it.' },
   {
     question: 'Can surfaces be simplified in higher dimensions too?',
-    status: 'Partly proved',
-    say: 'In 2010 Caucher Birkar, Paolo Cascini, Christopher Hacon and James McKernan proved that the minimal model program reaches an end for varieties of general type over the complex numbers. The remaining case, with the abundance conjecture, is open from dimension four on.',
+    status: 'Partly proved; the rest claimed',
+    say: (
+      <>
+        In 2010 Caucher Birkar, Paolo Cascini, Christopher Hacon and James McKernan proved that the minimal model program reaches an end for varieties of general type over the complex numbers. In dimension four and above the rest, with the abundance conjecture, was open until this year. Two preprints now claim it over the complex numbers: one released by OpenAI in September 2026, and a <Away href="https://arxiv.org/abs/2612.25116">short proof</Away> by Hu, Ji and Liu of 15 December. Neither has been refereed, and we found no machine-checked version.
+      </>
+    ),
   },
   {
     question: 'Is a very general cubic hypersurface in five-dimensional space impossible to parametrise?',
@@ -78,7 +81,7 @@ export default function WhereItLeadsPage() {
         <Prose>
           Ask a curve of degree d to pass m times through each of r points. Each point costs m(m + 1)/2 conditions, and the curve has (d + 1)(d + 2)/2 coefficients to spend. Subtracting gives the number of curves you would expect. The demo finds the true number by solving the equations modulo a large prime.
         </Prose>
-        <Formula>Nagata: for r ≥ 10 general points, a curve that passes m times through each has degree d &gt; m√r</Formula>
+        <Formula>Nagata: for r ≥ 10 very general points, a curve that passes m times through each has degree d &gt; m√r</Formula>
         <Prose>
           Masayoshi Nagata needed this in 1959 to answer a question of David Hilbert’s about invariants. For nine points or fewer it is false in the obvious way, since a cubic passes through any nine points and 3 is not greater than √9. The change at ten is real: up to nine, a surface made by blowing up the points has room to spare, and from ten on it has not.
         </Prose>
@@ -107,7 +110,7 @@ export default function WhereItLeadsPage() {
             Each time a curve is shrunk, the surface loses one independent curve class, so the process must end. For surfaces the possible ends were understood by Castelnuovo and Federigo Enriques. In three dimensions, shrinking can create singular points that will not go away. Shigefumi Mori found how to go on, by replacing certain curves with others, a step called a flip, and received the Fields Medal in 1990.
           </p>
           <p>
-            Whether the program always ends in higher dimensions is not known in full. The part that is known has changed the subject: Caucher Birkar received a Fields Medal in 2018 for work that grew out of it.
+            In higher dimensions a large part of the program was completed in 2010, and proofs of the rest have been claimed in 2026. The list at the end of this page keeps the two apart. The settled part has changed the subject: Caucher Birkar received a Fields Medal in 2018 for work that grew out of it.
           </p>
         </DeepDive>
       </DemoSection>

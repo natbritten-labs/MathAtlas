@@ -30,7 +30,7 @@ export default function AlgebraicSurfacesPage() {
           <p>This is a polynomial in t of degree at most d. Either it is zero for every t, and the whole line lies on the surface, or it has at most d roots.</p>
         </TheoremProof>
         <Prose>
-          The Barth sextic has 65 cone points, and David Jaffe and Daniel Ruberman proved in 1997 that a surface of degree 6 whose only singular points are simple ones cannot have more. <ModuleLink href="/beautiful-varieties/record-surfaces">The World-Record Surfaces</ModuleLink> follows
+          The Barth sextic has 65 cone points, and David Jaffe and Daniel Ruberman proved in 1997 that a surface of degree 6 whose only singular points are cone points cannot have more. <ModuleLink href="/beautiful-varieties/record-surfaces">The World-Record Surfaces</ModuleLink> follows
           that contest degree by degree.
         </Prose>
       </DemoSection>
@@ -67,7 +67,7 @@ export default function AlgebraicSurfacesPage() {
         <ul className="space-y-2 text-sm">
           <li>An equation in three variables gives a surface, and its degree bounds how often a line can cross it.</li>
           <li>A surface is singular where the polynomial and all its partial derivatives are zero.</li>
-          <li>In a family of surfaces, the shape can change only at a singular member.</li>
+          <li>In a family of surfaces, the shape can change only at a singular member, if points at infinity are included.</li>
           <li>A plane section of a surface of degree d is a curve of degree d.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">

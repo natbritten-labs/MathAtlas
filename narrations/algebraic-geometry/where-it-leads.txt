@@ -4,6 +4,6 @@ The first is about counting. Ask a curve to pass through some points, and to pas
 
 The second demo is about maps. The grid shows a map that bends the plane without changing any area. If such a map is made of polynomials, can it always be undone by polynomials? In space, the answer is no. In July twenty twenty-six, Levent Alpöge announced an example, credited to a language model. You don't need to trust anyone, because the check is right there on the page. Three different points land on the same point. For the plane, nobody knows.
 
-The third demo makes surfaces simpler. Each polygon stands for a surface, and each edge for a curve on it. A green edge can be shrunk to a point, which undoes a blow-up. Shrink until no green edge is left. You may not end where you began. The search for the simplest surface of each kind is over a hundred years old. In higher dimensions it is called the minimal model program, and it is not finished.
+The third demo makes surfaces simpler. Each polygon stands for a surface, and each edge for a curve on it. A green edge can be shrunk to a point, which undoes a blow-up. Shrink until no green edge is left. You may not end where you began. The search for the simplest surface of each kind is over a hundred years old. In higher dimensions it is called the minimal model program. A large part is proved, and preprints from twenty twenty-six claim the rest.
 
 At the end of the page is a list of what is proved, what is only claimed, and what is open. It has a date on it, because it will change.
