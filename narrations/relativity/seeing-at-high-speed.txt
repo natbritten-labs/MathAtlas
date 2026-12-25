@@ -1,0 +1,9 @@
+Everyone knows that fast things get shorter. So, if you drove down a street at close to the speed of light, would the houses look squashed? Get in and find out.
+
+In the first demo you are flying along a street with red and blue gates. Drag to look around. Nothing is squashed. The street ahead seems to stretch away from you, and the gates bend. The reason is that seeing takes time. Light from a distant gate set out long ago, when that gate was further off. Light from a near gate has only just left. Your eye puts them into one picture, although they never belonged to one moment.
+
+Below the street there is a plan. The blue gates are where things really are for you now, and there the street is short, just as Einstein says. The yellow gates are where you see them. Switch the effects off one by one. You can make the squashed street appear, but only by pretending that light arrives instantly.
+
+The second demo is a photograph of a passing cube. Next to it is the measured cube, thin as a slice of bread. But the photograph shows a cube that has turned, so that you can see round its back. Swap in a cube at rest, really turned, and you will struggle to tell them apart. And a ball always looks round, however fast it goes. For fifty-four years after Einstein's paper hardly anyone noticed.
+
+Finally, look out of the window of a starship. These are the real stars, with Orion ahead. As you speed up, the whole sky slides forward, as if poured into a funnel. The dashed circle holds everything that used to be in the front half of the sky. Red Betelgeuse flares up, because you are now seeing its heat as light. Then look back. Behind you it is getting very dark.

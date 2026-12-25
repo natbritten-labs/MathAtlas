@@ -90,3 +90,17 @@ export function blackBodyRgb(kelvin: number): Vec3 {
     t >= 66 ? 1 : t <= 19 ? 0 : c(138.52 * Math.log(t - 10) - 305.04),
   ];
 }
+
+/** A point fixed to a body flying along +x: where it is seen, when the body's centre is seen at (s, d). */
+export function seenOnBody(offset: Vec3, beta: number, s: number, d: number): { seen: Vec3; measured: Vec3; left: number } {
+  const p: Vec3 = [s + offset[0] * Math.sqrt(1 - beta * beta), d + offset[1], offset[2]];
+  const t = emissionTime(p, [beta, 0, 0], Math.hypot(s, d));
+  return { measured: p, seen: [p[0] + beta * t, p[1], p[2]], left: t };
+}
+/** The turn that makes a small resting body look like the moving one seen at (s, d); sin φ = β when s = 0. */
+export function apparentTurn(beta: number, s: number, d: number): number {
+  const r = Math.hypot(s, d);
+  const [ux, uy] = [-s / r, -d / r];
+  const k = 1 - beta * ux;
+  return Math.atan2(ux, -uy) - Math.atan2((ux - beta) / k, -(uy * Math.sqrt(1 - beta * beta)) / k);
+}
