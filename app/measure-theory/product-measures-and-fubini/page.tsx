@@ -35,7 +35,7 @@ export default function ProductMeasuresPage() {
           The entry is 1 on the diagonal, −1 just after it, and 0 everywhere else. A sum over rows and columns is an integral in which each cell has measure 1, so this is a case of Fubini’s theorem with the condition left out. The entries without their signs add up to infinity, and the two orders give different answers. No answer is the right one. A total over all the cells at once is not defined.
         </Prose>
         <Prose>
-          In 1920 Wacław Sierpiński showed something stranger. Assuming the continuum hypothesis, there is a set in the unit square that meets every vertical line in almost all its points and every horizontal line in at most a list of points. Each slice has a measure, and the two orders give 1 and 0. The set itself cannot be measurable in the plane.
+          Measurability matters too, as Wacław Sierpiński showed. In 1920 he used the axiom of choice to build a set in the plane that no line meets in more than two points, and that is still not measurable. If the continuum hypothesis is assumed as well, there is a set in the unit square that meets every vertical line in almost all its points and every horizontal line in at most a list of points. Each slice has a measure, and the two orders give 1 and 0. So that set cannot be measurable in the plane either.
         </Prose>
       </DemoSection>
 
