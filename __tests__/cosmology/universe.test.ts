@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { classify, distances, flatUniverse, growth, hubbleGyr, OURS, redshiftAt, timeAt, timeline } from '@/lib/cosmology/universe';
 import { comoving, history } from '@/lib/relativity/cosmology';
 import { fateGrid, lifeOf, momentAt } from '@/lib/cosmology/build';
-import { grownToday, sigma8, transfer } from '@/lib/cosmology/structure';
+import { sigma8, transfer } from '@/lib/cosmology/structure';
+import { growBox, plant, ripplesOf, STEPS } from '@/lib/cosmology/web';
 import { measurePower, seedBox, stepBox, transformMesh } from '@/lib/cosmology/nbody';
 import { matterTransfer } from '@/lib/cosmology/boltzmann';
 import { PLANCK, thermal } from '@/lib/cosmology/recombination';
@@ -60,7 +61,7 @@ describe('growth of ripples', () => {
   });
   const mix = { matter: 0.3153, baryons: 0.0493, h: 0.6736, streaming: 0 };
   it('gives Planck’s σ8 of 0.811', () => {
-    expect(Math.abs(sigma8(mix, grownToday(OURS)) - 0.811)).toBeLessThan(0.03);
+    expect(Math.abs(sigma8(ripplesOf(OURS, mix)) - 0.811)).toBeLessThan(0.03);
   });
   it('has the transfer function that our Boltzmann solver finds', () => {
     const t = thermal(PLANCK);
@@ -134,5 +135,25 @@ describe('building universes', () => {
     expect(at(2, 0)).toBe('crunch');
     expect(at(0.5, -0.5)).toBe('crunch');
     expect(at(0.1, 2)).toBe('bounce');
+  });
+});
+
+describe('the cosmic web', () => {
+  it('hands over from the formula to the full solver without a jump', () => {
+    const at = (baryons: number) => ripplesOf(flatUniverse(0.14), { matter: 0.14, baryons, h: 0.674, streaming: 0 });
+    const [formula, solver] = [at(0.0489), at(0.0491)];
+    for (const k of [0.02, 0.3, 1, 2]) expect(Math.abs(Math.sqrt(solver(k) / formula(k)) - 1), `k ${k}`).toBeLessThan(0.12);
+  });
+  it('hardly forms without dark matter, and does with it', () => {
+    const plan = (matter: number) => ({ dim: 2 as const, side: 64, mesh: 64, width: 100, u: flatUniverse(matter), mix: { matter, baryons: 0.049, h: 0.674, streaming: 0 }, loud: 1, seed: 4 });
+    const [bare, ours] = [plan(0.049), plan(0.314)].map((p) => sigma8(ripplesOf(p.u, p.mix)));
+    expect(bare).toBeLessThan(0.25);
+    expect(ours).toBeGreaterThan(0.75);
+    const start = plant(plan(0.314));
+    const end = growBox(plan(0.314), STEPS);
+    expect(end.a).toBeCloseTo(1, 9);
+    const rms = (d: Float64Array) => Math.sqrt(d.reduce((s, v) => s + v * v, 0) / d.length);
+    expect(rms(end.density)).toBeGreaterThan(10 * rms(start.density));
+    expect(growBox(plan(0.049), STEPS).density.every(Number.isFinite)).toBe(true);
   });
 });

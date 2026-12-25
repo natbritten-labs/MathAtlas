@@ -68,6 +68,11 @@ function read(T: Timeline, table: Float64Array, a: number): number {
 }
 export const timeAt = (T: Timeline, a: number) => read(T, T.t, a);
 export const etaAt = (T: Timeline, a: number) => read(T, T.eta, a);
+/** Age in years at scale factor `a`. */
+export function yearsAt(u: Universe, a: number): number {
+  const T = timeline(u, Math.max(1.01, a * 1.01));
+  return T ? timeAt(T, a) * hubbleGyr(u.h0) * 1e9 : NaN;
+}
 /** Scale factor when the table `which` reaches `value`. */
 export function scaleWhen(T: Timeline, which: 't' | 'eta', value: number): number {
   const q = T[which];

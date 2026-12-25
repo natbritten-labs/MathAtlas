@@ -4,7 +4,8 @@ import { growth } from './universe';
 /**
  * How lumpy the matter is on each scale: the transfer function of D. J. Eisenstein and W. Hu,
  * ApJ 496, 605 (1998), without its baryon wiggles (their equations 26 to 31), and the power it gives
- * to the first ripples that Planck measured. k in h/Mpc.
+ * to the first ripples that Planck measured. k in h/Mpc. Good while at most a third of the matter is
+ * ordinary.
  */
 export interface Mix {
   matter: number;
@@ -36,14 +37,14 @@ export function ripple(k: number, m: Mix, grown: number, tilt = 0.9649, strength
 /** Growth from the matter era to today, with D = a early on. */
 export const grownToday = (u: Universe) => growth(u, [1])[0].d;
 /** Typical density contrast in balls of 8 Mpc/h, by the linear theory. */
-export function sigma8(m: Mix, grown: number): number {
+export function sigma8(variance: (k: number) => number): number {
   let s = 0;
   const h = 0.03;
   for (let x = Math.log(1e-4); x < Math.log(20); x += h) {
     const k = Math.exp(x);
     const y = 8 * k;
     const w = (3 * (Math.sin(y) - y * Math.cos(y))) / y ** 3;
-    s += ripple(k, m, grown) * w * w * h;
+    s += variance(k) * w * w * h;
   }
   return Math.sqrt(s);
 }

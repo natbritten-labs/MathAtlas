@@ -34,7 +34,7 @@ export function ripple(recipe: Recipe, width = 4, frames = 60): Ripple {
   const find = (a: number) => t.eta[Math.min(t.n - 1, Math.round((Math.log(a) - t.x0) / t.dx))];
   const a1 = 1 / (1 + zAt(t, times[early - 1]));
   for (let i = 1; i <= frames - early; i++) times.push(find(a1 * (endA / a1) ** (i / (frames - early))));
-  const kTop = 3.2 / width;
+  const kTop = 4.6 / width;
   const dk = Math.PI / 340;
   const n = Math.ceil(kTop / dk);
   const sums = times.map(() => [0, 1, 2].map(() => new Float64Array(r.length)));

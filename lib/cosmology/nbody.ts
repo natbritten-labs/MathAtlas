@@ -285,13 +285,23 @@ export function measurePower(b: Box): { k: number; power: number }[] {
   for (let q = 0; q < bins; q++) if (num[q]) out.push({ k: kk[q] / num[q], power: sum[q] / num[q] });
   return out;
 }
-/** Share of the matter in cells more than `over` times the mean density, and share of space nearly empty. */
+/**
+ * Share of the matter in places more than `over` times the mean density, and share of space nearly
+ * empty. A mesh finer than the spacing of the particles is first averaged down to it, or the gaps
+ * between them would count as voids.
+ */
 export function census(b: Box, over = 5, empty = 0.2): { clumped: number; void: number } {
+  const n = b.mesh;
+  const q = Math.max(1, Math.round(n / b.side));
+  const m = n / q;
+  const deep = b.dim === 3 ? q : 1;
+  const cells = new Float64Array(m * m * (b.dim === 3 ? m : 1));
+  for (let i = 0; i < b.density.length; i++) cells[Math.floor((i % n) / q) + m * (Math.floor((Math.floor(i / n) % n) / q) + (b.dim === 3 ? m * Math.floor(i / (n * n) / q) : 0))] += b.density[i] / (q * q * deep);
   let c = 0;
   let v = 0;
-  for (const d of b.density) {
+  for (const d of cells) {
     if (1 + d > over) c += 1 + d;
     if (1 + d < empty) v++;
   }
-  return { clumped: c / b.density.length, void: v / b.density.length };
+  return { clumped: c / cells.length, void: v / cells.length };
 }

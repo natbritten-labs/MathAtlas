@@ -1,0 +1,7 @@
+Imagine a pipe organ, with every pipe struck at the same moment. Then, a little later, someone takes a photograph. In some pipes the air has just been squeezed as far as it goes. In others it's in the middle of its swing. That's what the sky shows us. The pipes were waves of hot gas, and the photograph was taken when the universe was three hundred and eighty thousand years old.
+
+In the first demo you follow one such wave. Orange is squeezed and hot, blue is thin and cool. For the first peak, the gas falls in once, and just as it's squeezed the most, the light is set free. Strong spots. Now try the first valley. The gas has swung back through the middle, and there's hardly any difference to see. Shorter waves swing faster, so for the second peak, the gas has been in and out.
+
+Because we know the physics, we can turn this around, and ask what kind of gas would ring like that. In the second demo the cyan curves come from your recipe, and the red points from the Planck satellite. Start with a bad guess, and try to improve it. It's hard! Then let the computer do it. In a few steps it finds five percent ordinary matter, about a quarter dark matter, and how fast space is expanding. All of that from faint spots in the sky.
+
+The third demo is the part I like best. The light is also slightly polarised, and that tells how fast the gas was moving. The curve is fixed by the temperature. Nothing's left to adjust. So look at the curve first, and then press the button to see what was measured.
