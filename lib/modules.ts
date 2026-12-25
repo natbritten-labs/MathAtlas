@@ -1007,18 +1007,17 @@ export const MATH_MODULES = [
   {
     id: 'measure-theory',
     title: 'Measure Theory',
-    description: 'σ-algebras, the Cantor set, convergence theorems, and Lp spaces',
+    description: 'What length, area and chance mean for any set at all \u2014 dust with no length, a stair that climbs without steps, sets that cannot be measured, one ball made into two, and Lebesgue\u2019s integral',
     longDescription:
-      'The rigorous foundation of modern analysis. Build σ-algebras interactively, construct the Cantor set and its '
-      + 'devil\'s staircase, understand why the Vitali set defeats measurement, compare Lebesgue and Riemann integration '
-      + 'side by side, and explore the convergence theorems that power all of analysis.',
+      'Trap the area of a snowflake between boxes, cover every fraction for almost nothing, and take a ball apart to make two. '
+      + 'Build Lebesgue\u2019s integral out of layers, see when a limit may be exchanged with it, and use the same ideas on fractal dimension, coin tosses without end and a scrambled picture that comes back.',
     accentColor: 'rose',
     features: [
-      'Interactive σ-algebra builder with validity checker',
-      'Cantor set construction and devil\'s staircase animation',
-      'Step-through Vitali set non-measurability proof',
-      'Side-by-side Lebesgue vs Riemann integration',
-      'MCT, Fatou, and DCT convergence visualizer',
+      'Area of any shape you draw, trapped between bounds',
+      'Cantor dust and the Devil\u2019s Staircase at any depth',
+      'The Banach\u2013Tarski paradox in 3D',
+      'Lebesgue\u2019s integral beside Riemann\u2019s',
+      'Fractal dimension, coin tosses and the cat map',
     ],
     pages: MEASURE_THEORY_PAGES,
   },

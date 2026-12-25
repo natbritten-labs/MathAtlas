@@ -1,0 +1,11 @@
+How dense is a rod at one point? Take a short piece around the point, divide its mass by its length, and make the piece shorter and shorter. For an ordinary rod the answer settles down. That number is the density.
+
+But mass can be spread in other ways. Think of a bead on a thread. However short the piece, it still holds the whole bead, so mass divided by length grows without end. A bead has no density.
+
+There is a third way, and it is harder to imagine. Spread the mass over the Cantor set. No single point has any mass, and yet all of it sits on a set of length zero. In the first demonstration you can mix all three. Put the lens on one quarter, a point of the dust, and shrink it. The amber line climbs, more slowly than on the bead, but it never stops. Then put the lens in a gap. Now it settles, at the density of the smooth part. Lebesgue proved that these three kinds are all there are.
+
+The second demonstration draws points at random from the dust, by tossing a coin for every digit. Make the bins of the histogram finer. The teal bars do not settle towards a curve. They just get thinner and taller.
+
+So which measures do have a density? Johann Radon and Otto Nikodym found the condition, and it could not be simpler. Every set that has length zero must also have mass zero. If that is so, there is a density.
+
+The third demonstration shows what this is good for. Someone picks a point in a picture and tells you only its column. What is your best guess for the brightness? The average over that column. Paint on the first picture, and the second shows the best guess at every point. In simple cases it is only an average. When the clue is something that had no chance of happening, like the exact value of a measurement, you cannot take an average any more. But the density still exists, and it tells you what to guess.

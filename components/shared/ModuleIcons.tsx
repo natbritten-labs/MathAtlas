@@ -1487,17 +1487,16 @@ export function MeasureTheoryIcon({ className = '', size = 32 }: IconProps) {
       xmlns="http://www.w3.org/2000/svg"
       className={className}
     >
-      {/* Horizontal axis */}
-      <line x1="4" y1="24" x2="28" y2="24" stroke="currentColor" strokeWidth="1" opacity="0.4" />
-      {/* Lebesgue-style horizontal slicing bars */}
-      <rect x="6" y="8" width="18" height="2.5" rx="0.5" className="fill-rose-300" opacity="0.5" />
-      <rect x="8" y="11.5" width="14" height="2.5" rx="0.5" className="fill-rose-400" opacity="0.6" />
-      <rect x="10" y="15" width="10" height="2.5" rx="0.5" className="fill-rose-500" opacity="0.7" />
-      <rect x="12" y="18.5" width="6" height="2.5" rx="0.5" className="fill-rose-600" opacity="0.8" />
-      {/* Curve outline */}
-      <path d="M6,24 Q10,6 16,10 Q22,14 26,24" stroke="currentColor" strokeWidth="1.5" fill="none" opacity="0.6" />
-      {/* Sigma symbol */}
-      <text x="25" y="12" fontSize="8" fill="currentColor" fontFamily="serif" opacity="0.5">σ</text>
+      {/* The Devil's Staircase, flat over every gap of the Cantor set drawn below it */}
+      <path d="M2.5 21 L5.5 17 H8.5 L11.5 13 H20.5 L23.5 9 H26.5 L29.5 5" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" fill="none" />
+      <g className="fill-rose-500">
+        <rect x="2.5" y="24" width="9" height="1.8" />
+        <rect x="20.5" y="24" width="9" height="1.8" />
+        <rect x="2.5" y="27.5" width="3" height="1.8" />
+        <rect x="8.5" y="27.5" width="3" height="1.8" />
+        <rect x="20.5" y="27.5" width="3" height="1.8" />
+        <rect x="26.5" y="27.5" width="3" height="1.8" />
+      </g>
     </svg>
   );
 }

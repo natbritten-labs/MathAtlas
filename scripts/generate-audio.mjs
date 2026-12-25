@@ -888,6 +888,13 @@ const PRONUNCIATIONS = [
   ['\\bH[öo]lder\\b', 'Hull-der'],
   ['\\bMinkowski\\b', 'Min-kov-skee'],
   ['\\bSolovay\\b', 'Sol-oh-vay'],
+  ['\\bLeonida Tonelli\\b', 'leh-oh-NEE-dah toh-NEL-ee'],
+  ['\\bTonelli\\b', 'toh-NEL-ee'],
+  ['\\bJohann Radon\\b', 'YOH-hahn RAH-don'],
+  ['\\bRadon\\b', 'RAH-don'],
+  ['\\bBeppo Levi\\b', 'BEP-oh LAY-vee'],
+  ['\\bCarlo Severini\\b', 'KAR-loh seh-veh-REE-nee'],
+  ['\\bFrigyes\\b', 'FRID-yesh'],
 
   // Classification of finite simple groups terms
   ['\\bMathieu\\b', 'Math-yoo'],

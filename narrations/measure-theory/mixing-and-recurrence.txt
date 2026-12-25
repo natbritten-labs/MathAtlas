@@ -1,0 +1,11 @@
+Pour milk into coffee and stir. After a while every spoonful is the same. Nothing was lost on the way. The stirring only moved things about.
+
+In the first demonstration you can stir a picture. The rule is simple. Slant the picture, slant it again, and put whatever sticks out back into the square. After four or five steps the face is gone, and there is nothing but noise. The red curve shows that this is real mixing. The part of the first set that ends up in the second is just as large as if every cell had been placed at random.
+
+Now let it run. After a hundred and fifty steps, with a hundred cells to a side, the face is suddenly there again. A grid has only so many cells, and a shuffle that loses nothing must come home at last. On a true square, with no cells, it goes on mixing for ever.
+
+The second demonstration follows one point around a circle. Mark an arc in blue. How much of the time does the point spend inside? After a few steps, it is hard to say. After thousands, the red line comes to rest at the length of the arc. An average over time turns into an average over space. George Birkhoff proved this in nineteen thirty-one, for every map that does not keep some region to itself. Two fifths of a turn does keep one. It visits only five places, and never sees the rest.
+
+The third asks how long you have to wait. Start in the red square, follow the map, and count the steps until you are back. Henri Poincaré showed that almost every point comes back. Mark Kac found the average wait. It is one divided by the size of the set. A region with a hundredth of the area makes you wait a hundred steps.
+
+So in a sealed room, the air will one day gather in one corner again. But work out the size of that set of states, and you will not wait up for it.
