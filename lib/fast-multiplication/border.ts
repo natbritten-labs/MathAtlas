@@ -123,3 +123,44 @@ export function schonhageAt(x: readonly number[], y: readonly number[], uFree: n
   const trueDot = u.flat().reduce((s, a, i) => s + a * v.flat()[i], 0);
   return { outer, dot: dot / (eps * eps), trueOuter: x.map((a) => y.map((b) => a * b)), trueDot, u, v };
 }
+
+/**
+ * Coppersmith and Winograd's easy tensor for a given q: with indices 0 … q, ones at (0, i, i), (i, 0, i) and
+ * (i, i, 0) for i = 1 … q. Three products of size q, overlapping in the index 0.
+ */
+export function cwTarget(q: number): number[] {
+  const d = q + 1;
+  const t = new Array<number>(d ** 3).fill(0);
+  for (let i = 1; i <= q; i++) {
+    t[(0 * d + i) * d + i] = 1;
+    t[(i * d + 0) * d + i] = 1;
+    t[(i * d + i) * d + 0] = 1;
+  }
+  return t;
+}
+
+/**
+ * Its border rank is q + 2. Divided by ε³:
+ * Σᵢ ε(x₀ + εxᵢ)(y₀ + εyᵢ)(z₀ + εzᵢ) − (x₀ + ε²Σxᵢ)(y₀ + ε²Σyᵢ)(z₀ + ε²Σzᵢ) + (1 − qε)x₀y₀z₀ = ε³T + O(ε⁴).
+ */
+export function cwScheme(q: number): BorderScheme {
+  const d = q + 1;
+  const unit = (i: number, p: Laurent) => Array.from({ length: d }, (_, j) => (j === i ? p : O));
+  const mixed = (i: number) => Array.from({ length: d }, (_, j) => (j === 0 ? I : j === i ? E : O));
+  const wide = Array.from({ length: d }, (_, j) => (j === 0 ? I : poly([1, 2])));
+  const u: Laurent[][] = [];
+  const v: Laurent[][] = [];
+  const w: Laurent[][] = [];
+  for (let i = 1; i <= q; i++) {
+    u.push(mixed(i));
+    v.push(mixed(i));
+    w.push(mixed(i).map((x) => mulPoly(x, poly([1, -2]))));
+  }
+  u.push(wide);
+  v.push(wide);
+  w.push(wide.map((x) => mulPoly(x, poly([-1, -3]))));
+  u.push(unit(0, I));
+  v.push(unit(0, I));
+  w.push(unit(0, poly([1, -3], [-q, -2])));
+  return { dims: [d, d, d], u, v, w };
+}

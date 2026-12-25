@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { karatsubaTree, leaves, toomCook, toomExponent, transform, untransform, SEVENTEEN, powMod, readDigits } from '@/lib/fast-multiplication/numbers';
-import { W_SCHEME, W_TARGET, borderTensor, tendsTo, worstError, schonhageAt } from '@/lib/fast-multiplication/border';
+import { W_SCHEME, W_TARGET, borderTensor, cwScheme, cwTarget, tendsTo, worstError, schonhageAt } from '@/lib/fast-multiplication/border';
 import { schonhageBound, easyLaser, bestLaser, progressionFree, ternaryFree, largestFree, behrend, tauBound } from '@/lib/fast-multiplication/exponent';
 import { pack, packingExponent } from '@/lib/fast-multiplication/packing';
 import { simulate, coldMisses, LOOP_ORDERS, order } from '@/lib/fast-multiplication/cache';
@@ -130,5 +130,13 @@ describe('random 2 × 2 × 2 tensors', () => {
     expect(Math.abs(two / n - Math.PI / 4)).toBeLessThan(0.01);
     expect(hyperdeterminant([1, 0, 0, 0, 0, 0, 0, 1])).toBeGreaterThan(0);
     expect(hyperdeterminant([1, 0, 0, 1, 0, -1, 1, 0])).toBeLessThan(0);
+  });
+
+  it('builds the easy Coppersmith–Winograd tensor from q + 2 approximate products', () => {
+    for (const q of [1, 2, 3, 5, 8]) {
+      const s = cwScheme(q);
+      expect(s.u).toHaveLength(q + 2);
+      expect(tendsTo(borderTensor(s), cwTarget(q))).toBe(true);
+    }
   });
 });
