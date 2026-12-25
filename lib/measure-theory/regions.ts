@@ -3,8 +3,11 @@ import { meetsCantor, meetsFat } from './cantor';
 /**
  * Regions of the unit square that can say, for any closed box, whether the box lies wholly inside,
  * wholly outside, or neither. "Neither" is always a safe answer, so the areas squeezed out of these
- * answers are true lower and upper bounds, not estimates.
+ * answers are true lower and upper bounds, not estimates. The outlines are kept in ordinary numbers, so
+ * every box is tested as if it were larger by PAD on each side: far more than any rounding error, and
+ * a box that close to the border is called undecided.
  */
+const PAD = 1e-12;
 type Verdict = -1 | 0 | 1;
 export interface Region {
   /** The box [x, x + s] × [y, y + s]. */
@@ -50,7 +53,7 @@ export function polygonRegion(pts: readonly Point[], area?: number): Region {
   return {
     area,
     classify(x, y, s) {
-      for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) if (segmentMeetsBox(pts[j][0], pts[j][1], pts[i][0], pts[i][1], x, y, x + s, y + s)) return 0;
+      for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) if (segmentMeetsBox(pts[j][0], pts[j][1], pts[i][0], pts[i][1], x - PAD, y - PAD, x + s + PAD, y + s + PAD)) return 0;
       return insidePolygon(pts, x + s / 2, y + s / 2) ? 1 : -1;
     },
   };
@@ -62,10 +65,10 @@ export function discRegion(cx: number, cy: number, r: number): Region {
     classify(x, y, s) {
       const nx = Math.max(x - cx, 0, cx - x - s);
       const ny = Math.max(y - cy, 0, cy - y - s);
-      if (nx * nx + ny * ny > r * r) return -1;
+      if (nx * nx + ny * ny > r * r + PAD) return -1;
       const fx = Math.max(Math.abs(x - cx), Math.abs(x + s - cx));
       const fy = Math.max(Math.abs(y - cy), Math.abs(y + s - cy));
-      return fx * fx + fy * fy < r * r ? 1 : 0;
+      return fx * fx + fy * fy < r * r - PAD ? 1 : 0;
     },
   };
 }
@@ -102,7 +105,7 @@ export function kochRegion(cx = 0.5, cy = 0.5, r = 0.46): Region {
   const c = [corner(0), corner(1), corner(2)];
   const side = r * Math.sqrt(3);
   const meets = (a: Point, b: Point, x: number, y: number, s: number): boolean => {
-    if (!triangleMeetsBox([a, b, tip(a[0], a[1], b[0], b[1])], x, y, x + s, y + s)) return false;
+    if (!triangleMeetsBox([a, b, tip(a[0], a[1], b[0], b[1])], x - PAD, y - PAD, x + s + PAD, y + s + PAD)) return false;
     if (Math.hypot(b[0] - a[0], b[1] - a[1]) < s / 3) return true;
     const p = kochStep(a, b);
     return meets(p[0], p[1], x, y, s) || meets(p[1], p[2], x, y, s) || meets(p[2], p[3], x, y, s) || meets(p[3], p[4], x, y, s);

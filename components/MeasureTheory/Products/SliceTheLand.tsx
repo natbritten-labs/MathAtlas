@@ -66,6 +66,7 @@ export function SliceTheLand() {
     return root;
   }, [f, across, t]);
   const top = Math.max(0.1, ...slices.map((s) => Math.max(s.x, s.y))) * 1.15;
+  const alike = slices.every((s) => Math.abs(s.x - s.y) < 0.02 * top);
   const colour = across === 'x' ? INK.outer : INK.inner;
   const chart = (pen: Pen) => {
     axes(pen, [0, 0.25, 0.5, 0.75, 1], [], { yName: 'area of the slice at each place' });
@@ -97,7 +98,7 @@ export function SliceTheLand() {
           <DemoStat value={fmt(volume.y, 5)} label="volume from slices at each y" />
         </div>
         <DemoCallout>
-          The blue and the amber curve have quite different shapes, one for each way of cutting. The area under each is the volume under the land, and both come to {fmt(volume.x, 4)}. Drag a hilltop on the plan and they change together.
+          {alike ? 'With the hills placed like this the blue and the amber curve coincide.' : 'The blue and the amber curve have different shapes, one for each way of cutting.'} The area under each is the volume under the land, and both come to {fmt(volume.x, 4)}. Drag a hilltop on the plan and they change together.
         </DemoCallout>
       </DemoControls>
     </DemoFrame>

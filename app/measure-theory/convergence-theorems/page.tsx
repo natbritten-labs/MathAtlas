@@ -18,7 +18,7 @@ export default function ConvergenceTheoremsPage() {
         </p>
       </PageHeader>
 
-      <DemoSection title="Three Theorems and Their Conditions" try="Pick a theorem, switch its condition on and off, and run n up to 32." demo={<ConvergenceTheoremsDemo />} minHeight={900}>
+      <DemoSection title="Three Theorems and Their Conditions" try="Pick a theorem, press Run, and watch the bars. Then switch the condition on and run it again." demo={<ConvergenceTheoremsDemo />} minHeight={900}>
         <Theorem name="Monotone convergence, Beppo Levi 1906" accent="rose">
           If 0 ≤ f<sub>1</sub> ≤ f<sub>2</sub> ≤ … at every point, then the integral of the limit is the limit of the integrals. Infinite values are allowed.
         </Theorem>

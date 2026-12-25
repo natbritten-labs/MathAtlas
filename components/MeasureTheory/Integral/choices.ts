@@ -21,7 +21,7 @@ export function choose(id: FunctionId, text: string): { f: Sliceable; error: nul
   const read = readFormula(text);
   if (read.error !== null) return { f: null, error: read.error };
   const f = sampled(read.f);
-  return f ? { f, error: null } : { f: null, error: 'This formula has no finite value at some points between 0 and 1.' };
+  return f ? { f, error: null } : { f: null, error: 'Somewhere between 0 and 1 this formula has no value, or runs off to infinity.' };
 }
 /** Bottom and top of a picture of the function. */
 export function reach(id: FunctionId, f: Sliceable): [number, number] {

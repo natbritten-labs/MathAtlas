@@ -109,14 +109,21 @@ export const staircaseFunction: Sliceable = {
   riemann: true,
 };
 
-const SAMPLES = 8192;
+export const SAMPLES = 8192;
 /**
  * A typed formula, known only through its values at the middles of 8192 equal cells. Everything below
- * is exact for the step function with those values. Returns null when some value is missing.
+ * is exact for the step function with those values. Returns null when some value is missing or infinite.
  */
 export function sampled(f: (x: number) => number): Sliceable | null {
   const v = Float64Array.from({ length: SAMPLES }, (_, i) => f((i + 0.5) / SAMPLES));
   if (!v.every((y) => Number.isFinite(y) && Math.abs(y) < 1e9)) return null;
+  // A pole on the edge of a cell, like that of 1/x at 0, would slip between the middles. Where an edge
+  // has no value, see whether the function keeps growing towards it; sin(x)/x at 0 does not.
+  for (let i = 0; i <= SAMPLES; i++) {
+    const x = i / SAMPLES;
+    if (Number.isFinite(f(x))) continue;
+    for (const side of [-1, 1]) if (Math.abs(f(x + side * 1e-12)) > Math.abs(f(x + side * 1e-6)) + 5) return null;
+  }
   const sorted = v.slice().sort();
   const [low, high] = [sorted[0], sorted[SAMPLES - 1]];
   return {

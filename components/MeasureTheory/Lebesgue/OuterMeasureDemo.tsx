@@ -3,7 +3,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { polygonRegion, shoelace, tile, type Point } from '@/lib/measure-theory/regions';
 import { Board, type Pen } from '../shared/Board';
-import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoStat, INK, LabeledSlider, OptionGroup, SqueezeBar, ToggleButton, count, fmt, useSimLoop, useStill } from '../shared/kit';
+import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoStat, INK, LabeledSlider, OptionGroup, SqueezeBar, ToggleButton, count, fmt, fmtUp, useSimLoop, useStill } from '../shared/kit';
 import { REGIONS, paintSet, type ShapeId } from '../shared/shapes';
 
 const KINDS = Object.keys(REGIONS) as ShapeId[];
@@ -97,7 +97,7 @@ export function OuterMeasureDemo() {
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={t ? count(t.inside.length / 3) : '0'} label="boxes certainly inside" />
           <DemoStat value={t ? count(t.edge.length / 2) : '0'} label="boxes undecided" />
-          <DemoStat value={fmt(gap, 5)} label="gap between the bounds" />
+          <DemoStat value={fmtUp(gap, 5)} label="gap between the bounds" />
         </div>
         <DemoCallout>
           {drawn && !closed
@@ -108,7 +108,7 @@ export function OuterMeasureDemo() {
                 ? 'No box, however small, fits inside this dust, so the lower bound never leaves 0. Yet the upper bound stops at 0.64, which is its area. Boxes from inside are not enough: Lebesgue measured what is left when the outside is covered.'
                 : kind === 'dust'
                   ? 'The cover shrinks by a factor of 4/9 with each round of the dust. Uncountably many points, and area 0.'
-                  : `The area is trapped to within ${fmt(gap, 4)}. ${gap > 0.05 ? 'Cut the undecided boxes in four and ask again.' : 'Only the boxes on the border are undecided, and their total shrinks towards 0. When the two bounds meet, the set has an area.'}${drawn && stroke.length ? ` The formula for polygons gives ${fmt(Math.abs(shoelace(stroke)), 4)}, which counts any part that winds the other way as negative.` : ''}`}
+                  : `The area is trapped to within ${fmtUp(gap, 4)}. ${gap > 0.05 ? 'Cut the undecided boxes in four and ask again.' : 'Only the boxes on the border are undecided, and their total shrinks towards 0. When the two bounds meet, the set has an area.'}${drawn && stroke.length ? ` The formula for polygons gives ${fmt(Math.abs(shoelace(stroke)), 4)}, which counts any part that winds the other way as negative.` : ''}`}
         </DemoCallout>
       </DemoControls>
     </DemoFrame>

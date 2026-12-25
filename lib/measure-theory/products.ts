@@ -34,5 +34,10 @@ export const sliceArea = (f: (x: number, y: number) => number, t: number, across
 export const ballVolume = (n: number) => Math.PI ** (n / 2) / gamma(n / 2 + 1);
 /** Share of the enclosing cube that the ball fills. */
 export const cubeShare = (n: number) => ballVolume(n) / 2 ** n;
+/** Share of the n-ball between heights −cap and cap. With t = sin u the slices become powers of a cosine. */
+export function bandShare(n: number, cap: number): number {
+  const slice = (u: number) => Math.max(0, Math.cos(u)) ** n;
+  return simpson(slice, 0, Math.asin(cap), 200) / simpson(slice, 0, Math.PI / 2, 200);
+}
 /** Volume of the slice of the n-ball at height t, one dimension lower. */
 export const ballSlice = (n: number, t: number) => (Math.abs(t) >= 1 ? 0 : ballVolume(n - 1) * (1 - t * t) ** ((n - 1) / 2));

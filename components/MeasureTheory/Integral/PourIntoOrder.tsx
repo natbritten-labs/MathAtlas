@@ -52,6 +52,7 @@ export function PourIntoOrder() {
   };
   const area = heights.reduce((s, h) => s + h, 0) / N;
   const square = heights.reduce((s, h) => s + h * h, 0) / N;
+  const pieces = heights.filter((h, i) => h > t && !(i && heights[i - 1] > t)).length;
   const above = heights.filter((h) => h > t).length / N;
   return (
     <DemoFrame>
@@ -71,7 +72,7 @@ export function PourIntoOrder() {
         </div>
         <DemoCallout>
           {percent > 99
-            ? `All the columns stand in order now, and all three numbers are what they were. At height ${fmt(t, 2)} the cut is ${fmt(above, 3)} long. It used to be in scattered pieces. The Lebesgue integral only asks how much of the line lies above each height, never where.`
+            ? `All the columns stand in order now, and all three numbers are what they were. At height ${fmt(t, 2)} the cut is ${fmt(above, 3)} long. ${pieces > 1 ? `It used to be in ${pieces} pieces.` : ''} The Lebesgue integral only asks how much of the line lies above each height, never where.`
             : 'Draw over the columns to make a function of your own. Then pour them into order of height, and watch the three numbers.'}
         </DemoCallout>
       </DemoControls>

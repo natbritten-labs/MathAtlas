@@ -22,6 +22,8 @@ export function StretchTheSet() {
   const det = m[0] * m[3] - m[1] * m[2];
   const [a, b, c, d] = m;
   const size = Math.abs(det) < 1e-9 ? 0 : Math.abs(det);
+  const near = (v: number, w: number) => Math.abs(v - w) < 1e-3;
+  const rigid = near(Math.hypot(a, b), 1) && near(Math.hypot(c, d), 1) && near(a * c + b * d, 0);
   const at = (x: number, y: number): [number, number] => [a * (x - 0.5) + c * (y - 0.5), b * (x - 0.5) + d * (y - 0.5)];
   const draw = (pen: Pen) => {
     const { ctx, x, y } = pen;
@@ -80,15 +82,15 @@ export function StretchTheSet() {
         <SqueezeBar lower={t.lower * size} upper={t.upper * size} exact={REGIONS[shape].region.area! * size} max={2} label="area of the image" />
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={fmt(REGIONS[shape].region.area!, 4)} label="area before" />
-          <DemoStat value={fmt(size, 3)} label="area of the image of the unit square" />
+          <DemoStat value={fmt(size, size > 0 && size < 0.1 ? 4 : 3)} label="area of the image of the unit square" />
           <DemoStat value={fmt(REGIONS[shape].region.area! * size, 4)} label="area after" />
         </div>
         <DemoCallout>
-          {size < 0.02
+          {size === 0
             ? 'The two arrows lie along one line. The whole plane has been pressed flat, and everything in it has area 0.'
-            : Math.abs(size - 1) < 0.02
-              ? `The unit square keeps its area, so every set does. ${Math.abs(a * c + b * d) < 0.02 ? 'This map turns or mirrors the plane.' : 'This map slants the plane without changing any area.'}`
-              : `Every box becomes a parallelogram ${fmt(size, 2)} times its size, so the bounds and the area are all multiplied by the same number, the determinant${det < 0 ? ' without its sign, since the map also flips the plane over' : ''}.`}
+            : Math.abs(size - 1) < 5e-4
+              ? `The unit square keeps its area, so every set does. ${near(a, 1) && near(d, 1) && rigid ? 'This map leaves every point where it is.' : rigid ? `This map only ${det < 0 ? 'mirrors' : 'turns'} the plane.` : 'This map changes shapes and lengths, but no area.'}`
+              : `Every box becomes a parallelogram ${fmt(size, size < 0.1 ? 4 : 2)} times its size, so the bounds and the area are all multiplied by the same number, the determinant${det < 0 ? ' without its sign, since the map also flips the plane over' : ''}.`}
         </DemoCallout>
       </DemoControls>
     </DemoFrame>

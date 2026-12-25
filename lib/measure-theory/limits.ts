@@ -47,25 +47,30 @@ export interface Family {
   limitIntegral: number;
   /** A ceiling with a finite integral, if there is one. */
   ceiling?(x: number): number;
-  /** Width of the window it is drawn in, and its lowest and highest heights. */
+  /** The least function above every member, where its integral is infinite. */
+  leastCeiling?(x: number): number;
+  /** Width of the window it is drawn in, and the lowest and highest heights for the nth member. */
   width: number;
-  range: [number, number];
+  range(n: number): [number, number];
 }
 /** Each theorem with its hypothesis in force, and with it switched off. */
+const fixed = (lo: number, hi: number) => (): [number, number] => [lo, hi];
+/** A window that grows in steps, so that a spike of height n always fits and is never lost in it. */
+const room = (n: number) => (n <= 6 ? 8 : n <= 13 ? 16 : 36);
 export const FAMILIES: Record<Theorem, { kept: Family; dropped: Family }> = {
   monotone: {
     // min(n, 1/√x) climbs to 1/√x, whose integral is 2.
-    kept: { value: (n, x) => (x > 0 && x <= 1 ? Math.min(n, 1 / Math.sqrt(x)) : 0), limit: (x) => (x > 0 && x <= 1 ? 1 / Math.sqrt(x) : 0), integral: (n) => 2 - 1 / n, limitIntegral: 2, width: 1, range: [0, 8] },
+    kept: { value: (n, x) => (x > 0 && x <= 1 ? Math.min(n, 1 / Math.sqrt(x)) : 0), limit: (x) => (x > 0 && x <= 1 ? 1 / Math.sqrt(x) : 0), integral: (n) => 2 - 1 / n, limitIntegral: 2, width: 1, range: fixed(0, 8) },
     // 1 from n onwards: falling, not climbing.
-    dropped: { value: (n, x) => (x >= n ? 1 : 0), limit: () => 0, integral: () => Infinity, limitIntegral: 0, width: 32, range: [0, 1.4] },
+    dropped: { value: (n, x) => (x >= n ? 1 : 0), limit: () => 0, integral: () => Infinity, limitIntegral: 0, width: 32, range: fixed(0, 1.4) },
   },
   fatou: {
     // Blocks of area 1 that alternate between two halves: the limit from below is 0 everywhere.
-    kept: { value: (n, x) => (x >= 0 && x < 1 && (x < 0.5) === (n % 2 === 0) ? 2 : 0), limit: () => 0, integral: () => 1, limitIntegral: 0, width: 1, range: [0, 3] },
-    dropped: { value: (n, x) => (x >= 0 && x < 1 / n ? -n : 0), limit: () => 0, integral: () => -1, limitIntegral: 0, width: 1, range: [-16, 2] },
+    kept: { value: (n, x) => (x >= 0 && x < 1 && (x < 0.5) === (n % 2 === 0) ? 2 : 0), limit: () => 0, integral: () => 1, limitIntegral: 0, width: 1, range: fixed(0, 3) },
+    dropped: { value: (n, x) => (x >= 0 && x < 1 / n ? -n : 0), limit: () => 0, integral: () => -1, limitIntegral: 0, width: 1, range: (n) => [-room(n), room(n) / 8] },
   },
   dominated: {
-    kept: { value: (n, x) => 2 * x ** n, limit: (x) => (x < 1 ? 0 : 2), integral: (n) => 2 / (n + 1), limitIntegral: 0, ceiling: () => 2, width: 1, range: [0, 2.6] },
-    dropped: { value: (n, x) => (x > 0 && x < 1 / n ? n : 0), limit: () => 0, integral: () => 1, limitIntegral: 0, width: 1, range: [0, 32] },
+    kept: { value: (n, x) => 2 * x ** n, limit: (x) => (x < 1 ? 0 : 2), integral: (n) => 2 / (n + 1), limitIntegral: 0, ceiling: () => 2, width: 1, range: fixed(0, 2.6) },
+    dropped: { value: (n, x) => (x > 0 && x < 1 / n ? n : 0), limit: () => 0, integral: () => 1, limitIntegral: 0, leastCeiling: (x) => (x <= 0 ? Infinity : x < 1 ? Math.ceil(1 / x) - 1 : 0), width: 1, range: (n) => [0, room(n)] },
   },
 };

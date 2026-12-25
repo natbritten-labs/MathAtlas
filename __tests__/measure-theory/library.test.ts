@@ -12,7 +12,7 @@ import { FAMILIES, area, ceiling, ceilingArea, fatou } from '@/lib/measure-theor
 import { common, coverFractions, coversUnit, endless, listFractions, member, totalLength, upTo, type EndlessFamily } from '@/lib/measure-theory/lines';
 import { MODES, SEQUENCES, allowed, arrows, chain, counterexample, typewriter, type Setting } from '@/lib/measure-theory/modes';
 import { conjugate, dot, farthest, gamma, inner, nearestOnLine, onBall, orthonormal, pBallVolume, pNorm, project } from '@/lib/measure-theory/norms';
-import { ballSlice, ballVolume, blockSum, land, simpson, sliceArea } from '@/lib/measure-theory/products';
+import { ballSlice, ballVolume, bandShare, blockSum, land, simpson, sliceArea } from '@/lib/measure-theory/products';
 import { seeded } from '@/lib/measure-theory/random';
 import { discRegion, dustRegion, fatDustRegion, kochRegion, polygonRegion, rationalRegion, shoelace, tile, type Point } from '@/lib/measure-theory/regions';
 import { averageOver, cantorSample, climb, density, dyadicMass, massBetween, mixtureMass, quantile, splitMass, variance } from '@/lib/measure-theory/spread';
@@ -94,6 +94,12 @@ describe('measuring regions', () => {
       }
     }
     expect(tile(discRegion(0.5, 0.5, 0.4), 9).upper - tile(discRegion(0.5, 0.5, 0.4), 9).lower).toBeLessThan(0.01);
+  });
+  it('leaves a box undecided when it only touches the border, or misses it by less than rounding', () => {
+    const quarter: Point[] = [[0, 0], [0.5, 0], [0.5, 0.5], [0, 0.5]];
+    expect(polygonRegion(quarter).classify(0.5, 0.5, 0.25)).toBe(0);
+    expect(polygonRegion(quarter).classify(0.5 + 1e-14, 0.1, 0.25)).toBe(0);
+    expect(discRegion(0.5, 0.5, 0.25).classify(0.75 + 1e-14, 0.4, 0.2)).toBe(0);
   });
   it('never decides the fractions or the insides of dust', () => {
     expect(tile(rationalRegion, 6)).toMatchObject({ lower: 0, upper: 1 });
@@ -240,6 +246,10 @@ describe('two ways to integrate', () => {
       expect(s.upper).toBeGreaterThanOrEqual(f.integral! - 1e-9);
     }
     expect(sampled((x) => 1 / (x - x))).toBeNull();
+    // Infinite at the end of a cell only, where the middles would not see it.
+    expect(sampled((x) => 1 / x)).toBeNull();
+    expect(sampled((x) => Math.log(x))).toBeNull();
+    expect(sampled((x) => Math.sin(x) / x)).not.toBeNull();
     expect(sampled((x) => x * x)!.integral).toBeCloseTo(1 / 3, 7);
     expect(byHeight(sampled(() => 2)!, 8)).toMatchObject({ lower: 2, upper: 2 });
   });
@@ -335,6 +345,14 @@ describe('limits', () => {
       expect(f.above).toBeGreaterThanOrEqual(f.aboveOutside);
     }
   });
+  it('keeps every spike inside its window and under its least ceiling', () => {
+    const f = FAMILIES.dominated.dropped;
+    for (let n = 1; n <= 32; n++) {
+      expect(f.range(n)[1]).toBeGreaterThan(n);
+      expect(FAMILIES.fatou.dropped.range(n)[0]).toBeLessThan(-n);
+      for (const x of [0.03, 0.2, 0.49, 0.9]) expect(f.value(n, x)).toBeLessThanOrEqual(f.leastCeiling!(x));
+    }
+  });
   it('states the integrals of the example families', () => {
     for (const f of Object.values(FAMILIES).flatMap((v) => [v.kept, v.dropped])) for (const n of [2, 5]) {
       if (!Number.isFinite(f.integral(n))) continue;
@@ -397,6 +415,9 @@ describe('products', () => {
     expect(ballVolume(0)).toBeCloseTo(1, 10);
     for (const n of [3, 5, 8]) expect(simpson((t) => ballSlice(n, t), -1, 1, 2000)).toBeCloseTo(ballVolume(n), 4);
     expect(gamma(5)).toBeCloseTo(24, 9);
+    expect(bandShare(1, 0.01)).toBeCloseTo(0.01, 9);
+    expect(bandShare(3, 0.3)).toBeCloseTo((3 * 0.3 - 0.3 ** 3) / 2, 9);
+    for (const n of [1, 2, 7, 30]) expect(bandShare(n, 1)).toBeCloseTo(1, 12);
   });
 });
 
@@ -421,6 +442,16 @@ describe('norms', () => {
     expect(pBallVolume(2, 2)).toBeCloseTo(Math.PI, 9);
     expect(pBallVolume(3, 1)).toBeCloseTo(4 / 3, 9);
     expect(pBallVolume(3, Infinity)).toBe(8);
+  });
+  it('bounds a product cell by cell, with an average that is Hölder’s bound', () => {
+    const [f, g] = [[0.2, 0.9, 0.5, 0], [0.7, 0.1, 1, 0.4]];
+    for (const p of [1.2, 2, 5]) {
+      const q = conjugate(p);
+      const [sf, sg] = [pNorm(f, p, 0.25), pNorm(g, q, 0.25)];
+      const young = f.map((v, i) => sf * sg * ((v / sf) ** p / p + (g[i] / sg) ** q / q));
+      young.forEach((b, i) => expect(f[i] * g[i]).toBeLessThanOrEqual(b + 1e-12));
+      expect(young.reduce((s, b) => s + b / 4, 0)).toBeCloseTo(sf * sg, 12);
+    }
   });
   it('drops a perpendicular when p is 2', () => {
     const { t, distance } = nearestOnLine([1, 2], [2, 1], 2);

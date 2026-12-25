@@ -1,9 +1,9 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { byHeight, byWidth } from '@/lib/measure-theory/functions';
+import { SAMPLES, byHeight, byWidth } from '@/lib/measure-theory/functions';
 import { Board, axes, box, inside, type Pen } from '../shared/Board';
-import { DemoCallout, DemoControls, DemoFrame, DemoStat, INK, LabeledSlider, OptionGroup, TextBox, fmt, line, tick, ticks } from '../shared/kit';
+import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, INK, LabeledSlider, OptionGroup, TextBox, count, fmt, line, tick, ticks } from '../shared/kit';
 import { FUNCTIONS, choose, paintFunction, reach, type FunctionId } from './choices';
 
 const M = { left: 36, right: 12, top: 28, bottom: 22 };
@@ -59,6 +59,7 @@ export function LebesgueVsRiemannDemo() {
             <DemoStat value={`${fmt(layers.lower)} to ${fmt(layers.upper)}`} label="the integral by layers" />
           </div>
         )}
+        {id === 'typed' && <DemoNote>A typed formula is read at {count(SAMPLES)} evenly spaced points, and both sums are taken over those values.</DemoNote>}
         <DemoCallout>
           {!f
             ? 'Type a formula in x to go on.'

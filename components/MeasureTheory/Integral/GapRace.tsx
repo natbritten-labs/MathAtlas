@@ -1,9 +1,9 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { byHeight, byWidth } from '@/lib/measure-theory/functions';
+import { SAMPLES, byHeight, byWidth } from '@/lib/measure-theory/functions';
 import { Board, axes, curve, type Pen } from '../shared/Board';
-import { DemoCallout, DemoControls, DemoFrame, DemoStat, INK, Key, Legend, LabeledSlider, OptionGroup, TextBox, clamp, count, disc, label } from '../shared/kit';
+import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, INK, Key, Legend, LabeledSlider, OptionGroup, TextBox, clamp, count, disc, label } from '../shared/kit';
 import { sci } from '@/components/QuantumMechanics/shared/kit';
 import { FUNCTIONS, choose, type FunctionId } from './choices';
 
@@ -37,7 +37,8 @@ export function GapRace() {
   };
   const now = race[k];
   const show = (g: number) => (g < 1e-12 ? '0' : Number.isFinite(g) ? sci(g) : '∞');
-  const stuck = race.length > 0 && !(race[STEPS].width < 0.3 * race[STEPS - 4].width);
+  /** Strips that are still wider than the wiggles of the function make no headway yet. */
+  const coarse = race.length > 0 && race[STEPS].width > 0.5 * race[STEPS - 4].width && race[STEPS].width > 1e-12;
   return (
     <DemoFrame>
       <Board view={[0, STEPS, FLOOR, CEILING]} height={330} margin={{ left: 50, right: 16, top: 28, bottom: 40 }} draw={draw} label="How the gap between the two sums shrinks, by strips and by layers" />
@@ -55,11 +56,16 @@ export function GapRace() {
             <DemoStat value={show(now.height)} label="gap by layers" />
           </div>
         )}
+        {id === 'typed' && <DemoNote>A typed formula is read at {count(SAMPLES)} evenly spaced points, so the race is run on those values.</DemoNote>}
         <DemoCallout>
           {!now
             ? 'Type a formula in x to go on.'
-            : stuck
-              ? 'The blue line does not go down. More strips do not help, and Riemann’s integral does not exist here. The teal line keeps going down, or was at 0 from the start.'
+            : !f!.riemann
+              ? `The blue line ${Number.isFinite(now.width) ? 'never comes near 0' : 'is off the chart at every number of strips'}. More strips do not help, and Riemann’s integral does not exist here. The teal line ${race[1].height < 1e-12 ? 'was at 0 almost from the start' : 'keeps going down'}.`
+              : race.every((r) => r.width < 1e-12)
+                ? 'This function is level, so both gaps are 0 from the start. Try one that moves.'
+              : coarse && id === 'typed'
+                ? 'The blue line has hardly moved, because even the thinnest strips here are still wider than the wiggles of the function. Thinner ones would bring it down in the end. The layers do not care how fast the function wiggles.'
               : now.height > now.width * 1.01
                 ? 'Both lines go down, and at this number of pieces the strips are ahead. Layers are not a faster way to do easy integrals. Their strength is that they never get stuck.'
                 : `${now.height === 0 ? 'The blue line goes down, and the teal one was at 0 from the start, so both' : 'Both lines go down, so both'} integrals exist, and they agree. The layers have the smaller gap here. Theirs is at most the height of the picture divided by the number of layers, however wildly the function wiggles.`}

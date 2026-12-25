@@ -4,7 +4,7 @@ import React from 'react';
 import { several } from '@/components/Fractals/shared/kit';
 
 export { DemoCallout, Key, Legend, clamp, count, disc, label, percent, pixels, line, rgb, several, tick, ticks, useSimLoop, useStill } from '@/components/Fractals/shared/kit';
-export { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
+export { ActionButton, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
 
 /**
  * Colours for the Measure Theory demos, the same in every lesson:
@@ -38,22 +38,29 @@ export const INK = {
 export const HUES = ['#fb7185', '#38bdf8', '#fbbf24', '#a78bfa', '#2dd4bf', '#e2e8f0', '#fb923c', '#a3e635'] as const;
 
 export const fmt = (v: number, digits = 3) => (Number.isFinite(v) ? v.toFixed(digits).replace(/^-(0(?:\.0*)?)$/, '$1').replace('-', '−') : '∞');
+/** A lower bound rounded down and an upper bound rounded up, so that what is shown is still a bound. */
+export const fmtDown = (v: number, digits = 3) => fmt(Math.floor(v * 10 ** digits) / 10 ** digits, digits);
+export const fmtUp = (v: number, digits = 3) => fmt(Math.ceil(v * 10 ** digits) / 10 ** digits, digits);
 export const intervals = (n: number) => several(n, 'interval');
 
-/** Two bounds closing in on a value: solid amber up to the lower, striped sky up to the upper. */
-export function SqueezeBar({ lower, upper, exact, max = 1, label: name = 'measure', names = ['at least', 'at most'] }: { lower: number; upper: number; exact?: number; max?: number; label?: string; names?: readonly [string, string] }) {
+/**
+ * Two bounds closing in on a value: solid amber up to the lower, striped sky up to the upper. They are
+ * rounded outwards. With `names` of their own the two are ordinary values, rounded to the nearest.
+ */
+export function SqueezeBar({ lower, upper, exact, max = 1, label: name = 'measure', names }: { lower: number; upper: number; exact?: number; max?: number; label?: string; names?: readonly [string, string] }) {
+  const [first, second] = names ? [`${names[0]} ${fmt(lower, 5)}`, `${names[1]} ${fmt(upper, 5)}`] : [`at least ${fmtDown(lower, 5)}`, `at most ${fmtUp(upper, 5)}`];
   const at = (v: number) => `${(100 * Math.max(0, Math.min(1, v / max))).toFixed(3)}%`;
   return (
-    <div role="img" aria-label={`${name}: ${names[0]} ${fmt(lower, 5)}, ${names[1]} ${fmt(upper, 5)}`}>
+    <div role="img" aria-label={`${name}: ${first}, ${second}`}>
       <div className="relative h-5 overflow-hidden rounded bg-[#0a0a1a]">
         <div className="absolute inset-y-0 left-0" style={{ width: at(upper), background: `repeating-linear-gradient(135deg, ${INK.outer} 0 3px, rgba(56,189,248,.35) 3px 7px)` }} />
         <div className="absolute inset-y-0 left-0" style={{ width: at(lower), background: INK.inner }} />
         {exact !== undefined && <div className="absolute inset-y-0 -ml-px w-0 border-l-2 border-dashed border-white" style={{ left: at(exact) }} />}
       </div>
       <div className="mt-1 flex flex-wrap justify-between gap-x-3 font-mono text-xs tabular-nums text-muted-foreground">
-        <span>{names[0]} {fmt(lower, 5)}</span>
+        <span>{first}</span>
         {exact !== undefined && <span>exact {fmt(exact, 5)}</span>}
-        <span>{names[1]} {fmt(upper, 5)}</span>
+        <span>{second}</span>
       </div>
     </div>
   );

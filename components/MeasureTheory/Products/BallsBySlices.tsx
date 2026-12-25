@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { ballSlice, ballVolume, cubeShare } from '@/lib/measure-theory/products';
+import { ballSlice, ballVolume, bandShare, cubeShare } from '@/lib/measure-theory/products';
 import { sci } from '@/components/QuantumMechanics/shared/kit';
 import { Board, axes, curve, type Pen } from '../shared/Board';
 import { DemoCallout, DemoControls, DemoFrame, DemoStat, INK, LabeledSlider, clamp, disc, fmt, line, percent } from '../shared/kit';
@@ -13,8 +13,7 @@ export function BallsBySlices() {
   const [cap, setCap] = useState(0.3);
   // The slices are proportional to (1 − t²)^((n−1)/2); compare each with the widest one.
   const shape = useMemo(() => Array.from({ length: 401 }, (_, i): [number, number] => { const t = i / 200 - 1; return [t, ballSlice(n, t) / ballVolume(n - 1)]; }), [n]);
-  const total = shape.reduce((s, p) => s + p[1], 0);
-  const inBand = shape.filter(([t]) => Math.abs(t) <= cap + 1e-9).reduce((s, p) => s + p[1], 0) / total;
+  const inBand = bandShare(n, cap);
   const V = ballVolume(n);
   const slices = (pen: Pen) => {
     axes(pen, [-1, -0.5, 0, 0.5, 1], [0, 0.5, 1], { yName: 'size of the slice, widest = 1', xName: 'height of the slice', fx: (v) => String(v).replace('-', '−') });
@@ -31,7 +30,7 @@ export function BallsBySlices() {
   };
   return (
     <DemoFrame>
-      <Board view={[-1.02, 1.02, 0, 1.08]} height={260} margin={{ left: 32, right: 16, top: 28, bottom: 40 }} draw={slices} label="Sizes of the slices of a ball" handles={[{ id: 'band', label: 'edge of the band about the middle', x: cap, y: 0, axis: 'x', colour: INK.mass, step: 0.01, says: fmt(cap, 2), onMove: (x) => setCap(clamp(Math.round(100 * x) / 100, 0.01, 1)) }]} />
+      <Board view={[-1.02, 1.02, 0, 1.08]} height={260} margin={{ left: 32, right: 16, top: 28, bottom: 40 }} draw={slices} label="Sizes of the slices of a ball" handles={[{ id: 'band', label: 'edge of the band about the middle', x: cap, y: 0.08, axis: 'x', colour: INK.mass, step: 0.01, says: fmt(cap, 2), onMove: (x) => setCap(clamp(Math.round(100 * x) / 100, 0.01, 1)) }]} />
       <Board view={[0.4, MOST + 0.6, 0, 5.8]} height={240} margin={{ left: 32, right: 16, top: 28, bottom: 40 }} draw={chart} onTap={(x) => setN(clamp(Math.round(x), 1, MOST))} cursorStep={1 / MOST} label="Volume of the ball in each dimension. Tap to choose a dimension." />
       <DemoControls>
         <LabeledSlider label="Dimension" value={n} min={1} max={MOST} onValueChange={setN} />
