@@ -547,6 +547,15 @@ const PRONUNCIATIONS = [
   ['\\bClebsch', 'Klebsh'],
   ['\\bCayley', 'Kay-lee'],
   ['\\bHironaka', 'Hee-roh-nah-kah'],
+  ['\\bHeisuke\\b', 'Hay-skeh'],
+  ['\\bBrianchon', 'Bree-ahn-shon'],
+  ['\\bBuchberger\\b', 'BOOK-bair-ger'],
+  ['\\bGröbner\\b', 'GRUB-ner'],
+  ['\\bEckardt\\b', 'ECK-art'],
+  ['\\bMasayoshi Nagata\\b', 'Mah-sah-yoh-shee Nah-gah-tah'],
+  ['\\bMikio\\b', 'MEE-kee-oh'],
+  ['\\bparametrisation', 'puh-ram-uh-try-zay-shun'],
+  ['\\bparametrised\\b', 'puh-RAM-uh-tryzed'],
 
   // Beautiful Varieties module
   ['\\bTogliatti', 'Toll-yah-tee'],
