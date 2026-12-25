@@ -59,7 +59,8 @@ vec3 trace(vec3 o, vec3 d) {
   for (int i = -1; i < 40; i++) {
     float c = start + float(i) * dir;
     float z = c * 4.0;
-    if ((z + dir - o.z) * dir > 0.0 && ((z - dir - o.z) * dir) / max(1e-6, abs(d.z)) > best) break;
+    float nearest = ((dir > 0.0 ? z - 0.2 : z + 2.6) - o.z) * dir;
+    if (nearest > 0.0 && nearest / max(1e-6, abs(d.z)) > best) break;
     float s = mod(c, 2.0) > 0.5 ? 1.0 : -1.0;
     for (int k = 0; k < 4; k++) {
       vec3 lo, hi, p;
@@ -72,6 +73,14 @@ vec3 trace(vec3 o, vec3 d) {
         best = t;
         colour = p * (axis == 0 ? 0.72 : axis == 1 ? 1.0 : (d.z < 0.0 ? 0.55 : 0.9));
       }
+    }
+    vec3 q = o - vec3(-s * 1.5, 1.35, z + 2.0);
+    float b = dot(q, d), inside = b * b - (dot(q, q) - 0.25);
+    float t = -b - sqrt(max(0.0, inside));
+    if (inside > 0.0 && t > 1e-3 && t < best) {
+      best = t;
+      vec3 n = (q + t * d) / 0.5;
+      colour = (mod(floor(atan(n.z, n.x) * 5.0 / 3.14159265 + 10.0), 2.0) > 0.5 ? vec3(0.95, 0.93, 0.88) : vec3(0.9, 0.3, 0.34)) * (0.78 + 0.22 * n.y);
     }
   }
   float fog = best > 1e8 ? 1.0 : 1.0 - exp(-best / 70.0);
@@ -99,7 +108,7 @@ vec3 look(vec2 pixel) {
   vec3 col = trace(vec3(0.0, 1.35, u_z), r);
   float D = 1.0 / (g * (1.0 - u_beta * d.z));
   if (u_colour == 1) col = vec3(spectrum(col, 620.0 * D, D), spectrum(col, 540.0 * D, D), spectrum(col, 460.0 * D, D));
-  if (u_beaming == 1) { vec3 e = col * pow(D, 5.0); col = 1.6 * e / (0.6 + e); }
+  if (u_beaming == 1) { vec3 e = col * (exp(4.42973) - 1.0) / (exp(min(80.0, 4.42973 / D)) - 1.0); col = 1.6 * e / (0.6 + e); }
   return col;
 }
 void main() {

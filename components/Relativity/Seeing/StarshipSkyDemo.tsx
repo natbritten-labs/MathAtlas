@@ -1,10 +1,10 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { ActionButton, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
+import { ActionButton, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
 import { gamma } from '@/lib/relativity/minkowski';
 import { aberrate, blackBodyRgb, brightStars, dot, magnitudeShift, norm, travellerDoppler, unit, type Vec3 } from '@/lib/relativity/seeing';
-import { BOLD, Callout, clamp, disc, fmt, INK, Key, label, Legend, line, SMALL, Stage } from '../shared/kit';
+import { BOLD, Callout, clamp, disc, fmt, INK, Keep, Key, label, LabeledSlider, Legend, line, SMALL, Stage } from '../shared/kit';
 
 /** Harvard Revised numbers in the Bright Star Catalogue. */
 const NAMED: Record<number, string> = { 2061: 'Betelgeuse', 1713: 'Rigel', 2491: 'Sirius', 1457: 'Aldebaran', 1708: 'Capella', 2943: 'Procyon', 2990: 'Pollux', 424: 'Polaris', 7001: 'Vega', 7924: 'Deneb', 5340: 'Arcturus', 5056: 'Spica', 6134: 'Antares', 2326: 'Canopus', 3982: 'Regulus', 8728: 'Fomalhaut', 472: 'Achernar', 7557: 'Altair' };
@@ -18,6 +18,15 @@ const FIGURES = [
 ];
 const HEADINGS = { betelgeuse: 2061, polaris: 424, cross: 4853 };
 const EYE = 5;
+type Box = [left: number, top: number, right: number, bottom: number];
+/** A free box for a name beside, under or over its star, or null when all four are taken or off the picture. */
+export function placeName([x, y]: readonly [number, number], width: number, taken: readonly Box[], w: number, h: number): Box | null {
+  for (const [l, t] of [[x + 11, y - 5], [x - 11 - width, y - 5], [x - width / 2, y + 10], [x - width / 2, y - 24]]) {
+    const b: Box = [l, t, l + width, t + 14];
+    if (b[0] >= 2 && b[2] <= w - 2 && b[1] >= 2 && b[3] <= h - 2 && !taken.some((q) => b[0] < q[2] + 4 && q[0] < b[2] + 4 && b[1] < q[3] + 1 && q[1] < b[3] + 1)) return b;
+  }
+  return null;
+}
 const cross = (a: Vec3, b: Vec3): Vec3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 
 /** The real night sky from a starship: stars crowd ahead, change colour, and appear out of the infrared. */
@@ -88,9 +97,19 @@ export function StarshipSkyDemo() {
             if (r > 2.4) disc(ctx, p[0], p[1], r * 2.1, `rgba(${a}, ${b}, ${c}, 0.16)`);
             disc(ctx, p[0], p[1], r, `rgba(${a}, ${b}, ${c}, ${s.mag > EYE ? 0.45 : 1})`);
           }
-          if (names) for (const s of sky) {
-            const p = place.get(s.hr);
-            if (p && NAMED[s.hr] && s.mag < EYE && p[0] > 10 && p[0] < w - 60 && p[1] > 24 && p[1] < h - 12) label(ctx, NAMED[s.hr], p[0] + 11, p[1] + 3, INK.dim, 'left', SMALL);
+          if (names) {
+            // Brightest first; a name goes where it covers no other name, or is left out.
+            const taken: Box[] = [[0, 0, 100, 26]];
+            const named = sky.filter((s) => NAMED[s.hr] && s.mag < EYE).sort((a, b) => a.mag - b.mag);
+            ctx.font = SMALL;
+            for (const s of named) {
+              const p = place.get(s.hr);
+              if (!p || p[0] < 4 || p[0] > w - 4 || p[1] < 4 || p[1] > h - 4) continue;
+              const spot = placeName(p, ctx.measureText(NAMED[s.hr]).width, taken, w, h);
+              if (!spot) continue;
+              taken.push(spot);
+              label(ctx, NAMED[s.hr], spot[0], (spot[1] + spot[3]) / 2, INK.text, 'left', SMALL);
+            }
           }
           const f = P([0, 0, 1]);
           if (f) for (const [a, b] of [[-14, 0], [0, -14], [0, 14]]) line(ctx, f[0] + a, f[1] + b, f[0] + a * 1.8, f[1] + b * 1.8, INK.mover, 2);
@@ -137,6 +156,8 @@ export function StarshipSkyDemo() {
           {stars.length.toLocaleString('en-US')} stars from the Bright Star Catalogue, 5th edition (Hoffleit and Warren, 1991), each treated as a black body at the temperature of its colour. Faint cool stars missing from the list would appear too, so the real view ahead would be richer. Bright here means magnitude 5 or better.
         </DemoNote>
       </DemoControls>
+      <Keep name="look yaw" value={look.yaw} min={-4} max={4} onRestore={(yaw) => setLook((o) => ({ ...o, yaw }))} />
+      <Keep name="look pitch" value={look.pitch} min={-1.4} max={1.4} onRestore={(pitch) => setLook((o) => ({ ...o, pitch }))} />
     </DemoFrame>
   );
 }

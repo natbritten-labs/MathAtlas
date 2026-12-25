@@ -68,6 +68,16 @@ const slab = (o: Vec3, d: Vec3, lo: Vec3, hi: Vec3): [number, number] | null => 
   return near < far && near > 1.01e-3 ? [near, axis] : null;
 };
 
+/** Striped balls hang at eye height, one in every stretch, opposite the box. */
+export const BALL = { radius: 0.5, across: 1.5, up: 1.35, along: 2 };
+const ball = (o: Vec3, d: Vec3, c: Vec3): { t: number; n: Vec3 } | null => {
+  const q: Vec3 = [o[0] - c[0], o[1] - c[1], o[2] - c[2]];
+  const b = q[0] * d[0] + q[1] * d[1] + q[2] * d[2];
+  const inside = b * b - (q[0] * q[0] + q[1] * q[1] + q[2] * q[2] - BALL.radius ** 2);
+  const t = -b - Math.sqrt(Math.max(0, inside));
+  return inside > 0 && t > 1e-3 ? { t, n: [0, 1, 2].map((i) => (q[i] + t * d[i]) / BALL.radius) as Vec3 } : null;
+};
+
 /** Colour of the street along a ray from `o`, before any change of colour or brightness. */
 export function traceStreet(o: Vec3, d: Vec3, cells = 26): Vec3 {
   let best = 1e9;
@@ -107,8 +117,10 @@ export function traceStreet(o: Vec3, d: Vec3, cells = 26): Vec3 {
   for (let i = -1; i < cells; i++) {
     const c = start + i * step;
     const z = c * CELL;
-    if ((z + step - o[2]) * step > 0 && ((z - step - o[2]) * step) / Math.max(1e-6, Math.abs(d[2])) > best) break;
-    // A gate across the street, and a box beside every other one.
+    // Everything of this stretch lies between z − 0.2 and z + 2.6.
+    const nearest = ((step > 0 ? z - 0.2 : z + 2.6) - o[2]) * step;
+    if (nearest > 0 && nearest / Math.max(1e-6, Math.abs(d[2])) > best) break;
+    // A gate across the street, a box on one side and a ball on the other.
     const parts: [Vec3, Vec3, Vec3][] = [
       [[-2.6, 0, z - 0.12], [-2.3, 3, z + 0.12], [0.92, 0.35, 0.3]],
       [[2.3, 0, z - 0.12], [2.6, 3, z + 0.12], [0.3, 0.62, 0.95]],
@@ -123,14 +135,23 @@ export function traceStreet(o: Vec3, d: Vec3, cells = 26): Vec3 {
       const shade = [0.72, 1, 0.9][hit[1]] - (hit[1] === 2 && d[2] < 0 ? 0.35 : 0);
       colour = [paint[0] * shade, paint[1] * shade, paint[2] * shade];
     }
+    const hit = ball(o, d, [-s * BALL.across, BALL.up, z + BALL.along]);
+    if (hit && hit.t < best) {
+      best = hit.t;
+      const paint: Vec3 = Math.floor((Math.atan2(hit.n[2], hit.n[0]) * 5) / Math.PI + 10) % 2 ? [0.95, 0.93, 0.88] : [0.9, 0.3, 0.34];
+      const shade = 0.78 + 0.22 * hit.n[1];
+      colour = [paint[0] * shade, paint[1] * shade, paint[2] * shade];
+    }
   }
   const fog = best > 1e8 ? 1 : 1 - Math.exp(-best / 70);
   return [0, 1, 2].map((i) => colour[i] * (1 - fog) + sky[i] * fog) as Vec3;
 }
 
+/** hc/kT in nanometres for the Sun's 5,800 K. */
+const SUN_K = 14387770 / 5800;
 /** Sunlight at one wavelength over sunlight at another (black body at 5,800 K), kept within the screen's range. */
 function sunlight(nm: number, over: number): number {
-  const k = 14387770 / 5800;
+  const k = SUN_K;
   return Math.min(2.4, (over / nm) ** 5 * (Math.expm1(Math.min(80, k / over)) / Math.expm1(Math.min(80, k / nm))));
 }
 /** A smooth spectrum with the given screen colour, read at a wavelength in nm; outside the visible it is grey paint in sunlight. */
@@ -144,8 +165,14 @@ function spectrumAt([r, g, b]: Vec3, nm: number, tint = 1): number {
 export function shifted(c: Vec3, D: number): Vec3 {
   return [620, 540, 460].map((nm) => spectrumAt(c, nm * D, sunlight(nm * D, 560 * D))) as Vec3;
 }
-/** Light per unit wavelength rises as D⁵; squeezed here by an exposure that keeps both ends on the screen. */
+/**
+ * How much brighter sunlit grey paint gets in the middle of the visible range. All light together rises as D⁴,
+ * and light per unit wavelength as D⁵ at the shifted wavelength; but sunlight is weaker there, on either side of
+ * its peak. Black-body light arrives as black-body light at D times the temperature, so the two combine to this.
+ */
+export const brightening = (D: number) => Math.expm1(SUN_K / 560) / Math.expm1(Math.min(300, SUN_K / 560 / D));
+/** The brightness squeezed by an exposure that keeps both ends on the screen. */
 export const exposure = (v: number, D: number) => {
-  const e = v * D ** 5;
+  const e = v * brightening(D);
   return (1.6 * e) / (0.6 + e);
 };

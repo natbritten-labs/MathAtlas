@@ -1,13 +1,13 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ActionButton, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, ToggleButton } from '@/components/shared/DemoControls';
+import { ActionButton, DemoControls, DemoFrame, DemoNote, DemoStat, ToggleButton } from '@/components/shared/DemoControls';
 import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
 import { gamma } from '@/lib/relativity/minkowski';
 import { exposure, placeInView, shifted, STREET, streetRay, traceStreet, type Effects } from '@/lib/relativity/street';
 import type { Vec3 } from '@/lib/relativity/seeing';
 import { createPainter, type Painter } from '../shared/gl';
-import { BOLD, Callout, clamp, disc, fmt, INK, Key, label, Legend, line, PlayButtons, polyline, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
+import { BOLD, Callout, clamp, disc, fmt, INK, Keep, Key, label, LabeledSlider, Legend, line, PlayButtons, polyline, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
 import { STREET_SHADER } from './streetShader';
 
 const SEEN: Effects = { contraction: true, delay: true, colour: true, beaming: false };
@@ -124,6 +124,10 @@ export function FlyThroughDemo() {
   const side = (Math.acos(-beta) * 180) / Math.PI;
   const ahead = g * (1 + beta);
   const back = Math.abs(look.yaw) > Math.PI / 2;
+  // How squarely the camera looks along the flight, and the farthest from straight ahead that its picture reaches.
+  const facing = Math.cos(look.yaw) * Math.cos(look.pitch);
+  const passed = Math.cos(Math.min(Math.PI, Math.abs(look.yaw) + (wide * Math.PI) / 360)) < beta;
+  const full = same(on, { contraction: true, delay: true, colour: true, beaming: true });
   const measured = same(on, { contraction: true, delay: false, colour: false, beaming: false });
 
   return (
@@ -145,7 +149,7 @@ export function FlyThroughDemo() {
             }}
             {...drag}
           />
-          <span className="pointer-events-none absolute left-2 top-2 rounded bg-black/55 px-2 py-1 text-xs text-white">{measured ? 'measured, not seen' : on.contraction && on.delay ? 'what the camera sees' : 'not a real view: parts switched off'}</span>
+          <span className="pointer-events-none absolute left-2 top-2 rounded bg-black/55 px-2 py-1 text-xs text-white">{measured ? 'measured, not seen' : full ? 'what a camera records' : on.contraction && on.delay ? `seen: true shapes${on.colour ? ' and colours' : ''}${on.beaming ? ' and brightness' : ''}` : 'not a real view: parts switched off'}</span>
           {mode === 'lost' && <p className="absolute inset-x-4 top-1/2 rounded bg-black/70 p-3 text-center text-sm text-white">The graphics card stopped answering. Reload the page to fly again.</p>}
         </div>
         <Stage
@@ -210,7 +214,13 @@ export function FlyThroughDemo() {
             <>This is the world you would work out from many clocks and rulers: the street squeezed {fmt(g, 2)} times, straight as ever. No camera can take this picture, because light from the far end takes longer to arrive.</>
           ) : on.contraction && on.delay ? (
             <>
-              Nothing looks squashed. The street ahead looks farther away{Math.cos((wide * Math.PI) / 360) < beta && !back ? ', and near the edges of the view you see things you have already passed, from behind' : ', and straight walls and gates bend'}. {on.beaming ? `Ahead, everything blazes; behind, it fades. ` : ''}{on.colour && beta > 0.4 ? 'Colours run towards blue ahead, and warmth you could not see before moves into view.' : 'Now switch single effects off to see what each contributes.'}
+              {facing > 0.5
+                ? `Nothing looks squashed. The street straight ahead looks stretched ${fmt(ahead, 1)} times${passed ? ', and near the edges of the view you see things you have already passed, from behind' : ', and straight walls and gates bend'}. `
+                : facing < -0.5
+                  ? `Behind you the street does look shorter, ${fmt(ahead, 1)} times: contraction and the light’s travel time both work that way here. `
+                  : passed ? 'Looking sideways, you see walls that you have already passed, from behind. ' : 'To the side, straight walls and gates bend. '}
+              {on.beaming ? (facing < -0.5 ? 'It is dim, too. ' : 'Ahead, everything blazes; behind, it fades. ') : ''}
+              {on.colour && beta > 0.4 ? (facing > 0.5 ? 'Colours run towards blue ahead, and warmth you could not see before moves into view.' : facing < -0.5 ? 'What you see here left as violet and ultraviolet light.' : '') : 'Switch single effects off to see what each contributes.'}
             </>
           ) : on.delay ? (
             <>Travel time without contraction: the view Newton would have predicted, had he taken the finite speed of light seriously. Switch contraction on and the scene only loses some of its depth.</>
@@ -219,9 +229,11 @@ export function FlyThroughDemo() {
           )}
         </Callout>
         <DemoNote>
-          {mode === 'hand' ? 'Drawn without the graphics card, so the picture is coarse. ' : ''}The flight is shown in slow motion. Beyond the red and the violet every surface is treated as grey paint in sunlight, so colours there are an estimate; the shapes are exact.
+          {mode === 'hand' ? 'Drawn without the graphics card, so the picture is coarse. ' : ''}The flight is shown in slow motion. Beyond the red and the violet every surface is treated as grey paint in sunlight, so colours and brightness are an estimate; the shapes are exact. Round balls always cover a round patch of the sky, whatever the speed. A flat picture stretches them near its edges, and would do so at rest as well.
         </DemoNote>
       </DemoControls>
+      <Keep name="look yaw" value={look.yaw} min={-4} max={4} onRestore={(yaw) => setLook((o) => ({ ...o, yaw }))} />
+      <Keep name="look pitch" value={look.pitch} min={-0.9} max={0.9} onRestore={(pitch) => setLook((o) => ({ ...o, pitch }))} />
     </DemoFrame>
   );
 }
