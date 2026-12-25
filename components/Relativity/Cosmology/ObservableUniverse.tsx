@@ -1,9 +1,9 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { DemoControls, DemoFrame, DemoStat, LabeledSlider, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, DemoStat, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
 import { expansion2, flat, hubbleTime, lightPaths } from '@/lib/relativity/cosmology';
-import { Callout, clamp, disc, fmt, Grip, INK, Key, label, Legend, line, makePlot, polyline, SMALL, Stage } from '../shared/kit';
+import { Callout, clamp, disc, fmt, Grip, INK, Key, label, LabeledSlider, Legend, line, makePlot, polyline, SMALL, Stage } from '../shared/kit';
 
 type View = 'then' | 'map';
 /** The history of the light we see now, and how far away things were and are. */
@@ -125,7 +125,7 @@ export function ObservableUniverse() {
         </div>
         <Callout>
           {z > 900 ? (
-            <>The oldest light there is. It set out when the universe became transparent, about 380,000 years after the beginning, from matter that was then only some 42 million light years away. That matter is now {fmt(sent.chi * T, 0)} billion light years off, close to the edge of all we can see, {fmt(edge, 0)} billion.</>
+            <>The oldest light there is. It set out when the universe became transparent, {fmt((sent.t - start) * T * 1000, 1) } million years after the beginning in this universe, from matter that was then only some {fmt(sent.chi * sent.a * T * 1000, 0)} million light years away. That matter is now {fmt(sent.chi * T, 0)} billion light years off, close to the edge of all we can see, {fmt(edge, 0)} billion.</>
           ) : speedThen > 1.02 ? (
             <>
               When this light set out, the distance to us was growing {fmt(speedThen, 1)} times faster than light travels. At first the light was carried away from us, which is why the yellow line bulges outwards going up. Later the expansion slowed, and it began to gain ground.

@@ -4,12 +4,13 @@ import { useEffect, useMemo, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoStat, ToggleButton } from '@/components/shared/DemoControls';
 import { profileMatter, sigmasForTwo, type Evidence } from '@/lib/relativity/cosmology';
 import { zeroContour } from '@/lib/relativity/lensing';
-import { Callout, clamp, disc, fmt, Grip, INK, Key, label, Legend, line, makePlot, Pair, Panel, polyline, SMALL, Stage } from '../shared/kit';
+import { Callout, clamp, disc, fmt, Grip, INK, Keep, Key, label, Legend, line, makePlot, Pair, Panel, polyline, SMALL, Stage } from '../shared/kit';
 
-const W0 = [-1.7, 0.3] as const;
-const WA = [-4, 2.4] as const;
-const NX = 24;
-const NY = 24;
+/** What is searched. Below w_a = −6 one kind of evidence alone would go on without end. */
+const W0 = [-1.6, 0.9] as const;
+const WA = [-6, 1.8] as const;
+const NX = 30;
+const NY = 39;
 const cell = (i: number, n: number, [a, b]: readonly [number, number]) => a + ((b - a) * i) / n;
 /** Δχ² that encloses 68.3%, 95.4% and 99.7% of a normal distribution in two dimensions. */
 const LEVELS = [2.3, 6.18, 11.83];
@@ -24,7 +25,7 @@ interface Survey {
 /** Weigh the evidence that dark energy is changing. */
 export function DarkEnergyDemo() {
   const [e, setE] = useState<Evidence>({ supernovae: true, rulers: false, cmb: false });
-  const [at, setAt] = useState<[number, number]>([-1, 0]);
+  const [at, setAt] = useState<[number, number]>([-0.7, -1]);
   const [survey, setSurvey] = useState<Survey | null>(null);
   const none = !e.supernovae && !e.rulers;
 
@@ -41,10 +42,11 @@ export function DarkEnergyDemo() {
       while (k < grid.length && performance.now() < stop) {
         const w0 = cell(k % (NX + 1), NX, W0);
         const wa = cell(Math.floor(k / (NX + 1)), NY, WA);
-        // Dark energy that would have outweighed matter in the early universe is left out.
-        const fit = w0 + wa < -0.02 ? profileMatter(w0, wa, e) : null;
+        // Dark energy that would have outweighed matter in the early universe is left out: worked out a
+        // little past the edge, so that the lines run up to it, and covered up in the picture.
+        const fit = w0 + wa < 0.4 ? profileMatter(w0, wa, e) : null;
         grid[k] = fit ? fit.chi2 : 1e4;
-        if (fit && (!best || fit.chi2 < best.chi2)) best = { w0, wa, ...fit };
+        if (fit && w0 + wa < -0.02 && (!best || fit.chi2 < best.chi2)) best = { w0, wa, ...fit };
         k++;
       }
       if (k >= grid.length && best) {
@@ -55,7 +57,7 @@ export function DarkEnergyDemo() {
             for (const [a, b] of [[h, 0], [-h, 0], [0, 3 * h], [0, -3 * h], [h, -3 * h], [-h, 3 * h]]) {
               const from: NonNullable<Survey['best']> = best;
               const q = profileMatter(from.w0 + a, from.wa + b, e);
-              if (q.chi2 < from.chi2 - 1e-6 && Math.abs(from.wa + b) < 6) {
+              if (q.chi2 < from.chi2 - 1e-6 && from.wa + b >= WA[0] && from.w0 + a + from.wa + b < -0.02) {
                 best = { w0: from.w0 + a, wa: from.wa + b, ...q };
                 moved = true;
               }
@@ -81,6 +83,8 @@ export function DarkEnergyDemo() {
     };
     return LEVELS.map((l) => zeroContour((x, y) => Math.min(60, f(x, y)) - l, W0[0], W0[1], WA[0], WA[1], NX, NY));
   }, [ready]);
+  // Does the 99.7% region reach the lower edge of what was searched?
+  const open = !!ready?.best && ready.grid.subarray(0, NX + 1).some((v) => v - ready.best!.chi2 < LEVELS[2]);
   const drop = ready?.best ? ready.constant - ready.best.chi2 : 0;
   const sigma = sigmasForTwo(drop);
   const mine = ready?.best && here ? here.chi2 - ready.best.chi2 : NaN;
@@ -100,12 +104,12 @@ export function DarkEnergyDemo() {
             height={(w) => clamp(w * 0.9, 310, 400)}
             draw={(ctx, w, h) => {
               const p = geo(w, h);
-              label(ctx, 'w_a: how it changes', 8, 13, INK.dim, 'left', SMALL);
-              for (const v of [-4, -2, 0, 2]) {
+              label(ctx, 'wₐ: how it changes', 8, 13, INK.dim, 'left', SMALL);
+              for (const v of [-6, -4, -2, 0]) {
                 line(ctx, p.left, p.y(v), p.left + p.width, p.y(v), INK.grid);
                 label(ctx, fmt(v, 0), p.left - 6, p.y(v), INK.dim, 'right', SMALL);
               }
-              for (const v of [-1.5, -1, -0.5, 0]) {
+              for (const v of [-1.5, -1, -0.5, 0, 0.5]) {
                 line(ctx, p.x(v), p.top, p.x(v), p.top + p.height, INK.grid);
                 label(ctx, fmt(v, 1), p.x(v), p.top + p.height + 12, INK.dim, 'center', SMALL);
               }
@@ -125,9 +129,13 @@ export function DarkEnergyDemo() {
                 // Left out: dark energy that would have outweighed matter early on.
                 ctx.fillStyle = '#141829';
                 ctx.beginPath();
-                for (const [a, b] of [[W0[0], 1.7], [W0[0], WA[1]], [W0[1], WA[1]], [W0[1], -W0[1]]]) ctx.lineTo(p.x(a), p.y(b));
+                for (const [a, b] of [[W0[0], -W0[0]], [W0[0], WA[1]], [W0[1], WA[1]], [W0[1], -W0[1]]]) ctx.lineTo(p.x(a), p.y(b));
                 ctx.fill();
                 label(ctx, 'too strong early on', p.left + p.width - 6, p.top + 12, INK.dim, 'right', SMALL);
+                if (open) {
+                  line(ctx, p.left, p.y(WA[0]), p.left + p.width, p.y(WA[0]), INK.data, 1.4, [3, 4]);
+                  label(ctx, 'goes on below: not searched', p.left + 6, p.y(WA[0]) - 9, INK.data, 'left', SMALL);
+                }
                 const [bx, by] = [p.x(ready.best.w0), p.y(ready.best.wa)];
                 line(ctx, bx - 6, by, bx + 6, by, INK.event, 2.4);
                 line(ctx, bx, by - 6, bx, by + 6, INK.event, 2.4);
@@ -137,7 +145,7 @@ export function DarkEnergyDemo() {
             }}
             overlay={(w, h) => {
               const p = geo(w, h);
-              return <Grip x={p.x(at[0])} y={p.y(at[1])} colour={INK.mover} name="Your dark energy" value={`w0 ${fmt(at[0], 2)}, wa ${fmt(at[1], 2)}`} onMove={(x, y) => put(p.xInv(x), WA[0] + ((p.top + p.height - y) / p.height) * (WA[1] - WA[0]))} onNudge={(d, q) => put(at[0] + 0.02 * d, at[1] + 0.06 * q)} />;
+              return <Grip x={p.x(at[0])} y={p.y(at[1])} colour={INK.mover} name="Your dark energy" value={`pressure over density today ${fmt(at[0], 2)}, change ${fmt(at[1], 2)}`} onMove={(x, y) => put(p.xInv(x), WA[0] + ((p.top + p.height - y) / p.height) * (WA[1] - WA[0]))} onNudge={(d, q) => put(at[0] + 0.02 * d, at[1] + 0.06 * q)} />;
             }}
           />
         </Panel>
@@ -198,16 +206,18 @@ export function DarkEnergyDemo() {
           ) : !ready ? (
             <>Trying {(NX + 1) * (NY + 1)} kinds of dark energy, and for each the share of matter that suits it best.</>
           ) : e.supernovae && e.rulers ? (
-            <>Together they prefer a dark energy that has been thinning out, over a constant one, at {fmt(sigma, 1)}σ: the odds of a fluke are about 1 in {fmt(1 / Math.max(1e-9, Math.exp(-drop / 2)), 0)}. Interesting, and not a discovery. Physicists ask for 5σ, one in two million.{Number.isFinite(crossing) && crossing > 0.3 && crossing < 1 && Math.abs(at[1]) > 0.1 ? ` Yours passed through the value of a constant when the universe was ${fmt(crossing, 2)} of its present size.` : ''}</>
+            <>Together they prefer a dark energy that has been thinning out lately, at {fmt(sigma, 1)}σ. If it is really constant, chance alone would do this about once in {fmt(1 / Math.max(1e-9, Math.exp(-drop / 2)), 0)} tries. Interesting, and not a discovery: physicists ask for 5σ, once in 1.7 million.{Number.isFinite(crossing) && crossing > 0.3 && crossing < 1 && Math.abs(at[1]) > 0.1 ? ` Yours passed through the value of a constant when the universe was ${fmt(crossing, 2)} of its present size.` : ''}</>
           ) : (
-            <>One kind of evidence leaves a long band open{sigma < 1.5 ? ', and a constant lies comfortably inside it' : ''}. Add another kind that crosses it at a different angle.</>
+            <>{e.cmb ? 'Rulers and the microwave angle still leave' : 'One kind of evidence leaves'} a long band open{here && mine < LEVELS[1] && at[0] === -1 && at[1] === 0 ? ', and a constant lies inside it' : sigma < 2 ? ', and a constant is not excluded' : ''}. {e.supernovae ? 'Add the galaxy rulers: their band is tilted another way.' : 'Add the supernovae: their band is tilted another way.'}</>
           )}
         </Callout>
         <p className="text-xs leading-relaxed text-muted-foreground">
-          Computed in your browser from published numbers: Union3 (D. Rubin and colleagues, 2023), DESI DR2 (DESI Collaboration, arXiv:2503.14738, 2025) and one angle from Planck (2018). Space is taken to be flat. The collaboration’s own analysis uses the full microwave data and other supernova samples
-          and finds between 2.8σ and 4.2σ.
+          This is our own fit, made in your browser from published numbers: Union3 (D. Rubin and colleagues, 2023), DESI DR2 (DESI Collaboration, arXiv:2503.14738, 2025) and one angle from Planck (2018), in flat space. With the same supernovae and the full microwave data DESI itself finds 3.8σ. We get less because we
+          use a single angle from the microwave background and let the length of the ruler float, where DESI also uses what that light says about matter and the ruler.
         </p>
       </DemoControls>
+      <Keep name="across" value={at[0]} min={W0[0]} max={W0[1]} onRestore={(x) => setAt(([, y]) => [x, y])} />
+      <Keep name="up" value={at[1]} min={WA[0]} max={WA[1]} onRestore={(y) => setAt(([x]) => [x, Math.min(y, -0.03 - x)])} />
     </DemoFrame>
   );
 }

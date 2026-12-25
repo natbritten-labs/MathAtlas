@@ -1,10 +1,10 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { DemoControls, DemoFrame, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { dimming, history, hubbleTime, STANDARD, supernovaChi2, type Universe } from '@/lib/relativity/cosmology';
 import { UNION3_INVERSE_COVARIANCE, UNION3_MU, UNION3_Z } from '@/lib/relativity/data/union3';
-import { Callout, clamp, disc, fmt, INK, Key, label, Legend, line, makePlot, Pair, Panel, polyline, SMALL, Stage } from '../shared/kit';
+import { Callout, clamp, disc, fmt, INK, Key, label, LabeledSlider, Legend, line, makePlot, Pair, Panel, polyline, SMALL, Stage } from '../shared/kit';
 
 const make = (matter: number, dark: number, w0 = -1, radiation = 9.2e-5): Universe => ({ matter, dark, w0, wa: 0, radiation, h0: 67.4 });
 const PRESETS = [
@@ -24,6 +24,8 @@ const COASTING = make(0, 0, -1, 0);
 /** Fill a universe and run its whole history, with real supernovae as the judge. */
 export function FriedmannExplorer() {
   const [u, setU] = useState<Universe>(PRESETS[0].u);
+  // The last universe set by hand, so that its button can bring it back.
+  const [own, setOwn] = useState<Universe>(() => make(0.3, 0.3));
   const h = useMemo(() => history(u, 5), [u]);
   const sn = useMemo(() => supernovaChi2(u), [u]);
   const model = useMemo(() => dimming(u, ZS), [u]);
@@ -32,9 +34,20 @@ export function FriedmannExplorer() {
   const age = h.age * T;
   const total = u.matter + u.dark + u.radiation;
   const shape = Math.abs(total - 1) < 0.005 ? 'flat' : total > 1 ? 'closed, like a ball' : 'open, like a saddle';
-  const preset = PRESETS.find((p) => p.u === u)?.value ?? ('' as never);
+  const preset = PRESETS.find((p) => p.u === u)?.value ?? 'own';
   const fits = sn.chi2 < 33;
-  const set = (k: keyof Universe) => (v: number) => setU({ ...u, [k]: v });
+  // Of the small changes to hand, the one that helps most, and whether distant supernovae would look too bright.
+  const [help, bright] = useMemo(() => {
+    const tries = ([['less matter', { matter: Math.max(0, u.matter - 0.03) }, true], ['more matter', { matter: u.matter + 0.03 }, false], ['more dark energy', { dark: u.dark + 0.03 }, true], ['less dark energy', { dark: u.dark - 0.03 }, false]] as const)
+      .map(([name, change, tooBright]) => [name, tooBright, supernovaChi2({ ...u, ...change }).chi2] as const);
+    const best = tries.reduce((a, b) => (b[2] < a[2] ? b : a));
+    return [best[0], best[1]] as const;
+  }, [u]);
+  const set = (k: keyof Universe) => (v: number) => {
+    const next = { ...u, [k]: v };
+    setU(next);
+    setOwn(next);
+  };
 
   return (
     <DemoFrame>
@@ -102,7 +115,7 @@ export function FriedmannExplorer() {
           <Key colour={INK.old} dashed>coasting: no pull, no push</Key>
           <Key colour={INK.data} dot>2,087 supernovae in 22 groups</Key>
         </Legend>
-        <OptionGroup aria-label="Universe" value={preset} onValueChange={(v) => setU(PRESETS.find((p) => p.value === v)!.u)} options={PRESETS.map(({ value, label: l }) => ({ value, label: l }))} />
+        <OptionGroup aria-label="Universe" value={preset} onValueChange={(v) => setU(PRESETS.find((p) => p.value === v)?.u ?? own)} options={[...PRESETS.map(({ value, label: l }) => ({ value: value as string, label: l })), { value: 'own', label: 'Your own' }]} />
         <div className="grid gap-4 sm:grid-cols-2">
           <LabeledSlider label="Matter" value={u.matter} min={0} max={2.5} step={0.005} displayValue={fmt(u.matter, 3)} onValueChange={set('matter')} />
           <LabeledSlider label="Dark energy" value={u.dark} min={-0.5} max={2} step={0.005} displayValue={fmt(u.dark, 3)} onValueChange={set('dark')} />
@@ -125,10 +138,10 @@ export function FriedmannExplorer() {
             <>
               The curve goes through the supernovae. They are fainter than in a coasting universe, so they are farther away than expected: the expansion has been speeding up. {Math.abs(total - 1) > 0.02 ? 'Supernovae alone allow a range of mixtures; the microwave background says that matter and dark energy add up to 1 within about half a per cent.' : 'This universe will expand for ever.'}
             </>
-          ) : u.dark < 0.1 ? (
+          ) : u.dark <= 0 && u.matter > 0.1 ? (
             <>Nothing pushes here, so the expansion has been slowing down, and supernovae should look brighter than the real ones do. This was the shock of 1998. Add dark energy.</>
           ) : (
-            <>Your curve misses the supernovae. Try less {sn.chi2 > 33 && u.dark > 0.8 ? 'dark energy' : 'matter'}{u.w0 > -0.7 ? ', or a more negative pressure' : ''}.</>
+            <>Your curve misses the supernovae: they look {bright ? 'fainter' : 'brighter'} than this universe would make them. Try {help}.</>
           )}
         </Callout>
         <p className="text-xs leading-relaxed text-muted-foreground">Supernovae: Union3, D. Rubin and colleagues, 2023, MIT licence. Densities are shares of the critical density. The misfit is χ² with the full covariance, and the unknown true brightness of the supernovae is fitted afresh for each universe.</p>
