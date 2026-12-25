@@ -1,0 +1,9 @@
+What does a curve really look like? The one you draw with a pen is only a thin slice. Let x and y be complex numbers, and the curve becomes a surface. It may have holes in it, and the number of holes is called the genus.
+
+How can you count the holes of something you cannot see? Go for a walk. In the first demo, x moves about in the first picture, and the second picture shows the values of y that belong to it. The rose crosses are special. Those are the places where two values of y come together. Walk round one cross and return to the green ring. Now x is home again, but the values of y have changed places. So they were never two separate formulas. They are like two floors of one building, and the walk has taken you from one floor to the other.
+
+The second demo builds that building. The floor is the plane of x, and the sheets above it show the values of y. The colour tells you the direction of y as a complex number. It looks as if the sheets cut through each other, but where the colours differ they do not touch. We are drawing four dimensions in three, and something has to give. They truly join only at the rose dots. Follow the colours once round a dot, and you find yourself on the other sheet.
+
+And now you can count. In the last demo, each row of the table is one special place, and it tells you how many points are missing there because sheets have joined. Add up the missing points, and the number of holes follows. A straight line and a circle give a sphere, with no hole. A smooth cubic gives the surface of a doughnut. A smooth curve of degree four has three holes.
+
+Three holes, found without ever seeing the surface. Bernhard Riemann had this idea in eighteen fifty-one, and much of modern geometry grew out of it.

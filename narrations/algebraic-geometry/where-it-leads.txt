@@ -1,0 +1,9 @@
+Some simple questions about curves have been open for decades, and lately a few of them have moved very fast. This lesson lets you play with three of them.
+
+The first is about counting. Ask a curve to pass through some points, and to pass through each of them twice, or three times. You can count the conditions and compare them with the number of coefficients. Usually that predicts what happens. Start with five double points and degree four. The count says there is no such curve. And yet there is one: the conic through the five points, taken twice. Masayoshi Nagata made a conjecture in nineteen fifty-nine about ten points or more. In October twenty twenty-six a proof was released together with computer-checked code. A reviewer ran the code again, and the mathematician Thomas Eckl compared its statement with the conjecture. It has not yet been through a journal's referees.
+
+The second demo is about maps. The grid shows a map that bends the plane without changing any area. If such a map is made of polynomials, can it always be undone by polynomials? In space, the answer is no. In July twenty twenty-six, Levent Alpöge announced an example, credited to a language model. You don't need to trust anyone, because the check is right there on the page. Three different points land on the same point. For the plane, nobody knows.
+
+The third demo makes surfaces simpler. Each polygon stands for a surface, and each edge for a curve on it. A green edge can be shrunk to a point, which undoes a blow-up. Shrink until no green edge is left. You may not end where you began. The search for the simplest surface of each kind is over a hundred years old. In higher dimensions it is called the minimal model program, and it is not finished.
+
+At the end of the page is a list of what is proved, what is only claimed, and what is open. It has a date on it, because it will change.

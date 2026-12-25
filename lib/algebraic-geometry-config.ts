@@ -158,7 +158,3 @@ export function getNextAlgebraicGeometryPage(
     ? ALGEBRAIC_GEOMETRY_PAGES[index + 1]
     : null;
 }
-
-export function getTotalAlgebraicGeometryDemos(): number {
-  return ALGEBRAIC_GEOMETRY_PAGES.reduce((sum, page) => sum + page.demoCount, 0);
-}

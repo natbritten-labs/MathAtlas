@@ -1205,18 +1205,18 @@ export const MATH_MODULES = [
   {
     id: 'algebraic-geometry',
     title: 'Algebraic Geometry',
-    description: "Where algebra meets geometry — varieties, curves, and surfaces in stunning 3D",
+    description: 'What shape does an equation have? Type one, and explore curves, surfaces and the points you cannot see',
     longDescription:
-      'Explore algebraic varieties from plane curves to the Barth sextic, master the elliptic curve group law, '
-      + "prove Bézout's theorem visually, connect ideals to varieties via the Nullstellensatz, "
-      + 'watch singularities resolve through blow-ups, and find all 27 lines on a cubic surface.',
+      'Type a polynomial and see its curve or surface, counted and drawn with exact arithmetic. Follow the meetings of two curves '
+      + 'to infinity and into the complex plane, take a sharp point apart by blowing it up, add points on a cubic, find the 27 lines '
+      + 'on a cubic surface, and count the solutions of an equation on a clock.',
     accentColor: 'violet',
     features: [
-      'Barth sextic and classic algebraic surfaces in 3D',
-      'Elliptic curve group law animator',
-      'The 27 lines on a cubic surface',
-      'Nullstellensatz ideal-variety dictionary',
-      'Blow-up singularity resolution',
+      'Curves and surfaces from any equation you type',
+      'All the meetings of two curves, complex ones and those at infinity included',
+      'Blow-ups, and the knot around a singular point',
+      'The 27 lines on a cubic surface you can bend',
+      'A theorem prover, a robot arm and a linkage run by Gröbner bases',
     ],
     pages: ALGEBRAIC_GEOMETRY_PAGES,
   },

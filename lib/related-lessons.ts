@@ -18,6 +18,8 @@ const groups: readonly (readonly `/${ModuleId}/${string}`[])[] = [
   ['/set-theory/orders', '/category-theory/examples'],
   ['/algebraic-geometry/affine-varieties', '/rings-and-fields/polynomial-rings', '/galois-theory/splitting-fields'],
   ['/algebraic-geometry/elliptic-curves', '/birch-swinnerton-dyer/chords-and-tangents'],
+  ['/algebraic-geometry/genus-and-riemann-surfaces', '/complex-analysis/many-valued-functions'],
+  ['/algebraic-geometry/counting-over-finite-fields', '/rings-and-fields/finite-fields'],
   ['/birch-swinnerton-dyer/local-pieces', '/rings-and-fields/finite-fields'],
   ['/diophantine-approximation/continued-fractions', '/number-theory/continued-fractions'],
   ['/goldbach-conjecture/chens-theorem', '/twin-primes/chens-theorem'],

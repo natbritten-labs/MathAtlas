@@ -1723,7 +1723,7 @@ export function MinimalSurfacesIcon({ className = '', size = 32 }: IconProps) {
 }
 
 /**
- * Algebraic Geometry - Cubic surface with lines
+ * Algebraic Geometry - A nodal cubic and a line that meets it three times
  */
 export function AlgebraicGeometryIcon({ className = '', size = 32 }: IconProps) {
   return (
@@ -1735,16 +1735,13 @@ export function AlgebraicGeometryIcon({ className = '', size = 32 }: IconProps) 
       xmlns="http://www.w3.org/2000/svg"
       className={className}
     >
-      {/* Cubic surface silhouette */}
-      <path d="M6,20 C8,10 14,6 16,8 C18,10 14,18 16,22 C18,26 24,22 26,12" className="stroke-violet-500" strokeWidth="2" fill="none" strokeLinecap="round" />
-      {/* Lines on the surface */}
-      <line x1="8" y1="8" x2="24" y2="24" className="stroke-violet-400" strokeWidth="1" opacity="0.6" />
-      <line x1="6" y1="16" x2="26" y2="14" className="stroke-violet-400" strokeWidth="1" opacity="0.6" />
-      <line x1="12" y1="6" x2="20" y2="26" className="stroke-violet-400" strokeWidth="1" opacity="0.6" />
-      {/* Intersection points */}
-      <circle cx="14" cy="13" r="1.5" className="fill-violet-500" />
-      <circle cx="18" cy="18" r="1.5" className="fill-violet-500" />
-      <circle cx="22" cy="15" r="1.5" className="fill-violet-400" />
+      {/* A cubic curve that crosses itself */}
+      <path d="M27,3.5 C21,12 17,18 11,21 C5,23.5 3.5,20 3.5,16 C3.5,12 5,8.5 11,11 C17,14 21,20 27,28.5" className="stroke-violet-500" strokeWidth="2.25" fill="none" strokeLinecap="round" />
+      {/* A line, and its three meetings with the curve */}
+      <line x1="1.5" y1="17" x2="30" y2="6" className="stroke-violet-400" strokeWidth="1.25" strokeLinecap="round" opacity="0.8" />
+      <circle cx="3.5" cy="16.2" r="1.9" className="fill-violet-400" />
+      <circle cx="13.4" cy="12.4" r="1.9" className="fill-violet-400" />
+      <circle cx="23.4" cy="8.5" r="1.9" className="fill-violet-400" />
     </svg>
   );
 }

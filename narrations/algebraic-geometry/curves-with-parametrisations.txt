@@ -1,0 +1,9 @@
+An equation can tell you whether a point is on a curve. A parametrisation does more. Give it a time, and it tells you where to be. It lets you drive along the curve.
+
+For the circle there is a lovely way to find one. In the first demo, a gold line turns about a fixed point of the circle, the white square. The line meets the circle in exactly one other place, the green point. So each slope of the line gives one point of the circle. And if the slope is a fraction, then so are both coordinates of the green point. A slope of one half gives three fifths and four fifths, which is the famous triangle with sides three, four and five. Every right triangle with whole-number sides comes out of this picture.
+
+Now choose the smooth cubic, and the trick fails. The line meets the curve in two more places instead of one, and a square root gets in the way. Is there some cleverer trick?
+
+The second demo shows why not. Drag the four control points, as a type designer does when drawing a letter. The gold piece is what gets printed. The violet curve is everything that satisfies its equation. That longer curve always has a double point, a place it passes twice. It may be on the curve you see, or off it, or even at infinity, but it is always there. A smooth cubic has no double point. So nothing of this kind can trace it.
+
+The last demo turns that into a budget. A curve of degree four starts with three units. Every crossing or sharp point spends some, marked by a rose cross. What is left, in violet, is called the genus. If the whole budget has been spent, the curve can be parametrised by fractions. If even one unit is left, it cannot, however clever you are. That statement is about the complex curve, and it is one of the first places where the complex numbers decide a question about the real ones.

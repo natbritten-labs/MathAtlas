@@ -25,7 +25,7 @@ export function CertificateOfNothing() {
   const a = usePoly('x^2 + y^2 - 1', 'xy', { maxDegree: 3 });
   const b = usePoly('x + y - 1', 'xy', { maxDegree: 3 });
   const c = usePoly('x - y', 'xy', { maxDegree: 3 });
-  const [reach, setReach] = useState(2);
+  const [reach, setReach] = useState(1);
   const [win, setWin] = useState<Window>({ cx: 0, cy: 0, span: 2.6 });
   const fs = useMemo(() => [a.poly, b.poly, c.poly].filter((p) => !isZero(p)), [a.poly, b.poly, c.poly]);
   const curves = [useCurve(a.poly).c, useCurve(b.poly).c, useCurve(c.poly).c];

@@ -40,7 +40,7 @@ export function FatPoints() {
       else down++;
     }
     if (Math.min(up, down)) return f;
-    const [sign, h, wide] = [up ? 1 : -1, 0.01, 0.013];
+    const [sign, h, wide] = [up ? 1 : -1, 0.01, 0.04];
     // for f = g² the sum of second derivatives is 2|∇g|² on the curve, so the strip has the same width everywhere
     return (x: number, y: number) => {
       const v = f(x, y);
@@ -85,7 +85,7 @@ export function FatPoints() {
               ? together
                 ? 'Two of the points coincide, so some conditions are repeated.'
                 : m > 1 && ((d === 4 && r === 5) || (d === 2 && r === 2))
-                  ? `The conditions outnumber the coefficients, yet a curve exists: the ${d === 4 ? 'conic through the five points' : 'line through the two points'}, taken twice.`
+                  ? `The conditions outnumber the coefficients, yet a curve exists: the ${d === 4 ? 'conic through the five points' : 'line through the two points'}, taken twice. It is drawn as two close lines.`
                   : 'Some conditions follow from the others. That can come from a line or conic that is forced to be part of the curve, or from the special position of the points. Move a point to find out.'
               : report.actual
                 ? `Every condition costs one coefficient, and ${words(report.actual, 'independent curve')} ${report.actual === 1 ? 'is' : 'are'} left.`
