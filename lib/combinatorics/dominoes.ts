@@ -173,6 +173,27 @@ export function shuffleStep(a: Aztec, rng: Rng, across = 0.5): Aztec {
   return { order, tiles };
 }
 
+/**
+ * Turn two dominoes that fill a two-by-two block, one of which covers the cell (x, y), by a quarter.
+ * Pairs that drift apart stay so, and so do pairs that would collide. Null when no such block is there.
+ */
+export function turnPair(a: Aztec, x: number, y: number): Aztec | null {
+  const s = 2 * a.order;
+  const at = (i: number, j: number) => (i < 0 || j < 0 || i >= s || j >= s ? 0 : direction(a.tiles[j * s + i]));
+  for (const [i, j] of [[x, y], [x - 1, y], [x, y - 1], [x - 1, y - 1]]) {
+    const [p, below, beside] = [at(i, j), at(i, j + 1), at(i + 1, j)];
+    const lying = (p === NORTH || p === SOUTH) && (below === NORTH || below === SOUTH);
+    const standing = (p === WEST || p === EAST) && (beside === WEST || beside === EAST);
+    if (!lying && !standing) continue;
+    const tiles = a.tiles.slice();
+    tiles[(lying ? j + 1 : j) * s + (lying ? i : i + 1)] = 0;
+    if (lying) [tiles[j * s + i], tiles[j * s + i + 1]] = p === NORTH ? [WEST, EAST] : [EAST, WEST];
+    else [tiles[j * s + i], tiles[(j + 1) * s + i]] = p === WEST ? [NORTH, SOUTH] : [SOUTH, NORTH];
+    return { order: a.order, tiles };
+  }
+  return null;
+}
+
 /** 2^(n(n+1)/2) tilings of the Aztec diamond of order n. */
 export const aztecCount = (n: number): bigint => BigInt(2) ** BigInt((n * (n + 1)) / 2);
 

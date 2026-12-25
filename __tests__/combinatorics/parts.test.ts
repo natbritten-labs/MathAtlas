@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { changeTable, changeWay, largestGap, randomWay } from '@/lib/combinatorics/change';
 import { cyclotomic, dieFactors, lookalikes, product, readDie } from '@/lib/combinatorics/dice';
 import { listObjects, thingText } from '@/lib/combinatorics/objects';
+import { SOUTH, direction, emptyAztec, inDiamond, shuffleStep, turnPair, type Aztec } from '@/lib/combinatorics/dominoes';
 import { makeRng } from '@/lib/combinatorics/random';
 import { allStrips, aroundCircle, randomStrip, ruleFromRoots, runRule, stripCounts, stripGrowth, tileShares, type Complex } from '@/lib/combinatorics/recurrence';
 import { countSpec, readSpec } from '@/lib/combinatorics/series';
@@ -117,5 +118,39 @@ describe('recurrences', () => {
     const psi = (1 - Math.sqrt(5)) / 2;
     expect(aroundCircle(fib, 10, 1).mean[0]).toBeCloseTo(-(psi ** 11) / Math.sqrt(5), 6);
     expect(aroundCircle(fib, 10, 2.5).mean[0]).toBeCloseTo(0, 6);
+  });
+});
+
+describe('turning pairs in the Aztec diamond', () => {
+  /** The dominoes as cell pairs, checked to cover every square of the diamond once. */
+  const cover = (a: Aztec): boolean => {
+    const s = 2 * a.order;
+    const hit = new Uint8Array(s * s);
+    a.tiles.forEach((code, k) => {
+      const d = direction(code);
+      if (!d) return;
+      hit[k]++;
+      hit[d <= SOUTH ? k + 1 : k + s]++;
+    });
+    return hit.every((v, k) => v === (inDiamond(a.order, k % s, Math.floor(k / s)) ? 1 : 0));
+  };
+  it('keeps a tiling a tiling, also when it grows on', () => {
+    const rng = makeRng(8);
+    let a = emptyAztec();
+    for (let i = 0; i < 9; i++) a = shuffleStep(a, rng);
+    let turned = 0;
+    for (let i = 0; i < 400; i++) {
+      const next = turnPair(a, Math.floor(rng() * 18), Math.floor(rng() * 18));
+      if (!next) continue;
+      turned++;
+      a = next;
+      expect(cover(a)).toBe(true);
+    }
+    expect(turned).toBeGreaterThan(50);
+    // Every direction still agrees with the chessboard, or the next step would leave gaps.
+    for (let i = 0; i < 6; i++) {
+      a = shuffleStep(a, rng);
+      expect(cover(a)).toBe(true);
+    }
   });
 });
