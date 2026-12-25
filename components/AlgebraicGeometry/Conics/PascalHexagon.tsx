@@ -43,6 +43,8 @@ export function PascalHexagon() {
   const conic = useMemo(() => (free ? conicThrough(pts.slice(0, 5)) : shape === 'lines' ? null : conicThrough(pts.slice(0, 5))), [pts, free, shape]);
   const many = useMemo(() => (all ? HEXAGONS.map((h) => pascal(pts, h)) : []), [all, pts]);
   const straight = P.bend < 1e-6;
+  /** Opposite sides lying along the same line, which happens on two lines when the hexagon runs along one of them twice. */
+  const same = shape === 'lines' && !free && [0, 1, 2].some((i) => [i, i + 1, i + 3, i + 4].every((k) => order[k % 6] % 2 === order[i] % 2));
   const collided = pts.some((p, i) => pts.some((r, j) => j > i && Math.hypot(p[0] - r[0], p[1] - r[1]) < 1e-3));
   return (
     <DemoFrame>
@@ -106,6 +108,8 @@ export function PascalHexagon() {
             <p>Two corners are in the same place. The side between them becomes the tangent there, which this picture leaves out. Move one of them away.</p>
           ) : straight && free ? (
             <p><strong>All six are on one conic</strong>, so the line is straight. Drag a corner off the dashed conic.</p>
+          ) : same ? (
+            <p>Two opposite sides lie along the same line here, so they meet all along it and there is no third point to test. Choose another order for the corners.</p>
           ) : straight ? (
             <p>
               <strong>The line will not bend.</strong> Drag any corner along the {shape === 'lines' ? 'two lines' : SHAPES[shape].name.toLowerCase()} and the three meeting points stay in a row.{' '}
