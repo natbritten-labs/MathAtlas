@@ -1,0 +1,11 @@
+You are standing on an island, and you have a map of it in your hand. You drop it. It lands crooked, perhaps even face down. And now something is certain. One point of the map is lying exactly on the place that it shows.
+
+How can anyone know that without looking? In the first picture, you see the island, and on it the map. The map shows the whole island, so it also shows the place where the map is lying. In there is a smaller map, and in that a smaller one still. They shrink and shrink, one inside the other, and only one point belongs to all of them. The red cross marks it.
+
+The only thing that counts is that the map makes every distance shorter. Banach turned this into a theorem. Take any step that brings all points closer together, by a fixed factor at least. Repeat it. From wherever you start, you arrive at the same place, and that place no longer moves.
+
+You can try this with a calculator. Take any number, and press the cosine key again and again. The digits settle down, always on the same number, a little below three quarters. In the second picture, you see this walk as a cobweb that winds itself into a point. And there is more. Before you even set out, the theorem tells you how many steps will do.
+
+Now for a bold idea. Suppose that the points are not places, but whole curves. In the third picture, someone has told you, for every place, in which direction a curve must run there. You are looking for the curve that obeys everywhere. Just guess one. Draw nonsense. Then put your guess into the equation, and integrate. The result is a little better. Do it again. Round by round, the curve lays itself down on the true solution, first near the start, and then further and further out.
+
+It doesn't matter how badly you begin. If every round brings you closer, even a foolish guess finds its way home.
