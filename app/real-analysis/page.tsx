@@ -1,23 +1,45 @@
-import Link from 'next/link';
 import type { Metadata } from 'next';
-import { REAL_ANALYSIS_PAGES } from '@/lib/real-analysis-config';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { RealAnalysisIcon } from '@/components/shared/ModuleIcons';
+import { demoCount, getModule } from '@/lib/modules';
+import { REAL_ANALYSIS_PAGES } from '@/lib/real-analysis-config';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: moduleSearchTitle('real-analysis'),
   description:
-    'Move an epsilon band around a sequence and test when its terms stay inside. Explore limits, continuity, convergence and integration.',
+    'Fight an epsilon-delta duel over a function you type, zoom into a curve without a slope, rearrange a series to any sum and ride a space-filling curve.',
   keywords: [
     'real analysis',
-    'calculus foundations',
     'epsilon delta',
-    'sequences',
-    'series',
-    'continuity',
-    'riemann integration',
-    'mathematics',
+    'limits',
+    'completeness',
+    'Dedekind cuts',
+    'Cauchy sequences',
+    'limsup and liminf',
+    'Bolzano-Weierstrass theorem',
+    'Heine-Borel theorem',
+    'infinite series',
+    'Riemann rearrangement theorem',
+    'uniform continuity',
+    'intermediate value theorem',
+    'Conway base 13 function',
+    'mean value theorem',
+    'Weierstrass function',
+    'nowhere differentiable function',
+    'Riemann integral',
+    'fundamental theorem of calculus',
+    'uniform convergence',
+    'power series',
+    'bump function',
+    'Weierstrass approximation theorem',
+    'Bernstein polynomials',
+    'Runge phenomenon',
+    'Banach fixed-point theorem',
+    'Picard iteration',
+    'space-filling curve',
+    'Hilbert curve',
   ],
   ...moduleShareMetadata('real-analysis'),
 };
@@ -32,23 +54,19 @@ export default function RealAnalysisOverview() {
       pages={REAL_ANALYSIS_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        {metadata.description}
-        <strong className="mt-2 block text-base text-module"></strong>
+        Calculus works. Why? And what happens when a function is strange enough to break its habits? This is a cabinet of such functions, each with the theorem that tames it: a curve that shakes at every scale, a sum that changes when you
+        reorder it, a staircase that hugs a circle and never gets shorter, a line that fills a square. In <strong>{demoCount(getModule('real-analysis'))} interactive demonstrations</strong> you type the functions, draw the curves and
+        name the tolerances. Where a demo says “for every x”, it has checked every x, with bounds and not with samples. Where it could not tell, it says so.
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}
-        <Link href="/measure-theory" className="text-rose-600 dark:text-rose-400 hover:underline">
-          Measure Theory
-        </Link>
-        {' '}for Lebesgue integration completing the Riemann picture,{' '}
-        <Link href="/topology" className="text-purple-600 dark:text-purple-400 hover:underline">
-          Topology
-        </Link>
-        {' '}for the metric and open-set structure underlying continuity, and{' '}
-        <Link href="/complex-analysis" className="text-orange-600 dark:text-orange-400 hover:underline">
-          Complex Analysis
-        </Link>
-        {' '}for the analytic functions that depend on these foundations.
+        <ModuleLink href="/differential-calculus">Differential Calculus</ModuleLink> for working with slopes,{' '}
+        <ModuleLink href="/measure-theory">Measure Theory</ModuleLink> for the integral after Riemann’s,{' '}
+        <ModuleLink href="/topology">Topology</ModuleLink> for continuity without distances,{' '}
+        <ModuleLink href="/complex-analysis">Complex Analysis</ModuleLink> for a world where one derivative brings all the others,{' '}
+        <ModuleLink href="/fourier">Fourier Analysis</ModuleLink> for building functions from waves,{' '}
+        <ModuleLink href="/fractals">Fractals</ModuleLink> for more shapes that stay rough, and{' '}
+        <ModuleLink href="/diff-equations">Differential Equations</ModuleLink> for curves that obey a rule.
       </p>
     </ModuleOverviewLayout>
   );

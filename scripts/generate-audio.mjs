@@ -1890,6 +1890,11 @@ const PRONUNCIATIONS = [
   ['\\bVeblen\\b', 'VEB-len'],
   ['\\bHeine\\b', 'HY-nuh'],
   ['\\bBolzano\\b', 'bolt-SAH-noh'],
+  // Real Analysis (these appear in no other module's narration)
+  ['\\bPaul Lévy\\b', 'Pohl lay-VEE'],
+  ['\\bNicole Oresme\\b', 'nee-KOHL oh-REM'],
+  ['\\bMazurkiewicz\\b', 'mah-zoor-KYEH-vitch'],
+  ['\\bDarboux\\b', 'dar-BOO'],
   ['\\bKönigsberg\\b', 'KUR-nigs-bairg'],
   ['\\bAnalysis Situs\\b', 'uh-NAL-ih-sis SY-tus'],
   ['\\bSNCF\\b', 'S N C F'],
