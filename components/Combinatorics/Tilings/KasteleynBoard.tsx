@@ -51,7 +51,7 @@ export function KasteleynBoard() {
     if (!!region.cells[k] === on) return;
     const cells = region.cells.slice();
     cells[k] = on ? 1 : 0;
-    if (cells.some(Boolean)) use({ ...region, cells });
+    if (cells.some(Boolean)) load({ ...region, cells });
   };
   const board = useRef({ x: 0, y: 0, k: 1 });
   const cellAt = (x: number, y: number) => {
@@ -136,7 +136,7 @@ export function KasteleynBoard() {
       </div>
       <DemoControls>
         <div className="flex flex-wrap gap-2">
-          {SHAPES.map((s) => <ActionButton key={s.name} onClick={() => use(s.make())}>{s.name}</ActionButton>)}
+          {SHAPES.map((s) => <ActionButton key={s.name} onClick={() => load(s.make())}>{s.name}</ActionButton>)}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <ActionButton primary onClick={() => setTiling(counter.sample(rng.current))} disabled={counter.count < BigInt(2)}>Another tiling</ActionButton>
