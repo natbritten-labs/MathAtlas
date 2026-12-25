@@ -55,7 +55,7 @@ export function SieveOfEratosthenes() {
     <DemoFrame>
       <Board boardRef={box}>
         <Stage
-          height={`calc(min(100%, 100vw) * ${rows / Math.max(columns, rows * 1.5)})`}
+          height={`calc(min(100%, 100vw) * ${rows / Math.max(columns, rows * (wide < 480 ? 0.9 : 1.5))})`}
           label={`Numbers 1 to ${last} in rows of ${columns}. ${open} not struck out.`}
           deps={[columns, used, beat, picked, rows]}
           draw={(ctx, w, h) => {

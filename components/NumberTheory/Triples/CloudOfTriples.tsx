@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, LabeledSlider, ToggleButton } from '@/components/shared/DemoControls';
 import { gcd } from '@/lib/number-theory/divisibility';
 import { primitiveTriples } from '@/lib/number-theory/triples';
-import { Board, Caption, Key, Reading, Readings, Stage, ZoomButtons, clamp, count, dot, segment, text } from '../shared/Kit';
+import { Board, Caption, Key, Reading, Readings, Stage, ZoomButtons, clamp, count, dot, niceTicks, segment, text, tickText } from '../shared/Kit';
 import { INK, alpha } from '../shared/palette';
 
 const [LEAST, MOST] = [100, 200_000];
@@ -15,7 +15,7 @@ const limitAt = (i: number) => { const v = LEAST * (MOST / LEAST) ** (i / STOPS)
 /** Every right triangle with whole sides as a dot at its two legs. */
 export function CloudOfTriples() {
   const [stop, setStop] = useState(33);
-  const [pick, setPick] = useState<readonly [m: number, n: number]>([18, 7]);
+  const [pick, setPick] = useState<readonly [m: number, n: number]>([62, 25]);
   const [all, setAll] = useState(false);
   const [curves, setCurves] = useState(true);
   const limit = limitAt(stop);
@@ -56,11 +56,13 @@ export function CloudOfTriples() {
           draw={(ctx, w, h) => {
             const { s, x0, y0 } = scale(w, h);
             const R = limit * s;
-            const step = limit / 4;
-            for (let i = 0; i <= 4; i++) {
-              segment(ctx, x0 + i * step * s, y0, x0 + i * step * s, y0 - Math.sqrt(Math.max(0, R * R - (i * step * s) ** 2)), INK.grid);
-              segment(ctx, x0, y0 - i * step * s, x0 + Math.sqrt(Math.max(0, R * R - (i * step * s) ** 2)), y0 - i * step * s, INK.grid);
-              if (i) { text(ctx, count(i * step), x0 + i * step * s, y0 + 14, { size: 11, colour: INK.dim, align: i === 4 ? 'right' : 'center' }); if (i < 4) text(ctx, count(i * step), x0 - 5, y0 - i * step * s, { size: 11, colour: INK.dim, align: 'right' }); }
+            for (const v of niceTicks(0, limit, 4)) {
+              const reach = Math.sqrt(Math.max(0, R * R - (v * s) ** 2));
+              segment(ctx, x0 + v * s, y0, x0 + v * s, y0 - reach, INK.grid);
+              segment(ctx, x0, y0 - v * s, x0 + reach, y0 - v * s, INK.grid);
+              if (!v) continue;
+              text(ctx, tickText(v), x0 + v * s, y0 + 14, { size: 11, colour: INK.dim, align: v > limit * 0.93 ? 'right' : 'center' });
+              text(ctx, tickText(v), x0 - 5, y0 - v * s, { size: 11, colour: INK.dim, align: 'right' });
             }
             ctx.beginPath();
             ctx.arc(x0, y0, R, -Math.PI / 2, 0);

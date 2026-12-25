@@ -81,7 +81,7 @@ export function QuadraticResidueGrid() {
                   const per = Math.max(1, Math.floor((cw - 8) / 34));
                   const rows = Math.ceil(row.length / per);
                   const tall = Math.min(24, (h - 40) / rows);
-                  text(ctx, `rest ${r}`, (k + 0.5) * cw, 12, { size: 12, colour: INK.dim });
+                  text(ctx, `leaves ${r}`, (k + 0.5) * cw, 12, { size: 12, colour: INK.dim });
                   row.forEach((q, j) => {
                     const [cx, cy] = [k * cw + (cw - per * 34) / 2 + ((j % per) + 0.5) * 34, 32 + (Math.floor(j / per) + 0.5) * tall];
                     const yes = legendre(a, q) === 1;

@@ -1,64 +1,78 @@
-import Link from 'next/link';
-import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
-import {
-  NUMBER_THEORY_PAGES,
-  
-} from '@/lib/number-theory-config';
-import { demoCount, getModule } from '@/lib/modules';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { NumberTheoryIcon } from '@/components/shared/ModuleIcons';
+import { NUMBER_THEORY_PAGES } from '@/lib/number-theory-config';
+import { demoCount, getModule } from '@/lib/modules';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: moduleSearchTitle('number-theory'),
   description:
-    'Run the Euclidean algorithm, calculate with remainders and plot the distribution of primes. See how continued fractions approximate irrational numbers.',
+    'Fly over the primes, test numbers of sixty digits, explore the zeta function in colour, prove quadratic reciprocity with cards and solve Archimedes’ cattle problem.',
   keywords: [
     'number theory',
     'prime numbers',
+    'Ulam spiral',
+    'sieve of Eratosthenes',
+    'fundamental theorem of arithmetic',
+    'Euclidean algorithm',
+    'Bézout’s identity',
     'modular arithmetic',
-    'riemann zeta function',
+    'Chinese remainder theorem',
+    'Fermat’s little theorem',
+    'primitive root',
+    'repeating decimals',
+    'Miller–Rabin primality test',
+    'Pollard’s rho algorithm',
+    'prime certificate',
+    'Euler’s totient function',
+    'Möbius inversion',
+    'perfect numbers',
+    'Mersenne primes',
+    'amicable numbers',
+    'aliquot sequence',
+    'prime number theorem',
+    'Bertrand’s postulate',
+    'Dirichlet’s theorem',
+    'prime race',
+    'Riemann zeta function',
     'quadratic reciprocity',
+    'quadratic residues',
+    'Gaussian integers',
+    'Gaussian moat',
+    'sum of two squares',
+    'Lagrange’s four-square theorem',
+    'Gauss circle problem',
+    'Pythagorean triples',
     'continued fractions',
-    'mathematics education',
+    'Pell’s equation',
+    'chakravala method',
+    'Archimedes’ cattle problem',
   ],
   ...moduleShareMetadata('number-theory'),
 };
 
 export default function NumberTheoryOverview() {
-  const totalDemos = demoCount(getModule("number-theory"));
-
   return (
-    <ModuleOverviewLayout
-      name="Number Theory"
-      route="/number-theory"
-      accentColor="amber"
-      icon={<NumberTheoryIcon size={64} />}
-      pages={NUMBER_THEORY_PAGES}
-    >
+    <ModuleOverviewLayout name="Number Theory" route="/number-theory" accentColor="amber" icon={<NumberTheoryIcon size={64} />} pages={NUMBER_THEORY_PAGES}>
       <p className="text-lg text-foreground/80">
-        {metadata.description}
-        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
+        Everybody can count, and nobody understands the whole numbers completely. Number theory is full of questions a child can ask, with answers that took centuries or have not been found yet. Here you can put your hands on them, in{' '}
+        <strong>{demoCount(getModule('number-theory'))} interactive demonstrations</strong> that compute as you play. Fly over forty million numbers on a spiral. Cross-examine a number of sixty digits until it admits that it is not prime. Wind a thread round a doughnut, turn windmills into squares, and
+        rebuild the primes from waves. Then count a herd of cattle whose number has more than two hundred thousand digits.
       </p>
-      <p className="text-sm text-muted-foreground mt-3">
+      <p className="mt-3 text-foreground/80">
+        Most demos take numbers of your own. Where a proof can be seen, it is drawn: necklaces for Fermat’s little theorem, dealt cards for quadratic reciprocity. Where a question is open, the page says so and gives the date.
+      </p>
+      <p className="mt-3 text-sm text-muted-foreground">
         See also:{' '}
-        <Link href="/rings-and-fields" className="text-emerald-600 dark:text-emerald-400 hover:underline">
-          Rings &amp; Fields
-        </Link>
-        {' '}for algebraic number rings and unique factorization domains,{' '}
-        <ModuleLink href="/p-adic-numbers">
-          p-adic Numbers
-        </ModuleLink>
-        {' '}for the alternative completions of the rationals,{' '}
-        <ModuleLink href="/fermats-last-theorem">
-          Fermat’s Last Theorem
-        </ModuleLink>
-        {' '}for the most famous equation in the subject, and{' '}
-        <Link href="/galois-theory" className="text-purple-600 dark:text-purple-400 hover:underline">
-          Galois Theory
-        </Link>
-        {' '}for solvability of Diophantine and classical problems.
+        <ModuleLink href="/rings-and-fields">Rings and Fields</ModuleLink> for number systems in general,{' '}
+        <ModuleLink href="/cryptography">Cryptography</ModuleLink> for primes and clocks put to work,{' '}
+        <ModuleLink href="/riemann-hypothesis">The Riemann Hypothesis</ModuleLink> for the zeros of the zeta function,{' '}
+        <ModuleLink href="/fermats-last-theorem">Fermat’s Last Theorem</ModuleLink> for the most famous equation of all,{' '}
+        <ModuleLink href="/diophantine-approximation">Diophantine Approximation</ModuleLink> for how close fractions can come,{' '}
+        <ModuleLink href="/p-adic-numbers">p-adic Numbers</ModuleLink> for numbers measured by divisibility, and{' '}
+        <ModuleLink href="/galois-theory">Galois Theory</ModuleLink> for the symmetries of equations.
       </p>
     </ModuleOverviewLayout>
   );

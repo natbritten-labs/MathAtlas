@@ -41,7 +41,7 @@ export function MultiplicativeFunctionPlotter() {
     return a === b ? [a - 1, b + 1] : [a, b];
   }, [values]);
   const parts = primeFactorization(n).factors.map((q) => ({ p: q.prime, e: q.exponent, v: f(q.prime, q.exponent) }));
-  const box = (w: number, h: number) => ({ left: 46, right: w - 10, top: 26, bottom: h - 34 });
+  const box = (w: number, h: number) => ({ left: 46, right: w - 18, top: 26, bottom: h - 34 });
   // The axes lie over the canvas in the same place.
   const height = 330;
   return (

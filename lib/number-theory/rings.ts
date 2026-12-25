@@ -84,24 +84,3 @@ export const showZ = (d: number, [x, y]: Z): string => {
   if (!x) return `${y < 0 ? '−' : ''}${im}`;
   return `${String(x).replace('-', '−')} ${y < 0 ? '−' : '+'} ${im}`;
 };
-
-/* ------------------------------------------------------------- Hilbert's numbers */
-
-const hilbertDivisors = (n: number): number[] => {
-  const out: number[] = [];
-  for (let d = 5; d * d <= n; d += 4) if (n % d === 0) out.push(d);
-  return out;
-};
-/** A number 1 mod 4 that is not a product of two smaller ones of the same kind. */
-export const isHilbertPrime = (n: number): boolean => n > 1 && n % 4 === 1 && hilbertDivisors(n).length === 0;
-
-/** Every way to write n ≡ 1 mod 4 as a product of Hilbert primes, smallest first. */
-export function hilbertFactorisations(n: number, least = 5): number[][] {
-  if (n === 1) return [[]];
-  const out: number[][] = n >= least && isHilbertPrime(n) ? [[n]] : [];
-  for (const d of hilbertDivisors(n)) {
-    if (d < least || !isHilbertPrime(d)) continue;
-    for (const rest of hilbertFactorisations(n / d, d)) out.push([d, ...rest]);
-  }
-  return out;
-}

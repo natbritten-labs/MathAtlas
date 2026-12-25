@@ -8,7 +8,7 @@ import { Board, Caption, Panels, Reading, Readings, Stage, TextField, count, dot
 import { INK, alpha, piece } from '../shared/palette';
 
 const ROOT: Triple = [3, 4, 5];
-const RINGS = 5;
+const RINGS = 4;
 /** Side lengths past this would no longer be exact. */
 const MOST = 1e14;
 const down = (path: readonly number[]): Triple => path.reduce<Triple>((t, i) => children(t)[i], ROOT);
@@ -42,7 +42,7 @@ export function TreeOfTriples() {
   const [a, b, c] = here;
   const same = path.length > 1 && path.every((v) => v === path[0]) ? path[0] : null;
   const [m, n] = [Math.sqrt((c + a) / 2), Math.sqrt((c - a) / 2)];
-  const layout = (w: number, h: number) => { const R = Math.min(w, h) / 2 - 4; const hub = R * 0.27; return { R, hub, ring: (R - hub) / RINGS }; };
+  const layout = (w: number, h: number) => { const R = Math.min(w, h) / 2 - 4; const hub = R * 0.27; const shown = R < 190 ? RINGS - 1 : RINGS; return { shown, hub, ring: (R - hub) / shown }; };
   return (
     <DemoFrame>
       <Board>
@@ -56,20 +56,20 @@ export function TreeOfTriples() {
               cursor="pointer"
               onDrag={(e, first) => {
                 if (!first) return;
-                const { hub, ring } = layout(e.w, e.h);
+                const { hub, ring, shown } = layout(e.w, e.h);
                 const [x, y] = [e.x - e.w / 2, e.y - e.h / 2];
                 const r = Math.hypot(x, y);
                 if (r < hub) { if (path.length) go(path.slice(0, -1)); return; }
                 const d = Math.floor((r - hub) / ring) + 1;
-                if (d > RINGS) return;
+                if (d > shown) return;
                 const turn = (((Math.atan2(y, x) / (2 * Math.PI) + 0.25) % 1) + 1) % 1;
                 go([...path, ...rings[d][Math.min(3 ** d - 1, Math.floor(turn * 3 ** d))].path]);
               }}
               onNudge={(r, u) => { if (u < 0) { if (path.length) go(path.slice(0, -1)); } else go([...path, u > 0 ? 1 : r < 0 ? 0 : 2]); }}
               draw={(ctx, w, h) => {
-                const { hub, ring } = layout(w, h);
+                const { hub, ring, shown } = layout(w, h);
                 const [cx, cy] = [w / 2, h / 2];
-                for (let d = 1; d <= RINGS; d++) rings[d].forEach(({ t, path: way }, i) => {
+                for (let d = 1; d <= shown; d++) rings[d].forEach(({ t, path: way }, i) => {
                   const share = 1 / 3 ** d;
                   const [from, to] = [(i * share - 0.25) * 2 * Math.PI, ((i + 1) * share - 0.25) * 2 * Math.PI];
                   const [r0, r1] = [hub + (d - 1) * ring, hub + d * ring];

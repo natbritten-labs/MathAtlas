@@ -101,7 +101,7 @@ export function SwingTheLine() {
               }
               dot(ctx, X(x), Y(y), 9, INK.prime, INK.background);
               const [mx, my] = [X(x), Y(y)];
-              text(ctx, `(${signed(hit[0])}⁄${hit[2]}, ${signed(hit[1])}⁄${hit[2]})`, clamp(mx, 80, w - 80), clamp(my + (y >= 0 ? -20 : 22), 14, h - 14), { size: 14, mono: true, halo: true });
+              text(ctx, `(${signed(hit[0])}/${hit[2]}, ${signed(hit[1])}/${hit[2]})`, clamp(mx, 80, w - 80), clamp(my + (y >= 0 ? -20 : 22), 14, h - 14), { size: 14, mono: true, halo: true });
             }
             dot(ctx, X(x0), Y(y0), 8, INK.third, INK.background);
           }}
