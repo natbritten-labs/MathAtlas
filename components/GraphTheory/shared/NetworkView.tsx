@@ -76,6 +76,8 @@ export function NetworkView({
   const [failed, setFailed] = useState(false);
   const still = useStill();
   const pulling = useRef(false);
+  /** Pictures left in which the view glides back to the whole network after a pull. */
+  const gliding = useRef(0);
   /** Whether something changed since the last picture, and when that was. */
   const due = useRef(true);
   const drawn = useRef(0);
@@ -97,8 +99,14 @@ export function NetworkView({
     const { x0, y0, x1, y1 } = now.home ?? boundsOf(now.net);
     const fit = { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, scale: Math.min((w - 28) / (x1 - x0 || 1), (h - 28) / (y1 - y0 || 1)) };
     least.current = fit.scale;
-    if (!view.current || !taken.current) view.current = fit;
-    const v = view.current;
+    const old = view.current;
+    // The view keeps still while a vertex is pulled, so that the vertex stays under the finger.
+    if (!old || (!taken.current && !pulling.current)) {
+      const t = old && gliding.current > 0 ? 0.12 : 1;
+      gliding.current--;
+      view.current = old ? { cx: old.cx + t * (fit.cx - old.cx), cy: old.cy + t * (fit.cy - old.cy), scale: old.scale + t * (fit.scale - old.scale) } : fit;
+    }
+    const v = view.current!;
     paint.current(now.net, v, w, h, ratio);
     const ctx = b.getContext('2d');
     if (!ctx) return;
@@ -110,6 +118,7 @@ export function NetworkView({
 
   useEffect(() => {
     taken.current = false;
+    gliding.current = 0;
     draw();
   }, [fitKey, draw]);
   useEffect(() => draw(), [net, version, over, draw]);
@@ -180,6 +189,10 @@ export function NetworkView({
     const [el, v] = [top.current!, view.current!];
     return { x: v.cx + (x - el.clientWidth / 2) / v.scale, y: v.cy + (y - el.clientHeight / 2) / v.scale };
   };
+  const letGo = () => {
+    if (pulling.current && !still) gliding.current = 45;
+    pulling.current = false;
+  };
   const drag = useSinglePointerDrag<{ x: number; y: number; moved: boolean; v: number }>({
     onStart: (e) => {
       const [x, y] = cssPoint(e);
@@ -189,7 +202,6 @@ export function NetworkView({
       const [x, y] = cssPoint(e);
       if (!s.moved && Math.hypot(x - s.x, y - s.y) < 5) return;
       if (s.v >= 0) {
-        taken.current = true;
         pulling.current = true;
         onGrab?.(s.v, place(x, y));
         if (!moving) draw();
@@ -197,14 +209,14 @@ export function NetworkView({
       [s.x, s.y, s.moved] = [x, y, true];
     },
     onEnd: (s) => {
-      pulling.current = false;
+      letGo();
       if (s.moved && s.v >= 0) onGrab?.(s.v, null);
       if (s.moved) return;
       const v = pick(s.x, s.y, 16);
       if (v >= 0) onVertex?.(v);
     },
     onCancel: (s) => {
-      pulling.current = false;
+      letGo();
       if (s.v >= 0 && s.moved) onGrab?.(s.v, null);
     },
   });
@@ -233,7 +245,7 @@ export function NetworkView({
       <div className="absolute bottom-2 right-2 flex gap-1.5">
         <button type="button" className={button} aria-label="Zoom out" onClick={() => zoom(1 / 1.5)}>−</button>
         <button type="button" className={button} aria-label="Zoom in" onClick={() => zoom(1.5)}>+</button>
-        <button type="button" className={cn(button, 'w-auto px-2.5 text-xs')} onClick={() => ((taken.current = false), draw())}>Fit</button>
+        <button type="button" className={cn(button, 'w-auto px-2.5 text-xs')} onClick={() => ((taken.current = false), (gliding.current = 0), draw())}>Fit</button>
       </div>
     </div>
   );
