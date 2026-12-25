@@ -214,3 +214,18 @@ export function momentum(m: Metric, p: GeodesicPoint, k: number): number {
   const g = metricAt(m, p.x);
   return g ? g[k].reduce((s, v, j) => s + v * p.v[j], 0) : NaN;
 }
+
+/** Points close enough together to draw, from the places and directions at the ends of the long steps a geodesic was worked out in. */
+export function smooth({ points }: Pick<GeodesicRun, 'points'>, parts = 6): number[][] {
+  const out = [[...points[0].x]];
+  for (let i = 1; i < points.length; i++) {
+    const [a, b] = [points[i - 1], points[i]];
+    const h = b.s - a.s;
+    for (let k = 1; k <= parts; k++) {
+      const t = k / parts;
+      const [t2, t3] = [t * t, t * t * t];
+      out.push(a.x.map((x, q) => (2 * t3 - 3 * t2 + 1) * x + (t3 - 2 * t2 + t) * h * a.v[q] + (3 * t2 - 2 * t3) * b.x[q] + (t3 - t2) * h * b.v[q]));
+    }
+  }
+  return out;
+}

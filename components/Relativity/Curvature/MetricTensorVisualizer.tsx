@@ -1,10 +1,10 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { DemoControls, DemoFrame, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
-import { christoffel, gaussian, geodesic, inner, makeMetric, metricAt, type GeodesicRun, type Matrix, type Metric } from '@/lib/relativity/geometry';
+import { DemoControls, DemoFrame, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
+import { christoffel, gaussian, geodesic, inner, makeMetric, metricAt, smooth, type GeodesicRun, type Matrix, type Metric } from '@/lib/relativity/geometry';
 import { SURFACES, type SurfacePreset } from '@/lib/relativity/presets';
-import { arrow, Callout, clamp, disc, drawAxes, fmt, Grip, INK, Key, label, Legend, makePlot, polyline, SMALL, Stage, ticks } from '../shared/kit';
+import { arrow, Callout, clamp, disc, drawAxes, fmt, Grip, INK, Keep, Key, label, LabeledSlider, Legend, makePlot, polyline, SMALL, Stage, ticks } from '../shared/kit';
 
 /** Two-dimensional spacetimes, with time upwards. */
 const TIMES: readonly SurfacePreset[] = [
@@ -69,7 +69,7 @@ export function MetricTensorVisualizer() {
       : Array.from({ length: 13 }, (_, k) => [Math.sinh((k - 6) * 0.28), Math.cosh((k - 6) * 0.28)]);
     const pad = 0.04 * (win[1] - win[0]);
     return starts.map(([a, b]) =>
-      geodesic(metric, at, here.e[0].map((v, i) => a * v + b * here.e[1][i]), reach, { tolerance: 1e-6, maxSteps: 900, inside: (x) => x[0] > win[0] - pad && x[0] < win[1] + pad && x[1] > win[2] - pad && x[1] < win[3] + pad }),
+      geodesic(metric, at, here.e[0].map((v, i) => a * v + b * here.e[1][i]), reach, { tolerance: 1e-5, maxSteps: 900, hMax: reach / 11, inside: (x) => x[0] > win[0] - pad && x[0] < win[1] + pad && x[1] > win[2] - pad && x[1] < win[3] + pad }),
     );
   }, [metric, here, at, reach, win]);
 
@@ -137,7 +137,7 @@ export function MetricTensorVisualizer() {
               }
             }
           });
-          for (const r of fan) polyline(ctx, r.points.map((q) => [p.x(q.x[0]), p.y(q.x[1])]), INK.mover, 1.5);
+          for (const r of fan) polyline(ctx, smooth(r).map((q) => [p.x(q[0]), p.y(q[1])]), INK.mover, 1.5);
           // The ends of the straightest lines: all points at the same distance from the start.
           if (here?.sign === 1) for (const r of fan) if (r.end === 'done') disc(ctx, p.x(r.points[r.points.length - 1].x[0]), p.y(r.points[r.points.length - 1].x[1]), 2.4, INK.event);
           if (here?.sign === 1) here.e.forEach((e) => arrow(ctx, p.x(at[0]), p.y(at[1]), p.x(at[0] + 0.5 * e[0]), p.y(at[1] + 0.5 * e[1]), INK.event, 1.8));
@@ -203,6 +203,8 @@ export function MetricTensorVisualizer() {
           )}
         </Callout>
       </DemoControls>
+      <Keep name="across" value={at[0]} min={win[0]} max={win[1]} onRestore={(x) => setAt(([, y]) => [x, y])} />
+      <Keep name="up" value={at[1]} min={win[2]} max={win[3]} onRestore={(y) => setAt(([x]) => [x, y])} />
     </DemoFrame>
   );
 }
