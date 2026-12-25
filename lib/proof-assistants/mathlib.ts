@@ -16,6 +16,8 @@ export interface Library {
   importLines: number;
   totalLines: number;
   hundred: typeof Raw.HUNDRED;
+  commit: string;
+  readOn: string;
 }
 export function unpack(raw: typeof Raw): Library {
   let last: string[] = [];
@@ -44,11 +46,14 @@ export function unpack(raw: typeof Raw): Library {
   const at = new Map(areas.map((a, i) => [a.name, i]));
   return {
     names, imports, lines, depth, areas, order: Int32Array.from(order), usedBy: users.map((u) => Int32Array.from(u)),
-    area: Int32Array.from(top, (a) => at.get(a)!), importLines: raw.IMPORT_LINES, totalLines: lines.reduce((a, b) => a + b, 0), hundred: raw.HUNDRED,
+    area: Int32Array.from(top, (a) => at.get(a)!), importLines: raw.IMPORT_LINES, totalLines: lines.reduce((a, b) => a + b, 0), hundred: raw.HUNDRED, commit: raw.COMMIT, readOn: raw.READ_ON,
   };
 }
 let loading: Promise<Library> | null = null;
-export const loadLibrary = (): Promise<Library> => (loading ??= import('./mathlib-data').then(unpack).catch((e) => {
+let ready: Library | null = null;
+/** The library, if some demo has already fetched it. */
+export const libraryAtHand = (): Library | null => ready;
+export const loadLibrary = (): Promise<Library> => (loading ??= import('./mathlib-data').then((raw) => (ready = unpack(raw))).catch((e) => {
   loading = null;
   throw e;
 }));
@@ -84,20 +89,22 @@ export interface Schedule {
 }
 /**
  * Check every file once, each after its imports, with a number of workers. The time for a file is taken to be its length,
- * which is only a rough guide. A free worker takes the ready file with the heaviest chain of work still above it.
+ * which is only a rough guide. A free worker takes the ready file with the heaviest chain of work still above it. With `only`, the other files are taken to be done already.
  */
-export function schedule(lib: Library, workers: number): Schedule {
+export function schedule(lib: Library, workers: number, only?: Uint8Array): Schedule {
+  const wanted = (i: number) => !only || only[i] === 1;
   const n = lib.names.length;
   const above = new Float64Array(n);
   for (let q = n - 1; q >= 0; q--) {
     const i = lib.order[q];
+    if (!wanted(i)) continue;
     let most = 0;
     for (const u of lib.usedBy[i]) most = Math.max(most, above[u]);
     above[i] = most + lib.lines[i];
   }
-  const left = lib.imports.map((x) => x.length);
+  const left = lib.imports.map((x) => x.filter(wanted).length);
   const ready = heap<number>((a, b) => above[b] - above[a]);
-  left.forEach((k, i) => k || ready.push(i));
+  left.forEach((k, i) => k || !wanted(i) || ready.push(i));
   const running = heap<{ i: number; end: number }>((a, b) => a.end - b.end);
   const events: [time: number, change: number][] = [];
   let now = 0;
@@ -120,7 +127,7 @@ export function schedule(lib: Library, workers: number): Schedule {
     while (e < events.length && events[e][0] <= t) level += events[e++][1];
     busy.push(level);
   }
-  return { span: now, chain: above.reduce((a, b) => Math.max(a, b), 0), work: lib.totalLines, busy };
+  return { span: now, chain: above.reduce((a, b) => Math.max(a, b), 0), work: lib.lines.reduce((a, b, i) => a + (wanted(i) ? b : 0), 0), busy };
 }
 function heap<T>(order: (a: T, b: T) => number) {
   const xs: T[] = [];

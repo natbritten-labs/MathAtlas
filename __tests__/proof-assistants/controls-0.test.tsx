@@ -1,8 +1,11 @@
 import { cleanup } from '@testing-library/react';
-import { afterEach, describe, it } from 'vitest';
+import { afterEach, beforeAll, describe, it } from 'vitest';
+import { loadLibrary } from '@/lib/proof-assistants/mathlib';
 import { exerciseComponent } from '../proofs/driveDemo';
 import { DEMOS, loadDemo } from './demos';
 
+// With the Mathlib data at hand, its demos draw at once and their controls are exercised too.
+beforeAll(async () => void (await loadLibrary()));
 afterEach(cleanup);
 
 // Three files, so that the parts run side by side.
