@@ -1,6 +1,7 @@
 import { dimming, flat, rulerChi2, sigmasForTwo, supernovaChi2, type Evidence, type Universe } from '@/lib/relativity/cosmology';
 import { UNION3_INVERSE_COVARIANCE, UNION3_MU, UNION3_Z } from '@/lib/relativity/data/union3';
 import { gaussians } from './nbody';
+import { rulerMisfitOf } from './ruler';
 
 /** Weighing universes against data: likelihoods, a random walk through them, and made-up surveys. */
 export type { Evidence };
@@ -31,11 +32,11 @@ export function supernovaMisfit(u: Universe, mu: ArrayLike<number>): number {
   }
   return A - (B * B) / D;
 }
-/** Total misfit, with the supernova distances replaced if `mu` is given. */
-export function misfit(u: Universe, e: Evidence, mu?: ArrayLike<number>): number {
+/** Total misfit, with the distances of supernovae or rulers replaced by the given ones. */
+export function misfit(u: Universe, e: Evidence, mu?: ArrayLike<number>, rulers?: readonly number[]): number {
   let s = 0;
   if (e.supernovae) s += mu ? supernovaMisfit(u, mu) : supernovaChi2(u).chi2;
-  if (e.rulers) s += rulerChi2(u, e.cmb).chi2;
+  if (e.rulers) s += rulers ? rulerMisfitOf(rulers, u, e.cmb) : rulerChi2(u, e.cmb).chi2;
   return Number.isFinite(s) ? s : 1e9;
 }
 
@@ -165,10 +166,10 @@ export function pretendSupernovae(u: Universe, normal: () => number): number[] {
 export const shifted = (magnitudes: number, below: number) => UNION3_MU.map((m, i) => (UNION3_Z[i] < below ? m + magnitudes : m));
 
 /** Best evolving dark energy against the best constant one, by Newton steps on the misfit. */
-export function preference(e: Evidence, mu?: ArrayLike<number>, start: Point = [-0.85, -0.5, 0.31]): { at: Point; drop: number; sigmas: number; constant: number } {
-  const f = (p: readonly number[]) => misfit(universeOf('evolving', p), e, mu);
+export function preference(e: Evidence, mu?: ArrayLike<number>, rulers?: readonly number[]): { at: Point; drop: number; sigmas: number; constant: number } {
+  const f = (p: readonly number[]) => misfit(universeOf('evolving', p), e, mu, rulers);
   const flatBest = descend((p) => f([-1, 0, p[0]]), [0.31], [0.01]);
-  const free = descend(f, start, [0.05, 0.2, 0.01]);
+  const free = descend(f, [-0.85, -0.5, 0.31], [0.05, 0.2, 0.01]);
   const other = descend(f, [-1, 0, flatBest.x[0]], [0.05, 0.2, 0.01]);
   const best = free.f < other.f ? free : other;
   const drop = Math.max(0, flatBest.f - best.f);
@@ -231,4 +232,33 @@ function solve(A: number[][], b: number[]): number[] {
     }
   }
   return m.map((r, i) => r[n] / r[i]);
+}
+
+/** Where most of a walk was: for each cell 2 inside the smallest region with 68% of the points, 1 inside that with 95%. */
+export function regions(trail: readonly number[], from: number, across: readonly [index: number, a: number, b: number], up: readonly [index: number, a: number, b: number], nx: number, ny: number): Uint8Array {
+  const hits = new Float32Array(nx * ny);
+  for (let i = 3 * from; i < trail.length; i += 3) {
+    const x = Math.floor(((trail[i + across[0]] - across[1]) / (across[2] - across[1])) * nx);
+    const y = Math.floor(((trail[i + up[0]] - up[1]) / (up[2] - up[1])) * ny);
+    if (x >= 0 && x < nx && y >= 0 && y < ny) hits[x + nx * y]++;
+  }
+  // A walk of a few thousand steps leaves single cells bare, so each is shared with its neighbours.
+  const soft = new Float32Array(nx * ny);
+  for (let y = 0; y < ny; y++)
+    for (let x = 0; x < nx; x++)
+      for (let q = -2; q <= 2; q++)
+        for (let p = -2; p <= 2; p++) {
+          const [X, Y] = [x + p, y + q];
+          if (X >= 0 && X < nx && Y >= 0 && Y < ny) soft[x + nx * y] += hits[X + nx * Y] * Math.exp(-(p * p + q * q) / 2.4);
+        }
+  const order = Array.from(soft.keys()).sort((a, b) => soft[b] - soft[a]);
+  const all = soft.reduce((s, v) => s + v, 0);
+  const out = new Uint8Array(nx * ny);
+  let sum = 0;
+  for (const i of order) {
+    if (soft[i] <= 0 || sum > 0.954 * all) break;
+    out[i] = sum < 0.683 * all ? 2 : 1;
+    sum += soft[i];
+  }
+  return out;
 }
