@@ -107,7 +107,8 @@ export default function ConvolutionPage() {
             with a trick that needs about n<sup>1.585</sup>; Kolmogorov published it in 1962 under the names of Karatsuba and Yuri Ofman. Arnold Schönhage and Volker Strassen used FFTs in 1971 to reach n log n log log n, running the transform over a ring of integers
             modulo a number of the form 2<sup>k</sup> + 1 so that no rounding is needed. In 2019 David Harvey and Joris van der Hoeven reached n log n
             (“Integer multiplication in time O(n log n)”, published in Annals of Mathematics in 2021), the bound Schönhage and Strassen had conjectured to be
-            optimal. Their algorithm only pays off for numbers far larger than any computer holds.
+            optimal. Their algorithm only pays off for numbers far larger than any computer holds. Manuscripts from 2026 claim, with Lean proofs not yet refereed, to go
+            below n log n; see <ModuleLink href="/fast-multiplication">Fast Multiplication</ModuleLink>.
           </p>
           <p>
             The demo uses an ordinary floating-point FFT and rounds. That is safe while the rounding error stays under one half. Known error bounds for

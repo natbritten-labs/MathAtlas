@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { LinearAlgebraPageLayout } from '@/components/LinearAlgebra/LinearAlgebraPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { OneAfterTheOther } from '@/components/LinearAlgebra/Composition/OneAfterTheOther';
 import { EntryByEntry } from '@/components/LinearAlgebra/Composition/EntryByEntry';
 import { UndoIt } from '@/components/LinearAlgebra/Composition/UndoIt';
@@ -103,8 +104,9 @@ export default function CompositionInversesPage() {
           </p>
           <p>
             <strong>Faster than the definition.</strong> Volker Strassen showed in 1969 that two 2 × 2 matrices can be multiplied with 7 multiplications instead of
-            8, and applying the trick to blocks multiplies n × n matrices in about n<sup>2.81</sup> steps instead of n<sup>3</sup>. Later methods have lowered the
-            exponent further, but for everyday sizes the straightforward method, carefully arranged for the computer’s memory, is what libraries use.
+            8, and applying the trick to blocks multiplies n × n matrices in about n<sup>2.81</sup> steps instead of n<sup>3</sup>. Later methods lowered the
+            exponent to 2.371339 by 2025, and proofs from 2026, checked in Lean but not yet refereed, to 9/4 (see{' '}
+            <ModuleLink href="/fast-multiplication">Fast Multiplication</ModuleLink>). For everyday sizes, though, the straightforward method, carefully arranged for the computer’s memory, is what libraries use.
           </p>
         </DeepDive>
       </section>
