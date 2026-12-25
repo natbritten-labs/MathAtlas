@@ -97,6 +97,8 @@ describe('fuzzing', () => {
     const bad = run({ arguments: false }, 1200);
     expect(bad.found.length).toBeGreaterThan(0);
     expect(bad.found.every((f) => f.first === 'accepted' && f.second === 'refused')).toBe(true);
+    // A kernel that skips checks meets badly built terms, and must refuse them rather than crash.
+    expect([1, 2, 3, 4].every((seed) => [...attack({ arguments: false }, seed, 2000)].length > 0)).toBe(true);
     expect(run({ universes: false }, 600).found).toEqual([]);
   });
 });

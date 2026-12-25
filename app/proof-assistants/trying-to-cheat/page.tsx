@@ -51,7 +51,7 @@ export default function CheatPage() {
           <ul className="list-disc space-y-1 pl-5">
             {LEAN_AXIOMS.map((a) => <li key={a.name}><code>{a.name}</code>: {a.says}</li>)}
           </ul>
-          <p>If <code>sorryAx</code> is in the list, a step is missing. With the tactic <code>native_decide</code>, a longer list appears as well. It runs compiled code and believes the answer, so the compiler then has to be trusted together with the kernel.</p>
+          <p>If <code>sorryAx</code> is in the list, a step is missing. With the tactic <code>native_decide</code>, one more axiom is listed. That tactic runs compiled code and believes the answer, so the compiler then has to be trusted together with the kernel.</p>
         </Drawer>
       </Part>
 

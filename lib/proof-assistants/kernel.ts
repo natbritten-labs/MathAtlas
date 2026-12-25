@@ -190,10 +190,11 @@ export class Kernel {
     const [c, given] = spine(this.whnf(args[main]));
     const i = c.k === 'const' ? f.ctors.findIndex((x) => x.name === c.name) : -1;
     if (i < 0) return null;
+    const names = fieldsOf(f, i, args.slice(0, f.params)).fields;
+    if (given.length !== f.params + names.length) return null; // a constructor still waiting for its ingredients
     this.watch?.({ rule: 'recurse', term: t, depth: this.depth });
     const fixed = args.slice(0, f.params + 1 + f.ctors.length);
     const fields = given.slice(f.params);
-    const names = fieldsOf(f, i, args.slice(0, f.params)).fields;
     const again = names.flatMap((x, j) => {
       const r = recursive(x.type, f);
       return r ? [lams(r.ys, app(head, ...fixed, ...r.indices, app(fields[j], ...r.ys)))] : [];
