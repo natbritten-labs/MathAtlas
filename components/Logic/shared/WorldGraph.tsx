@@ -14,6 +14,8 @@ export interface Drawn {
   labels: readonly string[];
   /** Two-place predicates, each with its pairs. */
   arrows: readonly { name: string; pairs: readonly (readonly [number, number])[] }[];
+  /** Whether some formula is true at each thing: a solid ring with a tick, or a dashed one with a cross. */
+  marks?: readonly boolean[];
 }
 /** A small world: things on a circle, arrows for two-place predicates, letters for one-place ones. */
 export function WorldGraph({ world, onPress, picked, height = 320, label = 'The world' }: { world: Drawn; onPress?: (i: number) => void; picked?: number | null; height?: number; label?: string }) {
@@ -62,11 +64,12 @@ export function WorldGraph({ world, onPress, picked, height = 320, label = 'The 
             {Array.from({ length: n }, (_, i) => {
               const p = at(i);
               const mine = picked === i;
-              const go = onPress ? pressable(`${world.names[i]}${world.labels[i] ? `, ${world.labels[i]}` : ''}${mine ? ', picked' : ''}`, () => onPress(i)) : {};
+              const go = onPress ? pressable(`${world.names[i]}${world.labels[i] ? `, ${world.labels[i]}` : ''}${world.marks ? `, formula ${world.marks[i] ? 'true' : 'false'}` : ''}${mine ? ', picked' : ''}`, () => onPress(i)) : {};
               return (
                 <g key={i} {...go}>
                   <circle cx={p.x} cy={p.y} r={26} fill="transparent" />
-                  <circle cx={p.x} cy={p.y} r={18} fill={mine ? INK.picked : '#1e293b'} stroke={mine ? INK.picked : INK.text} strokeWidth={2.2} />
+                  <circle cx={p.x} cy={p.y} r={18} fill={mine ? INK.picked : '#1e293b'} stroke={mine ? INK.picked : world.marks ? (world.marks[i] ? INK.yes : INK.no) : INK.text} strokeWidth={world.marks ? 4 : 2.2} strokeDasharray={world.marks && !world.marks[i] ? '5 3' : undefined} />
+                  {world.marks && <text x={p.x + 27} y={p.y - 14} textAnchor="middle" fontSize={16} fontWeight={700} fill={world.marks[i] ? INK.yes : INK.no} stroke={INK.background} strokeWidth={4} paintOrder="stroke">{world.marks[i] ? '✓' : '✕'}</text>}
                   <text x={p.x} y={p.y + 5} textAnchor="middle" fontSize={world.names[i].length > 3 ? 11 : 14} fontWeight={700} fill={mine ? INK.background : INK.text}>{world.names[i]}</text>
                   {world.labels[i] && <text x={p.x} y={p.y + (n > 1 && p.y < h / 2 - 1 ? 35 : -25)} textAnchor="middle" fontSize={14} fontWeight={700} fontFamily="ui-monospace, monospace" fill={INK.picked} stroke={INK.background} strokeWidth={4} paintOrder="stroke">{world.labels[i]}</text>}
                 </g>
