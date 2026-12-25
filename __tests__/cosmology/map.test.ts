@@ -35,13 +35,10 @@ describe('a made-up sky', () => {
 });
 describe('a ripple', () => {
   it('runs out at the speed of sound and stops near 147 Mpc', () => {
-    const t0 = performance.now();
     const w = ripple(PLANCK);
-    console.log('ripple ms', performance.now() - t0);
     const last = w.frames[w.frames.length - 1];
     const from = w.r.findIndex((r) => r >= 100);
     const peak = last.gas.reduce((b, v, i) => (i > from && v > last.gas[b] ? i : b), from);
-    console.log(w.r[peak], last.z, last.age);
     expect(Math.abs(w.r[peak] - w.ruler)).toBeLessThan(8);
     // The dark matter stayed at the centre, and has pulled gas back to it.
     expect(last.dark.indexOf(Math.max(...last.dark))).toBeLessThan(12);
