@@ -3,15 +3,38 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { SpaceScene } from '@/components/Fractals/shared/SpaceScene';
-import { ball, inverse, orbit, pieceSize, treePoint, turn, type Letter } from '@/lib/measure-theory/freegroup';
+import { LETTERS, ball, inverse, orbit, pieceSize, treePoint, turn, type Letter, type Vec } from '@/lib/measure-theory/freegroup';
+import { seeded } from '@/lib/measure-theory/random';
 import { Board, type Pen } from '../shared/Board';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoStat, INK, LabeledSlider, OptionGroup, count, disc, label, useSimLoop, useStill } from '../shared/kit';
 import { LETTER, LETTER_INK, START, globe, place } from './scene';
 
 const DIM = '#334155';
+/** Where the name of each piece stands: outside the tree, next to its branch. */
+const NAME_AT = [[1.5, 0.85], [-1.5, -0.85], [0.68, 1.62], [-0.68, -1.62]] as const;
+const MOST = 8;
+/** Points on different orbits, the first being the start used in the other demo. */
+const PLACES: readonly Vec[] = (() => {
+  const rand = seeded(12);
+  return [START, ...Array.from({ length: MOST - 1 }, (): Vec => {
+    const [h, t] = [2 * rand() - 1, 2 * Math.PI * rand()];
+    const r = Math.sqrt(1 - h * h);
+    return [r * Math.cos(t), r * Math.sin(t), h];
+  })];
+})();
+/** One point from each orbit. Another choice walks a few turns along the same orbit. */
+function choose(orbits: number, choice: number): Vec[] {
+  const rand = seeded(100 + choice);
+  return PLACES.slice(0, orbits).map((p) => {
+    for (let k = 0; choice && k < 3; k++) p = turn(LETTERS[Math.floor(4 * rand())], p);
+    return p;
+  });
+}
 
 export function OnePieceBecomesThree() {
   const [depth, setDepth] = useState(5);
+  const [orbits, setOrbits] = useState(1);
+  const [choice, setChoice] = useState(0);
   const [show, setShow] = useState<'all' | 'a' | 'b'>('all');
   const [percent, setPercent] = useState(0);
   const [moving, setMoving] = useState(false);
@@ -24,7 +47,8 @@ export function OnePieceBecomesThree() {
     if (next === goal.current) setMoving(false);
   }, moving, holder);
   const words = useMemo(() => ball(depth), [depth]);
-  const points = useMemo(() => orbit(words, START), [words]);
+  const points = useMemo(() => choose(orbits, choice).flatMap((p) => orbit(words, p)), [words, orbits, choice]);
+  const wordOf = (j: number) => j % words.words.length;
   const mover: Letter = show === 'b' ? 2 : 0;
   const colourOf = (i: number) => {
     const l = words.words[i][0];
@@ -43,16 +67,16 @@ export function OnePieceBecomesThree() {
 
   const build = useCallback(() => {
     const root = globe();
-    const mesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshBasicMaterial(), points.length);
+    const mesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, points.length > 3000 ? 0 : 1), new THREE.MeshBasicMaterial(), points.length);
     mesh.name = 'orbit';
     mesh.frustumCulled = false;
     const m = new THREE.Matrix4();
     const c = new THREE.Color();
     points.forEach((p, i) => {
-      const s = size(i);
+      const s = size(wordOf(i));
       m.makeScale(s, s, s).setPosition(place(p));
       mesh.setMatrixAt(i, m);
-      mesh.setColorAt(i, c.set(colourOf(i)));
+      mesh.setColorAt(i, c.set(colourOf(wordOf(i))));
     });
     root.add(mesh);
     return root;
@@ -66,8 +90,8 @@ export function OnePieceBecomesThree() {
     drawn.current = { mesh, percent: now.percent };
     const m = new THREE.Matrix4();
     points.forEach((p, i) => {
-      if (!now.moves(i)) return;
-      const s = size(i);
+      if (!now.moves(wordOf(i))) return;
+      const s = size(wordOf(i));
       m.makeScale(s, s, s).setPosition(place(turn(inverse(mover), p, now.percent / 100)));
       mesh.setMatrixAt(i, m);
     });
@@ -104,15 +128,14 @@ export function OnePieceBecomesThree() {
     ctx.globalAlpha = 1;
     for (const pass of [false, true]) for (let i = 0; i < spots.length; i++) if (moves(i) === pass) disc(ctx, x(at(i)[0]), y(at(i)[1]), Math.max(1, 5.5 - words.words[i].length), colourOf(i));
     for (const l of [0, 1, 2, 3] as const) {
-      const [px, py] = treePoint([l]);
-      if (percent < 1 || l === inverse(mover)) label(ctx, `${LETTER[l]} …`, x(px * 1.02 + (l > 1 ? 0.14 : 0)), y(py * 1.02 + (l > 1 ? 0 : 0.14)), LETTER_INK[l], 'center', 'italic 15px ui-serif, Georgia, serif');
+      if (percent < 1 || l === inverse(mover)) label(ctx, `${LETTER[l]} …`, x(NAME_AT[l][0]), y(NAME_AT[l][1]), LETTER_INK[l], 'center', 'italic 15px ui-serif, Georgia, serif');
     }
   };
   const n = pieceSize(depth);
   return (
     <DemoFrame>
       <div ref={holder} className="grid grid-cols-1 sm:grid-cols-2">
-        <SpaceScene build={build} contentKey={`${depth}${show}`} onFrame={onFrame} height={380} distance={5.6} label="The orbit of one point on the ball, coloured by the last turn made" />
+        <SpaceScene build={build} contentKey={`${depth}${show}${orbits}.${choice}`} onFrame={onFrame} height={380} distance={5.6} label="The orbit of one point on the ball, coloured by the last turn made" />
         <Board view={[-2.05, 2.05, -2.05, 2.05]} height={380} even draw={tree} label="The same points as a tree of words, coloured by first letter" />
       </div>
       <DemoControls>
@@ -126,13 +149,19 @@ export function OnePieceBecomesThree() {
           </>
         )}
         <LabeledSlider label="Longest word drawn" value={depth} min={1} max={6} onValueChange={(d) => (setMoving(false), setDepth(d))} />
+        <LabeledSlider label="Starting points chosen, one for each orbit" value={orbits} min={1} max={MOST} onValueChange={(v) => (setMoving(false), setOrbits(v))} />
+        <div className="flex flex-wrap gap-2">
+          <ActionButton onClick={() => setChoice(choice + 1)}>Choose other starting points</ActionButton>
+        </div>
         <div className="grid grid-cols-2 gap-3">
-          <DemoStat value={count(points.length)} label="points of the orbit drawn" />
-          <DemoStat value={count(n)} label="of them in each of the four pieces" />
+          <DemoStat value={count(points.length)} label={orbits > 1 ? `points of ${orbits} orbits drawn` : 'points of the orbit drawn'} />
+          <DemoStat value={count(n * orbits)} label="of them in each of the four pieces" />
         </div>
         <DemoCallout>
           {show === 'all'
-            ? `Every point reached from the start has one word that leads to it. Sort the points by the first letter of the word, which is the last turn made. That gives four pieces with ${count(n)} points each, and the start itself.`
+            ? orbits > 1
+              ? `The four pieces now run through ${orbits} orbits. This is where choice comes in. Nothing marks out one point of an orbit as its white start, so somebody has to pick, and another pick moves all the colours. For ${orbits} orbits you can do it by hand. The sphere has as many as a line has points, and the axiom of choice says that a pick from all of them at once exists.`
+              : `Every point reached from the start has one word that leads to it. Sort the points by the first letter of the word, which is the last turn made. That gives four pieces with ${count(n)} points each, and the start itself.`
             : percent < 1
               ? `Keep only two of the four pieces: words that begin with ${LETTER[mover]}, and words that begin with ${LETTER[inverse(mover)]}. Now turn the first of them as one solid thing.`
               : percent > 99

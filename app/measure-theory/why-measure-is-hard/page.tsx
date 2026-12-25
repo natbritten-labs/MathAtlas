@@ -27,7 +27,7 @@ export default function WhyMeasureIsHardPage() {
         </Prose>
       </DemoSection>
 
-      <DemoSection title="Counting Points Is No Help" try="Slide the coloured stretch along the line and see where its points land." demo={<SameNumberOfPoints />} minHeight={860}>
+      <DemoSection title="Counting Points Is No Help" try="Drag the amber point along the line and see where the stretch behind it lands." demo={<SameNumberOfPoints />} minHeight={860}>
         <Prose>
           A line is made of points, so perhaps its length is some count of them. Georg Cantor showed in the 1870s that this cannot work. A short line, a long line, an endless line and a square can all be matched point for point. Each point alone has length 0, and there are always equally many.
         </Prose>

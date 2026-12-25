@@ -28,7 +28,7 @@ export default function LpSpacesPage() {
         </Prose>
       </DemoSection>
 
-      <DemoSection title="Two Inequalities" try="Paint the bars, then press “Make them equal”. Then try p below 1." demo={<InequalitiesDemo />} minHeight={820}>
+      <DemoSection title="Two Inequalities" try="Paint the bars, then press “Make them equal”. Then try p below 1." demo={<InequalitiesDemo />} minHeight={940}>
         <TheoremProof kind="Theorem" name="Hölder’s inequality: Rogers 1888, Hölder 1889" accent="rose" statement={<>If 1/p + 1/q = 1 with p &gt; 1, then ∫ |f g| dμ ≤ ‖f‖<sub>p</sub> ‖g‖<sub>q</sub>.</>}>
           <p>If one of the norms is 0, so is the integral. Otherwise scale f and g so that both norms are 1. The logarithm bends downwards, so for positive a and b</p>
           <Formula>

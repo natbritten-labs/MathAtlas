@@ -27,7 +27,7 @@ export default function ModesOfConvergencePage() {
         </Prose>
       </DemoSection>
 
-      <DemoSection title="What Forces What" try="Ask whether one kind of convergence forces another, then change the conditions and ask again." demo={<WhatImpliesWhat />} minHeight={860}>
+      <DemoSection title="What Forces What" try="Ask whether one kind of convergence forces another, watch the sequence that settles it, and change the conditions." demo={<WhatImpliesWhat />} minHeight={1200}>
         <Prose>
           Where the map has a chain of arrows, one kind forces the other. Where it has none, one of the ten sequences is a counterexample, and the demo names it. A finite total length adds some arrows, and an integrable ceiling adds others. The second set includes the theorem of dominated convergence.
         </Prose>
