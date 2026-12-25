@@ -181,8 +181,8 @@ export function readBranch(t: Tree, end: number): Map<string, boolean> {
   return out;
 }
 
-/** The depth of the shortest truth tree without repeats, as a proof of this list of formulas being impossible; Infinity if they are possible. */
-export function refutationDepth(fs: readonly Formula[], memo = new Map<string, number>(), limit = 30): number {
+/** The depth of the shortest truth tree without repeats, as a proof of this list of formulas being impossible; Infinity if they are possible. Other rules may be put in place of the usual ones. */
+export function refutationDepth(fs: readonly Formula[], memo = new Map<string, number>(), limit = 30, rules: (f: Formula) => Expansion = expansion): number {
   const ks = [...new Set(fs.map(key))].sort();
   const id = ks.join('|');
   const known = memo.get(id);
@@ -194,12 +194,12 @@ export function refutationDepth(fs: readonly Formula[], memo = new Map<string, n
   let best = Infinity;
   if (limit > 0)
     fs.forEach((f, i) => {
-      const e = expansion(f);
+      const e = rules(f);
       const rest = fs.filter((_, j) => j !== i);
-      if (e.kind === 'straight') best = Math.min(best, 1 + refutationDepth([...rest, ...e.adds], memo, limit - 1));
+      if (e.kind === 'straight') best = Math.min(best, 1 + refutationDepth([...rest, ...e.adds], memo, limit - 1, rules));
       else if (e.kind === 'split') {
-        const a = refutationDepth([...rest, ...e.left], memo, limit - 1);
-        if (a + 1 < best) best = Math.min(best, 1 + Math.max(a, refutationDepth([...rest, ...e.right], memo, limit - 1)));
+        const a = refutationDepth([...rest, ...e.left], memo, limit - 1, rules);
+        if (a + 1 < best) best = Math.min(best, 1 + Math.max(a, refutationDepth([...rest, ...e.right], memo, limit - 1, rules)));
       }
     });
   memo.set(id, best);
