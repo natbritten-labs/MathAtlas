@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
-import { COULOMB_1785, balanceAngle, balanceTorque, misfit, strengthFor } from '@/lib/electromagnetism/coulomb';
+import { COULOMB_1785, balanceAngle, balanceTorque, misfit, strengthFor, worst } from '@/lib/electromagnetism/coulomb';
 import { DEG, DemoCallout, Grips, INK, Key, Legend, arrow, clamp, disc, drawAxes, drawCharge, drawCurve, fmt, label, line, makePlot, tick, useCanvas, useOverlay, useRedraw, useSimLoop } from '../shared/kit';
 
 /** Coulomb's torsion balance: twist the wire against the push, read the angle, find the law. */
@@ -133,7 +133,7 @@ export function CoulombBalanceDemo() {
         </div>
         <DemoCallout>
           {Math.abs(n - 2) < 0.08 ? (
-            <>With n close to 2 the dashed line passes within a few per cent of all three of Coulomb’s readings. Half the distance, four times the force.</>
+            <>With n = {fmt(n, 2)} the dashed line stays within {fmt(Math.ceil(worst(n) * 100), 0)}% of all three of Coulomb’s readings. With the balls closest, half a degree of error is worth 12% by itself. In an inverse square law, half the distance means four times the force.</>
           ) : n < 2 ? (
             <>With n = {fmt(n, 2)} the force would grow too gently as the balls close in. The line, pinned to his first reading, runs below the other two.</>
           ) : (

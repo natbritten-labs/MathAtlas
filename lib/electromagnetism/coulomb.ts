@@ -35,9 +35,15 @@ export function balanceAngle(knob: number, n: number, strength: number): number 
 /** Strength that makes the balance rest at 36° with the knob untouched, as Coulomb's did. */
 export const strengthFor = (n: number) => COULOMB_1785[0].twist / balanceTorque(COULOMB_1785[0].apart, n);
 
+function misses(n: number): number[] {
+  const s = strengthFor(n);
+  return COULOMB_1785.slice(1).map((d) => (s * balanceTorque(d.apart, n)) / d.twist - 1);
+}
+
 /** Root-mean-square relative error of the power law n against Coulomb's three readings, matched at the first. */
 export function misfit(n: number): number {
-  const s = strengthFor(n);
-  const e = COULOMB_1785.slice(1).map((d) => (s * balanceTorque(d.apart, n)) / d.twist - 1);
+  const e = misses(n);
   return Math.sqrt(e.reduce((a, b) => a + b * b, 0) / e.length);
 }
+/** The larger of the two misses. */
+export const worst = (n: number) => Math.max(...misses(n).map(Math.abs));

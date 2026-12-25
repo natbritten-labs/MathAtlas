@@ -2,8 +2,8 @@
 
 import React, { useMemo, useState } from 'react';
 import { DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
-import { falloff, field, type Charge } from '@/lib/electromagnetism/charges';
-import { DEG, DemoCallout, Grips, INK, Key, Legend, clamp, disc, drawAxes, drawCharge, drawCurve, fmt, label, line, makePlot, sci, superscript, useCanvas, useOverlay } from '../shared/kit';
+import { falloff, field, potential, type Charge } from '@/lib/electromagnetism/charges';
+import { DEG, DemoCallout, Grips, INK, Key, Legend, arrow, clamp, disc, drawAxes, drawCharge, drawCurve, fmt, label, line, makePlot, paintGrid, sci, signed, superscript, useCanvas, useOverlay, written } from '../shared/kit';
 
 /** How quickly the field of a cluster of charges fades with distance, and why it depends on what cancels. */
 
@@ -13,6 +13,9 @@ const ring = (n: number): Charge[] => Array.from({ length: n }, (_, i) => ({ x: 
 const PRESETS: Record<Exclude<Preset, 'own'>, Charge[]> = { one: [{ x: 0, y: 0, q: nC }], two: ring(2), four: ring(4), six: ring(6) };
 const NAMES = ['a single charge', 'a dipole', 'a quadrupole', 'an octupole'];
 const [R0, R1] = [0.03, 30];
+/** Where you stand in the first picture, as a part of its radius; and the radius of the lens over the cluster, m. */
+const YOU = 0.78;
+const LENS = 0.035;
 
 export function DipoleFieldDemo() {
   const [preset, setPreset] = useState<Preset>('two');
@@ -21,10 +24,13 @@ export function DipoleFieldDemo() {
   const [angle, setAngle] = useState(40);
   const [box, w, h] = useOverlay();
   const stacked = w < 640;
-  const pic = stacked ? { x: w / 2, y: h * 0.23, r: Math.min(w * 0.4, h * 0.2) } : { x: w * 0.23, y: h / 2, r: Math.min(w * 0.2, h * 0.42) };
-  // The first picture is 7 cm across; the walk goes on far outside it.
-  const s = pic.r / 0.035;
+  const land = { w: stacked ? w : w * 0.47, h: stacked ? h * 0.47 : h };
+  const pic = { x: land.w * 0.57, y: land.h * 0.45, r: Math.min(land.w * 0.41, land.h * 0.42) };
+  // The cluster is kept in sight under a lens while the picture itself zooms out with the walk.
+  const lens = { r: stacked ? 58 : 74, x: stacked ? 66 : 84, y: land.h - (stacked ? 66 : 84) };
+  const s = lens.r / LENS;
   const r = 10 ** logR;
+  const zoom = (pic.r * YOU) / r;
   const th = angle * DEG;
   const E = Math.hypot(...field(charges, r * Math.cos(th), r * Math.sin(th), 1e-9));
   const slope = falloff(charges, th, r);
@@ -41,17 +47,63 @@ export function DipoleFieldDemo() {
   const ref = useCanvas(
     (ctx, cw, ch) => {
       if (!w) return;
-      ctx.strokeStyle = INK.axis;
-      ctx.lineWidth = 1;
+      ctx.save();
       ctx.beginPath();
-      ctx.arc(pic.x, pic.y, pic.r, 0, 2 * Math.PI);
-      ctx.stroke();
-      ctx.setLineDash([5, 5]);
-      line(ctx, pic.x, pic.y, pic.x + pic.r * Math.cos(th), pic.y - pic.r * Math.sin(th), INK.measured, 1.5, [5, 5]);
-      ctx.setLineDash([]);
-      charges.forEach((c) => drawCharge(ctx, pic.x + c.x * s, pic.y - c.y * s, 11, c.q));
-      line(ctx, pic.x - s * 0.01, pic.y + pic.r + 12, pic.x + s * 0.01, pic.y + pic.r + 12, INK.dim, 2);
-      label(ctx, '2 cm', pic.x + s * 0.01 + 6, pic.y + pic.r + 12, INK.dim);
+      ctx.rect(0, 0, land.w, land.h);
+      ctx.clip();
+      // Rose and blue where the potential is positive and negative, against the largest at the same distance.
+      const far = Math.hypot(land.w, land.h);
+      const rings = Array.from({ length: 40 }, (_, i) => {
+        const d = ((i + 0.5) / 40) * (far / zoom);
+        return Math.max(1e-300, ...Array.from({ length: 48 }, (_, k) => Math.abs(potential(charges, d * Math.cos((k * Math.PI) / 24), d * Math.sin((k * Math.PI) / 24), 1e-9))));
+      });
+      const nx = Math.ceil(land.w / 5);
+      const ny = Math.ceil(land.h / 5);
+      paintGrid(ctx, nx, ny, { x: 0, y: 0, w: land.w, h: land.h }, (k, c) => {
+        const x = (((k % nx) + 0.5) / nx) * land.w - pic.x;
+        const y = pic.y - ((Math.floor(k / nx) + 0.5) / ny) * land.h;
+        const at = (Math.hypot(x, y) / far) * 40 - 0.5;
+        const i = clamp(Math.floor(at), 0, 38);
+        const f = clamp(at - i, 0, 1);
+        signed(potential(charges, x / zoom, y / zoom, 1e-9) / (rings[i] ** (1 - f) * rings[i + 1] ** f), c, 0.55);
+      });
+      const gap = stacked ? 27 : 34;
+      ctx.globalAlpha = 0.75;
+      for (let y = (pic.y % gap) + gap / 2 - gap; y < land.h + gap; y += gap)
+        for (let x = (pic.x % gap) + gap / 2 - gap; x < land.w + gap; x += gap) {
+          const [ex, ey] = field(charges, (x - pic.x) / zoom, (pic.y - y) / zoom, 1e-9);
+          const e = Math.hypot(ex, ey);
+          const l = gap * 0.3;
+          if (e > 0) arrow(ctx, x - (l * ex) / e, y + (l * ey) / e, x + (l * ex) / e, y - (l * ey) / e, INK.E, 1.3);
+        }
+      ctx.globalAlpha = 1;
+      const [yx, yy] = [pic.x + pic.r * YOU * Math.cos(th), pic.y - pic.r * YOU * Math.sin(th)];
+      line(ctx, pic.x, pic.y, yx, yy, INK.measured, 1.6, [5, 5]);
+      // The lens, joined to the spot that it enlarges.
+      const spot = Math.max(3, LENS * zoom);
+      const lean = Math.atan2(lens.y - pic.y, lens.x - pic.x);
+      for (const e of [-1, 1]) {
+        const [a, b] = [Math.cos(lean + (e * Math.PI) / 2), Math.sin(lean + (e * Math.PI) / 2)];
+        line(ctx, pic.x + spot * a, pic.y + spot * b, lens.x + lens.r * a, lens.y + lens.r * b, INK.axis, 1);
+      }
+      for (const [x, y, q, fill] of [[pic.x, pic.y, spot, false], [lens.x, lens.y, lens.r, true]] as const) {
+        ctx.beginPath();
+        ctx.arc(x, y, q, 0, 2 * Math.PI);
+        ctx.fillStyle = INK.background;
+        if (fill) ctx.fill();
+        ctx.strokeStyle = INK.exact;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+      }
+      charges.forEach((c) => drawCharge(ctx, lens.x + c.x * s, lens.y - c.y * s, 9, c.q));
+      disc(ctx, yx, yy, 8, INK.measured);
+      const span = (0.84 * land.w) / zoom;
+      const unit = 10 ** Math.floor(Math.log10(span / 3));
+      const bar = [5, 2, 1].map((k) => k * unit).find((v) => v <= span / 3) ?? unit;
+      const [bx, by] = [land.w - 14, land.h - 16];
+      line(ctx, bx - bar * zoom, by, bx, by, INK.force, 2.5);
+      label(ctx, bar < 1 ? `${Math.round(bar * 1000) / 10} cm` : `${bar} m`, bx - bar * zoom - 6, by, INK.force, 'right');
+      ctx.restore();
       ctx.save();
       ctx.translate(stacked ? 0 : cw * 0.46, stacked ? ch * 0.47 : 0);
       const p = chart(cw, ch);
@@ -72,17 +124,25 @@ export function DipoleFieldDemo() {
   const total = charges.reduce((a, c) => a + c.q, 0) / nC;
   const dip = Math.hypot(charges.reduce((a, c) => a + c.q * c.x, 0), charges.reduce((a, c) => a + c.q * c.y, 0)) / nC;
   const order = Math.round(-slope) - 2;
-  const steady = Math.abs(slope + Math.round(-slope)) < 0.12 && order >= 0 && order < 4;
+  const steady = Math.abs(slope + Math.round(-slope)) < 0.12 && order >= 0 && order < 4 && Math.abs(falloff(charges, th, 3 * r) - slope) < 0.15;
   return (
     <DemoFrame>
-      <div ref={box} className="relative h-[640px] w-full sm:h-[420px]" style={{ background: INK.background }}>
-        <canvas ref={ref} className="absolute inset-0 h-full w-full" role="img" aria-label={`At ${fmt(r, 2)} metres the field is ${sci(E)} volts per metre and falls as the distance to the power ${fmt(slope, 1)}`} />
+      <div ref={box} className="relative h-[720px] w-full overflow-hidden sm:h-[480px]" style={{ background: INK.background }}>
+        <canvas ref={ref} className="absolute inset-0 h-full w-full" role="img" aria-label={`At ${fmt(r, 2)} metres the field is ${written(E)} volts per metre and falls as the distance to the power ${fmt(slope, 1)}`} />
         <Grips
-          grips={charges.map((c, i) => ({ x: pic.x + c.x * s, y: pic.y - c.y * s, name: `Charge ${i + 1}, ${c.q > 0 ? 'positive' : 'negative'}`, ring: false }))}
-          step={3}
-          onMove={(i, x, y) => {
-            const nx = (x - pic.x) / s;
-            const ny = (pic.y - y) / s;
+          grips={[
+            { x: pic.x + pic.r * YOU * Math.cos(th), y: pic.y - pic.r * YOU * Math.sin(th), name: 'You, on a circle round the cluster', value: `${angle} degrees`, ring: false },
+            ...charges.map((c, i) => ({ x: lens.x + c.x * s, y: lens.y - c.y * s, name: `Charge ${i + 1}, ${c.q > 0 ? 'positive' : 'negative'}`, ring: false, size: 34 })),
+          ]}
+          step={4}
+          onMove={(g, x, y) => {
+            if (g === 0) {
+              if (Math.hypot(x - pic.x, y - pic.y) > 6) setAngle((Math.round(Math.atan2(pic.y - y, x - pic.x) / DEG) + 360) % 360);
+              return;
+            }
+            const i = g - 1;
+            const nx = (x - lens.x) / s;
+            const ny = (lens.y - y) / s;
             const k = Math.min(1, 0.03 / Math.max(1e-9, Math.hypot(nx, ny)));
             setPreset('own');
             setCharges(charges.map((c, j) => (j === i ? { ...c, x: nx * k, y: ny * k } : c)));
@@ -122,17 +182,20 @@ export function DipoleFieldDemo() {
             <>From here it is as good as {NAMES[0]}: twice as far, a quarter of the field.</>
           ) : (
             <>
-              From here it acts as {NAMES[order]}: twice as far, 1/{2 ** (order + 2)} of the field. {order === 1 ? 'The charges cancel, but not from exactly the same place.' : 'The charges cancel, and so does the first correction to the cancelling.'}
+              From here it acts as {NAMES[order]}: twice as far, 1/{2 ** (order + 2)} of the field. {order === 1 ? 'The charges cancel, but not from exactly the same place.' : order === 2 ? 'The charges cancel, and so does the first correction to the cancelling.' : 'The charges cancel, and so do the first two corrections to the cancelling.'}
+              {order > 0 && preset === 'two' ? ' From any distance the picture has the same two halves.' : order > 1 && preset !== 'own' ? ` From any distance the picture has the same ${preset} sectors.` : ''}
               {preset === 'four' || preset === 'six' ? ' Nudge one charge and walk out again: the balance is easily spoiled.' : ''}
             </>
           )}
         </DemoCallout>
         <Legend>
-          <Key colour={INK.E}>field along your path</Key>
+          <Key colour={INK.E}>direction of the field; its strength along your path</Key>
+          <Key colour={INK.pos}>potential above zero</Key>
+          <Key colour={INK.neg}>and below, each against the largest at that distance</Key>
           <Key colour={INK.exact} dashed>powers −2, −3, −4 and −5 through your position; the matching one is bright</Key>
           <Key colour={INK.measured} dot>you</Key>
         </Legend>
-        <DemoNote>Every charge is 1 nC. The circle is 7 cm across, and the walk leaves it behind. Both axes of the chart are logarithmic, so a power law is a straight line and its power is the slope.</DemoNote>
+        <DemoNote>Every charge is 1 nC. The first picture zooms out as you walk, and a lens keeps the cluster in sight, 7 cm across. Drag yourself round it, or drag a charge under the lens. Both axes of the chart are logarithmic, so a power law is a straight line and its power is the slope.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

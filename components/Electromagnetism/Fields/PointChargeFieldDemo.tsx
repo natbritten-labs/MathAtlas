@@ -190,7 +190,7 @@ export function PointChargeFieldDemo() {
   };
   const setQ = (q: number) => edit(placed.map((c, i) => (i === pick ? { ...c, q: q * nC } : c)));
   const joined = lines.filter((l) => l.from >= 0 && l.to >= 0).length;
-  const nearest = me ? Math.min(...placed.filter((_, i) => i !== pick).map((c) => Math.hypot(c.x - me.x, c.y - me.y))) : 0;
+  const nearest = me ? Math.min(...placed.filter((c, i) => i !== pick && c.q !== 0).map((c) => Math.hypot(c.x - me.x, c.y - me.y))) : 0;
 
   return (
     <DemoFrame>
@@ -248,16 +248,18 @@ export function PointChargeFieldDemo() {
           <DemoStat value={show.lines ? `${joined} of ${lines.length}` : 'hidden'} label="lines joining two charges" />
         </div>
         <DemoCallout>
-          {placed.length === 1 ? (
-            <>One charge alone. The lines are straight, and nothing on the table pushes it, because a charge feels only the others.</>
+          {placed.filter((c) => c.q !== 0).length === 1 && me.q !== 0 ? (
+            <>One charge alone. The lines are straight, and nothing pushes it, because a charge feels only the others.</>
           ) : me.q === 0 ? (
-            <>With no charge the selected ball neither makes a field nor feels one.</>
+            <>With no charge, the selected ball neither makes a field nor feels one.</>
+          ) : placed.every((c) => c.q === 0) ? (
+            <>No charge anywhere, so no field.</>
           ) : nearest < 0.012 ? (
-            <>They are {fmt(nearest * 100, 1)} cm apart. Halve that distance and the force between the two grows fourfold.</>
+            <>The nearest charge is {fmt(nearest * 100, 1)} cm away. Halve that distance and the force between the two grows fourfold.</>
           ) : Math.abs(total) < 0.01 ? (
             <>The charges add up to nothing, so as many lines end as begin. Far from the table their pushes and pulls nearly cancel.</>
           ) : placed.every((c) => c.q >= 0) || placed.every((c) => c.q <= 0) ? (
-            <>All one sign, so no line can go from one charge to another. Look for the calm spot between them where the field is zero.</>
+            <>All one sign, so no line can go from one charge to another. Look for a calm spot between them, where the field is zero.</>
           ) : (
             <>{fmt(Math.abs(total), 1)} nC is left over, so {total > 0 ? 'some lines find nowhere to end and run off to a distance' : 'some lines have to come in from far away'}. From a long way off this looks like a single {total > 0 ? 'positive' : 'negative'} charge.</>
           )}
@@ -269,7 +271,7 @@ export function PointChargeFieldDemo() {
           <Key colour="rgba(251, 145, 160, 0.7)">equipotentials, 100 V apart</Key>
         </Legend>
         <DemoNote>
-          The picture is a slice through space, 24 cm high, holding every charge, with the field as it is in three dimensions. Each charge gets {LINES_PER} lines per nanocoulomb, spread evenly in angle around it. In a flat slice the spacing of the lines is only a rough guide to strength, because in space
+          The picture is a slice through space, 24 cm high, holding every charge, with the field as it is in three dimensions. Each positive charge sends out {LINES_PER} lines per nanocoulomb, spread evenly in angle, and each negative one takes in about as many. In a flat slice the spacing of the lines is only a rough guide to strength, because in space
           they also spread out of the page. Dust moves faster where the field is strong, though not in proportion. Force arrows grow with the logarithm of the force. {kind === 'cpu' ? 'Drawn by the processor, with less dust, because this browser offers no suitable graphics card.' : ''}
         </DemoNote>
       </DemoControls>

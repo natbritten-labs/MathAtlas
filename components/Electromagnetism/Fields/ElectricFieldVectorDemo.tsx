@@ -4,7 +4,8 @@ import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
 import { strokeField, type Vec } from '@/lib/electromagnetism/charges';
-import { DemoCallout, Grips, INK, Key, Legend, arrow, clamp, cssPoint, disc, fmt, sci, useCanvas, useOverlay } from '../shared/kit';
+import { K_E } from '@/lib/electromagnetism/constants';
+import { DemoCallout, Grips, INK, Key, Legend, arrow, clamp, cssPoint, disc, fmt, sci, useCanvas, useOverlay, written } from '../shared/kit';
 
 /** Draw charge with a finger, and see the field as a sum of the pushes of all its pieces. */
 
@@ -137,6 +138,9 @@ export function ElectricFieldVectorDemo() {
   );
 
   const total = pieces.reduce((a, p) => a + p.q, 0);
+  // The field of a point with the same charge at the middle of the shape, for comparison.
+  const middle = pieces.reduce<Vec>((m, p) => [m[0] + (p.q * (p.a[0] + p.b[0])) / 2, m[1] + (p.q * (p.a[1] + p.b[1])) / 2], [0, 0]);
+  const like = Math.abs(total) > 1e-12 ? size / (K_E * Math.abs(total) / Math.max(1e-6, (probe[0] - middle[0] / total) ** 2 + (probe[1] - middle[1] / total) ** 2)) : 0;
   const full = strokes.reduce((n, k) => n + k.points.length, 0) >= MAX_SEGMENTS;
   const drag = useSinglePointerDrag<{ stroke: Stroke }>({
     onStart: (e) => {
@@ -167,7 +171,7 @@ export function ElectricFieldVectorDemo() {
       <div ref={box} className="relative h-[400px] w-full overflow-hidden sm:h-[500px]" style={{ background: INK.background }}>
         <canvas ref={ref} className="absolute inset-0 h-full w-full cursor-crosshair" style={{ touchAction: 'pinch-zoom' }} role="img" aria-label={`A drawn shape carrying ${fmt(total * 1e9, 1)} nanocoulombs and the field around it`} {...drag} />
         <Grips
-          grips={[{ x: X(probe[0]), y: Y(probe[1]), name: 'Probe; press Enter to draw charge from here to the next place', colour: INK.measured, value: `field ${sci(size)} volts per metre` }]}
+          grips={[{ x: X(probe[0]), y: Y(probe[1]), name: 'Probe; press Enter to draw charge from here to the next place', colour: INK.measured, value: `field ${written(size)} volts per metre` }]}
           onKey={(_, k) => {
             if (k !== 'Enter' || density === 0 || full) return false;
             const own = preset === 'own' ? strokes : [];
@@ -225,9 +229,9 @@ export function ElectricFieldVectorDemo() {
           ) : kept < 0.1 ? (
             <>Nearly everything cancels here: the pushes go almost all the way round and come back to where they started.</>
           ) : kept > 0.97 ? (
-            <>All the pushes point almost the same way, so hardly any is lost. From here the whole shape might as well be a point.</>
+            <>All the pushes point almost the same way, so hardly any is lost. {like && Math.abs(like - 1) < 0.05 ? 'From here the whole shape might as well be a point holding all the charge.' : 'The nearest pieces still count for more than the rest.'}</>
           ) : (
-            <>Each white arrow is the push of one piece of the shape. Laid head to tail they lead to the orange arrow, which is the field. {fmt(100 * (1 - kept), 0)}% has cancelled sideways along the way.</>
+            <>Each white arrow is the push of one piece of the shape. Laid head to tail they lead to the orange arrow, which is the field. {fmt(100 * (1 - kept), 0)}% of the pushing has cancelled along the way.</>
           )}
         </DemoCallout>
         <Legend>
