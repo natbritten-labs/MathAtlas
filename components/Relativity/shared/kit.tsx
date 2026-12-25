@@ -1,8 +1,10 @@
 'use client';
 
 import React, { useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode, type RefObject } from 'react';
-import { DemoCallout as SharedCallout } from '@/components/shared/DemoControls';
+import { DemoCallout as SharedCallout, LabeledSlider as SharedSlider } from '@/components/shared/DemoControls';
+import { useDemoField } from '@/components/shared/DemoShare';
 import { withMath } from '@/components/shared/MathText';
+import { numeric } from '@/lib/share/demo';
 import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
 import { prepareCanvas } from '@/components/Complexity/shared/canvas';
 import { clamp, disc, label, line, polyline, useSimLoop as useSharedSimLoop } from '@/components/WavesAndOptics/shared/kit';
@@ -156,7 +158,7 @@ export function Stage<S>({
 }
 
 /** A round handle at a point of a Stage. Drag it, or move it with the arrow keys. */
-export function Grip({ x, y, colour, name, value, onMove, onNudge, size = 16 }: { x: number; y: number; colour: string; name: string; /** Read out by screen readers. */ value: string; onMove: (x: number, y: number) => void; onNudge: (dx: number, dy: number) => void; size?: number }) {
+export function Grip({ x, y, colour, name, value, onMove, onNudge, size = 16, clear = false }: { x: number; y: number; colour: string; name: string; /** Read out by screen readers. */ value: string; onMove: (x: number, y: number) => void; onNudge: (dx: number, dy: number) => void; size?: number; /** See-through and without a rim, over something drawn on the canvas. */ clear?: boolean }) {
   const drag = useSinglePointerDrag<{ dx: number; dy: number }, HTMLDivElement>({
     onStart: (e) => ({ dx: x - e.clientX, dy: y - e.clientY }),
     onMove: (e, s) => onMove(e.clientX + s.dx, e.clientY + s.dy),
@@ -180,8 +182,37 @@ export function Grip({ x, y, colour, name, value, onMove, onNudge, size = 16 }: 
       }}
       {...drag}
     >
-      <span aria-hidden className="block rounded-full border-2 shadow" style={{ width: size, height: size, borderColor: colour, background: 'rgba(10, 10, 26, 0.7)' }} />
+      <span aria-hidden className="block rounded-full border-2 shadow" style={{ width: size, height: size, borderColor: clear ? 'transparent' : colour, background: clear ? 'transparent' : 'rgba(10, 10, 26, 0.7)' }} />
     </div>
+  );
+}
+
+/**
+ * The shared slider, held to its own steps. A running animation or a handle can leave a value between two
+ * steps, and a link to such a setting would be refused when it is opened.
+ */
+export function LabeledSlider(props: ComponentProps<typeof SharedSlider>) {
+  return <SharedSlider {...props} value={onStep(props.value, props.min, props.max, props.step)} />;
+}
+export function onStep(value: number, min: number, max: number, step = 1): number {
+  const k = Math.min(Math.floor((max - min) / step + 1e-9), Math.max(0, Math.round((value - min) / step)));
+  return Number((min + k * step).toFixed(10));
+}
+/** Puts something dragged on a picture into the demo's share link. Goes after the controls, so that it is restored last. */
+export function Keep({ name, value, min, max, onRestore }: { name: string; value: number; min: number; max: number; onRestore: (value: number) => void }) {
+  useDemoField(numeric(`drag:${name}`, Number(value.toPrecision(6)), min, max, onRestore));
+  return null;
+}
+
+/** The same for a point that has to stay within a ring round the middle. */
+export function KeepPoint({ name, x, y, min = 0, max, onRestore }: { name: string; x: number; y: number; min?: number; max: number; onRestore: (x: number, y: number) => void }) {
+  const far = Math.hypot(x, y);
+  const angle = Math.atan2(y, x);
+  return (
+    <>
+      <Keep name={`${name} distance`} value={far} min={min} max={max} onRestore={(r) => onRestore(r * Math.cos(angle), r * Math.sin(angle))} />
+      <Keep name={`${name} direction`} value={angle} min={-3.15} max={3.15} onRestore={(a) => onRestore(far * Math.cos(a), far * Math.sin(a))} />
+    </>
   );
 }
 

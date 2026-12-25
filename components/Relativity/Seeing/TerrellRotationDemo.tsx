@@ -1,10 +1,10 @@
 'use client';
 
 import { useMemo, useRef, useState } from 'react';
-import { DemoControls, DemoFrame, DemoStat, LabeledSlider, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, DemoStat, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
 import { gamma } from '@/lib/relativity/minkowski';
 import { apparentTurn, seenOnBody, type Vec3 } from '@/lib/relativity/seeing';
-import { arrow, BOLD, Callout, disc, fmt, INK, Key, label, Legend, line, Pair, Panel, PlayButtons, polyline, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
+import { arrow, BOLD, Callout, disc, fmt, INK, Key, label, LabeledSlider, Legend, line, Pair, Panel, PlayButtons, polyline, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
 
 type Shape = 'cube' | 'ball' | 'train';
 interface Tile {

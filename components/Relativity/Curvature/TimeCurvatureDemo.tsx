@@ -1,10 +1,10 @@
 'use client';
 
 import { useMemo, useRef, useState } from 'react';
-import { DemoControls, DemoFrame, DemoStat, LabeledSlider, ToggleButton } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, DemoStat, ToggleButton } from '@/components/shared/DemoControls';
 import { withMath } from '@/components/shared/MathText';
 import { weakAcceleration } from '@/lib/relativity/gravity';
-import { arrow, Callout, clamp, disc, drawClock, fmt, Grip, INK, Key, label, Legend, line, makePlot, PlayButtons, polyline, sci, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
+import { arrow, Callout, clamp, disc, drawClock, fmt, Grip, INK, Keep, Key, label, LabeledSlider, Legend, line, makePlot, PlayButtons, polyline, sci, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
 
 const START = { x: -6, y: 1.9 };
 const REACH = 13;
@@ -167,6 +167,7 @@ export function TimeCurvatureDemo() {
         </Callout>
         <p className="text-xs leading-relaxed text-muted-foreground">The star’s mass is adjusted to the speed, so that the bend stays large enough to see, and the effect on the clocks and rulers is exaggerated. The shares are the true ones for weak gravity.</p>
       </DemoControls>
+      <Keep name="aim" value={aim} min={-0.5} max={0.4} onRestore={setAim} />
     </DemoFrame>
   );
 }

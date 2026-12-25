@@ -1,9 +1,9 @@
 'use client';
 
 import { useMemo, useRef, useState } from 'react';
-import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
+import { ActionButton, DemoControls, DemoFrame, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { add, circleSteer, cross, dot, drive, normal, ROUND, startCar, unit, wheels, type Car, type Round, type V3 } from '@/lib/relativity/drive';
-import { arrow, Callout, clamp, fmt, INK, Key, Legend, PlayButtons, Stage, useRunning, useSimLoop } from '../shared/kit';
+import { arrow, Callout, clamp, fmt, INK, Keep, Key, LabeledSlider, Legend, PlayButtons, Stage, useRunning, useSimLoop } from '../shared/kit';
 
 const HALF = 0.05;
 const DS = 0.02;
@@ -192,6 +192,7 @@ export function GeodesicEquationStepper() {
           )}
         </Callout>
       </DemoControls>
+      <Keep name="turned" value={yaw} min={-100} max={100} onRestore={setYaw} />
     </DemoFrame>
   );
 }

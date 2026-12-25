@@ -1,9 +1,9 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { cruise, flightAt, halfAndHalf, ONE_G } from '@/lib/relativity/trips';
-import { arrow, BOLD, Callout, disc, drawAxes, drawCurve, fmt, INK, Key, label, Legend, line, makePlot, PlayButtons, sci, SMALL, Stage, useSimLoop } from '../shared/kit';
+import { arrow, BOLD, Callout, disc, drawAxes, drawCurve, fmt, INK, Key, label, LabeledSlider, Legend, line, makePlot, PlayButtons, sci, SMALL, Stage, useSimLoop } from '../shared/kit';
 
 const PLACES = {
   proxima: { name: 'Proxima Centauri', d: 4.25, say: '4.25 light-years' },

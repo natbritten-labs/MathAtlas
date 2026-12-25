@@ -1,10 +1,10 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { DemoControls, DemoFrame, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { reaches, rindler } from '@/lib/relativity/acceleration';
 import type { Event2 } from '@/lib/relativity/minkowski';
-import { arrow, BOLD, Callout, clamp, disc, drawEvent, drawPlane, drawWorldline, fmt, Grip, INK, Key, label, Legend, line, makePlane, Pair, Panel, PlayButtons, polyline, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
+import { arrow, BOLD, Callout, clamp, disc, drawEvent, drawPlane, drawWorldline, fmt, Grip, INK, Key, label, LabeledSlider, Legend, line, makePlane, Pair, Panel, PlayButtons, polyline, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
 
 const FROM = -0.4;
 const TO = 3.2;

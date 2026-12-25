@@ -1,10 +1,10 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
+import { ActionButton, DemoControls, DemoFrame, DemoStat } from '@/components/shared/DemoControls';
 import { evenOrbit, GPS_RADIUS, orbitClock, perDay, rangeError } from '@/lib/relativity/experiments';
 import { R_EARTH } from '@/lib/relativity/constants';
-import { Callout, clamp, disc, drawClock, fmt, Grip, INK, Key, label, Legend, line, makePlot, Pair, Panel, PlayButtons, polyline, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
+import { Callout, clamp, disc, drawClock, fmt, Grip, INK, Keep, Key, label, LabeledSlider, Legend, line, makePlot, Pair, Panel, PlayButtons, polyline, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
 
 const FAR = 4.55e7;
 const NEAR = 6.7e6;
@@ -141,6 +141,7 @@ export function GpsDemo() {
           )}
         </Callout>
       </DemoControls>
+      <Keep name="orbit" value={r / 1e6} min={NEAR / 1e6} max={FAR / 1e6} onRestore={(v) => setR(v * 1e6)} />
     </DemoFrame>
   );
 }

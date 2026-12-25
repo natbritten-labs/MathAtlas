@@ -1,10 +1,10 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
+import { ActionButton, DemoControls, DemoFrame, DemoStat } from '@/components/shared/DemoControls';
 import { withMath } from '@/components/shared/MathText';
 import { pointMagnification, readMap, shootRays, startRayMap, type RayMap } from '@/lib/relativity/lensing';
-import { Callout, clamp, disc, fmt, Grip, INK, Key, label, Legend, line, makePlot, PlayButtons, polyline, sci, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
+import { Callout, clamp, disc, fmt, Grip, INK, Keep, Key, label, LabeledSlider, Legend, line, makePlot, PlayButtons, polyline, sci, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
 
 const HALF = 1.6;
 const SIZE = 300;
@@ -176,6 +176,8 @@ export function MicrolensingDemo() {
           )}
         </Callout>
       </DemoControls>
+      <Keep name="across" value={ends[0]} min={-1.3} max={1.3} onRestore={(x) => setEnds(([, y]) => [x, y])} />
+      <Keep name="up" value={ends[1]} min={-1.3} max={1.3} onRestore={(y) => setEnds(([x]) => [x, y])} />
     </DemoFrame>
   );
 }

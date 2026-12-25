@@ -1,9 +1,9 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { DemoControls, DemoFrame, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { sagnac, sagnacSeconds } from '@/lib/relativity/acceleration';
-import { Callout, disc, drawClock, fmt, INK, Key, label, Legend, line, Pair, Panel, PlayButtons, polyline, sci, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
+import { Callout, disc, drawClock, fmt, INK, Key, label, LabeledSlider, Legend, line, Pair, Panel, PlayButtons, polyline, sci, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
 
 const TAU = 2 * Math.PI;
 const N = 12;

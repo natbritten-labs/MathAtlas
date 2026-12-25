@@ -1,9 +1,9 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
+import { ActionButton, DemoControls, DemoFrame, DemoStat } from '@/components/shared/DemoControls';
 import { ringMove } from '@/lib/relativity/waves';
-import { Callout, clamp, disc, fmt, Grip, INK, Key, label, Legend, line, Pair, Panel, PlayButtons, polyline, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
+import { Callout, clamp, disc, fmt, Grip, INK, Keep, Key, label, LabeledSlider, Legend, line, Pair, Panel, PlayButtons, polyline, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
 
 const TAU = 2 * Math.PI;
 /** A ring of floating masses, seen face on, as a wave comes straight at you. */
@@ -124,6 +124,7 @@ export function PolarizationModes() {
           )}
         </Callout>
       </DemoControls>
+      <Keep name="arm" value={arm} min={-7} max={7} onRestore={setArm} />
     </DemoFrame>
   );
 }

@@ -1,9 +1,9 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
+import { ActionButton, DemoControls, DemoFrame, DemoStat } from '@/components/shared/DemoControls';
 import { relation, timeFor, type Event3 } from '@/lib/relativity/diagrams';
-import { arrow, BOLD, Callout, clamp, disc, fmt, Grip, INK, Key, label, Legend, line, Panel, polyline, SMALL, Stage } from '../shared/kit';
+import { arrow, BOLD, Callout, clamp, disc, fmt, Grip, INK, KeepPoint, Key, label, LabeledSlider, Legend, line, Panel, polyline, SMALL, Stage } from '../shared/kit';
 
 const FUTURE = INK.exact;
 const PAST = INK.mass;
@@ -170,6 +170,7 @@ export function LightConeExplorer() {
           )}
         </Callout>
       </DemoControls>
+      <KeepPoint name="velocity" x={v.x} y={v.y} max={0.93} onRestore={(x, y) => setV({ x, y })} />
     </DemoFrame>
   );
 }

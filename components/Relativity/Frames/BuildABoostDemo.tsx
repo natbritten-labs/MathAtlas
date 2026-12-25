@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoStat, ToggleButton } from '@/components/shared/DemoControls';
 import { gamma, judgeFrame, type Event2 } from '@/lib/relativity/minkowski';
-import { arrow, BOLD, Callout, clamp, drawCone, drawPlane, drawWorldline, fmt, Grip, INK, Key, label, Legend, line, makePlane, Stage } from '../shared/kit';
+import { arrow, BOLD, Callout, clamp, drawCone, drawPlane, drawWorldline, fmt, Grip, INK, Keep, Key, label, Legend, line, makePlane, Stage } from '../shared/kit';
 
 const OK = 0.035;
 /** The reader builds the change of frame, by dragging the moving frame's one-second tick and one-light-second mark. */
@@ -130,6 +130,10 @@ export function BuildABoostDemo() {
           )}
         </Callout>
       </DemoControls>
+      <Keep name="tick x" value={tick.x} min={-9} max={9} onRestore={(x) => moveTick({ ...tick, x })} />
+      <Keep name="tick t" value={tick.t} min={-9} max={9} onRestore={(t) => moveTick({ ...tick, t })} />
+      <Keep name="ruler x" value={mark.x} min={-9} max={9} onRestore={(x) => moveMark({ ...mark, x })} />
+      <Keep name="ruler t" value={mark.t} min={-9} max={9} onRestore={(t) => moveMark({ ...mark, t })} />
     </DemoFrame>
   );
 }

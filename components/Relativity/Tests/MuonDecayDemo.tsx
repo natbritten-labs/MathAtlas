@@ -1,12 +1,12 @@
 'use client';
 
 import { useMemo, useRef, useState } from 'react';
-import { DemoControls, DemoFrame, DemoStat, LabeledSlider, ToggleButton } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, DemoStat, ToggleButton } from '@/components/shared/DemoControls';
 import { withMath } from '@/components/shared/MathText';
 import { FRISCH_SMITH, MUON_LIFE, muonSurvival } from '@/lib/relativity/experiments';
 import { C } from '@/lib/relativity/constants';
 import { gamma } from '@/lib/relativity/minkowski';
-import { Callout, disc, fmt, INK, Key, label, Legend, line, Pair, Panel, percent, PlayButtons, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
+import { Callout, disc, fmt, INK, Key, label, LabeledSlider, Legend, line, Pair, Panel, percent, PlayButtons, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
 
 const N = 240;
 /** Fixed lives and places, so that the same muons fall whatever the settings. Lives in units of the mean life. */

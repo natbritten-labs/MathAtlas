@@ -1,10 +1,10 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
+import { ActionButton, DemoControls, DemoFrame, DemoStat } from '@/components/shared/DemoControls';
 import { ECLIPSE_STARS, PUBLISHED_1919 } from '@/lib/relativity/data/eclipse1919';
 import { bestLimb, displaced, plateMiss, sunCentre, SUN_RADIUS } from '@/lib/relativity/eclipse';
-import { arrow, Callout, clamp, disc, fmt, INK, Key, label, Legend, line, makePlot, Pair, Panel, polyline, SMALL, Stage } from '../shared/kit';
+import { arrow, Callout, clamp, disc, fmt, INK, Key, label, LabeledSlider, Legend, line, makePlot, Pair, Panel, polyline, SMALL, Stage } from '../shared/kit';
 
 const ALL = ECLIPSE_STARS.filter((s) => s.seen).map((s) => s.no);
 const SUN = sunCentre();

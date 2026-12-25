@@ -1,10 +1,10 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
+import { ActionButton, DemoControls, DemoFrame, DemoStat } from '@/components/shared/DemoControls';
 import { addVelocities } from '@/lib/relativity/minkowski';
 import { launchChain } from '@/lib/relativity/trips';
-import { arrow, Callout, clamp, disc, fmt, INK, Key, label, Legend, line, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
+import { arrow, Callout, clamp, disc, fmt, INK, Key, label, LabeledSlider, Legend, line, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
 
 const MAX = 9;
 /** Ships that launch ships that launch ships, and the ruler on which their speeds really do add. */

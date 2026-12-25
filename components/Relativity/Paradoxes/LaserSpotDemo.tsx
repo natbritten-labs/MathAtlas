@@ -1,9 +1,9 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { DemoControls, DemoFrame, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, DemoStat } from '@/components/shared/DemoControls';
 import { spotsOnWall, type Beam } from '@/lib/relativity/paradoxes';
-import { BOLD, Callout, clamp, disc, fmt, Grip, INK, Key, label, Legend, line, PlayButtons, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
+import { BOLD, Callout, clamp, disc, fmt, Grip, INK, Keep, Key, label, LabeledSlider, Legend, line, PlayButtons, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
 
 /** The Moon's mean distance, in light-seconds. */
 const D = 384400 / 299792.458;
@@ -123,6 +123,7 @@ export function LaserSpotDemo() {
           )}
         </Callout>
       </DemoControls>
+      <Keep name="lamp" value={byHand ?? 9} min={-EDGE} max={9} onRestore={(a) => setByHand(a > EDGE ? null : a)} />
     </DemoFrame>
   );
 }

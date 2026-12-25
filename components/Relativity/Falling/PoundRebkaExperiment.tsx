@@ -1,11 +1,11 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { DRIVE, passes, shiftFromCounts, SHIFT_PER_DEGREE, TOWER, towerShift } from '@/lib/relativity/cabin';
 import { absorption, IRON_HALF_WIDTH } from '@/lib/relativity/experiments';
 import { C } from '@/lib/relativity/constants';
-import { arrow, BOLD, Callout, disc, drawAxes, drawCurve, fmt, INK, Key, label, Legend, line, makePlot, Pair, Panel, PlayButtons, polyline, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
+import { arrow, BOLD, Callout, disc, drawAxes, drawCurve, fmt, INK, Key, label, LabeledSlider, Legend, line, makePlot, Pair, Panel, PlayButtons, polyline, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
 
 /** Gamma rays counted in each hour, spread over both speeds of the source. */
 const PER_HOUR = 1.6e7;

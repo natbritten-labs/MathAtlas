@@ -1,10 +1,10 @@
 'use client';
 
 import { useMemo, useRef, useState } from 'react';
-import { DemoControls, DemoFrame, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { gaussian, makeMetric } from '@/lib/relativity/geometry';
 import { angleBetween, carry, enclosed, refine, type Point } from '@/lib/relativity/holonomy';
-import { arrow, Callout, clamp, disc, fmt, Grip, INK, Key, Legend, line, Pair, Panel, PlayButtons, polyline, Stage, useRunning, useSimLoop } from '../shared/kit';
+import { arrow, Callout, clamp, disc, fmt, Grip, INK, Keep, Key, LabeledSlider, Legend, line, Pair, Panel, PlayButtons, polyline, Stage, useRunning, useSimLoop } from '../shared/kit';
 
 const surface = (name: string, z: (x: number, y: number) => number, g: [string, string, string], about: string) => ({
   name,
@@ -194,6 +194,8 @@ export function ParallelTransportCurved() {
           )}
         </Callout>
       </DemoControls>
+      <Keep name="across" value={centre[0]} min={-1.6} max={1.6} onRestore={(x) => setCentre(([, y]) => [x, y])} />
+      <Keep name="up" value={centre[1]} min={-1.6} max={1.6} onRestore={(y) => setCentre(([x]) => [x, y])} />
     </DemoFrame>
   );
 }

@@ -1,10 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { DemoControls, DemoFrame, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { extend, foreverAccelerating, squeeze, unsqueeze } from '@/lib/relativity/diagrams';
 import { lightMeets, makeTimelike, type Event2 } from '@/lib/relativity/minkowski';
-import { Callout, clamp, disc, drawEvent, fmt, Grip, INK, Key, label, Legend, line, makePlane, Pair, Panel, polyline, SMALL, Stage } from '../shared/kit';
+import { Callout, clamp, disc, drawEvent, fmt, Grip, INK, Keep, Key, label, LabeledSlider, Legend, line, makePlane, Pair, Panel, polyline, SMALL, Stage } from '../shared/kit';
 
 const H = Math.PI / 2;
 type Life = 'rest' | 'coast' | 'rocket' | 'drawn';
@@ -79,7 +79,7 @@ export function PenroseDiagramFlat() {
               const p = window_(w, h);
               const x = p.px(P.x);
               const y = p.py(P.t);
-              return x > 0 && x < w && y > 0 && y < h ? <Grip x={x} y={y} colour={INK.event} name="Event P" value={`${fmt(P.x, 1)}, ${fmt(P.t, 1)}`} onMove={(X, Y) => place(p.at(X, Y))} onNudge={(a, b) => place({ x: P.x + 0.1 * a, t: P.t + 0.1 * b })} /> : null;
+              return x > 0 && x < w && y > 0 && y < h ? <Grip x={x} y={y} colour={INK.event} name="Event P" value={`${fmt(P.x, 1)}, ${fmt(P.t, 1)}`} onMove={(X, Y) => place(p.at(clamp(X, 4, w - 4), clamp(Y, 4, h - 4)))} onNudge={(a, b) => place(p.at(clamp(x + 0.1 * a * p.unit, 4, w - 4), clamp(y - 0.1 * b * p.unit, 4, h - 4)))} /> : null;
             }}
           />
         </Panel>
@@ -174,6 +174,8 @@ export function PenroseDiagramFlat() {
           )}
         </Callout>
       </DemoControls>
+      <Keep name="P x" value={P.x} min={-60} max={60} onRestore={(x) => setP((o) => ({ ...o, x }))} />
+      <Keep name="P t" value={P.t} min={-60} max={60} onRestore={(t) => setP((o) => ({ ...o, t }))} />
     </DemoFrame>
   );
 }

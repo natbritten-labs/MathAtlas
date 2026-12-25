@@ -1,9 +1,9 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
+import { ActionButton, DemoControls, DemoFrame, DemoStat } from '@/components/shared/DemoControls';
 import { edgeSpeed, effectivePotential, orbitEnergy, orbitStep, perihelionAdvance, turningPoints, type OrbitState } from '@/lib/relativity/gravity';
-import { arrow, Callout, clamp, disc, fmt, Grip, INK, Key, label, Legend, line, makePlot, Pair, Panel, PlayButtons, polyline, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
+import { arrow, Callout, clamp, disc, fmt, Grip, INK, Keep, Key, label, LabeledSlider, Legend, line, makePlot, Pair, Panel, PlayButtons, polyline, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
 
 const R0 = 16;
 const VIEW = 21;
@@ -173,6 +173,7 @@ export function SchwarzschildOrbitSim() {
           )}
         </Callout>
       </DemoControls>
+      <Keep name="outwards" value={v[0]} min={-0.4} max={0.4} onRestore={(x) => throwIt(x, v[1])} />
     </DemoFrame>
   );
 }

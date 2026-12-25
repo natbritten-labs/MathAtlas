@@ -1,12 +1,12 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
+import { ActionButton, DemoControls, DemoFrame, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { withMath } from '@/components/shared/MathText';
 import { makeMetric, type Metric } from '@/lib/relativity/geometry';
 import { demanded } from '@/lib/relativity/matter';
 import { SPACETIMES, type SpacetimePreset } from '@/lib/relativity/presets';
-import { Callout, clamp, disc, fmt, INK, Key, label, Legend, line, makePlot, polyline, sci, SMALL, Stage } from '../shared/kit';
+import { Callout, clamp, disc, fmt, INK, Key, label, LabeledSlider, Legend, line, makePlot, polyline, sci, SMALL, Stage } from '../shared/kit';
 
 const GREEK: Record<string, string> = { theta: 'θ', phi: 'φ', l: 'ℓ' };
 const name = (c: string) => GREEK[c] ?? c;

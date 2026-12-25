@@ -1,9 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { EVENING, etherShift, foldedMean, halfTurnAmplitude, NOON, ORBITAL_BETA } from '@/lib/relativity/michelson';
-import { arrow, BOLD, Callout, clamp, disc, drawAxes, drawCurve, fmt, Grip, INK, Key, label, Legend, line, makePlot, Pair, Panel, SMALL, Stage } from '../shared/kit';
+import { arrow, BOLD, Callout, clamp, disc, drawAxes, drawCurve, fmt, Grip, INK, Keep, Key, label, LabeledSlider, Legend, line, makePlot, Pair, Panel, SMALL, Stage } from '../shared/kit';
 
 const DATA = { noon: foldedMean(NOON), evening: foldedMean(EVENING) };
 const KMS = 299792.458;
@@ -141,6 +141,7 @@ export function MichelsonDemo() {
           Readings: Michelson and Morley, Philosophical Magazine 24, 449 (1887), mean of three runs, with the steady drift removed and the two half turns averaged, as in the paper. The light travelled about 11 metres along each arm.
         </DemoNote>
       </DemoControls>
+      <Keep name="heading" value={heading} min={-7} max={7} onRestore={setHeading} />
     </DemoFrame>
   );
 }

@@ -1,10 +1,10 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
+import { ActionButton, DemoControls, DemoFrame, DemoStat, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
 import { criticalCurves, deflection, images, type Lens, type LensKind } from '@/lib/relativity/lensing';
 import { createPainter, type Painter } from '../shared/gl';
-import { Callout, clamp, disc, fmt, Grip, INK, Key, Legend, line, Stage } from '../shared/kit';
+import { Callout, clamp, disc, fmt, Grip, INK, Keep, Key, LabeledSlider, Legend, line, Stage } from '../shared/kit';
 import { LENS_SHADER } from './lensShader';
 
 type Kind = LensKind | 'none';
@@ -236,6 +236,8 @@ export function LensLabDemo() {
           The lens is treated as thin, and its own light is left out.
         </p>
       </DemoControls>
+      <Keep name="across" value={at[0]} min={-3.4} max={3.4} onRestore={(x) => setAt(([, y]) => [x, y])} />
+      <Keep name="up" value={at[1]} min={-1.9} max={1.9} onRestore={(y) => setAt(([x]) => [x, y])} />
     </DemoFrame>
   );
 }

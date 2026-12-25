@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { DemoControls, DemoFrame, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { quadrupole, waveTowards, type Body, type Shake } from '@/lib/relativity/waves';
-import { Callout, clamp, disc, fmt, Grip, INK, Key, label, Legend, line, PlayButtons, polyline, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
+import { Callout, clamp, disc, fmt, Grip, INK, Keep, KeepPoint, Key, label, LabeledSlider, Legend, line, PlayButtons, polyline, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
 
 type Mode = 'orbit' | 'hand' | 'pulse';
 const DT = 0.02;
@@ -189,6 +189,8 @@ export function GravWaveVisualizer() {
           )}
         </Callout>
       </DemoControls>
+      <KeepPoint name="mass" x={aim[0]} y={aim[1]} min={0.24} max={1.71} onRestore={(x, y) => setAim([x, y])} />
+      <Keep name="detector" value={phi} min={-7} max={7} onRestore={setPhi} />
     </DemoFrame>
   );
 }

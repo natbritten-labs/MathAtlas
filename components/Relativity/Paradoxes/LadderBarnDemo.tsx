@@ -1,10 +1,10 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { DemoControls, DemoFrame, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { boost, gamma, measuredIn, type Event2 } from '@/lib/relativity/minkowski';
 import { crushed, partAt, rearEnters, type Ladder } from '@/lib/relativity/paradoxes';
-import { BOLD, Callout, clamp, drawEvent, drawPlane, drawWorldline, fmt, INK, Key, label, Legend, line, makePlane, Pair, Panel, PlayButtons, polyline, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
+import { BOLD, Callout, clamp, drawEvent, drawPlane, drawWorldline, fmt, INK, Key, label, LabeledSlider, Legend, line, makePlane, Pair, Panel, PlayButtons, polyline, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
 
 const PARTS = 16;
 const FROM = -3.4;

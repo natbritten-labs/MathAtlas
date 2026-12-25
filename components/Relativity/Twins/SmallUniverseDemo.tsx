@@ -1,10 +1,10 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { DemoControls, DemoFrame, DemoStat, LabeledSlider, ToggleButton } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, DemoStat, ToggleButton } from '@/components/shared/DemoControls';
 import { flashesRound, roundTheWorld } from '@/lib/relativity/trips';
 import { gamma } from '@/lib/relativity/minkowski';
-import { Callout, clamp, disc, fmt, INK, Key, label, Legend, line, PlayButtons, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
+import { Callout, clamp, disc, fmt, INK, Key, label, LabeledSlider, Legend, line, PlayButtons, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
 
 const L = 4;
 const T = 8;

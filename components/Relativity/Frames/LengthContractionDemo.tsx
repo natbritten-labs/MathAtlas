@@ -1,9 +1,9 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
+import { ActionButton, DemoControls, DemoFrame, DemoStat } from '@/components/shared/DemoControls';
 import { boost, gamma, measuredIn, type Event2 } from '@/lib/relativity/minkowski';
-import { BOLD, Callout, clamp, disc, drawEvent, drawPlane, drawWorldline, fmt, Grip, INK, Key, label, Legend, line, makePlane, PlayButtons, Stage, useRunning, useSimLoop } from '../shared/kit';
+import { BOLD, Callout, clamp, disc, drawEvent, drawPlane, drawWorldline, fmt, Grip, INK, Keep, Key, label, LabeledSlider, Legend, line, makePlane, PlayButtons, Stage, useRunning, useSimLoop } from '../shared/kit';
 
 const L = 2;
 const LIMIT = 1.6;
@@ -137,6 +137,8 @@ export function LengthContractionDemo() {
           )}
         </Callout>
       </DemoControls>
+      <Keep name="rear" value={rear} min={-LIMIT} max={LIMIT} onRestore={setRear} />
+      <Keep name="front" value={front} min={-LIMIT} max={LIMIT} onRestore={setFront} />
     </DemoFrame>
   );
 }

@@ -1,9 +1,9 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
+import { ActionButton, DemoControls, DemoFrame, DemoStat } from '@/components/shared/DemoControls';
 import { boost, gamma, measuredIn, type Event2 } from '@/lib/relativity/minkowski';
-import { Callout, clamp, disc, drawEvent, drawPlane, drawWorldline, fmt, Grip, INK, Key, label, Legend, line, makePlane, Pair, Panel, PlayButtons, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
+import { Callout, clamp, disc, drawEvent, drawPlane, drawWorldline, fmt, Grip, INK, Keep, Key, label, LabeledSlider, Legend, line, makePlane, Pair, Panel, PlayButtons, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
 
 const REST = 2.4;
 const START = -1.7;
@@ -184,6 +184,8 @@ export function SimultaneityBreakdown() {
           )}
         </Callout>
       </DemoControls>
+      <Keep name="rear" value={rear} min={-LIMIT} max={LIMIT} onRestore={setRear} />
+      <Keep name="front" value={front} min={-LIMIT} max={LIMIT} onRestore={setFront} />
     </DemoFrame>
   );
 }

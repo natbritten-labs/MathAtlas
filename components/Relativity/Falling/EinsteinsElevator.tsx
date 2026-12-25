@@ -1,9 +1,9 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
+import { ActionButton, DemoControls, DemoFrame, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { flyBall, type Ball } from '@/lib/relativity/cabin';
-import { arrow, Callout, clamp, disc, fmt, Grip, INK, Key, label, Legend, Pair, Panel, PlayButtons, polyline, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
+import { arrow, Callout, clamp, disc, fmt, Grip, INK, Keep, Key, label, LabeledSlider, Legend, Pair, Panel, PlayButtons, polyline, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
 
 const H = 1.2;
 const ring = Array.from({ length: 16 }, (_, i): Ball => ({ x: 0.2 * Math.cos((i * Math.PI) / 8), y: 0.55 + 0.2 * Math.sin((i * Math.PI) / 8), vx: 0, vy: 0 }));
@@ -111,6 +111,8 @@ export function EinsteinsElevator() {
           )}
         </Callout>
       </DemoControls>
+      <Keep name="vx" value={aim.vx} min={0} max={1.5} onRestore={(vx) => setAim((o) => ({ ...o, vx }))} />
+      <Keep name="vy" value={aim.vy} min={0} max={1.5} onRestore={(vy) => setAim((o) => ({ ...o, vy }))} />
     </DemoFrame>
   );
 }

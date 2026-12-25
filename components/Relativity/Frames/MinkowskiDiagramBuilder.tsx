@@ -1,9 +1,9 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { Fragment, useRef, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoStat, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
 import { boost, fromRapidity, gamma, interval2, rapidity, type Event2 } from '@/lib/relativity/minkowski';
-import { BOLD, Callout, clamp, drawCone, drawEvent, drawPlane, drawWorldline, fmt, Grip, INK, Key, label, Legend, line, makePlane, polyline, Stage, useSimLoop } from '../shared/kit';
+import { BOLD, Callout, clamp, drawCone, drawEvent, drawPlane, drawWorldline, fmt, Grip, INK, Keep, Key, label, Legend, line, makePlane, polyline, Stage, useSimLoop } from '../shared/kit';
 
 const NAMES = ['A', 'B', 'C', 'D', 'E', 'F'];
 const FIRST: Event2[] = [{ x: 0, t: 0 }, { x: 1.4, t: 0.5 }, { x: -0.6, t: 1.5 }];
@@ -96,7 +96,7 @@ export function MinkowskiDiagramBuilder() {
                   const x = p.px(q.x);
                   const y = p.py(q.t);
                   if (x < -10 || x > w + 10 || y < -10 || y > h + 10) return null;
-                  return <Grip key={i} x={x} y={y} colour={INK.event} name={`Event ${NAMES[i]}`} value={`${fmt(e.x, 2)} light-seconds, ${fmt(e.t, 2)} seconds at home`} onMove={(X, Y) => place(i, p.at(clamp(X, 6, w - 6), clamp(Y, 6, h - 6)))} onNudge={(dx, dy) => place(i, { x: q.x + 0.05 * dx, t: q.t + 0.05 * dy })} />;
+                  return <Grip key={i} x={x} y={y} colour={INK.event} name={`Event ${NAMES[i]}`} value={`${fmt(e.x, 2)} light-seconds, ${fmt(e.t, 2)} seconds at home`} onMove={(X, Y) => place(i, p.at(clamp(X, 6, w - 6), clamp(Y, 6, h - 6)))} onNudge={(dx, dy) => place(i, p.at(clamp(x + 0.05 * dx * p.unit, 6, w - 6), clamp(y - 0.05 * dy * p.unit, 6, h - 6)))} />;
                 })}
                 <Grip
                   x={p.px(other.x * k)}
@@ -157,6 +157,13 @@ export function MinkowskiDiagramBuilder() {
         </Callout>
         <p className="text-xs text-muted-foreground">γ at this speed is {fmt(gamma(beta), 3)}. The traveller passes through the centre of the picture.</p>
       </DemoControls>
+      <Keep name="speed" value={w1} min={-MAX_W} max={MAX_W} onRestore={setW} />
+      {FIRST.map((_, k) => (
+        <Fragment key={k}>
+          <Keep name={`event ${k} x`} value={events[k].x} min={-6} max={6} onRestore={(x) => setEvents((v) => v.map((e, i) => (i === k ? { ...e, x } : e)))} />
+          <Keep name={`event ${k} t`} value={events[k].t} min={-6} max={6} onRestore={(t) => setEvents((v) => v.map((e, i) => (i === k ? { ...e, t } : e)))} />
+        </Fragment>
+      ))}
     </DemoFrame>
   );
 }

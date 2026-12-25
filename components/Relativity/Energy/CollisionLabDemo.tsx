@@ -1,9 +1,9 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { DemoControls, DemoFrame, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { add4, boost4, mass, onShell, type FourMomentum } from '@/lib/relativity/particles';
-import { arrow, BOLD, Callout, clamp, disc, drawPlane, fmt, Grip, INK, Key, label, Legend, line, makePlane, Pair, Panel, PlayButtons, polyline, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
+import { arrow, BOLD, Callout, clamp, disc, drawPlane, fmt, Grip, INK, Keep, Key, label, LabeledSlider, Legend, line, makePlane, Pair, Panel, PlayButtons, polyline, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
 
 type Outcome = 'bounce' | 'stick' | 'light';
 const zero: FourMomentum = { e: 0, x: 0, y: 0, z: 0 };
@@ -180,6 +180,8 @@ export function CollisionLabDemo() {
           )}
         </Callout>
       </DemoControls>
+      <Keep name="blue" value={pa} min={-3} max={3} onRestore={setPa} />
+      <Keep name="pink" value={pb} min={-3} max={3} onRestore={setPb} />
     </DemoFrame>
   );
 }
