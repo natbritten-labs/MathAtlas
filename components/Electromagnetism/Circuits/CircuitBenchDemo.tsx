@@ -20,6 +20,8 @@ interface Trace {
   b: number[];
   i: number[];
 }
+/** Frames for which a huge current has flowed; when a coil last kicked, and how hard. */
+const QUIET = { heavy: 0, spike: -Infinity, peak: 0 };
 const noTrace = (): Trace => ({ t: [], a: [], b: [], i: [] });
 
 export function CircuitBenchDemo() {
@@ -36,7 +38,7 @@ export function CircuitBenchDemo() {
   const [now, redraw] = useRedraw();
   const nextId = useRef(100);
   const parts = useMemo(() => toParts(items), [items]);
-  const state = useRef<{ s: CircuitState; ids: number[]; calm: number }>({ s: restState(parts), ids: items.map((x) => x.id), calm: 2 });
+  const state = useRef<{ s: CircuitState; ids: number[]; calm: number; heavy: number; spike: number; peak: number }>({ s: restState(parts), ids: items.map((x) => x.id), calm: 2, ...QUIET });
   const trace = useRef<Trace>(noTrace());
   const dots = useRef(new Map<number, number>());
   const live = useLatest({ parts, items, probes, pace, chosen });
@@ -50,7 +52,7 @@ export function CircuitBenchDemo() {
     const old = state.current;
     const at = new Map(old.ids.map((id, k) => [id, k]));
     const keep = (from: number[]) => next.map((x) => (at.has(x.id) ? from[at.get(x.id) as number] : 0));
-    state.current = { s: { ...old.s, volts: keep(old.s.volts), amps: keep(old.s.amps) }, ids: next.map((x) => x.id), calm: 2 };
+    state.current = { ...old, s: { ...old.s, volts: keep(old.s.volts), amps: keep(old.s.amps) }, ids: next.map((x) => x.id), calm: 2 };
     // Several edits can come before the next render.
     live.current = { ...live.current, items: next, parts: toParts(next) };
     setItems(next);
@@ -61,7 +63,7 @@ export function CircuitBenchDemo() {
     setProbes(s.probes as [number, number]);
     setPace(s.pace);
     setChosen(s.chosen);
-    state.current = { s: restState(toParts(s.items)), ids: s.items.map((x: Item) => x.id), calm: 2 };
+    state.current = { s: restState(toParts(s.items)), ids: s.items.map((x: Item) => x.id), calm: 2, ...QUIET };
     trace.current = noTrace();
     dots.current.clear();
     setItems(s.items);
@@ -77,9 +79,15 @@ export function CircuitBenchDemo() {
       if (!(step > 0)) return;
       const tr = trace.current;
       const pick = its.findIndex((x) => x.id === c);
+      const mains = its.reduce((m, x) => (x.kind === 'battery' || x.kind === 'supply' ? Math.max(m, x.value) : m), 0);
       for (let n = 0; n < SUB; n++) {
         st.s = stepCircuit(ps, st.s, step, st.calm > 0);
         st.calm--;
+        const kick = its.reduce((m, x, i) => (x.kind === 'inductor' ? Math.max(m, Math.abs(st.s.volts[i])) : m), 0);
+        if (kick > Math.max(100, 5 * mains)) {
+          if (st.s.time - st.spike > WINDOW * k || kick > st.peak) st.peak = kick;
+          st.spike = st.s.time;
+        }
         if (n % 4 === 3) {
           tr.t.push(st.s.time);
           tr.a.push(volt(st.s, pr[0]));
@@ -87,6 +95,7 @@ export function CircuitBenchDemo() {
           tr.i.push(pick >= 0 ? st.s.amps[pick] : NaN);
         }
       }
+      st.heavy = st.s.amps.some((a) => Math.abs(a) > 100) ? st.heavy + 1 : 0;
       const cut = tr.t.findIndex((t) => t > st.s.time - WINDOW * k);
       if (cut > 0) for (const a of [tr.t, tr.a, tr.b, tr.i]) a.splice(0, cut);
       its.forEach((x, i) => {
@@ -270,6 +279,8 @@ export function CircuitBenchDemo() {
   const value = mine && VALUES[mine.kind];
   const set = (patch: Partial<Item>) => change(items.map((x) => (x.id === chosen ? { ...x, ...patch } : x)));
   const fast = items.some((x) => x.kind === 'supply' && x.hertz * span > 60);
+  const least = (kind: Kind) => Math.min(...items.filter((x) => x.kind === kind).map((x) => x.value));
+  const ring = 2 * Math.PI * Math.sqrt(least('inductor') * least('capacitor'));
   const biggest = Math.max(0, ...s.amps.map(Math.abs));
   return (
     <DemoFrame>
@@ -347,7 +358,7 @@ export function CircuitBenchDemo() {
           <ActionButton disabled={!mine} onClick={() => mine && set({ flip: !mine.flip })}>Turn the part round</ActionButton>
           <ActionButton
             onClick={() => {
-              state.current = { s: restState(parts), ids: items.map((x) => x.id), calm: 2 };
+              state.current = { s: restState(parts), ids: items.map((x) => x.id), calm: 2, ...QUIET };
               trace.current = noTrace();
               redraw();
             }}
@@ -363,11 +374,15 @@ export function CircuitBenchDemo() {
         </div>
         <DemoCallout>
           {!s.ok ? (
-            <>These values pull against each other so hard that the solver could not agree with itself. Two batteries joined straight together will do that.</>
-          ) : biggest > 100 ? (
+            <>These values pull against each other so hard that the solver could not find an answer. Put a resistor in the loop, or press Discharge everything.</>
+          ) : s.time - state.current.spike < span ? (
+            <>The current in the coil was cut off with nowhere to go, and the coil answered with {engineering(state.current.peak, 'V')}. A real switch would spark. Petrol engines fire their plugs this way, and a diode across the coil prevents it.</>
+          ) : biggest > 100 && state.current.heavy > 8 ? (
             <>A short circuit: {engineering(biggest, 'A')} is flowing, with almost nothing in its way. A real battery could not supply it, and the wires would get dangerously hot.</>
           ) : fast ? (
             <>The supply is going through more cycles than the trace can show. Slow the motion down.</>
+          ) : ring < span / 60 ? (
+            <>The coil and the capacitor can swing faster than the trace can show. Slow the motion down.</>
           ) : preset === 'rectifier' ? (
             <>The diode lets current through one way only, and the capacitor carries the load over the gaps. That is how a charger turns alternating mains into a steady voltage. Make the capacitor smaller and the ripple grows.</>
           ) : preset === 'charging' ? (

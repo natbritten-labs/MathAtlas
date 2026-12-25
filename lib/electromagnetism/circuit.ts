@@ -16,6 +16,8 @@ export type Part =
 /** Shockley diode, n V_T = 50 mV: about 0.6 V at 10 mA. */
 const IS = 6e-8;
 const VT = 0.05;
+/** Past this voltage the metal and silicon either side of the junction matter more than the junction, and the law goes on as a straight line. */
+const KNEE = 0.9;
 /** A closed switch, and the inside of every source: small enough not to matter, but never zero. */
 export const CONTACT = 1e-3;
 const OPEN = 1e-9;
@@ -37,7 +39,8 @@ function sourceVolts(p: Extract<Part, { kind: 'source' }>, t: number): number {
   return p.wave === 'sine' ? p.volts * s : s >= 0 ? p.volts : -p.volts;
 }
 
-const diodeAmps = (v: number) => IS * (Math.exp(Math.min(v, 1.2) / VT) - 1);
+const diodeSlope = (v: number) => (IS / VT) * Math.exp(Math.min(v, KNEE) / VT);
+const diodeAmps = (v: number) => IS * (Math.exp(Math.min(v, KNEE) / VT) - 1) + Math.max(0, v - KNEE) * diodeSlope(KNEE);
 
 function eliminate(A: Float64Array[], b: Float64Array): boolean {
   const n = b.length;
@@ -105,7 +108,7 @@ export function stepCircuit(parts: readonly Part[], s: CircuitState, dt: number,
         return [g, s.amps[i] + (euler ? 0 : g * s.volts[i])];
       }
       case 'diode': {
-        const g = (IS / VT) * Math.exp(Math.min(vd, 1.2) / VT) + OPEN;
+        const g = diodeSlope(vd) + OPEN;
         return [g, diodeAmps(vd) + OPEN * vd - g * vd];
       }
     }
@@ -139,9 +142,9 @@ export function stepCircuit(parts: readonly Part[], s: CircuitState, dt: number,
       if (p.kind !== 'diode') return 0;
       const v = (at(p.a) >= 0 ? x[at(p.a)] : 0) - (at(p.b) >= 0 ? x[at(p.b)] : 0);
       const old = guess[i];
-      // Limit how fast the voltage may climb the exponential.
+      // Limit how fast the voltage may climb the exponential. From the knee on the law is straight and needs no limit.
       const crit = 0.55;
-      const next = v > crit && v - old > VT ? (old > crit ? old + VT * Math.log1p((v - old) / VT) : crit) : v;
+      const next = v >= KNEE ? (old >= KNEE ? v : KNEE) : v > crit && v - old > VT ? (old > crit ? old + VT * Math.log1p((v - old) / VT) : crit) : v;
       // Below 0.2 V only leakage flows, and a hundredth of a volt there changes nothing.
       worst = Math.max(worst, Math.max(Math.abs(next - old), Math.abs(next - v)) * (v < 0.2 && old < 0.2 ? 1e-5 : 1));
       return next;
