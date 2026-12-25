@@ -27,7 +27,7 @@ export function makeMetric(coords: readonly string[], components: Readonly<Recor
 }
 
 export type Matrix = number[][];
-export function invert(m: Matrix): Matrix | null {
+function invert(m: Matrix): Matrix | null {
   const n = m.length;
   const a = m.map((r, i) => [...r, ...r.map((_, j) => (i === j ? 1 : 0))]);
   for (let c = 0; c < n; c++) {

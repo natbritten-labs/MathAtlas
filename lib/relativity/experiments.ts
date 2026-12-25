@@ -3,8 +3,8 @@ import { C, GM_EARTH, R_EARTH } from './constants';
 /** Clocks, muons and falling light: the numbers behind the classic tests. */
 export const EARTH_SPIN = 7.292115e-5;
 /** By how much a clock on the geoid (mean sea level) runs slow compared with one far away: a defining constant, L_G. */
-export const GEOID_RATE = 6.969290134e-10;
-export const DAY = 86400;
+const GEOID_RATE = 6.969290134e-10;
+const DAY = 86400;
 export const GPS_RADIUS = 2.656176e7;
 
 /** Clock rates in a circular orbit of radius r (metres), compared with a clock at sea level; fractions, positive is fast. */

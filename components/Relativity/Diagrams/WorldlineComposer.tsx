@@ -104,6 +104,7 @@ export function WorldlineComposer() {
           const p = plane(w, h);
           drawPlane(ctx, p);
           drawCone(ctx, p, C, { width: 1, colour: 'rgba(253,224,71,0.4)' });
+          const named: { x: number; y: number }[] = [];
           const drawLife = (home: readonly Event2[], colour: string, name: string) => {
             const pts = boostLine(home.map((e) => ({ x: e.x - C.x, t: e.t - C.t })), beta).map((e) => ({ x: e.x + C.x, t: e.t + C.t }));
             drawWorldline(ctx, p, pts, colour, 3);
@@ -112,7 +113,14 @@ export function WorldlineComposer() {
               disc(ctx, p.px(q.x), p.py(q.t), i % 2 ? 5 : 3, i % 2 ? colour : INK.event);
             });
             const end = pts[pts.length - 1];
-            if (end) label(ctx, `${name} ${fmt(properTime(home), 2)} s`, clamp(p.px(end.x), 46, w - 46), clamp(p.py(end.t) - 13, 26, h - 10), colour, 'center', BOLD);
+            if (end) {
+              const at = { x: clamp(p.px(end.x), 46, w - 46), y: clamp(p.py(end.t) - 13, 26, h - 10) };
+              // Lives that end close together: write their names side by side.
+              const near = named.find((o) => Math.abs(o.x - at.x) < 92 && Math.abs(o.y - at.y) < 16);
+              if (near) at.x = near.x + (at.x >= near.x && near.x + 92 < w - 46 || near.x - 92 < 46 ? 92 : -92);
+              named.push(at);
+              label(ctx, `${name} ${fmt(properTime(home), 2)} s`, at.x, at.y, colour, 'center', BOLD);
+            }
           };
           if (flashes && n >= 2)
             for (const s of yearlySignals(lines[n - 2], lines[n - 1], 0.5)) drawWorldline(ctx, p, [see(s.sent), see(s.got)], INK.light, 1.3);

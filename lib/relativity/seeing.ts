@@ -51,7 +51,7 @@ export interface SkyStar {
   /** Temperature in kelvin from the B−V colour (Ballesteros 2012). */
   kelvin: number;
 }
-export const colourTemperature = (bv: number) => 4600 * (1 / (0.92 * bv + 1.7) + 1 / (0.92 * bv + 0.62));
+const colourTemperature = (bv: number) => 4600 * (1 / (0.92 * bv + 1.7) + 1 / (0.92 * bv + 0.62));
 
 export function brightStars(): SkyStar[] {
   const v = decodeInt16(STARS);
@@ -65,7 +65,7 @@ export function brightStars(): SkyStar[] {
 }
 
 /** Visible light (around 555 nm) from a black body at T, up to a constant: how bright it looks to the eye. */
-export function visibleLight(kelvin: number): number {
+function visibleLight(kelvin: number): number {
   const x = 14387.77 / (0.555 * kelvin);
   return x > 700 ? 0 : 1 / Math.expm1(x);
 }

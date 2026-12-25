@@ -6,7 +6,7 @@
  * domain; text from Project Gutenberg ebook 70888, retrieved 2026-12-25. Micrometer readings in
  * divisions at sixteen headings (the first repeated at the end); one division is 0.02 of a fringe.
  */
-export const DIVISION = 0.02;
+const DIVISION = 0.02;
 export const NOON: readonly (readonly number[])[] = [
   [44.7, 44.0, 43.5, 39.7, 35.2, 34.7, 34.3, 32.5, 28.2, 26.2, 23.8, 23.2, 20.3, 18.7, 17.5, 16.8, 13.7],
   [57.4, 57.3, 58.2, 59.2, 58.7, 60.2, 60.8, 62.0, 61.5, 63.3, 65.8, 67.3, 69.7, 70.7, 73.0, 70.2, 72.2],
@@ -20,7 +20,7 @@ export const EVENING: readonly (readonly number[])[] = [
 
 /** Arm length after the many reflections, metres, and the light's wavelength (sodium). */
 export const ARM = 11;
-export const WAVELENGTH = 5.893e-7;
+const WAVELENGTH = 5.893e-7;
 /** Earth's speed round the Sun over the speed of light. */
 export const ORBITAL_BETA = 29_780 / 299_792_458;
 

@@ -4,7 +4,7 @@
  */
 
 /** A number carrying its gradient and Hessian with respect to n coordinates. */
-export interface Jet {
+interface Jet {
   v: number;
   g: Float64Array;
   /** Row-major n × n. */

@@ -44,7 +44,7 @@ export function deflection(l: Lens, x: number, y: number): V2 {
   }
 }
 /** 1/magnification: the determinant of the map from sky to source, by central differences. */
-export function shrink(l: Lens, x: number, y: number): number {
+function shrink(l: Lens, x: number, y: number): number {
   const h = 1e-4;
   const [ax1, ay1] = deflection(l, x + h, y);
   const [ax0, ay0] = deflection(l, x - h, y);

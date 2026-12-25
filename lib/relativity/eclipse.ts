@@ -1,7 +1,7 @@
 import { ECLIPSE_STARS } from './data/eclipse1919';
 
 /** One plate unit in arcminutes, and the Sun's radius that day in plate units. */
-export const PLATE_UNIT = 50;
+const PLATE_UNIT = 50;
 export const SUN_RADIUS = 15.8 / PLATE_UNIT;
 
 /** The Sun's place on the plate, recovered from the displacements the paper calculated for all thirteen stars. */

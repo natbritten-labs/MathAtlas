@@ -15,7 +15,7 @@ export interface Universe {
 export const STANDARD: Universe = { matter: 0.315, radiation: 9.2e-5, dark: 0.6849, w0: -1, wa: 0, h0: 67.4 };
 /** 1/H0 in billions of years, and c/H0 in billions of light-years (the same number). */
 export const hubbleTime = (h0: number) => 977.792 / h0;
-export const curvatureOf = (u: Universe) => 1 - u.matter - u.radiation - u.dark;
+const curvatureOf = (u: Universe) => 1 - u.matter - u.radiation - u.dark;
 
 const darkDensity = (u: Universe, a: number) => a ** (-3 * (1 + u.w0 + u.wa)) * Math.exp(-3 * u.wa * (1 - a));
 /** (H/H0)² at scale factor a. Negative means the universe never has this size. */
@@ -23,7 +23,7 @@ export function expansion2(u: Universe, a: number): number {
   return u.radiation / a ** 4 + u.matter / a ** 3 + curvatureOf(u) / (a * a) + u.dark * darkDensity(u, a);
 }
 /** ä/(aH0²) at scale factor a: gravity from density plus three times pressure. */
-export function acceleration(u: Universe, a: number): number {
+function acceleration(u: Universe, a: number): number {
   const w = u.w0 + u.wa * (1 - a);
   return -u.radiation / a ** 4 - u.matter / (2 * a ** 3) - (u.dark * (1 + 3 * w) * darkDensity(u, a)) / 2;
 }
@@ -200,7 +200,7 @@ export interface Evidence {
   rulers: boolean;
   cmb: boolean;
 }
-export const totalChi2 = (u: Universe, e: Evidence) => (e.supernovae ? supernovaChi2(u).chi2 : 0) + (e.rulers ? rulerChi2(u, e.cmb).chi2 : 0);
+const totalChi2 = (u: Universe, e: Evidence) => (e.supernovae ? supernovaChi2(u).chi2 : 0) + (e.rulers ? rulerChi2(u, e.cmb).chi2 : 0);
 
 /** A flat universe with the given matter share and dark energy. */
 export const flat = (matter: number, w0 = -1, wa = 0): Universe => ({ matter, radiation: 9.2e-5, dark: 1 - matter - 9.2e-5, w0, wa, h0: 67.4 });

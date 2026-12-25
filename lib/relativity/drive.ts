@@ -49,7 +49,7 @@ export const ROUND: readonly Round[] = [
 ];
 export const normal = (s: Round, p: V3) => unit(s.grad(p));
 /** Move a point back onto the surface. */
-export function settle(s: Round, p: V3): V3 {
+function settle(s: Round, p: V3): V3 {
   let q = p;
   for (let i = 0; i < 3; i++) {
     const g = s.grad(q);

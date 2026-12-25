@@ -112,7 +112,7 @@ export function GpsDemo() {
           <Key colour={INK.mover}>together</Key>
           <Key colour={INK.exact} dashed>orbit where the two cancel</Key>
         </Legend>
-        <LabeledSlider label="Build the clock slow by" value={slow} min={-4} max={8} step={0.01} displayValue={`${fmt(slow, 2)} thousandths of a hertz`} onValueChange={setSlow} />
+        <LabeledSlider label="Build the clock slow by, in thousandths of a hertz" value={slow} min={-4} max={8} step={0.01} displayValue={fmt(slow, 2)} onValueChange={setSlow} />
         <p className="text-xs text-muted-foreground">
           Its tone is meant to be heard on the ground at 10,230,000 hertz. You are setting it to {(TONE - slow / 1000).toLocaleString('en-US', { minimumFractionDigits: 5, maximumFractionDigits: 5 })} hertz in the factory.
         </p>

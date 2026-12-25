@@ -72,7 +72,7 @@ export function RindlerDemo() {
                     drawWorldline(ctx, p, [s, captain(got)], INK.light, 1.2);
                   }
                 }
-                drawEvent(ctx, p.px(now.x), p.py(now.t), 'captain', INK.mover, 'right');
+                drawEvent(ctx, p.px(now.x), p.py(now.t), 'captain', INK.mover, p.px(now.x) > w - 70 ? 'left' : 'right');
               }}
             />
           </Panel>

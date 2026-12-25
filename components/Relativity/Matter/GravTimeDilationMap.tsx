@@ -98,7 +98,7 @@ export function GravTimeDilationMap() {
           ctx.fillStyle = 'rgba(251,113,133,0.14)';
           ctx.fillRect(p.x(BUCHDAHL), p.top, p.x(1) - p.x(BUCHDAHL), p.height);
           line(ctx, p.x(BUCHDAHL), p.top, p.x(BUCHDAHL), p.y(0), INK.data, 2, [5, 4]);
-          label(ctx, 'limit 8/9', p.x(BUCHDAHL), p.top - 7, INK.data, 'center', SMALL);
+          label(ctx, '8/9', (p.x(BUCHDAHL) + p.x(1)) / 2, p.y(2.5), INK.data, 'center', SMALL);
           polyline(ctx, Array.from({ length: 300 }, (_, i) => (i / 300) * 0.8888).filter((x) => uniformStar(x, 0).pressure < 5.4).map((x) => [p.x(x), p.y(Math.min(5, uniformStar(x, 0).pressure))]), INK.mass, 2.6);
           disc(ctx, p.x(c), gone ? p.top + 4 : p.y(Math.min(5, middle.pressure)), 6.5, gone ? INK.data : INK.mass);
         }}

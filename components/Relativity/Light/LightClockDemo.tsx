@@ -84,7 +84,7 @@ export function LightClockDemo() {
             pulse(cx + l.from * u, y);
             label(ctx, 'moving, held along', 10, y - 30, INK.mover, 'left', SMALL);
             if (beta > 0.02) arrow(ctx, cx + 1.3 * u, y, cx + 1.3 * u + 14 + 40 * beta, y, INK.mover, 2);
-            [home.ticks, a.ticks, l.ticks].forEach((n, i) => label(ctx, `${n} ${n === 1 ? 'tick' : 'ticks'}`, i === 0 ? hx - 30 : 10, i === 0 ? lane[0] - u / 2 : i === 1 ? lane[1] - u + 6 : y - 10, INK.text, i === 0 ? 'right' : 'left'));
+            [home.ticks, a.ticks, l.ticks].forEach((n, i) => label(ctx, `${n} ${n === 1 ? 'tick' : 'ticks'}`, i === 0 ? hx - 30 : 10, i === 0 ? lane[0] - u / 2 : i === 1 ? lane[1] - u - 30 : y - 10, INK.text, i === 0 ? 'right' : 'left'));
           }}
         />
       </div>

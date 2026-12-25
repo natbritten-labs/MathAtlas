@@ -7,9 +7,6 @@ export interface Event2 {
   t: number;
 }
 
-/** Speeds in the demos stay below this, so γ stays below about 71. */
-export const MAX_BETA = 0.9999;
-
 export const gamma = (beta: number) => 1 / Math.sqrt((1 - beta) * (1 + beta));
 export const rapidity = (beta: number) => Math.atanh(beta);
 export const fromRapidity = (w: number) => Math.tanh(w);

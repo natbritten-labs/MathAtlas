@@ -159,7 +159,7 @@ export function PoundRebkaExperiment() {
         <OptionGroup aria-label="Direction of the light" value={way} onValueChange={setWay} options={[{ value: 'down', label: 'Source at the top' }, { value: 'up', label: 'Source at the bottom' }]} />
         <LabeledSlider label="Source colder than absorber by" value={cold} min={-2} max={2} step={0.1} displayValue={`${fmt(cold, 1)} °C`} onValueChange={(v) => reset(v)} />
         <PlayButtons running={running} onToggle={() => setRunning(!running)} onReset={() => reset()} />
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <DemoStat value={est ? `${fmt(est.value * E15, 2)} ± ${fmt(est.error * E15, 2)}` : '–'} label={both ? 'half the difference, down and up, parts in 10¹⁵' : 'one direction only, parts in 10¹⁵'} tone="rose" />
           <DemoStat value={fmt(truth * E15, 2)} label="predicted for 22.5 metres" />
           <DemoStat value={`${fmt(mu(truth), 2)} µm/s`} label="source speed that would make up for it" />

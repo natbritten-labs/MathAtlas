@@ -15,7 +15,7 @@ describe('gyroscopes and echoes', () => {
   it('passes the Sun most closely on the day of alignment', () => {
     for (const t of ECHOES) {
       expect(echoGeometry(t, 0).pass).toBeCloseTo(t.nearest, 6);
-      let last = t.nearest;
+      let last: number = t.nearest;
       for (let d = 2; d <= 60; d += 2) {
         const { pass } = echoGeometry(t, d);
         expect(pass).toBeGreaterThan(last);

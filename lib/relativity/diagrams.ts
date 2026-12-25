@@ -28,7 +28,7 @@ export function meetings(a: readonly Event2[], b: readonly Event2[]): Event2[] {
 }
 
 /** The part of a world line between two times. */
-export function between(line: readonly Event2[], t0: number, t1: number): Event2[] {
+function between(line: readonly Event2[], t0: number, t1: number): Event2[] {
   const at = (t: number) => ({ x: positionAt(line, t) ?? 0, t });
   return [at(t0), ...line.filter((e) => e.t > t0 && e.t < t1), at(t1)];
 }

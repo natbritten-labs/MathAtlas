@@ -139,7 +139,7 @@ export function MercuryDemo() {
           ) : idea === 'vulcan' ? (
             <>Mercury is satisfied{wrong.length ? `, but not ${wrong.join(' or ')}` : ', and the others can just about live with it'}. Urbain Le Verrier, who had found Neptune this way, proposed it in 1859, and it was named Vulcan. A planet of {fmt(t.mass, 2)} Earths that close would shine beside the Sun in every eclipse. Nobody has ever found it.</>
           ) : idea === 'flat-sun' ? (
-            <>Mercury fits with J₂ = {sci(t.j2)}{wrong.length ? `, though ${wrong.join(' and ')} would not` : ''}. But sound waves running through the Sun show how it is built, and give {'2.2 × 10^{−7}'}, more than a thousand times too little.</>
+            <>Mercury fits with J₂ = {sci(t.j2)}{wrong.length ? `, though ${wrong.join(' and ')} would not` : ''}. But sound waves running through the Sun show how it is built, and give 2.2 × 10<sup>−7</sup>, more than a thousand times too little.</>
           ) : (
             <>Mercury fits with an exponent of 2.{(t.delta * 1e9).toFixed(0).padStart(9, '0')}. Asaph Hall proposed this in 1894. {wrong.length ? `But then ${wrong.join(' and ')} would turn too fast.` : 'The other orbits are at the edge of what was measured.'}</>
           )}

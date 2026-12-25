@@ -14,7 +14,7 @@ export interface Effects {
   /** Brightness raised and lowered by it. */
   beaming: boolean;
 }
-export const CELL = 4;
+const CELL = 4;
 /** The street repeats after this distance, so the camera's z can be wrapped. */
 export const STREET = 32 * CELL;
 
@@ -129,12 +129,12 @@ export function traceStreet(o: Vec3, d: Vec3, cells = 26): Vec3 {
 }
 
 /** Sunlight at one wavelength over sunlight at another (black body at 5,800 K), kept within the screen's range. */
-export function sunlight(nm: number, over: number): number {
+function sunlight(nm: number, over: number): number {
   const k = 14387770 / 5800;
   return Math.min(2.4, (over / nm) ** 5 * (Math.expm1(Math.min(80, k / over)) / Math.expm1(Math.min(80, k / nm))));
 }
 /** A smooth spectrum with the given screen colour, read at a wavelength in nm; outside the visible it is grey paint in sunlight. */
-export function spectrumAt([r, g, b]: Vec3, nm: number, tint = 1): number {
+function spectrumAt([r, g, b]: Vec3, nm: number, tint = 1): number {
   const bump = (at: number, w: number) => Math.exp(-(((nm - at) / w) ** 2));
   const inside = r * bump(620, 48) + g * bump(540, 42) + b * bump(460, 42);
   const m = (r + g + b) / 3;

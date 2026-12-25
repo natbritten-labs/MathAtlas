@@ -178,7 +178,7 @@ export function LIGODetectorSim() {
           {best < 0.08 ? (
             <>A blind spot. The wave stretches both arms alike, and the light notices nothing. This is one reason to build more than one detector.</>
           ) : heard < 3 ? (
-            <>The arms come to differ by {sci(dl)} metres, and a proton is about {'1.7 × 10^{−15}'} metres across. In {watts < 1000 ? `${fmt(watts, 0)} watts` : `${fmt(watts / 1000, 0)} ${Math.round(watts / 1000) === 1 ? 'kilowatt' : 'kilowatts'}`} of light there are too few photons to show it. Turn the light up.</>
+            <>The arms come to differ by {sci(dl)} metres, and a proton is about 1.7 × 10<sup>−15</sup> metres across. In {watts < 1000 ? `${fmt(watts, 0)} watts` : `${fmt(watts / 1000, 0)} ${Math.round(watts / 1000) === 1 ? 'kilowatt' : 'kilowatts'}`} of light there are too few photons to show it. Turn the light up.</>
           ) : (
             <>There it is. {best > 0.9 ? 'Straight overhead or underfoot is where the detector hears best. ' : ''}Light comes in grains, and with more grains the brightness can be measured more finely. A twin elsewhere hears the same thing {fmt(Math.abs(gap), 1)} ms {gap >= 0 ? 'later' : 'earlier'}, which narrows down where it came from.</>
           )}

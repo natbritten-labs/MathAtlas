@@ -89,7 +89,6 @@ export function BuildABoostDemo() {
           <ActionButton onClick={() => { setTick({ x: tick.x / tick.t, t: 1 }); setMark({ x: 1, t: 0 }); }}>Newton’s answer</ActionButton>
           <ActionButton onClick={() => setMark({ x: clamp(tick.t, 0.3, 2.4), t: clamp(tick.x, -1.1, 2.2) })}>Mirror the ruler in the light line</ActionButton>
           <ActionButton
-            primary
             disabled={!real}
             onClick={() => {
               const k = gamma(clamp(j.beta, -0.85, 0.85));

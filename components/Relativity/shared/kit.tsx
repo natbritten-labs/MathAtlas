@@ -9,7 +9,7 @@ import { clamp, disc, label, line, polyline, useSimLoop as useSharedSimLoop } fr
 import type { Event2 } from '@/lib/relativity/minkowski';
 
 export { Key, Legend, PlayButtons, clamp, disc, drawAxes, drawCurve, fmt, label, line, makePlot, polyline } from '@/components/WavesAndOptics/shared/kit';
-export { sci, ticks, tick, percent } from '@/components/QuantumMechanics/shared/kit';
+export { sci, ticks, percent } from '@/components/QuantumMechanics/shared/kit';
 
 /**
  * Shared pieces for the Relativity demos.
@@ -281,4 +281,3 @@ export function drawClock(ctx: CanvasRenderingContext2D, x: number, y: number, r
   const a = 2 * Math.PI * (turns % 1) - Math.PI / 2;
   line(ctx, x, y, x + Math.cos(a) * r * 0.78, y + Math.sin(a) * r * 0.78, colour, 1.8);
 }
-export const speed = (beta: number, digits = 2) => `${beta < 0 ? '−' : ''}${Math.abs(beta).toFixed(digits)}c`;

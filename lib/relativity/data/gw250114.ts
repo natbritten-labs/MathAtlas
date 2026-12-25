@@ -143,8 +143,7 @@ export const GW_L1 =
   'Pf/f/MT8L/92Aw0G3QMBAAIBaQcDDB4JIQEW+tj2yfbi+Fv8PwD1A7QGnwb/As3+fv34/TT97fw4AVEH9gZq/6f60P5kBLoBdfk79XT3ZPtx/x4FbQnSB8EDlwRHCG0F//uE9wH98gJKAa/9UP9lAfD8Ovd5+ez/aP9v+ET2s/sq/8f7avjg' +
   '+Q373/ju+RUCNgnuBzMEVQagCREFX/3o/iAINwriALn5cf7bBaUDzPu3+lwB0QUKBLYBLQK4AcT+Bf6fAToEoAHi/V/+5wBkAHr+3QB8Bm4HJQG6+/f+KAcpChMF2v5x/Tb+1/ub98r3Bf7mA98CVvxl9yf4Ifzm/kj/4P7S/iL/JwA/At0D' +
   'HwK2/OP3evgP/vQCrALJ/iz8w/ws/hf+d/2Q/rAB8wQEBksDKP1K9+72bf2vBW8J8AfuBGYCfP8j/Xr+2QKMBP4A8/2mAasI4AmJA7/9if6/AWcAXvto+ej8GwE=';
-/** Frequency step of the noise spectra, Hz, from 0. */
-export const GW_ASD_STEP = 0.5;
+// The noise spectra run from 0 Hz in steps of 0.5 Hz.
 /** Hanford's noise amplitude spectrum: 1000 log10(strain per root hertz), same encoding. */
 export const GW_H1_ASD =
   'v6cJqMWoRKkRqgOr86wBtHS2lLipuvW7/7tIum+3urQHs0WyqbGWsgOzPrB7r7qu2K4JrgauA61DsZStjKxvrGqsAK3lq8Sryapfqk+q6anXqbWpXqksqaGo2aiVqG+oMajdpyKoIKgvqDKo/Kj2qIunlad0pxOoDKfDpuum8qbHpgmnkqbb' +
