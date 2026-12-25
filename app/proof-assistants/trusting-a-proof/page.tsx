@@ -57,7 +57,7 @@ export default function TrustPage() {
           <>No consistent system of this kind can prove that it is consistent. The rules have to be understood.</>,
         ]}
       >
-        <ModuleLink href="/logic/incompleteness">Incompleteness</ModuleLink>, <ModuleLink href="/logic/building-godels-sentence">Building Gödel’s Sentence</ModuleLink>, <ModuleLink href="/fermats-last-theorem/checked-by-machine">Checked by Machine</ModuleLink>, and <ModuleLink href="/great-problems">Great Problems</ModuleLink>.
+        <ModuleLink href="/logic/incompleteness">Gödel’s Incompleteness Theorems</ModuleLink>, <ModuleLink href="/logic/building-godels-sentence">Building Gödel’s Sentence</ModuleLink>, <ModuleLink href="/fermats-last-theorem/checked-by-machine">Checked by Machine</ModuleLink>, and <ModuleLink href="/great-problems">Great Problems</ModuleLink>.
       </Closing>
     </ProofAssistantsPageLayout>
   );

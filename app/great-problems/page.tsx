@@ -125,6 +125,13 @@ export default function GreatProblemsPage() {
               independent ones.
             </p>
             <p>
+              The{' '}
+              <Link href="/proof-assistants" className={LINK}>
+                Proof Assistants
+              </Link>{' '}
+              module lets you try all of this on a small checker, and break it.
+            </p>
+            <p>
               Refereeing is a different test. Other mathematicians read the argument, usually for a journal, and say
               whether it is right and whether they can follow it. It can take years.
             </p>

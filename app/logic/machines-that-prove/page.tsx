@@ -60,7 +60,7 @@ export default function MachinesThatProvePage() {
           <>A checked proof is only as good as its statement, and people have to read that.</>,
         ]}
       >
-        <ModuleLink href="/logic/sat-solvers">SAT Solvers</ModuleLink>, <ModuleLink href="/logic/natural-deduction">What a Proof Is</ModuleLink>, <ModuleLink href="/coloring-the-plane/how-a-solver-proves-it">How a Solver Proves It</ModuleLink>, <ModuleLink href="/fermats-last-theorem/checked-by-machine">Checked by Machine</ModuleLink>, and <ModuleLink href="/great-problems">Great Problems</ModuleLink>.
+        <ModuleLink href="/logic/sat-solvers">SAT Solvers</ModuleLink>, <ModuleLink href="/logic/natural-deduction">What a Proof Is</ModuleLink>, <ModuleLink href="/proof-assistants/the-kernel">The Kernel</ModuleLink>, <ModuleLink href="/coloring-the-plane/how-a-solver-proves-it">How a Solver Proves It</ModuleLink>, <ModuleLink href="/fermats-last-theorem/checked-by-machine">Checked by Machine</ModuleLink>, and <ModuleLink href="/great-problems">Great Problems</ModuleLink>.
       </Closing>
     </LogicPageLayout>
   );

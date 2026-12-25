@@ -58,7 +58,7 @@ export default function TacticsPage() {
           <>A move may be as clever as it likes. What it writes is checked by the kernel.</>,
         ]}
       >
-        <ModuleLink href="/logic/natural-deduction">Natural Deduction</ModuleLink> for the rules behind the moves, <ModuleLink href="/proof-techniques/direct-proof">Direct Proof</ModuleLink>, and <ModuleLink href="/proof-techniques/proof-by-cases">Proof by Cases</ModuleLink>.
+        <ModuleLink href="/logic/natural-deduction">What a Proof Is</ModuleLink> for the rules behind the moves, <ModuleLink href="/proof-techniques/direct-proof">Direct Proof</ModuleLink>, and <ModuleLink href="/proof-techniques/proof-by-cases">Proof by Cases</ModuleLink>.
       </Closing>
     </ProofAssistantsPageLayout>
   );

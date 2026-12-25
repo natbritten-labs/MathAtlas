@@ -30,7 +30,7 @@ export default function WhatIsAFormalProofPage() {
           A <strong>formal proof</strong> of a statement is an object, built by a fixed list of rules, for which a mechanical check decides whether it is a proof of exactly that statement. Finding one may be as hard as you like. Checking one is routine.
         </Fact>
         <Prose>
-          A <strong>proof assistant</strong> is a program for writing such proofs. It is a different thing from an automatic prover, which looks for proofs by itself, though most assistants have some provers built in. For the rules of a proof written by hand, see <ModuleLink href="/logic/natural-deduction">Natural Deduction</ModuleLink>.
+          A <strong>proof assistant</strong> is a program for writing such proofs. It is a different thing from an automatic prover, which looks for proofs by itself, though most assistants have some provers built in. For the rules of a proof written by hand, see <ModuleLink href="/logic/natural-deduction">What a Proof Is</ModuleLink>.
         </Prose>
         <Drawer title="What our small checker leaves out">
           <p>The checker in this module is real: it decides, and it can say no. It works in the style of Lean and Rocq, in a few hundred lines. It is meant for reading and not for research. These are the main things Lean has that it lacks.</p>

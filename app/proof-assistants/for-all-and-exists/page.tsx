@@ -59,7 +59,7 @@ export default function ForAllAndExistsPage() {
           <>Types may mention values. That is what lets a type state a theorem.</>,
         ]}
       >
-        <ModuleLink href="/proof-techniques/statements-and-quantifiers">Statements and Quantifiers</ModuleLink>, <ModuleLink href="/logic/quantifier-games">Quantifier Games</ModuleLink>, and <ModuleLink href="/homotopy-type-theory/rules-of-the-game">Rules of the Game</ModuleLink>.
+        <ModuleLink href="/proof-techniques/statements-and-quantifiers">Statements and Quantifiers</ModuleLink>, <ModuleLink href="/logic/quantifier-games">Quantifiers as Games</ModuleLink>, and <ModuleLink href="/homotopy-type-theory/rules-of-the-game">Rules of the Game</ModuleLink>.
       </Closing>
     </ProofAssistantsPageLayout>
   );

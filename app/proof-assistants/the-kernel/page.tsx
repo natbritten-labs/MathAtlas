@@ -65,7 +65,7 @@ export default function KernelPage() {
           <>“Checked in Lean” means that a kernel accepted a proof of the exact statement in the file, using the axioms listed.</>,
         ]}
       >
-        <ModuleLink href="/logic/soundness-completeness">Soundness and Completeness</ModuleLink>, <ModuleLink href="/logic/machines-that-prove">Machines That Prove</ModuleLink> for programs that decide logic by themselves, and <ModuleLink href="/proof-assistants/trying-to-cheat">Trying to Cheat</ModuleLink>.
+        <ModuleLink href="/logic/soundness-completeness">True and Provable</ModuleLink>, <ModuleLink href="/logic/machines-that-prove">Machines That Prove</ModuleLink> for programs that decide logic by themselves, and <ModuleLink href="/proof-assistants/trying-to-cheat">Trying to Cheat</ModuleLink>.
       </Closing>
     </ProofAssistantsPageLayout>
   );

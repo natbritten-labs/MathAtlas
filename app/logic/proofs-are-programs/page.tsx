@@ -63,7 +63,7 @@ export default function ProofsAreProgramsPage() {
           <>“A or not A” corresponds to a program that may jump back and change its answer.</>,
         ]}
       >
-        <ModuleLink href="/logic/natural-deduction">What a Proof Is</ModuleLink>, <ModuleLink href="/homotopy-type-theory">Homotopy Type Theory</ModuleLink>, <ModuleLink href="/category-theory">Category Theory</ModuleLink>, and <ModuleLink href="/theory-of-computation">Theory of Computation</ModuleLink>.
+        <ModuleLink href="/logic/natural-deduction">What a Proof Is</ModuleLink>, <ModuleLink href="/proof-assistants">Proof Assistants</ModuleLink>, <ModuleLink href="/homotopy-type-theory">Homotopy Type Theory</ModuleLink>, <ModuleLink href="/category-theory">Category Theory</ModuleLink>, and <ModuleLink href="/theory-of-computation">Theory of Computation</ModuleLink>.
       </Closing>
     </LogicPageLayout>
   );

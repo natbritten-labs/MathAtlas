@@ -43,7 +43,7 @@ export function value(e: Expr, env: Env): number {
   if (h.k === 'name') {
     if (!args.length && Object.hasOwn(env, h.name)) return env[h.name];
     if (Object.hasOwn(FUNCTIONS, h.name) && args.length === 1) return FUNCTIONS[h.name](value(args[0], env));
-    throw new CannotTest(`${h.name} is not a number known here`);
+    throw new CannotTest(`“${h.name}” is not a number known here`);
   }
   throw new CannotTest('a number is expected in one of these places');
 }
@@ -74,10 +74,10 @@ export function holds(e: Expr, env: Env, w: World, budget = { left: 3_000_000 },
       if (h.k !== 'name') break;
       if (h.name === 'True' || h.name === 'False') return h.name === 'True';
       if (Object.hasOwn(w.predicates, h.name)) {
-        if (args.length !== 1) throw new CannotTest(`${h.name} needs one number`);
+        if (args.length !== 1) throw new CannotTest(`“${h.name}” needs one number`);
         return w.predicates[h.name](value(args[0], env));
       }
-      throw new CannotTest(`${h.name} is not a property known here. Try prime, even, odd or square`);
+      throw new CannotTest(`“${h.name}” is not a property known here. Try prime, even, odd or square`);
     }
   }
   throw new CannotTest('a statement is expected here, not a number');

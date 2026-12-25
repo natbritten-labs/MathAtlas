@@ -58,7 +58,7 @@ export default function StatementPage() {
           <>Trying small cases takes a minute, and it catches many bad statements.</>,
         ]}
       >
-        <ModuleLink href="/proof-techniques/statements-and-quantifiers">Statements and Quantifiers</ModuleLink>, <ModuleLink href="/logic/quantifier-games">Quantifier Games</ModuleLink>, and <ModuleLink href="/proof-assistants/for-all-and-exists">For All and There Exists</ModuleLink>.
+        <ModuleLink href="/proof-techniques/statements-and-quantifiers">Statements and Quantifiers</ModuleLink>, <ModuleLink href="/logic/quantifier-games">Quantifiers as Games</ModuleLink>, and <ModuleLink href="/proof-assistants/for-all-and-exists">For All and There Exists</ModuleLink>.
       </Closing>
     </ProofAssistantsPageLayout>
   );

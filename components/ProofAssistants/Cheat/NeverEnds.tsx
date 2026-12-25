@@ -5,7 +5,7 @@ import { DemoCallout, DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/c
 import { HURKENS } from '@/lib/proof-assistants/cheats';
 import { run } from '@/lib/proof-assistants/reduce';
 import { arithmeticKernel, checkFile, readTerm } from '@/lib/proof-assistants/session';
-import { Axes, Board, Box, Code, PixelSvg, linear, niceTicks, pathThrough, sentence } from '../shared/Kit';
+import { Axes, Board, Box, Code, PixelSvg, linear, niceTicks, pathThrough } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { StepButtons, TraceView, useSteps } from '../shared/TraceView';
 
@@ -38,7 +38,7 @@ export function NeverEnds() {
         {blocked ? (
           <Box tone={INK.good} title="✕ Refused, so there is nothing to run">
             <Code text={PARADOX.split('\n')[1]} small />
-            <p className="mt-2 text-xs" style={{ color: INK.dim }}>{sentence(refused.message!)}</p>
+            <p className="mt-2 text-xs" style={{ color: INK.dim }}>The kernel says: {refused.message}.</p>
           </Box>
         ) : (
           <>

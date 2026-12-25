@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
 import { ATTACKS, type Settings, runA, runB } from '@/lib/proof-assistants/duel';
-import { Board, Box, Caption, Code, Panels, sentence } from '../shared/Kit';
+import { Board, Box, Caption, Code, Panels } from '../shared/Kit';
 import { INK } from '../shared/palette';
 
 export function TwoCheckers() {
@@ -18,7 +18,7 @@ export function TwoCheckers() {
   const verdict = (ok: boolean, name: string, flaw: string | null, why?: string) => (
     <Box tone={ok === honest ? INK.good : ok ? INK.bad : INK.good} title={name}>
       <p className="text-sm font-semibold" style={{ color: ok ? (honest ? INK.good : INK.bad) : INK.good }}>{ok ? (honest ? '✓ Accepts it, rightly' : '✓ Accepts it, wrongly') : '✕ Refuses it'}</p>
-      {why && <p className="mt-1 text-xs" style={{ color: INK.dim }}>{sentence(why)}</p>}
+      {why && <p className="mt-1 text-xs" style={{ color: INK.dim }}>Its reason: {why}.</p>}
       <p className="mt-1 text-xs" style={{ color: flaw ? INK.axiom : INK.dim }}>{flaw ?? 'No planted mistake.'}</p>
     </Box>
   );

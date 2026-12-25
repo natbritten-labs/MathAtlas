@@ -60,9 +60,11 @@ export function Editor({ label, value, onChange, rows = 6, error = false }: { la
     </div>
   );
 }
+const PROSE = /^(the|an?|this|that|there|nothing|no|only|every|each|it|in|was|could|to|two|both|expected|something|not|one|none|a number|replayed|these|here|type)\b(?! (has|is) )|^(this|that|there|nothing|it|the)\b/;
+/** A message as a sentence. A message that starts with a name out of a proof keeps it as it is, because h and H differ. */
 export const sentence = (s: string): string => {
   const t = s.trim();
-  return `${t[0]?.toUpperCase() ?? ''}${t.slice(1)}${/[.?!”]$/.test(t) ? '' : '.'}`;
+  return `${PROSE.test(t) ? t[0].toUpperCase() : t[0] ?? ''}${t.slice(1)}${/[.?!”]$/.test(t) ? '' : '.'}`;
 };
 const STAGES = { parser: 'could not be read', elaborator: 'was not understood', kernel: 'was refused by the kernel', limit: 'was stopped at the step limit' } as const;
 export const refusal = (l: Line): string => `“${l.name}” ${STAGES[l.stage ?? 'kernel']}: ${l.message}`;

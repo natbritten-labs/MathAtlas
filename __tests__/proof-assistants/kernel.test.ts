@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { arithmeticKernel, basicKernel, checkFile, readTerm } from '@/lib/proof-assistants/session';
 import { print } from '@/lib/proof-assistants/print';
 import { SecondKernel } from '@/lib/proof-assistants/second-kernel';
+import { app, cnst } from '@/lib/proof-assistants/term';
 import type { Rules } from '@/lib/proof-assistants/kernel';
 
 const run = (src: string, rules?: Partial<Rules>) => {
@@ -77,9 +78,10 @@ theorem oops : False := no (Bad.mk no)`;
     expect(run(src, { positivity: false }).map((l) => l.message)).toEqual([undefined, undefined, undefined]);
   });
   it('an argument nobody looked at', () => {
-    const kernel = arithmeticKernel();
-    const { term } = readTerm('@False.elim False', kernel);
-    void term;
+    // From False anything follows, and here the number 0 stands where the proof of False should be.
+    const wrong = { k: 'def' as const, name: 'oops', theorem: true, type: cnst('False'), value: app(cnst('False.elim'), cnst('False'), cnst('Nat.zero')) };
+    expect(() => arithmeticKernel().fork().add(wrong)).toThrow('0 has type Nat, but False is needed');
+    expect(() => arithmeticKernel().fork({ arguments: false }).add(wrong)).not.toThrow();
   });
 });
 

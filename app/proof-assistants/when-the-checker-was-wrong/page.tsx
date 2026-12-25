@@ -60,7 +60,7 @@ export default function CheckerBugsPage() {
           <>Random tests find careless mistakes. Subtle ones have been found by people, and lately by machines, who were looking for them.</>,
         ]}
       >
-        <ModuleLink href="/proof-techniques/proofs-and-computers">Proofs and Computers</ModuleLink>, <ModuleLink href="/logic/soundness-completeness">Soundness and Completeness</ModuleLink>, and <ModuleLink href="/proof-assistants/trusting-a-proof">Trusting a Proof</ModuleLink> for who checks the checker.
+        <ModuleLink href="/proof-techniques/proofs-and-computers">Proofs and Computers</ModuleLink>, <ModuleLink href="/logic/soundness-completeness">True and Provable</ModuleLink>, and <ModuleLink href="/proof-assistants/trusting-a-proof">Trusting a Proof</ModuleLink> for who checks the checker.
       </Closing>
     </ProofAssistantsPageLayout>
   );
