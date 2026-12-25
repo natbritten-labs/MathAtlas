@@ -86,11 +86,13 @@ export function picture(I: readonly Poly[]): Picture {
   const mix = (w: number[]) => rest.reduce((s, p, i) => add(s, scale(p, q(w[i % w.length] + 7 * Math.floor(i / w.length)))), make(2, []));
   const m = meet(mix([3, 5, -2, 11]), mix([2, -7, 13, 4]));
   if (m.shared) return { everything: false, curve, points: [] };
-  const F = rest.map((p) => ({ f: compile(p), size: Math.max(...terms(p).map((t) => Math.abs(Number(t.c.n) / Number(t.c.d)))) }));
+  // a point on the curve is already in the picture
+  const F = [...rest, ...(degree(g) > 0 ? [g] : [])].map((p) => ({ f: compile(p), size: Math.max(...terms(p).map((t) => Math.abs(Number(t.c.n) / Number(t.c.d)))) }));
   const points: [number, number][] = [];
   for (const v of m.meetings) if (v.kind === 'real') {
     const [x, y] = [v.x!.re, v.y!.re];
-    if (F.every(({ f, size }) => Math.abs(f(x, y)) < 1e-5 * size * (1 + Math.abs(x) + Math.abs(y)) ** 4)) points.push([x, y]);
+    const near = F.map(({ f, size }) => Math.abs(f(x, y)) < 1e-5 * size * (1 + Math.abs(x) + Math.abs(y)) ** 4);
+    if (near.slice(0, rest.length).every(Boolean) && !near[rest.length]) points.push([x, y]);
   }
   return { everything: false, curve, points };
 }
@@ -101,7 +103,7 @@ export interface Membership {
   /** For each power 1, 2, …: whether h to that power is in the ideal. Stops at the first that is. */
   powers: boolean[];
 }
-export function membership(I: readonly Poly[], h: Poly, most = 12): Membership | null {
+export function membership(I: readonly Poly[], h: Poly, most = 25): Membership | null {
   const n = h.n;
   const t = variable(n + 1, 0);
   const test = groebner([...I.map(widen), sub(constant(n + 1, 1), mul(t, widen(h)))], 'grevlex', CAPS);

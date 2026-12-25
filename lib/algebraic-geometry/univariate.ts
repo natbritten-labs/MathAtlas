@@ -31,9 +31,10 @@ export function uadd(a: UPoly, b: UPoly, s = B1): UPoly {
   return trim(Array.from({ length: Math.max(a.length, b.length) }, (_, i) => (a[i] ?? B0) + s * (b[i] ?? B0)));
 }
 
-/** The remainder of c·a by b, for a positive c, so that signs are kept. */
-function uprem(a: UPoly, b: UPoly): UPoly {
+/** The remainder of cᵏ·a by b, where c is the size of b's leading number and k the steps taken. As cᵏ is positive, signs are kept. */
+function uprem(a: UPoly, b: UPoly): { r: UPoly; steps: bigint } {
   let r = a.slice();
+  let steps = B0;
   const [lead, d] = [b[b.length - 1], udeg(b)];
   const size = babs(lead);
   const sign = lead < B0 ? -B1 : B1;
@@ -41,8 +42,9 @@ function uprem(a: UPoly, b: UPoly): UPoly {
     const [top, shift] = [r[r.length - 1] * sign, udeg(r) - d];
     r = r.map((c, i) => c * size - (i >= shift ? top * b[i - shift] : B0));
     r = trim(r);
+    steps += B1;
   }
-  return r;
+  return { r, steps };
 }
 /** a / b when the division is exact over the rationals, scaled to be primitive. */
 export function udivide(a: UPoly, b: UPoly): UPoly {
@@ -57,11 +59,35 @@ export function udivide(a: UPoly, b: UPoly): UPoly {
   }
   return uprimitive(out);
 }
+/**
+ * The chain a, b, remainder, remainder, … with each remainder divided by the factor that the theory
+ * of subresultants says it must contain. That keeps the numbers small without hunting for common
+ * factors. Every multiplier is positive, so `turn` = −1 gives a Sturm chain.
+ */
+function remainders(a: UPoly, b: UPoly, turn: 1 | -1): UPoly[] {
+  const chain = [a, b];
+  let [g, h] = [B1, B1];
+  for (let [x, y] = [a, b]; udeg(y) > 0; ) {
+    const drop = BigInt(udeg(x) - udeg(y));
+    const lead = babs(y[y.length - 1]);
+    const by = g * h ** drop;
+    const { r, steps } = uprem(x, y);
+    if (!r.length) break;
+    const up = lead ** (drop + B1 - steps);
+    const next = r.map((c) => (BigInt(turn) * c * up) / by);
+    g = lead;
+    h = drop > B0 ? g ** drop / h ** (drop - B1) : h;
+    chain.push(next);
+    [x, y] = [y, next];
+  }
+  return chain;
+}
 export function ugcd(a: UPoly, b: UPoly): UPoly {
   let [x, y] = [uprimitive(a), uprimitive(b)];
   if (udeg(x) < udeg(y)) [x, y] = [y, x];
-  while (y.length) [x, y] = [y, uprimitive(uprem(x, y))];
-  return x;
+  if (!y.length) return x;
+  const chain = remainders(x, y, 1);
+  return uprimitive(chain[chain.length - 1]);
 }
 
 /** Yun's splitting: factors without repeated roots, each with the multiplicity its roots had. */
@@ -83,13 +109,7 @@ export function squarefreeParts(p: UPoly): { factor: UPoly; multiplicity: number
 }
 
 export function sturmChain(p: UPoly): UPoly[] {
-  const chain = [uprimitive(p, true), uprimitive(uderiv(p), true)];
-  while (chain[chain.length - 1].length > 1) {
-    const r = uprem(chain[chain.length - 2], chain[chain.length - 1]);
-    if (!r.length) break;
-    chain.push(uprimitive(r, true).map((c) => -c));
-  }
-  return chain.filter((c) => c.length);
+  return remainders(uprimitive(p, true), uprimitive(uderiv(p), true), -1).filter((c) => c.length);
 }
 
 const sign = (v: bigint) => (v > B0 ? 1 : v < B0 ? -1 : 0);

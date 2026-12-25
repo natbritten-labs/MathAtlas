@@ -67,6 +67,11 @@ function bprem(a: BPoly, b: BPoly): BPoly {
 export function bgcdY(a: BPoly, b: BPoly): BPoly {
   let [x, y] = [primitivePart(a), primitivePart(b)];
   if (x.length < y.length) [x, y] = [y, x];
+  if (y.length > 1) {
+    // On one vertical line that keeps both leading terms, no common root means no common factor.
+    const [u, v] = [slice(x, BigInt(3)), slice(y, BigInt(3))];
+    if (u[u.length - 1] !== B0 && v[v.length - 1] !== B0 && determinant(sylvester(u, v)) !== B0) return [[B1]];
+  }
   while (y.length > 1) [x, y] = [y, primitivePart(bprem(x, y))];
   return y.length ? [[B1]] : x;
 }

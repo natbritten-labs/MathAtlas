@@ -65,6 +65,8 @@ export interface DoublePoint {
 export const cubicAt = (c: readonly number[], t: number) => ((c[3] * t + c[2]) * t + c[1]) * t + c[0];
 /** The one double point of a cubic (x(t), y(t)), from the two equations x(s) = x(t), y(s) = y(t) divided by s − t. */
 export function doublePoint(x: readonly Q[], y: readonly Q[]): DoublePoint {
+  // without cubic terms the curve is a parabola or a line
+  if (qzero(x[3]) && qzero(y[3])) return { kind: 'none' };
   const det = (i: number, j: number) => qsub(qmul(x[i], y[j]), qmul(x[j], y[i]));
   const D = det(3, 2);
   if (qzero(D)) return { kind: qzero(det(3, 1)) && qzero(det(2, 1)) ? 'none' : 'at infinity' };

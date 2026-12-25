@@ -171,7 +171,8 @@ const normal = (v: C4): C4 => {
   return (abs(top) > 0 ? v.map((z) => div(z, top)) : v) as C4;
 };
 
-export function surfaceFromPoints({ points, pairs }: SixPoints): CubicSurface {
+/** `equation` = false leaves the coefficients out, which takes most of the time. */
+export function surfaceFromPoints({ points, pairs }: SixPoints, equation = true): CubicSurface {
   const H = points.map(homog);
   const trouble: CubicSurface['trouble'] = [];
   for (let i = 0; i < 6; i++) for (let j = i + 1; j < 6; j++) {
@@ -226,7 +227,7 @@ export function surfaceFromPoints({ points, pairs }: SixPoints): CubicSurface {
     return image.join('') === n.join('');
   });
   for (const id of real) lines[id] = realise(lines[id]);
-  return { coefficients: cubicThrough(map), map, lines, real, trouble };
+  return { coefficients: equation ? cubicThrough(map) : [], map, lines, real, trouble };
 }
 
 function conicImage(map: number[][], five: CPoint[]): Line4 {
@@ -398,17 +399,16 @@ const TURNS: number[][][] = [
 });
 const NODES: [number, number][] = [[1, 0], [0, 1], [Math.SQRT1_2, Math.SQRT1_2], [Math.SQRT1_2, -Math.SQRT1_2]];
 
+const [pr, pi] = [new Float64Array(16), new Float64Array(16)];
 /** Value and gradient of a cubic form with complex coefficients at a point, in plain numbers for speed. */
 function formAt(cr: Float64Array, ci: Float64Array, p: Float64Array, out: Float64Array) {
   // p: 4 complex entries; out: value then four partial derivatives, complex
   out.fill(0);
-  const pr: number[][] = [];
-  const pi: number[][] = [];
   for (let a = 0; a < 4; a++) {
     const [x, y] = [p[2 * a], p[2 * a + 1]];
     const [x2, y2] = [x * x - y * y, 2 * x * y];
-    pr.push([1, x, x2, x2 * x - y2 * y]);
-    pi.push([0, y, y2, x2 * y + y2 * x]);
+    pr.set([1, x, x2, x2 * x - y2 * y], 4 * a);
+    pi.set([0, y, y2, x2 * y + y2 * x], 4 * a);
   }
   for (let i = 0; i < 20; i++) {
     const e = MONO4[i];
@@ -423,7 +423,8 @@ function formAt(cr: Float64Array, ci: Float64Array, p: Float64Array, out: Float6
       for (let a = 0; a < 4; a++) {
         const k = e[a] - +(a === which);
         if (!k) continue;
-        const [u, v] = [pr[a][k], pi[a][k]];
+        const u = pr[4 * a + k];
+        const v = pi[4 * a + k];
         const t = r * u - m * v;
         m = r * v + m * u;
         r = t;
@@ -522,10 +523,14 @@ const fromChart = (turn: number[][], z: Float64Array): Line4 => {
 
 export interface LineHunt {
   lines: { line: Line4; real: boolean; copies: number }[];
-  /** True when 27 different lines were found, which for a cubic surface means that it is smooth. */
+  /** True when 27 different lines were found and each of them meets exactly ten others, as on every smooth cubic surface. */
   smooth: boolean;
   /** Lines that ran off or did not settle. */
   lost: number;
+  /** False when some lines crept towards each other so slowly that how many there are is not known. */
+  counted: boolean;
+  /** Every line arrived, the single ones sharply and the multiple ones not, so another road would show nothing new. */
+  clean: boolean;
 }
 let START: { c: number[]; lines: Line4[] } | null = null;
 
@@ -534,7 +539,7 @@ export function huntLines(target: readonly number[]): LineHunt {
   let best: LineHunt | null = null;
   for (const [k, turn] of TURNS.entries()) {
     const h = follow(target, turn, 1.234 + 1.4 * k);
-    if (h.smooth) return h;
+    if (h.smooth || h.clean) return h;
     if (!best || h.lost < best.lost || (h.lost === best.lost && h.lines.length > best.lines.length)) best = h;
   }
   return best!;
@@ -601,6 +606,7 @@ function follow(target: readonly number[], turn: number[][], angle: number): Lin
   }
   const lines: LineHunt['lines'] = [];
   const kept: Float64Array[] = [];
+  const sharp: boolean[] = [];
   // sharp ones first; those that crept towards a multiple line are only known roughly
   ends.sort((a, b) => +b.good - +a.good);
   for (const { z, good } of ends) {
@@ -613,7 +619,11 @@ function follow(target: readonly number[], turn: number[][], angle: number): Lin
     const im = Math.hypot(z[1], z[3], z[5], z[7]);
     const real = im < (good ? 1e-6 : 1e-2) * (1 + Math.hypot(...z));
     kept.push(z);
+    sharp.push(good);
     lines.push({ line: real ? realise(fromChart(turn, Float64Array.from(z, (v, i) => (i % 2 ? 0 : v)))) : fromChart(turn, z), real, copies: 1 });
   }
-  return { lines, smooth: lines.length === 27 && lost === 0, lost };
+  const L = lines.map((l) => l.line);
+  const smooth = L.length === 27 && lost === 0 && L.every((a, i) => L.filter((b, j) => i !== j && skewness(a, b) < 1e-6).length === 10);
+  // a line on its own would have settled sharply
+  return { lines, smooth, lost, counted: sharp.every((s, i) => s || lines[i].copies > 1), clean: lost === 0 && sharp.every((s, i) => s === (lines[i].copies === 1)) };
 }

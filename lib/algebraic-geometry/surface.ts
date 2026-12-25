@@ -9,11 +9,15 @@
  */
 import { degree, diff, terms, type Poly } from './poly';
 import { qnum } from './rational';
+import { withoutRepeats } from './squarefree';
 
 export const MAX_SURFACE_DEGREE = 8;
 /** Steps along one ray before giving up, and the shortest piece looked at, as a share of the ray. */
 const STEPS = 64;
 const SHORTEST = 1 / 4096;
+/** Values smaller than this share of the largest on the ray count as zero. The shader, with shorter numbers, needs more. */
+const NOISE = 1e-12;
+export const SHADER_NOISE = 4e-7;
 
 const choose = (n: number, k: number) => {
   let c = 1;
@@ -53,6 +57,7 @@ export function restrict(b: ArrayLike<number>, from: number, to: number): Float6
   for (let k = 1; k <= d; k++) for (let i = 0; i <= d - k; i++) c[i] = c[i] * (1 - s) + c[i + 1] * s;
   return c;
 }
+/** Sign changes, or −1 when every value is within the noise: there the ray runs along the surface. */
 function variations(c: ArrayLike<number>, noise: number): number {
   let [n, last] = [0, 0];
   for (let i = 0; i < c.length; i++) {
@@ -60,7 +65,7 @@ function variations(c: ArrayLike<number>, noise: number): number {
     if (s && last && s !== last) n++;
     if (s) last = s;
   }
-  return n;
+  return last ? n : -1;
 }
 const evalB = (b: ArrayLike<number>, t: number) => {
   // Horner's scheme for the Bernstein basis
@@ -74,13 +79,13 @@ const evalB = (b: ArrayLike<number>, t: number) => {
   return d ? v + p * t * b[d] : b[0];
 };
 
-/** The first root in [from, 1], or −1. A piece still undecided at the shortest length counts as a hit: the surface touches the ray there. */
-export function firstRoot(b: ArrayLike<number>, from = 0): number {
+/** The first root in [0, 1], or −1. A piece still undecided at the shortest length counts as a hit: the surface touches the ray there. */
+export function firstRoot(b: ArrayLike<number>, share = NOISE): number {
   let size = 0;
   for (let i = 0; i < b.length; i++) size = Math.max(size, Math.abs(b[i]));
   if (!(size > 0)) return -1;
-  const noise = 1e-7 * size;
-  let [a, h] = [from, 1 - from];
+  const noise = share * size;
+  let [a, h] = [0, 1];
   for (let i = 0; i < STEPS && a < 1; i++) {
     const to = Math.min(1, a + h);
     const c = restrict(b, a, to);
@@ -99,10 +104,10 @@ export function firstRoot(b: ArrayLike<number>, from = 0): number {
         else hi = m;
       }
       return (lo + hi) / 2;
-    } else if (h <= SHORTEST) return a + h / 2;
+    } else if (v < 0 || h <= SHORTEST) return (a + to) / 2;
     else h /= 2;
   }
-  return -1;
+  return a < 1 ? a : -1;
 }
 
 /** How a polynomial is handed to the shader: a fixed list of monomials, with coefficients that can change every frame. */
@@ -128,9 +133,11 @@ export function coefficientsFor(shape: SurfaceShape, p: Poly): number[] {
   const big = Math.max(...c.map(Math.abs), 1e-300);
   return c.map((v) => v / big);
 }
+/** Repeated factors are taken once: they have the same points, and would leave the surface without a side or a slope. */
 export const surfaceData = (p: Poly): SurfaceData => {
-  const shape = surfaceShape(p);
-  return { ...shape, coefficients: coefficientsFor(shape, p) };
+  const once = withoutRepeats(p);
+  const shape = surfaceShape(once);
+  return { ...shape, coefficients: coefficientsFor(shape, once) };
 };
 
 const num = (v: number) => (Number.isInteger(v) ? `${v}.0` : `${v}`);

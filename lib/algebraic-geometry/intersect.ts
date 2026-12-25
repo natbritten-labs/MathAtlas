@@ -7,10 +7,10 @@
  */
 import { polyRoots } from '@/lib/complex/polynomial';
 import { abs, add as cadd, mul as cmul, scale as cscale, type Complex } from '@/lib/complex/arithmetic';
-import { degree, homogenize, make, substitute, terms, type Poly } from './poly';
+import { compile, degree, diff, homogenize, make, primitive, substitute, terms, type Poly } from './poly';
 import { resultantY, toBPoly } from './bivariate';
 import { q, qnum, Q0, qadd, qmul } from './rational';
-import { complexRoots, squarefreeParts, udeg } from './univariate';
+import { complexRoots, countRoots, squarefreeParts, sturmChain, trim, udeg, ugcd, uprimitive, type UPoly } from './univariate';
 
 export interface Meeting {
   /** Coordinates x : y : z, scaled so that the largest has size 1. */
@@ -36,7 +36,42 @@ function move(p: Poly, m: M3): Poly {
 }
 const flat = (p: Poly): Poly => make(2, terms(p).map((t) => ({ e: t.e.slice(0, 2), c: t.c })));
 
-const real = (z: Complex, tol: number) => Math.abs(z.im) < tol;
+/** The directions in which both curves run to infinity, from the terms of highest degree. Which they are, and how many, is exact. */
+function commonDirections(f: Poly, g: Poly): [Complex, Complex][] {
+  const [a, b] = [f, g].map((p): UPoly => {
+    const d = degree(p);
+    const u: UPoly = new Array<bigint>(d + 1).fill(BigInt(0));
+    const top = make(2, terms(p).filter((t) => t.e[0] + t.e[1] === d));
+    for (const t of terms(primitive(top))) u[t.e[0]] = t.c.n;
+    return u;
+  });
+  const out: [Complex, Complex][] = [];
+  const [one, zero] = [{ re: 1, im: 0 }, { re: 0, im: 0 }];
+  if (a[a.length - 1] === BigInt(0) && b[b.length - 1] === BigInt(0)) out.push([one, zero]);
+  const shared = ugcd(uprimitive(trim(a)), uprimitive(trim(b)));
+  for (const { factor } of squarefreeParts(shared)) for (const t of complexRoots(factor)) out.push([t, one]);
+  return out;
+}
+/** How far a point is from the point (u : v : 0), as the size of their cross product. */
+function awayFrom(p: readonly Complex[], [u, v]: [Complex, Complex]): number {
+  const s = Math.hypot(abs(u), abs(v));
+  const cross = cadd(cmul(p[0], v), cscale(cmul(p[1], u), -1));
+  return (abs(cross) + abs(p[2]) * s) / s;
+}
+
+/** A few Newton steps in the original coordinates, kept only while they stay close and help. */
+function polish(f: Poly, g: Poly, x: Complex, y: Complex): [Complex, Complex] {
+  const [F, G, Fx, Fy, Gx, Gy] = [f, g, diff(f, 0), diff(f, 1), diff(g, 0), diff(g, 1)].map((p) => compile(p));
+  let [a, b] = [x.re, y.re];
+  for (let i = 0; i < 6; i++) {
+    const [u, v, p, r, s, t] = [F(a, b), G(a, b), Fx(a, b), Fy(a, b), Gx(a, b), Gy(a, b)];
+    const det = p * t - r * s;
+    const [da, db] = [(u * t - v * r) / det, (v * p - u * s) / det];
+    if (!Number.isFinite(da + db) || Math.hypot(a - da - x.re, b - db - y.re) > 1e-3 * (1 + Math.hypot(x.re, y.re))) return [x, y];
+    [a, b] = [a - da, b - db];
+  }
+  return [{ re: a, im: 0 }, { re: b, im: 0 }];
+}
 
 function solve(f: Poly, g: Poly, m: M3): Intersection | null {
   const [F, G] = [toBPoly(flat(move(f, m))), toBPoly(flat(move(g, m)))];
@@ -52,8 +87,12 @@ function solve(f: Poly, g: Poly, m: M3): Intersection | null {
   });
   const at = (b: number[][], x: Complex) => b.map((u) => u.reduceRight<Complex>((v, c) => cadd(cmul(v, x), { re: c, im: 0 }), { re: 0, im: 0 }));
   const meetings: Meeting[] = [];
-  for (const { factor, multiplicity } of squarefreeParts(R))
-    for (const X of complexRoots(factor)) {
+  const realX = new Set<Meeting>();
+  for (const { factor, multiplicity } of squarefreeParts(R)) {
+    // Sturm's theorem says how many of these are real, so rounding does not have to
+    const Xs = complexRoots(factor).sort((u, v) => Math.abs(u.im) / (1 + abs(u)) - Math.abs(v.im) / (1 + abs(v)));
+    const reals = countRoots(sturmChain(factor));
+    for (const [i, X] of Xs.entries()) {
       const [a, b] = cols.map((c) => at(c, X));
       const [ya, yb] = [polyRoots(a), polyRoots(b)];
       // The common root: the closest pair of roots, one from each curve.
@@ -67,18 +106,33 @@ function solve(f: Poly, g: Poly, m: M3): Intersection | null {
       const top = raw.reduce((s, z) => (abs(z) > abs(s) ? z : s));
       const inv = { re: top.re / abs(top) ** 2, im: -top.im / abs(top) ** 2 };
       const p = raw.map((z) => cmul(z, inv)) as [Complex, Complex, Complex];
-      const tol = multiplicity > 1 ? 2e-4 : 1e-6;
-      const isReal = real(X, 1e-7 * Math.max(1, Math.abs(X.re)));
-      const infinite = abs(p[2]) < tol;
-      const w = 1 / (abs(p[2]) ** 2 || 1);
-      const over = (z: Complex) => cscale(cmul(z, { re: p[2].re, im: -p[2].im }), w);
-      meetings.push({
-        at: p,
-        multiplicity,
-        kind: infinite ? (isReal ? 'infinite' : 'complex-infinite') : isReal ? 'real' : 'complex',
-        ...(infinite ? {} : { x: over(p[0]), y: over(p[1]) }),
-      });
+      const found: Meeting = { at: p, multiplicity, kind: 'complex' };
+      if (i < reals) realX.add(found);
+      meetings.push(found);
     }
+  }
+  // Each common direction is one meeting at infinity; the nearest one is it.
+  const far = new Set<Meeting>();
+  for (const way of commonDirections(f, g)) {
+    const left = meetings.filter((m) => !far.has(m));
+    if (left.length) far.add(left.reduce((s, m) => (awayFrom(m.at, way) < awayFrom(s.at, way) ? m : s)));
+  }
+  for (const m of meetings) {
+    const [isReal, infinite] = [realX.has(m), far.has(m)];
+    m.kind = infinite ? (isReal ? 'infinite' : 'complex-infinite') : isReal ? 'real' : 'complex';
+    if (infinite) continue;
+    const w = 1 / (abs(m.at[2]) ** 2 || 1e-300);
+    const over = (z: Complex) => cscale(cmul(z, { re: m.at[2].re, im: -m.at[2].im }), w);
+    [m.x, m.y] = [over(m.at[0]), over(m.at[1])];
+    if (isReal) {
+      m.x.im = m.y.im = 0;
+    }
+  }
+  const simple = meetings.filter((m) => m.kind === 'real' && m.multiplicity === 1);
+  const better = simple.map((m) => polish(f, g, m.x!, m.y!));
+  // two that end in one place were too close together to improve
+  const alone = better.map(([x, y], i) => better.every(([u, v], j) => i === j || Math.hypot(x.re - u.re, y.re - v.re) > 1e-9 * (1 + Math.hypot(x.re, y.re))));
+  simple.forEach((m, i) => alone[i] && ([m.x, m.y] = better[i]));
   return { shared: false, expected: df * dg, meetings, total: meetings.reduce((s, v) => s + v.multiplicity, 0) };
 }
 
