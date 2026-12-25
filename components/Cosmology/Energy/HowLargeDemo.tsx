@@ -5,8 +5,9 @@ import { ActionButton, DemoControls, DemoFrame, DemoStat } from '@/components/sh
 import { sigma8 } from '@/lib/cosmology/structure';
 import { flatUniverse, growth, OURS } from '@/lib/cosmology/universe';
 import { ripplesOf } from '@/lib/cosmology/web';
-import { Callout, chart, clamp, fmt, INK, Key, label, LabeledSlider, Legend, Pair, Panel, sci, SMALL, Stage } from '../shared/kit';
+import { Callout, chart, clamp, fmt, INK, Key, LabeledSlider, Legend, Pair, Panel, sci, Stage } from '../shared/kit';
 import { paintBox } from '../Web/paintBox';
+import { Growing } from '../Web/Growing';
 import { useBox } from '../Web/useBox';
 
 const MIX = { matter: 0.315, baryons: 0.049, h: 0.674, streaming: 0 };
@@ -34,7 +35,8 @@ export function HowLargeDemo() {
   const f = share(x);
   return (
     <DemoFrame>
-      <div ref={box}>
+      <div ref={box} className="relative">
+        <Growing progress={sim.progress} ready={sim.ready} />
         <Pair>
           <Panel title="The far future with this much dark energy">
             <Stage
@@ -42,7 +44,7 @@ export function HowLargeDemo() {
               height={(w) => clamp(w * 0.92, 310, 400)}
               draw={(ctx, w, h) => {
                 const b = sim.boxes[0];
-                if (!sim.ready || !b) return label(ctx, 'Growing…', w / 2, h / 2, INK.dim, 'center', SMALL);
+                if (!b) return;
                 if (picture.current?.v !== sim.version) {
                   const cv = picture.current?.cv ?? document.createElement('canvas');
                   paintBox(b, cv);

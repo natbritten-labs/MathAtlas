@@ -7,6 +7,7 @@ import { sigma8 } from '@/lib/cosmology/structure';
 import { flatUniverse, yearsAt } from '@/lib/cosmology/universe';
 import { Callout, clamp, fmt, INK, Key, label, LabeledSlider, Legend, PlayButtons, SMALL, Stage, years } from '../shared/kit';
 import { ripplesOf } from '@/lib/cosmology/web';
+import { Growing } from './Growing';
 import { useBox } from './useBox';
 import { paintBox } from './paintBox';
 
@@ -24,17 +25,17 @@ export function GrowWebDemo() {
   const rough = useMemo(() => sigma8(ripplesOf(u, recipe)) * Math.sqrt(mix.loud), [u, recipe, mix.loud]);
   const sim = useBox(() => [{ dim: 2, side: 256, mesh: 512, width: SIDE, u, mix: recipe, loud: mix.loud, seed }], `${mix.dark}|${mix.loud}|${seed}`, box);
   const b = sim.boxes[0];
-  // Counted whenever the picture changes.
-  const count = useMemo(() => (b ? census(b, 10, 0.2) : null), [b, sim.version]); // eslint-disable-line react-hooks/exhaustive-deps
+  const count = useMemo(() => (b ? census(b, 10, 0.2) : null), [b]);
   const set = (part: Partial<typeof mix>) => setMix((m) => ({ ...m, ...part }));
   return (
     <DemoFrame>
-      <div ref={box}>
+      <div ref={box} className="relative">
+        <Growing progress={sim.progress} ready={sim.ready} />
         <Stage
           label="Matter in a slab of the universe, drawn together by gravity into threads and knots"
           height={(w) => clamp(w * 0.62, 340, 520)}
           draw={(ctx, w, h) => {
-            if (!sim.ready || !b) return label(ctx, 'Growing 13.8 billion years of structure…', w / 2, h / 2, INK.dim, 'center', SMALL);
+            if (!b) return;
             if (picture.current?.v !== sim.version) {
               const cv = picture.current?.cv ?? document.createElement('canvas');
               paintBox(b, cv);
@@ -79,9 +80,9 @@ export function GrowWebDemo() {
           <DemoStat value={fmt(rough, 2)} label="roughness σ_{8} today; measured: about 0.81" />
         </div>
         <Callout>
-          {sim.a < 0.12 ? <>Almost smooth. Places with a little more matter pull a little harder, and so they get more.</> : mix.dark < 0.03 ? <>Without dark matter the ripples were kept small by the pressure of light until the fog cleared, and what is left has had too little weight and time. Almost nothing has formed. No galaxies, and nobody to look at them.</> : mix.dark > 0.8 ? <>With matter only, gravity never lets go. The knots are larger and the web is coarser than in the real sky, and the galaxies in it would move much too fast.</> : mix.loud > 2.5 ? <>Strong ripples collapse early into heavy clumps.</> : mix.loud < 0.4 ? <>Weak ripples: the web comes late, and it stays thin.</> : sim.a > 0.95 ? <>Threads, knots and great voids. Maps of real galaxies look like this too. Dark energy has nearly stopped the growth by now: things that are not yet falling together never will.</> : <>First sheets and threads, then knots where threads meet. Matter flows along the threads, and the voids empty.</>}
+          {!sim.ready ? <>The computer starts from the tiny ripples of the young universe and lets gravity do the rest.</> : sim.a < 0.12 ? <>Almost smooth. Places with a little more matter pull a little harder, and so they get more.</> : mix.dark < 0.03 ? <>Without dark matter the ripples were kept small by the pressure of light until the fog cleared, and what is left has had too little weight and time. Almost nothing has formed. No galaxies, and nobody to look at them.</> : mix.dark > 0.8 ? <>With matter only, gravity never lets go. The knots are larger and the web is coarser than in the real sky, and the galaxies in it would move much too fast.</> : mix.loud > 2.5 ? <>Strong ripples collapse early into heavy clumps.</> : mix.loud < 0.4 ? <>Weak ripples: the web comes late, and it stays thin.</> : sim.a > 0.95 ? <>Threads, knots and great voids. Maps of real galaxies look like this too. Dark energy has nearly stopped the growth by now: things that are not yet falling together never will.</> : <>First sheets and threads, then knots where threads meet. Matter flows along the threads, and the voids empty.</>}
         </Callout>
-        <p className="text-xs leading-relaxed text-muted-foreground">65,536 particles that move live in your browser, with the ripples that Planck measured as their start. The world here is flat, so its particles are long rods seen from the end. This makes the threads finer than in space, and the numbers in the second and third box larger. Stars and gas pressure are left out.</p>
+        <p className="text-xs leading-relaxed text-muted-foreground">65,536 particles that move live in your browser, with the ripples that Planck measured as their start. The world here is flat, so its particles are long rods seen from the end. This makes the threads finer than in space, and the numbers in the second and third box larger. Stars and gas pressure are left out. The roughness comes from a simple formula for the ripples and is good to about 4%.</p>
       </DemoControls>
     </DemoFrame>
   );

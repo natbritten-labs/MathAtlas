@@ -290,7 +290,7 @@ export function measurePower(b: Box): { k: number; power: number }[] {
  * empty. A mesh finer than the spacing of the particles is first averaged down to it, or the gaps
  * between them would count as voids.
  */
-export function census(b: Box, over = 5, empty = 0.2): { clumped: number; void: number } {
+export function census(b: Pick<Box, 'dim' | 'side' | 'mesh'> & { density: ArrayLike<number> }, over = 5, empty = 0.2): { clumped: number; void: number } {
   const n = b.mesh;
   const q = Math.max(1, Math.round(n / b.side));
   const m = n / q;

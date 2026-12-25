@@ -1,10 +1,10 @@
 import { sky } from './boltzmann';
+import { preference, shifted } from './fits';
 import { skyMap } from './map';
 import { cook, STANDARD_NUCLEI } from './nuclei';
 import type { Recipe } from './recombination';
 import { ripple } from './ripple';
 import { improve } from './skyfit';
-import { growBox, type BoxPlan } from './web';
 
 /** Calculations long enough to be handed to a worker. Inputs and answers are plain data. */
 const TASKS = {
@@ -17,8 +17,8 @@ const TASKS = {
   nuclei: ({ etas, families }: { etas: readonly number[]; families: number }) => etas.map((eta10) => cook({ ...STANDARD_NUCLEI, eta10, families }).final),
   /** One step towards the recipe that fits Planck's spectra. */
   improve: ({ recipe }: { recipe: Recipe }) => improve(recipe),
-  /** Boxes of matter after so many steps. */
-  grow: ({ plans, steps }: { plans: BoxPlan[]; steps: number }) => plans.map((p) => growBox(p, steps)),
+  /** Evidence for changing dark energy when the supernovae nearer than `below` are shifted by each amount. */
+  shifts: ({ amounts, below }: { amounts: readonly number[]; below: number }) => amounts.map((s) => [s, preference({ supernovae: true, rulers: true, cmb: true }, shifted(s, below)).sigmas] as [number, number]),
   ripple: ({ recipe, width, frames }: { recipe: Recipe; width: number; frames: number }) => ripple(recipe, width, frames),
 };
 export type TaskName = keyof typeof TASKS;

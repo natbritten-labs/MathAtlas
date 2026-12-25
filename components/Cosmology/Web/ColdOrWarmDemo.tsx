@@ -2,10 +2,10 @@
 
 import { useMemo, useRef, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoStat } from '@/components/shared/DemoControls';
-import type { Box } from '@/lib/cosmology/nbody';
 import { grownToday, ripple, transfer } from '@/lib/cosmology/structure';
 import { OURS } from '@/lib/cosmology/universe';
-import { Callout, chart, clamp, fmt, INK, Key, label, LabeledSlider, Legend, Pair, Panel, PlayButtons, SMALL, Stage, trace } from '../shared/kit';
+import { Callout, chart, clamp, fmt, INK, Key, LabeledSlider, Legend, Pair, Panel, PlayButtons, Stage, trace } from '../shared/kit';
+import { Growing } from './Growing';
 import { useBox } from './useBox';
 import { paintBox } from './paintBox';
 
@@ -27,9 +27,9 @@ export function ColdOrWarmDemo() {
   const sim = useBox(() => [COLD, warm].map((mix) => ({ dim: 2, side: 256, mesh: 256, width: SIDE, u: OURS, mix, loud: 1, seed })), `${log}|${seed}`, box);
   const pictures = useRef<{ v: number; cv: HTMLCanvasElement[] }>({ v: -1, cv: [] });
   const draw = (i: 0 | 1) => (ctx: CanvasRenderingContext2D, w: number, h: number) => {
-    if (!sim.ready) return label(ctx, 'Growing…', w / 2, h / 2, INK.dim, 'center', SMALL);
+    if (!sim.ready) return;
     if (pictures.current.v !== sim.version) {
-      pictures.current = { v: sim.version, cv: sim.boxes.map((b: Box, j) => { const cv = pictures.current.cv[j] ?? document.createElement('canvas'); paintBox(b, cv); return cv; }) };
+      pictures.current = { v: sim.version, cv: sim.boxes.map((b, j) => { const cv = pictures.current.cv[j] ?? document.createElement('canvas'); paintBox(b, cv); return cv; }) };
     }
     const side = Math.max(w, h);
     ctx.drawImage(pictures.current.cv[i], (w - side) / 2, (h - side) / 2, side, side);
@@ -43,7 +43,8 @@ export function ColdOrWarmDemo() {
   const mass = ((4 / 3) * Math.PI * (Math.PI / half) ** 3 * 2.775e11 * 0.315) / 0.674;
   return (
     <DemoFrame>
-      <div ref={box}>
+      <div ref={box} className="relative">
+        <Growing progress={sim.progress} ready={sim.ready} />
         <Pair>
           <Panel title="Cold: heavy, slow particles"><Stage label="Web of cold dark matter" height={(w) => clamp(w * 0.85, 280, 400)} draw={draw(0)} /></Panel>
           <Panel title={`Your particles: ${keV < 1 ? `${fmt(keV * 1000, 0)} eV` : `${fmt(keV, 1)} keV`}`}><Stage label="Web of the chosen dark matter" height={(w) => clamp(w * 0.85, 280, 400)} draw={draw(1)} /></Panel>

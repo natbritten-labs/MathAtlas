@@ -3,7 +3,7 @@ import { classify, distances, flatUniverse, growth, hubbleGyr, OURS, redshiftAt,
 import { comoving, history } from '@/lib/relativity/cosmology';
 import { fateGrid, lifeOf, momentAt } from '@/lib/cosmology/build';
 import { sigma8, transfer } from '@/lib/cosmology/structure';
-import { growBox, plant, ripplesOf, STEPS } from '@/lib/cosmology/web';
+import { makeGrower, plant, ripplesOf, sizeAt, STEPS } from '@/lib/cosmology/web';
 import { measurePower, seedBox, stepBox, transformMesh } from '@/lib/cosmology/nbody';
 import { matterTransfer } from '@/lib/cosmology/boltzmann';
 import { PLANCK, thermal } from '@/lib/cosmology/recombination';
@@ -150,10 +150,17 @@ describe('the cosmic web', () => {
     expect(bare).toBeLessThan(0.25);
     expect(ours).toBeGreaterThan(0.75);
     const start = plant(plan(0.314));
-    const end = growBox(plan(0.314), STEPS);
-    expect(end.a).toBeCloseTo(1, 9);
-    const rms = (d: Float64Array) => Math.sqrt(d.reduce((s, v) => s + v * v, 0) / d.length);
+    const grow = makeGrower();
+    // In portions, as the page asks for them.
+    expect(grow({ id: 1, plans: [plan(0.314)], to: 0 }).step).toBe(0);
+    expect(grow({ id: 2, to: 30 }).step).toBe(30);
+    const last = grow({ id: 3, to: STEPS + 5 });
+    expect([last.id, last.step, sizeAt(last.step)]).toEqual([3, STEPS, expect.closeTo(1, 9)]);
+    const end = last.frames[0];
+    expect(end.picture.length).toBe(4 * end.mesh ** 2);
+    expect(end.picture.every((v, i) => i % 4 !== 3 || v === 255)).toBe(true);
+    const rms = (d: ArrayLike<number>) => Math.sqrt(Array.from(d).reduce((s, v) => s + v * v, 0) / d.length);
     expect(rms(end.density)).toBeGreaterThan(10 * rms(start.density));
-    expect(growBox(plan(0.049), STEPS).density.every(Number.isFinite)).toBe(true);
+    expect(grow({ id: 4, plans: [plan(0.049)], to: STEPS }).frames[0].density.every(Number.isFinite)).toBe(true);
   });
 });

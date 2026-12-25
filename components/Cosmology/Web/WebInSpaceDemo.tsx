@@ -3,12 +3,13 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { ActionButton, DemoControls, DemoFrame, DemoStat, ToggleButton } from '@/components/shared/DemoControls';
-import type { Box } from '@/lib/cosmology/nbody';
 import { flatUniverse, yearsAt } from '@/lib/cosmology/universe';
+import { shade } from '@/lib/cosmology/paint';
+import type { Frame } from '@/lib/cosmology/web';
 import { Callout, fmt, Key, LabeledSlider, Legend, PlayButtons, years } from '../shared/kit';
 import { View3 } from '../shared/View3';
+import { Growing } from './Growing';
 import { useBox } from './useBox';
-import { shade } from './paintBox';
 
 const L = 100;
 /** The same in three dimensions: a cube of universe that can be turned while it grows. */
@@ -27,12 +28,12 @@ export function WebInSpaceDemo() {
     holder,
     12,
   );
-  const b: Box | undefined = sim.boxes[0];
+  const b: Frame | undefined = sim.boxes[0];
   const drawn = useRef('');
   const want = `${sim.version}|${clumps}|${thick}`;
   const total = b ? b.x.length / 3 : 0;
   // Density at each particle, from the mesh cell it is in.
-  const dense = useCallback((box: Box, i: number) => {
+  const dense = useCallback((box: Frame, i: number) => {
     const n = box.mesh;
     const c = (v: number) => Math.min(n - 1, Math.floor(v * n));
     return 1 + box.density[c(box.x[3 * i]) + n * (c(box.x[3 * i + 1]) + n * c(box.x[3 * i + 2]))];
@@ -42,12 +43,11 @@ export function WebInSpaceDemo() {
     let s = 0;
     for (let i = 0; i < total; i++) if (dense(b, i) > 10) s++;
     return s / total;
-    // The box is changed in place; the version tells when.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [b, sim.version, total, dense]);
+  }, [b, total, dense]);
   return (
     <DemoFrame>
-      <div ref={holder}>
+      <div ref={holder} className="relative">
+        <Growing progress={sim.progress} ready={sim.ready} />
         <View3
           label="A cube of the universe filled with particles that gather in threads and knots"
           height={440}
