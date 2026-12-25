@@ -2081,7 +2081,7 @@ export const MATH_MODULES = [
     features: [
       'A real proof checker in your browser, with a parser, an elaborator, a kernel and a second kernel written another way',
       'A proof board for logic and numbers, with any goal you type in',
-      'Seven ways to cheat, with switches for the rules that stop them',
+      'Eight ways to cheat, with switches for the rules that stop them',
       'A map of all 8,791 files of Mathlib, with what each theorem rests on',
       'Dated records of the Lean kernel bugs and the million-line proofs of 2026',
     ],

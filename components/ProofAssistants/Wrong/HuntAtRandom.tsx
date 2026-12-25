@@ -41,10 +41,11 @@ function EveryTest({ log, count }: { log: Report['log']; count: number }) {
     c.width = Math.round(width * scale);
     c.height = Math.round(height * scale);
     g.scale(scale, scale);
-    // Disagreements last and a little larger, so that a single one can be seen.
+    // Disagreements last, and larger while they are rare, so that a single one can be seen.
+    const rare = log.filter((x) => x === 'differ').length < 30;
     for (const pass of [false, true]) for (let i = 0; i < count; i++) {
       if ((log[i] === 'differ') !== pass) continue;
-      const more = pass ? 0.8 : 0;
+      const more = pass && rare ? 0.8 : 0;
       g.fillStyle = DOTS[log[i]];
       g.fillRect((i % columns) * size - more, Math.floor(i / columns) * size - more, size * 0.82 + 2 * more, size * 0.82 + 2 * more);
     }
