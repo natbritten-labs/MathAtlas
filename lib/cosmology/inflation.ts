@@ -1,3 +1,6 @@
+import { gaussians, transformMesh } from './nbody';
+
+
 /**
  * Inflation with one field rolling down a hill. Units: the reduced Planck mass is 1. Time is counted
  * in e-folds N, the logarithm of how much space has grown.
@@ -107,4 +110,48 @@ export function foldsNeeded(energy: number): number {
   const a = Math.cbrt(3.909 / 106.75) * (2.3486e-13 / T);
   const h0 = 1.4368e-42; // 67.36 km/s/Mpc in GeV
   return Math.log((a * H) / h0);
+}
+/** Distance to the oldest light, and how far light had come when it set out, Mpc as measured today (Planck's universe). */
+export const SKY = { distance: 13869, before: 281 } as const;
+/** How far one place could have influenced another before the oldest light set out, with some e-folds of inflation first. Mpc today. */
+export const contact = (energy: number, folds: number) => SKY.before + (299792.458 / 67.36) * (Math.exp(folds) - 1) * Math.exp(-foldsNeeded(energy));
+/** Angle in the sky (radians) up to which two points can have been in contact, and the number of separate regions that leaves. */
+export function regions(reach: number): { angle: number; patches: number } {
+  const half = Math.asin(Math.min(1, reach / SKY.distance));
+  return { angle: 2 * half, patches: reach >= SKY.distance ? 1 : 2 / (1 - Math.cos(half)) };
+}
+
+/**
+ * Quantum ripples of a field during inflation, for a wave that is q = k/(aH) in size: two independent
+ * solutions of the field equation in a space that grows exponentially. For small q the first stands still at 1.
+ */
+export const ripples = (q: number): [number, number] => [Math.cos(q) + q * Math.sin(q), Math.sin(q) - q * Math.cos(q)];
+/** Typical height of such a wave compared with its frozen height. */
+export const rippleHeight = (q: number) => Math.sqrt(1 + q * q);
+/** A square of such ripples, n cells wide, that grows along with space. `frame` fills in the picture at a given aH (in waves per side). */
+export function rippleField(n: number, seed: number) {
+  const g = gaussians(seed);
+  const [ar, ai, br, bi] = Array.from({ length: 4 }, () => Float64Array.from({ length: n * n }, () => g()));
+  const re = new Float64Array(n * n);
+  const im = new Float64Array(n * n);
+  return (rate: number, tilt: number): Float64Array => {
+    for (let y = 0; y < n; y++)
+      for (let x = 0; x < n; x++) {
+        const i = x + n * y;
+        const k = Math.hypot(x <= n / 2 ? x : x - n, y <= n / 2 ? y : y - n);
+        if (!k || k > n / 2 - 1) {
+          re[i] = im[i] = 0;
+          continue;
+        }
+        const [c, s] = ripples(k / rate);
+        // 1/k makes every size equally strong on a flat sheet; the tilt takes a little from the small ones.
+        const h = (k / 4) ** ((tilt - 1) / 2) / k / 10;
+        re[i] = h * (ar[i] * c + br[i] * s);
+        im[i] = h * (ai[i] * c + bi[i] * s);
+      }
+    transformMesh(re, im, n, 2, true);
+    // The inverse transform divides by the number of cells.
+    for (let i = 0; i < re.length; i++) re[i] *= n * n;
+    return re;
+  };
 }
