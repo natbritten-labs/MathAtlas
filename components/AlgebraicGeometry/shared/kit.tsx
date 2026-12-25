@@ -8,7 +8,7 @@ import { label } from '@/components/Mechanics/shared/canvas';
 export { DemoCallout } from '@/components/QuantumMechanics/shared/kit';
 export { Key, Legend, clamp, disc, fmt, line, polyline, useSimLoop } from '@/components/WavesAndOptics/shared/kit';
 export { label };
-export { useStill, several } from '@/components/Fractals/shared/kit';
+export { count, useStill, several } from '@/components/Fractals/shared/kit';
 
 /**
  * Colour code for the Algebraic Geometry demos, the same in every lesson:
