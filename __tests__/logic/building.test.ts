@@ -9,7 +9,8 @@ import { isTautology } from '@/lib/logic/truth';
 import { JEANDEL_RAO, repeating, fits } from '@/lib/logic/wang';
 import { converse } from '@/lib/logic/epistemic';
 import { deal } from '@/components/Logic/Modal/BuriedChest';
-import { judge, PEANO } from '@/components/Logic/Incompleteness/IncompletenessLandscapeDemo';
+import { wilson } from '@/lib/logic/puzzles';
+import { judge, PEANO, resident } from '@/components/Logic/Incompleteness/IncompletenessLandscapeDemo';
 
 describe('the catalogue of small formulas', () => {
   const fs = formulasUpTo(6);
@@ -96,7 +97,21 @@ describe('demo helpers', () => {
     expect(seen).toBe(7);
     expect(judge(PEANO)).toEqual({ consistent: true, listed: true, arithmetic: true, complete: false });
     expect(judge({ ...PEANO, doom: true }).consistent).toBe(true);
+    // Each region holds the theory that is shown there, and only two are empty.
+    let empty = 0;
+    for (const c of [true, false]) for (const l of [true, false]) for (const a of [true, false]) {
+      const t = resident(c, l, a);
+      if (t) expect(judge(t)).toMatchObject({ consistent: c, listed: l, arithmetic: a });
+      else empty++;
+    }
+    expect(empty).toBe(2);
     expect(judge({ ...PEANO, doom: true, con: 1 }).consistent).toBe(false);
+  });
+  it('gives sensible ranges for shares, also at the ends', () => {
+    expect(wilson(40, 80).map((x) => x.toFixed(3))).toEqual(['0.393', '0.607']);
+    expect(wilson(0, 80)[0]).toBe(0);
+    expect(wilson(0, 80)[1]).toBeCloseTo(0.0458, 3);
+    expect(wilson(80, 80)[1]).toBeCloseTo(1, 9);
   });
   it('finds no small repeating block among the eleven tiles', () => {
     expect(repeating(JEANDEL_RAO, 4)).toEqual({ block: null, unsettled: 0 });

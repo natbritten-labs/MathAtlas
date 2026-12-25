@@ -17,6 +17,8 @@ const SETS: Record<string, readonly Tile[]> = {
 };
 const REPEAT = 6;
 const MOST = 12;
+/** Quick enough to lay without a worker. */
+const atOnce = (ts: readonly Tile[], n: number) => n <= 8 || (ts === JEANDEL_RAO && n <= 18);
 const keyOf = (ts: readonly Tile[], n: number) => `${ts.map((t) => t.join('')).join()}|${n}`;
 
 function Square({ t, x, y, s, digits = false }: { t: Tile; x: number; y: number; s: number; digits?: boolean }) {
@@ -43,12 +45,12 @@ export function WangTiles() {
   const again = useJob('repeat');
   const key = keyOf(tiles, n);
   // Small squares are laid at once; the worker takes the rest.
-  const quick = useMemo(() => (n <= 8 || tiles === JEANDEL_RAO ? tilePatch(tiles, n, n) : null), [tiles, n]);
+  const quick = useMemo(() => (atOnce(tiles, n) ? tilePatch(tiles, n, n) : null), [tiles, n]);
   const state = job.state?.key === key ? job.state : null;
   const patch = quick ?? state?.value?.patch ?? null;
   const block = again.state?.key === keyOf(tiles, REPEAT) ? again.state : null;
   const run = (ts: readonly Tile[], size: number) => {
-    if (size > 8 && ts !== JEANDEL_RAO) job.start(keyOf(ts, size), { tiles: ts.map((t) => [...t] as unknown as Tile), size });
+    if (!atOnce(ts, size)) job.start(keyOf(ts, size), { tiles: ts.map((t) => [...t] as unknown as Tile), size });
   };
   const change = (ts: readonly Tile[]) => {
     setTiles(ts);

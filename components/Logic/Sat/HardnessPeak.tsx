@@ -81,7 +81,7 @@ export function HardnessPeak() {
           {busy && !live ? <>Making random problems and solving them …</> : !now ? <>Nothing has been measured for {n} letters yet. Press the button to make {ROUNDS} random problems at each of {RATIOS.length} ratios.</> : here && settled(here) ? (
             <>
               With {RATIOS[i]} demands per letter, {here.yes === settled(here) ? 'every problem tried had a solution' : here.yes === 0 ? `none of ${settled(here)} had a solution` : `${here.yes} of ${settled(here)} had a solution`}. The true share is probably between {range} percent. {here === peak ? 'This is the hardest spot measured so far. ' : median(here.effort) * 3 < median(peak!.effort) ? 'Problems here are easy compared with the peak: ' : ''}
-              {here === peak ? 'Few enough demands to look promising, enough to disappoint.' : here.ratio < PREDICTED ? 'With few demands, there is plenty of room for a solution.' : 'With many demands, contradictions turn up quickly.'}
+              {here !== peak && median(here.effort) * 1.5 > median(peak!.effort) ? 'This is close to the hardest spot.' : here === peak ? 'Few enough demands to look promising, enough to disappoint.' : here.ratio < PREDICTED ? 'With few demands, there is plenty of room for a solution.' : 'With many demands, contradictions turn up quickly.'}
             </>
           ) : <>No problem has been settled at this ratio yet.</>}
           {state?.status === 'failed' ? ' The measurement broke down. Please try again.' : ''}

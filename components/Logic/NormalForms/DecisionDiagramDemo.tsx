@@ -171,7 +171,7 @@ export function DecisionDiagramDemo() {
         </div>
         <DemoCallout>
           {note && <><strong>{note}</strong> </>}
-          {bdd && bdd.size === 0 ? <>The diagram has collapsed to its end: this formula is always {bdd.root ? 'true' : 'false'}.</> : bdd ? <>This row takes {plural(path.length - 1, 'test')} and ends at {path[path.length - 1] ? 'true' : 'false'}. {path.length - 1 < order.length ? `The other ${plural(order.length - path.length + 1, 'letter')} did not matter.` : 'Every letter had to be asked.'} The function is the same in every order. Only its diagram grows or shrinks.</> : <>The function has not changed. It just looks terrible in this order.</>}
+          {bdd && bdd.size === 0 ? <>The diagram has collapsed to its end: this formula is always {bdd.root ? 'true' : 'false'}.</> : bdd ? <>This row takes {plural(path.length - 1, 'test')} and ends at {path[path.length - 1] ? 'true' : 'false'}. {path.length - 1 < order.length ? `The values of ${plural(order.length - path.length + 1, 'other letter')} did not matter.` : 'Every letter had to be asked.'} The function is the same in every order. Only its diagram grows or shrinks.</> : <>The function has not changed. It just looks terrible in this order.</>}
         </DemoCallout>
         <DemoNote>For a fixed order, each truth function has exactly one reduced diagram, so two formulas are equivalent when their diagrams are the same (Randal Bryant, 1986). The search moves one letter at a time, so it may miss the very best order.</DemoNote>
       </DemoControls>
