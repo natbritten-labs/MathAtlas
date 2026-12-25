@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/components/shared/DemoControls';
-import { FLOOR, RECORDS, SIDE_RECORDS, STANDING_TEXT, type Record as OmegaRecord } from '@/lib/fast-multiplication/records';
+import { FLOOR, RECORDS, SIDE_RECORDS, STANDING_TEXT, type OmegaRecord } from '@/lib/fast-multiplication/records';
 import { Axes, Board, Caption, Key, PixelSvg, linear } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { STANDING_COLOUR, Shown } from '../shared/standing';

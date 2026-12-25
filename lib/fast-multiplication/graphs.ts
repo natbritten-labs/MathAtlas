@@ -15,7 +15,7 @@ export function product(a: Matrix, b: Matrix): Matrix {
 }
 
 export function power(a: Matrix, k: number): Matrix {
-  let out = a.map((row, i) => row.map((_, j) => (i === j ? 1 : 0)));
+  let out: Matrix = a.map((row, i) => row.map((_, j) => (i === j ? 1 : 0)));
   for (let t = 0; t < k; t++) out = product(out, a);
   return out;
 }

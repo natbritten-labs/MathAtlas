@@ -56,7 +56,7 @@ export function runJob(job: Job): Timing {
     b[i] = rand() * 2 - 1;
   }
   const scheme = job.method === 'ordinary' ? null : job.method === 'strassen' ? STRASSEN : WINOGRAD;
-  let c = new Float64Array(0);
+  let c: Float64Array = new Float64Array(0);
   const timing = repeat(() => void (c = runScheme(scheme, job.n, a, b, job.stop).c), job.budget);
   if (!job.check) return timing;
   const plain = runScheme(null, job.n, a, b).c;

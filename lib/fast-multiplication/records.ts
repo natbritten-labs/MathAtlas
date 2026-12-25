@@ -14,7 +14,7 @@ export const STANDING_TEXT: Record<Standing, string> = {
   'lean-claimed': 'Claimed, with a Lean proof',
 };
 
-export interface Record {
+export interface OmegaRecord {
   /** Decimal year, for placing on the timeline. */
   at: number;
   date: string;
@@ -46,7 +46,7 @@ export const OUTSIDE_PROOFS = [
   { who: 'Doğan, Lysikov, Sakabe and Walter', what: 'a proof with its own Lean check', source: 'https://arxiv.org/abs/2611.09716', date: '6 November 2026' },
 ] as const;
 
-export const RECORDS: readonly Record[] = [
+export const RECORDS: readonly OmegaRecord[] = [
   { at: 1969.5, date: '1969', omega: 2.8074, shown: 'log₂ 7 ≈ 2.8074', who: 'Volker Strassen', how: 'seven products for a 2 × 2 product', standing: 'refereed', source: 'https://doi.org/10.1007/BF02165411' },
   { at: 1978.8, date: '1978', omega: 2.796, shown: '2.796', who: 'Victor Pan', how: 'trilinear aggregating', standing: 'refereed', source: 'https://doi.org/10.1109/SFCS.1978.34' },
   { at: 1979.5, date: '1979', omega: 2.7799, shown: '2.7799', who: 'Bini, Capovani, Romani and Lotti', how: 'approximate schemes (border rank)', standing: 'refereed', source: 'https://doi.org/10.1016/0020-0190(79)90113-3' },
@@ -69,7 +69,7 @@ export const RECORDS: readonly Record[] = [
 ];
 
 /** Independent work that came after 9/4 without beating it, kept apart so the line stays a record line. */
-export const SIDE_RECORDS: readonly Record[] = [
+export const SIDE_RECORDS: readonly OmegaRecord[] = [
   { at: 2026.77, date: '6 October 2026', omega: 2.37115924, shown: '2.37115924', who: 'Reza Zadeh', how: 'laser-method optimisation, found independently', standing: 'preprint', source: 'https://arxiv.org/abs/2610.10593' },
 ];
 

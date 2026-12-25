@@ -21,7 +21,7 @@ function Slice({ q, c }: { q: number; c: number }) {
         {Array.from({ length: d * d }, (_, i) => {
           const [a, b] = [Math.floor(i / d), i % d];
           const k = kind(a, b);
-          return <rect key={i} x={b * cell + 0.5} y={a * cell + 0.5} width={cell - 1} height={cell - 1} rx={1.5} fill={k < 0 ? INK.panel : KINDS[k]} />;
+          return <rect key={i} x={b * cell + 0.5} y={a * cell + 0.5} width={cell - 1} height={cell - 1} rx={1.5} fill={k === -1 ? INK.panel : KINDS[k]} />;
         })}
       </svg>
       <figcaption className="text-[11px]" style={{ color: INK.dim }}>
