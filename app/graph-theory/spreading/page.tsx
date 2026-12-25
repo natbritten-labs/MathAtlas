@@ -66,8 +66,10 @@ export default function SpreadingPage() {
             In the plane there is no infinite piece at the turning point itself. The same was proved in dimension 11 and above, by Robert Fitzner and Remco van der Hofstad in 2017, after Takashi Hara and Gordon Slade had done it for much higher dimensions in 1990. For ordinary space the question stayed open for decades.
           </p>
           <p>
-            In 2026 proofs for the missing dimensions were announced that had been found with AI systems, one from Anthropic for every dimension from 2 on and one from OpenAI for dimension 3, both with a formal proof in Lean. In November Carlos Toledo, who had no part in them, reported that he had re-run the formal proofs and derived the usual textbook statement from them. Jean-Baptiste Gouéré has written an exposition of the central
-            step. As of December 2026 none of this has been refereed.
+            Between August and October 2026 proofs for the missing dimensions were released that had been found with AI systems: one from Anthropic for every dimension from 2 on, and one from OpenAI for dimension 3. Both come with a formal proof in Lean, for nets whose links are open or closed at random, as in the demo. In November Carlos Toledo, who had no part in them, wrote down the usual textbook statement in Lean, derived it from each of the formal proofs, and had the result checked by two programs. Arthur Blanc-Renaudie has written an exposition of the central step.
+          </p>
+          <p>
+            The status as of December 2026 is therefore: <strong>Lean proof, re-checked independently, not yet refereed</strong>.
           </p>
         </DeepDive>
       </DemoSection>

@@ -83,7 +83,7 @@ export default function PlanarPage() {
         </Prose>
         <DeepDive title="Where the two conjectures stand" accentColor="teal">
           <p>
-            In September 2026 OpenAI released proofs of both conjectures, for all sizes, written out in the proof assistant Lean. MathVet, an independent reviewer, ran the Lean proofs again and found that the formal statements say what the conjectures say. Martin Balko and Gelasio Salazar have written expositions of the arguments. As of December 2026 none of this has been through peer review. The status is
+            In October 2026 OpenAI released proofs of both conjectures, for all sizes, written out in the proof assistant Lean. MathVet, an independent reviewer, ran the Lean proofs again and found that the formal statements say what the conjectures say. Martin Balko and Gelasio Salazar have each posted an exposition of the proof for all vertices joined to all. As of December 2026 none of this has been through peer review. The status is
             therefore: <strong>Lean proof, re-checked independently, not yet refereed</strong>.
           </p>
           <p>For edges that must be straight the question is different and remains open. Ten vertices then need 62 crossings, though curved edges manage with 60.</p>

@@ -42,8 +42,10 @@ export default function MinorsAndStructurePage() {
             Hugo Hadwiger suggested in 1943 that a graph which needs t <LessonLink slug="coloring">colours</LessonLink> must have t vertices, all joined, as a minor. For t up to 4 this is not hard. For t = 5 it is equivalent to the four color theorem, and for t = 6 Robertson, Seymour and Robin Thomas proved it in 1993. For larger t it stayed open.
           </p>
           <p>
-            In September 2026 OpenAI released a counterexample for some very large t, with a proof written in the proof assistant Lean. MathVet, an independent reviewer, ran it again and found that the part about Hadwiger’s conjecture says what it should. Its verdict on the paper as a whole was “partial”, because a separate claim there has no formal statement. Édouard Bonnet has since completed a formal
-            proof of his own that builds on the same construction. As of December 2026 none of this has been refereed. The cases up to t = 6 are not affected.
+            In October 2026 OpenAI released a proof, written in the proof assistant Lean, that the conjecture is false. For some very large t there are graphs that need t colours and have no t vertices, all joined, as a minor. The proof doesn’t say how large t must be, and it says nothing about small t: the cases up to 6 stand, and t = 7 is open.
+          </p>
+          <p>
+            MathVet, an independent reviewer, ran the proof again and found that the part about Hadwiger’s conjecture says what it should. Its verdict on the whole group of papers is “partial”, because another claim made there, about a number named after Yves Colin de Verdière, has no formal statement. Édouard Bonnet has put the proof into a second archive of formal proofs, where it was checked again. That version takes over OpenAI’s construction, so it is not an independent proof. As of December 2026 none of this has been refereed.
           </p>
         </DeepDive>
       </DemoSection>
