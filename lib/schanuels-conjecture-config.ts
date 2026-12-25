@@ -78,4 +78,11 @@ export const SCHANUEL_PAGES: LessonInfo[] = [
     description: 'Hunt for a t that makes two powers whole at once, fill a grid that can never be all algebraic, and turn a ray among the logarithms',
     demoCount: 3,
   },
+  {
+    slug: 'hunting-for-relations',
+    title: 'Hunting for Relations',
+    shortTitle: 'Relation Hunter',
+    description: 'Search for hidden equations with up to 150 digits, meet powers of e that are almost whole, and straighten a lattice by hand',
+    demoCount: 3,
+  },
 ];
