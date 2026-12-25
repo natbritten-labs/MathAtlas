@@ -1,10 +1,10 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { DemoControls, DemoFrame, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { dopplerAlong, properTime, ticksAlong, type Event2 } from '@/lib/relativity/minkowski';
 import { ageAt, eventAtAge, yearlySignals } from '@/lib/relativity/trips';
-import { BOLD, Callout, clamp, disc, drawPlane, drawWorldline, fmt, Grip, INK, Key, label, Legend, line, makePlane, Pair, Panel, PlayButtons, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
+import { BOLD, Callout, clamp, disc, drawPlane, drawWorldline, fmt, Grip, INK, Keep, Key, label, LabeledSlider, Legend, line, makePlane, Pair, Panel, PlayButtons, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
 
 const T = 10;
 const years = (n: number) => `${n} ${n === 1 ? 'year' : 'years'}`;
@@ -143,7 +143,7 @@ export function TwinParadoxSimulator() {
             </>
           ) : show === 'away' ? (
             <>
-              Home hears late about the turn: the light from it takes {years(Math.round(Math.abs(turn.x) * 10) / 10)} to arrive. So slow letters come for most of the ten years and the quick ones are packed into the last {fmt(T - turn.t - Math.abs(turn.x), 1)}. That is where the two stories stop being alike.
+              Home hears late about the turn: the light from it takes {years(Math.round(Math.abs(turn.x) * 10) / 10)} to arrive. So slow letters come for the first {fmt(turn.t + Math.abs(turn.x), 1)} years and quick ones are packed into the last {fmt(T - turn.t - Math.abs(turn.x), 1)}. For the traveller the change comes at the turn itself, {fmt(turnAge, 1)} years into a journey of {fmt(age, 1)}. That is where the two stories stop being alike.
             </>
           ) : (
             <>
@@ -152,6 +152,8 @@ export function TwinParadoxSimulator() {
           )}
         </Callout>
       </DemoControls>
+      <Keep name="turn x" value={turn.x} min={-9} max={9} onRestore={(x) => setT({ ...turn, x })} />
+      <Keep name="turn t" value={turn.t} min={0} max={T} onRestore={(t) => setT({ ...turn, t })} />
     </DemoFrame>
   );
 }

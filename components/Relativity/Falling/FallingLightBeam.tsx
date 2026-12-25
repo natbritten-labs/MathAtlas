@@ -1,10 +1,10 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
+import { ActionButton, DemoControls, DemoFrame, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { cabinLight, lightDrop } from '@/lib/relativity/cabin';
 import { withMath } from '@/components/shared/MathText';
-import { arrow, Callout, clamp, disc, fmt, Grip, INK, Key, label, Legend, line, Pair, Panel, PlayButtons, polyline, sci, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
+import { arrow, Callout, clamp, disc, fmt, Grip, INK, Key, label, LabeledSlider, Legend, line, Pair, Panel, PlayButtons, polyline, sci, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
 
 const W = 1.6;
 const H = 1;
@@ -136,7 +136,7 @@ export function FallingLightBeam() {
             <>Hit. You had to aim {fmt((angle * 180) / Math.PI, 1)}° above the target, as an archer does. From outside, the light went straight to the place where the target was going to be.</>
           ) : (
             <>
-              The light takes a moment to cross, and in that moment the cabin gathers speed. Inside, the beam curves downwards. If standing on a planet cannot be told from this, light must fall there too. Aim higher and hit the target.
+              The light takes a moment to cross, and in that moment the cabin gathers speed. Inside, the beam curves downwards. If standing on a planet cannot be told from this, light must fall there too. {landed.y < target ? 'Aim higher' : 'You aimed too high: aim lower'} to hit the target.
             </>
           )}
         </Callout>

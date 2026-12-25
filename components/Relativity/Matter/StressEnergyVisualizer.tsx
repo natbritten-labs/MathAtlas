@@ -1,9 +1,9 @@
 'use client';
 
 import { useMemo, useRef, useState } from 'react';
-import { DemoControls, DemoFrame, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { ballPull, restBall, stepBall, volume, type Ball, type Filling } from '@/lib/relativity/stars';
-import { arrow, Callout, clamp, disc, fmt, INK, Key, label, Legend, line, makePlot, Pair, Panel, PlayButtons, polyline, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
+import { arrow, Callout, clamp, disc, fmt, INK, Key, label, LabeledSlider, Legend, line, makePlot, Pair, Panel, PlayButtons, polyline, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
 
 const DENSITY = 3 / (4 * Math.PI) / 3;
 const FILL = { nothing: [0, 0], dust: [1, 0], light: [1, 1 / 3], vacuum: [1, -1] } as const;
@@ -130,7 +130,7 @@ export function StressEnergyVisualizer() {
           <DemoStat value={fmt(f.density ? 1 + 3 * w : 0, 2)} label="pull of each unit of energy: 1 + 3p/ρ" />
         </div>
         <Callout>
-          {Math.abs(inward) < 0.02 ? (
+          {f.density === 0 || Math.abs(1 + 3 * w) < 0.02 ? (
             f.density === 0 ? (
               <>Nothing inside, so the volume starts out steady. {tide > 0.02 ? 'The star’s tide stretches the ball one way and squeezes it the other two, and at first these cancel exactly. That is all that gravity can do in empty space.' : 'Turn up the tide.'}</>
             ) : (

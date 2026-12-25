@@ -190,7 +190,7 @@ export function InvariantMassDemo() {
           ) : excess > 4 ? (
             <>There is an excess at your marker. Move it to the very top of the pile to read off the mass.</>
           ) : (
-            <>Nothing special here: {near} pairs, about what the neighbouring bins suggest. There are three clear piles. Drag the marker to each of them.</>
+            <>No pile here: {near} pairs, where the bins to either side suggest {fmt(background, 0)}. There are three clear piles. Drag the marker to each of them.</>
           )}
         </Callout>
         <DemoNote>

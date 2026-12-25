@@ -1,10 +1,10 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { DemoControls, DemoFrame, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { boost, type Event2 } from '@/lib/relativity/minkowski';
 import { answerSpeed, telegraph } from '@/lib/relativity/paradoxes';
-import { arrow, BOLD, Callout, clamp, disc, drawAxes, drawCone, drawEvent, drawPlane, drawWorldline, fmt, Grip, INK, Key, label, Legend, makePlane, makePlot, Pair, Panel, SMALL, Stage, useSimLoop } from '../shared/kit';
+import { arrow, BOLD, Callout, clamp, disc, drawAxes, drawCone, drawEvent, drawPlane, drawWorldline, fmt, Grip, INK, Key, label, LabeledSlider, Legend, makePlane, makePlot, Pair, Panel, SMALL, Stage, useSimLoop } from '../shared/kit';
 
 const D = 1.2;
 /** Letters faster than light, and the friend whose answer arrives before the question. */
@@ -121,7 +121,7 @@ export function TachyonTelegraphDemo() {
             <>The answer arrives at the very moment you post the letter. This is the edge.</>
           ) : (
             <>
-              The answer comes back after {fmt(-early, 2)} s, so nothing is wrong yet. Your friend would have to recede faster than {fmt(need, 2)} c, which is slower than light. No letter speed above c is safe from some friend.
+              The answer comes back after {fmt(-early, 2)} s, so nothing is wrong yet. Your friend would have to recede at {need > 0.99 ? 'more than 0.99 c, though still slower than light' : `more than ${fmt(need, 2)} c, which is slower than light`}. No letter speed above c is safe from some friend.
             </>
           )}
         </Callout>

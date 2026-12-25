@@ -1,11 +1,11 @@
 'use client';
 
 import { useState } from 'react';
-import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
+import { ActionButton, DemoControls, DemoFrame, DemoStat, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
 import { ageBetween, boostLine, meetings } from '@/lib/relativity/diagrams';
 import { boost, fromRapidity, gamma, makeTimelike, properTime, rapidity, ticksAlong, type Event2 } from '@/lib/relativity/minkowski';
 import { yearlySignals } from '@/lib/relativity/trips';
-import { arrow, BOLD, Callout, clamp, disc, drawCone, drawEvent, drawPlane, drawWorldline, fmt, INK, Key, label, Legend, makePlane, Stage } from '../shared/kit';
+import { arrow, BOLD, Callout, clamp, disc, drawCone, drawEvent, drawPlane, drawWorldline, fmt, INK, Key, label, LabeledSlider, Legend, makePlane, Stage } from '../shared/kit';
 
 const COLOURS = [INK.home, INK.mover, INK.data, INK.exact];
 const WHO = ['Blue', 'Pink', 'Red', 'Green'];
@@ -63,7 +63,7 @@ export function WorldlineComposer() {
   const moved = Math.abs(beta) > 0.02;
 
   const message = () => {
-    if (bent !== null && bent > 0.02) return <>Part of your stroke went faster than light. No clock can do that, so {fmt(100 * bent, 0)}% of it has been bent back to 0.96 c. {ages ? <>Even so, </> : null}{ages ? compare() : 'Steep lines are slow; the closer to 45°, the faster, and the wider its ticks are spaced on the page.'}</>;
+    if (bent !== null && bent > 0.02) return <>{bent > 0.99 ? 'Your whole stroke went faster than light. No clock can do that, so it' : `${fmt(100 * bent, 0)}% of your stroke went faster than light. No clock can do that, so that part`} has been bent back to 0.96 c. {ages ? <>Even so, </> : null}{ages ? compare() : 'Steep lines are slow; the closer to 45°, the faster, and the wider its ticks are spaced on the page.'}</>;
     if (scene === 'signal' && signal && lines === SCENES.signal.lines) {
       const a = see(signal[0]);
       const b = see(signal[1]);

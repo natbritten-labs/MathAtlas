@@ -1,10 +1,10 @@
 'use client';
 
 import { useMemo, useRef, useState } from 'react';
-import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
+import { ActionButton, DemoControls, DemoFrame, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { R_EARTH } from '@/lib/relativity/constants';
 import { EARTH_SPIN, HAFELE_KEATING, roundTheWorldGain } from '@/lib/relativity/experiments';
-import { arrow, Callout, clamp, disc, drawClock, fmt, INK, Key, label, Legend, line, makePlot, Pair, Panel, polyline, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
+import { arrow, Callout, clamp, disc, drawClock, fmt, INK, Key, label, LabeledSlider, Legend, line, makePlot, Pair, Panel, polyline, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
 
 const signed = (v: number) => `${v >= 0 ? '+' : '−'}${fmt(Math.abs(v), 0)}`;
 /** Fly a clock round the world, with the Earth's turning or against it. */
@@ -115,7 +115,7 @@ export function HafeleKeatingDemo() {
           {way === 'east' ? (
             <>Flying east, the plane’s speed adds to the Earth’s, so the clock moves {fmt(air - ground, 0)} km/h faster than the one at home, and that costs it {fmt(Math.abs(g.motion), 0)} ns. Height gives {fmt(g.height, 0)} ns back. {g.total < 0 ? 'It comes home younger.' : 'On this flight height wins, and it comes home older.'}</>
           ) : air > 0 ? (
-            <>Flying west, the plane undoes part of the Earth’s turning. Seen from above the pole it still drifts east, only more slowly than the airport does. So the clock at home is the fast traveller, and the one in the plane gains twice: from height and from motion.</>
+            <>Flying west, the plane undoes part of the Earth’s turning. Seen from above the pole it still drifts east, only more slowly than the airport does. So the clock at home is the fast traveller, and the one in the plane gains {alt > 0 ? 'twice: from height and from motion' : 'from motion alone, with no height to help'}.</>
           ) : (
             <>At this speed the plane beats the Earth’s rotation and really moves west. {g.motion < 0 ? 'It is now the faster traveller of the two, and motion costs it time.' : 'It is still slower than the airport, so motion gains it time.'}</>
           )}
