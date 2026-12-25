@@ -1,115 +1,88 @@
-'use client';
-
+import React from 'react';
+import type { Metadata } from 'next';
 import { LogicPageLayout } from '@/components/Logic/LogicPageLayout';
-import { DeepDive } from '@/components/shared/DeepDive';
+import { Closing, Drawer, Fact, Opening, Part, Prose } from '@/components/Logic/shared/Part';
 import { ModuleLink } from '@/components/shared/ModuleLink';
-import { GodelNumberingDemo } from '@/components/Logic/GodelNumberingDemo';
-import { SelfReferenceMachineDemo } from '@/components/Logic/SelfReferenceMachineDemo';
-import { IncompletenessLandscapeDemo } from '@/components/Logic/IncompletenessLandscapeDemo';
+import { GodelNumberingDemo } from '@/components/Logic/Incompleteness/GodelNumberingDemo';
+import { SelfReferenceMachineDemo } from '@/components/Logic/Incompleteness/SelfReferenceMachineDemo';
+import { IncompletenessLandscapeDemo } from '@/components/Logic/Incompleteness/IncompletenessLandscapeDemo';
+import { HydraGame } from '@/components/Logic/Incompleteness/HydraGame';
+
+export const metadata: Metadata = {
+  title: 'Gödel’s Incompleteness Theorems: Codes, a Printing Machine and a Hydra | Mathematical Logic | MathAtlas',
+  description: 'Turn formulas into numbers, run a machine that cannot print every truth, move a theory around the conditions of Gödel’s theorem, and fight a hydra.',
+};
 
 export default function IncompletenessPage() {
   return (
     <LogicPageLayout slug="incompleteness">
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Godel and Incompleteness
-        </h2>
-        <p className="text-foreground/80">
-          In 1931 Kurt Godel showed that any consistent system strong enough for
-          arithmetic has true statements it cannot prove. Here is how the trick
-          works.
-        </p>
-      </section>
+      <Opening title="Gödel’s Incompleteness Theorems">
+        In the 1920s many hoped for a list of axioms that would settle every question about whole numbers. In 1931 Kurt Gödel, aged 25, showed that no such list exists.
+      </Opening>
 
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">Godel Numbering</h2>
-        <p className="text-foreground/80 mb-4">
-          Pick a formula and watch each symbol become a prime raised to its code.
-          Multiply them and one number encodes the whole formula.
-        </p>
-        <GodelNumberingDemo />
-        <DeepDive title="Formulas as numbers" accentColor="blue">
-          <p>
-            In 1931, Kurt Godel proved one of the most profound results in mathematics:
-            any consistent formal system powerful enough to express basic arithmetic contains
-            true statements that cannot be proved within the system. This{' '}
-            <strong>incompleteness theorem</strong> shattered the hope that mathematics could
-            be completely formalized.
-          </p>
-          <p>
-            Godel&apos;s first insight: formulas are just strings of symbols, and strings can
-            be encoded as numbers. Each symbol gets a code, and a formula becomes a sequence
-            of codes, which is then packed into a single number using prime factorization.
-            This allows arithmetic to &quot;talk about&quot; its own formulas.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Godel numbering is an injective encoding of formulas
-            as natural numbers. Since arithmetic can reason about natural numbers, it can
-            indirectly reason about its own syntax -- the key to self-reference.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="Formulas Become Numbers"
+        intro={<>Arithmetic talks about numbers. To make it talk about formulas, give every formula a number, and make sure that you can get the formula back.</>}
+        demo={<GodelNumberingDemo />}
+        minHeight={900}
+      >
+        <Prose>Any code will do, as long as a machine can work it out in both directions. This one relies on the fact that every whole number above 1 is a product of primes in only one way.</Prose>
+      </Part>
 
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">The Self-Reference Machine</h2>
-        <p className="text-foreground/80 mb-4">
-          Step through the five stages that build a sentence G saying &quot;G is
-          not provable.&quot;
-        </p>
-        <SelfReferenceMachineDemo />
-        <DeepDive title="The Godel sentence" accentColor="blue">
-          <p>
-            Godel&apos;s second insight: using Godel numbering, one can construct a sentence G
-            that effectively says &quot;G is not provable.&quot; If G were provable, it would
-            be false (since it says it isn&apos;t provable) -- contradicting consistency. So G
-            is not provable. But then G is true! There is a true sentence that the system
-            cannot prove.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The construction is analogous to the liar paradox
-            (&quot;this sentence is false&quot;) but replaces &quot;false&quot; with
-            &quot;not provable.&quot; Truth and provability diverge: there exist true but
-            unprovable statements.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="A Machine That Cannot Print Every Truth"
+        intro={<>Here is the heart of the proof, with a printer in place of arithmetic. It prints sentences about what it prints. Can it print all the true ones and no false one?</>}
+        demo={<SelfReferenceMachineDemo />}
+        minHeight={960}
+      >
+        <Prose>Replace “prints” by “proves”, and the troublemaker says: “I have no proof.” If the theory proves only truths, this sentence is true and unproved. You can watch the real sentence being built in <ModuleLink href="/logic/building-godels-sentence">Building Gödel’s Sentence</ModuleLink>.</Prose>
+      </Part>
 
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">The Incompleteness Landscape</h2>
-        <p className="text-foreground/80 mb-4">
-          Click a theory to see whether it is complete, decidable, and
-          axiomatizable. Notice where adding multiplication tips arithmetic into
-          incompleteness.
-        </p>
-        <IncompletenessLandscapeDemo />
-        <DeepDive title="Where incompleteness starts" accentColor="blue">
-          <p>
-            Not all theories are incomplete. Propositional logic and Presburger arithmetic
-            (natural numbers with addition but no multiplication) are decidable and complete.
-            It is the combination of addition AND multiplication that creates enough expressive
-            power for self-reference, and hence incompleteness.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Incompleteness is not a bug but a fundamental
-            feature of sufficiently powerful formal systems. It tells us that mathematical
-            truth transcends any particular formal system.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="What the Theorem Needs"
+        intro={<>The theorem has conditions, and each of them matters. Change the axioms, and try to leave the middle without spoiling the theory.</>}
+        demo={<IncompletenessLandscapeDemo />}
+        minHeight={860}
+      >
+        <Fact name="First incompleteness theorem">
+          If a theory is consistent, a program can list its axioms, and it contains enough arithmetic, then some sentence of its language is neither proved nor refuted by it.
+        </Fact>
+        <Fact name="Second incompleteness theorem">
+          If such a theory contains somewhat more arithmetic, for example all of Peano’s axioms, then it cannot prove the sentence that expresses its own consistency.
+        </Fact>
+        <Drawer title="What the theorem does not say">
+          <p><strong>It does not say that some truths can never be proved.</strong> The missing sentence is missing from one theory. A stronger theory proves it. That one then misses another.</p>
+          <p><strong>It does not say that mathematics is uncertain.</strong> The theorem is itself proved, by ordinary means.</p>
+          <p><strong>It says nothing about minds.</strong> People sometimes argue that a person can see the truth of Gödel’s sentence and a machine cannot, so minds are not machines. But we know that the sentence is true only if we know that the theory is consistent. A machine given that same assumption draws the same conclusion.</p>
+          <p><strong>It does not apply to everything.</strong> Geometry in Alfred Tarski’s form, and arithmetic with addition only, are complete. Their axioms can be listed. They are too weak to describe their own proofs.</p>
+        </Drawer>
+      </Part>
 
-      <section className="bg-gradient-to-r from-blue-50 to-sky-50 dark:from-blue-900/20 dark:to-sky-900/20 rounded-lg p-6">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">Key Takeaways</h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>Godel numbering lets arithmetic encode and reason about its own formulas.</li>
-          <li>Self-reference produces a true sentence that is not provable in the system.</li>
-          <li>Incompleteness requires enough expressive power (addition + multiplication).</li>
-          <li>Simple theories (propositional logic, Presburger) can be complete and decidable.</li>
-        </ul>
-        <p className="mt-4 text-sm text-muted-foreground">
-          See also: <ModuleLink href="/theory-of-computation/the-halting-problem">Theory of Computation: The Halting Problem</ModuleLink>, where the same
-          diagonal argument shows that no program can decide which programs halt.
-        </p>
-      </section>
+      <Part
+        title="A Truth Out of Reach: the Hydra"
+        intro={<>Gödel’s sentence looks made up. This is a statement with a plot. Cut off the heads one by one. The hydra grows back, and you win all the same.</>}
+        demo={<HydraGame />}
+        minHeight={940}
+      >
+        <Fact kind="Theorem" name="Kirby and Paris, 1982">
+          Whatever heads you cut, and however many copies grow, the hydra dies after finitely many cuts. Peano arithmetic cannot prove this.
+        </Fact>
+        <Drawer title="Why you always win, and why the proof needs more than Peano’s axioms">
+          <p>Give each hydra an infinite number, built from powers of ω. When you cut a head, one power is replaced by any finite number of smaller powers, so the total goes down. These numbers, the ordinals below ε<sub>0</sub>, have a remarkable property: no descending list of them goes on for ever.</p>
+          <p>That last fact is the step beyond Peano’s axioms. In 1936 Gerhard Gentzen used it to prove that Peano arithmetic is consistent. Laurie Kirby and Jeff Paris showed that the hydra needs it too. For each single hydra, Peano arithmetic can prove that a given way of fighting ends. It cannot prove it for all hydras at once.</p>
+        </Drawer>
+      </Part>
+
+      <Closing
+        points={[
+          <>Formulas and proofs can be coded as numbers, so arithmetic can talk about its own proofs.</>,
+          <>A sentence that says “I have no proof” is true and unproved in any theory of this kind that proves only truths.</>,
+          <>All the conditions are needed: consistency, axioms a program can list, and enough arithmetic.</>,
+          <>Some natural statements, such as the fate of the hydra, are out of reach of Peano’s axioms.</>,
+        ]}
+      >
+        <ModuleLink href="/logic/building-godels-sentence">Building Gödel’s Sentence</ModuleLink>, <ModuleLink href="/logic/what-cannot-be-decided">What Cannot Be Decided</ModuleLink>, <ModuleLink href="/theory-of-computation">Theory of Computation</ModuleLink>, and <ModuleLink href="/set-theory">Set Theory</ModuleLink>.
+      </Closing>
     </LogicPageLayout>
   );
 }
