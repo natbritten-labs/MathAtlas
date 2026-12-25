@@ -6,6 +6,9 @@ import { HafeleKeatingDemo } from '@/components/Relativity/Tests/HafeleKeatingDe
 import { MuonDecayDemo } from '@/components/Relativity/Tests/MuonDecayDemo';
 import { ShapiroTimeDelay } from '@/components/Relativity/Tests/ShapiroTimeDelay';
 import { GyroscopeDemo } from '@/components/Relativity/Tests/GyroscopeDemo';
+import { StressEnergyVisualizer } from '@/components/Relativity/Matter/StressEnergyVisualizer';
+import { MetricInMatterOutDemo } from '@/components/Relativity/Matter/MetricInMatterOutDemo';
+import { GravTimeDilationMap } from '@/components/Relativity/Matter/GravTimeDilationMap';
 import { testDemos } from '../quantum-mechanics/demoHarness';
 
 testDemos('Relativity demos: lenses, tests, waves and the universe', {
@@ -17,4 +20,7 @@ testDemos('Relativity demos: lenses, tests, waves and the universe', {
   MuonDecayDemo,
   ShapiroTimeDelay,
   GyroscopeDemo,
+  StressEnergyVisualizer,
+  MetricInMatterOutDemo,
+  GravTimeDilationMap,
 });
