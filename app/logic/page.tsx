@@ -1,35 +1,43 @@
-import Link from 'next/link';
-import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
-import {
-  LOGIC_PAGES,
-  getTotalLogicDemos,
-} from '@/lib/logic-config';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { LogicIcon } from '@/components/shared/ModuleIcons';
+import { LOGIC_PAGES } from '@/lib/logic-config';
+import { demoCount, getModule } from '@/lib/modules';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: moduleSearchTitle('logic'),
   description:
-    'Build truth tables, change the scope of a quantifier and follow a proof by natural deduction. Explore the limits of formal reasoning.',
+    'What is a proof, can a machine find them all, and what must every machine miss? Build checked proofs, fight a SAT solver and take Gödel’s theorems apart.',
   keywords: [
     'mathematical logic',
     'propositional logic',
     'predicate logic',
     'truth tables',
     'natural deduction',
-    'Godel',
-    'incompleteness',
+    'proof assistant',
+    'semantic tableaux',
+    'knights and knaves',
     'SAT solver',
-    'mathematics education',
+    'binary decision diagram',
+    'Ehrenfeucht–Fraïssé game',
+    'Curry–Howard',
+    'modal logic',
+    'muddy children puzzle',
+    'completeness theorem',
+    'Gödel',
+    'incompleteness theorems',
+    'hydra game',
+    'Presburger arithmetic',
+    'Wang tiles',
+    'resolution',
+    'automated theorem proving',
   ],
   ...moduleShareMetadata('logic'),
 };
 
 export default function LogicOverview() {
-  const totalDemos = getTotalLogicDemos();
-
   return (
     <ModuleOverviewLayout
       name="Mathematical Logic"
@@ -39,21 +47,17 @@ export default function LogicOverview() {
       pages={LOGIC_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        {metadata.description}
-        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
+        What exactly is a proof? Can a machine find them all? And what must every machine miss? Around 1930, Kurt Gödel gave two surprising answers. Every sentence that follows from some rules has a proof, so a patient machine will find it. But take any list of rules that a machine can read, that never contradicts itself, and that covers simple arithmetic. It leaves some question about whole numbers open. Across <strong>{demoCount(getModule('logic'))} interactive demonstrations</strong> you can build proofs that are checked line by line, play sentences as games, outwit liars, run a proof as a program, and look inside the sentence that says it has no proof.
       </p>
-      <p className="text-sm text-muted-foreground mt-3">
+      <p className="mt-3 text-sm text-muted-foreground">
         See also:{' '}
-        <ModuleLink href="/set-theory">
-          Set Theory
-        </ModuleLink>
-        {' '}for the foundational structures formal logic reasons about,{' '}
-        <Link href="/model-theory" className="text-emerald-600 dark:text-emerald-400 hover:underline">
-          Model Theory
-        </Link>
-        {' '}for the semantic side of formal languages, and{' '}
-        <ModuleLink href="/proof-techniques">Proof Techniques</ModuleLink>
-        {' '}for the deduction patterns in everyday math.
+        <ModuleLink href="/proof-techniques">Proof Techniques</ModuleLink> for the ways mathematicians argue,{' '}
+        <ModuleLink href="/set-theory">Set Theory</ModuleLink> for the things most of mathematics is about,{' '}
+        <ModuleLink href="/model-theory">Model Theory</ModuleLink> for worlds and what sentences can say about them,{' '}
+        <ModuleLink href="/theory-of-computation">Theory of Computation</ModuleLink> for what machines can do at all,{' '}
+        <ModuleLink href="/computational-complexity">Computational Complexity</ModuleLink> for what they can do quickly,{' '}
+        <ModuleLink href="/homotopy-type-theory">Homotopy Type Theory</ModuleLink> for proofs as paths, and{' '}
+        <ModuleLink href="/how-computers-work">How Computers Work</ModuleLink> for logic made of switches.
       </p>
     </ModuleOverviewLayout>
   );

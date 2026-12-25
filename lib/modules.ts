@@ -1077,17 +1077,17 @@ export const MATH_MODULES = [
   {
     id: 'logic',
     title: 'Mathematical Logic',
-    description: 'Truth tables, proof trees, and Godel\'s incompleteness',
+    description: 'What a proof is, what a machine can prove, and what every machine must miss',
     longDescription:
-      'Master the formal language of mathematics. Build truth tables, explore logical connectives, construct natural deduction proofs, '
-      + 'and discover the limits of formal systems through Godel\'s incompleteness theorems. From propositional logic to SAT solving.',
+      'Find out what exactly a proof is, whether a machine can find them all, and what every machine must miss. Build proofs that are checked '
+      + 'line by line, fight a SAT solver, play sentences as games, run a proof as a program, and take Gödel’s incompleteness theorems apart.',
     accentColor: 'blue',
     features: [
-      'Truth table generator with tautology detection',
-      'Natural deduction proof tree builder',
-      'Semantic tableaux with countermodel extraction',
-      'Godel numbering and self-reference walkthrough',
-      'SAT solver visualizer with DPLL algorithm',
+      'Proof assistant: drag facts onto goals and have every step checked twice',
+      'SAT solver that learns from its mistakes, one choice at a time',
+      'Sentences played as games against the computer',
+      'Gödel’s sentence, built piece by piece from its own number',
+      'Resolution prover that hunts for contradictions',
     ],
     pages: LOGIC_PAGES,
   },
