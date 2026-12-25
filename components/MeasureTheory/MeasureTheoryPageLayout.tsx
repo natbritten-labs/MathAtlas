@@ -18,7 +18,7 @@ const navigation = lessonNavigation(MEASURE_THEORY_PAGES);
 export function MeasureTheoryPageLayout({ slug, children }: { slug: string; children: React.ReactNode }) {
   return (
     <ModulePageLayout slug={slug} moduleConfig={CONFIG} {...navigation}>
-      <div className="space-y-12">{children}</div>
+      {children}
     </ModulePageLayout>
   );
 }
