@@ -118,6 +118,37 @@ export function subsumes(c: readonly Literal[], d: readonly Literal[]): boolean 
   return go(0, new Map());
 }
 
+const rename = (c: readonly Literal[], mark: string) => {
+  const term = (t: Term): Term => (t.t === 'var' ? v(t.name + mark) : t.args.length ? { ...t, args: t.args.map(term) } : t);
+  return c.map((l) => ({ ...l, args: l.args.map(term) }));
+};
+const put = (c: readonly Literal[], s: Unifier) => c.map((l) => ({ ...l, args: l.args.map((t) => apply(t, s)) }));
+/** One clause merged with itself: two parts that can be made the same become one. */
+function merges(c: readonly Literal[]): Literal[][] {
+  return c.flatMap((a, i) => c.slice(0, i).flatMap((b) => {
+    const u = a.p === b.p && a.yes === b.yes ? unifyAll(a.args, b.args) : null;
+    return u ? [put(c.filter((_, k) => k !== i), u)] : [];
+  }));
+}
+/** Everything two clauses give together: a part of one denies a part of the other, and what is left over stays. */
+function joins(c: readonly Literal[], d: readonly Literal[]): Literal[][] {
+  const A = rename(c, '₁');
+  const B = rename(d, '₂');
+  return A.flatMap((l, i) => B.flatMap((m, j) => {
+    const u = l.p === m.p && l.yes !== m.yes ? unifyAll(l.args, m.args) : null;
+    return u ? [[...put(A.filter((_, k) => k !== i), u), ...put(B.filter((_, k) => k !== j), u)]] : [];
+  }));
+}
+/** The new clauses to be had from two clauses, or from one of them alone, tidied and without repeats. */
+export function resolvents(c: readonly Literal[], d: readonly Literal[] | null): Literal[][] {
+  const out = new Map<string, Literal[]>();
+  for (const raw of d ? joins(c, d) : merges(c)) {
+    const t = tidy(raw);
+    if (t) out.set(stepText({ lits: t }), t);
+  }
+  return [...out.values()];
+}
+
 export type Outcome = { status: 'contradiction' | 'none' | 'gave-up'; steps: Step[]; /** Steps the contradiction rests on. */ used: Set<number> };
 /** Look for a contradiction, lightest clauses first. “None” means that nothing more follows, so there is no contradiction to find. */
 export function refute(fs: readonly Formula[], maxSteps = 600): Outcome {
@@ -140,11 +171,6 @@ export function refute(fs: readonly Formula[], maxSteps = 600): Outcome {
   const usesEquality = cs.some((c) => c.lits.some((l) => l.p === '='));
   for (const c of cs) add(c.lits, [], c.source);
   if (usesEquality) for (const lits of equalityLaws(cs.flatMap((c) => c.lits))) add(lits, [], -1);
-  const rename = (c: readonly Literal[], mark: string) => {
-    const term = (t: Term): Term => (t.t === 'var' ? v(t.name + mark) : t.args.length ? { ...t, args: t.args.map(term) } : t);
-    return c.map((l) => ({ ...l, args: l.args.map(term) }));
-  };
-  const put = (c: readonly Literal[], s: Unifier) => c.map((l) => ({ ...l, args: l.args.map((t) => apply(t, s)) }));
   while (empty < 0 && steps.length < maxSteps) {
     const live = waiting.filter((i) => !dead.has(i));
     if (!live.length) break;
@@ -153,20 +179,10 @@ export function refute(fs: readonly Formula[], maxSteps = 600): Outcome {
     waiting.splice(waiting.indexOf(g), 1);
     active.push(g);
     const G = steps[g].lits;
-    for (let i = 0; i < G.length; i++) for (let j = 0; j < i; j++) {
-      if (G[i].p !== G[j].p || G[i].yes !== G[j].yes) continue;
-      const u = unifyAll(G[i].args, G[j].args);
-      if (u) add(put(G.filter((_, k) => k !== i), u), [g], steps[g].source);
-    }
-    const A = rename(G, '₁');
+    for (const c of merges(G)) add(c, [g], steps[g].source);
     for (const h of [...active]) {
-      if (dead.has(h) || empty >= 0 || steps.length >= maxSteps) continue;
-      const B = rename(steps[h].lits, '₂');
-      A.forEach((l, i) => B.forEach((m, j) => {
-        if (l.p !== m.p || l.yes === m.yes || steps.length >= maxSteps) return;
-        const u = unifyAll(l.args, m.args);
-        if (u) add([...put(A.filter((_, k) => k !== i), u), ...put(B.filter((_, k) => k !== j), u)], [g, h], -1);
-      }));
+      if (dead.has(h) || empty >= 0) continue;
+      for (const c of joins(G, steps[h].lits)) if (steps.length < maxSteps) add(c, [g, h], -1);
     }
   }
   const used = new Set<number>();

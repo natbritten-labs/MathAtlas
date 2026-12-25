@@ -38,7 +38,7 @@ export function useArgument(first: readonly [string, string], language: Language
 export function ArgumentFields({ input, onChange, labels = ['Premises, separated by commas', 'Conclusion'] }: { input: ReturnType<typeof useArgument>; onChange: (facts: string, goal: string) => void; labels?: readonly [string, string] }) {
   return (
     <div className="grid gap-4 sm:grid-cols-2">
-      <TextField label={labels[0]} value={input.facts} onChange={(x) => onChange(x, input.goal)} maxLength={200} error={input.error[0]} />
+      <TextField label={labels[0]} value={input.facts} onChange={(x) => onChange(x, input.goal)} maxLength={260} error={input.error[0]} />
       <TextField label={labels[1]} value={input.goal} onChange={(x) => onChange(input.facts, x)} maxLength={160} error={input.error[1]} />
       {(input.error[0] || input.error[1]) && <p className="text-xs text-muted-foreground sm:col-span-2">The demo still shows the last argument it could read.</p>}
     </div>
