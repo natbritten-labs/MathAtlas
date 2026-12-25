@@ -87,7 +87,7 @@ export function MotorDemo() {
   const stuck = q.idle > 0.4;
   return (
     <DemoFrame>
-      <Stage3 make={make} running={running} redraw={`${n}|${ends}`} view={{ turn: 0.55, tilt: 0.42 }} distance={10.5} label="An electric motor: coils on a shaft between the poles of a magnet. Drag the background to turn it." className="h-[350px] sm:h-[450px]" />
+      <Stage3 make={make} running={running} redraw={`${n}|${ends}`} view={{ turn: 0.55, tilt: 0.42 }} distance={8.8} label="An electric motor: coils on a shaft between the poles of a magnet. Drag the background to turn it." className="h-[350px] sm:h-[450px]" />
       <div ref={box} className="relative h-[200px] w-full" style={{ background: INK.background }}>
         <canvas ref={ref} className="absolute inset-0 h-full w-full" role="img" aria-label={`The motor turns at ${fmt((q.turning * 30) / Math.PI, 0)} turns a minute and draws ${fmt(q.draw, 1)} amperes.`} />
       </div>

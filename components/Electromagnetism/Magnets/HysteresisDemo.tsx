@@ -9,11 +9,11 @@ import { DemoCallout, Grips, INK, Key, Legend, PlayButtons, above, clamp, disc, 
 /** Magnetic domains in a thin film, and the loop its magnetisation traces as an outside field swings. */
 
 const N = 128;
-const MOST = 1.2;
+const MOST = 0.75;
 /** Steps in one full swing of the field, and per frame. */
-const SWING = 2400;
-const PER_FRAME = 3;
-const KEEP = 5200;
+const SWING = 1700;
+const PER_FRAME = 2;
+const KEEP = 3700;
 type Kind = 'soft' | 'hard';
 const KINDS: Record<Kind, { stray: number; pinning: number }> = { soft: { stray: 0.75, pinning: 0.12 }, hard: { stray: 0.14, pinning: 0.12 } };
 type Drive = 'swing' | 'fade' | 'hand';
@@ -110,7 +110,7 @@ export function HysteresisDemo() {
         c[1] = 28 + (212 - 28) * t;
         c[2] = 92 + (191 - 92) * t;
       });
-      drawAxes(ctx, chart, [-1, -0.5, 0, 0.5, 1], [-1, -0.5, 0, 0.5, 1], { xLabel: 'outside field', fmtX: tick, fmtY: tick });
+      drawAxes(ctx, chart, [-0.5, 0, 0.5], [-1, -0.5, 0, 0.5, 1], { xLabel: 'outside field', fmtX: tick, fmtY: tick });
       above(ctx, chart, 'magnetisation of the whole film');
       line(ctx, chart.x(0), chart.top, chart.x(0), chart.top + chart.height, INK.axis, 1);
       line(ctx, chart.left, chart.y(0), chart.left + chart.width, chart.y(0), INK.axis, 1);

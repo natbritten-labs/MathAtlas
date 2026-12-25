@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { aberrate, between, follow, lienardWiechert, radiatedPower, retarded, steadyField, turnLine, type Moment, type Path } from '@/lib/electromagnetism/lienard';
+import { aberrate, between, follow, joltPath, lienardWiechert, radiatedPower, retarded, sheet, steadyField, thrown, turnLine, type Moment, type Path } from '@/lib/electromagnetism/lienard';
 import { analyse, focus, pattern, steer } from '@/lib/electromagnetism/arrays';
 import { boostFields, copperDrift, invariants, simplestFrame, viewWire } from '@/lib/electromagnetism/boost';
 import { cross, norm, scale, type V3 } from '@/lib/electromagnetism/vec';
@@ -127,5 +127,33 @@ describe('fields and frames', () => {
     // Negative charge drifting with the electrons is attracted by… a parallel current: check the sign.
     expect(viewWire(1e-9, 0.4, 0.4, 0, -1e-9, 0.01).total).toBeLessThan(0);
     expect(copperDrift(10, 1e-6) * 1000).toBeCloseTo(0.734, 2);
+  });
+});
+
+describe('pictures of radiation', () => {
+  it('shades the same wave the exact formula gives', () => {
+    const p = { ...joltPath('turn', 0.6, 0.8, 9) };
+    const out = new Float32Array(12);
+    const at = (i: number, j: number): [number, number] => [-3 + 1.7 * i, -2.2 + 2.1 * j];
+    const t = 5;
+    sheet(p, t, 4, 3, at, out);
+    for (let j = 0; j < 3; j++)
+      for (let i = 0; i < 4; i++) {
+        const [x, y] = at(i, j);
+        const m = retarded(p, x, y, t);
+        const f = lienardWiechert(m, x, y);
+        const R = Math.hypot(x - m.x, y - m.y);
+        const n = [(x - m.x) / R, (y - m.y) / R];
+        expect(Math.abs(out[j * 4 + i] - R * (n[0] * f.far[1] - n[1] * f.far[0]))).toBeLessThan(0.01);
+      }
+  });
+  it('throws the energy of a slow stop sideways and of a fast turn forwards', () => {
+    const slow = joltPath('stop', 0.02, 0.3, 0.3);
+    expect(thrown(slow, 0) / thrown(slow, Math.PI / 2)).toBeLessThan(1e-6);
+    expect(thrown(slow, Math.PI / 6) / thrown(slow, Math.PI / 2)).toBeCloseTo(0.25, 1);
+    const back = joltPath('reverse', 0.02, 0.3, 0.3);
+    expect(thrown(back, Math.PI / 2) / thrown(slow, Math.PI / 2)).toBeCloseTo(4, 1);
+    const turn = joltPath('turn', 0.95, 0.3, 0.3);
+    expect(thrown(turn, Math.PI / 4)).toBeGreaterThan(20 * thrown(turn, (5 * Math.PI) / 4));
   });
 });

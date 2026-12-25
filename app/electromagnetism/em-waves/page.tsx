@@ -58,7 +58,7 @@ export default function EMWavesPage() {
         </Prose>
         <Formula>brightness out = brightness in × cos² θ</Formula>
         <Prose>
-          Étienne-Louis Malus found this rule in 1809, after looking through a crystal at sunlight reflected from a window. Light that glances off water or a wet road is polarised too, mostly level with the ground, which is why sunglasses with upright polarisers cut the glare.
+          Étienne-Louis Malus found this rule around 1809, after looking through a crystal at sunlight reflected from a window. Light that glances off water or a wet road is polarised too, mostly level with the ground, which is why sunglasses with upright polarisers cut the glare.
         </Prose>
       </DemoSection>
 

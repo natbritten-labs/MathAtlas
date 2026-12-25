@@ -109,7 +109,7 @@ export function GeneratorDemo() {
   };
   return (
     <DemoFrame>
-      <Stage3 make={make} running={running} redraw={`${ends}|${lamps}`} view={{ turn: 0.42, tilt: 0.3 }} distance={11.5} target={[0, -0.6, -0.2]} label="A hand-cranked generator with its lamps. Drag the background to turn it." className="h-[360px] sm:h-[460px]" stage={stage} onView={redraw}>
+      <Stage3 make={make} running={running} redraw={`${ends}|${lamps}`} view={{ turn: 0.42, tilt: 0.3 }} distance={9.8} target={[0, -0.6, -0.2]} label="A hand-cranked generator with its lamps. Drag the background to turn it." className="h-[360px] sm:h-[460px]" stage={stage} onView={redraw}>
         <Grips
           grips={[{ x: px[0], y: px[1], name: 'Crank', value: `${fmt((q.speed * 30) / Math.PI, 0)} turns a minute`, colour: INK.force, size: 56 }]}
           onDown={grab}

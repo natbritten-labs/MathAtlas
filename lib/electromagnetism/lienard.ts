@@ -168,3 +168,85 @@ export function follow(m: Moment, tx: number, ty: number, stiffness: number, dt:
   const vy = py / e;
   return { t: m.t + dt, x: m.x + (dt * (m.vx + vx)) / 2, y: m.y + (dt * (m.vy + vy)) / 2, vx, vy, ax: (vx - m.vx) / dt, ay: (vy - m.vy) / dt };
 }
+
+/**
+ * The thrown-off part of the magnetic field over a grid of places, times the distance from where it
+ * was sent, so that it neither grows nor fades on its way out. Finds the sending moment by halving
+ * among the samples and then drawing a straight line between two: quick enough for every frame.
+ */
+export function sheet(p: Path, t: number, nx: number, ny: number, at: (i: number, j: number) => Vec, out: Float32Array): void {
+  const s = p.samples;
+  const last = s.length - 1;
+  for (let j = 0; j < ny; j++)
+    for (let i = 0; i < nx; i++) {
+      const [x, y] = at(i, j);
+      const late = (m: Moment) => t - m.t - Math.hypot(x - m.x, y - m.y);
+      let lo = 0;
+      let hi = last;
+      if (late(s[0]) < 0) {
+        out[j * nx + i] = 0;
+        continue;
+      }
+      while (hi - lo > 1) {
+        const m = (lo + hi) >> 1;
+        if (late(s[m]) > 0) lo = m;
+        else hi = m;
+      }
+      const a = s[lo];
+      const b = s[hi];
+      const [fa, fb] = [late(a), late(b)];
+      const u = fa > fb ? Math.min(1, Math.max(0, fa / (fa - fb))) : 0;
+      const mix = (c: number, d: number) => c + u * (d - c);
+      const vx = mix(a.vx, b.vx);
+      const vy = mix(a.vy, b.vy);
+      const rx = x - mix(a.x, b.x);
+      const ry = y - mix(a.y, b.y);
+      const R = Math.max(1e-6, Math.hypot(rx, ry));
+      const n1 = rx / R;
+      const n2 = ry / R;
+      const k = 1 - n1 * vx - n2 * vy;
+      out[j * nx + i] = -((n1 - vx) * mix(a.ay, b.ay) - (n2 - vy) * mix(a.ax, b.ax)) / (k * k * k);
+    }
+}
+
+/** A charge that changes its velocity between t = 0 and t = `lasts`, and is steady before and after. */
+export type Jolt = 'stop' | 'start' | 'reverse' | 'turn';
+export function joltPath(kind: Jolt, v: number, lasts: number, until: number, dt = 0.01): Path {
+  const velocity = (t: number): Vec => {
+    const u = Math.min(1, Math.max(0, t / lasts));
+    // Smooth at both ends.
+    const s = u * u * (3 - 2 * u);
+    if (kind === 'stop') return [v * (1 - s), 0];
+    if (kind === 'start') return [v * s, 0];
+    if (kind === 'reverse') return [v * (1 - 2 * s), 0];
+    return [v * Math.cos((s * Math.PI) / 2), v * Math.sin((s * Math.PI) / 2)];
+  };
+  const fine = Math.min(dt, lasts / 40);
+  const n = Math.max(2, Math.ceil(until / fine) + 1);
+  const samples: Moment[] = [];
+  let x = 0;
+  let y = 0;
+  for (let i = 0; i < n; i++) {
+    const t = i * fine;
+    const [vx, vy] = velocity(t);
+    const e = 1e-5;
+    const [p, q] = [velocity(t + e), velocity(t - e)];
+    samples.push({ t, x, y, vx, vy, ax: (p[0] - q[0]) / (2 * e), ay: (p[1] - q[1]) / (2 * e) });
+    const [mx, my] = velocity(t + fine / 2);
+    const [wx, wy] = velocity(t + fine);
+    x += (fine * (vx + 4 * mx + wx)) / 6;
+    y += (fine * (vy + 4 * my + wy)) / 6;
+  }
+  return { dt: fine, samples };
+}
+/** Energy thrown off in a direction in the plane over the whole path, per unit solid angle. */
+export function thrown(p: Path, angle: number): number {
+  const n: Vec = [Math.cos(angle), Math.sin(angle)];
+  let sum = 0;
+  for (const m of p.samples) {
+    const k = 1 - n[0] * m.vx - n[1] * m.vy;
+    const w = (n[0] - m.vx) * m.ay - (n[1] - m.vy) * m.ax;
+    sum += (w * w) / k ** 5;
+  }
+  return sum * p.dt;
+}
