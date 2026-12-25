@@ -29,7 +29,7 @@ function attempt<T>(source: string, make: () => T): Attempt<T> {
   }
 }
 
-export function formulaOf(expr: Expr, v = 'x', source = toText(expr)): RealFormula {
+function formulaOf(expr: Expr, v = 'x', source = toText(expr)): RealFormula {
   return { source, expr, text: toText(expr), f: compile1(expr, v), enclose: compileInterval(expr, { v }) };
 }
 
